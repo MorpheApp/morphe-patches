@@ -73,6 +73,7 @@ private val downloadsResourcePatch = patch {
         PreferenceScreen.DOWNLOADS.addPreferences(
             ListPreference("morphe_download_mode"),
             SwitchPreference("morphe_music_sync_in_app_downloads", summary = true),
+            SwitchPreference("morphe_download_force_1080p", summary = true),
             SwitchPreference("morphe_download_force_4k", summary = true),
             exportDownloadFolderPreference(),
             SwitchPreference("morphe_external_downloader_menu", summary = true),
