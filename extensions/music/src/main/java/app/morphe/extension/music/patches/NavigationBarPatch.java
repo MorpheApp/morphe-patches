@@ -33,6 +33,7 @@ import androidx.annotation.Nullable;
 
 import com.google.protobuf.MessageLite;
 
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -75,6 +76,10 @@ public class NavigationBarPatch {
         if (Settings.HIDE_NAVIGATION_BAR.get() && view.getParent() != null) {
             Utils.hideViewUnderCondition(true, (View) view.getParent());
             return;
+        }
+
+        if (NavigationButton.HOME.ytEnumNames.contains(lastYTNavigationEnumName)) {
+            homeButton = new WeakReference<>(view);
         }
 
         // Hide navigation buttons based on their type.
@@ -404,6 +409,111 @@ public class NavigationBarPatch {
             this.ytEnumNames = ytEnumNames;
             this.hidden = hidden;
         }
+    }
+
+    //
+    // Back
+    //
+
+    /**
+     * Added to the class that has the back callback of the app.
+     */
+    public interface BackCallback {
+        /**
+         * Enables the callback if back opens a page. Otherwise back closes the app.
+         */
+        void patch_updateBackCallback();
+    }
+
+    private static final boolean BACK_OPENS_HOME = Settings.BACK_OPENS_HOME.get();
+
+    private static WeakReference<BackCallback> backCallback = new WeakReference<>(null);
+
+    private static WeakReference<View> homeButton = new WeakReference<>(null);
+
+    private static boolean homeButtonSelected = true;
+
+    /**
+     * Time to go back again on the Home tab, which closes the app.
+     */
+    private static final long BACK_AGAIN_MILLISECONDS = 3_000;
+
+    /**
+     * If back closes the app on the first page of the Home tab, as it was already used once.
+     */
+    private static boolean backClosesApp;
+
+    private static final Runnable backAgainTimeout = () -> setBackClosesApp(false);
+
+    /**
+     * Injection point.
+     * Called when the app shows which button is selected, also if it was not tapped.
+     *
+     * @param id Pivot identifier of the button.
+     */
+    public static void setSelectedButton(@Nullable String id) {
+        if (!BACK_OPENS_HOME) return;
+
+        homeButtonSelected = id == null || id.startsWith(HOME_BUTTON_BROWSE_ID);
+        // After the app closed the pages of the last tab.
+        Utils.runOnMainThread(NavigationBarPatch::updateBackCallback);
+    }
+
+    private static void updateBackCallback() {
+        BackCallback callback = backCallback.get();
+        if (callback != null) callback.patch_updateBackCallback();
+    }
+
+    private static void setBackClosesApp(boolean closesApp) {
+        backClosesApp = closesApp;
+        updateBackCallback();
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param enabled If there is a page to go back to.
+     */
+    public static boolean isBackCallbackEnabled(BackCallback callback, boolean enabled) {
+        backCallback = new WeakReference<>(callback);
+        View homeTab = getHomeTab();
+        if (homeTab == null) return enabled;
+
+        // The app was in the background.
+        if (!homeTab.hasWindowFocus()) backClosesApp = false;
+        return enabled || !homeButtonSelected || !backClosesApp;
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param firstPage If there is no page to go back to in the tab.
+     * @return If the app must not go back.
+     */
+    public static boolean onBack(boolean firstPage) {
+        View homeTab = getHomeTab();
+        if (homeTab == null) return false;
+
+        homeTab.removeCallbacks(backAgainTimeout);
+        if (!homeButtonSelected) {
+            // Back opens the Home tab, also from the Search tab, which is a page above the last tab.
+            backClosesApp = true;
+            return firstPage && homeTab.performClick();
+        }
+        if (!firstPage) return false;
+
+        Utils.showToastShort(str("morphe_music_back_opens_home_toast"));
+        setBackClosesApp(true);
+        homeTab.postDelayed(backAgainTimeout, BACK_AGAIN_MILLISECONDS);
+        return true;
+    }
+
+    /**
+     * @return The view of the Home tab, or null if back is not changed.
+     */
+    @Nullable
+    private static View getHomeTab() {
+        return BACK_OPENS_HOME && !Settings.HIDE_NAVIGATION_BAR_HOME_BUTTON.get() ? homeButton.get() : null;
     }
 
     //

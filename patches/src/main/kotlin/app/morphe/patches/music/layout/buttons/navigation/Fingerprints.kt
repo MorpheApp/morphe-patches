@@ -265,6 +265,65 @@ internal object TopBarMenuItemImageViewFingerprint : Fingerprint(
     )
 )
 
+private object MusicActivityPeerFingerprint : Fingerprint(
+    name = "<clinit>",
+    filters = listOf(
+        string("com/google/android/apps/youtube/music/activities/MusicActivityPeer")
+    )
+)
+
+/**
+ * Enables the back callback of the app if there is a page to go back to. Otherwise back closes the app.
+ * The first filter is the check if the first page of the tab is open.
+ */
+internal object UpdateBackCallbackFingerprint : Fingerprint(
+    classFingerprint = MusicActivityPeerFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_INTERFACE,
+            parameters = listOf(),
+            returnType = "Z"
+        ),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            location = MatchAfterWithin(5)
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            parameters = listOf("Z"),
+            returnType = "V",
+            location = MatchAfterImmediately()
+        ),
+        opcode(Opcode.RETURN_VOID, location = MatchAfterImmediately())
+    )
+)
+
+/**
+ * Called by the back callback of the app. The first filter is the call that opens the previous page of the tab.
+ */
+internal object BackCallbackFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_INTERFACE,
+            definingClass = {
+                UpdateBackCallbackFingerprint.instructionMatches.first().methodReference.definingClass
+            },
+            parameters = listOf(),
+            returnType = "V"
+        ),
+        methodCall(
+            reference = { UpdateBackCallbackFingerprint.originalMethod },
+            location = MatchAfterImmediately()
+        )
+    )
+)
+
 /**
  * Sets the icon of every navigation button, the filled icon for the selected one. The app shows which button
  * is selected only with its icon, and the tab layout selects a tab only when it is tapped,
