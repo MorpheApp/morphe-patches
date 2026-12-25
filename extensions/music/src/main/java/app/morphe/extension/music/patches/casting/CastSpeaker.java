@@ -143,7 +143,7 @@ final class CastSpeaker implements Speaker {
             return false;
         }
         try {
-            return castConnection.queueNext(streamUrl, WAV_CONTENT_TYPE, media(new Load(streamUrl, track)));
+            return castConnection.queueNext(streamUrl, WAV_CONTENT_TYPE, media(track));
         } catch (IOException | JSONException ex) {
             Logger.printInfo(() -> "Could not queue the next track on " + this, ex);
             return false;
@@ -180,7 +180,7 @@ final class CastSpeaker implements Speaker {
             statusPlayedSeconds = -1;
             reading = true;
             try {
-                if (!castConnection.loadAndWait(load.streamUrl(), WAV_CONTENT_TYPE, media(load), listener)) {
+                if (!castConnection.loadAndWait(load.streamUrl(), WAV_CONTENT_TYPE, media(load.track()), listener)) {
                     if (pendingLoad.get() == null && !stopped) {
                         onFailed();
                     }
@@ -212,16 +212,15 @@ final class CastSpeaker implements Speaker {
         SpeakerManager.onSpeakerLost(this, false);
     }
 
-    private static CastConnection.Media media(Load load) {
-        @Nullable TrackInfo track = load.track();
+    private static CastConnection.Media media(@Nullable TrackInfo track) {
+        if (track == null) {
+            return new CastConnection.Media("", null, null, 0, true, 0,
+                    Collections.emptyList(), CastConnection.NO_TRACK);
+        }
         // The receiver only loads the next track early if it knows when the current one ends.
-        final boolean preload = track != null && track.remainingSeconds() > 0;
-        return track == null
-                ? new CastConnection.Media("", null, null, 0, true, 0,
-                Collections.emptyList(), CastConnection.NO_TRACK)
-                : new CastConnection.Media(track.title(), track.artist(), track.albumArtUrl(), 0, !preload,
-                preload ? track.remainingSeconds() : 0,
-                Collections.emptyList(), CastConnection.NO_TRACK);
+        final double duration = track.remainingSeconds();
+        return new CastConnection.Media(track.title(), track.artist(), track.albumArtUrl(), 0, duration <= 0,
+                duration, Collections.emptyList(), CastConnection.NO_TRACK);
     }
 
     private CastConnection.Listener createListener() {

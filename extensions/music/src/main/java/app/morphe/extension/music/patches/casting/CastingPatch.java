@@ -19,6 +19,7 @@ import androidx.annotation.Nullable;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Map;
 import java.util.WeakHashMap;
 
@@ -36,9 +37,9 @@ public final class CastingPatch {
     private static boolean openingCastDialog;
 
     /**
-     * The Cast buttons of the app. Only used on the main thread.
+     * The Cast buttons of the app, which can also be created off the main thread.
      */
-    private static final Map<View, Boolean> castButtons = new WeakHashMap<>();
+    private static final Map<View, Boolean> castButtons = Collections.synchronizedMap(new WeakHashMap<>());
 
     private CastingPatch() {
     }
@@ -76,8 +77,14 @@ public final class CastingPatch {
      * Injection point.
      */
     public static void onCreateCastButtonState(View castButton) {
-        if (Settings.CASTING.get()) {
+        if (!Settings.CASTING.get()) {
+            return;
+        }
+
+        try {
             castButtons.put(castButton, Boolean.TRUE);
+        } catch (Exception ex) {
+            Logger.printException(() -> "onCreateCastButtonState failure", ex);
         }
     }
 

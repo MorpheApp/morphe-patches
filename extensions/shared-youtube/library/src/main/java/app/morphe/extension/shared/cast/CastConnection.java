@@ -51,11 +51,11 @@ public final class CastConnection implements Closeable {
     /**
      * The media to load: the title and image the receiver shows, and the position to start at.
      *
-     * @param artist        Artist of a song, which the receiver shows below the title, or null for a video.
-     * @param live          If the media is a live stream without an end, which the receiver cannot seek.
+     * @param artist          Artist of a song, which the receiver shows below the title, or null for a video.
+     * @param live            If the media is a live stream without an end, which the receiver cannot seek.
      * @param durationSeconds Length of the media, or 0 to let the receiver find it.
-     * @param textTracks    Captions the receiver can show.
-     * @param activeTrackId ID of the captions to show, or {@link #NO_TRACK}.
+     * @param textTracks      Captions the receiver can show.
+     * @param activeTrackId   ID of the captions to show, or {@link #NO_TRACK}.
      */
     public record Media(String title, @Nullable String artist, @Nullable String imageUrl, double startSeconds,
                         boolean live, double durationSeconds, List<TextTrack> textTracks, int activeTrackId) {

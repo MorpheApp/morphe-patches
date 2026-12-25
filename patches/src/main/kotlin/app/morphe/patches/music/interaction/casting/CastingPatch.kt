@@ -22,9 +22,8 @@ import app.morphe.patches.shared.misc.mediasession.addSetMetadataWithSessionHook
 import app.morphe.patches.shared.misc.mediasession.addSetPlaybackStateHook
 import app.morphe.patches.shared.misc.mediasession.mediaSessionHookPatch
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
-import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
-import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.fiveRegisters
 import com.android.tools.smali.dexlib2.Opcode
@@ -69,23 +68,17 @@ val castingPatch = patch(
 
     execute {
         PreferenceScreen.PLAYER.addPreferences(
-            PreferenceCategory(
-                key = "morphe_music_casting_category",
-                titleKey = null,
-                sorting = Sorting.UNSORTED,
-                tag = "app.morphe.extension.shared.settings.preference.NoTitlePreferenceCategory",
-                preferences = setOf(
-                    SwitchPreference("morphe_music_casting", summary = true),
-                    ListPreference(
-                        "morphe_music_casting_upnp_track_change",
-                        entryValuesKey = "morphe_music_casting_track_change_entry_values"
-                    ),
-                    ListPreference(
-                        "morphe_music_casting_cast_track_change",
-                        entryValuesKey = "morphe_music_casting_track_change_entry_values"
-                    ),
-                    ListPreference("morphe_music_casting_track_start_correction")
-                )
+            noTitleUnsortedPreferenceCategory(
+                SwitchPreference("morphe_music_casting", summary = true),
+                ListPreference(
+                    "morphe_music_casting_upnp_track_change",
+                    entryValuesKey = "morphe_music_casting_track_change_entry_values"
+                ),
+                ListPreference(
+                    "morphe_music_casting_cast_track_change",
+                    entryValuesKey = "morphe_music_casting_track_change_entry_values"
+                ),
+                ListPreference("morphe_music_casting_track_start_correction")
             )
         )
 
@@ -152,15 +145,16 @@ val castingPatch = patch(
                 addInstructionsAtControlFlowLabel(
                     index,
                     """
-                        invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->getCastButtonState([I)[I
+                        invoke-static { v$register }, $EXTENSION_CLASS->getCastButtonState([I)[I
                         move-result-object v$register
                     """
                 )
             }
 
+            // The app reuses the register of the button before it returns.
             addInstructions(
                 0,
-                "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onCreateCastButtonState(Landroid/view/View;)V"
+                "invoke-static { p0 }, $EXTENSION_CLASS->onCreateCastButtonState(Landroid/view/View;)V"
             )
         }
 

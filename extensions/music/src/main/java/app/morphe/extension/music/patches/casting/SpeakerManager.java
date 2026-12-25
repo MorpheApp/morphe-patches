@@ -50,7 +50,7 @@ final class SpeakerManager {
 
     private static final long POLL_INTERVAL_MILLIS = 2000;
     /**
-     * Polls in a row that find the speaker stopped before the stream is started again.
+     * Polls in a row that find the speaker not playing before the stream is started again.
      */
     private static final int STOPPED_POLLS_BEFORE_RESTART = 2;
     private static final int MAX_VOLUME = 100;
@@ -84,10 +84,6 @@ final class SpeakerManager {
      */
     private static final double LAG_MEASURE_AFTER_SECONDS = 2;
     /**
-     * More lag than any speaker buffers, such as when a speaker reports no time played.
-     */
-    private static final long MAX_LAG_MILLIS = 10_000;
-    /**
      * A position this far from where the playback should be is a seek.
      */
     private static final long SEEK_TOLERANCE_MILLIS = 1500;
@@ -114,16 +110,17 @@ final class SpeakerManager {
     @Nullable
     private static volatile Speaker activeDevice;
     /**
-     * How the active speaker changes tracks. A changed setting applies to the next connection.
+     * How the active speaker changes tracks. Set when connecting, so a changed setting applies to
+     * the next connection.
      */
     private static volatile TrackChange trackChange = TrackChange.QUEUE;
     @Nullable
     private static ScheduledFuture<?> pollTask;
     /**
-     * Loads the stream again from the mark, after a seek or a track change. Only used on the poll thread.
+     * Loads the stream after a track change. Only used on the poll thread.
      */
     @Nullable
-    private static ScheduledFuture<?> reloadTask;
+    private static ScheduledFuture<?> trackLoadTask;
     private static int stoppedPolls;
     /**
      * If the speaker played the stream since connecting. Until then, it can still report the URI it
@@ -189,10 +186,15 @@ final class SpeakerManager {
     private static volatile PlaybackState playbackState;
     /**
      * When the playback last moved to another position, in {@link SystemClock#elapsedRealtime}, and
-     * the position it moved from.
+     * the position it moved from, or 0 if the track changed since.
      */
     private static volatile long positionJumpTime;
     private static volatile long positionBeforeJump;
+    /**
+     * The state after the last seek, or null if the track changed since.
+     */
+    @Nullable
+    private static volatile PlaybackState lastSeek;
     /**
      * How far the speaker plays behind the stream, or -1 if not known yet.
      */
@@ -210,11 +212,12 @@ final class SpeakerManager {
     @Nullable
     private static WeakReference<AudioTrack> streamedTrack;
     /**
-     * When that track was first written to, in {@link SystemClock#elapsedRealtime}, and how much was
-     * written since. The player makes a new one after a skip. Guarded by {@link #retiredTracks}.
+     * When that track was first written to, in {@link SystemClock#elapsedRealtime}, how much was
+     * written since, and how much its buffer holds. Guarded by {@link #retiredTracks}.
      */
     private static long streamedTrackTime;
     private static long streamedFrames;
+    private static long streamedBufferMillis;
     /**
      * Tracks that were streamed before the current one. A crossfade keeps writing to the outgoing
      * track for a while, and only the incoming one is streamed.
@@ -350,7 +353,7 @@ final class SpeakerManager {
             pollTask.cancel(false);
             pollTask = null;
         }
-        pollExecutor.execute(SpeakerManager::cancelReload);
+        pollExecutor.execute(SpeakerManager::cancelTrackLoad);
         LocalStreamServer.stop();
         CastingPatch.refreshCastButtons();
         StreamingLocks streamingLocks = locks;
@@ -487,6 +490,7 @@ final class SpeakerManager {
                 streamedTrack = new WeakReference<>(track);
                 streamedTrackTime = SystemClock.elapsedRealtime();
                 streamedFrames = 0;
+                streamedBufferMillis = track.getBufferSizeInFrames() * 1000L / track.getSampleRate();
                 converter.reset();
                 Logger.printDebug(() -> "Streaming track with encoding: " + track.getAudioFormat()
                         + " channels: " + track.getChannelCount() + " sample rate: " + track.getSampleRate());
@@ -514,82 +518,89 @@ final class SpeakerManager {
 
         MediaMetadata previousMetadata = metadata;
         metadata = newMetadata;
-        String trackKey = getTitle(newMetadata) + '\n' + getArtist(newMetadata);
-        final boolean isTrackChange = !trackKey.equals(playingTrackKey);
-        final boolean isSkip = isTrackChange && isBeforeEnd(previousMetadata);
-        playingTrackKey = trackKey;
-        if (isTrackChange) {
-            trackChangeTime = SystemClock.elapsedRealtime();
-            positionJumpTime = 0;
-        }
         Speaker device = activeDevice;
-        if (device == null) {
-            return;
-        }
-        if (!isTrackChange) {
-            // The app can set the cover after the title.
-            if (trackChange != TrackChange.CONTINUOUS && getCoverBitmap(newMetadata) != null) {
+        String trackKey = getTitle(newMetadata) + '\n' + getArtist(newMetadata);
+        if (trackKey.equals(playingTrackKey)) {
+            // The app can set the cover after the title, and the speaker was already given the URL of it.
+            if (device != null && trackChange.splitsStream() && getCoverBitmap(newMetadata) != null) {
                 pollExecutor.execute(() -> {
                     try {
                         updateCoverArt(newMetadata);
                     } catch (Exception ex) {
-                        Logger.printException(() -> "Cover update failure", ex);
+                        Logger.printException(() -> "updateCoverArt failure", ex);
                     }
                 });
             }
             return;
         }
+        playingTrackKey = trackKey;
+        final boolean isSkip = isBeforeEnd(previousMetadata);
+        trackChangeTime = SystemClock.elapsedRealtime();
+        positionBeforeJump = 0;
+        if (device != null) {
+            changeTrack(device, isSkip);
+        }
+    }
+
+    /**
+     * Makes the speaker play the next track.
+     *
+     * @param isSkip If the previous track did not play to its end.
+     */
+    private static void changeTrack(Speaker device, boolean isSkip) {
+        final boolean splitsStream = trackChange.splitsStream();
+        if (!splitsStream && !device.loadsEachTrack()) {
+            // The stream plays on.
+            return;
+        }
+        // The next track replaces a seek in the previous one.
+        lastSeek = null;
         final long lag = Math.max(0, speakerLagMillis);
-        if (trackChange == TrackChange.CONTINUOUS) {
-            if (device.loadsEachTrack()) {
-                LocalStreamServer.markStart();
-                scheduleReload(lag, lag, null);
-            }
+        if (!splitsStream) {
+            // The speaker plays the end of the previous track from its buffer first.
+            LocalStreamServer.markStart();
+            scheduleTrackLoad(device, lag, () -> LocalStreamServer.playFromMark(lag));
             return;
         }
-        if (isSkip) {
-            // The speaker does not play the rest of the skipped track.
-            LocalStreamServer.startNextStream(getWrittenAfterSkipMillis());
-            scheduleReload(SEEK_RELOAD_DELAY_MILLIS, LocalStreamServer.HISTORY_MILLIS, null);
-            return;
-        }
-        final long writtenMillis = Math.min(LocalStreamServer.HELD_MILLIS,
-                getUnplayedMillis() + Settings.CASTING_TRACK_START_CORRECTION.get());
+
+        final long writtenMillis = getWrittenMillis(isSkip);
         LocalStreamServer.startNextStream(writtenMillis);
+        if (isSkip) {
+            // The speaker does not play the rest of the skipped track. Waits for more skips.
+            scheduleTrackLoad(device, SEEK_RELOAD_DELAY_MILLIS, LocalStreamServer::playFromStreamStart);
+            return;
+        }
         // The end of the previous track that was held back is now sent at once.
         final long loadDelay = lag + LocalStreamServer.HELD_MILLIS - writtenMillis;
         if (trackChange == TrackChange.LOAD) {
-            scheduleReload(loadDelay, LocalStreamServer.HISTORY_MILLIS, null);
+            scheduleTrackLoad(device, loadDelay, LocalStreamServer::playFromStreamStart);
             return;
         }
         String url = LocalStreamServer.getStreamUrl();
-        final long changeTime = SystemClock.elapsedRealtime();
-        pollExecutor.execute(() -> playNextTrack(device, url, changeTime + loadDelay));
+        final long loadTime = SystemClock.elapsedRealtime() + loadDelay;
+        pollExecutor.execute(() -> playNextTrack(device, url, loadTime));
     }
 
     /**
-     * @return How much audio the app wrote that the phone did not play yet. The app keeps the buffer
-     *         of the track full.
+     * @return How much audio of the next track the app already wrote when it tells of the track change.
      */
-    private static long getUnplayedMillis() {
+    private static long getWrittenMillis(boolean isSkip) {
         synchronized (retiredTracks) {
-            AudioTrack track = (streamedTrack == null) ? null : streamedTrack.get();
-            if (track == null || track.getState() != AudioTrack.STATE_INITIALIZED) {
-                return 0;
+            final long streamedMillis = streamedFrames * 1000 / PcmConverter.OUTPUT_SAMPLE_RATE;
+            final long writtenMillis;
+            if (isSkip) {
+                // The player makes a new AudioTrack for the next track, once it has audio of it. One
+                // from before the skip is that of the skipped track.
+                final boolean isNextTrack = streamedTrackTime >= positionJumpTime
+                        && SystemClock.elapsedRealtime() - positionJumpTime < POSITION_JUMP_MILLIS;
+                writtenMillis = isNextTrack ? streamedMillis : 0;
+            } else {
+                // The app keeps the buffer of the AudioTrack full, and the phone played it up to the
+                // start of the next track. The player can also make a new AudioTrack for that one.
+                writtenMillis = Math.min(streamedMillis,
+                        streamedBufferMillis + Settings.CASTING_TRACK_START_CORRECTION.get());
             }
-            return track.getBufferSizeInFrames() * 1000L / track.getSampleRate();
-        }
-    }
-
-    /**
-     * @return How much audio of the next track the app already wrote after a skip.
-     */
-    private static long getWrittenAfterSkipMillis() {
-        synchronized (retiredTracks) {
-            return SystemClock.elapsedRealtime() - streamedTrackTime > POSITION_JUMP_MILLIS
-                    ? 0
-                    : Math.min(LocalStreamServer.HELD_MILLIS,
-                    streamedFrames * 1000 / PcmConverter.OUTPUT_SAMPLE_RATE);
+            return Math.max(0, Math.min(LocalStreamServer.HELD_MILLIS, writtenMillis));
         }
     }
 
@@ -605,30 +616,34 @@ final class SpeakerManager {
             return false;
         }
         final long now = SystemClock.elapsedRealtime();
-        final long position = now - positionJumpTime < POSITION_JUMP_MILLIS
-                ? positionBeforeJump
-                : getPosition(state, now);
+        long position = getPosition(state, now);
+        if (now - positionJumpTime < POSITION_JUMP_MILLIS) {
+            // The state can already be that of the next track. If it is not, the playback moved to
+            // the end of the track, such as when SponsorBlock skips the last segment.
+            position = Math.max(position, positionBeforeJump);
+        }
         return position < duration - TRACK_END_MILLIS;
     }
 
     /**
      * Gives the speaker the stream of the next track, while it plays the end of the previous track
      * from its buffer.
+     *
+     * @param loadTime When the speaker is done with the previous track, in {@link SystemClock#elapsedRealtime}.
      */
     private static void playNextTrack(Speaker device, @Nullable String url, long loadTime) {
         try {
             // Skipping several tracks starts several streams, of which only the last has audio.
-            if (device != activeDevice || url == null || !url.equals(LocalStreamServer.getStreamUrl())) {
+            if (device != activeDevice || url == null || !url.equals(LocalStreamServer.getStreamUrl())
+                    || disconnectIfTakenOver(device)) {
                 return;
             }
-            if (disconnectIfTakenOver(device)) {
-                return;
-            }
-            cancelReload();
+            cancelTrackLoad();
             resetLag();
             if (!device.playNextStream(url, getTrack())) {
                 Logger.printInfo(() -> "Loading the next track, as it could not be queued on " + device);
-                scheduleReload(Math.max(0, loadTime - SystemClock.elapsedRealtime()), LocalStreamServer.HISTORY_MILLIS, null);
+                scheduleTrackLoad(device, Math.max(0, loadTime - SystemClock.elapsedRealtime()),
+                        LocalStreamServer::playFromStreamStart);
             }
         } catch (Exception ex) {
             Logger.printException(() -> "playNextTrack failure", ex);
@@ -650,8 +665,9 @@ final class SpeakerManager {
                     : position;
             positionJumpTime = now;
         }
+        Speaker device = activeDevice;
         // Another queue item is a track change, which the metadata handles.
-        if (!isConnected() || previous == null || state.getPosition() < TRACK_START_MILLIS
+        if (device == null || previous == null || state.getPosition() < TRACK_START_MILLIS
                 || state.getActiveQueueItemId() != previous.getActiveQueueItemId()
                 || isAt(state, previous)) {
             return;
@@ -659,8 +675,27 @@ final class SpeakerManager {
 
         Logger.printDebug(() -> "Seek from " + previous.getPosition() + " ms to " + state.getPosition()
                 + " ms, state: " + state.getState() + " queue item: " + state.getActiveQueueItemId());
+        lastSeek = state;
         LocalStreamServer.markStart();
-        scheduleReload(SEEK_RELOAD_DELAY_MILLIS, 0, state);
+        pollExecutor.schedule(() -> loadAfterSeek(device, state), SEEK_RELOAD_DELAY_MILLIS, TimeUnit.MILLISECONDS);
+    }
+
+    private static void loadAfterSeek(Speaker device, PlaybackState seek) {
+        try {
+            // Another seek or a track change came after it.
+            if (seek != lastSeek) {
+                return;
+            }
+            PlaybackState current = playbackState;
+            if (current != null && !isAt(current, seek)) {
+                // The speaker must still load the track if a load waits.
+                Logger.printDebug(() -> "Playback did not stay at " + seek.getPosition() + " ms");
+                return;
+            }
+            loadStream(device, () -> LocalStreamServer.playFromMark(0));
+        } catch (Exception ex) {
+            Logger.printException(() -> "loadAfterSeek failure", ex);
+        }
     }
 
     /**
@@ -685,43 +720,39 @@ final class SpeakerManager {
     }
 
     /**
-     * Loads the stream again, beginning at the last mark. Replaces a reload that is still waiting.
+     * Loads the stream after a track change. Replaces a load that is still waiting.
      *
-     * @param maxLagMillis The most audio from the mark the speaker gets at once.
-     * @param seek         The playback state after a seek, which is skipped if the playback did not
-     *                     stay there, or null for a track change.
+     * @param setStart Sets where the speaker begins to play the stream.
      */
-    private static void scheduleReload(long delayMillis, long maxLagMillis, @Nullable PlaybackState seek) {
-        Speaker device = activeDevice;
-        if (device == null) {
-            return;
-        }
+    private static void scheduleTrackLoad(Speaker device, long delayMillis, Runnable setStart) {
         pollExecutor.execute(() -> {
-            cancelReload();
-            reloadTask = pollExecutor.schedule(() -> {
+            cancelTrackLoad();
+            trackLoadTask = pollExecutor.schedule(() -> {
                 try {
-                    reloadTask = null;
-                    PlaybackState current = playbackState;
-                    if (seek != null && current != null && !isAt(current, seek)) {
-                        Logger.printDebug(() -> "Playback did not stay at " + seek.getPosition() + " ms");
-                        return;
-                    }
-                    if (device == activeDevice && !disconnectIfTakenOver(device)) {
-                        LocalStreamServer.playFromMark(maxLagMillis);
-                        resetLag();
-                        sendTrack();
-                    }
+                    loadStream(device, setStart);
                 } catch (Exception ex) {
-                    Logger.printException(() -> "Reload failure", ex);
+                    Logger.printException(() -> "Track load failure", ex);
                 }
             }, delayMillis, TimeUnit.MILLISECONDS);
         });
     }
 
-    private static void cancelReload() {
-        if (reloadTask != null) {
-            reloadTask.cancel(false);
-            reloadTask = null;
+    private static void cancelTrackLoad() {
+        if (trackLoadTask != null) {
+            trackLoadTask.cancel(false);
+            trackLoadTask = null;
+        }
+    }
+
+    /**
+     * Makes the speaker load the current stream. Only called on the poll thread.
+     */
+    private static void loadStream(Speaker device, Runnable setStart) {
+        cancelTrackLoad();
+        if (device == activeDevice && !disconnectIfTakenOver(device)) {
+            setStart.run();
+            resetLag();
+            sendTrack();
         }
     }
 
@@ -774,7 +805,7 @@ final class SpeakerManager {
     }
 
     /**
-     * @return The URL of the cover, or null if the stream server is stopped.
+     * @return The URL of the cover, or null if the track has none.
      */
     @Nullable
     private static String getAlbumArtUrl(MediaMetadata metadata) {
@@ -786,9 +817,11 @@ final class SpeakerManager {
         }
 
         // The app usually gives the cover as a bitmap, which the stream server then serves.
-        // The URL is also given without a cover, as the app can set it before the speaker loads it.
         updateCoverArt(metadata);
-        return LocalStreamServer.getCoverUrl(++coverVersion);
+        // The next track is given to the speaker early, when the app may not have set the cover yet.
+        return trackChange.splitsStream() || getCoverBitmap(metadata) != null
+                ? LocalStreamServer.getCoverUrl(++coverVersion)
+                : null;
     }
 
     @Nullable
@@ -869,12 +902,23 @@ final class SpeakerManager {
                 return;
             }
 
-            // The speaker stops playing when the connection drops.
-            if (device.isStopped() && !LocalStreamServer.hasClients()) {
+            // The speaker stops playing when the connection drops. It can also stop at the end of a track,
+            // or never play the next one, although it accepted the stream of it.
+            final boolean isNextStream = LocalStreamServer.isNextStreamPending();
+            if (LocalStreamServer.isNextStreamLate()
+                    || device.isStopped() && (isNextStream || !LocalStreamServer.hasClients())) {
                 if (++stoppedPolls >= STOPPED_POLLS_BEFORE_RESTART) {
                     stoppedPolls = 0;
                     Logger.printInfo(() -> "Restarting the stream on " + device);
-                    sendTrack();
+                    if (isNextStream) {
+                        if (trackChange == TrackChange.QUEUE) {
+                            // Some speakers accept the next stream but never play it.
+                            trackChange = TrackChange.LOAD;
+                        }
+                        loadStream(device, LocalStreamServer::playFromStreamStart);
+                    } else {
+                        sendTrack();
+                    }
                 }
             } else {
                 stoppedPolls = 0;
@@ -894,7 +938,8 @@ final class SpeakerManager {
             return;
         }
         final long lag = Math.round((sent - played) * 1000);
-        if (lag < 0 || lag > MAX_LAG_MILLIS) {
+        // The lag is too high if the speaker reports no time played.
+        if (lag < 0 || lag > LocalStreamServer.MAX_LAG_MILLIS) {
             return;
         }
 
