@@ -1369,20 +1369,6 @@ public final class MusicGlassNavigationBar {
         }
 
         @Override
-        public int getTabCoordinateOffsetX() {
-            container.getLocationInWindow(containerLoc);
-            pivotBar.getLocationInWindow(pivotLoc);
-            return pivotLoc[0] - containerLoc[0];
-        }
-
-        @Override
-        public int getTabCoordinateOffsetY() {
-            container.getLocationInWindow(containerLoc);
-            pivotBar.getLocationInWindow(pivotLoc);
-            return pivotLoc[1] - containerLoc[1];
-        }
-
-        @Override
         public float getCornerRadius(RectF capsule) {
             return MusicGlassMiniplayer.getMergedCornerRadius(capsule.height());
         }
