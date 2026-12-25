@@ -24,6 +24,7 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 import app.morphe.extension.music.patches.SoundFxEngine;
+import app.morphe.extension.music.patches.SpectrogramPatch;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -154,28 +155,33 @@ public final class CastingPatch {
     /**
      * Injection point. Replaces the AudioTrack write of the ExoPlayer audio sink.
      * Also used by the Sound Studio effects of Smart loudness control, which change the audio
-     * both on the phone and on a speaker.
+     * both on the phone and on a speaker, and by the Spectrogram, which shows the changed audio.
      */
     public static int writeAudio(AudioTrack track, ByteBuffer buffer, int sizeInBytes, int writeMode) {
-        if (!isStreamingToSpeaker()) {
-            return SoundFxEngine.writeAudio(track, buffer, sizeInBytes, writeMode);
-        }
-
         ByteBuffer audio = SoundFxEngine.processAudio(track, buffer, sizeInBytes);
         final int position = audio.position();
         final int written = track.write(audio, audio == buffer ? sizeInBytes : audio.remaining(), writeMode);
         if (written > 0) {
-            try {
-                ByteBuffer copy = audio.duplicate();
-                copy.position(position);
-                copy.limit(position + written);
-                SpeakerManager.onAudioWritten(track, copy);
-            } catch (Exception ex) {
-                Logger.printException(() -> "writeAudio failure", ex);
-            }
+            onAudioWritten(track, audio, position, written);
         }
         SoundFxEngine.onAudioWritten(track, buffer, audio, written);
         return written;
+    }
+
+    private static void onAudioWritten(AudioTrack track, ByteBuffer audio, int position, int written) {
+        try {
+            final boolean streaming = isStreamingToSpeaker();
+            final boolean spectrogram = SpectrogramPatch.isEnabled();
+            if (!streaming && !spectrogram) return;
+
+            ByteBuffer copy = audio.duplicate();
+            copy.position(position);
+            copy.limit(position + written);
+            if (spectrogram) SpectrogramPatch.onAudioWritten(track, copy.duplicate());
+            if (streaming) SpeakerManager.onAudioWritten(track, copy);
+        } catch (Exception ex) {
+            Logger.printException(() -> "onAudioWritten failure", ex);
+        }
     }
 
     /**
