@@ -31,11 +31,13 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayDeque;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 
 import app.morphe.extension.shared.Logger;
@@ -47,10 +49,14 @@ import app.morphe.extension.shared.cast.LocalHttpServer;
  * The speaker plays a few seconds behind the phone, as it buffers the stream. To play from a seek or
  * the start of a track without the audio still buffered on the speaker, the stream is marked where
  * that audio starts and the speaker loads the stream again, which then begins at the mark.
+ * <p>
+ * Each track can also have its own stream. The stream of a track ends exactly where the next one
+ * begins, so a speaker that is given the next stream in advance plays them without a repeat.
  */
 final class LocalStreamServer {
 
-    private static final String STREAM_PATH = "live.wav";
+    private static final String STREAM_PATH_PREFIX = "live-";
+    private static final String STREAM_PATH_SUFFIX = ".wav";
     private static final String COVER_PATH = "cover.jpg";
 
     /**
@@ -60,7 +66,8 @@ final class LocalStreamServer {
     /**
      * Audio kept for a new connection, which is more than a speaker buffers.
      */
-    private static final int HISTORY_BYTES = 15 * OUTPUT_BYTES_PER_SECOND;
+    static final long HISTORY_MILLIS = 15_000;
+    private static final int HISTORY_BYTES = (int) (HISTORY_MILLIS / 1000 * OUTPUT_BYTES_PER_SECOND);
     /**
      * How long the connections after {@link #playFromMark} begin at the mark. A speaker can make
      * more than one connection to load the stream.
@@ -88,6 +95,15 @@ final class LocalStreamServer {
      * Queued in place of audio by {@link #markStart}, so the mark is in order with the audio.
      */
     private static final byte[] START_MARK = new byte[0];
+    /**
+     * Queued for a connection after the last audio of its stream.
+     */
+    private static final byte[] STREAM_END = new byte[0];
+    /**
+     * Audio held back while each track has its own stream. The app tells of a track change when the
+     * track is heard on the phone, and has already written the start of the track by then.
+     */
+    static final int HELD_MILLIS = 1500;
 
     private static final ArrayBlockingQueue<byte[]> liveQueue = new ArrayBlockingQueue<>(QUEUE_CHUNKS);
     private static final Set<Client> clients = Collections.synchronizedSet(new LinkedHashSet<>());
@@ -119,6 +135,43 @@ final class LocalStreamServer {
     private static long playFromMarkUntil;
     @GuardedBy("history")
     private static int playFromMarkMaxBytes;
+    /**
+     * Stream position where the stream that {@link #startNextStream} started begins.
+     */
+    @GuardedBy("history")
+    private static long nextStreamStart;
+    /**
+     * Until when new connections begin at the start of that stream, in {@link SystemClock#elapsedRealtime},
+     * or {@link Long#MAX_VALUE} until the first one. The speaker can make it seconds later, once it
+     * played the previous stream.
+     */
+    @GuardedBy("history")
+    private static long nextStreamUntil;
+    /**
+     * When the previous stream ended, only to log how long the speaker takes to go on.
+     */
+    @GuardedBy("history")
+    private static long nextStreamTime;
+
+    /**
+     * Audio to hold back, or 0 to send all audio right away.
+     */
+    private static volatile int maxHeldBytes;
+    /**
+     * Audio a new connection gets at least at once. A Cast device needs more to still play the
+     * previous track until the next stream has enough audio to start.
+     */
+    private static volatile int burstBytes = BURST_BYTES;
+    /**
+     * How much of the audio queued so far already belongs to the next stream, or -1 if the current
+     * stream goes on.
+     */
+    private static final AtomicInteger nextStreamBytes = new AtomicInteger(-1);
+
+    /**
+     * Number of the current stream, which is part of its URL.
+     */
+    private static volatile int streamNumber;
 
     @Nullable
     private static volatile LocalHttpServer server;
@@ -135,14 +188,46 @@ final class LocalStreamServer {
         final AtomicLong sentBytes = new AtomicLong();
     }
 
+    /**
+     * Audio not sent yet.
+     */
+    private static final class HeldAudio {
+        private final ArrayDeque<byte[]> chunks = new ArrayDeque<>();
+        private int bytes;
+
+        void add(byte[] chunk) {
+            chunks.addLast(chunk);
+            bytes += chunk.length;
+        }
+
+        /**
+         * Sends the oldest audio until no more than this is left.
+         */
+        void send(int bytesLeft) {
+            while (bytes > bytesLeft) {
+                byte[] chunk = chunks.removeFirst();
+                final int excess = bytes - bytesLeft;
+                if (excess < chunk.length) {
+                    chunks.addFirst(Arrays.copyOfRange(chunk, excess, chunk.length));
+                    chunk = Arrays.copyOf(chunk, excess);
+                }
+                bytes -= chunk.length;
+                broadcast(chunk);
+            }
+        }
+    }
+
     private LocalStreamServer() {
     }
 
     /**
      * Starts the server on the network of the speaker.
      */
-    static synchronized void start(String speakerIp) throws IOException {
+    static synchronized void start(String speakerIp, boolean splitsStream, boolean largeBurst) throws IOException {
         stop();
+        maxHeldBytes = splitsStream ? toBytes(HELD_MILLIS) : 0;
+        burstBytes = BURST_BYTES + (largeBurst ? maxHeldBytes : 0);
+        nextStreamBytes.set(-1);
 
         LocalHttpServer httpServer = new LocalHttpServer(InetAddress.getByName(speakerIp), null,
                 "morphe-casting-stream", LocalStreamServer::handle);
@@ -169,6 +254,7 @@ final class LocalStreamServer {
             history.clear();
             historyStart = streamEnd = markPosition = 0;
             playFromMarkUntil = 0;
+            nextStreamUntil = 0;
         }
         latestClient = null;
         coverArt = null;
@@ -185,7 +271,37 @@ final class LocalStreamServer {
     @Nullable
     static String getStreamUrl() {
         LocalHttpServer httpServer = server;
-        return httpServer == null ? null : httpServer.getUrl(STREAM_PATH);
+        return httpServer == null ? null : httpServer.getUrl(getStreamPath());
+    }
+
+    private static String getStreamPath() {
+        return STREAM_PATH_PREFIX + streamNumber + STREAM_PATH_SUFFIX;
+    }
+
+    /**
+     * @return If the URL is that of the current stream or an earlier one, which the speaker still
+     *         plays for a few seconds after a track change.
+     */
+    static boolean isStreamUrl(String url) {
+        LocalHttpServer httpServer = server;
+        return httpServer != null && url.startsWith(httpServer.getUrl(STREAM_PATH_PREFIX));
+    }
+
+    /**
+     * Ends the current stream and starts a new one, with the URL {@link #getStreamUrl} returns
+     * from now on.
+     *
+     * @param writtenMillis How much of the audio queued so far already belongs to the new stream.
+     */
+    static void startNextStream(long writtenMillis) {
+        if (server != null) {
+            streamNumber++;
+            nextStreamBytes.set(toBytes(Math.max(0, writtenMillis)));
+        }
+    }
+
+    private static int toBytes(long millis) {
+        return toFrameBytes(millis * OUTPUT_BYTES_PER_SECOND / 1000);
     }
 
     /**
@@ -238,6 +354,7 @@ final class LocalStreamServer {
     static void playFromMark(long maxMillis) {
         synchronized (history) {
             playFromMarkUntil = SystemClock.elapsedRealtime() + PLAY_FROM_MARK_MILLIS;
+            nextStreamUntil = 0;
             playFromMarkMaxBytes = toFrameBytes(Math.max(BURST_BYTES,
                     maxMillis * OUTPUT_BYTES_PER_SECOND / 1000));
         }
@@ -258,6 +375,7 @@ final class LocalStreamServer {
 
         byte[] silence = new byte[SILENCE_CHUNK_BYTES];
         long lastAudioMillis = System.currentTimeMillis();
+        HeldAudio held = new HeldAudio();
 
         while (server == httpServer) {
             byte[] chunk;
@@ -270,15 +388,39 @@ final class LocalStreamServer {
 
             final long now = System.currentTimeMillis();
             if (chunk == START_MARK) {
+                held.send(0);
                 synchronized (history) {
                     markPosition = streamEnd;
                 }
             } else if (chunk != null) {
                 lastAudioMillis = now;
-                broadcast(chunk);
+                held.add(chunk);
             } else if (now - lastAudioMillis >= SILENCE_AFTER_MILLIS) {
-                broadcast(silence);
+                held.add(silence);
             }
+
+            final int nextBytes = nextStreamBytes.getAndSet(-1);
+            if (nextBytes >= 0) {
+                held.send(nextBytes);
+                endStream();
+            }
+            held.send(maxHeldBytes);
+        }
+    }
+
+    private static void endStream() {
+        Client[] targets;
+        synchronized (history) {
+            markPosition = streamEnd;
+            nextStreamStart = streamEnd;
+            nextStreamUntil = Long.MAX_VALUE;
+            nextStreamTime = SystemClock.elapsedRealtime();
+            targets = clients.toArray(new Client[0]);
+            // Audio queued from now on belongs to the next stream.
+            clients.clear();
+        }
+        for (Client client : targets) {
+            offerDroppingOldest(client.queue, STREAM_END);
         }
     }
 
@@ -302,7 +444,7 @@ final class LocalStreamServer {
             throws IOException {
         if (COVER_PATH.equals(request.path())) {
             sendCover(output);
-        } else if (STREAM_PATH.equals(request.path())) {
+        } else if (getStreamPath().equals(request.path())) {
             Process.setThreadPriority(Process.THREAD_PRIORITY_AUDIO);
             socket.setTcpNoDelay(true);
             socket.setSendBufferSize(SEND_BUFFER_BYTES);
@@ -312,6 +454,11 @@ final class LocalStreamServer {
             } catch (InterruptedException ex) {
                 Thread.currentThread().interrupt();
             }
+        } else if (request.path().startsWith(STREAM_PATH_PREFIX)) {
+            // The track was skipped before the speaker got to it. It goes on with the next stream.
+            writeHead(output, STATUS_OK, "Content-Type: audio/wav", "Cache-Control: no-cache, no-store");
+            output.write(wavHeader());
+            output.write(new byte[SILENCE_CHUNK_BYTES]);
         } else {
             writeHead(output, STATUS_NOT_FOUND);
         }
@@ -335,15 +482,28 @@ final class LocalStreamServer {
         }
 
         Client client = new Client();
+        final int clientStreamNumber = streamNumber;
+        final long connectTime = SystemClock.elapsedRealtime();
+        final boolean isNextStream;
         byte[][] burst;
         final long burstStart;
         final long burstEnd;
         long position;
         synchronized (history) {
-            final boolean fromMark = SystemClock.elapsedRealtime() < playFromMarkUntil;
-            final long firstByte = fromMark
-                    ? Math.max(markPosition, streamEnd - playFromMarkMaxBytes)
-                    : streamEnd - BURST_BYTES;
+            isNextStream = connectTime < nextStreamUntil;
+            final long firstByte;
+            if (isNextStream) {
+                nextStreamUntil = Math.min(nextStreamUntil, connectTime + PLAY_FROM_MARK_MILLIS);
+                firstByte = nextStreamStart;
+                final long waitedMillis = connectTime - nextStreamTime;
+                final long readyMillis = (streamEnd - firstByte) * 1000 / OUTPUT_BYTES_PER_SECOND;
+                Logger.printDebug(() -> "Speaker connected to the next track after " + waitedMillis
+                        + " ms, audio ready: " + readyMillis + " ms");
+            } else if (connectTime < playFromMarkUntil) {
+                firstByte = Math.max(markPosition, streamEnd - playFromMarkMaxBytes);
+            } else {
+                firstByte = streamEnd - BURST_BYTES;
+            }
             burstStart = Math.max(firstByte, historyStart);
             burstEnd = streamEnd;
             position = historyStart;
@@ -354,8 +514,9 @@ final class LocalStreamServer {
 
         try {
             output.write(wavHeader());
-            // Start with silence, so the speaker always gets a full burst.
-            final long silenceBytes = Math.max(0, BURST_BYTES - (burstEnd - burstStart));
+            // Start with silence, so the speaker always gets a full burst. Not between tracks, where
+            // the silence is heard and the speaker still plays the previous track.
+            final long silenceBytes = isNextStream ? 0 : Math.max(0, burstBytes - (burstEnd - burstStart));
             if (silenceBytes > 0) {
                 write(client, output, new byte[(int) silenceBytes], 0);
             }
@@ -374,6 +535,10 @@ final class LocalStreamServer {
                 if (chunk == null) {
                     return;
                 }
+                if (chunk == STREAM_END) {
+                    output.flush();
+                    return;
+                }
                 write(client, output, chunk, 0);
                 if (client.queue.isEmpty()) {
                     output.flush();
@@ -381,6 +546,14 @@ final class LocalStreamServer {
             }
         } finally {
             clients.remove(client);
+            if (isNextStream && SystemClock.elapsedRealtime() - connectTime < PLAY_FROM_MARK_MILLIS) {
+                synchronized (history) {
+                    // The speaker only looked at the stream, and connects again to play it.
+                    if (nextStreamUntil != 0 && clientStreamNumber == streamNumber) {
+                        nextStreamUntil = Long.MAX_VALUE;
+                    }
+                }
+            }
             if (latestClient == client) {
                 latestClient = null;
             }

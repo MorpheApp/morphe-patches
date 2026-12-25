@@ -24,6 +24,7 @@ import app.morphe.extension.music.patches.CrossfadePatch.PauseFadeDuration;
 import app.morphe.extension.music.patches.CrossfadePatch.SeekCrossfadeDuration;
 import app.morphe.extension.music.patches.PlaylistTrackTapPatch.TapAction;
 import app.morphe.extension.music.patches.animatedartwork.AnimatedArtworkPatch.ArtworkSource;
+import app.morphe.extension.music.patches.casting.TrackChange;
 import app.morphe.extension.music.patches.lyrics.ExportLyricsProvider;
 import app.morphe.extension.music.patches.lyrics.derive.AiProtocol;
 import app.morphe.extension.music.patches.lyrics.derive.CoverStyleConfig;
@@ -85,6 +86,9 @@ public class Settings extends SharedYouTubeSettings {
     // General
     public static final BooleanSetting PAUSE_WHEN_MUTED = new BooleanSetting("morphe_music_pause_when_muted", FALSE, true);
     public static final BooleanSetting CASTING = new BooleanSetting("morphe_music_casting", FALSE, true);
+    public static final EnumSetting<TrackChange> CASTING_UPNP_TRACK_CHANGE = new EnumSetting<>("morphe_music_casting_upnp_track_change", TrackChange.QUEUE, parent(CASTING));
+    public static final EnumSetting<TrackChange> CASTING_CAST_TRACK_CHANGE = new EnumSetting<>("morphe_music_casting_cast_track_change", TrackChange.QUEUE, parent(CASTING));
+    public static final IntegerSetting CASTING_TRACK_START_CORRECTION = new IntegerSetting("morphe_music_casting_track_start_correction", 0, parent(CASTING));
 
     // General (Layout)
     public static final EnumSetting<StartPage> CHANGE_START_PAGE = new EnumSetting<>("morphe_change_start_page", StartPage.DEFAULT, true);

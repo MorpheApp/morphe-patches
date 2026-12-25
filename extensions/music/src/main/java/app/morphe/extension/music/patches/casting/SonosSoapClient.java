@@ -76,6 +76,30 @@ final class SonosSoapClient {
         });
     }
 
+    /**
+     * Gives the speaker the stream to play once the current one ends. Blocks until it answers.
+     *
+     * @return If the speaker accepted the stream. Support for this action is optional in UPnP.
+     */
+    static boolean setNextStream(SonosDevice device, String streamUrl, @Nullable TrackInfo track) {
+        String setNextUri = "<u:SetNextAVTransportURI xmlns:u=\"" + AV_TRANSPORT + "\">"
+                + "<InstanceID>0</InstanceID>"
+                + "<NextURI>" + escapeXml(streamUrl) + "</NextURI>"
+                + "<NextURIMetaData>" + (track == null ? "" : escapeXml(didl(streamUrl, track)))
+                + "</NextURIMetaData>"
+                + "</u:SetNextAVTransportURI>";
+        try {
+            return executor.submit(() -> send(device.avTransportControlUrl(), AV_TRANSPORT,
+                    "SetNextAVTransportURI", setNextUri) != null).get();
+        } catch (ExecutionException ex) {
+            Logger.printException(() -> "setNextStream failure", ex);
+            return false;
+        } catch (InterruptedException ex) {
+            Thread.currentThread().interrupt();
+            return false;
+        }
+    }
+
     static void stop(SonosDevice device) {
         executor.execute(() -> send(device.avTransportControlUrl(), AV_TRANSPORT, "Stop",
                 "<u:Stop xmlns:u=\"" + AV_TRANSPORT + "\"><InstanceID>0</InstanceID></u:Stop>"));

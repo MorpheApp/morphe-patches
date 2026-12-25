@@ -18,6 +18,7 @@ import android.media.VolumeProvider;
 import android.media.session.MediaController;
 import android.media.session.MediaSession;
 import android.media.session.PlaybackState;
+import android.os.SystemClock;
 
 import androidx.annotation.GuardedBy;
 import androidx.annotation.Nullable;
@@ -37,6 +38,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.function.IntConsumer;
 
 import app.morphe.extension.music.patches.SmartLoudnessPatch;
+import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.cast.StreamingLocks;
@@ -98,11 +100,23 @@ final class SpeakerManager {
      * A position nearer the start is the start of a track, which is not a seek.
      */
     private static final long TRACK_START_MILLIS = 3000;
+    /**
+     * A track that ends earlier than this before its end was skipped.
+     */
+    private static final long TRACK_END_MILLIS = 3000;
+    /**
+     * How long before the metadata the playback state can already be that of the next track.
+     */
+    private static final long POSITION_JUMP_MILLIS = 2000;
 
     private static final ScheduledExecutorService pollExecutor = Executors.newSingleThreadScheduledExecutor();
 
     @Nullable
     private static volatile Speaker activeDevice;
+    /**
+     * How the active speaker changes tracks. A changed setting applies to the next connection.
+     */
+    private static volatile TrackChange trackChange = TrackChange.QUEUE;
     @Nullable
     private static ScheduledFuture<?> pollTask;
     /**
@@ -162,13 +176,23 @@ final class SpeakerManager {
     @Nullable
     private static volatile MediaMetadata metadata;
     /**
-     * Title and artist of the track the phone plays, to notice track changes. Only used on the thread
+     * Title and artist of the track the phone plays, to notice track changes. Only set on the thread
      * the app updates its media session on.
      */
     @Nullable
-    private static String playingTrackKey;
+    private static volatile String playingTrackKey;
+    /**
+     * When that track started, in {@link SystemClock#elapsedRealtime}.
+     */
+    private static volatile long trackChangeTime;
     @Nullable
     private static volatile PlaybackState playbackState;
+    /**
+     * When the playback last moved to another position, in {@link SystemClock#elapsedRealtime}, and
+     * the position it moved from.
+     */
+    private static volatile long positionJumpTime;
+    private static volatile long positionBeforeJump;
     /**
      * How far the speaker plays behind the stream, or -1 if not known yet.
      */
@@ -185,6 +209,12 @@ final class SpeakerManager {
      */
     @Nullable
     private static WeakReference<AudioTrack> streamedTrack;
+    /**
+     * When that track was first written to, in {@link SystemClock#elapsedRealtime}, and how much was
+     * written since. The player makes a new one after a skip. Guarded by {@link #retiredTracks}.
+     */
+    private static long streamedTrackTime;
+    private static long streamedFrames;
     /**
      * Tracks that were streamed before the current one. A crossfade keeps writing to the outgoing
      * track for a while, and only the incoming one is streamed.
@@ -233,7 +263,9 @@ final class SpeakerManager {
         }
 
         try {
-            LocalStreamServer.start(device.ip());
+            trackChange = device.trackChange();
+            LocalStreamServer.start(device.ip(), trackChange.splitsStream(),
+                    !device.loadsEachTrack() && trackChange == TrackChange.QUEUE);
         } catch (IOException ex) {
             Logger.printInfo(() -> "Could not start the stream server", ex);
             Utils.showToastLong(str("morphe_music_casting_connection_failed", device.name()));
@@ -255,6 +287,7 @@ final class SpeakerManager {
         streamingLocks.acquire(WAKE_LOCK_TIMEOUT_MILLIS);
         locks = streamingLocks;
         syncSessionPlayback();
+        CastingPatch.refreshCastButtons();
 
         sendTrack();
         // Read the volume now, as the volume keys do nothing until it is known.
@@ -319,6 +352,7 @@ final class SpeakerManager {
         }
         pollExecutor.execute(SpeakerManager::cancelReload);
         LocalStreamServer.stop();
+        CastingPatch.refreshCastButtons();
         StreamingLocks streamingLocks = locks;
         if (streamingLocks != null) {
             locks = null;
@@ -451,6 +485,8 @@ final class SpeakerManager {
                     retiredTracks.put(current, Boolean.TRUE);
                 }
                 streamedTrack = new WeakReference<>(track);
+                streamedTrackTime = SystemClock.elapsedRealtime();
+                streamedFrames = 0;
                 converter.reset();
                 Logger.printDebug(() -> "Streaming track with encoding: " + track.getAudioFormat()
                         + " channels: " + track.getChannelCount() + " sample rate: " + track.getSampleRate());
@@ -459,6 +495,7 @@ final class SpeakerManager {
             byte[] converted = converter.convert(audio, track.getAudioFormat(),
                     track.getChannelCount(), track.getSampleRate());
             if (converted != null) {
+                streamedFrames += converted.length / PcmConverter.OUTPUT_BYTES_PER_FRAME;
                 LocalStreamServer.offer(converted);
             }
         }
@@ -475,18 +512,126 @@ final class SpeakerManager {
             return;
         }
 
+        MediaMetadata previousMetadata = metadata;
         metadata = newMetadata;
         String trackKey = getTitle(newMetadata) + '\n' + getArtist(newMetadata);
-        if (trackKey.equals(playingTrackKey)) {
+        final boolean isTrackChange = !trackKey.equals(playingTrackKey);
+        final boolean isSkip = isTrackChange && isBeforeEnd(previousMetadata);
+        playingTrackKey = trackKey;
+        if (isTrackChange) {
+            trackChangeTime = SystemClock.elapsedRealtime();
+            positionJumpTime = 0;
+        }
+        Speaker device = activeDevice;
+        if (device == null) {
             return;
         }
-        playingTrackKey = trackKey;
-        Speaker device = activeDevice;
-        if (device != null && device.loadsEachTrack()) {
-            // The speaker plays the end of the previous track from its buffer first.
-            LocalStreamServer.markStart();
-            final long lag = Math.max(0, speakerLagMillis);
-            scheduleReload(lag, lag, null);
+        if (!isTrackChange) {
+            // The app can set the cover after the title.
+            if (trackChange != TrackChange.CONTINUOUS && getCoverBitmap(newMetadata) != null) {
+                pollExecutor.execute(() -> {
+                    try {
+                        updateCoverArt(newMetadata);
+                    } catch (Exception ex) {
+                        Logger.printException(() -> "Cover update failure", ex);
+                    }
+                });
+            }
+            return;
+        }
+        final long lag = Math.max(0, speakerLagMillis);
+        if (trackChange == TrackChange.CONTINUOUS) {
+            if (device.loadsEachTrack()) {
+                LocalStreamServer.markStart();
+                scheduleReload(lag, lag, null);
+            }
+            return;
+        }
+        if (isSkip) {
+            // The speaker does not play the rest of the skipped track.
+            LocalStreamServer.startNextStream(getWrittenAfterSkipMillis());
+            scheduleReload(SEEK_RELOAD_DELAY_MILLIS, LocalStreamServer.HISTORY_MILLIS, null);
+            return;
+        }
+        final long writtenMillis = Math.min(LocalStreamServer.HELD_MILLIS,
+                getUnplayedMillis() + Settings.CASTING_TRACK_START_CORRECTION.get());
+        LocalStreamServer.startNextStream(writtenMillis);
+        // The end of the previous track that was held back is now sent at once.
+        final long loadDelay = lag + LocalStreamServer.HELD_MILLIS - writtenMillis;
+        if (trackChange == TrackChange.LOAD) {
+            scheduleReload(loadDelay, LocalStreamServer.HISTORY_MILLIS, null);
+            return;
+        }
+        String url = LocalStreamServer.getStreamUrl();
+        final long changeTime = SystemClock.elapsedRealtime();
+        pollExecutor.execute(() -> playNextTrack(device, url, changeTime + loadDelay));
+    }
+
+    /**
+     * @return How much audio the app wrote that the phone did not play yet. The app keeps the buffer
+     *         of the track full.
+     */
+    private static long getUnplayedMillis() {
+        synchronized (retiredTracks) {
+            AudioTrack track = (streamedTrack == null) ? null : streamedTrack.get();
+            if (track == null || track.getState() != AudioTrack.STATE_INITIALIZED) {
+                return 0;
+            }
+            return track.getBufferSizeInFrames() * 1000L / track.getSampleRate();
+        }
+    }
+
+    /**
+     * @return How much audio of the next track the app already wrote after a skip.
+     */
+    private static long getWrittenAfterSkipMillis() {
+        synchronized (retiredTracks) {
+            return SystemClock.elapsedRealtime() - streamedTrackTime > POSITION_JUMP_MILLIS
+                    ? 0
+                    : Math.min(LocalStreamServer.HELD_MILLIS,
+                    streamedFrames * 1000 / PcmConverter.OUTPUT_SAMPLE_RATE);
+        }
+    }
+
+    /**
+     * @return If the playback was not at the end of the track when the next one started.
+     */
+    private static boolean isBeforeEnd(@Nullable MediaMetadata previousMetadata) {
+        PlaybackState state = playbackState;
+        final long duration = (previousMetadata == null)
+                ? 0
+                : previousMetadata.getLong(MediaMetadata.METADATA_KEY_DURATION);
+        if (state == null || duration <= 0) {
+            return false;
+        }
+        final long now = SystemClock.elapsedRealtime();
+        final long position = now - positionJumpTime < POSITION_JUMP_MILLIS
+                ? positionBeforeJump
+                : getPosition(state, now);
+        return position < duration - TRACK_END_MILLIS;
+    }
+
+    /**
+     * Gives the speaker the stream of the next track, while it plays the end of the previous track
+     * from its buffer.
+     */
+    private static void playNextTrack(Speaker device, @Nullable String url, long loadTime) {
+        try {
+            // Skipping several tracks starts several streams, of which only the last has audio.
+            if (device != activeDevice || url == null || !url.equals(LocalStreamServer.getStreamUrl())) {
+                return;
+            }
+            if (disconnectIfTakenOver(device)) {
+                return;
+            }
+            cancelReload();
+            resetLag();
+            if (!device.playNextStream(url, getTrack())) {
+                Logger.printInfo(() -> "Loading the next track, as it could not be queued on " + device);
+                scheduleReload(Math.max(0, loadTime - SystemClock.elapsedRealtime()), LocalStreamServer.HISTORY_MILLIS, null);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "playNextTrack failure", ex);
         }
     }
 
@@ -496,6 +641,15 @@ final class SpeakerManager {
     static void onPlaybackState(PlaybackState state) {
         PlaybackState previous = playbackState;
         playbackState = state;
+        if (previous != null && !isAt(state, previous)) {
+            final long now = SystemClock.elapsedRealtime();
+            final long position = getPosition(previous, state.getLastPositionUpdateTime());
+            // The position can jump back and forth around a track change.
+            positionBeforeJump = now - positionJumpTime < POSITION_JUMP_MILLIS
+                    ? Math.max(positionBeforeJump, position)
+                    : position;
+            positionJumpTime = now;
+        }
         // Another queue item is a track change, which the metadata handles.
         if (!isConnected() || previous == null || state.getPosition() < TRACK_START_MILLIS
                 || state.getActiveQueueItemId() != previous.getActiveQueueItemId()
@@ -516,11 +670,18 @@ final class SpeakerManager {
         if (state.getActiveQueueItemId() != earlier.getActiveQueueItemId()) {
             return false;
         }
-        final long elapsed = earlier.getState() == PlaybackState.STATE_PLAYING
-                ? (long) ((state.getLastPositionUpdateTime() - earlier.getLastPositionUpdateTime())
-                * earlier.getPlaybackSpeed())
+        return Math.abs(state.getPosition() - getPosition(earlier, state.getLastPositionUpdateTime()))
+                <= SEEK_TOLERANCE_MILLIS;
+    }
+
+    /**
+     * @return The position at the time, if the playback continues from the state.
+     */
+    private static long getPosition(PlaybackState state, long time) {
+        final long elapsed = state.getState() == PlaybackState.STATE_PLAYING
+                ? (long) ((time - state.getLastPositionUpdateTime()) * state.getPlaybackSpeed())
                 : 0;
-        return Math.abs(state.getPosition() - (earlier.getPosition() + elapsed)) <= SEEK_TOLERANCE_MILLIS;
+        return state.getPosition() + elapsed;
     }
 
     /**
@@ -585,20 +746,35 @@ final class SpeakerManager {
             return;
         }
 
-        MediaMetadata currentMetadata = metadata;
-        TrackInfo track = null;
-        if (currentMetadata != null) {
-            String title = getTitle(currentMetadata);
-            String metadataArtist = getArtist(currentMetadata);
-            String artist = (metadataArtist != null) ? metadataArtist : "";
-            track = new TrackInfo(title, artist, getAlbumArtUrl(currentMetadata));
-        }
+        device.playStream(url, getTrack());
+    }
 
-        device.playStream(url, track);
+    @Nullable
+    private static TrackInfo getTrack() {
+        MediaMetadata currentMetadata = metadata;
+        if (currentMetadata == null) {
+            return null;
+        }
+        String artist = getArtist(currentMetadata);
+        return new TrackInfo(getTitle(currentMetadata), (artist != null) ? artist : "",
+                getAlbumArtUrl(currentMetadata), getRemainingMillis(currentMetadata) / 1000d);
+    }
+
+    private static long getRemainingMillis(MediaMetadata metadata) {
+        if (trackChange != TrackChange.QUEUE) {
+            return 0;
+        }
+        final long duration = metadata.getLong(MediaMetadata.METADATA_KEY_DURATION);
+        PlaybackState state = playbackState;
+        // An earlier position is still that of the previous track.
+        final long position = (state != null && state.getLastPositionUpdateTime() >= trackChangeTime)
+                ? getPosition(state, SystemClock.elapsedRealtime())
+                : 0;
+        return Math.max(0, duration - position);
     }
 
     /**
-     * @return The URL of the cover, or null if the track has none.
+     * @return The URL of the cover, or null if the stream server is stopped.
      */
     @Nullable
     private static String getAlbumArtUrl(MediaMetadata metadata) {
@@ -610,19 +786,30 @@ final class SpeakerManager {
         }
 
         // The app usually gives the cover as a bitmap, which the stream server then serves.
+        // The URL is also given without a cover, as the app can set it before the speaker loads it.
+        updateCoverArt(metadata);
+        return LocalStreamServer.getCoverUrl(++coverVersion);
+    }
+
+    @Nullable
+    private static Bitmap getCoverBitmap(MediaMetadata metadata) {
         Bitmap bitmap = metadata.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART);
         if (bitmap == null) {
             bitmap = metadata.getBitmap(MediaMetadata.METADATA_KEY_ART);
         }
-        if (bitmap == null || bitmap.isRecycled()) {
+        return (bitmap == null || bitmap.isRecycled()) ? null : bitmap;
+    }
+
+    private static synchronized void updateCoverArt(MediaMetadata metadata) {
+        Bitmap bitmap = getCoverBitmap(metadata);
+        if (bitmap == null) {
             LocalStreamServer.setCoverArt(null);
-            return null;
+            return;
         }
 
         ByteArrayOutputStream jpeg = new ByteArrayOutputStream();
         bitmap.compress(Bitmap.CompressFormat.JPEG, COVER_JPEG_QUALITY, jpeg);
         LocalStreamServer.setCoverArt(jpeg.toByteArray());
-        return LocalStreamServer.getCoverUrl(++coverVersion);
     }
 
     /**
@@ -644,11 +831,10 @@ final class SpeakerManager {
      * @return If another app plays on the speaker, which then disconnects on the main thread.
      */
     private static boolean disconnectIfTakenOver(Speaker device) {
-        String url = LocalStreamServer.getStreamUrl();
-        if (url == null) {
+        if (LocalStreamServer.getStreamUrl() == null) {
             return false;
         }
-        Speaker.Source source = device.getSource(url);
+        Speaker.Source source = device.getSource();
         if (source == Speaker.Source.STREAM) {
             streamSeen = true;
             return false;
