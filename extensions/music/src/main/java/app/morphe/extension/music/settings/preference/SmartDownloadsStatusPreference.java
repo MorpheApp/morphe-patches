@@ -7,17 +7,15 @@
 
 package app.morphe.extension.music.settings.preference;
 
-import android.app.Activity;
 import android.content.Context;
-import android.content.ContextWrapper;
 import android.util.AttributeSet;
-
-import androidx.annotation.Nullable;
 
 import app.morphe.extension.music.patches.smartdownloads.SmartDownloadsDashboard;
 import app.morphe.extension.music.patches.smartdownloads.SmartDownloadsManager;
-import app.morphe.extension.shared.Utils;
 
+/**
+ * Shows the totals of Smart downloads, and opens its dashboard.
+ */
 @SuppressWarnings({"deprecation", "unused"})
 public class SmartDownloadsStatusPreference extends SmartDownloadsPreference {
 
@@ -27,28 +25,12 @@ public class SmartDownloadsStatusPreference extends SmartDownloadsPreference {
 
     @Override
     protected void onSmartDownloadsEnabled() {
-        SmartDownloadsManager manager = SmartDownloadsManager.getInstance();
-        manager.resumePendingQueue();
-        setSummary(manager.getStatusSummary());
+        setSummary(SmartDownloadsManager.getInstance().getStatusSummary());
     }
 
     @Override
     protected void onClick() {
         super.onClick();
-        setSummary(SmartDownloadsManager.getInstance().getStatusSummary());
-        Activity activity = unwrapActivity(getContext());
-        if (activity == null) activity = Utils.getActivity();
-        if (activity != null && !activity.isFinishing() && !activity.isDestroyed()) {
-            SmartDownloadsDashboard.show(activity);
-        }
-    }
-
-    @Nullable
-    private static Activity unwrapActivity(@Nullable Context context) {
-        while (context instanceof ContextWrapper wrapper) {
-            if (context instanceof Activity activity) return activity;
-            context = wrapper.getBaseContext();
-        }
-        return null;
+        SmartDownloadsDashboard.show(getContext(), this::onSmartDownloadsEnabled);
     }
 }

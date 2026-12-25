@@ -32,6 +32,7 @@ import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPrefer
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.seekBarPreference
+import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private const val EXTENSION_CLASS =
@@ -53,8 +54,6 @@ private val smartDownloadsResourcePatch = patch {
                 sorting = Sorting.UNSORTED,
                 preferences = setOf(
                     SwitchPreference("morphe_music_smart_downloads", summary = true),
-                    SwitchPreference("morphe_music_smart_downloads_toolbar_launcher", summary = true),
-                    SwitchPreference("morphe_music_smart_downloads_taste_ai", summary = true),
                     NonInteractivePreference(
                         key = "morphe_music_smart_downloads_status",
                         tag = "app.morphe.extension.music.settings.preference.SmartDownloadsStatusPreference",
@@ -64,6 +63,8 @@ private val smartDownloadsResourcePatch = patch {
                     SwitchPreference("morphe_music_smart_downloads_wifi_only", summary = true),
                     SwitchPreference("morphe_music_smart_downloads_like_boost", summary = true),
                     SwitchPreference("morphe_music_smart_downloads_battery_guard", summary = true),
+                    SwitchPreference("morphe_music_smart_downloads_recommendations", summary = true),
+                    SwitchPreference("morphe_music_smart_downloads_toolbar_button", summary = true),
                     PreferenceCategory(
                         key = "morphe_music_smart_downloads_storage_category",
                         sorting = Sorting.UNSORTED,
@@ -108,6 +109,8 @@ val smartDownloadsPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
 
     execute {
+        setExtensionIsPatchIncluded(EXTENSION_CLASS)
+
         // Counts the plays of the songs.
         musicVideoTimeHook(EXTENSION_CLASS, "onVideoTimeUpdate")
 
@@ -151,9 +154,10 @@ val smartDownloadsPatch = patch(
 
         // Top app bar launcher icon (positioned to the left of the notification icon).
         addToolbarButton(
-            menuItemId = "morphe_music_smart_downloads_toolbar_button",
-            titleString = "morphe_music_smart_downloads_toolbar_title",
-            extensionMethod = "$TOOLBAR_BUTTON_CLASS->onMenuCreated(Landroid/view/Menu;)V"
+            "morphe_smart_downloads_menu_item",
+            "morphe_music_smart_downloads_dashboard_title",
+            "$TOOLBAR_BUTTON_CLASS->showToolbarButton(Landroid/view/Menu;)V",
+            first = true
         )
     }
 }

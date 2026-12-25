@@ -7,142 +7,124 @@
 
 package app.morphe.extension.music.patches.smartdownloads;
 
-import android.util.AtomicFile;
-
 import androidx.annotation.Nullable;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.File;
-import java.io.FileOutputStream;
-import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.utils.AtomicFiles;
+import app.morphe.extension.shared.utils.JsonUtils;
+import app.morphe.extension.shared.utils.StreamUtils;
 
 /**
- * Persists Smart Taste AI feedback separately from {@link SmartDownloadStore}.
+ * The answers of the user to the recommendations, saved next to the tracks of {@link SmartDownloadStore}.
  */
-public final class SmartRecommendationFeedback {
+final class SmartRecommendationFeedback {
 
-    private static final String DIR_NAME = "SmartDownloads";
     private static final String FEEDBACK_FILE = "taste_feedback.json";
-    private static final double ACCEPT_BOOST = 0.25;
-    private static final double NOT_THIS_TYPE_PENALTY = -0.60;
 
-    private final Set<String> rejectedVideoIds = new HashSet<>();
-    private final Set<String> acceptedVideoIds = new HashSet<>();
+    private static final double DOWNLOADED_BIAS = 0.25;
+    private static final double LESS_LIKE_THIS_BIAS = -0.6;
+    private static final double LESS_LIKE_THIS_SEED_BIAS = -0.3;
+    private static final double MIN_BIAS = -0.85;
+    private static final double MAX_BIAS = 1.5;
+
+    private final Set<String> hiddenVideoIds = new HashSet<>();
+    /**
+     * How much more or less the songs of an artist are recommended, by {@link SmartTasteProfile#artistKey}.
+     */
     private final Map<String, Double> artistBias = new HashMap<>();
     private boolean loaded;
 
-    private synchronized void ensureLoaded() {
+    synchronized boolean isHidden(String videoId) {
+        ensureLoaded();
+        return hiddenVideoIds.contains(videoId);
+    }
+
+    synchronized double getArtistBias(String artistKey) {
+        ensureLoaded();
+        return artistBias.getOrDefault(artistKey, 0.0);
+    }
+
+    synchronized void onDownloaded(SmartRecommendation recommendation) {
+        ensureLoaded();
+        changeBias(recommendation.artist(), DOWNLOADED_BIAS);
+        save();
+    }
+
+    /**
+     * @param lessLikeThis If fewer songs of the same artists are recommended too.
+     */
+    synchronized void onHidden(SmartRecommendation recommendation, boolean lessLikeThis) {
+        ensureLoaded();
+        hiddenVideoIds.add(recommendation.videoId());
+        if (lessLikeThis) {
+            String artist = recommendation.artist();
+            String seedArtist = recommendation.seedArtist();
+            changeBias(artist, LESS_LIKE_THIS_BIAS);
+            if (!SmartTasteProfile.artistKey(seedArtist).equals(SmartTasteProfile.artistKey(artist))) {
+                changeBias(seedArtist, LESS_LIKE_THIS_SEED_BIAS);
+            }
+        }
+        save();
+    }
+
+    synchronized void reset() {
+        ensureLoaded();
+        hiddenVideoIds.clear();
+        artistBias.clear();
+        save();
+    }
+
+    private void changeBias(String artist, double change) {
+        String key = SmartTasteProfile.artistKey(artist);
+        if (key.isEmpty()) return;
+        final double bias = artistBias.getOrDefault(key, 0.0) + change;
+        artistBias.put(key, Math.max(MIN_BIAS, Math.min(MAX_BIAS, bias)));
+    }
+
+    private void ensureLoaded() {
         if (loaded) return;
         loaded = true;
-        AtomicFile file = feedbackFile();
-        if (file == null || !file.getBaseFile().exists()) return;
+        File file = feedbackFile();
+        if (file == null || !file.exists()) return;
         try {
-            String raw = new String(file.readFully(), StandardCharsets.UTF_8);
-            if (raw.isBlank()) return;
-            JSONObject root = new JSONObject(raw);
-            readSet(root.optJSONArray("rejected"), rejectedVideoIds);
-            readSet(root.optJSONArray("accepted"), acceptedVideoIds);
-            JSONObject biasObj = root.optJSONObject("artistBias");
-            if (biasObj != null) {
-                Iterator<String> keys = biasObj.keys();
-                while (keys.hasNext()) {
-                    String key = keys.next();
-                    artistBias.put(key, biasObj.optDouble(key, 0.0));
-                }
+            JSONObject json = new JSONObject(StreamUtils.readText(file));
+            hiddenVideoIds.addAll(JsonUtils.strings(json.optJSONArray("hidden")));
+            JSONObject bias = json.getJSONObject("artistBias");
+            for (Iterator<String> keys = bias.keys(); keys.hasNext(); ) {
+                String key = keys.next();
+                artistBias.put(key, bias.getDouble(key));
             }
         } catch (Exception ex) {
-            Logger.printException(() -> "SmartRecommendationFeedback: load failed", ex);
+            Logger.printException(() -> "Could not read: " + FEEDBACK_FILE, ex);
         }
     }
 
-    public synchronized boolean isRejected(String videoId) { ensureLoaded(); return rejectedVideoIds.contains(videoId); }
-    public synchronized boolean isAccepted(String videoId) { ensureLoaded(); return acceptedVideoIds.contains(videoId); }
-
-    public synchronized double getArtistBias(@Nullable String artist) {
-        ensureLoaded();
-        if (artist == null || artist.isBlank()) return 0.0;
-        Double val = artistBias.get(normalize(artist));
-        return val != null ? val : 0.0;
-    }
-
-    public synchronized void recordAccepted(SmartRecommendation rec) {
-        ensureLoaded();
-        rejectedVideoIds.remove(rec.videoId);
-        acceptedVideoIds.add(rec.videoId);
-        adjustArtistBiasLocked(rec.artist, ACCEPT_BOOST);
-        saveLocked();
-    }
-
-    public synchronized void recordRejected(SmartRecommendation rec, boolean notThisType) {
-        ensureLoaded();
-        rejectedVideoIds.add(rec.videoId);
-        if (notThisType) {
-            adjustArtistBiasLocked(rec.artist, NOT_THIS_TYPE_PENALTY);
-            if (!rec.seedArtist.isEmpty() && !rec.seedArtist.equalsIgnoreCase(rec.artist)) {
-                adjustArtistBiasLocked(rec.seedArtist, NOT_THIS_TYPE_PENALTY * 0.5);
-            }
-        }
-        saveLocked();
-    }
-
-    public synchronized void reset() {
-        ensureLoaded();
-        rejectedVideoIds.clear();
-        acceptedVideoIds.clear();
-        artistBias.clear();
-        saveLocked();
-    }
-
-    private void adjustArtistBiasLocked(@Nullable String artist, double delta) {
-        if (artist == null || artist.isBlank()) return;
-        String key = normalize(artist);
-        double updated = Math.max(-0.85, Math.min(1.50, artistBias.getOrDefault(key, 0.0) + delta));
-        artistBias.put(key, updated);
-    }
-
-    static String normalize(String text) { return text.trim().toLowerCase(Locale.ROOT); }
-
-    private static void readSet(@Nullable JSONArray arr, Set<String> out) {
-        if (arr == null) return;
-        for (int i = 0; i < arr.length(); i++) {
-            String id = arr.optString(i, "");
-            if (!id.isEmpty()) out.add(id);
-        }
-    }
-
-    private void saveLocked() {
-        AtomicFile file = feedbackFile();
+    private void save() {
+        File file = feedbackFile();
         if (file == null) return;
-        FileOutputStream out = null;
         try {
-            JSONObject root = new JSONObject()
-                    .put("rejected", new JSONArray(rejectedVideoIds))
-                    .put("accepted", new JSONArray(acceptedVideoIds))
-                    .put("artistBias", new JSONObject(artistBias));
-            out = file.startWrite();
-            out.write(root.toString().getBytes(StandardCharsets.UTF_8));
-            file.finishWrite(out);
+            AtomicFiles.writeText(file, new JSONObject()
+                    .put("hidden", new JSONArray(hiddenVideoIds))
+                    .put("artistBias", new JSONObject(artistBias))
+                    .toString());
         } catch (Exception ex) {
-            if (out != null) file.failWrite(out);
-            Logger.printException(() -> "SmartRecommendationFeedback: save failed", ex);
+            Logger.printException(() -> "Could not write: " + FEEDBACK_FILE, ex);
         }
     }
 
     @Nullable
-    private static AtomicFile feedbackFile() {
-        if (Utils.getContext() == null) return null;
-        File dir = new File(Utils.getContext().getFilesDir(), DIR_NAME);
-        return (!dir.exists() && !dir.mkdirs()) ? null : new AtomicFile(new File(dir, FEEDBACK_FILE));
+    private static File feedbackFile() {
+        File dir = SmartDownloadStore.storeDirectory();
+        return dir == null ? null : new File(dir, FEEDBACK_FILE);
     }
 }

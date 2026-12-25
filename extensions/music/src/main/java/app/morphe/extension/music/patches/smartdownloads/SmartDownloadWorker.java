@@ -30,6 +30,10 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.OfflineVideoExporter;
 
+/**
+ * Downloads the queued songs one at a time, highest priority first, with a pause between downloads.
+ * Runs on the background thread of {@link SmartDownloadsManager}.
+ */
 public final class SmartDownloadWorker {
 
     private static final long INITIAL_DISPATCH_DELAY_MS = 500;
@@ -38,12 +42,27 @@ public final class SmartDownloadWorker {
     private static final int MIN_BATTERY_PERCENT = 15;
     private static final long MIN_DEVICE_FREE_BYTES = 500L * 1024 * 1024;
     private static final int MAX_ATTEMPTS = 3;
+    /**
+     * Delays of the checks if the app finished a download. If it's not finished after the last check,
+     * the song stays downloading and the next maintenance finds it once the app finished it.
+     */
     private static final long[] VERIFY_DELAYS_SECONDS = {5, 10, 15, 25, 35, 45};
 
     private static final Comparator<QueueItem> QUEUE_ORDER = Comparator
             .comparingInt((QueueItem item) -> item.priority).reversed()
             .thenComparing(Comparator.comparingDouble((QueueItem item) -> item.score).reversed())
             .thenComparingLong(item -> item.enqueuedAtMs);
+
+    /**
+     * If the queued songs can be downloaded now, or what they wait for.
+     */
+    enum QueueStatus {
+        READY,
+        TURNED_OFF,
+        WAITING_FOR_WIFI,
+        BATTERY_LOW,
+        STORAGE_LOW
+    }
 
     public static final class QueueItem {
         public final String videoId;
@@ -63,6 +82,9 @@ public final class SmartDownloadWorker {
     private final List<QueueItem> queue = new ArrayList<>();
     private final SmartDownloadsManager manager;
     private final ScheduledExecutorService executor;
+    /**
+     * If the next download is scheduled. Only used on the thread of the executor.
+     */
     private boolean scheduled;
 
     SmartDownloadWorker(SmartDownloadsManager manager, ScheduledExecutorService executor) {
@@ -82,13 +104,8 @@ public final class SmartDownloadWorker {
             }
             queue.sort(QUEUE_ORDER);
         }
+        SmartDownloadsToolbarButton.update();
         executor.execute(() -> scheduleNext(INITIAL_DISPATCH_DELAY_MS));
-    }
-
-    void resumeIfNeeded() {
-        if (getPendingCount() > 0 && Settings.SMART_DOWNLOADS.get()) {
-            executor.execute(() -> scheduleNext(INITIAL_DISPATCH_DELAY_MS));
-        }
     }
 
     void reprioritize(SmartDownloadStore store, int playThreshold) {
@@ -106,39 +123,59 @@ public final class SmartDownloadWorker {
     }
 
     void removeFromQueue(String videoId) {
-        synchronized (queue) { queue.removeIf(item -> item.videoId.equals(videoId)); }
+        synchronized (queue) {
+            queue.removeIf(item -> item.videoId.equals(videoId));
+        }
+        SmartDownloadsToolbarButton.update();
     }
 
     void clearQueue() {
-        synchronized (queue) { queue.clear(); }
+        synchronized (queue) {
+            queue.clear();
+        }
+        SmartDownloadsToolbarButton.update();
     }
 
     int getPendingCount() {
-        synchronized (queue) { return queue.size(); }
+        synchronized (queue) {
+            return queue.size();
+        }
     }
 
     List<QueueItem> getPendingSnapshot() {
-        synchronized (queue) { return new ArrayList<>(queue); }
+        synchronized (queue) {
+            return new ArrayList<>(queue);
+        }
     }
 
     @Nullable
     private QueueItem findLocked(String videoId) {
-        for (QueueItem item : queue) if (item.videoId.equals(videoId)) return item;
+        for (QueueItem item : queue) {
+            if (item.videoId.equals(videoId)) return item;
+        }
         return null;
     }
 
+    /**
+     * Continues with the queue after Smart downloads was turned off and on again.
+     */
+    void resume() {
+        if (getPendingCount() > 0) {
+            executor.execute(() -> scheduleNext(INITIAL_DISPATCH_DELAY_MS));
+        }
+    }
+
     private void scheduleNext(long delayMs) {
-        if (scheduled || getPendingCount() == 0 || !Settings.SMART_DOWNLOADS.get()) return;
+        if (scheduled || getPendingCount() == 0) return;
         scheduled = true;
         executor.schedule(this::processNext, delayMs, TimeUnit.MILLISECONDS);
     }
 
     private void processNext() {
         scheduled = false;
-        if (!Settings.SMART_DOWNLOADS.get()) return;
-        if ((Settings.SMART_DOWNLOADS_WIFI_ONLY.get() && !isOnUnmeteredWifi())
-                || (Settings.SMART_DOWNLOADS_BATTERY_GUARD.get() && isBatteryLow())
-                || getAvailableDeviceBytes() < MIN_DEVICE_FREE_BYTES) {
+        QueueStatus status = getQueueStatus();
+        if (status == QueueStatus.TURNED_OFF) return;
+        if (status != QueueStatus.READY) {
             scheduleNext(RETRY_GUARD_DELAY_MS);
             return;
         }
@@ -164,6 +201,8 @@ public final class SmartDownloadWorker {
             Logger.printException(() -> "processNext failure: " + item.videoId, ex);
             retryLater(item, ex.getClass().getSimpleName());
         }
+
+        SmartDownloadsToolbarButton.update();
         scheduleNext(DELAY_BETWEEN_DOWNLOADS_MS);
     }
 
@@ -174,8 +213,11 @@ public final class SmartDownloadWorker {
         }
         executor.schedule(() -> {
             try {
-                if (OfflineVideoExporter.isExportable(videoId)) manager.onTrackDownloadVerified(videoId);
-                else scheduleVerify(videoId, step + 1);
+                if (OfflineVideoExporter.isExportable(videoId)) {
+                    manager.onTrackDownloadVerified(videoId);
+                } else {
+                    scheduleVerify(videoId, step + 1);
+                }
             } catch (Exception ex) {
                 Logger.printException(() -> "scheduleVerify failure: " + videoId, ex);
             }
@@ -187,7 +229,18 @@ public final class SmartDownloadWorker {
             manager.onTrackDownloadFailed(item.videoId, reason);
             return;
         }
-        synchronized (queue) { queue.add(item); queue.sort(QUEUE_ORDER); }
+        synchronized (queue) {
+            queue.add(item);
+            queue.sort(QUEUE_ORDER);
+        }
+    }
+
+    static QueueStatus getQueueStatus() {
+        if (!Settings.SMART_DOWNLOADS.get()) return QueueStatus.TURNED_OFF;
+        if (Settings.SMART_DOWNLOADS_WIFI_ONLY.get() && !isOnUnmeteredWifi()) return QueueStatus.WAITING_FOR_WIFI;
+        if (Settings.SMART_DOWNLOADS_BATTERY_GUARD.get() && isBatteryLow()) return QueueStatus.BATTERY_LOW;
+        if (getAvailableDeviceBytes() < MIN_DEVICE_FREE_BYTES) return QueueStatus.STORAGE_LOW;
+        return QueueStatus.READY;
     }
 
     @SuppressLint("MissingPermission")
@@ -196,18 +249,28 @@ public final class SmartDownloadWorker {
         ConnectivityManager manager = context.getSystemService(ConnectivityManager.class);
         Network network = manager.getActiveNetwork();
         if (network == null) return false;
-        NetworkCapabilities caps = manager.getNetworkCapabilities(network);
-        return caps != null && caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)
-                && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED);
+        NetworkCapabilities capabilities = manager.getNetworkCapabilities(network);
+        return capabilities != null
+                && capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)
+                && capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED);
     }
 
     private static boolean isBatteryLow() {
         BatteryManager battery = Utils.getContext().getSystemService(BatteryManager.class);
-        int percent = battery.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY);
+        // The capacity is not a positive number if the device does not report it.
+        final int percent = battery.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY);
         return !battery.isCharging() && percent > 0 && percent < MIN_BATTERY_PERCENT;
     }
 
     static long getAvailableDeviceBytes() {
-        return new StatFs(Utils.getContext().getFilesDir().getAbsolutePath()).getAvailableBytes();
+        return getStorage().getAvailableBytes();
+    }
+
+    static long getTotalDeviceBytes() {
+        return getStorage().getTotalBytes();
+    }
+
+    private static StatFs getStorage() {
+        return new StatFs(Utils.getContext().getFilesDir().getAbsolutePath());
     }
 }
