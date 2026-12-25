@@ -62,6 +62,10 @@ class SpectrogramTrack {
 
     // Used only by the main thread.
     private final AudioTimestamp timestamp = new AudioTimestamp();
+    /** When the track was last seen not playing. A timestamp from before that is out of date. */
+    private long notPlayingNanos = Long.MIN_VALUE;
+    /** Seconds the audio output was behind the head position, at the last usable timestamp. */
+    private double outputLatency;
 
     SpectrogramTrack(AudioTrack audioTrack, int sampleRate) {
         this.audioTrack = audioTrack;
@@ -127,18 +131,26 @@ class SpectrogramTrack {
      */
     double getHeardTime() {
         try {
-            if (!isPlaying()) return -1;
+            if (!isPlaying()) {
+                notPlayingNanos = System.nanoTime();
+                return -1;
+            }
 
             final double head = (double) (audioTrack.getPlaybackHeadPosition() & 0xFFFFFFFFL) / sampleRate;
-            if (!audioTrack.getTimestamp(timestamp)) return head;
+            // Without a usable timestamp, such as just after a pause, the output is assumed to be
+            // as far behind as before. The head position alone would make the picture jump ahead.
+            final double estimate = Math.max(0, head - outputLatency);
+            if (!audioTrack.getTimestamp(timestamp) || timestamp.nanoTime <= notPlayingNanos) return estimate;
 
             // Unlike the head position, the timestamp has the delay of the audio output.
             final double age = (System.nanoTime() - timestamp.nanoTime) / NANOS_PER_SECOND;
-            if (age > MAX_TIMESTAMP_AGE_SECONDS) return head;
+            if (age > MAX_TIMESTAMP_AGE_SECONDS) return estimate;
 
             final double heard = (double) timestamp.framePosition / sampleRate
                     + age * audioTrack.getPlaybackParams().getSpeed();
-            return Math.max(head - MAX_OUTPUT_LATENCY_SECONDS, Math.min(head, heard));
+            final double result = Math.max(head - MAX_OUTPUT_LATENCY_SECONDS, Math.min(head, heard));
+            outputLatency = head - result;
+            return result;
         } catch (IllegalStateException ex) {
             // The app releases the track on another thread after a seek.
             Logger.printDebug(() -> "Track was released", ex);
