@@ -23,6 +23,9 @@ public final class SmartDownloadTrack {
     public static final int PRIORITY_HIGH = 2;
     public static final int PRIORITY_CRITICAL = 3;
 
+    public static final String SOURCE_NORMAL = "NORMAL";
+    public static final String SOURCE_TASTE_AI = "TASTE_AI";
+
     public final String videoId;
     public String title = "";
     public String artist = "";
@@ -43,18 +46,15 @@ public final class SmartDownloadTrack {
     public int priorityLevel = PRIORITY_NORMAL;
     public int retryCount;
     public String failureReason = "";
+    public String source = SOURCE_NORMAL;
 
     public SmartDownloadTrack(String videoId) {
         this.videoId = videoId;
     }
 
     public String displayName() {
-        if (!title.isEmpty() && !artist.isEmpty()) {
-            return title + " - " + artist;
-        }
-        if (!title.isEmpty()) {
-            return title;
-        }
+        if (!title.isEmpty() && !artist.isEmpty()) return title + " - " + artist;
+        if (!title.isEmpty()) return title;
         return videoId;
     }
 
@@ -67,28 +67,28 @@ public final class SmartDownloadTrack {
     }
 
     public JSONObject toJson() throws JSONException {
-        JSONObject obj = new JSONObject();
-        obj.put("videoId", videoId);
-        obj.put("title", title);
-        obj.put("artist", artist);
-        obj.put("playCount", playCount);
-        obj.put("firstPlayedMs", firstPlayedMs);
-        obj.put("lastPlayedMs", lastPlayedMs);
-        obj.put("cachedAtMs", cachedAtMs);
-        obj.put("isCached", isCached);
-        obj.put("isDownloading", isDownloading);
-        obj.put("isPinned", isPinned);
-        obj.put("isProtected", isProtected);
-        obj.put("isLiked", isLiked);
-        obj.put("isExcluded", isExcluded);
-        obj.put("sizeBytes", sizeBytes);
-        obj.put("activeDayCount", activeDayCount);
-        obj.put("lastActiveDayEpoch", lastActiveDayEpoch);
-        obj.put("recommendationScore", recommendationScore);
-        obj.put("priorityLevel", priorityLevel);
-        obj.put("retryCount", retryCount);
-        obj.put("failureReason", failureReason);
-        return obj;
+        return new JSONObject()
+                .put("videoId", videoId)
+                .put("title", title)
+                .put("artist", artist)
+                .put("playCount", playCount)
+                .put("firstPlayedMs", firstPlayedMs)
+                .put("lastPlayedMs", lastPlayedMs)
+                .put("cachedAtMs", cachedAtMs)
+                .put("isCached", isCached)
+                .put("isDownloading", isDownloading)
+                .put("isPinned", isPinned)
+                .put("isProtected", isProtected)
+                .put("isLiked", isLiked)
+                .put("isExcluded", isExcluded)
+                .put("sizeBytes", sizeBytes)
+                .put("activeDayCount", activeDayCount)
+                .put("lastActiveDayEpoch", lastActiveDayEpoch)
+                .put("recommendationScore", recommendationScore)
+                .put("priorityLevel", priorityLevel)
+                .put("retryCount", retryCount)
+                .put("failureReason", failureReason)
+                .put("source", source);
     }
 
     public static SmartDownloadTrack fromJson(JSONObject obj) throws JSONException {
@@ -112,6 +112,7 @@ public final class SmartDownloadTrack {
         track.priorityLevel = obj.optInt("priorityLevel", PRIORITY_NORMAL);
         track.retryCount = obj.optInt("retryCount", 0);
         track.failureReason = obj.optString("failureReason", "");
+        track.source = obj.optString("source", SOURCE_NORMAL);
         return track;
     }
 }
