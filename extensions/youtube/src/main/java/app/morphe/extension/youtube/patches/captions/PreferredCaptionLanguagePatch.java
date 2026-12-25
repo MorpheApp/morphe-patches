@@ -20,6 +20,7 @@ import java.util.function.BiPredicate;
 import java.util.function.Function;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.captions.CaptionVisibility.ManualVisibility;
@@ -349,9 +350,15 @@ public class PreferredCaptionLanguagePatch {
                             directTracks, subtitleManager.patch_getAutoTranslateCaptionTracks(),
                             subtitleManager.patch_getCaptionTranslationSource(), target, appLocale));
             if (preferred != null) {
-                if (CaptionWidthTrace.enabled() && preferred instanceof AutoTranslateCaptionsPatch.CaptionTrackInterface input
+                if (preferred instanceof AutoTranslateCaptionsPatch.CaptionTrackInterface input
                         && AutoTranslateCaptionsPatch.isTranslationTrack(input)) {
-                    CaptionWidthTrace.route(subtitleManager, "native-translation", preferred.patch_getLanguageCode(), preferred);
+                    // Offline catalogs can advertise online targets. Only direct tracks are saved.
+                    if (!Utils.isNetworkConnected() && (directTracks == null || !directTracks.contains(preferred))) {
+                        return originalTrack;
+                    }
+                    if (CaptionWidthTrace.enabled()) {
+                        CaptionWidthTrace.route(subtitleManager, "native-translation", preferred.patch_getLanguageCode(), preferred);
+                    }
                 }
                 return preferred;
             }

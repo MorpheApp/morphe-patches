@@ -139,6 +139,16 @@ public final class CaptionOriginalLanguage {
     }
 
     @Nullable
+    static String secondaryVideoId(@Nullable Object track, String preference,
+            PreferredCaptionLanguagePatch.SubtitleManagerInterface manager) {
+        // YouTube can offer translation even when the current audio has no default caption track.
+        if (track == null && CaptionLanguage.isVideoLanguage(preference)) {
+            track = manager.patch_getCaptionTranslationSource();
+        }
+        return videoId(track);
+    }
+
+    @Nullable
     static String forVideo(@Nullable String videoId) {
         return videoId == null ? null : Catalog.get(videoId);
     }

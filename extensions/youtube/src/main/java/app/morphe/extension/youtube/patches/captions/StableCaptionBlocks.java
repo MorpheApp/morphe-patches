@@ -222,8 +222,7 @@ public final class StableCaptionBlocks {
 
         /** Placement belongs to the whole ordinary document, regardless of optional reflow. */
         public boolean usesDefaultBlockPlacement() {
-            return state.automatic && !nativeStyle && origin == state.nativeRequest
-                    && (nativeTiming() || CaptionTracks.attachedTranslation(state, origin) != null);
+            return state.automatic && usesBlockLayout();
         }
 
         /** Injection point: native styled windows need a separate id for each language. */
@@ -576,6 +575,8 @@ public final class StableCaptionBlocks {
             traceFrame(timeline, state, "no-single-template-cue");
             return original;
         }
+        // Keep authored settings on native fallbacks while a progressive plan is being measured.
+        if (blocks && session == null && !NativeCaptionFormatting.ordinary(cue)) return original;
         Object copy =
                 cue.patch_copyBlockFrame(
                         blocks ? new Frame(state, origin, time, template, -1, false) : frame);
