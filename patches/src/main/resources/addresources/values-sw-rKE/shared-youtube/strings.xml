@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Hivi sasa umeingia kwenye \'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Ili kutumia kipengele hiki, badilisha \'Mteja chaguo-msingi\' kuwa \'Android VR\'</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Inadhibitiwa na MicroG
 
 Ili kutumia mtiririko wa zamani wa kuingia, zima 'Ingia kwenye programu za Google'"</string>
@@ -205,7 +205,7 @@ Ili kutumia mtiririko wa zamani wa kuingia, zima 'Ingia kwenye programu za Googl
 Ili kuingia, bonyeza endelea hapa chini"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Toka</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Maelekezo</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Kodi ya uanzishaji: %s
 
 1. Gusa 'Fungua tovuti' hapa chini ili kufungua tovuti ya 'Unganisha kifaa'
@@ -373,8 +373,8 @@ Hata hivyo, hii pia itarekodi baadhi ya data za mtumiaji kama vile anwani yako y
   <!-- misc.spoof.microGStreamSpoofingPatch -->
   <string name="morphe_microg_stream_spoofing_title">Uigizaji wa mitiririko ya Morphe MicroG</string>
   <string name="morphe_microg_stream_spoofing_entry_1">Imezimwa</string>
-  <string name="morphe_microg_stream_spoofing_entry_2">Tumia uigizaji wa ndani wa Morphe MicroG (inapendekezwa)</string>
-  <string name="morphe_microg_stream_spoofing_entry_3">Tumia uigizaji wa API wa Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Ughushi wa ndani wa Morphe MicroG (unapendekezwa)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Ughushi wa API ya Morphe MicroG</string>
   <string name="morphe_microg_stream_spoofing_unsupported_toast">Sasisha MicroG. Toleo lililosakinishwa halitumii uigizaji wa mitiririko</string>
   <string name="morphe_microg_stream_spoofing_dialog_title">Uigizaji wa mitiririko ya Morphe MicroG haufanyi kazi</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->

@@ -143,6 +143,10 @@ Et see töötaks ka taustal esituse ajal, määrake YouTube'i akukasutus seadeks
   <string name="morphe_discord_rpc_button_label_summary">Nupu tekst, mis avab video</string>
   <string name="morphe_discord_rpc_placeholders_summary">Asendajad: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Eemalda video profiilist, kui esitus on peatatud</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Kuva animeeritud eelvaade</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Kuva video lühike animeeritud eelvaade pisipildi asemel, kui videol see on
+
+Nõuab sisselogimist oma Discordi kontoga"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Kuva nupp, mis avab video YouTube\'is</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Kuva video kulunud ja jäänud aeg</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -1818,7 +1822,7 @@ Menüü \"Audio Track\" kuvamiseks muutke \"Videovoogude imiteerimine\" suvalise
   <string name="morphe_liquid_glass_miniplayer_title">Minipleier</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Kannab vedelklaasi klaasist navigeerimisribale</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Navigeerimisriba</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Rakendab vedelat klaasi pleieri ja minipleieri nuppudele nende summutuse asemel</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Rakendab vedela klaasi efekti klaasist pleieri juhtimisseadmetele ja minipleieri nuppudele, kui klaasist pleieri juhtimisseadmed on sisse lülitatud</string>
   <string name="morphe_liquid_glass_player_buttons_title">Pleieri ja minipleieri nupud</string>
   <string name="morphe_liquid_glass_settings_summary_none">Sisse lülitatud, kuid mitte kusagil rakendatud</string>
   <string name="morphe_liquid_glass_settings_summary_off">Väljas</string>
@@ -1829,7 +1833,7 @@ Menüü \"Audio Track\" kuvamiseks muutke \"Videovoogude imiteerimine\" suvalise
   <string name="morphe_liquid_glass_studio_hint">Lohista eelvaadet või puuduta vahekaarte</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Hoia ja lohista üle vahekaardid, kasutades tõstetud klaasläätse</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Hoia ja libista vahekaarte</string>
-  <string name="morphe_liquid_glass_studio_note">Klaasist navigatsiooniriba, klaasist minipleier, klaasist menüüd ja klaasist pisipiltide märgid on kaetud vedela klaasi efektiga. Sa saad need vastavates seadetes sisse lülitada. Pleieri ja minipleieri nupud ei vaja eraldi seadet</string>
+  <string name="morphe_liquid_glass_studio_note">Vedela klaasi efekt on rakendatud klaasist navigatsiooniriba, klaasist minipleieri, klaasist menüüde, klaasist pisipiltide märkide ja klaasist pleieri juhtimisseadmete kohale. Lülita need sisse vastavates seadetes. Minipleieri nupud kasutavad klaasist pleieri juhtimisseadmete seadet</string>
   <string name="morphe_liquid_glass_studio_preview_dark">Tume</string>
   <string name="morphe_liquid_glass_studio_preview_light">Hele</string>
   <string name="morphe_liquid_glass_studio_preview_move">Liigu</string>

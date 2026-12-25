@@ -143,6 +143,10 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_button_label_summary">動画を開くボタンのテキスト</string>
   <string name="morphe_discord_rpc_placeholders_summary">プレースホルダー: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">再生を一時停止している間、プロフィールから動画を非表示にします</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">アニメーションプレビューを表示</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"動画が対応している場合、サムネイルの代わりに動画の短いアニメーションプレビューを表示します
+
+Discordアカウントでのログインが必要です"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">「YouTube で動画を開く」ボタンを表示します</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">動画の経過時間と残り時間を表示します</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -1818,7 +1822,7 @@ Automotive レイアウト
   <string name="morphe_liquid_glass_miniplayer_title">ミニプレーヤー</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">ガラス製ナビゲーションバーにリキッドガラスを適用します</string>
   <string name="morphe_liquid_glass_navigation_bar_title">ナビゲーションバー</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">プレーヤーとミニプレーヤーのボタンのブラーの代わりに、リキッドガラスを適用します</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">グラスプレイヤーコントロールにリキッドグラスを適用します。グラスプレイヤーコントロールがオンになっている場合は、ミニプレイヤーのボタンにも適用されます</string>
   <string name="morphe_liquid_glass_player_buttons_title">プレーヤーとミニプレーヤーのボタン</string>
   <string name="morphe_liquid_glass_settings_summary_none">オンですが、どこにも適用されていません</string>
   <string name="morphe_liquid_glass_settings_summary_off">オフ</string>
@@ -1829,7 +1833,7 @@ Automotive レイアウト
   <string name="morphe_liquid_glass_studio_hint">プレビューをドラッグするか、タブをタップしてください</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">ガラスレンズを持ち上げた状態で、タブを長押ししてドラッグします</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">タブを長押ししてスライド</string>
-  <string name="morphe_liquid_glass_studio_note">リキッドガラスは、ガラスのナビゲーションバー、ガラスのミニプレーヤー、ガラスのメニュー、およびガラスのサムネイルバッジの上に描画されます。これらはそれぞれの設定でオンにしてください。プレーヤーとミニプレーヤーのボタンに別の設定は必要ありません</string>
+  <string name="morphe_liquid_glass_studio_note">グラスナビゲーションバー、グラスミニプレイヤー、グラスメニュー、グラスサムネイルバッジ、およびグラスプレイヤーコントロールの上にリキッドグラスが描画されます。これらはそれぞれの設定でオンにしてください。ミニプレイヤーのボタンは、グラスプレイヤーコントロールの設定に従います</string>
   <string name="morphe_liquid_glass_studio_preview_dark">ダーク</string>
   <string name="morphe_liquid_glass_studio_preview_light">ライト</string>
   <string name="morphe_liquid_glass_studio_preview_move">移動</string>

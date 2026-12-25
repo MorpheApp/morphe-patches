@@ -143,6 +143,10 @@ Para que siga funcionando durante a reprodución en segundo plano, define o uso 
   <string name="morphe_discord_rpc_button_label_summary">Texto do botón que abre o vídeo</string>
   <string name="morphe_discord_rpc_placeholders_summary">Marcadores de posición: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Elimina o vídeo do teu perfil mentres a reprodución está pausada</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Mostrar vista previa animada</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Mostra unha vista previa animada curta do vídeo en lugar da súa miniatura, se o vídeo a ten
+
+Require iniciar sesión coa túa conta de Discord"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Amosar un botón que abra o vídeo en YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Amosar o tempo transcorrido e o restante do vídeo</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -1818,7 +1822,7 @@ Para amosar o menú 'Audio Track', cambie 'Spoof video streams' por calquera cli
   <string name="morphe_liquid_glass_miniplayer_title">Minireprodutor</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Aplica vidro líquido á barra de navegación de vidro</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Barra de navegación</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Aplica vidro líquido aos botóns do reprodutor e do reprodutor minimizado, en lugar do seu desenfoque</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Aplica vidro líquido aos controlos de vidro do reproductor e aos botóns do miniplayer se os controlos de vidro do reproductor están activados</string>
   <string name="morphe_liquid_glass_player_buttons_title">Botóns do reprodutor e do reprodutor minimizado</string>
   <string name="morphe_liquid_glass_settings_summary_none">Activado, pero non aplicado en ningún lado</string>
   <string name="morphe_liquid_glass_settings_summary_off">Desactivado</string>
@@ -1829,7 +1833,7 @@ Para amosar o menú 'Audio Track', cambie 'Spoof video streams' por calquera cli
   <string name="morphe_liquid_glass_studio_hint">Arrastra a vista previa ou toca nas pestañas</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Mantén premido e arrastra polas pestañas cunha lente de vidro elevada</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Mantén premido e desliza as pestañas</string>
-  <string name="morphe_liquid_glass_studio_note">O vidro líquido debúxase sobre a barra de navegación de vidro, o reprodutor minimizado de vidro, os menus de vidro e as insignias de miniaturas de vidro. Actívaos nas súas propias configuracións. Os botóns do reprodutor e do reprodutor minimizado non necesitan outra configuración</string>
+  <string name="morphe_liquid_glass_studio_note">O vidro líquido debuxase sobre a barra de navegación de vidro, o miniplayer de vidro, os menus de vidro, as insignias de miniaturas de vidro e os controlos de vidro do reproductor. Actívaos nas súas propias configuracións. Os botóns do miniplayer usan a configuración dos controlos de vidro do reproductor</string>
   <string name="morphe_liquid_glass_studio_preview_dark">Escuro</string>
   <string name="morphe_liquid_glass_studio_preview_light">Luz</string>
   <string name="morphe_liquid_glass_studio_preview_move">Mover</string>

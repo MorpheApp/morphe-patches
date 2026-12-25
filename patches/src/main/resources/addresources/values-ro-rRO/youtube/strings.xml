@@ -143,6 +143,10 @@ Pentru a menține funcționarea în timpul redării în fundal, setați utilizar
   <string name="morphe_discord_rpc_button_label_summary">Textul butonului care deschide videoclipul</string>
   <string name="morphe_discord_rpc_placeholders_summary">Placeholdere: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Elimină videoclipul din profilul tău în timp ce redarea este pauzată</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Afișează previzualizarea animată</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Afișează o previzualizare animată scurtă a videoclipului în locul miniaturii acestuia, dacă videoclipul are una
+
+Necesită autentificare cu contul tău Discord"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Afișează un buton care deschide videoclipul în YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Afișează timpul scurs și timpul rămas al videoclipului</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -1820,7 +1824,7 @@ Pentru a afișa meniul 'Audio Track', schimbați 'Spoof video streams' în orice
   <string name="morphe_liquid_glass_miniplayer_title">Minijucător</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Aplică efectul de sticlă lichidă pentru bara de navigare din sticlă</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Bară de navigare</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Aplică sticla lichidă butoanelor playerului și ale miniplayerului, în locul efectului de blur</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Aplică efectul de sticlă lichidă pe controalele de redare din sticlă și pe butoanele miniplayerului dacă controalele de redare din sticlă sunt activate</string>
   <string name="morphe_liquid_glass_player_buttons_title">Butoanele playerului și ale miniplayerului</string>
   <string name="morphe_liquid_glass_settings_summary_none">Activ, dar nu este aplicat nicăieri</string>
   <string name="morphe_liquid_glass_settings_summary_off">Oprit</string>
@@ -1831,7 +1835,7 @@ Pentru a afișa meniul 'Audio Track', schimbați 'Spoof video streams' în orice
   <string name="morphe_liquid_glass_studio_hint">Trage previzualizarea sau apasă pe cele mai importante</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Ține apăsat și trage peste cele mai importante cu o lentilă de sticlă ridicată</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Ține apăsat și glisează cele mai importante</string>
-  <string name="morphe_liquid_glass_studio_note">Sticla lichidă este desenată peste bara de navigare din sticlă, miniplayerul din sticlă, meniurile din sticlă și insignele miniaturilor din sticlă. Activează aceste opțiuni în setările lor proprii. Butoanele playerului și ale miniplayerului nu necesită o setare suplimentară</string>
+  <string name="morphe_liquid_glass_studio_note">Sticla lichidă este desenată peste bara de navigare din sticlă, miniplayerul din sticlă, meniurile din sticlă, insignele miniaturilor din sticlă și controalele de redare din sticlă. Activați acestea în setările lor proprii. Butoanele miniplayerului utilizează setarea controalelor de redare din sticlă</string>
   <string name="morphe_liquid_glass_studio_preview_dark">Întunecată</string>
   <string name="morphe_liquid_glass_studio_preview_light">Luminoasă</string>
   <string name="morphe_liquid_glass_studio_preview_move">Mută</string>

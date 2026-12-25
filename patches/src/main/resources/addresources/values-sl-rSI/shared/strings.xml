@@ -231,51 +231,51 @@ Videti je, da vedenja aplikacije ne nadzoruje nobena funkcijska zastavica"</stri
 
 Vedenje je med iskanjem izginilo že prej, zato je lahko vpletenih več zastavic ali pa je bil eden od odgovorov napačen"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
-  <!-- misc.gms.gmsCoreSupportResourcePatch -->
-  <string name="morphe_gms_core_screen_summary">Konfigurirajte možnosti MicroG</string>
+  <!-- misc.gms.microGSupportResourcePatch -->
+  <string name="morphe_microg_screen_summary">Konfigurirajte možnosti MicroG</string>
   <string name="microg_settings_ai_hint">Upravljanje prijave v račun Google, GmsCore in nastavitev potisnih obvestil v ozadju</string>
   <string name="microg_settings_summary">Odprite nastavitve MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
-  <string name="gms_core_toast_not_installed_message">MicroG ni nameščen. Namestite ga</string>
-  <string name="gms_core_dialog_title">Akcija potrebna</string>
-  <string name="gms_core_dialog_old_microg_title">Zahtevan je nov MicroG</string>
-  <string name="gms_core_dialog_old_microg_message">"Ta aplikacija zdaj potrebuje nov MicroG in ne deluje več ze stare različijo MicroG, ki jo imate nameščeno.
+  <string name="microg_toast_not_installed_message">MicroG ni nameščen. Namestite ga</string>
+  <string name="microg_dialog_title">Akcija potrebna</string>
+  <string name="microg_dialog_old_microg_title">Zahtevan je nov MicroG</string>
+  <string name="microg_dialog_old_microg_message">"Ta aplikacija zdaj potrebuje nov MicroG in ne deluje več ze stare različijo MicroG, ki jo imate nameščeno.
 
 Stari MicroG se ne more posodobiti na novo različijo. Tapnite za odprtje spletne strani, nato pa nov MicroG prenesite in namestite.
 
 Najprej ne odstranite starega MicroG, da bodo lahko vaši računi kopirani v nov MicroG"</string>
-  <string name="gms_core_dialog_outdated_message">"Vaša različica MicroG v%1$s je zastarela in lahko povzroči težave.
+  <string name="microg_dialog_outdated_message">"Vaša različica MicroG v%1$s je zastarela in lahko povzroči težave.
 
 Prosimo, posodobite MicroG na najnovejšo različico v%2$s"</string>
-  <string name="gms_core_dialog_ignore_text">Prezri</string>
-  <string name="gms_core_dialog_conflict_message">"Nameščeni MicroG ni priporočen s strani Morphe:
+  <string name="microg_dialog_ignore_text">Prezri</string>
+  <string name="microg_dialog_conflict_message">"Nameščeni MicroG ni priporočen s strani Morphe:
 
 %s
 
 Kliknite za raznameščanje, nato ponovno odprite to aplikacijo in namestite MicroG RE"</string>
-  <string name="gms_core_dialog_uninstall_text">Odstrani</string>
+  <string name="microg_dialog_uninstall_text">Odstrani</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
-  <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG nima dovoljenja za delovanje v ozadju.
+  <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG nima dovoljenja za delovanje v ozadju.
 
 Sledite vodniku \"Don't kill my app\" za vaš telefon in uporabite navodila za svojo namestitev MicroG.
 
 To je potrebno, da aplikacija deluje"</string>
-  <string name="gms_core_dialog_open_website_text">Odprite spletno mesto</string>
-  <string name="gms_core_dialog_not_whitelisted_using_battery_optimizations_message">"Optimizacije baterije za MicroG morajo biti onemogočene, da se preprečijo težave.
+  <string name="microg_dialog_open_website_text">Odprite spletno mesto</string>
+  <string name="microg_dialog_not_whitelisted_using_battery_optimizations_message">"Optimizacije baterije za MicroG morajo biti onemogočene, da se preprečijo težave.
 
 Onemogočanje optimizacij baterije za MicroG ne bo negativno vplivalo na porabo baterije.
 
 Tapnite gumba Nadaljuj in dovolite spremembe optimizacij"</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_title">Pokaži pogovorno okno za optimizacijo baterije MicroG</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_user_dialog_message">"Onemogočanje tega bo skrile okno za optimizacijo baterije MicroG.
+  <string name="morphe_microg_battery_optimization_dialog_title">Pokaži pogovorno okno za optimizacijo baterije MicroG</string>
+  <string name="morphe_microg_battery_optimization_dialog_user_dialog_message">"Onemogočanje tega bo skrile okno za optimizacijo baterije MicroG.
 
 Če spremembe optimizacij niso spremenjene, lahko izberete:
 • Aplikacija se lahko nenadoma zapre
 • Obvestila morda ne delujejo
 • Ozadna predvajanja morda ne deluje"</string>
-  <string name="morphe_gms_core_remote_auth_title">Prijava v Googlove aplikacije</string>
-  <string name="morphe_gms_core_remote_auth_summary">Omogoča prijavo v druge Googlove aplikacije prek MicroG</string>
-  <string name="morphe_gms_core_remote_auth_not_available">Zahtevana je posodobitev na najnovejši MicroG</string>
+  <string name="morphe_microg_remote_auth_title">Prijava v Googlove aplikacije</string>
+  <string name="morphe_microg_remote_auth_summary">Omogoča prijavo v druge Googlove aplikacije prek MicroG</string>
+  <string name="morphe_microg_remote_auth_not_available">Zahtevana je posodobitev na najnovejši MicroG</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Odpri sistemsko okno za deljenje</string>
   <string name="morphe_open_system_share_sheet_summary">Odpre sistemsko okno za deljenje namesto vgrajenega pri deljenju vsebine</string>

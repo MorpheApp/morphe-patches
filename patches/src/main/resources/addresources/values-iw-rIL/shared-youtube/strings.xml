@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">כרגע מחובר ל-\"Android VR\"</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">כדי להשתמש בתכונה זו, שנה את \'לקוח ברירת מחדל\' ל-Android VR</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"נשלט על ידי MicroG
 
 כדי להשתמש בזרימת ההתחברות הישנה, בטל את 'התחבר לאפליקציות Google'"</string>
@@ -205,7 +205,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 להתחברות, הקש על 'המשך' למטה"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">התנתק</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">הוראות</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"קוד הפעלה: %s
 
 1. הקש על 'פתח אתר' למטה כדי לפתוח את האתר 'חבר מכשיר'
@@ -373,8 +373,8 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- misc.spoof.microGStreamSpoofingPatch -->
   <string name="morphe_microg_stream_spoofing_title">זיוף זרמים של Morphe MicroG</string>
   <string name="morphe_microg_stream_spoofing_entry_1">מושבת</string>
-  <string name="morphe_microg_stream_spoofing_entry_2">שימוש בזיוף מקומי של Morphe MicroG (מומלץ)</string>
-  <string name="morphe_microg_stream_spoofing_entry_3">שימוש בזיוף API של Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">זיוף מקומי של Morphe MicroG (מומלץ)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">זיוף API של Morphe MicroG</string>
   <string name="morphe_microg_stream_spoofing_unsupported_toast">יש לעדכן את MicroG. הגרסה המותקנת אינה תומכת בזיוף זרמים</string>
   <string name="morphe_microg_stream_spoofing_dialog_title">זיוף זרמים של Morphe MicroG אינו פועל</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->

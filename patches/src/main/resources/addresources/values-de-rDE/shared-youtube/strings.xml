@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Derzeit bei \'Android VR\' angemeldet</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Um diese Funktion zu nutzen, ändern Sie \"Standard-Client\" zu \"Android VR\"</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Von MicroG gesteuert
 
 Um den alten Anmeldevorgang zu verwenden, deaktivieren Sie \"In Google-Apps anmelden\""</string>
@@ -205,7 +205,7 @@ Um den alten Anmeldevorgang zu verwenden, deaktivieren Sie \"In Google-Apps anme
 Um sich anzumelden, drücken Sie unten auf \"Weiter\""</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Abmelden</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Anleitung</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Aktivierungscode: %s
 
 1. Drücken Sie unten auf \"Website öffnen\", um die \"Ein Gerät verbinden\"-Website zu öffnen
@@ -373,8 +373,8 @@ Allerdings werden dabei auch einige Nutzerdaten protokolliert, zum Beispiel dein
   <!-- misc.spoof.microGStreamSpoofingPatch -->
   <string name="morphe_microg_stream_spoofing_title">Morphe MicroG-Stream-Spoofing</string>
   <string name="morphe_microg_stream_spoofing_entry_1">Deaktiviert</string>
-  <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG-Lokal-Spoofing verwenden (empfohlen)</string>
-  <string name="morphe_microg_stream_spoofing_entry_3">Morphe MicroG-API-Spoofing verwenden</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG lokales Spoofing (empfohlen)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Morphe MicroG API-Spoofing</string>
   <string name="morphe_microg_stream_spoofing_unsupported_toast">Bitte MicroG aktualisieren. Die installierte Version unterstützt kein Stream-Spoofing</string>
   <string name="morphe_microg_stream_spoofing_dialog_title">Morphe MicroG-Stream-Spoofing funktioniert nicht</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->

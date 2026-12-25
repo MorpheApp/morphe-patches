@@ -143,6 +143,10 @@ Arka planda oynatma sırasında çalışmaya devam etmesi için YouTube'un pil k
   <string name="morphe_discord_rpc_button_label_summary">Videoyu açan butonun metni</string>
   <string name="morphe_discord_rpc_placeholders_summary">Yer tutucular: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Oynatma duraklatıldığında videoyu profilinizden kaldırın</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Animasyonlu önizlemeyi göster</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Video bir küçük resme sahipse, onun yerine videonun kısa bir animasyonlu önizlemesini göster
+
+Discord hesabınızla giriş yapmanızı gerektirir"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Videoyu YouTube\'da açan bir düğme göster</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Videonun geçen ve kalan süresini göster</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -1818,7 +1822,7 @@ Sınırlamalar:
   <string name="morphe_liquid_glass_miniplayer_title">Mini oynatıcı</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Cam navigasyon çubuğuna sıvı cam uygular</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Gezinme çubuğu</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Bulanıklık yerine, oynatıcı ve mini oynatıcı düğmelerine sıvı cam uygular</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Cam oynatıcı kontrolleri açıksa, cam oynatıcı kontrollerine ve mini oynatıcı düğmelerine sıvı cam uygular</string>
   <string name="morphe_liquid_glass_player_buttons_title">Oynatıcı ve mini oynatıcı düğmeleri</string>
   <string name="morphe_liquid_glass_settings_summary_none">Açık ama hiçbir yerde uygulanmamış</string>
   <string name="morphe_liquid_glass_settings_summary_off">Kapalı</string>
@@ -1829,7 +1833,7 @@ Sınırlamalar:
   <string name="morphe_liquid_glass_studio_hint">Önizlemeyi sürükle veya sekmelere dokun</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Kaldırılmış bir cam mercekle sekmeler üzerinde basılı tutun ve sürükleyin</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Sekmelere basılı tutun ve kaydırın</string>
-  <string name="morphe_liquid_glass_studio_note">Sıvı cam; cam navigasyon çubuğunun, cam mini oynatıcının, cam menülerin ve cam küçük resim rozetlerinin üzerine çizilir. Bunları kendi ayarlarından açın. Oynatıcı ve mini oynatıcı düğmeleri için başka bir ayara gerek yoktur</string>
+  <string name="morphe_liquid_glass_studio_note">Sıvı cam; cam navigasyon çubuğu, cam mini oynatıcı, cam menüler, cam küçük resim rozetleri ve cam oynatıcı kontrollerinin üzerine çizilir. Bunları kendi ayarlarından açın. Mini oynatıcı düğmeleri, cam oynatıcı kontrollerinin ayarını kullanır</string>
   <string name="morphe_liquid_glass_studio_preview_dark">Koyu</string>
   <string name="morphe_liquid_glass_studio_preview_light">Hafif</string>
   <string name="morphe_liquid_glass_studio_preview_move">Taşı</string>

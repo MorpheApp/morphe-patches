@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Учурда \'Android VR\' каттоосунан киргенсиз</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Бул функцияны колдонуу үчүн \'Стандарттуу клиент\' параметрин \'Android VR\'ге өзгөртүңүз</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"MicroG тарабынан башкарылат
 
 Эски кирүү жолун колдонуу үчүн, \"Google колдонмолоруна кирүү\" функциясын өчүрүңүз"</string>
@@ -205,7 +205,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 Кирүү үчүн төмөндөгү 'улантуу' баскычын басыңыз"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Чыгуу</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Нускамалар</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Активдештирүү коду: %s
 
 1. Төмөндөгү 'Веб-сайтты ачуу' баскычын басып, 'Түзмөктү туташтыруу' веб-сайтын ачыңыз
@@ -373,8 +373,8 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- misc.spoof.microGStreamSpoofingPatch -->
   <string name="morphe_microg_stream_spoofing_title">Morphe MicroG стрим spoofing</string>
   <string name="morphe_microg_stream_spoofing_entry_1">Иштен чыгарылган</string>
-  <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG жергиликтүү spoofing колдонуу (сунушталат)</string>
-  <string name="morphe_microg_stream_spoofing_entry_3">Morphe MicroG API spoofing функциясын колдонуу</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG жергиликтүү спуфинг (сунушталат)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Morphe MicroG API спуфинг</string>
   <string name="morphe_microg_stream_spoofing_unsupported_toast">MicroG версиясын жаңылаңыз. Орнотулган версия стрим spoofing функциясын колдобойт</string>
   <string name="morphe_microg_stream_spoofing_dialog_title">Morphe MicroG стрим spoofing иштебейт</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->

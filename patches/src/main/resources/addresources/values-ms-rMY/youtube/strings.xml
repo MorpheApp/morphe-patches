@@ -143,6 +143,10 @@ Untuk memastikan ia terus berfungsi semasa main balik latar belakang, tetapkan p
   <string name="morphe_discord_rpc_button_label_summary">Teks butang yang membuka video</string>
   <string name="morphe_discord_rpc_placeholders_summary">Penampal: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Keluarkan video daripada profil anda apabila main balik dijeda</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Tunjukkan pratonton animasi</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Tunjukkan pratonton animasi ringkas video dan bukannya imej kecilnya, jika video mempunyai satu
+
+Memerlukan log masuk dengan akaun Discord anda"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Tunjukkan butang yang membuka video dalam YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Tunjukkan masa yang telah berlalu dan masa yang tinggal bagi video</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -1818,7 +1822,7 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <string name="morphe_liquid_glass_miniplayer_title">Pemain mini</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Menggunakan liquid glass pada bar navigasi glass</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Bar pandu arah</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Mengaplikasikan kaca cecair pada butang pemain dan pemain mini, menggantikan kesan kabur mereka</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Menyapu kaca cecair pada kawalan pemain kaca dan pada butang pemain mini jika kawalan pemain kaca dihidupkan</string>
   <string name="morphe_liquid_glass_player_buttons_title">Butang pemain dan pemain mini</string>
   <string name="morphe_liquid_glass_settings_summary_none">Hidup, tetapi tidak digunakan di mana-mana</string>
   <string name="morphe_liquid_glass_settings_summary_off">Matikan</string>
@@ -1829,7 +1833,7 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <string name="morphe_liquid_glass_studio_hint">Seret pratonton atau ketik tab</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Tahan dan seret merentasi tab dengan kanta kaca terangkat</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Tahan dan lungsur tab</string>
-  <string name="morphe_liquid_glass_studio_note">Kaca cecair dilukis di atas bar navigasi kaca, pemain mini kaca, menu kaca dan lencana kenal pasti kaca. Hidupkan ciri tersebut dalam tetapan masing-masing. Butang pemain dan pemain mini tidak memerlukan tetapan lain</string>
+  <string name="morphe_liquid_glass_studio_note">Kaca cecair dilukis di atas bar navigasi kaca, pemain mini kaca, menu kaca, lencana pengecil kaca dan kawalan pemain kaca. Hidupkan fungsi tersebut dalam tetapan masing-masing. Butang pemain mini menggunakan tetapan kawalan pemain kaca</string>
   <string name="morphe_liquid_glass_studio_preview_dark">Gelap</string>
   <string name="morphe_liquid_glass_studio_preview_light">Cahaya</string>
   <string name="morphe_liquid_glass_studio_preview_move">Gerak</string>

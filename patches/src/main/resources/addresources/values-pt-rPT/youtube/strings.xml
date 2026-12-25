@@ -143,6 +143,10 @@ Para manter o funcionamento durante a reprodução em segundo plano, defina o us
   <string name="morphe_discord_rpc_button_label_summary">Texto do botão que abre o vídeo</string>
   <string name="morphe_discord_rpc_placeholders_summary">Espaços reservados: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Remova o vídeo do seu perfil enquanto a reprodução estiver pausada</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Mostrar pré-visualização animada</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Mostrar uma pré-visualização animada curta do vídeo em vez da sua miniatura, se o vídeo tiver uma
+
+Requer iniciar sessão com a sua conta do Discord"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Mostre um botão que abre o vídeo no YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Mostre o tempo decorrido e o tempo restante do vídeo</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -1818,7 +1822,7 @@ Para mostrar o menu 'Faixa de áudio', altere 'Falsificar fluxos de vídeo' para
   <string name="morphe_liquid_glass_miniplayer_title">Minijogador</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Aplica vidro líquido à barra de navegação de vidro</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Barra de navegação</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Aplica vidro líquido aos botões do player e do miniplayer, em vez do desfoque</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Aplica vidro líquido aos controles de reprodução de vidro e aos botões do miniplayer se os controles de reprodução de vidro estiverem ativados</string>
   <string name="morphe_liquid_glass_player_buttons_title">Botões do player e do miniplayer</string>
   <string name="morphe_liquid_glass_settings_summary_none">Ativado, mas não aplicado em nenhum lugar</string>
   <string name="morphe_liquid_glass_settings_summary_off">Desativado</string>
@@ -1829,7 +1833,7 @@ Para mostrar o menu 'Faixa de áudio', altere 'Falsificar fluxos de vídeo' para
   <string name="morphe_liquid_glass_studio_hint">Arraste a prévia ou toque nas guias</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Segure e arraste pelas guias com uma lente de vidro elevada</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Segure e deslize as guias</string>
-  <string name="morphe_liquid_glass_studio_note">O vidro líquido é desenhado sobre a barra de navegação de vidro, o miniplayer de vidro, menus de vidro e emblemas de miniaturas de vidro. Ative-os em suas próprias configurações. Os botões do player e do miniplayer não precisam de outra configuração</string>
+  <string name="morphe_liquid_glass_studio_note">O vidro líquido é desenhado sobre a barra de navegação de vidro, o miniplayer de vidro, os menus de vidro, os emblemas de miniatura de vidro e os controles de reprodução de vidro. Ative-os em suas próprias configurações. Os botões do miniplayer usam a configuração dos controles de reprodução de vidro</string>
   <string name="morphe_liquid_glass_studio_preview_dark">Escuro</string>
   <string name="morphe_liquid_glass_studio_preview_light">Luz</string>
   <string name="morphe_liquid_glass_studio_preview_move">Mover</string>

@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Hiện đang đăng nhập vào \'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Để sử dụng tính năng này, hãy thay đổi \"Client mặc định\" thành \"Android VR\"</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Được điều khiển bởi MicroG
 
 Để sử dụng quy trình đăng nhập cũ, hãy tắt \"Đăng nhập vào các ứng dụng Google\""</string>
@@ -205,7 +205,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 Để đăng nhập, hãy nhấn tiếp tục bên dưới"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Đăng xuất</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Hướng dẫn</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Mã kích hoạt: %s
 
 1. Bấm \"Mở trang web\" dưới đây để mở trang web \"Kết nối thiết bị\"
@@ -373,8 +373,8 @@ Tuy nhiên, việc này cũng sẽ ghi lại một số dữ liệu người dù
   <!-- misc.spoof.microGStreamSpoofingPatch -->
   <string name="morphe_microg_stream_spoofing_title">Giả mạo luồng Morphe MicroG</string>
   <string name="morphe_microg_stream_spoofing_entry_1">Đang tắt</string>
-  <string name="morphe_microg_stream_spoofing_entry_2">Sử dụng giả mạo cục bộ Morphe MicroG (khuyên dùng)</string>
-  <string name="morphe_microg_stream_spoofing_entry_3">Sử dụng giả mạo API Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Giả lập cục bộ Morphe MicroG (được khuyến nghị)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Giả lập API Morphe MicroG</string>
   <string name="morphe_microg_stream_spoofing_unsupported_toast">Hãy cập nhật MicroG. Phiên bản đã cài đặt không hỗ trợ giả mạo luồng</string>
   <string name="morphe_microg_stream_spoofing_dialog_title">Giả mạo luồng Morphe MicroG không hoạt động</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->

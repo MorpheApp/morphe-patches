@@ -143,6 +143,8 @@ Om dit tijdens het afspelen op de achtergrond te laten werken, moet het batterij
   <string name="morphe_discord_rpc_button_label_summary">Tekst van de knop die de video opent</string>
   <string name="morphe_discord_rpc_placeholders_summary">Placeholders: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Verwijder de video uit je profiel terwijl het afspelen is gepauzeerd</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Animatievoorbeeld tonen</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Toon een kort geanimeerd voorbeeld van de video in plaats van de miniatuur, als de video er een heeft\n\nVereist inloggen met je Discord-account"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Toon een knop die de video opent in YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Toon de verstreken en resterende tijd van de video</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -1818,7 +1820,7 @@ Om het 'Audio Track'-menu weer te geven, wijzig 'Spoof video streams' naar elke 
   <string name="morphe_liquid_glass_miniplayer_title">Minispeler</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Past liquid glass toe aan de glazen navigatiebalk</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Navigatiebalk</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Past vloeibaar glas toe op de knoppen van de player en miniplayer, in plaats van hun vervaging</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Past vloeibaar glas toe op de glazen spelerbediening en op de knoppen van de miniplayer als de glazen spelerbediening is ingeschakeld</string>
   <string name="morphe_liquid_glass_player_buttons_title">Knoppen van de player en miniplayer</string>
   <string name="morphe_liquid_glass_settings_summary_none">Aan, maar nergens toegepast</string>
   <string name="morphe_liquid_glass_settings_summary_off">Uit</string>
@@ -1829,7 +1831,7 @@ Om het 'Audio Track'-menu weer te geven, wijzig 'Spoof video streams' naar elke 
   <string name="morphe_liquid_glass_studio_hint">Sleep het voorbeeld of tik op de tabbladen</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Houd ingedrukt en sleep over de tabbladen met een opgetilde glazen lens</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Houd ingedrukt en schuif tabbladen</string>
-  <string name="morphe_liquid_glass_studio_note">Vloeibaar glas wordt getekend over de glazen navigatiebalk, glazen miniplayer, glazen menu\'s en glazen miniaturebadges. Schakel deze in hun eigen instellingen in. De knoppen van de player en miniplayer hebben geen extra instelling nodig</string>
+  <string name="morphe_liquid_glass_studio_note">Vloeibaar glas wordt getekend over de glazen navigatiebalk, glazen miniplayer, glazen menu\'s, glazen miniaturenbadges en glazen spelerbediening. Schakel deze in hun eigen instellingen in. De knoppen van de miniplayer gebruiken de instelling van de glazen spelerbediening</string>
   <string name="morphe_liquid_glass_studio_preview_dark">Donker</string>
   <string name="morphe_liquid_glass_studio_preview_light">Licht</string>
   <string name="morphe_liquid_glass_studio_preview_move">Verplaatsen</string>

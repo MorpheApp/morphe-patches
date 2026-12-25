@@ -231,51 +231,51 @@ Tas tagad ir bloķēts"</string>
 
 Uzvedība pazuda agrāk meklēšanas gaitā, tāpēc iespējams, ka iesaistīti vairāki karogi vai viena no atbildēm bija nepareiza"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
-  <!-- misc.gms.gmsCoreSupportResourcePatch -->
-  <string name="morphe_gms_core_screen_summary">Konfigurēt MicroG opcijas</string>
+  <!-- misc.gms.microGSupportResourcePatch -->
+  <string name="morphe_microg_screen_summary">Konfigurēt MicroG opcijas</string>
   <string name="microg_settings_ai_hint">Pārvaldiet Google konta pierakstīšanos, GmsCore un fona paziņojumu iestatījumus</string>
   <string name="microg_settings_summary">Atvērt MicroG iestatījumus</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
-  <string name="gms_core_toast_not_installed_message">MicroG nav instalēts. Instalējiet to</string>
-  <string name="gms_core_dialog_title">Nepieciešama rīcība</string>
-  <string name="gms_core_dialog_old_microg_title">Nepieciešams jauns MicroG</string>
-  <string name="gms_core_dialog_old_microg_message">"Šai lietotnei tagad ir nepieciešams jaunais MicroG, un tā vairs nestrādā ar jūsu instalēto veco MicroG.
+  <string name="microg_toast_not_installed_message">MicroG nav instalēts. Instalējiet to</string>
+  <string name="microg_dialog_title">Nepieciešama rīcība</string>
+  <string name="microg_dialog_old_microg_title">Nepieciešams jauns MicroG</string>
+  <string name="microg_dialog_old_microg_message">"Šai lietotnei tagad ir nepieciešams jaunais MicroG, un tā vairs nestrādā ar jūsu instalēto veco MicroG.
 
 Veco MicroG nevar atjaunināt uz jauno. Pieskarieties, lai atvērtu tīmekļa vietni, pēc tam lejupielādējiet un instalējiet jauno MicroG.
 
 Vispirms neizdzēšiet veco MicroG, lai jūsu kontus varētu kopēt jaunajā MicroG"</string>
-  <string name="gms_core_dialog_outdated_message">"Jūsu MicroG v%1$s versija ir novecojusi un var izraisīt problēmas.
+  <string name="microg_dialog_outdated_message">"Jūsu MicroG v%1$s versija ir novecojusi un var izraisīt problēmas.
 
 Lūdzu, atjauniniet MicroG līdz jaunākajai v%2$s versijai"</string>
-  <string name="gms_core_dialog_ignore_text">Ignorēt</string>
-  <string name="gms_core_dialog_conflict_message">"Morphe neiesaka instalēto MicroG:
+  <string name="microg_dialog_ignore_text">Ignorēt</string>
+  <string name="microg_dialog_conflict_message">"Morphe neiesaka instalēto MicroG:
 
 %s
 
 Pieskarieties, lai to atinstalētu, pēc tam atkal atveriet šo lietotni un instalējiet MicroG RE"</string>
-  <string name="gms_core_dialog_uninstall_text">Atinstalēt</string>
+  <string name="microg_dialog_uninstall_text">Atinstalēt</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
-  <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG nav atļauts darboties fonā.
+  <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG nav atļauts darboties fonā.
 
 Sekojiet rokasgrāmatai \"Don't kill my app\" savam tālrunim un piemērojiet norādījumus savai MicroG instalācijai.
 
 Tas ir nepieciešams, lai lietotne darbotos"</string>
-  <string name="gms_core_dialog_open_website_text">Atvērt tīmekļa vietni</string>
-  <string name="gms_core_dialog_not_whitelisted_using_battery_optimizations_message">"Lai izvairītos no problēmām, MicroG akumulatora optimizācijai jābūt izslēgtai.
+  <string name="microg_dialog_open_website_text">Atvērt tīmekļa vietni</string>
+  <string name="microg_dialog_not_whitelisted_using_battery_optimizations_message">"Lai izvairītos no problēmām, MicroG akumulatora optimizācijai jābūt izslēgtai.
 
 Akumulatora optimizācijas izslēgšana MicroG neietekmēs negatīvi akumulatora izmantošanu.
 
 Nospiediet pogu Turpināt un atļaujiet optimizācijas izmaiņas"</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_title">Rādīt MicroG akumulatora optimizācijas dialogu</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_user_dialog_message">"Izslēdzot šo iespēju, tiks paslēpts MicroG akumulatora optimizācijas brīdinājums.
+  <string name="morphe_microg_battery_optimization_dialog_title">Rādīt MicroG akumulatora optimizācijas dialogu</string>
+  <string name="morphe_microg_battery_optimization_dialog_user_dialog_message">"Izslēdzot šo iespēju, tiks paslēpts MicroG akumulatora optimizācijas brīdinājums.
 
 Ja akumulatora optimizācijas netiek mainītas, iespējams, varat novērot:
 • Lietotne var nejauši aizvērties
 • Paziņojumi var nedarboties
 • Fona atskaņošana var nedarboties"</string>
-  <string name="morphe_gms_core_remote_auth_title">Pierakstīties Google lietotnēs</string>
-  <string name="morphe_gms_core_remote_auth_summary">Ļauj pierakstīties citās Google lietotnēs, izmantojot MicroG</string>
-  <string name="morphe_gms_core_remote_auth_not_available">Nepieciešams atjaunināt uz jaunāko MicroG</string>
+  <string name="morphe_microg_remote_auth_title">Pierakstīties Google lietotnēs</string>
+  <string name="morphe_microg_remote_auth_summary">Ļauj pierakstīties citās Google lietotnēs, izmantojot MicroG</string>
+  <string name="morphe_microg_remote_auth_not_available">Nepieciešams atjaunināt uz jaunāko MicroG</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Atvērt sistēmas kopīgošanas logu</string>
   <string name="morphe_open_system_share_sheet_summary">Satura kopīšanas laikā atver sistēmas kopīšanas izvēlni vietā lietotnes izvēlnes</string>

@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">ປັດຈຸບັນໄດ້ລົງຊື່ເຂົ້າໃຊ້ໃນ \'Android VR\' ແລ້ວ</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">ເພື່ອໃຊ້ງານຄຸນສົມບັດນີ້, ໃຫ້ປ່ຽນ \'ລູກຄ້າເລີ່ມຕົ້ນ\' ເປັນ \'Android VR\'</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"ຄວບຄຸມໂດຍ MicroG
 
 ເພື່ອໃຊ້ຂັ້ນຕອນການລົງຊື່ເຂົ້າໃຊ້ແບບເກົ່າ, ໃຫ້ປິດ 'ລົງຊື່ເຂົ້າໃຊ້ໃນແອັບ Google'"</string>
@@ -205,7 +205,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 ເພື່ອລົງຊື່ເຂົ້າໃຊ້, ໃຫ້ກົດດຳເນີນການຕໍ່ດ້ານລຸ່ມ"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">ອອກຈາກລະບົບ</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">ຄຳແນະນຳ</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"ລະຫັດການເປີດນຳໃຊ້: %s
 
 1. ແຕະ 'ເປີດເວັບໄຊ' ດ້ານລຸ່ມເພື່ອເປີດເວັບໄຊ 'ເຊື່ອມຕໍ່ອຸປະກອນ'
@@ -373,8 +373,8 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- misc.spoof.microGStreamSpoofingPatch -->
   <string name="morphe_microg_stream_spoofing_title">ການປອມແປງສະຕຣີມ Morphe MicroG</string>
   <string name="morphe_microg_stream_spoofing_entry_1">ປິດໃຊ້ງານ</string>
-  <string name="morphe_microg_stream_spoofing_entry_2">ໃຊ້ການປອມແປງທ້ອງຖິ່ນຂອງ Morphe MicroG (ແນະນຳ)</string>
-  <string name="morphe_microg_stream_spoofing_entry_3">ໃຊ້ການປອມແປງ API ຂອງ Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">ການປອມແປງທ້ອງຖິ່ນຂອງ Morphe MicroG (ແນະນຳ)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">ການປອມແປງ API ຂອງ Morphe MicroG</string>
   <string name="morphe_microg_stream_spoofing_unsupported_toast">ອັບເດດ MicroG. ເວີຊັນທີ່ຕິດຕັ້ງບໍ່ຮອງຮັບການປອມແປງສະຕີມ</string>
   <string name="morphe_microg_stream_spoofing_dialog_title">ການປອມແປງສະຕີມຂອງ Morphe MicroG ບໍ່ເຮັດວຽກ</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->

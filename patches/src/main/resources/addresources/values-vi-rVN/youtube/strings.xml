@@ -143,6 +143,10 @@ Nếu video không hiển thị, hãy bật \"Chia sẻ hoạt động được 
   <string name="morphe_discord_rpc_button_label_summary">Văn bản của nút mở video</string>
   <string name="morphe_discord_rpc_placeholders_summary">Trình giữ chỗ: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Xóa video khỏi hồ sơ của bạn khi tạm dừng phát</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Hiển thị bản xem trước hoạt ảnh</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Hiển thị bản xem trước ngắn dạng hoạt ảnh của video thay vì ảnh thu nhỏ, nếu video có hoạt ảnh
+
+Yêu cầu đăng nhập bằng tài khoản Discord của bạn"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Hiển thị nút để mở video trong YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Hiển thị thời gian đã trôi qua và thời gian còn lại của video</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -1818,7 +1822,7 @@ Hạn chế:
   <string name="morphe_liquid_glass_miniplayer_title">Trình phát thu nhỏ</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Áp dụng hiệu ứng kính lỏng cho thanh điều hướng kính</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Thanh điều hướng</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Áp dụng hiệu ứng kính lỏng cho các nút của trình phát và trình phát thu nhỏ, thay thế cho hiệu ứng làm mờ của chúng</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Áp dụng hiệu ứng kính lỏng cho các điều khiển trình phát kính và các nút trình phát thu nhỏ nếu các điều khiển trình phát kính được bật</string>
   <string name="morphe_liquid_glass_player_buttons_title">Các nút của trình phát và trình phát thu nhỏ</string>
   <string name="morphe_liquid_glass_settings_summary_none">Bật, nhưng không áp dụng cho bất kỳ đâu</string>
   <string name="morphe_liquid_glass_settings_summary_off">Tắt</string>
@@ -1829,7 +1833,7 @@ Hạn chế:
   <string name="morphe_liquid_glass_studio_hint">Kéo bản xem trước hoặc nhấn vào các tab</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Nhấn giữ và kéo qua các tab với thấu kính kính nâng lên</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Nhấn giữ và trượt các tab</string>
-  <string name="morphe_liquid_glass_studio_note">Kính lỏng được vẽ đè lên thanh điều hướng kính, trình phát thu nhỏ kính, menu kính và huy hiệu hình thu nhỏ kính. Hãy bật các tùy chọn đó trong phần cài đặt riêng của chúng. Các nút của trình phát và trình phát thu nhỏ không cần cài đặt bổ sung</string>
+  <string name="morphe_liquid_glass_studio_note">Hiệu ứng kính lỏng được vẽ đè lên thanh điều hướng kính, trình phát thu nhỏ kính, menu kính, huy hiệu hình thu nhỏ kính và các điều khiển trình phát kính. Hãy bật các tùy chọn đó trong cài đặt riêng của chúng. Các nút trình phát thu nhỏ sử dụng cài đặt của các điều khiển trình phát kính</string>
   <string name="morphe_liquid_glass_studio_preview_dark">Tối</string>
   <string name="morphe_liquid_glass_studio_preview_light">Sáng</string>
   <string name="morphe_liquid_glass_studio_preview_move">Di chuyển</string>

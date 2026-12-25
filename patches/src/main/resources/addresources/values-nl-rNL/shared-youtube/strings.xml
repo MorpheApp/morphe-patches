@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Momenteel aangemeld bij \'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Om deze functie te gebruiken, wijzig \'Standaard client\' naar \'Android VR\'</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Bediend door MicroG
 
 Om de oude aanmeldingsmethode te gebruiken, schakel 'Aanmelden bij Google-apps' uit"</string>
@@ -205,7 +205,7 @@ Om de oude aanmeldingsmethode te gebruiken, schakel 'Aanmelden bij Google-apps' 
 Klik hieronder op doorgaan om aan te melden"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Afmelden</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Instructies</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Activatienummer: %s
 
 1. Tik 'Open website' hieronder om de 'Apparaat verbinden'-website te openen
@@ -373,8 +373,8 @@ Er worden echter ook bepaalde gebruikersgegevens, zoals uw IP-adres, geregistree
   <!-- misc.spoof.microGStreamSpoofingPatch -->
   <string name="morphe_microg_stream_spoofing_title">Morphe MicroG-streamspoofing</string>
   <string name="morphe_microg_stream_spoofing_entry_1">Uitgeschakeld</string>
-  <string name="morphe_microg_stream_spoofing_entry_2">Gebruik Morphe MicroG lokale spoofing (aanbevolen)</string>
-  <string name="morphe_microg_stream_spoofing_entry_3">Gebruik Morphe MicroG API-spoofing</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG lokale spoofing (aanbevolen)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Morphe MicroG API-spoofing</string>
   <string name="morphe_microg_stream_spoofing_unsupported_toast">Werk MicroG bij. De geïnstalleerde versie ondersteunt geen streamspoofing</string>
   <string name="morphe_microg_stream_spoofing_dialog_title">Morphe MicroG-streamspoofing werkt niet</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->

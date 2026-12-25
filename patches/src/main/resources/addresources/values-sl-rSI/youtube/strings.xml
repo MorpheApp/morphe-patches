@@ -143,6 +143,10 @@ Da bo funkcija delovala tudi med predvajanjem v ozadju, nastavite uporabo bateri
   <string name="morphe_discord_rpc_button_label_summary">Besedilo gumba, ki odpre video</string>
   <string name="morphe_discord_rpc_placeholders_summary">Zastavki: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Odstrani video s profila, ko je predvajanje zaustavljeno</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Prikaži animirani predogled</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Prikaže kratek animirani predogled videa namesto njegove sličice, če ga video ima
+
+Zahteva prijavo z vašim računom Discord"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Prikaži gumb, ki odpre video v YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Prikaži preteklo in preostalo obdobje videa</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -1818,7 +1822,7 @@ Za prikaz menija 'Audio Track' spremenite 'Spoofanje video tokov' v katerega kol
   <string name="morphe_liquid_glass_miniplayer_title">Mini predvajalnik</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Uporabi tekoče steklo za navigacijsko vrstico</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Navigacijska vrstica</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Tekoče steklo uporabi za gumbe predvajalnika in mini predvajalnika namesto njihovega zameglitve</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Nalaga tekoče steklo na steklene kontrolnike predvajalnika in gumbe mini-predvajalnika, če so stekleni kontrolniki predvajalnika vklopljeni</string>
   <string name="morphe_liquid_glass_player_buttons_title">Gumbi predvajalnika in mini predvajalnika</string>
   <string name="morphe_liquid_glass_settings_summary_none">Vklopljeno, vendar nikjer uporabljeno</string>
   <string name="morphe_liquid_glass_settings_summary_off">Izklopljeno</string>
@@ -1829,7 +1833,7 @@ Za prikaz menija 'Audio Track' spremenite 'Spoofanje video tokov' v katerega kol
   <string name="morphe_liquid_glass_studio_hint">Povlecite predogled ali tapnite zavihke</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Pridržite in povlecite čez zavihke z dvignjeno stekleno lečo</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Pridržite in pomaknite zavihke</string>
-  <string name="morphe_liquid_glass_studio_note">Tekoče steklo se izriše čez stekleno navigacijsko vrsto, steklen mini predvajalnik, steklene meni in steklene oznake sličic. To vklopite v njihovih nastavitvah. Za gumbe predvajalnika in mini predvajalnika ni potrebne dodatne nastavitve</string>
+  <string name="morphe_liquid_glass_studio_note">Tekoče steklo se nariše čez steklen navigacijski vrstec, steklen mini-predvajalnik, steklene menije, steklene značke sličic in steklene kontrolnike predvajalnika. Vklopite jih v njihovih nastavitvah. Gumbi mini-predvajalnika uporabljajo nastavitev steklenih kontrolnikov predvajalnika</string>
   <string name="morphe_liquid_glass_studio_preview_dark">Temno</string>
   <string name="morphe_liquid_glass_studio_preview_light">Svetlo</string>
   <string name="morphe_liquid_glass_studio_preview_move">Premakni</string>

@@ -143,6 +143,10 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_button_label_summary">Tekst przycisku otwierającego film</string>
   <string name="morphe_discord_rpc_placeholders_summary">Zmienne: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Usuwa film z profilu, gdy odtwarzanie jest wstrzymane</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Pokaż animowany podgląd</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Pokaż krótki animowany podgląd wideo zamiast jego miniatury, jeśli wideo go posiada
+
+Wymaga zalogowania przy użyciu konta Discord"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Wyświetla przycisk otwierający film w YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Wyświetla upływający i pozostały czas filmu</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -1817,7 +1821,7 @@ Ograniczenia:
   <string name="morphe_liquid_glass_miniplayer_title">Miniodtwarzacz</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Stosuje efekt płynnego szkła do szklanego paska nawigacji</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Pasek nawigacji</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Stosuje efekt płynnego szkła do przycisków odtwarzacza i miniodtwarzacza zamiast ich rozmycia</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Stosuje efekt płynnego szkła do szklanych przycisków odtwarzacza oraz do przycisków miniodtwarzacza, jeśli szklane przyciski odtwarzacza są włączone</string>
   <string name="morphe_liquid_glass_player_buttons_title">Przyciski odtwarzacza i miniodtwarzacza</string>
   <string name="morphe_liquid_glass_settings_summary_none">Włączone, ale nie zastosowano nigdzie</string>
   <string name="morphe_liquid_glass_settings_summary_off">Wyłączone</string>
@@ -1828,7 +1832,7 @@ Ograniczenia:
   <string name="morphe_liquid_glass_studio_hint">Przeciągnij podgląd lub dotknij kart</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Przytrzymaj i przeciągnij po kartach z uniesioną szklaną soczewką</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Przytrzymaj i przesuwaj karty</string>
-  <string name="morphe_liquid_glass_studio_note">Płynne szkło jest rysowane na szklanym pasku nawigacji, szklanym miniodtwarzaczu, szklanych menu i szklanych plakietkach na miniaturkach. Włącz je w ich własnych ustawieniach. Przyciski odtwarzacza i miniodtwarzacza nie wymagają dodatkowego ustawienia</string>
+  <string name="morphe_liquid_glass_studio_note">Płynne szkło jest rysowane na szklanym pasku nawigacji, szklanym miniodtwarzaczu, szklanych menu, szklanych odznakach na miniaturach i szklanych przyciskach odtwarzacza. Włącz je w ich własnych ustawieniach. Przyciski miniodtwarzacza używają ustawienia szklanych przycisków odtwarzacza</string>
   <string name="morphe_liquid_glass_studio_preview_dark">Ciemny</string>
   <string name="morphe_liquid_glass_studio_preview_light">Jasny</string>
   <string name="morphe_liquid_glass_studio_preview_move">Przesuwaj</string>
@@ -2525,7 +2529,7 @@ Odtwarzanie filmu z użyciem AV1 może powodować zacinanie się lub gubienie kl
   <string name="morphe_ads_channel_whitelist_flyout_menu_title">Biała lista reklam w menu filmu</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_summary">Dodaje do menu opcję, która pozwala na wyświetlanie reklam na kanale danego filmu</string>
   <!-- "Spoof video streams" must use the same translation as morphe_spoof_video_streams_screen_title -->
-  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Ta funkcja może wymagać użycia \"Morphe MicroG stream spoofing\" lub zmiany opcji \"Fałszowanie strumieni filmów\" na \"TV\" albo logowanie \"Android VR\"</string>
+  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Ta funkcja może wymagać użycia opcji \"Fałszowanie strumieni Morphe MicroG\" lub zmiany \"Fałszowanie strumieni filmów\" na logowanie przez \"TV\" lub \"Android VR\"</string>
   <string name="morphe_playback_speed_channel_whitelist_title">Biała lista prędkości kanału</string>
   <string name="morphe_playback_speed_channel_whitelist_summary">Filmy z kanałów na białej liście są zawsze odtwarzane z prędkością 1x</string>
   <string name="morphe_playback_speed_channel_whitelist_flyout_add">Dodaj kanał do białej listy prędkości</string>

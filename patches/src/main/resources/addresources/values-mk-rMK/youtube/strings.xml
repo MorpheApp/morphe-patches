@@ -143,6 +143,10 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_button_label_summary">Текст на копчето што го отвора видеото</string>
   <string name="morphe_discord_rpc_placeholders_summary">Заменители: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Отстрани го видеото од вашиот профил додека репродукцијата е паузирана</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Прикажи анимиран преглед</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Прикажи кратак анимиран преглед на видеото наместо неговата минијатура, ако видеото има една.
+
+Потребна е најава со вашата сметка на Discord"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Прикажи копче кое го отвора видеото во YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Прикажи го поминатото и преостанатото време од видеото</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -1818,7 +1822,7 @@ Second \"item\" text"</string>
   <string name="morphe_liquid_glass_miniplayer_title">Миниплеер</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Применува течно стакло на стаклената лента за навигација</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Лента за навигација</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Применува течно стакло на копчињата на плеерот и мини-плеерот, наместо нивното заматување</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Применува течно стакло на стаклените контроли на плеерот и на копчињата на мини-плеерот доколку стаклените контроли на плеерот се вклучени</string>
   <string name="morphe_liquid_glass_player_buttons_title">Копчиња на плеерот и мини-плеерот</string>
   <string name="morphe_liquid_glass_settings_summary_none">Вклучено, но не е применето никаде</string>
   <string name="morphe_liquid_glass_settings_summary_off">Исклучено</string>
@@ -1829,7 +1833,7 @@ Second \"item\" text"</string>
   <string name="morphe_liquid_glass_studio_hint">Повлечете го прегледот или допрете ги разделите</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Држете и влечете низ разделите со подигната стаклена леќа</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Држете и поместувајте раздели</string>
-  <string name="morphe_liquid_glass_studio_note">Течното стакло се црта преку стаклената лента за навигација, стаклениот мини-плеер, стаклените менија и стаклените значки на сликите-минијатури. Вклучете ги тие во нивните сопствени поставки. Копчињата на плеерот и мини-плеерот не бараат посебна поставка</string>
+  <string name="morphe_liquid_glass_studio_note">Течното стакло се црта над стаклената лента за навигација, стаклениот мини-плеер, стаклените менија, стаклените значки на сликите во минијатура и стаклените контроли на плеерот. Вклучете ги истите во нивните сопствени поставки. Копчињата на мини-плеерот ја користат поставката на стаклените контроли на плеерот</string>
   <string name="morphe_liquid_glass_studio_preview_dark">Темно</string>
   <string name="morphe_liquid_glass_studio_preview_light">Светло</string>
   <string name="morphe_liquid_glass_studio_preview_move">Помести</string>

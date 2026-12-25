@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">現在 \"Android VR\" にログインしています</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">この機能を使用するには、「デフォルトのクライアント」を「Android VR」に変更してください</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"MicroG によって制御されています
 
 従来のサインイン手順を使用するには、「Google アプリにログイン」を無効にしてください"</string>
@@ -205,7 +205,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 ログインするには、[続行] をタップしてください"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">ログアウト</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">操作手順</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"アクティベーション コード: %s
 
 1. 下記の [ウェブサイトを開く] をタップして「デバイスの接続」と表示されるウェブサイトを開く
@@ -373,8 +373,8 @@ AIに短いコードをリクエストするか、コードを分割して貼り
   <!-- misc.spoof.microGStreamSpoofingPatch -->
   <string name="morphe_microg_stream_spoofing_title">Morphe MicroG ストリーム偽装</string>
   <string name="morphe_microg_stream_spoofing_entry_1">無効</string>
-  <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG のローカル偽装を使用（推奨）</string>
-  <string name="morphe_microg_stream_spoofing_entry_3">Morphe MicroG API 偽装を使用</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG ローカルスプーフィング (推奨)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Morphe MicroG API スプーフィング</string>
   <string name="morphe_microg_stream_spoofing_unsupported_toast">MicroG を更新してください。インストールされているバージョンはストリーム偽装に対応していません</string>
   <string name="morphe_microg_stream_spoofing_dialog_title">Morphe MicroG ストリーム偽装が機能しません</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->

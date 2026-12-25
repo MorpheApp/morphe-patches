@@ -143,6 +143,10 @@ Per mantenerlo attivo durante la riproduzione in background, imposta l'uso della
   <string name="morphe_discord_rpc_button_label_summary">Testo del pulsante che apre il video</string>
   <string name="morphe_discord_rpc_placeholders_summary">Segnaposto: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Rimuovi il video dal tuo profilo quando la riproduzione è in pausa</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Mostra anteprima animata</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Mostra una breve anteprima animata del video invece della sua miniatura, se il video ne ha una
+
+Richiede l'accesso con il tuo account Discord"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Mostra un pulsante che apre il video in YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Mostra il tempo trascorso e rimanente del video</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -1817,7 +1821,7 @@ Per mostrare il menu 'Audio Track', cambia 'Falsificazione dei flussi video' in 
   <string name="morphe_liquid_glass_miniplayer_title">Lettore minimizzato</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Applica l\'effetto liquid glass alla barra di navigazione in vetro</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Barra di navigazione</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Applica il vetro liquido ai pulsanti del player e del miniplayer, al posto della loro sfocatura</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Applica il vetro liquido ai controlli del lettore in vetro e ai pulsanti del miniplayer se i controlli del lettore in vetro sono attivati</string>
   <string name="morphe_liquid_glass_player_buttons_title">Pulsanti del player e del miniplayer</string>
   <string name="morphe_liquid_glass_settings_summary_none">Attivo, ma non applicato a nulla</string>
   <string name="morphe_liquid_glass_settings_summary_off">Spento</string>
@@ -1828,7 +1832,7 @@ Per mostrare il menu 'Audio Track', cambia 'Falsificazione dei flussi video' in 
   <string name="morphe_liquid_glass_studio_hint">Trascina l\'anteprima o tocca le schede</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Tieni premuto e trascina tra le schede con una lente di vetro sollevata</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Tieni premuto e scorri le schede</string>
-  <string name="morphe_liquid_glass_studio_note">Il vetro liquido viene disegnato sopra la barra di navigazione in vetro, il miniplayer in vetro, i menu in vetro e i badge delle miniature in vetro. Attivali nelle rispettive impostazioni. I pulsanti del player e del miniplayer non richiedono un\'altra impostazione</string>
+  <string name="morphe_liquid_glass_studio_note">Il vetro liquido viene disegnato sopra la barra di navigazione in vetro, il miniplayer in vetro, i menu in vetro, i badge delle miniature in vetro e i controlli del lettore in vetro. Attivali nelle rispettive impostazioni. I pulsanti del miniplayer utilizzano l\'impostazione dei controlli del lettore in vetro</string>
   <string name="morphe_liquid_glass_studio_preview_dark">Scuro</string>
   <string name="morphe_liquid_glass_studio_preview_light">Chiaro</string>
   <string name="morphe_liquid_glass_studio_preview_move">Sposta</string>

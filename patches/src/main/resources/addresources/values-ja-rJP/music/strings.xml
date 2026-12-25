@@ -628,6 +628,10 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">再生が一時停止されている間、プロフィールからトラックを削除します</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">メタデータから不要なテキストを除去</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">\"Official Video\"、\"Remastered\"、\"- Topic\"などの不要な情報を削除します</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">アニメーション アートワークを表示</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"「アニメーション アートワーク」がオンの場合は曲のアニメーション アートワークを、動画の再生中は短いアニメーション プレビューを表示します
+
+Discord アカウントでのログインが必要です"</string>
   <string name="morphe_discord_rpc_show_album_title">アルバム名を表示</string>
   <string name="morphe_discord_rpc_show_album_summary">アルバム名とアートワークを表示</string>
   <string name="morphe_discord_rpc_show_buttons_summary">YouTube Musicでトラックを開くボタンを表示</string>
@@ -1303,7 +1307,7 @@ Cookie を貼り付ける手順:
   <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
   <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG ストリームスプーフィング\"がオフになります</string>
   <string name="morphe_music_crossfade_setup_dialog_title">クロスフェードの設定</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">クロスフェードには「ビデオストリームの擬装」パッチが必要です。このパッチを含めてアプリを再度パッチしてください</string>
+  <string name="morphe_music_crossfade_setup_unavailable_message">クロスフェードには「Spoof video streams」パッチが必要です。このパッチを含めた上で、再度アプリにパッチを適用してください</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">YouTube Music で再生</string>

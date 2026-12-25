@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Actualmente conectado a \'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Para usar esta función, cambia \"Cliente predeterminado\" a \"Android VR\"</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Controlado por MicroG
 
 Para usar el flujo de inicio de sesión heredado, desactiva \"Iniciar sesión en las aplicaciones de Google\""</string>
@@ -205,7 +205,7 @@ Para usar el flujo de inicio de sesión heredado, desactiva \"Iniciar sesión en
 Para iniciar sesión, pulsa en continuar a continuación"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Cerrar sesión</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Instrucciones</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Código de activación: %s
 
 1. Pulsa 'Abrir sitio web' a continuación para abrir el sitio web 'Conectar un dispositivo'
@@ -373,8 +373,8 @@ Sin embargo, esto también registrará algunos datos del usuario, como su direcc
   <!-- misc.spoof.microGStreamSpoofingPatch -->
   <string name="morphe_microg_stream_spoofing_title">Simulación de flujos de Morphe MicroG</string>
   <string name="morphe_microg_stream_spoofing_entry_1">Desactivado</string>
-  <string name="morphe_microg_stream_spoofing_entry_2">Usar simulación local de Morphe MicroG (recomendado)</string>
-  <string name="morphe_microg_stream_spoofing_entry_3">Usar simulación de API de Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Suplantación local de Morphe MicroG (recomendado)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Suplantación de API de Morphe MicroG</string>
   <string name="morphe_microg_stream_spoofing_unsupported_toast">Actualiza MicroG. La versión instalada no admite la simulación de flujos</string>
   <string name="morphe_microg_stream_spoofing_dialog_title">La simulación de flujos de Morphe MicroG no funciona</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->

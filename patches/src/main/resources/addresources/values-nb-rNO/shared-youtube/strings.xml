@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Logget inn på \"Android VR\" for øyeblikket</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">For å bruke denne funksjonen, endre \"Standardklient\" til \"Android VR\"</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Kontrollert av MicroG
 
 For å bruke den gamle påloggingsflyten, deaktiver \"Logg på Google-apper\""</string>
@@ -205,7 +205,7 @@ For å bruke den gamle påloggingsflyten, deaktiver \"Logg på Google-apper\""</
 Trykk fortsett nedenfor for å logge inn"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Logg ut</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Instruksjoner</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Aktiveringskode: %s
 
 1. Trykk på 'Åpne nettsted' nedenfor for å åpne nettstedet 'Koble til en enhet'
@@ -373,8 +373,8 @@ Likevel vil dette også logge enkelte brukerdata, som IP-adressen din"</string>
   <!-- misc.spoof.microGStreamSpoofingPatch -->
   <string name="morphe_microg_stream_spoofing_title">Morphe MicroG-strømforfalskning</string>
   <string name="morphe_microg_stream_spoofing_entry_1">Deaktivert</string>
-  <string name="morphe_microg_stream_spoofing_entry_2">Bruk lokal forfalskning med Morphe MicroG (anbefalt)</string>
-  <string name="morphe_microg_stream_spoofing_entry_3">Bruk API-forfalskning med Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Lokal spoofing for Morphe MicroG (anbefalt)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Morphe MicroG API-spoofing</string>
   <string name="morphe_microg_stream_spoofing_unsupported_toast">Oppdater MicroG. Den installerte versjonen støtter ikke strømforfalskning</string>
   <string name="morphe_microg_stream_spoofing_dialog_title">Morphe MicroG-strømforfalskning fungerer ikke</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->

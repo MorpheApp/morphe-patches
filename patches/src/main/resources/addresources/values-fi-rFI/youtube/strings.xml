@@ -143,6 +143,10 @@ Jotta toiminto pysyy käytössä taustatoiston aikana, aseta YouTuben akun käyt
   <string name="morphe_discord_rpc_button_label_summary">Videon avaavan painikkeen teksti</string>
   <string name="morphe_discord_rpc_placeholders_summary">Paikkamerkit: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Poista video profiilistasi, kun toisto on tauolla</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Näytä animoitu esikatselu</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Näytä videon lyhyt animoitu esikatselu pikkukuvan sijaan, jos videossa on sellainen
+
+Vaatii kirjautumisen Discord-tilillesi"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Näytä painike, joka avaa videon YouTubessa</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Näytä videon kulunut ja jäljellä oleva aika</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -1818,7 +1822,7 @@ Jos haluat näyttää ääniraitavalikon, vaihda \"Naamioi videovirrat\" -asetuk
   <string name="morphe_liquid_glass_miniplayer_title">Minisoitin</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Käyttää nestemäistä lasia lasiseen navigointipalkkiin</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Navigointipalkki</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Käyttää nestemäistä lasia soittimen ja minisoittimen painikkeissa sumennuksen sijasta</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Lisää nestemäistä lasia lasisiin soitusohjaimiin ja minisoittimen painikkeisiin, jos lasiset soitusohjaimet on otettu käyttöön</string>
   <string name="morphe_liquid_glass_player_buttons_title">Soittimen ja minisoittimen painikkeet</string>
   <string name="morphe_liquid_glass_settings_summary_none">Päällä, mutta ei käytössä missään</string>
   <string name="morphe_liquid_glass_settings_summary_off">Pois</string>
@@ -1829,7 +1833,7 @@ Jos haluat näyttää ääniraitavalikon, vaihda \"Naamioi videovirrat\" -asetuk
   <string name="morphe_liquid_glass_studio_hint">Vedä esikatselua tai napauta välilehtiä</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Pidä painettuna ja vedä välilehtien yli kohotetulla lasilinssillä</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Pidä painettuna ja liu\'uta välilehtiä</string>
-  <string name="morphe_liquid_glass_studio_note">Nestemäinen lasi piirretään lasisen navigointipalkin, lasisen minisoittimen, lasisten valikoiden ja lasisten pikkukuvan merkkien päälle. Ota nämä käyttöön niiden omista asetuksista. Soittimen ja minisoittimen painikkeet eivät tarvitse erillistä asetusta</string>
+  <string name="morphe_liquid_glass_studio_note">Nestemäistä lasia piirretään lasisen navigointipalkin, lasisen minisoittimen, lasisten valikoiden, lasisten pikkukuvaruutujen merkkien ja lasisten soitusohjaimien päälle. Ota nämä käyttöön omista asetuksistaan. Minisoittimen painikkeet käyttävät lasisten soitusohjaimien asetusta</string>
   <string name="morphe_liquid_glass_studio_preview_dark">Tumma</string>
   <string name="morphe_liquid_glass_studio_preview_light">Vaalea</string>
   <string name="morphe_liquid_glass_studio_preview_move">Siirrä</string>

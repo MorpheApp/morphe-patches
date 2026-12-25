@@ -614,9 +614,28 @@ Second \"item\" text"</string>
 ເພື່ອໃຫ້ແນ່ໃຈວ່າ scrobbling ຖືກຊິງຄ໌ໃນລະຫວ່າງການຫຼິ້ນໃນພື້ນຫຼັງ, ໃຫ້ກວດສອບວ່າການນຳໃຊ້ແບັດເຕີຣີຂອງແອັບ YouTube Music ຖືກຕັ້ງຄ່າເປັນ \"ບໍ່ຈຳກັດ\""</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_enabled_ai_hint">ສະແດງເພງທີ່ທ່ານກໍາລັງຟັງຢູ່ໃນສະຖານະໂປຣໄຟລ໌ຜູ້ໃຊ້ Discord ຂອງທ່ານ</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence ສະແດງເພງທີ່ກຳລັງຫຼິ້ນໃນໂປຣໄຟລ໌ Discord ຂອງທ່ານ
+
+ຫາກແອັບ Discord ຖືກຕິດຕັ້ງໃນອຸປະກອນນີ້, ມັນຈະສະແດງເພງໃນບັນຊີທີ່ລົງຊື່ເຂົ້າໃຊ້ຢູ່. ຖ້າບໍ່ດັ່ງນັ້ນ, ໃຫ້ເຂົ້າສູ່ລະບົບດ້ວຍບັນຊີ Discord ຂອງທ່ານ
+
+ຫາກເພງບໍ່ສະແດງ, ໃຫ້ເປີດ \"Share your detected activities with others\" ໃນການຕັ້ງຄ່າ Activity Privacy ຂອງ Discord
+
+ເພື່ອໃຫ້ມັນເຮັດວຽກຕໍ່ໄປໃນຂະນະຫຼິ້ນພື້ນຫຼັງ, ໃຫ້ຕັ້ງການໃຊ້ແບັດເຕີຣີຂອງ YouTube Music ເປັນ \"Unrestricted\""</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">ສິນລະປິນ</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">ຊື່ເພງ</string>
+  <string name="morphe_discord_rpc_button_label_summary">ຂໍ້ຄວາມຂອງປຸ່ມທີ່ເປີດເພງ</string>
   <string name="morphe_discord_rpc_placeholders_summary">ຕົວແທນ: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">ລຶບເພງອອກຈາກໂປຣໄຟລ໌ຂອງທ່ານໃນຂະນະທີ່ຢຸດການຫຼິ້ນຊົ່ວຄາວ</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">ລ້າງຂໍ້ມູນເມຕາດາຕາ</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">ລຶບຂໍ້ມູນທີ່ບໍ່ຈຳເປັນ ເຊັ່ນ \"Official Video\", \"Remastered\" ແລະ \"- Topic\"</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">ສະແດງຮູບປົກແບບເຄື່ອນໄຫວ</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"ສະແດງຮູບປົກແບບເຄື່ອນໄຫວຂອງເພງ ຖ້າເປີດໃຊ້ Animated artwork ຫຼື ສະແດງຕົວຢ່າງວິດີໂອສັ້ນແບບເຄື່ອນໄຫວ ຖ້າກຳລັງຫຼິ້ນວິດີໂອ
+
+ຕ້ອງເຂົ້າສູ່ລະບົບດ້ວຍບັນຊີ Discord ຂອງທ່ານ"</string>
+  <string name="morphe_discord_rpc_show_album_title">ສະແດງຊື່ອັລບັ້ມ</string>
+  <string name="morphe_discord_rpc_show_album_summary">ສະແດງຊື່ອັລບັ້ມພ້ອມກັບຮູບປົກ</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">ສະແດງປຸ່ມທີ່ເປີດເພງໃນ YouTube Music</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">ສະແດງເວລາທີ່ຜ່ານໄປ ແລະ ເວລາທີ່ເຫຼືອຂອງເພງ</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">ຂ້າມແທຣັກຂອງສິລະປິນທີ່ຊຸມຊົນລາຍງານວ່າເປັນ AI</string>

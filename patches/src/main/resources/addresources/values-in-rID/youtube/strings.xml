@@ -143,6 +143,10 @@ Agar tetap berfungsi selama pemutaran latar belakang, atur penggunaan baterai Yo
   <string name="morphe_discord_rpc_button_label_summary">Teks tombol yang membuka video</string>
   <string name="morphe_discord_rpc_placeholders_summary">Placeholder: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Hapus video dari profil Anda saat pemutaran dijeda</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Tampilkan pratinjau animasi</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Tampilkan pratinjau animasi singkat dari video sebagai pengganti thumbnail-nya, jika video memilikinya
+
+Memerlukan login dengan akun Discord Anda"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Tampilkan tombol yang membuka video di YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Tampilkan waktu yang telah berlalu dan sisa waktu video</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -1818,7 +1822,7 @@ Untuk menampilkan menu 'Trek Audio', ubah 'Palsukan aliran video' ke klien apa p
   <string name="morphe_liquid_glass_miniplayer_title">Pemutar mini</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Menerapkan liquid glass ke bilah navigasi glass</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Bilah navigasi</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Menerapkan kaca cair pada tombol pemutar dan miniplayer, sebagai pengganti blur</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Menerapkan liquid glass pada kontrol pemutar kaca dan pada tombol miniplayer jika kontrol pemutar kaca dinyalakan</string>
   <string name="morphe_liquid_glass_player_buttons_title">Tombol pemutar dan miniplayer</string>
   <string name="morphe_liquid_glass_settings_summary_none">Aktif, tetapi tidak diterapkan di mana pun</string>
   <string name="morphe_liquid_glass_settings_summary_off">Nonaktif</string>
@@ -1829,7 +1833,7 @@ Untuk menampilkan menu 'Trek Audio', ubah 'Palsukan aliran video' ke klien apa p
   <string name="morphe_liquid_glass_studio_hint">Seret pratinjau atau ketuk tab</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Tahan dan seret melintasi tab dengan lensa kaca yang terangkat</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Tahan dan geser tab</string>
-  <string name="morphe_liquid_glass_studio_note">Kaca cair digambar di atas bilah navigasi kaca, miniplayer kaca, menu kaca, dan lencana thumbnail kaca. Aktifkan fitur tersebut di pengaturannya masing-masing. Tombol pemutar dan miniplayer tidak memerlukan pengaturan tambahan</string>
+  <string name="morphe_liquid_glass_studio_note">Liquid glass digambar di atas bilah navigasi kaca, miniplayer kaca, menu kaca, lencana thumbnail kaca, dan kontrol pemutar kaca. Nyalakan fitur tersebut di pengaturan masing-masing. Tombol miniplayer menggunakan pengaturan dari kontrol pemutar kaca</string>
   <string name="morphe_liquid_glass_studio_preview_dark">Gelap</string>
   <string name="morphe_liquid_glass_studio_preview_light">Terang</string>
   <string name="morphe_liquid_glass_studio_preview_move">Pindah</string>

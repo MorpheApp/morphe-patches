@@ -125,7 +125,7 @@ Second \"item\" text"</string>
 
 إذا كنت من مستخدمي YouTube Premium، فقد لا تحتاج إلى هذا الإعداد"</string>
   <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_spoof_video_streams_unavailable_summary">لاستخدام هذه الميزة، قم بإيقاف تشغيل \"انتحال بث Morphe MicroG\"</string>
+  <string name="morphe_spoof_video_streams_unavailable_summary">لاستخدام هذه الميزة، قم بإيقاف تشغيل \'Morphe MicroG Stream Spoofing\'</string>
   <string name="morphe_spoof_video_streams_ai_hint">يصلح الفيديوهات التي لا تعمل، أو تستمر في التحميل أو التوقف المؤقت، أو تظهر بها رسالة خطأ في التشغيل أو \'المحتوى غير متاح\'</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">تعذر جلب أي تدفقات عميل</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">مسجّل حاليًا في \'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">لاستخدام هذه الميزة، غيّر \'العميل الافتراضي\' إلى \'Android VR\'</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"يتم التحكم به بواسطة MicroG
 
 لاستخدام تدفق تسجيل الدخول القديم، قم بتعطيل 'تسجيل الدخول إلى تطبيقات Google'"</string>
@@ -205,7 +205,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 لتسجيل الدخول، اضغط على متابعة بالأسفل"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">تسجيل خروج</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">تعليمات</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"رمز التفعيل: %s
 
 1. انقر على 'فتح الموقع' أدناه لفتح موقع 'ربط جهاز'
@@ -371,16 +371,16 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_remove_viewer_discretion_dialog_title">إزالة نافذة تحذير تقدير المشاهد</string>
   <string name="morphe_remove_viewer_discretion_dialog_summary">هذا لا يتجاوز شرط العمر. بل يقبله تلقائيًا</string>
   <!-- misc.spoof.microGStreamSpoofingPatch -->
-  <string name="morphe_microg_stream_spoofing_title">انتحال بث Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_title">Morphe MicroG Stream Spoofing</string>
   <string name="morphe_microg_stream_spoofing_entry_1">معطّل</string>
-  <string name="morphe_microg_stream_spoofing_entry_2">استخدام انتحال Morphe MicroG المحلي (موصى به)</string>
-  <string name="morphe_microg_stream_spoofing_entry_3">استخدام انتحال واجهة برمجة تطبيقات Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">انتحال محلي عبر Morphe MicroG (موصى به)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">انتحال واجهة برمجة تطبيقات Morphe MicroG</string>
   <string name="morphe_microg_stream_spoofing_unsupported_toast">قم بتحديث MicroG. الإصدار المثبت لا يدعم انتحال البث</string>
   <string name="morphe_microg_stream_spoofing_dialog_title">انتحال بث Morphe MicroG لا يعمل</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_microg_stream_spoofing_dialog_message">"تعذر على Morphe MicroG الحصول على ما يلزم لتشغيل مقاطع الفيديو
+  <string name="morphe_microg_stream_spoofing_dialog_message">"تعذر على Morphe MicroG الحصول على ما يلزم لتشغيل الفيديوهات
 
-قم بتفعيل \"انتحال تدفقات الفيديو\" لإصلاح التشغيل"</string>
+قم بتفعيل 'Spoof Video Streams' لإصلاح التشغيل"</string>
   <string name="morphe_microg_stream_spoofing_dialog_turn_on">تشغيل</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">إصدار تطبيق وهمي</string>

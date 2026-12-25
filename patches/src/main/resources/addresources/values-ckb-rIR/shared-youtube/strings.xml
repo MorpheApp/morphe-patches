@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">ئێستا چووەتە ژوورەوە بۆ \'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">بۆ بەکارهێنانی ئەم تایبەتمەندیە، \'کڕیاری بنەڕەت\' بگۆڕە بۆ \'Android VR\'</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"لای MicroG کۆنترۆڵ دەکرێت
 
 بۆ بەکارهێنانی ڕێگای کۆنی چوونەژوورەوە، 'چوونەژوورەوە بۆ ئەپەکانی گووگڵ' لادەبەرە"</string>
@@ -205,7 +205,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 بۆ چوونەژوورەوە، کلیک لەسەر بەردەوامبوون لە خوارەوە بکە"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">چوونەدەرەوە</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">ڕێنماییەکان</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"کۆدی چالاککردن: %s
 
 1. کلیک لەسەر 'Open website' ی خوارەوە بکە بۆ کردنەوەی سایتی 'Connect a device'
@@ -373,8 +373,8 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- misc.spoof.microGStreamSpoofingPatch -->
   <string name="morphe_microg_stream_spoofing_title">سپووفکردنی ستریمی Morphe MicroG</string>
   <string name="morphe_microg_stream_spoofing_entry_1">ناچالاک</string>
-  <string name="morphe_microg_stream_spoofing_entry_2">بەکارهێنانی Morphe MicroG local spoofing (پێشنیارکراوە)</string>
-  <string name="morphe_microg_stream_spoofing_entry_3">بەکارهێنانی spoofing-ی APIی Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">تەڵخەڵاتنی لۆکاڵی Morphe MicroG (پێشنیارکراوە)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">تەڵخەڵاتنی APIی Morphe MicroG</string>
   <string name="morphe_microg_stream_spoofing_unsupported_toast">MicroG نوێ بکەرەوە. وەشانە دامەزراوەکە پشتگیری spoofing-ی ستریم ناکات</string>
   <string name="morphe_microg_stream_spoofing_dialog_title">سپووفکردنی ستریمی Morphe MicroG کار ناکات</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->

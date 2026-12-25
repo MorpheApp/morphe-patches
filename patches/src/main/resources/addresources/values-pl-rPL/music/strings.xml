@@ -628,6 +628,10 @@ Aby zapewnić ciągłość synchronizacji podczas odtwarzania w tle, upewnij si�
   <string name="morphe_discord_rpc_hide_when_paused_summary">Usuwa utwór z profilu, gdy odtwarzanie jest wstrzymane</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">Oczyszczaj metadane</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Usuwa zbędne dopiski, takie jak \"Official Video\", \"Remastered\" i \"- Topic\"</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Pokaż animowaną grafikę</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Pokazuje animowaną grafikę utworu, jeśli opcja Animowana grafika jest włączona, lub krótki animowany podgląd, jeśli odtwarzany jest film
+
+Wymaga zalogowania się na swoje konto Discord"</string>
   <string name="morphe_discord_rpc_show_album_title">Pokaż nazwę albumu</string>
   <string name="morphe_discord_rpc_show_album_summary">Wyświetla nazwę albumu wraz z okładką</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Wyświetla przycisk otwierający utwór w YouTube Music</string>
@@ -1300,7 +1304,7 @@ Teksty pochodzą z zewnętrznych usług, które nie są powiązane z Morphe, prz
 ​Włączenie przenikania zmieni te ustawienia za Ciebie. Aplikacja uruchomi się ponownie po opuszczeniu ustawień."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Włącz</string>
   <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\" zostanie wyłączone</string>
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Fałszowanie strumieni Morphe MicroG\" zostanie wyłączone</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Skonfiguruj przenikanie</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Przenikanie wymaga modyfikacji \"Fałszowanie strumieni filmów\". Zmodyfikuj aplikację ponownie z jej uwzględnieniem</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

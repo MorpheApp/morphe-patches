@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Aktuálně přihlášeno do \"Android VR\"</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Chcete-li tuto funkci použít, změňte \"Výchozí klient\" na \"Android VR\"</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Ovládáno aplikací MicroG
 
 Pro použití staršího procesu přihlášení zakažte možnost „Přihlášení k aplikacím Google“"</string>
@@ -205,7 +205,7 @@ Pro použití staršího procesu přihlášení zakažte možnost „Přihláše
 Chcete-li se přihlásit, stiskněte níže tlačítko Pokračovat"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Odhlásit se</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Pokyny</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Kód pro aktivaci: %s
 
 1. Stiskněte Otevřít web níže a otevřete webovou stránku Connect a device (Připojit zařízení)
@@ -373,8 +373,8 @@ Bude však zaznamenávat i některá uživatelská data, jako je vaše IP adresa
   <!-- misc.spoof.microGStreamSpoofingPatch -->
   <string name="morphe_microg_stream_spoofing_title">Simulace streamů Morphe MicroG</string>
   <string name="morphe_microg_stream_spoofing_entry_1">Zakázáno</string>
-  <string name="morphe_microg_stream_spoofing_entry_2">Použít lokální simulaci Morphe MicroG (doporučeno)</string>
-  <string name="morphe_microg_stream_spoofing_entry_3">Použít simulaci API Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Lokální spoofing Morphe MicroG (doporučeno)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Spoofing API Morphe MicroG</string>
   <string name="morphe_microg_stream_spoofing_unsupported_toast">Aktualizujte MicroG. Nainstalovaná verze nepodporuje simulaci streamů</string>
   <string name="morphe_microg_stream_spoofing_dialog_title">Simulace streamů Morphe MicroG nefunguje</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->

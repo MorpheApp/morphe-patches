@@ -143,6 +143,10 @@ Om dit tydens agtergrondterugspeeling te laat werk, stel die batterygebruik van 
   <string name="morphe_discord_rpc_button_label_summary">Teks van die knoppie wat die video oopmaak</string>
   <string name="morphe_discord_rpc_placeholders_summary">Plekhouers: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Verwyder die video van jou profiel terwyl terugspeeling gepouseer is</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Wys geanimeerde voorskou</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Wys 'n kort geanimeerde voorskou van die video in plaas van sy duimnaelskets, as die video een het
+
+Vereis aanmelding met jou Discord-rekening"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Wys \'n knoppie wat die video in YouTube oopmaak</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Wys die verloopte en oorblywende tyd van die video</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -1818,7 +1822,7 @@ Om die 'Audio Track'-kieslys te wys, verander 'Vervals videostrome' na enige kli
   <string name="morphe_liquid_glass_miniplayer_title">Mini-speler</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Pas vloeibare glas toe op die glas navigasiebalk</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Navigasiebalk</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Pas vloeibare glas toe aan die speler- en mini-spelerknoppies in plaas van hul vervaging</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Pas vloeibare glas toe aan die glas-spelerbeheerings en aan die miniplayer-knoppies as die glas-spelerbeheerings aan is</string>
   <string name="morphe_liquid_glass_player_buttons_title">Speler- en mini-spelerknoppies</string>
   <string name="morphe_liquid_glass_settings_summary_none">Aan, maar nêrens toegepas nie</string>
   <string name="morphe_liquid_glass_settings_summary_off">Af</string>
@@ -1829,7 +1833,7 @@ Om die 'Audio Track'-kieslys te wys, verander 'Vervals videostrome' na enige kli
   <string name="morphe_liquid_glass_studio_hint">Sleep die voorskou of tik op die oortjies</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Hou in en sleep oor die oortjies met \'n opgetilde glaslens</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Hou in en skuif oortjies</string>
-  <string name="morphe_liquid_glass_studio_note">Vloeibare glas word oor die glas-navigasiebalk, glas-miniplayer, glas-spyskaarte en glas-miniatuur-kentekens getrek. Skakel dit in hul eie instellings aan. Die speler- en miniplayer-knoppies benodig nie \'n ander instelling nie</string>
+  <string name="morphe_liquid_glass_studio_note">Vloeibare glas word oor die glas-navigasiebalk, glas-miniplayer, glas-spyskaarte, glas-miniatuurkentekens en glas-spelerbeheerings getrek. Skakel dit aan in hul eie instellings. Die miniplayer-knoppies gebruik die instelling van die glas-spelerbeheerings</string>
   <string name="morphe_liquid_glass_studio_preview_dark">Donker</string>
   <string name="morphe_liquid_glass_studio_preview_light">Lig</string>
   <string name="morphe_liquid_glass_studio_preview_move">Skuif</string>

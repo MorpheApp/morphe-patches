@@ -143,6 +143,10 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_button_label_summary">Текст кнопки, которая открывает видео</string>
   <string name="morphe_discord_rpc_placeholders_summary">Заполнители: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Удалять видео из вашего профиля, когда воспроизведение приостановлено</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Показывать анимированный предпросмотр</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Показывать короткий анимированный предпросмотр видео вместо его миниатюры, если она есть
+
+Требуется вход в аккаунт Discord"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Показывать кнопку, которая открывает видео в YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Показывать прошедшее и оставшееся время видео</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -1818,7 +1822,7 @@ Second \"item\" text"</string>
   <string name="morphe_liquid_glass_miniplayer_title">Мини-проигрыватель</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Применяет эффект жидкого стекла к стеклянной панели навигации</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Панель навигации</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Применяет эффект жидкого стекла к кнопкам плеера и миниплеера вместо их размытия</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Применяет эффект жидкого стекла к стеклянным элементам управления плеером и кнопкам минимизированного плеера, если стеклянные элементы управления плеером включены</string>
   <string name="morphe_liquid_glass_player_buttons_title">Кнопки плеера и миниплеера</string>
   <string name="morphe_liquid_glass_settings_summary_none">Включено, но не применено нигде</string>
   <string name="morphe_liquid_glass_settings_summary_off">Выключено</string>
@@ -1829,7 +1833,7 @@ Second \"item\" text"</string>
   <string name="morphe_liquid_glass_studio_hint">Перетащите область предпросмотра или нажмите на вкладки</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Удерживайте и перемещайте по вкладкам с эффектом приподнятой стеклянной линзы</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Удержание и прокрутка вкладок</string>
-  <string name="morphe_liquid_glass_studio_note">Жидкое стекло отрисовывается поверх стеклянной панели навигации, стеклянного миниплеера, стеклянных меню и стеклянных значков миниатюр. Включите эти параметры в соответствующих настройках. Для кнопок плеера и миниплеера отдельная настройка не требуется</string>
+  <string name="morphe_liquid_glass_studio_note">Жидкое стекло отрисовывается поверх стеклянной панели навигации, стеклянного минимизированного плеера, стеклянных меню, стеклянных значков миниатюр и стеклянных элементов управления плеером. Включите их в соответствующих настройках. Кнопки минимизированного плеера используют настройки стеклянных элементов управления плеером</string>
   <string name="morphe_liquid_glass_studio_preview_dark">Тёмная</string>
   <string name="morphe_liquid_glass_studio_preview_light">Светлая</string>
   <string name="morphe_liquid_glass_studio_preview_move">Переместить</string>

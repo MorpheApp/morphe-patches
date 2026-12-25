@@ -143,6 +143,10 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_button_label_summary">טקסט של הכפתור שפותח את הסרטון</string>
   <string name="morphe_discord_rpc_placeholders_summary">ממלאי מקום: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">הסר את הסרטון מהפרופיל שלך בזמן שהניגון מושהה</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">הצג תצוגה מקדימה מונפשת</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"הצג תצוגה מקדימה מונפשת קצרה של הסרטון במקום התמונה הממוזערת שלו, אם יש לסרטון אחת
+
+דורש התחברות לחשבון Discord שלך"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">הצג כפתור שפותח את הסרטון ב-YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">הצג את הזמן שחלף ואת הזמן שנותר בסרטון</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -1818,7 +1822,7 @@ Second \"item\" text"</string>
   <string name="morphe_liquid_glass_miniplayer_title">מיני-נגן</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">מחיל זכוכית נוזלית על סרגל הניווט מזכוכית</string>
   <string name="morphe_liquid_glass_navigation_bar_title">סרגל ניווט</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">מחיל זכוכית נוזלית על כפתורי הנגן והנגן הממוזער, במקום הטשטוש שלהם</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">מחיל זכוכית נוזלית על בקרי נגן הזכוכית ועל כפתורי נגן המינימלי אם בקרי נגן הזכוכית מופעלים</string>
   <string name="morphe_liquid_glass_player_buttons_title">כפתורי נגן ונגן ממוזער</string>
   <string name="morphe_liquid_glass_settings_summary_none">מופעל, אך לא מוחל בשום מקום</string>
   <string name="morphe_liquid_glass_settings_summary_off">כבוי</string>
@@ -1829,7 +1833,7 @@ Second \"item\" text"</string>
   <string name="morphe_liquid_glass_studio_hint">גררו את התצוגה המקדימה או הקישו על הלשוניות</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">החזיקו וגררו על פני הלשוניות עם עדשת זכוכית מורמת</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">החזקה והזזה של לשוניות</string>
-  <string name="morphe_liquid_glass_studio_note">זכוכית נוזלית מצוירת מעל סרגל הניווט מזכוכית, נגן ממוזער מזכוכית, תפריטים מזכוכית ותגי תצוגה מקדימה מזכוכית. הפעל אותם בהגדרות שלהם. כפתורי הנגן והנגן הממוזער אינם זקוקים להגדרה נוספת</string>
+  <string name="morphe_liquid_glass_studio_note">זכוכית נוזלית מיושמת מעל סרגל הניווט מזכוכית, נגן המינימלי מזכוכית, תפריטי זכוכית, תגי תמונה ממוזערת מזכוכית ובקרי נגן זכוכית. הפעל אותם בהגדרות שלהם. כפתורי נגן המינימלי משתמשים בהגדרות של בקרי נגן הזכוכית</string>
   <string name="morphe_liquid_glass_studio_preview_dark">כהה</string>
   <string name="morphe_liquid_glass_studio_preview_light">בהיר</string>
   <string name="morphe_liquid_glass_studio_preview_move">הזזה</string>

@@ -143,6 +143,10 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_button_label_summary">打开视频的按钮文本</string>
   <string name="morphe_discord_rpc_placeholders_summary">占位符：{video.name}、{channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">在暂停播放时从您的个人资料中移除视频</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">显示动画预览</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"如果视频有动画预览，则显示视频的短动画预览而非缩略图
+
+需要使用您的 Discord 账号登录"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">显示一个可在 YouTube 中打开视频的按钮</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">显示视频的已播放时间和剩余时间</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -1818,7 +1822,7 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_liquid_glass_miniplayer_title">小型播放器</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">将液态玻璃效果应用于玻璃导航栏</string>
   <string name="morphe_liquid_glass_navigation_bar_title">导航栏</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">将液态玻璃应用于播放器和迷你播放器按钮，以替代其模糊效果</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">将液态玻璃效果应用于玻璃播放器控件；如果开启了玻璃播放器控件，还将应用于迷你播放器按钮</string>
   <string name="morphe_liquid_glass_player_buttons_title">播放器和迷你播放器按钮</string>
   <string name="morphe_liquid_glass_settings_summary_none">已开启，但未应用于任何位置</string>
   <string name="morphe_liquid_glass_settings_summary_off">关闭</string>
@@ -1829,7 +1833,7 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_liquid_glass_studio_hint">拖动预览或点击标签页</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">按住并使用抬起的玻璃镜片在标签页上拖动</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">按住并滑动标签页</string>
-  <string name="morphe_liquid_glass_studio_note">液态玻璃绘制在玻璃导航栏、玻璃迷你播放器、玻璃菜单和玻璃缩略图徽章之上。请在各自的设置中开启这些选项。播放器和迷你播放器按钮不需要额外设置</string>
+  <string name="morphe_liquid_glass_studio_note">液态玻璃效果将绘制在玻璃导航栏、玻璃迷你播放器、玻璃菜单、玻璃缩略图徽章和玻璃播放器控件之上。请在各自的设置中开启这些选项。迷你播放器按钮使用玻璃播放器控件的设置</string>
   <string name="morphe_liquid_glass_studio_preview_dark">深色</string>
   <string name="morphe_liquid_glass_studio_preview_light">浅色</string>
   <string name="morphe_liquid_glass_studio_preview_move">移动</string>

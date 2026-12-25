@@ -143,6 +143,10 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_button_label_summary">Видеог нээнэ гэсэн товчлуур дээрх текст</string>
   <string name="morphe_discord_rpc_placeholders_summary">Орлуулах утгууд: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Тоглуулалт зогссон үед видеог профайлаас устгах</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Хөдөлгөөнт урьдчилан харах</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Видеоны жижиг зургийн оронд, хэрэв байгаа бол, видеоны товч хөдөлгөөнт урьдчилан харагдацыг харуулах
+
+Discord бүртгэлээрээ нэвтрэх шаардлагатай"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Видеог YouTube дээр нээх товчлуурыг харуулах</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Видеоны өнгөрсөн болон үлдсэн хугацааг харуулах</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -1818,7 +1822,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_liquid_glass_miniplayer_title">Мини-тоглуулагч</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Шилэн навигацийн мөрийнд liquid glass эффект хэрэглэнэ</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Навигацийн мөр</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Тоглуулагч болон жижиг тоглуулагчийн товчлууруудын бүдгэрэлтийн оронд шилэн шингэн эффект хэрэглэнэ</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Шилэн тоглуулагчийн удирдлагууд асаалттай бол тэдгээр болон мини-тоглуулагчийн товчнуудад liquid glass эффект хэрэглэнэ</string>
   <string name="morphe_liquid_glass_player_buttons_title">Тоглуулагч болон жижиг тоглуулагчийн товчлуурууд</string>
   <string name="morphe_liquid_glass_settings_summary_none">Идэвхтэй боловч хаана ч хэрэглэгдээгүй</string>
   <string name="morphe_liquid_glass_settings_summary_off">Унтраасан</string>
@@ -1829,7 +1833,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_liquid_glass_studio_hint">Урьдчилан харааг чирэх эсвэл таб дээр товшино уу</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Шилэн линзээр табуудыг даран чирэх</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Табуудыг даран гулсуулах</string>
-  <string name="morphe_liquid_glass_studio_note">Шилэн шингэн эффект нь шилэн навигацийн мөр, шилэн жижиг тоглуулагч, шилэн цэс болон шилэн miniature тэмдэг дээр зурагдана. Эдгээрийг тус бүрийн тохиргооноос идэвхжүүлнэ үү. Тоглуулагч болон жижиг тоглуулагчийн товчлууруудад тусдаа тохиргоо шаардлагагүй</string>
+  <string name="morphe_liquid_glass_studio_note">Шилэн навигацийн хэсэг, шилэн мини-тоглуулагч, шилэн цэс, шилэн thumbnail тэмдэг болон шилэн тоглуулагчийн удирдлагуудын дээр liquid glass эффект зурагдана. Эдгээрийг тус бүрийн тохиргооноос асаана. Мини-тоглуулагчийн товчнууд нь шилэн тоглуулагчийн удирдлагын тохиргоог ашиглана</string>
   <string name="morphe_liquid_glass_studio_preview_dark">Баримга</string>
   <string name="morphe_liquid_glass_studio_preview_light">Гэрэлгээнэ</string>
   <string name="morphe_liquid_glass_studio_preview_move">Шилжүүлэх</string>

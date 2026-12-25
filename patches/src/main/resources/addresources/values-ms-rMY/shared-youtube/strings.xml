@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Kini log masuk ke \'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Untuk menggunakan ciri ini, tukar \'Klien lalai\' kepada \'Android VR\'</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Dikawal oleh MicroG
 
 Untuk menggunakan aliran log masuk lama, nyahaktifkan 'Log masuk ke aplikasi Google'"</string>
@@ -205,7 +205,7 @@ Untuk menggunakan aliran log masuk lama, nyahaktifkan 'Log masuk ke aplikasi Goo
 Untuk log masuk, tekan teruskan di bawah"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Log keluar</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Panduan</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Kod pengaktifan: %s
 
 1. Ketik 'Buka laman web' di bawah untuk membuka laman web 'Sambungkan peranti'
@@ -373,8 +373,8 @@ Walau bagaimanapun, ini juga akan mencatat beberapa data pengguna seperti alamat
   <!-- misc.spoof.microGStreamSpoofingPatch -->
   <string name="morphe_microg_stream_spoofing_title">Penyamaran strim Morphe MicroG</string>
   <string name="morphe_microg_stream_spoofing_entry_1">Dilumpuhkan</string>
-  <string name="morphe_microg_stream_spoofing_entry_2">Gunakan penyamaran tempatan Morphe MicroG (disyorkan)</string>
-  <string name="morphe_microg_stream_spoofing_entry_3">Gunakan penyamaran API Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Spoofing lokal Morphe MicroG (disyorkan)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Spoofing API Morphe MicroG</string>
   <string name="morphe_microg_stream_spoofing_unsupported_toast">Kemas kini MicroG. Versi yang dipasang tidak menyokong penyamaran strim</string>
   <string name="morphe_microg_stream_spoofing_dialog_title">Penyamaran strim Morphe MicroG tidak berfungsi</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->

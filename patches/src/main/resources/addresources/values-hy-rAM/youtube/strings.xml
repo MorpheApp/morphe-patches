@@ -143,6 +143,10 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_button_label_summary">Տեսանյութը բացող կոճակի տեքստը</string>
   <string name="morphe_discord_rpc_placeholders_summary">Տեղադրնշաններ՝ {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Հեռացնել տեսանյութը ձեր պրոֆիլից, երբ նվագարկումը դադարեցված է</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Ցույց տալ անիմացիոն նախադիտում</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Ցույց տալ տեսանյութի կարճ անիմացիոն նախադիտում՝ նրա մանրապատկերի փոխարեն, եթե տեսանյութն ունի այն
+
+Պահանջում է մուտք գործել ձեր Discord հաշիվ"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Ցուցադրել կոճակ, որը բացում է տեսանյութը YouTube-ում</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Ցուցադրել տեսանյութի անցած և մնացած ժամանակը</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -1818,7 +1822,7 @@ CC կոճիռը փոխում է տեսանելիությունը ընթացիկ 
   <string name="morphe_liquid_glass_miniplayer_title">Մինի-նվագիչ</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Կիրառում է հեղուկ ապակու էֆեկտը ապակյա նավիգացիայի շերտի համար</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Նավիգացիայի շերտ</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Կիրառում է հեղուկ ապակին նվագարկիչի և մինիպլեյերի կոճակների համար՝ փոխարինելով դրանց լղիգնությունը</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Կիրառում է հեղուկ ապակին ապակյա նվագարկիչի կառավարման տարրերի և մինի-նվագարկիչի կոճակների համար, եթե ապակյա նվագարկիչի կառավարման տարրերը միացված են</string>
   <string name="morphe_liquid_glass_player_buttons_title">Նվագարկիչի և մինիպլեյերի կոճակներ</string>
   <string name="morphe_liquid_glass_settings_summary_none">Միացված է, բայց ոչ մի տեղ կիրառված չէ</string>
   <string name="morphe_liquid_glass_settings_summary_off">Անջատված է</string>
@@ -1829,7 +1833,7 @@ CC կոճիռը փոխում է տեսանելիությունը ընթացիկ 
   <string name="morphe_liquid_glass_studio_hint">Քաշեք նախնական դիտման պատկերը կամ հպեք ներդիրներին</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Սեղմեք և քաշեք ներդիրների վրայով բարձրացված ապակյա ոսպնյակի միջոցով</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Սեղմեք և սահեցրեք ներդիրները</string>
-  <string name="morphe_liquid_glass_studio_note">Հեղուկ ապակին նկարվում է ապակե նավիգացիայի վահանակի, ապակե մինիպլեյերի, ապակե մենյուների և ապակե նմուշների կնիքների վրա. Միացրեք դրանք իրենց համապատասխան կարգավորումներում. Նվագարկիչի և մինիպլեյերի կոճակների համար առանձին կարգավորումի կարիք չկա</string>
+  <string name="morphe_liquid_glass_studio_note">Հեղուկ ապակին պատկերվում է ապակյա նավիգացիոն վահանակի, ապակյա մինի-նվագարկիչի, ապակյա մենյուների, ապակյա նկարակների կնիքների և ապակյա նվագարկիչի կառավարման տարրերի վրա. Միացրեք դրանք իրենց համապատասխան կարգավորումներում. Մինի-նվագարկիչի կոճակները օգտագործում են ապակյա նվագարկիչի կառավարման տարրերի կարգավորումները</string>
   <string name="morphe_liquid_glass_studio_preview_dark">Մութ</string>
   <string name="morphe_liquid_glass_studio_preview_light">Լուսավոր</string>
   <string name="morphe_liquid_glass_studio_preview_move">Տեղափոխել</string>

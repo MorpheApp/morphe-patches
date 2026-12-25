@@ -231,51 +231,51 @@ Tingkah laku aplikasi nampaknya tidak dikawal oleh bendera ciri"</string>
 
 Tingkah laku tersebut hilang lebih awal dalam carian, jadi lebih daripada satu bendera mungkin terlibat atau salah satu jawapan adalah salah"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
-  <!-- misc.gms.gmsCoreSupportResourcePatch -->
-  <string name="morphe_gms_core_screen_summary">Konfigurasikan pilihan MicroG</string>
+  <!-- misc.gms.microGSupportResourcePatch -->
+  <string name="morphe_microg_screen_summary">Konfigurasikan pilihan MicroG</string>
   <string name="microg_settings_ai_hint">Urus log masuk akaun Google, GmsCore dan tetapan pemberitahuan tolak latar belakang</string>
   <string name="microg_settings_summary">Buka tetapan MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
-  <string name="gms_core_toast_not_installed_message">MicroG tidak dipasang. Pasangnya</string>
-  <string name="gms_core_dialog_title">Tindakan diperlukan</string>
-  <string name="gms_core_dialog_old_microg_title">MicroG Baharu diperlukan</string>
-  <string name="gms_core_dialog_old_microg_message">"Aplikasi ini kini memerlukan MicroG baharu, dan tidak lagi berfungsi dengan MicroG lama yang anda pasang.
+  <string name="microg_toast_not_installed_message">MicroG tidak dipasang. Pasangnya</string>
+  <string name="microg_dialog_title">Tindakan diperlukan</string>
+  <string name="microg_dialog_old_microg_title">MicroG Baharu diperlukan</string>
+  <string name="microg_dialog_old_microg_message">"Aplikasi ini kini memerlukan MicroG baharu, dan tidak lagi berfungsi dengan MicroG lama yang anda pasang.
 
 MicroG lama tidak boleh dikemas kini ke versi baharu. Ketik untuk membuka laman web, kemudian muat turun dan pasang MicroG baharu.
 
 Jangan nyahpasang MicroG lama terlebih dahulu, supaya akaun anda boleh disalin ke MicroG baharu"</string>
-  <string name="gms_core_dialog_outdated_message">"MicroG v%1$s anda sudah lapuk dan mungkin menyebabkan masalah.
+  <string name="microg_dialog_outdated_message">"MicroG v%1$s anda sudah lapuk dan mungkin menyebabkan masalah.
 
 Sila kemas kini MicroG kepada versi terkini v%2$s"</string>
-  <string name="gms_core_dialog_ignore_text">Abaikan</string>
-  <string name="gms_core_dialog_conflict_message">"MicroG yang dipasang tidak disyorkan oleh Morphe:
+  <string name="microg_dialog_ignore_text">Abaikan</string>
+  <string name="microg_dialog_conflict_message">"MicroG yang dipasang tidak disyorkan oleh Morphe:
 
 %s
 
 Ketik untuk menyahpasangnya, kemudian buka semula aplikasi ini dan pasang MicroG RE"</string>
-  <string name="gms_core_dialog_uninstall_text">Nyahpasang</string>
+  <string name="microg_dialog_uninstall_text">Nyahpasang</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
-  <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG tidak mempunyai kebenaran untuk berjalan di latar belakang.
+  <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG tidak mempunyai kebenaran untuk berjalan di latar belakang.
 
 Ikuti panduan \"Don't kill my app\" untuk telefon anda, dan apply arahan tersebut pada pemasangan MicroG anda.
 
 Ini diperlukan agar aplikasi dapat berfungsi"</string>
-  <string name="gms_core_dialog_open_website_text">Buka laman web</string>
-  <string name="gms_core_dialog_not_whitelisted_using_battery_optimizations_message">"Pengoptimuman bateri MicroG mesti dinyahaktifkan untuk mengelakkan masalah.
+  <string name="microg_dialog_open_website_text">Buka laman web</string>
+  <string name="microg_dialog_not_whitelisted_using_battery_optimizations_message">"Pengoptimuman bateri MicroG mesti dinyahaktifkan untuk mengelakkan masalah.
 
 Menyahaktifkan pengoptimuman bateri untuk MicroG tidak akan menjejaskan penggunaan bateri secara negatif.
 
 Ketik butang teruskan dan benarkan perubahan pengoptimuman"</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_title">Tunjukkan dialog pengoptimuman bateri MicroG</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_user_dialog_message">"Menyahaktifkan ini akan menyembunyikan gesaan pengoptimuman bateri MicroG.
+  <string name="morphe_microg_battery_optimization_dialog_title">Tunjukkan dialog pengoptimuman bateri MicroG</string>
+  <string name="morphe_microg_battery_optimization_dialog_user_dialog_message">"Menyahaktifkan ini akan menyembunyikan gesaan pengoptimuman bateri MicroG.
 
 Jika pengoptimuman bateri tidak diubah, anda mungkin mengalami:
 • Aplikasi mungkin tertutup secara rawak
 • Notifikasi mungkin tidak berfungsi
 • Main balik latar belakang mungkin tidak berfungsi"</string>
-  <string name="morphe_gms_core_remote_auth_title">Log masuk ke aplikasi Google</string>
-  <string name="morphe_gms_core_remote_auth_summary">Membenarkan log masuk ke aplikasi Google lain melalui MicroG</string>
-  <string name="morphe_gms_core_remote_auth_not_available">Memerlukan pengemaskinian ke MicroG terkini</string>
+  <string name="morphe_microg_remote_auth_title">Log masuk ke aplikasi Google</string>
+  <string name="morphe_microg_remote_auth_summary">Membenarkan log masuk ke aplikasi Google lain melalui MicroG</string>
+  <string name="morphe_microg_remote_auth_not_available">Memerlukan pengemaskinian ke MicroG terkini</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Buka helaian kongsi sistem</string>
   <string name="morphe_open_system_share_sheet_summary">Membuka helaian kongsi sistem dan bukannya helaian dalam aplikasi apabila berkongsi kandungan</string>

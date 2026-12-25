@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Моментално сте најавени во \'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">За да ја користите оваа функција, променете го „Стандарден клиент“ во „Android VR“</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Контролирано од MicroG
 
 За да го користите стариот процес на најавување, исклучете ја опцијата \"Најавете се во Google апликации\""</string>
@@ -205,7 +205,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 За да се најавите, притиснете продолжи подолу"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Одјави се</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Инструкции</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Код за активирање: %s
 
 1. Допрете „Отвори веб-страница“ подолу за да ја отворите веб-страницата „Поврзи уред“.
@@ -373,8 +373,8 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- misc.spoof.microGStreamSpoofingPatch -->
   <string name="morphe_microg_stream_spoofing_title">Morphe MicroG лажирање на стримови</string>
   <string name="morphe_microg_stream_spoofing_entry_1">Оневозможено</string>
-  <string name="morphe_microg_stream_spoofing_entry_2">Користи Morphe MicroG локално лажирање (препорачано)</string>
-  <string name="morphe_microg_stream_spoofing_entry_3">Користи Morphe MicroG API лажирање</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG локално лажирање (препорачано)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Morphe MicroG API лажирање</string>
   <string name="morphe_microg_stream_spoofing_unsupported_toast">Ажурирајте MicroG. Инсталираната верзија не поддржува лажирање на стримови</string>
   <string name="morphe_microg_stream_spoofing_dialog_title">Morphe MicroG лажирање на стримови не работи</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->

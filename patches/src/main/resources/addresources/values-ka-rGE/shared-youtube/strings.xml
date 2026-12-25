@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">ამჟამად ავტორიზირებული ხართ \'Android VR\'-ზე</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">ამ ფუნქციის გამოსაყენებლად, შეცვალეთ \"ნაგულისხმევი კლიენტი\" მნიშვნელობით \"Android VR\"</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"მართავს MicroG
 
 მოძველებული ავტორიზაციის პროცესის გამოსაყენებლად, გამორთეთ \"შესვლა Google-ის აპლიკაციებში\""</string>
@@ -205,7 +205,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 ავტორიზაციისთვის დააჭირეთ ქვემოთ მოცემულ ღილაკს „გაგრძელება“"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">გამოსვლა</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">ინსტრუქციები</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"გააქტიურების კოდი: %s
 
 1. ქვემოთ დააჭირეთ ღილაკს „გახსენით ვებგვერდი“, რათა გახსნათ ვებგვერდი „მოწყობილობის დაკავშირება“
@@ -373,8 +373,8 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- misc.spoof.microGStreamSpoofingPatch -->
   <string name="morphe_microg_stream_spoofing_title">Morphe MicroG-ის ნაკადების იმიტაცია</string>
   <string name="morphe_microg_stream_spoofing_entry_1">გამორთულია</string>
-  <string name="morphe_microg_stream_spoofing_entry_2">გამოიყენეთ Morphe MicroG ლოკალური იმიტაცია (რეკომენდებული)</string>
-  <string name="morphe_microg_stream_spoofing_entry_3">გამოიყენეთ Morphe MicroG API-ის იმიტაცია</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG-ის ლოკალური სპუფინგი (რეკომენდებული)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Morphe MicroG API სპუფინგი</string>
   <string name="morphe_microg_stream_spoofing_unsupported_toast">განაახლეთ MicroG. დაყენებული ვერსია ნაკადების იმიტაციას არ უჭერს მხარს</string>
   <string name="morphe_microg_stream_spoofing_dialog_title">Morphe MicroG-ის ნაკადების იმიტაცია არ მუშაობს</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
