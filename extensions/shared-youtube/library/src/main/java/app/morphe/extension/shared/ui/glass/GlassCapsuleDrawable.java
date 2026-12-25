@@ -129,6 +129,22 @@ public final class GlassCapsuleDrawable extends Drawable {
         }
 
         /**
+         * @return The left of the tab coordinate root in the coordinates the capsule is drawn in,
+         *         by default 0.
+         */
+        default int getTabCoordinateOffsetX() {
+            return 0;
+        }
+
+        /**
+         * @return The top of the tab coordinate root in the coordinates the capsule is drawn in,
+         *         by default 0.
+         */
+        default int getTabCoordinateOffsetY() {
+            return 0;
+        }
+
+        /**
          * @param out Set to the text of the label of the tab, in the coordinates of the tab.
          * @return If the tab shows a label. The selected tab indicator is then made wider if its round
          *         corners would cut the label, such as a label longer than the labels of the other tabs.
@@ -724,7 +740,8 @@ public final class GlassCapsuleDrawable extends Drawable {
         // The position of the tab inside the navigation bar or common container.
         View root = host.getTabCoordinateRoot();
         View coordinates = root != null ? root : view;
-        final float tabLeft = GlassNavigationBarLayout.getLeftIn(tab, coordinates);
+        final float tabLeft = GlassNavigationBarLayout.getLeftIn(tab, coordinates)
+                + host.getTabCoordinateOffsetX();
         if (Float.isNaN(tabLeft)) return;
 
         final float indicatorTop = Math.max(capsule.top, host.getIndicatorTop(capsule));
@@ -732,7 +749,8 @@ public final class GlassCapsuleDrawable extends Drawable {
         // The corners follow the corners of the capsule, half the height with a round capsule.
         final float radius = getIndicatorRadius(host.getCornerRadius(capsule), scratch.height());
         if (host.getTabLabelBounds(tab, labelBounds)) {
-            labelBounds.offset(tabLeft, GlassNavigationBarLayout.getTopIn(tab, coordinates));
+            labelBounds.offset(tabLeft,
+                    GlassNavigationBarLayout.getTopIn(tab, coordinates) + host.getTabCoordinateOffsetY());
             fitIndicatorToLabel(scratch, radius, labelBounds, INDICATOR_INSET, capsule.left, capsule.right);
         }
         final float targetLeft = scratch.left;
@@ -821,13 +839,15 @@ public final class GlassCapsuleDrawable extends Drawable {
     public float getButtonIndicator(View button, RectF out) {
         View root = host.getTabCoordinateRoot();
         View coordinates = root != null ? root : view;
-        final float buttonLeft = GlassNavigationBarLayout.getLeftIn(button, coordinates);
+        final float buttonLeft = GlassNavigationBarLayout.getLeftIn(button, coordinates)
+                + host.getTabCoordinateOffsetX();
         if (capsule.isEmpty() || Float.isNaN(buttonLeft)) return Float.NaN;
 
         getIndicatorBounds(buttonLeft, button.getWidth(), capsule,
                 Math.max(capsule.top, host.getIndicatorTop(capsule)), out);
         final float radius = getIndicatorRadius(host.getCornerRadius(capsule), out.height());
-        out.offset(-buttonLeft, -GlassNavigationBarLayout.getTopIn(button, coordinates));
+        out.offset(-buttonLeft, -(GlassNavigationBarLayout.getTopIn(button, coordinates)
+                + host.getTabCoordinateOffsetY()));
         return radius;
     }
 

@@ -1365,7 +1365,21 @@ public final class MusicGlassNavigationBar {
 
         @Override
         public View getTabCoordinateRoot() {
-            return container;
+            return pivotBar;
+        }
+
+        @Override
+        public int getTabCoordinateOffsetX() {
+            container.getLocationInWindow(containerLoc);
+            pivotBar.getLocationInWindow(pivotLoc);
+            return pivotLoc[0] - containerLoc[0];
+        }
+
+        @Override
+        public int getTabCoordinateOffsetY() {
+            container.getLocationInWindow(containerLoc);
+            pivotBar.getLocationInWindow(pivotLoc);
+            return pivotLoc[1] - containerLoc[1];
         }
 
         @Override
