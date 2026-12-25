@@ -220,6 +220,14 @@ public class MicroGSupportPatch {
     }
 
     /**
+     * @return If `MicroG support` was included during patching. A root installation does not have it,
+     *         but an app with the original package name can.
+     */
+    public static boolean isPatchIncluded() {
+        return getOriginalPackageName() != null;
+    }
+
+    /**
      * @return If the current package name is the same as the original unpatched app.
      *         If `MicroG support` was not included during patching, this returns true;
      */
@@ -279,7 +287,7 @@ public class MicroGSupportPatch {
             }
 
             supported = false;
-            if (!isPackageNameOriginal()) {
+            if (isPatchIncluded()) {
                 try {
                     supported = Utils.getContext().getPackageManager().getActivityInfo(
                             new ComponentName(GMS_CORE_PACKAGE_NAME, GMS_CORE_REMOTE_AUTH_ACTIVITY_CLASS), 0
@@ -503,7 +511,7 @@ public class MicroGSupportPatch {
      *         If `MicroG support` was not included during patching, this returns false.
      */
     public static boolean isOnlyOldMicroGInstalled() {
-        if (getOriginalPackageName() == null) return false;
+        if (!isPatchIncluded()) return false;
 
         Context context = Utils.getContext();
         final int userId = currentUserId();
