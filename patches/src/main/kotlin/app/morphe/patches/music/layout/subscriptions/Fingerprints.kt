@@ -13,31 +13,11 @@ import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
-import app.morphe.patcher.string
 import app.morphe.patcher.util.getReference
-import app.morphe.patches.music.misc.androidauto.PhoneBrowseRequestCallsFingerprint
+import app.morphe.patches.music.misc.browse.BrowseRequestCallsFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
-
-/**
- * Identifies the browse id field in the diagnostic string of the browse request.
- * The request is the one [PhoneBrowseRequestCallsFingerprint] creates.
- */
-internal object BrowseRequestIdFingerprint : Fingerprint(
-    definingClass = { PhoneBrowseRequestCallsFingerprint.instructionMatches.first().methodReference.returnType },
-    returnType = "Ljava/lang/String;",
-    parameters = emptyList(),
-    filters = listOf(
-        string("browseId"),
-        fieldAccess(
-            opcode = Opcode.IGET_OBJECT,
-            type = "Ljava/lang/String;",
-            location = MatchAfterWithin(2)
-        ),
-        string("continuation")
-    )
-)
 
 /**
  * Sends a request for other rows of an open page. The parameters are the request,
@@ -45,7 +25,7 @@ internal object BrowseRequestIdFingerprint : Fingerprint(
  */
 internal object ContinuationRequestFingerprint : Fingerprint(
     definingClass = {
-        PhoneBrowseRequestCallsFingerprint.instructionMatches.first().methodReference.definingClass
+        BrowseRequestCallsFingerprint.instructionMatches.first().methodReference.definingClass
     },
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "V",
@@ -88,7 +68,7 @@ internal object ListRowsReaderFingerprint : Fingerprint(
     }
 )
 
-/** Refreshes the list like pulling it down, with its reload continuation. */
+/** Refreshes the list like pulling it down, with its reload continuation. Does nothing if it has none. */
 internal object RefreshListFingerprint : Fingerprint(
     definingClass = { ListRowsReaderFingerprint.instructionMatches.first().fieldReference.type },
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
@@ -96,14 +76,14 @@ internal object RefreshListFingerprint : Fingerprint(
     parameters = emptyList(),
     filters = listOf(
         fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this"),
-        opcode(Opcode.IF_EQZ, location = MatchAfterImmediately()),
         methodCall(
             opcode = Opcode.INVOKE_VIRTUAL,
             definingClass = "this",
             parameters = listOf("L", "L"),
             returnType = "V",
-            location = MatchAfterWithin(2)
-        )
+            location = MatchAfterWithin(8)
+        ),
+        opcode(Opcode.RETURN_VOID, location = MatchAfterImmediately())
     )
 )
 

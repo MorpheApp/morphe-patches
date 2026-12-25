@@ -111,9 +111,6 @@ final class SubscriptionsPage {
     private static final int VIDEO_THUMBNAIL_HEIGHT = 180;
     private static final int RELEASE_THUMBNAIL_SIZE = 544;
 
-    private SubscriptionsPage() {
-    }
-
     /**
      * Rows that are added to the page at a time.
      */
@@ -123,6 +120,9 @@ final class SubscriptionsPage {
      * The next rows are added when only this many rows are left, so there is no end of the page while scrolling.
      */
     private static final int PRELOAD_REMAINING_ROWS = 12;
+
+    private SubscriptionsPage() {
+    }
 
     /**
      * @param entries  All entries of the filter. The page starts with the first ones.

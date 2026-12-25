@@ -255,7 +255,6 @@ message NextContinuationData {
 }
 
 // Replaces all rows of the page.
-
 message ReloadContinuationData {
     string continuation = 1;
 }

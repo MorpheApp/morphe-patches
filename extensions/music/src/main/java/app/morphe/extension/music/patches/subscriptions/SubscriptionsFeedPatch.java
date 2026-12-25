@@ -13,7 +13,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.google.common.util.concurrent.ListenableFuture;
-import com.google.protobuf.MessageLite;
 
 import java.lang.ref.WeakReference;
 import java.util.Collections;
@@ -24,6 +23,7 @@ import java.util.stream.Collectors;
 
 import app.morphe.extension.music.patches.subscriptions.SubscriptionsFeed.Entry;
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.music.shared.BrowseClient;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 
@@ -35,21 +35,6 @@ import app.morphe.extension.shared.Utils;
 public final class SubscriptionsFeedPatch {
 
     /**
-     * Added to the client that sends the requests of the pages of the app.
-     */
-    public interface BrowseClient {
-        ListenableFuture<ClientResponse> patch_requestPage(String browseId, Executor executor);
-        ListenableFuture<ClientResponse> patch_requestNextPage(String continuation, Executor executor);
-    }
-
-    /**
-     * Added to the response of the client.
-     */
-    public interface ClientResponse {
-        MessageLite patch_getMessage();
-    }
-
-    /**
      * Added to the class that reads the rows for a list of the app.
      */
     public interface RowsReader {
@@ -59,8 +44,8 @@ public final class SubscriptionsFeedPatch {
         void patch_refreshList();
     }
 
-    private static final class PageFuture extends CompletableFuture<ClientResponse>
-            implements ListenableFuture<ClientResponse> {
+    private static final class PageFuture extends CompletableFuture<BrowseClient.Response>
+            implements ListenableFuture<BrowseClient.Response> {
         @Override
         public void addListener(@NonNull Runnable listener, @NonNull Executor executor) {
             whenComplete((response, ex) -> executor.execute(listener));
@@ -76,6 +61,9 @@ public final class SubscriptionsFeedPatch {
      * Name of the string with the title of the page.
      */
     public static final String TITLE_STRING_NAME = "morphe_change_start_page_entry_subscriptions";
+
+    private static final boolean BUTTON_SHOWN = Settings.SHOW_NAVIGATION_BAR_SUBSCRIPTIONS_BUTTON.get()
+            && !Settings.HIDE_NAVIGATION_BAR.get();
 
     /**
      * Kept until the app is closed.
@@ -106,32 +94,35 @@ public final class SubscriptionsFeedPatch {
      * @return The response of the page, or null if the app must send the request.
      */
     @Nullable
-    public static ListenableFuture<ClientResponse> getPage(BrowseClient client, @Nullable String browseId) {
-        if (!BROWSE_ID.equals(browseId)) {
-            if (Settings.SHOW_NAVIGATION_BAR_SUBSCRIPTIONS_BUTTON.get()) {
-                SubscriptionsFeed.updateIfOld(client);
+    public static ListenableFuture<BrowseClient.Response> getPage(BrowseClient client, @Nullable String browseId) {
+        try {
+            if (!BROWSE_ID.equals(browseId)) {
+                if (BUTTON_SHOWN) SubscriptionsFeed.updateIfOld(client);
+                return null;
             }
+
+            // The list of the new page is not known yet.
+            openList = new WeakReference<>(null);
+            PageFuture future = new PageFuture();
+            Utils.runOnBackgroundThread(() -> {
+                try {
+                    final boolean complete = SubscriptionsFeed.load(client);
+                    if (!complete) Utils.showToastLong(str("morphe_music_subscriptions_loading"));
+
+                    FeedFilter filter = selectedFilter;
+                    List<Entry> entries = getFirstEntries(filter);
+                    future.complete(createResponse(SubscriptionsPage.create(filter, entries, complete).toByteArray()));
+                } catch (Exception ex) {
+                    Logger.printInfo(() -> "Could not load the subscriptions page", ex);
+                    // The app shows that the page could not be loaded, with a button to try again.
+                    future.completeExceptionally(ex);
+                }
+            });
+            return future;
+        } catch (Exception ex) {
+            Logger.printException(() -> "getPage failure", ex);
             return null;
         }
-
-        // The list of the new page is not known yet.
-        openList = new WeakReference<>(null);
-        PageFuture future = new PageFuture();
-        Utils.runOnBackgroundThread(() -> {
-            try {
-                final boolean complete = SubscriptionsFeed.load(client);
-                if (!complete) Utils.showToastLong(str("morphe_music_subscriptions_loading"));
-
-                FeedFilter filter = selectedFilter;
-                List<Entry> entries = getFirstEntries(filter);
-                future.complete(createResponse(SubscriptionsPage.create(filter, entries, complete).toByteArray()));
-            } catch (Exception ex) {
-                Logger.printInfo(() -> "Could not load the subscriptions page", ex);
-                // The app shows that the page could not be loaded, with a button to try again.
-                future.completeExceptionally(ex);
-            }
-        });
-        return future;
     }
 
     /**
@@ -144,29 +135,40 @@ public final class SubscriptionsFeedPatch {
      */
     public static boolean loadRows(BrowseClient client, @Nullable String continuation,
                                    Object rowsReader, Object callback) {
-        RowsRequest request = RowsRequest.fromContinuation(continuation);
-        if (request == null) return false;
+        try {
+            RowsRequest request = RowsRequest.fromContinuation(continuation);
+            if (request == null) return false;
 
-        openList = new WeakReference<>((RowsReader) rowsReader);
-        if (request.type() == RowsRequest.Type.FILTER) {
-            selectedFilter = request.filter();
+            // The app can also load rows in the background, without a list.
+            if (rowsReader instanceof RowsReader list) openList = new WeakReference<>(list);
+            if (request.type() == RowsRequest.Type.FILTER) {
+                selectedFilter = request.filter();
+            }
+            final boolean update = request.type() == RowsRequest.Type.REFRESH && !showingNewEntries;
+            Utils.runOnBackgroundThread(() -> {
+                try {
+                    if (update) SubscriptionsFeed.updateAndWait(client);
+
+                    final boolean nextRows = request.type() == RowsRequest.Type.NEXT;
+                    List<Entry> entries = nextRows
+                            ? SubscriptionsFeed.getEntries(request.filter())
+                            : getFirstEntries(request.filter());
+                    BrowseClient.Response response = createResponse(
+                            SubscriptionsPage.createRows(request, entries).toByteArray());
+                    // The app changes the list on the thread that has the response.
+                    Utils.runOnMainThread(() -> deliverRows(rowsReader, callback, response));
+
+                    // The feed can be updated before the list is known.
+                    if (nextRows && !SubscriptionsFeed.isUpdating()) showNewEntries();
+                } catch (Exception ex) {
+                    Logger.printException(() -> "Could not load the rows", ex);
+                }
+            });
+            return true;
+        } catch (Exception ex) {
+            Logger.printException(() -> "loadRows failure", ex);
+            return false;
         }
-        final boolean update = request.type() == RowsRequest.Type.REFRESH && !showingNewEntries;
-        Utils.runOnBackgroundThread(() -> {
-            if (update) SubscriptionsFeed.updateAndWait(client);
-
-            final boolean nextRows = request.type() == RowsRequest.Type.NEXT;
-            List<Entry> entries = nextRows
-                    ? SubscriptionsFeed.getEntries(request.filter())
-                    : getFirstEntries(request.filter());
-            ClientResponse response = createResponse(SubscriptionsPage.createRows(request, entries).toByteArray());
-            // The app changes the list on the thread that has the response.
-            Utils.runOnMainThread(() -> deliverRows(rowsReader, callback, response));
-
-            // The feed can be updated before the list is known.
-            if (nextRows && !SubscriptionsFeed.isUpdating()) showNewEntries();
-        });
-        return true;
     }
 
     /**
@@ -213,14 +215,14 @@ public final class SubscriptionsFeedPatch {
         });
     }
 
-    private static void deliverRows(Object rowsReader, Object callback, ClientResponse response) {
+    private static void deliverRows(Object rowsReader, Object callback, BrowseClient.Response response) {
         throw new UnsupportedOperationException(); // Modified during patching.
     }
 
     /**
      * @param page Browse response.
      */
-    private static ClientResponse createResponse(byte[] page) {
+    private static BrowseClient.Response createResponse(byte[] page) {
         throw new UnsupportedOperationException(); // Modified during patching.
     }
 }

@@ -35,6 +35,7 @@ import java.util.stream.Collectors;
 import app.morphe.extension.music.patches.subscriptions.FeedItem.Release;
 import app.morphe.extension.music.patches.subscriptions.FeedItem.Video;
 import app.morphe.extension.music.shared.WebRequests;
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.utils.JsonUtils;
 
@@ -301,6 +302,7 @@ final class FeedRequests {
         try {
             return OffsetDateTime.parse(text).toInstant().toEpochMilli();
         } catch (DateTimeException ex) {
+            Logger.printException(() -> "Could not read time: " + text, ex);
             return 0;
         }
     }
@@ -310,6 +312,8 @@ final class FeedRequests {
         try {
             return date.find() ? startOfDay(LocalDate.parse(date.group(1))) : 0;
         } catch (DateTimeException ex) {
+            // The label can write any date.
+            Logger.printInfo(() -> "Could not read release date: " + date.group(1), ex);
             return 0;
         }
     }

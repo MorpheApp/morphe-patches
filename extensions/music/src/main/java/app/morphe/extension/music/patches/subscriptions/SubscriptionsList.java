@@ -26,8 +26,7 @@ import java.util.Queue;
 import java.util.Set;
 
 import app.morphe.extension.music.patches.ProtoMessage;
-import app.morphe.extension.music.patches.subscriptions.SubscriptionsFeedPatch.BrowseClient;
-import app.morphe.extension.music.patches.subscriptions.SubscriptionsFeedPatch.ClientResponse;
+import app.morphe.extension.music.shared.BrowseClient;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.FutureUtils;
@@ -65,7 +64,7 @@ final class SubscriptionsList {
     @Nullable
     static Collection<String> fetch(BrowseClient client) {
         Set<String> channelIds = new LinkedHashSet<>();
-        byte[] response = await(client.patch_requestPage(SUBSCRIPTIONS_BROWSE_ID, Utils::runOnBackgroundThread));
+        byte[] response = await(client.patch_requestBrowse(SUBSCRIPTIONS_BROWSE_ID, Utils::runOnBackgroundThread));
         if (response == null) return null;
 
         Set<String> requested = new HashSet<>();
@@ -83,7 +82,7 @@ final class SubscriptionsList {
             if (continuation == null || requested.size() > MAX_PAGES) {
                 break;
             }
-            response = await(client.patch_requestNextPage(continuation, Utils::runOnBackgroundThread));
+            response = await(client.patch_requestBrowseContinuation(continuation, Utils::runOnBackgroundThread));
             // Without this page the artists of it would be missing in the feed.
             if (response == null) return null;
         }
@@ -91,9 +90,9 @@ final class SubscriptionsList {
     }
 
     @Nullable
-    private static byte[] await(ListenableFuture<ClientResponse> future) {
-        ClientResponse response = FutureUtils.getOrCancel(future, PAGE_TIMEOUT_MILLISECONDS, "Subscriptions page");
-        return response == null ? null : response.patch_getMessage().toByteArray();
+    private static byte[] await(ListenableFuture<BrowseClient.Response> future) {
+        BrowseClient.Response response = FutureUtils.getOrCancel(future, PAGE_TIMEOUT_MILLISECONDS, "Subscriptions page");
+        return response == null ? null : response.patch_getResponse().toByteArray();
     }
 
     /**

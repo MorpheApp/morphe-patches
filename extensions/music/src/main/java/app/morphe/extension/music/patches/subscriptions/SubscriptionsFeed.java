@@ -35,7 +35,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.stream.Stream;
 
 import app.morphe.extension.music.patches.subscriptions.FeedItem.Release;
-import app.morphe.extension.music.patches.subscriptions.SubscriptionsFeedPatch.BrowseClient;
+import app.morphe.extension.music.shared.BrowseClient;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.FutureUtils;
@@ -191,7 +191,10 @@ final class SubscriptionsFeed {
     private static synchronized CompletableFuture<Void> startUpdate(BrowseClient client) {
         if (!isUpdating()) {
             lastUpdate = CompletableFuture.runAsync(() -> update(client), Utils::runOnBackgroundThread);
-            lastUpdate.thenRun(SubscriptionsFeedPatch::feedUpdated);
+            lastUpdate.thenRun(SubscriptionsFeedPatch::feedUpdated).exceptionally(ex -> {
+                Logger.printException(() -> "Could not update the subscriptions feed", ex);
+                return null;
+            });
         }
         return lastUpdate;
     }
@@ -203,7 +206,8 @@ final class SubscriptionsFeed {
         if (artists == null) return;
 
         update(artists);
-        loaded = true;    }
+        loaded = true;
+    }
 
     static void update(Collection<SubscribedArtist> artists) {
         final int year = LocalDate.now().getYear();
