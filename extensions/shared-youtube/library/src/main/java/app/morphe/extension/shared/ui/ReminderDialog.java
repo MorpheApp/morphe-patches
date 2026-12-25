@@ -11,6 +11,7 @@ import android.app.Activity;
 
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.LongSetting;
+import app.morphe.extension.shared.utils.ActivityUtils;
 
 /**
  * A dialog that asks to fix a problem, shown at most once an hour, so cancelling it is respected
@@ -43,7 +44,7 @@ public final class ReminderDialog {
 
         // Delay so the dialog uses the theme of the fully created activity.
         Utils.runOnMainThreadDelayed(() -> {
-            if (activity.isFinishing() || activity.isDestroyed()) {
+            if (!ActivityUtils.isActive(activity)) {
                 return;
             }
             // Not shown with Utils.showDialog(), because its fragment cannot be restored

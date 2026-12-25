@@ -21,6 +21,7 @@ import java.util.List;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.patches.OfflineVideoExporter;
+import app.morphe.extension.shared.utils.Folders;
 
 /**
  * Last resort for receivers that cannot play a fragmented file: downloads the video and audio stream,
@@ -134,7 +135,7 @@ final class CastMediaFile {
             }
 
             final double expectedSamples = Math.max(1, durationSeconds * SAMPLES_PER_SECOND);
-            final long[] samples = {0};
+            long[] samples = {0};
             OfflineVideoExporter.mux(extractors, formats, descriptor,
                     MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4, () -> {
                         if (Thread.currentThread().isInterrupted()) {
@@ -156,12 +157,7 @@ final class CastMediaFile {
     }
 
     static void deleteFiles(File folder) {
-        File[] files = folder.listFiles();
-        if (files != null) {
-            for (File file : files) {
-                deleteFile(file);
-            }
-        }
+        Folders.list(folder).forEach(CastMediaFile::deleteFile);
     }
 
     private static void deleteFile(File file) {

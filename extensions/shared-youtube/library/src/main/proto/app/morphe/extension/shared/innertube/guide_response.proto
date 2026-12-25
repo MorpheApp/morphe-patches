@@ -33,6 +33,8 @@ message ButtonRenderer {
     optional ButtonRendererAccessibilityData buttonRendererAccessibilityData = 10;
     optional RendererAccessibilityData rendererAccessibilityData = 16;
     optional NavigationEndpoint command = 19;
+    // Not a field of YouTube. Marks the buttons added by Morphe.
+    optional bool isMorpheButton = 536870911;
 }
 
 message TopbarButtonRenderer {

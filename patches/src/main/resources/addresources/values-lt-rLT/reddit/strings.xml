@@ -377,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Slėpti skiltį \"Žmonės taip pat ieško\"</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Slėpia skiltį \"Žmonės taip pat ieško\" iš paieškos rezultatų</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">Slėpti pritvirtintus įrašus</string>
+  <string name="morphe_hide_pinned_posts_summary">Slėpia pritvirtintus įrašus subreddit srauto</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">Vaizdo atkūrimo greitis</string>
   <string name="morphe_video_playback_speed_controls_summary">Prideda „Reddit“ atkūrimo greities valdymo funkcijas (nuo 0,5× iki 2×) į visą ekraną užimančią vaizdo grotuvę</string>
@@ -401,6 +404,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_feed_post_subreddit_icon_summary">Slėpia subreddit piktogramą naujienų srautų įrašų antraštėse</string>
   <string name="morphe_hide_feed_post_mod_badge_title">Slėpti moderatorių ženkelius naujienų srautuose</string>
   <string name="morphe_hide_feed_post_mod_badge_summary">Slėpia moderatorių ir administratorių ženkelius naujienų srautų įrašų antraštėse</string>
+  <string name="morphe_hide_feed_post_menu_button_title">Slėpti meniu mygtukus feeds</string>
+  <string name="morphe_hide_feed_post_menu_button_summary">Slėpia įrašų meniu mygtuką (tris taškus) feeds. Atidaryti įrašai vis tiek rodo savo meniu mygtuką</string>
   <string name="morphe_hide_feed_post_header_title">Slėpti įrašo antrašę subreddit srautuose</string>
   <string name="morphe_hide_feed_post_header_summary">Slėpia visą antrašę, įskaitant meniu mygtuką, įrašams, kuriuose rodomas autorius, pavyzdžiui, subreddit srautuose</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
@@ -454,6 +459,9 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Išjungti ekrano nuotraukos išokantį langą</string>
   <string name="morphe_disable_screenshot_popup_summary">Išjungia išokanį langą kuris pasirodo kai padarai ekrano nuotrauką</string>
+  <!-- layout.search.hideSearchBarLogoPatch -->
+  <string name="morphe_hide_search_bar_logo_title">Paslepti paieškos juostos logotipą</string>
+  <string name="morphe_hide_search_bar_logo_summary">Paslepia \"Reddit\" logotipą paieškos juostoje</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Rodyti pasirinktus naujienų srautus atskiroje eilutėje</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Perkelia pasirinktus naujienų srautus iš bendruomenių į atskirą eilutę virš \"Mėgiamų\"</string>
@@ -469,6 +477,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">Paslepti „Reddit Pro“ lentynėlę</string>
   <string name="morphe_hide_resources_shelf_title">Paslepti Išteklių lentynę</string>
   <string name="morphe_hide_start_a_community_shelf_title">Paslepti lentyną „Sukurti bendruomenę“</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">Neseniai lankytų bendruomenių limitas</string>
+  <string name="morphe_recently_visited_limit_summary">Pasirinkite, kiek bendruomenių išsaugoti (%1$s–%2$s). Jei sumažinsite limitą, Reddit pašalins senesnius įrašus kitą kartą lankantis bendruomenėje</string>
+  <string name="morphe_recently_visited_limit_invalid">Įveskite sveikąjį skaičių nuo %1$s iki %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Rodyti \"Morphe\" nustatymus</string>
   <string name="morphe_settings_in_sidebar_summary">Rodyti \"Morphe\" nustatymus šoninio meniu viršuje</string>

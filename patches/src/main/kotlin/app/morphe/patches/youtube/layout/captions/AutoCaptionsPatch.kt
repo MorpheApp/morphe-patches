@@ -55,7 +55,6 @@ internal val autoCaptionsPatch = patch(
                 "morphe_caption_known_audio_languages",
                 tag = "app.morphe.extension.youtube.settings.preference.captions.KnownCaptionLanguagesPreference",
                 selectable = true,
-                summaryKey = "morphe_caption_known_audio_languages_summary",
             ))
         }
 

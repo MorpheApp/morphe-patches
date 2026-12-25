@@ -15,7 +15,6 @@ import org.json.JSONObject;
 
 import java.io.File;
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
@@ -26,6 +25,8 @@ import app.morphe.extension.music.patches.askmusic.AskMusicData.Playlist;
 import app.morphe.extension.music.patches.askmusic.AskMusicData.Session;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.utils.JsonUtils;
+import app.morphe.extension.shared.utils.StreamUtils;
 
 /**
  * Memories, chats and saved playlists, as JSON files of the app.
@@ -66,7 +67,7 @@ final class AskMusicStore {
 
     static synchronized Memory loadMemory() {
         JSONObject json = readObject(MEMORY_FILE);
-        return new Memory(json.optString("summary"), AskMusicData.strings(json.optJSONArray("memories")));
+        return new Memory(json.optString("summary"), JsonUtils.strings(json.optJSONArray("memories")));
     }
 
     private static void saveMemory(Memory memory) {
@@ -123,9 +124,8 @@ final class AskMusicStore {
     static synchronized List<Session> loadSessions() {
         List<Session> sessions = new ArrayList<>();
         JSONArray json = readArray(SESSIONS_FILE);
-        for (int i = 0; i < json.length(); i++) {
-            JSONObject session = json.optJSONObject(i);
-            if (session != null) sessions.add(Session.fromJson(session));
+        for (JSONObject session : JsonUtils.objects(json)) {
+            sessions.add(Session.fromJson(session));
         }
         return sessions;
     }
@@ -168,9 +168,8 @@ final class AskMusicStore {
     static synchronized List<Playlist> loadPlaylists() {
         List<Playlist> playlists = new ArrayList<>();
         JSONArray json = readArray(PLAYLISTS_FILE);
-        for (int i = 0; i < json.length(); i++) {
-            JSONObject playlist = json.optJSONObject(i);
-            if (playlist != null) playlists.add(Playlist.fromJson(playlist));
+        for (JSONObject playlist : JsonUtils.objects(json)) {
+            playlists.add(Playlist.fromJson(playlist));
         }
         return playlists;
     }
@@ -209,7 +208,7 @@ final class AskMusicStore {
         File file = file(name);
         if (!file.exists()) return null;
         try {
-            return new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8);
+            return StreamUtils.readText(file);
         } catch (IOException ex) {
             Logger.printException(() -> "Could not read: " + name, ex);
             return null;
@@ -240,7 +239,7 @@ final class AskMusicStore {
 
     private static void write(String name, String text) {
         try {
-            Files.write(file(name).toPath(), text.getBytes(StandardCharsets.UTF_8));
+            StreamUtils.writeText(file(name), text);
         } catch (IOException ex) {
             Logger.printException(() -> "Could not write: " + name, ex);
         }

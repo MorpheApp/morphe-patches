@@ -24,13 +24,20 @@ import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
+internal const val EDGE_TO_EDGE_TOP_BAR_FEATURE_FLAG = 45400535L
+
+/**
+ * Lays out the Shorts player and the feeds for the edge to edge top bar.
+ */
+internal const val EDGE_TO_EDGE_PAGES_FEATURE_FLAG = 45686740L
+
 /**
  * Draws the top bars behind the status bar. 21.29 and older read it with a single
  * accessor method, newer targets read it inline in every class that uses it.
  */
 internal object EdgeToEdgeTopBarFeatureFlagFingerprint : Fingerprint(
     filters = listOf(
-        literal(45400535L)
+        literal(EDGE_TO_EDGE_TOP_BAR_FEATURE_FLAG)
     )
 )
 

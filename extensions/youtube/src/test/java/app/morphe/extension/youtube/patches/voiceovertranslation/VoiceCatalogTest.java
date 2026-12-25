@@ -24,6 +24,7 @@ public class VoiceCatalogTest {
     @After
     public void clearCatalog() {
         VoiceCatalog.setAvailableVoices(Collections.emptyList());
+        VoiceCatalog.retrySilentVoices();
     }
 
     @Test
@@ -64,6 +65,27 @@ public class VoiceCatalogTest {
         assertEquals("en-US-EmmaMultilingualNeural", VoiceCatalog.resolve("fr-FR", null));
         assertThrows(UnsupportedOperationException.class,
                 () -> Objects.requireNonNull(VoiceCatalog.getVoicesForLang("tr")).clear());
+    }
+
+    @Test
+    public void silentVoiceIsReplacedByNativeVoiceUntilRetried() {
+        VoiceCatalog.setAvailableVoices(Arrays.asList(
+                new VoiceCatalog.Voice(false, "pt-BR-FranciscaNeural"),
+                new VoiceCatalog.Voice(true, "pt-PT-DuarteNeural"),
+                new VoiceCatalog.Voice(false, "pt-PT-RaquelNeural"),
+                new VoiceCatalog.Voice(false, "en-US-EmmaMultilingualNeural")));
+
+        VoiceCatalog.setNotResponding("pt-PT-DuarteNeural");
+        assertEquals("pt-PT-RaquelNeural", VoiceCatalog.resolveResponding("pt-PT", "pt-PT-DuarteNeural"));
+        assertEquals("pt-PT-DuarteNeural", VoiceCatalog.resolve("pt-PT", "pt-PT-DuarteNeural"));
+
+        VoiceCatalog.setNotResponding("pt-PT-RaquelNeural");
+        assertEquals("pt-BR-FranciscaNeural", VoiceCatalog.resolveResponding("pt-PT", "pt-PT-DuarteNeural"));
+        VoiceCatalog.setNotResponding("pt-BR-FranciscaNeural");
+        assertNull(VoiceCatalog.resolveResponding("pt-PT", "pt-PT-DuarteNeural"));
+
+        VoiceCatalog.retrySilentVoices();
+        assertEquals("pt-PT-DuarteNeural", VoiceCatalog.resolveResponding("pt-PT", "pt-PT-DuarteNeural"));
     }
 
     @Test

@@ -124,6 +124,8 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_summary">"ແກ້ໄຂບັນຫາການຫຼິ້ນສຳລັບຜູ້ໃຊ້ສ່ວນໃຫຍ່ ໂດຍການຮ້ອງຂໍສະຕຣີມວິດີໂອທີ່ເຂົ້າກັນໄດ້
 
 ຖ້າທ່ານເປັນຜູ້ໃຊ້ YouTube Premium, ການຕັ້ງຄ່ານີ້ອາດຈະບໍ່ຈຳເປັນ"</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_spoof_video_streams_unavailable_summary">ເພື່ອໃຊ້ງານຄຸນສົມບັດນີ້, ໃຫ້ປິດ \'ການປອມແປງສະຕຣີມ Morphe MicroG\'</string>
   <string name="morphe_spoof_video_streams_ai_hint">ແກ້ໄຂວິດີໂອທີ່ບໍ່ສາມາດຫຼິ້ນໄດ້, ໂຫຼດຕະຫຼອດ ຫຼື ບັບເຟີລິງ, ຫຼື ສະແດງຂໍ້ຜິດພາດໃນການຫຼິ້ນ ຫຼື \'ເນື້ອຫາບໍ່ມີໃຫ້ໃຊ້ງານ\'</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">ບໍ່ສາມາດດຶງຂໍ້ມູນສະຕຣີມຂອງລູກຄ້າໄດ້</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
@@ -186,23 +188,24 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_failed">ສະຄຣິບເລັດຂອງໜ້າເວັບໄຊລົ້ມເຫຼວ: %s</string>
+  <string name="morphe_spoof_video_streams_website_unusual_traffic">Google ໄດ້ບລັອກໜ້າເວັບໄຊທ໌ຂອງຄລາຍເອນເນື່ອງຈາກມີການຮັບສົ່ງຂໍ້ມູນທີ່ຜິດປົກກະຕິ (google.com/sorry). ນີ້ບໍ່ແມ່ນການກວດສອບບັອດຂອງ YouTube. ກຳລັງນຳໃຊ້ຄລາຍເອນອື່ນ</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">ການລົງຊື່ເຂົ້າໃຊ້ \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' ຮຽກຮ້ອງໃຫ້ມີການລົງຊື່ເຂົ້າໃຊ້ແຍກຕ່າງຫາກ. ແຕະບ່ອນນີ້ເພື່ອດຳເນີນການຕໍ່</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">ປັດຈຸບັນໄດ້ລົງຊື່ເຂົ້າໃຊ້ໃນ \'Android VR\' ແລ້ວ</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">ເພື່ອໃຊ້ງານຄຸນສົມບັດນີ້, ໃຫ້ປ່ຽນ \'ລູກຄ້າເລີ່ມຕົ້ນ\' ເປັນ \'Android VR\'</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"ຄວບຄຸມໂດຍ MicroG-RE
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"ຄວບຄຸມໂດຍ MicroG
 
-ເພື່ອໃຊ້ຂັ້ນຕອນການລົງຊື່ເຂົ້າໃຊ້ແບບເກົ່າ, ໃຫ້ປິດການໃຊ້ງານ 'ລົງຊື່ເຂົ້າໃຊ້ໃນແອັບ Google'"</string>
+ເພື່ອໃຊ້ຂັ້ນຕອນການລົງຊື່ເຂົ້າໃຊ້ແບບເກົ່າ, ໃຫ້ປິດ 'ລົງຊື່ເຂົ້າໃຊ້ໃນແອັບ Google'"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">ລົງຊື່ເຂົ້າໃຊ້ໃນ \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"ການລົງຊື່ເຂົ້າໃຊ້ໃນ 'Android VR' ສາມາດແກ້ໄຂບັນຫາການຫຼິ້ນສຳລັບບາງຜູ້ໃຊ້
 
 ເພື່ອລົງຊື່ເຂົ້າໃຊ້, ໃຫ້ກົດດຳເນີນການຕໍ່ດ້ານລຸ່ມ"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">ອອກຈາກລະບົບ</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">ຄຳແນະນຳ</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"ລະຫັດການເປີດນຳໃຊ້: %s
 
 1. ແຕະ 'ເປີດເວັບໄຊ' ດ້ານລຸ່ມເພື່ອເປີດເວັບໄຊ 'ເຊື່ອມຕໍ່ອຸປະກອນ'
@@ -367,29 +370,18 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- interaction.dialog.removeViewerDiscretionDialogPatch -->
   <string name="morphe_remove_viewer_discretion_dialog_title">ລຶບກ່ອງໂຕ້ຕອບການພິຈາລະນາຂອງຜູ້ຊົມ</string>
   <string name="morphe_remove_viewer_discretion_dialog_summary">ສິ່ງນີ້ບໍ່ໄດ້ຂ້າມການຈຳກັດອາຍຸ. ມັນພຽງແຕ່ຍອມຮັບໂດຍອັດຕະໂນມັດ</string>
-  <!-- misc.potoken.poTokenProviderPatch -->
-  <string name="morphe_potoken_provider_screen_title">ຜູ້ໃຫ້ບໍລິການ PoToken</string>
-  <string name="morphe_potoken_provider_screen_summary">ກຳນົດຄ່າຜູ້ໃຫ້ບໍລິການ PoToken ເພື່ອປ້ອງກັນບັນຫາໃນການຫຼິ້ນ</string>
-  <string name="morphe_external_potoken_provider_title">ຜູ້ໃຫ້ບໍລິການ PoToken ພາຍນອກ</string>
-  <string name="morphe_external_potoken_provider_summary">"ແກ້ໄຂບັນຫາການຫຼິ້ນໂດຍໃຊ້ PoToken minter ພາຍນອກ (ທົດລອງ)
-
-ຖ້າທ່ານເປັນຜູ້ໃຊ້ YouTube Premium, ການຕັ້ງຄ່ານີ້ອາດຈະບໍ່ຈຳເປັນ"</string>
-  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
-         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_unavailable_summary">"ແກ້ໄຂບັນຫາການຫຼິ້ນໂດຍໃຊ້ PoToken minter ພາຍນອກ (ທົດລອງ)
-
-ເພື່ອໃຊ້ຄຸນສົມບັດນີ້, ໃຫ້ປິດ 'ປອມແປງສະຕຣີມວິດີໂອ'"</string>
-  <string name="morphe_external_potoken_provider_user_dialog_message">ຖ້າມັນບໍ່ເຮັດວຽກ, ໃຫ້ລອງປິດ MicroG ແບບບັງຄັບ</string>
-  <string name="morphe_external_potoken_provider_settings_summary">ເປີດການຕັ້ງຄ່າ PotHelper</string>
-  <string name="morphe_external_potoken_provider_about_summary">"ຟີເຈີນີ້ກຳລັງຢູ່ໃນຂັ້ນຕອນການພັດທະນາ ແລະ ອາດຈະບໍ່ເຮັດວຽກ
-
-ແຕະທີ່ນີ້ເພື່ອດາວໂຫຼດ PotHelper"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper ບໍ່ເຮັດວຽກອີກຕໍ່ໄປ</string>
+  <!-- misc.spoof.microGStreamSpoofingPatch -->
+  <string name="morphe_microg_stream_spoofing_title">ການປອມແປງສະຕຣີມ Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_entry_1">ປິດໃຊ້ງານ</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">ການປອມແປງທ້ອງຖິ່ນຂອງ Morphe MicroG (ແນະນຳ)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">ການປອມແປງ API ຂອງ Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_unsupported_toast">ອັບເດດ MicroG. ເວີຊັນທີ່ຕິດຕັ້ງບໍ່ຮອງຮັບການປອມແປງສະຕີມ</string>
+  <string name="morphe_microg_stream_spoofing_dialog_title">ການປອມແປງສະຕີມຂອງ Morphe MicroG ບໍ່ເຮັດວຽກ</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_expired_dialog_message">"ໂທເຄັນທີ່ຕິດຕັ້ງມາໃນ PotHelper ເວີຊັນນີ້ ບໍ່ສາມາດໃຊ້ງານໄດ້ອີກຕໍ່ໄປ
+  <string name="morphe_microg_stream_spoofing_dialog_message">"Morphe MicroG ບໍ່ສາມາດດຶງຂໍ້ມູນທີ່ຈໍາເປັນເພື່ອຫຼິ້ນວິດີໂອ
 
-ເປີດ 'Spoof video streams' ເພື່ອແກ້ໄຂການຫຼິ້ນວິດີໂອ"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">ເປີດ</string>
+ເປີດ 'ປອມແປງສະຕຣີມວິດີໂອ' ເພື່ອແກ້ໄຂການຫຼິ້ນ"</string>
+  <string name="morphe_microg_stream_spoofing_dialog_turn_on">ເປີດ</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">ປອມແປງເວີຊັນຂອງແອັບ</string>
   <string name="morphe_spoof_app_version_ai_hint">ນຳເອົາຮູບລັກສະນະ ແລະ ເຄົ້າໂຄງແບບເກົ່າຂອງແອັບກັບຄືນມາ</string>

@@ -104,6 +104,9 @@ public class PlaybackClockTest {
     public void mathSeamsMatchTheExtractedLogic() {
         assertEquals(24_000L, PlaybackClock.correctSmoothEstimate(23_000L, 24_000L));
         assertEquals(1.0f, PlaybackClock.calculateDriftSpeedFactor(0L), 0.001f);
+        assertEquals(1.0f, PlaybackClock.calculateDriftSpeedFactor(-15L), 0.001f);
+        assertEquals(0.94f, PlaybackClock.calculateDriftSpeedFactor(-60L), 0.001f);
+        assertEquals(0.90f, PlaybackClock.calculateDriftSpeedFactor(-100L), 0.001f);
         assertEquals(0.88f, PlaybackClock.calculateDriftSpeedFactor(-300L), 0.001f);
         assertEquals(1.18f, PlaybackClock.calculateDriftSpeedFactor(300L), 0.001f);
     }

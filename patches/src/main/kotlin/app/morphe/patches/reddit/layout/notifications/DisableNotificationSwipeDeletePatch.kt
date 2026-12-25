@@ -29,7 +29,7 @@ private fun Fingerprint.filterSwipeFlag(index: Int) {
     method.addInstructions(
         index,
         """
-            invoke-static/range { v$flagRegister .. v$flagRegister }, $EXTENSION_CLASS->filterSwipeFlag(Z)Z
+            invoke-static { v$flagRegister }, $EXTENSION_CLASS->filterSwipeFlag(Z)Z
             move-result v$flagRegister
         """
     )

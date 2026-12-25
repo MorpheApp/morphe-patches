@@ -44,6 +44,27 @@ internal object BottomUiContainerOnLayoutFingerprint : Fingerprint(
 )
 
 /**
+ * Sets the bottom margin of the container of the snackbars and the other bottom messages.
+ */
+internal object BottomUiContainerMarginFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("I"),
+    filters = listOf(
+        fieldAccess(
+            definingClass = "this",
+            opcode = Opcode.IGET_OBJECT,
+            type = "Lcom/google/android/apps/youtube/app/common/ui/bottomui/BottomUiContainer;"
+        ),
+        methodCall(
+            definingClass = "Lcom/google/android/apps/youtube/app/common/ui/bottomui/BottomUiContainer;",
+            name = "getLayoutParams"
+        ),
+        fieldAccess(smali = "Landroid/view/ViewGroup\$MarginLayoutParams;->bottomMargin:I")
+    )
+)
+
+/**
  * Binds a section title of the settings and shows it in the font the app chooses.
  * Found in 21.45 and later.
  */

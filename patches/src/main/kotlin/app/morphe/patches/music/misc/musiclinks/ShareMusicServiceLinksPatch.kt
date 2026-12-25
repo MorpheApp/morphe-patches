@@ -65,7 +65,7 @@ private fun MutableMethod.addShareButtons() {
         val chooserRegister = (moveResult as OneRegisterInstruction).registerA
         addInstruction(
             index + 2,
-            "invoke-static/range { v$chooserRegister .. v$chooserRegister }, " +
+            "invoke-static { v$chooserRegister }, " +
                 "$EXTENSION_CLASS->addShareButton(Landroid/content/Intent;)V"
         )
     }

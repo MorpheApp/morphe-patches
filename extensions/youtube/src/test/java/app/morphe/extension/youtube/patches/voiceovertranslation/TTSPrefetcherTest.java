@@ -35,6 +35,14 @@ public class TTSPrefetcherTest {
     }
 
     @Test
+    public void segmentWithoutAudioDoesNotBlockTheNextOne() throws Exception {
+        TranscriptSegment silent = new TranscriptSegment(0, 1000, "...", "ru");
+        TranscriptSegment later = new TranscriptSegment(1000, 2000, "later", "ru");
+        TTSCache.put("test-video", 0, "voice", "ru", silent.text, new byte[0]);
+        assertEquals(1, next(0, silent, later));
+    }
+
+    @Test
     public void honorAdjustedPlaybackWindow() throws Exception {
         TranscriptSegment current = new TranscriptSegment(0, 20000, "first", "ru");
         TranscriptSegment later = new TranscriptSegment(20000, 40000, "second", "ru");

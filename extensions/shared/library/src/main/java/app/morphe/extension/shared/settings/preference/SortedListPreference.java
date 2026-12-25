@@ -89,26 +89,8 @@ public class SortedListPreference extends CustomDialogListPreference {
         super.setEntryValues(sortedEntryValues);
     }
 
-    public SortedListPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-
-        sortEntryAndValues(getFirstEntriesToPreserve());
-    }
-
-    public SortedListPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-
-        sortEntryAndValues(getFirstEntriesToPreserve());
-    }
-
     public SortedListPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-
-        sortEntryAndValues(getFirstEntriesToPreserve());
-    }
-
-    public SortedListPreference(Context context) {
-        super(context);
 
         sortEntryAndValues(getFirstEntriesToPreserve());
     }

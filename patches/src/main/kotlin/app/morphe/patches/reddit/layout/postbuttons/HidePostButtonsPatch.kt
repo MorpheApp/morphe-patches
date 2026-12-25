@@ -103,7 +103,7 @@ val hidePostButtonsPatch = patch(
         )
 
         if (!is_2026_24_0_or_greater) {
-            Logger.getLogger(this::class.java.name).warning(
+            Logger.getLogger(this::class.java.name).info(
                 "Hiding the buttons below posts requires Reddit 2026.24.0+"
             )
         } else {

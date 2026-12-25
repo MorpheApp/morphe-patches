@@ -14,8 +14,6 @@ import android.content.SharedPreferences;
 
 import androidx.annotation.Nullable;
 
-import com.google.protobuf.MessageLite;
-
 import java.util.IdentityHashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -27,9 +25,9 @@ import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.innertube.Menu.MenuItem;
 import app.morphe.extension.shared.innertube.Menu.MenuNavigationItemRenderer;
 import app.morphe.extension.shared.settings.Setting;
+import app.morphe.extension.shared.utils.ActivityUtils;
 
 /**
  * Plays saved song replacements when a playlist plays.
@@ -151,14 +149,13 @@ public final class ManualSongReplacementPatch {
      * Called on the main thread when an item of a menu is clicked.
      */
     public static void menuClick(@Nullable Object item) {
-        if (!enabled() || !(item instanceof MessageLite message)) return;
+        if (!enabled()) return;
         try {
-            MenuNavigationItemRenderer renderer = MenuItem.parseFrom(message.toByteArray())
-                    .getMenuNavigationItemRenderer();
+            MenuNavigationItemRenderer renderer = MenuItems.parse(item);
             if (!renderer.hasMorpheReplaceSongVideoId()) return;
 
             Activity activity = Utils.getActivity();
-            if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
+            if (!ActivityUtils.isActive(activity)) return;
             ReplacementDialog.show(activity, renderer.getMorpheReplaceSongVideoId(),
                     renderer.getMorpheReplaceSongTitle());
         } catch (Exception ex) {

@@ -15,9 +15,6 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.io.IOException;
-import java.net.HttpURLConnection;
-import java.net.SocketTimeoutException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -27,7 +24,6 @@ import java.util.concurrent.Future;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.requests.Requester;
 
 public class GetPlaylistsRequest {
     public static final Map<String, GetPlaylistsRequest> cache = Collections.synchronizedMap(
@@ -53,35 +49,6 @@ public class GetPlaylistsRequest {
                 Objects.requireNonNull(playlistId),
                 k -> new GetPlaylistsRequest(playlistId, requestHeader)
         );
-    }
-
-    @Nullable
-    private static JSONObject sendRequest(String playlistId, Map<String, String> requestHeader) {
-        Objects.requireNonNull(playlistId);
-        Utils.verifyOffMainThread();
-
-        final long startTime = System.currentTimeMillis();
-        Logger.printDebug(() -> "Fetching get playlists request, playlistId: " + playlistId);
-
-        try {
-            byte[] requestBody = PlaylistRoutes.getPlaylistsBody(playlistId);
-            HttpURLConnection connection = PlaylistRoutes.getConnection(PlaylistRoutes.GET_PLAYLISTS, requestHeader);
-            Requester.writeBody(connection, requestBody);
-            final int responseCode = connection.getResponseCode();
-            if (responseCode == Requester.HTTP_STATUS_CODE_SUCCESS) {
-                return Requester.parseJSONObject(connection);
-            }
-            PlaylistRoutes.handleConnectionError("Get playlists failed with code: " + responseCode, null);
-        } catch (SocketTimeoutException ex) {
-            PlaylistRoutes.handleConnectionError("Connection timeout", ex);
-        } catch (IOException ex) {
-            PlaylistRoutes.handleConnectionError("Network error", ex);
-        } catch (Exception ex) {
-            Logger.printException(() -> "sendRequest failed", ex);
-        } finally {
-            Logger.printDebug(() -> "playlist: " + playlistId + " took: " + (System.currentTimeMillis() - startTime) + "ms");
-        }
-        return null;
     }
 
     @Nullable
@@ -121,7 +88,8 @@ public class GetPlaylistsRequest {
 
     @Nullable
     private static List<Pair<String, String>> fetch(String playlistId, Map<String, String> requestHeader) {
-        JSONObject json = sendRequest(playlistId, requestHeader);
+        JSONObject json = PlaylistRoutes.send(PlaylistRoutes.GET_PLAYLISTS, PlaylistRoutes.getPlaylistsBody(playlistId),
+                requestHeader, "Get playlists, playlistId: " + playlistId);
         if (json != null) {
             return parseResponse(json);
         }

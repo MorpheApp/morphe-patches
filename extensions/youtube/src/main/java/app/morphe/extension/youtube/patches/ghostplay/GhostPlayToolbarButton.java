@@ -318,7 +318,8 @@ public final class GhostPlayToolbarButton {
     ) {
         View actionMenu = (observedMenuRef != null) ? observedMenuRef.view.get() : null;
         if (actionMenu == null || !actionMenu.isAttachedToWindow()) {
-            actionMenu = findActionMenuView(container);
+            actionMenu = Utils.getChildView(container, true,
+                    view -> view.getClass().getSimpleName().contains("ActionMenuView"));
             if (actionMenu != null && observedMenuRef != null && menuLayoutListener != null) {
                 View prev = observedMenuRef.view.get();
                 if (prev != null && prev != actionMenu) {
@@ -403,21 +404,5 @@ public final class GhostPlayToolbarButton {
                         actionMenu.getPaddingEnd(), actionMenu.getPaddingBottom());
             }
         });
-    }
-
-    @Nullable
-    private static View findActionMenuView(ViewGroup parent) {
-        for (int i = 0, n = parent.getChildCount(); i < n; i++) {
-            View child = parent.getChildAt(i);
-            if (BUTTON_TAG.equals(child.getTag())) continue;
-            if (child.getClass().getSimpleName().contains("ActionMenuView")) {
-                return child;
-            }
-            if (child instanceof ViewGroup vg) {
-                View found = findActionMenuView(vg);
-                if (found != null) return found;
-            }
-        }
-        return null;
     }
 }

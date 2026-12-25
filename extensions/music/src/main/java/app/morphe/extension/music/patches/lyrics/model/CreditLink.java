@@ -44,8 +44,8 @@ public final class CreditLink {
         if (index < 0) {
             return null;
         }
-        final String text = line.substring(0, index);
-        final String url = line.substring(index + MARKER.length()).trim();
+        String text = line.substring(0, index);
+        String url = line.substring(index + MARKER.length()).trim();
         if (text.isEmpty() || !(url.startsWith("https://") || url.startsWith("http://"))) {
             return null;
         }

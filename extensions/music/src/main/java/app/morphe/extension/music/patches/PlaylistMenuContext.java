@@ -27,6 +27,7 @@ import app.morphe.extension.music.patches.PlaylistTagsProto.Entry;
 import app.morphe.extension.music.patches.components.SongMenuFilter;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.ui.ViewParents;
 
 /**
  * Finds the playlist track of a menu from the row it was opened on and the playlist page of the row.
@@ -124,7 +125,7 @@ public final class PlaylistMenuContext {
     @Nullable
     private static Page pageOf(View view) {
         synchronized (pages) {
-            for (View parent = view; parent != null; parent = parent.getParent() instanceof View p ? p : null) {
+            for (View parent = view; parent != null; parent = ViewParents.parentOf(parent)) {
                 var reference = pages.get(parent);
                 Page page = reference == null ? null : reference.get();
                 if (page != null && page.patch_playlistPageRoot() == parent) return page;
@@ -135,7 +136,7 @@ public final class PlaylistMenuContext {
 
     @Nullable
     private static RecyclerView listOf(View view) {
-        for (View parent = view; parent != null; parent = parent.getParent() instanceof View p ? p : null) {
+        for (View parent = view; parent != null; parent = ViewParents.parentOf(parent)) {
             if (parent instanceof RecyclerView list) return list;
         }
         return null;

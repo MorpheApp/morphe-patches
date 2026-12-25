@@ -124,6 +124,8 @@ Norėdami pakeisti piktogramą visur, įdiekite pataisą iš naujo ir pakeiskite
   <string name="morphe_spoof_video_streams_summary">"Išsprendžia atkūrimo problemas daugumai vartotojų, paprašydamas suderinamo vaizdo įrašų srauto
 
 Jei esate „YouTube Premium“ vartotojas, šis nustatymas gali būti nereikalingas"</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_spoof_video_streams_unavailable_summary">Norėdami naudoti šią funkciją, išjunkite „Morphe MicroG srautų klastojimas“</string>
   <string name="morphe_spoof_video_streams_ai_hint">Ištaiko vaizdo įrašus, kurie nenori groti, nuolat įkraunasi arba buferizuojasi, arba rodo grojimo klaidą arba pranešimą „turinys neprieinamus“</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Nepavyko gauti jokių kliento srautų</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
@@ -186,23 +188,24 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_failed">Svetainės puslapio skriptletų klaida: %s</string>
+  <string name="morphe_spoof_video_streams_website_unusual_traffic">\"Google\" užblokavo internetinio kliento puslapį dėl neįprasto srauto (google.com/sorry). Tai nėra \"YouTube\" botų patikra. Naudojamas kitas klientas</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">„Android VR“ prisijungimas</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">„Android VR“ reikia atskiro prisijungimo. Bakstelėkite čia, kad tęstumėte</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Šiuo metu prisijungta prie „Android VR“</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Norėdami naudoti šią funkciją, pakeiskite „Pagrindinį klientą“ į „Android VR“</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Valdoma MicroG-RE
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Valdo MicroG
 
-Norėdami naudoti seną prisijungimo būdą, išjunkite „Prisijungimą prie „Google“ programėlių“"</string>
+Norėdami naudoti senąją prisijungimo seką, išjunkite \"Prisijungti prie \"Google\" programėlių\""</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Prisijungti prie „Android VR“</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Prisijungimas prie „Android VR“ gali išspręsti kai kurių naudotojų atkūrimo problemas
 
 Kad prisijungtumėte, paspauskite Tęsti žemiau"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Atsijungti</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Instrukcijos</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Aktyvavimo kodas: %s
 
 1. Bakstelėkite „Atidaryti svetainę“ žemiau, kad atidarytumėte svetainę „Prijungti įrenginį“
@@ -367,29 +370,18 @@ Tačiau taip pat bus užregistruoti kai kurie vartotojo duomenys, pavyzdžiui, j
   <!-- interaction.dialog.removeViewerDiscretionDialogPatch -->
   <string name="morphe_remove_viewer_discretion_dialog_title">Pašalinti žiūrovo įspėjimo dialogą</string>
   <string name="morphe_remove_viewer_discretion_dialog_summary">Tai neapeina amžiaus apribojimo – jis tiesiog automatiškai jį priima</string>
-  <!-- misc.potoken.poTokenProviderPatch -->
-  <string name="morphe_potoken_provider_screen_title">PoToken teikėjas</string>
-  <string name="morphe_potoken_provider_screen_summary">Konfigūruokite PoToken teikėją, kad išvengtumėte atkūrimo problemų</string>
-  <string name="morphe_external_potoken_provider_title">Išorinis PoToken teikėjas</string>
-  <string name="morphe_external_potoken_provider_summary">"Išsprendžia atkūrimo problemas naudodamas išorinį PoToken generatorių (eksperimentinė funkcija)
-
-Jei esate „YouTube Premium“ vartotojas, šis nustatymas gali būti nereikalingas"</string>
-  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
-         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_unavailable_summary">"Išsprendžia atkūrimo problemas naudodamas išorinį PoToken generatorių (eksperimentinė funkcija)
-
-Norėdami naudoti šią funkciją, išjunkite „Maskuoti vaizdo įrašų srautus“"</string>
-  <string name="morphe_external_potoken_provider_user_dialog_message">Jei tai neveikia, pabandykite priverstinai uždaryti „MicroG“</string>
-  <string name="morphe_external_potoken_provider_settings_summary">Atidaryti PotHelper nustatymus</string>
-  <string name="morphe_external_potoken_provider_about_summary">"Ši funkcija šiuo metu kuriama ir gali neveikti
-
-Bakstelėkite čia, kad atsisiųstumėte PotHelper"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper nebeveikia</string>
+  <!-- misc.spoof.microGStreamSpoofingPatch -->
+  <string name="morphe_microg_stream_spoofing_title">Morphe MicroG srautų klastojimas</string>
+  <string name="morphe_microg_stream_spoofing_entry_1">Išjungta</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG vietinis apsimuliavimas (rekomenduojama)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Morphe MicroG API apsimuliavimas</string>
+  <string name="morphe_microg_stream_spoofing_unsupported_toast">Atnaujinkite MicroG. Įdiegta versija nepalaiko srautų klastojimo</string>
+  <string name="morphe_microg_stream_spoofing_dialog_title">Morphe MicroG srautų klastojimas neveikia</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_expired_dialog_message">"Šioje PotHelper versijoje įtaisytas tokenas nebeveikia
+  <string name="morphe_microg_stream_spoofing_dialog_message">"Morphe MicroG negavo to, ko reikia vaizdo įrašams atkurti
 
-Įjunkite „Maskuoti vaizdo įrašų srautus“, kad pataisytumėte atkūrimą"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Įjungti</string>
+Įjunkite „Vaizdo įrašų srautų klastojimas“, kad ištaisytumėte atkūrimą"</string>
+  <string name="morphe_microg_stream_spoofing_dialog_turn_on">Įjungti</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Maskuoti programos versiją</string>
   <string name="morphe_spoof_app_version_ai_hint">Grąžina senesnį programėlės vaizdą ir išdėstymą</string>

@@ -28,13 +28,15 @@ import java.util.List;
 import app.morphe.extension.music.patches.askmusic.AskMusicData.LyricsCard;
 import app.morphe.extension.music.patches.askmusic.AskMusicData.Playlist;
 import app.morphe.extension.music.patches.askmusic.AskMusicData.Question;
+import app.morphe.extension.music.patches.askmusic.AskMusicData.SoundCard;
+import app.morphe.extension.music.patches.askmusic.AskMusicData.SoundSetting;
 import app.morphe.extension.music.patches.askmusic.AskMusicData.Track;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.ThumbnailLoader;
 
 /**
- * Cards of the replies of the chat: questions, a song, lyrics and a playlist.
+ * Cards of the replies of the chat: questions, a song, lyrics, a playlist and sound effects.
  */
 final class AskMusicCardViews {
 
@@ -48,6 +50,10 @@ final class AskMusicCardViews {
         void onSave(Playlist playlist);
 
         boolean isBusy();
+
+        void onUndoSoundFx();
+
+        void onOpenSoundStudio();
     }
 
     /** Songs of a playlist shown until it is expanded. */
@@ -58,6 +64,37 @@ final class AskMusicCardViews {
     private static final int SELECTED_ROW = 0xFF2D1D48;
 
     private AskMusicCardViews() {
+    }
+
+    /**
+     * Card of the Sound Studio effects that the reply changed.
+     */
+    static View soundCard(Context context, SoundCard soundCard, Actions actions) {
+        LinearLayout card = card(context);
+        card.addView(badge(context, str("morphe_music_ask_music_sound_badge")));
+        if (!soundCard.trackLabel().isEmpty()) {
+            card.addView(singleLine(text(context, soundCard.trackLabel(), TEXT_SOFT, 13, false), 1),
+                    matchWidth(8, 0));
+        }
+
+        for (SoundSetting setting : soundCard.settings()) {
+            LinearLayout row = horizontal(context);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setPadding(Dim.dp10, Dim.dp8, Dim.dp10, Dim.dp8);
+            row.setBackground(rounded(ROW, 10, null));
+            row.addView(text(context, setting.name(), TEXT, 13, false), weight(1, 0, 0));
+            row.addView(text(context, setting.status(), TEXT_LILAC, 13, true));
+            card.addView(row, matchWidth(6, 0));
+        }
+
+        LinearLayout buttons = horizontal(context);
+        buttons.addView(secondaryButton(context, str("morphe_music_ask_music_sound_undo"), () -> {
+            if (!actions.isBusy()) actions.onUndoSoundFx();
+        }), buttonWeight(1, 0, 5));
+        buttons.addView(gradientButton(context, str("morphe_music_sound_studio_title"),
+                actions::onOpenSoundStudio), buttonWeight(1.4f, 5, 0));
+        card.addView(buttons, matchWidth(10, 0));
+        return card;
     }
 
     static View questions(Context context, List<Question> questions, Actions actions) {
@@ -152,14 +189,11 @@ final class AskMusicCardViews {
         card.addView(header(context, track, track.title(), track.artist(), 64, 16), matchWidth(10, 0));
 
         LinearLayout buttons = horizontal(context);
-        buttons.addView(gradientButton(context, str("morphe_music_ask_music_play"),
-                () -> actions.onPlay(List.of(track))), buttonWeight(1, 0, 5));
-        buttons.addView(secondaryButton(context, str("morphe_music_ask_music_lyrics"), () -> {
-            if (!actions.isBusy()) actions.onSend(str("morphe_music_ask_music_lyrics_message", track.label()));
-        }), buttonWeight(0.95f, 2, 5));
-        buttons.addView(secondaryButton(context, str("morphe_music_ask_music_similar"), () -> {
-            if (!actions.isBusy()) actions.onSend(str("morphe_music_ask_music_similar_message", track.label()));
-        }), buttonWeight(1.25f, 2, 0));
+        buttons.addView(playButton(context, track, actions), buttonWeight(1, 0, 5));
+        buttons.addView(askButton(context, "morphe_music_ask_music_lyrics",
+                "morphe_music_ask_music_lyrics_message", track, actions), buttonWeight(0.95f, 2, 5));
+        buttons.addView(askButton(context, "morphe_music_ask_music_similar",
+                "morphe_music_ask_music_similar_message", track, actions), buttonWeight(1.25f, 2, 0));
         card.addView(buttons, matchWidth(12, 0));
         return card;
     }
@@ -218,17 +252,31 @@ final class AskMusicCardViews {
         refresh.run();
 
         LinearLayout buttons = horizontal(context);
-        buttons.addView(gradientButton(context, str("morphe_music_ask_music_play"),
-                () -> actions.onPlay(List.of(track))), buttonWeight(1, 0, 5));
+        buttons.addView(playButton(context, track, actions), buttonWeight(1, 0, 5));
         buttons.addView(secondaryButton(context, str("morphe_music_ask_music_copy"), () -> {
             Utils.setClipboard(showMeaning[0] ? lyrics.meaning() : lyrics.lyrics());
             Utils.showToastShort(str("morphe_music_ask_music_copied"));
         }), buttonWeight(0.9f, 2, 5));
-        buttons.addView(secondaryButton(context, str("morphe_music_ask_music_similar_vibe"), () -> {
-            if (!actions.isBusy()) actions.onSend(str("morphe_music_ask_music_similar_vibe_message", track.label()));
-        }), buttonWeight(1.4f, 2, 0));
+        buttons.addView(askButton(context, "morphe_music_ask_music_similar_vibe",
+                "morphe_music_ask_music_similar_vibe_message", track, actions), buttonWeight(1.4f, 2, 0));
         card.addView(buttons, matchWidth(10, 0));
         return card;
+    }
+
+    private static Button playButton(Context context, Track track, Actions actions) {
+        return gradientButton(context, str("morphe_music_ask_music_play"), () -> actions.onPlay(List.of(track)));
+    }
+
+    /**
+     * A button that asks for something about a song.
+     *
+     * @param messageKey The message that is sent, with the label of the song.
+     */
+    private static Button askButton(Context context, String labelKey, String messageKey,
+                                    Track track, Actions actions) {
+        return secondaryButton(context, str(labelKey), () -> {
+            if (!actions.isBusy()) actions.onSend(str(messageKey, track.label()));
+        });
     }
 
     static View playlist(Context context, Playlist playlist, Actions actions) {

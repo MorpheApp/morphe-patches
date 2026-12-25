@@ -44,9 +44,9 @@ public final class LyricsLanguageDetector {
 
     /** Whether any line is not already written in {@code language}. */
     public static boolean needsTranslation(List<LyricsLine> lines, @Nullable String language) {
-        final Category target = UNIQUE_SCRIPT_LANGUAGES.get(LyricsRequests.primarySubtag(language));
+        Category target = UNIQUE_SCRIPT_LANGUAGES.get(LyricsRequests.primarySubtag(language));
         for (LyricsLine line : lines) {
-            final int[] found = count(line.text());
+            int[] found = count(line.text());
             if (hasLetters(found) && (target == null || !isWrittenIn(found, target))) {
                 return true;
             }
@@ -57,7 +57,7 @@ public final class LyricsLanguageDetector {
     /** Whether any line has letters outside the Latin script, which is what a reading is written in. */
     public static boolean needsRomanization(List<LyricsLine> lines) {
         for (LyricsLine line : lines) {
-            final int[] found = count(line.text());
+            int[] found = count(line.text());
             for (Category category : Category.values()) {
                 if (category != Category.LATIN && found[category.ordinal()] > 0) {
                     return true;
@@ -100,14 +100,14 @@ public final class LyricsLanguageDetector {
 
     /** Counts the letters of one line by script. */
     private static int[] count(@Nullable String line) {
-        final int[] found = new int[Category.values().length];
+        int[] found = new int[Category.values().length];
         if (line == null) {
             return found;
         }
         for (int i = 0; i < line.length(); ) {
             final int cp = Character.codePointAt(line, i);
             i += Character.charCount(cp);
-            final Category category = categoryOf(cp);
+            Category category = categoryOf(cp);
             if (category != null) {
                 found[category.ordinal()]++;
             }

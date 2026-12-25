@@ -11,6 +11,7 @@ import android.os.Environment;
 
 import androidx.annotation.Nullable;
 
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
@@ -29,17 +30,29 @@ public final class DownloadPathPattern {
     public static final String TOKEN_SUBREDDIT = "{subreddit}";
     public static final String TOKEN_AUTHOR = "{author}";
     public static final String TOKEN_POST_ID = "{postid}";
+    public static final String TOKEN_TITLE = "{title}";
     public static final String TOKEN_INDEX = "{index}";
     public static final String TOKEN_TYPE = "{type}";
     public static final String TOKEN_ORIGINAL = "{original}";
     public static final String TOKEN_DATE = "{date}";
     public static final String TOKEN_TIME = "{time}";
     public static final String[] TOKENS = {
-            TOKEN_ACCOUNT, TOKEN_SUBREDDIT, TOKEN_AUTHOR, TOKEN_POST_ID, TOKEN_INDEX,
-            TOKEN_TYPE, TOKEN_ORIGINAL, TOKEN_DATE, TOKEN_TIME
+            TOKEN_ACCOUNT, TOKEN_SUBREDDIT, TOKEN_AUTHOR, TOKEN_POST_ID, TOKEN_TITLE,
+            TOKEN_INDEX, TOKEN_TYPE, TOKEN_ORIGINAL, TOKEN_DATE, TOKEN_TIME
     };
 
     private static final String UNKNOWN_TOKEN_VALUE = "unknown";
+
+    /**
+     * Titles have up to 300 characters.
+     */
+    private static final int MAX_TITLE_LENGTH = 60;
+
+    /**
+     * File systems only allow names of up to 255 bytes. This leaves room for the extension, the number that
+     * is added to duplicate names, and the prefix of files that are not finished downloading.
+     */
+    private static final int MAX_NAME_BYTES = 200;
 
     private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("yyyyMMdd", Locale.US);
     private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("HHmmss", Locale.US);
@@ -57,8 +70,8 @@ public final class DownloadPathPattern {
      * Null values are replaced with {@link #UNKNOWN_TOKEN_VALUE}.
      */
     public record Values(@Nullable String account, @Nullable String subreddit, @Nullable String author,
-                         @Nullable String postId, int index, @Nullable String type, @Nullable String original,
-                         LocalDateTime time) {
+                         @Nullable String postId, @Nullable String title, int index, @Nullable String type,
+                         @Nullable String original, LocalDateTime time) {
     }
 
     /**
@@ -75,7 +88,7 @@ public final class DownloadPathPattern {
         final int separatorIndex = pattern.lastIndexOf('/');
         return new Expanded(
                 expandPath(pattern.substring(0, Math.max(separatorIndex, 0)), values),
-                expandFileName(pattern.substring(separatorIndex + 1), values)
+                expandName(pattern.substring(separatorIndex + 1), values)
         );
     }
 
@@ -120,21 +133,37 @@ public final class DownloadPathPattern {
 
     private static String expandPath(String pattern, Values values) {
         StringBuilder path = new StringBuilder();
-        for (String segment : expandTokens(pattern, values).split("/")) {
-            segment = sanitizeName(segment);
-            if (segment.isEmpty() || segment.equals(".") || segment.equals("..")) continue;
+        for (String segment : pattern.split("/")) {
+            String name = expandName(segment, values);
+            if (name.isEmpty()) continue;
 
             if (Utils.isNotEmpty(path)) path.append('/');
-            path.append(segment);
+            path.append(name);
         }
         return path.toString();
     }
 
-    private static String expandFileName(String pattern, Values values) {
-        String fileName = sanitizeName(expandTokens(pattern, values).replace('/', '_'));
-        return fileName.equals(".") || fileName.equals("..") ? "" : fileName;
+    /**
+     * @param pattern Pattern of one folder or file name, without separators.
+     * @return The name, or an empty string if it can't be used as a name.
+     */
+    private static String expandName(String pattern, Values values) {
+        String name = expandTokens(pattern, values);
+        if (name.contains(TOKEN_TITLE)) {
+            // Shorten the title and not the tokens after it, such as the index that keeps names unique.
+            // Replaced last, because a title can contain the text of another token.
+            final int otherBytes = getByteCount(name.replace(TOKEN_TITLE, ""));
+            String title = shortenTitle(values.title, MAX_NAME_BYTES - otherBytes);
+            name = name.replace(TOKEN_TITLE, getTokenValue(title));
+        }
+
+        name = shorten(sanitizeName(name), MAX_NAME_BYTES, MAX_NAME_BYTES).trim();
+        return name.equals(".") || name.equals("..") ? "" : name;
     }
 
+    /**
+     * Expands all tokens except {@link #TOKEN_TITLE}.
+     */
     private static String expandTokens(String pattern, Values values) {
         String expanded = values.index > 1
                 ? pattern.replace(TOKEN_INDEX, String.valueOf(values.index))
@@ -148,6 +177,35 @@ public final class DownloadPathPattern {
                 .replace(TOKEN_ORIGINAL, getTokenValue(values.original))
                 .replace(TOKEN_DATE, values.time.format(DATE_FORMAT))
                 .replace(TOKEN_TIME, values.time.format(TIME_FORMAT));
+    }
+
+    @Nullable
+    private static String shortenTitle(@Nullable String title, int maxBytes) {
+        if (title == null) return null;
+
+        // Names that start with a dot are hidden from the gallery,
+        // and SD cards don't support folders that end with a dot.
+        return shorten(title.replaceFirst("^[.\\s]+", ""), MAX_TITLE_LENGTH, maxBytes)
+                .replaceFirst("[.\\s]+$", "");
+    }
+
+    /**
+     * Shortens text without cutting an emoji in half.
+     */
+    private static String shorten(String text, int maxLength, int maxBytes) {
+        int end = 0;
+        int bytes = 0;
+        while (end < text.length()) {
+            final int nextEnd = text.offsetByCodePoints(end, 1);
+            bytes += getByteCount(text.substring(end, nextEnd));
+            if (nextEnd > maxLength || bytes > maxBytes) break;
+            end = nextEnd;
+        }
+        return text.substring(0, end);
+    }
+
+    private static int getByteCount(String text) {
+        return text.getBytes(StandardCharsets.UTF_8).length;
     }
 
     private static String getTokenValue(@Nullable String value) {

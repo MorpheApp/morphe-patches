@@ -29,7 +29,6 @@ import app.morphe.extension.reddit.patches.VideoPipPatch;
 import app.morphe.extension.reddit.patches.VideoPlaybackSpeedPatch;
 import app.morphe.extension.reddit.patches.VideoPlaybackSpeedPatch.PlaybackSpeedControls;
 import app.morphe.extension.reddit.settings.Settings;
-import app.morphe.extension.reddit.settings.preference.BooleanSettingPreference;
 import app.morphe.extension.reddit.settings.preference.DownloadLocationPreference;
 import app.morphe.extension.reddit.settings.preference.NumberSettingPreference;
 import app.morphe.extension.shared.ResourceUtils;
@@ -77,38 +76,23 @@ public class MediaPreferenceCategory extends ConditionalPreferenceCategory {
         }
 
         if (HideMediaViewerComponentsPatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.HIDE_JOIN_CONVERSATION_BUTTON
-            ));
+            addSwitches(group, Settings.HIDE_JOIN_CONVERSATION_BUTTON);
 
             if (HideMediaViewerComponentsPatch.isHideOverlayIncluded()) {
-                group.addPreference(new BooleanSettingPreference(
-                        context,
-                        Settings.HIDE_MEDIA_VIEWER_OVERLAY
-                ));
+                addSwitches(group, Settings.HIDE_MEDIA_VIEWER_OVERLAY);
             }
 
             if (HideMediaViewerComponentsPatch.isHideStatusBarIncluded()) {
-                group.addPreference(new BooleanSettingPreference(
-                        context,
-                        Settings.HIDE_MEDIA_VIEWER_STATUS_BAR
-                ));
+                addSwitches(group, Settings.HIDE_MEDIA_VIEWER_STATUS_BAR);
             }
         }
 
         if (MediaViewerBlackBackgroundPatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.MEDIA_VIEWER_BLACK_BACKGROUND
-            ));
+            addSwitches(group, Settings.MEDIA_VIEWER_BLACK_BACKGROUND);
         }
 
         if (KeepMediaViewerInSubredditPatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.KEEP_MEDIA_VIEWER_IN_SUBREDDIT
-            ));
+            addSwitches(group, Settings.KEEP_MEDIA_VIEWER_IN_SUBREDDIT);
         }
     }
 
@@ -129,45 +113,26 @@ public class MediaPreferenceCategory extends ConditionalPreferenceCategory {
         }
 
         if (RedgifsAudioPatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.REDGIFS_AUDIO
-            ));
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.REDGIFS_HD
-            ));
+            addSwitches(group,
+                    Settings.REDGIFS_AUDIO,
+                    Settings.REDGIFS_HD);
         }
 
         if (VideoPipPatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.VIDEO_PIP
-            ));
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.VIDEO_BACKGROUND_PLAYBACK
-            ));
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.VIDEO_PIP_SKIP_NSFW
-            ));
+            addSwitches(group,
+                    Settings.VIDEO_PIP,
+                    Settings.VIDEO_BACKGROUND_PLAYBACK,
+                    Settings.VIDEO_PIP_SKIP_NSFW);
         }
     }
 
     private void addDownloadsPreferences(Context context, PreferenceGroup group) {
         if (AllowVideoDownloadsPatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.ALLOW_VIDEO_DOWNLOADS
-            ));
+            addSwitches(group, Settings.ALLOW_VIDEO_DOWNLOADS);
         }
 
         if (DownloadAllFromGalleryPatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.DOWNLOAD_ALL_FROM_GALLERY
-            ));
+            addSwitches(group, Settings.DOWNLOAD_ALL_FROM_GALLERY);
         }
 
         if (DownloadLocationPatch.isPatchIncluded()) {
@@ -192,9 +157,9 @@ public class MediaPreferenceCategory extends ConditionalPreferenceCategory {
             Settings.VIDEO_PLAYBACK_SPEED_CONTROLS.save(PlaybackSpeedControls.MENU);
         }
 
-        final String holdValue = PlaybackSpeedControls.MENU_AND_HOLD.name();
-        final CharSequence[] entries = preference.getEntries();
-        final CharSequence[] values = preference.getEntryValues();
+        String holdValue = PlaybackSpeedControls.MENU_AND_HOLD.name();
+        CharSequence[] entries = preference.getEntries();
+        CharSequence[] values = preference.getEntryValues();
         List<CharSequence> keptEntries = new ArrayList<>();
         List<CharSequence> keptValues = new ArrayList<>();
         for (int i = 0; i < values.length; i++) {

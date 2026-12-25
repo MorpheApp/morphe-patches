@@ -7,7 +7,7 @@
 
 package app.morphe.extension.music.patches.lyrics.requests;
 
-import android.util.Base64;
+import android.os.SystemClock;
 
 import androidx.annotation.Nullable;
 
@@ -15,12 +15,11 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
@@ -28,13 +27,13 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Random;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.LyricsMerge;
-import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.model.Word;
 import app.morphe.extension.music.patches.lyrics.parsers.LRCParser;
 import app.morphe.extension.music.patches.lyrics.utils.HtmlEntities;
@@ -42,13 +41,15 @@ import app.morphe.extension.music.patches.lyrics.utils.LyricsCrypto;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.utils.HashUtils;
+import app.morphe.extension.shared.utils.JsonUtils;
 
 /**
  * NetEase Cloud Music lyrics. Uses the EAPI endpoint, which exposes word-synced
  * (YRC) lyrics when available, otherwise line-synced LRC. Translations and
  * romanizations are intentionally ignored.
  */
-public final class NetEaseProvider implements LyricsProvider {
+public final class NetEaseProvider extends SongSearchProvider {
 
     private static final String EAPI_HOST = "https://interface.music.163.com";
     private static final String EAPI_KEY = "e82ckenh8dichen8";
@@ -71,12 +72,16 @@ public final class NetEaseProvider implements LyricsProvider {
     private static final String clientSign = generateClientSign();
     private static final String osver = "Microsoft-Windows-10--build-" + (20000 + RANDOM.nextInt(10000)) + "-64bit";
     private static final String mode = MOTHERBOARD_MODES[RANDOM.nextInt(MOTHERBOARD_MODES.length)];
-    private static final Map<String, String> cookieJar = new HashMap<>();
+    private static final Map<String, String> cookieJar = new ConcurrentHashMap<>();
     private static final Pattern YRC_LINE = Pattern.compile("^\\[(\\d+),(\\d+)](.*)");
     private static final Pattern YRC_WORD = Pattern.compile("\\((\\d+),(\\d+),\\d+\\)([^()]*)");
     private static final Pattern LRC_TIME = Pattern.compile("\\[(\\d+):(\\d{2})(?:[.:](\\d{1,3}))?]");
     private static final Pattern RICH_JSON = Pattern.compile("^\\s*\\{\"");
+    /** How long to wait before the next anonymous login after NetEase refused one. */
+    private static final long LOGIN_RETRY_DELAY_MS = 30 * 60 * 1000;
     private static boolean initialized;
+    /** {@link SystemClock#elapsedRealtime()} before which no anonymous login is tried. */
+    private static long nextLoginTime;
 
     /** YRC files carry the credits as JSON lines mixed in with the timed lines. */
     private static List<String> parseYrcCredits(String yrc) {
@@ -95,17 +100,7 @@ public final class NetEaseProvider implements LyricsProvider {
                 if (parts == null) {
                     continue;
                 }
-                StringBuilder sb = new StringBuilder();
-                for (int i = 0; i < parts.length(); i++) {
-                    JSONObject part = parts.optJSONObject(i);
-                    if (part != null) {
-                        String tx = HtmlEntities.decode(part.optString("tx", ""));
-                        if (!tx.isEmpty()) {
-                            sb.append(tx);
-                        }
-                    }
-                }
-                String value = sb.toString().trim();
+                String value = joinParts(parts);
                 if (!value.isEmpty()) {
                     creditLines.add(value);
                 }
@@ -114,6 +109,17 @@ public final class NetEaseProvider implements LyricsProvider {
             }
         }
         return creditLines;
+    }
+
+    /**
+     * @return The text of a line that is sent as JSON, such as a credit.
+     */
+    private static String joinParts(JSONArray parts) {
+        StringBuilder text = new StringBuilder();
+        for (JSONObject part : JsonUtils.objects(parts)) {
+            text.append(HtmlEntities.decode(part.optString("tx", "")));
+        }
+        return text.toString().trim();
     }
 
     private static String optLyric(JSONObject root, String key) {
@@ -139,66 +145,32 @@ public final class NetEaseProvider implements LyricsProvider {
         return builder.toString();
     }
 
+    @Override
+    protected List<Song> searchSongs(String keyword) {
+        List<JSONObject> candidates = searchCandidates(keyword);
+        List<Song> songs = new ArrayList<>(candidates.size());
+        for (JSONObject song : candidates) {
+            songs.add(new Song(song, song.optString("name", ""), song.optString("artist", ""),
+                    Math.max(0, song.optLong("duration", 0)) / 1000, null));
+        }
+        return songs;
+    }
+
     private static List<JSONObject> searchCandidates(String keyword) {
-        List<JSONObject> candidates = new ArrayList<>();
-        try {
-            candidates.addAll(searchByEapi(keyword));
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "Could not search NetEase by EAPI", ex);
+        // NetEase refuses the EAPI search without a login.
+        if (ensureInit()) {
             try {
-                candidates.addAll(searchByCloudSearch(keyword));
-            } catch (Exception ex2) {
-                Logger.printDebug(() -> "Could not search NetEase by CloudSearch", ex2);
+                return searchByEapi(keyword);
+            } catch (Exception ex) {
+                Logger.printDebug(() -> "Could not search NetEase by EAPI", ex);
             }
         }
-        return candidates;
-    }
-
-    private static List<JSONObject> searchAll(String keyword, TrackInfo track) {
-        List<JSONObject> candidates = searchCandidates(keyword);
-        if (candidates.isEmpty()) {
-            return new ArrayList<>();
+        try {
+            return searchByCloudSearch(keyword);
+        } catch (Exception ex) {
+            Logger.printDebug(() -> "Could not search NetEase by CloudSearch", ex);
+            return List.of();
         }
-        List<JSONObject> scored = new ArrayList<>(candidates);
-        scored.sort((a, b) -> scoreCandidate(b, track) - scoreCandidate(a, track));
-        List<JSONObject> passed = new ArrayList<>();
-        for (JSONObject item : scored) {
-            if (scoreCandidate(item, track) >= LyricsRequests.SOFT_MIN) {
-                passed.add(item);
-            }
-        }
-        return passed.isEmpty() && !scored.isEmpty()
-                ? List.of(scored.get(0)) : passed;
-    }
-
-    @Nullable
-    private static JSONObject searchBest(String keyword, TrackInfo track) {
-        List<JSONObject> candidates = searchCandidates(keyword);
-        if (candidates.isEmpty()) {
-            return null;
-        }
-
-        JSONObject best = null;
-        int bestScore = -1;
-        for (JSONObject candidate : candidates) {
-            int score = scoreCandidate(candidate, track);
-            if (score > bestScore) {
-                bestScore = score;
-                best = candidate;
-            }
-        }
-        if (best == null || bestScore < LyricsRequests.SOFT_MIN) {
-            return null;
-        }
-        return best;
-    }
-
-    private static int scoreCandidate(JSONObject song, TrackInfo track) {
-        String title = song.optString("name", "");
-        String artist = song.optString("artist", "");
-        final long durationMs = song.optLong("duration", 0);
-        return LyricsRequests.scoreTrackCandidate(title, artist,
-                durationMs > 0 ? durationMs / 1000 : 0, track);
     }
 
     private static List<JSONObject> searchByEapi(String keyword) throws IOException, JSONException {
@@ -208,19 +180,17 @@ public final class NetEaseProvider implements LyricsProvider {
                 .put("keyword", keyword)
                 .put("scene", "NORMAL")
                 .put("needCorrect", "true"));
+        if (!isSuccess(root)) {
+            throw new IOException("NetEase search failed: " + root);
+        }
 
-        JSONObject data = root.optJSONObject("data");
-        JSONArray resources = data == null ? null : data.optJSONArray("resources");
+        JSONArray resources = JsonUtils.findArray(root, "data", "resources");
         List<JSONObject> songs = new ArrayList<>();
         if (resources == null) {
             return songs;
         }
-        for (int i = 0; i < resources.length(); i++) {
-            JSONObject resource = resources.optJSONObject(i);
-            if (resource == null) {
-                continue;
-            }
-            JSONObject simple = LyricsRequests.optPath(resource, "baseInfo", "simpleSongData");
+        for (JSONObject resource : JsonUtils.objects(resources)) {
+            JSONObject simple = JsonUtils.findObject(resource, "baseInfo", "simpleSongData");
             if (simple != null) {
                 JSONObject mapped = mapSong(simple);
                 if (mapped != null) {
@@ -235,25 +205,20 @@ public final class NetEaseProvider implements LyricsProvider {
         String form = "s=" + LyricsRequests.encode(keyword) + "&type=1&offset=0&limit=30";
         HttpURLConnection connection = LyricsRequests.postForm(
                 "https://music.163.com/api/cloudsearch/pc", form);
-        if (connection.getResponseCode() != Requester.HTTP_STATUS_CODE_SUCCESS) {
-            LyricsRequests.logFailure("NetEase", connection);
+        if (LyricsRequests.hasFailed("NetEase", connection)) {
             return new ArrayList<>();
         }
 
         JSONObject root = Requester.parseJSONObject(connection);
-        JSONObject result = root.optJSONObject("result");
-        JSONArray songs = result == null ? null : result.optJSONArray("songs");
+        JSONArray songs = JsonUtils.findArray(root, "result", "songs");
         List<JSONObject> mapped = new ArrayList<>();
         if (songs == null) {
             return mapped;
         }
-        for (int i = 0; i < songs.length(); i++) {
-            JSONObject song = songs.optJSONObject(i);
-            if (song != null) {
-                JSONObject mappedSong = mapSong(song);
-                if (mappedSong != null) {
-                    mapped.add(mappedSong);
-                }
+        for (JSONObject song : JsonUtils.objects(songs)) {
+            JSONObject mappedSong = mapSong(song);
+            if (mappedSong != null) {
+                mapped.add(mappedSong);
             }
         }
         return mapped;
@@ -284,45 +249,49 @@ public final class NetEaseProvider implements LyricsProvider {
     }
 
     private static String joinArtists(JSONArray artists) {
-        if (artists == null) {
-            return "";
-        }
-        StringBuilder builder = new StringBuilder();
-        for (int i = 0; i < artists.length(); i++) {
-            JSONObject artist = artists.optJSONObject(i);
-            if (artist == null) {
-                continue;
-            }
-            String name = artist.optString("name", "");
-            if (!name.isEmpty()) {
-                if (Utils.isNotEmpty(builder)) {
-                    builder.append('/');
-                }
-                builder.append(name);
-            }
-        }
-        return builder.toString();
+        return String.join("/", JsonUtils.strings(artists, "name"));
     }
 
-    private static void ensureInit() {
+    /**
+     * Logs in anonymously if needed. Requests at the same time wait for the same login.
+     *
+     * @return If the session is logged in.
+     */
+    private static synchronized boolean ensureInit() {
         if (initialized) {
-            return;
+            return true;
+        }
+        if (SystemClock.elapsedRealtime() < nextLoginTime) {
+            return false;
         }
         resetPreCookies();
         try {
             String username = getAnonimousUsername();
             JSONObject root = registerAnonimous(
                     new JSONObject().put("username", username).put("e_r", true));
-            if (!"200".equals(String.valueOf(root.opt("code")))) {
-                throw new IOException("NetEase anonymous login failed: " + root);
+            if (!isSuccess(root)) {
+                nextLoginTime = SystemClock.elapsedRealtime() + LOGIN_RETRY_DELAY_MS;
+                Logger.printInfo(() -> "NetEase anonymous login refused: " + root);
+                return false;
             }
             if (!cookieJar.containsKey("WNMCID")) {
                 cookieJar.put("WNMCID", randomChars(6, "abcdefghijklmnopqrstuvwxyz") + "." + System.currentTimeMillis() + ".01.0");
             }
             initialized = true;
+            return true;
         } catch (Exception ex) {
             Logger.printInfo(() -> "NetEase anonymous login error", ex);
+            return false;
         }
+    }
+
+    private static synchronized void endSession() {
+        initialized = false;
+        resetPreCookies();
+    }
+
+    private static boolean isSuccess(JSONObject root) {
+        return root.optInt("code") == 200;
     }
 
     private static void resetPreCookies() {
@@ -337,15 +306,31 @@ public final class NetEaseProvider implements LyricsProvider {
     }
 
     private static JSONObject eapiRequest(String path, JSONObject params) throws IOException, JSONException {
-        try {
-            ensureInit();
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "Ensure NetEase init failed", ex);
-            if (cookieJar.isEmpty()) {
-                resetPreCookies();
-            }
+        ensureInit();
+
+        String decrypted = postEapi(path, params);
+        if (decrypted.isEmpty()) {
+            return new JSONObject();
         }
 
+        JSONObject root = new JSONObject(decrypted);
+        String code = String.valueOf(root.opt("code"));
+        if ("301".equals(code) || "401".equals(code)) {
+            endSession();
+            throw new IOException("NetEase session invalid: " + decrypted);
+        }
+        return root;
+    }
+
+    private static JSONObject registerAnonimous(JSONObject params) throws IOException, JSONException {
+        String decrypted = postEapi(REGISTER_PATH, params);
+        return decrypted.isEmpty() ? new JSONObject() : new JSONObject(decrypted);
+    }
+
+    /**
+     * @return The decrypted response, or an empty text if the request failed.
+     */
+    private static String postEapi(String path, JSONObject params) throws IOException, JSONException {
         String body = "params=" + buildEapiParams(path, params);
         Map<String, String> headers = new HashMap<>();
         headers.put("Referer", "https://music.163.com/");
@@ -357,49 +342,13 @@ public final class NetEaseProvider implements LyricsProvider {
             headers.put("Cookie", cookie);
         }
         HttpURLConnection connection = LyricsRequests.postForm(EAPI_HOST + path, body, headers);
-        int httpCode = connection.getResponseCode();
-        if (httpCode != 200) {
-            LyricsRequests.logFailure("NetEase", connection);
-            return new JSONObject();
+        if (LyricsRequests.hasFailed("NetEase", connection)) {
+            return "";
         }
 
         captureCookies(connection);
 
-        String decrypted = decryptEapiResponse(connection);
-        if (decrypted.isEmpty()) {
-            return new JSONObject();
-        }
-
-        JSONObject root = new JSONObject(decrypted);
-        String code = String.valueOf(root.opt("code"));
-        if ("301".equals(code) || "401".equals(code)) {
-            initialized = false;
-            cookieJar.clear();
-            throw new IOException("NetEase session invalid: " + decrypted);
-        }
-        return root;
-    }
-
-    private static JSONObject registerAnonimous(JSONObject params) throws IOException, JSONException {
-        String body = "params=" + buildEapiParams(REGISTER_PATH, params);
-        Map<String, String> headers = new HashMap<>();
-        headers.put("Referer", "https://music.163.com/");
-        headers.put("User-Agent", NETEASE_USER_AGENT);
-        headers.put("Accept", "*/*");
-        headers.put("Host", "interface.music.163.com");
-        String cookie = cookieHeader();
-        if (!cookie.isEmpty()) {
-            headers.put("Cookie", cookie);
-        }
-        HttpURLConnection connection = LyricsRequests.postForm(EAPI_HOST + REGISTER_PATH, body, headers);
-        int httpCode = connection.getResponseCode();
-        if (httpCode != 200) {
-            LyricsRequests.logFailure("NetEase", connection);
-            return new JSONObject();
-        }
-        captureCookies(connection);
-        String decrypted = decryptEapiResponse(connection);
-        return decrypted.isEmpty() ? new JSONObject() : new JSONObject(decrypted);
+        return decryptEapiResponse(connection);
     }
 
     private static String buildEapiParams(String path, JSONObject params) throws JSONException {
@@ -418,24 +367,14 @@ public final class NetEaseProvider implements LyricsProvider {
 
         String actualPath = path.replace("/eapi/", "/api/");
         String paramsText = params.toString();
-        String digest = LyricsCrypto.md5Hex(
+        String digest = HashUtils.hashHex(HashUtils.MD5,
                 "nobody" + actualPath + "use" + paramsText + "md5forencrypt");
         String data = actualPath + "-36cd479b6b5-" + paramsText + "-36cd479b6b5-" + digest;
         return LyricsCrypto.aesEcbPkcs5EncryptHex(data, EAPI_KEY);
     }
 
     private static String decryptEapiResponse(HttpURLConnection connection) throws IOException {
-        ByteArrayOutputStream out = new ByteArrayOutputStream();
-        try (InputStream in = connection.getInputStream()) {
-            byte[] buf = new byte[8192];
-            int n;
-            while ((n = in.read(buf)) != -1) {
-                out.write(buf, 0, n);
-            }
-        }
-        byte[] raw = out.toByteArray();
-        String base64 = Base64.encodeToString(raw, Base64.NO_WRAP);
-        return LyricsCrypto.aesEcbPkcs5DecryptBase64ToString(base64, EAPI_KEY);
+        return LyricsCrypto.aesEcbPkcs5DecryptToString(Requester.parseBytes(connection), EAPI_KEY);
     }
 
     private static String getAnonimousUsername() {
@@ -445,10 +384,10 @@ public final class NetEaseProvider implements LyricsProvider {
             char right = DEVICEID_XOR_KEY.charAt(i % DEVICEID_XOR_KEY.length());
             xored.append((char) (left ^ right));
         }
-        byte[] md5 = LyricsCrypto.md5Bytes(xored.toString().getBytes(StandardCharsets.UTF_8));
-        String base64Md5 = Base64.encodeToString(md5, Base64.NO_WRAP);
+        byte[] md5 = HashUtils.hash(HashUtils.MD5, xored.toString());
+        String base64Md5 = Base64.getEncoder().encodeToString(md5);
         String combined = deviceId + " " + base64Md5;
-        return Base64.encodeToString(combined.getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP);
+        return Base64.getEncoder().encodeToString(combined.getBytes(StandardCharsets.UTF_8));
     }
 
     private static void captureCookies(HttpURLConnection connection) {
@@ -607,17 +546,7 @@ public final class NetEaseProvider implements LyricsProvider {
                     if (parts == null) {
                         continue;
                     }
-                    StringBuilder builder = new StringBuilder();
-                    for (int i = 0; i < parts.length(); i++) {
-                        JSONObject part = parts.optJSONObject(i);
-                        if (part != null) {
-                            String tx = HtmlEntities.decode(part.optString("tx", ""));
-                            if (!tx.isEmpty()) {
-                                builder.append(tx);
-                            }
-                        }
-                    }
-                    String value = builder.toString().trim();
+                    String value = joinParts(parts);
                     if (!value.isEmpty()) {
                         items.add(new Item(start, value));
                     }
@@ -699,68 +628,18 @@ public final class NetEaseProvider implements LyricsProvider {
         return randomMac() + "@@@" + randomChars(8, "ABCDEFGHIJKLMNOPQRSTUVWXYZ") + "@@@@@@" + randomChars(64, "0123456789abcdef");
     }
 
+    public NetEaseProvider() {
+        super(LyricsRequests.SOFT_MIN);
+    }
+
     @Override
     public String name() {
         return "NetEase";
     }
 
-    @Override
-    public boolean hasCandidates() {
-        return true;
-    }
-
     @Nullable
     @Override
-    public FetchResult fetch(TrackInfo track) throws Exception {
-        String keyword = track.title() + " " + track.artist();
-        JSONObject song = searchBest(keyword, track);
-        if (song == null || !song.has("id")) {
-            return null;
-        }
-        Lyrics lyrics = fetchFromSong(song);
-        if (lyrics == null) {
-            return null;
-        }
-        final long durationMs = song.optLong("duration", 0);
-        return FetchResult.of(lyrics,
-                song.optString("name", ""),
-                song.optString("artist", ""),
-                durationMs > 0 ? durationMs / 1000 : 0,
-                track);
-    }
-
-    @Override
-    public List<Lyrics.ScoredLyrics> fetchCandidates(TrackInfo track) {
-        String keyword = track.title() + " " + track.artist();
-        List<JSONObject> songs = searchAll(keyword, track);
-
-        List<Lyrics.ScoredLyrics> scored = new ArrayList<>();
-        for (JSONObject song : songs) {
-            if (scored.size() >= LyricsRequests.MAX_CANDIDATES) {
-                break;
-            }
-            if (song == null || !song.has("id")) {
-                continue;
-            }
-            try {
-                Lyrics lyrics = fetchFromSong(song);
-                if (lyrics != null) {
-                    final long durationMs = song.optLong("duration", 0);
-                    int score = LyricsRequests.scoreLyricsCandidate(
-                            song.optString("name", ""), song.optString("artist", ""),
-                            durationMs > 0 ? durationMs / 1000 : 0, lyrics, track);
-                    scored.add(new Lyrics.ScoredLyrics(score, lyrics));
-                }
-            } catch (Exception ex) {
-                Logger.printDebug(() -> "Could not fetch NetEase lyrics for a song", ex);
-            }
-        }
-
-        return Lyrics.sortScoredByScore(scored);
-    }
-
-    @Nullable
-    private Lyrics fetchFromSong(JSONObject song) throws Exception {
+    protected Lyrics fetchLyrics(JSONObject song) throws Exception {
         JSONObject root = eapiRequest("/eapi/song/lyric/v1", new JSONObject()
                 .put("id", song.getLong("id"))
                 .put("lv", "-1")

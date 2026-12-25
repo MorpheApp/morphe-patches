@@ -584,6 +584,7 @@ Ang pag-pause ng crossfade para manood ng music video ay maaaring mag-iwan ng il
   <string name="morphe_music_listenbrainz_api_url_summary">Address ng ListenBrainz API. Baguhin ito upang gumamit ng isang self-hosted na server na compatible sa ListenBrainz, gaya ng Maloja o Koito. Halimbawa: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">Mahalin ang mga nagustuhang track</string>
   <string name="morphe_music_lastfm_love_on_like_summary">Awtomatikong mahalin ang mga track sa Last.fm kapag nagustuhan mo ang mga ito sa YouTube Music (at alisin ang pagmamahal kapag inalis ang like o binigyan ng dislike)</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm: Hindi na maaaring i-love ang mga liked track mula sa app na ito. Gumagana pa rin ang scrobbling</string>
   <string name="morphe_music_lastfm_token_title">Last.fm Account</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">Naka-log in bilang %s. I-tap para pamahalaan ang account</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">Ipasok ang iyong mga kredensyal ng Last.fm para mag-log in</string>
@@ -627,6 +628,10 @@ Para mapanatili itong gumagana habang naka-background playback, itakda ang batte
   <string name="morphe_discord_rpc_hide_when_paused_summary">Alisin ang track mula sa iyong profile habang naka-pause ang playback</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">Linisin ang metadata</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Alisin ang mga kalat gaya ng \"Official Video\", \"Remastered\" at \"- Topic\"</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Ipakita ang animated na artwork</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Ipakita ang animated na artwork ng kanta kung naka-on ang Animated artwork, o isang maikling animated na preview kung may pinapatugtog na video
+
+Kailangang mag-log in gamit ang iyong Discord account"</string>
   <string name="morphe_discord_rpc_show_album_title">Ipakita ang pangalan ng album</string>
   <string name="morphe_discord_rpc_show_album_summary">Ipakita ang pangalan ng album kasama ang artwork</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Magpakita ng button na nagbubukas ng track sa YouTube Music</string>
@@ -789,15 +794,7 @@ Ang unang column ay ang salita, ang pangalawa ay ang pagbasa nito; ang mga karag
   <string name="morphe_music_lyrics_cache_offsets_cleared">Nalinis na ang mga temporary offset</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Burahin ang %1$s MB (%2$s na mga item) ng lahat ng naka-cache na data ng lyrics na nakaimbak sa device na ito?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Auto-fetch ng lyrics sa pag-download</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">I-save ang lyrics nang hiwalay para sa mga na-download na kanta at playlist, at tanggalin ang mga ito kapag binura ang download</string>
-  <string name="morphe_music_lyrics_auto_translate_downloads_title">Auto-translate ng mga na-download na lyrics</string>
-  <string name="morphe_music_lyrics_auto_translate_downloads_summary">I-promote ang mga cached na translation o kumuha ng mga translation kapag nag-da-download ng mga kanta at playlist</string>
-  <string name="morphe_music_lyrics_download_translation_source_title">I-download ang source ng translation</string>
-  <string name="morphe_music_lyrics_download_translation_source_entry_follow">Sundin ang priority ng translation</string>
-  <string name="morphe_music_lyrics_cache_downloaded_category_title">Mga Na-download na Lyrics</string>
-  <string name="morphe_music_lyrics_cache_clear_downloaded_title">Linisin ang mga Na-download na Lyrics</string>
-  <string name="morphe_music_lyrics_cache_downloaded_summary">%1$s MB (%2$s kanta)</string>
-  <string name="morphe_music_lyrics_cache_confirm_downloaded">Burahin ang %1$s MB (%2$s na kanta) ng lyrics na na-save para sa mga downloaded track? Hindi tatanggalin ang iyong mga audio download.</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">I-save ang mga lyrics nang hiwalay para sa mga na-download na kanta at playlist, kabilang ang mga kasalukuyang download, alisin ang mga ito kapag binura ang isang download, at idagdag ang mga ito sa mga na-export na audio file</string>
   <string name="morphe_music_lyrics_download_notif_title">Mga liriko na offline</string>
   <string name="morphe_music_lyrics_download_notif_finding">Naghahanap ng mga kanta para sa offline lyrics...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Nag-se-save ng offline lyrics (%1$s/%2$s)...</string>
@@ -871,7 +868,15 @@ Mga kinakailangang cookie: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_show_section_title">Ipakita ang mga tag ng seksyon</string>
   <string name="morphe_music_lyrics_show_section_summary">Lagyan ng maliit na tag ang bawat bagong seksyon ng mga liriko, tulad ng Verse o Chorus</string>
   <string name="morphe_music_lyrics_show_copy_button_title">Ipakita ang button na Copy</string>
-  <string name="morphe_music_lyrics_show_copy_button_summary">Pindutin upang kopyahin ang nakapaskil na lyrics, long-press upang i-save ang raw source at TTML file</string>
+  <string name="morphe_music_lyrics_show_copy_button_summary">I-tap para kopyahin ang nakadisplay na lyrics, long-press para i-save ang mga lyrics file</string>
+  <string name="morphe_music_lyrics_save_format_title">I-save ang mga lyrics file</string>
+  <string name="morphe_music_lyrics_save_format_summary">Ang pag-long-press sa button na Copy ay nagse-save ng: %s</string>
+  <string name="morphe_music_lyrics_save_format_source">Orihinal na file lamang</string>
+  <string name="morphe_music_lyrics_save_format_ttml">Orihinal + TTML (na may mga pagsasalin, romanization at credits)</string>
+  <string name="morphe_music_lyrics_save_format_lrc">Original + LRC (orihinal na teksto at mga timing lamang)</string>
+  <string name="morphe_music_lyrics_save_format_all">Original + TTML + LRC</string>
+  <string name="morphe_music_lyrics_save_lrc_title">I-save bilang LRC file</string>
+  <string name="morphe_music_lyrics_save_lrc_summary">Ang pag-long-press sa button na Copy ay nagse-save ng LRC file sa halip na TTML file. Ang mga LRC file ay naglalaman lamang ng orihinal na lyrics, nang walang mga translation o romanization</string>
   <string name="morphe_music_lyrics_long_press_share_mode_title">Long-press upang pumili ng lyrics</string>
   <string name="morphe_music_lyrics_long_press_share_mode_summary">I-long-press ang isang linya ng liriko para pumili ng 1-5 linya para sa pagbabahagi sa halip na kopyahin ang salita o linya</string>
   <string name="morphe_music_lyrics_show_translate_button_title">Ipakita ang button na Isalin</string>
@@ -997,9 +1002,9 @@ Mga kinakailangang cookie: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_search_empty">Ilagay ang pangalan ng kanta at ang kumanta nito</string>
   <string name="morphe_music_lyrics_search_google">Mag-search gamit ang Google</string>
   <string name="morphe_music_lyrics_search_no_providers">Wala sa mga pinaganang provider ang makakapaghanap ng iba pang mga kanta</string>
-  <string name="morphe_music_lyrics_import_ttml">I-import ang file na TTML</string>
+  <string name="morphe_music_lyrics_import_ttml">I-import ang LRC o TTML file</string>
   <string name="morphe_music_lyrics_import_ttml_success">Na-import ang mga liriko mula sa file</string>
-  <string name="morphe_music_lyrics_import_ttml_invalid">Walang liriko na TTML ang file</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">Ang file ay walang lyrics</string>
   <string name="morphe_music_lyrics_import_ttml_cleared">Nabura na ang mga imported na lyrics</string>
   <string name="morphe_music_lyrics_import_ttml_clear_failed">Hindi mabura ang mga imported na lyrics</string>
   <string name="morphe_music_lyrics_import_ttml_stale">Nagbago ang kanta habang ini-import ang file</string>
@@ -1192,6 +1197,10 @@ I-tap ang ibaba nang dalawang beses para mag-record ng SponsorBlock segment"</st
   <string name="morphe_music_lyrics_transcribe_aligning">Pinagsasama</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Iaplay ang alignment</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Mag-request ng transkripsyon ng QuickLRC</string>
+  <string name="morphe_music_lyrics_none_available">Walang magagamit na lyrics</string>
+  <string name="morphe_music_lyrics_instrumental">Instrumental</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Ipakita ang Instrumental</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Nagpapakita ng \"Instrumental\" sa pahina ng lyrics para sa mga instrumental track sa halip na lyrics</string>
   <string name="morphe_music_lyrics_transcribe_working">Tinatranscribe</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Kinansela ang transkripsyon</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Mga track na pinatugtog mula sa YouTube lamang ang maaaring i-transcribe</string>
@@ -1289,7 +1298,8 @@ Ang mga lyrics ay galing sa mga third-party service na hindi konektado sa, hindi
 
 Ang pag-on ng crossfade ay babaguhin ang mga setting na ito para sa iyo. Magre-restart ang app kapag lumabas ka sa settings."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">I-on</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Ang external PoToken provider (PotHelper) ay hindi ginagamit habang naka-on ang \'Spoof video streams\'</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">Papatayin ang \'Morphe MicroG stream spoofing\'</string>
   <string name="morphe_music_crossfade_setup_dialog_title">I-set up ang crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Kailangan ng Crossfade ang \'Spoof video streams\' patch. I-patch muli ang app kasama ito</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
@@ -1338,6 +1348,59 @@ Ang pag-on ng crossfade ay babaguhin ang mga setting na ito para sa iyo. Magre-r
   <string name="morphe_music_smart_loudness_song_boost">Boost sa volume ng kanta</string>
   <string name="morphe_music_smart_loudness_song_boost_summary">Hinihiling ang hanggang dalawang beses na signal amplitude (+6 dB). Ang mas mataas na gain ay maaaring magsanhi ng clipping, lalo na sa mga malakas na track</string>
   <string name="morphe_music_smart_loudness_song_boost_confirm">I-boost ang lahat ng kanta ng %s%%? Ang mas mataas na gain ay maaaring magsanhi ng clipping at distortion. Ang mataas na volume ay maaaring makapinsala sa iyong pandinig, mga speaker at headphones</string>
+  <string name="morphe_music_show_sound_studio_player_button_title">Ipakita ang button na Sound Studio</string>
+  <string name="morphe_music_show_sound_studio_player_button_summary">Nagpapakita ng button sa top bar ng player para baguhin ang tunog. I-long press ang button para i-on o i-off ang mga effect</string>
+  <string name="morphe_music_sound_studio_title">Sound Studio</string>
+  <string name="morphe_music_sound_studio_effects">Mga sound effect</string>
+  <string name="morphe_music_sound_studio_effects_summary">Nananatili ang iyong mga setting habang naka-off ito</string>
+  <string name="morphe_music_sound_studio_on">Naka-on</string>
+  <string name="morphe_music_sound_studio_off">Naka-off</string>
+  <string name="morphe_music_sound_studio_changed">Nabago</string>
+  <string name="morphe_music_sound_studio_percent">%s%%</string>
+  <string name="morphe_music_sound_studio_speed_value">%sx</string>
+  <string name="morphe_music_sound_studio_presets">Preset</string>
+  <string name="morphe_music_sound_studio_preset_flat">Flat</string>
+  <string name="morphe_music_sound_studio_preset_custom">Pasadya</string>
+  <string name="morphe_music_sound_studio_preset_beat_blast">Beat blast</string>
+  <string name="morphe_music_sound_studio_preset_panoramic_360">Panoramic 360°</string>
+  <string name="morphe_music_sound_studio_preset_hi_fi_live">Hi-Fi live</string>
+  <string name="morphe_music_sound_studio_preset_clear_vocal">Malinaw na boses</string>
+  <string name="morphe_music_sound_studio_preset_mega_bass">Mega bass</string>
+  <string name="morphe_music_sound_studio_preset_bass_boost">Bass boost</string>
+  <string name="morphe_music_sound_studio_preset_dj_club">DJ club</string>
+  <string name="morphe_music_sound_studio_preset_vinyl">Vinyl</string>
+  <string name="morphe_music_sound_studio_preset_jazz">Jazz</string>
+  <string name="morphe_music_sound_studio_preset_pop">Pop</string>
+  <string name="morphe_music_sound_studio_preset_rock">Rock</string>
+  <string name="morphe_music_sound_studio_preset_crl">CRL</string>
+  <string name="morphe_music_sound_studio_preset_slowed_reverb">Binagalan + reverb</string>
+  <string name="morphe_music_sound_studio_preset_nightcore">Nightcore</string>
+  <string name="morphe_music_sound_studio_preset_8d">8D</string>
+  <string name="morphe_music_sound_studio_spatial">Puwang</string>
+  <string name="morphe_music_sound_studio_panoramic">Panoramic 360°</string>
+  <string name="morphe_music_sound_studio_panoramic_width">Lapad</string>
+  <string name="morphe_music_sound_studio_mega_bass">Mega bass</string>
+  <string name="morphe_music_sound_studio_beat_blast">Beat blast (mas malakas ang beat kaysa sa mga vocal)</string>
+  <string name="morphe_music_sound_studio_vocal_clarity">Malinaw na vocal</string>
+  <string name="morphe_music_sound_studio_equalizer">Equalizer</string>
+  <string name="morphe_music_sound_studio_tone">Tono</string>
+  <string name="morphe_music_sound_studio_sub_bass">Sub-bass</string>
+  <string name="morphe_music_sound_studio_reverb">Reverb</string>
+  <string name="morphe_music_sound_studio_drive">Warm drive</string>
+  <string name="morphe_music_sound_studio_speed">Bilis</string>
+  <string name="morphe_music_sound_studio_speed_pitch">Binagalan o binilisan (sumusunod ang pitch)</string>
+  <string name="morphe_music_sound_studio_tempo">Tempo (nananatili ang pitch)</string>
+  <string name="morphe_music_sound_studio_8d">8D audio</string>
+  <string name="morphe_music_sound_studio_8d_enabled">I-on ang 8D audio</string>
+  <string name="morphe_music_sound_studio_8d_summary">Umiikot ang kanta sa iyong ulo. Pinakamahusay gamitin ang headphones</string>
+  <string name="morphe_music_sound_studio_8d_round">Sa paligid ng ulo</string>
+  <string name="morphe_music_sound_studio_8d_ear_to_ear">Mula tainga hanggang tainga</string>
+  <string name="morphe_music_sound_studio_8d_amount">Halaga</string>
+  <string name="morphe_music_sound_studio_8d_turns">Ikot bawat minuto</string>
+  <string name="morphe_music_sound_studio_8d_height">Taas</string>
+  <string name="morphe_music_sound_studio_8d_room">Kuwarto</string>
+  <string name="morphe_music_sound_studio_8d_bass_center">Panatilihin ang bass sa gitna</string>
+  <string name="morphe_music_sound_studio_8d_reverse">Ipihit sa kabilang direksyon</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">Smart downloads</string>
   <string name="morphe_music_smart_downloads_screen_summary">Awtomatikong i-download ang mga kanta na madalas mong pinapatugtog</string>
@@ -1594,6 +1657,14 @@ Imbakan
   <string name="morphe_music_ask_music_voice">Boses</string>
   <string name="morphe_music_ask_music_voice_prompt">Magtanong tungkol sa musika</string>
   <string name="morphe_music_ask_music_voice_unavailable">Hindi available ang voice input</string>
+  <string name="morphe_music_ask_music_voice_listening">Nakikinig…</string>
+  <string name="morphe_music_ask_music_voice_stop">Itigil</string>
+  <string name="morphe_music_ask_music_voice_no_match">Hindi nakuha iyon. Subukan muli</string>
+  <string name="morphe_music_ask_music_voice_permission">Payagan ang mikropono na makipag-usap sa Ask Music</string>
+  <string name="morphe_music_ask_music_sound_badge">Nagbago ang tunog</string>
+  <string name="morphe_music_ask_music_sound_undo">Ipawalang-bisa</string>
+  <string name="morphe_music_ask_music_sound_undone">Binawi ang mga pagbabago sa tunog</string>
+  <string name="morphe_music_ask_music_sound_nothing_to_undo">Walang mababawi</string>
   <string name="morphe_music_ask_music_add_image">Magdagdag ng imahe</string>
   <string name="morphe_music_ask_music_remove_image">Alisin ang imahe</string>
   <string name="morphe_music_ask_music_image_attached">Nakalakip ang imahe</string>

@@ -26,6 +26,7 @@ import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
+import app.morphe.patches.youtube.misc.playservice.is_21_51_or_greater
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -93,6 +94,23 @@ internal object ShortsStaticHeaderFingerprint : Fingerprint(
             type = "Landroid/view/View;",
             location = MatchAfterWithin(5)
         )
+    )
+)
+
+/**
+ * Looks up the container of the Shorts header element, which is used instead of [ShortsStaticHeaderFingerprint]
+ * if the server sends the header as an element.
+ */
+internal object ShortsHeaderElementContainerFingerprint : Fingerprint(
+    returnType = "Landroid/view/View;",
+    parameters = listOf("Landroid/view/LayoutInflater;", "Landroid/view/ViewGroup;", "Landroid/os/Bundle;"),
+    filters = listOf(
+        resourceLiteral(ResourceType.ID, "elements_top_bar_container"),
+        methodCall(
+            smali = "Landroid/view/View;->findViewById(I)Landroid/view/View;",
+            location = MatchAfterWithin(5)
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately())
     )
 )
 
@@ -226,6 +244,26 @@ internal object DoubleTapToLikeLogicLegacyFingerprint : Fingerprint(
             location = MatchAfterWithin(25)
         ),
         opcode(Opcode.IF_EQZ, location = MatchAfterWithin(5))
+    )
+)
+
+/**
+ * The views of the Shorts player that give the touches no view over the video handles to the double tap logic.
+ */
+internal object ShortsPlayerTouchEventFingerprint : Fingerprint(
+    name = "onTouchEvent",
+    returnType = "Z",
+    parameters = listOf("Landroid/view/MotionEvent;"),
+    filters = listOf(
+        methodCall(
+            reference = {
+                if (is_21_51_or_greater) {
+                    DoubleTapToLikeLogicFingerprint.originalMethod
+                } else {
+                    DoubleTapToLikeLogicLegacyFingerprint.originalMethod
+                }
+            }
+        )
     )
 )
 

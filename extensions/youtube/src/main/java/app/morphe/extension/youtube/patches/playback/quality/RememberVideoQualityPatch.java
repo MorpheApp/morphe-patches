@@ -202,7 +202,7 @@ public class RememberVideoQualityPatch {
     }
 
     private static void setUserSelectedQuality(int resolution, boolean isShorts) {
-        final String videoId = VideoInformation.getVideoId();
+        String videoId = VideoInformation.getVideoId();
         if (isShorts) {
             shortsSelectedQualityResolution = resolution;
             shortsSelectedQualityVideoId = videoId;
@@ -234,19 +234,19 @@ public class RememberVideoQualityPatch {
      *         or if it is not known.
      */
     private static boolean isQualityPlayable(VideoQualityInterface quality) {
-        final String videoId = VideoInformation.getVideoId();
-        final Map<Integer, String> codecs = videoFormatCodecs.get(videoId);
+        String videoId = VideoInformation.getVideoId();
+        Map<Integer, String> codecs = videoFormatCodecs.get(videoId);
         if (codecs == null) {
             return true;
         }
         // The video format playing can still be the one of the previous video, until the player
         // sets a video format of the current video, so its codec is not known meanwhile.
         // A video format without a video ID is used for the current video.
-        final String formatVideoId = currentVideoFormatVideoId;
-        final String currentCodec = formatVideoId.isEmpty() || videoId.equals(formatVideoId)
+        String formatVideoId = currentVideoFormatVideoId;
+        String currentCodec = formatVideoId.isEmpty() || videoId.equals(formatVideoId)
                 ? codecs.get(currentVideoFormatId)
                 : null;
-        final Collection<?> formatIds = quality.patch_getFormatIds();
+        Collection<?> formatIds = quality.patch_getFormatIds();
         if (currentCodec == null || formatIds == null || formatIds.isEmpty()) {
             return true;
         }
@@ -264,8 +264,8 @@ public class RememberVideoQualityPatch {
      */
     public static VideoQualityInterface getPlayableQuality(VideoQualityInterface selectedQuality) {
         try {
-            final VideoQualityInterface[] qualities = VideoInformation.getCurrentQualities();
-            final VideoQualityInterface currentQuality = VideoInformation.getCurrentQuality();
+            VideoQualityInterface[] qualities = VideoInformation.getCurrentQualities();
+            VideoQualityInterface currentQuality = VideoInformation.getCurrentQuality();
             final int selectedResolution = selectedQuality.patch_getResolution();
             if (qualities == null || currentQuality == null || selectedResolution <= 0
                     || isQualityPlayable(selectedQuality)) {
@@ -287,7 +287,7 @@ public class RememberVideoQualityPatch {
                 }
             }
 
-            final VideoQualityInterface replacement = playableQuality;
+            VideoQualityInterface replacement = playableQuality;
             Logger.printDebug(() -> "Selected quality " + selectedQuality
                     + " cannot be played, using: " + replacement);
             return playableQuality;
@@ -313,7 +313,7 @@ public class RememberVideoQualityPatch {
      *         the highest lower resolution with a video format that fits.
      */
     private static int getDecodableResolution(@Nullable List<int[]> sizes, int resolution) {
-        final List<int[]> decoderSizes = videoDecoderMaxSizes;
+        List<int[]> decoderSizes = videoDecoderMaxSizes;
         if (sizes == null || decoderSizes.isEmpty()) {
             return resolution;
         }
@@ -374,7 +374,7 @@ public class RememberVideoQualityPatch {
             }
 
             if (mediaCapabilities != null) {
-                final List<int[]> decoderSizes = new ArrayList<>();
+                List<int[]> decoderSizes = new ArrayList<>();
                 for (VideoFormatCapability capability : MediaCapabilities.parseFrom(
                         mediaCapabilities.toByteArray()).getVideoFormatCapabilitiesList()) {
                     // A video codec without a size has no video decoder, such as VP9 profile 2 (HDR)
@@ -397,7 +397,7 @@ public class RememberVideoQualityPatch {
                 videoDecoderMaxSizes = decoderSizes;
             }
 
-            final List<int[]> sizes = new ArrayList<>();
+            List<int[]> sizes = new ArrayList<>();
             String videoId = null;
             for (List<?> list : new List<?>[]{formats, otherFormats}) {
                 if (list == null) {
@@ -405,7 +405,7 @@ public class RememberVideoQualityPatch {
                 }
                 for (Object object : list) {
                     if (object instanceof FormatStreamInterface format) {
-                        final String mimeType = format.patch_getMimeType();
+                        String mimeType = format.patch_getMimeType();
                         if (mimeType != null && mimeType.startsWith("video")) {
                             sizes.add(new int[]{format.patch_getWidth(), format.patch_getHeight(),
                                     getVideoCodec(mimeType)});
@@ -422,7 +422,7 @@ public class RememberVideoQualityPatch {
             if (decodableResolution == resolution) {
                 return -1;
             }
-            final String finalVideoId = videoId;
+            String finalVideoId = videoId;
             logQualityDecision(() -> "SABR formats of " + finalVideoId + ": quality " + resolution
                     + " has no video format that fits the video decoders, using: " + decodableResolution);
             return decodableResolution;
@@ -449,7 +449,7 @@ public class RememberVideoQualityPatch {
      */
     private static void logQualityDecision(Logger.LogMessage message) {
         Logger.printDebug(() -> {
-            final String text = message.buildMessageString();
+            String text = message.buildMessageString();
             if (text == null || text.equals(lastQualityDecisionLog)) return null;
             lastQualityDecisionLog = text;
             return text;
@@ -461,12 +461,12 @@ public class RememberVideoQualityPatch {
      */
     public static List<FormatInterface> setVideoFormats(String videoId, List<FormatInterface> adaptiveFormats) {
         try {
-            final Map<Integer, String> codecs = new HashMap<>();
-            final List<int[]> sizes = new ArrayList<>();
+            Map<Integer, String> codecs = new HashMap<>();
+            List<int[]> sizes = new ArrayList<>();
             long largestArea = 0;
             float aspectRatio = 0;
             for (FormatInterface format : adaptiveFormats) {
-                final String mimeType = format.patch_getMimeType();
+                String mimeType = format.patch_getMimeType();
                 if (mimeType != null && mimeType.startsWith("video")) {
                     // The codec without its profile, such as 'video/mp4; codecs="avc1' for 'video/mp4; codecs="avc1.4d401e"'.
                     final int profileIndex = mimeType.indexOf('.');
@@ -489,7 +489,7 @@ public class RememberVideoQualityPatch {
                 StringBuilder builder = new StringBuilder("Video formats of ").append(videoId)
                         .append(" height/width: ").append(finalAspectRatio).append(':');
                 for (FormatInterface format : adaptiveFormats) {
-                    final String mimeType = format.patch_getMimeType();
+                    String mimeType = format.patch_getMimeType();
                     if (mimeType != null && mimeType.startsWith("video")) {
                         builder.append(' ').append(format.patch_getItag()).append('=').append(format.patch_getWidth())
                                 .append('x').append(format.patch_getHeight()).append(' ').append(codecs.get(format.patch_getItag()));
@@ -518,12 +518,12 @@ public class RememberVideoQualityPatch {
             if (videoFormat == null) {
                 return;
             }
-            final String videoId = videoFormat.patch_getVideoId();
-            final String formatVideoId = videoId == null ? "" : videoId;
+            String videoId = videoFormat.patch_getVideoId();
+            String formatVideoId = videoId == null ? "" : videoId;
             final int formatId = videoFormat.patch_getItag();
             if (currentVideoFormatId != formatId || !currentVideoFormatVideoId.equals(formatVideoId)) {
                 Logger.printDebug(() -> {
-                    final Map<Integer, String> codecs = videoFormatCodecs.get(formatVideoId);
+                    Map<Integer, String> codecs = videoFormatCodecs.get(formatVideoId);
                     return "Video format playing: " + formatId + " " + (codecs == null ? null : codecs.get(formatId))
                             + " video: " + formatVideoId;
                 });
@@ -550,7 +550,7 @@ public class RememberVideoQualityPatch {
      */
     @Nullable
     private static Integer getUserSelectedQuality() {
-        final String videoId = VideoInformation.getVideoId();
+        String videoId = VideoInformation.getVideoId();
         if (videoId.isEmpty()) {
             return null;
         }
@@ -577,7 +577,7 @@ public class RememberVideoQualityPatch {
      * @return If the quality selected by the user for the regular video is used when the video loads again.
      */
     private static boolean useUserSelectedQualityOnReload() {
-        final String videoId = VideoInformation.getVideoId();
+        String videoId = VideoInformation.getVideoId();
         return !shortsOpened && !videoId.isEmpty() && videoId.equals(regularSelectedQualityVideoId)
                 && VideoInformation.getPlayerResponseVideoId().equals(videoId);
     }
@@ -615,13 +615,13 @@ public class RememberVideoQualityPatch {
         qualitySetting.save(qualityResolution);
 
         if (Settings.REMEMBER_VIDEO_QUALITY_LAST_SELECTED_TOAST.get()) {
-            final String toastStringId = getToastStringId(shortPlayerOpen, isMobile);
+            String toastStringId = getToastStringId(shortPlayerOpen, isMobile);
             Utils.showSnackbarShort(str(toastStringId, qualityResolution + "p"));
         }
     }
 
     private static String getToastStringId(boolean shortPlayerOpen, boolean isMobile) {
-        final String toastStringId;
+        String toastStringId;
         if (shortPlayerOpen && isMobile) {
             toastStringId = "morphe_remember_video_quality_toast_shorts_mobile";
         } else if (shortPlayerOpen) {
@@ -766,7 +766,7 @@ public class RememberVideoQualityPatch {
 
             // The qualities and the formats of another video are not known.
             final boolean isOtherVideo = cpn != null && !cpn.equals(playingVideoCpn);
-            final String videoId = VideoInformation.getStartingOrPlayingVideoId();
+            String videoId = VideoInformation.getStartingOrPlayingVideoId();
             final int preferredQuality = getDecodableResolution(isOtherVideo
                     || !StreamingDataRequest.playerClientFitsFormatsToDecoders(videoId)
                     ? null : videoFormatSizes.get(videoId), defaultQuality);
@@ -831,7 +831,7 @@ public class RememberVideoQualityPatch {
             // otherwise the default quality. They are sent unchanged with 'Auto' selected
             // or no default quality.
             final int resolution;
-            final Integer selectedResolution = getUserSelectedQuality();
+            Integer selectedResolution = getUserSelectedQuality();
             if (selectedResolution != null) {
                 resolution = selectedResolution > 0 ? selectedResolution : -1;
             } else {
@@ -863,7 +863,7 @@ public class RememberVideoQualityPatch {
             if (state.hasClientViewportWidth() && state.hasClientViewportHeight()) {
                 final int width = state.getClientViewportWidth();
                 final int height = state.getClientViewportHeight();
-                final Float verticalAspectRatio = verticalVideoAspectRatios.get(
+                Float verticalAspectRatio = verticalVideoAspectRatios.get(
                         VideoInformation.getStartingOrPlayingVideoId());
                 final double scale = verticalAspectRatio == null
                         ? (double) resolution / Math.min(width, height)
@@ -908,13 +908,13 @@ public class RememberVideoQualityPatch {
                 clearShortsMenuSelectedQuality();
                 return userSelectedQualityIndex;
             }
-            final VideoQualityInterface selectedQuality = menuQualities[userSelectedQualityIndex];
+            VideoQualityInterface selectedQuality = menuQualities[userSelectedQualityIndex];
             VideoQualityInterface quality = getPlayableQuality(selectedQuality);
             int qualityIndex = userSelectedQualityIndex;
             if (quality != selectedQuality) {
                 // The quality found is one of the current qualities, so it is found in the menu by its name.
                 qualityIndex = -1;
-                final String qualityName = quality.patch_getQualityName();
+                String qualityName = quality.patch_getQualityName();
                 for (int i = 0; i < menuQualities.length; i++) {
                     if (qualityName.equals(menuQualities[i].patch_getQualityName())) {
                         qualityIndex = i;
@@ -988,7 +988,7 @@ public class RememberVideoQualityPatch {
      * @return The quality to set (see {@link #getPlayableQuality(VideoQualityInterface)}).
      */
     public static VideoQualityInterface userChangedQuality(VideoQualityInterface selectedQuality) {
-        final VideoQualityInterface quality = getPlayableQuality(selectedQuality);
+        VideoQualityInterface quality = getPlayableQuality(selectedQuality);
         userChangedQuality(quality.patch_getResolution());
         return quality;
     }
@@ -1055,7 +1055,7 @@ public class RememberVideoQualityPatch {
             if (origin == null) {
                 return false;
             }
-            final String name = origin.name();
+            String name = origin.name();
             final boolean ignore = OFFLINE_VIDEO_ORIGIN_AUTO.equals(name)
                     || OFFLINE_VIDEO_ORIGIN_EMERGENCY_BUFFER.equals(name);
             Logger.printDebug(() -> "Offline copy of the video loaded, saved as: " + name
@@ -1084,7 +1084,7 @@ public class RememberVideoQualityPatch {
                 return resolution;
             }
 
-            final VideoQualityInterface currentQuality = VideoInformation.getCurrentQuality();
+            VideoQualityInterface currentQuality = VideoInformation.getCurrentQuality();
             return currentQuality == null
                     ? resolution
                     : currentQuality.patch_getResolution();
@@ -1110,7 +1110,7 @@ public class RememberVideoQualityPatch {
      * @return If the formats of the selected quality are saved and used by the player.
      */
     public static boolean useSelectedQualityFormats(boolean original) {
-        final String videoId = VideoInformation.getVideoId();
+        String videoId = VideoInformation.getVideoId();
         return ShortsPlayerState.isOpen() && !videoId.isEmpty() && videoId.equals(shortsSelectedQualityVideoId);
     }
 
@@ -1126,7 +1126,7 @@ public class RememberVideoQualityPatch {
      * @return If the buffered video is cleared.
      */
     public static boolean clearVideoBufferOnQualityChange(boolean original) {
-        final String videoId = clearVideoBufferVideoId;
+        String videoId = clearVideoBufferVideoId;
         if (videoId.isEmpty()) {
             return original;
         }
@@ -1176,7 +1176,7 @@ public class RememberVideoQualityPatch {
      * @return If the video buffered before the playback time is cleared.
      */
     public static boolean shouldClearPlayedVideoSegment() {
-        final String videoId = clearPlayedVideoSegmentVideoId;
+        String videoId = clearPlayedVideoSegmentVideoId;
         if (videoId.isEmpty()) {
             return false;
         }

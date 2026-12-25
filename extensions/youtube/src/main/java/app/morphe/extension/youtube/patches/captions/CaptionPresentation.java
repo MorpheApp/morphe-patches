@@ -18,6 +18,7 @@ import java.util.ArrayList;
 import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.ui.AfterDetached;
 import app.morphe.extension.youtube.patches.captions.CaptionViewportPolicy.Bounds;
 
 /** Final viewport layout in presenter-local pixels. Source timelines and user choices remain with their owners. */
@@ -55,10 +56,7 @@ public final class CaptionPresentation {
         }
     }
 
-    private static final View.OnAttachStateChangeListener retirement = new View.OnAttachStateChangeListener() {
-        public void onViewAttachedToWindow(View view) {}
-        public void onViewDetachedFromWindow(View view) { restore(view); }
-    };
+    private static final AfterDetached retirement = CaptionPresentation::restore;
 
     private CaptionPresentation() {}
 

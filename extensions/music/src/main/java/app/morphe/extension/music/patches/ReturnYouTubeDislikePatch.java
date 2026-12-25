@@ -114,7 +114,7 @@ public class ReturnYouTubeDislikePatch {
             if (videoId == null || videoId.isEmpty()) {
                 return;
             }
-            if (videoIdIsSame(currentVideoData, videoId)) {
+            if (ReturnYouTubeDislikeButtons.isCurrentVideo(videoId)) {
                 return;
             }
             if (!Utils.isNetworkConnected()) {
@@ -127,11 +127,6 @@ public class ReturnYouTubeDislikePatch {
         } catch (Exception ex) {
             Logger.printException(() -> "newVideoLoaded failure", ex);
         }
-    }
-
-    private static boolean videoIdIsSame(@Nullable ReturnYouTubeDislike fetch, @Nullable String videoId) {
-        return (fetch == null && videoId == null)
-                || (fetch != null && fetch.getVideoId().equals(videoId));
     }
 
     /**
@@ -147,34 +142,8 @@ public class ReturnYouTubeDislikePatch {
             if (!Settings.RYD_ENABLED.get()) {
                 return;
             }
-            if (!Utils.isNotEmpty(videoId)) {
-                Logger.printDebug(() -> "Ignore playlist votes");
-                return;
-            }
 
-            ReturnYouTubeDislike videoData = currentVideoData;
-            if (videoData == null) {
-                Logger.printDebug(() -> "Cannot send vote, as current video data is null");
-                return; // User enabled RYD while a track was minimized.
-            } else if (!videoData.getVideoId().equals(videoId)) {
-                Logger.printDebug(() -> "Cannot vote for video, as video id does not match"
-                        + " videoData: " + videoData.getVideoId() + ", endPoint: " + videoId);
-                return;
-            }
-
-            for (Vote v : Vote.values()) {
-                if (v.endpoint.equals(endpoint)) {
-                    // YT Music (unlike regular YouTube) invokes this click callback off the main thread,
-                    // but ReturnYouTubeDislike.sendVote() requires the main thread to safely update UI state.
-                    Utils.runOnMainThread(() -> {
-                        videoData.sendVote(v);
-                        ReturnYouTubeDislikeButtons.invalidateIconButtonCounts();
-                    });
-                    return;
-                }
-            }
-
-            Logger.printException(() -> "Unknown endpoint: " + endpoint);
+            ReturnYouTubeDislikeButtons.sendVote(endpoint, videoId);
         } catch (Exception ex) {
             Logger.printException(() -> "sendVote failure", ex);
         }

@@ -115,7 +115,7 @@ final class PlayerLiveLyricsSupport {
         if (gapIndicatorsEnabled && gaps != null) {
             for (GapInterval gap : gaps) {
                 if (positionMs >= gap.startMs() && positionMs < gap.nextStartMs()) {
-                    final GapKind kind = gap.startMs() <= 0L ? GapKind.INTRO : GapKind.INTERLUDE;
+                    GapKind kind = gap.startMs() <= 0L ? GapKind.INTRO : GapKind.INTERLUDE;
                     return new StateSnapshot(
                             true,
                             true,
@@ -130,7 +130,7 @@ final class PlayerLiveLyricsSupport {
             }
         }
 
-        final List<LyricsLine> lines = lyrics.lines();
+        List<LyricsLine> lines = lyrics.lines();
         final int index = lyrics.indexForPosition(positionMs, hintIndex);
         if (index < 0) {
             // Only show intro dots when buildGapIntervals produced an intro gap; short pre-rolls
@@ -241,7 +241,7 @@ final class PlayerLiveLyricsSupport {
 
     private static int firstVocalIndex(List<LyricsLine> lines) {
         for (int i = 0; i < lines.size(); i++) {
-            final LyricsLine line = lines.get(i);
+            LyricsLine line = lines.get(i);
             if (!line.isBG() && line.startTimeMs() >= 0) {
                 return i;
             }
@@ -255,7 +255,7 @@ final class PlayerLiveLyricsSupport {
                 return false;
             }
         }
-        final LyricsLine line = lines.get(index);
+        LyricsLine line = lines.get(index);
         return line.endTimeMs() > line.startTimeMs()
                 && positionMs >= line.endTimeMs() + POST_FINAL_LINE_GAP_DELAY_MS;
     }
@@ -408,7 +408,7 @@ final class PlayerLiveLyricsSupport {
      * line's vocal end and falling back to the next lead line's start.
      */
     static long resolveLineEndMs(List<LyricsLine> lines, int lineIndex) {
-        final LyricsLine line = lines.get(lineIndex);
+        LyricsLine line = lines.get(lineIndex);
         final long startMs = Math.max(0L, line.startTimeMs());
         final long sungEnd = line.sungEndMs();
         if (sungEnd > startMs) {
@@ -418,7 +418,7 @@ final class PlayerLiveLyricsSupport {
             return line.endTimeMs();
         }
         for (int i = lineIndex + 1; i < lines.size(); i++) {
-            final LyricsLine next = lines.get(i);
+            LyricsLine next = lines.get(i);
             if (!next.isBG() && next.startTimeMs() > startMs) {
                 final long nextStart = next.startTimeMs();
                 return Math.max(startMs + Math.min(MIN_LINE_PAN_DURATION_MS, nextStart - startMs),
@@ -530,19 +530,19 @@ final class PlayerLiveLyricsSupport {
             return Collections.emptyList();
         }
         final int textLen = text.length();
-        final List<WordTiming> result = new ArrayList<>(mappedTimings.size() + 2);
+        List<WordTiming> result = new ArrayList<>(mappedTimings.size() + 2);
         int cursor = 0;
         long prevEndMs = Long.MIN_VALUE;
 
         for (int i = 0; i < mappedTimings.size(); i++) {
-            final WordTiming w = mappedTimings.get(i);
+            WordTiming w = mappedTimings.get(i);
             final int start = Math.max(0, Math.min(textLen, w.start()));
             final int end = Math.max(start, Math.min(textLen, w.end()));
             if (end <= start) {
                 continue;
             }
             if (start > cursor) {
-                final long[] anchor = resolveGapAnchor(prevEndMs, w.startMs());
+                long[] anchor = resolveGapAnchor(prevEndMs, w.startMs());
                 appendGapRuns(result, text, textLen, cursor, start, anchor[0], anchor[1]);
             }
             result.add((start == w.start() && end == w.end())

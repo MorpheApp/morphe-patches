@@ -17,6 +17,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.Reader;
+import java.net.MalformedURLException;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -29,7 +30,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
@@ -38,6 +38,7 @@ import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.utils.DaemonThreads;
 
 /**
  * The word readings for the languages a Rime dictionary knows, taken from Rime word lists,
@@ -93,11 +94,7 @@ public final class RimeDictionaryStore {
                     1 << 20, CHAR_SOURCE_CANTONESE, false));
     /** The word table files, one per language, opened on first use. */
     private static final Map<String, WordTableFile> TABLES = new HashMap<>();
-    private static final ExecutorService WORKER = Executors.newSingleThreadExecutor(runnable -> {
-        Thread thread = new Thread(runnable, "lyrics-rime-dict");
-        thread.setDaemon(true);
-        return thread;
-    });
+    private static final ExecutorService WORKER = DaemonThreads.newSingleThreadExecutor("lyrics-rime-dict");
     private static final AtomicBoolean RUNNING = new AtomicBoolean();
     /** Set while a saved choice is fetching its tables one after another. */
     private static final AtomicBoolean BATCHING = new AtomicBoolean();
@@ -213,8 +210,7 @@ public final class RimeDictionaryStore {
             return;
         }
         Utils.deleteQuietly(new File(directory, lang.tableName));
-        Utils.deleteQuietly(new File(directory, lang.archive));
-        Utils.deleteQuietly(new File(directory, lang.archive + ".part"));
+        RomanizationDictionary.deleteArchive(directory, lang.archive);
     }
 
     /** Forgets the cached tables and the parsed settings, so the next read sees a change. */
@@ -231,13 +227,7 @@ public final class RimeDictionaryStore {
     /** The reading of a character, delegated to the shared character tables. */
     @Nullable
     public static String reading(char c) {
-        RimeLang lang = lang();
-        if (lang == null) return null;
-        return switch (lang.charSource) {
-            case CHAR_SOURCE_CANTONESE -> UniDictionaryStore.cantoneseReading(c);
-            case CHAR_SOURCE_PINYIN -> UniDictionaryStore.pinyinReading(c);
-            default -> null;
-        };
+        return reading(c, lang());
     }
 
     /** Null leaves the line to be read a character at a time. */
@@ -261,7 +251,11 @@ public final class RimeDictionaryStore {
 
     @Nullable
     public static String reading(char c, String code) {
-        RimeLang lang = langForCode(code);
+        return reading(c, langForCode(code));
+    }
+
+    @Nullable
+    private static String reading(char c, @Nullable RimeLang lang) {
         if (lang == null) return null;
         return switch (lang.charSource) {
             case CHAR_SOURCE_CANTONESE -> UniDictionaryStore.cantoneseReading(c);
@@ -273,7 +267,7 @@ public final class RimeDictionaryStore {
     @Nullable
     private static RimeLang langForCode(String code) {
         if (code == null) return null;
-        final String subtag = code.toLowerCase(Locale.ROOT).split("-", 2)[0];
+        String subtag = code.toLowerCase(Locale.ROOT).split("-", 2)[0];
         return langs().get(subtag);
     }
 
@@ -294,7 +288,7 @@ public final class RimeDictionaryStore {
 
         // The language is read once, here: a build that finished after the user switched
         // language must not report the table it built as the new language's.
-        final RimeLang lang = lang();
+        RimeLang lang = lang();
         if (lang == null) {
             // Nothing to fetch for this language; say so rather than leaving the listener
             // waiting, which would hold the settings row's progress at "downloading".
@@ -329,7 +323,7 @@ public final class RimeDictionaryStore {
                 && !UniDictionaryStore.isRunning() && !UniDictionaryStore.isReady()) {
             UniDictionaryStore.ensure(SILENT);
         }
-        final List<RimeLang> targets = new ArrayList<>(langs().values());
+        List<RimeLang> targets = new ArrayList<>(langs().values());
         if (targets.isEmpty()) {
             listener.onReady(0);
             return;
@@ -347,9 +341,8 @@ public final class RimeDictionaryStore {
                         if (table(target).open() == null) {
                             build(target, BATCH_PROGRESS);
                         }
-                        try (WordReadingTable open = table(target).open()) {
-                            if (open != null) entries = open.size();
-                        }
+                        WordReadingTable open = table(target).open();
+                        if (open != null) entries = open.size();
                     } catch (Exception ex) {
                         Logger.printDebug(() -> "Rime dictionary build failed: " + target.code, ex);
                         failed = true;
@@ -384,11 +377,11 @@ public final class RimeDictionaryStore {
     }
 
     /** The built-in tables whose switch is on, read from the comma separated setting. */
-    private static Set<String> parseBuiltin(@Nullable String stored) {
+    static Set<String> parseBuiltin(@Nullable String stored) {
         Set<String> on = new HashSet<>();
         if (stored == null || stored.isBlank()) return on;
         for (String token : stored.split(",")) {
-            final String code = token.trim().toLowerCase(Locale.ROOT);
+            String code = token.trim().toLowerCase(Locale.ROOT);
             if (!code.isEmpty()) on.add(code);
         }
         return on;
@@ -396,11 +389,11 @@ public final class RimeDictionaryStore {
 
     /** Records whether a built-in table is ticked, so it is fetched only when asked for. */
     public static void setBuiltinSelected(String code, boolean selected) {
-        final String stored = Settings.LYRICS_RIME_BUILTIN_SELECTED.get();
-        final StringBuilder kept = new StringBuilder();
+        String stored = Settings.LYRICS_RIME_BUILTIN_SELECTED.get();
+        StringBuilder kept = new StringBuilder();
         if (stored != null && !stored.isBlank()) {
             for (String token : stored.split(",")) {
-                final String value = token.trim();
+                String value = token.trim();
                 if (value.isEmpty() || value.equalsIgnoreCase(code)) continue;
                 if (Utils.isNotEmpty(kept)) kept.append(',');
                 kept.append(value);
@@ -425,7 +418,7 @@ public final class RimeDictionaryStore {
      */
     @Nullable
     public static String customRow(String code) {
-        final String stored = Settings.LYRICS_RIME_CUSTOM_DICTS.get();
+        String stored = Settings.LYRICS_RIME_CUSTOM_DICTS.get();
         if (stored == null || stored.isBlank()) return null;
         for (String line : stored.split("\n")) {
             if (line.isBlank()) continue;
@@ -486,12 +479,12 @@ public final class RimeDictionaryStore {
      */
     @Nullable
     public static String summaryFor(String code) {
-        final RimeLang lang = storedLang(code);
+        RimeLang lang = storedLang(code);
         if (lang == null) return null;
 
-        final String repo = repositoryOf(lang.url);
+        String repo = repositoryOf(lang.url);
         final long bytes = downloadedBytes(lang);
-        final String megabytes = bytes > 0
+        String megabytes = bytes > 0
                 ? Math.max(1, Math.round(bytes / (1024.0 * 1024.0))) + " MB"
                 : (!lang.custom ? FALLBACK_BUILTIN_MB : null);
         if (megabytes == null) {
@@ -502,9 +495,9 @@ public final class RimeDictionaryStore {
 
     /** The table file's size, or 0 when it has not been built. */
     private static long downloadedBytes(RimeLang lang) {
-        final File directory = RomanizationDictionary.directory();
+        File directory = RomanizationDictionary.directory();
         if (directory == null) return 0;
-        final File table = new File(directory, lang.tableName);
+        File table = new File(directory, lang.tableName);
         return table.isFile() ? table.length() : 0;
     }
 
@@ -529,7 +522,8 @@ public final class RimeDictionaryStore {
             }
             if (owner == null || repo == null) return null;
             return owner + "/" + repo;
-        } catch (Exception ex) {
+        } catch (MalformedURLException ex) {
+            Logger.printDebug(() -> "Not a repository url: " + url, ex);
             return null;
         }
     }
@@ -586,15 +580,13 @@ public final class RimeDictionaryStore {
     }
 
     private static int entries() {
-        try (WordReadingTable words = word()) {
-            return words == null ? 0 : words.size();
-        }
+        WordReadingTable words = word();
+        return words == null ? 0 : words.size();
     }
 
     private static void build(RimeLang lang, RomanizationDictionary.Listener listener)
             throws IOException {
-        File directory = RomanizationDictionary.directory();
-        if (directory == null) throw new IOException("no cache directory");
+        File directory = RomanizationDictionary.requireDirectory();
 
         // A language taken away while the fetch ran has nothing to write and nothing to say.
         if (!langs().containsKey(lang.code)) return;
@@ -604,9 +596,8 @@ public final class RimeDictionaryStore {
         // would keep, so a list past this size is not fetched at all.
         table.build(directory, lang.url, lang.archive, RimeDictionaryStore::addWords, listener,
                 lang.custom ? MAX_SOURCE_BYTES : Long.MAX_VALUE);
-        try (WordReadingTable built = table.open()) {
-            listener.onReady(built == null ? 0 : built.size());
-        }
+        WordReadingTable built = table.open();
+        listener.onReady(built == null ? 0 : built.size());
     }
 
     /**
@@ -652,7 +643,7 @@ public final class RimeDictionaryStore {
             ZipEntry entry;
             while ((entry = zip.getNextEntry()) != null) {
                 if (entry.isDirectory()) continue;
-                final String name = entry.getName();
+                String name = entry.getName();
                 if (dictOnly ? !isDictFile(name) : !isWordList(name)) continue;
                 readWords(zip, builder, listener);
                 return true;
@@ -663,13 +654,13 @@ public final class RimeDictionaryStore {
 
     /** A file named as a Rime dictionary, rather than some other YAML beside it. */
     private static boolean isDictFile(String name) {
-        final String lower = name.toLowerCase(Locale.ROOT);
+        String lower = name.toLowerCase(Locale.ROOT);
         return lower.endsWith(".dict.yaml") || lower.endsWith(".dict.yml");
     }
 
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     private static boolean isWordList(String name) {
-        final String lower = name.toLowerCase(Locale.ROOT);
+        String lower = name.toLowerCase(Locale.ROOT);
         return isDictFile(lower) || lower.endsWith(".yaml") || lower.endsWith(".yml");
     }
 
@@ -713,9 +704,9 @@ public final class RimeDictionaryStore {
     /** The language the user asked to romanize, as a BCP-47 primary subtag. */
     @Nullable
     private static RimeLang lang() {
-        final String language = Settings.LYRICS_ROMANIZE_LANGUAGE.get();
+        String language = Settings.LYRICS_ROMANIZE_LANGUAGE.get();
         if (language == null) return null;
-        final String subtag = language.toLowerCase(Locale.ROOT).split("-", 2)[0];
+        String subtag = language.toLowerCase(Locale.ROOT).split("-", 2)[0];
         return langs().get(subtag);
     }
 
@@ -735,8 +726,8 @@ public final class RimeDictionaryStore {
             return held;
         }
 
-        final List<RimeLang> parsed = parseCustom(stored);
-        final Set<String> builtinOn = parseBuiltin(builtinRaw);
+        List<RimeLang> parsed = parseCustom(stored);
+        Set<String> builtinOn = parseBuiltin(builtinRaw);
         Map<String, RimeLang> map = new LinkedHashMap<>();
         for (RimeLang lang : BUILTIN) {
             // A built-in table is read only while its switch is on, so an upgrade spends no data
@@ -773,9 +764,9 @@ public final class RimeDictionaryStore {
             String[] parts = line.split("\\|", 4);
             if (parts.length < 4) continue;
 
-            final String code = parts[0].trim().toLowerCase(Locale.ROOT);
-            final String label = parts[1].trim();
-            final String url = parts[2].trim();
+            String code = parts[0].trim().toLowerCase(Locale.ROOT);
+            String label = parts[1].trim();
+            String url = parts[2].trim();
             if (!isValidCode(code) || label.isEmpty() || !isSecure(url)) continue;
 
             // Two lines for one language would show the same row twice, and only the first could
@@ -808,7 +799,7 @@ public final class RimeDictionaryStore {
 
     private static Set<String> readShippedLanguages() {
         try {
-            final Set<String> read = new HashSet<>();
+            Set<String> read = new HashSet<>();
             for (String value : ResourceUtils.getStringArray(
                     "morphe_music_lyrics_romanize_language_entry_values")) {
                 if (value != null && !value.isBlank()) {
@@ -830,7 +821,7 @@ public final class RimeDictionaryStore {
      * by a longer tag would never be selected. The tag ends up in a file name, so nothing else
      * may get through.
      */
-    private static boolean isValidCode(String code) {
+    static boolean isValidCode(String code) {
         if (code.length() < 2 || code.length() > 3) return false;
         for (int i = 0; i < code.length(); i++) {
             char c = code.charAt(i);
@@ -840,7 +831,7 @@ public final class RimeDictionaryStore {
     }
 
     /** Only a plain HTTPS address is fetched: the app carries no authority to vouch for more. */
-    private static boolean isSecure(String url) {
+    static boolean isSecure(String url) {
         return url.startsWith("https://") && url.length() > "https://".length();
     }
 
@@ -849,8 +840,8 @@ public final class RimeDictionaryStore {
      * instead of reusing the old table. The suffix follows the address, which is only a hint:
      * the reader tells a zip from a plain word list by its bytes.
      */
-    private static String archiveName(String code, String url) {
-        final String suffix = isZip(url) ? ".zip" : ".yaml";
+    static String archiveName(String code, String url) {
+        String suffix = isZip(url) ? ".zip" : ".yaml";
         return "rime_" + code + "_" + Integer.toHexString(url.hashCode()) + suffix;
     }
 
@@ -858,12 +849,12 @@ public final class RimeDictionaryStore {
      * The address's own name, ignoring a query string, as the only thing that says a zip was
      * asked for.
      */
-    private static boolean isZip(String url) {
-        final String path = url.split("[?#]", 2)[0];
+    static boolean isZip(String url) {
+        String path = url.split("[?#]", 2)[0];
         return path.toLowerCase(Locale.ROOT).endsWith(".zip");
     }
 
-    private static String tableName(String code, String url) {
+    static String tableName(String code, String url) {
         return "rime_" + code + "_" + Integer.toHexString(url.hashCode()) + ".bin";
     }
 
@@ -871,7 +862,7 @@ public final class RimeDictionaryStore {
      * Eight bytes naming the table's writer; a table built for another language or address
      * would not match and is rebuilt.
      */
-    private static byte[] magicFor(String code) {
+    static byte[] magicFor(String code) {
         byte[] magic = {'M', 'R', 'I', 'M', 'E', 0, 0, 0};
         int hash = code.hashCode();
         magic[5] = (byte) hash;
@@ -880,7 +871,7 @@ public final class RimeDictionaryStore {
         return magic;
     }
 
-    private static int parseCharSource(String value) {
+    static int parseCharSource(String value) {
         return switch (value.trim().toUpperCase(Locale.ROOT)) {
             case "CANTONESE" -> CHAR_SOURCE_CANTONESE;
             case "PINYIN" -> CHAR_SOURCE_PINYIN;

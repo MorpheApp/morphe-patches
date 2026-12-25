@@ -377,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Peida jaotist \"Inimesed otsivad ka\"</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Peidab jaotise \"Inimesed otsivad ka\" otsingutulemustest</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">Peida kinnitatud postitused</string>
+  <string name="morphe_hide_pinned_posts_summary">Peidab kinnitatud postitused subredditite voogudes</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">Video taasesitamise kiirus</string>
   <string name="morphe_video_playback_speed_controls_summary">Lisab täisekraanirežiimis videopleierile Redditi taasesituse kiiruse juhtnupud (0,5× kuni 2×)</string>
@@ -401,6 +404,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_feed_post_subreddit_icon_summary">Peidab subredditi ikooni voogudes olevate postituste päisest</string>
   <string name="morphe_hide_feed_post_mod_badge_title">Peida moderaatori märgiseid voogudes</string>
   <string name="morphe_hide_feed_post_mod_badge_summary">Peidab moderaatori ja administraatori märgiseid voogudes olevate postituste päisest</string>
+  <string name="morphe_hide_feed_post_menu_button_title">Peida menüünupud voogudes</string>
+  <string name="morphe_hide_feed_post_menu_button_summary">Peidab postituste menüünupu (kolm punkti) voogudes. Avatud postitustel on menüünupp ikka nähtav</string>
   <string name="morphe_hide_feed_post_header_title">Peida postituse päis subredditide voogudes</string>
   <string name="morphe_hide_feed_post_header_summary">Peidab tervikult päise, sealhulgas menüünupiku, postitustel, kus on näha autorit, näiteks subredditite voogudes</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
@@ -454,6 +459,9 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Keela ekranipildi hüpikaken</string>
   <string name="morphe_disable_screenshot_popup_summary">Keelab hüpikaken, mis ilmub ekranipildi tegemisel</string>
+  <!-- layout.search.hideSearchBarLogoPatch -->
+  <string name="morphe_hide_search_bar_logo_title">Peida otsinguriba logo</string>
+  <string name="morphe_hide_search_bar_logo_summary">Peidab Reddit logo otsinguribalt</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Kuva kohandatud voogud kui oma rea</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Liigutab kohandatud voogud kogukondadest oma rea peale, Lemistute kohale</string>
@@ -469,6 +477,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">Peida \"Reddit Pro\" vaheriba</string>
   <string name="morphe_hide_resources_shelf_title">Peida ressursiriba</string>
   <string name="morphe_hide_start_a_community_shelf_title">Peida jaotis \"Loo kogukond\"</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">Viimaselt külastatud kogukondade piirang</string>
+  <string name="morphe_recently_visited_limit_summary">Valige, kui palju kogukondi soovite säilitada (%1$s–%2$s). Kui vähendate piirangut, eemaldab Reddit vanemad kirjad järgmisel korral, kui külastate kogukonda</string>
+  <string name="morphe_recently_visited_limit_invalid">Sisestage täisarv vahemikus %1$s kuni %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Kuva Morphe seaded</string>
   <string name="morphe_settings_in_sidebar_summary">Kuvab Morphe seaded külgmenüü ülaosas</string>

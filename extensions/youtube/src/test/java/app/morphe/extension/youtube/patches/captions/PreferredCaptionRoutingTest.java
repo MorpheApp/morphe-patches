@@ -15,6 +15,7 @@ import org.junit.Test;
 
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 /** Preferred caption track selection and translation fallback. */
 public class PreferredCaptionRoutingTest {
@@ -58,6 +59,31 @@ public class PreferredCaptionRoutingTest {
         assertSame(regional, find(List.of(generic, regional), "pt-PT"));
         assertSame(generic, find(List.of(generic), "pt-PT"));
         assertNull(find(List.of(new Track("pt-BR", "ta.en.pt-BR")), "pt-PT"));
+    }
+
+    @Test public void genericPreferencePicksRegionalUploadOverAutomaticCaptions() {
+        Track automatic = new Track("en", "a.en");
+        Track uploaded = new Track("en-US", ".en-US");
+        Track exact = new Track("en", ".en");
+        assertSame(uploaded, PreferredCaptionLanguagePatch.findBestLanguageTrack(
+                List.of(automatic, uploaded), "en", true));
+        assertSame(uploaded, PreferredCaptionLanguagePatch.findBestLanguageTrack(
+                List.of(uploaded, automatic), "en", true));
+        assertSame(exact, PreferredCaptionLanguagePatch.findBestLanguageTrack(
+                List.of(uploaded, automatic, exact), "en", true));
+    }
+
+    @Test public void regionalUploadsRespectLanguageVariantsAndExplicitPreferences() {
+        Map.of("pt", "pt-PT", "zh", "zh-TW", "sr", "sr-Latn", "en-GB", "en-US").forEach((target, tag) -> {
+            Track automatic = new Track(target, "a." + target);
+            Track uploaded = new Track(tag, "." + tag);
+            assertSame(target, automatic, PreferredCaptionLanguagePatch.findBestLanguageTrack(
+                    List.of(uploaded, automatic), target, true));
+        });
+        Track latin = new Track("sr-Latn", ".sr-Latn");
+        Track regional = new Track("sr-RS", ".sr-RS");
+        assertSame(latin, PreferredCaptionLanguagePatch.findBestLanguageTrack(
+                List.of(latin, regional), "sr", true));
     }
 
     @Test public void exactDirectTrackWinsOverGenericAuthoredAndAuthoredWinsAnExactTie() {

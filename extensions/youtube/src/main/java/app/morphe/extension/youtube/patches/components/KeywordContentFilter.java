@@ -81,6 +81,7 @@ import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.dearrow.TitleCleanup;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.shared.ChannelIds;
 import app.morphe.extension.youtube.shared.NavigationBar;
 import app.morphe.extension.youtube.shared.PlayerType;
 
@@ -140,12 +141,6 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
      * Path that ends the path of the root element of a feed item, such as {@code identifier|hash|CellType|}.
      */
     private static final String ROOT_ELEMENT_PATH_END = "|CellType|";
-
-    /**
-     * Start and length of a channel id, which is the browse id of a channel page.
-     */
-    private static final String CHANNEL_ID_PREFIX = "UC";
-    private static final int CHANNEL_ID_LENGTH = 24;
 
     private static final int MAX_CHANNELS = 500;
 
@@ -573,8 +568,7 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
             return true;
         }
 
-        String browseId = LayoutComponentsFilter.browseId;
-        return browseId.length() == CHANNEL_ID_LENGTH && browseId.startsWith(CHANNEL_ID_PREFIX)
+        return ChannelIds.isChannelId(LayoutComponentsFilter.browseId)
                 && !PlayerType.getCurrent().isMaximizedOrFullscreen();
     }
 
@@ -601,14 +595,15 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
      * The template of the channel card is JavaScript, and the Litho filter sees only the components
      * the template makes, which do not have the model.
      * <p>
-     * The Shorts of the search results grid (shorts_video_cell.e) are hidden here, so their list items
-     * are removed when they are created. By the time the Litho filter would hide a Short, RenderNext
-     * has already laid out the grid, and the other Shorts of that grid are not drawn.
+     * The Shorts of the grids of Shorts (shorts_video_cell.e), such as in the search results and in the
+     * Subscriptions tab, are hidden here, so their list items are removed when they are created. By the time
+     * the Litho filter would hide a Short, RenderNext has already laid out the grid: the Short leaves
+     * an empty cell, or the other Shorts of that grid are not drawn.
      */
     public static byte[] onElementLoaded(byte[] bytes) {
         try {
             KeywordContentFilter filter = instance;
-            if (filter != null && filter.isHiddenSearchShort(bytes)) {
+            if (filter != null && filter.isHiddenShort(bytes)) {
                 return EMPTY_BYTE_ARRAY;
             }
 
@@ -631,17 +626,12 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
     }
 
     /**
-     * @return If the element is a Short of the search results grid that a keyword matches.
+     * @return If the element is a Short of a grid that a keyword matches.
      */
-    private boolean isHiddenSearchShort(byte[] bytes) {
-        if (!Settings.HIDE_KEYWORD_CONTENT_SEARCH.get()
-                || PlayerType.getCurrent().isMaximizedOrFullscreen()
-                || !NavigationBar.isSearchBarActive()
-                || !FeedVideoCardsPatch.getElementText(bytes).contains(SHORTS_CELL_TEMPLATE)) {
-            return false;
-        }
-
-        return isElementFiltered(bytes, SHORTS_CELL_TEMPLATE, startsWithFilter);
+    private boolean isHiddenShort(byte[] bytes) {
+        return FeedVideoCardsPatch.getElementText(bytes).contains(SHORTS_CELL_TEMPLATE)
+                && isActiveForFeedContext(null)
+                && isElementFiltered(bytes, SHORTS_CELL_TEMPLATE, startsWithFilter);
     }
 
     /**

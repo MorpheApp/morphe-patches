@@ -37,14 +37,14 @@ public final class IcuRomanizer {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
             return null;
         }
-        final Transliterator current = require();
+        Transliterator current = require();
         if (current == null) {
             return null;
         }
         List<String> result = new ArrayList<>(lines.size());
         boolean applied = false;
         for (String line : lines) {
-            final String reading = current.transliterate(line);
+            String reading = current.transliterate(line);
             applied |= !reading.equals(line);
             result.add(reading);
         }

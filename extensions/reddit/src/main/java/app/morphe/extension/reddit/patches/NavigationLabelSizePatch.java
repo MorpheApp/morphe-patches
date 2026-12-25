@@ -59,7 +59,7 @@ public final class NavigationLabelSizePatch {
      */
     public static float getBarRowHeight(float original) {
         // The capsule of the glass bar is already taller than the buttons.
-        if (PERCENT <= 100 || (GlassNavigationBarPatch.isPatchIncluded() && Settings.GLASS_NAVIGATION_BAR.get())) {
+        if (PERCENT <= 100 || GlassNavigationBarPatch.isGlassBarConfigured()) {
             return original;
         }
 

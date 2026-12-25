@@ -32,11 +32,8 @@ import org.json.JSONException;
 import java.io.File;
 import java.io.IOException;
 import java.lang.ref.WeakReference;
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
@@ -49,6 +46,8 @@ import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.theme.ThemeFilterPatch;
+import app.morphe.extension.shared.utils.Folders;
+import app.morphe.extension.shared.utils.HashUtils;
 
 /**
  * Shows the Spotify Canvas or Yandex Music video shot of a song as the background of the player,
@@ -266,6 +265,18 @@ public final class AnimatedArtworkPatch {
     @Nullable
     public static File currentArtworkFile() {
         return ENABLED ? artworkFile : null;
+    }
+
+    /**
+     * Blocks for a few seconds.
+     *
+     * @param artwork Artwork from {@link #currentArtworkFile()}.
+     * @return The artwork as a small square animated WebP image.
+     * @throws java.io.InterruptedIOException If the thread is interrupted.
+     */
+    public static byte[] createAnimatedImage(File artwork) throws IOException {
+        Utils.verifyOffMainThread();
+        return AnimatedImageEncoder.encode(artwork);
     }
 
     /**
@@ -658,25 +669,17 @@ public final class AnimatedArtworkPatch {
         // The duration is part of the id, so the artwork cached for a song is never
         // served for a podcast episode with the same title and artist.
         String idInput = song.key + '|' + song.durationMs / 1000;
-        byte[] digest = MessageDigest.getInstance("MD5").digest(idInput.getBytes(StandardCharsets.UTF_8));
-        StringBuilder builder = new StringBuilder(digest.length * 2);
-        for (byte b : digest) {
-            builder.append(Character.forDigit((b >> 4) & 0xF, 16));
-            builder.append(Character.forDigit(b & 0xF, 16));
-        }
-        return builder.toString();
+        return HashUtils.hashHex(HashUtils.MD5, idInput);
     }
 
     /**
      * Deletes the oldest artworks.
      */
     private static void trimCache(File folder) {
-        File[] files = folder.listFiles();
-        if (files == null || files.length <= MAX_CACHED_ARTWORKS) return;
-
-        Arrays.sort(files, Comparator.comparingLong(File::lastModified));
-        for (int i = 0, count = files.length - MAX_CACHED_ARTWORKS; i < count; i++) {
-            Utils.deleteQuietly(files[i]);
+        List<File> files = new ArrayList<>(Folders.list(folder));
+        files.sort(Comparator.comparingLong(File::lastModified));
+        for (int i = 0, count = files.size() - MAX_CACHED_ARTWORKS; i < count; i++) {
+            Utils.deleteQuietly(files.get(i));
         }
     }
 

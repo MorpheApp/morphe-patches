@@ -9,13 +9,11 @@ package app.morphe.extension.youtube.series;
 
 import androidx.annotation.Nullable;
 
-import java.io.UnsupportedEncodingException;
 import java.net.URI;
 import java.net.URISyntaxException;
-import java.net.URLDecoder;
-import java.nio.charset.StandardCharsets;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.requests.UrlEncoding;
 
 public final class PlaylistInput {
     private static final String ID_PATTERN = "[A-Za-z0-9_-]{2,200}";
@@ -43,12 +41,11 @@ public final class PlaylistInput {
             for (String part : query.split("&")) {
                 String[] pair = part.split("=", 2);
                 if (pair.length == 2 && pair[0].equals("list")) {
-                    //noinspection CharsetObjectCanBeUsed
-                    String id = URLDecoder.decode(pair[1], StandardCharsets.UTF_8.name());
+                    String id = UrlEncoding.decode(pair[1]);
                     if (id.matches(ID_PATTERN)) return id;
                 }
             }
-        } catch (URISyntaxException | UnsupportedEncodingException | IllegalArgumentException ex) {
+        } catch (URISyntaxException | IllegalArgumentException ex) {
             Logger.printDebug(() -> "Not a playlist link: " + value, ex);
         }
         return null;

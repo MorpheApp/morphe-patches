@@ -41,7 +41,7 @@ internal fun baseNetworkProxyPatch(
 
     execute {
         patchNotCompatibleMessage()?.let {
-            return@execute Logger.getLogger(this::class.java.name).warning(it)
+            return@execute Logger.getLogger(this::class.java.name).info(it)
         }
 
         val fromProxyListFingerprint = if (targetUsesProxyListInt())

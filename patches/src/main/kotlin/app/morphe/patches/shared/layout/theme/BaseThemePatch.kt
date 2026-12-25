@@ -769,6 +769,47 @@ private fun verifySettingEntries(
 }
 
 /**
+ * Replaces the value of every theme color of the app, in the color resources and in the styles.
+ *
+ * @param includeLightColor If the light theme has its own theme color.
+ * @param replacement The new value of a color of the dark or the light theme. The parameter is the current value.
+ */
+private fun transformThemeColors(
+    colorFiles: List<String>,
+    styleFiles: List<String>,
+    styleColorNamesDark: Map<String, Set<String>>,
+    styleColorNamesLight: Map<String, Set<String>>,
+    includeLightColor: Boolean,
+    replacement: (isDark: Boolean, value: String) -> String
+) {
+    colorFiles.forEach { path ->
+        resourceXml(path).use { colors ->
+            colors.transformColors { name, value ->
+                when (name) {
+                    in darkColorNames -> replacement(true, value)
+                    // Has no names if the light theme does not have its own color.
+                    in lightColorNames -> replacement(false, value)
+                    else -> null
+                }
+            }
+        }
+    }
+
+    styleFiles.forEach { path ->
+        resourceXml(path).use { styles ->
+            styles.transformStyleItems { styleName, itemName, value ->
+                when {
+                    itemName in styleColorNamesDark[styleName].orEmpty() -> replacement(true, value)
+                    includeLightColor && itemName in styleColorNamesLight[styleName].orEmpty() ->
+                        replacement(false, value)
+                    else -> null
+                }
+            }
+        }
+    }
+}
+
+/**
  * Gives the theme colors of the app the color that is set as a patch option, which is what
  * the Theme patch did before the color could be changed in the app settings.
  */
@@ -790,34 +831,11 @@ private fun replaceColors(
         throw PatchException("Invalid light theme color: $lightColor")
     }
 
-    colorFiles.forEach { path ->
-        resourceXml(path).use { colors ->
-            colors.transformColors { name, value ->
-                val color = when (name) {
-                    in darkColorNames -> darkColor
-                    in lightColorNames -> lightColor
-                    else -> return@transformColors null
-                }
-
-                val alpha = parseAlpha(resolveColorValue(value, declaredColors))
-                applyAlpha(color, alpha)
-            }
-        }
-    }
-
-    styleFiles.forEach { path ->
-        resourceXml(path).use { styles ->
-            styles.transformStyleItems { styleName, itemName, value ->
-                val color = when {
-                    itemName in styleColorNamesDark[styleName].orEmpty() -> darkColor
-                    includeLightColor && itemName in styleColorNamesLight[styleName].orEmpty() -> lightColor
-                    else -> return@transformStyleItems null
-                }
-
-                val alpha = parseAlpha(resolveColorValue(value, declaredColors))
-                applyAlpha(color, alpha)
-            }
-        }
+    transformThemeColors(
+        colorFiles, styleFiles, styleColorNamesDark, styleColorNamesLight, includeLightColor
+    ) { isDark, value ->
+        val alpha = parseAlpha(resolveColorValue(value, declaredColors))
+        applyAlpha(if (isDark) darkColor else lightColor, alpha)
     }
 }
 
@@ -1002,32 +1020,10 @@ private fun addColorAliases(
         return "@color/$colorAlias"
     }
 
-    colorFiles.forEach { path ->
-        resourceXml(path).use { colors ->
-            colors.transformColors { name, value ->
-                val aliasBaseName = when (name) {
-                    in darkColorNames -> THEME_COLOR_DARK
-                    in lightColorNames -> if (includeLightColor) THEME_COLOR_LIGHT else null
-                    else -> null
-                } ?: return@transformColors null
-
-                colorAlias(aliasBaseName, value)
-            }
-        }
-    }
-
-    styleFiles.forEach { path ->
-        resourceXml(path).use { styles ->
-            styles.transformStyleItems { styleName, itemName, value ->
-                val aliasBaseName = when {
-                    itemName in styleColorNamesDark[styleName].orEmpty() -> THEME_COLOR_DARK
-                    includeLightColor && itemName in styleColorNamesLight[styleName].orEmpty() -> THEME_COLOR_LIGHT
-                    else -> return@transformStyleItems null
-                }
-
-                colorAlias(aliasBaseName, value)
-            }
-        }
+    transformThemeColors(
+        colorFiles, styleFiles, styleColorNamesDark, styleColorNamesLight, includeLightColor
+    ) { isDark, value ->
+        colorAlias(if (isDark) THEME_COLOR_DARK else THEME_COLOR_LIGHT, value)
     }
 
     // Without a variant the alias resolves to the color of the unpatched app, which is

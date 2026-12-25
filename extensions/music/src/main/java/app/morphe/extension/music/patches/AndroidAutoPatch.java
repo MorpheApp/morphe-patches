@@ -314,7 +314,7 @@ public final class AndroidAutoPatch {
     static final int REQUEST_TIMEOUT_MS = 30_000;
     private static final int LIBRARY_REFRESH_DELAY_MS = 5_000;
 
-    private static final int MAX_COMMAND_BYTES = 16 * 1024;
+    static final int MAX_COMMAND_BYTES = 16 * 1024;
     static final int MAX_MEDIA_ID_LENGTH = 24 * 1024;
     // Android Auto content style hints.
     private static final String CONTENT_STYLE_SINGLE_ITEM_HINT = "android.media.browse.CONTENT_STYLE_SINGLE_ITEM_HINT";
@@ -1077,7 +1077,7 @@ public final class AndroidAutoPatch {
         return new MediaBrowserCompat.MediaItem(podcastsDescription, MediaBrowserCompat.MediaItem.FLAG_BROWSABLE);
     }
 
-    /** Uses this installation's package name, so the icons load when GmsCore support renames the app. */
+    /** Uses this installation's package name, so the icons load when MicroG support renames the app. */
     static String outlineIconUri(String iconName) {
         return "android.resource://" + Utils.getContext().getPackageName()
                 + "/drawable/yt_outline_experimental_" + iconName + "_vd_theme_24";
@@ -1429,10 +1429,8 @@ public final class AndroidAutoPatch {
      */
     @Nullable
     static String playbackMediaId(byte[] playCommandBytes, boolean preserveCommand) {
-        if (playCommandBytes.length > MAX_COMMAND_BYTES) return null;
-        var playCommand = new ProtoMessage(playCommandBytes);
-        if (!isPlayable(playCommand)) return null;
-        String playlistId = watchPlaylistId(playCommand);
+        if (!isPlayable(playCommandBytes)) return null;
+        String playlistId = watchPlaylistId(new ProtoMessage(playCommandBytes));
         // Album and playlist menus can default to shuffle. Use ordered playback for those,
         // preserving the original command for generated mixes.
         if (!preserveCommand && !playlistId.isEmpty() && !playlistId.startsWith(RADIO_PLAYLIST_PREFIX)) {

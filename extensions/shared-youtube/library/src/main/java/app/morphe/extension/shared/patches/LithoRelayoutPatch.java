@@ -466,7 +466,7 @@ public final class LithoRelayoutPatch {
             componentTreeRelayouts.clear();
         }
         final boolean remountListViews = remountListViewsRequested.getAndSet(false);
-        final List<View> requestedViews;
+        List<View> requestedViews;
         synchronized (remountViewsRequested) {
             requestedViews = new ArrayList<>(remountViewsRequested);
             remountViewsRequested.clear();

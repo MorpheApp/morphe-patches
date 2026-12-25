@@ -132,6 +132,32 @@ internal object CommandEventDataDecoratorFingerprint : Fingerprint(
 )
 
 /**
+ * Lays out an element of a list on the main thread, such as the elements a list shows first.
+ * The decorator of the command event data is in a holder, which lets go of the decorator
+ * when the view of the element is recycled.
+ */
+internal object ElementPresenterDecoratorFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.FINAL),
+    returnType = "L",
+    filters = listOf(
+        string("sectionListController"),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            definingClass = { CommandEventDataDecoratorFingerprint.originalClassDef.type },
+            parameters = listOf("Ljava/lang/Object;", "L", "Ljava/util/Map;"),
+            returnType = "L"
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_DIRECT,
+            name = "<init>",
+            parameters = listOf("L"),
+            returnType = "V",
+            location = MatchAfterWithin(1)
+        )
+    )
+)
+
+/**
  * Gets the decorators of the command event data of the conversion context.
  * They are in the elements config if there is one, otherwise in the field.
  */

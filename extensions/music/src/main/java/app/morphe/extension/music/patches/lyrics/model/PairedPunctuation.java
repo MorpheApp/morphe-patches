@@ -55,6 +55,8 @@ package app.morphe.extension.music.patches.lyrics.model;
 import java.util.ArrayList;
 import java.util.List;
 
+import app.morphe.extension.music.patches.lyrics.ui.LyricsTextUtils;
+
 /**
  * Restores only complete enclosing punctuation shells that a split crosses.
  */
@@ -152,9 +154,9 @@ public final class PairedPunctuation {
         List<Shell> shells = new ArrayList<>();
         int left = 0, right = whole.length();
         while (left < right) {
-            while (left < right && space(whole.codePointAt(left)))
+            while (left < right && LyricsTextUtils.isWhitespace(whole.codePointAt(left)))
                 left += Character.charCount(whole.codePointAt(left));
-            while (right > left && space(whole.codePointBefore(right)))
+            while (right > left && LyricsTextUtils.isWhitespace(whole.codePointBefore(right)))
                 right -= Character.charCount(whole.codePointBefore(right));
             Shell found = null;
             for (Pair pair : PAIRS) {
@@ -180,10 +182,6 @@ public final class PairedPunctuation {
         return out.toString();
     }
 
-    private static boolean space(int cp) {
-        return Character.isWhitespace(cp) || Character.isSpaceChar(cp);
-    }
-
     /**
      * Excludes whole-line shells, which {@link #restore} completes without an ellipsis.
      */
@@ -191,7 +189,7 @@ public final class PairedPunctuation {
         for (int at = mid; at > 0; ) {
             final int cp = whole.codePointBefore(at);
             final int start = at - Character.charCount(cp);
-            final String ch = whole.substring(start, at);
+            String ch = whole.substring(start, at);
             for (Pair pair : PAIRS) {
                 if (!pair.opening().equals(ch)) continue;
                 int closeAt = findMatchingClose(whole, pair, start + pair.opening().length(), mid);
@@ -226,10 +224,10 @@ public final class PairedPunctuation {
 
     private static boolean wholeLineShell(String whole, Pair pair, int openAt, int closeAt) {
         int first = 0;
-        while (first < whole.length() && space(whole.codePointAt(first)))
+        while (first < whole.length() && LyricsTextUtils.isWhitespace(whole.codePointAt(first)))
             first += Character.charCount(whole.codePointAt(first));
         int last = whole.length();
-        while (last > first && space(whole.codePointBefore(last)))
+        while (last > first && LyricsTextUtils.isWhitespace(whole.codePointBefore(last)))
             last -= Character.charCount(whole.codePointBefore(last));
         return openAt == first && closeAt + pair.closing().length() == last;
     }

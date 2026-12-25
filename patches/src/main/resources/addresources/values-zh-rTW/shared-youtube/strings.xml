@@ -124,6 +124,8 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_summary">"透過要求相容的影片串流，修正大多數使用者的播放問題
 
 如果您是 YouTube Premium 使用者，則可能不需要此設定"</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_spoof_video_streams_unavailable_summary">若要使用此功能，請關閉 \"Morphe MicroG 串流偽裝\"</string>
   <string name="morphe_spoof_video_streams_ai_hint">修復無法播放、持續載入或緩衝，或顯示播放錯誤或「內容不可用」的影片</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">未能擷取任何用戶端串流</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
@@ -186,23 +188,24 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_failed">網站頁面指令碼執行失敗：%s</string>
+  <string name="morphe_spoof_video_streams_website_unusual_traffic">Google 因異常流量封鎖了網頁客戶端頁面 (google.com/sorry)。這不是 YouTube 的機器人檢查。正在使用其他客戶端</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\"Android VR\" 登入</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\"Android VR\" 需要單獨登入。請點擊此處繼續</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">目前已登入 \"Android VR\"</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">如要使用這項功能，請將「預設用戶端」改為「Android VR」</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"由 MicroG-RE 控制
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"由 MicroG 控制
 
-如要使用舊版登入流程，請停用「登入 Google 應用程式」"</string>
+若要使用舊版登入流程，請停用 \"登入 Google 應用程式\""</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">登入 \"Android VR\"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"登入 'Android VR' 可解決部份使用者的播放問題
 
 如要登入，請按下下方的「繼續」按鈕"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">登出</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">說明</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"啟動碼：%s
 
 1. 輕觸下方「開啟網站」以開啟「連線裝置」網站
@@ -367,29 +370,18 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- interaction.dialog.removeViewerDiscretionDialogPatch -->
   <string name="morphe_remove_viewer_discretion_dialog_title">移除觀看分級對話方塊</string>
   <string name="morphe_remove_viewer_discretion_dialog_summary">這並不會繞過年齡限制，只是自動接受它</string>
-  <!-- misc.potoken.poTokenProviderPatch -->
-  <string name="morphe_potoken_provider_screen_title">PoToken 提供者</string>
-  <string name="morphe_potoken_provider_screen_summary">設定 PoToken 提供者以避免播放問題</string>
-  <string name="morphe_external_potoken_provider_title">外部 PoToken 提供者</string>
-  <string name="morphe_external_potoken_provider_summary">"使用外部 PoToken 鑄造器修復播放問題（實驗性）
-
-如果您是 YouTube Premium 用戶，可能不需要此設定"</string>
-  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
-         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_unavailable_summary">"使用外部 PoToken 鑄造器修復播放問題（實驗性）
-
-要使用此功能，請關閉「欺騙影片串流」"</string>
-  <string name="morphe_external_potoken_provider_user_dialog_message">如果無法運作，請嘗試強制關閉 MicroG</string>
-  <string name="morphe_external_potoken_provider_settings_summary">開啟 PotHelper 設定</string>
-  <string name="morphe_external_potoken_provider_about_summary">"此功能目前正在開發中，可能無法運作
-
-點擊此處下載 PotHelper"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper 不再運作</string>
+  <!-- misc.spoof.microGStreamSpoofingPatch -->
+  <string name="morphe_microg_stream_spoofing_title">Morphe MicroG 串流偽裝</string>
+  <string name="morphe_microg_stream_spoofing_entry_1">已停用</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG 本地欺騙 (建議)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Morphe MicroG API 欺騙</string>
+  <string name="morphe_microg_stream_spoofing_unsupported_toast">請更新 MicroG。目前安裝的版本不支援串流欺騙</string>
+  <string name="morphe_microg_stream_spoofing_dialog_title">Morphe MicroG 串流欺騙無法運作</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_expired_dialog_message">"此版本 PotHelper 中內建的Token不再有效
+  <string name="morphe_microg_stream_spoofing_dialog_message">"Morphe MicroG 無法獲取播放影片所需的資訊
 
-開啟「偽裝視訊串流」來修復播放問題"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">開啟</string>
+請開啟 \"偽裝影片串流\" 以修復播放問題"</string>
+  <string name="morphe_microg_stream_spoofing_dialog_turn_on">開啟</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">偽裝應用程式版本</string>
   <string name="morphe_spoof_app_version_ai_hint">恢復應用程式較舊的外觀和佈局</string>

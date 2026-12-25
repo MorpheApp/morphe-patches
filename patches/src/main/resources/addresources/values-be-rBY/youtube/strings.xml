@@ -143,11 +143,15 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_button_label_summary">Тэкст кнопкі, якая адкрывае відэа</string>
   <string name="morphe_discord_rpc_placeholders_summary">Плейсхолдэры: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Выдаліць відэа з вашага профіля, пакуль праграванне прыпаўлена</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Паказаць анімаваны папярэдні прагляд</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Паказваць кароткі анімаваны прагляд відэа замест яго мініяцюры, калі ў відэа ёсць такі\n\nПатрабуецца ўвайсці ў свой уліковы запіс Discord"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Паказваць кнопку, якая адкрывае відэа ў YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Паказваць працяглы час і час, што застаўся да канца відэа</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Адключаць прапуск главы па двайным націсканні</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Адключае жэст падвойнага пастукання двума пальцамі для пераскоку па раздзелах, які можа быць выпадкова актываваны адным пальцам</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">Адключаць індыкатар пераматывання па двайным націску</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">Адключае індыкатар з колькасцю прапушчаных секунд, які з\'яўляецца за бегункам пераматывання пасля двайнога націску</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">Прапануе спампоўку ў 1440p і 4K, нават калі YouTube вырашае, што гэтая прылада не можа іх прайграваць</string>
@@ -327,7 +331,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_bookmarks_library_button_title">Паказваць кнопку \"Усе закладкі\"</string>
   <string name="morphe_video_bookmarks_library_button_summary">Націсніце, каб паказаць закладкі ўсіх відэа</string>
   <string name="morphe_video_bookmarks_library_title">Усе закладкі</string>
-  <string name="morphe_video_bookmarks_library_summary">Прагляд, пераіменаванне і выдаленне закладок усіх відэа</string>
+  <string name="morphe_video_bookmarks_library_summary">Паказваць закладкі ўсіх відэа. Націсніце і ўтрымайце закладку, каб перайменаваць або выдаліць яе, альбо відэа, каб выдаліць усе яго закладкі</string>
   <string name="morphe_video_bookmarks_title">Закладкі</string>
   <string name="morphe_video_bookmarks_search_hint">Пошук відэа і закладак</string>
   <string name="morphe_video_bookmarks_empty">Закладак пакуль няма. Націсніце кнопку \"Закладка\" ў відэаплееры, каб дадаць закладку на бягучы час</string>
@@ -336,6 +340,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_bookmarks_already_added">Ужо ёсць закладка на %s</string>
   <string name="morphe_video_bookmarks_label_hint">Назва закладкі</string>
   <string name="morphe_video_bookmarks_delete">Выдаліць</string>
+  <string name="morphe_video_bookmarks_delete_all_confirm">Выдаліць усе закладкі гэтага відэа (%s)?</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Ачысціць чаргу</string>
   <string name="morphe_native_playlist_queue_cleared">Чарга ачышчана</string>
@@ -396,6 +401,8 @@ Second \"item\" text"</string>
   <string name="morphe_play_all_button_type_entry_11">Shorts толькі для ўдзельнікаў</string>
   <string name="morphe_play_all_button_type_entry_12">Прамыя трансляцыі толькі для ўдзельнікаў</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">Захаваць пазіцыю панэлі плейліста</string>
+  <string name="morphe_keep_playlist_panel_position_summary">Плейліст пад прагравальнікам не пракручваецца пры націсканні на відэа ў ім</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">Схаваць паведомленне аб выдаленні з плэйліста</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">Пасля выдалення відэа з плэйліста пацверджанне не паказваецца</string>
   <string name="morphe_playlist_long_press_drag_title">Зацісніце, каб змяніць парадак відэа ў плэйлісце</string>
@@ -662,6 +669,8 @@ Second \"item\" text"</string>
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears on videos uploaded by the logged-in user. -->
   <string name="morphe_hide_hype_button_title">Схаваць кнопку \"Хайп\"</string>
+  <string name="morphe_hide_like_count_title">Схаваць колькасць лайкаў</string>
+  <string name="morphe_hide_like_count_summary">Схаваць колькасць лайкаў, але не кнопку \"Лайк\"</string>
   <string name="morphe_hide_more_button_title">Схаваць кнопку \"Яшчэ\"</string>
   <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_promote_button_title">Схаваць кнопку \"Прасоўваць\"</string>
@@ -697,6 +706,9 @@ Second \"item\" text"</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Схаваць кнопку \"Галоўная\"</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">Вы</string>
+  <string name="morphe_move_you_button_to_toolbar_title">Перанесці кнопку \"Вы\" на панэль інструментаў</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">Паказвае кнопку \"Вы\" на панэлі інструментаў замест панэлі навігацыі</string>
   <string name="morphe_hide_you_button_title">Схаваць кнопку «Вы»</string>
   <string name="morphe_hide_you_button_user_dialog_message">"Гэта скрое кнопку \"Вы\", якая выкарыстоўваецца для доступу да Налад.
 
@@ -785,7 +797,9 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">Паказвае фон кнопак кіравання таксама і за кнопкамі ў верхняй частцы плеера, каб яны заставаліся чытальнымі на фоне светлага відэа</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Шкляны фон элементаў кіравання прайгравальнікам</string>
-  <string name="morphe_glass_player_control_buttons_summary">Малюе фон кнопак кіравання плеярам, час від regarded відтворення, хуткі дзеянні паўнаэкраннага рэжыму і кнопкі прапуску SponsorBlock у выглядзе матавага шкла. Патрабуецца Android 12 або больш новая версія</string>
+  <string name="morphe_glass_player_control_buttons_summary">Малюе фон кнопак кіравання плэерам, час відэа, хуткія дзеянні паўнаэкраннага рэжыму, кнопкі прапуску SponsorBlock і панэль кіравання свайпамі ў выглядзе матавага шкла. Патрабуецца Android 12 або новее</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">Край шкляных элементаў кіравання прайгравачом</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">Малюе святловы край вакол шкла элементаў кіравання прайгравачом</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Адцені выводзіў шкляных элементаў кіравання прайгравальнікам</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">Без адцені</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">Сіні</string>
@@ -826,8 +840,8 @@ Second \"item\" text"</string>
 Павінны быць прадстаўлены «cookies субтытраў»"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Субтытры</string>
-  <string name="morphe_captions_enabled_title">Выкарыстоўваць субтытры Morphe</string>
-  <string name="morphe_captions_enabled_summary">Выключыце, каб выкарыстоўваць убудаваная субтытры і элементы кіравання транскрыпцыяй YouTube. Вашы налады захаваны</string>
+  <string name="morphe_captions_enabled_title">Уключаць функцыі субтытраў Morphe</string>
+  <string name="morphe_captions_enabled_summary">Выключыце, каб адхіліць усе функцыі субтытраў, дададзеныя Morphe</string>
   <string name="morphe_captions_advanced_title">Пашыраныя</string>
   <string name="morphe_captions_advanced_summary">Параметры кукі і стэнаграмы</string>
   <string name="morphe_captions_languages_title">Мова і пераклад</string>
@@ -988,6 +1002,8 @@ Second \"item\" text"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Субтытры ў рэжыме «карцінка ў карцінцы»</string>
   <string name="morphe_captions_in_miniplayer_title">Субтытры ў мініплэеры</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">Схаваць субцітры ў паўнаэкранным рэжыме пры перацягванні</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">Сцягніце трохі ўніз у паўнаэкранным рэжыме, каб схаваць субцітры да моменту адпускання</string>
   <string name="morphe_captions_about_export_title">Экспарт транскрыпту</string>
   <string name="morphe_captions_about_export_summary">"Уключыце «Капіяваць транскрыпт» у раздзеле «Дадаткова», затым адкрыйце панэль транскрыпту відэа. «Капіяваць» запісвае тэкст у буфер абмену; «Экспарт» захаўвае файлы TXT, SRT або WebVTT з дапамогой сродка выбару дакументаў Android.
 
@@ -1243,6 +1259,9 @@ Second \"item\" text"</string>
   <string name="morphe_queue_type_entry_2">Натыўная чарга</string>
   <string name="morphe_queue_type_entry_3">Чарга Morphe</string>
   <string name="morphe_queue_type_entry_4">Чарга Morphe на баку кліента</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">ВернуъuҼи стары шрифт YouTube</string>
+  <string name="morphe_restore_old_youtube_font_summary">Выкарыстоспавний шрифт YouTube замест новага шрифты YouTube Marquee</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Раскладка прылады</string>
   <string name="morphe_change_form_factor_ai_hint">Зрабіце так, каб праграма выглядала як версія для планшета, ТБ або аўтамабіля</string>
@@ -1305,6 +1324,8 @@ Second \"item\" text"</string>
   <string name="morphe_interface_ambient_colors_summary">Зафарбоўвае верхнюю частку галоўнай старонкі і старонкіў каналаў мяккім святлом ад іх мініятураў, банераў або аватараў</string>
   <string name="morphe_shorts_ambient_mode_title">Амбіентны рэжым Shorts</string>
   <string name="morphe_shorts_ambient_mode_summary">Запаўняе цёмныя вобласці вакол Shorts мяккім святлом у колерах відэа</string>
+  <string name="morphe_watch_page_ambient_colors_title">Колеры абсталявання старонкі прагляду</string>
+  <string name="morphe_watch_page_ambient_colors_summary">Зафарбоўвае старонку прагляду пад плэерам мяккім святленнем ад мініятуры відэа, калі рэжым \"Ambient\" выключаны ў меню плэера. Выключае палепшаны рэжым \"Ambient\"</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Схаваць папярэдні прагляд аўтазапуску</string>
   <string name="morphe_hide_autoplay_preview_summary">Хавае папярэдні прагляд наступнага відэа на ўвесь экран перад пачатком аўтазапуску</string>
@@ -1592,6 +1613,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_stats_hidden_24h_reset_title">Скінуць лічыльнік за апошнія 24 гадзіны?</string>
   <string name="morphe_hide_stats_hidden_all_title">Схаваныя відэа, за ўвесь час</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Скінуць лічыльнік за ўвесь час?</string>
+  <string name="morphe_show_full_feed_titles_title">Паказваць паўныя назвы відэа ў стужках</string>
+  <string name="morphe_show_full_feed_titles_summary">Пераносіць доўгія назвы відэа ў стужках, відэа каналаў, плейлістах, падпісках і гісторыі прагляду</string>
   <string name="morphe_unwatched_videos_screen_title">Непрагледжаныя відэа</string>
   <string name="morphe_unwatched_videos_screen_summary">Фільтруйце прагледжаныя відэа і выбірайце, дзе паказваць пераключальнік панэлі інструментаў</string>
   <string name="morphe_hide_watched_videos_title">Схаваць прагледжаныя відэа</string>
@@ -1786,6 +1809,42 @@ Second \"item\" text"</string>
   <string name="morphe_disable_sign_in_to_tv_popup_title">Адключаць усплывальнае акно \"Увайсці ў TV\"</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Схаваць часовую метку відэа</string>
+  <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_settings_title">Жвідкае скло</string>
+  <string name="morphe_liquid_glass_settings_summary">Малюе шклопанавігацыйную панэль, мініплэер, меню, значкі мініятур, а таксама кнопкі плэера і мініплэера ў выглядзе жыдкага шкла</string>
+  <string name="morphe_liquid_glass_badges_summary">Застосоўвае звідкае скло да шкляных значкоў папярэднега прагляду</string>
+  <string name="morphe_liquid_glass_badges_title">Значкі папярэднега прагляду</string>
+  <string name="morphe_liquid_glass_menus_summary">Застосоўвае звідкае скло да шкляных панэляў, меню і ўсплываючых вокон</string>
+  <string name="morphe_liquid_glass_menus_title">Меню і ўсплывальныя вокны</string>
+  <string name="morphe_liquid_glass_miniplayer_summary">Прымяняе эфект \"рвадкага шкла\" да шклавага мінімалістычнага мініплэера</string>
+  <string name="morphe_liquid_glass_miniplayer_title">Мініплэер</string>
+  <string name="morphe_liquid_glass_navigation_bar_summary">Прымяняе эфект \"рвадкага шкла\" да шклавай панэлі навігацыі</string>
+  <string name="morphe_liquid_glass_navigation_bar_title">Панэль навігацыі</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Прымяняе эфект \"жыдкага шкла\" да шкляных элементаў кіравання прагравальнікам і да кнопак мініплэера, калі шкляныя элементы кіравання прагравальнікам уключаны</string>
+  <string name="morphe_liquid_glass_player_buttons_title">Кнопкі плэера і мініплэера</string>
+  <string name="morphe_liquid_glass_settings_summary_none">Уключана, але нідзе не прыменена</string>
+  <string name="morphe_liquid_glass_settings_summary_off">Выкл.</string>
+  <string name="morphe_liquid_glass_settings_summary_on">Уключана: %s</string>
+  <string name="morphe_liquid_glass_studio_detached_search_summary">Паказвае кнопку пошуку ў асобным шкляным крузе</string>
+  <string name="morphe_liquid_glass_studio_detached_search_title">Асобная кнопка пошуку</string>
+  <string name="morphe_liquid_glass_studio_enabled_summary">Уключае або выключае эфект рідкага шкла ўсюды</string>
+  <string name="morphe_liquid_glass_studio_hint">Перацягніце папярэдні прагляд або націсніце на ўкладкі</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_summary">Зацісніце і перацягніце па ўкладках з прыўнятой шклянай лінзай</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_title">Зацісніце і пракруціце ўкладкі</string>
+  <string name="morphe_liquid_glass_studio_note">Эфект \"жыдкага шкла\" накладаецца на шкляную панэль навігацыі, шкляны мініплэер, шкляныя меню, шкляныя значкі мінцыятур і шкляныя элементы кіравання прагравальнікам. Уключыце іх у адпаведных настройках. Кнопкі мініплэера выкарыстоўваюць настук шкляных элементаў кіравання прагравальнікам</string>
+  <string name="morphe_liquid_glass_studio_preview_dark">Цёмны</string>
+  <string name="morphe_liquid_glass_studio_preview_light">Светлы</string>
+  <string name="morphe_liquid_glass_studio_preview_move">Перамясціць</string>
+  <string name="morphe_liquid_glass_studio_preview_pause">Паўза</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_home">Галоўная</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">Падпіскі</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_you">Вы</string>
+  <string name="morphe_liquid_glass_studio_section_navigation_bar">Панель навігацыі</string>
+  <string name="morphe_liquid_glass_studio_section_where">Дзе выкарыстоўваць</string>
+  <string name="morphe_liquid_glass_studio_tint_summary">Дадае мяккі слой, каб іконкі і тэкст заставаліся чытальнымі на фоне яркага кантэнту</string>
+  <string name="morphe_liquid_glass_studio_tint_title">Тон</string>
+  <string name="morphe_liquid_glass_studio_title">Жыдкае шкло</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Пераклад жывога чата</string>
   <string name="morphe_live_chat_translate_screen_summary">Перакладаць паведамленні жывога чата і паўтораў жывога чата</string>
@@ -2034,6 +2093,34 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_autoplay_flyout_title_on">Аўтаматычнае прайграванне Shorts · Уключана</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">Стыль іконкі Shorts</string>
+  <string name="morphe_shorts_like_photo_title">Сэрца паLIKE у Shorts</string>
+  <string name="morphe_shorts_like_photo_summary">Выберыце PNG або фота, каб запоўніць сэрца паLIKE у Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_summary">Таксама залівае вялікае сэрца, якое з\'яўляецца пры падвойным націсканні на Short</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_title">Заліць і вялікае сэрца таксама</string>
+  <string name="morphe_shorts_like_photo_studio_change">Змяніць фота</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_summary">Замяняе сэрца \"Падабаецца\" толькі ў Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_title">Паказць у Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_heart_fill">Заліўка сэрца</string>
+  <string name="morphe_shorts_like_photo_studio_hint">Націсніце на сэрца, каб праверыць</string>
+  <string name="morphe_shorts_like_photo_studio_original">Арыгінальны PNG</string>
+  <string name="morphe_shorts_like_photo_studio_pick">Выберыце фота або PNG</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_custom">Пастаўлены лайк з фота. Націсніце, каб прыбраць лайк</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">Пастаўлены лайк. Выберыце фота ніжэй</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_off">Падабаецца. Фота выключана</string>
+  <string name="morphe_shorts_like_photo_studio_preview_unliked">Не падабаецца. Націсніце, каб пазначыць \"Падабаецца\"</string>
+  <string name="morphe_shorts_like_photo_studio_rim_summary">Дадае тонкую абведку вакол фотаздымкоў унутры сэрца</string>
+  <string name="morphe_shorts_like_photo_studio_rim_title">Тонкая белая абведка</string>
+  <string name="morphe_shorts_like_photo_studio_section_options">Параметры</string>
+  <string name="morphe_shorts_like_photo_studio_section_shape">Запоўніць форму</string>
+  <string name="morphe_shorts_like_photo_studio_size_summary">Большае фота цалкам закрывае чырвоныя краі</string>
+  <string name="morphe_shorts_like_photo_studio_size_title">Памер фота</string>
+  <string name="morphe_shorts_like_photo_studio_title">Сэрца лайкаў у Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_heart_fill">Запоўненне сэрца, толькі ў Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_no_photo">Выбіце PNG або фота, каб запоўніць сэрца лайкаў у Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_off">Выключана. Фота захавана</string>
+  <string name="morphe_shorts_like_photo_summary_original">Арыгінальны PNG, толькі ў Shorts</string>
+  <string name="morphe_shorts_like_photo_toast_invalid">Не ўдалося загрузіць гэтую выяву</string>
+  <string name="morphe_shorts_like_photo_toast_updated">Сэрца пазнак \"Падабаецца\" ў Shorts абноўлена</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">Уключаць пракрутку ў рэжыме інкагніта</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Глядзіце Shorts, не дадаючы іх у гісторыю прагляду</string>
@@ -2045,6 +2132,19 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_player_type_regular_player">Звычайны прайгравальнік</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Звычайны прайгравальнік на ўвесь экран</string>
   <string name="morphe_shorts_player_type_shorts">Прайгравальнік Shorts</string>
+  <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
+  <string name="morphe_shorts_seekbar_position_title">Полазунак Shorts</string>
+  <string name="morphe_shorts_seekbar_position_summary">Перамясціце полазунак плэера Shorts і змяніце яго бакавыя поля</string>
+  <string name="morphe_shorts_seekbar_position_summary_default">Паўзвернае пазіцыя</string>
+  <string name="morphe_shorts_seekbar_position_summary_height">Вышыня %s%%</string>
+  <string name="morphe_shorts_seekbar_studio_height_summary">Перамясціце полазунак знізу (0%) ўверх (100%)</string>
+  <string name="morphe_shorts_seekbar_studio_height_title">Вышыня</string>
+  <string name="morphe_shorts_seekbar_studio_note">Націсніце і працягніце ў папярэднім праглядзе вышэй, каб размясціць палосу пракруткі на гэтай вышыні</string>
+  <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (прыкладна %2$s dp)</string>
+  <string name="morphe_shorts_seekbar_studio_section_position">Пазіцыя</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_summary">Адсувае канцы палосы пракруткі ад закругленых кутоў экрана. 0 пакідае стандартны адступ</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_title">Бакавы адступ</string>
+  <string name="morphe_shorts_seekbar_studio_title">Палоса пракруткі Shorts</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Снэкбар</string>
   <string name="morphe_snackbar_screen_summary">Схавайце snackbars або змяніце іх колеры і форму</string>
@@ -2428,7 +2528,7 @@ Second \"item\" text"</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_title">Белы спіс рэкламы ў выпадаючым меню</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_summary">Дадае пункт у выпадаючае меню, які дазваляе прайграваць рэкламу на канале гэтага відэа</string>
   <!-- "Spoof video streams" must use the same translation as morphe_spoof_video_streams_screen_title -->
-  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Гэтая функцыя можа патрабаваць выкарыстання PotHelper або змены \"Імітацыі відэапатокаў\" на ўваход \"ТБ\" або \"Android VR\"</string>
+  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Гэтая функцыя можа патрабаваць выкарыстання \"Morphe MicroG stream spoofing\" або змены \"Spoof video streams\" на ўваход \"TV\" або \"Android VR\"</string>
   <string name="morphe_playback_speed_channel_whitelist_title">Белы спіс хуткасці каналаў</string>
   <string name="morphe_playback_speed_channel_whitelist_summary">Відэа з каналаў з белага спіса заўсёды прайграваюцца са хуткасцю 1.0x</string>
   <string name="morphe_playback_speed_channel_whitelist_flyout_add">Дадаць канал у белы спіс хуткасці</string>
@@ -2757,6 +2857,7 @@ AVC (H.264)
   <string name="morphe_vot_voice_gender_female_multilingual">Мноўмоўная жанчына</string>
   <string name="morphe_vot_voice_gender_male">Мужчына</string>
   <string name="morphe_vot_voice_gender_male_multilingual">Мноўмоўны мужчына</string>
+  <string name="morphe_vot_voice_unavailable">Голас %1$s не адказвае, выкарыстоўваецца %2$s</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">Усе налады</string>
   <string name="morphe_clear_all">Ачысціць усё</string>

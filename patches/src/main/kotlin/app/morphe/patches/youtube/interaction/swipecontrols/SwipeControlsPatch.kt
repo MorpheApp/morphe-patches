@@ -24,6 +24,7 @@ import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
+import app.morphe.patches.shared.misc.settings.preference.seekBarPreference
 import app.morphe.patches.youtube.interaction.onthego.onTheGoStateHookPatch
 import app.morphe.patches.youtube.interaction.seekbar.SeekbarUpdatePointFingerprint
 import app.morphe.patches.youtube.interaction.seekbar.SlideSeekbarGetViewControllerFingerprint
@@ -90,14 +91,8 @@ private val swipeControlsResourcePatch = patch {
                 entriesKey = "morphe_swipe_zone_action_entries",
                 entryValuesKey = "morphe_swipe_zone_action_entry_values"
             ),
-            NonInteractivePreference(
-                key = "morphe_swipe_zone_width",
-                tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference"
-            ),
-            NonInteractivePreference(
-                key = "morphe_swipe_speed_zone_height",
-                tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference"
-            ),
+            seekBarPreference("morphe_swipe_zone_width"),
+            seekBarPreference("morphe_swipe_speed_zone_height"),
             NonInteractivePreference(
                 key = "morphe_swipe_zone_preview",
                 summaryKey = null,
@@ -117,27 +112,18 @@ private val swipeControlsResourcePatch = patch {
             swipeCategory(
                 "morphe_swipe_seek_category",
                 SwitchPreference("morphe_swipe_seek", summary = true),
-                NonInteractivePreference(
-                    key = "morphe_swipe_seek_sensitivity",
-                    tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference"
-                )
+                seekBarPreference("morphe_swipe_seek_sensitivity")
             ),
             swipeCategory(
                 "morphe_swipe_brightness_category",
-                NonInteractivePreference(
-                    key = "morphe_swipe_brightness_sensitivity",
-                    tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference"
-                ),
+                seekBarPreference("morphe_swipe_brightness_sensitivity"),
                 SwitchPreference("morphe_swipe_save_and_restore_brightness", summary = true),
                 SwitchPreference("morphe_swipe_lowest_value_enable_auto_brightness", summary = true),
                 titleKey = "morphe_swipe_zone_label_brightness"
             ),
             swipeCategory(
                 "morphe_swipe_volume_category",
-                NonInteractivePreference(
-                    key = "morphe_swipe_volume_distance",
-                    tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference"
-                ),
+                seekBarPreference("morphe_swipe_volume_distance"),
                 ListPreference(
                     "morphe_swipe_volume_steps",
                     tag = "app.morphe.extension.youtube.settings.preference.SwipeVolumeStepsPreference"
@@ -147,10 +133,7 @@ private val swipeControlsResourcePatch = patch {
             ),
             swipeCategory(
                 "morphe_swipe_speed_category",
-                NonInteractivePreference(
-                    key = "morphe_swipe_speed_sensitivity",
-                    tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference"
-                ),
+                seekBarPreference("morphe_swipe_speed_sensitivity"),
                 ListPreference("morphe_swipe_speed_step", titleKey = "morphe_speed_step_title"),
                 titleKey = "morphe_swipe_zone_label_speed"
             ),
@@ -169,11 +152,7 @@ private val swipeControlsResourcePatch = patch {
             swipeCategory(
                 "morphe_swipe_overlay_category",
                 ListPreference("morphe_swipe_overlay_style"),
-                NonInteractivePreference(
-                    key = "morphe_swipe_overlay_background_opacity",
-                    summaryKey = "morphe_opacity_summary",
-                    tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference"
-                ),
+                seekBarPreference("morphe_swipe_overlay_background_opacity", summaryKey = "morphe_opacity_summary"),
                 TextPreference("morphe_swipe_overlay_progress_brightness_color",
                     tag = "app.morphe.extension.shared.settings.preference.ColorPickerWithOpacitySliderPreference",
                     inputType = InputType.TEXT_CAP_CHARACTERS
@@ -186,10 +165,7 @@ private val swipeControlsResourcePatch = patch {
                     tag = "app.morphe.extension.shared.settings.preference.ColorPickerWithOpacitySliderPreference",
                     inputType = InputType.TEXT_CAP_CHARACTERS
                 ),
-                NonInteractivePreference(
-                    key = "morphe_swipe_text_overlay_size",
-                    tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference"
-                ),
+                seekBarPreference("morphe_swipe_text_overlay_size"),
                 TextPreference("morphe_swipe_overlay_timeout", inputType = InputType.NUMBER)
             )
         )

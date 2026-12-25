@@ -888,7 +888,7 @@ public final class DeArrowPatch {
                 return originalURL;
             }
 
-            final var decodedURL = DecodedThumbnailURL.decodeImageURL(originalURL);
+            var decodedURL = DecodedThumbnailURL.decodeImageURL(originalURL);
             if (decodedURL == null) {
                 return originalURL; // Not a thumbnail.
             }
@@ -1189,6 +1189,12 @@ public final class DeArrowPatch {
         private static final int IMAGE_OPTIONS_FIELD = 40734831;
         private static final int IMAGE_EFFECTS_FIELD = 111432382;
         private static final int IMAGE_BLUR_RADIUS_FIELD = 29;
+        /**
+         * URL path of the thumbnails that the creator localized. The name of the image ends with the language,
+         * such as 'vi_lc/dQw4w9WgXcQ/hq720_it.jpg' or 'hq720_zh-Hant.jpg'.
+         */
+        private static final String LOCALIZED_URL_PATH = "vi_lc";
+        private static final String DEFAULT_URL_PATH = "vi";
 
         @Nullable
         static DecodedThumbnailURL decodeImageURL(String url) {
@@ -1229,11 +1235,23 @@ public final class DeArrowPatch {
 
         DecodedThumbnailURL(String fullURL, int urlPathStartIndex, int urlPathEndIndex, int videoIdStartIndex, int videoIdEndIndex,
                             int imageSizeStartIndex, int imageSizeEndIndex, int imageExtensionEndIndex) {
-            sanitizedURL = fullURL.substring(0, imageExtensionEndIndex);
-            urlPath = fullURL.substring(urlPathStartIndex, urlPathEndIndex);
+            String path = fullURL.substring(urlPathStartIndex, urlPathEndIndex);
+            String quality = fullURL.substring(imageSizeStartIndex, imageSizeEndIndex);
             videoId = fullURL.substring(videoIdStartIndex, videoIdEndIndex);
-            imageQuality = fullURL.substring(imageSizeStartIndex, imageSizeEndIndex);
             imageExtension = fullURL.substring(imageSizeEndIndex + 1, imageExtensionEndIndex);
+
+            final int languageIndex = quality.lastIndexOf('_');
+            if (path.equals(LOCALIZED_URL_PATH) && languageIndex > 0) {
+                // A localized thumbnail only loads with its signed query parameters, and has no still captures.
+                // So the thumbnail of the video that is not localized is used instead.
+                urlPath = DEFAULT_URL_PATH;
+                imageQuality = quality.substring(0, languageIndex);
+                sanitizedURL = YOUTUBE_THUMBNAIL_DOMAIN + urlPath + '/' + videoId + '/' + imageQuality + '.' + imageExtension;
+            } else {
+                urlPath = path;
+                imageQuality = quality;
+                sanitizedURL = fullURL.substring(0, imageExtensionEndIndex);
+            }
             viewTrackingParameters = (imageExtensionEndIndex == fullURL.length())
                     ? "" : fullURL.substring(imageExtensionEndIndex);
         }

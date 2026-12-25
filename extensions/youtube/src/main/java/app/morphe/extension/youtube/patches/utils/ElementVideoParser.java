@@ -10,11 +10,14 @@ package app.morphe.extension.youtube.patches.utils;
 import androidx.annotation.Nullable;
 
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -35,9 +38,9 @@ import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoWith
 final class ElementVideoParser {
 
     static final Pattern THUMBNAIL_VIDEO_ID_PATTERN =
-            Pattern.compile("/vi(?:_webp)?/([A-Za-z0-9_-]{11})/");
+            Pattern.compile("/vi(?:_\\w+)?/([A-Za-z0-9_-]{11})/");
 
-    /** Start of the path of the thumbnail urls, such as '/vi/' and '/vi_webp/'. */
+    /** Start of the path of the thumbnail urls, such as '/vi/', '/vi_webp/' and '/vi_lc/' (localized thumbnails). */
     static final String THUMBNAIL_PATH = "/vi";
 
     /**
@@ -74,6 +77,13 @@ final class ElementVideoParser {
     /** Bytes of an element -> its video. The bytes are a buffer of the app that is not changed. */
     private static final Map<byte[], ElementVideo> elementVideos =
             Collections.synchronizedMap(new WeakHashMap<>());
+
+    /** Bytes of an element -> its Shorts, see {@link #findShortsVideoIds(byte[])}. */
+    private static final Map<byte[], List<String>> elementShortsVideoIds =
+            Collections.synchronizedMap(new WeakHashMap<>());
+
+    private static final Pattern SHORTS_ITEM_PATTERN =
+            Pattern.compile(FeedVideoCardsPatch.SHORTS_ITEM_PREFIX + "([A-Za-z0-9_-]{11})$");
 
     /**
      * @param videoIdCounts Video id -> number of thumbnail urls, in the order they are found.
@@ -197,11 +207,35 @@ final class ElementVideoParser {
     static boolean hasShortsItem(List<ProtoNode> textNodes, String videoId) {
         for (ProtoNode node : textNodes) {
             String text = node.getText();
-            if (text.startsWith(FeedVideoCardsPatch.SHORTS_ITEM_PREFIX) && text.endsWith(videoId)) {
+            // The Shorts filter of the subscriptions feed has 'subscriptions-' before the prefix.
+            if (text.contains(FeedVideoCardsPatch.SHORTS_ITEM_PREFIX) && text.endsWith(videoId)) {
                 return true;
             }
         }
         return false;
+    }
+
+    /**
+     * @return The Shorts of an element, in the order they are shown, such as of a row of the Shorts grid of a channel.
+     *         A row can have the Shorts of the next rows too, after its own.
+     */
+    static List<String> findShortsVideoIds(byte[] element) {
+        return elementShortsVideoIds.computeIfAbsent(element, bytes -> {
+            List<ProtoNode> root = getElementText(bytes).contains(FeedVideoCardsPatch.SHORTS_ITEM_PREFIX)
+                    ? ProtoNode.parse(bytes)
+                    : null;
+            if (root == null) {
+                return Collections.emptyList();
+            }
+            Set<String> videoIds = new LinkedHashSet<>();
+            for (ProtoNode node : ProtoNode.textNodes(root)) {
+                Matcher matcher = SHORTS_ITEM_PATTERN.matcher(node.getText());
+                if (matcher.find()) {
+                    videoIds.add(matcher.group(1));
+                }
+            }
+            return new ArrayList<>(videoIds);
+        });
     }
 
     static boolean hasDuration(List<ProtoNode> textNodes) {

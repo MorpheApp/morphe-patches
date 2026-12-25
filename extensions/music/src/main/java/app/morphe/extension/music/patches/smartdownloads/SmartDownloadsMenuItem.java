@@ -13,16 +13,13 @@ import androidx.annotation.Nullable;
 
 import com.google.protobuf.MessageLite;
 
+import app.morphe.extension.music.patches.MenuItems;
 import app.morphe.extension.music.patches.downloads.ExportMenuItem;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.innertube.Menu.MenuIcon;
-import app.morphe.extension.shared.innertube.Menu.MenuItem;
 import app.morphe.extension.shared.innertube.Menu.MenuNavigationItemRenderer;
 import app.morphe.extension.shared.innertube.Menu.MenuRenderer;
-import app.morphe.extension.shared.innertube.Menu.MenuText;
-import app.morphe.extension.shared.innertube.Menu.MenuTextRun;
 
 /**
  * Adds an item to the native song menus that pins or unpins the song in Smart downloads.
@@ -60,14 +57,8 @@ public final class SmartDownloadsMenuItem {
                     ? "morphe_music_smart_downloads_menu_unpin"
                     : "morphe_music_smart_downloads_menu_pin");
 
-            // The item has no command, so the app only closes the menu when it is clicked.
-            byte[] item = MenuItem.newBuilder()
-                    .setMenuNavigationItemRenderer(MenuNavigationItemRenderer.newBuilder()
-                            .setText(MenuText.newBuilder().addRuns(MenuTextRun.newBuilder().setText(label)))
-                            .setIcon(MenuIcon.newBuilder().setIconType(ICON_TYPE_OFFLINE_DOWNLOAD))
-                            .setMorpheSmartDownloadsPinVideoId(videoId))
-                    .build()
-                    .toByteArray();
+            byte[] item = MenuItems.toByteArray(MenuItems.create(label, ICON_TYPE_OFFLINE_DOWNLOAD)
+                    .setMorpheSmartDownloadsPinVideoId(videoId));
             return new byte[][]{item};
         } catch (Exception ex) {
             Logger.printException(() -> "getSmartDownloadsMenuItems failure", ex);
@@ -80,12 +71,11 @@ public final class SmartDownloadsMenuItem {
      * Called on the main thread when an item of a menu is clicked.
      */
     public static void onMenuItemClick(@Nullable Object item) {
-        if (!Settings.SMART_DOWNLOADS.get() || !(item instanceof MessageLite message)) {
+        if (!Settings.SMART_DOWNLOADS.get()) {
             return;
         }
         try {
-            MenuNavigationItemRenderer renderer = MenuItem.parseFrom(message.toByteArray())
-                    .getMenuNavigationItemRenderer();
+            MenuNavigationItemRenderer renderer = MenuItems.parse(item);
             if (!renderer.hasMorpheSmartDownloadsPinVideoId()) {
                 return;
             }

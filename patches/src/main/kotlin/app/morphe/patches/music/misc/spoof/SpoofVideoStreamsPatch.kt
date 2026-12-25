@@ -25,6 +25,8 @@ import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreferen
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
+import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
+import app.morphe.patches.shared.misc.spoof.microGStreamSpoofingPreferences
 import app.morphe.patches.shared.misc.spoof.spoofVideoStreamsPatch
 
 val spoofVideoStreamsPatch = spoofVideoStreamsPatch(
@@ -46,7 +48,8 @@ val spoofVideoStreamsPatch = spoofVideoStreamsPatch(
             settingsPatch,
             versionCheckPatch,
             userAgentClientSpoofPatch,
-            mediaRequestPatch
+            mediaRequestPatch,
+            microGStreamSpoofingPatch
         )
 
         compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
@@ -58,10 +61,12 @@ val spoofVideoStreamsPatch = spoofVideoStreamsPatch(
                 key = "morphe_spoof_video_streams_screen",
                 sorting = PreferenceScreenPreference.Sorting.UNSORTED,
                 preferences = setOf(
+                    noTitleUnsortedPreferenceCategory(microGStreamSpoofingPreferences),
                     SwitchPreference(
                         key = "morphe_spoof_video_streams",
                         titleKey = "morphe_spoof_video_streams_screen_title",
-                        summary = true
+                        summary = true,
+                        tag = "app.morphe.extension.shared.settings.preference.SpoofVideoStreamsSwitchPreference"
                     ),
                     ListPreference("morphe_spoof_video_streams_client_type"),
                     NonInteractivePreference(
@@ -84,7 +89,7 @@ val spoofVideoStreamsPatch = spoofVideoStreamsPatch(
                         "morphe_spoof_video_streams_website_scriptlets",
                         inputType = InputType.TEXT_MULTI_LINE,
                         hintKey = "morphe_spoof_video_streams_website_scriptlets_hint"
-                    )
+                    ),
                 )
             )
         )

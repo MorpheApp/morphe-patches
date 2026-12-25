@@ -15,15 +15,15 @@ import org.json.JSONObject;
 
 import java.io.IOException;
 import java.net.HttpURLConnection;
-import java.net.URLEncoder;
-import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
-import java.util.regex.Pattern;
 
+import app.morphe.extension.music.shared.metadata.ArtistCredits;
+import app.morphe.extension.music.shared.metadata.MetadataRules;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.requests.UrlEncoding;
+import app.morphe.extension.shared.utils.JsonUtils;
 
 /**
  * Searches the Yandex Music catalog for the video shot of a song: a short looping portrait
@@ -52,14 +52,6 @@ final class YandexMusicCatalog {
     private static final int SCORE_PARTIAL_TITLE = 8;
     private static final int SCORE_ALBUM = 10;
 
-    private static final Pattern ARTIST_SEPARATOR_PATTERN = Pattern.compile(
-            "(?i)\\s*,\\s*|\\s*&\\s*|\\s+×\\s+|\\s+x\\s+|\\bfeat\\.?\\b|\\bft\\.?\\b|\\bfeaturing\\b|\\bwith\\b");
-    private static final Pattern DIACRITIC_PATTERN = Pattern.compile("\\p{Mn}+");
-    /**
-     * Keeps letters of all scripts, as many songs of Yandex Music have Cyrillic titles.
-     */
-    private static final Pattern NON_ALPHANUMERIC_PATTERN = Pattern.compile("[^\\p{L}\\p{N}]+");
-
     /**
      * If Yandex Music blocked the search in this country. It is not searched again until the app restarts.
      */
@@ -78,7 +70,7 @@ final class YandexMusicCatalog {
         if (searchBlocked) return null;
 
         String query = normalize(title).contains(normalize(artist)) ? title : artist + " " + title;
-        String url = SEARCH_URL + "?type=track&page=0&text=" + URLEncoder.encode(query, "UTF-8");
+        String url = SEARCH_URL + "?type=track&page=0&text=" + UrlEncoding.encode(query);
 
         HttpURLConnection connection = Requester.openConnection(url);
         connection.setConnectTimeout(CONNECT_TIMEOUT_MILLISECONDS);
@@ -96,8 +88,7 @@ final class YandexMusicCatalog {
         }
 
         JSONObject result = new JSONObject(Requester.parseStringAndDisconnect(connection)).optJSONObject("result");
-        JSONObject tracks = result == null ? null : result.optJSONObject("tracks");
-        JSONArray results = tracks == null ? null : tracks.optJSONArray("results");
+        JSONArray results = JsonUtils.findArray(result, "tracks", "results");
         if (results == null) {
             Logger.printDebug(() -> "No Yandex Music search results for: " + query);
             return null;
@@ -151,7 +142,7 @@ final class YandexMusicCatalog {
 
         if (album != null) {
             JSONArray albums = track.optJSONArray("albums");
-            JSONObject firstAlbum = albums == null ? null : albums.optJSONObject(0);
+            JSONObject firstAlbum = JsonUtils.findObject(albums, 0);
             if (firstAlbum != null && normalize(firstAlbum.optString("title")).equals(normalize(album))) {
                 score += SCORE_ALBUM;
             }
@@ -163,11 +154,8 @@ final class YandexMusicCatalog {
         if (artists == null) return false;
 
         List<String> foundArtists = new ArrayList<>();
-        for (int i = 0, length = artists.length(); i < length; i++) {
-            JSONObject found = artists.optJSONObject(i);
-            if (found != null) {
-                foundArtists.addAll(splitArtists(found.optString("name")));
-            }
+        for (JSONObject found : JsonUtils.objects(artists)) {
+            foundArtists.addAll(splitArtists(found.optString("name")));
         }
 
         List<String> requestedArtists = splitArtists(requested);
@@ -175,22 +163,13 @@ final class YandexMusicCatalog {
     }
 
     private static List<String> splitArtists(String artists) {
-        List<String> list = new ArrayList<>();
-        for (String artist : ARTIST_SEPARATOR_PATTERN.split(artists)) {
-            String normalized = normalize(artist);
-            if (!normalized.isEmpty()) {
-                list.add(normalized);
-            }
-        }
-        return list;
+        return ArtistCredits.splitForCatalog(artists, YandexMusicCatalog::normalize);
     }
 
     /**
      * @return The text in lowercase letters and digits without accents, with single spaces between words.
      */
     private static String normalize(String text) {
-        String decomposed = Normalizer.normalize(text.toLowerCase(Locale.ROOT), Normalizer.Form.NFKD);
-        String withoutDiacritics = DIACRITIC_PATTERN.matcher(decomposed).replaceAll("");
-        return NON_ALPHANUMERIC_PATTERN.matcher(withoutDiacritics).replaceAll(" ").trim();
+        return MetadataRules.normalizeForCatalog(text, false);
     }
 }

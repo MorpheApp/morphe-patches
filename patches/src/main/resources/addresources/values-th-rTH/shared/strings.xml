@@ -231,45 +231,51 @@ Second \"item\" text"</string>
 
 พฤติกรรมดังกล่าวหายไปก่อนหน้านี้ในการค้นหา ดังนั้นอาจมีแฟล็กคุณสมบัติมากกว่าหนึ่งอันที่เกี่ยวข้อง หรือคำตอบใดคำตอบหนึ่งอาจผิด"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
-  <!-- misc.gms.gmsCoreSupportResourcePatch -->
-  <string name="morphe_gms_core_screen_summary">กำหนดค่าตัวเลือก MicroG</string>
+  <!-- misc.gms.microGSupportResourcePatch -->
+  <string name="morphe_microg_screen_summary">กำหนดค่าตัวเลือก MicroG</string>
   <string name="microg_settings_ai_hint">จัดการการลงชื่อเข้าใช้บัญชี Google, GmsCore และการตั้งค่าการแจ้งเตือนแบบพุชพื้นหลัง</string>
   <string name="microg_settings_summary">เปิดการตั้งค่า MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
-  <string name="gms_core_toast_not_installed_message">MicroG ยังไม่ได้ติดตั้ง โปรดติดตั้ง</string>
-  <string name="gms_core_dialog_title">ต้องดำเนินการ</string>
-  <string name="gms_core_dialog_outdated_message">"MicroG v%1$s ของคุณล้าสมัยและอาจทำให้เกิดปัญหาได้
+  <string name="microg_toast_not_installed_message">MicroG ยังไม่ได้ติดตั้ง โปรดติดตั้ง</string>
+  <string name="microg_dialog_title">ต้องดำเนินการ</string>
+  <string name="microg_dialog_old_microg_title">จำเป็นต้องใช้ MicroG เวอร์ชันใหม่</string>
+  <string name="microg_dialog_old_microg_message">"ขณะนี้แอปนี้จำเป็นต้องใช้ MicroG เวอร์ชันใหม่ และไม่สามารถทำงานร่วมกับ MicroG เวอร์ชันเก่าที่คุณติดตั้งไว้ได้อีกต่อไป
+
+MicroG เวอร์ชันเก่าไม่สามารถอัปเดตเป็นเวอร์ชันใหม่ได้ แตะเพื่อเปิดเว็บไซต์ จากนั้นดาวน์โหลดและติดตั้ง MicroG เวอร์ชันใหม่
+
+อย่าถอนการติดตั้ง MicroG เวอร์ชันเก่าก่อน เพื่อให้สามารถคัดลอกบัญชีของคุณไปยัง MicroG เวอร์ชันใหม่ได้"</string>
+  <string name="microg_dialog_outdated_message">"MicroG v%1$s ของคุณล้าสมัยและอาจทำให้เกิดปัญหาได้
 
 โปรดอัปเดต MicroG เป็นเวอร์ชันล่าสุด v%2$s"</string>
-  <string name="gms_core_dialog_ignore_text">ไม่สนใจ</string>
-  <string name="gms_core_dialog_conflict_message">"MicroG ที่ติดตั้งไว้ไม่ได้รับคำแนะนำจาก Morphe:
+  <string name="microg_dialog_ignore_text">ไม่สนใจ</string>
+  <string name="microg_dialog_conflict_message">"MicroG ที่ติดตั้งไว้ไม่ได้รับคำแนะนำจาก Morphe:
 
 %s
 
 แตะเพื่อถอนการติดตั้ง จากนั้นให้เปิดแอปนี้อีกครั้งและติดตั้ง MicroG RE"</string>
-  <string name="gms_core_dialog_uninstall_text">ถอนการติดตั้ง</string>
+  <string name="microg_dialog_uninstall_text">ถอนการติดตั้ง</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
-  <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG ไม่มีสิทธิ์รันในพื้นหลัง
+  <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG ไม่มีสิทธิ์รันในพื้นหลัง
 
 ทำตามคู่มือ \"Don't kill my app\" สำหรับโทรศัพท์ของคุณ และปฏิบัติตามคำแนะนำสำหรับการติดตั้ง MicroG ของคุณ
 
 สิ่งนี้เป็นจำเป็นสำหรับการทำงานของแอป"</string>
-  <string name="gms_core_dialog_open_website_text">เปิดเว็บไซต์</string>
-  <string name="gms_core_dialog_not_whitelisted_using_battery_optimizations_message">"ต้องปิดใช้งานการปรับแบตเตอรี่ของ MicroG เพื่อป้องกันปัญหา
+  <string name="microg_dialog_open_website_text">เปิดเว็บไซต์</string>
+  <string name="microg_dialog_not_whitelisted_using_battery_optimizations_message">"ต้องปิดใช้งานการปรับแบตเตอรี่ของ MicroG เพื่อป้องกันปัญหา
 
 การปิดใช้งานการปรับแบตเตอรี่สำหรับ MicroG จะไม่ส่งผลกระทบเชิงลบต่อการใช้งานแบตเตอรี่
 
 แตะปุ่มดำเนินการต่อ และอนุญาตการเปลี่ยนแปลงการปรับแต่ง"</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_title">แสดงกล่องโต้ตอบการปรับปรุงประสิทธิภาพแบตเตอรี่ MicroG</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_user_dialog_message">"การปิดใช้งานนี้จะซ่อนข้อความแจ้งการเพิ่มประสิทธิภาพแบตเตอรี่ MicroG
+  <string name="morphe_microg_battery_optimization_dialog_title">แสดงกล่องโต้ตอบการปรับปรุงประสิทธิภาพแบตเตอรี่ MicroG</string>
+  <string name="morphe_microg_battery_optimization_dialog_user_dialog_message">"การปิดใช้งานนี้จะซ่อนข้อความแจ้งการเพิ่มประสิทธิภาพแบตเตอรี่ MicroG
 
 หากการเพิ่มประสิทธิภาพแบตเตอรี่ไม่ได้มีการเปลี่ยนแปลง คุณอาจพบ:
 • แอปพลิเคชันอาจปิดโดยสุ่ม
 • การแจ้งเตือนอาจใช้งานไม่ได้
 • การเล่นเพลง/วิดีโอขณะอยู่เบื้องหลังอาจใช้งานไม่ได้"</string>
-  <string name="morphe_gms_core_remote_auth_title">ลงชื่อเข้าใช้แอป Google</string>
-  <string name="morphe_gms_core_remote_auth_summary">อนุญาตให้ลงชื่อเข้าใช้แอป Google อื่นๆ ผ่าน MicroG</string>
-  <string name="morphe_gms_core_remote_auth_not_available">จำเป็นต้องอัปเดตเป็น MicroG-RE เวอร์ชันล่าสุด</string>
+  <string name="morphe_microg_remote_auth_title">ลงชื่อเข้าใช้แอป Google</string>
+  <string name="morphe_microg_remote_auth_summary">อนุญาตให้ลงชื่อเข้าใช้แอป Google อื่นๆ ผ่าน MicroG</string>
+  <string name="morphe_microg_remote_auth_not_available">จำเป็นต้องอัปเดตเป็น MicroG เวอร์ชันล่าสุด</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">เปิดแผ่นแชร์ระบบ</string>
   <string name="morphe_open_system_share_sheet_summary">เปิดแผ่นแชร์ของระบบแทนแผ่นในแอปเมื่อแชร์เนื้อหา</string>

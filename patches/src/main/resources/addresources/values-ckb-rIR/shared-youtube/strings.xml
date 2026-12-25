@@ -124,6 +124,8 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_summary">"کێشەکانی لێدانی ڤیدیۆ بۆ زۆربەی بەکارهێنەران چاک دەکات لە ڕێگەی داواکردنی ستریمێکی ڤیدیۆی گونجاو
 
 ئەگەر تۆ بەکارهێنەری YouTube Premium بیت، ڕەنگە ئەم ڕێکخستنە پێویست نەبێت"</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_spoof_video_streams_unavailable_summary">بۆ بەکارهێنانی ئەم تایبەتمەندییە، \'Morphe MicroG stream spoofing\' بگەرێنه خوار</string>
   <string name="morphe_spoof_video_streams_ai_hint">چاککردنی ئەو ڤیدیۆیانەی کە لێنادرێن، یان بەردەوام لۆد دەکەن، یان هەڵەی لێدان دەدەن یان دەڵێت \'ناوەڕۆکەکە بەردەست نییە\'</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">نەتوانرا هیچ ڕەوتێکی کلاینت بهێنرێت</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
@@ -186,23 +188,24 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_failed">سکریپتڵەتی لاپەڕەی وێبەکە شکستیان هێنا: %s</string>
+  <string name="morphe_spoof_video_streams_website_unusual_traffic">گوگڵ لاپەڕەی کلاینتی وێبی ڕاگرتووە بەهۆی هاتووچۆیەکی نائاسایی (google.com/sorry). ئەمە پشکنینی بۆتی YouTube نییە. بەکارهێنانی کلاینتێکی تر</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">چوونەژوورەوە بۆ \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' پێویستی بە چوونەژوورەوەیەکی سەربەخۆ هەیە. لێرە کلیک بکە بۆ بەردەوامبوون</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">ئێستا چووەتە ژوورەوە بۆ \'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">بۆ بەکارهێنانی ئەم تایبەتمەندیە، \'کڕیاری بنەڕەت\' بگۆڕە بۆ \'Android VR\'</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"لایەنێک لە MicroG-RE کۆنترۆڵ دەکرێت
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"لای MicroG کۆنترۆڵ دەکرێت
 
-بۆ بەکارهێنانی ڕێگەی چوونەژوورەوە کۆنەکە، 'چوونەژوورەوە بۆ ئەپەکانی گوگڵ' لادەبەرە"</string>
+بۆ بەکارهێنانی ڕێگای کۆنی چوونەژوورەوە، 'چوونەژوورەوە بۆ ئەپەکانی گووگڵ' لادەبەرە"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">چوونەژوورەوە بۆ \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"چوونەژوورەوە بۆ 'Android VR' دەتوانێت کێشەکانی لێدان بۆ هەندێک بەکارهێنەر چارەسەر بکات
 
 بۆ چوونەژوورەوە، کلیک لەسەر بەردەوامبوون لە خوارەوە بکە"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">چوونەدەرەوە</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">ڕێنماییەکان</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"کۆدی چالاککردن: %s
 
 1. کلیک لەسەر 'Open website' ی خوارەوە بکە بۆ کردنەوەی سایتی 'Connect a device'
@@ -367,29 +370,18 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- interaction.dialog.removeViewerDiscretionDialogPatch -->
   <string name="morphe_remove_viewer_discretion_dialog_title">لابردنی دیالۆگی ئاگادارکردنەوەی بینەر</string>
   <string name="morphe_remove_viewer_discretion_dialog_summary">ئەمە سنووری تەمەن ناپەڕێنێت. تەنها بە شێوەیەکی خۆکار قبوڵی دەکات</string>
-  <!-- misc.potoken.poTokenProviderPatch -->
-  <string name="morphe_potoken_provider_screen_title">دابینکەری PoToken</string>
-  <string name="morphe_potoken_provider_screen_summary">شێوەپێدانی دابینکەری PoToken بۆ ڕێگرتن لە کێشەکانی پەخش کردنەوە</string>
-  <string name="morphe_external_potoken_provider_title">دابینکەری PoToken دەرەکی</string>
-  <string name="morphe_external_potoken_provider_summary">"کێشەکانی لێدانی ڤیدیۆ چاک دەکات بە بەکارهێنانی PoToken minter ی دەرەکی (تاقیکاری)
-
-ئەگەر بەکارهێنەری YouTube Premium بیت، ڕەنگە ئەم ڕێکخستنە پێویست نەبێت"</string>
-  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
-         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_unavailable_summary">"کێشەکانی لێدانی ڤیدیۆ چاک دەکات بە بەکارهێنانی PoToken minter ی دەرەکی (تاقیکاری)
-
-بۆ بەکارهێنانی ئەم تایبەتمەندییە، 'Spoof video streams' بکوژێنەوە"</string>
-  <string name="morphe_external_potoken_provider_user_dialog_message">ئەگەر کارنەکرد، هەوڵ بدە MicroG بە زۆر دابخیت</string>
-  <string name="morphe_external_potoken_provider_settings_summary">کردنەوەی ڕێکخستنەکانی PotHelper</string>
-  <string name="morphe_external_potoken_provider_about_summary">"ئەم تایبەتمەندییە لە ئێستادا لە قۆناغی پەرەپێدان دایە و ڕەنگە کارنەکات
-
-لێرە کلیک بکە بۆ دابەزاندنی PotHelper"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper ئیتر کار ناکات</string>
+  <!-- misc.spoof.microGStreamSpoofingPatch -->
+  <string name="morphe_microg_stream_spoofing_title">سپووفکردنی ستریمی Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_entry_1">ناچالاک</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">تەڵخەڵاتنی لۆکاڵی Morphe MicroG (پێشنیارکراوە)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">تەڵخەڵاتنی APIی Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_unsupported_toast">MicroG نوێ بکەرەوە. وەشانە دامەزراوەکە پشتگیری spoofing-ی ستریم ناکات</string>
+  <string name="morphe_microg_stream_spoofing_dialog_title">سپووفکردنی ستریمی Morphe MicroG کار ناکات</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_expired_dialog_message">"تۆکەنەکەی ناو ئەم وەشانەی PotHelper ئیتر کار ناکات
+  <string name="morphe_microg_stream_spoofing_dialog_message">"Morphe MicroG نەیتوانی ئەوەی پێویست بوو بۆ لێدانی ڤیدیۆکان بەدەستبهێنێت
 
-بۆ چاککردنی پەخش، 'Spoof video streams' چالاک بکە"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">چالاککردن</string>
+بۆ چاککردنی لێدانەکە 'Spoof video streams' چالاک بکە"</string>
+  <string name="morphe_microg_stream_spoofing_dialog_turn_on">چالاک بکە</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">شێوەگۆڕینی وەشانی ئەپڵیکەیشن</string>
   <string name="morphe_spoof_app_version_ai_hint">گەڕانەوەی شێواز و ڕێکخستنی کۆنی ئەپەکە</string>

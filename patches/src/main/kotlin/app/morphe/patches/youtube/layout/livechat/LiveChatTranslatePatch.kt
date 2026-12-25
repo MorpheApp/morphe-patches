@@ -12,9 +12,9 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.misc.litho.relayout.lithoRelayoutPatch
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
-import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.shared.misc.settings.preference.seekBarPreference
 import app.morphe.patches.shared.misc.textcomponent.hookLithoSpannableString
 import app.morphe.patches.shared.misc.textcomponent.lithoSpannableStringPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
@@ -61,11 +61,7 @@ val liveChatTranslatePatch = patch(
                         titleKey = "morphe_live_chat_translate_color_title",
                         tag = "app.morphe.extension.youtube.settings.preference.LiveChatTranslateColorPreference",
                     ),
-                    NonInteractivePreference(
-                        "morphe_live_chat_translate_max_length",
-                        tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
-                        selectable = true,
-                    ),
+                    seekBarPreference("morphe_live_chat_translate_max_length", selectable = true),
                 )
             )
         )

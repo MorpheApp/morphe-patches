@@ -11,6 +11,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Before;
@@ -22,6 +23,7 @@ import java.util.List;
 import java.util.Map;
 
 import app.morphe.extension.music.patches.lyrics.LyricsDirectories;
+import app.morphe.extension.music.patches.lyrics.LyricsMatch;
 
 import app.morphe.extension.music.patches.lyrics.LyricsFixtures;
 import app.morphe.extension.music.patches.lyrics.LyricsTestEnv;
@@ -57,6 +59,32 @@ public class LyricsCacheTest {
         assertNotNull(result);
         assertEquals(1, result.lines().size());
         assertEquals("hello world", result.lines().get(0).text());
+    }
+
+    @Test
+    public void instrumentalAndNotFoundAreReadBackFromDisk() {
+        LyricsCache.clear();
+        LyricsCache.put(track, "Instrumental", Lyrics.INSTRUMENTAL, "video");
+        LyricsCache.put(track, "NotFound", Lyrics.NOT_FOUND, "video");
+        // Clearing any bucket drops the entries in memory.
+        LyricsCache.clear(LyricsCache.CacheBucket.TRANSLATION);
+
+        assertSame(Lyrics.INSTRUMENTAL, LyricsCache.get(track, "Instrumental", "video"));
+        assertSame(Lyrics.NOT_FOUND, LyricsCache.get(track, "NotFound", "video"));
+        assertNull(LyricsCache.get(track, "Instrumental", "different"));
+        assertEquals(0, LyricsCache.stats().lyrics().items());
+    }
+
+    @Test
+    public void spicyLyricsCacheHitsWithProviderId() {
+        Lyrics base = LyricsFixtures.synced(new LyricsLine(0, "hello"));
+        Lyrics spicy = new Lyrics(base.lines(), "Spicy Lyrics (via Apple Music)", true,
+                null, null, null, null, null, null, null);
+        LyricsCache.put(track, LyricsMatch.cacheSourceFor(spicy), spicy, null);
+        Lyrics result = LyricsCache.get(track, "SpicyLyrics", null);
+        assertNotNull(result);
+        assertEquals(1, result.lines().size());
+        assertEquals("hello", result.lines().get(0).text());
     }
 
     @Test

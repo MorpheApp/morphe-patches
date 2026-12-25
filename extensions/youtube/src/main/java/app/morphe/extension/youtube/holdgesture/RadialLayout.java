@@ -104,7 +104,7 @@ final class RadialLayout {
         final float scale = Math.max(MIN_SCALE, Math.min(1, (bottom - top) * RADIUS_OF_HEIGHT / RADIUS));
         final float spread = (float) Math.toRadians(SPREAD_DEGREES[count]);
         final float inset = (ITEM_RADIUS_SELECTED + EDGE_MARGIN) * scale;
-        final Fit fit = new Fit(left + inset, top + inset, right - inset, bottom - inset, spread, count);
+        Fit fit = new Fit(left + inset, top + inset, right - inset, bottom - inset, spread, count);
 
         final float pressCenterX = clampCenter(pressX, left, right);
         final float pressCenterY = clampCenter(pressY, top, bottom);

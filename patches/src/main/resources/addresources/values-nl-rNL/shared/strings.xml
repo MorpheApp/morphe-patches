@@ -231,45 +231,51 @@ Het app-gedrag lijkt niet door een feature flag te worden bepaald"</string>
 
 Het gedrag verdween eerder in de zoektocht, dus er kan meer dan één flag bij betrokken zijn of één van de antwoorden was fout"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
-  <!-- misc.gms.gmsCoreSupportResourcePatch -->
-  <string name="morphe_gms_core_screen_summary">Configure MicroG-opties</string>
+  <!-- misc.gms.microGSupportResourcePatch -->
+  <string name="morphe_microg_screen_summary">Configure MicroG-opties</string>
   <string name="microg_settings_ai_hint">Beheer Google-accountaanmelding, GmsCore en instellingen voor pushmeldingen op de achtergrond</string>
   <string name="microg_settings_summary">Open de MicroG-instellingen</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
-  <string name="gms_core_toast_not_installed_message">MicroG is niet geïnstalleerd. Installeer het</string>
-  <string name="gms_core_dialog_title">Actie vereist</string>
-  <string name="gms_core_dialog_outdated_message">"Je MicroG v%1$s is verouderd en kan problemen veroorzaken.
+  <string name="microg_toast_not_installed_message">MicroG is niet geïnstalleerd. Installeer het</string>
+  <string name="microg_dialog_title">Actie vereist</string>
+  <string name="microg_dialog_old_microg_title">Nieuwe MicroG vereist</string>
+  <string name="microg_dialog_old_microg_message">"Deze app heeft nu de nieuwe MicroG nodig en werkt niet meer met de oude MicroG die u hebt geïnstalleerd.
+
+De oude MicroG kan niet worden bijgewerkt naar de nieuwe. Tik om de website te openen, download vervolgens de nieuwe MicroG en installeer deze.
+
+Verwijder de oude MicroG niet eerst, zodat uw accounts kunnen worden gekopieerd naar de nieuwe MicroG"</string>
+  <string name="microg_dialog_outdated_message">"Je MicroG v%1$s is verouderd en kan problemen veroorzaken.
 
 Update MicroG naar de nieuwste versie v%2$s"</string>
-  <string name="gms_core_dialog_ignore_text">Negeren</string>
-  <string name="gms_core_dialog_conflict_message">"De geïnstalleerde MicroG wordt niet aanbevolen door Morphe:
+  <string name="microg_dialog_ignore_text">Negeren</string>
+  <string name="microg_dialog_conflict_message">"De geïnstalleerde MicroG wordt niet aanbevolen door Morphe:
 
 %s
 
 Tik om deze te verwijderen, open dan deze app opnieuw en installeer MicroG RE"</string>
-  <string name="gms_core_dialog_uninstall_text">Verwijderen</string>
+  <string name="microg_dialog_uninstall_text">Verwijderen</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
-  <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG heeft geen toestemming om op de achtergrond te draaien.
+  <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG heeft geen toestemming om op de achtergrond te draaien.
 
 Volg de \"Don't kill my app\"-handleiding voor je telefoon en pas de instructies toe op je MicroG-installatie.
 
 Dit is vereist om de app te laten werken"</string>
-  <string name="gms_core_dialog_open_website_text">Website openen</string>
-  <string name="gms_core_dialog_not_whitelisted_using_battery_optimizations_message">"Batterijoptimalisaties voor MicroG moeten worden uitgeschakeld om problemen te voorkomen.
+  <string name="microg_dialog_open_website_text">Website openen</string>
+  <string name="microg_dialog_not_whitelisted_using_battery_optimizations_message">"Batterijoptimalisaties voor MicroG moeten worden uitgeschakeld om problemen te voorkomen.
 
 Door batterijoptimalisaties voor MicroG uit te schakelen, wordt het batterijgebruik niet negatief beïnvloed.
 
 Tik op de knop Doorgaan en sta wijzigingen in de optimalisatie toe"</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_title">Toon MicroG dialoog voor batterijoptimalisatie</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_user_dialog_message">"Het uitschakelen hiervan verbergt het MicroG-prompt voor batterijoptimalisatie.
+  <string name="morphe_microg_battery_optimization_dialog_title">Toon MicroG dialoog voor batterijoptimalisatie</string>
+  <string name="morphe_microg_battery_optimization_dialog_user_dialog_message">"Het uitschakelen hiervan verbergt het MicroG-prompt voor batterijoptimalisatie.
 
 Als batterijoptimalisaties niet worden gewijzigd, kun je het volgende ervaren:
 • De app kan willekeurig sluiten
 • Meldingen werken mogelijk niet
 • Achtergrondafspelen werkt mogelijk niet"</string>
-  <string name="morphe_gms_core_remote_auth_title">Aanmelden bij Google-apps</string>
-  <string name="morphe_gms_core_remote_auth_summary">Maakt aanmelden bij andere Google-apps via MicroG mogelijk</string>
-  <string name="morphe_gms_core_remote_auth_not_available">Vereist bijwerken naar de nieuwste MicroG-RE</string>
+  <string name="morphe_microg_remote_auth_title">Aanmelden bij Google-apps</string>
+  <string name="morphe_microg_remote_auth_summary">Maakt aanmelden bij andere Google-apps via MicroG mogelijk</string>
+  <string name="morphe_microg_remote_auth_not_available">Vereist bijwerking naar nieuwste MicroG</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Systeemdeelblad openen</string>
   <string name="morphe_open_system_share_sheet_summary">Opent het systeemdeelblad i.p.v. het ingebouwde deelblad bij het delen van content</string>

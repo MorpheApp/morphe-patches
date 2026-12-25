@@ -10,20 +10,17 @@ package app.morphe.extension.youtube.settings.preference;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.PixelFormat;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 
 import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.settings.preference.ColorListPreference;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.SinglePaintDrawable;
 import app.morphe.extension.youtube.patches.GlassPlayerControlsPatch;
 import app.morphe.extension.youtube.settings.Settings;
 
@@ -34,20 +31,8 @@ import app.morphe.extension.youtube.settings.Settings;
 @SuppressWarnings("unused")
 public class GlassTintPreference extends ColorListPreference {
 
-    public GlassTintPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public GlassTintPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
     public GlassTintPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-
-    public GlassTintPreference(Context context) {
-        super(context);
     }
 
     @Override
@@ -65,8 +50,7 @@ public class GlassTintPreference extends ColorListPreference {
     /**
      * A drop, for the colors of the video.
      */
-    private static final class DropDrawable extends Drawable {
-        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private static final class DropDrawable extends SinglePaintDrawable {
         private final Path path = new Path();
         private final RectF circle = new RectF();
 
@@ -92,21 +76,6 @@ public class GlassTintPreference extends ColorListPreference {
             path.arcTo(circle, degrees - 90, 360 - 2 * degrees);
             path.close();
             canvas.drawPath(path, paint);
-        }
-
-        @Override
-        public void setAlpha(int alpha) {
-            paint.setAlpha(alpha);
-        }
-
-        @Override
-        public void setColorFilter(@Nullable ColorFilter colorFilter) {
-            paint.setColorFilter(colorFilter);
-        }
-
-        @Override
-        public int getOpacity() {
-            return PixelFormat.TRANSLUCENT;
         }
     }
 }

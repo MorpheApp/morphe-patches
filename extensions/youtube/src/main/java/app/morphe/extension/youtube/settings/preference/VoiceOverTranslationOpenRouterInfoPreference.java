@@ -19,16 +19,7 @@ public class VoiceOverTranslationOpenRouterInfoPreference extends VoiceOverTrans
         return TRANSLATION_SERVICE_OPENROUTER;
     }
 
-    public VoiceOverTranslationOpenRouterInfoPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-    public VoiceOverTranslationOpenRouterInfoPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
     public VoiceOverTranslationOpenRouterInfoPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-    public VoiceOverTranslationOpenRouterInfoPreference(Context context) {
-        super(context);
     }
 }

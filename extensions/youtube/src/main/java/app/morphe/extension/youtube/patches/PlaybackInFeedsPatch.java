@@ -11,7 +11,6 @@ import android.app.Activity;
 import android.view.View;
 import android.view.ViewTreeObserver;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import app.morphe.extension.shared.Logger;
@@ -19,6 +18,7 @@ import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.Setting;
+import app.morphe.extension.shared.ui.WindowListeners;
 import app.morphe.extension.youtube.settings.Settings;
 
 /**
@@ -112,21 +112,9 @@ public final class PlaybackInFeedsPatch {
             };
             followButton.onGlobalLayout();
 
-            // Only while attached, the observer of the window outlives the player.
-            if (container.isAttachedToWindow()) {
-                container.getViewTreeObserver().addOnGlobalLayoutListener(followButton);
-            }
-            container.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
-                @Override
-                public void onViewAttachedToWindow(@NonNull View view) {
-                    view.getViewTreeObserver().addOnGlobalLayoutListener(followButton);
-                }
-
-                @Override
-                public void onViewDetachedFromWindow(@NonNull View view) {
-                    view.getViewTreeObserver().removeOnGlobalLayoutListener(followButton);
-                }
-            });
+            WindowListeners.addWhileAttached(container,
+                    observer -> observer.addOnGlobalLayoutListener(followButton),
+                    observer -> observer.removeOnGlobalLayoutListener(followButton));
         } catch (Exception ex) {
             Logger.printException(() -> "hideEmptySeekBackwardsButton failure", ex);
         }

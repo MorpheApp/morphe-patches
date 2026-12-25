@@ -124,6 +124,8 @@ Untuk mengubah ikon di semua tempat, tampal semula dan ubah pilihan tampalan 'Ik
   <string name="morphe_spoof_video_streams_summary">"Memperbaiki isu main balik untuk kebanyakan pengguna dengan meminta strim video yang serasi
 
 Jika anda pengguna YouTube Premium, tetapan ini mungkin tidak diperlukan"</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_spoof_video_streams_unavailable_summary">Untuk menggunakan ciri ini, matikan \'Penyamaran strim Morphe MicroG\'</string>
   <string name="morphe_spoof_video_streams_ai_hint">Memperbaiki video yang tidak dapat dimainkan, terus memuatkan atau buffering, atau menunjukkan ralat main balik atau \'kandungan tidak tersedia\'</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Tidak dapat mengambil sebarang penstriman klien</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
@@ -186,23 +188,24 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_failed">Skriplet halaman laman web gagal: %s</string>
+  <string name="morphe_spoof_video_streams_website_unusual_traffic">Google telah menyekat halaman klien web kerana trafik luar biasa (google.com/sorry). Ini bukan pemeriksaan bot YouTube. Menggunakan klien lain</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Log masuk \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' memerlukan log masuk berasingan. Ketik di sini untuk meneruskan</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Kini log masuk ke \'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Untuk menggunakan ciri ini, tukar \'Klien lalai\' kepada \'Android VR\'</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Dikawal oleh MicroG-RE
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Dikawal oleh MicroG
 
-Untuk menggunakan aliran log masuk legasi, nyahaktifkan 'Log masuk ke aplikasi Google'"</string>
+Untuk menggunakan aliran log masuk lama, nyahaktifkan 'Log masuk ke aplikasi Google'"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Log masuk ke \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Log masuk ke 'Android VR' boleh membaiki isu main balik bagi sesetengah pengguna
 
 Untuk log masuk, tekan teruskan di bawah"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Log keluar</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Panduan</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Kod pengaktifan: %s
 
 1. Ketik 'Buka laman web' di bawah untuk membuka laman web 'Sambungkan peranti'
@@ -367,27 +370,18 @@ Walau bagaimanapun, ini juga akan mencatat beberapa data pengguna seperti alamat
   <!-- interaction.dialog.removeViewerDiscretionDialogPatch -->
   <string name="morphe_remove_viewer_discretion_dialog_title">Alih keluar dialog budi bicara penonton</string>
   <string name="morphe_remove_viewer_discretion_dialog_summary">Ini tidak akan memirau sekatan umur dan hanya menerimanya secara automatik</string>
-  <!-- misc.potoken.poTokenProviderPatch -->
-  <string name="morphe_potoken_provider_screen_title">Pembekal PoToken</string>
-  <string name="morphe_potoken_provider_screen_summary">Konfigurasikan pembekal PoToken untuk mengelakkan masalah main balik</string>
-  <string name="morphe_external_potoken_provider_title">Pembekal PoToken luaran</string>
-  <string name="morphe_external_potoken_provider_summary">"Membaiki isu main balik menggunakan minter PoToken luaran (Eksperimen)
-
-Jika anda pengguna YouTube Premium, tetapan ini mungkin tidak diperlukan"</string>
-  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
-         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_unavailable_summary">"Membaiki isu main balik menggunakan minter PoToken luaran (Eksperimen)
-
-Untuk menggunakan ciri ini, matikan 'Spoof strim video'"</string>
-  <string name="morphe_external_potoken_provider_user_dialog_message">Jika ia tidak berfungsi, cuba tutup paksa MicroG</string>
-  <string name="morphe_external_potoken_provider_settings_summary">Buka tetapan PotHelper</string>
-  <string name="morphe_external_potoken_provider_about_summary">"Ciri ini kini dalam pembangunan dan mungkin tidak berfungsi
-
-Ketik di sini untuk memuat turun PotHelper"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper tidak lagi berfungsi</string>
+  <!-- misc.spoof.microGStreamSpoofingPatch -->
+  <string name="morphe_microg_stream_spoofing_title">Penyamaran strim Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_entry_1">Dilumpuhkan</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Spoofing lokal Morphe MicroG (disyorkan)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Spoofing API Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_unsupported_toast">Kemas kini MicroG. Versi yang dipasang tidak menyokong penyamaran strim</string>
+  <string name="morphe_microg_stream_spoofing_dialog_title">Penyamaran strim Morphe MicroG tidak berfungsi</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_expired_dialog_message">"Hidupkan 'Spoof video streams' untuk membaiki main balik"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Hidupkan</string>
+  <string name="morphe_microg_stream_spoofing_dialog_message">"Morphe MicroG tidak dapat memperoleh perkara yang diperlukan untuk memainkan video
+
+Hidupkan 'Penyamaran strim video' untuk membetulkan main balik"</string>
+  <string name="morphe_microg_stream_spoofing_dialog_turn_on">Hidupkan</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Tiru versi apl</string>
   <string name="morphe_spoof_app_version_ai_hint">Kembalikan rupa dan tata letak aplikasi yang lebih lama</string>

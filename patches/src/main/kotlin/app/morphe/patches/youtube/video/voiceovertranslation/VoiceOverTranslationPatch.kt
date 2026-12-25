@@ -13,6 +13,7 @@ import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreferen
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
+import app.morphe.patches.shared.misc.settings.preference.seekBarPreference
 import app.morphe.patches.youtube.layout.player.buttons.addPlayerBottomButton
 import app.morphe.patches.youtube.layout.player.buttons.playerOverlayButtonsHookPatch
 import app.morphe.patches.youtube.layout.player.icons.copyPlayerButtonIcons
@@ -55,9 +56,7 @@ val voiceOverTranslationPatch = patch(
                 preferences = setOf(
                     SwitchPreference("morphe_vot_enabled", titleKey = "morphe_vot_screen_title", summary = true),
                     ListPreference("morphe_vot_caption_language"),
-                    NonInteractivePreference("morphe_vot_max_speech_rate",
-                        tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
-                        selectable = true),
+                    seekBarPreference("morphe_vot_max_speech_rate", selectable = true),
                     ListPreference("morphe_vot_translation_service"),
                     NonInteractivePreference("morphe_vot_openrouter_info",
                         titleKey = "morphe_vot_service_openrouter",

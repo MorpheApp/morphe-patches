@@ -143,11 +143,17 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_button_label_summary">Κείμενο του κουμπιού που ανοίγει το βίντεο</string>
   <string name="morphe_discord_rpc_placeholders_summary">Δεῖγματα: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Αφαίρεση του βίντεο από το προφίλ σας κατά τη διάρκεια της αναστάσης της αναπαραγωγής</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Εμφάνιση κινούμενης προεπισκόπησης</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Εμφάνιση σύντομης κινούμενης προεπισκόπησης του βίντεο αντί για τη μικρογραφία του, εφόσον το βίντεο έχει μία
+
+Απαιτείται σύνδεση με τον λογαριασμό σας στο Discord"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Εμφάνιση κουμπιού που ανοίγει το βίντεο στο YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Εμφάνιση του παρέλθοντος και του εναπομείναντος χρόνου του βίντεο</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Απενεργοποιήστε την παράλειψη κεφαλαίων με διπλό πάτημα</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Απενεργοποιεί τη χειρονομία διπλού αγγίγματος με δύο δάχτυλα που παραλείπει κεφάλαια, η οποία μπορεί να ενεργοποιηθεί κατά λάθος με ένα δάχτυλο</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">Απενεργοποίηση δείκτη αναζήτησης με διπλό πάτημα</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">Απενεργοποιεί τον δείκτη με τα δευτερόλεπτα που παραλείφθηκαν, ο οποίος εμφανίζεται μετά τη λαβή της μπάρας αναζήτησης μετά από διπλό πάτημα</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">Προσφέρει λήψεις 1440p και 4K ακόμα και αν το YouTube αποφασίσει ότι αυτή η συσκευή δεν μπορεί να τις αναπαράγει</string>
@@ -327,7 +333,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_bookmarks_library_button_title">Εμφάνιση κουμπιού για όλους τους σελιδοδείκτες</string>
   <string name="morphe_video_bookmarks_library_button_summary">Πατήστε για να δείτε τους σελιδοδείκτες όλων των βίντεο</string>
   <string name="morphe_video_bookmarks_library_title">Όλοι οι σελιδοδείκτες</string>
-  <string name="morphe_video_bookmarks_library_summary">Εμφάνιση, μετονομασία και διαγραφή των σελιδοδεικτών όλων των βίντεο</string>
+  <string name="morphe_video_bookmarks_library_summary">Εμφάνιση των σελιδοδεικτών όλων των βίντεο. Πατήστε και κρατήστε έναν σελιδοδείκτη για να τον μετονομάσετε ή να τον διαγράψετε, ή ένα βίντεο για να διαγράψετε όλους τους σελιδοδείκτες του</string>
   <string name="morphe_video_bookmarks_title">Σελιδοδείκτες</string>
   <string name="morphe_video_bookmarks_search_hint">Αναζήτηση βίντεο και σελιδοδεικτών</string>
   <string name="morphe_video_bookmarks_empty">Δεν υπάρχουν ακόμα σελιδοδείκτες. Πατήστε το κουμπί Σελιδοδείκτης στον πρόγραμμα αναπαραγωγής βίντεο για να αποθηκεύσετε τον τρέχοντα χρόνο</string>
@@ -336,6 +342,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_bookmarks_already_added">Ήδη στα σελιδοδείκτες στο %s</string>
   <string name="morphe_video_bookmarks_label_hint">Όνομα σελιδοδείκτη</string>
   <string name="morphe_video_bookmarks_delete">Διαγραφή</string>
+  <string name="morphe_video_bookmarks_delete_all_confirm">Διαγραφή όλων των σελιδοδεικτών αυτού του βίντεο (%s);</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Εκκαθάριση ουράς</string>
   <string name="morphe_native_playlist_queue_cleared">Η ουρά εκκαθαρίστηκε</string>
@@ -396,6 +403,8 @@ Second \"item\" text"</string>
   <string name="morphe_play_all_button_type_entry_11">Μόνο Shorts μελών</string>
   <string name="morphe_play_all_button_type_entry_12">Μόνο ζωντανές μεταδόσεις μελών</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">Διατήρηση θέσης πίνακα λίστας αναπαραγωγής</string>
+  <string name="morphe_keep_playlist_panel_position_summary">Η λίστα αναπαραγωγής κάτω από τον πρόγραμμα αναπαραγωγής δεν μετακινείται όταν πατάτε ένα βίντεο σε αυτήν</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">Απόκρυψη της ειδοποίησης αφαίρεσης λίστας αναπαραγωγής</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">Η επιβεβαίωση δεν εμφανίζεται αφού αφαιρεθεί ένα βίντεο από μια λίστα αναπαραγωγής</string>
   <string name="morphe_playlist_long_press_drag_title">Πατήστε και κρατήστε για να αλλάξετε τη σειρά των βίντεο της λίστας αναπαραγωγής</string>
@@ -662,6 +671,8 @@ Second \"item\" text"</string>
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears on videos uploaded by the logged-in user. -->
   <string name="morphe_hide_hype_button_title">Απόκρυψη κουμπιού «Hype»</string>
+  <string name="morphe_hide_like_count_title">Απόκρυψη αριθμού like</string>
+  <string name="morphe_hide_like_count_summary">Απόκρυψη του αριθμού των like, αλλά όχι του κουμπιού Like</string>
   <string name="morphe_hide_more_button_title">Απόκρυψη κουμπιού \"Περισσότερα\"</string>
   <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_promote_button_title">Απόκρυψη κουμπιού «Προώθηση»</string>
@@ -697,6 +708,9 @@ Second \"item\" text"</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Απόκρυψη κουμπιού «Αρχική»</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">Εσείς</string>
+  <string name="morphe_move_you_button_to_toolbar_title">Μετακίνηση του κουμπιού \"Εσείς\" στη γραμμή εργαλείων</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">Εμφανίζει το κουμπί \"Εσείς\" στη γραμμή εργαλείων αντί για τη γραμμή πλοήγησης</string>
   <string name="morphe_hide_you_button_title">Απόκρυψη κουμπιού \"Εσείς\"</string>
   <string name="morphe_hide_you_button_user_dialog_message">"Αυτό κρύβει το κουμπί \"Εσείς\", το οποίο χρησιμοποιείται για πρόσβαση στις Ρυθμίσεις.
 
@@ -785,7 +799,9 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">Εμφανίζει το φόντο των κουμπιών ελέγχου και πίσω από τα κουμπιά στο πάνω μέρος του παίκτη, ώστε να παραμένουν αναγνώσιμα πάνω σε ένα φωτεινό βίντεο</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Γυάλινο φόντο κουμπιών ελέγχου αναπαραγωγής</string>
-  <string name="morphe_glass_player_control_buttons_summary">Σχεδιάζει το φόντο των κουμπιών ελέγχου του παίκτη, τον χρόνο του βίντεο, τις γρήγορες ενέργειες πλήρους οθόνης και τα κουμπιά παράλειψης του SponsorBlock ως ματ γυαλί. Απαιτεί Android 12 ή μεταγενέστερο</string>
+  <string name="morphe_glass_player_control_buttons_summary">Σχεδιάζει το φόντο των κουμπιών ελέγχου του παίκτη, τον χρόνο του βίντεο, τις γρήγορες ενέργειες πλήρους οθόνης, τα κουμπιά παράλειψης του SponsorBlock και την επικάλυψη ελέγχων σάρωσης ως ματ γυαλί. Απαιτεί Android 12 ή μεταγενέστερο</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">Περιβάλλον ελέγχου αναπαραγωγής από γυαλί</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">Σχεδιάζει τη φωτεινή άκρη γύρω από το γυαλί των ελέγχων αναπαραγωγής</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Απόχρωση γυάλινων κουμπιών ελέγχου αναπαραγωγής</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">Χωρίς απόχρωση</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">Μπλε</string>
@@ -826,6 +842,8 @@ Second \"item\" text"</string>
 Πρέπει να παρέχονται 'Cookies υποτίτλων'"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Υπότιτλοι</string>
+  <string name="morphe_captions_enabled_title">Ενεργοποίηση των λειτουργιών υποτιτλων Morphe</string>
+  <string name="morphe_captions_enabled_summary">Απενεργοποιήστε για να απενεργοποιηθούν όλες οι λειτουργίες υποτιτλων που προστέθηκαν από το Morphe</string>
   <string name="morphe_captions_advanced_title">Προχωρημένα</string>
   <string name="morphe_captions_advanced_summary">Επιλογές cookie και μεταγραφής</string>
   <string name="morphe_captions_languages_title">Γλώσσα και μετάφραση</string>
@@ -873,6 +891,11 @@ Second \"item\" text"</string>
 
 Όπου το επιτρέπει ο χρονισμός, τα τμήματα χωρούν σε δύο γραμμές χωρίς να αφαιρείται κείμενο ή να μειώνεται το μέγεθος γραμματοσειράς που επιλέξατε. Οι ανεβασμένοι υπότιτλοι διατηρούν τη μορφοποίησή τους."</string>
   <string name="morphe_captions_about_appearance_title">Εμφάνιση και μορφοποίηση</string>
+  <string name="morphe_captions_about_appearance_summary">"Ανοίξτε Προσαρμογή υποτίτλων ή Μέγεθος και στυλ στο μενού του προγράμματος αναπαραγωγής. Οι αλλαγές αποθηκεύονται αυτόματα. Τα προφίλ Μονόγλωσσο και Δίγλωσσο είναι ανεξάρτητα. Στη Δίγλωσση λειτουργία, χρησιμοποιήστε κοινό στυλ ή προσαρμόστε το Κύριο και το Δευτερεύον ξεχωριστά· η απόσταση και η σειρά εμφάνισης παραμένουν κοινά.
+
+Προσαρμόστε το μέγεθος, τη γραμματοσειρά, τα χρώματα, την αδιαφάνεια, τα άκρα κειμένου και τα φόντα. Το αυτόματο πλάτος επιλέγει ευανάγνωστο πλάτος για τα υποστηριζόμενα μπλοκ Stable· το χειροκίνητο πλάτος ορίζει μέγιστο. Η αυτόματη θέση διατηρεί τη θέση του προγράμματος αναπαραγωγής. Η χειροκίνητη θέση μετακινεί τους κανονικούς υποτίτλους μέσα στην ασφαλή περιοχή του προγράμματος αναπαραγωγής, συμπεριλαμβανομένων των μαύρων ζωνών της πλήρους οθόνης. Η απενεργοποίηση ενός αυτόματου στοιχείου ελέγχου επαναφέρει την τελευταία χειροκίνητη τιμή του.
+
+Μπορείτε να χρησιμοποιήσετε εναλλακτικά το στυλ υποτίτλων του Android και για τις δύο γλώσσες. Τα προφίλ Morphe παραμένουν αποθηκευμένα. Η τοποθέτηση από τον εκδότη μπορεί να έχει προτεραιότητα. Η επαναφορά σάς επιτρέπει να επιλέξετε την κατάλληλη εμβέλεια για το προφίλ σας"</string>
   <string name="morphe_captions_about_publisher_title">Μορφοποίηση εκδότη</string>
   <string name="morphe_captions_about_publisher_summary">"Οι υποστηριζόμενοι ανεβασμένοι υπότιτλοι διατηρούν τις γραμματοσειρές, τα σχετικά μεγέθη κειμένου, τα χρώματα, τη διαφάνεια, το φόντο, τα περιγράμματα κειμένου και την τοποθέτηση, συμπεριλαμβανομένων των διαφορών εντός μιας γραμμής. Οι αναγνώσεις Ruby, το κάθετο κείμενο, οι περιστρεφμένοι χαρακτήρες και το συμπυκνωμένο κείμενο διατηρούνται για τους υποστηριζόμενους συνδυασμούς.
 
@@ -894,6 +917,10 @@ Second \"item\" text"</string>
 
 Η αναζήτηση στέλνει το ID του βίντεο, όχι cookies του YouTube ή στοιχεία ταυτότητας λογαριασμού. Το περιεχόμενο των υπότιτλων λημολογείται μόνο αφού επιλέξετε μια διαδρομή. Αυτή η πειραματική λειτουργία προορίζεται για τον πρόγραμμα αναπαραγωγής Watch και εξαρτάται από τη διαθεσιμότητα του NekoCap."</string>
   <!-- layout.captions.captionViewportPatch -->
+  <string name="morphe_caption_appearance_use_android_style">Χρήση στυλ υποτίτλων Android</string>
+  <string name="morphe_caption_appearance_android_summary">Και οι δύο γλώσσες χρησιμοποιούν το στυλ υποτίτλων της συσκευής σας</string>
+  <string name="morphe_caption_appearance_android_settings">Ρυθμίσεις υποτίτλων Android</string>
+  <string name="morphe_caption_appearance_android_unavailable">Δεν ήταν δυνατό το άνοιγμα των ρυθμίσεων υποτίτλων Android</string>
   <string name="morphe_caption_appearance_editor_title">Προσαρμογή υπότιτλων</string>
   <string name="morphe_caption_width_title">Πλάτος</string>
   <string name="morphe_caption_size_slider_title">Μέγεθος</string>
@@ -977,6 +1004,8 @@ Second \"item\" text"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Υπότιτλοι σε λειτουργία εικόνας σε εικόνα</string>
   <string name="morphe_captions_in_miniplayer_title">Υπότιτλοι στο miniplayer</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">Απόκρυψη υπότιτλων κατά τη σύρση σε πλήρη οθόνη</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">Σύρετε ελαφρώς προς τα κάτω σε πλήρη οθόνη για να κρύψετε τους υπότιτλους μέχρι να απο䨪θείτε</string>
   <string name="morphe_captions_about_export_title">Εξαγωγή απόγραμμας</string>
   <string name="morphe_captions_about_export_summary">"Ενεργοποιήστε την Αντιγραφή απόγραμμας στο μενού Προ nângατα και στη συνέχεια ανοίξτε το πάνελ απόγραμμας του βίντεο. Η Αντιγραφή τοποθετεί το κείμενο στο πρόχειρο και η Εξαγωγή αποθηκεύει αρχεία TXT, SRT ή WebVTT χρησιμοποιώντας τον επιλογέα εγγράφων του Android.
 
@@ -1232,6 +1261,9 @@ Second \"item\" text"</string>
   <string name="morphe_queue_type_entry_2">Ενσωματωμένη ουρά</string>
   <string name="morphe_queue_type_entry_3">Ουρά Morphe</string>
   <string name="morphe_queue_type_entry_4">Ουρά Morphe από την πλευρά του πελάτη</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">Επαναφορά παλιάς γραμματοσειράς YouTube</string>
+  <string name="morphe_restore_old_youtube_font_summary">Χρησιμοποιεί την προηγούμενη γραμματοσειρά του YouTube αντί για τη νέα γραμματοσειρά YouTube Marquee</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Διάταξη συσκευής</string>
   <string name="morphe_change_form_factor_ai_hint">Κάντε την εφαρμογή να μοιάζει με την έκδοση για tablet, TV ή αυτοκίνητο</string>
@@ -1294,6 +1326,8 @@ Second \"item\" text"</string>
   <string name="morphe_interface_ambient_colors_summary">Χρωματίζει το πάνω μέρος των σελίδων αρχικής και καναλιού με μια απαλή λάμψη από τις μικρογραφίες, το banner ή το avatar τους</string>
   <string name="morphe_shorts_ambient_mode_title">Λειτουργία περιβάλλοντος για τα Shorts</string>
   <string name="morphe_shorts_ambient_mode_summary">Γεμίζει τις σκουρόχρωμες περιοχές γύρω από τα Shorts με μια απαλή λάμψη στα χρώματα του βίντεο</string>
+  <string name="morphe_watch_page_ambient_colors_title">Χρώματα περιβάλλοντος της σελίδας προβολής</string>
+  <string name="morphe_watch_page_ambient_colors_summary">Χρωματίζει τη σελίδα προβολής κάτω από τον πρόγραμμα αναπαραγωγής με μια απαλή λάμψη από τη μικρογραφία του βίντεο, όταν η λειτουργία «Περιβάλλον» είναι απενεργοποιημένη στο μενού του προγράμματος αναπαραγωγής. Απενεργοποιεί την Ενισχυμένη λειτουργία Περιβάλλον</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Απόκρυψη προεπισκόπισης αυτόματης αναπαραγωγής</string>
   <string name="morphe_hide_autoplay_preview_summary">Κρύβει την προεπισκόπηση του επόμενου βίντεο σε πλήρη οθόνη πριν ξεκινήσει η αυτόματη αναπαραγωγή</string>
@@ -1581,6 +1615,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_stats_hidden_24h_reset_title">Επαναφορά μετρητή τελευταίων 24 ωρών;</string>
   <string name="morphe_hide_stats_hidden_all_title">Βίντεο αποκρυμμένα, συνολικά</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Επαναφορά συνολικού μετρητή;</string>
+  <string name="morphe_show_full_feed_titles_title">Εμφάνιση πλήρων τίτλων βίντεο στα feeds</string>
+  <string name="morphe_show_full_feed_titles_summary">Αναπτύσσει τους μεγάλους τίτλους βίντεο στα feeds, στα βίντεο καναλιών, στις λίστες αναπαραγωγής, στις εγγραφές και στο ιστορικό προβολής</string>
   <string name="morphe_unwatched_videos_screen_title">Μη προβεβλημένα βίντεο</string>
   <string name="morphe_unwatched_videos_screen_summary">Φιλτράρετε τα προβεβλημένα βίντεο και επιλέξτε πού θα εμφανίζεται ο διακόπτης της γραμμής εργαλείων</string>
   <string name="morphe_hide_watched_videos_title">Απόκρυψη προβεβλημένων βίντεο</string>
@@ -1775,6 +1811,42 @@ Second \"item\" text"</string>
   <string name="morphe_disable_sign_in_to_tv_popup_title">Απενεργοποίηση αναδυόμενου παραθύρου σύνδεσης στην τηλεόραση</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Χρονική σήμανση βίντεο</string>
+  <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_settings_title">Υγρό γυαλί</string>
+  <string name="morphe_liquid_glass_settings_summary">Σχεδιάζει τη γυάλινη γραμμή πλοήγησης, τον miniplayer, τα μενού, τα σήματα μικρογραφιών, καθώς και τα κουμπιά του player και του miniplayer ως υγρό γυαλί</string>
+  <string name="morphe_liquid_glass_badges_summary">Εφαρμόζει υγρό γυαλί στα γυάλινα σήματα μικρογραφιών</string>
+  <string name="morphe_liquid_glass_badges_title">Σήματα μικρογραφιών</string>
+  <string name="morphe_liquid_glass_menus_summary">Εφαρμόζει υγρό γυαλί στα γυάλινα φύλλα, τα μενού και τα αναδυόμενα παράθυρα</string>
+  <string name="morphe_liquid_glass_menus_title">Μενού και αναδυόμενα παράθυρα</string>
+  <string name="morphe_liquid_glass_miniplayer_summary">Εφαρμόζει υγρό γυαλί στον μινιπαίκτη με μινιμαλιστικό γυαλί</string>
+  <string name="morphe_liquid_glass_miniplayer_title">Ελαχιστοποιημένη οθόνη αναπαραγωγής</string>
+  <string name="morphe_liquid_glass_navigation_bar_summary">Εφαρμόζει υγρό γυαλί στη γραμμή πλοήγησης από γυαλί</string>
+  <string name="morphe_liquid_glass_navigation_bar_title">Γραμμή πλοήγησης</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Εφαρμόζει υγρό γυαλί στα γυαλί κουμπιά ελέγχου αναπαραγωγής και στα κουμπιά του miniplayer εάν τα γυαλί κουμπιά ελέγχου αναπαραγωγής είναι ενεργοποιημένα</string>
+  <string name="morphe_liquid_glass_player_buttons_title">Κουμπιά player και miniplayer</string>
+  <string name="morphe_liquid_glass_settings_summary_none">Ενεργό, αλλά δεν εφαρμόζεται πουθενά</string>
+  <string name="morphe_liquid_glass_settings_summary_off">Ανενεργό</string>
+  <string name="morphe_liquid_glass_settings_summary_on">Ενεργό: %s</string>
+  <string name="morphe_liquid_glass_studio_detached_search_summary">Εμφανίζει ένα κουμπί αναζήτησης στον δικό του γυάλινο κύκλο</string>
+  <string name="morphe_liquid_glass_studio_detached_search_title">Αποσπασμένο κουμπί αναζήτησης</string>
+  <string name="morphe_liquid_glass_studio_enabled_summary">Ενεργοποιεί ή απενεργοποιεί το εφέ υγρού γυαλιού παντού</string>
+  <string name="morphe_liquid_glass_studio_hint">Σύρετε την προεπισκόπηση ή πατήστε τις καρτέλες</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_summary">Κρατήστε πατημένο και σύρετε στις καρτέλες με έναν ανυψωμένο γυάλινο φακό</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_title">Κράτησε και σύρε τις καρτέλες</string>
+  <string name="morphe_liquid_glass_studio_note">Το υγρό γυαλί σχεδιάζεται πάνω από τη γυαλί γραμμή πλοήγησης, το γυαλί miniplayer, τα γυαλί μενού, τα γυαλί σήματα μικρογραφιών και τα γυαλί κουμπιά ελέγχου αναπαραγωγής. Ενεργοποιήστε τα στις αντίστοιχες ρυθμίσεις τους. Τα κουμπιά του miniplayer χρησιμοποιούν τη ρύθμιση των γυαλί κουμπιών ελέγχου αναπαραγωγής</string>
+  <string name="morphe_liquid_glass_studio_preview_dark">Σκοτεινό</string>
+  <string name="morphe_liquid_glass_studio_preview_light">Φωτεινό</string>
+  <string name="morphe_liquid_glass_studio_preview_move">Μετακίνηση</string>
+  <string name="morphe_liquid_glass_studio_preview_pause">Παύση</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_home">Αρχική</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">Εγγραφές</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_you">Εσείς</string>
+  <string name="morphe_liquid_glass_studio_section_navigation_bar">Γραμμή πλοήγησης</string>
+  <string name="morphe_liquid_glass_studio_section_where">Πού να το χρησιμοποιήσετε</string>
+  <string name="morphe_liquid_glass_studio_tint_summary">Προσθέτει ένα απαλό επίπεδο ώστε τα εικονίδια και το κείμενο να παραμένουν εύκολα αναγνώσιμα πάνω σε φωτεινό περιεχόμενο</string>
+  <string name="morphe_liquid_glass_studio_tint_title">Αποχρώσεις</string>
+  <string name="morphe_liquid_glass_studio_title">Υγρό γυαλί</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Μετάφραση ζωντανής συνομιλίας</string>
   <string name="morphe_live_chat_translate_screen_summary">Μετάφραση μηνυμάτων της ζωντανής συνομιλίας και των επαναλήψεών της</string>
@@ -2023,6 +2095,34 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_autoplay_flyout_title_on">Αυτόματη αναπαραγωγή Shorts · Ενεργό</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">Στυλ εικονιδίων Shorts</string>
+  <string name="morphe_shorts_like_photo_title">Καρδιά «μου понравился» στα Shorts</string>
+  <string name="morphe_shorts_like_photo_summary">Επιλέξτε ένα αρχείο PNG ή μια φωτογραφία για να γεμίσετε την καρδιά «μου понравился» στα Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_summary">Γεμίζει επίσης τη μεγάλη καρδιά που εμφανίζεται όταν πατάτε δύο φορές ένα Short</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_title">Γεμίστε και τη μεγάλη καρδιά</string>
+  <string name="morphe_shorts_like_photo_studio_change">Αλλαγή φωτογραφίας</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_summary">Αντικαθιστά την καρδιά «μου αρέσει» μόνο στα Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_title">Εμφάνιση στα Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_heart_fill">Γέμισμα καρδιάς</string>
+  <string name="morphe_shorts_like_photo_studio_hint">Πατήστε την καρδιά για δοκιμή</string>
+  <string name="morphe_shorts_like_photo_studio_original">Αρχικό PNG</string>
+  <string name="morphe_shorts_like_photo_studio_pick">Επιλέξτε φωτογραφία ή PNG</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_custom">Μου αρέσει με τη φωτογραφία. Πατήστε για να αφαιρέσετε το like</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">Μου αρέσει. Επιλέξτε μια φωτογραφία παρακάτω</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_off">Μου αρέσει. Η φωτογραφία είναι απενεργοποιημένη</string>
+  <string name="morphe_shorts_like_photo_studio_preview_unliked">Δεν μου αρέσει. Πατήστε για like</string>
+  <string name="morphe_shorts_like_photo_studio_rim_summary">Προσθέτει ένα λεπτό περίγραμμα γύρω από τις φωτογραφίες γέμισματος καρδιάς</string>
+  <string name="morphe_shorts_like_photo_studio_rim_title">Λεπτό λευκό περίγραμμα</string>
+  <string name="morphe_shorts_like_photo_studio_section_options">Επιλογές</string>
+  <string name="morphe_shorts_like_photo_studio_section_shape">Σχήμα γέμισματος</string>
+  <string name="morphe_shorts_like_photo_studio_size_summary">Μια μεγαλύτερη φωτογραφία καλύπτει πλήρως τις κόκκινες άκρες</string>
+  <string name="morphe_shorts_like_photo_studio_size_title">Μέγεθος φωτογραφίας</string>
+  <string name="morphe_shorts_like_photo_studio_title">Καρδιά «Μου αρέσει» των Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_heart_fill">Γέμισμα καρδιάς, μόνο στα Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_no_photo">Επιλέξτε ένα αρχείο PNG ή μια φωτογραφία για να γεμίσετε την καρδιά που σας αρέσει στα Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_off">Απενεργοποιημένο. Η φωτογραφία αποθηκεύτηκε</string>
+  <string name="morphe_shorts_like_photo_summary_original">Πρωτότυπο PNG, μόνο στα Shorts</string>
+  <string name="morphe_shorts_like_photo_toast_invalid">Δεν ήταν δυνατή η φόρτωση αυτής της εικόνας</string>
+  <string name="morphe_shorts_like_photo_toast_updated">Ενημερώθηκε η καρδιά των Shorts που σας αρέσουν</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">Ενεργοποίηση κύλισης σε ανώνυμη περιήγηση</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Παρακολουθήστε Shorts χωρίς να τα προσθέσετε στο ιστορικό προβολής σας</string>
@@ -2034,6 +2134,19 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_player_type_regular_player">Οθόνη αναπαραγωγής κανονικών βίντεο </string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Πλήρη οθόνη αναπαραγωγής κανονικών βίντεο </string>
   <string name="morphe_shorts_player_type_shorts">Οθόνη αναπαραγωγής Shorts</string>
+  <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
+  <string name="morphe_shorts_seekbar_position_title">Γραμμή προόδου Shorts</string>
+  <string name="morphe_shorts_seekbar_position_summary">Μετακινήστε τη γραμμή προόδου του προγράμματος αναπαραγωγής Shorts και αλλάξτε τα πλαϊνά της περιθώρια</string>
+  <string name="morphe_shorts_seekbar_position_summary_default">Προεπιλεγμένη θέση</string>
+  <string name="morphe_shorts_seekbar_position_summary_height">Ύψος %s%%</string>
+  <string name="morphe_shorts_seekbar_studio_height_summary">Μετακινήστε τη μπάρα αναζήτησης από το κάτω μέρος (0%) προς το πάνω μέρος (100%)</string>
+  <string name="morphe_shorts_seekbar_studio_height_title">Ύψος</string>
+  <string name="morphe_shorts_seekbar_studio_note">Αγγίξτε και σύρετε στην προεπισκόπηση παραπάνω για να τοποθετήσετε τη μπάρα αναζήτησης σε αυτό το ύψος</string>
+  <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (περίπου %2$s dp)</string>
+  <string name="morphe_shorts_seekbar_studio_section_position">Θέση</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_summary">Διατηρεί τα άκρα της μπάρας αναζήτησης μακριά από τις στρογγυλεμένες γωνίες της οθόνης. Το 0 διατηρεί το προεπιλεγμένο περιθώριο</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_title">Πλευρικός χώρος</string>
+  <string name="morphe_shorts_seekbar_studio_title">Γραμμή προόδου Shorts</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
   <string name="morphe_snackbar_screen_summary">Απόκρυψη των snackbars ή αλλαγή του χρώματος και του σχήματός τους</string>
@@ -2417,7 +2530,7 @@ Second \"item\" text"</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_title">Λίστα επιτρεπόμενων διαφημίσεων στο αναδυόμενο μενού</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_summary">Προσθέτει ένα στοιχείο αναδυόμενου μενού που επιτρέπει την αναπαραγωγή διαφημίσεων στο κανάλι αυτού του βίντεο</string>
   <!-- "Spoof video streams" must use the same translation as morphe_spoof_video_streams_screen_title -->
-  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Αυτό το χαρακτηριστικό ενδέχεται να απαιτεί τη χρήση του PotHelper ή την αλλαγή της ρύθμισης \"Πλαστογράφηση ροών βίντεο\" σε είσοδο \"TV\" ή \"Android VR\"</string>
+  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Αυτό το χαρακτηριστικό ενδέχεται να απαιτεί τη χρήση της \"Πλαστογράφησης ροών Morphe MicroG\" ή την αλλαγή της ρύθμισης \"Πλαστογράφηση ροών βίντεο\" σε είσοδο TV ή Android VR</string>
   <string name="morphe_playback_speed_channel_whitelist_title">Λίστα επιτρεπόμενης ταχύτητας καναλιού</string>
   <string name="morphe_playback_speed_channel_whitelist_summary">Τα βίντεο από επιτρεπόμενα κανάλια αναπαράγονται πάντα σε ταχύτητα 1.0x</string>
   <string name="morphe_playback_speed_channel_whitelist_flyout_add">Προσθήκη καναλιού στη λίστα επιτρεπόμενων ταχυτήτων</string>
@@ -2746,6 +2859,7 @@ AVC (H.264)
   <string name="morphe_vot_voice_gender_female_multilingual">Πολυγλωσσική γυναίκα</string>
   <string name="morphe_vot_voice_gender_male">Άνδρας</string>
   <string name="morphe_vot_voice_gender_male_multilingual">Πολυγλωσσικός άνδρας</string>
+  <string name="morphe_vot_voice_unavailable">Η φωνή %1$s δεν ανταποκρίνεται, χρήση της φωνής %2$s</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">Όλες οι ρυθμίσεις</string>
   <string name="morphe_clear_all">Διαγραφή όλων</string>

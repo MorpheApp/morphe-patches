@@ -11,6 +11,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import app.morphe.extension.music.shared.metadata.ArtistCredits;
+
 /**
  * Decides the status of a track from its artist credit.
  * <p>
@@ -36,7 +38,7 @@ public final class ArtistAssessor {
         if (wholeCreditArtist.isPresent()) {
             return classify(wholeCreditArtist.get());
         } else {
-            return assessEachArtist(ArtistCreditSplitter.split(credit));
+            return assessEachArtist(ArtistCredits.split(credit));
         }
     }
 

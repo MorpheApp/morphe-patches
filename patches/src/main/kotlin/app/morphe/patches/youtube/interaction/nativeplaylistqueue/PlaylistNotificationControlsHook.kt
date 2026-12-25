@@ -13,7 +13,6 @@ import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
-import app.morphe.patcher.util.matchSingle
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
@@ -75,7 +74,7 @@ internal fun installPlaylistNotificationControls(ownerType: String) {
         // In background playback there need not be another watch-screen update.
         // Recompute only after the original state handler finishes clearing its
         // model and delegates; preserve its receiver because native code reuses p0.
-        val stateMethod = notificationPlaybackStateFingerprint(adapterType, playbackState).matchSingle()
+        val stateMethod = notificationPlaybackStateFingerprint(adapterType, playbackState).match()
             .method.cloneParameters()
         stateMethod.findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
             stateMethod.addInstructionsAtControlFlowLabel(
@@ -87,7 +86,7 @@ internal fun installPlaylistNotificationControls(ownerType: String) {
         // Both original computations reuse p0 before the setter. Keep the receiver
         // and match the call again after cloning instead of retaining its index.
         match.method.cloneParameters()
-        val update = notificationCapabilitiesFingerprint(setter, adapterType).matchSingle()
+        val update = notificationCapabilitiesFingerprint(setter, adapterType).match()
         val method = update.method
         val index = update.instructionMatches.single().index
         val call = method.getInstruction<FiveRegisterInstruction>(index)

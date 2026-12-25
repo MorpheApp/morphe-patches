@@ -241,6 +241,51 @@ internal object MiniplayerHorizontalRepositionFingerprint : Fingerprint(
     )
 )
 
+/**
+ * 21.44+ has a second class that positions the floating miniplayer, used instead of
+ * [miniplayerControllerType] if the account has the feature flags for it.
+ * This method is called with every new position:
+ * `bounds.set(rect); ... videoRect.set(...); notifyListeners();`
+ */
+internal object MiniplayerSecondControllerBoundsFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("Landroid/graphics/Rect;"),
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = "Landroid/graphics/Rect;"
+        ),
+        methodCall(
+            smali = "Landroid/graphics/Rect;->set(Landroid/graphics/Rect;)V",
+            location = MatchAfterImmediately()
+        ),
+        // Rect the video is scaled into, then the aspect ratio of the video.
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = "Landroid/graphics/Rect;"
+        ),
+        fieldAccess(
+            opcode = Opcode.IGET,
+            type = "F",
+            location = MatchAfterImmediately()
+        ),
+        literal(2.25f),
+        literal(0.005f),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            parameters = listOf(),
+            returnType = "V"
+        ),
+        opcode(
+            opcode = Opcode.RETURN_VOID,
+            location = MatchAfterImmediately()
+        )
+    )
+)
+
 internal object MiniplayerOffscreenRectValidatorFingerprint : Fingerprint (
     // Private in 21.44+.
     parameters = listOf("I", "I", "I"),
@@ -723,6 +768,30 @@ internal object MiniplayerControlsFingerprint : Fingerprint(
     )
 )
 
+/**
+ * Creates the class of the minimal miniplayer contents, unless the account has the feature flag that skips it:
+ * `if (!flags.skip) { new Contents(container); }`
+ *
+ * 21.44+.
+ */
+internal object MiniplayerControlsCreationFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("L"),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_BOOLEAN, type = "Z"),
+        opcode(
+            opcode = Opcode.IF_NEZ,
+            location = MatchAfterImmediately()
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_DIRECT,
+            definingClass = { MiniplayerControlsFingerprint.classDef.type },
+            name = "<init>",
+            location = MatchAfterWithin(100)
+        )
+    )
+)
+
 internal object MiniplayerControlsVisibilityFingerprint : Fingerprint(
     classFingerprint = MiniplayerControlsFingerprint,
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
@@ -818,6 +887,40 @@ internal object MiniplayerHorizontalDragAnimationEndFingerprint : Fingerprint(
             definingClass = { miniplayerControllerType() },
             parameters = listOf(),
             returnType = "V"
+        )
+    )
+)
+
+/**
+ * Sets if the miniplayer is off screen, and pauses the playback while it is:
+ * `if (isOffscreen() != offscreen) { subject.onNext(offscreen); ... updatePlayback(); }`
+ *
+ * 21.42+.
+ */
+internal object MiniplayerOffscreenPlaybackFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("Z"),
+    filters = listOf(
+        methodCall(definingClass = "this", parameters = listOf(), returnType = "Z"),
+        opcode(opcode = Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+        opcode(opcode = Opcode.IF_EQ, location = MatchAfterImmediately()),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", location = MatchAfterImmediately()),
+        methodCall(
+            smali = "Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;",
+            location = MatchAfterImmediately()
+        ),
+        methodCall(
+            parameters = listOf("Ljava/lang/Object;"),
+            returnType = "V",
+            location = MatchAfterWithin(3)
+        ),
+        fieldAccess(opcode = Opcode.IPUT_BOOLEAN, definingClass = "this"),
+        methodCall(
+            definingClass = "this",
+            parameters = listOf(),
+            returnType = "V",
+            location = MatchAfterImmediately()
         )
     )
 )

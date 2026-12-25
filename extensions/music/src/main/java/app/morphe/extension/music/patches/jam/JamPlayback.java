@@ -18,7 +18,6 @@ import app.morphe.extension.shared.Utils;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Objects;
 import java.util.Set;
 import java.util.WeakHashMap;
 import org.json.JSONObject;
@@ -301,24 +300,7 @@ public final class JamPlayback {
                 labels,
                 index -> {
                     if (index == labels.length - 1) {
-                        JamUI.call(activity, JamUI.command("END"), response -> {
-                            if (!response.optBoolean("ok")) {
-                                Utils.showToastLong(response.optString("error"));
-                                return;
-                            }
-                            try {
-                                // JamUI.call has already published the acknowledged state and cleared the mirror.
-                                Utils.runOnMainThread(() -> {
-                                    try {
-                                        playLocal.run();
-                                    } catch (Exception e) {
-                                        Utils.showToastLong(Objects.requireNonNull(e.getMessage()));
-                                    }
-                                });
-                            } catch (Exception e) {
-                                Utils.showToastLong(Objects.requireNonNull(e.getMessage()));
-                            }
-                        });
+                        endJam(activity, playLocal);
                         return;
                     }
                     try {
@@ -332,7 +314,7 @@ public final class JamPlayback {
                             );
                         });
                     } catch (Exception e) {
-                        Utils.showToastLong(Objects.requireNonNull(e.getMessage()));
+                        JamUI.showFailure("choices", e);
                     }
                 }
         );
@@ -341,32 +323,26 @@ public final class JamPlayback {
     }
 
     static void leaveAndPlay(Activity activity, String video, long position) {
+        endJam(activity, () -> {
+            local(video);
+            Utils.runOnMainThreadDelayed(() -> JamClock.seekLocalWhenReady(video, position, 50), 300);
+        });
+    }
+
+    private static void endJam(Activity activity, Runnable afterEnd) {
         JamUI.call(activity, JamUI.command("END"), response -> {
             if (!response.optBoolean("ok")) {
                 Utils.showToastLong(response.optString("error"));
                 return;
             }
-            try {
-                // JamUI.call has already published the acknowledged state and cleared the mirror.
-                Utils.runOnMainThread(() -> {
-                    try {
-                        local(video);
-                        Utils.runOnMainThreadDelayed(
-                                () ->
-                                        JamClock.seekLocalWhenReady(
-                                                video,
-                                                position,
-                                                50
-                                        ),
-                                300
-                        );
-                    } catch (Exception e) {
-                        Utils.showToastLong(Objects.requireNonNull(e.getMessage()));
-                    }
-                });
-            } catch (Exception e) {
-                Utils.showToastLong(Objects.requireNonNull(e.getMessage()));
-            }
+            // JamUI.call has already published the acknowledged state and cleared the mirror.
+            Utils.runOnMainThread(() -> {
+                try {
+                    afterEnd.run();
+                } catch (Exception ex) {
+                    JamUI.showFailure("endJam", ex);
+                }
+            });
         });
     }
 }

@@ -7,15 +7,15 @@
 
 package app.morphe.extension.music.patches.scrobbling.lastfm;
 
+import static app.morphe.extension.shared.StringRef.str;
+
 import androidx.annotation.Nullable;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.net.HttpURLConnection;
-import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -28,6 +28,8 @@ import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.requests.UrlEncoding;
+import app.morphe.extension.shared.utils.HashUtils;
 
 @SuppressWarnings("unused")
 public class LastFM {
@@ -37,6 +39,19 @@ public class LastFM {
 
     public static final String API_KEY = "986d00852eea80eda8b2930e0abf5c46";
     public static final String SECRET = "1d802c749ccec53103400582fcaebd01";
+
+    private static final int ERROR_CODE_INVALID_SESSION = 9;
+    /**
+     * Last.fm refuses to love tracks when the owner of the API key has no Pro subscription.
+     * It is the same for every user, so retrying can't help.
+     */
+    private static final int ERROR_CODE_PRO_REQUIRED = 33;
+
+    /**
+     * Set when Last.fm refused to love tracks. Love and unlove are then skipped until the app restarts.
+     * Only used by session calls, which all run on the same background thread.
+     */
+    private static boolean loveUnavailable;
 
     private static final Map<String, CacheEntry> albumCache = Collections.synchronizedMap(
             Utils.createSizeRestrictedMap(20));
@@ -83,22 +98,9 @@ public class LastFM {
             sb.append(key).append(params.get(key));
         }
         sb.append(SECRET);
-        try {
-            MessageDigest md = MessageDigest.getInstance("MD5");
-            byte[] digest = md.digest(sb.toString().getBytes(StandardCharsets.UTF_8));
-            StringBuilder hexString = new StringBuilder();
-            for (byte b : digest) {
-                String hex = Integer.toHexString(0xff & b);
-                if (hex.length() == 1) hexString.append('0');
-                hexString.append(hex);
-            }
-            return hexString.toString();
-        } catch (Exception e) {
-            throw new RuntimeException("MD5 failed", e);
-        }
+        return HashUtils.hashHex(HashUtils.MD5, sb.toString());
     }
 
-    @SuppressWarnings("CharsetObjectCanBeUsed")
     private static String executePostRequest(Map<String, String> params) throws Exception {
         String method = params.get("method");
         Logger.printDebug(() -> "Last.fm: Executing API call for method: " + method);
@@ -109,12 +111,12 @@ public class LastFM {
         StringBuilder postData = new StringBuilder();
         for (Map.Entry<String, String> entry : params.entrySet()) {
             if (Utils.isNotEmpty(postData)) postData.append('&');
-            postData.append(URLEncoder.encode(entry.getKey(), "UTF-8"));
+            postData.append(UrlEncoding.encode(entry.getKey()));
             postData.append('=');
-            postData.append(URLEncoder.encode(entry.getValue(), "UTF-8"));
+            postData.append(UrlEncoding.encode(entry.getValue()));
         }
-        postData.append('&').append(URLEncoder.encode("api_sig", "UTF-8")).append('=').append(URLEncoder.encode(apiSig, "UTF-8"));
-        postData.append('&').append(URLEncoder.encode("format", "UTF-8")).append('=').append(URLEncoder.encode("json", "UTF-8"));
+        postData.append('&').append(UrlEncoding.encode("api_sig")).append('=').append(UrlEncoding.encode(apiSig));
+        postData.append('&').append(UrlEncoding.encode("format")).append('=').append(UrlEncoding.encode("json"));
 
         byte[] postDataBytes = postData.toString().getBytes(StandardCharsets.UTF_8);
 
@@ -123,7 +125,6 @@ public class LastFM {
         conn.setRequestProperty("User-Agent", USER_AGENT);
         conn.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
         conn.setRequestProperty("Content-Length", String.valueOf(postDataBytes.length));
-        conn.setFixedLengthStreamingMode(postDataBytes.length);
         conn.setDoOutput(true);
         conn.setConnectTimeout(10000);
         conn.setReadTimeout(10000);
@@ -216,10 +217,9 @@ public class LastFM {
      */
     @Nullable
     private static JSONObject fetchTrackInfo(String artist, String track, int readTimeoutMillis) throws Exception {
-        //noinspection CharsetObjectCanBeUsed
-        String url = BASE_URL + "?method=track.getInfo&api_key=" + URLEncoder.encode(API_KEY, "UTF-8")
-                + "&artist=" + URLEncoder.encode(artist, "UTF-8")
-                + "&track=" + URLEncoder.encode(track, "UTF-8")
+        String url = BASE_URL + "?method=track.getInfo&api_key=" + UrlEncoding.encode(API_KEY)
+                + "&artist=" + UrlEncoding.encode(artist)
+                + "&track=" + UrlEncoding.encode(track)
                 + "&autocorrect=1&format=json";
         HttpURLConnection conn = Requester.openConnection(url);
         conn.setRequestMethod("GET");
@@ -256,33 +256,57 @@ public class LastFM {
         throw new Exception("Invalid response structure from Last.fm");
     }
 
-    public static void updateNowPlaying(String sessionKey, String artist, String track, String album, Integer duration) {
+    /**
+     * A call that needs the session of the user.
+     */
+    private interface SessionCall {
+        /**
+         * @param params The method, API key and session. The call adds its own parameters.
+         */
+        void run(Map<String, String> params) throws Exception;
+    }
+
+    private static void runSessionCall(@Nullable String sessionKey, String method, SessionCall call) {
         if (sessionKey == null || sessionKey.isBlank()) return;
         ScrobbleManager.getInstance().runOnBackgroundThread(() -> {
             try {
-                String effectiveAlbum = ScrobbleManager.getEffectiveAlbum(artist, track, album);
                 Map<String, String> params = new HashMap<>();
-                params.put("method", "track.updateNowPlaying");
+                params.put("method", method);
                 params.put("api_key", API_KEY);
                 params.put("sk", sessionKey);
-                params.put("artist", artist);
-                params.put("track", track);
-                if (effectiveAlbum != null && !effectiveAlbum.isBlank()) params.put("album", effectiveAlbum);
-                if (duration != null && duration > 0) params.put("duration", String.valueOf(duration));
-
-                executePostRequest(params);
-                Logger.printDebug(() -> "Updated Now Playing for " + artist + " - " + track);
+                call.run(params);
             } catch (LastFMApiException ex) {
-                Logger.printException(() -> "Last.fm API error during updateNowPlaying", ex);
-                if (ex.getErrorCode() == 9) {
+                Logger.printException(() -> "Last.fm: API error during " + method, ex);
+                if (ex.getErrorCode() == ERROR_CODE_INVALID_SESSION) {
                     Logger.printInfo(() -> "Last.fm: Session key is invalid. Logging out.");
                     Settings.LASTFM_SESSION_KEY.resetToDefault();
                     Settings.LASTFM_USERNAME.resetToDefault();
                 }
             } catch (Exception ex) {
-                Logger.printException(() -> "Failed to update Now Playing", ex);
+                Logger.printException(() -> "Last.fm: Failed " + method, ex);
             }
         });
+    }
+
+    public static void updateNowPlaying(String sessionKey, String artist, String track, String album, Integer duration) {
+        runSessionCall(sessionKey, "track.updateNowPlaying", params -> {
+            putTrack(params, "", artist, track, album, duration);
+
+            executePostRequest(params);
+            Logger.printDebug(() -> "Last.fm: Updated Now Playing: " + artist + " - " + track);
+        });
+    }
+
+    /**
+     * @param suffix Added to the parameter names, because tracks to scrobble are sent as a list.
+     */
+    private static void putTrack(Map<String, String> params, String suffix, String artist, String track,
+                                 String album, Integer duration) {
+        params.put("artist" + suffix, artist);
+        params.put("track" + suffix, track);
+        String effectiveAlbum = ScrobbleManager.getEffectiveAlbum(artist, track, album);
+        if (effectiveAlbum != null && !effectiveAlbum.isBlank()) params.put("album" + suffix, effectiveAlbum);
+        if (duration != null && duration > 0) params.put("duration" + suffix, String.valueOf(duration));
     }
 
     private static void logScrobbleResponse(String jsonResponse, String artist, String track) {
@@ -310,7 +334,7 @@ public class LastFM {
                             ignoredMsg = msgObj.optString("#text", "Code " + msgObj.optString("code"));
                         }
                     }
-                    final String finalIgnoredMsg = ignoredMsg;
+                    String finalIgnoredMsg = ignoredMsg;
                     Logger.printInfo(() -> "Last.fm: Scrobble ignored for " + artist + " - " + track + ". Reason: " + finalIgnoredMsg);
                 } else {
                     Logger.printDebug(() -> "Last.fm: Scrobbled track: " + artist + " - " + track + " (accepted)");
@@ -324,84 +348,42 @@ public class LastFM {
     }
 
     public static void scrobble(String sessionKey, String artist, String track, String album, Integer duration, long timestamp) {
-        if (sessionKey == null || sessionKey.isBlank()) return;
-        ScrobbleManager.getInstance().runOnBackgroundThread(() -> {
-            try {
-                String effectiveAlbum = ScrobbleManager.getEffectiveAlbum(artist, track, album);
-                Map<String, String> params = new HashMap<>();
-                params.put("method", "track.scrobble");
-                params.put("api_key", API_KEY);
-                params.put("sk", sessionKey);
-                params.put("artist[0]", artist);
-                params.put("track[0]", track);
-                params.put("timestamp[0]", String.valueOf(timestamp));
-                if (effectiveAlbum != null && !effectiveAlbum.isBlank()) params.put("album[0]", effectiveAlbum);
-                if (duration != null && duration > 0) params.put("duration[0]", String.valueOf(duration));
+        runSessionCall(sessionKey, "track.scrobble", params -> {
+            putTrack(params, "[0]", artist, track, album, duration);
+            params.put("timestamp[0]", String.valueOf(timestamp));
 
-                String response = executePostRequest(params);
-                logScrobbleResponse(response, artist, track);
-            } catch (LastFMApiException ex) {
-                Logger.printException(() -> "Last.fm API error during scrobble", ex);
-                if (ex.getErrorCode() == 9) {
-                    Logger.printInfo(() -> "Last.fm: Session key is invalid. Logging out.");
-                    Settings.LASTFM_SESSION_KEY.resetToDefault();
-                    Settings.LASTFM_USERNAME.resetToDefault();
-                }
-            } catch (Exception ex) {
-                Logger.printException(() -> "Failed to scrobble track", ex);
-            }
+            logScrobbleResponse(executePostRequest(params), artist, track);
         });
     }
 
     public static void love(String sessionKey, String artist, String track) {
-        if (sessionKey == null || sessionKey.isBlank()) return;
-        ScrobbleManager.getInstance().runOnBackgroundThread(() -> {
-            try {
-                Map<String, String> params = new HashMap<>();
-                params.put("method", "track.love");
-                params.put("api_key", API_KEY);
-                params.put("sk", sessionKey);
-                params.put("artist", artist);
-                params.put("track", track);
-
-                executePostRequest(params);
-                Logger.printInfo(() -> "Last.fm: Loved track: " + artist + " - " + track);
-            } catch (LastFMApiException ex) {
-                Logger.printException(() -> "Last.fm API error during love", ex);
-                if (ex.getErrorCode() == 9) {
-                    Logger.printInfo(() -> "Last.fm: Session key is invalid. Logging out.");
-                    Settings.LASTFM_SESSION_KEY.resetToDefault();
-                    Settings.LASTFM_USERNAME.resetToDefault();
-                }
-            } catch (Exception e) {
-                Logger.printException(() -> "Last.fm: Failed to love track", e);
-            }
-        });
+        setLoved(sessionKey, artist, track, true);
     }
 
     public static void unlove(String sessionKey, String artist, String track) {
-        if (sessionKey == null || sessionKey.isBlank()) return;
-        ScrobbleManager.getInstance().runOnBackgroundThread(() -> {
-            try {
-                Map<String, String> params = new HashMap<>();
-                params.put("method", "track.unlove");
-                params.put("api_key", API_KEY);
-                params.put("sk", sessionKey);
-                params.put("artist", artist);
-                params.put("track", track);
+        setLoved(sessionKey, artist, track, false);
+    }
 
-                executePostRequest(params);
-                Logger.printInfo(() -> "Last.fm: Unloved track: " + artist + " - " + track);
-            } catch (LastFMApiException ex) {
-                Logger.printException(() -> "Last.fm API error during unlove", ex);
-                if (ex.getErrorCode() == 9) {
-                    Logger.printInfo(() -> "Last.fm: Session key is invalid. Logging out.");
-                    Settings.LASTFM_SESSION_KEY.resetToDefault();
-                    Settings.LASTFM_USERNAME.resetToDefault();
-                }
-            } catch (Exception e) {
-                Logger.printException(() -> "Last.fm: Failed to unlove track", e);
+    private static void setLoved(String sessionKey, String artist, String track, boolean loved) {
+        runSessionCall(sessionKey, loved ? "track.love" : "track.unlove", params -> {
+            // Checked here and not before, to also skip calls that were waiting for the refused one.
+            if (loveUnavailable) {
+                Logger.printDebug(() -> "Last.fm: Skipping love update, it was refused before");
+                return;
             }
+            params.put("artist", artist);
+            params.put("track", track);
+
+            try {
+                executePostRequest(params);
+            } catch (LastFMApiException ex) {
+                if (ex.getErrorCode() != ERROR_CODE_PRO_REQUIRED) throw ex;
+                loveUnavailable = true;
+                Logger.printInfo(() -> "Last.fm: Loving tracks requires a Pro subscription for the API key", ex);
+                Utils.showToastLong(str("morphe_music_lastfm_love_unavailable_toast"));
+                return;
+            }
+            Logger.printInfo(() -> "Last.fm: " + (loved ? "Loved" : "Unloved") + " track: " + artist + " - " + track);
         });
     }
 }

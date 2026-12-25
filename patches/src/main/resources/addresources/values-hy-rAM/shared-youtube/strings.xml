@@ -124,6 +124,8 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_summary">"Ուղղում է վերարտադրման խնդիրները օգտատերերի մեծամասնության համար՝ հայցելով համատեղելի տեսանյութի հոսք
 
 Եթե դուք YouTube Premium-ի օգտատեր եք, այս կարգավորումը կարող է անհրաժեշտ չլինել"</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_spoof_video_streams_unavailable_summary">Այս ֆունկցիան օգտագործելու համար անջատեք \"Morphe MicroG stream spoofing\"-ը</string>
   <string name="morphe_spoof_video_streams_ai_hint">Ուղղում է տեսանյութերը, որոնք չեն նվագում, անդադար բեռնվում են կամ ցույց են տալիս նվագման սխալ կամ \"բովանդակությունը հասանելի չէ\" հաղորդագրությունը</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Չհաջողվեց ստանալ հաճախորդների հոսքերը</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
@@ -186,23 +188,24 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_failed">Վեբ-կայքի էջի սկրիպտլեթները ձախողվեցին. %s</string>
+  <string name="morphe_spoof_video_streams_website_unusual_traffic">Google-ը արգելափակել է վեբ կլիենտի էջը անսովոր տրաֆիկի պատճառով (google.com/sorry): Սա YouTube-ի բոտի ստուգումը չէ: Օգտագործվում է մեկ այլ կլիենտ</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Մուտք \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\'-ը պահանջում է առանձին մուտք: Շարունակելու համար հպեք այստեղ</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Այս պահին մուտք եք կատարել \'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Այս ֆունկցիան օգտագործելու համար փոխեք \"Լռելյայն հաճախորդը\"-ն \"Android VR\"-ի</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Վերահսկվում է MicroG-RE-ի կողմից
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Վերահսկվում է MicroG-ի կողմից
 
-Մուտքի հին տարբերակն օգտագործելու համար անջատեք \"Մուտք գործեք Google հավելվածներ\" տարբերակը"</string>
+Հին մուտքի հոսքն օգտագործելու համար անջատեք \"Մուտք գործեք Google-ի հավելվածներ\" տարբերակը"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Մուտք կատարեք \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"'Android VR' մուտքը կարող է լուծել վերարտադրման խնդիրները որոշ օգտատերերի համար
 
 Մուտք կատարելու համար սեղմեք ներքևում գտնվող «Շարունակել» կոճակը"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Ելք</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Հրահանգներ</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Ակտիվացման կոդ՝ %s
 
 1. Սեղմեք ստորև գտնվող «Բացել կայքը» կոճակը՝ «Սարքի միացում» կայքը բացելու համար
@@ -367,29 +370,18 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- interaction.dialog.removeViewerDiscretionDialogPatch -->
   <string name="morphe_remove_viewer_discretion_dialog_title">Հեռացնել դիտողի զգուշացման երկխոսությունը</string>
   <string name="morphe_remove_viewer_discretion_dialog_summary">Սա չի շրջանցում տարիքային սահմանափակումը: Այն պարզապես ավտոմատ կերպով ընդունում է այն</string>
-  <!-- misc.potoken.poTokenProviderPatch -->
-  <string name="morphe_potoken_provider_screen_title">PoToken մատակարար</string>
-  <string name="morphe_potoken_provider_screen_summary">Կարգավորեք PoToken մատակարարը՝ վերարտադրման խնդիրները կանխելու համար</string>
-  <string name="morphe_external_potoken_provider_title">Արտաքին PoToken մատակարար</string>
-  <string name="morphe_external_potoken_provider_summary">"Ուղղում է վերարտադրման խնդիրները՝ օգտագործելով արտաքին PoToken minter (Փորձարարական)
-
-Եթե դուք YouTube Premium-ի օգտատեր եք, այս կարգավորումը կարող է անհրաժեշտ չլինել"</string>
-  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
-         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_unavailable_summary">"Ուղղում է վերարտադրման խնդիրները՝ օգտագործելով արտաքին PoToken minter (Փորձարարական)
-
-Այս գործառույթն օգտագործելու համար անջատեք \"Կեղծել տեսանյութերի հոսքերը\""</string>
-  <string name="morphe_external_potoken_provider_user_dialog_message">Եթե այն չի աշխատում, փորձեք ստիպողաբար փակել MicroG-ն</string>
-  <string name="morphe_external_potoken_provider_settings_summary">Բացել PotHelper-ի կարգավորումները</string>
-  <string name="morphe_external_potoken_provider_about_summary">"Այս գործառույթը ներկայումս մշակվում է և կարող է չաշխատել
-
-Հպեք այստեղ PotHelper-ը ներբեռնելու համար"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper-ն այլևս չի աշխատում</string>
+  <!-- misc.spoof.microGStreamSpoofingPatch -->
+  <string name="morphe_microg_stream_spoofing_title">Morphe MicroG հոսքի կեղծում</string>
+  <string name="morphe_microg_stream_spoofing_entry_1">Անջատված է</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG տեղային spoofing (խորհուրդ է տրվում)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Morphe MicroG API-ի սպուֆինգ</string>
+  <string name="morphe_microg_stream_spoofing_unsupported_toast">Թարմացրեք MicroG-ն: Տեղադրված տարբերակը չի աջակցում stream spoofing-ին</string>
+  <string name="morphe_microg_stream_spoofing_dialog_title">Morphe MicroG stream spoofing-ը չի աշխատում</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_expired_dialog_message">"PotHelper-ի այս տարբերակում ներկառուցված տոկենն այլևս չի աշխատում
+  <string name="morphe_microg_stream_spoofing_dialog_message">"Morphe MicroG-ը չկարողացավ ստանալ տեսանյութերը դիտելու համար անհրաժեշտ տվյալները
 
-Միացրեք «Կեղծել տեսանյութերի հոսքերը»՝ վերարտադրումը շտկելու համար"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Միացնել</string>
+Միացրեք \"Կեղծել տեսանյութերի հոսքերը\"-ն՝ ընկարումը ուղղելու համար"</string>
+  <string name="morphe_microg_stream_spoofing_dialog_turn_on">Միացնել</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Կեղծել հավելվածի տարբերակը</string>
   <string name="morphe_spoof_app_version_ai_hint">Վերականգնել հավելվածի ավելի հին տեսքն ու դասավորությունը</string>

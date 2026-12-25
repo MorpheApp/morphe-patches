@@ -16,6 +16,9 @@ import androidx.annotation.Nullable;
 import java.lang.ref.WeakReference;
 import java.util.function.BiConsumer;
 
+import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.settings.BooleanSetting;
+
 /**
  * Item of the action bar menu of the pages that follows the page the user is on, such as an item
  * that is shown only while a playlist is open. Used only on the main thread.
@@ -27,6 +30,7 @@ public final class PlaylistPageMenuItem {
     private static final String PLAYLIST_BROWSE_ID_PREFIX = "VL";
 
     private final int itemId = View.generateViewId();
+    private final BooleanSetting setting;
     private final BiConsumer<MenuItem, String> update;
 
     /**
@@ -40,9 +44,11 @@ public final class PlaylistPageMenuItem {
     private WeakReference<MenuItem> itemRef = new WeakReference<>(null);
 
     /**
+     * @param setting Setting that turns the item on.
      * @param update Updates the item for the playlist that is open, which is null if no playlist is open.
      */
-    public PlaylistPageMenuItem(BiConsumer<MenuItem, String> update) {
+    public PlaylistPageMenuItem(BooleanSetting setting, BiConsumer<MenuItem, String> update) {
+        this.setting = setting;
         this.update = update;
     }
 
@@ -51,8 +57,14 @@ public final class PlaylistPageMenuItem {
      *                 such as the search feed.
      */
     public void setBrowseId(@Nullable String browseId) {
-        currentBrowseId = browseId == null ? "" : browseId;
-        update();
+        try {
+            if (setting.get()) {
+                currentBrowseId = browseId == null ? "" : browseId;
+                update();
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "setBrowseId failure: " + setting.key, ex);
+        }
     }
 
     /**

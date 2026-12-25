@@ -10,6 +10,9 @@ package app.morphe.extension.shared.patches.glassmenus;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
@@ -135,16 +138,16 @@ public final class BlurRegion {
         lastLoggedBlurEnabled = enabled;
 
         initialize();
-        final String supported = crossWindowBlurSupported == null
+        String supported = crossWindowBlurSupported == null
                 ? "unknown" : String.valueOf(crossWindowBlurSupported);
         final boolean turnedOffInSettings = Settings.Global.getInt(context.getContentResolver(),
                 "disable_window_blurs", 0) == 1;
         PowerManager power = context.getSystemService(PowerManager.class);
-        final String powerState = power == null
+        String powerState = power == null
                 ? "unknown"
                 : "battery saver: " + power.isPowerSaveMode() + ", thermal status: " + power.getCurrentThermalStatus();
 
-        final String state = "Window blur " + (enabled ? "on" : "off")
+        String state = "Window blur " + (enabled ? "on" : "off")
                 + ", supported: " + supported
                 + ", turned off in developer options: " + turnedOffInSettings
                 + ", " + powerState;
@@ -193,7 +196,20 @@ public final class BlurRegion {
         blur.setBounds(Math.round(bounds.left), Math.round(bounds.top),
                 Math.round(bounds.right), Math.round(bounds.bottom));
         blur.setAlpha(alpha);
+        if (radii[4] == radii[6]) {
+            blur.draw(canvas);
+            return;
+        }
+        // Android clears what is drawn over the blur with the bottom left and the bottom right corner swapped.
+        Path path = new Path();
+        path.addRoundRect(bounds, radii, Path.Direction.CW);
+        final int saveCount = canvas.save();
+        canvas.clipPath(path);
+        if (alpha > 0) {
+            canvas.drawColor(Color.TRANSPARENT, PorterDuff.Mode.CLEAR);
+        }
         blur.draw(canvas);
+        canvas.restoreToCount(saveCount);
     }
 
     public static void setBlurRadius(Drawable blur, int radius) {

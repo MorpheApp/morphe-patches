@@ -10,8 +10,6 @@
 
 package app.morphe.extension.shared.settings.preference;
 
-import static app.morphe.extension.shared.StringRef.str;
-
 import android.content.Context;
 import android.util.AttributeSet;
 
@@ -19,52 +17,15 @@ import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.spoof.ClientType;
 import app.morphe.extension.shared.spoof.SpoofVideoStreamsPatch;
 
-@SuppressWarnings({"deprecation", "unused"})
-public class ForceOriginalAudioSwitchPreference extends BooleanSettingPreference {
+@SuppressWarnings("unused")
+public class ForceOriginalAudioSwitchPreference extends UnavailableSwitchPreference {
 
     // Spoof stream patch is not included, or is not spoofing to a client with multiple audio streams.
-    private static final boolean available = !SpoofVideoStreamsPatch.isPatchIncluded()
+    private static final boolean AVAILABLE = !SpoofVideoStreamsPatch.isPatchIncluded()
             || !SharedYouTubeSettings.SPOOF_VIDEO_STREAMS.get()
             || SpoofVideoStreamsPatch.getPreferredClient() != ClientType.ANDROID_CREATOR;
 
-    {
-        if (!available) {
-            // Show why force audio is not available.
-            String summary = str("morphe_force_original_audio_not_available");
-            super.setSummary(summary);
-            super.setEnabled(false);
-        }
-    }
-
-    public ForceOriginalAudioSwitchPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-    public ForceOriginalAudioSwitchPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
     public ForceOriginalAudioSwitchPreference(Context context, AttributeSet attrs) {
-        super(context, attrs);
-    }
-    public ForceOriginalAudioSwitchPreference(Context context) {
-        super(context);
-    }
-
-    @Override
-    public void setEnabled(boolean enabled) {
-        if (!available) {
-            return;
-        }
-
-        super.setEnabled(enabled);
-    }
-
-    @Override
-    public void setSummary(CharSequence summary) {
-        if (!available) {
-            return;
-        }
-
-        super.setSummary(summary);
+        super(context, attrs, AVAILABLE, "morphe_force_original_audio_not_available");
     }
 }
-

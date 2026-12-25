@@ -85,6 +85,11 @@ import app.morphe.extension.shared.settings.StringSetting;
 @SuppressWarnings("unused")
 public abstract class BaseCustomFilter extends Filter {
 
+    /**
+     * The custom filters that are turned on. Set once when the filters are created.
+     */
+    private static volatile Collection<CustomFilterGroup> enabledGroups = Collections.emptyList();
+
     private final BooleanSetting filterEnabledSetting;
     private final StringSetting filterStringsSetting;
     private final String invalidSyntaxToastKey;
@@ -103,7 +108,36 @@ public abstract class BaseCustomFilter extends Filter {
             CustomFilterGroup[] groupsArray = groups.toArray(new CustomFilterGroup[0]);
             Logger.printDebug(() -> "Using Custom filters: " + Arrays.toString(groupsArray));
             addPathCallbacks(groupsArray);
+
+            if (filterEnabledSetting.get()) {
+                enabledGroups = groups;
+            }
         }
+    }
+
+    /**
+     * RenderNext only gives the filters the root component of an element, so a custom filter for a component
+     * inside of it, such as a button of a post, does not find it.
+     *
+     * @param path   Path of the root component of the element.
+     * @param buffer The whole element.
+     * @return If a custom filter can match a component inside the element once Litho draws it.
+     */
+    static boolean canFilterNestedComponent(CharSequence path, byte[] buffer) {
+        for (CustomFilterGroup group : enabledGroups) {
+            if (group.startsWith) {
+                String start = group.filters[0].toString();
+                final int length = Math.min(start.length(), path.length());
+                if (!start.regionMatches(0, path.toString(), 0, length)) {
+                    continue;
+                }
+            }
+            // The element holds the data of all its components.
+            if (group.bufferSearch == null || group.bufferSearch.matches(buffer)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private void showInvalidSyntaxToast(String expression) {
@@ -229,12 +263,12 @@ public abstract class BaseCustomFilter extends Filter {
                 continue;
             }
 
-            final String mapKey = matcher.group(1);
+            String mapKey = matcher.group(1);
             final boolean pathStartsWith = !matcher.group(2).isEmpty();
-            final String path = matcher.group(3);
-            final String accessibility = matcher.group(4); // null if not present
+            String path = matcher.group(3);
+            String accessibility = matcher.group(4); // null if not present
             final boolean hasBufferSymbol = !matcher.group(5).isEmpty();
-            final String buffer = hasBufferSymbol ? matcher.group(6) : null;
+            String buffer = hasBufferSymbol ? matcher.group(6) : null;
 
             if (path.isBlank()
                     || path.contains(CustomFilterGroup.SYNTAX_STARTS_WITH)
@@ -246,8 +280,8 @@ public abstract class BaseCustomFilter extends Filter {
 
             // Split path components.
             String[] allComponents = path.split(Pattern.quote(CustomFilterGroup.SYNTAX_PATH_AND_SYMBOL), -1);
-            final String firstComponent = allComponents[0];
-            final String[] extraComponents = allComponents.length > 1
+            String firstComponent = allComponents[0];
+            String[] extraComponents = allComponents.length > 1
                     ? Arrays.copyOfRange(allComponents, 1, allComponents.length)
                     : new String[0];
 

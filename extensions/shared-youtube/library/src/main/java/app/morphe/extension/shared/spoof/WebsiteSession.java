@@ -37,9 +37,6 @@ import android.webkit.WebViewClient;
 import androidx.annotation.GuardedBy;
 import androidx.annotation.Nullable;
 
-import com.google.protobuf.CodedInputStream;
-import com.google.protobuf.WireFormat;
-
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.lang.ref.WeakReference;
@@ -66,7 +63,10 @@ import java.util.regex.Pattern;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.innertube.utils.ProtoFields;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
+import app.morphe.extension.shared.utils.ActivityUtils;
+import app.morphe.extension.shared.utils.DaemonThreads;
 
 /**
  * The streaming session of a video made by the official website of a web client:
@@ -173,6 +173,16 @@ public final class WebsiteSession {
      * Result of {@link #LOAD_IN_PAGE_SCRIPT} when the video is loaded, as evaluateJavascript gives it.
      */
     private static final String LOAD_IN_PAGE_RESULT_OK = "\"ok\"";
+
+    /**
+     * Start of the address of the page about unusual traffic, which Google shows instead of the watch page.
+     */
+    private static final String UNUSUAL_TRAFFIC_PAGE = "www.google.com/sorry/";
+
+    /**
+     * Google can block the page of every video for a while, so the user is told once.
+     */
+    private static final AtomicBoolean unusualTrafficShown = new AtomicBoolean();
 
     private static final Pattern VIDEO_ID_PATTERN = Pattern.compile("[\\w-]{11}");
 
@@ -679,13 +689,13 @@ public final class WebsiteSession {
             }
             this.serverAbrStreamingUrl = builder.build().toString();
             this.streamId = uri.getQueryParameter("id");
-            this.ustreamerConfig = SabrRequestBody.readMessageField(requestBody,
+            this.ustreamerConfig = ProtoFields.readBytes(requestBody,
                     SabrRequestBody.REQUEST_USTREAMER_CONFIG_FIELD);
-            byte[] streamerContext = SabrRequestBody.readMessageField(requestBody,
+            byte[] streamerContext = ProtoFields.readBytes(requestBody,
                     SabrRequestBody.REQUEST_STREAMER_CONTEXT_FIELD);
-            this.clientInfo = streamerContext == null ? null : SabrRequestBody.readMessageField(streamerContext,
+            this.clientInfo = streamerContext == null ? null : ProtoFields.readBytes(streamerContext,
                     SabrRequestBody.STREAMER_CONTEXT_CLIENT_INFO_FIELD);
-            this.poToken = streamerContext == null ? null : SabrRequestBody.readMessageField(streamerContext,
+            this.poToken = streamerContext == null ? null : ProtoFields.readBytes(streamerContext,
                     SabrRequestBody.STREAMER_CONTEXT_PO_TOKEN_FIELD);
         }
     }
@@ -721,11 +731,7 @@ public final class WebsiteSession {
     private record PageLoad(Page page, CompletableFuture<Session> session) {
     }
 
-    private static final ExecutorService executor = Executors.newFixedThreadPool(MAX_PAGES, runnable -> {
-        Thread thread = new Thread(runnable, "WebsiteSession");
-        thread.setDaemon(true);
-        return thread;
-    });
+    private static final ExecutorService executor = Executors.newFixedThreadPool(MAX_PAGES, DaemonThreads.factory("WebsiteSession"));
 
     /**
      * Fetches started before the player request of their video, by video.
@@ -787,6 +793,7 @@ public final class WebsiteSession {
             PackageInfo info = WebView.getCurrentWebViewPackage();
             return info == null ? "none" : info.packageName + " " + info.versionName;
         } catch (Exception ex) {
+            Logger.printInfo(() -> "Could not get WebView version", ex);
             return "unknown";
         }
     }
@@ -1077,9 +1084,9 @@ public final class WebsiteSession {
                 pageWorks = true;
                 final int blocked = page.blockedRequests.getAndSet(0);
                 final boolean inPage = page.loadedInPage;
-                final String adRule = session.adRule;
+                String adRule = session.adRule;
                 final long backoffMs = page.sessionBackoffMs;
-                final String pageName = page.logName();
+                String pageName = page.logName();
                 final int pageAttempt = attempt;
                 Logger.printDebug(() -> "Website session of " + videoId + " in "
                         + (System.currentTimeMillis() - start) + " ms" + (inPage ? " (loaded in the page)" : "")
@@ -1109,7 +1116,7 @@ public final class WebsiteSession {
                 }
             } finally {
                 if (page != null) {
-                    final Page usedPage = page;
+                    Page usedPage = page;
                     final boolean keep = pageWorks;
                     // A page that gave no session can be stuck, so it is closed.
                     Utils.runOnMainThread(() -> releasePage(usedPage, keep));
@@ -1323,7 +1330,7 @@ public final class WebsiteSession {
      */
     private static void attachToCurrentActivity(WebView webView) {
         Activity activity = Utils.getActivity();
-        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
+        if (!ActivityUtils.isActive(activity)) {
             Logger.printDebug(() -> "Website session: no activity, the page is not in a window");
             return;
         }
@@ -1353,7 +1360,7 @@ public final class WebsiteSession {
     static void rotateCookiesIfDue() {
         Utils.runOnMainThread(() -> {
             final long start = SystemClock.elapsedRealtime();
-            final WebView activeView = cookieRotationViewRef != null ? cookieRotationViewRef.get() : null;
+            WebView activeView = cookieRotationViewRef != null ? cookieRotationViewRef.get() : null;
             if (activeView != null || start - lastCookieRotationTime < ROTATE_COOKIES_INTERVAL_MILLISECONDS
                     || !WebsiteSignIn.of(ClientType.WEB).isSignedIn()) {
                 return;
@@ -1741,7 +1748,19 @@ public final class WebsiteSession {
                 public void onPageStarted(WebView v, String url, Bitmap favicon) {
                     // Only the host and the path, since the query can name the account.
                     Uri uri = Uri.parse(url);
-                    Logger.printDebug(() -> "Website session: " + logName() + ": loading " + uri.getHost() + uri.getPath());
+                    String address = uri.getHost() + uri.getPath();
+                    Logger.printDebug(() -> "Website session: " + logName() + ": loading " + address);
+                    CompletableFuture<Session> future = pending;
+                    if (future != null && address.startsWith(UNUSUAL_TRAFFIC_PAGE)) {
+                        // This page has no player, and another page would be blocked as well,
+                        // so the next client is used now, instead of after the timeout.
+                        future.completeExceptionally(new IllegalStateException("Google blocks the page for unusual traffic"));
+                        // The page made while the app starts is not for a video, which can still load in another page.
+                        if (!warmUp && unusualTrafficShown.compareAndSet(false, true)) {
+                            Utils.showToastLong(str("morphe_spoof_video_streams_website_unusual_traffic"));
+                        }
+                        return;
+                    }
                     v.evaluateJavascript(hookScript, null);
                     runScriptlets(v, false);
                 }
@@ -2299,18 +2318,11 @@ public final class WebsiteSession {
                 if (session == null || future == null || future.isDone()) {
                     return false;
                 }
-                final long[] backoffMs = {0};
+                long[] backoffMs = {0};
                 final int status = new SabrResponseReader((partType, part) -> {
                     try {
-                        CodedInputStream input = CodedInputStream.newInstance(part);
-                        for (int tag; (tag = input.readTag()) != 0; ) {
-                            if (WireFormat.getTagFieldNumber(tag) == SabrReadaheadLimit.POLICY_BACKOFF_TIME_MS_FIELD
-                                    && WireFormat.getTagWireType(tag) == WireFormat.WIRETYPE_VARINT) {
-                                backoffMs[0] = input.readInt64();
-                            } else {
-                                input.skipField(tag);
-                            }
-                        }
+                        backoffMs[0] = ProtoFields.readVarint(
+                                part, SabrReadaheadLimit.POLICY_BACKOFF_TIME_MS_FIELD, backoffMs[0]);
                     } catch (IOException ex) {
                         Logger.printInfo(() -> "Could not read the next request policy of the page", ex);
                     }
@@ -2402,10 +2414,10 @@ public final class WebsiteSession {
                 final long statusMs = SystemClock.elapsedRealtime() - page.unconfirmedSessionTime;
                 final int visitorHash = session.visitorData == null ? 0 : session.visitorData.hashCode();
                 PageVisitor last = lastPageVisitors.put(page.client, new PageVisitor(page.number, visitorHash));
-                final String visitor = (session.visitorData == null ? "none" : "present")
+                String visitor = (session.visitorData == null ? "none" : "present")
                         + (last == null || last.pageNumber == page.number ? ""
                         : ", same as page " + last.pageNumber + ": " + (last.visitorHash == visitorHash));
-                final String state = page.unconfirmedSessionState;
+                String state = page.unconfirmedSessionState;
                 Logger.printDebug(() -> "Website session: " + page.logName()
                         + ": stream protection status: " + status + " after " + statusMs + " ms"
                         + ", loaded in the page: " + page.loadedInPage + ", visitor: " + visitor

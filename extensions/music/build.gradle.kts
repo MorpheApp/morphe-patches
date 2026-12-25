@@ -16,6 +16,7 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.json)
     testImplementation(libs.kxml2)
+    testImplementation(testFixtures(project(":extensions:shared:library")))
 
     providedByOtherExtensions(libs.morphe.extensions.library)
     providedByOtherExtensions(libs.protobuf.javalite)

@@ -13,12 +13,12 @@ import android.content.Context;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.music.patches.jam.ipc.QueueEdits;
+import app.morphe.extension.shared.utils.JsonUtils;
 
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Objects;
 import java.util.Set;
 import java.util.WeakHashMap;
 import org.json.JSONArray;
@@ -222,7 +222,7 @@ public final class JamMirror {
     private static String nowText(String key) {
         JSONObject view = snapshot;
         int index = current;
-        JSONArray rows = view == null ? null : view.optJSONArray("items");
+        JSONArray rows = JsonUtils.findArray(view, "items");
         JSONObject row =
                 rows == null || index < 0 ? null : rows.optJSONObject(index);
         return row == null ? null : row.optString(key, "");
@@ -295,6 +295,7 @@ public final class JamMirror {
                             .put("lane", lane)
             );
         } catch (Exception e) {
+            Logger.printInfo(() -> "Could not move Jam queue item", e);
             Utils.showToastLong(str("morphe_music_jam_queue_changed_gesture"));
         }
         return true;
@@ -308,7 +309,7 @@ public final class JamMirror {
                 render();
                 sendNext();
             } catch (Exception e) {
-                Utils.showToastLong(Objects.requireNonNull(e.getMessage()));
+                JamUI.showFailure("queue", e);
             }
         });
     }
@@ -353,7 +354,7 @@ public final class JamMirror {
                         cleanupError
                 );
             }
-            Utils.showToastLong(Objects.requireNonNull(e.getMessage()));
+            JamUI.showFailure("sendNext", e);
             sendNext();
         }
     }

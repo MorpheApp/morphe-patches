@@ -377,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Fihla isigaba esithi \'Abantu baphinde bafune\'</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Ifihla isigaba esithi \'Abantu baphinde bafune\' emiphumeleni yokusesha</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">Fihla izithupha ezinepin</string>
+  <string name="morphe_hide_pinned_posts_summary">Fihla izithupha ezinepin kuma-feed esubreddit</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">Isivinini sokudlala i-video</string>
   <string name="morphe_video_playback_speed_controls_summary">Yenza ukuba izilawuli zesivinini sokudlala se-Reddit (0.5× kuya ku-2×) zibe kukhumuli kwe-video esigcwele isikrini</string>
@@ -401,6 +404,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_feed_post_subreddit_icon_summary">Fihla i-icon ye-subreddit ekhanda lezincwadi kuma-feed</string>
   <string name="morphe_hide_feed_post_mod_badge_title">Fihla ama-badge ama-mod kuma-feed</string>
   <string name="morphe_hide_feed_post_mod_badge_summary">Fihla ama-badge ama-moderator na-admin ekhanda lezincwadi kuma-feed</string>
+  <string name="morphe_hide_feed_post_menu_button_title">Fihla izinkinobho ze-menu kuma-feed</string>
+  <string name="morphe_hide_feed_post_menu_button_summary">Ifihla inkinobho ye-menu (amachashaza amathathu) yezincwadi kuma-feed. Izincwadi ezivuliwe zisakhombisa inkinobho yawo ye-menu</string>
   <string name="morphe_hide_feed_post_header_title">Fihla ikhanda lepostu kuma-feed esubreddit</string>
   <string name="morphe_hide_feed_post_header_summary">Ifihla ikhanda lonke, kuhlanganise nenkinobho yemenyu, zezipostu ezikhombisa umbhali, njengaku-feed esubreddit</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
@@ -454,6 +459,9 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Vala i-popup yesikrinishoti</string>
   <string name="morphe_disable_screenshot_popup_summary">Kuvala i-popup evele lapho uthatha isikrinishoti</string>
+  <!-- layout.search.hideSearchBarLogoPatch -->
+  <string name="morphe_hide_search_bar_logo_title">Fihla ulogo lwebha loku-search-a</string>
+  <string name="morphe_hide_search_bar_logo_summary">Kufihla ulogo luka-Reddit ebha loku-search-a</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Khombisa ama-Custom Feeds emugqeni wawo</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Yisa ama-Custom Feeds phuma ku-Communities uye emugqeni wawo ngaphezulu kwe-Favorites</string>
@@ -469,6 +477,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">Fihla ishelfu ye \'Reddit Pro\'</string>
   <string name="morphe_hide_resources_shelf_title">Fihla isheliphu le-Resources</string>
   <string name="morphe_hide_start_a_community_shelf_title">Fihla ishelufu ethi \'Qala umphakathi\'</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">Umunyalo womphakathi ovisithwe muva nje</string>
+  <string name="morphe_recently_visited_limit_summary">Khetha ukuthi zingaki imiphakathi okufanele igcinwe (%1$s–%2$s). Uma wehlisa umunyalo, iReddit isusa imibhalo endala ngesikhathi osivakashela ngaso omphakathi</string>
+  <string name="morphe_recently_visited_limit_invalid">Faka inombolo ephelele kusuka ku-%1$s kuya ku-%2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Khombisa izilungiselelo ze-Morphe</string>
   <string name="morphe_settings_in_sidebar_summary">Khombisa izilungiselelo ze-Morphe phezulu ohlangothini lweside</string>

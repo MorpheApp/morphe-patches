@@ -143,8 +143,9 @@ public class WordAnimationUtilsTest {
     public void testSafeBreakOffsetAvoidsProhibitedStart() {
         String text = "君のことが好きだ。本当に";
         int rawBreak = text.indexOf('。');
-        int safe = WordAnimationUtils.findSafeBreakOffset(text, rawBreak, 0);
-        Assert.assertNotEquals("Should not break right before prohibited start '。'", rawBreak, safe);
+        Integer safe = WordAnimationUtils.findSafeBreakOffsetOrNull(text, rawBreak, 0);
+        Assert.assertNotNull(safe);
+        Assert.assertNotEquals("Should not break right before prohibited start '。'", rawBreak, (int) safe);
     }
 
     @Test
@@ -229,14 +230,14 @@ public class WordAnimationUtilsTest {
         float[] table = WordSweepAnimator.buildEmphasisTable(1500L, 600L);
         Assert.assertEquals(WordSweepAnimator.EMPHASIS_TABLE_FRAMES * 2, table.length);
 
-        float[] sample = new float[2];
-        WordSweepAnimator.sampleEmphasisCached(table, 3600f, 0f, sample);
-        Assert.assertEquals(0f, sample[0], 0.0001f);
-        Assert.assertEquals(0f, sample[1], 0.0001f);
+        WordSweepAnimator.EmphasisSample sample = new WordSweepAnimator.EmphasisSample();
+        WordSweepAnimator.sampleEmphasisCached(table, 0f, sample);
+        Assert.assertEquals(0f, sample.lift, 0.0001f);
+        Assert.assertEquals(0f, sample.pulse, 0.0001f);
 
-        WordSweepAnimator.sampleEmphasisCached(table, 3600f, 3600f, sample);
-        Assert.assertEquals(1f, sample[0], 0.0001f);
-        Assert.assertEquals(0f, sample[1], 0.0001f);
+        WordSweepAnimator.sampleEmphasisCached(table, 1f, sample);
+        Assert.assertEquals(1f, sample.lift, 0.0001f);
+        Assert.assertEquals(0f, sample.pulse, 0.0001f);
 
         Assert.assertEquals(0f, WordSweepAnimator.emphasisGlowOpacity(0f), 0.001f);
         Assert.assertEquals(0.8f, WordSweepAnimator.emphasisGlowOpacity(0.15f), 0.001f);
@@ -563,7 +564,7 @@ public class WordAnimationUtilsTest {
 
     @Test
     public void testKaraokeDoesNotForceRomanizationPastWhileLineEnds() {
-        final WordHighlightMode karaoke = WordHighlightMode.KARAOKE;
+        WordHighlightMode karaoke = WordHighlightMode.KARAOKE;
         Assert.assertFalse(WordSweepAnimator.shouldForceRomanPast(false, false, true, false, true, karaoke));
         Assert.assertFalse(WordSweepAnimator.shouldForceRomanPast(true, false, true, false, true, karaoke));
         Assert.assertTrue(WordSweepAnimator.shouldForceRomanPast(true, true, true, true, false, karaoke));
@@ -713,5 +714,52 @@ public class WordAnimationUtilsTest {
 
         float actualGap = drawX[1] - (drawX[0] + romWidth[0]);
         Assert.assertEquals(gap, actualGap, 0.01f);
+    }
+
+    @Test
+    public void testClusterGapLooksPastUnromanizedSyllables() {
+        List<RomanizedWordCluster> clusters = List.of(
+                new RomanizedWordCluster(0, 0, 1, "a", 0, 0L, 500L, 0f, null, 10f, List.of()),
+                new RomanizedWordCluster(2, 2, 3, "b", 0, 1000L, 1500L, 0f, null, 10f, List.of()));
+
+        // The next cluster starts at syllable 2, but a syllable-1-only check would miss it and
+        // reserve no gap, letting the second cluster overlap the first.
+        Assert.assertTrue(WordAnimationUtils.hasFollowingClusterOnLine(1, clusters, 0));
+        Assert.assertFalse(WordAnimationUtils.hasFollowingClusterOnLine(1, clusters, 1));
+
+        List<AlignedSyllable> aligned = List.of(
+                new AlignedSyllable(new WordTimestamp("a", 0.0, 0.5, false, false, null, "a"), 0, 1),
+                new AlignedSyllable(new WordTimestamp("b", 0.5, 1.0, false, false, null, null), 1, 2),
+                new AlignedSyllable(new WordTimestamp("c", 1.0, 1.5, false, false, null, "c"), 2, 3));
+        RomanizedWordCluster merged = new RomanizedWordCluster(
+                0, 0, 3, "abc", 0, 0L, 1500L, 0f, null, 30f, List.of());
+        Assert.assertEquals(0, WordAnimationUtils.lastCoveredSyllableIndex(aligned, clusters.get(0)));
+        Assert.assertEquals(2, WordAnimationUtils.lastCoveredSyllableIndex(aligned, merged));
+    }
+
+    @Test
+    public void testSlotWidthOnlyAddsReadingWiderThanAllCoveredSyllables() {
+        List<AlignedSyllable> aligned = List.of(
+                new AlignedSyllable(new WordTimestamp("a", 0.0, 0.5, false, false, null, "a"), 0, 1),
+                new AlignedSyllable(new WordTimestamp("b", 0.5, 1.0, false, false, null, null), 1, 2),
+                new AlignedSyllable(new WordTimestamp("c", 1.0, 1.5, false, false, null, "c"), 2, 3));
+        RomanizedWordCluster last = new RomanizedWordCluster(
+                2, 2, 3, "c", 0, 1000L, 1500L, 0f, null, 10f, List.of());
+        WordAnimationUtils.SpanWidth width = (start, end) -> 20f * (end - start);
+
+        // Narrower than the two syllables it covers, even with the gap after it.
+        RomanizedWordCluster narrow = new RomanizedWordCluster(
+                0, 0, 2, "ab", 0, 0L, 1000L, 0f, null, 25f, List.of());
+        Assert.assertArrayEquals(new float[]{20f, 20f, 20f}, WordAnimationUtils.syllableSlotWidths(
+                aligned, List.of(narrow, last), List.of(), 10f, width), 0.01f);
+
+        // Wider than them, and followed by another reading on the line.
+        RomanizedWordCluster wide = new RomanizedWordCluster(
+                0, 0, 2, "ab", 0, 0L, 1000L, 0f, null, 60f, List.of());
+        float[] slots = WordAnimationUtils.syllableSlotWidths(
+                aligned, List.of(wide, last), List.of(), 10f, width);
+        Assert.assertTrue("expected the gap to be included but got " + slots[0], slots[0] > 40f);
+        Assert.assertEquals(20f, slots[1], 0.01f);
+        Assert.assertEquals(20f, slots[2], 0.01f);
     }
 }

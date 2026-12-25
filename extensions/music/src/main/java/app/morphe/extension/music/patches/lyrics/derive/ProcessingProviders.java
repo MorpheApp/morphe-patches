@@ -165,9 +165,9 @@ public final class ProcessingProviders {
     /** Rewrites one provider's flag, returning {@code stored} untouched when it already matches. */
     public static String withProviderEnabled(@Nullable String stored, List<String> known,
                                              String id, boolean enabled) {
-        final List<ProviderEntry> entries = parseOrder(stored, known);
+        List<ProviderEntry> entries = parseOrder(stored, known);
         boolean changed = false;
-        final List<ProviderEntry> updated = new ArrayList<>(entries.size());
+        List<ProviderEntry> updated = new ArrayList<>(entries.size());
         for (ProviderEntry entry : entries) {
             if (entry.id().equals(id) && entry.enabled() != enabled) {
                 updated.add(new ProviderEntry(id, enabled));
@@ -200,16 +200,20 @@ public final class ProcessingProviders {
         if (!OpenAIClient.fitsOneRequest(lines)) {
             return null;
         }
-        final String response = app.morphe.extension.assistant.LyricsGenerativeAiBridge.generate(
+        String response = app.morphe.extension.assistant.LyricsGenerativeAiBridge.generate(
                 app.morphe.extension.shared.Utils.getContext(), prompt);
         if (response == null) {
             return null;
         }
-        final String model = app.morphe.extension.assistant.LyricsGenerativeAiBridge.modelName();
+        return createResult(response, lines, app.morphe.extension.assistant.LyricsGenerativeAiBridge.modelName());
+    }
+
+    @Nullable
+    private static Result createResult(String response, List<String> lines, String model) {
         if (OpenAIClient.skipsEveryLine(response, lines)) {
             return new Result(null, model, true);
         }
-        final List<String> mapped = OpenAIClient.mapResponse(response, lines);
+        List<String> mapped = OpenAIClient.mapResponse(response, lines);
         return mapped == null ? null : new Result(mapped, model);
     }
 
@@ -223,16 +227,10 @@ public final class ProcessingProviders {
         if (!OPENAI_COMPATIBLE.equals(provider)) {
             return null;
         }
-        final String model = config.model();
         if (!OpenAIClient.fitsOneRequest(lines)) {
             return null;
         }
-        final String response = OpenAIClient.request(config, prompt);
-        if (OpenAIClient.skipsEveryLine(response, lines)) {
-            return new Result(null, model, true);
-        }
-        final List<String> mapped = OpenAIClient.mapResponse(response, lines);
-        return mapped == null ? null : new Result(mapped, model);
+        return createResult(OpenAIClient.request(config, prompt), lines, config.model());
     }
 
     public record ProviderEntry(String id, boolean enabled) {

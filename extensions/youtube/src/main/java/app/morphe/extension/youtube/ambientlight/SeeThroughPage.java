@@ -37,7 +37,9 @@ import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.ui.TranslucentDrawable;
+import app.morphe.extension.shared.ui.ViewParents;
 
 /**
  * Makes the watch page transparent, so the light surface underneath the window shows through.
@@ -63,7 +65,7 @@ final class SeeThroughPage {
      * Holds the content of the page below the player. While it fades in, as it does when the
      * player leaves fullscreen, YouTube draws black under it.
      */
-    private static final int PAGE_CONTENT_ID = ResourceUtils.getIdentifier(ResourceType.ID, "video_metadata_layout");
+    static final int PAGE_CONTENT_ID = ResourceUtils.getIdentifier(ResourceType.ID, "video_metadata_layout");
     /**
      * Holds what is below the player in the first column of a tablet, where the content of the
      * page is the second column only. YouTube draws black under it in the same way.
@@ -498,7 +500,7 @@ final class SeeThroughPage {
                         || Color.alpha(color) <= ROUND_LIGHT_ALPHA) {
                     return false;
                 }
-                rowColor = (color & 0x00FFFFFF) | (ROUND_LIGHT_ALPHA << 24);
+                rowColor = Utils.withAlpha(color, ROUND_LIGHT_ALPHA);
             }
         }
         ViewGroup wrapper = panelWrapperRef.get();
@@ -506,7 +508,7 @@ final class SeeThroughPage {
         View panel = view;
         for (int depth = 0; panel != null && panel.getParent() != wrapper && panel.getParent() != playerPanelHolder;
              depth++) {
-            panel = depth < MAX_DEPTH && panel.getParent() instanceof View parent ? parent : null;
+            panel = depth < MAX_DEPTH ? ViewParents.parentOf(panel) : null;
         }
         if (panel == null || !(panel.getBackground() instanceof PanelLight) || view.getWidth() < panel.getWidth() / 3) {
             return false;
@@ -758,7 +760,7 @@ final class SeeThroughPage {
                 return false;
             }
             expectedAlpha = 1f;
-            current = current.getParent() instanceof View parent ? parent : null;
+            current = ViewParents.parentOf(current);
         }
         return true;
     }

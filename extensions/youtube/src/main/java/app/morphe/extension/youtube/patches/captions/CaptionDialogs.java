@@ -8,18 +8,18 @@
 package app.morphe.extension.youtube.patches.captions;
 
 import android.app.Activity;
-import android.app.Application;
 import android.app.Dialog;
-import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.MultiChoiceDialog;
+import app.morphe.extension.shared.utils.ActivityLifecycleAdapter;
+import app.morphe.extension.shared.utils.ActivityUtils;
 
 /** Keep a caption dialog alive across pauses, but never beyond its own activity. */
-public final class CaptionDialogs implements Application.ActivityLifecycleCallbacks {
+public final class CaptionDialogs extends ActivityLifecycleAdapter {
     private final Activity host;
     private final Runnable close;
 
@@ -48,7 +48,7 @@ public final class CaptionDialogs implements Application.ActivityLifecycleCallba
 
     private static boolean show(Dialog dialog, Runnable display, @Nullable Runnable dismissed) {
         Activity host = Utils.findActivity(dialog.getContext());
-        if (host == null || host.isFinishing() || host.isDestroyed()) return false;
+        if (!ActivityUtils.isActive(host)) return false;
         display.run();
         var owner = new CaptionDialogs(host, dialog::dismiss);
         dialog.setOnDismissListener(ignored -> {
@@ -61,10 +61,4 @@ public final class CaptionDialogs implements Application.ActivityLifecycleCallba
     @Override public void onActivityDestroyed(@NonNull Activity activity) {
         if (activity == host) close.run();
     }
-    @Override public void onActivityCreated(@NonNull Activity activity, @Nullable Bundle state) {}
-    @Override public void onActivityStarted(@NonNull Activity activity) {}
-    @Override public void onActivityResumed(@NonNull Activity activity) {}
-    @Override public void onActivityPaused(@NonNull Activity activity) {}
-    @Override public void onActivityStopped(@NonNull Activity activity) {}
-    @Override public void onActivitySaveInstanceState(@NonNull Activity activity, @NonNull Bundle state) {}
 }

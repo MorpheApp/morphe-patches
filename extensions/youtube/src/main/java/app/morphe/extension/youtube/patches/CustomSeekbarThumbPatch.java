@@ -40,6 +40,7 @@ import java.nio.file.StandardCopyOption;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.DrawableContainer;
 import app.morphe.extension.youtube.settings.Settings;
 
 /**
@@ -170,7 +171,7 @@ public final class CustomSeekbarThumbPatch {
     /**
      * Draws a thumb scaled, using the canvas because AnimatedImageDrawable ignores the drawable bounds.
      */
-    private static final class ScaledThumbDrawable extends Drawable implements Drawable.Callback, Animatable {
+    private static final class ScaledThumbDrawable extends Drawable implements DrawableContainer, Animatable {
         private final Drawable thumb;
         private final float scale;
 
@@ -215,21 +216,6 @@ public final class CustomSeekbarThumbPatch {
         @Override
         public int getOpacity() {
             return PixelFormat.TRANSLUCENT;
-        }
-
-        @Override
-        public void invalidateDrawable(@NonNull Drawable who) {
-            invalidateSelf();
-        }
-
-        @Override
-        public void scheduleDrawable(@NonNull Drawable who, @NonNull Runnable what, long when) {
-            scheduleSelf(what, when);
-        }
-
-        @Override
-        public void unscheduleDrawable(@NonNull Drawable who, @NonNull Runnable what) {
-            unscheduleSelf(what);
         }
 
         @Override

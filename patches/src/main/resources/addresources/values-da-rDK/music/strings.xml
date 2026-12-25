@@ -584,6 +584,7 @@ Hvis du sætter crossfade på pause for at se en musikvideo, kan nogle videoer f
   <string name="morphe_music_listenbrainz_api_url_summary">ListenBrainz API-adresse. Ændr dette for at bruge en selv-hosted ListenBrainz-kompatibel server, såsom Maloja eller Koito. Eksempel: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">Elsk sange, du synes godt om</string>
   <string name="morphe_music_lastfm_love_on_like_summary">Automatisk elsk sange på Last.fm, når du synes godt om dem på YouTube Music (og fjern elsk, når du ikke synes godt om dem eller disliker dem)</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm: Likede numre kan ikke længere markeres som elskede fra denne app. Scrobbling virker stadig</string>
   <string name="morphe_music_lastfm_token_title">Last.fm-konto</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">Logget ind som %s. Tryk for at administrere konto</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">Indtast dine Last.fm-oplysninger for at logge ind</string>
@@ -627,6 +628,10 @@ For at holde det kørende under afspilning i baggrunden skal batteriforbruget fo
   <string name="morphe_discord_rpc_hide_when_paused_summary">Fjern nummeret fra din profil, mens afspilningen er sat på pause</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">Ryd op i metadata</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Fjern rod såsom \"Official Video\", \"Remastered\" og \"- Topic\"</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Vis animeret kunstværk</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Vis det animerede kunstværk for sangen, hvis Animeret kunstværk er slået til, eller en kort animeret forhåndsvisning, hvis en video afspilles
+
+Kræver login med din Discord-konto"</string>
   <string name="morphe_discord_rpc_show_album_title">Vis albumnavn</string>
   <string name="morphe_discord_rpc_show_album_summary">Vis albumnavnet sammen med coverbilledet</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Vis en knap, der åbner nummeret i YouTube Music</string>
@@ -789,15 +794,7 @@ Den første kolonne er ordet, den anden dets aflæsning; ekstra kolonner og linj
   <string name="morphe_music_lyrics_cache_offsets_cleared">Midlertidige offsets ryddet</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Slet %1$s MB (%2$s elementer) af alle cachede sangtekstdata gemt på denne enhed?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Hent automatisk sangtekster ved download</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Gem sangtekster separat for downloadede sange og playlister, og fjern dem, når en download slettes</string>
-  <string name="morphe_music_lyrics_auto_translate_downloads_title">Oversæt downloadede sangtekster automatisk</string>
-  <string name="morphe_music_lyrics_auto_translate_downloads_summary">Fremm sange eller hent oversættelser, når sange og playlister downloades</string>
-  <string name="morphe_music_lyrics_download_translation_source_title">Download oversættelseskilde</string>
-  <string name="morphe_music_lyrics_download_translation_source_entry_follow">Følg oversættelsesprioritet</string>
-  <string name="morphe_music_lyrics_cache_downloaded_category_title">Downloadede sangtekster</string>
-  <string name="morphe_music_lyrics_cache_clear_downloaded_title">Ryd downloadede sangtekster</string>
-  <string name="morphe_music_lyrics_cache_downloaded_summary">%1$s MB (%2$s sange)</string>
-  <string name="morphe_music_lyrics_cache_confirm_downloaded">Slet %1$s MB (%2$s sange) sangtekster gemt til downloadede numre? Dine lyddownloads fjernes ikke.</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Gem sangtekster separat for downloadede sange og playlister, inklusive eksisterende downloads, fjern dem, når en download slettes, og tilføj dem til eksporterede lydfiler</string>
   <string name="morphe_music_lyrics_download_notif_title">Offline sangtekster</string>
   <string name="morphe_music_lyrics_download_notif_finding">Finder sange til offline sangtekster...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Gemmer offline sangtekster (%1$s/%2$s)...</string>
@@ -876,7 +873,15 @@ Krævede cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_show_section_title">Vis sektionsmærker</string>
   <string name="morphe_music_lyrics_show_section_summary">Markér hver ny sektion af sangteksten med et lille mærke, for eksempel Vers eller Omkvæd</string>
   <string name="morphe_music_lyrics_show_copy_button_title">Vis kopieringsknap</string>
-  <string name="morphe_music_lyrics_show_copy_button_summary">Tryk for at kopiere den viste sangtekst, tryk længe for at gemme den rå kilde og TTML-filen</string>
+  <string name="morphe_music_lyrics_show_copy_button_summary">Tryk for at kopiere de viste sangtekster, hold nede for at gemme sangtekstfiler</string>
+  <string name="morphe_music_lyrics_save_format_title">Gem sangtekstfiler</string>
+  <string name="morphe_music_lyrics_save_format_summary">Ved at holde Kopier-knappen nede gemmes: %s</string>
+  <string name="morphe_music_lyrics_save_format_source">Kun original fil</string>
+  <string name="morphe_music_lyrics_save_format_ttml">Original + TTML (med oversættelser, romanisering og credits)</string>
+  <string name="morphe_music_lyrics_save_format_lrc">Original + LRC (kun original tekst og timing)</string>
+  <string name="morphe_music_lyrics_save_format_all">Original + TTML + LRC</string>
+  <string name="morphe_music_lyrics_save_lrc_title">Gem som LRC-fil</string>
+  <string name="morphe_music_lyrics_save_lrc_summary">Ved at holde Kopiér-knappen nede gemmes en LRC-fil i stedet for en TTML-fil. LRC-filer indeholder kun den originale sangtekst, uden oversættelser eller romanisering</string>
   <string name="morphe_music_lyrics_long_press_share_mode_title">Tryk længe for at vælge sangtekst</string>
   <string name="morphe_music_lyrics_long_press_share_mode_summary">Hold en tekstlinje nede for at vælge 1-5 linjer til deling i stedet for at kopiere ordet eller linjen</string>
   <string name="morphe_music_lyrics_show_translate_button_title">Vis Oversæt-knap</string>
@@ -1002,9 +1007,9 @@ Krævede cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_search_empty">Indtast en sangtitel og en kunstner</string>
   <string name="morphe_music_lyrics_search_google">Søg med Google</string>
   <string name="morphe_music_lyrics_search_no_providers">Ingen af de aktiverede udbydere kan søge efter andre sange</string>
-  <string name="morphe_music_lyrics_import_ttml">Importer TTML-fil</string>
+  <string name="morphe_music_lyrics_import_ttml">Importer LRC- eller TTML-fil</string>
   <string name="morphe_music_lyrics_import_ttml_success">Sangtekster importeret fra filen</string>
-  <string name="morphe_music_lyrics_import_ttml_invalid">Filen indeholder ingen TTML-sangtekster</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">Filen indeholder ingen sangtekst</string>
   <string name="morphe_music_lyrics_import_ttml_cleared">Importerede sangtekster er ryddet</string>
   <string name="morphe_music_lyrics_import_ttml_clear_failed">Kunne ikke rydde de importerede sangtekster</string>
   <string name="morphe_music_lyrics_import_ttml_stale">Sangen blev ændret under import af filen</string>
@@ -1197,6 +1202,10 @@ Tryk to gange nedenfor for at optage et SponsorBlock-segment"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">Justerer</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Anvend justering</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Anmod om QuickLRC-transskription</string>
+  <string name="morphe_music_lyrics_none_available">Ingen sangtekster tilgængelige</string>
+  <string name="morphe_music_lyrics_instrumental">Instrumental</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Vis instrumental</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Viser \"Instrumental\" på sangtekstsiden for instrumentale numre i stedet for sangtekster</string>
   <string name="morphe_music_lyrics_transcribe_working">Transskriberer</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Transskription annulleret</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Kun spor, der afspilles fra YouTube, kan transskriberes</string>
@@ -1294,7 +1303,8 @@ Sangteksterne stammer fra tredjepartstjenester, som ikke er tilknyttet, sponsore
 
 Aktivering af crossfade ændrer disse indstillinger for dig. Appen genstarter, når du forlader indstillingerne."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Slå til</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Den eksterne PoToken-udbyder (PotHelper) bruges ikke, mens \"Spoof video streams\" er slået til</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\" vil blive slået fra</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Opsæt crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade kræver \"Spoof video streams\"-patchet. Patch appen igen med dette inkluderet</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
@@ -1343,6 +1353,59 @@ Aktivering af crossfade ændrer disse indstillinger for dig. Appen genstarter, n
   <string name="morphe_music_smart_loudness_song_boost">Sangvolumen-boost</string>
   <string name="morphe_music_smart_loudness_song_boost_summary">Anmoder om op til dobbelt signalamplitude (+6 dB). Højere forstærkning kan forårsage clipping, især på høje numre</string>
   <string name="morphe_music_smart_loudness_song_boost_confirm">Forstærk alle sange med %s%%? Højere forstærkning kan forårsage clipping og forvrængning. Høj volumen kan skade din hørelse, højttalere og hovedtelefoner</string>
+  <string name="morphe_music_show_sound_studio_player_button_title">Vis knappen Sound Studio</string>
+  <string name="morphe_music_show_sound_studio_player_button_summary">Viser en knap i afspillerens øverste bjælke til at ændre lyden. Hold knappen nede for at slå effekterne til eller fra</string>
+  <string name="morphe_music_sound_studio_title">Sound Studio</string>
+  <string name="morphe_music_sound_studio_effects">Lydeffekter</string>
+  <string name="morphe_music_sound_studio_effects_summary">Dine indstillinger bevares, mens dette er slået fra</string>
+  <string name="morphe_music_sound_studio_on">Til</string>
+  <string name="morphe_music_sound_studio_off">Fra</string>
+  <string name="morphe_music_sound_studio_changed">Ændret</string>
+  <string name="morphe_music_sound_studio_percent">%s%%</string>
+  <string name="morphe_music_sound_studio_speed_value">%sx</string>
+  <string name="morphe_music_sound_studio_presets">Forudindstilling</string>
+  <string name="morphe_music_sound_studio_preset_flat">Flad</string>
+  <string name="morphe_music_sound_studio_preset_custom">Brugerdefineret</string>
+  <string name="morphe_music_sound_studio_preset_beat_blast">Beat blast</string>
+  <string name="morphe_music_sound_studio_preset_panoramic_360">Panorama 360°</string>
+  <string name="morphe_music_sound_studio_preset_hi_fi_live">Hi-Fi live</string>
+  <string name="morphe_music_sound_studio_preset_clear_vocal">Klar vokal</string>
+  <string name="morphe_music_sound_studio_preset_mega_bass">Mega bas</string>
+  <string name="morphe_music_sound_studio_preset_bass_boost">Basforstærkning</string>
+  <string name="morphe_music_sound_studio_preset_dj_club">DJ-klub</string>
+  <string name="morphe_music_sound_studio_preset_vinyl">Vinyl</string>
+  <string name="morphe_music_sound_studio_preset_jazz">Jazz</string>
+  <string name="morphe_music_sound_studio_preset_pop">Pop</string>
+  <string name="morphe_music_sound_studio_preset_rock">Rock</string>
+  <string name="morphe_music_sound_studio_preset_crl">CRL</string>
+  <string name="morphe_music_sound_studio_preset_slowed_reverb">Slowed + reverb</string>
+  <string name="morphe_music_sound_studio_preset_nightcore">Nightcore</string>
+  <string name="morphe_music_sound_studio_preset_8d">8D</string>
+  <string name="morphe_music_sound_studio_spatial">Rummet</string>
+  <string name="morphe_music_sound_studio_panoramic">Panorama 360°</string>
+  <string name="morphe_music_sound_studio_panoramic_width">Bredde</string>
+  <string name="morphe_music_sound_studio_mega_bass">Mega bas</string>
+  <string name="morphe_music_sound_studio_beat_blast">Beat blast (beat højere end vokalerne)</string>
+  <string name="morphe_music_sound_studio_vocal_clarity">Klar vokal</string>
+  <string name="morphe_music_sound_studio_equalizer">Equalizer</string>
+  <string name="morphe_music_sound_studio_tone">Tone</string>
+  <string name="morphe_music_sound_studio_sub_bass">Sub-bas</string>
+  <string name="morphe_music_sound_studio_reverb">Klang</string>
+  <string name="morphe_music_sound_studio_drive">Varm drive</string>
+  <string name="morphe_music_sound_studio_speed">Hastighed</string>
+  <string name="morphe_music_sound_studio_speed_pitch">Sakket eller fremskyndet (pitch følger med)</string>
+  <string name="morphe_music_sound_studio_tempo">Tempo (pitch bevares)</string>
+  <string name="morphe_music_sound_studio_8d">8D-lyd</string>
+  <string name="morphe_music_sound_studio_8d_enabled">Slå 8D-lyd til</string>
+  <string name="morphe_music_sound_studio_8d_summary">Sangen bevæger sig rundt om dit hoved. Bedst med hovedtelefoner</string>
+  <string name="morphe_music_sound_studio_8d_round">Rundt om hovedet</string>
+  <string name="morphe_music_sound_studio_8d_ear_to_ear">Fra øre til øre</string>
+  <string name="morphe_music_sound_studio_8d_amount">Mængde</string>
+  <string name="morphe_music_sound_studio_8d_turns">Omdrejninger i minuttet</string>
+  <string name="morphe_music_sound_studio_8d_height">Højde</string>
+  <string name="morphe_music_sound_studio_8d_room">Rum</string>
+  <string name="morphe_music_sound_studio_8d_bass_center">Hold bassen i midten</string>
+  <string name="morphe_music_sound_studio_8d_reverse">Vend den anden vej</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">Smarte downloads</string>
   <string name="morphe_music_smart_downloads_screen_summary">Download automatisk de sange, du afspiller ofte</string>
@@ -1599,6 +1662,14 @@ Lagring
   <string name="morphe_music_ask_music_voice">Stemme</string>
   <string name="morphe_music_ask_music_voice_prompt">Spør om musik</string>
   <string name="morphe_music_ask_music_voice_unavailable">Stemmeindtastning er ikke tilgængelig</string>
+  <string name="morphe_music_ask_music_voice_listening">Lytter…</string>
+  <string name="morphe_music_ask_music_voice_stop">Stop</string>
+  <string name="morphe_music_ask_music_voice_no_match">Fangede det ikke. Prøv igen</string>
+  <string name="morphe_music_ask_music_voice_permission">Giv mikrofonen tilladelse til at tale med Ask Music</string>
+  <string name="morphe_music_ask_music_sound_badge">Lyd ændret</string>
+  <string name="morphe_music_ask_music_sound_undo">Fortryd</string>
+  <string name="morphe_music_ask_music_sound_undone">Lydændringer fortrydes</string>
+  <string name="morphe_music_ask_music_sound_nothing_to_undo">Intet at fortryde</string>
   <string name="morphe_music_ask_music_add_image">Tilføj billede</string>
   <string name="morphe_music_ask_music_remove_image">Fjern billede</string>
   <string name="morphe_music_ask_music_image_attached">Billede vedhæftet</string>

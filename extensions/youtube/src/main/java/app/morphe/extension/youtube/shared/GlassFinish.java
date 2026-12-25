@@ -26,11 +26,20 @@ public final class GlassFinish {
     private final Paint tintPaint = new Paint();
     private final Paint sheenPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint rimPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final boolean drawRim;
     /** The top and bottom of the shape the gradient was made for. */
     private float shaderTop = Float.NaN;
     private float shaderBottom = Float.NaN;
 
     public GlassFinish() {
+        this(true);
+    }
+
+    /**
+     * @param drawRim If the light rim around the shape is drawn.
+     */
+    public GlassFinish(boolean drawRim) {
+        this.drawRim = drawRim;
         rimPaint.setStyle(Paint.Style.STROKE);
         rimPaint.setColor(RIM_COLOR);
     }
@@ -68,8 +77,11 @@ public final class GlassFinish {
                     SHEEN_TOP_COLOR, Color.TRANSPARENT, Shader.TileMode.CLAMP));
         }
         sheenPaint.setAlpha(alpha);
-        rimPaint.setAlpha(Color.alpha(RIM_COLOR) * alpha / 255);
         canvas.drawRect(bounds, sheenPaint);
+        if (!drawRim) {
+            return;
+        }
+        rimPaint.setAlpha(Color.alpha(RIM_COLOR) * alpha / 255);
         // Half of the stroke is outside the shape, which the canvas is clipped to.
         rimPaint.setStrokeWidth(RIM_WIDTH_DP * density * 2);
         canvas.drawPath(shape, rimPaint);

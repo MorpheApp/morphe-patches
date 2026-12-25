@@ -19,9 +19,8 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
-import app.morphe.extension.shared.spoof.SpoofAppVersionPatch;
-import app.morphe.extension.youtube.patches.VersionCheckPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
+import app.morphe.extension.youtube.patches.spoof.SpoofAppVersionPatch;
 import app.morphe.extension.youtube.patches.utils.FlyoutUtils;
 import app.morphe.extension.youtube.settings.Settings;
 
@@ -29,10 +28,7 @@ import app.morphe.extension.youtube.settings.Settings;
 public class CopyVideoLinkButton {
     private static final boolean COPY_VIDEO_LINK_WITH_TIMESTAMP_BUTTON = Settings.COPY_VIDEO_LINK_WITH_TIMESTAMP_BUTTON.get();
 
-    private static final boolean USE_EXPERIMENTAL_ICONS = VersionCheckPatch.IS_20_31_OR_GREATER
-            && !SpoofAppVersionPatch.isSpoofingToLessThan("20.31.00");
-
-    public static final String COPY_ICON = USE_EXPERIMENTAL_ICONS
+    public static final String COPY_ICON = SpoofAppVersionPatch.HAS_EXPERIMENTAL_ICONS
             ? "yt_outline_experimental_copy_vd_theme_24"
             : "yt_outline_copy_black_24";
 
@@ -54,7 +50,7 @@ public class CopyVideoLinkButton {
 
             // Autoplay can start the next Short while the menu is open.
             // Empty if the Short of the menu is still loading.
-            final String menuVideoId = flyoutVideoId.isEmpty()
+            String menuVideoId = flyoutVideoId.isEmpty()
                     ? VideoInformation.getLoadedVideoId()
                     : flyoutVideoId;
 

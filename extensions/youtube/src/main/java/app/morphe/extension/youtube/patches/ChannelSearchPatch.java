@@ -61,6 +61,7 @@ import app.morphe.extension.youtube.patches.utils.requests.ChannelSearchRequest.
 import app.morphe.extension.youtube.patches.utils.requests.ChannelSearchRequest.ChannelSearchResult;
 import app.morphe.extension.youtube.patches.utils.requests.VideoDetailsRequest;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.shared.ChannelIds;
 
 @SuppressWarnings("unused")
 public final class ChannelSearchPatch {
@@ -203,8 +204,6 @@ public final class ChannelSearchPatch {
      */
     private static ResultMode lastResultMode = ResultMode.VIDEOS;
 
-    private static final int CHANNEL_ID_LENGTH = 24;
-
     private static final int POST_THUMBNAIL_SIZE = Dim.dp(68);
 
     /**
@@ -258,7 +257,7 @@ public final class ChannelSearchPatch {
             View button = channelSearchButtonRef.get();
             View originalParent = searchButtonParentRef.get();
             ImageView originalIcon = searchButtonViewRef.get();
-            final boolean visible = Settings.CHANNEL_SEARCH.get() && isChannelId(currentBrowseId);
+            final boolean visible = Settings.CHANNEL_SEARCH.get() && ChannelIds.isChannelId(currentBrowseId);
 
             View toolbarItem = originalParent;
             ViewGroup toolbar = null;
@@ -314,7 +313,7 @@ public final class ChannelSearchPatch {
             channelButton.setOnClickListener(view -> {
                 String channelId = currentBrowseId;
                 Activity activity = Utils.getActivity();
-                if (activity != null && isChannelId(channelId)) {
+                if (activity != null && ChannelIds.isChannelId(channelId)) {
                     SearchDialog.show(activity, str("morphe_channel_search_hint"),
                             query -> searchInChannel(activity, channelId, query));
                 }
@@ -833,7 +832,7 @@ public final class ChannelSearchPatch {
 
         int start = getStart(text, words, foldedText);
 
-        final String prefix = start > 0 ? "…" : "";
+        String prefix = start > 0 ? "…" : "";
         SpannableString snippet = new SpannableString(prefix + text.substring(start));
         String foldedSnippet = foldedText.substring(start);
         for (String word : words) {
@@ -882,9 +881,5 @@ public final class ChannelSearchPatch {
             builder.append(Character.toLowerCase(folded.charAt(i)));
         }
         return builder.toString();
-    }
-
-    private static boolean isChannelId(String browseId) {
-        return browseId.length() == CHANNEL_ID_LENGTH && browseId.startsWith("UC");
     }
 }

@@ -36,20 +36,8 @@ import app.morphe.extension.shared.ui.Dim;
 @SuppressWarnings({"unused", "deprecation"})
 public class ScreenInfoCategory extends PreferenceCategory {
 
-    public ScreenInfoCategory(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public ScreenInfoCategory(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
     public ScreenInfoCategory(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-
-    public ScreenInfoCategory(Context context) {
-        super(context);
     }
 
     public void showDialog(Context context, CharSequence title) {
@@ -66,7 +54,7 @@ public class ScreenInfoCategory extends PreferenceCategory {
         CustomDialog customDialog = new CustomDialog.Builder(context)
                 .setTitle(title)
                 .setOkButton()
-                .setNeutralButton(linkPreference == null ? null : str("gms_core_dialog_open_website_text"),
+                .setNeutralButton(linkPreference == null ? null : str("microg_dialog_open_website_text"),
                         linkPreference == null ? null : () -> linkPreference
                                 .getOnPreferenceClickListener().onPreferenceClick(linkPreference))
                 .build();

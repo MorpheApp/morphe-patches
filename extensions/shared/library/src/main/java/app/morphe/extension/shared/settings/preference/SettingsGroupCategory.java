@@ -27,18 +27,6 @@ public class SettingsGroupCategory extends TitledPreferenceCategory {
         super(context, attrs);
     }
 
-    public SettingsGroupCategory(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
-    public SettingsGroupCategory(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public SettingsGroupCategory(Context context) {
-        super(context);
-    }
-
     @Override
     protected View onCreateView(ViewGroup parent) {
         if (hideTitleWithoutIcons() && !screensShowIcons()) {

@@ -124,6 +124,8 @@ Ili kubadilisha aikoni kila mahali, patch tena na ubadilishe chaguo la patch la 
   <string name="morphe_spoof_video_streams_summary">"Hurekebisha matatizo ya uchezaji kwa watumiaji wengi kwa kuomba mkondo wa video unaoendana
 
 Ikiwa wewe ni mtumiaji wa YouTube Premium, mpangilio huu unaweza usihitajike"</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_spoof_video_streams_unavailable_summary">Ili kutumia kipengele hiki, zima \'Uigizaji wa mitiririko ya Morphe MicroG\'</string>
   <string name="morphe_spoof_video_streams_ai_hint">Inarekebisha video ambazo hazichezi, zinaendelea kupakia au buffering, au zinaonyesha hitilafu ya uchezaji au \'maudhui hayapatikani\'</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Hakuweza kupata mikondo yoyote ya kliyenti</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
@@ -186,14 +188,15 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_failed">Scriptlets za ukurasa wa tovuti zimeshindwa: %s</string>
+  <string name="morphe_spoof_video_streams_website_unusual_traffic">Google imezuia ukurasa wa mteja wa wavuti kwa trafiki isiyo ya kawaida (google.com/sorry). Hii siyo ukaguzi wa bot ya YouTube. Inatumia mteja mwingine</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Kuingia kwa \"Android VR\"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' inahitaji kuingia kando. Gusa hapa ili kuendelea</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Hivi sasa umeingia kwenye \'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Ili kutumia kipengele hiki, badilisha \'Mteja chaguo-msingi\' kuwa \'Android VR\'</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Inadhibitiwa na MicroG-RE
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Inadhibitiwa na MicroG
 
 Ili kutumia mtiririko wa zamani wa kuingia, zima 'Ingia kwenye programu za Google'"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Ingia kwenye \'Android VR\'</string>
@@ -202,7 +205,7 @@ Ili kutumia mtiririko wa zamani wa kuingia, zima 'Ingia kwenye programu za Googl
 Ili kuingia, bonyeza endelea hapa chini"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Toka</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Maelekezo</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Kodi ya uanzishaji: %s
 
 1. Gusa 'Fungua tovuti' hapa chini ili kufungua tovuti ya 'Unganisha kifaa'
@@ -367,29 +370,18 @@ Hata hivyo, hii pia itarekodi baadhi ya data za mtumiaji kama vile anwani yako y
   <!-- interaction.dialog.removeViewerDiscretionDialogPatch -->
   <string name="morphe_remove_viewer_discretion_dialog_title">Ondoa kisanduku cha tahadhari ya mtazamaji</string>
   <string name="morphe_remove_viewer_discretion_dialog_summary">Hii hairuhusu kupuuza kizuizi cha umri. Inakubali tu kiotomatiki</string>
-  <!-- misc.potoken.poTokenProviderPatch -->
-  <string name="morphe_potoken_provider_screen_title">Mtoa huduma wa PoToken</string>
-  <string name="morphe_potoken_provider_screen_summary">Sanidi mtoa huduma wa PoToken ili kuzuia matatizo ya uchezaji</string>
-  <string name="morphe_external_potoken_provider_title">Mtoa huduma wa PoToken wa nje</string>
-  <string name="morphe_external_potoken_provider_summary">"Hutatua matatizo ya uchezaji kwa kutumia minter ya nje ya PoToken (Ya majaribio)
-
-Ikiwa wewe ni mtumiaji wa YouTube Premium, mpangilio huu huenda usihitajike"</string>
-  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
-         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_unavailable_summary">"Hurekebisha matatizo ya uchezaji kwa kutumia minter ya PoToken ya nje (Majaribio)
-
-Ili kutumia kipengele hiki, zima 'Spoof video streams'"</string>
-  <string name="morphe_external_potoken_provider_user_dialog_message">Ikiwa haifanyi kazi, jaribu kufunga MicroG kwa lazima</string>
-  <string name="morphe_external_potoken_provider_settings_summary">Fungua mipangilio ya PotHelper</string>
-  <string name="morphe_external_potoken_provider_about_summary">"Kipengele hiki kwa sasa kiko katika hatua ya uundaji na huenda kisifanye kazi
-
-Gusa hapa kupakua PotHelper"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper haifanyi kazi tena</string>
+  <!-- misc.spoof.microGStreamSpoofingPatch -->
+  <string name="morphe_microg_stream_spoofing_title">Uigizaji wa mitiririko ya Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_entry_1">Imezimwa</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Ughushi wa ndani wa Morphe MicroG (unapendekezwa)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Ughushi wa API ya Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_unsupported_toast">Sasisha MicroG. Toleo lililosakinishwa halitumii uigizaji wa mitiririko</string>
+  <string name="morphe_microg_stream_spoofing_dialog_title">Uigizaji wa mitiririko ya Morphe MicroG haufanyi kazi</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_expired_dialog_message">"Tokeni iliyojengwa ndani ya toleo hili la PotHelper haifanyi kazi tena
+  <string name="morphe_microg_stream_spoofing_dialog_message">"Morphe MicroG haikuweza kupata kile kinachohitajika kucheza video
 
-Washa 'Ghushi mkondo wa video' ili kurekebisha uchezaji"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Washa</string>
+Washa 'Iga mitiririko ya video' ili kurekebisha uchezaji"</string>
+  <string name="morphe_microg_stream_spoofing_dialog_turn_on">Washa</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Ghushi toleo la programu</string>
   <string name="morphe_spoof_app_version_ai_hint">Rejesha mwonekano na mpangilio wa zamani wa programu</string>

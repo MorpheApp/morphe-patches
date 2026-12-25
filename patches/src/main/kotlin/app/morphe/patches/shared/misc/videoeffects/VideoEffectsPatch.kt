@@ -59,7 +59,7 @@ internal fun videoEffectsPatch(
 
     execute {
         if (!targetCompatible()) {
-            return@execute Logger.getLogger(this::class.java.name).warning(
+            return@execute Logger.getLogger(this::class.java.name).info(
                 "'Video effects' does not support older legacy app targets."
             )
         }

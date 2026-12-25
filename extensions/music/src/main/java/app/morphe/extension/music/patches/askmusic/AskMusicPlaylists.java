@@ -37,7 +37,9 @@ import app.morphe.extension.music.patches.musiclinks.MusicLinks;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.innertube.utils.InnertubeText;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.utils.JsonUtils;
 
 /**
  * Searches, plays, exports and syncs the songs of Ask Music.
@@ -93,9 +95,9 @@ final class AskMusicPlaylists {
         List<JSONObject> cards = new ArrayList<>();
         collectRenderers(results, "musicCardShelfRenderer", cards);
         for (JSONObject card : cards) {
-            JSONObject onTap = card.optJSONObject("onTap");
-            JSONObject watch = onTap == null ? null : onTap.optJSONObject("watchEndpoint");
-            addSearchHit(hits, watch, runsText(card.optJSONObject("title")), runsText(card.optJSONObject("subtitle")));
+            JSONObject watch = JsonUtils.findObject(card, "onTap", "watchEndpoint");
+            addSearchHit(hits, watch, InnertubeText.of(card.optJSONObject("title")).trim(),
+                    InnertubeText.of(card.optJSONObject("subtitle")).trim());
         }
 
         List<JSONObject> rows = new ArrayList<>();
@@ -122,18 +124,8 @@ final class AskMusicPlaylists {
     }
 
     private static String columnText(@Nullable JSONObject column) {
-        JSONObject renderer = column == null ? null : column.optJSONObject("musicResponsiveListItemFlexColumnRenderer");
-        return renderer == null ? "" : runsText(renderer.optJSONObject("text"));
-    }
-
-    private static String runsText(@Nullable JSONObject text) {
-        JSONArray runs = text == null ? null : text.optJSONArray("runs");
-        StringBuilder builder = new StringBuilder();
-        for (int i = 0; runs != null && i < runs.length(); i++) {
-            JSONObject run = runs.optJSONObject(i);
-            if (run != null) builder.append(run.optString("text"));
-        }
-        return builder.toString().trim();
+        JSONObject renderer = JsonUtils.findObject(column, "musicResponsiveListItemFlexColumnRenderer");
+        return renderer == null ? "" : InnertubeText.of(renderer.optJSONObject("text")).trim();
     }
 
     /**

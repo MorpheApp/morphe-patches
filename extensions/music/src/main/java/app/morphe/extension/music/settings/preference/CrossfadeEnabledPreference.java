@@ -19,6 +19,7 @@ import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import app.morphe.extension.shared.settings.preference.BooleanSettingPreference;
 import app.morphe.extension.shared.spoof.ClientType;
+import app.morphe.extension.shared.spoof.MicroGStreamSpoofingPatch.MicroGStreamSpoofing;
 import app.morphe.extension.shared.spoof.SpoofVideoStreamsPatch;
 import app.morphe.extension.shared.ui.CustomDialog;
 
@@ -37,17 +38,8 @@ public final class CrossfadeEnabledPreference extends BooleanSettingPreference {
      */
     static final ClientType CROSSFADE_CLIENT = ClientType.TV_SIMPLY;
 
-    public CrossfadeEnabledPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-    public CrossfadeEnabledPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
     public CrossfadeEnabledPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-    public CrossfadeEnabledPreference(Context context) {
-        super(context);
     }
 
     static boolean streamingSupportsCrossfade() {
@@ -58,6 +50,8 @@ public final class CrossfadeEnabledPreference extends BooleanSettingPreference {
      * Turns on Spoof video streams with the crossfade client. Both restart the app, as crossfade does.
      */
     static void applyCrossfadeStreaming() {
+        // Otherwise it turns Spoof video streams off again.
+        Settings.MICROG_STREAM_SPOOFING.save(MicroGStreamSpoofing.DISABLED);
         Settings.SPOOF_VIDEO_STREAMS.save(true);
         Settings.SPOOF_VIDEO_STREAMS_CLIENT_TYPE.save(CROSSFADE_CLIENT);
         Logger.printInfo(() -> "Crossfade: set Spoof video streams to " + CROSSFADE_CLIENT);
@@ -84,8 +78,8 @@ public final class CrossfadeEnabledPreference extends BooleanSettingPreference {
         }
 
         String message = str("morphe_music_crossfade_setup_dialog_message");
-        if (SharedYouTubeSettings.EXTERNAL_POTOKEN_PROVIDER.get()) {
-            message += "\n\n" + str("morphe_music_crossfade_setup_dialog_potoken");
+        if (!SharedYouTubeSettings.SPOOF_VIDEO_STREAMS.isAvailable()) {
+            message += "\n\n" + str("morphe_music_crossfade_setup_dialog_microg");
         }
         new CustomDialog.Builder(context)
                 .setTitle(str("morphe_music_crossfade_setup_dialog_title"))

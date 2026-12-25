@@ -377,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Ocultar a secção \"As pessoas também pesquisam por\"</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Oculta a secção \"As pessoas também pesquisam por\" dos resultados da pesquisa</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">Esconder publicações fixadas</string>
+  <string name="morphe_hide_pinned_posts_summary">Esconde publicações fixadas nos feeds do subreddit</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">Velocidade de reprodução de vídeo</string>
   <string name="morphe_video_playback_speed_controls_summary">Adiciona os controles de velocidade de reprodução do Reddit (0,5Ñ a 2Ñ) ao player de vídeo em tela cheia</string>
@@ -401,6 +404,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_feed_post_subreddit_icon_summary">Oculta o ícone do subreddit no cabeçalho das publicações nos feeds</string>
   <string name="morphe_hide_feed_post_mod_badge_title">Ocultar emblemas de mod nos feeds</string>
   <string name="morphe_hide_feed_post_mod_badge_summary">Oculta emblemas de moderador e administrador no cabeçalho das publicações nos feeds</string>
+  <string name="morphe_hide_feed_post_menu_button_title">Ocultar botões de menu nos feeds</string>
+  <string name="morphe_hide_feed_post_menu_button_summary">Oculta o botõo de menu (três pontos) de postagens nos feeds. Postagens abertas ainda mostram seu botõo de menu</string>
   <string name="morphe_hide_feed_post_header_title">Ocultar cabeçalho da publicação nos feeds de subreddit</string>
   <string name="morphe_hide_feed_post_header_summary">Oculta todo o cabeçalho, incluindo o botão de menu, de publicações que mostram o autor, como nos feeds de subreddit</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
@@ -454,6 +459,9 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Desativar janela pop-up de captura de ecrã</string>
   <string name="morphe_disable_screenshot_popup_summary">Desativa a janela pop-up que aparece ao tirar uma captura de ecrã</string>
+  <!-- layout.search.hideSearchBarLogoPatch -->
+  <string name="morphe_hide_search_bar_logo_title">Ocultar logotipo da barra de pesquisa</string>
+  <string name="morphe_hide_search_bar_logo_summary">Oculta o logotipo do Reddit na barra de pesquisa</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Mostrar Feeds Personalizados como sua própria linha</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Move os Feeds Personalizados de Comunidades para sua própria linha acima de Favoritos</string>
@@ -469,6 +477,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">Ocultar estante \"Reddit Pro\"</string>
   <string name="morphe_hide_resources_shelf_title">Ocultar prateleira de Recursos</string>
   <string name="morphe_hide_start_a_community_shelf_title">Ocultar prateleira \"Criar uma comunidade\"</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">Limite de comunidades visitadas recentemente</string>
+  <string name="morphe_recently_visited_limit_summary">Escolha quantas comunidades manter (%1$s–%2$s). Se diminuir o limite, o Reddit removerá as entradas mais antigas na próxima vez que visitar uma comunidade</string>
+  <string name="morphe_recently_visited_limit_invalid">Introduza um número inteiro de %1$s a %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Mostrar definições do Morphe</string>
   <string name="morphe_settings_in_sidebar_summary">Mostra as definições do Morphe no topo da barra lateral</string>

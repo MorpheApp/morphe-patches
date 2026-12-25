@@ -124,6 +124,8 @@ Ikooni kõikjal muutmiseks rakendage pätš uuesti ja muutke pätsi valikut \"Ra
   <string name="morphe_spoof_video_streams_summary">"Parandab esituseprobleeme enamiku kasutajate jaoks, pärides ühilduvat videovooli
 
 Kui olete YouTube Premium kasutaja, ei pruugi seda seadet olla vajalik"</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_spoof_video_streams_unavailable_summary">Selle funktsiooni kasutamiseks lülita välja \"Morphe MicroG voogude võltsimine\"</string>
   <string name="morphe_spoof_video_streams_ai_hint">Parandab videoid, mis ei mängi, jäävad pidevasti laadima või puhverisse või kuvavad taasestusviga või teadet \"sisu pole saadaval\"</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Kliendivideovoolude hankimine ebaõnnestus</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
@@ -153,7 +155,7 @@ Puudutage OK, et avada Android System WebView."</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">Kasuta QuackJS-i</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Kasuta deobfuskatsiooni jaoks yt-dlp-ejs-i (WebView) asemel QuackJS-i</string>
   <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScripti mootori skriptletid</string>
-  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"JavaScripti kood, mis käivitatakse WebView'i (V8) JavaScripti mootoris enne mängija JavaScripti laadimist
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"JavaScripti kood, mis käivitatakse WebView'i (V8) JavaScripti mootoris enne pleier JavaScripti laadimist
 
 Mootor desobfusteerib ainult nende klientide videovoolid, kellel seda on vaja"</string>
   <!-- Translate only the lines that start with //, the other lines are code. -->
@@ -186,23 +188,24 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_failed">Veebilehe skriptletid ebaõnnestusid: %s</string>
+  <string name="morphe_spoof_video_streams_website_unusual_traffic">Google blokkeeris veebikliendi lehe ebatavase liikluse tõttu (google.com/sorry). See ei ole YouTube\'i boti kontroll. Kasutatakse teist klienti</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\"Android VR\" sisselogimine</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' nõuab eraldi sisselogimist. Jätkamiseks puudutage siin</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Hetkel sisse logitud \'Android VR\'-i</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Selle funktsiooni kasutamiseks muutke \"Vaikimisi klient\" väärtuseks \"Android VR\"</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Juhib MicroG-RE
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Haldab MicroG
 
-Vanema sisselogimise meetodi kasutamiseks keelage \"Logi sisse Google'i rakendustesse\""</string>
+Pärandsisselogimisvoog kasutamiseks keelake valik \"Logi sisse Google'i rakendustesse\""</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Logige sisse kontole \"Android VR\"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Kontole \"Android VR\" sisselogimine võib mõne kasutaja puhul parandada taastoetamise probleeme
 
 Sisselogimiseks vajutage allpool jätkamist"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Logi välja</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Juhendid</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Aktiveerimiskood: %s
 
 1. Puudutage allpool nuppu \"Ava veebisait\", et avada veebisait \"Seadme ühendamine\"
@@ -367,29 +370,18 @@ Kuid see logib ka mõningaid kasutajandmeid, näiteks teie IP-aadressi"</string>
   <!-- interaction.dialog.removeViewerDiscretionDialogPatch -->
   <string name="morphe_remove_viewer_discretion_dialog_title">Eemalda vaataja hoiatuse dialoog</string>
   <string name="morphe_remove_viewer_discretion_dialog_summary">See ei tee vanusepiirangust erandi. See lihtsalt nõustub sellega automaatselt</string>
-  <!-- misc.potoken.poTokenProviderPatch -->
-  <string name="morphe_potoken_provider_screen_title">PoTokeni pakkuja</string>
-  <string name="morphe_potoken_provider_screen_summary">Konfigureerige PoTokeni pakkujat, et vältida taasestamise probleeme</string>
-  <string name="morphe_external_potoken_provider_title">Väline PoTokeni pakkuja</string>
-  <string name="morphe_external_potoken_provider_summary">"Parandab esituse probleeme, kasutades välist PoTokeni loojat (eksperimentaalne)
-
-Kui olete YouTube Premiumi kasutaja, ei pruu see seade olla vajalik"</string>
-  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
-         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_unavailable_summary">"Parandab taasesitusega seotud probleeme, kasutades välist PoTokeni generaatorit (eksperimentaalne)
-
-Selle funktsiooni kasutamiseks lülitage välja \"Videovoogude imiteerimine\""</string>
-  <string name="morphe_external_potoken_provider_user_dialog_message">Kui see ei toimi, proovige MicroG-d jõuvalt sulgeda</string>
-  <string name="morphe_external_potoken_provider_settings_summary">Ava PotHelperi seaded</string>
-  <string name="morphe_external_potoken_provider_about_summary">"See funktsioon on hetkel arendamisel ja ei pruugida töötada
-
-Puudutage siia, et alla laadida PotHelper"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper ei tööta enam</string>
+  <!-- misc.spoof.microGStreamSpoofingPatch -->
+  <string name="morphe_microg_stream_spoofing_title">Morphe MicroG voogude võltsimine</string>
+  <string name="morphe_microg_stream_spoofing_entry_1">Keelatud</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG kohalik spoofing (soovitatav)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Morphe MicroG API-i spoofing</string>
+  <string name="morphe_microg_stream_spoofing_unsupported_toast">Uuenda MicroG-d. Paigaldatud versioon ei toeta voogude võltsimist</string>
+  <string name="morphe_microg_stream_spoofing_dialog_title">Morphe MicroG voogude võltsimine ei tööta</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_expired_dialog_message">"Selles PotHelperi versioonis sisseehitatud token ei tööta enam
+  <string name="morphe_microg_stream_spoofing_dialog_message">"Morphe MicroG ei saanud videote esitamiseks vajalikke andmeid
 
-Esituse parandamiseks lülitage sisse 'Videovoogude imiteerimine'"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Lülita sisse</string>
+Taasesituse parandamiseks lülita sisse \"Videovoogude võltsimine\""</string>
+  <string name="morphe_microg_stream_spoofing_dialog_turn_on">Lülita sisse</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Imiteeri rakenduse versiooni</string>
   <string name="morphe_spoof_app_version_ai_hint">Taasta rakenduse vanem välimus ja paigutus</string>

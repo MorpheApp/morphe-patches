@@ -10,24 +10,20 @@ package app.morphe.extension.reddit.settings.preference;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
-import android.preference.Preference;
-import android.preference.PreferenceManager;
 
 import app.morphe.extension.reddit.patches.ThemeColorPreset;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
-import app.morphe.extension.shared.settings.preference.SettingsChangeListener;
+import app.morphe.extension.shared.settings.preference.SelfUpdatingPreference;
 
 /**
  * Sets the theme background and accent settings to Material You colors from the wallpaper.
  */
 @SuppressWarnings("deprecation")
-public final class ThemeWallpaperPreference extends Preference {
+public final class ThemeWallpaperPreference extends SelfUpdatingPreference {
 
     private static final String KEY = "morphe_theme_wallpaper";
-
-    private final SettingsChangeListener listener = new SettingsChangeListener(this::updateSummary);
 
     public ThemeWallpaperPreference(Context context) {
         super(context);
@@ -35,19 +31,6 @@ public final class ThemeWallpaperPreference extends Preference {
         setKey(KEY);
         setTitle(str(KEY + "_title"));
         setPersistent(false);
-    }
-
-    @Override
-    protected void onAttachedToHierarchy(PreferenceManager preferenceManager) {
-        super.onAttachedToHierarchy(preferenceManager);
-        updateSummary();
-        listener.register();
-    }
-
-    @Override
-    protected void onPrepareForRemoval() {
-        super.onPrepareForRemoval();
-        listener.unregister();
     }
 
     @Override
@@ -63,7 +46,8 @@ public final class ThemeWallpaperPreference extends Preference {
         }
     }
 
-    private void updateSummary() {
+    @Override
+    protected void updateUI() {
         setSummary(str(ThemeColorPreset.WALLPAPER.matches() ? KEY + "_summary_on" : KEY + "_summary_off"));
     }
 }

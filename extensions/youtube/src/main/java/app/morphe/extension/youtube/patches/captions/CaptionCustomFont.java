@@ -25,11 +25,10 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.ByteBuffer;
 import java.lang.ref.WeakReference;
-import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Random;
@@ -38,7 +37,8 @@ import java.util.regex.Pattern;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.settings.preference.CustomFontFilePreference;
+import app.morphe.extension.shared.utils.DocumentPicker;
+import app.morphe.extension.shared.utils.Folders;
 
 /** Local font library shared by the caption appearance profiles, independent of the app font. */
 public final class CaptionCustomFont {
@@ -98,9 +98,8 @@ public final class CaptionCustomFont {
 
     static Map<Integer, Entry> readEntries(File directory) {
         Map<Integer, Entry> result = new LinkedHashMap<>();
-        File[] files = directory.listFiles();
-        if (files == null) return result;
-        Arrays.sort(files, Comparator.comparingLong(File::lastModified).thenComparing(File::getName));
+        List<File> files = new ArrayList<>(Folders.list(directory));
+        files.sort(Comparator.comparingLong(File::lastModified).thenComparing(File::getName));
         for (File file : files) {
             // Temporary imports and unrelated files are not font options.
             Matcher matcher = ENTRY_NAME.matcher(file.getName());
@@ -194,10 +193,8 @@ public final class CaptionCustomFont {
         if (!isSupported()) return IMPORT_FAILED;
         File temp = null;
         try {
-            String name = CustomFontFilePreference.getFileName(context, uri);
-            if (name == null) return IMPORT_FAILED;
-            String lower = name.toLowerCase(Locale.ROOT);
-            if (!lower.endsWith(".ttf") && !lower.endsWith(".otf")) return IMPORT_FAILED;
+            String name = DocumentPicker.getFileName(context, uri);
+            if (!DocumentPicker.isFontFileName(name)) return IMPORT_FAILED;
             File directory = new File(context.getFilesDir(), DIRECTORY);
             if (!directory.isDirectory() && !directory.mkdirs()) {
                 Logger.printException(() -> "Could not create caption font directory");

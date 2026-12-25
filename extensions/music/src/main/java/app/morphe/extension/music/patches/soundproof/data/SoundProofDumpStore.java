@@ -19,6 +19,7 @@ import java.util.concurrent.TimeUnit;
 
 import app.morphe.extension.music.patches.soundproof.domain.ArtistDirectory;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.utils.StreamUtils;
 
 /**
  * Keeps a local copy of the SoundProof database and refreshes it once a day.
@@ -92,18 +93,10 @@ public final class SoundProofDumpStore {
                 throw new IOException("SoundProof dump download failed: HTTP " + responseCode);
             }
             try (InputStream body = connection.getInputStream(); OutputStream output = new FileOutputStream(target)) {
-                copy(body, output);
+                StreamUtils.copy(body, output);
             }
         } finally {
             connection.disconnect();
-        }
-    }
-
-    private static void copy(InputStream input, OutputStream output) throws IOException {
-        byte[] buffer = new byte[16 * 1024];
-        int read;
-        while ((read = input.read(buffer)) != -1) {
-            output.write(buffer, 0, read);
         }
     }
 }

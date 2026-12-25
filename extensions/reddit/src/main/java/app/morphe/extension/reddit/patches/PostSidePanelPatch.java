@@ -43,6 +43,8 @@ import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.ui.AfterAttached;
+import app.morphe.extension.shared.ui.AfterDetached;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.ViewDirection;
 
@@ -585,11 +587,7 @@ public final class PostSidePanelPatch {
         if (window != null) {
             final boolean lightStatusBar = isLightStatusBar(window);
             // The feed stays attached behind the sheet, so it does not restore the icon color that the post changed.
-            root.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
-                @Override
-                public void onViewAttachedToWindow(@NonNull View v) {
-                }
-
+            root.addOnAttachStateChangeListener(new AfterDetached() {
                 @Override
                 public void onViewDetachedFromWindow(@NonNull View v) {
                     v.removeOnAttachStateChangeListener(this);
@@ -603,15 +601,11 @@ public final class PostSidePanelPatch {
         if (root.isAttachedToWindow()) {
             applyBottomSheetTopGap(root, sheet, topGap);
         } else {
-            root.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+            root.addOnAttachStateChangeListener(new AfterAttached() {
                 @Override
                 public void onViewAttachedToWindow(@NonNull View v) {
                     v.removeOnAttachStateChangeListener(this);
                     applyBottomSheetTopGap(v, sheet, topGap);
-                }
-
-                @Override
-                public void onViewDetachedFromWindow(@NonNull View v) {
                 }
             });
         }

@@ -13,14 +13,13 @@ import org.json.JSONArray;
 import org.json.JSONException;
 
 import java.io.File;
-import java.io.FileOutputStream;
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.utils.AtomicFiles;
 
 /**
  * JSON array file in the no backup files directory, so it is never sent anywhere.
@@ -48,7 +47,7 @@ final class GhostJsonFile {
             return new JSONArray();
         }
         try {
-            return new JSONArray(new String(new AtomicFile(file).readFully(), StandardCharsets.UTF_8));
+            return new JSONArray(AtomicFiles.readText(new AtomicFile(file)));
         } catch (IOException | JSONException ex) {
             Logger.printException(() -> "Could not read " + fileName, ex);
             return new JSONArray();
@@ -59,22 +58,16 @@ final class GhostJsonFile {
      * Saves the array in the background, or deletes the file if the array is empty.
      */
     void writeAsync(JSONArray array) {
-        byte[] data = array.toString().getBytes(StandardCharsets.UTF_8);
+        String json = array.toString();
         ioExecutor.execute(() -> {
             AtomicFile file = new AtomicFile(getFile());
             if (array.length() == 0) {
                 file.delete();
                 return;
             }
-            FileOutputStream stream = null;
             try {
-                stream = file.startWrite();
-                stream.write(data);
-                file.finishWrite(stream);
+                AtomicFiles.writeText(file, json);
             } catch (IOException ex) {
-                if (stream != null) {
-                    file.failWrite(stream);
-                }
                 Logger.printException(() -> "Could not save " + fileName, ex);
             }
         });

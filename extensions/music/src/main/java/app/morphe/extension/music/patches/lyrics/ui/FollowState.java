@@ -36,10 +36,6 @@ final class FollowState {
         lastScrollTarget = -1;
     }
 
-    boolean isDraggingScroll() {
-        return draggingScroll;
-    }
-
     void setDraggingScroll(boolean draggingScroll) {
         this.draggingScroll = draggingScroll;
     }

@@ -28,23 +28,8 @@ import app.morphe.extension.shared.ui.CustomDialog;
 @SuppressWarnings({"unused", "deprecation"})
 public class SponsorBlockPrivateUserIdPreference extends ResettableEditTextPreference {
 
-    public SponsorBlockPrivateUserIdPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-        installChangeListener();
-    }
-
-    public SponsorBlockPrivateUserIdPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-        installChangeListener();
-    }
-
     public SponsorBlockPrivateUserIdPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        installChangeListener();
-    }
-
-    public SponsorBlockPrivateUserIdPreference(Context context) {
-        super(context);
         installChangeListener();
     }
 

@@ -52,7 +52,7 @@ val roundedPostCardsPatch = patch(
     execute {
         // composePatch adds Modifier.patch_clip and newRoundedCornerShape only with 2026.40.0 and newer.
         if (!is_2026_40_0_or_greater) {
-            return@execute Logger.getLogger(this::class.java.name).warning(
+            return@execute Logger.getLogger(this::class.java.name).info(
                 "'Rounded post cards' does not work with Reddit 2026.39.0 and earlier"
             )
         }
@@ -75,7 +75,7 @@ val roundedPostCardsPatch = patch(
                 addInstructions(
                     cardIndex + 1,
                     """
-                        invoke-static/range { v$cardRegister .. v$cardRegister }, $EXTENSION_CLASS->clipCard(Ljava/lang/Object;)Ljava/lang/Object;
+                        invoke-static { v$cardRegister }, $EXTENSION_CLASS->clipCard(Ljava/lang/Object;)Ljava/lang/Object;
                         move-result-object v$cardRegister
                         check-cast v$cardRegister, ${backgroundCall.returnType}
                     """
@@ -84,10 +84,10 @@ val roundedPostCardsPatch = patch(
                 addInstructionsAtControlFlowLabel(
                     backgroundMatch.index,
                     """
-                        invoke-static/range { v$modifierRegister .. v$modifierRegister }, $EXTENSION_CLASS->getOuterModifier(Ljava/lang/Object;)Ljava/lang/Object;
+                        invoke-static { v$modifierRegister }, $EXTENSION_CLASS->getOuterModifier(Ljava/lang/Object;)Ljava/lang/Object;
                         move-result-object v$modifierRegister
                         check-cast v$modifierRegister, ${backgroundCall.parameterTypes[0]}
-                        invoke-static/range { v$shapeRegister .. v$shapeRegister }, $EXTENSION_CLASS->getCardShape(Ljava/lang/Object;)Ljava/lang/Object;
+                        invoke-static { v$shapeRegister }, $EXTENSION_CLASS->getCardShape(Ljava/lang/Object;)Ljava/lang/Object;
                         move-result-object v$shapeRegister
                         check-cast v$shapeRegister, ${backgroundCall.parameterTypes[2]}
                         invoke-static/range { v$colorRegister .. v${colorRegister + 1} }, $EXTENSION_CLASS->getCardColor(J)J
@@ -117,7 +117,7 @@ val roundedPostCardsPatch = patch(
                 addInstructionsAtControlFlowLabel(
                     columnMatch.index,
                     """
-                        invoke-static/range { v$modifierRegister .. v$modifierRegister }, $EXTENSION_CLASS->getFeedListModifier(Ljava/lang/Object;)Ljava/lang/Object;
+                        invoke-static { v$modifierRegister }, $EXTENSION_CLASS->getFeedListModifier(Ljava/lang/Object;)Ljava/lang/Object;
                         move-result-object v$modifierRegister
                         check-cast v$modifierRegister, ${columnMatch.methodReference.parameterTypes[0]}
                     """
@@ -128,7 +128,7 @@ val roundedPostCardsPatch = patch(
 
                 addInstruction(
                     feedTypeIndex + 1,
-                    "invoke-static/range { v$feedTypeRegister .. v$feedTypeRegister }, " +
+                    "invoke-static { v$feedTypeRegister }, " +
                         "$EXTENSION_CLASS->setFeedListType(Ljava/lang/Enum;)V"
                 )
             }

@@ -45,9 +45,6 @@ public final class AiProtocolDetector {
             @Nullable String suggestedModel,
             String reason
     ) {
-        public boolean uncertain() {
-            return !locked || confidence != Confidence.HIGH;
-        }
     }
 
     /** Result of a test/save probe. */
@@ -154,7 +151,7 @@ public final class AiProtocolDetector {
         String preferredError = null;
 
         for (AiProtocol candidate : candidates) {
-            String error = probe(endpoint.withProtocol(candidate), candidate);
+            String error = OpenAIClient.validationError(endpoint.withProtocol(candidate));
             if (error == null) {
                 boolean locked = urlLocked && candidate == preferred;
                 Confidence confidence = locked ? Confidence.HIGH : Confidence.MEDIUM;
@@ -169,18 +166,8 @@ public final class AiProtocolDetector {
 
         // Keep uncertainty on failure; do not silently switch protocol. Show why the
         // protocol the URL/feature pointed at failed, not which probe happened to run last.
-        final String reportedError = preferredError != null ? preferredError : lastError;
+        String reportedError = preferredError != null ? preferredError : lastError;
         return ValidationResult.failure(reportedError, preferred, urlLocked, urlConfidence, urlReason);
-    }
-
-    private static String probe(Endpoint endpoint, AiProtocol protocol) {
-        return switch (protocol) {
-            case OPENAI_COMPATIBLE -> OpenAIClient.validationError(endpoint);
-            case GEMINI -> GeminiNativeClient.validationError(
-                    endpoint.baseUrl(), endpoint.apiToken(), endpoint.model(), endpoint.reasoningEffort());
-            case ANTHROPIC -> AnthropicNativeClient.validationError(
-                    endpoint.baseUrl(), endpoint.apiToken(), endpoint.model(), endpoint.reasoningEffort());
-        };
     }
 
     private static ProtocolGuess guess(AiProtocol protocol, boolean locked, Confidence confidence,

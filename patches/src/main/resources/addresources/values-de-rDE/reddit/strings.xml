@@ -377,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Abschnitt „Andere suchten auch nach“ ausblenden</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Blendet den Abschnitt „Andere suchten auch nach“ aus den Suchergebnissen aus</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">Angeheftete Beiträge ausblenden</string>
+  <string name="morphe_hide_pinned_posts_summary">Blendet angeheftete Beiträge in Subreddit-Feeds aus</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">Video-Wiedergabegeschwindigkeit</string>
   <string name="morphe_video_playback_speed_controls_summary">Fügt die Wiedergabegeschwindigkeitssteuerung von Reddit (0,5× bis 2×) zum Vollbild-Videoplayer hinzu</string>
@@ -401,6 +404,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_feed_post_subreddit_icon_summary">Blendet das Subreddit-Icon im Header von Beiträgen in den Feeds aus</string>
   <string name="morphe_hide_feed_post_mod_badge_title">Mod-Badges in Feeds ausblenden</string>
   <string name="morphe_hide_feed_post_mod_badge_summary">Blendet Moderator- und Admin-Badges im Header von Beiträgen in den Feeds aus</string>
+  <string name="morphe_hide_feed_post_menu_button_title">Menüschaltflächen in Feeds ausblenden</string>
+  <string name="morphe_hide_feed_post_menu_button_summary">Blendet die Menüschaltfläche (drei Punkte) von Beiträgen in den Feeds aus. Geöffnete Beiträge zeigen ihre Menüschaltfläche weiterhin an</string>
   <string name="morphe_hide_feed_post_header_title">Post-Header in Subreddit-Feeds ausblenden</string>
   <string name="morphe_hide_feed_post_header_summary">Blendet den gesamten Header, einschließlich der Menüschaltfläche, von Posts aus, die den Autor anzeigen, wie z. B. in Subreddit-Feeds</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
@@ -454,6 +459,9 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Screenshot-Pop-up deaktivieren</string>
   <string name="morphe_disable_screenshot_popup_summary">Deaktiviert das Pop-up bei einem Screenshot</string>
+  <!-- layout.search.hideSearchBarLogoPatch -->
+  <string name="morphe_hide_search_bar_logo_title">Suchleisten-Logo ausblenden</string>
+  <string name="morphe_hide_search_bar_logo_summary">Blendet das Reddit-Logo in der Suchleiste aus</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Benutzerdefinierte Feeds als eigene Zeile anzeigen</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Verschiebt benutzerdefinierte Feeds aus den Communities in eine eigene Zeile über den Favoriten</string>
@@ -469,6 +477,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">\"Reddit Pro\"-Bereich ausblenden</string>
   <string name="morphe_hide_resources_shelf_title">\"Ressourcen\"-Bereich ausblenden</string>
   <string name="morphe_hide_start_a_community_shelf_title">\"Community gründen\"-Bereich ausblenden</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">Limit für kürzlich besuchte Communities</string>
+  <string name="morphe_recently_visited_limit_summary">Wähle aus, wie viele Communities beibehalten werden sollen (%1$s–%2$s). Wenn du das Limit senkst, entfernt Reddit ältere Einträge, wenn du das nächste Mal eine Community besuchst</string>
+  <string name="morphe_recently_visited_limit_invalid">Gib eine ganze Zahl von %1$s bis %2$s ein</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Morphe-Einstellungen anzeigen</string>
   <string name="morphe_settings_in_sidebar_summary">Zeigt die Morphe-Einstellungen oben in der Seitenleiste an</string>

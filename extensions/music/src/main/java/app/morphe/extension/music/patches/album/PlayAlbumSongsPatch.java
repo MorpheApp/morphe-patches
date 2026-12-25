@@ -12,7 +12,6 @@ import android.util.Base64;
 
 import androidx.annotation.Nullable;
 
-import java.io.ByteArrayOutputStream;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -23,6 +22,7 @@ import java.util.function.BiFunction;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.innertube.utils.ProtoWriter;
 import app.morphe.extension.shared.patches.BaseVideoInformation;
 import app.morphe.extension.shared.patches.OfflineVideoExporter;
 
@@ -403,7 +403,7 @@ public final class PlayAlbumSongsPatch {
         final long timeout = Utils.isCurrentlyOnMainThread() ? 0 : MAX_MILLISECONDS_TO_WAIT_FOR_SONGS;
         Map<String, byte[]> songs = AlbumRequests.getSongs(songVideoIds, timeout);
 
-        ByteArrayOutputStream out = new ByteArrayOutputStream(panel.length);
+        ProtoWriter out = new ProtoWriter(panel.length);
         int[] replaced = {0};
         boolean changed = isSavedQueue;
         int nextEntry = 0;
@@ -415,7 +415,7 @@ public final class PlayAlbumSongsPatch {
             if (entry == null) {
                 AlbumProto.writeRaw(out, panel, field);
             } else {
-                AlbumProto.writeBytes(out, field.number, entry);
+                out.writeBytes(field.number, entry);
                 changed = true;
             }
         }
@@ -567,10 +567,10 @@ public final class PlayAlbumSongsPatch {
         // The entry with only its video renderer replaced.
         AlbumProto.Field field = entry.field();
         AlbumProto.Field rendererField = entry.rendererField();
-        ByteArrayOutputStream out = new ByteArrayOutputStream(field.end - field.valueStart + rewritten.length);
-        out.write(panel, field.valueStart, rendererField.start - field.valueStart);
-        AlbumProto.writeBytes(out, rendererField.number, rewritten);
-        out.write(panel, rendererField.end, field.end - rendererField.end);
+        ProtoWriter out = new ProtoWriter(field.end - field.valueStart + rewritten.length);
+        out.writeRaw(panel, field.valueStart, rendererField.start - field.valueStart);
+        out.writeBytes(rendererField.number, rewritten);
+        out.writeRaw(panel, rendererField.end, field.end - rendererField.end);
         return out.toByteArray();
     }
 
@@ -579,14 +579,14 @@ public final class PlayAlbumSongsPatch {
      */
     private static byte[] songEntry(byte[] videoRenderer, @Nullable byte[] videoWatchEndpoint,
                                     byte[] songRenderer) {
-        ByteArrayOutputStream out = new ByteArrayOutputStream(songRenderer.length);
+        ProtoWriter out = new ProtoWriter(songRenderer.length);
         for (AlbumProto.Field field : AlbumProto.parse(songRenderer)) {
             if (field.number == RENDERER_SELECTED_FIELD
                     || field.number == RENDERER_PLAYLIST_SET_VIDEO_ID_FIELD) {
                 continue;
             }
             if (field.number == RENDERER_NAVIGATION_ENDPOINT_FIELD && field.isMessage()) {
-                AlbumProto.writeBytes(out, field.number,
+                out.writeBytes(field.number,
                         withAlbumPlace(AlbumProto.value(songRenderer, field), videoWatchEndpoint));
             } else {
                 AlbumProto.writeRaw(out, songRenderer, field);
@@ -606,14 +606,14 @@ public final class PlayAlbumSongsPatch {
      *         album.
      */
     private static byte[] withAlbumPlace(byte[] songNavigationEndpoint, @Nullable byte[] videoWatchEndpoint) {
-        ByteArrayOutputStream out = new ByteArrayOutputStream(songNavigationEndpoint.length);
+        ProtoWriter out = new ProtoWriter(songNavigationEndpoint.length);
         for (AlbumProto.Field field : AlbumProto.parse(songNavigationEndpoint)) {
             if (field.number != WATCH_ENDPOINT_FIELD || !field.isMessage() || videoWatchEndpoint == null) {
                 AlbumProto.writeRaw(out, songNavigationEndpoint, field);
                 continue;
             }
             byte[] songWatchEndpoint = AlbumProto.value(songNavigationEndpoint, field);
-            ByteArrayOutputStream endpoint = new ByteArrayOutputStream(songWatchEndpoint.length);
+            ProtoWriter endpoint = new ProtoWriter(songWatchEndpoint.length);
             for (AlbumProto.Field endpointField : AlbumProto.parse(songWatchEndpoint)) {
                 if (!isAlbumField(endpointField.number)) {
                     AlbumProto.writeRaw(endpoint, songWatchEndpoint, endpointField);
@@ -624,7 +624,7 @@ public final class PlayAlbumSongsPatch {
                     AlbumProto.writeRaw(endpoint, videoWatchEndpoint, endpointField);
                 }
             }
-            AlbumProto.writeBytes(out, field.number, endpoint.toByteArray());
+            out.writeMessage(field.number, endpoint);
         }
         return out.toByteArray();
     }
@@ -677,12 +677,12 @@ public final class PlayAlbumSongsPatch {
      * @return The watch endpoint with the song in place of the music video.
      */
     private static byte[] songWatchEndpoint(byte[] watchEndpoint, TrackSong track) {
-        ByteArrayOutputStream out = new ByteArrayOutputStream(watchEndpoint.length);
+        ProtoWriter out = new ProtoWriter(watchEndpoint.length);
         boolean hasEntryId = false;
         for (AlbumProto.Field field : AlbumProto.parse(watchEndpoint)) {
             switch (field.number) {
                 case WATCH_ENDPOINT_VIDEO_ID_FIELD ->
-                        AlbumProto.writeString(out, field.number, track.songVideoId());
+                        out.writeString(field.number, track.songVideoId());
                 case WATCH_ENDPOINT_PLAYLIST_SET_VIDEO_ID_FIELD -> {
                     hasEntryId = true;
                     AlbumProto.writeRaw(out, watchEndpoint, field);
@@ -690,37 +690,37 @@ public final class PlayAlbumSongsPatch {
                 // The streams it prefetches are the ones of the music video.
                 case WATCH_ENDPOINT_ONESIE_CONFIG_FIELD -> {
                 }
-                case WATCH_ENDPOINT_PARAMS_FIELD -> AlbumProto.writeString(out, field.number,
+                case WATCH_ENDPOINT_PARAMS_FIELD -> out.writeString(field.number,
                         withoutSongVideoId(AlbumProto.stringField(watchEndpoint, field.number)));
-                case WATCH_ENDPOINT_MUSIC_SUPPORTED_CONFIGS_FIELD -> AlbumProto.writeBytes(out, field.number,
+                case WATCH_ENDPOINT_MUSIC_SUPPORTED_CONFIGS_FIELD -> out.writeBytes(field.number,
                         withSongVideoType(AlbumProto.value(watchEndpoint, field)));
                 default -> AlbumProto.writeRaw(out, watchEndpoint, field);
             }
         }
         // The server names the entry of the track in its answer only if the request names it.
         if (!hasEntryId && !track.entryId().isEmpty()) {
-            AlbumProto.writeString(out, WATCH_ENDPOINT_PLAYLIST_SET_VIDEO_ID_FIELD, track.entryId());
+            out.writeString(WATCH_ENDPOINT_PLAYLIST_SET_VIDEO_ID_FIELD, track.entryId());
         }
         return out.toByteArray();
     }
 
     private static byte[] withSongVideoType(byte[] musicSupportedConfigs) {
-        ByteArrayOutputStream out = new ByteArrayOutputStream(musicSupportedConfigs.length);
+        ProtoWriter out = new ProtoWriter(musicSupportedConfigs.length);
         for (AlbumProto.Field field : AlbumProto.parse(musicSupportedConfigs)) {
             if (field.number != MUSIC_SUPPORTED_CONFIGS_MUSIC_CONFIG_FIELD || !field.isMessage()) {
                 AlbumProto.writeRaw(out, musicSupportedConfigs, field);
                 continue;
             }
             byte[] musicConfig = AlbumProto.value(musicSupportedConfigs, field);
-            ByteArrayOutputStream config = new ByteArrayOutputStream(musicConfig.length);
+            ProtoWriter config = new ProtoWriter(musicConfig.length);
             for (AlbumProto.Field configField : AlbumProto.parse(musicConfig)) {
                 if (configField.number == MUSIC_CONFIG_VIDEO_TYPE_FIELD) {
-                    AlbumProto.writeVarintField(config, configField.number, MUSIC_VIDEO_TYPE_ATV);
+                    config.writeVarint(configField.number, MUSIC_VIDEO_TYPE_ATV);
                 } else {
                     AlbumProto.writeRaw(config, musicConfig, configField);
                 }
             }
-            AlbumProto.writeBytes(out, field.number, config.toByteArray());
+            out.writeMessage(field.number, config);
         }
         return out.toByteArray();
     }
@@ -787,7 +787,7 @@ public final class PlayAlbumSongsPatch {
         if (params.isEmpty()) return params;
 
         byte[] decoded = decodeParams(params);
-        ByteArrayOutputStream out = new ByteArrayOutputStream(decoded.length);
+        ProtoWriter out = new ProtoWriter(decoded.length);
         for (AlbumProto.Field field : AlbumProto.parse(decoded)) {
             if (field.number != PARAMS_SONG_VIDEO_ID_FIELD) AlbumProto.writeRaw(out, decoded, field);
         }

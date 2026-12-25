@@ -19,8 +19,8 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.shared.settings.Setting;
-import app.morphe.extension.shared.spoof.SpoofAppVersionPatch;
 import app.morphe.extension.youtube.patches.spans.MetapanelTextColorFilter;
+import app.morphe.extension.youtube.patches.spoof.SpoofAppVersionPatch;
 import app.morphe.extension.youtube.settings.Settings;
 
 import java.util.Collections;
@@ -33,14 +33,13 @@ public class LegacyPlayerControlsPatch {
     public static final class RestoreOldPlayerButtonsAvailability implements Setting.Availability {
         @Override
         public boolean isAvailable() {
-            return VersionCheckPatch.IS_20_31_OR_GREATER && !SpoofAppVersionPatch.isSpoofingToLessThan("20.31.00");
+            return SpoofAppVersionPatch.HAS_EXPERIMENTAL_ICONS;
         }
     }
 
     public static final boolean RESTORE_OLD_PLAYER_BUTTONS =
             Settings.RESTORE_OLD_PLAYER_BUTTONS.get()
-                    || !VersionCheckPatch.IS_20_31_OR_GREATER
-                    || SpoofAppVersionPatch.isSpoofingToLessThan("20.31.00");
+                    || !SpoofAppVersionPatch.HAS_EXPERIMENTAL_ICONS;
 
     /**
      * Injection point.
@@ -171,7 +170,7 @@ public class LegacyPlayerControlsPatch {
      * @return The tint color of an image of the Elements templates.
      */
     public static int getImageTintColor(int color) {
-        final Object image = tintImage.get();
+        Object image = tintImage.get();
         tintImage.remove();
         try {
             if (color == 0 || image == null || !MetapanelTextColorFilter.isLightColor(color)

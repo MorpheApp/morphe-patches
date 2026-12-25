@@ -20,23 +20,8 @@ public class SponsorBlockGuidelinesPreference extends Preference {
 
     private static final String GUIDELINES_URL = "https://wiki.sponsor.ajay.app/w/Guidelines";
 
-    public SponsorBlockGuidelinesPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-        installClickListener();
-    }
-
-    public SponsorBlockGuidelinesPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-        installClickListener();
-    }
-
     public SponsorBlockGuidelinesPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        installClickListener();
-    }
-
-    public SponsorBlockGuidelinesPreference(Context context) {
-        super(context);
         installClickListener();
     }
 

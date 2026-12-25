@@ -410,7 +410,7 @@ public final class ThemeCardsPreference extends SettingsPreviewPreference {
 
         @Override
         protected void onDraw(@NonNull Canvas canvas) {
-            final PreviewColors c = colors;
+            PreviewColors c = colors;
             if (c == null || getWidth() <= 0 || getHeight() <= 0) {
                 return;
             }

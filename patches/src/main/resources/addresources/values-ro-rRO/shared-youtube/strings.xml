@@ -124,6 +124,8 @@ Pentru a schimba pictograma peste tot, aplicați patch-ul din nou și modificaț
   <string name="morphe_spoof_video_streams_summary">"Remediază problemele de redare pentru majoritatea utilizatorilor prin solicitarea unui flux video compatibil
 
 Dacă ești un utilizator YouTube Premium, această setare s-ar putea să nu fie necesară"</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_spoof_video_streams_unavailable_summary">Pentru a utiliza această funcție, dezactivați „Simulare fluxuri Morphe MicroG”</string>
   <string name="morphe_spoof_video_streams_ai_hint">Repară videoclipurile care nu se redau, care rămân în stare de încărcare sau buffering, sau care afișează o eroare de redare sau \"conținutul nu este disponibil\"</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Nu s-a putut încărca niciun flux de client</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
@@ -186,23 +188,24 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_failed">Scriptlet-urile paginii site-ului au eșuat: %s</string>
+  <string name="morphe_spoof_video_streams_website_unusual_traffic">Google a blocat pagina clientului web din cauza traficului neobișnuit (google.com/sorry). Aceasta nu este verificarea botului YouTube. Se utilizează un alt client</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Autentificare \"Android VR\"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\"Android VR\" necesită o autentificare separată. Apasă aici pentru a continua</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">În prezent, ești autentificat în \"Android VR\"</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Pentru a utiliza această funcție, schimbă „Client implicit” în „Android VR”</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Controlat de MicroG-RE
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Controlat de MicroG
 
-Pentru a utiliza fluxul de autentificare legacy, dezactivează „Autentificare în aplicațiile Google”"</string>
+Pentru a utiliza fluxul de autentificare legacy, dezactivați \"Autentificare în aplicațiile Google\""</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Autentifică-te în \"Android VR\"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Autentificarea la „Android VR” poate rezolva problemele de redare pentru unii utilizatori
 
 Pentru a te autentifica, apasă butonul Continuă de mai jos"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Deconectare</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Instrucțiuni</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Cod de autentificare: %s
 
 1. Apasă 'Open website' de mai jos pentru a deschide site-ul 'Conectează un dispozitiv'
@@ -367,29 +370,18 @@ Cu toate acestea, acest lucru va înregistra și unele date ale utilizatorului, 
   <!-- interaction.dialog.removeViewerDiscretionDialogPatch -->
   <string name="morphe_remove_viewer_discretion_dialog_title">Elimină dialogul de avertizare a conținutului</string>
   <string name="morphe_remove_viewer_discretion_dialog_summary">Acest lucru nu ocolește restricția de vârstă. Doar o acceptă automat</string>
-  <!-- misc.potoken.poTokenProviderPatch -->
-  <string name="morphe_potoken_provider_screen_title">Furnizor PoToken</string>
-  <string name="morphe_potoken_provider_screen_summary">Configurați furnizorul PoToken pentru a preveni problemele de redare</string>
-  <string name="morphe_external_potoken_provider_title">Furnizor extern PoToken</string>
-  <string name="morphe_external_potoken_provider_summary">"Corectează problemele de redare folosind un minter PoToken extern (Experimental)
-
-Dacă ești utilizator YouTube Premium, această setare poate să nu fie necesară"</string>
-  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
-         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_unavailable_summary">"Corectează problemele de redare folosind un minter PoToken extern (Experimental)
-
-Pentru a utiliza această funcție, dezactivați 'Spoof video streams'"</string>
-  <string name="morphe_external_potoken_provider_user_dialog_message">Dacă nu funcționează, încearcă să forțezi închiderea MicroG</string>
-  <string name="morphe_external_potoken_provider_settings_summary">Deschide setările PotHelper</string>
-  <string name="morphe_external_potoken_provider_about_summary">"Această funcție este în curs de dezvoltare și poate să nu funcționeze
-
-Atinge aici pentru a descărca PotHelper"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper nu mai funcționează</string>
+  <!-- misc.spoof.microGStreamSpoofingPatch -->
+  <string name="morphe_microg_stream_spoofing_title">Simulare fluxuri Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_entry_1">Dezactivat</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Spoofing local Morphe MicroG (recomandat)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Spoofing API Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_unsupported_toast">Actualizați MicroG. Versiunea instalată nu acceptă simularea fluxurilor</string>
+  <string name="morphe_microg_stream_spoofing_dialog_title">Simularea fluxurilor Morphe MicroG nu funcționează</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_expired_dialog_message">"Tokenul încorporat în această versiune de PotHelper nu mai funcționează
+  <string name="morphe_microg_stream_spoofing_dialog_message">"Morphe MicroG nu a putut obține elementele necesare pentru redarea videoclipurilor
 
-Activează „Falsifică fluxurile video” pentru a remedia redarea"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Activează</string>
+Activați „Simulare fluxuri video” pentru a remedia redarea"</string>
+  <string name="morphe_microg_stream_spoofing_dialog_turn_on">Activați</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Falsifică versiunea aplicației</string>
   <string name="morphe_spoof_app_version_ai_hint">Revine la un aspect și o configurație mai veche a aplicației</string>

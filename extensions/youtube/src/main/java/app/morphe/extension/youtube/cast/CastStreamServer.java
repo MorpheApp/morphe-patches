@@ -9,7 +9,6 @@ package app.morphe.extension.youtube.cast;
 
 import androidx.annotation.Nullable;
 
-import java.io.ByteArrayOutputStream;
 import java.io.Closeable;
 import java.io.File;
 import java.io.IOException;
@@ -29,6 +28,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.cast.LocalHttpServer;
+import app.morphe.extension.shared.requests.Requester;
 
 /**
  * Serves media to the Cast device over HTTP, with byte ranges and CORS.
@@ -103,7 +103,7 @@ final class CastStreamServer implements Closeable {
     }
 
     private void serve(LocalHttpServer.Request request, Socket socket, OutputStream output) throws IOException {
-        final String method = request.method();
+        String method = request.method();
         if (method.equals("OPTIONS")) {
             writeHead(output, "204 No Content", null, 0, null);
             return;
@@ -308,15 +308,8 @@ final class CastStreamServer implements Closeable {
                 Logger.printInfo(() -> "Captions request failed with HTTP " + code);
                 return EMPTY_VTT;
             }
-            try (InputStream input = connection.getInputStream()) {
-                ByteArrayOutputStream data = new ByteArrayOutputStream();
-                byte[] buffer = new byte[BUFFER_SIZE];
-                int read;
-                while ((read = input.read(buffer)) > 0) {
-                    data.write(buffer, 0, read);
-                }
-                return data.size() > 0 ? data.toByteArray() : EMPTY_VTT;
-            }
+            byte[] data = Requester.parseBytes(connection);
+            return data.length > 0 ? data : EMPTY_VTT;
         } catch (IOException ex) {
             Logger.printInfo(() -> "Captions request failed", ex);
             return EMPTY_VTT;

@@ -99,7 +99,7 @@ public final class ThemeFilterPatch {
     }
 
     private static float[] rgb(@ColorInt int color) {
-        return new float[]{Color.red(color), Color.green(color), Color.blue(color)};
+        return new float[]{(color >> 16) & 0xFF, (color >> 8) & 0xFF, color & 0xFF};
     }
 
     private static float[] minus(float[] a, float[] b) {
@@ -163,23 +163,23 @@ public final class ThemeFilterPatch {
     @Nullable
     public static float[] createWindowMatrix(@ColorInt int sourceBackground, @ColorInt int sourceForeground,
                                              @ColorInt int background, @ColorInt int foreground) {
-        final float[] appBackground = rgb(sourceBackground);
-        final float[] appForeground = rgb(sourceForeground);
-        final float[] themeBackground = rgb(background);
+        float[] appBackground = rgb(sourceBackground);
+        float[] appForeground = rgb(sourceForeground);
+        float[] themeBackground = rgb(background);
 
         // Three directions of the app colors, and where the theme takes each of them.
-        final float[] sourceText = minus(appForeground, appBackground);
-        final float[] sourceAccent = minus(rgb(ThemeColorPatch.APP_ACCENT), appBackground);
-        final float[] sourceTurn = turn(chroma(sourceAccent));
+        float[] sourceText = minus(appForeground, appBackground);
+        float[] sourceAccent = minus(rgb(ThemeColorPatch.APP_ACCENT), appBackground);
+        float[] sourceTurn = turn(chroma(sourceAccent));
 
-        final float[] targetText = minus(rgb(foreground), themeBackground);
-        final float[] targetAccent = minus(rgb(ThemeColorPatch.APP_ACCENT), themeBackground);
-        final float[] targetTurn = turn(chroma(targetAccent));
+        float[] targetText = minus(rgb(foreground), themeBackground);
+        float[] targetAccent = minus(rgb(ThemeColorPatch.APP_ACCENT), themeBackground);
+        float[] targetTurn = turn(chroma(targetAccent));
 
         float[][] inverse = invert3(sourceText, sourceAccent, sourceTurn);
         if (inverse == null) return null;
 
-        final float[][] target = {targetText, targetAccent, targetTurn};
+        float[][] target = {targetText, targetAccent, targetTurn};
         float[] matrix = new float[20];
         boolean identity = true;
         for (int row = 0; row < 3; row++) {
@@ -230,7 +230,7 @@ public final class ThemeFilterPatch {
                 new float[]{m[2], m[7], m[12]});
         if (inverse == null) return null;
 
-        final float[] offset = {m[4], m[9], m[14]};
+        float[] offset = {m[4], m[9], m[14]};
         float[] result = new float[20];
         for (int row = 0; row < 3; row++) {
             float shifted = 0;
@@ -602,7 +602,7 @@ public final class ThemeFilterPatch {
     }
 
     @ColorInt
-    private static int applyMatrix(@ColorInt int color, float[] m) {
+    static int applyMatrix(@ColorInt int color, float[] m) {
         final int r = (color >> 16) & 0xFF;
         final int g = (color >> 8) & 0xFF;
         final int b = color & 0xFF;

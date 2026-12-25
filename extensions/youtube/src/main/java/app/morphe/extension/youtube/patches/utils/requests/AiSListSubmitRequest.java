@@ -21,6 +21,8 @@ import java.util.Locale;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.innertube.utils.RequestLocale;
+import app.morphe.extension.shared.requests.FutureUtils;
 import app.morphe.extension.shared.requests.Requester;
 
 /**
@@ -36,7 +38,7 @@ public final class AiSListSubmitRequest {
     private static final String BROWSE_URL = "https://www.youtube.com/youtubei/v1/browse"
             + "?prettyPrint=false&fields=metadata.channelMetadataRenderer.vanityChannelUrl";
     private static final String WEB_CLIENT_NAME_ID = "1";
-    private static final String WEB_CLIENT_VERSION = "2.20250101.00.00";
+    private static final String WEB_CLIENT_VERSION = ChannelIdRoutes.WEB_CLIENT_VERSION;
 
     private static final String SUBMIT_URL = "https://api.aisloplist.com";
 
@@ -57,16 +59,7 @@ public final class AiSListSubmitRequest {
         JSONObject client = new JSONObject();
         client.put("clientName", "WEB");
         client.put("clientVersion", WEB_CLIENT_VERSION);
-        // The request fails with an empty language or country, but not without them.
-        Locale locale = Locale.getDefault();
-        String language = locale.getLanguage();
-        if (!language.isEmpty()) {
-            client.put("hl", language);
-        }
-        String country = locale.getCountry();
-        if (!country.isEmpty()) {
-            client.put("gl", country);
-        }
+        RequestLocale.put(client, Locale.getDefault());
 
         JSONObject context = new JSONObject();
         context.put("client", client);
@@ -81,10 +74,12 @@ public final class AiSListSubmitRequest {
     @Nullable
     private static String fetchChannelId(String videoId) {
         ChannelIdRequest request = ChannelIdRequest.fetchRequestIfNeeded(videoId);
-        Pair<String, String> channelInfo = request.getChannelInfo();
+        // Nothing is blocked here, so a slow connection gets more time than on the main thread.
+        Pair<String, String> channelInfo = FutureUtils.getOrNull(request.getFuture(), TIMEOUT_MS, "fetchChannelId");
         if (channelInfo == null && request.getFuture().isCancelled()) {
             // Closing the menu cancels its pending request, which can be the same request.
-            channelInfo = ChannelIdRequest.fetchRequestIfNeeded(videoId).getChannelInfo();
+            channelInfo = FutureUtils.getOrNull(ChannelIdRequest.fetchRequestIfNeeded(videoId).getFuture(),
+                    TIMEOUT_MS, "fetchChannelId");
         }
 
         if (channelInfo == null || channelInfo.second.isEmpty()) {
@@ -168,9 +163,10 @@ public final class AiSListSubmitRequest {
             try {
                 errorResponse = Requester.parseErrorString(connection);
             } catch (Exception ex) {
+                Logger.printDebug(() -> "Could not read error response", ex);
                 errorResponse = "";
             }
-            final String error = errorResponse;
+            String error = errorResponse;
             Logger.printDebug(() -> "Submit failed with code: " + responseCode
                     + " response: " + error);
 

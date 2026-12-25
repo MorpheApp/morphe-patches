@@ -183,8 +183,8 @@ public class CustomBrandingPatch {
         // Cannot use static initialization block otherwise cyclic references exist
         // between Settings initialization and this class.
         if (notificationSmallIcon == null) {
-            final String iconName;
-            if (GmsCoreSupportPatch.isPackageNameOriginal()) {
+            String iconName;
+            if (MicroGSupportPatch.isPackageNameOriginal()) {
                 if (!mountedNotificationIconApplied()) {
                     Logger.printDebug(() -> "App is root mounted. Not overriding small notification icon");
                     return notificationSmallIcon = 0;
@@ -240,7 +240,7 @@ public class CustomBrandingPatch {
             return BrandingTheme.ORIGINAL;
         }
 
-        if (GmsCoreSupportPatch.isPackageNameOriginal()) {
+        if (MicroGSupportPatch.isPackageNameOriginal()) {
             // A mounted install cannot change the icon at runtime.
             return mountedIconApplied()
                     ? getDefaultIconStyle()
@@ -306,7 +306,7 @@ public class CustomBrandingPatch {
      */
     public static int getColor(int original) {
         try {
-            if (GmsCoreSupportPatch.isPackageNameOriginal()) {
+            if (MicroGSupportPatch.isPackageNameOriginal()) {
                 // A mounted installation has the notification icon resource replaced while patching,
                 // and the tint of the original icon does not match the icon that replaced it.
                 return mountedNotificationIconApplied()
@@ -481,7 +481,7 @@ public class CustomBrandingPatch {
      */
     public static void setBranding() {
         try {
-            if (GmsCoreSupportPatch.isPackageNameOriginal()) {
+            if (MicroGSupportPatch.isPackageNameOriginal()) {
                 Logger.printInfo(() -> "App is root mounted. Branding was applied while patching");
                 refreshMountedLauncherIcon();
                 return;

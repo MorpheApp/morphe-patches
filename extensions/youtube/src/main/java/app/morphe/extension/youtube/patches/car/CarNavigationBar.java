@@ -16,28 +16,21 @@ import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.os.Handler;
 import android.os.Looper;
-import android.view.ActionMode;
-import android.view.KeyEvent;
-import android.view.KeyboardShortcutGroup;
-import android.view.Menu;
-import android.view.MenuItem;
 import android.view.MotionEvent;
-import android.view.SearchEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
-import android.view.WindowManager;
-import android.view.accessibility.AccessibilityEvent;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
-import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
+import app.morphe.extension.shared.ui.WindowTouchInterceptor;
 import app.morphe.extension.youtube.settings.Settings;
 
 /**
@@ -57,6 +50,9 @@ final class CarNavigationBar {
 
     /** The navigation bar of the latest main activity, which follows the moves to and from the car display. */
     private static WeakReference<CarNavigationBar> currentRef = new WeakReference<>(null);
+
+    /** The latest navigation bar of each window that has its touches observed. */
+    private static final Map<Window, CarNavigationBar> windowHiders = new WeakHashMap<>();
 
     private final WeakReference<View> containerRef;
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -87,18 +83,16 @@ final class CarNavigationBar {
             return;
         }
         Window window = activity.getWindow();
-        Window.Callback callback = window.getCallback();
-        if (callback == null) {
-            Logger.printDebug(() -> "Window has no callback");
-            return;
-        }
-
         CarNavigationBar hider = new CarNavigationBar(bottomBarContainer);
-        if (callback instanceof TouchObservingWindowCallback observing) {
-            observing.hider.cancelHide();
-            observing.hider = hider;
+        CarNavigationBar previous = windowHiders.put(window, hider);
+        if (previous != null) {
+            previous.cancelHide();
         } else {
-            window.setCallback(new TouchObservingWindowCallback(callback, window, hider));
+            WindowTouchInterceptor.install(window, (source, event) -> {
+                CarNavigationBar current = windowHiders.get(window);
+                if (current != null) current.onTouchEvent(event, window);
+                return false;
+            }, null);
         }
         currentRef = new WeakReference<>(hider);
         if (CarDisplay.isOnCarDisplay()) {
@@ -256,53 +250,5 @@ final class CarNavigationBar {
         final float y = event.getY();
         return x >= location[0] && x < location[0] + view.getWidth()
                 && y >= location[1] && y < location[1] + view.getHeight();
-    }
-
-    /**
-     * Passes every call to the original callback of the window, which can already be a wrapper of the
-     * activity such as the one of AppCompat, and shows the touches to the navigation bar first.
-     */
-    private static final class TouchObservingWindowCallback implements Window.Callback {
-        private final Window.Callback original;
-        private final WeakReference<Window> windowRef;
-        private CarNavigationBar hider;
-
-        TouchObservingWindowCallback(Window.Callback original, Window window, CarNavigationBar hider) {
-            this.original = original;
-            this.windowRef = new WeakReference<>(window);
-            this.hider = hider;
-        }
-
-        @Override
-        public boolean dispatchTouchEvent(MotionEvent event) {
-            Window window = windowRef.get();
-            if (window != null) hider.onTouchEvent(event, window);
-            return original.dispatchTouchEvent(event);
-        }
-
-        @Override public boolean dispatchKeyEvent(KeyEvent event) { return original.dispatchKeyEvent(event); }
-        @Override public boolean dispatchKeyShortcutEvent(KeyEvent event) { return original.dispatchKeyShortcutEvent(event); }
-        @Override public boolean dispatchTrackballEvent(MotionEvent event) { return original.dispatchTrackballEvent(event); }
-        @Override public boolean dispatchGenericMotionEvent(MotionEvent event) { return original.dispatchGenericMotionEvent(event); }
-        @Override public boolean dispatchPopulateAccessibilityEvent(AccessibilityEvent event) { return original.dispatchPopulateAccessibilityEvent(event); }
-        @Override public View onCreatePanelView(int featureId) { return original.onCreatePanelView(featureId); }
-        @Override public boolean onCreatePanelMenu(int featureId, @NonNull Menu menu) { return original.onCreatePanelMenu(featureId, menu); }
-        @Override public boolean onPreparePanel(int featureId, @Nullable View view, @NonNull Menu menu) { return original.onPreparePanel(featureId, view, menu); }
-        @Override public boolean onMenuOpened(int featureId, @NonNull Menu menu) { return original.onMenuOpened(featureId, menu); }
-        @Override public boolean onMenuItemSelected(int featureId, @NonNull MenuItem item) { return original.onMenuItemSelected(featureId, item); }
-        @Override public void onWindowAttributesChanged(WindowManager.LayoutParams attrs) { original.onWindowAttributesChanged(attrs); }
-        @Override public void onContentChanged() { original.onContentChanged(); }
-        @Override public void onWindowFocusChanged(boolean hasFocus) { original.onWindowFocusChanged(hasFocus); }
-        @Override public void onAttachedToWindow() { original.onAttachedToWindow(); }
-        @Override public void onDetachedFromWindow() { original.onDetachedFromWindow(); }
-        @Override public void onPanelClosed(int featureId, @NonNull Menu menu) { original.onPanelClosed(featureId, menu); }
-        @Override public boolean onSearchRequested() { return original.onSearchRequested(); }
-        @Override public boolean onSearchRequested(SearchEvent searchEvent) { return original.onSearchRequested(searchEvent); }
-        @Override public ActionMode onWindowStartingActionMode(ActionMode.Callback callback) { return original.onWindowStartingActionMode(callback); }
-        @Override public ActionMode onWindowStartingActionMode(ActionMode.Callback callback, int type) { return original.onWindowStartingActionMode(callback, type); }
-        @Override public void onActionModeStarted(ActionMode mode) { original.onActionModeStarted(mode); }
-        @Override public void onActionModeFinished(ActionMode mode) { original.onActionModeFinished(mode); }
-        @Override public void onProvideKeyboardShortcuts(List<KeyboardShortcutGroup> data, Menu menu, int deviceId) { original.onProvideKeyboardShortcuts(data, menu, deviceId); }
-        @Override public void onPointerCaptureChanged(boolean hasCapture) { original.onPointerCaptureChanged(hasCapture); }
     }
 }

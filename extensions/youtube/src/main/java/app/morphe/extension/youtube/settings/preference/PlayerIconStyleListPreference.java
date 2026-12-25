@@ -66,49 +66,31 @@ public class PlayerIconStyleListPreference extends IconListPreference {
     private static final float TILE_CORNER_FRACTION = 0.22f;
     private static final float ICON_SIZE_FRACTION = 0.55f;
 
-    public PlayerIconStyleListPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public PlayerIconStyleListPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
     public PlayerIconStyleListPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
     }
 
-    public PlayerIconStyleListPreference(Context context) {
-        super(context);
-    }
-
+    @Nullable
     @Override
-    protected Drawable[] resolveIconDrawables() {
-        CharSequence[] values = getEntryValues();
-        if (values == null) return new Drawable[0];
-
-        Drawable[] drawables = new Drawable[values.length];
+    protected Drawable resolveIconDrawable(String value) {
         final boolean shorts = Settings.SHORTS_ICON_STYLE.key.equals(getKey());
         String sample = shorts ? SHORTS_SAMPLE_ICON : findSampleIcon();
-        if (sample == null) return drawables;
+        if (sample == null) return null;
 
-        Context context = getContext();
-        for (int i = 0; i < values.length; i++) {
-            try {
-                PlayerIcons.Style style = PlayerIcons.Style.valueOf(values[i].toString());
-                String styleSample = style == PlayerIcons.Style.CUSTOM
-                        ? findCustomSampleIcon(shorts ? SHORTS_CUSTOM_SAMPLE_ICONS : SAMPLE_ICONS, sample)
-                        : sample;
-                drawables[i] = shorts
-                        // The app's Shorts icons carry their own shadow, which a tint would paint over.
-                        ? buildTile(context, PlayerIcons.shorts(style, styleSample, SHORTS_SAMPLE_APP_ICON), false)
-                        : buildTile(context, PlayerIcons.resolve(style, styleSample), true);
-            } catch (Exception ex) {
-                final int index = i;
-                Logger.printException(() -> "Could not build icon style preview: " + values[index], ex);
-            }
+        try {
+            Context context = getContext();
+            PlayerIcons.Style style = PlayerIcons.Style.valueOf(value);
+            String styleSample = style == PlayerIcons.Style.CUSTOM
+                    ? findCustomSampleIcon(shorts ? SHORTS_CUSTOM_SAMPLE_ICONS : SAMPLE_ICONS, sample)
+                    : sample;
+            return shorts
+                    // The app's Shorts icons carry their own shadow, which a tint would paint over.
+                    ? buildTile(context, PlayerIcons.shorts(style, styleSample, SHORTS_SAMPLE_APP_ICON), false)
+                    : buildTile(context, PlayerIcons.resolve(style, styleSample), true);
+        } catch (Exception ex) {
+            Logger.printException(() -> "Could not build icon style preview: " + value, ex);
+            return null;
         }
-        return drawables;
     }
 
     @Nullable

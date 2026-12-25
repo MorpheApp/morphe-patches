@@ -24,6 +24,7 @@ import app.morphe.extension.music.patches.CrossfadePatch.PauseFadeDuration;
 import app.morphe.extension.music.patches.CrossfadePatch.SeekCrossfadeDuration;
 import app.morphe.extension.music.patches.PlaylistTrackTapPatch.TapAction;
 import app.morphe.extension.music.patches.animatedartwork.AnimatedArtworkPatch.ArtworkSource;
+import app.morphe.extension.music.patches.lyrics.ExportLyricsProvider;
 import app.morphe.extension.music.patches.lyrics.derive.AiProtocol;
 import app.morphe.extension.music.patches.lyrics.derive.CoverStyleConfig;
 import app.morphe.extension.music.patches.lyrics.derive.LyricsAiEndpointConfig;
@@ -49,7 +50,9 @@ import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference.SeekBarConfig;
+import app.morphe.extension.shared.sponsorblock.SegmentPlaybackController.SponsorBlockDuration;
 import app.morphe.extension.shared.spoof.ClientType;
+import app.morphe.extension.shared.spoof.MicroGStreamSpoofingPatch.MicroGStreamSpoofing;
 
 @SuppressWarnings("unused")
 public class Settings extends SharedYouTubeSettings {
@@ -143,8 +146,6 @@ public class Settings extends SharedYouTubeSettings {
     // Lyrics
     public static final BooleanSetting LYRICS_ENABLED = new BooleanSetting("morphe_music_lyrics_enabled", TRUE, false);
     public static final BooleanSetting LYRICS_AUTO_FETCH_DOWNLOADS = new BooleanSetting("morphe_music_lyrics_auto_fetch_downloads", FALSE, false, parent(LYRICS_ENABLED));
-    public static final BooleanSetting LYRICS_AUTO_TRANSLATE_DOWNLOADS = new BooleanSetting("morphe_music_lyrics_auto_translate_downloads", FALSE, false, parent(LYRICS_AUTO_FETCH_DOWNLOADS));
-    public static final StringSetting LYRICS_DOWNLOAD_TRANSLATION_SOURCE = new StringSetting("morphe_music_lyrics_download_translation_source", "follow", false, parent(LYRICS_AUTO_TRANSLATE_DOWNLOADS));
     public static final BooleanSetting LYRICS_KEEP_SCREEN_ON = new BooleanSetting("morphe_music_lyrics_keep_screen_on", FALSE, false, parent(LYRICS_ENABLED));
     public static final String DEFAULT_LYRICS_ORDER =
             "YTMusic,-Captions,Apple,LRCLIB,QQ,NetEase,KuGou,-Luna,-Kuwo,-SpicyLyrics,-PetitLyrics,-bLyrics,-LyricsPlus,-LrcRed,-Unison,-SimpMusic,-AMLL,-LunaBeat,-Lyricify,-Musixmatch,-Spotify,-Deezer,-Genius,";
@@ -166,6 +167,11 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting LYRICS_TRANSLATE_ONLY = new BooleanSetting("morphe_music_lyrics_translate_only", FALSE, false, parent(LYRICS_ENABLED));
     public static final BooleanSetting LYRICS_TAP_TO_SEEK = new BooleanSetting("morphe_music_lyrics_tap_to_seek", TRUE, false, parent(LYRICS_ENABLED));
     public static final BooleanSetting LYRICS_SHOW_COPY_BUTTON = new BooleanSetting("morphe_music_lyrics_show_copy_button", TRUE, false, parent(LYRICS_ENABLED));
+    public static final BooleanSetting LYRICS_SAVE_TTML = new BooleanSetting("morphe_music_lyrics_save_ttml", TRUE, false, parentsAll(parent(LYRICS_ENABLED), parent(LYRICS_SHOW_COPY_BUTTON)));
+    public static final BooleanSetting LYRICS_SAVE_LRC = new BooleanSetting("morphe_music_lyrics_save_lrc", FALSE, false, parentsAll(parent(LYRICS_ENABLED), parent(LYRICS_SHOW_COPY_BUTTON)));
+    public static final BooleanSetting LYRICS_SAVE_ALL_FORMATS = new BooleanSetting(
+            "morphe_music_lyrics_save_all_formats", FALSE, false, ImportExport.EXCLUDE, null,
+            parent(LYRICS_ENABLED));
     public static final BooleanSetting LYRICS_LONG_PRESS_SHARE_MODE = new BooleanSetting("morphe_music_lyrics_long_press_share_mode", TRUE, false, parentsAll(parent(LYRICS_ENABLED), parent(LYRICS_TAP_TO_SEEK)));
     public static final BooleanSetting LYRICS_SHOW_CURRENT_BUTTON = new BooleanSetting("morphe_music_lyrics_show_current_button", TRUE, false, parent(LYRICS_ENABLED));
     public static final BooleanSetting LYRICS_SHOW_FULLSCREEN_BUTTON = new BooleanSetting("morphe_music_lyrics_show_fullscreen_button", TRUE, false, parent(LYRICS_ENABLED));
@@ -302,7 +308,7 @@ public class Settings extends SharedYouTubeSettings {
     }
 
     public static WordHighlightMode wordHighlightMode() {
-        final String mode = wordAnimationMode();
+        String mode = wordAnimationMode();
         return switch (mode) {
             case WORD_ANIM_SMOOTH -> WordHighlightMode.SMOOTH;
             case WORD_ANIM_CHARACTER -> WordHighlightMode.CHARACTER;
@@ -444,6 +450,7 @@ public class Settings extends SharedYouTubeSettings {
     // is what puts the three settings into the framework's registry.
     static {
         LyricsFilterDefaults.register();
+        ExportLyricsProvider.register();
     }
 
     // Miscellaneous
@@ -525,6 +532,8 @@ public class Settings extends SharedYouTubeSettings {
     public static final IntegerSetting SMART_LOUDNESS_CONFIRMED_GAIN = new IntegerSetting("morphe_music_smart_loudness_confirmed_gain", 3);
     public static final BooleanSetting SMART_LOUDNESS_AUTO_LIMIT = new BooleanSetting("morphe_music_smart_loudness_auto_limit", FALSE);
     public static final IntegerSetting SMART_LOUDNESS_SONG_BOOST = new IntegerSetting("morphe_music_smart_loudness_song_boost", 0);
+    public static final StringSetting SOUND_FX_CONFIG = new StringSetting("morphe_music_sound_fx_config", "", false, parent(SMART_LOUDNESS));
+    public static final BooleanSetting SHOW_SOUND_STUDIO_PLAYER_BUTTON = new BooleanSetting("morphe_music_show_sound_studio_player_button", TRUE, true, parent(SMART_LOUDNESS));
 
     // Crossfade
     private static final Setting.Availability CROSSFADE_AVAILABILITY = new CrossfadeAvailability();
@@ -629,6 +638,7 @@ public class Settings extends SharedYouTubeSettings {
     // SponsorBlock
     public static final BooleanSetting SB_ENABLED = new BooleanSetting("morphe_sb_enabled", TRUE);
     public static final BooleanSetting SB_TOAST_ON_SKIP = new BooleanSetting("morphe_sb_toast_on_skip", TRUE, parent(SB_ENABLED));
+    public static final EnumSetting<SponsorBlockDuration> SB_TOAST_ON_SKIP_DURATION = new EnumSetting<>("morphe_sb_toast_on_skip_duration", SponsorBlockDuration.FOUR_SECONDS, parentsAll(SB_ENABLED, SB_TOAST_ON_SKIP));
     public static final BooleanSetting SB_TOAST_ON_CONNECTION_ERROR = new BooleanSetting("morphe_sb_toast_on_connection_error", TRUE, parent(SB_ENABLED));
     public static final BooleanSetting SB_OFFLINE_SEGMENTS = new BooleanSetting("morphe_sb_offline_segments", TRUE, parent(SB_ENABLED));
     public static final StringSetting SB_API_URL = new StringSetting("morphe_sb_api_url", "https://sponsor.ajay.app", parent(SB_ENABLED));
@@ -727,6 +737,7 @@ public class Settings extends SharedYouTubeSettings {
         migrateWordAnimation();
         migrateOldSettingToNew(DEPRECATED_LYRICS_COLOROS_LOCKSCREEN, LYRICS_LYRICINFO_LOCKSCREEN);
         migratePlaybackSpeed();
+        keepCrossfadeStreaming();
         // Each service had its own copy. ListenBrainz is migrated last, so its values win.
         migrateOldSettingToNew(DEPRECATED_LASTFM_NOW_PLAYING, SCROBBLING_NOW_PLAYING);
         migrateOldSettingToNew(DEPRECATED_LASTFM_MIN_SONG_DURATION, SCROBBLING_MIN_SONG_DURATION);
@@ -799,6 +810,18 @@ public class Settings extends SharedYouTubeSettings {
     }
 
     /**
+     * Crossfade only works with 'Spoof video streams', so MicroG spoofing does not replace it if crossfade is used.
+     */
+    private static void keepCrossfadeStreaming() {
+        if (MICROG_REPLACED_SPOOF_VIDEO_STREAMS && CROSSFADE_ENABLED.get()
+                && CrossfadeAvailability.clientCanCrossfade(SPOOF_VIDEO_STREAMS_CLIENT_TYPE.get(),
+                        !OAUTH2_REFRESH_TOKEN.get().isEmpty())) {
+            MICROG_STREAM_SPOOFING.save(MicroGStreamSpoofing.DISABLED);
+            SPOOF_VIDEO_STREAMS.save(true);
+        }
+    }
+
+    /**
      * The playback speed percent was replaced with a speed factor.
      */
     private static void migratePlaybackSpeed() {
@@ -842,7 +865,7 @@ public class Settings extends SharedYouTubeSettings {
         if (LYRICS_QUICKLRC_ENABLED.isSetToDefault()) {
             return;
         }
-        final String key = LYRICS_TRANSCRIBE_KEY.get();
+        String key = LYRICS_TRANSCRIBE_KEY.get();
         if (key != null && !key.trim().isEmpty()) {
             LYRICS_QUICKLRC_ENABLED.save(true);
         }
@@ -886,11 +909,11 @@ public class Settings extends SharedYouTubeSettings {
         if (LYRICS_SOURCE.isSetToDefault()) {
             return;
         }
-        final String order = LYRICS_SOURCE.get();
+        String order = LYRICS_SOURCE.get();
         if (!order.contains("BiniLyrics") && !order.contains("RMM")) {
             return;
         }
-        final String migrated = order.replace("BiniLyrics", "LyricsPlus")
+        String migrated = order.replace("BiniLyrics", "LyricsPlus")
                 .replace("RMM", "SpicyLyrics");
         if (migrated.equals(DEFAULT_LYRICS_ORDER)) {
             LYRICS_SOURCE.resetToDefault();

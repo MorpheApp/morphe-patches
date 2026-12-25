@@ -9,7 +9,11 @@ package app.morphe.extension.shared.spoof;
 
 import androidx.annotation.Nullable;
 
+import java.io.IOException;
 import java.nio.ByteBuffer;
+
+import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.innertube.utils.ProtoFields;
 
 /**
  * Reads a UMP response for its stream protection status and whether it has media. Media parts
@@ -43,8 +47,8 @@ public final class SabrResponseReader {
         boolean isHidden(ByteBuffer chunk, int offset, int length);
     }
 
-    private static final int PART_MEDIA = 21;
     private static final int PART_STREAM_PROTECTION_STATUS = 58;
+    private static final int STATUS_FIELD = 1;
     private static final int MAX_COPIED_PART_SIZE = 1024;
 
     /**
@@ -68,11 +72,6 @@ public final class SabrResponseReader {
     @Nullable
     private byte[] copiedPart;
     private int copiedPartLength;
-    private volatile boolean sawMedia;
-
-    public SabrResponseReader() {
-        this(null);
-    }
 
     /**
      * @param listener          Given the parts of the listened types.
@@ -105,10 +104,6 @@ public final class SabrResponseReader {
         this.hiddenPartType = partType;
         this.hiddenPartFilter = filter;
         return this;
-    }
-
-    public boolean sawMedia() {
-        return sawMedia;
     }
 
     private boolean isListenedPart(long type) {
@@ -146,9 +141,7 @@ public final class SabrResponseReader {
                         && hiddenPartFilter.isHidden(buffer.asReadOnlyBuffer(), buffer.position(), (int) partRemaining)) {
                     buffer.put(partTypeStart, (byte) UNKNOWN_PART_TYPE);
                 }
-                if (partType == PART_MEDIA) {
-                    sawMedia = true;
-                } else if (editor != null && partType == editedPartType
+                if (editor != null && partType == editedPartType
                         && partRemaining <= buffer.remaining() && !buffer.isReadOnly()) {
                     editor.editPart(buffer, buffer.position(), (int) partRemaining);
                 } else if (partType == PART_STREAM_PROTECTION_STATUS || isListenedPart(partType)) {
@@ -223,25 +216,11 @@ public final class SabrResponseReader {
      * @return Field 1 of the StreamProtectionStatus message, or -1 if it is missing.
      */
     private static int readStatus(byte[] part) {
-        int position = 0;
-        while (position < part.length) {
-            final int tag = part[position++] & 0xFF;
-            if ((tag & 7) != 0) {
-                // The message has only varint fields.
-                return -1;
-            }
-            long value = 0;
-            for (int shift = 0; position < part.length; shift += 7) {
-                final byte b = part[position++];
-                value |= (long) (b & 0x7F) << shift;
-                if (b >= 0) {
-                    break;
-                }
-            }
-            if (tag >> 3 == 1) {
-                return (int) value;
-            }
+        try {
+            return (int) ProtoFields.readVarint(part, STATUS_FIELD, -1);
+        } catch (IOException ex) {
+            Logger.printInfo(() -> "Could not read stream protection status", ex);
+            return -1;
         }
-        return -1;
     }
 }

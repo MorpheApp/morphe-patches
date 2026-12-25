@@ -426,6 +426,10 @@ Second \"item\" text"</string>
     <string name="morphe_hide_people_also_search_for_section_title">Hide \'People also search for\' section</string>
     <string name="morphe_hide_people_also_search_for_section_summary">Hides the \'People also search for\' section from search results</string>
 
+    <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+    <string name="morphe_hide_pinned_posts_title">Hide pinned posts</string>
+    <string name="morphe_hide_pinned_posts_summary">Hides pinned posts in subreddit feeds</string>
+
     <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
     <string name="morphe_video_playback_speed_controls_title">Video playback speed</string>
     <string name="morphe_video_playback_speed_controls_summary">Adds Reddit\'s playback speed controls (0.5× to 2×) to the full-screen video player</string>
@@ -451,6 +455,8 @@ Second \"item\" text"</string>
     <string name="morphe_hide_feed_post_subreddit_icon_summary">Hides the subreddit icon in the header of posts in the feeds</string>
     <string name="morphe_hide_feed_post_mod_badge_title">Hide mod badges in feeds</string>
     <string name="morphe_hide_feed_post_mod_badge_summary">Hides moderator and admin badges in the header of posts in the feeds</string>
+    <string name="morphe_hide_feed_post_menu_button_title">Hide menu buttons in feeds</string>
+    <string name="morphe_hide_feed_post_menu_button_summary">Hides the menu button (three dots) of posts in the feeds. Opened posts still show their menu button</string>
     <string name="morphe_hide_feed_post_header_title">Hide post header in subreddit feeds</string>
     <string name="morphe_hide_feed_post_header_summary">Hides the whole header, including the menu button, of posts that show the author, such as in subreddit feeds</string>
 
@@ -514,6 +520,10 @@ Second \"item\" text"</string>
     <string name="morphe_disable_screenshot_popup_title">Disable screenshot popup</string>
     <string name="morphe_disable_screenshot_popup_summary">Disables the popup that appears when taking a screenshot</string>
 
+    <!-- layout.search.hideSearchBarLogoPatch -->
+    <string name="morphe_hide_search_bar_logo_title">Hide search bar logo</string>
+    <string name="morphe_hide_search_bar_logo_summary">Hides the Reddit logo in the search bar</string>
+
     <!-- layout.sidebar.customFeedsSidebarRowPatch -->
     <string name="morphe_custom_feeds_sidebar_row_title">Show Custom Feeds as its own row</string>
     <string name="morphe_custom_feeds_sidebar_row_summary">Moves Custom Feeds out of Communities to its own row above Favorites</string>
@@ -530,6 +540,11 @@ Second \"item\" text"</string>
     <string name="morphe_hide_reddit_pro_shelf_title">Hide \'Reddit Pro\' shelf</string>
     <string name="morphe_hide_resources_shelf_title">Hide Resources shelf</string>
     <string name="morphe_hide_start_a_community_shelf_title">Hide \'Start a community\' shelf</string>
+
+    <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+    <string name="morphe_recently_visited_limit_title">Recently visited community limit</string>
+    <string name="morphe_recently_visited_limit_summary">Choose how many communities to keep (%1$s–%2$s). If you lower the limit, Reddit removes older entries the next time you visit a community</string>
+    <string name="morphe_recently_visited_limit_invalid">Enter a whole number from %1$s to %2$s</string>
 
     <!-- layout.sidebar.settingsInSidebarPatch -->
     <string name="morphe_settings_in_sidebar_title">Show Morphe settings</string>

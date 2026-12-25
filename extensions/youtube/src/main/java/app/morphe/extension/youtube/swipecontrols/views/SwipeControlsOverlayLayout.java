@@ -11,6 +11,8 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.InsetDrawable;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.HapticFeedbackConstants;
@@ -23,6 +25,7 @@ import androidx.annotation.Nullable;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.ui.ViewAnimations;
+import app.morphe.extension.youtube.patches.GlassPlayerControlsPatch;
 import app.morphe.extension.youtube.patches.SoundBoostPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.playback.speed.ReplaySwipeGesture;
@@ -93,35 +96,19 @@ public final class SwipeControlsOverlayLayout extends RelativeLayout implements 
 
         SwipeOverlayStyle overlayStyle = config.getOverlayStyle();
 
-        // Initialize circular progress bar.
-        circularProgressView = new CircularProgressView(
-                context,
-                config.getOverlayBackgroundOpacity(),
-                overlayStyle.isMinimal(),
-                config.getOverlayBrightnessProgressColor(), // Placeholder, updated in showFeedbackView.
-                SwipeControlsConfigurationProvider.OVERLAY_FILL_BACKGROUND_COLOR,
-                SwipeControlsConfigurationProvider.OVERLAY_TEXT_COLOR,
-                config.getOverlayTextSize()
-        );
+        // The colors of the bars that show more than one value are set when they are shown.
+        final boolean isMinimal = overlayStyle.isMinimal();
+        circularProgressView = new CircularProgressView(context, config, isMinimal,
+                config.getOverlayBrightnessProgressColor());
         LayoutParams circularParams = new LayoutParams(
-                (int) toDisplayPixels(100f), (int) toDisplayPixels(100f));
+                (int) toDisplayPixels(CircularProgressView.SIZE_DP), (int) toDisplayPixels(CircularProgressView.SIZE_DP));
         circularParams.addRule(CENTER_IN_PARENT, TRUE);
-        circularProgressView.setLayoutParams(circularParams);
-        circularProgressView.setVisibility(GONE); // Initially hidden.
-        addView(circularProgressView);
+        addHiddenView(circularProgressView, circularParams);
 
-        // Initialize horizontal progress bar.
         final int screenWidth = getResources().getDisplayMetrics().widthPixels;
         final int layoutWidth = screenWidth * 4 / 5; // Cap at ~360dp.
-        horizontalProgressView = new HorizontalProgressView(
-                context,
-                config.getOverlayBackgroundOpacity(),
-                overlayStyle.isMinimal(),
-                config.getOverlayBrightnessProgressColor(), // Placeholder, updated in showFeedbackView.
-                SwipeControlsConfigurationProvider.OVERLAY_FILL_BACKGROUND_COLOR,
-                SwipeControlsConfigurationProvider.OVERLAY_TEXT_COLOR,
-                config.getOverlayTextSize()
-        );
+        horizontalProgressView = new HorizontalProgressView(context, config, isMinimal,
+                config.getOverlayBrightnessProgressColor());
         LayoutParams horizontalParams = new LayoutParams(layoutWidth, (int) toDisplayPixels(32f));
         horizontalParams.addRule(CENTER_HORIZONTAL);
         if (overlayStyle.isHorizontalMinimalCenter()) {
@@ -129,47 +116,15 @@ public final class SwipeControlsOverlayLayout extends RelativeLayout implements 
         } else {
             horizontalParams.topMargin = (int) toDisplayPixels(20f);
         }
-        horizontalProgressView.setLayoutParams(horizontalParams);
-        horizontalProgressView.setVisibility(GONE); // Initially hidden.
-        addView(horizontalProgressView);
+        addHiddenView(horizontalProgressView, horizontalParams);
 
-        // Initialize vertical progress bar for brightness (right side).
-        verticalBrightnessProgressView = new VerticalProgressView(
-                context,
-                config.getOverlayBackgroundOpacity(),
-                overlayStyle.isMinimal(),
-                config.getOverlayBrightnessProgressColor(),
-                SwipeControlsConfigurationProvider.OVERLAY_FILL_BACKGROUND_COLOR,
-                SwipeControlsConfigurationProvider.OVERLAY_TEXT_COLOR,
-                config.getOverlayTextSize()
-        );
-        LayoutParams verticalBrightnessParams = new LayoutParams(
-                (int) toDisplayPixels(40f), (int) toDisplayPixels(150f));
-        verticalBrightnessParams.addRule(ALIGN_PARENT_RIGHT);
-        verticalBrightnessParams.rightMargin = (int) toDisplayPixels(40f);
-        verticalBrightnessParams.addRule(CENTER_VERTICAL);
-        verticalBrightnessProgressView.setLayoutParams(verticalBrightnessParams);
-        verticalBrightnessProgressView.setVisibility(GONE); // Initially hidden.
-        addView(verticalBrightnessProgressView);
+        verticalBrightnessProgressView = new VerticalProgressView(context, config, isMinimal,
+                config.getOverlayBrightnessProgressColor());
+        addHiddenView(verticalBrightnessProgressView, createVerticalParams(ALIGN_PARENT_RIGHT));
 
-        // Initialize vertical progress bar for volume (left side).
-        verticalVolumeProgressView = new VerticalProgressView(
-                context,
-                config.getOverlayBackgroundOpacity(),
-                overlayStyle.isMinimal(),
-                config.getOverlayVolumeProgressColor(),
-                SwipeControlsConfigurationProvider.OVERLAY_FILL_BACKGROUND_COLOR,
-                SwipeControlsConfigurationProvider.OVERLAY_TEXT_COLOR,
-                config.getOverlayTextSize()
-        );
-        LayoutParams verticalVolumeParams = new LayoutParams(
-                (int) toDisplayPixels(40f), (int) toDisplayPixels(150f));
-        verticalVolumeParams.addRule(ALIGN_PARENT_LEFT);
-        verticalVolumeParams.leftMargin = (int) toDisplayPixels(40f);
-        verticalVolumeParams.addRule(CENTER_VERTICAL);
-        verticalVolumeProgressView.setLayoutParams(verticalVolumeParams);
-        verticalVolumeProgressView.setVisibility(GONE); // Initially hidden.
-        addView(verticalVolumeProgressView);
+        verticalVolumeProgressView = new VerticalProgressView(context, config, isMinimal,
+                config.getOverlayVolumeProgressColor());
+        addHiddenView(verticalVolumeProgressView, createVerticalParams(ALIGN_PARENT_LEFT));
 
         feedbackHideCallback = () -> {
             ViewAnimations.fadeOut(circularProgressView, FADE_DURATION_MILLIS);
@@ -177,6 +132,24 @@ public final class SwipeControlsOverlayLayout extends RelativeLayout implements 
             ViewAnimations.fadeOut(verticalBrightnessProgressView, FADE_DURATION_MILLIS);
             ViewAnimations.fadeOut(verticalVolumeProgressView, FADE_DURATION_MILLIS);
         };
+    }
+
+    /**
+     * @param side Rule of the side of the player where the bar is shown.
+     */
+    private static LayoutParams createVerticalParams(int side) {
+        LayoutParams params = new LayoutParams((int) toDisplayPixels(40f), (int) toDisplayPixels(150f));
+        params.addRule(side);
+        params.addRule(CENTER_VERTICAL);
+        // Only the margin of the side the bar is aligned with has an effect.
+        final int margin = (int) toDisplayPixels(40f);
+        params.setMargins(margin, 0, margin, 0);
+        return params;
+    }
+
+    private void addHiddenView(View view, LayoutParams params) {
+        view.setVisibility(GONE);
+        addView(view, params);
     }
 
     // Function to retrieve drawable resources by name.
@@ -193,10 +166,8 @@ public final class SwipeControlsOverlayLayout extends RelativeLayout implements 
     /** Shows the selected rewind inside the player, including in portrait mode. */
     public void showReplayFeedback(int seconds, Rect playerBounds) {
         if (replayProgressView == null) {
-            replayProgressView = new HorizontalProgressView(getContext(),
-                    config.getOverlayBackgroundOpacity(), true, config.getOverlaySpeedProgressColor(),
-                    SwipeControlsConfigurationProvider.OVERLAY_FILL_BACKGROUND_COLOR,
-                    SwipeControlsConfigurationProvider.OVERLAY_TEXT_COLOR, config.getOverlayTextSize());
+            replayProgressView = new HorizontalProgressView(getContext(), config, true,
+                    config.getOverlaySpeedProgressColor());
             replayProgressView.icon = getDrawable("morphe_replay_video_button");
             replayProgressView.setVisibility(GONE);
             addView(replayProgressView);
@@ -228,11 +199,8 @@ public final class SwipeControlsOverlayLayout extends RelativeLayout implements 
      */
     private void showFeedbackView(String value, int progress, int max, Drawable icon,
                                   boolean isBrightness, boolean isBoosted) {
-        feedbackHideHandler.removeCallbacks(feedbackHideCallback);
-        feedbackHideHandler.postDelayed(feedbackHideCallback, config.getOverlayShowTimeoutMillis());
-
         SwipeOverlayStyle overlayStyle = config.getOverlayStyle();
-        final AbstractProgressView viewToShow;
+        AbstractProgressView viewToShow;
         if (overlayStyle.isCircular()) {
             viewToShow = circularProgressView;
         } else if (overlayStyle.isVertical()) {
@@ -252,10 +220,18 @@ public final class SwipeControlsOverlayLayout extends RelativeLayout implements 
         } else {
             progressColor = config.getOverlayVolumeProgressColor();
         }
-        viewToShow.setProgressColor(progressColor);
-        viewToShow.setProgress(progress, max, value, isBrightness);
-        viewToShow.icon = icon;
-        ViewAnimations.fadeIn(viewToShow, FADE_DURATION_MILLIS);
+        showProgressView(viewToShow, progressColor, value, progress, max, icon, isBrightness);
+    }
+
+    private void showProgressView(AbstractProgressView view, int progressColor, String value,
+                                  int progress, int max, Drawable icon, boolean isBrightness) {
+        feedbackHideHandler.removeCallbacks(feedbackHideCallback);
+        feedbackHideHandler.postDelayed(feedbackHideCallback, config.getOverlayShowTimeoutMillis());
+
+        view.setProgressColor(progressColor);
+        view.setProgress(progress, max, value, isBrightness);
+        view.icon = icon;
+        ViewAnimations.fadeIn(view, FADE_DURATION_MILLIS);
     }
 
     /**
@@ -263,19 +239,14 @@ public final class SwipeControlsOverlayLayout extends RelativeLayout implements 
      * Always uses the horizontal bar (or circular for circular styles) to match the horizontal gesture.
      */
     private void showSpeedFeedbackView(float speed) {
-        feedbackHideHandler.removeCallbacks(feedbackHideCallback);
-        feedbackHideHandler.postDelayed(feedbackHideCallback, config.getOverlayShowTimeoutMillis());
-
         String displayText = VideoInformation.formatSpeedStringX(speed, 2, false);
         final int progress = Math.max(0, Math.min(100, (int) ((speed - 0.25f) / (8.0f - 0.25f) * 100)));
 
         AbstractProgressView viewToShow = config.getOverlayStyle().isCircular()
                 ? circularProgressView
                 : horizontalProgressView;
-        viewToShow.setProgressColor(config.getOverlaySpeedProgressColor());
-        viewToShow.setProgress(progress, 100, displayText, false);
-        viewToShow.icon = speedIcon;
-        ViewAnimations.fadeIn(viewToShow, FADE_DURATION_MILLIS);
+        showProgressView(viewToShow, config.getOverlaySpeedProgressColor(), displayText,
+                progress, 100, speedIcon, false);
     }
 
     // Handle volume change.
@@ -283,7 +254,7 @@ public final class SwipeControlsOverlayLayout extends RelativeLayout implements 
     public void onVolumeChanged(int newVolume, int maximumVolume, int boostStep) {
         final boolean isBoosted = boostStep > 0;
         final float volumePercentage = ((float) newVolume / maximumVolume) * 100;
-        final Drawable icon;
+        Drawable icon;
         if (newVolume == 0) {
             icon = mutedVolumeIcon;
         } else if (volumePercentage < 25) {
@@ -296,7 +267,7 @@ public final class SwipeControlsOverlayLayout extends RelativeLayout implements 
 
         // Levels above 100% only exist when volume boost is allowed, so it is the only case
         // where the level is shown as a percentage, and it fills the bar.
-        final String text;
+        String text;
         if (isBoosted) {
             text = (100 + boostStep * VOLUME_BOOST_PERCENT_PER_STEP) + "%";
         } else if (SoundBoostPatch.isBoostAllowed()) {
@@ -319,7 +290,7 @@ public final class SwipeControlsOverlayLayout extends RelativeLayout implements 
         } else {
             final int brightnessValue = (int) Math.rint(brightness);
             final int clampedProgress = Math.max(0, brightnessValue);
-            final Drawable icon;
+            Drawable icon;
             if (clampedProgress < 25) {
                 icon = lowBrightnessIcon;
             } else if (clampedProgress < 50) {
@@ -362,7 +333,6 @@ public final class SwipeControlsOverlayLayout extends RelativeLayout implements 
 
         protected final boolean isMinimalStyle;
 
-        protected final Paint backgroundPaint;
         protected final Paint progressPaint;
         protected final Paint fillBackgroundPaint;
         protected final Paint textPaint;
@@ -377,23 +347,32 @@ public final class SwipeControlsOverlayLayout extends RelativeLayout implements 
         @Nullable
         protected Drawable icon;
 
-        AbstractProgressView(Context context, int overlayBackgroundOpacity, boolean isMinimalStyle,
-                             int overlayProgressColor, int overlayFillBackgroundPaint,
-                             int overlayTextColor, int overlayTextSize) {
+        AbstractProgressView(Context context, SwipeControlsConfigurationProvider config,
+                             boolean isMinimalStyle, int progressColor) {
             super(context);
             this.isMinimalStyle = isMinimalStyle;
 
-            backgroundPaint = createPaint(overlayBackgroundOpacity, Paint.Style.FILL, Paint.Cap.BUTT, 0f);
-            progressPaint = createPaint(overlayProgressColor, Paint.Style.STROKE, Paint.Cap.ROUND, toDisplayPixels(6f));
-            fillBackgroundPaint = createPaint(overlayFillBackgroundPaint, Paint.Style.FILL, Paint.Cap.BUTT, 0f);
+            GradientDrawable background = new GradientDrawable();
+            background.setColor(config.getOverlayBackgroundOpacity());
+            setBackground(GlassPlayerControlsPatch.toGlass(shapeBackground(background)));
+
+            progressPaint = createPaint(progressColor, Paint.Style.STROKE, Paint.Cap.ROUND, toDisplayPixels(6f));
+            fillBackgroundPaint = createPaint(SwipeControlsConfigurationProvider.OVERLAY_FILL_BACKGROUND_COLOR,
+                    Paint.Style.FILL, Paint.Cap.BUTT, 0f);
 
             textPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-            textPaint.setColor(overlayTextColor);
+            textPaint.setColor(SwipeControlsConfigurationProvider.OVERLAY_TEXT_COLOR);
             textPaint.setTextAlign(Paint.Align.CENTER);
             // Also the custom font of the Custom font patch, which a paint without a typeface does not use.
             textPaint.setTypeface(Typeface.DEFAULT);
-            textPaint.setTextSize(toDisplayPixels(overlayTextSize));
+            textPaint.setTextSize(toDisplayPixels(config.getOverlayTextSize()));
         }
+
+        /**
+         * @param background The background of the view, without a shape. Called by the constructor.
+         * @return The background with the shape it is drawn in.
+         */
+        abstract Drawable shapeBackground(GradientDrawable background);
 
         // Combined paint creation function for both fill and stroke styles.
         private static Paint createPaint(int color, Paint.Style style, Paint.Cap strokeCap, float strokeWidth) {
@@ -411,6 +390,7 @@ public final class SwipeControlsOverlayLayout extends RelativeLayout implements 
             displayText = text;
             isBrightness = isBrightnessMode;
             invalidate();
+            requestLayout();
         }
 
         void setProgressColor(int color) {
@@ -429,14 +409,13 @@ public final class SwipeControlsOverlayLayout extends RelativeLayout implements 
      */
     @SuppressLint("ViewConstructor")
     private static final class CircularProgressView extends AbstractProgressView {
+        static final float SIZE_DP = 100f;
+
         private final RectF rectF = new RectF();
 
-        @SuppressWarnings("SameParameterValue")
-        CircularProgressView(Context context, int overlayBackgroundOpacity, boolean isMinimalStyle,
-                             int overlayProgressColor, int overlayFillBackgroundPaint,
-                             int overlayTextColor, int overlayTextSize) {
-            super(context, overlayBackgroundOpacity, isMinimalStyle, overlayProgressColor,
-                    overlayFillBackgroundPaint, overlayTextColor, overlayTextSize);
+        CircularProgressView(Context context, SwipeControlsConfigurationProvider config,
+                             boolean isMinimalStyle, int progressColor) {
+            super(context, config, isMinimalStyle, progressColor);
 
             progressPaint.setStrokeWidth(toDisplayPixels(6f));
             fillBackgroundPaint.setStrokeWidth(toDisplayPixels(6f));
@@ -444,6 +423,13 @@ public final class SwipeControlsOverlayLayout extends RelativeLayout implements 
             fillBackgroundPaint.setStrokeCap(Paint.Cap.BUTT);
             progressPaint.setStyle(Paint.Style.STROKE);
             fillBackgroundPaint.setStyle(Paint.Style.STROKE);
+        }
+
+        @Override
+        Drawable shapeBackground(GradientDrawable background) {
+            // The circle inside the ring.
+            background.setShape(GradientDrawable.OVAL);
+            return new InsetDrawable(background, (int) toDisplayPixels(SIZE_DP / 6));
         }
 
         @Override
@@ -457,7 +443,6 @@ public final class SwipeControlsOverlayLayout extends RelativeLayout implements 
             rectF.set(inset, inset, size - inset, size - inset);
 
             canvas.drawOval(rectF, fillBackgroundPaint); // Draw the outer ring.
-            canvas.drawCircle(width / 2f, height / 2f, size / 3, backgroundPaint); // Draw the inner circle.
 
             // Select the paint for drawing based on whether it's brightness or volume.
             final float sweepAngle = ((float) progress / maxProgress) * 360;
@@ -479,11 +464,30 @@ public final class SwipeControlsOverlayLayout extends RelativeLayout implements 
                 canvas.drawText(displayText, width / 2f, height / 2f + toDisplayPixels(20f), textPaint);
             }
         }
+    }
+
+    /**
+     * Base class for views with a rectangular progress bar, that are as long as their content.
+     */
+    @SuppressLint("ViewConstructor")
+    private abstract static class BarProgressView extends AbstractProgressView {
+        protected final float iconSize = toDisplayPixels(20f);
+        protected final float padding = toDisplayPixels(12f);
+
+        BarProgressView(Context context, SwipeControlsConfigurationProvider config,
+                        boolean isMinimalStyle, int progressColor) {
+            super(context, config, isMinimalStyle, progressColor);
+
+            progressPaint.setStrokeWidth(0f);
+            progressPaint.setStrokeCap(Paint.Cap.BUTT);
+            progressPaint.setStyle(Paint.Style.FILL);
+        }
 
         @Override
-        void setProgress(int value, int max, String text, boolean isBrightnessMode) {
-            super.setProgress(value, max, text, isBrightnessMode);
-            requestLayout();
+        Drawable shapeBackground(GradientDrawable background) {
+            // Limited to half of the shorter side when drawn.
+            background.setCornerRadius(Float.MAX_VALUE);
+            return background;
         }
     }
 
@@ -491,26 +495,16 @@ public final class SwipeControlsOverlayLayout extends RelativeLayout implements 
      * Custom view for rendering a rectangular progress bar with icons and text.
      */
     @SuppressLint("ViewConstructor")
-    private static final class HorizontalProgressView extends AbstractProgressView {
-        private final float iconSize = toDisplayPixels(20f);
-        private final float padding = toDisplayPixels(12f);
+    private static final class HorizontalProgressView extends BarProgressView {
         private float textWidth = 0f;
         private final float progressBarHeight = toDisplayPixels(3f);
         private final float progressBarWidth;
 
-        @SuppressWarnings("SameParameterValue")
-        HorizontalProgressView(Context context, int overlayBackgroundOpacity, boolean isMinimalStyle,
-                               int overlayProgressColor, int overlayFillBackgroundPaint,
-                               int overlayTextColor, int overlayTextSize) {
-            super(context, overlayBackgroundOpacity, isMinimalStyle, overlayProgressColor,
-                    overlayFillBackgroundPaint, overlayTextColor, overlayTextSize);
+        HorizontalProgressView(Context context, SwipeControlsConfigurationProvider config,
+                               boolean isMinimalStyle, int progressColor) {
+            super(context, config, isMinimalStyle, progressColor);
 
             progressBarWidth = getResources().getDisplayMetrics().widthPixels / 4f;
-
-            progressPaint.setStrokeWidth(0f);
-            progressPaint.setStrokeCap(Paint.Cap.BUTT);
-            progressPaint.setStyle(Paint.Style.FILL);
-            fillBackgroundPaint.setStyle(Paint.Style.FILL);
         }
 
         /**
@@ -553,11 +547,6 @@ public final class SwipeControlsOverlayLayout extends RelativeLayout implements 
             final float iconEndX = startX + iconSize;
 
             final float textStartX = viewWidth - 1.5f * padding - textWidth;
-
-            canvas.drawRoundRect(
-                    0f, 0f, viewWidth, viewHeight,
-                    viewHeightHalf, viewHeightHalf, backgroundPaint
-            );
 
             if (icon != null) {
                 final float iconY = viewHeightHalf - iconSize / 2;
@@ -610,37 +599,21 @@ public final class SwipeControlsOverlayLayout extends RelativeLayout implements 
                 canvas.drawText(displayText, textStartX, textY, textPaint);
             }
         }
-
-        @Override
-        void setProgress(int value, int max, String text, boolean isBrightnessMode) {
-            super.setProgress(value, max, text, isBrightnessMode);
-            requestLayout();
-        }
     }
 
     /**
      * Custom view for rendering a vertical progress bar with icons and text.
      */
     @SuppressLint("ViewConstructor")
-    private static final class VerticalProgressView extends AbstractProgressView {
-        private final float iconSize = toDisplayPixels(20f);
-        private final float padding = toDisplayPixels(12f);
+    private static final class VerticalProgressView extends BarProgressView {
         private final float progressBarWidth = toDisplayPixels(3f);
         private final float progressBarHeight;
 
-        @SuppressWarnings("SameParameterValue")
-        VerticalProgressView(Context context, int overlayBackgroundOpacity, boolean isMinimalStyle,
-                             int overlayProgressColor, int overlayFillBackgroundPaint,
-                             int overlayTextColor, int overlayTextSize) {
-            super(context, overlayBackgroundOpacity, isMinimalStyle, overlayProgressColor,
-                    overlayFillBackgroundPaint, overlayTextColor, overlayTextSize);
+        VerticalProgressView(Context context, SwipeControlsConfigurationProvider config,
+                             boolean isMinimalStyle, int progressColor) {
+            super(context, config, isMinimalStyle, progressColor);
 
             progressBarHeight = getResources().getDisplayMetrics().widthPixels / 3f;
-
-            progressPaint.setStrokeWidth(0f);
-            progressPaint.setStrokeCap(Paint.Cap.BUTT);
-            progressPaint.setStyle(Paint.Style.FILL);
-            fillBackgroundPaint.setStyle(Paint.Style.FILL);
         }
 
         /**
@@ -679,11 +652,6 @@ public final class SwipeControlsOverlayLayout extends RelativeLayout implements 
             final float iconEndY = startY + iconSize;
 
             final float textStartY = viewHeight - padding - textPaint.getTextSize() / 2;
-
-            canvas.drawRoundRect(
-                    0f, 0f, viewWidth, viewHeight,
-                    viewWidthHalf, viewWidthHalf, backgroundPaint
-            );
 
             if (icon != null) {
                 final float iconX = viewWidthHalf - iconSize / 2;
@@ -733,12 +701,6 @@ public final class SwipeControlsOverlayLayout extends RelativeLayout implements 
                 }
                 canvas.drawText(displayText, viewWidthHalf, textStartY, textPaint);
             }
-        }
-
-        @Override
-        void setProgress(int value, int max, String text, boolean isBrightnessMode) {
-            super.setProgress(value, max, text, isBrightnessMode);
-            requestLayout();
         }
     }
 }

@@ -12,6 +12,7 @@ package app.morphe.patches.youtube.layout.startpage
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.anyInstruction
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
@@ -65,6 +66,23 @@ internal object GuideRequestFingerprint : Fingerprint(
         anyInstruction(
             literal(1073880817L),
             literal(268574449L)
+        )
+    )
+)
+
+/**
+ * Gives an index to each button of the navigation bar when the buttons are loaded. The buttons
+ * with the same index share their open pages, and Home always has index 0. 21.17+
+ */
+internal object NavigationTabIndexesFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("L"),
+    filters = listOf(
+        methodCall(smali = "Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        string(
+            "Reused correlations had assigned Home to non-zero index: ",
+            location = MatchAfterWithin(8)
         )
     )
 )

@@ -32,6 +32,7 @@ import androidx.annotation.Nullable;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
@@ -477,7 +478,25 @@ public final class MiniplayerPatch {
     }
 
     /**
-     * Horizontal drag playback and horizontal repositioning both need the horizontal drag.
+     * Horizontal drag playback needs the horizontal drag.
+     */
+    public static final class MiniplayerHorizontalDragPlaybackAvailability implements Setting.Availability {
+        private static final Setting.Availability MODERN = new MiniplayerHorizontalDragOptionsAvailability();
+
+        @Override
+        public boolean isAvailable() {
+            // The default miniplayer can also be dragged off screen.
+            return Settings.MINIPLAYER_TYPE.get() == DEFAULT || MODERN.isAvailable();
+        }
+
+        @Override
+        public List<Setting<?>> getParentSettings() {
+            return MODERN.getParentSettings();
+        }
+    }
+
+    /**
+     * Horizontal repositioning needs the horizontal drag.
      */
     public static final class MiniplayerHorizontalDragOptionsAvailability implements Setting.Availability {
         @Override
@@ -497,12 +516,30 @@ public final class MiniplayerPatch {
         }
     }
 
+    /**
+     * One of the given miniplayer types is used.
+     */
+    private abstract static class MiniplayerTypeAvailability implements Setting.Availability {
+        private final Set<MiniplayerType> types;
 
-    public static final class MiniplayerHideOverlayButtonsAvailability implements Setting.Availability {
+        MiniplayerTypeAvailability(MiniplayerType... types) {
+            this.types = Set.of(types);
+        }
+
         @Override
         public boolean isAvailable() {
-            MiniplayerType type = Settings.MINIPLAYER_TYPE.get();
-            return type == MODERN_4 || type == MODERN_3;
+            return types.contains(Settings.MINIPLAYER_TYPE.get());
+        }
+
+        @Override
+        public List<Setting<?>> getParentSettings() {
+            return List.of(Settings.MINIPLAYER_TYPE);
+        }
+    }
+
+    public static final class MiniplayerHideOverlayButtonsAvailability extends MiniplayerTypeAvailability {
+        public MiniplayerHideOverlayButtonsAvailability() {
+            super(MODERN_3, MODERN_4);
         }
 
         @Override
@@ -514,28 +551,23 @@ public final class MiniplayerPatch {
         }
     }
 
-    public static final class MiniplayerMinimalBarAvailability implements Setting.Availability {
-        @Override
-        public boolean isAvailable() {
-            MiniplayerType type = Settings.MINIPLAYER_TYPE.get();
-            return type == MINIMAL_BAR || type == MINIMAL_BAR_2;
-        }
-
-        @Override
-        public List<Setting<?>> getParentSettings() {
-            return List.of(Settings.MINIPLAYER_TYPE);
+    public static final class MiniplayerMinimalBarAvailability extends MiniplayerTypeAvailability {
+        public MiniplayerMinimalBarAvailability() {
+            super(MINIMAL_BAR, MINIMAL_BAR_2);
         }
     }
 
     /**
      * The glass look of the minimal bar follows the glass navigation bar.
      */
-    public static final class MiniplayerGlassAvailability implements Setting.Availability {
+    public static final class MiniplayerGlassAvailability extends MiniplayerTypeAvailability {
+        public MiniplayerGlassAvailability() {
+            super(MINIMAL_BAR, MINIMAL_BAR_2);
+        }
+
         @Override
         public boolean isAvailable() {
-            MiniplayerType type = Settings.MINIPLAYER_TYPE.get();
-            return (type == MINIMAL_BAR || type == MINIMAL_BAR_2)
-                    && Settings.NAVIGATION_BAR_GLASS.get();
+            return super.isAvailable() && Settings.NAVIGATION_BAR_GLASS.get();
         }
 
         @Override
@@ -544,41 +576,21 @@ public final class MiniplayerPatch {
         }
     }
 
-    public static final class MiniplayerMinimalBar2Availability implements Setting.Availability {
-        @Override
-        public boolean isAvailable() {
-            return Settings.MINIPLAYER_TYPE.get() == MINIMAL_BAR_2;
-        }
-
-        @Override
-        public List<Setting<?>> getParentSettings() {
-            return List.of(Settings.MINIPLAYER_TYPE);
+    public static final class MiniplayerMinimalBar2Availability extends MiniplayerTypeAvailability {
+        public MiniplayerMinimalBar2Availability() {
+            super(MINIMAL_BAR_2);
         }
     }
 
-    public static final class MiniplayerAnyModernAvailability implements Setting.Availability {
-        @Override
-        public boolean isAvailable() {
-            MiniplayerType type = Settings.MINIPLAYER_TYPE.get();
-            return type == MODERN_1 || type == MODERN_2 || type == MODERN_3 || type == MODERN_4;
-        }
-
-        @Override
-        public List<Setting<?>> getParentSettings() {
-            return List.of(Settings.MINIPLAYER_TYPE);
+    public static final class MiniplayerAnyModernAvailability extends MiniplayerTypeAvailability {
+        public MiniplayerAnyModernAvailability() {
+            super(MODERN_1, MODERN_2, MODERN_3, MODERN_4);
         }
     }
 
-    public static final class MiniplayerOverlayOpacityAvailability implements Setting.Availability {
-        @Override
-        public boolean isAvailable() {
-            MiniplayerType type = Settings.MINIPLAYER_TYPE.get();
-            return type == MODERN_1;
-        }
-
-        @Override
-        public List<Setting<?>> getParentSettings() {
-            return List.of(Settings.MINIPLAYER_TYPE);
+    public static final class MiniplayerOverlayOpacityAvailability extends MiniplayerTypeAvailability {
+        public MiniplayerOverlayOpacityAvailability() {
+            super(MODERN_1);
         }
     }
 
@@ -614,19 +626,23 @@ public final class MiniplayerPatch {
                 : isTablet;
     }
 
-    /**
-     * Injection point.
-     */
-    public static boolean getModernMiniplayerOverride(boolean original) {
+    private static boolean getModernOverride(String name, boolean original) {
         if (CURRENT_TYPE == DEFAULT) {
             return original;
         }
 
         final boolean modern = CURRENT_TYPE.isModern();
         if (modern != original) {
-            Logger.printVerbose(() -> "getModernMiniplayerOverride: " + modern + " (app: " + original + ")");
+            Logger.printVerbose(() -> name + ": " + modern + " (app: " + original + ")");
         }
         return modern;
+    }
+
+    /**
+     * Injection point.
+     */
+    public static boolean getModernMiniplayerOverride(boolean original) {
+        return getModernOverride("getModernMiniplayerOverride", original);
     }
 
     /**
@@ -667,15 +683,7 @@ public final class MiniplayerPatch {
      * Injection point.
      */
     public static boolean getModernFeatureFlagsActiveOverride(boolean original) {
-        if (CURRENT_TYPE == DEFAULT) {
-            return original;
-        }
-
-        final boolean modern = CURRENT_TYPE.isModern();
-        if (modern != original) {
-            Logger.printVerbose(() -> "getModernFeatureFlagsActiveOverride: " + modern + " (app: " + original + ")");
-        }
-        return modern;
+        return getModernOverride("getModernFeatureFlagsActiveOverride", original);
     }
 
     /**
@@ -755,7 +763,9 @@ public final class MiniplayerPatch {
      * Injection point.
      */
     public static boolean pausePlaybackWithHorizontalDrag() {
-        return MINIPLAYER_HORIZONTAL_DRAG_ENABLED && !Settings.MINIPLAYER_DISABLE_HORIZONTAL_DRAG_PLAYBACK.get();
+        // The default miniplayer can also be dragged off screen.
+        return (CURRENT_TYPE == DEFAULT || MINIPLAYER_HORIZONTAL_DRAG_ENABLED)
+                && !Settings.MINIPLAYER_DISABLE_HORIZONTAL_DRAG_PLAYBACK.get();
     }
 
     /**
@@ -941,6 +951,7 @@ public final class MiniplayerPatch {
     public static void hideMiniplayerExpandClose(View view) {
         MinimalMiniplayerPatch.setModernOverlayButton(view);
         Utils.hideViewByRemovingFromParentUnderCondition(HIDE_OVERLAY_BUTTONS_ENABLED, view);
+        GlassPlayerControlsPatch.setLiquidGlass(view, true);
     }
 
     /**
@@ -948,6 +959,7 @@ public final class MiniplayerPatch {
      */
     public static void hideMiniplayerActionButton(View view) {
         MinimalMiniplayerPatch.setModernOverlayButton(view);
+        GlassPlayerControlsPatch.setLiquidGlass(view, true);
         if (showRestoredMiniplayerActionButton()) {
             RestoredMiniplayerControls.bind(view);
         }

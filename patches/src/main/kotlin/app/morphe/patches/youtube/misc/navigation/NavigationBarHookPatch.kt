@@ -43,6 +43,7 @@ import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.builder.BuilderInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -63,7 +64,7 @@ private const val EXTENSION_TOOLBAR_INTERFACE =
 private lateinit var hookNavigationButtonCreatedMethodRef : WeakReference<MutableMethod>
 
 private lateinit var bottomBarContainerMethodRef: WeakReference<MutableMethod>
-private var bottomBarContainerInsertIndex = -1
+private lateinit var bottomBarContainerInstruction: BuilderInstruction
 private var bottomBarContainerRegister = -1
 private var bottomBarContainerOffset = 0
 
@@ -71,10 +72,12 @@ fun addBottomBarContainerHook(
     descriptor: String,
     highPriority: Boolean = false
 ) {
+    // Other patches can add instructions to the start of the method, so the index is not constant.
+    val instructionIndex = bottomBarContainerInstruction.location.index
     val insertIndex = if (highPriority) {
-        bottomBarContainerInsertIndex
+        instructionIndex - bottomBarContainerOffset
     } else {
-        bottomBarContainerInsertIndex + bottomBarContainerOffset
+        instructionIndex
     }
 
     bottomBarContainerMethodRef.get()!!.addInstruction(
@@ -493,7 +496,7 @@ val navigationBarHookPatch = patch(description = "Hooks the active navigation or
 
                     replaceInstruction(
                         index,
-                        "invoke-static/range { v$register .. v$register }, " +
+                        "invoke-static { v$register }, " +
                                 "$EXTENSION_CLASS->getTouchRaw$axis(Landroid/view/MotionEvent;)F"
                     )
                 }
@@ -552,9 +555,9 @@ val navigationBarHookPatch = patch(description = "Hooks the active navigation or
         InitializeBottomBarContainerFingerprint.let {
             it.method.apply {
                 bottomBarContainerMethodRef = WeakReference(this)
-                bottomBarContainerInsertIndex = it.instructionMatches.last().index
-                bottomBarContainerRegister =
-                    getInstruction<FiveRegisterInstruction>(bottomBarContainerInsertIndex).registerC
+                val index = it.instructionMatches.last().index
+                bottomBarContainerInstruction = getInstruction<BuilderInstruction>(index)
+                bottomBarContainerRegister = getInstruction<FiveRegisterInstruction>(index).registerC
             }
         }
 

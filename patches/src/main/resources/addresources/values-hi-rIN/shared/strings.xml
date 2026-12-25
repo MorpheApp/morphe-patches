@@ -231,45 +231,51 @@ Second \"item\" text"</string>
 
 व्यवहार खोज में पहले ही गायब हो गया, इसलिए एक से अधिक फ्लैग शामिल हो सकते हैं या कोई एक उत्तर गलत था"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
-  <!-- misc.gms.gmsCoreSupportResourcePatch -->
-  <string name="morphe_gms_core_screen_summary">MicroG विकल्प कॉन्फ़िगर करें</string>
+  <!-- misc.gms.microGSupportResourcePatch -->
+  <string name="morphe_microg_screen_summary">MicroG विकल्प कॉन्फ़िगर करें</string>
   <string name="microg_settings_ai_hint">Google अकाउंट साइन-इन, GmsCore और बैकग्राउंड पुश नोटिफिकेशन सेटिंग मैनेज करें</string>
   <string name="microg_settings_summary">माइक्रोजी सेटिंग्स खोलें</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
-  <string name="gms_core_toast_not_installed_message">MicroG इंस्टॉल नहीं है। इसे इंस्टॉल करें</string>
-  <string name="gms_core_dialog_title">एक्शन आवश्यक है</string>
-  <string name="gms_core_dialog_outdated_message">"आपका MicroG v%1$s पुराना है और समस्याएँ पैदा कर सकता है।
+  <string name="microg_toast_not_installed_message">MicroG इंस्टॉल नहीं है। इसे इंस्टॉल करें</string>
+  <string name="microg_dialog_title">एक्शन आवश्यक है</string>
+  <string name="microg_dialog_old_microg_title">नए MicroG की आवश्यकता है</string>
+  <string name="microg_dialog_old_microg_message">"इस ऐप को अब नए MicroG की आवश्यकता है, और यह आपके द्वारा इंस्टॉल किए गए पुराने MicroG के साथ अब काम नहीं करता है।
+
+पुराना MicroG नए में अपडेट नहीं हो सकता। वेबसाइट खोलने के लिए टैप करें, फिर नया MicroG डाउनलोड और इंस्टॉल करें।
+
+पुराने MicroG को पहले अनइंस्टॉल न करें, ताकि आपके अकाउंट नए MicroG में कॉपी किए जा सकें"</string>
+  <string name="microg_dialog_outdated_message">"आपका MicroG v%1$s पुराना है और समस्याएँ पैदा कर सकता है।
 
 कृपया MicroG को नवीनतम वर्ज़न v%2$s पर अपडेट करें"</string>
-  <string name="gms_core_dialog_ignore_text">अनदेखा करें</string>
-  <string name="gms_core_dialog_conflict_message">"इंस्टॉल किए गए MicroG को Morphe द्वारा रिकमेंड नहीं किया गया है:
+  <string name="microg_dialog_ignore_text">अनदेखा करें</string>
+  <string name="microg_dialog_conflict_message">"इंस्टॉल किए गए MicroG को Morphe द्वारा रिकमेंड नहीं किया गया है:
 
 %s
 
 इसे अनइंस्टॉल करने के लिए टैप करें, फिर इस ऐप को फिर से खोलें और MicroG RE इंस्टॉल करें"</string>
-  <string name="gms_core_dialog_uninstall_text">अनइंस्टॉल करें</string>
+  <string name="microg_dialog_uninstall_text">अनइंस्टॉल करें</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
-  <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG को बैकग्राउंड में चलने का अनुमत नहीं है।
+  <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG को बैकग्राउंड में चलने का अनुमत नहीं है।
 
 अपने फोन के लिए \"Don't kill my app\" गाइड का पालन करें, और अपने MicroG इंस्टॉलेशन के निर्देश लागू करें।
 
 ऐप के काम करने के लिए यह आवश्यक है"</string>
-  <string name="gms_core_dialog_open_website_text">वेबसाइट खोलें</string>
-  <string name="gms_core_dialog_not_whitelisted_using_battery_optimizations_message">"समस्याओं से बचने के लिए MicroG बैटरी ऑप्टिमाइजेशन को अक्षम करना आवश्यक है।
+  <string name="microg_dialog_open_website_text">वेबसाइट खोलें</string>
+  <string name="microg_dialog_not_whitelisted_using_battery_optimizations_message">"समस्याओं से बचने के लिए MicroG बैटरी ऑप्टिमाइजेशन को अक्षम करना आवश्यक है।
 
 MicroG के लिए बैटरी ऑप्टिमाइजेशन को अक्षम करने से बैटरी उपयोग पर कोई नकारात्मक प्रभाव नहीं पड़ेगा।
 
 जारी रखें बटन पर टैप करें और ऑप्टिमाइजेशन परिवर्तनों की अनुमति दें"</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_title">MicroG बैटरी ऑप्टिमाइज़ेशन संवाद दिखाएं</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_user_dialog_message">"इसे अक्षम करने से MicroG बैटरी अनुकूलन प्रॉम्प्ट छिप जाएगा।
+  <string name="morphe_microg_battery_optimization_dialog_title">MicroG बैटरी ऑप्टिमाइज़ेशन संवाद दिखाएं</string>
+  <string name="morphe_microg_battery_optimization_dialog_user_dialog_message">"इसे अक्षम करने से MicroG बैटरी अनुकूलन प्रॉम्प्ट छिप जाएगा।
 
 यदि बैटरी अनुकूलन नहीं बदले गए हैं तो आपको निम्नलिखित अनुभव हो सकते हैं:
 • ऐप बेतरतीब ढंग से बंद हो सकता है
 • सूचनाएं काम नहीं कर सकती हैं
 • पृष्ठभूमि प्लेबैक काम नहीं कर सकता है"</string>
-  <string name="morphe_gms_core_remote_auth_title">Google ऐप्स में साइन इन करें</string>
-  <string name="morphe_gms_core_remote_auth_summary">MicroG के ज़रिए अन्य Google ऐप्स में साइन इन करने की अनुमति देता है</string>
-  <string name="morphe_gms_core_remote_auth_not_available">नवीनतम MicroG-RE में अपडेट करने की आवश्यकता है</string>
+  <string name="morphe_microg_remote_auth_title">Google ऐप्स में साइन इन करें</string>
+  <string name="morphe_microg_remote_auth_summary">MicroG के ज़रिए अन्य Google ऐप्स में साइन इन करने की अनुमति देता है</string>
+  <string name="morphe_microg_remote_auth_not_available">नवीनतम MicroG में अपडेट करने की आवश्यकता है</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">सिस्टम शेयर शीट खोलें</string>
   <string name="morphe_open_system_share_sheet_summary">सामग्री साझा करते समय इन-ऐप शेयर शीट के बजाय सिस्टम शेयर शीट खोलता है</string>

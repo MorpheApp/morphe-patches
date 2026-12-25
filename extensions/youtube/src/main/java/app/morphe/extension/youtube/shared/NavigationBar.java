@@ -37,12 +37,13 @@ import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.components.ContextInterface;
-import app.morphe.extension.shared.spoof.SpoofAppVersionPatch;
+import app.morphe.extension.shared.ui.AfterDetached;
+import app.morphe.extension.shared.ui.ViewParents;
 import app.morphe.extension.youtube.patches.ClassicSubscriptionsLayoutPatch;
 import app.morphe.extension.youtube.patches.UnwatchedVideosButton;
-import app.morphe.extension.youtube.patches.VersionCheckPatch;
 import app.morphe.extension.youtube.patches.ghostplay.GhostPlayPatch;
 import app.morphe.extension.youtube.patches.ghostplay.GhostPlayToolbarButton;
+import app.morphe.extension.youtube.patches.spoof.SpoofAppVersionPatch;
 import app.morphe.extension.youtube.settings.Settings;
 
 @SuppressWarnings("unused")
@@ -297,11 +298,7 @@ public final class NavigationBar {
     private static volatile WeakReference<View> previousPageBackButtonRef = new WeakReference<>(null);
 
     private static final View.OnAttachStateChangeListener previousPageBackButtonRemovedListener =
-            new View.OnAttachStateChangeListener() {
-                @Override
-                public void onViewAttachedToWindow(@NonNull View view) {
-                }
-
+            new AfterDetached() {
                 @Override
                 public void onViewDetachedFromWindow(@NonNull View view) {
                     view.removeOnAttachStateChangeListener(this);
@@ -598,8 +595,15 @@ public final class NavigationBar {
         final float x = event.getX() + location[0];
         final float y = event.getY() + location[1];
         view.getLocationOnScreen(location);
-        return x >= location[0] && x < location[0] + view.getWidth()
-                && y >= location[1] && y < location[1] + view.getHeight();
+        float width = view.getWidth();
+        float height = view.getHeight();
+        // The buttons are scaled down to make room for the search button of the liquid glass.
+        for (View scaled = view; scaled != null && scaled != navigationBar; scaled = ViewParents.parentOf(scaled)) {
+            width *= scaled.getScaleX();
+            height *= scaled.getScaleY();
+        }
+        return x >= location[0] && x < location[0] + width
+                && y >= location[1] && y < location[1] + height;
     }
 
     /**
@@ -865,7 +869,7 @@ public final class NavigationBar {
      * Custom cairo notification filled icon to fix unpatched app missing resource.
      */
     private static final int fillBellCairoBlack = ResourceUtils.getIdentifier(ResourceType.DRAWABLE,
-            VersionCheckPatch.IS_20_31_OR_GREATER && !SpoofAppVersionPatch.isSpoofingToLessThan("20.31.00")
+            SpoofAppVersionPatch.HAS_EXPERIMENTAL_ICONS
                     ? "yt_fill_experimental_bell_vd_theme_24"
                     : "morphe_fill_bell_cairo_black_24"
     );

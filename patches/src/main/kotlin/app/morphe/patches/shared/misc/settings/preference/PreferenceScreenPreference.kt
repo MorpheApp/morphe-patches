@@ -1,6 +1,5 @@
 package app.morphe.patches.shared.misc.settings.preference
 
-import app.morphe.patches.util.resource.BaseResource
 import app.morphe.patcher.xml.XmlElement
 
 /**
@@ -34,13 +33,12 @@ open class PreferenceScreenPreference(
     // or adding new attributes to the attrs.xml file.
     // Since the key value is not currently used by the extensions,
     // for now it's much simpler to modify the key to include the sort parameter.
-    val dependency: String? = null,
-) : BasePreference(sorting.appendSortType(key), titleKey, summaryKey, icon, iconBold, layout, tag) {
-    override fun serialize(parent: XmlElement, index: Int, resourceCallback: (BaseResource) -> Unit) =
-        super.serialize(parent, index, resourceCallback).apply {
-            dependency?.let { setAttribute("android:dependency", it) }
+    dependency: String? = null,
+) : BasePreference(sorting.appendSortType(key), titleKey, summaryKey, icon, iconBold, layout, tag, dependency) {
+    override fun serialize(parent: XmlElement, index: Int) =
+        super.serialize(parent, index).apply {
             preferences.forEach {
-                it.serialize(this, children.size, resourceCallback)
+                it.serialize(this, children.size)
             }
         }
 

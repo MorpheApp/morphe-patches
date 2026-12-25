@@ -51,7 +51,7 @@ val snapFeedScrollPatch = patch(
     execute {
         // 'Volume key navigation' tracks the feeds only with 2026.37.0 and newer.
         if (!is_2026_37_0_or_greater) {
-            return@execute Logger.getLogger(this::class.java.name).warning(
+            return@execute Logger.getLogger(this::class.java.name).info(
                 "'Snap feed scrolling' does not work with Reddit 2026.36.0 and earlier"
             )
         }

@@ -10,11 +10,6 @@
 
 package app.morphe.extension.youtube.shared;
 
-import java.util.HashMap;
-import java.util.Map;
-
-import app.morphe.extension.shared.Logger;
-
 /**
  * Regular player type.
  */
@@ -54,48 +49,21 @@ public enum PlayerType {
     VIRTUAL_REALITY_FULLSCREEN,
     WATCH_WHILE_PICTURE_IN_PICTURE;
 
-    private static final Map<String, PlayerType> nameToPlayerType = new HashMap<>();
-
-    static {
-        for (PlayerType type : values()) {
-            nameToPlayerType.put(type.name(), type);
-        }
-    }
-
-    /**
-     * player type change listener
-     */
-    private static final Event<PlayerType> onChange = new Event<>();
-
-    private static volatile PlayerType currentPlayerType = NONE; // Read/write from different threads.
+    private static final EnumState<PlayerType> state = new EnumState<>(values(), NONE);
 
     public static Event<PlayerType> getOnChange() {
-        return onChange;
+        return state.getOnChange();
     }
 
     public static void setFromString(String enumName) {
-        PlayerType newType = nameToPlayerType.get(enumName);
-        if (newType == null) {
-            Logger.printException(() -> "Unknown PlayerType encountered: " + enumName);
-        } else {
-            setCurrent(newType);
-        }
+        state.setFromString(enumName);
     }
 
     /**
      * The current player type.
      */
     public static PlayerType getCurrent() {
-        return currentPlayerType;
-    }
-
-    private static void setCurrent(PlayerType type) {
-        if (currentPlayerType != type) {
-            Logger.printDebug(() -> "Changed to: " + type);
-
-            currentPlayerType = type;
-            onChange.invoke(type);
-        }
+        return state.getCurrent();
     }
 
     /**

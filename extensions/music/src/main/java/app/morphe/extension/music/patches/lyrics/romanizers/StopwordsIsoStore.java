@@ -12,9 +12,6 @@ import androidx.annotation.Nullable;
 import org.json.JSONObject;
 
 import java.io.File;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -23,9 +20,8 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
-import app.morphe.extension.music.patches.lyrics.LyricsDirectories;
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.utils.StreamUtils;
 
 /** Downloadable per-language stopword table from stopwords-iso (MIT). */
 public final class StopwordsIsoStore {
@@ -43,8 +39,7 @@ public final class StopwordsIsoStore {
 
     @Nullable
     public static File file() {
-        File dir = LyricsDirectories.directory(LyricsDirectories.WORD_DICT);
-        return dir == null ? null : new File(dir, FILE);
+        return RomanizationDictionary.wordDictionaryFile(FILE);
     }
 
     public static boolean isReady() {
@@ -58,36 +53,16 @@ public final class StopwordsIsoStore {
             listener.onReady(size());
             return;
         }
-        Utils.runOnBackgroundThread(() -> {
-            try {
-                File dir = LyricsDirectories.directory(LyricsDirectories.WORD_DICT);
-                if (dir == null) {
-                    throw new IOException("no dictionary directory");
-                }
-                File target = new File(dir, FILE);
-                if (!target.exists()) {
-                    listener.onDownload(NAME, 0);
-                    RomanizationDictionary.download(URL, target, NAME, listener);
-                } else {
-                    listener.onDownload(NAME, 100);
-                }
-                Map<String, Set<String>> map = read(target);
-                parsed = map;
-                listener.onReady(size(map));
-            } catch (Throwable ex) {
-                Logger.printDebug(() -> "Could not load stopwords-iso",
-                        ex instanceof Exception e ? e : new RuntimeException(ex));
-                listener.onFailed();
-            }
+        RomanizationDictionary.ensureWordDictionary(URL, FILE, NAME, listener, target -> {
+            Map<String, Set<String>> map = read(target);
+            parsed = map;
+            return size(map);
         });
     }
 
     public static void delete() {
         parsed = null;
-        File f = file();
-        if (f != null && f.exists()) {
-            Utils.deleteQuietly(f);
-        }
+        RomanizationDictionary.deleteWordDictionary(FILE);
     }
 
     public static Set<String> forLanguage(@Nullable String language) {
@@ -141,7 +116,7 @@ public final class StopwordsIsoStore {
     }
 
     private static Map<String, Set<String>> read(File file) throws Exception {
-        String json = new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8);
+        String json = StreamUtils.readText(file);
         JSONObject root = new JSONObject(json);
         Map<String, Set<String>> out = new HashMap<>();
         Iterator<String> keys = root.keys();

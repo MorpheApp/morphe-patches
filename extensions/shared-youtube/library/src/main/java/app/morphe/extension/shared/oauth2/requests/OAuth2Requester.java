@@ -14,6 +14,7 @@ import android.net.Uri;
 import androidx.annotation.GuardedBy;
 import androidx.annotation.Nullable;
 
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.IOException;
@@ -28,6 +29,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.oauth2.object.AccessTokenData;
 import app.morphe.extension.shared.oauth2.object.ActivationCodeData;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.requests.Route;
 import app.morphe.extension.shared.settings.BaseSettings;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 
@@ -116,6 +118,37 @@ public class OAuth2Requester {
         }
     }
 
+    private interface OAuth2Call<T> {
+        @Nullable
+        T send() throws Exception;
+    }
+
+    /**
+     * @param name           Name of the call, used only for logging.
+     * @param showErrorToast If a connection error is shown.
+     * @return The result of the call, or null if it failed.
+     */
+    @Nullable
+    private static <T> T sendCall(String name, boolean showErrorToast, OAuth2Call<T> call) {
+        Utils.verifyOffMainThread();
+        try {
+            return call.send();
+        } catch (SocketTimeoutException ex) {
+            handleConnectionError(str("morphe_oauth2_connection_failure_timeout"), ex, showErrorToast);
+        } catch (IOException ex) {
+            handleConnectionError(str("morphe_oauth2_connection_failure_generic"), ex, showErrorToast);
+        } catch (Exception ex) {
+            Logger.printException(() -> name + " failure", ex);
+        }
+        return null;
+    }
+
+    private static HttpURLConnection postJson(Route route, JSONObject body) throws IOException {
+        HttpURLConnection connection = OAuth2Routes.getJsonConnectionFromRoute(route);
+        Requester.writeBody(connection, body.toString().getBytes(StandardCharsets.UTF_8));
+        return connection;
+    }
+
     private static void clearAll(boolean clearedByUser) {
         if (!clearedByUser) {
             Utils.showToastShort(str("morphe_oauth2_toast_invalid"));
@@ -191,35 +224,26 @@ public class OAuth2Requester {
         Utils.verifyOffMainThread();
 
         synchronized (OAuth2Requester.class) {
-            try {
-                HttpURLConnection connection = OAuth2Routes.getJsonConnectionFromRoute(OAuth2Routes.DEVICE_CODE);
-
-                JSONObject jsonObject = new JSONObject();
-                jsonObject.put("client_id", CLIENT_ID);
-                jsonObject.put("scope", OAUTH2_SCOPE);
+            return sendCall("getActivationCodeData", true, () -> {
+                JSONObject body = new JSONObject();
+                body.put("client_id", CLIENT_ID);
+                body.put("scope", OAUTH2_SCOPE);
                 // Android YouTube VR app also uses random UUIDs.
-                jsonObject.put("device_id", UUID.randomUUID().toString());
-                jsonObject.put("device_model", DEVICE_MODEL);
+                body.put("device_id", UUID.randomUUID().toString());
+                body.put("device_model", DEVICE_MODEL);
 
-                Requester.writeBody(connection, jsonObject.toString().getBytes(StandardCharsets.UTF_8));
-
+                HttpURLConnection connection = postJson(OAuth2Routes.DEVICE_CODE, body);
                 final int responseCode = connection.getResponseCode();
-
-                if (responseCode == Requester.HTTP_STATUS_CODE_SUCCESS) {
-                    ActivationCodeData fetchedActivationCodeData = new ActivationCodeData(Requester.parseJSONObjectAndDisconnect(connection));
-                    Logger.printDebug(() -> "deviceCode: " + fetchedActivationCodeData);
-                    lastFetchedActivationCodeData = fetchedActivationCodeData;
-                    return fetchedActivationCodeData;
+                if (responseCode != Requester.HTTP_STATUS_CODE_SUCCESS) {
+                    handleConnectionError(str("morphe_oauth2_connection_failure_status", responseCode), null, true);
+                    return null;
                 }
-                handleConnectionError(str("morphe_oauth2_connection_failure_status", responseCode), null, true);
-            } catch (SocketTimeoutException ex) {
-                handleConnectionError(str("morphe_oauth2_connection_failure_timeout"), ex, true);
-            } catch (IOException ex) {
-                handleConnectionError(str("morphe_oauth2_connection_failure_generic"), ex, true);
-            } catch (Exception ex) {
-                Logger.printException(() -> "getActivationCodeData failure", ex);
-            }
-            return null;
+
+                ActivationCodeData fetchedActivationCodeData = new ActivationCodeData(Requester.parseJSONObjectAndDisconnect(connection));
+                Logger.printDebug(() -> "deviceCode: " + fetchedActivationCodeData);
+                lastFetchedActivationCodeData = fetchedActivationCodeData;
+                return fetchedActivationCodeData;
+            });
         }
     }
 
@@ -228,75 +252,65 @@ public class OAuth2Requester {
         Utils.verifyOffMainThread();
 
         synchronized (OAuth2Requester.class) {
-            try {
-                ActivationCodeData activationCodeData = lastFetchedActivationCodeData;
-                if (!isActivationCodeDataAvailable(activationCodeData)) {
-                    Logger.printDebug(() -> "Activation code has expired");
-                    clearAll(false);
-                    return null;
-                }
-
-                HttpURLConnection connection = OAuth2Routes.getJsonConnectionFromRoute(OAuth2Routes.ACCESS_TOKEN);
-
-                JSONObject jsonObject = new JSONObject();
-                jsonObject.put("client_id", CLIENT_ID);
-                jsonObject.put("client_secret", CLIENT_SECRET);
-                jsonObject.put("code", activationCodeData.deviceCode);
-                jsonObject.put("grant_type", GRANT_TYPE_DEFAULT);
-
-                Requester.writeBody(connection, jsonObject.toString().getBytes(StandardCharsets.UTF_8));
-
-                final int responseCode = connection.getResponseCode();
-
-                if (responseCode == Requester.HTTP_STATUS_CODE_SUCCESS) {
-                    JSONObject json = Requester.parseJSONObjectAndDisconnect(connection);
-                    String errorKey = "error";
-                    if (json.has(errorKey)) {
-                        String error = json.getString("error");
-                        Logger.printDebug(() -> "getRefreshTokenData error:" + error);
-                        if (error.equalsIgnoreCase("authorization_pending")) {
-                            if (showErrorToastIfAccessNotApproved) {
-                                Utils.showToastLong(str("morphe_oauth2_connection_failure_auth_not_approved"));
-                            }
-                            return null;
-                        }
-
-                        Utils.showToastLong(str("morphe_oauth2_connection_failure_auth_error", error));
-                        return null;
-                    }
-
-                    AccessTokenData fetchedAccessTokenData = new AccessTokenData(json);
-                    Logger.printDebug(() -> "getRefreshTokenData updated lastFetchedAccessTokenData");
-                    lastFetchedAccessTokenData = fetchedAccessTokenData;
-                    return fetchedAccessTokenData;
-                }
-                handleConnectionError(str("morphe_oauth2_connection_failure_status", responseCode), null, true);
-            } catch (SocketTimeoutException ex) {
-                handleConnectionError(str("morphe_oauth2_connection_failure_timeout"), ex, true);
-            } catch (IOException ex) {
-                handleConnectionError(str("morphe_oauth2_connection_failure_generic"), ex, true);
-            } catch (Exception ex) {
-                Logger.printException(() -> "getRefreshTokenData failure", ex);
-            }
-            return null;
+            return sendCall("getRefreshTokenData", true,
+                    () -> fetchRefreshTokenData(showErrorToastIfAccessNotApproved));
         }
     }
 
+    @Nullable
+    @GuardedBy("OAuth2Requester.class")
+    private static AccessTokenData fetchRefreshTokenData(boolean showErrorToastIfAccessNotApproved)
+            throws IOException, JSONException {
+        ActivationCodeData activationCodeData = lastFetchedActivationCodeData;
+        if (!isActivationCodeDataAvailable(activationCodeData)) {
+            Logger.printDebug(() -> "Activation code has expired");
+            clearAll(false);
+            return null;
+        }
+
+        JSONObject body = new JSONObject();
+        body.put("client_id", CLIENT_ID);
+        body.put("client_secret", CLIENT_SECRET);
+        body.put("code", activationCodeData.deviceCode);
+        body.put("grant_type", GRANT_TYPE_DEFAULT);
+
+        HttpURLConnection connection = postJson(OAuth2Routes.ACCESS_TOKEN, body);
+        final int responseCode = connection.getResponseCode();
+        if (responseCode != Requester.HTTP_STATUS_CODE_SUCCESS) {
+            handleConnectionError(str("morphe_oauth2_connection_failure_status", responseCode), null, true);
+            return null;
+        }
+
+        JSONObject json = Requester.parseJSONObjectAndDisconnect(connection);
+        String errorKey = "error";
+        if (json.has(errorKey)) {
+            String error = json.getString(errorKey);
+            Logger.printDebug(() -> "getRefreshTokenData error:" + error);
+            if (!error.equalsIgnoreCase("authorization_pending")) {
+                Utils.showToastLong(str("morphe_oauth2_connection_failure_auth_error", error));
+            } else if (showErrorToastIfAccessNotApproved) {
+                Utils.showToastLong(str("morphe_oauth2_connection_failure_auth_not_approved"));
+            }
+            return null;
+        }
+
+        AccessTokenData fetchedAccessTokenData = new AccessTokenData(json);
+        Logger.printDebug(() -> "getRefreshTokenData updated lastFetchedAccessTokenData");
+        lastFetchedAccessTokenData = fetchedAccessTokenData;
+        return fetchedAccessTokenData;
+    }
+
     private static void updateAccessTokenData(String refreshToken, boolean showErrorToast) {
-        Utils.verifyOffMainThread();
         Objects.requireNonNull(refreshToken);
 
-        try {
-            HttpURLConnection connection = OAuth2Routes.getJsonConnectionFromRoute(OAuth2Routes.ACCESS_TOKEN);
+        sendCall("updateAccessTokenData", showErrorToast, () -> {
+            JSONObject body = new JSONObject();
+            body.put("client_id", CLIENT_ID);
+            body.put("client_secret", CLIENT_SECRET);
+            body.put("refresh_token", refreshToken);
+            body.put("grant_type", GRANT_TYPE_REFRESH);
 
-            JSONObject jsonObject = new JSONObject();
-            jsonObject.put("client_id", CLIENT_ID);
-            jsonObject.put("client_secret", CLIENT_SECRET);
-            jsonObject.put("refresh_token", refreshToken);
-            jsonObject.put("grant_type", GRANT_TYPE_REFRESH);
-
-            Requester.writeBody(connection, jsonObject.toString().getBytes(StandardCharsets.UTF_8));
-
+            HttpURLConnection connection = postJson(OAuth2Routes.ACCESS_TOKEN, body);
             final int responseCode = connection.getResponseCode();
 
             if (responseCode == Requester.HTTP_STATUS_CODE_SUCCESS) {
@@ -324,19 +338,12 @@ public class OAuth2Requester {
             } else {
                 handleConnectionError(str("morphe_oauth2_connection_failure_status", responseCode), null, showErrorToast);
             }
-        } catch (SocketTimeoutException ex) {
-            handleConnectionError(str("morphe_oauth2_connection_failure_timeout"), ex, showErrorToast);
-        } catch (IOException ex) {
-            handleConnectionError(str("morphe_oauth2_connection_failure_generic"), ex, showErrorToast);
-        } catch (Exception ex) {
-            Logger.printException(() -> "updateAccessTokenData failure", ex);
-        }
+            return null;
+        });
     }
 
     private static boolean revokeRefreshToken(String refreshToken) {
-        Utils.verifyOffMainThread();
-
-        try {
+        return Boolean.TRUE.equals(sendCall("revokeRefreshToken", true, () -> {
             HttpURLConnection connection = OAuth2Routes.getUrlConnectionFromRoute(OAuth2Routes.REVOKE_TOKEN);
 
             Uri bodyUri = new Uri.Builder()
@@ -346,18 +353,11 @@ public class OAuth2Requester {
             Requester.writeBody(connection, query.getBytes(StandardCharsets.UTF_8));
 
             final int responseCode = connection.getResponseCode();
-
             if (responseCode == Requester.HTTP_STATUS_CODE_SUCCESS) {
                 return true;
             }
             handleConnectionError(str("morphe_oauth2_connection_failure_status", responseCode), null, true);
-        } catch (SocketTimeoutException ex) {
-            handleConnectionError(str("morphe_oauth2_connection_failure_timeout"), ex, true);
-        } catch (IOException ex) {
-            handleConnectionError(str("morphe_oauth2_connection_failure_generic"), ex, true);
-        } catch (Exception ex) {
-            Logger.printException(() -> "revokeAccessToken failure", ex);
-        }
-        return false;
+            return false;
+        }));
     }
 }

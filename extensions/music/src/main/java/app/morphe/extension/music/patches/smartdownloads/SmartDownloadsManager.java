@@ -21,6 +21,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
+import app.morphe.extension.music.patches.lyrics.DownloadLyricsSync;
 import app.morphe.extension.music.patches.smartdownloads.SmartCleanupEngine.CleanupMode;
 import app.morphe.extension.music.patches.smartdownloads.SmartCleanupEngine.StorageMode;
 import app.morphe.extension.music.settings.Settings;
@@ -403,6 +404,7 @@ public final class SmartDownloadsManager {
 
     void onTrackDownloadVerified(String videoId) {
         store.markCached(videoId, System.currentTimeMillis(), 0);
+        DownloadLyricsSync.onVideoDownloaded(videoId);
     }
 
     /**

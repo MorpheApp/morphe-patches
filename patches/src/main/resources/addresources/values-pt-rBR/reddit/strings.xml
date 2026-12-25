@@ -377,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Ocultar seção \"As pessoas também pesquisam\"</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Oculta a seção \"As pessoas também pesquisam\" dos resultados de pesquisa</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">Oculta posts fixados</string>
+  <string name="morphe_hide_pinned_posts_summary">Oculta posts fixados nos feeds dos subreddits</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">Velocidade de reprodução do vídeo</string>
   <string name="morphe_video_playback_speed_controls_summary">Adiciona os controles de velocidade de reprodução do Reddit (0,5x a 2x) ao player de vídeo em tela cheia</string>
@@ -401,6 +404,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_feed_post_subreddit_icon_summary">Oculta o ícone do subreddit no cabeçalho das postagens nos feeds</string>
   <string name="morphe_hide_feed_post_mod_badge_title">Ocultar emblemas de mod nos feeds</string>
   <string name="morphe_hide_feed_post_mod_badge_summary">Oculta emblemas de moderadores e administradores no cabeçalho das postagens nos feeds</string>
+  <string name="morphe_hide_feed_post_menu_button_title">Ocultar botões de menu nos feeds</string>
+  <string name="morphe_hide_feed_post_menu_button_summary">Oculta o botão de menu (três pontos) das publicações nos feeds. Publicações abertas ainda mostram seu botão de menu</string>
   <string name="morphe_hide_feed_post_header_title">Ocultar cabeçalho da publicação nos feeds de subreddits</string>
   <string name="morphe_hide_feed_post_header_summary">Oculta todo o cabeçalho, incluindo o botão de menu, de publicações que mostram o autor, como nos feeds de subreddits</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
@@ -454,6 +459,9 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Desabilitar popup de captura de tela</string>
   <string name="morphe_disable_screenshot_popup_summary">Desabilita o popup que aparece ao tirar uma captura de tela</string>
+  <!-- layout.search.hideSearchBarLogoPatch -->
+  <string name="morphe_hide_search_bar_logo_title">Ocultar logotipo da barra de pesquisa</string>
+  <string name="morphe_hide_search_bar_logo_summary">Oculta o logotipo do Reddit na barra de pesquisa</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Mostrar Feeds Personalizados em linha própria</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Mover Feeds Personalizados fora de Comunidades para sua própria linha acima de Favoritos</string>
@@ -469,6 +477,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">Ocultar a prateleira \'Reddit Pro\'</string>
   <string name="morphe_hide_resources_shelf_title">Ocultar prateleira de Recursos</string>
   <string name="morphe_hide_start_a_community_shelf_title">Ocultar prateleira \'Criar uma comunidade\'</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">Limite de comunidades visitadas recentemente</string>
+  <string name="morphe_recently_visited_limit_summary">Escolha quantas comunidades manter (%1$s–%2$s). Se você diminuir o limite, o Reddit removerá as entradas mais antigas na próxima vez que você visitar uma comunidade</string>
+  <string name="morphe_recently_visited_limit_invalid">Digite um número inteiro de %1$s a %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Mostrar configurações do Morphe</string>
   <string name="morphe_settings_in_sidebar_summary">Mostra as configurações do Morphe no topo da barra lateral</string>

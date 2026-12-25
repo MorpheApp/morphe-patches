@@ -61,6 +61,8 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_notification_icon_ai_hint">நிலைப்பட்டை மற்றும் அறிவிப்புகளில் உள்ள சிறிய ஐகான்</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
   <!-- misc.spoof.spoofVideoStreamsPatch -->
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_spoof_video_streams_unavailable_summary">இந்த அம்சத்தைப் பயன்படுத்த, \'Morphe MicroG stream spoofing\'-ஐ ஆஃப் செய்யவும்</string>
   <string name="morphe_spoof_video_streams_ai_hint">இயங்காத வீடியோக்கள், தொடர்ந்து லோட் ஆகும் அல்லது பஃபரிங் ஆகும் வீடியோக்கள், அல்லது பிளேபேக் பிழை அல்லது \'உள்ளடக்கம் கிடைக்கவில்லை\' என்று காட்டும் வீடியோக்களைச் சரிசெய்கிறது</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
@@ -114,21 +116,22 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_failed">இணையதளப் பக்க ஸ்கிரிப்ட்லெட்டுகள் தோல்வியுற்றன: %s</string>
+  <string name="morphe_spoof_video_streams_website_unusual_traffic">அசாதாரண டிராஃபிக் காரணமாக Google வலை கிளையண்ட் பக்கத்தைத் தடுத்தது (google.com/sorry). இது YouTube பாட் சரிபார்ப்பு அல்ல. வேறொரு கிளையண்டைப் பயன்படுத்துகிறது</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\'Android VR\' உள்நுழைவு</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\'-க்கு தனி உள்நுழைவு தேவை. தொடர இங்கே தட்டவும்</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">தற்போது \'Android VR\'-இல் உள்நுழைந்துள்ளீர்கள்</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">இந்த அம்சத்தைப் பயன்படுத்த, \'Default client\'-ஐ \'Android VR\' என மாற்றவும்</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"MicroG-RE ஆல் கட்டுப்படுத்தப்படுகிறது
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"MicroG-ஆல் கட்டுப்படுத்தப்படுகிறது
 
-பழைய உள்நுழைவு முறையைப் பயன்படுத்த, 'Sign in to Google apps'-ஐ முடக்கவும்"</string>
+பழைய உள்நுழைவு முறையைப் பயன்படுத்த, 'Google செயலிகளில் உள்நுழை' என்பதை முடக்கவும்"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">\'Android VR\'-இல் உள்நுழையவும்</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"'Android VR'-இல் உள்நுழைவது சில பயனர்களுக்குப் பதிப்புவலையில் ஏற்படும் சிக்கல்களைச் சரிசெய்யும்
 
 உள்நுழைய, கீழே உள்ள தொடர பொத்தானை அழுத்தவும்"</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Web உள்நுழைவு</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">விருப்பத்தேர்வு: உங்கள் கணக்கைப் பயன்படுத்தி வீடியோக்களை இயக்க YouTube இணையதளத்தில் உள்நுழையவும். தொடர இங்கே தட்டவும்</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">தற்போது YouTube இணையதளத்தில் உள்நுழைந்துள்ளது</string>
@@ -220,10 +223,18 @@ AI-யிடம் குறுகிய குறியீட்டைக் �
   <!-- 'Component path builder strings' is the technical name for identifying the Litho UI layout items to hide. This is an advanced feature and most users will never use this. -->
   <!-- layout.hide.settingsmenu.hideSettingsMenuFilterPatch -->
   <!-- interaction.dialog.removeViewerDiscretionDialogPatch -->
-  <!-- misc.potoken.poTokenProviderPatch -->
-  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
-         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
+  <!-- misc.spoof.microGStreamSpoofingPatch -->
+  <string name="morphe_microg_stream_spoofing_title">Morphe MicroG ஸ்ட்ரீம் ஸ்பூஃபிங்</string>
+  <string name="morphe_microg_stream_spoofing_entry_1">முடக்கப்பட்டது</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG உள்ளூர் ஸ்பூஃபிங் (பரிந்துரைக்கப்படுகிறது)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Morphe MicroG API ஸ்பூஃபிங்</string>
+  <string name="morphe_microg_stream_spoofing_unsupported_toast">MicroG-ஐ மேம்படுத்தவும். நிறுவப்பட்ட பதிப்பு stream spoofing-ஐ ஆதரிக்கவில்லை</string>
+  <string name="morphe_microg_stream_spoofing_dialog_title">Morphe MicroG stream spoofing வேலை செய்யவில்லை</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
+  <string name="morphe_microg_stream_spoofing_dialog_message">"வீடியோக்களை இயக்க தேவையானவற்றை Morphe MicroG பெற முடியவில்லை
+
+இயக்கத்தை சரிசெய்ய 'Spoof video streams'-ஐ ஆன் செய்யவும்"</string>
+  <string name="morphe_microg_stream_spoofing_dialog_turn_on">ஆன் செய்யவும்</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_ai_hint">ஆப்பின் பழைய தோற்றம் மற்றும் தளவமைப்பைக் கொண்டு வரவும்</string>
   <!-- misc.framerate.baseAppRefreshRatePatch -->

@@ -30,10 +30,10 @@ public class ThaiSyllableSplitterTest {
         Path file = Files.createTempFile("thai-syllables-test", ".bin");
         file.toFile().deleteOnExit();
         WordReadingTable.Builder builder =
-                new WordReadingTable.Builder(file, ThaiSyllableStore.MAGIC, 1 << 12);
+                new WordReadingTable.Builder(file, WordListStore.THAI_SYLLABLES.magic, 1 << 12);
         for (String s : SYLLABLES) builder.put(s, "1");
         builder.finish(0);
-        WordReadingTable table = WordReadingTable.open(file, ThaiSyllableStore.MAGIC);
+        WordReadingTable table = WordReadingTable.open(file, WordListStore.THAI_SYLLABLES.magic);
         return new ThaiSyllableSplitter(table);
     }
 

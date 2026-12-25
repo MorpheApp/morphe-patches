@@ -7,12 +7,11 @@
 
 package app.morphe.extension.music.patches.jam;
 
-import java.io.ByteArrayOutputStream;
 import java.net.URI;
-import java.nio.charset.StandardCharsets;
 
 import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.innertube.utils.ProtoWriter;
 
 /** Sanitized native display model: content ID and public display metadata only. */
 @SuppressWarnings("unused")
@@ -35,34 +34,8 @@ public final class QueueModel {
     private static final int THUMBNAIL_LIST_FIELD = 1;
     private static final int THUMBNAIL_URL_FIELD = 1;
 
-    private static byte[] field(int number, byte[] value) {
-        ByteArrayOutputStream out = new ByteArrayOutputStream();
-        number(out, ((long) number << 3) | 2);
-        number(out, value.length);
-        out.write(value, 0, value.length);
-        return out.toByteArray();
-    }
-
-    private static byte[] text(int number, String value) {
-        return field(number, value.getBytes(StandardCharsets.UTF_8));
-    }
-
-    private static void number(ByteArrayOutputStream out, long value) {
-        while ((value & ~127L) != 0) {
-            out.write(((int) value & 127) | 128);
-            value >>>= 7;
-        }
-        out.write((int) value);
-    }
-
-    private static byte[] concat(byte[]... values) {
-        ByteArrayOutputStream out = new ByteArrayOutputStream();
-        for (byte[] value : values) out.write(value, 0, value.length);
-        return out.toByteArray();
-    }
-
-    private static byte[] label(String value) {
-        return text(LABEL_TEXT_FIELD, value);
+    private static ProtoWriter label(String value) {
+        return new ProtoWriter().writeString(LABEL_TEXT_FIELD, value);
     }
 
     public static String thumbnail(String url, String video) {
@@ -101,25 +74,23 @@ public final class QueueModel {
          * slot used by this target; field 3 carries the thumbnail; field 7 is
          * its watch navigation endpoint; field 10 is the stable video ID.
          */
-        byte[] watch = field(
+        ProtoWriter watch = new ProtoWriter().writeMessage(
             WATCH_ENDPOINT_FIELD,
-            text(WATCH_VIDEO_ID_FIELD, video)
+            new ProtoWriter().writeString(WATCH_VIDEO_ID_FIELD, video)
         );
-        byte[] thumbnail = field(
+        ProtoWriter thumbnail = new ProtoWriter().writeMessage(
             THUMBNAIL_LIST_FIELD,
-            text(THUMBNAIL_URL_FIELD, thumbnail(picture, video))
+            new ProtoWriter().writeString(THUMBNAIL_URL_FIELD, thumbnail(picture, video))
         );
-        byte[] renderer = concat(
-            field(RENDERER_TITLE_FIELD, label(title)),
-            field(RENDERER_SUBTITLE_FIELD, label(artist)),
-            field(RENDERER_SECONDARY_SUBTITLE_FIELD, label(artist)),
-            field(RENDERER_THUMBNAIL_FIELD, thumbnail),
-            field(RENDERER_NAVIGATION_ENDPOINT_FIELD, watch),
-            text(RENDERER_VIDEO_ID_FIELD, video)
-        );
-        return field(
-            WRAPPER_RENDERER_FIELD,
-            field(MUSIC_RESPONSIVE_LIST_ITEM_RENDERER_FIELD, renderer)
-        );
+        ProtoWriter renderer = new ProtoWriter()
+            .writeMessage(RENDERER_TITLE_FIELD, label(title))
+            .writeMessage(RENDERER_SUBTITLE_FIELD, label(artist))
+            .writeMessage(RENDERER_SECONDARY_SUBTITLE_FIELD, label(artist))
+            .writeMessage(RENDERER_THUMBNAIL_FIELD, thumbnail)
+            .writeMessage(RENDERER_NAVIGATION_ENDPOINT_FIELD, watch)
+            .writeString(RENDERER_VIDEO_ID_FIELD, video);
+        ProtoWriter wrapper = new ProtoWriter()
+            .writeMessage(MUSIC_RESPONSIVE_LIST_ITEM_RENDERER_FIELD, renderer);
+        return new ProtoWriter().writeMessage(WRAPPER_RENDERER_FIELD, wrapper).toByteArray();
     }
 }

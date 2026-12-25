@@ -17,8 +17,6 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 
-import app.morphe.extension.shared.Utils;
-
 /**
  * Mandarin word readings from pinyin-pro, which knows words the {@link UniDictionaryStore} character
  * tables do not; character readings come from {@link UniDictionaryStore#pinyinReading(char)}, this
@@ -52,9 +50,8 @@ public final class PinyinDictionaryStore {
      * a word table does not cover would be missing.
      */
     public static boolean isReady() {
-        try (WordReadingTable words = word()) {
-            return UniDictionaryStore.isReady() && words != null;
-        }
+        WordReadingTable words = word();
+        return UniDictionaryStore.isReady() && words != null;
     }
 
     /**
@@ -62,11 +59,7 @@ public final class PinyinDictionaryStore {
      * {@link UniDictionaryStore}'s to remove, and is left alone.
      */
     public static void delete() {
-        WORDS.clear();
-        File file = WORDS.file();
-        if (file != null && file.exists()) {
-            Utils.deleteQuietly(file);
-        }
+        WORDS.delete();
     }
 
     /** The reading of a character, delegated to the shared character tables. */
@@ -99,17 +92,15 @@ public final class PinyinDictionaryStore {
     }
 
     private static int entries() {
-        try (WordReadingTable words = word()) {
-            return words == null ? 0 : words.size();
-        }
+        WordReadingTable words = word();
+        return words == null ? 0 : words.size();
     }
 
     private static void build() throws IOException {
-        File directory = RomanizationDictionary.directory();
-        if (directory == null) throw new IOException("no cache directory");
+        File directory = RomanizationDictionary.requireDirectory();
 
-        WORDS.build(directory, WORDS_URL, WORDS_ARCHIVE, PinyinDictionaryStore::addWords, PinyinDictionaryStore.CHANNEL);
-        PinyinDictionaryStore.CHANNEL.onReady(entries());
+        WORDS.build(directory, WORDS_URL, WORDS_ARCHIVE, PinyinDictionaryStore::addWords, CHANNEL);
+        CHANNEL.onReady(entries());
     }
 
     /**
@@ -150,7 +141,7 @@ public final class PinyinDictionaryStore {
     }
 
     @Nullable
-    private static String quoted(String line, int from) {
+    static String quoted(String line, int from) {
         if (from < 0) return null;
         int open = line.indexOf('"', from);
         if (open < 0) return null;
@@ -162,7 +153,7 @@ public final class PinyinDictionaryStore {
      * The erhua suffix rides on the syllable before it, since such a word has one syllable
      * fewer than it has characters.
      */
-    private static String withErhua(String reading) {
+    static String withErhua(String reading) {
         int cut = reading.lastIndexOf(' ');
         if (cut < 0 || !"er".equals(reading.substring(cut + 1))) return reading;
         return reading.substring(0, cut) + "r";

@@ -13,8 +13,6 @@ import static org.junit.Assert.assertNull;
 import org.junit.Before;
 import org.junit.Test;
 
-import java.lang.reflect.Method;
-
 import app.morphe.extension.music.patches.lyrics.LyricsTestEnv;
 
 public class PinyinDictionaryStoreTest {
@@ -25,86 +23,74 @@ public class PinyinDictionaryStoreTest {
     }
 
     @Test
-    public void quotedExtractsQuotedString() throws Exception {
-        assertEquals("word", callQuoted("\"word\": value", 0));
+    public void quotedExtractsQuotedString() {
+        assertEquals("word", PinyinDictionaryStore.quoted("\"word\": value", 0));
     }
 
     @Test
-    public void quotedExtractsFromPosition() throws Exception {
+    public void quotedExtractsFromPosition() {
         // The opening '"' is at index 5; from=6 skips it and finds only the closing quote.
-        assertEquals("reading", callQuoted("key: \"reading\"", 5));
+        assertEquals("reading", PinyinDictionaryStore.quoted("key: \"reading\"", 5));
     }
 
     @Test
-    public void quotedReturnsNullWhenNoOpenQuote() throws Exception {
-        assertNull(callQuoted("no quote", 0));
+    public void quotedReturnsNullWhenNoOpenQuote() {
+        assertNull(PinyinDictionaryStore.quoted("no quote", 0));
     }
 
     @Test
-    public void quotedReturnsNullWhenNoCloseQuote() throws Exception {
-        assertNull(callQuoted("\"no close", 0));
+    public void quotedReturnsNullWhenNoCloseQuote() {
+        assertNull(PinyinDictionaryStore.quoted("\"no close", 0));
     }
 
     @Test
-    public void quotedReturnsNullForNegativeFrom() throws Exception {
-        assertNull(callQuoted("\"word\"", -1));
+    public void quotedReturnsNullForNegativeFrom() {
+        assertNull(PinyinDictionaryStore.quoted("\"word\"", -1));
     }
 
     @Test
-    public void quotedExtractsEmptyQuotedString() throws Exception {
-        assertEquals("", callQuoted("\"\"", 0));
+    public void quotedExtractsEmptyQuotedString() {
+        assertEquals("", PinyinDictionaryStore.quoted("\"\"", 0));
     }
 
     @Test
-    public void quotedHandlesQuotedWithColons() throws Exception {
-        assertEquals("a: b", callQuoted("\"a: b\"", 0));
+    public void quotedHandlesQuotedWithColons() {
+        assertEquals("a: b", PinyinDictionaryStore.quoted("\"a: b\"", 0));
     }
 
     @Test
-    public void withErhuaReplacesErSuffix() throws Exception {
-        assertEquals("ger", callWithErhua("ge er"));
+    public void withErhuaReplacesErSuffix() {
+        assertEquals("ger", PinyinDictionaryStore.withErhua("ge er"));
     }
 
     @Test
-    public void withErhuaNoSpaceReturnsUnchanged() throws Exception {
-        assertEquals("ge", callWithErhua("ge"));
+    public void withErhuaNoSpaceReturnsUnchanged() {
+        assertEquals("ge", PinyinDictionaryStore.withErhua("ge"));
     }
 
     @Test
-    public void withErhuaNotErSuffixReturnsUnchanged() throws Exception {
-        assertEquals("ge er2", callWithErhua("ge er2"));
+    public void withErhuaNotErSuffixReturnsUnchanged() {
+        assertEquals("ge er2", PinyinDictionaryStore.withErhua("ge er2"));
     }
 
     @Test
-    public void withErhuaTrailingSpaceReturnsUnchanged() throws Exception {
-        assertEquals("ge er ", callWithErhua("ge er "));
+    public void withErhuaTrailingSpaceReturnsUnchanged() {
+        assertEquals("ge er ", PinyinDictionaryStore.withErhua("ge er "));
     }
 
     @Test
-    public void withErhuaMultiSyllableReplacesLast() throws Exception {
+    public void withErhuaMultiSyllableReplacesLast() {
         // "mo er er": last space at index 5, substring(6)="er" matches, so "mo er"+"r"="mo err"
-        assertEquals("mo err", callWithErhua("mo er er"));
+        assertEquals("mo err", PinyinDictionaryStore.withErhua("mo er er"));
     }
 
     @Test
-    public void withErhuaSingleSyllableReturnsUnchanged() throws Exception {
-        assertEquals("er", callWithErhua("er"));
+    public void withErhuaSingleSyllableReturnsUnchanged() {
+        assertEquals("er", PinyinDictionaryStore.withErhua("er"));
     }
 
     @Test
-    public void withErhuaEmptyReturnsUnchanged() throws Exception {
-        assertEquals("", callWithErhua(""));
-    }
-
-    private static String callQuoted(String line, int from) throws Exception {
-        Method method = PinyinDictionaryStore.class.getDeclaredMethod("quoted", String.class, int.class);
-        method.setAccessible(true);
-        return (String) method.invoke(null, line, from);
-    }
-
-    private static String callWithErhua(String reading) throws Exception {
-        Method method = PinyinDictionaryStore.class.getDeclaredMethod("withErhua", String.class);
-        method.setAccessible(true);
-        return (String) method.invoke(null, reading);
+    public void withErhuaEmptyReturnsUnchanged() {
+        assertEquals("", PinyinDictionaryStore.withErhua(""));
     }
 }

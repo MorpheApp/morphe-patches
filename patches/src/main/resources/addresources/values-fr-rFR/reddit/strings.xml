@@ -377,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Masquer la section \'D\'autres personnes recherchent également\'</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Masque la section \'D\'autres personnes recherchent également\' des résultats de recherche</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">Masquer les publications épinglées</string>
+  <string name="morphe_hide_pinned_posts_summary">Masque les publications épinglées dans les flux de subreddit</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">Vitesse de lecture de la vidéo</string>
   <string name="morphe_video_playback_speed_controls_summary">Ajoute les contrôles de vitesse de lecture de Reddit (0,5× à 2×) au lecteur vidéo en plein écran</string>
@@ -401,6 +404,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_feed_post_subreddit_icon_summary">Masque l\'icône du subreddit dans l\'en-tête des publications dans les flux</string>
   <string name="morphe_hide_feed_post_mod_badge_title">Masquer les badges de modération dans les flux</string>
   <string name="morphe_hide_feed_post_mod_badge_summary">Masque les badges de modérateur et d\'administrateur dans l\'en-tête des publications dans les flux</string>
+  <string name="morphe_hide_feed_post_menu_button_title">Masquer les boutons de menu dans les flux</string>
+  <string name="morphe_hide_feed_post_menu_button_summary">Masque le bouton de menu (trois points) des publications dans les flux. Les publications ouvertes affichent toujours leur bouton de menu</string>
   <string name="morphe_hide_feed_post_header_title">Masquer l\'en-tête des publications dans les flux de subreddit</string>
   <string name="morphe_hide_feed_post_header_summary">Masque tout l\'en-tête, y compris le bouton de menu, des publications qui affichent l\'auteur, par ex. dans les flux de subreddit</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
@@ -454,6 +459,9 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Désactiver le pop-up de capture d\'écran</string>
   <string name="morphe_disable_screenshot_popup_summary">Désactive le pop-up qui apparaît lors de la capture d\'écran</string>
+  <!-- layout.search.hideSearchBarLogoPatch -->
+  <string name="morphe_hide_search_bar_logo_title">Masquer le logo de la barre de recherche</string>
+  <string name="morphe_hide_search_bar_logo_summary">Masque le logo Reddit dans la barre de recherche</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Afficher les \'Flux personnalisé\'  sur leur propre ligne</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Déplace les \'Flux personnalisés\' hors de \'Communautés\' vers leur propre ligne au-dessus de \'Favoris\'</string>
@@ -469,6 +477,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">Masquer l\'étagère \'Reddit Pro\'</string>
   <string name="morphe_hide_resources_shelf_title">Masquer l\'étagère \'Ressources\'</string>
   <string name="morphe_hide_start_a_community_shelf_title">Masquer l\'étagère \'Lancer une communauté\'</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">Limite des communautés récemment visitées</string>
+  <string name="morphe_recently_visited_limit_summary">Choisissez le nombre de communautés à conserver (%1$s–%2$s). Si vous réduisez cette limite, Reddit supprimera les entrées les plus anciennes lors de votre prochaine visite d\'une communauté</string>
+  <string name="morphe_recently_visited_limit_invalid">Entrez un nombre entier compris entre %1$s et %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Afficher les paramètres de Morphe</string>
   <string name="morphe_settings_in_sidebar_summary">Affiche les paramètres de Morphe en haut de la barre latérale</string>

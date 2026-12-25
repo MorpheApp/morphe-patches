@@ -175,75 +175,44 @@ final class SabrReadaheadLimit {
      * A target is written with the same number of bytes, so the size of the part does not change.
      * Protobuf varints can have extra empty groups, and parsers accept them.
      */
-    private static void limitReadahead(ByteBuffer chunk, int offset, int length) {
+    static void limitReadahead(ByteBuffer chunk, int offset, int length) {
         final long limitMs = getReadaheadLimitMs();
-        final int end = offset + length;
-        int position = offset;
-        while (position < end) {
-            long tag = 0;
-            for (int shift = 0; ; shift += 7) {
-                if (position >= end || shift > 28) {
-                    return;
-                }
-                final byte b = chunk.get(position++);
-                tag |= (long) (b & 0x7F) << shift;
-                if (b >= 0) {
-                    break;
-                }
-            }
+        byte[] policy = new byte[length];
+        ByteBuffer buffer = chunk.duplicate();
+        buffer.position(offset);
+        buffer.get(policy);
 
-            final int fieldNumber = (int) (tag >>> 3);
-            switch ((int) (tag & 7)) {
-                case WireFormat.WIRETYPE_VARINT -> {
-                    final int valueStart = position;
-                    long value = 0;
-                    for (int shift = 0; ; shift += 7) {
-                        if (position >= end || shift > 63) {
-                            return;
-                        }
-                        final byte b = chunk.get(position++);
-                        value |= (long) (b & 0x7F) << shift;
-                        if (b >= 0) {
-                            break;
-                        }
-                    }
-                    if ((fieldNumber == POLICY_TARGET_AUDIO_READAHEAD_MS_FIELD
-                            || fieldNumber == POLICY_TARGET_VIDEO_READAHEAD_MS_FIELD) && value > limitMs) {
-                        final int valueSize = position - valueStart;
-                        long written = limitMs;
-                        for (int i = 0; i < valueSize; i++) {
-                            final int group = (int) (written & 0x7F);
-                            written >>>= 7;
-                            chunk.put(valueStart + i, (byte) (i < valueSize - 1 ? group | 0x80 : group));
-                        }
-                        // The limit follows the bitrate, so it is logged only when it changes much.
-                        if (Math.abs(limitMs - lastLoggedLimitMs) > lastLoggedLimitMs / 4) {
-                            lastLoggedLimitMs = limitMs;
-                            final long serverMs = value;
-                            Logger.printDebug(() -> "Limiting SABR readahead from " + serverMs + "ms to " + limitMs + "ms");
-                        }
-                    }
+        try {
+            CodedInputStream input = CodedInputStream.newInstance(policy);
+            for (int tag; (tag = input.readTag()) != 0; ) {
+                final int fieldNumber = WireFormat.getTagFieldNumber(tag);
+                if ((fieldNumber != POLICY_TARGET_AUDIO_READAHEAD_MS_FIELD
+                        && fieldNumber != POLICY_TARGET_VIDEO_READAHEAD_MS_FIELD)
+                        || WireFormat.getTagWireType(tag) != WireFormat.WIRETYPE_VARINT) {
+                    input.skipField(tag);
+                    continue;
                 }
-                case WireFormat.WIRETYPE_LENGTH_DELIMITED -> {
-                    long size = 0;
-                    for (int shift = 0; ; shift += 7) {
-                        if (position >= end || shift > 28) {
-                            return;
-                        }
-                        final byte b = chunk.get(position++);
-                        size |= (long) (b & 0x7F) << shift;
-                        if (b >= 0) {
-                            break;
-                        }
-                    }
-                    position += (int) size;
+
+                final int valueStart = offset + input.getTotalBytesRead();
+                final long serverMs = input.readInt64();
+                final int valueEnd = offset + input.getTotalBytesRead();
+                if (serverMs <= limitMs) {
+                    continue;
                 }
-                case WireFormat.WIRETYPE_FIXED64 -> position += 8;
-                case WireFormat.WIRETYPE_FIXED32 -> position += 4;
-                default -> {
-                    return;
+                long written = limitMs;
+                for (int i = valueStart; i < valueEnd; i++) {
+                    final int group = (int) (written & 0x7F);
+                    written >>>= 7;
+                    chunk.put(i, (byte) (i < valueEnd - 1 ? group | 0x80 : group));
+                }
+                // The limit follows the bitrate, so it is logged only when it changes much.
+                if (Math.abs(limitMs - lastLoggedLimitMs) > lastLoggedLimitMs / 4) {
+                    lastLoggedLimitMs = limitMs;
+                    Logger.printDebug(() -> "Limiting SABR readahead from " + serverMs + "ms to " + limitMs + "ms");
                 }
             }
+        } catch (IOException ex) {
+            Logger.printInfo(() -> "Could not read next request policy", ex);
         }
     }
 }

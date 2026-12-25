@@ -377,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Ocultar a sección «A xente tamén busca»</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Agocha a sección «A xente tamén busca» dos resultados de busca</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">Ocultar publicacións fixadas</string>
+  <string name="morphe_hide_pinned_posts_summary">Oculta as publicacións fixadas nos feeds de subreddit</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">Velocidade de reprodución de vídeo</string>
   <string name="morphe_video_playback_speed_controls_summary">Engade os controlos de velocidade de reprodución de Reddit (0.5× a 2×) ao reprodutor de vídeo a pantalla completa</string>
@@ -401,6 +404,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_feed_post_subreddit_icon_summary">Oculta o icon do subreddit no cabeceiro das publicacións nos feeds</string>
   <string name="morphe_hide_feed_post_mod_badge_title">Ocultar as insignias de mod nos feeds</string>
   <string name="morphe_hide_feed_post_mod_badge_summary">Oculta as insignias de moderador e administrador no cabeceiro das publicacións nos feeds</string>
+  <string name="morphe_hide_feed_post_menu_button_title">Ocultar botóns do menú nos feeds</string>
+  <string name="morphe_hide_feed_post_menu_button_summary">Oculta o botón do menú (tres puntos) das publicacións nos feeds. As publicacións abertas seguen amosando o seu botón do menú</string>
   <string name="morphe_hide_feed_post_header_title">Ocultar o cabeceiro da publicación nos feeds de subreddit</string>
   <string name="morphe_hide_feed_post_header_summary">Oculta todo o cabeceiro, incluíndo o botón do menú, das publicacións que amosan o autor, como nos feeds de subreddit</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
@@ -454,6 +459,9 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Desactivar ventá emerxente de captura de pantalla</string>
   <string name="morphe_disable_screenshot_popup_summary">Desactiva a ventá emerxente ao tomar unha captura de pantalla</string>
+  <!-- layout.search.hideSearchBarLogoPatch -->
+  <string name="morphe_hide_search_bar_logo_title">Ocultar logotipo da barra de busca</string>
+  <string name="morphe_hide_search_bar_logo_summary">Oculta o logotipo de Reddit na barra de busca</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Mostrar os Feeds personalizados como unha fila propia</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Move os Feeds personalizados fóra de Comunidades a unha fila propia arriba de Favoritos</string>
@@ -469,6 +477,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">Ocultar sección \"Reddit Pro\"</string>
   <string name="morphe_hide_resources_shelf_title">Oculta a sección Recursos</string>
   <string name="morphe_hide_start_a_community_shelf_title">Oculta a sección \"Crear unha comunidade\"</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">Límite de comunidades visitadas recentemente</string>
+  <string name="morphe_recently_visited_limit_summary">Elixe cantas comunidades manter (%1$s–%2$s). Se baixas o límite, Reddit eliminará as entradas máis antigas a próxima vez que visites unha comunidade</string>
+  <string name="morphe_recently_visited_limit_invalid">Introduce un número enteiro do %1$s ao %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Mostrar axustes de Morphe</string>
   <string name="morphe_settings_in_sidebar_summary">Mostra os axustes de Morphe na parte superior da barra lateral</string>

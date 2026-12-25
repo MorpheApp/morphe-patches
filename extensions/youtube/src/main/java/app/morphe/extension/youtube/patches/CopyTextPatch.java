@@ -10,6 +10,7 @@ package app.morphe.extension.youtube.patches;
 
 import static app.morphe.extension.shared.StringRef.str;
 
+import android.app.Activity;
 import android.content.Context;
 import android.graphics.Rect;
 import android.os.Handler;
@@ -21,6 +22,7 @@ import android.view.View;
 import android.view.ViewParent;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
+import android.view.Window;
 
 import androidx.annotation.GuardedBy;
 import androidx.annotation.Nullable;
@@ -40,6 +42,7 @@ import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.shared.ui.CustomDialog;
+import app.morphe.extension.shared.ui.WindowTouchInterceptor;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
 import app.morphe.extension.youtube.settings.Settings;
@@ -74,6 +77,17 @@ public final class CopyTextPatch {
      */
     private static final String COMMENT_THREAD_IDENTIFIER = "comment_thread.e";
     private static final String COMMENT_IDENTIFIER = "comment.e";
+    /**
+     * Element of the title of the watch page, and field path of its title.
+     */
+    private static final String VIDEO_TITLE_IDENTIFIER = "video_metadata.e";
+    private static final int[] VIDEO_TITLE_PATH = {1, 168777401, 5, 377581260, 6, 1019, 1};
+    /**
+     * Element of the overlay of the Shorts player drawn with RenderNext, and field path of its title.
+     */
+    private static final String SHORTS_OVERLAY_IDENTIFIER = "reel_player_overlay.e";
+    private static final int[] SHORTS_TITLE_PATH = {1, 168777401, 5, 413471385, 1, 2041, 1, 1198, 1, 1080, 1};
+    private static final int TITLE_TEXT_FIELD = 1;
     /**
      * RenderNext pads a text it cuts off with an ellipsis with this character, to keep the length of the text.
      */
@@ -126,6 +140,8 @@ public final class CopyTextPatch {
 
     private enum RenderNextElementType {
         OTHER,
+        VIDEO_TITLE,
+        SHORTS_OVERLAY,
         DESCRIPTION,
         POST,
         COMMENT
@@ -214,7 +230,7 @@ public final class CopyTextPatch {
 
     private static boolean isVideoTitle(ContextInterface contextInterface) {
         String identifier = contextInterface.patch_getIdentifier();
-        if (identifier == null || !identifier.startsWith("video_metadata.e")) {
+        if (identifier == null || !identifier.startsWith(VIDEO_TITLE_IDENTIFIER)) {
             return false;
         }
         // The subtitle with the channel and the views is in the same element.
@@ -332,7 +348,7 @@ public final class CopyTextPatch {
                 longClickViewRef = new WeakReference<>(null);
             }
 
-            if (!findCopyableText(ElementHostsPatch.getTexts(host))) {
+            if (!findCopyableText(ElementHostsPatch.getTexts(host), true, true)) {
                 return;
             }
 
@@ -382,7 +398,13 @@ public final class CopyTextPatch {
                     renderNextLongPress.downX = event.getRawX();
                     renderNextLongPress.downY = event.getRawY();
                 }
-                if (findCopyableText(getRenderNextShownTexts(host, event))) {
+                // The texts of other elements can be the same as a text of a post or a comment, such as
+                // the subscribe button and the preview comment of the Shorts player.
+                RenderNextElementType type = getRenderNextElementType(host);
+                final boolean post = type == RenderNextElementType.POST;
+                if (findCopyableText(getRenderNextShownTexts(host, event),
+                        post || type == RenderNextElementType.COMMENT,
+                        post || type == RenderNextElementType.DESCRIPTION)) {
                     renderNextLongPress.schedule(host);
                 }
                 return false;
@@ -398,13 +420,8 @@ public final class CopyTextPatch {
 
             if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
                 renderNextLongPress.reset();
-            } else if (action == MotionEvent.ACTION_MOVE) {
-                final float dx = event.getRawX() - renderNextLongPress.downX;
-                final float dy = event.getRawY() - renderNextLongPress.downY;
-                final int slop = ViewConfiguration.get(host.getContext()).getScaledTouchSlop();
-                if (dx * dx + dy * dy > slop * slop) {
-                    renderNextLongPress.reset();
-                }
+            } else if (action == MotionEvent.ACTION_MOVE && renderNextLongPress.isMoved(event)) {
+                renderNextLongPress.reset();
             }
         } catch (Exception ex) {
             Logger.printException(() -> "onRenderNextTouch failure", ex);
@@ -415,9 +432,10 @@ public final class CopyTextPatch {
     /**
      * A long press of a RenderNext view. Used only on the main thread.
      */
-    private static final class RenderNextLongPress implements Runnable {
+    private static final class RenderNextLongPress implements Runnable, WindowTouchInterceptor.TouchHandler {
         private final Handler handler = new Handler(Looper.getMainLooper());
         private WeakReference<View> viewRef = new WeakReference<>(null);
+        private WeakReference<Window> windowRef = new WeakReference<>(null);
         private float downX;
         private float downY;
         /** Location of the view on the screen when the touch started. */
@@ -433,15 +451,48 @@ public final class CopyTextPatch {
             handler.removeCallbacks(this);
             viewRef = new WeakReference<>(view);
             view.getLocationOnScreen(viewLocation);
+            watchWindowTouches();
             scheduled = true;
             handler.postDelayed(this, ViewConfiguration.getLongPressTimeout());
         }
 
-        void reset() {
+        /**
+         * A view that does not handle the start of a touch does not get the rest of it, such as a tap
+         * of the Shorts player that pauses the video, so the end of the touch is taken from the window.
+         */
+        private void watchWindowTouches() {
+            Activity activity = Utils.getActivity();
+            Window window = activity == null ? null : activity.getWindow();
+            if (window != null && windowRef.get() != window) {
+                windowRef = new WeakReference<>(window);
+                WindowTouchInterceptor.install(window, this, null);
+            }
+        }
+
+        @Override
+        public boolean onWindowTouchEvent(WindowTouchInterceptor source, MotionEvent event) {
+            if (scheduled && (event.getActionMasked() != MotionEvent.ACTION_MOVE || isMoved(event))) {
+                unschedule();
+            }
+            return false;
+        }
+
+        boolean isMoved(MotionEvent event) {
+            final float dx = event.getRawX() - downX;
+            final float dy = event.getRawY() - downY;
+            final int slop = ViewConfiguration.get(Utils.getContext()).getScaledTouchSlop();
+            return dx * dx + dy * dy > slop * slop;
+        }
+
+        private void unschedule() {
             if (scheduled) {
                 handler.removeCallbacks(this);
                 scheduled = false;
             }
+        }
+
+        void reset() {
+            unschedule();
             viewRef = new WeakReference<>(null);
             copied = false;
         }
@@ -490,11 +541,19 @@ public final class CopyTextPatch {
      * RenderNext does not create its texts with the text hook, so the texts of a RenderNext view
      * are recognized when it is touched, by the element of the view.
      *
-     * @return The texts the RenderNext view group draws, with the texts of its child views under the touch
+     * @return The texts the RenderNext view group draws under the touch, with the texts of its child views under the touch
      *         that are not view groups, such as a text with links, which do not get the touch hook.
      */
     private static List<CharSequence> getRenderNextShownTexts(ViewGroup host, MotionEvent event) {
-        List<CharSequence> hostTexts = ElementHostsPatch.getTexts(host);
+        final int x = (int) event.getX();
+        final int y = (int) event.getY();
+        // A view group can be larger than its texts, such as the overlay of the Shorts player.
+        List<CharSequence> hostTexts = new ArrayList<>();
+        for (ElementHostsPatch.DrawnText text : ElementHostsPatch.getDrawnTexts(host)) {
+            if (text.bounds().contains(x, y)) {
+                hostTexts.add(text.text());
+            }
+        }
         List<CharSequence> childTexts = new ArrayList<>();
         Rect bounds = new Rect();
         for (int i = 0, count = host.getChildCount(); i < count; i++) {
@@ -503,12 +562,26 @@ public final class CopyTextPatch {
                 continue;
             }
             bounds.set(child.getLeft(), child.getTop(), child.getRight(), child.getBottom());
-            if (bounds.contains((int) event.getX(), (int) event.getY())) {
+            if (bounds.contains(x, y)) {
                 childTexts.addAll(ElementHostsPatch.getTexts(child));
             }
         }
 
         switch (getRenderNextElementType(host)) {
+            case VIDEO_TITLE -> {
+                String title = getRenderNextTitle(host, VIDEO_TITLE_PATH);
+                if (title != null) {
+                    shownTitle = title;
+                }
+            }
+            case SHORTS_OVERLAY -> {
+                String title = getRenderNextTitle(host, SHORTS_TITLE_PATH);
+                if (title != null) {
+                    synchronized (shortsTitles) {
+                        shortsTitles.put(title, Boolean.TRUE);
+                    }
+                }
+            }
             case DESCRIPTION -> {
                 // The description is drawn as one text, while the element has it in parts.
                 if (SELECT_TEXT) {
@@ -541,6 +614,31 @@ public final class CopyTextPatch {
         List<CharSequence> texts = new ArrayList<>(hostTexts);
         texts.addAll(childTexts);
         return texts;
+    }
+
+    /**
+     * The drawn title can be cut off, and differs from the title of the video if it is auto-translated.
+     *
+     * @return The full title in the element of the view, or null if titles are not copied or it has none.
+     */
+    @Nullable
+    private static String getRenderNextTitle(View view, int[] titlePath) {
+        if (!COPY_VIDEO_TITLE) {
+            return null;
+        }
+        byte[] element = RenderNextElementsPatch.getRootViewElement(RenderNextElementsPatch.getRootView(view));
+        List<ProtoNode> message = element == null ? null : ProtoNode.parse(element);
+        if (message == null) {
+            return null;
+        }
+        // Fields of the path are repeated, such as the parts of the Shorts overlay with the channel and the title.
+        for (ProtoNode title : ProtoNode.findMessages(message, titlePath)) {
+            ProtoNode text = ProtoNode.field(title.children, TITLE_TEXT_FIELD);
+            if (text != null && text.isText()) {
+                return text.getText().trim();
+            }
+        }
+        return null;
     }
 
     private static void addSelectableTexts(List<CharSequence> texts) {
@@ -580,7 +678,11 @@ public final class CopyTextPatch {
             }
         }
         if (identifier != null) {
-            if (identifier.startsWith(DESCRIPTION_IDENTIFIER) || identifier.startsWith(SHORTS_DESCRIPTION_IDENTIFIER)) {
+            if (identifier.startsWith(VIDEO_TITLE_IDENTIFIER)) {
+                type = RenderNextElementType.VIDEO_TITLE;
+            } else if (identifier.startsWith(SHORTS_OVERLAY_IDENTIFIER)) {
+                type = RenderNextElementType.SHORTS_OVERLAY;
+            } else if (identifier.startsWith(DESCRIPTION_IDENTIFIER) || identifier.startsWith(SHORTS_DESCRIPTION_IDENTIFIER)) {
                 type = RenderNextElementType.DESCRIPTION;
             } else if (identifier.startsWith(COMMENT_THREAD_IDENTIFIER) || identifier.startsWith(COMMENT_IDENTIFIER)) {
                 type = RenderNextElementType.COMMENT;
@@ -602,7 +704,11 @@ public final class CopyTextPatch {
         return type;
     }
 
-    private static boolean findCopyableText(List<CharSequence> shownTexts) {
+    /**
+     * @param comments        If the texts can be of a comment.
+     * @param selectableTexts If the texts can be of a description or a post.
+     */
+    private static boolean findCopyableText(List<CharSequence> shownTexts, boolean comments, boolean selectableTexts) {
         String shown = shownTitle;
         // Restore original titles replaces the shown title when its text hook runs after this one.
         String title = COPY_VIDEO_TITLE ? VideoInformation.getVideoTitle().trim() : "";
@@ -632,7 +738,7 @@ public final class CopyTextPatch {
                     return true;
                 }
             }
-            if (COPY_COMMENTS) {
+            if (COPY_COMMENTS && comments) {
                 // The full comment of the text, which can be a collapsed comment.
                 String comment;
                 synchronized (commentTexts) {
@@ -643,7 +749,7 @@ public final class CopyTextPatch {
                     return true;
                 }
             }
-            if (SELECT_TEXT) {
+            if (SELECT_TEXT && selectableTexts) {
                 String selectable = findSelectableText(itemText);
                 if (selectable != null) {
                     setTouchedText(selectable, "", true);

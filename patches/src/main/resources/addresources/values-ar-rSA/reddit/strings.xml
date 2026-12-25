@@ -377,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">إخفاء قسم \"يبحث الأشخاص أيضاً عن\"</string>
   <string name="morphe_hide_people_also_search_for_section_summary">يخفي قسم \"يبحث الأشخاص أيضاً عن\" من نتائج البحث</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">إخفاء المشاركات المثبتة</string>
+  <string name="morphe_hide_pinned_posts_summary">إخفاء المشاركات المثبتة في موجزات subreddit</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">سرعة تشغيل الفيديو</string>
   <string name="morphe_video_playback_speed_controls_summary">يضيف عناصر التحكم في سرعة التشغيل الخاصة بـ Reddit (من 0.5× إلى 2×) إلى مشغل الفيديو بملء الشاشة</string>
@@ -401,6 +404,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_feed_post_subreddit_icon_summary">يخفي أيقونة subreddit في رأس المنشورات في الخلاصات</string>
   <string name="morphe_hide_feed_post_mod_badge_title">إخفاء شارات المشرفين في الخلاصات</string>
   <string name="morphe_hide_feed_post_mod_badge_summary">يخفي شارات المشرفين والمديرين في رأس المنشورات في الخلاصات</string>
+  <string name="morphe_hide_feed_post_menu_button_title">إخفاء أزرار القائمة في الخلاصات</string>
+  <string name="morphe_hide_feed_post_menu_button_summary">يخفي زر القائمة (النقاط الثلاث) للمنشورات في الخلاصات. تظل المنشورات المفتوحة تعرض زر القائمة الخاص بها</string>
   <string name="morphe_hide_feed_post_header_title">إخفاء رأس المنشور في خلاصات subreddit</string>
   <string name="morphe_hide_feed_post_header_summary">يخفي الرأس بالكامل، بما في ذلك زر القائمة، للمنشورات التي تعرض الكاتب، كما هو الحال في خلاصات subreddit</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
@@ -454,6 +459,9 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">تعطيل نافذة التقاط الشاشة المنبثقة</string>
   <string name="morphe_disable_screenshot_popup_summary">يُعطل النافذة المنبثقة التي تظهر عند التقاط لقطة شاشة</string>
+  <!-- layout.search.hideSearchBarLogoPatch -->
+  <string name="morphe_hide_search_bar_logo_title">إخفاء شعار شريط البحث</string>
+  <string name="morphe_hide_search_bar_logo_summary">يخفي شعار Reddit في شريط البحث</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">إظهار الخلاصات المخصصة كصف مستقل</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">ينقل الخلاصات المخصصة من المجتمعات إلى صف مستقل فوق المفضلة</string>
@@ -469,6 +477,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">إخفاء رف \"Reddit Pro\"</string>
   <string name="morphe_hide_resources_shelf_title">إخفاء رف \"الموارد\"</string>
   <string name="morphe_hide_start_a_community_shelf_title">إخفاء رف \"بدء مجتمع\"</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">حد المجتمعات التي تمت زيارتها مؤخراً</string>
+  <string name="morphe_recently_visited_limit_summary">اختر عدد المجتمعات التي تود الاحتفاظ بها (%1$s–%2$s). إذا قمت بخفض الحد، فسيقوم Reddit بإزالة الإدخالات الأقدم في المرة القادمة التي تزور فيها مجتمعاً ما</string>
+  <string name="morphe_recently_visited_limit_invalid">أدخل عدداً صحيحاً من %1$s إلى %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">عرض إعدادات Morphe</string>
   <string name="morphe_settings_in_sidebar_summary">عرض إعدادات Morphe في أعلى الشريط الجانبي</string>

@@ -104,8 +104,8 @@ internal fun fixPackageName(packageName: String): String {
 private fun Char.isAsciiLetter() = this in 'a'..'z' || this in 'A'..'Z'
 
 /**
- * @return The package name option value. If the user provided package name is not valid,
- *         it is fixed, a warning is logged, and the option is updated to the fixed name.
+ * @return The package name option value. If the user provided package name is not valid, it is fixed,
+ *         a warning is logged, and the option is updated to the fixed name.
  */
 private fun getPackageNameOptionValue(): String {
     val packageName = packageNameOption.value!!
@@ -138,6 +138,16 @@ fun setOrGetFallbackPackageName(fallbackPackageName: String): String {
     } else {
         packageName
     }
+}
+
+/**
+ * Changes the package name to use, for a patch that only works with certain package names.
+ * Must be called when the patch executes, because other patches use the package name when they finalize.
+ *
+ * @param packageName A valid package name.
+ */
+internal fun setPackageName(packageName: String) {
+    packageNameOption.value = packageName
 }
 
 /**
@@ -188,7 +198,9 @@ val cloneAppPatch = patch(
         default = "Default",
         values = mapOf("Default" to "Default"),
         title = "Package name",
-        description = "Package name to use for the cloned app.",
+        description = "Package name to use for the cloned app. For YouTube and YouTube Music, " +
+                "\"MicroG support\" adds \"app.morphe.\" to the start if the name does not have it, " +
+                "unless it is the original package name of the app.",
         required = true,
     ) {
         // Invalid package names are fixed during patching. Only reject names with no usable text.
@@ -290,7 +302,7 @@ val cloneAppPatch = patch(
             }
             "com.google.android.youtube", "com.google.android.apps.youtube.music",
             "com.google.android.apps.magazines" -> {
-                // Permissions and providers are updated by "GmsCore support" patch
+                // Permissions and providers are updated by "MicroG support" patch
                 applyUpdatePermissions = false
                 applyUpdateProviders = false
                 keepOriginalAuthorities = false

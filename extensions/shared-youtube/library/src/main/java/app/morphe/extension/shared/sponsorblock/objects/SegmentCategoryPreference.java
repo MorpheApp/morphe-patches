@@ -65,11 +65,6 @@ public class SegmentCategoryPreference extends ColorPickerPreference {
         setOpacitySliderEnabled(true);
     }
 
-    public SegmentCategoryPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-        setOpacitySliderEnabled(true);
-    }
-
     @Override
     protected void onAttachedToHierarchy(PreferenceManager preferenceManager) {
         super.onAttachedToHierarchy(preferenceManager);

@@ -9,8 +9,9 @@ package app.morphe.extension.youtube.patches.queue;
 
 import androidx.annotation.Nullable;
 
+import org.json.JSONObject;
+
 import java.io.IOException;
-import java.net.HttpURLConnection;
 import java.util.Locale;
 
 import app.morphe.extension.shared.Logger;
@@ -18,6 +19,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.requests.Route;
 import app.morphe.extension.youtube.patches.utils.requests.ChannelIdRoutes;
+import app.morphe.extension.youtube.patches.utils.requests.InnertubeRequests;
 
 /** Completes missing display data; never supplies playback or account actions. */
 final class PlaylistMetadataRequest {
@@ -37,30 +39,21 @@ final class PlaylistMetadataRequest {
     @Nullable
     static VideoMetadata fetch(String videoId, String title, Locale locale) {
         Utils.verifyOffMainThread();
-        HttpURLConnection connection = null;
         try {
             // Titles are searchable even when a newly uploaded video's ID is not indexed.
             // The response parser still requires an exact video ID, never the first result.
             String query = title.isEmpty() || title.equals(videoId)
                     ? "https://www.youtube.com/watch?v=" + videoId : title;
             byte[] body = ChannelIdRoutes.createSearchBody(query, locale);
-            connection = ChannelIdRoutes.getConnection(SEARCH);
-            Requester.writeBody(connection, body);
-
-            if (connection.getResponseCode() == Requester.HTTP_STATUS_CODE_SUCCESS) {
-                VideoMetadata result = VideoMetadata.fromSearch(Requester.parseJSONObject(connection), videoId);
-                return Requester.getAppLocale().equals(locale) ? result : null;
-            }
-
-            Logger.printInfo(() -> "Native playlist card lookup was unavailable");
+            JSONObject response = InnertubeRequests.send(
+                    ChannelIdRoutes.getConnection(SEARCH), body, "Native playlist card lookup");
+            return response != null && Requester.getAppLocale().equals(locale)
+                    ? VideoMetadata.fromSearch(response, videoId)
+                    : null;
         } catch (IOException exception) {
             Logger.printInfo(() -> "Could not complete native playlist card metadata", exception);
         } catch (Exception exception) {
             Logger.printException(() -> "Could not parse native playlist card metadata", exception);
-        } finally {
-            if (connection != null) {
-                connection.disconnect();
-            }
         }
 
         return null;

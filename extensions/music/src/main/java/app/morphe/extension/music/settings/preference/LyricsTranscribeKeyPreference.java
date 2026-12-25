@@ -25,6 +25,7 @@ import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.ui.CustomDialog;
+import app.morphe.extension.shared.utils.ActivityUtils;
 
 /**
  * The key for the service that transcribes or time-aligns the lyrics of the current track, opened
@@ -35,28 +36,8 @@ public class LyricsTranscribeKeyPreference extends Preference {
 
     private static final String DASHBOARD_URL = "https://quicklrc.com/dashboard";
 
-    public LyricsTranscribeKeyPreference(Context context, AttributeSet attrs, int defStyleAttr,
-            int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-        init();
-    }
-
-    public LyricsTranscribeKeyPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-        init();
-    }
-
     public LyricsTranscribeKeyPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        init();
-    }
-
-    public LyricsTranscribeKeyPreference(Context context) {
-        super(context);
-        init();
-    }
-
-    private void init() {
         setSelectable(true);
         setPersistent(false);
         updateSummary();
@@ -64,7 +45,7 @@ public class LyricsTranscribeKeyPreference extends Preference {
 
     @SuppressWarnings("ConstantValue")
     private void updateSummary() {
-        final String key = Settings.LYRICS_TRANSCRIBE_KEY.get();
+        String key = Settings.LYRICS_TRANSCRIBE_KEY.get();
         setSummary(key == null || key.trim().isEmpty()
                 ? str("morphe_music_lyrics_transcribe_key_summary")
                 : str("morphe_music_lyrics_transcribe_key_set_summary"));
@@ -82,21 +63,20 @@ public class LyricsTranscribeKeyPreference extends Preference {
 
     @SuppressWarnings("ConstantValue")
     static void showKeyDialog(Context context, @Nullable Runnable onSaved) {
-        if (!(context instanceof Activity activity)
-                || activity.isFinishing() || activity.isDestroyed()) {
+        if (!(context instanceof Activity activity) || !ActivityUtils.isActive(activity)) {
             return;
         }
 
-        final String stored = Settings.LYRICS_TRANSCRIBE_KEY.get();
+        String stored = Settings.LYRICS_TRANSCRIBE_KEY.get();
         final boolean configured = stored != null && !stored.trim().isEmpty();
 
-        final LinearLayout content = new LinearLayout(context);
+        LinearLayout content = new LinearLayout(context);
         content.setOrientation(LinearLayout.VERTICAL);
 
         content.addView(ThemedInput.createInstruction(context,
                 str("morphe_music_lyrics_transcribe_key_dialog_instruction")));
 
-        final EditText keyInput = ThemedInput.create(context);
+        EditText keyInput = ThemedInput.create(context);
         keyInput.setHint("qlrc_...");
         keyInput.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
         if (configured) {
@@ -109,10 +89,10 @@ public class LyricsTranscribeKeyPreference extends Preference {
                 str("morphe_music_token_dialog_get_token"),
                 () -> Utils.openLink(DASHBOARD_URL)));
 
-        final CustomDialog customDialog = new CustomDialog.Builder(context)
+        CustomDialog customDialog = new CustomDialog.Builder(context)
                 .setTitle(str("morphe_music_lyrics_transcribe_key_title"))
                 .setOkButton(str("morphe_settings_save"), () -> {
-                    final String key = keyInput.getText().toString().trim();
+                    String key = keyInput.getText().toString().trim();
                     if (key.isEmpty()) {
                         // Saving nothing clears it, which is also what the reset button does.
                         Settings.LYRICS_TRANSCRIBE_KEY.resetToDefault();

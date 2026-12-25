@@ -16,19 +16,14 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.IOException;
-import java.io.UnsupportedEncodingException;
 import java.math.BigInteger;
 import java.net.HttpURLConnection;
-import java.nio.charset.StandardCharsets;
 import java.security.KeyPairGenerator;
-import java.security.MessageDigest;
 import java.security.interfaces.ECPublicKey;
 import java.security.spec.ECGenParameterSpec;
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
-import java.util.Objects;
 
 import app.morphe.extension.music.patches.lyrics.model.CreditLink;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
@@ -38,9 +33,10 @@ import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.parsers.LRCParser;
 import app.morphe.extension.music.patches.lyrics.parsers.TTMLParser;
 import app.morphe.extension.music.settings.Settings;
-import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.utils.HashUtils;
+import app.morphe.extension.shared.utils.JsonUtils;
 
 public final class UnisonProvider implements LyricsProvider {
 
@@ -73,15 +69,13 @@ public final class UnisonProvider implements LyricsProvider {
 
     private static String computeKeyId() {
         try {
-            final KeyPairGenerator generator = KeyPairGenerator.getInstance("EC");
+            KeyPairGenerator generator = KeyPairGenerator.getInstance("EC");
             generator.initialize(new ECGenParameterSpec("secp256r1"));
-            final ECPublicKey publicKey = (ECPublicKey) generator.generateKeyPair().getPublic();
-            final String x = base64Url(publicKey.getW().getAffineX());
-            final String y = base64Url(publicKey.getW().getAffineY());
-            final String canonical = "{\"crv\":\"P-256\",\"kty\":\"EC\",\"x\":\"" + x + "\",\"y\":\"" + y + "\"}";
-            final MessageDigest digest = MessageDigest.getInstance("SHA-256");
-            final byte[] hash = digest.digest(canonical.getBytes(StandardCharsets.UTF_8));
-            return toHex(hash);
+            ECPublicKey publicKey = (ECPublicKey) generator.generateKeyPair().getPublic();
+            String x = base64Url(publicKey.getW().getAffineX());
+            String y = base64Url(publicKey.getW().getAffineY());
+            String canonical = "{\"crv\":\"P-256\",\"kty\":\"EC\",\"x\":\"" + x + "\",\"y\":\"" + y + "\"}";
+            return HashUtils.hashHex(HashUtils.SHA_256, canonical);
         } catch (Exception ex) {
             Logger.printDebug(() -> "Could not compute Unison key ID", ex);
             return FALLBACK_KEY_ID;
@@ -89,8 +83,8 @@ public final class UnisonProvider implements LyricsProvider {
     }
 
     static String base64Url(BigInteger value) {
-        final byte[] bytes = value.toByteArray();
-        final byte[] coordinate = new byte[32];
+        byte[] bytes = value.toByteArray();
+        byte[] coordinate = new byte[32];
         int srcPos = 0;
         if (bytes.length > 32 && bytes[0] == 0) {
             srcPos = 1;
@@ -101,17 +95,8 @@ public final class UnisonProvider implements LyricsProvider {
                 Base64.URL_SAFE | Base64.NO_PADDING | Base64.NO_WRAP);
     }
 
-    static String toHex(byte[] bytes) {
-        final StringBuilder builder = new StringBuilder(bytes.length * 2);
-        for (byte b : bytes) {
-            builder.append(Character.forDigit((b >> 4) & 0xF, 16));
-            builder.append(Character.forDigit(b & 0xF, 16));
-        }
-        return builder.toString();
-    }
-
     static String sourceUrl(String videoId, long lyricsId) {
-        final String url = "https://unison.betterlyrics.org/song/" + videoId;
+        String url = "https://unison.betterlyrics.org/song/" + videoId;
         return lyricsId > 0 ? url + "?variantId=" + lyricsId : url;
     }
 
@@ -143,42 +128,44 @@ public final class UnisonProvider implements LyricsProvider {
     @Nullable
     @Override
     public FetchResult fetch(TrackInfo track) {
-        final String videoId = VideoInformation.getVideoId();
-        if (videoId.isEmpty()) {
+        return fetch(track, RequestContext.none());
+    }
+
+    @Nullable
+    @Override
+    public FetchResult fetch(TrackInfo track, RequestContext context) {
+        String videoId = context.videoId();
+        if (videoId == null || videoId.isEmpty()) {
             return null;
         }
-        final String title = track.title() != null ? track.title() : "";
-        final String artist = track.artist() != null ? track.artist() : "";
-        final long videoLengthMs = VideoInformation.getVideoLength();
+        String title = track.title() != null ? track.title() : "";
+        String artist = track.artist() != null ? track.artist() : "";
+        final long videoLengthMs = context.videoLengthMs();
         final int duration = videoLengthMs > 0
                 ? (int) (videoLengthMs / 1000)
                 : track.durationSeconds();
-        final String album = track.album();
+        String album = track.album();
 
         return FetchResult.of(fetchByVideoId(videoId, title, artist, duration, album));
     }
 
     @Override
     public List<Lyrics.ScoredLyrics> fetchCandidates(TrackInfo track) throws IOException {
-        final String videoId = VideoInformation.getVideoId();
-        final JSONObject root = videoId.isEmpty() ? null
+        return fetchCandidates(track, RequestContext.none());
+    }
+
+    @Override
+    public List<Lyrics.ScoredLyrics> fetchCandidates(TrackInfo track, RequestContext context)
+            throws IOException {
+        String videoId = context.videoId();
+        JSONObject root = videoId == null || videoId.isEmpty() ? null
                 : request(baseUrl() + "/variants/" + LyricsRequests.encode(videoId));
-        final JSONArray data = root == null ? null : root.optJSONArray("data");
+        JSONArray data = JsonUtils.findArray(root, "data");
         if (data == null) {
             return Collections.emptyList();
         }
-        List<LyricsRequests.VotedLyrics> found = new ArrayList<>();
-        for (int i = 0; i < data.length(); i++) {
-            JSONObject variant = data.optJSONObject(i);
-            if (variant == null || variant.optBoolean("hidden", false)) {
-                continue;
-            }
-            Lyrics lyrics = parseVariant(variant, videoId);
-            if (lyrics != null && !lyrics.isEmpty()) {
-                found.add(new LyricsRequests.VotedLyrics(variant.optInt("voteCount", 0), lyrics));
-            }
-        }
-        return LyricsRequests.videoIdCandidates(found);
+        return LyricsRequests.videoIdCandidates(visibleEntries(data), "voteCount",
+                variant -> parseVariant(variant, videoId));
     }
 
     /**
@@ -199,61 +186,28 @@ public final class UnisonProvider implements LyricsProvider {
 
     /** The song+artist matches worth parsing, the best first. */
     private List<SearchHit> searchHits(TrackInfo track) {
-        final String title = track.title();
-        final String artist = track.artist();
-        if (title == null || title.isEmpty() || artist == null || artist.isEmpty()) {
+        if (!track.hasTitleAndArtist()) {
             return Collections.emptyList();
         }
-        final StringBuilder url = new StringBuilder(baseUrl());
-        try {
-            url.append("/search?song=").append(LyricsRequests.encode(title))
-                    .append("&artist=").append(LyricsRequests.encode(artist))
-                    .append("&limit=").append(SEARCH_LIMIT);
-        } catch (UnsupportedEncodingException ex) {
-            Logger.printDebug(() -> name() + " encode failure", ex);
-            return Collections.emptyList();
-        }
-        final JSONObject root = request(url.toString());
-        return rankSearchHits(root == null ? null : root.optJSONArray("data"), track);
+        JSONObject root = request(baseUrl() + "/search?song=" + LyricsRequests.encode(track.title())
+                + "&artist=" + LyricsRequests.encode(track.artist()) + "&limit=" + SEARCH_LIMIT);
+        return rankSearchHits(JsonUtils.findArray(root, "data"), track);
     }
 
     /**
      * Ranks hits by the shared match score, keeping one fallback when none passes.
      */
     static List<SearchHit> rankSearchHits(@Nullable JSONArray data, TrackInfo track) {
-        if (data == null || data.length() == 0) {
-            return Collections.emptyList();
-        }
-        final List<SearchHit> gated = new ArrayList<>();
-        SearchHit fallback = null;
-        int fallbackScore = Integer.MIN_VALUE;
-        for (int i = 0; i < data.length(); i++) {
-            final JSONObject entry = data.optJSONObject(i);
-            if (entry == null || entry.optBoolean("hidden", false)) {
-                continue;
-            }
-            final String videoId = LyricsRequests.optString(entry, "videoId");
-            if (videoId == null) {
-                continue;
-            }
-            final String song = Objects.requireNonNullElse(
-                    LyricsRequests.optString(entry, "song"), "");
-            final String artist = Objects.requireNonNullElse(
-                    LyricsRequests.optString(entry, "artist"), "");
-            final long durationSec = entry.optLong("duration", 0);
-            final int score = LyricsRequests.scoreTrackCandidate(
-                    song, artist, durationSec, track);
-            if (score >= 0) {
-                gated.add(new SearchHit(videoId, song, artist, durationSec, score, entry));
-            } else {
-                final int raw = LyricsRequests.evaluate(song, artist, durationSec, track).score();
-                if (raw > fallbackScore) {
-                    fallbackScore = raw;
-                    fallback = new SearchHit(videoId, song, artist, durationSec, score, entry);
-                }
-            }
-        }
-        return LyricsRequests.bestSearchHits(gated, fallback, track);
+        return LyricsRequests.rankSearchHits(visibleEntries(data), "song", "artist", "duration",
+                track, (entry, videoId, title, artist, durationSec, score) ->
+                        new SearchHit(videoId, title, artist, durationSec, score, entry));
+    }
+
+    /** The entries of a response that are not hidden. */
+    private static List<JSONObject> visibleEntries(@Nullable JSONArray data) {
+        List<JSONObject> entries = JsonUtils.objects(data);
+        entries.removeIf(entry -> entry.optBoolean("hidden", false));
+        return entries;
     }
 
     /** One song+artist match, with the lyric object the search response already carries. */
@@ -264,28 +218,22 @@ public final class UnisonProvider implements LyricsProvider {
     @Nullable
     private Lyrics fetchByVideoId(String videoId, String title, String artist,
                                   int duration, String album) {
-        final StringBuilder url = new StringBuilder();
-        try {
-            url.append(baseUrl())
-                    .append("?v=").append(LyricsRequests.encode(videoId));
-            if (!title.isEmpty()) {
-                url.append("&song=").append(LyricsRequests.encode(title));
-            }
-            if (!artist.isEmpty()) {
-                url.append("&artist=").append(LyricsRequests.encode(artist));
-            }
-            if (duration > 0) {
-                url.append("&duration=").append(duration);
-            }
-            if (album != null && !album.isEmpty()) {
-                url.append("&album=").append(LyricsRequests.encode(album));
-            }
-        } catch (UnsupportedEncodingException ex) {
-            Logger.printDebug(() -> name() + " encode failure", ex);
-            return null;
+        StringBuilder url = new StringBuilder(baseUrl())
+                .append("?v=").append(LyricsRequests.encode(videoId));
+        if (!title.isEmpty()) {
+            url.append("&song=").append(LyricsRequests.encode(title));
         }
-        final JSONObject root = request(url.toString());
-        final JSONObject data = root == null ? null : root.optJSONObject("data");
+        if (!artist.isEmpty()) {
+            url.append("&artist=").append(LyricsRequests.encode(artist));
+        }
+        if (duration > 0) {
+            url.append("&duration=").append(duration);
+        }
+        if (album != null && !album.isEmpty()) {
+            url.append("&album=").append(LyricsRequests.encode(album));
+        }
+        JSONObject root = request(url.toString());
+        JSONObject data = JsonUtils.findObject(root, "data");
         return data == null ? null : parseVariant(data, videoId);
     }
 
@@ -300,8 +248,7 @@ public final class UnisonProvider implements LyricsProvider {
             if (code == 404) {
                 return null;
             }
-            if (code != 200) {
-                LyricsRequests.logFailure(name(), connection);
+            if (LyricsRequests.hasFailed(name(), connection)) {
                 return null;
             }
             return Requester.parseJSONObject(connection);
@@ -318,18 +265,14 @@ public final class UnisonProvider implements LyricsProvider {
     /** One submitted lyric, in the format it was submitted in. */
     @Nullable
     private Lyrics parseVariant(JSONObject variant, String videoId) {
-        final String format = LyricsRequests.optString(variant, "format");
-        final String lyrics = LyricsRequests.optString(variant, "lyrics");
+        String format = JsonUtils.findString(variant, "format");
+        String lyrics = JsonUtils.findString(variant, "lyrics");
         if (format == null || lyrics == null) {
             return null;
         }
-        final JSONObject submitter = variant.optJSONObject("submitter");
-        final String submitterName = submitter != null
-                ? LyricsRequests.optString(submitter, "displayName")
-                : null;
-        final String submitterKeyId = submitter != null
-                ? LyricsRequests.optString(submitter, "keyId")
-                : null;
+        JSONObject submitter = variant.optJSONObject("submitter");
+        String submitterName = JsonUtils.findString(submitter, "displayName");
+        String submitterKeyId = JsonUtils.findString(submitter, "keyId");
         final long lyricsId = variant.optLong("id", 0);
         return withSubmitter(withInfo(
                 parseLyrics(format, lyrics, videoId, lyricsId), variant),
@@ -351,7 +294,7 @@ public final class UnisonProvider implements LyricsProvider {
                         null, result.creditLines.isEmpty() ? null : result.creditLines,
                         lyrics, "lrc", sourceUrl(videoId, lyricsId), null, null);
             case "plain":
-                final List<LyricsLine> plain = LRCParser.parsePlain(lyrics);
+                List<LyricsLine> plain = LRCParser.parsePlain(lyrics);
                 if (plain.isEmpty()) {
                     return null;
                 }
@@ -372,8 +315,8 @@ public final class UnisonProvider implements LyricsProvider {
         if (lyrics == null) {
             return null;
         }
-        final String album = LyricsRequests.optString(variant, "album");
-        final String artist = LyricsRequests.optString(variant, "artist");
+        String album = JsonUtils.findString(variant, "album");
+        String artist = JsonUtils.findString(variant, "artist");
         Lyrics result = lyrics;
         if (album != null && !album.isEmpty()) {
             result = LyricsMerge.addCredit(result, UNISON_ALBUM_PREFIX + album);

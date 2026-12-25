@@ -584,6 +584,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_listenbrainz_api_url_summary">ListenBrainz API 주소입니다. Maloja 또는 Koito와 같이 직접 호스팅하는 ListenBrainz 호환 서버를 사용하려면 이 설정을 변경하십시오. 예: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">좋아요한 트랙에 좋아요 표시하기</string>
   <string name="morphe_music_lastfm_love_on_like_summary">YouTube Music에서 트랙에 좋아요를 탭하면 Last.fm에서도 자동으로 좋아요가 표시됩니다 (좋아요를 해제하거나 싫어요를 탭하면 자동으로 좋아요가 해제됩니다)</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm: 이제 이 앱에서 좋아하는 트랙을 설정할 수 없습니다. 스크러블링은 여전히 작동합니다</string>
   <string name="morphe_music_lastfm_token_title">Last.fm 계정</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">\'%s\'으로 로그인되어 있습니다. 계정을 관리하려면 탭하세요</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">Last.fm 자격 증명을 입력하여 로그인하세요</string>
@@ -627,6 +628,10 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">재생이 일시 중지된 동안 프로필에서 트랙을 제거합니다</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">메타데이터 정리</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">\"Official Video\", \"Remastered\" 및 \"- Topic\"과 같은 불필요한 텍스트 제거</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">애니메이션 아트워크 표시</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"애니메이션 아트워크 기능이 켜져 있으면 곡의 애니메이션 아트워크를 표시하고, 동영상이 재생 중이면 짧은 애니메이션 미리보기를 표시합니다.
+
+Discord 계정으로 로그인해야 합니다"</string>
   <string name="morphe_discord_rpc_show_album_title">앨범 이름 표시</string>
   <string name="morphe_discord_rpc_show_album_summary">앨범 아트워크와 함께 앨범 이름 표시</string>
   <string name="morphe_discord_rpc_show_buttons_summary">YouTube Music에서 트랙을 여는 버튼을 표시합니다</string>
@@ -789,15 +794,7 @@ Rime 단어 목록에서 읽어 올 단어 목록에 체크한 다음 '저장'�
   <string name="morphe_music_lyrics_cache_offsets_cleared">임시 오프셋이 삭제되었습니다</string>
   <string name="morphe_music_lyrics_cache_confirm_all">이 기기에 저장된 모든 캐시 가사 데이터 %1$s MB (%2$s개 항목)를 삭제하시겠습니까?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">다운로드 시 가사 자동 가져오기</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">다운로드한 곡과 플레이리스트의 가사를 별도로 저장하고, 다운로드 항목을 삭제할 때 가사도 함께 삭제합니다</string>
-  <string name="morphe_music_lyrics_auto_translate_downloads_title">다운로드한 가사 자동 번역</string>
-  <string name="morphe_music_lyrics_auto_translate_downloads_summary">곡 및 플레이리스트 다운로드 시 캐시된 번역을 사용하거나 번역을 가져옵니다</string>
-  <string name="morphe_music_lyrics_download_translation_source_title">번역 소스 다운로드</string>
-  <string name="morphe_music_lyrics_download_translation_source_entry_follow">번역 우선순위 따르기</string>
-  <string name="morphe_music_lyrics_cache_downloaded_category_title">다운로드된 가사</string>
-  <string name="morphe_music_lyrics_cache_clear_downloaded_title">다운로드된 가사 지우기</string>
-  <string name="morphe_music_lyrics_cache_downloaded_summary">%1$s MB (%2$s곡)</string>
-  <string name="morphe_music_lyrics_cache_confirm_downloaded">다운로드된 트랙에 대해 저장된 가사 %1$s MB (%2$s곡)를 삭제하시겠습니까? 오디오 다운로드 파일은 삭제되지 않습니다.</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">기존 다운로드를 포함하여 다운로드한 곡과 플레이리스트의 가사를 별도로 저장하고, 다운로드 삭제 시 가사도 함께 삭제하며, 내보낸 오디오 파일에 가사를 추가합니다</string>
   <string name="morphe_music_lyrics_download_notif_title">오프라인 가사</string>
   <string name="morphe_music_lyrics_download_notif_finding">오프라인 가사를 위한 곡을 찾는 중...</string>
   <string name="morphe_music_lyrics_download_notif_progress">오프라인 가사 저장 중 (%1$s/%2$s)...</string>
@@ -878,7 +875,15 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_show_section_title">섹션 태그 표시하기</string>
   <string name="morphe_music_lyrics_show_section_summary">가사에 절 또는 후렴과 같은 작은 태그를 붙여 각 새로운 섹션을 표시합니다.</string>
   <string name="morphe_music_lyrics_show_copy_button_title">복사 버튼 표시하기</string>
-  <string name="morphe_music_lyrics_show_copy_button_summary">탭하여 표시된 가사를 복사하고, 길게 탭하여 원본 소스와 TTML 파일을 저장하세요</string>
+  <string name="morphe_music_lyrics_show_copy_button_summary">탭하여 표시된 가사를 복사하고, 길게 눌러 가사 파일을 저장하세요</string>
+  <string name="morphe_music_lyrics_save_format_title">가사 파일 저장</string>
+  <string name="morphe_music_lyrics_save_format_summary">복사 버튼을 길게 누르면 다음 항목이 저장됩니다: %s</string>
+  <string name="morphe_music_lyrics_save_format_source">원본 파일만</string>
+  <string name="morphe_music_lyrics_save_format_ttml">원본 + TTML (번역, 로마자 표기 및 크레딧 포함)</string>
+  <string name="morphe_music_lyrics_save_format_lrc">원본 + LRC (원본 텍스트 및 타이밍만)</string>
+  <string name="morphe_music_lyrics_save_format_all">원본 + TTML + LRC</string>
+  <string name="morphe_music_lyrics_save_lrc_title">LRC 파일로 저장</string>
+  <string name="morphe_music_lyrics_save_lrc_summary">복사 버튼을 길게 누르면 TTML 파일 대신 LRC 파일이 저장됩니다. LRC 파일에는 번역이나 로마자 표기 없이 원본 가사만 포함됩니다</string>
   <string name="morphe_music_lyrics_long_press_share_mode_title">가사 선택을 위해 길게 누르기</string>
   <string name="morphe_music_lyrics_long_press_share_mode_summary">가사 줄을 길게 눌러 단어나 줄을 복사하는 대신 공유할 1~5줄을 선택하세요</string>
   <string name="morphe_music_lyrics_show_translate_button_title">번역 버튼 표시하기</string>
@@ -1004,9 +1009,9 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_search_empty">노래 제목과 아티스트를 입력하세요</string>
   <string name="morphe_music_lyrics_search_google">Google로 검색</string>
   <string name="morphe_music_lyrics_search_no_providers">활성화된 제공자 중 다른 노래를 검색할 수 있는 곳이 없습니다</string>
-  <string name="morphe_music_lyrics_import_ttml">TTML 파일 가져오기</string>
+  <string name="morphe_music_lyrics_import_ttml">LRC 또는 TTML 파일 가져오기</string>
   <string name="morphe_music_lyrics_import_ttml_success">파일에서 가사를 가져왔습니다</string>
-  <string name="morphe_music_lyrics_import_ttml_invalid">파일에 TTML 가사가 없습니다</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">파일에 가사가 없습니다</string>
   <string name="morphe_music_lyrics_import_ttml_cleared">가져온 가사가 삭제되었습니다</string>
   <string name="morphe_music_lyrics_import_ttml_clear_failed">가져온 가사를 삭제할 수 없습니다</string>
   <string name="morphe_music_lyrics_import_ttml_stale">파일을 가져오는 동안 곡이 변경되었습니다</string>
@@ -1199,6 +1204,10 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">정렬하는 중</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">정렬 적용</string>
   <string name="morphe_music_lyrics_transcribe_prompt">QuickLRC 기록 요청</string>
+  <string name="morphe_music_lyrics_none_available">사용 가능한 가사가 없습니다</string>
+  <string name="morphe_music_lyrics_instrumental">연주곡</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">인스트루멘털 표시</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">인스트루멘털 트랙의 경우 가사 페이지에 가사 대신 \"인스트루멘털\"을 표시합니다</string>
   <string name="morphe_music_lyrics_transcribe_working">기록하는 중</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">기록 취소됨</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">YouTube에서 재생된 트랙만 기록할 수 있습니다</string>
@@ -1296,7 +1305,8 @@ LOGIN_INFO"</string>
 
 크로스페이드를 켜면 이러한 설정이 자동으로 변경됩니다. 설정 화면을 나가면 앱이 재시작됩니다."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">활성화</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">\'비디오 스트림 스푸핑\'이 켜져 있는 동안에는 외부 PoToken 제공자(PotHelper)가 사용되지 않습니다</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\'Morphe MicroG 스트림 스푸핑\'이 꺼집니다</string>
   <string name="morphe_music_crossfade_setup_dialog_title">크로스페이드 설정하기</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">크로스페이드 기능을 사용하려면 \'Spoof video streams\' 패치가 필요합니다. 해당 패치를 포함하여 앱을 다시 패치하세요</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
@@ -1345,6 +1355,59 @@ LOGIN_INFO"</string>
   <string name="morphe_music_smart_loudness_song_boost">곡 볼륨 부스트</string>
   <string name="morphe_music_smart_loudness_song_boost_summary">신호 진폭을 최대 2배(+6 dB)까지 요청합니다. 게인이 높으면 특히 큰 소리의 트랙에서 클리핑이 발생할 수 있습니다</string>
   <string name="morphe_music_smart_loudness_song_boost_confirm">모든 곡을 %s%% 증폭할까요? 게인이 높으면 클리핑 및 왜곡이 발생할 수 있습니다. 높은 볼륨은 청력, 스피커 및 헤드폰에 손상을 줄 수 있습니다</string>
+  <string name="morphe_music_show_sound_studio_player_button_title">Sound Studio 버튼 표시하기</string>
+  <string name="morphe_music_show_sound_studio_player_button_summary">플레이어 상단 바에 사운드를 변경하는 버튼을 표시합니다. 버튼을 길게 눌러 효과를 켜거나 끌 수 있습니다</string>
+  <string name="morphe_music_sound_studio_title">사운드 스튜디오</string>
+  <string name="morphe_music_sound_studio_effects">음향 효과</string>
+  <string name="morphe_music_sound_studio_effects_summary">비활성화 상태에서도 설정이 유지됩니다</string>
+  <string name="morphe_music_sound_studio_on">켜짐</string>
+  <string name="morphe_music_sound_studio_off">사용 안함</string>
+  <string name="morphe_music_sound_studio_changed">변경됨</string>
+  <string name="morphe_music_sound_studio_percent">%s%%</string>
+  <string name="morphe_music_sound_studio_speed_value">%sx</string>
+  <string name="morphe_music_sound_studio_presets">프리셋</string>
+  <string name="morphe_music_sound_studio_preset_flat">플랫</string>
+  <string name="morphe_music_sound_studio_preset_custom">사용자 정의</string>
+  <string name="morphe_music_sound_studio_preset_beat_blast">비트 블래스트</string>
+  <string name="morphe_music_sound_studio_preset_panoramic_360">파노라마 360°</string>
+  <string name="morphe_music_sound_studio_preset_hi_fi_live">Hi-Fi 라이브</string>
+  <string name="morphe_music_sound_studio_preset_clear_vocal">선명한 보컬</string>
+  <string name="morphe_music_sound_studio_preset_mega_bass">메가 베이스</string>
+  <string name="morphe_music_sound_studio_preset_bass_boost">베이스 부스트</string>
+  <string name="morphe_music_sound_studio_preset_dj_club">DJ 클럽</string>
+  <string name="morphe_music_sound_studio_preset_vinyl">바이닐</string>
+  <string name="morphe_music_sound_studio_preset_jazz">재즈</string>
+  <string name="morphe_music_sound_studio_preset_pop">팝</string>
+  <string name="morphe_music_sound_studio_preset_rock">락</string>
+  <string name="morphe_music_sound_studio_preset_crl">CRL</string>
+  <string name="morphe_music_sound_studio_preset_slowed_reverb">Slowed + reverb</string>
+  <string name="morphe_music_sound_studio_preset_nightcore">Nightcore</string>
+  <string name="morphe_music_sound_studio_preset_8d">8D</string>
+  <string name="morphe_music_sound_studio_spatial">우주</string>
+  <string name="morphe_music_sound_studio_panoramic">파노라마 360°</string>
+  <string name="morphe_music_sound_studio_panoramic_width">너비</string>
+  <string name="morphe_music_sound_studio_mega_bass">메가 베이스</string>
+  <string name="morphe_music_sound_studio_beat_blast">비트 블래스트 (보컬보다 비트가 더 크게)</string>
+  <string name="morphe_music_sound_studio_vocal_clarity">선명한 보컬</string>
+  <string name="morphe_music_sound_studio_equalizer">이퀄라이저</string>
+  <string name="morphe_music_sound_studio_tone">톤</string>
+  <string name="morphe_music_sound_studio_sub_bass">서브 베이스</string>
+  <string name="morphe_music_sound_studio_reverb">리버브</string>
+  <string name="morphe_music_sound_studio_drive">웜 드라이브</string>
+  <string name="morphe_music_sound_studio_speed">속도</string>
+  <string name="morphe_music_sound_studio_speed_pitch">속도 조절 (피치 변경됨)</string>
+  <string name="morphe_music_sound_studio_tempo">템포 (피치 유지)</string>
+  <string name="morphe_music_sound_studio_8d">8D 오디오</string>
+  <string name="morphe_music_sound_studio_8d_enabled">8D 오디오 켜기</string>
+  <string name="morphe_music_sound_studio_8d_summary">노래가 머리 주변을 맴돕니다. 헤드폰 사용을 권장합니다</string>
+  <string name="morphe_music_sound_studio_8d_round">머리 주변</string>
+  <string name="morphe_music_sound_studio_8d_ear_to_ear">귀에서 귀로</string>
+  <string name="morphe_music_sound_studio_8d_amount">양</string>
+  <string name="morphe_music_sound_studio_8d_turns">분당 회전수</string>
+  <string name="morphe_music_sound_studio_8d_height">높이</string>
+  <string name="morphe_music_sound_studio_8d_room">방</string>
+  <string name="morphe_music_sound_studio_8d_bass_center">베이스를 중앙에 유지</string>
+  <string name="morphe_music_sound_studio_8d_reverse">반대 방향으로 회전</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">스마트 다운로드</string>
   <string name="morphe_music_smart_downloads_screen_summary">자주 재생하는 곡을 자동으로 다운로드합니다</string>
@@ -1601,6 +1664,14 @@ LOGIN_INFO"</string>
   <string name="morphe_music_ask_music_voice">음성</string>
   <string name="morphe_music_ask_music_voice_prompt">음악에 대해 질문하기</string>
   <string name="morphe_music_ask_music_voice_unavailable">음성 입력을 사용할 수 없습니다</string>
+  <string name="morphe_music_ask_music_voice_listening">듣는 중…</string>
+  <string name="morphe_music_ask_music_voice_stop">중지</string>
+  <string name="morphe_music_ask_music_voice_no_match">이해하지 못했습니다. 다시 시도해 주세요</string>
+  <string name="morphe_music_ask_music_voice_permission">Ask Music와 대화하려면 마이크 권한을 허용하세요</string>
+  <string name="morphe_music_ask_music_sound_badge">소리 변경됨</string>
+  <string name="morphe_music_ask_music_sound_undo">실행 취소</string>
+  <string name="morphe_music_ask_music_sound_undone">소리 변경 취소됨</string>
+  <string name="morphe_music_ask_music_sound_nothing_to_undo">취소할 내용이 없습니다</string>
   <string name="morphe_music_ask_music_add_image">이미지 추가</string>
   <string name="morphe_music_ask_music_remove_image">이미지 제거</string>
   <string name="morphe_music_ask_music_image_attached">이미지가 첨부되었습니다</string>

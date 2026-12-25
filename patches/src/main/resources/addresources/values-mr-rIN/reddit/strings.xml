@@ -377,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">\'लोक हे देखील शोधतात\' विभाग लपवा</string>
   <string name="morphe_hide_people_also_search_for_section_summary">शोध निकालांमधून \'लोक हे देखील शोधतात\' विभाग लपवते</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">पिन केलेल्या पोस्ट लपवा</string>
+  <string name="morphe_hide_pinned_posts_summary">सबरेडिट फीडमधील पिन केलेल्या पोस्ट लपवते</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">व्हिडिओ प्लेबॅक वेग</string>
   <string name="morphe_video_playback_speed_controls_summary">फुल-स्क्रीन व्हिडिओ प्लेयरमध्ये Reddit चे प्लेबॅक स्पीड कंट्रोल्स (0.5× ते 2×) जोडते</string>
@@ -401,6 +404,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_feed_post_subreddit_icon_summary">फीड्समधील पोस्टच्या हेडरमध्ये सबरेडिट आयकॉन लपवते</string>
   <string name="morphe_hide_feed_post_mod_badge_title">फीड्समधील मॉड बॅजेस लपवा</string>
   <string name="morphe_hide_feed_post_mod_badge_summary">फीड्समधील पोस्टच्या हेडरमध्ये मॉडरेटर आणि ॲडमिन बॅजेस लपवते</string>
+  <string name="morphe_hide_feed_post_menu_button_title">फीड्समधील मेनू बटणे लपवा</string>
+  <string name="morphe_hide_feed_post_menu_button_summary">फीड्समधील पोस्टची मेनू बटणे (तीन ठिपके) लपवते. उघडलेल्या पोस्टमध्ये अजूनही त्यांचे मेनू बटण दिसते</string>
   <string name="morphe_hide_feed_post_header_title">सबरेडिट फीडमध्ये पोस्ट हेडर लपवा</string>
   <string name="morphe_hide_feed_post_header_summary">सबरेडिट फीडमधील पोस्ट्सप्रमाणे, लेखक दर्शवणाऱ्या पोस्टचा मेनू बटणासह संपूर्ण हेडर लपवा</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
@@ -454,6 +459,9 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">स्क्रीनशॉट पॉपअप अक्षम करा</string>
   <string name="morphe_disable_screenshot_popup_summary">स्क्रीनशॉट काढताना दिसणारा पॉपअप अक्षम करते</string>
+  <!-- layout.search.hideSearchBarLogoPatch -->
+  <string name="morphe_hide_search_bar_logo_title">सर्च बार लोगो लपवा</string>
+  <string name="morphe_hide_search_bar_logo_summary">सर्च बारमधील Reddit लोगो लपवते</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Custom Feeds स्वतंत्र ओळ म्हणून दाखवा</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Custom Feeds ला Communities मधून काढून Favorites च्या वर स्वतंत्र ओळीत हलवते</string>
@@ -469,6 +477,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">\'Reddit Pro\' शेल्फ लपवा</string>
   <string name="morphe_hide_resources_shelf_title">संसाधने शेल्फ लपवा</string>
   <string name="morphe_hide_start_a_community_shelf_title">\'समुदाय सुरू करा\' शेल्फ लपवा</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">अलीकडे भेट दिलेल्या समुदायांची मर्यादा</string>
+  <string name="morphe_recently_visited_limit_summary">किती समुदाय ठेवायचे ते निवडा (%1$s–%2$s). तुम्ही मर्यादा कमी केल्यास, तुम्ही पुढच्या वेळी समुदायाला भेट देताना Reddit जुन्या नोंदी काढून टाकते</string>
+  <string name="morphe_recently_visited_limit_invalid">%1$s ते %2$s पर्यंतची पूर्ण संख्या प्रविष्ट करा</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Morphe सेटिंग्ज दाखवा</string>
   <string name="morphe_settings_in_sidebar_summary">साइडबारच्या वरच्या भागात Morphe सेटिंग्ज दाखवते</string>

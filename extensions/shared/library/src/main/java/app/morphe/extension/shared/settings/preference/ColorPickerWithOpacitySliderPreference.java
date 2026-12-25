@@ -9,18 +9,8 @@ import android.util.AttributeSet;
 @SuppressWarnings("unused")
 public class ColorPickerWithOpacitySliderPreference extends ColorPickerPreference {
 
-    public ColorPickerWithOpacitySliderPreference(Context context) {
-        super(context);
-        init();
-    }
-
     public ColorPickerWithOpacitySliderPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        init();
-    }
-
-    public ColorPickerWithOpacitySliderPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
         init();
     }
 

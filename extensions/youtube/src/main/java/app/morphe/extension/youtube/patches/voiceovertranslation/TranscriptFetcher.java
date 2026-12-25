@@ -118,7 +118,7 @@ final class TranscriptFetcher {
                     return segments;
                 }
             } catch (Exception ex) {
-                final String langFinal = srcLang;
+                String langFinal = srcLang;
                 Logger.printDebug(() -> "Direct caption fetch failed lang: " + langFinal, ex);
             }
         }
@@ -301,7 +301,7 @@ final class TranscriptFetcher {
 
         // Check for common abbreviations that end with a period but don't end a sentence.
         if (c == '.') {
-            final String s = text.toString();
+            String s = text.toString();
             if (s.endsWith("Mr.") || s.endsWith("Ms.") || s.endsWith("Dr.") || s.endsWith("St.")
                     || s.endsWith("Inc.") || s.endsWith("Ltd.") || s.endsWith("Jr.")
                     || s.endsWith("Sr.") || s.endsWith("vs.")) {

@@ -18,10 +18,8 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import org.json.JSONTokener;
 
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URI;
 import java.nio.ByteBuffer;
@@ -33,6 +31,8 @@ import java.util.Locale;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.utils.JsonUtils;
+import app.morphe.extension.shared.utils.StreamUtils;
 
 /**
  * Fetches the caption tracks of a video and the text of a caption track.
@@ -144,9 +144,7 @@ public final class CaptionTrackRequest {
         connection.setDoOutput(true);
         JSONObject renderer;
         try {
-            try (OutputStream output = connection.getOutputStream()) {
-                output.write(body.toString().getBytes(StandardCharsets.UTF_8));
-            }
+            Requester.writeBody(connection, body.toString().getBytes(StandardCharsets.UTF_8));
             renderer = new JSONObject(readJson(connection, export));
         } finally {
             connection.disconnect();
@@ -191,11 +189,8 @@ public final class CaptionTrackRequest {
 
         List<String> languages = new ArrayList<>();
         JSONArray translations = renderer.optJSONArray("translationLanguages");
-        if (translations != null) {
-            for (int i = 0; i < translations.length(); i++) {
-                JSONObject language = translations.optJSONObject(i);
-                if (language != null && language.opt("languageCode") instanceof String code) languages.add(code);
-            }
+        for (JSONObject language : JsonUtils.objects(translations)) {
+            if (language != null && language.opt("languageCode") instanceof String code) languages.add(code);
         }
         return new Captions(tracks, defaultIndex < tracks.size() ? defaultIndex : -1, languages);
     }
@@ -383,19 +378,13 @@ public final class CaptionTrackRequest {
                 throw new IOException("Caption response code: " + status);
             }
         }
-        try (InputStream input = connection.getInputStream();
-             ByteArrayOutputStream bytes = new ByteArrayOutputStream()) {
-            byte[] buffer = new byte[8192];
-            int count;
-            while ((count = input.read(buffer)) != -1) {
-                if (bytes.size() + count > MAX_RESPONSE_BYTES) throw new IOException("Caption response too large");
-                bytes.write(buffer, 0, count);
-            }
-            String text = bytes.toString(StandardCharsets.UTF_8.name());
+        try (InputStream input = connection.getInputStream()) {
+            byte[] bytes = StreamUtils.readBytes(input, MAX_RESPONSE_BYTES);
+            String text = new String(bytes, StandardCharsets.UTF_8);
             // Only pay for a second, reporting decode when a literal replacement character
             // and malformed input are indistinguishable. Other clients keep tolerant decoding.
             if (export && text.indexOf('\uFFFD') >= 0) {
-                StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes.toByteArray()));
+                StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes));
             }
             return text;
         }

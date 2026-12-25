@@ -14,7 +14,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Bundle;
@@ -33,18 +32,16 @@ import android.widget.TextView;
 import androidx.annotation.Nullable;
 
 import java.io.IOException;
-import java.io.InputStream;
-import java.net.HttpURLConnection;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
+import app.morphe.extension.shared.ui.ThumbnailLoader;
 import app.morphe.extension.youtube.patches.LocalQueuePatch;
 import app.morphe.extension.youtube.settings.Settings;
 
@@ -105,9 +102,7 @@ public class GhostLinkActivity extends Activity {
         SheetBottomDialog.setContentPadding(root);
 
         // Video.
-        LinearLayout video = new LinearLayout(context);
-        video.setOrientation(LinearLayout.HORIZONTAL);
-        video.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout video = GhostViews.createRow(context);
         video.setPadding(0, Dim.dp16, 0, 0);
         root.addView(video);
 
@@ -119,21 +114,16 @@ public class GhostLinkActivity extends Activity {
         video.addView(thumbnail);
 
         FrameLayout details = new FrameLayout(context);
-        LinearLayout.LayoutParams detailsParams = new LinearLayout.LayoutParams(
-                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-        detailsParams.leftMargin = Dim.dp12;
-        details.setLayoutParams(detailsParams);
+        GhostViews.setRemainingWidth(details, Dim.dp12, 0);
         video.addView(details);
 
-        LinearLayout placeholder = new LinearLayout(context);
-        placeholder.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout placeholder = GhostViews.createColumn(context);
         placeholder.addView(createBar(context, 0.92f, Dim.dp10, 0));
         placeholder.addView(createBar(context, 0.6f, Dim.dp10, Dim.dp6));
         placeholder.addView(createBar(context, 0.38f, Dim.dp8, Dim.dp10));
         details.addView(placeholder);
 
-        LinearLayout texts = new LinearLayout(context);
-        texts.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout texts = GhostViews.createColumn(context);
         texts.setVisibility(View.INVISIBLE);
         details.addView(texts);
 
@@ -200,14 +190,7 @@ public class GhostLinkActivity extends Activity {
      */
     private static LinearLayout createChoiceCard(Context context, boolean ghost, int foreground,
                                                  View.OnClickListener onClick) {
-        LinearLayout card = new LinearLayout(context);
-        card.setOrientation(LinearLayout.HORIZONTAL);
-        card.setGravity(Gravity.CENTER_VERTICAL);
-        CustomDialog.styleCard(card);
-        LinearLayout.LayoutParams cardParams = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        cardParams.topMargin = Dim.dp8;
-        card.setLayoutParams(cardParams);
+        LinearLayout card = GhostViews.toCard(GhostViews.createRow(context), Dim.dp8, 0);
         card.setOnClickListener(v -> {
             v.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK);
             onClick.onClick(v);
@@ -226,31 +209,20 @@ public class GhostLinkActivity extends Activity {
         orb.addView(icon);
         card.addView(orb);
 
-        LinearLayout texts = new LinearLayout(context);
-        texts.setOrientation(LinearLayout.VERTICAL);
-        LinearLayout.LayoutParams textsParams = new LinearLayout.LayoutParams(
-                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-        textsParams.leftMargin = Dim.dp12;
-        texts.setLayoutParams(textsParams);
-
-        TextView title = CustomDialog.createBoldText(context, str(ghost
-                ? "morphe_ghost_play_external_links_open_ghost"
-                : "morphe_ghost_play_external_links_entry_normal"), 16);
-        texts.addView(title);
-
-        TextView hint = CustomDialog.createSecondaryText(context, str(ghost
-                ? "morphe_ghost_play_external_links_open_ghost_hint"
-                : "morphe_ghost_play_external_links_open_normally_hint"), 12);
-        texts.addView(hint);
-
-        card.addView(texts);
+        card.addView(GhostViews.createTexts(context, Dim.dp12, 0,
+                CustomDialog.createBoldText(context, str(ghost
+                        ? "morphe_ghost_play_external_links_open_ghost"
+                        : "morphe_ghost_play_external_links_entry_normal"), 16),
+                CustomDialog.createSecondaryText(context, str(ghost
+                        ? "morphe_ghost_play_external_links_open_ghost_hint"
+                        : "morphe_ghost_play_external_links_open_normally_hint"), 12)));
         return card;
     }
 
     private void loadDetails(String videoId, String url, ImageView thumbnail, View placeholder,
                              View texts, TextView title, TextView channel) {
         Utils.runOnBackgroundThread(() -> {
-            Bitmap bitmap = downloadThumbnail(videoId);
+            Bitmap bitmap = ThumbnailLoader.download(videoId, 1);
             if (bitmap != null) {
                 Utils.runOnMainThread(() -> thumbnail.setImageBitmap(bitmap));
             }
@@ -264,7 +236,7 @@ public class GhostLinkActivity extends Activity {
             } catch (Exception ex) {
                 Logger.printException(() -> "loadDetails failure", ex);
             }
-            final LocalQueuePatch.VideoDetails result = details;
+            LocalQueuePatch.VideoDetails result = details;
             Utils.runOnMainThread(() -> {
                 if (result == null || result.title().isEmpty()) {
                     title.setText(url);
@@ -277,26 +249,6 @@ public class GhostLinkActivity extends Activity {
                 texts.setVisibility(View.VISIBLE);
             });
         });
-    }
-
-    @Nullable
-    private static Bitmap downloadThumbnail(String videoId) {
-        try {
-            HttpURLConnection connection = Requester.openConnection(
-                    "https://i.ytimg.com/vi/" + videoId + "/mqdefault.jpg");
-            connection.setConnectTimeout(LocalQueuePatch.CONNECTION_TIMEOUT_MILLISECONDS);
-            connection.setReadTimeout(LocalQueuePatch.CONNECTION_TIMEOUT_MILLISECONDS);
-            try (InputStream stream = connection.getInputStream()) {
-                return BitmapFactory.decodeStream(stream);
-            } finally {
-                connection.disconnect();
-            }
-        } catch (IOException ex) {
-            Logger.printInfo(() -> "Could not load thumbnail of: " + videoId, ex);
-        } catch (Exception ex) {
-            Logger.printException(() -> "downloadThumbnail failure", ex);
-        }
-        return null;
     }
 
     private void choose(Intent link, String videoId, boolean ghost, boolean remember) {

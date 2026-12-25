@@ -377,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Dölj avsnittet \"Andra söker även efter\"</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Döljer avsnittet \"Andra söker även efter\" från sökresultaten</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">Dölj fastnålade inlägg</string>
+  <string name="morphe_hide_pinned_posts_summary">Döljer fastnålade inlägg i subreddit-flöden</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">Videouppspelningshastighet</string>
   <string name="morphe_video_playback_speed_controls_summary">Lägger till Reddits kontroller för uppspelningshastighet (0,5× till 2×) i videospelaren i helskärmsläge</string>
@@ -401,6 +404,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_feed_post_subreddit_icon_summary">Döljer subreddit-ikonen i rubriken på inlägg i flödena</string>
   <string name="morphe_hide_feed_post_mod_badge_title">Dölj mod-märken i flöden</string>
   <string name="morphe_hide_feed_post_mod_badge_summary">Döljer moderator- och administratörsmärken i rubriken på inlägg i flödena</string>
+  <string name="morphe_hide_feed_post_menu_button_title">Dölj menyknappar i flöden</string>
+  <string name="morphe_hide_feed_post_menu_button_summary">Döljer menyknappen (tre punkter) för inlägg i flödena. Öppnade inlägg visar fortfarande sin menyknapp</string>
   <string name="morphe_hide_feed_post_header_title">Dölj inläggsrubrik i subreddit-flöden</string>
   <string name="morphe_hide_feed_post_header_summary">Döljer hela rubriken, inklusive menyknappen, för inlägg som visar författaren, till exempel i subreddit-flöden</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
@@ -454,6 +459,9 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Inaktivera skärmbildspopup-fönster</string>
   <string name="morphe_disable_screenshot_popup_summary">Inaktiverar popup-fönstret som visas när du tar en skärmbild</string>
+  <!-- layout.search.hideSearchBarLogoPatch -->
+  <string name="morphe_hide_search_bar_logo_title">Dölj logotyp i sökfältet</string>
+  <string name="morphe_hide_search_bar_logo_summary">Döljer Reddit-logotypen i sökfältet</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Visa anpassade flöden som en egen rad</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Flyttar anpassade flöden från communities till en egen rad ovanför favoriter</string>
@@ -469,6 +477,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">Dölj hyllan \"Reddit Pro\"</string>
   <string name="morphe_hide_resources_shelf_title">Dölj hyllan Resurser</string>
   <string name="morphe_hide_start_a_community_shelf_title">Dölj hyllan \"Starta en community\"</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">Gräns för nyligen besökta communitys</string>
+  <string name="morphe_recently_visited_limit_summary">Välj hur många communitys som ska sparas (%1$s–%2$s). Om du sänker gränsen tar Reddit bort äldre poster nästa gång du besöker en community</string>
+  <string name="morphe_recently_visited_limit_invalid">Ange ett heltal från %1$s till %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Visa Morphe-inställningar</string>
   <string name="morphe_settings_in_sidebar_summary">Visar Morphe-inställningarna högst upp i sidofältet</string>

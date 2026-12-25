@@ -36,6 +36,8 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.utils.ActivityLifecycleAdapter;
+import app.morphe.extension.shared.utils.ActivityUtils;
+import app.morphe.extension.shared.utils.StreamUtils;
 
 @SuppressWarnings("unused")
 public final class DownloadAllFromGalleryPatch {
@@ -187,16 +189,12 @@ public final class DownloadAllFromGalleryPatch {
     @Nullable
     private static Activity getActivity() {
         Activity mediaViewer = mediaViewerActivityRef.get();
-        if (isActive(mediaViewer)) {
+        if (ActivityUtils.isActive(mediaViewer)) {
             return mediaViewer;
         }
 
         Activity activity = Utils.getActivity();
-        return isActive(activity) ? activity : null;
-    }
-
-    private static boolean isActive(@Nullable Activity activity) {
-        return activity != null && !activity.isFinishing() && !activity.isDestroyed();
+        return ActivityUtils.isActive(activity) ? activity : null;
     }
 
     private static void downloadGallery(Link post, List<String> urls) {
@@ -261,11 +259,7 @@ public final class DownloadAllFromGalleryPatch {
                 if (out == null) {
                     throw new IOException("Could not open " + itemUri);
                 }
-                byte[] buffer = new byte[PostMedia.BUFFER_SIZE];
-                int bytesRead;
-                while ((bytesRead = in.read(buffer)) != -1) {
-                    out.write(buffer, 0, bytesRead);
-                }
+                StreamUtils.copy(in, out);
             }
 
             // A file of a folder picked with the system folder picker is not in the media store.

@@ -124,6 +124,8 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_summary">"מתקן בעיות בהשמעה עבור רוב המשתמשים על ידי בקשת זרם וידאו תואם
 
 אם אתה משתמש YouTube Premium, ייתכן שהגדרת אפשרות זו לא תהיה נחוצה"</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_spoof_video_streams_unavailable_summary">כדי להשתמש בתכונה זו, יש לכבות את \'זיוף זרמים של Morphe MicroG\'</string>
   <string name="morphe_spoof_video_streams_ai_hint">מתקן סרטונים שלא פועלים, ממשיכים להיטען או לבצע buffering, או מציגים שגיאת ניגון או \"התוכן אינו זמין\"</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">לא ניתן לקבל זרמים מאף לקוח</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
@@ -186,23 +188,24 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_failed">סקריפטים של דף אתר נכשלו: %s</string>
+  <string name="morphe_spoof_video_streams_website_unusual_traffic">Google חסמה את דף לקוח האינטרנט בשל תעבורה חריגה (google.com/sorry). זו אינה בדיקת הבוט של YouTube. מעבר ללקוח אחר</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">כניסה ל-Android VR</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\"Android VR\" דורש כניסה נפרדת. הקש כאן כדי להמשיך</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">כרגע מחובר ל-\"Android VR\"</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">כדי להשתמש בתכונה זו, שנה את \'לקוח ברירת מחדל\' ל-Android VR</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"נשלט על ידי MicroG-RE
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"נשלט על ידי MicroG
 
-כדי להשתמש בתהליך ההתחברות הישן, בטל את 'התחבר לאפליקציות Google'"</string>
+כדי להשתמש בזרימת ההתחברות הישנה, בטל את 'התחבר לאפליקציות Google'"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">התחברות ל- \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"התחברות ל- 'Android VR' יכולה לתקן בעיות השמעה עבור חלק מהמשתמשים
 
 להתחברות, הקש על 'המשך' למטה"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">התנתק</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">הוראות</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"קוד הפעלה: %s
 
 1. הקש על 'פתח אתר' למטה כדי לפתוח את האתר 'חבר מכשיר'
@@ -367,29 +370,18 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- interaction.dialog.removeViewerDiscretionDialogPatch -->
   <string name="morphe_remove_viewer_discretion_dialog_title">הסר את תיבת הדו-שיח של \'שיקול דעת לצופה\'</string>
   <string name="morphe_remove_viewer_discretion_dialog_summary">פעולה זו אינה עוקפת את הגבלת הגיל. היא רק מאשרת אותה באופן אוטומטי</string>
-  <!-- misc.potoken.poTokenProviderPatch -->
-  <string name="morphe_potoken_provider_screen_title">ספק PoToken</string>
-  <string name="morphe_potoken_provider_screen_summary">הגדר את ספק PoToken כדי למנוע בעיות השמעה</string>
-  <string name="morphe_external_potoken_provider_title">ספק PoToken חיצוני</string>
-  <string name="morphe_external_potoken_provider_summary">"מתקן בעיות השמעה באמצעות מחולל PoToken חיצוני (ניסיוני)
-
-אם אתה משתמש ב-YouTube Premium, ייתכן שהגדרה זו אינה נדרשת"</string>
-  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
-         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_unavailable_summary">"פותר בעיות השמעה באמצעות מחולל PoToken חיצוני (ניסיוני)
-
-כדי להשתמש בתכונה זו, כבה את 'זיוף זרמי וידאו'"</string>
-  <string name="morphe_external_potoken_provider_user_dialog_message">נסה לסגור את MicroG בכפייה</string>
-  <string name="morphe_external_potoken_provider_settings_summary">פתח את הגדרות PotHelper</string>
-  <string name="morphe_external_potoken_provider_about_summary">"תכונה זו נמצאת כרגע בפיתוח וייתכן שלא תעבוד
-
-הקש כאן להורדת PotHelper"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper כבר לא עובד</string>
+  <!-- misc.spoof.microGStreamSpoofingPatch -->
+  <string name="morphe_microg_stream_spoofing_title">זיוף זרמים של Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_entry_1">מושבת</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">זיוף מקומי של Morphe MicroG (מומלץ)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">זיוף API של Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_unsupported_toast">יש לעדכן את MicroG. הגרסה המותקנת אינה תומכת בזיוף זרמים</string>
+  <string name="morphe_microg_stream_spoofing_dialog_title">זיוף זרמים של Morphe MicroG אינו פועל</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_expired_dialog_message">"הטוקן המובנה בגרסה זו של PotHelper כבר לא עובד
+  <string name="morphe_microg_stream_spoofing_dialog_message">"Morphe MicroG לא הצליח לקבל את מה שנדרש להפעלת סרטונים
 
-הפעל את 'זיוף זרמי וידאו' כדי לתקן את ההשמעה"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">הפעל</string>
+יש להפעיל את 'זיוף זרמי וידאו' כדי לתקן את ההפעלה"</string>
+  <string name="morphe_microg_stream_spoofing_dialog_turn_on">הפעל</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">זייף גרסת אפליקציה</string>
   <string name="morphe_spoof_app_version_ai_hint">מחזיר מראה ופריסה ישנים יותר של האפליקציה</string>

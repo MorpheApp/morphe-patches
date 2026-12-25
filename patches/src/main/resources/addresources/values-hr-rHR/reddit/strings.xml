@@ -377,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Sakrij odjeljak \"Ljudi također pretražuju\"</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Smiče odjeljak \"Ljudi također pretražuju\" iz rezultata pretraživanja</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">Sakrij pričvršćene objave</string>
+  <string name="morphe_hide_pinned_posts_summary">Sakriva pričvršćene objave u feedovima subredditova</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">Brzina reprodukcije videa</string>
   <string name="morphe_video_playback_speed_controls_summary">Dodaje Redditove kontrole brzine reprodukcije (0,5× do 2×) u video player u punom zaslonu</string>
@@ -401,6 +404,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_feed_post_subreddit_icon_summary">Sakriva ikonu subreddita u zaglavlju objava u feedovima</string>
   <string name="morphe_hide_feed_post_mod_badge_title">Sakrij bedževe moderatora u feedovima</string>
   <string name="morphe_hide_feed_post_mod_badge_summary">Sakriva bedževe moderatora i administratora u zaglavlju objava u feedovima</string>
+  <string name="morphe_hide_feed_post_menu_button_title">Sakrij gumbe izbornika u feedovima</string>
+  <string name="morphe_hide_feed_post_menu_button_summary">Sakriva gumb izbornika (tri točke) objava u feedovima. Otvorene objave i dalje prikazuju svoj gumb izbornika</string>
   <string name="morphe_hide_feed_post_header_title">Sakrij zaglavlje objave u feedovima subredditova</string>
   <string name="morphe_hide_feed_post_header_summary">Sakriva cijelo zaglavlje, uključujući gumb izbornika, u objavama koje prikazuju autora, kao što je slučaj u feedovima subredditova</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
@@ -454,6 +459,9 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Onemogući skočni prozor zaslona</string>
   <string name="morphe_disable_screenshot_popup_summary">Onemogućuje skočni prozor koji se pojavljuje prilikom snimanja zaslona</string>
+  <!-- layout.search.hideSearchBarLogoPatch -->
+  <string name="morphe_hide_search_bar_logo_title">Sakrij logotip trake za pretraživanje</string>
+  <string name="morphe_hide_search_bar_logo_summary">Skriva Reddit logotip u traci za pretraživanje</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Prikaži prilagođene feedove kao zaseban redak</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Pomiče prilagođene feedove iz Zajednica u zaseban redak iznad Favorita</string>
@@ -469,6 +477,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">Sakrij policu \"Reddit Pro\"</string>
   <string name="morphe_hide_resources_shelf_title">Sakrij policu resursi</string>
   <string name="morphe_hide_start_a_community_shelf_title">Sakrij policu \"Pokreni zajednicu\"</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">Ograničenje nedavno posjećenih zajednica</string>
+  <string name="morphe_recently_visited_limit_summary">Odaberite koliko zajednica želite zadržati (%1$s–%2$s). Ako smanjite ograničenje, Reddit će ukloniti starije unose sljedeći put kada posjetite zajednicu</string>
+  <string name="morphe_recently_visited_limit_invalid">Unesite cijeli broj od %1$s do %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Prikaži Morphe postavke</string>
   <string name="morphe_settings_in_sidebar_summary">Prikazuje Morphe postavke na vrhu bočne trake</string>

@@ -20,7 +20,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
-import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -37,6 +36,7 @@ import java.util.function.Consumer;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.requests.UrlEncoding;
 import app.morphe.extension.youtube.patches.captions.CaptionSession.Failure;
 
 /**
@@ -297,7 +297,8 @@ final class CaptionBlockTranslator {
         for (String text : texts) {
             body.put(escapeHtml(text));
         }
-        String url = MICROSOFT_URL + "?from=" + encode(source) + "&to=" + encode(target) + "&isEnterpriseClient=false";
+        String url = MICROSOFT_URL + "?from=" + UrlEncoding.encode(source) + "&to=" + UrlEncoding.encode(target)
+                + "&isEnterpriseClient=false";
         String response = request(Provider.MICROSOFT, url, body.toString(), deadline, active);
 
         try {
@@ -518,10 +519,5 @@ final class CaptionBlockTranslator {
                 .replace("&#39;", "'").replace("&amp;", "&");
         validateText(value, MAX_OUTPUT_CHARS);
         return value;
-    }
-
-    private static String encode(String value) throws IOException {
-        //noinspection CharsetObjectCanBeUsed
-        return URLEncoder.encode(value, "UTF-8");
     }
 }

@@ -7,7 +7,6 @@
 
 package app.morphe.extension.music.patches;
 
-import static app.morphe.extension.shared.StringRef.str;
 import static app.morphe.extension.shared.innertube.IconOuterClass.YTIconType.SPEED_1X_VALUE;
 
 import android.app.Activity;
@@ -15,21 +14,13 @@ import android.widget.ImageView;
 
 import androidx.annotation.Nullable;
 
-import com.google.protobuf.InvalidProtocolBufferException;
-import com.google.protobuf.MessageLite;
-
-import java.util.ArrayList;
 import java.util.List;
 
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.innertube.Menu.MenuIcon;
-import app.morphe.extension.shared.innertube.Menu.MenuItem;
 import app.morphe.extension.shared.innertube.Menu.MenuNavigationItemRenderer;
-import app.morphe.extension.shared.innertube.Menu.MenuText;
-import app.morphe.extension.shared.innertube.Menu.MenuTextRun;
 
 /**
  * Adds Playback speed to the player menu, and opens the playback speed sheet
@@ -43,12 +34,16 @@ public final class PlaybackSpeedMenuPatch {
      */
     private static final int SPEED_ICON = ResourceUtils.getDrawableIdentifier("morphe_ic_sc_speed");
 
-    private PlaybackSpeedMenuPatch() {
-    }
+    private static final PlayerMenuItem MENU_ITEM = new PlayerMenuItem(
+            Settings.PLAYBACK_SPEED_ENABLED,
+            "morphe_music_playback_speed_sheet_title",
+            SPEED_1X_VALUE,
+            item -> item.setMorphePlaybackSpeed(true),
+            MenuNavigationItemRenderer::getMorphePlaybackSpeed,
+            PlaybackSpeedMenuPatch::showPlaybackSpeedSheet
+    );
 
-    private static boolean isPlaybackSpeedItem(@Nullable Object item) throws InvalidProtocolBufferException {
-        return item instanceof MessageLite message
-                && MenuItem.parseFrom(message.toByteArray()).getMenuNavigationItemRenderer().getMorphePlaybackSpeed();
+    private PlaybackSpeedMenuPatch() {
     }
 
     /**
@@ -59,37 +54,7 @@ public final class PlaybackSpeedMenuPatch {
      */
     @Nullable
     public static byte[] getPlaybackSpeedMenuItem(List<?> items) {
-        try {
-            if (!Settings.PLAYBACK_SPEED_ENABLED.get()) return null;
-            for (Object item : items) {
-                if (isPlaybackSpeedItem(item)) return null;
-            }
-
-            // No command, so the app only closes the menu when the item is clicked.
-            return MenuItem.newBuilder()
-                    .setMenuNavigationItemRenderer(MenuNavigationItemRenderer.newBuilder()
-                            .setText(MenuText.newBuilder()
-                                    .addRuns(MenuTextRun.newBuilder().setText(str("morphe_music_playback_speed_sheet_title"))))
-                            .setIcon(MenuIcon.newBuilder().setIconType(SPEED_1X_VALUE))
-                            .setMorphePlaybackSpeed(true))
-                    .build()
-                    .toByteArray();
-        } catch (Exception ex) {
-            Logger.printException(() -> "getPlaybackSpeedMenuItem failure", ex);
-            return null;
-        }
-    }
-
-    /**
-     * Injection point.
-     *
-     * @param item The item of {@link #getPlaybackSpeedMenuItem(List)}.
-     * @return The items with the Playback speed item at the end.
-     */
-    public static List<?> addPlaybackSpeedMenuItem(List<?> items, Object item) {
-        List<Object> newItems = new ArrayList<>(items);
-        newItems.add(item);
-        return newItems;
+        return MENU_ITEM.create(items);
     }
 
     /**
@@ -100,7 +65,7 @@ public final class PlaybackSpeedMenuPatch {
         if (!Settings.PLAYBACK_SPEED_ENABLED.get()) return;
 
         try {
-            if (isPlaybackSpeedItem(item)) {
+            if (MENU_ITEM.isItem(item)) {
                 icon.setImageResource(SPEED_ICON);
             }
         } catch (Exception ex) {
@@ -113,14 +78,7 @@ public final class PlaybackSpeedMenuPatch {
      * Called on the main thread when an item of a menu is clicked, before the app closes the menu.
      */
     public static void onMenuItemClick(@Nullable Object item) {
-        try {
-            if (Settings.PLAYBACK_SPEED_ENABLED.get() && isPlaybackSpeedItem(item)) {
-                // After the menu is closed.
-                Utils.runOnMainThread(PlaybackSpeedMenuPatch::showPlaybackSpeedSheet);
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "onMenuItemClick failure", ex);
-        }
+        MENU_ITEM.handleClick(item);
     }
 
     /**

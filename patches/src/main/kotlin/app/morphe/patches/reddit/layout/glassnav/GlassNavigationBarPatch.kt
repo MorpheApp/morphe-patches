@@ -69,7 +69,7 @@ val glassNavigationBarPatch = patch(
 
     execute {
         if (!is_2026_24_0_or_greater) {
-            return@execute Logger.getLogger(this::class.java.name).warning(
+            return@execute Logger.getLogger(this::class.java.name).info(
                 "'Customize navigation bar' requires Reddit 2026.24.0+"
             )
         }
@@ -455,7 +455,7 @@ val glassNavigationBarPatch = patch(
                     addInstructions(
                         0,
                         """
-                            invoke-static/range { p$belowParameter .. p$belowParameter }, $TOP_TABS_EXTENSION_CLASS->getTopBarBelow(Lkotlin/jvm/functions/Function2;)Lkotlin/jvm/functions/Function2;
+                            invoke-static { p$belowParameter }, $TOP_TABS_EXTENSION_CLASS->getTopBarBelow(Lkotlin/jvm/functions/Function2;)Lkotlin/jvm/functions/Function2;
                             move-result-object p$belowParameter
                         """
                     )

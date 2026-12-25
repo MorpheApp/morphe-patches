@@ -124,6 +124,8 @@ Um das Symbol überall zu ändern, patche erneut und ändere die Patch-Option 'A
   <string name="morphe_spoof_video_streams_summary">"Behebt Wiedergabeprobleme für die meisten Nutzer, indem ein kompatibler Videostream angefordert wird.
 
 Als Nutzer von YouTube Premium ist diese Einstellung möglicherweise nicht erforderlich."</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_spoof_video_streams_unavailable_summary">Um diese Funktion zu verwenden, deaktiviere „Morphe MicroG-Stream-Spoofing“</string>
   <string name="morphe_spoof_video_streams_ai_hint">Behebt Probleme mit Videos, die nicht abgespielt werden, ständig laden oder puffern, oder einen Wiedergabefehler bzw. \"Inhalt nicht verfügbar\" anzeigen</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Es konnten keine Client-Streams abgerufen werden</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
@@ -186,23 +188,24 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_failed">Webseiten-Scriptlets fehlgeschlagen: %s</string>
+  <string name="morphe_spoof_video_streams_website_unusual_traffic">Google hat die Web-Client-Seite wegen ungewöhnlichem Datenverkehr blockiert (google.com/sorry). Dies ist nicht die YouTube-Bot-Prüfung. Verwende einen anderen Client</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\"Android VR\"-Anmeldung</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' erfordert eine separate Anmeldung. Tippen Sie hier, um fortzufahren</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Derzeit bei \'Android VR\' angemeldet</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Um diese Funktion zu nutzen, ändern Sie \"Standard-Client\" zu \"Android VR\"</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Wird von MicroG-RE gesteuert
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Von MicroG gesteuert
 
-Um den alten Anmeldefluss zu nutzen, deaktivieren Sie \"In Google-Apps anmelden\""</string>
+Um den alten Anmeldevorgang zu verwenden, deaktivieren Sie \"In Google-Apps anmelden\""</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Bei \'Android VR\' anmelden</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Die Anmeldung bei \"Android VR\" kann Wiedergabeprobleme für einige Benutzer beheben
 
 Um sich anzumelden, drücken Sie unten auf \"Weiter\""</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Abmelden</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Anleitung</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Aktivierungscode: %s
 
 1. Drücken Sie unten auf \"Website öffnen\", um die \"Ein Gerät verbinden\"-Website zu öffnen
@@ -367,29 +370,18 @@ Allerdings werden dabei auch einige Nutzerdaten protokolliert, zum Beispiel dein
   <!-- interaction.dialog.removeViewerDiscretionDialogPatch -->
   <string name="morphe_remove_viewer_discretion_dialog_title">Hinweis zur Altersfreigabe entfernen</string>
   <string name="morphe_remove_viewer_discretion_dialog_summary">Dies umgeht die Altersbeschränkung nicht. Es akzeptiert sie nur automatisch</string>
-  <!-- misc.potoken.poTokenProviderPatch -->
-  <string name="morphe_potoken_provider_screen_title">PoToken-Anbieter</string>
-  <string name="morphe_potoken_provider_screen_summary">PoToken-Anbieter konfigurieren, um Wiedergabeprobleme zu verhindern</string>
-  <string name="morphe_external_potoken_provider_title">Externer PoToken-Anbieter</string>
-  <string name="morphe_external_potoken_provider_summary">"Behebt Wiedergabeprobleme mit einem externen PoToken-Minter (Experimentell)
-
-Wenn du ein YouTube-Premium-Nutzer bist, ist diese Einstellung möglicherweise nicht erforderlich."</string>
-  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
-         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_unavailable_summary">"Behebt Wiedergabeprobleme mit einem externen PoToken-Minter (Experimentell)
-
-Um diese Funktion zu nutzen, deaktiviere 'Video-Streams vortäuschen'."</string>
-  <string name="morphe_external_potoken_provider_user_dialog_message">Wenn es nicht funktioniert, versuche, MicroG zwangsweise zu beenden.</string>
-  <string name="morphe_external_potoken_provider_settings_summary">Öffne die PotHelper-Einstellungen.</string>
-  <string name="morphe_external_potoken_provider_about_summary">"Diese Funktion befindet sich derzeit in der Entwicklung und funktioniert möglicherweise nicht
-
-Tippe hier, um PotHelper herunterzuladen."</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper funktioniert nicht mehr</string>
+  <!-- misc.spoof.microGStreamSpoofingPatch -->
+  <string name="morphe_microg_stream_spoofing_title">Morphe MicroG-Stream-Spoofing</string>
+  <string name="morphe_microg_stream_spoofing_entry_1">Deaktiviert</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG lokales Spoofing (empfohlen)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Morphe MicroG API-Spoofing</string>
+  <string name="morphe_microg_stream_spoofing_unsupported_toast">Bitte MicroG aktualisieren. Die installierte Version unterstützt kein Stream-Spoofing</string>
+  <string name="morphe_microg_stream_spoofing_dialog_title">Morphe MicroG-Stream-Spoofing funktioniert nicht</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_expired_dialog_message">"Das in dieser Version von PotHelper enthaltene Token funktioniert nicht mehr
+  <string name="morphe_microg_stream_spoofing_dialog_message">"Morphe MicroG konnte nicht abrufen, was zum Abspielen von Videos benötigt wird
 
-Aktiviere \"Video-Streams vortäuschen\", um die Wiedergabe zu reparieren"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Aktivieren</string>
+Aktiviere „Videostreams spoofen“, um die Wiedergabe zu beheben"</string>
+  <string name="morphe_microg_stream_spoofing_dialog_turn_on">Einschalten</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">App-Version spoofen</string>
   <string name="morphe_spoof_app_version_ai_hint">Stellt ein älteres Aussehen und Layout der App wieder her</string>

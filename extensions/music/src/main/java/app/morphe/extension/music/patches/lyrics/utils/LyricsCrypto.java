@@ -8,14 +8,11 @@
 package app.morphe.extension.music.patches.lyrics.utils;
 
 import android.annotation.SuppressLint;
-import android.util.Base64;
 
 import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
 import java.util.Arrays;
 import java.util.zip.InflaterInputStream;
 
@@ -23,6 +20,8 @@ import javax.crypto.Cipher;
 import javax.crypto.spec.SecretKeySpec;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.utils.HashUtils;
+import app.morphe.extension.shared.utils.StreamUtils;
 
 /**
  * Small crypto helpers shared by the NetEase and QQ lyrics providers.
@@ -46,27 +45,6 @@ public final class LyricsCrypto {
     private LyricsCrypto() {
     }
 
-    public static String md5Hex(String input) {
-        return toHex(md5Bytes(input.getBytes(StandardCharsets.UTF_8)));
-    }
-
-    public static byte[] md5Bytes(byte[] input) {
-        try {
-            return MessageDigest.getInstance("MD5").digest(input);
-        } catch (Exception ex) {
-            throw new RuntimeException(ex);
-        }
-    }
-
-    public static String toHex(byte[] data) {
-        StringBuilder builder = new StringBuilder(data.length * 2);
-        for (byte value : data) {
-            builder.append(Character.forDigit((value >> 4) & 0xf, 16));
-            builder.append(Character.forDigit(value & 0xf, 16));
-        }
-        return builder.toString();
-    }
-
     /**
      * ECB is weak, but the mode is not ours to choose: it is what the NetEase eapi endpoint
      * encrypts with, so anything else would simply fail to decrypt.
@@ -76,21 +54,20 @@ public final class LyricsCrypto {
         try {
             Cipher cipher = Cipher.getInstance("AES/ECB/PKCS5Padding");
             cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key.getBytes(StandardCharsets.UTF_8), "AES"));
-            return toHex(cipher.doFinal(data.getBytes(StandardCharsets.UTF_8)));
+            return HashUtils.toHex(cipher.doFinal(data.getBytes(StandardCharsets.UTF_8)));
         } catch (Exception ex) {
             throw new RuntimeException(ex);
         }
     }
 
     @SuppressLint("GetInstance")
-    public static String aesEcbPkcs5DecryptBase64ToString(String base64Data, String key) {
+    public static String aesEcbPkcs5DecryptToString(byte[] data, String key) {
         try {
-            byte[] raw = Base64.decode(base64Data, Base64.DEFAULT);
             Cipher cipher = Cipher.getInstance("AES/ECB/PKCS5Padding");
             cipher.init(Cipher.DECRYPT_MODE, new SecretKeySpec(key.getBytes(StandardCharsets.UTF_8), "AES"));
-            return new String(cipher.doFinal(raw), StandardCharsets.UTF_8);
+            return new String(cipher.doFinal(data), StandardCharsets.UTF_8);
         } catch (Exception ex) {
-            Logger.printDebug(() -> "Could not decrypt Base64 AES ECB", ex);
+            Logger.printDebug(() -> "Could not decrypt AES ECB", ex);
             return "";
         }
     }
@@ -239,15 +216,8 @@ public final class LyricsCrypto {
         if (data == null || data.length == 0) {
             return "";
         }
-        try (InputStream input = new InflaterInputStream(new ByteArrayInputStream(data));
-             ByteArrayOutputStream out = new ByteArrayOutputStream()) {
-            byte[] buffer = new byte[4096];
-            int read;
-            while ((read = input.read(buffer)) != -1) {
-                out.write(buffer, 0, read);
-            }
-            //noinspection CharsetObjectCanBeUsed
-            return out.toString(StandardCharsets.UTF_8.name());
+        try (InputStream input = new InflaterInputStream(new ByteArrayInputStream(data))) {
+            return StreamUtils.readText(input);
         } catch (IOException ex) {
             Logger.printDebug(() -> "Could not inflate zlib data", ex);
             return "";

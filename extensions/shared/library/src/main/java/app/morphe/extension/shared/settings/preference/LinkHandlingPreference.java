@@ -36,16 +36,8 @@ import app.morphe.extension.shared.ui.CustomDialog;
 @SuppressWarnings({"unused", "deprecation"})
 public class LinkHandlingPreference extends Preference {
 
-    public LinkHandlingPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
     public LinkHandlingPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-
-    public LinkHandlingPreference(Context context) {
-        super(context);
     }
 
     private Application getApplication() {

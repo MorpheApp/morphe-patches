@@ -28,7 +28,6 @@ import app.morphe.extension.shared.patches.components.Filter;
 import app.morphe.extension.shared.patches.components.StringFilterGroup;
 import app.morphe.extension.shared.patches.components.StringFilterGroupList;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ButtonViewModel;
-import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ComponentType;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.Element;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ElementModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LockupModel;
@@ -39,7 +38,10 @@ import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActi
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarOverflow;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarViewModel;
 import app.morphe.extension.youtube.patches.RestoreOldVideoActionBarPatch;
+import app.morphe.extension.youtube.patches.ReturnYouTubeDislikePatch;
+import app.morphe.extension.youtube.patches.utils.Elements;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
+import app.morphe.extension.youtube.patches.utils.VideoActionBarItems;
 import app.morphe.extension.youtube.settings.Settings;
 
 @SuppressWarnings("unused")
@@ -158,6 +160,7 @@ public final class VideoActionButtonsFilter extends Filter {
      */
     private static final int BUTTON_STATE_DISABLED = 3;
     private static final boolean HIDE_DISABLED_COMMENTS_BUTTON = Settings.HIDE_DISABLED_COMMENTS_BUTTON.get();
+    private static final boolean HIDE_LIKE_COUNT = Settings.HIDE_LIKE_COUNT.get();
     /**
      * Whether to perform {@link #hideActionButtons(byte[])}.
      */
@@ -166,7 +169,7 @@ public final class VideoActionButtonsFilter extends Filter {
     private static final String VIDEO_ACTION_BAR_PREFIX = "video_action_bar.e";
 
     static {
-        boolean hideActionButton = HIDE_DISABLED_COMMENTS_BUTTON;
+        boolean hideActionButton = HIDE_DISABLED_COMMENTS_BUTTON || HIDE_LIKE_COUNT;
         for (ActionButton button : ActionButton.values()) {
             if (button.shouldHide) {
                 hideActionButton = true;
@@ -309,8 +312,7 @@ public final class VideoActionButtonsFilter extends Filter {
                         .toByteArray();
             }
 
-            ComponentType componentType = element.getType().getComponentType();
-            ElementModel model = componentType.getModel();
+            ElementModel model = element.getType().getComponentType().getModel();
             ElementModel.Builder newModel = model.toBuilder();
 
             if (model.hasVideoActionBarModel()) {
@@ -349,11 +351,7 @@ public final class VideoActionButtonsFilter extends Filter {
                 return bytes;
             }
 
-            return element.toBuilder()
-                    .setType(element.getType().toBuilder()
-                            .setComponentType(componentType.toBuilder().setModel(newModel)))
-                    .build()
-                    .toByteArray();
+            return Elements.withModel(element, newModel.build()).toByteArray();
         } catch (Exception ex) {
             Logger.printException(() -> "hideActionButtons failure", ex);
         }
@@ -415,6 +413,15 @@ public final class VideoActionButtonsFilter extends Filter {
                 shownActions.add(action.toBuilder().setContent(content.toBuilder().setOverflow(overflow)).build());
             }
         }
+        if (HIDE_LIKE_COUNT) {
+            List<VideoActionBarItem> newActions = VideoActionBarItems.mapActions(shownActions,
+                    ReturnYouTubeDislikePatch.isLikeCountEmptied()
+                            ? VideoActionBarItems::withEmptiedLikeCount
+                            : VideoActionBarItems::withoutLikeCount);
+            if (newActions != null) {
+                return newActions;
+            }
+        }
         return shownActions;
     }
 
@@ -461,7 +468,7 @@ public final class VideoActionButtonsFilter extends Filter {
                     && HIDE_DISABLED_COMMENTS_BUTTON && buttonViewModel.getState() == BUTTON_STATE_DISABLED);
         }
 
-        final ActionButton actionButton;
+        ActionButton actionButton;
         if (content.hasLikeDislikeButtons()) {
             actionButton = ActionButton.LIKE_DISLIKE;
         } else if (content.hasLikeButton()) {

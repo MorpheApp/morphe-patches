@@ -225,15 +225,10 @@ public class MorpheAboutPreference extends Preference {
         return createDialogHtml(links, currentVersion);
     }
 
-    public MorpheAboutPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-    public MorpheAboutPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
     public MorpheAboutPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
     }
+
     public MorpheAboutPreference(Context context) {
         super(context);
     }

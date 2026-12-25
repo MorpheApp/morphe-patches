@@ -73,7 +73,7 @@ public final class FeedHookPatch {
     }
 
     static boolean isOnScreen(VisibilityFlow flow) {
-        final Object visibility = flow.patch_getValue();
+        Object visibility = flow.patch_getValue();
         return visibility instanceof Enum<?> visibilityEnum && ON_SCREEN.equals(visibilityEnum.name());
     }
 
@@ -86,8 +86,8 @@ public final class FeedHookPatch {
         long bestSequenceNumber = -1;
 
         for (Map.Entry<VisibilityFlow, Feed> entry : feeds.entrySet()) {
-            final VisibilityFlow flow = entry.getKey();
-            final Feed feed = entry.getValue();
+            VisibilityFlow flow = entry.getKey();
+            Feed feed = entry.getValue();
             if (flow != null && feed.sequenceNumber > bestSequenceNumber
                     && feed.stateRef.get() != null && isOnScreen(flow)) {
                 bestFlow = flow;
@@ -103,7 +103,7 @@ public final class FeedHookPatch {
      */
     @Nullable
     static Object getFeedState(VisibilityFlow flow) {
-        final Feed feed = feeds.get(flow);
+        Feed feed = feeds.get(flow);
         return feed == null ? null : feed.stateRef.get();
     }
 
@@ -112,7 +112,7 @@ public final class FeedHookPatch {
      */
     @Nullable
     static Object findOnScreenFeedState() {
-        final VisibilityFlow flow = findOnScreenFeed();
+        VisibilityFlow flow = findOnScreenFeed();
         return flow == null ? null : getFeedState(flow);
     }
 
@@ -121,7 +121,7 @@ public final class FeedHookPatch {
             return;
         }
 
-        final Feed previous = feeds.put(feedContext.patch_getFeedVisibilityFlow(),
+        Feed previous = feeds.put(feedContext.patch_getFeedVisibilityFlow(),
                 new Feed(state, nextSequenceNumber++));
         if (previous == null || previous.stateRef.get() != state) {
             onFeedsChanged();

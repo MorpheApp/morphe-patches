@@ -35,20 +35,8 @@ public class HeaderLogoListPreference extends IconListPreference {
         Drawable getPreview();
     }
 
-    public HeaderLogoListPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public HeaderLogoListPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
     public HeaderLogoListPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-
-    public HeaderLogoListPreference(Context context) {
-        super(context);
     }
 
     @Override
@@ -66,25 +54,19 @@ public class HeaderLogoListPreference extends IconListPreference {
         return true;
     }
 
+    @Nullable
     @Override
-    protected Drawable[] resolveIconDrawables() {
-        CharSequence[] values = getEntryValues();
-        if (values == null) return new Drawable[0];
-
-        Drawable[] logos = new Drawable[values.length];
+    protected Drawable resolveIconDrawable(String value) {
         Setting<?> setting = getSetting();
-        if (setting == null || !(setting.get() instanceof Enum<?> current)) return logos;
+        if (setting == null || !(setting.get() instanceof Enum<?> current)) return null;
         Object[] constants = current.getDeclaringClass().getEnumConstants();
-        if (constants == null) return logos;
+        if (constants == null) return null;
 
-        for (int i = 0; i < values.length; i++) {
-            for (Object constant : constants) {
-                if (constant instanceof Logo logo && ((Enum<?>) constant).name().contentEquals(values[i])) {
-                    logos[i] = logo.getPreview();
-                    break;
-                }
+        for (Object constant : constants) {
+            if (constant instanceof Logo logo && ((Enum<?>) constant).name().equals(value)) {
+                return logo.getPreview();
             }
         }
-        return logos;
+        return null;
     }
 }

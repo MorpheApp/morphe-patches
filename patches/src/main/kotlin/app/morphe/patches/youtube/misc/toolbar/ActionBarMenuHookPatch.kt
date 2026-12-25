@@ -10,9 +10,11 @@ package app.morphe.patches.youtube.misc.toolbar
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
+import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 
 private const val ACTION_BAR_MENU_CLASS = "Lapp/morphe/extension/youtube/shared/ActionBarMenu;"
+private const val ACTION_BAR_INTERFACE = $$"Lapp/morphe/extension/youtube/shared/ActionBarMenu$ActionBarInterface;"
 
 internal val actionBarMenuHookPatch = patch(
     description = "Hooks the creation of the action bar menu and the color of its icons."
@@ -32,6 +34,27 @@ internal val actionBarMenuHookPatch = patch(
                 "invoke-static { p0 }, $ACTION_BAR_MENU_CLASS->setMenu(Landroid/view/Menu;)V"
             )
         }
+
+        // Home and the Shorts player each have an action bar, but the icons of both have one color. An action bar
+        // shown again does not set its color if its own did not change, so the icons kept the white of Shorts.
+        ActionBarIconColorFingerprint.let {
+            it.classDef.addPatchInterface(
+                ACTION_BAR_INTERFACE,
+                "patch_setIconColor",
+                """
+                    invoke-direct { p0, p1 }, ${it.classDef.type}->${it.method.name}(I)V
+                    return-void
+                """
+            )
+            it.method.addInstruction(
+                0,
+                "invoke-static { p0, p1 }, $ACTION_BAR_MENU_CLASS->onActionBarIconColor(${ACTION_BAR_INTERFACE}I)V"
+            )
+        }
+        ActionBarShowFingerprint.method.addInstruction(
+            0,
+            "invoke-static/range { p0 .. p0 }, $ACTION_BAR_MENU_CLASS->onActionBarShown($ACTION_BAR_INTERFACE)V"
+        )
     }
 }
 

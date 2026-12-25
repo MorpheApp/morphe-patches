@@ -377,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">ซ่อนส่วน \'ผู้คนยังค้นหา\'</string>
   <string name="morphe_hide_people_also_search_for_section_summary">ซ่อนส่วน \'ผู้คนยังค้นหา\' จากผลการค้นหา</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">ซ่อนโพสต์ที่ปักหมุดไว้</string>
+  <string name="morphe_hide_pinned_posts_summary">ซ่อนโพสต์ที่ปักหมุดไว้ในฟีดของ subreddit</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">ความเร็วในการเล่นวิดีโอ</string>
   <string name="morphe_video_playback_speed_controls_summary">เพิ่มการควบคุมความเร็วในการเล่นของ Reddit (0.5× ถึง 2×) ในเครื่องเล่นวิดีโอแบบเต็มหน้าจอ</string>
@@ -401,6 +404,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_feed_post_subreddit_icon_summary">ซ่อนไอคอน subreddit ในส่วนหัวของโพสต์ในฟีด</string>
   <string name="morphe_hide_feed_post_mod_badge_title">ซ่อนตราสัญลักษณ์ mod ในฟีด</string>
   <string name="morphe_hide_feed_post_mod_badge_summary">ซ่อนตราสัญลักษณ์ผู้ดูแลและผู้ดูแลระบบในส่วนหัวของโพสต์ในฟีด</string>
+  <string name="morphe_hide_feed_post_menu_button_title">ซ่อนปุ่มเมนูในฟีด</string>
+  <string name="morphe_hide_feed_post_menu_button_summary">ซ่อนปุ่มเมนู (จุดสามจุด) ของโพสต์ในฟีด โดยที่โพสต์ที่เปิดขึ้นมาแล้วจะยังคงแสดงปุ่มเมนูอยู่</string>
   <string name="morphe_hide_feed_post_header_title">ซ่อนส่วนหัวของโพสต์ในฟีดของ subreddit</string>
   <string name="morphe_hide_feed_post_header_summary">ซ่อนส่วนหัวทั้งหมด รวมถึงปุ่มเมนู ของโพสต์ที่แสดงผู้เขียน เช่น ในฟีดของ subreddit</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
@@ -454,6 +459,9 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">ปิดใช้งานหน้าต่างป๊อปอัพการจับภาพหน้าจอ</string>
   <string name="morphe_disable_screenshot_popup_summary">ปิดใช้งานหน้าต่างป๊อปอัพที่ปรากฏเมื่อถ่ายภาพหน้าจอ</string>
+  <!-- layout.search.hideSearchBarLogoPatch -->
+  <string name="morphe_hide_search_bar_logo_title">ซ่อนโลโก้ในแถบค้นหา</string>
+  <string name="morphe_hide_search_bar_logo_summary">ซ่อนโลโก้ Reddit ในแถบค้นหา</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">แสดง Custom Feeds เป็นแถวแยกต่างหาก</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">ย้าย Custom Feeds ออกจาก Communities ไปยังแถวของตัวเองเหนือรายการโปรด</string>
@@ -469,6 +477,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">ซ่อนส่วน \'Reddit Pro\'</string>
   <string name="morphe_hide_resources_shelf_title">ซ่อนส่วน \'ทรัพยากร\'</string>
   <string name="morphe_hide_start_a_community_shelf_title">ซ่อนชั้นวาง \'เริ่มสร้างชุมชน\'</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">ขีดจำกัดของชุมชนที่เข้าชมล่าสุด</string>
+  <string name="morphe_recently_visited_limit_summary">เลือกจำนวนชุมชนที่ต้องการเก็บไว้ (%1$s–%2$s) หากคุณลดขีดจำกัดลง Reddit จะลบรายการที่เก่ากว่าในครั้งต่อไปที่คุณเข้าชมชุมชน</string>
+  <string name="morphe_recently_visited_limit_invalid">ป้อนจำนวนเต็มตั้งแต่ %1$s ถึง %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">แสดงการตั้งค่า Morphe</string>
   <string name="morphe_settings_in_sidebar_summary">แสดงการตั้งค่า Morphe ที่ด้านบนของแถบด้านข้าง</string>

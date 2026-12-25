@@ -584,6 +584,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_listenbrainz_api_url_summary">عنوان واجهة برمجة تطبيقات ListenBrainz. قم بتغيير هذا لاستخدام خادم متوافق مع ListenBrainz مستضاف ذاتيًا، مثل Maloja أو Koito. مثال: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">الإعجاب بالأغاني المحببة</string>
   <string name="morphe_music_lastfm_love_on_like_summary">الإعجاب تلقائيًا بالأغاني على Last.fm عندما تعجبك على YouTube Music (وإزالة الإعجاب عند عدم الإعجاب أو عدم الاستحسان)</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm: لم يعد من الممكن تسجيل الإعجاب بالمقاطع الصوتية من هذا التطبيق. لا تزال عملية الـ Scrobbling تعمل</string>
   <string name="morphe_music_lastfm_token_title">حساب Last.fm</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">تم تسجيل الدخول باسم %s. اضغط لإدارة الحساب</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">أدخل بيانات اعتماد Last.fm لتسجيل الدخول</string>
@@ -627,6 +628,10 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">إزالة المقطع من ملفك الشخصي عند إيقاف التشغيل مؤقتًا</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">تنظيف البيانات الوصفية</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">إزالة الفوضى مثل \"Official Video\" و\"Remastered\" و\"- Topic\"</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">عرض الصورة الفنية المتحركة</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"عرض الصورة الفنية المتحركة للأغنية إذا كانت الصورة الفنية المتحركة مفعّلة، أو معاينة متحركة قصيرة إذا كان فيديو قيد التشغيل
+
+يتطلب تسجيل الدخول بحساب Discord الخاص بك"</string>
   <string name="morphe_discord_rpc_show_album_title">عرض اسم الألبوم</string>
   <string name="morphe_discord_rpc_show_album_summary">عرض اسم الألبوم مع غلاف العمل الفني</string>
   <string name="morphe_discord_rpc_show_buttons_summary">عرض زر يفتح المقطع في YouTube Music</string>
@@ -789,15 +794,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">تم مسح الإزاحات المؤقتة</string>
   <string name="morphe_music_lyrics_cache_confirm_all">حذف %1$s ميغابايت (%2$s عنصرًا) من جميع بيانات كلمات الأغاني المخزنة مؤقتًا على هذا الجهاز؟</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">جلب كلمات الأغاني تلقائيًا عند التنزيل</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">حفظ كلمات الأغاني بشكل منفصل للأغاني وقوائم التشغيل التي تم تنزيلها، وإزالتها عند حذف التنزيل</string>
-  <string name="morphe_music_lyrics_auto_translate_downloads_title">ترجمة كلمات الأغاني التي تم تنزيلها تلقائيًا</string>
-  <string name="morphe_music_lyrics_auto_translate_downloads_summary">تعزيز الترجمات المخزنة مؤقتًا أو جلب الترجمات عند تنزيل الأغاني وقوائم التشغيل</string>
-  <string name="morphe_music_lyrics_download_translation_source_title">تنزيل مصدر الترجمة</string>
-  <string name="morphe_music_lyrics_download_translation_source_entry_follow">اتباع أولوية الترجمة</string>
-  <string name="morphe_music_lyrics_cache_downloaded_category_title">كلمات الأغاني التي تم تنزيلها</string>
-  <string name="morphe_music_lyrics_cache_clear_downloaded_title">مسح كلمات الأغاني التي تم تنزيلها</string>
-  <string name="morphe_music_lyrics_cache_downloaded_summary">%1$s ميجابايت (%2$s أغنية)</string>
-  <string name="morphe_music_lyrics_cache_confirm_downloaded">هل تريد حذف %1$s ميجابايت (%2$s أغنية) من كلمات الأغاني المحفوظة للمقاطع التي تم تنزيلها؟ لن يتم حذف التنزيلات الصوتية الخاصة بك.</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">حفظ كلمات الأغاني بشكل منفصل للأغاني وقوائم التشغيل التي تم تنزيلها، بما في ذلك التنزيلات الموجودة، وإزالتها عند حذف التنزيل، وإضافتها إلى الملفات الصوتية المصدرة</string>
   <string name="morphe_music_lyrics_download_notif_title">كلمات أغاني بلا اتصال</string>
   <string name="morphe_music_lyrics_download_notif_finding">جاري البحث عن أغاني للحصول على كلمات أغاني بلا اتصال...</string>
   <string name="morphe_music_lyrics_download_notif_progress">جاري حفظ كلمات الأغاني بلا اتصال (%1$s/%2$s)...</string>
@@ -876,7 +873,15 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_show_section_title">إظهار علامات الأقسام</string>
   <string name="morphe_music_lyrics_show_section_summary">ضع علامة صغيرة على كل قسم جديد في كلمات الأغنية، مثل مقطع أو لازمة</string>
   <string name="morphe_music_lyrics_show_copy_button_title">عرض زر النسخ</string>
-  <string name="morphe_music_lyrics_show_copy_button_summary">انقر لنسخ كلمات الأغاني المعروضة، والضغط المطول لحفظ المصدر الخام وملف TTML</string>
+  <string name="morphe_music_lyrics_show_copy_button_summary">انقر لنسخ كلمات الأغاني المعروضة، واضغط مطولاً لحفظ ملفات كلمات الأغاني</string>
+  <string name="morphe_music_lyrics_save_format_title">حفظ ملفات كلمات الأغاني</string>
+  <string name="morphe_music_lyrics_save_format_summary">الضغط مطولاً على زر النسخ يحفظ: %s</string>
+  <string name="morphe_music_lyrics_save_format_source">الملف الأصلي فقط</string>
+  <string name="morphe_music_lyrics_save_format_ttml">الأصلي + TTML (مع الترجمات، والرومنة، والاعتمادات)</string>
+  <string name="morphe_music_lyrics_save_format_lrc">الأصل + LRC (النص الأصلي والتوقيتات فقط)</string>
+  <string name="morphe_music_lyrics_save_format_all">الأصل + TTML + LRC</string>
+  <string name="morphe_music_lyrics_save_lrc_title">حفظ كملف LRC</string>
+  <string name="morphe_music_lyrics_save_lrc_summary">يؤدي الضغط المطول على زر النسخ إلى حفظ ملف LRC بدلاً من ملف TTML. تحتوي ملفات LRC على كلمات الأغاني الأصلية فقط، دون ترجمات أو كتابة رومانية</string>
   <string name="morphe_music_lyrics_long_press_share_mode_title">الضغط المطول لتحديد كلمات الأغاني</string>
   <string name="morphe_music_lyrics_long_press_share_mode_summary">اضغط مطولاً على سطر من كلمات الأغنية لتحديد 1-5 أسطر للمشاركة بدلاً من نسخ الكلمة أو السطر</string>
   <string name="morphe_music_lyrics_show_translate_button_title">إظهار زر الترجمة</string>
@@ -1002,9 +1007,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_search_empty">أدخل عنوان الأغنية واسم الفنان</string>
   <string name="morphe_music_lyrics_search_google">البحث باستخدام Google</string>
   <string name="morphe_music_lyrics_search_no_providers">لا يمكن لأي من المزودين المفعّلين البحث عن أغانٍ أخرى</string>
-  <string name="morphe_music_lyrics_import_ttml">استيراد ملف TTML</string>
+  <string name="morphe_music_lyrics_import_ttml">استيراد ملف LRC أو TTML</string>
   <string name="morphe_music_lyrics_import_ttml_success">تم استيراد كلمات الأغاني من الملف</string>
-  <string name="morphe_music_lyrics_import_ttml_invalid">الملف لا يحتوي على كلمات أغاني بتنسيق TTML</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">الملف لا يحتوي على كلمات أغاني</string>
   <string name="morphe_music_lyrics_import_ttml_cleared">تم مسح كلمات الأغاني المستوردة</string>
   <string name="morphe_music_lyrics_import_ttml_clear_failed">تعذر مسح كلمات الأغاني المستوردة</string>
   <string name="morphe_music_lyrics_import_ttml_stale">تغيرت الأغنية أثناء استيراد الملف</string>
@@ -1197,6 +1202,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">جارٍ المحاذاة</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">تطبيق المحاذاة</string>
   <string name="morphe_music_lyrics_transcribe_prompt">طلب نسخ QuickLRC</string>
+  <string name="morphe_music_lyrics_none_available">لا توجد كلمات متاحة</string>
+  <string name="morphe_music_lyrics_instrumental">مقطوعة موسيقية</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">إظهار مقطوعة موسيقية</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">يظهر كلمة \"مقطوعة موسيقية\" في صفحة كلمات الأغاني للمقطوعات الموسيقية بدلاً من الكلمات</string>
   <string name="morphe_music_lyrics_transcribe_working">جارٍ النسخ</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">تم إلغاء عملية النسخ</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">يمكن نسخ المسارات المعزوفة من YouTube فقط</string>
@@ -1294,7 +1303,8 @@ Second \"item\" text"</string>
 
 تفعيل التلاشي المتقاطع يغير هذه الإعدادات نيابة عنك. سيعيد التطبيق التشغيل عند مغادرة الإعدادات."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">تشغيل</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">لا يتم استخدام مزود PoToken الخارجي (PotHelper) عندما يكون خيار \"تزييف تدفقات الفيديو\" مفعلًا</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">سيتم إيقاف تشغيل \'Morphe MicroG Stream Spoofing\'</string>
   <string name="morphe_music_crossfade_setup_dialog_title">إعداد التلاشي المتقاطع</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">يتطلب التلاشي المتقاطع رقعة \"تزييف تدفقات الفيديو\". قم بتثبيت الرقعة للتطبيق مرة أخرى مع تضمينها</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
@@ -1343,6 +1353,59 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_loudness_song_boost">تضخيم صوت الأغنية</string>
   <string name="morphe_music_smart_loudness_song_boost_summary">يطلب ما يصل إلى ضعف سعة الإشارة (+6 ديسيبل). قد يتسبب الكسب الأعلى في حدوث قص، خاصة في المقاطع الصاخبة</string>
   <string name="morphe_music_smart_loudness_song_boost_confirm">هل تريد تعزيز جميع الأغاني بنسبة %s%%؟ قد يتسبب الكسب الأعلى في حدوث قص وتشويه. يمكن أن يؤدي مستوى الصوت المرتفع إلى إتلاف سمعك ومكبرات الصوت وسماعات الرأس</string>
+  <string name="morphe_music_show_sound_studio_player_button_title">عرض زر استوديو الصوت</string>
+  <string name="morphe_music_show_sound_studio_player_button_summary">يعرض زرًا في الشريط العلوي للمشغل لتغيير الصوت. اضغط مطولاً على الزر لتشغيل التأثيرات أو إيقافها</string>
+  <string name="morphe_music_sound_studio_title">استوديو الصوت</string>
+  <string name="morphe_music_sound_studio_effects">مؤثرات صوتية</string>
+  <string name="morphe_music_sound_studio_effects_summary">يتم الاحتفاظ بإعداداتك عندما يكون هذا الخيار متوقفاً</string>
+  <string name="morphe_music_sound_studio_on">تشغيل</string>
+  <string name="morphe_music_sound_studio_off">متوقف</string>
+  <string name="morphe_music_sound_studio_changed">مُغيَّر</string>
+  <string name="morphe_music_sound_studio_percent">%s%%</string>
+  <string name="morphe_music_sound_studio_speed_value">%sx</string>
+  <string name="morphe_music_sound_studio_presets">إعداد مسبق</string>
+  <string name="morphe_music_sound_studio_preset_flat">مسطح</string>
+  <string name="morphe_music_sound_studio_preset_custom">مخصّص</string>
+  <string name="morphe_music_sound_studio_preset_beat_blast">انفجار الإيقاع</string>
+  <string name="morphe_music_sound_studio_preset_panoramic_360">بانوراما 360°</string>
+  <string name="morphe_music_sound_studio_preset_hi_fi_live">بث مباشر عالي الدقة</string>
+  <string name="morphe_music_sound_studio_preset_clear_vocal">أصوات نقية</string>
+  <string name="morphe_music_sound_studio_preset_mega_bass">باس فائق</string>
+  <string name="morphe_music_sound_studio_preset_bass_boost">تعزيز الباس</string>
+  <string name="morphe_music_sound_studio_preset_dj_club">نادي دي جي</string>
+  <string name="morphe_music_sound_studio_preset_vinyl">فينيل</string>
+  <string name="morphe_music_sound_studio_preset_jazz">جاز</string>
+  <string name="morphe_music_sound_studio_preset_pop">بوب</string>
+  <string name="morphe_music_sound_studio_preset_rock">روك</string>
+  <string name="morphe_music_sound_studio_preset_crl">CRL</string>
+  <string name="morphe_music_sound_studio_preset_slowed_reverb">إبطاء + صدى</string>
+  <string name="morphe_music_sound_studio_preset_nightcore">نايت كور</string>
+  <string name="morphe_music_sound_studio_preset_8d">8D</string>
+  <string name="morphe_music_sound_studio_spatial">فضاء</string>
+  <string name="morphe_music_sound_studio_panoramic">بانورامي 360°</string>
+  <string name="morphe_music_sound_studio_panoramic_width">العرض</string>
+  <string name="morphe_music_sound_studio_mega_bass">ميجا باس</string>
+  <string name="morphe_music_sound_studio_beat_blast">انفجار الإيقاع (الإيقاع أعلى من الأصوات البشرية)</string>
+  <string name="morphe_music_sound_studio_vocal_clarity">وضوح الأصوات البشرية</string>
+  <string name="morphe_music_sound_studio_equalizer">معادل الصوت</string>
+  <string name="morphe_music_sound_studio_tone">النغمة</string>
+  <string name="morphe_music_sound_studio_sub_bass">سوب بايس</string>
+  <string name="morphe_music_sound_studio_reverb">صدى الصوت</string>
+  <string name="morphe_music_sound_studio_drive">تشويه دافئ</string>
+  <string name="morphe_music_sound_studio_speed">السرعة</string>
+  <string name="morphe_music_sound_studio_speed_pitch">تبطيء أو تسريع (يتبع طبقة الصوت)</string>
+  <string name="morphe_music_sound_studio_tempo">الإيقاع (مع الحفاظ على طبقة الصوت)</string>
+  <string name="morphe_music_sound_studio_8d">صوت 8D</string>
+  <string name="morphe_music_sound_studio_8d_enabled">تفعيل صوت 8D</string>
+  <string name="morphe_music_sound_studio_8d_summary">تتحرك الأغنية حول رأسك. يفضل استخدام سماعات الرأس</string>
+  <string name="morphe_music_sound_studio_8d_round">حول الرأس</string>
+  <string name="morphe_music_sound_studio_8d_ear_to_ear">من أذن إلى أذن</string>
+  <string name="morphe_music_sound_studio_8d_amount">الكمية</string>
+  <string name="morphe_music_sound_studio_8d_turns">دورة في الدقيقة</string>
+  <string name="morphe_music_sound_studio_8d_height">الارتفاع</string>
+  <string name="morphe_music_sound_studio_8d_room">الغرفة</string>
+  <string name="morphe_music_sound_studio_8d_bass_center">إبقاء الجهير في المنتصف</string>
+  <string name="morphe_music_sound_studio_8d_reverse">التدوير في الاتجاه الآخر</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">التنزيلات الذكية</string>
   <string name="morphe_music_smart_downloads_screen_summary">تنزيل الأغاني التي تشغلها كثيرًا تلقائيًا</string>
@@ -1599,6 +1662,14 @@ Second \"item\" text"</string>
   <string name="morphe_music_ask_music_voice">الصوت</string>
   <string name="morphe_music_ask_music_voice_prompt">اسأل عن الموسيقى</string>
   <string name="morphe_music_ask_music_voice_unavailable">إدخال الصوت غير متاح</string>
+  <string name="morphe_music_ask_music_voice_listening">جاري الاستماع…</string>
+  <string name="morphe_music_ask_music_voice_stop">إيقاف</string>
+  <string name="morphe_music_ask_music_voice_no_match">لم أفهم ذلك. حاول مرة أخرى</string>
+  <string name="morphe_music_ask_music_voice_permission">السماح للميكروفون بالتحدث إلى Ask Music</string>
+  <string name="morphe_music_ask_music_sound_badge">تم تغيير الصوت</string>
+  <string name="morphe_music_ask_music_sound_undo">تراجع</string>
+  <string name="morphe_music_ask_music_sound_undone">تم التراجع عن تغييرات الصوت</string>
+  <string name="morphe_music_ask_music_sound_nothing_to_undo">لا يوجد شيء للتراجع عنه</string>
   <string name="morphe_music_ask_music_add_image">إضافة صورة</string>
   <string name="morphe_music_ask_music_remove_image">إزالة الصورة</string>
   <string name="morphe_music_ask_music_image_attached">تم إرفاق الصورة</string>

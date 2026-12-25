@@ -32,23 +32,8 @@ import app.morphe.extension.youtube.sponsorblock.SponsorBlockSettings;
 @SuppressWarnings({"unused", "deprecation"})
 public class SponsorBlockImportExportPreference extends EditTextPreference {
 
-    public SponsorBlockImportExportPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-        configure();
-    }
-
-    public SponsorBlockImportExportPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-        configure();
-    }
-
     public SponsorBlockImportExportPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        configure();
-    }
-
-    public SponsorBlockImportExportPreference(Context context) {
-        super(context);
         configure();
     }
 

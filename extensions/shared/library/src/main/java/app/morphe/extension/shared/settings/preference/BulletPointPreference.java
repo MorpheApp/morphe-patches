@@ -63,14 +63,6 @@ public class BulletPointPreference extends Preference {
         return new SpannedString(builder);
     }
 
-    public BulletPointPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public BulletPointPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
     public BulletPointPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
     }

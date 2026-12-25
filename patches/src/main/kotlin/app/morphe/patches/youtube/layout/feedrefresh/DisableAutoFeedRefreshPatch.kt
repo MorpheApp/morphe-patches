@@ -7,8 +7,10 @@
 
 package app.morphe.patches.youtube.layout.feedrefresh
 
+import app.morphe.patcher.Match
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.fieldAccess
@@ -61,6 +63,12 @@ private const val EXTENSION_SEARCH_QUERY_PAGE_INTERFACE =
 
 private const val EXTENSION_TABS_BAR_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/DisableAutoFeedRefreshPatch$TabsBar;"
+
+private const val EXTENSION_PANELS_PAGE_INTERFACE =
+    $$"Lapp/morphe/extension/youtube/patches/DisableAutoFeedRefreshPatch$PanelsPage;"
+
+private const val EXTENSION_TOOLBAR_ROWS_INTERFACE =
+    $$"Lapp/morphe/extension/youtube/patches/DisableAutoFeedRefreshPatch$ToolbarRows;"
 
 private const val EXTENSION_INLINE_PLAYBACK_CONTROLLER_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/DisableAutoFeedRefreshPatch$InlinePlaybackController;"
@@ -322,6 +330,59 @@ internal val keepPagesPatch = patch(
             )
         }
 
+        // A page that is created removes the panels of the previous page. A page shown again was not created again,
+        // so it gives its panels again, as the app does with the stored panels of a page that it creates again.
+        BrowsePageRegisterPanelsFingerprint.let {
+            val panelsField = it.instructionMatches[1].fieldReference
+
+            it.classDef.addPatchInterface(
+                EXTENSION_PANELS_PAGE_INTERFACE,
+                "patch_registerPanels",
+                """
+                    iget-object v0, p0, $panelsField
+                    new-instance v1, Ljava/util/ArrayList;
+                    invoke-direct { v1, v0 }, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
+                    # The method adds the panels to the list again.
+                    invoke-interface { v0 }, Ljava/util/List;->clear()V
+                    invoke-virtual { p0, v1 }, ${it.method}
+                    return-void
+                """
+            )
+        }
+
+        // A page removes its rows from the toolbar when it is destroyed, and a hidden page is not destroyed,
+        // so its rows are taken out of the toolbar while it is hidden.
+        BrowsePageCreateRowFingerprint.method.addInstruction(
+            0,
+            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->setRowPage(Ljava/lang/Object;)V"
+        )
+        ToolbarAddRowFingerprint.let {
+            it.classDef.apply {
+                addPatchInterface(EXTENSION_TOOLBAR_ROWS_INTERFACE, "patch_addRow", it.method)
+                addPatchInterface(
+                    EXTENSION_TOOLBAR_ROWS_INTERFACE,
+                    "patch_removeRow",
+                    ToolbarRemoveRowFingerprint.method
+                )
+            }
+
+            it.method.addInstructionsWithLabels(
+                0,
+                """
+                    invoke-static { p0, p1 }, $EXTENSION_CLASS->addToolbarRow(${EXTENSION_TOOLBAR_ROWS_INTERFACE}Landroid/view/ViewGroup;)Z
+                    move-result v0
+                    if-nez v0, :add
+                    return-void
+                    :add
+                    nop
+                """
+            )
+        }
+        ToolbarRemoveRowFingerprint.method.addInstructions(
+            0,
+            "invoke-static { p1 }, $EXTENSION_CLASS->removeToolbarRow(Landroid/view/ViewGroup;)V"
+        )
+
         if (is_21_49_or_greater) {
             val onStartFingerprint = if (is_21_50_or_greater) {
                 PaneFragmentOnStartFingerprint
@@ -379,11 +440,6 @@ internal val keepPagesPatch = patch(
             PaneFragmentOnStartLegacyFingerprint.let {
                 val currentPageListenerField = it.instructionMatches[1].fieldReference
                 val currentPageListenerMethod = it.instructionMatches[2].methodReference
-                val updatesPageStyleCall = it.instructionMatches[3]
-                val pageStyleProviderField = it.instructionMatches[6].fieldReference
-                val pageStyleProviderMethod = it.instructionMatches[7].methodReference
-                val pageStyleType = it.instructionMatches[9].getInstruction<ReferenceInstruction>().reference
-                val pageStyleMethod = it.instructionMatches[10].methodReference
 
                 mutableClassDefBy(paneFragmentType).addPatchInterface(
                     EXTENSION_PANE_FRAGMENT_INTERFACE,
@@ -391,15 +447,7 @@ internal val keepPagesPatch = patch(
                     """
                         iget-object v0, p0, $currentPageListenerField
                         invoke-interface { v0, p0 }, $currentPageListenerMethod
-                        ${updatesPageStyleCall.instruction.opcode.name} { p0 }, ${updatesPageStyleCall.methodReference}
-                        move-result v0
-                        if-eqz v0, :done
-                        iget-object v0, p0, $pageStyleProviderField
-                        invoke-interface { v0 }, $pageStyleProviderMethod
-                        move-result-object v0
-                        check-cast v0, $pageStyleType
-                        invoke-interface { v0, p0 }, $pageStyleMethod
-                        :done
+                        ${updatePageStyle(it.instructionMatches, 3)}
                         $showsToolbarButtons
                         return-void
                     """
@@ -414,11 +462,6 @@ internal val keepPagesPatch = patch(
             val currentPageObserversMethod = onResumeMatch.instructionMatches[6].methodReference
 
             PaneFragmentOnStartBefore2051Fingerprint.let {
-                val updatesPageStyleCall = it.instructionMatches[0]
-                val pageStyleProviderField = it.instructionMatches[3].fieldReference
-                val pageStyleProviderMethod = it.instructionMatches[4].methodReference
-                val pageStyleType = it.instructionMatches[6].getInstruction<ReferenceInstruction>().reference
-                val pageStyleMethod = it.instructionMatches[7].methodReference
 
                 mutableClassDefBy(paneFragmentType).addPatchInterface(
                     EXTENSION_PANE_FRAGMENT_INTERFACE,
@@ -429,15 +472,7 @@ internal val keepPagesPatch = patch(
                         invoke-virtual { v1, p0 }, $currentPageListenersMethod
                         iget-object v1, v0, $currentPageObserversField
                         invoke-virtual { v1, p0 }, $currentPageObserversMethod
-                        ${updatesPageStyleCall.instruction.opcode.name} { p0 }, ${updatesPageStyleCall.methodReference}
-                        move-result v0
-                        if-eqz v0, :done
-                        iget-object v0, p0, $pageStyleProviderField
-                        invoke-interface { v0 }, $pageStyleProviderMethod
-                        move-result-object v0
-                        check-cast v0, $pageStyleType
-                        invoke-interface { v0, p0 }, $pageStyleMethod
-                        :done
+                        ${updatePageStyle(it.instructionMatches, 0)}
                         $showsToolbarButtons
                         return-void
                     """
@@ -510,7 +545,26 @@ internal val keepPagesPatch = patch(
         // The inline playback of the feeds plays above the pages, and it stops when its page is removed.
         // A page hidden under the page opened from it stops the inline playback instead,
         // so the video of the feed and its buttons do not stay above the page opened.
-        InlinePlaybackLifecycleControllerFingerprint.matchAll().map { it.classDef.type }.distinct()
+        // The feed can start another inline playback while it is hidden, which is not started under the Shorts player.
+        val inlinePlaybackMatches = InlinePlaybackLifecycleControllerFingerprint.matchAll()
+        inlinePlaybackMatches.forEach { match ->
+            match.method.addInstructionsWithLabels(
+                0,
+                """
+                    invoke-static { }, $EXTENSION_CLASS->allowInlinePlayback()Z
+                    move-result v0
+                    if-nez v0, :start
+                    new-instance v0, Ljava/lang/IllegalStateException;
+                    invoke-direct { v0 }, Ljava/lang/IllegalStateException;-><init>()V
+                    invoke-static { v0 }, ${match.instructionMatches[1].methodReference}
+                    move-result-object v0
+                    return-object v0
+                    :start
+                    nop
+                """
+            )
+        }
+        inlinePlaybackMatches.map { it.classDef.type }.distinct()
             .forEach { controllerType ->
                 mutableClassDefBy(controllerType).apply {
                     // A match is cached, so clear it before matching in the next controller class.
@@ -714,4 +768,30 @@ val disableAutoFeedRefreshPatch = patch(
             }
         }
     }
+}
+
+/**
+ * Updates the page style with the page style provider, if the page does so when it starts.
+ * 21.48 and older, where the page asks a method of its own if it updates the page style.
+ *
+ * @param firstIndex Index of the match of the method that tells if the page updates the page style.
+ */
+private fun updatePageStyle(instructionMatches: List<Match.InstructionMatch>, firstIndex: Int): String {
+    val updatesPageStyleCall = instructionMatches[firstIndex]
+    val providerField = instructionMatches[firstIndex + 3].fieldReference
+    val providerMethod = instructionMatches[firstIndex + 4].methodReference
+    val pageStyleType = instructionMatches[firstIndex + 6].getInstruction<ReferenceInstruction>().reference
+    val pageStyleMethod = instructionMatches[firstIndex + 7].methodReference
+
+    return """
+        ${updatesPageStyleCall.instruction.opcode.name} { p0 }, ${updatesPageStyleCall.methodReference}
+        move-result v0
+        if-eqz v0, :done
+        iget-object v0, p0, $providerField
+        invoke-interface { v0 }, $providerMethod
+        move-result-object v0
+        check-cast v0, $pageStyleType
+        invoke-interface { v0, p0 }, $pageStyleMethod
+        :done
+    """
 }

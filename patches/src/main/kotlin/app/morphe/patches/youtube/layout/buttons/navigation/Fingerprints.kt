@@ -157,9 +157,7 @@ internal object SearchResultsAutoHideNavigationBarFingerprint : Fingerprint(
         literal(45649805L),
         methodCall(returnType = "Z", location = MatchAfterImmediately()),
         opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
-        methodCall(opcode = Opcode.INVOKE_VIRTUAL, parameters = listOf("Z", "Z"), returnType = "V"),
-        // Header that follows the scroll.
-        fieldAccess(opcode = Opcode.SGET_OBJECT, type = "Landroid/util/Property;")
+        methodCall(opcode = Opcode.INVOKE_VIRTUAL, parameters = listOf("Z", "Z"), returnType = "V")
     )
 )
 
@@ -429,6 +427,24 @@ internal object NavigationBarBlurTintFingerprint : Fingerprint(
     filters = listOf(
         methodCall(smali = "Landroid/graphics/Paint;->setColor(I)V"),
         methodCall(smali = "Landroid/graphics/Paint;->setAlpha(I)V", location = MatchAfterWithin(4))
+    )
+)
+
+/**
+ * Reads the last query, which the search page shows in its text field, from the arguments of the page.
+ */
+internal object SearchFragmentOnCreateFingerprint : Fingerprint(
+    classFingerprint = SearchFragmentOnCreateViewFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("Landroid/os/Bundle;"),
+    filters = listOf(
+        string("query"),
+        methodCall(
+            smali = "Landroid/os/Bundle;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+            location = MatchAfterWithin(3)
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately())
     )
 )
 

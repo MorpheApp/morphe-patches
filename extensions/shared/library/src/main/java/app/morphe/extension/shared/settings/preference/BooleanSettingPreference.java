@@ -33,15 +33,10 @@ public class BooleanSettingPreference extends SwitchPreference implements Settin
      */
     private boolean savesSetting;
 
-    public BooleanSettingPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-    public BooleanSettingPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
     public BooleanSettingPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
     }
+
     public BooleanSettingPreference(Context context) {
         super(context);
     }

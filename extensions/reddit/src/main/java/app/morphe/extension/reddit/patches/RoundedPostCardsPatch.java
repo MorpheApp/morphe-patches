@@ -41,6 +41,7 @@ import java.util.WeakHashMap;
 
 import app.morphe.extension.reddit.patches.FeedHookPatch.ScrollableState;
 import app.morphe.extension.reddit.settings.Settings;
+import app.morphe.extension.reddit.utils.ComposeUtils.Callback;
 import app.morphe.extension.reddit.utils.ComposeUtils;
 import app.morphe.extension.reddit.utils.ComposeUtils.ContentDrawScope;
 import app.morphe.extension.reddit.utils.ComposeUtils.Modifier;
@@ -283,16 +284,18 @@ public final class RoundedPostCardsPatch {
             }
 
             if (!STACKED || !isStackFeed) {
-                return ((Modifier) outer).patch_graphicsLayer(CardElevationBlock.INSTANCE);
+                return ((Modifier) outer).patch_graphicsLayer(CARD_ELEVATION_BLOCK);
             }
 
-            final StackedCard card = new StackedCard();
+            StackedCard card = new StackedCard();
             // The position is measured outside the graphics layer, so the layer transform does not change it.
             outer = ((CardModifier) outer).patch_onGloballyPositioned(card);
-            outer = ((Modifier) outer).patch_graphicsLayer(new StackLayerBlock(card));
+            outer = ((Modifier) outer).patch_graphicsLayer(
+                    new Callback<GraphicsLayerScope>("setStackLayer", scope -> setStackLayer(scope, card)));
             outer = ((Modifier) outer).patch_drawWithContent(new StackCardDraw(card));
             if (STACK_BLUR_DP > 0) {
-                outer = ((Modifier) outer).patch_graphicsLayer(new StackBlurBlock(card));
+                outer = ((Modifier) outer).patch_graphicsLayer(
+                        new Callback<GraphicsLayerScope>("setStackBlur", scope -> setStackBlur(scope, card)));
             }
             return ((CardModifier) outer).patch_pointerInteropFilter(new StackCardTouch(card));
         } catch (Exception ex) {
@@ -434,20 +437,13 @@ public final class RoundedPostCardsPatch {
     /**
      * Shadow of a plain card.
      */
-    private static final class CardElevationBlock implements Function1<GraphicsLayerScope, Object> {
-        private static final CardElevationBlock INSTANCE = new CardElevationBlock();
+    private static final Callback<GraphicsLayerScope> CARD_ELEVATION_BLOCK =
+            new Callback<>("setCardElevation", RoundedPostCardsPatch::setCardElevation);
 
-        @Override
-        public Object invoke(GraphicsLayerScope scope) {
-            try {
-                scope.patch_setShadowElevation(CARD_ELEVATION_DP * DENSITY);
-                scope.patch_setShape(getShape());
-                scope.patch_setClip(false);
-            } catch (Exception ex) {
-                Logger.printException(() -> "CardElevationBlock failure", ex);
-            }
-            return null;
-        }
+    private static void setCardElevation(GraphicsLayerScope scope) {
+        scope.patch_setShadowElevation(CARD_ELEVATION_DP * DENSITY);
+        scope.patch_setShape(getShape());
+        scope.patch_setClip(false);
     }
 
     // endregion
@@ -464,10 +460,56 @@ public final class RoundedPostCardsPatch {
     }
 
     /**
-     * A card of a feed with stacked cards. Gets the position of the card in the window.
+     * Gets the position of a card or feed list in the window.
+     */
+    private abstract static class PositionedElement implements Function1<LayoutCoordinates, Object> {
+        @Nullable
+        LayoutCoordinates coordinates;
+        @Nullable
+        LayoutCoordinates root;
+        boolean hasPosition;
+        float left;
+        float top;
+
+        /**
+         * @param elements All elements of the same type, by their layout coordinates.
+         */
+        final <T extends PositionedElement> void updatePosition(Map<LayoutCoordinates, T> elements, T element,
+                                                                LayoutCoordinates newCoordinates) {
+            if (coordinates != null && coordinates != newCoordinates && elements.get(coordinates) == element) {
+                elements.remove(coordinates);
+            }
+            coordinates = newCoordinates;
+            elements.put(newCoordinates, element);
+            if (root == null) {
+                root = findRoot(newCoordinates);
+            }
+
+            final long position = root.patch_localPositionOf(newCoordinates, 0);
+            left = unpackFirst(position);
+            top = unpackSecond(position);
+            hasPosition = true;
+        }
+
+        /**
+         * @return If the element and its root are still in the layout.
+         */
+        final boolean isAttached() {
+            return coordinates != null && coordinates.patch_isAttached()
+                    && root != null && root.patch_isAttached();
+        }
+
+        final boolean isHorizontallyOnScreen(float rootWidth) {
+            final float halfWidth = rootWidth / 2;
+            return left > -halfWidth && left < halfWidth;
+        }
+    }
+
+    /**
+     * A card of a feed with stacked cards.
      * The states are read by the graphics layer and draw blocks, so changing them redraws the card.
      */
-    private static final class StackedCard implements Function1<LayoutCoordinates, Object> {
+    private static final class StackedCard extends PositionedElement {
         /**
          * How far the card has left the top of the window, from 0 to 1.
          */
@@ -489,13 +531,6 @@ public final class RoundedPostCardsPatch {
          */
         final MutableState depthState = newFloatState(0);
 
-        @Nullable
-        LayoutCoordinates coordinates;
-        @Nullable
-        LayoutCoordinates root;
-        boolean hasPosition;
-        float left;
-        float top;
         boolean isInStack;
 
         private float lastExit;
@@ -511,19 +546,7 @@ public final class RoundedPostCardsPatch {
         @Override
         public Object invoke(LayoutCoordinates newCoordinates) {
             try {
-                if (coordinates != null && coordinates != newCoordinates && cards.get(coordinates) == this) {
-                    cards.remove(coordinates);
-                }
-                coordinates = newCoordinates;
-                cards.put(newCoordinates, this);
-                if (root == null) {
-                    root = findRoot(newCoordinates);
-                }
-
-                final long position = root.patch_localPositionOf(newCoordinates, 0);
-                left = unpackFirst(position);
-                top = unpackSecond(position);
-                hasPosition = true;
+                updatePosition(cards, this, newCoordinates);
 
                 float exit = -top / (EXIT_DISTANCE_DP * DENSITY);
                 exit = Math.max(0, Math.min(1, exit));
@@ -621,23 +644,19 @@ public final class RoundedPostCardsPatch {
      */
     private static List<StackedCard> findCardsOnScreen(LayoutCoordinates root, float rootWidth) {
         List<StackedCard> onScreen = new ArrayList<>();
-        final float halfWidth = rootWidth / 2;
 
         Iterator<StackedCard> iterator = cards.values().iterator();
         while (iterator.hasNext()) {
             StackedCard card = iterator.next();
-            if (card.coordinates == null || !card.coordinates.patch_isAttached()) {
+            if (!card.isAttached()) {
                 iterator.remove();
                 continue;
             }
             if (card.root != root) {
-                if (card.root == null || !card.root.patch_isAttached()) {
-                    iterator.remove();
-                }
                 continue;
             }
 
-            if (card.hasPosition && card.left > -halfWidth && card.left < halfWidth) {
+            if (card.hasPosition && card.isHorizontallyOnScreen(rootWidth)) {
                 onScreen.add(card);
             } else {
                 card.removeFromStack();
@@ -650,53 +669,25 @@ public final class RoundedPostCardsPatch {
     /**
      * Moves the card into the stack, and shrinks and fades it when it leaves the top.
      */
-    private static final class StackLayerBlock implements Function1<GraphicsLayerScope, Object> {
-        private final StackedCard card;
-
-        StackLayerBlock(StackedCard card) {
-            this.card = card;
-        }
-
-        @Override
-        public Object invoke(GraphicsLayerScope scope) {
-            try {
-                final float exit = getFloat(card.exitState);
-                final float scale = 1 - (1 - EXIT_MIN_SCALE) * exit;
-                scope.patch_setScaleX(scale);
-                scope.patch_setScaleY(scale);
-                scope.patch_setAlpha((1 - (1 - EXIT_MIN_ALPHA) * exit) * getFloat(card.visibleState));
-                scope.patch_setTranslationY(getFloat(card.shiftState));
-                scope.patch_setShadowElevation(CARD_ELEVATION_DP * DENSITY);
-                scope.patch_setShape(getShape());
-                scope.patch_setClip(false);
-            } catch (Exception ex) {
-                Logger.printException(() -> "StackLayerBlock failure", ex);
-            }
-            return null;
-        }
+    private static void setStackLayer(GraphicsLayerScope scope, StackedCard card) {
+        final float exit = getFloat(card.exitState);
+        final float scale = 1 - (1 - EXIT_MIN_SCALE) * exit;
+        scope.patch_setScaleX(scale);
+        scope.patch_setScaleY(scale);
+        scope.patch_setAlpha((1 - (1 - EXIT_MIN_ALPHA) * exit) * getFloat(card.visibleState));
+        scope.patch_setTranslationY(getFloat(card.shiftState));
+        scope.patch_setShadowElevation(CARD_ELEVATION_DP * DENSITY);
+        scope.patch_setShape(getShape());
+        scope.patch_setClip(false);
     }
 
     /**
      * Blurs the content of a card in the stack, more the deeper it is.
      */
-    private static final class StackBlurBlock implements Function1<GraphicsLayerScope, Object> {
-        private final StackedCard card;
-
-        StackBlurBlock(StackedCard card) {
-            this.card = card;
-        }
-
-        @Override
-        public Object invoke(GraphicsLayerScope scope) {
-            try {
-                scope.patch_setShape(getShape());
-                scope.patch_setClip(true);
-                scope.patch_setRenderEffect(getBlurEffect(getFloat(card.depthState)));
-            } catch (Exception ex) {
-                Logger.printException(() -> "StackBlurBlock failure", ex);
-            }
-            return null;
-        }
+    private static void setStackBlur(GraphicsLayerScope scope, StackedCard card) {
+        scope.patch_setShape(getShape());
+        scope.patch_setClip(true);
+        scope.patch_setRenderEffect(getBlurEffect(getFloat(card.depthState)));
     }
 
     @Nullable
@@ -764,7 +755,7 @@ public final class RoundedPostCardsPatch {
             return;
         }
 
-        final Canvas canvas = scope.patch_getCanvas().patch_getNativeCanvas();
+        Canvas canvas = scope.patch_getCanvas().patch_getNativeCanvas();
         final float radius = CORNER_DP * DENSITY;
         final float blur = SHADOW_BLUR_DP * DENSITY;
         final float offset = SHADOW_OFFSET_DP * DENSITY;
@@ -786,34 +777,11 @@ public final class RoundedPostCardsPatch {
 
     // region Tap a stacked card to scroll to it.
 
-    /**
-     * Gets the position of a feed list in the window.
-     */
-    private static final class FeedList implements Function1<LayoutCoordinates, Object> {
-        @Nullable
-        LayoutCoordinates coordinates;
-        @Nullable
-        LayoutCoordinates root;
-        boolean hasPosition;
-        float left;
-        float top;
-
+    private static final class FeedList extends PositionedElement {
         @Override
         public Object invoke(LayoutCoordinates newCoordinates) {
             try {
-                if (coordinates != null && coordinates != newCoordinates && lists.get(coordinates) == this) {
-                    lists.remove(coordinates);
-                }
-                coordinates = newCoordinates;
-                lists.put(newCoordinates, this);
-                if (root == null) {
-                    root = findRoot(newCoordinates);
-                }
-
-                final long position = root.patch_localPositionOf(newCoordinates, 0);
-                left = unpackFirst(position);
-                top = unpackSecond(position);
-                hasPosition = true;
+                updatePosition(lists, this, newCoordinates);
             } catch (Exception ex) {
                 Logger.printException(() -> "FeedList failure", ex);
             }
@@ -828,13 +796,11 @@ public final class RoundedPostCardsPatch {
     private static FeedList findList(LayoutCoordinates root) {
         FeedList onScreen = null;
         FeedList other = null;
-        final float halfWidth = lastRootWidth / 2;
 
         Iterator<FeedList> iterator = lists.values().iterator();
         while (iterator.hasNext()) {
             FeedList list = iterator.next();
-            if (list.coordinates == null || !list.coordinates.patch_isAttached()
-                    || list.root == null || !list.root.patch_isAttached()) {
+            if (!list.isAttached()) {
                 iterator.remove();
                 continue;
             }
@@ -842,7 +808,7 @@ public final class RoundedPostCardsPatch {
                 continue;
             }
 
-            if (lastRootWidth <= 0 || (list.left > -halfWidth && list.left < halfWidth)) {
+            if (lastRootWidth <= 0 || list.isHorizontallyOnScreen(lastRootWidth)) {
                 onScreen = list;
             } else {
                 other = list;
@@ -907,7 +873,7 @@ public final class RoundedPostCardsPatch {
                         }
                     }
                     case MotionEvent.ACTION_UP -> {
-                        final StackedCard card = touchedCard;
+                        StackedCard card = touchedCard;
                         touchedCard = null;
                         if (card == null || isBeyondTouchSlop(event)
                                 || event.getEventTime() - downTime >= ViewConfiguration.getLongPressTimeout()) {

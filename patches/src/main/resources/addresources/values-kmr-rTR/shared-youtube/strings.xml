@@ -124,6 +124,8 @@ Ji bo guhertina îkonê li her derê, dîsa patch bikin û vebijarka patch-a 'Ap
   <string name="morphe_spoof_video_streams_summary">"Pirsgirêkên lîstinê ji bo piraniya bikarhêneran bi daxwazkirina streamek vîdyoyê ya lihevhatî çareser dike
 
 Heke hûn bikarhênerê YouTube Premium bin, dibe ku ev mîheng ne hewce be"</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_spoof_video_streams_unavailable_summary">Ji bo bikaranîna vê taybetmendiyê, \'Morphe MicroG xapandina streamê\' bigire</string>
   <string name="morphe_spoof_video_streams_ai_hint">Vîdyoyên ku nayên lîstkirin, berdewam dikin barkirin an buffering, yan jî şaşiyên lîstkirinê an \'naverok bernivîst nîn e\' nîşan didin çareser dike</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Ji klyenta streamên vîdyoyê tu stream nehat wergirtin</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
@@ -186,23 +188,24 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_failed">Scriptletên rûpela websaytê bi ser neketin: %s</string>
+  <string name="morphe_spoof_video_streams_website_unusual_traffic">Google ji ber trafîka neasayî rêya klîyentê veb (google.com/sorry). Ev ne kontrolkirina bota YouTube ye. Bikaranîna klîyentekî din</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Têketina \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' têketineke cuda dixwaze. Ji bo berdewamkirinê li vir bitikîne</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Niha li \'Android VR\' têketî ye</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Ji bo bikaranîna vê taybetmendiyê, \'Klyenta xwerû\' bike \'Android VR\'</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Ji hêla MicroG-RE ve tê kontrolkirin
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Ji hêla MicroG ve tê kontrolkirin
 
-Ji bo bikaranîna şêwaza têketina kevneşopî, 'Di aplikasyonên Google de têkeve' bêkar bike"</string>
+Ji bo bikaranîna şêwaza têketina kevin, 'Di sepanên Google de bikeve' bêkar bike"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Li \'Android VR\' têkeve</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Têketina 'Android VR' dikare ji bo hin bikarhêneran pirsgirêkên lîstinê çareser bike
 
 Ji bo têketinê, li jêr bitikîne 'Berdewam bike'"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Derkeve</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Rêberî</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Koda aktivasyonê: %s
 
 1. Li jêr 'Malperê veke' bitikîne da ku malpera 'Cihaz girêde' veke
@@ -367,29 +370,18 @@ Lê belî, ev her wiha hinek daneyên bikaran wekî navnîşana IP ya we log dik
   <!-- interaction.dialog.removeViewerDiscretionDialogPatch -->
   <string name="morphe_remove_viewer_discretion_dialog_title">Dialoga hişyariya temaşevanan rake</string>
   <string name="morphe_remove_viewer_discretion_dialog_summary">Ev sînorkirina temenê derbas nake. Tenê bixweber qebûl dike</string>
-  <!-- misc.potoken.poTokenProviderPatch -->
-  <string name="morphe_potoken_provider_screen_title">Pêşkêşkerê PoToken</string>
-  <string name="morphe_potoken_provider_screen_summary">Pêşkêşkerê PoToken saz bikin ji bo pêşîlêgirtina pirsgirêkên lîstinê</string>
-  <string name="morphe_external_potoken_provider_title">Pêşkêşkerê PoToken ê derveyî</string>
-  <string name="morphe_external_potoken_provider_summary">"Pirsgirêkên lîstinê bi karanîna minterek PoToken a derve çareser dike (Ezmûnî)
-
-Heke hûn bikarhênerek YouTube Premium in, dibe ku ev mîheng ne pêwîst be."</string>
-  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
-         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_unavailable_summary">"Pirsgirêkên lîstinê bi karanîna çêkerek PoToken a derveyî çareser dike (Ezmûnî)
-
-Ji bo bikaranîna vê taybetmendiyê, neçalak bike 'sextekirina streamên vîdyoyê'"</string>
-  <string name="morphe_external_potoken_provider_user_dialog_message">Heke ew nexebite, hewl bidin ku MicroG bi zorê bigirin.</string>
-  <string name="morphe_external_potoken_provider_settings_summary">Mîhengên PotHelper vekin.</string>
-  <string name="morphe_external_potoken_provider_about_summary">"Ev taybetmendî niha di bin pêşveçûnê de ye û dibe ku nexebite
-
-Ji bo dakêşana PotHelper li vir bikirtînin."</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper êdî naxebite</string>
+  <!-- misc.spoof.microGStreamSpoofingPatch -->
+  <string name="morphe_microg_stream_spoofing_title">Morphe MicroG xapandina streamê</string>
+  <string name="morphe_microg_stream_spoofing_entry_1">Neçalak kirin</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Spoofinga yerî Morphe MicroG (pir tê pêşniyarkirin)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Spoofinga API ya Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_unsupported_toast">MicroG nû bike. Guhertoya sazkirî piştgirîya xapandina streamê nake</string>
+  <string name="morphe_microg_stream_spoofing_dialog_title">Xapandina streamê ya Morphe MicroG kar nake</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_expired_dialog_message">"Tokenê ku di vê versiyona PotHelper de hatî avakirin êdî naxebite
+  <string name="morphe_microg_stream_spoofing_dialog_message">"Morphe MicroG nikarî tiştê ku ji bo lêdana vîdyoyan pêwîst e bistîne
 
-Ji bo rastkirina lîstkirinê 'Spoof video streams' veke"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Veke</string>
+Ji bo rastkirina lêdanê 'Xapandina streamên vîdyoyê' veke"</string>
+  <string name="morphe_microg_stream_spoofing_dialog_turn_on">Vekirin</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Sextekirina guhertoya serlêdanê</string>
   <string name="morphe_spoof_app_version_ai_hint">Sînemayek û layoutekî kevin ê appê bîneve</string>

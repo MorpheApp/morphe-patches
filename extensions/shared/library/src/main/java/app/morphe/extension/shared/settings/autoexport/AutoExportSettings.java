@@ -104,7 +104,7 @@ public final class AutoExportSettings {
     static void onFolderPicked(Activity activity, Uri tree) {
         try {
             DocumentTree.takePermission(tree);
-            final String folder = tree.toString();
+            String folder = tree.toString();
 
             Utils.runOnBackgroundThread(() -> {
                 try {
@@ -120,7 +120,7 @@ public final class AutoExportSettings {
                     } catch (Exception ex) {
                         Logger.printException(() -> "Could not read the settings file", ex);
                     }
-                    final String existing = text;
+                    String existing = text;
                     Utils.runOnMainThread(() -> askWhatToDoWithFile(activity, folder, existing));
                 } catch (Exception ex) {
                     Logger.printException(() -> "onFolderPicked background failure", ex);
@@ -136,7 +136,7 @@ public final class AutoExportSettings {
      * Turns auto-export off and releases the folder.
      */
     static void disable() {
-        final String folder = SharedSettings.AUTO_EXPORT_FOLDER.get();
+        String folder = SharedSettings.AUTO_EXPORT_FOLDER.get();
 
         SharedSettings.AUTO_EXPORT_FOLDER.resetToDefault();
         handler.removeCallbacks(writeTask);
@@ -151,7 +151,7 @@ public final class AutoExportSettings {
      * @return The summary of the settings row.
      */
     static String getStatus() {
-        final String folder = SharedSettings.AUTO_EXPORT_FOLDER.get();
+        String folder = SharedSettings.AUTO_EXPORT_FOLDER.get();
         if (folder.isEmpty()) return str("morphe_auto_export_summary_off");
         if (writeFailed) return str("morphe_auto_export_write_failed");
         return str("morphe_auto_export_summary_location", DocumentTree.getLabel(folder));
@@ -215,7 +215,7 @@ public final class AutoExportSettings {
      * Starts writing the settings to the folder.
      */
     private static void enable(String folder) {
-        final String previous = SharedSettings.AUTO_EXPORT_FOLDER.get();
+        String previous = SharedSettings.AUTO_EXPORT_FOLDER.get();
 
         SharedSettings.AUTO_EXPORT_FOLDER.save(folder);
         if (!previous.isEmpty() && !previous.equals(folder)) {
@@ -236,11 +236,11 @@ public final class AutoExportSettings {
      */
     private static void writeFile() {
         synchronized (writeLock) {
-            final String settings = pendingSettings.getAndSet(null);
+            String settings = pendingSettings.getAndSet(null);
             if (settings == null) return;
 
             try {
-                final String folder = SharedSettings.AUTO_EXPORT_FOLDER.get();
+                String folder = SharedSettings.AUTO_EXPORT_FOLDER.get();
                 if (folder.isEmpty()) return;
 
                 Uri file = DocumentTree.findFile(folder, settingsFileName());

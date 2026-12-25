@@ -35,7 +35,7 @@ public final class OpenLinksDirectlyPatch {
     public static Uri parseRedirectUri(Uri uri) {
         try {
             if (Settings.OPEN_LINKS_DIRECTLY.get()) {
-                final String parsedUri = uri.getQueryParameter("url");
+                String parsedUri = uri.getQueryParameter("url");
                 if (Utils.isNotEmpty(parsedUri)) {
                     return Uri.parse(parsedUri);
                 }

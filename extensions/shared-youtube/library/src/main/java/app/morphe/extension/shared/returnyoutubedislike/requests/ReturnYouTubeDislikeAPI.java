@@ -23,11 +23,8 @@ import org.json.JSONObject;
 
 import java.io.IOException;
 import java.net.HttpURLConnection;
-import java.net.ProtocolException;
 import java.net.SocketTimeoutException;
 import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 import java.util.Objects;
 
@@ -331,16 +328,91 @@ public class ReturnYouTubeDislikeAPI {
         return null;
     }
 
+    private interface ApiCall<T> {
+        @Nullable
+        T send() throws Exception;
+    }
+
+    /**
+     * Sends requests that register the user or vote, and handles their connection errors.
+     *
+     * @param name           Name of the call, used only for logging.
+     * @param failureMessage Shown to the user if the connection fails.
+     * @return The result of the call, or null if it failed or if a rate limit is in effect.
+     */
+    @Nullable
+    private static <T> T sendCall(String name, String failureMessage, ApiCall<T> call) {
+        Utils.verifyOffMainThread();
+        try {
+            if (checkIfRateLimitInEffect(name)) {
+                return null;
+            }
+            return call.send();
+        } catch (SocketTimeoutException ex) {
+            handleConnectionError(str("morphe_ryd_failure_connection_timeout"), null, ex, Toast.LENGTH_SHORT);
+        } catch (IOException ex) {
+            handleConnectionError(str("morphe_ryd_failure_generic", failureMessage), null, ex, Toast.LENGTH_LONG);
+        } catch (Exception ex) {
+            Logger.printException(() -> name + " failure", ex); // Should never happen.
+        }
+        return null;
+    }
+
+    /**
+     * Reads the puzzle of a response and solves it.
+     *
+     * @return The solution to confirm the call with, or null if the response is an error.
+     */
+    @Nullable
+    private static String solvePuzzleOfResponse(HttpURLConnection connection) throws IOException, JSONException {
+        final int responseCode = connection.getResponseCode();
+        if (checkIfRateLimitWasHit(responseCode)) {
+            connection.disconnect(); // disconnect, as no more connections will be made for a little while
+            return null;
+        }
+        if (responseCode == Requester.HTTP_STATUS_CODE_SUCCESS) {
+            JSONObject json = Requester.parseJSONObject(connection);
+            return solvePuzzle(json.getString("challenge"), json.getInt("difficulty"));
+        }
+
+        handleConnectionError(str("morphe_ryd_failure_connection_status_code", responseCode),
+                responseCode, null, Toast.LENGTH_LONG);
+        connection.disconnect(); // something went wrong, might as well disconnect
+        return null;
+    }
+
+    /**
+     * Sends the solution of a puzzle.
+     *
+     * @return If the server accepted the solution.
+     */
+    private static boolean sendSolution(HttpURLConnection connection, String json) throws IOException {
+        postJson(connection, json);
+
+        final int responseCode = connection.getResponseCode();
+        if (checkIfRateLimitWasHit(responseCode)) {
+            connection.disconnect(); // disconnect, as no more connections will be made for a little while
+            return false;
+        }
+        if (responseCode == Requester.HTTP_STATUS_CODE_SUCCESS) {
+            return true;
+        }
+
+        // Something went wrong, might as well disconnect.
+        String response = Requester.parseStringAndDisconnect(connection);
+        Logger.printInfo(() -> "Solution was not accepted: " + json
+                + " responseCode: " + responseCode + " response: '" + response + "'");
+        handleConnectionError(str("morphe_ryd_failure_connection_status_code", responseCode),
+                responseCode, null, Toast.LENGTH_LONG);
+        return false;
+    }
+
     /**
      * @return The newly created and registered user ID.  Returns NULL if registration failed.
      */
     @Nullable
     public static String registerAsNewUser() {
-        Utils.verifyOffMainThread();
-        try {
-            if (checkIfRateLimitInEffect("registerAsNewUser")) {
-                return null;
-            }
+        return sendCall("registerAsNewUser", "registration failed", () -> {
             String userID = randomString(36);
             Logger.printDebug(() -> "Trying to register new user");
 
@@ -349,76 +421,23 @@ public class ReturnYouTubeDislikeAPI {
             connection.setConnectTimeout(API_REGISTER_VOTE_TIMEOUT_MILLISECONDS);
             connection.setReadTimeout(API_REGISTER_VOTE_TIMEOUT_MILLISECONDS);
 
-            final int responseCode = connection.getResponseCode();
-            if (checkIfRateLimitWasHit(responseCode)) {
-                connection.disconnect(); // disconnect, as no more connections will be made for a little while
-                return null;
-            }
-            if (responseCode == Requester.HTTP_STATUS_CODE_SUCCESS) {
-                JSONObject json = Requester.parseJSONObject(connection);
-                String challenge = json.getString("challenge");
-                int difficulty = json.getInt("difficulty");
-
-                String solution = solvePuzzle(challenge, difficulty);
-                return confirmRegistration(userID, solution);
-            }
-
-            handleConnectionError(str("morphe_ryd_failure_connection_status_code", responseCode),
-                    responseCode, null, Toast.LENGTH_LONG);
-            connection.disconnect();
-        } catch (SocketTimeoutException ex) {
-            handleConnectionError(str("morphe_ryd_failure_connection_timeout"), null, ex, Toast.LENGTH_SHORT);
-        } catch (IOException ex) {
-            handleConnectionError(str("morphe_ryd_failure_generic", "registration failed"), null, ex, Toast.LENGTH_LONG);
-        } catch (Exception ex) {
-            Logger.printException(() -> "Failed to register user", ex); // should never happen
-        }
-        return null;
+            String solution = solvePuzzleOfResponse(connection);
+            return solution == null ? null : confirmRegistration(userID, solution);
+        });
     }
 
     @Nullable
     private static String confirmRegistration(String userID, String solution) {
-        Utils.verifyOffMainThread();
-        Objects.requireNonNull(userID);
-        Objects.requireNonNull(solution);
-        try {
-            if (checkIfRateLimitInEffect("confirmRegistration")) {
-                return null;
-            }
+        return sendCall("confirmRegistration", "confirm registration failed", () -> {
             Logger.printDebug(() -> "Trying to confirm registration with solution: " + solution);
 
             HttpURLConnection connection = getRYDConnectionFromRoute(ReturnYouTubeDislikeRoutes.CONFIRM_REGISTRATION, userID);
-            applyCommonPostRequestSettings(connection);
-
-            String jsonInputString = "{\"solution\": \"" + solution + "\"}";
-            Requester.writeBody(connection, jsonInputString.getBytes(StandardCharsets.UTF_8));
-
-            final int responseCode = connection.getResponseCode();
-            if (checkIfRateLimitWasHit(responseCode)) {
-                connection.disconnect(); // disconnect, as no more connections will be made for a little while
+            if (!sendSolution(connection, "{\"solution\": \"" + solution + "\"}")) {
                 return null;
             }
-            if (responseCode == Requester.HTTP_STATUS_CODE_SUCCESS) {
-                Logger.printDebug(() -> "Registration confirmation successful");
-                return userID;
-            }
-
-            // Something went wrong, might as well disconnect.
-            String response = Requester.parseStringAndDisconnect(connection);
-            Logger.printInfo(() -> "Failed to confirm registration for user: " + userID
-                    + " solution: " + solution + " responseCode: " + responseCode + " response: '" + response + "''");
-            handleConnectionError(str("morphe_ryd_failure_connection_status_code", responseCode),
-                    responseCode, null, Toast.LENGTH_LONG);
-        } catch (SocketTimeoutException ex) {
-            handleConnectionError(str("morphe_ryd_failure_connection_timeout"), null, ex, Toast.LENGTH_SHORT);
-        } catch (IOException ex) {
-            handleConnectionError(str("morphe_ryd_failure_generic", "confirm registration failed"),
-                    null, ex, Toast.LENGTH_LONG);
-        } catch (Exception ex) {
-            Logger.printException(() -> "Failed to confirm registration for user: " + userID
-                    + "solution: " + solution, ex);
-        }
-        return null;
+            Logger.printDebug(() -> "Registration confirmation successful");
+            return userID;
+        });
     }
 
     /**
@@ -449,97 +468,36 @@ public class ReturnYouTubeDislikeAPI {
         Objects.requireNonNull(videoId);
         Objects.requireNonNull(vote);
 
-        try {
-            String userID = getUserID();
-            if (userID == null) return false;
+        String userID = getUserID();
+        if (userID == null) return false;
 
-            if (checkIfRateLimitInEffect("sendVote")) {
-                return false;
-            }
+        return Boolean.TRUE.equals(sendCall("sendVote", "send vote failed", () -> {
             Logger.printDebug(() -> "Trying to vote for video: " + videoId + " with vote: " + vote);
 
             HttpURLConnection connection = getRYDConnectionFromRoute(ReturnYouTubeDislikeRoutes.SEND_VOTE);
-            applyCommonPostRequestSettings(connection);
+            postJson(connection, "{\"userID\": \"" + userID + "\", \"videoId\": \"" + videoId
+                    + "\", \"value\": \"" + vote.value + "\"}");
 
-            String voteJsonString = "{\"userID\": \"" + userID + "\", \"videoId\": \"" + videoId + "\", \"value\": \"" + vote.value + "\"}";
-            Requester.writeBody(connection, voteJsonString.getBytes(StandardCharsets.UTF_8));
-
-            final int responseCode = connection.getResponseCode();
-            if (checkIfRateLimitWasHit(responseCode)) {
-                connection.disconnect(); // disconnect, as no more connections will be made for a little while
-                return false;
-            }
-            if (responseCode == Requester.HTTP_STATUS_CODE_SUCCESS) {
-                JSONObject json = Requester.parseJSONObject(connection);
-                String challenge = json.getString("challenge");
-                int difficulty = json.getInt("difficulty");
-
-                String solution = solvePuzzle(challenge, difficulty);
-                return confirmVote(videoId, userID, solution);
-            }
-
-            Logger.printInfo(() -> "Failed to send vote for video: " + videoId + " vote: " + vote
-                    + " response code was: " + responseCode);
-            handleConnectionError(str("morphe_ryd_failure_connection_status_code", responseCode),
-                    responseCode, null, Toast.LENGTH_LONG);
-            connection.disconnect(); // something went wrong, might as well disconnect
-        } catch (SocketTimeoutException ex) {
-            handleConnectionError(str("morphe_ryd_failure_connection_timeout"), null, ex, Toast.LENGTH_SHORT);
-        } catch (IOException ex) {
-            handleConnectionError(str("morphe_ryd_failure_generic", "send vote failed"), null, ex, Toast.LENGTH_LONG);
-        } catch (Exception ex) {
-            // should never happen
-            Logger.printException(() -> "Failed to send vote for video: " + videoId + " vote: " + vote, ex);
-        }
-        return false;
+            String solution = solvePuzzleOfResponse(connection);
+            return solution != null && confirmVote(videoId, userID, solution);
+        }));
     }
 
     private static boolean confirmVote(String videoId, String userID, String solution) {
-        Utils.verifyOffMainThread();
-        Objects.requireNonNull(videoId);
-        Objects.requireNonNull(userID);
-        Objects.requireNonNull(solution);
-
-        try {
-            if (checkIfRateLimitInEffect("confirmVote")) {
-                return false;
-            }
+        return Boolean.TRUE.equals(sendCall("confirmVote", "confirm vote failed", () -> {
             Logger.printDebug(() -> "Trying to confirm vote for video: " + videoId + " solution: " + solution);
+
             HttpURLConnection connection = getRYDConnectionFromRoute(ReturnYouTubeDislikeRoutes.CONFIRM_VOTE);
-            applyCommonPostRequestSettings(connection);
-
-            String jsonInputString = "{\"userID\": \"" + userID + "\", \"videoId\": \"" + videoId + "\", \"solution\": \"" + solution + "\"}";
-            Requester.writeBody(connection, jsonInputString.getBytes(StandardCharsets.UTF_8));
-
-            final int responseCode = connection.getResponseCode();
-            if (checkIfRateLimitWasHit(responseCode)) {
-                connection.disconnect(); // disconnect, as no more connections will be made for a little while
-                return false;
-            }
-            if (responseCode == Requester.HTTP_STATUS_CODE_SUCCESS) {
+            final boolean confirmed = sendSolution(connection, "{\"userID\": \"" + userID
+                    + "\", \"videoId\": \"" + videoId + "\", \"solution\": \"" + solution + "\"}");
+            if (confirmed) {
                 Logger.printDebug(() -> "Vote confirm successful for video: " + videoId);
-                return true;
             }
-
-            // Something went wrong, might as well disconnect.
-            String response = Requester.parseStringAndDisconnect(connection);
-            Logger.printInfo(() -> "Failed to confirm vote for video: " + videoId
-                    + " solution: " + solution + " responseCode: " + responseCode + " response: '" + response + "'");
-            handleConnectionError(str("morphe_ryd_failure_connection_status_code", responseCode),
-                    responseCode, null, Toast.LENGTH_LONG);
-        } catch (SocketTimeoutException ex) {
-            handleConnectionError(str("morphe_ryd_failure_connection_timeout"), null, ex, Toast.LENGTH_SHORT);
-        } catch (IOException ex) {
-            handleConnectionError(str("morphe_ryd_failure_generic", "confirm vote failed"),
-                    null, ex, Toast.LENGTH_LONG);
-        } catch (Exception ex) {
-            Logger.printException(() -> "Failed to confirm vote for video: " + videoId
-                    + " solution: " + solution, ex); // should never happen
-        }
-        return false;
+            return confirmed;
+        }));
     }
 
-    private static void applyCommonPostRequestSettings(HttpURLConnection connection) throws ProtocolException {
+    private static void postJson(HttpURLConnection connection, String json) throws IOException {
         connection.setRequestMethod("POST");
         connection.setRequestProperty("Content-Type", "application/json");
         connection.setRequestProperty("Accept", "application/json");
@@ -549,41 +507,21 @@ public class ReturnYouTubeDislikeAPI {
         connection.setDoOutput(true);
         connection.setConnectTimeout(API_REGISTER_VOTE_TIMEOUT_MILLISECONDS); // timeout for TCP connection to server
         connection.setReadTimeout(API_REGISTER_VOTE_TIMEOUT_MILLISECONDS); // timeout for server response
+        Requester.writeBody(connection, json.getBytes(StandardCharsets.UTF_8));
     }
-
 
     private static String solvePuzzle(String challenge, int difficulty) {
         final long timeSolveStarted = System.currentTimeMillis();
-        byte[] decodedChallenge = Base64.decode(challenge, Base64.NO_WRAP);
-
-        byte[] buffer = new byte[20];
-        System.arraycopy(decodedChallenge, 0, buffer, 4, 16);
-
-        MessageDigest md;
-        try {
-            md = MessageDigest.getInstance("SHA-512");
-        } catch (NoSuchAlgorithmException ex) {
-            throw new IllegalStateException(ex); // should never happen
+        byte[] solutionBytes = RegistrationPuzzle.solve(Base64.decode(challenge, Base64.NO_WRAP), difficulty);
+        if (solutionBytes == null) {
+            // Should never happen.
+            throw new IllegalStateException("Failed to solve puzzle challenge: " + challenge + " difficulty: " + difficulty);
         }
 
-        final int maxCount = (int) (Math.pow(2, difficulty + 1) * 5);
-        for (int i = 0; i < maxCount; i++) {
-            buffer[0] = (byte) i;
-            buffer[1] = (byte) (i >> 8);
-            buffer[2] = (byte) (i >> 16);
-            buffer[3] = (byte) (i >> 24);
-            byte[] messageDigest = md.digest(buffer);
-
-            if (countLeadingZeroes(messageDigest) >= difficulty) {
-                String solution = Base64.encodeToString(new byte[]{buffer[0], buffer[1], buffer[2], buffer[3]}, Base64.NO_WRAP);
-                Logger.printDebug(() -> "Found puzzle solution: " + solution + " of difficulty: " + difficulty
-                        + " in: " + (System.currentTimeMillis() - timeSolveStarted) + " ms");
-                return solution;
-            }
-        }
-
-        // should never be reached
-        throw new IllegalStateException("Failed to solve puzzle challenge: " + challenge + " difficulty: " + difficulty);
+        String solution = Base64.encodeToString(solutionBytes, Base64.NO_WRAP);
+        Logger.printDebug(() -> "Found puzzle solution: " + solution + " of difficulty: " + difficulty
+                + " in: " + (System.currentTimeMillis() - timeSolveStarted) + " ms");
+        return solution;
     }
 
     // https://stackoverflow.com/a/157202
@@ -596,28 +534,5 @@ public class ReturnYouTubeDislikeAPI {
         for (int i = 0; i < len; i++)
             sb.append(AB.charAt(rnd.nextInt(AB.length())));
         return sb.toString();
-    }
-
-    private static int countLeadingZeroes(byte[] uInt8View) {
-        int zeroes = 0;
-        for (byte b : uInt8View) {
-            int value = b & 0xFF;
-            if (value == 0) {
-                zeroes += 8;
-            } else {
-                int count = 1;
-                if (value >>> 4 == 0) {
-                    count += 4;
-                    value <<= 4;
-                }
-                if (value >>> 6 == 0) {
-                    count += 2;
-                    value <<= 2;
-                }
-                zeroes += count - (value >>> 7);
-                break;
-            }
-        }
-        return zeroes;
     }
 }

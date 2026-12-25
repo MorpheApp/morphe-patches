@@ -24,7 +24,7 @@ public final class MusicPlaylistsFilter extends Filter {
     public MusicPlaylistsFilter() {
         addIdentifierCallbacks(new StringFilterGroup(
                 Settings.HIDE_MUSIC_PLAYLISTS,
-                "toggleable_list_item.eml"
+                "toggleable_list_item.e"
         ));
     }
 

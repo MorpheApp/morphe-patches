@@ -12,6 +12,7 @@ import android.content.Context;
 import android.content.res.Resources;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Matrix;
 import android.graphics.Outline;
 import android.graphics.Paint;
 import android.graphics.Path;
@@ -70,8 +71,10 @@ import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.ColorMix;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.TranslucentDrawable;
+import app.morphe.extension.shared.ui.ViewParents;
 
 /**
  * Draws the menus of YouTube and YT Music as frosted glass: the bottom sheets (the menu of a video or a song,
@@ -179,6 +182,49 @@ public final class GlassMenusPatch {
     }
 
     /**
+     * Draws the glass of the menus in another style, in place of the blur and the tint.
+     */
+    public interface BackdropRenderer {
+        /**
+         * @return If the menus are drawn by this renderer.
+         */
+        boolean isActive();
+
+        /**
+         * @return If the system still blurs behind the menu, such as while the renderer has no copy of a video,
+         *         which is on a surface below the window.
+         */
+        boolean useSystemBlur(View menu);
+
+        /**
+         * Called each time the window of the activity behind the menu is about to be drawn.
+         *
+         * @return If the menu is drawn again with the next frame.
+         */
+        boolean onAppDraw(View menu);
+
+        /**
+         * Draws the glass of the menu, with the window of the activity behind it.
+         *
+         * @param bounds        The glass, in the menu.
+         * @param appToMenu     Maps the window of the activity to the menu. Only valid during the call.
+         * @param systemBlurred If the system blurs behind the menu, so the glass must be see-through.
+         * @param dimAmount     How much the window behind the menu is dimmed.
+         * @return If it was drawn. If not, the usual glass is drawn.
+         */
+        boolean drawBackdrop(Canvas canvas, Rect bounds, View menu, View app, Matrix appToMenu,
+                             boolean systemBlurred, float dimAmount,
+                             float cornerRadius, boolean roundTop, boolean roundBottom);
+    }
+
+    @Nullable
+    static volatile BackdropRenderer backdropRenderer;
+
+    public static void setBackdropRenderer(BackdropRenderer renderer) {
+        backdropRenderer = renderer;
+    }
+
+    /**
      * The blur behind a menu needs Android 12.
      */
     public static final class GlassMenusAvailability implements Setting.Availability {
@@ -248,7 +294,8 @@ public final class GlassMenusPatch {
      * so the background has none, and its fill is found through the wrapper instead.
      */
     public static void onWrappedDrawable(Drawable wrapper, @Nullable Drawable wrapped) {
-        if (wrapped == null || !isEnabled()) return;
+        // The app can create the drawable before its first context attaches, when the settings cannot be read yet.
+        if (wrapped == null || !Utils.isContextSet() || !isEnabled()) return;
 
         try {
             LithoFills.onWrapped(wrapped, wrapper);
@@ -628,6 +675,11 @@ public final class GlassMenusPatch {
         @Nullable
         private WindowManager windowManager;
         private boolean blurEnabled;
+        /**
+         * If the menu is drawn by the {@link BackdropRenderer}, and if the system blurs behind it for the renderer.
+         */
+        private boolean rendererActive;
+        private boolean rendererSystemBlur;
         private boolean roundBottom = true;
         private boolean roundTop = true;
         private final int[] location = new int[2];
@@ -667,7 +719,7 @@ public final class GlassMenusPatch {
 
             originalBackground = background;
             tint = new GlassDrawable(corners == CORNERS_NONE ? 0 : cornerRadiusOf(originalBackground));
-            appBackdrop = new AppBackdropDrawable(view, blurRadiusPx());
+            appBackdrop = new AppBackdropDrawable(view, blurRadiusPx(), tint);
             updateOpacity();
 
             menuColors.addAll(menuColors(view.getContext()));
@@ -705,6 +757,8 @@ public final class GlassMenusPatch {
                 // The blur belongs to the window the view is attached to.
                 WindowManager manager = view.getContext().getSystemService(WindowManager.class);
                 windowManager = manager;
+                // Known before the first frame, or the system would blur behind the menu for one frame.
+                readRenderer();
                 blur = BlurRegion.create(view);
                 if (blur != null) {
                     setBackgroundLayers();
@@ -842,7 +896,7 @@ public final class GlassMenusPatch {
                 Drawable drawable = entry.getKey();
                 View host = entry.getValue();
                 // The fill is no longer drawn in the menu. It is added again if it is mounted again.
-                if (LithoFills.hostOf(drawable) != host || !LithoFills.isInside(host, view)) {
+                if (LithoFills.hostOf(drawable) != host || !ViewParents.isInside(host, view)) {
                     iterator.remove();
                     continue;
                 }
@@ -863,7 +917,7 @@ public final class GlassMenusPatch {
                 // top and bottom of that scroll view while keeping the horizontal panel insets.
                 View scroll = host;
                 while (scroll != null && scroll != view && !(scroll instanceof ScrollView)) {
-                    scroll = scroll.getParent() instanceof View parent ? parent : null;
+                    scroll = ViewParents.parentOf(scroll);
                 }
                 if (scroll instanceof ScrollView && scroll != view && scroll.isShown()
                         && scroll.getWidth() > 0 && scroll.getHeight() > 0) {
@@ -948,15 +1002,38 @@ public final class GlassMenusPatch {
 
         private void onBlurEnabledChanged(boolean enabled) {
             blurEnabled = enabled;
+            appBackdrop.setShown((rendererActive || !isSystemBlurred()) && view.isAttachedToWindow());
+            final boolean systemBlurred = isSystemBlurred();
+            appBackdrop.setSystemBlurred(systemBlurred);
             if (blur != null) {
-                BlurRegion.setBlurRadius(blur, enabled ? blurRadiusPx() : 0);
+                BlurRegion.setBlurRadius(blur, systemBlurred ? blurRadiusPx() : 0);
             }
-            appBackdrop.setShown(!isSystemBlurred() && view.isAttachedToWindow());
             updateOpacity();
         }
 
+        /**
+         * The style of the glass and what is behind the menu can change while it is open.
+         */
+        private void updateRenderer() {
+            if (readRenderer()) onBlurEnabledChanged(blurEnabled);
+        }
+
+        /**
+         * @return If it changed.
+         */
+        private boolean readRenderer() {
+            BackdropRenderer renderer = backdropRenderer;
+            final boolean active = renderer != null && renderer.isActive();
+            final boolean systemBlur = active && renderer.useSystemBlur(view);
+            if (active == rendererActive && systemBlur == rendererSystemBlur) return false;
+            rendererActive = active;
+            rendererSystemBlur = systemBlur;
+            return true;
+        }
+
         private boolean isSystemBlurred() {
-            return blurEnabled && blur != null;
+            // A renderer cannot draw a menu that has no window of an activity behind it.
+            return blurEnabled && blur != null && (!rendererActive || rendererSystemBlur || !appBackdrop.isShown());
         }
 
         private void updateOpacity() {
@@ -972,6 +1049,7 @@ public final class GlassMenusPatch {
                 if (originalBackground != null) {
                     sampleOriginalBackground();
                 }
+                updateRenderer();
                 updateCorners(false);
                 final long now = SystemClock.uptimeMillis();
                 final int lithoChanges = LithoFills.changes();
@@ -1207,12 +1285,16 @@ public final class GlassMenusPatch {
     /**
      * A translucent tint of the app background with rounded corners and a light rim.
      */
-    private static final class GlassDrawable extends TranslucentDrawable {
+    static final class GlassDrawable extends TranslucentDrawable {
         private static final float RIM_WIDTH = Dim.dp(1);
 
         float radius;
-        private boolean roundTop = true;
-        private boolean roundBottom = true;
+        boolean roundTop = true;
+        boolean roundBottom = true;
+        /**
+         * If the {@link BackdropRenderer} drew the glass, so nothing is drawn over it.
+         */
+        boolean drawnByRenderer;
         private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Paint rim = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Path fillPath = new Path();
@@ -1226,7 +1308,7 @@ public final class GlassMenusPatch {
             final boolean dark = Utils.isDarkModeEnabled();
             final int background = ThemeUtils.getAppBackgroundColor();
             // A menu is raised above the page, so it is a little lighter than the page, as in the app.
-            fill.setColor(blendWithWhite(background, dark ? 0.08f : 0.6f));
+            fill.setColor(ColorMix.mix(background, Color.WHITE, dark ? 0.08f : 0.6f));
 
             rim.setStyle(Paint.Style.STROKE);
             rim.setStrokeWidth(RIM_WIDTH);
@@ -1251,15 +1333,6 @@ public final class GlassMenusPatch {
             roundBottom = bottom;
             updatePaths();
             invalidateSelf();
-        }
-
-        private static int blendWithWhite(@ColorInt int color, float amount) {
-            final float keep = 1 - amount;
-            final float white = 255 * amount;
-            return Color.rgb(
-                    (int) (Color.red(color) * keep + white),
-                    (int) (Color.green(color) * keep + white),
-                    (int) (Color.blue(color) * keep + white));
         }
 
         @Override
@@ -1289,6 +1362,7 @@ public final class GlassMenusPatch {
 
         @Override
         public void draw(@NonNull Canvas canvas) {
+            if (drawnByRenderer) return;
             canvas.drawPath(fillPath, fill);
             canvas.drawPath(rimPath, rim);
         }

@@ -584,6 +584,7 @@ Wstrzymanie przenikania, aby obejrzeć teledysk, może skutkować czarnym ekrane
   <string name="morphe_music_listenbrainz_api_url_summary">Adres API ListenBrainz. Zmień go, aby używać własnego serwera zgodnego z ListenBrainz, takiego jak Maloja lub Koito. Przykład: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">Dodawaj polubione utwory do ulubionych</string>
   <string name="morphe_music_lastfm_love_on_like_summary">Automatycznie oznaczaj utwory jako ulubione na Last.fm, gdy polubisz je w YouTube Music (i usuwaj to oznaczenie po cofnięciu polubienia lub kliknięciu łapki w dół)</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm: Polubionych utworów nie można już oznaczać jako ulubione z tej aplikacji. Scrobblowanie nadal działa</string>
   <string name="morphe_music_lastfm_token_title">Konto Last.fm</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">Zalogowano jako %s. Dotknij, aby zarządzać kontem</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">Wprowadź dane logowania do Last.fm, aby się zalogować</string>
@@ -627,6 +628,10 @@ Aby zapewnić ciągłość synchronizacji podczas odtwarzania w tle, upewnij si�
   <string name="morphe_discord_rpc_hide_when_paused_summary">Usuwa utwór z profilu, gdy odtwarzanie jest wstrzymane</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">Oczyszczaj metadane</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Usuwa zbędne dopiski, takie jak \"Official Video\", \"Remastered\" i \"- Topic\"</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Pokaż animowaną grafikę</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Pokazuje animowaną grafikę utworu, jeśli opcja Animowana grafika jest włączona, lub krótki animowany podgląd, jeśli odtwarzany jest film
+
+Wymaga zalogowania się na swoje konto Discord"</string>
   <string name="morphe_discord_rpc_show_album_title">Pokaż nazwę albumu</string>
   <string name="morphe_discord_rpc_show_album_summary">Wyświetla nazwę albumu wraz z okładką</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Wyświetla przycisk otwierający utwór w YouTube Music</string>
@@ -789,15 +794,7 @@ Pierwsza kolumna to słowo, a druga to jego transkrypcja. Dodatkowe kolumny oraz
   <string name="morphe_music_lyrics_cache_offsets_cleared">Wyczyszczono tymczasowe przesunięcia</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Usunąć %1$s MB (elementy: %2$s) wszystkich danych tekstów utworów zapisanych w pamięci podręcznej na tym urządzeniu?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Automatycznie pobieraj teksty podczas pobierania</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Zapisuje teksty osobno dla pobranych utworów i playlist oraz usuwa je po usunięciu pobranego pliku</string>
-  <string name="morphe_music_lyrics_auto_translate_downloads_title">Automatycznie tłumacz pobrane teksty</string>
-  <string name="morphe_music_lyrics_auto_translate_downloads_summary">Przenosi tłumaczenia z pamięci podręcznej lub pobiera nowe podczas pobierania utworów i playlist</string>
-  <string name="morphe_music_lyrics_download_translation_source_title">Źródło tłumaczenia pobieranych tekstów</string>
-  <string name="morphe_music_lyrics_download_translation_source_entry_follow">Zgodnie z priorytetem tłumaczenia</string>
-  <string name="morphe_music_lyrics_cache_downloaded_category_title">Pobrane teksty</string>
-  <string name="morphe_music_lyrics_cache_clear_downloaded_title">Wyczyść pobrane teksty</string>
-  <string name="morphe_music_lyrics_cache_downloaded_summary">%1$s MB (utwory: %2$s)</string>
-  <string name="morphe_music_lyrics_cache_confirm_downloaded">Usunąć %1$s MB (utwory: %2$s) tekstów zapisanych dla pobranych utworów? Pobrane pliki dźwięku nie zostaną usunięte.</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Zapisuje teksty osobno dla pobranych utworów i playlist, w tym już pobranych, usuwa je po usunięciu pobranego pliku oraz dodaje je do eksportowanych plików dźwiękowych</string>
   <string name="morphe_music_lyrics_download_notif_title">Teksty offline</string>
   <string name="morphe_music_lyrics_download_notif_finding">Wyszukiwanie utworów dla tekstów offline...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Zapisywanie tekstów offline (%1$s/%2$s)...</string>
@@ -876,7 +873,15 @@ Wymagane ciasteczka: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_show_section_title">Pokaż etykiety sekcji</string>
   <string name="morphe_music_lyrics_show_section_summary">Oznacza każdą nową sekcję tekstu małą etykietą, taką jak Zwrotka lub Refren</string>
   <string name="morphe_music_lyrics_show_copy_button_title">Pokaż przycisk Kopiuj</string>
-  <string name="morphe_music_lyrics_show_copy_button_summary">Dotknij, aby skopiować wyświetlany tekst utworu, przytrzymaj, aby zapisać surowe źródło i plik TTML</string>
+  <string name="morphe_music_lyrics_show_copy_button_summary">Dotknij, aby skopiować wyświetlany tekst, przytrzymaj, aby zapisać pliki z tekstem</string>
+  <string name="morphe_music_lyrics_save_format_title">Zapisywanie plików z tekstem</string>
+  <string name="morphe_music_lyrics_save_format_summary">Przytrzymanie przycisku Kopiuj zapisuje: %s</string>
+  <string name="morphe_music_lyrics_save_format_source">Tylko oryginalny plik</string>
+  <string name="morphe_music_lyrics_save_format_ttml">Oryginał + TTML (z tłumaczeniami, romanizacją i autorami)</string>
+  <string name="morphe_music_lyrics_save_format_lrc">Oryginał + LRC (tylko oryginalny tekst i znaczniki czasu)</string>
+  <string name="morphe_music_lyrics_save_format_all">Oryginał + TTML + LRC</string>
+  <string name="morphe_music_lyrics_save_lrc_title">Zapisz jako plik LRC</string>
+  <string name="morphe_music_lyrics_save_lrc_summary">Przytrzymanie przycisku Kopiuj zapisuje plik LRC zamiast pliku TTML. Pliki LRC zawierają tylko oryginalny tekst, bez tłumaczeń i romanizacji</string>
   <string name="morphe_music_lyrics_long_press_share_mode_title">Przytrzymaj, aby zaznaczyć tekst</string>
   <string name="morphe_music_lyrics_long_press_share_mode_summary">Przytrzymaj wers tekstu, aby zaznaczyć 1-5 wierszy do udostępnienia, zamiast kopiować słowo lub wers</string>
   <string name="morphe_music_lyrics_show_translate_button_title">Pokaż przycisk Przetłumacz</string>
@@ -1002,9 +1007,9 @@ Wymagane ciasteczka: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_search_empty">Wprowadź tytuł utworu i wykonawcę</string>
   <string name="morphe_music_lyrics_search_google">Szukaj w Google</string>
   <string name="morphe_music_lyrics_search_no_providers">Żaden z włączonych dostawców nie obsługuje wyszukiwania innych utworów</string>
-  <string name="morphe_music_lyrics_import_ttml">Importuj plik TTML</string>
+  <string name="morphe_music_lyrics_import_ttml">Importuj plik LRC lub TTML</string>
   <string name="morphe_music_lyrics_import_ttml_success">Zaimportowano tekst utworu z pliku</string>
-  <string name="morphe_music_lyrics_import_ttml_invalid">Plik nie zawiera tekstu w formacie TTML</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">Plik nie zawiera tekstu utworu</string>
   <string name="morphe_music_lyrics_import_ttml_cleared">Wyczyszczono zaimportowany tekst utworu</string>
   <string name="morphe_music_lyrics_import_ttml_clear_failed">Nie udało się wyczyścić zaimportowanego tekstu utworu</string>
   <string name="morphe_music_lyrics_import_ttml_stale">Utwór zmienił się podczas importowania pliku</string>
@@ -1197,6 +1202,10 @@ Dotknij dwukrotnie poniżej, aby nagrać segment SponsorBlock"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">Synchronizowanie</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Zastosuj synchronizację</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Zleć transkrypcję w QuickLRC</string>
+  <string name="morphe_music_lyrics_none_available">Brak dostępnego tekstu</string>
+  <string name="morphe_music_lyrics_instrumental">Utwór instrumentalny</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Pokaż \"Utwór instrumentalny\"</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Wyświetla \"Utwór instrumentalny\" na stronie tekstu dla utworów instrumentalnych zamiast tekstu</string>
   <string name="morphe_music_lyrics_transcribe_working">Transkrybowanie</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Anulowano transkrypcję</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Transkrypcja jest dostępna tylko dla utworów odtwarzanych z YouTube</string>
@@ -1294,7 +1303,8 @@ Teksty pochodzą z zewnętrznych usług, które nie są powiązane z Morphe, prz
 
 ​Włączenie przenikania zmieni te ustawienia za Ciebie. Aplikacja uruchomi się ponownie po opuszczeniu ustawień."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Włącz</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Zewnętrzny dostawca PoToken (PotHelper) nie jest używany, gdy włączone jest \"Fałszowanie strumieni filmów\"</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Fałszowanie strumieni Morphe MicroG\" zostanie wyłączone</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Skonfiguruj przenikanie</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Przenikanie wymaga modyfikacji \"Fałszowanie strumieni filmów\". Zmodyfikuj aplikację ponownie z jej uwzględnieniem</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
@@ -1343,6 +1353,59 @@ Teksty pochodzą z zewnętrznych usług, które nie są powiązane z Morphe, prz
   <string name="morphe_music_smart_loudness_song_boost">Wzmocnienie głośności utworów</string>
   <string name="morphe_music_smart_loudness_song_boost_summary">Zwiększa amplitudę sygnału do dwukrotności (+6 dB). Większe wzmocnienie może powodować przesterowanie, szczególnie w głośnych utworach</string>
   <string name="morphe_music_smart_loudness_song_boost_confirm">Wzmocnić wszystkie utwory o %s%%? Większe wzmocnienie może powodować przesterowanie i zniekształcenia. Wysoka głośność może uszkodzić słuch, głośniki i słuchawki</string>
+  <string name="morphe_music_show_sound_studio_player_button_title">Pokaż przycisk \"Studio dźwięku\"</string>
+  <string name="morphe_music_show_sound_studio_player_button_summary">Wyświetla przycisk na górnym pasku odtwarzacza do zmiany brzmienia. Przytrzymaj przycisk, aby włączyć lub wyłączyć efekty</string>
+  <string name="morphe_music_sound_studio_title">Studio dźwięku</string>
+  <string name="morphe_music_sound_studio_effects">Efekty dźwiękowe</string>
+  <string name="morphe_music_sound_studio_effects_summary">Twoje ustawienia są zachowywane, gdy ta opcja jest wyłączona</string>
+  <string name="morphe_music_sound_studio_on">Włączone</string>
+  <string name="morphe_music_sound_studio_off">Wyłączone</string>
+  <string name="morphe_music_sound_studio_changed">Zmieniono</string>
+  <string name="morphe_music_sound_studio_percent">%s%%</string>
+  <string name="morphe_music_sound_studio_speed_value">%sx</string>
+  <string name="morphe_music_sound_studio_presets">Predefiniowane</string>
+  <string name="morphe_music_sound_studio_preset_flat">Płaski</string>
+  <string name="morphe_music_sound_studio_preset_custom">Własny</string>
+  <string name="morphe_music_sound_studio_preset_beat_blast">Mocny bit</string>
+  <string name="morphe_music_sound_studio_preset_panoramic_360">Panoramiczny 360°</string>
+  <string name="morphe_music_sound_studio_preset_hi_fi_live">Hi-Fi na żywo</string>
+  <string name="morphe_music_sound_studio_preset_clear_vocal">Czysty wokal</string>
+  <string name="morphe_music_sound_studio_preset_mega_bass">Mega bas</string>
+  <string name="morphe_music_sound_studio_preset_bass_boost">Podbicie basu</string>
+  <string name="morphe_music_sound_studio_preset_dj_club">Klub DJ</string>
+  <string name="morphe_music_sound_studio_preset_vinyl">Winyl</string>
+  <string name="morphe_music_sound_studio_preset_jazz">Jazz</string>
+  <string name="morphe_music_sound_studio_preset_pop">Pop</string>
+  <string name="morphe_music_sound_studio_preset_rock">Rock</string>
+  <string name="morphe_music_sound_studio_preset_crl">CRL</string>
+  <string name="morphe_music_sound_studio_preset_slowed_reverb">Slowed + reverb</string>
+  <string name="morphe_music_sound_studio_preset_nightcore">Nightcore</string>
+  <string name="morphe_music_sound_studio_preset_8d">8D</string>
+  <string name="morphe_music_sound_studio_spatial">Przestrzeń</string>
+  <string name="morphe_music_sound_studio_panoramic">Panoramiczny 360°</string>
+  <string name="morphe_music_sound_studio_panoramic_width">Szerokość</string>
+  <string name="morphe_music_sound_studio_mega_bass">Mega bas</string>
+  <string name="morphe_music_sound_studio_beat_blast">Mocny bit (bit głośniejszy niż wokal)</string>
+  <string name="morphe_music_sound_studio_vocal_clarity">Czysty wokal</string>
+  <string name="morphe_music_sound_studio_equalizer">Korektor</string>
+  <string name="morphe_music_sound_studio_tone">Barwa</string>
+  <string name="morphe_music_sound_studio_sub_bass">Subbas</string>
+  <string name="morphe_music_sound_studio_reverb">Pogłos</string>
+  <string name="morphe_music_sound_studio_drive">Ciepły przester</string>
+  <string name="morphe_music_sound_studio_speed">Prędkość</string>
+  <string name="morphe_music_sound_studio_speed_pitch">Zwolnione lub przyspieszone (ze zmianą wysokości dźwięku)</string>
+  <string name="morphe_music_sound_studio_tempo">Tempo (z zachowaniem wysokości dźwięku)</string>
+  <string name="morphe_music_sound_studio_8d">Dźwięk 8D</string>
+  <string name="morphe_music_sound_studio_8d_enabled">Włącz dźwięk 8D</string>
+  <string name="morphe_music_sound_studio_8d_summary">Utwór krąży wokół Twojej głowy. Najlepszy efekt na słuchawkach</string>
+  <string name="morphe_music_sound_studio_8d_round">Wokół głowy</string>
+  <string name="morphe_music_sound_studio_8d_ear_to_ear">Od ucha do ucha</string>
+  <string name="morphe_music_sound_studio_8d_amount">Natężenie</string>
+  <string name="morphe_music_sound_studio_8d_turns">Obroty na minutę</string>
+  <string name="morphe_music_sound_studio_8d_height">Wysokość</string>
+  <string name="morphe_music_sound_studio_8d_room">Pomieszczenie</string>
+  <string name="morphe_music_sound_studio_8d_bass_center">Utrzymuj bas na środku</string>
+  <string name="morphe_music_sound_studio_8d_reverse">Obracaj w drugą stronę</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">Inteligentne pobieranie</string>
   <string name="morphe_music_smart_downloads_screen_summary">Automatycznie pobieraj często odtwarzane utwory</string>
@@ -1599,6 +1662,14 @@ Pamięć
   <string name="morphe_music_ask_music_voice">Głos</string>
   <string name="morphe_music_ask_music_voice_prompt">Zapytaj o muzykę</string>
   <string name="morphe_music_ask_music_voice_unavailable">Wprowadzanie głosowe jest niedostępne</string>
+  <string name="morphe_music_ask_music_voice_listening">Słucham…</string>
+  <string name="morphe_music_ask_music_voice_stop">Zatrzymaj</string>
+  <string name="morphe_music_ask_music_voice_no_match">Nie zrozumiałem. Spróbuj ponownie</string>
+  <string name="morphe_music_ask_music_voice_permission">Zezwól na dostęp do mikrofonu, aby rozmawiać z \"Poproś o muzykę\"</string>
+  <string name="morphe_music_ask_music_sound_badge">Zmieniono dźwięk</string>
+  <string name="morphe_music_ask_music_sound_undo">Cofnij</string>
+  <string name="morphe_music_ask_music_sound_undone">Cofnięto zmiany dźwięku</string>
+  <string name="morphe_music_ask_music_sound_nothing_to_undo">Nie ma nic do cofnięcia</string>
   <string name="morphe_music_ask_music_add_image">Dodaj obraz</string>
   <string name="morphe_music_ask_music_remove_image">Usuń obraz</string>
   <string name="morphe_music_ask_music_image_attached">Załączono obraz</string>

@@ -33,6 +33,7 @@ import app.morphe.patcher.util.findInstructionIndicesReversedOrThrow
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
 import app.morphe.patcher.util.registersUsed
+import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.MdxMediaRouteButtonPerformClickFingerprint
 import app.morphe.patches.shared.misc.fix.proto.addParseWithRegistryMethod
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
@@ -40,6 +41,7 @@ import app.morphe.patches.shared.misc.fix.proto.immutableMethodRef
 import app.morphe.patches.shared.misc.fix.proto.mutableCopyMethodRef
 import app.morphe.patches.shared.misc.fix.proto.parseByteArrayMethodRef
 import app.morphe.patches.shared.misc.fix.proto.parseByteArrayWithRegistryMethodRef
+import app.morphe.patches.shared.misc.proto.hookElement
 import app.morphe.patches.shared.misc.settings.preference.BasePreference
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
@@ -47,6 +49,7 @@ import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.shared.misc.settings.preference.seekBarPreference
 import app.morphe.patches.youtube.layout.hide.general.MoreCommentsIconFingerprint
 import app.morphe.patches.youtube.layout.hide.shorts.ShortsPlayerViewCreatedFingerprint
 import app.morphe.patches.youtube.misc.auth.authHookPatch
@@ -60,7 +63,6 @@ import app.morphe.patches.youtube.misc.navigation.PivotBarDispatchTouchEventFing
 import app.morphe.patches.youtube.misc.navigation.SetEnumMapFingerprint
 import app.morphe.patches.youtube.misc.navigation.addBottomBarContainerHook
 import app.morphe.patches.youtube.misc.navigation.addBrowseResponseTabsHook
-import app.morphe.patches.youtube.misc.navigation.addSearchViewHook
 import app.morphe.patches.youtube.misc.navigation.hookNavigationButtonCreated
 import app.morphe.patches.youtube.misc.navigation.navigationBarHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_31_or_greater
@@ -68,10 +70,11 @@ import app.morphe.patches.youtube.misc.playservice.is_21_07_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_20_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_23_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_33_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_35_or_greater
-import app.morphe.patches.youtube.misc.playservice.is_21_42_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_45_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
+import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.misc.toolbar.hookToolBar
@@ -232,6 +235,11 @@ internal val translucentNavigationBarFeatureFlagsPatch = patch {
     }
 }
 
+/**
+ * The glass settings of the navigation bar, which other patches can add to.
+ */
+internal val navigationBarGlassPreferences = mutableSetOf<BasePreference>()
+
 val navigationBarPatch = patch(
     name = "Navigation bar",
     description = "Adds options to hide and change the bottom navigation bar (such as the Shorts button) "
@@ -244,6 +252,7 @@ val navigationBarPatch = patch(
         versionCheckPatch,
         clientContextHookPatch,
         toolBarHookPatch,
+        elementProtoParserHookPatch,
         fixProtoLibraryPatch,
         navigationBarResourcePatch,
         translucentNavigationBarFeatureFlagsPatch,
@@ -264,6 +273,7 @@ val navigationBarPatch = patch(
             SwitchPreference("morphe_hide_subscriptions_button"),
             SwitchPreference("morphe_hide_notifications_button"),
             SwitchPreference("morphe_hide_you_button"),
+            SwitchPreference("morphe_move_you_button_to_toolbar", summary = true),
             SwitchPreference("morphe_hide_account_picture", summary = true),
             SwitchPreference("morphe_hide_account_picture_as_library", summary = true),
             SwitchPreference("morphe_show_search_button"),
@@ -298,19 +308,13 @@ val navigationBarPatch = patch(
             appearancePreferences += SwitchPreference("morphe_disable_auto_hide_navigation_bar", summary = true)
         }
 
-        val glassPreferences = setOf(
+        navigationBarGlassPreferences.clear()
+        navigationBarGlassPreferences += setOf(
             SwitchPreference("morphe_navigation_bar_glass", summary = true),
-            NonInteractivePreference(
-                key = "morphe_navigation_bar_glass_opacity",
-                titleKey = "morphe_glass_opacity_title",
-                tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference"
-            ),
+            seekBarPreference("morphe_navigation_bar_glass_opacity", titleKey = "morphe_glass_opacity_title"),
             SwitchPreference("morphe_navigation_bar_glass_round", summary = true),
             SwitchPreference("morphe_navigation_bar_glass_edge", summary = true),
-            NonInteractivePreference(
-                key = "morphe_navigation_bar_glass_bottom_margin",
-                tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference"
-            ),
+            seekBarPreference("morphe_navigation_bar_glass_bottom_margin"),
             // Height, width and button spacing, with a preview.
             NonInteractivePreference(
                 key = "morphe_navigation_bar_glass_height",
@@ -342,7 +346,7 @@ val navigationBarPatch = patch(
                         key = "morphe_navigation_bar_glass_category",
                         titleKey = "morphe_glass_category_title",
                         sorting = Sorting.UNSORTED,
-                        preferences = glassPreferences
+                        preferences = navigationBarGlassPreferences
                     )
                 )
             )
@@ -824,8 +828,10 @@ val navigationBarPatch = patch(
             }
 
             // The AI search results hide the navigation bar through the controllers whatever the page sets.
+            // If the page is closed while they hide the bar, they also ignore the call to show it again,
+            // and the bar stays hidden in all pages, whatever is scrolled.
             // The controllers are not called, and the header of the page still follows the scroll.
-            if (is_21_42_or_greater) {
+            if (is_21_33_or_greater) {
                 SearchResultsAutoHideNavigationBarFingerprint.let {
                     it.method.apply {
                         val flagResult = it.instructionMatches[6]
@@ -843,19 +849,11 @@ val navigationBarPatch = patch(
                 }
             }
 
+            // Dismissing the miniplayer moves the navigation bar out of the screen, and the app does not always
+            // move it back, as it believes the bar did not move. Then the bar stays out of the screen in all pages.
             if (is_21_23_or_greater) {
                 AutoHideNavigationBarOnDismissMiniplayerFingerprint.matchAll().forEach { match ->
-                    match.method.addInstructions(
-                        0,
-                        """
-                            invoke-static { }, $EXTENSION_CLASS->disableAutoHidingNavigationBar()Z
-                            move-result v0
-                            if-eqz v0, :show
-                            return-void
-                            :show
-                            nop
-                        """
-                    )
+                    match.method.returnEarly()
                 }
             }
         }
@@ -870,7 +868,20 @@ val navigationBarPatch = patch(
             SwitchPreference("morphe_clear_search_on_open", summary = true)
         )
 
-        addSearchViewHook("$EXTENSION_CLASS->clearSearchOnOpen(Ljava/lang/Object;Landroid/view/View;)V")
+        SearchFragmentOnCreateFingerprint.let {
+            it.method.apply {
+                val index = it.instructionMatches.last().index
+                val register = getInstruction<OneRegisterInstruction>(index).registerA
+
+                addInstructions(
+                    index + 1,
+                    """
+                        invoke-static { v$register }, $EXTENSION_CLASS->getOpenedSearchQuery(Ljava/lang/String;)Ljava/lang/String;
+                        move-result-object v$register
+                    """
+                )
+            }
+        }
 
         //
         // Navigation search and settings button
@@ -921,11 +932,18 @@ val navigationBarPatch = patch(
         // of the Settings and 'You' buttons is found from the touches of the navigation bar.
         // The touch that ends a long press is replaced, so the button is not tapped.
         // This runs before the touch hook of the navigation bar hook patch, so it is not seen as a tap either.
+        // A touch the extension handles itself, such as the search button of the liquid glass navigation bar,
+        // is not passed on.
         PivotBarDispatchTouchEventFingerprint.method.addInstructions(
             0,
             """
                 invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->navigationBarTouched(Landroid/view/View;Landroid/view/MotionEvent;)Landroid/view/MotionEvent;
                 move-result-object p1
+                if-nez p1, :touch
+                const/4 t0, 0x1
+                return t0
+                :touch
+                nop
             """
         )
 
@@ -1006,24 +1024,6 @@ val navigationBarPatch = patch(
             )
         }
 
-        TopBarRendererPrimaryFilterFingerprint.let {
-            it.method.apply {
-                val onClickListenerIndex = it.instructionMatches[3].index
-                val onClickListenerRegister =
-                    getInstruction<FiveRegisterInstruction>(onClickListenerIndex).registerC
-
-                val copiedButtonRendererIndex = it.instructionMatches[4].index
-                val copiedButtonRendererRegister =
-                    getInstruction<OneRegisterInstruction>(copiedButtonRendererIndex).registerA
-
-                addInstruction(
-                    copiedButtonRendererIndex + 1,
-                    "invoke-static { v$copiedButtonRendererRegister, v$onClickListenerRegister }, " +
-                            $$"$$EXTENSION_CLASS->setSearchBarOnClickListener(Lcom/google/protobuf/MessageLite;Landroid/view/View$OnClickListener;)V"
-                )
-            }
-        }
-
         //
         // Toolbar
         //
@@ -1066,10 +1066,20 @@ val navigationBarPatch = patch(
             val setShowAsActionIndex = instructions.indexOfFirst { instruction ->
                 instruction.getReference<MethodReference>()?.name == "setShowAsAction"
             }
-            val rendererField = instructions.drop(setShowAsActionIndex).first { instruction ->
-                instruction.opcode == Opcode.IGET_OBJECT
-            }.getReference<FieldReference>()!!
+            val rendererIndex = it.method.indexOfFirstInstructionOrThrow(setShowAsActionIndex, Opcode.IGET_OBJECT)
+            val rendererField = instructions[rendererIndex].getReference<FieldReference>()!!
             val rendererType = rendererField.type
+
+            it.method.apply {
+                val menuItemRegister = getInstruction<FiveRegisterInstruction>(setShowAsActionIndex).registerC
+                val menuItemRendererRegister = getInstruction<TwoRegisterInstruction>(rendererIndex).registerA
+
+                addInstruction(
+                    rendererIndex + 1,
+                    "invoke-static { v$menuItemRegister, v$menuItemRendererRegister }, " +
+                            "$EXTENSION_CLASS->hideToolbarSettingsButton(Landroid/view/MenuItem;Lcom/google/protobuf/MessageLite;)V"
+                )
+            }
 
             it.classDef.methods.first { method -> MethodUtil.isConstructor(method) }.apply {
                 val rendererRegister = parameterTypes.indexOfFirst { type -> type.toString() == rendererType } + 1
@@ -1083,7 +1093,7 @@ val navigationBarPatch = patch(
                 addInstructions(
                     0,
                     """
-                        invoke-static/range { p$rendererRegister .. p$rendererRegister }, $EXTENSION_CLASS->getToolbarButtonRenderer(Lcom/google/protobuf/MessageLite;)Lcom/google/protobuf/MessageLite;
+                        invoke-static { p$rendererRegister }, $EXTENSION_CLASS->getToolbarButtonRenderer(Lcom/google/protobuf/MessageLite;)Lcom/google/protobuf/MessageLite;
                         move-result-object p$rendererRegister
                         check-cast p$rendererRegister, $rendererType
                         invoke-static/range { p$rendererRegister .. p$countIdsRegister }, $EXTENSION_CLASS->getToolbarButtonCountIds(Lcom/google/protobuf/MessageLite;Ljava/util/List;)Ljava/util/List;
@@ -1110,6 +1120,7 @@ val navigationBarPatch = patch(
         }
 
         hookToolBar("$EXTENSION_CLASS->hideChatButton")
+        hookElement("$EXTENSION_CLASS->hideShortsChatButton")
         hookToolBar("$EXTENSION_CLASS->hideCreateButton")
         hookToolBar("$EXTENSION_CLASS->hideNotificationButton")
         hookToolBar("$EXTENSION_CLASS->hideSearchButton")

@@ -231,45 +231,51 @@ Wygląda na to, że to zachowanie aplikacji nie jest kontrolowane przez żadną 
 
 Zachowanie ustąpiło wcześniej podczas wyszukiwania, więc może za nie odpowiadać więcej niż jedna flaga lub jedna z odpowiedzi była błędna"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
-  <!-- misc.gms.gmsCoreSupportResourcePatch -->
-  <string name="morphe_gms_core_screen_summary">Skonfiguruj opcje MicroG</string>
+  <!-- misc.gms.microGSupportResourcePatch -->
+  <string name="morphe_microg_screen_summary">Skonfiguruj opcje MicroG</string>
   <string name="microg_settings_ai_hint">Zarządzaj logowaniem do konta Google, GmsCore i ustawieniami powiadomień push w tle</string>
   <string name="microg_settings_summary">Otwórz ustawienia MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
-  <string name="gms_core_toast_not_installed_message">MicroG nie jest zainstalowany. Zainstaluj go</string>
-  <string name="gms_core_dialog_title">Wymagane działanie</string>
-  <string name="gms_core_dialog_outdated_message">"Twoja wersja MicroG v%1$s jest nieaktualna i może powodować problemy.
+  <string name="microg_toast_not_installed_message">MicroG nie jest zainstalowany. Zainstaluj go</string>
+  <string name="microg_dialog_title">Wymagane działanie</string>
+  <string name="microg_dialog_old_microg_title">Wymagany nowy MicroG</string>
+  <string name="microg_dialog_old_microg_message">"Ta aplikacja wymaga teraz nowego MicroG i nie działa już ze starym MicroG, który masz zainstalowany.
+
+Stary MicroG nie może zaktualizować się do nowego. Dotknij, aby otworzyć stronę internetową, a następnie pobierz i zainstaluj nowy MicroG.
+
+Nie odinstalowuj najpierw starego MicroG, aby Twoje konta mogły zostać skopiowane do nowego MicroG"</string>
+  <string name="microg_dialog_outdated_message">"Twoja wersja MicroG v%1$s jest nieaktualna i może powodować problemy.
 
 Zaktualizuj MicroG do najnowszej wersji v%2$s"</string>
-  <string name="gms_core_dialog_ignore_text">Ignoruj</string>
-  <string name="gms_core_dialog_conflict_message">"Zainstalowana wersja MicroG nie jest zalecana przez Morphe:
+  <string name="microg_dialog_ignore_text">Ignoruj</string>
+  <string name="microg_dialog_conflict_message">"Zainstalowana wersja MicroG nie jest zalecana przez Morphe:
 
 %s
 
 Dotknij, aby ją odinstalować, a następnie otwórz aplikację i zainstaluj MicroG RE"</string>
-  <string name="gms_core_dialog_uninstall_text">Odinstaluj</string>
+  <string name="microg_dialog_uninstall_text">Odinstaluj</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
-  <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG nie posiada uprawnień, aby działać w tle.
+  <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG nie posiada uprawnień, aby działać w tle.
 
 Postępuj zgodnie z instrukcją \"Don't kill my app\" dla swojego telefonu i zastosuj ją do zainstalowanego MicroG.
 
 Jest to wymagane do działania aplikacji"</string>
-  <string name="gms_core_dialog_open_website_text">Otwórz stronę</string>
-  <string name="gms_core_dialog_not_whitelisted_using_battery_optimizations_message">"Optymalizacja baterii dla MicroG musi być wyłączona, aby uniknąć problemów.
+  <string name="microg_dialog_open_website_text">Otwórz stronę</string>
+  <string name="microg_dialog_not_whitelisted_using_battery_optimizations_message">"Optymalizacja baterii dla MicroG musi być wyłączona, aby uniknąć problemów.
 
 Wyłączenie jej nie wpłynie negatywnie na zużycie baterii.
 
 Dotknij przycisk Kontynuuj i zezwól na zmianę ustawień optymalizacji"</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_title">Pokaż okno optymalizacji baterii MicroG</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_user_dialog_message">"Wyłączenie tej opcji spowoduje ukrycie ostrzeżeń dotyczących optymalizacji baterii dla MicroG.
+  <string name="morphe_microg_battery_optimization_dialog_title">Pokaż okno optymalizacji baterii MicroG</string>
+  <string name="morphe_microg_battery_optimization_dialog_user_dialog_message">"Wyłączenie tej opcji spowoduje ukrycie ostrzeżeń dotyczących optymalizacji baterii dla MicroG.
 
 Jeśli ustawienia optymalizacji baterii nie zostaną zmienione, mogą wystąpić następujące problemy:
 • Aplikacja może się nieoczekiwanie zamykać
 • Powiadomienia mogą nie działać
 • Odtwarzanie w tle może nie działać"</string>
-  <string name="morphe_gms_core_remote_auth_title">Logowanie w aplikacjach Google</string>
-  <string name="morphe_gms_core_remote_auth_summary">Umożliwia logowanie się w innych aplikacjach Google przez MicroG</string>
-  <string name="morphe_gms_core_remote_auth_not_available">Wymaga aktualizacji do najnowszej wersji MicroG-RE</string>
+  <string name="morphe_microg_remote_auth_title">Logowanie w aplikacjach Google</string>
+  <string name="morphe_microg_remote_auth_summary">Umożliwia logowanie się w innych aplikacjach Google przez MicroG</string>
+  <string name="morphe_microg_remote_auth_not_available">Wymaga aktualizacji do najnowszej wersji MicroG</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Otwórz systemowe menu udostępniania</string>
   <string name="morphe_open_system_share_sheet_summary">Otwiera systemowe menu udostępniania zamiast tego wbudowanego w aplikacji</string>

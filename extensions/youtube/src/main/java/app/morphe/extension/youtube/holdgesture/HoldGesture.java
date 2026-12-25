@@ -512,7 +512,7 @@ public final class HoldGesture {
     }
 
     private void setState(State next) {
-        final State previous = state;
+        State previous = state;
         state = next;
         listener.onStateChanged(previous, next);
     }

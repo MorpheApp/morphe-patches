@@ -47,6 +47,7 @@ public final class TTMLFilePicker extends Fragment {
             "application/ttml+xml",
             "application/xml",
             "text/xml",
+            "text/plain",
             "application/octet-stream"
     };
 

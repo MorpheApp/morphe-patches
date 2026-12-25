@@ -15,6 +15,7 @@ import static app.morphe.extension.shared.StringRef.str;
 import android.content.Context;
 import android.graphics.Point;
 import android.graphics.Rect;
+import android.os.SystemClock;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -35,6 +36,7 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.sponsorblock.SegmentPlaybackController;
 import app.morphe.extension.shared.sponsorblock.objects.SponsorSegment;
+import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.youtube.patches.components.LayoutComponentsFilter;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PlayerType;
@@ -69,12 +71,17 @@ public class SponsorBlockViewController {
                     new Point(Integer.parseInt(saved[2]), Integer.parseInt(saved[3])));
         }
     }
+    /**
+     * The bottom row is first laid out in a temporary place when the player controls are shown.
+     */
+    private static final long PADDING_SETTLE_MILLISECONDS = 300;
+    @Nullable
+    private static Point pendingPadding;
+    private static long pendingPaddingTime;
     private static boolean canShowViewElements;
     private static boolean newSegmentLayoutVisible;
     @Nullable
     private static SponsorSegment skipHighlight;
-    @Nullable
-    private static SponsorSegment skipSegment;
 
     static {
         PlayerType.getOnChange().addObserver(SponsorBlockViewController::playerTypeChanged);
@@ -138,18 +145,21 @@ public class SponsorBlockViewController {
                 ((RelativeLayout.LayoutParams) button.getLayoutParams()).bottomMargin = button.bottomMargin;
             }
 
+            PlayerControlsVisibility.follow(
+                    skipHighlightButton,
+                    () -> canShowViewElements && skipHighlight != null && !newSegmentLayoutVisible
+                            ? ButtonVisibility.FORCE_SHOW
+                            : ButtonVisibility.DISABLED
+            );
             // Handles fading in/out with the player overlay.
             PlayerControlsVisibility.follow(
                     skipSponsorButton,
                     () -> {
-                        if (newSegmentLayoutVisible) {
+                        if (newSegmentLayoutVisible || !canShowViewElements) {
                             return ButtonVisibility.DISABLED;
                         }
                         if (SegmentPlaybackController.forceShowSkipButton()) {
                             return ButtonVisibility.FORCE_SHOW;
-                        }
-                        if (!canShowViewElements) {
-                            return ButtonVisibility.DISABLED;
                         }
                         return SegmentPlaybackController.currentlyInsideSkippableSegment()
                                 ? ButtonVisibility.ENABLED
@@ -167,7 +177,6 @@ public class SponsorBlockViewController {
 
             newSegmentLayoutVisible = false;
             skipHighlight = null;
-            skipSegment = null;
         } catch (Exception ex) {
             Logger.printException(() -> "initialize failure", ex);
         }
@@ -198,23 +207,20 @@ public class SponsorBlockViewController {
 
     public static void showSkipHighlightButton(SponsorSegment segment) {
         skipHighlight = Objects.requireNonNull(segment);
-        // Don't show highlight button if create new segment is visible.
-        updateSkipButton(skipHighlightButtonRef.get(), segment, !newSegmentLayoutVisible);
+        updateSkipButton(skipHighlightButtonRef.get(), segment);
     }
 
     /**
      * Same as {@link #setSkipSegment(SponsorSegment)} and it forcefully shows the skip button.
      */
     public static void showSkipSegmentButton(SponsorSegment segment) {
-        skipSegment = Objects.requireNonNull(segment);
-        updateSkipButton(skipSponsorButtonRef.get(), segment, !newSegmentLayoutVisible);
+        updateSkipButton(skipSponsorButtonRef.get(), segment);
     }
 
     /**
      * Sets the skip segment and updates the button, but does not forcefully show the skip button.
      */
     public static void setSkipSegment(SponsorSegment segment) {
-        skipSegment = Objects.requireNonNull(segment);
         SkipSponsorButton button = skipSponsorButtonRef.get();
         if (button != null) {
             button.updateSkipButtonText(segment);
@@ -223,22 +229,14 @@ public class SponsorBlockViewController {
 
     public static void hideSkipHighlightButton() {
         skipHighlight = null;
-        updateSkipButton(skipHighlightButtonRef.get(), null, false);
+        updateSkipButton(skipHighlightButtonRef.get(), null);
     }
 
     public static void hideSkipSegmentButton() {
-        if (!Settings.SB_AUTO_HIDE_SKIP_BUTTON.get()
-                || !SegmentPlaybackController.currentlyInsideSkippableSegment()) {
-            // Must retain segment for auto hide while inside segment
-            // because skip button is shown when player overlay is active.
-            skipSegment = null;
-        }
-        updateSkipButton(skipSponsorButtonRef.get(), null, false);
+        updateSkipButton(skipSponsorButtonRef.get(), null);
     }
 
-    private static void updateSkipButton(@Nullable SkipSponsorButton button,
-                                         @Nullable SponsorSegment segment,
-                                         boolean visible) {
+    private static void updateSkipButton(@Nullable SkipSponsorButton button, @Nullable SponsorSegment segment) {
         if (button == null) {
             return;
         }
@@ -246,7 +244,17 @@ public class SponsorBlockViewController {
             button.updateSkipButtonText(segment);
         }
 
-        setViewVisibility(button, visible);
+        redrawSkipButtons();
+    }
+
+    /**
+     * The skip buttons are shown and hidden when the window is drawn, which may not happen on its own.
+     */
+    private static void redrawSkipButtons() {
+        RelativeLayout layout = inlineSponsorOverlayRef.get();
+        if (layout != null) {
+            layout.getRootView().postInvalidateOnAnimation();
+        }
     }
 
     public static boolean isNewSegmentLayoutVisible() {
@@ -261,8 +269,7 @@ public class SponsorBlockViewController {
         }
         newSegmentLayoutVisible = true;
         // The panel is in the place of the skip buttons.
-        setViewVisibility(skipHighlightButtonRef.get(), false);
-        setViewVisibility(skipSponsorButtonRef.get(), false);
+        redrawSkipButtons();
         updateNewSegmentLayout();
         if (canShowViewElements) {
             layout.showWithAnimation();
@@ -277,7 +284,7 @@ public class SponsorBlockViewController {
             layout.hideWithAnimation();
         }
         if (wasVisible) {
-            setViewVisibility(skipHighlightButtonRef.get(), skipHighlight != null);
+            redrawSkipButtons();
             redrawSeekbar();
         }
     }
@@ -333,12 +340,12 @@ public class SponsorBlockViewController {
             NewSegmentLayout newSegmentLayout = newSegmentLayoutRef.get();
             setViewVisibility(newSegmentLayout, newSegmentLayoutVisible);
 
-            SkipSponsorButton skipHighlightButton = skipHighlightButtonRef.get();
-            setViewVisibility(skipHighlightButton, skipHighlight != null && !newSegmentLayoutVisible);
-
-            SkipSponsorButton skipSponsorButton = skipSponsorButtonRef.get();
-            setViewVisibility(skipSponsorButton, skipSegment != null && !newSegmentLayoutVisible
-                    && SegmentPlaybackController.currentlyInsideSkippableSegment());
+            if (!canShowViewElements) {
+                // Do not fade out over the miniplayer.
+                setViewVisibility(skipHighlightButtonRef.get(), false);
+                setViewVisibility(skipSponsorButtonRef.get(), false);
+            }
+            redrawSkipButtons();
         } catch (Exception ex) {
             Logger.printException(() -> "playerTypeChanged failure", ex);
         }
@@ -355,32 +362,55 @@ public class SponsorBlockViewController {
             return;
         }
         View row = findBottomRow(layout);
-        final Point size = new Point(layout.getWidth(), layout.getHeight());
+        Point size = new Point(layout.getWidth(), layout.getHeight());
         Point padding = paddingBySize.get(size);
+        final boolean fullscreen = PlayerType.getCurrent() == PlayerType.WATCH_WHILE_FULLSCREEN;
+        if (padding == null && row != null && fullscreen) {
+            // The player controls have no layout until they are shown. The usual place is used until then.
+            // The app sets the inset of the display cutout as padding also while the controls are hidden.
+            int side = Dim.dp12;
+            for (ViewParent parent = row.getParent(); parent instanceof View view && parent != layout.getParent();
+                 parent = parent.getParent()) {
+                side += Math.max(view.getPaddingLeft(), view.getPaddingRight());
+            }
+            padding = new Point(getOverlaySide(side), Dim.dp(72));
+        }
         // The hidden player controls keep the bounds of their last layout, which can be of
         // another player height, as the player of a 4:3 video is taller.
         if (row != null && row.isShown()) {
-            final Rect layoutBounds = getBoundsInWindow(layout);
-            final Rect rowBounds = getBoundsInWindow(row);
+            Rect layoutBounds = getBoundsInWindow(layout);
+            Rect rowBounds = getBoundsInWindow(row);
             final int bottom = Math.max(0, layoutBounds.bottom - rowBounds.bottom);
 
-            // Without the timestamp, the row starts in its place.
+            // Without the timestamp, the row starts in its place. The app makes the timestamp invisible before
+            // the row while the player controls hide, and then the row still starts after the timestamp.
             View timestamp = TIMESTAMP_ID == 0 ? null : ((View) row.getParent()).findViewById(TIMESTAMP_ID);
-            final Rect startBounds = timestamp != null && timestamp.isShown() && timestamp.getWidth() > 0
+            Rect startBounds = timestamp != null && timestamp.getVisibility() != View.GONE && timestamp.getWidth() > 0
                     ? getBoundsInWindow(timestamp)
                     : rowBounds;
             // The timestamp is at the right in right to left languages.
             final int inset = Math.min(startBounds.left - layoutBounds.left, layoutBounds.right - startBounds.right);
-            final int side = Math.max(0, inset - (Settings.SB_SQUARE_LAYOUT.get() ? 0 : ROUNDED_LAYOUT_MARGIN));
-            padding = new Point(side, bottom);
-            if (!padding.equals(paddingBySize.put(size, padding))
-                    && PlayerType.getCurrent() == PlayerType.WATCH_WHILE_FULLSCREEN) {
-                Settings.SB_FULLSCREEN_PADDING.save(size.x + "," + size.y + "," + padding.x + "," + padding.y);
+            Point rowPadding = new Point(getOverlaySide(inset), bottom);
+            final long now = SystemClock.uptimeMillis();
+            if (!rowPadding.equals(pendingPadding)) {
+                pendingPadding = rowPadding;
+                pendingPaddingTime = now;
+                layout.postDelayed(SponsorBlockViewController::placeAboveBottomRow, PADDING_SETTLE_MILLISECONDS);
+            }
+            if (padding == null || now - pendingPaddingTime >= PADDING_SETTLE_MILLISECONDS) {
+                padding = rowPadding;
+                if (!padding.equals(paddingBySize.put(size, padding)) && fullscreen) {
+                    Settings.SB_FULLSCREEN_PADDING.save(size.x + "," + size.y + "," + padding.x + "," + padding.y);
+                }
             }
         }
         if (padding != null && (layout.getPaddingLeft() != padding.x || layout.getPaddingBottom() != padding.y)) {
             layout.setPadding(padding.x, 0, padding.x, padding.y);
         }
+    }
+
+    private static int getOverlaySide(int timestampSide) {
+        return Math.max(0, timestampSide - (Settings.SB_SQUARE_LAYOUT.get() ? 0 : ROUNDED_LAYOUT_MARGIN));
     }
 
     @Nullable

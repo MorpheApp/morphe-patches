@@ -16,7 +16,6 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Intent;
-import android.graphics.Insets;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.preference.Preference;
@@ -24,7 +23,6 @@ import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
 import android.view.ViewGroup;
 import android.view.Window;
-import android.view.WindowInsets;
 import android.widget.TextView;
 import android.widget.Toolbar;
 
@@ -35,17 +33,24 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.BaseAppRefreshRatePatch;
 import app.morphe.extension.shared.patches.CustomFontPatch;
-import app.morphe.extension.shared.patches.GmsCoreSupportPatch;
+import app.morphe.extension.shared.patches.MicroGSupportPatch;
 import app.morphe.extension.shared.settings.BaseActivityHook;
 import app.morphe.extension.shared.settings.SharedSettings;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.settings.search.BaseSearchViewController;
+import app.morphe.extension.shared.settings.search.ToolbarSearchViewController;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.LanguageDirection;
 
 @SuppressWarnings({"deprecation", "RedundantSuppression"})
-public class ToolbarPreferenceFragment extends AbstractPreferenceFragment {
+public abstract class ToolbarPreferenceFragment extends AbstractPreferenceFragment
+        implements BaseSearchViewController.BasePreferenceFragment {
+
+    /**
+     * The main screen, with all other screens inside it.
+     */
+    private PreferenceScreen mainScreen;
 
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
@@ -56,10 +61,32 @@ public class ToolbarPreferenceFragment extends AbstractPreferenceFragment {
     }
 
     /**
+     * Collects the search data after the fragment is ready.
+     */
+    @Override
+    public void onStart() {
+        super.onStart();
+        try {
+            BaseSearchViewController searchController = BaseActivityHook.searchViewController;
+            if (searchController != null) {
+                searchController.initializeSearchData();
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onStart failure", ex);
+        }
+    }
+
+    @Override
+    public PreferenceScreen getPreferenceScreenForSearch() {
+        return mainScreen;
+    }
+
+    /**
      * Sorts the main settings screen, sets the toolbar of its screens, removes the settings
      * this install cannot use and marks the new settings.
      */
     protected void initializeMainScreen(PreferenceScreen screen) {
+        mainScreen = screen;
         sortPreferenceGroups(screen);
         setPreferenceScreenToolbar(screen);
 
@@ -68,7 +95,7 @@ public class ToolbarPreferenceFragment extends AbstractPreferenceFragment {
         // it at runtime. But the preferences must be added during patching because of
         // difficulties detecting during patching if it's a root installation. So instead
         // the non-functional preferences are removed during runtime.
-        if (GmsCoreSupportPatch.isPackageNameOriginal()) {
+        if (MicroGSupportPatch.isPackageNameOriginal()) {
             removePreferences(
                     SharedYouTubeSettings.CUSTOM_BRANDING_ICON.key,
                     SharedYouTubeSettings.CUSTOM_BRANDING_NOTIFICATION_ICON.key,
@@ -134,25 +161,7 @@ public class ToolbarPreferenceFragment extends AbstractPreferenceFragment {
                                     preferenceScreenDialog.getWindow()
                             );
 
-                            // Fix edge-to-edge screen with Android 15 and YT 19.45+
-                            // https://developer.android.com/develop/ui/views/layout/edge-to-edge#system-bars-insets
-                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                                rootView.setOnApplyWindowInsetsListener((v, insets) -> {
-                                    Insets statusInsets = insets.getInsets(WindowInsets.Type.statusBars());
-                                    Insets navInsets = insets.getInsets(WindowInsets.Type.navigationBars());
-                                    Insets cutoutInsets = insets.getInsets(WindowInsets.Type.displayCutout());
-
-                                    // Apply padding for display cutout in landscape,
-                                    // and in portrait if the status bar is hidden.
-                                    int leftPadding = cutoutInsets.left;
-                                    int rightPadding = cutoutInsets.right;
-                                    int topPadding = Math.max(statusInsets.top, cutoutInsets.top);
-                                    int bottomPadding = navInsets.bottom;
-
-                                    v.setPadding(leftPadding, topPadding, rightPadding, bottomPadding);
-                                    return insets;
-                                });
-                            }
+                            addSystemBarsPadding(rootView);
 
                             Toolbar toolbar = new Toolbar(childScreen.getContext());
                             // The title can have a new setting dot, which is not shown here.
@@ -184,11 +193,9 @@ public class ToolbarPreferenceFragment extends AbstractPreferenceFragment {
 
                             rootView.addView(BaseSearchViewController.wrapToolbarWithSearchBar(toolbar), 0);
                             Activity activity = getActivity();
-                            BaseSearchViewController searchController = activity == null
-                                    ? null
-                                    : createSubPageSearchController(activity, toolbar, (PreferenceScreen) childScreen);
-                            if (searchController != null) {
-                                searchController.initializeSearchData();
+                            if (activity != null) {
+                                new ToolbarSearchViewController(activity, toolbar, (PreferenceScreen) childScreen, this)
+                                        .initializeSearchData();
                             }
                             return false;
                         }
@@ -283,16 +290,12 @@ public class ToolbarPreferenceFragment extends AbstractPreferenceFragment {
     }
 
     /**
-     * Allows subclasses to perform actions after toolbar setup.
+     * Closes the search of the main screen, which can be what opened the sub-page.
      */
-    protected void onPostToolbarSetup(Toolbar toolbar, Dialog preferenceScreenDialog) {}
-
-    /**
-     * @return The search controller of a sub-page, or null if the settings have no search.
-     */
-    @Nullable
-    protected BaseSearchViewController createSubPageSearchController(
-            Activity activity, Toolbar toolbar, PreferenceScreen subPage) {
-        return null;
+    protected void onPostToolbarSetup(Toolbar toolbar, Dialog preferenceScreenDialog) {
+        BaseSearchViewController searchController = BaseActivityHook.searchViewController;
+        if (searchController != null && searchController.isSearchActive()) {
+            toolbar.post(searchController::closeSearch);
+        }
     }
 }

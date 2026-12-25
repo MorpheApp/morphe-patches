@@ -56,18 +56,6 @@ public final class LyricsPresentation {
             @Nullable List<LyricsLine> romanizedLines) {
     }
 
-    // The panel's only/dual mode, shared so the miniplayer and the media session mirror its main line.
-    @Nullable
-    private static List<String> sharedTranslatedLines;
-    @Nullable
-    private static List<LyricsLine> sharedRomanizedLines;
-    private static boolean sharedShowTranslation;
-    private static boolean sharedShowRomanization;
-    private static boolean sharedTranslationShown;
-    private static boolean sharedRomanizationShown;
-    private static boolean sharedSwapTransRoma;
-    private static String sharedOnlyMode = "NONE";
-
     private LyricsPresentation() {
     }
 
@@ -87,7 +75,7 @@ public final class LyricsPresentation {
         if (!Settings.LYRICS_HAN_FORM.get()) {
             return LyricsTextFormatter.HAN_NONE;
         }
-        final String script = LyricsRequests.resolvedScript(LyricsAvailability.translationLanguage());
+        String script = LyricsRequests.resolvedScript(LyricsAvailability.translationLanguage());
         if ("Hant".equalsIgnoreCase(script)) {
             return LyricsTextFormatter.HAN_TRADITIONAL;
         }
@@ -124,54 +112,34 @@ public final class LyricsPresentation {
         artistCycle.reset();
     }
 
-    /**
-     * Records the panel's current only/dual mode for the shared devices.
-     */
-    public static void setMainLineOnlyState(boolean translationOnly, boolean romanizeOnly,
-                                            @Nullable List<String> translatedLines,
-                                            @Nullable List<LyricsLine> romanizedLines) {
-        setRenderState(
-                translationOnly && romanizeOnly ? "BOTH" : translationOnly ? "TRANS" : romanizeOnly ? "ROMA" : "NONE",
-                translationOnly, romanizeOnly, Settings.LYRICS_SWAP_TRANS_ROMA.get(), translatedLines, romanizedLines);
-    }
-
-    /** Full panel rendering state for outputs that can carry more than the mirrored main line. */
-    public static void setRenderState(@Nullable String onlyMode, boolean translationShown, boolean romanizationShown,
-                                      boolean swapTransRoma, @Nullable List<String> translatedLines,
-                                      @Nullable List<LyricsLine> romanizedLines) {
-        sharedOnlyMode = onlyMode == null || onlyMode.isEmpty() ? "NONE" : onlyMode;
-        sharedTranslationShown = translationShown;
-        sharedRomanizationShown = romanizationShown;
-        sharedSwapTransRoma = swapTransRoma;
-        sharedTranslatedLines = translatedLines;
-        sharedRomanizedLines = romanizedLines;
-        sharedShowTranslation = "TRANS".equals(sharedOnlyMode) || "BOTH".equals(sharedOnlyMode);
-        sharedShowRomanization = "ROMA".equals(sharedOnlyMode) || "BOTH".equals(sharedOnlyMode);
-    }
-
     /** Snapshot of current panel rendering choices and per-line side data. */
     public static RenderState renderState() {
-        return new RenderState(sharedOnlyMode, sharedTranslationShown, sharedRomanizationShown,
-                sharedSwapTransRoma, sharedTranslatedLines, sharedRomanizedLines);
+        LyricsDisplayState.Snapshot snapshot = LyricsManager.displayState().snapshot();
+        return new RenderState(snapshot.onlyMode(), snapshot.translationShown(),
+                snapshot.romanizationShown(), snapshot.swapTransRoma(),
+                snapshot.translatedLines(), snapshot.romanizedLines());
     }
 
     /**
      * The main line under the current only/dual mode; null falls back to the original.
      */
     @Nullable
-    private static String onlyModeOverride(LyricsLine line, int index) {
-        if (!sharedShowTranslation && !sharedShowRomanization) {
+    private static String onlyModeOverride(LyricsLine line, int index, RenderState renderState) {
+        String onlyMode = renderState.onlyMode() == null ? "NONE" : renderState.onlyMode();
+        final boolean showTranslation = "TRANS".equals(onlyMode) || "BOTH".equals(onlyMode);
+        final boolean showRomanization = "ROMA".equals(onlyMode) || "BOTH".equals(onlyMode);
+        if (!showTranslation && !showRomanization) {
             return null;
         }
-        final boolean swap = sharedSwapTransRoma;
-        String translation = sharedShowTranslation
-                ? LyricsSpanBuilder.translationAt(line, index, sharedTranslatedLines) : null;
-        String romanization = sharedShowRomanization
-                ? LyricsSpanBuilder.romanizationForOnlyMode(line, index, sharedRomanizedLines) : null;
+        final boolean swap = renderState.swapTransRoma();
+        String translation = showTranslation
+                ? LyricsSpanBuilder.translationAt(line, index, renderState.translatedLines()) : null;
+        String romanization = showRomanization
+                ? LyricsSpanBuilder.romanizationForOnlyMode(line, index, renderState.romanizedLines()) : null;
         if (romanization != null && romanization.isEmpty()) {
             romanization = null;
         }
-        if (sharedShowTranslation && sharedShowRomanization) {
+        if (showTranslation && showRomanization) {
             // Swap puts the translation or the reading first; only that main slot is mirrored.
             boolean mainIsRoma = !swap;
             return mainIsRoma
@@ -210,16 +178,18 @@ public final class LyricsPresentation {
         final long position = MiniLyricsFormatter.selectionPosition(positionMs,
                 Settings.LYRICS_MINI_NEXT_OFFSET_MS.get());
         MiniLyricsTimeline.Selection selection = timeline.at(position);
+        RenderState renderState = renderState();
 
         MiniLyricsTimeline.Vocal vocal = selection.vocal();
         if (vocal != null) {
-            return present(vocalText(lines, vocal, position), vocal.line(), title, artist);
+            return present(vocalText(lines, vocal, position, renderState), vocal.line(), title, artist);
         }
 
         MiniLyricsTimeline.Gap gap = selection.gap();
         MiniLyricsTimeline.Vocal previous = gap == null ? selection.previous() : gap.previous();
         // The text the previous line ended with.
-        String previousText = previous == null ? null : vocalText(lines, previous, previous.endMs() - 1);
+        String previousText = previous == null ? null
+                : vocalText(lines, previous, previous.endMs() - 1, renderState);
         if (gap == null) {
             // A pause between lines keeps the previous line.
             return present(previousText, previous == null ? null : previous.line(), title, artist);
@@ -230,10 +200,11 @@ public final class LyricsPresentation {
                 previousText == null ? title : previousText), null, title, artist);
     }
 
-    private static String vocalText(List<LyricsLine> lines, MiniLyricsTimeline.Vocal vocal, long positionMs) {
+    private static String vocalText(List<LyricsLine> lines, MiniLyricsTimeline.Vocal vocal,
+                                    long positionMs, RenderState renderState) {
         LyricsLine line = vocal.line();
         final int index = vocal.index();
-        String onlyModeText = onlyModeOverride(line, index);
+        String onlyModeText = onlyModeOverride(line, index, renderState);
         if (onlyModeText != null) {
             final boolean cap = Settings.LYRICS_FORCE_CAPITALIZE.get();
             final boolean strip = Settings.LYRICS_STRIP_TRAILING_PUNCTUATION.get();

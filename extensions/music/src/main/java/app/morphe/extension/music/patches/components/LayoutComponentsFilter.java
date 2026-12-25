@@ -45,7 +45,7 @@ public final class LayoutComponentsFilter extends Filter {
     private final StringFilterGroup lyricsTranslateButton;
 
     public LayoutComponentsFilter() {
-        final StringFilterGroup askForMusicShelf = new StringFilterGroup(
+        StringFilterGroup askForMusicShelf = new StringFilterGroup(
                 Settings.HIDE_ASK_FOR_MUSIC_SHELF,
                 "music_suggestion_card_carousel.e"
         );
@@ -56,22 +56,22 @@ public final class LayoutComponentsFilter extends Filter {
                 "music_download_button.e"
         );
 
-        final StringFilterGroup exploreShelf = new StringFilterGroup(
+        StringFilterGroup exploreShelf = new StringFilterGroup(
                 Settings.HIDE_EXPLORE_SHELF,
                 "entry_point_button_shelf.e"
         );
 
-        final StringFilterGroup gridShelves = new StringFilterGroup(
+        StringFilterGroup gridShelves = new StringFilterGroup(
                 Settings.HIDE_GRID_SHELVES,
                 "music_grid_item_carousel.e"
         );
 
-        final StringFilterGroup horizontalShelves = new StringFilterGroup(
+        StringFilterGroup horizontalShelves = new StringFilterGroup(
                 Settings.HIDE_HORIZONTAL_SHELVES,
                 "music_horizontal_shelf.e"
         );
 
-        final StringFilterGroup listShelves = new StringFilterGroup(
+        StringFilterGroup listShelves = new StringFilterGroup(
                 Settings.HIDE_LIST_SHELVES,
                 "music_list_item_carousel.e"
         );
@@ -89,22 +89,22 @@ public final class LayoutComponentsFilter extends Filter {
                 TOGGLE_BUTTON_PATH
         );
 
-        final StringFilterGroup newFromShelf = new StringFilterGroup(
+        StringFilterGroup newFromShelf = new StringFilterGroup(
                 Settings.HIDE_NEW_FROM_SHELF,
                 "music_action_card_shelf.e"
         );
 
-        final StringFilterGroup playlistShelves = new StringFilterGroup(
+        StringFilterGroup playlistShelves = new StringFilterGroup(
                 Settings.HIDE_PLAYLIST_SHELVES,
                 "music_container_card_shelf.e"
         );
 
-        final StringFilterGroup speedDialShelf = new StringFilterGroup(
+        StringFilterGroup speedDialShelf = new StringFilterGroup(
                 Settings.HIDE_SPEED_DIAL_SHELF,
                 "music_speed_dial_shelf.e"
         );
 
-        final StringFilterGroup yourDownloadsShelf = new StringFilterGroup(
+        StringFilterGroup yourDownloadsShelf = new StringFilterGroup(
                 Settings.HIDE_YOUR_DOWNLOADS_SHELF,
                 "music_downloads_shelf.e"
         );

@@ -143,18 +143,18 @@ public final class ChatTranslator {
      */
     public static boolean isTranslated(String message, TextTranslator.Translation result,
                                        String targetLanguage, String excludedLanguages) {
-        final String translation = result.text().trim();
+        String translation = result.text().trim();
         if (translation.isEmpty() || translation.equalsIgnoreCase(message)) {
             return false;
         }
-        final String detected = result.detectedLanguage();
+        String detected = result.detectedLanguage();
         return detected == null || detected.isEmpty()
                 || !(languagesMatch(detected, targetLanguage) || isExcludedLanguage(detected, excludedLanguages));
     }
 
     static boolean isExcludedLanguage(String language, String excludedLanguages) {
         for (String excluded : excludedLanguages.split(",")) {
-            final String trimmed = excluded.trim();
+            String trimmed = excluded.trim();
             if (!trimmed.isEmpty() && languagesMatch(language, trimmed)) {
                 return true;
             }
@@ -168,8 +168,8 @@ public final class ChatTranslator {
      *         {@code zh-CN} and {@code zh-TW}, do not match.
      */
     static boolean languagesMatch(String first, String second) {
-        final String a = normalizeLanguage(first);
-        final String b = normalizeLanguage(second);
+        String a = normalizeLanguage(first);
+        String b = normalizeLanguage(second);
         return a.equals(b) || b.startsWith(a + '-') || a.startsWith(b + '-');
     }
 

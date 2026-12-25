@@ -253,7 +253,7 @@ public final class AskFlyoutMenuPatch {
             if (pendingWelcomeToken == null) {
                 return continuation;
             }
-            final String summarizeToken;
+            String summarizeToken;
             synchronized (pendingLock) {
                 String welcomeToken = pendingWelcomeToken;
                 if (welcomeToken == null || !welcomeToken.equals(continuation)) {
@@ -766,7 +766,7 @@ final class AskPanelKeyboard {
             View content = footer != null && footer.isShown() && footer.getHeight() > 0
                     ? footer
                     : panel;
-            final int[] location = new int[2];
+            int[] location = new int[2];
             content.getLocationInWindow(location);
             final int contentBottom = location[1] + content.getHeight() - content.getPaddingBottom()
                     + panel.getPaddingBottom() - panelPaddingBottom;

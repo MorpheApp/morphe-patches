@@ -15,6 +15,7 @@ import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
 import app.morphe.patcher.util.getMutableMethod
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
+import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.toPublicAccessFlags
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -44,16 +45,35 @@ internal fun installJamQueueBridges(queue: JamQueueAbi) {
     installQueueManagerCapture(queue)
 }
 
+/**
+ * Renames a method and adds a method with its former name and signature, which runs in its place.
+ *
+ * @param smali The instructions of the added method, made from the renamed method.
+ * @return The renamed method.
+ */
+internal fun wrapMethod(
+    reference: MethodReference,
+    newName: String,
+    smali: (original: MutableMethod) -> String
+): MutableMethod {
+    val original = reference.getMutableMethod()
+    val name = original.name
+    original.setName(newName)
+
+    mutableClassDefBy(original.definingClass).addMethod(
+        name = name,
+        accessFlags = AccessFlags.getAccessFlagsForMethod(original.accessFlags).toList(),
+        returnType = original.returnType,
+        parameters = original.parameters(),
+        smali = smali(original)
+    )
+    return original
+}
+
 private fun installQueueAccess(queue: JamQueueAbi) {
     val manager = mutableClassDefBy(queue.managerType)
-    val enqueue = queue.enqueue.getMutableMethod()
-    val localEnqueue = enqueue.name
-    enqueue.setName("patch_jamLocalEnqueue")
-    manager.addMethod(
-        name = localEnqueue,
-        accessFlags = AccessFlags.getAccessFlagsForMethod(enqueue.accessFlags).toList(),
-        parameters = listOf(queue.command.type),
-        smali = """
+    val enqueue = wrapMethod(queue.enqueue, "patch_jamLocalEnqueue") { original ->
+        """
             invoke-static {}, $JAM_UI->enabled()Z
             move-result v0
             if-eqz v0, :local
@@ -64,10 +84,10 @@ private fun installQueueAccess(queue: JamQueueAbi) {
             if-eqz v0, :local
             return-void
             :local
-            ${queue.enqueue.invokeOpcode} {p0, p1}, $enqueue
+            ${queue.enqueue.invokeOpcode} {p0, p1}, $original
             return-void
         """
-    )
+    }
     manager.addPatchInterface(
         ACCESS,
         "patch_jamEnqueue",
@@ -204,34 +224,21 @@ private fun installDisplayAccess(
 }
 
 private fun installDisplayInterception(display: QueueDisplayAbi) {
-    val controller = mutableClassDefBy(display.type)
-    val current = display.currentIndex.getMutableMethod()
-    val currentName = current.name
-    current.setName("patch_jamLocalCurrent")
-    controller.addMethod(
-        name = currentName,
-        accessFlags = AccessFlags.getAccessFlagsForMethod(current.accessFlags).toList(),
-        returnType = "I",
-        smali = """
+    wrapMethod(display.currentIndex, "patch_jamLocalCurrent") { original ->
+        """
             iget-object v0, p0, ${display.list}
             invoke-static {v0}, $JAM_MIRROR->current(Ljava/lang/Object;)I
             move-result v0
             const/4 v1, -0x2
             if-ne v0, v1, :done
-            ${display.currentIndex.invokeOpcode} {p0}, $current
+            ${display.currentIndex.invokeOpcode} {p0}, $original
             move-result v0
             :done
             return v0
         """
-    )
-    val move = display.commitMove.getMutableMethod()
-    val moveName = move.name
-    move.setName("patch_jamLocalMove")
-    controller.addMethod(
-        name = moveName,
-        accessFlags = AccessFlags.getAccessFlagsForMethod(move.accessFlags).toList(),
-        parameters = listOf("I", "I"),
-        smali = """
+    }
+    wrapMethod(display.commitMove, "patch_jamLocalMove") { original ->
+        """
             iget-object v0, p0, ${display.list}
             invoke-static {v0, p1, p2}, $JAM_MIRROR->move(Ljava/lang/Object;II)Z
             move-result v0
@@ -240,29 +247,23 @@ private fun installDisplayInterception(display: QueueDisplayAbi) {
             iput-object v0, p0, ${display.pendingMove}
             return-void
             :local
-            ${display.commitMove.invokeOpcode} {p0, p1, p2}, $move
+            ${display.commitMove.invokeOpcode} {p0, p1, p2}, $original
             return-void
         """
-    )
+    }
 }
 
 private fun installQueueOperations(manager: MutableClass, queue: JamQueueAbi) {
-    val remove = queue.remove.getMutableMethod()
-    val removeName = remove.name
-    remove.setName("patch_jamLocalRemove")
-    manager.addMethod(
-        name = removeName,
-        accessFlags = AccessFlags.getAccessFlagsForMethod(remove.accessFlags).toList(),
-        parameters = listOf(queue.item.type),
-        smali = """
+    val remove = wrapMethod(queue.remove, "patch_jamLocalRemove") { original ->
+        """
             invoke-static {p1}, $JAM_MIRROR->remove(Ljava/lang/Object;)Z
             move-result v0
             if-nez v0, :done
-            ${queue.remove.invokeOpcode} {p0, p1}, $remove
+            ${queue.remove.invokeOpcode} {p0, p1}, $original
             :done
             return-void
         """
-    )
+    }
     manager.addPatchInterface(
         ACCESS,
         "patch_jamRemoveItem",
@@ -323,25 +324,17 @@ private fun installQueueMenu(manager: MutableClass, queue: JamQueueAbi) {
 }
 
 private fun installQueueSelection(queue: JamQueueAbi) {
-    val owner = mutableClassDefBy(queue.selection.definingClass)
-    val local = queue.selection.getMutableMethod()
-    val name = local.name
-    local.setName("patch_jamLocalSelection")
-    owner.addMethod(
-        name = name,
-        accessFlags = AccessFlags.getAccessFlagsForMethod(local.accessFlags).toList(),
-        returnType = "Z",
-        parameters = listOf(queue.item.type, "Z"),
-        smali = """
+    wrapMethod(queue.selection, "patch_jamLocalSelection") { original ->
+        """
             invoke-static {p1}, $JAM_MIRROR->selection(Ljava/lang/Object;)I
             move-result v0
             if-gez v0, :done
-            ${queue.selection.invokeOpcode} {p0, p1, p2}, $local
+            ${queue.selection.invokeOpcode} {p0, p1, p2}, $original
             move-result v0
             :done
             return v0
         """
-    )
+    }
 }
 
 private fun installQueueCallback(queue: JamQueueAbi) {
@@ -353,19 +346,15 @@ private fun installQueueCallback(queue: JamQueueAbi) {
             "invoke-static {p0}, $JAM_COMPLETION->attach(Ljava/lang/Object;)V",
         )
     }
-    installCallbackBridge(callback, queue.callback.success, queue, true)
-    installCallbackBridge(callback, queue.callback.failure, queue, false)
+    installCallbackBridge(queue.callback.success, queue, true)
+    installCallbackBridge(queue.callback.failure, queue, false)
 }
 
 private fun installCallbackBridge(
-    callback: MutableClass,
     reference: MethodReference,
     queue: JamQueueAbi,
     succeeds: Boolean,
 ) {
-    val native = reference.getMutableMethod()
-    val name = native.name
-    native.setName(if (succeeds) "patch_jamLocalSuccess" else "patch_jamLocalFailure")
     val completion = if (succeeds)
         """
             check-cast p1, ${queue.callback.responseType}
@@ -376,16 +365,13 @@ private fun installCallbackBridge(
     else
         "invoke-static {p0}, $JAM_COMPLETION->failed(Ljava/lang/Object;)V"
 
-    callback.addMethod(
-        name = name,
-        accessFlags = AccessFlags.getAccessFlagsForMethod(native.accessFlags).toList(),
-        parameters = reference.parameters(),
-        smali = """
-            ${reference.invokeOpcode} {p0, p1}, $native
+    wrapMethod(reference, if (succeeds) "patch_jamLocalSuccess" else "patch_jamLocalFailure") { original ->
+        """
+            ${reference.invokeOpcode} {p0, p1}, $original
             $completion
             return-void
         """
-    )
+    }
 }
 
 private fun installNativeQueueListAdapter(storage: QueueStorageAbi) {

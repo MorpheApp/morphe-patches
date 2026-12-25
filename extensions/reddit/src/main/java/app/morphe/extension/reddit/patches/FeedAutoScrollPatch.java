@@ -122,7 +122,7 @@ public final class FeedAutoScrollPatch {
     static void start(Context context) {
         stop();
 
-        final VisibilityFlow flow = FeedHookPatch.findOnScreenFeed();
+        VisibilityFlow flow = FeedHookPatch.findOnScreenFeed();
         if (flow == null) {
             Logger.printDebug(() -> "No feed on screen");
             return;

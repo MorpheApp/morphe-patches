@@ -33,6 +33,7 @@ import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPrefer
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.screenInfoPreferenceCategory
+import app.morphe.patches.shared.misc.settings.preference.seekBarPreference
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
@@ -62,10 +63,9 @@ val animatedArtworkPatch = patch(
                 key = "morphe_music_animated_artwork_screen",
                 sorting = Sorting.UNSORTED,
                 preferences = setOf(
-                    NonInteractivePreference(
-                        key = "morphe_music_artwork_background_brightness",
+                    seekBarPreference(
+                        "morphe_music_artwork_background_brightness",
                         summaryKey = null,
-                        tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
                         selectable = true
                     ),
                     SwitchPreference("morphe_music_glass_action_buttons", summary = true),

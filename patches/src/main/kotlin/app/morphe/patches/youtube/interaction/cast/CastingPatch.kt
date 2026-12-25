@@ -149,7 +149,7 @@ val castingPatch = patch(
         )
 
         if (!castWithoutAds) {
-            Logger.getLogger(this::class.java.name).warning(
+            Logger.getLogger(this::class.java.name).info(
                 "Cast without ads requires YouTube 21.23 or newer"
             )
             return@execute

@@ -14,12 +14,11 @@ import com.google.protobuf.CodedInputStream;
 import com.google.protobuf.CodedOutputStream;
 import com.google.protobuf.WireFormat;
 
-import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.util.Locale;
-import java.util.zip.GZIPInputStream;
-import java.util.zip.GZIPOutputStream;
+
+import app.morphe.extension.shared.utils.HashUtils;
 
 /**
  * The body of a SABR media request (VideoPlaybackAbrRequest), which the app makes for itself
@@ -43,47 +42,7 @@ public final class SabrRequestBody {
     static final int CLIENT_INFO_HL_FIELD = 21;
     static final int CLIENT_INFO_GL_FIELD = 22;
 
-    private static final int GZIP_MAGIC_FIRST_BYTE = 0x1F;
-    private static final int GZIP_MAGIC_SECOND_BYTE = 0x8B;
-
     private SabrRequestBody() {
-    }
-
-    /**
-     * The app compresses some request bodies, and then sends them with a gzip content encoding header.
-     *
-     * @return If the body is compressed with gzip.
-     */
-    static boolean isGzip(byte[] body) {
-        return body.length > 1
-                && (body[0] & 0xFF) == GZIP_MAGIC_FIRST_BYTE
-                && (body[1] & 0xFF) == GZIP_MAGIC_SECOND_BYTE;
-    }
-
-    /**
-     * @return The message of the body, decompressed if the body is compressed with gzip.
-     */
-    static byte[] readMessage(byte[] body) throws IOException {
-        return isGzip(body) ? decompress(body) : body;
-    }
-
-    private static byte[] decompress(byte[] body) throws IOException {
-        try (GZIPInputStream input = new GZIPInputStream(new ByteArrayInputStream(body))) {
-            ByteArrayOutputStream output = new ByteArrayOutputStream(body.length * 4);
-            byte[] buffer = new byte[8192];
-            for (int read; (read = input.read(buffer)) > 0; ) {
-                output.write(buffer, 0, read);
-            }
-            return output.toByteArray();
-        }
-    }
-
-    static byte[] compress(byte[] message) throws IOException {
-        ByteArrayOutputStream bytes = new ByteArrayOutputStream(message.length / 2);
-        try (GZIPOutputStream output = new GZIPOutputStream(bytes)) {
-            output.write(message);
-        }
-        return bytes.toByteArray();
     }
 
     /**
@@ -220,7 +179,7 @@ public final class SabrRequestBody {
      */
     static String describeFields(byte[] body) {
         StringBuilder builder = new StringBuilder("body bytes: ").append(body.length)
-                .append(", start: ").append(toHex(body, 0, 16))
+                .append(", start: ").append(HashUtils.toHex(body, 0, Math.min(body.length, 16)))
                 .append(", fields:");
         appendFields(builder, body, true);
         return builder.toString();
@@ -259,28 +218,7 @@ public final class SabrRequestBody {
         } catch (IOException ex) {
             builder.append(" unreadable at offset ").append(start)
                     .append(" (").append(ex.getMessage()).append("), bytes there: ")
-                    .append(toHex(message, start, 8));
+                    .append(HashUtils.toHex(message, start, Math.min(message.length, start + 8)));
         }
-    }
-
-    private static String toHex(byte[] bytes, int offset, int maxLength) {
-        StringBuilder builder = new StringBuilder();
-        final int end = Math.min(bytes.length, offset + maxLength);
-        for (int i = offset; i < end; i++) {
-            builder.append(String.format(Locale.US, "%02x", bytes[i] & 0xFF));
-        }
-        return builder.toString();
-    }
-
-    @Nullable
-    static byte[] readMessageField(byte[] message, int field) throws IOException {
-        CodedInputStream input = CodedInputStream.newInstance(message);
-        for (int tag; (tag = input.readTag()) != 0; ) {
-            if (isMessageField(tag, field)) {
-                return input.readByteArray();
-            }
-            input.skipField(tag);
-        }
-        return null;
     }
 }

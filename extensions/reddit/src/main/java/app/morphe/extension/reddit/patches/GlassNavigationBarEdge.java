@@ -135,7 +135,7 @@ final class GlassNavigationBarEdge {
     private static void drawSurfaceAndEdge(Canvas canvas, float left, float top, float width,
                                            float height, float radius, boolean dark,
                                            GlassLook look, boolean clearEdge) {
-        final GlassStrength strength = look.strength();
+        GlassStrength strength = look.strength();
         final int shinePercent = look.shinePercent();
         GlassNavigationBarShine.drawSurface(canvas, left, top, width, height, radius, dark,
                 shinePercent, look.grainPercent());

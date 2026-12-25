@@ -86,7 +86,7 @@ val disableModernHomePatch = patch(
                 }
             }
         } else {
-            return@execute Logger.getLogger(this::class.java.name).warning(
+            return@execute Logger.getLogger(this::class.java.name).info(
                 "'Disable modern home' does not work with Reddit 2026.25.0 - 2026.39.0"
             )
         }

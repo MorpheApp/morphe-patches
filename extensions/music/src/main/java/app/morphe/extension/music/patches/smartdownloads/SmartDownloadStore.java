@@ -20,8 +20,6 @@ import org.json.JSONObject;
 
 import java.io.File;
 import java.io.FileOutputStream;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -31,6 +29,9 @@ import java.util.concurrent.TimeUnit;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.utils.AtomicFiles;
+import app.morphe.extension.shared.utils.JsonUtils;
+import app.morphe.extension.shared.utils.StreamUtils;
 
 /**
  * Saves the tracks of Smart downloads, their covers, and the activity log, in the app files.
@@ -108,7 +109,7 @@ public final class SmartDownloadStore {
             return;
         }
         try {
-            String json = new String(file.readFully(), StandardCharsets.UTF_8);
+            String json = AtomicFiles.readText(file);
             if (json.isEmpty()) return;
             JSONObject root = new JSONObject(json);
             lastPersonalizationResetMs = root.optLong("lastPersonalizationResetMs", System.currentTimeMillis());
@@ -172,6 +173,15 @@ public final class SmartDownloadStore {
         ensureLoaded();
         SmartDownloadTrack track = tracks.get(videoId);
         if (track == null) return;
+        if (updateNames(track, title, artist)) saveLocked();
+    }
+
+    /**
+     * Replaces the names that are known.
+     *
+     * @return If a name changed.
+     */
+    private static boolean updateNames(SmartDownloadTrack track, @Nullable String title, @Nullable String artist) {
         boolean changed = false;
         if (title != null && !title.isBlank() && !title.equals(track.title)) {
             track.title = title;
@@ -181,15 +191,14 @@ public final class SmartDownloadStore {
             track.artist = artist;
             changed = true;
         }
-        if (changed) saveLocked();
+        return changed;
     }
 
     public synchronized SmartDownloadTrack recordValidPlay(String videoId, final long nowMs,
                                                            @Nullable String title, @Nullable String artist) {
         ensureLoaded();
         SmartDownloadTrack track = getOrCreateLocked(videoId, nowMs);
-        if (title != null && !title.isBlank()) track.title = title;
-        if (artist != null && !artist.isBlank()) track.artist = artist;
+        updateNames(track, title, artist);
 
         final long dayEpoch = nowMs / TimeUnit.DAYS.toMillis(1L);
         if (track.lastActiveDayEpoch != dayEpoch) {
@@ -208,8 +217,7 @@ public final class SmartDownloadStore {
                                                        @Nullable String title, @Nullable String artist) {
         ensureLoaded();
         SmartDownloadTrack track = getOrCreateLocked(videoId, nowMs);
-        if (title != null && !title.isBlank()) track.title = title;
-        if (artist != null && !artist.isBlank()) track.artist = artist;
+        updateNames(track, title, artist);
         track.isLiked = liked;
         if (liked) track.isExcluded = false;
         track.recommendationScore = SmartScoringEngine.computeRecommendationScore(track, nowMs);
@@ -309,8 +317,7 @@ public final class SmartDownloadStore {
     public synchronized boolean togglePin(String videoId, @Nullable String title, @Nullable String artist) {
         ensureLoaded();
         SmartDownloadTrack track = getOrCreateLocked(videoId, System.currentTimeMillis());
-        if (title != null && !title.isBlank()) track.title = title;
-        if (artist != null && !artist.isBlank()) track.artist = artist;
+        updateNames(track, title, artist);
         track.isPinned = !track.isPinned;
         saveLocked();
         return track.isPinned;
@@ -437,7 +444,7 @@ public final class SmartDownloadStore {
             JSONObject root = buildIndexJsonLocked();
             root.put("schemaVersion", BACKUP_SCHEMA_VERSION);
             root.put("exportedAtMs", System.currentTimeMillis());
-            Files.write(dst.toPath(), root.toString(BACKUP_JSON_INDENT).getBytes(StandardCharsets.UTF_8));
+            StreamUtils.writeText(dst, root.toString(BACKUP_JSON_INDENT));
             return dst.getAbsolutePath();
         } catch (Exception ex) {
             Logger.printException(() -> "SmartDownloadStore: exportBackup failed", ex);
@@ -451,7 +458,7 @@ public final class SmartDownloadStore {
         File src = backupFile();
         if (src == null || !src.exists()) return null;
         try {
-            String raw = new String(Files.readAllBytes(src.toPath()), StandardCharsets.UTF_8);
+            String raw = StreamUtils.readText(src);
             if (raw.isBlank()) return null;
             JSONObject root = new JSONObject(raw);
             JSONArray array = root.optJSONArray("tracks");
@@ -460,9 +467,8 @@ public final class SmartDownloadStore {
             final long now = System.currentTimeMillis();
             int restored = 0;
             List<String> requeue = new ArrayList<>();
-            for (int i = 0; i < array.length(); i++) {
-                JSONObject obj = array.optJSONObject(i);
-                if (obj == null || !obj.has("videoId")) continue;
+            for (JSONObject obj : JsonUtils.objects(array)) {
+                if (!obj.has("videoId")) continue;
                 SmartDownloadTrack incoming = SmartDownloadTrack.fromJson(obj);
                 if (incoming.videoId.isEmpty()) continue;
 
@@ -540,14 +546,9 @@ public final class SmartDownloadStore {
     private void saveLocked() {
         AtomicFile file = indexFile();
         if (file == null) return;
-        FileOutputStream out = null;
         try {
-            byte[] json = buildIndexJsonLocked().toString().getBytes(StandardCharsets.UTF_8);
-            out = file.startWrite();
-            out.write(json);
-            file.finishWrite(out);
+            AtomicFiles.writeText(file, buildIndexJsonLocked().toString());
         } catch (Exception ex) {
-            if (out != null) file.failWrite(out);
             Logger.printException(() -> "saveLocked failure", ex);
         }
     }

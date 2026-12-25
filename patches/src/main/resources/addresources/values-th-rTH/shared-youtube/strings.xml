@@ -124,6 +124,8 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_summary">"แก้ไขปัญหาการเล่นวิดีโอสำหรับผู้ใช้ส่วนใหญ่ โดยการขอสตรีมวิดีโอที่เข้ากันได้
 
 หากคุณเป็นผู้ใช้ YouTube Premium การตั้งค่านี้อาจไม่จำเป็น"</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_spoof_video_streams_unavailable_summary">หากต้องการใช้ฟีเจอร์นี้ ให้ปิด \'การจำลองสตรีมของ Morphe MicroG\'</string>
   <string name="morphe_spoof_video_streams_ai_hint">แก้ไขวิดีโอที่เล่นไม่ได้, โหลดหรือบัฟเฟอร์ค้าง, หรือแสดงข้อผิดพลาดในการเล่น หรือ \'ไม่มีเนื้อหาที่พร้อมใช้งาน\'</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">ไม่สามารถดึงข้อมูลไคลเอ็นต์ทั้งหมดได้</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
@@ -186,23 +188,24 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_failed">สคริปต์เล็ตของหน้าเว็บไซต์ล้มเหลว: %s</string>
+  <string name="morphe_spoof_video_streams_website_unusual_traffic">Google บล็อกหน้าเว็บไคลเอนต์เนื่องจากมีการรับส่งข้อมูลที่ผิดปกติ (google.com/sorry) นี่ไม่ใช่การตรวจสอบบอทของ YouTube กำลังใช้ไคลเอนต์อื่น</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">การลงชื่อเข้าใช้ \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' ต้องมีการลงชื่อเข้าใช้แยกต่างหาก แตะที่นี่เพื่อดำเนินการต่อ</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">ลงชื่อเข้าใช้ \'Android VR\' อยู่ในขณะนี้</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">เปลี่ยน \'ไคลเอ็นต์เริ่มต้น\' เป็น \'Android VR\' เพื่อใช้งานคุณสมบัตินี้</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"ควบคุมโดย MicroG-RE
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"ควบคุมโดย MicroG
 
-หากต้องการใช้ขั้นตอนการลงชื่อเข้าใช้แบบเดิม ให้ปิดใช้งาน 'ลงชื่อเข้าใช้แอป Google'"</string>
+หากต้องการใช้ขั้นตอนการลงชื่อเข้าใช้แบบเก่า ให้ปิดการใช้งาน \"ลงชื่อเข้าใช้แอป Google\""</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">ลงชื่อเข้าใช้ \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"การลงชื่อเข้าใช้ 'Android VR' สามารถช่วยแก้ปัญหาการเล่นกลับสำหรับผู้ใช้บางรายได้
 
 หากต้องการลงชื่อเข้าใช้ ให้กดดำเนินการต่อด้านล่าง"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">ออกจากระบบ</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">คำแนะนำ</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"รหัสเปิดใช้งาน: %s
 
 1. กด 'เปิดเว็บไซต์' ด้านล่างเพื่อเปิดเว็บไซต์ 'เชื่อมต่ออุปกรณ์'
@@ -367,29 +370,18 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- interaction.dialog.removeViewerDiscretionDialogPatch -->
   <string name="morphe_remove_viewer_discretion_dialog_title">ลบกล่องโต้ตอบการพิจารณาของผู้ชม</string>
   <string name="morphe_remove_viewer_discretion_dialog_summary">ตัวเลือกนี้ไม่ได้ข้ามข้อจำกัดอายุ แค่ยอมรับอายุโดยอัตโนมัติ</string>
-  <!-- misc.potoken.poTokenProviderPatch -->
-  <string name="morphe_potoken_provider_screen_title">ผู้ให้บริการ PoToken</string>
-  <string name="morphe_potoken_provider_screen_summary">กำหนดค่าผู้ให้บริการ PoToken เพื่อป้องกันปัญหาในการเล่น</string>
-  <string name="morphe_external_potoken_provider_title">ผู้ให้บริการ PoToken ภายนอก</string>
-  <string name="morphe_external_potoken_provider_summary">"แก้ไขปัญหาการเล่นวิดีโอเมื่อใช้ตัวสร้าง PoToken ภายนอก (ทดลอง)
-
-หากคุณเป็นผู้ใช้ YouTube Premium การตั้งค่านี้อาจไม่จำเป็น"</string>
-  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
-         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_unavailable_summary">"แก้ไขปัญหาการเล่นวิดีโอเมื่อใช้ตัวสร้าง PoToken ภายนอก (ทดลอง)
-
-หากต้องการใช้ฟีเจอร์นี้ ให้ปิด 'ปลอมแปลงสตรีมวิดีโอ'"</string>
-  <string name="morphe_external_potoken_provider_user_dialog_message">หากไม่ได้ผล ให้ลองบังคับปิด MicroG</string>
-  <string name="morphe_external_potoken_provider_settings_summary">เปิดการตั้งค่า PotHelper</string>
-  <string name="morphe_external_potoken_provider_about_summary">"ฟีเจอร์นี้ยังอยู่ระหว่างการพัฒนาและอาจใช้งานไม่ได้ในขณะนี้
-
-แตะที่นี่เพื่อดาวน์โหลด PotHelper"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper ใช้งานไม่ได้อีกต่อไป</string>
+  <!-- misc.spoof.microGStreamSpoofingPatch -->
+  <string name="morphe_microg_stream_spoofing_title">การจำลองสตรีมของ Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_entry_1">ปิดใช้งาน</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">การปลอมแปลงท้องถิ่นของ Morphe MicroG (แนะนำ)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">การปลอมแปลง API ของ Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_unsupported_toast">กรุณาอัปเดต MicroG เวอร์ชันที่ติดตั้งไม่รองรับการจำลองสตรีม</string>
+  <string name="morphe_microg_stream_spoofing_dialog_title">การจำลองสตรีมของ Morphe MicroG ไม่ทำงาน</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_expired_dialog_message">"โทเค็นที่ฝังอยู่ใน PotHelper เวอร์ชันนี้ใช้งานไม่ได้อีกต่อไป
+  <string name="morphe_microg_stream_spoofing_dialog_message">"Morphe MicroG ไม่สามารถรับข้อมูลที่จำเป็นสำหรับการเล่นวิดีโอ
 
-เปิดใช้ 'ปลอมแปลงสตรีมวิดีโอ' เพื่อแก้ไขการเล่น"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">เปิดใช้</string>
+เปิด 'จำลองวิดีโอสตรีม' เพื่อแก้ไขการเล่น"</string>
+  <string name="morphe_microg_stream_spoofing_dialog_turn_on">เปิด</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">ปลอมแปลงเวอร์ชันแอป</string>
   <string name="morphe_spoof_app_version_ai_hint">นำรูปลักษณ์และเลย์เอาต์แบบเก่าของแอปกลับมาใช้</string>

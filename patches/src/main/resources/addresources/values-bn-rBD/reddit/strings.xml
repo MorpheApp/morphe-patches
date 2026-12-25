@@ -377,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">\'People also search for\' সেকশনটি হাইড করুন</string>
   <string name="morphe_hide_people_also_search_for_section_summary">সার্চ রেজাল্ট থেকে \'People also search for\' সেকশনটি হাইড করে</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">পিন করা পোস্টগুলো লুকান</string>
+  <string name="morphe_hide_pinned_posts_summary">Subreddit ফিডগুলোতে পিন করা পোস্টগুলো লুকায়</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">ভিডিও প্লেব্যাকের গতি</string>
   <string name="morphe_video_playback_speed_controls_summary">ফুল-স্ক্রিন ভিডিও প্লেয়ারে Reddit-এর প্লেব্যাক স্পিড কন্ট্রোল (০.৫× থেকে ২×) যোগ করে</string>
@@ -401,6 +404,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_feed_post_subreddit_icon_summary">ফিডগুলির পোস্টের হেডারে subreddit আইকনটি হাইড করে</string>
   <string name="morphe_hide_feed_post_mod_badge_title">ফিডগুলিতে মড ব্যাজগুলো হাইড করুন</string>
   <string name="morphe_hide_feed_post_mod_badge_summary">ফিডগুলির পোস্টের হেডারে মডারেটর এবং অ্যাডমিন ব্যাজগুলো হাইড করে</string>
+  <string name="morphe_hide_feed_post_menu_button_title">ফিডগুলিতে মেনু বোতামগুলি হাইড করুন</string>
+  <string name="morphe_hide_feed_post_menu_button_summary">ফিডগুলোর পোস্টের মেনু বোতাম (তিনটি ডট) হাইড করে। ওপেন করা পোস্টগুলোতে এখনও তাদের মেনু বোতাম দেখায়</string>
   <string name="morphe_hide_feed_post_header_title">subreddit ফিড-এ পোস্ট হেডার হাইড করুন</string>
   <string name="morphe_hide_feed_post_header_summary">subreddit ফিড-এর মতো যেসব পোস্টে লেখকের নাম থাকে, সেগুলোর মেনু বাটনসহ সম্পূর্ণ হেডার হাইড করে</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
@@ -454,6 +459,9 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">স্ক্রিনশট পপআপ নিষ্ক্রিয় করুন</string>
   <string name="morphe_disable_screenshot_popup_summary">স্ক্রিনশট নেওয়ার সময় যে পপআপটি দেখা যায় সেটি নিষ্ক্রিয় করা হয়েছে</string>
+  <!-- layout.search.hideSearchBarLogoPatch -->
+  <string name="morphe_hide_search_bar_logo_title">সার্চ বারের লোগো লুকান</string>
+  <string name="morphe_hide_search_bar_logo_summary">সার্চ বারের Reddit লোগোটি লুকায়</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Custom Feeds-কে আলাদা সারি হিসেবে দেখান</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Custom Feeds-কে Communities থেকে সরিয়ে Favorites-এর উপরের নিজস্ব সারিতে নিয়ে যায়</string>
@@ -469,6 +477,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">\'Reddit Pro\' শেল্ফ লুকান</string>
   <string name="morphe_hide_resources_shelf_title">রিসোর্স শেল্ফ লুকান</string>
   <string name="morphe_hide_start_a_community_shelf_title">\'একটি কমিউনিটি শুরু করুন\' শেল্ফ লুকান</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">সম্প্রতি ভিজিট করা কমিউনিটির সীমা</string>
+  <string name="morphe_recently_visited_limit_summary">কয়টি কমিউনিটি রাখতে চান তা বেছে নিন (%1$s–%2$s)। আপনি যদি সীমা কমিয়ে দেন, তবে আপনি যখন পরবর্তীবার কোনো কমিউনিটি ভিজিট করবেন তখন Reddit পুরনো এন্ট্রিগুলো মুছে ফেলবে</string>
+  <string name="morphe_recently_visited_limit_invalid">%1$s থেকে %2$s এর মধ্যে একটি পূর্ণসংখ্যা লিখুন</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Morphe সেটিংস দেখান</string>
   <string name="morphe_settings_in_sidebar_summary">সাইডবারের শীর্ষে Morphe সেটিংস দেখায়</string>

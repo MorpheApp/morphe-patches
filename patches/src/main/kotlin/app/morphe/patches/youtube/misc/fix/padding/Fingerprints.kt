@@ -111,6 +111,23 @@ internal object FeedListPaddingFingerprint : Fingerprint(
 )
 
 /**
+ * 21.30+ Creates the list of a page. The feature flag gives the list one padding for the navigation bar
+ * and the filter bar together.
+ */
+internal object PageListCreationFingerprint : Fingerprint(
+    filters = listOf(
+        literal(45708229L),
+        // If the page has no room for the navigation bar.
+        opcode(Opcode.IF_NEZ, location = MatchAfterWithin(30)),
+        methodCall(
+            definingClass = "Landroid/support/v7/widget/RecyclerView;",
+            name = "addOnAttachStateChangeListener",
+            location = MatchAfterWithin(40)
+        )
+    )
+)
+
+/**
  * Sets the bottom padding of the list of the search results page, laid out behind the navigation bar,
  * to the navigation bar height plus the bottom window inset, once the window insets are known.
  */

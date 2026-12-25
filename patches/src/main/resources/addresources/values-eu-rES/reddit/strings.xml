@@ -377,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Ezkutatu \'Jendeak honi ere bilatzen du\' atala</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Bilaketa emaitzetako \'Jendeak honi ere bilatzen du\' atala ezkutatzen du</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">Ezkutatu finkatutako postak</string>
+  <string name="morphe_hide_pinned_posts_summary">Ezkutatzen ditu subreddit feed-etako finkatutako postak</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">Bideoaren erreprodukzio abiadura</string>
   <string name="morphe_video_playback_speed_controls_summary">Reddit-en erreprodukzio abiadura kontrolak (0,5x eta 2x arte) gehitzen ditu pantaila osoko bideo reproduktzaileari</string>
@@ -401,6 +404,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_feed_post_subreddit_icon_summary">Feed-etan, postuen goiburuan subreddit-en ikonoa ezkutatzen du</string>
   <string name="morphe_hide_feed_post_mod_badge_title">Ezkutatu mod-insigniak feed-etan</string>
   <string name="morphe_hide_feed_post_mod_badge_summary">Feed-etan, postuen goiburuan moderadore eta administratzaile insigniak ezkutatzen ditu</string>
+  <string name="morphe_hide_feed_post_menu_button_title">Ezkutatu feed-eko menu botoiak</string>
+  <string name="morphe_hide_feed_post_menu_button_summary">Feed-eko postuen menu botoia (hiru puntua) ezkutatzen du. Irekitako postuek oraindik erakutsi beharko dute beren menu botoia</string>
   <string name="morphe_hide_feed_post_header_title">Ezkutatu postuaren goiburua subreddit feed-etan</string>
   <string name="morphe_hide_feed_post_header_summary">Postuen goiburua osoa ezkutatzen du, menu-botona barne, egitasuna erakutsi duten postuetan, subreddit feed-etan bezalakoetan</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
@@ -454,6 +459,9 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Desaktibu pantaila-argazkiaren popup-a</string>
   <string name="morphe_disable_screenshot_popup_summary">Pantaila-argazkia egitean agertzen den popup-a desaktibatzen du</string>
+  <!-- layout.search.hideSearchBarLogoPatch -->
+  <string name="morphe_hide_search_bar_logo_title">Ezkutatu bilaketa-barrari logotipoa</string>
+  <string name="morphe_hide_search_bar_logo_summary">Bilaketa-barran dagoen Reddit logotipoa ezkutatzen du</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Erakutsi Feed Pertsonalizatuak lerro propio gisa</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Feed Pertsonalizatuak Komunitateetatik Favoritesren gaineko lerro propio batera lekuko</string>
@@ -469,6 +477,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">Ezkututu \'Reddit Pro\' estantea</string>
   <string name="morphe_hide_resources_shelf_title">Ezkutatu Baliabideak estantea</string>
   <string name="morphe_hide_start_a_community_shelf_title">Ezkutatu \"Komunitate bat hasi\" atala</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">Berriki bisitatutako komunitateen limitea</string>
+  <string name="morphe_recently_visited_limit_summary">Aukeratu zenbat komunitate gordetzeko (%1$s–%2$s). Limitea jaitsi إذا, Reddit-ek sarrerak zaharrenak ezabatuko ditu hurrengo bisitan</string>
+  <string name="morphe_recently_visited_limit_invalid">Sartu %1$s eta %2$s arteko zenbaki oso bat</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Erakutsi Morphe ezarpenak</string>
   <string name="morphe_settings_in_sidebar_summary">Erakutsi Morphe ezarpenak barra lateralaren goialdean</string>

@@ -9,6 +9,11 @@
 
 package app.morphe.extension.youtube.patches;
 
+import android.app.Activity;
+import android.app.Application;
+import android.os.SystemClock;
+
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.google.protobuf.ByteString;
@@ -25,6 +30,7 @@ import java.util.Set;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.Offline.ButtonCommand;
 import app.morphe.extension.shared.innertube.Offline.DownloadButtonColor;
 import app.morphe.extension.shared.innertube.Offline.DownloadButtonLayout;
@@ -47,6 +53,7 @@ import app.morphe.extension.shared.patches.BaseInAppDownloadsPatch;
 import app.morphe.extension.shared.patches.DownloadMode;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.preference.ExternalDownloaderPreference.ExternalDownloaderAvailability;
+import app.morphe.extension.shared.utils.ActivityLifecycleAdapter;
 import app.morphe.extension.youtube.patches.utils.EntityKeys;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
@@ -106,10 +113,11 @@ public final class InAppDownloadsPatch extends BaseInAppDownloadsPatch {
      * <p>
      * Called for every command the app resolves.
      * The Download button asks the server which download action to take, and the server answers
-     * with the Premium upsell. Instead, the video is saved directly.
+     * with the Premium upsell, or with the qualities of the server for a playlist of a Premium account.
+     * Instead, the video or the playlist is saved directly, with every quality.
      *
      * @param command Command that is resolved.
-     * @return A command that saves the video, or null to keep the original.
+     * @return A command that saves the video or the playlist, or null to keep the original.
      */
     @Nullable
     public static byte[] replaceDownloadActionCommand(@Nullable MessageLite command) {
@@ -124,9 +132,13 @@ public final class InAppDownloadsPatch extends BaseInAppDownloadsPatch {
                 return null;
             }
 
-            // Playlists are saved with their own endpoint, which is left as it is.
             OfflineDownloadAction downloadAction = downloadActionCommand.getDownloadAction();
             String videoId = downloadAction.getVideoId();
+            String playlistId = downloadAction.getPlaylistId();
+            if (videoId.isEmpty() && !playlistId.isEmpty()) {
+                Logger.printDebug(() -> "Replacing download action with saving the playlist: " + playlistId);
+                return savePlaylistCommand(playlistId).toByteArray();
+            }
             if (videoId.isEmpty() || downloadAction.hasPlaylistId()) {
                 return null;
             }
@@ -386,6 +398,195 @@ public final class InAppDownloadsPatch extends BaseInAppDownloadsPatch {
     }
 
     /**
+     * Injection point.
+     * <p>
+     * Called when a playlist that is already saved is saved again, which the app ignores.
+     * Videos that were added to the playlist since are only saved when the server tells the app to.
+     *
+     * @return If the saved playlist is updated, and the videos that are not saved yet are saved.
+     */
+    public static boolean refreshSavedPlaylist(String playlistId) {
+        if (!isInAppDownloadMode()) {
+            return false;
+        }
+        Logger.printDebug(() -> "Updating saved playlist: " + playlistId);
+        return true;
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Called when a saved playlist is synced, for the videos that were added to the playlist since,
+     * such as from another device.
+     *
+     * @param mode 0 saves the added videos, but only if all other videos of the playlist are saved.
+     *             1 adds the videos to the saved playlist without saving them.
+     *             2 saves all videos of the playlist that are not saved.
+     */
+    @Nullable
+    public static Integer getPlaylistSyncMode(Object playlistId, @Nullable Integer mode) {
+        if (mode == null || !isInAppDownloadMode()) {
+            return mode;
+        }
+        Logger.printDebug(() -> "Saving videos added to playlist: " + playlistId + " original mode: " + mode);
+        return 2;
+    }
+
+    /**
+     * Implemented by the app classes that schedule the checks of the saved playlists.
+     */
+    public interface PlaylistsCheck {
+        /**
+         * Checks the saved playlists now, and syncs them.
+         * The app sends no request if no playlist is saved, and waits for a network if offline,
+         * or for Wi-Fi if videos are only downloaded over Wi-Fi.
+         *
+         * @param accountId Identity of the account the playlists are saved for.
+         */
+        void patch_checkPlaylistsNow(String accountId);
+    }
+
+    /**
+     * Start of the browse id of a playlist page, before the playlist id.
+     */
+    private static final String PLAYLIST_BROWSE_ID_PREFIX = "VL";
+
+    /**
+     * Minimum time between two checks of the saved playlists when the app is opened.
+     */
+    private static final long APP_OPENED_CHECK_INTERVAL_MILLISECONDS = 15 * 60 * 1000;
+
+    /**
+     * Minimum time between two checks of the saved playlists when a playlist page is opened.
+     */
+    private static final long PLAYLIST_OPENED_CHECK_INTERVAL_MILLISECONDS = 2 * 60 * 1000;
+
+    private static final Application.ActivityLifecycleCallbacks PLAYLISTS_CHECK_LIFECYCLE =
+            new ActivityLifecycleAdapter() {
+                @Override
+                public void onActivityStarted(@NonNull Activity activity) {
+                    checkSavedPlaylists(APP_OPENED_CHECK_INTERVAL_MILLISECONDS);
+                }
+            };
+
+    private static boolean playlistsCheckLifecycleRegistered;
+
+    @Nullable
+    private static PlaylistsCheck playlistsCheck;
+
+    /**
+     * Account of {@link #playlistsCheck}.
+     */
+    private static String playlistsCheckAccountId = "";
+
+    /**
+     * Time since boot of the last check, or 0 if the playlists of the account are not checked yet.
+     */
+    private static long lastPlaylistsCheckTime;
+
+    /**
+     * If the next check syncs all saved playlists.
+     */
+    private static volatile boolean syncAllPlaylists;
+
+    /**
+     * Injection point.
+     * <p>
+     * Called when the saved videos of an account are loaded, such as after the app starts or the account changes.
+     *
+     * @param check Class of the app that implements {@link PlaylistsCheck}.
+     */
+    public static void setPlaylistsCheck(Object check, String accountId) {
+        try {
+            synchronized (PLAYLISTS_CHECK_LIFECYCLE) {
+                playlistsCheck = (PlaylistsCheck) check;
+                playlistsCheckAccountId = accountId;
+                lastPlaylistsCheckTime = 0;
+            }
+            if (!isInAppDownloadMode()) {
+                return;
+            }
+
+            Utils.runOnMainThreadNowOrLater(() -> {
+                if (!playlistsCheckLifecycleRegistered) {
+                    playlistsCheckLifecycleRegistered = true;
+                    ((Application) Utils.getContext().getApplicationContext())
+                            .registerActivityLifecycleCallbacks(PLAYLISTS_CHECK_LIFECYCLE);
+                }
+                // Not checked if the app is started in the background, such as for a notification.
+                if (Utils.getActivity() != null) {
+                    checkSavedPlaylists(APP_OPENED_CHECK_INTERVAL_MILLISECONDS);
+                }
+            });
+        } catch (Exception ex) {
+            Logger.printException(() -> "setPlaylistsCheck failure", ex);
+        }
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Called when the saved playlists are checked. The server can answer that a playlist did not change
+     * even if videos were added to it, so the answer is not used for the checks of this class.
+     * The app then loads all saved playlists, and only saves the videos that are not saved yet.
+     *
+     * @param original If all saved playlists are synced, and not only the playlists that changed for the server.
+     */
+    public static boolean syncAllPlaylists(boolean original) {
+        if (!syncAllPlaylists) {
+            return original;
+        }
+        syncAllPlaylists = false;
+        return true;
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Called when a page is opened or shown again.
+     */
+    public static void onBrowsePageShown(@Nullable String browseId) {
+        if (browseId != null && browseId.startsWith(PLAYLIST_BROWSE_ID_PREFIX)) {
+            checkSavedPlaylists(PLAYLIST_OPENED_CHECK_INTERVAL_MILLISECONDS);
+        }
+    }
+
+    /**
+     * The app only syncs a saved playlist after it's changed in the app, or after an interval of the server,
+     * so videos that were added outside the app, such as on the website, would not be saved for hours.
+     *
+     * @param minimumInterval Minimum time since the last check, in milliseconds.
+     */
+    private static void checkSavedPlaylists(long minimumInterval) {
+        if (!isInAppDownloadMode()) {
+            return;
+        }
+
+        PlaylistsCheck check;
+        String accountId;
+        synchronized (PLAYLISTS_CHECK_LIFECYCLE) {
+            final long now = SystemClock.elapsedRealtime();
+            if (playlistsCheck == null
+                    || (lastPlaylistsCheckTime != 0 && now - lastPlaylistsCheckTime < minimumInterval)) {
+                return;
+            }
+            lastPlaylistsCheckTime = now;
+            check = playlistsCheck;
+            accountId = playlistsCheckAccountId;
+        }
+
+        Utils.runOnBackgroundThread(() -> {
+            try {
+                Logger.printDebug(() -> "Checking saved playlists for changes");
+                syncAllPlaylists = true;
+                check.patch_checkPlaylistsNow(accountId);
+            } catch (Exception ex) {
+                Logger.printException(() -> "checkSavedPlaylists failure", ex);
+            }
+        });
+    }
+
+    /**
      * Implemented by the app class that loads the player response of saved videos.
      */
     public interface OfflinePlaybackWorker {
@@ -490,18 +691,25 @@ public final class InAppDownloadsPatch extends BaseInAppDownloadsPatch {
     }
 
     /**
+     * @return A command that saves the playlist with every quality, or removes it if it's saved.
+     */
+    private static OfflineCommand savePlaylistCommand(String playlistId) {
+        List<OfflineFormat> formats = mergeMissingFormatTypes(List.of(), FORMAT_TYPES, FORMAT_LABELS);
+        return OfflineCommand.newBuilder()
+                .setOfflinePlaylistEndpoint(OfflinePlaylistEndpoint.newBuilder()
+                        .setPlaylistId(playlistId)
+                        .setAction(OfflinePlaylistAction.OFFLINE_PLAYLIST_ACTION_INFER_AUTOMATICALLY)
+                        .setOfflineability(offlineability(formats == null ? List.of() : formats)))
+                .build();
+    }
+
+    /**
      * @return The Download button the server gives to the playlist page header of Premium accounts,
      *         which saves the playlist or removes it if it's saved.
      */
     private static FlexibleAction playlistDownloadButton(String playlistId) {
         Logger.printDebug(() -> "Adding download button to playlist: " + playlistId);
 
-        List<OfflineFormat> formats = mergeMissingFormatTypes(List.of(), FORMAT_TYPES, FORMAT_LABELS);
-        OfflinePlaylistEndpoint endpoint = OfflinePlaylistEndpoint.newBuilder()
-                .setPlaylistId(playlistId)
-                .setAction(OfflinePlaylistAction.OFFLINE_PLAYLIST_ACTION_INFER_AUTOMATICALLY)
-                .setOfflineability(offlineability(formats == null ? List.of() : formats))
-                .build();
         // Texts of the app, which all supported app versions have.
         String downloadableText = ResourceUtils.getString("accessibility_playlist_download");
         String inProgressText = ResourceUtils.getString("offline_button_progress_text");
@@ -528,8 +736,7 @@ public final class InAppDownloadsPatch extends BaseInAppDownloadsPatch {
                 .setTextColor(DownloadButtonColor.DOWNLOAD_BUTTON_COLOR_PLAYLIST_HEADER)
                 .setButtonSize(DownloadButtonSize.DOWNLOAD_BUTTON_SIZE_DEFAULT)
                 .setButtonStyle(DownloadButtonStyle.DOWNLOAD_BUTTON_STYLE_OVERLAY)
-                .setOnTapCommand(ButtonCommand.newBuilder().setInnertubeCommand(
-                        OfflineCommand.newBuilder().setOfflinePlaylistEndpoint(endpoint)))
+                .setOnTapCommand(ButtonCommand.newBuilder().setInnertubeCommand(savePlaylistCommand(playlistId)))
                 .setIdentifier(PLAYLIST_DOWNLOAD_BUTTON_IDENTIFIER)
                 .build();
         return FlexibleAction.newBuilder().setDownloadButtonViewModel(button).build();

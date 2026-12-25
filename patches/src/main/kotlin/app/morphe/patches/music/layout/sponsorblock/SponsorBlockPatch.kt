@@ -16,8 +16,7 @@ import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.all.misc.resources.addAppResources
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.music.interaction.downloads.MusicOfflineVideoEndpointFingerprint
-import app.morphe.patches.music.interaction.downloads.MusicRemoveOfflineTrackActionFingerprint
-import app.morphe.patches.music.interaction.downloads.MusicRemoveOfflineTrackFingerprint
+import app.morphe.patches.music.interaction.downloads.hookOfflineVideoRemoved
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
@@ -26,6 +25,7 @@ import app.morphe.patches.music.video.information.musicVideoIdHook
 import app.morphe.patches.music.video.information.musicVideoInformationPatch
 import app.morphe.patches.music.video.information.musicVideoTimeHook
 import app.morphe.patches.music.video.information.onMusicCreateHook
+import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
@@ -113,21 +113,12 @@ val musicSponsorBlockPatch = patch(
         }
 
         // Remove the segments of songs and videos that are removed from the downloads.
-        val offlineVideoRemovedHook = "invoke-static { p1 }, " +
-                "$EXTENSION_SEGMENT_PLAYBACK_CONTROLLER_CLASS->offlineVideoRemoved(Ljava/lang/String;)V"
-
-        MusicRemoveOfflineTrackFingerprint.method.addInstruction(0, offlineVideoRemovedHook)
-
-        MusicRemoveOfflineTrackActionFingerprint.let {
-            it.method.addInstructionsAtControlFlowLabel(
-                it.instructionMatches.first().index + 1,
-                offlineVideoRemovedHook
-            )
-        }
+        hookOfflineVideoRemoved("$EXTENSION_SEGMENT_PLAYBACK_CONTROLLER_CLASS->offlineVideoRemoved(Ljava/lang/String;)V")
 
         PreferenceScreen.SPONSORBLOCK.addPreferences(
             SwitchPreference("morphe_sb_enabled", summary = true),
             SwitchPreference("morphe_sb_toast_on_skip", titleKey = "morphe_toast_on_skip_title", summary = true),
+            ListPreference(key = "morphe_sb_toast_on_skip_duration"),
 
             PreferenceCategory(
                 key = "morphe_sb_diff_segments",

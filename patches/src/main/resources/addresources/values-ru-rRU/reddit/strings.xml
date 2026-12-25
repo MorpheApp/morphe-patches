@@ -377,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Скрыть раздел \"Люди также ищут\"</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Скрывает раздел \"Люди также ищут\" из результатов поиска</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">Скрыть закреплённые публикации</string>
+  <string name="morphe_hide_pinned_posts_summary">Скрывает закреплённые публикации в лентах сабреддитов</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">Скорость воспроизведения видео</string>
   <string name="morphe_video_playback_speed_controls_summary">Добавляет элементы управления скоростью воспроизведения Reddit (от 0.5× до 2×) в полноэкранный видеопроигрыватель</string>
@@ -401,6 +404,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_feed_post_subreddit_icon_summary">Скрывает значок сабреддита в заголовках постов в лентах</string>
   <string name="morphe_hide_feed_post_mod_badge_title">Скрыть значки модераторов в лентах новостей</string>
   <string name="morphe_hide_feed_post_mod_badge_summary">Скрывает значки модераторов и администраторов в заголовке постов в лентах новостей</string>
+  <string name="morphe_hide_feed_post_menu_button_title">Скрыть кнопки меню в лентах</string>
+  <string name="morphe_hide_feed_post_menu_button_summary">Скрывает кнопку меню (три точки) постов в лентах. В открытых постах кнопка меню по-прежнему отображается</string>
   <string name="morphe_hide_feed_post_header_title">Скрыть заголовок поста в лентах сабреддитов</string>
   <string name="morphe_hide_feed_post_header_summary">Скрывает весь заголовок, включая кнопку меню, в постах, где отображается автор, например, в лентах сабреддитов</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
@@ -454,6 +459,9 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Отключить всплывающее окно снимка экрана</string>
   <string name="morphe_disable_screenshot_popup_summary">Отключает всплывающее окно, которое появляется при создании снимка экрана</string>
+  <!-- layout.search.hideSearchBarLogoPatch -->
+  <string name="morphe_hide_search_bar_logo_title">Скрыть логотип в строке поиска</string>
+  <string name="morphe_hide_search_bar_logo_summary">Скрывает логотип Reddit в строке поиска</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Показывать пользовательские ленты отдельной строкой</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Переносит пользовательские ленты из раздела \"Сообщества\" в отдельную строку над \"Избранным\"</string>
@@ -469,6 +477,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">Скрыть раздел \"Reddit Pro\"</string>
   <string name="morphe_hide_resources_shelf_title">Скрыть раздел \"Ресурсы\"</string>
   <string name="morphe_hide_start_a_community_shelf_title">Скрыть раздел \"Создать сообщество\"</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">Лимит недавно посещённых сообществ</string>
+  <string name="morphe_recently_visited_limit_summary">Выберите количество сообществ для сохранения (%1$s–%2$s). Если вы уменьшите лимит, Reddit удалит более старые записи при следующем посещении сообщества</string>
+  <string name="morphe_recently_visited_limit_invalid">Введите целое число от %1$s до %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Показать настройки Morphe</string>
   <string name="morphe_settings_in_sidebar_summary">Показывает настройки Morphe в верхней части боковой панели</string>

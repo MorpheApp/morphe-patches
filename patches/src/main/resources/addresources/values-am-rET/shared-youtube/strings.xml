@@ -124,6 +124,8 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_summary">"ተስማሚ የቪዲዮ ስትሪም በመጠየቅ ለአብዛኛዎቹ ተጠቃሚዎች የቪዲዮ ማጫወቻ ችግሮችን ይፈታል።
 
 የ YouTube Premium ተጠቃሚ ከሆኑ ይህ ቅንብር ላይፈለግ ይችላል"</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_spoof_video_streams_unavailable_summary">ይህን ባህሪ ለመጠቀም \'Morphe MicroG stream spoofing\'ን ያጥፉ</string>
   <string name="morphe_spoof_video_streams_ai_hint">የማይሰሩን፣ ሁልጊዜ የሚጫኑን ወይም የድግግሞሽ ስህተት ወይም \'ይዘቱ አይገኝም\' የሚሉትን ቪዲዮዎች ያስተካክላል</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">ምንም ዓይነት የደንበኛ ስትሪሞች ማግኘት አልተቻለም</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
@@ -186,23 +188,24 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_failed">የዌብሳይት ገጽ ስክሪፕትሌቶች አልሰሩም፡ %s</string>
+  <string name="morphe_spoof_video_streams_website_unusual_traffic">Google ያልተለመደ የትራፊክ ፍሰት ስላጋጠመው የዌብ ክላየንት ገጹን ዘግቶታል (google.com/sorry)። ይህ የYouTube ቦት ምርመራ አይደለም። ሌላ ክላየንት እየተጠቀማል</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\'Android VR\' መግቢያ</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' የተለየ መግቢያ ይፈልጋል። ለመቀጠል እዚህ ይጫኑ</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">በአሁኑ ጊዜ ወደ \'Android VR\' ተገብቷል</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">ይህን ባህሪ ለመጠቀም \'Default client\'ን ወደ \'Android VR\' ይቀይሩ</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"በ MicroG-RE ቁጥጥር ስር ነው
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"በMicroG ቁጥጥር ስር ነው
 
-የድሮውን የምዝገባ ሂደት ለመጠቀም 'Sign in to Google apps'ን ያጥፉ"</string>
+የድሮውን የመግቢያ ሂደት ለመጠቀም፣ 'በGoogle መተግበሪያዎች ውስጥ ይግቡ' የሚለውን ያጥፉ"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">ወደ \'Android VR\' ይግቡ</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"ወደ 'Android VR' መግባት ለአንዳንድ ተጠቃሚዎች የቪዲዮ ማጫወቻ ችግሮችን ሊያስተካክል ይችላል
 
 ለመግባት፣ ከታች ያለውን ይቀጥሉ የሚለውን ይጫኑ"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">ውጣ</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">መመሪያዎች</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"የማግበሪያ ኮድ፦ %s
 
 1. 'ድረ-ገጹን ክፈት' የሚለውን ከታች በመጫን 'መሣሪያን አገናኝ' የሚለውን ድረ-ገጽ ይክፈቱ
@@ -367,29 +370,18 @@ AIውን አጭር ኮድ እንዲሰጥዎት ይጠይቁ፣ ወይም ኮዱ
   <!-- interaction.dialog.removeViewerDiscretionDialogPatch -->
   <string name="morphe_remove_viewer_discretion_dialog_title">የተመልካች ጥንቃቄ የውይይት ሳጥንን አስወግድ</string>
   <string name="morphe_remove_viewer_discretion_dialog_summary">ይህ የዕድሜ ገደብን አያልፍም። በቀላሉ በራሱ ይቀበለዋል</string>
-  <!-- misc.potoken.poTokenProviderPatch -->
-  <string name="morphe_potoken_provider_screen_title">PoToken አቅራቢ</string>
-  <string name="morphe_potoken_provider_screen_summary">የማጫወት ችግሮችን ለመከላከል PoToken አቅራቢን ያዋቅሩ</string>
-  <string name="morphe_external_potoken_provider_title">የውጭ PoToken አቅራቢ</string>
-  <string name="morphe_external_potoken_provider_summary">"የውጭ PoToken minter በመጠቀም የቪዲዮ ማጫወቻ ችግሮችን ያስተካክላል (ሙከራ)
-
-የYouTube Premium ተጠቃሚ ከሆኑ ይህ ቅንብር ላያስፈልግ ይችላል"</string>
-  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
-         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_unavailable_summary">"የውጫዊ PoToken minter በመጠቀም የቪዲዮ ማጫወቻ ችግሮችን ያስተካክላል (ሙከራ)
-
-ይህንን ባህሪ ለመጠቀም 'የቪዲዮ ስትሪሞችን አስመስል' የሚለውን ያጥፉ"</string>
-  <string name="morphe_external_potoken_provider_user_dialog_message">ካልሰራ MicroG በግዳጅ ለመዝጋት ይሞክሩ</string>
-  <string name="morphe_external_potoken_provider_settings_summary">የPotHelper ቅንብሮችን ክፈት</string>
-  <string name="morphe_external_potoken_provider_about_summary">"ይህ ባህሪ በአሁኑ ጊዜ በልማት ላይ ነው እና ላይሰራ ይችላል
-
-PotHelperን ለማውረድ እዚህ ይንኩ"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper ከአሁን በኋላ አይሰራም</string>
+  <!-- misc.spoof.microGStreamSpoofingPatch -->
+  <string name="morphe_microg_stream_spoofing_title">Morphe MicroG የስትሪም ማስመሰል</string>
+  <string name="morphe_microg_stream_spoofing_entry_1">ተሰናክሏል</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG የ localization spoofing (የሚመከር)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">የMorphe MicroG API spoofing</string>
+  <string name="morphe_microg_stream_spoofing_unsupported_toast">MicroGን ያዘምኑ። የተጫነው ስሪት stream spoofingን አይደግፍም</string>
+  <string name="morphe_microg_stream_spoofing_dialog_title">የMorphe MicroG stream spoofing እየሰራ አይደለም</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_expired_dialog_message">"በዚህ የPotHelper ስሪት ውስጥ የተካተተው ቶከን ከአሁን በኋላ አይሰራም
+  <string name="morphe_microg_stream_spoofing_dialog_message">"Morphe MicroG ቪዲዮዎችን ለመጫወት የሚያስፈልጉትን ማግኘት አልቻለም
 
-የማጫወት ችግሩን ለማስተካከል 'የቪዲዮ ስትሪሞችን አስመስል' የሚለውን ያብሩ"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">አብራ</string>
+የቪዲዮ ስትሪሞችን ማስመሰል በማብራት ስህተቱን ያስተካክሉ"</string>
+  <string name="morphe_microg_stream_spoofing_dialog_turn_on">አብራ</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">የመተግበሪያውን ስሪት አስመስል</string>
   <string name="morphe_spoof_app_version_ai_hint">የቀድሞውን የመተግበሪያ ገጽታ እና አቀማመጥ ይመልሱ</string>

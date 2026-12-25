@@ -20,10 +20,8 @@ import android.app.Activity;
 import android.content.res.ColorStateList;
 import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.ColorFilter;
 import android.graphics.Insets;
 import android.graphics.Outline;
-import android.graphics.PixelFormat;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.AnimatedVectorDrawable;
@@ -64,10 +62,13 @@ import app.morphe.extension.shared.patches.VideoFormat;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.TranslucentDrawable;
 import app.morphe.extension.shared.ui.ViewAnimations;
 import app.morphe.extension.shared.ui.ViewDirection;
+import app.morphe.extension.shared.ui.ViewParents;
 import app.morphe.extension.shared.ui.glass.GlassBackdrop;
 import app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable;
+import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassNavBar;
 import app.morphe.extension.youtube.patches.originaltitles.RestoreOriginalTitlesPatch;
 import app.morphe.extension.youtube.patches.playback.PlaybackSessionPatch;
 import app.morphe.extension.youtube.patches.playback.RestoredMiniplayerLabel;
@@ -389,6 +390,15 @@ public final class MinimalMiniplayerPatch {
     /**
      * Injection point.
      * <p>
+     * Some accounts do not create the class that looks up and shows the legacy bar layout, which the bar needs.
+     */
+    public static boolean skipLegacyControls(boolean original) {
+        return original && !ENABLED;
+    }
+
+    /**
+     * Injection point.
+     * <p>
      * The legacy bar layout, looked up by YouTube itself and then left unused.
      */
     @SuppressLint("ClickableViewAccessibility")
@@ -397,11 +407,7 @@ public final class MinimalMiniplayerPatch {
 
         try {
             controlsRef = new WeakReference<>(controlsLayout);
-            barContainerRef = new WeakReference<>(
-                    controlsLayout.getParent() instanceof View barContainer
-                            ? barContainer
-                            : null
-            );
+            barContainerRef = new WeakReference<>(ViewParents.parentOf(controlsLayout));
 
             watchPlayerRef = new WeakReference<>(null);
             skipAdRef = new WeakReference<>(null);
@@ -1487,7 +1493,7 @@ public final class MinimalMiniplayerPatch {
     @Nullable
     private static View barPlayerLayout() {
         View watchPlayer = watchPlayer();
-        return watchPlayer != null && watchPlayer.getParent() instanceof View parent ? parent : null;
+        return watchPlayer == null ? null : ViewParents.parentOf(watchPlayer);
     }
 
     /**
@@ -1507,7 +1513,7 @@ public final class MinimalMiniplayerPatch {
             otherWatchPlayerRef = new WeakReference<>(watchPlayer);
         }
 
-        return watchPlayer.getParent() instanceof View parent ? parent : null;
+        return ViewParents.parentOf(watchPlayer);
     }
 
     private static void reapplyBarBounds() {
@@ -1895,37 +1901,14 @@ public final class MinimalMiniplayerPatch {
     }
 
     /**
-     * The views drawn before the bar container, which are behind it, in the order they are drawn.
-     * The player is left out, its video is drawn over the glass.
-     */
-    private static void collectViewsBehind(View target) {
-        View player = watchPlayer();
-        View child = target;
-        for (ViewParent parent = target.getParent(); parent instanceof ViewGroup group; parent = group.getParent()) {
-            final int index = group.indexOfChild(child);
-            for (int i = index - 1; i >= 0; i--) {
-                View view = group.getChildAt(i);
-                if (view.getVisibility() == View.VISIBLE && view.getWidth() > 0 && view.getHeight() > 0
-                        && view.getAlpha() > 0 && !holds(view, player)) {
-                    MinimalMiniplayerPatch.viewsBehind.add(0, view);
-                }
-            }
-            child = group;
-        }
-    }
-
-    private static boolean holds(View view, @Nullable View descendant) {
-        for (View current = descendant; current != null;
-             current = current.getParent() instanceof View parent ? parent : null) {
-            if (current == view) return true;
-        }
-        return false;
-    }
-
-    /**
      * The glass is the bar, which is where the player is in the bar container.
      */
     private static final GlassCapsuleDrawable.Host GLASS_HOST = new GlassCapsuleDrawable.Host() {
+        @Override
+        public boolean drawCapsule(GlassCapsuleDrawable drawable, Canvas canvas, RectF capsule) {
+            return LiquidGlassNavBar.drawMiniplayer(drawable, this, canvas, capsule);
+        }
+
         @Override
         public void getCapsule(Rect bounds, RectF capsule) {
             View container = glassContainerRef.get();
@@ -1979,7 +1962,8 @@ public final class MinimalMiniplayerPatch {
 
             recordingBackdrop = true;
             try {
-                collectViewsBehind(container);
+                // The video of the player is drawn over the glass.
+                GlassBackdrop.collectViewsBehind(container, watchPlayer(), viewsBehind);
                 if (glassBackdrop == null) {
                     glassBackdrop = new GlassBackdrop("GlassMinimalMiniplayer", GLASS_BLUR_RADIUS);
                 }
@@ -2000,7 +1984,7 @@ public final class MinimalMiniplayerPatch {
      * while it slides. The player is clipped to the video meanwhile, so the fill shows beside the video, under
      * the contents of the bar, as in the bar.
      */
-    private static final Drawable SLIDE_FILL = new Drawable() {
+    private static final Drawable SLIDE_FILL = new TranslucentDrawable() {
         @Override
         public void draw(@NonNull Canvas canvas) {
             Drawable fill = barFill;
@@ -2014,20 +1998,6 @@ public final class MinimalMiniplayerPatch {
             final int top = glassPlayerLocation[1] - glassContainerLocation[1];
             fill.setBounds(left, top, left + player.getWidth(), top + player.getHeight());
             fill.draw(canvas);
-        }
-
-        @Override
-        public void setAlpha(int alpha) {
-        }
-
-        @Override
-        public void setColorFilter(@Nullable ColorFilter colorFilter) {
-        }
-
-        @Deprecated
-        @Override
-        public int getOpacity() {
-            return PixelFormat.TRANSLUCENT;
         }
     };
 
@@ -2408,7 +2378,7 @@ public final class MinimalMiniplayerPatch {
 
         if (morph && !forcePlay) {
             // The app ships the drawable its own player uses to morph between the two icons.
-            final String name = showPause
+            String name = showPause
                     ? "player_play_pause_vector_transition"
                     : "player_pause_play_vector_transition";
 
@@ -2475,6 +2445,7 @@ public final class MinimalMiniplayerPatch {
 
         // On the video of the glass bar, the circle is drawn over the blurred video, as the player buttons.
         button.setBackground(overVideo && GLASS ? GlassPlayerControlsPatch.toGlass(background) : background);
+        GlassPlayerControlsPatch.setLiquidGlass(button, false);
 
         ViewAnimations.applyPressEffect(button);
     }

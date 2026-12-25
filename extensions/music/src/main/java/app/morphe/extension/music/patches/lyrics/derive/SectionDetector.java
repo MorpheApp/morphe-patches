@@ -12,6 +12,7 @@ import androidx.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.function.BooleanSupplier;
@@ -64,37 +65,48 @@ public final class SectionDetector {
 
     public static void detect(TrackInfo track, Lyrics lyrics, BooleanSupplier stillWanted,
                               Callback callback) {
-        List<LyricsLine> lines = lyrics.lines();
-        final List<String> texts = new ArrayList<>(lines.size());
-        for (LyricsLine line : lines) {
-            texts.add(line.text());
-        }
-        final String source = lyrics.providerName();
         // Sections of downloaded lyrics are saved with them, for offline playback.
-        final String videoId = DownloadLyricsSync.isEnabled()
-                ? LyricsManager.getInstance().getActiveVideoId()
-                : null;
+        detect(track, lyrics,
+                DownloadLyricsSync.isEnabled() ? LyricsManager.getInstance().getActiveVideoId() : null,
+                stillWanted, Utils::runOnMainThread, callback);
+    }
+
+    /**
+     * Detects the sections of lyrics that may not be of the playing song. The callback runs on a
+     * background thread, and has to save the sections itself.
+     */
+    public static void detectInBackground(TrackInfo track, Lyrics lyrics,
+                                          BooleanSupplier stillWanted, Callback callback) {
+        detect(track, lyrics, null, stillWanted, Runnable::run, callback);
+    }
+
+    /** @param videoId The download to save the sections with, or null to not save them. */
+    private static void detect(TrackInfo track, Lyrics lyrics, @Nullable String videoId,
+                               BooleanSupplier stillWanted, Executor callbackExecutor,
+                               Callback callback) {
+        List<String> texts = LyricsLine.texts(lyrics.lines());
+        String source = lyrics.providerName();
 
         executor.execute(() -> {
             try {
                 if (!stillWanted.getAsBoolean()) {
-                    Utils.runOnMainThread(() -> callback.onSections(null));
+                    callbackExecutor.execute(() -> callback.onSections(null));
                     return;
                 }
                 List<String> cached = LyricsCache.getSectionAI(track, source, texts);
                 if (hasAnySection(cached)) {
-                    final List<String> result = cached;
-                    Utils.runOnMainThread(() -> callback.onSections(result));
+                    List<String> result = cached;
+                    callbackExecutor.execute(() -> callback.onSections(result));
                     return;
                 }
 
-                final LyricsAiEndpointConfig.Endpoint endpoint = LyricsAiEndpointConfig.effective(
+                LyricsAiEndpointConfig.Endpoint endpoint = LyricsAiEndpointConfig.effective(
                         LyricsAiEndpointConfig.Feature.SECTION);
                 if (!OpenAIClient.fitsOneRequest(texts)) {
-                    Utils.runOnMainThread(() -> callback.onSections(null));
+                    callbackExecutor.execute(() -> callback.onSections(null));
                     return;
                 }
-                final String prompt = OpenAIClient.renderPrompt(
+                String prompt = OpenAIClient.renderPrompt(
                         Settings.LYRICS_AI_SECTION_PROMPT.get(), "section",
                         "", track.title(), track.artist(), texts);
 
@@ -120,11 +132,11 @@ public final class SectionDetector {
                 } else {
                     detected = null;
                 }
-                final List<String> result = detected;
-                Utils.runOnMainThread(() -> callback.onSections(result));
+                List<String> result = detected;
+                callbackExecutor.execute(() -> callback.onSections(result));
             } catch (Exception ex) {
                 Logger.printException(() -> "detect failure", ex);
-                Utils.runOnMainThread(() -> callback.onSections(null));
+                callbackExecutor.execute(() -> callback.onSections(null));
             }
         });
     }
@@ -135,7 +147,7 @@ public final class SectionDetector {
      */
     @Nullable
     private static List<String> onDeviceDetect(String prompt, List<String> lines) {
-        final String response = app.morphe.extension.assistant.LyricsGenerativeAiBridge.generate(
+        String response = app.morphe.extension.assistant.LyricsGenerativeAiBridge.generate(
                 app.morphe.extension.shared.Utils.getContext(), prompt);
         return response == null ? null : OpenAIClient.mapResponse(response, lines);
     }
@@ -157,8 +169,7 @@ public final class SectionDetector {
                 continue;
             }
             changed = true;
-            out.add(new LyricsLine(line.startTimeMs(), line.endTimeMs(), line.text(),
-                    line.words(), line.agentId(), line.isDuet(), line.isBG(), label));
+            out.add(line.withSongPart(label));
         }
         if (!changed) {
             return null;

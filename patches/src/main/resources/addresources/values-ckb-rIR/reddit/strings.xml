@@ -377,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">بەشی \'خەڵک گەڕان دەکەن بۆ\' بشارەوە</string>
   <string name="morphe_hide_people_also_search_for_section_summary">بەشی \'خەڵک گەڕان دەکەن بۆ\' لە ئەنجامەکانی گەڕانда دەشارێتەوە</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">شاردنەوەی پۆستە جێگیرکراوەکان</string>
+  <string name="morphe_hide_pinned_posts_summary">پۆستە جێگیرکراوەکان لە فییدەکانی سوبڕێدیتدا دەشارێتەوە</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">خێرایی لێدانی ڤیدیۆ</string>
   <string name="morphe_video_playback_speed_controls_summary">کۆنترۆڵەکانی خێرایی لێدانی ڕێدیت (٠.٥× تا ٢×) زیاد دەکات بۆ پلەیەری ڤیدیۆی شاشەپڕ</string>
@@ -401,6 +404,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_feed_post_subreddit_icon_summary">ئایکۆنی subreddit دەشارێتەوە لە سەری پۆستەکاندا لە فیدەکاندا</string>
   <string name="morphe_hide_feed_post_mod_badge_title">شاردنی نیشانەکانی مۆدەرێتەر لە فیدەکاندا</string>
   <string name="morphe_hide_feed_post_mod_badge_summary">نیشانەکانی مۆدەرێتەر و ئەدمین دەشارێتەوە لە سەری پۆستەکاندا لە فیدەکاندا</string>
+  <string name="morphe_hide_feed_post_menu_button_title">شاردن دوگمەکانی مێنیو لە فیدەکاندا</string>
+  <string name="morphe_hide_feed_post_menu_button_summary">دوگمەی مێنیوی (سێ خاڵەکە) پۆستەکان لە فیدەکاندا دەشارێتەوە. ئەو پۆستانەی کراونەتەوە هەر دوگمەی مێنییەکەیان دەمێنێتەوە</string>
   <string name="morphe_hide_feed_post_header_title">شاردەرێی پۆستەکان لە فییدی سێبڕێدیتدا بشارەرەوە</string>
   <string name="morphe_hide_feed_post_header_summary">تەواوی شاردەرێیەکە دەشارێتەوە، لەوانە دوگمەی مینیو، بۆ ئەو پۆستانەی کە نووسەرەکەیان پیشان دەدات، وەک لە فییدی سێبڕێدیتدا</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
@@ -454,6 +459,9 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">ناچالاککردنی پەنجەرەی وێنەگرتنی شاشە</string>
   <string name="morphe_disable_screenshot_popup_summary">پەنجەرەکە ناچالاک دەکات کە دەردەکەوێت کاتێک وێنەی شاشە دەگریت</string>
+  <!-- layout.search.hideSearchBarLogoPatch -->
+  <string name="morphe_hide_search_bar_logo_title">لۆگۆی شریتی گەڕان بشارەوە</string>
+  <string name="morphe_hide_search_bar_logo_summary">لۆگۆی Reddit لە شریتی گەڕان دەشارێتەوە</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">پیشاندانی فیدە تایبەتەکان وەک ڕیزێکی سەربەخۆ</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">فیدە تایبەتەکان لە بەشی کۆمینیتیەکان دەردەهێنێت و دەیانخاتە ڕیزێکی سەربەخۆ لە سەرووی دڵخوازەکان</string>
@@ -469,6 +477,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">شاردنەوەی شێلفی \'Reddit Pro\'</string>
   <string name="morphe_hide_resources_shelf_title">ڕەفەی سەرچاوەکان بشارەوە</string>
   <string name="morphe_hide_start_a_community_shelf_title">ڕەفەی \"کۆمەڵگەیەک دامەزرێنە\" بشارەوە</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">سنووری کۆمەڵگەکانی سەردانکراوی دوایین</string>
+  <string name="morphe_recently_visited_limit_summary">دیاری بکە چەند کۆمەڵگەیەک بهێڵیتەوە (%1$s–%2$s). ئەگەر سنوورەکە کەمتری بکەیت، ڕێدیت لە کاتی سەردانی داهاتووی کۆمەڵگەیەکدا تۆمارە کۆنەکان لادەبات</string>
+  <string name="morphe_recently_visited_limit_invalid">ژمارەیەکی تەواو بنوسە لە %1$s تا %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">نیشاندانی ڕێکخستنەکانی Morphe</string>
   <string name="morphe_settings_in_sidebar_summary">ڕێکخستنەکانی Morphe لە سەرووی سایدبار دەردەکەوێت</string>

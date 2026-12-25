@@ -44,16 +44,7 @@ abstract class VoiceOverTranslationServiceInfoPreference extends URLLinkPreferen
         listener.unregister();
     }
 
-    VoiceOverTranslationServiceInfoPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-    VoiceOverTranslationServiceInfoPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
     VoiceOverTranslationServiceInfoPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-    VoiceOverTranslationServiceInfoPreference(Context context) {
-        super(context);
     }
 }

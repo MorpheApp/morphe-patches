@@ -8,6 +8,7 @@
 package app.morphe.extension.youtube.patches.voiceovertranslation;
 
 import static org.junit.Assert.assertArrayEquals;
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertThrows;
 
 import org.junit.Test;
@@ -16,6 +17,7 @@ import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.nio.charset.StandardCharsets;
@@ -43,6 +45,19 @@ public class TTSEngineProtocolTest {
         assertThrows(IOException.class, () -> invoke("readHttpUpgrade",
                 new Class<?>[]{InputStream.class},
                 new ByteArrayInputStream(rejected.getBytes(StandardCharsets.US_ASCII))));
+    }
+
+    @Test
+    public void rejectedUpgradeSyncsServerClock() throws Exception {
+        String rejected = "HTTP/1.1 403 Forbidden\r\ndate: Thu, 24 Dec 2026 08:21:53 GMT\r\n\r\n";
+        assertThrows(IOException.class, () -> invoke("readHttpUpgrade",
+                new Class<?>[]{InputStream.class},
+                new ByteArrayInputStream(rejected.getBytes(StandardCharsets.US_ASCII))));
+
+        Field offset = TTSEngine.class.getDeclaredField("serverClockOffsetMs");
+        offset.setAccessible(true);
+        assertEquals(1_798_100_513_000L,
+                System.currentTimeMillis() + offset.getLong(TTSEngine.INSTANCE), 5_000);
     }
 
     @Test

@@ -7,12 +7,19 @@
 
 package app.morphe.extension.shared.cast;
 
+import android.net.ConnectivityManager;
+import android.net.LinkAddress;
+import android.net.LinkProperties;
+import android.net.Network;
+import android.net.NetworkCapabilities;
+
 import androidx.annotation.Nullable;
 
 import java.io.Closeable;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.Inet4Address;
 import java.net.Inet6Address;
 import java.net.InetAddress;
 import java.net.InterfaceAddress;
@@ -20,8 +27,10 @@ import java.net.NetworkInterface;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Enumeration;
+import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
 import java.util.concurrent.ExecutorService;
@@ -30,6 +39,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.utils.DaemonThreads;
 
 /**
  * Minimal HTTP server on the phone that a device on the same network plays media from.
@@ -85,11 +95,7 @@ public final class LocalHttpServer implements Closeable {
         this.allowedClient = allowedClient;
         this.handler = handler;
         serverSocket = new ServerSocket(0, BACKLOG, localAddress);
-        requestPool = Executors.newCachedThreadPool(runnable -> {
-            Thread thread = new Thread(runnable, name + " request");
-            thread.setDaemon(true);
-            return thread;
-        });
+        requestPool = Executors.newCachedThreadPool(DaemonThreads.factory(name + " request"));
         Thread thread = new Thread(this::acceptConnections, name);
         thread.setDaemon(true);
         thread.start();
@@ -97,7 +103,8 @@ public final class LocalHttpServer implements Closeable {
     }
 
     /**
-     * @return Address of this phone on the subnet of the device.
+     * @return Address of this phone on the subnet of the device, or on the local network
+     *         if a router connects it to the subnet of the device, such as another VLAN.
      */
     private static InetAddress getLocalAddress(InetAddress device) throws IOException {
         // Reads the interfaces only, so it can run on the main thread.
@@ -115,7 +122,54 @@ public final class LocalHttpServer implements Closeable {
                 }
             }
         }
+        @Nullable InetAddress address = selectRoutedAddress(device, getLocalNetworkAddresses());
+        if (address != null) {
+            return address;
+        }
         throw new IOException("Not on the network of " + device);
+    }
+
+    /**
+     * @return Addresses of the network this app uses, or empty if that is not Wi-Fi or Ethernet.
+     *         The device cannot be expected to reach the address of a VPN or of mobile data.
+     */
+    private static List<InetAddress> getLocalNetworkAddresses() {
+        List<InetAddress> addresses = new ArrayList<>();
+        ConnectivityManager manager = Utils.getContext().getSystemService(ConnectivityManager.class);
+        @Nullable Network network = manager.getActiveNetwork();
+        @Nullable NetworkCapabilities capabilities = manager.getNetworkCapabilities(network);
+        @Nullable LinkProperties properties = manager.getLinkProperties(network);
+        if (capabilities == null || properties == null
+                // A VPN also has the transports of the network below it.
+                || capabilities.hasTransport(NetworkCapabilities.TRANSPORT_VPN)
+                || !(capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)
+                || capabilities.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET))) {
+            return addresses;
+        }
+        for (LinkAddress linkAddress : properties.getLinkAddresses()) {
+            addresses.add(linkAddress.getAddress());
+        }
+        return addresses;
+    }
+
+    /**
+     * @param addresses Addresses of this phone on the local network.
+     * @return The private IPv4 address to serve a device of another subnet on, or null if there is none.
+     */
+    @Nullable
+    static InetAddress selectRoutedAddress(InetAddress device, List<InetAddress> addresses) {
+        if (isPrivateIPv4(device)) {
+            for (InetAddress address : addresses) {
+                if (isPrivateIPv4(address)) {
+                    return address;
+                }
+            }
+        }
+        return null;
+    }
+
+    private static boolean isPrivateIPv4(InetAddress address) {
+        return address instanceof Inet4Address && address.isSiteLocalAddress();
     }
 
     private static boolean isSameSubnet(InetAddress address, InetAddress device, int prefixLength) {

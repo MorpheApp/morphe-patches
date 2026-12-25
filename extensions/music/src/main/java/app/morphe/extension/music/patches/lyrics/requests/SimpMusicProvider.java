@@ -18,7 +18,6 @@ import java.net.HttpURLConnection;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Objects;
 import java.util.regex.Pattern;
 
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
@@ -29,9 +28,9 @@ import app.morphe.extension.music.patches.lyrics.parsers.LRCParser;
 import app.morphe.extension.music.patches.lyrics.romanizers.ScriptDetector;
 import app.morphe.extension.music.patches.lyrics.utils.HtmlEntities;
 import app.morphe.extension.music.settings.Settings;
-import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.utils.JsonUtils;
 
 public final class SimpMusicProvider implements LyricsProvider {
 
@@ -89,8 +88,7 @@ public final class SimpMusicProvider implements LyricsProvider {
         for (LyricsLine line : lines) {
             String text = removeCjkSpaces(WHITESPACE.matcher(line.text()).replaceAll(" ").trim());
             if (!text.equals(line.text())) {
-                result.add(new LyricsLine(line.startTimeMs(), line.endTimeMs(), text, line.words(),
-                        line.agentId(), line.isDuet(), line.isBG(), line.songPart()));
+                result.add(line.withText(text, line.words()));
             } else {
                 result.add(line);
             }
@@ -100,7 +98,7 @@ public final class SimpMusicProvider implements LyricsProvider {
 
     static String removeCjkSpaces(String text) {
         final int length = text.length();
-        final StringBuilder sb = new StringBuilder(length);
+        StringBuilder sb = new StringBuilder(length);
         for (int i = 0; i < length; i++) {
             final char c = text.charAt(i);
             if (c != ' ') {
@@ -134,8 +132,14 @@ public final class SimpMusicProvider implements LyricsProvider {
     @Nullable
     @Override
     public FetchResult fetch(TrackInfo track) {
-        final String videoId = VideoInformation.getVideoId();
-        if (videoId.isEmpty()) {
+        return fetch(track, RequestContext.none());
+    }
+
+    @Nullable
+    @Override
+    public FetchResult fetch(TrackInfo track, RequestContext context) {
+        String videoId = context.videoId();
+        if (videoId == null || videoId.isEmpty()) {
             return null;
         }
         return FetchResult.of(fetchByVideoId(videoId));
@@ -143,23 +147,18 @@ public final class SimpMusicProvider implements LyricsProvider {
 
     @Override
     public List<Lyrics.ScoredLyrics> fetchCandidates(TrackInfo track) {
-        final String videoId = VideoInformation.getVideoId();
-        final JSONArray data = videoId.isEmpty() ? null : fetchEntries(videoId);
+        return fetchCandidates(track, RequestContext.none());
+    }
+
+    @Override
+    public List<Lyrics.ScoredLyrics> fetchCandidates(TrackInfo track, RequestContext context) {
+        String videoId = context.videoId();
+        JSONArray data = videoId == null || videoId.isEmpty() ? null : fetchEntries(videoId);
         if (data == null) {
             return Collections.emptyList();
         }
-        List<LyricsRequests.VotedLyrics> found = new ArrayList<>();
-        for (int i = 0; i < data.length(); i++) {
-            JSONObject entry = data.optJSONObject(i);
-            if (entry == null) {
-                continue;
-            }
-            Lyrics lyrics = parseEntry(entry, videoId);
-            if (lyrics != null && !lyrics.isEmpty()) {
-                found.add(new LyricsRequests.VotedLyrics(entry.optInt("vote", 0), lyrics));
-            }
-        }
-        return LyricsRequests.videoIdCandidates(found);
+        return LyricsRequests.videoIdCandidates(JsonUtils.objects(data), "vote",
+                entry -> parseEntry(entry, videoId));
     }
 
     /**
@@ -180,62 +179,36 @@ public final class SimpMusicProvider implements LyricsProvider {
 
     /** The search hits worth asking for lyrics, the best first. */
     private List<SearchHit> searchHits(TrackInfo track) {
-        final String title = track.title();
-        final String artist = track.artist();
-        if (title == null || title.isEmpty() || artist == null || artist.isEmpty()) {
+        if (!track.hasTitleAndArtist()) {
             return Collections.emptyList();
         }
-        return rankSearchHits(fetchSearchResults(title + " " + artist), track);
+        return rankSearchHits(fetchSearchResults(track.title() + " " + track.artist()), track);
     }
 
     /**
      * Ranks hits by the shared match score, keeping one fallback when none passes.
      */
     static List<SearchHit> rankSearchHits(@Nullable JSONArray data, TrackInfo track) {
-        if (data == null || data.length() == 0) {
-            return Collections.emptyList();
-        }
-        final List<SearchHit> gated = new ArrayList<>();
-        SearchHit fallback = null;
-        int fallbackScore = Integer.MIN_VALUE;
-        for (int i = 0; i < data.length(); i++) {
-            final JSONObject entry = data.optJSONObject(i);
-            if (entry == null) {
-                continue;
-            }
-            final String videoId = LyricsRequests.optString(entry, "videoId");
-            if (videoId == null) {
-                continue;
-            }
-            final String songTitle =
-                    Objects.requireNonNullElse(LyricsRequests.optString(entry, "songTitle"), "");
-            final String artistName =
-                    Objects.requireNonNullElse(LyricsRequests.optString(entry, "artistName"), "");
-            final long durationSec = entry.optLong("durationSeconds", 0);
-            final int score = LyricsRequests.scoreTrackCandidate(
-                    songTitle, artistName, durationSec, track);
-            if (score >= 0) {
-                gated.add(new SearchHit(videoId, songTitle, artistName, durationSec, score));
-            } else {
-                final int raw = LyricsRequests.evaluate(
-                        songTitle, artistName, durationSec, track).score();
-                if (raw > fallbackScore) {
-                    fallbackScore = raw;
-                    fallback = new SearchHit(videoId, songTitle, artistName, durationSec, score);
-                }
-            }
-        }
-        return LyricsRequests.bestSearchHits(gated, fallback, track);
+        return LyricsRequests.rankSearchHits(JsonUtils.objects(data), "songTitle", "artistName", "durationSeconds",
+                track, (entry, videoId, title, artist, durationSec, score) ->
+                        new SearchHit(videoId, title, artist, durationSec, score));
     }
 
     /** Metadata-only search; each hit's lyric is fetched by its video id. */
     @Nullable
     private JSONArray fetchSearchResults(String query) {
+        return fetchData("search?q=" + LyricsRequests.encode(query) + "&limit=" + SEARCH_LIMIT);
+    }
+
+    /**
+     * @param path Path of the API request, relative to the base url.
+     * @return The data of the response, or null if the API has none.
+     */
+    @Nullable
+    private JSONArray fetchData(String path) {
         HttpURLConnection connection = null;
         try {
-            final String url = baseUrl() + "search?q=" + LyricsRequests.encode(query)
-                    + "&limit=" + SEARCH_LIMIT;
-            connection = LyricsRequests.openConnection(url);
+            connection = LyricsRequests.openConnection(baseUrl() + path);
             connection.setRequestProperty("User-Agent", CLIENT_USER_AGENT);
             connection.setRequestProperty("Accept", "application/json");
 
@@ -243,18 +216,17 @@ public final class SimpMusicProvider implements LyricsProvider {
             if (code == 404) {
                 return null;
             }
-            if (code != 200) {
-                LyricsRequests.logFailure(name(), connection);
+            if (LyricsRequests.hasFailed(name(), connection)) {
                 return null;
             }
 
-            final JSONObject root = Requester.parseJSONObject(connection);
+            JSONObject root = Requester.parseJSONObject(connection);
             if (!root.optBoolean("success", false)) {
                 return null;
             }
             return root.optJSONArray("data");
         } catch (IOException | JSONException ex) {
-            Logger.printDebug(() -> "Could not search SimpMusic API", ex);
+            Logger.printDebug(() -> "Could not query SimpMusic API", ex);
             return null;
         } finally {
             if (connection != null) {
@@ -270,59 +242,27 @@ public final class SimpMusicProvider implements LyricsProvider {
 
     @Nullable
     private Lyrics fetchByVideoId(String videoId) {
-        final JSONArray data = fetchEntries(videoId);
+        JSONArray data = fetchEntries(videoId);
         return data == null ? null : pickBestEntry(data, videoId);
     }
 
     /** Every lyric the API has for the video, or null when it has none. */
     @Nullable
     private JSONArray fetchEntries(String videoId) {
-        HttpURLConnection connection = null;
-        try {
-            final String url = baseUrl() + LyricsRequests.encode(videoId);
-            connection = LyricsRequests.openConnection(url);
-            connection.setRequestProperty("User-Agent", CLIENT_USER_AGENT);
-            connection.setRequestProperty("Accept", "application/json");
-
-            final int code = connection.getResponseCode();
-            if (code == 404) {
-                return null;
-            }
-            if (code != 200) {
-                LyricsRequests.logFailure(name(), connection);
-                return null;
-            }
-
-            JSONObject root = Requester.parseJSONObject(connection);
-            if (!root.optBoolean("success", false)) {
-                return null;
-            }
-            final JSONArray data = root.optJSONArray("data");
-            return data == null || data.length() == 0 ? null : data;
-        } catch (IOException | JSONException ex) {
-            Logger.printDebug(() -> "Could not query SimpMusic API", ex);
-            return null;
-        } finally {
-            if (connection != null) {
-                connection.disconnect();
-            }
-        }
+        JSONArray data = fetchData(LyricsRequests.encode(videoId));
+        return data == null || data.length() == 0 ? null : data;
     }
 
     @Nullable
     private Lyrics pickBestEntry(JSONArray data, String videoId) {
         Lyrics best = null;
         int bestVote = Integer.MIN_VALUE;
-        for (int i = 0; i < data.length(); i++) {
-            JSONObject entry = data.optJSONObject(i);
-            if (entry == null) {
-                continue;
-            }
+        for (JSONObject entry : JsonUtils.objects(data)) {
             final int vote = entry.optInt("vote", 0);
             if (vote < bestVote) {
                 continue;
             }
-            final Lyrics lyrics = parseEntry(entry, videoId);
+            Lyrics lyrics = parseEntry(entry, videoId);
             if (lyrics != null && !lyrics.isEmpty()) {
                 best = lyrics;
                 bestVote = vote;
@@ -333,18 +273,18 @@ public final class SimpMusicProvider implements LyricsProvider {
 
     @Nullable
     private Lyrics parseEntry(JSONObject entry, String videoId) {
-        final String contributor = LyricsRequests.optString(entry, "contributor");
-        final String richSync = LyricsRequests.optString(entry, "richSyncLyrics");
+        String contributor = JsonUtils.findString(entry, "contributor");
+        String richSync = JsonUtils.findString(entry, "richSyncLyrics");
         if (richSync != null) {
             return withContributor(parseLrc(richSync, videoId), contributor);
         }
-        final String synced = LyricsRequests.optString(entry, "syncedLyrics");
+        String synced = JsonUtils.findString(entry, "syncedLyrics");
         if (synced != null) {
             return withContributor(parseLrc(synced, videoId), contributor);
         }
-        final String plain = LyricsRequests.optString(entry, "plainLyric");
+        String plain = JsonUtils.findString(entry, "plainLyric");
         if (plain != null) {
-            final List<LyricsLine> lines = normalizeLines(LRCParser.parsePlain(plain));
+            List<LyricsLine> lines = normalizeLines(LRCParser.parsePlain(plain));
             if (!lines.isEmpty()) {
                 return withContributor(new Lyrics(lines, name(), false,
                         null, null, null, null, plain, "plain", sourceUrl(videoId)), contributor);
@@ -355,9 +295,9 @@ public final class SimpMusicProvider implements LyricsProvider {
 
     @Nullable
     static Lyrics parseLrc(String lrc, String videoId) {
-        final long[] offsetHolder = {0};
-        final String sanitized = sanitizeLrc(lrc, offsetHolder);
-        final LRCParser.LrcParseResult result = LRCParser.parseSyncedWithCreditLines(sanitized, false);
+        long[] offsetHolder = {0};
+        String sanitized = sanitizeLrc(lrc, offsetHolder);
+        LRCParser.LrcParseResult result = LRCParser.parseSyncedWithCreditLines(sanitized, false);
         if (result.lines.isEmpty()) {
             return null;
         }

@@ -8,6 +8,8 @@
 package app.morphe.extension.music.patches.lyrics.ui;
 
 import static org.junit.Assert.assertArrayEquals;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
@@ -44,5 +46,27 @@ public class BoxBlurTest {
         int[] src = new int[WIDTH * HEIGHT];
         Arrays.fill(src, 0xFF336699);
         assertArrayEquals(src, blur(src));
+    }
+
+    @Test
+    public void eachDirectionHasItsOwnRadius() {
+        final int black = 0xFF000000;
+        int[] leftBlack = new int[WIDTH * HEIGHT];
+        int[] topBlack = new int[WIDTH * HEIGHT];
+        for (int y = 0; y < HEIGHT; y++) {
+            for (int x = 0; x < WIDTH; x++) {
+                leftBlack[y * WIDTH + x] = x < WIDTH / 2 ? black : 0xFFFFFFFF;
+                topBlack[y * WIDTH + x] = y < HEIGHT / 2 ? black : 0xFFFFFFFF;
+            }
+        }
+
+        // Each of the three passes moves a color by the radius at most.
+        int[] blurred = blur(leftBlack);
+        assertNotEquals(black, blurred[WIDTH / 2 - 4]);
+        assertEquals(black, blurred[WIDTH / 2 - 7]);
+
+        blurred = blur(topBlack);
+        assertNotEquals(black, blurred[(HEIGHT / 2 - 7) * WIDTH]);
+        assertEquals(black, blurred[(HEIGHT / 2 - 13) * WIDTH]);
     }
 }

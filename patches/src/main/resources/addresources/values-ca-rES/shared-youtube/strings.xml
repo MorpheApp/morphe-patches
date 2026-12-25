@@ -124,6 +124,8 @@ Per canviar la icona a tot arreu, aplica el patch novament i canvia l'opció de 
   <string name="morphe_spoof_video_streams_summary">"Corregeix problemes de reproducció per a la majoria d'usuaris sol·licitant un flux de vídeo compatible
 
 Si sou un usuari de YouTube Premium, potser aquest ajust no sigui necessari"</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_spoof_video_streams_unavailable_summary">Per utilitzar aquesta funció, desactiva \'Simulació de fluxos de Morphe MicroG\'</string>
   <string name="morphe_spoof_video_streams_ai_hint">Soluciona els vídeos que no es reproduئين, que es queden carregant o amb buffering, o que mostren un error de reproducció o que el \"contenit no està disponible\"</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">No s\'ha pogut recuperar cap flux de client</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
@@ -186,14 +188,15 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_failed">Error en els scriptlets de la pàgina del lloc web: %s</string>
+  <string name="morphe_spoof_video_streams_website_unusual_traffic">Google ha bloquejat la pàgina del client web per trànsit inusual (google.com/sorry). Això no és la comprovació de bot de YouTube. Utilitzant un altre client</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Inici de sessió d\'\"Android VR\"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\"Android VR\" requereix un inici de sessió separat. Toqueu aquí per continuar</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Actualment heu iniciat sessió a \"Android VR\"</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Per utilitzar aquesta funció, canvia \"Client per defecte\" a \"Android VR\"</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Controlat per MicroG-RE
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Controlat per MicroG
 
 Per utilitzar el flux d'inici de sessió antics, desactiva \"Inicia sessió a les aplicacions de Google\""</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Inicia la sessió a \"Android VR\"</string>
@@ -202,7 +205,7 @@ Per utilitzar el flux d'inici de sessió antics, desactiva \"Inicia sessió a le
 Per iniciar la sessió, premeu continuar a continuació"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Tanca la sessió</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Instruccions</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Codi d'activació: %s
 
 1. Toqueu 'Obre el lloc web' a sota per obrir el lloc web 'Connecta un dispositiu'
@@ -367,29 +370,18 @@ No obstant això, també registraràAlgunes dades d'usuari, com l'adreça IP"</s
   <!-- interaction.dialog.removeViewerDiscretionDialogPatch -->
   <string name="morphe_remove_viewer_discretion_dialog_title">Eliminar el diàleg de discreció de l\'espectador</string>
   <string name="morphe_remove_viewer_discretion_dialog_summary">Això no ignora la restricció d\'edat. Simplement l\'accepta automàticament</string>
-  <!-- misc.potoken.poTokenProviderPatch -->
-  <string name="morphe_potoken_provider_screen_title">Proveïdor de PoToken</string>
-  <string name="morphe_potoken_provider_screen_summary">Configura el proveïdor de PoToken per evitar problemes de reproducció</string>
-  <string name="morphe_external_potoken_provider_title">Proveïdor extern de PoToken</string>
-  <string name="morphe_external_potoken_provider_summary">"Corregeix problemes de reproducció utilitzant un generador de PoToken extern (experimental)
-
-Si ets un usuari de YouTube Premium, és possible que aquesta configuració no sigui necessària"</string>
-  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
-         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_unavailable_summary">"Corregeix problemes de reproducció utilitzant un generador de PoToken extern (experimental)
-
-Per utilitzar aquesta funció, desactiva \"Simular fluxos de vídeo\""</string>
-  <string name="morphe_external_potoken_provider_user_dialog_message">Si no funciona, intenta forçar el tancament de MicroG</string>
-  <string name="morphe_external_potoken_provider_settings_summary">Obre la configuració de PotHelper</string>
-  <string name="morphe_external_potoken_provider_about_summary">"Aquesta funció està actualment en desenvolupament i és possible que no funcioni
-
-Toca aquí per descarregar PotHelper"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper ja no funciona</string>
+  <!-- misc.spoof.microGStreamSpoofingPatch -->
+  <string name="morphe_microg_stream_spoofing_title">Simulació de fluxos de Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_entry_1">Desactivada</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Simulació local de Morphe MicroG (recomanat)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Simulació de l\'API de Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_unsupported_toast">Actualitza MicroG. La versió instal·lada no admet la simulació de fluxos</string>
+  <string name="morphe_microg_stream_spoofing_dialog_title">La simulació de fluxos de Morphe MicroG no funciona</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_expired_dialog_message">"El token integrat en aquesta versió de PotHelper ja no funciona
+  <string name="morphe_microg_stream_spoofing_dialog_message">"Morphe MicroG no ha pogut obtenir el necessari per reproduir vídeos
 
-Activa 'Simular fluxos de vídeo' per solucionar la reproducció"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Activa</string>
+Activa 'Simula fluxos de vídeo' per solucionar la reproducció"</string>
+  <string name="morphe_microg_stream_spoofing_dialog_turn_on">Activa</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Simular versió de l\'app</string>
   <string name="morphe_spoof_app_version_ai_hint">Recupera una aspecte i un disseny més antics de l\'aplicació</string>

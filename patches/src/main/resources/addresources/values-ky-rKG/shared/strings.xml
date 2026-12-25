@@ -231,45 +231,51 @@ Second \"item\" text"</string>
 
 Жүрүм-турум издөө учурунда эрте жоголгон, ошондуктан бирден көп белги катышы мүмкүн же жооптордун бири ката болгон"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
-  <!-- misc.gms.gmsCoreSupportResourcePatch -->
-  <string name="morphe_gms_core_screen_summary">MicroG опцияларын конфигурациялоо</string>
+  <!-- misc.gms.microGSupportResourcePatch -->
+  <string name="morphe_microg_screen_summary">MicroG опцияларын конфигурациялоо</string>
   <string name="microg_settings_ai_hint">Google аккаунтуна кирүүнү, GmsCore жана фондук push-билдирүүлөрдүн жөндөөлөрүн башкарыңыз</string>
   <string name="microg_settings_summary">MicroG жөндөөлөрүн ачуу</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
-  <string name="gms_core_toast_not_installed_message">MicroG орнотулган эмес. Орнотуңуз</string>
-  <string name="gms_core_dialog_title">Аракет талап кылынат</string>
-  <string name="gms_core_dialog_outdated_message">"Сиздин MicroG v%1$s версияңыз эскирген жана көйгөйлөргө алып келиши мүмкүн.
+  <string name="microg_toast_not_installed_message">MicroG орнотулган эмес. Орнотуңуз</string>
+  <string name="microg_dialog_title">Аракет талап кылынат</string>
+  <string name="microg_dialog_old_microg_title">Жаңы MicroG талап кылынат</string>
+  <string name="microg_dialog_old_microg_message">"Бул тиркемеге эми жаңы MicroG керек, ал сиз орноткон эски MicroG менен иштебейт
+
+Эски MicroG жаңысына жаңыртылбайт. Веб-сайтты ачуу үчүн басыңыз, андан кийин жаңы MicroG'ни жүктөп алып, орнотуңуз
+
+Аккаунттарыңыз жаңы MicroG'ге көчүрүлө алышы үчүн, эски MicroG'ни алдын ала өчүрбөңүз"</string>
+  <string name="microg_dialog_outdated_message">"Сиздин MicroG v%1$s версияңыз эскирген жана көйгөйлөргө алып келиши мүмкүн.
 
 Сураныч, MicroG'ни акыркы v%2$s версиясына чейин жаңылаңыз"</string>
-  <string name="gms_core_dialog_ignore_text">Эске албоо</string>
-  <string name="gms_core_dialog_conflict_message">"Орнатылган MicroG Morphe тарабынан сунушталбайт:
+  <string name="microg_dialog_ignore_text">Эске албоо</string>
+  <string name="microg_dialog_conflict_message">"Орнатылган MicroG Morphe тарабынан сунушталбайт:
 
 %s
 
 Аны өчүрүү үчүн басыңыз, андан кийин бул колдонмону кайра ачып, MicroG RE орнотуңуз"</string>
-  <string name="gms_core_dialog_uninstall_text">Өчүрүү</string>
+  <string name="microg_dialog_uninstall_text">Өчүрүү</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
-  <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG тиркемесинин фондо иштөөгө уруксаты жок.
+  <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG тиркемесинин фондо иштөөгө уруксаты жок.
 
 Телефонуңуз үчүн \"Don't kill my app\" колдонмосун караңыз жана көрсөтмөлөрдү MicroG орнотуусуна колдонуңуз.
 
 Бул тиркеменин иштеши үчүн зарыл"</string>
-  <string name="gms_core_dialog_open_website_text">Веб-сайтты ачуу</string>
-  <string name="gms_core_dialog_not_whitelisted_using_battery_optimizations_message">"Көйгөйлөрдүн алдын алуу үчүн MicroG үчүн батареяны оптималаштыруу өчүрүлүшү керек.
+  <string name="microg_dialog_open_website_text">Веб-сайтты ачуу</string>
+  <string name="microg_dialog_not_whitelisted_using_battery_optimizations_message">"Көйгөйлөрдүн алдын алуу үчүн MicroG үчүн батареяны оптималаштыруу өчүрүлүшү керек.
 
 MicroG үчүн батареяны оптималаштырууну өчүрүү батареянын колдонулушуна терс таасирин тийгизбейт.
 
 Улантуу баскычын басыңыз жана оптималаштыруу өзгөртүүлөрүнө уруксат бериңиз"</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_title">MicroG батареясын оптималдаштыруу диалогун көрсөтүү</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_user_dialog_message">"Муну өчүрүү MicroG батареясын оптималдаштыруу суроосунун көрсөтүлбөй калышына алып келет.
+  <string name="morphe_microg_battery_optimization_dialog_title">MicroG батареясын оптималдаштыруу диалогун көрсөтүү</string>
+  <string name="morphe_microg_battery_optimization_dialog_user_dialog_message">"Муну өчүрүү MicroG батареясын оптималдаштыруу суроосунун көрсөтүлбөй калышына алып келет.
 
 Эгерде батареяны оптималдаштыруу өзгөртүлбөсө, төмөнкүлөр болушу мүмкүн:
 • Тиркеме кокустуктан жабылып калышы мүмкүн
 • Билдирүүлөр иштебей калышы мүмкүн
 • Фондук ойнотуу иштебей калышы мүмкүн"</string>
-  <string name="morphe_gms_core_remote_auth_title">Google колдонмолоруна кирүү</string>
-  <string name="morphe_gms_core_remote_auth_summary">MicroG аркылуу башка Google колдонмолоруна кирүүгө мүмкүндүк берет</string>
-  <string name="morphe_gms_core_remote_auth_not_available">Эң акыркы MicroG-RE версиясына жаңыртуу талап кылынат</string>
+  <string name="morphe_microg_remote_auth_title">Google колдонмолоруна кирүү</string>
+  <string name="morphe_microg_remote_auth_summary">MicroG аркылуу башка Google колдонмолоруна кирүүгө мүмкүндүк берет</string>
+  <string name="morphe_microg_remote_auth_not_available">Эң акыркы MicroG версиясына жаңыртуу талап кылынат</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Системалык бөлүшүү баракчасын ачуу</string>
   <string name="morphe_open_system_share_sheet_summary">Мазмунду бөлүшкөндө колдонмонун ичиндеги эмес, системалык бөлүшүү баракчасын ачат</string>

@@ -8,7 +8,8 @@
 package app.morphe.extension.music.patches.soundproof.domain;
 
 import java.util.Locale;
-import java.util.regex.Pattern;
+
+import app.morphe.extension.music.shared.metadata.MetadataRules;
 
 /**
  * Turns an artist name, as shown by YouTube Music, into a SoundProof id.
@@ -17,10 +18,6 @@ import java.util.regex.Pattern;
  * so the same rule is applied here after cleaning what YouTube Music adds around the name.
  */
 public final class ArtistNameNormalizer {
-
-    /** Auto-generated YouTube channels are named "Artist - Topic". */
-    private static final Pattern TOPIC_CHANNEL_SUFFIX = Pattern.compile("(?i)\\s*-\\s*topic$");
-    private static final Pattern WHITESPACE_RUN = Pattern.compile("\\s+");
 
     private ArtistNameNormalizer() {
     }
@@ -36,7 +33,6 @@ public final class ArtistNameNormalizer {
      * @return The name without the topic channel suffix and with single spaces, case kept.
      */
     public static String toDisplayName(String artistName) {
-        String withoutTopicSuffix = TOPIC_CHANNEL_SUFFIX.matcher(artistName.trim()).replaceAll("");
-        return WHITESPACE_RUN.matcher(withoutTopicSuffix.trim()).replaceAll(" ");
+        return MetadataRules.collapseWhitespace(MetadataRules.removeArtistClutter(artistName));
     }
 }

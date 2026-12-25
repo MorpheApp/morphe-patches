@@ -15,6 +15,7 @@ import androidx.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 
 /**
@@ -34,6 +35,7 @@ final class TrackLruPrefs {
             Context context = Utils.getContext();
             return context == null ? null : context.getSharedPreferences(name, Context.MODE_PRIVATE);
         } catch (Exception ex) {
+            Logger.printException(() -> "Could not open preferences: " + name, ex);
             return null;
         }
     }

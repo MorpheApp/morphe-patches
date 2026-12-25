@@ -73,6 +73,7 @@ private val downloadsResourcePatch = patch {
         PreferenceScreen.DOWNLOADS.addPreferences(
             ListPreference("morphe_download_mode"),
             SwitchPreference("morphe_music_sync_in_app_downloads", summary = true),
+            SwitchPreference("morphe_download_force_1080p", summary = true),
             SwitchPreference("morphe_download_force_4k", summary = true),
             exportDownloadFolderPreference(),
             SwitchPreference("morphe_external_downloader_menu", summary = true),
@@ -373,15 +374,5 @@ internal fun addMenuBottomSheetItems(extensionClass: String, name: String) {
     }
 
     // The items have no command, so the app only closes the menu when one is clicked.
-    MenuItemClickFingerprint.let {
-        val menuItemField = it.instructionMatches.first().fieldReference
-
-        it.method.addInstructions(
-            0,
-            """
-                iget-object t0, p0, $menuItemField
-                invoke-static { t0 }, $extensionClass->onMenuItemClick(Ljava/lang/Object;)V
-            """
-        )
-    }
+    hookMenuItemClick("$extensionClass->onMenuItemClick(Ljava/lang/Object;)V")
 }

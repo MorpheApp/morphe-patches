@@ -143,11 +143,17 @@ Jotta toiminto pysyy käytössä taustatoiston aikana, aseta YouTuben akun käyt
   <string name="morphe_discord_rpc_button_label_summary">Videon avaavan painikkeen teksti</string>
   <string name="morphe_discord_rpc_placeholders_summary">Paikkamerkit: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Poista video profiilistasi, kun toisto on tauolla</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Näytä animoitu esikatselu</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Näytä videon lyhyt animoitu esikatselu pikkukuvan sijaan, jos videossa on sellainen
+
+Vaatii kirjautumisen Discord-tilillesi"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Näytä painike, joka avaa videon YouTubessa</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Näytä videon kulunut ja jäljellä oleva aika</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Estää kaksinkertaisella napautuksella siirtymisen vahingossa seuraavaan tai edelliseen lukuun</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Poistaa käytöstä kaksoisnapautusliikkeen, joka ohittaa luvut, mikä voi vahingossa laukaistua yhdellä sormella</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">Poista kelauspallo kaksoisnapautuksesta</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">Poistaa käytöstä kaksoisnapautuksen jälkeen kelauspalkin kahvan perässä näkyvän pillerin, joka näyttää ohitetut sekunnit</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">Tarjoaa 1440p- ja 4K-lataukset, vaikka YouTube päättäisi, ettei tämä laite voi toistaa niitä</string>
@@ -327,7 +333,7 @@ Vientikansio: %s"</string>
   <string name="morphe_video_bookmarks_library_button_title">Näytä Kaikki kirjanmerkit -painike</string>
   <string name="morphe_video_bookmarks_library_button_summary">Napauta näyttääksesi kaikkien videoiden kirjanmerkit</string>
   <string name="morphe_video_bookmarks_library_title">Kaikki kirjanmerkit</string>
-  <string name="morphe_video_bookmarks_library_summary">Näytä, nimeä uudelleen ja poista kaikkien videoiden kirjanmerkit</string>
+  <string name="morphe_video_bookmarks_library_summary">Näytä kaikkien videoiden kirjanmerkit. Napauta ja pidä kirjanmerkkiä painettuna nimetäksesi tai poistaaksesi sen, tai videota poistaaksesi kaikki sen kirjanmerkit</string>
   <string name="morphe_video_bookmarks_title">Kirjanmerkit</string>
   <string name="morphe_video_bookmarks_search_hint">Etsi videoita ja kirjanmerkkejä</string>
   <string name="morphe_video_bookmarks_empty">Ei vielä kirjanmerkkejä. Napauta videosoittimen Kirjanmerkki-painiketta merkitäksesi nykyisen kohdan kirjanmerkiksi</string>
@@ -336,6 +342,7 @@ Vientikansio: %s"</string>
   <string name="morphe_video_bookmarks_already_added">Kirjanmerkitty jo kohdassa %s</string>
   <string name="morphe_video_bookmarks_label_hint">Kirjanmerkin nimi</string>
   <string name="morphe_video_bookmarks_delete">Poista</string>
+  <string name="morphe_video_bookmarks_delete_all_confirm">Poistetaanko kaikki tämän videon kirjanmerkit (%s)?</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Tyhjennä jono</string>
   <string name="morphe_native_playlist_queue_cleared">Jono tyhjennetty</string>
@@ -396,6 +403,8 @@ Tieto: Ei välttämättä toimi suoratoistoissa"</string>
   <string name="morphe_play_all_button_type_entry_11">Jäsenille vain Shorts</string>
   <string name="morphe_play_all_button_type_entry_12">Vain jäsenten striimivideot</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">Säilytä soittolistan paneelin sijainti</string>
+  <string name="morphe_keep_playlist_panel_position_summary">Soittolista soittimen alapuolella ei vieritä, kun napautat siinä olevaa videota</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">Piilota soittolistan poiston snackbar-ilmoitus</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">Vahvistusta ei näytetä, kun video poistetaan soittolistalta</string>
   <string name="morphe_playlist_long_press_drag_title">Pidä painettuna järjestääksesi soittolistan videot uudelleen</string>
@@ -662,6 +671,8 @@ Korjaa tämä ottamalla käyttöön 'Naamioi videovirrat' ja vaihtamalla 'Oletus
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears on videos uploaded by the logged-in user. -->
   <string name="morphe_hide_hype_button_title">Piilota Hype-painike</string>
+  <string name="morphe_hide_like_count_title">Piilota tykkäysten määrä</string>
+  <string name="morphe_hide_like_count_summary">Piilottaa tykkäysten määrän, mutta ei Tykkää-painiketta</string>
   <string name="morphe_hide_more_button_title">Piilota Lisää-painike</string>
   <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_promote_button_title">Piilota Mainosta-painike</string>
@@ -697,6 +708,9 @@ Korjaa tämä ottamalla käyttöön 'Naamioi videovirrat' ja vaihtamalla 'Oletus
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Piilota Koti-painike</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">Sinä</string>
+  <string name="morphe_move_you_button_to_toolbar_title">Siirrä Sinä-painike työkalupalkkiin</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">Näyttää Sinä-painikkeen työkalupalkissa navigointipalkin sijaan</string>
   <string name="morphe_hide_you_button_title">Piilota Sinä-painike</string>
   <string name="morphe_hide_you_button_user_dialog_message">"Tämä piilottaa \"Sinä\"-painikkeen, jota käytetään Asetusten avaamiseen.
 
@@ -785,7 +799,9 @@ Päästäksesi Asetuksiin, ota Asetukset-painike käyttöön kohdasta:
   <string name="morphe_player_top_buttons_background_summary">Näyttää myös soittimen yläreunassa olevien ohjauspainikkeiden taustan, jotta ne pysyvät luettavina kirkkaan videon päällä</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Lasimainen tausta soittimen ohjaimille</string>
-  <string name="morphe_glass_player_control_buttons_summary">Piirtää soittimen ohjauspainikkeiden, videon keston, koko näytön pikanäppäinten ja SponsorBlock-ohituspainikkeiden taustan huurinaalasina. Vaatii Android 12:n tai uudemman version</string>
+  <string name="morphe_glass_player_control_buttons_summary">Piirtää soittimen ohjauspainikkeiden, videon keston, koko näytön pikanäppäinten, SponsorBlock-ohituspainikkeiden ja pyyhkäisynohjausten peitteen taustan huurinalasina. Vaatii Android 12:n tai uudemman version</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">Lasisoittimen ohjaimien reunus</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">Piirtää valoreunuksen soittimen ohjainten lasin ympärille</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Lasimaisten soittimen ohjainten sävy</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">Ei sävyä</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">Sininen</string>
@@ -826,8 +842,8 @@ Päästäksesi Asetuksiin, ota Asetukset-painike käyttöön kohdasta:
 'Caption-evästeet' on annettava."</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Tekstitykset</string>
-  <string name="morphe_captions_enabled_title">Käytä Morphe-tekstityksiä</string>
-  <string name="morphe_captions_enabled_summary">Kytke pois käytöstä käyttääksesi YouTuben sisäänrakennettuja tekstityksiä ja tekstityksen ohjaimia. Asetuksesi tallennetaan</string>
+  <string name="morphe_captions_enabled_title">Ota Morphen tekstitysominaisuudet käyttöön</string>
+  <string name="morphe_captions_enabled_summary">Kytke pois käytöstä poistaaksesi kaikki Morphen lisäämät tekstitysominaisuudet</string>
   <string name="morphe_captions_advanced_title">Lisäasetukset</string>
   <string name="morphe_captions_advanced_summary">Eväste- ja litterointivaihtoehdot</string>
   <string name="morphe_captions_languages_title">Kieli ja kääntäminen</string>
@@ -988,6 +1004,8 @@ Haku lähettää videon tunnuksen, ei YouTube-evästeitä tai tilin tunnistetiet
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Tekstitykset kuva kuvassa -tilassa</string>
   <string name="morphe_captions_in_miniplayer_title">Tekstitykset pienennetyssä soittimessa</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">Piilota tekstitykset koko näytön vedolla</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">Vedä hieman alaspäin koko näytön tilassa piilottaaksesi tekstitykset, kunnes vapautat</string>
   <string name="morphe_captions_about_export_title">Käsikirjoituksen vienti</string>
   <string name="morphe_captions_about_export_summary">"Ota käyttöön Kopioi tekstitys kohdassa Lisäasetukset ja avaa sitten videon tekstityspaneeli. Kopioi tallentaa tekstin leikepöydälle; Vie tallentaa TXT-, SRT- tai WebVTT-tiedoston Androidin asiakirjanvalitsimen avulla.
 
@@ -1243,6 +1261,9 @@ Muutoksia ovat muun muassa:
   <string name="morphe_queue_type_entry_2">Alkuperäinen jono</string>
   <string name="morphe_queue_type_entry_3">Morphen jono</string>
   <string name="morphe_queue_type_entry_4">Morphen jono asiakaspuolella</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">Palauta YouTuben vanha fontti</string>
+  <string name="morphe_restore_old_youtube_font_summary">Käyttää edellistä YouTube-fonttia uuden YouTube Marquee -fontin sijasta</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Laitteen asettelu</string>
   <string name="morphe_change_form_factor_ai_hint">Säädä sovelluksen ulkoasu vastaamaan tabletin, television tai auton versiota</string>
@@ -1305,6 +1326,8 @@ Auton asettelu
   <string name="morphe_interface_ambient_colors_summary">Värittää etusivun ja kanavasivujen yläosan pehmeällä hohdolla, joka poimitaan pikkukuvista, bannerista tai avatarista</string>
   <string name="morphe_shorts_ambient_mode_title">Shorts-videoiden tunnelmavalaistus</string>
   <string name="morphe_shorts_ambient_mode_summary">Täyttää Shorts-videoiden ympärillä olevat tummat alueet pehmeällä, videon värejä vastaavalla hehkulla</string>
+  <string name="morphe_watch_page_ambient_colors_title">Katselusivun ympäristön värit</string>
+  <string name="morphe_watch_page_ambient_colors_summary">Värjää katselusivun soittimen alapuolen pehmeällä hehkulla videon pikkukuvan perusteella, kun ympäristötila on pois päältä soittimen valikossa. Kytkee parannetun ympäristötilan pois päältä</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Piilota automaattinen esikatselu</string>
   <string name="morphe_hide_autoplay_preview_summary">Piilottaa seuraavan videon esikatselun koko näytössä automaattisen toiston alkaessa</string>
@@ -1592,6 +1615,8 @@ Avainsanat voivat olla mitä tahansa videoiden otsikoissa näkyvää tekstiä. @
   <string name="morphe_hide_stats_hidden_24h_reset_title">Nollaa viimeisten 24 tunnin laskuri?</string>
   <string name="morphe_hide_stats_hidden_all_title">Videot piilotettu, kaikki ajat</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Nollaa kaikki laskurit?</string>
+  <string name="morphe_show_full_feed_titles_title">Näytä videoiden koko otsikot syötteissä</string>
+  <string name="morphe_show_full_feed_titles_summary">Käärii pitkät videoiden otsikot syötteissä, kanavan videoissa, soittolistoissa, tilauksissa ja katseluhistoriassa</string>
   <string name="morphe_unwatched_videos_screen_title">Katsomattomat videot</string>
   <string name="morphe_unwatched_videos_screen_summary">Suodata katsotut videot ja valitse, missä työkalupalkin kytkin näytetään</string>
   <string name="morphe_hide_watched_videos_title">Piilota katsotut videot</string>
@@ -1786,6 +1811,42 @@ Jos haluat näyttää ääniraitavalikon, vaihda \"Naamioi videovirrat\" -asetuk
   <string name="morphe_disable_sign_in_to_tv_popup_title">Poista käytöstä Kirjaudu televisioon -ponnahdusikkuna</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Piilota videon aikaleima</string>
+  <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_settings_title">Nestelasi</string>
+  <string name="morphe_liquid_glass_settings_summary">Piirtää lasisen navigointipalkin, minisoittimen, valikot, pikkukuvan merkit sekä soittimen ja minisoittimen painikkeet nestemäisenä lasina</string>
+  <string name="morphe_liquid_glass_badges_summary">Käyttää nestelasia lasisiin pikkukuvan merkkeihin</string>
+  <string name="morphe_liquid_glass_badges_title">Pikkukuvan merkit</string>
+  <string name="morphe_liquid_glass_menus_summary">Käyttää nestelasia lasisiin levyihin, valikoihin ja ponnahdusikkunoihin</string>
+  <string name="morphe_liquid_glass_menus_title">Valikot ja ponnahdusikkunat</string>
+  <string name="morphe_liquid_glass_miniplayer_summary">Käyttää nestemäistä lasia minimalistiseen lasiseen minisoittimeen</string>
+  <string name="morphe_liquid_glass_miniplayer_title">Minisoitin</string>
+  <string name="morphe_liquid_glass_navigation_bar_summary">Käyttää nestemäistä lasia lasiseen navigointipalkkiin</string>
+  <string name="morphe_liquid_glass_navigation_bar_title">Navigointipalkki</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Lisää nestemäistä lasia lasisiin soitusohjaimiin ja minisoittimen painikkeisiin, jos lasiset soitusohjaimet on otettu käyttöön</string>
+  <string name="morphe_liquid_glass_player_buttons_title">Soittimen ja minisoittimen painikkeet</string>
+  <string name="morphe_liquid_glass_settings_summary_none">Päällä, mutta ei käytössä missään</string>
+  <string name="morphe_liquid_glass_settings_summary_off">Pois</string>
+  <string name="morphe_liquid_glass_settings_summary_on">Päällä: %s</string>
+  <string name="morphe_liquid_glass_studio_detached_search_summary">Näyttää hakupainikkeen omassa lasiympyrässään</string>
+  <string name="morphe_liquid_glass_studio_detached_search_title">Irrotettu hakupainike</string>
+  <string name="morphe_liquid_glass_studio_enabled_summary">Kytkee nestemäisen lasiefektin päälle tai pois päältä kaikkialla</string>
+  <string name="morphe_liquid_glass_studio_hint">Vedä esikatselua tai napauta välilehtiä</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_summary">Pidä painettuna ja vedä välilehtien yli kohotetulla lasilinssillä</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_title">Pidä painettuna ja liu\'uta välilehtiä</string>
+  <string name="morphe_liquid_glass_studio_note">Nestemäistä lasia piirretään lasisen navigointipalkin, lasisen minisoittimen, lasisten valikoiden, lasisten pikkukuvaruutujen merkkien ja lasisten soitusohjaimien päälle. Ota nämä käyttöön omista asetuksistaan. Minisoittimen painikkeet käyttävät lasisten soitusohjaimien asetusta</string>
+  <string name="morphe_liquid_glass_studio_preview_dark">Tumma</string>
+  <string name="morphe_liquid_glass_studio_preview_light">Vaalea</string>
+  <string name="morphe_liquid_glass_studio_preview_move">Siirrä</string>
+  <string name="morphe_liquid_glass_studio_preview_pause">Tauko</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_home">Koti</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">Tilaustilaukset</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_you">Sinä</string>
+  <string name="morphe_liquid_glass_studio_section_navigation_bar">Navigointipalkki</string>
+  <string name="morphe_liquid_glass_studio_section_where">Missä sitä käytetään</string>
+  <string name="morphe_liquid_glass_studio_tint_summary">Lisää pehmeän kerroksen, jotta kuvakkeet ja tekstit pysyvät helposti luettavina kirkkaan sisällön päällä</string>
+  <string name="morphe_liquid_glass_studio_tint_title">Sävytys</string>
+  <string name="morphe_liquid_glass_studio_title">Nestemäinen lasi</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Live-chatin kääntäminen</string>
   <string name="morphe_live_chat_translate_screen_summary">Käännä live-chatin ja live-chatin toiston viestit</string>
@@ -2034,6 +2095,34 @@ Jos haluat näyttää ääniraitavalikon, vaihda \"Naamioi videovirrat\" -asetuk
   <string name="morphe_shorts_autoplay_flyout_title_on">Toista Shortsit automaattisesti · Päällä</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">Shorts-kuvakkeen tyyli</string>
+  <string name="morphe_shorts_like_photo_title">Shorts-tykkäyksen sydän</string>
+  <string name="morphe_shorts_like_photo_summary">Valitse PNG-kuva tai valokuva täyttämään Shorts-videoiden tykkäyssydän</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_summary">Täyttää myös suuren sydämen, joka näkyy, kun Short-videota napautetaan kahdesti</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_title">Täytä myös suuri sydän</string>
+  <string name="morphe_shorts_like_photo_studio_change">Vaihda kuva</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_summary">Korvaa tykätty sydän vain Shortseissa</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_title">Näytä Shortseissa</string>
+  <string name="morphe_shorts_like_photo_studio_heart_fill">Sydämen täyttö</string>
+  <string name="morphe_shorts_like_photo_studio_hint">Napauta sydäntä testataksesi</string>
+  <string name="morphe_shorts_like_photo_studio_original">Alkuperäinen PNG</string>
+  <string name="morphe_shorts_like_photo_studio_pick">Valitse kuva tai PNG</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_custom">Tykätty kuvalla. Napauta poistaaksesi tykkäyksen</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">Tykätty. Valitse kuva alta</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_off">Tykätty. Kuva on pois päältä</string>
+  <string name="morphe_shorts_like_photo_studio_preview_unliked">Ei tykätty. Napauta tykätäksesi</string>
+  <string name="morphe_shorts_like_photo_studio_rim_summary">Lisää ohuen reunuksen sydämen täytöskuviin</string>
+  <string name="morphe_shorts_like_photo_studio_rim_title">Ohut valkoinen reunus</string>
+  <string name="morphe_shorts_like_photo_studio_section_options">Asetukset</string>
+  <string name="morphe_shorts_like_photo_studio_section_shape">Täytä muoto</string>
+  <string name="morphe_shorts_like_photo_studio_size_summary">Suurempi kuva peittää punaiset reunat kokonaan</string>
+  <string name="morphe_shorts_like_photo_studio_size_title">Kuvan koko</string>
+  <string name="morphe_shorts_like_photo_studio_title">Shorts-tykkäyssydän</string>
+  <string name="morphe_shorts_like_photo_summary_heart_fill">Sydämen täyttö, vain Shorts-videoilla</string>
+  <string name="morphe_shorts_like_photo_summary_no_photo">Valitse PNG-kuva tai valokuva täyttääksesi tykätystä sydämestä Shorts-videoilla</string>
+  <string name="morphe_shorts_like_photo_summary_off">pois. Valokuva tallennettu</string>
+  <string name="morphe_shorts_like_photo_summary_original">Alkuperäinen PNG, vain Shorts-videoilla</string>
+  <string name="morphe_shorts_like_photo_toast_invalid">Kuvaa ei voitu ladata</string>
+  <string name="morphe_shorts_like_photo_toast_updated">Shorts-videon tykkäyspäivitys on tehty</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">Salli vieritys incognito-tilassa</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Katso Shorts-videoita lisäämättä niitä katseluhistoriaasi</string>
@@ -2045,6 +2134,19 @@ Jos haluat näyttää ääniraitavalikon, vaihda \"Naamioi videovirrat\" -asetuk
   <string name="morphe_shorts_player_type_regular_player">Tavallinen soitin</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Tavallinen soitin kokoruututilassa</string>
   <string name="morphe_shorts_player_type_shorts">Shorts-soitin</string>
+  <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
+  <string name="morphe_shorts_seekbar_position_title">Shorts-videon etenemispalkki</string>
+  <string name="morphe_shorts_seekbar_position_summary">Siirrä Shorts-soittimen etenemispalkkia ja muuta sen sivumarginaaleja</string>
+  <string name="morphe_shorts_seekbar_position_summary_default">Oletusasento</string>
+  <string name="morphe_shorts_seekbar_position_summary_height">Korkeus %s%%</string>
+  <string name="morphe_shorts_seekbar_studio_height_summary">Siirrä haku- tai etenemispalkkia alhaalta (0 %) ylös (100 %)</string>
+  <string name="morphe_shorts_seekbar_studio_height_title">Korkeus</string>
+  <string name="morphe_shorts_seekbar_studio_note">Kosketa ja liu\'uta yllä olevaa esikatselua asettaaksesi palkin kyseiselle korkeudelle</string>
+  <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (noin %2$s dp)</string>
+  <string name="morphe_shorts_seekbar_studio_section_position">Sijainti</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_summary">Pitää palkin päät poissa näytön pyöristetyistä kulmista. Arvo 0 säilyttää oletusmarginaalin</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_title">Sivuväli</string>
+  <string name="morphe_shorts_seekbar_studio_title">Shorts-etenemispalkki</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
   <string name="morphe_snackbar_screen_summary">Piilota snackbarit tai muuta niiden värejä ja muotoa</string>
@@ -2428,7 +2530,7 @@ AV1-videon toisto saattaa pätkiä"</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_title">Mainosten valkolista ponnahdusvalikossa</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_summary">Lisää ponnahdusvalikkoon kohde, joka sallii mainosten toiston kyseisen videon kanavalla</string>
   <!-- "Spoof video streams" must use the same translation as morphe_spoof_video_streams_screen_title -->
-  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Tämä ominaisuus saattaa vaatia PotHelperin käyttöä tai \"Naamioi videovirrat\" -asetuksen vaihtamista TV- tai Android VR -kirjautumiseen</string>
+  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Tämä ominaisuus saattaa vaatia \'Morphe MicroG stream spoofing\' -toiminnon käyttöä tai \'Naamioi videovirrat\' -asetuksen vaihtamista TV- tai Android VR -kirjautumiseen</string>
   <string name="morphe_playback_speed_channel_whitelist_title">Kanavien toistonopeuden valkolista</string>
   <string name="morphe_playback_speed_channel_whitelist_summary">Sallittujen kanavien videot toistetaan aina nopeudella 1.0x</string>
   <string name="morphe_playback_speed_channel_whitelist_flyout_add">Lisää kanava toistonopeuden sallittujen luetteloon</string>
@@ -2757,6 +2859,7 @@ Napauta tästä avataksesi OpenRouter.ai"</string>
   <string name="morphe_vot_voice_gender_female_multilingual">Monikielinen nainen</string>
   <string name="morphe_vot_voice_gender_male">Mies</string>
   <string name="morphe_vot_voice_gender_male_multilingual">Monikielinen mies</string>
+  <string name="morphe_vot_voice_unavailable">Ääni %1$s ei vastaa, käytetään ääntä %2$s</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">Kaikki asetukset</string>
   <string name="morphe_clear_all">Tyhjennä kaikki</string>

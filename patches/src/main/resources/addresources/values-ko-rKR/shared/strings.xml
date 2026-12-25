@@ -231,45 +231,51 @@ Second \"item\" text"</string>
 
 검색을 진행하는 중에 해당 동작이 사라졌기 때문에, 여러 개의 플래그가 관련되어 있을 수도 있고, 앞서 제시된 답변 중 하나가 잘못되었을 수도 있습니다"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
-  <!-- misc.gms.gmsCoreSupportResourcePatch -->
-  <string name="morphe_gms_core_screen_summary">MicroG 옵션 설정</string>
+  <!-- misc.gms.microGSupportResourcePatch -->
+  <string name="morphe_microg_screen_summary">MicroG 옵션 설정</string>
   <string name="microg_settings_ai_hint">Google 계정 로그인, GmsCore 및 백그라운드 푸시 알림 설정 관리</string>
   <string name="microg_settings_summary">MicroG 설정을 실행할 수 있습니다</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
-  <string name="gms_core_toast_not_installed_message">MicroG가 설치되어 있지 않습니다. 설치하세요</string>
-  <string name="gms_core_dialog_title">필수 조치</string>
-  <string name="gms_core_dialog_outdated_message">"MicroG %1$s 버전은 오래되어 문제가 발생할 수 있습니다
+  <string name="microg_toast_not_installed_message">MicroG가 설치되어 있지 않습니다. 설치하세요</string>
+  <string name="microg_dialog_title">필수 조치</string>
+  <string name="microg_dialog_old_microg_title">새로운 MicroG 필요함</string>
+  <string name="microg_dialog_old_microg_message">"이 앱은 이제 새로운 MicroG가 필요하며, 설치된 이전 버전의 MicroG와는 더 이상 호환되지 않습니다
+
+이전 버전의 MicroG는 새로운 버전으로 업데이트할 수 없습니다. 탭하여 웹사이트를 연 다음, 새로운 MicroG를 다운로드하고 설치하세요
+
+계정 정보를 새로운 MicroG로 복사할 수 있도록 이전 버전의 MicroG를 먼저 삭제하지 마세요"</string>
+  <string name="microg_dialog_outdated_message">"MicroG %1$s 버전은 오래되어 문제가 발생할 수 있습니다
 
 MicroG를 최신 %2$s 버전으로 업데이트하세요"</string>
-  <string name="gms_core_dialog_ignore_text">무시</string>
-  <string name="gms_core_dialog_conflict_message">"설치된 MicroG는 Morphe가 권장하지 않습니다:
+  <string name="microg_dialog_ignore_text">무시</string>
+  <string name="microg_dialog_conflict_message">"설치된 MicroG는 Morphe가 권장하지 않습니다:
 
 %s
 
 탭하여 제거한 다음 이 앱을 다시 열고 MicroG RE를 설치하세요"</string>
-  <string name="gms_core_dialog_uninstall_text">설치 제거</string>
+  <string name="microg_dialog_uninstall_text">설치 제거</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
-  <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG에는 백그라운드에서 실행할 수 있는 권한이 없습니다.
+  <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG에는 백그라운드에서 실행할 수 있는 권한이 없습니다.
 
 본 기기의 \"Don't kill my app\" 가이드를 참고하여 MicroG 설치에 관한 지침을 적용하세요.
 
 이러한 조치 없이는 앱이 정상적으로 작동하지 않습니다"</string>
-  <string name="gms_core_dialog_open_website_text">웹사이트 열기</string>
-  <string name="gms_core_dialog_not_whitelisted_using_battery_optimizations_message">"MicroG 앱 배터리 최적화를 비활성화(제한 없음)하여 앱 문제를 방지할 수 있습니다.
+  <string name="microg_dialog_open_website_text">웹사이트 열기</string>
+  <string name="microg_dialog_not_whitelisted_using_battery_optimizations_message">"MicroG 앱 배터리 최적화를 비활성화(제한 없음)하여 앱 문제를 방지할 수 있습니다.
 
 MicroG 앱 배터리 최적화를 비활성화(제한 없음)하더라도, 배터리 사용량에 부정적인 영향을 미치지 않습니다.
 
 앱 배터리 최적화를 비활성화(제한 없음)하려면 '계속' 버튼을 탭하세요"</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_title">MicroG 배터리 최적화 대화 상자 표시하기</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_user_dialog_message">"이 설정을 비활성화하면 MicroG 배터리 최적화 대화 상자가 숨겨집니다
+  <string name="morphe_microg_battery_optimization_dialog_title">MicroG 배터리 최적화 대화 상자 표시하기</string>
+  <string name="morphe_microg_battery_optimization_dialog_user_dialog_message">"이 설정을 비활성화하면 MicroG 배터리 최적화 대화 상자가 숨겨집니다
 
 배터리 최적화를 변경하지 않으면 다음과 같은 문제가 발생할 수 있습니다:
 • 앱이 갑자기 종료될 수 있습니다
 • 알림이 작동하지 않을 수 있습니다
 • 백그라운드 재생이 작동하지 않을 수 있습니다"</string>
-  <string name="morphe_gms_core_remote_auth_title">Google 앱에 로그인</string>
-  <string name="morphe_gms_core_remote_auth_summary">MicroG를 통해 다른 Google 앱에 로그인할 수 있도록 허용합니다</string>
-  <string name="morphe_gms_core_remote_auth_not_available">최신 MicroG-RE로 업데이트가 필요합니다</string>
+  <string name="morphe_microg_remote_auth_title">Google 앱에 로그인</string>
+  <string name="morphe_microg_remote_auth_summary">MicroG를 통해 다른 Google 앱에 로그인할 수 있도록 허용합니다</string>
+  <string name="morphe_microg_remote_auth_not_available">최신 MicroG로 업데이트가 필요합니다</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">공유 시트 변경하기</string>
   <string name="morphe_open_system_share_sheet_summary">콘텐츠를 공유할 경우에 앱 기본 공유 시트 대신 시스템 공유 시트를 실행합니다</string>

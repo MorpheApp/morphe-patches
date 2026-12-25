@@ -632,18 +632,33 @@ public class PreferredCaptionLanguagePatch {
     static CaptionTrackInterface findBestLanguageTrack(@Nullable List<CaptionTrackInterface> tracks,
             String target, boolean preferAuthored) {
         if (tracks == null) return null;
+        final boolean generic = preferAuthored && target.indexOf('-') < 0;
+        CaptionTrackInterface regionalUpload = null;
         CaptionTrackInterface best = null;
         int bestRank = 0;
         for (CaptionTrackInterface track : tracks) {
             if (track == null) continue;
-            int match = CaptionLanguage.matchRank(track.patch_getLanguageCode(), target);
+            String language = track.patch_getLanguageCode();
+            int match = CaptionLanguage.matchRank(language, target);
             if (match == 0) continue;
             String vssId = preferAuthored ? track.patch_getVssId() : null;
-            int rank = 2 * match + (preferAuthored && vssId != null && vssId.startsWith(".") ? 1 : 0);
+            boolean authored = vssId != null && vssId.startsWith(".");
+            int rank = 2 * match + (authored ? 1 : 0);
+            // A generic preference (en) can use an uploaded regional track (en-US)
+            // instead of automatic captions, without changing the order of uploaded tracks.
+            if (generic && authored && regionalUpload == null && !target.equals(language)
+                    && target.equals(CaptionLanguage.getLanguageKey(language))) {
+                Locale locale = Locale.forLanguageTag(CaptionLanguage.normalizeLanguageCode(language));
+                if (locale.getScript().isEmpty() && !locale.getCountry().isEmpty()) regionalUpload = track;
+            }
             if (rank > bestRank) {
                 best = track;
                 bestRank = rank;
             }
+        }
+        if (regionalUpload != null && best != null) {
+            String vssId = best.patch_getVssId();
+            if (vssId != null && vssId.startsWith("a.")) return regionalUpload;
         }
         return best;
     }

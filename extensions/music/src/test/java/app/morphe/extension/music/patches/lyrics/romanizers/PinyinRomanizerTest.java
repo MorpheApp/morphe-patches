@@ -113,7 +113,7 @@ public class PinyinRomanizerTest {
 
     @Test
     public void wordGroupsAlsoWorkWithRime() {
-        final String before = Settings.LYRICS_ROMANIZE_LANGUAGE.get();
+        String before = Settings.LYRICS_ROMANIZE_LANGUAGE.get();
         try {
             Settings.LYRICS_ROMANIZE_LANGUAGE.save("yue");
             assertArrayEquals(new int[]{0, 0, 0}, PinyinRomanizer.wordGroups("一个人"));

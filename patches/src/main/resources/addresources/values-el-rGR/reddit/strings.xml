@@ -377,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Απόκρυψη της ενότητας \"Άλλοι αναζητούν επίσης\"</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Απόκρυψη της ενότητας \"Άλλοι αναζητούν επίσης\" από τα αποτελέσματα αναζήτησης</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">Απόκρυψη καρφιτσωμένων δημοσιεύσεων</string>
+  <string name="morphe_hide_pinned_posts_summary">Απόκρυψη καρφιτσωμένων δημοσιεύσεων στα feeds των subreddit</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">Ταχύτητα αναπαραγωγής βίντεο</string>
   <string name="morphe_video_playback_speed_controls_summary">Προσθέτει τους ελεγχους ταχύτητας αναπαραγωγής του Reddit (0,5x έως 2x) στον πρόγραμμα αναπαραγωγής βίντεο πλήρους οθόνης</string>
@@ -401,6 +404,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_feed_post_subreddit_icon_summary">Απόκρυψη του εικονιδίου subreddit στην κεφαλίδα των αναρτήσεων στις ροές</string>
   <string name="morphe_hide_feed_post_mod_badge_title">Απόκρυψη insignίων mod στις ροές</string>
   <string name="morphe_hide_feed_post_mod_badge_summary">Απόκρυψη insignίων διαχειριστών και admin στην κεφαλίδα των αναρτήσεων στις ροές</string>
+  <string name="morphe_hide_feed_post_menu_button_title">Απόκρυψη κουμπιών μενού στις ροές</string>
+  <string name="morphe_hide_feed_post_menu_button_summary">Κρύβει το κουμπί μενού (τρεις τελείες) των αναρτήσεων στις ροές. Οι ανοιχτές αναρτήσεις εξακολουθούν να εμφανίζουν το κουμπί μενού τους</string>
   <string name="morphe_hide_feed_post_header_title">Απόκρυψη κεφαλίδας publicación στις ροές subreddit</string>
   <string name="morphe_hide_feed_post_header_summary">Απόκρυψη ολόκληρης της κεφαλίδας, συμπεριλαμβανομένου του κουμπιού μενού, σε δημοσιεύσεις που εμφανίζουν τον συγγραφέα, όπως στις ροές subreddit</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
@@ -454,6 +459,9 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Απενεργοποίηση αναδυόμενου παραθύρου στη λήψη στιγμιότυπου οθόνης</string>
   <string name="morphe_disable_screenshot_popup_summary">Απενεργοποιεί το αναδυόμενο παράθυρο που εμφανίζεται κατά τη λήψη στιγμιότυπου της οθόνης</string>
+  <!-- layout.search.hideSearchBarLogoPatch -->
+  <string name="morphe_hide_search_bar_logo_title">Απόκρυψη λογοτύπου γραμμής αναζήτησης</string>
+  <string name="morphe_hide_search_bar_logo_summary">Αποκρύπτει το λογότυπο του Reddit στη γραμμή αναζήτησης</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Εμφάνιση των Προσαρμοσμένων Feed σε δική τους γραμμή</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Μετακινεί τα Προσαρμοσμένα Feed έξω από τις Κοινότητες σε δική τους γραμμή πάνω από τα Αγαπημένα</string>
@@ -469,6 +477,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">Απόκρυψη ραφιού \"Reddit Pro\"</string>
   <string name="morphe_hide_resources_shelf_title">Απόκρυψη ραφιού \"Πόροι\"</string>
   <string name="morphe_hide_start_a_community_shelf_title">Απόκρυψη ραφιού «Ξεκινήστε μια κοινότητα»</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">Όριο πρόσφατα επισκεφθείσμων κοινοτήτων</string>
+  <string name="morphe_recently_visited_limit_summary">Επιλέξτε πόσες κοινότητες να διατηρήσετε (%1$s–%2$s). Εάν μειώσετε το όριο, το Reddit θα αφαιρέσει τις παλαιότερες εγγραφές την επόμενη φορά που θα επισκεφθείτε μια κοινότητα</string>
+  <string name="morphe_recently_visited_limit_invalid">Εισαγάγετε έναν ακέραιο αριθμό από %1$s έως %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Εμφάνιση ρυθμίσεων Morphe</string>
   <string name="morphe_settings_in_sidebar_summary">Εμφανίζει τις ρυθμίσεις του Morphe στο πάνω μέρος της πλευρικής γραμμής</string>

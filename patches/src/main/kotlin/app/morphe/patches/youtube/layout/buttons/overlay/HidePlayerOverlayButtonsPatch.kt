@@ -19,9 +19,9 @@ import app.morphe.patcher.resource.resourceId
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.smali.ExternalLabel
-import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
+import app.morphe.patches.shared.misc.settings.preference.seekBarPreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playservice.is_21_35_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_42_or_greater
@@ -67,10 +67,7 @@ val hidePlayerOverlayButtonsPatch = patch(
                 SwitchPreference("morphe_hide_player_previous_next_buttons", titleKey = "morphe_hide_previous_next_buttons_title"),
                 SwitchPreference("morphe_hide_settings_button"),
             ),
-            NonInteractivePreference(
-                key = "morphe_player_control_buttons_background_opacity",
-                tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
-            ),
+            seekBarPreference("morphe_player_control_buttons_background_opacity"),
             SwitchPreference("morphe_player_top_buttons_background", summary = true),
         )
 

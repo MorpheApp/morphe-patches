@@ -32,6 +32,17 @@ public class LyricsViewSupportTest {
     }
 
     @Test
+    public void opticalTrailingPaddingCompensatesAdvanceAndBearing() {
+        // Equal numeric padding leaves a larger right gap when the measured line advance is
+        // wider than the visible ink (trailing letter spacing plus glyph bearings).
+        assertEquals(34, LyricsViewSupport.opticalTrailingPadding(37, 40f, 1, 36));
+        // Without trailing spacing or bearing the paddings stay equal.
+        assertEquals(37, LyricsViewSupport.opticalTrailingPadding(37, 40f, 0, 40));
+        // Never produce a negative padding for a label whose advance exceeds the leading inset.
+        assertEquals(0, LyricsViewSupport.opticalTrailingPadding(10, 40f, 0, 5));
+    }
+
+    @Test
     public void currentTextSizeUsesFullscreenOnlyWhenSeparate() {
         Settings.LYRICS_TEXT_SIZE.save(24);
         Settings.LYRICS_FULLSCREEN_TEXT_SIZE.save(32);
@@ -172,54 +183,6 @@ public class LyricsViewSupportTest {
     @Test
     public void lineTextSizeSpNonBackgroundZero() {
         assertEquals(0, LyricsViewSupport.lineTextSizeSp(false, 0));
-    }
-
-    @Test
-    public void hasTranslationNullList() {
-        List<LyricsLine> originals = List.of(new LyricsLine(0, "hello"));
-        assertFalse(LyricsViewSupport.hasTranslation(null, originals));
-    }
-
-    @Test
-    public void hasTranslationEmptyList() {
-        List<LyricsLine> originals = List.of(new LyricsLine(0, "hello"));
-        assertFalse(LyricsViewSupport.hasTranslation(List.of(), originals));
-    }
-
-    @Test
-    public void hasTranslationSameText() {
-        List<String> translated = List.of("hello");
-        List<LyricsLine> originals = List.of(new LyricsLine(0, "hello"));
-        assertFalse(LyricsViewSupport.hasTranslation(translated, originals));
-    }
-
-    @Test
-    public void hasTranslationDifferentText() {
-        List<String> translated = List.of("hola");
-        List<LyricsLine> originals = List.of(new LyricsLine(0, "hello"));
-        assertTrue(LyricsViewSupport.hasTranslation(translated, originals));
-    }
-
-    @Test
-    public void hasTranslationNullEntryInList() {
-        List<String> translated = java.util.Arrays.asList(null, "hola");
-        List<LyricsLine> originals = List.of(new LyricsLine(0, "hello"), new LyricsLine(0, "world"));
-        assertTrue(LyricsViewSupport.hasTranslation(translated, originals));
-    }
-
-    @Test
-    public void hasTranslationAllNullOrEmpty() {
-        List<String> translated = java.util.Arrays.asList(null, "");
-        List<LyricsLine> originals = List.of(new LyricsLine(0, "hello"), new LyricsLine(0, "world"));
-        assertFalse(LyricsViewSupport.hasTranslation(translated, originals));
-    }
-
-    @Test
-    public void hasTranslationShorterList() {
-        List<String> translated = List.of("hola");
-        List<LyricsLine> originals = List.of(
-                new LyricsLine(0, "hello"), new LyricsLine(0, "world"));
-        assertTrue(LyricsViewSupport.hasTranslation(translated, originals));
     }
 
     @Test

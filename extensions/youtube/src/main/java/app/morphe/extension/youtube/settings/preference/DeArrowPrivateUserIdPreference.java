@@ -18,19 +18,7 @@ import app.morphe.extension.youtube.sponsorblock.preferences.SponsorBlockPrivate
 @SuppressWarnings("unused")
 public class DeArrowPrivateUserIdPreference extends SponsorBlockPrivateUserIdPreference {
 
-    public DeArrowPrivateUserIdPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public DeArrowPrivateUserIdPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
     public DeArrowPrivateUserIdPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-
-    public DeArrowPrivateUserIdPreference(Context context) {
-        super(context);
     }
 }

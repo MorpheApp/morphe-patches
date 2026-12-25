@@ -21,32 +21,13 @@ import app.morphe.extension.music.patches.scrobbling.listenbrainz.ListenBrainz;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 
 @SuppressWarnings({"unused", "deprecation"})
 public class ListenBrainzTokenPreference extends Preference {
 
-    private static final int STATUS_COLOR_ERROR = 0xFFE53935;
-    private static final int STATUS_COLOR_SUCCESS = 0xFF43A047;
-
-    public ListenBrainzTokenPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-        init();
-    }
-
-    public ListenBrainzTokenPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-        init();
-    }
-
     public ListenBrainzTokenPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        init();
-    }
-
-    public ListenBrainzTokenPreference(Context context) {
-        super(context);
         init();
     }
 
@@ -133,34 +114,27 @@ public class ListenBrainzTokenPreference extends Preference {
                 () -> {
                     String token = tokenInput.getText().toString().trim();
                     if (token.isEmpty()) {
-                        ThemedInput.showStatus(status,
-                                str("morphe_music_listenbrainz_token_status_empty"), STATUS_COLOR_ERROR);
+                        ThemedInput.showError(status, str("morphe_music_listenbrainz_token_status_empty"));
                         return;
                     }
-                    ThemedInput.showStatus(status, str("morphe_music_listenbrainz_token_status_validating"),
-                            ThemeUtils.getAppForegroundColor());
+                    ThemedInput.showProgress(status, str("morphe_music_listenbrainz_token_status_validating"));
                     Utils.runOnBackgroundThread(() -> {
                         try {
                             ListenBrainz.TokenValidation validation = ListenBrainz.validateToken(token);
                             Utils.runOnMainThread(() -> {
                                 if (validation.valid) {
-                                    ThemedInput.showStatus(status,
-                                            str("morphe_music_listenbrainz_token_status_valid", validation.userName),
-                                            STATUS_COLOR_SUCCESS);
+                                    ThemedInput.showSuccess(status,
+                                            str("morphe_music_listenbrainz_token_status_valid", validation.userName));
                                 } else {
                                     String reason = validation.message != null
                                             ? validation.message
                                             : str("morphe_music_listenbrainz_token_status_invalid_unknown");
-                                    ThemedInput.showStatus(status,
-                                            str("morphe_music_listenbrainz_token_status_invalid", reason),
-                                            STATUS_COLOR_ERROR);
+                                    ThemedInput.showError(status, str("morphe_music_listenbrainz_token_status_invalid", reason));
                                 }
                             });
                         } catch (Exception ex) {
-                            Utils.runOnMainThread(() ->
-                                    ThemedInput.showStatus(status,
-                                            str("morphe_music_listenbrainz_token_status_failed", ex.getMessage()),
-                                            STATUS_COLOR_ERROR));
+                            Utils.runOnMainThread(() -> ThemedInput.showError(status,
+                                    str("morphe_music_listenbrainz_token_status_failed", ex.getMessage())));
                         }
                     });
                 });

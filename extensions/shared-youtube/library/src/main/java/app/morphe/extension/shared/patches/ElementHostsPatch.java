@@ -73,6 +73,19 @@ public final class ElementHostsPatch {
     }
 
     /**
+     * @return Where the view itself draws its texts and images, not its child views, relative to the view.
+     *         Empty if the view is not an element host, or if it's not known where it draws them.
+     */
+    public static List<Rect> getDrawnBounds(@Nullable View view) {
+        if (view instanceof LithoHostInterface host) {
+            return LithoHostsPatch.getDrawnBounds(view, host);
+        }
+        return view instanceof PaintUnitsInterface paintUnits
+                ? RenderNextElementsPatch.getDrawnBounds(view, paintUnits)
+                : Collections.emptyList();
+    }
+
+    /**
      * @return A hash of what the view and its child views draw: the texts, the paint units, the images that are loaded
      *         and the child views. It changes when something is drawn or no longer drawn, such as by Litho,
      *         which mounts the parts of an element while they enter the screen, without a layout.

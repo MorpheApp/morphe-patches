@@ -1,6 +1,5 @@
 package app.morphe.patches.shared.misc.settings.preference
 
-import app.morphe.patches.util.resource.BaseResource
 import app.morphe.patcher.xml.XmlElement
 
 /**
@@ -29,8 +28,8 @@ class TextPreference(
     val hintKey: String? = null,
 ) : BasePreference(key, titleKey, summaryKey, icon, iconBold, layout, tag) {
 
-    override fun serialize(parent: XmlElement, index: Int, resourceCallback: (BaseResource) -> Unit) =
-        super.serialize(parent, index, resourceCallback).apply {
+    override fun serialize(parent: XmlElement, index: Int) =
+        super.serialize(parent, index).apply {
             setAttribute("android:inputType", inputType.type)
             hintKey?.let { setAttribute("android:hint", "@string/$it") }
         }

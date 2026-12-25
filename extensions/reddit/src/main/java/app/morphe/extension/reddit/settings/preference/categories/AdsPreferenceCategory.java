@@ -19,13 +19,11 @@ import app.morphe.extension.reddit.patches.HideViewedPostsPatch;
 import app.morphe.extension.reddit.patches.KeywordFiltersPatch;
 import app.morphe.extension.reddit.patches.SubredditFiltersPatch;
 import app.morphe.extension.reddit.settings.Settings;
-import app.morphe.extension.reddit.settings.preference.BooleanSettingPreference;
 import app.morphe.extension.reddit.settings.preference.FlairFiltersPreference;
 import app.morphe.extension.reddit.settings.preference.HideViewedPostsPreference;
 import app.morphe.extension.reddit.settings.preference.RegexFiltersPreference;
 import app.morphe.extension.reddit.settings.preference.SeenFlairsPreference;
 import app.morphe.extension.reddit.settings.preference.ViewedPostsPreference;
-import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 
 @SuppressWarnings("deprecation")
 public class AdsPreferenceCategory extends ConditionalPreferenceCategory {
@@ -47,39 +45,27 @@ public class AdsPreferenceCategory extends ConditionalPreferenceCategory {
 
     @Override
     public void addPreferences(Context context) {
-        addSection(context, "morphe_ads_screen_title",
-                group -> addAdsPreferences(context, group));
+        addSection(context, "morphe_ads_screen_title", this::addAdsPreferences);
         addSection(context, "morphe_screen_filters_title",
                 group -> addFiltersPreferences(context, group));
     }
 
-    private void addAdsPreferences(Context context, PreferenceGroup group) {
+    private void addAdsPreferences(PreferenceGroup group) {
         if (HideAdsPatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.HIDE_POST_ADS
-            ));
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.HIDE_COMMENT_ADS
-            ));
+            addSwitches(group,
+                    Settings.HIDE_POST_ADS,
+                    Settings.HIDE_COMMENT_ADS);
         }
     }
 
     private void addFiltersPreferences(Context context, PreferenceGroup group) {
         if (ContentTypeFilterPatch.isPatchIncluded()) {
-            group.addPreference(new CustomDialogListPreference(
-                    context,
-                    Settings.CONTENT_TYPE_FILTER
-            ));
+            addList(group, Settings.CONTENT_TYPE_FILTER);
         }
 
         if (FlairFiltersPatch.isPatchIncluded()) {
             group.addPreference(new FlairFiltersPreference(context));
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.FLAIR_FILTERS_REMEMBER_SEEN
-            ));
+            addSwitches(group, Settings.FLAIR_FILTERS_REMEMBER_SEEN);
             group.addPreference(new SeenFlairsPreference(context));
         }
 
@@ -97,10 +83,7 @@ public class AdsPreferenceCategory extends ConditionalPreferenceCategory {
         }
 
         if (HideInteractivePostsPatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.HIDE_INTERACTIVE_POSTS
-            ));
+            addSwitches(group, Settings.HIDE_INTERACTIVE_POSTS);
         }
     }
 }

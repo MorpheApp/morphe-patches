@@ -8,6 +8,7 @@
 package app.morphe.patches.music.interaction.askmusic
 
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceXml
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
@@ -18,6 +19,7 @@ import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreferen
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
+import app.morphe.patches.shared.misc.settings.preference.seekBarPreference
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/music/patches/askmusic/AskMusicPatch;"
 
@@ -29,7 +31,21 @@ val askMusicPatch = patch(
 ) {
     dependsOn(
         sharedExtensionPatch,
-        settingsPatch
+        settingsPatch,
+        // Voice input in the chat needs package visibility of the speech recognition service.
+        // Root installations keep the original manifest, and open the speech recognizer instead.
+        patch {
+            execute {
+                resourceXml("AndroidManifest.xml").use { manifest ->
+                    val queries = manifest.elements("queries").firstOrNull() ?: manifest.root.appendChild("queries")
+                    queries.appendChild("intent") {
+                        appendChild("action") {
+                            setAttribute("android:name", "android.speech.RecognitionService")
+                        }
+                    }
+                }
+            }
+        },
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
@@ -51,10 +67,7 @@ val askMusicPatch = patch(
                         tag = "app.morphe.extension.music.settings.preference.AskMusicAiPreference",
                         selectable = true
                     ),
-                    NonInteractivePreference(
-                        key = "morphe_music_ask_music_track_count",
-                        tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference"
-                    ),
+                    seekBarPreference("morphe_music_ask_music_track_count"),
                     TextPreference("morphe_music_ask_music_youtube_token"),
                     ListPreference("morphe_music_ask_music_youtube_privacy")
                 )

@@ -7,7 +7,7 @@
 
 package app.morphe.extension.music.patches.musiclinks;
 
-import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.normalize;
+import static app.morphe.extension.music.shared.metadata.MetadataRules.normalizeForSearch;
 
 import android.net.Uri;
 
@@ -126,7 +126,7 @@ final class AppleMusicLinks {
         for (int i = 0; i < results.length(); i++) {
             JSONObject song = results.getJSONObject(i);
             String songTitle = song.getString("trackName");
-            if (!normalize(songTitle).equals(normalize(title))
+            if (!normalizeForSearch(songTitle).equals(normalizeForSearch(title))
                     || Collections.disjoint(splitArtists(song.getString("artistName")), artists)) continue;
 
             if (songTitle.equalsIgnoreCase(title)) return song;
@@ -138,7 +138,7 @@ final class AppleMusicLinks {
     private static Set<String> splitArtists(String artists) {
         Set<String> names = new HashSet<>();
         for (String name : artists.split("[,&]")) {
-            names.add(normalize(name));
+            names.add(normalizeForSearch(name));
         }
         return names;
     }

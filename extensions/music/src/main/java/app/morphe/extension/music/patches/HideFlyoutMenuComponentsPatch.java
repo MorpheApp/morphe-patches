@@ -24,7 +24,7 @@ public class HideFlyoutMenuComponentsPatch {
     public static boolean hideComponents(@Nullable Enum<?> flyoutMenuEnum) {
         if (flyoutMenuEnum == null) return false;
 
-        final String name = flyoutMenuEnum.name();
+        String name = flyoutMenuEnum.name();
         for (FlyoutPanelComponent component : FlyoutPanelComponent.values()) {
             if (component.name().equals(name) && component.setting.get()) {
                 return true;

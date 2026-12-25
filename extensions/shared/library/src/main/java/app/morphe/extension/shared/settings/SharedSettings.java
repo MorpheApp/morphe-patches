@@ -4,6 +4,7 @@ import static java.lang.Boolean.FALSE;
 import static java.lang.Boolean.TRUE;
 import static app.morphe.extension.shared.StringRef.sf;
 import static app.morphe.extension.shared.settings.Setting.ImportExport;
+import static app.morphe.extension.shared.settings.Setting.migrateOldSettingToNew;
 import static app.morphe.extension.shared.settings.Setting.parentNot;
 
 import app.morphe.extension.shared.patches.PatchesUpdateNoticePatch.UpdateNoticeType;
@@ -40,7 +41,7 @@ public class SharedSettings extends BaseSettings {
     public static final StringSetting PATCHES_UPDATE_NOTICE_DISMISSED_VERSION = new StringSetting("morphe_patches_update_notice_dismissed_version", "", false, ImportExport.EXCLUDE);
 
     /** If the GmsCore battery optimization dialogs should be shown. */
-    public static final BooleanSetting GMS_CORE_BATTERY_OPTIMIZATION_DIALOG = new BooleanSetting("morphe_gms_core_battery_optimization_dialog", TRUE, true, "morphe_gms_core_battery_optimization_dialog_user_dialog_message");
+    public static final BooleanSetting MICROG_BATTERY_OPTIMIZATION_DIALOG = new BooleanSetting("morphe_microg_battery_optimization_dialog", TRUE, true, "morphe_microg_battery_optimization_dialog_user_dialog_message");
 
     /** Used by YouTube, YouTube Music and Reddit. */
     public static final BooleanSetting OPEN_SYSTEM_SHARE_SHEET = new BooleanSetting("morphe_open_system_share_sheet", FALSE);
@@ -53,9 +54,15 @@ public class SharedSettings extends BaseSettings {
     public static final StringSetting FORCED_FEATURE_FLAGS = new StringSetting("morphe_forced_feature_flags", "", true, parentNot(DEBUG_LEVEL, DebugLevel.DISABLED));
     public static final StringSetting FEATURE_FLAGS_BISECT = new StringSetting("morphe_feature_flags_bisect", "", false, ImportExport.EXCLUDE, null, parentNot(DEBUG_LEVEL, DebugLevel.DISABLED));
 
+    // Migration
+    private static final BooleanSetting DEPRECATED_GMS_CORE_BATTERY_OPTIMIZATION_DIALOG = new BooleanSetting("morphe_gms_core_battery_optimization_dialog", TRUE, true);
+
     static {
         SeekBarPreference.register(new SeekBarConfig(SETTINGS_NEW_INDICATOR_DAYS,
                 0, 14, 1, "", 1, sf("morphe_settings_new_indicator_days_off"), null));
+
+        // TODO: Eventually remove this migration
+        migrateOldSettingToNew(DEPRECATED_GMS_CORE_BATTERY_OPTIMIZATION_DIALOG, MICROG_BATTERY_OPTIMIZATION_DIALOG);
     }
 
 }

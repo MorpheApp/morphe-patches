@@ -12,16 +12,12 @@ import androidx.annotation.Nullable;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.io.IOException;
-import java.net.HttpURLConnection;
-import java.net.SocketTimeoutException;
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.Future;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.requests.Requester;
 
 public class EditPlaylistRequest {
     private final Future<String> future;
@@ -49,47 +45,6 @@ public class EditPlaylistRequest {
         return new EditPlaylistRequest(Objects.requireNonNull(videoId), playlistId, setVideoId, requestHeader);
     }
 
-    @Nullable
-    private static JSONObject sendRequest(
-            String videoId,
-            String playlistId,
-            @Nullable String setVideoId,
-            Map<String, String> requestHeader
-    ) {
-        Objects.requireNonNull(videoId);
-        Utils.verifyOffMainThread();
-
-        final long startTime = System.currentTimeMillis();
-        Logger.printDebug(() -> "Fetching edit playlist request, videoId: " + videoId +
-                ", playlistId: " + playlistId + ", setVideoId: " + setVideoId);
-
-        try {
-            return sendRequest(PlaylistRoutes.editPlaylistBody(videoId, playlistId, setVideoId), requestHeader);
-        } finally {
-            Logger.printDebug(() -> "video: " + videoId + " took: " + (System.currentTimeMillis() - startTime) + "ms");
-        }
-    }
-
-    @Nullable
-    private static JSONObject sendRequest(byte[] requestBody, Map<String, String> requestHeader) {
-        try {
-            HttpURLConnection connection = PlaylistRoutes.getConnection(PlaylistRoutes.EDIT_PLAYLIST, requestHeader);
-            Requester.writeBody(connection, requestBody);
-            final int responseCode = connection.getResponseCode();
-            if (responseCode == Requester.HTTP_STATUS_CODE_SUCCESS) {
-                return Requester.parseJSONObject(connection);
-            }
-            PlaylistRoutes.handleConnectionError("Edit playlist failed with code: " + responseCode, null);
-        } catch (SocketTimeoutException ex) {
-            PlaylistRoutes.handleConnectionError("Connection timeout", ex);
-        } catch (IOException ex) {
-            PlaylistRoutes.handleConnectionError("Network error", ex);
-        } catch (Exception ex) {
-            Logger.printException(() -> "sendRequest failed", ex);
-        }
-        return null;
-    }
-
     /**
      * Moves an entry of a playlist. Must be called off the main thread.
      *
@@ -102,9 +57,9 @@ public class EditPlaylistRequest {
             @Nullable String predecessorSetVideoId,
             Map<String, String> requestHeader
     ) {
-        Utils.verifyOffMainThread();
-        JSONObject json = sendRequest(PlaylistRoutes.moveVideoBody(playlistId, setVideoId, predecessorSetVideoId),
-                requestHeader);
+        JSONObject json = PlaylistRoutes.send(PlaylistRoutes.EDIT_PLAYLIST,
+                PlaylistRoutes.moveVideoBody(playlistId, setVideoId, predecessorSetVideoId),
+                requestHeader, "Move video, playlistId: " + playlistId + ", setVideoId: " + setVideoId);
         if (json != null && "STATUS_SUCCEEDED".equals(json.optString("status"))) {
             return;
         }
@@ -138,7 +93,10 @@ public class EditPlaylistRequest {
             @Nullable String setVideoId,
             Map<String, String> requestHeader
     ) {
-        JSONObject json = sendRequest(videoId, playlistId, setVideoId, requestHeader);
+        JSONObject json = PlaylistRoutes.send(PlaylistRoutes.EDIT_PLAYLIST,
+                PlaylistRoutes.editPlaylistBody(videoId, playlistId, setVideoId),
+                requestHeader, "Edit playlist, videoId: " + videoId + ", playlistId: " + playlistId
+                        + ", setVideoId: " + setVideoId);
         if (json != null) {
             return parseResponse(json, setVideoId != null && !setVideoId.isEmpty());
         }

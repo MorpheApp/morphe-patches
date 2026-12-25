@@ -20,20 +20,6 @@ public class NoTitlePreferenceCategory extends PreferenceGroup {
         setSelectable(false);
     }
 
-    public NoTitlePreferenceCategory(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-        setSelectable(false);
-    }
-
-    public NoTitlePreferenceCategory(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-        setSelectable(false);
-    }
-
-    public NoTitlePreferenceCategory(Context context) {
-        this(context, null);
-    }
-
     @Override
     @SuppressLint("MissingSuperCall")
     protected View onCreateView(ViewGroup parent) {

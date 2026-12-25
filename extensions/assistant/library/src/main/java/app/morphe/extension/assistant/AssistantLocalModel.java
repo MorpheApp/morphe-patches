@@ -31,10 +31,7 @@ import com.google.ai.edge.litertlm.Engine;
 import com.google.ai.edge.litertlm.InputData;
 import com.google.ai.edge.litertlm.LogSeverity;
 
-import java.io.BufferedInputStream;
-import java.io.BufferedOutputStream;
 import java.io.DataInputStream;
-import java.io.DataOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
@@ -55,7 +52,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.function.Consumer;
 import java.util.function.IntConsumer;
@@ -67,6 +63,11 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.settings.search.AiSearchAvailability;
+import app.morphe.extension.shared.utils.AtomicFiles;
+import app.morphe.extension.shared.utils.DaemonThreads;
+import app.morphe.extension.shared.utils.Folders;
+import app.morphe.extension.shared.utils.HashUtils;
+import app.morphe.extension.shared.utils.StreamUtils;
 
 /**
  * Search that finds settings by meaning, for phones without Gemini Nano. An embedding model the
@@ -179,6 +180,8 @@ final class AssistantLocalModel {
     private static final String MODELS_DIRECTORY = "assistant_models";
     private static final String INDEX_FILE = "assistant_search_index.bin";
     private static final int INDEX_FILE_VERSION = 1;
+    private static final EmbeddingVectors.Format INDEX_FORMAT = new EmbeddingVectors.Format(
+            "search index", INDEX_FILE_VERSION, List.of(MODEL.fileName));
     /**
      * The settings last given to {@link #indexInBackground}, so indexing can go on at the next
      * app start without the settings being open.
@@ -197,7 +200,7 @@ final class AssistantLocalModel {
      * CPU threads of the engine that indexes settings in the background.
      */
     private static final int BACKGROUND_THREAD_COUNT = 1;
-    private static final String PARTIAL_SUFFIX = ".part";
+    private static final int EMBEDDING_BATCH_SIZE = 32;
     /**
      * Room for the unpacked native library and for the phone to keep working.
      */
@@ -214,12 +217,12 @@ final class AssistantLocalModel {
     private static final String QUERY_PREFIX = "task: search result | query: ";
 
     private static final ExecutorService DOWNLOAD_EXECUTOR =
-            Executors.newSingleThreadExecutor(runnable -> newDaemonThread(runnable, "assistant-download"));
+            DaemonThreads.newSingleThreadExecutor("assistant-download");
     /**
      * Loading the libraries, engine creation, indexing and searches run here, one at a time.
      */
     static final ExecutorService ENGINE_EXECUTOR =
-            Executors.newSingleThreadExecutor(runnable -> newDaemonThread(runnable, "assistant-model"));
+            DaemonThreads.newSingleThreadExecutor("assistant-model");
 
     // Download state. Written on the download thread, read on the main thread.
     private static volatile boolean downloading;
@@ -263,12 +266,6 @@ final class AssistantLocalModel {
     private static float[][] indexVectors = new float[0][];
 
     private AssistantLocalModel() {
-    }
-
-    static Thread newDaemonThread(Runnable runnable, String name) {
-        Thread thread = new Thread(runnable, name);
-        thread.setDaemon(true);
-        return thread;
     }
 
     /**
@@ -504,7 +501,7 @@ final class AssistantLocalModel {
     }
 
     private static File getPartialFile(File directory, DownloadFile file) {
-        return new File(directory, file.fileName + PARTIAL_SUFFIX);
+        return new File(directory, file.fileName + AtomicFiles.PARTIAL_SUFFIX);
     }
 
     /**
@@ -615,7 +612,7 @@ final class AssistantLocalModel {
 
     private static void extractLibrary(File archive, String entryName, File output)
             throws IOException {
-        File partial = new File(output.getPath() + PARTIAL_SUFFIX);
+        File partial = new File(output.getPath() + AtomicFiles.PARTIAL_SUFFIX);
         try (ZipFile zip = new ZipFile(archive)) {
             ZipEntry entry = zip.getEntry(entryName);
             if (entry == null) {
@@ -623,11 +620,7 @@ final class AssistantLocalModel {
             }
             try (InputStream in = zip.getInputStream(entry);
                  OutputStream out = new FileOutputStream(partial)) {
-                byte[] buffer = new byte[DOWNLOAD_BUFFER_BYTES];
-                int read;
-                while ((read = in.read(buffer)) != -1) {
-                    out.write(buffer, 0, read);
-                }
+                StreamUtils.copy(in, out);
             }
         }
         // Android 17 and newer refuse to load native libraries from writable files.
@@ -675,8 +668,8 @@ final class AssistantLocalModel {
         });
     }
 
-    private static String sha256(File file) throws Exception {
-        MessageDigest digest = MessageDigest.getInstance("SHA-256");
+    private static String sha256(File file) throws IOException {
+        MessageDigest digest = HashUtils.getDigest(HashUtils.SHA_256);
         try (InputStream in = new FileInputStream(file)) {
             byte[] buffer = new byte[DOWNLOAD_BUFFER_BYTES];
             int read;
@@ -684,31 +677,19 @@ final class AssistantLocalModel {
                 digest.update(buffer, 0, read);
             }
         }
-        StringBuilder hex = new StringBuilder(64);
-        for (byte b : digest.digest()) {
-            hex.append(String.format(Locale.ROOT, "%02x", b));
-        }
-        return hex.toString();
+        return HashUtils.toHex(digest.digest());
     }
 
     /**
      * Deletes files that are not part of the current download, such as an older model.
      */
     private static void deleteOtherFiles(File directory) {
-        File[] files = directory.listFiles();
-        if (files == null) {
-            return;
-        }
         Set<String> keep = new HashSet<>();
         for (DownloadFile file : DOWNLOAD_FILES) {
-            keep.add(file.fileName + PARTIAL_SUFFIX);
+            keep.add(file.fileName + AtomicFiles.PARTIAL_SUFFIX);
             keep.add(getOutputName(file));
         }
-        for (File file : files) {
-            if (!keep.contains(file.getName())) {
-                deleteFile(file);
-            }
-        }
+        Folders.list(directory, name -> !keep.contains(name)).forEach(AssistantLocalModel::deleteFile);
     }
 
     /**
@@ -716,15 +697,8 @@ final class AssistantLocalModel {
      * model file name and include its modified time, so a cache is never reused after a download.
      */
     private static void deleteWeightCaches(Context context) {
-        File[] files = context.getCacheDir().listFiles();
-        if (files == null) {
-            return;
-        }
-        for (File file : files) {
-            if (file.getName().startsWith(MODEL.fileName)) {
-                deleteFile(file);
-            }
-        }
+        Folders.list(context.getCacheDir(), name -> name.startsWith(MODEL.fileName))
+                .forEach(AssistantLocalModel::deleteFile);
     }
 
     private static void deleteFile(File file) {
@@ -748,13 +722,7 @@ final class AssistantLocalModel {
             deleteFile(getIndexFile(appContext));
             deleteFile(getDocumentsFile(appContext));
             deleteWeightCaches(appContext);
-            File[] files = directory.listFiles();
-            if (files == null) {
-                return;
-            }
-            for (File file : files) {
-                deleteFile(file);
-            }
+            Folders.list(directory).forEach(AssistantLocalModel::deleteFile);
         });
     }
 
@@ -970,7 +938,7 @@ final class AssistantLocalModel {
     private static Map<String, float[]> getKnownVectors(File indexFile) {
         Map<String, float[]> known = vectorsByText;
         if (known == null) {
-            known = readIndexFile(indexFile);
+            known = EmbeddingVectors.read(indexFile, INDEX_FORMAT);
             vectorsByText = known;
         }
         return known;
@@ -1009,7 +977,7 @@ final class AssistantLocalModel {
                     progress.accept(percent);
                 }
                 if ((i + 1) % INDEX_SAVE_INTERVAL == 0 && i + 1 < missing.size()) {
-                    writeIndexFile(indexFile, known);
+                    EmbeddingVectors.write(indexFile, INDEX_FORMAT, known);
                 }
             }
             Logger.printDebug(() -> "Indexed " + missing.size() + " settings in "
@@ -1022,7 +990,7 @@ final class AssistantLocalModel {
             }
             known = currentVectors;
             vectorsByText = known;
-            writeIndexFile(indexFile, known);
+            EmbeddingVectors.write(indexFile, INDEX_FORMAT, known);
         }
         return known;
     }
@@ -1049,7 +1017,7 @@ final class AssistantLocalModel {
                 Utils.runOnMainThread(listener::onError);
                 return;
             }
-            final List<SearchHit> results = hits;
+            List<SearchHit> results = hits;
             Utils.runOnMainThread(() -> listener.onResults(results));
         });
     }
@@ -1076,11 +1044,7 @@ final class AssistantLocalModel {
             if (vector.length != queryVector.length) {
                 continue;
             }
-            // Vectors are normalized, so the dot product is the cosine similarity.
-            float score = 0;
-            for (int j = 0; j < vector.length; j++) {
-                score += vector[j] * queryVector[j];
-            }
+            final float score = EmbeddingVectors.similarity(vector, queryVector);
             String key = keys.get(i);
             SearchHit hit = new SearchHit(key, score);
             if (key.startsWith(BuiltInSetting.KEY_PREFIX)) {
@@ -1115,24 +1079,24 @@ final class AssistantLocalModel {
     }
 
     /**
-     * Embeds several independent texts in one native call. The embedding engine is the same one
-     * used for settings search, so this must only run on {@link #ENGINE_EXECUTOR}.
+     * Embeds several independent texts, a batch of them in each native call. The embedding engine is
+     * the same one used for settings search, so this must only run on {@link #ENGINE_EXECUTOR}.
+     *
+     * @return The vector of each text.
      */
-    static float[][] embedBatch(EmbeddingEngine current, List<String> texts) {
-        if (texts.isEmpty()) {
-            return new float[0][];
+    static List<float[]> embedAll(EmbeddingEngine current, List<String> texts) {
+        List<float[]> vectors = new ArrayList<>(texts.size());
+        for (int start = 0; start < texts.size(); start += EMBEDDING_BATCH_SIZE) {
+            final int end = Math.min(start + EMBEDDING_BATCH_SIZE, texts.size());
+            List<List<InputData>> batch = new ArrayList<>(end - start);
+            for (String text : texts.subList(start, end)) {
+                batch.add(Collections.singletonList(new InputData.Text(text)));
+            }
+            for (EmbeddingResponse response : current.computeEmbeddingBatch(batch, new EmbeddingOptions(true))) {
+                vectors.add(response.getEmbedding());
+            }
         }
-        List<List<InputData>> batch = new ArrayList<>(texts.size());
-        for (String text : texts) {
-            batch.add(Collections.singletonList(new InputData.Text(text)));
-        }
-        List<EmbeddingResponse> responses = current.computeEmbeddingBatch(
-                batch, new EmbeddingOptions(true));
-        float[][] out = new float[responses.size()][];
-        for (int i = 0; i < responses.size(); i++) {
-            out[i] = responses.get(i).getEmbedding();
-        }
-        return out;
+        return vectors;
     }
 
     static EmbeddingEngine getEngine(String modelPath, String cacheDir) {
@@ -1188,39 +1152,9 @@ final class AssistantLocalModel {
         }
     }
 
-    /**
-     * @return Vectors by setting text, empty if the file is missing or made by another model.
-     */
-    private static Map<String, float[]> readIndexFile(File file) {
-        Map<String, float[]> vectors = new HashMap<>();
-        try (DataInputStream in = new DataInputStream(
-                new BufferedInputStream(new FileInputStream(file)))) {
-            if (in.readInt() != INDEX_FILE_VERSION || !MODEL.fileName.equals(in.readUTF())) {
-                Logger.printInfo(() -> "Search index is from another version, rebuilding it");
-                return vectors;
-            }
-            int count = in.readInt();
-            for (int i = 0; i < count; i++) {
-                String text = in.readUTF();
-                float[] vector = new float[in.readInt()];
-                for (int j = 0; j < vector.length; j++) {
-                    vector[j] = in.readFloat();
-                }
-                vectors.put(text, vector);
-            }
-        } catch (FileNotFoundException ex) {
-            Logger.printDebug(() -> "No search index yet");
-        } catch (IOException ex) {
-            Logger.printException(() -> "Could not read the search index, rebuilding it", ex);
-            vectors.clear();
-        }
-        return vectors;
-    }
-
     private static List<SearchDocument> readDocumentsFile(File file) throws IOException {
         List<SearchDocument> documents = new ArrayList<>();
-        try (DataInputStream in = new DataInputStream(
-                new BufferedInputStream(new FileInputStream(file)))) {
+        try (DataInputStream in = DataFiles.open(file)) {
             if (in.readInt() != DOCUMENTS_FILE_VERSION) {
                 return documents;
             }
@@ -1236,40 +1170,14 @@ final class AssistantLocalModel {
 
     private static void writeDocumentsFile(File file, List<SearchDocument> documents)
             throws IOException {
-        File partial = new File(file.getPath() + PARTIAL_SUFFIX);
-        try (DataOutputStream out = new DataOutputStream(
-                new BufferedOutputStream(new FileOutputStream(partial)))) {
+        DataFiles.write(file, out -> {
             out.writeInt(DOCUMENTS_FILE_VERSION);
             out.writeInt(documents.size());
             for (SearchDocument document : documents) {
                 out.writeUTF(document.key);
                 out.writeUTF(document.text);
             }
-        }
-        if (!partial.renameTo(file)) {
-            throw new IOException("Could not rename " + partial);
-        }
-    }
-
-    private static void writeIndexFile(File file, Map<String, float[]> vectors) throws IOException {
-        File partial = new File(file.getPath() + PARTIAL_SUFFIX);
-        try (DataOutputStream out = new DataOutputStream(
-                new BufferedOutputStream(new FileOutputStream(partial)))) {
-            out.writeInt(INDEX_FILE_VERSION);
-            out.writeUTF(MODEL.fileName);
-            out.writeInt(vectors.size());
-            for (Map.Entry<String, float[]> entry : vectors.entrySet()) {
-                out.writeUTF(entry.getKey());
-                float[] vector = entry.getValue();
-                out.writeInt(vector.length);
-                for (float value : vector) {
-                    out.writeFloat(value);
-                }
-            }
-        }
-        if (!partial.renameTo(file)) {
-            throw new IOException("Could not rename " + partial);
-        }
+        });
     }
 
     // endregion

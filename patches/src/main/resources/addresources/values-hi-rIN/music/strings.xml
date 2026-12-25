@@ -584,6 +584,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_listenbrainz_api_url_summary">ListenBrainz API पता। Maloja या Koito जैसे स्वयं-होस्टेड ListenBrainz-संगत सर्वर का उपयोग करने के लिए इसे बदलें। उदाहरण: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">पसंद किए गए ट्रैक को पसंद करें</string>
   <string name="morphe_music_lastfm_love_on_like_summary">जब आप YouTube Music पर पसंद करते हैं, तो Last.fm पर स्वचालित रूप से ट्रैक को पसंद करें (और जब नापसंद या अस्वीकृत किया जाए तो प्यार हटा दें)</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm: पसंद किए गए ट्रैक्स को अब इस ऐप से \"love\" नहीं किया जा सकता। स्क्रोब्लिंग अभी भी काम कर रहा है</string>
   <string name="morphe_music_lastfm_token_title">Last.fm खाता</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">%s के रूप में लॉग इन किया गया। खाता प्रबंधित करने के लिए टैप करें</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">लॉग इन करने के लिए अपने Last.fm क्रेडेंशियल दर्ज करें</string>
@@ -627,6 +628,10 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">प्लेबैक पॉज़ होने पर अपने प्रोफ़ाइल से ट्रैक हटा दें</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">मेटाडेटा साफ़ करें</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">\"Official Video\", \"Remastered\" और \"- Topic\" जैसी अनावश्यक चीज़ों को हटा दें</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">एनिमेटेड आर्टवर्क दिखाएँ</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"अगर एनिमेटेड आर्टवर्क चालू है तो गाने का एनिमेटेड आर्टवर्क दिखाएँ, या अगर वीडियो चल रहा है तो उसका एक छोटा एनिमेटेड प्रीव्यू दिखाएँ
+
+Discord अकाउंट से लॉग इन करना ज़रूरी है"</string>
   <string name="morphe_discord_rpc_show_album_title">एल्बम का नाम दिखाएं</string>
   <string name="morphe_discord_rpc_show_album_summary">आर्टवर्क के साथ एल्बम का नाम दिखाएं</string>
   <string name="morphe_discord_rpc_show_buttons_summary">एक बटन दिखाएं जो YouTube Music में ट्रैक खोलता है</string>
@@ -789,15 +794,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">अस्थायी ऑफ़सेट साफ़ कर दिए गए</string>
   <string name="morphe_music_lyrics_cache_confirm_all">क्या इस डिवाइस पर रखे गए %1$s MB (%2$s आइटम) के सभी कैश किए गए लिरिक्स डेटा को हटा दिया जाए?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">डाउनलोड पर लिरिक्स ऑटो-फेच करें</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">डाउनलोड किए गए गानों और प्लेलिस्ट के लिए लिरिक्स को अलग से सेव करें, और डाउनलोड डिलीट होने पर उन्हें हटा दें</string>
-  <string name="morphe_music_lyrics_auto_translate_downloads_title">डाउनलोड किए गए लिरिक्स का ऑटो-ट्रांसलेट करें</string>
-  <string name="morphe_music_lyrics_auto_translate_downloads_summary">गानों और प्लेलिस्ट को डाउनलोड करते समय कैश किए गए अनुवादों को बढ़ावा दें या अनुवाद फेच करें</string>
-  <string name="morphe_music_lyrics_download_translation_source_title">अनुवाद स्रोत डाउनलोड करें</string>
-  <string name="morphe_music_lyrics_download_translation_source_entry_follow">अनुवाद प्राथमिकता का पालन करें</string>
-  <string name="morphe_music_lyrics_cache_downloaded_category_title">डाउनलोड किए गए लिरिक्स</string>
-  <string name="morphe_music_lyrics_cache_clear_downloaded_title">डाउनलोड किए गए लिरिक्स साफ़ करें</string>
-  <string name="morphe_music_lyrics_cache_downloaded_summary">%1$s MB (%2$s गाने)</string>
-  <string name="morphe_music_lyrics_cache_confirm_downloaded">डाउनलोड किए गए ट्रैक्स के लिए सहेजे गए %1$s MB (%2$s गाने) के लिरिक्स हटा दें? आपके ऑडियो डाउनलोड नहीं हटाए जाएंगे।</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">डाउनलोड किए गए गानों और प्लेलिस्ट के लिए लिरिक्स को अलग से सेव करें, जिसमें मौजूदा डाउनलोड भी शामिल हैं, डाउनलोड हटाने पर उन्हें हटा दें, और एक्सपोर्ट की गई ऑडियो फाइलों में उन्हें जोड़ें</string>
   <string name="morphe_music_lyrics_download_notif_title">ऑफ़लाइन लिरिक्स</string>
   <string name="morphe_music_lyrics_download_notif_finding">ऑफ़लाइन लिरिक्स के लिए गाने खोजे जा रहे हैं...</string>
   <string name="morphe_music_lyrics_download_notif_progress">ऑफ़लाइन लिरिक्स सहेजे जा रहे हैं (%1$s/%2$s)...</string>
@@ -871,7 +868,15 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_show_section_title">अनुभाग टैग दिखाएँ</string>
   <string name="morphe_music_lyrics_show_section_summary">गीत के प्रत्येक नए अनुभाग को एक छोटे टैग से चिह्नित करें, जैसे अंतरा या कोरस</string>
   <string name="morphe_music_lyrics_show_copy_button_title">कॉपी बटन दिखाएँ</string>
-  <string name="morphe_music_lyrics_show_copy_button_summary">दिखाए गए लिरिक्स को कॉपी करने के लिए टैप करें, रॉ सोर्स और TTML फ़ाइल को सहेजने के लिए लॉन्ग-प्रेस करें</string>
+  <string name="morphe_music_lyrics_show_copy_button_summary">दिखाए गए लिरिक्स को कॉपी करने के लिए टैप करें, लिरिक्स फाइलें सेव करने के लिए लॉन्ग-प्रेस करें</string>
+  <string name="morphe_music_lyrics_save_format_title">लिरिक्स फाइलें सेव करें</string>
+  <string name="morphe_music_lyrics_save_format_summary">कॉपी बटन को लॉन्ग-प्रेस करने पर यह सेव होता है: %s</string>
+  <string name="morphe_music_lyrics_save_format_source">केवल मूल फाइल</string>
+  <string name="morphe_music_lyrics_save_format_ttml">मूल + TTML (अनुवाद, रोमनकरण और क्रेडिट के साथ)</string>
+  <string name="morphe_music_lyrics_save_format_lrc">मूल + LRC (केवल मूल टेक्स्ट और समय)</string>
+  <string name="morphe_music_lyrics_save_format_all">मूल + TTML + LRC</string>
+  <string name="morphe_music_lyrics_save_lrc_title">LRC फ़ाइल के रूप में सहेजें</string>
+  <string name="morphe_music_lyrics_save_lrc_summary">कॉपी बटन को देर तक दबाने से TTML फ़ाइल के बजाय LRC फ़ाइल सहेजी जाती है। LRC फ़ाइलों में अनुवाद या रोमनकरण के बिना केवल मूल गीत होते हैं</string>
   <string name="morphe_music_lyrics_long_press_share_mode_title">लिरिक्स चुनने के लिए लॉन्ग-प्रेस करें</string>
   <string name="morphe_music_lyrics_long_press_share_mode_summary">शब्द या पंक्ति को कॉपी करने के बजाय साझा करने के लिए 1-5 पंक्तियाँ चुनने के लिए गीत की पंक्ति को देर तक दबाएँ</string>
   <string name="morphe_music_lyrics_show_translate_button_title">अनुवाद बटन दिखाएं</string>
@@ -997,9 +1002,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_search_empty">गाने का नाम और आर्टिस्ट डालें</string>
   <string name="morphe_music_lyrics_search_google">Google के साथ खोजें</string>
   <string name="morphe_music_lyrics_search_no_providers">चालू किए गए प्रोवाइडर्स में से कोई भी दूसरे गाने नहीं खोज सकता</string>
-  <string name="morphe_music_lyrics_import_ttml">TTML फ़ाइल इंपोर्ट करें</string>
+  <string name="morphe_music_lyrics_import_ttml">LRC या TTML फ़ाइल आयात करें</string>
   <string name="morphe_music_lyrics_import_ttml_success">फ़ाइल से लिरिक्स इंपोर्ट किए गए</string>
-  <string name="morphe_music_lyrics_import_ttml_invalid">फ़ाइल में कोई TTML लिरिक्स नहीं हैं</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">फ़ाइल में कोई गीत नहीं हैं</string>
   <string name="morphe_music_lyrics_import_ttml_cleared">इंपोर्ट किए गए लिरिक्स हटा दिए गए</string>
   <string name="morphe_music_lyrics_import_ttml_clear_failed">इंपोर्ट किए गए लिरिक्स नहीं हटाए जा सके</string>
   <string name="morphe_music_lyrics_import_ttml_stale">फ़ाइल इंपोर्ट करते समय गाना बदल गया</string>
@@ -1192,6 +1197,10 @@ SponsorBlock सेगमेंट रिकॉर्ड करने के ल
   <string name="morphe_music_lyrics_transcribe_aligning">संरेखित किया जा रहा है</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">संरेखण लागू करें</string>
   <string name="morphe_music_lyrics_transcribe_prompt">QuickLRC रूपांतरण का अनुरोध करें</string>
+  <string name="morphe_music_lyrics_none_available">कोई लिरिक्स उपलब्ध नहीं है</string>
+  <string name="morphe_music_lyrics_instrumental">इंस्ट्रुमेंटल</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">इंस्ट्रुमेंटल दिखाएं</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">इंस्ट्रुमेंटल ट्रैक के लिए लिरिक्स पेज पर लिरिक्स के बजाय \"Instrumental\" दिखाता है</string>
   <string name="morphe_music_lyrics_transcribe_working">रूपांतरण किया जा रहा है</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">रूपांतरण रद्द किया गया</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">केवल YouTube से चलाए गए ट्रैकों का ही रूपांतरण किया जा सकता है</string>
@@ -1289,7 +1298,8 @@ SponsorBlock सेगमेंट रिकॉर्ड करने के ल
 
 क्रॉसफ़ेड चालू करने से ये सेटिंग्स आपके लिए बदल जाती हैं। जब आप सेटिंग्स से बाहर निकलेंगे तो ऐप पुनरारंभ होगा।"</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">चालू करें</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">जब \'Spoof video streams\' चालू होता है, तो बाहरी PoToken प्रदाता (PotHelper) का उपयोग नहीं किया जाता है</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\'Morphe MicroG stream spoofing\' बंद कर दिया जाएगा</string>
   <string name="morphe_music_crossfade_setup_dialog_title">क्रॉसफ़ेड सेटअप करें</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade के लिए \'Spoof video streams\' पैच की आवश्यकता है। इसे शामिल करते हुए ऐप को फिर से पैच करें</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
@@ -1338,6 +1348,59 @@ SponsorBlock सेगमेंट रिकॉर्ड करने के ल
   <string name="morphe_music_smart_loudness_song_boost">गाने का वॉल्यूम बूस्ट</string>
   <string name="morphe_music_smart_loudness_song_boost_summary">सिग्नल आयाम के दोगुने तक का अनुरोध करता है (+6 dB)। अधिक गेन से क्लिपिंग हो सकती है, खासकर तेज़ ट्रैक्स पर</string>
   <string name="morphe_music_smart_loudness_song_boost_confirm">सभी गानों को %s%% से बूस्ट करें? अधिक गेन से क्लिपिंग और डिस्टॉर्शन हो सकता है। तेज़ आवाज़ आपकी सुनने की क्षमता, स्पीकर और हेडफ़ोन को नुकसान पहुँचा सकती है</string>
+  <string name="morphe_music_show_sound_studio_player_button_title">Sound Studio बटन दिखाएं</string>
+  <string name="morphe_music_show_sound_studio_player_button_summary">ध्वनि बदलने के लिए प्लेयर के टॉप बार में एक बटन दिखाता है। इफेक्ट्स को चालू या बंद करने के लिए बटन को देर तक दबाएं</string>
+  <string name="morphe_music_sound_studio_title">साउंड स्टूडियो</string>
+  <string name="morphe_music_sound_studio_effects">ध्वनि प्रभाव</string>
+  <string name="morphe_music_sound_studio_effects_summary">जब यह बंद होता है तो आपकी सेटिंग्स सुरक्षित रखी जाती हैं</string>
+  <string name="morphe_music_sound_studio_on">चालू करें</string>
+  <string name="morphe_music_sound_studio_off">बंद</string>
+  <string name="morphe_music_sound_studio_changed">बदला गया</string>
+  <string name="morphe_music_sound_studio_percent">%s%%</string>
+  <string name="morphe_music_sound_studio_speed_value">%sx</string>
+  <string name="morphe_music_sound_studio_presets">प्रीसेट</string>
+  <string name="morphe_music_sound_studio_preset_flat">फ्लैट</string>
+  <string name="morphe_music_sound_studio_preset_custom">कस्टम</string>
+  <string name="morphe_music_sound_studio_preset_beat_blast">बीट ब्लास्ट</string>
+  <string name="morphe_music_sound_studio_preset_panoramic_360">पैनोरमिक 360°</string>
+  <string name="morphe_music_sound_studio_preset_hi_fi_live">Hi-Fi लाइव</string>
+  <string name="morphe_music_sound_studio_preset_clear_vocal">क्लियर वोकल्स</string>
+  <string name="morphe_music_sound_studio_preset_mega_bass">मेगा बास</string>
+  <string name="morphe_music_sound_studio_preset_bass_boost">बास बूस्ट</string>
+  <string name="morphe_music_sound_studio_preset_dj_club">DJ क्लब</string>
+  <string name="morphe_music_sound_studio_preset_vinyl">विनाइल</string>
+  <string name="morphe_music_sound_studio_preset_jazz">जैज़</string>
+  <string name="morphe_music_sound_studio_preset_pop">पॉप</string>
+  <string name="morphe_music_sound_studio_preset_rock">रॉक</string>
+  <string name="morphe_music_sound_studio_preset_crl">CRL</string>
+  <string name="morphe_music_sound_studio_preset_slowed_reverb">स्लोएड + रिवर्ब</string>
+  <string name="morphe_music_sound_studio_preset_nightcore">नाइटकोर</string>
+  <string name="morphe_music_sound_studio_preset_8d">8D</string>
+  <string name="morphe_music_sound_studio_spatial">स्पेस</string>
+  <string name="morphe_music_sound_studio_panoramic">पैनोरमिक 360°</string>
+  <string name="morphe_music_sound_studio_panoramic_width">चौड़ाई</string>
+  <string name="morphe_music_sound_studio_mega_bass">मेगा बास</string>
+  <string name="morphe_music_sound_studio_beat_blast">बीट ब्लास्ट (वोकल्स से तेज़ बीट)</string>
+  <string name="morphe_music_sound_studio_vocal_clarity">क्लियर वोकल्स</string>
+  <string name="morphe_music_sound_studio_equalizer">इक्वलाइज़र</string>
+  <string name="morphe_music_sound_studio_tone">टोन</string>
+  <string name="morphe_music_sound_studio_sub_bass">सब-बास</string>
+  <string name="morphe_music_sound_studio_reverb">रिवर्ब</string>
+  <string name="morphe_music_sound_studio_drive">वॉर्म ड्राइव</string>
+  <string name="morphe_music_sound_studio_speed">स्पीड</string>
+  <string name="morphe_music_sound_studio_speed_pitch">धीमा या तेज़ (पिच के साथ)</string>
+  <string name="morphe_music_sound_studio_tempo">टेम्पो (पिच बरकरार)</string>
+  <string name="morphe_music_sound_studio_8d">8D ऑडियो</string>
+  <string name="morphe_music_sound_studio_8d_enabled">8D ऑडियो चालू करें</string>
+  <string name="morphe_music_sound_studio_8d_summary">गाना आपके सिर के चारों ओर घूमता है। हेडफ़ोन के साथ सबसे अच्छा</string>
+  <string name="morphe_music_sound_studio_8d_round">सिर के चारों ओर</string>
+  <string name="morphe_music_sound_studio_8d_ear_to_ear">कान से कान तक</string>
+  <string name="morphe_music_sound_studio_8d_amount">मात्रा</string>
+  <string name="morphe_music_sound_studio_8d_turns">मिनट के चक्कर</string>
+  <string name="morphe_music_sound_studio_8d_height">ऊंचाई</string>
+  <string name="morphe_music_sound_studio_8d_room">कमरा</string>
+  <string name="morphe_music_sound_studio_8d_bass_center">बास को बीच में रखें</string>
+  <string name="morphe_music_sound_studio_8d_reverse">दूसरी दिशा में घुमाएं</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">स्मार्ट डाउनलोड</string>
   <string name="morphe_music_smart_downloads_screen_summary">उन गानों को स्वचालित रूप से डाउनलोड करें जिन्हें आप अक्सर चलाते हैं</string>
@@ -1594,6 +1657,14 @@ SponsorBlock सेगमेंट रिकॉर्ड करने के ल
   <string name="morphe_music_ask_music_voice">वॉइस</string>
   <string name="morphe_music_ask_music_voice_prompt">संगीत के बारे में पूछें</string>
   <string name="morphe_music_ask_music_voice_unavailable">वॉयस इनपुट उपलब्ध नहीं है</string>
+  <string name="morphe_music_ask_music_voice_listening">सुन रहा हूँ…</string>
+  <string name="morphe_music_ask_music_voice_stop">रोकें</string>
+  <string name="morphe_music_ask_music_voice_no_match">समझ नहीं आया। फिर से कोशिश करें</string>
+  <string name="morphe_music_ask_music_voice_permission">Ask Music से बात करने के लिए माइक्रोफ़ोन की अनुमति दें</string>
+  <string name="morphe_music_ask_music_sound_badge">ध्वनि बदल गई</string>
+  <string name="morphe_music_ask_music_sound_undo">पहले जैसा करें</string>
+  <string name="morphe_music_ask_music_sound_undone">ध्वनि परिवर्तन वापस ले लिए गए</string>
+  <string name="morphe_music_ask_music_sound_nothing_to_undo">वापस लेने के लिए कुछ नहीं है</string>
   <string name="morphe_music_ask_music_add_image">छवि जोड़ें</string>
   <string name="morphe_music_ask_music_remove_image">छवि हटाएं</string>
   <string name="morphe_music_ask_music_image_attached">छवि संलग्न है</string>

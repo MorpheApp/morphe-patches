@@ -16,6 +16,8 @@ import com.google.protobuf.ByteString;
 
 import org.junit.Test;
 
+import java.util.List;
+
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ClientResource;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.CollectionThumbnailViewModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ComponentType;
@@ -116,6 +118,15 @@ public class ElementVideoParserTest {
     }
 
     @Test
+    public void findsVideoOfLocalizedThumbnail() {
+        VideoThumbnail.Builder thumbnail = VideoThumbnail.newBuilder()
+                .setImage(ByteString.copyFromUtf8(
+                        "https://i.ytimg.com/vi_lc/" + VIDEO_ID + "/sddefault_it.jpg?sqp=CKims"))
+                .setTimestampText("4:13");
+        assertVideo(VIDEO_ID, videoWithContext("video_lockup_with_attachment.eml|456", thumbnail));
+    }
+
+    @Test
     public void ignoresMixesAndPlaylists() {
         ThumbnailBadgeViewModel.Builder badge = ThumbnailBadgeViewModel.newBuilder().setText("12:34");
         assertNoVideo(lockup("RD" + VIDEO_ID, image(badge)));
@@ -152,6 +163,16 @@ public class ElementVideoParserTest {
                 ElementModel.newBuilder().setShortsVideoCellModel(ShortsVideoCellModel.newBuilder().setData(
                         ShortsVideoCellData.newBuilder().setAccessibilityText(
                                 "https://i.ytimg.com/vi/" + VIDEO_ID + "/oar2.jpg 0:19")))));
+    }
+
+    @Test
+    public void findsItemOfShort() {
+        for (String prefix : new String[]{"", "subscriptions-"}) {
+            List<ProtoNode> textNodes = ProtoNode.textNodes(ProtoNode.parse(element(
+                    prefix + FeedVideoCardsPatch.SHORTS_ITEM_PREFIX + VIDEO_ID, ElementModel.newBuilder())));
+            assertTrue(prefix, ElementVideoParser.hasShortsItem(textNodes, VIDEO_ID));
+            assertFalse(prefix, ElementVideoParser.hasShortsItem(textNodes, OTHER_VIDEO_ID));
+        }
     }
 
     @Test

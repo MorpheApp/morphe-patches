@@ -118,7 +118,7 @@ final class OffsetModeState {
         if (!sbRecording) {
             return null;
         }
-        final Recording result = new Recording(sbRecordVideoId, sbRecordStartMs);
+        Recording result = new Recording(sbRecordVideoId, sbRecordStartMs);
         sbRecording = false;
         sbRecordVideoId = null;
         return result;

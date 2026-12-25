@@ -377,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">隐藏“其他人还在搜索”板块</string>
   <string name="morphe_hide_people_also_search_for_section_summary">从搜索结果中隐藏“其他人还在搜索”板块</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">隐藏置顶帖子</string>
+  <string name="morphe_hide_pinned_posts_summary">在 subreddit 馈送中隐藏置顶帖子</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">视频播放速度</string>
   <string name="morphe_video_playback_speed_controls_summary">在全屏视频播放器中添加 Reddit 的播放速度控制 (0.5× 到 2×)</string>
@@ -401,6 +404,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_feed_post_subreddit_icon_summary">隐藏 Feed 中帖子顶部的 subreddit 图标</string>
   <string name="morphe_hide_feed_post_mod_badge_title">在 Feed 中隐藏版主徽章</string>
   <string name="morphe_hide_feed_post_mod_badge_summary">隐藏 Feed 中帖子顶部的版主和管理员徽章</string>
+  <string name="morphe_hide_feed_post_menu_button_title">在信息流中隐藏菜单按钮</string>
+  <string name="morphe_hide_feed_post_menu_button_summary">隐藏信息流中帖子的菜单按钮（三个点）。已打开的帖子仍会显示其菜单按钮</string>
   <string name="morphe_hide_feed_post_header_title">在 subreddit Feed 中隐藏帖子页眉</string>
   <string name="morphe_hide_feed_post_header_summary">隐藏显示作者的帖子的整个页眉，包括菜单按钮，例如在 subreddit feed 中</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
@@ -454,6 +459,9 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">禁用截图弹窗</string>
   <string name="morphe_disable_screenshot_popup_summary">禁用在截屏时出现的弹窗</string>
+  <!-- layout.search.hideSearchBarLogoPatch -->
+  <string name="morphe_hide_search_bar_logo_title">隐藏搜索栏徽标</string>
+  <string name="morphe_hide_search_bar_logo_summary">隐藏搜索栏中的 Reddit 徽标</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">将自定义 Feed 显示为独立行</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">将自定义 Feed 从“社区”移至“收藏”之上的独立行</string>
@@ -469,6 +477,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">隐藏“Reddit Pro”栏目</string>
   <string name="morphe_hide_resources_shelf_title">隐藏“资源”专栏</string>
   <string name="morphe_hide_start_a_community_shelf_title">隐藏“创建社区”板块</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">最近访问的社区限制</string>
+  <string name="morphe_recently_visited_limit_summary">选择要保留的社区数量 (%1$s–%2$s)。如果您降低限制，Reddit 将在您下次访问社区时删除较旧的条目</string>
+  <string name="morphe_recently_visited_limit_invalid">请输入 %1$s 到 %2$s 之间的整数</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">显示 Morphe 设置</string>
   <string name="morphe_settings_in_sidebar_summary">在侧边栏顶部显示 Morphe 设置</string>

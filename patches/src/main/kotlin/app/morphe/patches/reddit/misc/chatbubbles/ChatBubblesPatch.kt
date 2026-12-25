@@ -48,7 +48,7 @@ val chatBubblesPatch = patch(
 
     execute {
         if (!is_2026_45_0_or_greater) {
-            return@execute Logger.getLogger(this::class.java.name).warning(
+            return@execute Logger.getLogger(this::class.java.name).info(
                 "'Chat bubbles' requires Reddit 2026.45.0 or newer"
             )
         }

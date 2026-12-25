@@ -58,8 +58,8 @@ public final class CaptionPlaybackTrace {
         if (ENABLED) log("player", context() + " compact=" + compact);
     }
 
-    static void miniplayerGate(Enum<?> layout, boolean nativeAllowed, boolean allowed) {
-        if (ENABLED) log("mini-gate", context() + " layout=" + layout.name()
+    static void overlayGate(Enum<?> layout, boolean nativeAllowed, boolean allowed) {
+        if (ENABLED) log("overlay-gate", context() + " layout=" + layout.name()
                 + " nativeAllowed=" + nativeAllowed + " allowed=" + allowed);
     }
 

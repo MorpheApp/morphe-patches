@@ -11,7 +11,6 @@ import android.Manifest;
 import android.content.Context;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.ColorMatrix;
 import android.graphics.ColorMatrixColorFilter;
@@ -27,14 +26,12 @@ import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import java.io.InputStream;
-import java.net.HttpURLConnection;
 import java.util.Map;
 
 import app.morphe.extension.music.patches.lyrics.LyricsManager;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.ui.ThumbnailLoader;
 
 /**
  * Blurred album art background of the lyrics panel. Three rotated copies of the artwork drift
@@ -64,7 +61,6 @@ final class DynamicBackgroundView extends View {
     /** Frames further apart than this, such as after a pause, do not jump the animation ahead. */
     private static final float MAX_FRAME_ELAPSED_SECONDS = 0.1f;
 
-    private static final int THUMBNAIL_TIMEOUT_MS = 4000;
     private static final int THUMBNAIL_CACHE_SIZE = 8;
     private static final int MAX_VISUALIZER_CAPTURE_SIZE = 1024;
 
@@ -282,7 +278,7 @@ final class DynamicBackgroundView extends View {
         }
 
         currentArtworkSource = null;
-        final String id = videoId;
+        String id = videoId;
         if (id == null || id.isEmpty()) {
             return;
         }
@@ -308,33 +304,18 @@ final class DynamicBackgroundView extends View {
 
     @Nullable
     private static Bitmap downloadThumbnail(String videoId, int targetSize) {
-        final String url = "https://i.ytimg.com/vi/" + videoId + "/hqdefault.jpg";
-        HttpURLConnection connection = null;
-        try {
-            connection = Requester.openConnection(url);
-            connection.setConnectTimeout(THUMBNAIL_TIMEOUT_MS);
-            connection.setReadTimeout(THUMBNAIL_TIMEOUT_MS);
-            try (InputStream input = connection.getInputStream()) {
-                Bitmap downloaded = BitmapFactory.decodeStream(input);
-                if (downloaded == null) {
-                    return null;
-                }
-                // The 4:3 thumbnail letterboxes a 16:9 frame, and a square cover sits in the
-                // middle of that frame, so the center square of the frame is the cover itself.
-                Bitmap artwork = cropAndScaleTo(downloaded, downloaded.getWidth() * 9 / 16, targetSize);
-                if (artwork != downloaded) {
-                    downloaded.recycle();
-                }
-                return artwork;
-            }
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "Could not fetch thumbnail: " + url, ex);
+        Bitmap downloaded = ThumbnailLoader.downloadImage(
+                "https://i.ytimg.com/vi/" + videoId + "/hqdefault.jpg", null);
+        if (downloaded == null) {
             return null;
-        } finally {
-            if (connection != null) {
-                connection.disconnect();
-            }
         }
+        // The 4:3 thumbnail letterboxes a 16:9 frame, and a square cover sits in the
+        // middle of that frame, so the center square of the frame is the cover itself.
+        Bitmap artwork = cropAndScaleTo(downloaded, downloaded.getWidth() * 9 / 16, targetSize);
+        if (artwork != downloaded) {
+            downloaded.recycle();
+        }
+        return artwork;
     }
 
     /** Scales the centered square of at most {@code side} pixels to {@code targetSize}. */
@@ -390,7 +371,7 @@ final class DynamicBackgroundView extends View {
                 meshSource = cropAndScale(sessionBmp, sessionBmp.getHeight());
             }
         } else {
-            final String id = videoId;
+            String id = videoId;
             if (id != null && !id.isEmpty()) {
                 Bitmap hiResThumb = downloadThumbnail(id, 512);
                 if (hiResThumb != null) {

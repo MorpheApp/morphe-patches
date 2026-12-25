@@ -18,6 +18,7 @@ import app.morphe.patcher.util.getReference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_29_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_15_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_41_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -30,7 +31,8 @@ private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/captions/CaptionsInPipPatch;"
 
 internal val captionsInPipPatch = patch(
-    description = "Adds options to show captions in picture-in-picture mode and in the miniplayer.",
+    description = "Adds options to show captions in picture-in-picture mode and in the miniplayer, " +
+            "and to hide captions while dragging the fullscreen player.",
 ) {
     dependsOn(
         sharedExtensionPatch,
@@ -45,6 +47,11 @@ internal val captionsInPipPatch = patch(
                 SwitchPreference("morphe_captions_in_miniplayer"),
             )
         )
+
+        // Older versions always hide captions while dragging, and do not have community captions.
+        if (is_21_15_or_greater) {
+            settingsMenuCaptionGroup += SwitchPreference("morphe_hide_captions_on_fullscreen_drag", summary = true)
+        }
 
         val overlayNameMethodName = CaptionsOverlayNameFingerprint.originalMethod.name
 

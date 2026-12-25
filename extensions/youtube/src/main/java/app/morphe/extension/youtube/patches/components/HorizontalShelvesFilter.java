@@ -142,7 +142,7 @@ public final class HorizontalShelvesFilter extends Filter {
         }
         // The pages of the Explore menu show their videos in horizontal shelves, so hiding the shelves
         // left them empty (https://github.com/MorpheApp/morphe-patches/issues/1362).
-        final String browseId = LayoutComponentsFilter.browseId;
+        String browseId = LayoutComponentsFilter.browseId;
         final boolean hide = !(EXPLORE_PAGE_BROWSE_IDS.contains(browseId)
                 || browseId.endsWith(EXPLORE_PAGE_BROWSE_ID_SUFFIX))
                 && (contextInterface.isHomeFeedOrRelatedVideo()
@@ -185,7 +185,7 @@ public final class HorizontalShelvesFilter extends Filter {
             return true;
         }
         // The movies of the Movies page are its content.
-        final String browseId = LayoutComponentsFilter.browseId;
+        String browseId = LayoutComponentsFilter.browseId;
         if (!MOVIES_PAGE_BROWSE_ID.equals(browseId) && !MOVIES_CHANNEL_ID.equals(browseId)
                 && moviesSection.check(buffer).isFiltered()) {
             return true;

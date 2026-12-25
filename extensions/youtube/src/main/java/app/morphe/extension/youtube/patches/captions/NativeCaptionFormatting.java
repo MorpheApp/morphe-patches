@@ -524,7 +524,7 @@ public final class NativeCaptionFormatting {
         if (style.edge() == 3) {
             int color = style.edgeColor();
             if (!style.resolvedEdge()) {
-                color = (color & 0xFFFFFF) | ((Color.alpha(color) * opacity / 255) << 24);
+                color = Utils.withAlpha(color, Color.alpha(color) * opacity / 255);
             }
             final boolean incomplete = applyLegacyOutline(text, start, end, color, opacity,
                     false, CaptionAppearanceStyle.DEFAULT);
@@ -704,7 +704,7 @@ public final class NativeCaptionFormatting {
             int color = foreground == null ? savedColor : foreground;
             int alpha = Math.min(Color.alpha(color), opacity);
             if (alpha == 0) return;
-            paint.setColor((color & 0xFFFFFF) | (alpha << 24));
+            paint.setColor(Utils.withAlpha(color, alpha));
             try {
                 // TextLine applies the metric spans to TextPaint but passes the unshifted
                 // baseline to replacement spans. Android already accounts for the shift in layout.
@@ -1061,7 +1061,7 @@ public final class NativeCaptionFormatting {
             // A zero radius disables Android's shadow layer.
             int alpha = resolvedAlpha ? Color.alpha(color)
                     : (Color.alpha(color) * Math.min(opacity, paint.getAlpha())) / 255;
-            paint.setShadowLayer(type == 4 ? offset : 0.25f, offset, offset, (color & 0xFFFFFF) | (alpha << 24));
+            paint.setShadowLayer(type == 4 ? offset : 0.25f, offset, offset, Utils.withAlpha(color, alpha));
         }
     }
 

@@ -8,16 +8,10 @@
 package app.morphe.extension.shared.settings.preference;
 
 import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Path;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
-import android.util.DisplayMetrics;
-import android.util.TypedValue;
 
 import androidx.annotation.ColorInt;
 import androidx.annotation.Nullable;
@@ -43,64 +37,27 @@ public class NotificationIconListPreference extends IconListPreference {
 
     private static final float NOTIF_ICON_SIZE_FRACTION = 0.6f;
 
-    public NotificationIconListPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public NotificationIconListPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
     public NotificationIconListPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
     }
 
-    public NotificationIconListPreference(Context context) {
-        super(context);
-    }
-
+    @Nullable
     @Override
-    protected Drawable[] resolveIconDrawables() {
-        CharSequence[] values = getEntryValues();
-        if (values == null) return new Drawable[0];
-
-        Context context = getContext();
-        DisplayMetrics dm = context.getResources().getDisplayMetrics();
-        int sizePx = Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, ICON_SIZE_DP, dm));
-        float cornerRadius = sizePx * ICON_CORNER_RADIUS_FRACTION;
-
-        int fgColor = ThemeUtils.getAppForegroundColor();
-        int bgColor = isLightColor(fgColor) ? 0xFF000000 : 0xFFFFFFFF;
-
-        // Resolve the current app icon style so FOLLOW can mirror it.
-        String currentAppIconSuffix = null;
+    protected Drawable resolveIconDrawable(String value) {
         try {
-            String val = getSharedPreferences().getString("morphe_custom_branding_icon", null);
-            if (val != null) currentAppIconSuffix = val.toLowerCase(Locale.US);
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "resolveIconDrawables failure", ex);
-        }
-
-        Drawable[] drawables = new Drawable[values.length];
-        for (int i = 0; i < values.length; i++) {
-            String suffix = values[i].toString().toLowerCase(Locale.US);
-            if ("follow".equals(suffix) && currentAppIconSuffix != null) {
+            String suffix = value.toLowerCase(Locale.US);
+            String currentAppIcon = "follow".equals(suffix)
+                    ? getSharedPreferences().getString("morphe_custom_branding_icon", null)
+                    : null;
+            if (currentAppIcon != null) {
                 // An app icon without a notification icon of its own, such as a launcher icon
                 // of the app, keeps the original notification icon.
+                String currentAppIconSuffix = currentAppIcon.toLowerCase(Locale.US);
                 suffix = resolveResId("morphe_notification_icon_" + currentAppIconSuffix) != 0
                         ? currentAppIconSuffix
                         : "original";
             }
-            drawables[i] = buildNotificationIconDrawable(context, suffix, sizePx, cornerRadius, fgColor, bgColor);
-        }
-        return drawables;
-    }
 
-    @Nullable
-    private static Drawable buildNotificationIconDrawable(
-            Context context, String suffix, int sizePx, float cornerRadius,
-            @ColorInt int fgColor, @ColorInt int bgColor) {
-        try {
             String resourceName;
             if ("original".equals(suffix)) {
                 // ORIGINAL - use the app's dedicated notification icon resource (injected at patch time).
@@ -113,25 +70,22 @@ public class NotificationIconListPreference extends IconListPreference {
             int notifResId = resolveResId(resourceName);
             if (notifResId == 0) return null;
 
-            Drawable notif = context.getDrawable(notifResId);
+            Drawable notif = getContext().getDrawable(notifResId);
             if (notif == null) return null;
 
-            Bitmap bmp = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888);
-            Canvas canvas = new Canvas(bmp);
+            final int fgColor = ThemeUtils.getAppForegroundColor();
+            final int bgColor = isLightColor(fgColor) ? 0xFF000000 : 0xFFFFFFFF;
+            return createRoundedIcon((canvas, sizePx) -> {
+                canvas.drawColor(bgColor);
 
-            Path clip = new Path();
-            clip.addRoundRect(0, 0, sizePx, sizePx, cornerRadius, cornerRadius, Path.Direction.CW);
-            canvas.clipPath(clip);
-            canvas.drawColor(bgColor);
-
-            int notifSize = Math.round(sizePx * NOTIF_ICON_SIZE_FRACTION);
-            int notifOffset = (sizePx - notifSize) / 2;
-            notif.mutate().setColorFilter(new PorterDuffColorFilter(fgColor, PorterDuff.Mode.SRC_IN));
-            notif.setBounds(notifOffset, notifOffset, notifOffset + notifSize, notifOffset + notifSize);
-            notif.draw(canvas);
-
-            return new BitmapDrawable(context.getResources(), bmp);
-        } catch (Exception e) {
+                int notifSize = Math.round(sizePx * NOTIF_ICON_SIZE_FRACTION);
+                int notifOffset = (sizePx - notifSize) / 2;
+                notif.mutate().setColorFilter(new PorterDuffColorFilter(fgColor, PorterDuff.Mode.SRC_IN));
+                notif.setBounds(notifOffset, notifOffset, notifOffset + notifSize, notifOffset + notifSize);
+                notif.draw(canvas);
+            });
+        } catch (Exception ex) {
+            Logger.printException(() -> "Could not draw notification icon", ex);
             return null;
         }
     }

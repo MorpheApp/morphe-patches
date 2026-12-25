@@ -46,7 +46,6 @@ import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.settingsPatch
-import app.morphe.patches.util.resource.BaseResource
 import app.morphe.patches.youtube.misc.commandrouter.commandRouterHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.fix.accessibility.fixCaptionsAccessibilityPatch
@@ -78,6 +77,7 @@ import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.insertLiteralOverride
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.util.MethodUtil
 
@@ -122,11 +122,7 @@ private val settingsResourcePatch = patch {
                 ) {
                     // 21.45+ shows the titles of its sections in its own font with its own section class.
                     // The app version is only known once the patches execute, before this is serialized.
-                    override fun serialize(
-                        parent: XmlElement,
-                        index: Int,
-                        resourceCallback: (BaseResource) -> Unit
-                    ) = super.serialize(parent, index, resourceCallback).apply {
+                    override fun serialize(parent: XmlElement, index: Int) = super.serialize(parent, index).apply {
                         if (is_21_45_or_greater) tag = SETTINGS_SECTION_HEADER_CATEGORY_CLASS
                     }
                 } to "settings_fragment_cairo"
@@ -368,6 +364,23 @@ val settingsPatch = patch(
                 it.instructionMatches.first().index + 1,
                 "invoke-static { p0 }, $NATIVE_SNACKBAR_CLASS->removeExtraBottomRoom(Landroid/widget/FrameLayout;)V"
             )
+        }
+
+        // Do not leave the snackbars at the height of the closed keyboard.
+        BottomUiContainerMarginFingerprint.let {
+            it.method.apply {
+                // The container was checked for null before its layout params are used.
+                val getLayoutParamsMatch = it.instructionMatches[1]
+                val containerRegister = getLayoutParamsMatch.getInstruction<FiveRegisterInstruction>().registerC
+
+                addInstructions(
+                    getLayoutParamsMatch.index,
+                    """
+                        invoke-static { v$containerRegister, p1 }, $NATIVE_SNACKBAR_CLASS->getBottomMargin(Landroid/widget/FrameLayout;I)I
+                        move-result p1
+                    """
+                )
+            }
         }
 
         modifyActivityForSettingsInjection(

@@ -28,15 +28,10 @@ public class ClearNewSettingsIndicatorPreference extends Preference {
         setPersistent(false);
     }
 
-    public ClearNewSettingsIndicatorPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-    public ClearNewSettingsIndicatorPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
     public ClearNewSettingsIndicatorPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
     }
+
     public ClearNewSettingsIndicatorPreference(Context context) {
         super(context);
     }

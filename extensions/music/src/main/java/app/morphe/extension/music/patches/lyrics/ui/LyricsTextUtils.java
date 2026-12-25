@@ -33,6 +33,24 @@ public final class LyricsTextUtils {
     private LyricsTextUtils() {
     }
 
+    /**
+     * @return If the code point is any space, including the no-break spaces.
+     */
+    public static boolean isWhitespace(int cp) {
+        return Character.isWhitespace(cp) || Character.isSpaceChar(cp);
+    }
+
+    /**
+     * @return If the text has only brackets and quotes that open.
+     */
+    public static boolean isOpening(String piece) {
+        return piece.codePoints().allMatch(cp -> {
+            final int type = Character.getType(cp);
+            return type == Character.START_PUNCTUATION || type == Character.INITIAL_QUOTE_PUNCTUATION
+                    || cp == '"' || cp == '\'' || cp == '„' || cp == '‚' || cp == '¿' || cp == '¡';
+        });
+    }
+
     static boolean isSmallAt(CharSequence text, int offset) {
         if (!(text instanceof Spanned spanned)) {
             return false;

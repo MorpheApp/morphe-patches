@@ -50,7 +50,7 @@ final class VideoFrameSaver {
      * @param onCopied   Called on the main thread as soon as the picture is taken, before it is saved.
      */
     static void save(@Nullable View playerView, Runnable onCopied) {
-        final View video = playerView == null ? null : VideoSurfaces.findVideoSurface(playerView);
+        View video = playerView == null ? null : VideoSurfaces.findVideoSurface(playerView);
         if (video == null || video.getWidth() == 0 || video.getHeight() == 0) {
             Logger.printDebug(() -> "Video surface not found");
             failed();
@@ -66,9 +66,9 @@ final class VideoFrameSaver {
             return;
         }
 
-        final String name = fileName();
-        final int[] size = imageSize(video.getWidth(), video.getHeight());
-        final Bitmap bitmap;
+        String name = fileName();
+        int[] size = imageSize(video.getWidth(), video.getHeight());
+        Bitmap bitmap;
         try {
             bitmap = Bitmap.createBitmap(size[0], size[1], Bitmap.Config.ARGB_8888);
         } catch (OutOfMemoryError error) {
@@ -89,7 +89,7 @@ final class VideoFrameSaver {
 
     private static void copySurface(SurfaceView surfaceView, Bitmap bitmap, String name, Runnable onCopied,
                                     boolean tryAgain) {
-        final Handler mainThread = new Handler(Looper.getMainLooper());
+        Handler mainThread = new Handler(Looper.getMainLooper());
         // Before Android 14 the request blocks until the copy is finished.
         Utils.runOnBackgroundThread(() -> {
             try {
@@ -118,7 +118,7 @@ final class VideoFrameSaver {
 
     private static void write(Bitmap bitmap, String name) {
         try {
-            final ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
             final boolean compressed = bitmap.compress(Bitmap.CompressFormat.JPEG, JPEG_QUALITY, bytes);
             bitmap.recycle();
             if (compressed && PostImageDownloadPatch.save(bytes.toByteArray(), name)) {
@@ -144,7 +144,7 @@ final class VideoFrameSaver {
      */
     private static int[] imageSize(int viewWidth, int viewHeight) {
         int shortSide = Math.min(viewWidth, viewHeight);
-        final VideoQualityInterface quality = VideoInformation.getCurrentQuality();
+        VideoQualityInterface quality = VideoInformation.getCurrentQuality();
         if (quality != null) {
             // The resolution of a quality is the short side of the video. Not positive for "Auto".
             shortSide = Math.max(shortSide, quality.patch_getResolution());

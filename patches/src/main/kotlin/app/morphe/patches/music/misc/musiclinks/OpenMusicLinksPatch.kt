@@ -7,6 +7,8 @@
 
 package app.morphe.patches.music.misc.musiclinks
 
+import app.morphe.patcher.patch.InstallerType
+import app.morphe.patcher.patch.PatchAvailability
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
@@ -46,6 +48,14 @@ val openMusicLinksPatch = patch(
         settingsPatch,
     )
 
+    availability { installer, _ ->
+        when (installer) {
+            InstallerType.MOUNT -> PatchAvailability.UNAVAILABLE
+            InstallerType.STANDARD, InstallerType.SHIZUKU -> PatchAvailability.DISABLED
+        }
+    }
+
+
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
 
     execute {
@@ -82,84 +92,43 @@ val openMusicLinksPatch = patch(
 
                 // Spotify song, album, artist and playlist links, such as open.spotify.com/track/<id>
                 // or open.spotify.com/intl-fr/album/<id>.
-                addIntentFilter(
-                    "android.intent.action.VIEW",
-                    browsable = true,
-                    listOf("android:scheme" to "https", "android:host" to "open.spotify.com") +
-                        listOf("track", "album", "artist", "playlist").flatMap { type ->
-                            listOf(
-                                "android:pathPrefix" to "/$type/",
-                                "android:pathPattern" to "/intl-.*/$type/.*"
-                            )
-                        }
-                )
+                addLinkFilter("open.spotify.com") { type ->
+                    listOf(
+                        "android:pathPrefix" to "/$type/",
+                        "android:pathPattern" to "/intl-.*/$type/.*"
+                    )
+                }
 
                 // Apple Music links, such as music.apple.com/fr/song/<name>/<id>.
-                addIntentFilter(
-                    "android.intent.action.VIEW",
-                    browsable = true,
-                    listOf("android:scheme" to "https", "android:host" to "music.apple.com") +
-                        listOf("song", "album", "artist", "playlist").map { type ->
-                            "android:pathPattern" to "/.*/$type/.*"
-                        }
-                )
+                addLinkFilter("music.apple.com", types = listOf("song", "album", "artist", "playlist")) { type ->
+                    listOf("android:pathPattern" to "/.*/$type/.*")
+                }
 
                 // Deezer links, such as deezer.com/track/<id> or www.deezer.com/fr/album/<id>.
-                addIntentFilter(
-                    "android.intent.action.VIEW",
-                    browsable = true,
+                addLinkFilter("deezer.com", "www.deezer.com") { type ->
                     listOf(
-                        "android:scheme" to "https",
-                        "android:host" to "deezer.com",
-                        "android:host" to "www.deezer.com"
-                    ) + listOf("track", "album", "artist", "playlist").flatMap { type ->
-                        listOf(
-                            "android:pathPrefix" to "/$type/",
-                            "android:pathPattern" to "/.*/$type/.*"
-                        )
-                    }
-                )
+                        "android:pathPrefix" to "/$type/",
+                        "android:pathPattern" to "/.*/$type/.*"
+                    )
+                }
 
                 // TIDAL links, such as tidal.com/track/<id> or listen.tidal.com/browse/album/<id>.
-                addIntentFilter(
-                    "android.intent.action.VIEW",
-                    browsable = true,
+                addLinkFilter("tidal.com", "www.tidal.com", "listen.tidal.com") { type ->
                     listOf(
-                        "android:scheme" to "https",
-                        "android:host" to "tidal.com",
-                        "android:host" to "www.tidal.com",
-                        "android:host" to "listen.tidal.com"
-                    ) + listOf("track", "album", "artist", "playlist").flatMap { type ->
-                        listOf(
-                            "android:pathPrefix" to "/$type/",
-                            "android:pathPrefix" to "/browse/$type/"
-                        )
-                    }
-                )
+                        "android:pathPrefix" to "/$type/",
+                        "android:pathPrefix" to "/browse/$type/"
+                    )
+                }
 
                 // Short links. They can also lead to another page, such as a podcast,
                 // which the extension then hands back to the app of the service or the browser.
-                addIntentFilter(
-                    "android.intent.action.VIEW",
-                    browsable = true,
-                    listOf(
-                        "android:scheme" to "https",
-                        "android:host" to "spotify.link",
-                        "android:host" to "spotify.app.link"
-                    )
-                )
+                addLinkFilter("spotify.link", "spotify.app.link")
 
                 // Deezer share links, such as link.deezer.com/s/<id>. Other links of the host, such as
                 // the log in buttons of the Deezer site, stay with the browser.
-                addIntentFilter(
-                    "android.intent.action.VIEW",
-                    browsable = true,
-                    listOf(
-                        "android:scheme" to "https",
-                        "android:host" to "link.deezer.com",
-                        "android:pathPrefix" to "/s/"
-                    )
-                )
+                addLinkFilter("link.deezer.com", types = listOf("s")) { type ->
+                    listOf("android:pathPrefix" to "/$type/")
+                }
 
                 // Links shared as text, for apps that open links in their own browser.
                 addIntentFilter(
@@ -185,6 +154,24 @@ internal fun ResourceXml.appendActivityWithoutLayout(name: String, label: String
         block()
     }
 }
+
+/**
+ * Lets the activity open the https links of the hosts.
+ *
+ * @param types The types of pages to open.
+ * @param paths The paths of a type of page, or null to open every link of the hosts.
+ */
+private fun XmlElement.addLinkFilter(
+    vararg hosts: String,
+    types: List<String> = listOf("track", "album", "artist", "playlist"),
+    paths: ((type: String) -> List<Pair<String, String>>)? = null
+) = addIntentFilter(
+    "android.intent.action.VIEW",
+    browsable = true,
+    listOf("android:scheme" to "https") +
+            hosts.map { "android:host" to it } +
+            if (paths == null) emptyList() else types.flatMap(paths)
+)
 
 /**
  * Adds an intent filter with the default category, and a data element for each attribute in [data].

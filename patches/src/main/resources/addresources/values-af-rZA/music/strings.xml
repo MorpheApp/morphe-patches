@@ -584,6 +584,7 @@ As jy oorgangsvervaging onderbreek om 'n musiekvideo te kyk, kan sommige video's
   <string name="morphe_music_listenbrainz_api_url_summary">ListenBrainz API-adres. Verander dit om \'n self-gehuisves ListenBrainz-versoenbare bediener te gebruik, soos Maloja of Koito. Voorbeeld: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">Hou van gelike liedjies</string>
   <string name="morphe_music_lastfm_love_on_like_summary">Hou outomaties van liedjies op Last.fm wanneer jy daarvan hou op YouTube Music (en verwyder die liefde wanneer hulle nie meer gehou word of afgekeur word nie)</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm: Bederfde snitte kan nie meer vanaf hierdie toepassing gebruik word nie. Scrobbling werk steeds</string>
   <string name="morphe_music_lastfm_token_title">Last.fm Rekening</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">Aangemeld as %s. Tik om rekening te bestuur</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">Voer jou Last.fm geloofsbriewe in om aan te meld</string>
@@ -627,6 +628,10 @@ Om dit tydens agtergrondterugspeeling te laat werk, stel die batterygebruik van 
   <string name="morphe_discord_rpc_hide_when_paused_summary">Verwyder die snit van jou profiel terwyl terugspeeling gepouseer is</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">Maak metadata skoon</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Verwyder rommel soos \"Official Video\", \"Remastered\" en \"- Topic\"</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Wys animeerde kunswerk</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Wys die animeerde kunswerk van die liedjie as Animeerde kunswerk aangeskakel is, of 'n kort geanimeerde voorskou as 'n video speel
+
+Vereis aanmelding met jou Discord-rekening"</string>
   <string name="morphe_discord_rpc_show_album_title">Wys albumnaam</string>
   <string name="morphe_discord_rpc_show_album_summary">Wys die albumnaam saam met die kunswerk</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Wys \'n knoppie wat die snit in YouTube Music oopmaak</string>
@@ -789,15 +794,7 @@ Die eerste kolom is die woord, die tweede sy lesing; ekstra kolomme en lyne sond
   <string name="morphe_music_lyrics_cache_offsets_cleared">Tydelike versetzings is weggevee</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Vee %1$s MB (%2$s items) van alle gekasde lirieke-data uit wat op hierdie toestel gestoor is?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Outomaties lirieke haal by aflaai</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Stoor lirieke apart vir afgelaaide liedjies en speellyste, en verwyder hulle wanneer \'n aflaai uitgevee word</string>
-  <string name="morphe_music_lyrics_auto_translate_downloads_title">Outomaties vertaal afgelaaide lirieke</string>
-  <string name="morphe_music_lyrics_auto_translate_downloads_summary">Bevorder gekaste vertalings of haal vertalings wanneer liedjies en speellyste afgelaai word</string>
-  <string name="morphe_music_lyrics_download_translation_source_title">Laai vertalingsbron af</string>
-  <string name="morphe_music_lyrics_download_translation_source_entry_follow">Volg vertalingsprioriteit</string>
-  <string name="morphe_music_lyrics_cache_downloaded_category_title">Afgelaaide lirieke</string>
-  <string name="morphe_music_lyrics_cache_clear_downloaded_title">Maak afgelaaide lirieke skoon</string>
-  <string name="morphe_music_lyrics_cache_downloaded_summary">%1$s MB (%2$s liedjies)</string>
-  <string name="morphe_music_lyrics_cache_confirm_downloaded">Vee %1$s MB (%2$s liedjies) van lirieke wat vir afgelaaide snitte gestoor is, uit? Jou oudiogelaaide lêers sal nie verwyder word nie.</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Stoor lirieke apart vir afgelaaide liedjies en speellyste, insluitend bestaande aflaaiings, verwyder dit wanneer \'n aflaai verwyder word, en voeg dit by uitgevoerde oudiolêers</string>
   <string name="morphe_music_lyrics_download_notif_title">Vanlyn-lirieke</string>
   <string name="morphe_music_lyrics_download_notif_finding">Soek liedjies vir vanlyn-lirieke...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Stoor vanlyn-lirieke (%1$s/%2$s)...</string>
@@ -876,7 +873,15 @@ Vereiste koekies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_show_section_title">Wys afdeling-etikette</string>
   <string name="morphe_music_lyrics_show_section_summary">Etiketteer elke nuwe afdeling van die lirieke met \'n klein etiket, soos Vers of Refrein</string>
   <string name="morphe_music_lyrics_show_copy_button_title">Wys Kopieer-knoppie</string>
-  <string name="morphe_music_lyrics_show_copy_button_summary">Tik om die vertoonde lirieke te kopieer, hou lank in om die roubron en TTML-lêer te stoor</string>
+  <string name="morphe_music_lyrics_show_copy_button_summary">Tik om die vertoonde lirieke te kopieer, hou lank gedruk om lirieklêers te stoor</string>
+  <string name="morphe_music_lyrics_save_format_title">Stoor lirieklêers</string>
+  <string name="morphe_music_lyrics_save_format_summary">Om die Kopieer-knoppie lank te druk, stoor: %s</string>
+  <string name="morphe_music_lyrics_save_format_source">Slegs oorspronklike lêer</string>
+  <string name="morphe_music_lyrics_save_format_ttml">Oorspronklik + TTML (met vertalings, romanisering en krediete)</string>
+  <string name="morphe_music_lyrics_save_format_lrc">Oorspronklik + LRC (slegs oorspronklike teks en tydsberekeninge)</string>
+  <string name="morphe_music_lyrics_save_format_all">Oorspronklik + TTML + LRC</string>
+  <string name="morphe_music_lyrics_save_lrc_title">Stoor as LRC-lêer</string>
+  <string name="morphe_music_lyrics_save_lrc_summary">Deur die Kopieer-knoppie lank te druk, word \'n LRC-lêer in plaas van \'n TTML-lêer gestoor. LRC-lêers bevat slegs die oorspronklike lirieke, sonder vertalings of romanisering</string>
   <string name="morphe_music_lyrics_long_press_share_mode_title">Hou lank in om lirieke te kies</string>
   <string name="morphe_music_lyrics_long_press_share_mode_summary">Druk en hou \'n lirieklyn in om 1-5 lyne te kies om te deel in plaas daarvan om die woord of lyn te kopieer</string>
   <string name="morphe_music_lyrics_show_translate_button_title">Wys Vertaal-knoppie</string>
@@ -1002,9 +1007,9 @@ Vereiste koekies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_search_empty">Voer \'n liedtitel en \'n kunstenaar in</string>
   <string name="morphe_music_lyrics_search_google">Soek met Google</string>
   <string name="morphe_music_lyrics_search_no_providers">Geen van die geaktiveerde verskaffers kan na ander liedjies soek nie</string>
-  <string name="morphe_music_lyrics_import_ttml">Voer TTML-lêer in</string>
+  <string name="morphe_music_lyrics_import_ttml">Importeer LRC- of TTML-lêer</string>
   <string name="morphe_music_lyrics_import_ttml_success">Liriek vanaf die lêer ingevoer</string>
-  <string name="morphe_music_lyrics_import_ttml_invalid">Die lêer het geen TTML-liriek nie</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">Die lêer het geen lirieke nie</string>
   <string name="morphe_music_lyrics_import_ttml_cleared">Geïmporteerde lirieke skoongemaak</string>
   <string name="morphe_music_lyrics_import_ttml_clear_failed">Kon nie die geïmporteerde lirieke skoonmaak nie</string>
   <string name="morphe_music_lyrics_import_ttml_stale">Die liedjie het verander terwyl die lêer geïmporteer is</string>
@@ -1197,6 +1202,10 @@ Tik twee keer hieronder om 'n SponsorBlock-segment op te teken"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">Belyn tans</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Pas belyning toe</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Vra QuickLRC-transkripsie aan</string>
+  <string name="morphe_music_lyrics_none_available">Geen lirieke beskikbaar nie</string>
+  <string name="morphe_music_lyrics_instrumental">Instrumenteel</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Wys Instrumentele</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Wys \"Instrumentele\" op die lirieke-blad vir instrumentele snitte in plaas van lirieke</string>
   <string name="morphe_music_lyrics_transcribe_working">Transkribeer tans</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Transkripsie gekanselleer</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Slegs snitte wat van YouTube gespeel word, kan getranskribeer word</string>
@@ -1294,7 +1303,8 @@ Liriek kom van derdeparty diensverskaffers wat nie aan Morphe gelink, gesponsord
 
 Deur kruisverdof aan te skakel, word hierdie instellings vir jou verander. Die toepassing herbegin wanneer jy die instellings verlaat."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Skakel aan</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Die eksterne PoToken-verskaffer (PotHelper) word nie gebruik wanneer \'spoof video streams\' aan is nie</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\'Morphe MicroG-stroomvervalsing\' sal afgeskakel word</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Stel kruisverdof op</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade benodig die \'Spoof video streams\'-kolk. Patch die toepassing weer met dit ingesluit</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
@@ -1343,6 +1353,59 @@ Deur kruisverdof aan te skakel, word hierdie instellings vir jou verander. Die t
   <string name="morphe_music_smart_loudness_song_boost">Liedjie-volume versterking</string>
   <string name="morphe_music_smart_loudness_song_boost_summary">Versoek tot twee keer die seinamplitude (+6 dB). Hoër versterking kan clipping veroorsaak, veral op harde snitte</string>
   <string name="morphe_music_smart_loudness_song_boost_confirm">Versterk alle liedjies met %s%%? Hoër versterking kan clipping en vervorming veroorsaak. Hoë volume kan jou gehoor, luidsprekers en koptelefone beskadig</string>
+  <string name="morphe_music_show_sound_studio_player_button_title">Wys Sound Studio-knoppie</string>
+  <string name="morphe_music_show_sound_studio_player_button_summary">Wys \'n knoppie in die boonste balk van die speler om die klank te verander. Druk die knoppie lank om die effekte aan of af te skakel</string>
+  <string name="morphe_music_sound_studio_title">Klankstudio</string>
+  <string name="morphe_music_sound_studio_effects">Klankeffekte</string>
+  <string name="morphe_music_sound_studio_effects_summary">Jou instellings word behou terwyl dit af is</string>
+  <string name="morphe_music_sound_studio_on">Aan</string>
+  <string name="morphe_music_sound_studio_off">Af</string>
+  <string name="morphe_music_sound_studio_changed">Verander</string>
+  <string name="morphe_music_sound_studio_percent">%s%%</string>
+  <string name="morphe_music_sound_studio_speed_value">%sx</string>
+  <string name="morphe_music_sound_studio_presets">Voorafgestelde instelling</string>
+  <string name="morphe_music_sound_studio_preset_flat">Plat</string>
+  <string name="morphe_music_sound_studio_preset_custom">Pasgemaak</string>
+  <string name="morphe_music_sound_studio_preset_beat_blast">Beat-blast</string>
+  <string name="morphe_music_sound_studio_preset_panoramic_360">Panoramiese 360°</string>
+  <string name="morphe_music_sound_studio_preset_hi_fi_live">Hi-Fi lewendig</string>
+  <string name="morphe_music_sound_studio_preset_clear_vocal">Helder stemme</string>
+  <string name="morphe_music_sound_studio_preset_mega_bass">Mega-bas</string>
+  <string name="morphe_music_sound_studio_preset_bass_boost">Bas-versterking</string>
+  <string name="morphe_music_sound_studio_preset_dj_club">DJ-klub</string>
+  <string name="morphe_music_sound_studio_preset_vinyl">Viniel</string>
+  <string name="morphe_music_sound_studio_preset_jazz">Jazz</string>
+  <string name="morphe_music_sound_studio_preset_pop">Pop</string>
+  <string name="morphe_music_sound_studio_preset_rock">Rock</string>
+  <string name="morphe_music_sound_studio_preset_crl">CRL</string>
+  <string name="morphe_music_sound_studio_preset_slowed_reverb">Vertraag + galm</string>
+  <string name="morphe_music_sound_studio_preset_nightcore">Nightcore</string>
+  <string name="morphe_music_sound_studio_preset_8d">8D</string>
+  <string name="morphe_music_sound_studio_spatial">Ruimte</string>
+  <string name="morphe_music_sound_studio_panoramic">Panoramiese 360°</string>
+  <string name="morphe_music_sound_studio_panoramic_width">Breedte</string>
+  <string name="morphe_music_sound_studio_mega_bass">Mega bas</string>
+  <string name="morphe_music_sound_studio_beat_blast">Beat blast (maat harder as die vokale)</string>
+  <string name="morphe_music_sound_studio_vocal_clarity">Maak stemme duidelik</string>
+  <string name="morphe_music_sound_studio_equalizer">Gelykmaker</string>
+  <string name="morphe_music_sound_studio_tone">Toon</string>
+  <string name="morphe_music_sound_studio_sub_bass">Sub-bas</string>
+  <string name="morphe_music_sound_studio_reverb">Nagalm</string>
+  <string name="morphe_music_sound_studio_drive">Warm drive</string>
+  <string name="morphe_music_sound_studio_speed">Spoed</string>
+  <string name="morphe_music_sound_studio_speed_pitch">Vertraag of versnel (toonhoogte volg)</string>
+  <string name="morphe_music_sound_studio_tempo">Tempo (toonhoogte behou)</string>
+  <string name="morphe_music_sound_studio_8d">8D-oudio</string>
+  <string name="morphe_music_sound_studio_8d_enabled">Skakel 8D-oudio aan</string>
+  <string name="morphe_music_sound_studio_8d_summary">Die liedjie beweeg rondom jou kop. Beste met oorfone</string>
+  <string name="morphe_music_sound_studio_8d_round">Rondom die kop</string>
+  <string name="morphe_music_sound_studio_8d_ear_to_ear">Van oor tot oor</string>
+  <string name="morphe_music_sound_studio_8d_amount">Hoeveelheid</string>
+  <string name="morphe_music_sound_studio_8d_turns">Draaie per minuut</string>
+  <string name="morphe_music_sound_studio_8d_height">Hoogte</string>
+  <string name="morphe_music_sound_studio_8d_room">Kamer</string>
+  <string name="morphe_music_sound_studio_8d_bass_center">Hou die bas in die middel</string>
+  <string name="morphe_music_sound_studio_8d_reverse">Draai die ander kant</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">Slimte aflaaiings</string>
   <string name="morphe_music_smart_downloads_screen_summary">Laai outomaties die liedjies wat jy dikwels speel af</string>
@@ -1599,6 +1662,14 @@ Stoorplek
   <string name="morphe_music_ask_music_voice">Stem</string>
   <string name="morphe_music_ask_music_voice_prompt">Vra oor musiek</string>
   <string name="morphe_music_ask_music_voice_unavailable">Steminset is nie beskikbaar nie</string>
+  <string name="morphe_music_ask_music_voice_listening">Luister…</string>
+  <string name="morphe_music_ask_music_voice_stop">Stop</string>
+  <string name="morphe_music_ask_music_voice_no_match">Het dit nie gevang nie. Probeer weer</string>
+  <string name="morphe_music_ask_music_voice_permission">Laat die mikrofoon toe om met Ask Music te praat</string>
+  <string name="morphe_music_ask_music_sound_badge">Klank verander</string>
+  <string name="morphe_music_ask_music_sound_undo">Ontdoen</string>
+  <string name="morphe_music_ask_music_sound_undone">Klankveranderings ongedaan gemaak</string>
+  <string name="morphe_music_ask_music_sound_nothing_to_undo">Niks om ongedaan te maak nie</string>
   <string name="morphe_music_ask_music_add_image">Voeg beeld by</string>
   <string name="morphe_music_ask_music_remove_image">Verwyder beeld</string>
   <string name="morphe_music_ask_music_image_attached">Beeld aangeheg</string>

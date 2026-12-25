@@ -11,7 +11,6 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
 import android.net.Uri;
-import android.view.Gravity;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.AutoCompleteTextView;
@@ -32,6 +31,7 @@ import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.requests.LyricsRequests;
 import app.morphe.extension.music.patches.lyrics.storage.ImportedLyricsStore;
 import app.morphe.extension.music.settings.preference.ThemedInput;
+import app.morphe.extension.music.shared.SheetButtons;
 import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
@@ -138,15 +138,15 @@ final class LyricsSearchDialog {
                     + Uri.encode(title + " by " + artist + " lyrics"));
         });
 
-        final SlideDialog[] dialogRef = new SlideDialog[1];
+        SlideDialog[] dialogRef = new SlideDialog[1];
 
         // Imported lyrics are kept by video id and shown before any provider on later loads.
-        final String importVideoId = VideoInformation.getVideoId();
+        String importVideoId = VideoInformation.getVideoId();
         if (!importVideoId.isEmpty()) {
             Button importButton = CustomDialog.createButton(context, str("morphe_music_lyrics_import_ttml"), null);
             addTallButton(content, importButton);
             importButton.setOnClickListener(view -> TTMLFilePicker.pick(
-                    uri -> importTtml(manager, track, importVideoId, uri, dialogRef)));
+                    uri -> importLyrics(manager, track, importVideoId, uri, dialogRef)));
             importButton.setOnLongClickListener(view -> {
                 manager.clearImported(importVideoId, cleared -> {
                     if (!cleared) {
@@ -239,7 +239,7 @@ final class LyricsSearchDialog {
             callbacks.onSearchDialogDismiss();
         });
 
-        Button okButton = LyricsViewSupport.pillButton(context,
+        Button okButton = SheetButtons.create(context,
                 ResourceUtils.getSystemStringByLocale("ok",
                         BaseSettings.MORPHE_LANGUAGE.get().getLocale()),
                 ThemeUtils.getOkButtonTextColor(), ThemeUtils.getOkButtonBackgroundColor(),
@@ -262,13 +262,7 @@ final class LyricsSearchDialog {
         ScrollView scroll = SheetBottomDialog.createCappedScrollView(context, 70);
         scroll.addView(content);
         sheet.addView(scroll);
-        LinearLayout actions = new LinearLayout(context);
-        actions.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
-        actions.addView(okButton, new LinearLayout.LayoutParams(0, Dim.dp(48), 1));
-        LinearLayout.LayoutParams actionsParams = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        actionsParams.topMargin = Dim.dp(12);
-        sheet.addView(actions, actionsParams);
+        SheetButtons.addRow(sheet, Dim.dp(12), okButton);
 
         Window window = dialog.getWindow();
         if (window != null) {
@@ -306,8 +300,8 @@ final class LyricsSearchDialog {
      * Parses and saves the picked file off the main thread. The file is kept for the song the
      * dialog was opened on, and only shown if that song is still the one playing.
      */
-    private static void importTtml(LyricsManager manager, TrackInfo track, String videoId,
-                                   @Nullable Uri uri, SlideDialog[] dialogRef) {
+    private static void importLyrics(LyricsManager manager, TrackInfo track, String videoId,
+                                     @Nullable Uri uri, SlideDialog[] dialogRef) {
         if (uri == null) {
             return;
         }

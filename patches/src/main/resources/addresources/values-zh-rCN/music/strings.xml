@@ -584,6 +584,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_listenbrainz_api_url_summary">ListenBrainz API 地址。将其更改为使用自托管的 ListenBrainz 兼容服务器，例如 Maloja 或 Koito。示例：https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">将点赞的曲目标为喜欢</string>
   <string name="morphe_music_lastfm_love_on_like_summary">当您在 YouTube Music 上点赞曲目时，自动在 Last.fm 上将其标为喜欢（取消点赞或点踩时取消喜欢）</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm：无法再通过此应用将曲目设为喜爱。Scrobbling 功能依然可用</string>
   <string name="morphe_music_lastfm_token_title">Last.fm 账户</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">您已登录 %s。点击管理账户</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">输入您的 Last.fm 凭据以登录</string>
@@ -627,6 +628,10 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">在播放暂停时从你的资料中移除曲目</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">清理元数据</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">移除诸如 \"Official Video\"、“Remastered”和 \"- Topic\" 之类的冗余信息</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">显示动态封面</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"如果已开启动态封面，则显示歌曲的动态封面；如果正在播放视频，则显示简短的动态预览
+
+需要登录您的 Discord 账户"</string>
   <string name="morphe_discord_rpc_show_album_title">显示专辑名称</string>
   <string name="morphe_discord_rpc_show_album_summary">在封面艺术与专辑名称一同显示</string>
   <string name="morphe_discord_rpc_show_buttons_summary">显示一个在 YouTube Music 中打开该曲目的按钮</string>
@@ -663,12 +668,14 @@ Second \"item\" text"</string>
   <string name="morphe_music_soundproof_sheet_ai_votes">%s AI</string>
   <string name="morphe_music_soundproof_sheet_no_votes_title">该艺人暂无投票</string>
   <string name="morphe_music_soundproof_sheet_unavailable_title">SoundProof 数据库暂不可用</string>
+  <string name="morphe_music_soundproof_sheet_unavailable_summary">正在后台下载。在可用之前，不会跳过任何曲目</string>
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_sheet_source">来自 SoundProof 数据库的社区投票</string>
   <string name="morphe_music_soundproof_sheet_vote_human">真人</string>
   <string name="morphe_music_soundproof_sheet_vote_ai">人工智能</string>
   <string name="morphe_music_soundproof_sheet_never_skip_artist">永远不要跳过此艺术家</string>
   <string name="morphe_music_soundproof_sheet_voting_locked">投票已关闭：SoundProof 管理员已审核该艺人</string>
+  <string name="morphe_music_soundproof_sheet_live_failed">无法连接到 SoundProof。投票数据来自每日数据库，且投票功能不可用</string>
   <string name="morphe_music_soundproof_vote_failed_toast">SoundProof 投票失败</string>
   <!-- 'SoundProof' and 'SoundProof-Dumps' must be kept untranslated -->
   <string name="morphe_music_soundproof_about_summary">"艺术家数据来自 SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps)，每天下载一次。跳过则不会发送任何关于您播放内容的信息。打开 SoundProof 表格会将当前的艺术家名称发送到 SoundProof 服务器，以显示最新的投票情况并进行投票。服务器通过 IP 地址区分投票者，因此您的投票在另一个网络上显示可能会有所不同。
@@ -701,10 +708,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">在播放器封面之上，或以 Apple Music 播放器风格显示正方形 Apple Music 专辑封面，而不是将其作为播放器背景，以免大部分内容被裁剪掉</string>
   <string name="morphe_music_fullscreen_hide_status_bar_title">在全屏播放器中隐藏状态栏</string>
   <string name="morphe_music_fullscreen_hide_status_bar_summary">在播放控制控件隐藏时隐藏状态栏</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;在播放器背景中显示循环播放的 Canvas 视频。使用你的 Spotify 令牌，与 Spotify 歌词相同。&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music 封面&lt;/b&gt;&lt;br&gt;在播放器封面上显示动态专辑封面。&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music 视频片段&lt;/b&gt;&lt;br&gt;在播放器背景中显示循环播放的视频片段。无需账户，但 Yandex Music 并非在所有国家/地区都可用。&lt;br&gt;&lt;br&gt;&lt;b&gt;首选封面&lt;/b&gt;&lt;br&gt;如果启用了多个选项，当歌曲具有首选封面时将使用该封面。播放器显示视频时，不显示动态封面。&lt;br&gt;&lt;br&gt;&lt;b&gt;全屏播放器&lt;/b&gt;&lt;br&gt;在播放器背景中显示所有来源的动态封面。播放器控件会在 5 秒后隐藏，或点击封面时隐藏，底部栏会显示歌曲、实时歌词和进度。点击可再次显示控件，或点击歌词以打开歌词。&lt;br&gt;&lt;br&gt;&lt;b&gt;玻璃质感操作按钮&lt;/b&gt;&lt;br&gt;将播放器的操作按钮（如点赞和分享）绘制为玻璃胶囊样式。无论是否显示动态封面均可使用。&lt;br&gt;&lt;br&gt;&lt;b&gt;免责声明&lt;/b&gt;&lt;br&gt;Spotify Canvas 使用你的 Spotify 账户调用非官方 Spotify API。请谨慎使用</string>
   <!-- layout.applemusicplayer.appleMusicPlayerPatch -->
   <string name="morphe_music_apple_music_player_title">Apple Music 播放器</string>
   <string name="morphe_music_apple_music_player_summary">在播放器顶部全屏显示歌曲封面，并与背景融合。音乐视频不受影响</string>
   <!-- layout.lyrics.lyricsPatch -->
+  <string name="morphe_music_lyrics_device_unavailable">此设备文件无法获取歌词</string>
   <string name="morphe_music_lyrics_enabled_title">使用第三方歌词</string>
   <string name="morphe_music_lyrics_enabled_summary">从第三方服务获取歌词，如果找不到则回退到内置歌词</string>
   <string name="morphe_music_lyrics_keep_screen_on_title">查看歌词时保持屏幕常亮</string>
@@ -785,15 +794,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">临时偏移已清除</string>
   <string name="morphe_music_lyrics_cache_confirm_all">删除保存在此设备上的 %1$s MB (%2$s 项) 所有缓存歌词数据？</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">下载时自动获取歌词</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">为下载的歌曲和播放列表单独保存歌词，并在删除下载内容时将其移除</string>
-  <string name="morphe_music_lyrics_auto_translate_downloads_title">自动翻译下载的歌词</string>
-  <string name="morphe_music_lyrics_auto_translate_downloads_summary">在下载歌曲和播放列表时，优先使用缓存的翻译或获取翻译</string>
-  <string name="morphe_music_lyrics_download_translation_source_title">下载翻译源</string>
-  <string name="morphe_music_lyrics_download_translation_source_entry_follow">遵循翻译优先级</string>
-  <string name="morphe_music_lyrics_cache_downloaded_category_title">已下载的歌词</string>
-  <string name="morphe_music_lyrics_cache_clear_downloaded_title">清除已下载的歌词</string>
-  <string name="morphe_music_lyrics_cache_downloaded_summary">%1$s MB (%2$s 首歌曲)</string>
-  <string name="morphe_music_lyrics_cache_confirm_downloaded">删除已下载曲目保存的 %1$s MB (%2$s 首歌曲) 歌词？您的音频下载内容将不会被删除。</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">为下载的歌曲和播放列表单独保存歌词，包括现有下载，在删除下载时将其删除，并将其添加到导出的音频文件中</string>
   <string name="morphe_music_lyrics_download_notif_title">离线歌词</string>
   <string name="morphe_music_lyrics_download_notif_finding">正在寻找离线歌词的歌曲……</string>
   <string name="morphe_music_lyrics_download_notif_progress">正在保存离线歌词 (%1$s/%2$s)……</string>
@@ -872,8 +873,17 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_show_section_title">显示段落标签</string>
   <string name="morphe_music_lyrics_show_section_summary">为歌词的每个新段落添加小标签，例如主歌或副歌</string>
   <string name="morphe_music_lyrics_show_copy_button_title">显示复制按钮</string>
-  <string name="morphe_music_lyrics_show_copy_button_summary">点击以复制显示的歌词，长按以保存原始源文件和 TTML 文件</string>
+  <string name="morphe_music_lyrics_show_copy_button_summary">点击以复制显示的歌词，长按以保存歌词文件</string>
+  <string name="morphe_music_lyrics_save_format_title">保存歌词文件</string>
+  <string name="morphe_music_lyrics_save_format_summary">长按“复制”按钮将保存：%s</string>
+  <string name="morphe_music_lyrics_save_format_source">仅原始文件</string>
+  <string name="morphe_music_lyrics_save_format_ttml">原始文件 + TTML（包含翻译、罗马化和致谢）</string>
+  <string name="morphe_music_lyrics_save_format_lrc">原文 + LRC（仅限原文和时间轴）</string>
+  <string name="morphe_music_lyrics_save_format_all">原文 + TTML + LRC</string>
+  <string name="morphe_music_lyrics_save_lrc_title">保存为 LRC 文件</string>
+  <string name="morphe_music_lyrics_save_lrc_summary">长按复制按钮将保存为 LRC 文件而非 TTML 文件。LRC 文件仅包含原歌词，不含翻译或罗马拼音</string>
   <string name="morphe_music_lyrics_long_press_share_mode_title">长按以选择歌词</string>
+  <string name="morphe_music_lyrics_long_press_share_mode_summary">长按歌词行可选择 1-5 行进行分享，而非复制单词或行</string>
   <string name="morphe_music_lyrics_show_translate_button_title">显示翻译按钮</string>
   <string name="morphe_music_lyrics_show_translate_button_summary">点击切换翻译；长按仅翻译。使用按顺序排列的已启用翻译提供商</string>
   <string name="morphe_music_lyrics_show_romanize_button_title">显示罗马化或意译按钮</string>
@@ -894,6 +904,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_local_romanization_dict_failed">下载失败 - 请关闭后重新开启以重试</string>
   <string name="morphe_music_lyrics_local_romanization_dict_ja_parent">日语</string>
   <string name="morphe_music_lyrics_local_romanization_dict_zh_parent">中文</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_kuromoji">Kuromoji（约 17 MB），快速形态分析器和注音</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_japanese">SudachiDict（约 75 MB），完整日语词典</string>
   <string name="morphe_music_lyrics_japanese_dict_engine_title">优先级 &amp; 回退顺序</string>
   <string name="morphe_music_lyrics_japanese_engine_kuromoji_first">Kuromoji 优先（SudachiDict 回退）</string>
   <string name="morphe_music_lyrics_japanese_engine_sudachi_first">SudachiDict 优先（Kuromoji 回退）</string>
@@ -903,6 +915,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_custom_font_title">自定义歌词字体</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">默认系统字体（点击上传 .ttf 或 .otf 字体文件）</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">当前字体：%s</string>
+  <string name="morphe_music_lyrics_custom_font_dialog_message">从设备存储中上传 .ttf 或 .otf 字体文件（例如 SF Pro Bold、Inter Bold 或 Inter ExtraBold），以在整个歌词视图中使用</string>
   <string name="morphe_music_lyrics_custom_font_choose">上传字体</string>
   <string name="morphe_music_lyrics_custom_font_reset">重置为默认值</string>
   <string name="morphe_music_lyrics_custom_font_applied">已应用自定义歌词字体：%s</string>
@@ -910,6 +923,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_custom_font_invalid">无效或不支持的字体文件（需要 .ttf 或 .otf）</string>
   <string name="morphe_music_lyrics_share_preview_title">分享歌词</string>
   <string name="morphe_music_lyrics_share_button">分享</string>
+  <string name="morphe_music_lyrics_share_select_hint">点击选择 1-5 行</string>
   <string name="morphe_music_lyrics_share_max_lines">最多 5 行</string>
   <string name="morphe_music_lyrics_share_failed">无法创建歌词分享卡片</string>
   <string name="morphe_music_lyrics_share_bg_blur">模糊</string>
@@ -940,6 +954,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_share_layer_weekday">工作日</string>
   <string name="morphe_music_lyrics_share_guess">猜猜看</string>
   <string name="morphe_music_lyrics_share_guess_prompt">猜猜这是哪首歌？</string>
+  <string name="morphe_music_lyrics_share_guess_caption">猜猜这首歌！问题就在这里</string>
   <string name="morphe_music_lyrics_share_mode_lyrics">歌词</string>
   <string name="morphe_music_lyrics_share_mode_story">故事</string>
   <string name="morphe_music_lyrics_share_mode_word_cloud">词云</string>
@@ -992,9 +1007,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_search_empty">输入歌曲标题和歌手</string>
   <string name="morphe_music_lyrics_search_google">使用 Google 搜索</string>
   <string name="morphe_music_lyrics_search_no_providers">已启用的提供商均无法搜索其他歌曲</string>
-  <string name="morphe_music_lyrics_import_ttml">导入 TTML 文件</string>
+  <string name="morphe_music_lyrics_import_ttml">导入 LRC 或 TTML 文件</string>
   <string name="morphe_music_lyrics_import_ttml_success">已从文件导入歌词</string>
-  <string name="morphe_music_lyrics_import_ttml_invalid">该文件不包含 TTML 歌词</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">该文件不含歌词</string>
   <string name="morphe_music_lyrics_import_ttml_cleared">已清除导入的歌词</string>
   <string name="morphe_music_lyrics_import_ttml_clear_failed">无法清除导入的歌词</string>
   <string name="morphe_music_lyrics_import_ttml_stale">导入文件时歌曲发生了更改</string>
@@ -1107,6 +1122,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_mini_track_format_menu_summary">艺术家行模板和动画时间</string>
   <string name="morphe_music_lyrics_mini_artist_min_label">最短屏幕显示时间 (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_max_label">最长屏幕显示时间 (ms)</string>
+  <string name="morphe_music_lyrics_mini_artist_timing_explanation">仅适用于多行动画。每帧至少保持最短时间。达到最大值时，即使歌词不变，也会推进艺术家行</string>
+  <string name="morphe_music_lyrics_mini_artist_timing_invalid">最小值必须为 0 或更大。最大值必须大于 0 且不小于最小值</string>
   <string name="morphe_music_lyrics_mini_line_limits_title">行长度限制</string>
   <string name="morphe_music_lyrics_mini_line_limits_summary">迷你播放器和媒体会话的歌词及艺术家行数限制，以及全宽字符权重</string>
   <string name="morphe_music_lyrics_mini_line_limits_lyrics">"歌词行限制
@@ -1122,6 +1139,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_mini_next_offset_ms_summary">偏移迷你播放器和 MediaSession 中显示下一行歌词的时间。如果歌词显示延迟，例如在锁屏界面上，请使用负值</string>
   <string name="morphe_settings_music_lyrics_metadata_title">过滤规则</string>
   <string name="morphe_music_lyrics_embedding_filter_title">使用 LiteRT-LM 相似度过滤器</string>
+  <string name="morphe_music_lyrics_embedding_filter_summary">还会根据已下载的设备端嵌入模型，移除与您保存的过滤器匹配的歌词行和标题装饰。专有名词和停用词仅保护文本。需要 AI 搜索模型；下载后才能开启</string>
   <string name="morphe_music_lyrics_custom_regex_title">元数据正则表达式</string>
   <string name="morphe_music_lyrics_custom_regex_summary">用于标题、艺术家和专辑的正则表达式，在查找歌词前以及为两个标题是否匹配评分时使用。留空可同时禁用两者。默认值会移除常见干扰项，如\"Official Video\"、\"Remaster\"、\"【插曲】\"和\"- Topic\"。</string>
   <string name="morphe_music_lyrics_text_filter_title">歌词过滤正则表达式</string>
@@ -1184,6 +1202,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">对齐中</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">应用对齐</string>
   <string name="morphe_music_lyrics_transcribe_prompt">请求 QuickLRC 转录</string>
+  <string name="morphe_music_lyrics_none_available">无可用歌词</string>
+  <string name="morphe_music_lyrics_instrumental">纯音乐</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">显示纯音乐</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">对于纯音乐曲目，在歌词页显示\"纯音乐\"而不是歌词</string>
   <string name="morphe_music_lyrics_transcribe_working">转录中</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">转录已取消</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">仅可从 YouTube 播放的曲目才能进行转录</string>
@@ -1232,6 +1254,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_ai_config_fetching_models">正在获取模型……</string>
   <string name="morphe_music_lyrics_ai_config_fetch_models">获取模型</string>
   <string name="morphe_music_lyrics_ai_config_fetch_models_success">选择模型</string>
+  <string name="morphe_music_lyrics_ai_config_fetch_models_failed">获取模型失败。请检查 API 密钥或网络连接</string>
   <string name="morphe_music_lyrics_ai_config_search_models_hint">搜索模型</string>
   <string name="morphe_music_lyrics_ai_config_prompt_label">提示词</string>
   <string name="morphe_music_lyrics_ai_config_ruby_prompt_label">注音提示 (假名)</string>
@@ -1242,6 +1265,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_ai_config_api_token_label">API 密钥 (可选)</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_label">额外请求正文（可选 JSON）</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">额外请求头（可选JSON）</string>
+  <string name="morphe_music_lyrics_ai_config_extra_headers_hint">为名称和值加上引号，例如 {\"api-key\": \"abc\"}。包含 / : 或数字的未加引号值将被拒绝。值为空则删除标头</string>
+  <string name="morphe_music_lyrics_ai_config_extra_body_hint">为名称和值加上引号，例如 {\"temperature\": 0.3}。包含 / 或 : 的未加引号值将被拒绝。此处无法设置模型和消息</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">推理强度</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">默认</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">极高</string>
@@ -1265,6 +1290,7 @@ Second \"item\" text"</string>
   <string name="morphe_crossfade_duration_600ms">600 毫秒</string>
   <string name="morphe_crossfade_duration_800ms">800 毫秒</string>
   <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">投屏时淡入淡出</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_message">投射时不支持淡入淡出。您仍可投射，在停止投射前，歌曲切换时将不使用淡入淡出</string>
   <string name="morphe_music_crossfade_on_seek_title">快进时淡入淡出</string>
   <string name="morphe_music_crossfade_on_seek_summary">在快进时平滑过渡到新位置，而不是直接跳转</string>
   <string name="morphe_music_crossfade_pause_fade_title">暂停时淡出</string>
@@ -1277,7 +1303,10 @@ Second \"item\" text"</string>
 
 开启淡入淡出将为您更改这些设置。离开设置页面时应用程序将重启。"</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">开启</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG 流伪装\"将被关闭</string>
   <string name="morphe_music_crossfade_setup_dialog_title">设置淡入淡出</string>
+  <string name="morphe_music_crossfade_setup_unavailable_message">淡入淡出需要“伪装视频流”补丁。请重新修补应用并包含该补丁</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">在 YouTube Music 上播放</string>
@@ -1320,7 +1349,63 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_loudness_gain_warning">超过 +3 dB 的增益可能会导致失真。当前最大增益为 +%s dB</string>
   <string name="morphe_music_smart_loudness_auto_limit">自动减少失真</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">将增益限制在 +2 dB。若不启用此项且增益较高，则需要确认</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">将安静的曲目增益提升至 +%s dB？响亮部分会被压缩，淡入淡出会限制重叠曲目，但音频仍可能削波和失真</string>
   <string name="morphe_music_smart_loudness_song_boost">歌曲音量提升</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">最多将信号幅度提升至两倍（+6 dB）。较高增益可能导致削波，尤其是在响亮的曲目上</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">将所有歌曲增益提升 %s%%？较高增益可能导致削波和失真。高音量可能损伤您的听力、扬声器和耳机</string>
+  <string name="morphe_music_show_sound_studio_player_button_title">显示 Sound Studio 按钮</string>
+  <string name="morphe_music_show_sound_studio_player_button_summary">在播放器顶栏显示一个用于更改音效的按钮。长按该按钮可开启或关闭音效</string>
+  <string name="morphe_music_sound_studio_title">声音工作室</string>
+  <string name="morphe_music_sound_studio_effects">音效</string>
+  <string name="morphe_music_sound_studio_effects_summary">关闭时将保留您的设置</string>
+  <string name="morphe_music_sound_studio_on">开启</string>
+  <string name="morphe_music_sound_studio_off">关闭</string>
+  <string name="morphe_music_sound_studio_changed">已更改</string>
+  <string name="morphe_music_sound_studio_percent">%s%%</string>
+  <string name="morphe_music_sound_studio_speed_value">%sx</string>
+  <string name="morphe_music_sound_studio_presets">预设</string>
+  <string name="morphe_music_sound_studio_preset_flat">平坦</string>
+  <string name="morphe_music_sound_studio_preset_custom">自定义</string>
+  <string name="morphe_music_sound_studio_preset_beat_blast">节拍冲击</string>
+  <string name="morphe_music_sound_studio_preset_panoramic_360">全景 360°</string>
+  <string name="morphe_music_sound_studio_preset_hi_fi_live">Hi-Fi 现场</string>
+  <string name="morphe_music_sound_studio_preset_clear_vocal">清晰人声</string>
+  <string name="morphe_music_sound_studio_preset_mega_bass">超强低音</string>
+  <string name="morphe_music_sound_studio_preset_bass_boost">低音增强</string>
+  <string name="morphe_music_sound_studio_preset_dj_club">DJ 俱乐部</string>
+  <string name="morphe_music_sound_studio_preset_vinyl">黑胶</string>
+  <string name="morphe_music_sound_studio_preset_jazz">爵士</string>
+  <string name="morphe_music_sound_studio_preset_pop">流行</string>
+  <string name="morphe_music_sound_studio_preset_rock">摇滚</string>
+  <string name="morphe_music_sound_studio_preset_crl">CRL</string>
+  <string name="morphe_music_sound_studio_preset_slowed_reverb">减速 + 混响</string>
+  <string name="morphe_music_sound_studio_preset_nightcore">Nightcore</string>
+  <string name="morphe_music_sound_studio_preset_8d">8D</string>
+  <string name="morphe_music_sound_studio_spatial">空间</string>
+  <string name="morphe_music_sound_studio_panoramic">360° 全景</string>
+  <string name="morphe_music_sound_studio_panoramic_width">宽度</string>
+  <string name="morphe_music_sound_studio_mega_bass">超强低音</string>
+  <string name="morphe_music_sound_studio_beat_blast">重低音增强 (节奏高于人声)</string>
+  <string name="morphe_music_sound_studio_vocal_clarity">清晰人声</string>
+  <string name="morphe_music_sound_studio_equalizer">均衡器</string>
+  <string name="morphe_music_sound_studio_tone">音调</string>
+  <string name="morphe_music_sound_studio_sub_bass">超低音</string>
+  <string name="morphe_music_sound_studio_reverb">混响</string>
+  <string name="morphe_music_sound_studio_drive">温暖驱动</string>
+  <string name="morphe_music_sound_studio_speed">速度</string>
+  <string name="morphe_music_sound_studio_speed_pitch">减速或加速 (音高随之变化)</string>
+  <string name="morphe_music_sound_studio_tempo">节奏 (保持音高)</string>
+  <string name="morphe_music_sound_studio_8d">8D 音效</string>
+  <string name="morphe_music_sound_studio_8d_enabled">开启 8D 音效</string>
+  <string name="morphe_music_sound_studio_8d_summary">歌曲在您的头部周围环绕。建议佩戴耳机</string>
+  <string name="morphe_music_sound_studio_8d_round">环绕头部</string>
+  <string name="morphe_music_sound_studio_8d_ear_to_ear">耳间切换</string>
+  <string name="morphe_music_sound_studio_8d_amount">数量</string>
+  <string name="morphe_music_sound_studio_8d_turns">每分钟旋转次数</string>
+  <string name="morphe_music_sound_studio_8d_height">高度</string>
+  <string name="morphe_music_sound_studio_8d_room">房间</string>
+  <string name="morphe_music_sound_studio_8d_bass_center">将低音保持在中间</string>
+  <string name="morphe_music_sound_studio_8d_reverse">反向播放</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">智能下载</string>
   <string name="morphe_music_smart_downloads_screen_summary">自动下载您经常播放的歌曲</string>
@@ -1457,44 +1542,63 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_downloads_protect_title">保护歌曲</string>
   <string name="morphe_music_smart_downloads_done">完成</string>
   <string name="morphe_music_smart_downloads_confirm_clear_title">删除所有歌曲？</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_msg">已保留置顶和受保护的歌曲</string>
   <string name="morphe_music_smart_downloads_clear_btn">移除</string>
   <string name="morphe_music_smart_downloads_cleared_toast">歌曲已删除</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">例如：隐藏升级按钮、显示歌词、跳过赞助片段</string>
+  <string name="morphe_settings_assistant_offtopic_note">我只能找到用于自定义和修改 YouTube Music 应用的设置。可以尝试“隐藏升级按钮”或“显示歌词”之类的内容</string>
   <string name="morphe_music_builtin_restricted_mode_title">限制模式</string>
   <string name="morphe_music_builtin_restricted_mode_path">设置 &gt; 常规 &gt; 限制模式</string>
+  <string name="morphe_music_builtin_restricted_mode_does">隐藏可能包含成人内容的歌曲和视频</string>
   <string name="morphe_music_builtin_captions_title">字幕</string>
   <string name="morphe_music_builtin_captions_path">设置 &gt; 常规 &gt; 字幕</string>
+  <string name="morphe_music_builtin_captions_does">设置字幕偏好</string>
   <string name="morphe_music_builtin_equalizer_title">均衡器</string>
   <string name="morphe_music_builtin_equalizer_path">设置 &gt; 播放 &gt; 均衡器</string>
+  <string name="morphe_music_builtin_equalizer_does">调整声音，如低音和高音</string>
   <string name="morphe_music_builtin_autoplay_title">自动播放</string>
   <string name="morphe_music_builtin_autoplay_path">设置 &gt; 播放 &gt; 自动播放</string>
+  <string name="morphe_music_builtin_autoplay_does">播放队列结束时添加类似歌曲</string>
   <string name="morphe_music_builtin_external_devices_title">允许外部设备开始播放</string>
   <string name="morphe_music_builtin_external_devices_path">设置 &gt; 播放 &gt; 允许外部设备开始播放</string>
+  <string name="morphe_music_builtin_external_devices_does">允许车载蓝牙或耳机开始播放音乐</string>
   <string name="morphe_music_builtin_double_tap_seek_title">双击以快进/快退</string>
   <string name="morphe_music_builtin_double_tap_seek_path">设置 &gt; 播放 &gt; 双击以快进/快退</string>
+  <string name="morphe_music_builtin_double_tap_seek_does">设置双击跳过的秒数</string>
   <string name="morphe_music_builtin_audio_quality_mobile_title">移动网络上的音频质量</string>
   <string name="morphe_music_builtin_audio_quality_mobile_path">设置 &gt; 数据节省 &gt; 移动网络上的音频质量</string>
+  <string name="morphe_music_builtin_audio_quality_mobile_does">设置移动数据下的流媒体质量</string>
   <string name="morphe_music_builtin_audio_quality_wifi_title">Wi-Fi 上的音频质量</string>
   <string name="morphe_music_builtin_audio_quality_wifi_path">设置 &gt; 数据节省 &gt; Wi-Fi 上的音频质量</string>
+  <string name="morphe_music_builtin_audio_quality_wifi_does">设置 Wi-Fi 下的流媒体质量</string>
   <string name="morphe_music_builtin_limit_mobile_data_title">限制移动数据使用量</string>
   <string name="morphe_music_builtin_limit_mobile_data_path">设置 &gt; 数据节省 &gt; 限制移动数据使用量</string>
+  <string name="morphe_music_builtin_limit_mobile_data_does">仅在 Wi-Fi 下播放高清视频</string>
   <string name="morphe_music_builtin_no_music_videos_title">不播放音乐视频</string>
   <string name="morphe_music_builtin_no_music_videos_path">设置 &gt; 数据节省 &gt; 不播放音乐视频</string>
+  <string name="morphe_music_builtin_no_music_videos_does">播放纯音频版本，而非音乐视频</string>
   <string name="morphe_music_builtin_no_podcast_videos_title">不播放播客视频</string>
   <string name="morphe_music_builtin_no_podcast_videos_path">设置 &gt; 数据节省 &gt; 不播放播客视频</string>
+  <string name="morphe_music_builtin_no_podcast_videos_does">以纯音频形式播放播客节目</string>
   <string name="morphe_music_builtin_device_files_title">显示设备文件</string>
   <string name="morphe_music_builtin_device_files_path">设置 &gt; 下载 &amp; 存储 &gt; 显示设备文件</string>
+  <string name="morphe_music_builtin_device_files_does">显示手机上存储的音频文件</string>
   <string name="morphe_music_builtin_download_wifi_title">仅通过 Wi-Fi 下载</string>
   <string name="morphe_music_builtin_download_wifi_path">设置 &gt; 下载 &amp; 存储 &gt; 仅通过 Wi-Fi 下载</string>
+  <string name="morphe_music_builtin_download_wifi_does">仅在 Wi-Fi 下下载</string>
   <string name="morphe_music_builtin_download_quality_title">下载质量</string>
   <string name="morphe_music_builtin_download_quality_path">设置 &gt; 下载 &amp; 存储 &gt; 音频质量 / 视频质量</string>
+  <string name="morphe_music_builtin_download_quality_does">设置下载质量</string>
   <string name="morphe_music_builtin_smart_downloads_title">智能下载</string>
   <string name="morphe_music_builtin_smart_downloads_path">设置 &gt; 下载 &amp; 存储 &gt; 智能下载</string>
+  <string name="morphe_music_builtin_smart_downloads_does">自动下载最近播放的歌曲</string>
   <string name="morphe_music_builtin_notifications_title">通知</string>
   <string name="morphe_music_builtin_notifications_path">设置 &gt; 通知</string>
+  <string name="morphe_music_builtin_notifications_does">选择 YouTube Music 发送的通知</string>
   <string name="morphe_music_builtin_history_title">观看记录和搜索历史记录</string>
   <string name="morphe_music_builtin_history_path">设置 &gt; 隐私 &amp; 数据 &gt; 暂停观看记录 / 暂停搜索记录</string>
+  <string name="morphe_music_builtin_history_does">暂停观看或搜索记录</string>
   <!-- interaction.askmusic.askMusicPatch -->
   <string name="morphe_music_ask_music_screen_title">咨询 Music Studio</string>
   <string name="morphe_music_ask_music_screen_summary">与 AI 聊天，它可以帮你寻找歌曲、创建播放列表并解释歌词</string>
@@ -1558,6 +1662,14 @@ Second \"item\" text"</string>
   <string name="morphe_music_ask_music_voice">语音</string>
   <string name="morphe_music_ask_music_voice_prompt">询问关于音乐的问题</string>
   <string name="morphe_music_ask_music_voice_unavailable">语音输入不可用</string>
+  <string name="morphe_music_ask_music_voice_listening">正在聆听……</string>
+  <string name="morphe_music_ask_music_voice_stop">停止</string>
+  <string name="morphe_music_ask_music_voice_no_match">没听清，请再试一次</string>
+  <string name="morphe_music_ask_music_voice_permission">允许麦克风与 Ask Music 交流</string>
+  <string name="morphe_music_ask_music_sound_badge">声音已更改</string>
+  <string name="morphe_music_ask_music_sound_undo">撤销</string>
+  <string name="morphe_music_ask_music_sound_undone">声音更改已撤销</string>
+  <string name="morphe_music_ask_music_sound_nothing_to_undo">没有可撤销的内容</string>
   <string name="morphe_music_ask_music_add_image">添加图片</string>
   <string name="morphe_music_ask_music_remove_image">移除图片</string>
   <string name="morphe_music_ask_music_image_attached">图片已附加</string>
@@ -1568,6 +1680,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_ask_music_error">无法获取回复：%s</string>
   <string name="morphe_music_ask_music_retry">重试</string>
   <string name="morphe_music_ask_music_questions">快速线索</string>
+  <string name="morphe_music_ask_music_questions_hint">如果您记不清这些内容，请在下方输入您记得的内容</string>
   <string name="morphe_music_ask_music_questions_submit">提交线索</string>
   <string name="morphe_music_ask_music_questions_submitted">已提交</string>
   <string name="morphe_music_ask_music_questions_none">请选择一个选项或点击“不记得了”</string>

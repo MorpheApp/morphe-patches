@@ -12,6 +12,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 
 /**
  * Hidden tuning variables for lyric visuals (spring, glow, gradient stops, scale).
@@ -42,6 +43,9 @@ public record LyricsTuningConfig(
             throw new RuntimeException(e);
         }
     }
+
+    private static final int MIN_SPOTLIGHT_VALUES = 4;
+    private static final int MAX_SPOTLIGHT_VALUES = 6;
 
     private static volatile LyricsTuningConfig cached = defaults();
     private static volatile long revision = 0L;
@@ -86,8 +90,30 @@ public record LyricsTuningConfig(
         return Math.max(lo, Math.min(hi, v));
     }
 
-    private static int clamp(int v, int lo, int hi) {
-        return Math.max(lo, Math.min(hi, v));
+    private static float clampedFloat(JSONObject o, String name, float defaultValue, float lo, float hi) {
+        return clamp((float) o.optDouble(name, defaultValue), lo, hi);
+    }
+
+    /**
+     * @return The first values of the array, or the default if it has too few values or one is not a number.
+     */
+    private static float[] clampedFloats(JSONObject o, String name, float[] defaultValues, float lo, float hi) {
+        JSONArray array = o.optJSONArray(name);
+        if (array == null || array.length() < MIN_SPOTLIGHT_VALUES) return defaultValues;
+
+        float[] values = new float[Math.min(array.length(), MAX_SPOTLIGHT_VALUES)];
+        for (int i = 0; i < values.length; i++) {
+            final float value = (float) array.optDouble(i, Double.NaN);
+            if (Float.isNaN(value)) return defaultValues;
+            values[i] = clamp(value, lo, hi);
+        }
+        return values;
+    }
+
+    private static JSONArray toJsonArray(float[] values) throws JSONException {
+        JSONArray array = new JSONArray();
+        for (float value : values) array.put(value);
+        return array;
     }
 
     private static long clamp(long v, long lo, long hi) {
@@ -123,20 +149,20 @@ public record LyricsTuningConfig(
             Spring d = defaults();
             if (o == null) return d;
             return new Spring(
-                    clamp((float) o.optDouble("zetaDefault", d.zetaDefault), 0.01f, 0.99f),
-                    clamp((float) o.optDouble("zetaTight", d.zetaTight), 0.01f, 0.99f),
-                    clamp((float) o.optDouble("zetaWide", d.zetaWide), 0.01f, 0.99f),
-                    clamp((float) o.optDouble("relaxZeta", d.relaxZeta), 0.01f, 0.99f),
-                    clamp((float) o.optDouble("relaxBoost", d.relaxBoost), 0f, 0.2f),
-                    clamp((float) o.optDouble("relaxMaxZeta", d.relaxMaxZeta), 0.01f, 0.99f),
-                    clamp((float) o.optDouble("maxGapMs", d.maxGapMs), 100f, 10000f),
-                    clamp((float) o.optDouble("settleRatio", d.settleRatio), 0.2f, 4f),
-                    clamp((float) o.optDouble("riseX1", d.riseX1), 0f, 1f),
-                    clamp((float) o.optDouble("riseX2", d.riseX2), 0f, 1f),
-                    clamp((float) o.optDouble("riseX3", d.riseX3), 0f, 1f),
-                    clamp((float) o.optDouble("riseX4", d.riseX4), 0f, 1f),
-                    clamp(o.optInt("maxStaggerSteps", d.maxStaggerSteps), 1, 32),
-                    clamp((float) o.optDouble("relaxUpwardFactor", d.relaxUpwardFactor), 0.1f, 1f));
+                    clampedFloat(o, "zetaDefault", d.zetaDefault, 0.01f, 0.99f),
+                    clampedFloat(o, "zetaTight", d.zetaTight, 0.01f, 0.99f),
+                    clampedFloat(o, "zetaWide", d.zetaWide, 0.01f, 0.99f),
+                    clampedFloat(o, "relaxZeta", d.relaxZeta, 0.01f, 0.99f),
+                    clampedFloat(o, "relaxBoost", d.relaxBoost, 0f, 0.2f),
+                    clampedFloat(o, "relaxMaxZeta", d.relaxMaxZeta, 0.01f, 0.99f),
+                    clampedFloat(o, "maxGapMs", d.maxGapMs, 100f, 10000f),
+                    clampedFloat(o, "settleRatio", d.settleRatio, 0.2f, 4f),
+                    clampedFloat(o, "riseX1", d.riseX1, 0f, 1f),
+                    clampedFloat(o, "riseX2", d.riseX2, 0f, 1f),
+                    clampedFloat(o, "riseX3", d.riseX3, 0f, 1f),
+                    clampedFloat(o, "riseX4", d.riseX4, 0f, 1f),
+                    Utils.clamp(o.optInt("maxStaggerSteps", d.maxStaggerSteps), 1, 32),
+                    clampedFloat(o, "relaxUpwardFactor", d.relaxUpwardFactor, 0.1f, 1f));
         }
     }
 
@@ -177,26 +203,26 @@ public record LyricsTuningConfig(
             Glow d = defaults();
             if (o == null) return d;
             return new Glow(
-                    clamp((float) o.optDouble("blurRadiusEm", d.blurRadiusEm), 0f, 0.5f),
-                    clamp((float) o.optDouble("elevationEm", d.elevationEm), 0f, 0.2f),
-                    clamp((float) o.optDouble("extraPaddingEm", d.extraPaddingEm), 0f, 1f),
-                    clamp((float) o.optDouble("emphasisLiftEm", d.emphasisLiftEm), 0f, 0.3f),
-                    clamp((float) o.optDouble("emphasisRiseEm", d.emphasisRiseEm), 0f, 0.3f),
-                    clamp((float) o.optDouble("emphasisShiftEm", d.emphasisShiftEm), 0f, 0.3f),
-                    clamp((float) o.optDouble("emphasisScaleGain", d.emphasisScaleGain), 0f, 0.5f),
-                    clamp((float) o.optDouble("glowPeakOpacity", d.glowPeakOpacity), 0f, 1f),
-                    clamp((float) o.optDouble("glowTailOpacity", d.glowTailOpacity), 0f, 1f),
-                    clamp((float) o.optDouble("glowReleaseOpacity", d.glowReleaseOpacity), 0f, 1f),
-                    clamp((float) o.optDouble("glowFinalOpacity", d.glowFinalOpacity), 0f, 1f),
-                    clamp((float) o.optDouble("omegaColor", d.omegaColor), 1f, 50f),
-                    clamp((float) o.optDouble("omegaSimple", d.omegaSimple), 1f, 50f),
-                    clamp((float) o.optDouble("finishXMs", d.finishXMs), 40f, 2000f),
-                    clamp((float) o.optDouble("finishAlphaMs", d.finishAlphaMs), 40f, 2000f),
-                    clamp((float) o.optDouble("maskRasterScale", d.maskRasterScale), 0.5f, 2f),
-                    clamp((float) o.optDouble("glowRasterScale", d.glowRasterScale), 0.5f, 2f),
-                    clamp((float) o.optDouble("maxMaskSidePx", d.maxMaskSidePx), 512f, 4096f),
+                    clampedFloat(o, "blurRadiusEm", d.blurRadiusEm, 0f, 0.5f),
+                    clampedFloat(o, "elevationEm", d.elevationEm, 0f, 0.2f),
+                    clampedFloat(o, "extraPaddingEm", d.extraPaddingEm, 0f, 1f),
+                    clampedFloat(o, "emphasisLiftEm", d.emphasisLiftEm, 0f, 0.3f),
+                    clampedFloat(o, "emphasisRiseEm", d.emphasisRiseEm, 0f, 0.3f),
+                    clampedFloat(o, "emphasisShiftEm", d.emphasisShiftEm, 0f, 0.3f),
+                    clampedFloat(o, "emphasisScaleGain", d.emphasisScaleGain, 0f, 0.5f),
+                    clampedFloat(o, "glowPeakOpacity", d.glowPeakOpacity, 0f, 1f),
+                    clampedFloat(o, "glowTailOpacity", d.glowTailOpacity, 0f, 1f),
+                    clampedFloat(o, "glowReleaseOpacity", d.glowReleaseOpacity, 0f, 1f),
+                    clampedFloat(o, "glowFinalOpacity", d.glowFinalOpacity, 0f, 1f),
+                    clampedFloat(o, "omegaColor", d.omegaColor, 1f, 50f),
+                    clampedFloat(o, "omegaSimple", d.omegaSimple, 1f, 50f),
+                    clampedFloat(o, "finishXMs", d.finishXMs, 40f, 2000f),
+                    clampedFloat(o, "finishAlphaMs", d.finishAlphaMs, 40f, 2000f),
+                    clampedFloat(o, "maskRasterScale", d.maskRasterScale, 0.5f, 2f),
+                    clampedFloat(o, "glowRasterScale", d.glowRasterScale, 0.5f, 2f),
+                    clampedFloat(o, "maxMaskSidePx", d.maxMaskSidePx, 512f, 4096f),
                     clamp(o.optLong("prewarmBudgetNs", d.prewarmBudgetNs), 100_000L, 10_000_000L),
-                    clamp((float) o.optDouble("charShadowIntensityMax", d.charShadowIntensityMax), 0f, 1f));
+                    clampedFloat(o, "charShadowIntensityMax", d.charShadowIntensityMax, 0f, 1f));
         }
     }
 
@@ -208,10 +234,8 @@ public record LyricsTuningConfig(
         }
 
         JSONObject toJson() throws JSONException {
-            JSONArray arr = new JSONArray();
-            for (float s : stops) arr.put(s);
             return new JSONObject()
-                    .put("stops", arr).put("wipeWidthEm", wipeWidthEm)
+                    .put("stops", toJsonArray(stops)).put("wipeWidthEm", wipeWidthEm)
                     .put("featherDp", featherDp).put("featherEm", featherEm)
                     .put("romanSubWidthRatio", romanSubWidthRatio);
         }
@@ -240,10 +264,10 @@ public record LyricsTuningConfig(
             if (stops[stops.length - 1] != 1f) stops[stops.length - 1] = 1f;
             return new Gradient(
                     stops,
-                    clamp((float) o.optDouble("wipeWidthEm", d.wipeWidthEm), 0.2f, 3f),
-                    clamp((float) o.optDouble("featherDp", d.featherDp), 1f, 32f),
-                    clamp((float) o.optDouble("featherEm", d.featherEm), 0.05f, 1f),
-                    clamp((float) o.optDouble("romanSubWidthRatio", d.romanSubWidthRatio), 0.3f, 1f));
+                    clampedFloat(o, "wipeWidthEm", d.wipeWidthEm, 0.2f, 3f),
+                    clampedFloat(o, "featherDp", d.featherDp, 1f, 32f),
+                    clampedFloat(o, "featherEm", d.featherEm, 0.05f, 1f),
+                    clampedFloat(o, "romanSubWidthRatio", d.romanSubWidthRatio, 0.3f, 1f));
         }
     }
 
@@ -264,14 +288,11 @@ public record LyricsTuningConfig(
         }
 
         JSONObject toJson() throws JSONException {
-            JSONArray a = new JSONArray();
-            for (float v : spotlightAlphas) a.put(v);
-            JSONArray b = new JSONArray();
-            for (float v : spotlightScales) b.put(v);
             return new JSONObject()
                     .put("activeLine", activeLine).put("inactiveLine", inactiveLine)
                     .put("inactiveAlpha", inactiveAlpha).put("browseAlpha", browseAlpha)
-                    .put("spotlightAlphas", a).put("spotlightScales", b)
+                    .put("spotlightAlphas", toJsonArray(spotlightAlphas))
+                    .put("spotlightScales", toJsonArray(spotlightScales))
                     .put("secondaryClosed", secondaryClosed).put("regionClosed", regionClosed)
                     .put("regionSlide", regionSlide).put("emphasisScaleGain", emphasisScaleGain)
                     .put("coverZoom", coverZoom).put("gapEnterScale", gapEnterScale)
@@ -282,49 +303,23 @@ public record LyricsTuningConfig(
         static Scale fromJson(JSONObject o) {
             Scale d = defaults();
             if (o == null) return d;
-            float[] alphas = d.spotlightAlphas;
-            JSONArray a = o.optJSONArray("spotlightAlphas");
-            if (a != null && a.length() >= 4) {
-                int n = Math.min(a.length(), 6);
-                float[] tmp = new float[n];
-                boolean ok = true;
-                for (int i = 0; i < n; i++) {
-                    float raw = (float) a.optDouble(i, Double.NaN);
-                    if (Float.isNaN(raw)) { ok = false; break; }
-                    float v = clamp(raw, 0f, 1f);
-                    tmp[i] = v;
-                }
-                if (ok) alphas = tmp;
-            }
-            float[] scales = d.spotlightScales;
-            JSONArray b = o.optJSONArray("spotlightScales");
-            if (b != null && b.length() >= 4) {
-                int n = Math.min(b.length(), 6);
-                float[] tmp = new float[n];
-                boolean ok = true;
-                for (int i = 0; i < n; i++) {
-                    float raw = (float) b.optDouble(i, Double.NaN);
-                    if (Float.isNaN(raw)) { ok = false; break; }
-                    float v = clamp(raw, 0.5f, 1.3f);
-                    tmp[i] = v;
-                }
-                if (ok) scales = tmp;
-            }
+            float[] alphas = clampedFloats(o, "spotlightAlphas", d.spotlightAlphas, 0f, 1f);
+            float[] scales = clampedFloats(o, "spotlightScales", d.spotlightScales, 0.5f, 1.3f);
             return new Scale(
-                    clamp((float) o.optDouble("activeLine", d.activeLine), 0.5f, 1.3f),
-                    clamp((float) o.optDouble("inactiveLine", d.inactiveLine), 0.5f, 1.3f),
-                    clamp((float) o.optDouble("inactiveAlpha", d.inactiveAlpha), 0f, 1f),
-                    clamp((float) o.optDouble("browseAlpha", d.browseAlpha), 0f, 1f),
+                    clampedFloat(o, "activeLine", d.activeLine, 0.5f, 1.3f),
+                    clampedFloat(o, "inactiveLine", d.inactiveLine, 0.5f, 1.3f),
+                    clampedFloat(o, "inactiveAlpha", d.inactiveAlpha, 0f, 1f),
+                    clampedFloat(o, "browseAlpha", d.browseAlpha, 0f, 1f),
                     alphas, scales,
-                    clamp((float) o.optDouble("secondaryClosed", d.secondaryClosed), 0.5f, 1.3f),
-                    clamp((float) o.optDouble("regionClosed", d.regionClosed), 0.5f, 1.3f),
-                    clamp((float) o.optDouble("regionSlide", d.regionSlide), 0f, 1f),
-                    clamp((float) o.optDouble("emphasisScaleGain", d.emphasisScaleGain), 0f, 0.5f),
-                    clamp((float) o.optDouble("coverZoom", d.coverZoom), 1f, 1.3f),
-                    clamp((float) o.optDouble("gapEnterScale", d.gapEnterScale), 0.3f, 1f),
-                    clamp((float) o.optDouble("gapPeakScale", d.gapPeakScale), 1f, 1.5f),
-                    clamp((float) o.optDouble("gapBreathAmp", d.gapBreathAmp), 0f, 0.3f),
-                    clamp((float) o.optDouble("gapDotRadiusDp", d.gapDotRadiusDp), 2f, 12f));
+                    clampedFloat(o, "secondaryClosed", d.secondaryClosed, 0.5f, 1.3f),
+                    clampedFloat(o, "regionClosed", d.regionClosed, 0.5f, 1.3f),
+                    clampedFloat(o, "regionSlide", d.regionSlide, 0f, 1f),
+                    clampedFloat(o, "emphasisScaleGain", d.emphasisScaleGain, 0f, 0.5f),
+                    clampedFloat(o, "coverZoom", d.coverZoom, 1f, 1.3f),
+                    clampedFloat(o, "gapEnterScale", d.gapEnterScale, 0.3f, 1f),
+                    clampedFloat(o, "gapPeakScale", d.gapPeakScale, 1f, 1.5f),
+                    clampedFloat(o, "gapBreathAmp", d.gapBreathAmp, 0f, 0.3f),
+                    clampedFloat(o, "gapDotRadiusDp", d.gapDotRadiusDp, 2f, 12f));
         }
     }
 }

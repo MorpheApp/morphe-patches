@@ -51,7 +51,6 @@ import android.widget.Toolbar;
 import android.window.OnBackInvokedCallback;
 import android.window.OnBackInvokedDispatcher;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
@@ -81,6 +80,7 @@ import app.morphe.extension.shared.settings.preference.SettingsGroupCategory;
 import app.morphe.extension.shared.settings.preference.ToolbarButtons;
 import app.morphe.extension.shared.settings.preference.about.MorpheAboutPreference;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.AfterDetached;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.LanguageDirection;
 
@@ -243,16 +243,9 @@ public abstract class BaseSearchViewController {
                         && event.getAction() == KeyEvent.ACTION_UP
                         && handleBackPress());
         // Stop listening to setting changes if the page closes while searching.
-        searchContainer.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
-            @Override
-            public void onViewAttachedToWindow(@NonNull View view) {
-            }
-
-            @Override
-            public void onViewDetachedFromWindow(@NonNull View view) {
-                if (isSearchActive) {
-                    closeSearch();
-                }
+        searchContainer.addOnAttachStateChangeListener((AfterDetached) view -> {
+            if (isSearchActive) {
+                closeSearch();
             }
         });
     }

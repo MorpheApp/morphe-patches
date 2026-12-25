@@ -16,7 +16,9 @@ import android.view.ViewTreeObserver;
 import android.view.WindowInsets;
 
 import java.lang.ref.WeakReference;
+import java.util.Collections;
 import java.util.Map;
+import java.util.Set;
 import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
@@ -42,6 +44,11 @@ public final class FixPagePaddingPatch {
      * Feed list scrolls deferred until the window of the list is visible. Accessed on the main thread only.
      */
     private static final Map<View, DeferredFeedScroll> deferredFeedScrolls = new WeakHashMap<>();
+
+    /**
+     * Lists of the pages laid out behind the navigation bar. Accessed on the main thread only.
+     */
+    private static final Set<View> pageLists = Collections.newSetFromMap(new WeakHashMap<>());
 
     private static volatile boolean keyboardMarginRemoved;
 
@@ -79,7 +86,7 @@ public final class FixPagePaddingPatch {
      */
     public static int getKeyboardMargin(int original) {
         try {
-            final PlayerType playerType = PlayerType.getCurrent();
+            PlayerType playerType = PlayerType.getCurrent();
             if (playerType.isMaximizedOrFullscreen() && !isFocusInAppEngagementPanel()) {
                 return original;
             }
@@ -152,6 +159,18 @@ public final class FixPagePaddingPatch {
 
     /**
      * Injection point.
+     *
+     * @param list         The RecyclerView of a page.
+     * @param withoutRoom  If the app never makes room for the navigation bar in this page.
+     */
+    public static void onPageListCreated(View list, boolean withoutRoom) {
+        if (!withoutRoom) {
+            pageLists.add(list);
+        }
+    }
+
+    /**
+     * Injection point.
      * <p>
      * When a feed or browse list is laid out behind the navigation bar or window insets are applied,
      * the bottom padding of the list holds the bottom window inset. With the soft keyboard open,
@@ -165,13 +184,19 @@ public final class FixPagePaddingPatch {
      * The app clips the items when that padding is none, and then sets the bottom padding of a list laid out
      * behind the navigation bar without changing the clipping, such as after closing the comments
      * and the player, so the items stopped above the navigation bar, and the page showed behind it.
+     * <p>
+     * The pages are always laid out behind the glass navigation bar, but if it does not cover the system
+     * navigation buttons, the app can leave no room for it in the padding, and the last item of the list
+     * stays under the bar (<a href="https://github.com/MorpheApp/morphe-patches/issues/6766">...</a>).
      *
      * @param view The RecyclerView of the feed/browse list.
      * @param bottomPadding The computed bottom padding before adjustment.
      * @return The adjusted bottom padding with keyboard height subtracted if applicable.
      */
     public static int getAdjustedFeedListBottomPadding(View view, int bottomPadding) {
-        final int adjustedPadding = getFeedListBottomPaddingWithoutKeyboard(view, bottomPadding);
+        final int adjustedPadding = bottomPadding == 0 && pageLists.contains(view)
+                ? YouTubeGlassNavigationBar.getPageRoom()
+                : getBottomRoomWithoutKeyboard(view, bottomPadding);
         if (adjustedPadding > 0 && view instanceof ViewGroup list && list.getClipToPadding()) {
             list.setClipToPadding(false);
         }
@@ -208,6 +233,7 @@ public final class FixPagePaddingPatch {
                 && (deferred != null || !view.canScrollVertically(-1));
 
         view.setPadding(left, top, right, bottom);
+        RenderNextLoggingPatch.checkEmptySpaces();
 
         if (!scrollToTop) {
             return;
@@ -283,7 +309,7 @@ public final class FixPagePaddingPatch {
         }
     }
 
-    private static int getFeedListBottomPaddingWithoutKeyboard(View view, int bottomPadding) {
+    static int getBottomRoomWithoutKeyboard(View view, int bottomPadding) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
             return bottomPadding;
         }

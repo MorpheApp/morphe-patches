@@ -377,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Сакриј одељак \"Људи такође траже\"</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Сакрива одељак \"Људи такође траже\" из резултата претраге</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">Сакриј закацане објаве</string>
+  <string name="morphe_hide_pinned_posts_summary">Сакрије закацане објаве у фидовима сабредита</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">Брзина репродукције видео записа</string>
   <string name="morphe_video_playback_speed_controls_summary">Додаје Reddit-ове контроле брзине репродукције (0.5× до 2×) у видео плејер у пуном екрану</string>
@@ -401,6 +404,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_feed_post_subreddit_icon_summary">Сакрива икону subreddit-а у заглављу објава у фидовима</string>
   <string name="morphe_hide_feed_post_mod_badge_title">Сакриј значке модератора у фидовима</string>
   <string name="morphe_hide_feed_post_mod_badge_summary">Сакрива значке модератора и администратора у заглављу објава у фидовима</string>
+  <string name="morphe_hide_feed_post_menu_button_title">Сакриј дугмад менија у фидовима</string>
+  <string name="morphe_hide_feed_post_menu_button_summary">Сакрива дугме менија (три тачке) објава у фидовима. Отворене објаве и даље приказују своје дугме менија</string>
   <string name="morphe_hide_feed_post_header_title">Сакриј заглавље објаве у фидовима сабредита</string>
   <string name="morphe_hide_feed_post_header_summary">Сакрива цело заглавље, укључујући дугме за мени, код објава које приказују аутора, као што је то у фидовима сабредита</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
@@ -454,6 +459,9 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Онемогући искачући прозор за снимак екрана</string>
   <string name="morphe_disable_screenshot_popup_summary">Онемогућава искачући прозор који се појављује при снимању екрана</string>
+  <!-- layout.search.hideSearchBarLogoPatch -->
+  <string name="morphe_hide_search_bar_logo_title">Сакриј лого траке за претрагу</string>
+  <string name="morphe_hide_search_bar_logo_summary">Скрива Reddit логотип у траци за претрагу</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Прикажи прилагођене фидове као засебан ред</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Помера прилагођене фидове из заједница у засебан ред изнад омиљених</string>
@@ -469,6 +477,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">Сакриј полицу „Reddit Pro“</string>
   <string name="morphe_hide_resources_shelf_title">Сакриј полицу „Ресурси“</string>
   <string name="morphe_hide_start_a_community_shelf_title">Сакриј полицу „Покрени заједницу“</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">Лимит недавно посећених заједница</string>
+  <string name="morphe_recently_visited_limit_summary">Изаберите колико заједница желите да задржите (%1$s–%2$s). Ако смањите лимит, Reddit ће уклонити старије уносе следећи пут када посетите заједницу</string>
+  <string name="morphe_recently_visited_limit_invalid">Унесите цео број од %1$s до %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Прикажи подешавања Morphe-а</string>
   <string name="morphe_settings_in_sidebar_summary">Приказује подешавања Morphe-а на врху бочне траке</string>

@@ -17,9 +17,7 @@ import org.json.JSONObject;
 import org.junit.After;
 import org.junit.Test;
 
-import java.io.ByteArrayInputStream;
 import java.io.IOException;
-import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
@@ -27,6 +25,7 @@ import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import app.morphe.extension.shared.innertube.utils.AuthUtils;
+import app.morphe.extension.shared.requests.FakeHttpConnection;
 import app.morphe.extension.shared.requests.Requester;
 
 public class CaptionTrackRequestTest {
@@ -53,13 +52,8 @@ public class CaptionTrackRequestTest {
         byte[] body = """
                 {"events":[{"tStartMs":1,"dDurationMs":200,"segs":[{"utf8":"A�B"}]}]}
                 """.getBytes(StandardCharsets.UTF_8);
-        var reply = new HttpURLConnection(new URL("https://www.youtube.com/api/timedtext")) {
-            @Override public void connect() {}
-            @Override public void disconnect() {}
-            @Override public boolean usingProxy() { return false; }
-            @Override public int getResponseCode() { return HTTP_OK; }
-            @Override public ByteArrayInputStream getInputStream() { return new ByteArrayInputStream(body); }
-        };
+        var reply = new FakeHttpConnection(new URL("https://www.youtube.com/api/timedtext"),
+                Requester.HTTP_STATUS_CODE_SUCCESS, body);
         assertEquals("A�B", CaptionTrackRequest.fetchLines(reply, true).get(0).text());
         for (int i = 0; i < body.length; i++) {
             if (body[i] == (byte) 0xEF) body[i] = (byte) 0xFF;
@@ -71,15 +65,8 @@ public class CaptionTrackRequestTest {
 
     @Test
     public void verifiedCaptionRequestDoesNotFollowRedirects() throws Exception {
-        var reply = new HttpURLConnection(new URL("https://www.youtube.com/api/timedtext")) {
-            @Override public void connect() {}
-            @Override public void disconnect() {}
-            @Override public boolean usingProxy() { return false; }
-            @Override public int getResponseCode() { return HTTP_OK; }
-            @Override public ByteArrayInputStream getInputStream() {
-                return new ByteArrayInputStream("{\"events\":[]}".getBytes(StandardCharsets.UTF_8));
-            }
-        };
+        var reply = new FakeHttpConnection(new URL("https://www.youtube.com/api/timedtext"),
+                Requester.HTTP_STATUS_CODE_SUCCESS, "{\"events\":[]}");
         Requester.setConnectionProvider(url -> {
             assertEquals("https://www.youtube.com/api/timedtext?v=abcdefghijk&fmt=json3", url.toString());
             return reply;
@@ -154,15 +141,8 @@ public class CaptionTrackRequestTest {
                     "Authorization", "synthetic-test-auth", "X-Goog-Visitor-Id", "synthetic-visitor"));
             AuthUtils.setPageId("synthetic-page");
             AuthUtils.setIncognitoStatus(false);
-            var reply = new HttpURLConnection(new URL("https://www.youtube.com/api/timedtext")) {
-                @Override public void connect() {}
-                @Override public void disconnect() {}
-                @Override public boolean usingProxy() { return false; }
-                @Override public int getResponseCode() { return HTTP_OK; }
-                @Override public ByteArrayInputStream getInputStream() {
-                    return new ByteArrayInputStream("{\"events\":[]}".getBytes(StandardCharsets.UTF_8));
-                }
-            };
+            var reply = new FakeHttpConnection(new URL("https://www.youtube.com/api/timedtext"),
+                    Requester.HTTP_STATUS_CODE_SUCCESS, "{\"events\":[]}");
             Requester.setConnectionProvider(url -> reply);
             assertEquals("synthetic-test-auth", AuthUtils.getRequestHeader().get("Authorization"));
             assertEquals(java.util.List.of(), CaptionTrackRequest.fetchLines(CaptionTrackRequest.openTimedText(

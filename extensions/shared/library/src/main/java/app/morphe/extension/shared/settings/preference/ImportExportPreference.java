@@ -11,46 +11,21 @@
 package app.morphe.extension.shared.settings.preference;
 
 import android.content.Context;
-import android.preference.Preference;
 import android.util.AttributeSet;
 
-import app.morphe.extension.shared.Logger;
+@SuppressWarnings("unused")
+public class ImportExportPreference extends SettingsFragmentPreference {
 
-@SuppressWarnings({"unused", "deprecation"})
-public class ImportExportPreference extends Preference implements Preference.OnPreferenceClickListener {
-
-    public ImportExportPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-        init();
-    }
-    public ImportExportPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-        init();
-    }
     public ImportExportPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        init();
-    }
-    public ImportExportPreference(Context context) {
-        super(context);
-        init();
     }
 
-    private void init() {
-        setOnPreferenceClickListener(this);
+    public ImportExportPreference(Context context) {
+        super(context);
     }
 
     @Override
-    public boolean onPreferenceClick(Preference preference) {
-        try {
-            AbstractPreferenceFragment fragment = AbstractPreferenceFragment.instance.get();
-            if (fragment != null) {
-                fragment.showImportExportTextDialog();
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "onPreferenceClick failure", ex);
-        }
-
-        return true;
+    protected void showDialog(AbstractPreferenceFragment fragment) {
+        fragment.showImportExportTextDialog();
     }
 }

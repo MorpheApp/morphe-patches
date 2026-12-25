@@ -384,9 +384,16 @@ public abstract class BufferPhraseFilter extends Filter {
         HOME, SUBSCRIPTIONS, SEARCH, COMMENTS
     }
 
-    /** Byte sequence that precedes the video ID inside the buffer's thumbnail URL. */
+    /** Byte sequence of the buffer's thumbnail URL before the end of the path, which is followed by the video ID. */
     private static final byte[] THUMBNAIL_URL_PREFIX =
-            "https://i.ytimg.com/vi/".getBytes(StandardCharsets.US_ASCII);
+            "https://i.ytimg.com/vi".getBytes(StandardCharsets.US_ASCII);
+
+    /** Ends of the path of the thumbnail URLs: jpg, webp and localized thumbnails. */
+    private static final byte[][] THUMBNAIL_URL_PATH_ENDS = {
+            "/".getBytes(StandardCharsets.US_ASCII),
+            "_webp/".getBytes(StandardCharsets.US_ASCII),
+            "_lc/".getBytes(StandardCharsets.US_ASCII)
+    };
 
     /**
      * @return the first video ID found in the buffer via the thumbnail URL prefix,
@@ -396,18 +403,27 @@ public abstract class BufferPhraseFilter extends Filter {
      */
     @Nullable
     public static String extractVideoIdFromBuffer(byte[] buffer) {
-        final byte[] prefix = THUMBNAIL_URL_PREFIX;
-        final int prefixLen = prefix.length;
-        outer:
-        for (int i = 0, max = buffer.length - prefixLen - BaseVideoInformation.VIDEO_ID_LENGTH; i <= max; i++) {
-            for (int j = 0; j < prefixLen; j++) {
-                if (buffer[i + j] != prefix[j]) continue outer;
+        final int prefixLength = THUMBNAIL_URL_PREFIX.length;
+        for (int i = 0, max = buffer.length - prefixLength - BaseVideoInformation.VIDEO_ID_LENGTH; i <= max; i++) {
+            if (!hasBytesAt(buffer, i, THUMBNAIL_URL_PREFIX)) continue;
+
+            for (byte[] pathEnd : THUMBNAIL_URL_PATH_ENDS) {
+                final int start = i + prefixLength + pathEnd.length;
+                if (hasBytesAt(buffer, i + prefixLength, pathEnd) && BaseVideoInformation.isVideoId(buffer, start)) {
+                    return new String(buffer, start, BaseVideoInformation.VIDEO_ID_LENGTH, StandardCharsets.US_ASCII);
+                }
             }
-            int start = i + prefixLen;
-            if (!BaseVideoInformation.isVideoId(buffer, start)) continue;
-            return new String(buffer, start, BaseVideoInformation.VIDEO_ID_LENGTH, StandardCharsets.US_ASCII);
         }
         return null;
+    }
+
+    private static boolean hasBytesAt(byte[] buffer, int index, byte[] bytes) {
+        if (index + bytes.length > buffer.length) return false;
+
+        for (int i = 0; i < bytes.length; i++) {
+            if (buffer[index + i] != bytes[i]) return false;
+        }
+        return true;
     }
 
     /**

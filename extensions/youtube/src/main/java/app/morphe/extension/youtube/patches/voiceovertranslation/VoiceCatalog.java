@@ -7,16 +7,20 @@
 
 package app.morphe.extension.youtube.patches.voiceovertranslation;
 
+import static app.morphe.extension.shared.StringRef.str;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 /** Atomic snapshots of downloaded or cached Edge TTS voices. */
 final class VoiceCatalog {
@@ -117,6 +121,10 @@ final class VoiceCatalog {
     // Readers on UI, synthesis, and prefetch threads all see one complete snapshot.
     private static volatile Snapshot current = Snapshot.of(Collections.emptyList());
 
+    // Microsoft lists voices that are down, and they usually come back later.
+    private static final long SILENT_VOICE_RETRY_MS = 30L * 60 * 1_000;
+    private static final Map<String, Long> silentVoicesRetryAt = new ConcurrentHashMap<>();
+
     /** Replace the complete catalog atomically; never publish a partially parsed response. */
     static void setAvailableVoices(List<Voice> voices) {
         current = Snapshot.of(voices);
@@ -140,13 +148,17 @@ final class VoiceCatalog {
         return separatorIndex > 0 ? lang.substring(0, separatorIndex) : lang;
     }
 
+    private static List<Voice> getVoicesForLangOrEnglish(String lang) {
+        List<Voice> voices = getVoicesForLang(lang);
+        if (voices == null) voices = getVoicesForLang("en");
+        return voices == null ? Collections.emptyList() : voices;
+    }
+
     /** Keep the saved selection if still available; otherwise fall back to the language default. */
     @Nullable
     static String resolve(String lang, @Nullable String preferredVoiceId) {
-        Snapshot snapshot = current;
-        List<Voice> voices = snapshot.byLanguage.get(getIso639(lang));
-        if (voices == null || voices.isEmpty()) voices = snapshot.byLanguage.get("en");
-        if (voices == null || voices.isEmpty()) return null;
+        List<Voice> voices = getVoicesForLangOrEnglish(lang);
+        if (voices.isEmpty()) return null;
 
         if (preferredVoiceId != null) {
             for (Voice voice : voices) {
@@ -154,6 +166,45 @@ final class VoiceCatalog {
             }
         }
         return voices.get(0).id;
+    }
+
+    /**
+     * Same as {@link #resolve}, but replaces a voice that does not respond with another native one,
+     * from the same country if possible because dialects can differ a lot.
+     */
+    @Nullable
+    static String resolveResponding(String lang, @Nullable String preferredVoiceId) {
+        String voiceId = resolve(lang, preferredVoiceId);
+        if (voiceId == null || isResponding(voiceId)) return voiceId;
+
+        List<Voice> voices = getVoicesForLangOrEnglish(lang);
+        Voice silent = getVoice(voiceId);
+        if (voices.isEmpty() || silent == null) return null;
+        // Native voices are listed before the multilingual voices of other languages.
+        String nativeTag = voices.get(0).languageTag;
+        return voices.stream()
+                .filter(voice -> voice.languageTag.equals(nativeTag) && isResponding(voice.id))
+                .min(Comparator.comparing(voice -> !voice.countryTag.equals(silent.countryTag)))
+                .map(voice -> voice.id)
+                .orElse(null);
+    }
+
+    private static boolean isResponding(String voiceId) {
+        Long retryAt = silentVoicesRetryAt.get(voiceId);
+        return retryAt == null || System.currentTimeMillis() >= retryAt;
+    }
+
+    static void setNotResponding(String voiceId) {
+        silentVoicesRetryAt.put(voiceId, System.currentTimeMillis() + SILENT_VOICE_RETRY_MS);
+    }
+
+    static void retrySilentVoices() {
+        silentVoicesRetryAt.clear();
+    }
+
+    static String getDisplayName(@Nullable String voiceId) {
+        Voice voice = getVoice(voiceId);
+        return voice != null ? voice.dialogDisplayName : str("morphe_vot_tts_system");
     }
 
     private record Snapshot(Map<String, Voice> byId, Map<String, List<Voice>> byLanguage) {

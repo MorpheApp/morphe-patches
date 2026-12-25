@@ -29,6 +29,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.utils.ActivityUtils;
 
 /**
  * Displays community tracks for the current playback session, as dialogs over the current activity.
@@ -54,7 +55,7 @@ final class NekoCapPanel {
             return false;
         }
         Activity host = Utils.findActivity(context);
-        if (host == null || host.isFinishing() || host.isDestroyed()) return false;
+        if (!ActivityUtils.isActive(host)) return false;
         NekoCap.observe(capture.video());
         if (!NekoCapPlayback.isActive(capture) && NekoCap.retry(capture)) {
             message("morphe_community_captions_checking");
@@ -80,7 +81,7 @@ final class NekoCapPanel {
     }
 
     private boolean hostUnavailable() {
-        return host.isFinishing() || host.isDestroyed();
+        return !ActivityUtils.isActive(host);
     }
 
     private void showCommunityTracks() {

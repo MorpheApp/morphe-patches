@@ -26,15 +26,10 @@ public class URLLinkPreference extends Preference {
         });
     }
 
-    public URLLinkPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-    public URLLinkPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
     public URLLinkPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
     }
+
     public URLLinkPreference(Context context) {
         super(context);
     }

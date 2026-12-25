@@ -21,14 +21,6 @@ import app.morphe.extension.shared.patches.EnableDebuggingPatch;
 @SuppressWarnings("unused")
 public class FeatureFlagsManagerPreference extends AbstractFeatureFlagsManagerPreference<Long> {
 
-    public FeatureFlagsManagerPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public FeatureFlagsManagerPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
     public FeatureFlagsManagerPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
     }

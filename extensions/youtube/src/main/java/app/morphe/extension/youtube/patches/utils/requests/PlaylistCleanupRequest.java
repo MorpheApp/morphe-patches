@@ -14,7 +14,6 @@ import org.json.JSONObject;
 
 import java.io.IOException;
 import java.net.HttpURLConnection;
-import java.net.SocketTimeoutException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashSet;
@@ -25,8 +24,10 @@ import java.util.function.BooleanSupplier;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.requests.RequestErrors;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.requests.Route;
+import app.morphe.extension.shared.utils.JsonUtils;
 
 /**
  * Loads all videos of a playlist with what the playlist cleanup decides by, and removes many of them.
@@ -126,7 +127,7 @@ public final class PlaylistCleanupRequest {
             List<Entry> entries = new ArrayList<>();
             String[] title = {""};
             boolean[] isEditable = {false};
-            final GetPlaylistItemsRequest.PagesResult result = GetPlaylistItemsRequest.fetchPages(
+            GetPlaylistItemsRequest.PagesResult result = GetPlaylistItemsRequest.fetchPages(
                     PlaylistRoutes.BROWSE_PLAYLIST_CLEANUP_VIDEOS, playlistId, requestHeader,
                     (response, page) -> {
                         JSONObject header = response.optJSONObject("header");
@@ -136,14 +137,11 @@ public final class PlaylistCleanupRequest {
                             isEditable[0] = header.toString().contains(PLAYLIST_EDITOR_PANEL);
                         }
                         JSONArray contents = page.optJSONArray("contents");
-                        if (contents != null) {
-                            for (int i = 0, length = contents.length(); i < length; i++) {
-                                JSONObject element = contents.optJSONObject(i);
-                                JSONObject renderer = element == null ? null : element.optJSONObject("playlistVideoRenderer");
-                                Entry entry = renderer == null ? null : parseEntry(renderer);
-                                if (entry != null) {
-                                    entries.add(entry);
-                                }
+                        for (JSONObject element : JsonUtils.objects(contents)) {
+                            JSONObject renderer = JsonUtils.findObject(element, "playlistVideoRenderer");
+                            Entry entry = renderer == null ? null : parseEntry(renderer);
+                            if (entry != null) {
+                                entries.add(entry);
                             }
                         }
                         return true;
@@ -154,12 +152,8 @@ public final class PlaylistCleanupRequest {
             }
             Logger.printDebug(() -> "Loaded " + entries.size() + " videos of playlist: " + playlistId);
             return new Playlist(title[0].isEmpty() ? playlistId : title[0], isEditable[0], entries);
-        } catch (SocketTimeoutException ex) {
-            Logger.printInfo(() -> "Connection timeout", ex);
-        } catch (IOException ex) {
-            Logger.printInfo(() -> "Network error", ex);
         } catch (Exception ex) {
-            Logger.printException(() -> "fetch failed", ex);
+            RequestErrors.log("Playlist cleanup request", ex);
         } finally {
             Logger.printDebug(() -> "playlist cleanup fetch took: " + (System.currentTimeMillis() - startTime) + "ms");
         }
@@ -178,20 +172,14 @@ public final class PlaylistCleanupRequest {
         boolean isShort = navigation != null && navigation.has("reelWatchEndpoint");
         int watchedPercent = 0;
         JSONArray overlays = renderer.optJSONArray("thumbnailOverlays");
-        if (overlays != null) {
-            for (int i = 0, length = overlays.length(); i < length; i++) {
-                JSONObject overlay = overlays.optJSONObject(i);
-                if (overlay == null) {
-                    continue;
-                }
-                JSONObject resume = overlay.optJSONObject("thumbnailOverlayResumePlaybackRenderer");
-                if (resume != null) {
-                    watchedPercent = resume.optInt("percentDurationWatched");
-                }
-                JSONObject timeStatus = overlay.optJSONObject("thumbnailOverlayTimeStatusRenderer");
-                if (timeStatus != null && "SHORTS".equals(timeStatus.optString("style"))) {
-                    isShort = true;
-                }
+        for (JSONObject overlay : JsonUtils.objects(overlays)) {
+            JSONObject resume = overlay.optJSONObject("thumbnailOverlayResumePlaybackRenderer");
+            if (resume != null) {
+                watchedPercent = resume.optInt("percentDurationWatched");
+            }
+            JSONObject timeStatus = overlay.optJSONObject("thumbnailOverlayTimeStatusRenderer");
+            if (timeStatus != null && "SHORTS".equals(timeStatus.optString("style"))) {
+                isShort = true;
             }
         }
         final boolean isUnavailable = !renderer.optBoolean("isPlayable", true);
@@ -283,14 +271,9 @@ public final class PlaylistCleanupRequest {
             return "STATUS_SUCCEEDED".equals(json.optString("status"))
                     ? RemoveResult.SUCCESS
                     : RemoveResult.REJECTED;
-        } catch (SocketTimeoutException ex) {
-            Logger.printInfo(() -> "Connection timeout", ex);
-        } catch (IOException ex) {
-            Logger.printInfo(() -> "Network error", ex);
         } catch (Exception ex) {
-            Logger.printException(() -> "send failed", ex);
-            return RemoveResult.REJECTED;
+            RequestErrors.log("Remove from playlist request", ex);
+            return ex instanceof IOException ? RemoveResult.NETWORK_ERROR : RemoveResult.REJECTED;
         }
-        return RemoveResult.NETWORK_ERROR;
     }
 }

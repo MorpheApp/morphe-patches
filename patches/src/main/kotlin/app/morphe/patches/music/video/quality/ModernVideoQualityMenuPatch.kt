@@ -11,7 +11,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patches.music.interaction.downloads.MenuItemClickFingerprint
+import app.morphe.patches.music.interaction.downloads.hookMenuItemClick
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
@@ -90,16 +90,6 @@ internal val modernVideoQualityMenuPatch = patch {
         )
 
         // The quality items have no command, so the app only closes the menu when one is clicked.
-        MenuItemClickFingerprint.let {
-            val menuItemField = it.instructionMatches.first().fieldReference
-
-            it.method.addInstructions(
-                0,
-                """
-                    iget-object v0, p0, $menuItemField
-                    invoke-static { v0 }, $EXTENSION_CLASS->onMenuItemClick(Ljava/lang/Object;)V
-                """
-            )
-        }
+        hookMenuItemClick("$EXTENSION_CLASS->onMenuItemClick(Ljava/lang/Object;)V")
     }
 }

@@ -52,7 +52,7 @@ val navigationLabelSizePatch = patch(
                 """
                     invoke-static/range { v$fontSizeRegister .. v${fontSizeRegister + 1} }, $EXTENSION_CLASS->getLabelFontSize(J)J
                     move-result-wide v$fontSizeRegister
-                    invoke-static/range { v$maskRegister .. v$maskRegister }, $EXTENSION_CLASS->getLabelStyleDefaults(I)I
+                    invoke-static { v$maskRegister }, $EXTENSION_CLASS->getLabelStyleDefaults(I)I
                     move-result v$maskRegister
                 """
             )
@@ -65,7 +65,7 @@ val navigationLabelSizePatch = patch(
             it.method.addInstructions(
                 moveResultIndex + 1,
                 """
-                    invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->hasLabelOverflow(Z)Z
+                    invoke-static { v$register }, $EXTENSION_CLASS->hasLabelOverflow(Z)Z
                     move-result v$register
                 """
             )
@@ -88,11 +88,11 @@ val navigationLabelSizePatch = patch(
                         addInstructions(
                             index,
                             """
-                                invoke-static/range { v$overflowRegister .. v$overflowRegister }, $EXTENSION_CLASS->getLabelOverflow(I)I
+                                invoke-static { v$overflowRegister }, $EXTENSION_CLASS->getLabelOverflow(I)I
                                 move-result v$overflowRegister
-                                invoke-static/range { v$maxLinesRegister .. v$maxLinesRegister }, $EXTENSION_CLASS->getLabelMaxLines(I)I
+                                invoke-static { v$maxLinesRegister }, $EXTENSION_CLASS->getLabelMaxLines(I)I
                                 move-result v$maxLinesRegister
-                                invoke-static/range { v$maskRegister .. v$maskRegister }, $EXTENSION_CLASS->getLabelTextDefaults(I)I
+                                invoke-static { v$maskRegister }, $EXTENSION_CLASS->getLabelTextDefaults(I)I
                                 move-result v$maskRegister
                             """
                         )
@@ -126,7 +126,7 @@ internal fun hookBottomNavRowHeight(extensionClass: String) {
         fingerprint.method.addInstructions(
             index + 1,
             """
-                invoke-static/range { v$register .. v$register }, $extensionClass->getBarRowHeight(F)F
+                invoke-static { v$register }, $extensionClass->getBarRowHeight(F)F
                 move-result v$register
             """
         )

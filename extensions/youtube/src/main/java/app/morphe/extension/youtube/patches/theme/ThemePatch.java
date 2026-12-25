@@ -37,7 +37,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
 import android.view.ViewTreeObserver;
-import android.view.WindowInsetsController;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.Spinner;
@@ -48,7 +47,6 @@ import androidx.annotation.RequiresApi;
 
 import com.airbnb.lottie.LottieAnimationView;
 
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.lang.ref.WeakReference;
@@ -73,6 +71,10 @@ import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.theme.BaseThemePatch;
 import app.morphe.extension.shared.theme.ThemeColorPatch;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.ColorLuma;
+import app.morphe.extension.shared.ui.ViewParents;
+import app.morphe.extension.shared.utils.Bytes;
+import app.morphe.extension.shared.utils.StreamUtils;
 import app.morphe.extension.youtube.ambientlight.PageAmbientColors;
 import app.morphe.extension.youtube.patches.FeedCardLayoutPatch;
 import app.morphe.extension.youtube.patches.NavigationBarPatch.NavigationBarStyle;
@@ -96,6 +98,18 @@ public class ThemePatch extends BaseThemePatch {
      */
     private static final int DARK_CHIP_AND_CARD_COLOR = 0xFF212121;
 
+    /** The gray of YouTube that the feed video cards have on a white page. */
+    private static final int LIGHT_CARD_COLOR = 0xFFF2F2F2;
+
+    /** A white card does not stand out from a page that is darker than it by less than this. */
+    private static final int LIGHT_CARD_LUMA_TOLERANCE = 6;
+
+    /** The colors of the last light card and its page that were logged. */
+    private static String loggedLightCardColors = "";
+
+    /** The lowest red, green or blue of the colors of the gradient of the feed video cards of the light theme. */
+    private static final int LIGHT_CARD_FADE_MIN_CHANNEL = 0xF0;
+
     private static final int[] DARK_VALUES = {
             0xFF282828, // Explore drawer background.
             DARK_CHIP_AND_CARD_COLOR,
@@ -108,6 +122,10 @@ public class ThemePatch extends BaseThemePatch {
     };
 
     private static final int FEED_ID = ResourceUtils.getIdentifier(ResourceType.ID, "results");
+
+    /** The container of a page, which has the background color of the page. */
+    private static final int PANE_FRAGMENT_CONTAINER_ID =
+            ResourceUtils.getIdentifier(ResourceType.ID, "pane_fragment_container");
 
     /**
      * The view the app dims the status bar with, drawn over the Shorts player.
@@ -122,6 +140,13 @@ public class ThemePatch extends BaseThemePatch {
      */
     private static final int PLAYER_CONTAINER_ID = ResourceUtils.getIdentifier(ResourceType.ID,
             "slim_status_bar_player_container");
+
+    /**
+     * The background of a page, such as the gradient a channel page has in its own colors.
+     * It is as large as the page, next to the layout of the top bar, and it fades out while the page scrolls.
+     */
+    private static final int PAGE_BACKGROUND_ID = ResourceUtils.getIdentifier(ResourceType.ID,
+            "pane_fragment_background_container");
 
     /**
      * The container of the navigation bar whose system bars of the Shorts player are colored.
@@ -165,15 +190,136 @@ public class ThemePatch extends BaseThemePatch {
     /**
      * Injection point.
      * <p>
+     * Called after the app gives the tabs bar of a page its color. The tabs bar gets the colors of the page
+     * background behind it, otherwise it is a plain stripe over the gradient of a channel page.
+     */
+    public static void setTabsBarPageBackground(View tabsBar) {
+        try {
+            // Interface ambient colors hides the background of the page and draws its own glow below the tabs bar.
+            if (PAGE_BACKGROUND_ID != 0 && !Settings.INTERFACE_AMBIENT_COLORS.get()
+                    // The app gives a new color to the same drawable.
+                    && tabsBar.getBackground() instanceof ColorDrawable background
+                    && !(background instanceof TabsBarBackground)) {
+                tabsBar.setBackground(new TabsBarBackground(tabsBar, background.getColor()));
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "setTabsBarPageBackground failure", ex);
+        }
+    }
+
+    /**
+     * Draws the part of the page background that is behind the tabs bar. The color of the tabs bar is drawn below it,
+     * so the tabs bar stays opaque and does not show the previous page while its page slides in.
+     */
+    private static final class TabsBarBackground extends ColorDrawable
+            implements View.OnAttachStateChangeListener, ViewTreeObserver.OnPreDrawListener {
+        private final View tabsBar;
+        private final int[] tabsBarLocation = new int[2];
+        private final int[] pageLocation = new int[2];
+        private WeakReference<View> pageBackgroundRef = new WeakReference<>(null);
+        private int pageBackgroundChildren;
+        private int offsetX;
+        private int offsetY;
+
+        TabsBarBackground(View tabsBar, @ColorInt int color) {
+            super(color);
+            this.tabsBar = tabsBar;
+            tabsBar.addOnAttachStateChangeListener(this);
+            if (tabsBar.isAttachedToWindow()) {
+                onViewAttachedToWindow(tabsBar);
+            }
+        }
+
+        @Override
+        public void onViewAttachedToWindow(View view) {
+            view.getViewTreeObserver().addOnPreDrawListener(this);
+        }
+
+        @Override
+        public void onViewDetachedFromWindow(View view) {
+            view.getViewTreeObserver().removeOnPreDrawListener(this);
+        }
+
+        /**
+         * The tabs bar moves over the page background while the page scrolls, without being drawn again.
+         */
+        @Override
+        public boolean onPreDraw() {
+            if (tabsBar.getBackground() != this) {
+                // The app gave the tabs bar another background.
+                tabsBar.removeOnAttachStateChangeListener(this);
+                tabsBar.getViewTreeObserver().removeOnPreDrawListener(this);
+                return true;
+            }
+
+            View pageBackground = pageBackgroundRef.get();
+            if (pageBackground == null || !pageBackground.isAttachedToWindow()) {
+                pageBackground = findPageBackground();
+                pageBackgroundRef = new WeakReference<>(pageBackground);
+            }
+            int children = 0;
+            if (pageBackground instanceof ViewGroup group && group.getVisibility() == View.VISIBLE) {
+                children = group.getChildCount();
+                tabsBar.getLocationInWindow(tabsBarLocation);
+                group.getLocationInWindow(pageLocation);
+            }
+            final int x = pageLocation[0] - tabsBarLocation[0];
+            final int y = pageLocation[1] - tabsBarLocation[1];
+            if (children != pageBackgroundChildren || x != offsetX || y != offsetY) {
+                pageBackgroundChildren = children;
+                offsetX = x;
+                offsetY = y;
+                invalidateSelf();
+            }
+            return true;
+        }
+
+        /**
+         * Only the page of the tabs bar is searched, and not the other pages, which are in layouts of their own.
+         */
+        @Nullable
+        private View findPageBackground() {
+            for (ViewParent parent = tabsBar.getParent(); parent instanceof ViewGroup group; parent = parent.getParent()) {
+                for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                    View child = group.getChildAt(i);
+                    if (child.getId() == PAGE_BACKGROUND_ID) {
+                        return child;
+                    }
+                }
+            }
+            return null;
+        }
+
+        @Override
+        public void draw(Canvas canvas) {
+            super.draw(canvas);
+
+            View pageBackground = pageBackgroundRef.get();
+            if (pageBackground != null && pageBackgroundChildren > 0) {
+                final int save = canvas.save();
+                canvas.clipRect(getBounds());
+                canvas.translate(offsetX, offsetY);
+                pageBackground.draw(canvas);
+                canvas.restoreToCount(save);
+            }
+        }
+    }
+
+    /**
+     * Injection point.
+     * <p>
      * Called with the original color of a Litho background drawable, before {@link #getValue(int)}.
      * The feed video cards keep their color, otherwise they are not visible on the feed background.
      */
     @ColorInt
     public static int getFeedCardColor(Drawable drawable, @ColorInt int color) {
         try {
-            if (color == DARK_CHIP_AND_CARD_COLOR && keepsFeedCardColor(drawable)) {
+            if (color == DARK_CHIP_AND_CARD_COLOR && keepsFeedCardColor(getDrawableView(drawable))) {
                 // Only exact colors are themed, and the lowest bit of green is not visible.
                 return color ^ 0x100;
+            }
+            if (color == Color.WHITE) {
+                return getLightFeedCardColor(getDrawableView(drawable));
             }
         } catch (Exception ex) {
             Logger.printException(() -> "getFeedCardColor failure", ex);
@@ -182,14 +328,73 @@ public class ThemePatch extends BaseThemePatch {
     }
 
     /**
-     * @return If the drawable is in a feed video card, which keeps its color with a theme color.
+     * Injection point.
+     * <p>
+     * Called with the original color of a RenderNext background paint unit, before {@link #getValue(int)}.
+     * The feed video cards keep their color, as with {@link #getFeedCardColor}.
      */
-    private static boolean keepsFeedCardColor(Drawable drawable) {
+    @ColorInt
+    public static int getRenderNextFeedCardColor(Object unit, @ColorInt int color) {
+        try {
+            if (color == DARK_CHIP_AND_CARD_COLOR
+                    && keepsFeedCardColor(RenderNextElementsPatch.getBackgroundView(unit))) {
+                return color ^ 0x100;
+            }
+            if (color == Color.WHITE) {
+                return getLightFeedCardColor(RenderNextElementsPatch.getBackgroundView(unit));
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "getRenderNextFeedCardColor failure", ex);
+        }
+        return color;
+    }
+
+    /**
+     * The feed cards of the light theme are white. YouTube shows them on a page with a gray that the server sends,
+     * but older app versions and other pages have the white of the theme, and there the cards have the gray.
+     * The cards with the avatar glow keep their white, which their gradient fades from.
+     *
+     * @param view The view that draws a white background.
+     * @return The color of the background, before it is themed.
+     */
+    @ColorInt
+    private static int getLightFeedCardColor(@Nullable View view) {
+        if (Utils.isDarkModeEnabled() || !FeedCardLayoutPatch.usesPlainCardLayout() || !isFeedItem(view)) {
+            return Color.WHITE;
+        }
+        int pageColor = ThemeUtils.getThemeLightColor();
+        for (View current = view; current != null; current = ViewParents.parentOf(current)) {
+            if (current.getId() == PANE_FRAGMENT_CONTAINER_ID) {
+                if (current.getBackground() instanceof ColorDrawable page && Color.alpha(page.getColor()) == 0xFF) {
+                    pageColor = page.getColor();
+                }
+                break;
+            }
+        }
+        final int cardColor = ColorLuma.of(Color.WHITE) - ColorLuma.of(pageColor) <= LIGHT_CARD_LUMA_TOLERANCE
+                ? LIGHT_CARD_COLOR
+                // Only exact colors are themed, see getFeedCardColor.
+                : Color.WHITE ^ 0x100;
+        if (Logger.isDebugEnabled()) {
+            String colors = String.format("Light feed card: #%06X, page: #%06X, theme: #%06X", cardColor & 0xFFFFFF,
+                    pageColor & 0xFFFFFF, ThemeUtils.getThemeLightColor() & 0xFFFFFF);
+            if (!colors.equals(loggedLightCardColors)) {
+                loggedLightCardColors = colors;
+                Logger.printDebug(() -> colors);
+            }
+        }
+        return cardColor;
+    }
+
+    /**
+     * @return If the view that draws a color is in a feed video card, which keeps its color with a theme color.
+     */
+    private static boolean keepsFeedCardColor(@Nullable View view) {
         return !ThemeColorPatch.isAppDefaultColor()
                 // A feed without cards has this color only in places that are themed,
                 // such as the header of the Shorts shelf.
                 && (!FeedCardLayoutPatch.isPatchIncluded() || FeedCardLayoutPatch.feedShowsCards())
-                && isFeedItem(drawable);
+                && isFeedItem(view);
     }
 
     /**
@@ -225,12 +430,21 @@ public class ThemePatch extends BaseThemePatch {
                 statusBarView.getViewTreeObserver().addOnPreDrawListener(() -> {
                     final boolean open = ShortsPlayerState.isOpen();
                     if (foreground != null) {
-                        final Drawable current = statusBarView.getForeground();
+                        Drawable current = statusBarView.getForeground();
                         if (open && current != foreground) {
                             statusBarView.setForeground(foreground);
                         } else if (!open && current == foreground) {
                             statusBarView.setForeground(null);
                         }
+                    }
+                    // With the light theme the app covers the status bar with a translucent white, which only
+                    // a white page hides.
+                    if (statusBarView.getBackground() instanceof ColorDrawable background
+                            && (background.getColor() | 0xFF000000) == Color.WHITE
+                            && background.getColor() != Color.WHITE
+                            && !Utils.isDarkModeEnabled() && !ThemeColorPatch.isAppDefaultColor()) {
+                        ((ColorDrawable) background.mutate()).setColor((background.getColor() & 0xFF000000)
+                                | (ThemeUtils.getThemeLightColor() & 0x00FFFFFF));
                     }
                     appDarkIcons[0] = setShortsStatusBarIcons(statusBarView, open, appDarkIcons[0], color);
                     return true;
@@ -267,7 +481,7 @@ public class ThemePatch extends BaseThemePatch {
         // in case the app does not give the view a new one.
         Drawable[] appBackground = {null};
         view.getViewTreeObserver().addOnPreDrawListener(() -> {
-            final Drawable current = view.getBackground();
+            Drawable current = view.getBackground();
             if (ShortsPlayerState.isOpen()) {
                 if (current != background && (!plainColorOnly || current instanceof ColorDrawable)) {
                     appBackground[0] = current;
@@ -308,25 +522,15 @@ public class ThemePatch extends BaseThemePatch {
             darkIcons = appDarkIcons;
         }
 
-        final boolean currentDarkIcons;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            WindowInsetsController controller = view.getWindowInsetsController();
-            if (controller == null) return appDarkIcons;
-
-            final int lightBars = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS;
-            currentDarkIcons = (controller.getSystemBarsAppearance() & lightBars) != 0;
-            if (currentDarkIcons != darkIcons) {
-                controller.setSystemBarsAppearance(darkIcons ? lightBars : 0, lightBars);
-            }
-        } else {
-            View decorView = view.getRootView();
-            final int flags = decorView.getSystemUiVisibility();
-            currentDarkIcons = (flags & View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR) != 0;
-            if (currentDarkIcons != darkIcons) {
-                decorView.setSystemUiVisibility(darkIcons
-                        ? flags | View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
-                        : flags & ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
-            }
+        // The same flags as the app writes. WindowInsetsController must not be used, as Android ignores
+        // these flags for a window after its first call, and the app can no longer change the icons.
+        View decorView = view.getRootView();
+        final int flags = decorView.getSystemUiVisibility();
+        final boolean currentDarkIcons = (flags & View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR) != 0;
+        if (currentDarkIcons != darkIcons) {
+            decorView.setSystemUiVisibility(darkIcons
+                    ? flags | View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+                    : flags & ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
         }
 
         if (!shortsOpen) {
@@ -398,16 +602,28 @@ public class ThemePatch extends BaseThemePatch {
      * A gradient that fades into a background of the app, such as the fade at the end of the collapsed text
      * of a description, then ends in the selected background color. Each color keeps its own alpha.
      * <p>
-     * Only the gradients made while the description panel is open are changed. Elsewhere, the same colors are
-     * the colors of things that keep their own color, such as the gradient over the blurred avatar at the bottom
-     * of the feed video cards, which fades into the color of the card.
+     * With the dark theme, only the gradients made while the description panel is open are changed. Elsewhere,
+     * the same colors are the colors of things that keep their own color, such as the gradient over the blurred
+     * avatar at the bottom of the feed video cards, which fades into the color of the card. With the light theme
+     * the cards are white as the background, and get the selected color as well, so the gradient has to match.
      *
      * @return The colors, or a new array with the changed colors. The array of the app is not changed,
      *         because the app can use it elsewhere.
      */
     public static int[] getGradientColors(int[] colors) {
         try {
-            if (colors == null || ThemeColorPatch.isAppDefaultColor() || !EngagementPanel.isDescription()) {
+            if (colors == null || ThemeColorPatch.isAppDefaultColor()) {
+                return colors;
+            }
+            if (isLightCardFade(colors)) {
+                final int cardColor = getValue(Color.WHITE) & 0x00FFFFFF;
+                int[] cardColors = colors.clone();
+                for (int i = 0; i < colors.length; i++) {
+                    cardColors[i] = (colors[i] & 0xFF000000) | cardColor;
+                }
+                return cardColors;
+            }
+            if (!EngagementPanel.isDescription()) {
                 return colors;
             }
 
@@ -435,6 +651,22 @@ public class ThemePatch extends BaseThemePatch {
             Logger.printException(() -> "getGradientColors failure", ex);
         }
         return colors;
+    }
+
+    /**
+     * @return If the colors fade from the opaque white of the feed video cards of the light theme into a translucent
+     *         white, such as over the blurred avatar at the bottom of the cards. The last color is not pure white.
+     */
+    private static boolean isLightCardFade(int[] colors) {
+        if (colors.length < 2 || colors[0] != Color.WHITE || Utils.isDarkModeEnabled()) {
+            return false;
+        }
+        for (int color : colors) {
+            if (Math.min(Color.red(color), Math.min(Color.green(color), Color.blue(color))) < LIGHT_CARD_FADE_MIN_CHANNEL) {
+                return false;
+            }
+        }
+        return true;
     }
 
     /**
@@ -567,13 +799,13 @@ public class ThemePatch extends BaseThemePatch {
         }
 
         try {
-            final int[] colors = themedCardGradients.get(gradient);
-            if (colors != null && keepsFeedCardColor(drawable)) {
+            int[] colors = themedCardGradients.get(gradient);
+            if (colors != null && keepsFeedCardColor(getDrawableView(drawable))) {
                 themedCardGradients.remove(gradient);
                 // It no longer fades into the background, and is not an eraser.
                 backgroundFadeGradients.remove(gradient);
 
-                final int[] originalColors = themedCardGradientColors.remove(colors);
+                int[] originalColors = themedCardGradientColors.remove(colors);
                 if (originalColors != null) {
                     for (int i = 0; i < colors.length; i++) {
                         if ((originalColors[i] | 0xFF000000) == DARK_CHIP_AND_CARD_COLOR) {
@@ -751,11 +983,10 @@ public class ThemePatch extends BaseThemePatch {
     }
 
     /**
-     * @return If the closest list of the drawable is the feed. Items of lists nested in the feed,
+     * @return If the closest list of the view is the feed. Items of lists nested in the feed,
      *         such as chips, are not feed items.
      */
-    private static boolean isFeedItem(Drawable drawable) {
-        View view = getDrawableView(drawable);
+    private static boolean isFeedItem(@Nullable View view) {
         while (view != null) {
             ViewParent parent = view.getParent();
             if (parent instanceof RecyclerView recyclerView) {
@@ -1148,7 +1379,7 @@ public class ThemePatch extends BaseThemePatch {
 
         // Android 12+ uses the splash screen background unless it is transparent,
         // and otherwise the window background.
-        final int[] attributes = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+        int[] attributes = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
                 ? new int[]{android.R.attr.windowBackground, android.R.attr.windowSplashScreenBackground}
                 : new int[]{android.R.attr.windowBackground};
 
@@ -1458,7 +1689,7 @@ public class ThemePatch extends BaseThemePatch {
 
                 if (!isRiveGlowLayout()) {
                     // The Morphe Glow 2 animations have no backdrop, and fade in by themselves.
-                    final String resourceName;
+                    String resourceName;
                     if (CustomBrandingPatch.iconIsPlay()) {
                         resourceName = lightTheme
                                 ? RIVE_GLOW_MORPHE_2_PLAY_LIGHT_RESOURCE
@@ -1478,7 +1709,7 @@ public class ThemePatch extends BaseThemePatch {
                             : fileBytes;
                 }
 
-                final String resourceName;
+                String resourceName;
                 if (CustomBrandingPatch.iconIsPlay()) {
                     resourceName = lightTheme
                             ? RIVE_GLOW_MORPHE_1_PLAY_LIGHT_RESOURCE
@@ -1507,7 +1738,7 @@ public class ThemePatch extends BaseThemePatch {
                 return fileBytes;
             }
 
-            final int timelineIndex = indexOf(fileBytes, RIVE_GLOW_TIMELINE);
+            final int timelineIndex = Bytes.indexOf(fileBytes, RIVE_GLOW_TIMELINE, 0);
             if (timelineIndex < 0) {
                 Logger.printException(() -> "Could not find the timeline of the glow animation");
                 return fileBytes;
@@ -1525,13 +1756,7 @@ public class ThemePatch extends BaseThemePatch {
 
     private static byte[] readRawResource(int resourceId) throws IOException {
         try (InputStream input = Utils.getContext().getResources().openRawResource(resourceId)) {
-            ByteArrayOutputStream output = new ByteArrayOutputStream();
-            byte[] buffer = new byte[8192];
-            int length;
-            while ((length = input.read(buffer)) != -1) {
-                output.write(buffer, 0, length);
-            }
-            return output.toByteArray();
+            return StreamUtils.readBytes(input);
         }
     }
 
@@ -1545,7 +1770,7 @@ public class ThemePatch extends BaseThemePatch {
      * @param lastFrame     The frame of the last keyframe.
      */
     private static byte[] setRiveFrameRate(byte[] fileBytes, byte[] timelineBytes, int lastFrame) {
-        final int index = indexOf(fileBytes, timelineBytes);
+        final int index = Bytes.indexOf(fileBytes, timelineBytes, 0);
         if (index < 0) {
             Logger.printException(() -> "Could not find the timeline of the Rive animation");
             return fileBytes;
@@ -1556,7 +1781,7 @@ public class ThemePatch extends BaseThemePatch {
         Logger.printDebug(() -> "Rive animation frame rate: " + frameRate);
 
         // The property key followed by the frame rate as a variable length unsigned integer.
-        final byte[] frameRateProperty = frameRate < 0x80
+        byte[] frameRateProperty = frameRate < 0x80
                 ? new byte[]{RIVE_PROPERTY_KEY_FPS, (byte) frameRate}
                 : new byte[]{RIVE_PROPERTY_KEY_FPS, (byte) (frameRate & 0x7F | 0x80), (byte) (frameRate >>> 7)};
 
@@ -1571,7 +1796,7 @@ public class ThemePatch extends BaseThemePatch {
     }
 
     private static void setRiveGlowBackgroundColor(byte[] fileBytes, @ColorInt int color) {
-        final int index = indexOf(fileBytes, RIVE_GLOW_BACKGROUND_KEYFRAME);
+        final int index = Bytes.indexOf(fileBytes, RIVE_GLOW_BACKGROUND_KEYFRAME, 0);
         if (index < 0) {
             Logger.printException(() -> "Could not find the background color of the glow animation");
             return;
@@ -1591,7 +1816,7 @@ public class ThemePatch extends BaseThemePatch {
     private static byte[] setRiveArtboardSize(byte[] fileBytes, byte[] sizeBytes,
                                               float originalWidth, float originalHeight,
                                               float width, float height) {
-        final int index = indexOf(fileBytes, sizeBytes);
+        final int index = Bytes.indexOf(fileBytes, sizeBytes, 0);
         if (index < 0) {
             Logger.printException(() -> "Could not find the artboard size of the Rive animation");
             return fileBytes;
@@ -1621,19 +1846,6 @@ public class ThemePatch extends BaseThemePatch {
                 .put(replacement)
                 .put(array, end, array.length - end)
                 .array();
-    }
-
-    private static int indexOf(byte[] array, byte[] target) {
-        outer:
-        for (int i = 0, last = array.length - target.length; i <= last; i++) {
-            for (int j = 0; j < target.length; j++) {
-                if (array[i + j] != target[j]) {
-                    continue outer;
-                }
-            }
-            return i;
-        }
-        return -1;
     }
 
     /**

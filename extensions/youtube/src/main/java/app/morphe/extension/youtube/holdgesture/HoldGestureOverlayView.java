@@ -9,10 +9,9 @@
 package app.morphe.extension.youtube.holdgesture;
 
 import static app.morphe.extension.shared.StringRef.str;
+import static app.morphe.extension.shared.ui.ColorAlpha.scaleAlpha;
 import static app.morphe.extension.youtube.holdgesture.Blend.clamp01;
 import static app.morphe.extension.youtube.holdgesture.Blend.lerp;
-import static app.morphe.extension.youtube.holdgesture.Blend.lerpColor;
-import static app.morphe.extension.youtube.holdgesture.Blend.withAlpha;
 
 import android.content.Context;
 import android.graphics.Canvas;
@@ -35,6 +34,7 @@ import java.util.List;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.patches.LithoHostsPatch;
 import app.morphe.extension.shared.patches.RenderNextElementsPatch;
+import app.morphe.extension.shared.ui.ColorMix;
 import app.morphe.extension.youtube.patches.VideoInformation;
 
 /**
@@ -310,7 +310,7 @@ final class HoldGestureOverlayView extends View {
     private void placeBadge() {
         if (badgeShown.target() <= 0) return;
 
-        final float[] shift = {0, 0};
+        float[] shift = {0, 0};
         findFreePlaceForBadge(shift);
         if (shift[0] == badgeShiftX.target() && shift[1] == badgeShiftY.target()) return;
 
@@ -358,9 +358,9 @@ final class HoldGestureOverlayView extends View {
         final float rowTop = topMargin() - dp(BADGE_CLEARANCE);
         final float rowBottom = topMargin() + dp(BADGE_HEIGHT) + dp(BADGE_CLEARANCE);
 
-        final int[] origin = new int[2];
+        int[] origin = new int[2];
         getLocationInWindow(origin);
-        final List<RectF> controls = new ArrayList<>();
+        List<RectF> controls = new ArrayList<>();
         if (getParent() instanceof View parent) {
             collectControls(parent, origin, rowTop, rowBottom, controls);
         }
@@ -461,7 +461,7 @@ final class HoldGestureOverlayView extends View {
      */
     private void addControl(int[] location, int[] origin, Rect bounds, float rowTop, float rowBottom,
                             List<RectF> controls) {
-        final RectF control = new RectF(bounds);
+        RectF control = new RectF(bounds);
         control.offset(location[0] - origin[0], location[1] - origin[1]);
         if (control.bottom > rowTop && control.top < rowBottom && control.right > 0 && control.left < getWidth()) {
             controls.add(control);
@@ -502,9 +502,9 @@ final class HoldGestureOverlayView extends View {
     private void updateTopInset(WindowInsets insets) {
         float inset = 0;
         if (insets != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            final DisplayCutout cutout = insets.getDisplayCutout();
+            DisplayCutout cutout = insets.getDisplayCutout();
             if (cutout != null) {
-                final int[] location = new int[2];
+                int[] location = new int[2];
                 getLocationInWindow(location);
                 inset = Math.max(0, cutout.getSafeInsetTop() - location[1]);
             }
@@ -565,7 +565,7 @@ final class HoldGestureOverlayView extends View {
         canvas.scale(pop, pop, centerX, top + height / 2);
 
         rect.set(centerX - width / 2, top, centerX + width / 2, top + height);
-        drawSurface(canvas, radius, SURFACE, lerpColor(WHITE, accentColor, 0.5f),
+        drawSurface(canvas, radius, SURFACE, ColorMix.mix(WHITE, accentColor, 0.5f),
                 BORDER_ALPHA + 0.2f * clamp01(accent.value()), alpha);
 
         final float headerY = top + lerp(dp(PILL_HEIGHT / 2), dp(17), expanded);
@@ -573,7 +573,7 @@ final class HoldGestureOverlayView extends View {
         final float bump = 1 + speedBump.value();
         canvas.save();
         canvas.scale(bump, bump, textCenterX, headerY);
-        text.setColor(withAlpha(accentColor, alpha));
+        text.setColor(scaleAlpha(accentColor, alpha));
         canvas.drawText(speedText, textCenterX, headerY - (text.ascent() + text.descent()) / 2, text);
         canvas.restore();
 
@@ -592,7 +592,7 @@ final class HoldGestureOverlayView extends View {
         final float size = dp(5.5f);
         final float x = left + dp(1) * pulse;
 
-        fill.setColor(withAlpha(WHITE, alpha * (0.65f + 0.35f * pulse)));
+        fill.setColor(scaleAlpha(WHITE, alpha * (0.65f + 0.35f * pulse)));
         for (int i = 0; i < 2; i++) {
             final float start = x + i * dp(6);
             path.rewind();
@@ -610,7 +610,7 @@ final class HoldGestureOverlayView extends View {
         final float bottom = top + dp(18);
         final float position = rulerPosition.value();
         final float pale = clamp01(coasting.value());
-        final int tickColor = lerpColor(WHITE, PALE_CYAN, pale);
+        final int tickColor = ColorMix.mix(WHITE, PALE_CYAN, pale);
 
         final float glow = clamp01(throttleGlow.value());
         if (glow > 0.01f) {
@@ -620,7 +620,7 @@ final class HoldGestureOverlayView extends View {
             for (int i = 0; i < THROTTLE_GLOW_STRIPS; i++) {
                 final float outward = (i + 1) / (float) THROTTLE_GLOW_STRIPS;
                 final float pulse = 0.65f + 0.35f * (float) Math.cos((outward - wave) * 2 * Math.PI);
-                fill.setColor(withAlpha(accentColor, alpha * glow * 0.5f * outward * outward * pulse));
+                fill.setColor(scaleAlpha(accentColor, alpha * glow * 0.5f * outward * outward * pulse));
                 final float inner = halfWidth - strip * (THROTTLE_GLOW_STRIPS - i);
                 final float from = centerX + throttleDirection * inner;
                 final float to = from + throttleDirection * strip;
@@ -639,11 +639,11 @@ final class HoldGestureOverlayView extends View {
             // Fade out over the outer third.
             final float fade = clamp01((1 - Math.abs(x - centerX) / halfWidth) * 3);
             final boolean whole = Math.abs(tickSpeed - Math.round(tickSpeed)) < 0.001f;
-            stroke.setColor(withAlpha(tickColor, alpha * fade * (whole ? 0.72f : 0.32f)));
+            stroke.setColor(scaleAlpha(tickColor, alpha * fade * (whole ? 0.72f : 0.32f)));
             canvas.drawLine(x, bottom - dp(whole ? 12 : 6), x, bottom - dp(1), stroke);
         }
 
-        fill.setColor(withAlpha(lerpColor(accentColor, PALE_CYAN, pale), alpha));
+        fill.setColor(scaleAlpha(ColorMix.mix(accentColor, PALE_CYAN, pale), alpha));
         rect.set(centerX - dp(1.5f), top, centerX + dp(1.5f), bottom);
         canvas.drawRoundRect(rect, dp(1.5f), dp(1.5f), fill);
     }
@@ -670,35 +670,35 @@ final class HoldGestureOverlayView extends View {
         if (rippleAge < RIPPLE_MS) {
             final float t = rippleAge / (float) RIPPLE_MS;
             stroke.setStrokeWidth(dp(2));
-            stroke.setColor(withAlpha(WHITE, alpha * 0.9f * (1 - t)));
+            stroke.setColor(scaleAlpha(WHITE, alpha * 0.9f * (1 - t)));
             canvas.drawCircle(centerX, centerY, radius * (1 + 0.85f * t), stroke);
         }
 
         rect.set(centerX - radius, centerY - radius, centerX + radius, centerY + radius);
-        drawSurface(canvas, radius, lerpColor(SURFACE, 0xEBFF4E45, armedColor), WHITE,
+        drawSurface(canvas, radius, ColorMix.mix(SURFACE, 0xEBFF4E45, armedColor), WHITE,
                 0.22f + 0.33f * armedColor, alpha);
 
         final float ringRadius = radius + dp(3.5f);
         stroke.setStrokeWidth(dp(2.5f));
-        stroke.setColor(withAlpha(WHITE, alpha * 0.14f));
+        stroke.setColor(scaleAlpha(WHITE, alpha * 0.14f));
         canvas.drawCircle(centerX, centerY, ringRadius, stroke);
         if (lockProgress > 0) {
-            stroke.setColor(withAlpha(lerpColor(RED, WHITE, armedColor), alpha));
+            stroke.setColor(scaleAlpha(ColorMix.mix(RED, WHITE, armedColor), alpha));
             rect.set(centerX - ringRadius, centerY - ringRadius, centerX + ringRadius, centerY + ringRadius);
             canvas.drawArc(rect, -90, 360 * lockProgress, false, stroke);
         }
 
-        drawLockIcon(canvas, centerX, centerY, dp(LOCK_ICON_SIZE), armedColor, withAlpha(WHITE, alpha));
+        drawLockIcon(canvas, centerX, centerY, dp(LOCK_ICON_SIZE), armedColor, scaleAlpha(WHITE, alpha));
         canvas.restore();
 
-        final String label = lockLabel;
+        String label = lockLabel;
         text.setTextSize(dp(11));
         final float labelWidth = text.measureText(label) + dp(20);
         rect.set(centerX - labelWidth / 2, labelCenterY - dp(LABEL_HEIGHT / 2),
                 centerX + labelWidth / 2, labelCenterY + dp(LABEL_HEIGHT / 2));
-        fill.setColor(withAlpha(LABEL_SURFACE, alpha));
+        fill.setColor(scaleAlpha(LABEL_SURFACE, alpha));
         canvas.drawRoundRect(rect, dp(LABEL_HEIGHT / 2), dp(LABEL_HEIGHT / 2), fill);
-        text.setColor(withAlpha(WHITE, alpha * 0.9f));
+        text.setColor(scaleAlpha(WHITE, alpha * 0.9f));
         canvas.drawText(label, centerX, labelCenterY - (text.ascent() + text.descent()) / 2, text);
     }
 
@@ -724,14 +724,14 @@ final class HoldGestureOverlayView extends View {
         drawSurface(canvas, height / 2, SURFACE, WHITE, BORDER_ALPHA, alpha);
 
         float x = centerX - contentWidth / 2;
-        drawLockIcon(canvas, x + iconSize / 2, centerY, iconSize, badgeLocked ? 1 : 0, withAlpha(WHITE, alpha));
+        drawLockIcon(canvas, x + iconSize / 2, centerY, iconSize, badgeLocked ? 1 : 0, scaleAlpha(WHITE, alpha));
         x += iconSize + dp(5);
-        text.setColor(withAlpha(WHITE, alpha));
+        text.setColor(scaleAlpha(WHITE, alpha));
         canvas.drawText(badgeText, x + textWidth / 2, centerY - (text.ascent() + text.descent()) / 2, text);
         if (badgeLocked) {
             x += textWidth + dp(7);
             stroke.setStrokeWidth(dp(1.4f));
-            stroke.setColor(withAlpha(WHITE, alpha * 0.7f));
+            stroke.setColor(scaleAlpha(WHITE, alpha * 0.7f));
             final float half = crossSize / 2;
             final float crossX = x + half;
             canvas.drawLine(crossX - half, centerY - half, crossX + half, centerY + half, stroke);
@@ -769,8 +769,8 @@ final class HoldGestureOverlayView extends View {
         drawSurface(canvas, height / 2, SURFACE, WHITE, BORDER_ALPHA + 0.1f + 0.3f * pressed, alpha);
 
         final float left = centerX - contentWidth / 2;
-        drawLockIcon(canvas, left + iconSize / 2, centerY, iconSize, 1, withAlpha(WHITE, alpha));
-        text.setColor(withAlpha(WHITE, alpha));
+        drawLockIcon(canvas, left + iconSize / 2, centerY, iconSize, 1, scaleAlpha(WHITE, alpha));
+        text.setColor(scaleAlpha(WHITE, alpha));
         canvas.drawText(unlockText, left + iconSize + dp(6) + textWidth / 2,
                 centerY - (text.ascent() + text.descent()) / 2, text);
         canvas.restore();
@@ -805,12 +805,12 @@ final class HoldGestureOverlayView extends View {
 
     /** A dark see-through shape with a thin light border and a soft shadow, drawn into {@link #rect}. */
     private void drawSurface(Canvas canvas, float radius, int color, int borderColor, float borderAlpha, float alpha) {
-        shadowFill.setColor(withAlpha(color, alpha));
-        shadowFill.setShadowLayer(dp(8), 0, dp(3), withAlpha(0x66000000, alpha));
+        shadowFill.setColor(scaleAlpha(color, alpha));
+        shadowFill.setShadowLayer(dp(8), 0, dp(3), scaleAlpha(0x66000000, alpha));
         canvas.drawRoundRect(rect, radius, radius, shadowFill);
 
         stroke.setStrokeWidth(dp(1));
-        stroke.setColor(withAlpha(borderColor, alpha * borderAlpha));
+        stroke.setColor(scaleAlpha(borderColor, alpha * borderAlpha));
         final float inset = dp(0.5f);
         rect.inset(inset, inset);
         canvas.drawRoundRect(rect, radius - inset, radius - inset, stroke);
@@ -819,7 +819,7 @@ final class HoldGestureOverlayView extends View {
 
     private int accentColor() {
         final float value = accent.value();
-        return value <= 1 ? lerpColor(WHITE, AMBER, clamp01(value)) : lerpColor(AMBER, RED, clamp01(value - 1));
+        return value <= 1 ? ColorMix.mix(WHITE, AMBER, clamp01(value)) : ColorMix.mix(AMBER, RED, clamp01(value - 1));
     }
 
     private float topMargin() {

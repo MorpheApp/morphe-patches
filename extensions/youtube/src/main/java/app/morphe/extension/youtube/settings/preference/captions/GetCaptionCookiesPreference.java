@@ -59,20 +59,8 @@ public class GetCaptionCookiesPreference extends Preference implements Preferenc
     private final String YOUTUBE_URL =
             "https://www.youtube.com/";
 
-    public GetCaptionCookiesPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public GetCaptionCookiesPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
     public GetCaptionCookiesPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-
-    public GetCaptionCookiesPreference(Context context) {
-        super(context);
     }
 
     @Override

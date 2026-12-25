@@ -377,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Ẩn phần \'Mọi người cũng tìm kiếm\'</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Ẩn phần \'Mọi người cũng tìm kiếm\' khỏi kết quả tìm kiếm</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">Ẩn các bài đăng đã ghim</string>
+  <string name="morphe_hide_pinned_posts_summary">Ẩn các bài đăng đã ghim trong feed của subreddit</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">Tốc độ phát video</string>
   <string name="morphe_video_playback_speed_controls_summary">Thêm các điều khiển tốc độ phát của Reddit (0.5× đến 2×) vào trình phát video toàn màn hình</string>
@@ -401,6 +404,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_feed_post_subreddit_icon_summary">Ẩn biểu tượng subreddit trong tiêu đề bài viết trong nguồn cấp dữ liệu</string>
   <string name="morphe_hide_feed_post_mod_badge_title">Ẩn huy hiệu mod trong nguồn cấp dữ liệu</string>
   <string name="morphe_hide_feed_post_mod_badge_summary">Ẩn huy hiệu điều phối viên và quản trị viên trong tiêu đề bài viết trong nguồn cấp dữ liệu</string>
+  <string name="morphe_hide_feed_post_menu_button_title">Ẩn các nút menu trong bảng tin</string>
+  <string name="morphe_hide_feed_post_menu_button_summary">Ẩn nút menu (ba chấm) của các bài viết trong bảng tin. Các bài viết khi mở ra vẫn hiển thị nút menu của chúng</string>
   <string name="morphe_hide_feed_post_header_title">Ẩn đầu bài viết trong bảng tin subreddit</string>
   <string name="morphe_hide_feed_post_header_summary">Ẩn toàn bộ phần đầu, bao gồm cả nút menu, của các bài viết hiển thị tác giả, chẳng hạn như trong bảng tin subreddit</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
@@ -454,6 +459,9 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Tắt hộp thoại chụp màn hình</string>
   <string name="morphe_disable_screenshot_popup_summary">Tắt hộp thoại xuất hiện khi chụp màn hình</string>
+  <!-- layout.search.hideSearchBarLogoPatch -->
+  <string name="morphe_hide_search_bar_logo_title">Ẩn logo thanh tìm kiếm</string>
+  <string name="morphe_hide_search_bar_logo_summary">Ẩn logo Reddit trên thanh tìm kiếm</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Hiển thị Nguồn cấp tùy chỉnh thành một hàng riêng</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Di chuyển Nguồn cấp tùy chỉnh ra khỏi Cộng đồng để thành một hàng riêng phía trên Mục yêu thích</string>
@@ -469,6 +477,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">Ẩn kệ \'Reddit Pro\'</string>
   <string name="morphe_hide_resources_shelf_title">Ẩn kệ Tài nguyên</string>
   <string name="morphe_hide_start_a_community_shelf_title">Ẩn kệ \"Bắt đầu một cộng đồng\"</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">Giới hạn cộng đồng đã truy cập gần đây</string>
+  <string name="morphe_recently_visited_limit_summary">Chọn số lượng cộng đồng cần giữ lại (%1$s–%2$s). Nếu bạn giảm giới hạn, Reddit sẽ xóa các mục cũ hơn vào lần tiếp theo bạn truy cập một cộng đồng</string>
+  <string name="morphe_recently_visited_limit_invalid">Nhập một số nguyên từ %1$s đến %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Hiển thị cài đặt Morphe</string>
   <string name="morphe_settings_in_sidebar_summary">Hiển thị cài đặt Morphe ở đầu thanh bên</string>

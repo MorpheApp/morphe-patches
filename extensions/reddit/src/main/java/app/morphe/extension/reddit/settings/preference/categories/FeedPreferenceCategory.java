@@ -24,7 +24,10 @@ import app.morphe.extension.reddit.patches.HideCommunitiesShelfPatch;
 import app.morphe.extension.reddit.patches.HideCommunityHighlightsPatch;
 import app.morphe.extension.reddit.patches.HideHomeTabsPatch;
 import app.morphe.extension.reddit.patches.HidePeopleAlsoSearchForSectionPatch;
+import app.morphe.extension.reddit.patches.HidePinnedPostsPatch;
 import app.morphe.extension.reddit.patches.HidePostHeaderElementsPatch;
+import app.morphe.extension.reddit.patches.HidePostMenuButtonPatch;
+import app.morphe.extension.reddit.patches.HideSearchBarLogoPatch;
 import app.morphe.extension.reddit.patches.HideTrendingShelvesPatch;
 import app.morphe.extension.reddit.patches.HideVideosForYouShelfPatch;
 import app.morphe.extension.reddit.patches.HomeFeedTabsPatch;
@@ -37,10 +40,8 @@ import app.morphe.extension.reddit.patches.ShowViewCountPatch;
 import app.morphe.extension.reddit.patches.SnapFeedScrollPatch;
 import app.morphe.extension.reddit.patches.TabletGridFeedPatch;
 import app.morphe.extension.reddit.settings.Settings;
-import app.morphe.extension.reddit.settings.preference.BooleanSettingPreference;
 import app.morphe.extension.reddit.settings.preference.NumberSettingPreference;
 import app.morphe.extension.reddit.settings.preference.SeekBarSettingPreference;
-import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 
 @SuppressWarnings("deprecation")
 public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
@@ -66,6 +67,7 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
                 FeedMediaMaxHeightPatch.isPatchIncluded() ||
                 ShowViewCountPatch.isPatchIncluded() ||
                 HidePostHeaderElementsPatch.isPatchIncluded() ||
+                HidePostMenuButtonPatch.isPatchIncluded() ||
                 ShowFlairsInHomeFeedPatch.isPatchIncluded() ||
                 ShowPostTextInFeedPatch.isPatchIncluded() ||
                 AlwaysShowHidePatch.isPatchIncluded() ||
@@ -73,134 +75,83 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
                 HideTrendingShelvesPatch.isPatchIncluded() ||
                 HideVideosForYouShelfPatch.isPatchIncluded() ||
                 HideCommunityHighlightsPatch.isPatchIncluded() ||
+                HidePinnedPostsPatch.isPatchIncluded() ||
                 HideAskButtonPatch.isPatchIncluded() ||
+                HideSearchBarLogoPatch.isPatchIncluded() ||
                 HidePeopleAlsoSearchForSectionPatch.isPatchIncluded() ||
                 HideAnswersPreviewPatch.isPatchIncluded();
     }
 
     @Override
     public void addPreferences(Context context) {
-        addSection(context, "morphe_feed_section_tabs_title",
-                group -> addTabsPreferences(context, group));
-        addSection(context, "morphe_feed_section_refresh_title",
-                group -> addRefreshPreferences(context, group));
+        addSection(context, "morphe_feed_section_tabs_title", this::addTabsPreferences);
+        addSection(context, "morphe_feed_section_refresh_title", this::addRefreshPreferences);
         addSection(context, "morphe_feed_section_layout_title",
                 group -> addLayoutPreferences(context, group));
         addSection(context, "morphe_feed_section_post_card_title",
                 group -> addPostCardPreferences(context, group));
-        addSection(context, "morphe_feed_section_shelves_title",
-                group -> addShelvesPreferences(context, group));
-        addSection(context, "morphe_feed_section_search_title",
-                group -> addSearchPreferences(context, group));
+        addSection(context, "morphe_feed_section_shelves_title", this::addShelvesPreferences);
+        addSection(context, "morphe_feed_section_search_title", this::addSearchPreferences);
     }
 
-    private void addTabsPreferences(Context context, PreferenceGroup group) {
+    private void addTabsPreferences(PreferenceGroup group) {
         if (DisableModernHomePatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.DISABLE_MODERN_HOME
-            ));
+            addSwitches(group, Settings.DISABLE_MODERN_HOME);
         }
 
         if (HomeFeedTabsPatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.HOME_FEED_TABS
-            ));
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.DISABLE_HOME_FEED_SWIPE
-            ));
+            addSwitches(group,
+                    Settings.HOME_FEED_TABS,
+                    Settings.DISABLE_HOME_FEED_SWIPE);
         }
 
         if (SavedHomeTabPatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.HOME_SAVED_TAB
-            ));
+            addSwitches(group, Settings.HOME_SAVED_TAB);
         }
 
         if (HideHomeTabsPatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.HIDE_FOR_YOU_TAB
-            ));
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.HIDE_FOLLOWING_TAB
-            ));
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.HIDE_POPULAR_TAB
-            ));
+            addSwitches(group,
+                    Settings.HIDE_FOR_YOU_TAB,
+                    Settings.HIDE_FOLLOWING_TAB,
+                    Settings.HIDE_POPULAR_TAB);
         }
     }
 
-    private void addRefreshPreferences(Context context, PreferenceGroup group) {
+    private void addRefreshPreferences(PreferenceGroup group) {
         if (KeepFeedPositionPatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.KEEP_FEED_POSITION
-            ));
+            addSwitches(group, Settings.KEEP_FEED_POSITION);
         }
 
         if (DisableHomeFeedAutoRefreshPatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.DISABLE_HOME_FEED_AUTO_REFRESH
-            ));
+            addSwitches(group, Settings.DISABLE_HOME_FEED_AUTO_REFRESH);
         }
 
         if (DisableRefreshOnBackPatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.DISABLE_REFRESH_ON_BACK
-            ));
+            addSwitches(group, Settings.DISABLE_REFRESH_ON_BACK);
         }
 
         if (FeedAutoScrollPatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.FEED_AUTO_SCROLL
-            ));
-            addIndentedPreference(group, new CustomDialogListPreference(
-                    context,
-                    Settings.FEED_AUTO_SCROLL_SPEED
-            ));
+            addSwitches(group, Settings.FEED_AUTO_SCROLL);
+            addIndentedList(group, Settings.FEED_AUTO_SCROLL_SPEED);
         }
 
         if (SnapFeedScrollPatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.SNAP_FEED_SCROLL
-            ));
+            addSwitches(group, Settings.SNAP_FEED_SCROLL);
         }
     }
 
     private void addLayoutPreferences(Context context, PreferenceGroup group) {
         if (TabletGridFeedPatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.TABLET_GRID_FEED
-            ));
-            addIndentedPreference(group, new CustomDialogListPreference(
-                    context,
-                    Settings.TABLET_GRID_COLUMNS
-            ));
+            addSwitches(group, Settings.TABLET_GRID_FEED);
+            addIndentedList(group, Settings.TABLET_GRID_COLUMNS);
         }
 
         if (FullWidthFeedMediaPatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.FULL_WIDTH_FEED_MEDIA
-            ));
+            addSwitches(group, Settings.FULL_WIDTH_FEED_MEDIA);
         }
 
         if (RoundedPostCardsPatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.FEED_CARDS
-            ));
+            addSwitches(group, Settings.FEED_CARDS);
             addIndentedPreference(group, new SeekBarSettingPreference(
                     context,
                     Settings.FEED_CARDS_CORNER
@@ -209,10 +160,7 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
                     context,
                     Settings.FEED_CARDS_SPACING
             ));
-            addIndentedPreference(group, new BooleanSettingPreference(
-                    context,
-                    Settings.FEED_CARDS_STACKED
-            ));
+            addIndentedSwitch(group, Settings.FEED_CARDS_STACKED);
             addIndentedPreference(group, new SeekBarSettingPreference(
                     context,
                     Settings.FEED_CARDS_STACK_COUNT
@@ -239,47 +187,28 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
 
     private void addPostCardPreferences(Context context, PreferenceGroup group) {
         if (ShowViewCountPatch.isPatchIncluded()) {
-            group.addPreference(new CustomDialogListPreference(
-                    context,
-                    Settings.VIEW_COUNT
-            ));
+            addList(group, Settings.VIEW_COUNT);
         }
 
         if (HidePostHeaderElementsPatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.HIDE_FEED_POST_USERNAME
-            ));
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.HIDE_FEED_POST_USER_AVATAR
-            ));
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.HIDE_FEED_POST_SUBREDDIT_ICON
-            ));
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.HIDE_FEED_POST_MOD_BADGE
-            ));
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.HIDE_FEED_POST_HEADER
-            ));
+            addSwitches(group,
+                    Settings.HIDE_FEED_POST_USERNAME,
+                    Settings.HIDE_FEED_POST_USER_AVATAR,
+                    Settings.HIDE_FEED_POST_SUBREDDIT_ICON,
+                    Settings.HIDE_FEED_POST_MOD_BADGE,
+                    Settings.HIDE_FEED_POST_HEADER);
+        }
+
+        if (HidePostMenuButtonPatch.isPatchIncluded()) {
+            addSwitches(group, Settings.HIDE_FEED_POST_MENU_BUTTON);
         }
 
         if (ShowFlairsInHomeFeedPatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.SHOW_FLAIRS_IN_HOME_FEED
-            ));
+            addSwitches(group, Settings.SHOW_FLAIRS_IN_HOME_FEED);
         }
 
         if (ShowPostTextInFeedPatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.SHOW_POST_TEXT_IN_FEED
-            ));
+            addSwitches(group, Settings.SHOW_POST_TEXT_IN_FEED);
             addIndentedPreference(group, new SeekBarSettingPreference(
                     context,
                     Settings.POST_TEXT_IN_FEED_MAX_LINES
@@ -287,63 +216,47 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
         }
 
         if (AlwaysShowHidePatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.ALWAYS_SHOW_HIDE
-            ));
+            addSwitches(group, Settings.ALWAYS_SHOW_HIDE);
         }
     }
 
-    private void addShelvesPreferences(Context context, PreferenceGroup group) {
+    private void addShelvesPreferences(PreferenceGroup group) {
         if (HideCommunitiesShelfPatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.HIDE_COMMUNITIES_SHELF
-            ));
+            addSwitches(group, Settings.HIDE_COMMUNITIES_SHELF);
         }
 
         if (HideTrendingShelvesPatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.HIDE_TRENDING_SHELVES
-            ));
+            addSwitches(group, Settings.HIDE_TRENDING_SHELVES);
         }
 
         if (HideVideosForYouShelfPatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.HIDE_VIDEOS_FOR_YOU_SHELF
-            ));
+            addSwitches(group, Settings.HIDE_VIDEOS_FOR_YOU_SHELF);
         }
 
         if (HideCommunityHighlightsPatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.HIDE_COMMUNITY_HIGHLIGHTS
-            ));
+            addSwitches(group, Settings.HIDE_COMMUNITY_HIGHLIGHTS);
+        }
+
+        if (HidePinnedPostsPatch.isPatchIncluded()) {
+            addSwitches(group, Settings.HIDE_PINNED_POSTS);
         }
     }
 
-    private void addSearchPreferences(Context context, PreferenceGroup group) {
+    private void addSearchPreferences(PreferenceGroup group) {
         if (HideAskButtonPatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.HIDE_ASK_BUTTON
-            ));
+            addSwitches(group, Settings.HIDE_ASK_BUTTON);
+        }
+
+        if (HideSearchBarLogoPatch.isPatchIncluded()) {
+            addSwitches(group, Settings.HIDE_SEARCH_BAR_LOGO);
         }
 
         if (HidePeopleAlsoSearchForSectionPatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.HIDE_PEOPLE_ALSO_SEARCH_FOR_SECTION
-            ));
+            addSwitches(group, Settings.HIDE_PEOPLE_ALSO_SEARCH_FOR_SECTION);
         }
 
         if (HideAnswersPreviewPatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
-                    context,
-                    Settings.HIDE_ANSWERS_PREVIEW
-            ));
+            addSwitches(group, Settings.HIDE_ANSWERS_PREVIEW);
         }
     }
 }

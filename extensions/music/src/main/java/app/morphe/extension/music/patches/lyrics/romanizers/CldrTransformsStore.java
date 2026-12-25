@@ -11,15 +11,11 @@ import androidx.annotation.Nullable;
 
 import java.io.BufferedInputStream;
 import java.io.BufferedReader;
-import java.io.BufferedWriter;
 import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.io.OutputStreamWriter;
 import java.io.Writer;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
@@ -28,6 +24,7 @@ import java.util.Map;
 import java.util.zip.GZIPInputStream;
 
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.utils.StreamUtils;
 
 /**
  * The CLDR {@code -Latin} transliteration rules, fetched as one archive. Each transform is kept
@@ -156,8 +153,7 @@ public final class CldrTransformsStore {
         for (String chained : CHAINED_TRANSFORMS) {
             Utils.deleteQuietly(new File(directory, chained + "_rules.txt"));
         }
-        Utils.deleteQuietly(new File(directory, ARCHIVE));
-        Utils.deleteQuietly(new File(directory, ARCHIVE + ".part"));
+        RomanizationDictionary.deleteArchive(directory, ARCHIVE);
     }
 
     /** Starts a fetch if the tables are not loaded. Safe to call whenever the setting is on. */
@@ -179,38 +175,24 @@ public final class CldrTransformsStore {
     }
 
     private static void build() throws IOException {
-        File directory = RomanizationDictionary.directory();
-        if (directory == null) throw new IOException("no cache directory");
+        File directory = RomanizationDictionary.requireDirectory();
 
-        File archive = new File(directory, ARCHIVE);
-        if (!archive.isFile()) {
-            RomanizationDictionary.download(URL, archive, ARCHIVE, CldrTransformsStore.CHANNEL);
-        }
-        extract(archive);
+        File archive = RomanizationDictionary.downloadArchive(URL, directory, ARCHIVE, CHANNEL);
+        extract(archive, directory);
         Utils.deleteQuietly(archive);
 
-        CldrTransformsStore.CHANNEL.onReady(entries());
+        CHANNEL.onReady(entries());
     }
 
     /**
      * Reads the literal rules out of the archive and writes one table per script, each a line of
      * {@code "source\ttarget"} per rule.
      */
-    private static void extract(File archive)
-            throws IOException {
-        File directory = RomanizationDictionary.directory();
-        if (directory == null) throw new IOException("no cache directory");
-
+    private static void extract(File archive, File directory) throws IOException {
         int done = 0;
         try (GZIPInputStream gzip = new GZIPInputStream(
-                new BufferedInputStream(new FileInputStream(archive), 1 << 16));
-             ByteArrayOutputStream tar = new ByteArrayOutputStream()) {
-            byte[] buffer = new byte[1 << 16];
-            int read;
-            while ((read = gzip.read(buffer)) != -1) {
-                tar.write(buffer, 0, read);
-            }
-            byte[] tarBytes = tar.toByteArray();
+                new BufferedInputStream(new FileInputStream(archive), 1 << 16))) {
+            byte[] tarBytes = StreamUtils.readBytes(gzip);
 
             for (String[] transliteration : TRANSLITERATIONS) {
                 String entry = "package/transforms/" + transliteration[0] + ".txt";
@@ -249,21 +231,21 @@ public final class CldrTransformsStore {
 
     /** Writes a transform's raw CLDR text unchanged for {@link CldrTransliterator}. */
     private static void writeRawRules(File directory, String name, byte[] content) throws IOException {
-        File built = new File(directory, name + "_rules.txt.building");
-        try (Writer out = new BufferedWriter(new OutputStreamWriter(
-                new FileOutputStream(built), StandardCharsets.UTF_8), 1 << 16)) {
+        File target = new File(directory, name + "_rules.txt");
+        File built = RomanizationDictionary.buildingFile(target);
+        try (Writer out = RomanizationDictionary.tableWriter(built)) {
             out.write(new String(content, StandardCharsets.UTF_8));
         }
-        RomanizationDictionary.commit(built, new File(directory, name + "_rules.txt"));
+        RomanizationDictionary.commit(built, target);
     }
 
     /** Writes one script's literal rules, with the overrides folded in. */
     private static void writeTable(File directory, String script, byte[] content) throws IOException {
         Map<String, String> rules = parseRules(content, script);
 
-        File built = new File(directory, tableName(script) + ".building");
-        try (Writer out = new BufferedWriter(new OutputStreamWriter(
-                new FileOutputStream(built), StandardCharsets.UTF_8), 1 << 16)) {
+        File target = new File(directory, tableName(script));
+        File built = RomanizationDictionary.buildingFile(target);
+        try (Writer out = RomanizationDictionary.tableWriter(built)) {
             for (Map.Entry<String, String> rule : rules.entrySet()) {
                 out.write(rule.getKey());
                 out.write('\t');
@@ -271,7 +253,7 @@ public final class CldrTransformsStore {
                 out.write('\n');
             }
         }
-        RomanizationDictionary.commit(built, new File(directory, tableName(script)));
+        RomanizationDictionary.commit(built, target);
     }
 
     /**
@@ -279,7 +261,7 @@ public final class CldrTransformsStore {
      * one or two letters and a right side with no set, context or pipe is all the
      * {@link AlphabetRomanizer} can use.
      */
-    private static Map<String, String> parseRules(byte[] content, String script)
+    static Map<String, String> parseRules(byte[] content, String script)
             throws IOException {
         Map<String, String> rules = new HashMap<>();
         Map<String, String> variables = new HashMap<>();
@@ -294,7 +276,7 @@ public final class CldrTransformsStore {
                     continue;
                 }
 
-                int variable = variableName(trimmed);
+                int variable = CldrTransliterator.variableName(trimmed);
                 if (variable > 0) {
                     int end = trimmed.indexOf(';', variable);
                     if (end > 0) {
@@ -323,24 +305,12 @@ public final class CldrTransformsStore {
         return rules;
     }
 
-    /** The index of the {@code =} in a {@code $variable = value} line, or -1. */
-    private static int variableName(String line) {
-        if (line.charAt(0) != '$') return -1;
-        for (int i = 1; i < line.length(); i++) {
-            char c = line.charAt(i);
-            if (c == '=') return i;
-            if (c == ' ') continue;
-            if (!Character.isLetterOrDigit(c) && c != '_') return -1;
-        }
-        return -1;
-    }
-
     /**
      * The index of the arrow in a rule read left to right, or -1. Only the arrows that spell
      * the source script on the left are wanted: a reverse rule (Latin on the left, {@code ←})
      * would otherwise put a reading on a letter the engine never looks up.
      */
-    private static int arrow(String line) {
+    static int arrow(String line) {
         for (int i = 0; i < line.length() - 1; i++) {
             char c = line.charAt(i);
             if ((c == '↔' || c == '→') && i > 0
@@ -357,7 +327,7 @@ public final class CldrTransformsStore {
      * letters, not the punctuation the standard transliterates as a courtesy.
      */
     @Nullable
-    private static String left(String line, int arrow) {
+    static String left(String line, int arrow) {
         String side = line.substring(0, arrow).trim();
         if (side.startsWith("'")) {
             int close = side.indexOf('\'', 1);
@@ -380,7 +350,7 @@ public final class CldrTransformsStore {
      * context or a pipe.
      */
     @Nullable
-    private static String expand(String side, Map<String, String> variables) {
+    static String expand(String side, Map<String, String> variables) {
         int end = side.indexOf(';');
         if (end >= 0) side = side.substring(0, end);
         StringBuilder out = new StringBuilder(side.length());
@@ -426,7 +396,7 @@ public final class CldrTransformsStore {
     }
 
     /** A variable value with its {@code \\uXXXX} escapes decoded, or the value whole. */
-    private static String unescape(String value) {
+    static String unescape(String value) {
         if (!value.contains("\\u")) return value;
         StringBuilder out = new StringBuilder(value.length());
         for (int i = 0; i < value.length(); i++) {
@@ -446,7 +416,7 @@ public final class CldrTransformsStore {
      * writes to keep the reading reversible are not sounds a lyric sings, and a space is
      * not kept either: the engine spaces the syllables itself.
      */
-    private static String stripMarks(String value) {
+    static String stripMarks(String value) {
         StringBuilder out = new StringBuilder(value.length());
         for (int i = 0; i < value.length(); i++) {
             char c = value.charAt(i);

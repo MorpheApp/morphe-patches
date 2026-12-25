@@ -64,23 +64,8 @@ public final class CrossfadeCurvePreference extends Preference
         }
     };
 
-    public CrossfadeCurvePreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-        init();
-    }
-
-    public CrossfadeCurvePreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-        init();
-    }
-
     public CrossfadeCurvePreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        init();
-    }
-
-    public CrossfadeCurvePreference(Context context) {
-        super(context);
         init();
     }
 

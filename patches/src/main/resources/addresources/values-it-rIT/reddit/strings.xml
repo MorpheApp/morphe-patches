@@ -377,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Nascondi la sezione \'Le persone cercano anche\'</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Nasconde la sezione \'Le persone cercano anche\' dai risultati di ricerca</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">Nascondi i post fissati</string>
+  <string name="morphe_hide_pinned_posts_summary">Nasconde i post fissati nei feed del subreddit</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">Velocità di riproduzione video</string>
   <string name="morphe_video_playback_speed_controls_summary">Aggiunge i controlli della velocità di riproduzione di Reddit (da 0,5× a 2×) al lettore video a schermo intero</string>
@@ -401,6 +404,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_feed_post_subreddit_icon_summary">Nasconde l\'icona del subreddit nell\'intestazione dei post nei feed</string>
   <string name="morphe_hide_feed_post_mod_badge_title">Nascondi i badge dei mod nei feed</string>
   <string name="morphe_hide_feed_post_mod_badge_summary">Nasconde i badge dei moderatori e degli amministratori nell\'intestazione dei post nei feed</string>
+  <string name="morphe_hide_feed_post_menu_button_title">Nascondi i pulsanti del menu nei feed</string>
+  <string name="morphe_hide_feed_post_menu_button_summary">Nasconde il pulsante del menu (tre puntini) dei post nei feed. I post aperti mostrano ancora il loro pulsante del menu</string>
   <string name="morphe_hide_feed_post_header_title">Nascondi l\'intestazione del post nei feed dei subreddit</string>
   <string name="morphe_hide_feed_post_header_summary">Nasconde l\'intera intestazione, incluso il pulsante del menu, dei post che mostrano l\'autore, come nei feed dei subreddit</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
@@ -454,6 +459,9 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Disabilita la notifica di salvataggio schermata</string>
   <string name="morphe_disable_screenshot_popup_summary">Disabilita la notifica che appare quando si esegue la cattura di una schermata</string>
+  <!-- layout.search.hideSearchBarLogoPatch -->
+  <string name="morphe_hide_search_bar_logo_title">Nascondi logo barra di ricerca</string>
+  <string name="morphe_hide_search_bar_logo_summary">Nasconde il logo di Reddit nella barra di ricerca</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Mostra i Feed personalizzati come riga separata</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Sposta i Feed personalizzati fuori dalle Community in una riga separata sopra i Preferiti</string>
@@ -469,6 +477,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">Nascondi lo scaffale \"Reddit Pro\"</string>
   <string name="morphe_hide_resources_shelf_title">Nascondi lo scaffale Risorse</string>
   <string name="morphe_hide_start_a_community_shelf_title">Nascondi lo scaffale \"Crea una community\"</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">Limite community visitate di recente</string>
+  <string name="morphe_recently_visited_limit_summary">Scegli quante community mantenere (%1$s–%2$s). Se abbassi il limite, Reddit rimuoverà le voci più vecchie la prossima volta che visiterai una community</string>
+  <string name="morphe_recently_visited_limit_invalid">Inserisci un numero intero da %1$s a %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Mostra le impostazioni di Morphe</string>
   <string name="morphe_settings_in_sidebar_summary">Mostra le impostazioni di Morphe nella parte superiore della barra laterale</string>

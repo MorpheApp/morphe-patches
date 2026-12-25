@@ -377,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">\"Адамдар сондай-ақ іздейді\" бөлімін жасыру</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Іздеу нәтижелерінен \"Адамдар сондай-ақ іздейді\" бөлімін жасырады</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">Бекітілген жазбаларды жасыру</string>
+  <string name="morphe_hide_pinned_posts_summary">Subreddit ленталарында бекітілген жазбаларды жасырады</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">Бейне ойнату жылдамдығы</string>
   <string name="morphe_video_playback_speed_controls_summary">Толық экранды бейне плееріне Reddit-тің ойнату жылдамдығы бағдарлауларын (0.5×-тен 2×-ке дейін) қосады</string>
@@ -401,6 +404,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_feed_post_subreddit_icon_summary">Лентадағы жазбалардың тақырыбында subreddit белгішесін жасырады</string>
   <string name="morphe_hide_feed_post_mod_badge_title">Лентада модератор белгілерін жасыру</string>
   <string name="morphe_hide_feed_post_mod_badge_summary">Лентадағы жазбалардың тақырыбында модератор және әкім белгілерін жасырады</string>
+  <string name="morphe_hide_feed_post_menu_button_title">Лентадағы мәзір батырмаларын жасыру</string>
+  <string name="morphe_hide_feed_post_menu_button_summary">Лентадағы жазбалардың мәзір батырмасын (үш нүкте) жасырады. Ашылған жазбаларда мәзір батырмасы көріне береді</string>
   <string name="morphe_hide_feed_post_header_title">Subreddit ленталарында жазбаның жоғарғы бөлігін жасыру</string>
   <string name="morphe_hide_feed_post_header_summary">Subreddit ленталарындағы сияқты, авторы көрсетілген жазбалардың мәзір батырмасын қоса алғанда, бүкіл жоғарғы бөлігін жасырады</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
@@ -454,6 +459,9 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Скриншот терезесін өшіру</string>
   <string name="morphe_disable_screenshot_popup_summary">Скриншот жасағанда пайда болатын терезені өшіреді</string>
+  <!-- layout.search.hideSearchBarLogoPatch -->
+  <string name="morphe_hide_search_bar_logo_title">Іздеу жолағының логотипін жасыру</string>
+  <string name="morphe_hide_search_bar_logo_summary">Іздеу жолағындағы Reddit логотипін жасырады</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Жеке ленталарды жеке жол ретінде көрсету</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Жеке ленталарды «Қауымдастықтар» бөлімінен «Таңдаулылар» бөлімінің үстіндегі жеке жолға көшіреді</string>
@@ -469,6 +477,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">\"Reddit Pro\" сөресін жасыру</string>
   <string name="morphe_hide_resources_shelf_title">Ресурстар сөресін жасыру</string>
   <string name="morphe_hide_start_a_community_shelf_title">\"Қауымдастық құру\" сөресін жасыру</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">Соңғы келу қашықтығындағы қауымдастықтар шектеуі</string>
+  <string name="morphe_recently_visited_limit_summary">Қанша қауымдастықты сақтауды таңдаңыз (%1$s–%2$s). Егер шектеуді төмендетсеңіз, келесі жолы қауымдастыққа кіргенде Reddit ескі жазбаларды жояды</string>
+  <string name="morphe_recently_visited_limit_invalid">%1$s пен %2$s аралығындағы бүтін санды енгізіңіз</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Morphe баптауларын көрсету</string>
   <string name="morphe_settings_in_sidebar_summary">Жанама панельдің жоғарғы жағында Morphe баптауларын көрсетеді</string>

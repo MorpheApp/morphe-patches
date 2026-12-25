@@ -143,11 +143,17 @@ Damit es auch während der Hintergrundwiedergabe funktioniert, setze die Akkunut
   <string name="morphe_discord_rpc_button_label_summary">Text der Schaltfläche, die das Video öffnet</string>
   <string name="morphe_discord_rpc_placeholders_summary">Platzhalter: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Entfernt das Video aus deinem Profil, während die Wiedergabe pausiert ist</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Animierte Vorschau anzeigen</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Zeigt eine kurze animierte Vorschau des Videos anstelle seines Miniaturbilds an, sofern das Video eine besitzt
+
+Erfordert die Anmeldung mit deinem Discord-Konto"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Zeigt eine Schaltfläche an, die das Video in YouTube öffnet</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Zeigt die verstrichene und verbleibende Zeit des Videos an</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Doppeltippen zum Überspringen von Kapiteln deaktivieren</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Deaktiviert die Zwei-Finger-Doppeltipp-Geste zum Überspringen von Kapiteln, die versehentlich mit einem Finger ausgelöst werden kann</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">Doppeltipp-Suchblase deaktivieren</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">Deaktiviert die Blase mit den übersprungenen Sekunden, die nach einem Doppeltipp dem SeekBar-Handle folgt</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">Bietet 1440p- und 4K-Downloads an, selbst wenn YouTube entscheidet, dass dieses Gerät sie nicht abspielen kann</string>
@@ -327,7 +333,7 @@ Exportordner: %s"</string>
   <string name="morphe_video_bookmarks_library_button_title">Button „Alle Lesezeichen anzeigen“</string>
   <string name="morphe_video_bookmarks_library_button_summary">Tippen, um die Lesezeichen aller Videos anzuzeigen</string>
   <string name="morphe_video_bookmarks_library_title">Alle Lesezeichen</string>
-  <string name="morphe_video_bookmarks_library_summary">Lesezeichen aller Videos anzeigen, umbenennen und löschen</string>
+  <string name="morphe_video_bookmarks_library_summary">Zeigt die Lesezeichen aller Videos an. Halten Sie ein Lesezeichen gedrückt, um es umzubenennen oder zu löschen, oder ein Video, um alle dessen Lesezeichen zu löschen</string>
   <string name="morphe_video_bookmarks_title">Lesezeichen</string>
   <string name="morphe_video_bookmarks_search_hint">Videos und Lesezeichen suchen</string>
   <string name="morphe_video_bookmarks_empty">Noch keine Lesezeichen vorhanden. Tippe im Videoplayer auf den Lesezeichen-Button, um die aktuelle Zeit zu markieren</string>
@@ -336,6 +342,7 @@ Exportordner: %s"</string>
   <string name="morphe_video_bookmarks_already_added">Bereits Lesezeichen bei %s gesetzt</string>
   <string name="morphe_video_bookmarks_label_hint">Lesezeichen-Name</string>
   <string name="morphe_video_bookmarks_delete">Löschen</string>
+  <string name="morphe_video_bookmarks_delete_all_confirm">Alle Lesezeichen dieses Videos (%s) löschen?</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Warteschlange leeren</string>
   <string name="morphe_native_playlist_queue_cleared">Warteschlange gelöscht</string>
@@ -396,6 +403,8 @@ Info: Funktioniert möglicherweise nicht bei Livestreams"</string>
   <string name="morphe_play_all_button_type_entry_11">Nur Mitglieder-Shorts</string>
   <string name="morphe_play_all_button_type_entry_12">Nur Mitglieder-Live-Streams</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">Playlist-Panel-Position beibehalten</string>
+  <string name="morphe_keep_playlist_panel_position_summary">Die Playlist unter dem Player scrollt nicht, wenn Sie ein Video darin antippen</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">Snackbar zum Entfernen der Playlist ausblenden</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">Die Bestätigung wird nicht angezeigt, nachdem ein Video aus einer Playlist entfernt wurde</string>
   <string name="morphe_playlist_long_press_drag_title">Zum Neuordnen der Playlist-Videos lange drücken</string>
@@ -662,6 +671,8 @@ Um das zu beheben, aktiviere 'Video-Streams vortäuschen' und ändere den 'Stand
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears on videos uploaded by the logged-in user. -->
   <string name="morphe_hide_hype_button_title">Schaltfläche „Hype“ ausblenden</string>
+  <string name="morphe_hide_like_count_title">Like-Anzahl ausblenden</string>
+  <string name="morphe_hide_like_count_summary">Blendet die Anzahl der Likes aus, aber nicht die Like-Schaltfläche</string>
   <string name="morphe_hide_more_button_title">Schaltfläche „Mehr“ ausblenden</string>
   <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_promote_button_title">Schaltfläche „Video bewerben“ ausblenden</string>
@@ -697,6 +708,9 @@ Um das zu beheben, aktiviere 'Video-Streams vortäuschen' und ändere den 'Stand
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Schaltfläche „Startseite“ ausblenden</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">Du</string>
+  <string name="morphe_move_you_button_to_toolbar_title">„Du“-Button in die Symbolleiste verschieben</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">Zeigt den „Du“-Button in der Symbolleiste anstelle der Navigationsleiste an</string>
   <string name="morphe_hide_you_button_title">Schaltfläche „Du“ ausblenden</string>
   <string name="morphe_hide_you_button_user_dialog_message">"Dies blendet die Schaltfläche \"Du\" aus, die verwendet wird, um auf die Einstellungen zuzugreifen.
 
@@ -785,7 +799,9 @@ Um auf die Einstellungen zuzugreifen, aktivieren Sie den Einstellungen-Button ü
   <string name="morphe_player_top_buttons_background_summary">Zeigt auch den Hintergrund der Steuerungsschaltflächen hinter den Schaltflächen am oberen Rand des Players an, damit diese über einem hellen Video lesbar bleiben</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Glas-Hintergrund der Player-Steuerelemente</string>
-  <string name="morphe_glass_player_control_buttons_summary">Zeichnet den Hintergrund der Player-Steuerknöpfe, die Videozeit, die Vollbild-Schnellaktionen und die SponsorBlock-Überspringen-Schaltflächen als Milchglas. Erfordert Android 12 oder neuer</string>
+  <string name="morphe_glass_player_control_buttons_summary">Zeichnet den Hintergrund der Player-Steuerflächen, die Videozeit, die Vollbild-Quick-Actions, die SponsorBlock-Überspringen-Buttons und das Overlay der Swipe-Steuerung als Milchglas. Erfordert Android 12 oder neuer</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">Glas-Player-Steuerelemente Kante</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">Zeichnet die Lichtkante um das Glas der Player-Steuerelemente</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Farbtönung der Glas-Player-Steuerelemente</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">Keine Tönung</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">Blau</string>
@@ -826,8 +842,8 @@ Um auf die Einstellungen zuzugreifen, aktivieren Sie den Einstellungen-Button ü
 „Untertitel-Cookies“ müssen angegeben werden"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Untertitel</string>
-  <string name="morphe_captions_enabled_title">Morphe-Untertitel verwenden</string>
-  <string name="morphe_captions_enabled_summary">Deaktivieren, um die integrierten Untertitel- und Transkriptionssteuerungen von YouTube zu verwenden. Ihre Einstellungen werden gespeichert</string>
+  <string name="morphe_captions_enabled_title">Morphe-Untertitel-Funktionen aktivieren</string>
+  <string name="morphe_captions_enabled_summary">Deaktivieren, um alle von Morphe hinzugefügten Untertitel-Funktionen auszuschalten</string>
   <string name="morphe_captions_advanced_title">Erweitert</string>
   <string name="morphe_captions_advanced_summary">Cookie- und Transkriptoptionen</string>
   <string name="morphe_captions_languages_title">Sprache und Übersetzung</string>
@@ -988,6 +1004,8 @@ Die Suche sendet die Video-ID, nicht YouTube-Cookies oder Kontodaten. Untertitel
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Untertitel im Bild-im-Bild-Modus</string>
   <string name="morphe_captions_in_miniplayer_title">Untertitel im Miniplayer</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">Untertitel beim Ziehen im Vollbildmodus ausblenden</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">Im Vollbildmodus leicht nach unten ziehen, um die Untertitel auszublenden, bis Sie loslassen</string>
   <string name="morphe_captions_about_export_title">Transkript-Export</string>
   <string name="morphe_captions_about_export_summary">"Aktivieren Sie „Transkript kopieren“ unter Erweitert und öffnen Sie dann das Transkript-Panel des Videos. „Kopieren“ legt den Text in die Zwischenablage; „Exportieren“ speichert TXT, SRT oder WebVTT über den Android-Dokumentenauswähler.
 
@@ -1243,6 +1261,9 @@ Folgende Änderungen werden vorgenommen:
   <string name="morphe_queue_type_entry_2">Integrierte Warteschlange</string>
   <string name="morphe_queue_type_entry_3">Morphe-Warteschlange</string>
   <string name="morphe_queue_type_entry_4">Clientseitige Morphe-Warteschlange</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">Alte YouTube-Schriftart wiederherstellen</string>
+  <string name="morphe_restore_old_youtube_font_summary">Verwendet die vorherige YouTube-Schriftart anstelle der neuen YouTube Marquee-Schriftart</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Geräte-Layout</string>
   <string name="morphe_change_form_factor_ai_hint">Lass die App wie die Tablet-, TV- oder Auto-Version aussehen</string>
@@ -1305,6 +1326,8 @@ Automobil-Layout
   <string name="morphe_interface_ambient_colors_summary">Färbt den oberen Bereich der Home- und Kanalseiten mit einem sanften Leuchten basierend auf deren Thumbnails, Bannern oder Avataren</string>
   <string name="morphe_shorts_ambient_mode_title">Shorts Ambient-Modus</string>
   <string name="morphe_shorts_ambient_mode_summary">Füllt die dunklen Bereiche um Shorts mit einem sanften Leuchten in den Farben des Videos</string>
+  <string name="morphe_watch_page_ambient_colors_title">Ambient-Farben der Wiedergabeseite</string>
+  <string name="morphe_watch_page_ambient_colors_summary">Färbt die Wiedergabeseite unter dem Player mit einem sanften Leuchten des Video-Thumbnails, wenn der Ambient-Modus im Player-Menü deaktiviert ist. Deaktiviert den erweiterten Ambient-Modus</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Autoplay-Vorschau ausblenden</string>
   <string name="morphe_hide_autoplay_preview_summary">Verbirgt die Vorschau des nächsten Videos im Vollbildmodus, bevor die automatische Wiedergabe beginnt</string>
@@ -1592,6 +1615,8 @@ Schlüsselwörter können beliebige Texte sein, die in Videotiteln angezeigt wer
   <string name="morphe_hide_stats_hidden_24h_reset_title">Zähler der letzten 24 Stunden zurücksetzen?</string>
   <string name="morphe_hide_stats_hidden_all_title">Ausgeblendete Videos, insgesamt</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Zähler für den gesamten Zeitraum zurücksetzen?</string>
+  <string name="morphe_show_full_feed_titles_title">Vollständige Videotitel in Feeds anzeigen</string>
+  <string name="morphe_show_full_feed_titles_summary">Zeilenumbrüche bei langen Videotiteln in Feeds, Kanalvideos, Playlists, Abonnements und dem Wiedergabeverlauf</string>
   <string name="morphe_unwatched_videos_screen_title">Nicht angesehene Videos</string>
   <string name="morphe_unwatched_videos_screen_summary">Gesehene Videos filtern und festlegen, wo die Toolbar-Umschaltung angezeigt werden soll</string>
   <string name="morphe_hide_watched_videos_title">Gesehene Videos ausblenden</string>
@@ -1786,6 +1811,42 @@ Um das Menü anzuzeigen, ändere \"Video-Streams vortäuschen\" in einen beliebi
   <string name="morphe_disable_sign_in_to_tv_popup_title">Pop-up „Auf dem Fernseher anmelden“ deaktivieren</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Video-Zeitstempel ausblenden</string>
+  <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_settings_title">Flüssigglas</string>
+  <string name="morphe_liquid_glass_settings_summary">Zeichnet die Glas-Navigationsleiste, den Miniplayer, Menüs, Thumbnail-Badges sowie die Player- und Miniplayer-Buttons als Liquid Glass</string>
+  <string name="morphe_liquid_glass_badges_summary">Wendet Flüssigglas auf die Glas-Thumbnail-Badges an</string>
+  <string name="morphe_liquid_glass_badges_title">Thumbnail-Badges</string>
+  <string name="morphe_liquid_glass_menus_summary">Wendet Flüssigglas auf die Glas-Sheets, Menüs und Pop-ups an</string>
+  <string name="morphe_liquid_glass_menus_title">Menüs und Popups</string>
+  <string name="morphe_liquid_glass_miniplayer_summary">Wendet Liquid Glass auf den minimalistischen Glass-Miniplayer an</string>
+  <string name="morphe_liquid_glass_miniplayer_title">Miniplayer</string>
+  <string name="morphe_liquid_glass_navigation_bar_summary">Wendet Liquid Glass auf die Glass-Navigationsleiste an</string>
+  <string name="morphe_liquid_glass_navigation_bar_title">Navigationsleiste</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Wendet Flüssigglas auf die Glas-Player-Steuerelemente und die Miniplayer-Schaltflächen an, sofern die Glas-Player-Steuerelemente aktiviert sind</string>
+  <string name="morphe_liquid_glass_player_buttons_title">Player- und Miniplayer-Buttons</string>
+  <string name="morphe_liquid_glass_settings_summary_none">Ein, aber nirgendwo angewendet</string>
+  <string name="morphe_liquid_glass_settings_summary_off">Deaktiviert</string>
+  <string name="morphe_liquid_glass_settings_summary_on">Ein: %s</string>
+  <string name="morphe_liquid_glass_studio_detached_search_summary">Zeigt eine Suchschaltfläche in einem eigenen Glaskreis an</string>
+  <string name="morphe_liquid_glass_studio_detached_search_title">Abgetrennte Suchschaltfläche</string>
+  <string name="morphe_liquid_glass_studio_enabled_summary">Schaltet den Liquid-Glass-Effekt überall ein oder aus</string>
+  <string name="morphe_liquid_glass_studio_hint">Ziehen Sie die Vorschau oder tippen Sie auf die Registerkarten</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_summary">Halten und ziehen Sie mit einer angehobenen Glaslinse über die Registerkarten</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_title">Registerkarten halten und schieben</string>
+  <string name="morphe_liquid_glass_studio_note">Flüssigglas wird über der Glas-Navigationsleiste, dem Glas-Miniplayer, den Glas-Menüs, den Glas-Thumbnail-Badges und den Glas-Player-Steuerelementen gezeichnet. Aktiviere diese in ihren eigenen Einstellungen. Die Miniplayer-Schaltflächen nutzen die Einstellung der Glas-Player-Steuerelemente</string>
+  <string name="morphe_liquid_glass_studio_preview_dark">Dunkel</string>
+  <string name="morphe_liquid_glass_studio_preview_light">Hell</string>
+  <string name="morphe_liquid_glass_studio_preview_move">Bewegen</string>
+  <string name="morphe_liquid_glass_studio_preview_pause">Pause</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_home">Startseite</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">Abos</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_you">Du</string>
+  <string name="morphe_liquid_glass_studio_section_navigation_bar">Navigationsleiste</string>
+  <string name="morphe_liquid_glass_studio_section_where">Wo man es einsetzt</string>
+  <string name="morphe_liquid_glass_studio_tint_summary">Fügt eine weiche Ebene hinzu, damit Symbole und Text über hellem Inhalt leicht lesbar bleiben</string>
+  <string name="morphe_liquid_glass_studio_tint_title">Tönung</string>
+  <string name="morphe_liquid_glass_studio_title">Flüssigglas</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Live-Chat-Übersetzung</string>
   <string name="morphe_live_chat_translate_screen_summary">Live-Chat- und Live-Chat-Wiedergabenachrichten übersetzen</string>
@@ -2034,6 +2095,34 @@ Um das Menü anzuzeigen, ändere \"Video-Streams vortäuschen\" in einen beliebi
   <string name="morphe_shorts_autoplay_flyout_title_on">Shorts automatisch abspielen · Ein</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">Shorts-Symbolstil</string>
+  <string name="morphe_shorts_like_photo_title">Shorts-Like-Herz</string>
+  <string name="morphe_shorts_like_photo_summary">Wähle eine PNG-Datei oder ein Foto aus, um das Like-Herz in Shorts zu füllen</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_summary">Füllt auch das große Herz, das beim Doppeltippen auf ein Short angezeigt wird</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_title">Das große Herz ebenfalls füllen</string>
+  <string name="morphe_shorts_like_photo_studio_change">Foto ändern</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_summary">Ersetzt das Like-Herz nur bei Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_title">Auf Shorts anzeigen</string>
+  <string name="morphe_shorts_like_photo_studio_heart_fill">Herzfüllung</string>
+  <string name="morphe_shorts_like_photo_studio_hint">Tippe auf das Herz zum Testen</string>
+  <string name="morphe_shorts_like_photo_studio_original">Original-PNG</string>
+  <string name="morphe_shorts_like_photo_studio_pick">Foto oder PNG auswählen</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_custom">Mit Foto geliked. Zum Aufheben tippen</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">Geliked. Wähle unten ein Foto aus</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_off">Geliked. Das Foto ist deaktiviert</string>
+  <string name="morphe_shorts_like_photo_studio_preview_unliked">Nicht geliked. Zum Liken tippen</string>
+  <string name="morphe_shorts_like_photo_studio_rim_summary">Fügt eine dünne Außenlinie um die Herz-Füllfotos hinzu</string>
+  <string name="morphe_shorts_like_photo_studio_rim_title">Dünner weißer Rand</string>
+  <string name="morphe_shorts_like_photo_studio_section_options">Optionen</string>
+  <string name="morphe_shorts_like_photo_studio_section_shape">Füllform</string>
+  <string name="morphe_shorts_like_photo_studio_size_summary">Ein größeres Foto bedeckt die roten Ränder vollständig</string>
+  <string name="morphe_shorts_like_photo_studio_size_title">Fotogröße</string>
+  <string name="morphe_shorts_like_photo_studio_title">Shorts-Like-Herz</string>
+  <string name="morphe_shorts_like_photo_summary_heart_fill">Herzfüllung, nur bei Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_no_photo">Wählen Sie eine PNG-Datei oder ein Foto aus, um das Like-Herz bei Shorts zu füllen</string>
+  <string name="morphe_shorts_like_photo_summary_off">Aus. Foto gespeichert</string>
+  <string name="morphe_shorts_like_photo_summary_original">Original-PNG, nur bei Shorts</string>
+  <string name="morphe_shorts_like_photo_toast_invalid">Dieses Bild konnte nicht geladen werden</string>
+  <string name="morphe_shorts_like_photo_toast_updated">Herz bei Shorts-Like aktualisiert</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">Scrolling im Inkognito-Modus aktivieren</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Shorts ansehen, ohne sie zum Wiedergabeverlauf hinzuzufügen</string>
@@ -2045,6 +2134,19 @@ Um das Menü anzuzeigen, ändere \"Video-Streams vortäuschen\" in einen beliebi
   <string name="morphe_shorts_player_type_regular_player">Normaler Player</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Normaler Player im Vollbildmodus</string>
   <string name="morphe_shorts_player_type_shorts">Shorts-Player</string>
+  <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
+  <string name="morphe_shorts_seekbar_position_title">Shorts-Zeitleiste</string>
+  <string name="morphe_shorts_seekbar_position_summary">Verschieben Sie die Zeitleiste des Shorts-Players und ändern Sie dessen Seitenränder</string>
+  <string name="morphe_shorts_seekbar_position_summary_default">Standardposition</string>
+  <string name="morphe_shorts_seekbar_position_summary_height">Höhe %s%%</string>
+  <string name="morphe_shorts_seekbar_studio_height_summary">Verschiebe den Suchbalken von unten (0%%) nach oben (100%%)</string>
+  <string name="morphe_shorts_seekbar_studio_height_title">Höhe</string>
+  <string name="morphe_shorts_seekbar_studio_note">Tippe in die obige Vorschau und ziehe den Suchbalken an die gewünschte Höhe</string>
+  <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (ca. %2$s dp)</string>
+  <string name="morphe_shorts_seekbar_studio_section_position">Position</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_summary">Hält die Enden des Suchbalkens von abgerundeten Bildschirmecken fern. 0 beibehält den Standardabstand</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_title">Seitenabstand</string>
+  <string name="morphe_shorts_seekbar_studio_title">Shorts-Zeitleiste</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
   <string name="morphe_snackbar_screen_summary">Snackbar ausblenden oder deren Farben und Form ändern</string>
@@ -2428,7 +2530,7 @@ Die Videowiedergabe mit AV1 kann stottern oder Bilder überspringen"</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_title">Anzeigen-Whitelist im Flyout-Menü</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_summary">Fügt ein Flyout-Element hinzu, das Anzeigen auf dem Kanal dieses Videos abspielen lässt.</string>
   <!-- "Spoof video streams" must use the same translation as morphe_spoof_video_streams_screen_title -->
-  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Für diese Funktion kann es erforderlich sein, PotHelper zu verwenden oder \"Video-Streams vortäuschen\" auf TV- oder Android VR-Anmeldung zu ändern</string>
+  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Für diese Funktion kann es erforderlich sein, \"Morphe MicroG stream spoofing\" zu verwenden oder \"Video-Streams vortäuschen\" auf TV oder Android VR-Anmeldung zu ändern</string>
   <string name="morphe_playback_speed_channel_whitelist_title">Kanal-Geschwindigkeits-Whitelist</string>
   <string name="morphe_playback_speed_channel_whitelist_summary">Videos von Kanälen auf der Whitelist werden immer mit 1,0-facher Geschwindigkeit abgespielt.</string>
   <string name="morphe_playback_speed_channel_whitelist_flyout_add">Kanal zur Geschwindigkeits-Whitelist hinzufügen</string>
@@ -2757,6 +2859,7 @@ Tippe hier, um OpenRouter.ai zu öffnen"</string>
   <string name="morphe_vot_voice_gender_female_multilingual">Mehrsprachig weiblich</string>
   <string name="morphe_vot_voice_gender_male">Männlich</string>
   <string name="morphe_vot_voice_gender_male_multilingual">Mehrsprachig männlich</string>
+  <string name="morphe_vot_voice_unavailable">Stimme %1$s reagiert nicht, verwende %2$s</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">Alle Einstellungen</string>
   <string name="morphe_clear_all">Alles löschen</string>

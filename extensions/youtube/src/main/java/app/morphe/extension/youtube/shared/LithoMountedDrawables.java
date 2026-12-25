@@ -131,7 +131,7 @@ public final class LithoMountedDrawables {
                 if (Modifier.isStatic(field.getModifiers()) || field.getType().isPrimitive()) {
                     continue;
                 }
-                final Object fieldValue;
+                Object fieldValue;
                 try {
                     field.setAccessible(true);
                     fieldValue = field.get(value);
@@ -190,7 +190,7 @@ public final class LithoMountedDrawables {
         if (!field.getDeclaringClass().isInstance(value)) {
             return;
         }
-        final Object fieldValue;
+        Object fieldValue;
         try {
             fieldValue = field.get(value);
         } catch (Exception ex) {

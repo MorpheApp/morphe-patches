@@ -76,8 +76,8 @@ final class PcmConverter {
             previousRight = 0;
         }
 
-        final float[] left = new float[frames];
-        final float[] right = new float[frames];
+        float[] left = new float[frames];
+        float[] right = new float[frames];
         for (int i = 0; i < frames; i++) {
             left[i] = readSample(input, encoding);
             right[i] = (channelCount == 2) ? readSample(input, encoding) : left[i];
@@ -86,7 +86,7 @@ final class PcmConverter {
         // Linear interpolation, continued from the last frame of the previous buffer.
         final double step = (double) inputSampleRate / OUTPUT_SAMPLE_RATE;
         final int maxOutputFrames = (int) ((frames - position) / step) + 1;
-        final ByteBuffer output = ByteBuffer.allocate(maxOutputFrames * OUTPUT_BYTES_PER_FRAME)
+        ByteBuffer output = ByteBuffer.allocate(maxOutputFrames * OUTPUT_BYTES_PER_FRAME)
                 .order(ByteOrder.LITTLE_ENDIAN);
 
         while (position < frames - 1 && output.remaining() >= OUTPUT_BYTES_PER_FRAME) {

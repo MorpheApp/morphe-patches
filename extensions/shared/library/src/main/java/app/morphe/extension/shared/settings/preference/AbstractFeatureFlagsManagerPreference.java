@@ -164,14 +164,6 @@ public abstract class AbstractFeatureFlagsManagerPreference<K extends Comparable
         });
     }
 
-    public AbstractFeatureFlagsManagerPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public AbstractFeatureFlagsManagerPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
     public AbstractFeatureFlagsManagerPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
     }
@@ -399,7 +391,7 @@ public abstract class AbstractFeatureFlagsManagerPreference<K extends Comparable
         list.setOverScrollMode(View.OVER_SCROLL_NEVER);
         list.setBackground(CustomDialog.createCardBackground());
 
-        final ListViewSelectionState state = new ListViewSelectionState();
+        ListViewSelectionState state = new ListViewSelectionState();
 
         list.setOnItemClickListener((parent, view, position, id) -> {
             if (!state.isRangeSelecting) {
@@ -928,10 +920,8 @@ public abstract class AbstractFeatureFlagsManagerPreference<K extends Comparable
         @Override
         public void setChecked(boolean checked) {
             this.checked = checked;
-            int color = ThemeUtils.getAppForegroundColor();
-            int alpha = 0x33;
             background.getPaint().setColor(checked
-                    ? (alpha << 24) | (color & 0x00FFFFFF)
+                    ? Utils.withAlpha(ThemeUtils.getAppForegroundColor(), 0x33)
                     : Color.TRANSPARENT);
             invalidate();
         }

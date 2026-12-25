@@ -14,7 +14,7 @@
  * before installing it. It uses the isolated package `app.morphe.jam.next.music`, so it can coexist
  * with a normal installation.
  *
- * The task applies Jam, GmsCore support, Hide ads, Lyrics, Miniplayer previous and next buttons,
+ * The task applies Jam, MicroG support, Hide ads, Lyrics, Miniplayer previous and next buttons,
  * and background playback, including dependencies. Patch failures and SDK DEX/hierarchy
  * verification failures abort the build. Without jamOutput it validates without assembling.
  *
@@ -33,7 +33,7 @@ import app.morphe.patches.music.ad.hideAdsPatch
 import app.morphe.patches.music.layout.lyrics.lyricsPatch
 import app.morphe.patches.music.layout.miniplayer.miniplayerPreviousNextButtonsPatch
 import app.morphe.patches.music.misc.backgroundplayback.backgroundPlaybackPatch
-import app.morphe.patches.music.misc.gms.gmsCoreSupportPatch
+import app.morphe.patches.music.misc.gms.microGSupportPatch
 import kotlinx.coroutines.runBlocking
 import java.io.File
 import java.nio.file.Files
@@ -53,7 +53,7 @@ fun main(arguments: Array<String>) {
 
     val selectedPatches =
         setOf(
-            gmsCoreSupportPatch,
+            microGSupportPatch,
             hideAdsPatch,
             jamQueueSharingPatch,
             lyricsPatch,

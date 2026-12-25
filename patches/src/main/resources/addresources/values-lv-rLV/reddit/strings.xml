@@ -377,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">Slēpt sadaļu \"Citi meklē arī\"</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Slēpj sadaļu \"Citi meklē arī\" no meklēšanas rezultātiem</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">Slēpt pielagtos ierakstus</string>
+  <string name="morphe_hide_pinned_posts_summary">Slēpj pielagtos ierakstus subredditu plūsmēs</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">Video atskaņošanas ātrums</string>
   <string name="morphe_video_playback_speed_controls_summary">Pievieno Reddit atskaņošanas ātruma kontrolierus (no 0,5× līdz 2×) piln ekranā esošajam video plejerim</string>
@@ -401,6 +404,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_feed_post_subreddit_icon_summary">Slēpj subreddit ikonu ierakstu galvenajā daļā plūsmēs</string>
   <string name="morphe_hide_feed_post_mod_badge_title">Slēpt moderatora aplcīmēs plūsmēs</string>
   <string name="morphe_hide_feed_post_mod_badge_summary">Slēpj moderatoru un administratoru aplcīmes ierakstu galvenajā daļā plūsmēs</string>
+  <string name="morphe_hide_feed_post_menu_button_title">Slēpt izvēlnes pogas plūsmās</string>
+  <string name="morphe_hide_feed_post_menu_button_summary">Slēpj ierakstu izvēlnes pogu (trīs punktus) plūsmās. Atvērtajos ierakstos izvēlnes poga joprojām ir redzama</string>
   <string name="morphe_hide_feed_post_header_title">Slēpt ieraksta galveni subredditu plūdumos</string>
   <string name="morphe_hide_feed_post_header_summary">Slēpj visu galveni, ieskaitot izvēlnes pogu, ierakstiem, kas rāda autoru, piemēram, subredditu plūdumos</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
@@ -454,6 +459,9 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Atslēgt ekrānuzņēmuma uznirstošo logu</string>
   <string name="morphe_disable_screenshot_popup_summary">Atslēgt uznirstošo logu, kas parādās, veicot ekrānuzņēmumu</string>
+  <!-- layout.search.hideSearchBarLogoPatch -->
+  <string name="morphe_hide_search_bar_logo_title">Slēpt meklēšanas joslas logo</string>
+  <string name="morphe_hide_search_bar_logo_summary">Slēpj Reddit logo meklēšanas joslā</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Rādīt pielāgotās plūdi savā rindā</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Pārvieto pielāgotās plūdi no kopienām savā rindā virs izlēktajiem</string>
@@ -469,6 +477,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">Slēpt Reddit Pro plauktu</string>
   <string name="morphe_hide_resources_shelf_title">Slēpt sadaļu \"Resursi\"</string>
   <string name="morphe_hide_start_a_community_shelf_title">Slēpt plauktu \"Izveido kopienu\"</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">Nesen apmeklēto kopienu limits</string>
+  <string name="morphe_recently_visited_limit_summary">Izvēlieties, cik kopienas saglabāt (%1$s–%2$s). Ja samazināsiet limitu, Reddit izdzēs vecākos ierakstus nākamreiz, kad apmeklēsiet kopienu</string>
+  <string name="morphe_recently_visited_limit_invalid">Ievadiet vesalo skaitli no %1$s līdz %2$s</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Rādīt Morphe iestatījumus</string>
   <string name="morphe_settings_in_sidebar_summary">Rāda Morphe iestatījumus sānu paneļa augšpusē</string>

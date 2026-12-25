@@ -249,7 +249,7 @@ final class GlassNavigationBarBlur {
                     0, 0, 0, 1, 0
             }));
         }
-        final RenderEffect colorEffect = RenderEffect.createColorFilterEffect(new ColorMatrixColorFilter(colors));
+        RenderEffect colorEffect = RenderEffect.createColorFilterEffect(new ColorMatrixColorFilter(colors));
         // A blur effect without a radius cannot be created. The bar is then not frosted,
         // but the settings preview can still load this class.
         return radiusPx > 0

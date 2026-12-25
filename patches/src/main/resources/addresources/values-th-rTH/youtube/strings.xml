@@ -143,11 +143,17 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_button_label_summary">ข้อความของปุ่มที่ใช้เปิดวิดีโอ</string>
   <string name="morphe_discord_rpc_placeholders_summary">ตัวสำรอง: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">นำวิดีโอออกจากโปรไฟล์ของคุณขณะที่หยุดการเล่นชั่วคราว</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">แสดงตัวอย่างแบบเคลื่อนไหว</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"แสดงตัวอย่างแบบเคลื่อนไหวสั้นๆ ของวิดีโอแทนภาพขนาดย่อ หากวิดีโอมีภาพขนาดย่อ
+
+ต้องเข้าสู่ระบบด้วยบัญชี Discord ของคุณ"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">แสดงปุ่มสำหรับเปิดวิดีโอใน YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">แสดงเวลาที่ผ่านไปและเวลาที่เหลือของวิดีโอ</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">ปิดใช้งานการข้ามส่วนเนื้อหาโดยการแตะสองครั้ง</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">ปิดใช้งานท่าทางแตะสองครั้งด้วยสองนิ้วที่ข้ามส่วนเนื้อหา ซึ่งอาจถูกเรียกใช้งานโดยไม่ได้ตั้งใจด้วยนิ้วเดียว</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">ปิดใช้งานแถบแสดงการเลื่อนแบบแตะสองครั้ง</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">ปิดใช้งานแถบแสดงวินาทีที่ข้ามซึ่งจะปรากฏตามหลังปุ่มเลื่อนแถบเวลาหลังจากแตะสองครั้ง</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">ให้ดาวน์โหลดแบบ 1440p และ 4K ได้ แม้ว่า YouTube จะตัดสินว่าอุปกรณ์นี้ไม่สามารถเล่นได้</string>
@@ -327,7 +333,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_bookmarks_library_button_title">แสดงปุ่มบุ๊กมาร์กทั้งหมด</string>
   <string name="morphe_video_bookmarks_library_button_summary">แตะเพื่อแสดงบุ๊กมาร์กของวิดีโอทั้งหมด</string>
   <string name="morphe_video_bookmarks_library_title">บุ๊กมาร์กทั้งหมด</string>
-  <string name="morphe_video_bookmarks_library_summary">แสดง เปลี่ยนชื่อ และลบบุ๊กมาร์กของวิดีโอทั้งหมด</string>
+  <string name="morphe_video_bookmarks_library_summary">แสดงบุ๊กมาร์กของวิดีโอทั้งหมด แตะค้างไว้ที่บุ๊กมาร์กเพื่อเปลี่ยนชื่อหรือลบ หรือแตะค้างไว้ที่วิดีโอเพื่อลบบุ๊กมาร์กทั้งหมดของวิดีโอนั้น</string>
   <string name="morphe_video_bookmarks_title">บุ๊กมาร์ก</string>
   <string name="morphe_video_bookmarks_search_hint">ค้นหาวิดีโอและบุ๊กมาร์ก</string>
   <string name="morphe_video_bookmarks_empty">ยังไม่มีบุ๊กมาร์ก แตะปุ่มบุ๊กมาร์กในเครื่องเล่นวิดีโอเพื่อบุ๊กมาร์กเวลาปัจจุบัน</string>
@@ -336,6 +342,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_bookmarks_already_added">มีการคั่นหน้าไว้แล้วที่ %s</string>
   <string name="morphe_video_bookmarks_label_hint">ชื่อที่คั่นหน้า</string>
   <string name="morphe_video_bookmarks_delete">ลบ</string>
+  <string name="morphe_video_bookmarks_delete_all_confirm">ลบบุ๊กมาร์กทั้งหมดของวิดีโอนี้ (%s) หรือไม่?</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">ล้างคิว</string>
   <string name="morphe_native_playlist_queue_cleared">ล้างคิวแล้ว</string>
@@ -396,6 +403,8 @@ Second \"item\" text"</string>
   <string name="morphe_play_all_button_type_entry_11">Shorts เฉพาะสมาชิกเท่านั้น</string>
   <string name="morphe_play_all_button_type_entry_12">สตรีมสดเฉพาะสมาชิกเท่านั้น</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">คงตำแหน่งแผงเพลย์ลิสต์</string>
+  <string name="morphe_keep_playlist_panel_position_summary">เพลย์ลิสต์ใต้เครื่องเล่นจะไม่เลื่อนเมื่อคุณแตะวิดีโอในนั้น</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">ซ่อนแถบแจ้งเตือนชั่วคราวการนำออกจากเพลย์ลิสต์</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">จะไม่มีการแสดงการยืนยันหลังจากนำวิดีโอออกจากเพลย์ลิสต์</string>
   <string name="morphe_playlist_long_press_drag_title">กดค้างไว้เพื่อจัดลำดับวิดีโอในเพลย์ลิสต์ใหม่</string>
@@ -662,6 +671,8 @@ Second \"item\" text"</string>
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears on videos uploaded by the logged-in user. -->
   <string name="morphe_hide_hype_button_title">ซ่อนปุ่มไฮป์</string>
+  <string name="morphe_hide_like_count_title">ซ่อนจำนวนการกดถูกใจ</string>
+  <string name="morphe_hide_like_count_summary">ซ่อนจำนวนการกดถูกใจ แต่ไม่ซ่อนปุ่มถูกใจ</string>
   <string name="morphe_hide_more_button_title">ซ่อนปุ่มเพิ่มเติม</string>
   <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_promote_button_title">ซ่อนปุ่มโปรโมต</string>
@@ -697,6 +708,9 @@ Second \"item\" text"</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">ซ่อนปุ่มหน้าแรก</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">คุณ</string>
+  <string name="morphe_move_you_button_to_toolbar_title">ย้ายปุ่ม \"คุณ\" ไปยังแถบเครื่องมือ</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">แสดงปุ่ม \"คุณ\" ในแถบเครื่องมือแทนที่แถบการนำทาง</string>
   <string name="morphe_hide_you_button_title">ซ่อนปุ่มคุณ</string>
   <string name="morphe_hide_you_button_user_dialog_message">"สิ่งนี้จะซ่อนปุ่ม 'คุณ' ซึ่งใช้สำหรับเข้าถึงการตั้งค่า
 
@@ -785,7 +799,9 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">แสดงพื้นหลังของปุ่มควบคุมที่อยู่ด้านหลังปุ่มที่ด้านบนของเครื่องเล่นด้วย เพื่อให้ปุ่มเหล่านั้นยังคงอ่านออกได้เมื่ออยู่บนวิดีโอที่มีความสว่าง</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">พื้นหลังส่วนควบคุมเครื่องเล่นแบบกระจก</string>
-  <string name="morphe_glass_player_control_buttons_summary">วาดพื้นหลังของปุ่มควบคุมเครื่องเล่น, เวลาของวิดีโอ, การดำเนินการด่วนแบบเต็มจอ และปุ่มข้ามของ SponsorBlock ให้เป็นแบบกระจกฝ้า ต้องใช้ Android 12 หรือเวอร์ชันที่ใหม่กว่า</string>
+  <string name="morphe_glass_player_control_buttons_summary">วาดพื้นหลังของปุ่มควบคุมผู้เล่น, เวลาของวิดีโอ, การดำเนินการด่วนแบบเต็มหน้าจอ, ปุ่มข้ามของ SponsorBlock และเลเยอร์ควบคุมการปัดเป็นแบบกระจกฝ้า ต้องใช้ Android 12 หรือเวอร์ชันที่ใหม่กว่า</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">ขอบปุ่มควบคุมเครื่องเล่นแบบ Glass</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">วาดขอบแสงรอบๆ ส่วน Glass ของปุ่มควบคุมเครื่องเล่น</string>
   <string name="morphe_glass_player_control_buttons_tint_title">สีแต้มส่วนควบคุมเครื่องเล่นแบบกระจก</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">ไม่มีสีแต้ม</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">สีน้ำเงิน</string>
@@ -826,8 +842,8 @@ Second \"item\" text"</string>
 ต้องระบุ 'คุกกี้คำบรรยาย'"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">คำบรรยาย</string>
-  <string name="morphe_captions_enabled_title">ใช้คำบรรยายของ Morphe</string>
-  <string name="morphe_captions_enabled_summary">ปิดเพื่อใช้การควบคุมคำบรรยายและคำถอดความในตัวของ YouTube การตั้งค่าของคุณจะถูกบันทึกไว้</string>
+  <string name="morphe_captions_enabled_title">เปิดใช้งานคุณสมบัติคำบรรยายของ Morphe</string>
+  <string name="morphe_captions_enabled_summary">ปิดเพื่อยกเลิกการใช้งานคุณสมบัติคำบรรยายทั้งหมดที่เพิ่มโดย Morphe</string>
   <string name="morphe_captions_advanced_title">ขั้นสูง</string>
   <string name="morphe_captions_advanced_summary">ตัวเลือกคุกกี้และคำถอดความ</string>
   <string name="morphe_captions_languages_title">ภาษาและการแปล</string>
@@ -988,6 +1004,8 @@ Second \"item\" text"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">คำบรรยายในโหมดภาพซ้อนภาพ</string>
   <string name="morphe_captions_in_miniplayer_title">คำบรรยายในเครื่องเล่นขนาดเล็ก</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">ซ่อนคำบรรยายเมื่อลากในโหมดเต็มหน้าจอ</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">ดึงลงเล็กน้อยในโหมดเต็มหน้าจอเพื่อซ่อนคำบรรยายจนกว่าคุณจะปล่อย</string>
   <string name="morphe_captions_about_export_title">การส่งออกคำถอดความ</string>
   <string name="morphe_captions_about_export_summary">"เปิดใช้งาน \"คัดลอกคำถอดความ\" ในส่วนขั้นสูง จากนั้นเปิดแผงคำถอดความของวิดีโอ การคัดลอกจะนำข้อความไปวางในคลิปบอร์ด ส่วนการส่งออกจะบันทึกเป็นไฟล์ TXT, SRT หรือ WebVTT โดยใช้ตัวเลือกเอกสารของ Android
 
@@ -1243,6 +1261,9 @@ Second \"item\" text"</string>
   <string name="morphe_queue_type_entry_2">คิวแบบเนทีฟ</string>
   <string name="morphe_queue_type_entry_3">คิว Morphe</string>
   <string name="morphe_queue_type_entry_4">คิว Morphe ฝั่งไคลเอนต์</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">กู้คืนแบบอักษร YouTube แบบเก่า</string>
+  <string name="morphe_restore_old_youtube_font_summary">ใช้แบบอักษร YouTube ก่อนหน้าแทนที่แบบอักษร YouTube Marquee แบบใหม่</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">รูปแบบอุปกรณ์</string>
   <string name="morphe_change_form_factor_ai_hint">ทำให้แอปมีลักษณะเหมือนเวอร์ชันแท็บเล็ต ทีวี หรือรถยนต์</string>
@@ -1305,6 +1326,8 @@ Second \"item\" text"</string>
   <string name="morphe_interface_ambient_colors_summary">เติมสีส่วนบนของหน้าแรกและหน้าช่องด้วยแสงเรืองรองที่นุ่มนวลจากภาพขนาดย่อ แบนเนอร์ หรือรูปโปรไฟล์</string>
   <string name="morphe_shorts_ambient_mode_title">โหมดพักผ่อนของ Shorts</string>
   <string name="morphe_shorts_ambient_mode_summary">เติมพื้นที่ส่วนมืดรอบๆ Shorts ด้วยแสงเรืองรองที่นุ่มนวลตามสีของวิดีโอ</string>
+  <string name="morphe_watch_page_ambient_colors_title">สีรอบข้างของหน้าการดู</string>
+  <string name="morphe_watch_page_ambient_colors_summary">ใส่สีหน้าการดูใต้เครื่องเล่นด้วยแสงเรืองนุ่มนวลจากภาพขนาดย่อของวิดีโอ ในขณะที่โหมด Ambient ปิดอยู่ในเมนูเครื่องเล่น และจะปิดโหมด Ambient แบบปรับปรุง</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">ซ่อนตัวอย่างเล่นอัตโนมัติ</string>
   <string name="morphe_hide_autoplay_preview_summary">ซ่อนภาพตัวอย่างวิดีโอที่จะเล่นถัดไปขณะเล่นเต็มหน้าจอก่อนเริ่มเล่นอัตโนมัติ</string>
@@ -1592,6 +1615,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_stats_hidden_24h_reset_title">รีเซ็ตตัวนับ 24 ชั่วโมงที่ผ่านมา?</string>
   <string name="morphe_hide_stats_hidden_all_title">วิดีโอที่ซ่อนไว้, ตลอดเวลา</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">รีเซ็ตตัวนับเวลาทั้งหมดหรือไม่?</string>
+  <string name="morphe_show_full_feed_titles_title">แสดงชื่อวิดีโอแบบเต็มในฟีด</string>
+  <string name="morphe_show_full_feed_titles_summary">ตัดขึ้นบรรทัดใหม่สำหรับชื่อวิดีโอที่ยาวในฟีด, วิดีโอในช่อง, เพลย์ลิสต์, การติดตาม และประวัติการดู</string>
   <string name="morphe_unwatched_videos_screen_title">วิดีโอที่ยังไม่ได้ดู</string>
   <string name="morphe_unwatched_videos_screen_summary">กรองวิดีโอที่ดูแล้ว และเลือกตำแหน่งที่จะแสดงปุ่มสลับแถบเครื่องมือ</string>
   <string name="morphe_hide_watched_videos_title">ซ่อนวิดีโอที่ดูแล้ว</string>
@@ -1786,6 +1811,42 @@ Second \"item\" text"</string>
   <string name="morphe_disable_sign_in_to_tv_popup_title">ปิดใช้งานป๊อปอัปเข้าสู่ระบบไปยังทีวี</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">ซ่อนเวลาของวิดีโอ</string>
+  <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_settings_title">กระจกเหลว</string>
+  <string name="morphe_liquid_glass_settings_summary">วาดแถบการนำทางแบบกระจก เครื่องเล่นขนาดเล็ก เมนู ป้ายกำกับรูปขนาดย่อ รวมถึงปุ่มเครื่องเล่นและปุ่มเครื่องเล่นขนาดเล็กให้เป็นแบบ liquid glass</string>
+  <string name="morphe_liquid_glass_badges_summary">ใช้เอฟเฟกต์กระจกเหลวกับป้ายกำกับภาพตัวอย่างแบบกระจก</string>
+  <string name="morphe_liquid_glass_badges_title">ป้ายกำกับภาพตัวอย่าง</string>
+  <string name="morphe_liquid_glass_menus_summary">ใช้เอฟเฟกต์กระจกเหลวกับแผ่นกระจก, เมนู และหน้าต่างป๊อปอัป</string>
+  <string name="morphe_liquid_glass_menus_title">เมนูและป๊อปอัป</string>
+  <string name="morphe_liquid_glass_miniplayer_summary">ใช้ liquid glass กับมินิเพลเยอร์แบบมินิมอลที่เป็นกระจก</string>
+  <string name="morphe_liquid_glass_miniplayer_title">มินิเพลเยอร์</string>
+  <string name="morphe_liquid_glass_navigation_bar_summary">ใช้ liquid glass กับแถบนำทางที่เป็นกระจก</string>
+  <string name="morphe_liquid_glass_navigation_bar_title">แถบนำทาง</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">ใช้ Liquid glass กับปุ่มควบคุมเครื่องเล่นแบบโปร่งแสง และปุ่มมินิเพลเยอร์หากเปิดใช้งานปุ่มควบคุมเครื่องเล่นแบบโปร่งแสง</string>
+  <string name="morphe_liquid_glass_player_buttons_title">ปุ่มเครื่องเล่นและปุ่มเครื่องเล่นขนาดเล็ก</string>
+  <string name="morphe_liquid_glass_settings_summary_none">เปิดอยู่ แต่ไม่ได้นำไปใช้ที่ใดเลย</string>
+  <string name="morphe_liquid_glass_settings_summary_off">ปิด</string>
+  <string name="morphe_liquid_glass_settings_summary_on">เปิด: %s</string>
+  <string name="morphe_liquid_glass_studio_detached_search_summary">แสดงปุ่มค้นหาในวงกลมกระจกของตัวเอง</string>
+  <string name="morphe_liquid_glass_studio_detached_search_title">ปุ่มค้นหาแบบแยกส่วน</string>
+  <string name="morphe_liquid_glass_studio_enabled_summary">เปิดหรือปิดเอฟเฟกต์กระจกเหลวในทุกที่</string>
+  <string name="morphe_liquid_glass_studio_hint">ลากพรีวิวหรือแตะที่แท็บ</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_summary">กดค้างแล้วลากผ่านแท็บต่างๆ ด้วยเลนส์กระจกยกสูง</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_title">กดค้างและเลื่อนแท็บ</string>
+  <string name="morphe_liquid_glass_studio_note">Liquid glass จะถูกวาดทับบนแถบนำทางแบบโปร่งแสง, มินิเพลเยอร์แบบโปร่งแสง, เมนูแบบโปร่งแสง, ป้ายชื่อรูปขนาดย่อแบบโปร่งแสง และปุ่มควบคุมเครื่องเล่นแบบโปร่งแสง โปรดเปิดใช้งานสิ่งเหล่านี้ในการตั้งค่าของแต่ละส่วน ปุ่มมินิเพลเยอร์จะใช้การตั้งค่าของปุ่มควบคุมเครื่องเล่นแบบโปร่งแสง</string>
+  <string name="morphe_liquid_glass_studio_preview_dark">มืด</string>
+  <string name="morphe_liquid_glass_studio_preview_light">สว่าง</string>
+  <string name="morphe_liquid_glass_studio_preview_move">ย้าย</string>
+  <string name="morphe_liquid_glass_studio_preview_pause">หยุดชั่วคราว</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_home">หน้าแรก</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">การติดตาม</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_you">คุณ</string>
+  <string name="morphe_liquid_glass_studio_section_navigation_bar">แถบนำทาง</string>
+  <string name="morphe_liquid_glass_studio_section_where">ตำแหน่งที่ใช้งาน</string>
+  <string name="morphe_liquid_glass_studio_tint_summary">เพิ่มเลเยอร์แบบซอฟต์เพื่อให้ไอคอนและข้อความอ่านง่ายขึ้นเมื่ออยู่บนเนื้อหาที่มีความสว่าง</string>
+  <string name="morphe_liquid_glass_studio_tint_title">การย้อมสี</string>
+  <string name="morphe_liquid_glass_studio_title">กระจกเหลว</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">การแปลแชทสด</string>
   <string name="morphe_live_chat_translate_screen_summary">แปลข้อความแชทสดและข้อความรีเพลย์แชทสด</string>
@@ -2034,6 +2095,34 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_autoplay_flyout_title_on">เล่น Shorts อัตโนมัติ · เปิด</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">สไตล์ไอคอน Shorts</string>
+  <string name="morphe_shorts_like_photo_title">หัวใจที่ถูกใจใน Shorts</string>
+  <string name="morphe_shorts_like_photo_summary">เลือกไฟล์ PNG หรือรูปภาพเพื่อเติมในรูปหัวใจที่ถูกใจบน Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_summary">เติมในรูปหัวใจดวงใหญ่ที่แสดงขึ้นเมื่อแตะ Short สองครั้งด้วย</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_title">เติมในรูปหัวใจดวงใหญ่ด้วย</string>
+  <string name="morphe_shorts_like_photo_studio_change">เปลี่ยนรูปภาพ</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_summary">เปลี่ยนรูปหัวใจที่กดถูกใจเฉพาะใน Shorts เท่านั้น</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_title">แสดงใน Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_heart_fill">การเติมสีหัวใจ</string>
+  <string name="morphe_shorts_like_photo_studio_hint">แตะที่รูปหัวใจเพื่อทดสอบ</string>
+  <string name="morphe_shorts_like_photo_studio_original">PNG ต้นฉบับ</string>
+  <string name="morphe_shorts_like_photo_studio_pick">เลือกรูปภาพหรือ PNG</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_custom">กดไลก์ด้วยรูปภาพ แตะเพื่อเลิกไลก์</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">กดไลก์แล้ว เลือกรูปภาพด้านล่าง</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_off">กดไลก์แล้ว ปิดการใช้งานรูปภาพอยู่</string>
+  <string name="morphe_shorts_like_photo_studio_preview_unliked">ไม่ได้กดไลก์ แตะเพื่อไลก์</string>
+  <string name="morphe_shorts_like_photo_studio_rim_summary">เพิ่มเส้นขอบบางๆ รอบรูปภาพที่เติมในรูปหัวใจ</string>
+  <string name="morphe_shorts_like_photo_studio_rim_title">ขอบสีขาวบาง</string>
+  <string name="morphe_shorts_like_photo_studio_section_options">ตัวเลือก</string>
+  <string name="morphe_shorts_like_photo_studio_section_shape">เติมรูปร่าง</string>
+  <string name="morphe_shorts_like_photo_studio_size_summary">รูปภาพที่มีขนาดใหญ่กว่าจะปกคลุมขอบสีแดงทั้งหมด</string>
+  <string name="morphe_shorts_like_photo_studio_size_title">ขนาดรูปภาพ</string>
+  <string name="morphe_shorts_like_photo_studio_title">หัวใจที่ถูกกดไลก์ใน Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_heart_fill">การเติมสีหัวใจ เฉพาะใน Shorts เท่านั้น</string>
+  <string name="morphe_shorts_like_photo_summary_no_photo">เลือกไฟล์ PNG หรือรูปภาพเพื่อเติมในรูปหัวใจที่ถูกกดไลค์บน Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_off">ปิด บันทึกรูปภาพแล้ว</string>
+  <string name="morphe_shorts_like_photo_summary_original">PNG ต้นฉบับ เฉพาะบน Shorts เท่านั้น</string>
+  <string name="morphe_shorts_like_photo_toast_invalid">ไม่สามารถโหลดรูปภาพนั้นได้</string>
+  <string name="morphe_shorts_like_photo_toast_updated">อัปเดตหัวใจที่ถูกใจใน Shorts แล้ว</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">เปิดใช้งานการเลื่อนในโหมดไม่ระบุตัวตน</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">รับชม Shorts โดยไม่ต้องเพิ่มลงในประวัติการรับชมของคุณ</string>
@@ -2045,6 +2134,19 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_player_type_regular_player">เครื่องเล่นปกติ</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">เครื่องเล่นปกติแบบเต็มหน้าจอ</string>
   <string name="morphe_shorts_player_type_shorts">เครื่องเล่น Shorts</string>
+  <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
+  <string name="morphe_shorts_seekbar_position_title">แถบเลื่อนของ Shorts</string>
+  <string name="morphe_shorts_seekbar_position_summary">เลื่อนแถบเลื่อนของเครื่องเล่น Shorts และเปลี่ยนระยะขอบด้านข้าง</string>
+  <string name="morphe_shorts_seekbar_position_summary_default">ตำแหน่งเริ่มต้น</string>
+  <string name="morphe_shorts_seekbar_position_summary_height">ความสูง %s%%</string>
+  <string name="morphe_shorts_seekbar_studio_height_summary">เลื่อนแถบเลื่อนจากด้านล่าง (0%) ไปยังด้านบน (100%)</string>
+  <string name="morphe_shorts_seekbar_studio_height_title">ความสูง</string>
+  <string name="morphe_shorts_seekbar_studio_note">แตะและเลื่อนในตัวอย่างด้านบนเพื่อวางแถบเลื่อนไว้ที่ความสูงนั้น</string>
+  <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (ประมาณ %2$s dp)</string>
+  <string name="morphe_shorts_seekbar_studio_section_position">ตำแหน่ง</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_summary">ช่วยให้ปลายของแถบเลื่อนอยู่ห่างจากมุมโค้งของหน้าจอ โดย 0 จะใช้ระยะขอบเริ่มต้น</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_title">พื้นที่ด้านข้าง</string>
+  <string name="morphe_shorts_seekbar_studio_title">แถบเลื่อน Shorts</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">แถบแจ้งเตือนชั่วคราว</string>
   <string name="morphe_snackbar_screen_summary">ซ่อนแถบแจ้งเตือนชั่วคราวหรือเปลี่ยนสีและรูปร่าง</string>
@@ -2428,7 +2530,7 @@ Second \"item\" text"</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_title">ไวต์ลิสต์โฆษณาในเมนูแบบเลื่อนออก</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_summary">เพิ่มรายการในเมนูแบบเลื่อนออกที่อนุญาตให้โฆษณาเล่นบนช่องของวิดีโอนั้น</string>
   <!-- "Spoof video streams" must use the same translation as morphe_spoof_video_streams_screen_title -->
-  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">คุณสมบัตินี้อาจต้องใช้ PotHelper หรือเปลี่ยน \"ปลอมแปลงสตรีมวิดีโอ\" เป็นการลงชื่อเข้าใช้แบบ \"TV\" หรือ \"Android VR\"</string>
+  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">คุณสมบัตินี้อาจต้องใช้ \'Morphe MicroG stream spoofing\' หรือเปลี่ยน \'ปลอมแปลงสตรีมวิดีโอ\' เป็นการลงชื่อเข้าใช้แบบ \'TV\' หรือ \'Android VR\'</string>
   <string name="morphe_playback_speed_channel_whitelist_title">ไวต์ลิสต์ความเร็วของช่อง</string>
   <string name="morphe_playback_speed_channel_whitelist_summary">วิดีโอจากช่องที่อยู่ในไวต์ลิสต์จะเล่นที่ความเร็ว 1.0x เสมอ</string>
   <string name="morphe_playback_speed_channel_whitelist_flyout_add">เพิ่มช่องในไวต์ลิสต์ความเร็ว</string>
@@ -2757,6 +2859,7 @@ AVC (H.264)
   <string name="morphe_vot_voice_gender_female_multilingual">หญิงหลายภาษา</string>
   <string name="morphe_vot_voice_gender_male">ชาย</string>
   <string name="morphe_vot_voice_gender_male_multilingual">ชายหลายภาษา</string>
+  <string name="morphe_vot_voice_unavailable">เสียง %1$s ไม่ตอบสนอง กำลังใช้ %2$s</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">การตั้งค่าทั้งหมด</string>
   <string name="morphe_clear_all">ล้างทั้งหมด</string>

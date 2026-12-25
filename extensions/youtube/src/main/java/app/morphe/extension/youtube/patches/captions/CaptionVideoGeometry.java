@@ -26,6 +26,7 @@ import java.util.List;
 import java.util.Objects;
 
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.ui.ViewParents;
 import app.morphe.extension.youtube.patches.FullscreenVideoScalePatch;
 import app.morphe.extension.youtube.patches.captions.CaptionViewportPolicy.Bounds;
 import app.morphe.extension.youtube.shared.PlayerType;
@@ -109,7 +110,7 @@ final class CaptionVideoGeometry {
                 || player.getRootView() != viewport.getRootView()) return null;
         Rect playerVisible = new Rect(), captionVisible = new Rect();
         if (!player.getGlobalVisibleRect(playerVisible) || !viewport.getGlobalVisibleRect(captionVisible)) return null;
-        final boolean matched = isDescendant(viewport, player)
+        final boolean matched = ViewParents.isInside(viewport, player)
                 || playerVisible.contains(captionVisible.centerX(), captionVisible.centerY())
                 || captionVisible.contains(playerVisible.centerX(), playerVisible.centerY());
         return matched && playerVisible.intersect(captionVisible) ? playerVisible : null;
@@ -129,7 +130,7 @@ final class CaptionVideoGeometry {
         String source = "morphe-transform";
         if (content == null) {
             View renderer = playerView.patch_getVideoView();
-            if (renderer == null || !renderer.isShown() || !isDescendant(renderer, player)) {
+            if (renderer == null || !renderer.isShown() || !ViewParents.isInside(renderer, player)) {
                 return unavailable("missing-video-renderer");
             }
             // The wrapper can be measured to the full watch player. YouTube lays out
@@ -184,13 +185,6 @@ final class CaptionVideoGeometry {
                     + " video=" + result);
         }
         return result;
-    }
-
-    private static boolean isDescendant(View child, View parent) {
-        for (View view = child; view.getParent() instanceof View ancestor; view = ancestor) {
-            if (ancestor == parent) return true;
-        }
-        return false;
     }
 
     private static void collectVideoSurfaces(View view, List<View> surfaces) {

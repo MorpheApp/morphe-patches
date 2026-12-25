@@ -17,6 +17,7 @@ import app.morphe.extension.music.patches.CrossfadePatch.CrossfadeAvailability;
 import app.morphe.extension.music.patches.lyrics.LyricsTestEnv;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.spoof.ClientType;
+import app.morphe.extension.shared.spoof.MicroGStreamSpoofingPatch.MicroGStreamSpoofing;
 
 /**
  * Turning crossfade on sets up the streaming it needs, instead of leaving the switch greyed out.
@@ -30,7 +31,7 @@ public class CrossfadeSetupTest {
 
     @Test
     public void setupTurnsOnSpoofingWithTvSimply() {
-        // As a PotHelper user has it: spoofing off, on a client with SABR.
+        // As with MicroG spoofing: spoofing off, on a client with SABR.
         Settings.SPOOF_VIDEO_STREAMS.save(false);
         Settings.SPOOF_VIDEO_STREAMS_CLIENT_TYPE.save(ClientType.TV_SABR);
 
@@ -38,6 +39,18 @@ public class CrossfadeSetupTest {
 
         assertTrue(Settings.SPOOF_VIDEO_STREAMS.get());
         assertEquals(ClientType.TV_SIMPLY, Settings.SPOOF_VIDEO_STREAMS_CLIENT_TYPE.get());
+    }
+
+    @Test
+    public void setupTurnsOffMicroGStreamSpoofing() {
+        Settings.MICROG_STREAM_SPOOFING.save(MicroGStreamSpoofing.API);
+        Settings.SPOOF_VIDEO_STREAMS.save(false);
+
+        CrossfadeEnabledPreference.applyCrossfadeStreaming();
+
+        assertEquals(MicroGStreamSpoofing.DISABLED, Settings.MICROG_STREAM_SPOOFING.get());
+        assertTrue(Settings.SPOOF_VIDEO_STREAMS.isAvailable());
+        assertTrue(Settings.SPOOF_VIDEO_STREAMS.get());
     }
 
     @Test

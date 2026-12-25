@@ -16,6 +16,7 @@ import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 import app.morphe.extension.reddit.settings.Settings;
+import app.morphe.extension.reddit.utils.PostIds;
 import app.morphe.extension.shared.Logger;
 
 /**
@@ -35,7 +36,6 @@ public final class ShowFlairsInHomeFeedPatch {
         boolean patch_addHomeFlair(String flair, String community, String textColor, String backgroundColor);
     }
 
-    private static final String POST_ID_PREFIX = "t3_";
     private static final String DEFAULT_TEXT_COLOR = "LIGHT";
     private static final String DEFAULT_BACKGROUND_COLOR = "#3A3D40";
     /**
@@ -85,7 +85,7 @@ public final class ShowFlairsInHomeFeedPatch {
         try {
             String postId = link.getKindWithId();
             if (postId == null || postId.isEmpty()) return;
-            final String fullId = getFullId(postId);
+            String fullId = PostIds.withPrefix(postId);
 
             String flair = link.getLinkFlairText();
             if (flair == null || flair.isEmpty()) return;
@@ -142,7 +142,7 @@ public final class ShowFlairsInHomeFeedPatch {
     private static void showFlair(CachedPost post, String source) {
         String postId = post.patch_getLinkId();
         if (postId == null || postId.isEmpty()) return;
-        final String fullId = getFullId(postId);
+        String fullId = PostIds.withPrefix(postId);
 
         String[] data = FLAIRS.get(fullId);
         if (data != null) {
@@ -183,9 +183,5 @@ public final class ShowFlairsInHomeFeedPatch {
         Logger.printDebug(() -> source + ": " + fullId + (added
                 ? " flair added: " + data[0]
                 : " already has flairs, not added: " + data[0]));
-    }
-
-    private static String getFullId(String postId) {
-        return postId.startsWith(POST_ID_PREFIX) ? postId : POST_ID_PREFIX + postId;
     }
 }

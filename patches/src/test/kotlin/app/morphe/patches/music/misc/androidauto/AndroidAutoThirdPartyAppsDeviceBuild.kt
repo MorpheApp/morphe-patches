@@ -18,7 +18,7 @@
  * Sign that APK before installing it. It uses the isolated package
  * `app.morphe.android.auto.third.party.music`, so it can coexist with a normal installation.
  *
- * The task applies Android Auto third-party apps together with GmsCore support, including the
+ * The task applies Android Auto third-party apps together with MicroG support, including the
  * Android Auto patch it depends on. Patch failures and SDK DEX/hierarchy verification failures
  * abort the build. Without an output path it validates without assembling.
  *
@@ -33,7 +33,7 @@ import app.morphe.patcher.dex.SdkDexVerifier
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
 import app.morphe.patches.all.misc.clone.cloneAppPatch
-import app.morphe.patches.music.misc.gms.gmsCoreSupportPatch
+import app.morphe.patches.music.misc.gms.microGSupportPatch
 import kotlinx.coroutines.runBlocking
 import java.io.File
 import java.nio.file.Files
@@ -67,7 +67,7 @@ fun main(arguments: Array<String>) {
 
     cloneAppPatch.options["packageName"] = PROBE_PACKAGE
 
-    val selectedPatches = setOf(gmsCoreSupportPatch, installableWithoutSplits, androidAutoThirdPartyAppsPatch)
+    val selectedPatches = setOf(microGSupportPatch, installableWithoutSplits, androidAutoThirdPartyAppsPatch)
     val workspace = Files.createTempDirectory("android-auto-third-party-apps-device-build")
 
     val sdk =

@@ -339,7 +339,6 @@ object PreferenceScreen : BasePreferenceScreen(rootScreenLayout = "@layout/morph
     val MISC = rootScreen(
         key = "morphe_advanced_screen",
         icon = "advanced",
-        titleKey = "morphe_advanced_screen_title",
         group = MISCELLANEOUS,
         legacyKey = "morphe_settings_music_screen_05_misc"
     )

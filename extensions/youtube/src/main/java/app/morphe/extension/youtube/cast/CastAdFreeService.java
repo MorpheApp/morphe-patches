@@ -223,6 +223,28 @@ public final class CastAdFreeService extends Service {
         thread.start();
     }
 
+    /**
+     * @return If the connection was set. Not set if the cast was stopped or replaced while the thread connected.
+     */
+    private synchronized boolean setConnection(CastConnection castConnection) {
+        if (worker != Thread.currentThread()) {
+            return false;
+        }
+        connection = castConnection;
+        return true;
+    }
+
+    /**
+     * @return If the server was set. Not set if the cast was stopped or replaced.
+     */
+    private synchronized boolean setServer(CastStreamServer streamServer) {
+        if (worker != Thread.currentThread()) {
+            return false;
+        }
+        server = streamServer;
+        return true;
+    }
+
     private void runCast(Video first, InetAddress host, int port) {
         try {
             @Nullable CastConnection castConnection = null;
@@ -232,11 +254,17 @@ public final class CastAdFreeService extends Service {
                 CastStreams streams = CastStreams.fetch(video.id());
                 if (castConnection == null) {
                     castConnection = new CastConnection(host, port);
-                    connection = castConnection;
+                    if (!setConnection(castConnection)) {
+                        castConnection.close();
+                        return;
+                    }
                     castConnection.launch();
 
                     streamServer = new CastStreamServer(host);
-                    server = streamServer;
+                    if (!setServer(streamServer)) {
+                        streamServer.close();
+                        return;
+                    }
                 }
 
                 // Each video has its own urls, so the receiver does not reuse what it has of the previous one.
@@ -259,7 +287,9 @@ public final class CastAdFreeService extends Service {
             }
         } catch (CastStreams.NoStreamsException ex) {
             Logger.printInfo(() -> "Video cannot be cast: " + ex.getMessage());
-            Utils.showToastLong(str("morphe_cast_ad_free_no_streams"));
+            if (worker == Thread.currentThread()) {
+                Utils.showToastLong(str("morphe_cast_ad_free_no_streams"));
+            }
         } catch (IOException | JSONException ex) {
             if (!Thread.currentThread().isInterrupted()) {
                 Logger.printException(() -> "Cast failed", ex);
@@ -375,7 +405,7 @@ public final class CastAdFreeService extends Service {
                     started = true;
                 }
                 if (started && state.equals("IDLE") && status.has("idleReason")) {
-                    final String idleReason = status.optString("idleReason");
+                    String idleReason = status.optString("idleReason");
                     // A session of the Cast menu stays connected, so the app can cast the next video.
                     if (idleReason.equals("FINISHED") && CastMenuLounge.isConnected()) {
                         Logger.printDebug(() -> "Video finished, waiting for the next video");
@@ -469,14 +499,21 @@ public final class CastAdFreeService extends Service {
 
     private void closeCast(boolean stopReceiverApp) {
         nextVideo.set(null);
-        Thread thread = worker;
-        worker = null;
+        Thread thread;
+        CastConnection castConnection;
+        CastStreamServer mediaServer;
+        synchronized (this) {
+            thread = worker;
+            worker = null;
+            castConnection = connection;
+            connection = null;
+            mediaServer = server;
+            server = null;
+        }
         if (thread != null) {
             thread.interrupt();
         }
 
-        CastConnection castConnection = connection;
-        connection = null;
         if (castConnection != null) {
             Utils.runOnBackgroundThread(() -> {
                 if (stopReceiverApp) {
@@ -496,8 +533,6 @@ public final class CastAdFreeService extends Service {
             session.release();
         }
 
-        CastStreamServer mediaServer = server;
-        server = null;
         if (mediaServer != null) {
             try {
                 mediaServer.close();

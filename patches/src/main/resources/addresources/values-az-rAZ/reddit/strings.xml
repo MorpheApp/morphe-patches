@@ -377,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">\"İnsanlar bunları da axtarır\" bölməsini gizlət</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Axtarış nəticələrindən \"İnsanlar bunları da axtarır\" bölməsini gizlədir</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">Bərkidilmiş postları gizlət</string>
+  <string name="morphe_hide_pinned_posts_summary">Subreddit axınlarında bərkidilmiş postları gizlədir</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">Video oynatma sürəti</string>
   <string name="morphe_video_playback_speed_controls_summary">Reddit-in oynatma sürəti idarəetmələrini (0,5× - 2×) tam ekranlı video oynadıcıya əlavə edir</string>
@@ -401,6 +404,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_feed_post_subreddit_icon_summary">Lentələrdəki paylaşımların başlığında subreddit ikonunu gizlədir</string>
   <string name="morphe_hide_feed_post_mod_badge_title">Lentələrdə moderator nişanlarını gizlət</string>
   <string name="morphe_hide_feed_post_mod_badge_summary">Lentlərdəki postların başlığında moderator və admin nişanlarını gizlədir</string>
+  <string name="morphe_hide_feed_post_menu_button_title">Menyu düymələrini lentlərdə gizlət</string>
+  <string name="morphe_hide_feed_post_menu_button_summary">Lentlərdəki paylaşımların menyu düyməsini (üç nöqtə) gizlədir. Açılmış paylaşımlarda menyu düyməsi hələ də görünür</string>
   <string name="morphe_hide_feed_post_header_title">Subreddit lentlərində post başlığını gizlət</string>
   <string name="morphe_hide_feed_post_header_summary">Subreddit lentlərində olduğu kimi, müəllifi göstərən postların menyu düyməsi də daxil olmaqla bütün başlığını gizlədir</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
@@ -454,6 +459,9 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Ekran görüntüsü ani görüntüsün qapat</string>
   <string name="morphe_disable_screenshot_popup_summary">Ekran görüntüsü çəkərkən görünən ani görüntünü qapadır</string>
+  <!-- layout.search.hideSearchBarLogoPatch -->
+  <string name="morphe_hide_search_bar_logo_title">Axtarış cərgəsinin loqosunu gizlət</string>
+  <string name="morphe_hide_search_bar_logo_summary">Axtarış cərgəsindəki Reddit loqosunu gizlədir</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Fərdi Lentləri ayrı sətr kimi göstər</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Fərdi Lentləri İcmalardan çıxararaq Sevimlilərin üzərində ayrı sətirinə köçürür</string>
@@ -469,6 +477,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">\'Reddit Pro\' bölməsini gizlət</string>
   <string name="morphe_hide_resources_shelf_title">Mənbələr səhifəsin gizlət</string>
   <string name="morphe_hide_start_a_community_shelf_title">\"İcma başlat\" bölməsini gizlət</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">Son ziyarət edilmiş icma limiti</string>
+  <string name="morphe_recently_visited_limit_summary">Neçə icmanın saxlanılacağını seçin (%1$s–%2$s). Limiti azaltsanız, növbəti dəfə bir icmaya daxil olduqda Reddit köhnə qeydləri siləcək</string>
+  <string name="morphe_recently_visited_limit_invalid">%1$s-dən %2$s-ə qədər tam ədəd daxil edin</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Morphe tənzimləmələrin göstər</string>
   <string name="morphe_settings_in_sidebar_summary">Yan cərgənin yuxarısında Morphe tənzimləmələrini göstərir</string>

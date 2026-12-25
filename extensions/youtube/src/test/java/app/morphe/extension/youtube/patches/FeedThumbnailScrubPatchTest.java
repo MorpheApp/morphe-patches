@@ -20,17 +20,15 @@ import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.net.HttpURLConnection;
 import java.net.URL;
-import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import app.morphe.extension.shared.innertube.utils.AuthUtils;
+import app.morphe.extension.shared.requests.FakeHttpConnection;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.youtube.patches.FeedThumbnailStoryboard.Chapter;
 import app.morphe.extension.youtube.patches.FeedThumbnailStoryboard.FrameLocation;
@@ -166,7 +164,6 @@ public class FeedThumbnailScrubPatchTest {
             AuthUtils.setPageId("page-456");
             AuthUtils.setIncognitoStatus(false);
 
-            ByteArrayOutputStream capturedBody = new ByteArrayOutputStream();
             String jsonReply = new JSONObject()
                     .put("playabilityStatus", new JSONObject().put("status", "OK"))
                     .put("videoDetails", new JSONObject()
@@ -177,16 +174,9 @@ public class FeedThumbnailScrubPatchTest {
                             .put("playerStoryboardSpecRenderer", new JSONObject().put("spec", SAMPLE_HIRES_L3_SPEC)))
                     .toString();
 
-            HttpURLConnection mockConnection = new HttpURLConnection(new URL(FeedThumbnailStoryboard.PLAYER_STORYBOARD_URL)) {
-                @Override public void connect() {}
-                @Override public void disconnect() {}
-                @Override public boolean usingProxy() { return false; }
-                @Override public ByteArrayOutputStream getOutputStream() { return capturedBody; }
-                @Override public int getResponseCode() { return HTTP_OK; }
-                @Override public ByteArrayInputStream getInputStream() {
-                    return new ByteArrayInputStream(jsonReply.getBytes(StandardCharsets.UTF_8));
-                }
-            };
+            FakeHttpConnection mockConnection = new FakeHttpConnection(
+                    new URL(FeedThumbnailStoryboard.PLAYER_STORYBOARD_URL),
+                    Requester.HTTP_STATUS_CODE_SUCCESS, jsonReply);
 
             Requester.setConnectionProvider(url -> {
                 assertEquals(FeedThumbnailStoryboard.PLAYER_STORYBOARD_URL, url.toString());
@@ -199,7 +189,7 @@ public class FeedThumbnailScrubPatchTest {
             assertNull(mockConnection.getRequestProperty("X-Goog-Visitor-Id"));
             assertNull(mockConnection.getRequestProperty("X-Goog-PageId"));
 
-            JSONObject sent = new JSONObject(new String(capturedBody.toByteArray(), StandardCharsets.UTF_8));
+            JSONObject sent = new JSONObject(mockConnection.getSentBody());
             assertEquals("dQw4w9WgXcQ", sent.getString("videoId"));
             assertEquals("WEB", sent.getJSONObject("context").getJSONObject("client").getString("clientName"));
             assertTrue(sent.getJSONObject("playbackContext")
@@ -212,8 +202,7 @@ public class FeedThumbnailScrubPatchTest {
             assertEquals(180, result.level().frameHeight());
 
             // Also verify automatic ANDROID fallback when WEB returns UNPLAYABLE without storyboards.
-            AtomicInteger callCount = new AtomicInteger();
-            ByteArrayOutputStream fallbackBody = new ByteArrayOutputStream();
+            List<FakeHttpConnection> connections = new ArrayList<>();
             String unplayableReply = new JSONObject()
                     .put("playabilityStatus", new JSONObject().put("status", "UNPLAYABLE"))
                     .toString();
@@ -224,25 +213,15 @@ public class FeedThumbnailScrubPatchTest {
                             .put("playerStoryboardSpecRenderer", new JSONObject().put("spec", SAMPLE_SPEC)))
                     .toString();
             Requester.setConnectionProvider(url -> {
-                final int call = callCount.incrementAndGet();
-                String reply = call == 1 ? unplayableReply : androidReply;
-                return new HttpURLConnection(url) {
-                    @Override public void connect() {}
-                    @Override public void disconnect() {}
-                    @Override public boolean usingProxy() { return false; }
-                    @Override public ByteArrayOutputStream getOutputStream() {
-                        return call == 2 ? fallbackBody : new ByteArrayOutputStream();
-                    }
-                    @Override public int getResponseCode() { return HTTP_OK; }
-                    @Override public ByteArrayInputStream getInputStream() {
-                        return new ByteArrayInputStream(reply.getBytes(StandardCharsets.UTF_8));
-                    }
-                };
+                String reply = connections.isEmpty() ? unplayableReply : androidReply;
+                FakeHttpConnection connection = new FakeHttpConnection(url, Requester.HTTP_STATUS_CODE_SUCCESS, reply);
+                connections.add(connection);
+                return connection;
             });
 
             SpecResult fallbackResult = FeedThumbnailStoryboard.fetchSpecNetwork("dQw4w9WgXcQ", 2_000L);
-            assertEquals(2, callCount.get());
-            JSONObject androidSent = new JSONObject(new String(fallbackBody.toByteArray(), StandardCharsets.UTF_8));
+            assertEquals(2, connections.size());
+            JSONObject androidSent = new JSONObject(connections.get(1).getSentBody());
             assertEquals("ANDROID", androidSent.getJSONObject("context").getJSONObject("client").getString("clientName"));
             assertTrue(fallbackResult.hasStoryboard());
             assertEquals(160, fallbackResult.level().frameWidth());

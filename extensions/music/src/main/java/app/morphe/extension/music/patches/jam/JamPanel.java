@@ -142,7 +142,7 @@ final class JamPanel {
             body,
             str("morphe_music_jam_done")
         ).getDialog();
-        final String[] previous = { "" };
+        String[] previous = { "" };
         Consumer<JSONObject> observer = v -> {
             heading.setText(title(v));
             status.setText(status(v));

@@ -215,6 +215,20 @@ internal fun copyPlayerIconStyles(resourceDirectory: String, vararg baseNames: S
     baseNames.forEach { styledPlayerIcons[it] = resourceDirectory }
 }
 
+/**
+ * @param hasCustomIcons If the list also has the style of the icons that were added when patching.
+ */
+internal fun iconStylePreference(key: String, hasCustomIcons: Boolean): ListPreference {
+    val entriesPrefix = if (hasCustomIcons) "${key}_custom" else key
+
+    return ListPreference(
+        key = key,
+        tag = "app.morphe.extension.youtube.settings.preference.PlayerIconStyleListPreference",
+        entriesKey = "${entriesPrefix}_entries",
+        entryValuesKey = "${entriesPrefix}_entry_values"
+    )
+}
+
 internal fun customIconsOptionDescription(example: String) = """
     Zip file with icons to use as the 'Custom' icon style.
 
@@ -230,11 +244,13 @@ internal fun customIconsOptionDescription(example: String) = """
  * @param styleIcon Base name of the style icons.
  * @param originalIcon The app icon under its new name, which the default style shows.
  * @param shortsSize Size in dp of a Shorts icon, or null for a player icon.
+ * @param likedHeart If this is the liked heart of the Shorts player, which can be filled with a picked photo.
  */
 internal class AppIconWrapper(
     val styleIcon: String,
     val originalIcon: String,
     val shortsSize: Int? = null,
+    val likedHeart: Boolean = false,
 ) {
     /**
      * @param disabled Draws the icon faded, for the disabled item of an app selector.
@@ -246,6 +262,7 @@ internal class AppIconWrapper(
         put("originalIcon", originalIcon)
         shortsSize?.let { put("shortsSize", it.toString()) }
         if (disabled) put("disabled", "true")
+        if (likedHeart) put("likedHeart", "true")
         appIcon?.let { put("android:drawable", it) }
     }
 
@@ -495,19 +512,7 @@ val playerIconStylePatch = patch(
         customPlayerIcons = customIcons?.takeIf { it.isNotBlank() }?.let(::CustomIcons)
 
         PreferenceScreen.PLAYER.addPreferences(
-            if (customPlayerIcons == null) {
-                ListPreference(
-                    key = "morphe_player_icon_style",
-                    tag = "app.morphe.extension.youtube.settings.preference.PlayerIconStyleListPreference"
-                )
-            } else {
-                ListPreference(
-                    key = "morphe_player_icon_style",
-                    tag = "app.morphe.extension.youtube.settings.preference.PlayerIconStyleListPreference",
-                    entriesKey = "morphe_player_icon_style_custom_entries",
-                    entryValuesKey = "morphe_player_icon_style_custom_entry_values"
-                )
-            }
+            iconStylePreference("morphe_player_icon_style", hasCustomIcons = customPlayerIcons != null)
         )
 
         // The base icons are the Thin style, the app has no thin fullscreen icon of its own.

@@ -11,7 +11,6 @@ import androidx.annotation.Nullable;
 
 import java.util.List;
 import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
@@ -22,6 +21,7 @@ import app.morphe.extension.music.patches.lyrics.storage.LyricsCache;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.utils.DaemonThreads;
 
 /**
  * Fetches the lyrics of the track queued behind the current one, so the switch finds them
@@ -34,13 +34,7 @@ import app.morphe.extension.shared.Utils;
  */
 final class LyricsPrefetcher {
 
-    private static final ExecutorService executor = Executors.newSingleThreadExecutor(
-            runnable -> {
-                Thread thread = new Thread(runnable, "LyricsPrefetch");
-                thread.setDaemon(true);
-                thread.setPriority(Thread.MIN_PRIORITY);
-                return thread;
-            });
+    private static final ExecutorService executor = DaemonThreads.newLowPriorityExecutor("LyricsPrefetch");
 
     /**
      * The video whose successor is being fetched, also the generation of the running task:
@@ -63,7 +57,7 @@ final class LyricsPrefetcher {
         if (!Settings.LYRICS_ENABLED.get()) return;
         if (!Utils.isNetworkConnected()) return;
 
-        final Future<?> previous;
+        Future<?> previous;
         synchronized (LyricsPrefetcher.class) {
             if (currentVideoId.equals(prefetchingFor)) return;
             prefetchingFor = currentVideoId;
@@ -73,7 +67,7 @@ final class LyricsPrefetcher {
             // Frees the single thread for the track that is playing now.
             previous.cancel(true);
         }
-        final Future<?> task = executor.submit(() -> runPrefetch(currentVideoId));
+        Future<?> task = executor.submit(() -> runPrefetch(currentVideoId));
         synchronized (LyricsPrefetcher.class) {
             if (currentVideoId.equals(prefetchingFor)) {
                 running = task;
@@ -99,10 +93,10 @@ final class LyricsPrefetcher {
     private static void prefetch(String currentVideoId) {
         if (superseded(currentVideoId)) return;
 
-        final String[] nextVideoId = new String[1];
+        String[] nextVideoId = new String[1];
         TrackInfo track = SessionQueue.nextTrackOf(currentVideoId, nextVideoId);
         if (superseded(currentVideoId)) return;
-        if (track == null) return;
+        if (track == null || LyricsMatch.isInstrumentalTitle(track)) return;
 
         // A successor the queue names by the video that is already playing is a repeat,
         // which has nothing to prepare for. A successor it can only name by title and
@@ -114,7 +108,7 @@ final class LyricsPrefetcher {
 
         // The providers keyed by the video of the playing track only know that track,
         // so the successor is asked with the ones that search by title and artist.
-        final List<LyricsProvider> providers = LyricsProviders.searchableProviders(
+        List<LyricsProvider> providers = LyricsProviders.searchableProviders(
                 LyricsProviders.providersInOrder(Settings.LYRICS_SOURCE.get()));
         if (providers.isEmpty()) return;
         if (allKnown(track, providers)) return;

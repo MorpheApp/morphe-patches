@@ -46,7 +46,7 @@ val hideMediaViewerComponentsPatch = patch(
 
     execute {
         if (!is_2026_24_0_or_greater) {
-            return@execute Logger.getLogger(this::class.java.name).warning(
+            return@execute Logger.getLogger(this::class.java.name).info(
                 "'Hide media viewer components' requires Reddit 2026.24.0+"
             )
         }
@@ -113,7 +113,7 @@ val hideMediaViewerComponentsPatch = patch(
 
         // Older versions hide the overlay from the video player instead of the chrome state.
         if (!is_2026_38_0_or_greater) {
-            Logger.getLogger(this::class.java.name).warning(
+            Logger.getLogger(this::class.java.name).info(
                 "Hiding the media viewer overlay requires Reddit 2026.38.0+"
             )
         } else {
@@ -146,7 +146,7 @@ val hideMediaViewerComponentsPatch = patch(
             IsHideOverlayIncludedFingerprint.method.returnEarly(true)
 
             if (!is_2026_40_0_or_greater) {
-                Logger.getLogger(this::class.java.name).warning(
+                Logger.getLogger(this::class.java.name).info(
                     "Hiding the media viewer status bar requires Reddit 2026.40.0+"
                 )
             } else {

@@ -37,7 +37,7 @@ val fixNsfwWarningPatch = patch(
 
     execute {
         if (!is_2026_24_0_or_greater) {
-            return@execute Logger.getLogger(this::class.java.name).warning(
+            return@execute Logger.getLogger(this::class.java.name).info(
                 "'Fix NSFW warnings and unintended reveals' requires Reddit 2026.24.0+"
             )
         }
@@ -72,7 +72,7 @@ val fixNsfwWarningPatch = patch(
                     index,
                     """
                         iget-object t0, p0, $navigateBackField
-                        invoke-interface/range { t0 .. t0 }, Lkotlin/jvm/functions/Function0;->invoke()Ljava/lang/Object;
+                        invoke-interface { t0 }, Lkotlin/jvm/functions/Function0;->invoke()Ljava/lang/Object;
                         sget-object t0, $unitField
                         return-object t0
                     """

@@ -9,7 +9,9 @@ package app.morphe.extension.music.patches.lyrics.romanizers;
 
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.After;
@@ -17,16 +19,23 @@ import org.junit.Before;
 import org.junit.Test;
 
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.zip.GZIPOutputStream;
 
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.Word;
-import app.morphe.extension.music.patches.lyrics.romanizers.KuromojiDictionary.TestLexeme;
+import app.morphe.extension.music.patches.lyrics.romanizers.SyntheticKuromojiDictionary.TestLexeme;
 import app.morphe.extension.music.patches.lyrics.romanizers.RubyGenerator.RubyStyle;
+import app.morphe.extension.shared.utils.HashUtils;
 
 public class KuromojiRomanizerTest {
 
@@ -89,7 +98,7 @@ public class KuromojiRomanizerTest {
                 new TestLexeme("何", (short) 1, (short) 1, (short) 2500, "名詞", "代名詞", "何", "ナニ", "ナニ"),
                 new TestLexeme("か", (short) 2, (short) 2, (short) 1500, "助詞", "副助詞", "か", "カ", "カ")
         );
-        KuromojiDictionary dict = KuromojiDictionary.buildSyntheticForTest(lexemes);
+        KuromojiDictionary dict = SyntheticKuromojiDictionary.build(lexemes);
         assertNotNull(dict);
         tokenizer = new KuromojiTokenizer(dict);
         KuromojiDictStore.setTestTokenizer(tokenizer);
@@ -217,8 +226,8 @@ public class KuromojiRomanizerTest {
     }
 
     @Test
-    public void writePackedFromFilesMatchesInMemoryPack() throws IOException {
-        File dir = java.nio.file.Files.createTempDirectory("kuromoji-pack-test").toFile();
+    public void packedFileHoldsEverySection() throws IOException {
+        File dir = Files.createTempDirectory("kuromoji-pack-test").toFile();
         try {
             byte[][] raw = new byte[12][];
             File[] rawFiles = new File[12];
@@ -234,62 +243,66 @@ public class KuromojiRomanizerTest {
                 } else {
                     raw[i] = new byte[]{(byte) (i + 1), (byte) (i + 2), (byte) (i + 3)};
                 }
-                rawFiles[i] = new File(dir, "sec_" + i + ".raw");
-                try (java.io.FileOutputStream fos = new java.io.FileOutputStream(rawFiles[i])) {
-                    fos.write(raw[i]);
-                }
+                rawFiles[i] = Files.write(new File(dir, "sec_" + i + ".raw").toPath(), raw[i]).toFile();
             }
-            File memOut = new File(dir, "mem.bin");
-            File diskOut = new File(dir, "disk.bin");
-            int memEntries = KuromojiDictionary.writePackedFile(
-                    memOut,
-                    raw[0], raw[1], raw[2], raw[3], raw[4], raw[5],
-                    raw[6], raw[7], raw[8], raw[9], raw[10], raw[11]);
-            int diskEntries = KuromojiDictionary.writePackedFromFiles(diskOut, rawFiles);
-            assertEquals(memEntries, diskEntries);
-            assertTrue(java.util.Arrays.equals(
-                    java.nio.file.Files.readAllBytes(memOut.toPath()),
-                    java.nio.file.Files.readAllBytes(diskOut.toPath())));
+            File packed = new File(dir, "packed.bin");
+            assertEquals(1, KuromojiDictionary.writePackedFromFiles(packed, rawFiles));
 
-            // SHA-256 verification accepts matching digest and rejects tampered data
+            // The token map is split into its keys and its values. The keys also hold where the values are.
+            List<byte[]> expected = new ArrayList<>(Arrays.asList(raw));
+            expected.set(4, ByteBuffer.allocate(12).order(ByteOrder.LITTLE_ENDIAN)
+                    .putInt(42).putInt(0).putInt(1).array());
+            expected.add(5, ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putInt(7).array());
+            assertEquals(KuromojiDictionary.SECTION_COUNT, expected.size());
+
+            byte[] bytes = Files.readAllBytes(packed.toPath());
+            ByteBuffer header = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN);
+            header.position(KuromojiDictionary.MAGIC.length);
+            assertEquals(1, header.getInt());
+            assertEquals(KuromojiDictionary.SECTION_COUNT, header.getInt());
+            for (byte[] section : expected) {
+                final int offset = (int) header.getLong();
+                final int length = header.getInt();
+                assertEquals("Sections are aligned", 0, offset % 4);
+                assertArrayEquals(section, Arrays.copyOfRange(bytes, offset, offset + length));
+            }
+        } finally {
+            deleteDirectory(dir);
+        }
+    }
+
+    @Test
+    public void decompressedFileIsVerified() throws Exception {
+        File dir = Files.createTempDirectory("kuromoji-sha-test").toFile();
+        try {
+            byte[] payload = "kuromoji-sha-check".getBytes(StandardCharsets.UTF_8);
             File gzFile = new File(dir, "sample.dat.gz");
-            byte[] payload = "kuromoji-sha-check".getBytes(java.nio.charset.StandardCharsets.UTF_8);
-            try (java.util.zip.GZIPOutputStream gz = new java.util.zip.GZIPOutputStream(
-                    new java.io.FileOutputStream(gzFile))) {
+            try (GZIPOutputStream gz = new GZIPOutputStream(new FileOutputStream(gzFile))) {
                 gz.write(payload);
             }
-            byte[] digest = java.security.MessageDigest.getInstance("SHA-256").digest(payload);
-            StringBuilder hex = new StringBuilder();
-            for (byte b : digest) {
-                hex.append(Character.forDigit((b >>> 4) & 0xF, 16));
-                hex.append(Character.forDigit(b & 0xF, 16));
-            }
+
             File okRaw = new File(dir, "ok.raw");
-            KuromojiDictStore.decompressToFile(gzFile, okRaw, hex.toString());
-            assertTrue(java.util.Arrays.equals(payload, java.nio.file.Files.readAllBytes(okRaw.toPath())));
+            KuromojiDictStore.decompressToFile(gzFile, okRaw,
+                    HashUtils.toHex(HashUtils.hash(HashUtils.SHA_256, payload)));
+            assertArrayEquals(payload, Files.readAllBytes(okRaw.toPath()));
 
             File badRaw = new File(dir, "bad.raw");
-            boolean mismatchThrown = false;
-            try {
-                KuromojiDictStore.decompressToFile(gzFile, badRaw, "0".repeat(64));
-            } catch (IOException expected) {
-                mismatchThrown = true;
-            }
-            assertTrue(mismatchThrown);
-            assertTrue(!badRaw.exists());
-        } catch (java.security.NoSuchAlgorithmException impossible) {
-            throw new IOException(impossible);
+            assertThrows(IOException.class,
+                    () -> KuromojiDictStore.decompressToFile(gzFile, badRaw, "0".repeat(64)));
+            assertFalse(badRaw.exists());
         } finally {
-            File[] children = dir.listFiles();
-            if (children != null) {
-                for (File c : children) {
-                    //noinspection ResultOfMethodCallIgnored
-                    c.delete();
-                }
-            }
-            //noinspection ResultOfMethodCallIgnored
-            dir.delete();
+            deleteDirectory(dir);
         }
+    }
+
+    private static void deleteDirectory(File directory) throws IOException {
+        File[] files = directory.listFiles();
+        if (files != null) {
+            for (File file : files) {
+                Files.delete(file.toPath());
+            }
+        }
+        Files.delete(directory.toPath());
     }
 
     @Test
@@ -298,7 +311,7 @@ public class KuromojiRomanizerTest {
                 KuromojiRomanizer.romanizeLine("限りの無い時を越えて今", tokenizer));
 
         List<Word> l1Words = KuromojiRomanizer.alignLineWords("限りの無い時を越えて今",
-                java.util.Arrays.asList(
+                Arrays.asList(
                         new Word(0, 100, "限", null, false),
                         new Word(100, 200, "りの", null, false),
                         new Word(200, 300, "無い", null, false),

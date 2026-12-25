@@ -24,16 +24,7 @@ public class DeArrowAboutPreference extends URLLinkPreference {
         externalURL = "https://dearrow.ajay.app";
     }
 
-    public DeArrowAboutPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-    public DeArrowAboutPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
     public DeArrowAboutPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-    public DeArrowAboutPreference(Context context) {
-        super(context);
     }
 }

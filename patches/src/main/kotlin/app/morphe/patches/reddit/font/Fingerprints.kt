@@ -12,64 +12,28 @@ import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
-import com.android.tools.smali.dexlib2.AccessFlags
+import app.morphe.patcher.parametersMatch
 import com.android.tools.smali.dexlib2.Opcode
 
-internal enum class TypefaceCompatCreateFromResourcesFontFileVariant {
-    LEGACY_STATIC,
-    MODERN_VIRTUAL,
-}
-
-internal data class TypefaceCompatCreateFromResourcesFontFileTarget(
-    val variant: TypefaceCompatCreateFromResourcesFontFileVariant,
-    val method: MutableMethod,
-)
-
-internal object LegacyTypefaceCompatCreateFromResourcesFontFileFingerprint : Fingerprint(
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+/**
+ * Creates the typeface of a font resource. The parameters after the resources are the font resource id,
+ * the path of the font file, and the style, which is always the last parameter.
+ */
+internal object CreateTypefaceFromFontFileFingerprint : Fingerprint(
     returnType = "Landroid/graphics/Typeface;",
-    parameters = listOf(
-        "Landroid/content/res/Resources;",
-        "I",
-        "Ljava/lang/String;",
-        "I",
-        "I",
-    ),
     filters = listOf(
-        methodCall(smali = $$"Landroid/graphics/fonts/Font$Builder;-><init>(Landroid/content/res/Resources;I)V"),
+        methodCall(smali = $$"Landroid/graphics/fonts/Font$Builder;-><init>(Landroid/content/res/Resources;I)V")
     ),
-)
-
-internal object ModernTypefaceCompatCreateFromResourcesFontFileFingerprint : Fingerprint(
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-    returnType = "Landroid/graphics/Typeface;",
-    parameters = listOf(
-        "Landroid/content/Context;",
-        "Landroid/content/res/Resources;",
-        "I",
-        "Ljava/lang/String;",
-        "I",
-    ),
-    filters = listOf(
-        methodCall(smali = $$"Landroid/graphics/fonts/Font$Builder;-><init>(Landroid/content/res/Resources;I)V"),
-    ),
-)
-
-internal fun resolveTypefaceCompatCreateFromResourcesFontFileTarget(): TypefaceCompatCreateFromResourcesFontFileTarget {
-    listOf(
-        TypefaceCompatCreateFromResourcesFontFileVariant.LEGACY_STATIC to LegacyTypefaceCompatCreateFromResourcesFontFileFingerprint,
-        TypefaceCompatCreateFromResourcesFontFileVariant.MODERN_VIRTUAL to ModernTypefaceCompatCreateFromResourcesFontFileFingerprint,
-    ).forEach { (variant, fingerprint) ->
-        try {
-            return TypefaceCompatCreateFromResourcesFontFileTarget(variant, fingerprint.method)
-        } catch (_: Throwable) {
-            // Try the next method shape.
-        }
+    custom = { method, _ ->
+        parametersMatch(
+            method.parameters,
+            listOf("Landroid/content/res/Resources;", "I", "Ljava/lang/String;", "I", "I")
+        ) || parametersMatch(
+            method.parameters,
+            listOf("Landroid/content/Context;", "Landroid/content/res/Resources;", "I", "Ljava/lang/String;", "I")
+        )
     }
-
-    throw IllegalStateException("Failed to match any typeface creation method shape")
-}
+)
 
 /**
  * Static initializer of the class holding the "Increase text size" slider steps

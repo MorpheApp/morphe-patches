@@ -40,8 +40,10 @@ import java.util.function.Predicate;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.queue.PlaylistQueueRenderer;
+import app.morphe.extension.shared.innertube.utils.RequestLocale;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.requests.Route;
+import app.morphe.extension.shared.utils.JsonUtils;
 
 /**
  * Fetches what the album queue changes need, in the protobuf format of the app itself.
@@ -280,7 +282,7 @@ public final class AlbumRequests {
 
                 JSONObject microformat = new JSONObject(new String(response, StandardCharsets.UTF_8))
                         .optJSONObject("microformat");
-                JSONObject data = microformat == null ? null : microformat.optJSONObject("microformatDataRenderer");
+                JSONObject data = JsonUtils.findObject(microformat, "microformatDataRenderer");
                 String url = data == null ? "" : data.optString("urlCanonical", "");
                 final int start = url.indexOf(PLAYLIST_URL_PARAMETER);
                 if (start < 0) break;
@@ -470,7 +472,7 @@ public final class AlbumRequests {
             HttpURLConnection connection = Requester.getConnectionFromCompiledRoute(apiUrl, route);
             connection.setRequestProperty("Content-Type", "application/json");
             if (isAppClient) {
-                final String appVersion = Utils.getAppVersionName();
+                String appVersion = Utils.getAppVersionName();
                 connection.setRequestProperty("User-Agent", "com.google.android.apps.youtube.music/"
                         + appVersion + " (Linux; U; Android " + Build.VERSION.RELEASE + ") gzip");
                 // Not a typo. "Client-Name" uses the client type id.
@@ -507,8 +509,6 @@ public final class AlbumRequests {
     }
 
     private static JSONObject createAppRequestBody() throws JSONException {
-        Locale locale = Requester.getAppLocale();
-
         JSONObject client = new JSONObject();
         client.put("clientName", CLIENT_NAME);
         client.put("clientVersion", Utils.getAppVersionName());
@@ -516,10 +516,7 @@ public final class AlbumRequests {
         client.put("osVersion", Build.VERSION.RELEASE);
         client.put("androidSdkVersion", Build.VERSION.SDK_INT);
         // The titles of the songs are shown in the queue, so they use the language of the app.
-        client.put("hl", locale.getLanguage());
-        if (!locale.getCountry().isEmpty()) {
-            client.put("gl", locale.getCountry());
-        }
+        RequestLocale.put(client, Requester.getAppLocale());
 
         JSONObject body = new JSONObject();
         body.put("context", new JSONObject().put("client", client));

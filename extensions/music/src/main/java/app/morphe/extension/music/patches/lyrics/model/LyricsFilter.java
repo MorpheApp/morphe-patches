@@ -216,22 +216,17 @@ public final class LyricsFilter {
         boolean[] kept = new boolean[size];
         Arrays.fill(kept, true);
         try {
-            float removeThreshold = clamp(
+            float removeThreshold = Utils.clamp(
                     LyricsFilterDefaults.LYRICS_EMBEDDING_REMOVE_THRESHOLD.get(), 0f, 1f);
-            float margin = clamp(
+            float margin = Utils.clamp(
                     LyricsFilterDefaults.LYRICS_EMBEDDING_MARGIN.get(), 0f, 2f);
-            float maxRatio = clamp(
+            float maxRatio = Utils.clamp(
                     LyricsFilterDefaults.LYRICS_EMBEDDING_MAX_REMOVE_RATIO.get(), 0f, 1f);
-            float baselineSigmasRaw = LyricsFilterDefaults.LYRICS_EMBEDDING_BASELINE_SIGMAS.get();
-            float baselineSigmas = Float.isNaN(baselineSigmasRaw)
-                    ? 0f : clamp(baselineSigmasRaw, 0f, 10f);
-            float minSamplesRaw = LyricsFilterDefaults.LYRICS_EMBEDDING_BASELINE_MIN_SAMPLES.get();
-            int minSamples = Float.isNaN(minSamplesRaw)
-                    ? 8 : (int) clamp(minSamplesRaw, 2f, 64f);
-            float minOverlapRaw = LyricsFilterDefaults.LYRICS_EMBEDDING_MIN_LEXICAL_OVERLAP.get();
-            float minOverlap = Float.isNaN(minOverlapRaw) ? 0f : clamp(minOverlapRaw, 0f, 1f);
-            float middleBonusRaw = LyricsFilterDefaults.LYRICS_EMBEDDING_MIDDLE_LEXICAL_BONUS.get();
-            float middleBonus = Float.isNaN(middleBonusRaw) ? 0f : clamp(middleBonusRaw, 0f, 0.5f);
+            final float baselineSigmas = baselineSigmas();
+            final int minSamples = baselineMinSamples();
+            final float minOverlap = minLexicalOverlap();
+            final float middleBonus = clamp(
+                    LyricsFilterDefaults.LYRICS_EMBEDDING_MIDDLE_LEXICAL_BONUS.get(), 0f, 0.5f, 0f);
             if (Float.isNaN(removeThreshold) || Float.isNaN(margin) || Float.isNaN(maxRatio)) {
                 return lyrics;
             }
@@ -341,13 +336,7 @@ public final class LyricsFilter {
             if (filteredLines.isEmpty()) {
                 return lyrics;
             }
-            return new Lyrics(filteredLines, lyrics.providerName(), lyrics.synced(),
-                    filterAlignedList(lyrics.romanization(), kept),
-                    filterAlignedMap(lyrics.translations(), kept),
-                    filterAlignedMap(lyrics.romanizations(), kept),
-                    lyrics.songwriters(), lyrics.credits(), lyrics.rawFormat(),
-                    lyrics.formatType(), lyrics.sourceUrl(), lyrics.about(),
-                    lyrics.agentNames());
+            return withKeptLines(lyrics, filteredLines, kept);
         } catch (Throwable ex) {
             // A missing extension or model must never break the deterministic filters.
             Logger.printDebug(() -> "Lyrics embedding filter unavailable: " + ex);
@@ -368,18 +357,14 @@ public final class LyricsFilter {
             LyricsEmbeddingIndex.ensure(Utils.getContext(), Category.CREDIT);
             return;
         }
-        float threshold = clamp(
+        float threshold = Utils.clamp(
                 LyricsFilterDefaults.LYRICS_EMBEDDING_CREDIT_THRESHOLD.get(), 0f, 1f);
         if (Float.isNaN(threshold)) {
             return;
         }
-        float baselineSigmasRaw = LyricsFilterDefaults.LYRICS_EMBEDDING_BASELINE_SIGMAS.get();
-        float baselineSigmas = Float.isNaN(baselineSigmasRaw)
-                ? 0f : clamp(baselineSigmasRaw, 0f, 10f);
-        float minSamplesRaw = LyricsFilterDefaults.LYRICS_EMBEDDING_BASELINE_MIN_SAMPLES.get();
-        int minSamples = Float.isNaN(minSamplesRaw) ? 8 : (int) clamp(minSamplesRaw, 2f, 64f);
-        float minOverlapRaw = LyricsFilterDefaults.LYRICS_EMBEDDING_MIN_LEXICAL_OVERLAP.get();
-        float minOverlap = Float.isNaN(minOverlapRaw) ? 0f : clamp(minOverlapRaw, 0f, 1f);
+        final float baselineSigmas = baselineSigmas();
+        final int minSamples = baselineMinSamples();
+        final float minOverlap = minLexicalOverlap();
         Set<String> properNouns = customProperNouns();
         Set<String> stopwords = WordCloudStopwords.parse(MetadataCleaner.resolveSetting(
                 Settings.LYRICS_WORD_CLOUD_STOPWORDS.get()));
@@ -453,11 +438,20 @@ public final class LyricsFilter {
                 && contiguousSeed;
     }
 
-    private static float clamp(float value, float min, float max) {
-        if (Float.isNaN(value)) {
-            return Float.NaN;
-        }
-        return Math.max(min, Math.min(max, value));
+    private static float clamp(float value, float min, float max, float valueIfNaN) {
+        return Float.isNaN(value) ? valueIfNaN : Utils.clamp(value, min, max);
+    }
+
+    private static float baselineSigmas() {
+        return clamp(LyricsFilterDefaults.LYRICS_EMBEDDING_BASELINE_SIGMAS.get(), 0f, 10f, 0f);
+    }
+
+    private static int baselineMinSamples() {
+        return (int) clamp(LyricsFilterDefaults.LYRICS_EMBEDDING_BASELINE_MIN_SAMPLES.get(), 2f, 64f, 8f);
+    }
+
+    private static float minLexicalOverlap() {
+        return clamp(LyricsFilterDefaults.LYRICS_EMBEDDING_MIN_LEXICAL_OVERLAP.get(), 0f, 1f, 0f);
     }
 
     static float adaptiveThreshold(List<Float> scores, float absolute, float sigmas, int minSamples) {
@@ -477,7 +471,7 @@ public final class LyricsFilter {
         if (Float.isNaN(adaptive)) {
             return absolute;
         }
-        return clamp(Math.max(absolute, adaptive), 0f, 1f);
+        return Utils.clamp(Math.max(absolute, adaptive), 0f, 1f);
     }
 
     private static float median(List<Float> sorted) {
@@ -948,8 +942,7 @@ public final class LyricsFilter {
                     String wt = MetadataCleaner.applyRegexPreserveOriginal(w.text(), filter)
                             .trim().replaceAll("\\s+", " ");
                     if (!wt.isEmpty()) {
-                        words.add(new Word(w.startMs(), w.endMs(), wt,
-                                w.romaji(), w.endsWithSpace(), w.ruby()));
+                        words.add(w.withText(wt));
                     }
                 }
                 // Only the section label is carried over. The shorter constructors this replaces also reset
@@ -967,9 +960,15 @@ public final class LyricsFilter {
             return lyrics;
         }
 
-        // The aligned lists drop with the lyrics so a translation stays under the line it
-        // belongs to, rather than being shifted up onto the next one.
-        return new Lyrics(filtered, lyrics.providerName(), lyrics.synced(),
+        return withKeptLines(lyrics, filtered, kept);
+    }
+
+    /**
+     * The aligned lists drop with the lyrics so a translation stays under the line it
+     * belongs to, rather than being shifted up onto the next one.
+     */
+    private static Lyrics withKeptLines(Lyrics lyrics, List<LyricsLine> keptLines, boolean[] kept) {
+        return new Lyrics(keptLines, lyrics.providerName(), lyrics.synced(),
                 filterAlignedList(lyrics.romanization(), kept),
                 filterAlignedMap(lyrics.translations(), kept),
                 filterAlignedMap(lyrics.romanizations(), kept),

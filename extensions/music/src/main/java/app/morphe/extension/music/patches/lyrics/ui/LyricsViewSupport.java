@@ -21,7 +21,6 @@ import android.graphics.RenderEffect;
 import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.RippleDrawable;
 import android.os.Build;
 import android.text.Layout;
 import android.text.SpannableStringBuilder;
@@ -32,7 +31,6 @@ import android.util.SparseArray;
 import android.util.TypedValue;
 import android.view.View;
 import android.view.animation.PathInterpolator;
-import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -42,7 +40,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.requests.LyricsRequests;
 import app.morphe.extension.music.patches.lyrics.derive.LyricsTuningConfig;
 import app.morphe.extension.music.settings.Settings;
@@ -475,6 +472,17 @@ public final class LyricsViewSupport {
         return scaledPixels(context, LyricsPanelView.SECTION_TAG_PADDING_HORIZONTAL_FACTOR, textSizeSp);
     }
 
+    /**
+     * Trailing padding that puts the visible ink of a single-line label as far from the right
+     * edge as its leading ink sits from the left. A TextView line is measured with the trailing
+     * letter-spacing advance and with glyph bearings, so equal numeric paddings leave the text
+     * optically off centre. The caller supplies the measured advance and the paint's ink bounds.
+     */
+    static int opticalTrailingPadding(int leadingPx, float advancePx,
+                                      int inkLeftPx, int inkRightPx) {
+        return Math.max(0, Math.round(leadingPx + inkLeftPx + inkRightPx - advancePx));
+    }
+
     static int sectionDotInset(Context context) {
         return scaledPixels(context, SECTION_DOT_INSET_FACTOR);
     }
@@ -557,20 +565,6 @@ public final class LyricsViewSupport {
         button.invalidate();
     }
 
-    static boolean hasTranslation(@Nullable List<String> translated, List<LyricsLine> originals) {
-        if (translated == null) {
-            return false;
-        }
-        final int size = Math.min(translated.size(), originals.size());
-        for (int i = 0; i < size; i++) {
-            String text = translated.get(i);
-            if (text != null && !text.isEmpty() && !text.equals(originals.get(i).text())) {
-                return true;
-            }
-        }
-        return false;
-    }
-
     static String displayProviderName(@Nullable String providerName) {
         if (providerName == null) return null;
         return "SpicyLyrics".equals(providerName) ? "Spicy Lyrics" : providerName;
@@ -597,7 +591,7 @@ public final class LyricsViewSupport {
             }
         }
         if (onlyMode != OnlyModeState.Mode.TRANS) {
-            final String rubyProvider = LyricsTargetLanguagePreference.rubyProviderLabel();
+            String rubyProvider = LyricsTargetLanguagePreference.rubyProviderLabel();
             String source = null;
             if (LyricsRequests.isRomanizationOff()) {
                 // No romanization, so the ruby takes its place.
@@ -782,27 +776,5 @@ public final class LyricsViewSupport {
                 animator = null;
             }
         }
-    }
-
-    /** A 48dp pill action button styled like the playback speed sheet actions. */
-    public static Button pillButton(Context context, String label, int textColor,
-                                    int background, Runnable action) {
-        Button button = new Button(context);
-        button.setText(label);
-        button.setAllCaps(false);
-        button.setTextColor(textColor);
-        button.setMinWidth(0);
-        button.setMinimumWidth(0);
-        button.setMinHeight(0);
-        button.setMinimumHeight(0);
-        button.setPaddingRelative(Dim.dp(8), 0, Dim.dp(8), 0);
-        button.setStateListAnimator(null);
-        GradientDrawable shape = new GradientDrawable();
-        shape.setCornerRadius(Dim.dp(24));
-        shape.setColor(background);
-        int ripple = (textColor & 0x00FFFFFF) | 0x29000000;
-        button.setBackground(new RippleDrawable(ColorStateList.valueOf(ripple), shape, null));
-        button.setOnClickListener(view -> action.run());
-        return button;
     }
 }

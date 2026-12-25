@@ -48,12 +48,15 @@ import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPrefere
 import app.morphe.patches.youtube.layout.seekbar.seekbarColorPatch
 import app.morphe.patches.youtube.misc.engagement.engagementPanelHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextBackgroundColor
 import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextImageDraw
+import app.morphe.patches.youtube.misc.litho.rendernext.overrideRenderNextBackgroundColor
 import app.morphe.patches.youtube.misc.litho.rendernext.renderNextHookPatch
 import app.morphe.patches.youtube.misc.navigation.addBottomBarContainerHook
 import app.morphe.patches.youtube.misc.navigation.navigationBarHookPatch
 import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_31_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_20_51_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_06_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_08_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater
@@ -390,6 +393,10 @@ val themePatch = baseThemePatch(
         // The feed video cards have the same color as backgrounds that are themed.
         lithoDrawableColorHook("$EXTENSION_CLASS->getFeedCardColor(Landroid/graphics/drawable/Drawable;I)I")
 
+        // RenderNext draws the same backgrounds without a drawable.
+        hookRenderNextBackgroundColor("$EXTENSION_CLASS->getRenderNextFeedCardColor(Ljava/lang/Object;I)I")
+        overrideRenderNextBackgroundColor("$EXTENSION_CLASS->getValue(I)I")
+
         // The colors of the linear gradients of Elements components are values the server gives, and they are not
         // passed through the color hook of the other Litho components. A gradient that fades into the background,
         // such as the fade at the end of the collapsed description, is composited as an eraser instead.
@@ -463,6 +470,25 @@ val themePatch = baseThemePatch(
                         move-result v$colorRegister
                     """
                 )
+            }
+        }
+
+        // The white filter of the Cast button of the player is set on the state all copies of the icon share, and a
+        // filter wins over a tint, so the Cast icons of the menus ignored the text color. Give the button its own state.
+        if (is_20_51_or_greater) {
+            PlayerCastButtonFingerprint.let {
+                it.method.apply {
+                    val index = it.instructionMatches.last().index
+                    val drawableRegister = getInstruction<FiveRegisterInstruction>(index).registerC
+
+                    addInstructions(
+                        index,
+                        """
+                            invoke-virtual { v$drawableRegister }, Landroid/graphics/drawable/Drawable;->mutate()Landroid/graphics/drawable/Drawable;
+                            move-result-object v$drawableRegister
+                        """
+                    )
+                }
             }
         }
 
@@ -603,6 +629,19 @@ val themePatch = baseThemePatch(
                 fingerprint.matchAllMethodIndicesForEach { index ->
                     insertLiteralOverride(index, transparentTopBar)
                 }
+            }
+
+            // The tabs bar covers the gradient that a channel page has in its own colors,
+            // so it gets the colors of the page behind it. The flags above stay as they are.
+            TabsBarBackgroundColorFingerprint.let {
+                val index = it.instructionMatches.last().index
+                val tabsBarRegister = it.method.getInstruction<FiveRegisterInstruction>(index).registerC
+
+                it.method.addInstruction(
+                    index + 1,
+                    "invoke-static { v$tabsBarRegister }, " +
+                            "$EXTENSION_CLASS->setTabsBarPageBackground(Landroid/view/View;)V"
+                )
             }
 
             // The tabs bar of a page is left without a background while the transparent top bar is on.

@@ -40,14 +40,6 @@ import app.morphe.extension.shared.settings.preference.TitledPreferenceCategory;
 @SuppressWarnings({"unused", "deprecation"})
 public class SponsorBlockStatsPreferenceCategory extends TitledPreferenceCategory {
 
-    public SponsorBlockStatsPreferenceCategory(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public SponsorBlockStatsPreferenceCategory(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
     public SponsorBlockStatsPreferenceCategory(Context context, AttributeSet attrs) {
         super(context, attrs);
     }

@@ -29,12 +29,14 @@ dependencies {
     implementation(libs.protobuf.javalite)
     implementation(libs.quackjs.java)
     testImplementation(libs.junit)
+    testImplementation(libs.json)
     // The shared extension is always added along with this one.
     compileOnly(libs.morphe.extensions.library)
     compileOnly(project(":extensions:shared:library"))
     compileOnly(project(":extensions:shared-youtube:stub"))
     testImplementation(libs.morphe.extensions.library)
     testImplementation(project(":extensions:shared:library"))
+    testImplementation(testFixtures(project(":extensions:shared:library")))
 }
 
 protobuf {

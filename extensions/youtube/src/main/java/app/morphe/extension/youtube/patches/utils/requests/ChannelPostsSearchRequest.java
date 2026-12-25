@@ -26,7 +26,9 @@ import java.util.function.BooleanSupplier;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.innertube.utils.InnertubeText;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.utils.JsonUtils;
 
 /**
  * Posts of a channel that have the search.
@@ -184,13 +186,13 @@ public final class ChannelPostsSearchRequest {
             return null;
         }
 
-        String text = ChannelSearchRequest.parseText(post.optJSONObject("contentText"));
-        String publishedTime = ChannelSearchRequest.parseText(post.optJSONObject("publishedTimeText"));
+        String text = InnertubeText.of(post.optJSONObject("contentText"));
+        String publishedTime = InnertubeText.of(post.optJSONObject("publishedTimeText"));
 
         JSONObject voteCount = post.optJSONObject("voteCount");
         String likes = accessibilityLabel(voteCount);
         if (likes.isEmpty()) {
-            likes = ChannelSearchRequest.parseText(voteCount);
+            likes = InnertubeText.of(voteCount);
         }
 
         StringBuilder searchText = new StringBuilder(text);
@@ -222,16 +224,11 @@ public final class ChannelPostsSearchRequest {
                 if (thumbnail != null) {
                     thumbnailUrl = ChannelSearchRequest.widestThumbnail(thumbnail.optJSONArray("thumbnails"));
                 }
-                appendSearchText(searchText, ChannelSearchRequest.parseText(video.optJSONObject("title")));
+                appendSearchText(searchText, InnertubeText.of(video.optJSONObject("title")));
             } else if (poll != null) {
                 JSONArray choices = poll.optJSONArray("choices");
-                if (choices != null) {
-                    for (int i = 0, length = choices.length(); i < length; i++) {
-                        JSONObject choice = choices.optJSONObject(i);
-                        if (choice != null) {
-                            appendSearchText(searchText, ChannelSearchRequest.parseText(choice.optJSONObject("text")));
-                        }
-                    }
+                for (JSONObject choice : JsonUtils.objects(choices)) {
+                    appendSearchText(searchText, InnertubeText.of(choice.optJSONObject("text")));
                 }
             }
         }
@@ -251,8 +248,7 @@ public final class ChannelPostsSearchRequest {
      * their original size.
      */
     private static String imageUrl(JSONObject imageRenderer) {
-        JSONObject image = imageRenderer.optJSONObject("image");
-        JSONArray thumbnails = image == null ? null : image.optJSONArray("thumbnails");
+        JSONArray thumbnails = JsonUtils.findArray(imageRenderer, "image", "thumbnails");
         if (thumbnails == null || thumbnails.length() == 0) {
             return "";
         }
@@ -261,9 +257,7 @@ public final class ChannelPostsSearchRequest {
         int bestWidth = Integer.MAX_VALUE;
         String widest = "";
         int widestWidth = -1;
-        for (int i = 0, length = thumbnails.length(); i < length; i++) {
-            JSONObject entry = thumbnails.optJSONObject(i);
-            if (entry == null) continue;
+        for (JSONObject entry : JsonUtils.objects(thumbnails)) {
             String url = entry.optString("url");
             final int width = entry.optInt("width");
             if (url.isEmpty()) continue;
@@ -399,13 +393,11 @@ public final class ChannelPostsSearchRequest {
             // Not a tab list, such as a page that is only the posts.
             return "";
         }
-        for (int i = 0, length = tabs.length(); i < length; i++) {
-            JSONObject tab = tabs.optJSONObject(i);
-            JSONObject tabRenderer = tab == null ? null : tab.optJSONObject("tabRenderer");
+        for (JSONObject tab : JsonUtils.objects(tabs)) {
+            JSONObject tabRenderer = JsonUtils.findObject(tab, "tabRenderer");
             if (tabRenderer == null || !isPostsTab(tabRenderer)) continue;
 
-            JSONObject endpoint = tabRenderer.optJSONObject("endpoint");
-            JSONObject browse = endpoint == null ? null : endpoint.optJSONObject("browseEndpoint");
+            JSONObject browse = JsonUtils.findObject(tabRenderer, "endpoint", "browseEndpoint");
             // The params of a tab are url encoded, such as "%3D" for "=".
             return browse == null ? "" : Uri.decode(browse.optString("params"));
         }
@@ -417,9 +409,8 @@ public final class ChannelPostsSearchRequest {
         if (tabs == null) {
             return true;
         }
-        for (int i = 0, length = tabs.length(); i < length; i++) {
-            JSONObject tab = tabs.optJSONObject(i);
-            JSONObject tabRenderer = tab == null ? null : tab.optJSONObject("tabRenderer");
+        for (JSONObject tab : JsonUtils.objects(tabs)) {
+            JSONObject tabRenderer = JsonUtils.findObject(tab, "tabRenderer");
             if (tabRenderer != null && tabRenderer.optBoolean("selected")) {
                 return isPostsTab(tabRenderer);
             }
@@ -430,8 +421,7 @@ public final class ChannelPostsSearchRequest {
     private static boolean isPostsTab(JSONObject tabRenderer) {
         JSONObject endpoint = tabRenderer.optJSONObject("endpoint");
         if (endpoint == null) return false;
-        JSONObject commandMetadata = endpoint.optJSONObject("commandMetadata");
-        JSONObject web = commandMetadata == null ? null : commandMetadata.optJSONObject("webCommandMetadata");
+        JSONObject web = JsonUtils.findObject(endpoint, "commandMetadata", "webCommandMetadata");
         String url = web == null ? "" : web.optString("url");
         return url.endsWith("/posts") || url.endsWith("/community");
     }
@@ -503,15 +493,13 @@ public final class ChannelPostsSearchRequest {
     }
 
     private static String parseChannelName(JSONObject json) {
-        JSONObject metadata = json.optJSONObject("metadata");
-        JSONObject channel = metadata == null ? null : metadata.optJSONObject("channelMetadataRenderer");
+        JSONObject channel = JsonUtils.findObject(json, "metadata", "channelMetadataRenderer");
         return channel == null ? "" : channel.optString("title");
     }
 
     private static String accessibilityLabel(@Nullable JSONObject text) {
         if (text == null) return "";
-        JSONObject accessibility = text.optJSONObject("accessibility");
-        JSONObject data = accessibility == null ? null : accessibility.optJSONObject("accessibilityData");
+        JSONObject data = JsonUtils.findObject(text, "accessibility", "accessibilityData");
         return data == null ? "" : data.optString("label");
     }
 }

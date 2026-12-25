@@ -25,7 +25,7 @@ public final class HangulRomanizer {
         if (line == null || line.isEmpty()) {
             return null;
         }
-        final int[] groups = new int[line.length()];
+        int[] groups = new int[line.length()];
         Arrays.fill(groups, -1);
         int group = -1;
         boolean inRun = false;

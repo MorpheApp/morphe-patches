@@ -584,6 +584,7 @@ Pristabdžius crossfade norint žiūrėti muzikinį vaizdo įrašą, kai kurie v
   <string name="morphe_music_listenbrainz_api_url_summary">ListenBrainz API adresas. Pakeiskite jį, jei norite naudoti savo priegląudą ListenBrainz suderinamam serveriui, pavyzdžiui, „Maloja“ arba „Koito“. Pavyzdys: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">Mėgti patikusius kūrinius</string>
   <string name="morphe_music_lastfm_love_on_like_summary">Automatiškai pažymėti kūrinius kaip mėgstamus „Last.fm“, kai juos pažymite „Patinka“ „YouTube Music“ (ir pašalinti mėgstamo žymę, kai panaikinama „Patinka“ arba pažymima „Nepatinka“)</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm: per šią programėlę nebe galima pažymėti takinių kaip patinkančių. Scrobbling vis dar veikia</string>
   <string name="morphe_music_lastfm_token_title">Last.fm Paskyra</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">Prisijungta kaip %s. Palieskite, kad tvarkytumėte paskyrą</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">Įveskite savo Last.fm duomenis, kad prisijungtumėte</string>
@@ -627,6 +628,10 @@ Kad funkcija veiktų grojant fone, „YouTube Music“ baterijos naudojimą nust
   <string name="morphe_discord_rpc_hide_when_paused_summary">Pašalinti takelį iš profilio, kai grojimas yra sustabdytas</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">Valyti metaduomenis</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Pašalinti nereikalingą informaciją, pavyzdžiui, „Official Video“, „Remastered“ ir „- Topic“</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Rodyti animuotą viršelį</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Rodyti dainos animuotą viršelį, jei įjungtas animuotas viršelis, arba trumpą animuotą peržiūrą, jei grojamas vaizdo įrašas
+
+Reikia prisijungti naudojant savo Discord paskyrą"</string>
   <string name="morphe_discord_rpc_show_album_title">Rodyti albumo pavadinimą</string>
   <string name="morphe_discord_rpc_show_album_summary">Rodyti albumo pavadinimą kartu su viršeliu</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Rodyti mygtuką, kuris atidaro takinį „YouTube Music“</string>
@@ -789,15 +794,7 @@ Pirmas stulpelis yra žodis, antras – jo tarimas; papildomi stulpeliai ir eilu
   <string name="morphe_music_lyrics_cache_offsets_cleared">Laikini poslinkiai išvalyti</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Ištrinti %1$s MB (%2$s elementų) visų talpinamųjų dainų tekstų duomenų, saugomų šiame įrenginyje?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Automatiškai gauti dainų tekstus atsisiunčiant</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Išsaugoti dainų tekstus atskirai atsisiuntusioms dainoms ir grosežiniams sąrašams bei ištrinti juos ištrinant atsisiuntimus</string>
-  <string name="morphe_music_lyrics_auto_translate_downloads_title">Automatiškai versti atsisiuntus dainų tekstus</string>
-  <string name="morphe_music_lyrics_auto_translate_downloads_summary">Naudoti įrašytus vertimus arba gauti vertimus atsisiunčiant dainas ir grosežinius sąrašus</string>
-  <string name="morphe_music_lyrics_download_translation_source_title">Atsisiųsti vertimo šaltinį</string>
-  <string name="morphe_music_lyrics_download_translation_source_entry_follow">Laikytis vertimo prioriteto</string>
-  <string name="morphe_music_lyrics_cache_downloaded_category_title">Atsisiuntus dainų tekstus</string>
-  <string name="morphe_music_lyrics_cache_clear_downloaded_title">Išvalyti atsisiuntus dainų tekstus</string>
-  <string name="morphe_music_lyrics_cache_downloaded_summary">%1$s MB (%2$s dainos)</string>
-  <string name="morphe_music_lyrics_cache_confirm_downloaded">Ištrinti %1$s MB (%2$s dainų) teksto, išsaugoto atsisiuntusioms takoms? Jūsų atsisiuntusi audio failai nebus pašalinti.</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Atskiraite dainų žodžius atsisiuntusioms dainoms ir grosežiniams sąrašams, įskaitant esamus atsisiuntimus, pašalinkite juos ištrinus atsisiuntimą ir pridėkite juos prie eksportuotų audio failų</string>
   <string name="morphe_music_lyrics_download_notif_title">Tekstai offlain</string>
   <string name="morphe_music_lyrics_download_notif_finding">Ieškoma dainų offlain tekstams...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Išsaugoma offlain tekstai (%1$s/%2$s)...</string>
@@ -876,7 +873,15 @@ Reikalingi slapukai: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_show_section_title">Rodyti dalių žymes</string>
   <string name="morphe_music_lyrics_show_section_summary">Pažymėkite kiekvieną naują dainos teksto dalį maža žyme, pvz., posmas arba priedainis</string>
   <string name="morphe_music_lyrics_show_copy_button_title">Rodyti kopijavimo mygtuką</string>
-  <string name="morphe_music_lyrics_show_copy_button_summary">Paspauskite, kad nukopijuotumėte rodomus dainos žodžius, ilgai paspauskite, kad išsaugotumėte neapdoruotą šaltinį ir TTML failą</string>
+  <string name="morphe_music_lyrics_show_copy_button_summary">Bakstelėkite, kad nukopijuotumėte rodomus žodžius, palaikykite ilgiau, kad išsaugotumėte žodžių failus</string>
+  <string name="morphe_music_lyrics_save_format_title">Išsaugoti žodžių failus</string>
+  <string name="morphe_music_lyrics_save_format_summary">Ilgai spaudžiant „Kopijuoti“ mygtuką išsaugoma: %s</string>
+  <string name="morphe_music_lyrics_save_format_source">Tik originalus failas</string>
+  <string name="morphe_music_lyrics_save_format_ttml">Originalus + TTML (su vertimais, romanizacija ir autorais)</string>
+  <string name="morphe_music_lyrics_save_format_lrc">Originalus + LRC (tik originalus tekstas ir laiko žymės)</string>
+  <string name="morphe_music_lyrics_save_format_all">Originalus + TTML + LRC</string>
+  <string name="morphe_music_lyrics_save_lrc_title">Išsaugoti kaip LRC failą</string>
+  <string name="morphe_music_lyrics_save_lrc_summary">Ilgai paspaudus „Kopijuoti“ mygtuką, išsaugomas LRC failas, o ne TTML failas. LRC failuose yra tik originalūs dainos žodžiai, be vertimų ar romanizacijos</string>
   <string name="morphe_music_lyrics_long_press_share_mode_title">Ilgai paspauskite, kad pasirinktumėte dainos žodžius</string>
   <string name="morphe_music_lyrics_long_press_share_mode_summary">Ilgiau paspauskite dainos eilutę, kad pasirinktumėte 1–5 eilutes bendrinimui vietoj žodžio ar eilutės kopijavimo</string>
   <string name="morphe_music_lyrics_show_translate_button_title">Rodyti vertimo mygtuką</string>
@@ -1002,9 +1007,9 @@ Reikalingi slapukai: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_search_empty">Įveskite dainos pavadinimą ir atlikėją</string>
   <string name="morphe_music_lyrics_search_google">Ieškoti per „Google“</string>
   <string name="morphe_music_lyrics_search_no_providers">Nė vienas iš įjungtų tiekėjų negali ieškoti kitų dainų</string>
-  <string name="morphe_music_lyrics_import_ttml">Importuoti TTML failą</string>
+  <string name="morphe_music_lyrics_import_ttml">Importuoti LRC arba TTML failą</string>
   <string name="morphe_music_lyrics_import_ttml_success">Dainos žodžiai iš failo importuoti</string>
-  <string name="morphe_music_lyrics_import_ttml_invalid">Faile nėra TTML dainos žodžių</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">Faile nėra dainos žodžių</string>
   <string name="morphe_music_lyrics_import_ttml_cleared">Importuotos dainos žodžiai ištrinti</string>
   <string name="morphe_music_lyrics_import_ttml_clear_failed">Nepavyko ištrinti importuotų dainos žodžių</string>
   <string name="morphe_music_lyrics_import_ttml_stale">Importuojant failą daina buvo pakeista</string>
@@ -1197,6 +1202,10 @@ Bakstelėkite žemiau 두 gånger, kad įrašytumėte \"SponsorBlock\" segmentą
   <string name="morphe_music_lyrics_transcribe_aligning">Sinchronizuojama</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Taikyti sinchronizavimą</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Prašyti QuickLRC transkribuoti</string>
+  <string name="morphe_music_lyrics_none_available">Žodžių nėra</string>
+  <string name="morphe_music_lyrics_instrumental">Instrumentalinis</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Rodyti instrumentalų</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Instrumentalinių takelių žodžių puslapyje vietoj žodžių rodomas užrašas \"Instrumentalinis\"</string>
   <string name="morphe_music_lyrics_transcribe_working">Transkribuojama</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Transkripcija atšaukta</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Transkribuoti galima tik tuos kūrinius, kurie grojami iš YouTube</string>
@@ -1294,7 +1303,8 @@ Dainų tekstai ateina iš trečiųjų paslaugų, kurios nėra susijusios su Morp
 
 Įjungus kryžminį išnykimą, šie nustatymai bus pakeisti automatiškai. Išejus iš nustatymų, programėlė bus perkelta."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Įjungti</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Išorinis PoToken tiekėjas (PotHelper) nėra naudojamas, kai įjungta funkcija \"Apsimuikavus vaizdo srautus\"</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG srautų klastojimas\" bus išjungtas</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Konfiguruoti kryžminį išnykimą</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Plyniam perėjimui reikalingas pataisymas „Spoof video streams“. Dar kartą pataisykite programėlę, įtraukę jį</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
@@ -1343,6 +1353,59 @@ Dainų tekstai ateina iš trečiųjų paslaugų, kurios nėra susijusios su Morp
   <string name="morphe_music_smart_loudness_song_boost">Dainos garsumo padidinimas</string>
   <string name="morphe_music_smart_loudness_song_boost_summary">Užprašoma iki dvigubos signalo amplitudės (+6 dB). Didesnis stiprinimas gali sukelti garso perkrautą, ypač garsiuose takiniuose</string>
   <string name="morphe_music_smart_loudness_song_boost_confirm">Padidinti visų dainų garsumą %s%%? Didesnis stiprinimas gali sukelti garso perkrautą ir iškraipymą. Per didelis garsumas gali sugadinti jūsų klausą, garsiakalbius ir ausines</string>
+  <string name="morphe_music_show_sound_studio_player_button_title">Rodyti „Sound Studio“ mygtuką</string>
+  <string name="morphe_music_show_sound_studio_player_button_summary">Rodomas mygtukas grotuvo viršutinėje juostoje, leidžiantis keisti garsą. Ilgai paspauskite mygtuką, kad įjungtumėte arba išjungtumėte efektus</string>
+  <string name="morphe_music_sound_studio_title">Garso studija</string>
+  <string name="morphe_music_sound_studio_effects">Garso efektai</string>
+  <string name="morphe_music_sound_studio_effects_summary">Išjungus šią funkciją, jūsų nustatymai išlieka</string>
+  <string name="morphe_music_sound_studio_on">Įjungta</string>
+  <string name="morphe_music_sound_studio_off">Išjungta</string>
+  <string name="morphe_music_sound_studio_changed">Pakeista</string>
+  <string name="morphe_music_sound_studio_percent">%s%%</string>
+  <string name="morphe_music_sound_studio_speed_value">%sx</string>
+  <string name="morphe_music_sound_studio_presets">Iš anksto nustatyta</string>
+  <string name="morphe_music_sound_studio_preset_flat">Plana</string>
+  <string name="morphe_music_sound_studio_preset_custom">Pasirinktinis</string>
+  <string name="morphe_music_sound_studio_preset_beat_blast">Taktų sprogimas</string>
+  <string name="morphe_music_sound_studio_preset_panoramic_360">Panoramic 360°</string>
+  <string name="morphe_music_sound_studio_preset_hi_fi_live">Hi-Fi gyvas</string>
+  <string name="morphe_music_sound_studio_preset_clear_vocal">Garsus vokalas</string>
+  <string name="morphe_music_sound_studio_preset_mega_bass">Mega bosas</string>
+  <string name="morphe_music_sound_studio_preset_bass_boost">Boso stiprinimas</string>
+  <string name="morphe_music_sound_studio_preset_dj_club">DJ klubas</string>
+  <string name="morphe_music_sound_studio_preset_vinyl">Vinilas</string>
+  <string name="morphe_music_sound_studio_preset_jazz">Džazas</string>
+  <string name="morphe_music_sound_studio_preset_pop">Pop</string>
+  <string name="morphe_music_sound_studio_preset_rock">Rokas</string>
+  <string name="morphe_music_sound_studio_preset_crl">CRL</string>
+  <string name="morphe_music_sound_studio_preset_slowed_reverb">Lėtiau + reverb</string>
+  <string name="morphe_music_sound_studio_preset_nightcore">Nightcore</string>
+  <string name="morphe_music_sound_studio_preset_8d">8D</string>
+  <string name="morphe_music_sound_studio_spatial">Erdvė</string>
+  <string name="morphe_music_sound_studio_panoramic">Panoraminis 360°</string>
+  <string name="morphe_music_sound_studio_panoramic_width">Plotis</string>
+  <string name="morphe_music_sound_studio_mega_bass">Mega basas</string>
+  <string name="morphe_music_sound_studio_beat_blast">Taktų sprogimas (taktas garsesnis už vokalo)</string>
+  <string name="morphe_music_sound_studio_vocal_clarity">Grynas vokalas</string>
+  <string name="morphe_music_sound_studio_equalizer">Ekvalizatorius</string>
+  <string name="morphe_music_sound_studio_tone">Tonas</string>
+  <string name="morphe_music_sound_studio_sub_bass">Sub-basas</string>
+  <string name="morphe_music_sound_studio_reverb">Reverberacija</string>
+  <string name="morphe_music_sound_studio_drive">Šiltas garsas</string>
+  <string name="morphe_music_sound_studio_speed">Greitis</string>
+  <string name="morphe_music_sound_studio_speed_pitch">Složintas arba paspartintas (tonacija keičiasi)</string>
+  <string name="morphe_music_sound_studio_tempo">Tempo (tonacija išlaikoma)</string>
+  <string name="morphe_music_sound_studio_8d">8D garsas</string>
+  <string name="morphe_music_sound_studio_8d_enabled">Įjungti 8D garsą</string>
+  <string name="morphe_music_sound_studio_8d_summary">Daina suksi aplink galvą. Geriausia klausytis su ausinėmis</string>
+  <string name="morphe_music_sound_studio_8d_round">Aplink galvą</string>
+  <string name="morphe_music_sound_studio_8d_ear_to_ear">Iš ausies į ausią</string>
+  <string name="morphe_music_sound_studio_8d_amount">Kiekis</string>
+  <string name="morphe_music_sound_studio_8d_turns">Sukimų per minutę</string>
+  <string name="morphe_music_sound_studio_8d_height">Aukštis</string>
+  <string name="morphe_music_sound_studio_8d_room">Kambarys</string>
+  <string name="morphe_music_sound_studio_8d_bass_center">Laikyti basą centre</string>
+  <string name="morphe_music_sound_studio_8d_reverse">Sukti kita puse</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">Išmanie atsisiuntimai</string>
   <string name="morphe_music_smart_downloads_screen_summary">Automatiškai atsisiunkti dainas, kurias dažnai grojate</string>
@@ -1599,6 +1662,14 @@ Kaina
   <string name="morphe_music_ask_music_voice">Balsas</string>
   <string name="morphe_music_ask_music_voice_prompt">Klauskite apie muziką</string>
   <string name="morphe_music_ask_music_voice_unavailable">Balsinis įvestis nepasiekiamas</string>
+  <string name="morphe_music_ask_music_voice_listening">Klausausi…</string>
+  <string name="morphe_music_ask_music_voice_stop">Sustabdyti</string>
+  <string name="morphe_music_ask_music_voice_no_match">Nesupratau. Pabandykite dar kartą</string>
+  <string name="morphe_music_ask_music_voice_permission">Leiskite naudoti mikrofoną, kad bendrautumėte su „Ask Music“</string>
+  <string name="morphe_music_ask_music_sound_badge">Garsas pakeistas</string>
+  <string name="morphe_music_ask_music_sound_undo">Anuliuoti</string>
+  <string name="morphe_music_ask_music_sound_undone">Garsumo pakeitimai panaikinti</string>
+  <string name="morphe_music_ask_music_sound_nothing_to_undo">Nėra ką panaikinti</string>
   <string name="morphe_music_ask_music_add_image">Pridėti nuotrauką</string>
   <string name="morphe_music_ask_music_remove_image">Pašalinti nuotrauką</string>
   <string name="morphe_music_ask_music_image_attached">Nuotrauka prisegta</string>

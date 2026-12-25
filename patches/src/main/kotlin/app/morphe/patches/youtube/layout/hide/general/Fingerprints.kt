@@ -726,7 +726,24 @@ internal object ActionBarMenuBuilderFingerprint : Fingerprint(
     filters = listOf(
         methodCall(smali = "Landroid/util/SparseArray;->size()I"),
         methodCall(smali = "Landroid/view/MenuInflater;->inflate(ILandroid/view/Menu;)V"),
-        methodCall(smali = "Landroid/view/Menu;->add(IIILjava/lang/CharSequence;)Landroid/view/MenuItem;")
+        methodCall(smali = "Landroid/view/Menu;->add(IIILjava/lang/CharSequence;)Landroid/view/MenuItem;"),
+        // The titles of the items added without a title are set after all the items are added,
+        // and so is if an item is a button of the toolbar.
+        methodCall(smali = "Landroid/view/Menu;->getItem(I)Landroid/view/MenuItem;"),
+        opcode(Opcode.RETURN_VOID)
+    )
+)
+
+/**
+ * Item of the menu of a toolbar.
+ */
+internal object ToolbarMenuItemSetShowAsActionFingerprint : Fingerprint(
+    name = "setShowAsAction",
+    returnType = "V",
+    parameters = listOf("I"),
+    filters = listOf(
+        string("SHOW_AS_ACTION_ALWAYS, SHOW_AS_ACTION_IF_ROOM, and SHOW_AS_ACTION_NEVER are mutually exclusive."),
+        fieldAccess(opcode = Opcode.IPUT, definingClass = "this", type = "I")
     )
 )
 
@@ -1294,4 +1311,50 @@ internal object TapAndHoldSpeedEndFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = { "V" },
     parameters = { listOf() }
+)
+
+/**
+ * Builds the layouts of Litho texts.
+ */
+internal object LithoTextLayoutFingerprint : Fingerprint(
+    returnType = "Landroid/text/Layout;",
+    parameters = listOf(),
+    filters = listOf(
+        methodCall(definingClass = $$"Landroid/text/StaticLayout$Builder;", name = "obtain"),
+        methodCall(definingClass = $$"Landroid/text/StaticLayout$Builder;", name = "setMaxLines"),
+        methodCall(definingClass = $$"Landroid/text/StaticLayout$Builder;", name = "build")
+    ),
+    strings = listOf(
+        "TextLayoutBuilder",
+        "Hit bug #35412, retrying with Spannables removed"
+    )
+)
+
+/**
+ * Matches the two RenderNext paragraph implementations. Each chooses between a single-line
+ * BoringLayout and a StaticLayout.
+ */
+internal object RenderNextParagraphLayoutFingerprint : Fingerprint(
+    isStatic = true,
+    returnType = "Landroid/text/Layout;",
+    parameters = listOf(
+        "Ljava/lang/CharSequence;",
+        "Landroid/text/TextPaint;",
+        "I",
+        $$"Landroid/text/Layout$Alignment;",
+        "Landroid/text/TextDirectionHeuristic;",
+        "Z",
+        "Z",
+        $$"Landroid/text/TextUtils$TruncateAt;",
+        "I",
+        "Z",
+        "L",
+        "L",
+        "Ljava/lang/Integer;"
+    ),
+    filters = listOf(
+        methodCall(definingClass = $$"Landroid/text/StaticLayout$Builder;", name = "obtain"),
+        methodCall(definingClass = $$"Landroid/text/StaticLayout$Builder;", name = "setMaxLines"),
+        methodCall(definingClass = $$"Landroid/text/StaticLayout$Builder;", name = "build")
+    )
 )

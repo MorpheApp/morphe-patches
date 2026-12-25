@@ -19,20 +19,8 @@ import app.morphe.extension.music.patches.askmusic.AskMusicPatch;
 @SuppressWarnings({"unused", "deprecation"})
 public final class AskMusicStudioPreference extends Preference {
 
-    public AskMusicStudioPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public AskMusicStudioPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
     public AskMusicStudioPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-
-    public AskMusicStudioPreference(Context context) {
-        super(context);
     }
 
     @Override

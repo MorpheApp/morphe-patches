@@ -15,7 +15,7 @@ import app.morphe.patches.music.misc.playservice.is_9_30_or_greater
 import app.morphe.util.insertLiteralOverride
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
-// Fixes for casting through a GmsCore with Cast support.
+// Fixes for casting through a MicroG with Cast support.
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/music/patches/CastFixesPatch;"
 
@@ -32,7 +32,7 @@ internal fun allowCastingToAudioOnlyDevices() {
 /**
  * On a device that also has the real Play services, its MediaRouter2 provider lists every Cast
  * device a second time. Its routes are filtered out of the app's media router. The legacy route
- * provider service of Play services is skipped by GmsCore support.
+ * provider service of Play services is skipped by MicroG support.
  */
 internal fun hidePlayServicesCastRoutes() {
     MediaRoute2ProviderRefreshRoutesFingerprint.let {

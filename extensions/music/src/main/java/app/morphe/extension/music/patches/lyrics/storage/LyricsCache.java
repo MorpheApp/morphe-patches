@@ -46,6 +46,8 @@ import app.morphe.extension.music.patches.lyrics.romanizers.ScriptDetector;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.utils.Folders;
+import app.morphe.extension.shared.utils.StreamUtils;
 
 /**
  * Two level lyrics store: an in memory map for the current session, and on disk so that replaying
@@ -80,6 +82,7 @@ public final class LyricsCache {
     private static final String HEADER_VIDEO_ID = "#videoId=";
     private static final String HEADER_TRACK = "#track=";
     private static final String NOT_FOUND_MARKER = "#notfound";
+    private static final String INSTRUMENTAL_MARKER = "#instrumental";
     private static final String RAW_SUFFIX = ".raw";
     /** Story background facts go stale; expire them after seven days. */
     private static final long STORY_TTL_MS = 7L * 24 * 60 * 60 * 1000;
@@ -103,9 +106,9 @@ public final class LyricsCache {
 
     @Nullable
     public static Lyrics get(TrackInfo track, String source, @Nullable String videoId) {
-        final String key = key(track, source);
+        String key = key(track, source);
         if (needsProviderTtl(source)) {
-            final Long fetchedAt = fetchedAtByKey.get(key);
+            Long fetchedAt = fetchedAtByKey.get(key);
             if (fetchedAt != null && System.currentTimeMillis() - fetchedAt > PROVIDER_TTL_MS) {
                 memoryCache.remove(key);
                 fetchedAtByKey.remove(key);
@@ -216,7 +219,7 @@ public final class LyricsCache {
                     + " videoFile=" + name(videoFile) + " trackFile=" + name(file));
             return null;
         }
-        final File source = file;
+        File source = file;
         Logger.printInfo(() -> "LyricsPref read: " + source.getName());
 
         LyricsPreference preference = readPreferenceFile(source,
@@ -546,7 +549,7 @@ public final class LyricsCache {
         if (directory == null) {
             return null;
         }
-        final LyricsAiEndpointConfig.Endpoint endpoint =
+        LyricsAiEndpointConfig.Endpoint endpoint =
                 LyricsAiEndpointConfig.effective(Feature.SHARE);
         String config = endpoint.model() + '\n'
                 + endpoint.baseUrl() + '\n'
@@ -592,9 +595,7 @@ public final class LyricsCache {
             String lineText = tab >= 0 ? row.substring(0, tab) : row;
             List<Word> origWords = orig.words();
             if (origWords.isEmpty()) {
-                restored.add(new LyricsLine(orig.startTimeMs(), orig.endTimeMs(), lineText,
-                        Collections.emptyList(), orig.agentId(), orig.isDuet(), orig.isBG(),
-                        orig.songPart()));
+                restored.add(orig.withText(lineText, Collections.emptyList()));
                 continue;
             }
             if (tab < 0) {
@@ -609,11 +610,9 @@ public final class LyricsCache {
             List<Word> words = new ArrayList<>(origWords.size());
             for (int w = 0; w < origWords.size(); w++) {
                 Word ow = origWords.get(w);
-                words.add(new Word(ow.startMs(), ow.endMs(), ow.text(),
-                        wordRomajis[w], ow.endsWithSpace(), ow.ruby()));
+                words.add(ow.withRomaji(wordRomajis[w]));
             }
-            restored.add(new LyricsLine(orig.startTimeMs(), orig.endTimeMs(), lineText, words,
-                    orig.agentId(), orig.isDuet(), orig.isBG(), orig.songPart()));
+            restored.add(orig.withText(lineText, words));
         }
         return restored;
     }
@@ -767,31 +766,28 @@ public final class LyricsCache {
     }
 
     @Nullable
-    private static File romanizationFile(TrackInfo track, String source,
-                                         List<String> sourceLines) {
-        // Only a chosen language changes the result, so "automatic" keeps the file it had.
-        final String language = Settings.LYRICS_ROMANIZE_LANGUAGE.get();
-        return derivedCacheFile(track, source,
-                LyricsRequests.isDefaultRomanizationLanguage()
-                        ? ".rom.txt" : ".rom." + language.toLowerCase(Locale.ROOT) + ".txt",
-                sourceLines);
+    private static File romanizationFile(TrackInfo track, String source, List<String> sourceLines) {
+        return romanizationFile(track, source, ".rom", sourceLines);
     }
 
     @Nullable
-    private static File wordRomanizationFile(TrackInfo track, String source,
-                                             List<String> sourceLines) {
-        final String language = Settings.LYRICS_ROMANIZE_LANGUAGE.get();
-        return derivedCacheFile(track, source,
-                LyricsRequests.isDefaultRomanizationLanguage()
-                        ? ".wrom.txt" : ".wrom." + language.toLowerCase(Locale.ROOT) + ".txt",
-                sourceLines);
+    private static File wordRomanizationFile(TrackInfo track, String source, List<String> sourceLines) {
+        return romanizationFile(track, source, ".wrom", sourceLines);
+    }
+
+    @Nullable
+    private static File romanizationFile(TrackInfo track, String source, String suffix, List<String> sourceLines) {
+        // Only a chosen language changes the result, so "automatic" keeps the file it had.
+        String language = LyricsRequests.isDefaultRomanizationLanguage()
+                ? "" : "." + Settings.LYRICS_ROMANIZE_LANGUAGE.get().toLowerCase(Locale.ROOT);
+        return derivedCacheFile(track, source, suffix + language + ".txt", sourceLines);
     }
 
     @Nullable
     private static File aiTranslationFile(TrackInfo track, String source, String language,
                                           List<String> sourceLines, @Nullable String provider) {
         // A result cached from one provider must not be read back as another provider's answer.
-        final String providerPrefix = provider == null ? "" : provider + ".";
+        String providerPrefix = provider == null ? "" : provider + ".";
         return derivedCacheFile(track, source,
                 ".ai." + providerPrefix
                         + aiConfigKey(Feature.TRANSLATION, Settings.LYRICS_AI_TRANSLATION_PROMPT.get(),
@@ -812,7 +808,7 @@ public final class LyricsCache {
                                            List<String> sourceLines, @Nullable String provider) {
         // The prompt names the target language, so one file per language is needed. The
         // provider is in the name because each provider answers with its own model.
-        final String providerPrefix = provider == null ? "" : provider + ".";
+        String providerPrefix = provider == null ? "" : provider + ".";
         return derivedCacheFile(track, source,
                 ".ai." + providerPrefix
                         + aiConfigKey(Feature.ROMANIZATION, Settings.LYRICS_AI_ROMANIZATION_PROMPT.get(),
@@ -823,7 +819,7 @@ public final class LyricsCache {
     @Nullable
     private static File aiRubyFile(TrackInfo track, String source,
                                    List<String> sourceLines, @Nullable String provider) {
-        final String providerPrefix = provider == null ? "" : provider + ".";
+        String providerPrefix = provider == null ? "" : provider + ".";
         return derivedCacheFile(track, source,
                 ".ai." + providerPrefix
                         + aiConfigKey(Feature.ROMANIZATION, Settings.LYRICS_AI_RUBY_PROMPT.get())
@@ -841,7 +837,7 @@ public final class LyricsCache {
             // they never used for this provider. The provider prefix already isolates the file.
             config = "gemini_nano\n" + prompt;
         } else {
-            final LyricsAiEndpointConfig.Endpoint endpoint = LyricsAiEndpointConfig.effective(feature);
+            LyricsAiEndpointConfig.Endpoint endpoint = LyricsAiEndpointConfig.effective(feature);
             config = endpoint.baseUrl() + '\n'
                     + endpoint.model() + '\n'
                     + (endpoint.protocol() == null ? "openai_compatible" : endpoint.protocol().persistedId) + '\n'
@@ -908,21 +904,9 @@ public final class LyricsCache {
         Map<String, List<LyricsLine>> result = new HashMap<>();
         for (String language : embeddedTranslationLanguages(key)) {
             File file = embeddedTranslationsFile(key, language);
-            if (file == null || !file.exists()) {
-                continue;
-            }
-            try {
-                List<String> lines = Files.readAllLines(file.toPath(), StandardCharsets.UTF_8);
-                if (lines.isEmpty()) {
-                    continue;
-                }
-                List<LyricsLine> parsed = new ArrayList<>(lines.size());
-                for (String line : lines) {
-                    parsed.add(new LyricsLine(LyricsLine.NO_TIME, line));
-                }
-                result.put(language, parsed);
-            } catch (Exception ex) {
-                Logger.printDebug(() -> "Could not read embedded translations from cache", ex);
+            List<LyricsLine> lines = readUntimedLines(file);
+            if (lines != null) {
+                result.put(language, lines);
             }
         }
         return result.isEmpty() ? null : result;
@@ -934,13 +918,8 @@ public final class LyricsCache {
             return List.of();
         }
         String prefix = Integer.toHexString(key.hashCode()) + ".trans.";
-        File[] files = directory.listFiles((dir, name) ->
-                name.startsWith(prefix) && name.endsWith(".txt"));
-        if (files == null) {
-            return List.of();
-        }
-        List<String> languages = new ArrayList<>(files.length);
-        for (File file : files) {
+        List<String> languages = new ArrayList<>();
+        for (File file : Folders.list(directory, name -> name.startsWith(prefix) && name.endsWith(".txt"))) {
             String name = file.getName();
             languages.add(name.substring(prefix.length(), name.length() - ".txt".length()));
         }
@@ -963,8 +942,16 @@ public final class LyricsCache {
 
     @Nullable
     private static List<LyricsLine> readEmbeddedRomanization(String key) {
-        File file = embeddedRomanizationFile(key);
-        if (file == null || !file.exists()) {
+        return readUntimedLines(embeddedRomanizationFile(key));
+    }
+
+    /**
+     * The lines of a file that holds a translation or romanization saved along with its lyrics,
+     * or null if there is none.
+     */
+    @Nullable
+    static List<LyricsLine> readUntimedLines(@Nullable File file) {
+        if (file == null || !file.isFile()) {
             return null;
         }
         try {
@@ -977,8 +964,8 @@ public final class LyricsCache {
                 result.add(new LyricsLine(LyricsLine.NO_TIME, line));
             }
             return result;
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "Could not read embedded romanization from cache", ex);
+        } catch (IOException ex) {
+            Logger.printDebug(() -> "Could not read lyrics lines: " + file.getName(), ex);
             return null;
         }
     }
@@ -1025,7 +1012,8 @@ public final class LyricsCache {
                 videoIdByKey.put(key, header.videoId());
             }
             if (header.notFound()) {
-                return Lyrics.NOT_FOUND;
+                return lines.get(header.contentStart()).equals(INSTRUMENTAL_MARKER)
+                        ? Lyrics.INSTRUMENTAL : Lyrics.NOT_FOUND;
             }
 
             String content = String.join("\n",
@@ -1094,7 +1082,7 @@ public final class LyricsCache {
 
         for (int i = from; i < lines.size(); i++) {
             String line = lines.get(i);
-            if (line.equals(NOT_FOUND_MARKER)) {
+            if (isNoLyricsMarker(line)) {
                 notFound = true;
                 contentStart = i;
                 break;
@@ -1213,15 +1201,15 @@ public final class LyricsCache {
         // An LRC line cannot hold a reading on the word or the reading keyed by language, and
         // both are gone for good once written as one. Reading the file back brings them.
         if (TTML_FORMAT_TYPE.equals(formatType) && rawFormat != null && !rawFormat.isEmpty()) {
-            final Lyrics reread = TTMLParser.ttmlToLyrics(rawFormat, provider, sourceUrl);
+            Lyrics reread = TTMLParser.ttmlToLyrics(rawFormat, provider, sourceUrl);
             if (reread != null && !reread.isEmpty()) {
                 return withStoredInfo(reread, credits, about);
             }
         }
 
         List<LyricsLine> parsed = synced
-                ? LRCParser.parseSynced(content)
-                : LRCParser.parsePlain(content);
+                ? LRCParser.parseSynced(content, false)
+                : LRCParser.parsePlain(content, false);
         if (parsed.isEmpty()) {
             return null;
         }
@@ -1253,7 +1241,7 @@ public final class LyricsCache {
      * instead, which leaves the lyric to be fetched again rather than shown one line off.
      */
     @Nullable
-    private static List<LyricsLine> alignedSidecar(@Nullable List<LyricsLine> lines, int lineCount) {
+    static List<LyricsLine> alignedSidecar(@Nullable List<LyricsLine> lines, int lineCount) {
         return lines != null && lines.size() == lineCount ? lines : null;
     }
 
@@ -1292,11 +1280,11 @@ public final class LyricsCache {
 
         try {
             List<String> fileLines = new ArrayList<>();
-            final String videoId = videoIdByKey.get(key);
+            String videoId = videoIdByKey.get(key);
             if (lyrics == Lyrics.NOT_FOUND || lyrics.isEmpty()) {
                 // The marker ends the headers, so the video has to be named before it.
                 appendVideoId(fileLines, videoId);
-                fileLines.add(NOT_FOUND_MARKER);
+                fileLines.add(lyrics == Lyrics.INSTRUMENTAL ? INSTRUMENTAL_MARKER : NOT_FOUND_MARKER);
             } else {
                 appendLyrics(fileLines, lyrics, videoId);
             }
@@ -1323,8 +1311,7 @@ public final class LyricsCache {
                 Files.deleteIfExists(sidecar.toPath());
                 return;
             }
-            //noinspection ReadWriteStringCanBeUsed
-            Files.write(sidecar.toPath(), raw.getBytes(StandardCharsets.UTF_8));
+            StreamUtils.writeText(sidecar, raw);
         } catch (IOException ex) {
             Logger.printDebug(() -> "Could not write the lyrics raw cache", ex);
         }
@@ -1337,9 +1324,7 @@ public final class LyricsCache {
             return null;
         }
         try {
-            //noinspection ReadWriteStringCanBeUsed
-            String raw = new String(Files.readAllBytes(sidecar.toPath()),
-                    StandardCharsets.UTF_8);
+            String raw = StreamUtils.readText(sidecar);
             return raw.isEmpty() ? null : raw;
         } catch (IOException ex) {
             Logger.printDebug(() -> "Could not read the lyrics raw cache", ex);
@@ -1363,17 +1348,8 @@ public final class LyricsCache {
 
     private static synchronized void trimDiskCache() {
         File directory = offlineDirectory();
-        if (directory == null) {
-            return;
-        }
-
-        File[] files = directory.listFiles();
-        if (files == null) {
-            return;
-        }
-
-        List<File> mains = new ArrayList<>(files.length);
-        for (File file : files) {
+        List<File> mains = new ArrayList<>();
+        for (File file : Folders.list(directory)) {
             String name = file.getName();
             if (name.endsWith(RAW_SUFFIX)) {
                 if (!new File(directory, name.substring(0, name.length() - RAW_SUFFIX.length()))
@@ -1388,8 +1364,8 @@ public final class LyricsCache {
             return;
         }
 
-        final long[] modified = new long[mains.size()];
-        final Integer[] oldestFirst = new Integer[mains.size()];
+        long[] modified = new long[mains.size()];
+        Integer[] oldestFirst = new Integer[mains.size()];
         for (int i = 0; i < mains.size(); i++) {
             modified[i] = mains.get(i).lastModified();
             oldestFirst[i] = i;
@@ -1504,19 +1480,15 @@ public final class LyricsCache {
             return 0;
         }
         long freed = 0;
-        final File directory = offlineDirectory();
-        final File[] files = directory == null ? null : directory.listFiles();
-        if (files != null) {
-            for (File file : files) {
-                if (file.isDirectory()) {
-                    continue;
-                }
-                if (shouldDeleteForBucket(file, bucket)) {
-                    long len = file.length();
-                    Utils.deleteQuietly(file);
-                    if (!file.exists()) {
-                        freed += len;
-                    }
+        for (File file : Folders.list(offlineDirectory())) {
+            if (file.isDirectory()) {
+                continue;
+            }
+            if (shouldDeleteForBucket(file, bucket)) {
+                long len = file.length();
+                Utils.deleteQuietly(file);
+                if (!file.exists()) {
+                    freed += len;
                 }
             }
         }
@@ -1528,7 +1500,7 @@ public final class LyricsCache {
     }
 
     private static boolean shouldDeleteForBucket(File file, CacheBucket bucket) {
-        final String name = file.getName();
+        String name = file.getName();
         if (bucket == CacheBucket.ALL || classifyFile(name) == bucket) {
             return true;
         }
@@ -1544,15 +1516,15 @@ public final class LyricsCache {
     }
 
     private static boolean isTtmlOrOrphanRaw(File rawFile) {
-        final String name = rawFile.getName();
+        String name = rawFile.getName();
         if (!name.endsWith(RAW_SUFFIX)) {
             return false;
         }
-        final File parent = rawFile.getParentFile();
+        File parent = rawFile.getParentFile();
         if (parent == null) {
             return false;
         }
-        final File companion = new File(parent, name.substring(0, name.length() - RAW_SUFFIX.length()));
+        File companion = new File(parent, name.substring(0, name.length() - RAW_SUFFIX.length()));
         if (!companion.isFile()) {
             return true;
         }
@@ -1568,6 +1540,7 @@ public final class LyricsCache {
             }
             return false;
         } catch (IOException ex) {
+            Logger.printDebug(() -> "Could not read cached lyrics: " + rawFile, ex);
             return false;
         }
     }
@@ -1589,50 +1562,46 @@ public final class LyricsCache {
         int aiSectionItems = 0;
         long cardAiBytes = 0;
         int cardAiItems = 0;
-        final Set<String> seenPrefKeys = new HashSet<>();
+        Set<String> seenPrefKeys = new HashSet<>();
 
-        final File directory = offlineDirectory();
-        final File[] files = directory == null ? null : directory.listFiles();
-        if (files != null) {
-            for (File file : files) {
-                if (file.isDirectory()) {
-                    continue;
-                }
-                final String name = file.getName();
-                final long len = file.length();
-                switch (classifyFile(name)) {
-                    case LYRICS -> {
-                        lyricsBytes += len;
-                        if (name.endsWith(".lrc")) {
-                            if (!isNotFoundFile(file)) {
-                                lyricsItems++;
-                            }
-                        } else if (name.endsWith(".pref")) {
-                            String prefDedupKey = readPrefDedupKey(file);
-                            if (prefDedupKey != null
-                                    && (prefDedupKey.isEmpty() || seenPrefKeys.add(prefDedupKey))) {
-                                lyricsItems++;
-                            }
+        for (File file : Folders.list(offlineDirectory())) {
+            if (file.isDirectory()) {
+                continue;
+            }
+            String name = file.getName();
+            final long len = file.length();
+            switch (classifyFile(name)) {
+                case LYRICS -> {
+                    lyricsBytes += len;
+                    if (name.endsWith(".lrc")) {
+                        if (!isNotFoundFile(file)) {
+                            lyricsItems++;
+                        }
+                    } else if (name.endsWith(".pref")) {
+                        String prefDedupKey = readPrefDedupKey(file);
+                        if (prefDedupKey != null
+                                && (prefDedupKey.isEmpty() || seenPrefKeys.add(prefDedupKey))) {
+                            lyricsItems++;
                         }
                     }
-                    case TRANSLATION -> {
-                        translationBytes += len;
-                        translationItems++;
-                    }
-                    case TRANSLITERATION -> {
-                        transliterationBytes += len;
-                        transliterationItems++;
-                    }
-                    case AI_SECTION -> {
-                        aiSectionBytes += len;
-                        aiSectionItems++;
-                    }
-                    case CARD_AI -> {
-                        cardAiBytes += len;
-                        cardAiItems++;
-                    }
-                    default -> {
-                    }
+                }
+                case TRANSLATION -> {
+                    translationBytes += len;
+                    translationItems++;
+                }
+                case TRANSLITERATION -> {
+                    transliterationBytes += len;
+                    transliterationItems++;
+                }
+                case AI_SECTION -> {
+                    aiSectionBytes += len;
+                    aiSectionItems++;
+                }
+                case CARD_AI -> {
+                    cardAiBytes += len;
+                    cardAiItems++;
+                }
+                default -> {
                 }
             }
         }
@@ -1646,11 +1615,16 @@ public final class LyricsCache {
                 new BucketStats(0, TrackOffsetStore.count()));
     }
 
+    /** Whether the line ends the headers of an entry that has no lyrics. */
+    private static boolean isNoLyricsMarker(String line) {
+        return line.equals(NOT_FOUND_MARKER) || line.equals(INSTRUMENTAL_MARKER);
+    }
+
     private static boolean isNotFoundFile(File file) {
         try (BufferedReader reader = Files.newBufferedReader(file.toPath(), StandardCharsets.UTF_8)) {
             String line;
             while ((line = reader.readLine()) != null) {
-                if (NOT_FOUND_MARKER.equals(line)) {
+                if (isNoLyricsMarker(line)) {
                     return true;
                 }
                 if (!line.startsWith("#")) {
@@ -1659,6 +1633,7 @@ public final class LyricsCache {
             }
             return false;
         } catch (IOException ex) {
+            Logger.printDebug(() -> "Could not read cached lyrics: " + file, ex);
             return false;
         }
     }
@@ -1686,6 +1661,7 @@ public final class LyricsCache {
             }
             return videoId != null ? track + '\0' + videoId : track;
         } catch (IOException ex) {
+            Logger.printDebug(() -> "Could not read cached lyrics: " + file, ex);
             return null;
         }
     }
@@ -1716,7 +1692,11 @@ public final class LyricsCache {
         return LyricsDirectories.directory(LyricsDirectories.OFFLINE);
     }
 
-    /** The header lines of a cached lyrics file and the index its content starts at. */
+    /**
+     * The header lines of a cached lyrics file and the index its content starts at.
+     *
+     * @param notFound If the entry has a marker in place of lyrics, at the content start.
+     */
     record Header(boolean notFound, String provider, boolean synced,
                   @Nullable String sourceUrl, @Nullable String formatType,
                   @Nullable List<String> songwriters, @Nullable List<String> credits,

@@ -19,20 +19,8 @@ import app.morphe.extension.youtube.settings.Settings;
 @SuppressWarnings("unused")
 public class DeArrowVoteButtonSwitchPreference extends GuidelinesSwitchPreference {
 
-    public DeArrowVoteButtonSwitchPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public DeArrowVoteButtonSwitchPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
     public DeArrowVoteButtonSwitchPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-
-    public DeArrowVoteButtonSwitchPreference(Context context) {
-        super(context);
     }
 
     @Override

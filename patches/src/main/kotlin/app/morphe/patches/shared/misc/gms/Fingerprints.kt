@@ -4,6 +4,7 @@
  * https://github.com/MorpheApp/morphe-patches/pull/5145
  * https://github.com/MorpheApp/morphe-patches/pull/5844
  * https://github.com/MorpheApp/morphe-patches/pull/6189
+ * https://github.com/MorpheApp/morphe-patches/pull/7036
  *
  * Original hard forked code:
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
@@ -109,7 +110,7 @@ internal object ServiceCheckFingerprint : Fingerprint(
     strings = listOf("Google Play Services not available")
 )
 
-internal object GmsCoreSupportFingerprint : Fingerprint(
+internal object MicroGSupportFingerprint : Fingerprint(
     definingClass = EXTENSION_CLASS,
     name = "getGmsCoreVendorGroupId",
     returnType = "Ljava/lang/String;",
@@ -163,4 +164,45 @@ private object GnpRequestHeadersClassFingerprint : Fingerprint(
 internal object GnpRequestHeadersFingerprint : Fingerprint(
     classFingerprint = GnpRequestHeadersClassFingerprint,
     filters = gnpAndroidHeadersFilters()
+)
+
+/**
+ * Loads a cached push token, which is JSON with the app version it was saved with.
+ * YouTube and YT Music have two Firebase clients that share the cache, told apart by their log tag.
+ */
+internal class FirebaseLoadTokenFingerprint(logTag: String) : Fingerprint(
+    returnType = "L",
+    filters = listOf(
+        string("appVersion"),
+        string("Failed to parse token: "),
+        string(logTag)
+    )
+)
+
+internal class FirebaseSaveTokenFingerprint(logTag: String) : Fingerprint(
+    returnType = "V",
+    filters = listOf(
+        string("appVersion"),
+        methodCall(
+            smali = "Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;",
+            location = MatchAfterImmediately()
+        ),
+        string("Failed to encode token: "),
+        string(logTag)
+    )
+)
+
+/**
+ * The check if a cached push token is 7 days old or of another app version.
+ * Matched by the token class, since some versions have it inlined in an obfuscated class.
+ */
+internal class FirebaseTokenVersionCheckFingerprint(tokenClass: String) : Fingerprint(
+    filters = listOf(
+        // The maximum age of a token.
+        fieldAccess(opcode = Opcode.SGET_WIDE, definingClass = tokenClass, type = "J"),
+        methodCall(
+            smali = "Ljava/lang/String;->equals(Ljava/lang/Object;)Z",
+            location = MatchAfterWithin(6)
+        )
+    )
 )

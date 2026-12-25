@@ -47,7 +47,7 @@ class AboutLinksWebClient extends WebViewClient {
 
     @Override
     public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-        final String url = request.getUrl().toString();
+        String url = request.getUrl().toString();
         try {
             if (AboutDialogStyle.CLOSE_LINK_PLACEHOLDER_URL.equals(url)) {
                 dialog.dismiss();

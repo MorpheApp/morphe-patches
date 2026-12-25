@@ -26,6 +26,7 @@ import android.graphics.Color;
 import android.graphics.ComposeShader;
 import android.graphics.LinearGradient;
 import android.graphics.Paint;
+import android.graphics.PointF;
 import android.graphics.PorterDuff;
 import android.graphics.RectF;
 import android.graphics.Shader;
@@ -368,53 +369,70 @@ public class ColorPickerView extends View {
             canvas.drawRoundRect(opacityRect, OPACITY_CORNER_RADIUS, OPACITY_CORNER_RADIUS, opacityPaint);
         }
 
-        final float hueSelectorX = hueRect.left + (hue / 360f) * hueRect.width();
-        final float hueSelectorY = hueRect.centerY();
-
-        final float satSelectorX = saturationValueRect.left + saturation * saturationValueRect.width();
-        final float satSelectorY = saturationValueRect.top + (1 - value) * saturationValueRect.height();
+        PointF hueSelector = getHueSelector();
+        PointF saturationValueSelector = getSaturationValueSelector();
+        PointF opacitySelector = opacitySliderEnabled ? getOpacitySelector() : null;
 
         // Draw the saturation and hue selector handles filled with their respective colors (fully opaque).
         hsvArray[0] = hue;
-        final int hueHandleColor = Color.HSVToColor(0xFF, hsvArray); // Force opaque for hue handle.
-        final int satHandleColor = Color.HSVToColor(0xFF, new float[]{hue, saturation, value}); // Force opaque for sat-val handle.
         selectorPaint.setStyle(Paint.Style.FILL_AND_STROKE);
-
-        selectorPaint.setColor(hueHandleColor);
-        canvas.drawCircle(hueSelectorX, hueSelectorY, SELECTOR_FILL_RADIUS, selectorPaint);
-
-        selectorPaint.setColor(satHandleColor);
-        canvas.drawCircle(satSelectorX, satSelectorY, SELECTOR_FILL_RADIUS, selectorPaint);
-
-        if (opacitySliderEnabled) {
-            final float opacitySelectorX = opacityRect.left + opacity * opacityRect.width();
-            final float opacitySelectorY = opacityRect.centerY();
-            selectorPaint.setColor(selectedColor); // Use full ARGB color to show opacity.
-            canvas.drawCircle(opacitySelectorX, opacitySelectorY, SELECTOR_FILL_RADIUS, selectorPaint);
+        drawSelector(canvas, hueSelector, SELECTOR_FILL_RADIUS, Color.HSVToColor(0xFF, hsvArray));
+        drawSelector(canvas, saturationValueSelector, SELECTOR_FILL_RADIUS,
+                Color.HSVToColor(0xFF, new float[]{hue, saturation, value}));
+        if (opacitySelector != null) {
+            // Use full ARGB color to show opacity.
+            drawSelector(canvas, opacitySelector, SELECTOR_FILL_RADIUS, selectedColor);
         }
 
-        // Draw white outlines for the handles.
-        selectorPaint.setColor(SELECTOR_OUTLINE_COLOR);
+        // Draw white outlines for the handles, and thin dark outlines at the outer edge of the white ones.
         selectorPaint.setStyle(Paint.Style.STROKE);
-        selectorPaint.setStrokeWidth(SELECTOR_STROKE_WIDTH);
-        canvas.drawCircle(hueSelectorX, hueSelectorY, SELECTOR_RADIUS, selectorPaint);
-        canvas.drawCircle(satSelectorX, satSelectorY, SELECTOR_RADIUS, selectorPaint);
-        if (opacitySliderEnabled) {
-            final float opacitySelectorX = opacityRect.left + opacity * opacityRect.width();
-            final float opacitySelectorY = opacityRect.centerY();
-            canvas.drawCircle(opacitySelectorX, opacitySelectorY, SELECTOR_RADIUS, selectorPaint);
-        }
+        PointF[] selectors = {hueSelector, saturationValueSelector, opacitySelector};
+        drawOutlines(canvas, selectors, SELECTOR_RADIUS, SELECTOR_STROKE_WIDTH, SELECTOR_OUTLINE_COLOR);
+        drawOutlines(canvas, selectors, SELECTOR_EDGE_RADIUS, SELECTOR_EDGE_STROKE_WIDTH, SELECTOR_EDGE_COLOR);
+    }
 
-        // Draw thin dark outlines for the handles at the outer edge of the white outline.
-        selectorPaint.setColor(SELECTOR_EDGE_COLOR);
-        selectorPaint.setStrokeWidth(SELECTOR_EDGE_STROKE_WIDTH);
-        canvas.drawCircle(hueSelectorX, hueSelectorY, SELECTOR_EDGE_RADIUS, selectorPaint);
-        canvas.drawCircle(satSelectorX, satSelectorY, SELECTOR_EDGE_RADIUS, selectorPaint);
-        if (opacitySliderEnabled) {
-            final float opacitySelectorX = opacityRect.left + opacity * opacityRect.width();
-            final float opacitySelectorY = opacityRect.centerY();
-            canvas.drawCircle(opacitySelectorX, opacitySelectorY, SELECTOR_EDGE_RADIUS, selectorPaint);
+    private void drawOutlines(Canvas canvas, PointF[] selectors, float radius, float width, @ColorInt int color) {
+        selectorPaint.setStrokeWidth(width);
+        for (PointF selector : selectors) {
+            if (selector != null) {
+                drawSelector(canvas, selector, radius, color);
+            }
         }
+    }
+
+    private void drawSelector(Canvas canvas, PointF selector, float radius, @ColorInt int color) {
+        selectorPaint.setColor(color);
+        canvas.drawCircle(selector.x, selector.y, radius, selectorPaint);
+    }
+
+    private PointF getHueSelector() {
+        return new PointF(hueRect.left + (hue / 360f) * hueRect.width(), hueRect.centerY());
+    }
+
+    private PointF getSaturationValueSelector() {
+        return new PointF(
+                saturationValueRect.left + saturation * saturationValueRect.width(),
+                saturationValueRect.top + (1 - value) * saturationValueRect.height()
+        );
+    }
+
+    private PointF getOpacitySelector() {
+        return new PointF(opacityRect.left + opacity * opacityRect.width(), opacityRect.centerY());
+    }
+
+    /**
+     * @return If the touch is on the handle of a selector.
+     */
+    private static boolean isTouching(PointF selector, float x, float y) {
+        return Math.abs(x - selector.x) <= SELECTOR_RADIUS && Math.abs(y - selector.y) <= SELECTOR_RADIUS;
+    }
+
+    /**
+     * @return If the touch is on a bar, or close above or below it.
+     */
+    private static boolean isTouching(RectF bar, float x, float y) {
+        return bar.left <= x && x < bar.right
+                && bar.top - TOUCH_EXPANSION <= y && y < bar.bottom + TOUCH_EXPANSION;
     }
 
     /**
@@ -432,84 +450,28 @@ public class ColorPickerView extends View {
             final int action = event.getAction();
             Logger.printDebug(() -> "onTouchEvent action: " + action + " x: " + x + " y: " + y);
 
-            // Define touch expansion for the hue and opacity bars.
-            RectF expandedHueRect = new RectF(
-                    hueRect.left,
-                    hueRect.top - TOUCH_EXPANSION,
-                    hueRect.right,
-                    hueRect.bottom + TOUCH_EXPANSION
-            );
-            RectF expandedOpacityRect = opacitySliderEnabled ? new RectF(
-                    opacityRect.left,
-                    opacityRect.top - TOUCH_EXPANSION,
-                    opacityRect.right,
-                    opacityRect.bottom + TOUCH_EXPANSION
-            ) : new RectF();
-
             switch (action) {
                 case MotionEvent.ACTION_DOWN:
-                    // Calculate current handle positions.
-                    final float hueSelectorX = hueRect.left + (hue / 360f) * hueRect.width();
-                    final float hueSelectorY = hueRect.centerY();
-
-                    final float satSelectorX = saturationValueRect.left + saturation * saturationValueRect.width();
-                    final float valSelectorY = saturationValueRect.top + (1 - value) * saturationValueRect.height();
-
-                    final float opacitySelectorX = opacitySliderEnabled ? opacityRect.left + opacity * opacityRect.width() : 0;
-                    final float opacitySelectorY = opacitySliderEnabled ? opacityRect.centerY() : 0;
-
-                    // Create hit areas for all handles.
-                    RectF hueHitRect = new RectF(
-                            hueSelectorX - SELECTOR_RADIUS,
-                            hueSelectorY - SELECTOR_RADIUS,
-                            hueSelectorX + SELECTOR_RADIUS,
-                            hueSelectorY + SELECTOR_RADIUS
-                    );
-                    RectF satValHitRect = new RectF(
-                            satSelectorX - SELECTOR_RADIUS,
-                            valSelectorY - SELECTOR_RADIUS,
-                            satSelectorX + SELECTOR_RADIUS,
-                            valSelectorY + SELECTOR_RADIUS
-                    );
-                    RectF opacityHitRect = opacitySliderEnabled ? new RectF(
-                            opacitySelectorX - SELECTOR_RADIUS,
-                            opacitySelectorY - SELECTOR_RADIUS,
-                            opacitySelectorX + SELECTOR_RADIUS,
-                            opacitySelectorY + SELECTOR_RADIUS
-                    ) : new RectF();
-
                     // Check if the touch started on a handle or within the expanded bar areas.
-                    if (hueHitRect.contains(x, y)) {
+                    if (isTouching(getHueSelector(), x, y)) {
                         isDraggingHue = true;
-                        updateHueFromTouch(x);
-                    } else if (satValHitRect.contains(x, y)) {
+                    } else if (isTouching(getSaturationValueSelector(), x, y)) {
                         isDraggingSaturation = true;
-                        updateSaturationValueFromTouch(x, y);
-                    } else if (opacitySliderEnabled && opacityHitRect.contains(x, y)) {
+                    } else if (opacitySliderEnabled && isTouching(getOpacitySelector(), x, y)) {
                         isDraggingOpacity = true;
-                        updateOpacityFromTouch(x);
-                    } else if (expandedHueRect.contains(x, y)) {
-                        // Handle touch within the expanded hue bar area.
+                    } else if (isTouching(hueRect, x, y)) {
                         isDraggingHue = true;
-                        updateHueFromTouch(x);
                     } else if (saturationValueRect.contains(x, y)) {
                         isDraggingSaturation = true;
-                        updateSaturationValueFromTouch(x, y);
-                    } else if (opacitySliderEnabled && expandedOpacityRect.contains(x, y)) {
+                    } else if (opacitySliderEnabled && isTouching(opacityRect, x, y)) {
                         isDraggingOpacity = true;
-                        updateOpacityFromTouch(x);
                     }
+                    updateFromTouch(x, y);
                     break;
 
                 case MotionEvent.ACTION_MOVE:
                     // Continue updating values even if touch moves outside the view.
-                    if (isDraggingHue) {
-                        updateHueFromTouch(x);
-                    } else if (isDraggingSaturation) {
-                        updateSaturationValueFromTouch(x, y);
-                    } else if (isDraggingOpacity) {
-                        updateOpacityFromTouch(x);
-                    }
+                    updateFromTouch(x, y);
                     break;
 
                 case MotionEvent.ACTION_UP:
@@ -524,6 +486,19 @@ public class ColorPickerView extends View {
         }
 
         return true;
+    }
+
+    /**
+     * Updates the value of the handle that is dragged.
+     */
+    private void updateFromTouch(float x, float y) {
+        if (isDraggingHue) {
+            updateHueFromTouch(x);
+        } else if (isDraggingSaturation) {
+            updateSaturationValueFromTouch(x, y);
+        } else if (isDraggingOpacity) {
+            updateOpacityFromTouch(x);
+        }
     }
 
     /**
@@ -584,9 +559,7 @@ public class ColorPickerView extends View {
      */
     private void updateSelectedColor() {
         final int rgbColor = Color.HSVToColor(0, new float[]{hue, saturation, value});
-        final int updatedColor = opacitySliderEnabled
-                ? (rgbColor & 0x00FFFFFF) | (((int) (opacity * 255)) << 24)
-                : (rgbColor & 0x00FFFFFF) | 0xFF000000;
+        final int updatedColor = Utils.withAlpha(rgbColor, opacitySliderEnabled ? (int) (opacity * 255) : 0xFF);
 
         if (selectedColor != updatedColor) {
             selectedColor = updatedColor;

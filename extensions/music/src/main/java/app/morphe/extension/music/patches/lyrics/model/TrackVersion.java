@@ -35,7 +35,7 @@ public record TrackVersion(String title, String variant) {
     public static String clean(String version) {
         String s = version.strip();
         while (!s.isEmpty()) {
-            final String core = core(s);
+            String core = core(s);
             final int first = s.codePointAt(0);
             if (LyricsTextFormatter.isPunctuation(first) && !hasPartner(first, core)) {
                 s = s.substring(Character.charCount(first)).strip();
@@ -70,7 +70,7 @@ public record TrackVersion(String title, String variant) {
 
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     private static boolean hasPartner(int cp, String core) {
-        final String symbol = new String(Character.toChars(cp));
+        String symbol = new String(Character.toChars(cp));
         for (PairedPunctuation.Pair pair : PairedPunctuation.PAIRS) {
             if (pair.opening().equals(symbol) && core.contains(pair.closing())
                     || pair.closing().equals(symbol) && core.contains(pair.opening())) {
@@ -86,8 +86,8 @@ public record TrackVersion(String title, String variant) {
      */
     public static boolean matchesStructuredTitle(String displayed, String full, String shortTitle, String version) {
         if (shortTitle.isBlank()) return false;
-        final String wanted = normalize(displayed);
-        final String variant = clean(version);
+        String wanted = normalize(displayed);
+        String variant = clean(version);
         if (variant.isEmpty()) {
             return wanted.equals(normalize(shortTitle)) && normalize(full).equals(normalize(shortTitle));
         }

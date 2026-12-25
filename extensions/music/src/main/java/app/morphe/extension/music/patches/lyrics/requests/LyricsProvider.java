@@ -26,12 +26,43 @@ public interface LyricsProvider {
     String name();
 
     /**
+     * The playing video the lookup was started for, captured before any background work runs.
+     * Providers keyed by video id must read this instead of the global
+     * {@code VideoInformation}, which may have moved on to another video by the time the
+     * request executes. A missing id means the lookup had no authoritative video binding yet.
+     *
+     * @param videoId       Captured video id, or {@code null}/empty when none is known.
+     * @param videoLengthMs Captured video length in milliseconds, or 0 when unknown.
+     */
+    record RequestContext(@Nullable String videoId, long videoLengthMs) {
+
+        public RequestContext {
+            if (videoId != null && videoId.isEmpty()) {
+                videoId = null;
+            }
+        }
+
+        public static RequestContext none() {
+            return new RequestContext(null, 0);
+        }
+    }
+
+    /**
      * Fetches lyrics. Always called off the main thread.
      *
      * @return result, or {@code null} if this provider has none for the track.
      */
     @Nullable
     FetchResult fetch(TrackInfo track) throws Exception;
+
+    /**
+     * Fetches lyrics for the track with the request's own captured video binding. Providers
+     * that do not key by video id keep the default, which ignores the context.
+     */
+    @Nullable
+    default FetchResult fetch(TrackInfo track, RequestContext context) throws Exception {
+        return fetch(track);
+    }
 
     /**
      * Fetches lyrics for the user's own terms, which may name a different recording.
@@ -52,6 +83,14 @@ public interface LyricsProvider {
         }
         int score = result.matchScore(track) + LyricsRequests.syncRank(result.lyrics());
         return Collections.singletonList(new Lyrics.ScoredLyrics(score, result.lyrics()));
+    }
+
+    /**
+     * Candidate form of {@link #fetch(TrackInfo, RequestContext)} for providers keyed by video id.
+     */
+    default List<Lyrics.ScoredLyrics> fetchCandidates(TrackInfo track, RequestContext context)
+            throws Exception {
+        return fetchCandidates(track);
     }
 
     /**
@@ -120,7 +159,7 @@ public interface LyricsProvider {
             if (titles == null || titles.isEmpty()) {
                 return blind(lyrics);
             }
-            final List<String> artistNames =
+            List<String> artistNames =
                     artists == null || artists.isEmpty() ? List.of("") : artists;
             for (String title : titles) {
                 if (title == null || title.isEmpty()) {
@@ -153,6 +192,37 @@ public interface LyricsProvider {
             return videoIdKeyed ? LyricsRequests.VIDEO_ID_TRUST : LyricsRequests.NEUTRAL;
         }
 
+        /**
+         * Whether a video-id-keyed result may be trusted. Requires the request id to match the
+         * current binding and the result's metadata to agree with the track.
+         *
+         * @param requestVideoId       the id captured for this request, or null when none was known.
+         * @param authoritativeVideoId the id playback is currently bound to, or null.
+         */
+        public boolean grantsVideoIdTrust(@Nullable String requestVideoId,
+                                          @Nullable String authoritativeVideoId,
+                                          TrackInfo track) {
+            if (!videoIdKeyed || requestVideoId == null || authoritativeVideoId == null
+                    || !requestVideoId.equals(authoritativeVideoId)) {
+                return false;
+            }
+            // Metadata beats blind trust whenever it is present and contradicts the track.
+            LyricsRequests.MatchVerdict v = metadataVerdict(track);
+            return v == null || LyricsRequests.isMetadataConsistent(v);
+        }
+
+        @Nullable
+        private LyricsRequests.MatchVerdict metadataVerdict(TrackInfo track) {
+            if (sourceTitle != null && !sourceTitle.isEmpty()) {
+                return LyricsRequests.evaluate(sourceTitle, sourceArtist, sourceDurationSec, track);
+            }
+            if (queriedVariant != null) {
+                return LyricsRequests.evaluate(queriedVariant.title(), queriedVariant.artist(),
+                        queriedVariant.durationSeconds(), track);
+            }
+            return null;
+        }
+
         /** Whether this result clears the high-match gate for first display. */
         public boolean isHighMatch(TrackInfo track) {
             if (sourceTitle != null && !sourceTitle.isEmpty()) {
@@ -174,6 +244,10 @@ public interface LyricsProvider {
             return (sourceTitle == null || sourceTitle.isEmpty())
                     && queriedVariant == null
                     && !videoIdKeyed;
+        }
+
+        public boolean isVideoIdKeyed() {
+            return videoIdKeyed;
         }
     }
 }

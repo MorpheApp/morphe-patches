@@ -147,7 +147,7 @@ public class LocalLyricsFetcherStaticTest {
         while (lyrics.length() < 400) {
             lyrics.append("line ");
         }
-        final String expected = lyrics.toString().trim();
+        String expected = lyrics.toString().trim();
         byte[] data = oggCommentAcrossPages(
                 "UNSYNCEDLYRICS=plain text",
                 "LYRICS=" + expected);
@@ -307,7 +307,7 @@ public class LocalLyricsFetcherStaticTest {
         while (text.length() < 200) {
             text.append("line ");
         }
-        final String expected = text.toString().trim();
+        String expected = text.toString().trim();
         byte[] data = id3v23Tag(
                 id3FrameV23("TXXX", txxx("LYRICS", expected)));
         assertEquals(expected, LocalLyricsFetcher.extractLyrics(data));

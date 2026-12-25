@@ -124,6 +124,8 @@ Ta nastavitev ne bo spremenila ikone na nobenem od teh mest:
   <string name="morphe_spoof_video_streams_summary">"Odpravi težave s predvajanjem za večino uporabnikov z zahtevo po združljivem videoposnetku.
 
 Če ste uporabnik YouTube Premium morda te nastavitve ne potrebujete."</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_spoof_video_streams_unavailable_summary">Če želite uporabiti to funkcijo, izklopite „Morphe MicroG lažno predstavljanje tokov“</string>
   <string name="morphe_spoof_video_streams_ai_hint">Popravi videoposnetke, ki se ne predvajajo, se nenehno nalagajo ali puščajo, ali pa prikazujejo napako pri predvajanju ali sporočilo \"vsebina ni na voljo\"</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Ni mogoče pridobiti nobenih pretočnih poti odjemalca</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
@@ -186,23 +188,24 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_failed">Skriptleti spletne strani so spodleteli: %s</string>
+  <string name="morphe_spoof_video_streams_website_unusual_traffic">Google je blokiral spletno stran spletnega klienta zaradi nenavadnega prometa (google.com/sorry). To ni preverjanje robota YouTube. Uporaba drugega klienta</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Prijava v \"Android VR\"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' zahteva ločeno prijavo. Dotaknite se tukaj za nadaljevanje</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Trenutno ste prijavljeni v \'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Če želite uporabljati to funkcijo, spremenite \'Privzeti odjemalec\' v \'Android VR\'</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Upravlja MicroG-RE
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Upravlja MicroG
 
-Če želite uporabiti starejši postopek prijave, onemogočite 'Prijava v Googlove aplikacije'"</string>
+Če želite uporabiti stari postopek prijave, onemkničite možnost \"Prijava v Googlove aplikacije\""</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Prijava v \"Android VR\"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Prijava v \"Android VR\" lahko odpravi težave pri predvajanju za nekatere uporabnike
 
 Če se želite prijaviti, pritisnite spodaj Nadaljuj"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Odjava</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Navodila</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Aktivacijska koda: %s
 
 1. Kliknite 'Odprite spletno mesto' spodaj, da odprete spletno mesto 'Povežite napravo'.
@@ -367,29 +370,18 @@ Vendar pa bo to beležilo tudi nekaj uporabniških podatkov, kot je vaš IP nasl
   <!-- interaction.dialog.removeViewerDiscretionDialogPatch -->
   <string name="morphe_remove_viewer_discretion_dialog_title">Odstrani dialog o opozorilu glede primernosti gledalca</string>
   <string name="morphe_remove_viewer_discretion_dialog_summary">To ne obide omejitev starosti. To jo le avtomatsko sprejme</string>
-  <!-- misc.potoken.poTokenProviderPatch -->
-  <string name="morphe_potoken_provider_screen_title">Ponudnik PoToken</string>
-  <string name="morphe_potoken_provider_screen_summary">Konfigurirajte ponudnika PoToken, da preprečite težave s predvajanjem</string>
-  <string name="morphe_external_potoken_provider_title">Zunanji ponudnik PoToken</string>
-  <string name="morphe_external_potoken_provider_summary">"Odpravlja težave s predvajanjem z uporabo zunanjega generatorja PoToken (Eksperimentalno)
-
-Če ste uporabnik YouTube Premium, ta nastavitev morda ni potrebna"</string>
-  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
-         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_unavailable_summary">"Odpravi težave s predvajanjem pri uporabi zunanjega PoToken orodja (Eksperimentalno)
-
-Če želite uporabljati to funkcijo, onemogočite 'Spoof video streams'"</string>
-  <string name="morphe_external_potoken_provider_user_dialog_message">Če ne deluje, poskusite prisilno zapreti MicroG</string>
-  <string name="morphe_external_potoken_provider_settings_summary">Odprite nastavitve PotHelper</string>
-  <string name="morphe_external_potoken_provider_about_summary">"Ta funkcija je trenutno v razvoju in morda ne deluje
-
-Tapnite tukaj, da prenesete PotHelper"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper ne deluje več</string>
+  <!-- misc.spoof.microGStreamSpoofingPatch -->
+  <string name="morphe_microg_stream_spoofing_title">Morphe MicroG lažno predstavljanje tokov</string>
+  <string name="morphe_microg_stream_spoofing_entry_1">Onemogočeno</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Lokalno simuliranje Morphe MicroG (priporočeno)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Simuliranje API Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_unsupported_toast">Posodobite MicroG. Nameščena različica ne podpira lažnega predstavljanja tokov</string>
+  <string name="morphe_microg_stream_spoofing_dialog_title">Lažno predstavljanje tokov Morphe MicroG ne deluje</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_expired_dialog_message">"Žeton, vgrajen v to različico PotHelperja, ne deluje več
+  <string name="morphe_microg_stream_spoofing_dialog_message">"Morphe MicroG ni mogel pridobiti potrebnih podatkov za predvajanje videoposnetkov
 
-Vklopi 'Spoofaj video pretoke', da se predvajanje popravi"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Vklopi</string>
+Vklopite „Lažno predstavljanje video tokov“, da odpravite težavo pri predvajanju"</string>
+  <string name="morphe_microg_stream_spoofing_dialog_turn_on">Vklopi</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Ponarejena različica aplikacije</string>
   <string name="morphe_spoof_app_version_ai_hint">Vrni starejši videz in postavitev aplikacije</string>

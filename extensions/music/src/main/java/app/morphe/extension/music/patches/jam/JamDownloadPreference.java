@@ -14,6 +14,7 @@ import android.content.Intent;
 import android.net.Uri;
 import android.preference.Preference;
 import android.util.AttributeSet;
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 
 /** Opens the latest Jam Layer release in the user's browser. */
@@ -36,6 +37,7 @@ public final class JamDownloadPreference extends Preference {
                 new Intent(Intent.ACTION_VIEW, RELEASES)
             );
         } catch (RuntimeException error) {
+            Logger.printInfo(() -> "Could not open Jam releases", error);
             Utils.showToastLong(str("morphe_music_jam_no_browser"));
         }
     }

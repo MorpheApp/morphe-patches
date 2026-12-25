@@ -57,6 +57,7 @@ import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.settings.preference.ColorListPreference;
 import app.morphe.extension.shared.translation.TextTranslator;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.ViewParents;
 import app.morphe.extension.youtube.settings.Settings;
 
 /**
@@ -417,9 +418,9 @@ public final class LiveChatTranslatePatch {
             }
         }
 
-        final CharSequence originalText;
+        CharSequence originalText;
         final int messageStart;
-        final String message;
+        String message;
         if (rowSpan == null) {
             originalText = text;
             messageStart = text instanceof Spanned spanned ? findMessageStart(spanned) : 0;
@@ -439,9 +440,9 @@ public final class LiveChatTranslatePatch {
             message = rowSpan.message;
         }
 
-        final String language = TextTranslator.resolveLanguage(Settings.TRANSLATE_LANGUAGE.get());
-        final String key = language + ':' + message;
-        final String translation = translations.get(key);
+        String language = TextTranslator.resolveLanguage(Settings.TRANSLATE_LANGUAGE.get());
+        String key = language + ':' + message;
+        String translation = translations.get(key);
         if (translation == null) {
             if (rowSpan instanceof PendingChatSpan pendingSpan && pendingSpan.key.equals(key)) {
                 return text;
@@ -503,7 +504,7 @@ public final class LiveChatTranslatePatch {
         for (TypefaceSpan typeface : row.getSpans(0, length, TypefaceSpan.class)) {
             final int start = row.getSpanStart(typeface);
             final int end = row.getSpanEnd(typeface);
-            final String family = typeface.getFamily();
+            String family = typeface.getFamily();
             final boolean isRegular = family != null && family.contains("regular");
             // Rows with custom emojis use the plain font family instead of the regular one.
             final boolean isPlain = "sans-serif".equals(family);
@@ -559,7 +560,7 @@ public final class LiveChatTranslatePatch {
 
     private static int skipLeadingDecorations(Spanned row, int start) {
         final int length = row.length();
-        final ReplacementSpan[] decorations = row.getSpans(0, length, ReplacementSpan.class);
+        ReplacementSpan[] decorations = row.getSpans(0, length, ReplacementSpan.class);
         int position = start;
         while (position < length) {
             final int decorationEnd = findReplacementEnd(row, decorations, position);
@@ -592,13 +593,13 @@ public final class LiveChatTranslatePatch {
      *         {@link ReplacementSpan}s, emote shortcodes and Unicode emojis.
      */
     private static String extractMessage(CharSequence row, int messageStart) {
-        final String message = row.subSequence(messageStart, row.length()).toString();
+        String message = row.subSequence(messageStart, row.length()).toString();
         if (!(row instanceof Spanned spanned)) {
             return stripEmojis(message);
         }
 
         final int length = row.length();
-        final ReplacementSpan[] emojis = spanned.getSpans(messageStart, length, ReplacementSpan.class);
+        ReplacementSpan[] emojis = spanned.getSpans(messageStart, length, ReplacementSpan.class);
         if (emojis.length == 0) {
             return stripEmojis(message);
         }
@@ -615,7 +616,7 @@ public final class LiveChatTranslatePatch {
                 words.append(row.charAt(i++));
             }
         }
-        final String stripped = stripEmojis(words.toString());
+        String stripped = stripEmojis(words.toString());
         // Emoji spans can cover more than the emoji. If they cover everything, the words are in the text.
         return hasLetter(stripped) ? stripped : stripEmojis(message);
     }
@@ -657,9 +658,9 @@ public final class LiveChatTranslatePatch {
      */
     private static CharSequence buildTranslatedRow(CharSequence originalText, int messageStart, String message,
                                                    String translation, int configHash) {
-        final String original = originalText.toString();
+        String original = originalText.toString();
         final int length = original.length();
-        final TranslationStyle style = Settings.LIVE_CHAT_TRANSLATE_STYLE.get();
+        TranslationStyle style = Settings.LIVE_CHAT_TRANSLATE_STYLE.get();
 
         SpannableStringBuilder row = new SpannableStringBuilder();
         final int translationStart;
@@ -717,7 +718,7 @@ public final class LiveChatTranslatePatch {
     }
 
     private static void applyTranslationStyle(SpannableStringBuilder row, int start, int end) {
-        final String textColor = Settings.LIVE_CHAT_TRANSLATE_TEXT_COLOR.get();
+        String textColor = Settings.LIVE_CHAT_TRANSLATE_TEXT_COLOR.get();
         if (!TEXT_COLOR_MESSAGE.equals(textColor)) {
             row.setSpan(new ForegroundColorSpan(getTranslationColor(textColor)), start, end,
                     Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
@@ -732,7 +733,7 @@ public final class LiveChatTranslatePatch {
      * @param textColor A preset hex color, or {@link #TEXT_COLOR_CUSTOM}.
      */
     private static int getTranslationColor(String textColor) {
-        final StringSetting setting = TEXT_COLOR_CUSTOM.equals(textColor)
+        StringSetting setting = TEXT_COLOR_CUSTOM.equals(textColor)
                 ? Settings.LIVE_CHAT_TRANSLATE_COLOR
                 : Settings.LIVE_CHAT_TRANSLATE_TEXT_COLOR;
         try {
@@ -788,7 +789,7 @@ public final class LiveChatTranslatePatch {
             if (isLiveChatId(current)) {
                 return true;
             }
-            current = current.getParent() instanceof View parent ? parent : null;
+            current = ViewParents.parentOf(current);
         }
         return false;
     }
@@ -887,7 +888,7 @@ public final class LiveChatTranslatePatch {
             requestedKeys.addAll(messages.keySet());
             requestsInFlight.incrementAndGet();
             lastRequestStartTime = now;
-            final String requestLanguage = language[0];
+            String requestLanguage = language[0];
             executor.execute(() -> fetchTranslations(requestLanguage, messages));
         } catch (Exception ex) {
             Logger.printException(() -> "runVisibleScan failure", ex);
@@ -923,11 +924,11 @@ public final class LiveChatTranslatePatch {
         try {
             List<String> keys = new ArrayList<>(messages.keySet());
             List<String> texts = new ArrayList<>(messages.values());
-            final List<TextTranslator.Translation> results = ChatTranslator.translate(texts, language);
-            final String excludedLanguages = Settings.TRANSLATE_EXCLUDE.get();
+            List<TextTranslator.Translation> results = ChatTranslator.translate(texts, language);
+            String excludedLanguages = Settings.TRANSLATE_EXCLUDE.get();
             for (int i = 0, size = keys.size(); i < size; i++) {
-                final String message = texts.get(i);
-                final TextTranslator.Translation result = results.get(i);
+                String message = texts.get(i);
+                TextTranslator.Translation result = results.get(i);
                 translations.put(keys.get(i),
                         ChatTranslator.isTranslated(message, result, language, excludedLanguages)
                                 ? result.text().trim()

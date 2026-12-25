@@ -7,6 +7,8 @@
 
 package app.morphe.extension.shared.ui.glass;
 
+import android.annotation.SuppressLint;
+import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.ColorMatrix;
 import android.graphics.ColorMatrixColorFilter;
@@ -21,6 +23,7 @@ import android.view.SurfaceView;
 import android.view.TextureView;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewParent;
 
 import androidx.annotation.ColorInt;
 import androidx.annotation.Nullable;
@@ -28,6 +31,9 @@ import androidx.annotation.RequiresApi;
 
 import java.util.Arrays;
 import java.util.List;
+
+import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.ui.ViewParents;
 
 /**
  * The content behind a glass capsule, recorded again for each frame into a blurred render node.
@@ -149,10 +155,28 @@ public final class GlassBackdrop {
             return;
         }
 
-        // The canvas is already moved by the scroll of the group, as in View#updateDisplayListIfDirty.
+        final int groupSaveCount = canvas.save();
+        drawBackgroundAndClip(canvas, group);
+        for (int i = 0, count = group.getChildCount(); i < count; i++) {
+            View child = group.getChildAt(i);
+            if (!isDrawn(child)) continue;
+
+            final int saveCount = canvas.save();
+            moveToChild(canvas, child, group.getClipChildren());
+            canvas.translate(-child.getScrollX(), -child.getScrollY());
+            drawSkippingSurfaceViews(canvas, child);
+            canvas.restoreToCount(saveCount);
+        }
+        canvas.restoreToCount(groupSaveCount);
+    }
+
+    /**
+     * Draws the background of a group on a canvas that is already moved by the scroll of the group, as in
+     * View#updateDisplayListIfDirty, and clips the canvas for the children of the group.
+     */
+    private static void drawBackgroundAndClip(Canvas canvas, ViewGroup group) {
         final int scrollX = group.getScrollX();
         final int scrollY = group.getScrollY();
-        final int groupSaveCount = canvas.save();
         Drawable background = group.getBackground();
         if (background != null) {
             // The background does not scroll, as in View#drawBackground.
@@ -165,25 +189,183 @@ public final class GlassBackdrop {
                     scrollX + group.getWidth() - group.getPaddingRight(),
                     scrollY + group.getHeight() - group.getPaddingBottom());
         }
+    }
 
+    /**
+     * Moves the canvas from the parent of a view to the view, with its transformation, clip and alpha.
+     *
+     * @param clip If the parent clips its children.
+     */
+    private static void moveToChild(Canvas canvas, View child, boolean clip) {
+        final int width = child.getWidth();
+        final int height = child.getHeight();
+        canvas.translate(child.getLeft(), child.getTop());
+        canvas.concat(child.getMatrix());
+        if (clip) canvas.clipRect(0, 0, width, height);
+        if (child.getClipBounds(CLIP_BOUNDS)) canvas.clipRect(CLIP_BOUNDS);
+        final float alpha = child.getAlpha();
+        if (alpha < 1) canvas.saveLayerAlpha(0, 0, width, height, Math.round(255 * alpha));
+    }
+
+    /**
+     * Draws something where a surface view is.
+     */
+    public interface SurfaceDrawer {
+        /**
+         * @param canvas A canvas that starts where the surface view starts.
+         */
+        void drawSurface(Canvas canvas, View surfaceView);
+    }
+
+    /**
+     * Draws a view as {@link #drawWithoutSurfaceViews(Canvas, View)} does, with as little copied as possible. A view
+     * that holds no surface view is drawn from its own render node, so also its place, its size, its alpha and its
+     * own drawing stay up to date by themselves. Only the groups that hold a surface view are copied, see
+     * {@link #liveStateHash(View)}.
+     *
+     * @param canvas   A canvas that starts where the parent of the view starts, moved by the scroll of the parent.
+     * @param surfaces Draws in place of the surface views, or null.
+     */
+    public static void drawLive(Canvas canvas, View view, @Nullable SurfaceDrawer surfaces) {
+        recordingDepth++;
+        try {
+            drawLiveChild(canvas, view, !(view.getParent() instanceof ViewGroup parent) || parent.getClipChildren(),
+                    surfaces);
+        } finally {
+            recordingDepth--;
+        }
+    }
+
+    private static void drawLiveChild(Canvas canvas, View view, boolean clip, @Nullable SurfaceDrawer surfaces) {
+        final boolean surface = isSurfaceView(view);
+        if (surface ? surfaces == null || view.getVisibility() != View.VISIBLE || view.getAlpha() <= 0 : !isDrawn(view)) {
+            return;
+        }
+        if (!surface && !(view instanceof ViewGroup viewGroup && holdsSurfaceView(viewGroup))) {
+            RenderNodeDrawer.draw(canvas, view);
+            return;
+        }
+
+        final int saveCount = canvas.save();
+        moveToChild(canvas, view, clip);
+        if (surface) {
+            surfaces.drawSurface(canvas, view);
+        } else {
+            canvas.translate(-view.getScrollX(), -view.getScrollY());
+            ViewGroup group = (ViewGroup) view;
+            drawBackgroundAndClip(canvas, group);
+            final boolean clipChildren = group.getClipChildren();
+            for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                drawLiveChild(canvas, group.getChildAt(i), clipChildren, surfaces);
+            }
+        }
+        canvas.restoreToCount(saveCount);
+    }
+
+    /**
+     * Draws any view from its render node, as its parent does.
+     */
+    @SuppressLint("ViewConstructor")
+    private static final class RenderNodeDrawer extends ViewGroup {
+        @SuppressLint("StaticFieldLeak") // Holds the context of the app.
+        private static final RenderNodeDrawer INSTANCE = new RenderNodeDrawer(Utils.getContext().getApplicationContext());
+
+        private RenderNodeDrawer(Context context) {
+            super(context);
+            // A view outside the canvas is drawn too, as it can move without being drawn again.
+            setClipChildren(false);
+        }
+
+        static void draw(Canvas canvas, View view) {
+            INSTANCE.drawChild(canvas, view, view.getDrawingTime());
+        }
+
+        @Override
+        protected void onLayout(boolean changed, int left, int top, int right, int bottom) {
+            // Has no children.
+        }
+    }
+
+    /**
+     * A hash of what {@link #drawLive(Canvas, View, SurfaceDrawer)} copies of a view: the groups that hold a surface
+     * view, with their place, transformation, alpha, background and scroll, and which children they draw.
+     *
+     * @return The hash, or 0 if nothing is copied.
+     */
+    public static int liveStateHash(View view) {
+        if (!(view instanceof ViewGroup group)) return 0;
+
+        boolean holdsSurfaceView = false;
+        int hash = 1;
         for (int i = 0, count = group.getChildCount(); i < count; i++) {
             View child = group.getChildAt(i);
-            if (!isDrawn(child)) continue;
-
-            final int width = child.getWidth();
-            final int height = child.getHeight();
-            final int saveCount = canvas.save();
-            canvas.translate(child.getLeft(), child.getTop());
-            canvas.concat(child.getMatrix());
-            if (group.getClipChildren()) canvas.clipRect(0, 0, width, height);
-            if (child.getClipBounds(CLIP_BOUNDS)) canvas.clipRect(CLIP_BOUNDS);
-            final float alpha = child.getAlpha();
-            if (alpha < 1) canvas.saveLayerAlpha(0, 0, width, height, Math.round(255 * alpha));
-            canvas.translate(-child.getScrollX(), -child.getScrollY());
-            drawSkippingSurfaceViews(canvas, child);
-            canvas.restoreToCount(saveCount);
+            final boolean surface = isSurfaceView(child);
+            final int childHash = surface ? 0 : liveStateHash(child);
+            holdsSurfaceView |= surface || childHash != 0;
+            if (isDrawn(child)) {
+                hash = 31 * hash + System.identityHashCode(child);
+                hash = 31 * hash + childHash;
+            }
         }
-        canvas.restoreToCount(groupSaveCount);
+        if (!holdsSurfaceView) return 0;
+
+        group.getMatrix().getValues(MATRIX_VALUES);
+        hash = 31 * hash + System.identityHashCode(group.getBackground());
+        hash = 31 * hash + group.getScrollX();
+        hash = 31 * hash + group.getScrollY();
+        hash = 31 * hash + group.getLeft();
+        hash = 31 * hash + group.getTop();
+        hash = 31 * hash + group.getWidth();
+        hash = 31 * hash + group.getHeight();
+        hash = 31 * hash + Arrays.hashCode(MATRIX_VALUES);
+        hash = 31 * hash + Float.floatToIntBits(group.getAlpha());
+        return hash == 0 ? 1 : hash;
+    }
+
+    /**
+     * Finds the views drawn before the target, which are behind it, in the order they are drawn.
+     *
+     * @param excluded A view that is left out, or null. Of a view that holds it, only what is drawn before it is added.
+     */
+    public static void collectViewsBehind(View target, @Nullable View excluded, List<View> out) {
+        View child = target;
+        for (ViewParent parent = target.getParent(); parent instanceof ViewGroup group; parent = group.getParent()) {
+            // The views before this group are drawn before the views already found.
+            addShownChildren(group, group.indexOfChild(child), excluded, out, 0);
+            child = group;
+        }
+    }
+
+    /**
+     * @param end   The index of the first child that is not added.
+     * @param index Where the children are added.
+     * @return The index after the added children.
+     */
+    private static int addShownChildren(ViewGroup group, int end, @Nullable View excluded, List<View> out, int index) {
+        for (int i = 0; i < end; i++) {
+            View view = group.getChildAt(i);
+            if (view.getVisibility() != View.VISIBLE || view.getWidth() <= 0 || view.getHeight() <= 0
+                    || view.getAlpha() <= 0) {
+                continue;
+            }
+            if (!ViewParents.isInside(excluded, view)) {
+                out.add(index++, view);
+            } else if (view != excluded && view instanceof ViewGroup holder) {
+                index = addShownChildren(holder, indexOfBranch(holder, excluded), excluded, out, index);
+            }
+        }
+        return index;
+    }
+
+    /**
+     * @return The index of the child that is or holds the view.
+     */
+    private static int indexOfBranch(ViewGroup group, View view) {
+        View branch = view;
+        while (branch.getParent() != group) {
+            branch = (View) branch.getParent();
+        }
+        return group.indexOfChild(branch);
     }
 
     /**

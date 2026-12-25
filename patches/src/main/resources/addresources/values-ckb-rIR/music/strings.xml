@@ -584,6 +584,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_listenbrainz_api_url_summary">ناونیشانی APIی ListenBrainz. ئەمە بگۆڕە بۆ بەکارهێنانی سێرڤەرێکی ListenBrainz-compatible کە خۆت میزبانی دەکەیت، وەک Maloja یان Koito. نموونە: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">خۆشویستنی گۆرانییە لایککراوەکان</string>
   <string name="morphe_music_lastfm_love_on_like_summary">بە شێوەیەکی ئۆتۆماتیکی گۆرانییەکان لە Last.fm خۆشەویست بکە کاتێک لە YouTube Music لایکیان دەکەیت (و خۆشەویستەکە لابدە کاتێک لایکەکەت لادەبەیت یان نا لایک دەکەیت)</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm: ناتوان وایە گۆرانییە دڵخوازکراوەکان لەم ئەپەوە دڵخواز بکرێن. Scrobbling هێشتا کار دەکات</string>
   <string name="morphe_music_lastfm_token_title">ئاکاونتی Last.fm</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">چووەتە ژوورەوە وەک %s. کلیک بکە بۆ بەڕێوەبردنی ئاکاونتەکە</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">زانیارییەکانی Last.fm بنووسە بۆ چوونە ژوورەوە</string>
@@ -627,6 +628,10 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">تراکەکە لە پرۆفایلت لابەرە کاتێک لێدانەکە وەستاوە</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">پاککردنەوەی داتای ناوەڕۆک</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">لابردنی شتە زیادەکانی وەک \"Official Video\" و \"Remastered\" و \"- Topic\"</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">نیشاندانی هونەری ئەنیمەیشن</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"هونەری ئەنیمەیشنی گۆرانی نیشان بدە ئەگەر هونەری ئەنیمەیشن چالاک بێت، یان پێشبینینێکی کورتی ئەنیمەیشن ئەگەر ڤیدیۆیەک لێدەدرێت.
+
+پێویستە بە هەژماری Discord ەکەت بچیتە ژوورەوە"</string>
   <string name="morphe_discord_rpc_show_album_title">ناوی ئەلبومی نیشان بدە</string>
   <string name="morphe_discord_rpc_show_album_summary">ناوی ئەلبومەکە لەگەڵ وێنەکەی نیشان بدە</string>
   <string name="morphe_discord_rpc_show_buttons_summary">دوگمەیەک نیشان بدە کە گۆرانییەکە لە YouTube Music بکاتەوە</string>
@@ -789,15 +794,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">ئۆفسێتە کاتییەکان پاککرانەوە</string>
   <string name="morphe_music_lyrics_cache_confirm_all">سڕینەوەی %1$s MB (%2$s بابەت)ی هەموو داتاکانی لیریکی کاشکراو کە لەم ئامێرەدا هەڵگیراوە؟</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">بە شێوەیەکی ئۆتۆماتیکی تێکستی گۆرانییەکان بهێنە لە کاتی داگرتنەکاندا</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">تێکستی گۆرانییەکان بە جیا بۆ ئەو گۆرانی و لیستانەی داگرتراون پاشکەوت بکە، و لایان ببە کاتێک داگرتنێک دەسڕێتەوە</string>
-  <string name="morphe_music_lyrics_auto_translate_downloads_title">بە شێوەیەکی ئۆتۆماتیکی تێکستە داگرتراوەکان وەربگێڕە</string>
-  <string name="morphe_music_lyrics_auto_translate_downloads_summary">وەرگێڕانە پاشکەوتکراوەکان بەکاربهێنە یان وەرگێڕان بهێنە کاتێک گۆرانی و لیستەکان دەگریت</string>
-  <string name="morphe_music_lyrics_download_translation_source_title">سورسەکەی وەرگێڕان دابەزێنە</string>
-  <string name="morphe_music_lyrics_download_translation_source_entry_follow">پەیڕەوی لە ئەولەویەتی وەرگێڕان بکە</string>
-  <string name="morphe_music_lyrics_cache_downloaded_category_title">تێکستە داگرتراوەکان</string>
-  <string name="morphe_music_lyrics_cache_clear_downloaded_title">سڕینەوەی تێکستە داگرتراوەکان</string>
-  <string name="morphe_music_lyrics_cache_downloaded_summary">%1$s MB (%2$s گۆرانی)</string>
-  <string name="morphe_music_lyrics_cache_confirm_downloaded">سڕینەوەی %1$s MB (%2$s گۆرانی) لە تێکستەکانی پاشکەوتکراو بۆ ئەو گۆرانیانەی دابەزێنراون؟ دابەزاندنەکانی دەنگ لاناندرێن.</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">تێکستی گۆرانییەکان بە جیا بۆ ئەو گۆرانی و لیستانەی دابەزێنراون پاشکەوت بکە، لەوانە ئەو دابەزاندنانەی ئێستا هەن، لابیان بە عندما دابەزاندنێک دەسڕێتەوە، و زیادیان بکە بەو فایلە دەنگانەی کە وەردەگێڕدرێن</string>
   <string name="morphe_music_lyrics_download_notif_title">تێکستەکانی ئۆفلاین</string>
   <string name="morphe_music_lyrics_download_notif_finding">گەڕان بەدوای گۆرانییەکان بۆ تێکستەکانی ئۆفلاین...</string>
   <string name="morphe_music_lyrics_download_notif_progress">پاشکەوتکردنی تێکستەکانی ئۆفلاین (%1$s/%2$s)...</string>
@@ -876,7 +873,15 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_show_section_title">پیشاندانی تاگی بەشەکان</string>
   <string name="morphe_music_lyrics_show_section_summary">تاگی بچووک بخە سەر هەر بەشێکی نوێی تێکستی گۆرانییەکان، وەک Verse یان Chorus</string>
   <string name="morphe_music_lyrics_show_copy_button_title">نیشاندانی دوگمەی کۆپی</string>
-  <string name="morphe_music_lyrics_show_copy_button_summary">کلیک بکە بۆ کۆپیکردنی تێکستی گۆرانییەکە، پەستانێکی درێژ بدە بۆ پاشکەوتکردنی سەرچاوەی ڕاو و فایلی TTML</string>
+  <string name="morphe_music_lyrics_show_copy_button_summary">بۆ کۆپیکردنی تێکستەکانی پیشاندراوە کلیک بکە، بۆ پاشکەوتکردنی فایلەکانی تێکست پەنجەت بەسەردا ڕابگرە</string>
+  <string name="morphe_music_lyrics_save_format_title">پاشکەوتکردنی فایلەکانی تێکست</string>
+  <string name="morphe_music_lyrics_save_format_summary">پەنجە ڕاگرتن لەسەر دوگمەی کۆپی ئەمە پاشکەوت دەکات: %s</string>
+  <string name="morphe_music_lyrics_save_format_source">تەنها فایلی ڕەسەن</string>
+  <string name="morphe_music_lyrics_save_format_ttml">ڕەسەن + TTML (لەگەڵ وەرگێڕان و ڕۆمانایزە و ناوەکانی ئامادەکەران)</string>
+  <string name="morphe_music_lyrics_save_format_lrc">ئەسڵی + LRC (تەنها دەقی ئەسڵی و کاتەکان)</string>
+  <string name="morphe_music_lyrics_save_format_all">ئەسڵی + TTML + LRC</string>
+  <string name="morphe_music_lyrics_save_lrc_title">پاشکەوتکردن وەک فایلی LRC</string>
+  <string name="morphe_music_lyrics_save_lrc_summary">پەستانی درێژ لەسەر دوگمەی کۆپیکردن فایلی LRC پاشکەوت دەکات لەجیاتی فایلی TTML. فایلە LRC-ەکان تەنها تێکستی ئەسڵی گۆرانییەکە دەگرن، بەبێ وەرگێڕان یان ڕۆمانایزە</string>
   <string name="morphe_music_lyrics_long_press_share_mode_title">پەستانێکی درێژ بدە بۆ هەڵبژاردنی تێکستی گۆرانی</string>
   <string name="morphe_music_lyrics_long_press_share_mode_summary">بۆ ماوەیەک پەستانی هێڵێکی تێکستەکە بگرە بۆ هەڵبژاردنی ١-٥ هێڵ بۆ بەشیکردن لە جیاتی کۆپیکردنی وشە یان هێڵەکە</string>
   <string name="morphe_music_lyrics_show_translate_button_title">نیشاندانی دوگمەی وەرگێڕان</string>
@@ -1002,9 +1007,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_search_empty">ناونیشانی گۆرانی و هونەرمەندێک بنووسە</string>
   <string name="morphe_music_lyrics_search_google">گەڕان بە گووگڵ</string>
   <string name="morphe_music_lyrics_search_no_providers">هیچ کام لە دابینکەرە چالاککراوەکان ناتوانن گەڕان بۆ گۆرانییەکانی تر بکەن</string>
-  <string name="morphe_music_lyrics_import_ttml">هاینەرتنی فایلی TTML</string>
+  <string name="morphe_music_lyrics_import_ttml">هێنانەژوورەوەی فایلی LRC یان TTML</string>
   <string name="morphe_music_lyrics_import_ttml_success">تێکستی گۆرانییەکان لە فایلەکە هاینارت کران</string>
-  <string name="morphe_music_lyrics_import_ttml_invalid">فایلەکە هیچ تێکستی TTMLی تێدا نییە</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">فایلەکە هیچ تێکستی گۆرانییەک تێدا نییە</string>
   <string name="morphe_music_lyrics_import_ttml_cleared">تێکستی گۆرانییە هاوێژراوەکان پاککرانەوە</string>
   <string name="morphe_music_lyrics_import_ttml_clear_failed">نەتوانرا تێکستی گۆرانییە هاوێژراوەکان پاکبکرێنەوە</string>
   <string name="morphe_music_lyrics_import_ttml_stale">گۆرانییەکە گۆڕدرا لە کاتی هاوێژاندنی فایلەکەدا</string>
@@ -1197,6 +1202,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">خەریکی ڕێکخستنە</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">جێبەجێکردنی ڕێکخستن</string>
   <string name="morphe_music_lyrics_transcribe_prompt">داواکردنی گۆڕینی دەنگ بۆ نووسین لە QuickLRC</string>
+  <string name="morphe_music_lyrics_none_available">هیچ تێکستێک بەردەست نیە</string>
+  <string name="morphe_music_lyrics_instrumental">ئامرازی</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">نیشاندانی ئامرازی</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">بۆ گۆرانییە ئامرازییەکان، وشەی \"Instrumental\" لە لاپەڕەی تێکستەکاندا پیشان دەدات لە جیاتی تێکست</string>
   <string name="morphe_music_lyrics_transcribe_working">خەریکی گۆڕینی دەنگە بۆ نووسین</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">گۆڕینی دەنگ بۆ نووسین هەڵوەشێنرایەوە</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">تەنها ئەو گۆرانیانەی لە YouTube لێدەدرێن دەکرێت وەربگێڕدرێن بۆ دەق</string>
@@ -1294,7 +1303,8 @@ Second \"item\" text"</string>
 
 چالاککردنی پەڕاندنەوەی یەکتربڕ ئەم ڕێکخستنانە بۆ تۆ دەگۆڕێت. ئەپەکە دووبارە دەستپێدەکاتەوە کاتێک ڕێکخستنەکان جێبهێڵیت."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">چالاککردن</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">دابینکەری دەرەکی PoToken (PotHelper) بەکارناکرێت کاتێک \'Spoof video streams\' چالاک بێت</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\'Morphe MicroG stream spoofing\' کوژاندەweitەوە دەکرێت</string>
   <string name="morphe_music_crossfade_setup_dialog_title">ڕێکخستنی پەڕاندنەوەی یەکتربڕ</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade پێویستی بە پاتچی \'Spoof video streams\' هەیە. جارێکی تر ئەپەکە پاتچ بکە و لەگەڵیدا بینێرە</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
@@ -1343,6 +1353,59 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_loudness_song_boost">بەرزکردنەوەی دەنگی گۆرانی</string>
   <string name="morphe_music_smart_loudness_song_boost_summary">داوای تا دوو هێندەی amplitude-ی ئاماژەکە دەکات (+6 dB). بەرزکردنەوەی زیاتری gain دەبێتە هۆی clipping، بەتایبەت لە گۆرانییە بەرزەکاندا</string>
   <string name="morphe_music_smart_loudness_song_boost_confirm">هەموو گۆرانییەکان بە ڕێژەی %s%% بەرز بکرێنەوە؟ بەرزکردنەوەی زیاتری gain دەبێتە هۆی clipping و شێوەگۆڕانی دەنگ. دەنگی بەرز دەکرێت زیان بە بیستنی تۆ، سپیکەر و شەقەلاوەکانت بگەیەنێت</string>
+  <string name="morphe_music_show_sound_studio_player_button_title">پیشاندانی دوگمەی Sound Studio</string>
+  <string name="morphe_music_show_sound_studio_player_button_summary">دوگمەیەک لە شریتی سەرەوەی پلەیەرەکە پیشان دەدات بۆ گۆڕینی دەنگ. پەستانی درێژ لەسەر دوگمەکە بۆ چالاککردن یان ناچالاککردنی کاریگەرییەکان</string>
+  <string name="morphe_music_sound_studio_title">ستۆدیۆی دەنگ</string>
+  <string name="morphe_music_sound_studio_effects">کاریگەرییەکانی دەنگ</string>
+  <string name="morphe_music_sound_studio_effects_summary">ڕێکخستنەکانت دەمێننەوە کاتێک ئەمە کوژاوەیە</string>
+  <string name="morphe_music_sound_studio_on">هەڵکراو</string>
+  <string name="morphe_music_sound_studio_off">کوژاوە</string>
+  <string name="morphe_music_sound_studio_changed">گۆڕدرا</string>
+  <string name="morphe_music_sound_studio_percent">%s%%</string>
+  <string name="morphe_music_sound_studio_speed_value">%sx</string>
+  <string name="morphe_music_sound_studio_presets">پریسێت</string>
+  <string name="morphe_music_sound_studio_preset_flat">فلات</string>
+  <string name="morphe_music_sound_studio_preset_custom">تایبەت</string>
+  <string name="morphe_music_sound_studio_preset_beat_blast">بیت بلاست</string>
+  <string name="morphe_music_sound_studio_preset_panoramic_360">پانۆرامیک 360°</string>
+  <string name="morphe_music_sound_studio_preset_hi_fi_live">Hi-Fi live</string>
+  <string name="morphe_music_sound_studio_preset_clear_vocal">دەنگی گۆرانی ڕوون</string>
+  <string name="morphe_music_sound_studio_preset_mega_bass">باسی بەهێز</string>
+  <string name="morphe_music_sound_studio_preset_bass_boost">زیادکردنی باس</string>
+  <string name="morphe_music_sound_studio_preset_dj_club">کلوبی DJ</string>
+  <string name="morphe_music_sound_studio_preset_vinyl">ڤینایڵ</string>
+  <string name="morphe_music_sound_studio_preset_jazz">جاز</string>
+  <string name="morphe_music_sound_studio_preset_pop">پۆپ</string>
+  <string name="morphe_music_sound_studio_preset_rock">ڕۆک</string>
+  <string name="morphe_music_sound_studio_preset_crl">CRL</string>
+  <string name="morphe_music_sound_studio_preset_slowed_reverb">خاوەنکراو + ڕەنگدانەوە</string>
+  <string name="morphe_music_sound_studio_preset_nightcore">Nightcore</string>
+  <string name="morphe_music_sound_studio_preset_8d">8D</string>
+  <string name="morphe_music_sound_studio_spatial">بۆشایی</string>
+  <string name="morphe_music_sound_studio_panoramic">پانۆرامیک 360°</string>
+  <string name="morphe_music_sound_studio_panoramic_width">پانی</string>
+  <string name="morphe_music_sound_studio_mega_bass">میگا باس</string>
+  <string name="morphe_music_sound_studio_beat_blast">بەرزکردنەوەی بیت (بیتەکە بەرزتر بێت لە دەنگەکە)</string>
+  <string name="morphe_music_sound_studio_vocal_clarity">دەنگی ڕوون</string>
+  <string name="morphe_music_sound_studio_equalizer">ئیکوولایزەر</string>
+  <string name="morphe_music_sound_studio_tone">تۆن</string>
+  <string name="morphe_music_sound_studio_sub_bass">سەب-بەس</string>
+  <string name="morphe_music_sound_studio_reverb">ڕیڤێرب</string>
+  <string name="morphe_music_sound_studio_drive">دراێڤی گەرم</string>
+  <string name="morphe_music_sound_studio_speed">خێرایی</string>
+  <string name="morphe_music_sound_studio_speed_pitch">خاوکراوە یان خێراکراوە (پیتچەکە شوێنکەوتووە)</string>
+  <string name="morphe_music_sound_studio_tempo">تێمپۆ (پیتچەکە پارێزراوە)</string>
+  <string name="morphe_music_sound_studio_8d">ئۆدیۆی 8D</string>
+  <string name="morphe_music_sound_studio_8d_enabled">داگیرانی ئۆدیۆی 8D</string>
+  <string name="morphe_music_sound_studio_8d_summary">گۆرانییەکە لە دەور و بەری سەرت دەسووڕێت. باشترینە بە بەکارهێنانی 헤دفۆن</string>
+  <string name="morphe_music_sound_studio_8d_round">دەوری سەر</string>
+  <string name="morphe_music_sound_studio_8d_ear_to_ear">لە گوێیەکەوە بۆ گوێیەک</string>
+  <string name="morphe_music_sound_studio_8d_amount">بڕ</string>
+  <string name="morphe_music_sound_studio_8d_turns">سووڕان لە خولەکێکدا</string>
+  <string name="morphe_music_sound_studio_8d_height">بەرزی</string>
+  <string name="morphe_music_sound_studio_8d_room">ژوور</string>
+  <string name="morphe_music_sound_studio_8d_bass_center">بیسەکە لە ناوەنددا بهێڵە</string>
+  <string name="morphe_music_sound_studio_8d_reverse">بەرەو لایەکی تر وەربگێرە</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">دابەزاندنی زیرەک</string>
   <string name="morphe_music_smart_downloads_screen_summary">ئەو گۆرانیانەی زۆر لێیان دەبیسیت بە شێوەیەکی ئۆتۆماتیکی دابەزێنە</string>
@@ -1599,6 +1662,14 @@ Second \"item\" text"</string>
   <string name="morphe_music_ask_music_voice">دەنگ</string>
   <string name="morphe_music_ask_music_voice_prompt">پرسیار بکە دەربارەی موزیک</string>
   <string name="morphe_music_ask_music_voice_unavailable">داخڵکردنی دەنگ بەردەست نییە</string>
+  <string name="morphe_music_ask_music_voice_listening">گوێگرتن…</string>
+  <string name="morphe_music_ask_music_voice_stop">بوەستێنە</string>
+  <string name="morphe_music_ask_music_voice_no_match">تێناگەم. دووبارە هەوڵ بدەرەوە</string>
+  <string name="morphe_music_ask_music_voice_permission">ڕێگە بە مایکرۆفۆن بدە بۆ قسەکردن لەگەڵ Ask Music</string>
+  <string name="morphe_music_ask_music_sound_badge">دەنگەکە گۆڕدرا</string>
+  <string name="morphe_music_ask_music_sound_undo">پووچەڵکردنەوە</string>
+  <string name="morphe_music_ask_music_sound_undone">گۆڕانکارییەکانی دەنگەکە پاشگەڕاون</string>
+  <string name="morphe_music_ask_music_sound_nothing_to_undo">هیچ شتێک نییە بۆ پاشگەڕاندن</string>
   <string name="morphe_music_ask_music_add_image">وێنە زیاد بکە</string>
   <string name="morphe_music_ask_music_remove_image">وێنەکە لابدە</string>
   <string name="morphe_music_ask_music_image_attached">وێنەکە هاوپێچ کرا</string>

@@ -93,18 +93,23 @@ public class LyricsBackgroundStyleTest {
         Settings.LYRICS_SHARE_TEXT_COLOR_SLOT.resetToDefault();
     }
 
+    private static int shareColor(int fallback) {
+        return LyricsBackgroundStyle.resolveSolidColor(
+                Settings.LYRICS_SHARE_BG_COLOR_SLOT, Settings.LYRICS_SHARE_BG_COLOR, fallback);
+    }
+
     @Test
     public void solidColorFollowsTheSelectedSlot() {
         int fallback = 0xFF1A1A22;
         LyricsBackgroundStyle.saveColorSlot(0);
         assertEquals(LyricsPaletteCache.albumPalette().backgroundColor(),
-                LyricsBackgroundStyle.solidColor(fallback));
+                shareColor(fallback));
         LyricsBackgroundStyle.saveColorSlot(1);
         assertEquals(LyricsShareCardRenderer.solidPresetColor(1),
-                LyricsBackgroundStyle.solidColor(fallback));
+                shareColor(fallback));
         LyricsBackgroundStyle.saveColor(0xFF336699);
         LyricsBackgroundStyle.saveColorSlot(-1);
-        assertEquals(0xFF336699, LyricsBackgroundStyle.solidColor(fallback));
+        assertEquals(0xFF336699, shareColor(fallback));
     }
 
     @Test

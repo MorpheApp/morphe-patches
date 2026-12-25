@@ -48,7 +48,7 @@ val savedHomeTabPatch = patch(
 
     execute {
         if (!is_2026_40_0_or_greater) {
-            return@execute Logger.getLogger(this::class.java.name).warning(
+            return@execute Logger.getLogger(this::class.java.name).info(
                 "'Saved tab in Home' does not work with Reddit 2026.39.0 and earlier"
             )
         }
@@ -147,11 +147,11 @@ val savedHomeTabPatch = patch(
                 invoke-static/range { t0 .. t1 }, $EXTENSION_CLASS->updateTabBar(Ljava/util/List;Lkotlin/jvm/functions/Function1;)$EXTENSION_TAB_BAR_CLASS
                 move-result-object t0
                 if-eqz t0, :original_tabs
-                invoke-virtual/range { t0 .. t0 }, $EXTENSION_TAB_BAR_CLASS->onClick()Lkotlin/jvm/functions/Function1;
+                invoke-virtual { t0 }, $EXTENSION_TAB_BAR_CLASS->onClick()Lkotlin/jvm/functions/Function1;
                 move-result-object p2
-                invoke-virtual/range { t0 .. t0 }, $EXTENSION_TAB_BAR_CLASS->tabs()Ljava/util/List;
+                invoke-virtual { t0 }, $EXTENSION_TAB_BAR_CLASS->tabs()Ljava/util/List;
                 move-result-object t0
-                invoke-static/range { t0 .. t0 }, $convertTabListMethod
+                invoke-static { t0 }, $convertTabListMethod
                 move-result-object p0
                 :original_tabs
                 nop

@@ -584,6 +584,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_listenbrainz_api_url_summary">Διεύθυνση API του ListenBrainz. Αλλάξτε τη για να χρησιμοποιήσετε έναν συμβατό διακομιστή ListenBrainz που φιλοξενείται από εσάς, όπως ο Maloja ή ο Koito. Παράδειγμα: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">Αγαπήστε τα κομμάτια που σας αρέσουν</string>
   <string name="morphe_music_lastfm_love_on_like_summary">Αγαπήστε αυτόματα τα κομμάτια στο Last.fm όταν σας αρέσουν στο YouTube Music (και αφαιρέστε την αγάπη όταν αφαιρείτε το «Μου αρέσει» ή πατάτε «Δεν μου αρέσει»)</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm: Τα αγαπημένα κομμάτια δεν μπορούν πλέον να menandευθούν ως αγαπημένα από αυτήν την εφαρμογή. Το Scrobbling εξακολουθεί να λειτουργεί</string>
   <string name="morphe_music_lastfm_token_title">Λογαριασμός Last.fm</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">Συνδεθήκατε ως %s. Πατήστε για να διαχειριστείτε τον λογαριασμό</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">Εισαγάγετε τα διαπιστευτήρια Last.fm για να συνδεθείτε</string>
@@ -627,6 +628,10 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Αφαίρεση του κομματιού από το προφίλ σας όταν η αναπαραγωγή είναι σε παύση</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">Καθαρισμός μεταδεδομένων</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Αφαίρεση περιττών στοιχείων όπως \"Official Video\", \"Remastered\" και \"- Topic\"</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Εμφάνιση κινούμενων εικόνων εξωφύλλου</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Εμφάνιση του κινούμενου εξωφύλλου του τραγουδιού, εφόσον είναι ενεργοποιημένα τα κινούμενα εξώφυλλα, ή μιας σύντομης κινούμενης προεπισκόπησης, αν αναπαράγεται βίντεο
+
+Απαιτείται σύνδεση με τον λογαριασμό σας στο Discord"</string>
   <string name="morphe_discord_rpc_show_album_title">Εμφάνιση ονόματος άλμπου</string>
   <string name="morphe_discord_rpc_show_album_summary">Εμφάνιση του ονόματος του άλμπου μαζί με το εξώφυλλο</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Εμφάνιση κουμπιού που ανοίγει το κομμάτι στο YouTube Music</string>
@@ -693,10 +698,16 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
+  <string name="morphe_music_glass_action_buttons_title">Κουμπιά ενεργειών σε στυλ γυαλιού</string>
+  <string name="morphe_music_glass_action_buttons_summary">Εμφανίζει τα κουμπιά ενεργειών του προγράμματος αναπαραγωγής, όπως «Μου αρέσει» και «Κοινοποίηση», σε στυλ γυαλιού, ώστε να παραμένουν ευανάγνωστα πάνω από κινούμενα εξώφυλλα</string>
   <string name="morphe_music_sharp_album_art_corners_title">Κοφτές γωνίες εξώφυλλου άλμπουμ</string>
   <string name="morphe_music_sharp_album_art_corners_summary">Εμφανίζει το εξώφυλλο του παίκτη με τετράγωνες γωνίες αντί για στρογγυλεμένες γωνίες</string>
+  <string name="morphe_music_fullscreen_animated_player_title">Πρόγραμμα αναπαραγωγής πλήρους οθόνης</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">Εμφανίζει όλα τα κινούμενα εξώφυλλα ως φόντο του προγράμματος αναπαραγωγής και αποκρύπτει τα στοιχεία ελέγχου του μετά από 5 δευτερόλεπτα ή όταν πατηθεί το εξώφυλλο</string>
   <string name="morphe_music_fullscreen_exclude_apple_artwork_title">Εξαίρεση εξωφύλλων Apple Music από τον πρόγραμμα αναπαραγωγής πλήρους οθόνης</string>
   <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">Εμφανίζει τα τετράγωνα εξώφυλλα του Apple Music πάνω από το εξώφυλλο του παίκτη, ή στο στυλ του παίκτη Apple Music, αντί για το φόντο του παίκτη όπου το μεγαλύτερο μέρος τους κόβεται</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">Απόκρυψη γραμμής κατάστασης στο πρόγραμμα αναπαραγωγής πλήρους οθόνης</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">Αποκρύπτει τη γραμμή κατάστασης όσο είναι κρυμμένα τα στοιχεία ελέγχου του προγράμματος αναπαραγωγής</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Εμφανίζει το επαναλαμβανόμενο βίντεο Canvas ως φόντο του παίκτη. Χρησιμοποιεί το διασταυρωτικό κλειδί (token) του Spotify, όπως και οι στίχοι του Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Artwork Apple Music&lt;/b&gt;&lt;br&gt;Εμφανίζει το κινουμένο εξώφυλλο του άλμπουμ πάνω από το εξώφυλλο του παίκτη.&lt;br&gt;&lt;br&gt;&lt;b&gt;Video shots Yandex Music&lt;/b&gt;&lt;br&gt;Εμφανίζει το επαναλαμβανόμενο βίντεο ως φόντο του παίκτη. Δεν απαιτείται λογαριασμός, αλλά το Yandex Music δεν είναι διαθέσιμο σε όλες τις χώρες.&lt;br&gt;&lt;br&gt;&lt;b&gt;Προτιμώμενο εξώφυλλο&lt;/b&gt;&lt;br&gt;Εάν είναι ενεργοποιημένα περισσότερα από ένα, χρησιμοποιείται το προτιμώμενο εξώφυλλο όταν το τραγούδι το διαθέτει. Το κινουμένο εξώφυλλο δεν εμφανίζεται ενώ ο παίκτης δείχνει βίντεο.&lt;br&gt;&lt;br&gt;&lt;b&gt;Πλήρης οθόνη παίκτη&lt;/b&gt;&lt;br&gt;Εμφανίζει το κινουμένο εξώφυλλο όλων των πηγών ως φόντο του παίκτη. Οι χειριστήρια του παίκτη κρύβονται μετά από 5 δευτερόλεπτα ή όταν πατήσετε το εξώφυλλο, και μια γραμμή δείχνει το τραγούδι, τους ζωντανούς στίχους και την πρόοδο. Πατήστε για να εμφανίσετε ξανά τα χειριστήρια ή πατήστε τους στίχους για να τους ανοίξετε.&lt;br&gt;&lt;br&gt;&lt;b&gt;Γυάλινα κουμπιά ενεργειών&lt;/b&gt;&lt;br&gt;Σχεδιάζει τα κουμπιά ενεργειών του παίκτη, όπως το \"μου αρέσει\" και η κοινή χρήση, ως γυάλινες κάψουλες. Λειτουργεί με ή χωρίς κινουμένο εξώφυλλο.&lt;br&gt;&lt;br&gt;&lt;b&gt;Αποποίηση ευθύνης&lt;/b&gt;&lt;br&gt;Το Spotify Canvas χρησιμοποιεί ένα ανεπίσημο API του Spotify με τον λογαριασμό σας στο Spotify. Χρησιμοποιήστε το με προσοχή</string>
   <!-- layout.applemusicplayer.appleMusicPlayerPatch -->
   <string name="morphe_music_apple_music_player_title">Πρόσθετο αναπαραγωγής Apple Music</string>
@@ -783,15 +794,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">Οι προσωρινές μετατοπίσεις καθαρίστηκαν</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Διαγραφή %1$s MB (%2$s στοιχεία) όλων των αποθηκευμένων δεδομένων στίχων σε αυτή τη συσκευή;</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Αυτόματη ανάκτηση στίχων κατά τη λήψη</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Αποθηκεύστε τους στίχους ξεχωριστά για τα λημμένα τραγούδια και τις λίστες αναπαραγωγής, και αφαιρέστε τους όταν διαγράφεται μια λήψη</string>
-  <string name="morphe_music_lyrics_auto_translate_downloads_title">Αυτόματη μετάφραση λημμένων στίχων</string>
-  <string name="morphe_music_lyrics_auto_translate_downloads_summary">Προώθηση αποθηκευμένων μεταφράσεων ή ανάκτηση μεταφράσεων κατά τη λήψη τραγουδιών και λιστών αναπαραγωγής</string>
-  <string name="morphe_music_lyrics_download_translation_source_title">Λήψη πηγής μετάφρασης</string>
-  <string name="morphe_music_lyrics_download_translation_source_entry_follow">Ακολουθήστε την προτεραιότητα μετάφρασης</string>
-  <string name="morphe_music_lyrics_cache_downloaded_category_title">Λημμένοι Στίχοι</string>
-  <string name="morphe_music_lyrics_cache_clear_downloaded_title">Καθαρισμός Λημμένων Στίχων</string>
-  <string name="morphe_music_lyrics_cache_downloaded_summary">%1$s MB (%2$s τραγούδια)</string>
-  <string name="morphe_music_lyrics_cache_confirm_downloaded">Διαγραφή %1$s MB στίχων (%2$s τραγούδια) που έχουν αποθηκευτεί για τα ληφθέντα κομμάτια; Τα ληφθέντα αρχεία ήχου δεν θα αφαιρεθούν.</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Αποθηκεύστε τους στίχους ξεχωριστά για τα ληφθέντα τραγούδια και τις λίστες αναπαραγωγής, συμπεριλαμβανομένων των υπαρχόντων ληφθέντων, διαγράψτε τους όταν διαγράφεται μια λήψη και προσθέστε τους στα εξαγώγιμα αρχεία ήχου</string>
   <string name="morphe_music_lyrics_download_notif_title">Στίχοι εκτός σύνδεσης</string>
   <string name="morphe_music_lyrics_download_notif_finding">Αναζήτηση τραγουδιών για στίχους εκτός σύνδεσης...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Αποθήκευση στίχων εκτός σύνδεσης (%1$s/%2$s)...</string>
@@ -870,7 +873,15 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_show_section_title">Εμφάνιση ετικετών ενοτήτων</string>
   <string name="morphe_music_lyrics_show_section_summary">Επισήμανση κάθε νέας ενότητας των στίχων με μια μικρή ετικέτα, όπως Κουπλέ ή Ρεφρέν</string>
   <string name="morphe_music_lyrics_show_copy_button_title">Εμφάνιση κουμπιού αντιγραφής</string>
-  <string name="morphe_music_lyrics_show_copy_button_summary">Πατήστε για να αντιγράψετε τους εμφανιζόμενους στίχους, κάντε κατάρτιση για να αποθηκεύσετε την ακατέργαστη πηγή και το αρχείο TTML</string>
+  <string name="morphe_music_lyrics_show_copy_button_summary">Πατήστε για να αντιγράψετε τους εμφανιζόμενους στίχους, κρατήστε πατημένο για να αποθηκεύσετε τα αρχεία στίχων</string>
+  <string name="morphe_music_lyrics_save_format_title">Αποθήκευση αρχείων στίχων</string>
+  <string name="morphe_music_lyrics_save_format_summary">Το πάτημα και κράτημα του κουμπιού Αντιγραφή αποθηκεύει: %s</string>
+  <string name="morphe_music_lyrics_save_format_source">Μόνο το πρωτότυπο αρχείο</string>
+  <string name="morphe_music_lyrics_save_format_ttml">Πρωτότυπο + TTML (με μεταφράσεις, ρωμαιοποίηση και πιστώσεις)</string>
+  <string name="morphe_music_lyrics_save_format_lrc">Πρωτότυπο + LRC (μόνο πρωτότυπος κείμενο και χρονισμοί)</string>
+  <string name="morphe_music_lyrics_save_format_all">Πρωτότυπο + TTML + LRC</string>
+  <string name="morphe_music_lyrics_save_lrc_title">Αποθήκευση ως αρχείο LRC</string>
+  <string name="morphe_music_lyrics_save_lrc_summary">Ο prolonged πάτημα του κουμπιού Αντιγραφή αποθηκεύει ένα αρχείο LRC αντί για αρχείο TTML. Τα αρχεία LRC περιέχουν μόνο τους πρωτότυπους στίχους, χωρίς μεταφράσεις ή ρομανιзацию</string>
   <string name="morphe_music_lyrics_long_press_share_mode_title">Κατάρτιση για επιλογή στίχων</string>
   <string name="morphe_music_lyrics_long_press_share_mode_summary">Κρατήστε πατημένη μια γραμμή στίχων για να επιλέξετε 1-5 γραμμές για κοινοποίηση αντί για την αντιγραφή της λέξης ή της γραμμής</string>
   <string name="morphe_music_lyrics_show_translate_button_title">Εμφάνιση κουμπιού μετάφρασης</string>
@@ -996,9 +1007,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_search_empty">Εισαγάγετε τίτλο τραγουδιού και καλλιτέχνη</string>
   <string name="morphe_music_lyrics_search_google">Αναζήτηση με την Google</string>
   <string name="morphe_music_lyrics_search_no_providers">Κανένας από τους ενεργοποιημένους παρόχους δεν μπορεί να αναζητήσει άλλα τραγούδια</string>
-  <string name="morphe_music_lyrics_import_ttml">Εισαγωγή αρχείου TTML</string>
+  <string name="morphe_music_lyrics_import_ttml">Εισαγωγή αρχείου LRC ή TTML</string>
   <string name="morphe_music_lyrics_import_ttml_success">Οι στίχοι εισήχθησαν από το αρχείο</string>
-  <string name="morphe_music_lyrics_import_ttml_invalid">Το αρχείο δεν περιέχει στίχους TTML</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">Το αρχείο δεν περιέχει στίχους</string>
   <string name="morphe_music_lyrics_import_ttml_cleared">Οι εισαγόμενοι στίχοι διαγράφηκαν</string>
   <string name="morphe_music_lyrics_import_ttml_clear_failed">Δεν ήταν δυνατή η διαγραφή των εισαγόμενων στίχων</string>
   <string name="morphe_music_lyrics_import_ttml_stale">Το τραγούδι άλλαξε κατά την εισαγωγή του αρχείου</string>
@@ -1191,6 +1202,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">Γίνεται ευθυγράμμιση</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Εφαρμογή ευθυγράμμισης</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Αίτηση μεταγραφής QuickLRC</string>
+  <string name="morphe_music_lyrics_none_available">Δεν υπάρχουν διαθέσιμοι στίχοι</string>
+  <string name="morphe_music_lyrics_instrumental">Οργανική</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Εμφάνιση Instrumental</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Εμφανίζει την ένδειξη \"Instrumental\" στη σελίδα των στίχων για οργανικά κομμάτια αντί για στίχους</string>
   <string name="morphe_music_lyrics_transcribe_working">Γίνεται μεταγραφή</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Η μεταγραφή ακυρώθηκε</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Μόνο τα κομμάτια που αναπαράγονται από YouTube μπορούν να μεταγραφούν</string>
@@ -1288,7 +1303,8 @@ Second \"item\" text"</string>
 
 Η ενεργοποίηση της σταδιακής μετάβασης αλλάζει αυτές τις ρυθμίσεις για εσάς. Η εφαρμογή επανεκκινεί όταν αποχωρείτε από τις ρυθμίσεις."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Ενεργοποίηση</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Ο εξωτερικός πάροχος PoToken (PotHelper) δεν χρησιμοποιείται όταν η επιλογή \'Spoof video streams\' είναι ενεργοποιημένη</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">Το \"Morphe MicroG stream spoofing\" θα απενεργοποιηθεί</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Ρύθμιση σταδιακής μετάβασης</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Το Crossfade απαιτεί το patch \"Spoof video streams\". Κάντε ξανά patch την εφαρμογή συμπεριλαμβάνοντάς το</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
@@ -1337,6 +1353,59 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_loudness_song_boost">Ενίσχυση έντασης τραγουδιού</string>
   <string name="morphe_music_smart_loudness_song_boost_summary">Ζητά έως και διπλάσιο πλάτος σήματος (+6 dB). Υψηλότερη ενίσχυση μπορεί να προκαλέσει clipping, ειδικά σε δυνατά κομμάτια</string>
   <string name="morphe_music_smart_loudness_song_boost_confirm">Ενίσχυση όλων των τραγουδιών κατά %s%%; Υψηλότερη ενίσχυση μπορεί να προκαλέσει clipping και παραμόρφωση. Η υψηλή ένταση μπορεί να βλάψει την ακοή σας, τα ηχεία και τα ακουστικά σας</string>
+  <string name="morphe_music_show_sound_studio_player_button_title">Εμφάνιση κουμπιού Sound Studio</string>
+  <string name="morphe_music_show_sound_studio_player_button_summary">Εμφανίζει ένα κουμπί στη γραμμή εργαλείων του παίκτη για την αλλαγή του ήχου. Πατήστε και κρατήστε το κουμπί για να ενεργοποιήσετε ή να απενεργοποιήσετε τα εφέ</string>
+  <string name="morphe_music_sound_studio_title">Sound Studio</string>
+  <string name="morphe_music_sound_studio_effects">Ηχητικά εφέ</string>
+  <string name="morphe_music_sound_studio_effects_summary">Οι ρυθμίσεις σας διατηρούνται όταν αυτή η επιλογή είναι απενεργοποιημένη</string>
+  <string name="morphe_music_sound_studio_on">Ενεργό</string>
+  <string name="morphe_music_sound_studio_off">Ανενεργό</string>
+  <string name="morphe_music_sound_studio_changed">Αλλαγή</string>
+  <string name="morphe_music_sound_studio_percent">%s%%</string>
+  <string name="morphe_music_sound_studio_speed_value">%sx</string>
+  <string name="morphe_music_sound_studio_presets">Προεπιλογή</string>
+  <string name="morphe_music_sound_studio_preset_flat">Επίπεδη</string>
+  <string name="morphe_music_sound_studio_preset_custom">Προσαρμοσμένο</string>
+  <string name="morphe_music_sound_studio_preset_beat_blast">Beat blast</string>
+  <string name="morphe_music_sound_studio_preset_panoramic_360">Πανοραμικό 360°</string>
+  <string name="morphe_music_sound_studio_preset_hi_fi_live">Hi-Fi live</string>
+  <string name="morphe_music_sound_studio_preset_clear_vocal">Καθαρά φωνητικά</string>
+  <string name="morphe_music_sound_studio_preset_mega_bass">Mega bass</string>
+  <string name="morphe_music_sound_studio_preset_bass_boost">Ενίσχυση μπάσου</string>
+  <string name="morphe_music_sound_studio_preset_dj_club">DJ club</string>
+  <string name="morphe_music_sound_studio_preset_vinyl">Vinyl</string>
+  <string name="morphe_music_sound_studio_preset_jazz">Jazz</string>
+  <string name="morphe_music_sound_studio_preset_pop">Pop</string>
+  <string name="morphe_music_sound_studio_preset_rock">Rock</string>
+  <string name="morphe_music_sound_studio_preset_crl">CRL</string>
+  <string name="morphe_music_sound_studio_preset_slowed_reverb">Αργό + reverb</string>
+  <string name="morphe_music_sound_studio_preset_nightcore">Nightcore</string>
+  <string name="morphe_music_sound_studio_preset_8d">8D</string>
+  <string name="morphe_music_sound_studio_spatial">Διάστημα</string>
+  <string name="morphe_music_sound_studio_panoramic">Πανοραμικό 360°</string>
+  <string name="morphe_music_sound_studio_panoramic_width">Πλάτος</string>
+  <string name="morphe_music_sound_studio_mega_bass">Mega μπάσο</string>
+  <string name="morphe_music_sound_studio_beat_blast">Beat blast (ο ρυθμός είναι πιο δυνατός από τα φωνητικά)</string>
+  <string name="morphe_music_sound_studio_vocal_clarity">Καθαρά φωνητικά</string>
+  <string name="morphe_music_sound_studio_equalizer">Ισοπεδωτής</string>
+  <string name="morphe_music_sound_studio_tone">Ύψος τόνου</string>
+  <string name="morphe_music_sound_studio_sub_bass">Υπο-μπάσο</string>
+  <string name="morphe_music_sound_studio_reverb">Αντήχηση</string>
+  <string name="morphe_music_sound_studio_drive">Warm drive</string>
+  <string name="morphe_music_sound_studio_speed">Ταχύτητα</string>
+  <string name="morphe_music_sound_studio_speed_pitch">Αργοποjęτημένο ή επιταχυνμένο (ακολουθεί το ύψος τόνου)</string>
+  <string name="morphe_music_sound_studio_tempo">Tempo (διατήρηση ύψους τόνου)</string>
+  <string name="morphe_music_sound_studio_8d">Ήχος 8D</string>
+  <string name="morphe_music_sound_studio_8d_enabled">Ενεργοποίηση ήχου 8D</string>
+  <string name="morphe_music_sound_studio_8d_summary">Το τραγούδι περιβάλλει το κεφάλι σας. Καλύτερα με ακουστικά</string>
+  <string name="morphe_music_sound_studio_8d_round">Γύρω από το κεφάλι</string>
+  <string name="morphe_music_sound_studio_8d_ear_to_ear">Από αυτί σε αυτί</string>
+  <string name="morphe_music_sound_studio_8d_amount">Ποσότητα</string>
+  <string name="morphe_music_sound_studio_8d_turns">Στροφές το λεπτό</string>
+  <string name="morphe_music_sound_studio_8d_height">Ύψος</string>
+  <string name="morphe_music_sound_studio_8d_room">Δωμάτιο</string>
+  <string name="morphe_music_sound_studio_8d_bass_center">Κρατήστε τα μπάσα στο κέντρο</string>
+  <string name="morphe_music_sound_studio_8d_reverse">Γυρίστε προς την αντίθετη κατεύθυνση</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">Έξυπνες λήψεις</string>
   <string name="morphe_music_smart_downloads_screen_summary">Λήψη αυτόματη των τραγουδιών που αναπαράγετε συχνά</string>
@@ -1593,6 +1662,14 @@ Second \"item\" text"</string>
   <string name="morphe_music_ask_music_voice">Φωνή</string>
   <string name="morphe_music_ask_music_voice_prompt">Ρωτήστε για μουσική</string>
   <string name="morphe_music_ask_music_voice_unavailable">Η φωνητική εισαγωγή δεν είναι διαθέσιμη</string>
+  <string name="morphe_music_ask_music_voice_listening">Ακούω…</string>
+  <string name="morphe_music_ask_music_voice_stop">Διακοπή</string>
+  <string name="morphe_music_ask_music_voice_no_match">Δεν το κατάλαβα. Δοκιμάστε ξανά</string>
+  <string name="morphe_music_ask_music_voice_permission">Επιτρέψτε στο μικρόφωνο να επικοινωνήσει με το Ask Music</string>
+  <string name="morphe_music_ask_music_sound_badge">Ο ήχος άλλαξε</string>
+  <string name="morphe_music_ask_music_sound_undo">Αναίρεση</string>
+  <string name="morphe_music_ask_music_sound_undone">Οι αλλαγές ήχου αναιρέθηκαν</string>
+  <string name="morphe_music_ask_music_sound_nothing_to_undo">Δεν υπάρχει κάτι για ανάκληση</string>
   <string name="morphe_music_ask_music_add_image">Προσθήκη εικόνας</string>
   <string name="morphe_music_ask_music_remove_image">Αφαίρεση εικόνας</string>
   <string name="morphe_music_ask_music_image_attached">Η εικόνα προστέθηκε</string>

@@ -584,6 +584,7 @@ Rawestandina crossfade ji bo temaşekirina vîdyoyeke muzîkê dikare hin vîdyo
   <string name="morphe_music_listenbrainz_api_url_summary">Navnîşa API ya ListenBrainz. Vê biguherîne da ku serverekî bi xwe hatî mîzekirin û bi ListenBrainz re lihevhatî, wekî Maloja an Koito, bikar bînî. Nimûne: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">Stranên hezkirî hez bike</string>
   <string name="morphe_music_lastfm_love_on_like_summary">Bi otomatîkî stranên Last.fm de hez kirin dema ku hûn wan li YouTube Music de hez dikin (û hezkirina we winda bikin dema ku ne hezkirî an na hes xwe li wan dikin)</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm: Trackên jê hatî hezkirin êdî nikarin ji vê aplikasyonê re bêne hezkirin. Scrobbling hîn jî dixebite</string>
   <string name="morphe_music_lastfm_token_title">Hesaba Last.fm</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">Têkeve wek %s. Têke da ku hesabê birêve bike</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">Navê bikarînerê Last.fm-ê têkevin da ku têkevin</string>
@@ -627,6 +628,10 @@ Ji bo ku di lîstkirina li piştperde de bekar bimîne, bikaranîna bataryayê y
   <string name="morphe_discord_rpc_hide_when_paused_summary">Dema lîstina trackî hatibû rawestandin, trackê ji profîla xwe rake</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">Metadata paqij bike</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Têkiliyên bêwexe wekî \"Official Video\", \"Remastered\" û \"- Topic\" rake</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Nîşandana huner a anîmasyonî</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Hunera anîmasyonî ya strana nîşan bide heke Hunera anîmasyonî çalak be, an jî pêşdîtineke kurt a anîmasyonî heke vîdyo tê lêdan
+
+Pêdivî bi têketina bi hesabê xwe yê Discordê heye"</string>
   <string name="morphe_discord_rpc_show_album_title">Navê albûmê nîşan bide</string>
   <string name="morphe_discord_rpc_show_album_summary">Navê albûmê bi wêneya wê re nîşan bide</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Bişkokekê nîşan bide ku trackê di YouTube Music de veke</string>
@@ -789,15 +794,7 @@ Stûna yekem peyv e, ya duyem xwendina wê ye; stûnên zêde û xetên bê tab 
   <string name="morphe_music_lyrics_cache_offsets_cleared">Offsetên gegere hatin paqijkirin</string>
   <string name="morphe_music_lyrics_cache_confirm_all">%1$s MB (%2$s yek) ji hemû daneyên lyrics yên cachekirî yên li ser vê ampirê jê bibe?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Gotinên stranê bi otomatîkî di dema danêvekirinê de bîne</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Gotinên stranê ji bo stran û lîsteyên stranên hatine danêvekirin ji hev cuda save bike, û gava danêvekirinek tê jêbirin wan jî jêbibere</string>
-  <string name="morphe_music_lyrics_auto_translate_downloads_title">Gotinên stranên hatine danêvekirin bi otomatîkî wergerîne</string>
-  <string name="morphe_music_lyrics_auto_translate_downloads_summary">Wergerên cachekirî pêş bixe an jî gava stran û lîsteyên stranan danêve kirin wergeran bîne</string>
-  <string name="morphe_music_lyrics_download_translation_source_title">Çavkaniya wergerê danêve</string>
-  <string name="morphe_music_lyrics_download_translation_source_entry_follow">Li gorî pêşînîya wergerê bikeve</string>
-  <string name="morphe_music_lyrics_cache_downloaded_category_title">Gotinên Stranên Hatine Danêvekirin</string>
-  <string name="morphe_music_lyrics_cache_clear_downloaded_title">Gotinên Stranên Hatine Danêvekirin Paqij Bike</string>
-  <string name="morphe_music_lyrics_cache_downloaded_summary">%1$s MB (%2$s stran)</string>
-  <string name="morphe_music_lyrics_cache_confirm_downloaded">%1$s MB (%2$s stran) yên gotinên stranên ji bo trackên daxîrkirî hatine jêbirin? Daxîrkirinên audio yên we nayên jêbirin.</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Gotinekên stranan ji bo stran û lîsteyên stranên daxîkirî, tevî daxîkirinên heyî, bi awayekî cuda save bike, gava daxîkirineke stranê hatê jêbirin wan jî jibire, û wan li faylên audioyên eksportkirî zêde bike</string>
   <string name="morphe_music_lyrics_download_notif_title">Gotinên stranên offline</string>
   <string name="morphe_music_lyrics_download_notif_finding">Lêgerîna stranan ji bo gotinên stranên offline...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Gotinên stranên offline tên tomar kirin (%1$s/%2$s)...</string>
@@ -876,7 +873,15 @@ Kukiyên pêwîst: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_show_section_title">Tagên beşan nîşan bide</string>
   <string name="morphe_music_lyrics_show_section_summary">Her beşa nû ya gotinên stranê bi tageke biçûk nîşan bike, wekî Verse an Chorus</string>
   <string name="morphe_music_lyrics_show_copy_button_title">Bişkoja Kopîkirinê nîşan bide</string>
-  <string name="morphe_music_lyrics_show_copy_button_summary">Ji bo kopîkirina gotinên stranên hatine nîşandan bitikîne, ji bo savekirina çavkaniya xav û fîla TTML dirêj bitikîne</string>
+  <string name="morphe_music_lyrics_show_copy_button_summary">Ji bo kopyekirina gotincên hatine nîşandan bitikîne, ji bo savekirina pelên gotincan dirêj bitikîne</string>
+  <string name="morphe_music_lyrics_save_format_title">Pelên gotincan save bike</string>
+  <string name="morphe_music_lyrics_save_format_summary">Bi dirêj bitikîna butonika Kopye: %s tê savekirin</string>
+  <string name="morphe_music_lyrics_save_format_source">Tenê pela orîjînal</string>
+  <string name="morphe_music_lyrics_save_format_ttml">Orîjînal + TTML (bi werger, romanîzasyon û kredîtan)</string>
+  <string name="morphe_music_lyrics_save_format_lrc">Yekîsî + LRC (tenê teksta orîjînal û dem)</string>
+  <string name="morphe_music_lyrics_save_format_all">Yekîsî + TTML + LRC</string>
+  <string name="morphe_music_lyrics_save_lrc_title">Wekî fayla LRC save bike</string>
+  <string name="morphe_music_lyrics_save_lrc_summary">Bi nivîsana dirêj a bişkoja Kopîkirinê, li şûma faylayek TTML, faylayek LRC tê save kirin. Faylên LRC tenê gotinên orîjînal ên stranê digirin, bêyî werger an romanîzasyonê</string>
   <string name="morphe_music_lyrics_long_press_share_mode_title">Ji bo hilbijartina gotinên stranê dirêj bitikîne</string>
   <string name="morphe_music_lyrics_long_press_share_mode_summary">Ji bo ku tu 1-5 xetên stranê ji bo parvekirinê hilbijêrî li şûmê kopîkirina peyv an xetê, xeta stranê bide girêdan</string>
   <string name="morphe_music_lyrics_show_translate_button_title">Nîşanê wergerandinê bibîne</string>
@@ -1002,9 +1007,9 @@ Kukiyên pêwîst: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_search_empty">Navê stranekê û hunermendekî binivîse</string>
   <string name="morphe_music_lyrics_search_google">Bi Google lêbigere</string>
   <string name="morphe_music_lyrics_search_no_providers">Hîç yek ji daberên çalak nikarin li stranên din bigerin</string>
-  <string name="morphe_music_lyrics_import_ttml">Pelê TTML import bike</string>
+  <string name="morphe_music_lyrics_import_ttml">Fayla LRC an TTML import bike</string>
   <string name="morphe_music_lyrics_import_ttml_success">Gotinên stranê ji pelî hatin importkirin</string>
-  <string name="morphe_music_lyrics_import_ttml_invalid">Pel gotinên stranê yên TTML tune ne</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">Fayla tu gotinên stranê tune</string>
   <string name="morphe_music_lyrics_import_ttml_cleared">Gotincên gotinên împortkirî hatin paqijkirin</string>
   <string name="morphe_music_lyrics_import_ttml_clear_failed">Gotinên împortkirî nehatin paqijkirin</string>
   <string name="morphe_music_lyrics_import_ttml_stale">Di dema împortkirina dosyeyê de stran guherî</string>
@@ -1197,6 +1202,10 @@ Ji bo tomarkirina beşek SponsorBlock du caran li jêr bitikîne"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">Hevrêkirinê dike</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Hevrêkiyê biharîne</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Daxwaza transkripsiyona QuickLRC bike</string>
+  <string name="morphe_music_lyrics_none_available">Tu gotinekên stranan tune ne</string>
+  <string name="morphe_music_lyrics_instrumental">Înstrumantal</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Nîşan bide Instrumental</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Ji bo trackên instrumental, li rûpela gotinan li şûna gotinan \"Instrumental\" nîşan dide</string>
   <string name="morphe_music_lyrics_transcribe_working">Transkrîbkirin</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Transkrîbkirin hat betalkirin</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Tenê trackên ku ji YouTube hatine lêdan dikarin werin transkrîbkirin</string>
@@ -1294,7 +1303,8 @@ Gotinên stranê ji xizmetên third-party tên ku bi Morphe ve girêdayî nîn i
 
 Veşandina crossfade van mîhengên ji bo we diguhert. App wê vefireye gava hûn ji mîhengan derkevin."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Veşande</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Dema \'Spoof video streams\' veye, daberê PoToken ê derve (PotHelper) nayê bikaranîn</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\'Morphe MicroG stream spoofing\' dê were guhertin\' \'</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Crossfade saz bike</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Ji bo Crossfade patcha \'Spoof video streams\' pêwîst e. Appê dîsa bi wê re patch bike</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
@@ -1343,6 +1353,59 @@ Veşandina crossfade van mîhengên ji bo we diguhert. App wê vefireye gava hû
   <string name="morphe_music_smart_loudness_song_boost">Zêdekirina dengê stranê</string>
   <string name="morphe_music_smart_loudness_song_boost_summary">Daxwaza heta du caran amplitude ya sînyalê (+6 dB) dike. Gain ê bilind dikare bibe sedema qetandinê, bi taybetî li ser trackên bilind</string>
   <string name="morphe_music_smart_loudness_song_boost_confirm">Hemû stranan bi %s%% zêde bike? Gain ê bilind dikare bibe sedema qetandin û xirabûnê. Dengê bilind dikare zirarê bide guhên we, speakeran û headphone-an</string>
+  <string name="morphe_music_show_sound_studio_player_button_title">Bişkoja Sound Studio nîşan bide</string>
+  <string name="morphe_music_show_sound_studio_player_button_summary">Di şirîta jorîn a playerê de bişkojekê nîşan dide da ku deng biguherîne. Ji bo vekirin an girtina efektan, bişkojê dirêj bitikîne</string>
+  <string name="morphe_music_sound_studio_title">Studiyoya Deng</string>
+  <string name="morphe_music_sound_studio_effects">Efeqtên deng</string>
+  <string name="morphe_music_sound_studio_effects_summary">Dema ev vekirî be, mîhengên we tên parastin</string>
+  <string name="morphe_music_sound_studio_on">Vekirî</string>
+  <string name="morphe_music_sound_studio_off">Girtî</string>
+  <string name="morphe_music_sound_studio_changed">Hat guhertin</string>
+  <string name="morphe_music_sound_studio_percent">%s%%</string>
+  <string name="morphe_music_sound_studio_speed_value">%sx</string>
+  <string name="morphe_music_sound_studio_presets">Preset</string>
+  <string name="morphe_music_sound_studio_preset_flat">Flat</string>
+  <string name="morphe_music_sound_studio_preset_custom">Xwerêz</string>
+  <string name="morphe_music_sound_studio_preset_beat_blast">Beat blast</string>
+  <string name="morphe_music_sound_studio_preset_panoramic_360">Panoramic 360°</string>
+  <string name="morphe_music_sound_studio_preset_hi_fi_live">Hi-Fi live</string>
+  <string name="morphe_music_sound_studio_preset_clear_vocal">Dengên zelal</string>
+  <string name="morphe_music_sound_studio_preset_mega_bass">Mega bass</string>
+  <string name="morphe_music_sound_studio_preset_bass_boost">Zêdekirina bass</string>
+  <string name="morphe_music_sound_studio_preset_dj_club">Klubê DJ</string>
+  <string name="morphe_music_sound_studio_preset_vinyl">Vinyl</string>
+  <string name="morphe_music_sound_studio_preset_jazz">Jazz</string>
+  <string name="morphe_music_sound_studio_preset_pop">Pop</string>
+  <string name="morphe_music_sound_studio_preset_rock">Rock</string>
+  <string name="morphe_music_sound_studio_preset_crl">CRL</string>
+  <string name="morphe_music_sound_studio_preset_slowed_reverb">Hêdî + reverb</string>
+  <string name="morphe_music_sound_studio_preset_nightcore">Nightcore</string>
+  <string name="morphe_music_sound_studio_preset_8d">8D</string>
+  <string name="morphe_music_sound_studio_spatial">Fezayê</string>
+  <string name="morphe_music_sound_studio_panoramic">Panoramîk 360°</string>
+  <string name="morphe_music_sound_studio_panoramic_width">Berfirehî</string>
+  <string name="morphe_music_sound_studio_mega_bass">Mega bass</string>
+  <string name="morphe_music_sound_studio_beat_blast">Têkila beat-ê (beat ji dengên vokal بلندtir)</string>
+  <string name="morphe_music_sound_studio_vocal_clarity">Vokalên zelal</string>
+  <string name="morphe_music_sound_studio_equalizer">Equalîzer</string>
+  <string name="morphe_music_sound_studio_tone">Ton</string>
+  <string name="morphe_music_sound_studio_sub_bass">Sub-bass</string>
+  <string name="morphe_music_sound_studio_reverb">Reverb</string>
+  <string name="morphe_music_sound_studio_drive">Driveya germ</string>
+  <string name="morphe_music_sound_studio_speed">Lez</string>
+  <string name="morphe_music_sound_studio_speed_pitch">Hêdîkirin an xizîkirin (pitch li pey diçe)</string>
+  <string name="morphe_music_sound_studio_tempo">Tempo (pitch tê parastin)</string>
+  <string name="morphe_music_sound_studio_8d">Audioya 8D</string>
+  <string name="morphe_music_sound_studio_8d_enabled">Audioya 8D veke</string>
+  <string name="morphe_music_sound_studio_8d_summary">Stran li dora serê te digere. Bi headphone-an herî baş e</string>
+  <string name="morphe_music_sound_studio_8d_round">Li dora serî</string>
+  <string name="morphe_music_sound_studio_8d_ear_to_ear">Ji guhê yekî ber bi yê din ve</string>
+  <string name="morphe_music_sound_studio_8d_amount">Mîqdar</string>
+  <string name="morphe_music_sound_studio_8d_turns">Zivirînên deqîqeyê</string>
+  <string name="morphe_music_sound_studio_8d_height">Bilindî</string>
+  <string name="morphe_music_sound_studio_8d_room">Oda</string>
+  <string name="morphe_music_sound_studio_8d_bass_center">Bass di navendê de bihêle</string>
+  <string name="morphe_music_sound_studio_8d_reverse">Ber bi aliyê din ve bizivirîne</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">Daxistinên zîrek</string>
   <string name="morphe_music_smart_downloads_screen_summary">Bi awayê otomatîk stranên ku tu pir guhdarî dikî daxistine</string>
@@ -1599,6 +1662,14 @@ Avahî
   <string name="morphe_music_ask_music_voice">Deng</string>
   <string name="morphe_music_ask_music_voice_prompt">Li ser muzîkê bipirse</string>
   <string name="morphe_music_ask_music_voice_unavailable">Veguhastina deng berhem nîne</string>
+  <string name="morphe_music_ask_music_voice_listening">Guhdariya...</string>
+  <string name="morphe_music_ask_music_voice_stop">Rawestîne</string>
+  <string name="morphe_music_ask_music_voice_no_match">Min neqebest. Careke din hewil bide</string>
+  <string name="morphe_music_ask_music_voice_permission">Destûr bide mîkrofonê ku bi Ask Music biaxive</string>
+  <string name="morphe_music_ask_music_sound_badge">Deng hat guhertin</string>
+  <string name="morphe_music_ask_music_sound_undo">Vegerîne</string>
+  <string name="morphe_music_ask_music_sound_undone">Guhertinên deng hatin paqijkirin</string>
+  <string name="morphe_music_ask_music_sound_nothing_to_undo">Tiştek tune ye ku were paqijkirin</string>
   <string name="morphe_music_ask_music_add_image">Wêne zêde bike</string>
   <string name="morphe_music_ask_music_remove_image">Wêne jiber bike</string>
   <string name="morphe_music_ask_music_image_attached">Wêne hatî zêdekirin</string>

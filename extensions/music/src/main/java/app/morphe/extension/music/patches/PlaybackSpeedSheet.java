@@ -13,19 +13,12 @@ import static app.morphe.extension.shared.ui.Dim.dp;
 import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.content.Context;
-import android.content.res.ColorStateList;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.PixelFormat;
 import android.graphics.Rect;
 import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.InsetDrawable;
-import android.graphics.drawable.RippleDrawable;
-import android.text.Editable;
 import android.text.InputType;
-import android.text.TextWatcher;
 import android.text.method.DigitsKeyListener;
 import android.view.Gravity;
 import android.view.View;
@@ -45,8 +38,11 @@ import java.util.Locale;
 import java.util.function.Consumer;
 
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.music.shared.SheetButtons;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.AfterTextChanged;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
+import app.morphe.extension.shared.ui.TranslucentDrawable;
 
 /** Shared player sheet for the overflow and native playback speed actions. */
 final class PlaybackSpeedSheet {
@@ -118,22 +114,16 @@ final class PlaybackSpeedSheet {
             if (link.isChecked()) pitchInput.setText(text);
         });
 
-        LinearLayout actions = new LinearLayout(activity);
-        actions.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
         int resetText = ThemeUtils.getCancelOrNeutralButtonTextColor();
-        Button resetButton = button(activity, str("morphe_settings_reset"), resetText,
+        Button resetButton = SheetButtons.create(activity, str("morphe_settings_reset"), resetText,
                 ThemeUtils.getCancelOrNeutralButtonBackgroundColor(), this::reset);
         resetIcon = new ResetIcon(resetText);
         resetIcon.setBounds(0, 0, dp(18), dp(18));
         resetButton.setCompoundDrawablesRelative(resetIcon, null, null, null);
         resetButton.setCompoundDrawablePadding(dp(6));
-        LinearLayout.LayoutParams resetParams = new LinearLayout.LayoutParams(0, dp(48), 1);
-        resetParams.setMarginEnd(dp(8));
-        actions.addView(resetButton, resetParams);
-        actions.addView(button(activity, str("morphe_music_playback_speed_apply"),
-                ThemeUtils.getOkButtonTextColor(), ThemeUtils.getOkButtonBackgroundColor(), this::apply),
-                new LinearLayout.LayoutParams(0, dp(48), 1));
-        sheet.addView(actions);
+        Button applyButton = SheetButtons.create(activity, str("morphe_music_playback_speed_apply"),
+                ThemeUtils.getOkButtonTextColor(), ThemeUtils.getOkButtonBackgroundColor(), this::apply);
+        SheetButtons.addRow(sheet, 0, resetButton, applyButton);
 
         dialog = SheetBottomDialog.createSlideDialog(activity, sheet);
         if (dialog.getWindow() != null) {
@@ -148,26 +138,6 @@ final class PlaybackSpeedSheet {
         sheet.requestFocus();
     }
 
-    private static Button button(Context context, String label, int textColor, int background, Runnable action) {
-        Button button = new Button(context);
-        button.setText(label);
-        button.setAllCaps(false);
-        button.setTextColor(textColor);
-        button.setMinWidth(0);
-        button.setMinimumWidth(0);
-        button.setMinHeight(0);
-        button.setMinimumHeight(0);
-        button.setPaddingRelative(dp(8), 0, dp(8), 0);
-        button.setStateListAnimator(null);
-        GradientDrawable shape = new GradientDrawable();
-        shape.setCornerRadius(dp(24));
-        shape.setColor(background);
-        int ripple = (textColor & 0x00FFFFFF) | 0x29000000;
-        button.setBackground(new RippleDrawable(ColorStateList.valueOf(ripple), shape, null));
-        button.setOnClickListener(view -> action.run());
-        return button;
-    }
-
     private boolean onEditorAction(int action) {
         if (action != EditorInfo.IME_ACTION_DONE) return false;
         apply();
@@ -175,7 +145,7 @@ final class PlaybackSpeedSheet {
     }
 
     private static Button stepButton(Context context, String label, int textColor, Runnable action) {
-        Button button = button(context, label, textColor, ThemeUtils.getDialogBackgroundColor(), action);
+        Button button = SheetButtons.create(context, label, textColor, ThemeUtils.getDialogBackgroundColor(), action);
         button.setBackground(new InsetDrawable(button.getBackground(), dp(4)));
         button.setTextSize(22);
         button.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
@@ -183,13 +153,7 @@ final class PlaybackSpeedSheet {
     }
 
     private static void onTextChange(EditText input, Consumer<CharSequence> changed) {
-        input.addTextChangedListener(new TextWatcher() {
-            @Override public void beforeTextChanged(CharSequence text, int start, int count, int after) {}
-            @Override public void onTextChanged(CharSequence text, int start, int before, int count) {
-                changed.accept(text);
-            }
-            @Override public void afterTextChanged(Editable text) {}
-        });
+        input.addTextChangedListener((AfterTextChanged) text -> changed.accept(text));
     }
 
     private static String formatFactor(float factor) {
@@ -440,7 +404,7 @@ final class PlaybackSpeedSheet {
         }
     }
 
-    private static final class ResetIcon extends Drawable {
+    private static final class ResetIcon extends TranslucentDrawable {
         final PlaybackSpeedGlyphs glyphs = new PlaybackSpeedGlyphs();
         final int color;
         float rotation;
@@ -453,8 +417,5 @@ final class PlaybackSpeedSheet {
             glyphs.reset(canvas, getBounds().exactCenterX(), getBounds().exactCenterY(),
                     getBounds().width() * .35f, rotation, color);
         }
-        @Override public void setAlpha(int alpha) {}
-        @Override public void setColorFilter(@Nullable ColorFilter colorFilter) {}
-        @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
     }
 }

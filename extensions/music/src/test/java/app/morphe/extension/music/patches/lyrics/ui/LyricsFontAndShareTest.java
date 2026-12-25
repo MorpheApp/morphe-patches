@@ -198,9 +198,7 @@ public class LyricsFontAndShareTest {
         assertEquals(5, sel.count());
 
         // Exported lines are always in ascending song order
-        assertEquals(
-                List.of("Line one", "Line two", "Line three", "Line four", "Line six"),
-                sel.selectedLinesInOrder(lines, idx -> lines.get(idx).text()));
+        assertEquals(List.of(1, 2, 3, 4, 6), sel.selectedIndicesInOrder());
 
         // Deselecting one allows selecting another
         assertTrue(sel.toggle(6));
@@ -322,8 +320,7 @@ public class LyricsFontAndShareTest {
         List<LyricsShareCardRenderer.CardSwatch> swatches =
                 LyricsShareCardRenderer.buildPaletteSwatches(LyricsShareCardRenderer.CardPalette.DEFAULT);
         assertTrue(swatches.size() >= 5);
-        assertTrue(swatches.get(0).useBlurredMesh());
-        assertFalse(swatches.get(1).useBlurredMesh());
+        assertEquals(LyricsShareCardRenderer.BackgroundMode.BLUR_MESH, swatches.get(0).backgroundMode());
         assertEquals(LyricsShareCardRenderer.BackgroundMode.SOLID_COLOR, swatches.get(1).backgroundMode());
 
         // Custom flat color picks contrasting text ink automatically

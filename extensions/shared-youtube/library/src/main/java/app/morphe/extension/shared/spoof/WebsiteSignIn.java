@@ -19,8 +19,6 @@ import androidx.annotation.Nullable;
 
 import java.io.IOException;
 import java.net.HttpURLConnection;
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -30,6 +28,7 @@ import java.util.regex.Pattern;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.utils.HashUtils;
 
 /**
  * Sign in of a web client: Mobile Web, or Web.
@@ -266,23 +265,17 @@ public final class WebsiteSignIn {
         final long seconds = System.currentTimeMillis() / 1000;
         StringBuilder authorization = new StringBuilder();
         try {
-            MessageDigest sha1 = MessageDigest.getInstance("SHA-1");
             for (String[] scheme : AUTHORIZATION_SCHEMES) {
                 String sid = getCookieValue(cookies, scheme[1]);
                 if (sid == null) {
                     continue;
                 }
                 String hashInput = userSessionId + " " + seconds + " " + sid + " " + origin;
-                byte[] digest = sha1.digest(hashInput.getBytes(StandardCharsets.UTF_8));
                 if (Utils.isNotEmpty(authorization)) {
                     authorization.append(' ');
                 }
-                authorization.append(scheme[0]).append(' ').append(seconds).append('_');
-                for (byte b : digest) {
-                    authorization.append(Character.forDigit((b >> 4) & 0xF, 16))
-                            .append(Character.forDigit(b & 0xF, 16));
-                }
-                authorization.append("_u");
+                authorization.append(scheme[0]).append(' ').append(seconds)
+                        .append('_').append(HashUtils.hashHex(HashUtils.SHA_1, hashInput)).append("_u");
             }
         } catch (Exception ex) {
             Logger.printException(() -> "getAuthorization failure", ex);

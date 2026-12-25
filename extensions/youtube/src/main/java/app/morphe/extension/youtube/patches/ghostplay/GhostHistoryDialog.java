@@ -16,15 +16,13 @@ import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.Animatable;
 import android.graphics.drawable.Drawable;
-import android.text.Editable;
 import android.text.InputType;
 import android.text.TextUtils;
-import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.BaseAdapter;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.FrameLayout;
@@ -33,21 +31,21 @@ import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.ResourceType;
-import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.AfterTextChanged;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.ThumbnailLoader;
+import app.morphe.extension.shared.utils.ActivityUtils;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.settings.YouTubeActivityHook;
@@ -70,11 +68,11 @@ public final class GhostHistoryDialog {
     @Nullable
     public static Context resolveActivityContext(@Nullable Context raw) {
         Activity activity = Utils.findActivity(raw);
-        if (activity != null && !activity.isFinishing() && !activity.isDestroyed()) {
+        if (ActivityUtils.isActive(activity)) {
             return activity;
         }
         Activity fallback = Utils.getActivity();
-        if (fallback != null && !fallback.isFinishing() && !fallback.isDestroyed()) {
+        if (ActivityUtils.isActive(fallback)) {
             return fallback;
         }
         return raw;
@@ -112,7 +110,6 @@ public final class GhostHistoryDialog {
         final Dialog dialog;
         final LinearLayout root;
 
-        final LinearLayout powerCard;
         final ImageView powerGhostIcon;
         final Button powerBadge;
 
@@ -122,7 +119,6 @@ public final class GhostHistoryDialog {
         final TextView saveHistorySub;
         final Button saveHistoryBtn;
 
-        final LinearLayout timerCard;
         final ImageView timerIcon;
         final TextView timerTitle;
         final TextView timerSub;
@@ -139,40 +135,18 @@ public final class GhostHistoryDialog {
             this.context = context;
             this.dialog = dialog;
 
-            root = new LinearLayout(context);
-            root.setOrientation(LinearLayout.VERTICAL);
+            root = GhostViews.createColumn(context);
             root.setPadding(0, Dim.dp4, 0, Dim.dp4);
 
             // Power toggle section.
-            powerCard = new LinearLayout(context);
-            powerCard.setOrientation(LinearLayout.HORIZONTAL);
-            powerCard.setGravity(Gravity.CENTER_VERTICAL);
-            CustomDialog.styleCard(powerCard);
-            LinearLayout.LayoutParams powerLp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            powerLp.bottomMargin = Dim.dp8;
-            powerCard.setLayoutParams(powerLp);
+            LinearLayout powerCard = GhostViews.toCard(GhostViews.createRow(context), 0, Dim.dp8);
 
-            powerGhostIcon = new ImageView(context);
-            powerGhostIcon.setLayoutParams(new LinearLayout.LayoutParams(Dim.dp(22), Dim.dp(22)));
-            powerGhostIcon.setColorFilter(ThemeUtils.getDialogTextColor());
+            powerGhostIcon = GhostViews.createIcon(context);
             powerCard.addView(powerGhostIcon);
 
-            LinearLayout powerTexts = new LinearLayout(context);
-            powerTexts.setOrientation(LinearLayout.VERTICAL);
-            LinearLayout.LayoutParams ptLp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-            ptLp.leftMargin = Dim.dp10;
-            ptLp.rightMargin = Dim.dp8;
-            powerTexts.setLayoutParams(ptLp);
-
-            TextView powerTitle = CustomDialog.createBoldText(context, str("morphe_ghost_play_mode_active_title"), 14);
-            powerTexts.addView(powerTitle);
-
-            TextView powerHint = CustomDialog.createSecondaryText(
-                    context, str("morphe_ghost_play_quick_power_hint"), 12);
-            powerTexts.addView(powerHint);
-
-            powerCard.addView(powerTexts);
+            powerCard.addView(GhostViews.createTexts(context, Dim.dp10, Dim.dp8,
+                    CustomDialog.createBoldText(context, str("morphe_ghost_play_mode_active_title"), 14),
+                    CustomDialog.createSecondaryText(context, str("morphe_ghost_play_quick_power_hint"), 12)));
 
             powerBadge = CustomDialog.createButton(context, "", null);
             // The whole card toggles.
@@ -187,32 +161,15 @@ public final class GhostHistoryDialog {
             root.addView(powerCard);
 
             // Save current ghost video to YouTube watch history section.
-            saveHistoryCard = new LinearLayout(context);
-            saveHistoryCard.setOrientation(LinearLayout.HORIZONTAL);
-            saveHistoryCard.setGravity(Gravity.CENTER_VERTICAL);
-            CustomDialog.styleCard(saveHistoryCard);
-            LinearLayout.LayoutParams saveLp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            saveLp.bottomMargin = Dim.dp8;
-            saveHistoryCard.setLayoutParams(saveLp);
+            saveHistoryCard = GhostViews.toCard(GhostViews.createRow(context), 0, Dim.dp8);
 
-            saveHistoryIcon = new ImageView(context);
-            saveHistoryIcon.setLayoutParams(new LinearLayout.LayoutParams(Dim.dp(22), Dim.dp(22)));
+            saveHistoryIcon = GhostViews.createIcon(context);
             saveHistoryCard.addView(saveHistoryIcon);
 
-            LinearLayout saveTexts = new LinearLayout(context);
-            saveTexts.setOrientation(LinearLayout.VERTICAL);
-            LinearLayout.LayoutParams stLp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-            stLp.leftMargin = Dim.dp10;
-            stLp.rightMargin = Dim.dp8;
-            saveTexts.setLayoutParams(stLp);
-
             saveHistoryTitle = CustomDialog.toSingleLine(CustomDialog.createBoldText(context, "", 14));
-            saveTexts.addView(saveHistoryTitle);
-
             saveHistorySub = CustomDialog.toSingleLine(CustomDialog.createSecondaryText(context, "", 12));
-            saveTexts.addView(saveHistorySub);
-            saveHistoryCard.addView(saveTexts);
+            saveHistoryCard.addView(GhostViews.createTexts(context, Dim.dp10, Dim.dp8,
+                    saveHistoryTitle, saveHistorySub));
 
             saveHistoryBtn = CustomDialog.createButton(context, "", null);
             saveHistoryBtn.setOnClickListener(this::saveCurrentVideo);
@@ -220,37 +177,16 @@ public final class GhostHistoryDialog {
             root.addView(saveHistoryCard);
 
             // Timer section.
-            timerCard = new LinearLayout(context);
-            timerCard.setOrientation(LinearLayout.VERTICAL);
-            CustomDialog.styleCard(timerCard);
-            LinearLayout.LayoutParams timerLp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            timerLp.bottomMargin = Dim.dp8;
-            timerCard.setLayoutParams(timerLp);
+            LinearLayout timerCard = GhostViews.toCard(GhostViews.createColumn(context), 0, Dim.dp8);
 
-            LinearLayout timerHeader = new LinearLayout(context);
-            timerHeader.setOrientation(LinearLayout.HORIZONTAL);
-            timerHeader.setGravity(Gravity.CENTER_VERTICAL);
+            LinearLayout timerHeader = GhostViews.createRow(context);
 
-            timerIcon = new ImageView(context);
-            timerIcon.setLayoutParams(new LinearLayout.LayoutParams(Dim.dp(22), Dim.dp(22)));
-            setDrawable(timerIcon, "morphe_ghost_play_timer");
-            timerIcon.setColorFilter(ThemeUtils.getDialogTextColor());
+            timerIcon = GhostViews.createIcon(context, "morphe_ghost_play_timer");
             timerHeader.addView(timerIcon);
 
-            LinearLayout timerLabels = new LinearLayout(context);
-            timerLabels.setOrientation(LinearLayout.VERTICAL);
-            LinearLayout.LayoutParams tlLp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-            tlLp.leftMargin = Dim.dp10;
-            timerLabels.setLayoutParams(tlLp);
-
             timerTitle = CustomDialog.createBoldText(context, "", 14);
-            timerLabels.addView(timerTitle);
-
             timerSub = CustomDialog.createSecondaryText(context, "", 12);
-            timerLabels.addView(timerSub);
-
-            timerHeader.addView(timerLabels);
+            timerHeader.addView(GhostViews.createTexts(context, Dim.dp10, 0, timerTitle, timerSub));
             timerHeader.setOnClickListener(v -> {
                 v.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK);
                 timerPickerOpen = !timerPickerOpen;
@@ -262,60 +198,31 @@ public final class GhostHistoryDialog {
             timerActiveActions = new LinearLayout(context);
             timerCard.addView(timerActiveActions);
 
-            timerPickerArea = new LinearLayout(context);
-            timerPickerArea.setOrientation(LinearLayout.VERTICAL);
-            LinearLayout.LayoutParams tpLp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            tpLp.topMargin = Dim.dp8;
-            timerPickerArea.setLayoutParams(tpLp);
+            timerPickerArea = GhostViews.createColumn(context);
+            GhostViews.setFullWidth(timerPickerArea, Dim.dp8, 0);
             timerCard.addView(timerPickerArea);
 
             root.addView(timerCard);
 
             // Auto-ghost channel section.
-            LinearLayout channelCard = new LinearLayout(context);
-            channelCard.setOrientation(LinearLayout.VERTICAL);
-            CustomDialog.styleCard(channelCard);
-            channelContent = new LinearLayout(context);
-            channelContent.setOrientation(LinearLayout.HORIZONTAL);
-            channelContent.setGravity(Gravity.CENTER_VERTICAL);
+            LinearLayout channelCard = GhostViews.toCard(GhostViews.createColumn(context), 0, 0);
+            channelContent = GhostViews.createRow(context);
             channelCard.addView(channelContent);
             root.addView(channelCard);
 
             // Local Ghost history shortcut section.
-            localHistoryCard = new LinearLayout(context);
-            localHistoryCard.setOrientation(LinearLayout.HORIZONTAL);
-            localHistoryCard.setGravity(Gravity.CENTER_VERTICAL);
-            CustomDialog.styleCard(localHistoryCard);
-            LinearLayout.LayoutParams lhLp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            lhLp.topMargin = Dim.dp8;
-            localHistoryCard.setLayoutParams(lhLp);
-
-            ImageView historyIcon = new ImageView(context);
-            historyIcon.setLayoutParams(new LinearLayout.LayoutParams(Dim.dp(22), Dim.dp(22)));
-            setDrawable(historyIcon, "morphe_ghost_play_history");
-            historyIcon.setColorFilter(ThemeUtils.getDialogTextColor());
-            localHistoryCard.addView(historyIcon);
-
-            LinearLayout historyTexts = new LinearLayout(context);
-            historyTexts.setOrientation(LinearLayout.VERTICAL);
-            LinearLayout.LayoutParams htLp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-            htLp.leftMargin = Dim.dp10;
-            htLp.rightMargin = Dim.dp8;
-            historyTexts.setLayoutParams(htLp);
-
-            TextView historyTitle = CustomDialog.toSingleLine(CustomDialog.createBoldText(
-                    context, str("morphe_ghost_play_history_title"), 14));
-            historyTexts.addView(historyTitle);
+            localHistoryCard = GhostViews.toCard(GhostViews.createRow(context), Dim.dp8, 0);
+            localHistoryCard.addView(GhostViews.createIcon(context, "morphe_ghost_play_history"));
 
             localHistorySub = CustomDialog.toSingleLine(CustomDialog.createSecondaryText(context, "", 12));
-            historyTexts.addView(localHistorySub);
-            localHistoryCard.addView(historyTexts);
+            localHistoryCard.addView(GhostViews.createTexts(context, Dim.dp10, Dim.dp8,
+                    CustomDialog.toSingleLine(CustomDialog.createBoldText(
+                            context, str("morphe_ghost_play_history_title"), 14)),
+                    localHistorySub));
 
             ImageView chevron = new ImageView(context);
             chevron.setLayoutParams(new LinearLayout.LayoutParams(Dim.dp(16), Dim.dp(16)));
-            setDrawable(chevron, "morphe_ghost_play_chevron");
+            GhostViews.setDrawable(chevron, "morphe_ghost_play_chevron");
             chevron.setColorFilter(ThemeUtils.getDialogSecondaryTextColor());
             localHistoryCard.addView(chevron);
 
@@ -350,8 +257,7 @@ public final class GhostHistoryDialog {
 
             final boolean saved = GhostPlayPatch.isVideoSavedToHistory(videoId);
             final boolean saving = !saved && GhostPlayPatch.isSavingToHistory(videoId);
-            setDrawable(saveHistoryIcon, saved ? "morphe_settings_custom_checkmark_bold" : "morphe_ghost_play_button_save_bold");
-            saveHistoryIcon.setColorFilter(ThemeUtils.getDialogTextColor());
+            GhostViews.setDrawable(saveHistoryIcon, saved ? "morphe_settings_custom_checkmark_bold" : "morphe_ghost_play_button_save_bold");
             saveHistoryTitle.setText(str(saved
                     ? "morphe_ghost_play_quick_saved_history_title"
                     : "morphe_ghost_play_quick_save_history_title"));
@@ -396,12 +302,12 @@ public final class GhostHistoryDialog {
 
             CustomDialog.setButtonColors(powerBadge, active);
             if (active) {
-                setDrawable(powerGhostIcon, "morphe_ghost_play_button_on_bold");
+                GhostViews.setDrawable(powerGhostIcon, "morphe_ghost_play_button_on_bold");
                 powerBadge.setText(rem > 0
                         ? str("morphe_ghost_play_toolbar_timed_badge", rem)
                         : str("morphe_ghost_play_state_on"));
             } else {
-                setDrawable(powerGhostIcon, "morphe_ghost_play_button_off_bold");
+                GhostViews.setDrawable(powerGhostIcon, "morphe_ghost_play_button_off_bold");
                 powerBadge.setText(str("morphe_ghost_play_state_off"));
             }
 
@@ -464,21 +370,14 @@ public final class GhostHistoryDialog {
                 }
                 timerPickerArea.addView(CustomDialog.createButtonRow(context, presets));
 
-                LinearLayout customRow = new LinearLayout(context);
-                customRow.setOrientation(LinearLayout.HORIZONTAL);
-                customRow.setGravity(Gravity.CENTER_VERTICAL);
-                LinearLayout.LayoutParams crLp = new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                crLp.topMargin = Dim.dp8;
-                customRow.setLayoutParams(crLp);
+                LinearLayout customRow = GhostViews.createRow(context);
+                GhostViews.setFullWidth(customRow, Dim.dp8, 0);
 
                 EditText customInput = CustomDialog.createEditText(context);
                 customInput.setHint(str("morphe_ghost_play_timer_custom_hint"));
                 customInput.setInputType(InputType.TYPE_CLASS_NUMBER);
                 customInput.setSingleLine(true);
-                LinearLayout.LayoutParams ciLp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-                ciLp.rightMargin = Dim.dp8;
-                customInput.setLayoutParams(ciLp);
+                GhostViews.setRemainingWidth(customInput, 0, Dim.dp8);
 
                 Button setBtn = CustomDialog.createAccentButton(context, str("morphe_set"), null);
                 setBtn.setOnClickListener(v -> {
@@ -519,19 +418,8 @@ public final class GhostHistoryDialog {
             String channelId = VideoInformation.getChannelId();
             int totalCount = GhostChannelStore.count();
 
-            ImageView chIcon = new ImageView(context);
-            chIcon.setLayoutParams(new LinearLayout.LayoutParams(Dim.dp(22), Dim.dp(22)));
-            setDrawable(chIcon, "morphe_ghost_play_channels");
             boolean listed = Utils.isNotEmpty(channelName) && GhostChannelStore.contains(channelId, channelName);
-            chIcon.setColorFilter(ThemeUtils.getDialogTextColor());
-            channelContent.addView(chIcon);
-
-            LinearLayout textCol = new LinearLayout(context);
-            textCol.setOrientation(LinearLayout.VERTICAL);
-            LinearLayout.LayoutParams tcLp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-            tcLp.leftMargin = Dim.dp10;
-            tcLp.rightMargin = Dim.dp8;
-            textCol.setLayoutParams(tcLp);
+            channelContent.addView(GhostViews.createIcon(context, "morphe_ghost_play_channels"));
 
             TextView title = CustomDialog.toSingleLine(CustomDialog.createBoldText(context, "", 14));
 
@@ -546,9 +434,7 @@ public final class GhostHistoryDialog {
                 title.setText(str("morphe_ghost_play_manage_channels_title"));
                 sub.setText(str("morphe_ghost_play_quick_channel_count", totalCount));
             }
-            textCol.addView(title);
-            textCol.addView(sub);
-            channelContent.addView(textCol);
+            channelContent.addView(GhostViews.createTexts(context, Dim.dp10, Dim.dp8, title, sub));
 
             if (Utils.isNotEmpty(channelName)) {
                 Button toggleBtn = CustomDialog.createButton(context,
@@ -561,11 +447,8 @@ public final class GhostHistoryDialog {
                         GhostChannelStore.remove(channelId, channelName);
                         Utils.showSnackbarShort(str("morphe_ghost_play_channel_removed_toast", channelName));
                     } else {
-                        GhostChannelStore.ChannelEntry base = new GhostChannelStore.ChannelEntry(
-                                channelId != null ? channelId : "",
-                                channelName,
-                                "", "", "", "", Collections.emptyList(), System.currentTimeMillis()
-                        );
+                        GhostChannelStore.ChannelEntry base = GhostChannelStore.ChannelEntry.create(
+                                channelId, channelName);
                         GhostChannelStore.addOrUpdate(base);
                         GhostPlayPatch.markCurrentVideoIfMatchesChannel();
                         Utils.showSnackbarShort(str("morphe_ghost_play_channel_added_toast", channelName));
@@ -585,13 +468,6 @@ public final class GhostHistoryDialog {
                         dialog.dismiss();
                         GhostChannelManagerDialog.show(context, null);
                     }));
-        }
-    }
-
-    private static void setDrawable(ImageView iv, String name) {
-        int id = ResourceUtils.getIdentifier(ResourceType.DRAWABLE, name);
-        if (id != 0) {
-            iv.setImageResource(id);
         }
     }
 
@@ -684,21 +560,16 @@ public final class GhostHistoryDialog {
                 listContainer.addView(emptyView);
                 container.addView(listContainer);
 
-                filterInput.addTextChangedListener(new TextWatcher() {
-                    @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-                    @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
-                    @Override
-                    public void afterTextChanged(Editable s) {
-                        String q = s == null ? "" : s.toString().trim().toLowerCase(Locale.ROOT);
-                        filtered.clear();
-                        for (GhostHistoryStore.Entry entry : allEntries) {
-                            if (entry.matchesFilter(q)) {
-                                filtered.add(entry);
-                            }
+                filterInput.addTextChangedListener((AfterTextChanged) s -> {
+                    String q = s == null ? "" : s.toString().trim().toLowerCase(Locale.ROOT);
+                    filtered.clear();
+                    for (GhostHistoryStore.Entry entry : allEntries) {
+                        if (entry.matchesFilter(q)) {
+                            filtered.add(entry);
                         }
-                        adapter.notifyDataSetChanged();
-                        emptyView.setVisibility(filtered.isEmpty() ? View.VISIBLE : View.GONE);
                     }
+                    adapter.notifyDataSetChanged();
+                    emptyView.setVisibility(filtered.isEmpty() ? View.VISIBLE : View.GONE);
                 });
 
                 customDialog.addContent(container, new LinearLayout.LayoutParams(
@@ -725,40 +596,22 @@ public final class GhostHistoryDialog {
                 .show();
     }
 
-    private static final class HistoryAdapter extends BaseAdapter {
-        private final Context context;
-        private final List<GhostHistoryStore.Entry> items;
+    private static final class HistoryAdapter extends ArrayAdapter<GhostHistoryStore.Entry> {
         private final boolean canSaveToYouTube;
 
         HistoryAdapter(Context context, List<GhostHistoryStore.Entry> items, boolean canSaveToYouTube) {
-            this.context = context;
-            this.items = items;
+            super(context, 0, items);
             this.canSaveToYouTube = canSaveToYouTube;
         }
 
+        @NonNull
         @Override
-        public int getCount() {
-            return items.size();
-        }
-
-        @Override
-        public GhostHistoryStore.Entry getItem(int position) {
-            return items.get(position);
-        }
-
-        @Override
-        public long getItemId(int position) {
-            return position;
-        }
-
-        @Override
-        public View getView(int position, View convertView, ViewGroup parent) {
+        public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
+            Context context = getContext();
             RowHolder holder;
             View row;
             if (convertView == null) {
-                LinearLayout layout = new LinearLayout(context);
-                layout.setOrientation(LinearLayout.HORIZONTAL);
-                layout.setGravity(Gravity.CENTER_VERTICAL);
+                LinearLayout layout = GhostViews.createRow(context);
                 CustomDialog.styleCard(layout);
 
                 // 16:9 thumbnail with rounded clip, duration badge, and bottom progress bar.
@@ -770,7 +623,7 @@ public final class GhostHistoryDialog {
                 ImageView placeholder = new ImageView(context);
                 placeholder.setLayoutParams(new FrameLayout.LayoutParams(
                         Dim.dp(20), Dim.dp(20), Gravity.CENTER));
-                setDrawable(placeholder, "morphe_ghost_play_thumb_placeholder");
+                GhostViews.setDrawable(placeholder, "morphe_ghost_play_thumb_placeholder");
                 placeholder.setColorFilter(Utils.withAlpha(ThemeUtils.getDialogTextColor(), 0x4D));
                 thumbFrame.addView(placeholder);
 
@@ -850,7 +703,7 @@ public final class GhostHistoryDialog {
                 holder = (RowHolder) convertView.getTag();
             }
 
-            GhostHistoryStore.Entry entry = items.get(position);
+            GhostHistoryStore.Entry entry = getItem(position);
             // The placeholder under the thumbnail shows until it loads.
             holder.thumbImage.setImageDrawable(null);
             ThumbnailLoader.load(holder.thumbImage, entry.videoId());
@@ -891,14 +744,14 @@ public final class GhostHistoryDialog {
                 boolean saved = entry.savedToYouTube() || GhostPlayPatch.isSavedToHistoryInSession(videoId);
                 boolean saving = GhostPlayPatch.isSavingToHistory(videoId);
                 if (saved) {
-                    setDrawable(holder.saveBtn, "morphe_settings_custom_checkmark_bold");
+                    GhostViews.setDrawable(holder.saveBtn, "morphe_settings_custom_checkmark_bold");
                     holder.saveBtn.setBackground(null);
                     holder.saveBtn.setAlpha(1f);
                     holder.saveBtn.setContentDescription(str("morphe_ghost_play_history_saved_cd"));
                     holder.saveBtn.setOnClickListener(null);
                     holder.saveBtn.setClickable(false);
                 } else {
-                    setDrawable(holder.saveBtn, "morphe_ghost_play_button_save_bold");
+                    GhostViews.setDrawable(holder.saveBtn, "morphe_ghost_play_button_save_bold");
                     holder.saveBtn.setBackground(CustomDialog.createRoundedBackground(
                             20, ThemeUtils.getCancelOrNeutralButtonBackgroundColor()));
                     holder.saveBtn.setAlpha(saving ? 0.45f : 1f);

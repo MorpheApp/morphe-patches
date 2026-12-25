@@ -23,7 +23,6 @@ import android.widget.LinearLayout;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
@@ -53,10 +52,12 @@ import app.morphe.extension.shared.patches.OfflineVideoExporter.ExportCanceledEx
 import app.morphe.extension.shared.patches.OfflineVideoExporter.ExportNotification;
 import app.morphe.extension.shared.patches.OfflineVideoExporter.ExportResult;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
+import app.morphe.extension.shared.spoof.ClientType;
 import app.morphe.extension.shared.spoof.requests.StreamingDataRequest;
 import app.morphe.extension.shared.ui.ChoiceGroup;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
+import app.morphe.extension.shared.utils.StreamUtils;
 
 /**
  * Downloads a video to a file in the export folder, as an external downloader app does,
@@ -197,7 +198,7 @@ public final class ExportVideoDownloader {
                     Logger.printException(() -> "download fetch failure: " + videoId, ex);
                 }
 
-                final Video fetched = video;
+                Video fetched = video;
                 Utils.runOnMainThread(() -> {
                     Activity activity = Utils.getActivity();
                     if (fetched == null || activity == null) {
@@ -306,8 +307,9 @@ public final class ExportVideoDownloader {
             }
 
             PlayerResponse response = PlayerResponse.parseFrom(data.streamingData());
-            Video video = create(videoId, response.getVideoDetails(), data.client().getUserAgent());
-
+            List<Stream> videoStreams = new ArrayList<>();
+            List<Stream> audioStreams = new ArrayList<>();
+            List<Quality> qualities = new ArrayList<>();
             List<Track> tracks = new ArrayList<>();
             Set<String> trackIds = new HashSet<>();
             for (Format format : response.getStreamingData().getAdaptiveFormatsList()) {
@@ -325,15 +327,15 @@ public final class ExportVideoDownloader {
                 if (codec.video) {
                     Quality quality = new Quality(quality(format), format.getFps(),
                             BaseInAppDownloadsPatch.isHdrCodec(codecs));
-                    video.videoStreams.add(new Stream(format.getItag(), format.getUrl(), codec, quality,
+                    videoStreams.add(new Stream(format.getItag(), format.getUrl(), codec, quality,
                             format.getContentLength(), format.getBitrate(), ""));
-                    if (!video.qualities.contains(quality)) {
-                        video.qualities.add(quality);
+                    if (!qualities.contains(quality)) {
+                        qualities.add(quality);
                     }
                 } else {
                     AudioTrack track = format.getAudioTrack();
                     String trackId = track.getId();
-                    video.audioStreams.add(new Stream(format.getItag(), format.getUrl(), codec, null,
+                    audioStreams.add(new Stream(format.getItag(), format.getUrl(), codec, null,
                             format.getContentLength(), format.getBitrate(), trackId));
                     if (!trackId.isEmpty() && trackIds.add(trackId)) {
                         final int dot = trackId.lastIndexOf('.');
@@ -343,9 +345,15 @@ public final class ExportVideoDownloader {
                     }
                 }
             }
-            if (video.audioStreams.isEmpty()) {
+            if (audioStreams.isEmpty()) {
                 throw new NoStreamsException("No audio streams with a url");
             }
+
+            Video video = create(videoId, detailsWithTitle(videoId, response, data.client()),
+                    data.client().getUserAgent());
+            video.videoStreams.addAll(videoStreams);
+            video.audioStreams.addAll(audioStreams);
+            video.qualities.addAll(qualities);
 
             if (tracks.size() > 1) {
                 tracks.sort(Comparator.comparing((Track track) -> !track.original())
@@ -360,6 +368,28 @@ public final class ExportVideoDownloader {
                     .thenComparing(Quality::hdr, Comparator.reverseOrder())
                     .reversed());
             return video;
+        }
+
+        /**
+         * The TV clients answer without the title and channel of the video, which name the file
+         * and tag the audio, so they are then taken from another download client.
+         *
+         * @param response Response the streams are of.
+         * @return The video details, without a title if no download client answers with one.
+         */
+        private static VideoDetails detailsWithTitle(String videoId, PlayerResponse response,
+                                                     ClientType streamsClient) {
+            VideoDetails details = response.getVideoDetails();
+            if (!details.getTitle().isEmpty()) {
+                return details;
+            }
+
+            VideoDetails otherDetails = BaseInAppDownloadsPatch.fetchFromNextClients(videoId, streamsClient,
+                    "video details", playerResponse -> {
+                        VideoDetails clientDetails = PlayerResponse.parseFrom(playerResponse).getVideoDetails();
+                        return clientDetails.getTitle().isEmpty() ? null : clientDetails;
+                    });
+            return otherDetails == null ? details : otherDetails;
         }
 
         /**
@@ -779,7 +809,8 @@ public final class ExportVideoDownloader {
             });
 
             ExportResult result = OfflineVideoExporter.writeStreams(sources, extractors, formats, video.title,
-                    null, () -> new AudioTagWriter.Tags(video.title, video.author, null, getArtwork(video)),
+                    null, () -> new AudioTagWriter.Tags(video.title, video.author, null, getArtwork(video),
+                            ExportLyricsTags.forVideo(video.videoId)),
                     video.videoId.hashCode(), notification);
             String text = str("morphe_export_download_saved", result.location());
             notification.showResult(text, result.uri(), result.mimeType());
@@ -834,19 +865,9 @@ public final class ExportVideoDownloader {
                 Logger.printInfo(() -> "Thumbnail response code: " + code + " of: " + video.videoId);
                 return null;
             }
-            ByteArrayOutputStream data = new ByteArrayOutputStream();
-            byte[] buffer = new byte[BUFFER_SIZE];
             try (InputStream input = connection.getInputStream()) {
-                int read;
-                while ((read = input.read(buffer)) > 0) {
-                    data.write(buffer, 0, read);
-                    if (data.size() > MAX_THUMBNAIL_BYTES) {
-                        Logger.printInfo(() -> "Thumbnail is too large: " + url);
-                        return null;
-                    }
-                }
+                return OfflineVideoExporter.toArtwork(StreamUtils.readBytes(input, MAX_THUMBNAIL_BYTES), url);
             }
-            return OfflineVideoExporter.toArtwork(data.toByteArray(), url);
         } catch (IOException ex) {
             // The file is still saved, only without a cover.
             Logger.printInfo(() -> "Could not download the thumbnail of: " + video.videoId, ex);

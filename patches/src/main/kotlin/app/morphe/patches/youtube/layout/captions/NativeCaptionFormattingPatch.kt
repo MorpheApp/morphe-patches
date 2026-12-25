@@ -98,7 +98,7 @@ internal val nativeCaptionFormattingPatch = patch {
 
     execute {
         if (!is_21_15_or_greater) {
-            return@execute Logger.getLogger(this::class.java.name).warning(
+            return@execute Logger.getLogger(this::class.java.name).info(
                 "Publisher caption formatting requires YouTube 21.15+"
             )
         }
@@ -344,7 +344,7 @@ private fun hookCaptionStyle() {
     )
 
     CaptionFontScaleChangedFingerprint.method.addInstructions(0, """
-        invoke-static/range { p1 .. p1 }, $CAPTION_BASE_STYLE_CLASS->fontScale(F)F
+        invoke-static { p1 }, $CAPTION_BASE_STYLE_CLASS->fontScale(F)F
         move-result p1
     """)
 }
@@ -353,7 +353,7 @@ private fun hookCaptionStyle() {
 private fun MutableMethod.replaceCalls(platformCall: String, baseMethod: String) {
     findInstructionIndicesReversed(methodCall(smali = platformCall)).forEach { index ->
         val receiver = getInstruction(index).registersUsed.single()
-        replaceInstruction(index, "invoke-static/range { v$receiver .. v$receiver }, $CAPTION_BASE_STYLE_CLASS->$baseMethod")
+        replaceInstruction(index, "invoke-static { v$receiver }, $CAPTION_BASE_STYLE_CLASS->$baseMethod")
     }
 }
 

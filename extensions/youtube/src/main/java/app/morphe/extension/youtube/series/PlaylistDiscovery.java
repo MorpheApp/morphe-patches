@@ -30,6 +30,8 @@ import java.util.function.LongSupplier;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import app.morphe.extension.shared.innertube.utils.InnertubeText;
+import app.morphe.extension.shared.utils.JsonUtils;
 import app.morphe.extension.youtube.patches.VideoInformation;
 
 /** On-demand public discovery. Search results are candidates, never proof of membership. */
@@ -377,22 +379,17 @@ final class PlaylistDiscovery {
                 if (playlist == null) continue;
                 String id = playlist.optString("playlistId");
                 if (!eligible(id)) continue;
-                String name = CatalogParser.text(playlist.optJSONObject("title"));
+                String name = InnertubeText.of(playlist.optJSONObject("title"));
                 JSONObject byline = playlist.optJSONObject("shortBylineText");
                 if (byline == null) byline = playlist.optJSONObject("longBylineText");
-                String owner = CatalogParser.text(byline);
+                String owner = InnertubeText.of(byline);
                 boolean creator = false;
-                JSONArray runs = byline == null ? null : byline.optJSONArray("runs");
-                if (runs != null) {
-                    for (int i = 0; i < runs.length(); i++) {
-                        JSONObject run = runs.optJSONObject(i);
-                        String ownerId =
-                                CatalogParser.object(
-                                                CatalogParser.object(run, "navigationEndpoint"),
-                                                "browseEndpoint")
-                                        .optString("browseId");
-                        if (!channel.isEmpty() && channel.equals(ownerId)) creator = true;
-                    }
+                JSONArray runs = JsonUtils.findArray(byline, "runs");
+                for (JSONObject run : JsonUtils.objects(runs)) {
+                    String ownerId =
+                            CatalogParser.object(run, "navigationEndpoint", "browseEndpoint")
+                                    .optString("browseId");
+                    if (!channel.isEmpty() && channel.equals(ownerId)) creator = true;
                 }
                 int score = creator ? 1000 : 0;
                 String expectedSeason = seasonNumber(title), candidateSeason = seasonNumber(name);

@@ -21,20 +21,8 @@ import app.morphe.extension.shared.settings.preference.CustomDialogListPreferenc
 @SuppressWarnings({"unused", "deprecation"})
 public class ExplainedListPreference extends CustomDialogListPreference {
 
-    public ExplainedListPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-    }
-
-    public ExplainedListPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
-
     public ExplainedListPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-    }
-
-    public ExplainedListPreference(Context context) {
-        super(context);
     }
 
     @Override

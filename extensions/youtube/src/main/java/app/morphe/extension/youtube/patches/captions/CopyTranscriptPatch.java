@@ -36,15 +36,14 @@ import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
-import app.morphe.extension.shared.spoof.SpoofAppVersionPatch;
 import app.morphe.extension.shared.ui.ChoiceGroup;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
 import app.morphe.extension.youtube.patches.utils.FlyoutUtils;
 import app.morphe.extension.youtube.patches.utils.TranscriptFormat;
-import app.morphe.extension.youtube.patches.VersionCheckPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.ChaptersHookPatch;
+import app.morphe.extension.youtube.patches.spoof.SpoofAppVersionPatch;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.EngagementPanel;
 import app.morphe.extension.youtube.shared.PipDismissHelper;
@@ -82,16 +81,13 @@ public final class CopyTranscriptPatch {
     private static final int ID_ACTION_BUTTON = ResourceUtils.getIdentifierOrThrow(
             ResourceType.ID, "action_button");
 
-    private static final boolean USE_EXPERIMENTAL_ICONS = VersionCheckPatch.IS_20_31_OR_GREATER
-            && !SpoofAppVersionPatch.isSpoofingToLessThan("20.31.00");
-
     /**
      * If the captions of the options sheet are loading, so pressing and holding again does not
      * open a second sheet. Only used on the main thread.
      */
     private static boolean loadingOptionsSheet;
 
-    private static final String EXPORT_ICON = USE_EXPERIMENTAL_ICONS
+    private static final String EXPORT_ICON = SpoofAppVersionPatch.HAS_EXPERIMENTAL_ICONS
             ? "yt_outline_experimental_download_vd_theme_24"
             : "yt_outline_download_black_24";
 
@@ -283,7 +279,7 @@ public final class CopyTranscriptPatch {
         ChaptersHookPatch.TimelineMarker[] markers = ChaptersHookPatch.getChapterMarkers();
         if (markers == null) return List.of();
 
-        final String number = str("morphe_copy_transcript_chapter_number");
+        String number = str("morphe_copy_transcript_chapter_number");
         List<TranscriptFormat.Chapter> headings = new ArrayList<>(markers.length);
         for (int i = 0; i < markers.length; i++) {
             CharSequence title = markers[i].patch_getTitle();
@@ -367,8 +363,8 @@ public final class CopyTranscriptPatch {
         if (loadingOptionsSheet) return;
         loadingOptionsSheet = true;
 
-        final String videoId = VideoInformation.getVideoId();
-        final List<TranscriptFormat.Chapter> headings = chapterHeadings();
+        String videoId = VideoInformation.getVideoId();
+        List<TranscriptFormat.Chapter> headings = chapterHeadings();
         Utils.runOnBackgroundThread(() -> {
             try {
                 CaptionTrackRequest.Captions captions = CaptionTrackRequest.fetchCaptions(videoId);

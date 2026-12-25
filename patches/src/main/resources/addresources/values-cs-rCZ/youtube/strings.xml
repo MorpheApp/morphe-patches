@@ -143,11 +143,17 @@ Chcete-li zajistit fungování během přehrávání na pozadí, nastavte využi
   <string name="morphe_discord_rpc_button_label_summary">Text tlačítka, které otevře video</string>
   <string name="morphe_discord_rpc_placeholders_summary">Zástupné symboly: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Odstraní video z vašeho profilu, když je přehrávání pozastaveno</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Zobrazit animovaný náhled</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Zobrazit krátký animovaný náhled videa místo jeho miniatury, pokud video nějaký má
+
+Vyžaduje přihlášení pomocí vašeho účtu Discord"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Zobrazí tlačítko, které otevře video v YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Zobrazí uplynulý a zbývající čas videa</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Zakázat přeskočení kapitol dvojitým klepnutím</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Zakáže dvojité klepnutí dvěma prsty, které přeskočí kapitoly, což může být neúmyslně spuštěno jedním prstem</string>
+  <string name="morphe_disable_double_tap_seek_pill_title">Zakázat indikátor přeskoku dvojitým klepnutím</string>
+  <string name="morphe_disable_double_tap_seek_pill_summary">Zakáže indikátor s počtem přeskočených sekund, který se po dvojitém klepnutí zobrazí u posuvníku</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_download_force_4k_summary">Nabízí stahování ve 1440p a 4K, i když YouTube rozhodne, že toto zařízení je nepodporuje</string>
@@ -327,7 +333,7 @@ Exportní složka: %s"</string>
   <string name="morphe_video_bookmarks_library_button_title">Zobrazit tlačítko Všechny záložky</string>
   <string name="morphe_video_bookmarks_library_button_summary">Klepnutím zobrazíte záložky ze všech videí</string>
   <string name="morphe_video_bookmarks_library_title">Všechny záložky</string>
-  <string name="morphe_video_bookmarks_library_summary">Zobrazování, přejmenování a mazání záložek ze všech videí</string>
+  <string name="morphe_video_bookmarks_library_summary">Zobrazit záložky všech videí. Stisknutím a podržením záložky ji můžete přejmenovat nebo smazat, nebo smazat všechny záložky u vybraného videa</string>
   <string name="morphe_video_bookmarks_title">Záložky</string>
   <string name="morphe_video_bookmarks_search_hint">Hledat videa a záložky</string>
   <string name="morphe_video_bookmarks_empty">Zatím zde nejsou žádné záložky. V přehrávači videa klepněte na tlačítko Záložka a zaznačte si aktuální čas</string>
@@ -336,6 +342,7 @@ Exportní složka: %s"</string>
   <string name="morphe_video_bookmarks_already_added">Již uloženo do záložek v %s</string>
   <string name="morphe_video_bookmarks_label_hint">Název záložky</string>
   <string name="morphe_video_bookmarks_delete">Smazat</string>
+  <string name="morphe_video_bookmarks_delete_all_confirm">Smazat všechny záložky tohoto videa (%s)?</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Vymazat frontu</string>
   <string name="morphe_native_playlist_queue_cleared">Fronta vymazána</string>
@@ -396,6 +403,8 @@ Upozornění: Možná nebude fungovat u živých přenosů"</string>
   <string name="morphe_play_all_button_type_entry_11">Pouze Shorts pro členy</string>
   <string name="morphe_play_all_button_type_entry_12">Pouze živé streamy pro členy</string>
   <!-- interaction.playlist.playlistPatch -->
+  <string name="morphe_keep_playlist_panel_position_title">Udržet polohu panelu seznamu přehrávání</string>
+  <string name="morphe_keep_playlist_panel_position_summary">Seznam přehrávání pod přehrávačem se nepřehýbe, když v něm klepnete na video</string>
   <string name="morphe_playlist_hide_removal_snackbar_title">Skrýt snackbar pro odstranění ze seznamu skladeb</string>
   <string name="morphe_playlist_hide_removal_snackbar_summary">Po odstranění videa ze seznamu skladeb se nezobrazí potvrzení</string>
   <string name="morphe_playlist_long_press_drag_title">Dlouhým stisknutím změníte pořadí videí v seznamu přehrávání</string>
@@ -432,6 +441,7 @@ Upozornění: Možná nebude fungovat u živých přenosů"</string>
   <string name="morphe_playlist_cleanup_confirm">Odstranit %1$s z %2$s videí z %3$s? Tuto operaci nelze undo</string>
   <string name="morphe_playlist_cleanup_progress">Odebráno %1$s z %2$s videí</string>
   <string name="morphe_playlist_cleanup_stop">Zastavit</string>
+  <string name="morphe_playlist_cleanup_done">Odstraněno %s videí. Pro zobrazení změny obnovte playlist.</string>
   <string name="morphe_playlist_cleanup_loading">Načítání seznamu přehrávání…</string>
   <string name="morphe_playlist_cleanup_load_failed">Nepodařilo se načíst celý seznam přehrávání</string>
   <string name="morphe_playlist_cleanup_empty">Tento seznam přehrávání neobsahuje žádná videa</string>
@@ -661,6 +671,8 @@ Chcete-li to opravit, zapněte 'Spoof video streams' a změňte 'Default client'
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears on videos uploaded by the logged-in user. -->
   <string name="morphe_hide_hype_button_title">Skrýt tlačítko Hype</string>
+  <string name="morphe_hide_like_count_title">Skrýt počet líků</string>
+  <string name="morphe_hide_like_count_summary">Skryje počet líků, nikoliv však tlačítko To se mi líbí</string>
   <string name="morphe_hide_more_button_title">Skrýt tlačítko Více</string>
   <!-- 'Promote' should be translated using the same localized wording YouTube displays for the button. -->
   <string name="morphe_hide_promote_button_title">Skrýt tlačítko Propagovat</string>
@@ -696,6 +708,9 @@ Chcete-li to opravit, zapněte 'Spoof video streams' a změňte 'Default client'
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Skrýt tlačítko Domů</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_you_button">Vy</string>
+  <string name="morphe_move_you_button_to_toolbar_title">Přesunout tlačítko Vy do nástrojového panelu</string>
+  <string name="morphe_move_you_button_to_toolbar_summary">Zobrazí tlačítko Vy v nástrojovém panelu místo navigačního panelu</string>
   <string name="morphe_hide_you_button_title">Skrýt tlačítko Vy</string>
   <string name="morphe_hide_you_button_user_dialog_message">"Tímto se skryje tlačítko „Vy“, které slouží k přístupu do Nastavení.
 
@@ -784,7 +799,9 @@ Chcete-li přistupovat do Nastavení, povolte tlačítko Nastavení pomocí:
   <string name="morphe_player_top_buttons_background_summary">Zobrazuje pozadí ovládacích tlačítek i za tlačítky v horní části přehrávače, aby zůstala čitelná i přes světlé video</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Pozadí ovládacích prvků přehrávače z mléčného skla</string>
-  <string name="morphe_glass_player_control_buttons_summary">Vykreslí pozadí tlačítek ovládání přehrávače, čas videa, rychlé akce pro celou obrazovku a tlačítka přeskočení SponsorBlock jako mléčné sklo. Vyžaduje Android 12 nebo novější</string>
+  <string name="morphe_glass_player_control_buttons_summary">Zobrazuje pozadí ovládacích tlačítek přehrávače, čas videa, rychlé akce pro celoobrazový režim, tlačítka přeskočení SponsorBlock a překryv ovládání gesty jako mléčné sklo. Vyžaduje Android 12 nebo novější</string>
+  <string name="morphe_glass_player_control_buttons_edge_title">Hrana skleněných ovládacích prvků přehrávače</string>
+  <string name="morphe_glass_player_control_buttons_edge_summary">Vykreslí světelnou hranu kolem skla ovládacích prvků přehrávače</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Odstín ovládacích prvků přehrávače z mléčného skla</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_none">Žádný odstín</string>
   <string name="morphe_glass_player_control_buttons_tint_entry_blue">Modrá</string>
@@ -825,8 +842,8 @@ Chcete-li přistupovat do Nastavení, povolte tlačítko Nastavení pomocí:
 'Cookies pro titulky' musí být poskytnuty"</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_screen_title">Titulky</string>
-  <string name="morphe_captions_enabled_title">Použít titulky Morphe</string>
-  <string name="morphe_captions_enabled_summary">Vypněte pro použití vestavěných titulků a ovládacích prvků transkripce YouTube. Vaše nastavení jsou uložena</string>
+  <string name="morphe_captions_enabled_title">Povolit funkce titulků Morphe</string>
+  <string name="morphe_captions_enabled_summary">Vypněte pro deaktivaci všech funkcí titulků přidaných aplikací Morphe</string>
   <string name="morphe_captions_advanced_title">Pokročilé</string>
   <string name="morphe_captions_advanced_summary">Možnosti souborů cookie a přepisů</string>
   <string name="morphe_captions_languages_title">Jazyk a překlad</string>
@@ -987,6 +1004,8 @@ Vyhledávání odesílá ID videa, nikoli soubory cookie YouTube ani přihlašov
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Titulky v režimu obraz v obraze</string>
   <string name="morphe_captions_in_miniplayer_title">Titulky v mini přehrávači</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_title">Skrýt titulky při přetažení v režimu plné obrazovky</string>
+  <string name="morphe_hide_captions_on_fullscreen_drag_summary">V režimu plné obrazovky mírně sjednejte dolů pro skrytí titulků, dokud nepustíte</string>
   <string name="morphe_captions_about_export_title">Export přepisu</string>
   <string name="morphe_captions_about_export_summary">"V sekci Upřísněné povolte možnost Kopírovat přepis a poté otevřete panel s přepisem videa. Možností Kopírovat vložíte text do schránky; Export uloží soubor ve formátu TXT, SRT nebo WebVTT pomocí Androidového vybírače dokumentů.
 
@@ -1242,6 +1261,9 @@ Změny zahrnují:
   <string name="morphe_queue_type_entry_2">Nativní fronta</string>
   <string name="morphe_queue_type_entry_3">Fronta Morphe</string>
   <string name="morphe_queue_type_entry_4">Fronta Morphe na straně klienta</string>
+  <!-- layout.font.restoreOldYouTubeFontPatch -->
+  <string name="morphe_restore_old_youtube_font_title">Obnovit staré písmo YouTube</string>
+  <string name="morphe_restore_old_youtube_font_summary">Použije předchozí písmo YouTube namísto nového písma YouTube Marquee</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Rozložení zařízení</string>
   <string name="morphe_change_form_factor_ai_hint">Nastavte vzhled aplikace tak, aby odpovídal verzi pro tablet, TV nebo auto</string>
@@ -1304,6 +1326,8 @@ Automobilní rozvržení
   <string name="morphe_interface_ambient_colors_summary">Barví horní část domovské stránky a stránek kanálů jemnou září vycházející z jejich náhledů, bannerů nebo avatarů</string>
   <string name="morphe_shorts_ambient_mode_title">Ambientní režim Shorts</string>
   <string name="morphe_shorts_ambient_mode_summary">Vyplní tmavé oblasti kolem Shorts jemnou září v barvách videa</string>
+  <string name="morphe_watch_page_ambient_colors_title">Ambientní barvy stránky přehrávání</string>
+  <string name="morphe_watch_page_ambient_colors_summary">Obarví stránku přehrávání pod přehrávačem jemnou září z miniatury videa, když je v menu přehrávače vypnutý ambientní režim. Vypne vylepšený ambientní režim</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Skrýt náhled automatického přehrávání</string>
   <string name="morphe_hide_autoplay_preview_summary">Skryje náhled nadcházejícího videa v režimu celé obrazovky před zahájením automatického přehrávání</string>
@@ -1591,6 +1615,8 @@ Klíčová slova mohou být libovolný text z názvů videí. Klíčové slovo @
   <string name="morphe_hide_stats_hidden_24h_reset_title">Resetovat čítač posledních 24 hodin?</string>
   <string name="morphe_hide_stats_hidden_all_title">Skrytá videa, celkem</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Resetovat počítadlo celkového času?</string>
+  <string name="morphe_show_full_feed_titles_title">Zobrazit celé názvy videí ve feedech</string>
+  <string name="morphe_show_full_feed_titles_summary">Zabalí dlouhé názvy videí ve feedech, videích kanálů, playlistech, odběrech a historii videí</string>
   <string name="morphe_unwatched_videos_screen_title">Neprohlížená videa</string>
   <string name="morphe_unwatched_videos_screen_summary">Filtrujte zhlížená videa a vyberte, kde se má zobrazovat přepínač nástrojového panelu</string>
   <string name="morphe_hide_watched_videos_title">Skrýt zhlížená videa</string>
@@ -1785,6 +1811,42 @@ Chcete-li zobrazit nabídku „Audio Track“, změňte možnost „Spoof video 
   <string name="morphe_disable_sign_in_to_tv_popup_title">Zakázat vyskakovací okno Přihlásit se k televizi</string>
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">Skrýt časovou značku videa</string>
+  <!-- layout.liquidglass.liquidGlassPatch -->
+  <string name="morphe_liquid_glass_settings_title">Tekuté sklo</string>
+  <string name="morphe_liquid_glass_settings_summary">Vykresluje skleněný navigační panel, mini přehrávač, menu, odznaky miniatur a tlačítka přehrávače a mini přehrávače jako tekuté sklo</string>
+  <string name="morphe_liquid_glass_badges_summary">Aplikuje tekuté sklo na skleněné značky náhledů</string>
+  <string name="morphe_liquid_glass_badges_title">Značky náhledů</string>
+  <string name="morphe_liquid_glass_menus_summary">Aplikuje tekuté sklo na skleněné panely, menu a vyskakovací okna</string>
+  <string name="morphe_liquid_glass_menus_title">Menu a vyskakovací okna</string>
+  <string name="morphe_liquid_glass_miniplayer_summary">Aplikuje efekt tekutého skla na minimalistický mini přehrávač</string>
+  <string name="morphe_liquid_glass_miniplayer_title">Mini přehrávač</string>
+  <string name="morphe_liquid_glass_navigation_bar_summary">Aplikuje efekt tekutého skla na skleněný navigační panel</string>
+  <string name="morphe_liquid_glass_navigation_bar_title">Navigační panel</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Aplikuje tekuté sklo na skleněné ovládací prvky přehrávače a na tlačítka mini přehrávače, pokud jsou skleněné ovládací prvky přehrávače zapnuté</string>
+  <string name="morphe_liquid_glass_player_buttons_title">Tlačítka přehrávače a mini přehrávače</string>
+  <string name="morphe_liquid_glass_settings_summary_none">Zapnuto, ale nikde není aplikováno</string>
+  <string name="morphe_liquid_glass_settings_summary_off">Vypnuto</string>
+  <string name="morphe_liquid_glass_settings_summary_on">Zapnuto: %s</string>
+  <string name="morphe_liquid_glass_studio_detached_search_summary">Zobrazuje tlačítko vyhledávání ve vlastním skleněném kruhu</string>
+  <string name="morphe_liquid_glass_studio_detached_search_title">Oddělené tlačítko vyhledávání</string>
+  <string name="morphe_liquid_glass_studio_enabled_summary">Všude zapne nebo vypne efekt tekutého skla</string>
+  <string name="morphe_liquid_glass_studio_hint">Přetáhněte náhled nebo klepněte na karty</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_summary">Podržte a přetáhněte přes karty s přizvednutou skleněnou čočkou</string>
+  <string name="morphe_liquid_glass_studio_hold_drag_title">Podržte a posuňte karty</string>
+  <string name="morphe_liquid_glass_studio_note">Tekuté sklo se vykresluje přes skleněný navigační panel, sklenený mini přehrávač, skleněná menu, skleněné značky miniatur a skleněné ovládací prvky přehrávače. Zapněte je v jejich vlastních nastaveních. Tlačítka mini přehrávače používají nastavení skleněných ovládacích prvků přehrávače</string>
+  <string name="morphe_liquid_glass_studio_preview_dark">Tmavý</string>
+  <string name="morphe_liquid_glass_studio_preview_light">Světlý</string>
+  <string name="morphe_liquid_glass_studio_preview_move">Přesunout</string>
+  <string name="morphe_liquid_glass_studio_preview_pause">Pauza</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_home">Domů</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">Odběry</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_you">Vy</string>
+  <string name="morphe_liquid_glass_studio_section_navigation_bar">Navigační panel</string>
+  <string name="morphe_liquid_glass_studio_section_where">Kde to použít</string>
+  <string name="morphe_liquid_glass_studio_tint_summary">Přidá jemnou vrstvu, aby zůstaly ikony a text snadno čitelné i nad jasným obsahem</string>
+  <string name="morphe_liquid_glass_studio_tint_title">Odstín</string>
+  <string name="morphe_liquid_glass_studio_title">Tekutné sklo</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Překlad živého chatu</string>
   <string name="morphe_live_chat_translate_screen_summary">Překládá zprávy živého chatu a zprávy z přehrávání záznamu chatu</string>
@@ -2033,6 +2095,34 @@ Chcete-li zobrazit nabídku „Audio Track“, změňte možnost „Spoof video 
   <string name="morphe_shorts_autoplay_flyout_title_on">Automatické přehrávání Shorts · Zapnuto</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">Styl ikony Shorts</string>
+  <string name="morphe_shorts_like_photo_title">Srdíčko u oblíbených Shorts</string>
+  <string name="morphe_shorts_like_photo_summary">Vyberte soubor PNG nebo fotografii, kterou chcete vložit do srdíčka u oblíbených Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_summary">Také vyplní velké srdce, které se zobrazí při dvojklepnutí na Short</string>
+  <string name="morphe_shorts_like_photo_studio_big_heart_title">Vyplňte i velké srdce</string>
+  <string name="morphe_shorts_like_photo_studio_change">Změnit fotografii</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_summary">Nahradí srdíčko „To se mi líbí“ pouze v Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_enabled_title">Zobrazit v Shorts</string>
+  <string name="morphe_shorts_like_photo_studio_heart_fill">Výplň srdce</string>
+  <string name="morphe_shorts_like_photo_studio_hint">Klepněte na srdíčko pro otestování</string>
+  <string name="morphe_shorts_like_photo_studio_original">Původní PNG</string>
+  <string name="morphe_shorts_like_photo_studio_pick">Vyberte fotografii nebo PNG</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_custom">Točte se s fotografií. Klepnutím zrušíte točte se</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">Točte se. Níže vyberte fotografii</string>
+  <string name="morphe_shorts_like_photo_studio_preview_liked_off">Točte se. Fotografie je vypnutá</string>
+  <string name="morphe_shorts_like_photo_studio_preview_unliked">Netočte se. Klepnutím označte jako točte se</string>
+  <string name="morphe_shorts_like_photo_studio_rim_summary">Přidá tenký obrys kolem fotografií vyplňujících srdíčko</string>
+  <string name="morphe_shorts_like_photo_studio_rim_title">Tenký bílý okraj</string>
+  <string name="morphe_shorts_like_photo_studio_section_options">Možnosti</string>
+  <string name="morphe_shorts_like_photo_studio_section_shape">Výplň tvaru</string>
+  <string name="morphe_shorts_like_photo_studio_size_summary">Větší fotografie zcela překryje červené okraje</string>
+  <string name="morphe_shorts_like_photo_studio_size_title">Velikost fotografie</string>
+  <string name="morphe_shorts_like_photo_studio_title">Srdíčko pro oblíbené Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_heart_fill">Vyplnění srdca, pouze u Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_no_photo">Vyberte soubor PNG nebo fotografii pro vyplnění srdíčka \"To se mi líbí\" u Shorts</string>
+  <string name="morphe_shorts_like_photo_summary_off">Vypnuto. Fotografie byla uložena</string>
+  <string name="morphe_shorts_like_photo_summary_original">Originální PNG, pouze u Shorts</string>
+  <string name="morphe_shorts_like_photo_toast_invalid">Nepodařilo se načíst tento obrázek</string>
+  <string name="morphe_shorts_like_photo_toast_updated">Srdíčko u oblíbených Shorts bylo aktualizováno</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">Povolit posouvání v anonymním režimu</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Sledujte Shorts, aniž byste je přidávali do historie sledování</string>
@@ -2044,6 +2134,19 @@ Chcete-li zobrazit nabídku „Audio Track“, změňte možnost „Spoof video 
   <string name="morphe_shorts_player_type_regular_player">Běžný přehrávač</string>
   <string name="morphe_shorts_player_type_regular_player_fullscreen">Běžný přehrávač na celou obrazovku</string>
   <string name="morphe_shorts_player_type_shorts">Přehrávač Shorts</string>
+  <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
+  <string name="morphe_shorts_seekbar_position_title">Posuvník Shorts</string>
+  <string name="morphe_shorts_seekbar_position_summary">Posuňte posuvník přehrávače Shorts a změňte jeho boční okraje</string>
+  <string name="morphe_shorts_seekbar_position_summary_default">Výchozí pozice</string>
+  <string name="morphe_shorts_seekbar_position_summary_height">Výška %s%%</string>
+  <string name="morphe_shorts_seekbar_studio_height_summary">Posuňte posuvník od spodní části (0%) k horní části (100%)</string>
+  <string name="morphe_shorts_seekbar_studio_height_title">Výška</string>
+  <string name="morphe_shorts_seekbar_studio_note">V náhledu výše dotkněte se plochy a posuňte ji, abyste posuvník umístili do požadované výšky</string>
+  <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (přibližně %2$s dp)</string>
+  <string name="morphe_shorts_seekbar_studio_section_position">Pozice</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_summary">Udržuje konce posuvníku mimo zaoblené rohy obrazovky. Hodnota 0 zachovává výchozí okraj</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_title">Boční prostor</string>
+  <string name="morphe_shorts_seekbar_studio_title">Posuvník Shorts</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
   <string name="morphe_snackbar_screen_summary">Skryjte snackbary nebo změňte jejich barvy a tvar</string>
@@ -2427,7 +2530,7 @@ Přehrávání videa s AV1 se může sekat nebo můžou vypadávat snímky"</str
   <string name="morphe_ads_channel_whitelist_flyout_menu_title">Seznam povolených pro reklamy v rozbalovací nabídce</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_summary">Přidá položku do rozbalovací nabídky, která umožňuje přehrávání reklam na kanálu tohoto videa.</string>
   <!-- "Spoof video streams" must use the same translation as morphe_spoof_video_streams_screen_title -->
-  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Tato funkce může vyžadovat použití PotHelper nebo změnu „Falšovat video streamy“ na přihlášení „TV“ nebo „Android VR“</string>
+  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Tato funkce může vyžadovat použití funkce „Morphe MicroG stream spoofing“ nebo změnu položky „Falšovat video streamy“ na přihlášení TV nebo Android VR</string>
   <string name="morphe_playback_speed_channel_whitelist_title">Seznam povolených kanálů pro rychlost</string>
   <string name="morphe_playback_speed_channel_whitelist_summary">Videa z kanálů na seznamu povolených se vždy přehrávají rychlostí 1,0x.</string>
   <string name="morphe_playback_speed_channel_whitelist_flyout_add">Přidat kanál do seznamu povolených pro rychlost</string>
@@ -2756,6 +2859,7 @@ Klepnutím zde otevřete OpenRouter.ai"</string>
   <string name="morphe_vot_voice_gender_female_multilingual">Multijazyčná ženská</string>
   <string name="morphe_vot_voice_gender_male">Mužský</string>
   <string name="morphe_vot_voice_gender_male_multilingual">Multijazyčný mužský</string>
+  <string name="morphe_vot_voice_unavailable">Hlas %1$s neodpovídá, používá se %2$s</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">Všechna nastavení</string>
   <string name="morphe_clear_all">Vymazat vše</string>

@@ -17,13 +17,11 @@ import org.json.JSONObject;
 import org.junit.After;
 import org.junit.Test;
 
-import java.io.ByteArrayInputStream;
 import java.io.IOException;
-import java.io.InputStream;
-import java.net.HttpURLConnection;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
+import app.morphe.extension.shared.requests.FakeHttpConnection;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.youtube.patches.captions.TranscriptSearchIndex.Precision;
 import app.morphe.extension.youtube.patches.captions.TranscriptSearchIndex.SearchHit;
@@ -463,33 +461,9 @@ public class TranscriptSearchIndexTest {
     @Test
     public void timedTextFailsFastOn429WithoutRetry() {
         AtomicInteger calls = new AtomicInteger();
-        Requester.setConnectionProvider(url -> new HttpURLConnection(url) {
-            {
-                calls.incrementAndGet();
-            }
-
-            @Override
-            public void connect() {
-            }
-
-            @Override
-            public void disconnect() {
-            }
-
-            @Override
-            public boolean usingProxy() {
-                return false;
-            }
-
-            @Override
-            public int getResponseCode() {
-                return 429;
-            }
-
-            @Override
-            public InputStream getErrorStream() {
-                return new ByteArrayInputStream(new byte[0]);
-            }
+        Requester.setConnectionProvider(url -> {
+            calls.incrementAndGet();
+            return new FakeHttpConnection(url, Requester.HTTP_STATUS_CODE_TOO_MANY_REQUESTS, "");
         });
 
         assertThrows(IOException.class, () ->

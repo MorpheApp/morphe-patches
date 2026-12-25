@@ -43,8 +43,8 @@ val customizePostLayoutPatch = patch(
     name = "Customize post layout",
     description = "Adds options to show or hide the view count of posts, to move the vote and comment buttons " +
             "of posts to the right side, to swap the vote and comment buttons, to hide the username, " +
-            "user avatar, subreddit icon and mod badges in the header of posts in the feeds, and to hide " +
-            "the whole header of posts that show the author. " +
+            "user avatar, subreddit icon and mod badges in the header of posts in the feeds, to hide " +
+            "the whole header of posts that show the author, and to hide the menu button of posts in the feeds. " +
             "Moving and swapping the buttons works with Reddit 2026.39.0 and newer, " +
             "and the header options work with Reddit 2026.24.0 and newer. " +
             "While a header option is on, Reddit 2026.47.0 and newer show the header layout of the " +
@@ -65,10 +65,12 @@ val customizePostLayoutPatch = patch(
 
         hideProfileViewCounts()
 
+        hidePostMenuButton()
+
         if (is_2026_39_0_or_greater) {
             flipPostActionBar()
         } else {
-            Logger.getLogger(this::class.java.name).warning(
+            Logger.getLogger(this::class.java.name).info(
                 "'Customize post layout' action bar options require Reddit 2026.39.0+"
             )
         }
@@ -76,7 +78,7 @@ val customizePostLayoutPatch = patch(
         if (is_2026_24_0_or_greater) {
             hidePostHeaderElements()
         } else {
-            Logger.getLogger(this::class.java.name).warning(
+            Logger.getLogger(this::class.java.name).info(
                 "'Customize post layout' header options require Reddit 2026.24.0+"
             )
         }

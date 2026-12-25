@@ -68,7 +68,7 @@ public final class LyricsMerge {
         if (track == null || index < 0 || index >= track.size()) {
             return "";
         }
-        final String text = track.get(index).text();
+        String text = track.get(index).text();
         return text == null ? "" : text.trim();
     }
 
@@ -176,8 +176,8 @@ public final class LyricsMerge {
         if (credits == null || credits.size() < 2) {
             return credits;
         }
-        final Map<String, Integer> bestByField = new HashMap<>();
-        final List<String> out = new ArrayList<>(credits.size());
+        Map<String, Integer> bestByField = new HashMap<>();
+        List<String> out = new ArrayList<>(credits.size());
         for (String credit : credits) {
             if (credit == null) {
                 continue;
@@ -195,12 +195,12 @@ public final class LyricsMerge {
             if (field.endsWith("s")) {
                 field = field.substring(0, field.length() - 1);
             }
-            final Integer at = bestByField.get(field);
+            Integer at = bestByField.get(field);
             if (at == null) {
                 bestByField.put(field, out.size());
                 out.add(credit);
             } else {
-                final String kept = out.get(at);
+                String kept = out.get(at);
                 if (credit.substring(colon + 1).trim().length()
                         > kept.substring(kept.indexOf(':') + 1).trim().length()) {
                     out.set(at, credit);

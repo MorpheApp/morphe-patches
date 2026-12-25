@@ -124,6 +124,8 @@ Ikonoa leku guztietan aldatzeko, berriro patch-atu eta aldatu 'Aplikazioaren iko
   <string name="morphe_spoof_video_streams_summary">"Erabiltzaile gehienentzat erreprodukzio arazoak konpontzen ditu, bideo-fluxu bateragarria eskatuz
 
 YouTube Premium erabiltzailea bazara, agian ez da ezarpen hau behar"</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_spoof_video_streams_unavailable_summary">Ezaugarri hau erabiltzeko, desaktibu \"Morphe MicroG stream spoofing\"</string>
   <string name="morphe_spoof_video_streams_ai_hint">Bideoak ez duten erreproduzitzen, kargatzen jarraitzen duten edo buffering-ean dauden, edo erreprodukzio errorea edo \"edukia ez dago eskuragarri\" mezua erakutsi duten kasuetan konpondu</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Ezin izan da bezeroen streamik lortu</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
@@ -186,23 +188,24 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_failed">Webgune orriaren scriptletak huts egin dute: %s</string>
+  <string name="morphe_spoof_video_streams_website_unusual_traffic">Google-k web bezeroaren orrialdea blokeatu du trafiko ezohikoagatik (google.com/sorry). Ez da YouTube bot egiaztapena. Beste bezero bat erabiltzen</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\'Android VR\' sarrera</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\'-k saio bakarra eta berezia eskatzen du. Sakatu hemen jarraitzeko</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Une honetan \'Android VR\'-en saioa hasita dago</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Ezaugarri hau erabiltzeko, aldatu \'Bezero lehenetsia\' \'Android VR\'-era</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"MicroG-RE-k kontrolatzen du
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"MicroG-k kontrolatzen du
 
-Sartze-fluxu zaharra erabiltzeko, desaktibu 'Google aplikazioetan saioa hasi'"</string>
+Sarrera-fluxu zaharra erabiltzeko, desaktibu \"Google aplikazioetan saioa hasi\""</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">\'Android VR\'-n saioa hasi bizi izan da</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"'Android VR'-n saioa hastea konpondu ditzake erreprodukzio arazoak erabiltzaile batzuentzat
 
 Saioa hasteko, sakatu behean jarraitu"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Saioa amaitu</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Argibideak</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Aktibazio-kodea: %s
 
 1. Sakatu beheko \"Webgunea ireki\" botoia \"Gailu bat konektatu\" webgunea irekitzeko
@@ -367,29 +370,18 @@ Hala ere, honek erabiltzailearen datu batzuk ere erregistratuko ditu, zure IP he
   <!-- interaction.dialog.removeViewerDiscretionDialogPatch -->
   <string name="morphe_remove_viewer_discretion_dialog_title">Ikustzailearen diskrezio-dialogoa kendu</string>
   <string name="morphe_remove_viewer_discretion_dialog_summary">Honek ez du adin-murrizketa saihesten. Automatikoki onartzen du soilik</string>
-  <!-- misc.potoken.poTokenProviderPatch -->
-  <string name="morphe_potoken_provider_screen_title">PoToken hornitzailea</string>
-  <string name="morphe_potoken_provider_screen_summary">Konfigura PoToken hornitzailea erreprodukzio arazoak saihesteko</string>
-  <string name="morphe_external_potoken_provider_title">Kanpoko PoToken hornitzailea</string>
-  <string name="morphe_external_potoken_provider_summary">"Kanpoko PoToken minter bat erabiliz erreprodukzio arazoak konpontzen ditu (Esperimentala)
-
-YouTube Premium erabiltzailea bazara, agian ez da ezarpen hau beharrezkoa"</string>
-  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
-         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_unavailable_summary">"Kanpoko PoToken minter bat erabiliz erreprodukzio arazoak konpontzen ditu (Esperimentala)
-
-Ezaugarri hau erabiltzeko, desaktibatu 'Bideo-fluxuak imitatu'"</string>
-  <string name="morphe_external_potoken_provider_user_dialog_message">Ez badabil, saiatu MicroG behartuz geldiaraztea</string>
-  <string name="morphe_external_potoken_provider_settings_summary">Ireki PotHelper konfigurazioa</string>
-  <string name="morphe_external_potoken_provider_about_summary">"Ezaugarri hau garapenean dago une honetan eta agian ez dabil
-
-Sakatu hemen PotHelper deskargatzeko"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper-ek ez du gehiago funtzionatzen</string>
+  <!-- misc.spoof.microGStreamSpoofingPatch -->
+  <string name="morphe_microg_stream_spoofing_title">Morphe MicroG stream imitatzea</string>
+  <string name="morphe_microg_stream_spoofing_entry_1">Desgaituta</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG lokal spoofing-a (gomendatua)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Morphe MicroG API spoofing-a</string>
+  <string name="morphe_microg_stream_spoofing_unsupported_toast">Eguneratu MicroG. Instalatutako bertsioak ez du stream spoofing-a onartzen</string>
+  <string name="morphe_microg_stream_spoofing_dialog_title">Morphe MicroG stream spoofing-ak ez own dabil</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_expired_dialog_message">"PotHelper bertsio honetan txertatutako tokena ez dabil gehiago
+  <string name="morphe_microg_stream_spoofing_dialog_message">"Morphe MicroG-k ez du bideoak erreproduziteko beharrezkoa lortu
 
-Aktibatu 'Bideo-fluxuak imitatu' erreprodukzioa konpontzeko"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Aktibatu</string>
+Aktibatu \"Bideo-fluxuak imitatzea\" erreprodukzioa konponduz"</string>
+  <string name="morphe_microg_stream_spoofing_dialog_turn_on">Aktibatu</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Aplikazio bertsioa imitatzea</string>
   <string name="morphe_spoof_app_version_ai_hint">Apparen itxura eta diseinu zahagoa berreskuratu</string>

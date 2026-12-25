@@ -20,7 +20,6 @@ import java.io.FileNotFoundException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
-import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -40,6 +39,7 @@ import java.util.regex.Pattern;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.requests.UrlEncoding;
 import app.morphe.extension.shared.translation.TextTranslator;
 import app.morphe.extension.youtube.settings.Settings;
 
@@ -140,7 +140,7 @@ public final class TranscriptTranslator {
         HttpURLConnection conn = activeConnection;
         if (conn == null) return;
         List<List<TranscriptSegment>> batches = liveBatches;
-        final boolean[] done = liveBatchDone;
+        boolean[] done = liveBatchDone;
         if (batches == null || done == null) return;
         final int target = findBatchAtTime(batches, pendingSeekTimeMs);
         if (target == translatingBatchIndex) return; // Settled inside the batch being translated.
@@ -162,7 +162,7 @@ public final class TranscriptTranslator {
         // Text already differs from the original - translated by a completed batch or a streamed line.
         if (!currentText.equals(originals.get(segmentIndex).text)) return false;
         List<List<TranscriptSegment>> batches = liveBatches;
-        final boolean[] done = liveBatchDone;
+        boolean[] done = liveBatchDone;
         if (batches == null || done == null) return true;
         final int index = findBatchAtTime(batches, segmentStartMs);
         return index < 0 || index >= done.length || !done[index];
@@ -265,7 +265,7 @@ public final class TranscriptTranslator {
                 liveBatches = new ArrayList<>(batches);
 
                 translatingBatchIndex = index;
-                final List<String> translated = translateBatchSafe(videoId, batch, targetLang,
+                List<String> translated = translateBatchSafe(videoId, batch, targetLang,
                         streamCallback(onUpdate, mainHandler, working, batch, offset, targetLang));
                 translatingBatchIndex = -1;
 
@@ -306,7 +306,7 @@ public final class TranscriptTranslator {
                 // updated; otherwise videoTimeChanged() can see done=true while segments still
                 // holds the original text and speak the untranslated audio (race after seek).
                 List<TranscriptSegment> snapshot = new ArrayList<>(working);
-                final boolean[] newDone = toBoolArray(batchDone);
+                boolean[] newDone = toBoolArray(batchDone);
                 if (onUpdate != null) {
                     mainHandler.post(() -> {
                         if (mySession != liveSession.get()) return;
@@ -642,12 +642,10 @@ public final class TranscriptTranslator {
         }
 
         String source = TranscriptFetcher.lastSourceLang;
-        //noinspection CharsetObjectCanBeUsed
-        String encoded = URLEncoder.encode(joined.toString(), StandardCharsets.UTF_8.name());
+        String encoded = UrlEncoding.encode(joined.toString());
 
         String email = Settings.VOT_MYMEMORY_EMAIL.get();
-        //noinspection CharsetObjectCanBeUsed
-        String emailParam = email.isEmpty() ? "" : "&de=" + URLEncoder.encode(email, StandardCharsets.UTF_8.name());
+        String emailParam = email.isEmpty() ? "" : "&de=" + UrlEncoding.encode(email);
         HttpURLConnection conn = Requester.openConnection(
                 "https://api.mymemory.translated.net/get?q=" + encoded
                         + "&langpair=" + source + "|" + targetLang + emailParam
@@ -660,7 +658,7 @@ public final class TranscriptTranslator {
         if (httpCode != 200) {
             // Must use the error stream for non-200; getInputStream() throws FileNotFoundException
             // on Android's HttpURLConnection for 4xx/5xx responses.
-            final String body = readErrorBody(conn);
+            String body = readErrorBody(conn);
             VoiceOverTranslationPatch.notifyMyMemoryError(httpCode, body);
             throw new Exception("MyMemory HTTP status: " + httpCode + " language: " + targetLang
                     + " response: " + body);
@@ -671,7 +669,7 @@ public final class TranscriptTranslator {
         JSONObject json = new JSONObject(Requester.parseString(conn));
         final int responseStatus = json.optInt("responseStatus", 200);
         if (responseStatus != 200) {
-            final String details = json.optString("responseDetails", "unknown error");
+            String details = json.optString("responseDetails", "unknown error");
             VoiceOverTranslationPatch.notifyMyMemoryError(responseStatus, details);
             throw new Exception("MyMemory error " + responseStatus + ": " + details);
         }
@@ -745,8 +743,8 @@ public final class TranscriptTranslator {
         if (details == null) return null;
         Matcher m = MYMEMORY_NEXT_AVAILABLE_PATTERN.matcher(details);
         if (!m.find()) return null;
-        final String hoursStr = m.group(1);
-        final String minutesStr = m.group(2);
+        String hoursStr = m.group(1);
+        String minutesStr = m.group(2);
         if (hoursStr == null) return null;
         return Integer.parseInt(hoursStr) * 60L
                 + (minutesStr != null ? Integer.parseInt(minutesStr) : 0);
@@ -811,7 +809,7 @@ public final class TranscriptTranslator {
         for (TranscriptSegment seg : segments) result.add(seg.text);
         int[] matched = {0};
         // Full raw model output, kept so a positional fallback can run if numbered parsing fails.
-        final StringBuilder rawOutput = new StringBuilder();
+        StringBuilder rawOutput = new StringBuilder();
 
         activeConnection = conn;
         try {
@@ -832,7 +830,7 @@ public final class TranscriptTranslator {
                 String sseLine;
                 while ((sseLine = reader.readLine()) != null) {
                     if (!sseLine.startsWith("data: ")) continue;
-                    final String data = sseLine.substring(6).trim();
+                    String data = sseLine.substring(6).trim();
                     if (data.equals("[DONE]")) break;
 
                     JSONObject chunk;

@@ -62,7 +62,7 @@ public final class WindowTouchInterceptor implements Window.Callback {
      */
     public static WindowTouchInterceptor install(Window window, TouchHandler handler,
                                                  @Nullable KeyHandler keyHandler) {
-        final WindowTouchInterceptor interceptor =
+        WindowTouchInterceptor interceptor =
                 new WindowTouchInterceptor(window.getCallback(), handler, keyHandler);
         window.setCallback(interceptor);
         return interceptor;

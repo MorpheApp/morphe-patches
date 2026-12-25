@@ -20,7 +20,7 @@ import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 public class LyricsLanguageDetectorTest {
 
     private static List<LyricsLine> lines(String... texts) {
-        final List<LyricsLine> lines = new ArrayList<>();
+        List<LyricsLine> lines = new ArrayList<>();
         long time = 0;
         for (String text : texts) {
             lines.add(new LyricsLine(time, time + 1000, text, List.of()));

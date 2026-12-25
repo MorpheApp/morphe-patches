@@ -10,6 +10,7 @@ package app.morphe.extension.shared.patches.glassmenus;
 import android.app.Activity;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Matrix;
 import android.graphics.Rect;
 import android.graphics.RecordingCanvas;
 import android.graphics.RenderEffect;
@@ -46,11 +47,16 @@ final class AppBackdropDrawable extends TranslucentDrawable {
 
     private final View menu;
     private final float blurRadius;
+    private final GlassMenusPatch.GlassDrawable tint;
     private final RenderNode node = new RenderNode("GlassMenuBackdrop");
     private final ViewTreeObserver.OnDrawListener appDrawListener;
-    private final int[] location = new int[2];
-    private final int[] drawnLocation = new int[2];
-    private final int[] appLocation = new int[2];
+    /**
+     * Maps the window of the activity to the menu, now and when the menu was last drawn. An opening menu can be scaled
+     * by its animation, and what is behind it must not be scaled with it.
+     */
+    private final Matrix appToMenu = new Matrix();
+    private final Matrix drawnAppToMenu = new Matrix();
+    private final Matrix appToScreen = new Matrix();
 
     /**
      * The window of the activity while it is drawn, otherwise null.
@@ -58,12 +64,35 @@ final class AppBackdropDrawable extends TranslucentDrawable {
     @Nullable
     private View app;
     private long shownTime;
+    private boolean systemBlurred;
 
-    AppBackdropDrawable(View menu, float blurRadius) {
+    AppBackdropDrawable(View menu, float blurRadius, GlassMenusPatch.GlassDrawable tint) {
         this.menu = menu;
         this.blurRadius = blurRadius;
+        this.tint = tint;
         setRenderEffect();
-        appDrawListener = menu::postInvalidateOnAnimation;
+        appDrawListener = () -> {
+            GlassMenusPatch.BackdropRenderer renderer = activeRenderer();
+            if (renderer == null || renderer.onAppDraw(menu)) {
+                menu.postInvalidateOnAnimation();
+            }
+        };
+    }
+
+    @Nullable
+    private static GlassMenusPatch.BackdropRenderer activeRenderer() {
+        GlassMenusPatch.BackdropRenderer renderer = GlassMenusPatch.backdropRenderer;
+        return renderer != null && renderer.isActive() ? renderer : null;
+    }
+
+    /**
+     * @param systemBlurred If the system blurs behind the menu while this is shown for the renderer.
+     */
+    void setSystemBlurred(boolean systemBlurred) {
+        if (this.systemBlurred != systemBlurred) {
+            this.systemBlurred = systemBlurred;
+            if (isShown()) invalidateSelf();
+        }
     }
 
     private void setRenderEffect() {
@@ -88,6 +117,10 @@ final class AppBackdropDrawable extends TranslucentDrawable {
         if (app != null) {
             app.getViewTreeObserver().removeOnDrawListener(appDrawListener);
             app = null;
+            if (tint.drawnByRenderer) {
+                tint.drawnByRenderer = false;
+                tint.invalidateSelf();
+            }
             return;
         }
 
@@ -109,30 +142,52 @@ final class AppBackdropDrawable extends TranslucentDrawable {
     }
 
     /**
+     * @return False if the menu is scaled to nothing.
+     */
+    private boolean updateAppToMenu(View app) {
+        appToMenu.reset();
+        menu.transformMatrixToGlobal(appToMenu);
+        if (!appToMenu.invert(appToMenu)) return false;
+        appToScreen.reset();
+        app.transformMatrixToGlobal(appToScreen);
+        appToMenu.preConcat(appToScreen);
+        return true;
+    }
+
+    /**
      * A view that only moves, such as a bottom sheet that slides in, is not drawn again, but what is behind it changes.
      */
     void invalidateIfMoved() {
-        if (app == null) return;
-        menu.getLocationOnScreen(location);
-        if (location[0] != drawnLocation[0] || location[1] != drawnLocation[1]) {
+        if (app != null && updateAppToMenu(app) && !appToMenu.equals(drawnAppToMenu)) {
             menu.invalidate();
         }
     }
 
     @Override
     public void draw(@NonNull Canvas canvas) {
+        // The tint is drawn after this.
+        tint.drawnByRenderer = false;
         if (app == null || !app.isAttachedToWindow() || !canvas.isHardwareAccelerated()) return;
 
         Rect bounds = getBounds();
-        menu.getLocationOnScreen(drawnLocation);
-        app.getLocationOnScreen(appLocation);
+        if (!updateAppToMenu(app)) return;
+        drawnAppToMenu.set(appToMenu);
+
+        GlassMenusPatch.BackdropRenderer renderer = activeRenderer();
+        if (renderer != null && renderer.drawBackdrop(canvas, bounds, menu, app, appToMenu,
+                systemBlurred, windowDimAmount(), tint.radius, tint.roundTop, tint.roundBottom)) {
+            tint.drawnByRenderer = true;
+            return;
+        }
+        if (systemBlurred) return;
+
         node.setPosition(bounds);
         RecordingCanvas recording = node.beginRecording();
         try {
             // Without a color below, blurred text would be mostly clear and the sharp text would show.
             recording.drawColor(ThemeUtils.getAppBackgroundColor());
-            recording.translate(appLocation[0] - drawnLocation[0] - bounds.left,
-                    appLocation[1] - drawnLocation[1] - bounds.top);
+            recording.translate(-bounds.left, -bounds.top);
+            recording.concat(appToMenu);
             GlassBackdrop.drawWithoutSurfaceViews(recording, app);
         } finally {
             node.endRecording();

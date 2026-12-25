@@ -11,6 +11,8 @@ import androidx.annotation.Nullable;
 
 import java.util.Optional;
 
+import app.morphe.extension.music.shared.metadata.ArtistCredits;
+
 /**
  * The artist a vote from the sheet applies to.
  *
@@ -33,7 +35,7 @@ public record VoteTarget(String id, String name) {
         if (credit == null) {
             return Optional.empty();
         }
-        for (String artistName : ArtistCreditSplitter.split(credit)) {
+        for (String artistName : ArtistCredits.split(credit)) {
             String displayName = ArtistNameNormalizer.toDisplayName(artistName);
             if (!displayName.isEmpty()) {
                 return Optional.of(new VoteTarget(ArtistNameNormalizer.toArtistId(displayName), displayName));

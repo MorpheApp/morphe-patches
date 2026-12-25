@@ -124,6 +124,8 @@ Pokud chcete ikonu změnit všude, aplikujte záplatu znovu a změňte volbu zá
   <string name="morphe_spoof_video_streams_summary">"Opravuje problémy s přehráváním pro většinu uživatelů požadavkem na kompatibilní video stream.
 
 Pokud jste uživatel YouTube Premium, toto nastavení nemusí být potřeba."</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_spoof_video_streams_unavailable_summary">Chcete-li tuto funkci použít, vypněte „Simulace streamů Morphe MicroG“</string>
   <string name="morphe_spoof_video_streams_ai_hint">Opravuje videa, která se nepřehrávají, neustále načítají nebo pufrují, nebo zobrazují chybu přehrávání či hlášku „obsah není k dispozici“</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Nepodařilo se načíst žádné streamy klientů</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
@@ -186,23 +188,24 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_failed">Skriptlety stránky webu selhaly: %s</string>
+  <string name="morphe_spoof_video_streams_website_unusual_traffic">Google zablokoval stránku webového klienta kvůli neobvyklému provozu (google.com/sorry). Nejde o kontrolu botů YouTube. Používám jiného klienta</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Přihlášení do \"Android VR\"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\"Android VR\" vyžaduje samostatné přihlášení. Klepněte sem pro pokračování</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Aktuálně přihlášeno do \"Android VR\"</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Chcete-li tuto funkci použít, změňte \"Výchozí klient\" na \"Android VR\"</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Ovládáno pomocí MicroG-RE
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Ovládáno aplikací MicroG
 
-Chcete-li použít starší proces přihlášení, zakažte \"Přihlásit se k aplikacím Google\""</string>
+Pro použití staršího procesu přihlášení zakažte možnost „Přihlášení k aplikacím Google“"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Přihlášení do \"Android VR\"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Přihlášení k \"Android VR\" může u některých uživatelů vyřešit problémy s přehráváním
 
 Chcete-li se přihlásit, stiskněte níže tlačítko Pokračovat"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Odhlásit se</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Pokyny</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Kód pro aktivaci: %s
 
 1. Stiskněte Otevřít web níže a otevřete webovou stránku Connect a device (Připojit zařízení)
@@ -367,29 +370,18 @@ Bude však zaznamenávat i některá uživatelská data, jako je vaše IP adresa
   <!-- interaction.dialog.removeViewerDiscretionDialogPatch -->
   <string name="morphe_remove_viewer_discretion_dialog_title">Odstranit dialog s upozorněním na obsah</string>
   <string name="morphe_remove_viewer_discretion_dialog_summary">Toto neobchází věkové omezení. Pouze jej automaticky přijímá</string>
-  <!-- misc.potoken.poTokenProviderPatch -->
-  <string name="morphe_potoken_provider_screen_title">Poskytovatel PoToken</string>
-  <string name="morphe_potoken_provider_screen_summary">Nakonfigurujte poskytovatele PoToken, abyste předešli problémům s přehráváním</string>
-  <string name="morphe_external_potoken_provider_title">Externí poskytovatel PoToken</string>
-  <string name="morphe_external_potoken_provider_summary">"Opravuje problémy s přehráváním pomocí externího generátoru PoToken (Experimentální)
-
-Pokud jste uživatelem YouTube Premium, toto nastavení nemusí být vyžadováno"</string>
-  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
-         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_unavailable_summary">"Opravuje problémy s přehráváním pomocí externího PoToken generátoru (Experimentální)
-
-Chcete-li tuto funkci použít, vypněte 'Falšovat video streamy'."</string>
-  <string name="morphe_external_potoken_provider_user_dialog_message">Pokud to nefunguje, zkuste vynutit ukončení MicroG</string>
-  <string name="morphe_external_potoken_provider_settings_summary">Otevřít nastavení PotHelper</string>
-  <string name="morphe_external_potoken_provider_about_summary">"Tato funkce je v současné době ve vývoji a nemusí fungovat
-
-Klepnutím sem stáhnete PotHelper"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper už nefunguje</string>
+  <!-- misc.spoof.microGStreamSpoofingPatch -->
+  <string name="morphe_microg_stream_spoofing_title">Simulace streamů Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_entry_1">Zakázáno</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Lokální spoofing Morphe MicroG (doporučeno)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Spoofing API Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_unsupported_toast">Aktualizujte MicroG. Nainstalovaná verze nepodporuje simulaci streamů</string>
+  <string name="morphe_microg_stream_spoofing_dialog_title">Simulace streamů Morphe MicroG nefunguje</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <string name="morphe_external_potoken_provider_expired_dialog_message">"Token obsažený v této verzi PotHelperu už nefunguje
+  <string name="morphe_microg_stream_spoofing_dialog_message">"Morphe MicroG nemohl získat údaje potřebné k přehrávání videí
 
-Zapněte „Falšovat video streamy“, abyste opravili přehrávání"</string>
-  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Zapnout</string>
+Zapněte „Simulovat video streamy“ pro opravu přehrávání"</string>
+  <string name="morphe_microg_stream_spoofing_dialog_turn_on">Zapnout</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Napodobit verzi aplikace</string>
   <string name="morphe_spoof_app_version_ai_hint">Vrátí starší vzhled a rozvržení aplikace</string>

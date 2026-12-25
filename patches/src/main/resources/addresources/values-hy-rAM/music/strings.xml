@@ -584,6 +584,7 @@ Crossfade-ի դադարեցումը տեսահոլովակը դիտելու հա
   <string name="morphe_music_listenbrainz_api_url_summary">ListenBrainz API-ի հասցեն։ Փոխեք սա՝ ListenBrainz-ի հետ համատեղելի սեփական սերվեր օգտագործելու համար, օրինակ՝ Maloja-ն կամ Koito-ն։ Օրինակ՝ https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">Սիրել հավանած թրեկները</string>
   <string name="morphe_music_lastfm_love_on_like_summary">Ավտոմատ կերպով սիրեք թրեկները Last.fm-ում, երբ դրանք հավանում եք YouTube Music-ում (և հեռացրեք սերը, երբ հավանանքը հեռացնում եք կամ նշում եք որպես «չհավանած»),</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm. Նವೆլացված տրեկները այլևս հնարավոր չէ նշել որպես սիրված այս հավելվածից: Scrobbling-ը դեռ աշխատում է</string>
   <string name="morphe_music_lastfm_token_title">Last.fm հաշիվ</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">Մուտք եք գործել որպես %s: Հպվեք հաշիվը կառավարելու համար</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">Մուտք գործելու համար մուտքագրեք ձեր Last.fm տվյալները</string>
@@ -627,6 +628,10 @@ Crossfade-ի դադարեցումը տեսահոլովակը դիտելու հա
   <string name="morphe_discord_rpc_hide_when_paused_summary">Հեռացնել թրեքը ձեր պրոֆիլից, երբ նվագումը դադարեցված է</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">Մաքրել մետատվյալները</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Հեռացնել ավելորդ տեքստերը, ինչպիսիք են \"Official Video\"-ն, \"Remastered\"-ը և \"- Topic\"-ը</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Ցուցադրել անիմացիոն արտwork-ը</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Ցուցադրել երգի անիմացիոն արտwork-ը, եթե միացված է Animated artwork-ը, կամ կարճ անիմացիոն նախադիտում, եթե նվագարկվում է տեսանյութ
+
+Պահանջում է մուտք գործել ձեր Discord հաշիվ"</string>
   <string name="morphe_discord_rpc_show_album_title">Ցուցադրել ալբոմի անվանումը</string>
   <string name="morphe_discord_rpc_show_album_summary">Ցուցադրել ալբոմի անվանումը նկարի հետ միասին</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Ցուցադրել կոճակ, որը բացում է թրեկը YouTube Music-ում</string>
@@ -789,15 +794,7 @@ Crossfade-ի դադարեցումը տեսահոլովակը դիտելու հա
   <string name="morphe_music_lyrics_cache_offsets_cleared">Ժամանակավոր շեղումները մաքրվեցին</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Ջնջե՞լ այս սարքի վրա պահվող %1$s ՄԲ-ն (%2$s տարր) բոլոր քեշավորված երգերի տեքստերի տվյալները։</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Ավտոմատ ներբեռնել տեքստերը ներբեռնման ժամանակ</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Պահպանել տեքստերը առանձին ներբեռնված երգերի և ցուցակների համար, և հեռացնել դրանք, երբ ներբեռնումը ջնջվում է</string>
-  <string name="morphe_music_lyrics_auto_translate_downloads_title">Ավտոմատ թարգմանել ներբեռնված տեքստերը</string>
-  <string name="morphe_music_lyrics_auto_translate_downloads_summary">Օգտագործել քեշավորված թարգմանությունները կամ ներբեռնել թարգմանությունները երգերի և ցուցակների ներբեռնման ժամանակ</string>
-  <string name="morphe_music_lyrics_download_translation_source_title">Ներբեռնել թարգմանության աղբյուրը</string>
-  <string name="morphe_music_lyrics_download_translation_source_entry_follow">Հետևել թարգմանության առաջնահերթությանը</string>
-  <string name="morphe_music_lyrics_cache_downloaded_category_title">Ներբեռնված տեքստեր</string>
-  <string name="morphe_music_lyrics_cache_clear_downloaded_title">Մաքրել ներբեռնված տեքստերը</string>
-  <string name="morphe_music_lyrics_cache_downloaded_summary">%1$s ՄԲ (%2$s երգ)</string>
-  <string name="morphe_music_lyrics_cache_confirm_downloaded">Ջնջե՞նք ներբեռնված թրեքների համար պահպանված %1$s ՄԲ (%2$s երգ) տեքստերը: Ձեր ներբեռնված աուդիոֆայլերը չեն հեռացվի:</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Պահպանել տեքստերը առանձին ներբեռնված երգերի և ցուցակների համար, ներառյալ գոյություն ունեցող ներբեռնումները, հեռացնել դրանք ներբեռնման ջնջման ժամանակ և ավելացնել արտահանված աուդիո ֆայլերին</string>
   <string name="morphe_music_lyrics_download_notif_title">Օֆլայն տեքստեր</string>
   <string name="morphe_music_lyrics_download_notif_finding">Փնտրվում են երգեր օֆլայն տեքստերի համար...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Պահպանվում են օֆլայն տեքստերը (%1$s/%2$s)...</string>
@@ -876,7 +873,15 @@ Spotify-ի հաշիվն այս կերպ օգտագործելը չի համապա
   <string name="morphe_music_lyrics_show_section_title">Ցուցադրել բաժնի պիտակները</string>
   <string name="morphe_music_lyrics_show_section_summary">Նշել լիրիկայի յուրաքանչյուր նոր բաժին փոքր պիտակով, օրինակ՝ Տուն կամ Կրկներ</string>
   <string name="morphe_music_lyrics_show_copy_button_title">Ցուցադրել պատճենման կոճակը</string>
-  <string name="morphe_music_lyrics_show_copy_button_summary">Հպրեք՝ ցուցադրվող տեքստը պատճենելու համար, երկար սեղմեք՝ հում աղբյուրը և TTML ֆայլը պահպանելու համար</string>
+  <string name="morphe_music_lyrics_show_copy_button_summary">Հպեք՝ պատճենելու ցուցադրվող տեքստերը, սեղմեք երկար՝ տեքստերի ֆայլերը պահպանելու համար</string>
+  <string name="morphe_music_lyrics_save_format_title">Պահպանել տեքստերի ֆայլերը</string>
+  <string name="morphe_music_lyrics_save_format_summary">Պատճենել կոճակի երկար սեղմումը պահպանում է՝ %s</string>
+  <string name="morphe_music_lyrics_save_format_source">Միայն բնօրինակ ֆայլը</string>
+  <string name="morphe_music_lyrics_save_format_ttml">Բնօրինակ + TTML (թարգմանություններով, ռոմանիզացիայով և հեղինակներով)</string>
+  <string name="morphe_music_lyrics_save_format_lrc">Բնօրինակ + LRC (միայն բնօրինակ տեքստը և ժամանակային նշումները)</string>
+  <string name="morphe_music_lyrics_save_format_all">Բնօրինակ + TTML + LRC</string>
+  <string name="morphe_music_lyrics_save_lrc_title">Պահպանել որպես LRC ֆայլ</string>
+  <string name="morphe_music_lyrics_save_lrc_summary">Պատճենել կոճակի երկար սեղմումը պահպանում է LRC ֆայլ՝ TTML ֆայլի փոխարեն: LRC ֆայլերը պարունակում են միայն բնօրինակ երգի տեքստը՝ առանց թարգմանությունների կամ ռոմանիզացիայի</string>
   <string name="morphe_music_lyrics_long_press_share_mode_title">Երկար սեղմել տեքստն ընտրելու համար</string>
   <string name="morphe_music_lyrics_long_press_share_mode_summary">Երկար սեղմեք տեքստի տողի վրա՝ 1-5 տող ընտրելու համար կիսվելու նպատակով, փոխարենը բառը կամ տողը պատճենելու</string>
   <string name="morphe_music_lyrics_show_translate_button_title">Ցույց տալ թարգմանության կոճակը</string>
@@ -1002,9 +1007,9 @@ Spotify-ի հաշիվն այս կերպ օգտագործելը չի համապա
   <string name="morphe_music_lyrics_search_empty">Մուտքագրեք երգի վերնագիրը և արտիստին</string>
   <string name="morphe_music_lyrics_search_google">Փնտրել Google-ով</string>
   <string name="morphe_music_lyrics_search_no_providers">Ակտիվացված մատակարարներից ոչ մեկը չի կարող փնտրել այլ երգեր</string>
-  <string name="morphe_music_lyrics_import_ttml">Ներմուծել TTML ֆայլը</string>
+  <string name="morphe_music_lyrics_import_ttml">Ներմուծել LRC կամ TTML ֆայլ</string>
   <string name="morphe_music_lyrics_import_ttml_success">Բառերը ներմուծվեցին ֆայլից</string>
-  <string name="morphe_music_lyrics_import_ttml_invalid">Ֆայլը չունի TTML բառեր</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">Ֆայլը չունի երգի տեքստ</string>
   <string name="morphe_music_lyrics_import_ttml_cleared">Ներմուծված տեքստերը մաքրվեցին</string>
   <string name="morphe_music_lyrics_import_ttml_clear_failed">Չհաջողվեց մաքրել ներմուծված տեքստերը</string>
   <string name="morphe_music_lyrics_import_ttml_stale">Ֆայլի ներմուծման ընթացքում երգը փոխվել է</string>
@@ -1197,6 +1202,10 @@ Spotify-ի հաշիվն այս կերպ օգտագործելը չի համապա
   <string name="morphe_music_lyrics_transcribe_aligning">Համապատասխանեցում</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Կիրառել համապատասխանեցումը</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Հարցումել QuickLRC տրանսկրիպցիա</string>
+  <string name="morphe_music_lyrics_none_available">Տեքստերը հասանելի չեն</string>
+  <string name="morphe_music_lyrics_instrumental">Ինստրումենտալ</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Ցուցադրել instrumental</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Instrumental տրեկների համար լիրիկայի էջում ցուցադրում է \"Instrumental\" լիրիկայի փոխարեն</string>
   <string name="morphe_music_lyrics_transcribe_working">Տրանսկրիպցիա</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Տրանսկրիպցիան չեղարկվեց</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Միայն YouTube-ից նվագարկվող տրեկները կարող են տրանսկրիբացվել</string>
@@ -1294,7 +1303,8 @@ Lyrics-ները տրամադրվում են երրորդ կողմի ծառայո
 
 Crossfade-ի միացումը փոխում է այս կարգավորումները ձեր փոխարեն: Հավելվածը կվերագործարկվի, երբ դուրս գաք կարգավորումներից։"</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Միացնել</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Արտաքին PoToken պրովայդերը (PotHelper)-ը չի օգտագործվում, երբ միացված է \"Spoof video streams\"-ը</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\"-ը կանջատվի</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Կարգավորել crossfade-ը</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade-ին անհրաժեշտ է \"Spoof video streams\" փաթեթը: Փաթեթավորեք հավելվածը նորից՝ ներառելով այն</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
@@ -1343,6 +1353,59 @@ Crossfade-ի միացումը փոխում է այս կարգավորումնե�
   <string name="morphe_music_smart_loudness_song_boost">Երգի ձայնի ուժեղացում</string>
   <string name="morphe_music_smart_loudness_song_boost_summary">Հարցնում է մինչև ազդանշանի ամպլիտուդի կրկնապատիկը (+6 դԲ): Ավելի բարձր ուժեղացումը կարող էបերել կտրման, հատկապես բարձր տրեկերի դեպքում</string>
   <string name="morphe_music_smart_loudness_song_boost_confirm">Բարձրացնել բոլոր երգերի ձայնը %s%%-ով: Ավելի բարձր ուժեղացումը կարող էបերել կտրման և աղավաղման: Բարձր ձայնը կարող է վնասել ձեր լսողությունը, բարձրախոսները և ականջակալները</string>
+  <string name="morphe_music_show_sound_studio_player_button_title">Ցուցադրել Sound Studio կոճակը</string>
+  <string name="morphe_music_show_sound_studio_player_button_summary">Ցուցադրում է կոճակ նվագարկիչի վերին սահմանակում՝ ձայնը փոխելու համար: Երկար սեղմեք կոճակը՝ էֆեկտներն միացնելու կամ անջատելու համար</string>
+  <string name="morphe_music_sound_studio_title">Ձայնային ստուդիա</string>
+  <string name="morphe_music_sound_studio_effects">Ձայնային էֆեկտներ</string>
+  <string name="morphe_music_sound_studio_effects_summary">Ձեր կարգավորումները պահպանվում են, երբ սա անջատված է</string>
+  <string name="morphe_music_sound_studio_on">Միացված</string>
+  <string name="morphe_music_sound_studio_off">Անջատված</string>
+  <string name="morphe_music_sound_studio_changed">Փոփոխված</string>
+  <string name="morphe_music_sound_studio_percent">%s%%</string>
+  <string name="morphe_music_sound_studio_speed_value">%sx</string>
+  <string name="morphe_music_sound_studio_presets">Նախապես սահմանված</string>
+  <string name="morphe_music_sound_studio_preset_flat">Հարթ</string>
+  <string name="morphe_music_sound_studio_preset_custom">Անհատական</string>
+  <string name="morphe_music_sound_studio_preset_beat_blast">Beat blast</string>
+  <string name="morphe_music_sound_studio_preset_panoramic_360">Պանորամային 360°</string>
+  <string name="morphe_music_sound_studio_preset_hi_fi_live">Hi-Fi live</string>
+  <string name="morphe_music_sound_studio_preset_clear_vocal">Պարզ ձայն</string>
+  <string name="morphe_music_sound_studio_preset_mega_bass">Mega bass</string>
+  <string name="morphe_music_sound_studio_preset_bass_boost">Bass boost</string>
+  <string name="morphe_music_sound_studio_preset_dj_club">DJ club</string>
+  <string name="morphe_music_sound_studio_preset_vinyl">Վինիլ</string>
+  <string name="morphe_music_sound_studio_preset_jazz">Ջազ</string>
+  <string name="morphe_music_sound_studio_preset_pop">Փոփ</string>
+  <string name="morphe_music_sound_studio_preset_rock">Ռոք</string>
+  <string name="morphe_music_sound_studio_preset_crl">CRL</string>
+  <string name="morphe_music_sound_studio_preset_slowed_reverb">Դանդաղեցված + ռեվերբ</string>
+  <string name="morphe_music_sound_studio_preset_nightcore">Nightcore</string>
+  <string name="morphe_music_sound_studio_preset_8d">8D</string>
+  <string name="morphe_music_sound_studio_spatial">Տիեզերք</string>
+  <string name="morphe_music_sound_studio_panoramic">Պանորամային 360°</string>
+  <string name="morphe_music_sound_studio_panoramic_width">Լայնություն</string>
+  <string name="morphe_music_sound_studio_mega_bass">Մեգա բաս</string>
+  <string name="morphe_music_sound_studio_beat_blast">Beat blast (ռիթմն ավելի բարձր է, քան ձայնը)</string>
+  <string name="morphe_music_sound_studio_vocal_clarity">Հստակ ձայն</string>
+  <string name="morphe_music_sound_studio_equalizer">Հավասարիչ</string>
+  <string name="morphe_music_sound_studio_tone">Տոնայնություն</string>
+  <string name="morphe_music_sound_studio_sub_bass">Սուբ-բաս</string>
+  <string name="morphe_music_sound_studio_reverb">Ռևերբ</string>
+  <string name="morphe_music_sound_studio_drive">Տաք դրայվ</string>
+  <string name="morphe_music_sound_studio_speed">Արագություն</string>
+  <string name="morphe_music_sound_studio_speed_pitch">Դանդաղեցված կամ արագացված (տոնայնությունը փոխվում է)</string>
+  <string name="morphe_music_sound_studio_tempo">Տեմպը (բարձրությունը պահպանված է)</string>
+  <string name="morphe_music_sound_studio_8d">8D աուդիո</string>
+  <string name="morphe_music_sound_studio_8d_enabled">Միացնել 8D աուդիոն</string>
+  <string name="morphe_music_sound_studio_8d_summary">Երգը շրջում է գլխի շուրջը: Ավելի լավ է լսել ականջակալներով</string>
+  <string name="morphe_music_sound_studio_8d_round">Գլխի շուրջը</string>
+  <string name="morphe_music_sound_studio_8d_ear_to_ear">Ականջից ականջ</string>
+  <string name="morphe_music_sound_studio_8d_amount">Քանակը</string>
+  <string name="morphe_music_sound_studio_8d_turns">Պտույտները րոպեում</string>
+  <string name="morphe_music_sound_studio_8d_height">Բարձրությունը</string>
+  <string name="morphe_music_sound_studio_8d_room">Սենյակ</string>
+  <string name="morphe_music_sound_studio_8d_bass_center">Պահեք բասը կենտրոնում</string>
+  <string name="morphe_music_sound_studio_8d_reverse">Շրջվեք մյուս կողմը</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">Խելացի ներբեռնումներ</string>
   <string name="morphe_music_smart_downloads_screen_summary">Ավտոմատ կերպով ներբեռնեք այն երգերը, որոնք հաճախ եք լսում</string>
@@ -1599,6 +1662,14 @@ Crossfade-ի միացումը փոխում է այս կարգավորումնե�
   <string name="morphe_music_ask_music_voice">Ձայն</string>
   <string name="morphe_music_ask_music_voice_prompt">Հարցրեք երաժշտության մասին</string>
   <string name="morphe_music_ask_music_voice_unavailable">Ձայնային ներմուծումը հասանելի չէ</string>
+  <string name="morphe_music_ask_music_voice_listening">Լսում եմ…</string>
+  <string name="morphe_music_ask_music_voice_stop">Կանգնեցնել</string>
+  <string name="morphe_music_ask_music_voice_no_match">Չհասկացա: Փորձեք նորից</string>
+  <string name="morphe_music_ask_music_voice_permission">Թույլ տվեք միկրոֆոնի օգտագործումը Ask Music-ի հետ խոսելու համար</string>
+  <string name="morphe_music_ask_music_sound_badge">Ձայնը փոխվել է</string>
+  <string name="morphe_music_ask_music_sound_undo">Հետարկել</string>
+  <string name="morphe_music_ask_music_sound_undone">Ձայնի փոփոխությունները չեղարկվեցին</string>
+  <string name="morphe_music_ask_music_sound_nothing_to_undo">Չկա չեղարկելու բան</string>
   <string name="morphe_music_ask_music_add_image">Ավելացնել պատկեր</string>
   <string name="morphe_music_ask_music_remove_image">Հեռացնել պատկերը</string>
   <string name="morphe_music_ask_music_image_attached">Պատկերը կցված է</string>

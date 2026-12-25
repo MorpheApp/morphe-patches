@@ -38,7 +38,7 @@ import app.morphe.extension.shared.Logger;
  *       records: surface length, surface bytes, reading length, reading bytes
  * </pre>
  */
-public final class WordReadingTable implements AutoCloseable {
+public final class WordReadingTable {
 
     public static final int MAX_WORD_LENGTH = 12;
     static final int MAGIC_OFFSET = 0;
@@ -154,12 +154,6 @@ public final class WordReadingTable implements AutoCloseable {
 
     public int size() {
         return entryCount;
-    }
-
-    @Override
-    public void close() {
-        // A mapping needs no closing: unmapping by hand would throw where the buffer is
-        // still reachable.
     }
 
     /**

@@ -27,6 +27,7 @@ import app.morphe.extension.music.patches.lyrics.LyricsDirectories;
 import app.morphe.extension.music.patches.lyrics.LyricsTestEnv;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
+import app.morphe.extension.music.patches.lyrics.model.Word;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.storage.LyricsCache.BucketStats;
 import app.morphe.extension.music.patches.lyrics.storage.LyricsCache.CacheBucket;
@@ -40,7 +41,11 @@ public class DownloadedLyricsStoreTest {
 
     @Before
     public void cleanDirs() {
-        DownloadedLyricsStore.clear();
+        File[] downloaded = LyricsDirectories.directory(LyricsDirectories.DOWNLOADED).listFiles();
+        assertNotNull(downloaded);
+        for (File file : downloaded) {
+            assertTrue(file.delete());
+        }
         LyricsCache.clear();
     }
 
@@ -80,6 +85,44 @@ public class DownloadedLyricsStoreTest {
         assertFalse(DownloadedLyricsStore.contains("abc12345678"));
         assertNull(DownloadedLyricsStore.load("abc12345678"));
         assertEquals(0, DownloadedLyricsStore.stats().items());
+    }
+
+    @Test
+    public void missingMarkExpiresAndIsNotCountedAsLyrics() {
+        String videoId = "missing0001";
+        assertFalse(DownloadedLyricsStore.isRecentlyMissing(videoId));
+
+        DownloadedLyricsStore.markMissing(videoId);
+        assertTrue(DownloadedLyricsStore.isRecentlyMissing(videoId));
+        assertFalse(DownloadedLyricsStore.contains(videoId));
+        assertEquals(0, DownloadedLyricsStore.stats().items());
+
+        File[] files = LyricsDirectories.directory(LyricsDirectories.DOWNLOADED).listFiles();
+        assertNotNull(files);
+        assertEquals(1, files.length);
+        assertTrue(files[0].setLastModified(System.currentTimeMillis()
+                - DownloadedLyricsStore.MISSING_RETRY_MS - 1000));
+        assertFalse(DownloadedLyricsStore.isRecentlyMissing(videoId));
+
+        DownloadedLyricsStore.markMissing(videoId);
+        assertTrue(DownloadedLyricsStore.isRecentlyMissing(videoId));
+        DownloadedLyricsStore.delete(videoId);
+        assertFalse(DownloadedLyricsStore.isRecentlyMissing(videoId));
+    }
+
+    @Test
+    public void saveClearsMissingMark() {
+        String videoId = "missing0002";
+        DownloadedLyricsStore.markMissing(videoId);
+        assertTrue(DownloadedLyricsStore.isRecentlyMissing(videoId));
+
+        Lyrics lyrics = new Lyrics(
+                List.of(new LyricsLine(1000L, "Offline line")),
+                "LRCLIB", true, null, null, null, null, null, null, "lrc", null, null, null);
+        DownloadedLyricsStore.save(videoId, lyrics);
+
+        assertTrue(DownloadedLyricsStore.contains(videoId));
+        assertFalse(DownloadedLyricsStore.isRecentlyMissing(videoId));
     }
 
     @Test
@@ -153,25 +196,6 @@ public class DownloadedLyricsStoreTest {
     }
 
     @Test
-    public void downloadedClearLeavesStreamingCacheUntouched() {
-        TrackInfo track = new TrackInfo("Keep", "Artist", "", 180);
-        Lyrics cached = new Lyrics(
-                List.of(new LyricsLine(1000L, "Keep me")),
-                "LRCLIB", true, null, null, null, null, null, null, "lrc", null, null, null);
-        LyricsCache.put(track, "LRCLIB", cached, "keepVid0001");
-
-        Lyrics dl = new Lyrics(
-                List.of(new LyricsLine(1000L, "Delete me")),
-                "LRCLIB", true, null, null, null, null, null, null, "lrc", null, null, null);
-        DownloadedLyricsStore.save("delVid00001", dl);
-
-        long freed = DownloadedLyricsStore.clear();
-        assertTrue(freed > 0);
-        assertFalse(DownloadedLyricsStore.contains("delVid00001"));
-        assertNotNull(LyricsCache.get(track, "LRCLIB", "keepVid0001"));
-    }
-
-    @Test
     public void saveTranslationAndSectionsSurviveCacheClearAndDeleteCleansThem() {
         List<LyricsLine> lines = List.of(
                 new LyricsLine(1000L, "Hello world"),
@@ -215,19 +239,21 @@ public class DownloadedLyricsStoreTest {
     }
 
     @Test
-    public void replaceClearsStaleSidecarsAndMatchesLinesDetectsChanges() {
+    public void replaceKeepsAlignedSidecarsAndMatchesLinesDetectsChanges() {
         Lyrics original = new Lyrics(
                 List.of(new LyricsLine(1000L, "Old one"), new LyricsLine(2000L, "Old two")),
                 "LRCLIB", true, null, null, null, null, null, null, "lrc", null, null, null);
         DownloadedLyricsStore.save("wbVid00001", original);
         DownloadedLyricsStore.saveTranslation("wbVid00001", "id", List.of("Lama 1", "Lama 2"));
         DownloadedLyricsStore.saveSections("wbVid00001", List.of("Verse 1", "Verse 1"));
+        DownloadedLyricsStore.saveCardAi("wbVid00001", "keyword", "{\"words\":[]}");
 
         assertTrue(DownloadedLyricsStore.matchesLines("wbVid00001", List.of("Old one", "Old two")));
         assertFalse(DownloadedLyricsStore.matchesLines("wbVid00001", List.of("Old one", "Changed")));
         assertFalse(DownloadedLyricsStore.matchesLines("wbVid00001", List.of("Old one")));
         assertFalse(DownloadedLyricsStore.matchesLines("missingVid", List.of("Old one", "Old two")));
 
+        // Same line count: aligned sidecars and free-form card AI are preserved across a source swap.
         Lyrics replacement = new Lyrics(
                 List.of(new LyricsLine(1000L, "New one"), new LyricsLine(2000L, "New two")),
                 "Musixmatch", true, null, null, null, null, null, null, "lrc", null, null, null);
@@ -236,8 +262,11 @@ public class DownloadedLyricsStoreTest {
         Lyrics loaded = DownloadedLyricsStore.load("wbVid00001");
         assertNotNull(loaded);
         assertEquals("Musixmatch", loaded.providerName());
-        assertNull(loaded.translations());
-        assertNull(DownloadedLyricsStore.loadSections("wbVid00001", 2));
+        assertNotNull(loaded.translations());
+        assertEquals(List.of("Lama 1", "Lama 2"),
+                loaded.translations().get("id").stream().map(LyricsLine::text).toList());
+        assertEquals(List.of("Verse 1", "Verse 1"), DownloadedLyricsStore.loadSections("wbVid00001", 2));
+        assertEquals("{\"words\":[]}", DownloadedLyricsStore.loadCardAi("wbVid00001", "keyword"));
         assertTrue(DownloadedLyricsStore.matchesLines("wbVid00001", List.of("New one", "New two")));
         assertTrue(DownloadedLyricsStore.matchesContent("wbVid00001", replacement));
         assertFalse(DownloadedLyricsStore.matchesContent("wbVid00001", original));
@@ -245,5 +274,137 @@ public class DownloadedLyricsStoreTest {
                 List.of(new LyricsLine(1000L, "New one"), new LyricsLine(2000L, "New two")),
                 "LRCLIB", true, null, null, null, null, null, null, "lrc", null, null, null);
         assertFalse(DownloadedLyricsStore.matchesContent("wbVid00001", sameTextOtherProvider));
+    }
+
+    @Test
+    public void replaceDropsMisalignedSidecars() {
+        Lyrics original = new Lyrics(
+                List.of(new LyricsLine(1000L, "One"), new LyricsLine(2000L, "Two")),
+                "LRCLIB", true, null, null, null, null, null, null, "lrc", null, null, null);
+        DownloadedLyricsStore.save("wbVid00002", original);
+        DownloadedLyricsStore.saveTranslation("wbVid00002", "id", List.of("Satu", "Dua"));
+        DownloadedLyricsStore.saveSections("wbVid00002", List.of("Verse", "Verse"));
+
+        Lyrics replacement = new Lyrics(
+                List.of(new LyricsLine(1000L, "One"),
+                        new LyricsLine(2000L, "Two"),
+                        new LyricsLine(3000L, "Three")),
+                "Musixmatch", true, null, null, null, null, null, null, "lrc", null, null, null);
+        DownloadedLyricsStore.replace("wbVid00002", replacement);
+
+        Lyrics loaded = DownloadedLyricsStore.load("wbVid00002");
+        assertNotNull(loaded);
+        assertNull(loaded.translations());
+        assertNull(DownloadedLyricsStore.loadSections("wbVid00002", 3));
+    }
+
+    @Test
+    public void deleteRemovesEverySidecar() {
+        Lyrics lyrics = new Lyrics(
+                List.of(new LyricsLine(1000L, "One")),
+                "LRCLIB", true, null, null, null, null, null, null, "lrc", null, null, null);
+        DownloadedLyricsStore.save("wbVid00003", lyrics);
+        DownloadedLyricsStore.saveTranslation("wbVid00003", "id", List.of("Satu"));
+        DownloadedLyricsStore.saveSections("wbVid00003", List.of("Verse"));
+        DownloadedLyricsStore.saveCardAi("wbVid00003", "story", "{\"ts\":1}");
+
+        File dir = LyricsDirectories.directory(LyricsDirectories.DOWNLOADED);
+        assertNotNull(dir);
+        assertEquals(1, DownloadedLyricsStore.stats().items());
+        DownloadedLyricsStore.delete("wbVid00003");
+        assertFalse(DownloadedLyricsStore.contains("wbVid00003"));
+        assertNull(DownloadedLyricsStore.loadCardAi("wbVid00003", "story"));
+        File[] remaining = dir.listFiles((d, name) -> name.startsWith("wbVid00003"));
+        assertNotNull(remaining);
+        assertEquals(0, remaining.length);
+    }
+
+    @Test
+    public void cardAiRoundTrip() {
+        // Nothing is kept for a song without saved lyrics.
+        DownloadedLyricsStore.saveCardAi("wbVid00004", "keyword", "{\"words\":[\"a\"]}");
+        assertNull(DownloadedLyricsStore.loadCardAi("wbVid00004", "keyword"));
+
+        DownloadedLyricsStore.save("wbVid00004", new Lyrics(
+                List.of(new LyricsLine(1000L, "One")),
+                "LRCLIB", true, null, null, null, null, null, null, "lrc", null, null, null));
+        DownloadedLyricsStore.saveCardAi("wbVid00004", "keyword", "{\"words\":[\"a\"]}");
+        assertEquals("{\"words\":[\"a\"]}",
+                DownloadedLyricsStore.loadCardAi("wbVid00004", "keyword"));
+        assertNull(DownloadedLyricsStore.loadCardAi("wbVid00004", "story"));
+    }
+
+    @Test
+    public void romanizationIsOnlySavedForTheSameLyrics() {
+        DownloadedLyricsStore.save("wbVid00005", new Lyrics(
+                List.of(new LyricsLine(1000L, "One"), new LyricsLine(2000L, "Two")),
+                "LRCLIB", true, null, null, null, null, null, null, "lrc", null, null, null));
+        List<LyricsLine> romanized = List.of(
+                new LyricsLine(LyricsLine.NO_TIME, "Wan"), new LyricsLine(LyricsLine.NO_TIME, "Tu"));
+
+        DownloadedLyricsStore.saveRomanization("wbVid00005", romanized, List.of("One", "Other"));
+        Lyrics loaded = DownloadedLyricsStore.load("wbVid00005");
+        assertNotNull(loaded);
+        assertNull(loaded.romanization());
+
+        DownloadedLyricsStore.saveRomanization("wbVid00005", romanized, List.of("One", "Two"));
+        loaded = DownloadedLyricsStore.load("wbVid00005");
+        assertNotNull(loaded);
+        assertNotNull(loaded.romanization());
+        assertEquals("Tu", loaded.romanization().get(1).text());
+    }
+
+    private static Lyrics twoLines(String second) {
+        return new Lyrics(List.of(new LyricsLine(1000L, "One"), new LyricsLine(2000L, second)),
+                "LRCLIB", true, null, null, null, null, null, null, "lrc", null, null, null);
+    }
+
+    private static DownloadedLyricsStore.DerivedRomanization romanizedWords() {
+        return new DownloadedLyricsStore.DerivedRomanization(List.of(
+                new LyricsLine(1000L, 1500L, "Wan", List.of(
+                        new Word(1000L, 1500L, "One", "Wan", false, null))),
+                new LyricsLine(2000L, 2500L, "Tu", List.of())),
+                "en", true, false, true, false, "model-1", null);
+    }
+
+    @Test
+    public void derivedStateRoundTrip() {
+        Lyrics lyrics = twoLines("Two");
+        DownloadedLyricsStore.save("wbVid00006", lyrics);
+        DownloadedLyricsStore.saveDerivedTranslation("wbVid00006", lyrics, "es",
+                List.of("Uno", "Dos"), true, false, null);
+        DownloadedLyricsStore.saveDerivedRomanization("wbVid00006", lyrics, romanizedWords());
+
+        Lyrics loaded = DownloadedLyricsStore.load("wbVid00006");
+        assertNotNull(loaded);
+        assertEquals("Dos", loaded.translations().get("es").get(1).text());
+        Word word = loaded.romanization().get(0).words().get(0);
+        assertEquals("Wan", word.romaji());
+        assertEquals(1500L, word.endMs());
+        assertNull(word.ruby());
+
+        DownloadedLyricsStore.DerivedState derived =
+                DownloadedLyricsStore.loadDerivedState("wbVid00006", loaded);
+        assertNotNull(derived);
+        assertTrue(derived.translation().fromGoogle());
+        assertNull(derived.translation().model());
+        assertTrue(derived.romanization().fromAI());
+        assertEquals("model-1", derived.romanization().model());
+        assertNull(derived.romanization().localDictionary());
+    }
+
+    @Test
+    public void derivedStateIsOnlyKeptForTheSameLyrics() {
+        Lyrics lyrics = twoLines("Two");
+        DownloadedLyricsStore.save("wbVid00007", lyrics);
+        DownloadedLyricsStore.saveDerivedRomanization("wbVid00007", twoLines("Other"), romanizedWords());
+        assertNull(DownloadedLyricsStore.loadDerivedState("wbVid00007", lyrics));
+
+        DownloadedLyricsStore.saveDerivedRomanization("wbVid00007", lyrics, romanizedWords());
+        assertNotNull(DownloadedLyricsStore.loadDerivedState("wbVid00007", lyrics));
+
+        DownloadedLyricsStore.replace("wbVid00007", twoLines("Changed"));
+        DownloadedLyricsStore.replace("wbVid00007", lyrics);
+        assertNull(DownloadedLyricsStore.loadDerivedState("wbVid00007", lyrics));
     }
 }

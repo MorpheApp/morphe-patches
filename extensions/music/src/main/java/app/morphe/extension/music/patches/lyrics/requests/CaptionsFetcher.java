@@ -17,7 +17,6 @@ import org.json.JSONObject;
 import java.io.IOException;
 import java.net.HttpURLConnection;
 import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -35,7 +34,6 @@ import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.model.Word;
 import app.morphe.extension.music.patches.lyrics.utils.HtmlEntities;
 import app.morphe.extension.music.settings.Settings;
-import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.utils.AuthUtils;
@@ -43,6 +41,7 @@ import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.spoof.ClientType;
 import app.morphe.extension.shared.spoof.potoken.PoTokenManager;
 import app.morphe.extension.shared.spoof.requests.VisitorIdRequester;
+import app.morphe.extension.shared.utils.HashUtils;
 
 @SuppressWarnings("unused")
 public final class CaptionsFetcher {
@@ -77,13 +76,8 @@ public final class CaptionsFetcher {
     private static final Pattern PARENTHESES_PATTERN = Pattern.compile("\\([^)]*\\)");
     private static volatile String cachedCookies = null;
     private static volatile long cachedCookiesTime = 0;
-    private static volatile String lastFetchedVideoId = null;
 
     private CaptionsFetcher() {
-    }
-
-    public static CaptionsOutcome fetch() {
-        return fetch(false);
     }
 
     /*
@@ -91,9 +85,10 @@ public final class CaptionsFetcher {
      *                   asks for it: the ordinary one already spent its request on the handwritten
      *                   track, and paying for a second one on every lookup would buy a
      *                   candidate the user has to refresh his way to.
+     * @param videoId    the video id the lookup was started for, captured before any background
+     *                   work runs. Null when the lookup had no video id yet.
      */
-    private static CaptionsOutcome fetch(boolean includeAsr) {
-        String videoId = readVideoIdWithRetry();
+    private static CaptionsOutcome fetch(boolean includeAsr, @Nullable String videoId) {
         if (videoId == null || videoId.isEmpty()) {
             return CaptionsOutcome.ALLOW_PROVIDERS;
         }
@@ -139,7 +134,6 @@ public final class CaptionsFetcher {
                                 }
                             }
                         }
-                        lastFetchedVideoId = videoId;
                         return CaptionsOutcome.captions(primaryLyrics, translationLyrics, asrLyrics,
                                 captions.innertubeTrack());
                     }
@@ -148,7 +142,6 @@ public final class CaptionsFetcher {
 
             Lyrics timed = fetchViaTimedtext(videoId, captions.poToken());
             if (timed != null && !timed.isEmpty()) {
-                lastFetchedVideoId = videoId;
                 return CaptionsOutcome.captions(timed, captions.innertubeTrack());
             }
             return allowProviders(captions.innertubeTrack());
@@ -191,7 +184,6 @@ public final class CaptionsFetcher {
                                                 @Nullable TrackInfo innertubeTrack) {
         Lyrics timed = fetchViaTimedtext(videoId, poToken);
         if (timed != null && !timed.isEmpty()) {
-            lastFetchedVideoId = videoId;
             return CaptionsOutcome.captions(timed, innertubeTrack);
         }
         return allowProviders(innertubeTrack);
@@ -199,49 +191,6 @@ public final class CaptionsFetcher {
 
     private static CaptionsOutcome allowProviders(@Nullable TrackInfo innertubeTrack) {
         return new CaptionsOutcome(null, null, null, false, innertubeTrack, null);
-    }
-
-    @Nullable
-    private static String readVideoIdWithRetry() {
-        String videoId = VideoInformation.getVideoId();
-        String previousId = lastFetchedVideoId;
-
-        if (!videoId.isEmpty()) {
-            if (!videoId.equals(previousId)) {
-                return videoId;
-            }
-            for (int i = 0; i < 5; i++) {
-                try {
-                    Thread.sleep(100);
-                } catch (InterruptedException ex) {
-                    Logger.printDebug(() -> "Interrupted waiting for video ID", ex);
-                    Thread.currentThread().interrupt();
-                    break;
-                }
-                videoId = VideoInformation.getVideoId();
-                if (!videoId.isEmpty() && !videoId.equals(previousId)) {
-                    return videoId;
-                }
-            }
-            if (!videoId.isEmpty()) {
-                return videoId;
-            }
-        }
-
-        for (int i = 0; i < 3; i++) {
-            try {
-                Thread.sleep(100);
-            } catch (InterruptedException ex) {
-                Logger.printDebug(() -> "Interrupted retrying video ID", ex);
-                Thread.currentThread().interrupt();
-                break;
-            }
-            videoId = VideoInformation.getVideoId();
-            if (!videoId.isEmpty()) {
-                return videoId;
-            }
-        }
-        return null;
     }
 
     @Nullable
@@ -305,17 +254,23 @@ public final class CaptionsFetcher {
         return -1;
     }
 
+    /**
+     * @return The first array after the index, or an empty array if there is none or it never closes.
+     */
+    private static JSONArray readJsonArray(String json, int from) throws JSONException {
+        final int start = json.indexOf('[', from);
+        final int end = start < 0 ? -1 : endOfJsonArray(json, start);
+        return end < 0 ? new JSONArray() : new JSONArray(json.substring(start, end + 1));
+    }
+
     private static Set<String> extractTranslationLanguages(String json) {
         Set<String> langs = new HashSet<>();
         int idx = json.indexOf("\"translationLanguages\":[");
         if (idx < 0) {
             return langs;
         }
-        int arrStart = json.indexOf('[', idx);
-        int arrEnd = arrStart < 0 ? -1 : endOfJsonArray(json, arrStart);
-        if (arrEnd < 0) return langs;
         try {
-            JSONArray arr = new JSONArray(json.substring(arrStart, arrEnd + 1));
+            JSONArray arr = readJsonArray(json, idx);
             for (int i = 0; i < arr.length(); i++) {
                 JSONObject obj = arr.getJSONObject(i);
                 String langCode = obj.optString("languageCode", "");
@@ -382,6 +337,18 @@ public final class CaptionsFetcher {
         return null;
     }
 
+    /** The first of the keys that has a value after {@code start}. */
+    @Nullable
+    private static String firstJsonString(String json, int start, String... keys) {
+        for (String key : keys) {
+            String value = extractJsonString(json, start, key);
+            if (value != null && !value.isEmpty()) {
+                return value;
+            }
+        }
+        return null;
+    }
+
     @Nullable
     private static String extractVideoLanguageCode(String json) {
         final int vdIdx = json.indexOf("\"videoDetails\":{");
@@ -390,22 +357,7 @@ public final class CaptionsFetcher {
         }
         final int vdStart = vdIdx + "\"videoDetails\":".length();
 
-        String lang = extractJsonString(json, vdStart, "languageCode");
-        if (lang != null && !lang.isEmpty()) {
-            return lang;
-        }
-
-        lang = extractJsonString(json, vdStart, "primaryLanguage");
-        if (lang != null && !lang.isEmpty()) {
-            return lang;
-        }
-
-        lang = extractJsonString(json, vdStart, "language");
-        if (lang != null && !lang.isEmpty()) {
-            return lang;
-        }
-
-        return null;
+        return firstJsonString(json, vdStart, "languageCode", "primaryLanguage", "language");
     }
 
     @Nullable
@@ -415,15 +367,7 @@ public final class CaptionsFetcher {
             return null;
         }
         final int mfStart = mfIdx + "\"playerMicroformatRenderer\":".length();
-        String lang = extractJsonString(json, mfStart, "language");
-        if (lang != null && !lang.isEmpty()) {
-            return lang;
-        }
-        lang = extractJsonString(json, mfStart, "lang");
-        if (lang != null && !lang.isEmpty()) {
-            return lang;
-        }
-        return null;
+        return firstJsonString(json, mfStart, "language", "lang");
     }
 
     @Nullable
@@ -571,11 +515,7 @@ public final class CaptionsFetcher {
     private static List<CaptionTrack> extractCaptionTracks(String json, int tracksIdx) {
         List<CaptionTrack> tracks = new ArrayList<>();
         try {
-            final int arrStart = json.indexOf('[', tracksIdx);
-            final int arrEnd = arrStart < 0 ? -1 : endOfJsonArray(json, arrStart);
-            if (arrEnd < 0) return tracks;
-
-            JSONArray arr = new JSONArray(json.substring(arrStart, arrEnd + 1));
+            JSONArray arr = readJsonArray(json, tracksIdx);
             for (int i = 0; i < arr.length(); i++) {
                 JSONObject obj = arr.getJSONObject(i);
 
@@ -793,20 +733,7 @@ public final class CaptionsFetcher {
 
         final long timestamp = System.currentTimeMillis() / 1000;
         String input = timestamp + " " + sapisid + " https://www.youtube.com";
-        try {
-            MessageDigest md = MessageDigest.getInstance("SHA-1");
-            byte[] hash = md.digest(input.getBytes(StandardCharsets.UTF_8));
-            StringBuilder hex = new StringBuilder(hash.length * 2);
-            for (byte b : hash) {
-                // Must not use the locale of the device, whose digits are not ASCII for some
-                // languages, and the hash would then be rejected.
-                hex.append(String.format(Locale.US, "%02x", b));
-            }
-            return "SAPISIDHASH " + timestamp + "_" + hex;
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "Could not compute SAPISIDHASH", ex);
-            return null;
-        }
+        return "SAPISIDHASH " + timestamp + "_" + HashUtils.hashHex(HashUtils.SHA_1, input);
     }
 
     @Nullable
@@ -850,22 +777,13 @@ public final class CaptionsFetcher {
 
     public static boolean validateYouTubeCookies(String cookies) {
         if (cookies == null || cookies.trim().isEmpty()) return false;
-        final String normalized = normalizeCookies(cookies);
+        String normalized = normalizeCookies(cookies);
         if (!hasRequiredCookieKeys(normalized)) {
             Logger.printDebug(() -> "YouTube cookies are missing required keys");
             return false;
         }
         try {
-            JSONObject body = new JSONObject();
-            JSONObject client = new JSONObject();
-            client.put("clientName", "WEB");
-            client.put("clientVersion", "2.20250101.00.00");
-            client.put("hl", "en");
-            client.put("gl", "US");
-            JSONObject context = new JSONObject();
-            context.put("client", client);
-            body.put("context", context);
-            body.put("videoId", "dQw4w9WgXcQ");
+            JSONObject body = createPlayerRequestBody("dQw4w9WgXcQ");
 
             String json = null;
             for (int attempt = 1; attempt <= 2 && json == null; attempt++) {
@@ -903,25 +821,22 @@ public final class CaptionsFetcher {
     }
 
     private static String buildPlayerRequestBody(String videoId) throws JSONException {
-        JSONObject client = new JSONObject();
-        client.put("clientName", "WEB");
-        client.put("clientVersion", "2.20250101.00.00");
-        client.put("hl", "en");
-        client.put("gl", "US");
+        return createPlayerRequestBody(videoId)
+                .put("captionParams", new JSONObject().put("captionsEnabled", true))
+                .put("contentCheckOk", true)
+                .put("racyCheckOk", true)
+                .toString();
+    }
 
-        JSONObject context = new JSONObject();
-        context.put("client", client);
-
-        JSONObject captionParams = new JSONObject();
-        captionParams.put("captionsEnabled", true);
-
-        JSONObject body = new JSONObject();
-        body.put("context", context);
-        body.put("videoId", videoId);
-        body.put("captionParams", captionParams);
-        body.put("contentCheckOk", true);
-        body.put("racyCheckOk", true);
-        return body.toString();
+    private static JSONObject createPlayerRequestBody(String videoId) throws JSONException {
+        JSONObject client = new JSONObject()
+                .put("clientName", "WEB")
+                .put("clientVersion", "2.20250101.00.00")
+                .put("hl", "en")
+                .put("gl", "US");
+        return new JSONObject()
+                .put("context", new JSONObject().put("client", client))
+                .put("videoId", videoId);
     }
 
     @Nullable
@@ -1034,13 +949,10 @@ public final class CaptionsFetcher {
         long eventEndMs = startTimeMs + event.optLong("dDurationMs", 0);
         for (int k = 0; k < total - 1; k++) {
             Word word = words.get(k);
-            words.set(k, new Word(word.startMs(), words.get(k + 1).startMs(), word.text(),
-                    word.romaji(), word.endsWithSpace(), word.ruby()));
+            words.set(k, word.withEndMs(words.get(k + 1).startMs()));
         }
         Word last = words.get(total - 1);
-        words.set(total - 1, new Word(last.startMs(),
-                Math.max(eventEndMs, last.startMs()), last.text(),
-                last.romaji(), last.endsWithSpace(), last.ruby()));
+        words.set(total - 1, last.withEndMs(Math.max(eventEndMs, last.startMs())));
         return words;
     }
 
@@ -1057,11 +969,7 @@ public final class CaptionsFetcher {
                 conn.setRequestProperty("Cookie", cookies);
             }
 
-            for (Map.Entry<String, String> entry : AuthUtils.getRequestHeader().entrySet()) {
-                if (!entry.getValue().isEmpty()) {
-                    conn.setRequestProperty(entry.getKey(), entry.getValue());
-                }
-            }
+            Requester.setHeaders(conn, AuthUtils.getRequestHeader());
 
             final int responseCode = conn.getResponseCode();
             if (responseCode != 200) {
@@ -1146,7 +1054,13 @@ public final class CaptionsFetcher {
         @Override
         @Nullable
         public FetchResult fetch(TrackInfo track) {
-            CaptionsOutcome outcome = CaptionsFetcher.fetch();
+            return fetch(track, RequestContext.none());
+        }
+
+        @Override
+        @Nullable
+        public FetchResult fetch(TrackInfo track, RequestContext context) {
+            CaptionsOutcome outcome = CaptionsFetcher.fetch(false, context.videoId());
 
             if (outcome.errorReason != null) {
                 return null;
@@ -1183,7 +1097,12 @@ public final class CaptionsFetcher {
 
         @Override
         public List<Lyrics.ScoredLyrics> fetchCandidates(TrackInfo track) {
-            CaptionsOutcome outcome = CaptionsFetcher.fetch(true);
+            return fetchCandidates(track, RequestContext.none());
+        }
+
+        @Override
+        public List<Lyrics.ScoredLyrics> fetchCandidates(TrackInfo track, RequestContext context) {
+            CaptionsOutcome outcome = CaptionsFetcher.fetch(true, context.videoId());
             List<Lyrics.ScoredLyrics> candidates = new ArrayList<>(2);
             if (outcome.errorReason == null) {
                 if (outcome.lyrics != null && !outcome.lyrics.isEmpty()) {

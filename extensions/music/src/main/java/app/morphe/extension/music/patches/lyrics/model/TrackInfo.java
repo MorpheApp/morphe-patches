@@ -20,6 +20,11 @@ import java.util.Objects;
  */
 public record TrackInfo(String title, String artist, String album, int durationSeconds) {
 
+    /** Whether both are known, which most providers need for a search. */
+    public boolean hasTitleAndArtist() {
+        return title != null && !title.isEmpty() && artist != null && !artist.isEmpty();
+    }
+
     /** Cache key. Duration left out so correcting it alone still hits the cache. */
     public String cacheKey() {
         return artist.toLowerCase(Locale.ROOT) + " " + title.toLowerCase(Locale.ROOT);

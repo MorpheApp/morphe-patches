@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
+import app.morphe.extension.music.patches.lyrics.ui.LyricsTextUtils;
 import app.morphe.extension.music.patches.lyrics.utils.CharactersConverter;
 
 /** Final, display-only lyric cleanup, including an old-to-new UTF-16 offset map. */
@@ -62,8 +63,8 @@ public final class LyricsTextFormatter {
      * two writing systems as the last step, so the returned offset table still maps the original.
      */
     public static Result format(String input, boolean capitalize, boolean strip, int hanMode) {
-        final String text = input == null ? "" : input;
-        final boolean[] remove = new boolean[text.length()];
+        String text = input == null ? "" : input;
+        boolean[] remove = new boolean[text.length()];
         if (strip) {
             int lineStart = 0;
             while (lineStart <= text.length()) {
@@ -72,8 +73,7 @@ public final class LyricsTextFormatter {
                 for (int at = end; at > lineStart; ) {
                     final int cp = text.codePointBefore(at);
                     final int start = at - Character.charCount(cp);
-                    if (!isPunctuation(cp) && !Character.isWhitespace(cp)
-                            && !Character.isSpaceChar(cp)) break;
+                    if (!isPunctuation(cp) && !LyricsTextUtils.isWhitespace(cp)) break;
                     if (isRedundant(cp) && !isEllipsisDot(text, start, at, cp)) {
                         for (int i = start; i < at; i++) remove[i] = true;
                     }
@@ -83,15 +83,15 @@ public final class LyricsTextFormatter {
                 lineStart = end + 1;
             }
         }
-        final StringBuilder out = new StringBuilder(text.length());
-        final int[] offsets = new int[text.length() + 1];
-        final boolean[] skipFirstCase = new boolean[text.length()];
-        final boolean[] forceUpper = new boolean[text.length()];
+        StringBuilder out = new StringBuilder(text.length());
+        int[] offsets = new int[text.length() + 1];
+        boolean[] skipFirstCase = new boolean[text.length()];
+        boolean[] forceUpper = new boolean[text.length()];
         if (capitalize) {
-            final List<int[]> tokens = tokens(text);
+            List<int[]> tokens = tokens(text);
             boolean english = false;
             for (int[] token : tokens) {
-                final String key = tokenKey(text.substring(token[0], token[1]));
+                String key = tokenKey(text.substring(token[0], token[1]));
                 if (I_CONTRACTIONS.contains(key) || ENGLISH_CUES.contains(key)) {
                     english = true;
                     break;
@@ -100,8 +100,8 @@ public final class LyricsTextFormatter {
             for (int[] token : tokens) {
                 final int at = token[0];
                 final int tokenEnd = token[1];
-                final String word = text.substring(at, tokenEnd);
-                final String key = tokenKey(word);
+                String word = text.substring(at, tokenEnd);
+                String key = tokenKey(word);
                 if (KEEP_LOWERCASE.contains(key) || isMixedCase(word)) {
                     for (int i = at; i < tokenEnd; i++) skipFirstCase[i] = true;
                 } else if (UPPERCASE_TOKENS.contains(key)) {
@@ -117,7 +117,7 @@ public final class LyricsTextFormatter {
             final int end = at + Character.charCount(cp);
             for (int i = at; i < end; i++) offsets[i] = out.length();
             if (!remove[at]) {
-                final String own = hanMode == HAN_NONE || !isHan(cp)
+                String own = hanMode == HAN_NONE || !isHan(cp)
                         ? text.substring(at, end)
                         : hanMode == HAN_TRADITIONAL
                           ? CharactersConverter.toTraditional(text.substring(at, end))
@@ -143,7 +143,7 @@ public final class LyricsTextFormatter {
 
     /** The start and end of each word that begins with a letter. */
     private static List<int[]> tokens(String text) {
-        final List<int[]> tokens = new ArrayList<>();
+        List<int[]> tokens = new ArrayList<>();
         for (int at = 0; at < text.length(); ) {
             final int cp = text.codePointAt(at);
             if (Character.isLetter(cp) && (at == 0 || !isTokenChar(text.codePointBefore(at)))) {
@@ -217,7 +217,7 @@ public final class LyricsTextFormatter {
     private static boolean isRedundant(int cp) {
         if (Character.getType(cp) != Character.OTHER_PUNCTUATION
                 || Character.isMirrored(cp) || cp == '\'' || cp == '"') return false;
-        final String name = Character.getName(cp);
+        String name = Character.getName(cp);
         if (name == null || name.contains("QUESTION") || name.contains("EXCLAMATION")
                 || name.contains("INTERROBANG") || name.contains("ELLIPSIS")
                 || name.contains("QUOTATION") || name.contains("APOSTROPHE")) return false;
@@ -227,10 +227,41 @@ public final class LyricsTextFormatter {
     }
 
     private static boolean isEllipsisDot(String text, int start, int end, int cp) {
-        final String name = Character.getName(cp);
+        String name = Character.getName(cp);
         if (cp != 0x2024 && (name == null || !name.contains("FULL STOP"))) return false;
         return (start > 0 && text.codePointBefore(start) == cp)
                 || (end < text.length() && text.codePointAt(end) == cp);
+    }
+
+    /**
+     * Formats the words of a line as one text, so the syllables of a word are not taken for words
+     * of their own.
+     *
+     * @return The trimmed text of each word.
+     */
+    public static List<String> formatWords(List<Word> words, boolean capitalize, int hanMode) {
+        List<String> texts = new ArrayList<>(words.size());
+        for (Word word : words) {
+            String text = word.text() == null ? "" : word.text();
+            texts.add(word.endsWithSpace() ? text + ' ' : text);
+        }
+        return formatParts(texts, capitalize, hanMode);
+    }
+
+    /**
+     * Same as {@link #formatWords}, for parts that contain the spaces between them.
+     */
+    public static List<String> formatParts(List<String> parts, boolean capitalize, int hanMode) {
+        Result formatted = format(String.join("", parts), capitalize, false, hanMode);
+        List<String> result = new ArrayList<>(parts.size());
+        int start = 0;
+        for (String part : parts) {
+            final int end = start + part.length();
+            result.add(formatted.text().substring(
+                    formatted.offset(start), formatted.offset(end)).trim());
+            start = end;
+        }
+        return result;
     }
 
     public record Result(String text, int[] offsets) {

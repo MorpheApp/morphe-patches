@@ -81,6 +81,14 @@ public final class RenderNextFilterPatch {
         return renderNextCheckFiltered.get();
     }
 
+    /**
+     * @return If the element is styled with CSS. If a filter matches such an element it is removed,
+     *         and not drawn with Litho, see {@link #getRenderNextElement(byte[])}.
+     */
+    public static boolean isStyledWithCss(byte[] element) {
+        return STYLE_SHEET.check(element).isFiltered() && CLASS_PROPERTIES.check(element).isFiltered();
+    }
+
     private static byte[] getCheckedRenderNextElement(byte[] element) {
         try {
             ContextInterface context = RenderNextElementsPatch.getElementContext(element);
@@ -99,7 +107,7 @@ public final class RenderNextFilterPatch {
 
             if (LithoFilterPatch.identifierSearchTree.matches(identifier, parameter)
                     || LithoFilterPatch.pathSearchTree.matches(pathBuilder, parameter)) {
-                if (STYLE_SHEET.check(element).isFiltered() && CLASS_PROPERTIES.check(element).isFiltered()) {
+                if (isStyledWithCss(element)) {
                     if (RenderNextElementsPatch.isUnknownValueRead(context)
                             || !ElementProtoParserPatch.hideCheckedElement(element)) {
                         Logger.printDebug(() -> "Not hiding element styled with CSS: " + identifier);
@@ -110,6 +118,13 @@ public final class RenderNextFilterPatch {
                 }
 
                 Logger.printDebug(() -> "Drawing filtered element with Litho: " + identifier);
+                return LithoFilterPatch.EMPTY_BYTE_ARRAY;
+            }
+
+            // An element styled with CSS is never drawn with Litho, see above.
+            if (BaseCustomFilter.canFilterNestedComponent(pathBuilder, element)
+                    && !isStyledWithCss(element)) {
+                Logger.printDebug(() -> "Drawing element with Litho for the custom filters: " + identifier);
                 return LithoFilterPatch.EMPTY_BYTE_ARRAY;
             }
         } catch (Exception ex) {

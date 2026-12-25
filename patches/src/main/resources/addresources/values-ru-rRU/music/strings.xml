@@ -584,6 +584,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_listenbrainz_api_url_summary">Адрес API ListenBrainz. Измените его, чтобы использовать совместимый с ListenBrainz сервер с собственным хостингом, например Maloja или Koito. Пример: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">Добавить понравившиеся треки в Last.fm</string>
   <string name="morphe_music_lastfm_love_on_like_summary">Автоматически отмечать треки как любимые в Last.fm, когда вы ставите им \"Нравится\" в YouTube Music (и снимать отметку, когда убираете \"Нравится\" или ставите \"Не нравится\")</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm: отметить треки как «Понравившиеся» через это приложение больше нельзя. Скробблинг по-прежнему работает</string>
   <string name="morphe_music_lastfm_token_title">Аккаунт Last.fm</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">Вы вошли в систему как %s. Нажмите, чтобы управлять аккаунтом</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">Введите свои учетные данные Last.fm для входа</string>
@@ -627,6 +628,10 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Удалять трек из профиля, когда воспроизведение приостановлено</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">Очистка метаданных</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Удалять лишнее, например, \"Official Video\", \"Remastered\" и \"- Topic\"</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Показывать анимированное оформление</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Показывать анимированное оформление песни, если включено анимированное оформление, или короткое анимированное превью, если воспроизводится видео
+
+Требуется вход в аккаунт Discord"</string>
   <string name="morphe_discord_rpc_show_album_title">Показывать название альбома</string>
   <string name="morphe_discord_rpc_show_album_summary">Показывать название альбома вместе с обложкой</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Показывать кнопку, открывающую трек в YouTube Music</string>
@@ -789,15 +794,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">Временные смещения очищены</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Удалить весь кэш данных о текстах песен на этом устройстве: %1$s МБ (элементов: %2$s)?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Автозагрузка текстов песен при скачивании</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Сохранять тексты песен отдельно для скачанных песен и плейлистов, а также удалять их при удалении загрузки</string>
-  <string name="morphe_music_lyrics_auto_translate_downloads_title">Автоперевод скачанных текстов песен</string>
-  <string name="morphe_music_lyrics_auto_translate_downloads_summary">Использовать кэшированные переводы или загружать новые при скачивании песен и плейлистов</string>
-  <string name="morphe_music_lyrics_download_translation_source_title">Скачать источник перевода</string>
-  <string name="morphe_music_lyrics_download_translation_source_entry_follow">Следовать приоритету перевода</string>
-  <string name="morphe_music_lyrics_cache_downloaded_category_title">Скачанные тексты песен</string>
-  <string name="morphe_music_lyrics_cache_clear_downloaded_title">Очистить скачанные тексты песен</string>
-  <string name="morphe_music_lyrics_cache_downloaded_summary">%1$s МБ (треков: %2$s)</string>
-  <string name="morphe_music_lyrics_cache_confirm_downloaded">Удалить %1$s МБ (тексты %2$s песен), сохраненные для загруженных треков? Ваши аудиозагрузки не будут удалены.</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Сохранять тексты песен отдельно для загруженных песен и плейлистов, включая существующие загрузки, удалять их при удалении загрузки и добавлять их к экспортированным аудиофайлам</string>
   <string name="morphe_music_lyrics_download_notif_title">Офлайн-тексты песен</string>
   <string name="morphe_music_lyrics_download_notif_finding">Поиск песен для офлайн-текстов...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Сохранение офлайн-текстов (%1$s/%2$s)...</string>
@@ -876,7 +873,15 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_show_section_title">Показывать теги секций</string>
   <string name="morphe_music_lyrics_show_section_summary">Помечать каждую новую секцию текста песни небольшим тегом, например, \"Куплет\" или \"Припев\"</string>
   <string name="morphe_music_lyrics_show_copy_button_title">Показать кнопку копирования</string>
-  <string name="morphe_music_lyrics_show_copy_button_summary">Нажмите, чтобы скопировать отображаемый текст песни, или удерживайте для сохранения исходного файла и файла TTML</string>
+  <string name="morphe_music_lyrics_show_copy_button_summary">Нажмите, чтобы скопировать отображаемый текст, или удерживайте для сохранения файлов с текстами</string>
+  <string name="morphe_music_lyrics_save_format_title">Сохранить файлы с текстами</string>
+  <string name="morphe_music_lyrics_save_format_summary">Длительное нажатие кнопки «Копировать» сохраняет: %s</string>
+  <string name="morphe_music_lyrics_save_format_source">Только оригинальный файл</string>
+  <string name="morphe_music_lyrics_save_format_ttml">Оригинал + TTML (с переводами, романизацией и авторами)</string>
+  <string name="morphe_music_lyrics_save_format_lrc">Оригинал + LRC (только оригинальный текст и тайминги)</string>
+  <string name="morphe_music_lyrics_save_format_all">Оригинал + TTML + LRC</string>
+  <string name="morphe_music_lyrics_save_lrc_title">Сохранить как LRC-файл</string>
+  <string name="morphe_music_lyrics_save_lrc_summary">Длительное нажатие кнопки «Копировать» сохраняет LRC-файл вместо TTML-файла. LRC-файлы содержат только оригинальный текст песен, без переводов или романизации</string>
   <string name="morphe_music_lyrics_long_press_share_mode_title">Удерживайте, чтобы выделить текст</string>
   <string name="morphe_music_lyrics_long_press_share_mode_summary">Удерживайте строку текста песни, чтобы выбрать от 1 до 5 строк для отправки вместо копирования слова или строки</string>
   <string name="morphe_music_lyrics_show_translate_button_title">Показать кнопку перевода</string>
@@ -1002,9 +1007,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_search_empty">Введите название песни и исполнителя</string>
   <string name="morphe_music_lyrics_search_google">Поиск в Google</string>
   <string name="morphe_music_lyrics_search_no_providers">Ни один из включённых провайдеров не может искать другие песни</string>
-  <string name="morphe_music_lyrics_import_ttml">Импортировать файл TTML</string>
+  <string name="morphe_music_lyrics_import_ttml">Импортировать LRC или TTML файл</string>
   <string name="morphe_music_lyrics_import_ttml_success">Текст песни импортирован из файла</string>
-  <string name="morphe_music_lyrics_import_ttml_invalid">В файле отсутствует текст песни в формате TTML</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">В файле нет текста песен</string>
   <string name="morphe_music_lyrics_import_ttml_cleared">Импортированные тексты песен удалены</string>
   <string name="morphe_music_lyrics_import_ttml_clear_failed">Не удалось удалить импортированные тексты песен</string>
   <string name="morphe_music_lyrics_import_ttml_stale">Во время импорта файла песня изменилась</string>
@@ -1197,6 +1202,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">Выравнивается</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Применить выравнивание</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Запросить расшифровку в QuickLRC</string>
+  <string name="morphe_music_lyrics_none_available">Тексты песен недоступны</string>
+  <string name="morphe_music_lyrics_instrumental">Инструментальная композиция</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Показывать «Инструментал»</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Отображает надпись \"Инструментал\" на странице с текстом для инструментальных треков вместо текста песни</string>
   <string name="morphe_music_lyrics_transcribe_working">Транскрибируется</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Расшифровка отменена</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Можно транскрибировать только треки, воспроизводимые с YouTube</string>
@@ -1294,7 +1303,8 @@ Second \"item\" text"</string>
 
 Включение плавного перехода изменит эти настройки за вас. Приложение перезапустится, когда вы выйдете из настроек."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Включить</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Внешний поставщик PoToken (PotHelper) не используется, когда включена \"Подмена видеопотоков\"</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Спуфинг потока Morphe MicroG\" будет отключен</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Настройка плавного перехода</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Для плавного перехода нужен патч \"Spoof video streams\". Пропатчите приложение заново, включив его</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
@@ -1343,6 +1353,59 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_loudness_song_boost">Усиление громкости песен</string>
   <string name="morphe_music_smart_loudness_song_boost_summary">Увеличивает амплитуду сигнала до двух раз (+6 дБ). Более высокий коэффициент усиления может привести к клиппингу, особенно в громких треках</string>
   <string name="morphe_music_smart_loudness_song_boost_confirm">Увеличить громкость всех песен на %s%%? Более высокий коэффициент усиления может привести к клиппингу и искажениям. Высокий уровень громкости может повредить ваш слух, динамики и наушники</string>
+  <string name="morphe_music_show_sound_studio_player_button_title">Показать кнопку Sound Studio</string>
+  <string name="morphe_music_show_sound_studio_player_button_summary">Показывает кнопку в верхней панели плеера для изменения звука. Удерживайте кнопку, чтобы включить или выключить эффекты</string>
+  <string name="morphe_music_sound_studio_title">Звуковая студия</string>
+  <string name="morphe_music_sound_studio_effects">Звуковые эффекты</string>
+  <string name="morphe_music_sound_studio_effects_summary">Ваши настройки сохраняются, пока эта функция выключена</string>
+  <string name="morphe_music_sound_studio_on">Включено</string>
+  <string name="morphe_music_sound_studio_off">Выключено</string>
+  <string name="morphe_music_sound_studio_changed">Изменено</string>
+  <string name="morphe_music_sound_studio_percent">%s%%</string>
+  <string name="morphe_music_sound_studio_speed_value">%sx</string>
+  <string name="morphe_music_sound_studio_presets">Пресет</string>
+  <string name="morphe_music_sound_studio_preset_flat">Плоский</string>
+  <string name="morphe_music_sound_studio_preset_custom">Свой</string>
+  <string name="morphe_music_sound_studio_preset_beat_blast">Бит-бласт</string>
+  <string name="morphe_music_sound_studio_preset_panoramic_360">Панорамный 360°</string>
+  <string name="morphe_music_sound_studio_preset_hi_fi_live">Hi-Fi live</string>
+  <string name="morphe_music_sound_studio_preset_clear_vocal">Чистый вокал</string>
+  <string name="morphe_music_sound_studio_preset_mega_bass">Мега-бас</string>
+  <string name="morphe_music_sound_studio_preset_bass_boost">Усиление баса</string>
+  <string name="morphe_music_sound_studio_preset_dj_club">DJ-клуб</string>
+  <string name="morphe_music_sound_studio_preset_vinyl">Винил</string>
+  <string name="morphe_music_sound_studio_preset_jazz">Джаз</string>
+  <string name="morphe_music_sound_studio_preset_pop">Поп</string>
+  <string name="morphe_music_sound_studio_preset_rock">Рок</string>
+  <string name="morphe_music_sound_studio_preset_crl">CRL</string>
+  <string name="morphe_music_sound_studio_preset_slowed_reverb">Slowed + reverb</string>
+  <string name="morphe_music_sound_studio_preset_nightcore">Nightcore</string>
+  <string name="morphe_music_sound_studio_preset_8d">8D</string>
+  <string name="morphe_music_sound_studio_spatial">Космос</string>
+  <string name="morphe_music_sound_studio_panoramic">Панорама 360°</string>
+  <string name="morphe_music_sound_studio_panoramic_width">Ширина</string>
+  <string name="morphe_music_sound_studio_mega_bass">Мега-бас</string>
+  <string name="morphe_music_sound_studio_beat_blast">Beat blast (бит громче вокала)</string>
+  <string name="morphe_music_sound_studio_vocal_clarity">Чистота вокала</string>
+  <string name="morphe_music_sound_studio_equalizer">Эквалайзер</string>
+  <string name="morphe_music_sound_studio_tone">Тон</string>
+  <string name="morphe_music_sound_studio_sub_bass">Саб-бас</string>
+  <string name="morphe_music_sound_studio_reverb">Реверберация</string>
+  <string name="morphe_music_sound_studio_drive">Теплый драйв</string>
+  <string name="morphe_music_sound_studio_speed">Скорость</string>
+  <string name="morphe_music_sound_studio_speed_pitch">Замедление или ускорение (с изменением высоты тона)</string>
+  <string name="morphe_music_sound_studio_tempo">Темп (без изменения высоты тона)</string>
+  <string name="morphe_music_sound_studio_8d">8D аудио</string>
+  <string name="morphe_music_sound_studio_8d_enabled">Включить 8D аудио</string>
+  <string name="morphe_music_sound_studio_8d_summary">Песня вращается вокруг вашей головы. Лучше всего слушать в наушниках</string>
+  <string name="morphe_music_sound_studio_8d_round">Вокруг головы</string>
+  <string name="morphe_music_sound_studio_8d_ear_to_ear">От уха к уху</string>
+  <string name="morphe_music_sound_studio_8d_amount">Количество</string>
+  <string name="morphe_music_sound_studio_8d_turns">Оборотов в минуту</string>
+  <string name="morphe_music_sound_studio_8d_height">Высота</string>
+  <string name="morphe_music_sound_studio_8d_room">Комната</string>
+  <string name="morphe_music_sound_studio_8d_bass_center">Оставить бас по центру</string>
+  <string name="morphe_music_sound_studio_8d_reverse">Сменить направление</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">Умные загрузки</string>
   <string name="morphe_music_smart_downloads_screen_summary">Автоматически загружайте песни, которые вы часто слушаете</string>
@@ -1599,6 +1662,14 @@ Second \"item\" text"</string>
   <string name="morphe_music_ask_music_voice">Голос</string>
   <string name="morphe_music_ask_music_voice_prompt">Спросить о музыке</string>
   <string name="morphe_music_ask_music_voice_unavailable">Голосовой ввод недоступен</string>
+  <string name="morphe_music_ask_music_voice_listening">Слушаю…</string>
+  <string name="morphe_music_ask_music_voice_stop">Остановить</string>
+  <string name="morphe_music_ask_music_voice_no_match">Не расслышал. Попробуйте еще раз</string>
+  <string name="morphe_music_ask_music_voice_permission">Разрешите доступ к микрофону для Ask Music</string>
+  <string name="morphe_music_ask_music_sound_badge">Звук изменен</string>
+  <string name="morphe_music_ask_music_sound_undo">Отменить</string>
+  <string name="morphe_music_ask_music_sound_undone">Изменения звука отменены</string>
+  <string name="morphe_music_ask_music_sound_nothing_to_undo">Нечего отменять</string>
   <string name="morphe_music_ask_music_add_image">Добавить изображение</string>
   <string name="morphe_music_ask_music_remove_image">Удалить изображение</string>
   <string name="morphe_music_ask_music_image_attached">Изображение прикреплено</string>

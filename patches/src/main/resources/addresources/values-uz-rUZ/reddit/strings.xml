@@ -377,6 +377,9 @@ Second \"item\" text"</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
   <string name="morphe_hide_people_also_search_for_section_title">\"Odamlar shuningdek qidiradilar\" bo\"limini yashirish</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Qidiruv natijalaridan \"Odamlar shuningdek qidiradilar\" bo\"limini yashiradi</string>
+  <!-- layout.pinnedposts.hidePinnedPostsPatch -->
+  <string name="morphe_hide_pinned_posts_title">Qadalgan postlarni yashirish</string>
+  <string name="morphe_hide_pinned_posts_summary">Subreddit lentalaridagi qadalgan postlarni yashiradi</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">Video ijro tezligi</string>
   <string name="morphe_video_playback_speed_controls_summary">To\'liq ekranli video pleyerga Reddit\'ning ijro tezligi boshqaruvlarini (0.5x dan 2x gacha) qo\'shadi</string>
@@ -401,6 +404,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_feed_post_subreddit_icon_summary">Lentalardagi postlarning sarlavhasida subreddit belgisini yashiradi</string>
   <string name="morphe_hide_feed_post_mod_badge_title">Lentalarda mod belgilarini yashirish</string>
   <string name="morphe_hide_feed_post_mod_badge_summary">Lentalardagi postlarning sarlavhasida moderator va admin belgilarini yashiradi</string>
+  <string name="morphe_hide_feed_post_menu_button_title">Lentalarda menyu tugmalarini yashirish</string>
+  <string name="morphe_hide_feed_post_menu_button_summary">Lentalardagi postlarning menyu tugmasini (uch nuqta) yashiradi. Ochilgan postlarda menyu tugmasi ko\'rinishicha qoladi</string>
   <string name="morphe_hide_feed_post_header_title">Subreddit lentalarida post sarlavhasini yashirish</string>
   <string name="morphe_hide_feed_post_header_summary">Subreddit lentalaridagi kabi muallifi ko\'rsatilgan postlarning, jumladan menyu tugmasi bilan birga, butun sarlavhasini yashiradi</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
@@ -454,6 +459,9 @@ Second \"item\" text"</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Skrinshot olinganda paydo bo\'ladigan oynani o\'chirish</string>
   <string name="morphe_disable_screenshot_popup_summary">Skrinshot qilinganda paydo bo\'ladigan oynani o\'chirib qo\'yish</string>
+  <!-- layout.search.hideSearchBarLogoPatch -->
+  <string name="morphe_hide_search_bar_logo_title">Qidiruv satri logosini yashirish</string>
+  <string name="morphe_hide_search_bar_logo_summary">Qidiruv satridagi Reddit logosini yashiradi</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Maxsus lentalarni alohida qator sifatida ko\'rsatish</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Maxsus lentalarni \"Communities\" bo\'limidan chiqarib, \"Favorites\" ustidagi alohida qatorga ko\'chiradi</string>
@@ -469,6 +477,10 @@ Second \"item\" text"</string>
   <string name="morphe_hide_reddit_pro_shelf_title">\"Reddit Pro\" javonini yashirish</string>
   <string name="morphe_hide_resources_shelf_title">\"Resurslar\" javoni yashirish</string>
   <string name="morphe_hide_start_a_community_shelf_title">\"Hamjamiyat oching\" javonini yashirish</string>
+  <!-- layout.sidebar.recentlyVisitedLimitPatch -->
+  <string name="morphe_recently_visited_limit_title">Yaqinda tashrif buyurilgan hamjamiyatlar limiti</string>
+  <string name="morphe_recently_visited_limit_summary">Nechta hamjamiyatni saqlashni tanlang (%1$s–%2$s). Agar limitni kamaytirsangiz, keyingi safar hamjamiyatga tashrif buyurganingizda Reddit eski yozuvlarni o\'chirib tashlaydi</string>
+  <string name="morphe_recently_visited_limit_invalid">%1$s dan %2$s gacha bo\'lgan butun sonni kiriting</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Morphe sozlamalarini ko\'rsatish</string>
   <string name="morphe_settings_in_sidebar_summary">Yon panelning yuqori qismida Morphe sozlamalarini ko\'rsatadi</string>

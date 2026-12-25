@@ -348,7 +348,7 @@ public class SheetBottomDialog {
      */
     public static LinearLayout createSliderRow(Context context, String label, IntegerSetting setting,
                                                IntConsumer onChanged) {
-        final SeekBarConfig config = SeekBarPreference.configFor(setting);
+        SeekBarConfig config = SeekBarPreference.configFor(setting);
         if (config == null) throw new IllegalStateException("No SeekBarConfig registered for " + setting.key);
         final int initialValue = setting.get();
 
@@ -383,17 +383,12 @@ public class SheetBottomDialog {
 
         outer.addView(seekRow);
 
-        seekBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            @Override
-            public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
-                if (fromUser) {
-                    final int value = SeekBarPreference.progressToValue(config, progress);
-                    valueView.setText(SeekBarPreference.formatLabel(value, config));
-                    onChanged.accept(value);
-                }
+        seekBar.setOnSeekBarChangeListener((SliderMoved) (bar, progress, fromUser) -> {
+            if (fromUser) {
+                final int value = SeekBarPreference.progressToValue(config, progress);
+                valueView.setText(SeekBarPreference.formatLabel(value, config));
+                onChanged.accept(value);
             }
-            @Override public void onStartTrackingTouch(SeekBar bar) { }
-            @Override public void onStopTrackingTouch(SeekBar bar) { }
         });
 
         return outer;
@@ -478,7 +473,7 @@ public class SheetBottomDialog {
                     float dy = ev.getRawY() - initialTouchRawY;
                     if (dy > ViewConfiguration.get(getContext()).getScaledTouchSlop()) {
                         // No drag while a child can still scroll upward.
-                        View target = findScrollableChild(this);
+                        View target = Utils.getChildView(this, true, view -> view.canScrollVertically(-1));
                         if (target == null || !target.canScrollVertically(-1)) {
                             isDragging = true;
                             return true; // Intercept touches for drag.
@@ -544,24 +539,6 @@ public class SheetBottomDialog {
             } else {
                 dragOffset = sheet.getTranslationY();
             }
-        }
-
-        /**
-         * Recursively searches for a scrollable child view within the given view group.
-         *
-         * @param group The view group to search.
-         * @return The scrollable child view, or null if none found.
-         */
-        private View findScrollableChild(ViewGroup group) {
-            for (int i = 0; i < group.getChildCount(); i++) {
-                View child = group.getChildAt(i);
-                if (child.canScrollVertically(-1)) return child;
-                if (child instanceof ViewGroup) {
-                    View scroll = findScrollableChild((ViewGroup) child);
-                    if (scroll != null) return scroll;
-                }
-            }
-            return null;
         }
     }
 

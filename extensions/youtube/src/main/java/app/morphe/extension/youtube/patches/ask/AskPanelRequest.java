@@ -13,16 +13,15 @@ import androidx.annotation.Nullable;
 
 import org.json.JSONObject;
 
-import java.io.IOException;
 import java.net.HttpURLConnection;
-import java.net.SocketTimeoutException;
 import java.nio.charset.StandardCharsets;
 import java.util.Locale;
-import java.util.Map;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.utils.AuthUtils;
+import app.morphe.extension.shared.innertube.utils.RequestLocale;
+import app.morphe.extension.shared.requests.RequestErrors;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.requests.Route;
 
@@ -92,11 +91,7 @@ final class AskPanelRequest {
             HttpURLConnection connection = Requester.getConnectionFromCompiledRoute(YT_API_URL, route);
             connection.setRequestProperty("Content-Type", "application/json");
             connection.setRequestProperty("User-Agent", getUserAgent());
-            for (Map.Entry<String, String> header : AuthUtils.getRequestHeader().entrySet()) {
-                if (!header.getValue().isEmpty()) {
-                    connection.setRequestProperty(header.getKey(), header.getValue());
-                }
-            }
+            Requester.setHeaders(connection, AuthUtils.getRequestHeader());
             connection.setUseCaches(false);
             connection.setDoOutput(true);
             connection.setConnectTimeout(CONNECTION_TIMEOUT_MILLISECONDS);
@@ -114,26 +109,20 @@ final class AskPanelRequest {
             Logger.printDebug(() -> "Fetched Ask with " + parameter + ": " + value + " size: " + response.length
                     + " took: " + (System.currentTimeMillis() - startTime) + "ms");
             return response;
-        } catch (SocketTimeoutException ex) {
-            Logger.printInfo(() -> "Ask request timed out", ex);
-        } catch (IOException ex) {
-            Logger.printInfo(() -> "Ask request network error", ex);
         } catch (Exception ex) {
-            Logger.printException(() -> "Ask request failed", ex);
+            RequestErrors.log("Ask request", ex);
         }
         return null;
     }
 
     private static byte[] createBody(String parameter, String value) throws Exception {
-        Locale locale = Requester.getAppLocale();
         JSONObject client = new JSONObject();
         client.put("clientName", "ANDROID");
         client.put("clientVersion", Utils.getAppVersionName());
         client.put("osName", "Android");
         client.put("osVersion", Build.VERSION.RELEASE);
         client.put("androidSdkVersion", Build.VERSION.SDK_INT);
-        client.put("hl", locale.getLanguage());
-        client.put("gl", locale.getCountry());
+        RequestLocale.put(client, Requester.getAppLocale());
 
         JSONObject context = new JSONObject();
         context.put("client", client);

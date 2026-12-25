@@ -18,7 +18,6 @@ import app.morphe.patcher.checkCast
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.Patch
@@ -32,7 +31,6 @@ import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.getReference
-import app.morphe.patcher.util.matchSingle
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patches.shared.misc.litho.context.ConversionContextToStringFingerprint
 import app.morphe.patches.shared.misc.litho.context.EXTENSION_CONTEXT_INTERFACE
@@ -350,6 +348,35 @@ internal fun sharedLithoFilterPatch(
                 }
             }
 
+            // The decorator of an element laid out on the main thread is in a holder.
+            // Its item is the element, or another item that has the view of the element, such as a native item.
+            // The other items are not removed, as they can show more than the element.
+            val listItemType = ElementItemConstructorFingerprint.originalClassDef.type
+            mutableClassDefBy(
+                ElementPresenterDecoratorFingerprint.instructionMatches.last().methodReference.definingClass
+            ).apply {
+                val decoratorField = fields.single()
+
+                addPatchInterface(
+                    EXTENSION_LIST_ITEM_DECORATOR_INTERFACE,
+                    "patch_getListItem",
+                    """
+                        iget-object v0, p0, $decoratorField
+                        instance-of v1, v0, $EXTENSION_LIST_ITEM_DECORATOR_INTERFACE
+                        if-eqz v1, :no_item
+                        check-cast v0, $EXTENSION_LIST_ITEM_DECORATOR_INTERFACE
+                        invoke-interface { v0 }, $EXTENSION_LIST_ITEM_DECORATOR_INTERFACE->patch_getListItem()Ljava/lang/Object;
+                        move-result-object v0
+                        instance-of v1, v0, $listItemType
+                        if-nez v1, :has_item
+                        :no_item
+                        const/4 v0, 0x0
+                        :has_item
+                        return-object v0
+                    """
+                )
+            }
+
             // Keep the observable lists, to remove the items from them.
             // Some grids, such as the feed, have a list for each item.
             ObservableListConstructorFingerprint.method.apply {
@@ -600,11 +627,11 @@ internal fun sharedLithoFilterPatch(
             val stickyHeadersClass = StickyHeadersFingerprint.classDef
             StickyHeaderCreateFingerprint.let {
                 val currentId = it.instructionMatches.last().methodReference
-                val headerList = stickyHeaderCurrentIdFingerprint(currentId.definingClass, currentId.name).matchSingle()
+                val headerList = stickyHeaderCurrentIdFingerprint(currentId.definingClass, currentId.name).match()
                 val headerIndexField = headerList.instructionMatches[0].fieldReference
                 val headerEntriesField = headerList.instructionMatches[1].fieldReference
                 val entryType = headerList.instructionMatches[3].instruction.getReference<TypeReference>()!!.type
-                val entryPositionField = stickyHeaderEntryCompareFingerprint(entryType).matchSingle()
+                val entryPositionField = stickyHeaderEntryCompareFingerprint(entryType).match()
                     .instructionMatches.first().fieldReference
                 val headerListField = stickyHeadersClass.instanceFields.single { field ->
                     field.type == currentId.definingClass
@@ -649,33 +676,19 @@ internal fun sharedLithoFilterPatch(
                 it.method.apply {
                     val positionsField = it.instructionMatches[0].fieldReference
                     val notifyIndex = it.instructionMatches[3].index
-                    val notifyMethod = it.instructionMatches[3].methodReference
                     val notifyCall = getInstruction<FiveRegisterInstruction>(notifyIndex)
                     val viewRegister = notifyCall.registerC
                     val startRegister = notifyCall.registerD
-                    val countRegister = notifyCall.registerE
                     // The number of items removed from the list.
                     val removedCountRegister = implementation!!.registerCount - 1
-                    val positionsRegister = getFreeRegisterProvider(
-                        notifyIndex,
-                        1,
-                        viewRegister,
-                        startRegister,
-                        countRegister,
-                        removedCountRegister
-                    ).getFreeRegister()
 
-                    // The notification keeps its labels, and the method returns after it.
-                    replaceInstruction(
+                    // The positions are moved back, so the method returns after the notification.
+                    addInstruction(notifyIndex + 1, "return-void")
+                    addInstructionsAtControlFlowLabel(
                         notifyIndex,
-                        "iget-object v$positionsRegister, v$viewRegister, $positionsField"
-                    )
-                    addInstructions(
-                        notifyIndex + 1,
                         """
-                            invoke-static { v$positionsRegister, v$startRegister, v$removedCountRegister }, $EXTENSION_CLASS->moveFilteredViewPositionsBack(Ljava/util/ArrayList;II)V
-                            invoke-virtual { v$viewRegister, v$startRegister, v$countRegister }, $notifyMethod
-                            return-void
+                            iget-object t0, v$viewRegister, $positionsField
+                            invoke-static { t0, v$startRegister, v$removedCountRegister }, $EXTENSION_CLASS->moveFilteredViewPositionsBack(Ljava/util/ArrayList;II)V
                         """
                     )
                 }

@@ -37,7 +37,6 @@ public class FollowStateTest {
         state.exitBrowsing();
 
         assertFalse(state.isBrowsing());
-        assertFalse(state.isDraggingScroll());
         assertFalse(state.hasUserScrollGrace(1_000L));
         assertEquals(-1, state.lastScrollTarget());
         assertFalse(state.isUserScrolling(1_000L));

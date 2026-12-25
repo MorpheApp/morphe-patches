@@ -16,6 +16,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
+import java.util.function.LongFunction;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -323,8 +324,7 @@ public final class LRCParser {
         for (int i = 0; i < lines.size(); i++) {
             LyricsLine cur = lines.get(i);
             long nextStart = i + 1 < lines.size() ? lines.get(i + 1).startTimeMs() : LyricsLine.NO_TIME;
-            lines.set(i, new LyricsLine(cur.startTimeMs(), estimateEndMs(cur.startTimeMs(), nextStart, cur.text()),
-                    cur.text(), cur.words(), cur.agentId(), cur.isDuet(), cur.isBG(), cur.songPart()));
+            lines.set(i, cur.withEndTimeMs(estimateEndMs(cur.startTimeMs(), nextStart, cur.text())));
         }
     }
 
@@ -339,8 +339,7 @@ public final class LRCParser {
             if (!overlaps && (gap < 0 || gap > 1200L)) continue;
             String cleanCurr = cleanTextForComparison(curr.text());
             if (!cleanCurr.isEmpty() && cleanCurr.equals(cleanTextForComparison(prev.text()))) {
-                lines.set(i, new LyricsLine(curr.startTimeMs(), curr.endTimeMs(), curr.text(),
-                        curr.words(), curr.agentId(), curr.isDuet(), true, curr.songPart()));
+                lines.set(i, curr.withBG(true));
             }
         }
     }
@@ -439,7 +438,7 @@ public final class LRCParser {
                     pending.append(body, index, length);
                     break;
                 }
-                final String tag = body.substring(index + 1, end);
+                String tag = body.substring(index + 1, end);
                 if (c == '[' && tag.startsWith("<")) {
                     // Not a tag of its own: the tags inside it are read as the words.
                     wrappedTagBracket = true;
@@ -479,18 +478,18 @@ public final class LRCParser {
             int lastIdx = words.size() - 1;
             Word last = words.get(lastIdx);
             if (pendingStart > last.startMs()) {
-                words.set(lastIdx, new Word(last.startMs(), pendingStart, last.text(), last.romaji(), last.endsWithSpace(), last.ruby()));
+                words.set(lastIdx, last.withEndMs(pendingStart));
             }
         }
 
-        final String trimmedPrefix = prefix.trim();
-        final String decodedPrefix = decodeEntities ? HtmlEntities.decode(trimmedPrefix) : trimmedPrefix;
+        String trimmedPrefix = prefix.trim();
+        String decodedPrefix = decodeEntities ? HtmlEntities.decode(trimmedPrefix) : trimmedPrefix;
         if (!decodedPrefix.isEmpty()) {
             words.add(0, new Word(lineStartMs, LyricsLine.NO_TIME, decodedPrefix));
         }
 
-        final String trimmedFull = full.toString().trim();
-        final String decodedFull = decodeEntities ? HtmlEntities.decode(trimmedFull) : trimmedFull;
+        String trimmedFull = full.toString().trim();
+        String decodedFull = decodeEntities ? HtmlEntities.decode(trimmedFull) : trimmedFull;
         if (words.isEmpty()) {
             return new BodyParse(decodedFull, List.of());
         }
@@ -506,8 +505,8 @@ public final class LRCParser {
      */
     private static void addWord(List<Word> words, long startMs, String written,
                                 boolean decodeEntities) {
-        final String decoded = decodeEntities ? HtmlEntities.decode(written) : written;
-        final String body = decoded.trim();
+        String decoded = decodeEntities ? HtmlEntities.decode(written) : written;
+        String body = decoded.trim();
         if (body.isEmpty()) {
             markSpaceAfter(words);
             return;
@@ -523,10 +522,9 @@ public final class LRCParser {
         if (words.isEmpty()) {
             return;
         }
-        final Word previous = words.get(words.size() - 1);
+        Word previous = words.get(words.size() - 1);
         if (!previous.endsWithSpace()) {
-            words.set(words.size() - 1, new Word(previous.startMs(), previous.endMs(),
-                    previous.text(), previous.romaji(), true, previous.ruby()));
+            words.set(words.size() - 1, previous.withEndsWithSpace(true));
         }
     }
 
@@ -559,7 +557,7 @@ public final class LRCParser {
         if (remainder.isEmpty()) {
             stripped.remove(0);
         } else {
-            stripped.set(0, new Word(first.startMs(), first.endMs(), remainder, first.romaji(), first.endsWithSpace(), first.ruby()));
+            stripped.set(0, first.withText(remainder));
         }
         return stripped;
     }
@@ -572,7 +570,12 @@ public final class LRCParser {
     }
 
     public static String formatLine(LyricsLine line) {
-        StringBuilder builder = new StringBuilder(formatTimestamp(line.startTimeMs()));
+        return formatLine(line, LRCParser::formatCentiseconds);
+    }
+
+    static String formatLine(LyricsLine line, LongFunction<String> timeFormat) {
+        StringBuilder builder = new StringBuilder("[")
+                .append(timeFormat.apply(line.startTimeMs())).append(']');
         if (line.isBG()) {
             builder.append('[').append(BG_TAG).append(']');
         }
@@ -590,13 +593,13 @@ public final class LRCParser {
             builder.append("[duet]");
         }
         if (line.hasWords()) {
-            final List<Word> words = line.words();
-            final String marks = spacesAfter(line.text(), words);
+            List<Word> words = line.words();
+            String marks = spacesAfter(line.text(), words);
             Word lastWord = null;
             for (int i = 0; i < words.size(); i++) {
-                final Word word = words.get(i);
+                Word word = words.get(i);
                 builder.append('<')
-                        .append(formatWordTimestamp(word.startMs()))
+                        .append(timeFormat.apply(word.startMs()))
                         .append('>')
                         .append(word.text());
                 if (marks.charAt(i) == SEPARATED) {
@@ -606,7 +609,7 @@ public final class LRCParser {
             }
             if (lastWord != null && lastWord.endMs() > lastWord.startMs()) {
                 builder.append('<')
-                        .append(formatWordTimestamp(lastWord.endMs()))
+                        .append(timeFormat.apply(lastWord.endMs()))
                         .append('>');
             }
         } else {
@@ -621,11 +624,11 @@ public final class LRCParser {
      * where it can be placed; a word it does not hold keeps the flag it came in with.
      */
     private static String spacesAfter(String text, List<Word> words) {
-        final StringBuilder marks = new StringBuilder(words.size());
+        StringBuilder marks = new StringBuilder(words.size());
         int at = 0;
         for (int i = 0; i < words.size(); i++) {
-            final Word word = words.get(i);
-            final String body = word.text();
+            Word word = words.get(i);
+            String body = word.text();
             if (body.isEmpty()) {
                 marks.append(word.endsWithSpace() ? SEPARATED : '0');
                 continue;
@@ -649,14 +652,14 @@ public final class LRCParser {
      * writing the space again would double it.
      */
     private static boolean carriesOwnSpace(List<Word> words, int index) {
-        final String body = words.get(index).text();
+        String body = words.get(index).text();
         if (Character.isWhitespace(body.charAt(body.length() - 1))) {
             return true;
         }
         if (index + 1 >= words.size()) {
             return false;
         }
-        final String next = words.get(index + 1).text();
+        String next = words.get(index + 1).text();
         return !next.isEmpty() && Character.isWhitespace(next.charAt(0));
     }
 
@@ -669,7 +672,11 @@ public final class LRCParser {
      * Brackets only inside a line, such as {@code Hello [world]}, stay plain text.
      */
     public static List<LyricsLine> parsePlain(@Nullable String plain) {
-        return parsePlainWithSlots(plain).lines();
+        return parsePlain(plain, true);
+    }
+
+    public static List<LyricsLine> parsePlain(@Nullable String plain, boolean decodeEntities) {
+        return parsePlainWithSlots(plain, decodeEntities).lines();
     }
 
     /**
@@ -677,6 +684,10 @@ public final class LRCParser {
      * through one loop so the mapping can never drift from the parser that produced it.
      */
     public static PlainLyrics parsePlainWithSlots(@Nullable String plain) {
+        return parsePlainWithSlots(plain, true);
+    }
+
+    public static PlainLyrics parsePlainWithSlots(@Nullable String plain, boolean decodeEntities) {
         if (plain == null || plain.isEmpty()) {
             return new PlainLyrics(Collections.emptyList(), new int[0]);
         }
@@ -687,7 +698,7 @@ public final class LRCParser {
         Arrays.fill(slots, -1);
         String pendingPart = null;
         for (int i = 0; i < raw.length; i++) {
-            String trimmed = HtmlEntities.decode(raw[i].trim());
+            String trimmed = decodeEntities ? HtmlEntities.decode(raw[i].trim()) : raw[i].trim();
             if (isSectionHeader(trimmed)) {
                 // The heading text without its brackets, with runs of whitespace collapsed.
                 pendingPart = collapseSpaces(trimmed.substring(1, trimmed.length() - 1));
@@ -767,19 +778,28 @@ public final class LRCParser {
 
     /**
      * Parses {@code mm:ss.xx}, {@code mm:ss.xxx} or {@code mm:ss}.
+     * <p>
+     * Also accepts SRT timestamps written into LRC files by mistake, such as
+     * {@code hh:mm:ss,mmm} and {@code mm:ss,mmm}, plus the {@code mm.ss,mmm} spelling.
      *
      * @return Time in milliseconds, or {@link LyricsLine#NO_TIME} if the tag is not a timestamp.
      */
     private static long parseTimestamp(String tag) {
         try {
-            int colon = tag.indexOf(':');
+            String text = tag.trim();
+            final int comma = text.indexOf(',');
+            if (comma >= 0) {
+                return parseSrtTimestamp(text, comma);
+            }
+
+            int colon = text.indexOf(':');
             if (colon <= 0) {
                 return LyricsLine.NO_TIME;
             }
 
-            long minutes = Long.parseLong(tag.substring(0, colon).trim());
+            long minutes = Long.parseLong(text.substring(0, colon).trim());
 
-            String rest = tag.substring(colon + 1).trim();
+            String rest = text.substring(colon + 1).trim();
             int dot = rest.indexOf('.');
             if (dot < 0) {
                 dot = rest.indexOf(':');
@@ -801,15 +821,37 @@ public final class LRCParser {
         }
     }
 
-    /**
-     * Formats a line level timestamp as {@code [mm:ss.xx]} for the LRC cache.
-     */
-    private static String formatTimestamp(long timeMs) {
-        return "[" + formatCentiseconds(timeMs) + "]";
-    }
-
-    private static String formatWordTimestamp(long timeMs) {
-        return formatCentiseconds(timeMs);
+    private static long parseSrtTimestamp(String text, int comma) {
+        String head = text.substring(0, comma);
+        String fraction = text.substring(comma + 1).trim();
+        final long fractionMs = fraction.isEmpty() ? 0 : LyricsRequests.fractionToMs(fraction);
+        final int firstColon = head.indexOf(':');
+        if (firstColon < 0) {
+            final int dot = head.indexOf('.');
+            if (dot <= 0) {
+                return LyricsLine.NO_TIME;
+            }
+            final long minutes = Long.parseLong(head.substring(0, dot).trim());
+            final long seconds = Long.parseLong(head.substring(dot + 1).trim());
+            return (minutes * 60 + seconds) * 1000 + fractionMs;
+        }
+        if (firstColon == 0) {
+            return LyricsLine.NO_TIME;
+        }
+        final int lastColon = head.lastIndexOf(':');
+        long hours = 0;
+        long minutes;
+        String secondsPart;
+        if (lastColon == firstColon) {
+            minutes = Long.parseLong(head.substring(0, firstColon).trim());
+            secondsPart = head.substring(firstColon + 1).trim();
+        } else {
+            hours = Long.parseLong(head.substring(0, firstColon).trim());
+            minutes = Long.parseLong(head.substring(firstColon + 1, lastColon).trim());
+            secondsPart = head.substring(lastColon + 1).trim();
+        }
+        final long seconds = Long.parseLong(secondsPart);
+        return (hours * 3600 + minutes * 60 + seconds) * 1000 + fractionMs;
     }
 
     /** Formats {@code mm:ss.xx} (hundredths) in US locale. */
@@ -820,6 +862,14 @@ public final class LRCParser {
         return String.format(Locale.US, "%02d:%02d.%02d", minutes, seconds, hundredths);
     }
 
+    /** Formats {@code mm:ss.xxx} (milliseconds) in US locale. */
+    static String formatMilliseconds(long timeMs) {
+        final long clamped = Math.max(timeMs, 0);
+        final long minutes = clamped / 60_000;
+        final long seconds = (clamped / 1000) % 60;
+        return String.format(Locale.US, "%02d:%02d.%03d", minutes, seconds, clamped % 1000);
+    }
+
     /** Fills missing word end times: end = next start, last word = start + {@code lastFallbackMs}. */
     public static void inferMissingWordEnds(List<Word> words, long lastFallbackMs) {
         for (int i = 0; i < words.size() - 1; i++) {
@@ -827,17 +877,14 @@ public final class LRCParser {
             if (word.endMs() == LyricsLine.NO_TIME) {
                 // Only the end time is filled in, so the reading and the trailing space stay as
                 // they were: losing either costs a word boundary at the next write.
-                words.set(i, new Word(word.startMs(), words.get(i + 1).startMs(),
-                        word.text(), word.romaji(), word.endsWithSpace(), word.ruby()));
+                words.set(i, word.withEndMs(words.get(i + 1).startMs()));
             }
         }
         if (!words.isEmpty()) {
             int last = words.size() - 1;
             Word lastWord = words.get(last);
             if (lastWord.endMs() == LyricsLine.NO_TIME) {
-                words.set(last, new Word(lastWord.startMs(),
-                        lastWord.startMs() + lastFallbackMs,
-                        lastWord.text(), lastWord.romaji(), lastWord.endsWithSpace(), lastWord.ruby()));
+                words.set(last, lastWord.withEndMs(lastWord.startMs() + lastFallbackMs));
             }
         }
     }

@@ -74,7 +74,7 @@ public final class DiscordRpcPatch {
         String channel = metadata.getString(MediaMetadata.METADATA_KEY_ARTIST);
         if (title == null || channel == null || title.isBlank() || channel.isBlank()) return;
 
-        final String videoId = VideoInformation.getVideoId();
+        String videoId = VideoInformation.getVideoId();
         if (videoId.isEmpty()) return;
 
         long durationMs = metadata.getLong(MediaMetadata.METADATA_KEY_DURATION);

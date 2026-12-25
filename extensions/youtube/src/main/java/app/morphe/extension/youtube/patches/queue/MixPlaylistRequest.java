@@ -12,16 +12,18 @@ import androidx.annotation.Nullable;
 import org.json.JSONObject;
 
 import java.io.IOException;
-import java.net.HttpURLConnection;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.innertube.utils.InnertubeText;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.requests.Route;
+import app.morphe.extension.shared.utils.JsonUtils;
 import app.morphe.extension.youtube.patches.VideoInformation;
+import app.morphe.extension.youtube.patches.utils.requests.InnertubeRequests;
 import app.morphe.extension.youtube.patches.utils.requests.PlaylistRoutes;
 
 /** Fetch the initial, finite batch of a dynamic Mix, without fetching player streams. */
@@ -37,23 +39,16 @@ final class MixPlaylistRequest {
     @Nullable
     static List<VideoMetadata> fetch(String playlistId, String seedVideoId, Map<String, String> headers) {
         Utils.verifyOffMainThread();
-        HttpURLConnection connection = null;
         try {
             byte[] body = PlaylistRoutes.getSetVideoIdBody(seedVideoId, playlistId, Requester.getAppLocale());
-            connection = PlaylistRoutes.getConnection(new Route(Route.Method.POST, MIX_PATH).compile(), headers);
-            Requester.writeBody(connection, body);
-            if (connection.getResponseCode() == Requester.HTTP_STATUS_CODE_SUCCESS) {
-                return parse(Requester.parseJSONObject(connection), playlistId);
-            }
-            Logger.printInfo(() -> "Native queue Mix request was unavailable");
+            JSONObject response = InnertubeRequests.send(
+                    PlaylistRoutes.getConnection(new Route(Route.Method.POST, MIX_PATH).compile(), headers),
+                    body, "Native queue Mix request");
+            return response == null ? null : parse(response, playlistId);
         } catch (IOException exception) {
             Logger.printInfo(() -> "Could not fetch Mix for native queue", exception);
         } catch (Exception exception) {
             Logger.printException(() -> "Could not parse Mix for native queue", exception);
-        } finally {
-            if (connection != null) {
-                connection.disconnect();
-            }
         }
 
         return null;
@@ -61,10 +56,8 @@ final class MixPlaylistRequest {
 
     @Nullable
     static List<VideoMetadata> parse(JSONObject response, String playlistId) {
-        var contents = response.optJSONObject("contents");
-        var next = contents == null ? null : contents.optJSONObject("singleColumnWatchNextResults");
-        var wrapper = next == null ? null : next.optJSONObject("playlist");
-        var playlist = wrapper == null ? null : wrapper.optJSONObject("playlist");
+        var playlist = JsonUtils.findObject(
+                response, "contents", "singleColumnWatchNextResults", "playlist", "playlist");
         if (playlist == null || !playlistId.equals(playlist.optString("playlistId"))) {
             return null;
         }
@@ -73,9 +66,8 @@ final class MixPlaylistRequest {
             return null;
         }
         List<VideoMetadata> result = new ArrayList<>();
-        for (int index = 0; index < rows.length(); index++) {
-            var item = rows.optJSONObject(index);
-            var video = item == null ? null : item.optJSONObject("playlistPanelVideoRenderer");
+        for (JSONObject item : JsonUtils.objects(rows)) {
+            var video = JsonUtils.findObject(item, "playlistPanelVideoRenderer");
             if (video == null || video.has("unplayableText")) {
                 continue;
             }
@@ -83,14 +75,14 @@ final class MixPlaylistRequest {
             if (!VideoInformation.isVideoId(id)) {
                 return null;
             }
-            String channel = VideoMetadata.text(video.optJSONObject("longBylineText"));
+            String channel = InnertubeText.of(video.optJSONObject("longBylineText"));
             boolean fullByline = !channel.isEmpty();
             if (channel.isEmpty()) {
-                channel = VideoMetadata.text(video.optJSONObject("shortBylineText"));
+                channel = InnertubeText.of(video.optJSONObject("shortBylineText"));
             }
-            result.add(new VideoMetadata(id, VideoMetadata.text(video.optJSONObject("title")), channel,
-                    VideoMetadata.text(video.optJSONObject("videoInfo")),
-                    VideoMetadata.text(video.optJSONObject("lengthText")), fullByline, true,
+            result.add(new VideoMetadata(id, InnertubeText.of(video.optJSONObject("title")), channel,
+                    InnertubeText.of(video.optJSONObject("videoInfo")),
+                    InnertubeText.of(video.optJSONObject("lengthText")), fullByline, true,
                     VideoMetadata.colorPalette(video.optJSONObject("lightColorPalette")),
                     VideoMetadata.colorPalette(video.optJSONObject("darkColorPalette"))));
         }

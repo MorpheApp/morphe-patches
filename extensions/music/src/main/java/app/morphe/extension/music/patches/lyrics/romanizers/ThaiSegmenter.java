@@ -29,9 +29,8 @@ public final class ThaiSegmenter {
     /** {@return segmented words using the downloaded dictionary, or a TCC fallback when not loaded} */
     public static List<String> segment(String text) {
         if (text == null || text.isEmpty()) return List.of();
-        try (WordReadingTable table = ThaiDictionaryStore.words()) {
-            return segment(text, table);
-        }
+        WordReadingTable table = WordListStore.THAI_WORDS.table();
+        return segment(text, table);
     }
 
     /** {@return segmented words; null table falls back to cluster-run segmentation} */
@@ -107,7 +106,7 @@ public final class ThaiSegmenter {
         if (text == null || text.isEmpty()) return List.of();
         // A null table still gives a rule-based splitter, so the display expands per
         // syllable before the dictionary download completes (and in JVM tests).
-        return syllables(text, new ThaiSyllableSplitter(ThaiSyllableStore.table()));
+        return syllables(text, new ThaiSyllableSplitter(WordListStore.THAI_SYLLABLES.table()));
     }
 
     /** {@return display units; null splitter falls back to word segmentation} */
@@ -138,15 +137,14 @@ public final class ThaiSegmenter {
      */
     @Nullable
     public static int[] wordGroups(String line) {
-        try (WordReadingTable table = ThaiDictionaryStore.words()) {
-            return table == null ? null : wordGroups(line, table);
-        }
+        WordReadingTable table = WordListStore.THAI_WORDS.table();
+        return table == null ? null : wordGroups(line, table);
     }
 
     @Nullable
     public static int[] wordGroups(String line, WordReadingTable table) {
         if (line == null || line.isEmpty() || table == null) return null;
-        ThaiSyllableSplitter splitter = new ThaiSyllableSplitter(ThaiSyllableStore.table());
+        ThaiSyllableSplitter splitter = new ThaiSyllableSplitter(WordListStore.THAI_SYLLABLES.table());
         int[] groups = new int[line.length()];
         Arrays.fill(groups, -1);
         int group = 0;

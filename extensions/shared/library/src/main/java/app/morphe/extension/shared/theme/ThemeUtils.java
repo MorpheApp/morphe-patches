@@ -24,6 +24,7 @@ import java.util.Objects;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.ui.ColorLuma;
 
 /**
  * The background color of both themes of the app, which Morphe uses for its own dialogs and
@@ -109,6 +110,14 @@ public class ThemeUtils {
         Logger.printDebug(() -> "Setting theme dark color: " + Utils.getColorHexString(color));
         darkColorResolved = true;
         darkColor = color;
+    }
+
+    /**
+     * The colors are resolved from the app resources again when they are next used, unless a patch hands them in first.
+     */
+    public static void resolveThemeColorsAgain() {
+        lightColorResolved = false;
+        darkColorResolved = false;
     }
 
     /**
@@ -236,12 +245,7 @@ public class ThemeUtils {
         }
 
         // Dark text is the readable one on a bright background.
-        // Rec. 601 luma, which weights a channel the way the eye responds to it.
-        final int background = getAppBackgroundColor();
-        final int luma = (299 * Color.red(background)
-                + 587 * Color.green(background)
-                + 114 * Color.blue(background)) / 1000;
-        return luma >= 128 ? Color.BLACK : Color.WHITE;
+        return ColorLuma.of(getAppBackgroundColor()) >= 128 ? Color.BLACK : Color.WHITE;
     }
 
     /**
