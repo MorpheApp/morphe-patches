@@ -15,14 +15,17 @@ import androidx.annotation.Nullable;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.io.IOException;
 import java.util.Map;
 import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.discordrpc.DiscordRpcPatch.AnimatedArtworkSource;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 
 /**
@@ -58,6 +61,10 @@ final class DiscordRpcManager {
      */
     private static final long SEEK_TOLERANCE_MS = 2_000;
     private static final int MAX_CACHED_ARTWORK = 64;
+    /**
+     * Creating the animated artwork takes a few seconds, so it is not done for skipped tracks.
+     */
+    private static final long ANIMATED_ARTWORK_DELAY_MS = 5_000;
 
     private final ScheduledExecutorService executor = Executors.newSingleThreadScheduledExecutor();
     /**
@@ -129,6 +136,31 @@ final class DiscordRpcManager {
     @Nullable
     private String failedArtworkVideoId;
     /**
+     * Animated artwork of the tracks for the gateway, shown instead of the still artwork.
+     */
+    private final Map<String, UploadedImage> animatedArtwork
+            = Utils.createSizeRestrictedMap(MAX_CACHED_ARTWORK, true);
+    /**
+     * Animated previews of the videos for the gateway, shown if there is no animated artwork.
+     */
+    private final Map<String, UploadedImage> animatedPreviews
+            = Utils.createSizeRestrictedMap(MAX_CACHED_ARTWORK, true);
+    /**
+     * Null if the track has no animated artwork, or it is not found yet.
+     */
+    @Nullable
+    private AnimatedArtworkSource animatedArtworkSource;
+    @Nullable
+    private String animatedArtworkSourceVideoId;
+    /**
+     * Creates the animated artwork or preview. Kept after it is done,
+     * so an image that failed is not created again with every update.
+     */
+    @Nullable
+    private Future<?> animatedArtworkTask;
+    @Nullable
+    private String animatedArtworkTaskVideoId;
+    /**
      * If the token was already refreshed after Discord refused it,
      * so a refused new token does not refresh again and again.
      */
@@ -142,10 +174,25 @@ final class DiscordRpcManager {
         }
     }
 
+    void setAnimatedArtwork(String videoId, @Nullable AnimatedArtworkSource source) {
+        Utils.verifyOnMainThread();
+        executor.execute(() -> {
+            final boolean sourceChanged = (source == null) != (animatedArtworkSource == null);
+            if (!sourceChanged && videoId.equals(animatedArtworkSourceVideoId)) return;
+
+            animatedArtworkSource = source;
+            animatedArtworkSourceVideoId = videoId;
+            // The update starts it again with the new source, if the track is shown.
+            cancelAnimatedArtworkTask();
+            requestUpdate();
+        });
+    }
+
     void clearPresence() {
         Utils.verifyOnMainThread();
         if (track != null) {
             track = null;
+            executor.execute(this::cancelAnimatedArtworkTask);
             publish();
         }
     }
@@ -192,6 +239,7 @@ final class DiscordRpcManager {
         active = false;
         executor.execute(() -> {
             cancelPendingUpdate();
+            cancelAnimatedArtworkTask();
             lastPayload = null;
             appClient.disconnect();
             gateway.disconnect();
@@ -241,6 +289,13 @@ final class DiscordRpcManager {
         }
     }
 
+    private void cancelAnimatedArtworkTask() {
+        if (animatedArtworkTask != null) {
+            animatedArtworkTask.cancel(true);
+            animatedArtworkTask = null;
+        }
+    }
+
     private void update() {
         pendingUpdate = null;
         try {
@@ -287,8 +342,12 @@ final class DiscordRpcManager {
             JSONObject activity = null;
             if (currentTrack != null && (current.playing || !SharedYouTubeSettings.DISCORD_RPC_HIDE_WHEN_PAUSED.get())) {
                 String videoId = currentTrack.videoId;
-                // The Discord app takes the artwork URL, the gateway an asset key of it.
-                String image = (useApp ? artworkUrls : artworkAssets).get(videoId);
+                // Only a login can upload the animated artwork.
+                String image = token == null ? null : getAnimatedArtwork(videoId, token);
+                if (image == null) {
+                    // The Discord app takes the artwork URL, the gateway an asset key of it.
+                    image = (useApp ? artworkUrls : artworkAssets).get(videoId);
+                }
                 // A track without a video id has no artwork to look up.
                 if (image == null && !videoId.isEmpty() && !videoId.equals(failedArtworkVideoId)) {
                     // Updates again when the artwork is found.
@@ -352,6 +411,73 @@ final class DiscordRpcManager {
                 }
                 requestUpdate();
             });
+        });
+    }
+
+    /**
+     * @return Asset key of the animated artwork, or of the animated preview of the video if there is
+     *         no artwork. Null if there is neither or it is not created yet, and the presence
+     *         updates again when it is.
+     */
+    @Nullable
+    private String getAnimatedArtwork(String videoId, String token) {
+        // A track without a video id, such as a local file, is shown without artwork.
+        if (videoId.isEmpty() || !SharedYouTubeSettings.DISCORD_RPC_ANIMATED_ARTWORK.get()) return null;
+
+        String artwork = getUsableAsset(animatedArtwork, videoId);
+        if (artwork != null) return artwork;
+
+        String preview = getUsableAsset(animatedPreviews, videoId);
+        AnimatedArtworkSource source = videoId.equals(animatedArtworkSourceVideoId)
+                ? animatedArtworkSource
+                : null;
+        if (!videoId.equals(animatedArtworkTaskVideoId)) {
+            cancelAnimatedArtworkTask();
+        }
+        if (animatedArtworkTask == null && (source != null || preview == null)) {
+            animatedArtworkTaskVideoId = videoId;
+            animatedArtworkTask = executor.schedule(() -> createAnimatedArtwork(videoId, source, token),
+                    ANIMATED_ARTWORK_DELAY_MS, TimeUnit.MILLISECONDS);
+        }
+        return preview;
+    }
+
+    @Nullable
+    private static String getUsableAsset(Map<String, UploadedImage> images, String videoId) {
+        UploadedImage image = images.get(videoId);
+        return image != null && image.isUsable(System.currentTimeMillis()) ? image.assetKey : null;
+    }
+
+    /**
+     * @param source Animated artwork, or null to use the animated preview of the video.
+     */
+    private void createAnimatedArtwork(String videoId, @Nullable AnimatedArtworkSource source, String token) {
+        Track current = state.track;
+        if (current == null || !videoId.equals(current.videoId)) {
+            // Skipped, and the update that shows the new track is still waiting for the rate limit.
+            animatedArtworkTask = null;
+            return;
+        }
+
+        animatedArtworkTask = Utils.submitOnBackgroundThread(() -> {
+            try {
+                byte[] content = source != null
+                        ? source.createImage()
+                        : TrackArtwork.fetchAnimatedPreview(videoId);
+                UploadedImage image = content == null ? null : DiscordApi.uploadImage(token, content);
+                if (image != null) {
+                    executor.execute(() -> {
+                        (source != null ? animatedArtwork : animatedPreviews).put(videoId, image);
+                        requestUpdate();
+                    });
+                }
+            } catch (IOException | JSONException ex) {
+                // Also if it was interrupted because the track changed.
+                Logger.printDebug(() -> "Did not create the animated artwork of: " + videoId, ex);
+            } catch (Exception ex) {
+                Logger.printException(() -> "Could not create the animated artwork", ex);
+            }
+            return null;
         });
     }
 

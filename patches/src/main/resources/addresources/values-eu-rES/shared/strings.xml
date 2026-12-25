@@ -231,51 +231,51 @@ Aplikazioaren jokabidea ez dirudi ezaugarri-bandera batek kontrolatzen"</string>
 
 Jokabidea bilaketan goizago desagertu zen, beraz, bandera bat baino gehiago egon daitezke edo erantzunetako bat okerra izan da"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
-  <!-- misc.gms.gmsCoreSupportResourcePatch -->
-  <string name="morphe_gms_core_screen_summary">Konfiguratu MicroG aukerak</string>
+  <!-- misc.gms.microGSupportResourcePatch -->
+  <string name="morphe_microg_screen_summary">Konfiguratu MicroG aukerak</string>
   <string name="microg_settings_ai_hint">Kudeatu Google kontuko sarrera, GmsCore eta atzealdeko bultzada-jakinarazpenen konfigurazioak</string>
   <string name="microg_settings_summary">Ireki MicroG-ren ezarpenak</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
-  <string name="gms_core_toast_not_installed_message">MicroG ez dago instalatuta. Instalatu</string>
-  <string name="gms_core_dialog_title">Ekintza behar da</string>
-  <string name="gms_core_dialog_old_microg_title">MicroG berritzaile bat behar da</string>
-  <string name="gms_core_dialog_old_microg_message">"Aplikazio honek orain MicroG berritzailea behar du, eta instalatuta duzun MicroG zaharrarekin gehiago ez dabil.
+  <string name="microg_toast_not_installed_message">MicroG ez dago instalatuta. Instalatu</string>
+  <string name="microg_dialog_title">Ekintza behar da</string>
+  <string name="microg_dialog_old_microg_title">MicroG berritzaile bat behar da</string>
+  <string name="microg_dialog_old_microg_message">"Aplikazio honek orain MicroG berritzailea behar du, eta instalatuta duzun MicroG zaharrarekin gehiago ez dabil.
 
 MicroG zaharra ezin da berritzailean eguneratu. Sakatu webgunea irekitzeko, eta ownondo eta instalatu MicroG berritzailea.
 
 Ez ezezazu MicroG zaharra lehenago, zure kontuak MicroG berritzailean kopiatu ahal izateko"</string>
-  <string name="gms_core_dialog_outdated_message">"Zure MicroG v%1$s bertsioa zaharkituta dago eta arazoak sor ditzake.
+  <string name="microg_dialog_outdated_message">"Zure MicroG v%1$s bertsioa zaharkituta dago eta arazoak sor ditzake.
 
 Mesedez, eguneratu MicroG azken bertsiora: v%2$s"</string>
-  <string name="gms_core_dialog_ignore_text">Baztertu</string>
-  <string name="gms_core_dialog_conflict_message">"Instalatuta dagoen MicroG bertsioa ez da Morphe-k gomendatzen:
+  <string name="microg_dialog_ignore_text">Baztertu</string>
+  <string name="microg_dialog_conflict_message">"Instalatuta dagoen MicroG bertsioa ez da Morphe-k gomendatzen:
 
 %s
 
 Sakatu desinstalatzeko, eta ondoren berrireki aplikazio hau eta instalatu MicroG RE"</string>
-  <string name="gms_core_dialog_uninstall_text">Desinstalatu</string>
+  <string name="microg_dialog_uninstall_text">Desinstalatu</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
-  <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG-k ez du atzealdeanra egiteko baimenik.
+  <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG-k ez du atzealdeanra egiteko baimenik.
 
 Jarraitu zure telefonorako \"Don't kill my app\" gida eta aplikatu instrukzioak zure MicroG instalazioan.
 
 Horrek aplikazioa funtzionatzeko behar du"</string>
-  <string name="gms_core_dialog_open_website_text">Ireki webgunea</string>
-  <string name="gms_core_dialog_not_whitelisted_using_battery_optimizations_message">"MicroG-ren bateria optimizazioak desaktibatu behar dira arazoak saihesteko.
+  <string name="microg_dialog_open_website_text">Ireki webgunea</string>
+  <string name="microg_dialog_not_whitelisted_using_battery_optimizations_message">"MicroG-ren bateria optimizazioak desaktibatu behar dira arazoak saihesteko.
 
 MicroG-ren bateria optimizazioak desaktibatzeak ez du eragina negatiboa izango bateriaren erabileraan.
 
 Sakatu jarraitu botoia eta onartu optimizazio aldaketak"</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_title">Erakutsi MicroG bateria optimizazio elkarrizketa</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_user_dialog_message">"Hau desgaitzeak MicroG-ren bateria optimizazio oharra ezkutatuko du.
+  <string name="morphe_microg_battery_optimization_dialog_title">Erakutsi MicroG bateria optimizazio elkarrizketa</string>
+  <string name="morphe_microg_battery_optimization_dialog_user_dialog_message">"Hau desgaitzeak MicroG-ren bateria optimizazio oharra ezkutatuko du.
 
 Bateria optimizazioak aldatzen ez badira, honako hauek gerta daitezke:
 • Aplikazioa ausaz itxi daiteke
 • Jakinarazpenek ez dute funtzionatu
 • Atzeko planoko erreprodukzioak ez du funtzionatu"</string>
-  <string name="morphe_gms_core_remote_auth_title">Hasi saioa Google aplikazioetan</string>
-  <string name="morphe_gms_core_remote_auth_summary">MicroG bidez beste Google aplikazio batzuetan saioa hasi izatea ahalbidetzen du</string>
-  <string name="morphe_gms_core_remote_auth_not_available">MicroG berritzailean eguneratzea behar du</string>
+  <string name="morphe_microg_remote_auth_title">Hasi saioa Google aplikazioetan</string>
+  <string name="morphe_microg_remote_auth_summary">MicroG bidez beste Google aplikazio batzuetan saioa hasi izatea ahalbidetzen du</string>
+  <string name="morphe_microg_remote_auth_not_available">MicroG berritzailean eguneratzea behar du</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Ireki sistemaren partekatze panela</string>
   <string name="morphe_open_system_share_sheet_summary">Edukia partekatzean, aplikazioaren ordez sistemaren partekatze panela irekitzen du</string>

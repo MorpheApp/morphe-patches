@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">目前已登入 \"Android VR\"</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">如要使用這項功能，請將「預設用戶端」改為「Android VR」</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"由 MicroG 控制
 
 若要使用舊版登入流程，請停用 \"登入 Google 應用程式\""</string>
@@ -205,7 +205,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 如要登入，請按下下方的「繼續」按鈕"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">登出</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">說明</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"啟動碼：%s
 
 1. 輕觸下方「開啟網站」以開啟「連線裝置」網站
@@ -373,8 +373,8 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- misc.spoof.microGStreamSpoofingPatch -->
   <string name="morphe_microg_stream_spoofing_title">Morphe MicroG 串流偽裝</string>
   <string name="morphe_microg_stream_spoofing_entry_1">已停用</string>
-  <string name="morphe_microg_stream_spoofing_entry_2">使用 Morphe MicroG 本地偽裝（建議）</string>
-  <string name="morphe_microg_stream_spoofing_entry_3">使用 Morphe MicroG API 欺騙</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG 本地欺騙 (建議)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Morphe MicroG API 欺騙</string>
   <string name="morphe_microg_stream_spoofing_unsupported_toast">請更新 MicroG。目前安裝的版本不支援串流欺騙</string>
   <string name="morphe_microg_stream_spoofing_dialog_title">Morphe MicroG 串流欺騙無法運作</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->

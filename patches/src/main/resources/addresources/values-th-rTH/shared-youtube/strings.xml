@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">ลงชื่อเข้าใช้ \'Android VR\' อยู่ในขณะนี้</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">เปลี่ยน \'ไคลเอ็นต์เริ่มต้น\' เป็น \'Android VR\' เพื่อใช้งานคุณสมบัตินี้</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"ควบคุมโดย MicroG
 
 หากต้องการใช้ขั้นตอนการลงชื่อเข้าใช้แบบเก่า ให้ปิดการใช้งาน \"ลงชื่อเข้าใช้แอป Google\""</string>
@@ -205,7 +205,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 หากต้องการลงชื่อเข้าใช้ ให้กดดำเนินการต่อด้านล่าง"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">ออกจากระบบ</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">คำแนะนำ</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"รหัสเปิดใช้งาน: %s
 
 1. กด 'เปิดเว็บไซต์' ด้านล่างเพื่อเปิดเว็บไซต์ 'เชื่อมต่ออุปกรณ์'
@@ -373,8 +373,8 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- misc.spoof.microGStreamSpoofingPatch -->
   <string name="morphe_microg_stream_spoofing_title">การจำลองสตรีมของ Morphe MicroG</string>
   <string name="morphe_microg_stream_spoofing_entry_1">ปิดใช้งาน</string>
-  <string name="morphe_microg_stream_spoofing_entry_2">ใช้การจำลองภายในเครื่องของ Morphe MicroG (แนะนำ)</string>
-  <string name="morphe_microg_stream_spoofing_entry_3">ใช้การจำลอง API ของ Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">การปลอมแปลงท้องถิ่นของ Morphe MicroG (แนะนำ)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">การปลอมแปลง API ของ Morphe MicroG</string>
   <string name="morphe_microg_stream_spoofing_unsupported_toast">กรุณาอัปเดต MicroG เวอร์ชันที่ติดตั้งไม่รองรับการจำลองสตรีม</string>
   <string name="morphe_microg_stream_spoofing_dialog_title">การจำลองสตรีมของ Morphe MicroG ไม่ทำงาน</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->

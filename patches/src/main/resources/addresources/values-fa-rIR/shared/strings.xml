@@ -231,51 +231,51 @@ Second \"item\" text"</string>
 
 رفتار پیش‌تر در جست‌وجو از بین رفت؛ بنابراین ممکن است بیش از یک پرچم دخیل باشد یا یکی از پاسخ‌ها اشتباه بوده باشد"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
-  <!-- misc.gms.gmsCoreSupportResourcePatch -->
-  <string name="morphe_gms_core_screen_summary">پیکربندی گزینه‌های MicroG</string>
+  <!-- misc.gms.microGSupportResourcePatch -->
+  <string name="morphe_microg_screen_summary">پیکربندی گزینه‌های MicroG</string>
   <string name="microg_settings_ai_hint">مدیریت ورود به حساب گوگل، GmsCore و تنظیمات اعلان‌های پوشه‌ای پس‌زمینه</string>
   <string name="microg_settings_summary">بازکردن تنظیمات MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
-  <string name="gms_core_toast_not_installed_message">MicroG نصب نیست. آن را نصب کنید</string>
-  <string name="gms_core_dialog_title">اقدام لازم است</string>
-  <string name="gms_core_dialog_old_microg_title">MicroG جدید مورد نیاز است</string>
-  <string name="gms_core_dialog_old_microg_message">"این برنامه اکنون به MicroG جدید نیاز دارد و دیگر با MicroG قدیمی که نصب کرده‌اید سازگار نیست
+  <string name="microg_toast_not_installed_message">MicroG نصب نیست. آن را نصب کنید</string>
+  <string name="microg_dialog_title">اقدام لازم است</string>
+  <string name="microg_dialog_old_microg_title">MicroG جدید مورد نیاز است</string>
+  <string name="microg_dialog_old_microg_message">"این برنامه اکنون به MicroG جدید نیاز دارد و دیگر با MicroG قدیمی که نصب کرده‌اید سازگار نیست
 
 MicroG قدیمی نمی‌تواند به نسخه جدید به‌روزرسانی شود. برای باز کردن وب‌سایت ضربه بزنید، سپس MicroG جدید را دانلود و نصب کنید
 
 ابتدا MicroG قدیمی را لغو نصب نکنید تا حساب‌های شما بتوانند به MicroG جدید منتقل شوند"</string>
-  <string name="gms_core_dialog_outdated_message">"MicroG شما، نسخهٔ %1$s، قدیمی است و ممکن است مشکل ایجاد کند.
+  <string name="microg_dialog_outdated_message">"MicroG شما، نسخهٔ %1$s، قدیمی است و ممکن است مشکل ایجاد کند.
 
 لطفاً MicroG را به جدیدترین نسخهٔ %2$s به‌روزرسانی کنید"</string>
-  <string name="gms_core_dialog_ignore_text">نادیده‌گرفتن</string>
-  <string name="gms_core_dialog_conflict_message">"MicroG نصب‌شده توسط Morphe توصیه نمی‌شود:
+  <string name="microg_dialog_ignore_text">نادیده‌گرفتن</string>
+  <string name="microg_dialog_conflict_message">"MicroG نصب‌شده توسط Morphe توصیه نمی‌شود:
 
 %s
 
 برای حذف آن ضربه بزنید، سپس این برنامه را دوباره باز کنید و MicroG RE را نصب کنید"</string>
-  <string name="gms_core_dialog_uninstall_text">حذف</string>
+  <string name="microg_dialog_uninstall_text">حذف</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
-  <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG اجازهٔ اجرا در پس‌زمینه را ندارد.
+  <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG اجازهٔ اجرا در پس‌زمینه را ندارد.
 
 راهنمای «برنامهٔ من را نکش» را برای تلفن خود دنبال کنید و دستورالعمل‌ها را برای نصب MicroG اعمال کنید.
 
 این کار برای کارکرد برنامه لازم است"</string>
-  <string name="gms_core_dialog_open_website_text">بازکردن وب‌سایت</string>
-  <string name="gms_core_dialog_not_whitelisted_using_battery_optimizations_message">"برای جلوگیری از مشکلات، بهینه‌سازی‌های باتری MicroG باید غیرفعال شوند.
+  <string name="microg_dialog_open_website_text">بازکردن وب‌سایت</string>
+  <string name="microg_dialog_not_whitelisted_using_battery_optimizations_message">"برای جلوگیری از مشکلات، بهینه‌سازی‌های باتری MicroG باید غیرفعال شوند.
 
 غیرفعال‌کردن بهینه‌سازی باتری برای MicroG تأثیر منفی بر مصرف باتری نخواهد داشت.
 
 روی دکمهٔ ادامه ضربه بزنید و تغییرات بهینه‌سازی را اجازه دهید"</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_title">نمایش گفت‌وگوی بهینه‌سازی باتری MicroG</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_user_dialog_message">"با غیرفعال‌کردن این گزینه، پیام بهینه‌سازی باتری MicroG پنهان می‌شود.
+  <string name="morphe_microg_battery_optimization_dialog_title">نمایش گفت‌وگوی بهینه‌سازی باتری MicroG</string>
+  <string name="morphe_microg_battery_optimization_dialog_user_dialog_message">"با غیرفعال‌کردن این گزینه، پیام بهینه‌سازی باتری MicroG پنهان می‌شود.
 
 اگر بهینه‌سازی‌های باتری تغییر نکنند، ممکن است این مشکلات را تجربه کنید:
 • برنامه ممکن است به‌طور تصادفی بسته شود
 • اعلان‌ها ممکن است کار نکنند
 • پخش در پس‌زمینه ممکن است کار نکند"</string>
-  <string name="morphe_gms_core_remote_auth_title">ورود به برنامه‌های Google</string>
-  <string name="morphe_gms_core_remote_auth_summary">اجازه می‌دهد از طریق MicroG به سایر برنامه‌های Google وارد شوید</string>
-  <string name="morphe_gms_core_remote_auth_not_available">نیازمند به‌روزرسانی به آخرین نسخه MicroG است</string>
+  <string name="morphe_microg_remote_auth_title">ورود به برنامه‌های Google</string>
+  <string name="morphe_microg_remote_auth_summary">اجازه می‌دهد از طریق MicroG به سایر برنامه‌های Google وارد شوید</string>
+  <string name="morphe_microg_remote_auth_not_available">نیازمند به‌روزرسانی به آخرین نسخه MicroG است</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">بازکردن برگهٔ اشتراک‌گذاری سیستم</string>
   <string name="morphe_open_system_share_sheet_summary">هنگام اشتراک‌گذاری محتوا، به‌جای برگهٔ درون‌برنامه‌ای، برگهٔ اشتراک‌گذاری سیستم را باز می‌کند</string>

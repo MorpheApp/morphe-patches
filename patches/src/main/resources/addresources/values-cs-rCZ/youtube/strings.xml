@@ -143,6 +143,10 @@ Chcete-li zajistit fungování během přehrávání na pozadí, nastavte využi
   <string name="morphe_discord_rpc_button_label_summary">Text tlačítka, které otevře video</string>
   <string name="morphe_discord_rpc_placeholders_summary">Zástupné symboly: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Odstraní video z vašeho profilu, když je přehrávání pozastaveno</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Zobrazit animovaný náhled</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Zobrazit krátký animovaný náhled videa místo jeho miniatury, pokud video nějaký má
+
+Vyžaduje přihlášení pomocí vašeho účtu Discord"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Zobrazí tlačítko, které otevře video v YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Zobrazí uplynulý a zbývající čas videa</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -1818,7 +1822,7 @@ Chcete-li zobrazit nabídku „Audio Track“, změňte možnost „Spoof video 
   <string name="morphe_liquid_glass_miniplayer_title">Mini přehrávač</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Aplikuje efekt tekutého skla na skleněný navigační panel</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Navigační panel</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Aplikuje tekuté sklo na tlačítka přehrávače a mini přehrávače namísto jejich rozostření</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Aplikuje tekuté sklo na skleněné ovládací prvky přehrávače a na tlačítka mini přehrávače, pokud jsou skleněné ovládací prvky přehrávače zapnuté</string>
   <string name="morphe_liquid_glass_player_buttons_title">Tlačítka přehrávače a mini přehrávače</string>
   <string name="morphe_liquid_glass_settings_summary_none">Zapnuto, ale nikde není aplikováno</string>
   <string name="morphe_liquid_glass_settings_summary_off">Vypnuto</string>
@@ -1829,7 +1833,7 @@ Chcete-li zobrazit nabídku „Audio Track“, změňte možnost „Spoof video 
   <string name="morphe_liquid_glass_studio_hint">Přetáhněte náhled nebo klepněte na karty</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Podržte a přetáhněte přes karty s přizvednutou skleněnou čočkou</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Podržte a posuňte karty</string>
-  <string name="morphe_liquid_glass_studio_note">Tekuté sklo se vykresluje přes skleněný navigační panel, skleněný mini přehrávač, skleněná menu a skleněné odznaky miniatur. Tyto funkce zapněte v jejich vlastních nastaveních. Tlačítka přehrávače a mini přehrávače nevyžadují další nastavení</string>
+  <string name="morphe_liquid_glass_studio_note">Tekuté sklo se vykresluje přes skleněný navigační panel, sklenený mini přehrávač, skleněná menu, skleněné značky miniatur a skleněné ovládací prvky přehrávače. Zapněte je v jejich vlastních nastaveních. Tlačítka mini přehrávače používají nastavení skleněných ovládacích prvků přehrávače</string>
   <string name="morphe_liquid_glass_studio_preview_dark">Tmavý</string>
   <string name="morphe_liquid_glass_studio_preview_light">Světlý</string>
   <string name="morphe_liquid_glass_studio_preview_move">Přesunout</string>

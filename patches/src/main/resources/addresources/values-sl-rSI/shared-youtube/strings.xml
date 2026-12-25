@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Trenutno ste prijavljeni v \'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Če želite uporabljati to funkcijo, spremenite \'Privzeti odjemalec\' v \'Android VR\'</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Upravlja MicroG
 
 Če želite uporabiti stari postopek prijave, onemkničite možnost \"Prijava v Googlove aplikacije\""</string>
@@ -205,7 +205,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 Če se želite prijaviti, pritisnite spodaj Nadaljuj"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Odjava</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Navodila</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Aktivacijska koda: %s
 
 1. Kliknite 'Odprite spletno mesto' spodaj, da odprete spletno mesto 'Povežite napravo'.
@@ -373,8 +373,8 @@ Vendar pa bo to beležilo tudi nekaj uporabniških podatkov, kot je vaš IP nasl
   <!-- misc.spoof.microGStreamSpoofingPatch -->
   <string name="morphe_microg_stream_spoofing_title">Morphe MicroG lažno predstavljanje tokov</string>
   <string name="morphe_microg_stream_spoofing_entry_1">Onemogočeno</string>
-  <string name="morphe_microg_stream_spoofing_entry_2">Uporabi lokalno lažno predstavljanje Morphe MicroG (priporočeno)</string>
-  <string name="morphe_microg_stream_spoofing_entry_3">Uporabi lažno predstavljanje Morphe MicroG API</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Lokalno simuliranje Morphe MicroG (priporočeno)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Simuliranje API Morphe MicroG</string>
   <string name="morphe_microg_stream_spoofing_unsupported_toast">Posodobite MicroG. Nameščena različica ne podpira lažnega predstavljanja tokov</string>
   <string name="morphe_microg_stream_spoofing_dialog_title">Lažno predstavljanje tokov Morphe MicroG ne deluje</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->

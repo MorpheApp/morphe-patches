@@ -143,6 +143,10 @@ Para que siga funcionando durante la reproducción en segundo plano, establece e
   <string name="morphe_discord_rpc_button_label_summary">Texto del botón que abre el vídeo</string>
   <string name="morphe_discord_rpc_placeholders_summary">Marcadores de posición: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Quita el vídeo de tu perfil mientras la reproducción está en pausa</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Mostrar vista previa animada</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Muestra una vista previa animada corta del video en lugar de su miniatura, si el video tiene una
+
+Requiere iniciar sesión con tu cuenta de Discord"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Mostrar un botón que abra el video en YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Mostrar el tiempo transcurrido y el restante del video</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -1818,7 +1822,7 @@ Para mostrar el menú 'Pista de audio', cambia 'Falsificar transmisiones de víd
   <string name="morphe_liquid_glass_miniplayer_title">Reproductor en miniatura</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Aplica cristal líquido a la barra de navegación de cristal</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Barra de navegación</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Aplica cristal líquido a los botones del reproductor y del miniplayer, en lugar de su desenfoque</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Aplica vidrio líquido a los controles de reproducción de vidrio y a los botones del miniplayer si los controles de reproducción de vidrio están activados</string>
   <string name="morphe_liquid_glass_player_buttons_title">Botones del reproductor y del miniplayer</string>
   <string name="morphe_liquid_glass_settings_summary_none">Activado, pero no se aplica en ningún lugar</string>
   <string name="morphe_liquid_glass_settings_summary_off">Desactivado</string>
@@ -1829,7 +1833,7 @@ Para mostrar el menú 'Pista de audio', cambia 'Falsificar transmisiones de víd
   <string name="morphe_liquid_glass_studio_hint">Arrastra la vista previa o toca las pestañas</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Mantén pulsado y arrastra por las pestañas con una lente de cristal elevada</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Mantén pulsado y desliza las pestañas</string>
-  <string name="morphe_liquid_glass_studio_note">El cristal líquido se dibuja sobre la barra de navegación de cristal, el miniplayer de cristal, los menús de cristal y las insignias de miniaturas de cristal. Actívalos en sus propios ajustes. Los botones del reproductor y del miniplayer no necesitan otro ajuste</string>
+  <string name="morphe_liquid_glass_studio_note">El vidrio líquido se aplica sobre la barra de navegación de vidrio, el miniplayer de vidrio, los menús de vidrio, las insignias de miniaturas de vidrio y los controles del reproductor de vidrio. Actívelos en sus propios ajustes. Los botones del miniplayer utilizan el ajuste de los controles del reproductor de vidrio</string>
   <string name="morphe_liquid_glass_studio_preview_dark">Oscuro</string>
   <string name="morphe_liquid_glass_studio_preview_light">Claro</string>
   <string name="morphe_liquid_glass_studio_preview_move">Mover</string>

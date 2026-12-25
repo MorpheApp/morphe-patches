@@ -231,51 +231,51 @@ Zdá sa, že správanie aplikácie nie je riadené žiadnym funkčným prepína�
 
 Správanie sa počas hľadania stratilo, takže môže byť zapojených viac prepínačov alebo bola jedna z odpovedí nesprávna"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
-  <!-- misc.gms.gmsCoreSupportResourcePatch -->
-  <string name="morphe_gms_core_screen_summary">Konfigurovať možnosti MicroG</string>
+  <!-- misc.gms.microGSupportResourcePatch -->
+  <string name="morphe_microg_screen_summary">Konfigurovať možnosti MicroG</string>
   <string name="microg_settings_ai_hint">Spravovať prihlasovanie do účtu Google, GmsCore a nastavenia push oznámení na pozadí</string>
   <string name="microg_settings_summary">Otvorte nastavenia microG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
-  <string name="gms_core_toast_not_installed_message">microG nie je nainštalovaný. Nainštalujte ho</string>
-  <string name="gms_core_dialog_title">Vyžaduje sa akcia</string>
-  <string name="gms_core_dialog_old_microg_title">Vyžadovaný nový MicroG</string>
-  <string name="gms_core_dialog_old_microg_message">"Táto aplikácia teraz vyžaduje nový MicroG a už nefunguje so starým MicroG, ktorý máte nainštalovaný.
+  <string name="microg_toast_not_installed_message">microG nie je nainštalovaný. Nainštalujte ho</string>
+  <string name="microg_dialog_title">Vyžaduje sa akcia</string>
+  <string name="microg_dialog_old_microg_title">Vyžadovaný nový MicroG</string>
+  <string name="microg_dialog_old_microg_message">"Táto aplikácia teraz vyžaduje nový MicroG a už nefunguje so starým MicroG, ktorý máte nainštalovaný.
 
 Starý MicroG sa nemôže aktualizovať na nový. Klepnutím otvortete webovú stránku, kde si môžete stiahnuť a nainštalovať nový MicroG.
 
 Najprv neodinštalujte starý MicroG, aby sa vaše účty mohli skopírovať do nového MicroG"</string>
-  <string name="gms_core_dialog_outdated_message">"Vaša verzia MicroG v%1$s je zastaraná a môže spôsobovať problémy.
+  <string name="microg_dialog_outdated_message">"Vaša verzia MicroG v%1$s je zastaraná a môže spôsobovať problémy.
 
 Prosím, aktualizujte MicroG na najnovšiu verziu v%2$s"</string>
-  <string name="gms_core_dialog_ignore_text">Ignorovať</string>
-  <string name="gms_core_dialog_conflict_message">"Inštalovaný MicroG nie je odporúčaný aplikáciou Morphe:
+  <string name="microg_dialog_ignore_text">Ignorovať</string>
+  <string name="microg_dialog_conflict_message">"Inštalovaný MicroG nie je odporúčaný aplikáciou Morphe:
 
 %s
 
 Ťuknite na odinštalovanie, potom znova otvorete túto aplikáciu a nainštalujte MicroG RE"</string>
-  <string name="gms_core_dialog_uninstall_text">Odinštalovať</string>
+  <string name="microg_dialog_uninstall_text">Odinštalovať</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
-  <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"microG nemá povolenie spúšťať sa na pozadí.
+  <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"microG nemá povolenie spúšťať sa na pozadí.
 
 Postupujte podľa návodu na 'Don't kill my app' pre váš telefón a aplikujte inštrukcie na vašu inštaláciu microG.
 
 Je to potrebné pre správnu funkciu aplikácie"</string>
-  <string name="gms_core_dialog_open_website_text">Prejsť na webovú stránku</string>
-  <string name="gms_core_dialog_not_whitelisted_using_battery_optimizations_message">"Aby sa predišlo problémom optimalizácie batérie pre microG musia byť vypnuté.
+  <string name="microg_dialog_open_website_text">Prejsť na webovú stránku</string>
+  <string name="microg_dialog_not_whitelisted_using_battery_optimizations_message">"Aby sa predišlo problémom optimalizácie batérie pre microG musia byť vypnuté.
 
 Vypnutie optimalizácie batérie pre microG neovplyvní spotrebu batérie.
 
 Ťuknite na tlačidlo pokračovať a povoľte zmeny optimalizácie"</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_title">Zobraziť dialóg pre optimalizáciu batérie pre MicroG</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_user_dialog_message">"Vypnutím sa skryje výzva MicroG na optimalizáciu batérie.
+  <string name="morphe_microg_battery_optimization_dialog_title">Zobraziť dialóg pre optimalizáciu batérie pre MicroG</string>
+  <string name="morphe_microg_battery_optimization_dialog_user_dialog_message">"Vypnutím sa skryje výzva MicroG na optimalizáciu batérie.
 
 Ak nezmeníte optimalizácie batérie môže sa stať, že:
 • aplikácia sa môže náhodne zatvoriť,
 • upozornenia nebudú fungovať,
 • prehrávanie na pozadí nemusí fungovať"</string>
-  <string name="morphe_gms_core_remote_auth_title">Prihlásiť sa do aplikácií Google</string>
-  <string name="morphe_gms_core_remote_auth_summary">Umožňuje prihlásenie do ostatných aplikácií Google prostredníctvom MicroG</string>
-  <string name="morphe_gms_core_remote_auth_not_available">Vyžaduje aktualizáciu na najnovší MicroG</string>
+  <string name="morphe_microg_remote_auth_title">Prihlásiť sa do aplikácií Google</string>
+  <string name="morphe_microg_remote_auth_summary">Umožňuje prihlásenie do ostatných aplikácií Google prostredníctvom MicroG</string>
+  <string name="morphe_microg_remote_auth_not_available">Vyžaduje aktualizáciu na najnovší MicroG</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Otvoriť systémové menu zdieľania</string>
   <string name="morphe_open_system_share_sheet_summary">Pri zdieľaní obsahu otvára systémový zdieľací panel namiesto vstavaného</string>

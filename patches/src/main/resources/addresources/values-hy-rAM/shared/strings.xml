@@ -231,51 +231,51 @@ Second \"item\" text"</string>
 
 Վարքագիծն անհետացավ որոնման ավելի վաղ փուլում, ուստի հնարավոր է, որ ներգրավված լինեն մեկից ավելի դրոշակներ, կամ պատասխաններից մեկը սխալ էր"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
-  <!-- misc.gms.gmsCoreSupportResourcePatch -->
-  <string name="morphe_gms_core_screen_summary">Կարգավորել MicroG-ի տարբերակները</string>
+  <!-- misc.gms.microGSupportResourcePatch -->
+  <string name="morphe_microg_screen_summary">Կարգավորել MicroG-ի տարբերակները</string>
   <string name="microg_settings_ai_hint">Կառավարեք Google հաշվի մուտքի, GmsCore-ի և հետնապլանային push ծանուցումների կարգավորումները</string>
   <string name="microg_settings_summary">Բացել MicroG-ի կարգավորումները</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
-  <string name="gms_core_toast_not_installed_message">MicroG-ն տեղադրված չէ: Տեղադրեք այն</string>
-  <string name="gms_core_dialog_title">Պահանջվում է գործողություն</string>
-  <string name="gms_core_dialog_old_microg_title">Պահանջվում է նոր MicroG</string>
-  <string name="gms_core_dialog_old_microg_message">"Այս հավելվածին այժմ անհրաժեշտ է նոր MicroG, և այն այլևս չի աշխատում ձեր տեղադրած հին MicroG-ի հետ
+  <string name="microg_toast_not_installed_message">MicroG-ն տեղադրված չէ: Տեղադրեք այն</string>
+  <string name="microg_dialog_title">Պահանջվում է գործողություն</string>
+  <string name="microg_dialog_old_microg_title">Պահանջվում է նոր MicroG</string>
+  <string name="microg_dialog_old_microg_message">"Այս հավելվածին այժմ անհրաժեշտ է նոր MicroG, և այն այլևս չի աշխատում ձեր տեղադրած հին MicroG-ի հետ
 
 Հին MicroG-ն հնարավոր չէ թարմացնել նորին: Պատկերեք՝ բացելու համար վեբկայքը, այնուհետև ներբեռնեք և տեղադրեք նոր MicroG-ն
 
 Մի՛ հեռացրեք հին MicroG-ն նախօրոք, որպեսզի ձեր հաշիվները կարողանան պատճենվել նոր MicroG-ի մեջ"</string>
-  <string name="gms_core_dialog_outdated_message">"Ձեր MicroG v%1$s-ն հնացած է և կարող է խնդիրներ առաջացնել:
+  <string name="microg_dialog_outdated_message">"Ձեր MicroG v%1$s-ն հնացած է և կարող է խնդիրներ առաջացնել:
 
 Խնդրում ենք թարմացնել MicroG-ն մինչև վերջին v%2$s տարբերակը"</string>
-  <string name="gms_core_dialog_ignore_text">Անտեսել</string>
-  <string name="gms_core_dialog_conflict_message">"Տեղադրված MicroG-ն չի խորհուրդ տրվում Morphe-ի կողմից.
+  <string name="microg_dialog_ignore_text">Անտեսել</string>
+  <string name="microg_dialog_conflict_message">"Տեղադրված MicroG-ն չի խորհուրդ տրվում Morphe-ի կողմից.
 
 %s
 
 Հպեք այն հեռացնելու համար, այնուհետև նորից բացեք այս հավելվածը և տեղադրեք MicroG RE-ն"</string>
-  <string name="gms_core_dialog_uninstall_text">Հեռացնել</string>
+  <string name="microg_dialog_uninstall_text">Հեռացնել</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
-  <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG-ն չունի հետին պլանում աշխատելու թույլտվություն:
+  <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG-ն չունի հետին պլանում աշխատելու թույլտվություն:
 
 Հետևեք ձեր հեռախոսի համար նախատեսված \"Don't kill my app\" ուղեցույցին և կիրառեք հրահանգները ձեր MicroG-ի տեղադրման համար:
 
 Սա անհրաժեշտ է հավելվածի աշխատանքի համար"</string>
-  <string name="gms_core_dialog_open_website_text">Բացել կայքը</string>
-  <string name="gms_core_dialog_not_whitelisted_using_battery_optimizations_message">"Խնդիրներից խուսափելու համար MicroG-ի մարտկոցի օպտիմիզացիան պետք է անջատված լինի:
+  <string name="microg_dialog_open_website_text">Բացել կայքը</string>
+  <string name="microg_dialog_not_whitelisted_using_battery_optimizations_message">"Խնդիրներից խուսափելու համար MicroG-ի մարտկոցի օպտիմիզացիան պետք է անջատված լինի:
 
 MicroG-ի համար մարտկոցի օպտիմիզացիայի անջատումը բացասաբար չի անդրադառնա մարտկոցի օգտագործման վրա:
 
 Սեղմեք շարունակել կոճակը և թույլ տվեք օպտիմիզացիայի փոփոխությունները"</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_title">Ցույց տալ MicroG-ի մարտկոցի օպտիմիզացման երկխոսությունը</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_user_dialog_message">"Սա անջատելը կթաքցնի MicroG-ի մարտկոցի օպտիմիզացման հուշումը
+  <string name="morphe_microg_battery_optimization_dialog_title">Ցույց տալ MicroG-ի մարտկոցի օպտիմիզացման երկխոսությունը</string>
+  <string name="morphe_microg_battery_optimization_dialog_user_dialog_message">"Սա անջատելը կթաքցնի MicroG-ի մարտկոցի օպտիմիզացման հուշումը
 
 Եթե մարտկոցի օպտիմիզացումները չփոխվեն, ապա դուք կարող եք հանդիպել հետևյալին.
 • Հավելվածը կարող է պատահականորեն փակվել
 • Ծանուցումները կարող են չաշխատել
 • Հետնապլանի վերարտադրությունը կարող է չաշխատել"</string>
-  <string name="morphe_gms_core_remote_auth_title">Մուտք գործեք Google-ի հավելվածներ</string>
-  <string name="morphe_gms_core_remote_auth_summary">Թույլ է տալիս մուտք գործել Google-ի այլ հավելվածներ MicroG-ի միջոցով</string>
-  <string name="morphe_gms_core_remote_auth_not_available">Պահանջվում է թարմացնել մինչև վերջին MicroG</string>
+  <string name="morphe_microg_remote_auth_title">Մուտք գործեք Google-ի հավելվածներ</string>
+  <string name="morphe_microg_remote_auth_summary">Թույլ է տալիս մուտք գործել Google-ի այլ հավելվածներ MicroG-ի միջոցով</string>
+  <string name="morphe_microg_remote_auth_not_available">Պահանջվում է թարմացնել մինչև վերջին MicroG</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Բացել համակարգի կիսման էջը</string>
   <string name="morphe_open_system_share_sheet_summary">Բովանդակությունը կիսելիս բացում է համակարգի կիսման պատուհանը՝ հավելվածի ներսի պատուհանի փոխարեն</string>

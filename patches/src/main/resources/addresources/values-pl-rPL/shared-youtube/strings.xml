@@ -125,7 +125,7 @@ Aby zmienić ikonę wszędzie, zmodyfikuj ponownie i zmień opcję modyfikacji \
 
 Jeśli masz YouTube Premium, to ustawienie może nie być wymagane"</string>
   <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_spoof_video_streams_unavailable_summary">Aby użyć tej funkcji, wyłącz „Podmienianie strumieni Morphe MicroG”</string>
+  <string name="morphe_spoof_video_streams_unavailable_summary">Aby użyć tej funkcji, wyłącz \"Fałszowanie strumieni Morphe MicroG\"</string>
   <string name="morphe_spoof_video_streams_ai_hint">Naprawia filmy, które nie chcą się odtwarzać, ciągle się ładują lub buforują albo wyświetlają błąd odtwarzania lub komunikat \"Treść jest niedostępna\"</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Nie można przechwycić żadnego ze strumieni klienta</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Obecnie zalogowano do \"Android VR\"</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Aby użyć tej funkcji, zmień \"Domyślny klient\" na \"Android VR\"</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Zarządzane przez MicroG
 
 ​Aby użyć starszego sposobu logowania, wyłącz opcję \"Logowanie w aplikacjach Google\""</string>
@@ -205,7 +205,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 Aby się zalogować, naciśnij \"Kontynuuj\" poniżej"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Wyloguj się</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Instrukcja</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Kod aktywacyjny: %s
 
 1. Dotknij \"Otwórz stronę\" poniżej, aby przejść do strony \"Połącz urządzenie\"
@@ -371,16 +371,16 @@ Jednakże spowoduje to również zapisywanie niektórych danych użytkownika, ta
   <string name="morphe_remove_viewer_discretion_dialog_title">Usuń okno z ostrzeżeniem dla widzów</string>
   <string name="morphe_remove_viewer_discretion_dialog_summary">To nie omija ograniczenia wiekowego. Po prostu automatycznie je akceptuje</string>
   <!-- misc.spoof.microGStreamSpoofingPatch -->
-  <string name="morphe_microg_stream_spoofing_title">Podmienianie strumieni Morphe MicroG</string>
-  <string name="morphe_microg_stream_spoofing_entry_1">Wyłączona</string>
-  <string name="morphe_microg_stream_spoofing_entry_2">Użyj lokalnego podmieniania strumieni Morphe MicroG (zalecane)</string>
-  <string name="morphe_microg_stream_spoofing_entry_3">Użyj podmieniania API Morphe MicroG</string>
-  <string name="morphe_microg_stream_spoofing_unsupported_toast">Zaktualizuj MicroG. Zainstalowana wersja nie obsługuje podmieniania strumieni</string>
-  <string name="morphe_microg_stream_spoofing_dialog_title">Podmienianie strumieni Morphe MicroG nie działa</string>
+  <string name="morphe_microg_stream_spoofing_title">Fałszowanie strumieni Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_entry_1">Wyłączone</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Lokalne fałszowanie Morphe MicroG (zalecane)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Fałszowanie API Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_unsupported_toast">Zaktualizuj MicroG. Zainstalowana wersja nie obsługuje fałszowania strumieni</string>
+  <string name="morphe_microg_stream_spoofing_dialog_title">Fałszowanie strumieni Morphe MicroG nie działa</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
   <string name="morphe_microg_stream_spoofing_dialog_message">"Morphe MicroG nie mógł uzyskać danych potrzebnych do odtwarzania filmów
 
-Włącz opcję „Podmieniaj strumienie wideo”, aby naprawić odtwarzanie"</string>
+​Włącz \"Fałszowanie strumieni filmów\", aby naprawić odtwarzanie"</string>
   <string name="morphe_microg_stream_spoofing_dialog_turn_on">Włącz</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Fałszuj wersję aplikacji</string>

@@ -231,51 +231,51 @@ Second \"item\" text"</string>
 
 ქცევა ძიების ადრეულ ეტაპზე გაქრა, ამიტომ შესაძლოა რამდენიმე დროშა იყოს ჩართული ან ერთ-ერთი პასუხი არასწორი იყო"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
-  <!-- misc.gms.gmsCoreSupportResourcePatch -->
-  <string name="morphe_gms_core_screen_summary">MicroG-ის პარამეტრების კონფიგურაცია</string>
+  <!-- misc.gms.microGSupportResourcePatch -->
+  <string name="morphe_microg_screen_summary">MicroG-ის პარამეტრების კონფიგურაცია</string>
   <string name="microg_settings_ai_hint">მართეთ Google ექაუნთში შესვლის, GmsCore-ისა და ფონური push შეტყობინებების პარამეტრები</string>
   <string name="microg_settings_summary">გახსენით MicroG-ის პარამეტრები</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
-  <string name="gms_core_toast_not_installed_message">MicroG არ არის დაინსტალირებული. დააინსტალირეთ</string>
-  <string name="gms_core_dialog_title">საჭიროა მოქმედება</string>
-  <string name="gms_core_dialog_old_microg_title">საჭიროა ახალი MicroG</string>
-  <string name="gms_core_dialog_old_microg_message">"ამ აპლიკაციას ახლა სჭირდება ახალი MicroG და აღარ მუშაობს თქვენს მიერ დაინსტალირებული ძველი MicroG-ისთან ერთად.
+  <string name="microg_toast_not_installed_message">MicroG არ არის დაინსტალირებული. დააინსტალირეთ</string>
+  <string name="microg_dialog_title">საჭიროა მოქმედება</string>
+  <string name="microg_dialog_old_microg_title">საჭიროა ახალი MicroG</string>
+  <string name="microg_dialog_old_microg_message">"ამ აპლიკაციას ახლა სჭირდება ახალი MicroG და აღარ მუშაობს თქვენს მიერ დაინსტალირებული ძველი MicroG-ისთან ერთად.
 
 ძველი MicroG ვერ განახლდება ახლად. დააჭირეთ ვებგვერდის გასახსნელად, შემდეგ ჩამოტვირთეთ და დააინსტალირეთ ახალი MicroG.
 
 თავიდან ნუ წაშლით ძველ MicroG-ს, რათა თქვენი ანგარიშები კოპირდეს ახალ MicroG-ში"</string>
-  <string name="gms_core_dialog_outdated_message">"თქვენი MicroG v%1$s მოძველებულია და შესაძლოა პრობლემები გამოიწვიოს.
+  <string name="microg_dialog_outdated_message">"თქვენი MicroG v%1$s მოძველებულია და შესაძლოა პრობლემები გამოიწვიოს.
 
 გთხოვთ, განაახლოთ MicroG უახლეს ვერსიაზე v%2$s"</string>
-  <string name="gms_core_dialog_ignore_text">იგნორირება</string>
-  <string name="gms_core_dialog_conflict_message">"ინსტალირებული MicroG არ არის რეკომენდებული Morphe-ს მიერ:
+  <string name="microg_dialog_ignore_text">იგნორირება</string>
+  <string name="microg_dialog_conflict_message">"ინსტალირებული MicroG არ არის რეკომენდებული Morphe-ს მიერ:
 
 %s
 
 დააჭირეთ მის წასაშლელად, შემდეგ ხელახლა გახსენით ეს აპლიკაცია და დააინსტალირეთ MicroG RE"</string>
-  <string name="gms_core_dialog_uninstall_text">წაშლა</string>
+  <string name="microg_dialog_uninstall_text">წაშლა</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
-  <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG-ს არ აქვს ფონურ რეჟიმში მუშაობის უფლება.
+  <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG-ს არ აქვს ფონურ რეჟიმში მუშაობის უფლება.
 
 გაეცანით \"Don't kill my app\" გზამკვლევს თქვენი ტელეფონისთვის და მიჰყევით ინსტრუქციებს MicroG-ის ინსტალაციისთვის.
 
 ეს აუცილებელია აპლიკაციის გამართული მუშაობისთვის"</string>
-  <string name="gms_core_dialog_open_website_text">გახსენით ვებგვერდი</string>
-  <string name="gms_core_dialog_not_whitelisted_using_battery_optimizations_message">"პრობლემების თავიდან ასაცილებლად, MicroG-ის ბატარეის ოპტიმიზაცია უნდა იყოს გამორთული.
+  <string name="microg_dialog_open_website_text">გახსენით ვებგვერდი</string>
+  <string name="microg_dialog_not_whitelisted_using_battery_optimizations_message">"პრობლემების თავიდან ასაცილებლად, MicroG-ის ბატარეის ოპტიმიზაცია უნდა იყოს გამორთული.
 
 MicroG-ისთვის ბატარეის ოპტიმიზაციის გამორთვა უარყოფითად არ იმოქმედებს ბატარეის მოხმარებაზე.
 
 დააჭირეთ გაგრძელების ღილაკს და დაეთანხმეთ ოპტიმიზაციის ცვლილებებს"</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_title">MicroG-ის ბატარეის ოპტიმიზაციის დიალოგის ჩვენება</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_user_dialog_message">"ამის გამორთვა დამალავს MicroG-ის ბატარეის ოპტიმიზაციის შეტყობინებას.
+  <string name="morphe_microg_battery_optimization_dialog_title">MicroG-ის ბატარეის ოპტიმიზაციის დიალოგის ჩვენება</string>
+  <string name="morphe_microg_battery_optimization_dialog_user_dialog_message">"ამის გამორთვა დამალავს MicroG-ის ბატარეის ოპტიმიზაციის შეტყობინებას.
 
 თუ ბატარეის ოპტიმიზაცია არ შეიცვლება, შეიძლება წააწყდეთ:
 • აპლიკაცია შეიძლება შემთხვევით დაიხუროს
 • შეტყობინებებმა შესაძლოა არ იმუშაოს
 • ფონურ რეჟიმში დაკვრამ შესაძლოა არ იმუშაოს"</string>
-  <string name="morphe_gms_core_remote_auth_title">შესვლა Google-ის აპლიკაციებში</string>
-  <string name="morphe_gms_core_remote_auth_summary">ნებადა gives შესვლას სხვა Google-ის აპლიკაციებში MicroG-ის მეშვეობით</string>
-  <string name="morphe_gms_core_remote_auth_not_available">საჭიროა განახლება უახლეს MicroG-ზე</string>
+  <string name="morphe_microg_remote_auth_title">შესვლა Google-ის აპლიკაციებში</string>
+  <string name="morphe_microg_remote_auth_summary">ნებადა gives შესვლას სხვა Google-ის აპლიკაციებში MicroG-ის მეშვეობით</string>
+  <string name="morphe_microg_remote_auth_not_available">საჭიროა განახლება უახლეს MicroG-ზე</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">გახსენით სისტემური გაზიარების ფანჯარა</string>
   <string name="morphe_open_system_share_sheet_summary">კონტენტის გაზიარებისას ხსნის სისტემურ გაზიარების პანელს აპლიკაციის შიდა პანელის ნაცვლად</string>

@@ -143,6 +143,10 @@ Fonda ijro etilayotgan vaqtda ishlashini ta'minlash uchun YouTube'ning batareya 
   <string name="morphe_discord_rpc_button_label_summary">Videoni ochadigan tugma matni</string>
   <string name="morphe_discord_rpc_placeholders_summary">Pleysholderlar: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Ijro to\'xtatilganda videoni profilingizdan olib tashlang</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Animatsiyali oldindan ko\'rishni ko\'rsatish</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Agar videoda mavjud bo'lsa, uning miniatyurasi o'rniga videoning qisqa animatsiyali oldindan ko'rinishini ko'rsatish
+
+Discord hisobingiz bilan tizimga kirishni talab qiladi"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Videoni YouTube​da ochadigan tugmani ko\'rsatish</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Videoning o\'tgan va qolgan vaqtini ko\'rsatish</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -1818,7 +1822,7 @@ Cheklovlar:
   <string name="morphe_liquid_glass_miniplayer_title">Mini-pleyer</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Shishali navigatsiya paneliga suyuq shisha effektini qo\'llaydi</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Navigatsiya paneli</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Pleer va miniplayer tugmalarining xiraligini suyuq shisha bilan almashtiradi</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Agar shaffof pleyer boshqaruvi yoqilgan bo\'lsa, shaffof pleyer boshqaruviga va mini-pleyer tugmalariga suyuq shisha effektini qo\'llaydi</string>
   <string name="morphe_liquid_glass_player_buttons_title">Pleer va miniplayer tugmalari</string>
   <string name="morphe_liquid_glass_settings_summary_none">Yoqilgan, lekin hech qayerga qo\'llanilmagan</string>
   <string name="morphe_liquid_glass_settings_summary_off">O\'chirilgan</string>
@@ -1829,7 +1833,7 @@ Cheklovlar:
   <string name="morphe_liquid_glass_studio_hint">Oldindan ko\'rish qismini suring yoki vkladkalar ustiga bosing</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Bosib turing va ko\'tarilgan shisha linzasi bilan vkladkalar bo\'ylab suring</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Bosib turing va vkladkalarni suring</string>
-  <string name="morphe_liquid_glass_studio_note">Suyuq shisha shishasimon navigatsiya paneli, shishasimon miniplayer, shishasimon menyular va shishasimon kichik rasmlar belgilari ustiga chiziladi. Ularni tegishli sozlamalarda yoqing. Pleer va miniplayer tugmalari uchun alohida sozlama shart emas</string>
+  <string name="morphe_liquid_glass_studio_note">Suyuq shisha effekti shaffof navigatsiya paneli, shaffof mini-pleyer, shaffof menyular, shaffof kichik rasm belgilar va shaffof pleyer boshqaruvlari ustiga chiziladi. Ularni o\'z sozlamalarida yoqing. Mini-pleyer tugmalari shaffof pleyer boshqaruvlarining sozlamasidan foydalanadi</string>
   <string name="morphe_liquid_glass_studio_preview_dark">To\'q rangli</string>
   <string name="morphe_liquid_glass_studio_preview_light">Ochiq rangli</string>
   <string name="morphe_liquid_glass_studio_preview_move">Ko\'chirish</string>

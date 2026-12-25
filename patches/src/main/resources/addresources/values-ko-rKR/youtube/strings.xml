@@ -143,6 +143,10 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_button_label_summary">동영상을 여는 버튼의 텍스트</string>
   <string name="morphe_discord_rpc_placeholders_summary">자리 표시자: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">재생이 일시중지된 동안 프로필에서 동영상을 제거합니다</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">애니메이션 미리보기 표시</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"영상에 미리보기 썸네일 대신 짧은 애니메이션 미리보기를 표시합니다(영상에 해당 기능이 있는 경우)
+
+Discord 계정으로 로그인해야 합니다"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">YouTube에서 동영상을 여는 버튼을 표시합니다</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">동영상의 경과 시간 및 남은 시간을 표시합니다</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -1819,7 +1823,7 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <string name="morphe_liquid_glass_miniplayer_title">미니 플레이어</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">글래스 내비게이션 바에 리퀴드 글래스를 적용합니다</string>
   <string name="morphe_liquid_glass_navigation_bar_title">하단바</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">플레이어 및 미니 플레이어 버튼의 블러 효과 대신 리퀴드 글래스를 적용합니다</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">글래스 플레이어 컨트롤 및 글래스 플레이어 컨트롤이 켜져 있는 경우 미니플레이어 버튼에 리퀴드 글래스를 적용합니다</string>
   <string name="morphe_liquid_glass_player_buttons_title">플레이어 및 미니 플레이어 버튼</string>
   <string name="morphe_liquid_glass_settings_summary_none">켜짐, 하지만 어디에도 적용되지 않음</string>
   <string name="morphe_liquid_glass_settings_summary_off">사용 안함</string>
@@ -1830,7 +1834,7 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <string name="morphe_liquid_glass_studio_hint">미리보기를 드래그하거나 탭을 누르세요</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">글래스 렌즈를 들어 올린 상태로 탭을 가로질러 길게 눌러 드래그하세요</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">탭 길게 눌러 슬라이드</string>
-  <string name="morphe_liquid_glass_studio_note">리퀴드 글래스는 글래스 탐색바, 글래스 미니 플레이어, 글래스 메뉴 및 글래스 썸네일 배지 위에 그려집니다. 해당 설정은 각각의 설정에서 켜 주세요. 플레이어 및 미니 플레이어 버튼은 별도의 설정이 필요하지 않습니다</string>
+  <string name="morphe_liquid_glass_studio_note">글래스 탐색바, 글래스 미니플레이어, 글래스 메뉴, 글래스 썸네일 배지 및 글래스 플레이어 컨트롤 위에 리퀴드 글래스가 그려집니다. 해당 설정에서 이를 켜세요. 미니플레이어 버튼은 글래스 플레이어 컨트롤의 설정을 사용합니다</string>
   <string name="morphe_liquid_glass_studio_preview_dark">다크</string>
   <string name="morphe_liquid_glass_studio_preview_light">라이트</string>
   <string name="morphe_liquid_glass_studio_preview_move">이동</string>
@@ -2428,8 +2432,8 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <string name="morphe_ghost_play_quick_timer_sub">탭하여 지속 시간 선택</string>
   <string name="morphe_ghost_play_save_to_history_failed_toast">YouTube 시청 기록에 저장하지 못했습니다</string>
   <string name="morphe_ghost_play_saved_to_history_toast">YouTube 시청 기록에 저장됨</string>
-  <string name="morphe_ghost_play_session_off_toast">고스트 모드가 꺼져 있습니다</string>
-  <string name="morphe_ghost_play_session_on_toast">고스트 모드가 켜져 있습니다</string>
+  <string name="morphe_ghost_play_session_off_toast">고스트 모드를 비활성화합니다</string>
+  <string name="morphe_ghost_play_session_on_toast">고스트 모드를 활성화합니다</string>
   <string name="morphe_ghost_play_state_off">사용 안함</string>
   <string name="morphe_ghost_play_state_on">켜짐</string>
   <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">타이머가 취소되었으며 고스트 모드가 유지됩니다</string>

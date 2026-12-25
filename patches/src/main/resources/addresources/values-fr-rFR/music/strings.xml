@@ -628,6 +628,10 @@ Pour que cela continue de fonctionner lors de la lecture en arrière-plan, régl
   <string name="morphe_discord_rpc_hide_when_paused_summary">Retirer le morceau de votre profil lorsque la lecture est en pause</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">Nettoyer les métadonnées</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Supprimer les éléments superflus tels que \"Official Video\", \"Remastered\" et \"- Topic\"</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Afficher la pochette animée</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Afficher l'illustration animée du titre si l'option Illustration animée est activée, ou un aperçu animé court si une vidéo est en cours de lecture
+
+Nécessite une connexion à votre compte Discord"</string>
   <string name="morphe_discord_rpc_show_album_title">Afficher le nom de l\'album</string>
   <string name="morphe_discord_rpc_show_album_summary">Afficher le nom de l\'album avec la pochette</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Afficher un bouton permettant d\'ouvrir le morceau dans YouTube Music</string>
@@ -1300,7 +1304,7 @@ Les paroles proviennent de services tiers qui ne sont ni affiliés, ni sponsoris
 L'activation du fondu enchaîné modifie ces paramètres pour vous. L'application redémarre lorsque vous quitterez les paramètres."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Activer</string>
   <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_music_crossfade_setup_dialog_microg">\"L\'usurpation de flux Morphe MicroG\" sera désactivée</string>
+  <string name="morphe_music_crossfade_setup_dialog_microg">\'Falsification du flux de streaming Morphe MicroG\' sera désactivée</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Configurer le fondu enchaîné</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Le fondu enchaîné nécessite le patch \'Spoof video streams\'. Patchez à nouveau l\'application en l\'incluant</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">У дадзены момант вы ўвайшли ў \'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Каб скарыстацца гэтай функцыяй, змяніце \"Кліент па змаўчанні\" на \"Android VR\"</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Кіруецца MicroG
 
 Каб выкарыстаць стары спосаб ўваходу, адключайце \"Увайсці ў праграмы Google\""</string>
@@ -205,7 +205,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 Каб увайсці, націсніце «Працягнуць» ніжэй"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Выйсці</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Інструкцыі</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Код актывацыі: %s
 
 1. Націсніце «Адкрыць вебсайт» ніжэй, каб адкрыць вебсайт «Падключыць прыладу»
@@ -373,8 +373,8 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- misc.spoof.microGStreamSpoofingPatch -->
   <string name="morphe_microg_stream_spoofing_title">Спуфінг стрымаў Morphe MicroG</string>
   <string name="morphe_microg_stream_spoofing_entry_1">Адключана</string>
-  <string name="morphe_microg_stream_spoofing_entry_2">Выкарыстаць лакальны спуфінг Morphe MicroG (рэкамендуецца)</string>
-  <string name="morphe_microg_stream_spoofing_entry_3">Выкарыстаць спэфінг API Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Локальны спфуфінг Morphe MicroG (рэкамендуецца)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Спуфінг API Morphe MicroG</string>
   <string name="morphe_microg_stream_spoofing_unsupported_toast">Абнавіце MicroG. Усталяваная версія не падтрымлівае спэфінг патокаў</string>
   <string name="morphe_microg_stream_spoofing_dialog_title">Спэфінг патокаў Morphe MicroG не працуе</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->

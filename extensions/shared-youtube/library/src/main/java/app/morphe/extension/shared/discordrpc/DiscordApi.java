@@ -13,9 +13,11 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.net.HttpURLConnection;
 import java.nio.charset.StandardCharsets;
+import java.util.UUID;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -114,6 +116,46 @@ public final class DiscordApi {
             return path.isBlank() ? null : "mp:" + path;
         } catch (IOException | JSONException ex) {
             Logger.printDebug(() -> "External asset request failed", ex);
+            return null;
+        }
+    }
+
+    /**
+     * Uploads an animated image. This only works if Activities are enabled for the Discord application.
+     *
+     * @param image WebP image.
+     * @return Null if Discord did not accept the image.
+     */
+    @Nullable
+    static UploadedImage uploadImage(String accessToken, byte[] image) {
+        Utils.verifyOffMainThread();
+        try {
+            HttpURLConnection connection = openConnection(
+                    "applications/" + APPLICATION_ID + "/attachment", accessToken);
+            connection.setRequestMethod("POST");
+            connection.setDoOutput(true);
+            String boundary = UUID.randomUUID().toString();
+            connection.setRequestProperty("Content-Type", "multipart/form-data; boundary=" + boundary);
+
+            ByteArrayOutputStream body = new ByteArrayOutputStream(image.length);
+            body.write(("--" + boundary + "\r\n"
+                    + "Content-Disposition: form-data; name=\"file\"; filename=\"artwork.webp\"\r\n"
+                    + "Content-Type: image/webp\r\n\r\n").getBytes(StandardCharsets.UTF_8));
+            body.write(image);
+            body.write(("\r\n--" + boundary + "--\r\n").getBytes(StandardCharsets.UTF_8));
+            Requester.writeBody(connection, body.toByteArray());
+
+            final int status = connection.getResponseCode();
+            if (status != Requester.HTTP_STATUS_CODE_SUCCESS) {
+                String error = Requester.parseErrorStringAndDisconnect(connection);
+                Logger.printDebug(() -> "Image upload failed with HTTP " + status + " " + error);
+                return null;
+            }
+
+            return new UploadedImage(Requester.parseJSONObjectAndDisconnect(connection)
+                    .getJSONObject("attachment"));
+        } catch (IOException | JSONException ex) {
+            Logger.printDebug(() -> "Image upload failed", ex);
             return null;
         }
     }

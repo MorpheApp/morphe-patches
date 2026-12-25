@@ -231,51 +231,51 @@ Das App-Verhalten scheint nicht durch ein Feature-Flag gesteuert zu sein."</stri
 
 Das Verhalten ist früher in der Suche verschwunden, daher könnte mehr als ein Flag beteiligt sein oder eine der Antworten war falsch."</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
-  <!-- misc.gms.gmsCoreSupportResourcePatch -->
-  <string name="morphe_gms_core_screen_summary">MicroG-Optionen konfigurieren</string>
+  <!-- misc.gms.microGSupportResourcePatch -->
+  <string name="morphe_microg_screen_summary">MicroG-Optionen konfigurieren</string>
   <string name="microg_settings_ai_hint">Google-Konto-Anmeldung, GmsCore und Einstellungen für Hintergrund-Push-Benachrichtigungen verwalten</string>
   <string name="microg_settings_summary">Öffne die MicroG-Einstellungen</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
-  <string name="gms_core_toast_not_installed_message">MicroG ist nicht installiert. Installiere es</string>
-  <string name="gms_core_dialog_title">Aktion notwendig</string>
-  <string name="gms_core_dialog_old_microg_title">Neues MicroG erforderlich</string>
-  <string name="gms_core_dialog_old_microg_message">"Diese App benötigt nun das neue MicroG und funktioniert nicht mehr mit dem installierten alten MicroG
+  <string name="microg_toast_not_installed_message">MicroG ist nicht installiert. Installiere es</string>
+  <string name="microg_dialog_title">Aktion notwendig</string>
+  <string name="microg_dialog_old_microg_title">Neues MicroG erforderlich</string>
+  <string name="microg_dialog_old_microg_message">"Diese App benötigt nun das neue MicroG und funktioniert nicht mehr mit dem installierten alten MicroG
 
 Das alte MicroG kann nicht auf das neue aktualisiert werden. Tippen Sie hier, um die Website zu öffnen, und laden Sie dann das neue MicroG herunter und installieren Sie es
 
 Deinstallieren Sie das alte MicroG nicht vorab, damit Ihre Konten in das neue MicroG kopiert werden können"</string>
-  <string name="gms_core_dialog_outdated_message">"Dein MicroG v%1$s ist veraltet und kann zu Problemen führen.
+  <string name="microg_dialog_outdated_message">"Dein MicroG v%1$s ist veraltet und kann zu Problemen führen.
 
 Bitte aktualisiere MicroG auf die neueste Version v%2$s"</string>
-  <string name="gms_core_dialog_ignore_text">Ignorieren</string>
-  <string name="gms_core_dialog_conflict_message">"Das installierte MicroG wird nicht von Morphe empfohlen:
+  <string name="microg_dialog_ignore_text">Ignorieren</string>
+  <string name="microg_dialog_conflict_message">"Das installierte MicroG wird nicht von Morphe empfohlen:
 
 %s
 
 Tippe zum Deinstallieren, öffne dann diese App erneut und installiere MicroG RE"</string>
-  <string name="gms_core_dialog_uninstall_text">Deinstallieren</string>
+  <string name="microg_dialog_uninstall_text">Deinstallieren</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
-  <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG hat keine Berechtigung, im Hintergrund zu laufen.
+  <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG hat keine Berechtigung, im Hintergrund zu laufen.
 
 Befolge die Anleitung \"Don't kill my app\" für dein Telefon und wende die Anweisungen auf deine MicroG-Installation an.
 
 Dies ist erforderlich, damit die App funktioniert"</string>
-  <string name="gms_core_dialog_open_website_text">Website öffnen</string>
-  <string name="gms_core_dialog_not_whitelisted_using_battery_optimizations_message">"Die Akkuoptimierung muss für MicroG deaktiviert werden, um Probleme zu vermeiden.
+  <string name="microg_dialog_open_website_text">Website öffnen</string>
+  <string name="microg_dialog_not_whitelisted_using_battery_optimizations_message">"Die Akkuoptimierung muss für MicroG deaktiviert werden, um Probleme zu vermeiden.
 
 Die Deaktivierung der Akkuoptimierung von MicroG hat keinen negativen Einfluss auf den Akkuverbrauch.
 
 Tippe auf die Schaltfläche „Weiter“ und erlaube die Änderungen"</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_title">Dialog zur MicroG-Akkuoptimierung anzeigen</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_user_dialog_message">"Das Deaktivieren verbirgt die Aufforderung zur Akkuoptimierung von MicroG.
+  <string name="morphe_microg_battery_optimization_dialog_title">Dialog zur MicroG-Akkuoptimierung anzeigen</string>
+  <string name="morphe_microg_battery_optimization_dialog_user_dialog_message">"Das Deaktivieren verbirgt die Aufforderung zur Akkuoptimierung von MicroG.
 
 Wird die Akkuoptimierung nicht geändert, kann es zu folgenden Problemen kommen:
 • Die App kann sich unerwartet schließen
 • Benachrichtigungen funktionieren möglicherweise nicht
 • Wiedergabe im Hintergrund funktioniert möglicherweise nicht"</string>
-  <string name="morphe_gms_core_remote_auth_title">Bei Google-Apps anmelden</string>
-  <string name="morphe_gms_core_remote_auth_summary">Ermöglicht die Anmeldung bei anderen Google-Apps über MicroG</string>
-  <string name="morphe_gms_core_remote_auth_not_available">Aktualisierung auf das neueste MicroG erforderlich</string>
+  <string name="morphe_microg_remote_auth_title">Bei Google-Apps anmelden</string>
+  <string name="morphe_microg_remote_auth_summary">Ermöglicht die Anmeldung bei anderen Google-Apps über MicroG</string>
+  <string name="morphe_microg_remote_auth_not_available">Aktualisierung auf das neueste MicroG erforderlich</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Systemfreigabe öffnen</string>
   <string name="morphe_open_system_share_sheet_summary">Öffnet die systemeigene Freigabeansicht anstelle der In-App-Ansicht, wenn du Inhalte teilst</string>

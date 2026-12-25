@@ -143,6 +143,10 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_button_label_summary">Текст на бутона, който отваря видеото</string>
   <string name="morphe_discord_rpc_placeholders_summary">Мястозапълнители: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Премахва видеото от профила ви, докато възпроизвеждането е спряно</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Показване на анимиран преглед</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Показване на кратък анимиран преглед на видеото вместо неговата миниатюра, ако видеото има такъв
+
+Изисква вход с вашия акаунт в Discord"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Показва бутон, който отваря видеото в YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Показва изминалото и оставащото време от видеото</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -1818,7 +1822,7 @@ Second \"item\" text"</string>
   <string name="morphe_liquid_glass_miniplayer_title">Миниплейър</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Прилага течно стъкло към стъклената навигационна лента</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Навигационна лента</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Прилага течно стъкло към бутоните на плеера и миниплеера вместо тяхното размиване</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Прилага течно стъкло към стъклените контроли на плейъра и към бутоните на миниплейъра, ако стъклените контроли на плейъра са включени</string>
   <string name="morphe_liquid_glass_player_buttons_title">Бутони на плеера и миниплеера</string>
   <string name="morphe_liquid_glass_settings_summary_none">Включено, но не е приложено никъде</string>
   <string name="morphe_liquid_glass_settings_summary_off">Изключено</string>
@@ -1829,7 +1833,7 @@ Second \"item\" text"</string>
   <string name="morphe_liquid_glass_studio_hint">Плъзнете предвизнаглада или докоснете раздела</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Задръжте и плъзнете през разделите с повдигната стъклена леща</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Задръжте и плъзгайте разделите</string>
-  <string name="morphe_liquid_glass_studio_note">Течното стъкло се изчертава върху стъклената навигационна лента, стъкления миниплеер, стъклените менюта и стъклените значки на thumbnails. Включете ги в техните собствени настройки. Бутоните на плеера и миниплеера не се нуждаят от допълнителна настройка</string>
+  <string name="morphe_liquid_glass_studio_note">Течното стъкло се изчертава върху стъклената навигационна лента, стъкления миниплейър, стъклените менюта, стъклените знаци на миниатюрите и стъклените контроли на плейъра. Включете ги в съответните им настройки. Бутоните на миниплейъра използват настройката на стъклените контроли на плейъра</string>
   <string name="morphe_liquid_glass_studio_preview_dark">Тъмна</string>
   <string name="morphe_liquid_glass_studio_preview_light">Светла</string>
   <string name="morphe_liquid_glass_studio_preview_move">Преместване</string>

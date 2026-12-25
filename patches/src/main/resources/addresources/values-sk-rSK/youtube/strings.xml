@@ -143,6 +143,10 @@ Aby funkcia fungovala aj pri prehrávaní na pozadí, nastavte spotrebu batérie
   <string name="morphe_discord_rpc_button_label_summary">Text tlačidla, ktoré otvorí video</string>
   <string name="morphe_discord_rpc_placeholders_summary">Zástupné znaky: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Odstrániť video z vášho profilu počas pozastavenia prehrávania</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Zobraziť animovaný náhľad</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Zobraziť krátky animovaný náhľad videa namiesto jeho miniatúry, ak video nejaký má
+
+Vyžaduje prihlásenie sa pomocou vášho účtu Discord"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Zobraziť tlačidlo, ktoré otvorí video v YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Zobraziť uplynulý a zostávajúci čas videa</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -1818,7 +1822,7 @@ Ak chcete zobraziť menu 'Audio Track', zmeňte 'Spoofovanie video streamov' na 
   <string name="morphe_liquid_glass_miniplayer_title">Miniprehrávač</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Aplikuje efekt tekutého skla na sklenený navigačný panel</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Navigačný panel</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Aplikuje tekuté sklo na tlačidlá prehrávača a minimalizovaného prehrávača namiesto rozostrenia</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Aplikuje tekuté sklo na ovládacie prvky skleneného prehrávača a na tlačidlá miniplayera, ak sú ovládacie prvky skleneného prehrávača zapnuté</string>
   <string name="morphe_liquid_glass_player_buttons_title">Tlačidlá prehrávača a minimalizovaného prehrávača</string>
   <string name="morphe_liquid_glass_settings_summary_none">Zapnuté, ale nikde nie je aplikované</string>
   <string name="morphe_liquid_glass_settings_summary_off">Vypnuté</string>
@@ -1829,7 +1833,7 @@ Ak chcete zobraziť menu 'Audio Track', zmeňte 'Spoofovanie video streamov' na 
   <string name="morphe_liquid_glass_studio_hint">Pretiahnite náhľad alebo klepnite na karty</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Podržte a pretiahnite cez karty s prizdvihnutou sklenenou šošovkou</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Podržte a posúvajte karty</string>
-  <string name="morphe_liquid_glass_studio_note">Tekuté sklo sa vykresľuje cez sklenený navigačný panel, sklený minimalizovaný prehrávač, sklené menu a sklené odznaky náhľadov. Zapnite ich vo vlastných nastaveniach. Tlačidlá prehrávača a minimalizovaného prehrávača nepotrebujú ďalšie nastavenie</string>
+  <string name="morphe_liquid_glass_studio_note">Tekuté sklo sa vykresľuje cez sklený navigačný panel, sklený miniplayer, sklené ponuky, sklené odznaky náhľadov a ovládacie prvky skleneného prehrávača. Zapnite ich v ich vlastných nastaveniach. Tlačidlá miniplayera používajú nastavenie ovládacích prvkov skleneného prehrávača</string>
   <string name="morphe_liquid_glass_studio_preview_dark">Tmavý</string>
   <string name="morphe_liquid_glass_studio_preview_light">Svetlý</string>
   <string name="morphe_liquid_glass_studio_preview_move">Presunúť</string>

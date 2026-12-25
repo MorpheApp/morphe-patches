@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Šiuo metu prisijungta prie „Android VR“</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Norėdami naudoti šią funkciją, pakeiskite „Pagrindinį klientą“ į „Android VR“</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Valdo MicroG
 
 Norėdami naudoti senąją prisijungimo seką, išjunkite \"Prisijungti prie \"Google\" programėlių\""</string>
@@ -205,7 +205,7 @@ Norėdami naudoti senąją prisijungimo seką, išjunkite \"Prisijungti prie \"G
 Kad prisijungtumėte, paspauskite Tęsti žemiau"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Atsijungti</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Instrukcijos</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Aktyvavimo kodas: %s
 
 1. Bakstelėkite „Atidaryti svetainę“ žemiau, kad atidarytumėte svetainę „Prijungti įrenginį“
@@ -373,8 +373,8 @@ Tačiau taip pat bus užregistruoti kai kurie vartotojo duomenys, pavyzdžiui, j
   <!-- misc.spoof.microGStreamSpoofingPatch -->
   <string name="morphe_microg_stream_spoofing_title">Morphe MicroG srautų klastojimas</string>
   <string name="morphe_microg_stream_spoofing_entry_1">Išjungta</string>
-  <string name="morphe_microg_stream_spoofing_entry_2">Naudoti Morphe MicroG vietinį klastojimą (rekomenduojama)</string>
-  <string name="morphe_microg_stream_spoofing_entry_3">Naudoti Morphe MicroG API klastojimą</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG vietinis apsimuliavimas (rekomenduojama)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Morphe MicroG API apsimuliavimas</string>
   <string name="morphe_microg_stream_spoofing_unsupported_toast">Atnaujinkite MicroG. Įdiegta versija nepalaiko srautų klastojimo</string>
   <string name="morphe_microg_stream_spoofing_dialog_title">Morphe MicroG srautų klastojimas neveikia</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->

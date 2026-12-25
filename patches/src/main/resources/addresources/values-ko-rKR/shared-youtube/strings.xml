@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">현재 \'Android VR\'에 로그인되어 있습니다</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">이 기능을 사용하려면 \'기본 클라이언트\'를 \'Android VR\'로 변경하세요</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"MicroG에 의해 제어됨
 
 레거시 로그인 흐름을 사용하려면 'Google 앱에 로그인'을 비활성화하세요"</string>
@@ -205,7 +205,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 로그인하려면 아래에 있는 '계속' 버튼을 탭하세요"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">로그아웃</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">설명서</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"활성화 코드: %s
 
 1. 아래에 있는 '웹사이트 열기'를 탭하여 '기기 연결' 웹사이트를 엽니다
@@ -373,8 +373,8 @@ AI에게 더 짧은 코드를 요청하거나, 코드를 나누어 붙여넣으�
   <!-- misc.spoof.microGStreamSpoofingPatch -->
   <string name="morphe_microg_stream_spoofing_title">Morphe MicroG 스트림 스푸핑</string>
   <string name="morphe_microg_stream_spoofing_entry_1">비활성화됨</string>
-  <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG 로컬 스푸핑 사용(권장)</string>
-  <string name="morphe_microg_stream_spoofing_entry_3">Morphe MicroG API 스푸핑 사용</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG 로컬 스푸핑 (권장)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Morphe MicroG API 스푸핑</string>
   <string name="morphe_microg_stream_spoofing_unsupported_toast">MicroG를 업데이트하세요. 설치된 버전은 스트림 스푸핑을 지원하지 않습니다</string>
   <string name="morphe_microg_stream_spoofing_dialog_title">Morphe MicroG 스트림 스푸핑이 작동하지 않습니다</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->

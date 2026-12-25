@@ -125,7 +125,7 @@ Second \"item\" text"</string>
 
 Якщо ви є користувачем YouTube Premium, це налаштування може не знадобитися"</string>
   <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_spoof_video_streams_unavailable_summary">Щоб використовувати цю функцію, вимкніть «Підміна потоків Morphe MicroG»</string>
+  <string name="morphe_spoof_video_streams_unavailable_summary">Щоб використовувати цю функцію, вимкніть \"Підміна потоків Morphe MicroG\"</string>
   <string name="morphe_spoof_video_streams_ai_hint">Виправляє відео, які не відтворюються, постійно завантажуються або буферизуються, або показують помилку відтворення чи повідомлення \"контент недоступний\"</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Не вдалося отримати жодних клієнтських потоків</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
@@ -188,14 +188,14 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_failed">Помилка скриптлетів сторінки вебсайту: %s</string>
-  <string name="morphe_spoof_video_streams_website_unusual_traffic">Google заблокував сторінку вебклієнта через незвичний трафік (google.com/sorry). Це не перевірка YouTube-бота. Використання іншого клієнта</string>
+  <string name="morphe_spoof_video_streams_website_unusual_traffic">Google заблокував сторінку вебклієнта через незвичний трафік (google.com/sorry). Це не перевірка YouTube на ботів. Використовується інший клієнт</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Вхід у \"Android VR\"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\"Android VR\" потребує окремого входу. Натисніть тут, щоб продовжити</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Наразі ви ввійшли в \"Android VR\"</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Щоб використовувати цю функцію, змініть \"Типовий клієнт\" на \"Android VR\"</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Керується MicroG
 
 Щоб використовувати застарілий процес входу, вимкніть \"Вхід у застосунки Google\""</string>
@@ -205,7 +205,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 Щоб увійти, натисніть \"Продовжити\" нижче"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Вийти</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Інструкції</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Код активації: %s
 
 1. Натисніть \"Відкрити вебсайт\" нижче, щоб відкрити вебсайт \"Підключити пристрій\"
@@ -373,14 +373,14 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- misc.spoof.microGStreamSpoofingPatch -->
   <string name="morphe_microg_stream_spoofing_title">Підміна потоків Morphe MicroG</string>
   <string name="morphe_microg_stream_spoofing_entry_1">Вимкнена</string>
-  <string name="morphe_microg_stream_spoofing_entry_2">Використовувати локальну підміну Morphe MicroG (рекомендовано)</string>
-  <string name="morphe_microg_stream_spoofing_entry_3">Використовувати підміну через API Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Локальна підміна Morphe MicroG (рекомендовано)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Підміна Morphe MicroG API</string>
   <string name="morphe_microg_stream_spoofing_unsupported_toast">Оновіть MicroG. Встановлена версія не підтримує підміну потоків</string>
   <string name="morphe_microg_stream_spoofing_dialog_title">Підміна потоків Morphe MicroG не працює</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
   <string name="morphe_microg_stream_spoofing_dialog_message">"Morphe MicroG не зміг отримати необхідне для відтворення відео
 
-Увімкніть «Підміна відеопотоків», щоб виправити відтворення"</string>
+Увімкніть \"Підміна відеопотоків\", щоб виправити відтворення"</string>
   <string name="morphe_microg_stream_spoofing_dialog_turn_on">Увімкнути</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Підміна версії застосунку</string>

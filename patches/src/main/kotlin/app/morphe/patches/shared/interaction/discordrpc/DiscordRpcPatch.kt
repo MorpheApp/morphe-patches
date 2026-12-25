@@ -66,6 +66,7 @@ internal fun discordRpcPatch(
                     SwitchPreference("morphe_discord_rpc_show_timestamps", summary = true),
                     SwitchPreference("morphe_discord_rpc_show_buttons", summary = true),
                     SwitchPreference("morphe_discord_rpc_hide_when_paused", summary = true),
+                    SwitchPreference("morphe_discord_rpc_animated_artwork", summary = true),
                 ) + extraDisplayPreferences,
                 sorting = Sorting.UNSORTED
             ),

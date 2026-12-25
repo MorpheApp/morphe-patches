@@ -143,6 +143,10 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_button_label_summary">व्हिडिओ उघडणाऱ्या बटणावरील मजकूर</string>
   <string name="morphe_discord_rpc_placeholders_summary">प्लेसहोल्डर्स: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">प्लेबॅक पॉज असताना तुमच्या प्रोफाइलवरून व्हिडिओ काढून टाका</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">ॲनिमेटेड पूर्वावलोकन दाखवा</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"जर व्हिडिओमध्ये थंबनेल असेल, तर त्याऐवजी व्हिडिओचे एक लहान ॲनिमेटेड पूर्वावलोकन दाखवा
+
+यासाठी तुमच्या Discord खात्यामध्ये लॉग इन करणे आवश्यक आहे"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">YouTube मध्ये व्हिडिओ उघडणारे बटण दाखवा</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">व्हिडिओची झालेली आणि उर्वरित वेळ दाखवा</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -1818,7 +1822,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_liquid_glass_miniplayer_title">मिनीप्लेअर</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">ग्लास नेव्हिगेशन बारला लिक्विड ग्लास लागू करते</string>
   <string name="morphe_liquid_glass_navigation_bar_title">नेव्हिगेशन बार</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">प्लेयर आणि मिनीप्लेअर बटणांच्या ब्लरऐवजी लिक्विड ग्लास लागू करतो</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">जर ग्लास प्लेयर कंट्रोल्स चालू असतील, तर ग्लास प्लेयर कंट्रोल्स आणि मिनीप्लेयर बटणांना लिक्विड ग्लास लागू करते</string>
   <string name="morphe_liquid_glass_player_buttons_title">प्लेयर आणि मिनीप्लेअर बटणे</string>
   <string name="morphe_liquid_glass_settings_summary_none">सुरू आहे, पण कुठेही लागू केलेले नाही</string>
   <string name="morphe_liquid_glass_settings_summary_off">बंद</string>
@@ -1829,7 +1833,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_liquid_glass_studio_hint">प्रिव्ह्यू ड्रॅग करा किंवा टॅबवर टॅप करा</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">उचलेल्या ग्लास लेन्ससह टॅबवर धरून ड्रॅग करा</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">टॅब धरून स्लाइड करा</string>
-  <string name="morphe_liquid_glass_studio_note">ग्लास नेव्हिगेशन बार, ग्लास मिनीप्लेअर, ग्लास मेनू आणि ग्लास थंबनेल बॅजेसवर लिक्विड ग्लास रेखाटला जातो. त्यांच्या स्वतःच्या सेटिंग्जमध्ये ते सुरू करा. प्लेयर आणि मिनीप्लेअर बटणांसाठी दुसऱ्या सेटिंगची आवश्यकता नाही</string>
+  <string name="morphe_liquid_glass_studio_note">ग्लास नेव्हिगेशन बार, ग्लास मिनीप्लेयर, ग्लास मेनू, ग्लास थंबनेल बॅजेस आणि ग्लास प्लेयर कंट्रोल्सवर लिक्विड ग्लास रेखाटले जाते. त्यांच्या स्वतःच्या सेटिंग्जमध्ये ते चालू करा. मिनीप्लेयर बटणे ग्लास प्लेयर कंट्रोल्सच्या सेटिंगचा वापर करतात</string>
   <string name="morphe_liquid_glass_studio_preview_dark">गडद</string>
   <string name="morphe_liquid_glass_studio_preview_light">हलका</string>
   <string name="morphe_liquid_glass_studio_preview_move">मूव्ह</string>

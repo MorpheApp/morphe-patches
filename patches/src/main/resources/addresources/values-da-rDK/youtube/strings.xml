@@ -143,6 +143,10 @@ For at holde det kørende under afspilning i baggrunden skal batteriforbruget fo
   <string name="morphe_discord_rpc_button_label_summary">Tekst på knappen, der åbner videoen</string>
   <string name="morphe_discord_rpc_placeholders_summary">Pladsholdere: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Fjern videoen fra din profil, mens afspilningen er sat på pause</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Vis animeret forhåndsvisning</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Vis en kort animeret forhåndsvisning af videoen i stedet for dens miniature, hvis videoen har en
+
+Kræver at du logger ind med din Discord-konto"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Vis en knap, der åbner videoen i YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Vis den forløbne og resterende tid for videoen</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -1818,7 +1822,7 @@ For at vise 'Lydspor'-menuen skal du ændre 'Spoof video streams' til enhver kli
   <string name="morphe_liquid_glass_miniplayer_title">Mini-afspiller</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Anvender liquid glass på glass-navigationslinjen</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Navigationslinje</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Anvender flydende glas på knapperne til afspiller og miniplayer i stedet for deres sløring</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Anvender flydende glas på glasset i afspillerstyringen og på knapperne i miniplayeren, hvis glasset i afspillerstyringen er slået til</string>
   <string name="morphe_liquid_glass_player_buttons_title">Knapper til afspiller og miniplayer</string>
   <string name="morphe_liquid_glass_settings_summary_none">Slået til, men ikke anvendt nogen steder</string>
   <string name="morphe_liquid_glass_settings_summary_off">Slået fra</string>
@@ -1829,7 +1833,7 @@ For at vise 'Lydspor'-menuen skal du ændre 'Spoof video streams' til enhver kli
   <string name="morphe_liquid_glass_studio_hint">Træk i forhåndsvisningen eller tryk på fanerne</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Hold og træk over fanerne med en løftet glaslinse</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Hold og glid over faner</string>
-  <string name="morphe_liquid_glass_studio_note">Flydende glas tegnes over den gennemsigtige navigationslinje, gennemsigtig miniplayer, gennemsigtige menuer og gennemsigtige miniature-badges. Slå disse til i deres egne indstillinger. Knapperne til afspiller og miniplayer kræver ikke en separat indstilling</string>
+  <string name="morphe_liquid_glass_studio_note">Flydende glas tegnes over navigationslinjen i glas, miniplayeren i glas, menuer i glas, thumbnail-badges i glas og afspillerstyringen i glas. Slå disse til i deres egne indstillinger. Knapperne i miniplayeren bruger indstillingen for afspillerstyringen i glas</string>
   <string name="morphe_liquid_glass_studio_preview_dark">Mørk</string>
   <string name="morphe_liquid_glass_studio_preview_light">Lys</string>
   <string name="morphe_liquid_glass_studio_preview_move">Flyt</string>

@@ -143,6 +143,10 @@ Pour que cela continue de fonctionner lors de la lecture en arrière-plan, régl
   <string name="morphe_discord_rpc_button_label_summary">Texte du bouton qui permet d\'ouvrir la vidéo</string>
   <string name="morphe_discord_rpc_placeholders_summary">Variables de remplacement : {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Retirer la vidéo de votre profil lorsque la lecture est en pause</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Afficher l\'aperçu animé</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Afficher un court aperçu animé de la vidéo au lieu de sa miniature, si la vidéo en possède une
+
+Nécessite une connexion à votre compte Discord"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Afficher un bouton permettant d\'ouvrir la vidéo dans YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Afficher le temps écoulé et le temps restant de la vidéo</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -1820,7 +1824,7 @@ Pour afficher le menu 'Piste audio', changez 'Falsifier les flux vidéo' et sél
   <string name="morphe_liquid_glass_miniplayer_title">Mini-lecteur</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Applique l\'effet de verre liquide à la barre de navigation en verre</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Barre de navigation</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Applique l\'effet de verre liquide aux boutons du lecteur et du mini-lecteur, à la place de leur effet de flou</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Applique l\'effet de verre liquide aux contrôles du lecteur en verre ainsi qu\'aux boutons du mini-lecteur si les contrôles du lecteur en verre sont activées</string>
   <string name="morphe_liquid_glass_player_buttons_title">Boutons du lecteur et du mini-lecteur</string>
   <string name="morphe_liquid_glass_settings_summary_none">Activé, mais appliqué nulle part</string>
   <string name="morphe_liquid_glass_settings_summary_off">Désactivé</string>
@@ -1831,7 +1835,7 @@ Pour afficher le menu 'Piste audio', changez 'Falsifier les flux vidéo' et sél
   <string name="morphe_liquid_glass_studio_hint">Faites glisser l\'aperçu ou appuyez sur les onglets</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Appuyez longuement et faites glisser sur les onglets avec une lentille en verre en relief</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Appuyez longuement et faites glisser les onglets</string>
-  <string name="morphe_liquid_glass_studio_note">Le verre liquide est appliqué par-dessus la barre de navigation en verre, le mini-lecteur en verre, les menus en verre et les badges de miniatures en verre. Activez-les dans leurs paramètres respectifs. Les boutons du lecteur et du mini-lecteur ne nécessitent pas de paramètre supplémentaire</string>
+  <string name="morphe_liquid_glass_studio_note">Le verre liquide est appliqué par-dessus la barre de navigation en verre, le mini-lecteur en verre, les menus en verre, les badges de miniatures en verre et les contrôles du lecteur en verre. Activez-les dans leurs paramètres respectifs. Les boutons du mini-lecteur utilisent le paramètre des contrôles du lecteur en verre</string>
   <string name="morphe_liquid_glass_studio_preview_dark">Sombre</string>
   <string name="morphe_liquid_glass_studio_preview_light">Clair</string>
   <string name="morphe_liquid_glass_studio_preview_move">Déplacer</string>
@@ -2528,7 +2532,7 @@ La lecture de vidéos en AV1 peut présenter des saccades ou des pertes d'images
   <string name="morphe_ads_channel_whitelist_flyout_menu_title">Liste blanche des publicités dans le menu déroulant</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_summary">Ajoute un élément au menu déroulant qui permet aux publicités d\'être diffusées sur la chaîne de cette vidéo</string>
   <!-- "Spoof video streams" must use the same translation as morphe_spoof_video_streams_screen_title -->
-  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Cette fonctionnalité peut nécessiter l\'utilisation de \'Morphe MicroG stream spoofing\' ou la modification de \'Falsifier les flux vidéo\' sur la connexion \'TV\' ou \'Android VR\'</string>
+  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">Cette fonctionnalité peut nécessiter l\'utilisation \'Falsification du flux de streaming Morphe MicroG\' ou le passage de \'Falsifier les flux vidéo\' à la connexion \'TV\' ou \'Android VR\'</string>
   <string name="morphe_playback_speed_channel_whitelist_title">Liste blanche de vitesse des chaînes</string>
   <string name="morphe_playback_speed_channel_whitelist_summary">Les vidéos des chaînes de la liste blanche sont toujours lues à une vitesse de 1,0x</string>
   <string name="morphe_playback_speed_channel_whitelist_flyout_add">Ajouter la chaîne à la liste blanche de vitesse</string>
@@ -2564,7 +2568,7 @@ Limitations :
   <string name="morphe_video_codec_ai_hint">Choisir un format vidéo plus léger pour économiser la batterie et réduire la chauffe</string>
   <string name="morphe_video_codec_entry_default">Par défaut</string>
   <string name="morphe_video_codec_user_dialog_message">"VP9
-- Peut améliorer l'autonomie de la batterie et corriger les saccades lors de la lecture vidéo.
+- Peut améliorer l'autonomie de la batterie et résout les problèmes de saccades lors de la lecture vidéo.
 - Consomme plus de données internet que l'AV1
 
 AVC (H.264)

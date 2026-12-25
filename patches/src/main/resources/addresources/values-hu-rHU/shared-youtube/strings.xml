@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Jelenleg az \'Android VR\' fiókba van bejelentkezve</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Ennek a funkciónak a használatához állítsa az \"Alapértelmezett kliens\" beállítást \"Android VR\"-re</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"MicroG által vezérelve
 
 A régi bejelentkezési folyamat használatához kapcsolja ki a \"Bejelentkezés a Google alkalmazásokba\" opciót"</string>
@@ -205,7 +205,7 @@ A régi bejelentkezési folyamat használatához kapcsolja ki a \"Bejelentkezés
 A bejelentkezéshez nyomd meg lent a folytatást"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Kijelentkezés</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Utasítások</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Engedélykód: %s
 
 1. Koppintson a lenti \"Weboldal megnyitása\" gombra, hogy megnyissa a \"Connect a device\" (Eszköz csatlakoztatása) weboldalt
@@ -373,8 +373,8 @@ Azonban ez bizonyos felhasználói adatokat, például az IP-címedet is naplóz
   <!-- misc.spoof.microGStreamSpoofingPatch -->
   <string name="morphe_microg_stream_spoofing_title">Morphe MicroG streamhamisítás</string>
   <string name="morphe_microg_stream_spoofing_entry_1">Letiltva</string>
-  <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG helyi hamisítás használata (ajánlott)</string>
-  <string name="morphe_microg_stream_spoofing_entry_3">Morphe MicroG API-hamisítás használata</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG helyi spoofing (ajánlott)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Morphe MicroG API spoofing</string>
   <string name="morphe_microg_stream_spoofing_unsupported_toast">Frissítsd a MicroG-t. A telepített verzió nem támogatja a streamhamisítást</string>
   <string name="morphe_microg_stream_spoofing_dialog_title">A Morphe MicroG streamhamisítás nem működik</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->

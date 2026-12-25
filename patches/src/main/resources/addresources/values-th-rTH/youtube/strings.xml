@@ -143,6 +143,10 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_button_label_summary">ข้อความของปุ่มที่ใช้เปิดวิดีโอ</string>
   <string name="morphe_discord_rpc_placeholders_summary">ตัวสำรอง: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">นำวิดีโอออกจากโปรไฟล์ของคุณขณะที่หยุดการเล่นชั่วคราว</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">แสดงตัวอย่างแบบเคลื่อนไหว</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"แสดงตัวอย่างแบบเคลื่อนไหวสั้นๆ ของวิดีโอแทนภาพขนาดย่อ หากวิดีโอมีภาพขนาดย่อ
+
+ต้องเข้าสู่ระบบด้วยบัญชี Discord ของคุณ"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">แสดงปุ่มสำหรับเปิดวิดีโอใน YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">แสดงเวลาที่ผ่านไปและเวลาที่เหลือของวิดีโอ</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -1818,7 +1822,7 @@ Second \"item\" text"</string>
   <string name="morphe_liquid_glass_miniplayer_title">มินิเพลเยอร์</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">ใช้ liquid glass กับแถบนำทางที่เป็นกระจก</string>
   <string name="morphe_liquid_glass_navigation_bar_title">แถบนำทาง</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">ใช้ liquid glass กับปุ่มเครื่องเล่นและปุ่มเครื่องเล่นขนาดเล็ก แทนที่การเบลอของปุ่มเหล่านั้น</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">ใช้ Liquid glass กับปุ่มควบคุมเครื่องเล่นแบบโปร่งแสง และปุ่มมินิเพลเยอร์หากเปิดใช้งานปุ่มควบคุมเครื่องเล่นแบบโปร่งแสง</string>
   <string name="morphe_liquid_glass_player_buttons_title">ปุ่มเครื่องเล่นและปุ่มเครื่องเล่นขนาดเล็ก</string>
   <string name="morphe_liquid_glass_settings_summary_none">เปิดอยู่ แต่ไม่ได้นำไปใช้ที่ใดเลย</string>
   <string name="morphe_liquid_glass_settings_summary_off">ปิด</string>
@@ -1829,7 +1833,7 @@ Second \"item\" text"</string>
   <string name="morphe_liquid_glass_studio_hint">ลากพรีวิวหรือแตะที่แท็บ</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">กดค้างแล้วลากผ่านแท็บต่างๆ ด้วยเลนส์กระจกยกสูง</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">กดค้างและเลื่อนแท็บ</string>
-  <string name="morphe_liquid_glass_studio_note">Liquid glass จะถูกวาดทับแถบการนำทางแบบกระจก เครื่องเล่นขนาดเล็กแบบกระจก เมนูแบบกระจก และป้ายกำกับรูปขนาดย่อแบบกระจก โปรดเปิดใช้งานสิ่งเหล่านี้ในการตั้งค่าของแต่ละรายการ ส่วนปุ่มเครื่องเล่นและปุ่มเครื่องเล่นขนาดเล็กไม่จำเป็นต้องมีการตั้งค่าเพิ่มเติม</string>
+  <string name="morphe_liquid_glass_studio_note">Liquid glass จะถูกวาดทับบนแถบนำทางแบบโปร่งแสง, มินิเพลเยอร์แบบโปร่งแสง, เมนูแบบโปร่งแสง, ป้ายชื่อรูปขนาดย่อแบบโปร่งแสง และปุ่มควบคุมเครื่องเล่นแบบโปร่งแสง โปรดเปิดใช้งานสิ่งเหล่านี้ในการตั้งค่าของแต่ละส่วน ปุ่มมินิเพลเยอร์จะใช้การตั้งค่าของปุ่มควบคุมเครื่องเล่นแบบโปร่งแสง</string>
   <string name="morphe_liquid_glass_studio_preview_dark">มืด</string>
   <string name="morphe_liquid_glass_studio_preview_light">สว่าง</string>
   <string name="morphe_liquid_glass_studio_preview_move">ย้าย</string>

@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Núna skráð inn á \'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Til að nota þennan eiginleika skaltu breyta \'Sjálfgefnum biðlara\' í \'Android VR\'</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Stýrt af MicroG
 
 Til að nota gamla innskráningarferlið, slökkviliðu \"Sกรáðu þig inn í Google-forrit\""</string>
@@ -205,7 +205,7 @@ Til að nota gamla innskráningarferlið, slökkviliðu \"Sกรáðu þig inn 
 Til að skrá þig inn ýttu á Halda áfram hér að neðan"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Skrá út</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Leiðbeiningar</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Virkjunar kóði: %s
 
 1. Ýttu á 'Opna vefsíðu' hér að neðan til að opna vefsíðuna 'Tengja tæki'
@@ -373,8 +373,8 @@ Athugaðu að einnig kunna að vera skráð ákveðin notendagögn, svo sem IP-t
   <!-- misc.spoof.microGStreamSpoofingPatch -->
   <string name="morphe_microg_stream_spoofing_title">Morphe MicroG straumafalsanir</string>
   <string name="morphe_microg_stream_spoofing_entry_1">Óvirkt</string>
-  <string name="morphe_microg_stream_spoofing_entry_2">Nota staðbundnar falsanir frá Morphe MicroG (mælt með)</string>
-  <string name="morphe_microg_stream_spoofing_entry_3">Nota Morphe MicroG API-falsanir</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG staðbundin herming (mælt með)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Morphe MicroG API herming</string>
   <string name="morphe_microg_stream_spoofing_unsupported_toast">Uppfærðu MicroG. Uppsetta útgáfan styður ekki straumafalsanir</string>
   <string name="morphe_microg_stream_spoofing_dialog_title">Morphe MicroG straumafalsanir virka ekki</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->

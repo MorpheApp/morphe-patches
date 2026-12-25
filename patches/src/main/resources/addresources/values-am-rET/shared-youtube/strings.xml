@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">በአሁኑ ጊዜ ወደ \'Android VR\' ተገብቷል</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">ይህን ባህሪ ለመጠቀም \'Default client\'ን ወደ \'Android VR\' ይቀይሩ</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"በMicroG ቁጥጥር ስር ነው
 
 የድሮውን የመግቢያ ሂደት ለመጠቀም፣ 'በGoogle መተግበሪያዎች ውስጥ ይግቡ' የሚለውን ያጥፉ"</string>
@@ -205,7 +205,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 ለመግባት፣ ከታች ያለውን ይቀጥሉ የሚለውን ይጫኑ"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">ውጣ</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">መመሪያዎች</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"የማግበሪያ ኮድ፦ %s
 
 1. 'ድረ-ገጹን ክፈት' የሚለውን ከታች በመጫን 'መሣሪያን አገናኝ' የሚለውን ድረ-ገጽ ይክፈቱ
@@ -373,8 +373,8 @@ AIውን አጭር ኮድ እንዲሰጥዎት ይጠይቁ፣ ወይም ኮዱ
   <!-- misc.spoof.microGStreamSpoofingPatch -->
   <string name="morphe_microg_stream_spoofing_title">Morphe MicroG የስትሪም ማስመሰል</string>
   <string name="morphe_microg_stream_spoofing_entry_1">ተሰናክሏል</string>
-  <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG local spoofingን ይጠቀሙ (የሚመከር)</string>
-  <string name="morphe_microg_stream_spoofing_entry_3">የMorphe MicroG API spoofingን ይጠቀሙ</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG የ localization spoofing (የሚመከር)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">የMorphe MicroG API spoofing</string>
   <string name="morphe_microg_stream_spoofing_unsupported_toast">MicroGን ያዘምኑ። የተጫነው ስሪት stream spoofingን አይደግፍም</string>
   <string name="morphe_microg_stream_spoofing_dialog_title">የMorphe MicroG stream spoofing እየሰራ አይደለም</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->

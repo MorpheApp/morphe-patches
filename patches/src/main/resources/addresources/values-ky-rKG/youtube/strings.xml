@@ -143,6 +143,10 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_button_label_summary">Видеону ача турган баскычтын тексти</string>
   <string name="morphe_discord_rpc_placeholders_summary">Плейсхолдерлер: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Ойнотуу токтотулганда видеону профилиңизден алып салыңыз</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Анимациялуу алдын ала көрүү</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Эгерде видеонун мини-сүрөтү болсо, anын ордуна видеонун кыска анимациялуу алдын ала көрүнүшүн көрсөтүү
+
+Discord аккаунтуңуз менен кирүүнү талап кылат"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Видеону YouTube\'да ачкан баскычты көрсөтүү</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Видеонун өткөн жана калган убактысын көрсөтүү</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -1814,7 +1818,7 @@ CC баскычы учурдагы видео үчүн көрүнүүнү өзг
   <string name="morphe_liquid_glass_miniplayer_title">Миниплеер</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Айнек навигациялык панелге суюк айнек эффектүү колдонот</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Навигациялык панель</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Плеердин жана миниплеердин баскычтарынын бүдөмүк эффектисинин ордуна суюк айнекти колдонот</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Эгерде айнек плеер башкаруулары күйгүзүлгөн болсо, аларды жана кичинекей плеердин баскычтарын суюк айнек менен каптайт</string>
   <string name="morphe_liquid_glass_player_buttons_title">Плеердин жана миниплеердин баскычтары</string>
   <string name="morphe_liquid_glass_settings_summary_none">Күйүк, бирок эч жерде колдонулган жок</string>
   <string name="morphe_liquid_glass_settings_summary_off">Өчүк</string>
@@ -1825,7 +1829,7 @@ CC баскычы учурдагы видео үчүн көрүнүүнү өзг
   <string name="morphe_liquid_glass_studio_hint">Алдын көрүүнү сүйрөңүз же өтмөктөрдү басыңыз</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Көтөрүлгөн айнек линзасы менен өтмөктөр боюнча басып сүйрөңүз</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Басып, өтмөктөрдү жылдырыңыз</string>
-  <string name="morphe_liquid_glass_studio_note">Суюк айнек айнек навигациялык панелдин, айнек миниплеердин, айнек менюлардын жана айнек миниатюра белгилеринин үстүнө сүрөт ለт. Аларды өз жөндөөлөрүнөн күйгүзүңүз. Плеердин жана миниплеердин баскычтарына кошумча жөндөө керек эмес</string>
+  <string name="morphe_liquid_glass_studio_note">Суюк айнек айнек навигациялык панелинин, айнек кичинекей плеердин, айнек менюлардын, айнек миниатюра белгилеринин жана айнек плеер башкарууларынын үстүнө тартылат. Аларды өз жөндөөлөрүнөн күйгүзүңүз. Кичинекей плеердин баскычтары айнек плеер башкарууларынын жөндөөлөрүн колдонот</string>
   <string name="morphe_liquid_glass_studio_preview_dark">Караңгы</string>
   <string name="morphe_liquid_glass_studio_preview_light">Жарык</string>
   <string name="morphe_liquid_glass_studio_preview_move">Кыймылдать</string>
@@ -2457,12 +2461,29 @@ AI жөнүндө гана талкуулаган же видеолорунун 
   <string name="morphe_player_components_category_title">Ойноткучтун компоненттери</string>
   <string name="morphe_player_panels_category_title">Панелдер жана кутучалар</string>
   <string name="morphe_hold_gesture_lock_category_title">Бекитүү</string>
+  <string name="morphe_hold_gesture_launcher_category_title">Ишке киргизгич</string>
+  <string name="morphe_miniplayer_dragging_category_title">Сүйрөө</string>
+  <string name="morphe_general_popups_category_title">Калкыма терезелер</string>
+  <string name="morphe_hide_description_featured_category_title">Тандалгандар</string>
+  <string name="morphe_hide_description_learning_category_title">Үйрөнүү</string>
+  <string name="morphe_hide_player_flyout_headers_footers_category_title">Үстки жана астыңкы бөлүктөр</string>
+  <string name="morphe_explore_menu_sections_category_title">Бөлүмдөр</string>
+  <string name="morphe_explore_menu_apps_category_title">YouTube\'тан дагы</string>
+  <string name="morphe_comments_section_category_title">Пикирлер бөлүмү</string>
+  <string name="morphe_shorts_autoplay_category_title">Автоматтык ойнотуу</string>
+  <string name="morphe_shorts_menu_category_title">Shorts менюсу</string>
+  <string name="morphe_shorts_player_suggested_actions_category_title">Сунушталган аракеттер</string>
+  <string name="morphe_shorts_player_video_details_category_title">Видео маалыматы</string>
+  <string name="morphe_feed_shelves_category_title">Текчелер жана бөлүмдөр</string>
+  <string name="morphe_feed_channels_category_title">Каналдар</string>
+  <string name="morphe_feed_banners_category_title">Баннерлер жана кеңештер</string>
   <string name="morphe_feed_thumbnails_category_title">Миниатюралар</string>
   <string name="morphe_feed_video_menu_category_title">Видео меню</string>
   <string name="morphe_feed_posts_category_title">Посттор</string>
   <string name="morphe_feed_playlists_category_title">Плейлисттер</string>
   <string name="morphe_shorts_player_screen_title">Shorts ойноткучу</string>
   <string name="morphe_shorts_player_screen_summary">Shorts плееринде кайсы компоненттер көрүнөрүн тандаңыз</string>
+  <string name="morphe_translation_screen_summary">Түз чатты, пикирлерди жана постторду которууга колдонулуучу тил жана кызмат</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Котормолордун эски жүрүм-турумун калыбына келтирүү</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Плейлистке сактоонун эски вариантын калыбына келтирүү</string>
@@ -2731,6 +2752,10 @@ AVC (H.264)
   <string name="morphe_playback_speed_button_cycle_title">Ылдамдыктарды алмаштыруу үчүн Оynatу ылдамдыгы баскычын басыңыз</string>
   <string name="morphe_playback_speed_button_cycle_summary">Басуу тизмедеги кийинки ылдамдыкка өткөрөт. Басып кармоо ылдамдык менюсун ачат</string>
   <string name="morphe_playback_speed_button_cycle_speeds_title">Оynatу ылдамдыгы баскычынын ылдамдыктары</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_summary">Басуу менен айланган ылдамдыктар. Акыркы ылдамдыктан кийин басуу биринчисине кайтат</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_picked">Баскычтын ылдамдыктары</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_available">Башка ылдамдыктар</string>
+  <string name="morphe_playback_speed_button_cycle_speeds_empty">Басуу менен айланган ылдамдыктарды тандаңыз</string>
   <string name="morphe_playback_speed_button_cycle_speeds_invalid">Жарамсыз ылдамдыктар тизмеси, стандарттууга кайтарылды</string>
   <string name="morphe_playback_speed_dialog_button_title">Ойнотуу ылдамдыгы баскычын көрсөтүү</string>
   <string name="morphe_playback_speed_dialog_button_summary">Ылдамдыкты стандарттуу абалга кайтаруу үчүн басып кармаңыз</string>
@@ -2836,6 +2861,7 @@ OpenRouter.ai сайтын ачуу үчүн бул жерди басыңыз"</
   <string name="morphe_clear_all">Баарын тазалоо</string>
   <string name="morphe_haptic_feedback_title">Гаптикалык кайтарымды күйгүзүү</string>
   <string name="morphe_hide_dislike_button_title">Жакпаган баскычын жашыруу</string>
+  <string name="morphe_hide_where_title">Кайда жашыруу</string>
   <string name="morphe_hide_in_channel_page_title">Канал баракчасында жашыруу</string>
   <string name="morphe_hide_in_search_results_title">Издөө жыйынтыктарында жашыруу</string>
   <string name="morphe_hide_in_watch_history_title">Көрүү тарыхында жашыруу</string>

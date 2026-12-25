@@ -125,7 +125,7 @@ Ikooni kõikjal muutmiseks rakendage pätš uuesti ja muutke pätsi valikut \"Ra
 
 Kui olete YouTube Premium kasutaja, ei pruugi seda seadet olla vajalik"</string>
   <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_spoof_video_streams_unavailable_summary">Selle funktsiooni kasutamiseks lülita välja \"Morphe MicroG voogude võltsimine“</string>
+  <string name="morphe_spoof_video_streams_unavailable_summary">Selle funktsiooni kasutamiseks lülita välja \"Morphe MicroG voogude võltsimine\"</string>
   <string name="morphe_spoof_video_streams_ai_hint">Parandab videoid, mis ei mängi, jäävad pidevasti laadima või puhverisse või kuvavad taasestusviga või teadet \"sisu pole saadaval\"</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Kliendivideovoolude hankimine ebaõnnestus</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Hetkel sisse logitud \'Android VR\'-i</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Selle funktsiooni kasutamiseks muutke \"Vaikimisi klient\" väärtuseks \"Android VR\"</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Haldab MicroG
 
 Pärandsisselogimisvoog kasutamiseks keelake valik \"Logi sisse Google'i rakendustesse\""</string>
@@ -205,7 +205,7 @@ Pärandsisselogimisvoog kasutamiseks keelake valik \"Logi sisse Google'i rakendu
 Sisselogimiseks vajutage allpool jätkamist"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Logi välja</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Juhendid</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Aktiveerimiskood: %s
 
 1. Puudutage allpool nuppu \"Ava veebisait\", et avada veebisait \"Seadme ühendamine\"
@@ -373,8 +373,8 @@ Kuid see logib ka mõningaid kasutajandmeid, näiteks teie IP-aadressi"</string>
   <!-- misc.spoof.microGStreamSpoofingPatch -->
   <string name="morphe_microg_stream_spoofing_title">Morphe MicroG voogude võltsimine</string>
   <string name="morphe_microg_stream_spoofing_entry_1">Keelatud</string>
-  <string name="morphe_microg_stream_spoofing_entry_2">Kasuta Morphe MicroG kohalikku võltsimist (soovitatav)</string>
-  <string name="morphe_microg_stream_spoofing_entry_3">Kasuta Morphe MicroG API võltsimist</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG kohalik spoofing (soovitatav)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Morphe MicroG API-i spoofing</string>
   <string name="morphe_microg_stream_spoofing_unsupported_toast">Uuenda MicroG-d. Paigaldatud versioon ei toeta voogude võltsimist</string>
   <string name="morphe_microg_stream_spoofing_dialog_title">Morphe MicroG voogude võltsimine ei tööta</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->

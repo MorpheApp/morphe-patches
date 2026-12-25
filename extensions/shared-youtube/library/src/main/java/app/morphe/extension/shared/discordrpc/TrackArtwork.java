@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/5609
+ * https://github.com/MorpheApp/morphe-patches/pull/7060
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -8,6 +9,7 @@
 package app.morphe.extension.shared.discordrpc;
 
 import static app.morphe.extension.shared.patches.AppCheckPatch.IS_YOUTUBE_MUSIC;
+import static app.morphe.extension.shared.spoof.ClientType.WEB;
 
 import androidx.annotation.Nullable;
 
@@ -25,13 +27,19 @@ import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.utils.JsonUtils;
 
 /**
- * Finds the artwork of a track or video as a public image URL, which the media session does not have.
+ * Finds the artwork of a track or video as a public image URL, which the media session does not have,
+ * and the animated preview of a video.
  */
 final class TrackArtwork {
 
     private static final String PLAYER_URL = "https://music.youtube.com/youtubei/v1/player?prettyPrint=false";
     private static final String CLIENT_NAME = "WEB_REMIX";
     private static final String CLIENT_VERSION = "1.20260914.01.00";
+    private static final String PREVIEW_VIDEO_FIELD = "contents.twoColumnSearchResultsRenderer.primaryContents"
+            + ".sectionListRenderer.contents.itemSectionRenderer.contents.videoRenderer";
+    private static final String PREVIEW_URL = "https://www.youtube.com/youtubei/v1/search?prettyPrint=false"
+            + "&fields=" + PREVIEW_VIDEO_FIELD + ".videoId"
+            + "," + PREVIEW_VIDEO_FIELD + ".richThumbnail.movingThumbnailRenderer.movingThumbnailDetails.thumbnails.url";
     private static final int TIMEOUT_MS = 8_000;
 
     private TrackArtwork() {
@@ -48,34 +56,12 @@ final class TrackArtwork {
         if (!IS_YOUTUBE_MUSIC) return "https://i.ytimg.com/vi/" + videoId + "/mqdefault.jpg";
 
         try {
-            HttpURLConnection connection = Requester.openConnection(PLAYER_URL);
-            connection.setRequestMethod("POST");
-            connection.setDoOutput(true);
-            connection.setConnectTimeout(TIMEOUT_MS);
-            connection.setReadTimeout(TIMEOUT_MS);
-            connection.setRequestProperty("Content-Type", "application/json");
-
-            JSONObject client = new JSONObject()
-                    .put("clientName", CLIENT_NAME)
-                    .put("clientVersion", CLIENT_VERSION);
-            byte[] body = new JSONObject()
-                    .put("videoId", videoId)
-                    .put("context", new JSONObject().put("client", client))
-                    .toString()
-                    .getBytes(StandardCharsets.UTF_8);
-            Requester.writeBody(connection, body);
-
-            final int status = connection.getResponseCode();
-            if (status == Requester.HTTP_STATUS_CODE_SUCCESS) {
-                // The video does not have to be playable with this client, the details are still there.
-                JSONObject details = Requester.parseJSONObjectAndDisconnect(connection)
-                        .optJSONObject("videoDetails");
-                String url = details == null ? null : getLargestSquareThumbnail(details);
-                if (url != null) return url;
-            } else {
-                Logger.printDebug(() -> "Thumbnail request failed with HTTP " + status);
-                connection.disconnect();
-            }
+            JSONObject response = request(openConnection(PLAYER_URL), CLIENT_NAME, CLIENT_VERSION,
+                    new JSONObject().put("videoId", videoId));
+            // The video does not have to be playable with this client, the details are still there.
+            JSONObject details = JsonUtils.findObject(response, "videoDetails");
+            String url = details == null ? null : getLargestSquareThumbnail(details);
+            if (url != null) return url;
         } catch (IOException | JSONException ex) {
             Logger.printDebug(() -> "Thumbnail request failed", ex);
         }
@@ -99,5 +85,90 @@ final class TrackArtwork {
             }
         }
         return bestUrl;
+    }
+
+    /**
+     * Fetches the animated preview of a video, a few seconds long, which the website plays while the
+     * mouse is over a thumbnail. Its link is signed, and only the lists of the desktop website have it.
+     * The request has no account, so it does not change the search history.
+     *
+     * @return Animated WebP image, or null if there is none. Songs without a video have none.
+     */
+    @Nullable
+    static byte[] fetchAnimatedPreview(String videoId) throws IOException, JSONException {
+        Utils.verifyOffMainThread();
+        HttpURLConnection searchConnection = openConnection(PREVIEW_URL);
+        searchConnection.setRequestProperty("User-Agent", WEB.getUserAgent());
+        // Without the quotes a video id that starts with a dash is excluded from the results.
+        JSONObject response = request(searchConnection, WEB.clientName, WEB.getClientVersion(),
+                new JSONObject().put("query", '"' + videoId + '"'));
+        String url = response == null ? null : findPreviewUrl(response, videoId);
+        if (url == null) {
+            Logger.printDebug(() -> "No animated preview of: " + videoId);
+            return null;
+        }
+
+        HttpURLConnection connection = openConnection(url);
+        final int status = connection.getResponseCode();
+        if (status != Requester.HTTP_STATUS_CODE_SUCCESS) {
+            // Some videos have a link but no preview.
+            Logger.printDebug(() -> "Animated preview of: " + videoId + " failed with HTTP " + status);
+            connection.disconnect();
+            return null;
+        }
+        return Requester.parseBytes(connection);
+    }
+
+    /**
+     * @return The preview of the video, and not of the other videos the search also finds.
+     */
+    @Nullable
+    static String findPreviewUrl(JSONObject response, String videoId) {
+        JSONArray sections = JsonUtils.findArray(response, "contents", "twoColumnSearchResultsRenderer",
+                "primaryContents", "sectionListRenderer", "contents");
+        for (JSONObject section : JsonUtils.objects(sections)) {
+            JSONArray items = JsonUtils.findArray(section, "itemSectionRenderer", "contents");
+            for (JSONObject item : JsonUtils.objects(items)) {
+                JSONObject video = JsonUtils.findObject(item, "videoRenderer");
+                if (video != null && videoId.equals(video.optString("videoId"))) {
+                    JSONArray thumbnails = JsonUtils.findArray(video, "richThumbnail",
+                            "movingThumbnailRenderer", "movingThumbnailDetails", "thumbnails");
+                    return JsonUtils.findString(JsonUtils.findObject(thumbnails, 0), "url");
+                }
+            }
+        }
+        return null;
+    }
+
+    private static HttpURLConnection openConnection(String url) throws IOException {
+        HttpURLConnection connection = Requester.openConnection(url);
+        connection.setConnectTimeout(TIMEOUT_MS);
+        connection.setReadTimeout(TIMEOUT_MS);
+        return connection;
+    }
+
+    /**
+     * @param body Body of the request, without the context.
+     * @return The response, or null if the server did not accept the request.
+     */
+    @Nullable
+    private static JSONObject request(HttpURLConnection connection, String clientName, String clientVersion,
+                                      JSONObject body) throws IOException, JSONException {
+        connection.setRequestMethod("POST");
+        connection.setDoOutput(true);
+        connection.setRequestProperty("Content-Type", "application/json");
+        JSONObject client = new JSONObject()
+                .put("clientName", clientName)
+                .put("clientVersion", clientVersion);
+        body.put("context", new JSONObject().put("client", client));
+        Requester.writeBody(connection, body.toString().getBytes(StandardCharsets.UTF_8));
+
+        final int status = connection.getResponseCode();
+        if (status != Requester.HTTP_STATUS_CODE_SUCCESS) {
+            Logger.printDebug(() -> connection.getURL().getPath() + " request failed with HTTP " + status);
+            connection.disconnect();
+            return null;
+        }
+        return Requester.parseJSONObjectAndDisconnect(connection);
     }
 }

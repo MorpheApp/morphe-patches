@@ -231,51 +231,51 @@ Second \"item\" text"</string>
 
 Однесувањето исчезна порано во пребарувањето, па затоа можеби се вклучени повеќе од едно знаме или еден од одговорите бил погрешен"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
-  <!-- misc.gms.gmsCoreSupportResourcePatch -->
-  <string name="morphe_gms_core_screen_summary">Конфигурирај ги опциите за MicroG</string>
+  <!-- misc.gms.microGSupportResourcePatch -->
+  <string name="morphe_microg_screen_summary">Конфигурирај ги опциите за MicroG</string>
   <string name="microg_settings_ai_hint">Управувајте со најавувањето во Google сметката, GmsCore и поставките за push известувања во позадина</string>
   <string name="microg_settings_summary">Отвори ги поставките на MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
-  <string name="gms_core_toast_not_installed_message">MicroG не е инсталирано. Инсталирајте го</string>
-  <string name="gms_core_dialog_title">Потребна е акција</string>
-  <string name="gms_core_dialog_old_microg_title">Потребен е нов MicroG</string>
-  <string name="gms_core_dialog_old_microg_message">"На оваа апликација сега и е потребен новиот MicroG и повеќе не работи со стариот MicroG што го имате инсталирано.
+  <string name="microg_toast_not_installed_message">MicroG не е инсталирано. Инсталирајте го</string>
+  <string name="microg_dialog_title">Потребна е акција</string>
+  <string name="microg_dialog_old_microg_title">Потребен е нов MicroG</string>
+  <string name="microg_dialog_old_microg_message">"На оваа апликација сега и е потребен новиот MicroG и повеќе не работи со стариот MicroG што го имате инсталирано.
 
 Стариот MicroG не може да се ажурира на новиот. Допрете за да ја отворите веб-страницата, а потоа преземете го и инсталирајте го новиот MicroG.
 
 Не го деинсталирајте стариот MicroG прво, за вашите сметки да можат да се копираат во новиот MicroG"</string>
-  <string name="gms_core_dialog_outdated_message">"Вашиот MicroG v%1$s е застарен и може да предизвика проблеми.
+  <string name="microg_dialog_outdated_message">"Вашиот MicroG v%1$s е застарен и може да предизвика проблеми.
 
 Ве молиме ажурирајте го MicroG на најновата верзија v%2$s"</string>
-  <string name="gms_core_dialog_ignore_text">Игнорирај</string>
-  <string name="gms_core_dialog_conflict_message">"Инсталираниот MicroG не е препорачан од Morphe:
+  <string name="microg_dialog_ignore_text">Игнорирај</string>
+  <string name="microg_dialog_conflict_message">"Инсталираниот MicroG не е препорачан од Morphe:
 
 %s
 
 Допрете за да го деинсталирате, потоа повторно отворете ја оваа апликација и инсталирајте MicroG RE"</string>
-  <string name="gms_core_dialog_uninstall_text">Деинсталирај</string>
+  <string name="microg_dialog_uninstall_text">Деинсталирај</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
-  <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG нема дозвола да работи во позадина.
+  <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG нема дозвола да работи во позадина.
 
 Следете го водичот \"Don't kill my app\" за вашиот телефон и применете ги упатствата за вашата инсталација на MicroG.
 
 Ова е потребно за работата на апликацијата"</string>
-  <string name="gms_core_dialog_open_website_text">Отвори веб-страница</string>
-  <string name="gms_core_dialog_not_whitelisted_using_battery_optimizations_message">"Оптимизациите на батеријата за MicroG мора да се исклучат за да се спречат проблеми.
+  <string name="microg_dialog_open_website_text">Отвори веб-страница</string>
+  <string name="microg_dialog_not_whitelisted_using_battery_optimizations_message">"Оптимизациите на батеријата за MicroG мора да се исклучат за да се спречат проблеми.
 
 Исклучувањето на оптимизациите на батеријата за MicroG нема негативно да влијае на користењето на батеријата.
 
 Допрете го копчето за продолжување и дозволете ги промените во оптимизацијата"</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_title">Прикажи го дијалогот за оптимизација на батеријата на MicroG</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_user_dialog_message">"Исклучувањето на ова ќе го скрие повикувањето за оптимизација на батеријата на MicroG.
+  <string name="morphe_microg_battery_optimization_dialog_title">Прикажи го дијалогот за оптимизација на батеријата на MicroG</string>
+  <string name="morphe_microg_battery_optimization_dialog_user_dialog_message">"Исклучувањето на ова ќе го скрие повикувањето за оптимизација на батеријата на MicroG.
 
 Ако оптимизацијата на батеријата не е променета, може да искусите:
 • Апликацијата може случајно да се затвори
 • Известувањата можеби нема да работат
 • Репродукцијата во позадина можеби нема да работи"</string>
-  <string name="morphe_gms_core_remote_auth_title">Најавете се во апликациите на Google</string>
-  <string name="morphe_gms_core_remote_auth_summary">Овозможува најавување во други апликации на Google преку MicroG</string>
-  <string name="morphe_gms_core_remote_auth_not_available">Потребно е ажурирање на најновиот MicroG</string>
+  <string name="morphe_microg_remote_auth_title">Најавете се во апликациите на Google</string>
+  <string name="morphe_microg_remote_auth_summary">Овозможува најавување во други апликации на Google преку MicroG</string>
+  <string name="morphe_microg_remote_auth_not_available">Потребно е ажурирање на најновиот MicroG</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Отвори го системскиот прозорец за споделување</string>
   <string name="morphe_open_system_share_sheet_summary">Отвора системскиот мени за споделување наместо оној во апликацијата</string>

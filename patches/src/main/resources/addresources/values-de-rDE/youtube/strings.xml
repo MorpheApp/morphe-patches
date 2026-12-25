@@ -143,6 +143,10 @@ Damit es auch während der Hintergrundwiedergabe funktioniert, setze die Akkunut
   <string name="morphe_discord_rpc_button_label_summary">Text der Schaltfläche, die das Video öffnet</string>
   <string name="morphe_discord_rpc_placeholders_summary">Platzhalter: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Entfernt das Video aus deinem Profil, während die Wiedergabe pausiert ist</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Animierte Vorschau anzeigen</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Zeigt eine kurze animierte Vorschau des Videos anstelle seines Miniaturbilds an, sofern das Video eine besitzt
+
+Erfordert die Anmeldung mit deinem Discord-Konto"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Zeigt eine Schaltfläche an, die das Video in YouTube öffnet</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Zeigt die verstrichene und verbleibende Zeit des Videos an</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -1818,7 +1822,7 @@ Um das Menü anzuzeigen, ändere \"Video-Streams vortäuschen\" in einen beliebi
   <string name="morphe_liquid_glass_miniplayer_title">Miniplayer</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Wendet Liquid Glass auf die Glass-Navigationsleiste an</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Navigationsleiste</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Wendet Liquid Glass auf die Player- und Miniplayer-Buttons an, anstelle ihrer Unschärfe</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Wendet Flüssigglas auf die Glas-Player-Steuerelemente und die Miniplayer-Schaltflächen an, sofern die Glas-Player-Steuerelemente aktiviert sind</string>
   <string name="morphe_liquid_glass_player_buttons_title">Player- und Miniplayer-Buttons</string>
   <string name="morphe_liquid_glass_settings_summary_none">Ein, aber nirgendwo angewendet</string>
   <string name="morphe_liquid_glass_settings_summary_off">Deaktiviert</string>
@@ -1829,7 +1833,7 @@ Um das Menü anzuzeigen, ändere \"Video-Streams vortäuschen\" in einen beliebi
   <string name="morphe_liquid_glass_studio_hint">Ziehen Sie die Vorschau oder tippen Sie auf die Registerkarten</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Halten und ziehen Sie mit einer angehobenen Glaslinse über die Registerkarten</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Registerkarten halten und schieben</string>
-  <string name="morphe_liquid_glass_studio_note">Liquid Glass wird über der Glas-Navigationsleiste, dem Glas-Miniplayer, Glas-Menüs und Glas-Thumbnail-Badges gezeichnet. Aktivieren Sie diese in ihren eigenen Einstellungen. Die Player- und Miniplayer-Buttons benötigen keine separate Einstellung</string>
+  <string name="morphe_liquid_glass_studio_note">Flüssigglas wird über der Glas-Navigationsleiste, dem Glas-Miniplayer, den Glas-Menüs, den Glas-Thumbnail-Badges und den Glas-Player-Steuerelementen gezeichnet. Aktiviere diese in ihren eigenen Einstellungen. Die Miniplayer-Schaltflächen nutzen die Einstellung der Glas-Player-Steuerelemente</string>
   <string name="morphe_liquid_glass_studio_preview_dark">Dunkel</string>
   <string name="morphe_liquid_glass_studio_preview_light">Hell</string>
   <string name="morphe_liquid_glass_studio_preview_move">Bewegen</string>

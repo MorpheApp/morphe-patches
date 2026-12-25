@@ -231,51 +231,51 @@ Second \"item\" text"</string>
 
 在搜索早期行为就消失了，因此可能有多个开关涉及，或者某个答案有误。"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
-  <!-- misc.gms.gmsCoreSupportResourcePatch -->
-  <string name="morphe_gms_core_screen_summary">配置 MicroG 选项</string>
+  <!-- misc.gms.microGSupportResourcePatch -->
+  <string name="morphe_microg_screen_summary">配置 MicroG 选项</string>
   <string name="microg_settings_ai_hint">管理 Google 账号登录、GmsCore 和后台推送通知设置</string>
   <string name="microg_settings_summary">打开 MicroG 设置</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
-  <string name="gms_core_toast_not_installed_message">未安装 MicroG。请安装</string>
-  <string name="gms_core_dialog_title">需要采取措施</string>
-  <string name="gms_core_dialog_old_microg_title">需要新版 MicroG</string>
-  <string name="gms_core_dialog_old_microg_message">"此应用现在需要新版 MicroG，且不再支持您安装的旧版 MicroG。
+  <string name="microg_toast_not_installed_message">未安装 MicroG。请安装</string>
+  <string name="microg_dialog_title">需要采取措施</string>
+  <string name="microg_dialog_old_microg_title">需要新版 MicroG</string>
+  <string name="microg_dialog_old_microg_message">"此应用现在需要新版 MicroG，且不再支持您安装的旧版 MicroG。
 
 旧版 MicroG 无法直接更新到新版本。请点击打开网站，然后下载并安装新版 MicroG。
 
 请不要先卸载旧版 MicroG，以便您的账户可以被复制到新版 MicroG 中"</string>
-  <string name="gms_core_dialog_outdated_message">"您的 MicroG v%1$s 版本过低，可能会导致问题。
+  <string name="microg_dialog_outdated_message">"您的 MicroG v%1$s 版本过低，可能会导致问题。
 
 请将 MicroG 更新至最新版本 v%2$s"</string>
-  <string name="gms_core_dialog_ignore_text">忽略</string>
-  <string name="gms_core_dialog_conflict_message">"已安装的 MicroG 不被 Morphe 推荐：
+  <string name="microg_dialog_ignore_text">忽略</string>
+  <string name="microg_dialog_conflict_message">"已安装的 MicroG 不被 Morphe 推荐：
 
 %s
 
 点击卸载它，然后重新打开此应用并安装 MicroG RE"</string>
-  <string name="gms_core_dialog_uninstall_text">卸载</string>
+  <string name="microg_dialog_uninstall_text">卸载</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
-  <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG 没有权限在后台运行。
+  <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG 没有权限在后台运行。
 
 请按照 \"Don't kill my app\" 指南操作您的手机，并将说明应用到您的 MicroG 安装中。
 
 这是应用程序正常运行所必需的"</string>
-  <string name="gms_core_dialog_open_website_text">打开网站</string>
-  <string name="gms_core_dialog_not_whitelisted_using_battery_optimizations_message">"必须禁用 MicroG 电池优化以防止出现问题。
+  <string name="microg_dialog_open_website_text">打开网站</string>
+  <string name="microg_dialog_not_whitelisted_using_battery_optimizations_message">"必须禁用 MicroG 电池优化以防止出现问题。
 
 禁用 MicroG 的电池优化不会对电池续航产生负面影响。
 
 点击继续按钮并允许更改优化设置"</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_title">显示 MicroG 电池优化对话框</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_user_dialog_message">"禁用此功能会隐藏 MicroG 电池优化提示。
+  <string name="morphe_microg_battery_optimization_dialog_title">显示 MicroG 电池优化对话框</string>
+  <string name="morphe_microg_battery_optimization_dialog_user_dialog_message">"禁用此功能会隐藏 MicroG 电池优化提示。
 
 如果未更改电池优化设置，您可能会遇到以下情况：
 • 应用可能会随机关闭
 • 通知可能无法正常工作
 • 后台播放可能无法正常工作"</string>
-  <string name="morphe_gms_core_remote_auth_title">登录 Google 应用</string>
-  <string name="morphe_gms_core_remote_auth_summary">允许通过 MicroG 登录其他 Google 应用</string>
-  <string name="morphe_gms_core_remote_auth_not_available">需要更新到最新版 MicroG</string>
+  <string name="morphe_microg_remote_auth_title">登录 Google 应用</string>
+  <string name="morphe_microg_remote_auth_summary">允许通过 MicroG 登录其他 Google 应用</string>
+  <string name="morphe_microg_remote_auth_not_available">需要更新到最新版 MicroG</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">打开系统分享面板</string>
   <string name="morphe_open_system_share_sheet_summary">分享内容时，使用系统分享面板而非应用内分享面板</string>

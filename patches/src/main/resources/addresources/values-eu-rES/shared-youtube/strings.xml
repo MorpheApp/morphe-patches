@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Une honetan \'Android VR\'-en saioa hasita dago</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Ezaugarri hau erabiltzeko, aldatu \'Bezero lehenetsia\' \'Android VR\'-era</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"MicroG-k kontrolatzen du
 
 Sarrera-fluxu zaharra erabiltzeko, desaktibu \"Google aplikazioetan saioa hasi\""</string>
@@ -205,7 +205,7 @@ Sarrera-fluxu zaharra erabiltzeko, desaktibu \"Google aplikazioetan saioa hasi\"
 Saioa hasteko, sakatu behean jarraitu"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Saioa amaitu</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Argibideak</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Aktibazio-kodea: %s
 
 1. Sakatu beheko \"Webgunea ireki\" botoia \"Gailu bat konektatu\" webgunea irekitzeko
@@ -373,8 +373,8 @@ Hala ere, honek erabiltzailearen datu batzuk ere erregistratuko ditu, zure IP he
   <!-- misc.spoof.microGStreamSpoofingPatch -->
   <string name="morphe_microg_stream_spoofing_title">Morphe MicroG stream imitatzea</string>
   <string name="morphe_microg_stream_spoofing_entry_1">Desgaituta</string>
-  <string name="morphe_microg_stream_spoofing_entry_2">Erabili Morphe MicroG local spoofing (gomendatua)</string>
-  <string name="morphe_microg_stream_spoofing_entry_3">Erabili Morphe MicroG API spoofing-a</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG lokal spoofing-a (gomendatua)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Morphe MicroG API spoofing-a</string>
   <string name="morphe_microg_stream_spoofing_unsupported_toast">Eguneratu MicroG. Instalatutako bertsioak ez du stream spoofing-a onartzen</string>
   <string name="morphe_microg_stream_spoofing_dialog_title">Morphe MicroG stream spoofing-ak ez own dabil</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->

@@ -231,51 +231,51 @@ Rakenduse käitumist ei paista kontrollivat ükski funktsioonilipp"</string>
 
 Käitumine kadus otsingu käigus, seega võib olla kaasatud rohkem kui üks lipp või oli üks vastustest vale"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
-  <!-- misc.gms.gmsCoreSupportResourcePatch -->
-  <string name="morphe_gms_core_screen_summary">Konfigureeri MicroG valikud</string>
+  <!-- misc.gms.microGSupportResourcePatch -->
+  <string name="morphe_microg_screen_summary">Konfigureeri MicroG valikud</string>
   <string name="microg_settings_ai_hint">Halda Google\'i kontole sisselogimist, GmsCore\'i ja taustateavituste sätteid</string>
   <string name="microg_settings_summary">Ava MicroG seaded</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
-  <string name="gms_core_toast_not_installed_message">MicroG ei ole installitud. Installige see</string>
-  <string name="gms_core_dialog_title">Vajalik tegevus</string>
-  <string name="gms_core_dialog_old_microg_title">Vajalik on uus MicroG</string>
-  <string name="gms_core_dialog_old_microg_message">"See rakendus vajab nüüd uut MicroG-d ega tööta enam sinu seadmesse installitud vana MicroG-ga.
+  <string name="microg_toast_not_installed_message">MicroG ei ole installitud. Installige see</string>
+  <string name="microg_dialog_title">Vajalik tegevus</string>
+  <string name="microg_dialog_old_microg_title">Vajalik on uus MicroG</string>
+  <string name="microg_dialog_old_microg_message">"See rakendus vajab nüüd uut MicroG-d ega tööta enam sinu seadmesse installitud vana MicroG-ga.
 
 Vana MicroG-d ei saa uueks versiooniks uuendada. Puuduta veebilehe avamiseks, seejärel laadi alla ja installi uus MicroG.
 
 Ära eemalda vana MicroG-d, nii saab sinu kontod uude MicroG-sse üle kanda"</string>
-  <string name="gms_core_dialog_outdated_message">"Sinu MicroG versioon v%1$s on aegunud ja võib põhjustada probleeme.
+  <string name="microg_dialog_outdated_message">"Sinu MicroG versioon v%1$s on aegunud ja võib põhjustada probleeme.
 
 Palun uuenda MicroG uusimale versioonile v%2$s"</string>
-  <string name="gms_core_dialog_ignore_text">Eira</string>
-  <string name="gms_core_dialog_conflict_message">"Installitud MicroG versioon ei ole Morphe poolt soovitata:
+  <string name="microg_dialog_ignore_text">Eira</string>
+  <string name="microg_dialog_conflict_message">"Installitud MicroG versioon ei ole Morphe poolt soovitata:
 
 %s
 
 Puudutage, et see eemaldada, avage seejärel see rakendus uuesti ja installige MicroG RE"</string>
-  <string name="gms_core_dialog_uninstall_text">Eemalda</string>
+  <string name="microg_dialog_uninstall_text">Eemalda</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
-  <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG-il ei ole luba taustal töötada.
+  <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG-il ei ole luba taustal töötada.
 
 Järgige oma telefoni kohta oleva \"Don't kill my app\" juhendit ja rakendage juhiseid oma MicroG installatsiooni suhtes.
 
 See on rakenduse toimimiseks vajalik"</string>
-  <string name="gms_core_dialog_open_website_text">Ava veebisait</string>
-  <string name="gms_core_dialog_not_whitelisted_using_battery_optimizations_message">"Et vältida probleeme, tuleb MicroG akupõhised optimeerimised keelata.
+  <string name="microg_dialog_open_website_text">Ava veebisait</string>
+  <string name="microg_dialog_not_whitelisted_using_battery_optimizations_message">"Et vältida probleeme, tuleb MicroG akupõhised optimeerimised keelata.
 
 MicroG akupõhiste optimeerimiste keelamine ei mõjuta negatiivselt aku kulu.
 
 Puudutage jätkamise nuppu ja lubage optimeerimise muudatused"</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_title">Kuva MicroG aku optimeerimise dialoog</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_user_dialog_message">"Selle väljalülitamine peidab MicroG aku optimeerimise teavituse.
+  <string name="morphe_microg_battery_optimization_dialog_title">Kuva MicroG aku optimeerimise dialoog</string>
+  <string name="morphe_microg_battery_optimization_dialog_user_dialog_message">"Selle väljalülitamine peidab MicroG aku optimeerimise teavituse.
 
 Kui aku optimeerimist ei muudeta, võib esineda järgmist:
 • Rakendus võib juhuslikult sulguda
 • Teavitused ei pruugi töötada
 • Taustal esitamine ei pruugi töötada"</string>
-  <string name="morphe_gms_core_remote_auth_title">Logi sisse Google\'i rakendustesse</string>
-  <string name="morphe_gms_core_remote_auth_summary">Võimaldab sisselogimist teistesse Google\'i rakendustesse MicroG kaudu</string>
-  <string name="morphe_gms_core_remote_auth_not_available">Nõuab värskendamist uusimale MicroG versioonile</string>
+  <string name="morphe_microg_remote_auth_title">Logi sisse Google\'i rakendustesse</string>
+  <string name="morphe_microg_remote_auth_summary">Võimaldab sisselogimist teistesse Google\'i rakendustesse MicroG kaudu</string>
+  <string name="morphe_microg_remote_auth_not_available">Nõuab värskendamist uusimale MicroG versioonile</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Ava süsteemi jagamisakend</string>
   <string name="morphe_open_system_share_sheet_summary">Sisu jagamisel avatakse rakenduse sise jagamise ekraani asemel süsteemi jagamise ekraan</string>

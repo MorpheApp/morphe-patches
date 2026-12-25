@@ -231,51 +231,51 @@ Second \"item\" text"</string>
 
 Паводзіна знікла раней у пошуку, таму можа быць задзейнічана больш за адзін сцяг або адзін з адказаў быў няправільным"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
-  <!-- misc.gms.gmsCoreSupportResourcePatch -->
-  <string name="morphe_gms_core_screen_summary">Настройце параметры MicroG</string>
+  <!-- misc.gms.microGSupportResourcePatch -->
+  <string name="morphe_microg_screen_summary">Настройце параметры MicroG</string>
   <string name="microg_settings_ai_hint">Кіруйце ўваходом у рахунак Google, GmsCore і наладамі фоновых push-апавешчаленняў</string>
   <string name="microg_settings_summary">Адкрыць налады MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
-  <string name="gms_core_toast_not_installed_message">MicroG не ўсталяваны. Усталюйце яго</string>
-  <string name="gms_core_dialog_title">Патрабуюцца дзеянні</string>
-  <string name="gms_core_dialog_old_microg_title">Патрабуецца новы MicroG</string>
-  <string name="gms_core_dialog_old_microg_message">"Цяпер гэтаму праграме патрэбен новы MicroG, і яна больш не працуе са старым MicroG, які ў вас усталяваны.
+  <string name="microg_toast_not_installed_message">MicroG не ўсталяваны. Усталюйце яго</string>
+  <string name="microg_dialog_title">Патрабуюцца дзеянні</string>
+  <string name="microg_dialog_old_microg_title">Патрабуецца новы MicroG</string>
+  <string name="microg_dialog_old_microg_message">"Цяпер гэтаму праграме патрэбен новы MicroG, і яна больш не працуе са старым MicroG, які ў вас усталяваны.
 
 Стары MicroG не можа абнавіць да новага. Націсніце, каб адкрыць вебсайт, затым спампоўце і ўсталюйце новы MicroG.
 
 Не выдаляйце стары MicroG загаром, каб вашы ўліхоўкі было можна было перанесці ў новы MicroG"</string>
-  <string name="gms_core_dialog_outdated_message">"Ваша версія MicroG v%1$s састарэла і можа выклікаць праблемы.
+  <string name="microg_dialog_outdated_message">"Ваша версія MicroG v%1$s састарэла і можа выклікаць праблемы.
 
 Калі ласка, абнавіце MicroG да апошняй версіі v%2$s"</string>
-  <string name="gms_core_dialog_ignore_text">Ігнараваць</string>
-  <string name="gms_core_dialog_conflict_message">"Усталяваны MicroG не рэкамендуецца Morphe:
+  <string name="microg_dialog_ignore_text">Ігнараваць</string>
+  <string name="microg_dialog_conflict_message">"Усталяваны MicroG не рэкамендуецца Morphe:
 
 %s
 
 Націсніце, каб выдаліць яго, пасля чаго зноў адкрыйце гэтую праграму і ўсталюйце MicroG RE"</string>
-  <string name="gms_core_dialog_uninstall_text">Выдаліць</string>
+  <string name="microg_dialog_uninstall_text">Выдаліць</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
-  <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG не мае дазволу працаваць у фоне.
+  <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG не мае дазволу працаваць у фоне.
 
 Азнаёмцеся з інструкцыяй \"Don't kill my app\" для вашага тэлефона і прымяніце яе да ўсталёўкі MicroG.
 
 Гэта неабходна для працы праграмы"</string>
-  <string name="gms_core_dialog_open_website_text">Адкрыць вебсайт</string>
-  <string name="gms_core_dialog_not_whitelisted_using_battery_optimizations_message">"Аптымізацыю батарэі для MicroG трэба адключаць, каб пазбегнуць праблем.
+  <string name="microg_dialog_open_website_text">Адкрыць вебсайт</string>
+  <string name="microg_dialog_not_whitelisted_using_battery_optimizations_message">"Аптымізацыю батарэі для MicroG трэба адключаць, каб пазбегнуць праблем.
 
 Адключэнне аптымізацыі батарэі для MicroG не паўплывае негатыўна на выкарыстанне зараду.
 
 Націсніце кнопку працягу і дазвольце змены аптымізацыі"</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_title">Паказаць дыялогавае акно аптымізацыі батарэі MicroG</string>
-  <string name="morphe_gms_core_battery_optimization_dialog_user_dialog_message">"Адключэнне гэтай функцыі схавае запыт на аптымізацыю батарэі MicroG.
+  <string name="morphe_microg_battery_optimization_dialog_title">Паказаць дыялогавае акно аптымізацыі батарэі MicroG</string>
+  <string name="morphe_microg_battery_optimization_dialog_user_dialog_message">"Адключэнне гэтай функцыі схавае запыт на аптымізацыю батарэі MicroG.
 
 Калі налады аптымізацыі батарэі не будуць змененыя, вы можаце сутыкнуцца з наступным:
 • Праграма можа выпадкова закрывацца
 • Апавешчэнні могуць не працаваць
 • Прайграванне ў фоне можа не працаваць"</string>
-  <string name="morphe_gms_core_remote_auth_title">Увайсці ў праграмы Google</string>
-  <string name="morphe_gms_core_remote_auth_summary">Дазваляе ўваходзіць у іншыя праграмы Google праз MicroG</string>
-  <string name="morphe_gms_core_remote_auth_not_available">Патрабуецца абнаўленне да найсвежаешага MicroG</string>
+  <string name="morphe_microg_remote_auth_title">Увайсці ў праграмы Google</string>
+  <string name="morphe_microg_remote_auth_summary">Дазваляе ўваходзіць у іншыя праграмы Google праз MicroG</string>
+  <string name="morphe_microg_remote_auth_not_available">Патрабуецца абнаўленне да найсвежаешага MicroG</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Адкрыць сістэмнае акно «Паділіцца»</string>
   <string name="morphe_open_system_share_sheet_summary">Адкрывае сістэмнае панэль падзелаricing замест убудаванага пры sharing кантэнту</string>

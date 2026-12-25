@@ -143,6 +143,10 @@ Norėdami, kad funkcija veiktų paleidus vaizdo įrašą fone, „YouTube“ bat
   <string name="morphe_discord_rpc_button_label_summary">Mygtuko, atidariančio vaizdo įrašą, tekstas</string>
   <string name="morphe_discord_rpc_placeholders_summary">Vietininkai: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Pašalinti vaizdo įrašą iš profilio sustabdzius atgavybą</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Rodyti animuotą peržiūrą</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Rodyti trumpą animuotą vaizdo peržiūrą vietoj miniatiūros, jei vaizdo įrašas ją turi
+
+Reikia prisijungti prie savo Discord paskyros"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Rodyti mygtuką, kuris atidaro vaizdo įrašą „YouTube“</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Rodyti praėjusią ir likusią vaizdo įrašo laiką</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -1818,7 +1822,7 @@ Kad būtų rodomas meniu „Garso takelis“, parinktyje „Maskuoti vaizdo įra
   <string name="morphe_liquid_glass_miniplayer_title">Miniplayeris</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Taikyti skystą stiklą stikliniam navigacijos juostai</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Naršymo juosta</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Grotuvo ir miniplayerio mygtukams vietoj jųadūmimo pridedamas skystas stiklas</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Taikoma skystasis stiklas stiklo grotuvo valdymo elementams ir miniplayerio mygtukams, jei stiklo grotuvo valdymo elementai yra įjungti</string>
   <string name="morphe_liquid_glass_player_buttons_title">Grotuvo ir miniplayerio mygtukai</string>
   <string name="morphe_liquid_glass_settings_summary_none">Įjungta, bet niekur nepริtaikyta</string>
   <string name="morphe_liquid_glass_settings_summary_off">Išjungta</string>
@@ -1829,7 +1833,7 @@ Kad būtų rodomas meniu „Garso takelis“, parinktyje „Maskuoti vaizdo įra
   <string name="morphe_liquid_glass_studio_hint">Vilkykite peržiūrą arba bakstelėkite skirtukus</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Paspauskite ir vilkite per skirtukus su pakeltu stiklo lęšiu</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Paspauskite ir slinkykite skirtukus</string>
-  <string name="morphe_liquid_glass_studio_note">Skystas stiklas vaizduojamas ant stiklinės navigacijos juostos, stiklinio miniplayerio, stiklinio meniu ir stiklinių miniaturų žymų. Išjunkite ar įjunkite šias funkcijas jų nustatymuose. Grotuvo ir miniplayerio mygtukams papyrimų nustatymų nereikia</string>
+  <string name="morphe_liquid_glass_studio_note">Skystasis stiklas brėžiamas ant stiklo navigacijos juostos, stiklo miniplayerio, stiklo meniu, stiklo miniaturų žymės ir stiklo grotuvo valdymo elementų. Įjunkite juos jų nustatymuose. Miniplayerio mygtukai naudoja stiklo grotuvo valdymo elementų nustatymą</string>
   <string name="morphe_liquid_glass_studio_preview_dark">Tamsi</string>
   <string name="morphe_liquid_glass_studio_preview_light">Šviesi</string>
   <string name="morphe_liquid_glass_studio_preview_move">Perkelti</string>

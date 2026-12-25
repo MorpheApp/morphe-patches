@@ -143,6 +143,10 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_button_label_summary">متن دکمه‌ای که ویدیو را باز می‌کند</string>
   <string name="morphe_discord_rpc_placeholders_summary">جایگزین‌ها: {video.name}، {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">در هنگام توقف پخش، ویدیو را از پروفایل خود حذف کنید</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">نمایش پیش‌نمایش متحرک</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"نمایش یک پیش‌نمایش کوتاه و متحرک از ویدیو به‌جای تصویر بندانگشتی آن، در صورت داشتن آن
+
+نیازمند ورود به سیستم با حساب دیسکورد شما است"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">نمایش دکمه‌ای که ویدیو را در YouTube باز می‌کند</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">نمایش زمان سپری شده و باقی‌مانده از ویدیو</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -1817,7 +1821,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_liquid_glass_miniplayer_title">مینی‌پخش‌کننده</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">افزودن شیشه مایع به نوار ناوبری شیشه‌ای</string>
   <string name="morphe_liquid_glass_navigation_bar_title">نوار پیمایش</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">شیشه مایع را به جای تاری، برای دکمه‌های پخش‌کننده و پخش‌کننده کوچک‌شده اعمال می‌کند</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">شیشه مایع را به کنترل‌های پخش شیشه‌ای و دکمه‌های پخش‌کننده کوچک‌شده اعمال می‌کند، در صورتی که کنترل‌های پخش شیشه‌ای فعال باشند</string>
   <string name="morphe_liquid_glass_player_buttons_title">دکمه‌های پخش‌کننده و پخش‌کننده کوچک‌شده</string>
   <string name="morphe_liquid_glass_settings_summary_none">روشن، اما در هیچ‌جا اعمال نشده است</string>
   <string name="morphe_liquid_glass_settings_summary_off">خاموش</string>
@@ -1828,7 +1832,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_liquid_glass_studio_hint">پیش‌نمایش را بکشید یا روی تب‌ها ضربه بزنید</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">با یک لنز شیشه‌ای بلند شده، نگه دارید و روی تب‌ها بکشید</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">نگه داشتن و لغزاندن تب‌ها</string>
-  <string name="morphe_liquid_glass_studio_note">شیشه مایع روی نوار ناوبری شیشه‌ای، پخش‌کننده کوچک‌شده شیشه‌ای، منوهای شیشه‌ای و نشان‌های بندانگشتی شیشه‌ای رسم می‌شود. این موارد را در تنظیمات مربوط به خودشان فعال کنید. دکمه‌های پخش‌کننده و پخش‌کننده کوچک‌شده به تنظیمات دیگری نیاز ندارند</string>
+  <string name="morphe_liquid_glass_studio_note">شیشه مایع روی نوار ناوبری شیشه‌ای، پخش‌کننده کوچک‌شده شیشه‌ای، منوهای شیشه‌ای، نشان‌های پیش‌نمایش شیشه‌ای و کنترل‌های پخش شیشه‌ای رسم می‌شود. این موارد را در تنظیمات مربوط به خودشان فعال کنید. دکمه‌های پخش‌کننده کوچک‌شده از تنظیمات کنترل‌های پخش شیشه‌ای استفاده می‌کنند</string>
   <string name="morphe_liquid_glass_studio_preview_dark">تیره</string>
   <string name="morphe_liquid_glass_studio_preview_light">روشن</string>
   <string name="morphe_liquid_glass_studio_preview_move">جابه‌جایی</string>

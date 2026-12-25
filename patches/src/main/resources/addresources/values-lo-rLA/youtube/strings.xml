@@ -143,6 +143,10 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_button_label_summary">ຂໍ້ຄວາມຂອງປຸ່ມທີ່ເປີດວິດີໂອ</string>
   <string name="morphe_discord_rpc_placeholders_summary">ຕົວແທນ: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">ເອົາວິດີໂອອອກຈາກໂປຣຟາຍຂອງທ່ານ ໃນຂະນະທີ່ການຫຼິ້ນຖືກຢຸດຊົ່ວຄາວ</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">ສະແດງຕົວຢ່າງແບບເຄື່ອນໄຫວ</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"ສະແດງຕົວຢ່າງແບບເຄື່ອນໄຫວສັ້ນໆຂອງວິດີໂອແທນຮູບຕົວຢ່າງ ຖ້າວິດີໂອມີ
+
+ຕ້ອງເຂົ້າສູ່ລະບົບດ້ວຍບັນຊີ Discord ຂອງທ່ານ"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">ສະແດງປຸ່ມທີ່ເປີດວິດີໂອໃນ YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">ສະແດງເວລາທີ່ຜ່ານໄປ ແລະ ເວລາທີ່ເຫຼືອຂອງວິດີໂອ</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -428,6 +432,7 @@ Second \"item\" text"</string>
   <string name="morphe_playlist_cleanup_keep_number">ຈຳນວນວິດີໂອທີ່ຈະເກັບໄວ້:</string>
   <string name="morphe_playlist_cleanup_keep_last">ເກັບວິດີໂອສຸດທ້າຍໄວ້, ລຶບສ່ວນທີ່ເຫຼືອອອກ</string>
   <string name="morphe_playlist_cleanup_remove_watched">ລຶບວິດີໂອທີ່ເບິ່ງແລ້ວ</string>
+  <string name="morphe_playlist_cleanup_remove_watched_number">ເບິ່ງແລ້ວຢ່າງໜ້ອຍເທົ່ານີ້ເປີເຊັນຂອງວິດີໂອ:</string>
   <string name="morphe_playlist_cleanup_remove_unavailable">ລຶບວິດີໂອສ່ວນຕົວ ແລະ ວິດີໂອທີ່ຖືກລຶບອອກ</string>
   <string name="morphe_playlist_cleanup_remove_shorts">ລຶບ Shorts</string>
   <string name="morphe_playlist_cleanup_remove_all">ລຶບວິດີໂອທັງໝົດ</string>
@@ -1817,7 +1822,7 @@ Second \"item\" text"</string>
   <string name="morphe_liquid_glass_miniplayer_title">ເຄື່ອງຫຼິ້ນເພງຂະໜາດນ້ອຍ</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">ນຳໃຊ້ liquid glass ໃສ່ແຖບນຳທາງແບບ glass</string>
   <string name="morphe_liquid_glass_navigation_bar_title">ແຖບນຳທາງ</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">ນຳໃຊ້ແກ້ວນ້ຳກັບປຸ່ມເຄື່ອງຫຼິ້ນ ແລະ ເຄື່ອງຫຼິ້ນຂະໜາດນ້ອຍ ແທນທີ່ການເຮັດໃຫ້ມົວ</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">ນຳໃຊ້ແກ້ວຂອງແຫຼວເຂົ້າໃນປຸ່ມຄວບຄຸມເຄື່ອງຫຼິ້ນແບບແກ້ວ ແລະ ປຸ່ມຂອງເຄື່ອງຫຼິ້ນຂະໜາດນ້ອຍ ຖ້າເປີດໃຊ້ປຸ່ມຄວບຄຸມເຄື່ອງຫຼິ້ນແບບແກ້ວ</string>
   <string name="morphe_liquid_glass_player_buttons_title">ປຸ່ມເຄື່ອງຫຼິ້ນ ແລະ ເຄື່ອງຫຼິ້ນຂະໜາດນ້ອຍ</string>
   <string name="morphe_liquid_glass_settings_summary_none">ເປີດ, ແຕ່ບໍ່ໄດ້ນຳໃຊ້ຢູ່ບ່ອນໃດເລີຍ</string>
   <string name="morphe_liquid_glass_settings_summary_off">ປິດ</string>
@@ -1828,7 +1833,7 @@ Second \"item\" text"</string>
   <string name="morphe_liquid_glass_studio_hint">ລາກການທົດລອງເບິ່ງ ຫຼື ແຕະທີ່ແທັບ</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">ກົດຄ້າງໄວ້ ແລະ ລາກຜ່ານແທັບດ້ວຍເລນແກ້ວທີ່ຍົກຂຶ້ນ</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">ກົດຄ້າງໄວ້ ແລະ ເລື່ອນແທັບ</string>
-  <string name="morphe_liquid_glass_studio_note">ແກ້ວນ້ຳຈະຖືກແຕ້ມທັບແຖບນຳທາງແກ້ວ, ເຄື່ອງຫຼິ້ນຂະໜາດນ້ອຍແກ້ວ, ເມນູແກ້ວ ແລະ ປ້າຍຮູບຕົວຢ່າງແກ້ວ. ໃຫ້ເປີດໃຊ້ສິ່ງເຫຼົ່ານັ້ນໃນການຕັ້ງຄ່າຂອງພວກມັນເອງ. ປຸ່ມເຄື່ອງຫຼິ້ນ ແລະ ເຄື່ອງຫຼິ້ນຂະໜາດນ້ອຍ ບໍ່ຈຳເປັນຕ້ອງມີການຕັ້ງຄ່າອື່ນ</string>
+  <string name="morphe_liquid_glass_studio_note">ແກ້ວຂອງແຫຼວຈະຖືກວາດທັບແຖບນຳທາງແບບແກ້ວ, ເຄື່ອງຫຼິ້ນຂະໜາດນ້ອຍແບບແກ້ວ, ເມນູແບບແກ້ວ, ປ້າຍຮູບຕົວຢ່າງແບບແກ້ວ ແລະ ປຸ່ມຄວບຄຸມເຄື່ອງຫຼິ້ນແບບແກ້ວ. ໃຫ້ເປີດໃຊ້ສິ່ງເຫຼົ່ານີ້ໃນການຕັ້ງຄ່າຂອງພວກມັນເອງ. ປຸ່ມຂອງເຄື່ອງຫຼິ້ນຂະໜາດນ້ອຍຈະໃຊ້ການຕັ້ງຄ່າຂອງປຸ່ມຄວບຄຸມເຄື່ອງຫຼິ້ນແບບແກ້ວ</string>
   <string name="morphe_liquid_glass_studio_preview_dark">ມືດ</string>
   <string name="morphe_liquid_glass_studio_preview_light">ແຈ້ງ</string>
   <string name="morphe_liquid_glass_studio_preview_move">ຍ້າຍ</string>

@@ -143,6 +143,10 @@ Fonda oynatma zamanı işləməyə davam etməsi üçün YouTube-un batareya ist
   <string name="morphe_discord_rpc_button_label_summary">Videonu açan düymənin mətni</string>
   <string name="morphe_discord_rpc_placeholders_summary">Dəyişənlər: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Oynatma dayandırılarkən videonu profilinizdən silin</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Animasiyalı önizləmə göstər</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Videonun miniatürü əvəzinə, əgər varsa, videonun qısa animasiyalı önizləməsini göstərin
+
+Discord hesabınıza daxil olmağınızı tələb edir"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">YouTube-da videonu açan düyməni göstər</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Videonun keçən və qalan vaxtını göstər</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -1818,7 +1822,7 @@ Alətlər panelindəki keçid səhifəni yeniləyir. Buradakı filtri dəyişdik
   <string name="morphe_liquid_glass_miniplayer_title">Kiçik oynadıcı</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Şüşə naviqasiya panelinə maye şüşə effekti tətbiq edir</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Fəaliyyət zolağı</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Pleyer və mini pleyer düymələrinin bulanıqlığı əvəzinə maye şüşə tətbiq edir</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Şəffaf pleyer idarəetmələri aktiv olduqda, onlara və mini pleyer düymələrinə maye şüşə effekti tətbiq edir</string>
   <string name="morphe_liquid_glass_player_buttons_title">Pleyer və mini pleyer düymələri</string>
   <string name="morphe_liquid_glass_settings_summary_none">Aktivdir, lakin heç bir yerə tətbiq edilməyib</string>
   <string name="morphe_liquid_glass_settings_summary_off">Qapalı</string>
@@ -1829,7 +1833,7 @@ Alətlər panelindəki keçid səhifəni yeniləyir. Buradakı filtri dəyişdik
   <string name="morphe_liquid_glass_studio_hint">Önizləməni sürüşdürün və ya tablara toxunun</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Qaldırılmış şüşə linzası ilə tablar üzərində basıb saxlayın və sürüşdürün</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Tabları basıb saxlayın və sürüşdürün</string>
-  <string name="morphe_liquid_glass_studio_note">Maye şüşə şüşə naviqasiya panelinin, şüşə mini pleyerin, şüşə menyuların və şüşə kiçik şəkil nişanlarının üzərində təsvir olunur. Onları öz tənzimləmələrindən aktivləşdirin. Pleyer və mini pleyer düymələri üçün əlavə tənzimləməyə ehtiyac yoxdur</string>
+  <string name="morphe_liquid_glass_studio_note">Maye şüşə effekti şəffaf naviqasiya paneli, şəffaf mini pleyer, şəffaf menyular, şəffaf kiçik şəkil nişanları və şəffaf pleyer idarəetmələri üzərində göstərilir. Bunları öz parametrlərindən aktivləşdirin. Mini pleyer düymələri şəffaf pleyer idarəetməsinin parametrlərindən istifadə edir</string>
   <string name="morphe_liquid_glass_studio_preview_dark">Qaranlıq</string>
   <string name="morphe_liquid_glass_studio_preview_light">İşıqlı</string>
   <string name="morphe_liquid_glass_studio_preview_move">Köçür</string>

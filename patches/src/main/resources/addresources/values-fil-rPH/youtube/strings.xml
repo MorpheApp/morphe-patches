@@ -143,6 +143,10 @@ Para manatili itong gumagana habang naka-background playback, i-set ang battery 
   <string name="morphe_discord_rpc_button_label_summary">Teksto ng button na nagbubukas ng video</string>
   <string name="morphe_discord_rpc_placeholders_summary">Mga Placeholder: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Alisin ang video mula sa iyong profile habang naka-pause ang playback</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Ipakita ang animated na preview</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Ipakita ang maikling animated na preview ng video sa halip na thumbnail nito, kung may ganito ang video
+
+Kinakailangang mag-log in gamit ang iyong Discord account"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Magpakita ng button na magbubukas ng video sa YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Ipakita ang lumipas at natitirang oras ng video</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -1818,7 +1822,7 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_liquid_glass_miniplayer_title">Miniplayer</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Naglalapat ng liquid glass sa glass navigation bar</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Navigation bar</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Inilalapat ang liquid glass sa mga button ng player at miniplayer, bilang kapalit ng kanilang blur</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Naglalapat ng liquid glass sa mga glass player control at sa mga button ng miniplayer kung naka-on ang mga glass player control</string>
   <string name="morphe_liquid_glass_player_buttons_title">Mga button ng player at miniplayer</string>
   <string name="morphe_liquid_glass_settings_summary_none">Naka-on, pero hindi nailapat kahit saan</string>
   <string name="morphe_liquid_glass_settings_summary_off">Naka-off</string>
@@ -1829,7 +1833,7 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_liquid_glass_studio_hint">I-drag ang preview o i-tap ang mga tab</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">I-hold at i-drag sa mga tab gamit ang nakataas na glass lens</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">I-hold at i-slide ang mga tab</string>
-  <string name="morphe_liquid_glass_studio_note">Ang liquid glass ay iginuhit sa ibabaw ng glass navigation bar, glass miniplayer, glass menu, at glass thumbnail badge. I-on ang mga ito sa kani-kanilang setting. Ang mga button ng player at miniplayer ay hindi nangangailangan ng isa pang setting</string>
+  <string name="morphe_liquid_glass_studio_note">Ang liquid glass ay iginuguhit sa ibabaw ng glass navigation bar, glass miniplayer, glass menu, glass thumbnail badge at glass player control. I-on ang mga ito sa kani-kanilang setting. Ang mga button ng miniplayer ay gumagamit ng setting ng glass player control</string>
   <string name="morphe_liquid_glass_studio_preview_dark">Madilim</string>
   <string name="morphe_liquid_glass_studio_preview_light">Maliwanag</string>
   <string name="morphe_liquid_glass_studio_preview_move">Ilipat</string>

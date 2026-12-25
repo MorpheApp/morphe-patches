@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Τρέχουσα σύνδεση στο \'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Για να χρησιμοποιήσετε αυτή τη δυνατότητα, αλλάξτε το \'Προεπιλεγμένο πρόγραμμα αναπαραγωγής\' σε \'Android VR\'</string>
-  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_microg_remote_auth_title -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Ελεγχόμενο από το MicroG
 
 Για να χρησιμοποιήσετε τη παλιά διαδικασία σύνδεσης, απενεργοποιήστε την επιλογή \"Σύνδεση σε εφαρμογές Google\""</string>
@@ -205,7 +205,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 Για να εισέλθετε, πατήστε \"Συνέχεια\" παρακάτω"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Αποσύνδεση</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Οδηγίες</string>
-  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <!-- "Open website" must use the same translation as microg_dialog_open_website_text -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Κωδικός ενεργοποίησης: %s
 
 1. Πατήστε 'Άνοιγμα ιστοσελίδας' παρακάτω για να ανοίξετε την ιστοσελίδα 'Σύνδεση συσκευής'
@@ -373,8 +373,8 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- misc.spoof.microGStreamSpoofingPatch -->
   <string name="morphe_microg_stream_spoofing_title">Εξομοίωση ροών Morphe MicroG</string>
   <string name="morphe_microg_stream_spoofing_entry_1">Απενεργοποιημένο</string>
-  <string name="morphe_microg_stream_spoofing_entry_2">Χρήση τοπικής εξομοίωσης Morphe MicroG (συνιστάται)</string>
-  <string name="morphe_microg_stream_spoofing_entry_3">Χρήση εξομοίωσης API Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Τοπική πλαστοποίηση Morphe MicroG (προτείνεται)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Πλαστοποίηση API Morphe MicroG</string>
   <string name="morphe_microg_stream_spoofing_unsupported_toast">Ενημερώστε το MicroG. Η εγκατεστημένη έκδοση δεν υποστηρίζει εξομοίωση ροών</string>
   <string name="morphe_microg_stream_spoofing_dialog_title">Η εξομοίωση ροών Morphe MicroG δεν λειτουργεί</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->

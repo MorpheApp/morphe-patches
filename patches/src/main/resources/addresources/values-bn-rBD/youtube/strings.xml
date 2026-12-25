@@ -143,6 +143,10 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_button_label_summary">ভিডিওটি খোলার বাটনের টেক্সট</string>
   <string name="morphe_discord_rpc_placeholders_summary">প্লেসহোল্ডার: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">প্লেব্যাক পজ করা থাকলে আপনার প্রোফাইল থেকে ভিডিওটি সরিয়ে ফেলুন</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">অ্যানিমেটেড প্রিভিউ দেখান</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"ভিডিওর থাম্বনেইলের পরিবর্তে, ভিডিওটির যদি থাকে, তার একটি সংক্ষিপ্ত অ্যানিমেটেড প্রিভিউ দেখান
+
+আপনার Discord অ্যাকাউন্ট দিয়ে লগ ইন করা প্রয়োজন"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">একটি বোতাম দেখান যা YouTube-এ ভিডিওটি খোলে</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">ভিডিওর অতিক্রান্ত এবং অবশিষ্ট সময় দেখান</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -887,6 +891,11 @@ CC বোতামটি বর্তমান ভিডিওর দৃশ্�
 
 যেখানে টাইমিং অনুমতি দেয়, ব্লকগুলি টেক্সট না সরিয়ে বা আপনার পছন্দের ফন্ট সাইজ না কমিয়ে দুই লাইনের মধ্যে ধরে রাখে। আপলোড করা ক্যাপশনগুলি তাদের মূল লেআউট বজায় রাখে।"</string>
   <string name="morphe_captions_about_appearance_title">চেহারা এবং লেআউট</string>
+  <string name="morphe_captions_about_appearance_summary">"প্লেয়ার মেনুতে ক্যাপশন কাস্টমাইজ, বা আকার ও শৈলী খুলুন। পরিবর্তনগুলো স্বয়ংক্রিয়ভাবে সংরক্ষিত হয়। একক এবং দ্বিভাষিক প্রোফাইলগুলো স্বতন্ত্র। দ্বিভাষিক মোডে একটি শেয়ার করা শৈলী ব্যবহার করুন বা প্রাথমিক এবং দ্বিতীয়ক আলাদাভাবে কাস্টমাইজ করুন; ব্যবধান ও প্রদর্শনের ক্রম শেয়ার করা থাকে।
+
+আকার, ফন্ট, রঙ, অস্বচ্ছতা, টেক্সটের প্রান্ত এবং ব্যাকগ্রাউন্ড সমন্বয় করুন। স্বয়ংক্রিয় প্রস্থ সমর্থিত Stable ব্লকের জন্য একটি পাঠযোগ্য প্রস্থ নির্বাচন করে; ম্যানুয়াল প্রস্থ সর্বোচ্চ সীমা নির্ধারণ করে। স্বয়ংক্রিয় অবস্থান প্লেয়ারের অবস্থান বজায় রাখে। ম্যানুয়াল অবস্থান সাধারণ ক্যাপশনগুলোকে নিরাপদ প্লেয়ার এলাকার মধ্যে সরায়, ফুলস্ক্রিনের কালো বারসহ। কোনো স্বয়ংক্রিয় নিয়ন্ত্রণ বন্ধ করলে এর শেষ ম্যানুয়াল মান পুনরুদ্ধার হয়।
+
+আপনি বরং দুটি ভাষার জন্যই Android ক্যাপশন শৈলী ব্যবহার করতে পারেন। আপনার Morphe প্রোফাইলগুলো সংরক্ষিত থাকবে। প্রকাশকের স্থাপন অগ্রাধিকার পেতে পারে। রিসেট আপনাকে আপনার প্রোফাইলের জন্য উপযুক্ত পরিধি বেছে নিতে দেয়"</string>
   <string name="morphe_captions_about_publisher_title">পাবলিশার ফরম্যাটিং</string>
   <string name="morphe_captions_about_publisher_summary">"সমর্থিত আপলোড করা ক্যাপশনগুলোর ফন্ট, আপেক্ষিক টেক্সট সাইজ, রঙ, ট্রান্সপারেন্সি, ব্যাকগ্রাউন্ড, টেক্সট এজ এবং প্লেসমেন্ট বজায় থাকে, যার মধ্যে একটি লাইনের ভেতরের পার্থক্যগুলোও অন্তর্ভুক্ত। সমর্থিত কম্বিনেশনের জন্য রুবি রিডিং, ভার্টিকাল টেক্সট, রোটেটেড ক্যারেক্টার এবং প্যাকড টেক্সট সংরক্ষিত থাকে।
 
@@ -908,6 +917,10 @@ YouTube CC বন্ধ থাকলেও বা কোনো YouTube ক্য
 
 Discovery শুধুমাত্র ভিডিও আইডি পাঠায়, YouTube কুকিজ বা অ্যাকাউন্টের ক্রেডেনশিয়াল পাঠায় না। আপনি একটি ট্র্যাক নির্বাচন করার পরেই ক্যাপশন কন্টেন্ট ডাউনলোড করা হয়। এই পরীক্ষামূলক বৈশিষ্ট্যটি Watch প্লেয়ারের জন্য তৈরি এবং এটি NekoCap-এর প্রাপ্যতার ওপর নির্ভর করে।"</string>
   <!-- layout.captions.captionViewportPatch -->
+  <string name="morphe_caption_appearance_use_android_style">Android ক্যাপশন শৈলী ব্যবহার করুন</string>
+  <string name="morphe_caption_appearance_android_summary">দুটি ভাষাই আপনার ডিভাইসের ক্যাপশন শৈলী ব্যবহার করে</string>
+  <string name="morphe_caption_appearance_android_settings">Android ক্যাপশন সেটিংস</string>
+  <string name="morphe_caption_appearance_android_unavailable">Android ক্যাপশন সেটিংস খোলা যায়নি</string>
   <string name="morphe_caption_appearance_editor_title">ক্যাপশন কাস্টমাইজ করুন</string>
   <string name="morphe_caption_width_title">প্রস্থ</string>
   <string name="morphe_caption_size_slider_title">আকার</string>
@@ -1809,7 +1822,7 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <string name="morphe_liquid_glass_miniplayer_title">মিনিপ্লেয়ার</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">গ্লাস নেভিগেশন বারে লিকুইড গ্লাস প্রয়োগ করে</string>
   <string name="morphe_liquid_glass_navigation_bar_title">নেভিগেশন বার</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">প্লেয়ার এবং মিনিপ্লেয়ার বোতামগুলোর ব্লারের পরিবর্তে লিকুইড গ্লাস প্রয়োগ করে</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">গ্লাস প্লেয়ার কন্ট্রোল এবং গ্লাস প্লেয়ার কন্ট্রোল চালু থাকলে মিনিপ্লেয়ার বোতামগুলোতে লিকুইড গ্লাস প্রয়োগ করে</string>
   <string name="morphe_liquid_glass_player_buttons_title">প্লেয়ার এবং মিনিপ্লেয়ার বোতাম</string>
   <string name="morphe_liquid_glass_settings_summary_none">চালু আছে, তবে কোথাও প্রয়োগ করা হয়নি</string>
   <string name="morphe_liquid_glass_settings_summary_off">বন্ধ</string>
@@ -1820,7 +1833,7 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <string name="morphe_liquid_glass_studio_hint">প্রিভিউটি ড্র্যাগ করুন অথবা ট্যাবগুলোতে ট্যাপ করুন</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">একটি লিফটেড গ্লাস লেন্স সহ ট্যাবগুলোর ওপর চেপে ধরে ড্র্যাগ করুন</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">ট্যাবগুলো চেপে ধরে স্লাইড করুন</string>
-  <string name="morphe_liquid_glass_studio_note">গ্লাস নেভিগেশন বার, গ্লাস মিনিপ্লেয়ার, গ্লাস মেনু এবং গ্লাস থাম্বনেইল ব্যাজের উপর লিকুইড গ্লাস ড্র করা হয়। সেগুলোর নিজস্ব সেটিংসে গিয়ে সেগুলো চালু করুন। প্লেয়ার এবং মিনিপ্লেয়ার বোতামের জন্য অন্য কোনো সেটিংসের প্রয়োজন নেই</string>
+  <string name="morphe_liquid_glass_studio_note">লিকুইড গ্লাস গ্লাস নেভিগেশন বার, গ্লাস মিনিপ্লেয়ার, গ্লাস মেনু, গ্লাস থাম্বনেইল ব্যাজ এবং গ্লাস প্লেয়ার কন্ট্রোলের উপর আঁকা হয়। সেগুলোকে তাদের নিজস্ব সেটিংসে চালু করুন। মিনিপ্লেয়ার বোতামগুলো গ্লাস প্লেয়ার কন্ট্রোলের সেটিংস ব্যবহার করে</string>
   <string name="morphe_liquid_glass_studio_preview_dark">গাঢ়</string>
   <string name="morphe_liquid_glass_studio_preview_light">হালকা</string>
   <string name="morphe_liquid_glass_studio_preview_move">সরানো</string>

@@ -143,6 +143,10 @@ Til að halda þessu virku við spilun í bakgrunni, stilltu rafhlutunotkun YouT
   <string name="morphe_discord_rpc_button_label_summary">Texti hnappsins sem opnar myndskeiðið</string>
   <string name="morphe_discord_rpc_placeholders_summary">Plassgötur: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Fjarlæg myndbandið af prófílnum þegar spilunin er stöðvuð</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Sýna hreyfimynda forskoðun</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Sýna stutta hreyfimynda forskoðun af myndskeiðinu í stað smámyndar þess, ef myndskeiðið hefur slíka.
+
+Krefst innskráningar með Discord-aðgangnum þínum"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Sýna hnapp sem opnar myndbandið í YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Sýna liðinn og eftirstandandi tíma myndbandsins</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -1818,7 +1822,7 @@ Til að sýna valmyndina 'Hljóðrás', breyttu 'Falsa myndstrauma' í hvaða bi
   <string name="morphe_liquid_glass_miniplayer_title">Smáspilari</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Beitur vökva-gler á glæra siglingarlínuna</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Leiðsögustika</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Beitur fljótandi gler á hnappa spilarans og lágmarkaða spilarans í stað óskýrðu útlits</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Setur fljótandi gler á stjórnvöldum glerspilara og hnöppum smáspilarans ef stjórnvöld glerspilarans eru kveiktir</string>
   <string name="morphe_liquid_glass_player_buttons_title">Hnappar spilarans og lágmarkaða spilarans</string>
   <string name="morphe_liquid_glass_settings_summary_none">Kveikt, en ekki beitt hvorstað</string>
   <string name="morphe_liquid_glass_settings_summary_off">Slökkt</string>
@@ -1829,7 +1833,7 @@ Til að sýna valmyndina 'Hljóðrás', breyttu 'Falsa myndstrauma' í hvaða bi
   <string name="morphe_liquid_glass_studio_hint">Dragðu forsýnina eða smellið á flipana</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Haldtu niðri og dragðu yfir flipana með lyftu glerslinsu</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Haldtu niðri og rennðu flipunum</string>
-  <string name="morphe_liquid_glass_studio_note">Fljótandi gler er teiknað yfir glerstigið í stýristöng, lágmarkaða glerspilarann, glervalmyndir og glermerki á smástærðum myndum. Kveiktu á því í eigin stillingum þeirra. Hnappar spilarans og lágmarkaða spilarans þurfa ekki aðra stillingu</string>
+  <string name="morphe_liquid_glass_studio_note">Fljótandi gler er teiknað yfir glerstýringarstikuna, glersmáspilarann, glermenný, glermerki myndsýna og stjórnvöld glerspilarans. Kveiktu á þessum í eigin stillingum þeirra. Hnappar smáspilarans nota stillingar stjórnvalda glerspilarans</string>
   <string name="morphe_liquid_glass_studio_preview_dark">Dökk</string>
   <string name="morphe_liquid_glass_studio_preview_light">Ljós</string>
   <string name="morphe_liquid_glass_studio_preview_move">Færa</string>

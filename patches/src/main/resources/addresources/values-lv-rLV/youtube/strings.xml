@@ -143,6 +143,10 @@ Lai tas turpinātu darboties fona atskaņošanas laikā, YouTube akumulatora izm
   <string name="morphe_discord_rpc_button_label_summary">Pogas teksts, kas atver video</string>
   <string name="morphe_discord_rpc_placeholders_summary">Rezervētāji: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Noņem video no jūsu profila, kamēr atskaņošana ir apturēta</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Rādīt animētu priekšskatījumu</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Rādīt īsu videoklipa animētu priekšskatījumu, nevis tā sīktēlu, ja videoklipam tāds ir
+
+Nepieciešama pieteikšanās ar savu Discord kontu"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Rādīt pogu, kas atver video YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Rādīt video iztekējošo un atlikušo laiku</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -1818,7 +1822,7 @@ Lai rādītu izvēlni 'Audio Track', mainiet 'Spoof video streams' uz jebkuru kl
   <string name="morphe_liquid_glass_miniplayer_title">Miniatūrais atskaņotājs</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Pielieto šķidruma stikla efektu stikla navigācijas joslai</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Navigācijas josla</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Pielieto šķidro stiklu atskaitītāja un minimālā atskaitītāja pogām blur efekta vietā</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Pielieto šķidrā stikla efektu stikla atskaitskontroles elementiem un miniatskaitspēlītāja pogām, ja stikla atskaitskontrole ir ieslēgta</string>
   <string name="morphe_liquid_glass_player_buttons_title">Atskaitītāja un minimālā atskaitītāja pogas</string>
   <string name="morphe_liquid_glass_settings_summary_none">Ieslēgts, bet nav pielietots nevienkur</string>
   <string name="morphe_liquid_glass_settings_summary_off">Izslēgts</string>
@@ -1829,7 +1833,7 @@ Lai rādītu izvēlni 'Audio Track', mainiet 'Spoof video streams' uz jebkuru kl
   <string name="morphe_liquid_glass_studio_hint">Velciet priekšskatījumu vai nospiediet cilnēm</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Turiet un velciet pāri cilnēm ar paceltu stikla lēni</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Turiet un slīdiniet cilnes</string>
-  <string name="morphe_liquid_glass_studio_note">Šķidrais stikls tiek zīmēts virs stikla navigācijas joslas, stikla minimālā atskaitītāja, stikla izvēlnēm un stikla miniaturu plakstiņiem. Iespējiet tos savos iestatījumos. Atskaitītāja un minimālā atskaitītāja pogām nav nepieciešams atsevišķs iestatījums</string>
+  <string name="morphe_liquid_glass_studio_note">Šķidrā stikla efekts tiek zīmēts pār stikla navigācijas joslu, stikla miniatskaitspēlītāju, stikla izvēlnēm, stikla miniaturu plakstiņiem un stikla atskaitskontroles elementiem. Ieslēdziet tos attiecīgajos iestatījumos. Miniatskaitspēlītāja pogas izmanto stikla atskaitskontroles iestatījumus</string>
   <string name="morphe_liquid_glass_studio_preview_dark">Tumšā</string>
   <string name="morphe_liquid_glass_studio_preview_light">Gaiša</string>
   <string name="morphe_liquid_glass_studio_preview_move">Pārvietot</string>

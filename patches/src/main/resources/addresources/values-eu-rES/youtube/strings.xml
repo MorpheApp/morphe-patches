@@ -143,6 +143,10 @@ Atzealdean erreproduzitzen ari den bitartean funtzionatzen jarraitzeko, YouTube-
   <string name="morphe_discord_rpc_button_label_summary">Bideoa irekitzen duen botoiaren testua</string>
   <string name="morphe_discord_rpc_placeholders_summary">Leundanekoak: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Kendu bideoa zure profilestik erreprodukzioa pausedu den bitartean</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">Erakutsi animatutako aurrebista</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Erakutsi bideoaren aurrebista labur animatu bat miniaturaren ordez, bideoak badu.
+
+Discord kontuarekin saioa hasi behar da"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Erakutsi bidea YouTube-en irekitzen duen botoi bat</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Erakutsi videoko igaro den eta geratzen den denbora</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -1818,7 +1822,7 @@ Mugaak:
   <string name="morphe_liquid_glass_miniplayer_title">Miniplayerra</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">LikidGlass efektua aplikatzen dio beiramen nabigazio-barrari</string>
   <string name="morphe_liquid_glass_navigation_bar_title">Nabigazio-barra</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Beira likidoa aplikatzen dio playera eta mini-playeraren botoiei, hauen blurra ordezkatuz</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Likido-beira aplikatzen dio beira-se reproducingko kontrolei eta mini-playeraren botoiei, beira-se reproducingko kontroleak aktibatuta badira</string>
   <string name="morphe_liquid_glass_player_buttons_title">Playera eta mini-playeraren botoiak</string>
   <string name="morphe_liquid_glass_settings_summary_none">Aktibatuta, baina inora aplikatu gabe</string>
   <string name="morphe_liquid_glass_settings_summary_off">Itzalita</string>
@@ -1829,7 +1833,7 @@ Mugaak:
   <string name="morphe_liquid_glass_studio_hint">Arrastatu aurbizkupena edo ukitu fitxak</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Eutsi eta arrastatu fitxaken gainean beiratsun lentil bat jasotuta</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Eutsi eta irikasi fitxak</string>
-  <string name="morphe_liquid_glass_studio_note">Beira likidoa nabigazio barra beiratsuaren, mini-player beiratsuaren, menu beiratsuen eta thumbnail-en badget beiratsuen gainean marrazten da. Aktibatu horiek hauen konfigurazio propioetan. Playera eta mini-playeraren botoiek ez dute beste konfigurazio bat behar</string>
+  <string name="morphe_liquid_glass_studio_note">Likido-beira beira-nabigazio barraren, beira-mini-playeraren, beira-menuen, beira-miniaturak eta beira-se reproducingko kontroleen gainean marratzen da. Aktibatu hauek euren konfigurazio propioetan. Mini-playeraren botoiek beira-se reproducingko kontroleen konfigurazioa erabiltzen dute</string>
   <string name="morphe_liquid_glass_studio_preview_dark">Iluna</string>
   <string name="morphe_liquid_glass_studio_preview_light">Argia</string>
   <string name="morphe_liquid_glass_studio_preview_move">Mugitu</string>

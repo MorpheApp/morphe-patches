@@ -143,6 +143,10 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_button_label_summary">ღილაკის ტექსტი, რომელიც ხსნის ვიდეოს</string>
   <string name="morphe_discord_rpc_placeholders_summary">ფლეისჰოლდერები: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">წაშალეთ ვიდეო თქვენი პროფილებიდან დაკვრის შეჩერებისას</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">ანიმირებული გადახედვის ჩვენება</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"აჩვენეთ ვიდეოს მოკლე ანიმირებული გადახედვა მისი მინიატურის ნაცვლად, თუ ვიდეოს ასეთი აქვს
+
+საჭიროებს შესვლას თქვენი Discord ანგარიშით"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">აჩვენოს ღილაკი, რომელიც ხსნის ვიდეოს YouTube-ზე</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">აჩვენოს ვიდეოს გავლილი და დარჩენილი დრო</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -1818,7 +1822,7 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <string name="morphe_liquid_glass_miniplayer_title">მინიმალ-პლეიერი</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">გამოიყენებს თხევად შუშას ნავიგაციის პანელისთვის</string>
   <string name="morphe_liquid_glass_navigation_bar_title">ნავიგაციის პანელი</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">გამოიყენებს თხევად მინას პლეერისა და მინი-პლეერის ღილაკებისთვის, მათი ბლურის ნაცვლად</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">ასმავს თხევად მინას შუშის პლეერის მართვის ელემენტებს და მინი-პლეერის ღილაკებს, თუ შუშის პლეერის მართვის ელემენტები ჩართულია</string>
   <string name="morphe_liquid_glass_player_buttons_title">პლეერისა და მინი-პლეერის ღილაკები</string>
   <string name="morphe_liquid_glass_settings_summary_none">ჩართულია, მაგრამ არსად არ არის გამოყენებული</string>
   <string name="morphe_liquid_glass_settings_summary_off">გამორთულია</string>
@@ -1829,7 +1833,7 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <string name="morphe_liquid_glass_studio_hint">გადაიტანეთ წინასწარი ნახვა ან დააჭირეთ ჩანართებს</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">დააჭირეთ და გადაიტანეთ ჩანართებზე ამაღალებადი შუშის ლინზით</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">დააჭირეთ და გადასვინეთ ჩანართები</string>
-  <string name="morphe_liquid_glass_studio_note">თხევადი მინა იხატება მინის навіგაციის პანელის, მინის მინი-პლეერის, მინის მენიუებისა და მინის მინიატურების ნიშნების ზემოთ. ჩართეთ ისინი შესაბამის პარამეტრებში. პლეერისა და მინი-პლეერის ღილაკებს დამატებითი პარამეტრი არ სჭირდებათ</string>
+  <string name="morphe_liquid_glass_studio_note">თხევადი მინა绘制 არის შუშის навіგაციის პანელის, შუშის მინი-პლეერის, შუშის მენიუების, შუშის მინიატურების ნიშნებისა და შუშის პლეერის მართვის ელემენტების თავზე. ჩართეთ ისინი შესაბამის პარამეტრებში. მინი-პლეერის ღილაკები იყენებს შუშის პლეერის მართვის ელემენტების პარამეტრებს</string>
   <string name="morphe_liquid_glass_studio_preview_dark">მუქი</string>
   <string name="morphe_liquid_glass_studio_preview_light">ღია</string>
   <string name="morphe_liquid_glass_studio_preview_move">გადინადით</string>

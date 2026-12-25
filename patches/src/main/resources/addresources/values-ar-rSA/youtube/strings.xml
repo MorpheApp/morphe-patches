@@ -143,6 +143,10 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_button_label_summary">نص الزر الذي يفتح الفيديو</string>
   <string name="morphe_discord_rpc_placeholders_summary">عناصر نائبة: {video.name}، {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">إزالة الفيديو من ملف تعريفك عند إيقاف التشغيل</string>
+  <string name="morphe_discord_rpc_animated_artwork_title">عرض المعاينة المتحركة</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"عرض معاينة متحركة قصيرة للفيديو بدلاً من صورته المصغرة، إذا كان الفيديو يحتوي على واحدة
+
+يتطلب تسجيل الدخول بحساب Discord الخاص بك"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">إظهار زر يفتح الفيديو في YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">إظهار الوقت المنقضي والمتبقي من الفيديو</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -796,7 +800,7 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">يعرض خلفية أزرار التحكم خلف الأزرار الموجودة في الجزء العلوي من المشغل أيضًا، بحيث تظل مقروءة فوق الفيديو الساطع</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">خلفية زجاجية لعناصر التحكم بالمشغل</string>
-  <string name="morphe_glass_player_control_buttons_summary">يرسم خلفية أزرار التحكم في المشغل، ووقت الفيديو، والإجراءات السريعة لملء الشاشة، وأزرار تخطي SponsorBlock وتراكب عناصر التحكم في السحب كزجاج متجمد. يتطلب Android 12 أو إصدارًا أحدث</string>
+  <string name="morphe_glass_player_control_buttons_summary">يرسم خلفية أزرار التحكم في المشغل، وقت الفيديو، الإجراءات السريعة لملء الشاشة، أزرار تخطي SponsorBlock وتراكب عناصر التحكم في التمرير كزجاج متجمد. يتطلب Android 12 أو إصدارًا أحدث</string>
   <string name="morphe_glass_player_control_buttons_edge_title">حافة عناصر التحكم الزجاجية بالمشغل</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">يرسم حافة مضيئة حول الزجاج الخاص بعناصر التحكم بالمشغل</string>
   <string name="morphe_glass_player_control_buttons_tint_title">تلوين عناصر التحكم الزجاجية بالمشغل</string>
@@ -1819,7 +1823,7 @@ Second \"item\" text"</string>
   <string name="morphe_liquid_glass_miniplayer_title">المشغل المصغر</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">يطبق الزجاج السائل على شريط التنقل الزجاجي</string>
   <string name="morphe_liquid_glass_navigation_bar_title">شريط التنقل</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">يطبق الزجاج السائل على أزرار المشغل والمشغل المصغر، بدلًا من تأثير التمويه الخاص بها</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">يطبق الزجاج السائل على عناصر تحكم المشغل الزجاجية وعلى أزرار المشغل المصغر في حال تفعيل عناصر تحكم المشغل الزجاجية</string>
   <string name="morphe_liquid_glass_player_buttons_title">أزرار المشغل والمشغل المصغر</string>
   <string name="morphe_liquid_glass_settings_summary_none">مفعل، ولكن لم يتم تطبيقه في أي مكان</string>
   <string name="morphe_liquid_glass_settings_summary_off">متوقف</string>
@@ -1830,7 +1834,7 @@ Second \"item\" text"</string>
   <string name="morphe_liquid_glass_studio_hint">اسحب المعاينة أو انقر على علامات التبويب</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">اضغط مع السحب عبر علامات التبويب باستخدام عدسة زجاجية مرفوعة</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">الضغط وسحب علامات التبويب</string>
-  <string name="morphe_liquid_glass_studio_note">يتم رسم الزجاج السائل فوق شريط التنقل الزجاجي، المشغل المصغر الزجاجي، القوائم الزجاجية، وشارات الصور المصغرة الزجاجية. قم بتفعيل هذه الخيارات من إعداداتها الخاصة. لا تحتاج أزرار المشغل والمشغل المصغر إلى إعداد آخر</string>
+  <string name="morphe_liquid_glass_studio_note">يتم رسم الزجاج السائل فوق شريط التنقل الزجاجي، المشغل المصغر الزجاجي، القوائم الزجاجية، شارات الصور المصغرة الزجاجية، وعناصر تحكم المشغل الزجاجية. قم بتفعيل هذه الخيارات من إعداداتها الخاصة. تستخدم أزرار المشغل المصغر إعدادات عناصر تحكم المشغل الزجاجية</string>
   <string name="morphe_liquid_glass_studio_preview_dark">داكن</string>
   <string name="morphe_liquid_glass_studio_preview_light">فاتح</string>
   <string name="morphe_liquid_glass_studio_preview_move">نقل</string>
@@ -2527,7 +2531,7 @@ Second \"item\" text"</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_title">القائمة المسموح بها للإعلانات في القائمة المنبثقة</string>
   <string name="morphe_ads_channel_whitelist_flyout_menu_summary">يضيف عنصرًا في القائمة المنبثقة يتيح تشغيل الإعلانات على قناة ذلك الفيديو</string>
   <!-- "Spoof video streams" must use the same translation as morphe_spoof_video_streams_screen_title -->
-  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">قد تتطلب هذه الميزة استخدام \'Morphe MicroG stream spoofing\' أو تغيير \'Spoof video streams\' إلى تسجيل الدخول عبر \'TV\' أو \'Android VR\'</string>
+  <string name="morphe_ads_channel_whitelist_flyout_user_dialog_message">قد تتطلب هذه الميزة استخدام \'Morphe MicroG Stream Spoofing\' أو تغيير \'Spoof Video Streams\' إلى تسجيل الدخول عبر \'TV\' أو \'Android VR\'</string>
   <string name="morphe_playback_speed_channel_whitelist_title">القائمة المسموح بها لسرعة القناة</string>
   <string name="morphe_playback_speed_channel_whitelist_summary">الفيديوهات من القنوات المدرجة في القائمة المسموح بها دائمًا تعمل بسرعة 1.0x</string>
   <string name="morphe_playback_speed_channel_whitelist_flyout_add">إضافة قناة إلى القائمة المسموح بها للسرعة</string>
