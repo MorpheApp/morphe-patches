@@ -11,6 +11,10 @@ import android.media.MediaMetadata;
 
 import androidx.annotation.Nullable;
 
+import java.io.File;
+
+import app.morphe.extension.music.patches.animatedartwork.AnimatedArtworkPatch;
+import app.morphe.extension.music.patches.animatedartwork.AnimatedArtworkPatch.ArtworkFileListener;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.music.shared.metadata.MetadataRules;
@@ -27,7 +31,11 @@ public final class DiscordRpcPatch {
     // Main thread.
     @Nullable
     private static MediaMetadata currentMetadata;
-    private static boolean videoIdListenerAdded;
+    private static boolean listenersAdded;
+    /**
+     * The animated artwork patch only keeps a weak reference.
+     */
+    private static final ArtworkFileListener artworkFileListener = DiscordRpcPatch::updateAnimatedArtwork;
 
     private DiscordRpcPatch() {
     }
@@ -41,8 +49,9 @@ public final class DiscordRpcPatch {
                 return;
             }
             currentMetadata = metadata;
-            if (!videoIdListenerAdded) {
-                videoIdListenerAdded = true;
+            if (!listenersAdded) {
+                listenersAdded = true;
+                AnimatedArtworkPatch.addArtworkFileListener(artworkFileListener);
                 // The metadata has no media id. The metadata is read again
                 // if the video id of the track arrives after it.
                 VideoInformation.addVideoIdListener(videoId ->
@@ -64,11 +73,21 @@ public final class DiscordRpcPatch {
         Track track = createTrack(metadata, localFile);
         if (track != null) {
             app.morphe.extension.shared.discordrpc.DiscordRpcPatch.onTrackChanged(track);
+            // The artwork can be found before the video id of the track is known.
+            updateAnimatedArtwork(AnimatedArtworkPatch.currentArtworkFile());
         } else if (localFile) {
             // A local file can have no title or artist tags.
             // Shows nothing instead of keeping the previous track.
             app.morphe.extension.shared.discordrpc.DiscordRpcPatch.clearPresence();
         }
+    }
+
+    private static void updateAnimatedArtwork(@Nullable File artwork) {
+        String videoId = VideoInformation.getVideoId();
+        // A local file is shown without artwork.
+        final boolean hasArtwork = artwork != null && !videoId.isEmpty() && !VideoInformation.isLocalFile();
+        app.morphe.extension.shared.discordrpc.DiscordRpcPatch.setAnimatedArtwork(videoId,
+                hasArtwork ? () -> AnimatedArtworkPatch.createAnimatedImage(artwork) : null);
     }
 
     /**
