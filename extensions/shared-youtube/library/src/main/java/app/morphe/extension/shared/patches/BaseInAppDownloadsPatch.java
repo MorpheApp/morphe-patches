@@ -151,7 +151,8 @@ public class BaseInAppDownloadsPatch {
             ResourceType.STRING, "morphe_offline_video_quality_2160p");
 
     /**
-     * Height of the highest quality that every device is given, if it has the stream.
+     * Height of the highest quality that every device is given, if it has the stream and the device
+     * can decode it.
      */
     private static final int FULL_HD_HEIGHT = 1080;
 
@@ -164,9 +165,14 @@ public class BaseInAppDownloadsPatch {
 
     /**
      * Codecs of the stream a quality is forced to, in the order they are tried after the codec
-     * the app picked for the other qualities.
+     * the app picked for the other qualities. AV1 is last, as the fewest devices can decode it.
      */
-    private static final String[] FORCED_STREAM_CODECS = {"vp9", "vp09", "av01", "avc1"};
+    private static final String[] FORCED_STREAM_CODECS = {"vp9", "vp09", "avc1", "av01"};
+
+    /**
+     * Same as MediaFormat.MIMETYPE_VIDEO_AV1, which is only available with Android 10 and newer.
+     */
+    private static final String MIMETYPE_VIDEO_AV1 = "video/av01";
 
     protected static boolean isInAppDownloadMode() {
         return SharedYouTubeSettings.DOWNLOAD_MODE.get() == DownloadMode.IN_APP;
@@ -420,7 +426,7 @@ public class BaseInAppDownloadsPatch {
 
     /**
      * @param stream Video stream the app picked, or null.
-     * @return A stream of the quality if the app picked none, and higher qualities are forced,
+     * @return A stream of the quality if the app picked none, and the quality is forced,
      *         otherwise the stream the app picked.
      */
     @Nullable
@@ -430,24 +436,6 @@ public class BaseInAppDownloadsPatch {
         // A quality of 0 is audio only, which saves no video stream.
         if (quality <= 0 || !isInAppDownloadMode()) {
             return stream;
-        }
-
-        // With 'Force 1080p', YouTube Music saves 1080p as VP9, if the device can decode it.
-        if (IS_YOUTUBE_MUSIC && SharedYouTubeSettings.DOWNLOAD_FORCE_1080P.get()
-                && quality == FULL_HD_HEIGHT && quality <= maxHeight) {
-            List<FormatStreamInterface> vp9Streams = new ArrayList<>();
-            for (FormatStreamInterface formatStream : streamingData.patch_getFormatStreams()) {
-                String codec = codecOf(formatStream);
-                if (isVideo(formatStream) && qualityOf(formatStream) == quality
-                        && (codec.startsWith("vp9") || codec.startsWith("vp09"))) {
-                    vp9Streams.add(formatStream);
-                }
-            }
-            FormatStreamInterface vp9Stream = decodableStream(vp9Streams);
-            if (vp9Stream != null) {
-                Logger.printDebug(() -> "Preferring " + quality + "p VP9 stream: " + describe(vp9Stream));
-                return vp9Stream;
-            }
         }
 
         if (stream != null && qualityOf(stream) == quality) {
@@ -473,29 +461,26 @@ public class BaseInAppDownloadsPatch {
                     + " are ruled out by the device or server checks. The app picked " + picked;
         });
 
-        if (quality > maxHeight) {
+        final boolean isFullHd = quality == FULL_HD_HEIGHT;
+        final boolean isForced = isFullHd
+                ? SharedYouTubeSettings.DOWNLOAD_FORCE_1080P.get()
+                : quality > FULL_HD_HEIGHT && SharedYouTubeSettings.DOWNLOAD_FORCE_4K.get();
+        if (!isForced || quality > maxHeight) {
             return stream;
         }
 
-        // The app can rule out a quality because of the codec it prefers, such as AV1 decoders
-        // that stop at 720p, while the device can decode the same quality with another codec.
-        if (quality <= FULL_HD_HEIGHT) {
-            if (quality != FULL_HD_HEIGHT || !SharedYouTubeSettings.DOWNLOAD_FORCE_1080P.get()) {
+        if (isFullHd) {
+            // The app checks the decoder of only one codec, such as an AV1 decoder that stops at 720p,
+            // while the device can decode 1080p with another codec.
+            qualityStreams.removeIf(formatStream -> !canDecode(formatStream));
+            if (qualityStreams.isEmpty()) {
+                Logger.printDebug(() -> "The device cannot decode any " + quality + "p stream");
                 return stream;
             }
-            FormatStreamInterface decodableStream = decodableStream(qualityStreams);
-            if (decodableStream == null) {
-                return stream;
-            }
-            Logger.printDebug(() -> "Using " + quality + "p stream: " + describe(decodableStream));
-            return decodableStream;
         }
 
-        if (!SharedYouTubeSettings.DOWNLOAD_FORCE_4K.get()) {
-            return stream;
-        }
-
-        FormatStreamInterface forcedStream = preferredStream(qualityStreams, stream);
+        // The codec the app picked is the one that is ruled out for 1080p.
+        FormatStreamInterface forcedStream = preferredStream(qualityStreams, isFullHd ? null : stream);
         Logger.printDebug(() -> "Forcing " + quality + "p stream: " + describe(forcedStream));
         return forcedStream;
     }
@@ -549,7 +534,7 @@ public class BaseInAppDownloadsPatch {
     }
 
     /**
-     * @param pickedStream Stream the app picked, whose codec is tried first.
+     * @param pickedStream Stream the app picked, whose codec is tried first, or null.
      * @return The stream with the codec the app picked, or else the first codec of
      *         {@link #FORCED_STREAM_CODECS}. Streams that are not HDR come first.
      */
@@ -577,32 +562,25 @@ public class BaseInAppDownloadsPatch {
     }
 
     /**
-     * @return The first stream that is not HDR and that a decoder of the device supports
-     *         at its size, VP9 before H.264 before AV1, or null if there is none.
+     * @return If the stream is not HDR, and a decoder of the device supports its codec and size.
      */
-    @Nullable
-    private static FormatStreamInterface decodableStream(List<FormatStreamInterface> streams) {
-        MediaCodecList decoders = new MediaCodecList(MediaCodecList.REGULAR_CODECS);
-        String[][] codecs = {
-                {"vp9", MediaFormat.MIMETYPE_VIDEO_VP9},
-                {"vp09", MediaFormat.MIMETYPE_VIDEO_VP9},
-                {"avc1", MediaFormat.MIMETYPE_VIDEO_AVC},
-                {"av01", "video/av01"},
-        };
-        for (String[] codec : codecs) {
-            for (FormatStreamInterface stream : streams) {
-                String streamCodec = codecOf(stream);
-                if (!streamCodec.startsWith(codec[0]) || isHdrCodec(streamCodec)) {
-                    continue;
-                }
-                MediaFormat format = MediaFormat.createVideoFormat(
-                        codec[1], stream.patch_getWidth(), stream.patch_getHeight());
-                if (decoders.findDecoderForFormat(format) != null) {
-                    return stream;
-                }
-            }
+    private static boolean canDecode(FormatStreamInterface stream) {
+        String codec = codecOf(stream);
+        String mimeType;
+        if (isHdrCodec(codec)) {
+            return false;
+        } else if (codec.startsWith("vp9") || codec.startsWith("vp09")) {
+            mimeType = MediaFormat.MIMETYPE_VIDEO_VP9;
+        } else if (codec.startsWith("avc1")) {
+            mimeType = MediaFormat.MIMETYPE_VIDEO_AVC;
+        } else if (codec.startsWith("av01")) {
+            mimeType = MIMETYPE_VIDEO_AV1;
+        } else {
+            return false;
         }
-        return null;
+        return new MediaCodecList(MediaCodecList.REGULAR_CODECS).findDecoderForFormat(
+                MediaFormat.createVideoFormat(mimeType, stream.patch_getWidth(), stream.patch_getHeight())
+        ) != null;
     }
 
     private static String describe(FormatStreamInterface stream) {
