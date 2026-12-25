@@ -268,6 +268,18 @@ public final class AnimatedArtworkPatch {
     }
 
     /**
+     * Blocks for a few seconds.
+     *
+     * @param artwork Artwork from {@link #currentArtworkFile()}.
+     * @return The artwork as a small square animated WebP image.
+     * @throws java.io.InterruptedIOException If the thread is interrupted.
+     */
+    public static byte[] createAnimatedImage(File artwork) throws IOException {
+        Utils.verifyOffMainThread();
+        return AnimatedImageEncoder.encode(artwork);
+    }
+
+    /**
      * @return The file of the current artwork if it is a square artwork shown over the
      * player artwork, and not a video shown as the player background.
      */

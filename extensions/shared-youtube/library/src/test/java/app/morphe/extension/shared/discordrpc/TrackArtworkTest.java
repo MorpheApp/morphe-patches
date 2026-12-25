@@ -37,4 +37,30 @@ public class TrackArtworkTest {
         assertNull(largest(""));
         assertNull(TrackArtwork.getLargestSquareThumbnail(new JSONObject()));
     }
+
+    private static String videoResult(String videoId, String preview) {
+        return "{\"videoRenderer\": {\"videoId\": \"" + videoId + "\"" + preview + "}}";
+    }
+
+    private static String preview(String url) {
+        return ", \"richThumbnail\": {\"movingThumbnailRenderer\": {\"movingThumbnailDetails\":"
+                + " {\"thumbnails\": [{\"url\": \"" + url + "\"}]}}}";
+    }
+
+    private static String findPreview(String videoId, String... results) throws JSONException {
+        // Not all sections are item sections.
+        return TrackArtwork.findPreviewUrl(new JSONObject(
+                "{\"contents\": {\"twoColumnSearchResultsRenderer\": {\"primaryContents\": {\"sectionListRenderer\":"
+                        + " {\"contents\": [{}, {\"itemSectionRenderer\": {\"contents\": ["
+                        + String.join(",", results) + "]}}]}}}}}"), videoId);
+    }
+
+    @Test
+    public void onlyThePreviewOfTheVideoIsUsed() throws JSONException {
+        String other = videoResult("other", preview("otherUrl"));
+        assertEquals("url", findPreview("id", "{}", other, videoResult("id", preview("url"))));
+        assertNull(findPreview("id", other, videoResult("id", "")));
+        assertNull(findPreview("id", other));
+        assertNull(findPreview("id"));
+    }
 }
