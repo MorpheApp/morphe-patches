@@ -17,6 +17,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import app.morphe.extension.reddit.patches.AllowVideoDownloadsPatch;
+import app.morphe.extension.reddit.patches.AutoCaptionsPatch;
 import app.morphe.extension.reddit.patches.DefaultVideoQualityPatch;
 import app.morphe.extension.reddit.patches.DownloadAllFromGalleryPatch;
 import app.morphe.extension.reddit.patches.DownloadLocationPatch;
@@ -52,6 +53,7 @@ public class MediaPreferenceCategory extends ConditionalPreferenceCategory {
                 DefaultVideoQualityPatch.isPatchIncluded() ||
                 RedgifsAudioPatch.isPatchIncluded() ||
                 VideoPipPatch.isPatchIncluded() ||
+                AutoCaptionsPatch.isPatchIncluded() ||
                 AllowVideoDownloadsPatch.isPatchIncluded() ||
                 DownloadAllFromGalleryPatch.isPatchIncluded() ||
                 DownloadLocationPatch.isPatchIncluded();
@@ -123,6 +125,12 @@ public class MediaPreferenceCategory extends ConditionalPreferenceCategory {
                     Settings.VIDEO_PIP,
                     Settings.VIDEO_BACKGROUND_PLAYBACK,
                     Settings.VIDEO_PIP_SKIP_NSFW);
+        }
+
+        if (AutoCaptionsPatch.isPatchIncluded()) {
+            addSwitches(group, Settings.AUTO_CAPTIONS);
+            group.addPreference(new CustomDialogListPreference(context, Settings.AUTO_CAPTIONS_ENGINE));
+            addSwitches(group, Settings.AUTO_CAPTIONS_BUTTON);
         }
     }
 

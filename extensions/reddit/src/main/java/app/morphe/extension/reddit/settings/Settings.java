@@ -21,6 +21,8 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.List;
 
+import app.morphe.extension.reddit.patches.AutoCaptionsPatch;
+import app.morphe.extension.reddit.patches.AutoCaptionsPatch.CaptionEngineType;
 import app.morphe.extension.reddit.patches.AutoModeratorCommentsPatch.AutoModeratorComments;
 import app.morphe.extension.reddit.patches.CollapseAllCommentsPatch.CollapseAllScope;
 import app.morphe.extension.reddit.patches.ColorizeCommentIndentLinesPatch.CommentLinePalette;
@@ -221,6 +223,13 @@ public class Settings extends BaseSettings {
 
     // Miscellaneous
     public static final BooleanSetting ALLOW_VIDEO_DOWNLOADS = new BooleanSetting("morphe_allow_video_downloads", TRUE);
+    public static final BooleanSetting AUTO_CAPTIONS = new BooleanSetting("morphe_auto_captions", FALSE, AutoCaptionsPatch::isSupported);
+    public static final BooleanSetting AUTO_CAPTIONS_BUTTON = new BooleanSetting("morphe_auto_captions_button", TRUE, parent(AUTO_CAPTIONS));
+    public static final EnumSetting<CaptionEngineType> AUTO_CAPTIONS_ENGINE = new EnumSetting<>("morphe_auto_captions_engine", CaptionEngineType.ANDROID, parent(AUTO_CAPTIONS));
+    /**
+     * If captions are shown. Changed with the CC button on videos.
+     */
+    public static final BooleanSetting AUTO_CAPTIONS_SHOWN = new BooleanSetting("morphe_auto_captions_shown", TRUE, false, ImportExport.EXCLUDE);
     public static final BooleanSetting CHAT_BUBBLES = new BooleanSetting("morphe_chat_bubbles", TRUE);
     public static final BooleanSetting DISABLE_NOTIFICATION_SWIPE_DELETE = new BooleanSetting("morphe_disable_notification_swipe_delete", FALSE, true);
     /**

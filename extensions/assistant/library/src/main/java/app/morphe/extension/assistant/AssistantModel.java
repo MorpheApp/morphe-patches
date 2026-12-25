@@ -19,8 +19,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.google.common.util.concurrent.ListenableFuture;
-import com.google.mlkit.common.internal.CommonComponentRegistrar;
-import com.google.mlkit.common.sdkinternal.MlKitContext;
 import com.google.mlkit.genai.common.DownloadCallback;
 import com.google.mlkit.genai.common.FeatureStatus;
 import com.google.mlkit.genai.common.GenAiException;
@@ -257,9 +255,7 @@ final class AssistantModel {
 
     private static GenerativeModelFutures ensureModel(Context context) {
         if (!mlKitInitialized) {
-            MlKitContext.initializeIfNeeded(
-                    context.getApplicationContext(),
-                    Collections.singletonList(new CommonComponentRegistrar()));
+            MlKitInit.ensure(context);
             mlKitInitialized = true;
         }
         GenerativeModelFutures futures = modelFutures;
