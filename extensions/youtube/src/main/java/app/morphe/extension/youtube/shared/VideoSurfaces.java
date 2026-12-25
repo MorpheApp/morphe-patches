@@ -8,6 +8,7 @@
 package app.morphe.extension.youtube.shared;
 
 import android.graphics.Bitmap;
+import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.PixelCopy;
@@ -32,7 +33,13 @@ public final class VideoSurfaces {
     /** How many layouts above a view of the player are searched for the video. */
     private static final int MAX_PLAYER_ANCESTORS = 8;
 
-    private static final Handler MAIN_HANDLER = new Handler(Looper.getMainLooper());
+    /**
+     * Asynchronous, so a copy is shown with the next frame. Other messages wait until a frame that is
+     * already requested is drawn, and the copy would be shown one frame later.
+     */
+    private static final Handler MAIN_HANDLER = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
+            ? Handler.createAsync(Looper.getMainLooper())
+            : new Handler(Looper.getMainLooper());
 
     private VideoSurfaces() {
     }

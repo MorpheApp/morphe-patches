@@ -29,6 +29,7 @@ import android.graphics.drawable.LayerDrawable;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.Process;
 import android.os.SystemClock;
 import android.view.PixelCopy;
 import android.view.SurfaceView;
@@ -393,7 +394,9 @@ public final class GlassPlayerControlsPatch {
         private static final long FEED_COPY_OUTDATED_MS = 500;
 
         private static final Handler handler = new Handler(Looper.getMainLooper());
-        private static final BackgroundHandler worker = new BackgroundHandler("GlassPlayerControls");
+        /** The copy is waited for, so the thread has the priority of drawing. */
+        private static final BackgroundHandler worker = new BackgroundHandler("GlassPlayerControls",
+                Process.THREAD_PRIORITY_DISPLAY);
         private static final Matrix paintMatrix = new Matrix();
         private static final Paint paint = new Paint(Paint.FILTER_BITMAP_FLAG);
 
@@ -410,7 +413,9 @@ public final class GlassPlayerControlsPatch {
         private Bitmap next;
         private boolean copying;
         private int failedCopies;
-        private long lastCopy;
+        private long copyStarted;
+        /** When the video can be copied again. */
+        private long nextCopyTime;
         private long lastShown;
 
         private VideoCopy(boolean feed) {
@@ -438,7 +443,7 @@ public final class GlassPlayerControlsPatch {
                 shown = null;
             }
             lastShown = now;
-            if (!copying && lastShown - lastCopy >= interval()) {
+            if (!copying && lastShown >= nextCopyTime) {
                 handler.removeCallbacks(copyAgain);
                 copy();
             }
@@ -470,6 +475,7 @@ public final class GlassPlayerControlsPatch {
                 next = bitmap;
             }
             copying = true;
+            copyStarted = SystemClock.uptimeMillis();
             Bitmap target = bitmap;
             // Not called while the glass is drawn.
             VideoSurfaces.copy(video, target, worker.get(), copied -> onCopied(copied, target));
@@ -477,7 +483,8 @@ public final class GlassPlayerControlsPatch {
 
         private void onCopied(boolean copied, Bitmap bitmap) {
             copying = false;
-            lastCopy = SystemClock.uptimeMillis();
+            final long now = SystemClock.uptimeMillis();
+            final long copyTime = now - copyStarted;
             if (copied) {
                 failedCopies = 0;
                 // The glass over a still video is not drawn again.
@@ -493,7 +500,11 @@ public final class GlassPlayerControlsPatch {
                 failedCopies++;
             }
             handler.removeCallbacks(copyAgain);
-            handler.postDelayed(copyAgain, interval());
+            // The time the copy took is part of the interval, or the glass falls behind the video. A slow device
+            // still gets a pause between the copies, as it is busy with the video.
+            long delay = Math.max(interval() - copyTime, copyTime / 2);
+            nextCopyTime = now + delay;
+            handler.postDelayed(copyAgain, delay);
         }
 
         /**
