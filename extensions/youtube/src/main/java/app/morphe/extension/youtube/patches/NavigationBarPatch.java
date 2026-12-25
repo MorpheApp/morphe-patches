@@ -66,7 +66,6 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.WeakHashMap;
 
-import app.morphe.extension.shared.ByteTrieSearch;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
@@ -107,10 +106,10 @@ import app.morphe.extension.shared.ui.ViewParents;
 import app.morphe.extension.shared.ui.ViewTree;
 import app.morphe.extension.shared.ui.WindowListeners;
 import app.morphe.extension.shared.ui.glass.GlassBackdrop;
+import app.morphe.extension.youtube.patches.components.ShortsFilter;
 import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassNavBar;
 import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassSettings;
 import app.morphe.extension.youtube.patches.spoof.SpoofOSNamePatch;
-import app.morphe.extension.youtube.patches.utils.ProtoNode;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.settings.YouTubeActivityHook;
 import app.morphe.extension.youtube.shared.ActionBarMenu;
@@ -2331,22 +2330,6 @@ public final class NavigationBarPatch {
     // Toolbar
     private static final String CHAT_BUTTON_ENUMS = "MESSAGE_BUBBLE_OVERLAP";
 
-    /**
-     * Page opened by the chat button.
-     */
-    private static final ByteTrieSearch CHAT_BUTTON_BROWSE_ID = new ByteTrieSearch(
-            ByteTrieSearch.convertStringsToBytes("FEconnections_inbox"));
-
-    /**
-     * Path from an element to the model of the top bar of the Shorts player.
-     */
-    private static final int[] SHORTS_TOP_BAR_PATH = {1, 168777401, 5, 413471385, 1, 2188};
-
-    /**
-     * Repeated field of the top bar of the Shorts player with its buttons.
-     */
-    private static final int SHORTS_TOP_BAR_BUTTON_FIELD = 6;
-
     private static final String[] CREATE_BUTTON_ENUMS = {
             "CREATION_ENTRY", // Phone layout.
             "FAB_CAMERA" // Tablet layout.
@@ -2607,30 +2590,13 @@ public final class NavigationBarPatch {
     /**
      * Injection point.
      * <p>
-     * The top bar of the Shorts player is an element and not a toolbar. The button is removed from
-     * the model of the element, which both Litho and RenderNext use.
+     * The top bar of the Shorts player is an element and not a toolbar.
      */
     public static byte[] hideShortsChatButton(byte[] bytes) {
         try {
-            if (!HIDE_TOOLBAR_CHAT_BUTTON || !CHAT_BUTTON_BROWSE_ID.matches(bytes)) {
-                return bytes;
+            if (HIDE_TOOLBAR_CHAT_BUTTON) {
+                return ShortsFilter.removeTopBarButton(bytes, ShortsFilter.TOP_BAR_CHAT_BUTTON);
             }
-            List<ProtoNode> element = ProtoNode.parseShallow(bytes);
-            List<ProtoNode> topBar = element;
-            for (int fieldNumber : SHORTS_TOP_BAR_PATH) {
-                ProtoNode field = ProtoNode.field(topBar, fieldNumber);
-                topBar = field == null ? null : field.parseChildren();
-            }
-            if (topBar == null) {
-                return bytes;
-            }
-            for (ProtoNode button : new ArrayList<>(topBar)) {
-                if (button.getFieldNumber() == SHORTS_TOP_BAR_BUTTON_FIELD
-                        && button.payloadContains(CHAT_BUTTON_BROWSE_ID)) {
-                    button.remove();
-                }
-            }
-            return ProtoNode.isModified(element) ? ProtoNode.write(element) : bytes;
         } catch (Exception ex) {
             Logger.printException(() -> "hideShortsChatButton failure", ex);
         }
