@@ -50,6 +50,11 @@ public class RadialLayoutTest {
     }
 
     @Test
+    public void hasRoomForEveryAction() {
+        assertTrue(LauncherAction.values().length <= RadialLayout.MAX_ITEMS);
+    }
+
+    @Test
     public void everyItemIsInsideTheAreaWhereverThePressIs() {
         for (float[] area : AREAS) {
             for (int count = 1; count <= RadialLayout.MAX_ITEMS; count++) {
