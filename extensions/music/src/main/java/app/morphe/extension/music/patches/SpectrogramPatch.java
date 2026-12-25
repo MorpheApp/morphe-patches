@@ -7,101 +7,100 @@
 
 package app.morphe.extension.music.patches;
 
-import android.media.AudioTimestamp;
 import android.media.AudioTrack;
+import android.media.MediaMetadata;
+import android.media.session.MediaController;
+import android.media.session.MediaSession;
 
+import androidx.annotation.Nullable;
+
+import java.lang.ref.WeakReference;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
-import java.util.Map;
-import java.util.WeakHashMap;
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 import app.morphe.extension.music.settings.Settings;
-import app.morphe.extension.shared.Logger;
 
 /**
- * Reads the audio that was written to the AudioTrack and passes it to the spectrogram,
- * together with the time it will be heard.
+ * Collects the audio of the player for the spectrogram.
  */
+@SuppressWarnings("unused")
 public final class SpectrogramPatch {
-    private static final long TIMESTAMP_MAX_AGE_NANOS = 1_000_000_000L;
-    private static final double MAX_QUEUED_SECONDS = 3;
-    private static final double FALLBACK_QUEUED_SECONDS = 0.2;
 
-    private static final class Position {
-        long frames;
-        long head;
-    }
+    /** Tracks of the player, from oldest to newest. Added by the thread that writes the audio. */
+    private static final List<SpectrogramTrack> tracks = new CopyOnWriteArrayList<>();
 
-    private static final Map<AudioTrack, Position> positions = new WeakHashMap<>();
+    /** Samples to analyze for each column, or 0 while no picture is shown. */
+    private static volatile int windowSize;
 
     /**
-     * Called after audio is written by the shared audio sink hook.
-     *
-     * @param start   Position of the buffer before the write.
-     * @param written Bytes written, or a negative error code.
+     * The media session of the app. A media key goes to the app that played audio last,
+     * which can be another one.
      */
-    public static void onAudioWritten(AudioTrack track, ByteBuffer buffer, int start, int written) {
-        try {
-            if (written <= 0 || !Settings.SPECTROGRAM.get()) return;
+    private static volatile WeakReference<MediaSession> sessionRef = new WeakReference<>(null);
 
-            final int encoding = track.getAudioFormat();
-            if (!SoundFxProcessor.isSupportedEncoding(encoding)) return;
+    private SpectrogramPatch() {
+    }
 
-            final int channels = track.getChannelCount();
-            final int frameSize = SoundFxProcessor.bytesPerFrame(encoding) / 2 * channels;
-            final int frames = written / frameSize;
-            if (!updatePosition(track, frames)) return;
-
-            ByteBuffer audio = buffer.duplicate().order(ByteOrder.LITTLE_ENDIAN);
-            final int sampleSize = frameSize / channels;
-            final int sampleRate = track.getSampleRate();
-            for (int frame = 0; frame < frames; frame++) {
-                float sum = 0;
-                for (int channel = 0; channel < channels; channel++) {
-                    final int offset = start + frame * frameSize + channel * sampleSize;
-                    sum += SoundFxProcessor.readSample(audio, offset, encoding);
-                }
-                SpectrogramAnalyzer.add(sum / channels, sampleRate);
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "onAudioWritten failure", ex);
+    /**
+     * Injection point.
+     */
+    public static void onSetMetadata(MediaSession session, MediaMetadata metadata) {
+        if (sessionRef.get() != session) {
+            sessionRef = new WeakReference<>(session);
         }
     }
 
     /**
-     * Counts the written frames, and while the page is open tells the analyzer when they will be heard.
-     *
-     * @return If the audio is needed.
+     * @return Controls of the player, or null if nothing was played yet.
      */
-    private static boolean updatePosition(AudioTrack track, int frames) {
-        final long head = track.getPlaybackHeadPosition() & 0xffffffffL;
-        final int sampleRate = track.getSampleRate();
-        final long total;
-        synchronized (positions) {
-            Position position = positions.get(track);
-            if (position == null) positions.put(track, position = new Position());
-            // The head going back means the track was flushed or stopped, such as for a seek.
-            if (head < position.head) {
-                position.frames = head;
-                SpectrogramAnalyzer.dropUnheard();
-            }
-            position.head = head;
-            // Never behind the head, and never more ahead of it than the buffer holds.
-            position.frames = Math.max(head, position.frames) + frames;
-            position.frames = Math.min(position.frames, head + track.getBufferSizeInFrames() + frames);
-            total = position.frames;
-        }
-        if (!SpectrogramAnalyzer.enabled) return false;
+    @Nullable
+    static MediaController getMediaController() {
+        MediaSession session = sessionRef.get();
+        return session == null ? null : session.getController();
+    }
 
-        final long nanos = System.nanoTime();
-        AudioTimestamp timestamp = new AudioTimestamp();
-        // A recent timestamp includes the output latency, the head position does not.
-        final double heard = track.getTimestamp(timestamp) && nanos - timestamp.nanoTime < TIMESTAMP_MAX_AGE_NANOS
-                ? timestamp.framePosition + (nanos - timestamp.nanoTime) * 1e-9 * sampleRate
-                : head;
-        double queued = (total - heard) / sampleRate;
-        if (queued < 0 || queued > MAX_QUEUED_SECONDS) queued = FALLBACK_QUEUED_SECONDS;
-        SpectrogramAnalyzer.begin(System.currentTimeMillis() + (queued - (double) frames / sampleRate) * 1000);
-        return true;
+    public static boolean isEnabled() {
+        return Settings.SPECTROGRAM.get();
+    }
+
+    /**
+     * Called on the playback thread after audio was written to a track, if {@link #isEnabled()}.
+     *
+     * @param audio The written audio, from the position to the limit of the buffer.
+     */
+    public static void onAudioWritten(AudioTrack audioTrack, ByteBuffer audio) {
+        final int encoding = audioTrack.getAudioFormat();
+        if (!SoundFxProcessor.isSupportedEncoding(encoding)) return;
+
+        getTrack(audioTrack).onAudioWritten(
+                audio.order(ByteOrder.LITTLE_ENDIAN), encoding, audioTrack.getChannelCount(), windowSize);
+    }
+
+    private static SpectrogramTrack getTrack(AudioTrack audioTrack) {
+        for (SpectrogramTrack track : tracks) {
+            if (track.audioTrack == audioTrack) return track;
+        }
+
+        tracks.removeIf(SpectrogramTrack::isReleased);
+        SpectrogramTrack track = new SpectrogramTrack(audioTrack, audioTrack.getSampleRate());
+        tracks.add(track);
+        return track;
+    }
+
+    static List<SpectrogramTrack> getTracks() {
+        return tracks;
+    }
+
+    static void startAnalysis(SpectrogramQuality quality) {
+        windowSize = quality.windowSize;
+    }
+
+    static void stopAnalysis() {
+        windowSize = 0;
+        for (SpectrogramTrack track : tracks) {
+            track.columns.clear();
+        }
     }
 }

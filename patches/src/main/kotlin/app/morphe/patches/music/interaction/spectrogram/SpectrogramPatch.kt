@@ -8,15 +8,19 @@
 package app.morphe.patches.music.interaction.spectrogram
 
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.patch.resourceXml
 import app.morphe.patches.music.interaction.casting.audioSinkWriteHookPatch
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
-import app.morphe.patches.music.misc.playservice.is_9_39_or_greater
+import app.morphe.patches.music.misc.playertopbar.addPlayerTopBarButton
 import app.morphe.patches.music.misc.playservice.versionCheckPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
+import app.morphe.patches.shared.misc.mediasession.addSetMetadataWithSessionHook
+import app.morphe.patches.shared.misc.mediasession.mediaSessionHookPatch
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+
+private const val EXTENSION_CLASS =
+    "Lapp/morphe/extension/music/patches/SpectrogramPatch;"
 
 private const val BUTTON_VIEW_TAG =
     "app.morphe.extension.music.patches.SpectrogramPlayerButton"
@@ -27,26 +31,7 @@ private val spectrogramButtonResourcePatch = patch(
     dependsOn(versionCheckPatch)
 
     execute {
-        val playerLayouts = mutableListOf("res/layout/watch_while_layout.xml")
-        if (is_9_39_or_greater) {
-            // Inflated instead of the layout above when a server flag defers the player.
-            playerLayouts += "res/layout/watch_while_layout_player.xml"
-        }
-
-        playerLayouts.forEach { playerLayout ->
-            resourceXml(playerLayout).use { layout ->
-                val castButton = layout.elementByAttribute("android:id", "@id/cast_button_container")
-                val topBar = castButton.parent!!
-
-                topBar.insertChild(castButton.index, BUTTON_VIEW_TAG) {
-                    setAttribute("android:id", "@+id/morphe_spectrogram_player_button")
-                    setAttribute("android:layout_width", "@dimen/remix_generic_button_size")
-                    setAttribute("android:layout_height", "@dimen/remix_generic_button_size")
-                    setAttribute("android:scaleType", "center")
-                    setAttribute("style", "@style/MusicPlayerButton")
-                }
-            }
-        }
+        addPlayerTopBarButton(BUTTON_VIEW_TAG, "morphe_spectrogram_player_button")
     }
 }
 
@@ -59,6 +44,7 @@ val spectrogramPatch = patch(
         sharedExtensionPatch,
         settingsPatch,
         audioSinkWriteHookPatch,
+        mediaSessionHookPatch,
         spectrogramButtonResourcePatch
     )
 
@@ -67,6 +53,11 @@ val spectrogramPatch = patch(
     execute {
         PreferenceScreen.PLAYER.addPreferences(
             SwitchPreference("morphe_music_spectrogram", summary = true)
+        )
+
+        // The playback buttons of the page control the media session of the app.
+        addSetMetadataWithSessionHook(
+            "$EXTENSION_CLASS->onSetMetadata(Landroid/media/session/MediaSession;Landroid/media/MediaMetadata;)V"
         )
     }
 }

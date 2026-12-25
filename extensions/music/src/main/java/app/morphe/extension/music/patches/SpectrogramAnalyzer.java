@@ -7,106 +7,107 @@
 
 package app.morphe.extension.music.patches;
 
-/** Turns samples into dB columns, kept in a ring buffer. */
+/**
+ * Measures how loud each pitch is in a window of samples.
+ * Not thread safe, since the buffers are used again for each window.
+ */
 final class SpectrogramAnalyzer {
-    static final int COLUMNS = 6000;
-    static final byte[][] history = new byte[COLUMNS][];
-    static final long[] times = new long[COLUMNS];
-    static volatile int count;
-    static volatile int rate;
-    static volatile int fftSize = 4096;
-    static volatile int hop = 512;
-    static volatile boolean enabled;
+    /** Levels are stored as half dB steps above this one, so they fit in a byte. */
+    private static final int LOWEST_DB = -120;
+    private static final int STEPS_PER_DB = 2;
+    private static final int HIGHEST_LEVEL = 255;
+    /** Added to the power of a sound, since silence has no logarithm. It is as loud as the lowest level. */
+    private static final double SILENCE_POWER = 1e-12;
 
-    private static float[] ring = new float[4096];
-    private static int position, pending;
-    private static double clock;
-    static volatile long latest;
+    /** Samples in a window, a power of two. */
+    final int size;
+    private final float[] window;
+    private final float[] cosines;
+    private final float[] sines;
+    private final float[] real;
+    private final float[] imaginary;
 
-    /** Sets when the next sample will be heard. */
-    static synchronized void begin(double heardAt) {
-        clock = heardAt;
-    }
-
-    /** After a seek or stop, removes columns of audio that will never play. */
-    static synchronized void dropUnheard() {
-        long now = System.currentTimeMillis();
-        while (count > 0 && times[(count - 1) % COLUMNS] > now) count--;
-        latest = count > 0 ? times[(count - 1) % COLUMNS] : 0;
-        pending = 0;
-        java.util.Arrays.fill(ring, 0);
-    }
-
-    /** Stops all analysis and frees the picture. */
-    static synchronized void stop() {
-        enabled = false;
-        count = 0;
-        latest = 0;
-        pending = 0;
-        java.util.Arrays.fill(ring, 0);
-        java.util.Arrays.fill(history, null);
-    }
-
-    static synchronized void add(float sample, int sampleRate) {
-        if (!enabled) return;
-        if (ring.length != fftSize) {
-            ring = new float[fftSize];
-            position = 0;
+    SpectrogramAnalyzer(int size) {
+        this.size = size;
+        window = new float[size];
+        real = new float[size];
+        imaginary = new float[size];
+        for (int i = 0; i < size; i++) {
+            window[i] = (float) (0.5 - 0.5 * Math.cos(2 * Math.PI * i / (size - 1)));
         }
-        rate = sampleRate;
-        clock += 1000.0 / sampleRate;
-        ring[position] = sample;
-        position = (position + 1) % ring.length;
-        if (++pending < hop) return;
-        pending = 0;
 
-        int n = ring.length;
-        float[] re = new float[n], im = new float[n];
-        for (int i = 0; i < n; i++) {
-            double window = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / (n - 1));
-            re[i] = (float) (ring[(position + i) % n] * window);
+        final int half = size / 2;
+        cosines = new float[half];
+        sines = new float[half];
+        for (int i = 0; i < half; i++) {
+            final double angle = -2 * Math.PI * i / size;
+            cosines[i] = (float) Math.cos(angle);
+            sines[i] = (float) Math.sin(angle);
         }
-        fft(re, im);
-        byte[] db = new byte[n / 2]; // half dB steps above -120 dB
-        for (int i = 0; i < n / 2; i++) {
-            double magnitude = Math.hypot(re[i], im[i]) * 4 / n;
-            double level = (20 * Math.log10(magnitude + 1e-9) + 120) * 2;
-            db[i] = (byte) Math.max(0, Math.min(255, level));
-        }
-        int slot = count % COLUMNS;
-        history[slot] = db;
-        times[slot] = (long) clock;
-        latest = (long) clock;
-        count++;
     }
 
-    private static void fft(float[] re, float[] im) {
-        int n = re.length;
-        for (int i = 1, j = 0; i < n; i++) {
-            int bit = n >> 1;
+    /**
+     * @param samples Ring buffer with one window of samples.
+     * @param oldest  Index of the oldest sample.
+     * @return Level of each pitch, from low to high. See {@link #toDb}.
+     */
+    byte[] analyze(float[] samples, int oldest) {
+        for (int i = 0; i < size; i++) {
+            real[i] = samples[(oldest + i) & (size - 1)] * window[i];
+            imaginary[i] = 0;
+        }
+        transform();
+
+        byte[] levels = new byte[size / 2];
+        // The window halves the amplitude, and the other half of the result mirrors this half.
+        final double scale = 4.0 / size;
+        for (int i = 0; i < levels.length; i++) {
+            final double power = ((double) real[i] * real[i] + (double) imaginary[i] * imaginary[i]) * scale * scale;
+            final double db = 10 * Math.log10(power + SILENCE_POWER);
+            final long level = Math.round((db - LOWEST_DB) * STEPS_PER_DB);
+            levels[i] = (byte) Math.max(0, Math.min(HIGHEST_LEVEL, level));
+        }
+        return levels;
+    }
+
+    /**
+     * @param level Level from {@link #analyze}, as an unsigned value.
+     * @return dB, where 0 is a tone at full volume.
+     */
+    static float toDb(int level) {
+        return (float) level / STEPS_PER_DB + LOWEST_DB;
+    }
+
+    /**
+     * Fast Fourier transform of {@link #real} and {@link #imaginary}, in place.
+     */
+    private void transform() {
+        for (int i = 1, j = 0; i < size; i++) {
+            int bit = size >> 1;
             for (; (j & bit) != 0; bit >>= 1) j ^= bit;
             j |= bit;
             if (i < j) {
-                float t = re[i];
-                re[i] = re[j];
-                re[j] = t;
+                // The imaginary part is still all zero.
+                final float swapped = real[i];
+                real[i] = real[j];
+                real[j] = swapped;
             }
         }
-        for (int size = 2; size <= n; size <<= 1) {
-            double angle = -2 * Math.PI / size;
-            float stepRe = (float) Math.cos(angle), stepIm = (float) Math.sin(angle);
-            for (int start = 0; start < n; start += size) {
-                float wr = 1, wi = 0;
-                for (int k = start; k < start + size / 2; k++) {
-                    int m = k + size / 2;
-                    float xr = re[m] * wr - im[m] * wi, xi = re[m] * wi + im[m] * wr;
-                    re[m] = re[k] - xr;
-                    im[m] = im[k] - xi;
-                    re[k] += xr;
-                    im[k] += xi;
-                    float next = wr * stepRe - wi * stepIm;
-                    wi = wr * stepIm + wi * stepRe;
-                    wr = next;
+
+        for (int half = 1; half < size; half <<= 1) {
+            final int step = size / (2 * half);
+            for (int start = 0; start < size; start += 2 * half) {
+                for (int i = 0; i < half; i++) {
+                    final float cosine = cosines[i * step];
+                    final float sine = sines[i * step];
+                    final int low = start + i;
+                    final int high = low + half;
+                    final float highReal = real[high] * cosine - imaginary[high] * sine;
+                    final float highImaginary = real[high] * sine + imaginary[high] * cosine;
+                    real[high] = real[low] - highReal;
+                    imaginary[high] = imaginary[low] - highImaginary;
+                    real[low] += highReal;
+                    imaginary[low] += highImaginary;
                 }
             }
         }

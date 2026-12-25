@@ -23,9 +23,11 @@ import android.animation.AnimatorListenerAdapter;
 import android.annotation.SuppressLint;
 import android.app.Dialog;
 import android.content.Context;
+import android.graphics.Color;
 import android.graphics.ColorFilter;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
 import android.view.Gravity;
@@ -45,6 +47,7 @@ import android.widget.SeekBar;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
+import androidx.annotation.StyleRes;
 
 import java.util.function.IntConsumer;
 
@@ -118,6 +121,28 @@ public class SheetBottomDialog {
         }
 
         dialog.animView = dragContainer;
+
+        return dialog;
+    }
+
+    /**
+     * Creates a {@link SlideDialog} that fills the screen, for a page rather than a sheet.
+     * It cannot be dragged, so the page can have vertical gestures.
+     *
+     * @param page The content, which must have a background and fit the system windows.
+     */
+    public static SlideDialog createFullScreenSlideDialog(Context context, View page) {
+        SlideDialog dialog = new SlideDialog(context, android.R.style.Theme_DeviceDefault_NoActionBar);
+        dialog.setContentView(page);
+
+        Window window = dialog.getWindow();
+        if (window != null) {
+            window.setWindowAnimations(0);
+            // The app is visible behind the page while it slides.
+            window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+        }
+
+        dialog.animView = page;
 
         return dialog;
     }
@@ -553,7 +578,11 @@ public class SheetBottomDialog {
         private final int screenHeight;
 
         private SlideDialog(Context context) {
-            super(context);
+            this(context, 0);
+        }
+
+        private SlideDialog(Context context, @StyleRes int theme) {
+            super(context, theme);
             screenHeight = context.getResources().getDisplayMetrics().heightPixels;
         }
 

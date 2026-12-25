@@ -8,90 +8,119 @@
 package app.morphe.extension.music.patches;
 
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
+import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.PixelFormat;
 import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
 
-/** The few icons the patch needs, drawn on a 24 by 24 grid. */
-final class SpectrogramIcon extends Drawable {
-    static final int WAVES = 0, DOWN = 1, SLIDERS = 2, PREVIOUS = 3, PLAY = 4, PAUSE = 5, NEXT = 6;
+import androidx.annotation.NonNull;
 
-    int type;
-    private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint line = new Paint(Paint.ANTI_ALIAS_FLAG);
+import app.morphe.extension.shared.ui.SinglePaintDrawable;
 
-    SpectrogramIcon(int type, int color) {
+/**
+ * Icons of the spectrogram. White, unless the view that shows one has a color filter.
+ */
+final class SpectrogramIcon extends SinglePaintDrawable {
+
+    enum Type {
+        SPECTROGRAM,
+        CLOSE,
+        SETTINGS,
+        PREVIOUS,
+        PLAY,
+        PAUSE,
+        NEXT
+    }
+
+    /** The icons are drawn on a grid of this size. */
+    private static final float GRID_SIZE = 24;
+    private static final float LINE_WIDTH = 2;
+
+    private static final int[] SPECTROGRAM_BLOCKS = {2, 4, 3, 5, 2};
+    private static final float SPECTROGRAM_BLOCK_SIZE = 2.5f;
+    private static final float[] SETTINGS_KNOBS = {8, 16, 10};
+
+    private final Path path = new Path();
+    private Type type;
+
+    SpectrogramIcon(Type type) {
         this.type = type;
-        fill.setColor(color);
-        line.setColor(color);
-        line.setStyle(Paint.Style.STROKE);
-        line.setStrokeWidth(2);
-        line.setStrokeCap(Paint.Cap.ROUND);
-        line.setStrokeJoin(Paint.Join.ROUND);
+        paint.setColor(Color.WHITE);
+        paint.setStrokeWidth(LINE_WIDTH);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+    }
+
+    void setType(Type newType) {
+        if (type == newType) return;
+        type = newType;
+        invalidateSelf();
     }
 
     @Override
-    public void draw(Canvas canvas) {
-        Rect b = getBounds();
+    public void draw(@NonNull Canvas canvas) {
+        Rect bounds = getBounds();
         canvas.save();
-        canvas.translate(b.left, b.top);
-        canvas.scale(b.width() / 24f, b.height() / 24f);
-        Path path = new Path();
-        if (type == WAVES) { // columns of blocks, like a small spectrogram
-            int[] blocks = {2, 4, 3, 5, 2};
-            for (int i = 0; i < blocks.length; i++) {
-                for (int j = 0; j < blocks[i]; j++) {
-                    float x = 3 + i * 4;
-                    float y = 18 - j * 3.5f;
-                    canvas.drawRect(x, y, x + 2.5f, y + 2.5f, fill);
-                }
+        canvas.translate(bounds.left, bounds.top);
+        canvas.scale(bounds.width() / GRID_SIZE, bounds.height() / GRID_SIZE);
+        paint.setStyle(Paint.Style.FILL);
+
+        switch (type) {
+            case SPECTROGRAM -> drawSpectrogram(canvas);
+            case CLOSE -> drawArrowDown(canvas);
+            case SETTINGS -> drawSliders(canvas);
+            case PREVIOUS -> {
+                canvas.scale(-1, 1, GRID_SIZE / 2, GRID_SIZE / 2);
+                drawNext(canvas);
             }
-        } else if (type == DOWN) {
-            path.moveTo(5, 9);
-            path.lineTo(12, 16);
-            path.lineTo(19, 9);
-            canvas.drawPath(path, line);
-        } else if (type == SLIDERS) {
-            float[] knobs = {8, 16, 10};
-            for (int i = 0; i < 3; i++) {
-                float y = 5 + i * 7;
-                canvas.drawLine(3, y, 21, y, line);
-                canvas.drawCircle(knobs[i], y, 2.5f, fill);
+            case PLAY -> drawTriangle(canvas, 8);
+            case PAUSE -> {
+                canvas.drawRect(6, 5, 10, 19, paint);
+                canvas.drawRect(14, 5, 18, 19, paint);
             }
-        } else if (type == PAUSE) {
-            canvas.drawRect(6, 5, 10, 19, fill);
-            canvas.drawRect(14, 5, 18, 19, fill);
-        } else {
-            boolean back = type == PREVIOUS;
-            if (back) canvas.scale(-1, 1, 12, 12);
-            float left = type == PLAY ? 8 : 5;
-            path.moveTo(left, 5);
-            path.lineTo(left + 11, 12);
-            path.lineTo(left, 19);
-            path.close();
-            canvas.drawPath(path, fill);
-            if (type != PLAY) canvas.drawRect(17, 5, 19, 19, fill);
+            case NEXT -> drawNext(canvas);
         }
         canvas.restore();
     }
 
-    @Override
-    public void setAlpha(int alpha) {
-        fill.setAlpha(alpha);
-        line.setAlpha(alpha);
+    private void drawSpectrogram(Canvas canvas) {
+        for (int column = 0; column < SPECTROGRAM_BLOCKS.length; column++) {
+            final float x = 3 + column * 4;
+            for (int block = 0; block < SPECTROGRAM_BLOCKS[column]; block++) {
+                final float y = 18 - block * 3.5f;
+                canvas.drawRect(x, y, x + SPECTROGRAM_BLOCK_SIZE, y + SPECTROGRAM_BLOCK_SIZE, paint);
+            }
+        }
     }
 
-    @Override
-    public void setColorFilter(ColorFilter filter) {
-        fill.setColorFilter(filter);
-        line.setColorFilter(filter);
+    private void drawArrowDown(Canvas canvas) {
+        paint.setStyle(Paint.Style.STROKE);
+        path.rewind();
+        path.moveTo(5, 9);
+        path.lineTo(12, 16);
+        path.lineTo(19, 9);
+        canvas.drawPath(path, paint);
     }
 
-    @Override
-    public int getOpacity() {
-        return PixelFormat.TRANSLUCENT;
+    private void drawSliders(Canvas canvas) {
+        for (int i = 0; i < SETTINGS_KNOBS.length; i++) {
+            final float y = 5 + i * 7;
+            canvas.drawLine(3, y, 21, y, paint);
+            canvas.drawCircle(SETTINGS_KNOBS[i], y, 2.5f, paint);
+        }
+    }
+
+    private void drawNext(Canvas canvas) {
+        drawTriangle(canvas, 5);
+        canvas.drawRect(17, 5, 19, 19, paint);
+    }
+
+    private void drawTriangle(Canvas canvas, float left) {
+        path.rewind();
+        path.moveTo(left, 5);
+        path.lineTo(left + 11, 12);
+        path.lineTo(left, 19);
+        path.close();
+        canvas.drawPath(path, paint);
     }
 }

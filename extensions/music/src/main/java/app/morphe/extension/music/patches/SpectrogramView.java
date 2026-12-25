@@ -9,208 +9,351 @@ package app.morphe.extension.music.patches;
 
 import static app.morphe.extension.shared.StringRef.str;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.Rect;
-import android.media.AudioManager;
+import android.graphics.RectF;
+import android.view.GestureDetector;
 import android.view.MotionEvent;
 import android.view.View;
 
+import androidx.annotation.NonNull;
+
+import java.util.Arrays;
+
+import app.morphe.extension.music.patches.SpectrogramTrack.Column;
+import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.theme.ThemeFilterPatch;
+import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.RoundedCorners;
+
 /**
  * The picture. Two fingers side by side zoom time, two fingers above each other zoom pitch,
- * one finger moves up and down, double tap resets.
+ * one finger moves up and down, and a double tap shows all pitches again.
+ * <p>
+ * The audio is analyzed only while this view is visible.
  */
+@SuppressLint("ViewConstructor")
 final class SpectrogramView extends View {
-    private static final int W = 540, H = 400;
-    private final Bitmap bitmap = Bitmap.createBitmap(W, H, Bitmap.Config.ARGB_8888);
-    private final int[] pixels = new int[W * H];
-    private final int[] colors = new int[256];
-    private final float[] edges = new float[H + 1];
-    private final Paint paint = new Paint(Paint.FILTER_BITMAP_FLAG);
-    private final Paint text = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Rect target = new Rect();
-    private final SpectrogramOptions settings;
-    private final Path clip = new Path();
-    private final Paint grid = new Paint();
-    private final Paint shade = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private static final long FRAME_MILLIS = 33;
 
+    /** Size of the picture, which is stretched to the size of the view. */
+    private static final int WIDTH = 540;
+    private static final int HEIGHT = 400;
+    /** Wider than the picture, since it starts and ends in the middle of a pixel. */
+    private static final int BITMAP_WIDTH = WIDTH + 2;
+
+    private static final int LEVELS = 256;
+    /** Sounds this loud have the last color. */
+    private static final float LOUDEST_DB = -10;
+    /** Longest time to show a column for if the next one is missing. */
+    private static final double MAX_COLUMN_SECONDS = 0.2;
+    /** Time to keep in addition to the longest time shown, for a delayed picture. */
+    private static final double EXTRA_HISTORY_SECONDS = 1;
+    private static final double MILLIS_PER_SECOND = 1000;
+
+    private static final int LABELED_PARTS = 4;
+    private static final int GRID_COLOR = 0x33FFFFFF;
+    private static final int LABEL_BACKGROUND_COLOR = 0x99000000;
+
+    private final SpectrogramTimeline timeline =
+            new SpectrogramTimeline(SpectrogramRange.MAX_SECONDS + EXTRA_HISTORY_SECONDS);
+
+    /** The pixel column of a time is always at the same place, so only new ones are drawn. */
+    private final Bitmap bitmap = Bitmap.createBitmap(BITMAP_WIDTH, HEIGHT, Bitmap.Config.ARGB_8888);
+    private final int[] pixels = new int[HEIGHT];
+    private final int[] colors = new int[LEVELS];
+    /** Pitch at the bottom of each pixel, and at the top of the last one. */
+    private final float[] pixelHz = new float[HEIGHT + 1];
+
+    private final Paint picturePaint = new Paint(Paint.FILTER_BITMAP_FLAG);
+    private final Paint gridPaint = new Paint();
+    private final Paint labelPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint labelBackgroundPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Rect source = new Rect();
+    private final RectF target = new RectF();
+    private final String nowLabel = str("morphe_music_spectrogram_now");
+    private final String waitingLabel = str("morphe_music_spectrogram_waiting");
+
+    private SpectrogramRange range = SpectrogramRange.load();
+    private double delaySeconds;
+
+    /** End of the picture, in pixels from the start of the timeline. */
+    private double end;
+    /** The last pixel column that does not change anymore. */
+    private long finishedColumn;
+    private double drawnColumnsEnd;
+    private int drawnTrackChanges;
+    /** If all pixels must be drawn again. */
+    private boolean outdated;
+
+    private final GestureDetector doubleTapDetector;
     private boolean zoomingTime;
-    private float startSpan, startSeconds, startLow, startHigh, lastY;
-    private long lastTap, shown;
-    private final AudioManager audio;
+    private boolean isPanning;
+    private float startSpan;
+    private float lastY;
 
-    SpectrogramView(Context context, SpectrogramOptions settings) {
+    private final Runnable frameUpdater = new Runnable() {
+        @Override
+        public void run() {
+            update();
+            postDelayed(this, FRAME_MILLIS);
+        }
+    };
+
+    SpectrogramView(Context context) {
         super(context);
-        this.settings = settings;
-        audio = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
-        text.setColor(Color.WHITE);
-        text.setTextSize(11 * getResources().getDisplayMetrics().density);
-        grid.setColor(0x33FFFFFF);
-        shade.setColor(0x99000000);
+        gridPaint.setColor(GRID_COLOR);
+        labelPaint.setColor(Color.WHITE);
+        labelPaint.setTextSize(Dim.dp(11));
+        labelBackgroundPaint.setColor(LABEL_BACKGROUND_COLOR);
+        RoundedCorners.clip(this, Dim.dp16);
+
+        // The light theme inverts the colors of the window.
+        float[] photoMatrix = ThemeFilterPatch.createCurrentPhotoMatrix();
+        if (photoMatrix != null) ThemeFilterPatch.setLayerMatrix(this, photoMatrix);
+
+        doubleTapDetector = new GestureDetector(context, new GestureDetector.SimpleOnGestureListener() {
+            @Override
+            public boolean onDoubleTap(@NonNull MotionEvent event) {
+                range.showAllPitches();
+                onRangeChanged();
+                return true;
+            }
+        });
+        doubleTapDetector.setIsLongpressEnabled(false);
+        loadColors();
     }
 
+    /**
+     * Draws the picture again with the changed settings.
+     */
+    void onSettingsChanged() {
+        range = SpectrogramRange.load();
+        loadColors();
+        if (getWindowVisibility() == VISIBLE) {
+            SpectrogramPatch.startAnalysis(Settings.SPECTROGRAM_QUALITY.get());
+        }
+        onRangeChanged();
+    }
+
+    private void onRangeChanged() {
+        outdated = true;
+        update();
+    }
+
+    private void loadColors() {
+        delaySeconds = Settings.SPECTROGRAM_SYNC.get() / MILLIS_PER_SECOND;
+        final float quietestDb = Settings.SPECTROGRAM_FLOOR.get();
+        SpectrogramColors scheme = Settings.SPECTROGRAM_COLORS.get();
+        for (int level = 0; level < LEVELS; level++) {
+            final float loudness = (SpectrogramAnalyzer.toDb(level) - quietestDb) / (LOUDEST_DB - quietestDb);
+            colors[level] = scheme.getColor(Utils.clamp(loudness, 0, 1));
+        }
+    }
+
+    /**
+     * Also called when the view is attached or detached, such as when the activity is destroyed.
+     */
     @Override
-    public boolean onTouchEvent(MotionEvent e) {
-        int action = e.getActionMasked();
-        if (action == MotionEvent.ACTION_DOWN) {
-            lastY = e.getY();
-            if (e.getEventTime() - lastTap < 300) settings.fullRange();
-            lastTap = e.getEventTime();
-        } else if (action == MotionEvent.ACTION_POINTER_DOWN && e.getPointerCount() == 2) {
-            // Decide the direction once, so it cannot flip in the middle of a pinch.
-            zoomingTime = Math.abs(e.getX(0) - e.getX(1)) > Math.abs(e.getY(0) - e.getY(1));
-            startSpan = span(e);
-            startSeconds = settings.seconds;
-            startLow = settings.minHz;
-            startHigh = settings.maxHz;
-        } else if (action == MotionEvent.ACTION_MOVE && e.getPointerCount() >= 2) {
-            float factor = Math.max(startSpan, 1) / Math.max(span(e), 1);
-            if (zoomingTime) {
-                settings.seconds = SpectrogramOptions.clamp(startSeconds * factor, 2, 30);
-            } else {
-                zoomPitch(factor, SpectrogramOptions.clamp(1 - (e.getY(0) + e.getY(1)) / 2 / getHeight(), 0, 1));
+    protected void onWindowVisibilityChanged(int visibility) {
+        super.onWindowVisibilityChanged(visibility);
+        removeCallbacks(frameUpdater);
+        if (visibility == VISIBLE) {
+            SpectrogramPatch.startAnalysis(Settings.SPECTROGRAM_QUALITY.get());
+            outdated = true;
+            frameUpdater.run();
+        } else {
+            SpectrogramPatch.stopAnalysis();
+        }
+    }
+
+    // region Gestures.
+
+    @SuppressLint("ClickableViewAccessibility")
+    @Override
+    public boolean onTouchEvent(MotionEvent event) {
+        doubleTapDetector.onTouchEvent(event);
+
+        switch (event.getActionMasked()) {
+            case MotionEvent.ACTION_DOWN -> {
+                isPanning = true;
+                lastY = event.getY();
             }
-        } else if (action == MotionEvent.ACTION_MOVE && lastY >= 0) {
-            pan((e.getY() - lastY) / getHeight());
-            lastY = e.getY();
-        } else if (action == MotionEvent.ACTION_POINTER_UP) {
-            lastY = -1; // no jump when one finger stays down
-        } else if (action == MotionEvent.ACTION_UP) {
-            settings.save();
+            case MotionEvent.ACTION_POINTER_DOWN -> {
+                isPanning = false;
+                if (event.getPointerCount() == 2) {
+                    // Decided once, so it does not change in the middle of a pinch.
+                    zoomingTime = Math.abs(event.getX(0) - event.getX(1)) > Math.abs(event.getY(0) - event.getY(1));
+                    startSpan = getSpan(event);
+                    range.startPinch();
+                }
+            }
+            case MotionEvent.ACTION_MOVE -> {
+                if (event.getPointerCount() >= 2) {
+                    final float factor = startSpan / getSpan(event);
+                    if (zoomingTime) {
+                        range.zoomTime(factor);
+                    } else {
+                        final float middle = (event.getY(0) + event.getY(1)) / 2;
+                        range.zoomPitch(factor, Utils.clamp(1 - middle / getHeight(), 0, 1));
+                    }
+                    onRangeChanged();
+                } else if (isPanning) {
+                    range.pan((event.getY() - lastY) / getHeight());
+                    lastY = event.getY();
+                    onRangeChanged();
+                }
+            }
+            case MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> range.save();
         }
         return true;
     }
 
-    /** Zooms around the frequency at the given height, which stays under the fingers. */
-    private void zoomPitch(float factor, float at) {
-        if (settings.log) {
-            double ratio = Math.max(1.5, Math.min(1200, Math.pow(startHigh / startLow, factor)));
-            double anchor = startLow * Math.pow(startHigh / startLow, at);
-            double low = Math.max(20, Math.min(SpectrogramOptions.HIGHEST / ratio, anchor / Math.pow(ratio, at)));
-            settings.setRange((float) low, (float) (low * ratio));
-        } else {
-            float width = SpectrogramOptions.clamp((startHigh - startLow) * factor, 200, 23980);
-            float anchor = startLow + (startHigh - startLow) * at;
-            float low = SpectrogramOptions.clamp(anchor - width * at, 20, SpectrogramOptions.HIGHEST - width);
-            settings.setRange(low, low + width);
+    /**
+     * @return Distance between the fingers in the direction of the pinch, at least one pixel.
+     */
+    private float getSpan(MotionEvent event) {
+        final float span = zoomingTime
+                ? event.getX(0) - event.getX(1)
+                : event.getY(0) - event.getY(1);
+        return Math.max(1, Math.abs(span));
+    }
+
+    // endregion
+
+    // region Drawing.
+
+    /**
+     * Draws the audio that was heard since the last update.
+     */
+    private void update() {
+        timeline.update(SpectrogramPatch.getTracks());
+        if (drawnTrackChanges != timeline.getTrackChanges()) {
+            drawnTrackChanges = timeline.getTrackChanges();
+            outdated = true;
         }
-    }
 
-    /** Moves the range by a fraction of the height without changing the zoom. */
-    private void pan(float amount) {
-        if (settings.log) {
-            double ratio = settings.maxHz / settings.minHz;
-            double low = Math.max(20, Math.min(SpectrogramOptions.HIGHEST / ratio, settings.minHz * Math.pow(ratio, amount)));
-            settings.setRange((float) low, (float) (low * ratio));
-        } else {
-            float width = settings.maxHz - settings.minHz;
-            float low = SpectrogramOptions.clamp(settings.minHz + width * amount, 20, SpectrogramOptions.HIGHEST - width);
-            settings.setRange(low, low + width);
+        final double columnSeconds = range.getSeconds() / WIDTH;
+        final double newEnd = (timeline.getNow() - delaySeconds) / columnSeconds;
+        final double columnsEnd = timeline.getEnd();
+        // Nothing plays, and no columns were missing.
+        if (!outdated && newEnd == end && columnsEnd == drawnColumnsEnd) return;
+        end = newEnd;
+        drawnColumnsEnd = columnsEnd;
+
+        final long lastColumn = (long) Math.floor(end);
+        Column newest = timeline.getColumn(columnsEnd);
+        if (newest != null && range.setSampleRate(Math.round(newest.hzPerBin() * newest.levels().length * 2))) {
+            outdated = true;
         }
-    }
-
-    @Override
-    protected void onWindowVisibilityChanged(int visibility) {
-        super.onWindowVisibilityChanged(visibility);
-        // No analysis while the app is in the background.
-        SpectrogramAnalyzer.enabled = visibility == VISIBLE;
-    }
-
-    private float span(MotionEvent e) {
-        float d = zoomingTime ? e.getX(0) - e.getX(1) : e.getY(0) - e.getY(1);
-        return Math.abs(d);
-    }
-
-    /** Frequency at a height fraction, 0 being the bottom. */
-    private float hzAt(float f) {
-        float low = settings.minHz, high = Math.min(settings.maxHz, SpectrogramOptions.top());
-        return settings.log ? (float) (low * Math.pow(high / low, f)) : low + (high - low) * f;
-    }
-
-    private void buildColors() {
-        int[][] stops = settings.palette == 1
-                ? new int[][]{{0, 0, 0}, {255, 255, 255}}
-                : settings.palette == 2
-                ? new int[][]{{20, 100, 220}, {0, 185, 200}, {110, 205, 100}, {255, 195, 45}, {255, 250, 60}}
-                : new int[][]{{0, 0, 0}, {60, 10, 100}, {165, 30, 100}, {245, 110, 20}, {255, 245, 160}};
-        for (int i = 0; i < 256; i++) {
-            float at = i / 255f * (stops.length - 1);
-            int n = Math.min((int) at, stops.length - 2);
-            float f = at - n;
-            colors[i] = Color.rgb((int) (stops[n][0] + (stops[n + 1][0] - stops[n][0]) * f),
-                    (int) (stops[n][1] + (stops[n + 1][1] - stops[n][1]) * f),
-                    (int) (stops[n][2] + (stops[n + 1][2] - stops[n][2]) * f));
-        }
-    }
-
-    @Override
-    protected void onDraw(Canvas canvas) {
-        int count = SpectrogramAnalyzer.count, rate = SpectrogramAnalyzer.rate;
-        // Holds still while paused. While playing it follows the clock, so it moves evenly.
-        if (audio.isMusicActive() || shown == 0) shown = System.currentTimeMillis() - settings.delay;
-        long now = shown;
-        buildColors();
-        java.util.Arrays.fill(pixels, colors[0]);
-        for (int y = 0; y <= H; y++) edges[y] = hzAt((float) y / H);
-
-        int newest = count - 1;
-        int oldest = Math.max(0, count - SpectrogramAnalyzer.COLUMNS + 1);
-        for (int x = W - 1; x >= 0 && rate > 0; x--) {
-            long time = now - (long) ((W - 1 - x) * settings.seconds * 1000 / W);
-            while (newest >= oldest && SpectrogramAnalyzer.times[newest % SpectrogramAnalyzer.COLUMNS] > time) newest--;
-            if (newest < oldest) break;
-            int slot = newest % SpectrogramAnalyzer.COLUMNS;
-            byte[] column = SpectrogramAnalyzer.history[slot];
-            if (column == null || time - SpectrogramAnalyzer.times[slot] > 200) continue;
-            float binsPerHz = column.length * 2f / rate;
-            for (int y = 0; y < H; y++) {
-                float from = edges[y] * binsPerHz, to = edges[y + 1] * binsPerHz;
-                int i = (int) from;
-                if (i >= column.length - 1) break;
-                float level;
-                if (to - from < 1) { // zoomed past one bin: blend neighbours instead of blocks
-                    float f = from - i;
-                    level = (column[i] & 255) * (1 - f) + (column[i + 1] & 255) * f;
-                } else {
-                    level = 0;
-                    for (; i < to && i < column.length; i++) level = Math.max(level, column[i] & 255);
-                }
-                float db = level / 2 - 120;
-                float v = (db - settings.floor) / (-10 - settings.floor);
-                pixels[(H - 1 - y) * W + x] = colors[(int) (SpectrogramOptions.clamp(v, 0, 1) * 255)];
+        if (outdated) {
+            outdated = false;
+            for (int y = 0; y <= HEIGHT; y++) {
+                pixelHz[y] = range.getHz((double) y / HEIGHT);
             }
+            finishedColumn = Long.MIN_VALUE;
         }
-        bitmap.setPixels(pixels, 0, W, 0, 0, W, H);
-        target.set(0, 0, getWidth(), getHeight());
-        float dp = getResources().getDisplayMetrics().density;
-        clip.reset();
-        clip.addRoundRect(0, 0, getWidth(), getHeight(), 16 * dp, 16 * dp, Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(clip);
-        canvas.drawBitmap(bitmap, null, target, paint);
 
-        for (int i = 1; i <= 3; i++) {
-            float hz = hzAt(i / 4f);
-            String label = hz >= 1000 ? Math.round(hz / 100) / 10f + " kHz" : (int) hz + " Hz";
-            float y = getHeight() * (1 - i / 4f);
-            canvas.drawRect(0, y, getWidth(), y + 1, grid);
-            tag(canvas, label, 8 * dp, y, dp);
+        for (long x = Math.max(finishedColumn + 1, lastColumn - BITMAP_WIDTH + 1); x <= lastColumn; x++) {
+            final double time = x * columnSeconds;
+            drawColumn(time);
+            bitmap.setPixels(pixels, 0, 1, Math.floorMod(x, BITMAP_WIDTH), 0, 1, HEIGHT);
+            // The audio at a later time can be analyzed too late for this update.
+            if (time <= columnsEnd) finishedColumn = x;
         }
-        tag(canvas, "-" + Math.round(settings.seconds) + " s", 8 * dp, getHeight() - 16 * dp, dp);
-        tag(canvas, str("morphe_music_spectrogram_now"), getWidth() - text.measureText(str("morphe_music_spectrogram_now")) - 14 * dp, getHeight() - 16 * dp, dp);
-        if (count == 0) tag(canvas, str("morphe_music_spectrogram_waiting"), getWidth() / 4f, getHeight() / 2f, dp);
-        canvas.restore();
-        postInvalidateDelayed(33);
+        invalidate();
     }
 
-    /** A label on a dark rounded background, centered on y. */
-    private void tag(Canvas canvas, String value, float x, float y, float dp) {
-        float half = text.getTextSize() / 2 + 3 * dp;
-        canvas.drawRoundRect(x, y - half, x + text.measureText(value) + 12 * dp, y + half, half, half, shade);
-        canvas.drawText(value, x + 6 * dp, y + text.getTextSize() * 0.35f, text);
+    /**
+     * Sets {@link #pixels} to the audio of a time.
+     */
+    private void drawColumn(double time) {
+        Arrays.fill(pixels, colors[0]);
+        Column column = timeline.getColumn(time);
+        if (column == null || time - column.time() > MAX_COLUMN_SECONDS) return;
+
+        byte[] levels = column.levels();
+        final float binsPerHz = 1 / column.hzPerBin();
+        for (int y = 0; y < HEIGHT; y++) {
+            final float from = pixelHz[y] * binsPerHz;
+            final float to = pixelHz[y + 1] * binsPerHz;
+            int bin = (int) from;
+            if (bin >= levels.length - 1) break;
+
+            int level = levels[bin] & 0xFF;
+            if (to - from < 1) {
+                // Several pixels for each level.
+                final int next = levels[bin + 1] & 0xFF;
+                level = Math.round(level + (next - level) * (from - bin));
+            } else {
+                while (++bin < to && bin < levels.length) {
+                    level = Math.max(level, levels[bin] & 0xFF);
+                }
+            }
+            pixels[HEIGHT - 1 - y] = colors[level];
+        }
     }
+
+    @Override
+    protected void onDraw(@NonNull Canvas canvas) {
+        final int width = getWidth();
+        final int height = getHeight();
+
+        // The bitmap has no start or end, so the picture can be in two parts.
+        final long firstColumn = (long) Math.floor(end) - BITMAP_WIDTH + 1;
+        final int firstX = Math.floorMod(firstColumn, BITMAP_WIDTH);
+        final float columnWidth = (float) width / WIDTH;
+        final float left = (float) (width - (end - firstColumn) * columnWidth);
+        final float split = left + (BITMAP_WIDTH - firstX) * columnWidth;
+        source.set(firstX, 0, BITMAP_WIDTH, HEIGHT);
+        target.set(left, 0, split, height);
+        canvas.drawBitmap(bitmap, source, target, picturePaint);
+        if (firstX > 0) {
+            source.set(0, 0, firstX, HEIGHT);
+            target.set(split, 0, split + firstX * columnWidth, height);
+            canvas.drawBitmap(bitmap, source, target, picturePaint);
+        }
+
+        for (int i = 1; i < LABELED_PARTS; i++) {
+            final float part = (float) i / LABELED_PARTS;
+            final float y = height * (1 - part);
+            canvas.drawRect(0, y, width, y + 1, gridPaint);
+            drawLabel(canvas, formatHz(range.getHz(part)), Dim.dp8, y);
+        }
+        final float bottom = height - Dim.dp16;
+        drawLabel(canvas, "-" + Math.round(range.getSeconds()) + " s", Dim.dp8, bottom);
+        drawLabel(canvas, nowLabel, width - Dim.dp8 - getLabelWidth(nowLabel), bottom);
+        if (timeline.isEmpty()) {
+            drawLabel(canvas, waitingLabel, (width - getLabelWidth(waitingLabel)) / 2, height / 2f);
+        }
+    }
+
+    private static String formatHz(float hz) {
+        return hz >= 1000
+                ? Math.round(hz / 100) / 10f + " kHz"
+                : Math.round(hz) + " Hz";
+    }
+
+    private float getLabelWidth(String label) {
+        return labelPaint.measureText(label) + 2 * Dim.dp6;
+    }
+
+    /**
+     * @param y Middle of the label.
+     */
+    private void drawLabel(Canvas canvas, String label, float x, float y) {
+        final float radius = labelPaint.getTextSize() / 2 + Dim.dp(3);
+        canvas.drawRoundRect(x, y - radius, x + getLabelWidth(label), y + radius,
+                radius, radius, labelBackgroundPaint);
+        final float baseline = y - (labelPaint.ascent() + labelPaint.descent()) / 2;
+        canvas.drawText(label, x + Dim.dp6, baseline, labelPaint);
+    }
+
+    // endregion
 }

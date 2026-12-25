@@ -23,6 +23,8 @@ import app.morphe.extension.music.patches.CrossfadePatch.FadeCurve;
 import app.morphe.extension.music.patches.CrossfadePatch.PauseFadeDuration;
 import app.morphe.extension.music.patches.CrossfadePatch.SeekCrossfadeDuration;
 import app.morphe.extension.music.patches.PlaylistTrackTapPatch.TapAction;
+import app.morphe.extension.music.patches.SpectrogramColors;
+import app.morphe.extension.music.patches.SpectrogramQuality;
 import app.morphe.extension.music.patches.animatedartwork.AnimatedArtworkPatch.ArtworkSource;
 import app.morphe.extension.music.patches.lyrics.ExportLyricsProvider;
 import app.morphe.extension.music.patches.lyrics.derive.AiProtocol;
@@ -618,6 +620,17 @@ public class Settings extends SharedYouTubeSettings {
     public static final IntegerSetting SOUNDPROOF_MINIMUM_AI_PERCENT = new IntegerSetting("morphe_music_soundproof_minimum_ai_percent", AiDetectionPolicy.DEFAULT_MINIMUM_AI_PERCENT, false, parentsAny(SOUNDPROOF_SHOW_BUTTON, SOUNDPROOF_SKIP_AI_ARTISTS));
     public static final IntegerSetting SOUNDPROOF_MINIMUM_VOTES = new IntegerSetting("morphe_music_soundproof_minimum_votes", AiDetectionPolicy.DEFAULT_MINIMUM_VOTES, false, parentsAny(SOUNDPROOF_SHOW_BUTTON, SOUNDPROOF_SKIP_AI_ARTISTS));
 
+    // Spectrogram
+    public static final BooleanSetting SPECTROGRAM = new BooleanSetting("morphe_music_spectrogram", FALSE, true);
+    public static final FloatSetting SPECTROGRAM_MIN_HZ = new FloatSetting("morphe_music_spectrogram_min_hz", 20f);
+    public static final FloatSetting SPECTROGRAM_MAX_HZ = new FloatSetting("morphe_music_spectrogram_max_hz", 24000f);
+    public static final FloatSetting SPECTROGRAM_SECONDS = new FloatSetting("morphe_music_spectrogram_seconds", 8f);
+    public static final EnumSetting<SpectrogramColors> SPECTROGRAM_COLORS = new EnumSetting<>("morphe_music_spectrogram_colors", SpectrogramColors.FIRE);
+    public static final IntegerSetting SPECTROGRAM_FLOOR = new IntegerSetting("morphe_music_spectrogram_floor", -80);
+    public static final IntegerSetting SPECTROGRAM_SYNC = new IntegerSetting("morphe_music_spectrogram_sync_offset", 0);
+    public static final EnumSetting<SpectrogramQuality> SPECTROGRAM_QUALITY = new EnumSetting<>("morphe_music_spectrogram_quality", SpectrogramQuality.HIGH);
+    public static final BooleanSetting SPECTROGRAM_LOGARITHMIC = new BooleanSetting("morphe_music_spectrogram_logarithmic", TRUE);
+
     // Scrobbling
     public static final BooleanSetting LISTENBRAINZ_SCROBBLING = new BooleanSetting("morphe_music_listenbrainz_enabled", FALSE, true);
     public static final StringSetting LISTENBRAINZ_USER_TOKEN = new StringSetting("morphe_music_listenbrainz_token", "", ImportExport.INCLUDE_SENSITIVE, parent(LISTENBRAINZ_SCROBBLING));
@@ -979,15 +992,4 @@ public class Settings extends SharedYouTubeSettings {
         DEPRECATED_EXTERNAL_DOWNLOADER_FLYOUT_MENU.resetToDefault();
         DOWNLOAD_BUTTON_OVERRIDE_MIGRATED.save(true);
     }
-
-    // Spectrogram
-    public static final BooleanSetting SPECTROGRAM = new BooleanSetting("morphe_music_spectrogram", FALSE, true);
-    public static final FloatSetting SPECTROGRAM_MIN_HZ = new FloatSetting("morphe_music_spectrogram_min_hz", 20f);
-    public static final FloatSetting SPECTROGRAM_MAX_HZ = new FloatSetting("morphe_music_spectrogram_max_hz", 24000f);
-    public static final FloatSetting SPECTROGRAM_SECONDS = new FloatSetting("morphe_music_spectrogram_seconds", 8f);
-    public static final IntegerSetting SPECTROGRAM_COLORS = new IntegerSetting("morphe_music_spectrogram_colors", 0);
-    public static final IntegerSetting SPECTROGRAM_FLOOR = new IntegerSetting("morphe_music_spectrogram_floor", -80);
-    public static final IntegerSetting SPECTROGRAM_SYNC = new IntegerSetting("morphe_music_spectrogram_sync_offset", 0);
-    public static final IntegerSetting SPECTROGRAM_FFT_SIZE = new IntegerSetting("morphe_music_spectrogram_fft_size", 4096);
-    public static final BooleanSetting SPECTROGRAM_LOGARITHMIC = new BooleanSetting("morphe_music_spectrogram_logarithmic", TRUE);
 }
