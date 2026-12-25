@@ -33,15 +33,19 @@ import androidx.annotation.Nullable;
 
 import com.google.protobuf.MessageLite;
 
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
+import app.morphe.extension.music.patches.subscriptions.NewEntriesDot;
+import app.morphe.extension.music.patches.subscriptions.SubscriptionsFeedPatch;
 import app.morphe.extension.music.settings.MusicActivityHook;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.shared.ToolbarButton;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.ButtonRenderer;
@@ -87,7 +91,7 @@ public class NavigationBarPatch {
     }
 
     //
-    // Samples, Downloads and Settings buttons, and the order of the buttons
+    // Samples, Subscriptions, Downloads and Settings buttons, and the order of the buttons
     //
 
     private static final String HOME_BUTTON_BROWSE_ID = "FEmusic_home";
@@ -138,6 +142,22 @@ public class NavigationBarPatch {
     private static final String SETTINGS_BUTTON_BROWSE_ID = "morphe_settings";
 
     /**
+     * Pivot identifier of the Library tab.
+     */
+    private static final String LIBRARY_BUTTON_BROWSE_ID = "FEmusic_library_landing";
+
+    private static final int BUTTON_ICON_ID = ResourceUtils.getIdIdentifier("icon");
+
+    /**
+     * Icon of the Subscriptions button, which is filled if the button is selected.
+     * The icon the app has for it is the one of YouTube.
+     */
+    private static final int SUBSCRIPTIONS_ICON_ID =
+            ResourceUtils.getIdentifier(ResourceType.DRAWABLE, "morphe_music_subscriptions");
+
+    private static WeakReference<ImageView> subscriptionsIcon = new WeakReference<>(null);
+
+    /**
      * Name of the app string used as the label of the Settings buttons.
      */
     private static final String SETTINGS_LABEL_STRING_NAME = "settings";
@@ -166,8 +186,9 @@ public class NavigationBarPatch {
 
     /**
      * Injection point.
-     * Adds the Samples button after the Home button, the Downloads and Settings buttons after the other
-     * buttons of the navigation bar, and sorts the buttons in the order of the order setting.
+     * Adds the Samples button after the Home button, the Subscriptions button before the Library button, the
+     * Downloads and Settings buttons after the other buttons of the navigation bar, and sorts the buttons
+     * in the order of the order setting.
      *
      * @param buttonFactory The object that holds the list of navigation buttons. Since 9.50 it
      *                      also creates the navigation button protos.
@@ -176,6 +197,7 @@ public class NavigationBarPatch {
     public static List<Object> addNavigationButtons(Object buttonFactory, List<Object> buttons) {
         final boolean restoreSamples = Settings.RESTORE_NAVIGATION_BAR_SAMPLES_TAB.get()
                 && !Settings.HIDE_NAVIGATION_BAR_SAMPLES_BUTTON.get();
+        final boolean showSubscriptions = Settings.SHOW_NAVIGATION_BAR_SUBSCRIPTIONS_BUTTON.get();
         final boolean showDownloads = Settings.SHOW_NAVIGATION_BAR_DOWNLOADS_BUTTON.get();
         final boolean showSettings = SHOW_NAVIGATION_BAR_SETTINGS_BUTTON;
 
@@ -183,6 +205,12 @@ public class NavigationBarPatch {
             List<Object> newButtons = new ArrayList<>(buttons);
             if (restoreSamples) {
                 addSamplesButton(buttonFactory, newButtons);
+            }
+            if (showSubscriptions) {
+                final int libraryIndex = indexOfButton(newButtons, LIBRARY_BUTTON_BROWSE_ID);
+                newButtons.add(libraryIndex < 0 ? newButtons.size() : libraryIndex,
+                        createNavigationButton(buttonFactory, SubscriptionsFeedPatch.BROWSE_ID,
+                                str(SubscriptionsFeedPatch.TITLE_STRING_NAME), YTIconType.SUBSCRIPTIONS_VALUE));
             }
             if (showDownloads) {
                 newButtons.add(createNavigationButton(buttonFactory, DOWNLOADS_BUTTON_BROWSE_ID,
@@ -219,16 +247,7 @@ public class NavigationBarPatch {
      * gives the button is replaced with a reel watch endpoint, which shows the player as the Samples tab.
      */
     private static void addSamplesButton(Object buttonFactory, List<Object> buttons) throws Exception {
-        int homeIndex = -1;
-        for (int i = 0, size = buttons.size(); i < size; i++) {
-            NavigationButtonInfo info = getNavigationButtonInfo(buttons.get(i));
-            if (info == null) continue;
-
-            if (SAMPLES_BUTTON_BROWSE_ID.equals(info.id())) return;
-            if (homeIndex < 0 && HOME_BUTTON_BROWSE_ID.equals(info.id())) {
-                homeIndex = i;
-            }
-        }
+        if (indexOfButton(buttons, SAMPLES_BUTTON_BROWSE_ID) >= 0) return;
 
         MessageLite button = (MessageLite) createNavigationButton(buttonFactory, SAMPLES_BUTTON_BROWSE_ID,
                 str(SAMPLES_LABEL_STRING_NAME), YTIconType.TAB_SAMPLES_VALUE);
@@ -250,7 +269,18 @@ public class NavigationBarPatch {
                 .setNavigationEndpoint(endpoint.toByteString())
                 .build().toByteArray();
 
-        buttons.add(homeIndex + 1, parseWithRegistry(button, renderer));
+        buttons.add(indexOfButton(buttons, HOME_BUTTON_BROWSE_ID) + 1, parseWithRegistry(button, renderer));
+    }
+
+    /**
+     * @return The index of the button, or -1 if there is none.
+     */
+    private static int indexOfButton(List<Object> buttons, String id) {
+        for (int i = 0, size = buttons.size(); i < size; i++) {
+            NavigationButtonInfo info = getNavigationButtonInfo(buttons.get(i));
+            if (info != null && id.equals(info.id())) return i;
+        }
+        return -1;
     }
 
     /**
@@ -294,6 +324,40 @@ public class NavigationBarPatch {
     @SuppressWarnings({"SameParameterValue", "unused"})
     private static Object createNavigationButton(Object buttonFactory, String browseId, String label, int iconType) {
         throw new UnsupportedOperationException();
+    }
+
+    /**
+     * Injection point.
+     * Called for every navigation button, after {@link #setLastAppNavigationEnum(Enum)}.
+     */
+    public static void setNavigationSubscriptionsButton(View view) {
+        if (!YTIconType.SUBSCRIPTIONS.name().equals(lastYTNavigationEnumName)) return;
+
+        ImageView icon = view.findViewById(BUTTON_ICON_ID);
+        icon.setImageResource(SUBSCRIPTIONS_ICON_ID);
+        subscriptionsIcon = new WeakReference<>(icon);
+        NewEntriesDot.setButtonIcon(icon);
+    }
+
+    /**
+     * Injection point.
+     * Called for the icon of every navigation button when the app shows which button is selected.
+     */
+    public static void setNavigationButtonSelected(View icon, boolean selected) {
+        if (icon != subscriptionsIcon.get()) return;
+
+        icon.setSelected(selected);
+        if (selected) NewEntriesDot.update();
+    }
+
+    /**
+     * Injection point.
+     * Called after {@link #setNavigationButtonSelected(View, boolean)}.
+     *
+     * @param iconId The icon of the app.
+     */
+    public static int getNavigationButtonIcon(ImageView icon, int iconId) {
+        return icon == subscriptionsIcon.get() ? SUBSCRIPTIONS_ICON_ID : iconId;
     }
 
     /**
