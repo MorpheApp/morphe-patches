@@ -12,12 +12,12 @@ package app.morphe.extension.music.settings.preference;
 
 import android.app.Dialog;
 import android.content.Intent;
+import android.preference.Preference;
 import android.view.View;
 import android.widget.Toolbar;
 
 import androidx.annotation.Nullable;
 
-import app.morphe.extension.music.settings.MusicActivityHook;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.preference.ToolbarPreferenceFragment;
 import app.morphe.extension.shared.theme.ThemeFilterPatch;
@@ -77,8 +77,9 @@ public class MusicPreferenceFragment extends ToolbarPreferenceFragment {
     }
 
     private void navigateToPreference(String preferenceKey) {
-        if (MusicActivityHook.searchViewController != null) {
-            MusicActivityHook.searchViewController.navigateAndScrollToPreferenceByKey(preferenceKey);
+        Preference preference = findPreference(preferenceKey);
+        if (preference != null) {
+            getNavigator().show(preference);
         }
     }
 

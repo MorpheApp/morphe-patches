@@ -436,7 +436,7 @@ public final class PlayerLiveLyricsView extends View
         chevronPaint.setColor(tintRgb(defaultForegroundRgb, CHEVRON_BASE_ALPHA));
     }
 
-    /** The most opaque text colour of the sibling player views, or white if there is none. */
+    /** The most opaque text color of the sibling player views, or white if there is none. */
     private int appForegroundRgb() {
         int resolvedRgb = 0xFFFFFF;
         if (getParent() instanceof ViewGroup parent) {

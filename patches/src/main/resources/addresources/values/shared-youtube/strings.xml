@@ -284,9 +284,12 @@ To sign in, press continue below"</string>
     <string name="morphe_hide_notification_media_prev_next_summary">Hides Previous and Next buttons in media notification, lock screen, and headphone controls</string>
     <string name="morphe_disable_notification_media_seekbar_title">Disable seekbar</string>
     <string name="morphe_disable_notification_media_seekbar_summary">Prevents dragging the seekbar on the lock screen and notification panel</string>
-    <string name="morphe_seek_notification_media_prev_next_title">Seek with Previous &amp; Next buttons</string>
-    <string name="morphe_seek_notification_media_prev_next_ai_hint">Make the notification and lock screen buttons skip forward and back instead of changing tracks</string>
-    <string name="morphe_seek_notification_media_prev_next_summary">Changes controls for media notification, lock screen, and headphone to seek instead of changing videos</string>
+    <string name="morphe_notification_media_prev_next_title">Previous &amp; Next buttons</string>
+    <string name="morphe_notification_media_prev_next_ai_hint">Make the notification and lock screen buttons skip forward and back instead of changing tracks</string>
+    <string name="morphe_notification_media_prev_next_summary">For the media notification, lock screen, and headphone controls</string>
+    <string name="morphe_notification_media_prev_next_entry_change_video">Change videos</string>
+    <string name="morphe_notification_media_prev_next_entry_seek">Rewind and fast-forward</string>
+    <string name="morphe_notification_media_prev_next_entry_hide">Hide</string>
     <string name="morphe_seek_notification_media_rewind_length_title">Rewind length</string>
     <string name="morphe_seek_notification_media_rewind_length_summary">Seconds to rewind with the Previous button</string>
     <string name="morphe_seek_notification_media_fast_forward_length_title">Fast forward length</string>
@@ -599,7 +602,9 @@ The ID of the video you watch is sent to the Return YouTube Dislike API, and you
     <string name="morphe_private_user_id_title">Your private user ID</string>
     <string name="morphe_rename">Rename</string>
     <string name="morphe_show_settings_button_title">Show Settings button</string>
-    <string name="morphe_show_settings_button_type_title">Settings button action</string>
+    <string name="morphe_settings_button_entry_off">Off</string>
+    <string name="morphe_settings_button_entry_morphe">Tap opens Morphe settings, long press opens app settings</string>
+    <string name="morphe_settings_button_entry_app">Tap opens app settings, long press opens Morphe settings</string>
     <string name="morphe_show_video_effect_menu_title">Show Video effect menu</string>
     <string name="morphe_submit">Submit</string>
     <string name="morphe_time_adjustment_step_title">Time adjustment step</string>

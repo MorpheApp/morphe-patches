@@ -36,6 +36,7 @@ import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreferen
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.screenInfoPreferenceCategory
+import app.morphe.patches.shared.misc.settings.preference.switchesDialogPreference
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
@@ -120,13 +121,23 @@ val crossfadePatch = patch(
                         tag = "app.morphe.extension.music.settings.preference.CrossfadeCurvePreference",
                     ),
                     ListPreference("morphe_music_crossfade_duration"),
-                    SwitchPreference("morphe_music_crossfade_on_skip", summary = true),
-                    SwitchPreference("morphe_music_crossfade_on_auto_advance", summary = true),
-                    SwitchPreference("morphe_music_crossfade_session_control", summary = true),
-                    SwitchPreference("morphe_music_crossfade_on_seek", summary = true),
+                    switchesDialogPreference(
+                        key = "morphe_music_crossfade_when",
+                        preferences = setOf(
+                            SwitchPreference("morphe_music_crossfade_on_skip"),
+                            SwitchPreference("morphe_music_crossfade_on_auto_advance"),
+                            SwitchPreference("morphe_music_crossfade_on_seek")
+                        )
+                    ),
                     ListPreference("morphe_music_crossfade_seek_duration"),
-                    SwitchPreference("morphe_music_crossfade_pause_fade", summary = true),
-                    SwitchPreference("morphe_music_crossfade_resume_fade", summary = true),
+                    SwitchPreference("morphe_music_crossfade_session_control", summary = true),
+                    switchesDialogPreference(
+                        key = "morphe_music_crossfade_pause_resume",
+                        preferences = setOf(
+                            SwitchPreference("morphe_music_crossfade_pause_fade"),
+                            SwitchPreference("morphe_music_crossfade_resume_fade")
+                        )
+                    ),
                     ListPreference("morphe_music_crossfade_pause_fade_duration"),
                     screenInfoPreferenceCategory(
                         key = "morphe_music_crossfade_about",

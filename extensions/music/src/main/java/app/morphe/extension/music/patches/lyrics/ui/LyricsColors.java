@@ -38,7 +38,7 @@ final class LyricsColors {
     @androidx.annotation.Nullable
     private static Integer fullscreenOverride;
 
-    /** Applies the selected fullscreen text colour slot; null restores the app's own colours. */
+    /** Applies the selected fullscreen text color slot; null restores the app's own colors. */
     static void applyFullscreenOverride(@androidx.annotation.Nullable Integer color) {
         if (!Objects.equals(color, fullscreenOverride)) {
             fullscreenOverride = color;

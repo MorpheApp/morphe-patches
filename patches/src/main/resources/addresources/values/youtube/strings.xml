@@ -833,7 +833,6 @@ To access Settings, enable the Settings button via:
     <string name="morphe_show_downloads_button_title">Show Downloads button</string>
     <string name="morphe_show_history_button_title">Show History button</string>
     <string name="morphe_show_search_button_title">Show Search button</string>
-    <string name="morphe_show_settings_button_type_summary">When enabled, tap opens Morphe settings and long press opens YouTube settings, disable to swap</string>
     <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
     <string name="morphe_show_watch_later_button_title">Show Watch later button</string>
     <string name="morphe_swap_create_with_notifications_button_title">Swap Create button with Notifications button</string>
@@ -843,10 +842,10 @@ To access Settings, enable the Settings button via:
     <string name="morphe_you_button_account_switcher_title">Account switcher shortcut</string>
     <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
     <string name="morphe_you_button_account_switcher_summary">Long press the \'You\' button to open the account switcher</string>
-    <string name="morphe_hide_account_picture_title">Hide account picture</string>
-    <string name="morphe_hide_account_picture_summary">Replaces your profile picture in the \'You\' tab with a generic account icon</string>
-    <string name="morphe_hide_account_picture_as_library_title">Show the tab as Library</string>
-    <string name="morphe_hide_account_picture_as_library_summary">Replaces your profile picture in the \'You\' tab with a video library icon, and calls the tab Library</string>
+    <string name="morphe_you_tab_icon_title">\'You\' tab icon</string>
+    <string name="morphe_you_tab_icon_entry_account_picture">Account picture</string>
+    <string name="morphe_you_tab_icon_entry_generic">Generic account icon</string>
+    <string name="morphe_you_tab_icon_entry_library">Video library icon, and the tab is called Library</string>
 
     <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
     <string name="morphe_overlay_buttons_screen_title">Overlay buttons</string>
@@ -1392,8 +1391,10 @@ Automotive layout
     <string name="morphe_bypass_ambient_mode_restrictions_title">Bypass Ambient mode restrictions</string>
     <string name="morphe_bypass_ambient_mode_restrictions_summary">Allows Ambient mode to stay active in battery saver mode</string>
     <string name="morphe_disable_ambient_mode_title">Disable Ambient mode</string>
-    <string name="morphe_disable_ambient_mode_ai_hint">The glow of video colors around the player in dark mode</string>
-    <string name="morphe_disable_fullscreen_ambient_mode_title">Disable Ambient mode in fullscreen</string>
+    <string name="morphe_disable_ambient_mode_where_ai_hint">The glow of video colors around the player in dark mode</string>
+    <string name="morphe_disable_ambient_mode_where_entry_never">Never</string>
+    <string name="morphe_disable_ambient_mode_where_entry_fullscreen">In fullscreen</string>
+    <string name="morphe_disable_ambient_mode_where_entry_always">Always</string>
     <string name="morphe_enhanced_ambient_mode_title">Enhanced Ambient mode</string>
     <string name="morphe_enhanced_ambient_mode_summary">Lights the whole watch page and black bars with the video, in place of Ambient mode</string>
     <string name="morphe_enhanced_ambient_mode_battery_saving_title">Battery saving</string>
@@ -1532,10 +1533,11 @@ Settings → Playback (or Autoplay) → Autoplay next video"</string>
           This button usually appears when searching for a YouTube creator. -->
     <string name="morphe_hide_show_more_button_title">Hide \'Show more\' button</string>
     <string name="morphe_hide_show_more_button_summary">Hides the expand button under videos in the search results</string>
-    <string name="morphe_hide_subscribed_channels_bar_title">Hide subscribed channels bar</string>
-    <string name="morphe_hide_subscribed_channels_bar_ai_hint">Remove the horizontal row of channel avatars at the top of Subscriptions</string>
-    <string name="morphe_hide_subscribed_channels_bar_names_title">Hide subscribed channel names</string>
-    <string name="morphe_hide_subscribed_channels_bar_names_summary">Hides the channel names in subscribed channels bar</string>
+    <string name="morphe_subscribed_channels_bar_title">Subscribed channels bar</string>
+    <string name="morphe_subscribed_channels_bar_ai_hint">Remove the horizontal row of channel avatars at the top of Subscriptions</string>
+    <string name="morphe_subscribed_channels_bar_entry_show">Show</string>
+    <string name="morphe_subscribed_channels_bar_entry_hide_names">Hide channel names</string>
+    <string name="morphe_subscribed_channels_bar_entry_hide">Hide</string>
     <string name="morphe_hide_subscribers_community_guidelines_title">Hide subscribers guidelines</string>
     <string name="morphe_hide_surveys_title">Hide surveys</string>
     <string name="morphe_hide_surveys_summary">Hide surveys and nudges about feed recommendation accuracy</string>
@@ -1619,6 +1621,7 @@ Settings → Playback (or Autoplay) → Autoplay next video"</string>
     <string name="morphe_hide_comments_preview_comment_cards_title">Hide preview comment cards</string>
     <string name="morphe_hide_comments_preview_comment_cards_summary">Hides the sliding cards and page indicator displayed on the comments button</string>
     <string name="morphe_hide_comments_section_title">Hide comments section</string>
+    <string name="morphe_hide_comments_section_in_player_title">Hide comments section in video player</string>
     <string name="morphe_hide_comments_section_in_home_feed_title">Hide comments section in Home feed</string>
     <string name="morphe_hide_comments_topics_title">Hide \'Topics\'</string>
     <string name="morphe_hide_comments_topics_summary">Hides the \'Topics\' filter bar option and the \'Topic\' comment previews below the video</string>
@@ -1804,7 +1807,11 @@ Limitations:
     <string name="morphe_post_buttons_screen_summary">Choose the layout of the buttons below the community posts and which buttons to hide</string>
     <string name="morphe_hide_post_comments_preview_title">Hide comments preview</string>
     <string name="morphe_hide_post_comments_preview_summary">Hides the preview of the comments below the posts</string>
-    <string name="morphe_hide_post_dislike_button_summary">With the Enforced layout, the space of the button is left</string>
+    <string name="morphe_post_like_dislike_buttons_title">Like and Dislike buttons</string>
+    <string name="morphe_post_like_dislike_buttons_summary">If only Dislike is hidden, the Enforced layout leaves its space empty</string>
+    <string name="morphe_post_like_dislike_buttons_entry_show">Show</string>
+    <string name="morphe_post_like_dislike_buttons_entry_hide_dislike">Hide Dislike</string>
+    <string name="morphe_post_like_dislike_buttons_entry_hide">Hide both</string>
     <string name="morphe_hide_post_share_button_summary">Download button of the post images is drawn next to the Share button, so it\'s hidden too</string>
     <string name="morphe_post_buttons_layout_title">Post buttons layout</string>
     <string name="morphe_post_buttons_layout_entry_1">Server</string>
@@ -1889,6 +1896,7 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <!-- layout.hide.shorts.hideShortsComponentsPatch -->
     <string name="morphe_disable_shorts_double_tap_to_like_title">Disable double-tap to like</string>
     <string name="morphe_disable_shorts_horizontal_swiping_title">Disable horizontal swiping</string>
+    <string name="morphe_disable_shorts_swiping_title">Disable swiping</string>
     <string name="morphe_disable_shorts_vertical_swiping_title">Disable vertical swiping</string>
     <string name="morphe_hide_shorts_action_button_labels_title">Hide action button labels</string>
     <string name="morphe_hide_shorts_ai_button_title">Hide AI button</string>
@@ -2214,8 +2222,11 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <string name="morphe_ryd_feed_counts_position_entry_1">Next to view count</string>
     <string name="morphe_ryd_feed_counts_position_entry_2">Middle right</string>
     <string name="morphe_ryd_feed_counts_position_entry_3">Top left</string>
-    <string name="morphe_ryd_feed_like_count_title">Show feed thumbnail like count</string>
-    <string name="morphe_ryd_feed_like_ratio_title">Show feed thumbnail like percentage</string>
+    <string name="morphe_ryd_feed_likes_title">Feed thumbnail likes</string>
+    <string name="morphe_ryd_feed_likes_entry_off">Off</string>
+    <string name="morphe_ryd_feed_likes_entry_count">Like count</string>
+    <string name="morphe_ryd_feed_likes_entry_percentage">Like percentage</string>
+    <string name="morphe_ryd_feed_likes_entry_both">Like count and percentage</string>
     <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
     <string name="morphe_ryd_video_details_dislikes">Dislikes</string>
 
@@ -2349,12 +2360,13 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
 
     <!-- layout.statusbar.hideStatusBarPatch -->
     <string name="morphe_hide_status_bar_title">Hide status bar</string>
-    <string name="morphe_hide_status_bar_ai_hint">Hide the system bar at the top with the clock, battery and notifications</string>
-    <string name="morphe_hide_status_bar_summary">Hides the system status bar. Swipe down from the top edge to show it for a moment</string>
+    <string name="morphe_hide_status_bar_mode_ai_hint">Hide the system bar at the top with the clock, battery and notifications</string>
+    <string name="morphe_hide_status_bar_mode_summary">Swipe down from the top edge to show the status bar for a moment. Tabletop mode is when a device is half folded, with the video on the upper half and the controls on the lower half</string>
+    <string name="morphe_hide_status_bar_mode_entry_never">Never</string>
+    <string name="morphe_hide_status_bar_mode_entry_tabletop">In tabletop mode</string>
+    <string name="morphe_hide_status_bar_mode_entry_always">Always</string>
     <string name="morphe_hide_status_bar_avoid_cutout_title">Keep player below display cutout</string>
     <string name="morphe_hide_status_bar_avoid_cutout_summary">Moves the portrait video player below the display cutout when the status bar is hidden, leaving an empty bar at the top. Turn this off to let the video fill the screen behind the cutout</string>
-    <string name="morphe_hide_status_bar_tabletop_title">Hide status bar in tabletop mode</string>
-    <string name="morphe_hide_status_bar_tabletop_summary">Hides the system status bar while watching a video in tabletop mode of a half folded device, with the video on the upper half and the playback controls on the lower half</string>
 
     <!-- layout.theme.themePatch -->
     <string name="morphe_gradient_loading_screen_title">Enable gradient loading screen</string>
@@ -2745,13 +2757,17 @@ Video playback with AV1 may stutter or drop frames"</string>
     <string name="morphe_playback_buffer_size_entry_maximum">Maximum</string>
 
     <!-- video.codecs.disableVideoCodecsPatch -->
-    <string name="morphe_disable_hdr_video_title">Disable HDR video</string>
-    <string name="morphe_disable_hdr_video_ai_hint">HDR videos look too bright, washed out or the colors look wrong</string>
-    <string name="morphe_force_hdr_video_title">Force HDR video</string>
-    <string name="morphe_force_hdr_video_summary">Forces app to recognize this device as HDR‑capable</string>
-    <string name="morphe_force_hdr_video_user_dialog_message">"Use this if HDR decoding works but YouTube does not offer HDR, such as some HyperOS devices that hide HLG.
+    <string name="morphe_hdr_video_title">HDR video</string>
+    <string name="morphe_hdr_video_ai_hint">HDR videos look too bright, washed out or the colors look wrong</string>
+    <string name="morphe_hdr_video_entry_default">Default</string>
+    <string name="morphe_hdr_video_entry_disable">Disable</string>
+    <string name="morphe_hdr_video_entry_force">Force</string>
+    <string name="morphe_hdr_video_user_dialog_message">"Disable
+• Videos play without HDR
 
-Limitations:
+Force
+• The app treats this device as HDR‑capable
+• Use this if HDR decoding works but YouTube does not offer HDR, such as some HyperOS devices that hide HLG
 • Colors may look wrong if the display cannot actually show HDR
 • Playback may fail if the decoder cannot handle HDR
 • HDR still depends on the spoof video streams client"</string>

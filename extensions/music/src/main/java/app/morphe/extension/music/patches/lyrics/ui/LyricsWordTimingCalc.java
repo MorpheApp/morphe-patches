@@ -192,7 +192,7 @@ final class LyricsWordTimingCalc {
         return false;
     }
 
-    /** The line's own word timings, with any text they leave out lit along with its neighbours. */
+    /** The line's own word timings, with any text they leave out lit along with its neighbors. */
     static List<WordTiming> computeWordTimingsFromWords(LyricsLine line) {
         final boolean singleTimedWord = line.words().size() == 1
                 && line.words().get(0).startMs() >= 0

@@ -364,4 +364,28 @@
         <item>ps</item>
         <item>ur</item>
     </string-array>
+
+    <!-- misc.medianotification.mediaNotificationControlsPatch -->
+    <string-array name="morphe_notification_media_prev_next_entries">
+        <item>@string/morphe_notification_media_prev_next_entry_change_video</item>
+        <item>@string/morphe_notification_media_prev_next_entry_seek</item>
+        <item>@string/morphe_notification_media_prev_next_entry_hide</item>
+    </string-array>
+    <string-array name="morphe_notification_media_prev_next_entry_values">
+        <item>CHANGE_VIDEO</item>
+        <item>SEEK</item>
+        <item>HIDE</item>
+    </string-array>
+
+    <!-- layout.buttons.navigation.navigationBarPatch -->
+    <string-array name="morphe_settings_button_entries">
+        <item>@string/morphe_settings_button_entry_off</item>
+        <item>@string/morphe_settings_button_entry_morphe</item>
+        <item>@string/morphe_settings_button_entry_app</item>
+    </string-array>
+    <string-array name="morphe_settings_button_entry_values">
+        <item>OFF</item>
+        <item>MORPHE_SETTINGS</item>
+        <item>APP_SETTINGS</item>
+    </string-array>
 </resources>

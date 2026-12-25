@@ -42,6 +42,7 @@ import java.util.List;
 
 import app.morphe.extension.music.patches.lyrics.requests.LyricsRequests;
 import app.morphe.extension.music.patches.lyrics.derive.LyricsTuningConfig;
+import app.morphe.extension.music.patches.lyrics.model.LyricsScrollAnimation;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.settings.preference.LyricsTargetLanguagePreference;
 import app.morphe.extension.shared.ui.Dim;
@@ -297,9 +298,8 @@ public final class LyricsViewSupport {
         return a[idx];
     }
 
-    /** Relaxed scrolling only applies on top of spring scrolling. */
     static boolean isRelaxScrollEnabled() {
-        return Settings.LYRICS_SPRING_SCROLL.get() && Settings.LYRICS_RELAX_SCROLL.get();
+        return Settings.LYRICS_SCROLL_ANIMATION.get() == LyricsScrollAnimation.RELAXED;
     }
 
     /** Relaxed scrolling keeps inactive lines full size. */
@@ -458,10 +458,6 @@ public final class LyricsViewSupport {
         return Math.round(textSizeSp * SECTION_TAG_TEXT_SIZE_FACTOR);
     }
 
-    static int scaledPixels(Context context, float factor) {
-        return scaledPixels(context, factor, Settings.LYRICS_TEXT_SIZE.get());
-    }
-
     static int scaledPixels(Context context, float factor, int textSizeSp) {
         return Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP,
                 textSizeSp * factor,
@@ -476,7 +472,7 @@ public final class LyricsViewSupport {
      * Trailing padding that puts the visible ink of a single-line label as far from the right
      * edge as its leading ink sits from the left. A TextView line is measured with the trailing
      * letter-spacing advance and with glyph bearings, so equal numeric paddings leave the text
-     * optically off centre. The caller supplies the measured advance and the paint's ink bounds.
+     * optically off center. The caller supplies the measured advance and the paint's ink bounds.
      */
     static int opticalTrailingPadding(int leadingPx, float advancePx,
                                       int inkLeftPx, int inkRightPx) {
@@ -484,7 +480,7 @@ public final class LyricsViewSupport {
     }
 
     static int sectionDotInset(Context context) {
-        return scaledPixels(context, SECTION_DOT_INSET_FACTOR);
+        return scaledPixels(context, SECTION_DOT_INSET_FACTOR, Settings.LYRICS_TEXT_SIZE.get());
     }
 
     static void fadeDualButtonOut(View button) {

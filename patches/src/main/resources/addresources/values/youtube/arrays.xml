@@ -212,6 +212,16 @@
     </string-array>
 
     <!-- layout.buttons.navigation.navigationBarPatch -->
+    <string-array name="morphe_you_tab_icon_entries">
+        <item>@string/morphe_you_tab_icon_entry_account_picture</item>
+        <item>@string/morphe_you_tab_icon_entry_generic</item>
+        <item>@string/morphe_you_tab_icon_entry_library</item>
+    </string-array>
+    <string-array name="morphe_you_tab_icon_entry_values">
+        <item>ACCOUNT_PICTURE</item>
+        <item>GENERIC</item>
+        <item>LIBRARY</item>
+    </string-array>
     <string-array name="morphe_navigation_bar_style_entries">
         <item>@string/morphe_navigation_bar_style_entry_1</item>
         <item>@string/morphe_navigation_bar_style_entry_2</item>
@@ -503,6 +513,16 @@
     </string-array>
 
     <!-- layout.hide.ambientmode.ambientModePatch -->
+    <string-array name="morphe_disable_ambient_mode_where_entries">
+        <item>@string/morphe_disable_ambient_mode_where_entry_never</item>
+        <item>@string/morphe_disable_ambient_mode_where_entry_fullscreen</item>
+        <item>@string/morphe_disable_ambient_mode_where_entry_always</item>
+    </string-array>
+    <string-array name="morphe_disable_ambient_mode_where_entry_values">
+        <item>NEVER</item>
+        <item>FULLSCREEN</item>
+        <item>ALWAYS</item>
+    </string-array>
     <string-array name="morphe_enhanced_ambient_mode_placement_entries">
         <item>@string/morphe_enhanced_ambient_mode_placement_entry_1</item>
         <item>@string/morphe_enhanced_ambient_mode_placement_entry_2</item>
@@ -525,6 +545,26 @@
     </string-array>
 
     <!-- layout.hide.general.hideLayoutComponentsPatch -->
+    <string-array name="morphe_subscribed_channels_bar_entries">
+        <item>@string/morphe_subscribed_channels_bar_entry_show</item>
+        <item>@string/morphe_subscribed_channels_bar_entry_hide_names</item>
+        <item>@string/morphe_subscribed_channels_bar_entry_hide</item>
+    </string-array>
+    <string-array name="morphe_subscribed_channels_bar_entry_values">
+        <item>SHOW</item>
+        <item>HIDE_NAMES</item>
+        <item>HIDE</item>
+    </string-array>
+    <string-array name="morphe_post_like_dislike_buttons_entries">
+        <item>@string/morphe_post_like_dislike_buttons_entry_show</item>
+        <item>@string/morphe_post_like_dislike_buttons_entry_hide_dislike</item>
+        <item>@string/morphe_post_like_dislike_buttons_entry_hide</item>
+    </string-array>
+    <string-array name="morphe_post_like_dislike_buttons_entry_values">
+        <item>SHOW</item>
+        <item>HIDE_DISLIKE</item>
+        <item>HIDE</item>
+    </string-array>
     <string-array name="morphe_hide_expandable_card_entries">
         <item>@string/morphe_hide_expandable_card_entry_1</item>
         <item>@string/morphe_hide_expandable_card_entry_2</item>
@@ -557,6 +597,18 @@
     </string-array>
 
     <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
+    <string-array name="morphe_ryd_feed_likes_entries">
+        <item>@string/morphe_ryd_feed_likes_entry_off</item>
+        <item>@string/morphe_ryd_feed_likes_entry_count</item>
+        <item>@string/morphe_ryd_feed_likes_entry_percentage</item>
+        <item>@string/morphe_ryd_feed_likes_entry_both</item>
+    </string-array>
+    <string-array name="morphe_ryd_feed_likes_entry_values">
+        <item>OFF</item>
+        <item>COUNT</item>
+        <item>PERCENTAGE</item>
+        <item>BOTH</item>
+    </string-array>
     <string-array name="morphe_ryd_feed_counts_position_entries">
         <item>@string/morphe_ryd_feed_counts_position_entry_1</item>
         <item>@string/morphe_ryd_feed_counts_position_entry_2</item>
@@ -943,6 +995,16 @@
     </string-array>
 
     <!-- video.codecs.disableVideoCodecsPatch -->
+    <string-array name="morphe_hdr_video_entries">
+        <item>@string/morphe_hdr_video_entry_default</item>
+        <item>@string/morphe_hdr_video_entry_disable</item>
+        <item>@string/morphe_hdr_video_entry_force</item>
+    </string-array>
+    <string-array name="morphe_hdr_video_entry_values">
+        <item>DEFAULT</item>
+        <item>DISABLE</item>
+        <item>FORCE</item>
+    </string-array>
     <string-array name="morphe_video_codec_entries">
         <item>@string/morphe_video_codec_entry_default</item>
         <item>@string/morphe_video_codec_entry_vp9</item>
@@ -1416,5 +1478,17 @@
         <item>#00D4E6</item>
         <item>custom</item>
         <item>ambient</item>
+    </string-array>
+
+    <!-- layout.statusbar.hideStatusBarPatch -->
+    <string-array name="morphe_hide_status_bar_mode_entries">
+        <item>@string/morphe_hide_status_bar_mode_entry_never</item>
+        <item>@string/morphe_hide_status_bar_mode_entry_tabletop</item>
+        <item>@string/morphe_hide_status_bar_mode_entry_always</item>
+    </string-array>
+    <string-array name="morphe_hide_status_bar_mode_entry_values">
+        <item>NEVER</item>
+        <item>TABLETOP</item>
+        <item>ALWAYS</item>
     </string-array>
 </resources>

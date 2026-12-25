@@ -46,6 +46,7 @@ import app.morphe.patches.shared.misc.mediasession.addSetMetadataWithSessionHook
 import app.morphe.patches.shared.misc.mediasession.addSetPlaybackStateHook
 import app.morphe.patches.shared.misc.mediasession.mediaSessionHookPatch
 import app.morphe.patches.shared.misc.proto.hookElement
+import app.morphe.patches.shared.misc.settings.preference.EXPLAINED_LIST_PREFERENCE
 import app.morphe.patches.shared.misc.settings.preference.InputType
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
@@ -238,8 +239,7 @@ val lyricsPatch = patch(
                         selectable = true,
                         dependency = "morphe_music_lyrics_word_sync"
                     ),
-                    SwitchPreference("morphe_music_lyrics_spring_scroll", summary = true),
-                    SwitchPreference("morphe_music_lyrics_relax_scroll", summary = true),
+                    ListPreference("morphe_music_lyrics_scroll_animation", tag = EXPLAINED_LIST_PREFERENCE),
                     SwitchPreference("morphe_music_lyrics_gap_dots", summary = true),
                     SwitchPreference("morphe_music_lyrics_focus_spotlight", summary = true),
                     SwitchPreference("morphe_music_lyrics_blur_inactive", summary = true),
@@ -268,8 +268,7 @@ val lyricsPatch = patch(
                         summary = true,
                         tag = "app.morphe.extension.music.settings.preference.LyricsAiPromptPreference"
                     ),
-                    SwitchPreference("morphe_music_lyrics_hide_played", summary = true),
-                    SwitchPreference("morphe_music_lyrics_hide_unplayed", summary = true),
+                    ListPreference("morphe_music_lyrics_hidden_lines"),
                     SwitchPreference("morphe_music_lyrics_hide_info", summary = true)
                 )
             ),

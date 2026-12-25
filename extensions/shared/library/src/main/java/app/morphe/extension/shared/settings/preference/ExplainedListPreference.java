@@ -5,14 +5,12 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.youtube.settings.preference;
+package app.morphe.extension.shared.settings.preference;
 
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
 import android.util.AttributeSet;
-
-import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 
 /**
  * A list preference that shows an explanation below the selected entry.

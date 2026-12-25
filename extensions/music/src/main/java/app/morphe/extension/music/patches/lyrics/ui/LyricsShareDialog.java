@@ -1699,7 +1699,7 @@ final class LyricsShareDialog {
         try {
             colorDialog.show();
         } catch (WindowManager.BadTokenException ex) {
-            Logger.printException(() -> "Failed to show lyrics text colour picker", ex);
+            Logger.printException(() -> "Failed to show lyrics text color picker", ex);
         }
     }
 

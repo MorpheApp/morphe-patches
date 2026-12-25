@@ -14,7 +14,7 @@ import androidx.annotation.Nullable;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.theme.ThemeUtils;
 
-/** Resolves the selected text colour slot into an opaque ARGB colour. */
+/** Resolves the selected text color slot into an opaque ARGB color. */
 final class LyricsTextColor {
 
     static final int DEFAULT_SLOT = 0;
@@ -32,7 +32,7 @@ final class LyricsTextColor {
         return 0xFFFFFFFF;
     }
 
-    /** Slot 1: the album-sampled colour; live text follows the current track's palette. */
+    /** Slot 1: the album-sampled color; live text follows the current track's palette. */
     static int auto() {
         if (!LyricsPaletteCache.hasExtractedPalette()) {
             return readableFallback();
@@ -41,7 +41,7 @@ final class LyricsTextColor {
     }
 
     /**
-     * Before a cover is sampled: the app foreground colour moved a little toward grey, so it
+     * Before a cover is sampled: the app foreground color moved a little toward grey, so it
      * reads on the app background and still differs from the plain white default.
      */
     private static int readableFallback() {

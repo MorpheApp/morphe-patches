@@ -16,8 +16,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
-import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
-import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -40,10 +38,7 @@ val disableVideoCodecsPatch = patch(
 
     execute {
         PreferenceScreen.VIDEO_PICTURE.addPreferences(
-            noTitleUnsortedPreferenceCategory(
-                SwitchPreference("morphe_disable_hdr_video"),
-                SwitchPreference("morphe_force_hdr_video", summary = true),
-            ),
+            ListPreference("morphe_hdr_video"),
             ListPreference(
                 key = "morphe_video_codec",
                 tag = "app.morphe.extension.youtube.settings.preference.VideoCodecListPreference"

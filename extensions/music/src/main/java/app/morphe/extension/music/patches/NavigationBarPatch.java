@@ -55,6 +55,7 @@ import app.morphe.extension.shared.innertube.GuideResponseOuterClass.TextRun;
 import app.morphe.extension.shared.innertube.GuideResponseOuterClass.VideoType;
 import app.morphe.extension.shared.innertube.IconOuterClass.YTIconType;
 import app.morphe.extension.shared.patches.ButtonsOrder;
+import app.morphe.extension.shared.patches.SettingsButtonMode;
 
 @SuppressWarnings("unused")
 public class NavigationBarPatch {
@@ -123,14 +124,15 @@ public class NavigationBarPatch {
      */
     private static final String DOWNLOADS_LABEL_STRING_NAME = "morphe_change_start_page_entry_downloads";
 
-    private static final boolean SHOW_NAVIGATION_BAR_SETTINGS_BUTTON = Settings.SHOW_NAVIGATION_BAR_SETTINGS_BUTTON.get();
+    private static final boolean SHOW_NAVIGATION_BAR_SETTINGS_BUTTON =
+            Settings.NAVIGATION_BAR_SETTINGS_BUTTON.get() != SettingsButtonMode.OFF;
 
     /**
      * If a tap of the Settings button opens the Morphe settings and a long press the YouTube Music settings,
      * or the other way around.
      */
     private static final boolean NAVIGATION_BAR_SETTINGS_BUTTON_TAP_OPENS_MORPHE =
-            Settings.SHOW_NAVIGATION_BAR_SETTINGS_BUTTON_TYPE.get();
+            Settings.NAVIGATION_BAR_SETTINGS_BUTTON.get() == SettingsButtonMode.MORPHE_SETTINGS;
 
     /**
      * Browse id of the Settings button of the navigation bar, which has no page.
@@ -170,14 +172,13 @@ public class NavigationBarPatch {
      * buttons of the navigation bar, and sorts the buttons in the order of the order setting.
      *
      * @param buttonFactory The object that holds the list of navigation buttons. Since 9.50 it
-     *                      also creates the navigation button protos.
+     *                      also creates the proto messages.
      * @param buttons       Proto messages of the navigation buttons.
      */
     public static List<Object> addNavigationButtons(Object buttonFactory, List<Object> buttons) {
         final boolean restoreSamples = Settings.RESTORE_NAVIGATION_BAR_SAMPLES_TAB.get()
                 && !Settings.HIDE_NAVIGATION_BAR_SAMPLES_BUTTON.get();
         final boolean showDownloads = Settings.SHOW_NAVIGATION_BAR_DOWNLOADS_BUTTON.get();
-        final boolean showSettings = SHOW_NAVIGATION_BAR_SETTINGS_BUTTON;
 
         try {
             List<Object> newButtons = new ArrayList<>(buttons);
@@ -188,7 +189,7 @@ public class NavigationBarPatch {
                 newButtons.add(createNavigationButton(buttonFactory, DOWNLOADS_BUTTON_BROWSE_ID,
                         str(DOWNLOADS_LABEL_STRING_NAME), YTIconType.OFFLINE_DOWNLOAD_VALUE));
             }
-            if (showSettings) {
+            if (SHOW_NAVIGATION_BAR_SETTINGS_BUTTON) {
                 newButtons.add(createNavigationButton(buttonFactory, SETTINGS_BUTTON_BROWSE_ID,
                         str(SETTINGS_LABEL_STRING_NAME), YTIconType.SETTINGS_VALUE));
             }
@@ -410,10 +411,11 @@ public class NavigationBarPatch {
     // Toolbar
     //
 
-    private static final boolean SHOW_TOOLBAR_SETTINGS_BUTTON = Settings.SHOW_TOOLBAR_SETTINGS_BUTTON.get();
+    private static final boolean SHOW_TOOLBAR_SETTINGS_BUTTON =
+            Settings.TOOLBAR_SETTINGS_BUTTON.get() != SettingsButtonMode.OFF;
 
     private static final boolean TOOLBAR_SETTINGS_BUTTON_TAP_OPENS_MORPHE =
-            Settings.SHOW_TOOLBAR_SETTINGS_BUTTON_TYPE.get();
+            Settings.TOOLBAR_SETTINGS_BUTTON.get() == SettingsButtonMode.MORPHE_SETTINGS;
 
     /**
      * Menu item of the Settings button of the toolbar, added to the menu resource during patching.

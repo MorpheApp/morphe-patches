@@ -97,9 +97,18 @@ private val hideShortsComponentsResourcePatch = patch {
                 preferences = buildSet {
                     // 20.26 has no horizontal carousels of Shorts.
                     if (is_20_51_or_greater) {
-                        add(SwitchPreference("morphe_disable_shorts_horizontal_swiping"))
+                        add(
+                            switchesDialogPreference(
+                                key = "morphe_disable_shorts_swiping",
+                                preferences = setOf(
+                                    SwitchPreference("morphe_disable_shorts_horizontal_swiping"),
+                                    SwitchPreference("morphe_disable_shorts_vertical_swiping")
+                                )
+                            )
+                        )
+                    } else {
+                        add(SwitchPreference("morphe_disable_shorts_vertical_swiping"))
                     }
-                    add(SwitchPreference("morphe_disable_shorts_vertical_swiping"))
                     add(SwitchPreference("morphe_hide_shorts_live_streams", titleKey = "morphe_hide_live_streams_title"))
                     // 20.26 receives no content type, so posts cannot be found.
                     if (is_20_51_or_greater) {
