@@ -168,6 +168,8 @@ public final class LayoutComponentsFilter extends Filter {
      */
     private static final String COMMUNITY_PAGE_BROWSE_ID = "FEcommunity_page";
 
+    private static final String COMMUNITY_POSTS_SHELF_IDENTIFIER = "post_shelf_slim.e";
+
     public static final int CONTAINER_ID = ResourceUtils.getIdentifier(
             ResourceType.ID, "time_bar_chapter_title_container");
 
@@ -858,7 +860,7 @@ public final class LayoutComponentsFilter extends Filter {
                 "poll_post_root.e",
                 "post_base_wrapper", // may be obsolete and no longer needed.
                 "post_base_wrapper_slim.e",
-                "post_shelf_slim.e",
+                COMMUNITY_POSTS_SHELF_IDENTIFIER,
                 "shared_post_responsive_root.e",
                 "shared_post_root.e",
                 "text_post_responsive_root.e",
@@ -1214,14 +1216,23 @@ public final class LayoutComponentsFilter extends Filter {
         if (isCommunityPostPage()) {
             return false;
         }
-        if (contextInterface.isHomeFeedOrRelatedVideo()) {
-            return Settings.HIDE_COMMUNITY_POSTS_HOME.get();
-        }
-        if (contextInterface.isSubscriptionOrLibrary()) {
-            return Settings.HIDE_COMMUNITY_POSTS_SUBSCRIPTIONS.get();
+        final boolean homeFeedOrRelatedVideo = contextInterface.isHomeFeedOrRelatedVideo();
+        if (homeFeedOrRelatedVideo || contextInterface.isSubscriptionOrLibrary()) {
+            // The context is of the Home feed also in the Subscriptions tab at the top of Home,
+            // and in the Home tab of a channel, so check the page that is shown.
+            final WatchedVideoFilter.Screen screen = WatchedVideoFilter.getCurrentScreen(contextInterface);
+            if (screen == WatchedVideoFilter.Screen.CHANNEL) {
+                return Settings.HIDE_COMMUNITY_POSTS_CHANNEL.get();
+            }
+            return homeFeedOrRelatedVideo && screen != WatchedVideoFilter.Screen.SUBSCRIPTIONS
+                    ? Settings.HIDE_COMMUNITY_POSTS_HOME.get()
+                    : Settings.HIDE_COMMUNITY_POSTS_SUBSCRIPTIONS.get();
         }
 
-        return Settings.HIDE_COMMUNITY_POSTS_CHANNEL.get() && isChannelPage();
+        // The Home tab of a channel has a shelf of posts. The posts of the Posts tab are not in a shelf,
+        // and stay visible as the tab has nothing else to show.
+        return Settings.HIDE_COMMUNITY_POSTS_CHANNEL.get() && isChannelPage()
+                && Utils.startsWith(contextInterface.patch_getIdentifier(), COMMUNITY_POSTS_SHELF_IDENTIFIER);
     }
 
     /**
