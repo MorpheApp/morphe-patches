@@ -5,6 +5,7 @@
  * https://github.com/MorpheApp/morphe-patches/pull/5145
  * https://github.com/MorpheApp/morphe-patches/pull/3481
  * https://github.com/MorpheApp/morphe-patches/pull/6189
+ * https://github.com/MorpheApp/morphe-patches/pull/7036
  *
  * Original hard forked code:
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
@@ -227,6 +228,32 @@ fun microGSupportPatch(
                         "const-string v$packageNameRegister, \"$fromPackageName\""
                     )
                 }
+            }
+        }
+
+        // Both clients must use the same version, otherwise each one discards the token of the other.
+        arrayOf("FirebaseMessaging", "FirebaseInstanceId").forEach { client ->
+            FirebaseSaveTokenFingerprint(client).let {
+                val putVersion = it.instructionMatches[1]
+                val versionRegister = putVersion.instruction.registersUsed[2]
+                it.method.addInstructions(
+                    putVersion.index,
+                    """
+                        invoke-static { v$versionRegister }, $EXTENSION_CLASS->getPushTokenVersion(Ljava/lang/String;)Ljava/lang/String;
+                        move-result-object v$versionRegister
+                    """
+                )
+            }
+
+            val tokenClass = FirebaseLoadTokenFingerprint(client).method.returnType
+            FirebaseTokenVersionCheckFingerprint(tokenClass).matchAll().forEach {
+                val compareVersion = it.instructionMatches.last()
+                val (appVersionRegister, cachedVersionRegister) = compareVersion.instruction.registersUsed
+                it.method.replaceInstruction(
+                    compareVersion.index,
+                    "invoke-static { v$appVersionRegister, v$cachedVersionRegister }, " +
+                            "$EXTENSION_CLASS->isPushTokenVersionCurrent(Ljava/lang/String;Ljava/lang/String;)Z"
+                )
             }
         }
 
