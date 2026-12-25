@@ -17,10 +17,16 @@ import android.view.View;
 import androidx.annotation.Nullable;
 
 import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Map;
+import java.util.WeakHashMap;
 
 import app.morphe.extension.music.patches.SoundFxEngine;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 
 @SuppressWarnings("unused")
 public final class CastingPatch {
@@ -29,6 +35,11 @@ public final class CastingPatch {
      * Set while the Google Cast entry of the speaker sheet clicks the Cast button.
      */
     private static boolean openingCastDialog;
+
+    /**
+     * The Cast buttons of the app, which can also be created off the main thread.
+     */
+    private static final Map<View, Boolean> castButtons = Collections.synchronizedMap(new WeakHashMap<>());
 
     private CastingPatch() {
     }
@@ -60,6 +71,49 @@ public final class CastingPatch {
             Logger.printException(() -> "onCastButtonClick failure", ex);
             return false;
         }
+    }
+
+    /**
+     * Injection point.
+     */
+    public static void onCreateCastButtonState(View castButton) {
+        if (!Settings.CASTING.get()) {
+            return;
+        }
+
+        try {
+            castButtons.put(castButton, Boolean.TRUE);
+        } catch (Exception ex) {
+            Logger.printException(() -> "onCreateCastButtonState failure", ex);
+        }
+    }
+
+    /**
+     * Injection point. The Cast icon is shown filled for the checked state, which the button only has
+     * while the app itself is connected to a Cast device.
+     */
+    public static int[] getCastButtonState(int[] state) {
+        try {
+            if (!Settings.CASTING.get() || !SpeakerManager.isConnected()) {
+                return state;
+            }
+            int[] checkedState = Arrays.copyOf(state, state.length + 1);
+            // Unused elements at the end are 0, which ends the state.
+            System.arraycopy(state, 0, checkedState, 1, state.length);
+            checkedState[0] = android.R.attr.state_checked;
+            return checkedState;
+        } catch (Exception ex) {
+            Logger.printException(() -> "getCastButtonState failure", ex);
+            return state;
+        }
+    }
+
+    static void refreshCastButtons() {
+        Utils.runOnMainThread(() -> {
+            for (View castButton : new ArrayList<>(castButtons.keySet())) {
+                castButton.refreshDrawableState();
+            }
+        });
     }
 
     /**

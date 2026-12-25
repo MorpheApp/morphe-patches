@@ -415,6 +415,35 @@
         <item>CUSTOM</item>
     </string-array>
 
+    <!-- interaction.casting.castingPatch -->
+    <string-array name="morphe_music_casting_track_change_entry_values">
+        <item>QUEUE</item>
+        <item>LOAD</item>
+        <item>CONTINUOUS</item>
+    </string-array>
+    <string-array name="morphe_music_casting_upnp_track_change_entries">
+        <item>@string/morphe_music_casting_track_change_entry_queue</item>
+        <item>@string/morphe_music_casting_track_change_entry_load</item>
+        <item>@string/morphe_music_casting_upnp_track_change_entry_continuous</item>
+    </string-array>
+    <string-array name="morphe_music_casting_cast_track_change_entries">
+        <item>@string/morphe_music_casting_track_change_entry_queue</item>
+        <item>@string/morphe_music_casting_track_change_entry_load</item>
+        <item>@string/morphe_music_casting_cast_track_change_entry_continuous</item>
+    </string-array>
+    <string-array name="morphe_music_casting_track_start_correction_entries">
+        <item>@string/morphe_music_casting_track_start_correction_entry_0</item>
+        <item>@string/morphe_music_casting_track_start_correction_entry_250</item>
+        <item>@string/morphe_music_casting_track_start_correction_entry_500</item>
+        <item>@string/morphe_music_casting_track_start_correction_entry_1000</item>
+    </string-array>
+    <string-array name="morphe_music_casting_track_start_correction_entry_values">
+        <item>0</item>
+        <item>250</item>
+        <item>500</item>
+        <item>1000</item>
+    </string-array>
+
     <!-- interaction.downloads.smartDownloadsPatch -->
     <string-array name="morphe_music_smart_downloads_play_threshold_entries">
         <item>@string/morphe_music_smart_downloads_play_threshold_entry_3</item>

@@ -14,6 +14,7 @@ import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.string
+import app.morphe.patches.music.layout.buttons.navigation.MediaRouteButtonFingerprint
 import com.android.tools.smali.dexlib2.Opcode
 
 private object MediaRouteButtonControllerFingerprint : Fingerprint(
@@ -46,6 +47,16 @@ internal object MediaRouteButtonControllerUpdateFingerprint : Fingerprint(
             location = MatchAfterImmediately()
         )
     )
+)
+
+/**
+ * Adds the connection state to the drawable state of a Cast button.
+ */
+internal object CastButtonDrawableStateFingerprint : Fingerprint(
+    classFingerprint = MediaRouteButtonFingerprint,
+    name = "onCreateDrawableState",
+    returnType = "[I",
+    parameters = listOf("I")
 )
 
 /**
