@@ -202,10 +202,16 @@ message VideoWithContextData {
     bytes onTap = 4;
     bytes menuOnTap = 5;
     bytes inlinePlayback = 6; // Commands that start and stop the inline playback (feed autoplay).
+    VideoWithContextStyle style = 7;
     bool compact = 22; // Thumbnail beside the title, such as the videos of the playlists and the rows of the library.
     bytes attachment = 43; // Content below the video, such as the description and the 'Buy or rent' button of the movies.
     int32 collectionStack = 38; // Draws a stack behind the thumbnail of the playlists and the mixes.
     bool horizontal = 57; // Thumbnail beside the title and the metadata, such as the search results on tablets.
+}
+
+message VideoWithContextStyle {
+    // Draws the decorated avatar of the video. Without it, only the plain avatar is drawn.
+    bool showDecoratedAvatar = 5;
 }
 
 message VideoData {
@@ -588,6 +594,8 @@ message LockupImage {
 }
 
 message AvatarStackViewModel {
+    repeated AvatarViewModelHolder avatars = 1;
+    RendererContext rendererContext = 997;
 }
 
 message DecoratedAvatarViewModel {
