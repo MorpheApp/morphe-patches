@@ -41,6 +41,7 @@ private const val EXPLAINED_LIST_PREFERENCE =
     "app.morphe.extension.youtube.settings.preference.ExplainedListPreference"
 private const val EXTENSION_SERVICE = "app.morphe.extension.youtube.cast.CastAdFreeService"
 private const val LOCAL_NETWORK_PERMISSION = "android.permission.ACCESS_LOCAL_NETWORK"
+private const val MEDIA_ROUTE_PROVIDER_ACTION = "android.media.MediaRoute2ProviderService"
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/youtube/patches/CastingPatch;"
 private const val EXTENSION_LOUNGE_CLASS = "Lapp/morphe/extension/youtube/cast/CastMenuLounge;"
@@ -174,6 +175,17 @@ val castingPatch = patch(
                 setAttribute("android:exported", "false")
                 setAttribute("android:foregroundServiceType", "mediaPlayback")
             }
+
+            // YouTube 21.35 - 21.43 offer their Cast devices to the whole system, and Android starts YouTube
+            // every time another app plays media. Newer versions declare that only YouTube itself uses
+            // the service. The service stays declared, because the app turns it on and off.
+            manifest.elements("intent-filter").filter { filter ->
+                filter.elements("action").any {
+                    it.attribute("android:name") == MEDIA_ROUTE_PROVIDER_ACTION
+                } && filter.elements("category").none {
+                    it.attribute("android:name") == "$MEDIA_ROUTE_PROVIDER_ACTION.SELF_SCAN_ONLY"
+                }
+            }.toList().forEach { it.remove() }
         }
 
         // The Cast devices are listed in the app's own Cast menu, and their sessions connect to a fake lounge
