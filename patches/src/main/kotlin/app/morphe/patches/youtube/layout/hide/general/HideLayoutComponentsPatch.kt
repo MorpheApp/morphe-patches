@@ -272,7 +272,7 @@ val hideLayoutComponentsPatch = patch(
                 NonInteractivePreference(
                     "morphe_hide_comments_carousel_filter_strings",
                     summaryKey = null,
-                    tag = "app.morphe.extension.youtube.settings.preference.FilterNamesPreference",
+                    tag = "app.morphe.extension.youtube.settings.preference.FilterPartialNamesPreference",
                     selectable = true
                 )
             ),
@@ -514,7 +514,7 @@ val hideLayoutComponentsPatch = patch(
                 NonInteractivePreference(
                     "morphe_hide_account_menu_filter_strings",
                     summaryKey = null,
-                    tag = "app.morphe.extension.youtube.settings.preference.FilterNamesPreference",
+                    tag = "app.morphe.extension.youtube.settings.preference.FilterPartialNamesPreference",
                     selectable = true
                 ),
                 switchesDialogPreference(

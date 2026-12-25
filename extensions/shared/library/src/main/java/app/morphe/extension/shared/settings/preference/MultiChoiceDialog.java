@@ -206,8 +206,6 @@ public final class MultiChoiceDialog {
     private final Adapter adapter = new Adapter();
     private final CustomDialog customDialog;
     private final ListView list;
-    @Nullable
-    private final EditText search;
     private String query = "";
 
     private MultiChoiceDialog(Builder builder) {
@@ -242,10 +240,8 @@ public final class MultiChoiceDialog {
             dialog.addContent(view);
         }
 
-        if (builder.searchHint == null) {
-            search = null;
-        } else {
-            search = CustomDialog.createSearchBar(context, builder.searchHint.toString(), text -> {
+        if (builder.searchHint != null) {
+            EditText search = CustomDialog.createSearchBar(context, builder.searchHint.toString(), text -> {
                 query = text.trim().toLowerCase(Locale.ROOT);
                 refresh();
             });
@@ -288,10 +284,11 @@ public final class MultiChoiceDialog {
     }
 
     private void hideKeyboard() {
-        if (search == null) return;
+        // The search box, or a text field of the content above it.
+        if (!(customDialog.getDialog().getCurrentFocus() instanceof EditText field)) return;
         InputMethodManager manager = context.getSystemService(InputMethodManager.class);
-        if (manager != null) manager.hideSoftInputFromWindow(search.getWindowToken(), 0);
-        search.clearFocus();
+        if (manager != null) manager.hideSoftInputFromWindow(field.getWindowToken(), 0);
+        field.clearFocus();
     }
 
     private void toggle(Row row) {

@@ -38,7 +38,6 @@ import com.google.protobuf.InvalidProtocolBufferException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Locale;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import app.morphe.extension.shared.Logger;
@@ -56,6 +55,7 @@ import app.morphe.extension.shared.patches.components.FilterGroup.FilterGroupRes
 import app.morphe.extension.shared.patches.components.LithoFilterPatch;
 import app.morphe.extension.shared.patches.components.RenderNextFilterPatch;
 import app.morphe.extension.shared.patches.components.StringFilterGroup;
+import app.morphe.extension.shared.utils.StringLists;
 import app.morphe.extension.youtube.innertube.ElementTexts;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.Element;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ElementModel;
@@ -1786,19 +1786,7 @@ public final class LayoutComponentsFilter extends Filter {
         try {
             if (!Settings.HIDE_ACCOUNT_MENU.get() || menuTitleCharSequence == null) return;
             accountMenuNames.add(menuTitleCharSequence);
-            if (accountMenuFilterStrings.isEmpty()) return;
-
-            String menuTitleString = menuTitleCharSequence.toString();
-
-            boolean matches = false;
-            String menuTitleLower = menuTitleString.toLowerCase(Locale.ROOT);
-            for (String filter : accountMenuFilterStrings) {
-                if (menuTitleLower.contains(filter.toLowerCase(Locale.ROOT))) {
-                    matches = true;
-                    break;
-                }
-            }
-            if (!matches) return;
+            if (!StringLists.containsAnyIgnoreCase(menuTitleCharSequence.toString(), accountMenuFilterStrings)) return;
 
             // Not all versions have the same depth. So perform a scan
             // along all available depths, to find the right one.

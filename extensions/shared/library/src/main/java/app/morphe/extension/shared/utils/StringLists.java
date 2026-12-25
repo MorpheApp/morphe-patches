@@ -9,6 +9,7 @@ package app.morphe.extension.shared.utils;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public final class StringLists {
 
@@ -28,5 +29,18 @@ public final class StringLists {
             }
         }
         return items;
+    }
+
+    /**
+     * @return If the text contains any of the parts, ignoring case.
+     */
+    public static boolean containsAnyIgnoreCase(String text, List<String> parts) {
+        String lowerCaseText = text.toLowerCase(Locale.ROOT);
+        for (String part : parts) {
+            if (lowerCaseText.contains(part.toLowerCase(Locale.ROOT))) {
+                return true;
+            }
+        }
+        return false;
     }
 }
