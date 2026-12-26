@@ -510,8 +510,7 @@ private fun hookQueuePayload(type: String, field: FieldReference) {
         QUEUE_ROW, "patch_setPlaylistPayload", parseProto(payload.type) + """
             check-cast v0, ${payload.type}
             invoke-virtual { p0, v0 }, $update
-            const/4 v0, 0x1
-            return v0
+            return-void
         """
     )
 }

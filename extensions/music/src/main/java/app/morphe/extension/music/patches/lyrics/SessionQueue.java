@@ -15,8 +15,8 @@ import androidx.annotation.Nullable;
 import java.util.List;
 
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
-import app.morphe.extension.music.patches.lyrics.session.LockScreenLyrics;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.patches.MediaSessionPatch;
 
 /**
  * Reads the track that plays after a given one from the queue the app published to its own
@@ -62,7 +62,7 @@ final class SessionQueue {
 
     private static List<MediaSession.QueueItem> queueItems() {
         try {
-            MediaSession session = LockScreenLyrics.mediaSession();
+            MediaSession session = MediaSessionPatch.getSession();
             if (session == null) return List.of();
             List<MediaSession.QueueItem> items = session.getController().getQueue();
             if (items == null || items.isEmpty()) {

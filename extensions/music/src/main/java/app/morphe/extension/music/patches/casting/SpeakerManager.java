@@ -42,6 +42,7 @@ import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.cast.StreamingLocks;
+import app.morphe.extension.shared.patches.MediaSessionPatch;
 
 /**
  * The connection to a speaker.
@@ -319,10 +320,7 @@ final class SpeakerManager {
      */
     private static void onSpeakerTakenOver(Speaker device) {
         stopStreaming(device);
-        MediaSession session = mediaSession;
-        if (session != null) {
-            session.getController().getTransportControls().pause();
-        }
+        MediaSessionPatch.pause();
         restorePhone();
     }
 
@@ -658,11 +656,12 @@ final class SpeakerManager {
         playbackState = state;
         if (previous != null && !isAt(state, previous)) {
             final long now = SystemClock.elapsedRealtime();
-            final long position = getPosition(previous, state.getLastPositionUpdateTime());
+            long position = getPosition(previous, state.getLastPositionUpdateTime());
             // The position can jump back and forth around a track change.
-            positionBeforeJump = now - positionJumpTime < POSITION_JUMP_MILLIS
-                    ? Math.max(positionBeforeJump, position)
-                    : position;
+            if (now - positionJumpTime < POSITION_JUMP_MILLIS) {
+                position = Math.max(position, positionBeforeJump);
+            }
+            positionBeforeJump = position;
             positionJumpTime = now;
         }
         Speaker device = activeDevice;

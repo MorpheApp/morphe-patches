@@ -10,7 +10,6 @@ package app.morphe.patches.youtube.interaction.keyboard
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patches.shared.misc.mediasession.addSetMetadataWithSessionHook
 import app.morphe.patches.shared.misc.mediasession.mediaSessionHookPatch
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
@@ -87,11 +86,6 @@ val keyboardShortcutsPatch = patch(
                 :not_used
                 nop
             """
-        )
-
-        // Play and pause use the media session.
-        addSetMetadataWithSessionHook(
-            "$EXTENSION_CLASS->onSetMetadata(Landroid/media/session/MediaSession;Landroid/media/MediaMetadata;)V"
         )
 
         PlayerControlsShowFingerprint.method.addInstructions(

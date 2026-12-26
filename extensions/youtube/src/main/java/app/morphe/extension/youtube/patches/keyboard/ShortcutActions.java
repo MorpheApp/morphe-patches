@@ -7,13 +7,14 @@
 
 package app.morphe.extension.youtube.patches.keyboard;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.graphics.Rect;
 import android.media.AudioManager;
 import android.media.session.MediaController;
-import android.media.session.MediaSession;
 import android.media.session.PlaybackState;
 import android.os.SystemClock;
+import android.text.TextUtils;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
@@ -21,11 +22,10 @@ import android.view.ViewGroup;
 
 import androidx.annotation.Nullable;
 
-import java.lang.ref.WeakReference;
-
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.MediaSessionPatch;
 import app.morphe.extension.youtube.patches.MinimalMiniplayerPatch;
 import app.morphe.extension.youtube.patches.OpenVideosFullscreenHookPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
@@ -67,19 +67,11 @@ final class ShortcutActions {
     private static final int PLAYER_OVERLAYS_ID
             = ResourceUtils.getIdIdentifier("player_overlays");
 
-    private static WeakReference<MediaSession> mediaSessionRef = new WeakReference<>(null);
-
     private static boolean holdSpeedActive;
     private static float speedBeforeHold;
     private static float heldSpeed;
 
     private ShortcutActions() {
-    }
-
-    static void setMediaSession(MediaSession session) {
-        if (mediaSessionRef.get() != session) {
-            mediaSessionRef = new WeakReference<>(session);
-        }
     }
 
     /**
@@ -94,7 +86,7 @@ final class ShortcutActions {
      * Hides the controls when the key is pressed, as the player can show them before the release.
      */
     static boolean prepareTogglePlayPause() {
-        if (mediaSessionRef.get() == null) {
+        if (MediaSessionPatch.getSession() == null) {
             Logger.printDebug(() -> "Cannot change playback, media session is null");
             return false;
         }
@@ -113,33 +105,20 @@ final class ShortcutActions {
     }
 
     private static void setPlaying(boolean play) {
-        MediaSession session = mediaSessionRef.get();
-        if (session == null) {
-            return;
-        }
-
-        MediaController.TransportControls controls = session.getController().getTransportControls();
         if (play) {
-            controls.play();
+            MediaSessionPatch.play();
         } else {
-            controls.pause();
+            MediaSessionPatch.pause();
         }
     }
 
     private static boolean isPlaying() {
         // VideoState is not set until the player controls are shown for the first time.
-        MediaSession session = mediaSessionRef.get();
-        PlaybackState state = session == null ? null : session.getController().getPlaybackState();
-        if (state != null) {
-            switch (state.getState()) {
-                case PlaybackState.STATE_PLAYING, PlaybackState.STATE_BUFFERING -> {
-                    return true;
-                }
-                case PlaybackState.STATE_PAUSED, PlaybackState.STATE_STOPPED -> {
-                    return false;
-                }
-            }
-        }
+        MediaController controller = MediaSessionPatch.getController();
+        PlaybackState state = controller == null ? null : controller.getPlaybackState();
+        if (MediaSessionPatch.isPlaying(state)) return true;
+        if (state != null && (state.getState() == PlaybackState.STATE_PAUSED
+                || state.getState() == PlaybackState.STATE_STOPPED)) return false;
 
         return VideoState.getCurrent() == VideoState.PLAYING;
     }
@@ -264,6 +243,7 @@ final class ShortcutActions {
         }
     }
 
+    @SuppressWarnings("deprecation")
     static boolean toggleMiniplayer(Activity activity) {
         return switch (PlayerType.getCurrent()) {
             case WATCH_WHILE_MINIMIZED -> expandMiniplayer(activity);
@@ -302,13 +282,13 @@ final class ShortcutActions {
         // The ids of the toolbar buttons depend on the order the buttons are created in.
         String description = ResourceUtils.getString("menu_search");
         return clickView(findView(activity, view -> isClickable(view)
-                && view.getContentDescription() != null
-                && description.contentEquals(view.getContentDescription())));
+                && TextUtils.equals(description, view.getContentDescription())));
     }
 
     /**
      * Reloads the feed the same as pulling it down.
      */
+    @SuppressLint("InlinedApi")
     static boolean refreshFeed(Activity activity) {
         // The layout has no id. Feeds of other tabs can also be in the window, but are not shown.
         View feed = findView(activity, view ->

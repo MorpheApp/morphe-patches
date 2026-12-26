@@ -240,8 +240,6 @@ Export folder: %s"</string>
     <string name="morphe_music_crossfade_screen_title">Crossfade</string>
     <string name="morphe_music_crossfade_screen_summary">Smoothly blend tracks into each other</string>
     <string name="morphe_music_crossfade_enabled_title">Enable crossfade</string>
-    <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-    <string name="morphe_music_crossfade_enabled_summary_unavailable">To use crossfade, change the \'Spoof video streams\' \'Default client\' to \'TV Simply\' or \'visionOS\'</string>
     <string name="morphe_music_crossfade_curve_title">Fade curve</string>
     <string name="morphe_music_crossfade_curve_entry_equal_power">Equal power</string>
     <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">Subtle hold</string>
@@ -264,9 +262,6 @@ Export folder: %s"</string>
     <string name="morphe_music_crossfade_paused_toast">Crossfade paused for this session</string>
     <string name="morphe_music_crossfade_resumed_toast">Crossfade resumed</string>
     <string name="morphe_music_crossfade_video_mode_disabled_toast">Video mode is not available while crossfade is enabled</string>
-    <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-    <string name="morphe_music_crossfade_visionos_toast">Crossfade does not work with \'visionOS\'. Change the \'Spoof video streams\' \'Default client\' to \'TV Simply\'</string>
-    <string name="morphe_music_crossfade_spoof_client_toast">Crossfade does not work with this spoof stream client</string>
     <string name="morphe_music_crossfade_cast_unstable_toast">Crossfade is off while casting</string>
     <string name="morphe_music_crossfade_about_how_title">How it works</string>
     <string name="morphe_music_crossfade_about_how_summary">"Crossfade overlaps the end of one song with the start of the next, using your duration and curve
@@ -1409,14 +1404,6 @@ Lyrics come from third-party services that are not affiliated with, sponsored, o
     <string name="morphe_music_crossfade_pause_fade_duration_title">Pause and resume fade duration</string>
     <string name="morphe_music_crossfade_resume_fade_title">Fade in on resume</string>
     <string name="morphe_music_crossfade_seek_duration_title">Seek crossfade duration</string>
-    <string name="morphe_music_crossfade_setup_dialog_message">"Crossfade plays two songs at once, which the current streaming cannot do. It needs \'Spoof video streams\' turned on with the \'TV Simply\' client.
-
-Turning crossfade on changes these settings for you. The app restarts when you leave the settings."</string>
-    <string name="morphe_music_crossfade_setup_dialog_confirm">Turn on</string>
-    <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-    <string name="morphe_music_crossfade_setup_dialog_microg">\'Morphe MicroG stream spoofing\' will be turned off</string>
-    <string name="morphe_music_crossfade_setup_dialog_title">Set up crossfade</string>
-    <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade needs the \'Spoof video streams\' patch. Patch the app again with it included</string>
 
     <!-- misc.musiclinks.openMusicLinksPatch -->
     <!-- Name of the share target in the system share sheet. -->

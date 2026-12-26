@@ -281,7 +281,6 @@ public class CrossfadePauseFadeTest {
 
     @Test
     public void pauseFadeWorksWhileCrossfadeItselfIsOff() {
-        // Crossfade needs a spoof client without SABR, the pause fade does not.
         assertFalse((boolean) get("CROSSFADE_ENABLED"));
 
         rig.medialib.pause(REASON_GENERIC_PAUSE);

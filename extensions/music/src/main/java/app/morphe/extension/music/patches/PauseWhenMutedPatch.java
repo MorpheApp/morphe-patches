@@ -13,22 +13,19 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.database.ContentObserver;
 import android.media.AudioManager;
-import android.media.MediaMetadata;
 import android.media.session.MediaController;
-import android.media.session.MediaSession;
 import android.media.session.PlaybackState;
 import android.os.Handler;
 import android.os.HandlerThread;
 
-import androidx.annotation.Nullable;
-
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.MediaSessionPatch;
 
 /**
  * Pauses playback when the media volume is muted, and resumes it when the volume is raised again.
- *
+ * <p>
  * The volume is watched with the broadcasts the audio service sends, and with a settings observer
  * as a fallback. Both run on a dedicated thread, because callbacks posted to the main thread can
  * be delayed a lot while the app is in the background.
@@ -51,10 +48,6 @@ public final class PauseWhenMutedPatch {
      * Guarded by the class lock.
      */
     private static boolean listening;
-    @Nullable
-    private static volatile MediaSession mediaSession;
-    @Nullable
-    private static volatile MediaController mediaController;
     /**
      * Only changed on the listener thread, after it is set before the listeners are registered.
      */
@@ -69,27 +62,16 @@ public final class PauseWhenMutedPatch {
     }
 
     /**
-     * Injection point. Called right before YouTube Music runs {@code MediaSession.setMetadata}.
-     */
-    public static void onSetMetadata(MediaSession session, MediaMetadata metadata) {
-        if (!ENABLED) return;
-
-        try {
-            if (session == mediaSession) return;
-            mediaSession = session;
-            mediaController = session.getController();
-
-            startListening();
-        } catch (Exception ex) {
-            Logger.printException(() -> "onSetMetadata failure", ex);
-        }
-    }
-
-    /**
      * Injection point. Called right before YouTube Music runs {@code MediaSession.setPlaybackState}.
      */
     public static void onSetPlaybackState(PlaybackState state) {
         if (!ENABLED || state == null) return;
+
+        try {
+            startListening();
+        } catch (Exception ex) {
+            Logger.printException(() -> "startListening failure", ex);
+        }
 
         int playbackState = state.getState();
         if (playbackState == PlaybackState.STATE_PLAYING
@@ -151,15 +133,18 @@ public final class PauseWhenMutedPatch {
      */
     private static void onVolumeChanged(AudioManager manager) {
         try {
-            MediaController controller = mediaController;
-            if (controller == null) return;
-
+            // Kept up to date even without a session, as the volume can change before the first song.
             boolean nowMuted = isMuted(manager);
             if (nowMuted == muted) return;
             muted = nowMuted;
 
+            MediaController controller = MediaSessionPatch.getController();
+            if (controller == null) return;
+
             // The media volume of the phone does not reach remote playback, such as a speaker.
             MediaController.PlaybackInfo info = controller.getPlaybackInfo();
+            // Older Android versions can return null.
+            // noinspection ConstantValue
             if (info != null && info.getPlaybackType() == MediaController.PlaybackInfo.PLAYBACK_TYPE_REMOTE) return;
 
             PlaybackState state = controller.getPlaybackState();
