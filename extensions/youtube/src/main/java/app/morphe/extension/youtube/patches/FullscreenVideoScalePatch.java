@@ -110,6 +110,8 @@ public class FullscreenVideoScalePatch {
     }
 
     public static final class AutomaticAlignmentAvailability implements Setting.Availability {
+        public static final int DEFAULT_OFFSET = CutoutAlignment.defaultOffset(Build.MANUFACTURER, Build.MODEL);
+
         @Override
         public boolean isAvailable() {
             return Settings.FULLSCREEN_VIDEO_ALIGNMENT.isAvailable()
@@ -351,7 +353,9 @@ public class FullscreenVideoScalePatch {
                 Settings.FULLSCREEN_VIDEO_ALIGNMENT_HINT_SHOWN.save(true);
                 Utils.showToastLong(str("morphe_fullscreen_video_alignment_no_cutout"));
             }
-            return CutoutAlignment.fallback(pixels, rotation, root.getWidth(), root.getHeight(), space);
+            final int offset = CutoutAlignment.effectiveOffset(pixels, AutomaticAlignmentAvailability.DEFAULT_OFFSET,
+                    display.getDisplayId(), root.getWidth(), root.getHeight());
+            return CutoutAlignment.fallback(offset, rotation, root.getWidth(), root.getHeight(), space);
         }
         // Map the same fitted rectangle used by captions, before applying any translation.
         final float x = centerX - view.getWidth() * scale / 2f;

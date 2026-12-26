@@ -8,12 +8,31 @@
 package app.morphe.extension.youtube.patches;
 
 import android.graphics.Rect;
+import android.view.Display;
 import android.view.Surface;
+
+import androidx.annotation.Nullable;
 
 import java.util.List;
 
 final class CutoutAlignment {
+    private static final int FOLD8_ULTRA_OFFSET = 185;
+
     private CutoutAlignment() {
+    }
+
+    static int defaultOffset(@Nullable String manufacturer, @Nullable String model) {
+        return "samsung".equalsIgnoreCase(manufacturer) && model != null && model.startsWith("SM-F976")
+                ? FOLD8_ULTRA_OFFSET : 0;
+    }
+
+    // The Fold8 Ultra preset was measured on the unfolded display at its native resolution.
+    static int effectiveOffset(int pixels, int preset, int displayId, int width, int height) {
+        if (preset == FOLD8_ULTRA_OFFSET && pixels == preset
+                && (displayId != Display.DEFAULT_DISPLAY || width != 2504 || height != 2256)) {
+            return 0;
+        }
+        return pixels;
     }
 
     static float fallback(int pixels, int rotation, int width, int height, float space) {

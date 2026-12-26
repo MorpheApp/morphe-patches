@@ -18,6 +18,31 @@ import java.util.List;
 
 public class CutoutAlignmentTest {
     @Test
+    public void onlyFold8UltraVariantsGetThePreset() {
+        assertEquals(185, CutoutAlignment.defaultOffset("samsung", "SM-F976B"));
+        assertEquals(185, CutoutAlignment.defaultOffset("Samsung", "SM-F976U1"));
+        assertEquals(0, CutoutAlignment.defaultOffset("samsung", "SM-F971U"));
+        assertEquals(0, CutoutAlignment.defaultOffset("samsung", "SM-F966B"));
+        assertEquals(0, CutoutAlignment.defaultOffset("other", "SM-F976B"));
+        assertEquals(0, CutoutAlignment.defaultOffset(null, null));
+    }
+
+    @Test
+    public void presetOnlyAppliesToTheUnfoldedLandscapeWindow() {
+        assertEquals(185, CutoutAlignment.effectiveOffset(185, 185, 0, 2504, 2256));
+        assertEquals(0, CutoutAlignment.effectiveOffset(185, 185, 0, 2520, 1080));
+        assertEquals(0, CutoutAlignment.effectiveOffset(185, 185, 0, 2256, 2504));
+        assertEquals(0, CutoutAlignment.effectiveOffset(185, 185, 1, 2504, 2256));
+    }
+
+    @Test
+    public void manualOverridesAndOtherDevicesKeepTheirValues() {
+        assertEquals(0, CutoutAlignment.effectiveOffset(0, 185, 0, 2504, 2256));
+        assertEquals(-120, CutoutAlignment.effectiveOffset(-120, 185, 0, 2504, 2256));
+        assertEquals(185, CutoutAlignment.effectiveOffset(185, 0, 0, 1920, 1080));
+    }
+
+    @Test
     public void fallbackFollowsTheFoldThroughAHalfTurn() {
         assertEquals(185, CutoutAlignment.fallback(185, Surface.ROTATION_90, 2504, 2256, 424), 0);
         assertEquals(-185, CutoutAlignment.fallback(185, Surface.ROTATION_270, 2504, 2256, 424), 0);
