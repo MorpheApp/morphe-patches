@@ -599,8 +599,8 @@ public final class InAppDownloadsPatch extends BaseInAppDownloadsPatch {
      */
     public interface OfflinePlaybackWorker {
         /**
-         * Sets the start time of a saved video played from Downloads
-         * to the position saved in its Downloads entry.
+         * Sets the start time of a saved video played from Downloads, or from a playlist saved
+         * in Downloads, to the position saved in its Downloads entry.
          *
          * @param descriptor     Playback start descriptor.
          * @param playerResponse Player response model of the saved video.
