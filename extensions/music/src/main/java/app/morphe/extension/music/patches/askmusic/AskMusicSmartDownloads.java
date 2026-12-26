@@ -2,7 +2,7 @@
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/7079
  *
- * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
  */
 
 package app.morphe.extension.music.patches.askmusic;
@@ -17,6 +17,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -33,29 +34,27 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.OfflineVideoExporter;
 
 /**
- * Lets the AI of Ask Music read Smart downloads state/listening tiers and control it.
+ * Lets Ask Music read Smart downloads state, search local history, and run safe download/pin actions.
  */
 final class AskMusicSmartDownloads {
 
-    private static final int MAX_DOWNLOADED = 30;
-    private static final int MAX_LIST = 10;
+    private static final int MAX_DOWNLOADED = 20;
+    private static final int MAX_LIST = 15;
+    private static final int MAX_MATCHES = 10;
     private static final int MAX_ARTISTS = 5;
     private static final long BYTES_PER_MB = 1024L * 1024L;
     private static final String ACTION_RESUME = "resume";
 
     private static final String PROMPT = """
-            Also add "smartDownloads": {"action": "none", "videoId": ""} to the JSON object. \
-            action is "download" (the picked song or Playing now), "download_all" (all songs of tracks), \
-            "pin", "unpin" or "pause", only when the user asks, or else "none". \
-            videoId is empty for the picked song or Playing now, or else the exact [id] of a song below. \
-            You cannot remove downloads. Never guess downloaded/played/opened songs from Playing now; \
-            use only [downloaded=yes] tags and the exact lists below.
+            Also add "smartDownloads": {"action": "none", "videoId": ""} to JSON. \
+            action: "download" (picked/Playing now), "download_all", "pin", "unpin", "pause", or "none". \
+            videoId: empty for picked/Playing now, else exact [id] below. Never remove downloads. \
+            Never guess from Playing now; use only [downloaded=yes] tags and the exact lists below.
             """;
 
     private static final String PROMPT_TURNED_OFF = """
-            Also add "smartDownloads": {"action": "none"} to the JSON object. Smart downloads is turned off, \
-            so you cannot download songs, and do not know which ones are downloaded. \
-            action is "resume" only when the user asks to turn on Smart downloads.
+            Also add "smartDownloads": {"action": "none"} to JSON. Smart downloads is off; \
+            action is "resume" only if user asks to turn it on.
             """;
 
     private AskMusicSmartDownloads() {}
@@ -66,26 +65,45 @@ final class AskMusicSmartDownloads {
 
     static String getTag(String videoId) {
         if (!isTurnedOn() || videoId.isEmpty()) return "";
-
-        SmartDownloadTrack track = SmartDownloadsManager.getInstance().getTrack(videoId);
-        boolean smart = track != null && track.isCached;
-        StringBuilder tag = new StringBuilder(" [downloaded=");
-        if (smart) {
-            tag.append("yes, by Smart downloads");
-        } else {
-            tag.append(OfflineVideoExporter.isExportable(videoId) ? "yes, by the user" : "no");
-        }
-        if (track != null) {
-            if (track.isDownloading) tag.append(", downloading now");
-            if (track.isPinned) tag.append(", pinned");
-            if (track.isExcluded) tag.append(", excluded");
-            else if (!smart && !track.isDownloading) {
-                tag.append(track.playCount > 0
-                        ? ", plays=" + track.playCount + '/' + SmartDownloadsManager.getPlayThreshold()
-                        : ", opened 0/" + SmartDownloadsManager.getPlayThreshold());
-            }
+        SmartDownloadTrack t = SmartDownloadsManager.getInstance().getTrack(videoId);
+        boolean smart = t != null && t.isCached;
+        StringBuilder tag = new StringBuilder(" [downloaded=")
+                .append(smart ? "yes, smart" : (OfflineVideoExporter.isExportable(videoId) ? "yes, manual" : "no"));
+        if (t != null) {
+            if (t.isDownloading) tag.append(", downloading");
+            if (t.isPinned) tag.append(", pinned");
+            if (t.isExcluded) tag.append(", excluded");
+            else if (!smart && !t.isDownloading) tag.append(", plays=").append(t.playCount).append('/').append(SmartDownloadsManager.getPlayThreshold());
         }
         return tag.append(']').toString();
+    }
+
+    /** Searches all local Smart Downloads tracks (even #1000+) matching query tokens, keeping token usage low. */
+    static String searchLocal(List<String> queries) {
+        if (!isTurnedOn() || queries.isEmpty()) return "";
+        List<String> tokens = new ArrayList<>();
+        for (String q : queries) {
+            if (q == null) continue;
+            for (String w : q.toLowerCase(Locale.ROOT).replaceAll("[^\\p{L}\\p{Nd}]+", " ").trim().split("\\s+")) {
+                if (w.length() >= 3 && !tokens.contains(w)) tokens.add(w);
+            }
+        }
+        if (tokens.isEmpty()) return "";
+
+        SmartDownloadsManager m = SmartDownloadsManager.getInstance();
+        int threshold = SmartDownloadsManager.getPlayThreshold();
+        List<String> hits = new ArrayList<>(MAX_MATCHES);
+        for (SmartDownloadTrack t : m.getAllTracksSorted()) {
+            String hay = (t.title + " " + t.artist).toLowerCase(Locale.ROOT);
+            boolean matched = false;
+            for (String tok : tokens) if (hay.contains(tok)) { matched = true; break; }
+            if (!matched) continue;
+            String state = t.isCached ? "cached" : t.isDownloading ? "downloading"
+                    : t.isExcluded ? "excluded" : t.playCount + "/" + threshold;
+            hits.add(t.displayName() + " (" + state + (t.isPinned ? ", pinned" : "") + ") [" + t.videoId + ']');
+            if (hits.size() >= MAX_MATCHES) break;
+        }
+        return hits.isEmpty() ? "" : "\nMatching local tracks: " + String.join("; ", hits) + '\n';
     }
 
     static String getPrompt() {
@@ -107,67 +125,55 @@ final class AskMusicSmartDownloads {
             }
         }
 
-        List<SmartDownloadTrack> downloaded = new ArrayList<>();
-        List<SmartDownloadTrack> played = new ArrayList<>();
-        List<SmartDownloadTrack> opened = new ArrayList<>();
-        List<String> pinned = new ArrayList<>();
-        List<String> downloading = new ArrayList<>();
-        List<String> excluded = new ArrayList<>();
+        List<SmartDownloadTrack> downloaded = new ArrayList<>(), played = new ArrayList<>(), opened = new ArrayList<>();
+        List<String> pinned = new ArrayList<>(), downloading = new ArrayList<>(), excluded = new ArrayList<>();
         SmartDownloadTrack first = null;
 
         for (SmartDownloadTrack t : tracks) {
             if (t.isCached) {
                 downloaded.add(t);
-                if (first == null || (t.cachedAtMs > 0 && (first.cachedAtMs <= 0 || t.cachedAtMs < first.cachedAtMs))) {
-                    first = t;
-                }
+                if (first == null || (t.cachedAtMs > 0 && (first.cachedAtMs <= 0 || t.cachedAtMs < first.cachedAtMs))) first = t;
             }
             if (t.isPinned && pinned.size() < MAX_LIST) pinned.add(entry(t, null));
             if (t.isDownloading && downloading.size() < MAX_LIST) downloading.add(entry(t, null));
             if (t.isExcluded) {
                 if (excluded.size() < MAX_LIST) excluded.add(t.displayName());
             } else if (!t.isCached && !t.isDownloading && !pendingIds.contains(t.videoId)) {
-                if (t.playCount > 0) played.add(t);
-                else opened.add(t);
+                if (t.playCount > 0) played.add(t); else opened.add(t);
             }
         }
 
         downloaded.sort(Comparator.comparingLong((SmartDownloadTrack t) -> t.cachedAtMs).reversed());
-        played.sort(Comparator.comparingInt((SmartDownloadTrack t) -> t.playCount)
-                .thenComparingLong(t -> t.lastPlayedMs).reversed());
+        played.sort(Comparator.comparingInt((SmartDownloadTrack t) -> t.playCount).thenComparingLong(t -> t.lastPlayedMs).reversed());
         opened.sort(Comparator.comparingLong((SmartDownloadTrack t) -> t.lastPlayedMs).reversed());
 
         StringBuilder p = new StringBuilder(PROMPT)
-                .append("\nSmart downloads: songs=").append(downloaded.size())
-                .append('/').append(SmartDownloadsManager.getMaxSongs())
+                .append("\nSmart downloads: songs=").append(downloaded.size()).append('/').append(SmartDownloadsManager.getMaxSongs())
                 .append(", storage=").append(manager.getUsedStorageBytes() / BYTES_PER_MB)
-                .append('/').append(SmartDownloadsManager.getMaxStorageBytes() / BYTES_PER_MB).append(" MB")
+                .append('/').append(SmartDownloadsManager.getMaxStorageBytes() / BYTES_PER_MB).append("MB")
                 .append(", queued=").append(manager.getQueuedCount())
                 .append(", wifiOnly=").append(Settings.SMART_DOWNLOADS_WIFI_ONLY.get()).append('\n');
         if (first != null) p.append("First downloaded: ").append(entry(first, null)).append('\n');
 
-        appendTracks(p, "downloadedSongs (latest first)", downloaded, MAX_DOWNLOADED, null);
+        appendTracks(p, "Downloaded", downloaded, MAX_DOWNLOADED, null);
         appendList(p, "Downloading", downloading);
-        appendList(p, "Waiting in queue", waiting);
+        appendList(p, "Waiting", waiting);
         appendList(p, "Pinned", pinned);
-        appendTracks(p, "Played (not downloaded yet)", played, MAX_LIST, threshold);
-        appendTracks(p, "Opened only (0/" + threshold + ", not 65% played)", opened, MAX_LIST, null);
+        appendTracks(p, "Played", played, MAX_LIST, threshold);
+        appendTracks(p, "Opened(0/" + threshold + ")", opened, MAX_LIST, null);
         appendList(p, "Excluded", excluded);
 
         SmartTasteProfile profile = SmartRecommendationEngine.getInstance().createProfile(tracks);
-        appendNames(p, "Most played artists", profile.topArtists(), MAX_ARTISTS);
-        appendNames(p, "Styles", List.copyOf(profile.styles()), MAX_LIST);
+        appendList(p, "TopArtists", profile.topArtists().subList(0, Math.min(MAX_ARTISTS, profile.topArtists().size())));
+        appendList(p, "Styles", List.copyOf(profile.styles()));
         return p.toString();
     }
 
     private static String entry(SmartDownloadTrack t, @Nullable Integer threshold) {
-        return t.displayName()
-                + (threshold != null ? " (" + t.playCount + '/' + threshold + ')' : "")
-                + " [" + t.videoId + ']';
+        return t.displayName() + (threshold != null ? " (" + t.playCount + '/' + threshold + ')' : "") + " [" + t.videoId + ']';
     }
 
-    private static void appendTracks(StringBuilder p, String label, List<SmartDownloadTrack> list,
-                                     int max, @Nullable Integer threshold) {
+    private static void appendTracks(StringBuilder p, String label, List<SmartDownloadTrack> list, int max, @Nullable Integer threshold) {
         if (list.isEmpty()) return;
         p.append(label).append(": ");
         for (int i = 0, n = Math.min(max, list.size()); i < n; i++) {
@@ -178,57 +184,35 @@ final class AskMusicSmartDownloads {
     }
 
     private static void appendList(StringBuilder p, String label, List<String> list) {
-        appendNames(p, label, list, MAX_LIST);
+        if (!list.isEmpty()) {
+            p.append(label).append(": ").append(String.join("; ", list.subList(0, Math.min(MAX_LIST, list.size())))).append('\n');
+        }
     }
 
-    private static void appendNames(StringBuilder p, String label, List<String> names, int max) {
-        if (names.isEmpty()) return;
-        p.append(label).append(": ")
-                .append(String.join("; ", names.subList(0, Math.min(max, names.size())))).append('\n');
-    }
-
-    static void apply(@Nullable JSONObject json, List<Track> tracks, @Nullable Track playing,
-                      Map<String, Track> songs) {
+    static void apply(@Nullable JSONObject json, List<Track> tracks, @Nullable Track playing, Map<String, Track> songs) {
         if (json == null || !SmartDownloadsPatch.isPatchIncluded()) return;
         String action = json.optString("action").trim();
         if (!isTurnedOn() && !ACTION_RESUME.equals(action)) return;
 
         SmartDownloadsManager manager = SmartDownloadsManager.getInstance();
         switch (action) {
-            case "pause" -> {
-                manager.setEnabled(false);
-                Utils.showToastShort(str("morphe_music_smart_downloads_toast_turned_off"));
-            }
-            case ACTION_RESUME -> {
-                manager.setEnabled(true);
-                Utils.showToastShort(str("morphe_music_smart_downloads_toast_turned_on"));
-            }
+            case "pause" -> { manager.setEnabled(false); Utils.showToastShort(str("morphe_music_smart_downloads_toast_turned_off")); }
+            case ACTION_RESUME -> { manager.setEnabled(true); Utils.showToastShort(str("morphe_music_smart_downloads_toast_turned_on")); }
             case "download_all" -> Utils.runOnBackgroundThread(() -> downloadAll(manager, tracks));
             case "download" -> {
                 Track track = findTarget(json, tracks, playing, songs, manager);
-                String videoId = track == null ? null : AskMusicPlaylists.videoId(track);
-                if (videoId == null) {
-                    Utils.showToastLong(str("morphe_music_ask_music_not_found"));
-                    return;
-                }
-                String artist = resolveArtist(track, manager, videoId);
-                manager.requestDownload(videoId, track.title(), artist, !track.equals(playing));
+                String id = track == null ? null : AskMusicPlaylists.videoId(track);
+                if (id == null) { Utils.showToastLong(str("morphe_music_ask_music_not_found")); return; }
+                manager.requestDownload(id, track.title(), resolveArtist(track, manager, id), !track.equals(playing));
                 Utils.showToastShort(str("morphe_music_smart_downloads_toast_queued_critical"));
             }
             case "pin", "unpin" -> {
                 Track track = findTarget(json, tracks, playing, songs, manager);
-                String videoId = track == null ? null : AskMusicPlaylists.videoId(track);
-                if (videoId == null) {
-                    Utils.showToastLong(str("morphe_music_ask_music_not_found"));
-                    return;
-                }
+                String id = track == null ? null : AskMusicPlaylists.videoId(track);
+                if (id == null) { Utils.showToastLong(str("morphe_music_ask_music_not_found")); return; }
                 boolean pin = "pin".equals(action);
-                if (manager.isPinned(videoId) != pin) {
-                    manager.togglePin(videoId, track.title(), resolveArtist(track, manager, videoId));
-                }
-                Utils.showToastShort(str(pin
-                        ? "morphe_music_smart_downloads_toast_pinned"
-                        : "morphe_music_smart_downloads_toast_unpinned"));
+                if (manager.isPinned(id) != pin) manager.togglePin(id, track.title(), resolveArtist(track, manager, id));
+                Utils.showToastShort(str(pin ? "morphe_music_smart_downloads_toast_pinned" : "morphe_music_smart_downloads_toast_unpinned"));
             }
             case "", "none" -> {}
             default -> Logger.printDebug(() -> "Unknown action: " + action);
@@ -244,13 +228,12 @@ final class AskMusicSmartDownloads {
     private static void downloadAll(SmartDownloadsManager manager, List<Track> tracks) {
         int queued = 0;
         for (Track track : tracks) {
-            String videoId = AskMusicPlaylists.videoId(track);
-            if (videoId == null) continue;
-            manager.requestDownload(videoId, track.title(), resolveArtist(track, manager, videoId), true);
+            String id = AskMusicPlaylists.videoId(track);
+            if (id == null) continue;
+            manager.requestDownload(id, track.title(), resolveArtist(track, manager, id), true);
             queued++;
         }
-        Utils.showToastShort(queued == 0
-                ? str("morphe_music_ask_music_not_found")
+        Utils.showToastShort(queued == 0 ? str("morphe_music_ask_music_not_found")
                 : str("morphe_music_smart_downloads_toast_queued_songs", queued));
     }
 
