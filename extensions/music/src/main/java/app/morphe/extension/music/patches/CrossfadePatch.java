@@ -393,7 +393,7 @@ public class CrossfadePatch {
     private static final int REASON_DIRECTOR_RESET = 5;
 
     /**
-     * A pending player idle this long with no load issued means the queue was dismissed (#1671).
+     * A pending player idle this long with no load on its way means the queue was dismissed (#1671).
      * Background throttling can delay the load past 600 ms, so this is kept generous.
      */
     private static final long IDLE_LOAD_FAIL_MS = 2000;
@@ -2449,12 +2449,25 @@ public class CrossfadePatch {
     private static BooleanSupplier streamFetchCheck = StreamingDataRequest::isPlaybackFetchInProgress;
 
     /**
+     * If the app requested a song since the wait for the pending player started. Without spoofed
+     * streams, this is the only sign of a slow load before it reaches onBeforeLoadVideo.
+     */
+    private static volatile boolean nextSongRequested = false;
+
+    /**
+     * Injection point. The app loads the song once it gets the response.
+     */
+    public static void onPlayerRequest(String videoId) {
+        nextSongRequested = true;
+    }
+
+    /**
      * A queue that was dismissed or ended never loads, so the pending player is given up early
-     * instead of waiting for the full timeout (#1671). Streams still being fetched are a load on
-     * its way, so a slow fetch does not count as a dismissed queue.
+     * instead of waiting for the full timeout (#1671). A requested song or streams still being
+     * fetched are a load on its way, so a slow network does not count as a dismissed queue.
      */
     private static boolean idleLoadFailed(int state, long nowMs) {
-        if (state != STATE_IDLE || pendingLoadIssued || streamFetchCheck.getAsBoolean()) {
+        if (state != STATE_IDLE || pendingLoadIssued || nextSongRequested || streamFetchCheck.getAsBoolean()) {
             pollIdleStreakStartMs = 0;
             return false;
         }
@@ -2469,6 +2482,7 @@ public class CrossfadePatch {
         readyDeadlineMs = System.currentTimeMillis() + READY_TIMEOUT_MS;
         lastPollState = -1;
         pollIdleStreakStartMs = 0;
+        nextSongRequested = false;
     }
 
     /**

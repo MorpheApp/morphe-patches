@@ -31,6 +31,9 @@ import app.morphe.patches.shared.MdxMediaRouteButtonPerformClickFingerprint
 import app.morphe.patches.music.shared.MedialibPlayerSeekToFingerprint
 import app.morphe.patches.music.video.mode.AudioVideoToggleFingerprint
 import app.morphe.patches.music.video.mode.audioVideoModePatch
+import app.morphe.patches.music.video.playerresponse.Hook
+import app.morphe.patches.music.video.playerresponse.addPlayerResponseMethodHook
+import app.morphe.patches.music.video.playerresponse.musicPlayerResponseMethodHookPatch
 import app.morphe.patches.shared.misc.mediasession.mediaSessionHookPatch
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
@@ -102,6 +105,7 @@ val crossfadePatch = patch(
         versionCheckPatch,
         audioVideoModePatch,
         mediaSessionHookPatch,
+        musicPlayerResponseMethodHookPatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
@@ -162,6 +166,10 @@ val crossfadePatch = patch(
         CloseSabrPlaybackFingerprint.method.addReturnEarlyHook(
             "p0",
             "onBeforeClosePlayback(Ljava/lang/Object;)Z"
+        )
+
+        addPlayerResponseMethodHook(
+            Hook.VideoId("$EXTENSION_CLASS->onPlayerRequest(Ljava/lang/String;)V")
         )
 
         // Runs before the dismissal's stopVideo(5), so that stop is let through instead of
