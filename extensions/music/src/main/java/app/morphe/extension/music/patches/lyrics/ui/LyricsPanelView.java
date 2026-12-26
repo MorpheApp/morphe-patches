@@ -36,14 +36,17 @@ import android.os.SystemClock;
 import android.text.Layout;
 import android.text.Spannable;
 import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.TextPaint;
 import android.text.TextUtils;
 import android.text.method.LinkMovementMethod;
 import android.text.method.TransformationMethod;
+import android.text.style.AbsoluteSizeSpan;
 import android.text.style.AlignmentSpan;
 import android.text.style.ClickableSpan;
 import android.text.style.ForegroundColorSpan;
+import android.text.style.StyleSpan;
 import android.util.SparseArray;
 import android.util.TypedValue;
 import android.view.GestureDetector;
@@ -843,7 +846,7 @@ public final class LyricsPanelView extends FrameLayout
         promptParams.leftMargin = Dim.dp32;
         promptParams.rightMargin = Dim.dp32;
         // Clears the pinned button row, which is where the rest of the panel puts its controls.
-        promptParams.bottomMargin = Dim.dp(200);
+        promptParams.bottomMargin = Dim.dp(80);
         addView(transcribePromptView, promptParams);
 
         // Added last, and outside the scroll view, so the buttons stay pinned at the
@@ -1955,6 +1958,7 @@ public final class LyricsPanelView extends FrameLayout
     }
 
     private void showLoading() {
+        hideTranscribePrompt();
         clearLines();
         footerContainer.setVisibility(GONE);
         buttonRow.setVisibility(GONE);
@@ -2153,6 +2157,7 @@ public final class LyricsPanelView extends FrameLayout
     }
 
     private void showLyrics(Lyrics newLyrics) {
+        hideTranscribePrompt();
         try {
             applyBackground();
             applyTextColorOverrideForCurrentState();
@@ -4869,6 +4874,13 @@ public final class LyricsPanelView extends FrameLayout
         }
     }
 
+    private static final String[] INSTRUMENTAL_SUBTITLE_KEYS = {
+            "morphe_music_lyrics_instrumental_subtitle_1",
+            "morphe_music_lyrics_instrumental_subtitle_2",
+            "morphe_music_lyrics_instrumental_subtitle_3",
+            "morphe_music_lyrics_instrumental_subtitle_4"
+    };
+
     /**
      * Shows in place of the lyrics why there are none. If a service is configured that can make
      * lyrics, a track that is not an instrumental gets the button to start it instead.
@@ -4876,20 +4888,62 @@ public final class LyricsPanelView extends FrameLayout
      * @return If there is a track to show it for.
      */
     private boolean showEmptyStatePrompt(boolean instrumental) {
-        if (LyricsManager.getInstance().getCurrentTrack() == null) {
+        TrackInfo track = LyricsManager.getInstance().getCurrentTrack();
+        if (track == null) {
             return false;
         }
         final boolean canTranscribe = !instrumental && QuickLRCClient.isConfigured();
         // Without the button it is only a text, which must not react to touches.
         transcribePromptView.setEnabled(canTranscribe);
-        transcribePromptView.setText(str(instrumental
+        String title = str(instrumental
                 ? "morphe_music_lyrics_instrumental"
                 : canTranscribe
-                  ? "morphe_music_lyrics_transcribe_prompt"
-                  : "morphe_music_lyrics_none_available"));
+                        ? "morphe_music_lyrics_transcribe_prompt"
+                        : "morphe_music_lyrics_none_available");
+        String subtitle = emptyStateSubtitle(instrumental, canTranscribe, track);
+        transcribePromptView.setText(buildEmptyStateText(instrumental, title, subtitle));
         transcribePromptView.setVisibility(VISIBLE);
         progressBar.setVisibility(GONE);
         return true;
+    }
+
+    @Nullable
+    private String emptyStateSubtitle(boolean instrumental, boolean canTranscribe, TrackInfo track) {
+        if (instrumental) {
+            String videoId = VideoInformation.getVideoId();
+            String keyBase = (videoId == null || videoId.isEmpty()) ? track.title() : videoId;
+            int index = (keyBase.hashCode() & 0x7fffffff) % INSTRUMENTAL_SUBTITLE_KEYS.length;
+            return str(INSTRUMENTAL_SUBTITLE_KEYS[index]);
+        }
+        if (!canTranscribe && refreshView != null) {
+            return str("morphe_music_lyrics_none_available_subtitle");
+        }
+        return null;
+    }
+
+    private static CharSequence buildEmptyStateText(boolean instrumental, String title,
+                                                    @Nullable String subtitle) {
+        SpannableStringBuilder text = new SpannableStringBuilder();
+        int titleColor = LyricsColors.lineTextColor();
+        if (instrumental) {
+            text.append("♪\n");
+            text.setSpan(new AbsoluteSizeSpan(32, true), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            text.setSpan(new ForegroundColorSpan(titleColor), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        int titleStart = text.length();
+        text.append(title);
+        int titleEnd = text.length();
+        text.setSpan(new AbsoluteSizeSpan(18, true), titleStart, titleEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        text.setSpan(new StyleSpan(Typeface.BOLD), titleStart, titleEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        text.setSpan(new ForegroundColorSpan(titleColor), titleStart, titleEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        if (subtitle != null && !subtitle.isEmpty()) {
+            text.append("\n\n");
+            int subStart = text.length();
+            text.append(subtitle);
+            text.setSpan(new AbsoluteSizeSpan(13, true), subStart, text.length(),
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        return text;
     }
 
     private void hideTranscribePrompt() {
