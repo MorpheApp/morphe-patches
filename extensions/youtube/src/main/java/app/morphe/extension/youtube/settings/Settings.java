@@ -129,7 +129,6 @@ import app.morphe.extension.youtube.patches.dearrow.DeArrowPatch.DeArrowThumbnai
 import app.morphe.extension.youtube.patches.dearrow.DeArrowPatch.DeArrowTitleCleanupAvailability;
 import app.morphe.extension.youtube.patches.dearrow.DeArrowPatch.DeArrowTitleIconAvailability;
 import app.morphe.extension.youtube.patches.dearrow.DeArrowPatch.DeArrowTitlesAvailability;
-import app.morphe.extension.youtube.patches.dearrow.DeArrowPatch.ReplacedThumbnailsAvailability;
 import app.morphe.extension.youtube.patches.dearrow.DeArrowPatch.StillImagesAvailability;
 import app.morphe.extension.youtube.patches.dearrow.DeArrowPatch.ThumbnailOption;
 import app.morphe.extension.youtube.patches.dearrow.DeArrowPatch.ThumbnailStillTime;
@@ -193,7 +192,6 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting DEARROW_ANONYMIZE = new BooleanSetting("morphe_dearrow_anonymize", FALSE, false, "morphe_dearrow_anonymize_user_dialog_message", new DeArrowAvailability());
     public static final BooleanSetting DEARROW_CONNECTION_TOAST = new BooleanSetting("morphe_dearrow_connection_toast", TRUE, new DeArrowAvailability());
     public static final EnumSetting<ThumbnailStillTime> DEARROW_THUMBNAIL_STILLS_TIME = new EnumSetting<>("morphe_dearrow_thumbnail_stills_time", ThumbnailStillTime.MIDDLE, new StillImagesAvailability());
-    public static final BooleanSetting DEARROW_UNBLUR_THUMBNAILS = new BooleanSetting("morphe_dearrow_unblur_thumbnails", FALSE, new ReplacedThumbnailsAvailability());
 
     // Feed
     public static final BooleanSetting SHOW_FULL_FEED_TITLES = new BooleanSetting("morphe_show_full_feed_titles", FALSE, true);

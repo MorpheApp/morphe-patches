@@ -215,21 +215,6 @@ public final class DeArrowPatch {
         }
     }
 
-    /**
-     * Available if the thumbnails of any navigation are replaced, with DeArrow thumbnails or still captures.
-     */
-    public static final class ReplacedThumbnailsAvailability implements Setting.Availability {
-        @Override
-        public boolean isAvailable() {
-            return replacesThumbnailsAnywhere();
-        }
-
-        @Override
-        public List<Setting<?>> getParentSettings() {
-            return DeArrowThumbnailsAvailability.thumbnailSettings();
-        }
-    }
-
     public static final class StillImagesAvailability implements Setting.Availability {
         public static boolean usingStillImagesAnywhere() {
             return Settings.DEARROW_THUMBNAIL_HOME.get().useStillImages
@@ -903,7 +888,7 @@ public final class DeArrowPatch {
                 // Thumbnail is a Short or a Storyboard image used for seekbar thumbnails (must not replace these).
                 return originalURL;
             }
-            if (!Settings.DEARROW_UNBLUR_THUMBNAILS.get() && decodedURL.isBlurred()) {
+            if (decodedURL.isBlurred()) {
                 // YouTube blurs the thumbnail as sensitive content. The replacement would not be blurred.
                 return originalURL;
             }
