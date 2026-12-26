@@ -64,6 +64,39 @@ internal object RelatedEndScreenResultsFingerprint : Fingerprint(
 )
 
 /**
+ * Called when the height of the filter bar or of the list of the related videos panel changes.
+ * Sets how much of the panel is shown while it peeks.
+ */
+internal object RelatedVideosPanelLayoutChangeFingerprint : Fingerprint(
+    name = "onLayoutChange",
+    returnType = "V",
+    filters = listOf(
+        // The last height of the view.
+        fieldAccess(opcode = Opcode.IPUT, definingClass = "this", type = "I"),
+        // Moves the panel to its current state.
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            definingClass = { RelatedEndScreenResultsFingerprint.originalClassDef.type },
+            returnType = "V",
+            parameters = listOf("I", "Z", "I")
+        )
+    )
+)
+
+/**
+ * The second parameter is if the view of the listener is the filter bar.
+ */
+internal object RelatedVideosPanelLayoutListenerConstructorFingerprint : Fingerprint(
+    classFingerprint = RelatedVideosPanelLayoutChangeFingerprint,
+    name = "<init>",
+    returnType = "V",
+    parameters = listOf("L", "Z"),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IPUT_BOOLEAN, definingClass = "this")
+    )
+)
+
+/**
  * Handles the "More videos" button of the fullscreen player.
  * Opens the related videos panel only if the panel peeks.
  */
