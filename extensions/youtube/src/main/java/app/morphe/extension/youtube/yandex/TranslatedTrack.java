@@ -14,10 +14,10 @@ import androidx.annotation.Nullable;
 
 import java.io.IOException;
 import java.net.HttpURLConnection;
-import java.util.LinkedHashMap;
 import java.util.Map;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.utils.StreamUtils;
 
@@ -44,12 +44,7 @@ public final class TranslatedTrack extends MediaDataSource {
     private volatile HttpURLConnection activeConnection;
 
     @GuardedBy("this")
-    private final Map<Long, byte[]> pages = new LinkedHashMap<>(MAX_PAGES, 0.75f, true) {
-        @Override
-        protected boolean removeEldestEntry(Entry<Long, byte[]> eldest) {
-            return size() > MAX_PAGES;
-        }
-    };
+    private final Map<Long, byte[]> pages = Utils.createSizeRestrictedMap(MAX_PAGES, true);
 
     private TranslatedTrack(String url, Mp3Layout layout, long trackBytes, boolean complete) {
         this.url = url;

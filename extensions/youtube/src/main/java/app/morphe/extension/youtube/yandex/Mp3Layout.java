@@ -7,6 +7,8 @@
 
 package app.morphe.extension.youtube.yandex;
 
+import java.nio.ByteBuffer;
+
 /**
  * The tracks of Yandex have a constant bitrate, but begin with an Info frame. Android seeks with the coarse table
  * of that frame if it sees it, and is then off by many seconds in a long video. Without the frame it calculates
@@ -35,7 +37,7 @@ record Mp3Layout(int audioOffset, int bytesPerSecond) {
         if (first + FRAME_HEADER_BYTES > head.length) {
             throw new IllegalArgumentException("No frame");
         }
-        final int header = readInt(head, first);
+        final int header = ByteBuffer.wrap(head).getInt(first);
         final int version = header >>> 19 & 3;
         final int bitrateIndex = header >>> 12 & 15;
         final int sampleRateIndex = header >>> 10 & 3;
@@ -84,10 +86,5 @@ record Mp3Layout(int audioOffset, int bytesPerSecond) {
             }
         }
         return true;
-    }
-
-    private static int readInt(byte[] data, int offset) {
-        return (data[offset] & 0xFF) << 24 | (data[offset + 1] & 0xFF) << 16
-                | (data[offset + 2] & 0xFF) << 8 | data[offset + 3] & 0xFF;
     }
 }

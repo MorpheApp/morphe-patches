@@ -168,7 +168,7 @@ public final class VOTBottomSheet {
         texts.addView(details);
         row.addView(texts, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
 
-        Button retry = CustomDialog.createButton(context, str("morphe_vot_yandex_retry"), YandexVoiceOver::retry);
+        Button retry = CustomDialog.createButton(context, str("morphe_export_transcript_retry"), YandexVoiceOver::retry);
         row.addView(retry, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 

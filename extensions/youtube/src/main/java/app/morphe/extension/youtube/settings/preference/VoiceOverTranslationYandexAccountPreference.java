@@ -71,7 +71,7 @@ public class VoiceOverTranslationYandexAccountPreference extends Preference {
         new CustomDialog.Builder(getContext())
                 .setTitle(str("morphe_vot_yandex_account_title"))
                 .setMessage(getAccountSummary() + "\n\n" + str("morphe_vot_yandex_account_sign_out_message"))
-                .setOkButton(str("morphe_vot_yandex_account_sign_out"), () -> {
+                .setOkButton(str("morphe_spoof_video_streams_sign_in_android_vr_dialog_reset"), () -> {
                     YandexAccount.signOut();
                     updateUI();
                     Utils.showToastShort(str("morphe_vot_yandex_account_signed_out_toast"));
