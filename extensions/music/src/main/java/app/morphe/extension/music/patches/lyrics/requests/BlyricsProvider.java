@@ -11,6 +11,7 @@ import androidx.annotation.Nullable;
 
 import org.json.JSONObject;
 
+import java.io.IOException;
 import java.net.HttpURLConnection;
 
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
@@ -49,11 +50,16 @@ public final class BlyricsProvider implements LyricsProvider {
             url.append("&al=").append(LyricsRequests.encode(track.album()));
         }
 
-        HttpURLConnection connection = null;
+        HttpURLConnection connection = LyricsRequests.openConnection(url.toString());
         try {
-            connection = LyricsRequests.openConnection(url.toString());
-            if (LyricsRequests.hasFailed(name(), connection)) {
+            final int code = connection.getResponseCode();
+            if (code == Requester.HTTP_STATUS_CODE_NOT_FOUND) {
                 return null;
+            }
+            if (code != Requester.HTTP_STATUS_CODE_SUCCESS) {
+                // A 401 can mean the server has no cached copy. Returning null would
+                // let LyricsManager cache the track as having no lyrics.
+                throw new IOException("bLyrics returned HTTP " + code);
             }
             JSONObject root = Requester.parseJSONObject(connection);
             String ttml = JsonUtils.findString(root, "ttml");
@@ -62,9 +68,7 @@ public final class BlyricsProvider implements LyricsProvider {
             }
             return FetchResult.blind(TTMLParser.ttmlToLyrics(ttml, name(), null));
         } finally {
-            if (connection != null) {
-                connection.disconnect();
-            }
+            connection.disconnect();
         }
     }
 }
