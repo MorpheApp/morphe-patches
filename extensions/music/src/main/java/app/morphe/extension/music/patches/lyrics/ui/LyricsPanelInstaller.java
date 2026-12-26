@@ -226,6 +226,13 @@ public final class LyricsPanelInstaller {
             final boolean romanizeButtonOff =
                     Settings.LYRICS_SHOW_ROMANIZE_BUTTON.key.equals(key)
                             && !Settings.LYRICS_SHOW_ROMANIZE_BUTTON.get();
+            final boolean textColorChanged = isAny(key,
+                    Settings.LYRICS_TEXT_COLOR_SLOT, Settings.LYRICS_FULLSCREEN_TEXT_COLOR,
+                    Settings.LYRICS_TEXT_COLOR_SEPARATE, Settings.LYRICS_FULLSCREEN_TEXT_COLOR_SLOT,
+                    Settings.LYRICS_FULLSCREEN_CUSTOM_TEXT_COLOR);
+            if (textColorChanged) {
+                PlayerLiveLyricsView.onTextColorPaletteChanged();
+            }
             LyricsPanelView panelView = panelReference.get();
             if (panelView == null) {
                 // A panel opened later starts from the saved flags, so clear them here too:
@@ -262,10 +269,7 @@ public final class LyricsPanelInstaller {
             } else if (Settings.LYRICS_TUNING_PARAMS.key.equals(key)) {
                 LyricsTuningConfig.reload(Settings.LYRICS_TUNING_PARAMS.get());
                 panelView.applyTuningSettings();
-            } else if (isAny(key,
-                    Settings.LYRICS_TEXT_COLOR_SLOT, Settings.LYRICS_FULLSCREEN_TEXT_COLOR,
-                    Settings.LYRICS_TEXT_COLOR_SEPARATE, Settings.LYRICS_FULLSCREEN_TEXT_COLOR_SLOT,
-                    Settings.LYRICS_FULLSCREEN_CUSTOM_TEXT_COLOR)) {
+            } else if (textColorChanged) {
                 panelView.applyFullscreenTextColorSetting();
             } else if (isAny(key,
                     Settings.LYRICS_TEXT_SIZE, Settings.LYRICS_FULLSCREEN_TEXT_SIZE,
@@ -294,10 +298,9 @@ public final class LyricsPanelInstaller {
             } else if (Settings.LYRICS_HIDDEN_LINES.key.equals(key)) {
                 panelView.applyLineOverlaySettings();
             } else if (isAny(key,
-                    Settings.LYRICS_DYNAMIC_BACKGROUND, Settings.LYRICS_DYNAMIC_BACKGROUND_ANIMATED,
+                    Settings.LYRICS_DYNAMIC_BACKGROUND_ANIMATED,
                     Settings.LYRICS_PANEL_BG_MODE, Settings.LYRICS_PANEL_BG_COLOR,
                     Settings.LYRICS_PANEL_BG_COLOR_SLOT, Settings.LYRICS_PANEL_BG_SEPARATE,
-                    Settings.LYRICS_FULLSCREEN_DYNAMIC_BACKGROUND,
                     Settings.LYRICS_FULLSCREEN_DYNAMIC_BACKGROUND_ANIMATED, Settings.LYRICS_FULLSCREEN_BG_MODE,
                     Settings.LYRICS_FULLSCREEN_BG_COLOR, Settings.LYRICS_FULLSCREEN_BG_COLOR_SLOT)) {
                 panelView.applyDynamicBackgroundSettings();

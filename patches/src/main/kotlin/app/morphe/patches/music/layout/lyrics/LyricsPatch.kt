@@ -46,11 +46,13 @@ import app.morphe.patches.shared.misc.mediasession.addSetMetadataWithSessionHook
 import app.morphe.patches.shared.misc.mediasession.addSetPlaybackStateHook
 import app.morphe.patches.shared.misc.mediasession.mediaSessionHookPatch
 import app.morphe.patches.shared.misc.proto.hookElement
+import app.morphe.patches.shared.misc.settings.preference.BasePreference
 import app.morphe.patches.shared.misc.settings.preference.EXPLAINED_LIST_PREFERENCE
 import app.morphe.patches.shared.misc.settings.preference.InputType
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
+import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
@@ -84,6 +86,136 @@ private const val TAB_CONTROLLER_INTERFACE =
 
 private const val LYRICS_PANEL_FILTER =
     "Lapp/morphe/extension/music/patches/components/LyricsPanelFilter;"
+
+private const val PREFERENCE_PACKAGE = "app.morphe.extension.music.settings.preference"
+
+private fun lyricsPreviewPreference(key: String, dependency: String? = null) = NonInteractivePreference(
+    key = key,
+    titleKey = null,
+    summaryKey = null,
+    tag = "$PREFERENCE_PACKAGE.LyricsPreviewPreference",
+    dependency = dependency
+)
+
+/**
+ * The rows that fullscreen lyrics have of their own, below the switch that separates them from the panel.
+ */
+private fun lyricsFullscreenCategory(
+    key: String,
+    separateKey: String,
+    separateSummaryKey: String,
+    vararg preferences: BasePreference
+) = PreferenceCategory(
+    key = key,
+    titleKey = "morphe_music_lyrics_surface_fullscreen",
+    sorting = Sorting.UNSORTED,
+    preferences = setOf(
+        SwitchPreference(
+            key = separateKey,
+            titleKey = "morphe_music_lyrics_appearance_separate_title",
+            summaryKey = separateSummaryKey,
+            tag = "$PREFERENCE_PACKAGE.LyricsSeparateSwitchPreference"
+        ),
+        *preferences
+    )
+)
+
+private fun lyricsTextSizePreference(key: String) = seekBarPreference(
+    key = key,
+    titleKey = "morphe_music_lyrics_text_size_section_label",
+    summaryKey = null
+)
+
+private fun lyricsTextColorPreference(key: String) = ListPreference(
+    key = key,
+    titleKey = "morphe_music_lyrics_text_color_swatch_label",
+    tag = "$PREFERENCE_PACKAGE.LyricsColorPreference",
+    entriesKey = "morphe_music_lyrics_text_color_entries",
+    entryValuesKey = "morphe_music_lyrics_text_color_entry_values"
+)
+
+private fun lyricsTextScreen() = PreferenceScreenPreference(
+    key = "morphe_music_lyrics_text_screen",
+    titleKey = "morphe_music_lyrics_text_size_title",
+    summaryKey = "morphe_music_lyrics_text_size_summary",
+    sorting = Sorting.UNSORTED,
+    dependency = "morphe_music_lyrics_enabled",
+    preferences = setOf(
+        lyricsPreviewPreference("morphe_music_lyrics_text_preview"),
+        lyricsTextSizePreference("morphe_music_lyrics_text_size"),
+        lyricsTextColorPreference("morphe_music_lyrics_text_color_slot"),
+        lyricsFullscreenCategory(
+            key = "morphe_music_lyrics_section_fullscreen_text",
+            separateKey = "morphe_music_lyrics_text_color_separate",
+            separateSummaryKey = "morphe_music_lyrics_text_color_separate_summary",
+            lyricsPreviewPreference(
+                "morphe_music_lyrics_fullscreen_text_preview",
+                dependency = "morphe_music_lyrics_text_color_separate"
+            ),
+            lyricsTextSizePreference("morphe_music_lyrics_fullscreen_text_size"),
+            lyricsTextColorPreference("morphe_music_lyrics_fullscreen_text_color_slot")
+        )
+    )
+)
+
+/**
+ * @param prefix The start of the setting keys of the panel or of fullscreen lyrics.
+ */
+private fun lyricsBackgroundPreferences(prefix: String, animatedKey: String, dependency: String) = arrayOf(
+    lyricsPreviewPreference("${prefix}_preview", dependency),
+    ListPreference(
+        key = "${prefix}_mode",
+        titleKey = "morphe_music_lyrics_panel_bg_style_label",
+        tag = "$PREFERENCE_PACKAGE.LyricsBackgroundStylePreference",
+        entriesKey = "morphe_music_lyrics_bg_style_entries",
+        entryValuesKey = "morphe_music_lyrics_bg_style_entry_values"
+    ),
+    SwitchPreference(
+        key = animatedKey,
+        titleKey = "morphe_music_lyrics_dynamic_background_animated_title",
+        summaryKey = "morphe_music_lyrics_dynamic_background_animated_summary"
+    ),
+    ListPreference(
+        key = "${prefix}_color_slot",
+        titleKey = "morphe_music_lyrics_panel_bg_color_label",
+        tag = "$PREFERENCE_PACKAGE.LyricsColorPreference",
+        entriesKey = "morphe_music_lyrics_bg_color_entries",
+        entryValuesKey = "morphe_music_lyrics_bg_color_entry_values"
+    ),
+    NonInteractivePreference(
+        key = "${prefix}_photo",
+        titleKey = "morphe_music_lyrics_panel_bg_photo_label",
+        summaryKey = null,
+        tag = "$PREFERENCE_PACKAGE.LyricsBackgroundPhotoPreference",
+        selectable = true,
+        dependency = dependency
+    )
+)
+
+private fun lyricsBackgroundScreen() = PreferenceScreenPreference(
+    key = "morphe_music_lyrics_bg_screen",
+    titleKey = "morphe_music_lyrics_panel_bg_title",
+    summaryKey = "morphe_music_lyrics_panel_bg_summary",
+    sorting = Sorting.UNSORTED,
+    dependency = "morphe_music_lyrics_enabled",
+    preferences = setOf(
+        *lyricsBackgroundPreferences(
+            prefix = "morphe_music_lyrics_panel_bg",
+            animatedKey = "morphe_music_lyrics_dynamic_background_animated",
+            dependency = "morphe_music_lyrics_enabled"
+        ),
+        lyricsFullscreenCategory(
+            key = "morphe_music_lyrics_section_fullscreen_bg",
+            separateKey = "morphe_music_lyrics_panel_bg_separate",
+            separateSummaryKey = "morphe_music_lyrics_bg_separate_summary",
+            *lyricsBackgroundPreferences(
+                prefix = "morphe_music_lyrics_fullscreen_bg",
+                animatedKey = "morphe_music_lyrics_fullscreen_dynamic_background_animated",
+                dependency = "morphe_music_lyrics_panel_bg_separate"
+            )
+        )
+    )
+)
 
 val lyricsPatch = patch(
     name = "Third-party lyrics",
@@ -218,12 +350,7 @@ val lyricsPatch = patch(
                 key = "morphe_music_lyrics_section_font_animation",
                 sorting = Sorting.UNSORTED,
                 preferences = setOf(
-                    NonInteractivePreference(
-                        key = "morphe_music_lyrics_text_size",
-                        tag = "app.morphe.extension.music.settings.preference.LyricsTextSizeColorPreference",
-                        selectable = true,
-                        dependency = "morphe_music_lyrics_enabled"
-                    ),
+                    lyricsTextScreen(),
                     NonInteractivePreference(
                         key = "morphe_music_lyrics_custom_font",
                         summaryKey = "morphe_music_lyrics_custom_font_summary_default",
@@ -279,14 +406,7 @@ val lyricsPatch = patch(
                     SwitchPreference("morphe_music_lyrics_tap_to_seek", summary = true),
                     SwitchPreference("morphe_music_lyrics_long_press_share_mode", summary = true),
                     SwitchPreference("morphe_music_lyrics_keep_screen_on", summary = true),
-                    NonInteractivePreference(
-                        key = "morphe_music_lyrics_panel_bg_mode",
-                        titleKey = "morphe_music_lyrics_panel_bg_title",
-                        summaryKey = "morphe_music_lyrics_panel_bg_summary",
-                        tag = "app.morphe.extension.music.settings.preference.LyricsBackgroundPreference",
-                        selectable = true,
-                        dependency = "morphe_music_lyrics_enabled"
-                    ),
+                    lyricsBackgroundScreen(),
                     SwitchPreference("morphe_music_lyrics_show_copy_button", summary = true),
                     NonInteractivePreference(
                         key = "morphe_music_lyrics_save_format",

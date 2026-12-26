@@ -23,10 +23,13 @@ import android.animation.AnimatorListenerAdapter;
 import android.annotation.SuppressLint;
 import android.app.Dialog;
 import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.ColorFilter;
+import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
@@ -38,6 +41,7 @@ import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.animation.DecelerateInterpolator;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
@@ -364,6 +368,73 @@ public class SheetBottomDialog {
         slider.setLayoutParams(new LinearLayout.LayoutParams(
                 0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
         return slider;
+    }
+
+    /**
+     * Creates a row with the slider between the buttons that change its value by one step.
+     */
+    public static LinearLayout createStepSliderRow(Context context, Button minusButton, SeekBar slider, Button plusButton) {
+        LinearLayout row = new LinearLayout(context);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.addView(minusButton);
+        row.addView(slider);
+        row.addView(plusButton);
+        return row;
+    }
+
+    /**
+     * Creates the button beside a slider that changes its value by one step.
+     */
+    public static Button createStepButton(Context context, boolean isPlus) {
+        return createRoundButton(context, new StepSymbolDrawable(isPlus));
+    }
+
+    /**
+     * Creates a round button that shows only the given drawable, to add to a horizontal layout.
+     */
+    public static Button createRoundButton(Context context, Drawable foreground) {
+        Button button = new Button(context, null, 0); // Disable default theme style.
+        button.setBackground(CustomDialog.createRoundedBackground(
+                20, ThemeUtils.getCancelOrNeutralButtonBackgroundColor()));
+        button.setForeground(foreground);
+        ViewAnimations.applyPressEffect(button);
+        final int size = Utils.appIsUsingBoldIcons() ? Dim.dp40 : Dim.dp36;
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(size, size);
+        params.setMargins(Dim.dp8, 0, Dim.dp8, 0);
+        button.setLayoutParams(params);
+        return button;
+    }
+
+    /**
+     * Outlined plus or minus symbol.
+     */
+    private static final class StepSymbolDrawable extends SinglePaintDrawable {
+        private final boolean isPlus;
+
+        StepSymbolDrawable(boolean isPlus) {
+            this.isPlus = isPlus;
+            paint.setColor(ThemeUtils.getAppForegroundColor());
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            paint.setStrokeWidth(Utils.appIsUsingBoldIcons() ? Dim.dp2 : Dim.dp1);
+        }
+
+        @Override
+        public void draw(Canvas canvas) {
+            Rect bounds = getBounds();
+            final int width = bounds.width();
+            final int height = bounds.height();
+            final float centerX = width / 2f; // Center X coordinate.
+            final float centerY = height / 2f; // Center Y coordinate.
+            final float size = Math.min(width, height) * 0.25f; // Symbol size is 25% of button dimensions.
+
+            // Draw horizontal line for both plus and minus symbols.
+            canvas.drawLine(centerX - size, centerY, centerX + size, centerY, paint);
+            if (isPlus) {
+                // Draw vertical line for plus symbol.
+                canvas.drawLine(centerX, centerY - size, centerX, centerY + size, paint);
+            }
+        }
     }
 
     /**

@@ -250,7 +250,7 @@ final class LyricsFullscreenController {
     void onLyricsChanged() {
         if (!isFullscreen) return;
         updateArtwork();
-        applyFullscreenBackground();
+        panel.applyBackground();
         if (splitActive && coverEnabled()) {
             refreshTrackInfo();
             File file = AnimatedArtworkPatch.currentArtworkFile();
@@ -274,7 +274,7 @@ final class LyricsFullscreenController {
         }
         if (manager.getCurrentArtworkBitmap() != shownArtwork) {
             updateArtwork();
-            applyFullscreenBackground();
+            panel.applyBackground();
         }
     }
 
@@ -313,7 +313,7 @@ final class LyricsFullscreenController {
         applyButtonLook();
         hideToolbar();
         setSystemBarsHidden(true);
-        applyFullscreenBackground();
+        panel.applyBackground();
         applyLayout();
         panel.recenterOnCurrentLineAfterLayout();
     }
@@ -378,33 +378,15 @@ final class LyricsFullscreenController {
         return null;
     }
 
-    void applyFullscreenBackground() {
-        if (!isFullscreen) {
-            return;
-        }
-        panel.setDynamicBackgroundFullscreen(true);
-        boolean artworkShown = panel.syncAnimatedArtworkBackground();
-        Bitmap artwork = LyricsManager.getInstance().getCurrentArtworkBitmap();
-        Bitmap photo = LyricsBackgroundStyle.getCachedSurfacePhoto(panel.getContext(), true);
-        boolean showBlurMesh = !artworkShown
-                && LyricsBackgroundStyle.usesSurfaceBlurMeshFallback(true, artwork, photo);
-        if (artworkShown) {
-            panel.setBackground(null);
-            panel.setDynamicBackgroundVisibility(View.GONE);
-        } else if (showBlurMesh) {
-            // Fullscreen reparents the panel to the content view, losing the app panel that
-            // carried the entity color. Reuse the color captured on entry, not the Morphe
-            // theme color, which is black by default and was the reason this stayed black.
-            panel.setBackground(entityPanelBackground != null
-                    ? entityPanelBackground
-                    : LyricsBackgroundStyle.createThemeBackground());
-            panel.setDynamicBackgroundVisibility(
-                    LyricsBackgroundStyle.shouldShowSurfaceDynamicBlur(true, photo)
-                            ? View.VISIBLE : View.GONE);
-        } else {
-            panel.setBackground(LyricsBackgroundStyle.createSurfaceBackground(true, artwork, photo));
-            panel.setDynamicBackgroundVisibility(View.GONE);
-        }
+    /**
+     * @return The background below the dynamic one. Fullscreen reparents the panel to the content
+     * view, losing the app panel that carried the entity color, so this is the color captured on
+     * entry, and not the color of the theme, which is black by default.
+     */
+    Drawable dynamicBackgroundBase() {
+        return entityPanelBackground != null
+                ? entityPanelBackground
+                : LyricsBackgroundStyle.createThemeBackground();
     }
 
     /** Landscape cover labels follow the same text color as the lyrics. */

@@ -449,7 +449,7 @@ public final class LyricsViewSupport {
                 : textSize;
     }
 
-    static int currentTextSizeSp(boolean fullscreen) {
+    public static int currentTextSizeSp(boolean fullscreen) {
         boolean separate = Settings.LYRICS_TEXT_COLOR_SEPARATE.get();
         return (fullscreen && separate ? Settings.LYRICS_FULLSCREEN_TEXT_SIZE : Settings.LYRICS_TEXT_SIZE).get();
     }

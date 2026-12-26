@@ -89,7 +89,7 @@ public final class LyricsDuetPaletteSheet {
                 ThemeUtils.getCancelOrNeutralButtonTextColor(),
                 ThemeUtils.getCancelOrNeutralButtonBackgroundColor(), () -> {
                     dialog.dismissImmediately();
-                    MusicActivityHook.openSettings(context, "morphe_music_lyrics_text_size");
+                    MusicActivityHook.openSettings(context, "morphe_music_lyrics_text_screen");
                 });
         ScrollView scroll = SheetBottomDialog.createCappedScrollView(context, 70);
         scroll.addView(content);
@@ -162,10 +162,9 @@ public final class LyricsDuetPaletteSheet {
             row.addView(tag, params);
             tagViews.put(agentId, tag);
 
-            String clickedAgent = agentId;
-            tag.setOnClickListener(v -> cyclePreset(clickedAgent, presetSlots, refresh, onChanged));
+            tag.setOnClickListener(v -> cyclePreset(agentId, presetSlots, refresh, onChanged));
             tag.setOnLongClickListener(v -> {
-                openCustomPicker(context, clickedAgent, label, refresh, onChanged);
+                openCustomPicker(context, agentId, label, refresh, onChanged);
                 return true;
             });
         }
