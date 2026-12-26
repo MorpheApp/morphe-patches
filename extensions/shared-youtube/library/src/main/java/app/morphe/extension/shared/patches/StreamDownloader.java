@@ -12,9 +12,9 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.RandomAccessFile;
 import java.net.HttpURLConnection;
-import java.net.URL;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.requests.Requester;
 
 /**
  * Downloads a stream of a video to a file with range requests.
@@ -60,7 +60,7 @@ public final class StreamDownloader {
                 final long chunkEnd = Math.min(length, position + CHUNK_BYTES) - 1;
                 HttpURLConnection connection = null;
                 try {
-                    connection = (HttpURLConnection) new URL(url).openConnection();
+                    connection = Requester.openConnection(url);
                     connection.setConnectTimeout(HTTP_TIMEOUT_MILLISECONDS);
                     connection.setReadTimeout(HTTP_TIMEOUT_MILLISECONDS);
                     connection.setRequestProperty("User-Agent", userAgent);
