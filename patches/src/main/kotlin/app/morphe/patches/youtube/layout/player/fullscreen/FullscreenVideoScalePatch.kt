@@ -96,7 +96,8 @@ val fullscreenVideoScalePatch = patch(
             "morphe_fullscreen_video_scale_zoom",
             "morphe_fullscreen_video_alignment_top",
             "morphe_fullscreen_video_alignment_center",
-            "morphe_fullscreen_video_alignment_bottom"
+            "morphe_fullscreen_video_alignment_bottom",
+            "morphe_fullscreen_video_alignment_automatic"
         )
 
         PreferenceScreen.VIDEO_PICTURE.addPreferences(

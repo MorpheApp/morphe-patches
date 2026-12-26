@@ -11,10 +11,12 @@ import android.app.Activity;
 import android.graphics.Rect;
 import android.os.Build;
 import android.util.DisplayMetrics;
+import android.view.DisplayCutout;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import android.view.Window;
+import android.view.WindowInsets;
 import android.view.WindowMetrics;
 
 import androidx.annotation.Nullable;
@@ -75,7 +77,8 @@ public class FullscreenVideoScalePatch {
     public enum VideoVerticalAlignment {
         TOP("morphe_fullscreen_video_alignment_top", -1),
         CENTER("morphe_fullscreen_video_alignment_center", 0),
-        BOTTOM("morphe_fullscreen_video_alignment_bottom", 1);
+        BOTTOM("morphe_fullscreen_video_alignment_bottom", 1),
+        AUTOMATIC("morphe_fullscreen_video_alignment_automatic", 0);
 
         public final String iconBaseName;
 
@@ -283,8 +286,11 @@ public class FullscreenVideoScalePatch {
         switch (Settings.FULLSCREEN_VIDEO_SCALE.get()) {
             case DEFAULT -> {
                 translationX = 0;
-                translationY = Settings.FULLSCREEN_VIDEO_ALIGNMENT.get().direction
-                        * getAlignmentSpace(view, videoBounds, centerY, displayH, videoAR, scaleY);
+                VideoVerticalAlignment alignment = Settings.FULLSCREEN_VIDEO_ALIGNMENT.get();
+                final float space = getAlignmentSpace(view, videoBounds, centerY, displayH, videoAR, scaleY);
+                translationY = alignment == VideoVerticalAlignment.AUTOMATIC
+                        ? getCutoutOffset(view, videoBounds, centerX, centerY, videoAR, scaleY, space)
+                        : alignment.direction * space;
             }
             case STRETCH -> {
                 scaleX *= displayW / contentW;
@@ -306,6 +312,30 @@ public class FullscreenVideoScalePatch {
                     videoBounds.left + content.right(), videoBounds.top + content.bottom());
         }
         applyTransform(view, viewW, viewH, scaleX, scaleY, translationX, translationY, content);
+    }
+
+    private static float getCutoutOffset(View view, @Nullable Rect bounds, float centerX, float centerY,
+                                         float videoAR, float scale, float space) {
+        if (space <= 0 || Build.VERSION.SDK_INT < Build.VERSION_CODES.P) {
+            return 0;
+        }
+        // Read window-relative bounds on each pre-draw. A half turn can change only the insets.
+        WindowInsets insets = view.getRootWindowInsets();
+        DisplayCutout cutout = insets == null ? null : insets.getDisplayCutout();
+        if (cutout == null) {
+            return 0;
+        }
+
+        final int width = bounds == null ? view.getWidth() : bounds.width();
+        final int height = bounds == null ? view.getHeight() : bounds.height();
+        if (bounds != null) {
+            centerX += (bounds.exactCenterX() - view.getWidth() / 2f) * scale;
+            centerY += (bounds.exactCenterY() - view.getHeight() / 2f) * scale;
+        }
+        final float halfWidth = Math.min(width, height * videoAR) * scale / 2f;
+        final float halfHeight = Math.min(height, width / videoAR) * scale / 2f;
+        return CutoutAlignment.offset(centerX - halfWidth, centerY - halfHeight,
+                centerX + halfWidth, centerY + halfHeight, space, cutout.getBoundingRects());
     }
 
     /**

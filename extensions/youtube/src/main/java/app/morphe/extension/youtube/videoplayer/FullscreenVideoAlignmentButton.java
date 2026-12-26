@@ -63,7 +63,8 @@ public class FullscreenVideoAlignmentButton {
             VideoVerticalAlignment next = switch (current) {
                 case TOP -> VideoVerticalAlignment.CENTER;
                 case CENTER -> VideoVerticalAlignment.BOTTOM;
-                case BOTTOM -> VideoVerticalAlignment.TOP;
+                case BOTTOM -> VideoVerticalAlignment.AUTOMATIC;
+                case AUTOMATIC -> VideoVerticalAlignment.TOP;
             };
             Settings.FULLSCREEN_VIDEO_ALIGNMENT.save(next);
             updateButtonIcon(next);
