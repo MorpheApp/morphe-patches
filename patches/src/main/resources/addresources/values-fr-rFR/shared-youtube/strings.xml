@@ -258,9 +258,12 @@ Pour vous connecter, appuyez sur continuer ci-dessous"</string>
   <string name="morphe_hide_notification_media_prev_next_summary">Masque les boutons \'Précédent\' et \'Suivant\' dans la notification multimédia, sur l\'écran de verrouillage et les contrôles du casque</string>
   <string name="morphe_disable_notification_media_seekbar_title">Désactiver la barre de progression</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Empêche le déplacement de la barre de progression sur l\'écran de verrouillage et le panneau de notifications</string>
-  <string name="morphe_seek_notification_media_prev_next_title">Naviguer avec les boutons \'Précédent\' &amp; \'Suivant\'</string>
-  <string name="morphe_seek_notification_media_prev_next_ai_hint">Faire en sorte que les boutons des notifications et de l\'écran de verrouillage avancent ou reculent au lieu de changer de morceaux</string>
-  <string name="morphe_seek_notification_media_prev_next_summary">Change les contrôles des notifications multimédias, de l\'écran de verrouillage et du casque pour avancer ou reculer dans la vidéo au lieu de passer d\'une vidéo à l\'autre</string>
+  <string name="morphe_notification_media_prev_next_title">Boutons Précédent &amp; Suivant</string>
+  <string name="morphe_notification_media_prev_next_ai_hint">Faire en sorte que les boutons des notifications et de l\'écran de verrouillage avancent ou reculent au lieu de changer de morceaux</string>
+  <string name="morphe_notification_media_prev_next_summary">Pour la notification multimédia, l\'écran de verrouillage et les commandes du casque</string>
+  <string name="morphe_notification_media_prev_next_entry_change_video">Changer de vidéo</string>
+  <string name="morphe_notification_media_prev_next_entry_seek">Retour rapide et avance rapide</string>
+  <string name="morphe_notification_media_prev_next_entry_hide">Masquer</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Durée du retour en arrière</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Secondes de retour en arrière avec le bouton \'Précédent\'</string>
   <string name="morphe_seek_notification_media_fast_forward_length_title">Durée de l\'avance rapide</string>
@@ -502,6 +505,10 @@ L'identifiant de la vidéo que vous regardez est envoyé à l'API de Return YouT
   <string name="morphe_glass_category_title">Verre</string>
   <string name="morphe_cancel">Annuler</string>
   <string name="morphe_comments_screen_summary">Choisissez les composants qui apparaissent dans la section des commentaires</string>
+  <string name="morphe_comment_translate_title">Traduire les commentaires</string>
+  <string name="morphe_comment_translate_summary">Traduit les commentaires dès qu\'ils sont à l\'écran</string>
+  <string name="morphe_comment_translate_style_title">Style de traduction</string>
+  <string name="morphe_comment_translate_style_original_and_translated">Original (traduit)</string>
   <string name="morphe_copy_code">Copier le code</string>
   <string name="morphe_corner_radius_title">Rayon d\'arrondi</string>
   <string name="morphe_do_not_show_again">Ne plus afficher</string>
@@ -542,7 +549,9 @@ L'identifiant de la vidéo que vous regardez est envoyé à l'API de Return YouT
   <string name="morphe_private_user_id_title">Votre ID utilisateur privé</string>
   <string name="morphe_rename">Renommer</string>
   <string name="morphe_show_settings_button_title">Afficher un bouton \'Paramètres\'</string>
-  <string name="morphe_show_settings_button_type_title">Action du bouton \'Paramètres\'</string>
+  <string name="morphe_settings_button_entry_off">Désactivée</string>
+  <string name="morphe_settings_button_entry_morphe">Un appui ouvre les paramètres de Morphe, un appui long ouvre les paramètres de l\'application</string>
+  <string name="morphe_settings_button_entry_app">Un appui ouvre les paramètres de l\'application, un appui long ouvre les paramètres de Morphe</string>
   <string name="morphe_show_video_effect_menu_title">Afficher un menu \'Effet vidéo\'</string>
   <string name="morphe_submit">Soumettre</string>
   <string name="morphe_time_adjustment_step_title">Pas d\'ajustement du temps</string>

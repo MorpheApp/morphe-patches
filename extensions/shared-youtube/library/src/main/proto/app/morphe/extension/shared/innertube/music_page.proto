@@ -1,0 +1,331 @@
+syntax = "proto3";
+
+package app.morphe.extension.shared.innertube.page;
+
+option optimize_for = LITE_RUNTIME;
+option java_package = "app.morphe.extension.shared.innertube.page";
+option java_outer_classname = "MusicPage";
+
+// Pages of YouTube Music created by Morphe, which the app shows with its own list rows.
+// Only the fields these pages use are declared.
+
+message Page {
+    ResponseContext responseContext = 1;
+    PageContents contents = 9;
+    ContinuationContents continuationContents = 10;
+    PageHeader header = 13;
+}
+
+message ResponseContext {
+    int32 maxAgeSeconds = 7;
+}
+
+// New rows for a page that is open.
+message ContinuationContents {
+    SectionListRenderer sectionListRenderer = 49399797;
+}
+
+message PageHeader {
+    MusicHeaderRenderer musicHeaderRenderer = 99965204;
+}
+
+message MusicHeaderRenderer {
+    Text title = 1;
+    HeaderContent content = 6;
+}
+
+message HeaderContent {
+    PivotHeaderRenderer pivotHeaderRenderer = 272937992;
+}
+
+message PivotHeaderRenderer {
+    Text title = 1;
+    // Same values as the header the app shows for the library when offline.
+    int32 textStyle = 8;
+    int32 headerStyle = 9;
+}
+
+message PageContents {
+    SingleColumnBrowseResultsRenderer singleColumnBrowseResultsRenderer = 58173949;
+}
+
+message SingleColumnBrowseResultsRenderer {
+    repeated Tab tabs = 1;
+}
+
+message Tab {
+    TabRenderer tabRenderer = 58174010;
+}
+
+message TabRenderer {
+    Command endpoint = 1;
+    string title = 2;
+    bool selected = 3;
+    TabContent content = 4;
+    string tabIdentifier = 11;
+}
+
+message TabContent {
+    SectionListRenderer sectionListRenderer = 49399797;
+}
+
+message SectionListRenderer {
+    repeated Section contents = 1;
+    repeated Continuation continuations = 2;
+    SectionListHeader header = 6;
+}
+
+message SectionListHeader {
+    ChipCloudRenderer chipCloudRenderer = 90823135;
+}
+
+message ChipCloudRenderer {
+    repeated Chip chips = 1;
+    ChipSelectionBehavior selectionBehavior = 13;
+}
+
+enum ChipSelectionBehavior {
+    CHIP_SELECTION_BEHAVIOR_UNKNOWN = 0;
+    CHIP_SELECTION_BEHAVIOR_SINGLE_SELECT_ALWAYS_SELECTED = 4;
+}
+
+message Chip {
+    ChipRenderer chipRenderer = 91394224;
+}
+
+message ChipRenderer {
+    Text text = 2;
+    Command onTap = 3;
+    bool selected = 9;
+}
+
+message Section {
+    oneof data {
+        ItemSectionRenderer itemSectionRenderer = 50195462;
+        MusicShelfRenderer musicShelfRenderer = 91303872;
+    }
+}
+
+message ItemSectionRenderer {
+    repeated ItemSectionContent contents = 1;
+}
+
+message ItemSectionContent {
+    MessageRenderer messageRenderer = 58508690;
+}
+
+message MessageRenderer {
+    Text text = 1;
+}
+
+message MusicShelfRenderer {
+    Text title = 1;
+    repeated ShelfContent contents = 2;
+    ShelfDivider divider = 19;
+}
+
+message ShelfDivider {
+    ShelfDividerRenderer shelfDividerRenderer = 132810515;
+}
+
+message ShelfDividerRenderer {
+    bool hidden = 1;
+}
+
+message ShelfContent {
+    TwoColumnItemRenderer twoColumnItemRenderer = 161429595;
+}
+
+message TwoColumnItemRenderer {
+    ItemThumbnail thumbnail = 1;
+    Text title = 3;
+    Text subtitle = 4;
+    Command onTap = 5;
+    ItemMenu menu = 9;
+    MenuStyle menuStyle = 13;
+    ThumbnailSize thumbnailSize = 23;
+}
+
+// The menu always opens with a long press on the row.
+enum MenuStyle {
+    MENU_STYLE_DEFAULT = 0;
+    MENU_STYLE_TOP_LEVEL_BUTTONS = 1;
+    MENU_STYLE_BUTTON = 2;
+}
+
+enum ThumbnailSize {
+    THUMBNAIL_SIZE_DEFAULT = 0;
+    THUMBNAIL_SIZE_LARGE = 1;
+    THUMBNAIL_SIZE_EXTRA_LARGE = 2;
+}
+
+message ItemThumbnail {
+    MusicThumbnailRenderer musicThumbnailRenderer = 164480666;
+}
+
+message MusicThumbnailRenderer {
+    ThumbnailDetails thumbnail = 1;
+    ThumbnailScale scale = 3;
+}
+
+enum ThumbnailScale {
+    THUMBNAIL_SCALE_UNKNOWN = 0;
+    THUMBNAIL_SCALE_ASPECT_FILL = 1;
+    THUMBNAIL_SCALE_ASPECT_FIT = 2;
+}
+
+message ThumbnailDetails {
+    repeated Thumbnail thumbnails = 1;
+}
+
+message Thumbnail {
+    string url = 1;
+    int32 width = 2;
+    int32 height = 3;
+}
+
+message Text {
+    repeated TextRun runs = 1;
+}
+
+message TextRun {
+    string text = 1;
+}
+
+message ItemMenu {
+    MenuRenderer menuRenderer = 66439850;
+}
+
+message MenuRenderer {
+    repeated MenuItem items = 1;
+}
+
+message MenuItem {
+    oneof data {
+        MenuItemRenderer menuNavigationItemRenderer = 66441108;
+        MenuItemRenderer menuServiceItemRenderer = 66441155;
+    }
+}
+
+message MenuItemRenderer {
+    Text text = 1;
+    MenuIcon icon = 2;
+    Command command = 3;
+}
+
+message MenuIcon {
+    int32 iconType = 1;
+}
+
+message Command {
+    oneof data {
+        BrowseEndpoint browseEndpoint = 48687626;
+        WatchEndpoint watchEndpoint = 48687757;
+        WatchPlaylistEndpoint watchPlaylistEndpoint = 52666186;
+        SnackbarCommand snackbarCommand = 76623563;
+        ShareEntityEndpoint shareEntityEndpoint = 90650344;
+        SectionListReloadEndpoint sectionListReloadEndpoint = 120837120;
+        QueueAddEndpoint queueAddEndpoint = 163162354;
+    }
+}
+
+// Replaces the rows of the page with the ones of the continuation.
+message SectionListReloadEndpoint {
+    Continuation continuation = 1;
+}
+
+message Continuation {
+    oneof data {
+        NextContinuationData nextContinuationData = 52047593;
+        ReloadContinuationData reloadContinuationData = 60487319;
+    }
+}
+
+// Adds rows at the end of the page.
+message NextContinuationData {
+    string continuation = 1;
+    // If the rows are requested before the end of the page is reached.
+    bool preload = 7;
+    oneof preloadTime {
+        // As soon as the page is shown.
+        bool preloadImmediately = 8;
+        // When only this many rows are left.
+        int32 preloadRemainingRows = 9;
+    }
+}
+
+// Replaces all rows of the page.
+message ReloadContinuationData {
+    string continuation = 1;
+}
+
+message BrowseEndpoint {
+    string browseId = 2;
+    BrowseEndpointContext context = 6;
+}
+
+message BrowseEndpointContext {
+    BrowseEndpointMusicConfig browseEndpointMusicConfig = 172183029;
+}
+
+message BrowseEndpointMusicConfig {
+    PageType pageType = 1;
+}
+
+enum PageType {
+    PAGE_TYPE_UNKNOWN = 0;
+    PAGE_TYPE_ALBUM = 1;
+    PAGE_TYPE_ARTIST = 2;
+}
+
+message WatchEndpoint {
+    string videoId = 1;
+    string playlistId = 2;
+}
+
+message WatchPlaylistEndpoint {
+    string playlistId = 1;
+    string params = 4;
+}
+
+message QueueAddEndpoint {
+    QueueTarget queueTarget = 1;
+    QueueInsertPosition queueInsertPosition = 2;
+    repeated Command commands = 3;
+}
+
+message QueueTarget {
+    string videoId = 1;
+    string playlistId = 2;
+    // Plays the target if the queue is empty.
+    Command watchCommand = 4;
+}
+
+enum QueueInsertPosition {
+    QUEUE_INSERT_UNKNOWN = 0;
+    QUEUE_INSERT_AFTER_CURRENT_VIDEO = 1;
+    QUEUE_INSERT_AT_END = 2;
+}
+
+message SnackbarCommand {
+    SnackbarAction action = 1;
+}
+
+message SnackbarAction {
+    SnackbarRenderer snackbarRenderer = 73850394;
+}
+
+message SnackbarRenderer {
+    Text text = 1;
+}
+
+message ShareEntityEndpoint {
+    string serializedShareEntity = 1;
+    int32 sharePanelType = 6;
+}
+
+// Encoded as Base64 in serializedShareEntity.
+message ShareEntity {
+    string videoId = 1;
+    string playlistId = 2;
+}

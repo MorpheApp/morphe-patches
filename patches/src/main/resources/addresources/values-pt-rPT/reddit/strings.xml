@@ -712,6 +712,20 @@ Isso não pode ser desativado no aplicativo. Somente a limpeza dos dados do apli
   <string name="morphe_app_icon_choose_title">Escolher ícone da aplicação</string>
   <string name="morphe_app_icon_default">Padrão</string>
   <string name="morphe_app_icon_unknown">Desconhecido</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">Legendas automáticas</string>
+  <string name="morphe_auto_captions_summary">Mostra legendas sobre vídeos que não têm. O seu telemóvel as cria, portanto o som não é enviado para lado nenhum. Requer Android 13 ou mais recente. O Reddit pede a permissão do microfone, mas apenas o som do vídeo é usado</string>
+  <string name="morphe_auto_captions_ai_hint">Legendas para vídeos, fala para texto, assistir sem som, deficiência auditiva</string>
+  <string name="morphe_auto_captions_engine_title">Motor de legendas</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">Botão CC nos vídeos</string>
+  <string name="morphe_auto_captions_button_summary">Toque em CC num vídeo para ocultar ou mostrar legendas</string>
+  <string name="morphe_auto_captions_button_show">Mostrar legendas</string>
+  <string name="morphe_auto_captions_button_hide">Ocultar legendas</string>
+  <string name="morphe_auto_captions_downloading">A transferir o modelo de legendas…</string>
+  <string name="morphe_auto_captions_nano_unavailable">O Gemini Nano não está disponível neste telemóvel. A usar o Android</string>
+  <string name="morphe_auto_captions_unavailable">As legendas não estão disponíveis neste telemóvel</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Desativar atualização automática do feed inicial</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Retornar ao aplicativo após algum tempo não recarrega mais o feed inicial nem o move para o topo. Puxar para atualizar continua funcionando</string>

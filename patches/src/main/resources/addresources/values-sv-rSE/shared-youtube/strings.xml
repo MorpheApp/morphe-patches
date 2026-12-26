@@ -258,9 +258,12 @@ Tryck på fortsätt nedan för att logga in"</string>
   <string name="morphe_hide_notification_media_prev_next_summary">Döljer knapparna Föregående och Nästa i medieaviseringen, på låsskärmen och för hörlursstyrning</string>
   <string name="morphe_disable_notification_media_seekbar_title">Inaktivera sökfältet</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Förhindrar att sökreglaget kan dras på låsskärmen och i aviseringspanelen</string>
-  <string name="morphe_seek_notification_media_prev_next_title">Sök med föregående &amp; nästa-knappar</string>
-  <string name="morphe_seek_notification_media_prev_next_ai_hint">Gör så att knapparna för aviseringar och låsskärmen spolar framåt och bakåt istället för att byta spår</string>
-  <string name="morphe_seek_notification_media_prev_next_summary">Ändrar kontrollerna för meddelandeanvisning, låsskärm och hörlurar så att de söker istället för att byta videor</string>
+  <string name="morphe_notification_media_prev_next_title">Föregående &amp; nästa-knappar</string>
+  <string name="morphe_notification_media_prev_next_ai_hint">Gör så att knapparna i aviseringen och på låsskärmen spolar framåt och bakåt istället för att byta spår</string>
+  <string name="morphe_notification_media_prev_next_summary">För mediaaviseringen, låsskärmen och kontrollerna för hörlurar</string>
+  <string name="morphe_notification_media_prev_next_entry_change_video">Byt videor</string>
+  <string name="morphe_notification_media_prev_next_entry_seek">Spola bakåt och framåt</string>
+  <string name="morphe_notification_media_prev_next_entry_hide">Dölj</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Återinspelningslängd</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Antal sekunder för återinspelningsåtgärd med föregående-knapp</string>
   <string name="morphe_seek_notification_media_fast_forward_length_title">Spola fram-längd</string>
@@ -502,6 +505,10 @@ ID för videon du tittar på skickas till Return YouTube Dislike API, och dina g
   <string name="morphe_glass_category_title">Glas</string>
   <string name="morphe_cancel">Avbryt</string>
   <string name="morphe_comments_screen_summary">Välj vilka komponenter som visas i kommentarsfältet</string>
+  <string name="morphe_comment_translate_title">Översätt kommentarer</string>
+  <string name="morphe_comment_translate_summary">Översätter kommentarer när de visas på skärmen</string>
+  <string name="morphe_comment_translate_style_title">Översättningsstil</string>
+  <string name="morphe_comment_translate_style_original_and_translated">Original (översatt)</string>
   <string name="morphe_copy_code">Kopiera kod</string>
   <string name="morphe_corner_radius_title">Hörnradie</string>
   <string name="morphe_do_not_show_again">Visa inte igen</string>
@@ -542,7 +549,9 @@ ID för videon du tittar på skickas till Return YouTube Dislike API, och dina g
   <string name="morphe_private_user_id_title">Ditt privata användar-id</string>
   <string name="morphe_rename">Byt namn</string>
   <string name="morphe_show_settings_button_title">Visa knappen Inställningar</string>
-  <string name="morphe_show_settings_button_type_title">Åtgärd för knappen Inställningar</string>
+  <string name="morphe_settings_button_entry_off">Av</string>
+  <string name="morphe_settings_button_entry_morphe">Tryck öppnar Morphe-inställningar, långt tryck öppnar appinställningar</string>
+  <string name="morphe_settings_button_entry_app">Tryck öppnar appinställningar, långt tryck öppnar Morphe-inställningar</string>
   <string name="morphe_show_video_effect_menu_title">Visa meny för videovideeffekter</string>
   <string name="morphe_submit">Skicka in</string>
   <string name="morphe_time_adjustment_step_title">Tidsjusteringssteg</string>

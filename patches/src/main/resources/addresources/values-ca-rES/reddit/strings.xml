@@ -712,6 +712,20 @@ Això no es pot desactivar des de l'aplicació. Només es pot desfer esborrant l
   <string name="morphe_app_icon_choose_title">Trieu la icona de l\'aplicació</string>
   <string name="morphe_app_icon_default">Per defecte</string>
   <string name="morphe_app_icon_unknown">Desconegut</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">Subtítols automàtics</string>
+  <string name="morphe_auto_captions_summary">Mostra subtítols sobre els vídeos que no en tenen. El teu telèfon els genera, de manera que el so no s\'envia a cap lloc. Requereix Android 13 o una versió posterior. Reddit demana el permís del micròfon, però només s\'utilitza el so del vídeo</string>
+  <string name="morphe_auto_captions_ai_hint">Subtítols per a vídeos, veu a text, mirar sense so, dificultat auditiva</string>
+  <string name="morphe_auto_captions_engine_title">Motor de subtítols</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">Botó CC als vídeos</string>
+  <string name="morphe_auto_captions_button_summary">Toca CC en un vídeo per amagar o mostrar els subtítols</string>
+  <string name="morphe_auto_captions_button_show">Mostra els subtítols</string>
+  <string name="morphe_auto_captions_button_hide">Amaga els subtítols</string>
+  <string name="morphe_auto_captions_downloading">S\'està baixant el model de subtítols…</string>
+  <string name="morphe_auto_captions_nano_unavailable">Gemini Nano no està disponible en aquest telèfon. S\'utilitza Android</string>
+  <string name="morphe_auto_captions_unavailable">Els subtítols no estan disponibles en aquest telèfon</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Desactiva l\'actualització automàtica del feed d\'inici</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Si tornes a l\'aplicació després d\'un temps, el feed d\'inici ja no es recarregarà ni es desplaçarà cap a dalt. L\'opció de descriptors d\'arrastrar per actualitzar continua funcionant</string>

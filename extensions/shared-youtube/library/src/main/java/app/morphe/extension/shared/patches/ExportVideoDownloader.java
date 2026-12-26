@@ -349,7 +349,8 @@ public final class ExportVideoDownloader {
                 throw new NoStreamsException("No audio streams with a url");
             }
 
-            Video video = create(videoId, detailsWithTitle(videoId, response, data.client()),
+            Video video = create(videoId,
+                    BaseInAppDownloadsPatch.detailsWithTitle(videoId, response.getVideoDetails(), data.client()),
                     data.client().getUserAgent());
             video.videoStreams.addAll(videoStreams);
             video.audioStreams.addAll(audioStreams);
@@ -368,28 +369,6 @@ public final class ExportVideoDownloader {
                     .thenComparing(Quality::hdr, Comparator.reverseOrder())
                     .reversed());
             return video;
-        }
-
-        /**
-         * The TV clients answer without the title and channel of the video, which name the file
-         * and tag the audio, so they are then taken from another download client.
-         *
-         * @param response Response the streams are of.
-         * @return The video details, without a title if no download client answers with one.
-         */
-        private static VideoDetails detailsWithTitle(String videoId, PlayerResponse response,
-                                                     ClientType streamsClient) {
-            VideoDetails details = response.getVideoDetails();
-            if (!details.getTitle().isEmpty()) {
-                return details;
-            }
-
-            VideoDetails otherDetails = BaseInAppDownloadsPatch.fetchFromNextClients(videoId, streamsClient,
-                    "video details", playerResponse -> {
-                        VideoDetails clientDetails = PlayerResponse.parseFrom(playerResponse).getVideoDetails();
-                        return clientDetails.getTitle().isEmpty() ? null : clientDetails;
-                    });
-            return otherDetails == null ? details : otherDetails;
         }
 
         /**

@@ -8,9 +8,8 @@
 package app.morphe.patches.music.interaction.soundproof
 
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.patch.resourceXml
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
-import app.morphe.patches.music.misc.playservice.is_9_39_or_greater
+import app.morphe.patches.music.misc.playertopbar.addPlayerTopBarButton
 import app.morphe.patches.music.misc.playservice.versionCheckPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
@@ -57,33 +56,7 @@ private val soundProofButtonResourcePatch = patch(
             )
         )
 
-        val playerLayouts = mutableListOf("res/layout/watch_while_layout.xml")
-        if (is_9_39_or_greater) {
-            // Inflated instead of the layout above when a server flag defers the player.
-            playerLayouts += "res/layout/watch_while_layout_player.xml"
-        }
-
-        playerLayouts.forEach { playerLayout ->
-            resourceXml(playerLayout).use { layout ->
-                // Top bar: collapse, spacer, centered audio and video switch, cast, overflow menu.
-                val castButton = layout.elementByAttribute("android:id", "@id/cast_button_container")
-                val topBar = castButton.parent!!
-
-                // The switch gets the width left over by the other views, and the spacer is as wide
-                // as a button only to keep the switch centered. The button replaces the spacer when
-                // it is shown, so the switch keeps its width and stays centered.
-                val spacer = topBar.children("Space").first()
-                spacer.setAttribute("android:id", "@+id/morphe_soundproof_spacer")
-
-                topBar.insertChild(spacer.index, BUTTON_VIEW_TAG) {
-                    setAttribute("android:id", "@+id/morphe_soundproof_button")
-                    setAttribute("android:layout_width", "@dimen/remix_generic_button_size")
-                    setAttribute("android:layout_height", "@dimen/remix_generic_button_size")
-                    setAttribute("android:scaleType", "center")
-                    setAttribute("style", "@style/MusicPlayerButton")
-                }
-            }
-        }
+        addPlayerTopBarButton(BUTTON_VIEW_TAG, "morphe_soundproof_button")
     }
 }
 

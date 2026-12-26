@@ -16,9 +16,10 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 /**
  * Adds a button to the top of the player. The order of the buttons is set by the extension.
  *
- * @param extensionClass Class of the button, which adds it in `initializeTopButton()`.
+ * @param extensionClass Class of the button.
+ * @param extensionMethod Method that is given the root view of the player controls and adds the button.
  */
-internal fun addPlayerTopButton(extensionClass: String) {
+internal fun addPlayerTopButton(extensionClass: String, extensionMethod: String = "initializeTopButton") {
     PlayerTopControlsInflateFingerprint.let {
         // Other patches can insert code before the insertion point.
         it.clearMatch()
@@ -27,7 +28,7 @@ internal fun addPlayerTopButton(extensionClass: String) {
 
         it.method.addInstruction(
             inflatedView.index + 1,
-            "invoke-static { v$register }, $extensionClass->initializeTopButton(Landroid/view/View;)V"
+            "invoke-static { v$register }, $extensionClass->$extensionMethod(Landroid/view/View;)V"
         )
     }
 }

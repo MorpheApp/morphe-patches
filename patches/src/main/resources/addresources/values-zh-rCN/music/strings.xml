@@ -142,6 +142,8 @@ Second \"item\" text"</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">在“下载”菜单中使用外部下载器</string>
   <string name="morphe_external_downloader_menu_summary">菜单中的下载选项将打开你的外部下载器</string>
+  <string name="morphe_download_force_1080p_title">强制下载 1080p</string>
+  <string name="morphe_download_force_1080p_summary">即使 YouTube Music 选择较低画质，只要此设备能够解码，也会保存 1080p 下载内容</string>
   <string name="morphe_download_force_4k_summary">即使 YouTube Music 认为此设备无法播放，仍强制保存 1440p 和 4K 下载内容</string>
   <string name="morphe_music_sync_in_app_downloads_title">显示已下载的歌曲</string>
   <string name="morphe_music_sync_in_app_downloads_summary">歌曲菜单对已下载的歌曲显示“已下载”，且“下载”选项用于请求移除已下载的歌曲</string>
@@ -233,10 +235,9 @@ Second \"item\" text"</string>
   <string name="morphe_crossfade_duration_750ms">750 毫秒</string>
   <string name="morphe_crossfade_duration_11000ms">11 秒</string>
   <string name="morphe_crossfade_duration_12000ms">12 秒</string>
+  <string name="morphe_music_crossfade_when_title">何时交叉淡入淡出</string>
   <string name="morphe_music_crossfade_on_skip_title">手动跳过时启用淡入</string>
-  <string name="morphe_music_crossfade_on_skip_summary">手动跳到下一曲目时应用淡入淡出效果</string>
   <string name="morphe_music_crossfade_on_auto_advance_title">自动播放时启用淡入</string>
-  <string name="morphe_music_crossfade_on_auto_advance_summary">曲目自然结束时应用淡入淡出效果</string>
   <string name="morphe_music_crossfade_session_control_title">会话控制</string>
   <string name="morphe_music_crossfade_session_control_summary">长按播放列表按钮可暂停或恢复淡入淡出效果</string>
   <string name="morphe_music_crossfade_paused_toast">此会话已暂停交叉淡入</string>
@@ -275,6 +276,17 @@ Second \"item\" text"</string>
   <!-- interaction.casting.castingPatch -->
   <string name="morphe_music_casting_title">投放</string>
   <string name="morphe_music_casting_summary">投屏按钮还可以将无广告内容投射到投屏设备，并流式传输到您 Wi-Fi 网络上的 Sonos 和其他 UPnP 扬声器</string>
+  <string name="morphe_music_casting_upnp_track_change_title">在 UPnP 音箱上切换曲目</string>
+  <string name="morphe_music_casting_cast_track_change_title">在无广告的 Cast 设备上切换曲目</string>
+  <string name="morphe_music_casting_track_change_entry_queue">预加载下一首曲目</string>
+  <string name="morphe_music_casting_track_change_entry_load">在上一首曲目播放后加载下一首曲目</string>
+  <string name="morphe_music_casting_upnp_track_change_entry_continuous">为每首曲目重新加载同一串流</string>
+  <string name="morphe_music_casting_cast_track_change_entry_continuous">播放一个串流并仅显示第一首曲目</string>
+  <string name="morphe_music_casting_track_start_correction_title">投屏时在曲目之间拆分</string>
+  <string name="morphe_music_casting_track_start_correction_entry_0">自动</string>
+  <string name="morphe_music_casting_track_start_correction_entry_250">提前 0.25 秒</string>
+  <string name="morphe_music_casting_track_start_correction_entry_500">提前 0.5 秒</string>
+  <string name="morphe_music_casting_track_start_correction_entry_1000">提前 1 秒</string>
   <string name="morphe_music_casting_sheet_title">连接到设备</string>
   <string name="morphe_music_casting_searching">正在搜索 Wi-Fi 网络上的扬声器……</string>
   <string name="morphe_music_casting_choose_speaker">选择 Wi-Fi 网络上的扬声器</string>
@@ -358,6 +370,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_playlist_track_tap_action_entry_add_to_queue">将所选曲目添加到队列</string>
   <!-- 'Added to queue' should be translated using the same localized wording YouTube Music displays for the toast. -->
   <string name="morphe_music_playlist_track_tap_added_to_queue">已添加到队列</string>
+  <!-- layout.uploaddate.showUploadDatePatch -->
+  <string name="morphe_music_show_upload_date_title">显示上传日期</string>
+  <string name="morphe_music_upload_date_summary">显示在艺人名称下方，位于播放器和歌曲菜单中</string>
+  <string name="morphe_music_upload_date_entry_off">关闭</string>
+  <string name="morphe_music_upload_date_entry_relative">多久以前</string>
+  <string name="morphe_music_upload_date_entry_exact">确切日期</string>
   <!-- layout.playlisttags.playlistTagsPatch -->
   <string name="morphe_music_playlist_tags_screen_title">播放列表标签</string>
   <string name="morphe_music_playlist_tags_screen_summary">为播放列表添加标签并按标签过滤音乐库</string>
@@ -458,17 +476,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_light_theme_title">浅色主题</string>
   <string name="morphe_music_theme_colors_summary">应用的浅色主题、背景、文本和强调色</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
-  <string name="morphe_music_change_miniplayer_color_title">更改颜色</string>
-  <string name="morphe_music_change_miniplayer_color_summary">迷你播放器颜色与全屏播放器一致</string>
+  <string name="morphe_music_miniplayer_color_entry_default">默认</string>
+  <string name="morphe_music_miniplayer_color_entry_match_player">与全屏播放器一致</string>
   <string name="morphe_music_custom_miniplayer_color_title">自定义颜色</string>
-  <string name="morphe_music_custom_miniplayer_color_summary">使用自定义颜色而非专辑封面颜色</string>
   <string name="morphe_music_custom_miniplayer_color_value_title">小型播放器颜色</string>
-  <string name="morphe_music_custom_miniplayer_color_value_summary">小型播放器的背景颜色</string>
   <string name="morphe_music_change_navigation_bar_color_title">更改导航栏颜色</string>
   <string name="morphe_music_change_navigation_bar_color_summary">使导航栏颜色与全屏播放器匹配</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
   <string name="morphe_music_miniplayer_next_button_title">显示下一曲按钮</string>
   <string name="morphe_music_miniplayer_previous_button_title">显示上一曲按钮</string>
+  <!-- layout.miniplayer.miniplayerTopProgressBarPatch -->
+  <string name="morphe_music_miniplayer_top_progress_bar_title">在顶部显示进度条</string>
+  <string name="morphe_music_miniplayer_top_progress_bar_summary">当迷你播放器位于屏幕顶部时（例如打开歌词或队列面板时）显示迷你播放器进度条</string>
   <!-- layout.miniplayer.enableForcedMiniplayerPatch -->
   <string name="morphe_music_enable_forced_miniplayer_title">启用强制最小播放器</string>
   <string name="morphe_music_enable_forced_miniplayer_summary">防止播放器在新曲目开始时自动扩展到全屏</string>
@@ -476,6 +495,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_title">启用滑动关闭</string>
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">允许通过在迷你播放器上向下滑动来关闭它</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
+  <string name="morphe_music_back_opens_home_title">返回键先打开主页再关闭应用</string>
+  <string name="morphe_music_back_opens_home_summary">从其他标签页按返回会打开主页标签页。在主页标签页上连续按两次返回会关闭应用</string>
+  <string name="morphe_music_back_opens_home_toast">再按一次返回即可关闭应用</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">隐藏主页按钮</string>
   <!-- 'Samples' should be translated using the same localized wording YouTube Music displays for the tab. -->
@@ -491,9 +514,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_title">恢复“采样”标签页</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_summary">恢复被 YouTube Music 移除的、位于“首页”和“搜索”之间的“采样”标签页</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">在底部栏中恢复短音乐片段标签页</string>
+  <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_title">显示“订阅”按钮</string>
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_summary">打开一个页面，按最新排序显示你订阅的艺术家和频道的新视频、专辑和单曲</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">显示下载按钮</string>
-  <string name="morphe_music_show_navigation_bar_settings_button_type_summary">启用时，点击打开 Morphe 设置，长按打开 YouTube Music 设置；禁用以交换两者</string>
   <string name="morphe_music_navigation_bar_glass_summary">将导航栏显示为浮动的、圆角的、半透明的胶囊形</string>
   <string name="morphe_music_navigation_bar_glass_size_title">玻璃导航栏尺寸与样式</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">调整玻璃导航栏的高度、宽度、按钮间距、不透明度和边缘亮度，并可实时预览。超出屏幕宽度的按钮将被隐藏</string>
@@ -681,6 +706,14 @@ Second \"item\" text"</string>
   <string name="morphe_music_soundproof_about_summary">"艺术家数据来自 SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps)，每天下载一次。跳过则不会发送任何关于您播放内容的信息。打开 SoundProof 表格会将当前的艺术家名称发送到 SoundProof 服务器，以显示最新的投票情况并进行投票。服务器通过 IP 地址区分投票者，因此您的投票在另一个网络上显示可能会有所不同。
 
 该数据库根据 ODC 开放数据库许可 (ODbL) 授权。来自 xoundbyte 的 Soul Over AI 的条目根据 CC BY 4.0 授权。不隶属于或由 SoundProof 或 Soul Over AI 背书。"</string>
+  <!-- layout.subscriptions.subscriptionsFeedPatch -->
+  <string name="morphe_music_subscriptions_empty">你订阅的艺术家和频道的新视频、专辑和单曲将显示在此处</string>
+  <string name="morphe_music_subscriptions_loading">正在加载其余订阅内容</string>
+  <!-- Filters at the top of the page: everything, only the releases, and only the videos (which has its own string). -->
+  <string name="morphe_music_subscriptions_filter_all">全部</string>
+  <string name="morphe_music_subscriptions_filter_releases">专辑和单曲</string>
+  <!-- 'Go to artist' should be translated using the same localized wording YouTube Music displays for the menu item. -->
+  <string name="morphe_music_subscriptions_go_to_artist">前往艺术家</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">动态封面</string>
   <string name="morphe_music_animated_artwork_screen_summary">在播放器中显示 Spotify、Apple Music 和 Yandex Music 的动态封面</string>
@@ -1027,10 +1060,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_word_anim_character_desc">在每个单词或单元的时间戳开始时立即点亮</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">卡拉OK</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">仅高亮当前活动单词，并再次调暗之前的单词</string>
-  <string name="morphe_music_lyrics_spring_scroll_title">使用弹簧滚动</string>
-  <string name="morphe_music_lyrics_spring_scroll_summary">使用弹簧物理效果滚动歌词，并使每行相对于上一行稍有偏移。在低端设备上可将其关闭以节省电量</string>
-  <string name="morphe_music_lyrics_relax_scroll_title">轻松滚动</string>
-  <string name="morphe_music_lyrics_relax_scroll_summary">降低歌词滚动动画的速度，并保持非活动行的大小不变</string>
+  <string name="morphe_music_lyrics_scroll_animation_title">滚动动画</string>
+  <string name="morphe_music_lyrics_scroll_animation_summary">弹性模式会让每行歌词在上一行之后稍有延迟地移动。舒缓模式速度较慢，并使非活动行保持全尺寸。简单模式可在较慢的设备上节省电量</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_simple">简单</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_spring">弹性</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">舒缓</string>
   <string name="morphe_music_lyrics_blur_inactive_title">模糊未激活行</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">轻微模糊当前未在演唱的每一行，距离越远模糊程度越高（Android 12 及更高版本）。在 Android 12 之前，未激活行保持清晰</string>
   <string name="morphe_music_lyrics_gap_dots_title">显示乐器间奏点</string>
@@ -1041,10 +1075,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_line_scale_summary">将当前未演唱的每行稍微缩小，并在变暗的基础上绘制</string>
   <string name="morphe_music_lyrics_split_background_title">单独显示背景人声</string>
   <string name="morphe_music_lyrics_split_background_summary">将背景人声和和声从主唱行分开。将写在括号中的背景人声（例如“哦 我想要你”）移出演唱行，进入自己的一条较暗的行</string>
-  <string name="morphe_music_lyrics_hide_played_title">隐藏已播歌词</string>
-  <string name="morphe_music_lyrics_hide_played_summary">隐藏当前播放行之上的歌词行</string>
-  <string name="morphe_music_lyrics_hide_unplayed_title">隐藏未播歌词</string>
-  <string name="morphe_music_lyrics_hide_unplayed_summary">隐藏当前播放行之下的歌词行</string>
+  <string name="morphe_music_lyrics_hidden_lines_title">隐藏歌词行</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_none">关闭</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_played">已播放的行</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_unplayed">未播放的行</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_both">已播放和未播放的行</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_title">动态背景动画</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">在播放时移动背景；如果 YouTube Music 拥有麦克风权限，背景将随音乐律动。关闭此项可使用静态背景以节省电量</string>
   <string name="morphe_music_lyrics_panel_bg_title">歌词背景</string>
@@ -1292,12 +1327,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">投屏时淡入淡出</string>
   <string name="morphe_music_crossfade_cast_disclaimer_message">投射时不支持淡入淡出。您仍可投射，在停止投射前，歌曲切换时将不使用淡入淡出</string>
   <string name="morphe_music_crossfade_on_seek_title">快进时淡入淡出</string>
-  <string name="morphe_music_crossfade_on_seek_summary">在快进时平滑过渡到新位置，而不是直接跳转</string>
+  <string name="morphe_music_crossfade_pause_resume_title">暂停和恢复时淡出</string>
   <string name="morphe_music_crossfade_pause_fade_title">暂停时淡出</string>
-  <string name="morphe_music_crossfade_pause_fade_summary">在暂停前平滑地降低音量，包括其他应用开始播放音频时</string>
   <string name="morphe_music_crossfade_pause_fade_duration_title">暂停和恢复淡入淡出时长</string>
   <string name="morphe_music_crossfade_resume_fade_title">恢复播放时淡入</string>
-  <string name="morphe_music_crossfade_resume_fade_summary">在暂停后恢复播放时平滑地提高音量</string>
   <string name="morphe_music_crossfade_seek_duration_title">快进淡入淡出时长</string>
   <string name="morphe_music_crossfade_setup_dialog_message">"淡入淡出可同时播放两首歌曲，而目前的流媒体无法实现。它需要开启“伪装视频流”并使用“TV Simply”客户端。
 
@@ -1711,4 +1744,27 @@ Second \"item\" text"</string>
   <string name="morphe_music_ask_music_save">保存</string>
   <string name="morphe_music_ask_music_saved">已保存 %s 并将其复制为 M3U</string>
   <string name="morphe_music_ask_music_replace_message">将 %s 替换为另一首歌曲</string>
+  <!-- interaction.spectrogram.spectrogramPatch -->
+  <string name="morphe_music_spectrogram_title">频谱图</string>
+  <string name="morphe_music_spectrogram_summary">在播放器顶部栏添加一个按钮，点击后显示歌曲的实时频谱图</string>
+  <string name="morphe_music_spectrogram_settings">设置</string>
+  <string name="morphe_music_spectrogram_now">现在</string>
+  <string name="morphe_music_spectrogram_waiting">播放一首歌曲后即可在此处查看</string>
+  <string name="morphe_music_spectrogram_colors">颜色</string>
+  <string name="morphe_music_spectrogram_colors_fire">火焰</string>
+  <string name="morphe_music_spectrogram_colors_gray">灰色</string>
+  <string name="morphe_music_spectrogram_colors_blue_yellow">蓝黄</string>
+  <string name="morphe_music_spectrogram_spacing">音高间距</string>
+  <string name="morphe_music_spectrogram_spacing_musical">音乐</string>
+  <string name="morphe_music_spectrogram_spacing_even">均匀</string>
+  <string name="morphe_music_spectrogram_quality">质量</string>
+  <string name="morphe_music_spectrogram_quality_low">低</string>
+  <string name="morphe_music_spectrogram_quality_medium">中</string>
+  <string name="morphe_music_spectrogram_quality_high">高</string>
+  <string name="morphe_music_spectrogram_quality_maximum">最高</string>
+  <string name="morphe_music_spectrogram_quiet">轻声: %s</string>
+  <string name="morphe_music_spectrogram_quiet_hidden">隐藏</string>
+  <string name="morphe_music_spectrogram_quiet_normal">正常</string>
+  <string name="morphe_music_spectrogram_quiet_boosted">增强</string>
+  <string name="morphe_music_spectrogram_sync">同步: %s 毫秒</string>
 </resources>

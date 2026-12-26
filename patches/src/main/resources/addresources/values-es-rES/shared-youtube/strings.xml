@@ -125,7 +125,7 @@ Para cambiar el icono en todas partes, vuelve a parchear y cambia la opción de 
 
 Si eres usuario de YouTube Premium, este ajuste puede no ser necesario"</string>
   <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_spoof_video_streams_unavailable_summary">Para usar esta función, desactiva \'Simulación de flujos de Morphe MicroG\'</string>
+  <string name="morphe_spoof_video_streams_unavailable_summary">Para usar esta función, desactiva «Falsificación de transmisión de Morphe MicroG»</string>
   <string name="morphe_spoof_video_streams_ai_hint">Corrige videos que no se reproducen, que se quedan cargando o almacenando en búfer, o que muestran un error de reproducción o \"el contenido no está disponible\"</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">No se ha podido obtener ninguna transmisión del cliente</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
@@ -258,9 +258,12 @@ Para iniciar sesión, pulsa continuar a continuación"</string>
   <string name="morphe_hide_notification_media_prev_next_summary">Oculta los botones Anterior y Siguiente en la notificación multimedia, la pantalla de bloqueo y los controles de los auriculares</string>
   <string name="morphe_disable_notification_media_seekbar_title">Desactivar barra de progreso</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Impide arrastrar la barra de progreso en la pantalla de bloqueo y el panel de notificaciones</string>
-  <string name="morphe_seek_notification_media_prev_next_title">Buscar con los botones Anterior y Siguiente</string>
-  <string name="morphe_seek_notification_media_prev_next_ai_hint">Hace que los botones de la notificación y de la pantalla de bloqueo adelanten y retrocedan en lugar de cambiar de pista</string>
-  <string name="morphe_seek_notification_media_prev_next_summary">Cambia los controles de la notificación multimedia, la pantalla de bloqueo y los auriculares para buscar en lugar de cambiar de vídeo</string>
+  <string name="morphe_notification_media_prev_next_title">Botones Anterior &amp; Siguiente</string>
+  <string name="morphe_notification_media_prev_next_ai_hint">Haz que los botones de la notificación y de la pantalla de bloqueo salten hacia adelante y hacia atrás en lugar de cambiar de pista</string>
+  <string name="morphe_notification_media_prev_next_summary">Para la notificación multimedia, la pantalla de bloqueo y los controles de los auriculares</string>
+  <string name="morphe_notification_media_prev_next_entry_change_video">Cambiar vídeos</string>
+  <string name="morphe_notification_media_prev_next_entry_seek">Retroceder y avanzar</string>
+  <string name="morphe_notification_media_prev_next_entry_hide">Ocultar</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Longitud del retroceso</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Segundos para retroceder con el botón Anterior</string>
   <string name="morphe_seek_notification_media_fast_forward_length_title">Longitud del adelanto</string>
@@ -371,12 +374,12 @@ Sin embargo, esto también registrará algunos datos del usuario, como su direcc
   <string name="morphe_remove_viewer_discretion_dialog_title">Eliminar diálogo de discreción del espectador</string>
   <string name="morphe_remove_viewer_discretion_dialog_summary">Esto no omite la restricción de edad. Simplemente la acepta automáticamente</string>
   <!-- misc.spoof.microGStreamSpoofingPatch -->
-  <string name="morphe_microg_stream_spoofing_title">Simulación de flujos de Morphe MicroG</string>
+  <string name="morphe_microg_stream_spoofing_title">Falsificación de transmisión de Morphe MicroG</string>
   <string name="morphe_microg_stream_spoofing_entry_1">Desactivado</string>
   <string name="morphe_microg_stream_spoofing_entry_2">Suplantación local de Morphe MicroG (recomendado)</string>
   <string name="morphe_microg_stream_spoofing_entry_3">Suplantación de API de Morphe MicroG</string>
-  <string name="morphe_microg_stream_spoofing_unsupported_toast">Actualiza MicroG. La versión instalada no admite la simulación de flujos</string>
-  <string name="morphe_microg_stream_spoofing_dialog_title">La simulación de flujos de Morphe MicroG no funciona</string>
+  <string name="morphe_microg_stream_spoofing_unsupported_toast">Actualiza MicroG. La versión instalada no admite la falsificación de transmisión</string>
+  <string name="morphe_microg_stream_spoofing_dialog_title">La falsificación de transmisión de Morphe MicroG no funciona</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
   <string name="morphe_microg_stream_spoofing_dialog_message">"Morphe MicroG no pudo obtener lo necesario para reproducir videos
 
@@ -502,6 +505,10 @@ El ID del vídeo que ves se envía a la API de Return YouTube Dislike, y tus me 
   <string name="morphe_glass_category_title">Cristal</string>
   <string name="morphe_cancel">Cancelar</string>
   <string name="morphe_comments_screen_summary">Elige qué componentes aparecen en la sección de comentarios</string>
+  <string name="morphe_comment_translate_title">Traducir comentarios</string>
+  <string name="morphe_comment_translate_summary">Traduce los comentarios en cuanto aparecen en pantalla</string>
+  <string name="morphe_comment_translate_style_title">Estilo de traducción</string>
+  <string name="morphe_comment_translate_style_original_and_translated">Original (traducido)</string>
   <string name="morphe_copy_code">Copiar código</string>
   <string name="morphe_corner_radius_title">Radio de esquina</string>
   <string name="morphe_do_not_show_again">No volver a mostrar</string>
@@ -542,7 +549,9 @@ El ID del vídeo que ves se envía a la API de Return YouTube Dislike, y tus me 
   <string name="morphe_private_user_id_title">Tu ID de usuario privado</string>
   <string name="morphe_rename">Renombrar</string>
   <string name="morphe_show_settings_button_title">Mostrar botón de Ajustes</string>
-  <string name="morphe_show_settings_button_type_title">Acción del botón de Ajustes</string>
+  <string name="morphe_settings_button_entry_off">Desactivado</string>
+  <string name="morphe_settings_button_entry_morphe">Al tocar se abre la configuración de Morphe; al mantener pulsado se abre la configuración de la aplicación</string>
+  <string name="morphe_settings_button_entry_app">Al tocar se abre la configuración de la aplicación; al mantener pulsado se abre la configuración de Morphe</string>
   <string name="morphe_show_video_effect_menu_title">Mostrar menú de efectos de vídeo</string>
   <string name="morphe_submit">Enviar</string>
   <string name="morphe_time_adjustment_step_title">Paso de ajuste de tiempo</string>

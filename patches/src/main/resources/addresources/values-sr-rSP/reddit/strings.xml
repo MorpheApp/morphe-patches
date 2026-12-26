@@ -712,6 +712,20 @@ Second \"item\" text"</string>
   <string name="morphe_app_icon_choose_title">Изаберите икону апликације</string>
   <string name="morphe_app_icon_default">Подразумевано</string>
   <string name="morphe_app_icon_unknown">Непознат</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">Аутоматски титлови</string>
+  <string name="morphe_auto_captions_summary">Приказује титлове преко видео-снимака који их немају. Телефон их прави, тако да се звук ни на који начин не шаље. Потребан је Android 13 или новији. Reddit тражи дозволу за микрофон, али се користи само звук видео-снимка</string>
+  <string name="morphe_auto_captions_ai_hint">Титлови за видео-снимке, претварање говора у текст, гледање без звука, наглувост</string>
+  <string name="morphe_auto_captions_engine_title">Машина за титлове</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">Дугме CC на видео-снимцима</string>
+  <string name="morphe_auto_captions_button_summary">Додирните CC на видео-снимку да сакријете или прикажете титлове</string>
+  <string name="morphe_auto_captions_button_show">Прикажи титлове</string>
+  <string name="morphe_auto_captions_button_hide">Сакриј титлове</string>
+  <string name="morphe_auto_captions_downloading">Преузимање модела за титлове…</string>
+  <string name="morphe_auto_captions_nano_unavailable">Gemini Nano није доступан на овом телефону. Користи се Android</string>
+  <string name="morphe_auto_captions_unavailable">Титлови нису доступни на овом телефону</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Онемогући аутоматско освежавање почетног фида</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Повратак у апликацију након неког времена више не покреће поновно учитавање почетног фида и његово померање на врх. Повлачење за освежавање и даље ради</string>

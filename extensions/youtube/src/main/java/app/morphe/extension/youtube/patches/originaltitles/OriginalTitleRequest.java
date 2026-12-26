@@ -469,6 +469,7 @@ final class OriginalTitleRequest {
 
     private static String originalTitleFetched(String videoId, String title, String channelName) {
         failedFetchCounts.remove(videoId);
+        RestoreOriginalTitlesPatch.logDamagedText("Original title of: " + videoId, null, title);
         originalVideos.put(videoId, new OriginalVideo(title, channelName.trim()));
         TitleLayouts.originalTitleFetched(videoId, title);
         return title;

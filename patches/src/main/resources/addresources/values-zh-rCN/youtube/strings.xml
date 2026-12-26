@@ -23,7 +23,7 @@ Second \"item\" text"</string>
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
-  <string name="morphe_hide_creator_store_shelf_title">隐藏创作者商店专区</string>
+  <string name="morphe_hide_creator_store_shelf_title">隐藏创作者商店搁架</string>
   <string name="morphe_hide_end_screen_store_banner_title">隐藏片尾商店横幅</string>
   <string name="morphe_hide_general_ads_title">隐藏一般广告</string>
   <string name="morphe_hide_merchandise_banners_title">隐藏商品广告横幅</string>
@@ -131,7 +131,7 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_copy_link_flyout_button_summary">在 Shorts 播放器的菜单中添加“复制链接”项。如果开启了“默认复制时间戳”，则链接将包含时间戳</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_enabled_ai_hint">在你的 Discord 用户个人资料状态中显示你正在观看的视频</string>
-  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence 在您的 Discord 个人资料中显示正在播放的视频
+  <string name="morphe_discord_rpc_about_summary">"设置 Discord 丰富状态来在您的 Discord 个人资料中显示正在播放的视频
 
 如果此设备上安装了 Discord 应用程序，它将在登录的账户上显示该视频。否则，请使用您的 Discord 账户登录
 
@@ -629,6 +629,8 @@ Second \"item\" text"</string>
   <string name="morphe_volume_boost_title">音量增强</string>
   <string name="morphe_volume_boost_summary">向上滑动超过最大音量可增强音量，这可能会导致响亮音频失真</string>
   <!-- layout.animations.forceAnimationsPatch -->
+  <string name="morphe_animate_search_cursor_title">搜索栏光标动画</string>
+  <string name="morphe_animate_search_cursor_summary">输入时光标平滑移动并渐隐，而非闪烁</string>
   <string name="morphe_force_animations_title">强制动画</string>
   <string name="morphe_force_animations_entry_default">默认</string>
   <string name="morphe_force_animations_entry_always_on">始终开启</string>
@@ -709,7 +711,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_home_button_title">隐藏首页按钮</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_you_button">个人中心</string>
-  <string name="morphe_move_you_button_to_toolbar_title">将“您”按钮移至工具栏</string>
+  <string name="morphe_move_you_button_to_toolbar_title">将「我」按钮移至工具栏</string>
   <string name="morphe_move_you_button_to_toolbar_summary">在工具栏而非导航栏中显示「我」按钮</string>
   <string name="morphe_hide_you_button_title">隐藏「我」按钮</string>
   <string name="morphe_hide_you_button_user_dialog_message">"这将隐藏用于访问设置的「我」按钮。
@@ -746,6 +748,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_glass_bottom_margin_summary">调整玻璃导航栏与屏幕底部或系统导航之间的间距</string>
   <string name="morphe_navigation_bar_glass_edge_title">玻璃导航栏边缘</string>
   <string name="morphe_navigation_bar_glass_edge_summary">在玻璃导航栏周围绘制光边</string>
+  <string name="morphe_navigation_bar_glass_edge_match_player_title">与玻璃播放器控件边缘保持一致</string>
+  <string name="morphe_navigation_bar_glass_edge_match_player_summary">以与玻璃播放器控件周围相同的细线均匀绘制玻璃导航栏周围的边缘</string>
   <string name="morphe_navigation_bar_glass_opacity_summary">调整玻璃导航栏的透明度级别（0 为透明，100 为不透明）</string>
   <string name="morphe_navigation_bar_glass_round_title">圆角玻璃导航栏</string>
   <string name="morphe_navigation_bar_glass_round_summary">使玻璃导航栏的两端呈圆弧形，而非像玻璃迷你播放器那样呈圆角</string>
@@ -762,7 +766,6 @@ Second \"item\" text"</string>
   <string name="morphe_show_downloads_button_title">显示下载按钮</string>
   <string name="morphe_show_history_button_title">显示历史记录按钮</string>
   <string name="morphe_show_search_button_title">显示搜索按钮</string>
-  <string name="morphe_show_settings_button_type_summary">启用时，点击打开 Morphe 设置，长按打开 YouTube 设置，禁用以交换两者</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">显示“稍后观看”按钮</string>
   <string name="morphe_swap_create_with_notifications_button_title">交换“创作”按钮与“通知”按钮</string>
@@ -772,10 +775,10 @@ Second \"item\" text"</string>
   <string name="morphe_you_button_account_switcher_title">账号切换器快捷方式</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">长按「我」按钮以打开账号切换器</string>
-  <string name="morphe_hide_account_picture_title">隐藏账户图片</string>
-  <string name="morphe_hide_account_picture_summary">将“您”标签页中的个人资料图片替换为通用账户图标</string>
-  <string name="morphe_hide_account_picture_as_library_title">将标签页显示为“媒体库”</string>
-  <string name="morphe_hide_account_picture_as_library_summary">将“您”标签页中的个人资料图片替换为视频库图标，并将该标签页命名为“媒体库”</string>
+  <string name="morphe_you_tab_icon_title">“You”标签图标</string>
+  <string name="morphe_you_tab_icon_entry_account_picture">账户头像</string>
+  <string name="morphe_you_tab_icon_entry_generic">通用账户图标</string>
+  <string name="morphe_you_tab_icon_entry_library">视频库图标，标签名为“资料库”</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">悬浮按钮</string>
   <string name="morphe_overlay_buttons_screen_summary">选择要在视频播放器上显示的按钮</string>
@@ -1171,8 +1174,6 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_dearrow_titles_search_title">搜索结果</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">订阅标签页</string>
-  <string name="morphe_dearrow_unblur_thumbnails_title">显示未模糊的缩略图</string>
-  <string name="morphe_dearrow_unblur_thumbnails_summary">同时替换 YouTube 因敏感内容而模糊的缩略图，使其不再模糊</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">显示 DeArrow 按钮</string>
   <string name="morphe_dearrow_vote_button_summary">在视频播放器顶部添加一个按钮，用于对 DeArrow 标题和缩略图进行投票，或提交新的内容</string>
@@ -1298,8 +1299,10 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_bypass_ambient_mode_restrictions_title">绕过氛围模式限制</string>
   <string name="morphe_bypass_ambient_mode_restrictions_summary">允许环境模式在省电模式下保持活动状态</string>
   <string name="morphe_disable_ambient_mode_title">禁用氛围模式</string>
-  <string name="morphe_disable_ambient_mode_ai_hint">深色模式下播放器周围的视频色彩光晕</string>
-  <string name="morphe_disable_fullscreen_ambient_mode_title">在全屏时禁用氛围模式</string>
+  <string name="morphe_disable_ambient_mode_where_ai_hint">深色模式下视频色彩在播放器周围形成的光晕</string>
+  <string name="morphe_disable_ambient_mode_where_entry_never">从不</string>
+  <string name="morphe_disable_ambient_mode_where_entry_fullscreen">全屏时</string>
+  <string name="morphe_disable_ambient_mode_where_entry_always">始终</string>
   <string name="morphe_enhanced_ambient_mode_title">增强型氛围模式</string>
   <string name="morphe_enhanced_ambient_mode_summary">用视频颜色照亮整个观看页面和黑边，以替代氛围模式</string>
   <string name="morphe_enhanced_ambient_mode_battery_saving_title">省电模式</string>
@@ -1340,11 +1343,12 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
 此设置仅在关闭自动播放时有效。您可以在 YouTube 中更改它：
 设置 → 播放 (或自动播放) → 自动播放下一个视频"</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_hide_account_menu_title">启用资料库/您底部的菜单筛选</string>
-  <string name="morphe_hide_account_menu_items_title">隐藏“您”菜单项</string>
+  <string name="morphe_hide_account_menu_title">启用「资料库」/「我」页面底部的菜单筛选</string>
+  <string name="morphe_hide_account_menu_items_title">隐藏「我」菜单项</string>
   <string name="morphe_hide_account_menu_badges_title">隐藏徽章</string>
   <string name="morphe_hide_account_menu_downloads_title">隐藏下载</string>
-  <string name="morphe_hide_account_menu_filter_strings_title">资料库/您底部的菜单筛选</string>
+  <string name="morphe_hide_account_menu_filter_strings_title">「资料库」/「我」页面底部的菜单筛选</string>
+  <string name="morphe_filter_names_add_text_hint">要隐藏的名称部分</string>
   <string name="morphe_filter_names_discovered_hint">项目在应用中显示后将列在此处</string>
   <string name="morphe_hide_account_menu_filter_strings_summary">要隐藏的“资料库/您”底部菜单项</string>
   <string name="morphe_hide_account_menu_liked_videos_title">隐藏“赞过视频”</string>
@@ -1433,10 +1437,11 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
           This button usually appears when searching for a YouTube creator. -->
   <string name="morphe_hide_show_more_button_title">隐藏“显示更多”按钮</string>
   <string name="morphe_hide_show_more_button_summary">隐藏搜索结果中视频下方的展开按钮</string>
-  <string name="morphe_hide_subscribed_channels_bar_title">隐藏订阅频道栏</string>
-  <string name="morphe_hide_subscribed_channels_bar_ai_hint">移除“订阅”页面顶部的频道头像水平行</string>
-  <string name="morphe_hide_subscribed_channels_bar_names_title">隐藏已订阅频道名称</string>
-  <string name="morphe_hide_subscribed_channels_bar_names_summary">隐藏订阅频道栏中的频道名称</string>
+  <string name="morphe_subscribed_channels_bar_title">已订阅频道栏</string>
+  <string name="morphe_subscribed_channels_bar_ai_hint">移除订阅页顶部水平排列的频道头像行</string>
+  <string name="morphe_subscribed_channels_bar_entry_show">显示</string>
+  <string name="morphe_subscribed_channels_bar_entry_hide_names">隐藏频道名称</string>
+  <string name="morphe_subscribed_channels_bar_entry_hide">隐藏</string>
   <string name="morphe_hide_subscribers_community_guidelines_title">隐藏订阅者指南</string>
   <string name="morphe_hide_surveys_title">隐藏调查</string>
   <string name="morphe_hide_surveys_summary">隐藏关于信息流推荐准确性的调查和提示</string>
@@ -1518,6 +1523,7 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_hide_comments_preview_comment_cards_title">隐藏预览评论卡片</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">隐藏显示在评论按钮上的滑动卡片和页面指示器</string>
   <string name="morphe_hide_comments_section_title">隐藏评论区</string>
+  <string name="morphe_hide_comments_section_in_player_title">在视频播放器中隐藏评论区</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">隐藏主页动态的评论区</string>
   <string name="morphe_hide_comments_topics_title">隐藏“话题”</string>
   <string name="morphe_hide_comments_topics_summary">隐藏“话题”过滤栏选项以及视频下方的“话题”评论预览</string>
@@ -1693,7 +1699,11 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_post_buttons_screen_summary">选择社区帖子下方按钮的布局以及要隐藏哪些按钮</string>
   <string name="morphe_hide_post_comments_preview_title">隐藏评论预览</string>
   <string name="morphe_hide_post_comments_preview_summary">隐藏帖子下方的评论预览</string>
-  <string name="morphe_hide_post_dislike_button_summary">在强制布局下，按钮的空间将被留空</string>
+  <string name="morphe_post_like_dislike_buttons_title">赞和踩按钮</string>
+  <string name="morphe_post_like_dislike_buttons_summary">如果仅隐藏“踩”，强制布局会保留其空白位置</string>
+  <string name="morphe_post_like_dislike_buttons_entry_show">显示</string>
+  <string name="morphe_post_like_dislike_buttons_entry_hide_dislike">隐藏“踩”</string>
+  <string name="morphe_post_like_dislike_buttons_entry_hide">全部隐藏</string>
   <string name="morphe_hide_post_share_button_summary">帖子图片的下载按钮绘制在分享按钮旁边，因此它也会被隐藏</string>
   <string name="morphe_post_buttons_layout_title">帖子按钮布局</string>
   <string name="morphe_post_buttons_layout_entry_1">服务器</string>
@@ -1770,6 +1780,7 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">禁用双击点赞</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">禁用水平滑动</string>
+  <string name="morphe_disable_shorts_swiping_title">禁用滑动</string>
   <string name="morphe_disable_shorts_vertical_swiping_title">禁用垂直滑动</string>
   <string name="morphe_hide_shorts_action_button_labels_title">隐藏操作按钮标签</string>
   <string name="morphe_hide_shorts_ai_button_title">隐藏 AI 按钮</string>
@@ -1778,6 +1789,7 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_hide_shorts_effect_button_title">隐藏特效按钮</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">隐藏视频链接标签</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">移除 Shorts 标题上方相关的全长剪辑药丸标签</string>
+  <string name="morphe_hide_shorts_gemini_button_title">隐藏 Gemini 按钮</string>
   <string name="morphe_hide_shorts_gesture_hints_title">隐藏手势提示</string>
   <string name="morphe_hide_shorts_green_screen_button_title">隐藏“绿幕”按钮</string>
   <string name="morphe_hide_shorts_hashtag_button_title">隐藏话题标签按钮</string>
@@ -1841,7 +1853,7 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_liquid_glass_studio_preview_tab_home">首页</string>
   <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
   <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">订阅</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_you">您</string>
+  <string name="morphe_liquid_glass_studio_preview_tab_you">「我」</string>
   <string name="morphe_liquid_glass_studio_section_navigation_bar">导航栏</string>
   <string name="morphe_liquid_glass_studio_section_where">使用位置</string>
   <string name="morphe_liquid_glass_studio_tint_summary">添加一个柔和层，使图标和文本在明亮内容之上依然清晰易读</string>
@@ -1971,6 +1983,7 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">在直播回放和首播回放中，定时评论将与聊天内容一起显示</string>
   <string name="morphe_niconico_comments_translate_title">翻译评论</string>
   <string name="morphe_niconico_comments_translate_summary">在屏幕上显示外语评论前将其翻译</string>
+  <string name="morphe_niconico_comments_translate_color_title">翻译文本颜色</string>
   <string name="morphe_niconico_comments_translation_title">翻译</string>
   <string name="morphe_niconico_comments_travel_duration_title">滚动时长</string>
   <string name="morphe_niconico_comments_travel_duration_summary">评论横跨屏幕所需的时间（秒）。值越低移动速度越快</string>
@@ -2037,6 +2050,8 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_player_icon_style_entry_regular">细体</string>
   <string name="morphe_player_icon_style_entry_bold">粗体</string>
   <string name="morphe_player_icon_style_entry_custom">自定义</string>
+  <string name="morphe_tint_player_icons_title">在播放器图标上使用主题颜色</string>
+  <string name="morphe_tint_player_icons_summary">播放器按钮将使用主题的文本和图标颜色，而非白色。不会使用在视频画面上因颜色过深而难以辨识的色彩。</string>
   <!-- layout.player.overlay.customPlayerOverlayOpacityPatch -->
   <string name="morphe_player_overlay_opacity_title">播放器叠加层不透明度</string>
   <!-- layout.player.playlistpanel.fullscreenPlaylistPanelPatch -->
@@ -2060,8 +2075,11 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_ryd_feed_counts_position_entry_1">观看次数旁边</string>
   <string name="morphe_ryd_feed_counts_position_entry_2">右侧中间</string>
   <string name="morphe_ryd_feed_counts_position_entry_3">左上角</string>
-  <string name="morphe_ryd_feed_like_count_title">在信息流缩略图上显示点赞数</string>
-  <string name="morphe_ryd_feed_like_ratio_title">在信息流缩略图上显示点赞比例</string>
+  <string name="morphe_ryd_feed_likes_title">信息流缩略图点赞数</string>
+  <string name="morphe_ryd_feed_likes_entry_off">关闭</string>
+  <string name="morphe_ryd_feed_likes_entry_count">点赞数</string>
+  <string name="morphe_ryd_feed_likes_entry_percentage">点赞百分比</string>
+  <string name="morphe_ryd_feed_likes_entry_both">点赞数和百分比</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">不喜欢</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2178,17 +2196,18 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_change_start_page_entry_shopping">购物</string>
   <string name="morphe_change_start_page_entry_sports">体育</string>
   <string name="morphe_change_start_page_entry_virtual_reality">虚拟实境</string>
-  <string name="morphe_change_start_page_entry_you">您</string>
+  <string name="morphe_change_start_page_entry_you">「我」</string>
   <string name="morphe_change_start_page_entry_your_clips">你的剪辑</string>
-  <string name="morphe_change_start_page_entry_your_videos">您的视频</string>
+  <string name="morphe_change_start_page_entry_your_videos">我的视频</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_hide_status_bar_title">隐藏状态栏</string>
-  <string name="morphe_hide_status_bar_ai_hint">隐藏顶部包含时钟、电池和通知的系统栏</string>
-  <string name="morphe_hide_status_bar_summary">隐藏系统状态栏。从顶部边缘向下滑动可短暂显示它</string>
+  <string name="morphe_hide_status_bar_mode_ai_hint">隐藏顶部的系统栏（包含时间、电池和通知）</string>
+  <string name="morphe_hide_status_bar_mode_summary">从屏幕顶部边缘向下滑动可暂时显示状态栏。桌面模式是指设备半折叠时，视频显示在上半部分，控件位于下半部分</string>
+  <string name="morphe_hide_status_bar_mode_entry_never">从不</string>
+  <string name="morphe_hide_status_bar_mode_entry_tabletop">在桌面模式下</string>
+  <string name="morphe_hide_status_bar_mode_entry_always">始终</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">将播放器保持在显示屏挖孔下方</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">当状态栏隐藏时，将竖屏视频播放器移至显示屏挖孔下方，顶部将留出空白栏。关闭此选项可让视频在挖孔后方填满屏幕</string>
-  <string name="morphe_hide_status_bar_tabletop_title">在平板模式下隐藏状态栏</string>
-  <string name="morphe_hide_status_bar_tabletop_summary">在半折叠设备的平板模式下观看视频时，视频位于上半部分且播放控件位于下半部分，此时隐藏系统状态栏</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">启用渐变的加载屏幕</string>
   <string name="morphe_gradient_loading_screen_summary">在加载屏幕上显示渐变背景，而不是纯色</string>
@@ -2321,6 +2340,16 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_external_browser_summary">在外部浏览器而不是应用内浏览器中打开链接</string>
   <!-- misc.links.openSharedLinksPatch -->
   <string name="morphe_open_shared_links_no_link">共享文本中没有 YouTube 链接</string>
+  <!-- misc.litho.filter.lithoThreadLimitPatch -->
+  <string name="morphe_disable_litho_thread_limit_title">禁用 Litho 线程限制</string>
+  <string name="morphe_disable_litho_thread_limit_summary">允许应用同时准备多个布局组件，而不是逐个准备，这可以加快页面加载速度</string>
+  <string name="morphe_disable_litho_thread_limit_user_dialog_message">"Morphe 会将应用的布局渲染器 Litho 限制为 1 个线程，以防止布局问题。
+
+禁用此限制可能导致：
+• “你”标签页中的“历史记录”和“播放列表”等分区有时会消失
+• 仅在某些标签页中隐藏的组件有时会显示，或在错误的标签页中隐藏
+
+如果你发现这些问题，请关闭此设置。"</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">强制使用 RenderNext</string>
   <string name="morphe_force_rendernext_summary">使用应用的更新渲染器 RenderNext 绘制布局组件。由 Morphe 隐藏的组件仍使用 Litho 绘制</string>
@@ -2552,16 +2581,20 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_playback_buffer_size_entry_medium">中等</string>
   <string name="morphe_playback_buffer_size_entry_maximum">最大</string>
   <!-- video.codecs.disableVideoCodecsPatch -->
-  <string name="morphe_disable_hdr_video_title">禁用 HDR 视频</string>
-  <string name="morphe_disable_hdr_video_ai_hint">HDR 视频看起来太亮、发白或颜色异常</string>
-  <string name="morphe_force_hdr_video_title">强制 HDR 视频</string>
-  <string name="morphe_force_hdr_video_summary">强制应用将此设备识别为 HDR 兼容设备</string>
-  <string name="morphe_force_hdr_video_user_dialog_message">"如果 HDR 解码有效但 YouTube 不提供 HDR 时使用，例如某些 HyperOS 设备隐藏 HLG。
+  <string name="morphe_hdr_video_title">HDR 视频</string>
+  <string name="morphe_hdr_video_ai_hint">HDR 视频显得过亮、褪色，或色彩显示不正确</string>
+  <string name="morphe_hdr_video_entry_default">默认</string>
+  <string name="morphe_hdr_video_entry_disable">禁用</string>
+  <string name="morphe_hdr_video_entry_force">强制</string>
+  <string name="morphe_hdr_video_user_dialog_message">"禁用
+• 视频以非 HDR 方式播放
 
-限制：
-• 如果显示器实际上无法显示 HDR，则颜色可能会出现错误
-• 如果解码器无法处理 HDR，则播放可能会失败
-• HDR 仍然取决于 spoof 视频流客户端"</string>
+强制
+• 应用会将此设备视为支持 HDR
+• 如果 HDR 解码可用但 YouTube 未提供 HDR（例如某些隐藏 HLG 的 HyperOS 设备），请使用此选项
+• 如果显示屏实际无法显示 HDR，色彩可能显示异常
+• 如果解码器无法处理 HDR，播放可能失败
+• HDR 仍取决于伪装视频流客户端"</string>
   <string name="morphe_video_codec_title">视频编解码器</string>
   <string name="morphe_video_codec_ai_hint">选择更轻量的视频格式以节省电量并降低发热</string>
   <string name="morphe_video_codec_entry_default">默认</string>
@@ -2664,6 +2697,7 @@ AVC (H.264)
 自动记录是可选的。它在隐身模式下或账户变更时停止"</string>
   <string name="morphe_series_tracker_follow_unavailable">无法加载剧集。您可以将播放列表保存为书签</string>
   <string name="morphe_series_tracker_followed">正在跟踪剧集</string>
+  <string name="morphe_series_tracker_hide_episode">隐藏本系列中的此集</string>
   <string name="morphe_series_tracker_hide_watched">隐藏已观看</string>
   <string name="morphe_series_tracker_identity_unavailable">在隐身模式或 YouTube 加载当前账户状态之前，无法启用跟踪。请返回首页并重试。无需登录</string>
   <string name="morphe_series_tracker_marked">已标记为已观看的剧集</string>
@@ -2694,12 +2728,15 @@ AVC (H.264)
   <string name="morphe_series_tracker_recovery_duplicate">此剧集现在出现多次。请选择从哪里继续</string>
   <string name="morphe_series_tracker_recovery_missing">您保存的剧集不再位于该播放列表中。已保留您的保存位置</string>
   <string name="morphe_series_tracker_removed">剧集已移除</string>
+  <string name="morphe_series_tracker_restore_all_episodes">恢复所有已隐藏的剧集</string>
+  <string name="morphe_series_tracker_restore_episode">恢复已隐藏的剧集</string>
   <string name="morphe_series_tracker_resume_at">从 %s 恢复</string>
   <string name="morphe_series_tracker_reverse_order">反转播放列表顺序</string>
   <string name="morphe_series_tracker_saved_position">已保存的视频 · %s</string>
   <string name="morphe_series_tracker_search_series">搜索剧集</string>
   <string name="morphe_series_tracker_show_button_title">显示剧集追踪器按钮</string>
   <string name="morphe_series_tracker_show_button_summary">添加播放器按钮以跟进或打开当前视频的剧集</string>
+  <string name="morphe_series_tracker_show_hidden_episodes">显示隐藏的分集</string>
   <string name="morphe_series_tracker_show_navigation_button_title">在导航栏显示系列</string>
   <string name="morphe_series_tracker_start_here">从此处开始</string>
   <string name="morphe_series_tracker_start_saved">起始点已保存</string>
@@ -2719,7 +2756,7 @@ AVC (H.264)
   <string name="morphe_series_tracker_ui_mark_watched">标记为已观看</string>
   <string name="morphe_series_tracker_ui_more_options">更多选项</string>
   <string name="morphe_series_tracker_ui_next_100">后 100 个</string>
-  <string name="morphe_series_tracker_ui_open_history_from_you_to_view_your_series">从“我”进入历史以查看您的剧集</string>
+  <string name="morphe_series_tracker_ui_open_history_from_you_to_view_your_series">从「我」页进入历史以查看您的剧集</string>
   <string name="morphe_series_tracker_ui_open_playlist_in_youtube">在 YouTube 中打开播放列表</string>
   <string name="morphe_series_tracker_ui_open_saved_video">打开已保存的视频</string>
   <string name="morphe_series_tracker_ui_play_again_from_0_00">从 0:00 再次播放</string>

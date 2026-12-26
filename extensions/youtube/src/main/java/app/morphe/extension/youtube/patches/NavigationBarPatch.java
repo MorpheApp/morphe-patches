@@ -66,7 +66,6 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.WeakHashMap;
 
-import app.morphe.extension.shared.ByteTrieSearch;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
@@ -100,6 +99,7 @@ import app.morphe.extension.shared.innertube.IconOuterClass.Icon;
 import app.morphe.extension.shared.innertube.IconOuterClass.YTIconType;
 import app.morphe.extension.shared.innertube.utils.AuthUtils;
 import app.morphe.extension.shared.patches.ButtonsOrder;
+import app.morphe.extension.shared.patches.SettingsButtonMode;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
@@ -107,10 +107,10 @@ import app.morphe.extension.shared.ui.ViewParents;
 import app.morphe.extension.shared.ui.ViewTree;
 import app.morphe.extension.shared.ui.WindowListeners;
 import app.morphe.extension.shared.ui.glass.GlassBackdrop;
+import app.morphe.extension.youtube.patches.components.ShortsFilter;
 import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassNavBar;
 import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassSettings;
 import app.morphe.extension.youtube.patches.spoof.SpoofOSNamePatch;
-import app.morphe.extension.youtube.patches.utils.ProtoNode;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.settings.YouTubeActivityHook;
 import app.morphe.extension.youtube.shared.ActionBarMenu;
@@ -173,6 +173,12 @@ public final class NavigationBarPatch {
         public List<Setting<?>> getParentSettings() {
             return List.of(Settings.HIDE_NAVIGATION_BAR, Settings.HIDE_YOU_BUTTON, Settings.MOVE_YOU_BUTTON_TO_TOOLBAR);
         }
+    }
+
+    public enum YouTabIcon {
+        ACCOUNT_PICTURE,
+        GENERIC,
+        LIBRARY
     }
 
     public enum NavigationBarStyle {
@@ -256,10 +262,11 @@ public final class NavigationBarPatch {
         return false;
     }
 
-    private static final boolean ACCOUNT_PICTURE_AS_LIBRARY = Settings.HIDE_ACCOUNT_PICTURE_AS_LIBRARY.get();
+    private static final boolean ACCOUNT_PICTURE_AS_LIBRARY =
+            Settings.YOU_TAB_ICON.get() == YouTabIcon.LIBRARY;
 
-    private static final boolean HIDE_ACCOUNT_PICTURE = ACCOUNT_PICTURE_AS_LIBRARY
-            || Settings.HIDE_ACCOUNT_PICTURE.get();
+    private static final boolean HIDE_ACCOUNT_PICTURE =
+            Settings.YOU_TAB_ICON.get() != YouTabIcon.ACCOUNT_PICTURE;
 
     private static final int accountPictureId = HIDE_ACCOUNT_PICTURE
             ? ResourceUtils.getIdIdentifier("pivot_bar_thumbnail")
@@ -301,7 +308,7 @@ public final class NavigationBarPatch {
         if (SHOW_SETTINGS_BUTTON && button == NavigationBar.NavigationButton.SETTINGS) {
             settingsTabRef = new WeakReference<>(tabView);
             Utils.runOnMainThread(() -> {
-                if (SHOW_SETTINGS_BUTTON_TYPE) {
+                if (SETTINGS_BUTTON_TAP_OPENS_MORPHE) {
                     tabView.setOnClickListener(NavigationBarPatch::openMorpheSettings);
                     setTabLongPressAction(tabView, NavigationBarPatch::openYouTubeSettings);
                 } else {
@@ -1725,8 +1732,9 @@ public final class NavigationBarPatch {
     private static Object pivotBarRenderer = null;
     private static View.OnClickListener openSearchBar = null;
 
-    private static final boolean SHOW_SETTINGS_BUTTON = Settings.SHOW_SETTINGS_BUTTON.get();
-    private static final boolean SHOW_SETTINGS_BUTTON_TYPE = Settings.SHOW_SETTINGS_BUTTON_TYPE.get();
+    private static final boolean SHOW_SETTINGS_BUTTON = Settings.SETTINGS_BUTTON.get() != SettingsButtonMode.OFF;
+    private static final boolean SETTINGS_BUTTON_TAP_OPENS_MORPHE =
+            Settings.SETTINGS_BUTTON.get() == SettingsButtonMode.MORPHE_SETTINGS;
 
     public static final String SETTINGS_PIVOT_IDENTIFIER = "morphe_settings";
     private static Object pivotBarSettingsRenderer = null;
@@ -1962,7 +1970,7 @@ public final class NavigationBarPatch {
 
     private static NavigationEndpoint downloadsEndpoint() {
         // A FEdownloads browse request goes to the server and fails offline.
-        // Use the same local library command as the You tab.
+        // Use the same local library command as You tab.
         return NavigationEndpoint.newBuilder()
                 .setDownloadsEndpoint(DownloadsEndpoint.newBuilder().setMorpheNavigationButton(true))
                 .build();
@@ -2331,22 +2339,6 @@ public final class NavigationBarPatch {
     // Toolbar
     private static final String CHAT_BUTTON_ENUMS = "MESSAGE_BUBBLE_OVERLAP";
 
-    /**
-     * Page opened by the chat button.
-     */
-    private static final ByteTrieSearch CHAT_BUTTON_BROWSE_ID = new ByteTrieSearch(
-            ByteTrieSearch.convertStringsToBytes("FEconnections_inbox"));
-
-    /**
-     * Path from an element to the model of the top bar of the Shorts player.
-     */
-    private static final int[] SHORTS_TOP_BAR_PATH = {1, 168777401, 5, 413471385, 1, 2188};
-
-    /**
-     * Repeated field of the top bar of the Shorts player with its buttons.
-     */
-    private static final int SHORTS_TOP_BAR_BUTTON_FIELD = 6;
-
     private static final String[] CREATE_BUTTON_ENUMS = {
             "CREATION_ENTRY", // Phone layout.
             "FAB_CAMERA" // Tablet layout.
@@ -2391,7 +2383,8 @@ public final class NavigationBarPatch {
 
     private static final boolean HIDE_TOOLBAR_MICROPHONE_BUTTON = Settings.HIDE_TOOLBAR_MICROPHONE_BUTTON.get();
 
-    private static final boolean SHOW_TOOLBAR_SETTINGS_BUTTON = Settings.SHOW_TOOLBAR_SETTINGS_BUTTON.get();
+    private static final boolean SHOW_TOOLBAR_SETTINGS_BUTTON =
+            Settings.TOOLBAR_SETTINGS_BUTTON.get() != SettingsButtonMode.OFF;
 
     /**
      * Only hide the app Settings button if a Morphe Settings button remains available.
@@ -2415,7 +2408,8 @@ public final class NavigationBarPatch {
      * Ids of the buttons of the last toolbar, in their order.
      */
     public static volatile List<String> toolbarButtons = Collections.emptyList();
-    private static final boolean SHOW_TOOLBAR_SETTINGS_BUTTON_TYPE = Settings.SHOW_TOOLBAR_SETTINGS_BUTTON_TYPE.get();
+    private static final boolean TOOLBAR_SETTINGS_BUTTON_TAP_OPENS_MORPHE =
+            Settings.TOOLBAR_SETTINGS_BUTTON.get() == SettingsButtonMode.MORPHE_SETTINGS;
 
     /**
      * Interface to use obfuscated methods.
@@ -2607,30 +2601,13 @@ public final class NavigationBarPatch {
     /**
      * Injection point.
      * <p>
-     * The top bar of the Shorts player is an element and not a toolbar. The button is removed from
-     * the model of the element, which both Litho and RenderNext use.
+     * The top bar of the Shorts player is an element and not a toolbar.
      */
     public static byte[] hideShortsChatButton(byte[] bytes) {
         try {
-            if (!HIDE_TOOLBAR_CHAT_BUTTON || !CHAT_BUTTON_BROWSE_ID.matches(bytes)) {
-                return bytes;
+            if (HIDE_TOOLBAR_CHAT_BUTTON) {
+                return ShortsFilter.removeTopBarButton(bytes, ShortsFilter.TOP_BAR_CHAT_BUTTON);
             }
-            List<ProtoNode> element = ProtoNode.parseShallow(bytes);
-            List<ProtoNode> topBar = element;
-            for (int fieldNumber : SHORTS_TOP_BAR_PATH) {
-                ProtoNode field = ProtoNode.field(topBar, fieldNumber);
-                topBar = field == null ? null : field.parseChildren();
-            }
-            if (topBar == null) {
-                return bytes;
-            }
-            for (ProtoNode button : new ArrayList<>(topBar)) {
-                if (button.getFieldNumber() == SHORTS_TOP_BAR_BUTTON_FIELD
-                        && button.payloadContains(CHAT_BUTTON_BROWSE_ID)) {
-                    button.remove();
-                }
-            }
-            return ProtoNode.isModified(element) ? ProtoNode.write(element) : bytes;
         } catch (Exception ex) {
             Logger.printException(() -> "hideShortsChatButton failure", ex);
         }
@@ -3017,7 +2994,7 @@ public final class NavigationBarPatch {
                 if (imageView != null) {
                     imageView.setClickable(true);
 
-                    if (SHOW_TOOLBAR_SETTINGS_BUTTON_TYPE) {
+                    if (TOOLBAR_SETTINGS_BUTTON_TAP_OPENS_MORPHE) {
                         imageView.setOnClickListener(NavigationBarPatch::openMorpheSettings);
                         imageView.setOnLongClickListener(button -> {
                             openYouTubeSettings(button);

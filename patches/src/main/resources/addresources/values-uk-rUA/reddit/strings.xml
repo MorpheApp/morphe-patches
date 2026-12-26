@@ -712,6 +712,20 @@ Second \"item\" text"</string>
   <string name="morphe_app_icon_choose_title">Вибрати значок застосунку</string>
   <string name="morphe_app_icon_default">Типовий</string>
   <string name="morphe_app_icon_unknown">Невідомо</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">Автосубтитри</string>
+  <string name="morphe_auto_captions_summary">Показує субтитри над відео, які їх не мають. Субтитри створює ваш телефон, тому звук нікуди не надсилається. Потрібен Android 13 або новіший. Reddit запитує дозвіл на мікрофон, але використовується лише звук відео</string>
+  <string name="morphe_auto_captions_ai_hint">Субтитри для відео, перетворення мовлення на текст, перегляд без звуку, зниження слуху</string>
+  <string name="morphe_auto_captions_engine_title">Рушій субтитрів</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">Кнопка CC на відео</string>
+  <string name="morphe_auto_captions_button_summary">Натисніть CC на відео, щоб приховати або показати субтитри</string>
+  <string name="morphe_auto_captions_button_show">Показати субтитри</string>
+  <string name="morphe_auto_captions_button_hide">Приховати субтитри</string>
+  <string name="morphe_auto_captions_downloading">Завантаження моделі субтитрів…</string>
+  <string name="morphe_auto_captions_nano_unavailable">Gemini Nano недоступний на цьому телефоні. Використовується Android</string>
+  <string name="morphe_auto_captions_unavailable">Субтитри недоступні на цьому телефоні</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Вимкнути автоматичне оновлення головної стрічки</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Повернення до застосунку через деякий час більше не перезавантажує головну стрічку й не прокручує її вгору. Оновлення потягуванням вниз і далі працює</string>

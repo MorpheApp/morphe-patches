@@ -42,6 +42,10 @@ private lateinit var playerResponseModelClass: String
 private lateinit var videoIdCall: String
 private lateinit var videoLengthCall: String
 
+/** Returns the video ID of a player response. */
+internal lateinit var playerResponseVideoIdMethod: MethodReference
+    private set
+
 internal lateinit var videoInformationMethodRef: WeakReference<MutableMethod>
 
 private lateinit var playerConstructorMethodRef: WeakReference<MutableMethod>
@@ -135,11 +139,11 @@ val musicVideoInformationPatch = patch(
                 )
             )
 
-            playerResponseModelClass = (getInstruction<ReferenceInstruction>(videoIdInterfaceIdx)
-                .reference as MethodReference).definingClass
+            playerResponseVideoIdMethod = getInstruction<ReferenceInstruction>(videoIdInterfaceIdx)
+                .reference as MethodReference
+            playerResponseModelClass = playerResponseVideoIdMethod.definingClass
 
-            videoIdCall = "invoke-interface { p1 }, " +
-                    getInstruction<ReferenceInstruction>(videoIdInterfaceIdx).reference
+            videoIdCall = "invoke-interface { p1 }, $playerResponseVideoIdMethod"
 
             // Find the video length method directly from the interface class definition.
             val videoLengthMethod = classDefBy(playerResponseModelClass).methods

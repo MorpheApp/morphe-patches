@@ -44,6 +44,7 @@ import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.Attachmen
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.AttributedText;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.AvatarImage;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.AvatarImageSource;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.AvatarStackViewModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.AvatarViewModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.AvatarViewModelHolder;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ButtonViewModel;
@@ -97,6 +98,7 @@ import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoData
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoThumbnail;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoWithContextData;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoWithContextModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoWithContextStyle;
 import app.morphe.extension.youtube.innertube.PlaylistEdit;
 import app.morphe.extension.youtube.patches.components.LayoutComponentsFilter;
 import app.morphe.extension.youtube.patches.theme.SeekbarColorPatch;
@@ -194,6 +196,10 @@ public class FeedCardLayoutPatch {
      */
     private static final int PLAYLIST_BADGE_ICON_TYPE = 4;
     private static final int MIX_BADGE_ICON_TYPE = 8;
+    /**
+     * Size of the channel avatar of the feed videos. The avatars of a collaboration have no size.
+     */
+    private static final int CLASSIC_AVATAR_IMAGE_SIZE = 3;
     private static final int COLLECTION_BADGE_COLOR = 0xCC595959;
     private static final int COLLECTION_BADGE_DARK_COLOR = 0xCC232323;
     private static final int COLLECTION_STACK_FRONT_COLOR = 0xCC999999;
@@ -329,13 +335,6 @@ public class FeedCardLayoutPatch {
      */
     public static boolean usesCardLayout() {
         return isPatchIncluded() && LAYOUT.cards;
-    }
-
-    /**
-     * @return If a layout with cards of one color is selected, and not with cards that fade from the colors of the avatar.
-     */
-    public static boolean usesPlainCardLayout() {
-        return usesCardLayout() && !LAYOUT.avatarGlow;
     }
 
     /**
@@ -982,8 +981,18 @@ public class FeedCardLayoutPatch {
         }
         LockupImage image = metadata.getImage();
         if (image.hasAvatarStackViewModel()) {
-            // The classic layout has the avatars of the channels of a collaboration in their own field.
+            // The classic layout has the avatars of the channels of a collaboration in their own field,
+            // and draws them only for the accounts of an experiment. Otherwise, it draws the plain avatar.
+            AvatarStackViewModel avatarStack = image.getAvatarStackViewModel();
+            RendererContext stackContext = avatarStack.getRendererContext();
             videoData.setAvatarStack(image);
+            if (avatarStack.getAvatarsCount() > 0) {
+                videoData.setAvatar(ChannelAvatar.newBuilder()
+                        .setImage(avatarStack.getAvatars(0).getAvatarViewModel().getImage())
+                        .setAccessibilityText(stackContext.getAccessibilityContext().getLabel())
+                        .setAvatarImageSize(CLASSIC_AVATAR_IMAGE_SIZE)
+                        .setEndpoint(stackContext.getCommandContext().getOnTap()));
+            }
         } else if (image.getDecoratedAvatarViewModel().hasLiveData()) {
             // The classic layout draws the live ring only around the avatar in its own field.
             videoData.setDecoratedAvatar(image);
@@ -1007,6 +1016,8 @@ public class FeedCardLayoutPatch {
         RendererContext rendererContext = lockupViewModel.getRendererContext();
         VideoWithContextModel classic = VideoWithContextModel.newBuilder()
                 .setData(VideoWithContextData.newBuilder()
+                        .setStyle(VideoWithContextStyle.newBuilder()
+                                .setShowDecoratedAvatar(videoData.hasDecoratedAvatar()))
                         .setCollectionStack(isPlaylist ? 1 : 0)
                         .setVideoData(videoData)
                         .setAccessibilityText(rendererContext.getAccessibilityContext().getLabel())

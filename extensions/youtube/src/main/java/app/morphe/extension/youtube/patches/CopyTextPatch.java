@@ -34,10 +34,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
-import java.util.regex.Pattern;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.CommentTranslatePatch;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.patches.components.ContextInterface;
@@ -97,12 +97,6 @@ public final class CopyTextPatch {
      */
     private static final int MIN_POST_TEXT_LENGTH = 8;
     private static final int MAX_SELECTABLE_TEXTS = 300;
-
-    /**
-     * The comment text is nested deeper in the comment than the time and the "Pinned by" text.
-     */
-    private static final Pattern COMMENT_TEXT_PATH_PATTERN =
-            Pattern.compile("^(ContainerType\\|){7,}TextType\\|$");
 
     private static final int MAX_COMMENTS = 200;
     /**
@@ -209,7 +203,7 @@ public final class CopyTextPatch {
                 synchronized (selectableTexts) {
                     selectableTexts.put(key, trimmed);
                 }
-            } else if (COPY_COMMENTS && isCommentText(contextInterface)) {
+            } else if (COPY_COMMENTS && CommentTranslatePatch.isCommentTextPath(contextInterface.patch_getPathBuilder())) {
                 synchronized (commentTexts) {
                     commentTexts.put(trimmed, Boolean.TRUE);
                 }
@@ -298,24 +292,6 @@ public final class CopyTextPatch {
             builder.append(c);
         }
         return builder.toString();
-    }
-
-    /**
-     * Comments, replies and the comment above the replies all nest the same comment component.
-     */
-    private static boolean isCommentText(ContextInterface contextInterface) {
-        StringBuilder path = contextInterface.patch_getPathBuilder();
-        if (path == null) {
-            return false;
-        }
-        final int commentStart = path.lastIndexOf("|comment.e");
-        if (commentStart < 0) {
-            return false;
-        }
-        // Skip the name and the hash of the comment component.
-        final int nameEnd = path.indexOf("|", commentStart + 1);
-        final int hashEnd = nameEnd < 0 ? -1 : path.indexOf("|", nameEnd + 1);
-        return hashEnd >= 0 && COMMENT_TEXT_PATH_PATTERN.matcher(path.substring(hashEnd + 1)).matches();
     }
 
     /**
@@ -739,10 +715,13 @@ public final class CopyTextPatch {
                 }
             }
             if (COPY_COMMENTS && comments) {
-                // The full comment of the text, which can be a collapsed comment.
-                String comment;
-                synchronized (commentTexts) {
-                    comment = findShownText(itemText, commentTexts.keySet());
+                // The full comment of the text, which can be a collapsed comment. The text hook of
+                // the comment translation can run after the text hook of this patch.
+                String comment = CommentTranslatePatch.getTranslatedComment(text);
+                if (comment == null) {
+                    synchronized (commentTexts) {
+                        comment = findShownText(itemText, commentTexts.keySet());
+                    }
                 }
                 if (comment != null) {
                     setTouchedText(comment, "morphe_copy_comments_success", false);

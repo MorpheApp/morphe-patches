@@ -712,6 +712,20 @@ Second \"item\" text"</string>
   <string name="morphe_app_icon_choose_title">选择应用图标</string>
   <string name="morphe_app_icon_default">默认</string>
   <string name="morphe_app_icon_unknown">未知</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">自动字幕</string>
+  <string name="morphe_auto_captions_summary">为没有字幕的视频显示字幕。字幕由您的手机生成，因此声音不会被发送到任何地方。需要 Android 13 或更高版本。Reddit 会请求麦克风权限，但仅使用视频的声音</string>
+  <string name="morphe_auto_captions_ai_hint">视频字幕，语音转文字，无声观看，听力障碍</string>
+  <string name="morphe_auto_captions_engine_title">字幕引擎</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">视频上的 CC 按钮</string>
+  <string name="morphe_auto_captions_button_summary">点按视频上的 CC 可隐藏或显示字幕</string>
+  <string name="morphe_auto_captions_button_show">显示字幕</string>
+  <string name="morphe_auto_captions_button_hide">隐藏字幕</string>
+  <string name="morphe_auto_captions_downloading">正在下载字幕模型…</string>
+  <string name="morphe_auto_captions_nano_unavailable">此手机不支持 Gemini Nano。正在使用 Android</string>
+  <string name="morphe_auto_captions_unavailable">此手机不支持字幕功能</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">禁用主页动态自动刷新</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">一段时间后返回应用时，不再重新加载主页动态并将其移至顶部。下拉刷新仍然有效</string>

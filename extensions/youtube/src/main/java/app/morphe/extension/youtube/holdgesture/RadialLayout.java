@@ -12,9 +12,9 @@ package app.morphe.extension.youtube.holdgesture;
  * Positions and distances are in dp, and y grows downward.
  */
 final class RadialLayout {
-    static final int MAX_ITEMS = 5;
     /** Angle from the first item to the last one, by the number of items. */
-    private static final float[] SPREAD_DEGREES = {0, 0, 70, 115, 145, 170};
+    private static final float[] SPREAD_DEGREES = {0, 0, 70, 115, 145, 170, 190};
+    static final int MAX_ITEMS = SPREAD_DEGREES.length - 1;
 
     /**
      * Distance of the items from the center, where there is room for it. That far out, the finger

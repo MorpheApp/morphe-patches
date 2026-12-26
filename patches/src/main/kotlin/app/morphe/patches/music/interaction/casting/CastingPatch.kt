@@ -8,6 +8,7 @@
 package app.morphe.patches.music.interaction.casting
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
@@ -20,8 +21,12 @@ import app.morphe.patches.shared.MdxMediaRouteButtonPerformClickFingerprint
 import app.morphe.patches.shared.misc.mediasession.addSetMetadataWithSessionHook
 import app.morphe.patches.shared.misc.mediasession.addSetPlaybackStateHook
 import app.morphe.patches.shared.misc.mediasession.mediaSessionHookPatch
+import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
+import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.fiveRegisters
+import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/music/patches/casting/CastingPatch;"
@@ -63,7 +68,18 @@ val castingPatch = patch(
 
     execute {
         PreferenceScreen.PLAYER.addPreferences(
-            SwitchPreference("morphe_music_casting", summary = true)
+            noTitleUnsortedPreferenceCategory(
+                SwitchPreference("morphe_music_casting", summary = true),
+                ListPreference(
+                    "morphe_music_casting_upnp_track_change",
+                    entryValuesKey = "morphe_music_casting_track_change_entry_values"
+                ),
+                ListPreference(
+                    "morphe_music_casting_cast_track_change",
+                    entryValuesKey = "morphe_music_casting_track_change_entry_values"
+                ),
+                ListPreference("morphe_music_casting_track_start_correction")
+            )
         )
 
         // Show the Cast button even with no Cast devices, as speakers can still be available.
@@ -120,6 +136,27 @@ val castingPatch = patch(
         addSetMetadataWithSessionHook(
             "$EXTENSION_CLASS->onSetMetadata(Landroid/media/session/MediaSession;Landroid/media/MediaMetadata;)V"
         )
+
+        // Show the Cast icon as connected while streaming to a speaker.
+        CastButtonDrawableStateFingerprint.method.apply {
+            findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).forEach { index ->
+                val register = getInstruction<OneRegisterInstruction>(index).registerA
+
+                addInstructionsAtControlFlowLabel(
+                    index,
+                    """
+                        invoke-static { v$register }, $EXTENSION_CLASS->getCastButtonState([I)[I
+                        move-result-object v$register
+                    """
+                )
+            }
+
+            // The app reuses the register of the button before it returns.
+            addInstructions(
+                0,
+                "invoke-static { p0 }, $EXTENSION_CLASS->onCreateCastButtonState(Landroid/view/View;)V"
+            )
+        }
 
         // Restart the stream on the speaker after a seek.
         addSetPlaybackStateHook("$EXTENSION_CLASS->onSetPlaybackState(Landroid/media/session/PlaybackState;)V")

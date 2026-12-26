@@ -12,7 +12,10 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
+import app.morphe.patches.shared.misc.settings.preference.EXPLAINED_LIST_PREFERENCE
+import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
 import app.morphe.patches.youtube.layout.buttons.navigation.translucentNavigationBarFeatureFlagsPatch
 import app.morphe.patches.youtube.misc.engagement.engagementPanelHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
@@ -56,9 +59,14 @@ val hideStatusBarPatch = patch(
 
     execute {
         PreferenceScreen.APPEARANCE.addPreferences(
-            SwitchPreference("morphe_hide_status_bar", summary = true),
-            SwitchPreference("morphe_hide_status_bar_tabletop", summary = true),
-            SwitchPreference("morphe_hide_status_bar_avoid_cutout", summary = true)
+            noTitleUnsortedPreferenceCategory(
+                ListPreference(
+                    "morphe_hide_status_bar_mode",
+                    titleKey = "morphe_hide_status_bar_title",
+                    tag = EXPLAINED_LIST_PREFERENCE
+                ),
+                SwitchPreference("morphe_hide_status_bar_avoid_cutout", summary = true)
+            )
         )
 
         // https://github.com/MorpheApp/morphe-patches/issues/2969

@@ -712,6 +712,20 @@ Ovo se ne može isključiti u aplikaciji. Samo brisanje podataka aplikacije mož
   <string name="morphe_app_icon_choose_title">Изаберите икону апликације</string>
   <string name="morphe_app_icon_default">Подразумеван</string>
   <string name="morphe_app_icon_unknown">Непознато</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">Automatski titlovi</string>
+  <string name="morphe_auto_captions_summary">Prikazuje titlove preko videa koji ih nemaju. Telefon ih pravi, tako da se zvuk nigde ne šalje. Potreban je Android 13 ili noviji. Reddit traži dozvolu za mikrofon, ali se koristi samo zvuk videa</string>
+  <string name="morphe_auto_captions_ai_hint">Titlovi za videe, pretvaranje govora u tekst, gledanje bez zvuka, oštećen sluh</string>
+  <string name="morphe_auto_captions_engine_title">Motor za titlove</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">Dugme CC na videima</string>
+  <string name="morphe_auto_captions_button_summary">Dodirnite CC na videu da sakrijete ili prikažete titlove</string>
+  <string name="morphe_auto_captions_button_show">Prikaži titlove</string>
+  <string name="morphe_auto_captions_button_hide">Sakrij titlove</string>
+  <string name="morphe_auto_captions_downloading">Preuzimanje modela za titlove…</string>
+  <string name="morphe_auto_captions_nano_unavailable">Gemini Nano nije dostupan na ovom telefonu. Koristi se Android</string>
+  <string name="morphe_auto_captions_unavailable">Titlovi nisu dostupni na ovom telefonu</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Onemogući automatsko osvežavanje početnog feed-a</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Povratak u aplikaciju nakon nekog vremena više ne ponovo učitava početni feed i ne pomera ga na vrh. Povuci za osvežavanje i dalje radi</string>

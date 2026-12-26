@@ -64,11 +64,9 @@ final class FollowFlow {
         service = TrackerService.get(activity);
         sheet = new NativeSheet(activity, str("morphe_series_tracker_follow"));
         if (playlist.isEmpty()) {
-            link = new EditText(activity);
+            link = CustomDialog.createEditText(activity);
             link.setSingleLine();
             link.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
-            link.setTextColor(HistoryUi.foreground());
-            link.setHintTextColor(HistoryUi.secondary());
             link.setHint(str("morphe_series_tracker_ui_playlist_link_or_id"));
             link.setContentDescription(
                     str("morphe_series_tracker_ui_playlist_link_or_id"));

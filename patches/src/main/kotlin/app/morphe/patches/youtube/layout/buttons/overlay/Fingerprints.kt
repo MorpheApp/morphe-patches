@@ -26,6 +26,24 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
 /**
+ * Draws the heatmap shown above the seekbar while seeking.
+ */
+internal object HeatmapDrawFingerprint : Fingerprint(
+    definingClass = "Lcom/google/android/libraries/youtube/player/features/markers/HeatMarkerView;",
+    name = "onDraw",
+    returnType = "V",
+    parameters = listOf("Landroid/graphics/Canvas;"),
+    filters = listOf(
+        methodCall(
+            smali = "Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V"
+        ),
+        methodCall(
+            smali = "Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V"
+        )
+    )
+)
+
+/**
  * 21.42+
  */
 internal object OverlayCastButtonVisibilityFingerprint : Fingerprint(

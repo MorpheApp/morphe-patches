@@ -24,6 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.TimeUnit;
+import java.util.function.BiConsumer;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
@@ -694,6 +695,12 @@ public class BaseInAppDownloadsPatch {
     @Nullable
     public static byte[] replaceDeclinedOfflinePlayerResponse(@Nullable Object playerResponse,
                                                                boolean saveStoryboards) {
+        return replaceDeclinedOfflinePlayerResponse(playerResponse, saveStoryboards, null);
+    }
+
+    @Nullable
+    protected static byte[] replaceDeclinedOfflinePlayerResponse(@Nullable Object playerResponse,
+            boolean saveStoryboards, @Nullable BiConsumer<String, OfflineCaptionTracklist.Builder> addCaptions) {
         try {
             if (!isInAppDownloadMode()
                     || !(playerResponse instanceof MessageLite message)) {
@@ -750,9 +757,23 @@ public class BaseInAppDownloadsPatch {
             if (details.getLengthSeconds() <= 0 && replacementLength > 0) {
                 details = details.toBuilder().setLengthSeconds(replacementLength).build();
             }
+            // YouTube also declines with only the video id, but does not fill in the title and channel,
+            // and the minimal miniplayer then has no text while the saved video plays.
+            if (!IS_YOUTUBE_MUSIC && details.getTitle().isEmpty()) {
+                VideoDetails titleDetails = detailsWithTitle(videoId, builder.getVideoDetails(), streams.client());
+                VideoDetails.Builder detailsBuilder = details.toBuilder()
+                        .setTitle(titleDetails.getTitle());
+                if (details.getOwnerChannelName().isEmpty()) {
+                    detailsBuilder.setOwnerChannelName(titleDetails.getOwnerChannelName());
+                }
+                if (details.getChannelId().isEmpty()) {
+                    detailsBuilder.setChannelId(titleDetails.getChannelId());
+                }
+                details = detailsBuilder.build();
+            }
             builder.setVideoDetails(details);
             if (builder.hasCaptions()) {
-                builder.setCaptions(srv3Captions(builder.getCaptions()));
+                builder.setCaptions(srv3Captions(builder.getCaptions(), videoId, addCaptions));
             }
 
             // Without storyboards the saved video has no seekbar thumbnails, so they are taken from another client.
@@ -869,6 +890,26 @@ public class BaseInAppDownloadsPatch {
             OfflinePlayerResponse response = OfflinePlayerResponse.parseFrom(playerResponse);
             return response.hasStoryboards() ? response.getStoryboards() : null;
         });
+    }
+
+    /**
+     * The TV clients answer without the title and channel of the video,
+     * so they are then taken from another download client. Blocks the calling thread.
+     *
+     * @param details       Video details of the response the streams are of.
+     * @param streamsClient Client of {@link #fetchDownloadStreams(String)}.
+     * @return The video details, without a title if no download client answers with one.
+     */
+    static VideoDetails detailsWithTitle(String videoId, VideoDetails details, ClientType streamsClient) {
+        if (!details.getTitle().isEmpty()) {
+            return details;
+        }
+
+        VideoDetails otherDetails = fetchFromNextClients(videoId, streamsClient, "video details", playerResponse -> {
+            VideoDetails clientDetails = OfflinePlayerResponse.parseFrom(playerResponse).getVideoDetails();
+            return clientDetails.getTitle().isEmpty() ? null : clientDetails;
+        });
+        return otherDetails == null ? details : otherDetails;
     }
 
     /**
@@ -1113,13 +1154,15 @@ public class BaseInAppDownloadsPatch {
         return builder.build();
     }
 
-    protected static OfflineCaptions srv3Captions(OfflineCaptions captions) {
+    private static OfflineCaptions srv3Captions(OfflineCaptions captions, String videoId,
+            @Nullable BiConsumer<String, OfflineCaptionTracklist.Builder> addCaptions) {
         OfflineCaptionTracklist.Builder tracklist = captions.getPlayerCaptionsTracklistRenderer().toBuilder();
         for (int i = 0, count = tracklist.getCaptionTracksCount(); i < count; i++) {
             OfflineCaptionTrack track = tracklist.getCaptionTracks(i);
             String baseUrl = track.getBaseUrl().replaceAll("&fmt=[^&]*", "") + CAPTION_URL_FORMAT;
             tracklist.setCaptionTracks(i, track.toBuilder().setBaseUrl(baseUrl));
         }
+        if (addCaptions != null) addCaptions.accept(videoId, tracklist);
         return captions.toBuilder().setPlayerCaptionsTracklistRenderer(tracklist).build();
     }
 }

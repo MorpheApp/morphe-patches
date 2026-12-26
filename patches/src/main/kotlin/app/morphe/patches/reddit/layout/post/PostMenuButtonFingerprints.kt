@@ -184,14 +184,18 @@ internal object CompactPostMenuButtonFingerprint : Fingerprint(
 /**
  * Header of a post in the feeds with the card view and the credit bar layout of 2026.47.0+.
  * The end padding is smaller than the start padding, as the menu button has its own padding.
+ * 2026.52.0+ sets the padding in a static helper method.
  */
 internal object CreditBarHeaderPaddingFingerprint : Fingerprint(
-    definingClass = "Lcom/reddit/feeds/impl/ui/composables/",
-    returnType = "V",
     filters = listOf(
+        fieldAccess(
+            opcode = Opcode.SGET_OBJECT,
+            smali = "Lcom/reddit/feeds/ui/composables/HeaderStyle;->SingleLine:Lcom/reddit/feeds/ui/composables/HeaderStyle;"
+        ),
         methodCall(
             definingClass = $$"Lcom/reddit/feeds/ui/composables/FeedPostStyle$HorizontalPadding;",
-            returnType = "F"
+            returnType = "F",
+            location = MatchAfterWithin(15)
         ),
         literal(4f, location = MatchAfterWithin(15)),
         literal(8f, location = MatchAfterWithin(8)),

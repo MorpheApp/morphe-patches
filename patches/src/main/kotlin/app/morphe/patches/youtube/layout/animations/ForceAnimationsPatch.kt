@@ -16,6 +16,7 @@ import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
+import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.interaction.seekbar.smoothSeekbarPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_41_or_greater
@@ -78,7 +79,8 @@ val forceAnimationsPatch = patch(
 
     execute {
         PreferenceScreen.APPEARANCE.addPreferences(
-            ListPreference("morphe_force_animations")
+            ListPreference("morphe_force_animations"),
+            SwitchPreference("morphe_animate_search_cursor", summary = true)
         )
 
         // The server can throttle or turn off each animation category, and then the app skips

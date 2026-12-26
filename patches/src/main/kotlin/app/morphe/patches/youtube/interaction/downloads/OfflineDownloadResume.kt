@@ -22,6 +22,7 @@ import app.morphe.patches.youtube.misc.playservice.is_21_46_or_greater
 import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
@@ -36,7 +37,8 @@ private const val OFFLINE_PLAYBACK_WORKER_INTERFACE =
 internal const val DOWNLOADS_PLAYLIST_ID = "PPSV"
 
 /**
- * Starts a saved video played from Downloads at the position saved in Downloads.
+ * Starts a saved video played from Downloads, or from a playlist that is saved in Downloads,
+ * at the position saved in Downloads.
  *
  * This works around a YouTube bug that also happens without patches, including with Premium
  * downloads (https://github.com/MorpheApp/morphe-patches/issues/4568).
@@ -47,10 +49,14 @@ internal const val DOWNLOADS_PLAYLIST_ID = "PPSV"
  * position. For example, watch a saved video from Downloads to 6:00, close it, open it again from
  * the same card and watch to 9:00, then close it and open it again: it starts at 6:00, not 9:00.
  *
+ * A saved video played from a saved playlist, such as Watch later, always starts at 0:00,
+ * even if the playlist is opened online (https://github.com/MorpheApp/morphe-patches/issues/6289).
+ *
  * How it works:
- * 1. When the offline worker has loaded the saved player response of a video played from
- *    Downloads, the position is read from the Downloads entry and converted to a start time with
- *    the same calculation a Downloads card uses. It's kept in a field added to the descriptor.
+ * 1. When the offline worker has loaded the saved player response of a video played from Downloads
+ *    or from a saved playlist, the position is read from the Downloads entry and converted to a
+ *    start time with the same calculation a Downloads card uses. It's kept in a field added to
+ *    the descriptor. A start time requested by a link to a video of the playlist is kept.
  * 2. When LocalDirector loads the video, the start time is set after YouTube has chosen its own
  *    start time and right before playback starts.
  *
@@ -88,6 +94,7 @@ internal fun hookOfflineDownloadResume() {
     val worker: Fingerprint
     val workerClassDef: MutableClass
     val entryGetter: MethodReference
+    val entryGetterMethod: Method
     val entryGetterOpcode: String
     val successMatchIndex: Int
     if (is_21_46_or_greater) {
@@ -95,21 +102,31 @@ internal fun hookOfflineDownloadResume() {
         worker = OfflinePlaybackWorkerRunnableFingerprint
         val entryGetterMatch = worker.instructionMatches[1]
         entryGetter = entryGetterMatch.methodReference
+        entryGetterMethod = entryGetterMatch.getMethodCalled()
         entryGetterOpcode = entryGetterMatch.instruction.opcode.name
         workerClassDef = mutableClassDefBy(entryGetter.definingClass)
         successMatchIndex = 2
     } else {
         worker = OfflinePlaybackWorkerLegacyFingerprint
-        entryGetter = offlinePlaybackEntryLegacyFingerprint(worker.classDef.type).method
+        entryGetterMethod = offlinePlaybackEntryLegacyFingerprint(worker.classDef.type).method
+        entryGetter = entryGetterMethod
         entryGetterOpcode = Opcode.INVOKE_DIRECT.name
         workerClassDef = worker.classDef
         successMatchIndex = 0
     }
+    val savedPlaylist = SavedPlaylistVideosFingerprint.instructionMatches
+    val playlistStoreGetter = savedPlaylist[1].methodReference
+    val savedPlaylistGetter = savedPlaylist[3].methodReference
+    // The Downloads entry is read from the same store of the current account as the saved playlists.
+    val storeGetter = offlineStoreGetterFingerprint(playlistStoreGetter.definingClass)
+        .match(entryGetterMethod).instructionMatches.first()
     val savedPositionSeconds = offlineDownloadPositionCopyFingerprint(entryGetter.returnType)
         .instructionMatches[2].fieldReference
     val calculateStartTimeSeconds = OfflineDownloadCardCommandFingerprint.instructionMatches.first().methodReference
     val durationSecondsGetter = offlineDownloadDurationFingerprint(playerResponseModelClass)
         .instructionMatches[1].methodReference.name
+    val requestedStartTimeGetter =
+        applyDownloadStartTime(playerResponseModelType, descriptorType, startTimeMsField)
 
     workerClassDef.addPatchInterface(
         OFFLINE_PLAYBACK_WORKER_INTERFACE,
@@ -124,9 +141,30 @@ internal fun hookOfflineDownloadResume() {
             move-result-object v0
             const-string v1, "$DOWNLOADS_PLAYLIST_ID"
             invoke-virtual { v1, v0 }, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-            move-result v0
+            move-result v1
+            if-nez v1, :resume
+
+            invoke-static { v0 }, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+            move-result v1
+            if-nez v1, :done
+
+            # Keep a requested start time, such as of a link with a timestamp.
+            invoke-virtual { p1 }, $requestedStartTimeGetter
+            move-result-wide v1
+            const-wide/16 v3, 0x0
+            cmp-long v1, v1, v3
+            if-nez v1, :done
+
+            # Saved playlist, or null if the playlist is not saved.
+            ${storeGetter.instruction.opcode.name} { p0 }, ${storeGetter.methodReference}
+            move-result-object v1
+            invoke-interface { v1 }, $playlistStoreGetter
+            move-result-object v1
+            invoke-interface { v1, v0 }, $savedPlaylistGetter
+            move-result-object v0
             if-eqz v0, :done
 
+            :resume
             invoke-virtual { p1 }, ${videoIdGetter.methodReference}
             move-result-object v0
             invoke-static { v0 }, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
@@ -205,27 +243,27 @@ internal fun hookOfflineDownloadResume() {
             )
         }
     }
-
-    applyDownloadStartTime(playerResponseModelType, descriptorType, startTimeMsField)
 }
 
 /**
  * YouTube can replace the start time of the play command while it loads the player response,
  * so the Downloads start time is set after YouTube sets its own and before playback starts.
+ *
+ * @return The method of the descriptor that returns the requested start time in milliseconds, or 0 if none.
  */
 private fun applyDownloadStartTime(
     playerResponseModelType: String,
     descriptorType: String,
     startTimeMsField: FieldReference
-) {
+): MethodReference {
     val loadMethod = localDirectorLoadFingerprint(playerResponseModelType, descriptorType)
         .instructionMatches.first().getMethodCalled()
     val loadTargetType = loadMethod.parameterTypes.first().toString()
     val playerField = localDirectorLoadPlayerFingerprint(loadTargetType, playerResponseModelType)
         .match(loadMethod).instructionMatches.first().fieldReference
     val playerType = playerField.type
-    val startPlayback = localDirectorStartPlaybackFingerprint(playerType).match(loadMethod)
-    val (startTimeWrite, startPlaybackCall) = startPlayback.instructionMatches
+    val startPlayback = localDirectorStartPlaybackFingerprint(descriptorType, playerType).match(loadMethod)
+    val (requestedStartTime, _, startTimeWrite, startPlaybackCall) = startPlayback.instructionMatches
     // v2 is the player and v0-v1 the start time.
     val setStartTime = if (startTimeWrite.instruction.opcode == Opcode.INVOKE_STATIC) {
         "invoke-static { v2, v0, v1 }, ${startTimeWrite.methodReference}"
@@ -275,4 +313,6 @@ private fun applyDownloadStartTime(
             "invoke-static { p1, p2 }, $helperMethod"
         )
     }
+
+    return requestedStartTime.methodReference
 }

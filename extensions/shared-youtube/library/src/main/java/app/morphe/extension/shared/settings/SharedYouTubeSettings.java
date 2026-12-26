@@ -9,6 +9,8 @@ import static app.morphe.extension.shared.settings.Setting.parent;
 import static app.morphe.extension.shared.settings.Setting.parentNot;
 import static app.morphe.extension.shared.settings.Setting.parentsAll;
 
+import androidx.annotation.Nullable;
+
 import java.util.EnumSet;
 
 import app.morphe.extension.shared.Utils;
@@ -17,12 +19,14 @@ import app.morphe.extension.shared.discordrpc.DiscordRpcPatch.AnimatedArtworkAva
 import app.morphe.extension.shared.discordrpc.DiscordRpcPatch.CustomActivityNameAvailability;
 import app.morphe.extension.shared.patches.BaseAppRefreshRatePatch.AppRefreshType;
 import app.morphe.extension.shared.patches.BaseAppRefreshRatePatch.RefreshRateType;
+import app.morphe.extension.shared.patches.CommentTranslatePatch.TranslationStyle;
 import app.morphe.extension.shared.patches.CustomBrandingPatch;
 import app.morphe.extension.shared.patches.CustomBrandingPatch.BrandingTheme;
 import app.morphe.extension.shared.patches.CustomBrandingPatch.NotificationIconTheme;
 import app.morphe.extension.shared.patches.CustomFontPatch.FontType;
 import app.morphe.extension.shared.patches.DownloadMode;
 import app.morphe.extension.shared.patches.ExportVideoDownloader.Codec;
+import app.morphe.extension.shared.patches.MediaNotificationControlsPatch.PrevNextMode;
 import app.morphe.extension.shared.patches.SkipSilencePatch.MinimumPause;
 import app.morphe.extension.shared.patches.SplashAnimationPatch;
 import app.morphe.extension.shared.patches.SplashAnimationPatch.SplashScreenAnimationStyle;
@@ -42,6 +46,7 @@ import app.morphe.extension.shared.spoof.SpoofVideoStreamsPatch.WebsiteClientAva
 import app.morphe.extension.shared.spoof.js.JavaScriptVariant;
 import app.morphe.extension.shared.theme.ThemeColorPatch.ThemeColorDark;
 import app.morphe.extension.shared.theme.ThemeColorPatch.ThemeColorLight;
+import app.morphe.extension.shared.translation.ChatTranslator.TranslationProvider;
 
 /**
  * Settings shared by YouTube and YouTube Music.
@@ -84,9 +89,9 @@ public class SharedYouTubeSettings extends BaseSettings {
     // Media notification controls
     public static final BooleanSetting DISABLE_NOTIFICATION_MEDIA_SEEKBAR = new BooleanSetting("morphe_disable_notification_media_seekbar", FALSE, true);
     public static final BooleanSetting HIDE_NOTIFICATION_MEDIA_PREV_NEXT = new BooleanSetting("morphe_hide_notification_media_prev_next", FALSE, true);
-    public static final BooleanSetting SEEK_NOTIFICATION_MEDIA_PREV_NEXT = new BooleanSetting("morphe_seek_notification_media_prev_next", FALSE, true, parentNot(HIDE_NOTIFICATION_MEDIA_PREV_NEXT));
-    public static final IntegerSetting SEEK_NOTIFICATION_MEDIA_REWIND_LENGTH = new IntegerSetting("morphe_seek_notification_media_rewind_length", 10, true, parent(SEEK_NOTIFICATION_MEDIA_PREV_NEXT));
-    public static final IntegerSetting SEEK_NOTIFICATION_MEDIA_FAST_FORWARD_LENGTH = new IntegerSetting("morphe_seek_notification_media_fast_forward_length", 10, true, parent(SEEK_NOTIFICATION_MEDIA_PREV_NEXT));
+    public static final EnumSetting<PrevNextMode> NOTIFICATION_MEDIA_PREV_NEXT = new EnumSetting<>("morphe_notification_media_prev_next", PrevNextMode.CHANGE_VIDEO, true);
+    public static final IntegerSetting SEEK_NOTIFICATION_MEDIA_REWIND_LENGTH = new IntegerSetting("morphe_seek_notification_media_rewind_length", 10, true, NOTIFICATION_MEDIA_PREV_NEXT.availability(PrevNextMode.SEEK));
+    public static final IntegerSetting SEEK_NOTIFICATION_MEDIA_FAST_FORWARD_LENGTH = new IntegerSetting("morphe_seek_notification_media_fast_forward_length", 10, true, NOTIFICATION_MEDIA_PREV_NEXT.availability(PrevNextMode.SEEK));
 
     public static final BooleanSetting CHECK_WATCH_HISTORY_DOMAIN_NAME = new BooleanSetting("morphe_check_watch_history_domain_name", TRUE, false, ImportExport.EXCLUDE);
 
@@ -113,6 +118,7 @@ public class SharedYouTubeSettings extends BaseSettings {
 
     // Miscellaneous
     public static final EnumSetting<LithoLogging> DEBUG_LITHO = new EnumSetting<>("morphe_debug_litho", LithoLogging.DISABLED, false, "morphe_debug_litho_user_dialog_message", parentNot(DEBUG_LEVEL, DebugLevel.DISABLED));
+    public static final BooleanSetting DISABLE_LITHO_THREAD_LIMIT = new BooleanSetting("morphe_disable_litho_thread_limit", FALSE, true, "morphe_disable_litho_thread_limit_user_dialog_message");
     public static final BooleanSetting DEBUG_SPANNABLE = new BooleanSetting("morphe_debug_spannable", FALSE, parentNot(DEBUG_LEVEL, DebugLevel.DISABLED));
     public static final BooleanSetting DISABLE_QUIC_PROTOCOL = new BooleanSetting("morphe_disable_quic_protocol", FALSE, true);
     public static final BooleanSetting SANITIZE_SHARING_LINKS = new BooleanSetting("morphe_sanitize_sharing_links", TRUE);
@@ -200,6 +206,19 @@ public class SharedYouTubeSettings extends BaseSettings {
     public static final EnumSetting<FontType> CUSTOM_FONT_TYPE = new EnumSetting<>("morphe_custom_font_type", FontType.DEFAULT, true);
     public static final StringSetting CUSTOM_FONT_FILE = new StringSetting("morphe_custom_font_file", "", CUSTOM_FONT_TYPE.availability(FontType.CUSTOM));
 
+    // Comment translation
+    public static final BooleanSetting COMMENT_TRANSLATE = new BooleanSetting("morphe_comment_translate", FALSE);
+    public static final EnumSetting<TranslationStyle> COMMENT_TRANSLATE_STYLE = new EnumSetting<>("morphe_comment_translate_style", TranslationStyle.ORIGINAL_AND_TRANSLATED, parent(COMMENT_TRANSLATE));
+
+    // Translation
+    // YouTube uses the language for posts and chats too, and YouTube Music only for comments.
+    public static final StringSetting TRANSLATE_LANGUAGE = new StringSetting("morphe_translate_language", "default",
+            IS_YOUTUBE_MUSIC ? parent(COMMENT_TRANSLATE) : null);
+    // YouTube only.
+    public static final StringSetting TRANSLATE_EXCLUDE = new StringSetting("morphe_translate_exclude", "");
+    public static final EnumSetting<TranslationProvider> TRANSLATE_PROVIDER = new EnumSetting<>("morphe_translate_provider", TranslationProvider.GOOGLE);
+    public static final StringSetting TRANSLATE_DEEPL_API_KEY = new StringSetting("morphe_translate_deepl_api_key", "", ImportExport.INCLUDE_SENSITIVE, parentNot(TRANSLATE_PROVIDER, TranslationProvider.GOOGLE));
+
     // Return YouTube Dislike
     public static final BooleanSetting RYD_ENABLED = new BooleanSetting("morphe_ryd_enabled", TRUE, true);
     public static final StringSetting RYD_USER_ID = new StringSetting("morphe_ryd_user_id", "", false, ImportExport.EXCLUDE);
@@ -237,6 +256,7 @@ public class SharedYouTubeSettings extends BaseSettings {
     // Migration
     private static final BooleanSetting DEPRECATED_VIDEO_QUALITY_PRIORITIZE = new BooleanSetting("morphe_video_quality_prioritize", TRUE);
     private static final BooleanSetting DEPRECATED_DISABLE_DRC_AUDIO = new BooleanSetting("morphe_disable_drc_audio", FALSE);
+    private static final BooleanSetting DEPRECATED_SEEK_NOTIFICATION_MEDIA_PREV_NEXT = new BooleanSetting("morphe_seek_notification_media_prev_next", FALSE, true);
     private static final BooleanSetting DEPRECATED_DEBUG_PROTOBUFFER = new BooleanSetting("morphe_debug_protobuffer", FALSE, false, ImportExport.EXCLUDE);
     private static final EnumSetting<SplashScreenAnimationStyle> DEPRECATED_SPLASH_SCREEN_ANIMATION_STYLE = new EnumSetting<>("morphe_splash_screen_animation_style", SplashScreenAnimationStyle.FPS_60_ONE_SECOND);
     private static final BooleanSetting DEPRECATED_GMS_CORE_REMOTE_AUTH = new BooleanSetting("morphe_gms_core_remote_auth", TRUE, true);
@@ -285,6 +305,11 @@ public class SharedYouTubeSettings extends BaseSettings {
             DISABLE_LOUDNESS_NORMALIZATION.save(true);
             DEPRECATED_DISABLE_DRC_AUDIO.resetToDefault();
         }
+        // YouTube Music still uses the switch that hides the buttons.
+        if (!IS_YOUTUBE_MUSIC) {
+            migrateSwitchesToList(HIDE_NOTIFICATION_MEDIA_PREV_NEXT, DEPRECATED_SEEK_NOTIFICATION_MEDIA_PREV_NEXT,
+                    NOTIFICATION_MEDIA_PREV_NEXT, PrevNextMode.HIDE, PrevNextMode.SEEK, PrevNextMode.HIDE);
+        }
         if (DEPRECATED_DEBUG_PROTOBUFFER.get()) {
             DEBUG_LITHO.save(LithoLogging.PATH_AND_BUFFER);
             DEPRECATED_DEBUG_PROTOBUFFER.resetToDefault();
@@ -317,6 +342,23 @@ public class SharedYouTubeSettings extends BaseSettings {
         migrateOldSettingToNew(DEPRECATED_MUSIC_DISCORD_RPC_REFRESH_TOKEN, DISCORD_RPC_REFRESH_TOKEN);
         migrateOldSettingToNew(DEPRECATED_MUSIC_DISCORD_RPC_TOKEN_EXPIRY, DISCORD_RPC_TOKEN_EXPIRY);
         migrateOldSettingToNew(DEPRECATED_MUSIC_DISCORD_RPC_USER_NAME, DISCORD_RPC_USER_NAME);
+    }
+
+    /**
+     * Migrates two switches, both off by default, that were merged into one list.
+     *
+     * @param onlySecond Null if the second switch did nothing without the first one.
+     */
+    protected static <T> void migrateSwitchesToList(BooleanSetting first, BooleanSetting second, Setting<T> list,
+                                                    T onlyFirst, @Nullable T onlySecond, T both) {
+        T value = first.get()
+                ? (second.get() ? both : onlyFirst)
+                : (second.get() ? onlySecond : null);
+        if (value != null) {
+            list.save(value);
+        }
+        first.resetToDefault();
+        second.resetToDefault();
     }
 
     /**

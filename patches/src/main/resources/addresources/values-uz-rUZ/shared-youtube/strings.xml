@@ -258,9 +258,12 @@ Tizimga kirish uchun quyida davom etish tugmasini bosing"</string>
   <string name="morphe_hide_notification_media_prev_next_summary">Media bildirishnoma, blokirovka ekrani va quloqchin boshqaruvlarida Oldingi va Keyingi tugmalarini yashiradi</string>
   <string name="morphe_disable_notification_media_seekbar_title">Seekbarni o\'chirish</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Blokirovka ekrani va bildirishnomalar panelida seekbarni surishni cheklaydi</string>
-  <string name="morphe_seek_notification_media_prev_next_title">Oldingi &amp; Keyingi tugmalari bilan qidirish</string>
-  <string name="morphe_seek_notification_media_prev_next_ai_hint">Bildirishnoma va bloklangan ekran tugmalarini trekni o\'zgartirish o\'rniga oldinga va orqaga o\'tkazishga sozlaydi</string>
-  <string name="morphe_seek_notification_media_prev_next_summary">Media bildirishnomasi, bloklangan ekran va quloqchinlar uchun boshqaruvni videolarni o\'zgartirish o\'rniga qidirishga o\'zgartiradi</string>
+  <string name="morphe_notification_media_prev_next_title">Oldingi &amp; Keyingi tugmalari</string>
+  <string name="morphe_notification_media_prev_next_ai_hint">Bildirishnoma va qulf ekrani tugmalari treklarni almashtirish o\'rniga oldinga va orqaga o\'tkazsin</string>
+  <string name="morphe_notification_media_prev_next_summary">Media bildirishnoma, qulf ekrani va quloqchin boshqaruvi uchun</string>
+  <string name="morphe_notification_media_prev_next_entry_change_video">Videolarni almashtirish</string>
+  <string name="morphe_notification_media_prev_next_entry_seek">Orqaga qaytarish va oldinga o\'tkazish</string>
+  <string name="morphe_notification_media_prev_next_entry_hide">Yashirish</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Orqaga qaytarish uzunligi</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">\"Oldingi\" tugmasi bilan orqaga qaytarish soniyalari</string>
   <string name="morphe_seek_notification_media_fast_forward_length_title">Oldinga tezlashtirish davomiyligi</string>
@@ -503,6 +506,10 @@ Siz tomosha qilayotgan videoning ID-si Return YouTube Dislike API-ga yuboriladi,
   <string name="morphe_glass_category_title">Shisha</string>
   <string name="morphe_cancel">Bekor qilish</string>
   <string name="morphe_comments_screen_summary">Izohlar bo\'limida qaysi komponentlar ko\'rinishini tanlang</string>
+  <string name="morphe_comment_translate_title">Izohlarni tarjima qilish</string>
+  <string name="morphe_comment_translate_summary">Izohlar ekranda paydo bo\'lgandan so\'ng ularni tarjima qiladi</string>
+  <string name="morphe_comment_translate_style_title">Tarjima uslubi</string>
+  <string name="morphe_comment_translate_style_original_and_translated">Asl (tarjima qilingan)</string>
   <string name="morphe_copy_code">Kodni nusxalash</string>
   <string name="morphe_corner_radius_title">Burchak radiusi</string>
   <string name="morphe_do_not_show_again">Yana ko\'rsatmaslik</string>
@@ -543,7 +550,9 @@ Siz tomosha qilayotgan videoning ID-si Return YouTube Dislike API-ga yuboriladi,
   <string name="morphe_private_user_id_title">Sizning maxfiy foydalanuvchi IDingiz</string>
   <string name="morphe_rename">Nomini o‘zgartirish</string>
   <string name="morphe_show_settings_button_title">Sozlamalar tugmasini ko\'rsatish</string>
-  <string name="morphe_show_settings_button_type_title">Sozlamalar tugmasi harakati</string>
+  <string name="morphe_settings_button_entry_off">O\'chirilgan</string>
+  <string name="morphe_settings_button_entry_morphe">Bosilganda Morphe sozlamalari, uzoq bosilganda ilova sozlamalari ochiladi</string>
+  <string name="morphe_settings_button_entry_app">Bosilganda ilova sozlamalari, uzoq bosilganda Morphe sozlamalari ochiladi</string>
   <string name="morphe_show_video_effect_menu_title">Video effektlar menyusini ko\'rsatish</string>
   <string name="morphe_submit">Yuborish</string>
   <string name="morphe_time_adjustment_step_title">Vaqtni sozlash qadami</string>

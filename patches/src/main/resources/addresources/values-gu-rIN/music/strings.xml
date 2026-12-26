@@ -57,6 +57,7 @@ Second \"item\" text"</string>
   <!-- interaction.automaticmix.noAutomaticMixPatch -->
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <!-- 'Added to queue' should be translated using the same localized wording YouTube Music displays for the toast. -->
+  <!-- layout.uploaddate.showUploadDatePatch -->
   <!-- layout.playlisttags.playlistTagsPatch -->
   <!-- %s is the name of the tag. -->
   <!-- %s is the number of hidden tags. -->
@@ -76,17 +77,21 @@ Second \"item\" text"</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <!-- layout.theme.lightThemePatch -->
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
+  <string name="morphe_music_miniplayer_color_entry_default">ડિફૉલ્ટ</string>
   <string name="morphe_music_custom_miniplayer_color_title">કસ્ટમ રંગ</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
+  <!-- layout.miniplayer.miniplayerTopProgressBarPatch -->
   <!-- layout.miniplayer.enableForcedMiniplayerPatch -->
   <!-- layout.miniplayer.enableSwipeToDismissMiniplayerPatch -->
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <!-- 'Samples' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <!-- 'Explore' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <!-- 'Library' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <!-- 'Upgrade' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <!-- 'Samples' should be translated using the same localized wording YouTube Music displayed for the tab. -->
+  <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <!-- Labels of the preview, shown before the navigation bar was seen. Use the same localized wording YouTube Music displays for the tabs. -->
   <!-- 'Activity' should be translated using the same localized wording YouTube Music displays for the tab. -->
@@ -112,6 +117,9 @@ Second \"item\" text"</string>
   <!-- Number of votes saying the artist is AI. Example: 41 AI -->
   <!-- 'SoundProof' must be kept untranslated -->
   <!-- 'SoundProof' and 'SoundProof-Dumps' must be kept untranslated -->
+  <!-- layout.subscriptions.subscriptionsFeedPatch -->
+  <!-- Filters at the top of the page: everything, only the releases, and only the videos (which has its own string). -->
+  <!-- 'Go to artist' should be translated using the same localized wording YouTube Music displays for the menu item. -->
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <!-- layout.applemusicplayer.appleMusicPlayerPatch -->
   <!-- layout.lyrics.lyricsPatch -->
@@ -142,4 +150,5 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_downloads_insights_none">કોઈપણ નહિ </string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <!-- interaction.askmusic.askMusicPatch -->
+  <!-- interaction.spectrogram.spectrogramPatch -->
 </resources>

@@ -7,12 +7,7 @@
 
 package app.morphe.extension.youtube.patches.shortslikephoto;
 
-import static app.morphe.extension.shared.StringRef.str;
-
-import android.app.Activity;
-import android.content.ActivityNotFoundException;
 import android.content.Context;
-import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
@@ -22,6 +17,8 @@ import android.graphics.Path;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffXfermode;
 import android.graphics.RectF;
+// The androidx version is not in the extensions, and only the orientation is read.
+//noinspection ExifInterface
 import android.media.ExifInterface;
 import android.net.Uri;
 
@@ -31,33 +28,21 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.atomic.AtomicLong;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
+import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.youtube.settings.Settings;
 
 /**
- * The settings of the Shorts liked heart photo, the saved photo, and the photo picker.
- * The values are kept here while {@link ShortsLikePhotoStudio} edits them, and saved with {@link #saveAll()}.
+ * The saved photo of the Shorts liked heart, and how it is drawn.
  */
 public final class ShortsLikePhotoSettings {
-
-    /**
-     * Request code of the photo picker, handled by the settings fragment.
-     */
-    public static final int PICK_PHOTO_REQUEST_CODE = 0xC003;
 
     /**
      * The fraction of a heart icon the heart takes, without the empty space around it.
      */
     public static final float HEART_ICON_FRACTION = 0.84f;
-
-    public static final int SIZE_MIN = 80;
-    public static final int SIZE_MAX = 145;
 
     /**
      * Paint that draws the photo smoothly when it is scaled.
@@ -67,12 +52,6 @@ public final class ShortsLikePhotoSettings {
     private static final String FILE_NAME = "shorts_like_custom.png";
     private static final int MAX_DIM_PX = 384;
 
-    public static volatile boolean enabled;
-    public static volatile boolean bigHeartEnabled;
-    public static volatile boolean heartMask;
-    public static volatile int sizePercent;
-    public static volatile boolean borderEnabled;
-
     @Nullable
     private static volatile Bitmap rawBitmap;
     @Nullable
@@ -80,42 +59,22 @@ public final class ShortsLikePhotoSettings {
     private static volatile boolean renderMaskState;
     private static volatile boolean renderBorderState;
     private static volatile boolean bitmapLoaded;
-    /**
-     * Called after a picked photo is saved. Cleared when the settings are closed.
-     */
-    @Nullable
-    private static volatile Runnable pendingPickCallback;
-    private static final AtomicLong PHOTO_GENERATION = new AtomicLong(0);
-    private static final ExecutorService PHOTO_IO_EXECUTOR = Executors.newSingleThreadExecutor();
-
-    static {
-        load();
-    }
 
     private ShortsLikePhotoSettings() {
     }
 
-    private static void load() {
-        enabled = Settings.SHORTS_LIKE_PHOTO_ENABLED.get();
-        bigHeartEnabled = Settings.SHORTS_LIKE_PHOTO_BIG_HEART.get();
-        heartMask = Settings.SHORTS_LIKE_PHOTO_HEART_SHAPE.get();
-        sizePercent = Math.max(SIZE_MIN, Math.min(SIZE_MAX, Settings.SHORTS_LIKE_PHOTO_SIZE.get()));
-        borderEnabled = Settings.SHORTS_LIKE_PHOTO_RIM.get();
-    }
-
-    public static void saveAll() {
-        Settings.SHORTS_LIKE_PHOTO_ENABLED.save(enabled);
-        Settings.SHORTS_LIKE_PHOTO_BIG_HEART.save(bigHeartEnabled);
-        Settings.SHORTS_LIKE_PHOTO_HEART_SHAPE.save(heartMask);
-        Settings.SHORTS_LIKE_PHOTO_SIZE.save(sizePercent);
-        Settings.SHORTS_LIKE_PHOTO_RIM.save(borderEnabled);
+    /**
+     * @return How large the photo is, compared to the heart.
+     */
+    public static float getScale() {
+        return SeekBarPreference.clampToRange(Settings.SHORTS_LIKE_PHOTO_SIZE) / 100f;
     }
 
     /**
      * @return If the liked heart is replaced.
      */
     public static boolean isActive() {
-        return enabled && getRenderBitmap() != null;
+        return Settings.SHORTS_LIKE_PHOTO_ENABLED.get() && getRenderBitmap() != null;
     }
 
     public static boolean hasPhoto() {
@@ -131,6 +90,8 @@ public final class ShortsLikePhotoSettings {
             renderBitmap = null;
             return null;
         }
+        final boolean heartMask = Settings.SHORTS_LIKE_PHOTO_HEART_SHAPE.get();
+        final boolean borderEnabled = Settings.SHORTS_LIKE_PHOTO_RIM.get();
         if (renderBitmap != null
                 && renderMaskState == heartMask
                 && renderBorderState == borderEnabled) {
@@ -142,27 +103,11 @@ public final class ShortsLikePhotoSettings {
         return renderBitmap;
     }
 
-    public static void invalidateRenderCache() {
-        synchronized (ShortsLikePhotoSettings.class) {
-            renderBitmap = null;
-        }
-        ShortsCustomLikePatch.invalidateAll();
-    }
-
-    public static void clearPendingPickCallback() {
-        pendingPickCallback = null;
-    }
-
     public static void clearPhoto() {
         synchronized (ShortsLikePhotoSettings.class) {
-            PHOTO_GENERATION.incrementAndGet();
             File file = photoFile();
             if (file.exists() && !file.delete()) {
                 Logger.printException(() -> "Could not delete the Shorts like photo");
-            }
-            File tmp = tempPhotoFile();
-            if (tmp.exists() && !tmp.delete()) {
-                Logger.printException(() -> "Could not delete temporary Shorts like photo");
             }
             rawBitmap = null;
             renderBitmap = null;
@@ -230,13 +175,31 @@ public final class ShortsLikePhotoSettings {
     }
 
     /**
-     * Decodes, orients, scales and atomically saves the picked photo. Called on a serial background executor.
+     * Decodes, orients, scales and saves the picked photo. Called off the main thread.
+     *
+     * @return If the photo was saved.
      */
-    @Nullable
-    private static Bitmap savePickedUri(Context context, Uri uri, long generation) throws IOException {
-        if (PHOTO_GENERATION.get() != generation) {
-            return null;
+    public static boolean importPhoto(Context context, Uri uri) {
+        try {
+            Bitmap decoded = decodePhoto(context, uri);
+            if (decoded == null) return false;
+
+            Bitmap photo = scaleDownToFit(applyExifOrientation(context, uri, decoded));
+            synchronized (ShortsLikePhotoSettings.class) {
+                if (!savePhoto(photo)) return false;
+                rawBitmap = photo;
+                renderBitmap = null;
+                bitmapLoaded = true;
+            }
+            return true;
+        } catch (Exception ex) {
+            Logger.printException(() -> "Could not save the picked photo", ex);
+            return false;
         }
+    }
+
+    @Nullable
+    private static Bitmap decodePhoto(Context context, Uri uri) throws IOException {
         BitmapFactory.Options bounds = new BitmapFactory.Options();
         bounds.inJustDecodeBounds = true;
         try (InputStream is = context.getContentResolver().openInputStream(uri)) {
@@ -254,52 +217,32 @@ public final class ShortsLikePhotoSettings {
         BitmapFactory.Options opts = new BitmapFactory.Options();
         opts.inSampleSize = sample;
         opts.inPreferredConfig = Bitmap.Config.ARGB_8888;
-        Bitmap decoded;
         try (InputStream is = context.getContentResolver().openInputStream(uri)) {
-            if (is == null) return null;
-            decoded = BitmapFactory.decodeStream(is, null, opts);
+            return is == null ? null : BitmapFactory.decodeStream(is, null, opts);
         }
-        if (decoded == null || PHOTO_GENERATION.get() != generation) {
-            return null;
-        }
-
-        decoded = applyExifOrientation(context, uri, decoded);
-        Bitmap scaled = scaleDownToFit(decoded, MAX_DIM_PX);
-
-        File tmp = tempPhotoFile();
-        boolean compressed;
-        try (FileOutputStream fos = new FileOutputStream(tmp)) {
-            compressed = scaled.compress(Bitmap.CompressFormat.PNG, 100, fos);
-            fos.flush();
-        }
-        if (!compressed || tmp.length() == 0) {
-            //noinspection ResultOfMethodCallIgnored
-            tmp.delete();
-            return null;
-        }
-        synchronized (ShortsLikePhotoSettings.class) {
-            if (PHOTO_GENERATION.get() != generation) {
-                //noinspection ResultOfMethodCallIgnored
-                tmp.delete();
-                return null;
-            }
-            // On Android a rename replaces the old file in one step.
-            if (!tmp.renameTo(photoFile())) {
-                Logger.printException(() -> "Could not save the Shorts like photo");
-                //noinspection ResultOfMethodCallIgnored
-                tmp.delete();
-                return null;
-            }
-        }
-        return scaled;
     }
 
-    private static Bitmap scaleDownToFit(Bitmap src, int maxDim) {
+    private static boolean savePhoto(Bitmap photo) throws IOException {
+        File tmp = tempPhotoFile();
+        final boolean compressed;
+        try (FileOutputStream fos = new FileOutputStream(tmp)) {
+            compressed = photo.compress(Bitmap.CompressFormat.PNG, 100, fos);
+        }
+        // On Android a rename replaces the old file in one step.
+        if (compressed && tmp.renameTo(photoFile())) {
+            return true;
+        }
+        //noinspection ResultOfMethodCallIgnored
+        tmp.delete();
+        return false;
+    }
+
+    private static Bitmap scaleDownToFit(Bitmap src) {
         final int w = src.getWidth();
         final int h = src.getHeight();
         final int largest = Math.max(w, h);
-        if (largest <= maxDim) return src;
-        final float ratio = (float) maxDim / largest;
+        if (largest <= MAX_DIM_PX) return src;
+        final float ratio = (float) MAX_DIM_PX / largest;
         return Bitmap.createScaledBitmap(src,
                 Math.max(1, Math.round(w * ratio)), Math.max(1, Math.round(h * ratio)), true);
     }
@@ -352,123 +295,30 @@ public final class ShortsLikePhotoSettings {
     public static Path createHeartPath(float size, float pad) {
         final float w = size - pad * 2f;
         final float h = size - pad * 2f;
-        final float ox = pad;
         final float oy = pad + h * 0.03f;
         Path p = new Path();
-        p.moveTo(ox + w * 0.50f, oy + h * 0.90f);
+        p.moveTo(pad + w * 0.50f, oy + h * 0.90f);
         p.cubicTo(
-                ox + w * 0.12f, oy + h * 0.66f,
-                ox + w * 0.01f, oy + h * 0.36f,
-                ox + w * 0.18f, oy + h * 0.17f
+                pad + w * 0.12f, oy + h * 0.66f,
+                pad + w * 0.01f, oy + h * 0.36f,
+                pad + w * 0.18f, oy + h * 0.17f
         );
         p.cubicTo(
-                ox + w * 0.31f, oy + h * 0.03f,
-                ox + w * 0.46f, oy + h * 0.10f,
-                ox + w * 0.50f, oy + h * 0.25f
+                pad + w * 0.31f, oy + h * 0.03f,
+                pad + w * 0.46f, oy + h * 0.10f,
+                pad + w * 0.50f, oy + h * 0.25f
         );
         p.cubicTo(
-                ox + w * 0.54f, oy + h * 0.10f,
-                ox + w * 0.69f, oy + h * 0.03f,
-                ox + w * 0.82f, oy + h * 0.17f
+                pad + w * 0.54f, oy + h * 0.10f,
+                pad + w * 0.69f, oy + h * 0.03f,
+                pad + w * 0.82f, oy + h * 0.17f
         );
         p.cubicTo(
-                ox + w * 0.99f, oy + h * 0.36f,
-                ox + w * 0.88f, oy + h * 0.66f,
-                ox + w * 0.50f, oy + h * 0.90f
+                pad + w * 0.99f, oy + h * 0.36f,
+                pad + w * 0.88f, oy + h * 0.66f,
+                pad + w * 0.50f, oy + h * 0.90f
         );
         p.close();
         return p;
-    }
-
-    /**
-     * Opens the photo picker from the settings fragment, which gets the result.
-     *
-     * @param onPicked Called after a photo is picked and saved.
-     */
-    public static void launchPicker(Runnable onPicked) {
-        AbstractPreferenceFragment fragment = AbstractPreferenceFragment.instance.get();
-        if (fragment == null) {
-            Logger.printException(() -> "No settings fragment to open the photo picker");
-            return;
-        }
-
-        pendingPickCallback = onPicked;
-        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
-        intent.addCategory(Intent.CATEGORY_OPENABLE);
-        intent.setType("image/*");
-        try {
-            fragment.startActivityForResult(intent, PICK_PHOTO_REQUEST_CODE);
-        } catch (ActivityNotFoundException ex) {
-            pendingPickCallback = null;
-            Logger.printException(() -> "No photo picker found", ex);
-        }
-    }
-
-    /**
-     * Called by the settings fragment with the result of the photo picker.
-     */
-    public static void handleActivityResult(Context context, int resultCode, @Nullable Intent data) {
-        try {
-            Runnable callback = pendingPickCallback;
-            pendingPickCallback = null;
-            if (resultCode != Activity.RESULT_OK || data == null || data.getData() == null) {
-                return;
-            }
-
-            Uri uri = data.getData();
-            Context appContext = context.getApplicationContext();
-            final long generation = PHOTO_GENERATION.incrementAndGet();
-            // Serial executor guarantees newer picks and Remove never race older writes.
-            PHOTO_IO_EXECUTOR.execute(() -> {
-                Bitmap saved = null;
-                try {
-                    saved = savePickedUri(appContext, uri, generation);
-                } catch (Exception ex) {
-                    Logger.printException(() -> "Could not save the picked photo", ex);
-                }
-                final Bitmap picked = saved;
-
-                Utils.runOnMainThread(() -> {
-                    try {
-                        if (PHOTO_GENERATION.get() != generation) {
-                            return;
-                        }
-                        if (picked == null) {
-                            Utils.showToastShort(str("morphe_shorts_like_photo_toast_invalid"));
-                            return;
-                        }
-                        synchronized (ShortsLikePhotoSettings.class) {
-                            if (PHOTO_GENERATION.get() != generation) {
-                                return;
-                            }
-                            rawBitmap = picked;
-                            renderBitmap = null;
-                            bitmapLoaded = true;
-                        }
-                        enabled = true;
-                        saveAll();
-                        ShortsCustomLikePatch.invalidateAll();
-                        Utils.showToastShort(str("morphe_shorts_like_photo_toast_updated"));
-                        if (callback != null) callback.run();
-                    } catch (Exception ex) {
-                        Logger.printException(() -> "handleActivityResult picked failure", ex);
-                    }
-                });
-            });
-        } catch (Exception ex) {
-            Logger.printException(() -> "handleActivityResult failure", ex);
-        }
-    }
-
-    public static String buildSummary() {
-        if (!hasPhoto()) {
-            return str("morphe_shorts_like_photo_summary_no_photo");
-        }
-        if (!enabled) {
-            return str("morphe_shorts_like_photo_summary_off");
-        }
-        return heartMask
-                ? str("morphe_shorts_like_photo_summary_heart_fill")
-                : str("morphe_shorts_like_photo_summary_original");
     }
 }

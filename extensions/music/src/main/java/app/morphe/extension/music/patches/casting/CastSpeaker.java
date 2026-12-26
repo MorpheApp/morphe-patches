@@ -27,6 +27,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicReference;
 
+import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.cast.CastConnection;
@@ -126,6 +127,30 @@ final class CastSpeaker implements Speaker {
     }
 
     @Override
+    public TrackChange trackChange() {
+        return Settings.CASTING_CAST_TRACK_CHANGE.get();
+    }
+
+    /**
+     * Adds the stream to the queue of the receiver, which shows the track once it plays. Loading the
+     * stream instead would stop the audio the receiver still buffered.
+     */
+    @Override
+    public boolean playNextStream(String streamUrl, @Nullable TrackInfo track) {
+        CastConnection castConnection = connection;
+        // Without a loaded stream there is no queue to add to.
+        if (castConnection == null || !reading || contentId.isEmpty() || isStopped()) {
+            return false;
+        }
+        try {
+            return castConnection.queueNext(streamUrl, WAV_CONTENT_TYPE, media(track));
+        } catch (IOException | JSONException ex) {
+            Logger.printInfo(() -> "Could not queue the next track on " + this, ex);
+            return false;
+        }
+    }
+
+    @Override
     public void playStream(String streamUrl, @Nullable TrackInfo track) {
         stopped = false;
         pendingLoad.set(new Load(streamUrl, track));
@@ -155,7 +180,7 @@ final class CastSpeaker implements Speaker {
             statusPlayedSeconds = -1;
             reading = true;
             try {
-                if (!castConnection.loadAndWait(load.streamUrl(), WAV_CONTENT_TYPE, media(load), listener)) {
+                if (!castConnection.loadAndWait(load.streamUrl(), WAV_CONTENT_TYPE, media(load.track()), listener)) {
                     if (pendingLoad.get() == null && !stopped) {
                         onFailed();
                     }
@@ -187,13 +212,15 @@ final class CastSpeaker implements Speaker {
         SpeakerManager.onSpeakerLost(this, false);
     }
 
-    private static CastConnection.Media media(Load load) {
-        @Nullable TrackInfo track = load.track();
-        return track == null
-                ? new CastConnection.Media("", null, null, 0, true,
-                Collections.emptyList(), CastConnection.NO_TRACK)
-                : new CastConnection.Media(track.title(), track.artist(), track.albumArtUrl(), 0, true,
-                Collections.emptyList(), CastConnection.NO_TRACK);
+    private static CastConnection.Media media(@Nullable TrackInfo track) {
+        if (track == null) {
+            return new CastConnection.Media("", null, null, 0, true, 0,
+                    Collections.emptyList(), CastConnection.NO_TRACK);
+        }
+        // The receiver only loads the next track early if it knows when the current one ends.
+        final double duration = track.remainingSeconds();
+        return new CastConnection.Media(track.title(), track.artist(), track.albumArtUrl(), 0, duration <= 0,
+                duration, Collections.emptyList(), CastConnection.NO_TRACK);
     }
 
     private CastConnection.Listener createListener() {
@@ -274,8 +301,8 @@ final class CastSpeaker implements Speaker {
      * Another sender that takes over the device closes the receiver app, which ends the cast.
      */
     @Override
-    public Source getSource(String streamUrl) {
-        return streamUrl.equals(contentId) ? Source.STREAM : Source.NONE;
+    public Source getSource() {
+        return LocalStreamServer.isStreamUrl(contentId) ? Source.STREAM : Source.NONE;
     }
 
     @Override

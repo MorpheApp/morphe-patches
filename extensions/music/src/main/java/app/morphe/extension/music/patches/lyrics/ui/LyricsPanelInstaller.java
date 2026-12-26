@@ -226,6 +226,13 @@ public final class LyricsPanelInstaller {
             final boolean romanizeButtonOff =
                     Settings.LYRICS_SHOW_ROMANIZE_BUTTON.key.equals(key)
                             && !Settings.LYRICS_SHOW_ROMANIZE_BUTTON.get();
+            final boolean textColorChanged = isAny(key,
+                    Settings.LYRICS_TEXT_COLOR_SLOT, Settings.LYRICS_FULLSCREEN_TEXT_COLOR,
+                    Settings.LYRICS_TEXT_COLOR_SEPARATE, Settings.LYRICS_FULLSCREEN_TEXT_COLOR_SLOT,
+                    Settings.LYRICS_FULLSCREEN_CUSTOM_TEXT_COLOR);
+            if (textColorChanged) {
+                PlayerLiveLyricsView.onTextColorPaletteChanged();
+            }
             LyricsPanelView panelView = panelReference.get();
             if (panelView == null) {
                 // A panel opened later starts from the saved flags, so clear them here too:
@@ -262,10 +269,7 @@ public final class LyricsPanelInstaller {
             } else if (Settings.LYRICS_TUNING_PARAMS.key.equals(key)) {
                 LyricsTuningConfig.reload(Settings.LYRICS_TUNING_PARAMS.get());
                 panelView.applyTuningSettings();
-            } else if (isAny(key,
-                    Settings.LYRICS_TEXT_COLOR_SLOT, Settings.LYRICS_FULLSCREEN_TEXT_COLOR,
-                    Settings.LYRICS_TEXT_COLOR_SEPARATE, Settings.LYRICS_FULLSCREEN_TEXT_COLOR_SLOT,
-                    Settings.LYRICS_FULLSCREEN_CUSTOM_TEXT_COLOR)) {
+            } else if (textColorChanged) {
                 panelView.applyFullscreenTextColorSetting();
             } else if (isAny(key,
                     Settings.LYRICS_TEXT_SIZE, Settings.LYRICS_FULLSCREEN_TEXT_SIZE,
@@ -281,7 +285,7 @@ public final class LyricsPanelInstaller {
                 panelView.applyWordSyncSetting();
             } else if (Settings.LYRICS_WORD_ANIMATION_MODE.key.equals(key)) {
                 panelView.applyWordAnimationSettings();
-            } else if (isAny(key, Settings.LYRICS_SPRING_SCROLL, Settings.LYRICS_RELAX_SCROLL)) {
+            } else if (Settings.LYRICS_SCROLL_ANIMATION.key.equals(key)) {
                 panelView.applySpringScrollSetting();
             } else if (Settings.LYRICS_GAP_DOTS.key.equals(key)) {
                 panelView.applyGapDotsSetting();
@@ -291,13 +295,12 @@ public final class LyricsPanelInstaller {
                 panelView.applyHideInfo();
             } else if (Settings.LYRICS_SHOW_SECTION.key.equals(key)) {
                 panelView.applyShowSection();
-            } else if (isAny(key, Settings.LYRICS_HIDE_PLAYED, Settings.LYRICS_HIDE_UNPLAYED)) {
+            } else if (Settings.LYRICS_HIDDEN_LINES.key.equals(key)) {
                 panelView.applyLineOverlaySettings();
             } else if (isAny(key,
-                    Settings.LYRICS_DYNAMIC_BACKGROUND, Settings.LYRICS_DYNAMIC_BACKGROUND_ANIMATED,
+                    Settings.LYRICS_DYNAMIC_BACKGROUND_ANIMATED,
                     Settings.LYRICS_PANEL_BG_MODE, Settings.LYRICS_PANEL_BG_COLOR,
                     Settings.LYRICS_PANEL_BG_COLOR_SLOT, Settings.LYRICS_PANEL_BG_SEPARATE,
-                    Settings.LYRICS_FULLSCREEN_DYNAMIC_BACKGROUND,
                     Settings.LYRICS_FULLSCREEN_DYNAMIC_BACKGROUND_ANIMATED, Settings.LYRICS_FULLSCREEN_BG_MODE,
                     Settings.LYRICS_FULLSCREEN_BG_COLOR, Settings.LYRICS_FULLSCREEN_BG_COLOR_SLOT)) {
                 panelView.applyDynamicBackgroundSettings();
@@ -807,7 +810,7 @@ public final class LyricsPanelInstaller {
 
     /**
      * A tab page counts as visible only when part of it is actually on screen, not merely
-     * attached: the pager keeps the pages of the neighbouring tabs attached as well.
+     * attached: the pager keeps the pages of the neighboring tabs attached as well.
      */
     private static boolean findVisibleTabContent(View view, Rect rect) {
         if (view.getVisibility() != View.VISIBLE) {
@@ -1081,21 +1084,17 @@ public final class LyricsPanelInstaller {
         return context.getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
     }
 
-    public static boolean openFullscreenLyrics() {
+    public static void openFullscreenLyrics() {
         try {
             LyricsPanelView panel = panelReference.get();
-            if (panel == null) return false;
-            if (panel.isFullscreen()) return true;
-            if (panel.getParent() == null) {
-                if (!openLyricsTab()) return false;
+            if (panel == null || panel.isFullscreen()) return;
+            if (panel.getParent() != null) {
+                panel.openFullscreen();
+            } else if (openLyricsTab()) {
                 panel.post(panel::openFullscreen);
-                return true;
             }
-            panel.openFullscreen();
-            return true;
         } catch (Exception ex) {
             Logger.printException(() -> "openFullscreenLyrics failure", ex);
-            return false;
         }
     }
 

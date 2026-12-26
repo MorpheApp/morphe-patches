@@ -25,6 +25,12 @@ dependencies {
     implementation(libs.mlkit.genai.prompt) {
         exclude(group = "androidx.appcompat")
     }
+    implementation(libs.mlkit.genai.speech) {
+        exclude(group = "androidx.appcompat")
+    }
+    implementation(libs.mlkit.text.recognition) {
+        exclude(group = "androidx.appcompat")
+    }
     implementation(libs.concurrent.futures)
     // The native library is downloaded with the search model, see AssistantLocalModel.
     implementation(libs.litertlm.android) {

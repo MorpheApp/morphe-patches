@@ -142,6 +142,8 @@ Second \"item\" text"</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">「ダウンロード」メニューで外部ダウンローダーを使用する</string>
   <string name="morphe_external_downloader_menu_summary">メニューの[ダウンロード]オプションは、代わりに外部ダウンローダーを開きます</string>
+  <string name="morphe_download_force_1080p_title">1080p ダウンロードを強制</string>
+  <string name="morphe_download_force_1080p_summary">この端末でデコードできる場合、YouTube Music がより低い画質を選択しても 1080p のダウンロードを保存します</string>
   <string name="morphe_download_force_4k_summary">YouTube Musicがこのデバイスで再生できないと判断した場合でも、1440pおよび4Kのダウンロードを保存します</string>
   <string name="morphe_music_sync_in_app_downloads_title">ダウンロード済みの曲を表示</string>
   <string name="morphe_music_sync_in_app_downloads_summary">曲メニューに、ダウンロード済み曲には「ダウンロード済み」と表示され、「ダウンロード」を選択するとダウンロード済み曲の削除が求められます</string>
@@ -233,10 +235,9 @@ Second \"item\" text"</string>
   <string name="morphe_crossfade_duration_750ms">750 ミリ秒</string>
   <string name="morphe_crossfade_duration_11000ms">11 秒</string>
   <string name="morphe_crossfade_duration_12000ms">12 秒</string>
+  <string name="morphe_music_crossfade_when_title">クロスフェードのタイミング</string>
   <string name="morphe_music_crossfade_on_skip_title">手動スキップ時のクロスフェード</string>
-  <string name="morphe_music_crossfade_on_skip_summary">手動で次のトラックにスキップしたときにクロスフェードを適用します</string>
   <string name="morphe_music_crossfade_on_auto_advance_title">自動再生時のクロスフェード</string>
-  <string name="morphe_music_crossfade_on_auto_advance_summary">トラックが自動で切り替わるときにクロスフェードを適用します</string>
   <string name="morphe_music_crossfade_session_control_title">クロスフェードのセッション制御</string>
   <string name="morphe_music_crossfade_session_control_summary">シャッフル ボタンを長押しすると、再生中のセッション (プレイリストなど) 内でのクロスフェードを一時的に停止 / 再開します</string>
   <string name="morphe_music_crossfade_paused_toast">このセッションでのクロスフェードを一時停止します</string>
@@ -275,6 +276,17 @@ Second \"item\" text"</string>
   <!-- interaction.casting.castingPatch -->
   <string name="morphe_music_casting_title">キャスト</string>
   <string name="morphe_music_casting_summary">「キャスト」ボタンを使用すると、広告なしでキャストデバイスにキャストしたり、Wi-Fi ネットワーク上の Sonos やその他の UPnP スピーカーにストリーミングしたりすることもできます</string>
+  <string name="morphe_music_casting_upnp_track_change_title">UPnPスピーカーでの曲切り替え</string>
+  <string name="morphe_music_casting_cast_track_change_title">広告なしのキャストデバイスでの曲切り替え</string>
+  <string name="morphe_music_casting_track_change_entry_queue">次の曲をプリロード</string>
+  <string name="morphe_music_casting_track_change_entry_load">前の曲の後に次の曲を読み込み</string>
+  <string name="morphe_music_casting_upnp_track_change_entry_continuous">曲ごとに同じストリームを再読み込み</string>
+  <string name="morphe_music_casting_cast_track_change_entry_continuous">一つのストリームを再生し、最初の曲のみ表示</string>
+  <string name="morphe_music_casting_track_start_correction_title">キャスト中は曲ごとに分割</string>
+  <string name="morphe_music_casting_track_start_correction_entry_0">自動</string>
+  <string name="morphe_music_casting_track_start_correction_entry_250">0.25秒早める</string>
+  <string name="morphe_music_casting_track_start_correction_entry_500">0.5秒早める</string>
+  <string name="morphe_music_casting_track_start_correction_entry_1000">1秒早める</string>
   <string name="morphe_music_casting_sheet_title">デバイスに接続</string>
   <string name="morphe_music_casting_searching">Wi-Fi ネットワーク上のスピーカーを検索中…</string>
   <string name="morphe_music_casting_choose_speaker">Wi-Fi ネットワーク上のスピーカーを選択してください</string>
@@ -284,8 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_casting_speakers_header">Wi-Fi 接続のスピーカー</string>
   <string name="morphe_music_casting_active">オン</string>
   <string name="morphe_music_casting_google_cast">Google Cast</string>
-  <string name="morphe_music_casting_google_cast_summary">Chromecast、Nest、Google TV デバイス</string>
-  <string name="morphe_music_casting_cast_device">キャスト デバイス、広告なし</string>
+  <string name="morphe_music_casting_google_cast_summary">Chromecast、Nest、Google TV の各種機器</string>
+  <string name="morphe_music_casting_cast_device">キャスト デバイス （広告なし）</string>
   <string name="morphe_music_casting_connection_failed">%s に接続できませんでした</string>
   <!-- video.speed.playbackSpeedPatch -->
   <string name="morphe_music_playback_speed_enabled_title">再生速度とピッチ</string>
@@ -358,6 +370,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_playlist_track_tap_action_entry_add_to_queue">選択したトラックをキューに追加する</string>
   <!-- 'Added to queue' should be translated using the same localized wording YouTube Music displays for the toast. -->
   <string name="morphe_music_playlist_track_tap_added_to_queue">キューに追加しました</string>
+  <!-- layout.uploaddate.showUploadDatePatch -->
+  <string name="morphe_music_show_upload_date_title">アップロード日時を表示</string>
+  <string name="morphe_music_upload_date_summary">アーティスト名の下に、プレーヤーと曲のメニューで表示されます</string>
+  <string name="morphe_music_upload_date_entry_off">オフ</string>
+  <string name="morphe_music_upload_date_entry_relative">経過時間</string>
+  <string name="morphe_music_upload_date_entry_exact">正確な日付</string>
   <!-- layout.playlisttags.playlistTagsPatch -->
   <string name="morphe_music_playlist_tags_screen_title">再生リストのタグ</string>
   <string name="morphe_music_playlist_tags_screen_summary">再生リストにタグを付け、タグでライブラリをフィルタリングします</string>
@@ -458,17 +476,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_light_theme_title">ライトテーマ</string>
   <string name="morphe_music_theme_colors_summary">ライトテーマ、アプリの背景、テキストおよびアクセントカラー</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
-  <string name="morphe_music_change_miniplayer_color_title">色を変更</string>
-  <string name="morphe_music_change_miniplayer_color_summary">ミニプレーヤーの色をフルスクリーン プレーヤーの色に合わせます</string>
+  <string name="morphe_music_miniplayer_color_entry_default">デフォルト</string>
+  <string name="morphe_music_miniplayer_color_entry_match_player">全画面プレーヤーに合わせる</string>
   <string name="morphe_music_custom_miniplayer_color_title">カスタムカラー</string>
-  <string name="morphe_music_custom_miniplayer_color_summary">アルバムアートの色ではなくカスタムカラーを使用します</string>
   <string name="morphe_music_custom_miniplayer_color_value_title">ミニプレーヤーの色</string>
-  <string name="morphe_music_custom_miniplayer_color_value_summary">ミニプレーヤーの背景色</string>
   <string name="morphe_music_change_navigation_bar_color_title">ナビゲーション バーの色を変更</string>
   <string name="morphe_music_change_navigation_bar_color_summary">ナビゲーション バーの色をフルスクリーン プレーヤーの色に合わせます</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
   <string name="morphe_music_miniplayer_next_button_title">次へボタンを表示</string>
   <string name="morphe_music_miniplayer_previous_button_title">前へボタンを表示</string>
+  <!-- layout.miniplayer.miniplayerTopProgressBarPatch -->
+  <string name="morphe_music_miniplayer_top_progress_bar_title">プログレスバーを上部に表示</string>
+  <string name="morphe_music_miniplayer_top_progress_bar_summary">歌詞や再生キューのシートを開いているときなど、ミニプレーヤーが画面上部にある間もプログレスバーを表示します</string>
   <!-- layout.miniplayer.enableForcedMiniplayerPatch -->
   <string name="morphe_music_enable_forced_miniplayer_title">ミニプレーヤーでの連続再生を有効化</string>
   <string name="morphe_music_enable_forced_miniplayer_summary">ミニプレーヤーで楽曲を再生しているときに次の曲を自動的にフルスクリーン プレーヤーで再生する機能を無効にします</string>
@@ -476,6 +495,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_title">スワイプで閉じるを有効にする</string>
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">ミニプレーヤーを下にスワイプして閉じる機能を有効にします</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
+  <string name="morphe_music_back_opens_home_title">前に戻るとアプリを閉じる前にホームを開く</string>
+  <string name="morphe_music_back_opens_home_summary">他のタブから戻るとホームタブを開きます。ホームタブで2回戻るとアプリを閉じます</string>
+  <string name="morphe_music_back_opens_home_toast">もう一度戻るとアプリを閉じます</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">ホームボタンを非表示</string>
   <!-- 'Samples' should be translated using the same localized wording YouTube Music displays for the tab. -->
@@ -491,9 +514,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_title">「サンプル」タブを復元</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_summary">YouTube Musicで削除された、「ホーム」と「検索」の間にある「サンプル」タブを復活させます</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">ボトムバーに短いミュージッククリップのタブを復活させます</string>
+  <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_title">登録チャンネルボタンを表示</string>
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_summary">登録したアーティストやチャンネルの新しい動画、アルバム、シングルを新着順に表示するページを開きます</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">ダウンロード ボタンを表示</string>
-  <string name="morphe_music_show_navigation_bar_settings_button_type_summary">この設定がオンの場合、タップすると Morphe の設定を、長押しすると YouTube Music の設定を開きます。オフにすると動作が入れ替わります</string>
   <string name="morphe_music_navigation_bar_glass_summary">ナビゲーション バーを、フローティングで丸みを帯びた半透明のカプセルとして表示します</string>
   <string name="morphe_music_navigation_bar_glass_size_title">ガラス風ナビゲーション バーのサイズとスタイル</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">プレビューを見ながら、ガラス風ナビゲーション バーの高さ、幅、ボタンの間隔、不透明度、縁の明るさを調整します。画面幅に収まらないボタンは非表示になります</string>
@@ -681,6 +706,14 @@ Discord アカウントでのログインが必要です"</string>
   <string name="morphe_music_soundproof_about_summary">"アーティストデータは、1日に1回ダウンロードされるSoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps)から提供されています。スキップしても、再生内容に関する情報は送信されません。SoundProofシートを開くと、最新の投票結果の表示および投票のために、現在のアーティスト名がSoundProofサーバーに送信されます。サーバーはIPアドレスで投票者を識別するため、別のネットワークでは投票状況が異なる場合があります。
 
 データベースはODC Open Database License (ODbL)の下でライセンスされています。xoundbyteによるSoul Over AIからのエントリはCC BY 4.0の下でライセンスされています。SoundProofまたはSoul Over AIとの提携や承認を受けているものではありません。"</string>
+  <!-- layout.subscriptions.subscriptionsFeedPatch -->
+  <string name="morphe_music_subscriptions_empty">登録したアーティストやチャンネルの新しい動画、アルバム、シングルがここに表示されます</string>
+  <string name="morphe_music_subscriptions_loading">残りの登録チャンネルを読み込んでいます</string>
+  <!-- Filters at the top of the page: everything, only the releases, and only the videos (which has its own string). -->
+  <string name="morphe_music_subscriptions_filter_all">すべて</string>
+  <string name="morphe_music_subscriptions_filter_releases">アルバムとシングル</string>
+  <!-- 'Go to artist' should be translated using the same localized wording YouTube Music displays for the menu item. -->
+  <string name="morphe_music_subscriptions_go_to_artist">アーティストに移動</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">アニメーション・アートワーク</string>
   <string name="morphe_music_animated_artwork_screen_summary">プレイヤーにSpotify、Apple Music、Yandex Musicのアニメーション付きアートワークを表示します</string>
@@ -1027,10 +1060,11 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_word_anim_character_desc">タイムスタンプの開始に合わせて、各単語またはユニットを一度に点灯させます</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">カラオケ</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">アクティブな単語のみをハイライトし、それ以前の単語を再び暗くします</string>
-  <string name="morphe_music_lyrics_spring_scroll_title">スプリングスクロールを使用する</string>
-  <string name="morphe_music_lyrics_spring_scroll_summary">スプリング物理学を用いて歌詞をスクロールし、各行を上の行から少しずらして移動させます。低スペックのデバイスでバッテリーを節約したい場合はオフにしてください</string>
-  <string name="morphe_music_lyrics_relax_scroll_title">リラックスしたスクロール</string>
-  <string name="morphe_music_lyrics_relax_scroll_summary">歌詞のスクロールアニメーションを低速にし、非アクティブな行をフルサイズで維持します</string>
+  <string name="morphe_music_lyrics_scroll_animation_title">スクロールアニメーション</string>
+  <string name="morphe_music_lyrics_scroll_animation_summary">Springでは各行が上の行の少し後に移動します。Relaxedはよりゆっくりで、非アクティブな行も全サイズのまま表示されます。Simpleは低速なデバイスでバッテリーを節約します</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_simple">シンプル</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_spring">スプリング</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">リラックス</string>
   <string name="morphe_music_lyrics_blur_inactive_title">非アクティブな行をぼかす</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">現在歌われていないすべての行を柔らかくぼかします。離れている行ほどぼかしが強くなります（Android 12以降）。Android 12より前のバージョンでは、非アクティブな行は鮮明なまま表示されます</string>
   <string name="morphe_music_lyrics_gap_dots_title">間奏中のドットを表示</string>
@@ -1041,10 +1075,11 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_line_scale_summary">歌唱中ではない行 (薄く表示される) を小さめに表示します</string>
   <string name="morphe_music_lyrics_split_background_title">バックコーラスを分離して表示</string>
   <string name="morphe_music_lyrics_split_background_summary">バックコーラスとメインボーカルを分離して表示します。「(Oh) I want you」のように括弧で囲まれたバックコーラスの歌詞を、メインの歌詞の行から分離し、専用の独立した行に薄く表示します</string>
-  <string name="morphe_music_lyrics_hide_played_title">再生済みの歌詞を非表示</string>
-  <string name="morphe_music_lyrics_hide_played_summary">現在再生中の行より上に表示される歌詞を非表示にします</string>
-  <string name="morphe_music_lyrics_hide_unplayed_title">未再生の歌詞を非表示</string>
-  <string name="morphe_music_lyrics_hide_unplayed_summary">現在再生中の行より下に表示される歌詞を非表示にします</string>
+  <string name="morphe_music_lyrics_hidden_lines_title">歌詞の行を非表示</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_none">オフ</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_played">再生済みの行</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_unplayed">未再生の行</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_both">再生済みと未再生の行</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_title">ダイナミック背景をアニメーション化</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">再生中に背景を移動させ、YouTube Musicにマイク権限がある場合は音楽に合わせてパルスさせます。バッテリー消費を抑えたい場合は、オフにして静止画背景にします</string>
   <string name="morphe_music_lyrics_panel_bg_title">歌詞の背景</string>
@@ -1293,12 +1328,10 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">キャスト中のクロスフェード</string>
   <string name="morphe_music_crossfade_cast_disclaimer_message">キャスト中はクロスフェードがサポートされていません。キャストを続けることは可能ですが、キャストを停止するまで曲はクロスフェードなしで切り替わります</string>
   <string name="morphe_music_crossfade_on_seek_title">シーク時のクロスフェード</string>
-  <string name="morphe_music_crossfade_on_seek_summary">シークした際、急に切り替わるのではなく、新しい位置へとスムーズにブレンドします</string>
+  <string name="morphe_music_crossfade_pause_resume_title">一時停止と再開時にフェード</string>
   <string name="morphe_music_crossfade_pause_fade_title">一時停止時にフェードアウト</string>
-  <string name="morphe_music_crossfade_pause_fade_summary">一時停止前や、他のアプリがオーディオを再生し始めた際に、音量をスムーズに下げます</string>
   <string name="morphe_music_crossfade_pause_fade_duration_title">一時停止および再開時のフェード時間</string>
   <string name="morphe_music_crossfade_resume_fade_title">再開時にフェードイン</string>
-  <string name="morphe_music_crossfade_resume_fade_summary">一時停止後の再生再開時に、音量をスムーズに上げます</string>
   <string name="morphe_music_crossfade_seek_duration_title">シーク時のクロスフェード時間</string>
   <string name="morphe_music_crossfade_setup_dialog_message">"クロスフェードでは2曲を同時に再生しますが、現在のストリーミングでは不可能です。そのため、「TV Simply」クライアントで「ビデオストリームを偽装」をオンにする必要があります。
 
@@ -1712,4 +1745,27 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_ask_music_save">保存</string>
   <string name="morphe_music_ask_music_saved">%sを保存し、M3Uとしてコピーしました</string>
   <string name="morphe_music_ask_music_replace_message">%sを別の曲で置き換えます</string>
+  <!-- interaction.spectrogram.spectrogramPatch -->
+  <string name="morphe_music_spectrogram_title">スペクトログラム</string>
+  <string name="morphe_music_spectrogram_summary">プレーヤーの上部バーに、曲のライブスペクトログラムを表示するボタンを追加します</string>
+  <string name="morphe_music_spectrogram_settings">設定</string>
+  <string name="morphe_music_spectrogram_now">現在の再生位置</string>
+  <string name="morphe_music_spectrogram_waiting">曲を再生するとここに表示されます</string>
+  <string name="morphe_music_spectrogram_colors">色</string>
+  <string name="morphe_music_spectrogram_colors_fire">ファイア</string>
+  <string name="morphe_music_spectrogram_colors_gray">グレー</string>
+  <string name="morphe_music_spectrogram_colors_blue_yellow">ブルーイエロー</string>
+  <string name="morphe_music_spectrogram_spacing">ピッチの間隔</string>
+  <string name="morphe_music_spectrogram_spacing_musical">音階</string>
+  <string name="morphe_music_spectrogram_spacing_even">均等</string>
+  <string name="morphe_music_spectrogram_quality">品質</string>
+  <string name="morphe_music_spectrogram_quality_low">ロー</string>
+  <string name="morphe_music_spectrogram_quality_medium">ミディアム</string>
+  <string name="morphe_music_spectrogram_quality_high">ハイ</string>
+  <string name="morphe_music_spectrogram_quality_maximum">マックス</string>
+  <string name="morphe_music_spectrogram_quiet">小さい音:%s</string>
+  <string name="morphe_music_spectrogram_quiet_hidden">非表示</string>
+  <string name="morphe_music_spectrogram_quiet_normal">標準</string>
+  <string name="morphe_music_spectrogram_quiet_boosted">ブースト</string>
+  <string name="morphe_music_spectrogram_sync">同期:%s ms</string>
 </resources>

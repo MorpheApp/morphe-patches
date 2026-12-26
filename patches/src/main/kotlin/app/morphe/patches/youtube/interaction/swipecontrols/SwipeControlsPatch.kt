@@ -75,7 +75,7 @@ private val swipeControlsResourcePatch = patch {
     )
 
     execute {
-        val zonePreferences = mutableSetOf<BasePreference>(
+        val zonePreferences = mutableSetOf(
             ListPreference(
                 "morphe_swipe_left_zone",
                 entriesKey = "morphe_swipe_zone_action_entries",
@@ -95,6 +95,7 @@ private val swipeControlsResourcePatch = patch {
             seekBarPreference("morphe_swipe_speed_zone_height"),
             NonInteractivePreference(
                 key = "morphe_swipe_zone_preview",
+                titleKey = null,
                 summaryKey = null,
                 tag = "app.morphe.extension.youtube.settings.preference.SwipeZonePreference"
             )

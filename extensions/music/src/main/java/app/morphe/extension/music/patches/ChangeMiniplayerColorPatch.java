@@ -12,9 +12,16 @@ import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.StringSetting;
+import app.morphe.extension.shared.settings.preference.ColorListPreference;
 
 @SuppressWarnings("unused")
 public class ChangeMiniplayerColorPatch {
+
+    /**
+     * Values of the color setting, besides {@link ColorListPreference#CUSTOM_COLOR}.
+     */
+    public static final String COLOR_DEFAULT = "default";
+    public static final String COLOR_MATCH_PLAYER = "match_player";
 
     /**
      * Implemented by the miniplayer during patching.
@@ -51,7 +58,8 @@ public class ChangeMiniplayerColorPatch {
      * The custom miniplayer color, or null if the miniplayer is not given a custom color.
      */
     @Nullable
-    private static final Integer CUSTOM_COLOR = changeColor() && Settings.CUSTOM_MINIPLAYER_COLOR.get()
+    private static final Integer CUSTOM_COLOR = changeColor()
+            && ColorListPreference.CUSTOM_COLOR.equals(Settings.MINIPLAYER_COLOR.get())
             ? loadCustomColor()
             : null;
 
@@ -66,11 +74,15 @@ public class ChangeMiniplayerColorPatch {
                 || (Settings.NAVIGATION_BAR_GLASS.get() && Settings.NAVIGATION_BAR_GLASS_ALBUM_TINT.get());
     }
 
+    private static boolean isColorChosen() {
+        return !COLOR_DEFAULT.equals(Settings.MINIPLAYER_COLOR.get());
+    }
+
     /**
      * @return If the miniplayer gets the color of the album art or a custom color. The glass miniplayer has a tint instead.
      */
     private static boolean changeColor() {
-        return Settings.CHANGE_MINIPLAYER_COLOR.get() && !Settings.MINIPLAYER_GLASS.get();
+        return isColorChosen() && !Settings.MINIPLAYER_GLASS.get();
     }
 
     @ColorInt
@@ -203,7 +215,7 @@ public class ChangeMiniplayerColorPatch {
     }
 
     private static boolean matchNavigationBarEnabled() {
-        return Settings.CHANGE_MINIPLAYER_COLOR.get()
+        return isColorChosen()
                 && Settings.CHANGE_NAVIGATION_BAR_COLOR.get()
                 && !Settings.NAVIGATION_BAR_GLASS.get();
     }

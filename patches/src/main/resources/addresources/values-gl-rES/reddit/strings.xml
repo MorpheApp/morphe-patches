@@ -712,6 +712,20 @@ Isto non se pode desactivar na aplicación. Só borrar os datos da aplicación o
   <string name="morphe_app_icon_choose_title">Escolle a icona da aplicación</string>
   <string name="morphe_app_icon_default">Predefinido</string>
   <string name="morphe_app_icon_unknown">Descoñecido</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">Lendas automáticas</string>
+  <string name="morphe_auto_captions_summary">Mostra lendas sobre os vídeos que non as teñen. O teu teléfono xérao, polo que o son non se envía a ningures. Require Android 13 ou posterior. Reddit pide o permiso do micrófono, pero só se usa o son do vídeo</string>
+  <string name="morphe_auto_captions_ai_hint">Subtítulos para vídeos, conversión de voz a texto, ver sen son, dificultade auditiva</string>
+  <string name="morphe_auto_captions_engine_title">Motor de lendas</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">Botón CC nos vídeos</string>
+  <string name="morphe_auto_captions_button_summary">Toca CC nun vídeo para ocultar ou mostrar as lendas</string>
+  <string name="morphe_auto_captions_button_show">Mostrar lendas</string>
+  <string name="morphe_auto_captions_button_hide">Ocultar lendas</string>
+  <string name="morphe_auto_captions_downloading">Descargando o modelo de lendas…</string>
+  <string name="morphe_auto_captions_nano_unavailable">Gemini Nano non está dispoñible neste teléfono. Usando Android</string>
+  <string name="morphe_auto_captions_unavailable">As lendas non están dispoñibles neste teléfono</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Desactivar a actualización automática do feed de inicio</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Ao volver á aplicación despois dun tempo, xa non se recarga o feed de inicio nin se move ao inicio. A función de deslizar para actualizar segue funcionando</string>

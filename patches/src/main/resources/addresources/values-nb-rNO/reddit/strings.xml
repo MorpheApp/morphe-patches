@@ -712,6 +712,20 @@ Dette kan ikke slås av i appen. Kun sletting av appdata angår dette."</string>
   <string name="morphe_app_icon_choose_title">Velg appikon</string>
   <string name="morphe_app_icon_default">Standard</string>
   <string name="morphe_app_icon_unknown">Ukjent</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">Automatiske undertekster</string>
+  <string name="morphe_auto_captions_summary">Viser undertekster over videoer som ikke har dem. Telefonen din lager dem, så lyden sendes ikke noen steder. Krever Android 13 eller nyere. Reddit ber om tillatelse til mikrofonen, men bare lyden fra videoen brukes</string>
+  <string name="morphe_auto_captions_ai_hint">Undertekster for videoer, tale til tekst, se uten lyd, tunghørt</string>
+  <string name="morphe_auto_captions_engine_title">Undertekstmotor</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">CC-knapp på videoer</string>
+  <string name="morphe_auto_captions_button_summary">Trykk på CC på en video for å skjule eller vise undertekster</string>
+  <string name="morphe_auto_captions_button_show">Vis undertekster</string>
+  <string name="morphe_auto_captions_button_hide">Skjul undertekster</string>
+  <string name="morphe_auto_captions_downloading">Laster ned undertekstmodellen…</string>
+  <string name="morphe_auto_captions_nano_unavailable">Gemini Nano er ikke tilgjengelig på denne telefonen. Bruker Android</string>
+  <string name="morphe_auto_captions_unavailable">Undertekster er ikke tilgjengelig på denne telefonen</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Deaktiver auto-oppdatering av hjem-feed</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Når du returnerer til appen etter en stund, lastes ikke hjem-feeden lenger på nytt og flyttes til toppen. Dra for å oppdatere fungerer fortsatt</string>

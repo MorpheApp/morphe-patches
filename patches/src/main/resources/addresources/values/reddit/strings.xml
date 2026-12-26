@@ -796,6 +796,21 @@ This cannot be turned off in the app. Only clearing the app data undoes it."</st
     <string name="morphe_app_icon_default">Default</string>
     <string name="morphe_app_icon_unknown">Unknown</string>
 
+    <!-- misc.autocaptions.autoCaptionsPatch -->
+    <string name="morphe_auto_captions_title">Auto captions</string>
+    <string name="morphe_auto_captions_summary">Shows captions over videos that have none. Your phone makes them, so the sound is not sent anywhere. Needs Android 13 or newer. Reddit asks for the microphone permission, but only the sound of the video is used</string>
+    <string name="morphe_auto_captions_ai_hint">Subtitles for videos, speech to text, watch without sound, hard of hearing</string>
+    <string name="morphe_auto_captions_engine_title">Caption engine</string>
+    <string name="morphe_auto_captions_engine_entry_android">Android</string>
+    <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+    <string name="morphe_auto_captions_button_title">CC button on videos</string>
+    <string name="morphe_auto_captions_button_summary">Tap CC on a video to hide or show captions</string>
+    <string name="morphe_auto_captions_button_show">Show captions</string>
+    <string name="morphe_auto_captions_button_hide">Hide captions</string>
+    <string name="morphe_auto_captions_downloading">Downloading the caption model…</string>
+    <string name="morphe_auto_captions_nano_unavailable">Gemini Nano is not available on this phone. Using Android</string>
+    <string name="morphe_auto_captions_unavailable">Captions are not available on this phone</string>
+
     <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
     <string name="morphe_disable_home_feed_auto_refresh_title">Disable home feed auto-refresh</string>
     <string name="morphe_disable_home_feed_auto_refresh_summary">Returning to the app after a while no longer reloads the home feed and moves it to the top. Pull to refresh still works</string>

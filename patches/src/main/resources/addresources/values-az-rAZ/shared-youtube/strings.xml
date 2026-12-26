@@ -258,9 +258,12 @@ Daxil olmaq üçün aşağıda davam et-i vurun"</string>
   <string name="morphe_hide_notification_media_prev_next_summary">Media bildirişlərində, kilid ekranında və qulaqlıq idarəetmələrində Əvvəlki və Növbəti düyməsini gizlədir</string>
   <string name="morphe_disable_notification_media_seekbar_title">Çevirmə cizgisin qapat</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Kilid ekranında və bildiriş panelində çevirmə cizgisinin sürüklənməsinə mane olur</string>
-  <string name="morphe_seek_notification_media_prev_next_title">Əvvəlki &amp; Növbəti düymələri ilə çevirmə</string>
-  <string name="morphe_seek_notification_media_prev_next_ai_hint">Bildiriş və kilid ekranı düymələrinin trekləri dəyişmək əvəzinə irəli və geri keçməsini təmin edin</string>
-  <string name="morphe_seek_notification_media_prev_next_summary">Media bildirişi, kilid ekranı və qulaqlıq idarəetməsini videoları dəyişmək əvəzinə çevirmək üçün dəyişir</string>
+  <string name="morphe_notification_media_prev_next_title">Əvvəlki &amp; Növbəti düymələri</string>
+  <string name="morphe_notification_media_prev_next_ai_hint">Bildiriş və kilid ekranı düymələrinin trekləri dəyişmək əvəzinə irəli və geri atlamasını təmin edin</string>
+  <string name="morphe_notification_media_prev_next_summary">Media bildirişi, kilid ekranı və qulaqlıq idarəetmələri üçün</string>
+  <string name="morphe_notification_media_prev_next_entry_change_video">Videoları dəyişdir</string>
+  <string name="morphe_notification_media_prev_next_entry_seek">Geri və irəli sarma</string>
+  <string name="morphe_notification_media_prev_next_entry_hide">Gizlət</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Geri çevirmə uzunluğu</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Əvvəlki düymə ilə geri çəkmək üçün saniyə</string>
   <string name="morphe_seek_notification_media_fast_forward_length_title">Sürətli irəli çəkmə uzunluğu</string>
@@ -502,6 +505,10 @@ Sonradan qapadılarsa, UI səhvlərin önləmək üçün tətbiq məlumatların 
   <string name="morphe_glass_category_title">Şüşə</string>
   <string name="morphe_cancel">Ləğv et</string>
   <string name="morphe_comments_screen_summary">Şərhlər bölməsində hansı elementlər görünür seç</string>
+  <string name="morphe_comment_translate_title">Şərhləri tərcümə et</string>
+  <string name="morphe_comment_translate_summary">Şərhlər ekranda göründükdən sonra onları tərcümə edir</string>
+  <string name="morphe_comment_translate_style_title">Tərcümə üslubu</string>
+  <string name="morphe_comment_translate_style_original_and_translated">Orijinal (tərcümə olunmuş)</string>
   <string name="morphe_copy_code">Kodu köçür</string>
   <string name="morphe_corner_radius_title">Künc radiusu</string>
   <string name="morphe_do_not_show_again">Təkrar göstərmə</string>
@@ -542,7 +549,9 @@ Sonradan qapadılarsa, UI səhvlərin önləmək üçün tətbiq məlumatların 
   <string name="morphe_private_user_id_title">Şəxsi istifadəçi ID-niz</string>
   <string name="morphe_rename">Təkrar adlandır</string>
   <string name="morphe_show_settings_button_title">Ayarlar düyməsini göstər</string>
-  <string name="morphe_show_settings_button_type_title">Ayarlar düyməsi fəaliyyəti</string>
+  <string name="morphe_settings_button_entry_off">Qapalı</string>
+  <string name="morphe_settings_button_entry_morphe">Toxunma Morphe parametrlərini açır, uzun basma tətbiq parametrlərini açır</string>
+  <string name="morphe_settings_button_entry_app">Toxunma tətbiq parametrlərini açır, uzun basma Morphe parametrlərini açır</string>
   <string name="morphe_show_video_effect_menu_title">Video effekti menyusunu göstər</string>
   <string name="morphe_submit">Təqdim et</string>
   <string name="morphe_time_adjustment_step_title">Vaxt tənzimləmə aralığı</string>

@@ -28,12 +28,30 @@ import app.morphe.extension.shared.ui.glass.GlassNavigationBarLayout;
 import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Params;
 import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Style;
 import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Surface;
+import app.morphe.extension.youtube.settings.Settings;
 
 /**
- * The liquid glass of a navigation bar or of a miniplayer. It is drawn again only when it changes by itself or when
+ * The liquid glass of a navigation bar, of a miniplayer or of a snackbar. It is drawn again only when it changes by itself or when
  * the copy of the page behind it is outdated, as the pages move in that copy by themselves.
  */
 final class LiquidGlassCapsule {
+
+    /**
+     * What is drawn as the glass.
+     */
+    enum Kind {
+        NAVIGATION_BAR,
+        MINIPLAYER,
+        SNACKBAR;
+
+        boolean isActive() {
+            return switch (this) {
+                case NAVIGATION_BAR -> LiquidGlassSettings.isNavbarActive();
+                case MINIPLAYER -> LiquidGlassSettings.isMiniplayerActive();
+                case SNACKBAR -> LiquidGlassSettings.isSnackbarActive();
+            };
+        }
+    }
 
     static final int TINT_DARK = 0xFF1A1C22;
     static final int TINT_LIGHT = 0xFFFFFFFF;
@@ -42,7 +60,7 @@ final class LiquidGlassCapsule {
     static final float MIN_TINT_ALPHA = 0.04f;
     static final float MAX_TINT_ALPHA = 0.78f;
     /**
-     * The blur of the miniplayer, as it has small text over the texts of the page.
+     * The blur of the miniplayer and of the snackbar, as they have small text over the texts of the page.
      */
     private static final float MINIPLAYER_BLUR_DP = 5;
     static final float CONTRAST_TINT = 0.55f;
@@ -81,6 +99,7 @@ final class LiquidGlassCapsule {
         ICON.setStrokeCap(Paint.Cap.ROUND);
     }
 
+    private final Kind kind;
     private final boolean navigationBar;
     private final Surface surface = new Surface();
     private final Surface searchSurface = new Surface();
@@ -118,10 +137,14 @@ final class LiquidGlassCapsule {
      */
     private int darkPlayerColor;
 
-    LiquidGlassCapsule(View view, boolean navigationBar) {
-        this.navigationBar = navigationBar;
+    LiquidGlassCapsule(View view, Kind kind) {
+        this.kind = kind;
+        navigationBar = kind == Kind.NAVIGATION_BAR;
         // The navigation bar is drawn over the player and the page that the app darkens under it.
-        backdrop = LiquidGlassEngine.SUPPORTED ? new LiquidGlassBackdrop(!navigationBar) : null;
+        // A snackbar is also shown over the page of the video, which is drawn after the player.
+        backdrop = LiquidGlassEngine.SUPPORTED
+                ? new LiquidGlassBackdrop(!navigationBar, kind == Kind.SNACKBAR)
+                : null;
 
         ViewTreeObserver.OnPreDrawListener preDrawListener = () -> {
             onPreDraw(view);
@@ -136,16 +159,12 @@ final class LiquidGlassCapsule {
                 });
     }
 
-    private boolean isActive() {
-        return navigationBar ? LiquidGlassSettings.isNavbarActive() : LiquidGlassSettings.isMiniplayerActive();
-    }
-
     /**
      * A view that is invalidated here is still drawn in the same frame.
      */
     private void onPreDraw(View view) {
         try {
-            if (!isActive()) {
+            if (!kind.isActive()) {
                 // Turned off in the settings.
                 clearBackdrop();
                 if (navigationBar) {
@@ -185,7 +204,7 @@ final class LiquidGlassCapsule {
 
         capsule.set(bounds);
         if (navigationBar) {
-            placeSearch(view, LiquidGlassSettings.detachedSearch && !overDarkPlayer, density);
+            placeSearch(view, Settings.LIQUID_GLASS_DETACHED_SEARCH.get() && !overDarkPlayer, density);
             View buttons = getButtons(view);
             if (buttons != null && !search.isEmpty()) {
                 bounds.left = buttons.getLeft() + buttons.getTranslationX();
@@ -198,10 +217,11 @@ final class LiquidGlassCapsule {
         if (overVideo) {
             // The video is on a surface below the window, so it is seen through the glass but cannot be bent.
             clearBackdrop();
-            FILL.setColor(TINT_VIDEO);
+            FILL.setColor(LiquidGlassEngine.withAlpha(TINT_VIDEO,
+                    Color.alpha(TINT_VIDEO) / 255f * LiquidGlassSettings.getReadabilityTint()));
             canvas.drawRoundRect(capsule, cornerRadius, cornerRadius, FILL);
             LiquidGlassEngine.drawFinish(canvas, capsule, cornerRadius, true, false,
-                    LiquidGlassSettings.glossPercent / 100f, rimScale, 1, density);
+                    LiquidGlassSettings.GLOSS_PERCENT / 100f, rimScale, 1, density);
             return;
         }
         if (overDarkPlayer) {
@@ -221,7 +241,7 @@ final class LiquidGlassCapsule {
         if (hasBubble) {
             PARAMS.indicator = bubbleBounds;
             PARAMS.indRadius = GlassCapsuleDrawable.getIndicatorRadius(cornerRadius, bubbleBounds.height());
-            PARAMS.indZoom = LiquidGlassSettings.bubbleZoom;
+            PARAMS.indZoom = true;
             PARAMS.stretchHint = bubble.getStretch();
         }
         if (lens.isPressed() && capsule.contains(lens.getTouchX(), lens.getTouchY())) {
@@ -243,7 +263,8 @@ final class LiquidGlassCapsule {
         if (!navigationBar) {
             PARAMS.frostPx = MINIPLAYER_BLUR_DP * density;
         }
-        PARAMS.contrastTint = CONTRAST_TINT;
+        final float readabilityTint = LiquidGlassSettings.getReadabilityTint();
+        PARAMS.contrastTint = CONTRAST_TINT * readabilityTint;
         PARAMS.vibrance = Math.min(PARAMS.vibrance, 1.24f);
         PARAMS.isDark = isDark;
         PARAMS.rimScale = rimScale;
@@ -251,10 +272,10 @@ final class LiquidGlassCapsule {
                 : overDarkPlayer ? TINT_DARK_PLAYER
                 : isDark ? TINT_DARK : TINT_LIGHT;
         final float opacity = LiquidGlassEngine.clamp(0.65f + drawable.getOpacityScale() * 0.45f, 0.35f, 1.85f);
-        final float tint = LiquidGlassSettings.tintOpacityPercent / 100f;
+        final float tint = LiquidGlassSettings.getTint();
         PARAMS.tintAlpha = overDarkPlayer
                 ? LiquidGlassEngine.clamp(Math.max(0.28f, tint) * opacity, 0.16f, 0.65f)
-                : LiquidGlassEngine.clamp(tint * opacity, MIN_TINT_ALPHA, MAX_TINT_ALPHA);
+                : LiquidGlassEngine.clamp(tint * opacity, MIN_TINT_ALPHA * readabilityTint, MAX_TINT_ALPHA);
         if (navigationBar) {
             setNavigationBarShadow(PARAMS, density);
         } else {
@@ -276,7 +297,7 @@ final class LiquidGlassCapsule {
                            GlassCapsuleDrawable.Host host, float density) {
         PARAMS.getArea(shape, density, AREA);
         if (!glass.render(canvas, shape, AREA, density, PARAMS,
-                LiquidGlassEngine.SUPPORTED && showsBackdrop ? backdrop::draw : null)) {
+                LiquidGlassEngine.SUPPORTED && showsBackdrop && backdrop != null ? backdrop::draw : null)) {
             drawFallback(canvas, shape, radius, drawable, host, density);
         }
     }
@@ -366,7 +387,7 @@ final class LiquidGlassCapsule {
      */
     private boolean placeBubble(GlassCapsuleDrawable.Host host, View bar, float density) {
         View button = host.getSelectedTabView();
-        if (!LiquidGlassSettings.bubbleIndicator || lens.isLifted() || button == null
+        if (lens.isLifted() || button == null
                 || button.getVisibility() != View.VISIBLE || button.getWidth() <= 0) {
             return false;
         }
@@ -450,7 +471,7 @@ final class LiquidGlassCapsule {
         }
         // Without a blur behind it, the tint hides enough of the page for the buttons to be readable.
         final float alpha = appBackground != null ? PARAMS.tintAlpha * 0.65f
-                : Math.max(PARAMS.tintAlpha, PARAMS.isDark ? 0.52f : 0.68f);
+                : Math.max(PARAMS.tintAlpha, (PARAMS.isDark ? 0.52f : 0.68f) * LiquidGlassSettings.getReadabilityTint());
         FILL.setColor(LiquidGlassEngine.withAlpha(PARAMS.tintColor, alpha));
         canvas.drawRoundRect(shape, radius, radius, FILL);
 

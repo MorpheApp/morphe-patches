@@ -891,11 +891,11 @@ final class LyricsScrollEngine {
         scrollAnimator.addUpdateListener(animation ->
                 programmaticScrollTo((Integer) animation.getAnimatedValue()));
         scrollAnimator.addListener(new AnimatorListenerAdapter() {
-            private boolean cancelled;
+            private boolean canceled;
 
             @Override
             public void onAnimationCancel(Animator animation) {
-                cancelled = true;
+                canceled = true;
             }
 
             @Override
@@ -904,7 +904,7 @@ final class LyricsScrollEngine {
                     return;
                 }
                 forcedScrollAnimator = null;
-                if (!resumePending || cancelled) {
+                if (!resumePending || canceled) {
                     return;
                 }
                 syncPlacedPositions(false, collectValidRows());

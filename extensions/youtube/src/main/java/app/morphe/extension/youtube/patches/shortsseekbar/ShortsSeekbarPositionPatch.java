@@ -7,12 +7,14 @@
 
 package app.morphe.extension.youtube.patches.shortsseekbar;
 
-import android.content.res.Resources;
+import android.os.Build;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
 import android.view.ViewTreeObserver;
+import android.view.WindowInsets;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
@@ -22,6 +24,8 @@ import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
+import app.morphe.extension.shared.settings.preference.SeekBarPreference;
+import app.morphe.extension.shared.settings.preference.SettingsChangeListener;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.youtube.settings.Settings;
 
@@ -39,9 +43,6 @@ public final class ShortsSeekbarPositionPatch {
     private static final int timeBarReferenceId = ResourceUtils.getIdIdentifier("time_bar_reference_view");
     private static final int overlayContainerId = ResourceUtils.getIdIdentifier("reel_player_overlay_container");
     private static final int pageContainerId = ResourceUtils.getIdIdentifier("reel_player_page_container");
-
-    private static final int statusBarHeightId =
-            Resources.getSystem().getIdentifier("status_bar_height", "dimen", "android");
 
     /**
      * Space kept below the status bar when the seekbar is at the top.
@@ -76,6 +77,14 @@ public final class ShortsSeekbarPositionPatch {
     private static WeakReference<View> timeBarReferenceRef = new WeakReference<>(null);
     private static final int[] LOCATION = new int[2];
 
+    // The Shorts player is behind the settings while a setting changes.
+    private static final SettingsChangeListener SETTINGS_LISTENER =
+            new SettingsChangeListener(ShortsSeekbarPositionPatch::refreshShortsSeekbar);
+
+    static {
+        SETTINGS_LISTENER.register();
+    }
+
     private ShortsSeekbarPositionPatch() {
     }
 
@@ -89,7 +98,7 @@ public final class ShortsSeekbarPositionPatch {
      */
     public static void onInlineTimeBarWrapperLayout(ViewGroup wrapper) {
         try {
-            if (!ShortsSeekbarSettings.isSeekbarChanged() || trackedWrappers.containsKey(wrapper)) {
+            if (!isSeekbarChanged() || trackedWrappers.containsKey(wrapper)) {
                 return;
             }
             if (!isShortsWrapper(wrapper)) {
@@ -97,14 +106,25 @@ public final class ShortsSeekbarPositionPatch {
             }
 
             trackedWrappers.put(wrapper, Boolean.TRUE);
-            wrapper.addOnAttachStateChangeListener(new WrapperEnforcer(wrapper));
+            WrapperEnforcer enforcer = new WrapperEnforcer(wrapper);
+            if (wrapper.isAttachedToWindow()) {
+                enforcer.onViewAttachedToWindow(wrapper);
+            }
+            wrapper.addOnAttachStateChangeListener(enforcer);
             applyShortsPositioning(wrapper);
         } catch (Exception ex) {
             Logger.printException(() -> "onInlineTimeBarWrapperLayout failure", ex);
         }
     }
 
-    public static void refreshShortsSeekbar() {
+    /**
+     * @return If the seekbar is moved or its margins are changed.
+     */
+    private static boolean isSeekbarChanged() {
+        return Settings.SHORTS_SEEKBAR_POSITION.get() > 0 || Settings.SHORTS_SEEKBAR_SIDE_MARGIN.get() > 0;
+    }
+
+    private static void refreshShortsSeekbar() {
         for (ViewGroup wrapper : new ArrayList<>(trackedWrappers.keySet())) {
             wrapper.post(() -> applyShortsPositioning(wrapper));
         }
@@ -133,11 +153,10 @@ public final class ShortsSeekbarPositionPatch {
             }
 
             View root = wrapper.getRootView();
-            Resources resources = wrapper.getResources();
             final float screenHeight = root.getHeight() > 0
                     ? root.getHeight()
-                    : resources.getDisplayMetrics().heightPixels;
-            final float topSafePx = getStatusBarHeight(resources) + Dim.dp(TOP_SPACE_DP);
+                    : wrapper.getResources().getDisplayMetrics().heightPixels;
+            final float topSafePx = getStatusBarHeight(wrapper) + Dim.dp(TOP_SPACE_DP);
 
             // The wrapper can fill the screen. Then the seekbar in it is moved, which also keeps the touches
             // of the seekbar working anywhere on the screen.
@@ -166,7 +185,7 @@ public final class ShortsSeekbarPositionPatch {
 
             final float maxLiftPx = Math.max(0f, screenHeight - naturalBottomGap - topSafePx - barHeight);
             final float targetTranslationY = -maxLiftPx
-                    * ShortsSeekbarSettings.yOffsetPercent / ShortsSeekbarSettings.POSITION_MAX;
+                    * SeekBarPreference.clampToRange(Settings.SHORTS_SEEKBAR_POSITION) / 100;
             if (Math.abs(target.getTranslationY() - targetTranslationY) > 0.5f) {
                 target.setTranslationY(targetTranslationY);
             }
@@ -175,16 +194,13 @@ public final class ShortsSeekbarPositionPatch {
                 child.setTranslationY(0f);
             }
 
-            final int sideMarginDp = ShortsSeekbarSettings.sideMarginDp;
+            final int sideMarginDp = SeekBarPreference.clampToRange(Settings.SHORTS_SEEKBAR_SIDE_MARGIN);
             // Also put back after the setting was turned off.
             if (sideMarginDp > 0 || !originalMargins.isEmpty()) {
                 View reference = findTimeBarReference(root);
                 if (reference != null && reference.getLayoutParams() instanceof ViewGroup.MarginLayoutParams params) {
-                    int[] orig = originalMargins.get(reference);
-                    if (orig == null) {
-                        orig = new int[]{params.leftMargin, params.rightMargin};
-                        originalMargins.put(reference, orig);
-                    }
+                    int[] orig = originalMargins.computeIfAbsent(reference,
+                            key -> new int[]{params.leftMargin, params.rightMargin});
                     final int targetLeft = sideMarginDp > 0 ? Dim.dp(sideMarginDp) : orig[0];
                     final int targetRight = sideMarginDp > 0 ? Dim.dp(sideMarginDp) : orig[1];
                     if (params.leftMargin != targetLeft || params.rightMargin != targetRight) {
@@ -209,32 +225,23 @@ public final class ShortsSeekbarPositionPatch {
         return reference;
     }
 
-    private static final class WrapperEnforcer implements View.OnAttachStateChangeListener,
+    private record WrapperEnforcer(ViewGroup wrapper) implements View.OnAttachStateChangeListener,
             ViewTreeObserver.OnPreDrawListener {
-        private final ViewGroup wrapper;
-
-        WrapperEnforcer(ViewGroup wrapper) {
-            this.wrapper = wrapper;
-            if (wrapper.isAttachedToWindow()) {
-                onViewAttachedToWindow(wrapper);
-            }
-        }
-
         @Override
-        public void onViewAttachedToWindow(View view) {
+        public void onViewAttachedToWindow(@NonNull View view) {
             // The seekbar is moved outside the bounds of its parents.
             disableAncestorClipping(wrapper);
             view.getViewTreeObserver().addOnPreDrawListener(this);
         }
 
         @Override
-        public void onViewDetachedFromWindow(View view) {
+        public void onViewDetachedFromWindow(@NonNull View view) {
             view.getViewTreeObserver().removeOnPreDrawListener(this);
         }
 
         @Override
         public boolean onPreDraw() {
-            if (ShortsSeekbarSettings.isSeekbarChanged()) {
+            if (isSeekbarChanged()) {
                 applyShortsPositioning(wrapper);
             }
             return true;
@@ -252,9 +259,24 @@ public final class ShortsSeekbarPositionPatch {
         }
     }
 
-    private static int getStatusBarHeight(Resources resources) {
-        return statusBarHeightId > 0
-                ? resources.getDimensionPixelSize(statusBarHeightId)
-                : Dim.dp(DEFAULT_STATUS_BAR_HEIGHT_DP);
+    /**
+     * @return The height of the status bar, also while it is hidden, so the seekbar does not jump.
+     */
+    private static int getStatusBarHeight(View view) {
+        WindowInsets insets = view.getRootWindowInsets();
+        final int height;
+        if (insets == null) {
+            height = 0;
+        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            height = insets.getInsetsIgnoringVisibility(WindowInsets.Type.statusBars()).top;
+        } else {
+            height = legacyStableTopInset(insets);
+        }
+        return height > 0 ? height : Dim.dp(DEFAULT_STATUS_BAR_HEIGHT_DP);
+    }
+
+    @SuppressWarnings("deprecation")
+    private static int legacyStableTopInset(WindowInsets insets) {
+        return insets.getStableInsetTop();
     }
 }

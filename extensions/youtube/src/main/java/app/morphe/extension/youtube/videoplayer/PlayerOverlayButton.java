@@ -647,6 +647,7 @@ public class PlayerOverlayButton {
         if (id != null && id.hasAppIcons()) {
             button.setImageTintList(ColorStateList.valueOf(Color.WHITE));
         }
+        PlayerIconTint.tint(button);
         PlayerIcons.setClickListeners(button, onClickListener, onLongClickListener);
         return placeButton(sourceButton, id, button, isEnabled) ? button : null;
     }

@@ -712,6 +712,20 @@ Second \"item\" text"</string>
   <string name="morphe_app_icon_choose_title">選擇應用程式圖示</string>
   <string name="morphe_app_icon_default">預設</string>
   <string name="morphe_app_icon_unknown">未知</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">自動字幕</string>
+  <string name="morphe_auto_captions_summary">為沒有字幕的影片顯示字幕。字幕由您的手機產生，因此聲音不會傳送到任何地方。需要 Android 13 或更新版本。Reddit 會要求麥克風權限，但僅使用影片的聲音</string>
+  <string name="morphe_auto_captions_ai_hint">影片字幕、語音轉文字、無聲觀看、聽障</string>
+  <string name="morphe_auto_captions_engine_title">字幕引擎</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">影片上的 CC 按鈕</string>
+  <string name="morphe_auto_captions_button_summary">在影片上點選 CC 即可隱藏或顯示字幕</string>
+  <string name="morphe_auto_captions_button_show">顯示字幕</string>
+  <string name="morphe_auto_captions_button_hide">隱藏字幕</string>
+  <string name="morphe_auto_captions_downloading">正在下載字幕模型…</string>
+  <string name="morphe_auto_captions_nano_unavailable">此手機無法使用 Gemini Nano。改用 Android</string>
+  <string name="morphe_auto_captions_unavailable">此手機無法使用字幕</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">停用首頁動態自動重新整理</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">一段時間後返回應用程式時，不再重新載入首頁動態並將其移至頂部。下拉重新整理功能仍然有效</string>

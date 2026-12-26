@@ -212,6 +212,16 @@
     </string-array>
 
     <!-- layout.buttons.navigation.navigationBarPatch -->
+    <string-array name="morphe_you_tab_icon_entries">
+        <item>@string/morphe_you_tab_icon_entry_account_picture</item>
+        <item>@string/morphe_you_tab_icon_entry_generic</item>
+        <item>@string/morphe_you_tab_icon_entry_library</item>
+    </string-array>
+    <string-array name="morphe_you_tab_icon_entry_values">
+        <item>ACCOUNT_PICTURE</item>
+        <item>GENERIC</item>
+        <item>LIBRARY</item>
+    </string-array>
     <string-array name="morphe_navigation_bar_style_entries">
         <item>@string/morphe_navigation_bar_style_entry_1</item>
         <item>@string/morphe_navigation_bar_style_entry_2</item>
@@ -503,6 +513,16 @@
     </string-array>
 
     <!-- layout.hide.ambientmode.ambientModePatch -->
+    <string-array name="morphe_disable_ambient_mode_where_entries">
+        <item>@string/morphe_disable_ambient_mode_where_entry_never</item>
+        <item>@string/morphe_disable_ambient_mode_where_entry_fullscreen</item>
+        <item>@string/morphe_disable_ambient_mode_where_entry_always</item>
+    </string-array>
+    <string-array name="morphe_disable_ambient_mode_where_entry_values">
+        <item>NEVER</item>
+        <item>FULLSCREEN</item>
+        <item>ALWAYS</item>
+    </string-array>
     <string-array name="morphe_enhanced_ambient_mode_placement_entries">
         <item>@string/morphe_enhanced_ambient_mode_placement_entry_1</item>
         <item>@string/morphe_enhanced_ambient_mode_placement_entry_2</item>
@@ -525,6 +545,26 @@
     </string-array>
 
     <!-- layout.hide.general.hideLayoutComponentsPatch -->
+    <string-array name="morphe_subscribed_channels_bar_entries">
+        <item>@string/morphe_subscribed_channels_bar_entry_show</item>
+        <item>@string/morphe_subscribed_channels_bar_entry_hide_names</item>
+        <item>@string/morphe_subscribed_channels_bar_entry_hide</item>
+    </string-array>
+    <string-array name="morphe_subscribed_channels_bar_entry_values">
+        <item>SHOW</item>
+        <item>HIDE_NAMES</item>
+        <item>HIDE</item>
+    </string-array>
+    <string-array name="morphe_post_like_dislike_buttons_entries">
+        <item>@string/morphe_post_like_dislike_buttons_entry_show</item>
+        <item>@string/morphe_post_like_dislike_buttons_entry_hide_dislike</item>
+        <item>@string/morphe_post_like_dislike_buttons_entry_hide</item>
+    </string-array>
+    <string-array name="morphe_post_like_dislike_buttons_entry_values">
+        <item>SHOW</item>
+        <item>HIDE_DISLIKE</item>
+        <item>HIDE</item>
+    </string-array>
     <string-array name="morphe_hide_expandable_card_entries">
         <item>@string/morphe_hide_expandable_card_entry_1</item>
         <item>@string/morphe_hide_expandable_card_entry_2</item>
@@ -557,6 +597,18 @@
     </string-array>
 
     <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
+    <string-array name="morphe_ryd_feed_likes_entries">
+        <item>@string/morphe_ryd_feed_likes_entry_off</item>
+        <item>@string/morphe_ryd_feed_likes_entry_count</item>
+        <item>@string/morphe_ryd_feed_likes_entry_percentage</item>
+        <item>@string/morphe_ryd_feed_likes_entry_both</item>
+    </string-array>
+    <string-array name="morphe_ryd_feed_likes_entry_values">
+        <item>OFF</item>
+        <item>COUNT</item>
+        <item>PERCENTAGE</item>
+        <item>BOTH</item>
+    </string-array>
     <string-array name="morphe_ryd_feed_counts_position_entries">
         <item>@string/morphe_ryd_feed_counts_position_entry_1</item>
         <item>@string/morphe_ryd_feed_counts_position_entry_2</item>
@@ -639,168 +691,6 @@
         <item>BOTH_DISABLED</item>
         <item>WITH_VOLUME_ONLY</item>
         <item>WITHOUT_VOLUME_ONLY</item>
-    </string-array>
-
-    <!-- interaction.posttranslate.postTranslatePatch -->
-    <string-array name="morphe_post_translate_language_entries">
-        <item>@string/morphe_language_DEFAULT</item>
-        <item>한국어</item>
-        <item>English</item>
-        <item>日本語</item>
-        <item>Afrikaans</item>
-        <item>Azərbaycan</item>
-        <item>Bahasa Melayu</item>
-        <item>Basa Jawa</item>
-        <item>Basa Sunda</item>
-        <item>Bokmål</item>
-        <item>Български</item>
-        <item>Bosanski</item>
-        <item>Català</item>
-        <item>Čeština</item>
-        <item>Српски</item>
-        <item>Cymraeg</item>
-        <item>Dansk</item>
-        <item>Deutsch</item>
-        <item>Eesti</item>
-        <item>Ελληνικά</item>
-        <item>Español</item>
-        <item>Filipino</item>
-        <item>Français</item>
-        <item>Gaeilge</item>
-        <item>Galego</item>
-        <item>Hrvatski</item>
-        <item>Indonesia</item>
-        <item>isiZulu</item>
-        <item>Íslenska</item>
-        <item>Italiano</item>
-        <item>Kiswahili</item>
-        <item>Қазақша</item>
-        <item>Latviešu</item>
-        <item>Lietuvių</item>
-        <item>Македонски</item>
-        <item>Magyar</item>
-        <item>Malti</item>
-        <item>Монгол</item>
-        <item>Nederlands</item>
-        <item>Oʻzbekcha</item>
-        <item>Polski</item>
-        <item>Português (Brasil)</item>
-        <item>Português (Portugal)</item>
-        <item>Română</item>
-        <item>Shqip</item>
-        <item>Slovenčina</item>
-        <item>Slovenščina</item>
-        <item>Soomaali</item>
-        <item>Suomi</item>
-        <item>Svenska</item>
-        <item>Tiếng Việt</item>
-        <item>Türkçe</item>
-        <item>Русский</item>
-        <item>Українська</item>
-        <item>አማርኛ</item>
-        <item>বাংলা</item>
-        <item>ગુજરાતી</item>
-        <item>हिन्दी</item>
-        <item>ᐃᓄᒃᑎᑐᑦ</item>
-        <item>ქართული</item>
-        <item>ភាសាខ្មែរ</item>
-        <item>ಕನ್ನಡ</item>
-        <item>ລາວ</item>
-        <item>മലയാളം</item>
-        <item>मराठी</item>
-        <item>မြန်မာစာ</item>
-        <item>नेपाली</item>
-        <item>සිංහල</item>
-        <item>தமிழ்</item>
-        <item>తెలుగు</item>
-        <item>ไทย</item>
-        <item>中文 (简体)</item>
-        <item>中文 (繁體)</item>
-        <item>العربية</item>
-        <item>فارسی</item>
-        <item>עברית</item>
-        <item>پښتو</item>
-        <item>اردو</item>
-    </string-array>
-    <string-array name="morphe_post_translate_language_entry_values">
-        <item>default</item>
-        <item>ko</item>
-        <item>en</item>
-        <item>ja</item>
-        <item>af</item>
-        <item>az</item>
-        <item>ms</item>
-        <item>jv</item>
-        <item>su</item>
-        <item>nb</item>
-        <item>bg</item>
-        <item>bs</item>
-        <item>ca</item>
-        <item>cs</item>
-        <item>sr</item>
-        <item>cy</item>
-        <item>da</item>
-        <item>de</item>
-        <item>et</item>
-        <item>el</item>
-        <item>es</item>
-        <item>fil</item>
-        <item>fr</item>
-        <item>ga</item>
-        <item>gl</item>
-        <item>hr</item>
-        <item>id</item>
-        <item>zu</item>
-        <item>is</item>
-        <item>it</item>
-        <item>sw</item>
-        <item>kk</item>
-        <item>lv</item>
-        <item>lt</item>
-        <item>mk</item>
-        <item>hu</item>
-        <item>mt</item>
-        <item>mn</item>
-        <item>nl</item>
-        <item>uz</item>
-        <item>pl</item>
-        <item>pt-BR</item>
-        <item>pt-PT</item>
-        <item>ro</item>
-        <item>sq</item>
-        <item>sk</item>
-        <item>sl</item>
-        <item>so</item>
-        <item>fi</item>
-        <item>sv</item>
-        <item>vi</item>
-        <item>tr</item>
-        <item>ru</item>
-        <item>uk</item>
-        <item>am</item>
-        <item>bn</item>
-        <item>gu</item>
-        <item>hi</item>
-        <item>iu</item>
-        <item>ka</item>
-        <item>km</item>
-        <item>kn</item>
-        <item>lo</item>
-        <item>ml</item>
-        <item>mr</item>
-        <item>my</item>
-        <item>ne</item>
-        <item>si</item>
-        <item>ta</item>
-        <item>te</item>
-        <item>th</item>
-        <item>zh-CN</item>
-        <item>zh-TW</item>
-        <item>ar</item>
-        <item>fa</item>
-        <item>he</item>
-        <item>ps</item>
-        <item>ur</item>
     </string-array>
 
     <!-- interaction.autoplay.autoplayControlPatch -->
@@ -1105,6 +995,16 @@
     </string-array>
 
     <!-- video.codecs.disableVideoCodecsPatch -->
+    <string-array name="morphe_hdr_video_entries">
+        <item>@string/morphe_hdr_video_entry_default</item>
+        <item>@string/morphe_hdr_video_entry_disable</item>
+        <item>@string/morphe_hdr_video_entry_force</item>
+    </string-array>
+    <string-array name="morphe_hdr_video_entry_values">
+        <item>DEFAULT</item>
+        <item>DISABLE</item>
+        <item>FORCE</item>
+    </string-array>
     <string-array name="morphe_video_codec_entries">
         <item>@string/morphe_video_codec_entry_default</item>
         <item>@string/morphe_video_codec_entry_vp9</item>
@@ -1578,5 +1478,17 @@
         <item>#00D4E6</item>
         <item>custom</item>
         <item>ambient</item>
+    </string-array>
+
+    <!-- layout.statusbar.hideStatusBarPatch -->
+    <string-array name="morphe_hide_status_bar_mode_entries">
+        <item>@string/morphe_hide_status_bar_mode_entry_never</item>
+        <item>@string/morphe_hide_status_bar_mode_entry_tabletop</item>
+        <item>@string/morphe_hide_status_bar_mode_entry_always</item>
+    </string-array>
+    <string-array name="morphe_hide_status_bar_mode_entry_values">
+        <item>NEVER</item>
+        <item>TABLETOP</item>
+        <item>ALWAYS</item>
     </string-array>
 </resources>

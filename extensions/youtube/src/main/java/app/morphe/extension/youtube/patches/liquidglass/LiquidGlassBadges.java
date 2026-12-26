@@ -105,11 +105,11 @@ public final class LiquidGlassBadges {
             PARAMS.bottomRadius = radius;
             PARAMS.isDark = true;
             PARAMS.badgeMode = true;
-            PARAMS.contrastTint = BADGE_CONTRAST_TINT;
+            final float readabilityTint = LiquidGlassSettings.getReadabilityTint();
+            PARAMS.contrastTint = BADGE_CONTRAST_TINT * readabilityTint;
             PARAMS.tintColor = TINT;
             // The white text of the badge stays easy to read over bright thumbnails.
-            PARAMS.tintAlpha = LiquidGlassEngine.clamp(
-                    0.18f + LiquidGlassSettings.tintOpacityPercent / 100f * 0.42f, 0.16f, 0.54f);
+            PARAMS.tintAlpha = 0.18f * readabilityTint + LiquidGlassSettings.getTint() * 0.42f;
             PARAMS.alphaMul = alpha / 255f;
 
             final int saveCount = canvas.save();
@@ -161,7 +161,7 @@ public final class LiquidGlassBadges {
         final boolean tinted = Color.alpha(tint) > 0;
         PARAMS.tintColor = tinted ? tint : TINT;
         PARAMS.tintAlpha = tinted ? Color.alpha(tint) / 255f
-                : LiquidGlassSettings.tintOpacityPercent / 100f * BUTTON_TINT_SHARE;
+                : LiquidGlassSettings.getTint() * BUTTON_TINT_SHARE;
         PARAMS.alphaMul = alpha / 255f;
         return getSurface(key).render(canvas, bounds, AREA, density, PARAMS, video);
     }
@@ -177,6 +177,6 @@ public final class LiquidGlassBadges {
             canvas.drawRoundRect(bounds, radius, radius, TINT_PAINT);
         }
         LiquidGlassEngine.drawFinish(canvas, bounds, radius, true, false,
-                LiquidGlassSettings.glossPercent / 100f * Style.BUTTON.gloss(), 1, opacity, density);
+                LiquidGlassSettings.GLOSS_PERCENT / 100f * Style.BUTTON.gloss(), 1, opacity, density);
     }
 }

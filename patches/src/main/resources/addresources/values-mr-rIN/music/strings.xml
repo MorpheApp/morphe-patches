@@ -142,6 +142,8 @@ Second \"item\" text"</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">डाउनलोड मेनूसाठी बाह्य डाउनलोडर वापरा</string>
   <string name="morphe_external_downloader_menu_summary">मेनूचा डाउनलोड पर्याय त्याऐवजी तुमचा बाह्य डाउनलोडर उघडतो</string>
+  <string name="morphe_download_force_1080p_title">1080p डाउनलोड सक्तीने करा</string>
+  <string name="morphe_download_force_1080p_summary">हे डिव्हाइस डीकोड करू शकत असल्यास, YouTube Music कमी दर्जा निवडले तरीही 1080p डाउनलोड जतन करते</string>
   <string name="morphe_download_force_4k_summary">YouTube Music ला वाटले तरी हे डिव्हाइस ते प्ले करू शकत नाही, तरीही 1440p आणि 4K डाउनलोड्स सेव्ह करते</string>
   <string name="morphe_music_sync_in_app_downloads_title">डाउनलोड केलेली गाणी दाखवा</string>
   <string name="morphe_music_sync_in_app_downloads_summary">गाण्यांच्या मेनूमध्ये डाउनलोड केलेल्या गाण्यांसाठी \"Downloaded\" असे दिसते, आणि डाउनलोड केलेले गाणे काढून टाकण्यासाठी \"Download\" विचारले जाते</string>
@@ -233,10 +235,9 @@ Second \"item\" text"</string>
   <string name="morphe_crossfade_duration_750ms">750 मिलीसेकंद</string>
   <string name="morphe_crossfade_duration_11000ms">11 सेकंद</string>
   <string name="morphe_crossfade_duration_12000ms">12 सेकंद</string>
+  <string name="morphe_music_crossfade_when_title">क्रॉसफेड कधी करायचे</string>
   <string name="morphe_music_crossfade_on_skip_title">मॅन्युअल Skip वर क्रॉसफेड</string>
-  <string name="morphe_music_crossfade_on_skip_summary">तुम्ही व्यक्तिचलितपणे पुढील ट्रॅकवर स्विच केल्यावर क्रॉसफेड प्रभाव लागू होतो</string>
   <string name="morphe_music_crossfade_on_auto_advance_title">ऑटो-एडव्हान्सवर क्रॉसफेड</string>
-  <string name="morphe_music_crossfade_on_auto_advance_summary">जेव्हा ट्रॅक आपोआप संपतो तेव्हा क्रॉसफेड प्रभाव लागू होतो</string>
   <string name="morphe_music_crossfade_session_control_title">सत्र नियंत्रण</string>
   <string name="morphe_music_crossfade_session_control_summary">क्रॉसफेडला विराम देण्यासाठी किंवा पुन्हा सुरू करण्यासाठी शफल बटण दीर्घकाळ दाबा</string>
   <string name="morphe_music_crossfade_paused_toast">या सत्रासाठी क्रॉसफेड थांबवले</string>
@@ -275,6 +276,17 @@ Second \"item\" text"</string>
   <!-- interaction.casting.castingPatch -->
   <string name="morphe_music_casting_title">कास्टिंग</string>
   <string name="morphe_music_casting_summary">Cast बटण विना जाहिराती Cast डिव्हाइसेसवर कास्ट करू शकते, तसेच तुमच्या Wi-Fi नेटवर्कवरील Sonos आणि इतर UPnP स्पीकर्सवर स्ट्रीम करू शकते</string>
+  <string name="morphe_music_casting_upnp_track_change_title">UPnP स्पीकरवर ट्रॅक बदल</string>
+  <string name="morphe_music_casting_cast_track_change_title">जाहिरातींशिवाय Cast उपकरणांवर ट्रॅक बदल</string>
+  <string name="morphe_music_casting_track_change_entry_queue">पुढील ट्रॅक आधीच लोड करा</string>
+  <string name="morphe_music_casting_track_change_entry_load">मागील ट्रॅकनंतर पुढील ट्रॅक लोड करा</string>
+  <string name="morphe_music_casting_upnp_track_change_entry_continuous">प्रत्येक ट्रॅकसाठी तोच स्ट्रीम पुन्हा लोड करा</string>
+  <string name="morphe_music_casting_cast_track_change_entry_continuous">एकच स्ट्रीम प्ले करा आणि फक्त पहिला ट्रॅक दाखवा</string>
+  <string name="morphe_music_casting_track_start_correction_title">कास्ट करताना ट्रॅकमध्ये विभागणी करा</string>
+  <string name="morphe_music_casting_track_start_correction_entry_0">स्वयंचलित</string>
+  <string name="morphe_music_casting_track_start_correction_entry_250">0.25 सेकंद आधी</string>
+  <string name="morphe_music_casting_track_start_correction_entry_500">0.5 सेकंद आधी</string>
+  <string name="morphe_music_casting_track_start_correction_entry_1000">1 सेकंद आधी</string>
   <string name="morphe_music_casting_sheet_title">डिव्हाइसशी कनेक्ट करा</string>
   <string name="morphe_music_casting_searching">तुमच्या Wi-Fi नेटवर्कवरील स्पीकर्स शोधत आहे…</string>
   <string name="morphe_music_casting_choose_speaker">तुमच्या Wi-Fi नेटवर्कवरील स्पीकर निवडा</string>
@@ -358,6 +370,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_playlist_track_tap_action_entry_add_to_queue">निवडलेले ट्रॅक रांगेत जोडा</string>
   <!-- 'Added to queue' should be translated using the same localized wording YouTube Music displays for the toast. -->
   <string name="morphe_music_playlist_track_tap_added_to_queue">रांगेत जोडले</string>
+  <!-- layout.uploaddate.showUploadDatePatch -->
+  <string name="morphe_music_show_upload_date_title">अपलोड तारीख दाखवा</string>
+  <string name="morphe_music_upload_date_summary">कलाकाराच्या खाली, प्लेयरमध्ये आणि गाण्याच्या मेनूमध्ये दर्शविले जाते</string>
+  <string name="morphe_music_upload_date_entry_off">बंद</string>
+  <string name="morphe_music_upload_date_entry_relative">किती पूर्वी</string>
+  <string name="morphe_music_upload_date_entry_exact">अचूक तारीख</string>
   <!-- layout.playlisttags.playlistTagsPatch -->
   <string name="morphe_music_playlist_tags_screen_title">प्लेलिस्ट टॅग्स</string>
   <string name="morphe_music_playlist_tags_screen_summary">प्लेलिस्टला टॅग करा आणि लायब्ररी टॅगनुसार फिल्टर करा</string>
@@ -458,17 +476,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_light_theme_title">लाईट थीम</string>
   <string name="morphe_music_theme_colors_summary">लाईट थीम, ॲपचे बॅकग्राउंड, मजकूर आणि एक्सेंट कलर्स</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
-  <string name="morphe_music_change_miniplayer_color_title">रंग बदला</string>
-  <string name="morphe_music_change_miniplayer_color_summary">मिनीप्लेअरचा रंग फुलस्क्रीन प्लेअरशी जुळवतो</string>
+  <string name="morphe_music_miniplayer_color_entry_default">डिफॉल्ट</string>
+  <string name="morphe_music_miniplayer_color_entry_match_player">पूर्ण स्क्रीन प्लेयरशी जुळवा</string>
   <string name="morphe_music_custom_miniplayer_color_title">सानुकूल रंग</string>
-  <string name="morphe_music_custom_miniplayer_color_summary">अल्बम आर्ट रंगांऐवजी कस्टम रंग वापरतो</string>
   <string name="morphe_music_custom_miniplayer_color_value_title">मिनीप्लेअरचा रंग</string>
-  <string name="morphe_music_custom_miniplayer_color_value_summary">मिनीप्लेअरचा बॅकग्राउंड रंग</string>
   <string name="morphe_music_change_navigation_bar_color_title">नेव्हिगेशन बारचा रंग बदला</string>
   <string name="morphe_music_change_navigation_bar_color_summary">फुलस्क्रीन प्लेयरनुसार नेव्हिगेशन बारचा रंग जुळवा</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
   <string name="morphe_music_miniplayer_next_button_title">पुढील बटण दाखवा</string>
   <string name="morphe_music_miniplayer_previous_button_title">मागील बटण दाखवा</string>
+  <!-- layout.miniplayer.miniplayerTopProgressBarPatch -->
+  <string name="morphe_music_miniplayer_top_progress_bar_title">वर प्रगती पट्टी दाखवा</string>
+  <string name="morphe_music_miniplayer_top_progress_bar_summary">जेव्हा मिनीप्लेयर स्क्रीनच्या वर असतो, जसे की गीतं किंवा रांगेची शीट उघडी असते, तेव्हा मिनीप्लेयरची प्रगती पट्टी दाखवते</string>
   <!-- layout.miniplayer.enableForcedMiniplayerPatch -->
   <string name="morphe_music_enable_forced_miniplayer_title">फोर्स केलेले मिनीप्लेअर सक्षम करा</string>
   <string name="morphe_music_enable_forced_miniplayer_summary">नवीन ट्रॅक सुरू झाल्यावर प्लेअर आपोआप फुलस्क्रीनमध्ये विस्तारणे प्रतिबंधित करते</string>
@@ -476,6 +495,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_title">काढून टाकण्यासाठी स्वाइप सक्षम करा</string>
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">मिनीप्लेअरवर खाली स्वाइप करून तो बंद करण्याची परवानगी देते</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
+  <string name="morphe_music_back_opens_home_title">अ‍ॅप बंद करण्यापूर्वी मागे जाल्यास होम उघडते</string>
+  <string name="morphe_music_back_opens_home_summary">दुसऱ्या टॅबवरून मागे गेल्यास होम टॅब उघडतो. होम टॅबवर दोनदा मागे गेल्यास अ‍ॅप बंद होतो</string>
+  <string name="morphe_music_back_opens_home_toast">अ‍ॅप बंद करण्यासाठी पुन्हा मागे जा</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">होम बटण लपवा</string>
   <!-- 'Samples' should be translated using the same localized wording YouTube Music displays for the tab. -->
@@ -491,9 +514,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_title">नमुने टॅब पुनर्स्थापित करा</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_summary">YouTube Music ने होम आणि सर्चच्या दरम्यान काढून टाकलेला Samples टॅब परत आणते</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">तळ बारमधील संगीत क्लिप्सचा छोटा टॅब परत आणते</string>
+  <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_title">सदस्यता बटण दाखवा</string>
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_summary">तुम्ही सदस्यता घेतलेल्या कलाकार आणि चॅनेलचे नवीन व्हिडिओ, अल्बम आणि सिंगल्स असलेले पेज उघडते, सर्वात नवीन प्रथम</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">डाउनलोड्स बटण दाखवा</string>
-  <string name="morphe_music_show_navigation_bar_settings_button_type_summary">सक्षम केल्यावर, टॅप केल्यास Morphe सेटिंग्ज उघडतात आणि दीर्घकाळ दाबून धरल्यास YouTube Music सेटिंग्ज उघडतात, अदलाबदल करण्यासाठी अक्षम करा</string>
   <string name="morphe_music_navigation_bar_glass_summary">नेव्हिगेशन बार एका फ्लोटिंग, गोलाकार, अर्धपारदर्शक कॅप्सूलप्रमाणे दर्शवते</string>
   <string name="morphe_music_navigation_bar_glass_size_title">ग्लास नेव्हिगेशन बारचा आकार आणि शैली</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">ग्लास नेव्हिगेशन बारची उंची, रुंदी, बटणांमधील अंतर, अपारदर्शकता आणि रिम ब्राइटनेस प्रिव्ह्यूसह समायोजित करा. स्क्रीनच्या रुंदीत जे बटण बसत नाहीत ते लपवले जातात</string>
@@ -681,6 +706,14 @@ Discord खात्याने लॉग इन करणे आवश्य�
   <string name="morphe_music_soundproof_about_summary">"कलाकारांची माहिती SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps) वरून येते, जी दिवसातून एकदा डाउनलोड केली जाते. Skipping निवडल्यास तुम्ही काय ऐकत आहात याबद्दल कोणतीही माहिती पाठवली जात नाही. SoundProof शीट उघडल्यास, ताजी मते पाहण्यासाठी आणि मत देण्यासाठी सध्याच्या कलाकाराचे नाव SoundProof सर्व्हरला पाठवले जाते. सर्व्हर मतदारांची ओळख IP पत्त्याद्वारे करतो, त्यामुळे तुमचे मत दुसऱ्या नेटवर्कवर वेगळे दिसू शकते.
 
 डेटाबेस ODC Open Database License (ODbL) अंतर्गत लायसन्सप्राप्त आहे. xoundbyte च्या Soul Over AI मधील नोंदी CC BY 4.0 अंतर्गत लायसन्सप्राप्त आहेत. SoundProof किंवा Soul Over AI शी संलग्न किंवा त्यांच्याद्वारे समर्थित नाही."</string>
+  <!-- layout.subscriptions.subscriptionsFeedPatch -->
+  <string name="morphe_music_subscriptions_empty">तुम्ही सदस्यता घेतलेल्या कलाकार आणि चॅनेलचे नवीन व्हिडिओ, अल्बम आणि सिंगल्स येथे दिसतात</string>
+  <string name="morphe_music_subscriptions_loading">तुमच्या उर्वरित सदस्यता लोड होत आहेत</string>
+  <!-- Filters at the top of the page: everything, only the releases, and only the videos (which has its own string). -->
+  <string name="morphe_music_subscriptions_filter_all">सर्व</string>
+  <string name="morphe_music_subscriptions_filter_releases">अल्बम आणि सिंगल्स</string>
+  <!-- 'Go to artist' should be translated using the same localized wording YouTube Music displays for the menu item. -->
+  <string name="morphe_music_subscriptions_go_to_artist">कलाकारावर जा</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">अ‍ॅनिमेटेड आर्टवर्क</string>
   <string name="morphe_music_animated_artwork_screen_summary">प्लेयरमध्ये Spotify, Apple Music आणि Yandex Music चे अ‍ॅनिमेटेड आर्टवर्क दाखवा</string>
@@ -1027,10 +1060,11 @@ Spotify खाते या पद्धतीने वापरणे Spotify 
   <string name="morphe_music_lyrics_word_anim_character_desc">टाइमस्टॅम्प सुरू होताच प्रत्येक शब्द किंवा युनिट एकाच वेळी प्रकाशित करते</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">कॅराओके</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">केवळ सक्रिय शब्दाला हायलाईट करते आणि आधीच्या शब्दांना पुन्हा मंद करते</string>
-  <string name="morphe_music_lyrics_spring_scroll_title">स्प्रिंग स्क्रोलिंग वापरा</string>
-  <string name="morphe_music_lyrics_spring_scroll_summary">स्प्रिंग फिजिक्ससह लिरिक्स स्क्रोल करते आणि प्रत्येक ओळ तिच्यावरील ओळीच्या थोडी पुढे सरकवते. संथ उपकरणांवर बॅटरी वाचवण्यासाठी हे बंद करा</string>
-  <string name="morphe_music_lyrics_relax_scroll_title">रिलॅक्स्ड स्क्रोलिंग</string>
-  <string name="morphe_music_lyrics_relax_scroll_summary">लिरीक स्क्रोल अ‍ॅनिमेशनचा वेग कमी करते आणि निष्क्रिय ओळी पूर्ण आकारात ठेवते</string>
+  <string name="morphe_music_lyrics_scroll_animation_title">स्क्रोल अॅनिमेशन</string>
+  <string name="morphe_music_lyrics_scroll_animation_summary">स्प्रिंग प्रत्येक ओळ वरच्या ओळीनंतर थोडी हलवते. रिलॅक्स्ड अधिक हळू असते आणि निष्क्रिय ओळी पूर्ण आकारात ठेवते. सिंपल हळू उपकरणांवर बॅटरी वाचवते</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_simple">सिंपल</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_spring">स्प्रिंग</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">रिलॅक्स्ड</string>
   <string name="morphe_music_lyrics_blur_inactive_title">निष्क्रिय ओळी अस्पष्ट करा</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">सध्या गायली न जाणाऱ्या प्रत्येक ओळीला हळुवारपणे अस्पष्ट करते, जेवढ्या ओळी लांब असतील तेवढ्या अधिक अस्पष्ट (Android 12 आणि त्यानंतरची आवृत्ती). Android 12 पूर्वी, निष्क्रिय ओळी स्पष्ट राहतात</string>
   <string name="morphe_music_lyrics_gap_dots_title">इन्स्ट्रुमेंटल ब्रेक डॉट्स दाखवा</string>
@@ -1041,10 +1075,11 @@ Spotify खाते या पद्धतीने वापरणे Spotify 
   <string name="morphe_music_lyrics_line_scale_summary">सध्या गायली जात नसलेली प्रत्येक ओळ थोडी लहान करून दाखवते आणि ती अंधुक देखील करते</string>
   <string name="morphe_music_lyrics_split_background_title">बॅकग्राउंड व्होकल्स स्वतंत्रपणे दाखवा</string>
   <string name="morphe_music_lyrics_split_background_summary">बॅकग्राउंड व्होकल्स आणि हार्मनीला मुख्य ओळीपासून वेगळे करते. कंसात लिहिलेले बॅकग्राउंड व्होकल्स, जसे की \"(Oh) I want you\", गायल्या जाणाऱ्या ओळीतून काढून एका स्वतंत्र अंधुक ओळीत हलवते</string>
-  <string name="morphe_music_lyrics_hide_played_title">वाजवलेले लिरिक्स लपवा</string>
-  <string name="morphe_music_lyrics_hide_played_summary">सध्या वाजत असलेल्या ओळीच्या वरच्या लिरिक्स ओळी लपवा</string>
-  <string name="morphe_music_lyrics_hide_unplayed_title">न वाजवलेले लिरिक्स लपवा</string>
-  <string name="morphe_music_lyrics_hide_unplayed_summary">सध्या वाजत असलेल्या ओळीच्या खालील लिरिक्स ओळी लपवा</string>
+  <string name="morphe_music_lyrics_hidden_lines_title">गीतांच्या ओळी लपवा</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_none">बंद</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_played">वाजवलेल्या ओळी</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_unplayed">न वाजवलेल्या ओळी</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_both">वाजवलेल्या आणि न वाजवलेल्या ओळी</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_title">डायनॅमिक बॅकग्राउंड ॲनिमेट करा</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">प्ले होत असताना बॅकग्राउंड हलवा, आणि जर YouTube Music कडे मायक्रोफोनची परवानगी असेल तर त्याला संगीतानुसार पल्स करा. बॅटरीची बचत करणाऱ्या स्थिर बॅकग्राउंडसाठी हे बंद करा</string>
   <string name="morphe_music_lyrics_panel_bg_title">लीरिक्स बॅकग्राउंड</string>
@@ -1292,12 +1327,10 @@ SponsorBlock विभाग रेकॉर्ड करण्यासाठ�
   <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">कास्टिंग दरम्यान क्रॉसफेड</string>
   <string name="morphe_music_crossfade_cast_disclaimer_message">कास्टिंग दरम्यान क्रॉसफेड समर्थित नाही. तुम्ही तरीही कास्ट करू शकता, आणि तुम्ही कास्टिंग थांबवेपर्यंत गाणी क्रॉसफेडशिवाय बदलतील</string>
   <string name="morphe_music_crossfade_on_seek_title">Seek वर Crossfade करा</string>
-  <string name="morphe_music_crossfade_on_seek_summary">जेव्हा तुम्ही seek करता, तेव्हा थेट उडी मारण्याऐवजी नवीन स्थितीमध्ये विलीन होते</string>
+  <string name="morphe_music_crossfade_pause_resume_title">थांबवताना आणि पुन्हा सुरू करताना फेड करा</string>
   <string name="morphe_music_crossfade_pause_fade_title">पॉज केल्यावर फेड आऊट</string>
-  <string name="morphe_music_crossfade_pause_fade_summary">पॉज करण्यापूर्वी आवाजाची पातळी हळूहळू कमी करते, जेव्हा दुसरे एखादे ॲप ऑडिओ प्ले करण्यास सुरू करते तेव्हा देखील</string>
   <string name="morphe_music_crossfade_pause_fade_duration_title">पॉज आणि रिझ्युम फेड कालावधी</string>
   <string name="morphe_music_crossfade_resume_fade_title">रिझ्युम केल्यावर फेड इन</string>
-  <string name="morphe_music_crossfade_resume_fade_summary">पॉज नंतर प्लेबॅक रिझ्युम झाल्यावर आवाजाची पातळी हळूहळू वाढवते</string>
   <string name="morphe_music_crossfade_seek_duration_title">सीक क्रॉसफेड का कालावधी</string>
   <string name="morphe_music_crossfade_setup_dialog_message">"क्रॉसफेड एकाच वेळी दोन गाणी प्ले करते, जे सध्याचे स्ट्रीमिंग करू शकत नाही. यासाठी 'TV Simply' क्लायंटसह 'Spoof video streams' चालू असणे आवश्यक आहे.
 
@@ -1711,4 +1744,27 @@ SponsorBlock विभाग रेकॉर्ड करण्यासाठ�
   <string name="morphe_music_ask_music_save">जतन करा</string>
   <string name="morphe_music_ask_music_saved">%s जतन केले आणि M3U म्हणून कॉपी केले</string>
   <string name="morphe_music_ask_music_replace_message">%s च्या जागी दुसरे गाणे ठेवा</string>
+  <!-- interaction.spectrogram.spectrogramPatch -->
+  <string name="morphe_music_spectrogram_title">स्पेक्ट्रोग्राम</string>
+  <string name="morphe_music_spectrogram_summary">प्लेयरच्या वरच्या पट्टीत एक बटण जोडते, जे गाण्याचा थेट स्पेक्ट्रोग्राम दाखवते</string>
+  <string name="morphe_music_spectrogram_settings">सेटिंग्ज</string>
+  <string name="morphe_music_spectrogram_now">आता</string>
+  <string name="morphe_music_spectrogram_waiting">येथे पाहण्यासाठी गाणे प्ले करा</string>
+  <string name="morphe_music_spectrogram_colors">रंग</string>
+  <string name="morphe_music_spectrogram_colors_fire">फायर</string>
+  <string name="morphe_music_spectrogram_colors_gray">राखाडी</string>
+  <string name="morphe_music_spectrogram_colors_blue_yellow">निळा-पिवळा</string>
+  <string name="morphe_music_spectrogram_spacing">पिच अंतर</string>
+  <string name="morphe_music_spectrogram_spacing_musical">संगीतमय</string>
+  <string name="morphe_music_spectrogram_spacing_even">समान</string>
+  <string name="morphe_music_spectrogram_quality">गुणवत्ता</string>
+  <string name="morphe_music_spectrogram_quality_low">कमी</string>
+  <string name="morphe_music_spectrogram_quality_medium">मध्यम</string>
+  <string name="morphe_music_spectrogram_quality_high">उच्च</string>
+  <string name="morphe_music_spectrogram_quality_maximum">कमाल</string>
+  <string name="morphe_music_spectrogram_quiet">शांत आवाज: %s</string>
+  <string name="morphe_music_spectrogram_quiet_hidden">लपवलेले</string>
+  <string name="morphe_music_spectrogram_quiet_normal">सामान्य</string>
+  <string name="morphe_music_spectrogram_quiet_boosted">वाढवलेले</string>
+  <string name="morphe_music_spectrogram_sync">सिंक: %s ms</string>
 </resources>

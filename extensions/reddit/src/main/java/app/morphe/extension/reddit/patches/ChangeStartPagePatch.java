@@ -18,6 +18,7 @@ import android.os.Bundle;
 
 import androidx.annotation.Nullable;
 
+import com.reddit.frontpage.util.DeepLinkUtil;
 import com.reddit.screen.customfeed.navigation.CustomFeedDeepLinkModule;
 
 import java.lang.ref.WeakReference;
@@ -29,10 +30,11 @@ import java.util.Map;
 import app.morphe.extension.reddit.settings.RedditActivityHook;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 
 /**
- * Opens a navigation bar tab, a shortcut or a custom feed when Reddit is launched from the app icon.
+ * Opens a navigation bar tab, a shortcut or a feed when Reddit is launched from the app icon.
  */
 @SuppressWarnings("unused")
 public final class ChangeStartPagePatch {
@@ -63,6 +65,7 @@ public final class ChangeStartPagePatch {
      * Start page value that opens the custom feed picker. The saved value is the feed path.
      */
     public static final String CUSTOM_FEED = "CustomFeed";
+    private static final String LATEST = "Latest";
 
     private static final String EXTRA_INITIAL_TAB = "com.reddit.arg.initial_tab";
     private static final String EXTRA_DEEP_LINKER = "com.reddit.frontpage.deep_linker";
@@ -116,6 +119,7 @@ public final class ChangeStartPagePatch {
             }
             pages.put(name, label);
         }
+        pages.put(LATEST, ResourceUtils.getString("latest_feed_label"));
         pages.put(CUSTOM_FEED, str("morphe_change_start_page_custom_feed"));
         return pages;
     }
@@ -170,15 +174,22 @@ public final class ChangeStartPagePatch {
     /**
      * Opens a feed over Home, so Back returns to Home.
      *
+     * @param path Latest or a normalized custom feed path.
      * @param model Tab UI model of the Custom feed shortcut, which is selected while the feed
      *              is shown, or null to open a feed without a shortcut.
      */
     private static void openFeed(Activity activity, String path, @Nullable Object model) {
         Bundle extras = new Bundle();
-        extras.putString(EXTRA_DEEP_LINK_URI, CustomFeedShortcut.getLink(path));
-        Intent feed = path.startsWith("me/")
-                ? CustomFeedDeepLinkModule.customFeedWithMePath(activity, extras)
-                : CustomFeedDeepLinkModule.customFeedWithFullPath(activity, extras);
+        Intent feed;
+        if (LATEST.equals(path)) {
+            extras.putString(EXTRA_DEEP_LINK_URI, "reddit://reddit/latest");
+            feed = DeepLinkUtil.latest(activity, extras);
+        } else {
+            extras.putString(EXTRA_DEEP_LINK_URI, CustomFeedShortcut.getLink(path));
+            feed = path.startsWith("me/")
+                    ? CustomFeedDeepLinkModule.customFeedWithMePath(activity, extras)
+                    : CustomFeedDeepLinkModule.customFeedWithFullPath(activity, extras);
+        }
         // Signed out, Reddit can return a plain Home intent for a me/m/ link.
         if (feed == null || !hasDeepLink(feed)) {
             Logger.printDebug(() -> "No feed intent for: " + path);
@@ -254,7 +265,7 @@ public final class ChangeStartPagePatch {
         }
         pendingPage = null;
 
-        String feedPath = CustomFeedShortcut.normalizePath(page);
+        String feedPath = LATEST.equals(page) ? LATEST : CustomFeedShortcut.normalizePath(page);
         Object model = models.get(page);
         if (feedPath == null && (model == null || !visible.contains(page))) {
             pendingScreen = null;

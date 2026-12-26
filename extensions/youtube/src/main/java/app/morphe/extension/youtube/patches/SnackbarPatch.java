@@ -9,9 +9,13 @@ package app.morphe.extension.youtube.patches;
 
 import static app.morphe.extension.youtube.shared.LithoDrawables.getDrawableView;
 
+import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Rect;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.os.Build;
 import android.text.Layout;
 import android.text.Spannable;
 import android.text.SpannableString;
@@ -19,22 +23,31 @@ import android.text.Spanned;
 import android.text.style.ForegroundColorSpan;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 
 import androidx.annotation.ColorInt;
+import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.List;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.shared.settings.StringSetting;
+import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.AfterAttached;
 import app.morphe.extension.shared.ui.AfterDetached;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.RoundedCorners;
 import app.morphe.extension.shared.ui.ViewParents;
+import app.morphe.extension.shared.ui.WindowListeners;
+import app.morphe.extension.shared.ui.glass.GlassBackdrop;
+import app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable;
+import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassNavBar;
 import app.morphe.extension.youtube.settings.Settings;
 
 @SuppressWarnings("unused")
@@ -42,7 +55,12 @@ public final class SnackbarPatch {
 
     private static final boolean HIDE_SNACKBAR = Settings.HIDE_SNACKBAR.get();
 
-    private static final boolean CUSTOM_THEME = !HIDE_SNACKBAR && Settings.CUSTOM_SNACKBAR_THEME.get();
+    private static final boolean GLASS = !HIDE_SNACKBAR && Settings.SNACKBAR_GLASS.get();
+
+    /**
+     * If the snackbars do not have the colors of the app. The glass is used instead of the custom colors.
+     */
+    private static final boolean CUSTOM_THEME = GLASS || (!HIDE_SNACKBAR && Settings.CUSTOM_SNACKBAR_THEME.get());
 
     /**
      * Text color on a dark background. The snackbar of the light theme uses it.
@@ -67,7 +85,13 @@ public final class SnackbarPatch {
     private static final int CORNER_RADIUS;
 
     static {
-        if (CUSTOM_THEME) {
+        if (GLASS) {
+            // Only for the text color. The glass has the colors of the page behind it and of the theme.
+            DARK_BACKGROUND_COLOR = Color.BLACK;
+            LIGHT_BACKGROUND_COLOR = Color.WHITE;
+            STROKE_COLOR = 0;
+            CORNER_RADIUS = Dim.dp(loadCornerRadius());
+        } else if (CUSTOM_THEME) {
             DARK_BACKGROUND_COLOR = loadColor(Settings.CUSTOM_SNACKBAR_COLOR_DARK);
             LIGHT_BACKGROUND_COLOR = loadColor(Settings.CUSTOM_SNACKBAR_COLOR_LIGHT);
             STROKE_COLOR = loadColor(Settings.CUSTOM_SNACKBAR_STROKE_COLOR);
@@ -166,7 +190,7 @@ public final class SnackbarPatch {
                 try {
                     // The theme can change while the snackbar is kept.
                     final int backgroundColor = getBackgroundColor();
-                    view.setBackground(createBackground(backgroundColor));
+                    view.setBackground(GLASS ? glassOf(view) : createBackground(backgroundColor));
                     if (view instanceof ViewGroup group) {
                         setContentColors(group, getTextColor(backgroundColor));
                     }
@@ -201,7 +225,11 @@ public final class SnackbarPatch {
 
             // The Litho component draws over this background, which then shows only
             // where the corners of the component are rounder than the outline.
-            snackbar.setBackgroundColor(getBackgroundColor());
+            if (GLASS) {
+                snackbar.setBackground(glassOf(snackbar));
+            } else {
+                snackbar.setBackgroundColor(getBackgroundColor());
+            }
             if (Color.alpha(STROKE_COLOR) != 0) {
                 GradientDrawable stroke = new GradientDrawable();
                 stroke.setCornerRadius(CORNER_RADIUS);
@@ -235,6 +263,9 @@ public final class SnackbarPatch {
             View host = getDrawableView(drawable);
             if (host != null && host.getParent() instanceof View lithoView
                     && lithoView.getParent() == snackbar) {
+                if (GLASS) {
+                    return Color.TRANSPARENT;
+                }
                 // The theme patch replaces some exact colors after this hook, such as the gray
                 // backgrounds of the dark theme. The lowest bit of blue is not visible.
                 return getBackgroundColor() ^ 1;
@@ -317,6 +348,109 @@ public final class SnackbarPatch {
             }
         } catch (Exception ex) {
             Logger.printException(() -> "setLithoTextDrawColor failure", ex);
+        }
+    }
+
+    /**
+     * @return The glass of the snackbar, which is kept while the snackbar is shown again.
+     */
+    private static Drawable glassOf(View snackbar) {
+        if (snackbar.getBackground() instanceof GlassCapsuleDrawable glass) {
+            glass.updateStyle();
+            return glass;
+        }
+        Logger.printDebug(() -> "Glass snackbar applied to: " + snackbar.getClass().getSimpleName());
+        return new GlassCapsuleDrawable(snackbar, new GlassHost(snackbar), 1);
+    }
+
+    /**
+     * Draws the page behind a snackbar as its glass.
+     */
+    private static final class GlassHost implements GlassCapsuleDrawable.Host {
+        private static final float BLUR_RADIUS = Dim.dp20;
+
+        private final View snackbar;
+        private final List<View> viewsBehind = new ArrayList<>();
+        private final int[] location = new int[2];
+        private int lastX;
+        private int lastY;
+        @Nullable
+        private GlassBackdrop backdrop;
+        private boolean backdropFailed;
+
+        GlassHost(View snackbar) {
+            this.snackbar = snackbar;
+            // A snackbar that fades in is drawn in a layer of its own. Where the page is see-through for the light of
+            // the ambient mode, the glass is clear in that layer, and the sharp text of the page would show.
+            snackbar.forceHasOverlappingRendering(false);
+            // The page is blurred again when it scrolls, and while the snackbar slides over it.
+            ViewTreeObserver.OnScrollChangedListener scrollListener = snackbar::invalidate;
+            ViewTreeObserver.OnPreDrawListener preDrawListener = () -> {
+                snackbar.getLocationInWindow(location);
+                if (location[0] != lastX || location[1] != lastY) {
+                    // Also remembered if the snackbar is not drawn, or each frame would ask for another one.
+                    lastX = location[0];
+                    lastY = location[1];
+                    snackbar.invalidate();
+                }
+                return true;
+            };
+            WindowListeners.addWhileAttached(snackbar,
+                    observer -> {
+                        observer.addOnScrollChangedListener(scrollListener);
+                        observer.addOnPreDrawListener(preDrawListener);
+                    },
+                    observer -> {
+                        observer.removeOnScrollChangedListener(scrollListener);
+                        observer.removeOnPreDrawListener(preDrawListener);
+                    });
+        }
+
+        @Override
+        public void getCapsule(Rect bounds, RectF capsule) {
+            capsule.set(bounds);
+        }
+
+        @Nullable
+        @Override
+        public View getSelectedTabView() {
+            return null;
+        }
+
+        @Override
+        public float getCornerRadius(RectF capsule) {
+            return Math.min(CORNER_RADIUS, capsule.height() / 2);
+        }
+
+        @Override
+        public boolean drawCapsule(GlassCapsuleDrawable drawable, Canvas canvas, RectF capsule) {
+            return LiquidGlassNavBar.drawSnackbar(drawable, this, canvas, capsule);
+        }
+
+        /**
+         * The page is blurred on Android 12 and later. Before, the snackbar has the background of the app.
+         */
+        @Override
+        public void drawBackdrop(Canvas canvas) {
+            final int background = ThemeUtils.getAppBackgroundColor();
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || backdropFailed || !canvas.isHardwareAccelerated()) {
+                canvas.drawColor(background);
+                return;
+            }
+
+            try {
+                GlassBackdrop.collectViewsBehind(snackbar, null, viewsBehind);
+                if (backdrop == null) {
+                    backdrop = new GlassBackdrop("GlassSnackbar", BLUR_RADIUS);
+                }
+                backdrop.draw(canvas, snackbar, viewsBehind, background);
+            } catch (Exception ex) {
+                backdropFailed = true;
+                Logger.printException(() -> "Glass snackbar backdrop failure", ex);
+                canvas.drawColor(background);
+            } finally {
+                viewsBehind.clear();
+            }
         }
     }
 

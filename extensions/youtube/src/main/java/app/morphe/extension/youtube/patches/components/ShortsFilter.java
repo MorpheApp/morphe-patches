@@ -30,6 +30,7 @@ import androidx.annotation.Nullable;
 import com.google.android.libraries.youtube.rendering.ui.pivotbar.PivotBar;
 import com.google.protobuf.MessageLite;
 
+import java.io.IOException;
 import java.lang.ref.WeakReference;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -181,6 +182,25 @@ public final class ShortsFilter extends Filter {
      * Page of the sound of a Short, which the sound label and the sound button open.
      */
     private static final String SOUND_PAGE_BROWSE_ID = "FEsfv_audio_pivot";
+    /**
+     * Path from an element to the model of the top bar of the Shorts player.
+     */
+    private static final int[] TOP_BAR_PATH = {1, 168777401, 5, 413471385, 1, 2188};
+    /**
+     * Repeated field of the top bar with its buttons.
+     */
+    private static final int TOP_BAR_BUTTON_FIELD = 6;
+    /**
+     * Page that the Chat button of the top bar opens.
+     */
+    public static final ByteTrieSearch TOP_BAR_CHAT_BUTTON = new ByteTrieSearch(
+            ByteTrieSearch.convertStringsToBytes("FEconnections_inbox"));
+    /**
+     * Panel that the Gemini button of the top bar opens, to ask about the Short,
+     * and the name in the label of the button.
+     */
+    private static final ByteTrieSearch TOP_BAR_GEMINI_BUTTON = new ByteTrieSearch(
+            ByteTrieSearch.convertStringsToBytes("youchat", "Gemini"));
     /**
      * Videos of the feed and the search that can be Shorts.
      */
@@ -1262,6 +1282,48 @@ public final class ShortsFilter extends Filter {
         } catch (Exception ex) {
             Logger.printException(() -> "hideToolbarInShortsPlayer failure", ex);
         }
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * The top bar of the Shorts player is an element and not a toolbar. The buttons are removed from
+     * the model of the element, which both Litho and RenderNext use.
+     */
+    public static byte[] hideTopBarButtons(byte[] bytes) {
+        try {
+            if (Settings.HIDE_SHORTS_GEMINI_BUTTON.get()) {
+                bytes = removeTopBarButton(bytes, TOP_BAR_GEMINI_BUTTON);
+            }
+            if (Settings.HIDE_SHORTS_CHAT_BUTTON.get()) {
+                bytes = removeTopBarButton(bytes, TOP_BAR_CHAT_BUTTON);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "hideTopBarButtons failure", ex);
+        }
+        return bytes;
+    }
+
+    /**
+     * @param button What the button to remove contains, such as {@link #TOP_BAR_CHAT_BUTTON}.
+     * @return The element without the button, or the same bytes if the element is not
+     *         the top bar of the Shorts player or does not have the button.
+     */
+    public static byte[] removeTopBarButton(byte[] bytes, ByteTrieSearch button) throws IOException {
+        if (!button.matches(bytes)) {
+            return bytes;
+        }
+        List<ProtoNode> element = ProtoNode.parseShallow(bytes);
+        List<ProtoNode> topBar = getFields(element, TOP_BAR_PATH);
+        if (topBar == null) {
+            return bytes;
+        }
+        for (ProtoNode field : new ArrayList<>(topBar)) {
+            if (field.getFieldNumber() == TOP_BAR_BUTTON_FIELD && field.payloadContains(button)) {
+                field.remove();
+            }
+        }
+        return ProtoNode.isModified(element) ? ProtoNode.write(element) : bytes;
     }
 
     /**

@@ -78,7 +78,6 @@ public class LyricsWordHighlightPreference extends Preference {
         if (dialogOpen || !ActivityUtils.canShowDialog(context)) {
             return;
         }
-        dialogOpen = true;
 
         WordHighlightMode[] draftMode = {Settings.wordHighlightMode()};
         int fg = ThemeUtils.getDialogTextColor();
@@ -143,21 +142,22 @@ public class LyricsWordHighlightPreference extends Preference {
 
         refreshUi.run();
 
-        LyricsAppearanceUi.showSettingsDialog(
-                context,
-                str("morphe_music_lyrics_word_animation_mode_title"),
-                container,
-                () -> {
+        CustomDialog dialog = new CustomDialog.Builder(context)
+                .setTitle(str("morphe_music_lyrics_word_animation_mode_title"))
+                .addScrollableContent(container)
+                .setOkButton(str("morphe_settings_save"), () -> {
                     Settings.LYRICS_WORD_ANIMATION_MODE.save(draftMode[0].value);
                     updateSummary();
-                },
-                () -> {
+                })
+                .setCancelButton()
+                .setNeutralButton(str("morphe_settings_reset"), () -> {
                     Settings.LYRICS_WORD_ANIMATION_MODE.resetToDefault();
                     updateSummary();
-                },
-                () -> dialogOpen = false,
-                "Could not show lyrics word highlight dialog"
-        );
+                })
+                .build();
+        dialog.getDialog().setOnDismissListener(d -> dialogOpen = false);
+        dialog.show();
+        dialogOpen = true;
     }
 
     private static ModeOption optionFor(WordHighlightMode mode) {

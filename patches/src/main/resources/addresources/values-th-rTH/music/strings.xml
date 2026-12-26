@@ -142,6 +142,8 @@ Second \"item\" text"</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">ใช้โปรแกรมดาวน์โหลดภายนอกสำหรับเมนู \"ดาวน์โหลด\"</string>
   <string name="morphe_external_downloader_menu_summary">ตัวเลือกดาวน์โหลดในเมนูจะเปิดโปรแกรมดาวน์โหลดภายนอกของคุณแทน</string>
+  <string name="morphe_download_force_1080p_title">บังคับดาวน์โหลด 1080p</string>
+  <string name="morphe_download_force_1080p_summary">บันทึกการดาวน์โหลด 1080p แม้ YouTube Music จะเลือกคุณภาพที่ต่ำกว่า หากอุปกรณ์นี้สามารถถอดรหัสได้</string>
   <string name="morphe_download_force_4k_summary">บันทึกการดาวน์โหลดความละเอียด 1440p และ 4K แม้ว่า YouTube Music จะตัดสินว่าอุปกรณ์นี้ไม่สามารถเล่นได้ก็ตาม</string>
   <string name="morphe_music_sync_in_app_downloads_title">แสดงเพลงที่ดาวน์โหลดแล้ว</string>
   <string name="morphe_music_sync_in_app_downloads_summary">เมนูเพลงจะแสดง \"ดาวน์โหลดแล้ว\" สำหรับเพลงที่ดาวน์โหลดไว้ และ \"ดาวน์โหลด\" จะเป็นการขอให้นำเพลงที่ดาวน์โหลดไว้ตัวนั้นออก</string>
@@ -233,10 +235,9 @@ Second \"item\" text"</string>
   <string name="morphe_crossfade_duration_750ms">750 มิลลิวินาที</string>
   <string name="morphe_crossfade_duration_11000ms">11 วินาที</string>
   <string name="morphe_crossfade_duration_12000ms">12 วินาที</string>
+  <string name="morphe_music_crossfade_when_title">เวลาที่ใช้ Crossfade</string>
   <string name="morphe_music_crossfade_on_skip_title">จางไขว้เมื่อข้ามเพลงด้วยตนเอง</string>
-  <string name="morphe_music_crossfade_on_skip_summary">ใช้เอฟเฟกต์การจางไขว้เมื่อคุณข้ามไปยังแทร็กถัดไปด้วยตนเอง</string>
   <string name="morphe_music_crossfade_on_auto_advance_title">จางไขว้เมื่อเปิด Auto-Advance</string>
-  <string name="morphe_music_crossfade_on_auto_advance_summary">ใช้เอฟเฟกต์การจางไขว้เมื่อเพลงสิ้นสุดลงตามธรรมชาติ</string>
   <string name="morphe_music_crossfade_session_control_title">การควบคุมเซสชัน</string>
   <string name="morphe_music_crossfade_session_control_summary">แตะค้างที่ปุ่มสุ่มเพื่อหยุดหรือเล่นต่อการจางไขว้</string>
   <string name="morphe_music_crossfade_paused_toast">การจางไขว้ถูกพักไว้สำหรับเซสชันนี้</string>
@@ -275,6 +276,17 @@ Second \"item\" text"</string>
   <!-- interaction.casting.castingPatch -->
   <string name="morphe_music_casting_title">การแคสต์</string>
   <string name="morphe_music_casting_summary">ปุ่มแคสต์ยังสามารถแคสต์ไปยังอุปกรณ์ Cast แบบไม่มีโฆษณา และสตรีมไปยัง Sonos รวมถึงลำโพง UPnP อื่นๆ ในเครือข่าย Wi-Fi ของคุณได้ด้วย</string>
+  <string name="morphe_music_casting_upnp_track_change_title">การเปลี่ยนแทร็กบนลำโพง UPnP</string>
+  <string name="morphe_music_casting_cast_track_change_title">การเปลี่ยนแทร็กบนอุปกรณ์ Cast โดยไม่มีโฆษณา</string>
+  <string name="morphe_music_casting_track_change_entry_queue">โหลดแทร็กถัดไปล่วงหน้า</string>
+  <string name="morphe_music_casting_track_change_entry_load">โหลดแทร็กถัดไปหลังจากแทร็กก่อนหน้า</string>
+  <string name="morphe_music_casting_upnp_track_change_entry_continuous">โหลดสตรีมเดิมซ้ำสำหรับแต่ละแทร็ก</string>
+  <string name="morphe_music_casting_cast_track_change_entry_continuous">เล่นสตรีมเดียวและแสดงเฉพาะแทร็กแรก</string>
+  <string name="morphe_music_casting_track_start_correction_title">แบ่งระหว่างแทร็กขณะแคสต์</string>
+  <string name="morphe_music_casting_track_start_correction_entry_0">อัตโนมัติ</string>
+  <string name="morphe_music_casting_track_start_correction_entry_250">เร็วขึ้น 0.25 วินาที</string>
+  <string name="morphe_music_casting_track_start_correction_entry_500">เร็วขึ้น 0.5 วินาที</string>
+  <string name="morphe_music_casting_track_start_correction_entry_1000">เร็วขึ้น 1 วินาที</string>
   <string name="morphe_music_casting_sheet_title">เชื่อมต่อกับอุปกรณ์</string>
   <string name="morphe_music_casting_searching">กำลังค้นหาลำโพงในเครือข่าย Wi-Fi ของคุณ…</string>
   <string name="morphe_music_casting_choose_speaker">เลือกลำโพงในเครือข่าย Wi-Fi ของคุณ</string>
@@ -358,6 +370,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_playlist_track_tap_action_entry_add_to_queue">เพิ่มแทร็กที่เลือกลงในคิว</string>
   <!-- 'Added to queue' should be translated using the same localized wording YouTube Music displays for the toast. -->
   <string name="morphe_music_playlist_track_tap_added_to_queue">เพิ่มลงในคิวแล้ว</string>
+  <!-- layout.uploaddate.showUploadDatePatch -->
+  <string name="morphe_music_show_upload_date_title">แสดงวันที่อัปโหลด</string>
+  <string name="morphe_music_upload_date_summary">แสดงไว้ใต้ชื่อศิลปิน ในเครื่องเล่นและในเมนูเพลง</string>
+  <string name="morphe_music_upload_date_entry_off">ปิด</string>
+  <string name="morphe_music_upload_date_entry_relative">เวลาที่ผ่านมา</string>
+  <string name="morphe_music_upload_date_entry_exact">วันที่แน่นอน</string>
   <!-- layout.playlisttags.playlistTagsPatch -->
   <string name="morphe_music_playlist_tags_screen_title">แท็กเพลย์ลิสต์</string>
   <string name="morphe_music_playlist_tags_screen_summary">ติดแท็กเพลย์ลิสต์และกรองคลังเพลงด้วยแท็ก</string>
@@ -458,17 +476,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_light_theme_title">ธีมสว่าง</string>
   <string name="morphe_music_theme_colors_summary">ธีมสว่าง, พื้นหลัง, ข้อความ และสีเน้นของแอป</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
-  <string name="morphe_music_change_miniplayer_color_title">เปลี่ยนสี</string>
-  <string name="morphe_music_change_miniplayer_color_summary">สีมินิเพลเยอร์ตรงกับเครื่องเล่นแบบเต็มหน้าจอ</string>
+  <string name="morphe_music_miniplayer_color_entry_default">ค่าเริ่มต้นThe</string>
+  <string name="morphe_music_miniplayer_color_entry_match_player">ให้ตรงกับเครื่องเล่นเต็มหน้าจอ</string>
   <string name="morphe_music_custom_miniplayer_color_title">สีแบบกำหนดเอง</string>
-  <string name="morphe_music_custom_miniplayer_color_summary">ใช้สีที่กำหนดเองแทนสีของภาพปกอัลบั้ม</string>
   <string name="morphe_music_custom_miniplayer_color_value_title">สีของมินิเพลเยอร์</string>
-  <string name="morphe_music_custom_miniplayer_color_value_summary">สีพื้นหลังของมินิเพลเยอร์</string>
   <string name="morphe_music_change_navigation_bar_color_title">เปลี่ยนสีแถบนำทาง</string>
   <string name="morphe_music_change_navigation_bar_color_summary">จับคู่สีของแถบนำทางกับเครื่องเล่นเต็มหน้าจอ</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
   <string name="morphe_music_miniplayer_next_button_title">แสดงปุ่มถัดไป</string>
   <string name="morphe_music_miniplayer_previous_button_title">แสดงปุ่มก่อนหน้า</string>
+  <!-- layout.miniplayer.miniplayerTopProgressBarPatch -->
+  <string name="morphe_music_miniplayer_top_progress_bar_title">แสดงแถบความคืบหน้าด้านบน</string>
+  <string name="morphe_music_miniplayer_top_progress_bar_summary">แสดงแถบความคืบหน้าของมินิเพลเยอร์เมื่อมินิเพลเยอร์อยู่ด้านบนของหน้าจอ เช่น เมื่อเปิดเนื้อเพลงหรือแผ่นคิว</string>
   <!-- layout.miniplayer.enableForcedMiniplayerPatch -->
   <string name="morphe_music_enable_forced_miniplayer_title">เปิดใช้งานมินิเพลเยอร์แบบบังคับ</string>
   <string name="morphe_music_enable_forced_miniplayer_summary">ป้องกันไม่ให้เครื่องเล่นขยายเป็นแบบเต็มหน้าจอโดยอัตโนมัติเมื่อเริ่มแทร็กใหม่</string>
@@ -476,6 +495,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_title">เปิดใช้การปัดเพื่อปิด</string>
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">ช่วยให้สามารถปิดมินิเพลเยอร์ได้โดยการปัดลง</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
+  <string name="morphe_music_back_opens_home_title">ปุ่มย้อนกลับเปิดหน้าหลักก่อนปิดแอป</string>
+  <string name="morphe_music_back_opens_home_summary">การย้อนกลับจากแท็บอื่นจะเปิดแท็บหน้าหลัก ในแท็บหน้าหลัก การย้อนกลับสองครั้งจะปิดแอป</string>
+  <string name="morphe_music_back_opens_home_toast">กดย้อนกลับอีกครั้งเพื่อปิดแอป</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">ซ่อนปุ่มหน้าแรก</string>
   <!-- 'Samples' should be translated using the same localized wording YouTube Music displays for the tab. -->
@@ -491,9 +514,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_title">คืนค่าแท็บตัวอย่าง</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_summary">นำแท็บตัวอย่างที่ YouTube Music นำออกไปกลับมา ซึ่งอยู่ระหว่างหน้าแรกและการค้นหา</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">นำแท็บคลิปเพลงสั้นๆ ในแถบด้านล่างกลับมา</string>
+  <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_title">แสดงปุ่มการติดตาม</string>
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_summary">เปิดหน้าที่แสดงวิดีโอ อัลบั้ม และซิงเกิลใหม่จากศิลปินและช่องที่คุณติดตาม เรียงจากล่าสุดก่อน</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">แสดงปุ่มดาวน์โหลด</string>
-  <string name="morphe_music_show_navigation_bar_settings_button_type_summary">เมื่อเปิดใช้งาน การแตะจะเปิดการตั้งค่า Morphe และการกดค้างจะเปิดการตั้งค่า YouTube Music ให้ปิดใช้งานเพื่อสลับกัน</string>
   <string name="morphe_music_navigation_bar_glass_summary">แสดงแถบนำทางเป็นแคปซูลโปร่งแสง ขอบมน และลอยตัว</string>
   <string name="morphe_music_navigation_bar_glass_size_title">ขนาดและสไตล์ของแถบนำทางแบบกระจก</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">ปรับความสูง ความกว้าง ระยะห่างของปุ่ม ความโปร่งใส และความสว่างของขอบแถบนำทางแบบกระจก พร้อมตัวอย่างแสดงผล ปุ่มที่ไม่พอดีกับความกว้างของหน้าจอจะถูกซ่อนไว้</string>
@@ -681,6 +706,14 @@ Second \"item\" text"</string>
   <string name="morphe_music_soundproof_about_summary">"ข้อมูลศิลปินมาจาก SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps) ซึ่งจะดาวน์โหลดวันละครั้ง การกดข้ามจะไม่ส่งข้อมูลใดๆ เกี่ยวกับสิ่งที่คุณเล่น การเปิดแผ่นข้อมูล SoundProof จะส่งชื่อศิลปินปัจจุบันไปยังเซิร์ฟเวอร์ SoundProof เพื่อแสดงคะแนนโหวตล่าสุดและเพื่อทำการโหวต เซิร์ฟเวอร์จะแยกแยะผู้โหวตด้วยที่อยู่ IP ดังนั้นคะแนนโหวตของคุณอาจแสดงผลแตกต่างกันในเครือข่ายอื่น
 
 ฐานข้อมูลนี้ได้รับอนุญาตภายใต้ ODC Open Database License (ODbL) รายการจาก Soul Over AI โดย xoundbyte ได้รับอนุญาตภายใต้ CC BY 4.0 ไม่มีความเกี่ยวข้องหรือได้รับการรับรองโดย SoundProof หรือ Soul Over AI"</string>
+  <!-- layout.subscriptions.subscriptionsFeedPatch -->
+  <string name="morphe_music_subscriptions_empty">วิดีโอ อัลบั้ม และซิงเกิลใหม่จากศิลปินและช่องที่คุณติดตามจะปรากฏที่นี่</string>
+  <string name="morphe_music_subscriptions_loading">กำลังโหลดการติดตามที่เหลือ</string>
+  <!-- Filters at the top of the page: everything, only the releases, and only the videos (which has its own string). -->
+  <string name="morphe_music_subscriptions_filter_all">ทั้งหมด</string>
+  <string name="morphe_music_subscriptions_filter_releases">อัลบั้มและซิงเกิล</string>
+  <!-- 'Go to artist' should be translated using the same localized wording YouTube Music displays for the menu item. -->
+  <string name="morphe_music_subscriptions_go_to_artist">ไปที่ศิลปิน</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">ภาพอาร์ตเวิร์กแบบเคลื่อนไหว</string>
   <string name="morphe_music_animated_artwork_screen_summary">แสดงอาร์ตเวิร์กแบบเคลื่อนไหวของ Spotify, Apple Music และ Yandex Music ในเครื่องเล่น</string>
@@ -1027,10 +1060,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_word_anim_character_desc">ทำให้แต่ละคำหรือหน่วยสว่างขึ้นพร้อมกันเมื่อถึงเวลาที่กำหนด</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">คาราโอเกะ</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">ไฮไลต์เฉพาะคำที่กำลังเล่นอยู่และทำให้คำก่อนหน้ามืดลงอีกครั้ง</string>
-  <string name="morphe_music_lyrics_spring_scroll_title">ใช้การเลื่อนแบบสปริง</string>
-  <string name="morphe_music_lyrics_spring_scroll_summary">เลื่อนเนื้อเพลงด้วยฟิสิกส์แบบสปริง และขยับแต่ละบรรทัดตามหลังบรรทัดด้านบนเล็กน้อย ปิดการใช้งานเพื่อประหยัดแบตเตอรี่สำหรับอุปกรณ์ที่ทำงานช้ากว่า</string>
-  <string name="morphe_music_lyrics_relax_scroll_title">การเลื่อนแบบผ่อนคลาย</string>
-  <string name="morphe_music_lyrics_relax_scroll_summary">ลดความเร็วของแอนิเมชันการเลื่อนเนื้อเพลง และรักษาบรรทัดที่ไม่ได้ใช้งานให้มีขนาดเต็ม</string>
+  <string name="morphe_music_lyrics_scroll_animation_title">แอนิเมชันการเลื่อน</string>
+  <string name="morphe_music_lyrics_scroll_animation_summary">Spring ทำให้แต่ละบรรทัดเคลื่อนไหวตามหลังบรรทัดด้านบนเล็กน้อย Relaxed จะช้ากว่าและคงขนาดเต็มของบรรทัดที่ไม่ได้ใช้งาน Simple ช่วยประหยัดแบตเตอรี่บนอุปกรณ์ที่ช้ากว่า</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_simple">ง่าย</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_spring">สปริง</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">ผ่อนคลาย</string>
   <string name="morphe_music_lyrics_blur_inactive_title">เบลอแถวที่ไม่ได้ใช้งาน</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">เบลอทุกแถวที่ไม่ได้กำลังร้องอยู่ในขณะนี้อย่างนุ่มนวล โดยจะเบลอมากขึ้นเมื่ออยู่ห่างออกไป (Android 12 และเวอร์ชันที่ใหม่กว่า) สำหรับเวอร์ชันก่อน Android 12 แถวที่ไม่ได้ใช้งานจะยังคงมีความคมชัด</string>
   <string name="morphe_music_lyrics_gap_dots_title">แสดงจุดพักช่วงดนตรี</string>
@@ -1041,10 +1075,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_line_scale_summary">วาดทุกบรรทัดที่ยังไม่ร้องอยู่ในขณะนี้น้อยลงเล็กน้อย โดยทำให้จางลงด้วย</string>
   <string name="morphe_music_lyrics_split_background_title">แสดงเสียงประสานพื้นหลังแยกต่างหาก</string>
   <string name="morphe_music_lyrics_split_background_summary">แยกเสียงร้องพื้นหลังและเสียงประสานออกจากทำนองหลัก ย้ายเสียงร้องพื้นหลังที่เขียนอยู่ในวงเล็บ เช่น \"(Oh) I want you\" ออกจากท่อนร้องหลักไปอยู่ในไลน์ของตัวเองที่มีความดังน้อยลง</string>
-  <string name="morphe_music_lyrics_hide_played_title">ซ่อนเนื้อเพลงที่เล่นแล้ว</string>
-  <string name="morphe_music_lyrics_hide_played_summary">ซ่อนบรรทัดเนื้อเพลงที่อยู่เหนือบรรทัดที่กำลังเล่น</string>
-  <string name="morphe_music_lyrics_hide_unplayed_title">ซ่อนเนื้อเพลงที่ยังไม่เล่น</string>
-  <string name="morphe_music_lyrics_hide_unplayed_summary">ซ่อนบรรทัดเนื้อเพลงที่อยู่ใต้บรรทัดที่กำลังเล่น</string>
+  <string name="morphe_music_lyrics_hidden_lines_title">ซ่อนบรรทัดเนื้อเพลง</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_none">ปิด</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_played">บรรทัดที่เล่นแล้ว</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_unplayed">บรรทัดที่ยังไม่ได้เล่น</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_both">บรรทัดที่เล่นแล้วและยังไม่ได้เล่น</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_title">เคลื่อนไหวพื้นหลังแบบไดนามิก</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">เคลื่อนย้ายพื้นหลังขณะเล่น และทำให้พื้นหลังเต้นตามจังหวะเพลงหาก YouTube Music ได้รับการอนุญาตให้เข้าถึงไมโครโฟน ปิดเพื่อใช้พื้นหลังแบบนิ่งซึ่งจะช่วยประหยัดแบตเตอรี่มากขึ้น</string>
   <string name="morphe_music_lyrics_panel_bg_title">พื้นหลังเนื้อเพลง</string>
@@ -1292,12 +1327,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">การจางไขว้ขณะแคสต์</string>
   <string name="morphe_music_crossfade_cast_disclaimer_message">ไม่รองรับการจางไขว้ขณะแคสต์ คุณยังคงสามารถแคสต์ได้ และเพลงจะเปลี่ยนโดยไม่มีการจางไขว้จนกว่าคุณจะหยุดแคสต์</string>
   <string name="morphe_music_crossfade_on_seek_title">จางไขว้เมื่อเลื่อนตำแหน่ง</string>
-  <string name="morphe_music_crossfade_on_seek_summary">จะค่อยๆ เปลี่ยนเสียงไปยังตำแหน่งใหม่เมื่อคุณเลื่อนหา แทนที่จะตัดเปลี่ยนทันที</string>
+  <string name="morphe_music_crossfade_pause_resume_title">เฟดเมื่อหยุดชั่วคราวและเล่นต่อ</string>
   <string name="morphe_music_crossfade_pause_fade_title">จางออกเมื่อหยุดชั่วคราว</string>
-  <string name="morphe_music_crossfade_pause_fade_summary">ลดระดับเสียงลงอย่างนุ่มนวลก่อนหยุดชั่วคราว รวมถึงเมื่อแอปอื่นเริ่มเล่นเสียง</string>
   <string name="morphe_music_crossfade_pause_fade_duration_title">ระยะเวลาการจางเมื่อหยุดชั่วคราวและเล่นต่อ</string>
   <string name="morphe_music_crossfade_resume_fade_title">จางเข้าเมื่อเล่นต่อ</string>
-  <string name="morphe_music_crossfade_resume_fade_summary">เพิ่มระดับเสียงขึ้นอย่างนุ่มนวลเมื่อเริ่มเล่นเพลงต่อหลังจากหยุดชั่วคราว</string>
   <string name="morphe_music_crossfade_seek_duration_title">ระยะเวลาการจางเมื่อเลื่อนหา</string>
   <string name="morphe_music_crossfade_setup_dialog_message">"การจางไขว้จะเล่นเพลงสองเพลงพร้อมกัน ซึ่งการสตรีมในปัจจุบันไม่สามารถทำได้ จำเป็นต้องเปิด 'ปลอมแปลงสตรีมวิดีโอ' ด้วยไคลเอนต์ 'TV Simply'
 
@@ -1711,4 +1744,27 @@ Second \"item\" text"</string>
   <string name="morphe_music_ask_music_save">บันทึก</string>
   <string name="morphe_music_ask_music_saved">บันทึก %s และคัดลอกเป็น M3U แล้ว</string>
   <string name="morphe_music_ask_music_replace_message">แทนที่ %s ด้วยเพลงอื่น</string>
+  <!-- interaction.spectrogram.spectrogramPatch -->
+  <string name="morphe_music_spectrogram_title">สเปกโตรแกรม</string>
+  <string name="morphe_music_spectrogram_summary">เพิ่มปุ่มในแถบด้านบนของเครื่องเล่นที่แสดงสเปกโตรแกรมสดของเพลง</string>
+  <string name="morphe_music_spectrogram_settings">การตั้งค่า</string>
+  <string name="morphe_music_spectrogram_now">ตอนนี้</string>
+  <string name="morphe_music_spectrogram_waiting">เล่นเพลงเพื่อดูที่นี่</string>
+  <string name="morphe_music_spectrogram_colors">สี</string>
+  <string name="morphe_music_spectrogram_colors_fire">ไฟ</string>
+  <string name="morphe_music_spectrogram_colors_gray">สีเทา</string>
+  <string name="morphe_music_spectrogram_colors_blue_yellow">น้ำเงิน-เหลือง</string>
+  <string name="morphe_music_spectrogram_spacing">ระยะห่างโทน</string>
+  <string name="morphe_music_spectrogram_spacing_musical">ตามดนตรี</string>
+  <string name="morphe_music_spectrogram_spacing_even">เท่ากัน</string>
+  <string name="morphe_music_spectrogram_quality">คุณภาพ</string>
+  <string name="morphe_music_spectrogram_quality_low">ต่ำ</string>
+  <string name="morphe_music_spectrogram_quality_medium">กลาง</string>
+  <string name="morphe_music_spectrogram_quality_high">สูง</string>
+  <string name="morphe_music_spectrogram_quality_maximum">สูงสุด</string>
+  <string name="morphe_music_spectrogram_quiet">เสียงเบา: %s</string>
+  <string name="morphe_music_spectrogram_quiet_hidden">ซ่อนแล้ว</string>
+  <string name="morphe_music_spectrogram_quiet_normal">ปกติ</string>
+  <string name="morphe_music_spectrogram_quiet_boosted">เพิ่มความดัง</string>
+  <string name="morphe_music_spectrogram_sync">ซิงค์: %s ms</string>
 </resources>

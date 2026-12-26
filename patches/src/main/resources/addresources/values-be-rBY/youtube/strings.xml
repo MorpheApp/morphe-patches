@@ -627,6 +627,8 @@ Second \"item\" text"</string>
   <string name="morphe_volume_boost_title">Павелічэнне гучнасці</string>
   <string name="morphe_volume_boost_summary">Свайп уверх за максімальны узровень гучнасці павышае яго, што можа выклікаць іскажэнне гучнага аўдыё</string>
   <!-- layout.animations.forceAnimationsPatch -->
+  <string name="morphe_animate_search_cursor_title">Анімаваць курсор панэлі пошуку</string>
+  <string name="morphe_animate_search_cursor_summary">Курсор плаўна рухаецца пры набіранні і згасае замест мігання</string>
   <string name="morphe_force_animations_title">Прымусавыя анімацыі</string>
   <string name="morphe_force_animations_entry_default">Звычайны</string>
   <string name="morphe_force_animations_entry_always_on">Заўсёды ўключана</string>
@@ -744,6 +746,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_glass_bottom_margin_summary">Наладзіце адлегласць паміж шклом панэлі навігацыі і ніжняй часткай экрана або сістэмнай навігацыяй</string>
   <string name="morphe_navigation_bar_glass_edge_title">Края шклянай панэлі навігацыі</string>
   <string name="morphe_navigation_bar_glass_edge_summary">Малюе святловы край вакол шклянай панэлі навігацыі</string>
+  <string name="morphe_navigation_bar_glass_edge_match_player_title">Супадаць з краем элементаў кіравання плэерам</string>
+  <string name="morphe_navigation_bar_glass_edge_match_player_summary">Малюе край вакол шклянай панэлі навігацыі такой жа тонкай роўнай лініяй, як вакол шклянага кіравання плэерам</string>
   <string name="morphe_navigation_bar_glass_opacity_summary">Рэгулюе ўзровень празрыстасці шклянай панэлі навігацыі (0 — празрысты, 100 — непразрысты)</string>
   <string name="morphe_navigation_bar_glass_round_title">Шкляная панэль навігацыі з закругленнем</string>
   <string name="morphe_navigation_bar_glass_round_summary">Надае шклянай панэлі навігацыі закругленыя канцы замест кутоў, як у шкляным мініплэеры</string>
@@ -760,7 +764,6 @@ Second \"item\" text"</string>
   <string name="morphe_show_downloads_button_title">Паказваць кнопку \"Загрузкі\"</string>
   <string name="morphe_show_history_button_title">Паказваць кнопку \"Гісторыя\"</string>
   <string name="morphe_show_search_button_title">Паказаць кнопку пошуку</string>
-  <string name="morphe_show_settings_button_type_summary">Калі ўключана, паціск адкрывае налады Morphe, а доўгі паціск — налады YouTube; выключыце, каб памяняць іх месцамі</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">Паказваць кнопку \"Глядзець пазней\"</string>
   <string name="morphe_swap_create_with_notifications_button_title">Замяніць кнопку \"Стварыць\" кнопкай \"Апавешчэнні\"</string>
@@ -770,10 +773,10 @@ Second \"item\" text"</string>
   <string name="morphe_you_button_account_switcher_title">Гарылька для пераключэння ўлікаў</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">Зацісніце кнопку \"Вы\", каб адкрыць пераключальнік улікаў</string>
-  <string name="morphe_hide_account_picture_title">Схаваць выяву ўліковага запісу</string>
-  <string name="morphe_hide_account_picture_summary">Замяняе вашу выяву профілю ў ўкладцы \"Вы\" агульнай іконкай уліковага запісу</string>
-  <string name="morphe_hide_account_picture_as_library_title">Паказваць ўкладку як \"Бібліятэка\"</string>
-  <string name="morphe_hide_account_picture_as_library_summary">Замяняе вашу выяву профілю ў ўкладцы \"Вы\" іконкай відэабібліятэкі і называе ўкладку \"Бібліятэка\"</string>
+  <string name="morphe_you_tab_icon_title">Значок укладкі «Вы»</string>
+  <string name="morphe_you_tab_icon_entry_account_picture">Малюнак уліковага запісу</string>
+  <string name="morphe_you_tab_icon_entry_generic">Універсальны значок уліковага запісу</string>
+  <string name="morphe_you_tab_icon_entry_library">Значок відэабібліятэкі, укладка называецца «Бібліятэка»</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Кнопкі накладання</string>
   <string name="morphe_overlay_buttons_screen_summary">Выберыце, якія кнопкі будуць адлюстроўвацца поверх відэапрайгравальніка</string>
@@ -1169,8 +1172,6 @@ Second \"item\" text"</string>
   <string name="morphe_dearrow_titles_search_title">Вынікі пошуку</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">Укладка \"Падпіскі\"</string>
-  <string name="morphe_dearrow_unblur_thumbnails_title">Паказваць неразмытыя мініятуры</string>
-  <string name="morphe_dearrow_unblur_thumbnails_summary">Таксама замяняе мініятуры, якія YouTube размывае як känтрычнага характару, каб яны не былі размытымі</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">Паказваць кнопку DeArrow</string>
   <string name="morphe_dearrow_vote_button_summary">Дадае кнопку ў верхнюю частку відэаплэера для галасавання за загалоўкі і мініятуры DeArrow або для падачы новых</string>
@@ -1296,8 +1297,10 @@ Second \"item\" text"</string>
   <string name="morphe_bypass_ambient_mode_restrictions_title">Абісці абмежаванні атмасфернага рэжыму</string>
   <string name="morphe_bypass_ambient_mode_restrictions_summary">Дазваляе рэжыму Ambient заставацца актыўным у рэжыме эканоміі зарада</string>
   <string name="morphe_disable_ambient_mode_title">Адключаць атмасферны рэжым</string>
-  <string name="morphe_disable_ambient_mode_ai_hint">Святленне колераў відэа вакол плэера ў цёмным рэжыме</string>
-  <string name="morphe_disable_fullscreen_ambient_mode_title">Адключаць рэжым Ambient у паўнаэкранным рэжыме</string>
+  <string name="morphe_disable_ambient_mode_where_ai_hint">Свячэнне колераў відэа вакол плэера ў цёмным рэжыме</string>
+  <string name="morphe_disable_ambient_mode_where_entry_never">Ніколі</string>
+  <string name="morphe_disable_ambient_mode_where_entry_fullscreen">У поўнаэкранным рэжыме</string>
+  <string name="morphe_disable_ambient_mode_where_entry_always">Заўсёды</string>
   <string name="morphe_enhanced_ambient_mode_title">Палепшаны рэжым Ambient</string>
   <string name="morphe_enhanced_ambient_mode_summary">Падсвечвае ўсю старонку прагляду і чорныя палосы колерам відэа замест рэжыму Ambient</string>
   <string name="morphe_enhanced_ambient_mode_battery_saving_title">Эканомія зарада</string>
@@ -1343,6 +1346,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_account_menu_badges_title">Схаваць значкі</string>
   <string name="morphe_hide_account_menu_downloads_title">Схаваць загрузкі</string>
   <string name="morphe_hide_account_menu_filter_strings_title">Фільтр ніжняга меню \"Бібліятэка / Вы\"</string>
+  <string name="morphe_filter_names_add_text_hint">Частка назвы для схавання</string>
   <string name="morphe_filter_names_discovered_hint">Элементы з\'яўляюцца тут пасля таго, як яны былі паказаны ў праграме</string>
   <string name="morphe_hide_account_menu_filter_strings_summary">Элементы ніжняга меню \"Бібліятэка / Вы\", якія трэба схаваць</string>
   <string name="morphe_hide_account_menu_liked_videos_title">Схаваць \"Відэа, якія спадабаліся\"</string>
@@ -1431,10 +1435,11 @@ Second \"item\" text"</string>
           This button usually appears when searching for a YouTube creator. -->
   <string name="morphe_hide_show_more_button_title">Схаваць кнопку \"Паказаць больш\"</string>
   <string name="morphe_hide_show_more_button_summary">Схаваць кнопку разгарнуць пад відэа ў выніках пошуку</string>
-  <string name="morphe_hide_subscribed_channels_bar_title">Схаваць панэль падпісаных каналаў</string>
-  <string name="morphe_hide_subscribed_channels_bar_ai_hint">Выдаліце гарызантальны радок аватараў каналаў у верхняй частцы раздзела \"Падпіскі\"</string>
-  <string name="morphe_hide_subscribed_channels_bar_names_title">Схаваць назвы каналаў, на якія вы падпісаны</string>
-  <string name="morphe_hide_subscribed_channels_bar_names_summary">Схаваць назвы каналаў у панэлі падпісак</string>
+  <string name="morphe_subscribed_channels_bar_title">Панэль падпісаных каналаў</string>
+  <string name="morphe_subscribed_channels_bar_ai_hint">Выдаляе гарызантальны радок аватарак каналаў уверсе раздзела «Падпіскі»</string>
+  <string name="morphe_subscribed_channels_bar_entry_show">Паказаць</string>
+  <string name="morphe_subscribed_channels_bar_entry_hide_names">Схаваць назвы каналаў</string>
+  <string name="morphe_subscribed_channels_bar_entry_hide">Схаваць</string>
   <string name="morphe_hide_subscribers_community_guidelines_title">Схаваць правілы супольнасці для падпісчыкаў</string>
   <string name="morphe_hide_surveys_title">Схаваць апытанні</string>
   <string name="morphe_hide_surveys_summary">Схаваць апытанні і падказкі аб дакладнасці рэкамендацый стужкі</string>
@@ -1516,6 +1521,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_comments_preview_comment_cards_title">Схаваць карткі папярэдняга прагляду каментараў</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Схаваць карткі, якія пракручваюцца, і індыкатар старонкі, якія wyświetліваюцца на кнопцы каментараў</string>
   <string name="morphe_hide_comments_section_title">Схаваць раздзел каментараў</string>
+  <string name="morphe_hide_comments_section_in_player_title">Схаваць раздзел каментарыяў у плэеры</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Схаваць раздзел каментарыяў у стужцы галоўнай старонкі</string>
   <string name="morphe_hide_comments_topics_title">Схаваць \"Тэмы\"</string>
   <string name="morphe_hide_comments_topics_summary">Схаваць опцыю \"Тэмы\" ў панэлі фільтраў і папярэдні прагляд каментарыяў па тэмах пад відэа</string>
@@ -1691,7 +1697,11 @@ Second \"item\" text"</string>
   <string name="morphe_post_buttons_screen_summary">Выберыце размяшчэнне кнопак пад пастамі супольнасці і тое, якія кнопкі трэба схаваць</string>
   <string name="morphe_hide_post_comments_preview_title">Схаваць папярэдні прагляд каментарыяў</string>
   <string name="morphe_hide_post_comments_preview_summary">Хавае папярэдні прагляд каментарыяў пад пастамі</string>
-  <string name="morphe_hide_post_dislike_button_summary">Пры выкарыстанні прымусовай раскладкі месца для кнопкі застаецца</string>
+  <string name="morphe_post_like_dislike_buttons_title">Кнопкі «Падабаецца» і «Не падабаецца»</string>
+  <string name="morphe_post_like_dislike_buttons_summary">Калі схавана толькі «Не падабаецца», пры прымусовым макеце яго месца застаецца пустым</string>
+  <string name="morphe_post_like_dislike_buttons_entry_show">Паказаць</string>
+  <string name="morphe_post_like_dislike_buttons_entry_hide_dislike">Схаваць «Не падабаецца»</string>
+  <string name="morphe_post_like_dislike_buttons_entry_hide">Схаваць абедзве</string>
   <string name="morphe_hide_post_share_button_summary">Кнопка спампоўкі выяваў паста малюецца побач з кнопкай \"Падзяліцца\", таму яна таксама хаваецца</string>
   <string name="morphe_post_buttons_layout_title">Раскладка кнопак паста</string>
   <string name="morphe_post_buttons_layout_entry_1">Сервер</string>
@@ -1768,6 +1778,7 @@ Second \"item\" text"</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Адключаць пастаўленне лайка па двайным націсканні</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Адхіліць гарызантальнае прагартванне</string>
+  <string name="morphe_disable_shorts_swiping_title">Адключыць гартанне</string>
   <string name="morphe_disable_shorts_vertical_swiping_title">Адключаць вертыкальны свайпінг</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Схаваць подпісы кнопак дзеянняў</string>
   <string name="morphe_hide_shorts_ai_button_title">Схаваць кнопку AI</string>
@@ -1776,6 +1787,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_shorts_effect_button_title">Схаваць кнопку \"Эфект\"</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Схаваць надпіс спасылкі на відэа</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Выдаліце звязаную кнопэльную спасылку на поўнаметражны кліп над назвай Shorts</string>
+  <string name="morphe_hide_shorts_gemini_button_title">Схаваць кнопку Gemini</string>
   <string name="morphe_hide_shorts_gesture_hints_title">Схаваць падказкі па жэстах</string>
   <string name="morphe_hide_shorts_green_screen_button_title">Схаваць кнопку \"Зялёны экран\"</string>
   <string name="morphe_hide_shorts_hashtag_button_title">Схаваць кнопку \"Хэштэг\"</string>
@@ -1969,6 +1981,7 @@ Second \"item\" text"</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">У паўторах прамых трансляцый і прэм\'ераў часовыя каментары таксама паказваюцца разам з чатам</string>
   <string name="morphe_niconico_comments_translate_title">Перакласці каментарыі</string>
   <string name="morphe_niconico_comments_translate_summary">Перакладае каментары на замежных мовах перад іх паказам на экране</string>
+  <string name="morphe_niconico_comments_translate_color_title">Колер перакладзенага тэксту</string>
   <string name="morphe_niconico_comments_translation_title">Пераклад</string>
   <string name="morphe_niconico_comments_travel_duration_title">Час руху</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Колькі секунд патрабуецца каментарам, каб перасекчы экран. Меншыя значэнні робяць рух хутчэйшым</string>
@@ -2035,6 +2048,8 @@ Second \"item\" text"</string>
   <string name="morphe_player_icon_style_entry_regular">Тонкая</string>
   <string name="morphe_player_icon_style_entry_bold">Тоўстая</string>
   <string name="morphe_player_icon_style_entry_custom">Карыстальніцкае</string>
+  <string name="morphe_tint_player_icons_title">Выкарыстоўваць колер тэмы для значкоў плэера</string>
+  <string name="morphe_tint_player_icons_summary">Кнопкі плэера выкарыстоўваюць колер тэксту і значкоў тэмы замест белага. Колеры, якія занадта цёмныя для бачнасці на фоне відэа, не выкарыстоўваюцца</string>
   <!-- layout.player.overlay.customPlayerOverlayOpacityPatch -->
   <string name="morphe_player_overlay_opacity_title">Празрыстасць накладання прайгравальніка</string>
   <!-- layout.player.playlistpanel.fullscreenPlaylistPanelPatch -->
@@ -2058,8 +2073,11 @@ Second \"item\" text"</string>
   <string name="morphe_ryd_feed_counts_position_entry_1">Побач з колькасцю праглядаў</string>
   <string name="morphe_ryd_feed_counts_position_entry_2">Пасрэдзіна справа</string>
   <string name="morphe_ryd_feed_counts_position_entry_3">Зверху злева</string>
-  <string name="morphe_ryd_feed_like_count_title">Паказваць колькасць лайкаў на мініятурах стужкі</string>
-  <string name="morphe_ryd_feed_like_ratio_title">Паказваць працэнт лайкаў на мініятурах стужкі</string>
+  <string name="morphe_ryd_feed_likes_title">Лайкі на мініяцюрах стужкі</string>
+  <string name="morphe_ryd_feed_likes_entry_off">Выкл.</string>
+  <string name="morphe_ryd_feed_likes_entry_count">Колькасць лайкаў</string>
+  <string name="morphe_ryd_feed_likes_entry_percentage">Працэнт лайкаў</string>
+  <string name="morphe_ryd_feed_likes_entry_both">Колькасць і працэнт лайкаў</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Непадабаюцца</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2181,12 +2199,13 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_your_videos">Вашы відэа</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_hide_status_bar_title">Схаваць панэль стану</string>
-  <string name="morphe_hide_status_bar_ai_hint">Схавайце сістэмную панэль зверху з гадзіннікам, bateria і апавяшчэннямі</string>
-  <string name="morphe_hide_status_bar_summary">Хавае панэль стану сістэмы. Правядзіце пальцам уніз ад верхняга краю, каб паказаць яе на момант</string>
+  <string name="morphe_hide_status_bar_mode_ai_hint">Схаваць сістэмную панэль уверсе з гадзіннікам, акумулятарам і апавяшчэннямі</string>
+  <string name="morphe_hide_status_bar_mode_summary">Правядзіце пальцам уніз ад верхняга краю, каб на імгненне паказаць панэль стану. Рэжым «стол» — гэта калі прылада напалову складзеная, відэа на верхняй палове, а элементы кіравання — на ніжняй.</string>
+  <string name="morphe_hide_status_bar_mode_entry_never">Ніколі</string>
+  <string name="morphe_hide_status_bar_mode_entry_tabletop">У рэжыме «стол»</string>
+  <string name="morphe_hide_status_bar_mode_entry_always">Заўсёды</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">Трымаць плеер ніжэй вырэзу дысплея</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">Пераносіць пратрактны відэаплеер ніжэй вырэзу дысплея, калі панэль стану схавана, пакідаючы пустую палосу зверху. Выключайце гэтую функцыю, каб відэа запаўняла экран за вырэзам</string>
-  <string name="morphe_hide_status_bar_tabletop_title">Схаваць панэль стану ў настольным рэжыме</string>
-  <string name="morphe_hide_status_bar_tabletop_summary">Схаваць сістэмную панэль стану пры праглядзе відэа ў настольным рэжыме паловай складзенай прылады, калі відэа знаходзіцца ў верхняй палове, а элементы кіравання прайграваннем — у ніжняй</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Уключыць градыянтны экран загрузкі</string>
   <string name="morphe_gradient_loading_screen_summary">Паказвае градыентны фон на экране загрузкі замест аднатонавага колеру</string>
@@ -2319,6 +2338,16 @@ Second \"item\" text"</string>
   <string name="morphe_external_browser_summary">Адкрываць спасылкі ў знешнім браўзеры замест убудаванага браўзера праграмы</string>
   <!-- misc.links.openSharedLinksPatch -->
   <string name="morphe_open_shared_links_no_link">У паділеным тэксце няма спасылкі на YouTube</string>
+  <!-- misc.litho.filter.lithoThreadLimitPatch -->
+  <string name="morphe_disable_litho_thread_limit_title">Адключыць ліміт патокаў Litho</string>
+  <string name="morphe_disable_litho_thread_limit_summary">Дазваляе дадатку падрыхтоўваць некалькі кампанентаў макета адначасова, а не па адным, што можа паскорыць загрузку старонак</string>
+  <string name="morphe_disable_litho_thread_limit_user_dialog_message">"Morphe абмяжоўвае Litho, рэндэрар макета дадатку, 1 патокам, каб прадухіліць праблемы з макетам.
+
+Адключэнне ліміту можа прывесці да:
+• Некаторыя раздзелы ўкладкі «Вы», напрыклад «Гісторыя» і «Плэй-лісты», могуць знікаць
+• Кампаненты, схаваныя толькі ў некаторых укладках, часам паказваюцца або схаваны не ў той укладцы
+
+Калі вы заўважылі гэтыя праблемы, выключыце гэтую наладу."</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">Прымусовы RenderNext</string>
   <string name="morphe_force_rendernext_summary">Малюе кампаненты інтэрфейсу з RenderNext, новым рэндэрарм праграмы. Кампаненты, схаваныя Morphe, усё яшчэ малююцца з дапамогай Litho</string>
@@ -2550,16 +2579,20 @@ Second \"item\" text"</string>
   <string name="morphe_playback_buffer_size_entry_medium">Срэдні</string>
   <string name="morphe_playback_buffer_size_entry_maximum">Максімальны</string>
   <!-- video.codecs.disableVideoCodecsPatch -->
-  <string name="morphe_disable_hdr_video_title">Адключаць HDR-відэа</string>
-  <string name="morphe_disable_hdr_video_ai_hint">HDR-відэа выглядае занадта яркім, блеклым або колеры выглядаюць няправільна</string>
-  <string name="morphe_force_hdr_video_title">Прымусіць HDR-відэа</string>
-  <string name="morphe_force_hdr_video_summary">Прымушае праграму разглядаць гэтую прыладу як такую, што падтрымлівае HDR</string>
-  <string name="morphe_force_hdr_video_user_dialog_message">"Выкарыстоўвайце гэта, калі дэкадаванне HDR працуе, але YouTube не прапануе HDR, як у некаторых прылад HyperOS, якія схавалі HLG.
+  <string name="morphe_hdr_video_title">Відэа HDR</string>
+  <string name="morphe_hdr_video_ai_hint">Відэа HDR выглядае занадта яркім, выцвілым або колеры няправільныя</string>
+  <string name="morphe_hdr_video_entry_default">Звычайны</string>
+  <string name="morphe_hdr_video_entry_disable">Адключыць</string>
+  <string name="morphe_hdr_video_entry_force">Прымусова</string>
+  <string name="morphe_hdr_video_user_dialog_message">"Адключыць
+• Відэа прайгрываюцца без HDR
 
-Абмежаванні:
-• Колеры могуць выглядаць няправільна, калі дысплей насамрэч не можа паказваць HDR
-• Відэа можа не прайгравацца, калі дэкодар не можа апрацаваць HDR
-• HDR усё яшчэ залежыць ад кліента, які імітуе відэапатокі"</string>
+Прымусова
+• Праграма лічыць гэтую прыладу здольнай да HDR
+• Выкарыстоўвайце, калі дэкадаванне HDR працуе, але YouTube не прапануе HDR, напрыклад, на некаторых прыладах HyperOS, якія хаваюць HLG
+• Колеры могуць выглядаць няправільна, калі экран не можа сапраўды паказваць HDR
+• Прайграванне можа не працаваць, калі дэкодар не можа апрацоўваць HDR
+• HDR па-ранейшаму залежыць ад кліента падмены відэапатокаў"</string>
   <string name="morphe_video_codec_title">Відэакадэк</string>
   <string name="morphe_video_codec_ai_hint">Выбірайце больш лёгкі фармат відэа, каб заэканоміць зарад батарэі і памяншыць нагрэў</string>
   <string name="morphe_video_codec_entry_default">Звычайны</string>
@@ -2662,6 +2695,7 @@ AVC (H.264)
 Аўтаматычны запіс неабавязковы. Ён спыняецца ў рэжыме інкогніта або пры змене ўліковага запісу"</string>
   <string name="morphe_series_tracker_follow_unavailable">Не ўдалося загрузіць эпізоды. Вы можаце захаваць плэйліст як закладку</string>
   <string name="morphe_series_tracker_followed">Серыялы, за якімі сочыце</string>
+  <string name="morphe_series_tracker_hide_episode">Схаваць эпізод у гэтай серыі</string>
   <string name="morphe_series_tracker_hide_watched">Схаваць праглядзенае</string>
   <string name="morphe_series_tracker_identity_unavailable">Адсочванне немагчыма ўключыць у рэжыме інкогніто або да таго, як YouTube загрузіць бягучы стан уліковага запісу. Вярніцеся на галоўную старонку і паспрабуйце зноў. Уваход у сістэму не патрабуецца</string>
   <string name="morphe_series_tracker_marked">Эпізоды пазначаны як праглядзеныя</string>
@@ -2692,12 +2726,15 @@ AVC (H.264)
   <string name="morphe_series_tracker_recovery_duplicate">Гэты эпізод цяпер з\'яўляецца больш за адзін раз. Выберыце, з якога працягнуць</string>
   <string name="morphe_series_tracker_recovery_missing">Ваш захаваны эпізод больш няма ў гэтым плэйлісце. Ваша захаваная пазіцыя захавана</string>
   <string name="morphe_series_tracker_removed">Серыял выдалены</string>
+  <string name="morphe_series_tracker_restore_all_episodes">Вярнуць усе схаваныя эпізоды</string>
+  <string name="morphe_series_tracker_restore_episode">Вярнуць схаваны эпізод</string>
   <string name="morphe_series_tracker_resume_at">Працягнуць на %s</string>
   <string name="morphe_series_tracker_reverse_order">Змяніць парадак плэйліста на адваротны</string>
   <string name="morphe_series_tracker_saved_position">Захаванае відэа · %s</string>
   <string name="morphe_series_tracker_search_series">Пошук серыялаў</string>
   <string name="morphe_series_tracker_show_button_title">Паказаць кнопку трэкера серыялаў</string>
   <string name="morphe_series_tracker_show_button_summary">Дадае кнопку ў прагравач, каб сачыць за серыяламі або адкрыць серію бягучага відэа</string>
+  <string name="morphe_series_tracker_show_hidden_episodes">Паказаць схаваныя эпізоды</string>
   <string name="morphe_series_tracker_show_navigation_button_title">Паказваць \"Серыялы\" ў панэлі навігацыі</string>
   <string name="morphe_series_tracker_start_here">Пачніце тут</string>
   <string name="morphe_series_tracker_start_saved">Пункт пачатку захаваны</string>

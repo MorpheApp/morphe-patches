@@ -138,24 +138,16 @@ public class SeekBarPreference extends Preference {
 
         Context context = getContext();
 
-        TypedValue tv = new TypedValue();
-        context.getTheme().resolveAttribute(android.R.attr.colorAccent, tv, true);
-        int colorAccent = tv.data;
-
         int[] pending = {config.setting.get()};
         View header = createDialogHeader(context);
 
         TextView currentLabel = new TextView(context);
         currentLabel.setGravity(Gravity.CENTER);
-        currentLabel.setTextColor(colorAccent);
+        currentLabel.setTextColor(getAccentColor(context));
         currentLabel.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
         updateLabel(currentLabel, pending[0], config);
 
-        SeekBar seekBar = new SeekBar(context);
-        seekBar.setMax((config.max - config.min) / config.step);
-        seekBar.setProgress(valueToProgress(config, pending[0]));
-        seekBar.setProgressTintList(ColorStateList.valueOf(colorAccent));
-        seekBar.setThumbTintList(ColorStateList.valueOf(colorAccent));
+        SeekBar seekBar = createSlider(context, config, pending[0]);
         seekBar.setOnSeekBarChangeListener((SliderMoved) (bar, progress, fromUser) -> {
             pending[0] = progressToValue(config, progress);
             updateLabel(currentLabel, pending[0], config);
@@ -243,6 +235,25 @@ public class SeekBarPreference extends Preference {
                 })
                 .keepOpenOnNeutralClick()
                 .show();
+    }
+
+    /**
+     * Creates a slider for the range of a setting, in the accent color of the settings.
+     */
+    public static SeekBar createSlider(Context context, SeekBarConfig config, int value) {
+        ColorStateList accentColor = ColorStateList.valueOf(getAccentColor(context));
+        SeekBar slider = new SeekBar(context);
+        slider.setMax((config.max - config.min) / config.step);
+        slider.setProgress(valueToProgress(config, value));
+        slider.setProgressTintList(accentColor);
+        slider.setThumbTintList(accentColor);
+        return slider;
+    }
+
+    static int getAccentColor(Context context) {
+        TypedValue value = new TypedValue();
+        context.getTheme().resolveAttribute(android.R.attr.colorAccent, value, true);
+        return value.data;
     }
 
     private static void updateLabel(TextView label, int value, SeekBarConfig config) {

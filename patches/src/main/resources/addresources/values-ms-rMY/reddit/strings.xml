@@ -712,6 +712,20 @@ Ini tidak boleh dimatikan dalam apl. Hanya pembersihan data apl yang boleh memba
   <string name="morphe_app_icon_choose_title">Pilih ikon aplikasi</string>
   <string name="morphe_app_icon_default">Lalai</string>
   <string name="morphe_app_icon_unknown">Tidak diketahui</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">Sari kata auto</string>
+  <string name="morphe_auto_captions_summary">Memaparkan sari kata pada video yang tiada sari kata. Telefon anda menjananya, jadi bunyi tidak dihantar ke mana-mana. Memerlukan Android 13 atau lebih baharu. Reddit meminta kebenaran mikrofon, tetapi hanya bunyi video yang digunakan</string>
+  <string name="morphe_auto_captions_ai_hint">Sari kata untuk video, ucapan kepada teks, tonton tanpa bunyi, masalah pendengaran</string>
+  <string name="morphe_auto_captions_engine_title">Enjin sari kata</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">Butang CC pada video</string>
+  <string name="morphe_auto_captions_button_summary">Ketik CC pada video untuk menyembunyikan atau menunjukkan sari kata</string>
+  <string name="morphe_auto_captions_button_show">Tunjukkan sari kata</string>
+  <string name="morphe_auto_captions_button_hide">Sembunyikan sari kata</string>
+  <string name="morphe_auto_captions_downloading">Memuat turun model sari kata…</string>
+  <string name="morphe_auto_captions_nano_unavailable">Gemini Nano tidak tersedia pada telefon ini. Menggunakan Android</string>
+  <string name="morphe_auto_captions_unavailable">Sari kata tidak tersedia pada telefon ini</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Nyahaktifkan segar semula automatik feed utama</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Kembali ke aplikasi selepas sekian lama tidak lagi memuat semula feed utama dan mengalihkannya ke bahagian atas. Tarik untuk segar semula masih berfungsi</string>

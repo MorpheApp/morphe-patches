@@ -314,6 +314,66 @@
         <item>ZH</item>
         <item>YUE</item>
     </string-array>
+    <string-array name="morphe_music_lyrics_text_color_entries">
+        <item>@string/morphe_settings_name_default_item</item>
+        <item>@string/morphe_music_lyrics_text_color_auto</item>
+        <item>@string/morphe_music_lyrics_text_color_preset_1</item>
+        <item>@string/morphe_music_lyrics_text_color_preset_2</item>
+        <item>@string/morphe_music_lyrics_text_color_preset_3</item>
+        <item>@string/morphe_music_lyrics_text_color_preset_4</item>
+        <item>@string/morphe_music_lyrics_text_color_preset_5</item>
+        <item>@string/morphe_music_lyrics_text_color_preset_6</item>
+        <item>@string/morphe_music_lyrics_text_color_preset_7</item>
+        <item>@string/morphe_settings_name_custom_item</item>
+    </string-array>
+    <string-array name="morphe_music_lyrics_text_color_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+        <item>9</item>
+        <item>-1</item>
+    </string-array>
+    <string-array name="morphe_music_lyrics_bg_color_entries">
+        <item>@string/morphe_music_lyrics_text_color_auto</item>
+        <item>@string/morphe_music_lyrics_bg_color_preset_1</item>
+        <item>@string/morphe_music_lyrics_bg_color_preset_2</item>
+        <item>@string/morphe_music_lyrics_bg_color_preset_3</item>
+        <item>@string/morphe_theme_color_dark_entry_12</item>
+        <item>@string/morphe_music_lyrics_text_color_preset_7</item>
+        <item>@string/morphe_music_lyrics_bg_color_preset_6</item>
+        <item>@string/morphe_settings_name_custom_item</item>
+    </string-array>
+    <string-array name="morphe_music_lyrics_bg_color_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>-1</item>
+    </string-array>
+    <string-array name="morphe_music_lyrics_bg_style_entries">
+        <item>@string/morphe_music_lyrics_panel_bg_default</item>
+        <item>@string/morphe_music_lyrics_panel_bg_dynamic</item>
+        <item>@string/morphe_music_lyrics_share_bg_cover</item>
+        <item>@string/morphe_music_lyrics_share_bg_color</item>
+        <item>@string/morphe_music_lyrics_share_bg_photo</item>
+        <item>@string/morphe_music_lyrics_panel_bg_animated_artwork</item>
+    </string-array>
+    <string-array name="morphe_music_lyrics_bg_style_entry_values">
+        <item>default</item>
+        <item>blur</item>
+        <item>cover</item>
+        <item>color</item>
+        <item>photo</item>
+        <item>animated_artwork</item>
+    </string-array>
     <string-array name="morphe_music_lyrics_alignment_mode_entries">
         <item>@string/morphe_music_lyrics_alignment_default</item>
         <item>@string/morphe_music_lyrics_alignment_same_side</item>
@@ -415,6 +475,35 @@
         <item>CUSTOM</item>
     </string-array>
 
+    <!-- interaction.casting.castingPatch -->
+    <string-array name="morphe_music_casting_track_change_entry_values">
+        <item>QUEUE</item>
+        <item>LOAD</item>
+        <item>CONTINUOUS</item>
+    </string-array>
+    <string-array name="morphe_music_casting_upnp_track_change_entries">
+        <item>@string/morphe_music_casting_track_change_entry_queue</item>
+        <item>@string/morphe_music_casting_track_change_entry_load</item>
+        <item>@string/morphe_music_casting_upnp_track_change_entry_continuous</item>
+    </string-array>
+    <string-array name="morphe_music_casting_cast_track_change_entries">
+        <item>@string/morphe_music_casting_track_change_entry_queue</item>
+        <item>@string/morphe_music_casting_track_change_entry_load</item>
+        <item>@string/morphe_music_casting_cast_track_change_entry_continuous</item>
+    </string-array>
+    <string-array name="morphe_music_casting_track_start_correction_entries">
+        <item>@string/morphe_music_casting_track_start_correction_entry_0</item>
+        <item>@string/morphe_music_casting_track_start_correction_entry_250</item>
+        <item>@string/morphe_music_casting_track_start_correction_entry_500</item>
+        <item>@string/morphe_music_casting_track_start_correction_entry_1000</item>
+    </string-array>
+    <string-array name="morphe_music_casting_track_start_correction_entry_values">
+        <item>0</item>
+        <item>250</item>
+        <item>500</item>
+        <item>1000</item>
+    </string-array>
+
     <!-- interaction.downloads.smartDownloadsPatch -->
     <string-array name="morphe_music_smart_downloads_play_threshold_entries">
         <item>@string/morphe_music_smart_downloads_play_threshold_entry_3</item>
@@ -493,5 +582,53 @@
         <item>private</item>
         <item>unlisted</item>
         <item>public</item>
+    </string-array>
+
+    <!-- layout.uploaddate.showUploadDatePatch -->
+    <string-array name="morphe_music_upload_date_entries">
+        <item>@string/morphe_music_upload_date_entry_off</item>
+        <item>@string/morphe_music_upload_date_entry_relative</item>
+        <item>@string/morphe_music_upload_date_entry_exact</item>
+    </string-array>
+    <string-array name="morphe_music_upload_date_entry_values">
+        <item>OFF</item>
+        <item>RELATIVE</item>
+        <item>EXACT</item>
+    </string-array>
+
+    <!-- layout.miniplayer.changeMiniplayerColorPatch -->
+    <string-array name="morphe_music_miniplayer_color_entries">
+        <item>@string/morphe_music_miniplayer_color_entry_default</item>
+        <item>@string/morphe_music_miniplayer_color_entry_match_player</item>
+        <item>@string/morphe_music_custom_miniplayer_color_title</item>
+    </string-array>
+    <string-array name="morphe_music_miniplayer_color_entry_values">
+        <item>default</item>
+        <item>match_player</item>
+        <item>custom</item>
+    </string-array>
+
+    <!-- layout.lyrics.lyricsPatch -->
+    <string-array name="morphe_music_lyrics_scroll_animation_entries">
+        <item>@string/morphe_music_lyrics_scroll_animation_entry_simple</item>
+        <item>@string/morphe_music_lyrics_scroll_animation_entry_spring</item>
+        <item>@string/morphe_music_lyrics_scroll_animation_entry_relaxed</item>
+    </string-array>
+    <string-array name="morphe_music_lyrics_scroll_animation_entry_values">
+        <item>SIMPLE</item>
+        <item>SPRING</item>
+        <item>RELAXED</item>
+    </string-array>
+    <string-array name="morphe_music_lyrics_hidden_lines_entries">
+        <item>@string/morphe_music_lyrics_hidden_lines_entry_none</item>
+        <item>@string/morphe_music_lyrics_hidden_lines_entry_played</item>
+        <item>@string/morphe_music_lyrics_hidden_lines_entry_unplayed</item>
+        <item>@string/morphe_music_lyrics_hidden_lines_entry_both</item>
+    </string-array>
+    <string-array name="morphe_music_lyrics_hidden_lines_entry_values">
+        <item>NONE</item>
+        <item>PLAYED</item>
+        <item>UNPLAYED</item>
+        <item>PLAYED_AND_UNPLAYED</item>
     </string-array>
 </resources>

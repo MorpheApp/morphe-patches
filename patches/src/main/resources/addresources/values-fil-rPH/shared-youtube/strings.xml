@@ -258,9 +258,12 @@ Para mag-sign in, pindutin ang continue sa ibaba"</string>
   <string name="morphe_hide_notification_media_prev_next_summary">Itinatago ang mga pindutan ng Previous at Next sa media notification, lock screen, at mga kontrol ng headphone.</string>
   <string name="morphe_disable_notification_media_seekbar_title">I-disable ang seekbar</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Pinipigilan ang pag-drag sa seekbar sa lock screen at notification panel.</string>
-  <string name="morphe_seek_notification_media_prev_next_title">Maghanap gamit ang mga pindutan ng Nakaraan &amp; Susunod</string>
-  <string name="morphe_seek_notification_media_prev_next_ai_hint">Gawing skip forward at back ang mga button sa notification at lock screen sa halip na magpalit ng mga track</string>
-  <string name="morphe_seek_notification_media_prev_next_summary">Binabago ang kontrol para sa media notification, lock screen, at headphone upang maghanap sa halip na baguhin ang video</string>
+  <string name="morphe_notification_media_prev_next_title">Mga button na Previous &amp; Next</string>
+  <string name="morphe_notification_media_prev_next_ai_hint">Gawing lumaktaw pasulong at paatras ang mga button sa notification at lock screen sa halip na magpalit ng track</string>
+  <string name="morphe_notification_media_prev_next_summary">Para sa media notification, lock screen, at mga kontrol ng headphone</string>
+  <string name="morphe_notification_media_prev_next_entry_change_video">Magpalit ng video</string>
+  <string name="morphe_notification_media_prev_next_entry_seek">I-rewind at i-fast-forward</string>
+  <string name="morphe_notification_media_prev_next_entry_hide">Itago</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Haba ng Rewind</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Segundo upang mag-rewind gamit ang pindutang Nakaraan</string>
   <string name="morphe_seek_notification_media_fast_forward_length_title">Haba ng Fast forward</string>
@@ -502,6 +505,10 @@ Ang ID ng video na iyong pinapanood ay ipinapadala sa Return YouTube Dislike API
   <string name="morphe_glass_category_title">Salamin</string>
   <string name="morphe_cancel">Kanselahin</string>
   <string name="morphe_comments_screen_summary">Pumili kung aling mga component ang lalabas sa comments section</string>
+  <string name="morphe_comment_translate_title">Isalin ang mga komento</string>
+  <string name="morphe_comment_translate_summary">Isinasalin ang mga komento kapag nasa screen na ang mga ito</string>
+  <string name="morphe_comment_translate_style_title">Estilo ng pagsasalin</string>
+  <string name="morphe_comment_translate_style_original_and_translated">Orihinal (isinalin)</string>
   <string name="morphe_copy_code">Kopyahin ang code</string>
   <string name="morphe_corner_radius_title">Radius ng kanto</string>
   <string name="morphe_do_not_show_again">Huwag nang ipakita muli</string>
@@ -542,7 +549,9 @@ Ang ID ng video na iyong pinapanood ay ipinapadala sa Return YouTube Dislike API
   <string name="morphe_private_user_id_title">Ang iyong private user ID</string>
   <string name="morphe_rename">Palitan ang pangalan</string>
   <string name="morphe_show_settings_button_title">Ipakita ang button na Settings</string>
-  <string name="morphe_show_settings_button_type_title">Aksyon ng button ng Mga Setting</string>
+  <string name="morphe_settings_button_entry_off">Naka-off</string>
+  <string name="morphe_settings_button_entry_morphe">Ang pag-tap ay nagbubukas ng mga setting ng Morphe, ang pagpindot nang matagal ay nagbubukas ng mga setting ng app</string>
+  <string name="morphe_settings_button_entry_app">Ang pag-tap ay nagbubukas ng mga setting ng app, ang pagpindot nang matagal ay nagbubukas ng mga setting ng Morphe</string>
   <string name="morphe_show_video_effect_menu_title">Ipakita ang menu ng Video effect</string>
   <string name="morphe_submit">Isumite</string>
   <string name="morphe_time_adjustment_step_title">Hakbang sa pagsasaayos ng oras</string>

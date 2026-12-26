@@ -258,9 +258,12 @@ A bejelentkezéshez nyomja meg alul a folytatás gombot"</string>
   <string name="morphe_hide_notification_media_prev_next_summary">Elrejti az előző és következő gombokat a médiaértesítésben, a lezárási képernyőn és a fejhallgató-vezérlőkben</string>
   <string name="morphe_disable_notification_media_seekbar_title">Keresősáv letiltása</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Megakadályozza a keresősáv húzását a lezárási képernyőn és az értesítési panelen</string>
-  <string name="morphe_seek_notification_media_prev_next_title">Keresés Előző &amp; Következő gombokkal</string>
-  <string name="morphe_seek_notification_media_prev_next_ai_hint">Állítsa úgy, hogy az értesítési és a zárolt képernyő gombjai előre és hátra ugorjanak a számok helyett</string>
-  <string name="morphe_seek_notification_media_prev_next_summary">A médiaértesítés, a zárolási képernyő és a fejhallgató vezérlőit keresésre használja a videócsere helyett</string>
+  <string name="morphe_notification_media_prev_next_title">Előző &amp; Következő gombok</string>
+  <string name="morphe_notification_media_prev_next_ai_hint">Az értesítés és a zárolási képernyő gombjai előre- és visszaugorjanak a számok váltása helyett</string>
+  <string name="morphe_notification_media_prev_next_summary">A médiaértesítéshez, a zárolási képernyőhöz és a fejhallgató-vezérlőkhöz</string>
+  <string name="morphe_notification_media_prev_next_entry_change_video">Videók váltása</string>
+  <string name="morphe_notification_media_prev_next_entry_seek">Visszatekerés és előretekerés</string>
+  <string name="morphe_notification_media_prev_next_entry_hide">Elrejtés</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Visszatekerés hossza</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Másodpercek visszatekerése az Előző gombbal</string>
   <string name="morphe_seek_notification_media_fast_forward_length_title">Előretekerés hossza</string>
@@ -502,6 +505,10 @@ A megtekintett videó azonosítóját elküldjük a Return YouTube Dislike API-n
   <string name="morphe_glass_category_title">Üveg</string>
   <string name="morphe_cancel">Mégse</string>
   <string name="morphe_comments_screen_summary">Válaszd ki, mely elemek jelenjenek meg a megjegyzéseknél</string>
+  <string name="morphe_comment_translate_title">Hozzászólások fordítása</string>
+  <string name="morphe_comment_translate_summary">A hozzászólások fordítása, amint megjelennek a képernyőn</string>
+  <string name="morphe_comment_translate_style_title">Fordítási stílus</string>
+  <string name="morphe_comment_translate_style_original_and_translated">Eredeti (lefordítva)</string>
   <string name="morphe_copy_code">Kód másolása</string>
   <string name="morphe_corner_radius_title">Sarok sugár</string>
   <string name="morphe_do_not_show_again">Ne jelenjen meg többet</string>
@@ -542,7 +549,9 @@ A megtekintett videó azonosítóját elküldjük a Return YouTube Dislike API-n
   <string name="morphe_private_user_id_title">Az Ön privát felhasználói azonosítója</string>
   <string name="morphe_rename">Átnevezés</string>
   <string name="morphe_show_settings_button_title">Beállítások gomb megjelenítése</string>
-  <string name="morphe_show_settings_button_type_title">Beállítások gomb művelete</string>
+  <string name="morphe_settings_button_entry_off">Ki</string>
+  <string name="morphe_settings_button_entry_morphe">Koppintásra a Morphe-beállítások nyílnak meg, hosszú nyomásra az alkalmazás-beállítások</string>
+  <string name="morphe_settings_button_entry_app">Koppintásra az alkalmazás-beállítások nyílnak meg, hosszú nyomásra a Morphe-beállítások</string>
   <string name="morphe_show_video_effect_menu_title">Videó effekt menü megjelenítése</string>
   <string name="morphe_submit">Beküldés</string>
   <string name="morphe_time_adjustment_step_title">Időbeállítás lépése</string>

@@ -258,9 +258,12 @@ Um sich anzumelden, drücken Sie unten auf Weiter"</string>
   <string name="morphe_hide_notification_media_prev_next_summary">Blendet Zurück- und Weiter-Schaltflächen in Medienbenachrichtigung, Sperrbildschirm und Kopfhörersteuerung aus.</string>
   <string name="morphe_disable_notification_media_seekbar_title">Videofortschrittsbalken deaktivieren</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Verhindert das Verschieben der Fortschrittsleiste auf dem Sperrbildschirm und im Benachrichtigungsfeld.</string>
-  <string name="morphe_seek_notification_media_prev_next_title">Mit Vorherige- &amp; Nächste-Tasten spulen</string>
-  <string name="morphe_seek_notification_media_prev_next_ai_hint">Bewirkt, dass die Schaltflächen in der Benachrichtigungs- und Sperrbildschirmansicht vor- und zurückspringen, anstatt die Titel zu wechseln</string>
-  <string name="morphe_seek_notification_media_prev_next_summary">Ändert die Steuerung in Medienbenachrichtigung, Sperrbildschirm und Kopfhörern so, dass gespult statt das Video gewechselt wird</string>
+  <string name="morphe_notification_media_prev_next_title">Zurück- &amp; Weiter-Schaltflächen</string>
+  <string name="morphe_notification_media_prev_next_ai_hint">Die Schaltflächen in der Benachrichtigung und auf dem Sperrbildschirm zum Vor- und Zurückspringen verwenden, statt zum Wechseln der Titel</string>
+  <string name="morphe_notification_media_prev_next_summary">Für die Medienbenachrichtigung, den Sperrbildschirm und die Kopfhörersteuerung</string>
+  <string name="morphe_notification_media_prev_next_entry_change_video">Videos wechseln</string>
+  <string name="morphe_notification_media_prev_next_entry_seek">Zurückspulen und vorspulen</string>
+  <string name="morphe_notification_media_prev_next_entry_hide">Ausblenden</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Rückspullänge</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Sekunden zum Rückspulen mit der Vorherige-Taste</string>
   <string name="morphe_seek_notification_media_fast_forward_length_title">Vorspulänge</string>
@@ -502,6 +505,10 @@ Die ID des Videos, das du dir ansiehst, wird an die Return YouTube Dislike-API g
   <string name="morphe_glass_category_title">Glas</string>
   <string name="morphe_cancel">Abbrechen</string>
   <string name="morphe_comments_screen_summary">Wähle aus, welche Komponenten im Kommentarbereich angezeigt werden</string>
+  <string name="morphe_comment_translate_title">Kommentare übersetzen</string>
+  <string name="morphe_comment_translate_summary">Übersetzt Kommentare, sobald sie auf dem Bildschirm angezeigt werden</string>
+  <string name="morphe_comment_translate_style_title">Übersetzungsstil</string>
+  <string name="morphe_comment_translate_style_original_and_translated">Original (übersetzt)</string>
   <string name="morphe_copy_code">Code kopieren</string>
   <string name="morphe_corner_radius_title">Eckenradius</string>
   <string name="morphe_do_not_show_again">Nicht erneut anzeigen</string>
@@ -542,7 +549,9 @@ Die ID des Videos, das du dir ansiehst, wird an die Return YouTube Dislike-API g
   <string name="morphe_private_user_id_title">Deine private Benutzer-ID</string>
   <string name="morphe_rename">Umbenennen</string>
   <string name="morphe_show_settings_button_title">Schaltfläche „Einstellungen“ anzeigen</string>
-  <string name="morphe_show_settings_button_type_title">Aktion der Schaltfläche „Einstellungen“</string>
+  <string name="morphe_settings_button_entry_off">Deaktiviert</string>
+  <string name="morphe_settings_button_entry_morphe">Tippen öffnet die Morphe-Einstellungen, langes Drücken öffnet die App-Einstellungen</string>
+  <string name="morphe_settings_button_entry_app">Tippen öffnet die App-Einstellungen, langes Drücken öffnet die Morphe-Einstellungen</string>
   <string name="morphe_show_video_effect_menu_title">Menü für Videoeffekte anzeigen</string>
   <string name="morphe_submit">Absenden</string>
   <string name="morphe_time_adjustment_step_title">Zeitschrittweite</string>

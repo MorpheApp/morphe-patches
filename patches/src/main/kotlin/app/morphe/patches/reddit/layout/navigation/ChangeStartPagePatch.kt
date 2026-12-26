@@ -27,7 +27,7 @@ private const val FEED_HOST =
 @Suppress("unused")
 val changeStartPagePatch = patch(
     name = "Change start page",
-    description = "Adds an option to open a navigation bar tab, shortcut or custom feed when launching Reddit from the app icon."
+    description = "Adds an option to open a navigation bar tab, shortcut, Latest feed or custom feed when launching Reddit from the app icon."
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
     dependsOn(hideNavigationButtonsPatch)

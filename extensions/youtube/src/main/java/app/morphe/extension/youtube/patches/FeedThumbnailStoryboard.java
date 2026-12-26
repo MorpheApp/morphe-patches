@@ -205,12 +205,7 @@ final class FeedThumbnailStoryboard {
     private static final Object cacheLock = new Object();
 
     @GuardedBy("cacheLock")
-    private static final Map<String, SpecResult> specCache = new LinkedHashMap<>(16, 0.75f, true) {
-        @Override
-        protected boolean removeEldestEntry(Map.Entry<String, SpecResult> eldest) {
-            return size() > MAX_CACHED_SPECS;
-        }
-    };
+    private static final Map<String, SpecResult> specCache = Utils.createSizeRestrictedMap(MAX_CACHED_SPECS, true);
 
     @GuardedBy("cacheLock")
     private static final Map<String, byte[]> sheetCache = new LinkedHashMap<>(16, 0.75f, true);

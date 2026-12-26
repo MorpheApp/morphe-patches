@@ -20,10 +20,9 @@ import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
-import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
-import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.shared.misc.settings.preference.switchesDialogPreference
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import app.morphe.util.indexOfFirstLiteralInstructionOrThrow
 import com.android.tools.smali.dexlib2.Opcode
@@ -62,10 +61,9 @@ val hideFlyoutMenuComponentsPatch = patch(
                     SwitchPreference("morphe_music_hide_flyout_menu_report"),
                     SwitchPreference("morphe_music_hide_flyout_menu_share"),
                     SwitchPreference("morphe_music_hide_flyout_menu_subscribe"),
-                    PreferenceCategory(
+                    switchesDialogPreference(
                         key = "morphe_music_hide_flyout_menu_playback_category",
                         titleKey = "morphe_settings_group_playback_title",
-                        sorting = Sorting.UNSORTED,
                         preferences = setOf(
                             SwitchPreference("morphe_music_hide_flyout_menu_add_to_queue"),
                             SwitchPreference("morphe_music_hide_flyout_menu_play_next"),
@@ -78,9 +76,8 @@ val hideFlyoutMenuComponentsPatch = patch(
                             SwitchPreference("morphe_music_hide_flyout_menu_stats_for_nerds")
                         )
                     ),
-                    PreferenceCategory(
+                    switchesDialogPreference(
                         key = "morphe_music_hide_flyout_menu_library_category",
-                        sorting = Sorting.UNSORTED,
                         preferences = setOf(
                             SwitchPreference("morphe_music_hide_flyout_menu_add_to_listen_later"),
                             SwitchPreference("morphe_music_hide_flyout_menu_save_to_playlist"),
@@ -95,9 +92,8 @@ val hideFlyoutMenuComponentsPatch = patch(
                             SwitchPreference("morphe_music_hide_flyout_menu_unpin_from_speed_dial")
                         )
                     ),
-                    PreferenceCategory(
+                    switchesDialogPreference(
                         key = "morphe_music_hide_flyout_menu_go_to_category",
-                        sorting = Sorting.UNSORTED,
                         preferences = setOf(
                             SwitchPreference("morphe_music_hide_flyout_menu_go_to_album"),
                             SwitchPreference("morphe_music_hide_flyout_menu_go_to_artist"),

@@ -142,6 +142,8 @@ Second \"item\" text"</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">Külső letöltő használata a Letöltés menüben</string>
   <string name="morphe_external_downloader_menu_summary">A menük Letöltés lehetősége a külső letöltőt nyitja meg</string>
+  <string name="morphe_download_force_1080p_title">1080p letöltés kényszerítése</string>
+  <string name="morphe_download_force_1080p_summary">1080p-s letöltések mentése akkor is, ha a YouTube Music alacsonyabb minőséget választ, feltéve, hogy ez az eszköz képes dekódolni őket</string>
   <string name="morphe_download_force_4k_summary">Menti a 1440p és 4K letöltéseket akkor is, ha a YouTube Music úgy dönti, hogy ez az eszköz nem képes lejátszani őket</string>
   <string name="morphe_music_sync_in_app_downloads_title">Letltöltött dalok megjelenítése</string>
   <string name="morphe_music_sync_in_app_downloads_summary">A dalok menüje Letltöltve feliratot mutat a letöltött daloknál, a Letöltés opció pedig a letöltött dal törlését kéri</string>
@@ -233,10 +235,9 @@ Export mappa: %s"</string>
   <string name="morphe_crossfade_duration_750ms">750 ezredmásodperc</string>
   <string name="morphe_crossfade_duration_11000ms">11 másodperc</string>
   <string name="morphe_crossfade_duration_12000ms">12 másodperc</string>
+  <string name="morphe_music_crossfade_when_title">Mikor legyen átfedéses átmenet</string>
   <string name="morphe_music_crossfade_on_skip_title">Áttűnés kézi léptetéskor</string>
-  <string name="morphe_music_crossfade_on_skip_summary">Alkalmazza az áttűnés effektust, amikor kézzel léptetsz a következő számra</string>
   <string name="morphe_music_crossfade_on_auto_advance_title">Áttűnés automatikus léptetéskor</string>
-  <string name="morphe_music_crossfade_on_auto_advance_summary">Alkalmazza az áttűnés effektust, amikor egy szám magától véget ér</string>
   <string name="morphe_music_crossfade_session_control_title">Lejátszás kezelése</string>
   <string name="morphe_music_crossfade_session_control_summary">Az áttűnés megállításához vagy indításához tartsd nyomva a véletlenszerű lejátszás gombot</string>
   <string name="morphe_music_crossfade_paused_toast">Az áttűnés szünetel ebben a munkamenetben</string>
@@ -275,6 +276,17 @@ A crossfade szüneteltetése a zenei videó megtekintéséhez néhány videót f
   <!-- interaction.casting.castingPatch -->
   <string name="morphe_music_casting_title">Kicsípés</string>
   <string name="morphe_music_casting_summary">A Cast gombbal hirdetések nélkül is tovább lehet küldeni a tartalmat Cast eszközökre, valamint streamelni Sonos és egyéb UPnP hangszórókra a Wi-Fi hálózatán</string>
+  <string name="morphe_music_casting_upnp_track_change_title">Számváltás UPnP-hangszórókon</string>
+  <string name="morphe_music_casting_cast_track_change_title">Számváltás hirdetések nélküli Cast-eszközökön</string>
+  <string name="morphe_music_casting_track_change_entry_queue">A következő szám előtöltése</string>
+  <string name="morphe_music_casting_track_change_entry_load">A következő szám betöltése az előző szám után</string>
+  <string name="morphe_music_casting_upnp_track_change_entry_continuous">Ugyanazon folyam újratöltése minden számnál</string>
+  <string name="morphe_music_casting_cast_track_change_entry_continuous">Egy folyam lejátszása, és csak az első szám megjelenítése</string>
+  <string name="morphe_music_casting_track_start_correction_title">Felosztás számok között közvetítés közben</string>
+  <string name="morphe_music_casting_track_start_correction_entry_0">Automatikus</string>
+  <string name="morphe_music_casting_track_start_correction_entry_250">0,25 másodperccel korábban</string>
+  <string name="morphe_music_casting_track_start_correction_entry_500">0,5 másodperccel korábban</string>
+  <string name="morphe_music_casting_track_start_correction_entry_1000">1 másodperccel korábban</string>
   <string name="morphe_music_casting_sheet_title">Csatlakozás egy eszközhöz</string>
   <string name="morphe_music_casting_searching">Hangszórók keresése a Wi-Fi hálózatán…</string>
   <string name="morphe_music_casting_choose_speaker">Válasszon egy hangszórót a Wi-Fi hálózatán</string>
@@ -358,6 +370,12 @@ A crossfade szüneteltetése a zenei videó megtekintéséhez néhány videót f
   <string name="morphe_music_playlist_track_tap_action_entry_add_to_queue">A kiválasztott szám hozzáadása a várólistához</string>
   <!-- 'Added to queue' should be translated using the same localized wording YouTube Music displays for the toast. -->
   <string name="morphe_music_playlist_track_tap_added_to_queue">Hozzáadva a várólistához</string>
+  <!-- layout.uploaddate.showUploadDatePatch -->
+  <string name="morphe_music_show_upload_date_title">Feltöltési dátum megjelenítése</string>
+  <string name="morphe_music_upload_date_summary">Az előadó neve alatt jelenik meg a lejátszóban és a dal menüjében</string>
+  <string name="morphe_music_upload_date_entry_off">Ki</string>
+  <string name="morphe_music_upload_date_entry_relative">Mennyi ideje</string>
+  <string name="morphe_music_upload_date_entry_exact">Pontos dátum</string>
   <!-- layout.playlisttags.playlistTagsPatch -->
   <string name="morphe_music_playlist_tags_screen_title">Lejátszási lista címkék</string>
   <string name="morphe_music_playlist_tags_screen_summary">Címkézze a lejátszási listákat, és szűrje a könyvtárat címke alapján</string>
@@ -458,17 +476,18 @@ A crossfade szüneteltetése a zenei videó megtekintéséhez néhány videót f
   <string name="morphe_music_light_theme_title">Világos téma</string>
   <string name="morphe_music_theme_colors_summary">Világos téma, az alkalmazás háttér-, szöveg- és kiemelő színei</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
-  <string name="morphe_music_change_miniplayer_color_title">Szín megváltoztatása</string>
-  <string name="morphe_music_change_miniplayer_color_summary">A minilejátszó színe illeszkedjen a teljes képernyős lejátszóhoz</string>
+  <string name="morphe_music_miniplayer_color_entry_default">Alapértelmezett</string>
+  <string name="morphe_music_miniplayer_color_entry_match_player">Igazodjon a teljes képernyős lejátszóhoz</string>
   <string name="morphe_music_custom_miniplayer_color_title">Egyedi szín</string>
-  <string name="morphe_music_custom_miniplayer_color_summary">Egy egyedi színt használ az albumborítás színei helyett</string>
   <string name="morphe_music_custom_miniplayer_color_value_title">Minilejátszó színe</string>
-  <string name="morphe_music_custom_miniplayer_color_value_summary">A minilejátszó háttérszíne</string>
   <string name="morphe_music_change_navigation_bar_color_title">Változtassa meg a navigációs sáv színét</string>
   <string name="morphe_music_change_navigation_bar_color_summary">A navigációs sáv színe igazodik a teljes képernyős lejátszóhoz</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
   <string name="morphe_music_miniplayer_next_button_title">Következő gomb megjelenítése</string>
   <string name="morphe_music_miniplayer_previous_button_title">Előző gomb megjelenítése</string>
+  <!-- layout.miniplayer.miniplayerTopProgressBarPatch -->
+  <string name="morphe_music_miniplayer_top_progress_bar_title">Folyamatjelző sáv megjelenítése felül</string>
+  <string name="morphe_music_miniplayer_top_progress_bar_summary">A minilejátszó folyamatjelző sávját mutatja, amikor a minilejátszó a képernyő tetején van, például dalszöveg vagy várólap megnyitásakor</string>
   <!-- layout.miniplayer.enableForcedMiniplayerPatch -->
   <string name="morphe_music_enable_forced_miniplayer_title">Kényszerített minilejátszó bekapcsolása</string>
   <string name="morphe_music_enable_forced_miniplayer_summary">Ne váltson automatikusan teljes képernyőre új szám indításakor</string>
@@ -476,6 +495,10 @@ A crossfade szüneteltetése a zenei videó megtekintéséhez néhány videót f
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_title">Csúsztatással történő bezárás engedélyezése</string>
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">Lehetővé teszi a miniplayer bezárását a rajta végzett lefelé húzással</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
+  <string name="morphe_music_back_opens_home_title">A Vissza gomb a Kezdőlapot nyitja meg az alkalmazás bezárása előtt</string>
+  <string name="morphe_music_back_opens_home_summary">Más lapról visszalépve a Kezdőlap lap nyílik meg. A Kezdőlapon kétszeri visszalépés bezárja az alkalmazást</string>
+  <string name="morphe_music_back_opens_home_toast">Lépj vissza még egyszer az alkalmazás bezárásához</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">Kezdőképernyő gomb elrejtése</string>
   <!-- 'Samples' should be translated using the same localized wording YouTube Music displays for the tab. -->
@@ -491,9 +514,11 @@ A crossfade szüneteltetése a zenei videó megtekintéséhez néhány videót f
   <string name="morphe_music_restore_navigation_bar_samples_tab_title">Minták fül visszaállítása</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_summary">Visszahozza a YouTube Music által eltávolított Minták fület a Kezdőlap és a Keresés közé</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">Visszahozza a rövid zenesznizetek fülét az alsó sávban</string>
+  <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_title">Feliratkozások gomb megjelenítése</string>
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_summary">Megnyit egy oldalt az általad követett előadók és csatornák új videóival, albumaival és kislemezeivel, a legújabbak elöl</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">Letöltések gomb megjelenítése</string>
-  <string name="morphe_music_show_navigation_bar_settings_button_type_summary">Ha engedélyezve van, egy koppintás megnyitja a Morphe beállításait, egy hosszú nyomás pedig a YouTube Music beállításait; a felcseregeléshez kapcsolja ki</string>
   <string name="morphe_music_navigation_bar_glass_summary">Úgy jeleníti meg a navigációs sávot, mint egy lebegő, lekerekített, áttetsző kapszulát</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Üveg navigációs sáv mérete és stílusa</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Állítsa be az üveg navigációs sáv magasságát, szélességét, a gombok közötti távolságot, az átlátszóságot és a szegély fényerőjét, előnézettel. A képernyő szélességébe nem férő gombok el lesznek rejtve</string>
@@ -681,6 +706,14 @@ Bejelentkezés szükséges a Discord-fiókjával"</string>
   <string name="morphe_music_soundproof_about_summary">"A művészadatok a SoundProof-Dumps-ból (github.com/NuclearBlox/SoundProof-Dumps) származnak, és naponta egyszer töltődnek le. A számok kihagyása nem küld semmit arról, mit játszol le. A SoundProof lap megnyitásakor az aktuális előadó neve elküldésre kerül a SoundProof szerverének a friss szavazatok megjelenítéséhez és a szavazáshoz. A szerver IP-cím alapján különbözteti meg a szavazókat, így a szavazatod másik hálózaton eltérően jelenhet meg.
 
 Az adatbázis az ODC Open Database License (ODbL) licenc alatt áll. Az xoundbyte által készített Soul Over AI bejegyzések CC BY 4.0 licenc alatt vannak. Nem áll kapcsolatban a SoundProof-fal vagy a Soul Over AI-jal, és nem is támogatják őket."</string>
+  <!-- layout.subscriptions.subscriptionsFeedPatch -->
+  <string name="morphe_music_subscriptions_empty">Itt jelennek meg a feliratkozott előadók és csatornák új videói, albumai és kislemezei</string>
+  <string name="morphe_music_subscriptions_loading">A többi feliratkozásod betöltése</string>
+  <!-- Filters at the top of the page: everything, only the releases, and only the videos (which has its own string). -->
+  <string name="morphe_music_subscriptions_filter_all">Összes</string>
+  <string name="morphe_music_subscriptions_filter_releases">Albumok és kislemezek</string>
+  <!-- 'Go to artist' should be translated using the same localized wording YouTube Music displays for the menu item. -->
+  <string name="morphe_music_subscriptions_go_to_artist">Ugrás az előadóhoz</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">Animált borítókép</string>
   <string name="morphe_music_animated_artwork_screen_summary">Mutassa a Spotify, az Apple Music és a Yandex Music animált borítását a lejátszóban</string>
@@ -1027,10 +1060,11 @@ Szükséges cookie-k: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_word_anim_character_desc">Egyszerre világítja meg minden szót vagy egységet, amint eljut a hozzájuk tartozó időbélyegzőhöz</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Csak az aktív szót emeli ki, és a korábbi szavakat ismét sötétíti</string>
-  <string name="morphe_music_lyrics_spring_scroll_title">Rugós görgetés használata</string>
-  <string name="morphe_music_lyrics_spring_scroll_summary">Rugós fizikával görgeti a dalszöveget, és minden sort egy kicsivel eltolja a felette lévővel szemben. Kapcsolja ki a lassabb eszközökön az akkumulátor kímélése érdekében</string>
-  <string name="morphe_music_lyrics_relax_scroll_title">Lax görgetés</string>
-  <string name="morphe_music_lyrics_relax_scroll_summary">Lelassítja a dalszöveg görgetési animációját, és az inaktív sorokat teljes méretben tartja</string>
+  <string name="morphe_music_lyrics_scroll_animation_title">Görgetési animáció</string>
+  <string name="morphe_music_lyrics_scroll_animation_summary">A rugós animáció minden sort kicsit később mozgat, mint a felette lévőt. A nyugodt mód lassabb, és az inaktív sorok teljes méretűek maradnak. Az egyszerű mód kíméli az akkumulátort lassabb eszközökön</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_simple">Egyszerű</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_spring">Rugós</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Nyugodt</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Inaktív sorok elmosítása</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">Enyhén elmosítja azokat a sorokat, amelyeket éppen nem éneklik, távolabb egyre erősebben (Android 12 és újabb). Android 12 előtt az inaktív sorok élesek maradnak</string>
   <string name="morphe_music_lyrics_gap_dots_title">Instrumentális szünet pontjainak megjelenítése</string>
@@ -1041,10 +1075,11 @@ Szükséges cookie-k: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_line_scale_summary">Minden nem éppen énekelt sort kicsinyebb méretben ábrázol, továbbá halványítja őket</string>
   <string name="morphe_music_lyrics_split_background_title">Háttérénekelt külön jelenjen meg</string>
   <string name="morphe_music_lyrics_split_background_summary">Elválasztja a háttérénekeket és a harmóniát a fő szólamtól. A zárójelben álló háttérének, például „(Ó) téged szeretek”, külön, halványabb sorba kerül</string>
-  <string name="morphe_music_lyrics_hide_played_title">A lejátszott sor elrejtése</string>
-  <string name="morphe_music_lyrics_hide_played_summary">Az aktuális sor feletti dalszövegsorok elrejtése</string>
-  <string name="morphe_music_lyrics_hide_unplayed_title">A még el nem hangzott dalszövegek elrejtése</string>
-  <string name="morphe_music_lyrics_hide_unplayed_summary">Dalszövegsorok elrejtése a jelenleg lejátszott sor alatt</string>
+  <string name="morphe_music_lyrics_hidden_lines_title">Dalszövegsorok elrejtése</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_none">Ki</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_played">Lejátszott sorok</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_unplayed">Le nem játszott sorok</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_both">Lejátszott és le nem játszott sorok</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Dinamikus háttér animálása</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Mozgassa a hátteret lejátszás közben, és ha a YouTube Musicnak van mikrofon-engedélye, a zenéhez igazodva pulzáljon. Kapcsolja ki a kevésbé akkumulátort fogyasztó, álló háttérhez</string>
   <string name="morphe_music_lyrics_panel_bg_title">Szöveg háttér</string>
@@ -1292,12 +1327,10 @@ A dalszövegek harmadik fél szolgáltatásaitól származnak, amelyekkel a Morp
   <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">Áttűnés casts közben</string>
   <string name="morphe_music_crossfade_cast_disclaimer_message">A keresztátmenet nem támogatott casting közben. Továbbra is kasztolhat, és a számok keresztátmenet nélkül váltak, amíg meg nem állítja a kasztolást</string>
   <string name="morphe_music_crossfade_on_seek_title">Áttűnés keresés közben</string>
-  <string name="morphe_music_crossfade_on_seek_summary">Keresés közben beáttűnés történik az új pozícióba a hirtelen ugrás helyett</string>
+  <string name="morphe_music_crossfade_pause_resume_title">Halkítás szüneteltetéskor és folytatáskor</string>
   <string name="morphe_music_crossfade_pause_fade_title">Kiáttűnés szüneteltetéskor</string>
-  <string name="morphe_music_crossfade_pause_fade_summary">Sima hangcsökkentés a szünetelés előtt, beleértve az eseteket is, amikor egy másik alkalmazás kezd hangot lejátszani</string>
   <string name="morphe_music_crossfade_pause_fade_duration_title">Szünetelés és újraindítás fadesz időtartama</string>
   <string name="morphe_music_crossfade_resume_fade_title">Bele fadesz az újraindításkor</string>
-  <string name="morphe_music_crossfade_resume_fade_summary">Sima hangemelés, amikor a lejátszás újraindul a szünetelés után</string>
   <string name="morphe_music_crossfade_seek_duration_title">Keresési áttűnés időtartama</string>
   <string name="morphe_music_crossfade_setup_dialog_message">"Az áttűnés két dalt játszít egyszerre, amire a jelenlegi streaming nem képes. Ehhez a \"Spoof video streams\" funkciónak be kell lennie a \"TV Simply\" kliensevel.
 
@@ -1711,4 +1744,27 @@ Tárhely
   <string name="morphe_music_ask_music_save">Mentés</string>
   <string name="morphe_music_ask_music_saved">%s mentve és M3U formátumban másolva</string>
   <string name="morphe_music_ask_music_replace_message">Cserélje %s számát egy másik dalra</string>
+  <!-- interaction.spectrogram.spectrogramPatch -->
+  <string name="morphe_music_spectrogram_title">Spektrogram</string>
+  <string name="morphe_music_spectrogram_summary">Gombot ad a lejátszó felső sávjához, amely a dal élő spektrogramját jeleníti meg</string>
+  <string name="morphe_music_spectrogram_settings">Beállítások</string>
+  <string name="morphe_music_spectrogram_now">most</string>
+  <string name="morphe_music_spectrogram_waiting">Játssz le egy dalt, hogy itt láthasd</string>
+  <string name="morphe_music_spectrogram_colors">Színek</string>
+  <string name="morphe_music_spectrogram_colors_fire">Tűz</string>
+  <string name="morphe_music_spectrogram_colors_gray">Szürke</string>
+  <string name="morphe_music_spectrogram_colors_blue_yellow">Kék-sárga</string>
+  <string name="morphe_music_spectrogram_spacing">Hangmagasság-térköz</string>
+  <string name="morphe_music_spectrogram_spacing_musical">Zenei</string>
+  <string name="morphe_music_spectrogram_spacing_even">Egyenletes</string>
+  <string name="morphe_music_spectrogram_quality">Minőség</string>
+  <string name="morphe_music_spectrogram_quality_low">Alacsony</string>
+  <string name="morphe_music_spectrogram_quality_medium">Közepes</string>
+  <string name="morphe_music_spectrogram_quality_high">Magas</string>
+  <string name="morphe_music_spectrogram_quality_maximum">Maximális</string>
+  <string name="morphe_music_spectrogram_quiet">Halk hangok: %s</string>
+  <string name="morphe_music_spectrogram_quiet_hidden">elrejtve</string>
+  <string name="morphe_music_spectrogram_quiet_normal">normál</string>
+  <string name="morphe_music_spectrogram_quiet_boosted">megnövelt</string>
+  <string name="morphe_music_spectrogram_sync">Szinkron: %s ms</string>
 </resources>

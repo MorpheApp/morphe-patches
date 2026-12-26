@@ -758,7 +758,6 @@ Settingsত প্ৰৱেশ কৰিবলৈ, তলত দিয়াৰ 
   <string name="morphe_show_downloads_button_title">ডাউনলোড বুটাম দেখুৱাওক</string>
   <string name="morphe_show_history_button_title">ইতিহাস বুটাম দেখুৱাওক</string>
   <string name="morphe_show_search_button_title">সন্ধান বুটামটো দেখুৱাওক</string>
-  <string name="morphe_show_settings_button_type_summary">সক্ৰিয় কৰিলে, টেপ কৰিলে Morphe ছেটিংছ আৰু লং প্ৰেছ কৰিলে YouTube ছেটিংছ খোলকৈ আহে, সলনি কৰিবলৈ নিষ্ক্ৰিয় কৰক</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">পাছত চাম বুটামটো দেখুৱাওক</string>
   <string name="morphe_swap_create_with_notifications_button_title">Create বুটামটো Notifications বুটামটোৰ সৈতে সলনি কৰক</string>
@@ -768,10 +767,6 @@ Settingsত প্ৰৱেশ কৰিবলৈ, তলত দিয়াৰ 
   <string name="morphe_you_button_account_switcher_title">একাউণ্ট পৰিৱৰ্তনৰ শ্বৰ্টকাট</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">একাউণ্ট পৰিৱৰ্তনকাৰীটো খুলিবলৈ \'আপুনি\' বুটনটোত দীঘল সময় চাপি ৰাখক</string>
-  <string name="morphe_hide_account_picture_title">একাউণ্টৰ ছবি লুকুৱাওক</string>
-  <string name="morphe_hide_account_picture_summary">\'You\' টেবৰ আপোনাৰ প্ৰফাইলৰ ছবিখনক এটা জেনেৰিক একাউণ্ট আইকনৰ সৈতে সলনি কৰে</string>
-  <string name="morphe_hide_account_picture_as_library_title">টেবটো Library হিচাপে দেখুৱাওক</string>
-  <string name="morphe_hide_account_picture_as_library_summary">\'You\' টেবৰ আপোনাৰ প্ৰফাইলৰ ছবিখনক এটা ভিডিঅ\' লাইব্ৰেৰী আইকনৰ সৈতে সলনি কৰে, আৰু টেবটোক Library বুলি নামে</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">অভাৰলে বুটামবোৰ</string>
   <string name="morphe_overlay_buttons_screen_summary">ভিডিঅ\' প্লেয়াৰৰ ওপৰত কোনবোৰ বুটাম দেখা যাব তাৰ বাবে বাছনি কৰক</string>
@@ -1158,8 +1153,6 @@ Discovery-এ কেৱল ভিডিঅ' ID পঠিয়ায়, YouTube
   <string name="morphe_dearrow_titles_search_title">অনুসন্ধানৰ ফলাফল</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">সদস্যতাসমূহ টেব</string>
-  <string name="morphe_dearrow_unblur_thumbnails_title">অস্পষ্ট নহয় এনেকুৱা থাম্বনেইলসমূহ দেখুওক</string>
-  <string name="morphe_dearrow_unblur_thumbnails_summary">YouTube-এ সংবেদনশীল সমল হিচাপে অস্পষ্ট কৰা থাম্বনেইলসমূহকো প্ৰতিস্থাপন কৰে, যাতে সেইবোৰ অস্পষ্ট নহয়</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">DeArrow বুটাম দেখুৱাওক</string>
   <string name="morphe_dearrow_vote_button_summary">ভিডিও প্লেয়াৰৰ ওপৰত এটা বুটাম যোগ কৰে যাৰ জৰিয়তে DeArrow শিৰোনাম আৰু থাম্বনেইলত ভোট দিব পৰা যায়, অথবা নতুনকৈ জমা কৰিব পৰা যায়</string>
@@ -1285,8 +1278,6 @@ Discovery-এ কেৱল ভিডিঅ' ID পঠিয়ায়, YouTube
   <string name="morphe_bypass_ambient_mode_restrictions_title">Ambient mode সীমাবদ্ধতা বাইপাস কৰক</string>
   <string name="morphe_bypass_ambient_mode_restrictions_summary">বেটাৰী চেভাৰ মোডত Ambient মোড সক্ৰিয় হৈ থাকিবলৈ অনুমতি দিয়ে</string>
   <string name="morphe_disable_ambient_mode_title">Ambient mode নিষ্ক্ৰিয় কৰক</string>
-  <string name="morphe_disable_ambient_mode_ai_hint">ডাৰ্ক মোডত প্লেয়াৰৰ চাৰিওফালৰ ভিডিঅ\' ৰঙৰ গ্লো</string>
-  <string name="morphe_disable_fullscreen_ambient_mode_title">ফুলস্ক্ৰীণত এম্বিয়ান্ট মোড নিষ্ক্ৰিয় কৰক</string>
   <string name="morphe_enhanced_ambient_mode_title">উন্নত এম্বিয়েন্ট মোড</string>
   <string name="morphe_enhanced_ambient_mode_summary">এম্বিয়েন্ট মোডৰ ঠাইত ভিডিঅ\'ৰ সৈতে সমগ্ৰ ৱাচ পেজ আৰু ক’লা বাৰবোৰ পোহৰ কৰে</string>
   <string name="morphe_enhanced_ambient_mode_battery_saving_title">বেটাৰী সঞ্চয়</string>
@@ -1420,10 +1411,6 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
           This button usually appears when searching for a YouTube creator. -->
   <string name="morphe_hide_show_more_button_title">\'আৰু দেখুৱাওক\' বুটামটো লুকুৱাওক</string>
   <string name="morphe_hide_show_more_button_summary">অনুসন্ধানৰ ফলাফলত ভিডিঅ’ৰ তলত থকা সম্প্ৰসাৰণ বুটামটো লুকুৱাই ৰাখে</string>
-  <string name="morphe_hide_subscribed_channels_bar_title">চাবস্ক্ৰাইব কৰা চেনেলৰ বাৰটো লুকুৱাওক</string>
-  <string name="morphe_hide_subscribed_channels_bar_ai_hint">সাবস্ক্ৰিপচনৰ ওপৰত থকা চেনেল অৱতাৰৰ অনুভূমিক ৰ’টো আঁতৰ কৰক</string>
-  <string name="morphe_hide_subscribed_channels_bar_names_title">সাবস্ক্ৰাইব কৰা চেনেলৰ নামবোৰ লুকুৱাওক</string>
-  <string name="morphe_hide_subscribed_channels_bar_names_summary">সাবস্ক্ৰাইব কৰা চেনেলৰ বাৰত চেনেলৰ নামবোৰ লুকুৱাই দিয়ে</string>
   <string name="morphe_hide_subscribers_community_guidelines_title">চাবস্ক্ৰাইবাৰৰ নিৰ্দেশাবলী লুকুৱাওক</string>
   <string name="morphe_hide_surveys_title">জৰীপসমূহ লুকুৱাওক</string>
   <string name="morphe_hide_surveys_summary">ফীডৰ পৰামৰ্শৰ সঠিকতাৰ বিষয়ে সমীক্ষা আৰু নজৰ কাঢ়ি লোৱা বাৰ্তাসমূহ লুকুৱাওক</string>
@@ -1680,7 +1667,6 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_post_buttons_screen_summary">কমিউনিটি পোষ্টবোৰৰ তলত থকা বুটামবোৰৰ লেআউট আৰু কোনবোৰ বুটাম লুকুৱাব লাগে সেয়া বাছনি কৰক</string>
   <string name="morphe_hide_post_comments_preview_title">মন্তব্যৰ প্ৰিভিউ লুকুৱাওক</string>
   <string name="morphe_hide_post_comments_preview_summary">পোষ্টৰ তলত থকা মন্তব্যৰ প্ৰিভিউ লুকুৱাই ৰাখে</string>
-  <string name="morphe_hide_post_dislike_button_summary">এনফৰচড লেআউটৰ সৈতে, বুটামটোৰ ঠাইখিনি খালী হৈ থাকে</string>
   <string name="morphe_hide_post_share_button_summary">পোষ্টৰ ছবিসমূহৰ ডাউনলোড বুটামটো শ্বেয়াৰ বুটামটোৰ কাষত থাকে, গতিকে ইয়াটোও লুকুৱাই দিয়া হয়</string>
   <string name="morphe_post_buttons_layout_title">পোষ্ট বুটামৰ লেআউট</string>
   <string name="morphe_post_buttons_layout_entry_1">চাৰ্ভাৰ</string>
@@ -2047,8 +2033,6 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_ryd_feed_counts_position_entry_1">ভিউ কাউণ্টৰ কাষত</string>
   <string name="morphe_ryd_feed_counts_position_entry_2">মাজৰ সোঁফালে</string>
   <string name="morphe_ryd_feed_counts_position_entry_3">ওপৰৰ বাওঁফালে</string>
-  <string name="morphe_ryd_feed_like_count_title">ফিড থাম্বনেইলৰ লাইকৰ সংখ্যা দেখুৱাওক</string>
-  <string name="morphe_ryd_feed_like_ratio_title">ফিড থাম্বনেইলৰ লাইকৰ শতাংশ দেখুৱাওক</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">অপছন্দ</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2170,12 +2154,8 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_change_start_page_entry_your_videos">আপোনাৰ ভিডিঅ’সমূহ</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_hide_status_bar_title">ষ্টেটাচ বাৰ লুকুৱাই ৰাখক</string>
-  <string name="morphe_hide_status_bar_ai_hint">ঘড়ী, বেটাৰী আৰু notification থকা ওপৰৰ ছিষ্টেম বাৰটো লুকুৱাই থওক</string>
-  <string name="morphe_hide_status_bar_summary">চিস্টেম ষ্টেটাচ বাৰটো লুকুৱাই ৰাখে। ইয়াৰ এটা মুহূৰ্তৰ বাবে দেখুৱাবলৈ ওপৰৰ কাষৰ পৰা তললৈ সোয়াইপ কৰক</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">প্লেয়াৰক ডিছপ্লে কাটআউটৰ তলত ৰাখক</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">ষ্টেটাছ বাৰটো লুকাই থকাৰ সময়ত পৰ্ট্ৰেট ভিডিঅ\' প্লেয়াৰটোক ডিছপ্লে কাটআউটৰ তললৈ স্থানান্তৰ কৰে, যাৰ ফলত ওপৰত এটা খালী বাৰ ৰৈ যায়। ভিডিঅ\'টোৱে কাটআউটৰ পিছত স্ক্ৰীণটো সম্পূৰ্ণকৈ ভৰাই তোলাৰ বাবে ইয়াক বন্ধ কৰক</string>
-  <string name="morphe_hide_status_bar_tabletop_title">টেবলটপ মোডত ষ্টেটাচ বাৰ লুকাই ৰাখক</string>
-  <string name="morphe_hide_status_bar_tabletop_summary">অৰ্ধ-ভাঁজ কৰা ডিভাইচৰ টেবলটপ মোডত ভিডিঅ\' এটা চোৱাৰ সময়ত চিষ্টেম ষ্টেটাচ বাৰটো লুকাই ৰাখে, য’ত ভিডিঅ\'টো ওপৰৰ অংশত আৰু প্লেবেক কন্ট্ৰলবোৰ তলৰ অংশত থাকে</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">গ্ৰেডিয়েন্ট লোডিং স্ক্ৰীণ সক্ৰিয় কৰক</string>
   <string name="morphe_gradient_loading_screen_summary">একেকটা নিৰ্দিষ্ট ৰঙৰ পৰিৱৰ্তে লোডিং স্ক্ৰীনত এটা গ্ৰেডিয়েণ্ট বেকগ্ৰাউণ্ড দেখুৱায়</string>
@@ -2308,6 +2288,7 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_external_browser_summary">ইন-এপ ব্ৰাউজাৰৰ পৰিৱৰ্তে বাহ্যিক ব্ৰাউজাৰত লিংকসমূহ খোলা হয়</string>
   <!-- misc.links.openSharedLinksPatch -->
   <string name="morphe_open_shared_links_no_link">ভাগ কৰা পাঠটোত কোনো YouTube লিংক নাই</string>
+  <!-- misc.litho.filter.lithoThreadLimitPatch -->
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">RenderNext বলবৎ কৰক</string>
   <string name="morphe_force_rendernext_summary">RenderNext, এপটোৰ নতুন ৰেণ্ডাৰাৰে লেআউট উপাদানবোৰ আঁকে। Morphe ৰ দ্বাৰা লুকাই থকা উপাদানবোৰ এতিয়াও Litho ৰ দ্বাৰা অংকন কৰা হয়</string>
@@ -2539,16 +2520,7 @@ AV1 ৰ সৈতে ভিডিঅ' প্লেবেকত বাধা আ�
   <string name="morphe_playback_buffer_size_entry_medium">মধ্যম</string>
   <string name="morphe_playback_buffer_size_entry_maximum">সৰ্বাধিক</string>
   <!-- video.codecs.disableVideoCodecsPatch -->
-  <string name="morphe_disable_hdr_video_title">HDR ভিডিঅ\' নিষ্ক্ৰিয় কৰক</string>
-  <string name="morphe_disable_hdr_video_ai_hint">HDR ভিডিঅ’বোৰ অতি উজ্জ্বল, ম্লান বা ৰংবোৰ ভুল দেখা গৈছে</string>
-  <string name="morphe_force_hdr_video_title">Force HDR ভিডিঅ\'</string>
-  <string name="morphe_force_hdr_video_summary">এই ডিভাইচটো HDR-সক্ষম বুলি চিনি পাবলৈ এপটোক বাধ্য কৰে</string>
-  <string name="morphe_force_hdr_video_user_dialog_message">"যদি HDR ডিক’ডিং কাম কৰে কিন্তু YouTube-এ HDR প্ৰদান নকৰে, তেন্তে ইয়াক ব্যৱহাৰ কৰক, যেনে কিছুমান HyperOS ডিভাইচ যিয়ে HLG লুকুৱায়।
-
-সীমাবদ্ধতাসমূহ:
-• যদি ডিচপ্লেয়ে আচলতে HDR দেখুৱাব নোৱাৰে তেন্তে ৰংবোৰ ভুল যেন লাগিব পাৰে
-• যদি ডিক’ডৰে HDR পৰিচালনা কৰিব নোৱাৰে তেন্তে প্লেব্যাক বিফল হ'ব পাৰে
-• HDR এতিয়াও স্পুফ ভিডিঅ' ষ্ট্ৰিম ক্লায়েন্টৰ ওপৰত নিৰ্ভৰ কৰে"</string>
+  <string name="morphe_hdr_video_entry_default">ডিফল্ট</string>
   <string name="morphe_video_codec_title">ভিডিঅ’ কোডেক</string>
   <string name="morphe_video_codec_ai_hint">বেটাৰী ৰাহি কৰিবলৈ আৰু গৰম হোৱা কমাবলৈ এটা পাতল ভিডিঅ’ ফৰ্মেট বাছুন কৰক</string>
   <string name="morphe_video_codec_entry_default">ডিফল্ট</string>

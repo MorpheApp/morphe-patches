@@ -24,14 +24,31 @@ import app.morphe.extension.music.patches.lyrics.LyricsDirectories;
 import app.morphe.extension.music.patches.lyrics.LyricsTestEnv;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsShareCardRenderer.BackgroundMode;
 import app.morphe.extension.music.settings.Settings;
-import app.morphe.extension.music.settings.preference.LyricsTextSizeColorPreference;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.settings.Setting;
 
 public class LyricsBackgroundStyleTest {
 
     @Before
     public void setUp() {
         LyricsTestEnv.bootstrap();
+    }
+
+    private static void resetStyle() {
+        for (Setting<?> setting : new Setting<?>[]{
+                Settings.LYRICS_PANEL_BG_SEPARATE, Settings.LYRICS_PANEL_BG_MODE,
+                Settings.LYRICS_DYNAMIC_BACKGROUND_ANIMATED,
+                Settings.LYRICS_PANEL_BG_COLOR, Settings.LYRICS_PANEL_BG_COLOR_SLOT,
+                Settings.LYRICS_FULLSCREEN_BG_MODE, Settings.LYRICS_FULLSCREEN_DYNAMIC_BACKGROUND_ANIMATED,
+                Settings.LYRICS_FULLSCREEN_BG_COLOR, Settings.LYRICS_FULLSCREEN_BG_COLOR_SLOT,
+                Settings.LYRICS_TEXT_COLOR_SEPARATE, Settings.LYRICS_TEXT_SIZE,
+                Settings.LYRICS_TEXT_COLOR_SLOT, Settings.LYRICS_FULLSCREEN_TEXT_COLOR,
+                Settings.LYRICS_FULLSCREEN_TEXT_SIZE, Settings.LYRICS_FULLSCREEN_TEXT_COLOR_SLOT,
+                Settings.LYRICS_FULLSCREEN_CUSTOM_TEXT_COLOR}) {
+            setting.resetToDefault();
+        }
+        LyricsBackgroundStyle.clearSurfacePhoto(Utils.getContext(), false);
+        LyricsBackgroundStyle.clearSurfacePhoto(Utils.getContext(), true);
     }
 
     @Test
@@ -73,10 +90,6 @@ public class LyricsBackgroundStyleTest {
                 LyricsTextColor.resolve(2, "#00FF00"));
         assertEquals(LyricsShareCardRenderer.textColorPreset(9),
                 LyricsTextColor.resolve(9, "#00FF00"));
-        assertEquals("morphe_music_lyrics_text_color_preset_7",
-                LyricsTextSizeColorPreference.colorNameKeyForSlot(9));
-        assertEquals("morphe_settings_name_default_item",
-                LyricsTextSizeColorPreference.colorNameKeyForSlot(0));
     }
 
     @Test
@@ -141,8 +154,43 @@ public class LyricsBackgroundStyleTest {
         assertTrue(LyricsBackgroundStyle.usesSurfaceBlurMeshFallback(false, null, null));
         assertTrue(LyricsBackgroundStyle.shouldShowSurfaceDynamicBlur(false, null));
         assertTrue(LyricsBackgroundStyle.shouldShowSurfaceDynamicBlur(true, null));
-        LyricsBackgroundStyle.saveDynamicBlurEnabled(false, false);
-        assertTrue(LyricsBackgroundStyle.shouldShowSurfaceDynamicBlur(false, null));
+    }
+
+    @Test
+    public void defaultStyleShowsTheAppBackground() {
+        Settings.LYRICS_PANEL_BG_SEPARATE.save(false);
+        Settings.LYRICS_PANEL_BG_MODE.save(Settings.LYRICS_BG_DEFAULT);
+
+        assertFalse(LyricsBackgroundStyle.isDynamicBlurEnabled(false));
+        assertFalse(LyricsBackgroundStyle.isDynamicBlurEnabled(true));
+        assertFalse(LyricsBackgroundStyle.shouldShowSurfaceDynamicBlur(false, null));
+        Settings.LYRICS_PANEL_BG_MODE.resetToDefault();
+        assertTrue(LyricsBackgroundStyle.isDynamicBlurEnabled(false));
+    }
+
+    @Test
+    public void fullscreenStartsWithTheStyleOfThePanel() {
+        resetStyle();
+        Settings.LYRICS_TEXT_SIZE.save(32);
+        Settings.LYRICS_TEXT_COLOR_SLOT.save(4);
+        Settings.LYRICS_PANEL_BG_MODE.save(Settings.LYRICS_BG_DEFAULT);
+
+        LyricsBackgroundStyle.copyPanelTextToFullscreen();
+        LyricsBackgroundStyle.copyPanelBackgroundToFullscreen(Utils.getContext());
+        assertEquals(Integer.valueOf(32), Settings.LYRICS_FULLSCREEN_TEXT_SIZE.get());
+        assertEquals(Integer.valueOf(4), Settings.LYRICS_FULLSCREEN_TEXT_COLOR_SLOT.get());
+        assertEquals(Settings.LYRICS_BG_DEFAULT, Settings.LYRICS_FULLSCREEN_BG_MODE.get());
+
+        // Settings that fullscreen already has are kept.
+        Settings.LYRICS_TEXT_SIZE.save(20);
+        Settings.LYRICS_TEXT_COLOR_SLOT.save(5);
+        Settings.LYRICS_PANEL_BG_MODE.save(Settings.SHARE_BG_COVER);
+        LyricsBackgroundStyle.copyPanelTextToFullscreen();
+        LyricsBackgroundStyle.copyPanelBackgroundToFullscreen(Utils.getContext());
+        assertEquals(Integer.valueOf(32), Settings.LYRICS_FULLSCREEN_TEXT_SIZE.get());
+        assertEquals(Integer.valueOf(4), Settings.LYRICS_FULLSCREEN_TEXT_COLOR_SLOT.get());
+        assertEquals(Settings.LYRICS_BG_DEFAULT, Settings.LYRICS_FULLSCREEN_BG_MODE.get());
+        resetStyle();
     }
 
     @Test
@@ -171,19 +219,6 @@ public class LyricsBackgroundStyleTest {
     }
 
     @Test
-    public void resetPanelBackgroundClearsAnimatedArtwork() {
-        LyricsBackgroundStyle.saveSurfaceMode(false, BackgroundMode.ANIMATED_ARTWORK);
-        LyricsBackgroundStyle.saveSurfaceMode(true, BackgroundMode.ANIMATED_ARTWORK);
-
-        LyricsBackgroundStyle.resetPanelBackground(null);
-
-        assertEquals(BackgroundMode.BLUR_MESH, LyricsBackgroundStyle.savedSurfaceMode(false));
-        assertEquals(BackgroundMode.BLUR_MESH, LyricsBackgroundStyle.savedSurfaceMode(true));
-        assertFalse(LyricsBackgroundStyle.isAnimatedArtwork(false));
-        assertFalse(LyricsBackgroundStyle.isAnimatedArtwork(true));
-    }
-
-    @Test
     public void panelBackgroundIsIsolatedFromShareCardBackground() {
         Settings.LYRICS_SHARE_BG_MODE.resetToDefault();
         Settings.LYRICS_PANEL_BG_MODE.resetToDefault();
@@ -197,13 +232,13 @@ public class LyricsBackgroundStyleTest {
         Settings.LYRICS_SHARE_TEXT_COLOR_SLOT.save(4);
 
         assertEquals(BackgroundMode.BLUR_MESH, LyricsBackgroundStyle.savedSurfaceMode(false));
-        assertEquals(0, LyricsBackgroundStyle.savedSurfaceColorSlot(false));
+        assertEquals(Integer.valueOf(0), Settings.LYRICS_PANEL_BG_COLOR_SLOT.get());
         assertEquals(Integer.valueOf(0), Settings.LYRICS_TEXT_COLOR_SLOT.get());
 
         LyricsBackgroundStyle.saveSurfaceMode(false, BackgroundMode.SOLID_COLOR);
-        LyricsBackgroundStyle.saveSurfaceColorSlot(false, 3);
-        LyricsBackgroundStyle.saveSurfaceColor(false, 0xFF112233);
-        LyricsBackgroundStyle.saveSurfaceColorSlot(false, -1);
+        Settings.LYRICS_PANEL_BG_COLOR_SLOT.save(3);
+        Settings.LYRICS_PANEL_BG_COLOR.save("#112233");
+        Settings.LYRICS_PANEL_BG_COLOR_SLOT.save(-1);
 
         assertEquals(BackgroundMode.ALBUM_COVER, LyricsBackgroundStyle.savedMode());
         assertEquals(2, LyricsBackgroundStyle.savedColorSlot());
@@ -216,58 +251,13 @@ public class LyricsBackgroundStyleTest {
     }
 
     @Test
-    public void resetPanelBackgroundRestoresUnifiedDefaults() {
-        Settings.LYRICS_TEXT_COLOR_SLOT.save(4);
-        Settings.LYRICS_PANEL_BG_SEPARATE.save(true);
-        Settings.LYRICS_DYNAMIC_BACKGROUND.save(false);
-        Settings.LYRICS_DYNAMIC_BACKGROUND_ANIMATED.save(false);
-        LyricsBackgroundStyle.saveSurfaceMode(false, BackgroundMode.ALBUM_COVER);
-        Settings.LYRICS_FULLSCREEN_DYNAMIC_BACKGROUND.save(false);
-        Settings.LYRICS_FULLSCREEN_DYNAMIC_BACKGROUND_ANIMATED.save(false);
-        LyricsBackgroundStyle.saveSurfaceMode(true, BackgroundMode.SOLID_COLOR);
-        LyricsBackgroundStyle.saveSurfaceColorSlot(true, 2);
-
-        LyricsBackgroundStyle.resetPanelBackground(null);
-
-        assertFalse(Settings.LYRICS_PANEL_BG_SEPARATE.get());
-        assertEquals(BackgroundMode.BLUR_MESH, LyricsBackgroundStyle.savedSurfaceMode(false));
-        assertEquals(BackgroundMode.BLUR_MESH, LyricsBackgroundStyle.savedSurfaceMode(true));
-        assertTrue(Settings.LYRICS_DYNAMIC_BACKGROUND.get());
-        assertTrue(Settings.LYRICS_DYNAMIC_BACKGROUND_ANIMATED.get());
-        assertTrue(Settings.LYRICS_FULLSCREEN_DYNAMIC_BACKGROUND.get());
-        assertTrue(Settings.LYRICS_FULLSCREEN_DYNAMIC_BACKGROUND_ANIMATED.get());
-        assertEquals(Integer.valueOf(0), Settings.LYRICS_FULLSCREEN_BG_COLOR_SLOT.get());
-        assertEquals(Integer.valueOf(4), Settings.LYRICS_TEXT_COLOR_SLOT.get());
-    }
-
-    @Test
-    public void resetPanelTextColorRestoresDefaultsWithoutResettingBackground() {
-        LyricsBackgroundStyle.saveSurfaceMode(false, BackgroundMode.ALBUM_COVER);
-        Settings.LYRICS_TEXT_COLOR_SEPARATE.save(true);
-        Settings.LYRICS_TEXT_COLOR_SLOT.save(5);
-        Settings.LYRICS_FULLSCREEN_TEXT_COLOR.save("#112233");
-        Settings.LYRICS_FULLSCREEN_TEXT_COLOR_SLOT.save(6);
-        Settings.LYRICS_FULLSCREEN_CUSTOM_TEXT_COLOR.save("#445566");
-
-        LyricsBackgroundStyle.resetPanelTextColor();
-
-        assertFalse(Settings.LYRICS_TEXT_COLOR_SEPARATE.get());
-        assertEquals(Integer.valueOf(0), Settings.LYRICS_TEXT_COLOR_SLOT.get());
-        assertEquals("#FFFFFF", Settings.LYRICS_FULLSCREEN_TEXT_COLOR.get());
-        assertEquals(Integer.valueOf(0), Settings.LYRICS_FULLSCREEN_TEXT_COLOR_SLOT.get());
-        assertEquals("#FFFFFF", Settings.LYRICS_FULLSCREEN_CUSTOM_TEXT_COLOR.get());
-        assertEquals(BackgroundMode.ALBUM_COVER, LyricsBackgroundStyle.savedSurfaceMode(false));
-    }
-
-    @Test
     public void separateModeIsolatesPanelAndFullscreenAppearance() {
-        LyricsBackgroundStyle.resetPanelBackground(null);
-        LyricsBackgroundStyle.resetPanelTextColor();
+        resetStyle();
 
         // Shared mode mirrors panel style and color onto fullscreen.
         Settings.LYRICS_PANEL_BG_SEPARATE.save(false);
         LyricsBackgroundStyle.saveSurfaceMode(false, BackgroundMode.ALBUM_COVER);
-        LyricsBackgroundStyle.saveDynamicBlurAnimated(false, false);
+        Settings.LYRICS_DYNAMIC_BACKGROUND_ANIMATED.save(false);
         LyricsBackgroundStyle.saveSurfaceMode(true, BackgroundMode.SOLID_COLOR);
         assertEquals(BackgroundMode.ALBUM_COVER, LyricsBackgroundStyle.savedSurfaceMode(true));
         assertFalse(LyricsBackgroundStyle.isDynamicBlurAnimated(true));
@@ -275,12 +265,11 @@ public class LyricsBackgroundStyleTest {
         // Separate mode resolves each surface independently.
         Settings.LYRICS_PANEL_BG_SEPARATE.save(true);
         LyricsBackgroundStyle.saveSurfaceMode(false, BackgroundMode.BLUR_MESH);
-        LyricsBackgroundStyle.saveDynamicBlurEnabled(false, true);
-        LyricsBackgroundStyle.saveDynamicBlurAnimated(false, true);
+        Settings.LYRICS_DYNAMIC_BACKGROUND_ANIMATED.save(true);
         LyricsBackgroundStyle.saveSurfaceMode(true, BackgroundMode.SOLID_COLOR);
-        LyricsBackgroundStyle.saveSurfaceColor(true, 0xFF224466);
-        LyricsBackgroundStyle.saveSurfaceColorSlot(true, -1);
-        LyricsBackgroundStyle.saveDynamicBlurAnimated(true, false);
+        Settings.LYRICS_FULLSCREEN_BG_COLOR.save("#224466");
+        Settings.LYRICS_FULLSCREEN_BG_COLOR_SLOT.save(-1);
+        Settings.LYRICS_FULLSCREEN_DYNAMIC_BACKGROUND_ANIMATED.save(false);
 
         assertEquals(BackgroundMode.BLUR_MESH, LyricsBackgroundStyle.savedSurfaceMode(false));
         assertTrue(LyricsBackgroundStyle.isDynamicBlurAnimated(false));
@@ -318,17 +307,16 @@ public class LyricsBackgroundStyleTest {
         File bgDir = LyricsDirectories.directory(Utils.getContext(), LyricsDirectories.BACKGROUND);
         File savedPhoto = new File(bgDir, "custom_panel_bg.jpg");
         Files.write(savedPhoto.toPath(), new byte[]{1, 2, 3, 4});
-        assertTrue(LyricsBackgroundStyle.hasSavedSurfacePhoto(Utils.getContext(), false, false));
+        assertTrue(LyricsBackgroundStyle.hasSavedSurfacePhoto(Utils.getContext(), false));
 
         LyricsBackgroundStyle.clearSurfacePhoto(Utils.getContext(), false);
-        assertFalse(LyricsBackgroundStyle.hasSavedSurfacePhoto(Utils.getContext(), false, false));
+        assertFalse(LyricsBackgroundStyle.hasSavedSurfacePhoto(Utils.getContext(), false));
         assertFalse(savedPhoto.exists());
     }
 
     @Test
     public void hasSavedFullscreenConfigDetectsCustomFullscreenOverrides() {
-        LyricsBackgroundStyle.resetPanelBackground(Utils.getContext());
-        LyricsBackgroundStyle.resetPanelTextColor();
+        resetStyle();
 
         assertFalse(LyricsBackgroundStyle.hasSavedFullscreenBackground(Utils.getContext()));
         assertFalse(LyricsBackgroundStyle.hasSavedFullscreenTextColor());
@@ -339,8 +327,7 @@ public class LyricsBackgroundStyleTest {
         Settings.LYRICS_FULLSCREEN_TEXT_COLOR_SLOT.save(4);
         assertTrue(LyricsBackgroundStyle.hasSavedFullscreenTextColor());
 
-        LyricsBackgroundStyle.resetPanelBackground(Utils.getContext());
-        LyricsBackgroundStyle.resetPanelTextColor();
+        resetStyle();
         assertFalse(LyricsBackgroundStyle.hasSavedFullscreenBackground(Utils.getContext()));
         assertFalse(LyricsBackgroundStyle.hasSavedFullscreenTextColor());
     }

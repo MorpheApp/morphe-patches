@@ -539,7 +539,7 @@ public final class AmbientLightController {
             if (pageColor == 0) updatePageColors();
             final int replacement = AmbientLightMath.seeThroughColor(color, pageColor, appPageColor);
             if (replacement == color) return color;
-            if (Looper.myLooper() != Looper.getMainLooper()) {
+            if (!Utils.isCurrentlyOnMainThread()) {
                 mainHandler.post(() -> pendingDrawables.put(drawable, Boolean.TRUE));
                 return color;
             }
@@ -596,7 +596,7 @@ public final class AmbientLightController {
                 return color;
             }
             View view = RenderNextElementsPatch.getBackgroundView(unit);
-            if (view == null || Looper.myLooper() != Looper.getMainLooper()) return color;
+            if (view == null || !Utils.isCurrentlyOnMainThread()) return color;
             if (!seeThrough) {
                 PageAmbientColors.keepRenderNextColor(unit);
                 return color;

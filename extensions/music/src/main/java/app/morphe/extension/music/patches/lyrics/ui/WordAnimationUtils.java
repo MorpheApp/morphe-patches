@@ -519,7 +519,7 @@ public final class WordAnimationUtils {
         public int get(int base, float a) {
             if (base == baseColor && a == alpha) return cachedColor;
             int newAlpha = Math.max(0, Math.min(255, Math.round(Color.alpha(base) * a)));
-            int c = Color.argb(newAlpha, Color.red(base), Color.green(base), Color.blue(base));
+            int c = Utils.withAlpha(base, newAlpha);
             baseColor = base;
             alpha = a;
             cachedColor = c;
@@ -2081,7 +2081,7 @@ public final class WordAnimationUtils {
                     // Dictionary / ICU word ids are the single source of truth for word edges.
                     sameWord = prevGroup == nextGroup;
                 } else if (prevGroup >= 0 || nextGroup >= 0) {
-                    // A word with an id never joins an ungrouped neighbour.
+                    // A word with an id never joins an ungrouped neighbor.
                     sameWord = false;
                 } else {
                     // No word ids at all: fall back to the written spaces and script changes.
@@ -2198,7 +2198,7 @@ public final class WordAnimationUtils {
         // Karaoke dims every word but the one being sung.
         if (!karaokeWordActive(wordStartMs, wordEndMs, nowMs, karaokeEnabled)) {
             // Karaoke does not keep sung words lit: only the word being sung stays bright,
-            // every other word returns to the unsung colour.
+            // every other word returns to the unsung color.
             out.mode = WIPE_UNLIT;
             out.clipEdge = 0f;
             return;

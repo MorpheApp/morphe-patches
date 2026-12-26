@@ -258,9 +258,12 @@ Sisselogimiseks vajutage allpoolset nuppu Jätka"</string>
   <string name="morphe_hide_notification_media_prev_next_summary">Peidab nupud Eelmine ja Järgmine meediateavituses, lukustatud ekraanil ja kõrvaside juhtimises</string>
   <string name="morphe_disable_notification_media_seekbar_title">Keela otsinguliist</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Hoiab ära otsinguriiba lohistamise lukuseinal ja teavituste paneelil</string>
-  <string name="morphe_seek_notification_media_prev_next_title">Otsi nuppidega Eelmine &amp; Järgmine</string>
-  <string name="morphe_seek_notification_media_prev_next_ai_hint">Pane teavitusala ja lukustuskuva nupud lugude vahetamise asemel edasi- ja tagasikerimist teostama</string>
-  <string name="morphe_seek_notification_media_prev_next_summary">Muudab meateavituse, lukusekraani ja kõrvaklappide juhtimised nii, et need mähivad videoid edasi või tagasi selle asemel, et videoid vahetada</string>
+  <string name="morphe_notification_media_prev_next_title">Eelmine &amp; järgmine nupud</string>
+  <string name="morphe_notification_media_prev_next_ai_hint">Pane teavitusala ja lukustuskuva nupud lugude vahetamise asemel edasi- ja tagasikerimist teostama</string>
+  <string name="morphe_notification_media_prev_next_summary">Meediamärguande, lukustuskuva ja kõrvaklappide juhtnuppude jaoks</string>
+  <string name="morphe_notification_media_prev_next_entry_change_video">Videote vahetamine</string>
+  <string name="morphe_notification_media_prev_next_entry_seek">Kerimine tagasi ja edasi</string>
+  <string name="morphe_notification_media_prev_next_entry_hide">Peida</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Tagasi kerimise pikkus</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Sekundid, mille võrra nupul \"Eelmine\" vajutades tagasi keritakse</string>
   <string name="morphe_seek_notification_media_fast_forward_length_title">Edasi kerimise pikkus</string>
@@ -502,6 +505,10 @@ Vaadatud video ID saadetakse Return YouTube Dislike API-le ning teie meeldimis- 
   <string name="morphe_glass_category_title">Klaas</string>
   <string name="morphe_cancel">Tühista</string>
   <string name="morphe_comments_screen_summary">Vali, millised komponendid kommentaaride jaotises kuvatakse</string>
+  <string name="morphe_comment_translate_title">Tõlgi kommentaare</string>
+  <string name="morphe_comment_translate_summary">Tõlgib kommentaarid kohe, kui need ekraanile ilmuvad</string>
+  <string name="morphe_comment_translate_style_title">Tõlke stiil</string>
+  <string name="morphe_comment_translate_style_original_and_translated">Originaal (tõlgitud)</string>
   <string name="morphe_copy_code">Kopeeri kood</string>
   <string name="morphe_corner_radius_title">Nurga raadius</string>
   <string name="morphe_do_not_show_again">Ära rohkem näita</string>
@@ -542,7 +549,9 @@ Vaadatud video ID saadetakse Return YouTube Dislike API-le ning teie meeldimis- 
   <string name="morphe_private_user_id_title">Teie privaatne kasutaja ID</string>
   <string name="morphe_rename">Nimeta ümber</string>
   <string name="morphe_show_settings_button_title">Kuva seadete nupp</string>
-  <string name="morphe_show_settings_button_type_title">Seadete nupu tegevus</string>
+  <string name="morphe_settings_button_entry_off">Väljas</string>
+  <string name="morphe_settings_button_entry_morphe">Puudutamine avab Morphe seaded, pikk vajutus avab rakenduse seaded</string>
+  <string name="morphe_settings_button_entry_app">Puudutamine avab rakenduse seaded, pikk vajutus avab Morphe seaded</string>
   <string name="morphe_show_video_effect_menu_title">Kuva videofekti menüü</string>
   <string name="morphe_submit">Saada</string>
   <string name="morphe_time_adjustment_step_title">Aja reguleerimise samm</string>

@@ -26,6 +26,10 @@ import java.security.GeneralSecurityException;
 import java.security.cert.CertificateException;
 import java.security.cert.X509Certificate;
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import javax.net.ssl.SSLContext;
@@ -47,19 +51,23 @@ public final class CastConnection implements Closeable {
     /**
      * The media to load: the title and image the receiver shows, and the position to start at.
      *
-     * @param artist        Artist of a song, which the receiver shows below the title, or null for a video.
-     * @param live          If the media is a live stream without an end, which the receiver cannot seek.
-     * @param textTracks    Captions the receiver can show.
-     * @param activeTrackId ID of the captions to show, or {@link #NO_TRACK}.
+     * @param artist          Artist of a song, which the receiver shows below the title, or null for a video.
+     * @param live            If the media is a live stream without an end, which the receiver cannot seek.
+     * @param durationSeconds Length of the media, or 0 to let the receiver find it.
+     * @param textTracks      Captions the receiver can show.
+     * @param activeTrackId   ID of the captions to show, or {@link #NO_TRACK}.
      */
     public record Media(String title, @Nullable String artist, @Nullable String imageUrl, double startSeconds,
-                        boolean live, List<TextTrack> textTracks, int activeTrackId) {
+                        boolean live, double durationSeconds, List<TextTrack> textTracks, int activeTrackId) {
     }
 
     /**
      * WebVTT captions.
      */
     public record TextTrack(int id, String url, String language) {
+    }
+
+    private record QueueRequest(int id, CompletableFuture<Boolean> accepted) {
     }
 
     public static final int NO_TRACK = -1;
@@ -116,6 +124,11 @@ public final class CastConnection implements Closeable {
      * Time for the receiver to start playing after a load, including its first buffering.
      */
     private static final int LOAD_TIMEOUT_MILLISECONDS = 45_000;
+    /**
+     * How long before the end of the media the receiver may load the next one in the queue.
+     */
+    private static final int QUEUE_PRELOAD_SECONDS = 10;
+    private static final int QUEUE_TIMEOUT_MILLISECONDS = 2_000;
     private static final int MAX_MESSAGE_BYTES = 64 * 1024;
 
     private final SSLSocket socket;
@@ -128,6 +141,16 @@ public final class CastConnection implements Closeable {
     @Nullable
     private String sessionId;
     private final AtomicInteger mediaSessionId = new AtomicInteger();
+    /**
+     * Item of the receiver queue that plays, or 0 if unknown.
+     */
+    private volatile int currentItemId;
+    /**
+     * Item that played when media was last added to the queue, or 0 if none was.
+     */
+    private volatile int queuedAfterItemId;
+    @Nullable
+    private volatile QueueRequest queueRequest;
     private volatile double volumeLevel = 1;
     private volatile boolean closed;
     /**
@@ -207,17 +230,14 @@ public final class CastConnection implements Closeable {
         send(transportId, NAMESPACE_MEDIA, new JSONObject()
                 .put("type", "LOAD")
                 .put("requestId", loadRequestId)
-                .put("media", new JSONObject()
-                        .put("contentId", url)
-                        .put("contentType", contentType)
-                        .put("streamType", media.live() ? "LIVE" : "BUFFERED")
-                        .put("metadata", metadata(media))
-                        .put("tracks", textTracks(media.textTracks())))
+                .put("media", mediaInfo(url, contentType, media))
                 .put("activeTrackIds", activeTrackIds(media.activeTrackId()))
                 .put("autoplay", true)
                 .put("currentTime", media.startSeconds()));
 
         activeLoadRequestId = loadRequestId;
+        // A load replaces the queue.
+        queuedAfterItemId = 0;
         final long deadline = System.currentTimeMillis() + LOAD_TIMEOUT_MILLISECONDS;
         while (System.currentTimeMillis() < deadline) {
             if (stopReading) {
@@ -266,6 +286,60 @@ public final class CastConnection implements Closeable {
         }
         Logger.printInfo(() -> "Receiver did not start playing in time");
         return false;
+    }
+
+    /**
+     * Adds media to the end of the queue of the receiver, to play once the media before it ends.
+     * Blocks until the receiver answers, which {@link #readUntilClosed} reads on another thread.
+     *
+     * @return If the receiver accepted the media.
+     */
+    public boolean queueNext(String url, String contentType, Media media) throws IOException, JSONException {
+        final int sessionId = mediaSessionId.get();
+        if (transportId == null || sessionId == 0) {
+            return false;
+        }
+        final int itemId = currentItemId;
+        if (itemId != 0 && itemId == queuedAfterItemId) {
+            // The media queued before did not play yet, and would play first.
+            return false;
+        }
+        QueueRequest request = new QueueRequest(requestId.getAndIncrement(), new CompletableFuture<>());
+        queueRequest = request;
+        send(transportId, NAMESPACE_MEDIA, new JSONObject()
+                .put("type", "QUEUE_INSERT")
+                .put("mediaSessionId", sessionId)
+                .put("requestId", request.id())
+                .put("items", new JSONArray().put(new JSONObject()
+                        .put("media", mediaInfo(url, contentType, media))
+                        .put("autoplay", true)
+                        .put("preloadTime", QUEUE_PRELOAD_SECONDS))));
+        try {
+            final boolean accepted = request.accepted().get(QUEUE_TIMEOUT_MILLISECONDS, TimeUnit.MILLISECONDS);
+            if (accepted) {
+                queuedAfterItemId = itemId;
+            }
+            return accepted;
+        } catch (InterruptedException ex) {
+            Thread.currentThread().interrupt();
+            return false;
+        } catch (ExecutionException | TimeoutException ex) {
+            Logger.printInfo(() -> "Receiver did not answer to the queued media", ex);
+            return false;
+        }
+    }
+
+    private static JSONObject mediaInfo(String url, String contentType, Media media) throws JSONException {
+        JSONObject info = new JSONObject()
+                .put("contentId", url)
+                .put("contentType", contentType)
+                .put("streamType", media.live() ? "LIVE" : "BUFFERED")
+                .put("metadata", metadata(media))
+                .put("tracks", textTracks(media.textTracks()));
+        if (media.durationSeconds() > 0) {
+            info.put("duration", media.durationSeconds());
+        }
+        return info;
     }
 
     /**
@@ -396,6 +470,10 @@ public final class CastConnection implements Closeable {
                 }
                 JSONObject payload = new JSONObject(message.getPayloadUtf8());
                 String type = payload.optString("type");
+                QueueRequest request = queueRequest;
+                if (request != null && payload.optInt("requestId", -1) == request.id()) {
+                    request.accepted().complete(type.equals("MEDIA_STATUS") || type.equals("QUEUE_CHANGE"));
+                }
                 switch (type) {
                     case "MEDIA_STATUS" -> {
                         JSONArray statuses = payload.optJSONArray("status");
@@ -486,6 +564,7 @@ public final class CastConnection implements Closeable {
         if (status.has("mediaSessionId")) {
             mediaSessionId.updateAndGet(current -> status.optInt("mediaSessionId", current));
         }
+        currentItemId = status.optInt("currentItemId", currentItemId);
     }
 
     private void pingIfDue() throws IOException, JSONException {

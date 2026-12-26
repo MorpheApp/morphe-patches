@@ -712,6 +712,20 @@ Ini tidak dapat dimatikan di dalam aplikasi. Hanya menghapus data aplikasi yang 
   <string name="morphe_app_icon_choose_title">Pilih ikon aplikasi</string>
   <string name="morphe_app_icon_default">Bawaan</string>
   <string name="morphe_app_icon_unknown">Tidak diketahui</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">Subtitle otomatis</string>
+  <string name="morphe_auto_captions_summary">Menampilkan teks pada video yang tidak memilikinya. Teks dibuat oleh ponsel Anda, jadi suaranya tidak dikirim ke mana pun. Memerlukan Android 13 atau yang lebih baru. Reddit akan meminta izin mikrofon, tetapi hanya suara dari video yang digunakan</string>
+  <string name="morphe_auto_captions_ai_hint">Subtitle untuk video, ucapan ke teks, tonton tanpa suara, gangguan pendengaran</string>
+  <string name="morphe_auto_captions_engine_title">Mesin subtitle</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">Tombol CC pada video</string>
+  <string name="morphe_auto_captions_button_summary">Ketuk CC pada video untuk menyembunyikan atau menampilkan subtitle</string>
+  <string name="morphe_auto_captions_button_show">Tampilkan subtitle</string>
+  <string name="morphe_auto_captions_button_hide">Sembunyikan subtitle</string>
+  <string name="morphe_auto_captions_downloading">Mengunduh model subtitle…</string>
+  <string name="morphe_auto_captions_nano_unavailable">Gemini Nano tidak tersedia di ponsel ini. Menggunakan Android</string>
+  <string name="morphe_auto_captions_unavailable">Subtitle tidak tersedia di ponsel ini</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Nonaktifkan penyegaran otomatis feed beranda</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Kembali ke aplikasi setelah beberapa saat tidak lagi memuat ulang feed beranda dan memindahkannya ke atas. Tarik untuk menyegarkan tetap berfungsi</string>

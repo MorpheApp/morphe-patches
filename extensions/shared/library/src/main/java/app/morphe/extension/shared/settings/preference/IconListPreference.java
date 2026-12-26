@@ -100,9 +100,6 @@ public class IconListPreference extends CustomDialogListPreference {
         return context.getPackageManager().getApplicationIcon(context.getApplicationInfo());
     }
 
-    @Nullable
-    private Drawable[] iconDrawables;
-
     public IconListPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
     }
@@ -209,12 +206,11 @@ public class IconListPreference extends CustomDialogListPreference {
 
     @Override
     protected void showDialog(Bundle state) {
-        if (iconDrawables == null) {
-            CharSequence[] values = getEntryValues();
-            iconDrawables = new Drawable[values == null ? 0 : values.length];
-            for (int i = 0; i < iconDrawables.length; i++) {
-                iconDrawables[i] = resolveIconDrawable(values[i].toString());
-            }
+        // An icon can change, such as the one of a custom color.
+        CharSequence[] values = getEntryValues();
+        Drawable[] iconDrawables = new Drawable[values == null ? 0 : values.length];
+        for (int i = 0; i < iconDrawables.length; i++) {
+            iconDrawables[i] = resolveIconDrawable(values[i].toString());
         }
 
         // Fall back to parent if no drawables could be resolved.

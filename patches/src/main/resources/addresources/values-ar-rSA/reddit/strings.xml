@@ -712,6 +712,20 @@ Second \"item\" text"</string>
   <string name="morphe_app_icon_choose_title">اختر أيقونة التطبيق</string>
   <string name="morphe_app_icon_default">الافتراضي</string>
   <string name="morphe_app_icon_unknown">غير معروف</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">الترجمة التلقائية</string>
+  <string name="morphe_auto_captions_summary">يعرض الترجمة فوق مقاطع الفيديو التي لا تحتوي عليها. يقوم هاتفك بإنشائها، لذا لا يتم إرسال الصوت إلى أي مكان. يتطلب نظام Android 13 أو أحدث. يطلب Reddit إذن الميكروفون، لكن يتم استخدام صوت مقطع الفيديو فقط</string>
+  <string name="morphe_auto_captions_ai_hint">ترجمات للفيديوهات، تحويل الكلام إلى نص، مشاهدة بدون صوت، ضعف السمع</string>
+  <string name="morphe_auto_captions_engine_title">محرك الترجمة</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">زر CC على مقاطع الفيديو</string>
+  <string name="morphe_auto_captions_button_summary">اضغط على CC في مقطع فيديو لإخفاء الترجمة أو إظهارها</string>
+  <string name="morphe_auto_captions_button_show">إظهار الترجمة</string>
+  <string name="morphe_auto_captions_button_hide">إخفاء الترجمة</string>
+  <string name="morphe_auto_captions_downloading">جارٍ تنزيل نموذج الترجمة…</string>
+  <string name="morphe_auto_captions_nano_unavailable">Gemini Nano غير متاح على هذا الهاتف. يتم استخدام Android</string>
+  <string name="morphe_auto_captions_unavailable">الترجمة غير متاحة على هذا الهاتف</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">تعطيل تحديث خلاصة الصفحة الرئيسية تلقائيًا</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">عند العودة إلى التطبيق بعد فترة، لن يتم إعادة تحميل خلاصة الصفحة الرئيسية ونقلها إلى الأعلى. لا يزال خيار السحب للتحديث يعمل</string>

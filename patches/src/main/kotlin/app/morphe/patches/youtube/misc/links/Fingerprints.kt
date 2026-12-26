@@ -49,3 +49,14 @@ internal object CustomTabsServiceActionFingerprint : Fingerprint(
         !classDef.type.startsWith("Lapp/morphe/")
     }
 )
+
+/**
+ * Opens a link in a page of the app with a web view, instead of with the custom tabs service.
+ */
+internal object ShowWebViewBrowserFingerprint : Fingerprint(
+    returnType = "V",
+    strings = listOf("InAppBrowserRenderer missing webview renderer."),
+    filters = listOf(
+        string("InAppBrowserRenderer is null")
+    )
+)

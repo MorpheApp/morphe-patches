@@ -9,6 +9,7 @@ package app.morphe.extension.youtube.patches;
 
 import android.os.Build;
 import android.os.SystemClock;
+import android.util.SparseArray;
 import android.view.View;
 import android.view.ViewGroup;
 
@@ -61,9 +62,49 @@ public class DisableAutoFeedRefreshPatch {
      */
     public interface FragmentNavigator {
         /**
-         * @return The back stack entries of the pages. The last entry is the page being shown.
+         * @return The back stack entries of the pages of the selected tab. The last entry is the page being shown.
          */
         List<?> patch_getBackStack();
+
+        /**
+         * @return The back stacks of the other tabs, by the id of the tab.
+         */
+        Map<String, List<?>> patch_getSavedBackStacks();
+    }
+
+    /**
+     * Navigation between the pages with a back stack for each tab, in place of {@link FragmentNavigator}
+     * on some app versions.
+     */
+    public interface PaneNavigator {
+        /**
+         * @return The {@link PaneNavigatorTab} of the tabs.
+         */
+        SparseArray<?> patch_getTabs();
+    }
+
+    /**
+     * Pages of a tab. One of the page entries is of the page that the tab shows, and the other one
+     * of the first page of the tab.
+     */
+    public interface PaneNavigatorTab {
+        @Nullable
+        Object patch_getPageEntry();
+
+        @Nullable
+        Object patch_getOtherPageEntry();
+
+        /**
+         * @return The {@link PaneBackStackEntry} of the pages under the page that the tab shows.
+         */
+        List<?> patch_getBackStack();
+    }
+
+    /**
+     * Entry of the back stack of a tab, which holds the entry of the page and its saved state.
+     */
+    public interface PaneBackStackEntry {
+        Object patch_getPageEntry();
     }
 
     /**
@@ -256,9 +297,50 @@ public class DisableAutoFeedRefreshPatch {
     private static final String HISTORY_BROWSE_ID = "FEhistory";
 
     /**
+     * Browse id of the 'You' tab.
+     */
+    private static final String LIBRARY_BROWSE_ID = "FElibrary";
+
+    /**
      * Prefix of the browse ids of the playlists, also of Watch later and Liked videos.
      */
     private static final String PLAYLIST_BROWSE_ID_PREFIX = "VL";
+
+    private static final String INNERTUBE_PATH = "/youtubei/v1/";
+
+    /**
+     * Start of the paths of the requests that edit the content of the user: the playlists, the likes
+     * and the watch history.
+     */
+    private static final String[] USER_CONTENT_EDIT_PATHS = {
+            "browse/edit_playlist",
+            "feedback",
+            "like/",
+            "playlist/create",
+            "playlist/delete",
+    };
+
+    /**
+     * When the app last edited the content of the user.
+     */
+    private static volatile long userContentEditTime;
+
+    /**
+     * Injection point.
+     */
+    public static void onRequest(@Nullable String url, @Nullable Map<String, String> headers) {
+        final int pathIndex = url == null ? -1 : url.indexOf(INNERTUBE_PATH);
+        if (pathIndex < 0) {
+            return;
+        }
+        for (String path : USER_CONTENT_EDIT_PATHS) {
+            if (url.startsWith(path, pathIndex + INNERTUBE_PATH.length())) {
+                Logger.printDebug(() -> "Content of the user edited: " + path);
+                userContentEditTime = SystemClock.uptimeMillis();
+                return;
+            }
+        }
+    }
 
     /**
      * Last page shown by the navigation, and its back stack entry.
@@ -371,11 +453,17 @@ public class DisableAutoFeedRefreshPatch {
          */
         @Nullable
         final TabsBarState tabsBarState;
+        /**
+         * If the toolbar showed a back button with the page.
+         */
+        final boolean backButtonVisible;
+        final long hiddenTime = SystemClock.uptimeMillis();
 
         HiddenPage(Object page, Object entry) {
             pageRef = new WeakReference<>(page);
             entryRef = new WeakReference<>(entry);
             tabsBarState = TabsBarState.of(page);
+            backButtonVisible = NavigationBar.isBackButtonVisible();
         }
     }
 
@@ -456,6 +544,13 @@ public class DisableAutoFeedRefreshPatch {
     }
 
     /**
+     * How many pages can be hidden under the page shown, as each page keeps its views. Home, Subscriptions and
+     * the search results are hidden also above it. The first of the other pages is removed when there are more,
+     * and it is then built again from its saved state, as the app does with every page.
+     */
+    private static final int MAX_HIDDEN_PAGES = 6;
+
+    /**
      * Pages hidden under the page shown, from the first page hidden to the last.
      */
     private static final List<HiddenPage> hiddenPages = new ArrayList<>();
@@ -486,6 +581,11 @@ public class DisableAutoFeedRefreshPatch {
     private static WeakReference<Object> paneEntryRef = new WeakReference<>(null);
 
     /**
+     * Pane navigator that shows the next page.
+     */
+    private static WeakReference<PaneNavigator> paneNavigatorRef = new WeakReference<>(null);
+
+    /**
      * Injection point. Replaces the transaction call of the fragment navigator
      * that shows a page in place of the current page.
      *
@@ -494,17 +594,22 @@ public class DisableAutoFeedRefreshPatch {
     public static Object showPage(Object transactionObject, int containerId, Object page,
                                   @Nullable String tag, Object navigator) {
         Object entry = null;
-        List<?> backStack = null;
+        List<Object> backStack = null;
         try {
-            backStack = ((FragmentNavigator) navigator).patch_getBackStack();
+            FragmentNavigator fragmentNavigator = (FragmentNavigator) navigator;
+            backStack = new ArrayList<>(fragmentNavigator.patch_getBackStack());
             if (!backStack.isEmpty()) {
                 entry = backStack.get(backStack.size() - 1);
             }
+            for (List<?> savedBackStack : fragmentNavigator.patch_getSavedBackStacks().values()) {
+                backStack.addAll(savedBackStack);
+            }
         } catch (Exception ex) {
             Logger.printException(() -> "showPage failure", ex);
+            backStack = null;
         }
 
-        return showPageOfEntry((FragmentTransaction) transactionObject, containerId, page, tag, entry, backStack);
+        return showPageOfEntry((FragmentTransaction) transactionObject, containerId, page, tag, entry, backStack, false);
     }
 
     /**
@@ -535,7 +640,8 @@ public class DisableAutoFeedRefreshPatch {
      *
      * @param entry Descriptor of the page in the back stack of the pane navigator.
      */
-    public static void setPaneEntry(Object entry) {
+    public static void setPaneEntry(PaneNavigator navigator, Object entry) {
+        paneNavigatorRef = new WeakReference<>(navigator);
         paneEntryRef = new WeakReference<>(entry);
     }
 
@@ -548,23 +654,59 @@ public class DisableAutoFeedRefreshPatch {
     public static Object showPane(Object transactionObject, int containerId, Object page, @Nullable String tag) {
         Object entry = paneEntryRef.get();
         paneEntryRef = new WeakReference<>(null);
-        return showPageOfEntry((FragmentTransaction) transactionObject, containerId, page, tag, entry, null);
+
+        List<Object> backStack = null;
+        try {
+            PaneNavigator navigator = paneNavigatorRef.get();
+            if (navigator != null) {
+                backStack = new ArrayList<>();
+                SparseArray<?> tabs = navigator.patch_getTabs();
+                for (int i = 0, count = tabs.size(); i < count; i++) {
+                    PaneNavigatorTab tab = (PaneNavigatorTab) tabs.valueAt(i);
+                    backStack.add(tab.patch_getPageEntry());
+                    backStack.add(tab.patch_getOtherPageEntry());
+                    for (Object backStackEntry : tab.patch_getBackStack()) {
+                        backStack.add(((PaneBackStackEntry) backStackEntry).patch_getPageEntry());
+                    }
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "showPane failure", ex);
+            backStack = null;
+        }
+
+        return showPageOfEntry((FragmentTransaction) transactionObject, containerId, page, tag, entry, backStack, true);
+    }
+
+    /**
+     * @return If the list has the object itself, as the entries of the pane navigator can be equal to each other.
+     */
+    private static boolean containsIdentity(List<?> list, @Nullable Object object) {
+        for (Object element : list) {
+            if (element == object) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
      * A page is rebuilt when it is shown again, which takes long and loses its scroll position.
-     * Home, Subscriptions and the search results are instead only hidden under the page opened from them,
-     * and the watch history under the Shorts player, and going back shows the same page again.
-     * The pages opened from them replace each other above them.
+     * The pages and the search results are instead only hidden under the page opened from them, and going back
+     * shows the same page again, except the pages with the content of the user if it was edited in the meantime.
+     * The Shorts player is not kept, as it would play under the page opened from it.
+     * <p>
+     * The app takes the last page added to the container as the page shown, so a hidden page is shown again only
+     * after the pages added after it are removed, also if another tab can still show them.
      *
      * @param entry     Back stack entry of the page, that tells when a hidden page is shown again.
-     * @param backStack Back stack entries of the fragment navigator, that tell which hidden pages can still
-     *                  be shown again, or null if the pane navigator shows the page. The pane navigator does not
-     *                  give its back stack, so it keeps only the last page hidden, which every other page replaces.
+     * @param backStack Back stack entries of the navigator, that tell which hidden pages can still be shown again,
+     *                  or null if they are not known, and no page is then kept.
      * @return The page shown.
      */
     private static Object showPageOfEntry(FragmentTransaction transaction, int containerId, Object page,
-                                          @Nullable String tag, @Nullable Object entry, @Nullable List<?> backStack) {
+                                          @Nullable String tag, @Nullable Object entry, @Nullable List<?> backStack,
+                                          boolean paneNavigator) {
         Object shownPage = shownPageRef.get();
         Object shownPageEntry = shownPageEntryRef.get();
         final boolean hadHiddenPages = !hiddenPages.isEmpty();
@@ -573,6 +715,8 @@ public class DisableAutoFeedRefreshPatch {
         try {
             // The fragment manager check skips the pages of an activity that was recreated.
             // A hidden page whose entry left the back stack can no longer be shown again.
+            // The content of the user can be edited in the pages above it, such as a video removed from a playlist
+            // that the 'You' tab shows, so the page is then built again to show the changes, as the app does.
             for (int i = hiddenPages.size() - 1; i >= 0; i--) {
                 HiddenPage hidden = hiddenPages.get(i);
                 Object hiddenPage = hidden.pageRef.get();
@@ -580,19 +724,12 @@ public class DisableAutoFeedRefreshPatch {
                     hiddenPages.remove(i);
                     continue;
                 }
-                if (backStack != null) {
-                    Object hiddenEntry = hidden.entryRef.get();
-                    boolean inBackStack = false;
-                    for (Object backStackEntry : backStack) {
-                        if (backStackEntry == hiddenEntry) {
-                            inBackStack = true;
-                            break;
-                        }
-                    }
-                    if (!inBackStack) {
-                        transaction.patch_remove(hiddenPage);
-                        hiddenPages.remove(i);
-                    }
+                Object hiddenEntry = hidden.entryRef.get();
+                if (hiddenEntry == null || backStack == null || !containsIdentity(backStack, hiddenEntry)
+                        || (hiddenEntry == entry && userContentEditTime >= hidden.hiddenTime
+                        && isUserContentPage(hiddenPage))) {
+                    transaction.patch_remove(hiddenPage);
+                    hiddenPages.remove(i);
                 }
             }
 
@@ -605,11 +742,13 @@ public class DisableAutoFeedRefreshPatch {
             }
 
             final boolean shownPageAdded = shownPage != null && transaction.patch_isAddedToManager(shownPage);
+            // The entry is the same if the navigator builds the page shown again, such as to refresh it.
+            // The entry is not in the back stack if the page is left by going back, or replaced.
             final boolean keepShownPage = entry != null && shownPageEntry != null && shownPageAdded
-                    && (isKeptBrowsePage(shownPage, HOME_BROWSE_ID)
-                    || isKeptBrowsePage(shownPage, SUBSCRIPTIONS_BROWSE_ID)
-                    || shownPage instanceof NavigationBar.SearchResultsPage
-                    || (page instanceof ShortsPaneFragment && isKeptBrowsePage(shownPage, HISTORY_BROWSE_ID)));
+                    && entry != shownPageEntry
+                    && backStack != null && containsIdentity(backStack, shownPageEntry)
+                    && (shownPage instanceof NavigationBar.BrowsePage
+                    || shownPage instanceof NavigationBar.SearchResultsPage);
 
             if (hiddenIndex < 0) {
                 // The back button the toolbar shows is the one of the page opened, even if the toolbar
@@ -618,7 +757,7 @@ public class DisableAutoFeedRefreshPatch {
             }
 
             if (hiddenIndex >= 0) {
-                // The pages hidden after it were opened from it.
+                // The pages hidden after it were added after it.
                 for (int i = hiddenPages.size() - 1; i > hiddenIndex; i--) {
                     Object hiddenPage = hiddenPages.remove(i).pageRef.get();
                     if (hiddenPage != null) {
@@ -632,9 +771,11 @@ public class DisableAutoFeedRefreshPatch {
                 }
                 transaction.patch_show(pageShown);
                 // The back button of the previous page stays a moment after the page sets its toolbar buttons.
-                // Only Home and Subscriptions show no back button. The other kept pages show their own back button,
-                // and the toolbar shows every back button in the same view, so it is not the one of the previous page.
-                if (isKeptBrowsePage(pageShown, HOME_BROWSE_ID) || isKeptBrowsePage(pageShown, SUBSCRIPTIONS_BROWSE_ID)) {
+                // Only Home, Subscriptions and the 'You' tab show no back button. The other kept pages show their own
+                // back button, and the toolbar shows every back button in the same view, so it is not the one of
+                // the previous page.
+                if (isKeptBrowsePage(pageShown, HOME_BROWSE_ID) || isKeptBrowsePage(pageShown, SUBSCRIPTIONS_BROWSE_ID)
+                        || (isKeptBrowsePage(pageShown, LIBRARY_BROWSE_ID) && !hiddenPageShown.backButtonVisible)) {
                     transaction.patch_runOnCommit(NavigationBar::keptPageShown);
                 }
                 // The hooks of the page that is opened run first, as when the page is created.
@@ -665,21 +806,21 @@ public class DisableAutoFeedRefreshPatch {
                 }
                 action = "Showing the hidden page again";
             } else if (keepShownPage) {
-                if (backStack == null) {
-                    for (HiddenPage hidden : hiddenPages) {
-                        Object hiddenPage = hidden.pageRef.get();
-                        if (hiddenPage != null) {
-                            transaction.patch_remove(hiddenPage);
-                        }
-                    }
-                    hiddenPages.clear();
-                }
                 transaction.patch_hide(shownPage);
                 transaction.patch_add(containerId, page, tag);
                 hiddenPages.add(new HiddenPage(shownPage, shownPageEntry));
+                for (int i = 0; i < hiddenPages.size() - 1 && hiddenPages.size() > MAX_HIDDEN_PAGES; i++) {
+                    Object hiddenPage = hiddenPages.get(i).pageRef.get();
+                    if (hiddenPage != null && !isKeptBrowsePage(hiddenPage, HOME_BROWSE_ID)
+                            && !isKeptBrowsePage(hiddenPage, SUBSCRIPTIONS_BROWSE_ID)
+                            && !(hiddenPage instanceof NavigationBar.SearchResultsPage)) {
+                        transaction.patch_remove(hiddenPage);
+                        hiddenPages.remove(i--);
+                    }
+                }
                 transaction.patch_runOnCommit(DisableAutoFeedRefreshPatch::stopInlinePlayback);
                 action = "Hiding the previous page under the page";
-            } else if (backStack != null && !hiddenPages.isEmpty()) {
+            } else if (!hiddenPages.isEmpty()) {
                 // Replacing the page would also remove the hidden pages.
                 if (shownPageAdded) {
                     transaction.patch_remove(shownPage);
@@ -713,9 +854,10 @@ public class DisableAutoFeedRefreshPatch {
             Object pageShownFinal = pageShown;
             String actionFinal = action;
             final int hiddenCount = hiddenPages.size();
-            Logger.printDebug(() -> actionFinal + " (" + (backStack == null ? "pane" : "fragment") + " navigator): "
+            Logger.printDebug(() -> actionFinal + " (" + (paneNavigator ? "pane" : "fragment") + " navigator): "
                     + getPageName(pageShownFinal) + ", previous page: " + getPageName(shownPage)
-                    + ", hidden pages: " + hiddenCount + ", entry: " + (entry != null));
+                    + ", hidden pages: " + hiddenCount + ", entry: " + (entry != null)
+                    + ", back stack: " + (backStack == null ? "none" : backStack.size()));
             // The time until the transaction is executed tells if showing the page is slow.
             final long startTime = SystemClock.uptimeMillis();
             transaction.patch_runOnCommit(() -> Logger.printDebug(() -> "Page transaction executed after: "
@@ -770,6 +912,19 @@ public class DisableAutoFeedRefreshPatch {
             }
         }
         return null;
+    }
+
+    /**
+     * @return If the page shows the content of the user, such as the 'You' tab, the watch history and the playlists,
+     * and not a feed, a channel or the Shorts player.
+     */
+    private static boolean isUserContentPage(@Nullable Object page) {
+        if (!(page instanceof NavigationBar.BrowsePage browsePage)) {
+            return false;
+        }
+        String browseId = browsePage.patch_getBrowseId();
+        return browseId != null && !browseId.equals(HOME_BROWSE_ID) && !browseId.equals(SUBSCRIPTIONS_BROWSE_ID)
+                && (browseId.startsWith("FE") || browseId.startsWith(PLAYLIST_BROWSE_ID_PREFIX));
     }
 
     private static boolean isKeptBrowsePage(Object page, String browseId) {

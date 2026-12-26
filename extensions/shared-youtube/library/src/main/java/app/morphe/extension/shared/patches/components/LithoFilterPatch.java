@@ -10,13 +10,18 @@
 
 package app.morphe.extension.shared.patches.components;
 
+import android.os.SystemClock;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ThreadPoolExecutor;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.StringTrieSearch;
@@ -209,8 +214,27 @@ public final class LithoFilterPatch {
      * Using more than 1 thread causes layout issues such as the 'You' tab watch/playlist shelf
      * that is sometimes incorrectly hidden (Morphe is not hiding it), and seems to
      * fix a race issue if using the active navigation tab status with litho filtering.
+     * <p>
+     * Not used if {@link SharedYouTubeSettings#DISABLE_LITHO_THREAD_LIMIT} is on.
      */
     private static final int LITHO_LAYOUT_THREAD_POOL_SIZE = 1;
+
+    /**
+     * Layouts that keep a layout thread busy for at least this long are logged,
+     * as the other layouts, such as a tapped filter chip, may have to wait for them.
+     */
+    private static final long SLOW_LAYOUT_MILLISECONDS = 500;
+
+    /**
+     * When the current layout of a layout thread started.
+     */
+    private static final ThreadLocal<Long> layoutStartTime = new ThreadLocal<>();
+
+    /**
+     * Number of components of each element in the current layout of a layout thread.
+     * Null if debug logging was off when the layout started.
+     */
+    private static final ThreadLocal<Map<String, Integer>> layoutElements = new ThreadLocal<>();
 
     static final byte[] EMPTY_BYTE_ARRAY = new byte[0];
 
@@ -308,6 +332,12 @@ public final class LithoFilterPatch {
             StringBuilder pathBuilder = contextInterface.patch_getPathBuilder();
             if (Utils.isEmpty(identifier) || Utils.isEmpty(pathBuilder)) {
                 return false;
+            }
+
+            Map<String, Integer> elements = layoutElements.get();
+            if (elements != null) {
+                final int nameLength = identifier.indexOf('|');
+                elements.merge(nameLength < 0 ? identifier : identifier.substring(0, nameLength), 1, Integer::sum);
             }
 
             LithoFilterParameters parameter = new LithoFilterParameters(
@@ -583,6 +613,8 @@ public final class LithoFilterPatch {
      * Injection point.
      */
     public static int getExecutorCorePoolSize(int originalCorePoolSize) {
+        if (SharedYouTubeSettings.DISABLE_LITHO_THREAD_LIMIT.get()) return originalCorePoolSize;
+
         if (originalCorePoolSize != LITHO_LAYOUT_THREAD_POOL_SIZE) {
             Logger.printDebug(() -> "Overriding core thread pool size from: " + originalCorePoolSize
                     + " to: " + LITHO_LAYOUT_THREAD_POOL_SIZE);
@@ -595,11 +627,45 @@ public final class LithoFilterPatch {
      * Injection point.
      */
     public static int getExecutorMaxThreads(int originalMaxThreads) {
+        if (SharedYouTubeSettings.DISABLE_LITHO_THREAD_LIMIT.get()) return originalMaxThreads;
+
         if (originalMaxThreads != LITHO_LAYOUT_THREAD_POOL_SIZE) {
             Logger.printDebug(() -> "Overriding max thread pool size from: " + originalMaxThreads
                     + " to: " + LITHO_LAYOUT_THREAD_POOL_SIZE);
         }
 
         return LITHO_LAYOUT_THREAD_POOL_SIZE;
+    }
+
+    /**
+     * Injection point.
+     * Called on a layout thread before each layout.
+     */
+    public static void onLayoutStarted() {
+        if (Logger.isDebugEnabled()) {
+            layoutStartTime.set(SystemClock.elapsedRealtime());
+            layoutElements.set(new HashMap<>());
+        }
+    }
+
+    /**
+     * Injection point.
+     * Called on a layout thread after each layout.
+     */
+    public static void onLayoutFinished(ThreadPoolExecutor executor) {
+        Map<String, Integer> elements = layoutElements.get();
+        // Null if debug logging is off.
+        if (elements == null) return;
+        layoutElements.remove();
+
+        Long startTime = layoutStartTime.get();
+        if (startTime == null) return;
+
+        final long duration = SystemClock.elapsedRealtime() - startTime;
+        if (duration >= SLOW_LAYOUT_MILLISECONDS) {
+            Logger.printDebug(() -> "Slow layout kept " + Thread.currentThread().getName()
+                    + " busy for: " + duration + "ms, layouts waiting: " + executor.getQueue().size()
+                    + ", threads: " + executor.getPoolSize() + ", components: " + elements);
+        }
     }
 }

@@ -53,19 +53,19 @@ import com.android.tools.smali.dexlib2.immutable.reference.ImmutableFieldReferen
 
 private const val EXTENSION = "Lapp/morphe/extension/music/patches"
 private const val PATCH_CLASS = "$EXTENSION/ManualSongReplacementPatch;"
-private const val QUEUE_ROW = "$EXTENSION/ManualSongReplacementPatch\$Row;"
+private const val QUEUE_ROW = $$"$$EXTENSION/ManualSongReplacementPatch$Row;"
 private const val MENU_CONTEXT = "$EXTENSION/PlaylistMenuContext;"
-private const val MENU_PAGE = "$EXTENSION/PlaylistMenuContext\$Page;"
-private const val MENU_ROW = "$EXTENSION/PlaylistMenuContext\$Row;"
-private const val MENU_LIST = "$EXTENSION/PlaylistMenuContext\$ListHost;"
+private const val MENU_PAGE = $$"$$EXTENSION/PlaylistMenuContext$Page;"
+private const val MENU_ROW = $$"$$EXTENSION/PlaylistMenuContext$Row;"
+private const val MENU_LIST = $$"$$EXTENSION/PlaylistMenuContext$ListHost;"
 private const val SHELF = "$EXTENSION/PlaylistShelfBinding;"
-private const val SHELF_ITEM = "$EXTENSION/PlaylistShelfBinding\$Item;"
-private const val SHELF_WRAPPER = "$EXTENSION/PlaylistShelfBinding\$Wrapper;"
-private const val SHELF_OWNER = "$EXTENSION/PlaylistShelfBinding\$Owner;"
+private const val SHELF_ITEM = $$"$$EXTENSION/PlaylistShelfBinding$Item;"
+private const val SHELF_WRAPPER = $$"$$EXTENSION/PlaylistShelfBinding$Wrapper;"
+private const val SHELF_OWNER = $$"$$EXTENSION/PlaylistShelfBinding$Owner;"
 private const val QUEUE_ORIGIN = "$EXTENSION/QueueOrigin;"
-private const val QUEUE_PAYLOAD = "$EXTENSION/QueueOrigin\$Payload;"
+private const val QUEUE_PAYLOAD = $$"$$EXTENSION/QueueOrigin$Payload;"
 private const val QUEUE_DISPLAY = "$EXTENSION/ReplacementQueueDisplay;"
-private const val QUEUE_DISPLAY_ITEM = "$EXTENSION/ReplacementQueueDisplay\$Item;"
+private const val QUEUE_DISPLAY_ITEM = $$"$$EXTENSION/ReplacementQueueDisplay$Item;"
 
 /**
  * Smali that parses the proto bytes of register [bytes] as [type] into v0. Uses v0 and v1.
@@ -137,7 +137,6 @@ val manualSongReplacementPatch = patch(
             SwitchPreference("morphe_music_manual_replacement", summary = true),
             NonInteractivePreference(
                 "morphe_music_clear_replacements",
-                titleKey = null,
                 summaryKey = null,
                 tag = "app.morphe.extension.music.patches.ClearSongReplacementsPreference",
                 selectable = true
@@ -267,7 +266,7 @@ private fun hookPlaylistPages() {
 }
 
 /**
- * Adds the replace item to the menus of playlist rows.
+ * Adds the replacement item to the menus of playlist rows.
  */
 private fun hookPlaylistMenus() {
     // Element rows, and native rows before 9.44, open their menu with a command.

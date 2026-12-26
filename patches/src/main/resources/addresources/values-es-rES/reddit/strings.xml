@@ -712,6 +712,20 @@ Esto no se puede desactivar en la aplicación. Solo borrar los datos de la aplic
   <string name="morphe_app_icon_choose_title">Elegir icono de la aplicación</string>
   <string name="morphe_app_icon_default">Predeterminado</string>
   <string name="morphe_app_icon_unknown">Desconocido</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">Subtítulos automáticos</string>
+  <string name="morphe_auto_captions_summary">Muestra subtítulos sobre los vídeos que no tienen. Los genera tu teléfono, así que el sonido no se envía a ninguna parte. Requiere Android 13 o posterior. Reddit pide el permiso del micrófono, pero solo se usa el sonido del vídeo</string>
+  <string name="morphe_auto_captions_ai_hint">Subtítulos para vídeos, voz a texto, ver sin sonido, personas con dificultades auditivas</string>
+  <string name="morphe_auto_captions_engine_title">Motor de subtítulos</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">Botón CC en los vídeos</string>
+  <string name="morphe_auto_captions_button_summary">Toca CC en un vídeo para ocultar o mostrar los subtítulos</string>
+  <string name="morphe_auto_captions_button_show">Mostrar subtítulos</string>
+  <string name="morphe_auto_captions_button_hide">Ocultar subtítulos</string>
+  <string name="morphe_auto_captions_downloading">Descargando el modelo de subtítulos…</string>
+  <string name="morphe_auto_captions_nano_unavailable">Gemini Nano no está disponible en este teléfono. Se usa Android</string>
+  <string name="morphe_auto_captions_unavailable">Los subtítulos no están disponibles en este teléfono</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Desactivar actualización automática del feed de inicio</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Al volver a la aplicación después de un tiempo, el feed de inicio ya no se recarga ni se desplaza hacia arriba. Deslizar para actualizar sigue funcionando</string>

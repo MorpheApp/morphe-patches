@@ -20,17 +20,15 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
-import android.window.OnBackInvokedCallback;
-import android.window.OnBackInvokedDispatcher;
 
 import androidx.annotation.Nullable;
-import androidx.annotation.RequiresApi;
 
 import java.lang.ref.WeakReference;
 import java.util.List;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.ui.BackCallback;
 import app.morphe.extension.shared.ui.WindowTouchInterceptor;
 import app.morphe.extension.youtube.holdgesture.HoldGesture.Adjust;
 import app.morphe.extension.youtube.holdgesture.HoldGesture.Outcome;
@@ -127,7 +125,7 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
     private boolean screenLocked;
     private boolean unlockPressed;
     @Nullable
-    private Object backBlocker;
+    private Runnable stopBackCallback;
     private final Runnable tickGesture = this::tickGesture;
 
     /** Speed to go back to when the hold ends without a lock. */
@@ -650,16 +648,16 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
 
     private void blockBack(@Nullable Activity activity) {
         releaseBack();
-        if (activity != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            backBlocker = BackBlocker.block(activity, this::onBackWhileLocked);
+        if (activity != null) {
+            stopBackCallback = BackCallback.register(activity.getWindow(), this::onBackWhileLocked);
         }
     }
 
     private void releaseBack() {
-        if (backBlocker != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            BackBlocker.release(backBlocker);
+        if (stopBackCallback != null) {
+            stopBackCallback.run();
+            stopBackCallback = null;
         }
-        backBlocker = null;
     }
 
     private void unlockScreen() {
@@ -708,25 +706,6 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
         HoldGestureOverlayView overlay = overlayRef.get();
         if (overlay != null) {
             overlay.showUnlock();
-        }
-    }
-
-    /**
-     * Keeps the back gesture from the app on Android versions where it does not come as a key.
-     */
-    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
-    private record BackBlocker(OnBackInvokedDispatcher dispatcher, OnBackInvokedCallback callback) {
-        static Object block(Activity activity, Runnable onBack) {
-            OnBackInvokedDispatcher dispatcher = activity.getOnBackInvokedDispatcher();
-            OnBackInvokedCallback callback = onBack::run;
-            dispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_OVERLAY, callback);
-            return new BackBlocker(dispatcher, callback);
-        }
-
-        static void release(Object blocker) {
-            if (blocker instanceof BackBlocker backBlocker) {
-                backBlocker.dispatcher.unregisterOnBackInvokedCallback(backBlocker.callback);
-            }
         }
     }
 

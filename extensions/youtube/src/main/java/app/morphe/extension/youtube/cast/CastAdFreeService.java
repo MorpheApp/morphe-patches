@@ -345,7 +345,7 @@ public final class CastAdFreeService extends Service {
         paused = false;
         CastConnection.Listener listener = createListener(castConnection, streams.title);
         CastConnection.Media media = new CastConnection.Media(streams.title, null, thumbnailUrl(video.id()),
-                video.startSeconds(), false, textTracks, captionsTrackId(streams.captionsIndex(captionsVssId)));
+                video.startSeconds(), false, 0, textTracks, captionsTrackId(streams.captionsIndex(captionsVssId)));
 
         // DASH plays the qualities of one codec, and adapts to the network.
         // Receivers without a DASH player get one file instead.

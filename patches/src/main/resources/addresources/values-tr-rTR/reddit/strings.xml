@@ -712,6 +712,20 @@ Bu işlem uygulama içinden kapatılamaz. Yalnızca uygulama verilerini temizlem
   <string name="morphe_app_icon_choose_title">Uygulama simgesi seç</string>
   <string name="morphe_app_icon_default">Varsayılan</string>
   <string name="morphe_app_icon_unknown">Bilinmiyor</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">Otomatik altyazılar</string>
+  <string name="morphe_auto_captions_summary">Altyazısı olmayan videoların üzerinde altyazı gösterir. Altyazılar telefonunuzda oluşturulur, bu yüzden ses hiçbir yere gönderilmez. Android 13 veya daha yeni bir sürüm gerektirir. Reddit mikrofon izni ister, ancak yalnızca videonun sesi kullanılır</string>
+  <string name="morphe_auto_captions_ai_hint">Videolar için altyazılar, konuşmadan metne, sessiz izleme, işitme engelli</string>
+  <string name="morphe_auto_captions_engine_title">Altyazı motoru</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">Videolardaki CC düğmesi</string>
+  <string name="morphe_auto_captions_button_summary">Altyazıları gizlemek veya göstermek için bir videodaki CC simgesine dokunun</string>
+  <string name="morphe_auto_captions_button_show">Altyazıları göster</string>
+  <string name="morphe_auto_captions_button_hide">Altyazıları gizle</string>
+  <string name="morphe_auto_captions_downloading">Altyazı modeli indiriliyor…</string>
+  <string name="morphe_auto_captions_nano_unavailable">Gemini Nano bu telefonda kullanılamıyor. Android kullanılıyor</string>
+  <string name="morphe_auto_captions_unavailable">Altyazılar bu telefonda kullanılamıyor</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Ana akış otomatik yenilemeyi devre dışı bırak</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Bir süre sonra uygulamaya dönüldüğünde ana akış artık yeniden yüklenmez ve en üste taşınmaz. Aşağı çekerek yenileme hâlâ çalışır</string>

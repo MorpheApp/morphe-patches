@@ -712,6 +712,20 @@ Second \"item\" text"</string>
   <string name="morphe_app_icon_choose_title">অ্যাপ আইকন চয়ন করুন</string>
   <string name="morphe_app_icon_default">ডিফল্ট</string>
   <string name="morphe_app_icon_unknown">অজানা</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">অটো ক্যাপশন</string>
+  <string name="morphe_auto_captions_summary">যেসব ভিডিওতে ক্যাপশন নেই, সেগুলোতে ক্যাপশন দেখায়। ক্যাপশনগুলো আপনার ফোনেই তৈরি হয়, তাই শব্দ কোথাও পাঠানো হয় না। এর জন্য Android 13 বা তার নতুন সংস্করণ প্রয়োজন। Reddit মাইক্রোফোনের অনুমতি চায়, তবে শুধু ভিডিওর শব্দ ব্যবহার করা হয়</string>
+  <string name="morphe_auto_captions_ai_hint">ভিডিওর সাবটাইটেল, কথা থেকে লেখা, শব্দ ছাড়া দেখা, কম শুনতে পাওয়া</string>
+  <string name="morphe_auto_captions_engine_title">ক্যাপশন ইঞ্জিন</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">ভিডিওতে CC বোতাম</string>
+  <string name="morphe_auto_captions_button_summary">ক্যাপশন লুকাতে বা দেখাতে কোনো ভিডিওতে CC-তে ট্যাপ করুন</string>
+  <string name="morphe_auto_captions_button_show">ক্যাপশন দেখান</string>
+  <string name="morphe_auto_captions_button_hide">ক্যাপশন লুকান</string>
+  <string name="morphe_auto_captions_downloading">ক্যাপশন মডেল ডাউনলোড হচ্ছে…</string>
+  <string name="morphe_auto_captions_nano_unavailable">এই ফোনে Gemini Nano উপলব্ধ নেই। Android ব্যবহার করা হচ্ছে</string>
+  <string name="morphe_auto_captions_unavailable">এই ফোনে ক্যাপশন উপলব্ধ নেই</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">হোম ফিড অটো-রিফ্রেশ নিষ্ক্রিয় করুন</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">কিছুক্ষণ পর অ্যাপে ফিরে আসলে আর হোম ফিড রিলোড হবে না এবং এটি শীর্ষে চলে যাবে না। পুল টু রিফ্রেশ এখনও কাজ করবে</string>

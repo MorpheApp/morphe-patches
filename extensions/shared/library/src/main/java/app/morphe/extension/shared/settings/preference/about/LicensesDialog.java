@@ -58,6 +58,7 @@ class LicensesDialog extends AboutWebViewDialog {
             new License("libunibreak", LicenseContent.LIBUNIBREAK),
             new License("LiteRT-LM", LicenseContent.APACHE_2),
             new License("Lucide", LicenseContent.LUCIDE),
+            new License("ML Kit", LicenseContent.ML_KIT),
             new License("Morphe", List.of(LicenseContent.MORPHE_NOTICE, LicenseContent.GPL_3)),
             new License("Phosphor Icons", LicenseContent.PHOSPHOR_ICONS),
             new License("pinyin-pro-data", LicenseContent.PINYIN_PRO_DATA),
@@ -211,6 +212,25 @@ class LicensesDialog extends AboutWebViewDialog {
         private static LicenseContent mitWithNotes(String header, String notes) {
             return new LicenseContent("MIT License", header + "\n" + MIT_TERMS + "\n" + notes);
         }
+
+        static final LicenseContent ML_KIT = new LicenseContent("NOTICE", """
+                ML Kit GenAI Prompt API
+                ML Kit GenAI Speech Recognition API
+                ML Kit Text Recognition
+                
+                https://developers.google.com/ml-kit
+                
+                Provided by Google under the ML Kit Terms of Service:
+                https://developers.google.com/ml-kit/terms
+                
+                
+                Google Play services client libraries, which ML Kit uses
+                
+                https://developers.google.com/android/guides/setup
+                
+                Provided by Google under the Android Software Development Kit License:
+                https://developer.android.com/studio/terms.html
+                """);
 
         static final LicenseContent MORPHE_NOTICE = new LicenseContent("NOTICE", """
                 Morphe NOTICE

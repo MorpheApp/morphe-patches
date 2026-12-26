@@ -41,18 +41,28 @@ import app.morphe.extension.youtube.shared.ShortsPlayerState;
 @SuppressWarnings({"unused", "deprecation"})
 public final class HideStatusBarPatch {
 
+    public enum HideStatusBarMode {
+        NEVER,
+        /**
+         * Only in the tabletop layout of the player on foldable devices, see {@link TabletopStatusBar}.
+         */
+        TABLETOP,
+        ALWAYS
+    }
+
     /**
      * The settings are read once, so the edge to edge top bar and what follows it stay the same
      * until the app restarts, also if a setting is changed and the restart is postponed.
      */
-    private static final boolean HIDE_STATUS_BAR = Settings.HIDE_STATUS_BAR.get();
+    private static final boolean HIDE_STATUS_BAR =
+            Settings.HIDE_STATUS_BAR_MODE.get() == HideStatusBarMode.ALWAYS;
 
     /**
      * If the status bar is hidden only in the tabletop layout of the player on foldable devices,
      * see {@link TabletopStatusBar}.
      */
-    private static final boolean HIDE_STATUS_BAR_TABLETOP = !HIDE_STATUS_BAR
-            && Settings.HIDE_STATUS_BAR_TABLETOP.get();
+    private static final boolean HIDE_STATUS_BAR_TABLETOP =
+            Settings.HIDE_STATUS_BAR_MODE.get() == HideStatusBarMode.TABLETOP;
 
     /**
      * If the portrait player is kept below the display cutout instead of filling the screen

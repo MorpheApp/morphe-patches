@@ -712,6 +712,20 @@ Hindi na ito maaaring i-off sa app. Mababawi lamang ito sa pamamagitan ng pag-cl
   <string name="morphe_app_icon_choose_title">Pumili ng icon ng app</string>
   <string name="morphe_app_icon_default">Awtomatiko</string>
   <string name="morphe_app_icon_unknown">Hindi Alam</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">Mga auto caption</string>
+  <string name="morphe_auto_captions_summary">Nagpapakita ng mga caption sa mga video na walang caption. Ang iyong telepono ang gumagawa nito, kaya hindi ipinapadala kahit saan ang tunog. Kailangan ng Android 13 o mas bago. Humihingi ang Reddit ng pahintulot sa mikropono, ngunit ang tunog lamang ng video ang ginagamit</string>
+  <string name="morphe_auto_captions_ai_hint">Mga subtitle para sa mga video, speech to text, manood nang walang tunog, mahina ang pandinig</string>
+  <string name="morphe_auto_captions_engine_title">Makina ng caption</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">Button ng CC sa mga video</string>
+  <string name="morphe_auto_captions_button_summary">I-tap ang CC sa isang video para itago o ipakita ang mga caption</string>
+  <string name="morphe_auto_captions_button_show">Ipakita ang mga caption</string>
+  <string name="morphe_auto_captions_button_hide">Itago ang mga caption</string>
+  <string name="morphe_auto_captions_downloading">Dina-download ang caption model…</string>
+  <string name="morphe_auto_captions_nano_unavailable">Hindi available ang Gemini Nano sa telepono na ito. Gumagamit ng Android</string>
+  <string name="morphe_auto_captions_unavailable">Hindi available ang mga caption sa telepono na ito</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">I-disable ang auto-refresh ng home feed</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Ang pagbabalik sa app pagkatapos ng ilang sandali ay hindi na muling maglo-load ng home feed at ililipat ito sa itaas. Gumagana pa rin ang Pull to refresh</string>

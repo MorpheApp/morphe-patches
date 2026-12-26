@@ -10,12 +10,18 @@ package app.morphe.extension.youtube.patches.captions;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
 
 import androidx.annotation.NonNull;
 
+import org.junit.Rule;
 import org.junit.Test;
+import org.junit.rules.TemporaryFolder;
 
+import java.io.File;
+import java.io.IOException;
 import java.text.Collator;
 import java.util.Arrays;
 import java.util.List;
@@ -25,6 +31,8 @@ import java.util.Objects;
 import app.morphe.extension.youtube.patches.captions.AutoTranslateCaptionsPatch.CaptionTrackInterface;
 
 public class AutoTranslateCaptionsPatchTest {
+    @Rule public TemporaryFolder folder = new TemporaryFolder();
+
     private static final String URL = "https://www.youtube.com/api/timedtext?v=video&lang=en&sig=a%2Bb";
 
     private record Track(String code, String url, String vss,
@@ -393,6 +401,32 @@ public class AutoTranslateCaptionsPatchTest {
         org.junit.Assert.assertNull(AutoTranslateCaptionsPatch.findFallbackSource(List.of(
                 new Track("DISABLE_CAPTIONS_OPTION", "", "-", "Off"),
                 new Track("AUTO_TRANSLATE_CAPTIONS_OPTION", "", "", "Auto-translate")), source));
+    }
+
+    @Test public void savedTranslationIsNotAFallbackSource() {
+        String url = "https://www.youtube.com/api/timedtext?v=abcdefghijk&lang=en&kind=asr";
+        Track source = new Track("en", url, "a.en", "English");
+        Track saved = new Track("de", url + "&tlang=de", "ta.en.de", "German");
+        assertSame(source, AutoTranslateCaptionsPatch.findFallbackSource(List.of(source, saved), null));
+        assertNull(AutoTranslateCaptionsPatch.findFallbackSource(List.of(saved), null));
+    }
+
+    @Test public void onlySavedVideosCanMissACaptionFile() throws IOException {
+        String video = "abcdefghijk";
+        File offline = folder.getRoot();
+        assertFalse(AutoTranslateCaptionsPatch.isCaptionFileMissing(new File(offline, "none"), video, "tr"));
+        folder.newFolder("first", "data", "videos", "zyxwvutsrqp", "subtitles");
+        assertFalse(AutoTranslateCaptionsPatch.isCaptionFileMissing(offline, video, "tr"));
+
+        File captions = folder.newFolder("first", "data", "videos", video, "subtitles");
+        assertTrue(new File(captions, "en_1558195080").createNewFile());
+        assertFalse(AutoTranslateCaptionsPatch.isCaptionFileMissing(offline, video, "en"));
+        assertTrue(AutoTranslateCaptionsPatch.isCaptionFileMissing(offline, video, "tr"));
+
+        // Another account can have the same video with the translation.
+        File other = folder.newFolder("second", "data", "videos", video, "subtitles");
+        assertTrue(new File(other, "tr_-610873772").createNewFile());
+        assertFalse(AutoTranslateCaptionsPatch.isCaptionFileMissing(offline, video, "tr"));
     }
 
     @Test public void nativeTranslationsStayPreferredOverMultipleSourceSynthesis() {

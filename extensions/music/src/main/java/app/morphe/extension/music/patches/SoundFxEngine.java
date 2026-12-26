@@ -271,20 +271,5 @@ public final class SoundFxEngine {
         }
     }
 
-    /**
-     * Writes the audio with the effects.
-     * Has the same parameters and return value as {@link AudioTrack#write(ByteBuffer, int, int)}.
-     */
-    public static int writeAudio(AudioTrack track, ByteBuffer buffer, int sizeInBytes, int writeMode) {
-        ByteBuffer processed = processAudio(track, buffer, sizeInBytes);
-        if (processed == buffer) {
-            return track.write(buffer, sizeInBytes, writeMode);
-        }
-
-        final int written = track.write(processed, processed.remaining(), writeMode);
-        onAudioWritten(track, buffer, processed, written);
-        return written;
-    }
-
     // endregion
 }

@@ -220,10 +220,11 @@ public final class TextTranslator {
     public static List<Translation> translateTexts(List<String> texts, String targetLanguage) throws Exception {
         // The endpoint takes a list of HTML texts, so the texts are escaped to keep characters
         // such as < as they are, and the escaped results are decoded again.
+        // Line breaks are HTML line breaks, as the ones of a HTML text are only white space.
         // Request: [[[texts], source, target], "wt_lib"]
         JSONArray encoded = new JSONArray();
         for (String text : texts) {
-            encoded.put(TextUtils.htmlEncode(text));
+            encoded.put(TextUtils.htmlEncode(text).replace("\n", "<br>"));
         }
         JSONArray request = new JSONArray()
                 .put(encoded)

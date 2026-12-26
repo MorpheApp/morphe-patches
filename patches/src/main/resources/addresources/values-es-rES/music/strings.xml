@@ -142,6 +142,8 @@ Second \"item\" text"</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">Usa el descargador externo para el menú Descargar</string>
   <string name="morphe_external_downloader_menu_summary">La opción Descargar de los menús abre tu descargador externo en su lugar</string>
+  <string name="morphe_download_force_1080p_title">Forzar descarga en 1080p</string>
+  <string name="morphe_download_force_1080p_summary">Guarda las descargas en 1080p aunque YouTube Music elija una calidad inferior, si este dispositivo puede decodificarlas</string>
   <string name="morphe_download_force_4k_summary">Guarda descargas de 1440p y 4K incluso si YouTube Music decide que este dispositivo no puede reproducirlas</string>
   <string name="morphe_music_sync_in_app_downloads_title">Mostrar canciones descargadas</string>
   <string name="morphe_music_sync_in_app_downloads_summary">Los menús de las canciones muestran \"Descargado\" para las canciones descargadas, y \"Descargar\" solicita eliminar una canción descargada</string>
@@ -233,10 +235,9 @@ Carpeta de exportación: %s"</string>
   <string name="morphe_crossfade_duration_750ms">750 milisegundos</string>
   <string name="morphe_crossfade_duration_11000ms">11 segundos</string>
   <string name="morphe_crossfade_duration_12000ms">12 segundos</string>
+  <string name="morphe_music_crossfade_when_title">Cuándo aplicar fundido cruzado</string>
   <string name="morphe_music_crossfade_on_skip_title">Fundido en cambio manual</string>
-  <string name="morphe_music_crossfade_on_skip_summary">Aplica el fundido al cambiar manualmente a la siguiente pista</string>
   <string name="morphe_music_crossfade_on_auto_advance_title">Fundido en avance automático</string>
-  <string name="morphe_music_crossfade_on_auto_advance_summary">Aplica el fundido al finalizar una pista de forma natural</string>
   <string name="morphe_music_crossfade_session_control_title">Control de sesión</string>
   <string name="morphe_music_crossfade_session_control_summary">Mantén pulsado el botón de reproducción aleatoria para pausar o reanudar el fundido entre canciones</string>
   <string name="morphe_music_crossfade_paused_toast">Fundido entre canciones pausado para esta sesión</string>
@@ -275,6 +276,17 @@ Pausar el fundido para ver un vídeo musical puede dejar algunos vídeos en negr
   <!-- interaction.casting.castingPatch -->
   <string name="morphe_music_casting_title">Transmisión</string>
   <string name="morphe_music_casting_summary">El botón de Cast también puede transmitir sin anuncios a dispositivos Cast, y transmitir a Sonos y otros altavoces UPnP en tu red Wi-Fi</string>
+  <string name="morphe_music_casting_upnp_track_change_title">Cambio de pista en altavoces UPnP</string>
+  <string name="morphe_music_casting_cast_track_change_title">Cambio de pista en dispositivos Cast sin anuncios</string>
+  <string name="morphe_music_casting_track_change_entry_queue">Precargar la siguiente pista</string>
+  <string name="morphe_music_casting_track_change_entry_load">Cargar la siguiente pista después de la anterior</string>
+  <string name="morphe_music_casting_upnp_track_change_entry_continuous">Volver a cargar la misma transmisión para cada pista</string>
+  <string name="morphe_music_casting_cast_track_change_entry_continuous">Reproducir una sola transmisión y mostrar solo la primera pista</string>
+  <string name="morphe_music_casting_track_start_correction_title">Dividir entre pistas al transmitir</string>
+  <string name="morphe_music_casting_track_start_correction_entry_0">Automático</string>
+  <string name="morphe_music_casting_track_start_correction_entry_250">0,25 segundos antes</string>
+  <string name="morphe_music_casting_track_start_correction_entry_500">0,5 segundos antes</string>
+  <string name="morphe_music_casting_track_start_correction_entry_1000">1 segundo antes</string>
   <string name="morphe_music_casting_sheet_title">Conectar a un dispositivo</string>
   <string name="morphe_music_casting_searching">Buscando altavoces en tu red Wi-Fi…</string>
   <string name="morphe_music_casting_choose_speaker">Elige un altavoz en tu red Wi-Fi</string>
@@ -358,6 +370,12 @@ Pausar el fundido para ver un vídeo musical puede dejar algunos vídeos en negr
   <string name="morphe_music_playlist_track_tap_action_entry_add_to_queue">Añadir la pista seleccionada a la cola</string>
   <!-- 'Added to queue' should be translated using the same localized wording YouTube Music displays for the toast. -->
   <string name="morphe_music_playlist_track_tap_added_to_queue">Añadido a la cola</string>
+  <!-- layout.uploaddate.showUploadDatePatch -->
+  <string name="morphe_music_show_upload_date_title">Mostrar fecha de subida</string>
+  <string name="morphe_music_upload_date_summary">Se muestra debajo del artista, en el reproductor y en el menú de la canción</string>
+  <string name="morphe_music_upload_date_entry_off">Desactivado</string>
+  <string name="morphe_music_upload_date_entry_relative">Hace cuánto tiempo</string>
+  <string name="morphe_music_upload_date_entry_exact">Fecha exacta</string>
   <!-- layout.playlisttags.playlistTagsPatch -->
   <string name="morphe_music_playlist_tags_screen_title">Etiquetas de lista de reproducción</string>
   <string name="morphe_music_playlist_tags_screen_summary">Etiqueta listas de reproducción y filtra la Biblioteca por etiqueta</string>
@@ -458,17 +476,18 @@ Pausar el fundido para ver un vídeo musical puede dejar algunos vídeos en negr
   <string name="morphe_music_light_theme_title">Tema claro</string>
   <string name="morphe_music_theme_colors_summary">Tema claro, fondo, texto y colores de acento de la aplicación</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
-  <string name="morphe_music_change_miniplayer_color_title">Cambiar color</string>
-  <string name="morphe_music_change_miniplayer_color_summary">Adapta el color del reproductor en miniatura al reproductor de pantalla completa</string>
+  <string name="morphe_music_miniplayer_color_entry_default">Predeterminada</string>
+  <string name="morphe_music_miniplayer_color_entry_match_player">Igualar al reproductor a pantalla completa</string>
   <string name="morphe_music_custom_miniplayer_color_title">Color personalizado</string>
-  <string name="morphe_music_custom_miniplayer_color_summary">Usa un color personalizado en lugar de los colores del arte del álbum</string>
   <string name="morphe_music_custom_miniplayer_color_value_title">Color del reproductor en miniatura</string>
-  <string name="morphe_music_custom_miniplayer_color_value_summary">Color de fondo del reproductor en miniatura</string>
   <string name="morphe_music_change_navigation_bar_color_title">Cambiar color de la barra de navegación</string>
   <string name="morphe_music_change_navigation_bar_color_summary">Adapta el color de la barra de navegación al reproductor de pantalla completa</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
   <string name="morphe_music_miniplayer_next_button_title">Mostrar botón Siguiente</string>
   <string name="morphe_music_miniplayer_previous_button_title">Mostrar botón Anterior</string>
+  <!-- layout.miniplayer.miniplayerTopProgressBarPatch -->
+  <string name="morphe_music_miniplayer_top_progress_bar_title">Mostrar la barra de progreso arriba</string>
+  <string name="morphe_music_miniplayer_top_progress_bar_summary">Muestra la barra de progreso del minirreproductor mientras este está en la parte superior de la pantalla, por ejemplo, cuando está abierta la hoja de letras o de la cola</string>
   <!-- layout.miniplayer.enableForcedMiniplayerPatch -->
   <string name="morphe_music_enable_forced_miniplayer_title">Activar reproductor en miniatura forzado</string>
   <string name="morphe_music_enable_forced_miniplayer_summary">Evita que el reproductor se expanda automáticamente a pantalla completa cuando comienza una nueva pista</string>
@@ -476,6 +495,10 @@ Pausar el fundido para ver un vídeo musical puede dejar algunos vídeos en negr
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_title">Activar deslizar para cerrar</string>
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">Permite cerrar el reproductor en miniatura deslizando hacia abajo sobre él</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
+  <string name="morphe_music_back_opens_home_title">Atrás abre Inicio antes de cerrar la aplicación</string>
+  <string name="morphe_music_back_opens_home_summary">Al volver desde otra pestaña se abre la pestaña Inicio. En la pestaña Inicio, al volver atrás dos veces se cierra la aplicación</string>
+  <string name="morphe_music_back_opens_home_toast">Vuelve atrás de nuevo para cerrar la aplicación</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">Ocultar botón Inicio</string>
   <!-- 'Samples' should be translated using the same localized wording YouTube Music displays for the tab. -->
@@ -491,9 +514,11 @@ Pausar el fundido para ver un vídeo musical puede dejar algunos vídeos en negr
   <string name="morphe_music_restore_navigation_bar_samples_tab_title">Restaurar pestaña de Muestras তোর</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_summary">Recupera la pestaña de Muestras que YouTube Music eliminó, entre Inicio y Buscar</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">Recupera la pestaña de clips musicales cortos en la barra inferior</string>
+  <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_title">Mostrar botón de Suscripciones</string>
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_summary">Abre una página con los nuevos videos, álbumes y sencillos de los artistas y canales a los que te has suscrito, del más reciente al más antiguo</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">Mostrar botón de Descargas</string>
-  <string name="morphe_music_show_navigation_bar_settings_button_type_summary">Cuando está activado, pulsar abre los ajustes de Morphe y mantener pulsado abre la configuración de YouTube Music; desactivar para invertir el comportamiento</string>
   <string name="morphe_music_navigation_bar_glass_summary">Muestra la barra de navegación como una cápsula translúcida, redondeada y flotante</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Tamaño y estilo de la barra de navegación de cristal</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Ajusta la altura, el ancho, el espacio de los botones, la opacidad y el brillo del borde de la barra de navegación de cristal, con una vista previa. Los botones que no caben en el ancho de la pantalla se ocultan</string>
@@ -681,6 +706,14 @@ Requiere iniciar sesión con tu cuenta de Discord"</string>
   <string name="morphe_music_soundproof_about_summary">"Los datos de los artistas proceden de SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps), que se descargan una vez al día. Al omitir, no se envía nada sobre lo que reproduces. Al abrir la hoja de SoundProof, se envía el nombre del artista actual al servidor de SoundProof para mostrar los votos más recientes y para votar. El servidor distingue a los votantes por su dirección IP, por lo que tu voto puede mostrarse de forma diferente en otra red.
 
 La base de datos está bajo licencia ODC Open Database License (ODbL). Las entradas de Soul Over AI de xoundbyte están bajo licencia CC BY 4.0. No está afiliado ni respaldado por SoundProof ni por Soul Over AI."</string>
+  <!-- layout.subscriptions.subscriptionsFeedPatch -->
+  <string name="morphe_music_subscriptions_empty">Aquí aparecen los nuevos videos, álbumes y sencillos de los artistas y canales a los que te suscribes</string>
+  <string name="morphe_music_subscriptions_loading">Cargando el resto de tus suscripciones</string>
+  <!-- Filters at the top of the page: everything, only the releases, and only the videos (which has its own string). -->
+  <string name="morphe_music_subscriptions_filter_all">Todo</string>
+  <string name="morphe_music_subscriptions_filter_releases">Álbumes y sencillos</string>
+  <!-- 'Go to artist' should be translated using the same localized wording YouTube Music displays for the menu item. -->
+  <string name="morphe_music_subscriptions_go_to_artist">Ir al artista</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">Arte animado</string>
   <string name="morphe_music_animated_artwork_screen_summary">Mostrar el arte animado de Spotify, Apple Music y Yandex Music en el reproductor</string>
@@ -1027,10 +1060,11 @@ Cookies requeridas: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_word_anim_character_desc">Ilumina cada palabra o unidad a la vez cuando comienza su marca de tiempo</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Resalta solo la palabra activa y atenúa nuevamente las palabras anteriores</string>
-  <string name="morphe_music_lyrics_spring_scroll_title">Usar desplazamiento elástico</string>
-  <string name="morphe_music_lyrics_spring_scroll_summary">Desplaza las letras con física de resorte y mueve cada línea un poco después de la anterior. Desactívalo para ahorrar batería en dispositivos más lentos</string>
-  <string name="morphe_music_lyrics_relax_scroll_title">Desplazamiento relajado</string>
-  <string name="morphe_music_lyrics_relax_scroll_summary">Ralentiza la animación de desplazamiento de la letra y mantiene las líneas inactivas a tamaño completo</string>
+  <string name="morphe_music_lyrics_scroll_animation_title">Animación de desplazamiento</string>
+  <string name="morphe_music_lyrics_scroll_animation_summary">Spring desplaza cada línea un poco después de la que está encima. Relaxed es más lento y mantiene las líneas inactivas a tamaño completo. Simple ahorra batería en dispositivos más lentos</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_simple">Simple</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_spring">Spring</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Relaxed</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Desenfocar líneas inactivas</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">Desenfoca suavemente cada línea que no se está cantando actualmente, más intensamente cuanto más lejos esté (Android 12 y versiones posteriores). Antes de Android 12, las líneas inactivas permanecen nítidas</string>
   <string name="morphe_music_lyrics_gap_dots_title">Mostrar puntos de intermedio instrumental</string>
@@ -1041,10 +1075,11 @@ Cookies requeridas: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_line_scale_summary">Dibuja cada línea que no se está cantando actualmente ligeramente más pequeña, además de atenuarla</string>
   <string name="morphe_music_lyrics_split_background_title">Mostrar coros por separado</string>
   <string name="morphe_music_lyrics_split_background_summary">Separa los coros y armonías de la línea principal. Mueve un coro escrito entre paréntesis, como \"(Oh) te quiero\", fuera de la línea cantada hacia una línea más tenue por sí misma</string>
-  <string name="morphe_music_lyrics_hide_played_title">Ocultar letras ya reproducidas</string>
-  <string name="morphe_music_lyrics_hide_played_summary">Oculta las líneas de letra por encima de la línea que se está reproduciendo</string>
-  <string name="morphe_music_lyrics_hide_unplayed_title">Ocultar letras no reproducidas</string>
-  <string name="morphe_music_lyrics_hide_unplayed_summary">Oculta las líneas de letra por debajo de la línea que se está reproduciendo</string>
+  <string name="morphe_music_lyrics_hidden_lines_title">Ocultar líneas de la letra</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_none">Desactivado</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_played">Líneas reproducidas</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_unplayed">Líneas no reproducidas</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_both">Líneas reproducidas y no reproducidas</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Animar fondo dinámico</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Mueve el fondo durante la reproducción y haz que pulse con la música si YouTube Music tiene el permiso del micrófono. Desactívalo para tener un fondo estático que consuma menos batería</string>
   <string name="morphe_music_lyrics_panel_bg_title">Fondo de letras</string>
@@ -1292,12 +1327,10 @@ Las letras provienen de servicios de terceros que no están afiliados, patrocina
   <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">Fundido entre canciones durante la transmisión</string>
   <string name="morphe_music_crossfade_cast_disclaimer_message">El crossfade no es compatible durante la transmisión. Aún puede transmitir, y las canciones cambiarán sin crossfade hasta que detenga la transmisión</string>
   <string name="morphe_music_crossfade_on_seek_title">Fundido entre canciones al buscar</string>
-  <string name="morphe_music_crossfade_on_seek_summary">Se funde hacia la nueva posición cuando buscas, en lugar de saltar</string>
+  <string name="morphe_music_crossfade_pause_resume_title">Fundido al pausar y reanudar</string>
   <string name="morphe_music_crossfade_pause_fade_title">Desvanecer al pausar</string>
-  <string name="morphe_music_crossfade_pause_fade_summary">Reduce el volumen suavemente antes de pausar, incluso cuando otra aplicación comienza a reproducir audio</string>
   <string name="morphe_music_crossfade_pause_fade_duration_title">Duración del desvanecimiento al pausar y reanudar</string>
   <string name="morphe_music_crossfade_resume_fade_title">Desvanecer al reanudar</string>
-  <string name="morphe_music_crossfade_resume_fade_summary">Aumenta el volumen suavemente cuando la reproducción se reanuda después de una pausa</string>
   <string name="morphe_music_crossfade_seek_duration_title">Duración del fundido entre canciones al buscar</string>
   <string name="morphe_music_crossfade_setup_dialog_message">"El fundido entre canciones reproduce dos canciones a la vez, algo que el streaming actual no puede hacer. Requiere que 'Falsificar transmisiones de vídeo' esté activado con el cliente 'TV Simply'.
 
@@ -1711,4 +1744,27 @@ Almacenamiento
   <string name="morphe_music_ask_music_save">Guardar</string>
   <string name="morphe_music_ask_music_saved">%s guardado y copiado como M3U</string>
   <string name="morphe_music_ask_music_replace_message">Reemplazar %s con otra canción</string>
+  <!-- interaction.spectrogram.spectrogramPatch -->
+  <string name="morphe_music_spectrogram_title">Espectrograma</string>
+  <string name="morphe_music_spectrogram_summary">Añade un botón a la barra superior del reproductor que muestra un espectrograma en tiempo real de la canción</string>
+  <string name="morphe_music_spectrogram_settings">Ajustes</string>
+  <string name="morphe_music_spectrogram_now">ahora</string>
+  <string name="morphe_music_spectrogram_waiting">Reproduce una canción para verlo aquí</string>
+  <string name="morphe_music_spectrogram_colors">Colores</string>
+  <string name="morphe_music_spectrogram_colors_fire">Fuego</string>
+  <string name="morphe_music_spectrogram_colors_gray">Gris</string>
+  <string name="morphe_music_spectrogram_colors_blue_yellow">Azul-amarillo</string>
+  <string name="morphe_music_spectrogram_spacing">Espaciado de tono</string>
+  <string name="morphe_music_spectrogram_spacing_musical">Musical</string>
+  <string name="morphe_music_spectrogram_spacing_even">Uniforme</string>
+  <string name="morphe_music_spectrogram_quality">Calidad</string>
+  <string name="morphe_music_spectrogram_quality_low">Bajo</string>
+  <string name="morphe_music_spectrogram_quality_medium">Medio</string>
+  <string name="morphe_music_spectrogram_quality_high">Alta</string>
+  <string name="morphe_music_spectrogram_quality_maximum">Máxima</string>
+  <string name="morphe_music_spectrogram_quiet">Sonidos suaves: %s</string>
+  <string name="morphe_music_spectrogram_quiet_hidden">ocultos</string>
+  <string name="morphe_music_spectrogram_quiet_normal">normales</string>
+  <string name="morphe_music_spectrogram_quiet_boosted">amplificados</string>
+  <string name="morphe_music_spectrogram_sync">Sincronización: %s ms</string>
 </resources>

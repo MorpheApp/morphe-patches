@@ -8,6 +8,8 @@
 
 package app.morphe.extension.shared.settings.preference;
 
+import static app.morphe.extension.shared.StringRef.str;
+
 import android.content.Context;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
@@ -72,6 +74,13 @@ public abstract class ColorListPreference extends IconListPreference {
     }
 
     /**
+     * @return The title of the color picker of the custom color.
+     */
+    protected CharSequence getCustomColorTitle(String customColorKey) {
+        return str(customColorKey + "_title");
+    }
+
+    /**
      * @return The color of a value that is a hex color, or transparent for any other value.
      */
     @ColorInt
@@ -129,7 +138,8 @@ public abstract class ColorListPreference extends IconListPreference {
                 return;
             }
             // The picker is not on the settings screen, so the dot of this row shows the color it saves.
-            ColorPickerPreference picker = new ColorPickerPreference(getContext(), colorSetting) {
+            ColorPickerPreference picker = new ColorPickerPreference(
+                    getContext(), colorSetting, getCustomColorTitle(customColorKey)) {
                 @Override
                 public void setText(String colorString) {
                     super.setText(colorString);

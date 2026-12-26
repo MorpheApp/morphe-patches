@@ -258,9 +258,12 @@ Ak sa chcete prihlásiť, stlačte nižšie tlačidlo Pokračovať"</string>
   <string name="morphe_hide_notification_media_prev_next_summary">Skryje predchádzajúce a nasledujúce tlačidlá v mediálnom upozornení, na uzamykacej obrazovke a v ovládacích prvkoch slúchadiel.</string>
   <string name="morphe_disable_notification_media_seekbar_title">Zakázať posuvník.</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Zabraňuje pretiahnutiu posuvníka na uzamykacej obrazovke a v paneli s upozorneniami.</string>
-  <string name="morphe_seek_notification_media_prev_next_title">Vyhľadávanie pomocou tlačidiel predchádzajúceho a ďalšieho</string>
-  <string name="morphe_seek_notification_media_prev_next_ai_hint">Nastavte tlačidlá v oznámeniach a na uzamknutej obrazovke tak, aby preskokovali dopredu a späť namiesto zmeny skladieb</string>
-  <string name="morphe_seek_notification_media_prev_next_summary">Ovládacie prvky pre upozornenie na médiá, zámku obrazovky a slúchadiel sa používajú na hľadanie namiesto zmeny videí</string>
+  <string name="morphe_notification_media_prev_next_title">Tlačidlá Predošlé &amp; Ďalšie</string>
+  <string name="morphe_notification_media_prev_next_ai_hint">Tlačidlá v oznámení a na uzamknutej obrazovke preskakujú dopredu a dozadu namiesto prepínania skladieb</string>
+  <string name="morphe_notification_media_prev_next_summary">Pre ovládanie médií v oznámení, na uzamknutej obrazovke a v slúchadlách</string>
+  <string name="morphe_notification_media_prev_next_entry_change_video">Zmeniť videá</string>
+  <string name="morphe_notification_media_prev_next_entry_seek">Pretáčanie dozadu a dopredu</string>
+  <string name="morphe_notification_media_prev_next_entry_hide">Skryť</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Dĺžka preskoku dozadu</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Počet sekúnd preskoku dozadu pomocou tlačidla Predchádzajúce</string>
   <string name="morphe_seek_notification_media_fast_forward_length_title">Dĺžka preskoku dopredu</string>
@@ -502,6 +505,10 @@ ID videa, ktoré sledujete, sa posiela do Return YouTube Dislike API a vaše laj
   <string name="morphe_glass_category_title">Sklo</string>
   <string name="morphe_cancel">Zrušiť</string>
   <string name="morphe_comments_screen_summary">Vyberte, ktoré komponenty sa zobrazia v sekcii komentárov</string>
+  <string name="morphe_comment_translate_title">Prekladať komentáre</string>
+  <string name="morphe_comment_translate_summary">Prekladá komentáre, keď sa zobrazia na obrazovke</string>
+  <string name="morphe_comment_translate_style_title">Štýl prekladu</string>
+  <string name="morphe_comment_translate_style_original_and_translated">Originál (preložený)</string>
   <string name="morphe_copy_code">Kopírovať kód</string>
   <string name="morphe_corner_radius_title">Zaoblenie rohov</string>
   <string name="morphe_do_not_show_again">Už nezobrazovať</string>
@@ -542,7 +549,9 @@ ID videa, ktoré sledujete, sa posiela do Return YouTube Dislike API a vaše laj
   <string name="morphe_private_user_id_title">Vaše súkromné ID používateľa</string>
   <string name="morphe_rename">Premenovať</string>
   <string name="morphe_show_settings_button_title">Zobraziť tlačidlo Nastavenia</string>
-  <string name="morphe_show_settings_button_type_title">Akcia tlačidla Nastavenia</string>
+  <string name="morphe_settings_button_entry_off">Vypnuté</string>
+  <string name="morphe_settings_button_entry_morphe">Ťuknutím otvoríte nastavenia Morphe, dlhým stlačením otvoríte nastavenia aplikácie</string>
+  <string name="morphe_settings_button_entry_app">Ťuknutím otvoríte nastavenia aplikácie, dlhým stlačením otvoríte nastavenia Morphe</string>
   <string name="morphe_show_video_effect_menu_title">Zobraziť ponuku efektov videa</string>
   <string name="morphe_submit">Odoslať</string>
   <string name="morphe_time_adjustment_step_title">Krok úpravy času</string>

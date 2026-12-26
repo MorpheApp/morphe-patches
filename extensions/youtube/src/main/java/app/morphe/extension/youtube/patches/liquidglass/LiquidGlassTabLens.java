@@ -31,6 +31,7 @@ import app.morphe.extension.youtube.patches.NavigationBarPatch;
 import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Params;
 import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Style;
 import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Surface;
+import app.morphe.extension.youtube.settings.Settings;
 
 /**
  * Handles the touches of the liquid glass navigation bar: the search button next to the capsule, and holding or
@@ -41,11 +42,10 @@ final class LiquidGlassTabLens extends TranslucentDrawable {
 
     private static final long HOLD_MS = 110;
     /**
-     * How far outside the search button and the capsule a touch still counts.
+     * How far outside the search button a touch still counts.
      */
     private static final float SEARCH_PRESS_ROOM_DP = 6;
     private static final float SEARCH_HOLD_ROOM_DP = 16;
-    private static final float RELEASE_ROOM_DP = 40;
 
     private static final float MAX_WIDTH_DP = 96;
     private static final float MAX_WIDTH_FRACTION = 0.34f;
@@ -162,7 +162,7 @@ final class LiquidGlassTabLens extends TranslucentDrawable {
                     touchedBar.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
                     return null;
                 }
-                if (LiquidGlassSettings.holdDragTabs && glass.capsule.contains(x, y)) {
+                if (Settings.LIQUID_GLASS_HOLD_DRAG_TABS.get() && glass.capsule.contains(x, y)) {
                     bar = touchedBar;
                     pressed = true;
                     downX = touchX = x;
@@ -210,8 +210,9 @@ final class LiquidGlassTabLens extends TranslucentDrawable {
                 }
                 if (dragging) {
                     View button = hovered;
-                    if (button != null && contains(glass.capsule, x, y, RELEASE_ROOM_DP * density)) {
-                        // After this touch is over.
+                    if (button != null) {
+                        // After this touch is over. The lens follows a finger that left the bar, so the button
+                        // under the lens is opened wherever the finger is.
                         button.post(button::performClick);
                     }
                     MotionEvent taken = takeFromBar(event);
@@ -420,7 +421,7 @@ final class LiquidGlassTabLens extends TranslucentDrawable {
         return !dragging || lift < 1 || springsMoving;
     }
 
-    private float targetWidth(View touchedBar, float density) {
+    private float targetWidth(float density) {
         final RectF capsule = glass.capsule;
         final float capMax = Math.max(1f, Math.min(capsule.width() * MAX_WIDTH_FRACTION, MAX_WIDTH_DP * density));
         final float tabCount = Math.max(1, buttons.size());
@@ -432,7 +433,7 @@ final class LiquidGlassTabLens extends TranslucentDrawable {
     private boolean stepEdges(@Nullable View touchedBar, float seconds, float density) {
         if (touchedBar == null) return false;
         final RectF capsule = glass.capsule;
-        final float baseWidth = targetWidth(touchedBar, density);
+        final float baseWidth = targetWidth(density);
         final float minLeft = capsule.left - 1.5f * density;
         final float maxRight = capsule.right + 1.5f * density;
         final float clampedCenter = LiquidGlassEngine.clamp(targetX, minLeft + baseWidth / 2f, maxRight - baseWidth / 2f);
@@ -503,7 +504,7 @@ final class LiquidGlassTabLens extends TranslucentDrawable {
             // so the optical droplet refracts clean icons instead of a raw un-tinted page cutout.
             backdrop.drawColor(LiquidGlassEngine.withAlpha(
                     isDark ? LiquidGlassCapsule.TINT_DARK : LiquidGlassCapsule.TINT_LIGHT,
-                    isDark ? 0.48f : 0.68f));
+                    (isDark ? 0.48f : 0.68f) * LiquidGlassSettings.getReadabilityTint()));
             ViewGroup group = LiquidGlassCapsule.getButtons(touchedBar);
             if (LiquidGlassEngine.SUPPORTED && group != null) GlassBackdrop.drawLive(backdrop, group, null);
         });
@@ -525,7 +526,7 @@ final class LiquidGlassTabLens extends TranslucentDrawable {
         params.lensMode = true;
         params.isDark = isDark;
         params.tintColor = isDark ? TINT_DARK : TINT_LIGHT;
-        params.tintAlpha = isDark ? 0.09f : 0.05f;
+        params.tintAlpha = (isDark ? 0.09f : 0.05f) * LiquidGlassSettings.getReadabilityTint();
         params.shiftPx = 19.0f * density;
         params.dispPx = 3.2f * density;
         params.frostPx = 0f;

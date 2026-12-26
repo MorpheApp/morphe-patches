@@ -17,7 +17,6 @@ import androidx.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -72,12 +71,7 @@ public final class HideViewedPostsPatch {
     private static final Title PROMOTED = new Title(null, null);
 
     private static final Map<String, Title> recentTitles = Collections.synchronizedMap(
-            new LinkedHashMap<>() {
-                @Override
-                protected boolean removeEldestEntry(Map.Entry<String, Title> eldest) {
-                    return size() > MAX_RECENT_TITLES;
-                }
-            });
+            Utils.createSizeRestrictedMap(MAX_RECENT_TITLES));
 
     private static final class ViewedPostsDatabase extends SQLiteOpenHelper {
         static final String NAME = "morphe_viewed_posts.db";

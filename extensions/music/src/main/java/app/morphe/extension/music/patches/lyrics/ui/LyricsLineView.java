@@ -320,7 +320,7 @@ final class LyricsLineView extends TextView {
     /** Sung ahead of its lead line, so it sits above it and opens upwards. */
     private boolean bgBeforeMain;
     private boolean isRightAligned;
-    /** Apple's centred vocal, whose row ignores the duet alignment. */
+    /** Apple's centered vocal, whose row ignores the duet alignment. */
     private boolean isCentered;
     /** How far a background vocal is open. Its measured height follows this. */
     private float secondaryFraction = 1f;
@@ -959,7 +959,7 @@ final class LyricsLineView extends TextView {
         lookToScale = targetScale;
         fadeTargetAlpha = targetAlpha;
 
-        final boolean springScrollOn = Settings.LYRICS_SPRING_SCROLL.get();
+        final boolean springScrollOn = Settings.LYRICS_SCROLL_ANIMATION.get().isSpring();
         final int baseAlphaMs = springScrollOn ? 750 : 350;
         final int baseScaleMs = springScrollOn ? 800 : 350;
         final int alphaMs = Math.max(1, (int) (baseAlphaMs + staggerDelayMs));
@@ -1021,7 +1021,7 @@ final class LyricsLineView extends TextView {
     }
 
     /**
-     * Stops a look change where it is. Cleared first, or the cancelled animator's end listener
+     * Stops a look change where it is. Cleared first, or the canceled animator's end listener
      * settles the old target and the next change starts from there.
      */
     private void cancelLineLookAnimator() {
@@ -2616,7 +2616,7 @@ final class LyricsLineView extends TextView {
                     (rtlRomaFullBrightness ? sungMainAlphaFactor : sungReadingAlphaFactor)
                             * romaReveal) << 24);
             // A main run holding none of the line's words has no word to light it, so it would sit in
-            // the unsung colour for the whole line and then jump white at the last word. Drawn while the
+            // the unsung color for the whole line and then jump white at the last word. Drawn while the
             // line is active instead, and kept once the words are past so it does not fall back.
             // Whether a run holds a word is a fact about the layout, not about how far the line has
             // been sung: a seek lands before the first word opens, and reading that as an empty run
@@ -2657,15 +2657,15 @@ final class LyricsLineView extends TextView {
                     continue;
                 }
                 // With no word being sung there is nothing to light; the base text already
-                // carries the unsung colour for everything already played.
+                // carries the unsung color for everything already played.
                 if (karaokeMode && Float.isNaN(lineKaraokeStartX[ln])) {
                     continue;
                 }
                 if (romaLine[ln] && romaReveal <= 0.001f) {
                     continue;
                 }
-                // A small run takes the reading's colour so it reads as a line of its own, and a
-                // wrapped one would otherwise come out in two colours mid-word. What makes a run small
+                // A small run takes the reading's color so it reads as a line of its own, and a
+                // wrapped one would otherwise come out in two colors mid-word. What makes a run small
                 // is the main run beside it, not whether it holds the words: a dual line hands those to
                 // the reading wherever the swap puts it, so a main run without them still reads as the
                 // lyric, as does a line with nothing beside it.

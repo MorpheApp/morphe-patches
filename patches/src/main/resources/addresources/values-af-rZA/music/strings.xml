@@ -142,6 +142,8 @@ Second \"item\" text"</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">Gebruik eksterne aflaaier vir Aflaai-kieslys</string>
   <string name="morphe_external_downloader_menu_summary">Die Aflaai-opsie in kieslyse open eerder jou eksterne aflaaier</string>
+  <string name="morphe_download_force_1080p_title">Dwing 1080p-aflaai af</string>
+  <string name="morphe_download_force_1080p_summary">Stoor 1080p-aflaaie selfs as YouTube Music \'n laer gehalte kies, as hierdie toestel dit kan dekodeer</string>
   <string name="morphe_download_force_4k_summary">Stoor 1440p- en 4K-aflaaiings selfs al besluit YouTube Music dat hierdie toestel dit nie kan speel nie</string>
   <string name="morphe_music_sync_in_app_downloads_title">Wys afgelaaide liedjies</string>
   <string name="morphe_music_sync_in_app_downloads_summary">Liedjie-spyskaarte wys \"Afgelaai\" vir afgelaaide liedjies, en \"Laai af\" vra om \'n afgelaaide liedjie te verwyder</string>
@@ -233,10 +235,9 @@ Uitvoergids: %s"</string>
   <string name="morphe_crossfade_duration_750ms">750 millisekondes</string>
   <string name="morphe_crossfade_duration_11000ms">11 sekondes</string>
   <string name="morphe_crossfade_duration_12000ms">12 sekondes</string>
+  <string name="morphe_music_crossfade_when_title">Wanneer om te oorvloei</string>
   <string name="morphe_music_crossfade_on_skip_title">Kruisverdof tydens handspring</string>
-  <string name="morphe_music_crossfade_on_skip_summary">Pas die oorgangseffek toe wanneer jy handmatig na die volgende liedjie spring</string>
   <string name="morphe_music_crossfade_on_auto_advance_title">Kruisverdof op outo-vooruitgang</string>
-  <string name="morphe_music_crossfade_on_auto_advance_summary">Pas die oorgangseffek toe wanneer \'n liedjie natuurlik eindig</string>
   <string name="morphe_music_crossfade_session_control_title">Sesiebeheer</string>
   <string name="morphe_music_crossfade_session_control_summary">Druk lank op die skuifknoppie om oorgangsvervaging te onderbreek of te hervat</string>
   <string name="morphe_music_crossfade_paused_toast">Die oorgangsvervaging is vir hierdie sessie gestop</string>
@@ -275,6 +276,17 @@ As jy oorgangsvervaging onderbreek om 'n musiekvideo te kyk, kan sommige video's
   <!-- interaction.casting.castingPatch -->
   <string name="morphe_music_casting_title">Uitsending</string>
   <string name="morphe_music_casting_summary">Die Cast-knoppie kan ook sonder advertensies na Cast-toestelle stuur, en na Sonos en ander UPnP-luidsprekers op jou Wi-Fi-netwerk stroom</string>
+  <string name="morphe_music_casting_upnp_track_change_title">Snitverandering op UPnP-luidsprekers</string>
+  <string name="morphe_music_casting_cast_track_change_title">Snitverandering op Cast-toestelle sonder advertensies</string>
+  <string name="morphe_music_casting_track_change_entry_queue">Laai die volgende snit vooraf</string>
+  <string name="morphe_music_casting_track_change_entry_load">Laai die volgende snit nadat die vorige snit gespeel het</string>
+  <string name="morphe_music_casting_upnp_track_change_entry_continuous">Herlaai dieselfde stroom vir elke snit</string>
+  <string name="morphe_music_casting_cast_track_change_entry_continuous">Speel een stroom en wys net die eerste snit</string>
+  <string name="morphe_music_casting_track_start_correction_title">Verdeel tussen snitte tydens casting</string>
+  <string name="morphe_music_casting_track_start_correction_entry_0">Outomaties</string>
+  <string name="morphe_music_casting_track_start_correction_entry_250">0,25 sekondes vroeër</string>
+  <string name="morphe_music_casting_track_start_correction_entry_500">0,5 sekondes vroeër</string>
+  <string name="morphe_music_casting_track_start_correction_entry_1000">1 sekonde vroeër</string>
   <string name="morphe_music_casting_sheet_title">Koppel aan \'n toestel</string>
   <string name="morphe_music_casting_searching">Soek luidsprekers op jou Wi-Fi-netwerk…</string>
   <string name="morphe_music_casting_choose_speaker">Kies \'n luidspreker op jou Wi-Fi-netwerk</string>
@@ -358,6 +370,12 @@ As jy oorgangsvervaging onderbreek om 'n musiekvideo te kyk, kan sommige video's
   <string name="morphe_music_playlist_track_tap_action_entry_add_to_queue">Voeg die geselekteerde snit by die tou</string>
   <!-- 'Added to queue' should be translated using the same localized wording YouTube Music displays for the toast. -->
   <string name="morphe_music_playlist_track_tap_added_to_queue">By tou gevoeg</string>
+  <!-- layout.uploaddate.showUploadDatePatch -->
+  <string name="morphe_music_show_upload_date_title">Wys oplaaidatum</string>
+  <string name="morphe_music_upload_date_summary">Word onder die kunstenaar gewys, in die speler en in die liedjiekieslys</string>
+  <string name="morphe_music_upload_date_entry_off">Af</string>
+  <string name="morphe_music_upload_date_entry_relative">Hoe lank gelede</string>
+  <string name="morphe_music_upload_date_entry_exact">Presiese datum</string>
   <!-- layout.playlisttags.playlistTagsPatch -->
   <string name="morphe_music_playlist_tags_screen_title">Speellysmerkers</string>
   <string name="morphe_music_playlist_tags_screen_summary">Merk speellyste en filter die Biblioteek volgens merker</string>
@@ -458,17 +476,18 @@ As jy oorgangsvervaging onderbreek om 'n musiekvideo te kyk, kan sommige video's
   <string name="morphe_music_light_theme_title">Ligtema</string>
   <string name="morphe_music_theme_colors_summary">Ligtema, agtergrond, teks en aksentkleure van die toepassing</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
-  <string name="morphe_music_change_miniplayer_color_title">Verander kleur</string>
-  <string name="morphe_music_change_miniplayer_color_summary">Pas die mini-speler se kleur aan die volskerm-speler se kleur aan</string>
+  <string name="morphe_music_miniplayer_color_entry_default">Verstek</string>
+  <string name="morphe_music_miniplayer_color_entry_match_player">Pas by die volskermspeler</string>
   <string name="morphe_music_custom_miniplayer_color_title">Pasgemaakte kleur</string>
-  <string name="morphe_music_custom_miniplayer_color_summary">Gebruik \'n pasgemaakte kleur in plaas van albumkunskleure</string>
   <string name="morphe_music_custom_miniplayer_color_value_title">Mini-spelerkleur</string>
-  <string name="morphe_music_custom_miniplayer_color_value_summary">Agtergrondkleur van die mini-speler</string>
   <string name="morphe_music_change_navigation_bar_color_title">Verander navigasiebalk kleur</string>
   <string name="morphe_music_change_navigation_bar_color_summary">Pas die navigasiebalk se kleur aan by die volskermspeler</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
   <string name="morphe_music_miniplayer_next_button_title">Wys Volgende-knoppie</string>
   <string name="morphe_music_miniplayer_previous_button_title">Wys Vorige-knoppie</string>
+  <!-- layout.miniplayer.miniplayerTopProgressBarPatch -->
+  <string name="morphe_music_miniplayer_top_progress_bar_title">Wys vorderingsbalk bo-aan</string>
+  <string name="morphe_music_miniplayer_top_progress_bar_summary">Wys die minispeler se vorderingsbalk terwyl die minispeler bo-aan die skerm is, byvoorbeeld wanneer die liriek- of wachtrylblad oop is</string>
   <!-- layout.miniplayer.enableForcedMiniplayerPatch -->
   <string name="morphe_music_enable_forced_miniplayer_title">Aktiveer geforseerde miniplayer</string>
   <string name="morphe_music_enable_forced_miniplayer_summary">Verhoed dat die speler outomaties na volskerm uitbrei wanneer \'n nuwe liedjie begin</string>
@@ -476,6 +495,10 @@ As jy oorgangsvervaging onderbreek om 'n musiekvideo te kyk, kan sommige video's
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_title">Aktiveer swiep om te verwyder</string>
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">Laat toe om die mini-speler te verwyder deur daarop af te swiep</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
+  <string name="morphe_music_back_opens_home_title">Terugknoppie open Tuis voor die app sluit</string>
+  <string name="morphe_music_back_opens_home_summary">Terugwaarts gaan vanaf \'n ander oortjie open die Tuis-oortjie. Op die Tuis-oortjie sluit die app as jy twee keer terug druk</string>
+  <string name="morphe_music_back_opens_home_toast">Druk weer terug om die app te sluit</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">Verberg Tuisknoppie</string>
   <!-- 'Samples' should be translated using the same localized wording YouTube Music displays for the tab. -->
@@ -491,9 +514,11 @@ As jy oorgangsvervaging onderbreek om 'n musiekvideo te kyk, kan sommige video's
   <string name="morphe_music_restore_navigation_bar_samples_tab_title">Herstel Voorbeelde-tabblad</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_summary">Bring die Voorbeelde-tabblad terug wat YouTube Music verwyder het, tussen Tuiste en Soek</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">Bring die kort musiekklippe-tabblad in die onderste balk terug</string>
+  <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_title">Wys Intekeninge-knoppie</string>
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_summary">Open \'n bladsy met die nuwe video\'s, albums en singles van die kunstenaars en kanale waarop jy ingeteken het, die nuutste eerste</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">Wys Aflaai-knoppie</string>
-  <string name="morphe_music_show_navigation_bar_settings_button_type_summary">Wanneer geaktiveer, maak tik Morphe-instellings oop en lang druk maak YouTube Music-instellings oop; deaktiveer om om te ruil</string>
   <string name="morphe_music_navigation_bar_glass_summary">Wys die navigasiebalk as \'n drywende, afgeronde, semi-deursigtige kapsule</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Glas-navigasiebalk-grootte en styl</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Pas die hoogte, die breedte, die knoppie-spasiëring, die opasiteit en die randhelderheid van die glas-navigasiebalk aan, met \'n voorbehoud. Knoppies wat nie in die breedte van die skerm pas nie, word versteek</string>
@@ -681,6 +706,14 @@ Vereis aanmelding met jou Discord-rekening"</string>
   <string name="morphe_music_soundproof_about_summary">"Kunstenaardata kom van SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps), wat een keer per dag afgelaai word. Om dit oor te sla, stuur niks oor wat jy speel nie. Deur die SoundProof-blad oop te maak, word die huidige kunstenaar se naam na die SoundProof-bediener gestuur om nuwe stemme te wys en om te stem. Die bediener onderskei stemmers volgens IP-adres, so jou stem kan anders verskyn op 'n ander netwerk.
 
 Die databasis is gelisensieer onder die ODC Open Database License (ODbL). Inskrywings vanaf Soul Over AI deur xoundbyte is gelisensieer onder CC BY 4.0. Nie geaffilieerd met of goedgekeur deur SoundProof of Soul Over AI nie."</string>
+  <!-- layout.subscriptions.subscriptionsFeedPatch -->
+  <string name="morphe_music_subscriptions_empty">Nuwe video\'s, albums en singles van die kunstenaars en kanale waarop jy inteken, verskyn hier</string>
+  <string name="morphe_music_subscriptions_loading">Laai die res van jou intekeninge</string>
+  <!-- Filters at the top of the page: everything, only the releases, and only the videos (which has its own string). -->
+  <string name="morphe_music_subscriptions_filter_all">Alles</string>
+  <string name="morphe_music_subscriptions_filter_releases">Albums en singles</string>
+  <!-- 'Go to artist' should be translated using the same localized wording YouTube Music displays for the menu item. -->
+  <string name="morphe_music_subscriptions_go_to_artist">Gaan na kunstenaar</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">Geanimeerde kunswerk</string>
   <string name="morphe_music_animated_artwork_screen_summary">Wys die geanimeerde kunswerk van Spotify, Apple Music en Yandex Music in die speler</string>
@@ -1027,10 +1060,11 @@ Vereiste koekies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_word_anim_character_desc">Lig elke woord of eenheid gelyktydig sodra die tydstempel begin</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Hoogpunt slegs die aktiewe woord en dim vroeëre woorde weer</string>
-  <string name="morphe_music_lyrics_spring_scroll_title">Gebruik veer-skuif</string>
-  <string name="morphe_music_lyrics_spring_scroll_summary">Skuif die lirieke met veer-fisika, en skuif elke reël \'n bietjie na die een bo dit. Skakel af om battery op stadiger toestelle te bespaar</string>
-  <string name="morphe_music_lyrics_relax_scroll_title">Ontspanne blaai</string>
-  <string name="morphe_music_lyrics_relax_scroll_summary">Vertraag die lirieke se blaai-animasie en hou onaktiewe lyne volgrootte</string>
+  <string name="morphe_music_lyrics_scroll_animation_title">Rolanimasie</string>
+  <string name="morphe_music_lyrics_scroll_animation_summary">Veer beweeg elke reël ietwat ná die een daarbo. Ontspanne is stadiger en hou onaktiewe reëls op volle grootte. Eenvoudig spaar batterykrag op stadiger toestelle</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_simple">Eenvoudig</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_spring">Veer</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Ontspanne</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Vervaag onaktiewe reëls</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">Vervaag elke reël wat nie tans gesing word nie saggies, meer so hoe verder weg dit is (Android 12 en later). Voor Android 12 bly onaktiewe reëls skerp</string>
   <string name="morphe_music_lyrics_gap_dots_title">Wys instrumentele onderbreking-stippels</string>
@@ -1041,10 +1075,11 @@ Vereiste koekies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_line_scale_summary">Trek elke lyn wat tans nie gesing word nie effens kleiner, bo-op die vervaging daarvan</string>
   <string name="morphe_music_lyrics_split_background_title">Vertoon agtergrondvokale afsonderlik</string>
   <string name="morphe_music_lyrics_split_background_summary">Skei agtergrondvokale en harmonie van die hooflyn. Verplaas \'n agtergrondvokaal wat in hakies geskryf is, soos \"(Oh) ek wil hê dat jy\", uit die gesong lyn na \'n eie doflyn</string>
-  <string name="morphe_music_lyrics_hide_played_title">Versteek gespeelde lirieke</string>
-  <string name="morphe_music_lyrics_hide_played_summary">Versteek liriekreëls bo die reël wat tans speel</string>
-  <string name="morphe_music_lyrics_hide_unplayed_title">Versteek ongespeelde lirieke</string>
-  <string name="morphe_music_lyrics_hide_unplayed_summary">Versteek liriekreëls onder die reël wat tans speel</string>
+  <string name="morphe_music_lyrics_hidden_lines_title">Versteek liedteksreëls</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_none">Af</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_played">Gespeelde reëls</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_unplayed">Ongespeelde reëls</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_both">Gespeelde en ongespeelde reëls</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Animeer dinamiese agtergrond</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Beweeg die agtergrond terwyl dit speel, en laat dit pols saam met die musiek as YouTube Music die mikrofoontoestemming het. Skakel af vir \'n stil agtergrond wat minder battery gebruik</string>
   <string name="morphe_music_lyrics_panel_bg_title">Lirieke agtergrond</string>
@@ -1292,12 +1327,10 @@ Liriek kom van derdeparty diensverskaffers wat nie aan Morphe gelink, gesponsord
   <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">Kruisverdof terwyl jy cast</string>
   <string name="morphe_music_crossfade_cast_disclaimer_message">Kruisvervaag word nie ondersteun tydens uitsending nie. Jy kan steeds uitsend, en liedjies sal sonder kruisvervaag verander totdat jy ophou uitsend</string>
   <string name="morphe_music_crossfade_on_seek_title">Kruisverdof tydens soek</string>
-  <string name="morphe_music_crossfade_on_seek_summary">Vloei in die nuwe posisie wanneer jy soek, in plaas daarvan om te spring</string>
+  <string name="morphe_music_crossfade_pause_resume_title">Verdof by pouse en hervat</string>
   <string name="morphe_music_crossfade_pause_fade_title">Vervaag uit by pouse</string>
-  <string name="morphe_music_crossfade_pause_fade_summary">Verlaag die volume glad voor dit gepouseer word, insluitend wanneer \'n ander toepassing begin om klank te speel</string>
   <string name="morphe_music_crossfade_pause_fade_duration_title">Pouse- en hervattingvervaagduur</string>
   <string name="morphe_music_crossfade_resume_fade_title">Vervaag in by hervatting</string>
-  <string name="morphe_music_crossfade_resume_fade_summary">Verhoog die volume glad wanneer terugspeeling hervat word na \'n pouse</string>
   <string name="morphe_music_crossfade_seek_duration_title">Soek-kruisverdof duur</string>
   <string name="morphe_music_crossfade_setup_dialog_message">"Kruisverdof speel twee liedjies gelyktydig, wat die huidige streaming nie kan doen nie. Dit benodig 'Spoof video streams' aan met die 'TV Simply'-kliënt.
 
@@ -1711,4 +1744,27 @@ Stoorplek
   <string name="morphe_music_ask_music_save">Stoor</string>
   <string name="morphe_music_ask_music_saved">%s gestoor en as M3U gekopieer</string>
   <string name="morphe_music_ask_music_replace_message">Vervang %s met \'n ander liedjie</string>
+  <!-- interaction.spectrogram.spectrogramPatch -->
+  <string name="morphe_music_spectrogram_title">Spektrogram</string>
+  <string name="morphe_music_spectrogram_summary">Voeg \'n knoppie by die boonste balk van die speler wat \'n lewendige spektrogram van die liedjie wys</string>
+  <string name="morphe_music_spectrogram_settings">Instellings</string>
+  <string name="morphe_music_spectrogram_now">nou</string>
+  <string name="morphe_music_spectrogram_waiting">Speel \'n liedjie om dit hier te sien</string>
+  <string name="morphe_music_spectrogram_colors">Kleure</string>
+  <string name="morphe_music_spectrogram_colors_fire">Vuur</string>
+  <string name="morphe_music_spectrogram_colors_gray">Grys</string>
+  <string name="morphe_music_spectrogram_colors_blue_yellow">Blou-geel</string>
+  <string name="morphe_music_spectrogram_spacing">Toonhoogte-spasiëring</string>
+  <string name="morphe_music_spectrogram_spacing_musical">Musikaal</string>
+  <string name="morphe_music_spectrogram_spacing_even">Gelyk</string>
+  <string name="morphe_music_spectrogram_quality">Gehalte</string>
+  <string name="morphe_music_spectrogram_quality_low">Laag</string>
+  <string name="morphe_music_spectrogram_quality_medium">Medium</string>
+  <string name="morphe_music_spectrogram_quality_high">Hoog</string>
+  <string name="morphe_music_spectrogram_quality_maximum">Maks</string>
+  <string name="morphe_music_spectrogram_quiet">Stil klanke: %s</string>
+  <string name="morphe_music_spectrogram_quiet_hidden">verborge</string>
+  <string name="morphe_music_spectrogram_quiet_normal">normaal</string>
+  <string name="morphe_music_spectrogram_quiet_boosted">versterk</string>
+  <string name="morphe_music_spectrogram_sync">Sinkronisasie: %s ms</string>
 </resources>

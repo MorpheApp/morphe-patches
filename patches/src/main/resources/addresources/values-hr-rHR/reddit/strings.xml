@@ -712,6 +712,20 @@ Ovo se ne može isključiti u aplikaciji. Samo brisanje podataka aplikacije poni
   <string name="morphe_app_icon_choose_title">Odaberi ikonu aplikacije</string>
   <string name="morphe_app_icon_default">Zadano</string>
   <string name="morphe_app_icon_unknown">Nepoznato</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">Automatski titlovi</string>
+  <string name="morphe_auto_captions_summary">Prikazuje titlove preko videozapisa koji ih nemaju. Telefon ih stvara, pa se zvuk ne šalje nigdje. Potreban je Android 13 ili noviji. Reddit traži dopuštenje za mikrofon, ali se koristi samo zvuk videozapisa</string>
+  <string name="morphe_auto_captions_ai_hint">Titlovi za videozapise, pretvaranje govora u tekst, gledanje bez zvuka, nagluhi</string>
+  <string name="morphe_auto_captions_engine_title">Motor za titlove</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">Gumb CC na videozapisima</string>
+  <string name="morphe_auto_captions_button_summary">Dodirnite CC na videozapisu za skrivanje ili prikaz titlova</string>
+  <string name="morphe_auto_captions_button_show">Prikaži titlove</string>
+  <string name="morphe_auto_captions_button_hide">Sakrij titlove</string>
+  <string name="morphe_auto_captions_downloading">Preuzimanje modela za titlove…</string>
+  <string name="morphe_auto_captions_nano_unavailable">Gemini Nano nije dostupan na ovom telefonu. Koristi se Android</string>
+  <string name="morphe_auto_captions_unavailable">Titlovi nisu dostupni na ovom telefonu</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Onemogući automatsko osvježavanje početnog feeda</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Povratak u aplikaciju nakon nekog vremena više ne ponovno učitava početni feed i ne pomiče ga na vrh. Povlačenje za osvježavanje i dalje radi</string>

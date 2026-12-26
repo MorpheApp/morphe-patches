@@ -166,6 +166,43 @@ internal fun offlinePlaybackEntryLegacyFingerprint(workerType: String) = Fingerp
 )
 
 /**
+ * Returns the saved playlist of a playlist ID with its videos, or the Downloads list.
+ */
+internal object SavedPlaylistVideosFingerprint : Fingerprint(
+    returnType = "Landroid/util/Pair;",
+    parameters = listOf(),
+    filters = listOf(
+        methodCall(smali = "Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z"),
+        // Playlists of the store of the account.
+        methodCall(opcode = Opcode.INVOKE_INTERFACE, parameters = listOf(), returnType = "L"),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        // Saved playlist of the playlist ID, or null if it's not saved.
+        methodCall(
+            opcode = Opcode.INVOKE_INTERFACE,
+            parameters = listOf("Ljava/lang/String;"),
+            returnType = "L",
+            location = MatchAfterImmediately()
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_INTERFACE,
+            parameters = listOf("Ljava/lang/String;"),
+            returnType = "Ljava/util/List;"
+        ),
+        string(DOWNLOADS_PLAYLIST_ID)
+    )
+)
+
+/**
+ * Matched against the method that returns the Downloads entry of a video ID,
+ * for the store of the current account.
+ */
+internal fun offlineStoreGetterFingerprint(storeType: String) = Fingerprint(
+    filters = listOf(
+        methodCall(definingClass = "this", parameters = listOf(), returnType = storeType)
+    )
+)
+
+/**
  * Copies the position of a Downloads entry to the playback position record (entity type 76).
  */
 internal fun offlineDownloadPositionCopyFingerprint(entryType: String) = Fingerprint(
@@ -244,8 +281,16 @@ internal fun localDirectorLoadPlayerFingerprint(loadTargetType: String, playerRe
  * Matched against the method that loads the player response,
  * for the first write of the start time and the call that starts playback.
  */
-internal fun localDirectorStartPlaybackFingerprint(playerType: String) = Fingerprint(
+internal fun localDirectorStartPlaybackFingerprint(descriptorType: String, playerType: String) = Fingerprint(
     filters = listOf(
+        // Start time the playback was requested with, such as of a link with a timestamp.
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            definingClass = descriptorType,
+            parameters = listOf(),
+            returnType = "J"
+        ),
+        opcode(Opcode.MOVE_RESULT_WIDE, location = MatchAfterImmediately()),
         anyInstruction(
             // Start time setter.
             methodCall(opcode = Opcode.INVOKE_STATIC, parameters = listOf(playerType, "J"), returnType = "V"),

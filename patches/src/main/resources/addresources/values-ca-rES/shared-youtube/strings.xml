@@ -258,9 +258,12 @@ Per iniciar la sessió, premeu continuar a continuació"</string>
   <string name="morphe_hide_notification_media_prev_next_summary">Oculta els botons Anterior i Següent a la notificació de mitjans, a la pantalla de bloqueig i als controls dels auriculars</string>
   <string name="morphe_disable_notification_media_seekbar_title">Desactivar la barra de cerca</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Impedeix d\'arrossegar la barra de cerca a la pantalla de bloqueig i al panell de notificacions</string>
-  <string name="morphe_seek_notification_media_prev_next_title">Desplaçar amb els botons Anterior &amp; Següent</string>
-  <string name="morphe_seek_notification_media_prev_next_ai_hint">Fes que els botons de la notificació i de la pantalla de bloqueig avancin i retrocedeixin en lloc de canviar de pista</string>
-  <string name="morphe_seek_notification_media_prev_next_summary">Canvia els controls de la notificació de mitjans, la pantalla de bloqueig i els auriculars per desplaçar-se en lloc de canviar de vídeo</string>
+  <string name="morphe_notification_media_prev_next_title">Botons Anterior &amp; Següent</string>
+  <string name="morphe_notification_media_prev_next_ai_hint">Fes que els botons de la notificació i de la pantalla de bloqueig avancin i retrocedeixin en lloc de canviar de pista</string>
+  <string name="morphe_notification_media_prev_next_summary">Per a la notificació multimèdia, la pantalla de bloqueig i els controls dels auriculars</string>
+  <string name="morphe_notification_media_prev_next_entry_change_video">Canvia els vídeos</string>
+  <string name="morphe_notification_media_prev_next_entry_seek">Rebobinat i avanç ràpid</string>
+  <string name="morphe_notification_media_prev_next_entry_hide">Amaga</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Longitud del retrocés</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Segons per retrocedir amb el botó Anterior</string>
   <string name="morphe_seek_notification_media_fast_forward_length_title">Longitud de l\'avanç ràpid</string>
@@ -502,6 +505,10 @@ L'ID del vídeo que veus s'envia a l'API de Return YouTube Dislike, i els teus \
   <string name="morphe_glass_category_title">Vidre</string>
   <string name="morphe_cancel">Cancel·lar</string>
   <string name="morphe_comments_screen_summary">Tria quins components apareixen a la secció de comentaris</string>
+  <string name="morphe_comment_translate_title">Tradueix els comentaris</string>
+  <string name="morphe_comment_translate_summary">Tradueix els comentaris en mostrar-se a la pantalla</string>
+  <string name="morphe_comment_translate_style_title">Estil de traducció</string>
+  <string name="morphe_comment_translate_style_original_and_translated">Original (traduït)</string>
   <string name="morphe_copy_code">Copia el codi</string>
   <string name="morphe_corner_radius_title">Radi de la cantonada</string>
   <string name="morphe_do_not_show_again">No tornis a mostrar</string>
@@ -542,7 +549,9 @@ L'ID del vídeo que veus s'envia a l'API de Return YouTube Dislike, i els teus \
   <string name="morphe_private_user_id_title">El teu ID d\'usuari privat</string>
   <string name="morphe_rename">Canvia el nom</string>
   <string name="morphe_show_settings_button_title">Mostra el botó de Configuració</string>
-  <string name="morphe_show_settings_button_type_title">Acció del botó de Configuració</string>
+  <string name="morphe_settings_button_entry_off">Desactivat</string>
+  <string name="morphe_settings_button_entry_morphe">En tocar, s\'obren els paràmetres de Morphe; en mantenir premut, s\'obren els paràmetres de l\'aplicació</string>
+  <string name="morphe_settings_button_entry_app">En tocar, s\'obren els paràmetres de l\'aplicació; en mantenir premut, s\'obren els paràmetres de Morphe</string>
   <string name="morphe_show_video_effect_menu_title">Mostra el menú d\'efectes de vídeo</string>
   <string name="morphe_submit">Enviar</string>
   <string name="morphe_time_adjustment_step_title">Pas de l\'ajust de temps</string>

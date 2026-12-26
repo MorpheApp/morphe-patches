@@ -712,6 +712,20 @@ Isso não pode ser desativado no aplicativo. Somente a limpeza dos dados do apli
   <string name="morphe_app_icon_choose_title">Escolher ícone do app</string>
   <string name="morphe_app_icon_default">Padrão</string>
   <string name="morphe_app_icon_unknown">Desconhecido</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">Legendas automáticas</string>
+  <string name="morphe_auto_captions_summary">Mostra legendas em vídeos que não têm nenhuma. O seu telefone as gera, então o áudio não é enviado para lugar nenhum. Requer Android 13 ou mais recente. O Reddit solicita a permissão do microfone, mas apenas o áudio do vídeo é usado</string>
+  <string name="morphe_auto_captions_ai_hint">Legendas para vídeos, conversão de fala em texto, assistir sem som, deficiência auditiva</string>
+  <string name="morphe_auto_captions_engine_title">Mecanismo de legendas</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">Botão CC nos vídeos</string>
+  <string name="morphe_auto_captions_button_summary">Toque em CC em um vídeo para ocultar ou mostrar legendas</string>
+  <string name="morphe_auto_captions_button_show">Mostrar legendas</string>
+  <string name="morphe_auto_captions_button_hide">Ocultar legendas</string>
+  <string name="morphe_auto_captions_downloading">Baixando o modelo de legendas…</string>
+  <string name="morphe_auto_captions_nano_unavailable">O Gemini Nano não está disponível neste telefone. Usando o Android</string>
+  <string name="morphe_auto_captions_unavailable">As legendas não estão disponíveis neste telefone</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Desativar atualização automática do feed inicial</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Ao retornar ao aplicativo após algum tempo, o feed inicial não será mais recarregado nem movido para o topo. O \"puxar para atualizar\" continua funcionando</string>

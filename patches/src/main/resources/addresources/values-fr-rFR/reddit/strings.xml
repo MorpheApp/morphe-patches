@@ -712,6 +712,20 @@ Ceci ne peut pas être désactivé dans l'application. Seul l'effacement des don
   <string name="morphe_app_icon_choose_title">Choisir l\'icône de l\'application</string>
   <string name="morphe_app_icon_default">Par défaut</string>
   <string name="morphe_app_icon_unknown">Inconnu</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">Sous-titres automatiques</string>
+  <string name="morphe_auto_captions_summary">Affiche des sous-titres sur les vidéos qui n\'en ont pas. Votre téléphone les génère, le son n\'est donc envoyé nulle part. Nécessite Android 13 ou une version ultérieure. Reddit demande l\'autorisation d\'accès au microphone, mais seul le son de la vidéo est utilisé.</string>
+  <string name="morphe_auto_captions_ai_hint">Sous-titres pour les vidéos, conversion de la parole en texte, regarder sans le son, malentendants</string>
+  <string name="morphe_auto_captions_engine_title">Moteur de sous-titrage</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">Bouton CC sur les vidéos</string>
+  <string name="morphe_auto_captions_button_summary">Appuyez sur CC sur une vidéo pour masquer ou afficher les sous-titres</string>
+  <string name="morphe_auto_captions_button_show">Afficher les sous-titres</string>
+  <string name="morphe_auto_captions_button_hide">Masquer les sous-titres</string>
+  <string name="morphe_auto_captions_downloading">Téléchargement du modèle de sous-titrage…</string>
+  <string name="morphe_auto_captions_nano_unavailable">Gemini Nano n\'est pas disponible sur ce téléphone. Utilisation d\'Android</string>
+  <string name="morphe_auto_captions_unavailable">Les sous-titres ne sont pas disponibles sur ce téléphone</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Désactiver l\'actualisation automatique du flux d\'accueil</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Revenir sur l\'application après un certain temps ne recharge plus le flux d\'accueil et ne le replace plus en haut. Le balayage vers le bas pour actualiser fonctionne toujours</string>

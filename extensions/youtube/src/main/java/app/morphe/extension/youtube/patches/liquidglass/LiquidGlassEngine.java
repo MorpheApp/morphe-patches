@@ -26,6 +26,8 @@ import androidx.annotation.ChecksSdkIntAtLeast;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
+import org.intellij.lang.annotations.Language;
+
 import java.nio.FloatBuffer;
 import java.util.Arrays;
 
@@ -37,6 +39,7 @@ import app.morphe.extension.shared.Logger;
  */
 public final class LiquidGlassEngine {
 
+    @Language("AGSL")
     private static final String LIQUID_GLASS_AGSL = """
             uniform shader content;
             uniform float2 nodeSize;
@@ -497,13 +500,13 @@ public final class LiquidGlassEngine {
          * @param height The height of the glass.
          */
         public void setLook(Style style, float height, float density) {
-            final float refraction = LiquidGlassSettings.refractionPercent / 100f;
-            shiftPx = refraction <= 0 ? 0 : (style.minShift + style.shiftRange * refraction) * density;
+            final float refraction = LiquidGlassSettings.REFRACTION_PERCENT / 100f;
+            shiftPx = (style.minShift + style.shiftRange * refraction) * density;
             bandPx = Math.min(height * style.maxBand, (style.minBand + style.bandRange * refraction) * density);
-            dispPx = style.dispersion * LiquidGlassSettings.dispersionPercent / 100f * density;
-            frostPx = LiquidGlassSettings.blurDp * density;
-            glossScale = LiquidGlassSettings.glossPercent / 100f * style.gloss;
-            vibrance = LiquidGlassSettings.vibrancePercent / 100f;
+            dispPx = style.dispersion * LiquidGlassSettings.DISPERSION_PERCENT / 100f * density;
+            frostPx = 0;
+            glossScale = LiquidGlassSettings.GLOSS_PERCENT / 100f * style.gloss;
+            vibrance = LiquidGlassSettings.VIBRANCE_PERCENT / 100f;
             rimScale = 1;
             dockedBottom = false;
             badgeMode = false;
@@ -525,7 +528,7 @@ public final class LiquidGlassEngine {
         }
 
         /**
-         * @param out Set to the glass with the room around it that its shadow covers and its edges show.
+         * @param out Set to the glass with the surrounding room that its shadow covers and its edges show.
          */
         public void getArea(RectF shape, float density, Rect out) {
             final int margin = (int) Math.ceil(MARGIN_DP * density
@@ -782,7 +785,7 @@ public final class LiquidGlassEngine {
         final float height = Math.min(shape.height() * (badgeMode ? 0.34f : 0.42f), (badgeMode ? 7 : 26) * density);
         FINISH_BOUNDS.set(shape.left + insetX, top, shape.right - insetX, top + height);
         FINISH_PAINT.setStyle(Paint.Style.FILL);
-        setFadeDown(FINISH_PAINT, FINISH_BOUNDS.top, FINISH_BOUNDS.bottom,
+        setFadeDown(FINISH_BOUNDS.top, FINISH_BOUNDS.bottom,
                 (badgeMode ? 0.14f : isDark ? 0.11f : 0.24f) * glossScale * alpha);
         canvas.drawRoundRect(FINISH_BOUNDS, height / 2, height / 2, FINISH_PAINT);
 
@@ -811,14 +814,14 @@ public final class LiquidGlassEngine {
     }
 
     /**
-     * Makes a paint draw white that fades out from the top to the bottom, or upwards if the top is below the bottom.
+     * Makes the paint draw white that fades out from the top to the bottom, or upwards if the top is below the bottom.
      */
-    static void setFadeDown(Paint paint, float top, float bottom, float alpha) {
+    private static void setFadeDown(float top, float bottom, float alpha) {
         FINISH_MATRIX.setScale(1, bottom - top);
         FINISH_MATRIX.postTranslate(0, top);
         FADE_DOWN.setLocalMatrix(FINISH_MATRIX);
-        paint.setShader(FADE_DOWN);
-        paint.setAlpha(toAlpha(alpha));
+        FINISH_PAINT.setShader(FADE_DOWN);
+        FINISH_PAINT.setAlpha(toAlpha(alpha));
     }
 
     private static int toAlpha(float alpha) {

@@ -18,10 +18,13 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.settings.preference.SettingsChangeListener;
 import app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable;
+import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassCapsule.Kind;
 
 /**
- * Draws the glass navigation bar and the glass miniplayer ({@link GlassCapsuleDrawable}) as liquid glass.
+ * Draws the glass navigation bar, the glass miniplayer and the glass snackbar ({@link GlassCapsuleDrawable}) as
+ * liquid glass.
  */
 public final class LiquidGlassNavBar {
 
@@ -29,6 +32,14 @@ public final class LiquidGlassNavBar {
      * The views whose glass is or was drawn as liquid glass.
      */
     private static final Map<View, LiquidGlassCapsule> CAPSULES = new WeakHashMap<>();
+
+    // The bar and the miniplayer are behind the settings while a setting changes.
+    private static final SettingsChangeListener SETTINGS_LISTENER =
+            new SettingsChangeListener(LiquidGlassNavBar::invalidateActive);
+
+    static {
+        SETTINGS_LISTENER.register();
+    }
 
     private LiquidGlassNavBar() {
     }
@@ -40,7 +51,7 @@ public final class LiquidGlassNavBar {
      */
     public static boolean drawNavigationBar(GlassCapsuleDrawable drawable, GlassCapsuleDrawable.Host host,
                                             Canvas canvas, RectF capsule) {
-        return LiquidGlassSettings.isNavbarActive() && draw(drawable, host, canvas, capsule, true);
+        return draw(drawable, host, canvas, capsule, Kind.NAVIGATION_BAR);
     }
 
     /**
@@ -48,17 +59,27 @@ public final class LiquidGlassNavBar {
      */
     public static boolean drawMiniplayer(GlassCapsuleDrawable drawable, GlassCapsuleDrawable.Host host,
                                          Canvas canvas, RectF capsule) {
-        return LiquidGlassSettings.isMiniplayerActive() && draw(drawable, host, canvas, capsule, false);
+        return draw(drawable, host, canvas, capsule, Kind.MINIPLAYER);
+    }
+
+    /**
+     * @return If the capsule was drawn. If not, the glass is drawn as usual.
+     */
+    public static boolean drawSnackbar(GlassCapsuleDrawable drawable, GlassCapsuleDrawable.Host host,
+                                       Canvas canvas, RectF capsule) {
+        return draw(drawable, host, canvas, capsule, Kind.SNACKBAR);
     }
 
     private static boolean draw(GlassCapsuleDrawable drawable, GlassCapsuleDrawable.Host host, Canvas canvas,
-                                RectF capsule, boolean navigationBar) {
+                                RectF capsule, Kind kind) {
+        if (!kind.isActive()) return false;
+
         final int saveCount = canvas.save();
         try {
             View view = drawable.getView();
             LiquidGlassCapsule glass = CAPSULES.get(view);
             if (glass == null) {
-                glass = new LiquidGlassCapsule(view, navigationBar);
+                glass = new LiquidGlassCapsule(view, kind);
                 CAPSULES.put(view, glass);
             }
             glass.draw(drawable, host, canvas, capsule);
@@ -71,10 +92,7 @@ public final class LiquidGlassNavBar {
         }
     }
 
-    /**
-     * Draws the glass again after the settings changed.
-     */
-    static void invalidateActive() {
+    private static void invalidateActive() {
         for (View view : CAPSULES.keySet()) {
             view.invalidate();
         }
