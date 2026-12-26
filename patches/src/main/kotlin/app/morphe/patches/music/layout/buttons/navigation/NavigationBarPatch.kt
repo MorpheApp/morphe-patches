@@ -22,6 +22,7 @@ import app.morphe.patcher.patch.validate
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
+import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patches.music.layout.miniplayer.miniplayerColorHookPatch
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
@@ -58,6 +59,7 @@ import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import com.android.tools.smali.dexlib2.util.MethodUtil
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/music/patches/NavigationBarPatch;"
+private const val EXTENSION_BACK_CALLBACK_INTERFACE = $$"Lapp/morphe/extension/music/patches/NavigationBarPatch$BackCallback;"
 private const val EXTENSION_GLASS_CLASS = "Lapp/morphe/extension/music/patches/MusicGlassNavigationBar;"
 private const val EXTENSION_GLASS_MINIPLAYER_CLASS = "Lapp/morphe/extension/music/patches/MusicGlassMiniplayer;"
 private const val EXTENSION_TIME_BAR_INTERFACE = $$"Lapp/morphe/extension/music/patches/MusicGlassMiniplayer$TimeBar;"
@@ -142,6 +144,10 @@ val navigationBarPatch = patch(
                     )
                 )
             )
+        )
+
+        PreferenceScreen.NAVIGATION.addPreferences(
+            SwitchPreference("morphe_music_back_opens_home", summary = true)
         )
 
         PreferenceScreen.MINIPLAYER_GLASS.addPreferences(
@@ -325,8 +331,53 @@ val navigationBarPatch = patch(
                     "invoke-static { v$iconRegister, v$selectedRegister }, " +
                             "$EXTENSION_GLASS_CLASS->navigationButtonIconSet(Landroid/view/View;Z)V"
                 )
+
+                // The parameter can also be the ID of a page, which the app shows without changing the selected button.
+                val equalsIndex = it.instructionMatches.first().index
+                val equalsInstruction = getInstruction<FiveRegisterInstruction>(equalsIndex)
+                addInstruction(
+                    equalsIndex,
+                    "invoke-static { v${equalsInstruction.registerC}, v${equalsInstruction.registerD} }, " +
+                            "$EXTENSION_CLASS->setSelectedButton(Ljava/lang/String;Ljava/lang/String;)V"
+                )
             }
         }
+
+        // Back opens the Home tab, and closes the app from there if it is used again. The first page of a tab
+        // has no page to go back to, so the back callback of the app is enabled for it.
+        UpdateBackCallbackFingerprint.let {
+            it.classDef.addPatchInterface(
+                EXTENSION_BACK_CALLBACK_INTERFACE,
+                "patch_updateBackCallback",
+                it.originalMethod
+            )
+
+            it.method.apply {
+                val index = it.instructionMatches[1].index
+                val peerRegister = getInstruction<TwoRegisterInstruction>(index).registerB
+                val enabledRegister = getInstruction<FiveRegisterInstruction>(index + 1).registerD
+
+                addInstructionsAtControlFlowLabel(
+                    index,
+                    """
+                        invoke-static { v$peerRegister, v$enabledRegister }, $EXTENSION_CLASS->isBackCallbackEnabled(${EXTENSION_BACK_CALLBACK_INTERFACE}Z)Z
+                        move-result v$enabledRegister
+                    """
+                )
+            }
+        }
+
+        BackCallbackFingerprint.method.addInstructions(
+            0,
+            """
+                invoke-static { }, $EXTENSION_CLASS->onBack()Z
+                move-result t0
+                if-eqz t0, :open_previous_page
+                return-void
+                :open_previous_page
+                nop
+            """
+        )
 
         // The glass navigation bar leaves the room around the capsule clear, so the page is laid out
         // behind the bar, down to the bottom of the screen.

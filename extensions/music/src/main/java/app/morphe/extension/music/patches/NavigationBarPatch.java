@@ -33,6 +33,7 @@ import androidx.annotation.Nullable;
 
 import com.google.protobuf.MessageLite;
 
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -75,6 +76,10 @@ public class NavigationBarPatch {
         if (Settings.HIDE_NAVIGATION_BAR.get() && view.getParent() != null) {
             Utils.hideViewUnderCondition(true, (View) view.getParent());
             return;
+        }
+
+        if (BACK_OPENS_HOME && NavigationButton.HOME.ytEnumNames.contains(lastYTNavigationEnumName)) {
+            homeButton = new WeakReference<>(view);
         }
 
         // Hide navigation buttons based on their type.
@@ -403,6 +408,128 @@ public class NavigationBarPatch {
         NavigationButton(List<String> ytEnumNames, boolean hidden) {
             this.ytEnumNames = ytEnumNames;
             this.hidden = hidden;
+        }
+    }
+
+    //
+    // Back
+    //
+
+    /**
+     * Added to the class that has the back callback of the app.
+     */
+    public interface BackCallback {
+        /**
+         * Enables the callback if back opens a page. Otherwise back closes the app.
+         */
+        void patch_updateBackCallback();
+    }
+
+    /**
+     * Time to go back again on the Home tab, which closes the app.
+     */
+    private static final long BACK_AGAIN_MILLISECONDS = 3_000;
+
+    private static final boolean BACK_OPENS_HOME = Settings.BACK_OPENS_HOME.get()
+            && !Settings.HIDE_NAVIGATION_BAR_HOME_BUTTON.get();
+
+    private static WeakReference<BackCallback> backCallback = new WeakReference<>(null);
+
+    /**
+     * Not set if the navigation bar is hidden. Back is not changed then.
+     */
+    private static WeakReference<View> homeButton = new WeakReference<>(null);
+
+    private static boolean homeButtonSelected = true;
+
+    /**
+     * If there is a page to go back to, when the back callback was updated last.
+     */
+    private static boolean hasPreviousPage;
+
+    /**
+     * If back closes the app on the first page of the Home tab, as it was already used once.
+     */
+    private static boolean backClosesApp;
+
+    private static final Runnable backAgainTimeout = () -> {
+        backClosesApp = false;
+        updateBackCallback();
+    };
+
+    /**
+     * Injection point.
+     * Called for every button when the app shows which one is selected, also if it was not tapped.
+     *
+     * @param id         Pivot identifier of the button.
+     * @param selectedId Pivot identifier of the selected button.
+     */
+    public static void setSelectedButton(String id, String selectedId) {
+        if (!BACK_OPENS_HOME || !id.equals(selectedId)) return;
+
+        homeButtonSelected = id.equals(HOME_BUTTON_BROWSE_ID);
+        // The Home tab can also be opened with its button, and then back must be used twice again.
+        if (!homeButtonSelected) backClosesApp = false;
+        // After the app closed the pages of the last tab.
+        Utils.runOnMainThread(NavigationBarPatch::updateBackCallback);
+    }
+
+    private static void updateBackCallback() {
+        BackCallback callback = backCallback.get();
+        if (callback != null) callback.patch_updateBackCallback();
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param enabled If there is a page to go back to.
+     */
+    public static boolean isBackCallbackEnabled(BackCallback callback, boolean enabled) {
+        if (!BACK_OPENS_HOME) return enabled;
+
+        backCallback = new WeakReference<>(callback);
+        hasPreviousPage = enabled;
+        View homeTab = homeButton.get();
+        if (homeTab == null) return enabled;
+
+        // The app was in the background.
+        if (!homeTab.hasWindowFocus()) backClosesApp = false;
+        return enabled || !homeButtonSelected || !backClosesApp;
+    }
+
+    /**
+     * Injection point.
+     *
+     * @return If the app must not go back.
+     */
+    public static boolean onBack() {
+        if (!BACK_OPENS_HOME) return false;
+
+        try {
+            View homeTab = homeButton.get();
+            if (homeTab == null) return false;
+
+            homeTab.removeCallbacks(backAgainTimeout);
+            // Older app versions do not update the callback when a page is opened.
+            updateBackCallback();
+            if (hasPreviousPage) {
+                // The Search tab is a page above the last tab, so this can also open the Home tab.
+                backClosesApp = !homeButtonSelected;
+                return false;
+            }
+
+            backClosesApp = true;
+            if (!homeButtonSelected) {
+                return homeTab.performClick();
+            }
+
+            Utils.showToastShort(str("morphe_music_back_opens_home_toast"));
+            updateBackCallback();
+            homeTab.postDelayed(backAgainTimeout, BACK_AGAIN_MILLISECONDS);
+            return true;
+        } catch (Exception ex) {
+            Logger.printException(() -> "onBack failure", ex);
+            return false;
         }
     }
 

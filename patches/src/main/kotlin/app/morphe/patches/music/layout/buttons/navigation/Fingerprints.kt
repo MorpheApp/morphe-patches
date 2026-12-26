@@ -265,6 +265,49 @@ internal object TopBarMenuItemImageViewFingerprint : Fingerprint(
     )
 )
 
+private object MusicActivityPeerFingerprint : Fingerprint(
+    name = "<clinit>",
+    filters = listOf(
+        string("com/google/android/apps/youtube/music/activities/MusicActivityPeer")
+    )
+)
+
+/**
+ * Enables the back callback of the app if there is a page to go back to. Otherwise back closes the app.
+ */
+internal object UpdateBackCallbackFingerprint : Fingerprint(
+    classFingerprint = MusicActivityPeerFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        methodCall(opcode = Opcode.INVOKE_VIRTUAL, parameters = listOf(), returnType = "Z"),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this"),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            parameters = listOf("Z"),
+            returnType = "V",
+            location = MatchAfterImmediately()
+        ),
+        opcode(Opcode.RETURN_VOID, location = MatchAfterImmediately())
+    )
+)
+
+/**
+ * The back callback of the app, which opens the previous page and then updates itself.
+ */
+internal object BackCallbackFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        methodCall(reference = { UpdateBackCallbackFingerprint.originalMethod })
+    ),
+    custom = { _, classDef ->
+        classDef.superclass == UpdateBackCallbackFingerprint.instructionMatches[2].methodReference.definingClass
+    }
+)
+
 /**
  * Sets the icon of every navigation button, the filled icon for the selected one. The app shows which button
  * is selected only with its icon, and the tab layout selects a tab only when it is tapped,
