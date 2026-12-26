@@ -14,6 +14,7 @@ import com.google.protobuf.InvalidProtocolBufferException;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.StringTrieSearch;
 import app.morphe.extension.shared.patches.components.BufferAsciiStrings;
+import app.morphe.extension.shared.patches.components.ByteArrayFilterGroup;
 import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.shared.patches.components.Filter;
 import app.morphe.extension.shared.patches.components.StringFilterGroup;
@@ -44,13 +45,26 @@ public final class WatchedVideoFilter extends Filter {
         HOME,
         SUBSCRIPTIONS,
         SEARCH,
-        CHANNEL
+        CHANNEL,
+        /**
+         * Videos below the player, or next to it with the tablet layout.
+         */
+        RELATED
     }
 
     private static final String HOME_BROWSE_ID = "FEwhat_to_watch";
     private static final String SUBSCRIPTIONS_BROWSE_ID = "FEsubscriptions";
 
     private static final byte[] EMPTY_ELEMENT = new byte[0];
+
+    /**
+     * The tracking params of a related video have the feature 'related' (field 6, length 7).
+     * The player state can't be used instead, as the page behind the player can load its videos while
+     * the player is open, and the related videos can load while the player is still opening.
+     */
+    private static final byte[] RELATED_VIDEO_FEATURE = {(6 << 3) | 2, 7, 'r', 'e', 'l', 'a', 't', 'e', 'd'};
+
+    private final ByteArrayFilterGroup relatedVideoBuffer = new ByteArrayFilterGroup(null, RELATED_VIDEO_FEATURE);
 
     /**
      * Components of the videos, whose paths start with the path of the video.
@@ -77,13 +91,20 @@ public final class WatchedVideoFilter extends Filter {
     public boolean isFiltered(ContextInterface contextInterface, String identifier, String accessibility,
                               CharSequence path, byte[] buffer, BufferAsciiStrings asciiStrings,
                               StringFilterGroup matchedGroup, FilterContentType contentType, int contentIndex) {
-        if (contentIndex != 0 || exceptions.matches(path)
-                || !isEnabledOn(getCurrentScreen(contextInterface))) {
+        if (contentIndex != 0 || exceptions.matches(path)) {
+            return false;
+        }
+        final boolean isRelatedVideo = relatedVideoBuffer.check(buffer).isFiltered();
+        if (!isEnabledOn(isRelatedVideo ? Screen.RELATED : getCurrentScreen(contextInterface))) {
             return false;
         }
 
         try {
-            return isWatched(getProgress(Element.parseFrom(buffer)), Settings.WATCHED_VIDEO_PERCENTAGE.get());
+            final float progress = getProgress(Element.parseFrom(buffer));
+            if (isRelatedVideo) {
+                Logger.printDebug(() -> "Related video has watch progress: " + progress);
+            }
+            return isWatched(progress, Settings.WATCHED_VIDEO_PERCENTAGE.get());
         } catch (InvalidProtocolBufferException ex) {
             Logger.printException(() -> "isFiltered failure", ex);
             return false;
@@ -118,7 +139,7 @@ public final class WatchedVideoFilter extends Filter {
      */
     @Nullable
     public static Screen getCurrentScreen(@Nullable ContextInterface contextInterface) {
-        // The player can be open over any page, and the videos below it are not filtered.
+        // The player can be open over any page. The videos below it are found by their buffer.
         if (PlayerType.getCurrent().isMaximizedOrFullscreen() || ShortsPlayerState.isOpen()) {
             return null;
         }
@@ -170,6 +191,7 @@ public final class WatchedVideoFilter extends Filter {
             case SUBSCRIPTIONS -> Settings.UNWATCHED_VIDEOS_SUBSCRIPTIONS.get();
             case SEARCH -> Settings.UNWATCHED_VIDEOS_SEARCH.get();
             case CHANNEL -> Settings.UNWATCHED_VIDEOS_CHANNELS.get();
+            case RELATED -> Settings.UNWATCHED_VIDEOS_RELATED.get();
         };
     }
 

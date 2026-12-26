@@ -387,7 +387,8 @@ val hideLayoutComponentsPatch = patch(
                             SwitchPreference("morphe_unwatched_videos_home"),
                             SwitchPreference("morphe_unwatched_videos_subscriptions"),
                             SwitchPreference("morphe_unwatched_videos_search"),
-                            SwitchPreference("morphe_unwatched_videos_channels")
+                            SwitchPreference("morphe_unwatched_videos_channels"),
+                            SwitchPreference("morphe_unwatched_videos_related")
                         )
                     ),
                     screenInfoPreferenceCategory(
