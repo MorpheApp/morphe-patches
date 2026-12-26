@@ -222,6 +222,7 @@ val navigationBarPatch = patch(
                         invoke-static { v$pivotTabRegister }, $EXTENSION_CLASS->hideNavigationButton(Landroid/view/View;)V
                         invoke-static { v$pivotTabRegister }, $EXTENSION_CLASS->setNavigationSettingsButton(Landroid/view/View;)V
                         invoke-static { v$pivotTabRegister }, $EXTENSION_CLASS->setNavigationSubscriptionsButton(Landroid/view/View;)V
+                        invoke-static { v$pivotTabRegister }, $EXTENSION_CLASS->setNavigationDownloadsButton(Landroid/view/View;)V
                         invoke-static { v$pivotTabRegister }, $EXTENSION_GLASS_CLASS->navigationTabCreated(Landroid/view/View;)V
                     """
                 )
@@ -339,8 +340,8 @@ val navigationBarPatch = patch(
             }
         }
 
-        // The Subscriptions button has its own icon, and the glass navigation bar shows the indicator
-        // behind the button the app shows as selected.
+        // The Subscriptions button has its own icon, the Downloads button highlights when Downloads
+        // is active and visible, and the glass navigation bar shows the indicator behind the selected button.
         NavigationButtonIconsFingerprint.let {
             it.method.apply {
                 val setIconIndex = it.instructionMatches.last().index
@@ -361,6 +362,8 @@ val navigationBarPatch = patch(
                 addInstructions(
                     iconIndex + 1,
                     """
+                        invoke-static { v$iconRegister, v$selectedRegister }, $EXTENSION_CLASS->overrideNavigationButtonSelected(Landroid/widget/ImageView;Z)Z
+                        move-result v$selectedRegister
                         invoke-static { v$iconRegister, v$selectedRegister }, $EXTENSION_CLASS->setNavigationButtonSelected(Landroid/view/View;Z)V
                         invoke-static { v$iconRegister, v$selectedRegister }, $EXTENSION_GLASS_CLASS->navigationButtonIconSet(Landroid/view/View;Z)V
                     """
@@ -374,8 +377,23 @@ val navigationBarPatch = patch(
                     "invoke-static { v${equalsInstruction.registerC}, v${equalsInstruction.registerD} }, " +
                             "$EXTENSION_CLASS->setSelectedButton(Ljava/lang/String;Ljava/lang/String;)V"
                 )
+
+                addInstruction(
+                    0,
+                    "invoke-static { p0, p1 }, $EXTENSION_CLASS->onNavigationButtonIconsUpdated(Ljava/lang/Object;Ljava/lang/String;)V"
+                )
             }
         }
+
+        val iconsControllerMethod = NavigationButtonIconsFingerprint.originalMethod
+        Fingerprint(definingClass = EXTENSION_CLASS, name = "updateNavigationButtonIcons").method.addInstructions(
+            0,
+            """
+                check-cast p0, ${iconsControllerMethod.definingClass}
+                invoke-virtual { p0, p1 }, $iconsControllerMethod
+                return-void
+            """
+        )
 
         // Back opens the Home tab, and closes the app from there if it is used again. The first page of a tab
         // has no page to go back to, so the back callback of the app is enabled for it.
@@ -479,6 +497,11 @@ val navigationBarPatch = patch(
                         move-result v$register
                     """
                 )
+
+                addInstruction(
+                    0,
+                    "invoke-static { }, $EXTENSION_CLASS->onNonOfflinePageShown()V"
+                )
             }
         }
 
@@ -493,6 +516,11 @@ val navigationBarPatch = patch(
                         invoke-static { v$register }, $EXTENSION_CLASS->hideHistoryButton(Z)Z
                         move-result v$register
                     """
+                )
+
+                addInstruction(
+                    0,
+                    "invoke-static { }, $EXTENSION_CLASS->onOfflinePageShown()V"
                 )
             }
         }
