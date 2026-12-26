@@ -24,6 +24,7 @@ import app.morphe.extension.music.patches.lyrics.LyricsTestEnv;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
+import app.morphe.extension.music.settings.Settings;
 
 public class LyricsPlusProviderStaticTest {
 
@@ -176,5 +177,30 @@ public class LyricsPlusProviderStaticTest {
         assertEquals(1, parsed.lines().size());
         assertNull(parsed.romanization());
         assertNull(parsed.translations());
+    }
+
+    @Test
+    public void preserveBracketsKeepsStandaloneBracketTokensWithoutInnerSpaces() throws Exception {
+        Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.save(true);
+        try {
+            JSONObject item = new JSONObject()
+                    .put("time", 1000)
+                    .put("duration", 1000)
+                    .put("text", "(oh yeah)")
+                    .put("isBackground", true)
+                    .put("syllabus", new JSONArray()
+                            .put(new JSONObject().put("time", 1000).put("duration", 100).put("text", "("))
+                            .put(new JSONObject().put("time", 1100).put("duration", 400).put("text", "oh"))
+                            .put(new JSONObject().put("time", 1500).put("duration", 400).put("text", "yeah"))
+                            .put(new JSONObject().put("time", 1900).put("duration", 100).put("text", ")")));
+
+            Lyrics parsed = new LyricsPlusProvider().parseLyricsJson(
+                    new JSONObject().put("lyrics", new JSONArray().put(item)));
+            assertNotNull(parsed);
+            assertEquals(1, parsed.lines().size());
+            assertEquals("(oh yeah)", parsed.lines().get(0).text());
+        } finally {
+            Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.save(false);
+        }
     }
 }

@@ -65,6 +65,7 @@ public final class LyricsPlusProvider implements LyricsProvider {
             return null;
         }
 
+        final boolean stripBgBrackets = isBackground && !Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.get();
         List<Word> words = new ArrayList<>(candidates.size());
         StringBuilder textBuf = new StringBuilder();
 
@@ -75,9 +76,11 @@ public final class LyricsPlusProvider implements LyricsProvider {
             String text = HtmlEntities.decode(candidate.syl.optString("text", ""));
             boolean endsWithSpace = text.endsWith(" ") || text.endsWith("\t");
 
-            String cleanWord = isBackground ? text.replaceAll("[()（）]", "").trim() : text.trim();
+            String cleanWord = stripBgBrackets
+                    ? text.replaceAll("[()（）]", "").trim()
+                    : text.trim();
             String cleanRoma = HtmlEntities.decode(candidate.romaji);
-            if (isBackground && cleanRoma != null) {
+            if (stripBgBrackets && cleanRoma != null) {
                 cleanRoma = cleanRoma.replaceAll("[()（）]", "").trim();
             }
 
@@ -92,16 +95,21 @@ public final class LyricsPlusProvider implements LyricsProvider {
 
         String fullText = textBuf.toString().trim();
 
-        // Words with no spaces between them in a spaced script are joined with spaces.
-        if (fullText.indexOf(' ') < 0 && words.size() > 1 && !TTMLParser.isContinuousCjk(words.get(0).text())) {
+        // Words with no spaces between them in a spaced script are joined with spaces,
+        // without inserting spaces right inside standalone bracket tokens.
+        String firstContentWord = firstNonBracketText(words);
+        if (fullText.indexOf(' ') < 0 && words.size() > 1
+                && (firstContentWord == null || !TTMLParser.isContinuousCjk(firstContentWord))) {
             StringBuilder reconstructed = new StringBuilder();
             for (int i = 0; i < words.size(); i++) {
                 Word word = words.get(i);
-                if (i > 0) {
+                reconstructed.append(word.text());
+                boolean hasSpace = i < words.size() - 1
+                        && !endsWithOpenBracket(word.text())
+                        && !startsWithCloseBracket(words.get(i + 1).text());
+                if (hasSpace) {
                     reconstructed.append(' ');
                 }
-                reconstructed.append(word.text());
-                boolean hasSpace = (i < words.size() - 1);
                 words.set(i, word.withEndsWithSpace(hasSpace));
             }
             fullText = reconstructed.toString();
@@ -130,6 +138,36 @@ public final class LyricsPlusProvider implements LyricsProvider {
         }
 
         return new LyricsLine(start, end, fullText, words, agentId, isDuet, isBackground, songPart);
+    }
+
+    @Nullable
+    private static String firstNonBracketText(List<Word> words) {
+        for (Word word : words) {
+            String text = word.text();
+            for (int i = 0; i < text.length(); i++) {
+                char c = text.charAt(i);
+                if (c != '(' && c != ')' && c != '（' && c != '）') {
+                    return text;
+                }
+            }
+        }
+        return null;
+    }
+
+    private static boolean endsWithOpenBracket(String text) {
+        if (text.isEmpty()) {
+            return false;
+        }
+        char last = text.charAt(text.length() - 1);
+        return last == '(' || last == '（';
+    }
+
+    private static boolean startsWithCloseBracket(String text) {
+        if (text.isEmpty()) {
+            return false;
+        }
+        char first = text.charAt(0);
+        return first == ')' || first == '）';
     }
 
     private static boolean isAgentDuet(@Nullable String agentId) {

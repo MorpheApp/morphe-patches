@@ -209,8 +209,8 @@ final class LyricsWordTimingCalc {
             return Collections.emptyList();
         }
 
-        // The drawn text of a background vocal has lost its brackets, so its words lose them too.
-        final boolean secondary = LyricsTextUtils.isSecondaryLine(line);
+        // The drawn text of a background vocal keeps its brackets when preserve-brackets is on.
+        final boolean secondary = LyricsTextUtils.shouldStripSecondaryBrackets(line);
         // Ruby on a plain-text line has no real timing; all its timings are averaged.
         final boolean averaged = !hasRealTimings;
         int offset = 0;

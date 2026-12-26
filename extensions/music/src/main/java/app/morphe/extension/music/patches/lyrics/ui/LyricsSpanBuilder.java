@@ -474,16 +474,21 @@ public final class LyricsSpanBuilder {
             return null;
         }
         if (LyricsTextUtils.isSecondaryLine(line)) {
-            raw = LyricsBracketSplitter.stripAllBrackets(raw);
+            final boolean preserveBrackets = Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.get()
+                    && LyricsBracketSplitter.isBracketedVocal(line.text());
+            String stripped = LyricsBracketSplitter.stripAllBrackets(raw);
             // The lead's translation carried down onto its background vocal would only repeat it.
             if (index > 0) {
                 String prevRaw = translatedLines.get(index - 1);
-                if (prevRaw != null && prevRaw.trim().equalsIgnoreCase(raw.trim())) {
+                if (prevRaw != null && prevRaw.trim().equalsIgnoreCase(stripped.trim())) {
                     return null;
                 }
             }
+            raw = preserveBrackets
+                    ? LyricsBracketSplitter.matchOuterBrackets(raw, line.text())
+                    : stripped;
         }
-        String trimmed = raw.trim();
+        String trimmed = raw != null ? raw.trim() : "";
         String origTrimmed = LyricsTextUtils.displayLineText(line).trim();
         return !trimmed.isEmpty() && !trimmed.equalsIgnoreCase(origTrimmed)
                 ? trimmed : null;

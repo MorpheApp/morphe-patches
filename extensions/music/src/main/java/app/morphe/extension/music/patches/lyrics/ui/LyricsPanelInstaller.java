@@ -154,6 +154,7 @@ public final class LyricsPanelInstaller {
             }
             if (isAny(key,
                     Settings.LYRICS_SOURCE, Settings.LYRICS_SPLIT_BACKGROUND,
+                    Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS,
                     LyricsFilterDefaults.LYRICS_SHOW_INSTRUMENTAL,
                     LyricsFilterDefaults.LYRICS_EMBEDDING_REMOVE_THRESHOLD,
                     LyricsFilterDefaults.LYRICS_EMBEDDING_MARGIN,
@@ -322,7 +323,8 @@ public final class LyricsPanelInstaller {
                 Settings.LYRICS_PLAYER_LIVE, Settings.LYRICS_PLAYER_LIVE_HIDE_ARTIST,
                 Settings.LYRICS_WORD_SYNC, Settings.LYRICS_WORD_ANIMATION_MODE, Settings.LYRICS_GAP_DOTS,
                 Settings.LYRICS_OFFSET_MS, Settings.LYRICS_SB_MATCHING, Settings.LYRICS_TRANSLATE_ONLY,
-                Settings.LYRICS_ROMANIZE_ONLY, Settings.LYRICS_SWAP_TRANS_ROMA);
+                Settings.LYRICS_ROMANIZE_ONLY, Settings.LYRICS_SWAP_TRANS_ROMA,
+                Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS);
     }
 
     private static boolean affectsPlayerLiveLyricsDerived(String key) {

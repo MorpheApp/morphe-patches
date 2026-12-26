@@ -2882,7 +2882,8 @@ public final class LyricsPanelView extends FrameLayout
             if (textToCopy == null || textToCopy.isEmpty()) {
                 textToCopy = onlyModeState.mode() != OnlyModeState.Mode.NONE
                         ? String.valueOf(lv.getText())
-                        : (isSec ? LyricsBracketSplitter.stripOuterBrackets(line.text()) : line.text());
+                        : (isSec && !Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.get()
+                                ? LyricsBracketSplitter.stripOuterBrackets(line.text()) : line.text());
             }
             if (textToCopy.isEmpty()) {
                 return false;

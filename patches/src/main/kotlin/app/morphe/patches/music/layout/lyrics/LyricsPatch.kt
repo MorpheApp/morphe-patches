@@ -380,6 +380,7 @@ val lyricsPatch = patch(
                 preferences = setOf(
                     SwitchPreference("morphe_music_lyrics_force_capitalize", summary = true),
                     SwitchPreference("morphe_music_lyrics_strip_trailing_punctuation", summary = true),
+                    SwitchPreference("morphe_music_lyrics_preserve_background_brackets", summary = true),
                     SwitchPreference("morphe_music_lyrics_han_form", summary = true),
                     SwitchPreference("morphe_music_lyrics_swap_trans_roma", summary = true),
                     ListPreference("morphe_music_lyrics_alignment_mode")

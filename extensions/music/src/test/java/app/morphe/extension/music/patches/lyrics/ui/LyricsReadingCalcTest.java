@@ -23,6 +23,7 @@ import java.util.Objects;
 import app.morphe.extension.music.patches.lyrics.LyricsTestEnv;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.Word;
+import app.morphe.extension.music.settings.Settings;
 
 public class LyricsReadingCalcTest {
 
@@ -731,5 +732,55 @@ public class LyricsReadingCalcTest {
 
         assertNotNull(timings);
         assertEquals("kuroi kanjou mo kimi e tsunagu", joinedRomaji(timings));
+    }
+
+    @Test
+    public void preserveBackgroundBracketsWrapsReadingAndShiftsWordSpans() {
+        Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.save(true);
+        try {
+            LyricsLine bg = new LyricsLine(0, 600, "(사랑 해)", List.of(
+                    new Word(0, 300, "(사랑"),
+                    new Word(300, 600, "해)")), null, false, true, null);
+            LyricsLine romanized = new LyricsLine(0, "sarang hae");
+
+            List<WordTiming> lineTimings = List.of(
+                    new WordTiming(0, 3, 0, 300, null, true),
+                    new WordTiming(3, 6, 300, 600, null, false)
+            );
+            LyricsReadingCalc.Reading reading = LyricsReadingCalc.readingFor(
+                    bg, 0, List.of(romanized), false, lineTimings);
+
+            assertEquals("(sarang hae)", reading.text());
+            assertNotNull(reading.spans());
+            assertFalse(reading.spans().isEmpty());
+            assertEquals(1, reading.spans().get(0).start());
+            assertEquals("(sarang hae)", LyricsReadingCalc.shareRomanization(
+                    bg, 0, List.of(romanized), false, lineTimings, bg.text()));
+        } finally {
+            Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.save(false);
+        }
+    }
+
+    @Test
+    public void preserveBackgroundBracketsWrapsSyllableRomaji() {
+        Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.save(true);
+        try {
+            LyricsLine bg = new LyricsLine(0, 800, "(ムリムリ！)", List.of(
+                    new Word(0, 400, "(ムリ"),
+                    new Word(400, 800, "ムリ！)")), null, false, true, null);
+            LyricsLine romanized = new LyricsLine(0, "Muri muri!");
+            List<WordTiming> lineTimings = List.of(
+                    new WordTiming(0, 3, 0, 400, null, false),
+                    new WordTiming(3, 7, 400, 800, null, false)
+            );
+            List<WordTiming> result = LyricsReadingCalc.buildSyllableRomanizedTimings(
+                    bg, 0, List.of(romanized), false, lineTimings, bg.text(), true);
+            assertNotNull(result);
+            assertEquals(2, result.size());
+            assertEquals("(Muri", result.get(0).romaji().trim());
+            assertEquals("muri!)", result.get(1).romaji().trim());
+        } finally {
+            Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.save(false);
+        }
     }
 }

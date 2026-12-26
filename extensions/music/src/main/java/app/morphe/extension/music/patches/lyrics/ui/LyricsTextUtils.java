@@ -17,6 +17,7 @@ import java.util.IdentityHashMap;
 import java.util.List;
 
 import app.morphe.extension.music.patches.lyrics.LyricsPresentation;
+import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsBracketSplitter;
 import app.morphe.extension.music.patches.lyrics.model.LyricsFilter;
@@ -82,10 +83,17 @@ public final class LyricsTextUtils {
         return line.isBG() || LyricsBracketSplitter.isBracketedVocal(line.text());
     }
 
+    /** Whether a secondary line should have its surrounding brackets stripped for display/readings. */
+    public static boolean shouldStripSecondaryBrackets(LyricsLine line) {
+        return isSecondaryLine(line) && !Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.get();
+    }
+
     /** The text a line is drawn with: a background vocal sits on a line of its own, so it loses its brackets. */
     public static String displayLineText(LyricsLine line) {
         String raw = line.text();
-        return isSecondaryLine(line) ? LyricsBracketSplitter.stripAllBrackets(raw).trim() : raw;
+        return shouldStripSecondaryBrackets(line)
+                ? LyricsBracketSplitter.stripAllBrackets(raw).trim()
+                : raw;
     }
 
     /**

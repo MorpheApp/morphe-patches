@@ -178,4 +178,55 @@ public class LyricsBracketSplitterTest {
         assertEquals("TestProvider", result.providerName());
         assertTrue(result.synced());
     }
+
+    @Test
+    public void preserveBracketsKeepsLineTimedParentheses() {
+        Lyrics lyrics = LyricsFixtures.synced(
+                new LyricsLine(0, "(oh) hello"),
+                new LyricsLine(1000, "world （yeah）")
+        );
+        Lyrics result = LyricsBracketSplitter.apply(lyrics, true);
+        assertEquals(4, result.lines().size());
+        assertEquals("hello", result.lines().get(0).text());
+        assertEquals("(oh)", result.lines().get(1).text());
+        assertTrue(result.lines().get(1).isBG());
+        assertEquals("world", result.lines().get(2).text());
+        assertEquals("（yeah）", result.lines().get(3).text());
+        assertTrue(result.lines().get(3).isBG());
+    }
+
+    @Test
+    public void preserveBracketsKeepsWordTimedParentheses() {
+        LyricsLine line = new LyricsLine(
+                0, 1000, "hello (ooh)",
+                List.of(
+                        new Word(0, 500, "hello "),
+                        new Word(500, 1000, "(ooh)")
+                ),
+                null, false, false, null
+        );
+        Lyrics result = LyricsBracketSplitter.apply(LyricsFixtures.synced(line), true);
+        assertEquals(2, result.lines().size());
+        assertEquals("hello", result.lines().get(0).text());
+        assertEquals("(ooh)", result.lines().get(1).text());
+        assertEquals(1, result.lines().get(1).words().size());
+        assertEquals("(ooh)", result.lines().get(1).words().get(0).text());
+    }
+
+    @Test
+    public void preserveBracketsStillSkipsNonSungTags() {
+        Lyrics lyrics = LyricsFixtures.synced(new LyricsLine(0, "hello (x2)"));
+        Lyrics result = LyricsBracketSplitter.apply(lyrics, true);
+        assertEquals(1, result.lines().size());
+        assertEquals("hello (x2)", result.lines().get(0).text());
+    }
+
+    @Test
+    public void matchOuterBracketsMirrorsStyleWithoutDoubleWrapping() {
+        assertEquals("(oh)", LyricsBracketSplitter.matchOuterBrackets("oh", "(あ)"));
+        assertEquals("（oh）", LyricsBracketSplitter.matchOuterBrackets("oh", "（あ）"));
+        assertEquals("(oh)", LyricsBracketSplitter.matchOuterBrackets("(oh)", "(あ)"));
+        assertEquals("oh", LyricsBracketSplitter.matchOuterBrackets("oh", "あ"));
+        assertNull(LyricsBracketSplitter.matchOuterBrackets(null, "(あ)"));
+    }
 }

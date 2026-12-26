@@ -2626,10 +2626,11 @@ public final class LyricsManager {
      */
     private Lyrics prepareForDisplay(Lyrics lyrics) {
         final boolean splitBackground = Settings.LYRICS_SPLIT_BACKGROUND.get();
+        final boolean preserveBrackets = splitBackground && Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.get();
         String cacheKey = null;
         if (lyrics != null && lyrics != Lyrics.NOT_FOUND && !lyrics.isEmpty()) {
-            // Split and section labels change the output, so both belong in the cache key.
-            StringBuilder sb = getSb(lyrics, splitBackground);
+            // Split, bracket preservation, and section labels change the output, so all belong in the cache key.
+            StringBuilder sb = getSb(lyrics, splitBackground, preserveBrackets);
             if (LyricsFilterDefaults.LYRICS_EMBEDDING_FILTER.get()) {
                 sb.append("|emb|")
                         .append(LyricsEmbeddingBridge.indexState())
@@ -2658,7 +2659,7 @@ public final class LyricsManager {
             // Runs after the regex filters; self-skips on the main thread, which schedules it later.
             lyrics = LyricsFilter.filterLyricsEmbedding(lyrics);
             if (splitBackground) {
-                lyrics = LyricsBracketSplitter.apply(lyrics);
+                lyrics = LyricsBracketSplitter.apply(lyrics, preserveBrackets);
             }
             lyrics = restoreCachedSections(lyrics);
             if (cacheKey != null) {
@@ -2695,9 +2696,13 @@ public final class LyricsManager {
     }
 
     static StringBuilder getSb(Lyrics lyrics, boolean splitBackground) {
+        return getSb(lyrics, splitBackground, false);
+    }
+
+    static StringBuilder getSb(Lyrics lyrics, boolean splitBackground, boolean preserveBrackets) {
         List<LyricsLine> lines = lyrics.lines();
         StringBuilder sb = new StringBuilder(lyrics.providerName())
-                .append(splitBackground ? "|bg" : "|")
+                .append(splitBackground ? (preserveBrackets ? "|bg+br" : "|bg") : "|")
                 .append('|').append(lines.size());
         for (LyricsLine line : lines) {
             String part = line.songPart();
