@@ -14,12 +14,10 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getReference
-import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.litho.filter.renderNextFilterPatch
 import app.morphe.patches.youtube.misc.playservice.is_21_50_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
-import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.util.indexOfFirstInstructionReversed
@@ -66,10 +64,6 @@ val forceRenderNextPatch = patch(
         }
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
-
-        PreferenceScreen.MISC.addPreferences(
-            SwitchPreference("morphe_force_rendernext", summary = true)
-        )
 
         // The elements of the lists, such as the feed.
         RenderNextEnablementCheckResultFingerprint.matchAll().forEach { match ->

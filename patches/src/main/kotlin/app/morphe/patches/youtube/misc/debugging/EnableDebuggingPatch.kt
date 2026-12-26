@@ -9,12 +9,12 @@ import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.litho.rendernext.forceRenderNextPatch
 import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextLayout
 import app.morphe.patches.youtube.misc.litho.rendernext.renderNextHookPatch
+import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_40_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_20_41_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_35_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_42_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
-import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
@@ -82,6 +82,7 @@ val enableDebuggingPatch = enableDebuggingPatch(
     additionalDebugPreferences = listOf(
         ListPreference("morphe_debug_litho"),
         SwitchPreference("morphe_debug_render_next", summary = true),
+        SwitchPreference("morphe_force_rendernext", summary = true),
         SwitchPreference("morphe_debug_save_push_notifications", summary = true),
         NonInteractivePreference(
             "morphe_debug_saved_push_notifications",
