@@ -21,7 +21,6 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
-import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.shared.layout.theme.lithoColorHookPatch
 import app.morphe.patches.shared.layout.theme.lithoDrawableColorHook
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
@@ -58,6 +57,7 @@ import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
+import app.morphe.patches.youtube.shared.hookMediaCodecCalls
 import app.morphe.patches.youtube.video.information.videoInformationPatch
 import app.morphe.patches.youtube.video.information.videoTimeHook
 import app.morphe.util.findFieldFromToString
@@ -70,7 +70,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.util.MethodUtil
 
@@ -181,31 +180,15 @@ val ambientModePatch = patch(
 
         // Battery saving captures the video less often, and a scene cut as it goes to the screen.
         // The coded frames are followed from decoder input to output release (including flush on seek).
-        fun hookMediaCodecCalls(call: String, extensionMethod: String, afterCall: Boolean = false) {
-            methodCall(smali = "Landroid/media/MediaCodec;->$call").matchAllMethodIndicesForEach { index ->
-                val instruction = getInstruction(index)
-                val registers = instruction.registersUsed
-                // The extension method takes the same registers as the call, the codec first.
-                val invoke = if (instruction is RegisterRangeInstruction) {
-                    "invoke-static/range { v${registers.first()} .. v${registers.last()} }"
-                } else {
-                    "invoke-static { ${registers.joinToString { "v$it" }} }"
-                }
-                addInstruction(
-                    if (afterCall) index + 1 else index,
-                    "$invoke, $EXTENSION_ENHANCED_AMBIENT_MODE_CLASS->$extensionMethod"
-                )
-            }
-        }
         // Before the call, while the input buffer still holds the coded frame.
-        hookMediaCodecCalls("queueInputBuffer(IIIJI)V", "onCodecInput(Landroid/media/MediaCodec;IIIJI)V")
-        hookMediaCodecCalls("releaseOutputBuffer(IZ)V", "onOutputBufferReleased(Landroid/media/MediaCodec;IZ)V")
+        hookMediaCodecCalls("queueInputBuffer(IIIJI)V", "$EXTENSION_ENHANCED_AMBIENT_MODE_CLASS->onCodecInput(Landroid/media/MediaCodec;IIIJI)V")
+        hookMediaCodecCalls("releaseOutputBuffer(IZ)V", "$EXTENSION_ENHANCED_AMBIENT_MODE_CLASS->onOutputBufferReleased(Landroid/media/MediaCodec;IZ)V")
         hookMediaCodecCalls(
             "releaseOutputBuffer(IJ)V",
-            "onVideoFrameReleased(Landroid/media/MediaCodec;IJ)V",
+            "$EXTENSION_ENHANCED_AMBIENT_MODE_CLASS->onVideoFrameReleased(Landroid/media/MediaCodec;IJ)V",
             afterCall = true
         )
-        hookMediaCodecCalls("flush()V", "onCodecFlushed(Landroid/media/MediaCodec;)V")
+        hookMediaCodecCalls("flush()V", "$EXTENSION_ENHANCED_AMBIENT_MODE_CLASS->onCodecFlushed(Landroid/media/MediaCodec;)V")
 
         // Without this the rows of the playlist panel keep their plain background.
         TouchFeedbackDrawableDrawFingerprint.let {
