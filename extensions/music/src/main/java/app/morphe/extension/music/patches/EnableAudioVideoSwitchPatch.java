@@ -16,14 +16,11 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.RectF;
-import android.media.AudioManager;
-import android.media.MediaMetadata;
 import android.media.session.MediaSession;
 import android.media.session.PlaybackState;
 import android.os.SystemClock;
 import android.text.Layout;
 import android.view.Gravity;
-import android.view.KeyEvent;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -67,6 +64,7 @@ import app.morphe.extension.music.shared.metadata.VersionTokens;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.MediaSessionPatch;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
@@ -183,7 +181,6 @@ public final class EnableAudioVideoSwitchPatch {
     @Nullable
     private static volatile String selectedVideo;
     private static volatile WeakReference<AudioVideoModeAccess> lastMode = new WeakReference<>(null);
-    private static volatile WeakReference<MediaSession> playbackSession = new WeakReference<>(null);
     private static final AtomicLong transportRevision = new AtomicLong();
     /** A switch the app makes itself, see {@link #rememberNativeChoice()}. */
     @Nullable
@@ -307,7 +304,7 @@ public final class EnableAudioVideoSwitchPatch {
                     && !(mode.patch_isAudioMode() && hasWarmVersions(VideoInformation.getVideoId()))) {
                 if (!mode.patch_isAudioMode()) {
                     stopKeepingVideo();
-                } else if (!crossfadeBlocksSwitch()) {
+                } else if (!CrossfadePatch.isCrossfadeActive()) {
                     rememberNativeChoice();
                 }
                 return false;
@@ -334,10 +331,6 @@ public final class EnableAudioVideoSwitchPatch {
         }
     }
 
-    private static boolean crossfadeBlocksSwitch() {
-        return Settings.CROSSFADE_ENABLED.isAvailable() && CrossfadePatch.isCrossfadeActive();
-    }
-
     static boolean shouldOpenVersionPicker(boolean unavailable, boolean alreadyInRequestedMode, boolean hasCandidates) {
         return unavailable || !alreadyInRequestedMode || hasCandidates;
     }
@@ -345,7 +338,7 @@ public final class EnableAudioVideoSwitchPatch {
     private static boolean switchVersion(AudioVideoModeAccess mode, boolean unavailable) {
         // The native toggle owns its Crossfade message. The unavailable callback only
         // shows the stock "no version" message, so still let the user search there.
-        if (!unavailable && crossfadeBlocksSwitch()) return false;
+        if (!unavailable && CrossfadePatch.isCrossfadeActive()) return false;
         if (busy) return true;
 
         String id = VideoInformation.getVideoId();
@@ -366,13 +359,13 @@ public final class EnableAudioVideoSwitchPatch {
                             && queueItem(access, access.patch_atvCurrentIndex()) == occurrence);
                 var manual = occurrence == null ? null : ManualSongReplacement.manualPair(access, occurrence);
                 if (manual != null) {
-                    if (!crossfadeBlocksSwitch()) {
+                    if (!CrossfadePatch.isCrossfadeActive()) {
                         applyVersion(access, id, toVideo ? manual.video() : manual.audio(), toVideo, modeRef, current);
                     }
                     return;
                 }
                 Counterpart known = switchedVersions.get(id);
-                if (occurrence != null && !crossfadeBlocksSwitch()
+                if (occurrence != null && !CrossfadePatch.isCrossfadeActive()
                         && known != null && known.video == toVideo && VideoInformation.isVideoId(known.id)) {
                     applyVersion(access, id, known.id, toVideo, modeRef, current);
                     return;
@@ -390,7 +383,7 @@ public final class EnableAudioVideoSwitchPatch {
                         : toVideo && !alreadyInMode && !versions.isEmpty()
                             && titleCreditsMatch(track.title, track.artist, versions.get(0).title)
                             ? versions.get(0).videoId : null;
-                if (directVideoId != null && occurrence != null && !crossfadeBlocksSwitch()) {
+                if (directVideoId != null && occurrence != null && !CrossfadePatch.isCrossfadeActive()) {
                     applyVersion(access, id, directVideoId, true, modeRef, current);
                 } else if (shouldOpenVersionPicker(unavailable, alreadyInMode, !versions.isEmpty())) {
                     Utils.runOnMainThread(() -> showVersions(occurrence == null ? null : access, track, versions,
@@ -435,14 +428,14 @@ public final class EnableAudioVideoSwitchPatch {
     // Reads as the condition it checks, which the callers negate to bail out.
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     private static boolean canApplyVersion() {
-        if (!crossfadeBlocksSwitch()) return true;
+        if (!CrossfadePatch.isCrossfadeActive()) return true;
         Utils.showToastShort(str("morphe_music_crossfade_video_mode_disabled_toast"));
         return false;
     }
 
     private static void applyVersion(@Nullable QueueAccess access, String id, String target, boolean toVideo,
                                      WeakReference<AudioVideoModeAccess> mode, Condition current) {
-        if (!current.ok() || crossfadeBlocksSwitch()) return;
+        if (!current.ok() || CrossfadePatch.isCrossfadeActive()) return;
         if (access == null) {
             Utils.runOnMainThread(() -> {
                 if (current.ok()) Utils.showToastShort(str("morphe_music_audio_video_switch_queue_failed"));
@@ -456,11 +449,11 @@ public final class EnableAudioVideoSwitchPatch {
         PlaybackTransfer[] transfer = new PlaybackTransfer[1];
         boolean wasAudio = dispatcher.patch_isAudioMode();
         AutoSongVersionPatch.keepChosenVersion(target, id);
-        if (!switchInQueue(Utils.getContext(), access, id, target, current, () -> {
-            WeakReference<MediaSession> session = playbackSession;
-            MediaSession active = session.get();
+        if (!switchInQueue(access, id, target, current, () -> {
+            MediaSession active = MediaSessionPatch.getSession();
             transfer[0] = new PlaybackTransfer(VideoInformation.getVideoTime(), transportRevision.get(),
-                    SystemClock.elapsedRealtime(), active == null ? null : active.getController().getPlaybackState(), session);
+                    SystemClock.elapsedRealtime(), active == null ? null : active.getController().getPlaybackState(),
+                    new WeakReference<>(active));
             if (toVideo) dispatcher.patch_restoreVideoModeSilent();
             else dispatcher.patch_forceAudioModeSilent();
         }, manualPair != null)) {
@@ -494,15 +487,6 @@ public final class EnableAudioVideoSwitchPatch {
                 else dispatcher.patch_setAudioMode();
                 restorePlayback(transfer[0], sameTarget, switchTime);
             });
-        }
-    }
-
-    /**
-     * Injection point.
-     */
-    public static void setMediaSession(MediaSession session, @Nullable MediaMetadata metadata) {
-        if (Settings.ENABLE_AUDIO_VIDEO_SWITCH.get() && playbackSession.get() != session) {
-            playbackSession = new WeakReference<>(session);
         }
     }
 
@@ -566,7 +550,7 @@ public final class EnableAudioVideoSwitchPatch {
         Utils.runOnMainThread(() -> {
             QueueAccess access = queue.get();
             AudioVideoModeAccess mode = lastMode.get();
-            if (!keepVideo || busy || crossfadeBlocksSwitch() || !Settings.ENABLE_AUDIO_VIDEO_SWITCH.get()
+            if (!keepVideo || busy || CrossfadePatch.isCrossfadeActive() || !Settings.ENABLE_AUDIO_VIDEO_SWITCH.get()
                     || access == null || !access.patch_atvLocal() || mode == null) return;
             int index = access.patch_atvCurrentIndex();
             Object item = queueItem(access, index);
@@ -796,7 +780,7 @@ public final class EnableAudioVideoSwitchPatch {
                 || SystemClock.uptimeMillis() - switchTime > MAX_WAIT_FOR_SEEK_MILLISECONDS) return;
         MediaSession session = transfer.session.get();
         PlaybackState ready = session == null ? null : session.getController().getPlaybackState();
-        if (session != playbackSession.get()) return;
+        if (session != MediaSessionPatch.getSession()) return;
         if (session != null && (ready == null || !stablePlayback(ready.getState())
                 || ready.getLastPositionUpdateTime() < transfer.submittedAt)) {
             Utils.runOnMainThreadDelayed(() -> restorePlayback(transfer, current, switchTime), SEEK_RETRY_MILLISECONDS);
@@ -879,33 +863,32 @@ public final class EnableAudioVideoSwitchPatch {
      * Replaces the current occurrence while preserving the other queue items.
      */
     static boolean switchInQueue(
-            Context context,
             @Nullable QueueAccess access,
             String currentId,
             String targetId
     ) {
-        return switchInQueue(context, access, currentId, targetId, () -> true, () -> {}, false);
+        return switchInQueue(access, currentId, targetId, () -> true, () -> {}, false);
     }
 
     /**
      * Switches the current item of a manual song replacement, where the target can already be in the queue.
      */
-    static boolean switchManualInQueue(Context context, QueueAccess access, String currentId, String targetId) {
-        return switchInQueue(context, access, currentId, targetId, () -> true, () -> {}, true);
+    static boolean switchManualInQueue(QueueAccess access, String currentId, String targetId) {
+        return switchInQueue(access, currentId, targetId, () -> true, () -> {}, true);
     }
 
     /**
      * @param allowDuplicate If the target can already be in the queue, for a manual song replacement.
      */
-    private static boolean switchInQueue(Context context, @Nullable QueueAccess access, String currentId,
+    private static boolean switchInQueue(@Nullable QueueAccess access, String currentId,
                                          String targetId, Condition current, Runnable prepare, boolean allowDuplicate) {
         // Queue edits of Auto song version and manual song replacements must not overlap.
         synchronized (AutoSongVersionPatch.queueEditLock) {
-            return switchLocked(context, access, currentId, targetId, current, prepare, allowDuplicate);
+            return switchLocked(access, currentId, targetId, current, prepare, allowDuplicate);
         }
     }
 
-    private static boolean switchLocked(Context context, @Nullable QueueAccess access, String currentId,
+    private static boolean switchLocked(@Nullable QueueAccess access, String currentId,
                                         String targetId, Condition current, Runnable prepare, boolean allowDuplicate) {
         if (access == null || !access.patch_atvLocal()) return false;
         Executor executor = access.patch_atvExecutor();
@@ -934,7 +917,10 @@ public final class EnableAudioVideoSwitchPatch {
                 }
                 before[0] = items.clone();
                 slot[0] = index;
-                if (allowDuplicate && !ManualSongReplacement.sent(access, before[0], items[index], targetId)) return;
+                if (allowDuplicate) {
+                    if (ManualSongReplacement.isInsertionPending()) return;
+                    ManualSongReplacement.sent(access, before[0], items[index], targetId);
+                }
                 access.patch_atvEnqueue(command);
             });
             int index = slot[0];
@@ -948,7 +934,7 @@ public final class EnableAudioVideoSwitchPatch {
                         || !onlyInserted(before[0], access.patch_atvItems(), index, inserted)) return;
                 prepare.run();
                 target[0] = inserted;
-                dispatchMediaKeyEvent(context);
+                MediaSessionPatch.skipToNext();
             });
             if (target[0] == null || !await(() -> capturedQueue() != access
                     || access.patch_atvCurrentIndex() == index + 1 && queueItem(access, index + 1) == target[0], 3_000)) return false;
@@ -1064,25 +1050,6 @@ public final class EnableAudioVideoSwitchPatch {
             } catch (InterruptedException ex) {
                 Thread.currentThread().interrupt();
                 return false;
-            }
-        }
-    }
-
-    /**
-     * Dispatches a media key event via AudioManager. This is the same mechanism used by Bluetooth
-     * headsets and does not require any special permissions. Both ACTION_DOWN and ACTION_UP are
-     * sent, as some players ignore events without a matching up event.
-     */
-    private static void dispatchMediaKeyEvent(Context context) {
-        if (context.getSystemService(Context.AUDIO_SERVICE) instanceof AudioManager audioManager) {
-            try {
-                long now = SystemClock.uptimeMillis();
-                audioManager.dispatchMediaKeyEvent(
-                        new KeyEvent(now, now, KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_MEDIA_NEXT, 0));
-                audioManager.dispatchMediaKeyEvent(
-                        new KeyEvent(now, now, KeyEvent.ACTION_UP, KeyEvent.KEYCODE_MEDIA_NEXT, 0));
-            } catch (Exception ex) {
-                Logger.printException(() -> "dispatchMediaKeyEvent failure", ex);
             }
         }
     }

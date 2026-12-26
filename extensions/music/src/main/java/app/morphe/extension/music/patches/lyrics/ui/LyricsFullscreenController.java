@@ -20,14 +20,12 @@ import android.graphics.PixelFormat;
 import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
-import android.media.AudioManager;
 import android.os.Build;
 import android.os.SystemClock;
 import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.DisplayCutout;
 import android.view.Gravity;
-import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
@@ -52,6 +50,7 @@ import app.morphe.extension.music.patches.lyrics.derive.CoverStyleConfig;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.MediaSessionPatch;
 import app.morphe.extension.shared.ui.Dim;
 
 @SuppressWarnings("deprecation")
@@ -100,8 +99,8 @@ final class LyricsFullscreenController {
     private final AnimatedArtworkPatch.ArtworkFileListener artworkFileListener =
             this::onArtworkFileChanged;
     private final View.OnTouchListener coverTouchListener = (v, event) -> {
-        if (onCoverTouch(v, event) && !v.performClick()) {
-            dispatchMediaKey(v.getContext(), KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE);
+        if (onCoverTouch(event) && !v.performClick()) {
+            MediaSessionPatch.togglePlayPause();
         }
         return true;
     };
@@ -635,7 +634,7 @@ final class LyricsFullscreenController {
     /**
      * Handles cover touch gestures and returns {@code true} if the gesture was a tap.
      */
-    private boolean onCoverTouch(View v, MotionEvent event) {
+    private boolean onCoverTouch(MotionEvent event) {
         panel.requestDisallowInterceptTouchEvent(true);
         switch (event.getActionMasked()) {
             case MotionEvent.ACTION_DOWN:
@@ -652,8 +651,8 @@ final class LyricsFullscreenController {
                     return true;
                 }
                 if (Math.abs(dx) > Dim.dp(40) && Math.abs(dx) > Math.abs(dy) * 1.4f) {
-                    dispatchMediaKey(v.getContext(),
-                            dx < 0 ? KeyEvent.KEYCODE_MEDIA_NEXT : KeyEvent.KEYCODE_MEDIA_PREVIOUS);
+                    if (dx < 0) MediaSessionPatch.skipToNext();
+                    else MediaSessionPatch.skipToPrevious();
                 } else if (Math.abs(dy) > Dim.dp(40) && Math.abs(dy) > Math.abs(dx) * 1.4f) {
                     toggleTrackInfo();
                 } else return Math.abs(dx) < Dim.dp(12) && Math.abs(dy) < Dim.dp(12)
@@ -662,19 +661,6 @@ final class LyricsFullscreenController {
             }
             default:
                 return false;
-        }
-    }
-
-    private static void dispatchMediaKey(Context context, int keyCode) {
-        if (!(context.getSystemService(Context.AUDIO_SERVICE) instanceof AudioManager audio)) {
-            return;
-        }
-        try {
-            long now = SystemClock.uptimeMillis();
-            audio.dispatchMediaKeyEvent(new KeyEvent(now, now, KeyEvent.ACTION_DOWN, keyCode, 0));
-            audio.dispatchMediaKeyEvent(new KeyEvent(now, now, KeyEvent.ACTION_UP, keyCode, 0));
-        } catch (Exception ex) {
-            Logger.printException(() -> "Could not dispatch cover playback key", ex);
         }
     }
 
@@ -1070,7 +1056,7 @@ final class LyricsFullscreenController {
         @Override
         public boolean performClick() {
             super.performClick();
-            dispatchMediaKey(getContext(), KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE);
+            MediaSessionPatch.togglePlayPause();
             return true;
         }
     }

@@ -20,7 +20,6 @@ import app.morphe.patches.music.misc.playservice.versionCheckPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
-import app.morphe.patches.shared.misc.mediasession.addSetMetadataWithSessionHook
 import app.morphe.patches.shared.misc.mediasession.mediaSessionHookPatch
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
@@ -108,12 +107,6 @@ val miniplayerPreviousNextButtonsPatch = patch(
         PreferenceScreen.MINIPLAYER.addPreferences(
             SwitchPreference("morphe_music_miniplayer_next_button"),
             SwitchPreference("morphe_music_miniplayer_previous_button"),
-        )
-
-        // The buttons skip through YouTube Music's own media session. A media key event
-        // would go to whichever app last played audio.
-        addSetMetadataWithSessionHook(
-            "$EXTENSION_CLASS->onSetMetadata(Landroid/media/session/MediaSession;Landroid/media/MediaMetadata;)V"
         )
 
         // region 1 - Miniplayer constructor: register onClick listeners for both buttons.
