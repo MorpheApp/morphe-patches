@@ -14,8 +14,11 @@ import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.smali.ExternalLabel
+import app.morphe.patches.shared.misc.litho.context.EXTENSION_CONTEXT_INTERFACE
+import app.morphe.patches.shared.misc.litho.context.conversionContextPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_51_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_15_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_23_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_28_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
@@ -43,7 +46,8 @@ val fixLithoLayoutLoopPatch = patch(
 ) {
     dependsOn(
         sharedExtensionPatch,
-        versionCheckPatch
+        versionCheckPatch,
+        conversionContextPatch
     )
 
     execute {
@@ -182,6 +186,31 @@ val fixLithoLayoutLoopPatch = patch(
                         move-result-object v$itemsRegister
                     """
                 )
+            }
+        }
+
+        // The height of the Shorts shelf follows its tallest Short, so all of its Shorts are measured one after
+        // another by a single layout, and again after each of their layouts. A shelf with many Shorts, such as
+        // in the history, keeps the layout threads busy for seconds on a slow device. The page is black until then,
+        // and the shelf is an empty space, as it's measured again only after the layouts of its Shorts.
+        // All the Shorts of the shelf have the same height, so only the first Short is measured.
+        if (is_21_15_or_greater) {
+            CollectionComponentFingerprint.let {
+                it.method.apply {
+                    val contextRegister = getInstruction<TwoRegisterInstruction>(
+                        it.instructionMatches.first().index
+                    ).registerA
+                    val sizingIndex = it.instructionMatches.last().index
+                    val sizingRegister = getInstruction<OneRegisterInstruction>(sizingIndex).registerA
+
+                    addInstructions(
+                        sizingIndex + 1,
+                        """
+                            invoke-static { v$contextRegister, v$sizingRegister }, $EXTENSION_CLASS->getCollectionSizing(${EXTENSION_CONTEXT_INTERFACE}I)I
+                            move-result v$sizingRegister
+                        """
+                    )
+                }
             }
         }
 

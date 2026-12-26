@@ -17,8 +17,10 @@ import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ThreadPoolExecutor;
 
 import app.morphe.extension.shared.Logger;
@@ -228,6 +230,12 @@ public final class LithoFilterPatch {
      */
     private static final ThreadLocal<Long> layoutStartTime = new ThreadLocal<>();
 
+    /**
+     * Number of components of each element in the current layout of a layout thread.
+     * Null if debug logging was off when the layout started.
+     */
+    private static final ThreadLocal<Map<String, Integer>> layoutElements = new ThreadLocal<>();
+
     static final byte[] EMPTY_BYTE_ARRAY = new byte[0];
 
     /**
@@ -324,6 +332,12 @@ public final class LithoFilterPatch {
             StringBuilder pathBuilder = contextInterface.patch_getPathBuilder();
             if (Utils.isEmpty(identifier) || Utils.isEmpty(pathBuilder)) {
                 return false;
+            }
+
+            Map<String, Integer> elements = layoutElements.get();
+            if (elements != null) {
+                final int nameLength = identifier.indexOf('|');
+                elements.merge(nameLength < 0 ? identifier : identifier.substring(0, nameLength), 1, Integer::sum);
             }
 
             LithoFilterParameters parameter = new LithoFilterParameters(
@@ -630,6 +644,7 @@ public final class LithoFilterPatch {
     public static void onLayoutStarted() {
         if (Logger.isDebugEnabled()) {
             layoutStartTime.set(SystemClock.elapsedRealtime());
+            layoutElements.set(new HashMap<>());
         }
     }
 
@@ -638,7 +653,10 @@ public final class LithoFilterPatch {
      * Called on a layout thread after each layout.
      */
     public static void onLayoutFinished(ThreadPoolExecutor executor) {
-        if (!Logger.isDebugEnabled()) return;
+        Map<String, Integer> elements = layoutElements.get();
+        // Null if debug logging is off.
+        if (elements == null) return;
+        layoutElements.remove();
 
         Long startTime = layoutStartTime.get();
         if (startTime == null) return;
@@ -647,7 +665,7 @@ public final class LithoFilterPatch {
         if (duration >= SLOW_LAYOUT_MILLISECONDS) {
             Logger.printDebug(() -> "Slow layout kept " + Thread.currentThread().getName()
                     + " busy for: " + duration + "ms, layouts waiting: " + executor.getQueue().size()
-                    + ", threads: " + executor.getPoolSize());
+                    + ", threads: " + executor.getPoolSize() + ", components: " + elements);
         }
     }
 }

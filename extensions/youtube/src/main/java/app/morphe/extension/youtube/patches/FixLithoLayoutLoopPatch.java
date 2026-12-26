@@ -17,6 +17,7 @@ import java.util.List;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.components.ContextInterface;
 
 @SuppressWarnings("unused")
 public final class FixLithoLayoutLoopPatch {
@@ -41,6 +42,18 @@ public final class FixLithoLayoutLoopPatch {
      * The main thread waiting for a layout for at least this long is logged.
      */
     private static final long SLOW_LAYOUT_WAIT_MILLISECONDS = 500;
+
+    /**
+     * The height of a horizontal collection is the height of its tallest item.
+     */
+    private static final int COLLECTION_SIZING_TALLEST_ITEM = 3;
+
+    /**
+     * The height of a horizontal collection is the height of its first item.
+     */
+    private static final int COLLECTION_SIZING_FIRST_ITEM = 4;
+
+    private static final String SHORTS_SHELF_IDENTIFIER = "shorts_shelf.e";
 
     /**
      * When the main thread started to wait for a layout. Accessed only on the main thread.
@@ -92,6 +105,22 @@ public final class FixLithoLayoutLoopPatch {
                 list.patch_releaseItems();
             }
         }, MEASURE_CHECK_DELAY_MILLISECONDS);
+    }
+
+    /**
+     * Injection point.
+     * Called on a layout thread or the main thread when a collection, such as a shelf, is created.
+     *
+     * @param sizing How the server wants the height of the collection to be found.
+     */
+    public static int getCollectionSizing(ContextInterface context, int sizing) {
+        if (sizing != COLLECTION_SIZING_TALLEST_ITEM) return sizing;
+
+        String identifier = context.patch_getIdentifier();
+        final boolean isShortsShelf = identifier != null && identifier.startsWith(SHORTS_SHELF_IDENTIFIER);
+        Logger.printDebug(() -> (isShortsShelf ? "Measuring only the first item of: " : "Measuring all the items of: ")
+                + identifier);
+        return isShortsShelf ? COLLECTION_SIZING_FIRST_ITEM : sizing;
     }
 
     /**
