@@ -639,13 +639,11 @@ internal object NestedListTrackerFingerprint : Fingerprint(
     definingClass = $$"Lcom/reddit/feeds/ui/composables/NestedListTrackerKt$NestedListTracker$1$1;",
     name = "invokeSuspend",
     filters = listOf(
-        // Case number of the shared lambda class.
-        opcode(Opcode.CONST_4),
+        // Shared lambda class: list state, case number.
         methodCall(
             opcode = Opcode.INVOKE_DIRECT,
             name = "<init>",
-            parameters = listOf("Landroidx/compose/foundation/lazy/", "I"),
-            location = MatchAfterWithin(3)
+            parameters = listOf("Landroidx/compose/foundation/lazy/", "I")
         ),
         // derivedStateOf
         methodCall(

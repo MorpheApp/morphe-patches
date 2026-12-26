@@ -54,7 +54,7 @@ private fun deleteActionFilters() = listOf(
 internal object NotificationMenuFingerprint : Fingerprint(
     filters = listOf(
         resourceLiteral(ResourceType.STRING, "option_delete_notification_single"),
-        resourceLiteral(ResourceType.STRING, "redesign_option_hide_notification_single")
+        resourceLiteral(ResourceType.STRING, "redesign_option_hide_notification_reply")
     ) + deleteActionFilters()
 )
 

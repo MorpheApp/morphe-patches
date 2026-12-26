@@ -38,3 +38,4 @@ val is_2026_48_0_or_greater by versionCheck
 val is_2026_49_0_or_greater by versionCheck
 val is_2026_50_0_or_greater by versionCheck
 val is_2026_51_0_or_greater by versionCheck
+val is_2026_52_0_or_greater by versionCheck

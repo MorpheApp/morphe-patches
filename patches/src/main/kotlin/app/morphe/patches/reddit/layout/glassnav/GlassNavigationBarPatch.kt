@@ -36,6 +36,7 @@ import app.morphe.patches.reddit.misc.version.is_2026_45_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_47_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
+import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
@@ -608,8 +609,17 @@ val glassNavigationBarPatch = patch(
             // See-through top bar once the feed scrolls.
             // The app checks if the list is scrolled with a shared lambda class and a case number.
             NestedListTrackerFingerprint.let {
-                val scrolledCase = it.instructionMatches[0].getInstruction<NarrowLiteralInstruction>().narrowLiteral
-                val scrolledInit = it.instructionMatches[1].methodReference
+                val scrolledInitMatch = it.instructionMatches[0]
+                val scrolledInit = scrolledInitMatch.methodReference
+                // The case number can share a register with another constant that is set earlier in the method.
+                val scrolledCaseRegister = scrolledInitMatch.instruction.registersUsed[2]
+                val scrolledCaseIndex = it.originalMethod.indexOfFirstInstructionReversedOrThrow(scrolledInitMatch.index) {
+                    this is NarrowLiteralInstruction &&
+                        (this as? OneRegisterInstruction)?.registerA == scrolledCaseRegister
+                }
+                val scrolledCase = it.originalMethod.getInstruction<NarrowLiteralInstruction>(
+                    scrolledCaseIndex
+                ).narrowLiteral
 
                 mutableClassDefBy(listFeedStateType).addPatchInterface(
                     TOP_TABS_LIST_STATE_INTERFACE,
