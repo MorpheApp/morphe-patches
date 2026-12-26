@@ -49,6 +49,13 @@ public enum YandexServer {
         return host != null;
     }
 
+    /**
+     * @return False if the user selected a custom server without a usable address, which no retry can fix.
+     */
+    boolean hasValidAddress() {
+        return this != CUSTOM || isHost(hostOf(Settings.VOT_YANDEX_CUSTOM_SERVER.get()));
+    }
+
     String apiUrl() throws IOException {
         return switch (this) {
             case DIRECT -> YANDEX_API_URL;
@@ -74,12 +81,20 @@ public enum YandexServer {
      * @param address What the user entered, which can be a copied url.
      */
     static String proxyUrl(String address) throws IOException {
-        String text = SCHEME.matcher(address.trim()).replaceFirst("");
-        final int pathStart = text.indexOf('/');
-        String customHost = pathStart < 0 ? text : text.substring(0, pathStart);
-        if (!HOST.matcher(customHost).matches()) {
+        String customHost = hostOf(address);
+        if (!isHost(customHost)) {
             throw new IOException("Not a server: " + address);
         }
         return "https://" + customHost;
+    }
+
+    private static String hostOf(String address) {
+        String text = SCHEME.matcher(address.trim()).replaceFirst("");
+        final int pathStart = text.indexOf('/');
+        return pathStart < 0 ? text : text.substring(0, pathStart);
+    }
+
+    private static boolean isHost(String text) {
+        return HOST.matcher(text).matches();
     }
 }

@@ -70,6 +70,7 @@ public final class YandexTranslationJob {
         NO_SPEECH,
         PRIVATE_VIDEO,
         SAME_LANGUAGE,
+        SERVER_ADDRESS,
         SIGN_IN,
         SOURCE_AUDIO,
         TOO_LONG,
@@ -214,6 +215,9 @@ public final class YandexTranslationJob {
 
     private void run() {
         try {
+            if (!YandexServer.selected().hasValidAddress()) {
+                throw new FailedException(Failure.SERVER_ADDRESS, "Custom server has no valid address");
+            }
             reportStep(Step.CHECKING, 0, 0);
             if (openFinishedTrack()) {
                 return;

@@ -646,6 +646,7 @@ final class YandexVoiceOver {
             case NO_SPEECH -> "morphe_vot_yandex_failed_no_speech";
             case PRIVATE_VIDEO -> "morphe_vot_yandex_failed_private_video";
             case SAME_LANGUAGE -> "morphe_vot_yandex_failed_same_language";
+            case SERVER_ADDRESS -> "morphe_vot_yandex_failed_server_address";
             case SOURCE_AUDIO -> "morphe_vot_yandex_failed_source_audio";
             case TOO_LONG -> "morphe_vot_yandex_failed_too_long";
             case SIGN_IN, TRANSLATION -> "morphe_vot_yandex_failed_translation";
