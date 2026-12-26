@@ -757,6 +757,20 @@ public class BaseInAppDownloadsPatch {
             if (details.getLengthSeconds() <= 0 && replacementLength > 0) {
                 details = details.toBuilder().setLengthSeconds(replacementLength).build();
             }
+            // YouTube also declines with only the video id, but does not fill in the title and channel,
+            // and the minimal miniplayer then has no text while the saved video plays.
+            if (!IS_YOUTUBE_MUSIC && details.getTitle().isEmpty()) {
+                VideoDetails titleDetails = detailsWithTitle(videoId, builder.getVideoDetails(), streams.client());
+                VideoDetails.Builder detailsBuilder = details.toBuilder()
+                        .setTitle(titleDetails.getTitle());
+                if (details.getOwnerChannelName().isEmpty()) {
+                    detailsBuilder.setOwnerChannelName(titleDetails.getOwnerChannelName());
+                }
+                if (details.getChannelId().isEmpty()) {
+                    detailsBuilder.setChannelId(titleDetails.getChannelId());
+                }
+                details = detailsBuilder.build();
+            }
             builder.setVideoDetails(details);
             if (builder.hasCaptions()) {
                 builder.setCaptions(srv3Captions(builder.getCaptions(), videoId, addCaptions));
@@ -876,6 +890,26 @@ public class BaseInAppDownloadsPatch {
             OfflinePlayerResponse response = OfflinePlayerResponse.parseFrom(playerResponse);
             return response.hasStoryboards() ? response.getStoryboards() : null;
         });
+    }
+
+    /**
+     * The TV clients answer without the title and channel of the video,
+     * so they are then taken from another download client. Blocks the calling thread.
+     *
+     * @param details       Video details of the response the streams are of.
+     * @param streamsClient Client of {@link #fetchDownloadStreams(String)}.
+     * @return The video details, without a title if no download client answers with one.
+     */
+    static VideoDetails detailsWithTitle(String videoId, VideoDetails details, ClientType streamsClient) {
+        if (!details.getTitle().isEmpty()) {
+            return details;
+        }
+
+        VideoDetails otherDetails = fetchFromNextClients(videoId, streamsClient, "video details", playerResponse -> {
+            VideoDetails clientDetails = OfflinePlayerResponse.parseFrom(playerResponse).getVideoDetails();
+            return clientDetails.getTitle().isEmpty() ? null : clientDetails;
+        });
+        return otherDetails == null ? details : otherDetails;
     }
 
     /**
