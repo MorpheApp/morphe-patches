@@ -13,7 +13,6 @@ import app.morphe.patcher.anyInstruction
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.newInstance
-import app.morphe.patcher.opcode
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -31,31 +30,12 @@ private object AudioSinkSetSpeedMethodFingerprint : Fingerprint(
     )
 )
 
-internal object AudioSinkSetVolumeFingerprint : Fingerprint(
+internal object AudioSinkApplyVolumeFingerprint : Fingerprint(
     classFingerprint = AudioSinkSetSpeedMethodFingerprint,
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "V",
-    parameters = listOf("F"),
+    parameters = listOf(),
     filters = listOf(
-        fieldAccess(
-            definingClass = "this",
-            opcode = Opcode.IGET,
-            type = "F"
-        ),
-        opcode(
-            opcode = Opcode.CMPL_FLOAT,
-            location = MatchAfterWithin(10)
-        ),
-        fieldAccess(
-            definingClass = "this",
-            opcode = Opcode.IPUT,
-            type = "F",
-            location = MatchAfterWithin(10)
-        ),
-        opcode(
-            opcode = Opcode.RETURN_VOID,
-            location = MatchAfterWithin(10)
-        )
+        methodCall("Landroid/media/AudioTrack;->setVolume(F)I")
     )
 )
 

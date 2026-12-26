@@ -45,8 +45,8 @@ public final class PlayerVolumePatch {
     /**
      * Injection point.
      * <p>
-     * Invoked on entry of the AudioSink {@code setVolume(F)V} interface method that ExoPlayer
-     * calls before writing volume to AudioTrack. Runs on the ExoPlayer audio thread.
+     * Invoked right before the AudioSink sets its volume on the AudioTrack, which it does when the
+     * volume changes and for each new AudioTrack. Runs on the ExoPlayer audio thread.
      */
     public static float getAudioMultiplier(float volume) {
         float clamped = clamp01(volume);
@@ -113,10 +113,11 @@ public final class PlayerVolumePatch {
 
     private static void enforceTick() {
         enforceScheduled = false;
-        // Any later change restarts the loop.
-        if (effectiveMultiplier() == 1.0f) return;
+        // Also applied once after the multiplier is back to 1.0, as the audio thread
+        // can set a volume with the old multiplier while it changes.
         applyToActiveTrack();
-        scheduleEnforce();
+        // Any later change restarts the loop.
+        if (effectiveMultiplier() != 1.0f) scheduleEnforce();
     }
 
     private static void applyToActiveTrack() {
