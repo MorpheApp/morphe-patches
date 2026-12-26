@@ -31,8 +31,10 @@ import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import java.lang.ref.WeakReference;
 import java.math.BigDecimal;
 import java.util.Locale;
 import java.util.function.Consumer;
@@ -41,6 +43,7 @@ import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.shared.SheetButtons;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.AfterTextChanged;
+import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
 import app.morphe.extension.shared.ui.TranslucentDrawable;
 
@@ -48,8 +51,7 @@ import app.morphe.extension.shared.ui.TranslucentDrawable;
 final class PlaybackSpeedSheet {
     private static final BigDecimal STEP = new BigDecimal("0.01");
 
-    @Nullable
-    private static SheetBottomDialog.SlideDialog activeDialog;
+    private static WeakReference<SheetBottomDialog.SlideDialog> activeDialog = new WeakReference<>(null);
 
     private final FactorPanel factors;
     private final EditText speedInput;
@@ -62,12 +64,15 @@ final class PlaybackSpeedSheet {
     private ValueAnimator resetMotion;
 
     static void show(Activity activity) {
-        if (activeDialog != null && activeDialog.isShowing()) return;
+        SheetBottomDialog.SlideDialog shown = activeDialog.get();
+        if (shown != null && shown.isShowing()) return;
         PlaybackSpeedSheet sheet = new PlaybackSpeedSheet(activity);
         sheet.dialog.show();
-        activeDialog = sheet.dialog;
+        activeDialog = new WeakReference<>(sheet.dialog);
     }
 
+    // A dialog window is not drawn edge to edge, so resizing for the keyboard still applies to it.
+    @SuppressWarnings("deprecation")
     private PlaybackSpeedSheet(Activity activity) {
         int textColor = ThemeUtils.getDialogTextColor();
         LinearLayout sheet = SheetBottomDialog.createMainLayout(activity);
@@ -90,12 +95,9 @@ final class PlaybackSpeedSheet {
         pitchInput.setOnEditorActionListener((view, action, event) -> onEditorAction(action));
         independentPitch = pitchInput.getText().toString();
 
-        link = new Switch(activity);
-        link.setText(str("morphe_music_playback_speed_change_pitch_title"));
-        link.setTextColor(textColor);
+        link = CustomDialog.createSwitch(activity,
+                str("morphe_music_playback_speed_change_pitch_title"), Settings.PLAYBACK_SPEED_CHANGE_PITCH.get());
         link.setPaddingRelative(dp(4), 0, dp(4), 0);
-        link.setMinHeight(dp(48));
-        link.setChecked(Settings.PLAYBACK_SPEED_CHANGE_PITCH.get());
         controls.addView(link);
         updateLink(false);
         link.setOnCheckedChangeListener((button, linked) -> {
@@ -131,7 +133,6 @@ final class PlaybackSpeedSheet {
                     | WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN);
         }
         dialog.setOnDismissListener(closed -> {
-            if (activeDialog == dialog) activeDialog = null;
             factors.stopMotion();
             if (resetMotion != null) resetMotion.cancel();
         });
@@ -153,7 +154,7 @@ final class PlaybackSpeedSheet {
     }
 
     private static void onTextChange(EditText input, Consumer<CharSequence> changed) {
-        input.addTextChangedListener((AfterTextChanged) text -> changed.accept(text));
+        input.addTextChangedListener((AfterTextChanged) changed::accept);
     }
 
     private static String formatFactor(float factor) {
@@ -334,7 +335,7 @@ final class PlaybackSpeedSheet {
             motion.start();
         }
 
-        @Override protected void onDraw(Canvas canvas) {
+        @Override protected void onDraw(@NonNull Canvas canvas) {
             glyphs.factor(canvas, getWidth() * .5f, getHeight() * .5f, dp(15), speed,
                     factor, accent, color, 255);
         }
@@ -389,7 +390,7 @@ final class PlaybackSpeedSheet {
             if (pitch.icon.motion != null) pitch.icon.motion.cancel();
         }
 
-        @Override protected void dispatchDraw(Canvas canvas) {
+        @Override protected void dispatchDraw(@NonNull Canvas canvas) {
             super.dispatchDraw(canvas);
             if (closure <= 0f) return;
             speed.icon.getDrawingRect(speedBounds);
@@ -413,7 +414,7 @@ final class PlaybackSpeedSheet {
             this.color = color;
         }
 
-        @Override public void draw(Canvas canvas) {
+        @Override public void draw(@NonNull Canvas canvas) {
             glyphs.reset(canvas, getBounds().exactCenterX(), getBounds().exactCenterY(),
                     getBounds().width() * .35f, rotation, color);
         }

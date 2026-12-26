@@ -2284,14 +2284,13 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <string name="morphe_shorts_icon_style_title">Shorts icon style</string>
     <string name="morphe_shorts_like_photo_title">Shorts liked heart</string>
     <string name="morphe_shorts_like_photo_summary">Pick a PNG or photo to fill the liked heart on Shorts</string>
+    <string name="morphe_shorts_like_photo_heart_shape_summary">Crops the photo to a heart. Turn off to show the original PNG</string>
     <string name="morphe_shorts_like_photo_studio_big_heart_summary">Also fills the big heart shown when a Short is double tapped</string>
     <string name="morphe_shorts_like_photo_studio_big_heart_title">Fill the big heart too</string>
     <string name="morphe_shorts_like_photo_studio_change">Change photo</string>
     <string name="morphe_shorts_like_photo_studio_enabled_summary">Replaces the liked heart only on Shorts</string>
     <string name="morphe_shorts_like_photo_studio_enabled_title">Show on Shorts</string>
     <string name="morphe_shorts_like_photo_studio_heart_fill">Heart fill</string>
-    <string name="morphe_shorts_like_photo_studio_hint">Tap the heart to test</string>
-    <string name="morphe_shorts_like_photo_studio_original">Original PNG</string>
     <string name="morphe_shorts_like_photo_studio_pick">Pick photo or PNG</string>
     <string name="morphe_shorts_like_photo_studio_preview_liked_custom">Liked with the photo. Tap to unlike</string>
     <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">Liked. Pick a photo below</string>
@@ -2299,15 +2298,8 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <string name="morphe_shorts_like_photo_studio_preview_unliked">Not liked. Tap to like</string>
     <string name="morphe_shorts_like_photo_studio_rim_summary">Adds a thin outline around heart fill photos</string>
     <string name="morphe_shorts_like_photo_studio_rim_title">Thin white rim</string>
-    <string name="morphe_shorts_like_photo_studio_section_options">Options</string>
-    <string name="morphe_shorts_like_photo_studio_section_shape">Fill shape</string>
     <string name="morphe_shorts_like_photo_studio_size_summary">A bigger photo covers the red edges completely</string>
     <string name="morphe_shorts_like_photo_studio_size_title">Photo size</string>
-    <string name="morphe_shorts_like_photo_studio_title">Shorts liked heart</string>
-    <string name="morphe_shorts_like_photo_summary_heart_fill">Heart fill, only on Shorts</string>
-    <string name="morphe_shorts_like_photo_summary_no_photo">Pick a PNG or photo to fill the liked heart on Shorts</string>
-    <string name="morphe_shorts_like_photo_summary_off">Off. Photo saved</string>
-    <string name="morphe_shorts_like_photo_summary_original">Original PNG, only on Shorts</string>
     <string name="morphe_shorts_like_photo_toast_invalid">Could not load that image</string>
     <string name="morphe_shorts_like_photo_toast_updated">Shorts liked heart updated</string>
 
@@ -2328,16 +2320,11 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
     <string name="morphe_shorts_seekbar_position_title">Shorts seekbar</string>
     <string name="morphe_shorts_seekbar_position_summary">Move the seekbar of the Shorts player and change its side margins</string>
-    <string name="morphe_shorts_seekbar_position_summary_default">Default position</string>
-    <string name="morphe_shorts_seekbar_position_summary_height">Height %s%%</string>
     <string name="morphe_shorts_seekbar_studio_height_summary">Move the seekbar from the bottom (0%) to the top (100%)</string>
     <string name="morphe_shorts_seekbar_studio_height_title">Height</string>
-    <string name="morphe_shorts_seekbar_studio_note">Touch and slide in the preview above to place the seekbar at that height</string>
     <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (about %2$s dp)</string>
-    <string name="morphe_shorts_seekbar_studio_section_position">Position</string>
     <string name="morphe_shorts_seekbar_studio_side_margin_summary">Keeps the ends of the seekbar away from rounded screen corners. 0 keeps the default margin</string>
     <string name="morphe_shorts_seekbar_studio_side_margin_title">Side space</string>
-    <string name="morphe_shorts_seekbar_studio_title">Shorts seekbar</string>
 
     <!-- layout.snackbar.snackbarPatch -->
     <string name="morphe_snackbar_screen_title">Snackbar</string>

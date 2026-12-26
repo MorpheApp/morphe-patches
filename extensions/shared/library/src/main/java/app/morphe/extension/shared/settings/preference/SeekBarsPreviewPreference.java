@@ -10,7 +10,6 @@ package app.morphe.extension.shared.settings.preference;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
-import android.content.res.ColorStateList;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
@@ -125,9 +124,7 @@ public abstract class SeekBarsPreviewPreference extends Preference {
     protected void onClick() {
         Context context = getContext();
 
-        TypedValue accent = new TypedValue();
-        context.getTheme().resolveAttribute(android.R.attr.colorAccent, accent, true);
-        final int accentColor = accent.data;
+        final int accentColor = SeekBarPreference.getAccentColor(context);
 
         List<Profile> profiles = getProfiles();
         IntegerSetting[] settings = profiles.get(0).settings();
@@ -164,7 +161,7 @@ public abstract class SeekBarsPreviewPreference extends Preference {
         TextView[] valueLabels = new TextView[settings.length];
         for (int i = 0; i < settings.length; i++) {
             final int index = i;
-            SeekBarConfig config = SeekBarPreference.configFor(settings[i]);
+            SeekBarConfig config = Objects.requireNonNull(SeekBarPreference.configFor(settings[i]));
 
             TextView title = new TextView(context);
             title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
@@ -180,14 +177,11 @@ public abstract class SeekBarsPreviewPreference extends Preference {
             titleRow.addView(title, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
             titleRow.addView(value, LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
 
-            SeekBar seekBar = new SeekBar(context);
+            SeekBar seekBar = SeekBarPreference.createSlider(
+                    context, config, pending[activeProfile(selector)][i]);
             seekBar.setId(View.generateViewId());
             title.setLabelFor(seekBar.getId());
             seekBar.setContentDescription(title.getText());
-            seekBar.setMax((Objects.requireNonNull(config).max() - config.min()) / config.step());
-            seekBar.setProgress(SeekBarPreference.valueToProgress(config, pending[activeProfile(selector)][i]));
-            seekBar.setProgressTintList(ColorStateList.valueOf(accentColor));
-            seekBar.setThumbTintList(ColorStateList.valueOf(accentColor));
             seekBar.setOnSeekBarChangeListener((SliderMoved) (bar, progress, fromUser) -> {
                 if (!fromUser) return;
                 pending[activeProfile(selector)][index] = SeekBarPreference.progressToValue(config, progress);

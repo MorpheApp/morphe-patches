@@ -435,24 +435,13 @@ public final class LyricsAppearanceUi {
             boolean initialChecked,
             Consumer<Boolean> onChanged) {
         LinearLayout row = new LinearLayout(context);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setMinimumHeight(Dim.dp(52));
-        row.setPadding(0, Dim.dp8, 0, Dim.dp8);
+        row.setOrientation(LinearLayout.VERTICAL);
 
-        LinearLayout labels = new LinearLayout(context);
-        labels.setOrientation(LinearLayout.VERTICAL);
-        labels.setPadding(0, 0, Dim.dp8, 0);
-        labels.addView(CustomDialog.createText(context, title, 16));
-        labels.addView(CustomDialog.createSecondaryText(context, summary, 12));
-        row.addView(labels, new LinearLayout.LayoutParams(
-                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
-
-        Switch toggle = new Switch(context);
-        toggle.setChecked(initialChecked);
+        Switch toggle = CustomDialog.createSwitch(context, title, initialChecked);
         toggle.setOnCheckedChangeListener((buttonView, isChecked) -> onChanged.accept(isChecked));
         row.setOnClickListener(v -> toggle.setChecked(!toggle.isChecked()));
         row.addView(toggle);
+        row.addView(CustomDialog.createSecondaryText(context, summary, 12));
         return new ToggleRow(row, toggle);
     }
 

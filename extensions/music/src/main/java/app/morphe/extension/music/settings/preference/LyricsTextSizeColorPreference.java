@@ -10,10 +10,8 @@ package app.morphe.extension.music.settings.preference;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
-import android.content.res.ColorStateList;
 import android.preference.Preference;
 import android.util.AttributeSet;
-import android.util.TypedValue;
 import android.view.Gravity;
 import android.widget.LinearLayout;
 import android.widget.SeekBar;
@@ -121,8 +119,6 @@ public class LyricsTextSizeColorPreference extends Preference {
             dialogOpen = false;
             return;
         }
-        final int sizeMin = sizeConfig.min();
-        final int sizeMax = sizeConfig.max();
         final int sizeDefault = sizeConfig.setting().defaultValue;
 
         int[] panelSize = {Settings.LYRICS_TEXT_SIZE.get()};
@@ -135,9 +131,6 @@ public class LyricsTextSizeColorPreference extends Preference {
         ColorDraft panelDraft = new ColorDraft(false);
         ColorDraft fullscreenDraft = new ColorDraft(true);
 
-        TypedValue tv = new TypedValue();
-        context.getTheme().resolveAttribute(android.R.attr.colorAccent, tv, true);
-        int colorAccent = tv.data;
         int fg = ThemeUtils.getDialogTextColor();
         int dialogBg = ThemeUtils.getDialogBackgroundColor();
 
@@ -175,19 +168,14 @@ public class LyricsTextSizeColorPreference extends Preference {
         container.addView(CustomDialog.createSectionTitle(
                 context, str("morphe_music_lyrics_text_size_section_label")));
 
-        SeekBar sizeSeek = new SeekBar(context);
-        sizeSeek.setMax((sizeMax - sizeMin) / sizeConfig.step());
-        sizeSeek.setProgress(SeekBarPreference.valueToProgress(sizeConfig, panelSize[0]));
-        sizeSeek.setProgressTintList(ColorStateList.valueOf(colorAccent));
-        sizeSeek.setThumbTintList(ColorStateList.valueOf(colorAccent));
+        SeekBar sizeSeek = SeekBarPreference.createSlider(context, sizeConfig, panelSize[0]);
+        sizeSeek.setContentDescription(str("morphe_music_lyrics_text_size_section_label"));
 
         LinearLayout sizeRow = new LinearLayout(context);
         sizeRow.setOrientation(LinearLayout.HORIZONTAL);
         sizeRow.setGravity(Gravity.CENTER_VERTICAL);
 
-        TextView currentSizeLabel = new TextView(context);
-        currentSizeLabel.setText(String.valueOf(panelSize[0]));
-        currentSizeLabel.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+        TextView currentSizeLabel = CustomDialog.createText(context, String.valueOf(panelSize[0]), 14);
         sizeRow.addView(currentSizeLabel, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 
@@ -199,9 +187,7 @@ public class LyricsTextSizeColorPreference extends Preference {
         seekLp.bottomMargin = Dim.dp8;
         sizeRow.addView(sizeSeek, seekLp);
 
-        TextView maxLabel = new TextView(context);
-        maxLabel.setText(String.valueOf(sizeMax));
-        maxLabel.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+        TextView maxLabel = CustomDialog.createText(context, String.valueOf(sizeConfig.max()), 14);
         sizeRow.addView(maxLabel, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 
