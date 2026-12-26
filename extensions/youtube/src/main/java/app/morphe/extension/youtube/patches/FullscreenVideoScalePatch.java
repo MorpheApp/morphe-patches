@@ -7,16 +7,17 @@
 
 package app.morphe.extension.youtube.patches;
 
+import static app.morphe.extension.shared.StringRef.str;
+
 import android.app.Activity;
 import android.graphics.Rect;
 import android.os.Build;
 import android.util.DisplayMetrics;
-import android.view.DisplayCutout;
+import android.view.Display;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import android.view.Window;
-import android.view.WindowInsets;
 import android.view.WindowMetrics;
 
 import androidx.annotation.Nullable;
@@ -107,6 +108,21 @@ public class FullscreenVideoScalePatch {
             return List.of(Settings.FULLSCREEN_VIDEO_SCALE);
         }
     }
+
+    public static final class AutomaticAlignmentAvailability implements Setting.Availability {
+        @Override
+        public boolean isAvailable() {
+            return Settings.FULLSCREEN_VIDEO_ALIGNMENT.isAvailable()
+                    && Settings.FULLSCREEN_VIDEO_ALIGNMENT.get() == VideoVerticalAlignment.AUTOMATIC;
+        }
+
+        @Override
+        public List<Setting<?>> getParentSettings() {
+            return List.of(Settings.FULLSCREEN_VIDEO_SCALE, Settings.FULLSCREEN_VIDEO_ALIGNMENT);
+        }
+    }
+
+    private static final FullscreenCutouts cutouts = new FullscreenCutouts();
 
     /**
      * Matches YouTube's hardcoded PlayerView aspect ({@code 1.777f}).
@@ -229,8 +245,8 @@ public class FullscreenVideoScalePatch {
             // Scale the player view itself so the SurfaceView hardware layer follows
             // the parent transform. Scaling only the SurfaceView is ignored on some OEMs.
             disableClipping(target);
-            mapContentToDisplay(target);
             attachPreDraw(target);
+            mapContentToDisplay(target);
         } catch (Exception ex) {
             Logger.printException(() -> "applyScale failure", ex);
         }
@@ -292,10 +308,14 @@ public class FullscreenVideoScalePatch {
                     videoBounds.left + content.right(), videoBounds.top + content.bottom());
         }
 
-        switch (Settings.FULLSCREEN_VIDEO_SCALE.get()) {
+        VideoScaleMode mode = Settings.FULLSCREEN_VIDEO_SCALE.get();
+        VideoVerticalAlignment alignment = Settings.FULLSCREEN_VIDEO_ALIGNMENT.get();
+        if (mode != VideoScaleMode.DEFAULT || alignment != VideoVerticalAlignment.AUTOMATIC) {
+            cutouts.stop();
+        }
+        switch (mode) {
             case DEFAULT -> {
                 translationX = 0;
-                VideoVerticalAlignment alignment = Settings.FULLSCREEN_VIDEO_ALIGNMENT.get();
                 final float space = getAlignmentSpace(view, videoBounds, centerY, displayH, videoAR, scaleY);
                 translationY = alignment == VideoVerticalAlignment.AUTOMATIC
                         ? getCutoutOffset(view, content, centerX, centerY, scaleY, space)
@@ -317,21 +337,27 @@ public class FullscreenVideoScalePatch {
 
     private static float getCutoutOffset(View view, @Nullable CaptionViewportPolicy.Bounds content,
                                          float centerX, float centerY, float scale, float space) {
-        if (content == null || space <= 0 || Build.VERSION.SDK_INT < Build.VERSION_CODES.P) {
+        Display display = view.getDisplay();
+        if (content == null || space <= 0 || display == null) {
             return 0;
         }
-        // Read window-relative bounds on each pre-draw. A half turn can change only the insets.
-        WindowInsets insets = view.getRootWindowInsets();
-        DisplayCutout cutout = insets == null ? null : insets.getDisplayCutout();
-        if (cutout == null) {
-            return 0;
+        View root = view.getRootView();
+        final int rotation = display.getRotation();
+        List<Rect> bounds = cutouts.get(root, display, rotation);
+        if (bounds.isEmpty()) {
+            final int pixels = Settings.FULLSCREEN_VIDEO_ALIGNMENT_OFFSET.get();
+            if (pixels == 0 && root.getWidth() > root.getHeight()
+                    && !Settings.FULLSCREEN_VIDEO_ALIGNMENT_HINT_SHOWN.get()) {
+                Settings.FULLSCREEN_VIDEO_ALIGNMENT_HINT_SHOWN.save(true);
+                Utils.showToastLong(str("morphe_fullscreen_video_alignment_no_cutout"));
+            }
+            return CutoutAlignment.fallback(pixels, rotation, root.getWidth(), root.getHeight(), space);
         }
-
         // Map the same fitted rectangle used by captions, before applying any translation.
         final float x = centerX - view.getWidth() * scale / 2f;
         final float y = centerY - view.getHeight() * scale / 2f;
         return CutoutAlignment.offset(x + content.left() * scale, y + content.top() * scale,
-                x + content.right() * scale, y + content.bottom() * scale, space, cutout.getBoundingRects());
+                x + content.right() * scale, y + content.bottom() * scale, space, bounds);
     }
 
     /**
@@ -572,6 +598,7 @@ public class FullscreenVideoScalePatch {
     }
 
     private static void detachPreDraw() {
+        cutouts.stop();
         if (!preDrawAttached) {
             return;
         }

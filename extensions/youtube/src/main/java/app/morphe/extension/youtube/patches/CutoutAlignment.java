@@ -8,11 +8,20 @@
 package app.morphe.extension.youtube.patches;
 
 import android.graphics.Rect;
+import android.view.Surface;
 
 import java.util.List;
 
 final class CutoutAlignment {
     private CutoutAlignment() {
+    }
+
+    static float fallback(int pixels, int rotation, int width, int height, float space) {
+        if (width <= height || space <= 0) {
+            return 0;
+        }
+        final float shift = Math.max(-space, Math.min(space, pixels));
+        return rotation == Surface.ROTATION_180 || rotation == Surface.ROTATION_270 ? -shift : shift;
     }
 
     /** Find the nearest clear position within the same limits as manual alignment. */

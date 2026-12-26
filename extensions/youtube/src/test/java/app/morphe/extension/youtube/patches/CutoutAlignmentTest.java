@@ -10,12 +10,34 @@ package app.morphe.extension.youtube.patches;
 import static org.junit.Assert.assertEquals;
 
 import android.graphics.Rect;
+import android.view.Surface;
 
 import org.junit.Test;
 
 import java.util.List;
 
 public class CutoutAlignmentTest {
+    @Test
+    public void fallbackFollowsTheFoldThroughAHalfTurn() {
+        assertEquals(185, CutoutAlignment.fallback(185, Surface.ROTATION_90, 2504, 2256, 424), 0);
+        assertEquals(-185, CutoutAlignment.fallback(185, Surface.ROTATION_270, 2504, 2256, 424), 0);
+        assertEquals(185, CutoutAlignment.fallback(-185, Surface.ROTATION_270, 2504, 2256, 424), 0);
+    }
+
+    @Test
+    public void fallbackSupportsNaturalLandscapeAndClampsToAvailableSpace() {
+        assertEquals(40, CutoutAlignment.fallback(185, Surface.ROTATION_0, 1200, 800, 40), 0);
+        assertEquals(-40, CutoutAlignment.fallback(185, Surface.ROTATION_180, 1200, 800, 40), 0);
+        assertEquals(40, CutoutAlignment.fallback(Integer.MIN_VALUE, Surface.ROTATION_180, 1200, 800, 40), 0);
+    }
+
+    @Test
+    public void fallbackLeavesPortraitAndZeroOffsetCentered() {
+        assertEquals(0, CutoutAlignment.fallback(185, Surface.ROTATION_0, 800, 1200, 100), 0);
+        assertEquals(0, CutoutAlignment.fallback(0, Surface.ROTATION_90, 1200, 800, 100), 0);
+        assertEquals(0, CutoutAlignment.fallback(185, Surface.ROTATION_90, 1200, 800, 0), 0);
+    }
+
     private static Rect cutout(int left, int top, int right, int bottom) {
         Rect rect = new Rect();
         rect.left = left;

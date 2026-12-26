@@ -11,8 +11,10 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patches.shared.misc.settings.preference.InputType
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.shared.misc.settings.preference.TextPreference
 import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
 import app.morphe.patches.shared.misc.videoformat.hookAdaptiveFormat
 import app.morphe.patches.youtube.layout.buttons.overlay.addPlayerOverlayPreferences
@@ -102,7 +104,8 @@ val fullscreenVideoScalePatch = patch(
 
         PreferenceScreen.VIDEO_PICTURE.addPreferences(
             ListPreference("morphe_fullscreen_video_scale"),
-            ListPreference("morphe_fullscreen_video_alignment")
+            ListPreference("morphe_fullscreen_video_alignment"),
+            TextPreference("morphe_fullscreen_video_alignment_offset", inputType = InputType.NUMBER_SIGNED)
         )
 
         addPlayerOverlayPreferences(
