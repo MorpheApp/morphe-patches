@@ -107,6 +107,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final StringSetting CUSTOM_FILTER_STRINGS = new StringSetting("morphe_music_custom_filter_strings", "", true, parent(CUSTOM_FILTER));
 
     // Navigation bar
+    public static final BooleanSetting BACK_OPENS_HOME = new BooleanSetting("morphe_music_back_opens_home", FALSE, true);
     public static final BooleanSetting HIDE_NAVIGATION_BAR = new BooleanSetting("morphe_music_hide_navigation_bar", FALSE, true);
     public static final StringSetting NAVIGATION_BUTTONS_ORDER = new StringSetting("morphe_music_navigation_buttons_order", "", true, parentNot(HIDE_NAVIGATION_BAR));
     public static final StringSetting NAVIGATION_BUTTONS_DISCOVERED = new StringSetting("morphe_music_navigation_buttons_discovered", "", false, ImportExport.EXCLUDE);
@@ -116,6 +117,8 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting HIDE_NAVIGATION_BAR_LIBRARY_BUTTON = new BooleanSetting("morphe_music_hide_navigation_bar_library_button", FALSE, true, parentNot(HIDE_NAVIGATION_BAR));
     public static final BooleanSetting HIDE_NAVIGATION_BAR_UPGRADE_BUTTON = new BooleanSetting("morphe_music_hide_navigation_bar_upgrade_button", TRUE, true, parentNot(HIDE_NAVIGATION_BAR));
     public static final BooleanSetting RESTORE_NAVIGATION_BAR_SAMPLES_TAB = new BooleanSetting("morphe_music_restore_navigation_bar_samples_tab", FALSE, true, parentsAll(parentNot(HIDE_NAVIGATION_BAR_SAMPLES_BUTTON), parentNot(HIDE_NAVIGATION_BAR)));
+    public static final BooleanSetting SHOW_NAVIGATION_BAR_SUBSCRIPTIONS_BUTTON = new BooleanSetting("morphe_music_show_navigation_bar_subscriptions_button", TRUE, true, parentNot(HIDE_NAVIGATION_BAR));
+    public static final StringSetting SUBSCRIPTIONS_SEEN_ENTRIES = new StringSetting("morphe_music_subscriptions_seen_entries", "", false, ImportExport.EXCLUDE);
     public static final BooleanSetting SHOW_NAVIGATION_BAR_DOWNLOADS_BUTTON = new BooleanSetting("morphe_music_show_navigation_bar_downloads_button", FALSE, true, parentNot(HIDE_NAVIGATION_BAR));
     public static final EnumSetting<SettingsButtonMode> NAVIGATION_BAR_SETTINGS_BUTTON = new EnumSetting<>("morphe_music_navigation_bar_settings_button", SettingsButtonMode.OFF, true, parentNot(HIDE_NAVIGATION_BAR));
     public static final BooleanSetting HIDE_NAVIGATION_BAR_LABEL = new BooleanSetting("morphe_music_hide_navigation_bar_labels", FALSE, true, parentNot(HIDE_NAVIGATION_BAR));

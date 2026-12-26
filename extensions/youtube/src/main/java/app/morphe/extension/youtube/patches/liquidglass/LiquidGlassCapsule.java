@@ -198,7 +198,8 @@ final class LiquidGlassCapsule {
         if (overVideo) {
             // The video is on a surface below the window, so it is seen through the glass but cannot be bent.
             clearBackdrop();
-            FILL.setColor(TINT_VIDEO);
+            FILL.setColor(LiquidGlassEngine.withAlpha(TINT_VIDEO,
+                    Color.alpha(TINT_VIDEO) / 255f * LiquidGlassSettings.getReadabilityTint()));
             canvas.drawRoundRect(capsule, cornerRadius, cornerRadius, FILL);
             LiquidGlassEngine.drawFinish(canvas, capsule, cornerRadius, true, false,
                     LiquidGlassSettings.glossPercent / 100f, rimScale, 1, density);
@@ -243,7 +244,8 @@ final class LiquidGlassCapsule {
         if (!navigationBar) {
             PARAMS.frostPx = MINIPLAYER_BLUR_DP * density;
         }
-        PARAMS.contrastTint = CONTRAST_TINT;
+        final float readabilityTint = LiquidGlassSettings.getReadabilityTint();
+        PARAMS.contrastTint = CONTRAST_TINT * readabilityTint;
         PARAMS.vibrance = Math.min(PARAMS.vibrance, 1.24f);
         PARAMS.isDark = isDark;
         PARAMS.rimScale = rimScale;
@@ -254,7 +256,7 @@ final class LiquidGlassCapsule {
         final float tint = LiquidGlassSettings.tintOpacityPercent / 100f;
         PARAMS.tintAlpha = overDarkPlayer
                 ? LiquidGlassEngine.clamp(Math.max(0.28f, tint) * opacity, 0.16f, 0.65f)
-                : LiquidGlassEngine.clamp(tint * opacity, MIN_TINT_ALPHA, MAX_TINT_ALPHA);
+                : LiquidGlassEngine.clamp(tint * opacity, MIN_TINT_ALPHA * readabilityTint, MAX_TINT_ALPHA);
         if (navigationBar) {
             setNavigationBarShadow(PARAMS, density);
         } else {
@@ -450,7 +452,7 @@ final class LiquidGlassCapsule {
         }
         // Without a blur behind it, the tint hides enough of the page for the buttons to be readable.
         final float alpha = appBackground != null ? PARAMS.tintAlpha * 0.65f
-                : Math.max(PARAMS.tintAlpha, PARAMS.isDark ? 0.52f : 0.68f);
+                : Math.max(PARAMS.tintAlpha, (PARAMS.isDark ? 0.52f : 0.68f) * LiquidGlassSettings.getReadabilityTint());
         FILL.setColor(LiquidGlassEngine.withAlpha(PARAMS.tintColor, alpha));
         canvas.drawRoundRect(shape, radius, radius, FILL);
 

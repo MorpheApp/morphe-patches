@@ -42,6 +42,7 @@ public class CaptionOriginalLanguageTest {
         return type.cast(java.lang.reflect.Proxy.newProxyInstance(type.getClassLoader(), new Class<?>[]{type},
                 (proxy, method, args) -> switch (method.getName()) {
                     case "patch_hasSingleUnlabelledCaptionAudio" -> true;
+                    case "patch_getCaptionTranslationSource" -> asr(EXAMPLE_VIDEO, tag);
                     case "patch_getDirectCaptionTracks" -> List.of(asr(EXAMPLE_VIDEO, tag));
                     default -> throw new AssertionError(method);
                 }));
@@ -56,6 +57,10 @@ public class CaptionOriginalLanguageTest {
             assertFalse(CaptionOriginalLanguage.Catalog.allowsAssociatedAsr(EXAMPLE_VIDEO));
             CaptionOriginalLanguage.Catalog.record(EXAMPLE_VIDEO, noTrackIds);
             assertTrue(CaptionOriginalLanguage.Catalog.allowsAssociatedAsr(EXAMPLE_VIDEO));
+            assertEquals(EXAMPLE_VIDEO, CaptionOriginalLanguage.secondaryVideoId(null, "video", manager));
+            assertNull(CaptionOriginalLanguage.secondaryVideoId(null, "de", manager));
+            assertNull(CaptionOriginalLanguage.secondaryVideoId(new Object(), "video", manager));
+            assertEquals("otherVideo2", CaptionOriginalLanguage.secondaryVideoId(asr("otherVideo2", "de"), "video", manager));
             assertEquals("en", CaptionOriginalLanguage.forSecondaryCaption(EXAMPLE_VIDEO, manager));
             assertEquals("de", CaptionOriginalLanguage.forSecondaryCaption(EXAMPLE_VIDEO, audioManager("de")));
             assertNull(CaptionOriginalLanguage.forSecondaryCaption(EXAMPLE_VIDEO, null));

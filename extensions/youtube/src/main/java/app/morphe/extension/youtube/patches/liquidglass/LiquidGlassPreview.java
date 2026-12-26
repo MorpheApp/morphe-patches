@@ -244,12 +244,13 @@ final class LiquidGlassPreview extends View {
         final float radius = bar.height() * YouTubeGlassNavigationBar.getCornerRadiusFraction();
         params.setLook(Style.BAR, bar.height(), density);
         params.lensMode = true;
-        params.contrastTint = LiquidGlassCapsule.CONTRAST_TINT;
+        final float readabilityTint = LiquidGlassSettings.getReadabilityTint();
+        params.contrastTint = LiquidGlassCapsule.CONTRAST_TINT * readabilityTint;
         params.vibrance = Math.min(params.vibrance, 1.24f);
         params.isDark = isDark;
         params.tintColor = isDark ? LiquidGlassCapsule.TINT_DARK : LiquidGlassCapsule.TINT_LIGHT;
         params.tintAlpha = LiquidGlassEngine.clamp(LiquidGlassSettings.tintOpacityPercent / 100f,
-                LiquidGlassCapsule.MIN_TINT_ALPHA, LiquidGlassCapsule.MAX_TINT_ALPHA);
+                LiquidGlassCapsule.MIN_TINT_ALPHA * readabilityTint, LiquidGlassCapsule.MAX_TINT_ALPHA);
         params.rimScale = YouTubeGlassNavigationBar.getRimScale();
         LiquidGlassCapsule.setNavigationBarShadow(params, density);
         final boolean bubbleMoves = LiquidGlassSettings.bubbleIndicator && placeBubble(radius);
@@ -341,7 +342,7 @@ final class LiquidGlassPreview extends View {
             drawScene(backdrop);
             backdrop.drawColor(LiquidGlassEngine.withAlpha(
                     isDark ? LiquidGlassCapsule.TINT_DARK : LiquidGlassCapsule.TINT_LIGHT,
-                    isDark ? 0.48f : 0.68f));
+                    (isDark ? 0.48f : 0.68f) * LiquidGlassSettings.getReadabilityTint()));
             drawButtons(backdrop);
         })) return;
     }

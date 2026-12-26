@@ -550,6 +550,10 @@ Pausing crossfade to watch a music video can leave some videos black. Pausing cr
 
     <!-- layout.buttons.navigation.navigationBarPatch -->
     <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
+    <string name="morphe_music_back_opens_home_title">Back opens Home before closing the app</string>
+    <string name="morphe_music_back_opens_home_summary">Going back from another tab opens the Home tab. On the Home tab, going back twice closes the app</string>
+    <string name="morphe_music_back_opens_home_toast">Go back again to close the app</string>
+    <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
     <string name="morphe_music_hide_navigation_bar_home_button_title">Hide Home button</string>
     <!-- 'Samples' should be translated using the same localized wording YouTube Music displays for the tab. -->
     <string name="morphe_music_hide_navigation_bar_samples_button_title">Hide Samples button</string>
@@ -564,6 +568,9 @@ Pausing crossfade to watch a music video can leave some videos black. Pausing cr
     <string name="morphe_music_restore_navigation_bar_samples_tab_title">Restore Samples tab</string>
     <string name="morphe_music_restore_navigation_bar_samples_tab_summary">Brings back the Samples tab that YouTube Music removed, between Home and Search</string>
     <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">Brings back the short music clips tab in the bottom bar</string>
+    <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
+    <string name="morphe_music_show_navigation_bar_subscriptions_button_title">Show Subscriptions button</string>
+    <string name="morphe_music_show_navigation_bar_subscriptions_button_summary">Opens a page with the new videos, albums and singles of the artists and channels you subscribed to, the newest first</string>
     <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
     <string name="morphe_music_show_navigation_bar_downloads_button_title">Show Downloads button</string>
     <string name="morphe_music_navigation_bar_glass_summary">Shows the navigation bar as a floating, rounded, translucent capsule</string>
@@ -764,6 +771,15 @@ Requires logging in with your Discord account"</string>
     <string name="morphe_music_soundproof_about_summary">"Artist data comes from SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps), downloaded once a day. Skipping sends nothing about what you play. Opening the SoundProof sheet sends the current artist name to the SoundProof server to show fresh votes and to vote. The server tells voters apart by IP address, so your vote can show differently on another network.
 
 The database is licensed under the ODC Open Database License (ODbL). Entries from Soul Over AI by xoundbyte are licensed under CC BY 4.0. Not affiliated with or endorsed by SoundProof or Soul Over AI."</string>
+
+    <!-- layout.subscriptions.subscriptionsFeedPatch -->
+    <string name="morphe_music_subscriptions_empty">New videos, albums and singles of the artists and channels you subscribe to appear here</string>
+    <string name="morphe_music_subscriptions_loading">Loading the rest of your subscriptions</string>
+    <!-- Filters at the top of the page: everything, only the releases, and only the videos (which has its own string). -->
+    <string name="morphe_music_subscriptions_filter_all">All</string>
+    <string name="morphe_music_subscriptions_filter_releases">Albums and singles</string>
+    <!-- 'Go to artist' should be translated using the same localized wording YouTube Music displays for the menu item. -->
+    <string name="morphe_music_subscriptions_go_to_artist">Go to artist</string>
 
     <!-- layout.animatedartwork.animatedArtworkPatch -->
     <string name="morphe_music_animated_artwork_screen_title">Animated artwork</string>

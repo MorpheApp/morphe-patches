@@ -28,6 +28,7 @@ import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.numberOfParameterRegistersLogical
+import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.layout.comments.hookCommentsInfoButton
@@ -109,6 +110,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import com.android.tools.smali.dexlib2.immutable.ImmutableField
 import app.morphe.patches.shared.misc.litho.filter.EXTENSION_CLASS as LITHO_FILTER_EXTENSION_CLASS
 
 private const val LAYOUT_COMPONENTS_FILTER =
@@ -1878,6 +1880,86 @@ val hideLayoutComponentsPatch = patch(
                     nop
                 """
             )
+        }
+
+        // endregion
+
+        // region fix blank live chat
+
+        // The app drops the response of a chat that is paused, such as when the player goes to fullscreen
+        // or the app is left. A resumed chat is requested with the continuations of its last response.
+        // If the first response was dropped there are none, and the chat stays blank with the chat filter
+        // the server chose, until another chat filter is selected. Request the chat again in this case.
+        LiveChatControllerRequestFingerprint.let {
+            val request = it.instructionMatches[3]
+            val controllerField = it.instructionMatches[2].fieldReference
+            val awaitsFirstResponseField = it.instructionMatches.last().fieldReference
+            val continuationField = ImmutableField(
+                it.classDef.type,
+                "patch_continuation",
+                request.methodReference.parameterTypes.first().toString(),
+                AccessFlags.PRIVATE.value,
+                null,
+                null,
+                null
+            ).toMutable()
+            it.classDef.fields.add(continuationField)
+
+            it.method.addInstruction(
+                request.index,
+                "iput-object v${request.getInstruction<FiveRegisterInstruction>().registerD}, p0, $continuationField"
+            )
+
+            LiveChatControllerResumeFingerprint.let { resume ->
+                resume.method.addInstructions(
+                    resume.instructionMatches.last().index,
+                    """
+                        iget-boolean t0, p0, $awaitsFirstResponseField
+                        if-eqz t0, :has_response
+                        iget-object t0, p0, $controllerField
+                        iget-object t1, p0, $continuationField
+                        invoke-virtual { t0, t1 }, ${request.methodReference}
+                        :has_response
+                        nop
+                    """
+                )
+
+                // The chat can also be paused while its panel is not shown, such as in landscape. The app
+                // does not start a chat again that is not stopped, and only resumes it if the panel was
+                // already shown. Resume it when the panel is shown. This does nothing if it is not paused.
+                liveChatPanelStartFingerprint(it.classDef.type).let { panel ->
+                    val isNotStopped = panel.instructionMatches.last()
+                    panel.method.addInstruction(
+                        isNotStopped.index,
+                        "invoke-virtual { v${isNotStopped.getInstruction<FiveRegisterInstruction>().registerC} }, " +
+                                resume.method
+                    )
+                }
+
+                // Log the steps of the live chat, to find why it is blank.
+                val stateField = resume.instructionMatches.first().fieldReference
+                mapOf(
+                    "start" to LiveChatControllerStartFingerprint,
+                    "request" to it,
+                    "response" to LiveChatControllerResponseFingerprint,
+                    "pause" to LiveChatControllerPauseFingerprint,
+                    "resume" to resume,
+                    "stop" to LiveChatControllerStopFingerprint,
+                    "error" to LiveChatControllerErrorFingerprint
+                ).forEach { (event, fingerprint) ->
+                    fingerprint.method.addInstructions(
+                        0,
+                        """
+                            move-object/from16 t0, p0
+                            iget t1, t0, $stateField
+                            iget-boolean t2, t0, $awaitsFirstResponseField
+                            iget-object t3, t0, $controllerField
+                            const-string t0, "$event"
+                            invoke-static { t0, t1, t2, t3 }, $COMMENTS_FILTER->logLiveChat(Ljava/lang/String;IZLjava/lang/Object;)V
+                        """
+                    )
+                }
+            }
         }
 
         // endregion

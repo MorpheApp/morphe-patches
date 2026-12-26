@@ -27,8 +27,10 @@ import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.music.interaction.jam.decode
-import app.morphe.patches.music.interaction.jam.implementsType
 import app.morphe.patches.music.interaction.jam.resolveProto
+import app.morphe.patches.music.misc.browse.BrowseRequestCallsFingerprint
+import app.morphe.patches.music.misc.browse.BrowseResponseTabsFingerprint
+import app.morphe.patches.music.misc.browse.browseClientPatch
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.playservice.is_9_20_or_greater
 import app.morphe.patches.music.misc.playservice.is_9_41_or_greater
@@ -87,7 +89,8 @@ val androidAutoPatch = patch(
 ) {
     dependsOn(
         sharedExtensionPatch,
-        settingsPatch
+        settingsPatch,
+        browseClientPatch
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
@@ -199,71 +202,19 @@ private fun hookPlaylistsTitleMediaIds() {
  * Captures the client when MusicBrowserService starts so Android Auto can use it.
  */
 private fun patchPhoneBrowseClient() {
-    val (createPhoneBrowseRequestMethod, setRequestBrowseIdMethod, initializeTrackingMethod, sendPhoneBrowseRequestMethod) =
-        PhoneBrowseRequestCallsFingerprint.instructionMatches.mapNotNull { match ->
-            match.instruction.getReference<MethodReference>()
-        }
-    val phoneBrowseRequestType = createPhoneBrowseRequestMethod.returnType
+    val browseRequestMatches = BrowseRequestCallsFingerprint.instructionMatches
+    val createPhoneBrowseRequestMethod = browseRequestMatches.first().methodReference
     val phoneBrowseClientType = createPhoneBrowseRequestMethod.definingClass
 
-    val phoneBrowseClientClass = mutableClassDefBy(phoneBrowseClientType)
-    addPhoneBrowseRequestMethod(
-        phoneBrowseClientClass,
-        createPhoneBrowseRequestMethod,
-        setRequestBrowseIdMethod,
-        initializeTrackingMethod,
-        sendPhoneBrowseRequestMethod,
-    )
     addLibraryPaginationRequestMethod(
-        phoneBrowseClientClass,
-        phoneBrowseRequestType,
-        sendPhoneBrowseRequestMethod,
+        mutableClassDefBy(phoneBrowseClientType),
+        createPhoneBrowseRequestMethod.returnType,
+        browseRequestMatches.last().methodReference,
     )
     hookMusicBrowserServiceDependency(
         phoneBrowseClientType,
         PHONE_BROWSE_CLIENT,
         "$EXTENSION_CLASS->setPhoneBrowseClient($PHONE_BROWSE_CLIENT)V",
-    )
-}
-
-/**
- * Adds bridge methods to request phone pages by browse ID (YTM's page ID) or continuation token.
- * Both use YTM to create and send the request, then return its response future.
- */
-private fun addPhoneBrowseRequestMethod(
-    phoneBrowseClientClass: MutableClass,
-    createPhoneBrowseRequestMethod: MethodReference,
-    setRequestBrowseIdMethod: MethodReference,
-    initializeTrackingMethod: MethodReference,
-    sendPhoneBrowseRequestMethod: MethodReference,
-) {
-    phoneBrowseClientClass.addPatchInterface(
-        PHONE_BROWSE_CLIENT,
-        "patch_requestBrowse",
-        """
-            invoke-virtual { p0 }, $createPhoneBrowseRequestMethod
-            move-result-object v0
-            invoke-virtual { v0, p1 }, $setRequestBrowseIdMethod
-            invoke-virtual { v0 }, $initializeTrackingMethod
-            invoke-virtual { p0, v0, p2 }, $sendPhoneBrowseRequestMethod
-            move-result-object v0
-            return-object v0
-        """
-    )
-
-    val continuationField = PhoneBrowseContinuationFingerprint.instructionMatches.last().fieldReference
-    phoneBrowseClientClass.addPatchInterface(
-        PHONE_BROWSE_CLIENT,
-        "patch_requestBrowseContinuation",
-        """
-            invoke-virtual { p0 }, $createPhoneBrowseRequestMethod
-            move-result-object v0
-            iput-object p1, v0, $continuationField
-            invoke-virtual { v0 }, $initializeTrackingMethod
-            invoke-virtual { p0, v0, p2 }, $sendPhoneBrowseRequestMethod
-            move-result-object v0
-            return-object v0
-        """
     )
 }
 
@@ -396,9 +347,9 @@ private fun addPaginatedLibraryGridDecoder(
     return clonedDecoderMethod
 }
 
-/** Home and collections read the browse response. Library pagination uses YTM's grid parser. */
+/** Library playlists read the tabs of the browse response, and its pagination uses YTM's grid parser. */
 private fun addPhoneBrowseResponseInterface() {
-    val getTabsMethod = PhoneBrowseResponseTabsFingerprint.originalMethod
+    val getTabsMethod = BrowseResponseTabsFingerprint.originalMethod
     val decodePaginatedLibraryGridMethod = LibraryPaginationDecoderFingerprint.originalMethod
 
     val getLibraryPaginationResponseProtoMethod = PhoneBrowseResponsePaginationProtoFingerprint.method
@@ -407,12 +358,6 @@ private fun addPhoneBrowseResponseInterface() {
         decodePaginatedLibraryGridMethod,
     )
     val phoneBrowseResponseClass = mutableClassDefBy(getTabsMethod.definingClass)
-    val responseFields = getTabsMethod.instructions
-        .mapNotNull { it.getReference<FieldReference>() }
-        .filter { it.definingClass == phoneBrowseResponseClass.type }
-        .distinct()
-    val responseProto = responseFields.single { implementsType(it.type, "Lcom/google/protobuf/MessageLite;") }
-    phoneBrowseResponseClass.addPatchInterface(PHONE_BROWSE_RESPONSE, "patch_getResponse", responseProto)
     phoneBrowseResponseClass.addPatchInterface(PHONE_BROWSE_RESPONSE, "patch_getTabs", getTabsMethod)
 
     phoneBrowseResponseClass.addPatchInterface(

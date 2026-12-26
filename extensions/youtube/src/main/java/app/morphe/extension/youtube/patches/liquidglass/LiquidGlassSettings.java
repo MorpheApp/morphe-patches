@@ -130,6 +130,16 @@ public final class LiquidGlassSettings {
         return isNavbarActive() && detachedSearch;
     }
 
+    /**
+     * The glass is tinted more than the setting where its content would be hard to read. The added tint fades out
+     * below the default of the setting, so glass without a tint is clear everywhere.
+     *
+     * @return How much of the added tint is used, from 0 to 1.
+     */
+    static float getReadabilityTint() {
+        return Math.min(1, tintOpacityPercent / (float) Settings.LIQUID_GLASS_TINT_OPACITY.defaultValue);
+    }
+
     public static String buildSummary() {
         if (!enabled) {
             return str("morphe_liquid_glass_settings_summary_off");

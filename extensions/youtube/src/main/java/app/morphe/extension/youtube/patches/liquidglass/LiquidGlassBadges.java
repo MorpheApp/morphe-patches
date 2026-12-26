@@ -105,11 +105,11 @@ public final class LiquidGlassBadges {
             PARAMS.bottomRadius = radius;
             PARAMS.isDark = true;
             PARAMS.badgeMode = true;
-            PARAMS.contrastTint = BADGE_CONTRAST_TINT;
+            final float readabilityTint = LiquidGlassSettings.getReadabilityTint();
+            PARAMS.contrastTint = BADGE_CONTRAST_TINT * readabilityTint;
             PARAMS.tintColor = TINT;
             // The white text of the badge stays easy to read over bright thumbnails.
-            PARAMS.tintAlpha = LiquidGlassEngine.clamp(
-                    0.18f + LiquidGlassSettings.tintOpacityPercent / 100f * 0.42f, 0.16f, 0.54f);
+            PARAMS.tintAlpha = 0.18f * readabilityTint + LiquidGlassSettings.tintOpacityPercent / 100f * 0.42f;
             PARAMS.alphaMul = alpha / 255f;
 
             final int saveCount = canvas.save();

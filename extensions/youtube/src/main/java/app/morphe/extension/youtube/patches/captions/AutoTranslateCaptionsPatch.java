@@ -13,6 +13,7 @@ import static app.morphe.extension.shared.patches.BaseVideoInformation.isVideoId
 
 import androidx.annotation.Nullable;
 
+import java.io.File;
 import java.net.URI;
 import java.text.Collator;
 import java.util.ArrayList;
@@ -27,6 +28,11 @@ import java.util.regex.Pattern;
 import static app.morphe.extension.shared.StringRef.str;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.innertube.GuideResponseOuterClass.FormattedString;
+import app.morphe.extension.shared.innertube.GuideResponseOuterClass.TextRun;
+import app.morphe.extension.shared.innertube.Offline.OfflineCaptionTrack;
+import app.morphe.extension.shared.innertube.Offline.OfflineCaptionTracklist;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.requests.UrlEncoding;
 import app.morphe.extension.youtube.settings.Settings;
@@ -240,6 +246,7 @@ public final class AutoTranslateCaptionsPatch {
             if (PreferredCaptionLanguagePatch.DISABLE_OPTION.equals(code)
                     || PreferredCaptionLanguagePatch.AUTO_TRANSLATE_OPTION.equals(code)) continue;
             if (!(track instanceof CaptionTrackInterface candidate)) return null;
+            if (isOfflineTranslation(candidate)) continue;
             String identity = originalVideoId(candidate);
             if (identity == null || video != null && !video.equals(identity)) return null;
             video = identity;
@@ -268,12 +275,144 @@ public final class AutoTranslateCaptionsPatch {
                 || originalVideoId(source) == null
                 || CaptionLanguage.getLanguageKey(language).equals(CaptionLanguage.getLanguageKey(source.patch_getLanguageCode()))) return null;
         String url = source.patch_getUrl();
+        String name = CaptionLanguage.translationLanguageName(language, locale);
+        return source.patch_copyTranslation(language, translatedUrl(url, language),
+                "t" + source.patch_getVssId() + "." + language, name.isEmpty() ? language : name);
+    }
+
+    private static String translatedUrl(String url, String language) {
         int fragment = url.indexOf('#');
         if (fragment < 0) fragment = url.length();
-        String name = CaptionLanguage.translationLanguageName(language, locale);
-        return source.patch_copyTranslation(language,
-                url.substring(0, fragment) + "&tlang=" + language + url.substring(fragment),
-                "t" + source.patch_getVssId() + "." + language, name.isEmpty() ? language : name);
+        return url.substring(0, fragment) + "&tlang=" + language + url.substring(fragment);
+    }
+
+    private static boolean isPatchIncluded() {
+        return false; // Modified during patching.
+    }
+
+    public static void addOfflineTranslation(String videoId, OfflineCaptionTracklist.Builder tracks) {
+        if (!isPatchIncluded() || !CaptionsActive.captions()) return;
+        try {
+            var order = CaptionLanguageChoices.preferredOrder();
+            if (!order.isEmpty()) addOfflineTranslation(videoId, tracks, order, Requester.getAppLocale());
+        } catch (RuntimeException ex) {
+            Logger.printException(() -> "Could not add translated captions to download", ex);
+        }
+    }
+
+    /** The downloader sees every audio track, even when another video is playing. */
+    static void addOfflineTranslation(String videoId, OfflineCaptionTracklist.Builder tracks,
+                                      List<String> order, Locale locale) {
+        int count = tracks.getCaptionTracksCount();
+        if (count == 0 || tracks.getAudioTracksCount() == 0) return;
+        var targets = CaptionLanguage.orderedTargets(locale, order);
+        String target = null;
+        for (String preference : targets) {
+            if (CaptionLanguage.isVideoLanguage(preference)) return;
+            if (target == null) target = CaptionLanguage.translationLanguage(preference);
+        }
+        if (target == null) return;
+
+        Map<Integer, Integer> translations = new HashMap<>();
+        for (int i = 0; i < tracks.getAudioTracksCount(); i++) {
+            var audio = tracks.getAudioTracks(i);
+            int index = offlineSource(tracks, count, i, targets, target);
+            if (index < 0) continue;
+            var source = tracks.getCaptionTracks(index);
+            if (audio.getHasForcedTrack() && audio.getForcedCaptionTrackIndex() == index) continue;
+            if (source.getVssId().startsWith("a.") ? !"asr".equals(source.getKind()) : !source.getKind().isEmpty()) continue;
+            if (!videoId.equals(originalVideoId(source.getLanguageCode(), source.getVssId(), source.getBaseUrl()))
+                    || CaptionLanguage.getLanguageKey(target).equals(CaptionLanguage.getLanguageKey(source.getLanguageCode()))) continue;
+
+            // Multiple audio tracks can share the same source. Only append one copy.
+            Integer translated = translations.get(index);
+            if (translated == null) {
+                translated = tracks.getCaptionTracksCount();
+                String name = CaptionLanguage.translationLanguageName(target, locale);
+                tracks.addCaptionTracks(OfflineCaptionTrack.newBuilder()
+                        .setBaseUrl(translatedUrl(source.getBaseUrl(), target))
+                        .setVssId("t" + source.getVssId() + "." + target)
+                        .setLanguageCode(target)
+                        .setName(FormattedString.newBuilder().addRuns(TextRun.newBuilder().setText(name))));
+                translations.put(index, translated);
+            }
+            tracks.setAudioTracks(i, audio.toBuilder().addCaptionTrackIndices(translated));
+        }
+    }
+
+    /** Mirrors the player's translation source order within the selected audio, never catalog order. */
+    private static int offlineSource(OfflineCaptionTracklist.Builder tracks, int count, int audioIndex,
+                                     List<String> targets, String target) {
+        var audio = tracks.getAudioTracks(audioIndex);
+        var direct = audio.getCaptionTrackIndicesList();
+        if (direct.isEmpty()) return -1;
+        for (int index : direct) {
+            if (index < 0 || index >= count) return -1;
+            String language = tracks.getCaptionTracks(index).getLanguageCode();
+            for (String preference : targets) {
+                if (CaptionLanguage.matchRank(language, preference) > 0) return -1;
+            }
+        }
+        for (var language : tracks.getTranslationLanguagesList()) {
+            if (!target.equalsIgnoreCase(language.getLanguageCode())) continue;
+            if (language.getExcludedAudioIndicesList().contains(audioIndex)) return -1;
+            for (int index : language.getSourceIndicesList()) {
+                if (direct.contains(index)) return index;
+            }
+        }
+        for (int index : tracks.getTranslationSourceIndicesList()) {
+            if (direct.contains(index)) return index;
+        }
+        if (audio.getHasDefaultTrack() && direct.contains(audio.getDefaultCaptionTrackIndex())) {
+            return audio.getDefaultCaptionTrackIndex();
+        }
+        return direct.size() == 1 ? direct.get(0) : -1;
+    }
+
+    /** Only a download has a translation in its direct tracks, see {@link #addOfflineTranslation}. */
+    static boolean hasOfflineTranslation(
+            @Nullable List<? extends PreferredCaptionLanguagePatch.CaptionTrackInterface> directTracks) {
+        if (directTracks == null) return false;
+        for (var track : directTracks) {
+            if (track instanceof CaptionTrackInterface input && isOfflineTranslation(input)) return true;
+        }
+        return false;
+    }
+
+    private static boolean isOfflineTranslation(CaptionTrackInterface track) {
+        String vss = track.patch_getVssId();
+        return vss != null && vss.startsWith("t") && isTranslationTrack(track);
+    }
+
+    /**
+     * YouTube often refuses to translate captions. The download then has no file of the translation,
+     * but its saved player response still lists it.
+     */
+    static boolean isUnsavedOfflineTranslation(@Nullable PreferredCaptionLanguagePatch.CaptionTrackInterface track) {
+        if (!(track instanceof CaptionTrackInterface input) || !isOfflineTranslation(input)) return false;
+        String videoId = CaptionOriginalLanguage.videoId(input);
+        return videoId != null && isCaptionFileMissing(
+                new File(Utils.getContext().getFilesDir(), "offline"), videoId, input.patch_getLanguageCode());
+    }
+
+    /**
+     * The app saves captions as "account/data/videos/videoId/subtitles/language_hash".
+     *
+     * @return If captions of the video are saved, but none in the language.
+     */
+    static boolean isCaptionFileMissing(File offlineFolder, String videoId, String language) {
+        File[] accounts = offlineFolder.listFiles();
+        if (accounts == null) return false;
+        boolean missing = false;
+        for (File account : accounts) {
+            String[] files = new File(account, "data/videos/" + videoId + "/subtitles").list();
+            if (files == null) continue;
+            for (String file : files) {
+                if (file.startsWith(language + "_")) return false;
+            }
+            missing = true;
+        }
+        return missing;
     }
 
     /** ASR processing shares the same canonical URL validation as native translation tracks. */
@@ -471,12 +610,15 @@ public final class AutoTranslateCaptionsPatch {
     @Nullable
     private static String originalVideoId(@Nullable CaptionTrackInterface source) {
         if (source == null) return null;
-        String language = source.patch_getLanguageCode();
+        return originalVideoId(source.patch_getLanguageCode(), source.patch_getVssId(), source.patch_getUrl());
+    }
+
+    @Nullable
+    private static String originalVideoId(@Nullable String language, @Nullable String vss, @Nullable String url) {
         if (language == null || !CaptionLanguage.isLanguageCode(language)) return null;
-        String vss = source.patch_getVssId();
         boolean asr = originalVss(vss, "a." + language);
         if (!asr && !originalVss(vss, "." + language)) return null;
-        Map<String, String> parameters = captionParameters(source.patch_getUrl());
+        Map<String, String> parameters = captionParameters(url);
         if (parameters == null || parameters.containsKey("tlang")) return null;
         String video = parameters.get("v"), sourceLanguage = parameters.get("lang");
         String kind = parameters.get("kind");

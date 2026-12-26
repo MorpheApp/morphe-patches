@@ -10,6 +10,8 @@
 
 package app.morphe.extension.shared.patches.components;
 
+import android.os.SystemClock;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
@@ -17,6 +19,7 @@ import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.concurrent.ThreadPoolExecutor;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.StringTrieSearch;
@@ -211,6 +214,17 @@ public final class LithoFilterPatch {
      * fix a race issue if using the active navigation tab status with litho filtering.
      */
     private static final int LITHO_LAYOUT_THREAD_POOL_SIZE = 1;
+
+    /**
+     * Layouts that keep a layout thread busy for at least this long are logged,
+     * as the other layouts, such as a tapped filter chip, may have to wait for them.
+     */
+    private static final long SLOW_LAYOUT_MILLISECONDS = 500;
+
+    /**
+     * When the current layout of a layout thread started.
+     */
+    private static final ThreadLocal<Long> layoutStartTime = new ThreadLocal<>();
 
     static final byte[] EMPTY_BYTE_ARRAY = new byte[0];
 
@@ -601,5 +615,33 @@ public final class LithoFilterPatch {
         }
 
         return LITHO_LAYOUT_THREAD_POOL_SIZE;
+    }
+
+    /**
+     * Injection point.
+     * Called on a layout thread before each layout.
+     */
+    public static void onLayoutStarted() {
+        if (Logger.isDebugEnabled()) {
+            layoutStartTime.set(SystemClock.elapsedRealtime());
+        }
+    }
+
+    /**
+     * Injection point.
+     * Called on a layout thread after each layout.
+     */
+    public static void onLayoutFinished(ThreadPoolExecutor executor) {
+        if (!Logger.isDebugEnabled()) return;
+
+        Long startTime = layoutStartTime.get();
+        if (startTime == null) return;
+
+        final long duration = SystemClock.elapsedRealtime() - startTime;
+        if (duration >= SLOW_LAYOUT_MILLISECONDS) {
+            Logger.printDebug(() -> "Slow layout kept " + Thread.currentThread().getName()
+                    + " busy for: " + duration + "ms, layouts waiting: " + executor.getQueue().size()
+                    + ", threads: " + executor.getPoolSize());
+        }
     }
 }

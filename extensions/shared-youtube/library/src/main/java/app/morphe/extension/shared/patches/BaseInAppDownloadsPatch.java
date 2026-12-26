@@ -24,6 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.TimeUnit;
+import java.util.function.BiConsumer;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
@@ -694,6 +695,12 @@ public class BaseInAppDownloadsPatch {
     @Nullable
     public static byte[] replaceDeclinedOfflinePlayerResponse(@Nullable Object playerResponse,
                                                                boolean saveStoryboards) {
+        return replaceDeclinedOfflinePlayerResponse(playerResponse, saveStoryboards, null);
+    }
+
+    @Nullable
+    protected static byte[] replaceDeclinedOfflinePlayerResponse(@Nullable Object playerResponse,
+            boolean saveStoryboards, @Nullable BiConsumer<String, OfflineCaptionTracklist.Builder> addCaptions) {
         try {
             if (!isInAppDownloadMode()
                     || !(playerResponse instanceof MessageLite message)) {
@@ -752,7 +759,7 @@ public class BaseInAppDownloadsPatch {
             }
             builder.setVideoDetails(details);
             if (builder.hasCaptions()) {
-                builder.setCaptions(srv3Captions(builder.getCaptions()));
+                builder.setCaptions(srv3Captions(builder.getCaptions(), videoId, addCaptions));
             }
 
             // Without storyboards the saved video has no seekbar thumbnails, so they are taken from another client.
@@ -1113,13 +1120,15 @@ public class BaseInAppDownloadsPatch {
         return builder.build();
     }
 
-    protected static OfflineCaptions srv3Captions(OfflineCaptions captions) {
+    private static OfflineCaptions srv3Captions(OfflineCaptions captions, String videoId,
+            @Nullable BiConsumer<String, OfflineCaptionTracklist.Builder> addCaptions) {
         OfflineCaptionTracklist.Builder tracklist = captions.getPlayerCaptionsTracklistRenderer().toBuilder();
         for (int i = 0, count = tracklist.getCaptionTracksCount(); i < count; i++) {
             OfflineCaptionTrack track = tracklist.getCaptionTracks(i);
             String baseUrl = track.getBaseUrl().replaceAll("&fmt=[^&]*", "") + CAPTION_URL_FORMAT;
             tracklist.setCaptionTracks(i, track.toBuilder().setBaseUrl(baseUrl));
         }
+        if (addCaptions != null) addCaptions.accept(videoId, tracklist);
         return captions.toBuilder().setPlayerCaptionsTracklistRenderer(tracklist).build();
     }
 }

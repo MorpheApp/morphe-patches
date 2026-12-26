@@ -152,6 +152,7 @@ public final class StableCaptionBlocks {
         @Nullable final CaptionTracks.NativeRequest origin;
         final long time, key;
         final boolean nativeStyle;
+        private final boolean gap;
         private final int language;
 
         Frame(State state, long time, long key) {
@@ -164,6 +165,12 @@ public final class StableCaptionBlocks {
 
         Frame(State state, @Nullable CaptionTracks.NativeRequest origin, long time, long key,
               int language, boolean nativeStyle) {
+            this(state, origin, time, key, language, nativeStyle, false);
+        }
+
+        private Frame(State state, @Nullable CaptionTracks.NativeRequest origin, long time, long key,
+                      int language, boolean nativeStyle, boolean gap) {
+            this.gap = gap;
             this.state = state;
             this.origin = origin;
             this.time = time;
@@ -222,8 +229,7 @@ public final class StableCaptionBlocks {
 
         /** Placement belongs to the whole ordinary document, regardless of optional reflow. */
         public boolean usesDefaultBlockPlacement() {
-            return state.automatic && !nativeStyle && origin == state.nativeRequest
-                    && (nativeTiming() || CaptionTracks.attachedTranslation(state, origin) != null);
+            return state.automatic && usesBlockLayout();
         }
 
         /** Injection point: native styled windows need a separate id for each language. */
@@ -239,7 +245,7 @@ public final class StableCaptionBlocks {
         @Override
         public boolean equals(Object other) {
             return other instanceof Frame f && f.state == state && f.origin == origin && f.key == key
-                    && f.language == language && f.nativeStyle == nativeStyle;
+                    && f.language == language && f.nativeStyle == nativeStyle && f.gap == gap;
         }
 
         @Override
@@ -247,7 +253,8 @@ public final class StableCaptionBlocks {
             int hash = 31 * System.identityHashCode(state) + System.identityHashCode(origin);
             hash = 31 * hash + Long.hashCode(key);
             hash = 31 * hash + language;
-            return 31 * hash + Boolean.hashCode(nativeStyle);
+            hash = 31 * hash + Boolean.hashCode(nativeStyle);
+            return 31 * hash + Boolean.hashCode(gap);
         }
     }
 
@@ -280,6 +287,7 @@ public final class StableCaptionBlocks {
         final TextPaint paint;
         @Nullable final TextPaint blockMetrics;
         final StableCaptionBlockPolicy policy;
+        @Nullable final CaptionPhrasing translatedPhrasing;
         @Nullable List<StableCaptionBlockPolicy.Block> blocks;
         volatile boolean cancelled;
         StableCaptionBlockPolicy.Block last;
@@ -290,6 +298,11 @@ public final class StableCaptionBlocks {
 
         Cache(int width, TextPaint paint, @Nullable TextPaint metrics, State state, int readingWidth) {
             this.policy = state.policy;
+            // A translation tag can guide line breaks on generated pages without
+            // changing source joins, complete cues or provider request boundaries.
+            var source = state.captured;
+            translatedPhrasing = source != null && source.track().translated
+                    ? CaptionPhrasing.forLanguage(source.track().nativeLanguage) : null;
             this.width = width;
             this.readingWidth = readingWidth;
             this.paint = new TextPaint();
@@ -329,10 +342,13 @@ public final class StableCaptionBlocks {
             var plans = state.plans;
             for (int i = 0; i < plans.size(); i++) {
                 Plan plan = plans.get(i);
-                if (plan.width == width && plan.preferred == readingWidth
-                        && CaptionTextLayout.sameMetrics(plan.metrics, blockMetrics)) {
+                if (!CaptionViewportPolicy.compatiblePlanWidth(width, readingWidth, plan.width, plan.preferred)
+                        || !CaptionTextLayout.sameMetrics(plan.metrics, blockMetrics)) continue;
+                // Keep showing timed pages while the exact width is measured. A one-pixel
+                // difference can still change a line break, so only an exact hit skips planning.
+                blocks = plan.blocks;
+                if (plan.width == width) {
                     plans.add(plans.remove(i));
-                    blocks = plan.blocks;
                     return;
                 }
             }
@@ -560,25 +576,35 @@ public final class StableCaptionBlocks {
                     : new Frame(state, origin, time, policy.templateTime(time), -1, false));
             return copy == null || copy == cue ? original : Collections.singletonList(copy);
         }
-        final long template = blocks ? policy.templateTime(time) : time;
+        final boolean empty = blocks && (original.isEmpty() || original.size() == 1
+                && original.get(0) instanceof Cue c && Utils.isEmpty(c.patch_getOriginalCaptionVisible()));
+        // A missing native sample can only bridge a short, uncleared inter-row gap.
+        // Leave silence inside a row and native-complete timing alone.
+        final boolean gap = empty && session == null;
+        if (gap && !original.isEmpty() && original.get(0) instanceof Cue current
+                && (!current.patch_isCaptionVisible() || !NativeCaptionFormatting.ordinary(current))) return original;
+        final long template = blocks ? policy.templateTime(time, gap) : time;
         if (template < 0) {
             traceFrame(timeline, state, "no-template");
             return original;
         }
 
-        List<?> source = original;
-        if (blocks && (source.isEmpty() || (source.size() == 1 && source.get(0) instanceof Cue c
-                        && Utils.isEmpty(c.patch_getOriginalCaptionVisible())))) {
-            if (session == null) return original;
-            source = timeline.patch_getOriginalCaptions(template);
-        }
-        if (source == null || source.size() != 1 || !(source.get(0) instanceof Cue cue)) {
+        List<?> source = empty ? timeline.patch_getOriginalCaptions(template) : original;
+        final Cue cue;
+        if (source != null && source.size() == 1 && source.get(0) instanceof Cue candidate) {
+            cue = candidate;
+            if (gap && (!cue.patch_isCaptionVisible() || Utils.isEmpty(cue.patch_getOriginalCaptionVisible())
+                    || !NativeCaptionFormatting.ordinary(cue) || !CaptionTracks.isCurrentPresentation(state, origin)))
+                return original;
+        } else {
             traceFrame(timeline, state, "no-single-template-cue");
             return original;
         }
+        // Keep authored settings on native fallbacks while a progressive plan is being measured.
+        if (blocks && session == null && !NativeCaptionFormatting.ordinary(cue)) return original;
         Object copy =
                 cue.patch_copyBlockFrame(
-                        blocks ? new Frame(state, origin, time, template, -1, false) : frame);
+                        blocks ? new Frame(state, origin, time, template, -1, false, gap) : frame);
         traceFrame(timeline, state, copy == null ? "copy-failed" : blocks ? "stable-frame" : "plain-frame");
         return copy == null ? original : Collections.singletonList(copy);
     }
@@ -640,7 +666,12 @@ public final class StableCaptionBlocks {
             List<CharSequence> full = window.patch_getFullCaptionLines(),
                     visible = window.patch_getVisibleCaptionLines();
             List<CharSequence> nativeFull = null, nativeVisible = null;
-            if (marked(full) || marked(visible)) {
+            if (frame.gap) {
+                // Borrow the native window only. Pending plans, stale frames and rejected
+                // layouts must fall back to silence, never to the previous native row.
+                full.clear();
+                visible.clear();
+            } else if (marked(full) || marked(visible)) {
                 if (cache == null || cache.nativeFull == null) return null;
                 nativeFull = cache.nativeFull;
                 nativeVisible = cache.nativeVisible;
@@ -738,7 +769,8 @@ public final class StableCaptionBlocks {
                 return null;
             }
             if (cache.last != block) {
-                mark(cache, block.text, block.layoutWidth);
+                mark(cache, block.text, Math.min(block.layoutWidth, cache.width), cache.translatedPhrasing != null
+                        ? cache.translatedPhrasing : cache.policy.phrasing);
                 cache.last = block;
                 if (CaptionWidthTrace.enabled()) {
                     CaptionWidthTrace.log("plan", "window=" + CaptionWidthTrace.id(view) + " start=" + block.start
@@ -759,11 +791,11 @@ public final class StableCaptionBlocks {
                 CaptionTextLayout.preferredReadingWidth(width, metrics));
     }
 
-    private static void mark(Cache cache, String value, int width) {
+    private static void mark(Cache cache, String value, int width, CaptionPhrasing phrasing) {
         SpannableStringBuilder text = new SpannableStringBuilder(value);
         // YouTube reuses its Editable. Both markers must disappear when the text is cleared.
         text.setSpan(FIXED_PARAGRAPH, 0, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        cache.lastWidth = new BlockWidth(width, cache.blockMetrics, cache.policy.phrasing);
+        cache.lastWidth = new BlockWidth(width, cache.blockMetrics, phrasing);
         text.setSpan(cache.lastWidth, 0, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         cache.text = text;
     }
@@ -818,7 +850,7 @@ public final class StableCaptionBlocks {
             }
             if (cache.text == null || !value.contentEquals(cache.text)) {
                 if (!cache.fits(value)) return false;
-                mark(cache, value, limit);
+                mark(cache, value, limit, policy.phrasing);
             }
             cache.nativeFull = new ArrayList<>(full);
             cache.nativeVisible = new ArrayList<>(visible);
@@ -934,6 +966,19 @@ public final class StableCaptionBlocks {
     /** A plain stable cue acquires generated placement only after the actual row accepted its text. */
     static boolean showsLocalPage(View view) {
         return view instanceof Window w && marked(w.patch_getVisibleCaptionLines());
+    }
+
+    /**
+     * The legacy row includes both paddings in its measured width but draws at x = 0.
+     * Center the actual paragraph, even when the extra padding exceeds the picture.
+     */
+    static int unpaddedBlockWidth(@Nullable View view) {
+        if (!ENABLED || !(view instanceof Row row) || row.patch_usesCaptionRowPadding()) return 0;
+        StaticLayout layout = row.patch_getCaptionLayout();
+        if (layout == null || !(layout.getText() instanceof Spanned spans)
+                || spans.nextSpanTransition(-1, spans.length(), BlockWidth.class) != 0
+                || !CaptionViewportPatch.automaticWidthProfile()) return 0;
+        return layout.getWidth();
     }
 
     private static boolean marked(List<CharSequence> lines) {

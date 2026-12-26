@@ -22,8 +22,10 @@ import app.morphe.patcher.patch.validate
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
+import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patches.music.layout.miniplayer.miniplayerColorHookPatch
+import app.morphe.patches.music.layout.subscriptions.subscriptionsFeedPatch
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.playservice.is_9_38_or_greater
 import app.morphe.patches.music.misc.playservice.is_9_39_or_greater
@@ -45,6 +47,8 @@ import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPrefer
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.seekBarPreference
 import app.morphe.patches.shared.misc.settings.preference.settingsButtonPreference
+import app.morphe.util.ResourceGroup
+import app.morphe.util.copyResources
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import app.morphe.util.indexOfFirstLiteralInstructionOrThrow
@@ -59,6 +63,7 @@ import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import com.android.tools.smali.dexlib2.util.MethodUtil
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/music/patches/NavigationBarPatch;"
+private const val EXTENSION_BACK_CALLBACK_INTERFACE = $$"Lapp/morphe/extension/music/patches/NavigationBarPatch$BackCallback;"
 private const val EXTENSION_GLASS_CLASS = "Lapp/morphe/extension/music/patches/MusicGlassNavigationBar;"
 private const val EXTENSION_GLASS_MINIPLAYER_CLASS = "Lapp/morphe/extension/music/patches/MusicGlassMiniplayer;"
 private const val EXTENSION_TIME_BAR_INTERFACE = $$"Lapp/morphe/extension/music/patches/MusicGlassMiniplayer$TimeBar;"
@@ -75,8 +80,23 @@ val navigationBarPatch = patch(
         miniplayerColorHookPatch,
         // If a song plays, for the spinning artwork of the glass miniplayer.
         mediaSessionHookPatch,
+        // The page of the Subscriptions button.
+        subscriptionsFeedPatch,
         fixProtoLibraryPatch,
-        versionCheckPatch
+        versionCheckPatch,
+        patch {
+            execute {
+                copyResources(
+                    "musicnavigationbar",
+                    ResourceGroup(
+                        "drawable",
+                        "morphe_music_subscriptions.xml",
+                        "morphe_music_subscriptions_fill.xml",
+                        "morphe_music_subscriptions_outline.xml"
+                    )
+                )
+            }
+        }
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
@@ -98,6 +118,7 @@ val navigationBarPatch = patch(
                             SwitchPreference("morphe_music_hide_navigation_bar_library_button"),
                             SwitchPreference("morphe_music_hide_navigation_bar_upgrade_button"),
                             SwitchPreference("morphe_music_restore_navigation_bar_samples_tab", summary = true),
+                            SwitchPreference("morphe_music_show_navigation_bar_subscriptions_button", summary = true),
                             SwitchPreference("morphe_music_show_navigation_bar_downloads_button"),
                             settingsButtonPreference("morphe_music_navigation_bar_settings_button"),
                             NonInteractivePreference(
@@ -142,6 +163,10 @@ val navigationBarPatch = patch(
                     )
                 )
             )
+        )
+
+        PreferenceScreen.NAVIGATION.addPreferences(
+            SwitchPreference("morphe_music_back_opens_home", summary = true)
         )
 
         PreferenceScreen.MINIPLAYER_GLASS.addPreferences(
@@ -196,6 +221,7 @@ val navigationBarPatch = patch(
                     """
                         invoke-static { v$pivotTabRegister }, $EXTENSION_CLASS->hideNavigationButton(Landroid/view/View;)V
                         invoke-static { v$pivotTabRegister }, $EXTENSION_CLASS->setNavigationSettingsButton(Landroid/view/View;)V
+                        invoke-static { v$pivotTabRegister }, $EXTENSION_CLASS->setNavigationSubscriptionsButton(Landroid/view/View;)V
                         invoke-static { v$pivotTabRegister }, $EXTENSION_GLASS_CLASS->navigationTabCreated(Landroid/view/View;)V
                     """
                 )
@@ -220,7 +246,7 @@ val navigationBarPatch = patch(
             }
         }
 
-        // Region for the Samples, Downloads and Settings buttons in the navigation bar.
+        // Region for the Samples, Subscriptions, Downloads and Settings buttons in the navigation bar.
         // The buttons are created with the factory of the buttons shown before the guide response is loaded.
         val navigationButtonFactory = DefaultNavigationButtonsFingerprint.instructionMatches.last().getMethodCalled()
         val factoryType = navigationButtonFactory.definingClass
@@ -313,20 +339,79 @@ val navigationBarPatch = patch(
             }
         }
 
-        // The glass navigation bar shows the indicator behind the button the app shows as selected.
+        // The Subscriptions button has its own icon, and the glass navigation bar shows the indicator
+        // behind the button the app shows as selected.
         NavigationButtonIconsFingerprint.let {
             it.method.apply {
+                val setIconIndex = it.instructionMatches.last().index
+                val setIconInstruction = getInstruction<FiveRegisterInstruction>(setIconIndex)
+                val iconIdRegister = setIconInstruction.registerD
+                addInstructionsAtControlFlowLabel(
+                    setIconIndex,
+                    """
+                        invoke-static { v${setIconInstruction.registerC}, v$iconIdRegister }, $EXTENSION_CLASS->getNavigationButtonIcon(Landroid/widget/ImageView;I)I
+                        move-result v$iconIdRegister
+                    """
+                )
+
                 val selectedRegister = getInstruction<OneRegisterInstruction>(it.instructionMatches[1].index).registerA
                 val iconIndex = it.instructionMatches[4].index
                 val iconRegister = getInstruction<OneRegisterInstruction>(iconIndex).registerA
 
-                addInstruction(
+                addInstructions(
                     iconIndex + 1,
-                    "invoke-static { v$iconRegister, v$selectedRegister }, " +
-                            "$EXTENSION_GLASS_CLASS->navigationButtonIconSet(Landroid/view/View;Z)V"
+                    """
+                        invoke-static { v$iconRegister, v$selectedRegister }, $EXTENSION_CLASS->setNavigationButtonSelected(Landroid/view/View;Z)V
+                        invoke-static { v$iconRegister, v$selectedRegister }, $EXTENSION_GLASS_CLASS->navigationButtonIconSet(Landroid/view/View;Z)V
+                    """
+                )
+
+                // The parameter can also be the ID of a page, which the app shows without changing the selected button.
+                val equalsIndex = it.instructionMatches.first().index
+                val equalsInstruction = getInstruction<FiveRegisterInstruction>(equalsIndex)
+                addInstruction(
+                    equalsIndex,
+                    "invoke-static { v${equalsInstruction.registerC}, v${equalsInstruction.registerD} }, " +
+                            "$EXTENSION_CLASS->setSelectedButton(Ljava/lang/String;Ljava/lang/String;)V"
                 )
             }
         }
+
+        // Back opens the Home tab, and closes the app from there if it is used again. The first page of a tab
+        // has no page to go back to, so the back callback of the app is enabled for it.
+        UpdateBackCallbackFingerprint.let {
+            it.classDef.addPatchInterface(
+                EXTENSION_BACK_CALLBACK_INTERFACE,
+                "patch_updateBackCallback",
+                it.originalMethod
+            )
+
+            it.method.apply {
+                val index = it.instructionMatches[1].index
+                val peerRegister = getInstruction<TwoRegisterInstruction>(index).registerB
+                val enabledRegister = getInstruction<FiveRegisterInstruction>(index + 1).registerD
+
+                addInstructionsAtControlFlowLabel(
+                    index,
+                    """
+                        invoke-static { v$peerRegister, v$enabledRegister }, $EXTENSION_CLASS->isBackCallbackEnabled(${EXTENSION_BACK_CALLBACK_INTERFACE}Z)Z
+                        move-result v$enabledRegister
+                    """
+                )
+            }
+        }
+
+        BackCallbackFingerprint.method.addInstructions(
+            0,
+            """
+                invoke-static { }, $EXTENSION_CLASS->onBack()Z
+                move-result t0
+                if-eqz t0, :open_previous_page
+                return-void
+                :open_previous_page
+                nop
+            """
+        )
 
         // The glass navigation bar leaves the room around the capsule clear, so the page is laid out
         // behind the bar, down to the bottom of the screen.
