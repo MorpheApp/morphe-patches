@@ -172,6 +172,32 @@ public final class GlassPlayerControlsPatch {
     }
 
     /**
+     * @return The shape a background of the app is drawn in, such as the circle inside its ripple.
+     */
+    @Nullable
+    public static GradientDrawable findShape(@Nullable Drawable drawable) {
+        if (drawable instanceof GradientDrawable gradient) {
+            return gradient;
+        }
+        if (drawable instanceof LayerDrawable layers) {
+            for (int i = 0, count = layers.getNumberOfLayers(); i < count; i++) {
+                // The mask of a ripple is not drawn.
+                if (layers.getId(i) == android.R.id.mask) {
+                    continue;
+                }
+                GradientDrawable gradient = findShape(layers.getDrawable(i));
+                if (gradient != null) {
+                    return gradient;
+                }
+            }
+        } else if (drawable instanceof DrawableWrapper wrapper) {
+            // The bottom buttons have the circle in an inset.
+            return findShape(wrapper.getDrawable());
+        }
+        return null;
+    }
+
+    /**
      * Injection point.
      *
      * @param container The container of the quick actions of the fullscreen player, such as the like and the
@@ -1101,32 +1127,6 @@ public final class GlassPlayerControlsPatch {
             path.reset();
             path.addRoundRect(shape, radii, Path.Direction.CW);
             return true;
-        }
-
-        /**
-         * @return The shape the app background is drawn in, such as the circle inside its ripple.
-         */
-        @Nullable
-        private static GradientDrawable findShape(@Nullable Drawable drawable) {
-            if (drawable instanceof GradientDrawable gradient) {
-                return gradient;
-            }
-            if (drawable instanceof LayerDrawable layers) {
-                for (int i = 0, count = layers.getNumberOfLayers(); i < count; i++) {
-                    // The mask of a ripple is not drawn.
-                    if (layers.getId(i) == android.R.id.mask) {
-                        continue;
-                    }
-                    GradientDrawable gradient = findShape(layers.getDrawable(i));
-                    if (gradient != null) {
-                        return gradient;
-                    }
-                }
-            } else if (drawable instanceof DrawableWrapper wrapper) {
-                // The bottom buttons have the circle in an inset.
-                return findShape(wrapper.getDrawable());
-            }
-            return null;
         }
 
         /**
