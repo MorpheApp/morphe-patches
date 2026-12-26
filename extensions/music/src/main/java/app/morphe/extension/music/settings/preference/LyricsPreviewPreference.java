@@ -21,8 +21,13 @@ import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
+import java.util.Collections;
+import java.util.Set;
+import java.util.WeakHashMap;
+
 import app.morphe.extension.music.patches.lyrics.ui.LyricsBackgroundStyle;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsBackgroundStyle.PreviewBackground;
+import app.morphe.extension.music.patches.lyrics.ui.LyricsFontManager;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsSpanBuilder;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsViewSupport;
 import app.morphe.extension.shared.Utils;
@@ -39,6 +44,8 @@ import app.morphe.extension.shared.ui.Dim;
 public final class LyricsPreviewPreference extends SettingsPreviewPreference {
 
     private static final int HEIGHT_DP = 224;
+    private static final Set<LyricsPreviewPreference> OPEN_PREVIEWS =
+            Collections.newSetFromMap(new WeakHashMap<>());
 
     private final boolean fullscreen = LyricsAppearanceUi.isFullscreenRow(this);
     @Nullable
@@ -51,11 +58,18 @@ public final class LyricsPreviewPreference extends SettingsPreviewPreference {
     @Override
     protected View createView(Context context) {
         card = new PreviewCard(context);
+        OPEN_PREVIEWS.add(this);
         LyricsAppearanceUi.followPhoto(card.row, this::refresh);
         // A hidden row of a list keeps its height, so the hidden view is the one inside it.
         FrameLayout container = new FrameLayout(context);
         container.addView(card.row);
         return container;
+    }
+
+    static void refreshOpenPreviews() {
+        for (LyricsPreviewPreference pref : OPEN_PREVIEWS) {
+            pref.refresh();
+        }
     }
 
     @Override
@@ -124,17 +138,25 @@ public final class LyricsPreviewPreference extends SettingsPreviewPreference {
             final int color = LyricsBackgroundStyle.resolveTextColor(
                     LyricsBackgroundStyle.savedTextColorSlot(fullscreen),
                     LyricsBackgroundStyle.savedCustomTextColor(fullscreen), style.lightSolidBackground());
-            styleLine(activeLine, textSize, color, 0xFF);
-            styleLine(translation, textSize * LyricsSpanBuilder.TRANSLATION_RELATIVE_SIZE, color, 0xCC);
-            styleLine(nextLine, textSize, color, 0x59);
-            styleLine(backgroundVocal, backgroundTextSize, color, 0xFF);
+            Typeface mainFont = LyricsFontManager.mainTypeface();
+            Typeface subFont = LyricsFontManager.regularOrMainTypeface();
+            String mainVariation = LyricsFontManager.mainFontVariation();
+            styleLine(activeLine, textSize, color, 0xFF, mainFont, mainVariation);
+            styleLine(translation, textSize * LyricsSpanBuilder.TRANSLATION_RELATIVE_SIZE, color, 0xCC, subFont, null);
+            styleLine(nextLine, textSize, color, 0x59, mainFont, mainVariation);
+            styleLine(backgroundVocal, backgroundTextSize, color, 0xFF, mainFont, mainVariation);
             styleLine(backgroundTranslation,
-                    backgroundTextSize * LyricsSpanBuilder.TRANSLATION_RELATIVE_SIZE, color, 0xCC);
+                    backgroundTextSize * LyricsSpanBuilder.TRANSLATION_RELATIVE_SIZE, color, 0xCC, subFont, null);
         }
 
-        private static void styleLine(TextView line, float textSize, int color, int alpha) {
+        private static void styleLine(TextView line, float textSize, int color, int alpha,
+                                      @Nullable Typeface typeface, @Nullable String fontVariation) {
             line.setTextSize(TypedValue.COMPLEX_UNIT_SP, textSize);
             line.setTextColor(Utils.withAlpha(color, alpha));
+            if (typeface != null) {
+                line.setTypeface(typeface);
+            }
+            line.setFontVariationSettings(fontVariation);
         }
     }
 }
