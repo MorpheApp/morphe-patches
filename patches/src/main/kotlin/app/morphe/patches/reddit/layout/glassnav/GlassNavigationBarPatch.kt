@@ -255,10 +255,34 @@ val glassNavigationBarPatch = patch(
             )
         }
 
+        // Use the screen being composed, since both screens can be drawn during a transition.
+        val content = if (is_2026_47_0_or_greater) {
+            NavScreenContentFingerprint
+        } else {
+            NavScreenContentLegacyFingerprint
+        }
+        val screenMatch = content.instructionMatches[if (is_2026_47_0_or_greater) 0 else 1]
+        val screenRegister = screenMatch.instruction.registersUsed.first()
+        val padding = content.instructionMatches[if (is_2026_47_0_or_greater) 3 else 4]
+        val paddingRegister = padding.getInstruction<TwoRegisterInstruction>().registerA
+        content.method.addInstructions(
+            padding.index + 1,
+            """
+                invoke-static { v$screenRegister, v$paddingRegister }, $EXTENSION_CLASS->padContentForBottomNav(Ljava/lang/Object;Z)Z
+                move-result v$paddingRegister
+            """
+        )
+
+        CustomFeedsListFingerprint.let {
+            val layoutManager = it.instructionMatches.first()
+            val list = layoutManager.instruction.registersUsed.first()
+            it.method.addInstruction(
+                layoutManager.index + 1,
+                "invoke-static { v$list }, $EXTENSION_CLASS->setCustomFeedsListPadding(Landroid/view/ViewGroup;)V"
+            )
+        }
+
         if (is_2026_47_0_or_greater) {
-            // Leave the content padding of each screen to Reddit. Screens that end their
-            // content above the navigation bar would otherwise draw lists and sliders
-            // behind the floating bar.
             NavScreenContentStateConstructorFingerprint.method.addInstructions(
                 0,
                 """
@@ -276,18 +300,10 @@ val glassNavigationBarPatch = patch(
                 """
             )
 
-            // The state of the screen being composed. During a transition between screens,
-            // the app builds the state of both screens.
-            NavScreenContentFingerprint.let {
-                val checkCastMatch = it.instructionMatches.first()
-                val screenRegister = checkCastMatch.instruction.registersUsed[0]
-
-                it.method.addInstruction(
-                    checkCastMatch.index + 1,
-                    "invoke-static { v$screenRegister }, " +
-                            "$EXTENSION_CLASS->setComposingScreen(Ljava/lang/Object;)V"
-                )
-            }
+            content.method.addInstruction(
+                screenMatch.index + 1,
+                "invoke-static { v$screenRegister }, $EXTENSION_CLASS->setComposingScreen(Ljava/lang/Object;)V"
+            )
         }
 
         BottomNavBarPlacementFingerprint.let {

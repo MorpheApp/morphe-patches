@@ -22,6 +22,7 @@ import android.graphics.Color;
 import android.graphics.Path;
 import android.os.Build;
 import android.view.View;
+import android.view.ViewGroup;
 
 import androidx.annotation.ChecksSdkIntAtLeast;
 import androidx.annotation.ColorInt;
@@ -619,6 +620,41 @@ public final class GlassNavigationBarPatch {
         return FROSTED_ENABLED
                 ? modifier.patch_drawWithContent(GlassNavigationBarBlur.ContentDraw.INSTANCE)
                 : modifier;
+    }
+
+    /** Keep Reddit's padding on static screens so the floating bar cannot cover their controls. */
+    public static boolean padContentForBottomNav(Object screen, boolean original) {
+        if (!original || !GLASS_ENABLED) return original;
+
+        try {
+            return switch (screen.getClass().getName()) {
+                case "com.reddit.communitiestab.compose.CommunitiesTabScreen",
+                     "com.reddit.communitiestab.CommunitiesTabScreen",
+                     "com.reddit.screen.customfeed.customfeed.CustomFeedComposeScreen",
+                     "com.reddit.screen.customfeed.customfeed.CustomFeedScreen",
+                     "com.reddit.feeds.custom.impl.screen.CustomFeedPostsScreen",
+                     "com.reddit.screen.customfeed.host.MyCustomFeedsHostScreen",
+                     "com.reddit.screen.customfeed.mine.MyCustomFeedsScreen" -> !isBarPillActive();
+                default -> original;
+            };
+        } catch (Exception ex) {
+            Logger.printException(() -> "padContentForBottomNav failure", ex);
+            return original;
+        }
+    }
+
+    /** Let rows scroll behind the bar while keeping the last custom feed reachable. */
+    public static void setCustomFeedsListPadding(ViewGroup list) {
+        try {
+            if (!isBarPillActive()) return;
+
+            final int bottom = Math.round(getBarRowHeightPx(getDensity()) + getLift());
+            list.setClipToPadding(false);
+            list.setPadding(list.getPaddingLeft(), list.getPaddingTop(), list.getPaddingRight(),
+                    list.getPaddingBottom() + bottom);
+        } catch (Exception ex) {
+            Logger.printException(() -> "setCustomFeedsListPadding failure", ex);
+        }
     }
 
     /**

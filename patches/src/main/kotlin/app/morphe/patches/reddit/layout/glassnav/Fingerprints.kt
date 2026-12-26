@@ -246,7 +246,32 @@ internal object NavScreenContentFingerprint : Fingerprint(
     returnType = "V",
     filters = listOf(
         checkCast("Lcom/reddit/screen/BaseScreen;"),
+        string("bottomNavAccessibilityFeatures"),
+        methodCall(definingClass = "Lcom/reddit/screen/BaseScreen;", parameters = emptyList(), returnType = "L"),
+        // padContentForBottomNav, before Reddit applies its accessibility override.
+        fieldAccess(opcode = Opcode.IGET_BOOLEAN),
         newInstance({ NavScreenContentStateToStringFingerprint.originalClassDef.type })
+    )
+)
+
+/** Before 2026.47.0 the host reads the visibility and padding flags separately and pads the screen itself. */
+internal object NavScreenContentLegacyFingerprint : Fingerprint(
+    returnType = "V",
+    filters = listOf(
+        string("bottomNavAccessibilityFeatures"),
+        checkCast("Lcom/reddit/screen/BaseScreen;"),
+        fieldAccess(opcode = Opcode.IGET_BOOLEAN),
+        methodCall(definingClass = "Lcom/reddit/screen/BaseScreen;", parameters = emptyList(), returnType = "L"),
+        fieldAccess(opcode = Opcode.IGET_BOOLEAN),
+        literal(50f)
+    )
+)
+
+internal object CustomFeedsListFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/screen/customfeed/mine/MyCustomFeedsScreen;",
+    returnType = "Landroid/view/View;",
+    filters = listOf(
+        methodCall(definingClass = "Landroidx/recyclerview/widget/RecyclerView;", name = "setLayoutManager")
     )
 )
 
