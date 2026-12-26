@@ -133,16 +133,19 @@ public final class PauseWhenMutedPatch {
      */
     private static void onVolumeChanged(AudioManager manager) {
         try {
-            MediaController controller = MediaSessionPatch.getController();
-            if (controller == null) return;
-
+            // Kept up to date even without a session, as the volume can change before the first song.
             boolean nowMuted = isMuted(manager);
             if (nowMuted == muted) return;
             muted = nowMuted;
 
+            MediaController controller = MediaSessionPatch.getController();
+            if (controller == null) return;
+
             // The media volume of the phone does not reach remote playback, such as a speaker.
             MediaController.PlaybackInfo info = controller.getPlaybackInfo();
-            if (info.getPlaybackType() == MediaController.PlaybackInfo.PLAYBACK_TYPE_REMOTE) return;
+            // Older Android versions can return null.
+            // noinspection ConstantValue
+            if (info != null && info.getPlaybackType() == MediaController.PlaybackInfo.PLAYBACK_TYPE_REMOTE) return;
 
             PlaybackState state = controller.getPlaybackState();
             int playbackState = state == null ? PlaybackState.STATE_NONE : state.getState();

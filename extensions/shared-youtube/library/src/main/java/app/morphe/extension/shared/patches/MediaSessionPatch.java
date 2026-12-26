@@ -103,7 +103,7 @@ public final class MediaSessionPatch {
             action.accept(controller);
             return true;
         } catch (Exception ex) {
-            Logger.printException(() -> "Could not control the media session", ex);
+            Logger.printException(() -> "control failure", ex);
             return false;
         }
     }
