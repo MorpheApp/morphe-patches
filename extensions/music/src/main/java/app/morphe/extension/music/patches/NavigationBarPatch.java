@@ -164,6 +164,14 @@ public class NavigationBarPatch {
     private static WeakReference<ImageView> subscriptionsIcon = new WeakReference<>(null);
 
     /**
+     * Icon of the selected Downloads button. The app has no filled icon for it.
+     */
+    private static final int DOWNLOADS_SELECTED_ICON_ID =
+            ResourceUtils.getIdentifier(ResourceType.DRAWABLE, "morphe_music_downloads_selected");
+
+    private static WeakReference<ImageView> downloadsIcon = new WeakReference<>(null);
+
+    /**
      * Name of the app string used as the label of the Settings buttons.
      */
     private static final String SETTINGS_LABEL_STRING_NAME = "settings";
@@ -346,13 +354,61 @@ public class NavigationBarPatch {
 
     /**
      * Injection point.
+     * Called for every navigation button, after {@link #setLastAppNavigationEnum(Enum)}.
+     */
+    public static void setNavigationDownloadsButton(View view) {
+        if (!YTIconType.OFFLINE_DOWNLOAD.name().equals(lastYTNavigationEnumName)) return;
+
+        downloadsIcon = new WeakReference<>(view.findViewById(BUTTON_ICON_ID));
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param browseId ID of a page, which is also the pivot identifier if the page has a navigation button.
+     * @return If the page is the Downloads page, and it has a navigation button.
+     */
+    public static boolean isDownloadsButtonPage(String browseId) {
+        return Settings.SHOW_NAVIGATION_BAR_DOWNLOADS_BUTTON.get() && DOWNLOADS_BUTTON_BROWSE_ID.equals(browseId);
+    }
+
+    /**
+     * If the page that is opened next is for the Library button.
+     */
+    private static boolean openPageOfLibraryButton;
+
+    /**
+     * Injection point.
+     * Called when a navigation button opens a page, before {@link #openLibrary(String, boolean)}.
+     */
+    public static void openPageOfTab(String browseId) {
+        openPageOfLibraryButton = LIBRARY_BUTTON_BROWSE_ID.equals(browseId);
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param browseId ID of the page that is opened.
+     * @param original If the app opens the library instead of the page.
+     */
+    public static boolean openLibrary(String browseId, boolean original) {
+        final boolean isLibraryButton = openPageOfLibraryButton;
+        openPageOfLibraryButton = false;
+
+        // Without a connection the library cannot be shown, and the app opens the Downloads page.
+        return original || (isLibraryButton && isDownloadsButtonPage(browseId) && Utils.isNetworkConnected());
+    }
+
+    /**
+     * Injection point.
      * Called for the icon of every navigation button when the app shows which button is selected.
      */
     public static void setNavigationButtonSelected(View icon, boolean selected) {
-        if (icon != subscriptionsIcon.get()) return;
+        final boolean isSubscriptions = icon == subscriptionsIcon.get();
+        if (!isSubscriptions && icon != downloadsIcon.get()) return;
 
         icon.setSelected(selected);
-        if (selected) NewEntriesDot.update();
+        if (isSubscriptions && selected) NewEntriesDot.update();
     }
 
     /**
@@ -362,7 +418,9 @@ public class NavigationBarPatch {
      * @param iconId The icon of the app.
      */
     public static int getNavigationButtonIcon(ImageView icon, int iconId) {
-        return icon == subscriptionsIcon.get() ? SUBSCRIPTIONS_ICON_ID : iconId;
+        if (icon == subscriptionsIcon.get()) return SUBSCRIPTIONS_ICON_ID;
+        if (icon == downloadsIcon.get() && icon.isSelected()) return DOWNLOADS_SELECTED_ICON_ID;
+        return iconId;
     }
 
     /**

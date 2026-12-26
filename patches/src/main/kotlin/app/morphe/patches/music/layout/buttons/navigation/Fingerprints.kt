@@ -309,6 +309,73 @@ internal object BackCallbackFingerprint : Fingerprint(
 )
 
 /**
+ * Checks if a page is part of the library, and if it always opens in the Library tab, such as the Downloads page.
+ * The other pages of the library do so only if the Library tab is open. 9.30+
+ */
+internal object LibraryTabPageFingerprint : Fingerprint(
+    returnType = "Z",
+    parameters = listOf("Ljava/lang/String;"),
+    filters = listOf(
+        methodCall(name = "contains", parameters = listOf("Ljava/lang/Object;"), returnType = "Z"),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+        methodCall(name = "contains", parameters = listOf("Ljava/lang/Object;"), returnType = "Z"),
+        string("FEmusic_library_landing")
+    )
+)
+
+/**
+ * Opens a page. Checks if the page is part of the library to find its tab, and again to find the navigation
+ * button to select. All pages of the library open in the Library tab. Before 9.30
+ */
+internal object LibraryTabPageLegacyFingerprint : Fingerprint(
+    returnType = "V",
+    filters = listOf(
+        string("FEmusic_moods_and_genres_category"),
+        methodCall(name = "contains", parameters = listOf("Ljava/lang/Object;"), returnType = "Z"),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+        string("FEmusic_immersive_preview"),
+        methodCall(name = "contains", parameters = listOf("Ljava/lang/Object;"), returnType = "Z"),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately())
+    )
+)
+
+/**
+ * Opens a page. Opens the library if the page is the old liked page.
+ */
+internal object OpenPageFingerprint : Fingerprint(
+    returnType = "V",
+    filters = listOf(
+        string("FEmusic_liked"),
+        methodCall(smali = "Ljava/lang/String;->equals(Ljava/lang/Object;)Z"),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+        string("avatar_menu_activate_switch_account"),
+        string("FEmusic_moods_and_genres_category")
+    )
+)
+
+/**
+ * Opens the tab of a tapped navigation button. If the tab is open it scrolls to the top, if it was open before
+ * its last page is shown again, and otherwise the page of the button is opened.
+ */
+internal object OpenTabFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("Ljava/lang/String;", "L"),
+    filters = listOf(
+        // If the tab is open.
+        methodCall(smali = "Ljava/lang/String;->equals(Ljava/lang/Object;)Z"),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+        // The last page of the tab.
+        fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = "this", type = "Ljava/lang/String;"),
+        methodCall(opcode = Opcode.INVOKE_VIRTUAL, parameters = listOf("Ljava/lang/String;"), returnType = "L"),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        // The tab has no last page, and the page of the button is opened.
+        string("FEmusic_search"),
+        string("hide_search_back_action")
+    )
+)
+
+/**
  * Sets the icon of every navigation button, the filled icon for the selected one. The app shows which button
  * is selected only with its icon, and the tab layout selects a tab only when it is tapped,
  * so no tab is selected after the app starts.
