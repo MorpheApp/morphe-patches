@@ -446,8 +446,7 @@ public final class AppleMusicPlayerPatch {
         }
 
         /**
-         * The artwork briefly matches the size of the play button as the miniplayer expands.
-         * Only hide the pager thumbnails, including pages that could show through the faded edge.
+         * The original thumbnails can show through the faded edge of the artwork when a swipe starts.
          */
         private void hidePagerImages() {
             for (ImageView image : pagerImages) {
