@@ -24,6 +24,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.youtube.patches.VideoInformation;
+import app.morphe.extension.youtube.patches.captions.CaptionChannelMemory.Choice;
 import app.morphe.extension.youtube.patches.captions.CaptionVisibility.ManualVisibility;
 import app.morphe.extension.youtube.settings.Settings;
 
@@ -177,7 +178,7 @@ public class PreferredCaptionLanguagePatch {
 
     static ManualVisibility manualVisibility(SubtitleManagerInterface manager) {
         Selection choice = manualChoice(manager);
-        return choice == null ? ManualVisibility.UNSET : choice.visibility;
+        return choice == null ? AutoCaptionsPatch.channelVisibility(manager) : choice.visibility;
     }
 
     static boolean hasUserSelectedTrack(@Nullable SubtitleManagerInterface manager) {
@@ -213,6 +214,10 @@ public class PreferredCaptionLanguagePatch {
                 final boolean explicit = (preferred && enabled) || hasUserSelectedTrack(manager);
                 selections.put(scope(manager), new Selection(owner, explicit,
                         enabled ? ManualVisibility.ON : ManualVisibility.OFF, isVideoId(video) ? video : null));
+            }
+            if (CaptionChannelMemory.isVisibilityMemoryEnabled() && isVideoId(video)
+                    && AutoCaptionsPatch.isRegularForeground(manager)) {
+                CaptionChannelMemory.set(Choice.VISIBILITY, VideoInformation.getChannelId(), enabled);
             }
             if (!enabled) {
                 CaptionTracks.onSelectionCleared(manager);
@@ -570,7 +575,7 @@ public class PreferredCaptionLanguagePatch {
     }
 
     @Nullable
-    private static String trackVideo(@Nullable CaptionTrackInterface track) {
+    static String trackVideo(@Nullable CaptionTrackInterface track) {
         if (track == null) return null;
         String id = track.patch_getCaptionTrackVideoId();
         return isVideoId(id) ? id : CaptionOriginalLanguage.videoId(track);

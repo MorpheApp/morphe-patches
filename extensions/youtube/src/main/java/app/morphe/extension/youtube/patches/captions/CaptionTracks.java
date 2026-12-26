@@ -32,6 +32,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.utils.AuthUtils;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.youtube.patches.VideoInformation;
+import app.morphe.extension.youtube.patches.captions.CaptionChannelMemory.Choice;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.VideoState;
 
@@ -388,7 +389,7 @@ public final class CaptionTracks {
             var policy = planned != null ? planned : track.automatic
                     ? StableCaptionBlockPolicy.parseSource(document) : StableCaptionBlockPolicy.parseManual(document);
             if (policy == null) return null;
-            if (!track.translated && dualEnabled()) {
+            if (!track.translated && dualEnabled(track.video)) {
                 // Parsing can precede selection. Matching explicit targets normally produce
                 // one provider role. Only warm that key here. intervals() always uses the
                 // installed delivery, including a manual override or an uploaded companion.
@@ -415,7 +416,11 @@ public final class CaptionTracks {
     }
 
     private static boolean dualEnabled() {
-        return hasSecondaryLanguage() && Settings.DUAL_CAPTIONS_ENABLED.get();
+        return dualEnabled(VideoInformation.getVideoId());
+    }
+
+    private static boolean dualEnabled(@Nullable String videoId) {
+        return hasSecondaryLanguage() && CaptionChannelMemory.isBilingualEnabledForVideo(videoId);
     }
 
     private static boolean ownsRendition(@Nullable PreferredCaptionLanguagePatch.NativeRendition selection) {
@@ -553,7 +558,8 @@ public final class CaptionTracks {
     @Nullable
     private static String secondaryLanguage(@Nullable String videoId, String preference,
                                             @Nullable PreferredCaptionLanguagePatch.SubtitleManagerInterface manager) {
-        if (!Settings.DUAL_CAPTIONS_ENABLED.get() || !CaptionLanguage.hasSecondaryPreference(preference)) return null;
+        if (!CaptionChannelMemory.isBilingualEnabledForVideo(videoId)
+                || !CaptionLanguage.hasSecondaryPreference(preference)) return null;
         if (CaptionLanguage.isVideoLanguage(preference)) return CaptionOriginalLanguage.forSecondaryCaption(videoId, manager);
         // Preserve the actual tag until after native lookup. Providers support a smaller language set.
         return CaptionLanguage.isAppLanguage(preference) ? Requester.getAppLocale().stripExtensions().toLanguageTag() : preference;
@@ -569,7 +575,19 @@ public final class CaptionTracks {
         synchronized (CaptionTracks.class) {
             owner = installedSelection == null ? null : installedSelection.owner;
             if (!enabled) rememberPrimary();
-            Settings.DUAL_CAPTIONS_ENABLED.save(enabled);
+            if (CaptionChannelMemory.isBilingualMemoryEnabled()) {
+                // Save the choice only for the channel of the video in front, and keep the default
+                // of other channels. Shorts and unknown channels have no saved choice, so change
+                // the default for them, otherwise the switch would do nothing.
+                if (VideoInformation.isShortsPlayerInFront()
+                        || !CaptionChannelMemory.set(Choice.BILINGUAL, VideoInformation.getChannelId(), enabled)) {
+                    Settings.DUAL_CAPTIONS_ENABLED.save(enabled);
+                }
+            } else {
+                Settings.DUAL_CAPTIONS_ENABLED.save(enabled);
+                // Turning on channel memory again must not restore choices older than this one.
+                CaptionChannelMemory.clear(Choice.BILINGUAL);
+            }
             previous = acceptedSource;
             // Revoke external work before native reselection, which may be delayed or reentrant.
             if (!enabled && installedSelection != null) {
@@ -688,7 +706,7 @@ public final class CaptionTracks {
                 var committed = manager.patch_getSelectedCaptionTrack();
                 if (!video.equals(CaptionOriginalLanguage.videoId(committed)) || waiting != waitingForForeground) return;
                 waitingForForeground = null;
-                if (!dualEnabled()) {
+                if (!dualEnabled(video)) {
                     // Keep the handler for a later menu action. The native source is already loading.
                     select(handler, committed);
                     return;

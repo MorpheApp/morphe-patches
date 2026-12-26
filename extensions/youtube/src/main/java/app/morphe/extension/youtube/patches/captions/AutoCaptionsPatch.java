@@ -11,6 +11,7 @@
 
 package app.morphe.extension.youtube.patches.captions;
 
+import static app.morphe.extension.shared.patches.BaseVideoInformation.isVideoId;
 import static app.morphe.extension.youtube.patches.captions.CaptionVisibility.SELECTION_REASON_TRACKS_LOADED;
 
 import android.os.SystemClock;
@@ -23,6 +24,7 @@ import java.util.concurrent.atomic.AtomicLong;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ui.ViewParents;
 import app.morphe.extension.youtube.patches.VideoInformation;
+import app.morphe.extension.youtube.patches.captions.CaptionChannelMemory.Choice;
 import app.morphe.extension.youtube.patches.captions.CaptionVisibility.AutoCaptionsStyle;
 import app.morphe.extension.youtube.patches.captions.CaptionVisibility.ManualVisibility;
 import app.morphe.extension.youtube.patches.captions.PreferredCaptionLanguagePatch.SubtitleManagerInterface;
@@ -116,6 +118,35 @@ public class AutoCaptionsPatch {
     static CaptionScope captionScope(SubtitleManagerInterface manager) {
         if (!hasCaptionScope(manager)) return shortsInFront() ? CaptionScope.SHORTS : CaptionScope.REGULAR;
         return captionScope(captionPlayer(manager));
+    }
+
+    /**
+     * @return If the manager belongs to the regular player, and that player is in front.
+     */
+    static boolean isRegularForeground(SubtitleManagerInterface manager) {
+        if (!hasCaptionScope(manager)) return !shortsInFront();
+        VideoInformation.PlaybackController controller = captionPlayer(manager);
+        return controller != null && VideoInformation.isForegroundCaptionPlayer(controller)
+                && captionScope(controller) == CaptionScope.REGULAR;
+    }
+
+    /**
+     * @return The saved choice of the channel of the regular video in front.
+     */
+    static ManualVisibility channelVisibility(SubtitleManagerInterface manager) {
+        if (!CaptionChannelMemory.isVisibilityMemoryEnabled() || !isRegularForeground(manager)) {
+            return ManualVisibility.UNSET;
+        }
+        // The channel ID belongs to the video in front. During autoplay transitions, and before
+        // 21.30 without a caption scope, the manager can still be loading another video.
+        String video = VideoInformation.getVideoId();
+        String trackVideo = PreferredCaptionLanguagePatch.trackVideo(manager.patch_getSelectedCaptionTrack());
+        if (!isVideoId(video) || (trackVideo != null && !trackVideo.equals(video))) {
+            return ManualVisibility.UNSET;
+        }
+        Boolean saved = CaptionChannelMemory.get(Choice.VISIBILITY, VideoInformation.getChannelId());
+        if (saved == null) return ManualVisibility.UNSET;
+        return saved ? ManualVisibility.ON : ManualVisibility.OFF;
     }
 
     private static CaptionScope captionScope(@Nullable VideoInformation.PlaybackController controller) {

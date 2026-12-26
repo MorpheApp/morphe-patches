@@ -932,6 +932,16 @@ To access Settings, enable the Settings button via:
     <string name="morphe_auto_captions_style_entry_4">Show when muted</string>
     <string name="morphe_caption_known_audio_languages_title">Known languages</string>
     <string name="morphe_caption_known_audio_languages_summary">Hide automatic captions for languages you understand</string>
+    <string name="morphe_caption_channel_memory_title">Remember captions by channel</string>
+    <string name="morphe_caption_channel_memory_summary">Remembers your manual captions on or off choice for each channel in regular videos. Channels without a saved choice use their automatic setting.</string>
+    <string name="morphe_caption_channel_memory_reset_title">Reset channel caption choices</string>
+    <string name="morphe_caption_channel_memory_reset_summary">Forget saved caption choices for the current channel or all channels</string>
+    <string name="morphe_caption_channel_memory_reset_message">Forget the saved caption choice for the current channel so it follows automatic settings again, or forget choices for all channels?</string>
+    <string name="morphe_caption_channel_memory_current_channel">Current channel</string>
+    <string name="morphe_caption_channel_memory_all_channels">All channels</string>
+    <string name="morphe_caption_channel_memory_reset_current_done">Current channel caption choice cleared</string>
+    <string name="morphe_caption_channel_memory_reset_empty">No channel caption choices saved</string>
+    <string name="morphe_caption_channel_memory_reset_done">Channel caption choices cleared</string>
     <string name="morphe_caption_regular_videos">Regular videos</string>
     <string name="morphe_shorts_auto_captions_style_entry_inherit">Same as regular videos</string>
     <string name="morphe_caption_link_shorts">Use the same setting for Shorts</string>
@@ -983,7 +993,7 @@ To access Settings, enable the Settings button via:
     <string name="morphe_captions_about_automatic_visibility_title">Automatic visibility</string>
     <string name="morphe_captions_about_automatic_visibility_summary">"Default follows YouTube. To choose a different mode for Shorts, open Automatic captions and turn off \"Use the same setting for Shorts\". Choose a mode on each tab, then tap Save.
 
-The CC button changes visibility for the current video. The next video uses its automatic setting."</string>
+The CC button changes visibility for the current video. With Remember captions by channel on, regular video choices are saved for that channel and override its automatic setting. Channels without a saved choice use their automatic setting. Changing the regular video mode or using Reset channel caption choices clears saved channel choices."</string>
     <string name="morphe_captions_about_languages_title">Language preferences</string>
     <string name="morphe_captions_about_languages_summary">"Arrange Preferred languages in priority order. The first available choice is used. App language follows your current app language; Original video language follows the video rather than a fixed language.
 
@@ -994,6 +1004,8 @@ Use Auto-translate menu to arrange favorites and choose whether recent or additi
     <string name="morphe_captions_about_bilingual_summary">"Choose a Secondary language. If Bilingual captions is already on in the player menu, this can activate translation after restart.
 
 Uploaded tracks keep their timing and styles. If a track is unavailable or slow to load, either language may be translated by Google or Microsoft. This sends caption text to the service.
+
+With Remember bilingual captions by channel on, the Bilingual captions switch in the player menu is saved for each channel. Channels without a saved choice use the default switch.
 
 Status messages let you know when the second language is being prepared or is unavailable"</string>
     <string name="morphe_captions_about_stable_title">Stable caption blocks</string>
@@ -1195,6 +1207,14 @@ A transcript must be available. SRT and WebVTT use its available timestamps; exp
     <string name="morphe_dual_captions_enabled_title">Bilingual captions</string>
     <string name="morphe_secondary_caption_language_title">Secondary language</string>
     <string name="morphe_secondary_caption_language_summary">Choosing a language can activate translation if Bilingual captions is on. Uploaded tracks keep their timing and styles. For provider translation, caption text is sent to Google or Microsoft</string>
+    <string name="morphe_bilingual_caption_channel_memory_title">Remember bilingual captions by channel</string>
+    <string name="morphe_bilingual_caption_channel_memory_summary">Remembers the Bilingual captions switch for each channel in regular videos. Channels without a saved choice, and Shorts, use the default switch.</string>
+    <string name="morphe_bilingual_caption_channel_memory_reset_title">Reset channel bilingual choices</string>
+    <string name="morphe_bilingual_caption_channel_memory_reset_summary">Forget saved bilingual caption choices for the current channel or all channels</string>
+    <string name="morphe_bilingual_caption_channel_memory_reset_message">Forget the saved bilingual caption choice for the current channel so it follows the default switch again, or forget choices for all channels?</string>
+    <string name="morphe_bilingual_caption_channel_memory_reset_current_done">Current channel bilingual choice cleared</string>
+    <string name="morphe_bilingual_caption_channel_memory_reset_empty">No channel bilingual choices saved</string>
+    <string name="morphe_bilingual_caption_channel_memory_reset_done">Channel bilingual choices cleared</string>
     <string name="morphe_stable_caption_blocks_title">Stable caption blocks</string>
     <string name="morphe_stable_caption_blocks_ai_hint">Group auto-generated subtitles into blocks to reduce word-by-word changes</string>
     <string name="morphe_stable_caption_blocks_summary">Show automatic captions in blocks when timing and space allow</string>

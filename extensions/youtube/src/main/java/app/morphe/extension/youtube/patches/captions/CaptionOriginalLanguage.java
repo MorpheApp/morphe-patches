@@ -73,11 +73,11 @@ public final class CaptionOriginalLanguage {
             String effectiveLanguage = forVideo(videoId);
             Logger.printDebug(() -> "Original caption language evidence=" + evidence + " effective=" + effectiveLanguage);
         }
-        if (changed && originalSecondary && Settings.DUAL_CAPTIONS_ENABLED.get()) {
+        if (changed && originalSecondary && CaptionChannelMemory.isBilingualEnabledForVideo(videoId)) {
             var owner = CaptionTracks.selectionForVideo(videoId);
             if (owner == null) return formats;
             Utils.runOnMainThread(() -> {
-                if (Settings.DUAL_CAPTIONS_ENABLED.get()
+                if (CaptionChannelMemory.isBilingualEnabledForVideo(videoId)
                         && CaptionLanguage.isVideoLanguage(Settings.SECONDARY_CAPTION_LANGUAGE.get())) {
                     CaptionTracks.refreshCaptionSelection(owner);
                 }
