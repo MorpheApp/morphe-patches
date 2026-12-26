@@ -12,17 +12,25 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_51_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_23_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_28_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
+import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.insertLiteralOverride
+import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction21t
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/youtube/patches/FixLithoLayoutLoopPatch;"
+
+private const val EXTENSION_LIST_INTERFACE =
+    $$"Lapp/morphe/extension/youtube/patches/FixLithoLayoutLoopPatch$LithoList;"
 
 /**
  * Some A/B tests of the Litho configuration make the layouts run on the wrong thread, move between threads,
@@ -103,6 +111,76 @@ val fixLithoLayoutLoopPatch = patch(
                     castIndex + 1,
                     "if-eqz v$heightRegister, :no_height",
                     ExternalLabel("no_height", noHeightTarget)
+                )
+            }
+        }
+
+        // Removing the view of a list waits on the main thread for the lock of the list, to release its items.
+        // A layout thread can hold the lock for seconds to measure the items, such as the Shorts shelf of
+        // the history on a slow device, and the app is frozen until then if the page is closed meanwhile.
+        // Only the release of the items needs the lock, so it's done once the list is measured.
+        RecyclerBinderUnmountFingerprint.let {
+            val itemsField = it.instructionMatches[1].fieldReference
+            val itemType = it.instructionMatches[2].getInstruction<ReferenceInstruction>().reference
+            val keepStateField = it.instructionMatches[3].fieldReference
+            val releaseItemMethod = it.instructionMatches[4].methodReference
+            val viewField = it.instructionMatches.last().fieldReference
+
+            it.classDef.apply {
+                addPatchInterface(
+                    EXTENSION_LIST_INTERFACE,
+                    "patch_isMeasuring",
+                    """
+                        iget-object v0, p0, ${RecyclerBinderMeasureFingerprint.instructionMatches.first().fieldReference}
+                        invoke-virtual { v0 }, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
+                        move-result v0
+                        return v0
+                    """
+                )
+                addPatchInterface(EXTENSION_LIST_INTERFACE, "patch_getView", viewField)
+                addPatchInterface(
+                    EXTENSION_LIST_INTERFACE,
+                    "patch_releaseItems",
+                    """
+                        iget-object v0, p0, $itemsField
+                        invoke-interface { v0 }, Ljava/util/List;->size()I
+                        move-result v1
+                        iget-boolean v2, p0, $keepStateField
+                        :next_item
+                        add-int/lit8 v1, v1, -0x1
+                        if-ltz v1, :released
+                        invoke-interface { v0, v1 }, Ljava/util/List;->get(I)Ljava/lang/Object;
+                        move-result-object v3
+                        check-cast v3, $itemType
+                        invoke-virtual { v3, v2 }, $releaseItemMethod
+                        goto :next_item
+                        :released
+                        return-void
+                    """
+                )
+            }
+
+            it.method.apply {
+                val itemsIndex = it.instructionMatches[1].index
+                val itemsRegister = getInstruction<TwoRegisterInstruction>(itemsIndex).registerA
+                val lockIndex = it.instructionMatches.first().index
+                val lockRegister = getInstruction<OneRegisterInstruction>(lockIndex).registerA
+
+                // The extension locks the list instead, if it releases the items now.
+                findInstructionIndicesReversedOrThrow(Opcode.MONITOR_EXIT).forEach { index ->
+                    if (getInstruction<OneRegisterInstruction>(index).registerA == lockRegister) {
+                        replaceInstruction(index, "nop")
+                    }
+                }
+                replaceInstruction(lockIndex, "nop")
+
+                // The app then has no items left to release.
+                addInstructions(
+                    itemsIndex + 1,
+                    """
+                        invoke-static { p0 }, $EXTENSION_CLASS->releaseItems($EXTENSION_LIST_INTERFACE)Ljava/util/List;
+                        move-result-object v$itemsRegister
+                    """
                 )
             }
         }

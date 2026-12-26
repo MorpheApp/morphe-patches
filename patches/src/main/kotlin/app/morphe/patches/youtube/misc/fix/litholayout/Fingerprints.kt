@@ -8,6 +8,7 @@
 package app.morphe.patches.youtube.misc.fix.litholayout
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.checkCast
 import app.morphe.patcher.fieldAccess
@@ -100,6 +101,65 @@ internal object ItemMeasureListenerFingerprint : Fingerprint(
             location = MatchAfterWithin(5)
         ),
         checkCast("Ljava/lang/Integer;", location = MatchAfterWithin(5))
+    )
+)
+
+/**
+ * Measures the list, on a layout thread or the main thread. The list is locked until all of its items that are
+ * needed are measured, which are all the items if the height of the list follows its tallest item.
+ */
+internal object RecyclerBinderMeasureFingerprint : Fingerprint(
+    classFingerprint = RecyclerBinderFingerprint,
+    returnType = "V",
+    strings = listOf(
+        "Can't use Unspecified width on a vertical scrolling Recycler if dynamic measurement is not allowed"
+    ),
+    filters = listOf(
+        // If the list is being measured.
+        fieldAccess(opcode = Opcode.IGET_OBJECT, type = "Ljava/util/concurrent/atomic/AtomicBoolean;"),
+        methodCall(
+            smali = "Ljava/util/concurrent/atomic/AtomicBoolean;->set(Z)V",
+            location = MatchAfterImmediately()
+        ),
+        opcode(Opcode.MONITOR_ENTER, location = MatchAfterImmediately())
+    )
+)
+
+/**
+ * Called on the main thread when the view of the list is removed, and releases the items of the list.
+ */
+internal object RecyclerBinderUnmountFingerprint : Fingerprint(
+    classFingerprint = RecyclerBinderFingerprint,
+    returnType = "V",
+    parameters = listOf("Landroid/support/v7/widget/RecyclerView;"),
+    strings = listOf("SectionsRecyclerView has not been set yet."),
+    filters = listOf(
+        opcode(Opcode.MONITOR_ENTER),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = "Ljava/util/List;",
+            location = MatchAfterImmediately()
+        ),
+        checkCast("L", location = MatchAfterWithin(10)),
+        fieldAccess(
+            opcode = Opcode.IGET_BOOLEAN,
+            definingClass = "this",
+            location = MatchAfterImmediately()
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            returnType = "V",
+            parameters = listOf("Z"),
+            location = MatchAfterImmediately()
+        ),
+        opcode(Opcode.MONITOR_EXIT, location = MatchAfterWithin(5)),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = "Landroid/support/v7/widget/RecyclerView;",
+            location = MatchAfterImmediately()
+        )
     )
 )
 
