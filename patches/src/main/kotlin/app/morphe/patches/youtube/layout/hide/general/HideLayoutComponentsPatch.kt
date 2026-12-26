@@ -28,6 +28,7 @@ import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.numberOfParameterRegistersLogical
+import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.layout.comments.hookCommentsInfoButton
@@ -108,6 +109,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import com.android.tools.smali.dexlib2.immutable.ImmutableField
 import app.morphe.patches.shared.misc.litho.filter.EXTENSION_CLASS as LITHO_FILTER_EXTENSION_CLASS
 
 private const val LAYOUT_COMPONENTS_FILTER =
@@ -1877,6 +1879,50 @@ val hideLayoutComponentsPatch = patch(
                     nop
                 """
             )
+        }
+
+        // endregion
+
+        // region fix blank live chat
+
+        // The app drops the response of a chat that is paused, such as when the player goes to fullscreen
+        // or the app is left. A resumed chat is requested with the continuations of its last response.
+        // If the first response was dropped there are none, and the chat stays blank with the chat filter
+        // the server chose, until another chat filter is selected. Request the chat again in this case.
+        LiveChatControllerRequestFingerprint.let {
+            val request = it.instructionMatches[3]
+            val controllerField = it.instructionMatches[2].fieldReference
+            val awaitsFirstResponseField = it.instructionMatches.last().fieldReference
+            val continuationField = ImmutableField(
+                it.classDef.type,
+                "patch_continuation",
+                request.methodReference.parameterTypes.first().toString(),
+                AccessFlags.PRIVATE.value,
+                null,
+                null,
+                null
+            ).toMutable()
+            it.classDef.fields.add(continuationField)
+
+            it.method.addInstruction(
+                request.index,
+                "iput-object v${request.getInstruction<FiveRegisterInstruction>().registerD}, p0, $continuationField"
+            )
+
+            LiveChatControllerResumeFingerprint.let { resume ->
+                resume.method.addInstructions(
+                    resume.instructionMatches.last().index,
+                    """
+                        iget-boolean t0, p0, $awaitsFirstResponseField
+                        if-eqz t0, :has_response
+                        iget-object t0, p0, $controllerField
+                        iget-object t1, p0, $continuationField
+                        invoke-virtual { t0, t1 }, ${request.methodReference}
+                        :has_response
+                        nop
+                    """
+                )
+            }
         }
 
         // endregion
