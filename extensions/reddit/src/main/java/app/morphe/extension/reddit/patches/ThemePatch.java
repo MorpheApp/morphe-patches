@@ -14,6 +14,8 @@ import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.LayerDrawable;
+import android.graphics.drawable.RippleDrawable;
 import android.os.Build;
 import android.util.TypedValue;
 import android.view.View;
@@ -51,6 +53,11 @@ public final class ThemePatch {
     private static final long BLACK = toComposeColor(Color.BLACK);
     private static final long WHITE = toComposeColor(Color.WHITE);
     private static final long TRANSPARENT = toComposeColor(Color.TRANSPARENT);
+
+    // Reddit's AMOLED palette uses black for the main background and its own neutral grays.
+    private static final long AMOLED_HOVERED_BACKGROUND = toComposeColor(0xFF1E1E1E);
+    private static final long AMOLED_STRONG_BACKGROUND = toComposeColor(0xFF161616);
+    private static final long AMOLED_WEAK_BACKGROUND = toComposeColor(0xFF121212);
 
     // Stock canvas, behind the feed.
     private static final int LIGHT_CANVAS = 0xFFEEF1F3;
@@ -560,8 +567,25 @@ public final class ThemePatch {
      * Resolved on first use, which is after the app context is set.
      */
     private static final class LegacyThemeIds {
+        private static final int TOOLBAR = ResourceUtils.getIdentifier(ResourceType.ID, "toolbar");
         private static final int CANVAS_ATTR =
                 ResourceUtils.getIdentifier(ResourceType.ATTR, "rdt_ds_color_canvas");
+    }
+
+    private static final class ScheduledPostsIds {
+        private static final int RECYCLER_VIEW = ResourceUtils.getIdentifier(ResourceType.ID, "recycler_view");
+        private static final int MESSAGE_VIEW = ResourceUtils.getIdentifier(ResourceType.ID, "message_view");
+    }
+
+    private static final class FollowerListIds {
+        private static final int SEARCH_INPUT = ResourceUtils.getIdentifier(ResourceType.ID, "search_input");
+        private static final int SEARCH_BUTTON = ResourceUtils.getIdentifier(ResourceType.ID, "search_button");
+        private static final int SEARCH_RESULT = ResourceUtils.getIdentifier(ResourceType.ID, "search_result");
+    }
+
+    private static final class CommunityInfoIds {
+        private static final int QUARANTINE_INFO = ResourceUtils.getIdentifier(ResourceType.ID, "quarantine_info");
+        private static final int INFO_RICHTEXT = ResourceUtils.getIdentifier(ResourceType.ID, "info_richtext");
     }
 
     /**
@@ -719,9 +743,9 @@ public final class ThemePatch {
      * @return The colors of the theme whose stock color is {@code color}, or null.
      */
     @Nullable
-    private static ThemeColors getColors(long color, long stockLight, long stockDark) {
+    private static ThemeColors getColors(long color, long stockLight, long stockDark, long stockAmoled) {
         if (color == stockLight) return lightColors;
-        if (color == stockDark) return darkColors;
+        if (color == stockDark || color == stockAmoled) return darkColors;
         return null;
     }
 
@@ -729,16 +753,15 @@ public final class ThemePatch {
      * @return The palette of the theme whose stock color is {@code color}, or null.
      */
     @Nullable
-    private static Palette getPalette(long color, long stockLight, long stockDark) {
-        ThemeColors colors = getColors(color, stockLight, stockDark);
+    private static Palette getPalette(long color, long stockLight, long stockDark, long stockAmoled) {
+        ThemeColors colors = getColors(color, stockLight, stockDark, stockAmoled);
         return colors == null ? null : colors.palette();
     }
 
     /**
      * @return The canvas of the theme whose stock color is {@code color}, or {@code original}.
      */
-    private static long getCanvas(long color, long stockLight, long stockDark, long original) {
-        ThemeColors colors = getColors(color, stockLight, stockDark);
+    private static long getCanvas(@Nullable ThemeColors colors, long original) {
         Integer canvas = colors == null ? null : colors.canvas();
         return canvas == null ? original : toComposeColor(canvas);
     }
@@ -747,7 +770,7 @@ public final class ThemePatch {
      * Injection point. Main background of the light and dark palettes.
      */
     public static long getBackgroundColor(long original) {
-        Palette palette = getPalette(original, LIGHT_BACKGROUND, DARK_BACKGROUND);
+        Palette palette = getPalette(original, LIGHT_BACKGROUND, DARK_BACKGROUND, BLACK);
         return palette == null ? original : toComposeColor(palette.background());
     }
 
@@ -755,7 +778,7 @@ public final class ThemePatch {
      * Injection point. Page canvas, identified by the stock background of the same palette.
      */
     public static long getCanvasColor(long originalBackground, long originalCanvas) {
-        return getCanvas(originalBackground, LIGHT_BACKGROUND, DARK_BACKGROUND, originalCanvas);
+        return getCanvas(getColors(originalBackground, LIGHT_BACKGROUND, DARK_BACKGROUND, BLACK), originalCanvas);
     }
 
     /**
@@ -776,18 +799,19 @@ public final class ThemePatch {
     }
 
     /**
-     * Injection point. Hovered neutral background, used by the sort bars of
-     * saved posts and communities, and the highlighted Mod Tools rows.
+     * Injection point. Settings containers and hovered backgrounds share the same
+     * stock colors. The latter include sort bars and highlighted Mod Tools rows.
      */
-    public static long getHoveredBackgroundColor(long original) {
-        return getCanvas(original, LIGHT_WEAK_BACKGROUND, DARK_STRONG_BACKGROUND, original);
+    public static long getCanvasColor(long original) {
+        return getCanvas(getColors(original, LIGHT_WEAK_BACKGROUND, DARK_STRONG_BACKGROUND, AMOLED_HOVERED_BACKGROUND),
+                original);
     }
 
     /**
      * Injection point. Strong neutral background, used by Compose bottom sheets.
      */
     public static long getStrongBackgroundColor(long original) {
-        Palette palette = getPalette(original, LIGHT_BACKGROUND, DARK_STRONG_BACKGROUND);
+        Palette palette = getPalette(original, LIGHT_BACKGROUND, DARK_STRONG_BACKGROUND, AMOLED_STRONG_BACKGROUND);
         return palette == null ? original : toComposeColor(palette.background());
     }
 
@@ -795,7 +819,7 @@ public final class ThemePatch {
      * Injection point. Weak neutral background, used behind the rows of the Reddit settings pages.
      */
     public static long getWeakBackgroundColor(long original) {
-        Palette palette = getPalette(original, LIGHT_WEAK_BACKGROUND, DARK_WEAK_BACKGROUND);
+        Palette palette = getPalette(original, LIGHT_WEAK_BACKGROUND, DARK_WEAK_BACKGROUND, AMOLED_WEAK_BACKGROUND);
         return palette == null ? original : toComposeColor(palette.weakBackground());
     }
 
@@ -926,11 +950,154 @@ public final class ThemePatch {
     }
 
     /**
-     * Injection point. The community drawer and the widgets of the community About tab
-     * use XML backgrounds, outside the Compose palette.
+     * Injection point. XML screen and row backgrounds outside the Compose palette.
      */
     public static void setLegacyBackground(View view) {
+        if (lightColors.palette() == null && darkColors.palette() == null) return;
+
         setLegacyViewBackground(view, false);
+    }
+
+    private static void setLegacyScreenBackground(View root, boolean canvas) {
+        setLegacyViewBackground(root, canvas);
+        setLegacyViewBackground(root.findViewById(LegacyThemeIds.TOOLBAR), false);
+    }
+
+    /**
+     * Injection point. Custom feeds and the message composer use a canvas behind the toolbar.
+     */
+    public static void setLegacyCanvasScreen(View root) {
+        if (lightColors.canvas() == null && darkColors.canvas() == null) return;
+
+        try {
+            setLegacyScreenBackground(root, true);
+        } catch (Exception ex) {
+            Logger.printException(() -> "setLegacyCanvasScreen failure", ex);
+        }
+    }
+
+    /**
+     * Injection point. The post editor uses the same background as its toolbar.
+     */
+    public static void setEditBackground(View root) {
+        if (lightColors.background() == null && darkColors.background() == null) return;
+
+        try {
+            setLegacyScreenBackground(root, false);
+        } catch (Exception ex) {
+            Logger.printException(() -> "setEditBackground failure", ex);
+        }
+    }
+
+    /**
+     * Injection point. The scheduled posts list shows through the gaps between rows.
+     */
+    public static void setScheduledPostsBackground(View root) {
+        if (lightColors.canvas() == null && darkColors.canvas() == null) return;
+
+        try {
+            setLegacyScreenBackground(root, false);
+            setLegacyViewBackground(root.findViewById(ScheduledPostsIds.RECYCLER_VIEW), true);
+            setLegacyViewBackground(root.findViewById(ScheduledPostsIds.MESSAGE_VIEW), false);
+        } catch (Exception ex) {
+            Logger.printException(() -> "setScheduledPostsBackground failure", ex);
+        }
+    }
+
+    /**
+     * Injection point. The search field has a rounded background inside the toolbar.
+     */
+    public static void setFollowerListBackground(View root) {
+        if (lightColors.canvas() == null && darkColors.canvas() == null) return;
+
+        try {
+            setLegacyScreenBackground(root, true);
+            setLegacyViewBackground(root.findViewById(FollowerListIds.SEARCH_BUTTON), false);
+            setLegacyViewBackground(root.findViewById(FollowerListIds.SEARCH_RESULT), false);
+            View input = root.findViewById(FollowerListIds.SEARCH_INPUT);
+            if (input != null) setDrawableBackground(input.getBackground(), true);
+        } catch (Exception ex) {
+            Logger.printException(() -> "setFollowerListBackground failure", ex);
+        }
+    }
+
+    /**
+     * Injection point. Community information and the quarantine notice have their own fills.
+     */
+    public static void setCommunityInfoBackground(View root) {
+        if (lightColors.background() == null && darkColors.background() == null) return;
+
+        try {
+            setLegacyScreenBackground(root, false);
+            setLegacyViewBackground(root.findViewById(CommunityInfoIds.QUARANTINE_INFO), false);
+            setLegacyViewBackground(root.findViewById(CommunityInfoIds.INFO_RICHTEXT), false);
+        } catch (Exception ex) {
+            Logger.printException(() -> "setCommunityInfoBackground failure", ex);
+        }
+    }
+
+    /**
+     * Injection point. Reddit applies the rounded alert background to the window.
+     */
+    public static void setAlertDialogBackground(View parentPanel) {
+        if (lightColors.background() == null && darkColors.background() == null) return;
+
+        try {
+            setDrawableBackground(parentPanel.getRootView().getBackground(), false);
+        } catch (Exception ex) {
+            Logger.printException(() -> "setAlertDialogBackground failure", ex);
+        }
+    }
+
+    /**
+     * Injection point. Only recolor the rounded fill inside the negative button's ripple.
+     */
+    public static void setAlertDialogNegativeButtonBackground(@Nullable Drawable drawable) {
+        if (lightColors.palette() == null && darkColors.palette() == null
+                && lightColors.secondaryColor() == null && darkColors.secondaryColor() == null) return;
+
+        try {
+            if (!(drawable instanceof RippleDrawable ripple)
+                    || !(ripple.getDrawable(0) instanceof GradientDrawable background)) return;
+
+            ColorStateList fill = background.getColor();
+            if (fill == null) return;
+
+            final int original = fill.getDefaultColor();
+            final int color = getSecondaryBackgroundColor(original, isDark(original));
+            if (color != original) {
+                int[] disabled = {-android.R.attr.state_enabled};
+                final int disabledAlpha = Color.alpha(fill.getColorForState(disabled, original));
+                background.mutate();
+                background.setColor(new ColorStateList(
+                        new int[][]{disabled, {}},
+                        new int[]{ColorUtils.setAlphaComponent(color, disabledAlpha), color}
+                ));
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "setAlertDialogNegativeButtonBackground failure", ex);
+        }
+    }
+
+    /**
+     * Injection point. Keep the selectable layer above the fill of the create row.
+     */
+    public static void setCreateCustomFeedBackground(View view) {
+        if (lightColors.background() == null && darkColors.background() == null) return;
+
+        try {
+            if (!(view.getBackground() instanceof LayerDrawable layers)
+                    || !(layers.getDrawable(0) instanceof ColorDrawable fill)) return;
+
+            final int original = fill.getColor();
+            final int color = getLegacyBackgroundColor(original);
+            if (color != original) {
+                fill.mutate();
+                fill.setColor(color);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "setCreateCustomFeedBackground failure", ex);
+        }
     }
 
     /**
@@ -988,6 +1155,14 @@ public final class ThemePatch {
             background.mutate();
             background.setColor(color);
         }
+    }
+
+    /**
+     * Injection point. The item decoration above the first custom feed uses the row background.
+     */
+    @ColorInt
+    public static int getLegacyBackgroundColor(@ColorInt int original) {
+        return getLegacyBackgroundColor(original, false);
     }
 
     /**

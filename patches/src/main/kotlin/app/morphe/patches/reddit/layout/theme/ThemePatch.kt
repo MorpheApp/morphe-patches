@@ -99,7 +99,7 @@ val themePatch = patch(
         // 2026.50.0+ has 2 classes of each palette. The light theme uses the class with state,
         // and the dark theme uses the immutable class.
 
-        // Colors 1, 2, 5, 11, 14 and 16 are the background, canvas, strong container,
+        // Colors 1, 2, 3, 5, 11, 14 and 16 are the background, canvas, container, strong container,
         // hovered, strong and weak backgrounds. The canvas is replaced first,
         // while the original background still tells which palette it is.
         NeutralPaletteToStringFingerprint.matchAll(1..2).forEach { match ->
@@ -110,9 +110,11 @@ val themePatch = patch(
                     move-result-wide p3
                     invoke-static { p1, p2 }, $EXTENSION_CLASS->getBackgroundColor(J)J
                     move-result-wide p1
+                    invoke-static { p5, p6 }, $EXTENSION_CLASS->getCanvasColor(J)J
+                    move-result-wide p5
                     invoke-static { p9, p10 }, $EXTENSION_CLASS->getStrongContainerBackgroundColor(J)J
                     move-result-wide p9
-                    invoke-static { p21, p22 }, $EXTENSION_CLASS->getHoveredBackgroundColor(J)J
+                    invoke-static { p21, p22 }, $EXTENSION_CLASS->getCanvasColor(J)J
                     move-result-wide p21
                     invoke-static { p27, p28 }, $EXTENSION_CLASS->getStrongBackgroundColor(J)J
                     move-result-wide p27
@@ -151,13 +153,55 @@ val themePatch = patch(
 
         // The gilded color of highlighted Mod Tools rows is used for golden backgrounds elsewhere,
         // so only this use gets the color of the sort bars.
-        ModToolHighlightBackgroundFingerprint.replaceColorResult(4, "getHoveredBackgroundColor")
+        ModToolHighlightBackgroundFingerprint.replaceColorResult(4, "getCanvasColor")
 
         // endregion
 
         // region XML layouts.
 
-        CommunityDrawerOnCreateViewFingerprint.hookResult(1, "setLegacyBackground(Landroid/view/View;)V")
+        fun hookLegacyScreen(screen: String, methodName: String) {
+            LegacyScreenOnCreateViewFingerprint(screen).hookResult(1, "$methodName(Landroid/view/View;)V")
+        }
+
+        hookLegacyScreen("Lcom/reddit/screens/drawer/community/CommunityDrawerScreen;", "setLegacyBackground")
+        hookLegacyScreen(
+            "Lcom/reddit/screens/drawer/community/recentlyvisited/RecentlyVisitedScreen;", "setLegacyBackground"
+        )
+        hookLegacyScreen(
+            "Lcom/reddit/screen/customfeed/communitylist/CustomFeedCommunityListScreen;", "setLegacyBackground"
+        )
+        hookLegacyScreen("Lcom/reddit/screen/customfeed/host/MyCustomFeedsHostScreen;", "setLegacyCanvasScreen")
+        hookLegacyScreen("Lcom/reddit/screen/customfeed/mine/MyCustomFeedsScreen;", "setLegacyCanvasScreen")
+        hookLegacyScreen("Lcom/reddit/notification/impl/inbox/ComposeMessageScreen;", "setLegacyCanvasScreen")
+        hookLegacyScreen("Lcom/reddit/presentation/edit/EditScreen;", "setEditBackground")
+        hookLegacyScreen(
+            "Lcom/reddit/modtools/scheduledposts/screen/ScheduledPostListingScreen;", "setScheduledPostsBackground"
+        )
+        hookLegacyScreen("Lcom/reddit/screens/followerlist/FollowerListScreen;", "setFollowerListBackground")
+
+        CommunityInfoOnCreateViewFingerprint.hookResult(0, "setCommunityInfoBackground(Landroid/view/View;)V")
+        AlertDialogOnCreateFingerprint.hookResult(2, "setAlertDialogBackground(Landroid/view/View;)V")
+        AlertDialogNegativeButtonFingerprint.hookResult(
+            4,
+            "setAlertDialogNegativeButtonBackground(Landroid/graphics/drawable/Drawable;)V"
+        )
+
+        // The community and user rows share a constructor. Hook the later inflation first.
+        listOf(
+            "item_follower",
+            "listitem_scheduled_post",
+            "custom_feed_item",
+            "custom_feed_community_list_header",
+            "custom_feed_user_list_item",
+            "custom_feed_community_list_item"
+        ).map { LegacyListItemInflateFingerprint(it) }
+            .sortedByDescending { it.instructionMatches[2].index }
+            .forEach { it.hookResult(2, "setLegacyBackground(Landroid/view/View;)V") }
+
+        LegacyListItemInflateFingerprint("custom_feed_item_create_new")
+            .hookResult(2, "setCreateCustomFeedBackground(Landroid/view/View;)V")
+
+        CustomFeedListDecorationConstructorFingerprint.replaceIntResult(3, "getLegacyBackgroundColor")
 
         ProfileAboutInflateFingerprint.hookResult(2, "setProfileAboutBackground(Landroid/view/View;)V")
 
