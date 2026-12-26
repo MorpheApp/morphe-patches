@@ -13,6 +13,7 @@ import static app.morphe.extension.shared.patches.BaseVideoInformation.isVideoId
 
 import androidx.annotation.Nullable;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.WeakHashMap;
@@ -20,6 +21,7 @@ import java.util.function.BiPredicate;
 import java.util.function.Function;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.captions.CaptionVisibility.ManualVisibility;
@@ -342,16 +344,24 @@ public class PreferredCaptionLanguagePatch {
 
             if (targets.isEmpty()) return originalTrack;
 
-            List<CaptionTrackInterface> directTracks = subtitleManager.patch_getDirectCaptionTracks();
+            List<CaptionTrackInterface> directTracks = availableDirectTracks(subtitleManager);
             CaptionTrackInterface preferred = findOrderedTrack(targets,
                     target -> preferredDirectTrack(subtitleManager, originalTrack, directTracks, target),
                     target -> CaptionLanguage.isVideoLanguage(target) ? null : findAutoTranslatedTrack(
                             directTracks, subtitleManager.patch_getAutoTranslateCaptionTracks(),
                             subtitleManager.patch_getCaptionTranslationSource(), target, appLocale));
             if (preferred != null) {
-                if (CaptionWidthTrace.enabled() && preferred instanceof AutoTranslateCaptionsPatch.CaptionTrackInterface input
+                if (preferred instanceof AutoTranslateCaptionsPatch.CaptionTrackInterface input
                         && AutoTranslateCaptionsPatch.isTranslationTrack(input)) {
-                    CaptionWidthTrace.route(subtitleManager, "native-translation", preferred.patch_getLanguageCode(), preferred);
+                    // Offline catalogs can advertise online targets. Only direct tracks are saved, and the
+                    // player reads the captions of a download from its files even with a connection.
+                    if ((directTracks == null || !directTracks.contains(preferred)) && (!Utils.isNetworkConnected()
+                            || AutoTranslateCaptionsPatch.hasOfflineTranslation(subtitleManager.patch_getDirectCaptionTracks()))) {
+                        return originalTrack;
+                    }
+                    if (CaptionWidthTrace.enabled()) {
+                        CaptionWidthTrace.route(subtitleManager, "native-translation", preferred.patch_getLanguageCode(), preferred);
+                    }
                 }
                 return preferred;
             }
@@ -364,12 +374,24 @@ public class PreferredCaptionLanguagePatch {
         }
     }
 
+    /**
+     * @return The direct tracks, without the translation of a download if its file was not saved.
+     */
+    @Nullable
+    private static List<CaptionTrackInterface> availableDirectTracks(SubtitleManagerInterface manager) {
+        List<CaptionTrackInterface> tracks = manager.patch_getDirectCaptionTracks();
+        if (tracks == null) return null;
+        List<CaptionTrackInterface> available = new ArrayList<>(tracks);
+        available.removeIf(AutoTranslateCaptionsPatch::isUnsavedOfflineTranslation);
+        return available;
+    }
+
     @Nullable
     static CaptionTrackInterface preferredDualTrack(SubtitleManagerInterface manager,
             @Nullable CaptionTrackInterface originalTrack, List<String> targets, Locale locale,
             BiPredicate<AutoTranslateCaptionsPatch.CaptionTrackInterface, String> requestOutput) {
         if (targets.isEmpty()) return null;
-        List<CaptionTrackInterface> directTracks = manager.patch_getDirectCaptionTracks();
+        List<CaptionTrackInterface> directTracks = availableDirectTracks(manager);
         // Existing tracks in any preferred language take priority over translation.
         for (String target : targets) {
             CaptionTrackInterface direct = preferredDirectTrack(manager, originalTrack, directTracks, target);

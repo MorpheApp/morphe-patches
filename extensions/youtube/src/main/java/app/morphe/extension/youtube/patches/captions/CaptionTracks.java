@@ -538,9 +538,9 @@ public final class CaptionTracks {
 
     static boolean dualCaptionEnabledForTrack(PreferredCaptionLanguagePatch.SubtitleManagerInterface manager,
                                               @Nullable Object track) {
-        if (!StableCaptionBlocks.isEnabled()) return false;
-        String video = CaptionOriginalLanguage.videoId(track);
+        if (!StableCaptionBlocks.isEnabled() || !Settings.DUAL_CAPTIONS_ENABLED.get()) return false;
         String preference = Settings.SECONDARY_CAPTION_LANGUAGE.get();
+        String video = CaptionOriginalLanguage.secondaryVideoId(track, preference, manager);
         String secondary = secondaryLanguage(video, preference, manager);
         if (secondary == null) return false;
         if (!CaptionLanguage.isAppLanguage(preference) || CaptionLanguage.translationLanguage(secondary) != null)
