@@ -8,6 +8,7 @@
 package app.morphe.patches.youtube.video.voiceovertranslation
 
 import app.morphe.patcher.patch.patch
+import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
@@ -17,6 +18,7 @@ import app.morphe.patches.shared.misc.settings.preference.seekBarPreference
 import app.morphe.patches.youtube.layout.player.buttons.addPlayerBottomButton
 import app.morphe.patches.youtube.layout.player.buttons.playerOverlayButtonsHookPatch
 import app.morphe.patches.youtube.layout.player.icons.copyPlayerButtonIcons
+import app.morphe.patches.youtube.misc.auth.authHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
@@ -41,7 +43,10 @@ val voiceOverTranslationPatch = patch(
         videoInformationPatch,
         playerTypeHookPatch,
         playerOverlayButtonsHookPatch,
-        playerVolumeHookPatch
+        playerVolumeHookPatch,
+        // Used to download the audio of videos for Yandex.
+        authHookPatch,
+        fixProtoLibraryPatch
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
@@ -70,7 +75,11 @@ val voiceOverTranslationPatch = patch(
                         titleKey = "morphe_vot_service_mymemory",
                         tag = "app.morphe.extension.youtube.settings.preference.VoiceOverTranslationMyMemoryInfoPreference",
                         selectable = true),
-                    TextPreference("morphe_vot_mymemory_email")
+                    TextPreference("morphe_vot_mymemory_email"),
+                    NonInteractivePreference("morphe_vot_yandex_account",
+                        summaryKey = null,
+                        tag = "app.morphe.extension.youtube.settings.preference.VoiceOverTranslationYandexAccountPreference",
+                        selectable = true)
                 )
             )
         )

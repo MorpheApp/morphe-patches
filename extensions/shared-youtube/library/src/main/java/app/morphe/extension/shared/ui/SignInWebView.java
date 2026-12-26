@@ -9,6 +9,7 @@ package app.morphe.extension.shared.ui;
 
 import android.annotation.SuppressLint;
 import android.net.Uri;
+import android.webkit.CookieManager;
 import android.webkit.WebSettings;
 
 import androidx.annotation.Nullable;
@@ -54,5 +55,38 @@ public final class SignInWebView {
             }
         }
         return false;
+    }
+
+    /**
+     * Removes the cookies sent to a url, without the cookies of other sites the app may have.
+     * Cookies cannot be removed by domain, so each one is replaced with an expired cookie.
+     */
+    public static void removeCookies(CookieManager cookieManager, String url) {
+        String cookies = cookieManager.getCookie(url);
+        if (cookies == null) {
+            return;
+        }
+        String host = Uri.parse(url).getHost();
+        for (String cookie : cookies.split(";")) {
+            final int separator = cookie.indexOf('=');
+            String name = (separator < 0 ? cookie : cookie.substring(0, separator)).trim();
+            if (name.isEmpty()) {
+                continue;
+            }
+            String expired = name + "=; Max-Age=0; Path=/; Secure";
+            // A cookie of the host and a cookie of its parent domains can have the same name.
+            cookieManager.setCookie(url, expired);
+            if (host != null && !name.startsWith("__Host-")) {
+                for (int dot = host.indexOf('.'); dot >= 0; dot = host.indexOf('.', dot + 1)) {
+                    String domain = host.substring(dot);
+                    if (domain.indexOf('.', 1) < 0) {
+                        // Not a top level domain.
+                        break;
+                    }
+                    cookieManager.setCookie(url, expired + "; Domain=" + domain);
+                }
+                cookieManager.setCookie(url, expired + "; Domain=" + host);
+            }
+        }
     }
 }

@@ -1,0 +1,76 @@
+syntax = "proto3";
+
+package app.morphe.extension.youtube.yandex;
+
+option optimize_for = LITE_RUNTIME;
+option java_package = "app.morphe.extension.youtube.yandex";
+option java_outer_classname = "YandexTranslation";
+
+// Messages of the video translation of Yandex Browser.
+// Fields whose meaning is not known are left out, except the constant ones the server expects.
+
+message SessionRequest {
+    string deviceId = 1;
+    string service = 2;
+}
+
+message SessionResponse {
+    string secretKey = 1;
+    int32 lifetimeSeconds = 2;
+}
+
+message TranslateRequest {
+    string videoUrl = 3;
+    bool start = 5;
+    double durationSeconds = 6;
+    bool constantTrue7 = 7;
+    string sourceLanguage = 8;
+    string targetLanguage = 14;
+    bool constantTrue15 = 15;
+    int32 protocolVersion = 16;
+    bool liveVoice = 18;
+    string videoTitle = 19;
+}
+
+message TranslateResponse {
+    string audioUrl = 1;
+    int32 status = 4;
+    int32 remainingSeconds = 5;
+    string translationId = 7;
+    string message = 9;
+}
+
+message StateRequest {
+    string videoUrl = 1;
+    double durationSeconds = 2;
+    string sourceLanguage = 3;
+    string targetLanguage = 4;
+}
+
+message StateResponse {
+    VoiceState regular = 1;
+    VoiceState live = 2;
+}
+
+message VoiceState {
+    int32 state = 1;
+}
+
+message AudioUploadRequest {
+    string translationId = 1;
+    string videoUrl = 2;
+    AudioPart part = 4;
+}
+
+message AudioPart {
+    AudioData data = 1;
+    // Sent only with the last part.
+    int32 partCount = 2;
+    string fileId = 3;
+    int32 formatVersion = 4;
+}
+
+message AudioData {
+    int32 index = 1;
+    bytes bytes = 2;
+}
