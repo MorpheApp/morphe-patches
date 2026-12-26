@@ -115,6 +115,7 @@ public class SharedYouTubeSettings extends BaseSettings {
 
     // Miscellaneous
     public static final EnumSetting<LithoLogging> DEBUG_LITHO = new EnumSetting<>("morphe_debug_litho", LithoLogging.DISABLED, false, "morphe_debug_litho_user_dialog_message", parentNot(DEBUG_LEVEL, DebugLevel.DISABLED));
+    public static final BooleanSetting DISABLE_LITHO_THREAD_LIMIT = new BooleanSetting("morphe_disable_litho_thread_limit", FALSE, true, "morphe_disable_litho_thread_limit_user_dialog_message");
     public static final BooleanSetting DEBUG_SPANNABLE = new BooleanSetting("morphe_debug_spannable", FALSE, parentNot(DEBUG_LEVEL, DebugLevel.DISABLED));
     public static final BooleanSetting DISABLE_QUIC_PROTOCOL = new BooleanSetting("morphe_disable_quic_protocol", FALSE, true);
     public static final BooleanSetting SANITIZE_SHARING_LINKS = new BooleanSetting("morphe_sanitize_sharing_links", TRUE);

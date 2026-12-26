@@ -2500,6 +2500,17 @@ The list is downloaded from GitHub and videos are filtered on your device"</stri
     <!-- misc.links.openSharedLinksPatch -->
     <string name="morphe_open_shared_links_no_link">No YouTube link in the shared text</string>
 
+    <!-- misc.litho.filter.lithoThreadLimitPatch -->
+    <string name="morphe_disable_litho_thread_limit_title">Disable Litho thread limit</string>
+    <string name="morphe_disable_litho_thread_limit_summary">Lets the app prepare several layout components at the same time instead of one by one, which can make pages load faster</string>
+    <string name="morphe_disable_litho_thread_limit_user_dialog_message">"Morphe limits Litho, the layout renderer of the app, to 1 thread to prevent layout issues.
+
+Disabling the limit can cause:
+• Shelves of the You tab, such as History and Playlists, sometimes disappear
+• Components hidden only in some tabs are sometimes shown, or are hidden in the wrong tab
+
+If you notice these issues, turn this setting off."</string>
+
     <!-- misc.litho.rendernext.forceRenderNextPatch -->
     <string name="morphe_force_rendernext_title">Force RenderNext</string>
     <string name="morphe_force_rendernext_summary">Draws layout components with RenderNext, the newer renderer of the app. Components hidden by Morphe are still drawn with Litho</string>

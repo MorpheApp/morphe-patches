@@ -212,6 +212,8 @@ public final class LithoFilterPatch {
      * Using more than 1 thread causes layout issues such as the 'You' tab watch/playlist shelf
      * that is sometimes incorrectly hidden (Morphe is not hiding it), and seems to
      * fix a race issue if using the active navigation tab status with litho filtering.
+     * <p>
+     * Not used if {@link SharedYouTubeSettings#DISABLE_LITHO_THREAD_LIMIT} is on.
      */
     private static final int LITHO_LAYOUT_THREAD_POOL_SIZE = 1;
 
@@ -597,6 +599,8 @@ public final class LithoFilterPatch {
      * Injection point.
      */
     public static int getExecutorCorePoolSize(int originalCorePoolSize) {
+        if (SharedYouTubeSettings.DISABLE_LITHO_THREAD_LIMIT.get()) return originalCorePoolSize;
+
         if (originalCorePoolSize != LITHO_LAYOUT_THREAD_POOL_SIZE) {
             Logger.printDebug(() -> "Overriding core thread pool size from: " + originalCorePoolSize
                     + " to: " + LITHO_LAYOUT_THREAD_POOL_SIZE);
@@ -609,6 +613,8 @@ public final class LithoFilterPatch {
      * Injection point.
      */
     public static int getExecutorMaxThreads(int originalMaxThreads) {
+        if (SharedYouTubeSettings.DISABLE_LITHO_THREAD_LIMIT.get()) return originalMaxThreads;
+
         if (originalMaxThreads != LITHO_LAYOUT_THREAD_POOL_SIZE) {
             Logger.printDebug(() -> "Overriding max thread pool size from: " + originalMaxThreads
                     + " to: " + LITHO_LAYOUT_THREAD_POOL_SIZE);
