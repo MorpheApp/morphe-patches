@@ -619,6 +619,7 @@ public class Settings extends SharedYouTubeSettings {
 
     // Spectrogram
     public static final BooleanSetting SPECTROGRAM = new BooleanSetting("morphe_music_spectrogram", FALSE, true);
+    public static final BooleanSetting SPECTROGRAM_IN_MENU = new BooleanSetting("morphe_music_spectrogram_in_menu", FALSE, true, parent(SPECTROGRAM));
     public static final FloatSetting SPECTROGRAM_MIN_HZ = new FloatSetting("morphe_music_spectrogram_min_hz", 20f);
     public static final FloatSetting SPECTROGRAM_MAX_HZ = new FloatSetting("morphe_music_spectrogram_max_hz", 24000f);
     public static final FloatSetting SPECTROGRAM_SECONDS = new FloatSetting("morphe_music_spectrogram_seconds", 8f);
