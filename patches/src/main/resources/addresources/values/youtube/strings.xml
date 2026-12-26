@@ -906,7 +906,7 @@ To access Settings, enable the Settings button via:
 
     <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
     <string name="morphe_glass_player_control_buttons_title">Glass player controls background</string>
-    <string name="morphe_glass_player_control_buttons_summary">Draws the background of the player control buttons, the video time, the fullscreen quick actions, the SponsorBlock skip buttons and the swipe controls overlay as frosted glass. Requires Android 12 or later</string>
+    <string name="morphe_glass_player_control_buttons_summary">Draws the background of the player control buttons, the video time, the fullscreen quick actions, the SponsorBlock skip buttons, the swipe controls overlay and the heatmap shown while seeking as frosted glass. Requires Android 12 or later</string>
     <string name="morphe_glass_player_control_buttons_edge_title">Glass player controls edge</string>
     <string name="morphe_glass_player_control_buttons_edge_summary">Draws the light edge around the glass of the player controls</string>
     <string name="morphe_glass_player_control_buttons_tint_title">Glass player controls tint</string>
@@ -1978,15 +1978,16 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
 
     <!-- layout.liquidglass.liquidGlassPatch -->
     <string name="morphe_liquid_glass_settings_title">Liquid glass</string>
-    <string name="morphe_liquid_glass_settings_summary">Draws the glass navigation bar, miniplayer, menus, thumbnail badges, and player and miniplayer buttons as liquid glass</string>
+    <string name="morphe_liquid_glass_settings_summary">Draws the glass navigation bar, miniplayer, menus, thumbnail badges, snackbar, and player and miniplayer buttons as liquid glass</string>
     <string name="morphe_liquid_glass_badges_summary">Applies liquid glass to the glass thumbnail badges</string>
     <string name="morphe_liquid_glass_badges_title">Thumbnail badges</string>
     <string name="morphe_liquid_glass_menus_summary">Applies liquid glass to the glass sheets, menus and popups</string>
     <string name="morphe_liquid_glass_menus_title">Menus and popups</string>
     <string name="morphe_liquid_glass_miniplayer_summary">Applies liquid glass to the glass minimal miniplayer</string>
     <string name="morphe_liquid_glass_navigation_bar_summary">Applies liquid glass to the glass navigation bar</string>
-    <string name="morphe_liquid_glass_player_buttons_summary">Applies liquid glass to the glass player controls and to the miniplayer buttons if the glass player controls are turned on</string>
+    <string name="morphe_liquid_glass_player_buttons_summary">Applies liquid glass to the glass player controls, to the heatmap shown while seeking and to the miniplayer buttons if the glass player controls are turned on</string>
     <string name="morphe_liquid_glass_player_buttons_title">Player and miniplayer buttons</string>
+    <string name="morphe_liquid_glass_snackbar_summary">Applies liquid glass to the glass snackbar</string>
     <string name="morphe_liquid_glass_studio_detached_search_summary">Shows a search button in its own glass circle</string>
     <string name="morphe_liquid_glass_studio_detached_search_title">Detached search button</string>
     <string name="morphe_liquid_glass_studio_enabled_summary">Turns the liquid glass effect on or off everywhere</string>
@@ -2329,7 +2330,7 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
 
     <!-- layout.snackbar.snackbarPatch -->
     <string name="morphe_snackbar_screen_title">Snackbar</string>
-    <string name="morphe_snackbar_screen_summary">Hide snackbars or change their colors and shape</string>
+    <string name="morphe_snackbar_screen_summary">Hide snackbars, draw them as glass, or change their colors and shape</string>
     <string name="morphe_custom_snackbar_color_dark_title">Dark theme background color</string>
     <string name="morphe_custom_snackbar_color_dark_summary">Background color of snackbars in the dark theme. The text is black or white, whichever is easier to read</string>
     <string name="morphe_custom_snackbar_color_light_title">Light theme background color</string>
@@ -2339,6 +2340,8 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <string name="morphe_custom_snackbar_stroke_color_summary">Color of the border around snackbars. A transparent color shows no border</string>
     <string name="morphe_custom_snackbar_theme_title">Custom snackbar</string>
     <string name="morphe_custom_snackbar_theme_summary">Snackbars use the colors and corner radius below instead of the colors of the opposite theme</string>
+    <string name="morphe_snackbar_glass_title">Glass snackbar</string>
+    <string name="morphe_snackbar_glass_summary">Snackbars are drawn as frosted glass over the page. The custom colors are not used</string>
     <string name="morphe_hide_snackbar_title">Hide snackbar</string>
     <string name="morphe_hide_snackbar_ai_hint">The small message bar that pops up at the bottom, such as \'Saved to Watch later\'</string>
 

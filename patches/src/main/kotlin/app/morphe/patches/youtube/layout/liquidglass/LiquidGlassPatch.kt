@@ -33,7 +33,7 @@ private const val EXTENSION_MENUS_CLASS =
 val liquidGlassPatch = patch(
     name = "Liquid glass",
     description = "Adds an option to draw the glass navigation bar, glass miniplayer, glass menus, " +
-        "glass thumbnail badges and the player and miniplayer buttons as liquid glass. Before Android 13 a simpler glass is drawn."
+        "glass thumbnail badges, glass snackbar and the player and miniplayer buttons as liquid glass. Before Android 13 a simpler glass is drawn."
 ) {
     dependsOn(
         sharedExtensionPatch,
@@ -88,7 +88,12 @@ val liquidGlassPatch = patch(
                         ),
                         SwitchPreference("morphe_liquid_glass_menus", summary = true),
                         SwitchPreference("morphe_liquid_glass_badges", summary = true),
-                        SwitchPreference("morphe_liquid_glass_player_buttons", summary = true)
+                        SwitchPreference("morphe_liquid_glass_player_buttons", summary = true),
+                        SwitchPreference(
+                            key = "morphe_liquid_glass_snackbar",
+                            titleKey = "morphe_snackbar_screen_title",
+                            summaryKey = "morphe_liquid_glass_snackbar_summary"
+                        )
                     )
                 ),
                 PreferenceCategory(

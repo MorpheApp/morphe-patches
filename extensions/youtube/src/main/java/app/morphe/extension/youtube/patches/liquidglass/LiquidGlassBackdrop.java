@@ -47,6 +47,7 @@ final class LiquidGlassBackdrop {
     private static final int MARGIN = Dim.dp(72);
 
     private final boolean withScrim;
+    private final boolean withPlayer;
     private final RenderNode node = new RenderNode("LiquidGlassBackdrop");
     private final List<View> views = new ArrayList<>();
     private final int[] targetLocation = new int[2];
@@ -57,19 +58,21 @@ final class LiquidGlassBackdrop {
     /**
      * @param withScrim If the page is shown darkened while the player slides over it. A glass that the player does
      *                  not slide over would otherwise turn black.
+     * @param withPlayer If the glass can be over the player and what is drawn over it.
      */
-    LiquidGlassBackdrop(boolean withScrim) {
+    LiquidGlassBackdrop(boolean withScrim, boolean withPlayer) {
         this.withScrim = withScrim;
+        this.withPlayer = withPlayer;
     }
 
     /**
-     * Finds the views behind the target. The player and what is drawn over it are not behind the glass.
+     * Finds the views behind the target. The player and what is drawn over it are only behind the glass if they can be.
      *
      * @return A hash of everything that is copied from them.
      */
     private int collectViews(View target) {
         views.clear();
-        GlassBackdrop.collectViewsBehind(target, findPlayer(target), views);
+        GlassBackdrop.collectViewsBehind(target, withPlayer ? null : findPlayer(target), views);
         if (!withScrim && SCRIM != 0) {
             views.removeIf(view -> view.getId() == SCRIM);
         }
