@@ -10,6 +10,8 @@ package app.morphe.extension.music.patches;
 import static app.morphe.extension.shared.innertube.IconOuterClass.YTIconType.EQUALIZER_VALUE;
 
 import android.app.Activity;
+import android.graphics.Color;
+import android.graphics.PorterDuff;
 import android.widget.ImageView;
 
 import androidx.annotation.Nullable;
@@ -18,6 +20,7 @@ import java.util.List;
 
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.Menu.MenuNavigationItemRenderer;
 
@@ -57,8 +60,12 @@ public final class SpectrogramMenuPatch {
     public static void setMenuItemIcon(@Nullable Object item, ImageView icon) {
         if (Settings.SPECTROGRAM_TOP_BAR_BUTTON.get()) return;
 
-        MENU_ITEM.setIcon(item, () ->
-                icon.setImageDrawable(new SpectrogramIcon(SpectrogramIcon.Type.SPECTROGRAM)));
+        MENU_ITEM.setIcon(item, () -> {
+            SpectrogramIcon drawable = new SpectrogramIcon(SpectrogramIcon.Type.SPECTROGRAM);
+            // On the drawable, as the app reuses the view for other items.
+            drawable.setColorFilter(ResourceUtils.getColor("ytm_color_white", Color.WHITE), PorterDuff.Mode.SRC_IN);
+            icon.setImageDrawable(drawable);
+        });
     }
 
     /**

@@ -11,11 +11,13 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
+import android.graphics.Color;
 import android.util.AttributeSet;
 import android.widget.ImageButton;
 
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.ui.Dim;
 
@@ -31,6 +33,8 @@ public final class SpectrogramPlayerButton extends ImageButton {
         setPadding(Dim.dp10, Dim.dp10, Dim.dp10, Dim.dp10);
         setScaleType(ScaleType.FIT_CENTER);
         setImageDrawable(new SpectrogramIcon(SpectrogramIcon.Type.SPECTROGRAM));
+        // The color of the icons of the app, which follows a custom theme color.
+        setColorFilter(ResourceUtils.getColor("ytm_color_white", Color.WHITE));
         setContentDescription(str("morphe_music_spectrogram_title"));
         setOnClickListener(view -> {
             try {
