@@ -32,6 +32,10 @@ final class TrackPlayer {
 
     private static final float MIN_SPEED = 0.25f;
     private static final float MAX_SPEED = 8;
+    /**
+     * The video plays what it buffered at the old speed after a new speed is set.
+     */
+    private static final long SPEED_CHANGE_MILLISECONDS = 900;
 
     /**
      * The tracks have about -20 LUFS, and videos -14 LUFS.
@@ -63,6 +67,11 @@ final class TrackPlayer {
      */
     private long seekDurationMs = 150;
     private long seekStartTime;
+    private float videoSpeed = 1;
+    /**
+     * When the video changed its speed, or 0 if the track is aligned since.
+     */
+    private long speedChangeTime;
 
     TrackPlayer(TranslatedTrack track, float volume, Listener listener) {
         this.track = track;
@@ -118,17 +127,30 @@ final class TrackPlayer {
     /**
      * Must be called regularly while the video plays.
      */
-    void follow(long videoTimeMs, float videoSpeed) {
+    void follow(long videoTimeMs, float newVideoSpeed) {
         if (!covers(videoTimeMs)) {
             pause();
             return;
         }
+        final long now = SystemClock.elapsedRealtime();
+        if (videoSpeed != newVideoSpeed) {
+            videoSpeed = newVideoSpeed;
+            speedChangeTime = now;
+        }
         try {
             switch (state) {
-                case PAUSED -> seek(videoTimeMs, videoSpeed);
+                case PAUSED -> seek(videoTimeMs);
                 case PLAYING -> {
-                    if (clock.add(player.getCurrentPosition() - videoTimeMs)) {
-                        seek(videoTimeMs, videoSpeed);
+                    final long distance = player.getCurrentPosition() - videoTimeMs;
+                    final boolean speedSettled = speedChangeTime > 0
+                            && now - speedChangeTime > SPEED_CHANGE_MILLISECONDS;
+                    if (speedSettled) {
+                        speedChangeTime = 0;
+                    }
+                    // The clock would need many seconds to close the distance of a speed change.
+                    if (clock.add(distance)
+                            || (speedSettled && Math.abs(distance) > TrackClock.ADJUST_DISTANCE_MS)) {
+                        seek(videoTimeMs);
                     } else {
                         setSpeed(videoSpeed * clock.getAdjustment());
                     }
@@ -143,7 +165,7 @@ final class TrackPlayer {
         }
     }
 
-    private void seek(long videoTimeMs, float videoSpeed) {
+    private void seek(long videoTimeMs) {
         clock.reset();
         if (state == State.PLAYING) {
             player.pause();
@@ -151,6 +173,7 @@ final class TrackPlayer {
         state = State.SEEKING;
         seekStartTime = SystemClock.elapsedRealtime();
         final long target = videoTimeMs + (long) (seekDurationMs * videoSpeed);
+        //noinspection WrongConstant
         player.seekTo(Math.min(target, track.getDurationMs() - 1), MediaPlayer.SEEK_CLOSEST);
     }
 
@@ -162,6 +185,7 @@ final class TrackPlayer {
         try {
             player.start();
             state = State.PLAYING;
+            setSpeed(videoSpeed);
         } catch (IllegalStateException ex) {
             Logger.printInfo(() -> "Could not start the track", ex);
             fail();
@@ -169,7 +193,7 @@ final class TrackPlayer {
     }
 
     private void setSpeed(float speed) {
-        final float limited = Math.max(MIN_SPEED, Math.min(MAX_SPEED, speed));
+        final float limited = Utils.clamp(speed, MIN_SPEED, MAX_SPEED);
         if (limited == currentSpeed) {
             return;
         }

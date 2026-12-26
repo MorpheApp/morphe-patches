@@ -163,6 +163,7 @@ public class VoiceOverTranslationPatch {
 
         VideoState.getOnChange().addObserver(state -> {
             if (state == VideoState.PAUSED) {
+                YandexVoiceOver.onVideoPaused();
                 // System TTS has no pause API, so fall back to stop+restart for it.
                 // Edge TTS pauses in place to avoid restarting the segment and re-arming
                 // audio focus (which would clip the first frames after resume).

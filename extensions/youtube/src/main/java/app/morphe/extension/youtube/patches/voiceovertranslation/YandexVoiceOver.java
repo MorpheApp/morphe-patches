@@ -47,12 +47,20 @@ final class YandexVoiceOver {
 
     private static final long TICK_MILLISECONDS = 150;
     private static final long STANDSTILL_MILLISECONDS = 600;
+    /**
+     * The time still moves by a few milliseconds after the video is paused.
+     */
+    private static final long MIN_MOVE_WHILE_STOPPED_MILLISECONDS = 20;
     private static final long MAX_SENTENCE_MILLISECONDS = 8_000;
     /**
      * The length of a video that starts in the background can stay unknown.
      */
     private static final long MAX_WAIT_FOR_LENGTH_MILLISECONDS = 5_000;
     private static final int MAX_TRACK_ERRORS = 3;
+    /**
+     * How long the video stays quiet while the track seeks or loads.
+     */
+    private static final long MAX_SILENCE_MILLISECONDS = 1_500;
 
     // The part of the ring that is filled when each step begins.
     private static final float PROGRESS_CHECKING = 0.03f;
@@ -88,6 +96,7 @@ final class YandexVoiceOver {
     private static boolean ticking;
     private static long lastVideoTimeMs;
     private static long lastMoveTime;
+    private static long lastSpeechTime;
 
     private static Phase phase = Phase.OFF;
     /**
@@ -215,6 +224,15 @@ final class YandexVoiceOver {
 
     static void onVideoSeeked() {
         forEachPlayer(TrackPlayer::pause);
+    }
+
+    /**
+     * Pauses at once, since {@link #tick()} only notices a pause after the time stands still.
+     */
+    static void onVideoPaused() {
+        forEachPlayer(TrackPlayer::pause);
+        lastVideoTimeMs = VideoInformation.getVideoTime();
+        lastMoveTime = 0;
     }
 
     static void updateVolume() {
@@ -413,19 +431,20 @@ final class YandexVoiceOver {
 
         final long now = SystemClock.elapsedRealtime();
         final long timeMs = VideoInformation.getVideoTime();
-        final boolean moved = timeMs != lastVideoTimeMs;
+        // The state is not updated in the background, so a video whose time moves is not paused.
+        VideoState state = VideoState.getCurrent();
+        final boolean stopped = state == VideoState.PAUSED || state == VideoState.ENDED;
+        final boolean moved = Math.abs(timeMs - lastVideoTimeMs)
+                > (stopped ? MIN_MOVE_WHILE_STOPPED_MILLISECONDS : 0);
         lastVideoTimeMs = timeMs;
         if (moved) {
             lastMoveTime = now;
         }
-        // The state is not updated in the background, so a video whose time moves is not paused.
-        VideoState state = VideoState.getCurrent();
-        final boolean stopped = state == VideoState.PAUSED || state == VideoState.ENDED;
         final boolean playing = timeMs >= 0
                 && now - lastMoveTime < (stopped ? 2 * TICK_MILLISECONDS : STANDSTILL_MILLISECONDS);
 
-        if (playing && nextPrepared && nextPlayer.covers(timeMs) && !isSentenceSpoken(now)) {
-            useNextPlayer();
+        if (playing && nextPrepared && nextPlayer != null && nextPlayer.covers(timeMs) && !isSentenceSpoken(now)) {
+            useNextPlayer(nextPlayer);
         }
         TrackPlayer player = currentPlayer;
         if (player == null) {
@@ -443,7 +462,12 @@ final class YandexVoiceOver {
                 replacedPlayer = null;
             }
             duckVideo();
-        } else if (!playing || !player.covers(timeMs)) {
+        }
+        if (player.isPlaying() || !playing) {
+            lastSpeechTime = now;
+        }
+        // Not restored for a pause or a seek, as the video would be loud until the track plays again.
+        if (!player.covers(timeMs) || now - lastSpeechTime > MAX_SILENCE_MILLISECONDS) {
             restoreVideoVolume();
         }
     }
@@ -470,20 +494,20 @@ final class YandexVoiceOver {
                 && now - nextPreparedTime < MAX_SENTENCE_MILLISECONDS;
     }
 
-    private static void useNextPlayer() {
-        if (currentPlayer == null) {
-            VoiceOverTranslationPatch.interruptSpeech();
-        }
+    private static void useNextPlayer(TrackPlayer player) {
         replacedPlayer = currentPlayer;
-        currentPlayer = nextPlayer;
+        currentPlayer = player;
         nextPlayer = null;
         nextPrepared = false;
-        if (currentPlayer.getTrack().isComplete()) {
+        if (player.getTrack().isComplete()) {
             // Started again if the track fails.
             textToSpeechStarted = false;
             VoiceOverTranslationPatch.releaseTextToSpeech();
+        } else if (replacedPlayer == null) {
+            VoiceOverTranslationPatch.interruptSpeech();
         }
         // Stopping the text-to-speech voice restored the volume.
+        lastSpeechTime = SystemClock.elapsedRealtime();
         duckVideo();
         VoiceOverTranslationPatch.notifyStateChanged();
     }
@@ -527,7 +551,7 @@ final class YandexVoiceOver {
     }
 
     private static float progressBetween(float start, float end, long done, long total) {
-        final float part = total > 0 ? Math.max(0, Math.min(1, done / (float) total)) : 0;
+        final float part = total > 0 ? Utils.clamp(done / (float) total, 0, 1) : 0;
         return start + (end - start) * part;
     }
 
