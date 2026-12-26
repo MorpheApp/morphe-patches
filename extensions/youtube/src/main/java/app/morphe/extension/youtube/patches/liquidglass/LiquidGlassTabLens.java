@@ -503,7 +503,7 @@ final class LiquidGlassTabLens extends TranslucentDrawable {
             // so the optical droplet refracts clean icons instead of a raw un-tinted page cutout.
             backdrop.drawColor(LiquidGlassEngine.withAlpha(
                     isDark ? LiquidGlassCapsule.TINT_DARK : LiquidGlassCapsule.TINT_LIGHT,
-                    isDark ? 0.48f : 0.68f));
+                    (isDark ? 0.48f : 0.68f) * LiquidGlassSettings.getReadabilityTint()));
             ViewGroup group = LiquidGlassCapsule.getButtons(touchedBar);
             if (LiquidGlassEngine.SUPPORTED && group != null) GlassBackdrop.drawLive(backdrop, group, null);
         });
@@ -525,7 +525,7 @@ final class LiquidGlassTabLens extends TranslucentDrawable {
         params.lensMode = true;
         params.isDark = isDark;
         params.tintColor = isDark ? TINT_DARK : TINT_LIGHT;
-        params.tintAlpha = isDark ? 0.09f : 0.05f;
+        params.tintAlpha = (isDark ? 0.09f : 0.05f) * LiquidGlassSettings.getReadabilityTint();
         params.shiftPx = 19.0f * density;
         params.dispPx = 3.2f * density;
         params.frostPx = 0f;
