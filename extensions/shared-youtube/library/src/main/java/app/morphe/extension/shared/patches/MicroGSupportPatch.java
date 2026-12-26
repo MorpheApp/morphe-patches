@@ -50,6 +50,7 @@ import java.net.HttpURLConnection;
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
@@ -74,6 +75,7 @@ public class MicroGSupportPatch {
     private static final String GMS_CORE_REMOTE_AUTH_ACTIVITY_CLASS
             = "org.microg.gms.auth.AskPackageOverrideActivity";
     private static final String PUSH_TOKEN_VERSION_SEPARATOR = "|";
+    private static final String MORPHE_PACKAGE_NAME_PREFIX = "app.morphe.";
 
     /**
      * Injection point. Some GmsCore variants do not expose the rewritten Cast controller action.
@@ -189,6 +191,14 @@ public class MicroGSupportPatch {
     }
 
     /**
+     * @return Package names of other apps that some ROMs turn on features for, separated by commas.
+     */
+    @SuppressWarnings("SameReturnValue")
+    private static String getRomPackageNames() {
+        return ""; // Modified during patching.
+    }
+
+    /**
      * Account capabilities of child, supervised and teen accounts, as Base32 of "303-cap", "1242-cap",
      * "1786-cap" and "322-cap". GmsCore allows the capabilities it can not look up, so every account got
      * the defaults of a supervised or teen account, such as the bedtime, break and Shorts feed limit
@@ -235,6 +245,18 @@ public class MicroGSupportPatch {
         String originalPackageName = getOriginalPackageName();
         return originalPackageName == null
                 || originalPackageName.equals(Utils.getContext().getPackageName());
+    }
+
+    /**
+     * @return If Morphe MicroG provides its own services to the current package name.
+     */
+    public static boolean isPackageNameSupported() {
+        if (isPackageNameOriginal()) {
+            return true;
+        }
+        String packageName = Utils.getContext().getPackageName();
+        return packageName.startsWith(MORPHE_PACKAGE_NAME_PREFIX)
+                || Arrays.asList(getRomPackageNames().split(",")).contains(packageName);
     }
 
     /**
