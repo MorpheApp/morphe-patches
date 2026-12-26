@@ -281,7 +281,7 @@ public final class PostImageDownloadPatch {
      * @param originalUrl Url of the image in its original size.
      * @param shownSize   Size of the shown image, from the options of its url.
      */
-    private record PostImage(String uploadedUrl, String originalUrl, String shownUrl, int shownSize) {
+    record PostImage(String uploadedUrl, String originalUrl, String shownUrl, int shownSize) {
     }
 
     /**
@@ -720,7 +720,7 @@ public final class PostImageDownloadPatch {
     /**
      * @return Base url -> image, in the order of the post.
      */
-    private static Map<String, PostImage> findImages(List<String> texts) {
+    static Map<String, PostImage> findImages(List<String> texts) {
         Map<String, PostImage> images = new LinkedHashMap<>();
         for (String text : texts) {
             Matcher matcher = IMAGE_URL_PATTERN.matcher(text);
@@ -1558,7 +1558,7 @@ public final class PostImageDownloadPatch {
     /**
      * @return The position of the item of the carousel that is shown the most, or -1 if none.
      */
-    private static int getShownIndex(RecyclerView carousel) {
+    static int getShownIndex(RecyclerView carousel) {
         View shown = null;
         int shownWidth = 0;
         int firstLeft = Integer.MAX_VALUE;
@@ -1655,13 +1655,7 @@ public final class PostImageDownloadPatch {
             for (int i = 0; i < images.size(); i++) {
                 PostImage image = images.get(i);
                 try {
-                    byte[] data = fetch(image.uploadedUrl());
-                    if (data == null && !image.uploadedUrl().equals(image.originalUrl())) {
-                        data = fetch(image.originalUrl());
-                    }
-                    if (data == null) {
-                        data = fetch(image.shownUrl());
-                    }
+                    byte[] data = fetch(image);
                     if (data == null) {
                         continue;
                     }
@@ -1690,6 +1684,20 @@ public final class PostImageDownloadPatch {
                 Utils.showSnackbarShort(toast);
             });
         });
+    }
+
+    /**
+     * Must be called off the main thread.
+     *
+     * @return The image as it was uploaded, or else as YouTube serves it, or null if it could not be loaded.
+     */
+    @Nullable
+    static byte[] fetch(PostImage image) {
+        byte[] data = fetch(image.uploadedUrl());
+        if (data == null && !image.uploadedUrl().equals(image.originalUrl())) {
+            data = fetch(image.originalUrl());
+        }
+        return data != null ? data : fetch(image.shownUrl());
     }
 
     @Nullable
