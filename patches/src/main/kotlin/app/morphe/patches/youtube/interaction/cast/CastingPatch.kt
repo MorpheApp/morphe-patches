@@ -14,8 +14,10 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
+import app.morphe.patches.all.misc.clone.setOrGetFallbackPackageName
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
 import app.morphe.patches.shared.misc.settings.preference.EXPLAINED_LIST_PREFERENCE
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
@@ -24,21 +26,27 @@ import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPrefer
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.misc.auth.authHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.gms.Constants.YOUTUBE_PACKAGE_NAME
 import app.morphe.patches.youtube.misc.playservice.is_21_23_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_28_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_35_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_36_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_47_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.util.insertLiteralOverride
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import java.util.logging.Logger
 
 private const val EXTENSION_SERVICE = "app.morphe.extension.youtube.cast.CastAdFreeService"
+internal const val EXTENSION_SERVICE_CLASS = "Lapp/morphe/extension/youtube/cast/CastAdFreeService;"
+private const val EXTENSION_REMOTE_HOST_INTERFACE = $$"Lapp/morphe/extension/youtube/cast/CastAdFreeService$RemoteHost;"
 private const val LOCAL_NETWORK_PERMISSION = "android.permission.ACCESS_LOCAL_NETWORK"
 private const val MEDIA_ROUTE_PROVIDER_ACTION = "android.media.MediaRoute2ProviderService"
 
@@ -487,4 +495,67 @@ val castingPatch = patch(
 
         // endregion
     }
+
+    finalize {
+        // Only the 21.35 target has been checked for this service lifecycle. A standard install
+        // changes the package name during execute and has its own service in the patched manifest.
+        if (is_21_35_or_greater && !is_21_36_or_greater &&
+            setOrGetFallbackPackageName(YOUTUBE_PACKAGE_NAME) == YOUTUBE_PACKAGE_NAME
+        ) {
+            hookRemotePlaybackService()
+        }
+    }
+}
+
+/**
+ * Root mounts keep the original manifest. The app binds to its remote controls service, leaving
+ * onStartCommand available for a cast. Its notification controller can stop the service when the
+ * local player stops, so the cast temporarily unregisters the service with the app's own setter.
+ */
+private fun hookRemotePlaybackService() {
+    val host = RemotePlaybackServiceCreateFingerprint.classDef
+    val onDestroy = RemotePlaybackServiceDestroyFingerprint.method
+    val matches = RemotePlaybackServiceCreateFingerprint.instructionMatches
+    val setter = matches.first().methodReference
+    val controller = matches.last().fieldReference
+    if (controller.type != setter.definingClass || host.methods.any { it.name == "onStartCommand" }) {
+        Logger.getLogger(host.type).warning("Unexpected remote playback service, skipping the root mount cast hook")
+        return
+    }
+
+    host.addPatchInterface(
+        EXTENSION_REMOTE_HOST_INTERFACE,
+        "patch_setRemoteService",
+        """
+            iget-object v0, p0, $controller
+            invoke-virtual { v0, p1 }, $setter
+            return-void
+        """
+    )
+    host.addMethod(
+        name = "onStartCommand",
+        accessFlags = listOf(AccessFlags.PUBLIC),
+        parameters = listOf("Landroid/content/Intent;", "I", "I"),
+        returnType = "I",
+        smali = """
+            invoke-static { p0, p1, p2, p3 }, $EXTENSION_SERVICE_CLASS->onRemoteStartCommand(Landroid/app/Service;Landroid/content/Intent;II)I
+            move-result v0
+            if-gez v0, :handled
+            invoke-super { p0, p1, p2, p3 }, ${host.superclass}->onStartCommand(Landroid/content/Intent;II)I
+            move-result v0
+            :handled
+            return v0
+        """
+    )
+    onDestroy.addInstruction(
+        0,
+        "invoke-static/range { p0 .. p0 }, $EXTENSION_SERVICE_CLASS->onRemoteDestroy(Landroid/app/Service;)V"
+    )
+    RemoteServiceClassFingerprint.method.addInstructions(
+        0,
+        """
+            const-class v0, ${host.type}
+            return-object v0
+        """
+    )
 }

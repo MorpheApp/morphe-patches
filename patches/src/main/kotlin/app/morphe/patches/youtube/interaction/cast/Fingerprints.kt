@@ -10,6 +10,7 @@ package app.morphe.patches.youtube.interaction.cast
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterLast
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.InstructionLocation.MatchBeforeImmediately
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
@@ -19,6 +20,48 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
 internal const val COPY_ON_WRITE_ARRAY_LIST = "Ljava/util/concurrent/CopyOnWriteArrayList;"
+
+internal object RemoteServiceClassFingerprint : Fingerprint(
+    definingClass = EXTENSION_SERVICE_CLASS,
+    name = "remoteServiceClass",
+    parameters = listOf(),
+    returnType = "Ljava/lang/Class;"
+)
+
+/**
+ * The remote controls service registers itself with the foreground notification controller.
+ */
+internal object RemotePlaybackServiceCreateFingerprint : Fingerprint(
+    definingClass = "Lcom/google/android/libraries/youtube/mdx/mediaroute/service/RemotePlaybackControlsService;",
+    name = "onCreate",
+    parameters = listOf(),
+    returnType = "V",
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            parameters = listOf("Landroid/app/Service;"),
+            returnType = "V"
+        ),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", location = MatchBeforeImmediately())
+    )
+)
+
+/**
+ * Unregisters with the same setter, passing null.
+ */
+internal object RemotePlaybackServiceDestroyFingerprint : Fingerprint(
+    classFingerprint = RemotePlaybackServiceCreateFingerprint,
+    name = "onDestroy",
+    parameters = listOf(),
+    returnType = "V",
+    filters = listOf(
+        methodCall(reference = { RemotePlaybackServiceCreateFingerprint.instructionMatches.first().methodReference }),
+        fieldAccess(
+            reference = { RemotePlaybackServiceCreateFingerprint.instructionMatches.last().fieldReference },
+            location = MatchBeforeImmediately()
+        )
+    )
+)
 
 /**
  * A method of the MDX screen manager, whose screens the app lists in its Cast menu.
