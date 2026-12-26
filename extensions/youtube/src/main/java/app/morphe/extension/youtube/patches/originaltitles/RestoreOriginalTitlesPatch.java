@@ -181,6 +181,13 @@ public final class RestoreOriginalTitlesPatch {
     private static final String LOCKUP_IDENTIFIER = "lockup.e";
 
     /**
+     * Notification of the inbox, also of a group ('expandable_inbox_notification.e'). It includes the id
+     * and the thumbnail of a video, but its accessibility label starts with the text of the notification,
+     * such as 'You got 1 like' of a comment, and not with the title of the video.
+     */
+    private static final String NOTIFICATION_IDENTIFIER = "inbox_notification.e";
+
+    /**
      * Messages between the view model of {@link #LOCKUP_IDENTIFIER} and its accessibility label
      * (renderer context, then accessibility context).
      */
@@ -2495,6 +2502,7 @@ public final class RestoreOriginalTitlesPatch {
      * The opened video title is found before the labeled title, as the element can include
      * other labels that look like a video label, such as the channel label of an artist
      * '@handle, Official Artist Channel' of a Short.
+     * The layout of a notification does not show which text is the title.
      * <p>
      * The text is only shown as loading until the title is verified, so it can be another text,
      * such as the name of a product shown with the video.
@@ -2515,6 +2523,11 @@ public final class RestoreOriginalTitlesPatch {
                     title = text;
                 }
             }
+        }
+        if (title == null && component.contains(NOTIFICATION_IDENTIFIER)) {
+            // Only a verified title is replaced.
+            Logger.printDebug(() -> "Notification has no verified title of: " + videoId + " component: " + component);
+            return null;
         }
         if (title == null && !component.startsWith(SHORTS_TOP_BAR_IDENTIFIER)) {
             title = findOpenedVideoTitle(textNodes, texts);
