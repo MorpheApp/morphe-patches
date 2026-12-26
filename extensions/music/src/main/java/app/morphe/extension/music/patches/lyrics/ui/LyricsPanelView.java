@@ -13,6 +13,7 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.ValueAnimator;
 import android.annotation.SuppressLint;
+import android.app.Activity;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.content.res.Configuration;
@@ -123,6 +124,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.BaseSettings;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.BackCallback;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.ViewAnimations;
 
@@ -353,6 +355,8 @@ public final class LyricsPanelView extends FrameLayout
     private final RectF sharePillRect = new RectF();
     private boolean isShareSelectionMode;
     private boolean shareExportInProgress;
+    @Nullable
+    private Runnable stopBackCallback;
     private final ProgressBar progressBar;
     private final TextView transcribePromptView;
     private final TextView jumpToCurrentView;
@@ -1306,19 +1310,46 @@ public final class LyricsPanelView extends FrameLayout
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
-        if (event.getKeyCode() == KeyEvent.KEYCODE_BACK && fullscreenController.isFullscreen()) {
+        if (event.getKeyCode() == KeyEvent.KEYCODE_BACK && handlesBack()) {
             if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()) {
-                fullscreenController.onBackPressed();
-            }
-            return true;
-        }
-        if (isShareSelectionMode && event.getKeyCode() == KeyEvent.KEYCODE_BACK) {
-            if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled() && !shareExportInProgress) {
-                exitShareSelectionMode();
+                onBack();
             }
             return true;
         }
         return super.dispatchKeyEvent(event);
+    }
+
+    private boolean handlesBack() {
+        return isShareSelectionMode || isFullscreen();
+    }
+
+    private void onBack() {
+        if (!isShareSelectionMode) {
+            fullscreenController.onBackPressed();
+        } else if (!shareExportInProgress) {
+            exitShareSelectionMode();
+        }
+    }
+
+    /**
+     * Call when {@link #handlesBack()} can have changed.
+     */
+    void updateBackCallback() {
+        if (!handlesBack()) {
+            removeBackCallback();
+        } else if (stopBackCallback == null) {
+            Activity activity = Utils.getActivity();
+            if (activity != null) {
+                stopBackCallback = BackCallback.register(activity.getWindow(), this::onBack);
+            }
+        }
+    }
+
+    private void removeBackCallback() {
+        if (stopBackCallback != null) {
+            stopBackCallback.run();
+            stopBackCallback = null;
+        }
     }
 
     @Override
@@ -1476,6 +1507,7 @@ public final class LyricsPanelView extends FrameLayout
         try {
             LyricsManager.getInstance().addListener(this);
             scrollEngine.attach();
+            updateBackCallback();
             applyBackground();
             applyTextColorForCurrentState();
             handler.removeCallbacks(ticker);
@@ -1510,6 +1542,7 @@ public final class LyricsPanelView extends FrameLayout
             }
             setKeepScreenOn(false);
             fullscreenController.onDetached();
+            removeBackCallback();
             footerBlur.cancel();
             scrollEngine.cleanup();
             LyricsManager.getInstance().removeListener(this);
@@ -5759,6 +5792,7 @@ public final class LyricsPanelView extends FrameLayout
         lastBuiltRightAligned = null;
         if (!preserveReusableCaches && isShareSelectionMode) {
             isShareSelectionMode = false;
+            updateBackCallback();
             shareExportInProgress = false;
             shareSelection.clear();
             shareSelectionBar.animate().cancel();
@@ -6980,6 +7014,7 @@ public final class LyricsPanelView extends FrameLayout
             return;
         }
         isShareSelectionMode = true;
+        updateBackCallback();
         shareExportInProgress = false;
         shareSelection.preselectActiveLines(
                 current.lines(),
@@ -7041,6 +7076,7 @@ public final class LyricsPanelView extends FrameLayout
             return;
         }
         isShareSelectionMode = false;
+        updateBackCallback();
         shareExportInProgress = false;
         shareSelection.clear();
         applyShareSelectionHighlights();

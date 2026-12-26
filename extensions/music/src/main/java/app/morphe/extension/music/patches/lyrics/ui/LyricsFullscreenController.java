@@ -306,6 +306,7 @@ final class LyricsFullscreenController {
         // Removing the panel from its old parent clears its keep-screen-on flag.
         LyricsPanelInstaller.updateKeepScreenOnAfterReparent(panel);
         isFullscreen = true;
+        panel.updateBackCallback();
         applyTextColorOverride();
         panel.applyTextSize();
         panel.applyLyricColors();
@@ -344,6 +345,7 @@ final class LyricsFullscreenController {
     }
 
     private void restorePanelAfterFullscreen() {
+        panel.updateBackCallback();
         panel.setBackground(originalPanelBackground);
         originalPanelBackground = null;
         entityPanelBackground = null;
