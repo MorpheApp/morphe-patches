@@ -165,8 +165,16 @@ public final class CaptionPresentation {
             if (!visibleWindow(view) || !(CaptionPosition.hasDefaultHorizontalPlacement(view)
                     || StableCaptionBlocks.showsLocalPage(view))) continue;
             var w = NativeCaptionPlacement.Bounds.of(view);
-            final int x = CaptionViewportPolicy.centeredWindowLeft(content, w.left(), w.right() - w.left());
-            adjust(view, x - w.left(), 0, false);
+            int left = w.left(), width = w.right() - left;
+            if (view instanceof ViewGroup window && view.getScaleX() == 1) {
+                View row = window.getChildAt(0);
+                final int textWidth = StableCaptionBlocks.unpaddedBlockWidth(row);
+                if (textWidth > 0) {
+                    left += row.getLeft();
+                    width = textWidth;
+                }
+            }
+            adjust(view, CaptionViewportPolicy.centeredWindowLeft(content, left, width) - left, 0, false);
         }
     }
 

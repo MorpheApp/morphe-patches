@@ -43,7 +43,6 @@ final class StableCaptionBlockPolicy {
     private static final int MAX_COMPACT_SOURCE_CHARS = 30;
     private static final int MAX_SOURCE_WORDS = 15;
     private static final int MAX_MULTI_ATOM_SOURCE_CHARS = 80;
-    private static final Pattern HORIZONTAL_SPACES = Pattern.compile("[ \\t]+");
     private static final Pattern LINE_BREAKS = Pattern.compile("[\\r\\n]+");
     private static final Pattern WORD_SEPARATORS = Pattern.compile("\\s+");
 
@@ -467,20 +466,22 @@ final class StableCaptionBlockPolicy {
     }
 
     private String text(int from, int to) {
-        StringBuilder s = new StringBuilder();
-        for (int i = from; i < to; i++) s.append(atoms.get(i).text);
-        return normalized(s);
+        StringBuilder span = new StringBuilder();
+        for (int i = from; i < to; i++) appendText(span, atoms.get(i).text);
+        return span.toString().strip();
     }
 
-    private static String normalized(StringBuilder s) {
-        String text = s.toString().strip();
-        for (int i = 0; i < text.length(); i++) {
-            char c = text.charAt(i);
-            if (c == '\t' || (c == ' ' && i > 0 && text.charAt(i - 1) == ' ')) {
-                return HORIZONTAL_SPACES.matcher(text).replaceAll(" ");
+    // Collapse horizontal whitespace as each piece arrives. Keep the trailing
+    // separator in the buffer, since the next candidate extends this one.
+    private static void appendText(StringBuilder span, String raw) {
+        for (int i = 0; i < raw.length(); i++) {
+            char c = raw.charAt(i);
+            if (c == ' ' || c == '\t') {
+                if (span.length() > 0 && span.charAt(span.length() - 1) == ' ') continue;
+                c = ' ';
             }
+            span.append(c);
         }
-        return text;
     }
 
     private boolean bounded(int from, int to) {
@@ -589,6 +590,10 @@ final class StableCaptionBlockPolicy {
     // A soft cadence in source time. Speed and viewport changes must not change provider keys.
     private static final long PAIR_HOLD_MS = 2000;
     private static final int CHANGE_COST = 40;
+    private static final int PUNCTUATION_COST = 45;
+    // Leave at least one reading interval on either side at 2x playback.
+    private static final long MIN_SPLIT_SIDE_MS = 2 * MIN_DURATION_MS;
+    private static final double MAX_SPLIT_LOAD_RATIO = 1.10;
 
     private static double readingCost(int chars, long duration) {
         return chars * (double) chars * 1000 / duration;
@@ -654,13 +659,13 @@ final class StableCaptionBlockPolicy {
             for (int to = from + 1; to <= count && bounded(from, to); to++) {
                 Atom last = atoms.get(to - 1);
                 if (to > from + 1 && (last.barrierBefore || last.start - atoms.get(to - 2).end > MAX_GAP_MS)) break;
-                span.append(last.text);
+                appendText(span, last.text);
                 if (cuts[to] <= 0) continue;
                 long duration = blockEnd(to) - atoms.get(from).start;
                 if (duration <= 0 || duration > MAX_PREVIEW_MS) continue;
                 final long missing = shortfall(duration) + shortfall[to % slots];
                 if (missing > bestShort) continue;
-                String candidate = normalized(span);
+                String candidate = span.toString().strip();
                 int chars = candidate.codePointCount(0, candidate.length());
                 if (to > from + 1 && chars > MAX_MULTI_ATOM_SOURCE_CHARS) break;
                 // Waive the normal page charge at a timed reply, but never reward pulling
@@ -795,15 +800,17 @@ final class StableCaptionBlockPolicy {
             long bestShort = Long.MAX_VALUE;
             double bestCost = Double.POSITIVE_INFINITY;
             for (int to = from + 1; to <= best; to++) {
-                span.append(atoms.get(to - 1).text);
-                if (cuts[to] <= 0) continue;
+                appendText(span, atoms.get(to - 1).text);
+                // Use the same boundary in both directions. A hard source gap allows
+                // the next page to start even when it begins with punctuation.
+                if (to < size && next[to] == 0) continue;
                 if (to < size && next[to] < 0 && Arrays.binarySearch(rows, to) < 0) continue;
                 final long duration = blockEnd(to) - atoms.get(from).start;
                 if (duration <= 0) continue;
                 final long deficit = shortfall(duration);
                 final long missing = deficit * deficit + shortfall[to];
                 if (missing > bestShort) continue;
-                String candidate = normalized(span);
+                String candidate = span.toString().strip();
                 final int chars = candidate.codePointCount(0, candidate.length());
                 final double value = cost[to] + readingCost(chars, duration) + CHANGE_COST
                         + (to > compactEnd ? 90 : 0) + phraseEndCost(candidate, to);
@@ -823,6 +830,7 @@ final class StableCaptionBlockPolicy {
             shortfall[from] = bestShort;
             cost[from] = bestCost;
         }
+        final int expanded = automatic ? CaptionViewportPolicy.expandedReadingWidth(preferred, limit) : limit;
         List<Block> out = new ArrayList<>();
         for (int from = 0; from < size;) {
             int to = Math.abs(next[from]);
@@ -837,11 +845,46 @@ final class StableCaptionBlockPolicy {
                 final int width = automatic
                         ? automaticDisplayWidth(preferred, limit, w -> measure.measure(value, w))
                         : displayWidth(value, limit, measure);
+                // Only split within this page. Both halves must fit the normal width bands.
+                final int cut = automatic && width > expanded ? readingBreak(from, to) : from;
+                if (cut > from) {
+                    String left = text(from, cut);
+                    String right = text(cut, to);
+                    final int leftWidth = automaticDisplayWidth(preferred, limit, w -> measure.measure(left, w));
+                    final int rightWidth = automaticDisplayWidth(preferred, limit, w -> measure.measure(right, w));
+                    if (leftWidth <= expanded && rightWidth <= expanded) {
+                        final long split = atoms.get(cut).start;
+                        out.add(new Block(atoms.get(from).start, split, left, true, leftWidth));
+                        out.add(new Block(split, blockEnd(to), right, true, rightWidth));
+                        from = to;
+                        continue;
+                    }
+                }
                 out.add(new Block(atoms.get(from).start, blockEnd(to), value, true, width));
             }
             from = to;
         }
         return List.copyOf(out);
+    }
+
+    // Minimize the higher of the two reading rates relative to this page.
+    private int readingBreak(int from, int to) {
+        final long start = atoms.get(from).start, end = blockEnd(to);
+        if (end - start < 2 * MIN_SPLIT_SIDE_MS) return from;
+        final int chars = characters[to] - characters[from];
+        double best = MAX_SPLIT_LOAD_RATIO * chars / (end - start);
+        int cut = from;
+        for (int i = from + 1; i < to; i++) {
+            final long at = atoms.get(i).start;
+            if (at - start < MIN_SPLIT_SIDE_MS || end - at < MIN_SPLIT_SIDE_MS || cuts[i] <= 0) continue;
+            final int first = characters[i] - characters[from];
+            final double peak = Math.max((double) first / (at - start), (double) (chars - first) / (end - at));
+            if (peak >= best) continue;
+            if (cuts[i] == WORD && phraseEndCost(atoms.get(i - 1).text.stripTrailing(), i) > PUNCTUATION_COST) continue;
+            best = peak;
+            cut = i;
+        }
+        return cut;
     }
 
     // Neighboring starts usually fill the same two lines up to the same word or
@@ -888,7 +931,7 @@ final class StableCaptionBlockPolicy {
                     && ch != '"' && ch != '\'') {
                 return switch (ch) {
                     case '!', '?', '。', '！', '？', '؟' -> 0;
-                    case '.', '…', ',', ';', ':', '、', '，', '；', '：', '،', '؛' -> 45;
+                    case '.', '…', ',', ';', ':', '、', '，', '；', '：', '،', '؛' -> PUNCTUATION_COST;
                     default -> 135;
                 };
             }
@@ -899,6 +942,10 @@ final class StableCaptionBlockPolicy {
 
     /** Native timeline template used only while source text or a bounded borrowed gap is active. */
     long templateTime(long time) {
+        return templateTime(time, false);
+    }
+
+    long templateTime(long time, boolean gapOnly) {
         int low = 0, high = atoms.size() - 1, found = -1;
         while (low <= high) {
             int mid = (low + high) >>> 1;
@@ -909,7 +956,7 @@ final class StableCaptionBlockPolicy {
         }
         if (found < 0) return -1;
         Atom last = atoms.get(found);
-        if (time < last.end) return last.start;
+        if (time < last.end) return gapOnly ? -1 : last.start;
         if (found + 1 < atoms.size()) {
             Atom next = atoms.get(found + 1);
             if (!next.barrierBefore && next.start - last.end <= MAX_GAP_MS && time < next.start)
