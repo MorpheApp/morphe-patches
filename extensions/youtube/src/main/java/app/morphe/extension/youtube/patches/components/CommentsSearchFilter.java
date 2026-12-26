@@ -24,6 +24,7 @@ import androidx.annotation.Nullable;
 import com.google.protobuf.CodedInputStream;
 import com.google.protobuf.WireFormat;
 
+import java.lang.ref.WeakReference;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -98,18 +99,20 @@ public final class CommentsSearchFilter extends Filter {
     private static final int ID_CLOSE_BUTTON =
             ResourceUtils.getIdentifier(ResourceType.ID, "close_button");
 
-    /**
-     * Words and phrases of the search, all of which a comment must contain, or empty if not searching.
-     */
-    private static volatile List<String> searchTerms = Collections.emptyList();
-    private static volatile String searchText = "";
-    /**
-     * The search applies only to the comments of the video it was made for.
-     */
-    private static volatile String searchVideoId = "";
+    // Publish terms and their scope together. Litho reads them off the UI thread.
+    private record Search(String text, List<String> terms, String videoId,
+                          @Nullable String threadId, WeakReference<View> owner) {
+        boolean searchesReplies() {
+            return threadId != null || owner.get() != null;
+        }
+    }
 
-    @Nullable
-    private static volatile String searchThreadPanelId;
+    private static final Search EMPTY = new Search("", Collections.emptyList(), "", null,
+            new WeakReference<>(null));
+    private static volatile Search mainSearch = EMPTY;
+    private static volatile Search threadSearch = EMPTY;
+    private static volatile Search pageSearch = EMPTY;
+
     private static final String COMMENT_PATH = "comment.e";
     private static final String COMMENT_THREAD_PATH = "comment_thread.e";
 
@@ -262,15 +265,16 @@ public final class CommentsSearchFilter extends Filter {
                               StringFilterGroup matchedGroup,
                               FilterContentType contentType,
                               int contentIndex) {
-        List<String> terms = searchTerms;
-        if (terms.isEmpty() || !isSearchForCurrentVideo()) {
+        Search search = currentSearch();
+        List<String> terms = search.terms;
+        if (terms.isEmpty()) {
             return false;
         }
 
         // Replies can be standalone comments. Never filter an inner comment a second time,
         // or mistake its controls for a separate replies button.
         if (!Utils.contains(path, COMMENT_THREAD_PATH) && Utils.contains(path, COMMENT_PATH)) {
-            if (searchThreadPanelId == null || matchedGroup == commentReplies
+            if (!search.searchesReplies() || matchedGroup == commentReplies
                     || !COMMENT_PATH.equals(identifier)) {
                 return false;
             }
@@ -515,37 +519,52 @@ public final class CommentsSearchFilter extends Filter {
         return terms;
     }
 
-    private static boolean isSearchForCurrentVideo() {
-        if (PAGE_SCOPE.equals(searchThreadPanelId)) return pageOwner.get() != null;
-        if (!searchVideoId.equals(VideoInformation.getVideoId())) return false;
+    private static Search currentSearch() {
+        Search page = pageSearch;
+        Search main = mainSearch;
+        Search thread = threadSearch;
+        if (page == EMPTY && main == EMPTY && thread == EMPTY) return EMPTY;
 
-        String panelId = EngagementPanel.getLastOpenedPanelId();
-        String threadId = searchThreadPanelId;
-        return threadId == null ? !isThreadPanel(panelId) : threadId.equals(panelId);
+        String panel = EngagementPanel.getLastOpenedPanelId();
+        if (isThreadPanel(panel)) {
+            return panel.equals(thread.threadId) && thread.owner.get() != null
+                    && thread.videoId.equals(VideoInformation.getVideoId()) ? thread : EMPTY;
+        }
+        if (page.owner.get() != null && panel == null) {
+            return page;
+        }
+        if (panel != null && !Utils.startsWithAny(panel, COMMENTS_PANEL_ID_PREFIXES)) return EMPTY;
+        return main != EMPTY && main.videoId.equals(VideoInformation.getVideoId()) ? main : EMPTY;
     }
 
-    private static boolean isSearching() {
-        return !searchTerms.isEmpty() && isSearchForCurrentVideo();
+    private static Search searchForButton(View button) {
+        if (PAGE_BUTTON_TAG.equals(button.getTag())) {
+            Search page = pageSearch;
+            return page.owner.get() == button ? page : EMPTY;
+        }
+        Search search = currentSearch();
+        return search == mainSearch || search.owner.get() == button ? search : EMPTY;
     }
 
     private static void setSearch(String text, View source) {
         text = text.trim();
-        List<String> terms = parseSearch(text);
-
-        // Suspend filtering while switching the video or thread.
-        searchTerms = Collections.emptyList();
-        String panelId = EngagementPanel.getLastOpenedPanelId();
-        boolean page = !terms.isEmpty() && PAGE_BUTTON_TAG.equals(source.getTag());
-        pageOwner = new java.lang.ref.WeakReference<>(page ? source : null);
-        searchThreadPanelId = page ? PAGE_SCOPE : isThreadPanel(panelId) ? panelId : null;
-        searchVideoId = VideoInformation.getVideoId();
-        searchText = text;
-        searchTerms = Collections.unmodifiableList(terms);
+        List<String> terms = Collections.unmodifiableList(parseSearch(text));
+        String panel = EngagementPanel.getLastOpenedPanelId();
+        String video = VideoInformation.getVideoId();
+        if (PAGE_BUTTON_TAG.equals(source.getTag())) {
+            pageSearch = new Search(text, terms, video, null, new WeakReference<>(source));
+        } else if (isThreadPanel(panel)) {
+            threadSearch = terms.isEmpty() ? EMPTY
+                    : new Search(text, terms, video, panel, new WeakReference<>(source));
+        } else {
+            mainSearch = terms.isEmpty() ? EMPTY
+                    : new Search(text, terms, video, null, EMPTY.owner);
+        }
         commentIds.clear();
         commentDecisions.clear();
         searchedComments.clear();
         entities.clear();
-        Logger.printDebug(() -> "Comments search: " + terms);
+        Logger.printDebug(() -> "Comment search terms: " + terms.size());
     }
 
     /**
@@ -605,21 +624,19 @@ public final class CommentsSearchFilter extends Filter {
      * @param entityType Field number of the payload in its mutation, the type of the entity.
      */
     public static byte[] onEntityLoaded(int entityType, byte[] payload) {
-        if (searchTerms.isEmpty()) {
+        if (currentSearch().terms.isEmpty()) {
             return payload;
         }
 
         try {
-            if (isSearchForCurrentVideo()) {
-                CodedInputStream input = CodedInputStream.newInstance(payload);
-                // The key of the entity is the first field of its payload.
-                final int tag = input.readTag();
-                if (WireFormat.getTagFieldNumber(tag) == 1
-                        && WireFormat.getTagWireType(tag) == WireFormat.WIRETYPE_LENGTH_DELIMITED) {
-                    List<String> keyIds = findIds(input.readByteArray(), 1);
-                    if (!keyIds.isEmpty()) {
-                        entities.put(keyIds.get(0), new Entity(entityType, payload));
-                    }
+            CodedInputStream input = CodedInputStream.newInstance(payload);
+            // The key of the entity is the first field of its payload.
+            final int tag = input.readTag();
+            if (WireFormat.getTagFieldNumber(tag) == 1
+                    && WireFormat.getTagWireType(tag) == WireFormat.WIRETYPE_LENGTH_DELIMITED) {
+                List<String> keyIds = findIds(input.readByteArray(), 1);
+                if (!keyIds.isEmpty()) {
+                    entities.put(keyIds.get(0), new Entity(entityType, payload));
                 }
             }
         } catch (Exception ex) {
@@ -641,7 +658,8 @@ public final class CommentsSearchFilter extends Filter {
      * that lay out the comment and the labels of its buttons, which are not words of the comment.
      */
     public static byte[] onElementLoaded(byte[] bytes) {
-        List<String> terms = searchTerms;
+        Search search = currentSearch();
+        List<String> terms = search.terms;
         if (terms.isEmpty()) {
             return bytes;
         }
@@ -651,8 +669,7 @@ public final class CommentsSearchFilter extends Filter {
             // as other elements can have a comment thread inside them.
             String elementText = FeedVideoCardsPatch.getElementText(bytes);
             final int templateEnd = FeedVideoCardsPatch.indexOfTemplateExtension(elementText, 0) + ".e".length();
-            if (!elementText.startsWith(COMMENT_THREAD_PATH, templateEnd - COMMENT_THREAD_PATH.length())
-                    || !isSearchForCurrentVideo()) {
+            if (!elementText.startsWith(COMMENT_THREAD_PATH, templateEnd - COMMENT_THREAD_PATH.length())) {
                 return bytes;
             }
 
@@ -760,6 +777,11 @@ public final class CommentsSearchFilter extends Filter {
         }
 
         String panelId = EngagementPanel.getLastOpenedPanelId();
+        Search thread = threadSearch;
+        if (thread != EMPTY && (thread.owner.get() == searchButton
+                ? !Objects.equals(thread.threadId, panelId) : isThreadPanel(panelId))) {
+            threadSearch = EMPTY;
+        }
         final boolean isCommentsPanel = Utils.startsWithAny(panelId, COMMENTS_PANEL_ID_PREFIXES)
                 || isThreadPanel(panelId);
         searchButton.setVisibility(isCommentsPanel ? View.VISIBLE : View.GONE);
@@ -799,9 +821,26 @@ public final class CommentsSearchFilter extends Filter {
 
     // A comment notification can also open a full browse page without a panel header.
     private static final String PAGE_BUTTON_TAG = "morphe_comment_page_search";
-    private static final String PAGE_SCOPE = "morphe-comment-page";
-    private static volatile java.lang.ref.WeakReference<View> pageOwner =
-            new java.lang.ref.WeakReference<>(null);
+    private static final View.OnLayoutChangeListener PAGE_LAYOUT =
+            (view, l, t, r, b, ol, ot, or, ob) -> updatePageButton((ViewGroup) view);
+
+    private static final View.OnAttachStateChangeListener SEARCH_LIFECYCLE =
+            new View.OnAttachStateChangeListener() {
+                @Override
+                public void onViewAttachedToWindow(View view) {
+                    if (PAGE_BUTTON_TAG.equals(view.getTag())) {
+                        // An unfiltered page must also mask the video query behind it.
+                        pageSearch = new Search("", Collections.emptyList(), "", null, new WeakReference<>(view));
+                        updateSearchButtonIcon(view);
+                    }
+                }
+
+                @Override
+                public void onViewDetachedFromWindow(View view) {
+                    if (pageSearch.owner.get() == view) pageSearch = EMPTY;
+                    if (threadSearch.owner.get() == view) threadSearch = EMPTY;
+                }
+            };
 
     public static void onSectionListCreated(View list) {
         if (!Settings.COMMENT_SEARCH.get()) return;
@@ -814,8 +853,8 @@ public final class CommentsSearchFilter extends Filter {
                     if (page.getId() != browseId) continue;
                     ViewGroup toolbar = Utils.getChildViewByResourceName(page, "toolbar");
                     if (toolbar == null) return;
-                    toolbar.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) ->
-                            updatePageButton(toolbar));
+                    toolbar.removeOnLayoutChangeListener(PAGE_LAYOUT);
+                    toolbar.addOnLayoutChangeListener(PAGE_LAYOUT);
                     updatePageButton(toolbar);
                     return;
                 }
@@ -846,12 +885,6 @@ public final class CommentsSearchFilter extends Filter {
             if (icon == null) return;
             FrameLayout search = makeButton(toolbar.getContext(), icon);
             search.setTag(PAGE_BUTTON_TAG);
-            search.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
-                public void onViewAttachedToWindow(View view) {}
-                public void onViewDetachedFromWindow(View view) {
-                    if (pageOwner.get() == view) setSearch("", view);
-                }
-            });
             toolbar.addView(search, Dim.dp48, Dim.dp48);
             updateSearchButtonIcon(search);
         } catch (Exception ex) {
@@ -868,6 +901,7 @@ public final class CommentsSearchFilter extends Filter {
     private static FrameLayout makeButton(Context context, Drawable icon) {
         FrameLayout button = new FrameLayout(context);
         button.setTag(SEARCH_BUTTON_TAG);
+        button.addOnAttachStateChangeListener(SEARCH_LIFECYCLE);
         button.setContentDescription(str("morphe_comment_search_title"));
         button.setClickable(true);
         button.setFocusable(true);
@@ -889,7 +923,7 @@ public final class CommentsSearchFilter extends Filter {
             Drawable icon = iconView.getDrawable();
             if (icon != null) {
                 icon.setTint(ThemeUtils.getAppForegroundColor());
-                iconView.setImageLevel(isSearching() ? 1 : 0);
+                iconView.setImageLevel(searchForButton(searchButton).terms.isEmpty() ? 0 : 1);
             }
         }
     }
@@ -899,19 +933,21 @@ public final class CommentsSearchFilter extends Filter {
                 context,
                 str("morphe_comment_search_title"),
                 str("morphe_comment_search_hint"),
-                isSearching() ? searchText : "",
+                searchForButton(searchButton).text,
                 newText -> {
+                    if (!searchButton.isAttachedToWindow()) return;
                     setSearch(newText, searchButton);
                     updateSearchButtonIcon(searchButton);
                     if (!reloadComments(searchButton)) {
                         // Such as only quotes, which are not a search.
-                        Utils.showSnackbarLong(str(!isSearching()
+                        Utils.showSnackbarLong(str(searchForButton(searchButton).terms.isEmpty()
                                 ? "morphe_comment_search_cleared"
                                 : "morphe_comment_search_applied"));
                     }
                 },
                 str("morphe_settings_clear"),
                 () -> {
+                    if (!searchButton.isAttachedToWindow()) return;
                     setSearch("", searchButton);
                     updateSearchButtonIcon(searchButton);
                     if (!reloadComments(searchButton)) {
