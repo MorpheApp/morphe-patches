@@ -25,6 +25,7 @@ import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patches.music.layout.miniplayer.miniplayerColorHookPatch
+import app.morphe.patches.music.layout.subscriptions.subscriptionsFeedPatch
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.playservice.is_9_38_or_greater
 import app.morphe.patches.music.misc.playservice.is_9_39_or_greater
@@ -45,6 +46,8 @@ import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPrefer
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.seekBarPreference
+import app.morphe.util.ResourceGroup
+import app.morphe.util.copyResources
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import app.morphe.util.indexOfFirstLiteralInstructionOrThrow
@@ -76,8 +79,23 @@ val navigationBarPatch = patch(
         miniplayerColorHookPatch,
         // If a song plays, for the spinning artwork of the glass miniplayer.
         mediaSessionHookPatch,
+        // The page of the Subscriptions button.
+        subscriptionsFeedPatch,
         fixProtoLibraryPatch,
-        versionCheckPatch
+        versionCheckPatch,
+        patch {
+            execute {
+                copyResources(
+                    "musicnavigationbar",
+                    ResourceGroup(
+                        "drawable",
+                        "morphe_music_subscriptions.xml",
+                        "morphe_music_subscriptions_fill.xml",
+                        "morphe_music_subscriptions_outline.xml"
+                    )
+                )
+            }
+        }
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
@@ -99,6 +117,7 @@ val navigationBarPatch = patch(
                             SwitchPreference("morphe_music_hide_navigation_bar_library_button"),
                             SwitchPreference("morphe_music_hide_navigation_bar_upgrade_button"),
                             SwitchPreference("morphe_music_restore_navigation_bar_samples_tab", summary = true),
+                            SwitchPreference("morphe_music_show_navigation_bar_subscriptions_button", summary = true),
                             SwitchPreference("morphe_music_show_navigation_bar_downloads_button"),
                             SwitchPreference("morphe_music_show_navigation_bar_settings_button", titleKey = "morphe_show_settings_button_title"),
                             SwitchPreference("morphe_music_show_navigation_bar_settings_button_type", titleKey = "morphe_show_settings_button_type_title", summary = true),
@@ -202,6 +221,7 @@ val navigationBarPatch = patch(
                     """
                         invoke-static { v$pivotTabRegister }, $EXTENSION_CLASS->hideNavigationButton(Landroid/view/View;)V
                         invoke-static { v$pivotTabRegister }, $EXTENSION_CLASS->setNavigationSettingsButton(Landroid/view/View;)V
+                        invoke-static { v$pivotTabRegister }, $EXTENSION_CLASS->setNavigationSubscriptionsButton(Landroid/view/View;)V
                         invoke-static { v$pivotTabRegister }, $EXTENSION_GLASS_CLASS->navigationTabCreated(Landroid/view/View;)V
                     """
                 )
@@ -226,7 +246,7 @@ val navigationBarPatch = patch(
             }
         }
 
-        // Region for the Samples, Downloads and Settings buttons in the navigation bar.
+        // Region for the Samples, Subscriptions, Downloads and Settings buttons in the navigation bar.
         // The buttons are created with the factory of the buttons shown before the guide response is loaded.
         val navigationButtonFactory = DefaultNavigationButtonsFingerprint.instructionMatches.last().getMethodCalled()
         val factoryType = navigationButtonFactory.definingClass
@@ -319,17 +339,31 @@ val navigationBarPatch = patch(
             }
         }
 
-        // The glass navigation bar shows the indicator behind the button the app shows as selected.
+        // The Subscriptions button has its own icon, and the glass navigation bar shows the indicator
+        // behind the button the app shows as selected.
         NavigationButtonIconsFingerprint.let {
             it.method.apply {
+                val setIconIndex = it.instructionMatches.last().index
+                val setIconInstruction = getInstruction<FiveRegisterInstruction>(setIconIndex)
+                val iconIdRegister = setIconInstruction.registerD
+                addInstructionsAtControlFlowLabel(
+                    setIconIndex,
+                    """
+                        invoke-static { v${setIconInstruction.registerC}, v$iconIdRegister }, $EXTENSION_CLASS->getNavigationButtonIcon(Landroid/widget/ImageView;I)I
+                        move-result v$iconIdRegister
+                    """
+                )
+
                 val selectedRegister = getInstruction<OneRegisterInstruction>(it.instructionMatches[1].index).registerA
                 val iconIndex = it.instructionMatches[4].index
                 val iconRegister = getInstruction<OneRegisterInstruction>(iconIndex).registerA
 
-                addInstruction(
+                addInstructions(
                     iconIndex + 1,
-                    "invoke-static { v$iconRegister, v$selectedRegister }, " +
-                            "$EXTENSION_GLASS_CLASS->navigationButtonIconSet(Landroid/view/View;Z)V"
+                    """
+                        invoke-static { v$iconRegister, v$selectedRegister }, $EXTENSION_CLASS->setNavigationButtonSelected(Landroid/view/View;Z)V
+                        invoke-static { v$iconRegister, v$selectedRegister }, $EXTENSION_GLASS_CLASS->navigationButtonIconSet(Landroid/view/View;Z)V
+                    """
                 )
 
                 // The parameter can also be the ID of a page, which the app shows without changing the selected button.
