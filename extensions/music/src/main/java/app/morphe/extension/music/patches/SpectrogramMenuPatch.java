@@ -7,6 +7,8 @@
 
 package app.morphe.extension.music.patches;
 
+import static app.morphe.extension.shared.innertube.IconOuterClass.YTIconType.EQUALIZER_VALUE;
+
 import android.app.Activity;
 import android.widget.ImageView;
 
@@ -18,10 +20,9 @@ import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.Menu.MenuNavigationItemRenderer;
-import app.morphe.extension.shared.innertube.IconOuterClass.YTIconType;
 
 /**
- * Adds the Spectrogram to the player menu, unless its button is in the top bar.
+ * Adds Spectrogram to the player menu, unless its button is shown in the top bar of the player.
  */
 @SuppressWarnings("unused")
 public final class SpectrogramMenuPatch {
@@ -29,10 +30,10 @@ public final class SpectrogramMenuPatch {
     private static final PlayerMenuItem MENU_ITEM = new PlayerMenuItem(
             Settings.SPECTROGRAM,
             "morphe_music_spectrogram_title",
-            YTIconType.EQUALIZER_VALUE,
+            EQUALIZER_VALUE,
             item -> item.setMorpheSpectrogram(true),
             MenuNavigationItemRenderer::getMorpheSpectrogram,
-            SpectrogramMenuPatch::show
+            SpectrogramMenuPatch::showSpectrogram
     );
 
     private SpectrogramMenuPatch() {
@@ -40,6 +41,9 @@ public final class SpectrogramMenuPatch {
 
     /**
      * Injection point.
+     *
+     * @param items The items that the app adds to the end of the player menu.
+     * @return The menu item renderer of the Spectrogram item, or null if the menu gets none.
      */
     @Nullable
     public static byte[] getSpectrogramMenuItem(List<?> items) {
@@ -48,33 +52,33 @@ public final class SpectrogramMenuPatch {
 
     /**
      * Injection point.
-     * Called after a native menu item has set its icon. The app has no drawable for the icon.
+     * Called after a native menu item has set its icon.
      */
     public static void setMenuItemIcon(@Nullable Object item, ImageView icon) {
-        if (!Settings.SPECTROGRAM.get()) return;
+        if (Settings.SPECTROGRAM_TOP_BAR_BUTTON.get()) return;
 
-        try {
-            if (MENU_ITEM.isItem(item)) {
-                icon.setImageDrawable(new SpectrogramIcon(SpectrogramIcon.Type.SPECTROGRAM));
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "setMenuItemIcon failure", ex);
-        }
+        MENU_ITEM.setIcon(item, () ->
+                icon.setImageDrawable(new SpectrogramIcon(SpectrogramIcon.Type.SPECTROGRAM)));
     }
 
     /**
      * Injection point.
+     * Called on the main thread when an item of a menu is clicked, before the app closes the menu.
      */
     public static void onMenuItemClick(@Nullable Object item) {
         MENU_ITEM.handleClick(item);
     }
 
-    private static void show() {
+    private static void showSpectrogram() {
         try {
             Activity activity = Utils.getActivity();
-            if (activity != null) SpectrogramScreen.show(activity);
+            if (activity == null) {
+                Logger.printException(() -> "No activity to show the spectrogram in");
+                return;
+            }
+            SpectrogramScreen.show(activity);
         } catch (Exception ex) {
-            Logger.printException(() -> "Could not show the spectrogram", ex);
+            Logger.printException(() -> "showSpectrogram failure", ex);
         }
     }
 }

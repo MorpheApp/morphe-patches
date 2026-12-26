@@ -8,11 +8,8 @@
 package app.morphe.patches.music.video.speed
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.InstructionLocation.MatchAfterWithin
-import app.morphe.patcher.methodCall
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
-import app.morphe.patches.music.layout.hide.flyoutmenu.MenuItemFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 
 /**
@@ -25,23 +22,5 @@ internal object PlaybackSpeedButtonClickFingerprint : Fingerprint(
     parameters = listOf(),
     filters = listOf(
         resourceLiteral(ResourceType.STRING, "varispeed_unavailable_message")
-    )
-)
-
-/**
- * Sets the icon of a native menu item. Both branches continue after the icon is set.
- */
-internal object MenuItemSetIconFingerprint : Fingerprint(
-    classFingerprint = MenuItemFingerprint,
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-    returnType = "V",
-    parameters = listOf(),
-    filters = listOf(
-        methodCall(smali = "Landroid/widget/ImageView;->setImageResource(I)V"),
-        // No icon.
-        methodCall(
-            smali = "Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V",
-            location = MatchAfterWithin(5)
-        )
     )
 )

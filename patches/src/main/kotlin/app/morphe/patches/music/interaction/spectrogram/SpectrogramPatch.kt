@@ -32,7 +32,7 @@ private const val BUTTON_VIEW_TAG =
     "app.morphe.extension.music.patches.SpectrogramPlayerButton"
 
 private val spectrogramButtonResourcePatch = patch(
-    description = "Adds the optional Spectrogram button to the top bar of the player."
+    description = "Adds the Spectrogram button to the top bar of the player."
 ) {
     dependsOn(versionCheckPatch)
 
@@ -44,7 +44,7 @@ private val spectrogramButtonResourcePatch = patch(
 @Suppress("unused")
 val spectrogramPatch = patch(
     name = "Spectrogram",
-    description = "Adds an option to show a live spectrogram of the song from a button in the player.",
+    description = "Adds an option to show a live spectrogram of the song from the player menu or a button in the player.",
 ) {
     dependsOn(
         sharedExtensionPatch,

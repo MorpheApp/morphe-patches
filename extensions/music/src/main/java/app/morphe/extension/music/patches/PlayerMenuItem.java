@@ -64,6 +64,20 @@ record PlayerMenuItem(BooleanSetting setting, String titleKey, int iconType,
     }
 
     /**
+     * For an icon type that the app has no drawable for.
+     *
+     * @param item    The menu item renderer of the app, after the app set its icon.
+     * @param setIcon Sets the icon. Only called for this item.
+     */
+    void setIcon(@Nullable Object item, Runnable setIcon) {
+        try {
+            if (setting.get() && isItem(item)) setIcon.run();
+        } catch (Exception ex) {
+            Logger.printException(() -> "Failed to set the icon of the menu item: " + titleKey, ex);
+        }
+    }
+
+    /**
      * @param item The clicked menu item renderer of the app, before the app closes the menu.
      */
     void handleClick(@Nullable Object item) {

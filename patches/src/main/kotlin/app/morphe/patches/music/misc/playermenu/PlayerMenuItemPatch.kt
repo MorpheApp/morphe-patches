@@ -16,7 +16,6 @@ import app.morphe.patches.music.interaction.downloads.hookMenuItemClick
 import app.morphe.patches.music.layout.hide.flyoutmenu.MenuItemFingerprint
 import app.morphe.patches.music.layout.hide.flyoutmenu.MenuItemIconFingerprint
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
-import app.morphe.patches.music.video.speed.MenuItemSetIconFingerprint
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
 import app.morphe.patches.shared.misc.fix.proto.parseByteArrayMethodRef
 import app.morphe.patches.shared.misc.fix.proto.protoDefaultInstanceFingerprint
