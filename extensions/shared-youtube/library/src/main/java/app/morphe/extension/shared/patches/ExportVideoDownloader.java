@@ -8,6 +8,7 @@
 package app.morphe.extension.shared.patches;
 
 import static app.morphe.extension.shared.StringRef.str;
+import static app.morphe.extension.shared.patches.ForceOriginalAudioPatch.ORIGINAL_AUDIO_TRACK_ID_SUFFIX;
 
 import android.app.Activity;
 import android.content.Context;
@@ -132,23 +133,10 @@ public final class ExportVideoDownloader {
 
     private static final Pattern CODECS_PATTERN = Pattern.compile("codecs=\"([^\"]+)\"");
     private static final Pattern QUALITY_LABEL_PATTERN = Pattern.compile("^(\\d+)p");
-    /**
-     * The id of the audio track of the original language ends with this, such as "en.4".
-     */
-    private static final String ORIGINAL_AUDIO_TRACK_SUFFIX = ".4";
 
     private static final String TEMP_FOLDER = "morphe_downloads";
     private static final String TEMP_FILE_SUFFIX = ".tmp";
-    /**
-     * Size of each range request. The server can send larger ranges slowly.
-     */
-    private static final long CHUNK_BYTES = 8L * 1024 * 1024;
-    /**
-     * Times a range request is tried before the download fails.
-     */
-    private static final int CHUNK_ATTEMPTS = 3;
     private static final int HTTP_TIMEOUT_MILLISECONDS = 20_000;
-    private static final int BUFFER_SIZE = 64 * 1024;
     /**
      * Largest thumbnail downloaded as the cover of an audio file.
      */
@@ -341,7 +329,7 @@ public final class ExportVideoDownloader {
                         final int dot = trackId.lastIndexOf('.');
                         String language = dot < 0 ? trackId : trackId.substring(0, dot);
                         String name = track.getDisplayName().isEmpty() ? language : track.getDisplayName();
-                        tracks.add(new Track(trackId, name, language, trackId.endsWith(ORIGINAL_AUDIO_TRACK_SUFFIX)));
+                        tracks.add(new Track(trackId, name, language, trackId.endsWith(ORIGINAL_AUDIO_TRACK_ID_SUFFIX)));
                     }
                 }
             }
@@ -762,7 +750,11 @@ public final class ExportVideoDownloader {
             for (Stream stream : streams) {
                 File file = new File(folder, video.videoId + "." + stream.itag + TEMP_FILE_SUFFIX);
                 files.add(file);
-                downloadStream(video.userAgent, stream, file, downloaded, notification);
+                ExportNotification progress = notification;
+                StreamDownloader.download(stream.url, video.userAgent, stream.contentLength, file, count -> {
+                    downloaded.addAndGet(count);
+                    progress.showProgress();
+                });
             }
 
             List<MediaFormat> formats = new ArrayList<>();
@@ -854,68 +846,6 @@ public final class ExportVideoDownloader {
         } finally {
             if (connection != null) {
                 connection.disconnect();
-            }
-        }
-    }
-
-    /**
-     * Downloads a stream with range requests.
-     *
-     * @param downloaded The size downloaded of all streams of the download, which this adds to.
-     */
-    private static void downloadStream(String userAgent, Stream stream, File file, AtomicLong downloaded,
-                                       ExportNotification notification) throws IOException {
-        final long length = stream.contentLength;
-        byte[] buffer = new byte[BUFFER_SIZE];
-        try (RandomAccessFile output = new RandomAccessFile(file, "rw")) {
-            output.setLength(0);
-            long position = 0;
-            int failures = 0;
-            while (position < length) {
-                final long chunkStart = position;
-                final long chunkEnd = Math.min(length, position + CHUNK_BYTES) - 1;
-                HttpURLConnection connection = null;
-                try {
-                    connection = (HttpURLConnection) new URL(stream.url).openConnection();
-                    connection.setConnectTimeout(HTTP_TIMEOUT_MILLISECONDS);
-                    connection.setReadTimeout(HTTP_TIMEOUT_MILLISECONDS);
-                    connection.setRequestProperty("User-Agent", userAgent);
-                    connection.setRequestProperty("Range", "bytes=" + chunkStart + "-" + chunkEnd);
-                    final int code = connection.getResponseCode();
-                    if (code != HttpURLConnection.HTTP_PARTIAL
-                            && (code != HttpURLConnection.HTTP_OK || chunkStart != 0)) {
-                        throw new IOException("Response code: " + code + " of itag: " + stream.itag);
-                    }
-
-                    output.seek(chunkStart);
-                    try (InputStream input = connection.getInputStream()) {
-                        int read;
-                        while (position < length && (read = input.read(buffer)) > 0) {
-                            final int count = (int) Math.min(read, length - position);
-                            output.write(buffer, 0, count);
-                            position += count;
-                            downloaded.addAndGet(count);
-                            notification.showProgress();
-                        }
-                    }
-                    if (position == chunkStart) {
-                        throw new IOException("Empty response of itag: " + stream.itag);
-                    }
-                    failures = 0;
-                } catch (ExportCanceledException ex) {
-                    throw ex;
-                } catch (IOException ex) {
-                    if (++failures >= CHUNK_ATTEMPTS) {
-                        throw ex;
-                    }
-                    final long failedPosition = position;
-                    Logger.printInfo(() -> "Retrying download of itag: " + stream.itag
-                            + " at: " + failedPosition, ex);
-                } finally {
-                    if (connection != null) {
-                        connection.disconnect();
-                    }
-                }
             }
         }
     }

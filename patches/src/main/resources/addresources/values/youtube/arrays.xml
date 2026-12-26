@@ -1209,6 +1209,18 @@
         <item>openrouter</item>
         <item>mymemory</item>
     </string-array>
+    <string-array name="morphe_vot_yandex_server_entries">
+        <item>@string/morphe_vot_yandex_server_direct</item>
+        <item>@string/morphe_vot_yandex_server_vtrans</item>
+        <item>@string/morphe_vot_yandex_server_toil_dump</item>
+        <item>@string/morphe_vot_openrouter_model_custom</item>
+    </string-array>
+    <string-array name="morphe_vot_yandex_server_entry_values">
+        <item>DIRECT</item>
+        <item>VTRANS</item>
+        <item>TOIL_DUMP</item>
+        <item>CUSTOM</item>
+    </string-array>
 
     <!-- layout.player.icons.playerIconStylePatch -->
     <string-array name="morphe_player_icon_style_entries">

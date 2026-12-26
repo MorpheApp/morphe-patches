@@ -10,7 +10,6 @@ package app.morphe.extension.shared.spoof;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.net.Uri;
 import android.webkit.CookieManager;
 import android.webkit.WebStorage;
 
@@ -28,6 +27,7 @@ import java.util.regex.Pattern;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.ui.SignInWebView;
 import app.morphe.extension.shared.utils.HashUtils;
 
 /**
@@ -446,7 +446,7 @@ public final class WebsiteSignIn {
                 }
                 WebStorage webStorage = WebViewProfiles.getWebStorage(client);
                 for (String url : SIGN_IN_URLS) {
-                    removeCookies(cookieManager, url);
+                    SignInWebView.removeCookies(cookieManager, url);
                     webStorage.deleteOrigin(url);
                 }
                 cookieManager.flush();
@@ -454,38 +454,5 @@ public final class WebsiteSignIn {
                 Logger.printInfo(() -> "Could not remove the cookies", ex);
             }
         });
-    }
-
-    /**
-     * Removes the cookies sent to a url, without the cookies of other sites the app may have.
-     * Cookies cannot be removed by domain, so each one is replaced with an expired cookie.
-     */
-    private static void removeCookies(CookieManager cookieManager, String url) {
-        String cookies = cookieManager.getCookie(url);
-        if (cookies == null) {
-            return;
-        }
-        String host = Uri.parse(url).getHost();
-        for (String cookie : cookies.split(";")) {
-            final int separator = cookie.indexOf('=');
-            String name = (separator < 0 ? cookie : cookie.substring(0, separator)).trim();
-            if (name.isEmpty()) {
-                continue;
-            }
-            String expired = name + "=; Max-Age=0; Path=/; Secure";
-            // A cookie of the host and a cookie of its parent domains can have the same name.
-            cookieManager.setCookie(url, expired);
-            if (host != null && !name.startsWith("__Host-")) {
-                for (int dot = host.indexOf('.'); dot >= 0; dot = host.indexOf('.', dot + 1)) {
-                    String domain = host.substring(dot);
-                    if (domain.indexOf('.', 1) < 0) {
-                        // Not a top level domain.
-                        break;
-                    }
-                    cookieManager.setCookie(url, expired + "; Domain=" + domain);
-                }
-                cookieManager.setCookie(url, expired + "; Domain=" + host);
-            }
-        }
     }
 }

@@ -8,14 +8,20 @@
 package app.morphe.extension.shared.utils;
 
 import java.nio.charset.StandardCharsets;
+import java.security.GeneralSecurityException;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
 
 public final class HashUtils {
 
     public static final String MD5 = "MD5";
     public static final String SHA_1 = "SHA-1";
     public static final String SHA_256 = "SHA-256";
+    public static final String HMAC_SHA_1 = "HmacSHA1";
+    public static final String HMAC_SHA_256 = "HmacSHA256";
 
     private HashUtils() {
     }
@@ -47,6 +53,20 @@ public final class HashUtils {
      */
     public static String hashHex(String algorithm, String text) {
         return toHex(hash(algorithm, text));
+    }
+
+    /**
+     * @param algorithm An algorithm every Android version has, such as {@link #HMAC_SHA_256}.
+     * @param key       The UTF-8 bytes of the text are the key.
+     */
+    public static byte[] hmac(String algorithm, String key, byte[] data) {
+        try {
+            Mac mac = Mac.getInstance(algorithm);
+            mac.init(new SecretKeySpec(key.getBytes(StandardCharsets.UTF_8), algorithm));
+            return mac.doFinal(data);
+        } catch (GeneralSecurityException ex) {
+            throw new IllegalStateException(ex);
+        }
     }
 
     /**

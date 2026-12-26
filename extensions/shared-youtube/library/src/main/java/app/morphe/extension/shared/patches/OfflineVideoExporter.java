@@ -227,7 +227,7 @@ public final class OfflineVideoExporter {
     /**
      * Thrown to stop an export that is canceled with the notification.
      */
-    static final class ExportCanceledException extends IOException {
+    static final class ExportCanceledException extends StreamDownloader.CanceledException {
     }
 
     /**

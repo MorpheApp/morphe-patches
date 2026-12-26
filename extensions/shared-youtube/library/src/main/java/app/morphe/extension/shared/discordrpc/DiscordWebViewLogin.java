@@ -11,13 +11,9 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Dialog;
 import android.content.Context;
-import android.content.Intent;
 import android.net.Uri;
-import android.view.ViewGroup;
-import android.view.Window;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebResourceRequest;
-import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
@@ -56,17 +52,9 @@ public final class DiscordWebViewLogin {
             return;
         }
 
-        WebSettings settings = webView.getSettings();
-        SignInWebView.applySettings(settings);
+        SignInWebView.applySettings(webView.getSettings());
 
-        Dialog dialog = new Dialog(context, android.R.style.Theme_DeviceDefault_NoActionBar);
-        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
-        dialog.setContentView(webView, new ViewGroup.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        dialog.setOnDismissListener(d -> {
-            webView.stopLoading();
-            webView.destroy();
-        });
+        Dialog dialog = SignInWebView.createDialog(context, webView, null);
 
         webView.setWebViewClient(new WebViewClient() {
             @Override
@@ -80,12 +68,7 @@ public final class DiscordWebViewLogin {
                 if (SignInWebView.isAllowed(uri, ALLOWED_HOST_SUFFIXES)) {
                     return false;
                 }
-                // Help, terms and other links of the login page.
-                try {
-                    context.startActivity(new Intent(Intent.ACTION_VIEW, uri));
-                } catch (Exception ex) {
-                    Logger.printInfo(() -> "Could not open link", ex);
-                }
+                SignInWebView.openInBrowser(context, uri);
                 return true;
             }
 
