@@ -176,6 +176,7 @@ public class VoiceOverTranslationPatch {
                     ttsEngine.pause();
                 }
             } else if (state == VideoState.PLAYING) {
+                YandexVoiceOver.onVideoPlaying();
                 ttsEngine.resume();
             } else if (state == VideoState.ENDED) {
                 Logger.printDebug(() -> "Stopping TTS prefetch and abandoning ducking: " + state);

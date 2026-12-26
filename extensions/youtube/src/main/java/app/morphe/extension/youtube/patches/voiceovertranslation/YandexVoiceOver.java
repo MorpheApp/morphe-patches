@@ -49,6 +49,11 @@ final class YandexVoiceOver {
     private static final long TICK_MILLISECONDS = 150;
     private static final long STANDSTILL_MILLISECONDS = 600;
     /**
+     * A video can stay paused for hours in the background, so its time is then read less often.
+     */
+    private static final long IDLE_TICK_MILLISECONDS = 1_000;
+    private static final long IDLE_AFTER_MILLISECONDS = 10_000;
+    /**
      * The time still moves by a few milliseconds after the video is paused.
      */
     private static final long MIN_MOVE_WHILE_STOPPED_MILLISECONDS = 20;
@@ -95,8 +100,16 @@ final class YandexVoiceOver {
     private static int trackErrors;
 
     private static boolean ticking;
+    /**
+     * Only the last scheduled tick runs, so an idle one can be replaced when the video plays.
+     */
+    private static int lastTickId;
     private static long lastVideoTimeMs;
     private static long lastMoveTime;
+    /**
+     * When the video moved, paused or started, to know how long it stands still.
+     */
+    private static long lastActiveTime;
     private static long lastSpeechTime;
 
     private static Phase phase = Phase.OFF;
@@ -236,6 +249,17 @@ final class YandexVoiceOver {
         forEachPlayer(TrackPlayer::pause);
         lastVideoTimeMs = VideoInformation.getVideoTime();
         lastMoveTime = 0;
+        lastActiveTime = SystemClock.elapsedRealtime();
+    }
+
+    /**
+     * Not called in the background, where {@link #tick()} notices that the time moves.
+     */
+    static void onVideoPlaying() {
+        if (ticking) {
+            lastActiveTime = SystemClock.elapsedRealtime();
+            scheduleTick(TICK_MILLISECONDS);
+        }
     }
 
     static void updateVolume() {
@@ -423,8 +447,18 @@ final class YandexVoiceOver {
             ticking = true;
             lastVideoTimeMs = VideoInformation.getVideoTime();
             lastMoveTime = 0;
-            Utils.runOnMainThreadDelayed(YandexVoiceOver::tick, TICK_MILLISECONDS);
+            lastActiveTime = SystemClock.elapsedRealtime();
+            scheduleTick(TICK_MILLISECONDS);
         }
+    }
+
+    private static void scheduleTick(long delayMs) {
+        final int id = ++lastTickId;
+        Utils.runOnMainThreadDelayed(() -> {
+            if (id == lastTickId) {
+                tick();
+            }
+        }, delayMs);
     }
 
     /**
@@ -435,8 +469,6 @@ final class YandexVoiceOver {
             ticking = false;
             return;
         }
-        Utils.runOnMainThreadDelayed(YandexVoiceOver::tick, TICK_MILLISECONDS);
-
         final long now = SystemClock.elapsedRealtime();
         final long timeMs = VideoInformation.getVideoTime();
         // The state is not updated in the background, so a video whose time moves is not paused.
@@ -447,7 +479,9 @@ final class YandexVoiceOver {
         lastVideoTimeMs = timeMs;
         if (moved) {
             lastMoveTime = now;
+            lastActiveTime = now;
         }
+        scheduleTick(now - lastActiveTime < IDLE_AFTER_MILLISECONDS ? TICK_MILLISECONDS : IDLE_TICK_MILLISECONDS);
         final boolean playing = timeMs >= 0
                 && now - lastMoveTime < (stopped ? 2 * TICK_MILLISECONDS : STANDSTILL_MILLISECONDS);
 
