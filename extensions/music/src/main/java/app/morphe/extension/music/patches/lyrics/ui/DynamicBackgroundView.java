@@ -55,7 +55,7 @@ final class DynamicBackgroundView extends View {
     private static final long FRAME_INTERVAL_MS = 50L;
     private static final long MIN_FRAME_DELAY_MS = 16L;
     /** How often a paused track is checked for playback resuming. */
-    private static final long PAUSED_POLL_INTERVAL_MS = 250L;
+    private static final long PAUSED_POLL_INTERVAL_MS = 100L;
     private static final long ARTWORK_TRANSITION_DURATION_MS = 1000L;
     private static final long ROTATION_TICK_INTERVAL_MS = 50L;
     /** Frames further apart than this, such as after a pause, do not jump the animation ahead. */
@@ -143,6 +143,7 @@ final class DynamicBackgroundView extends View {
     private long transitionStartUptimeMs;
     private long lastDrawUptimeMs;
     private long lastRotationTickUptimeMs;
+    private boolean wasMoving;
 
     private final boolean previewMode;
     private boolean previewAnimated = true;
@@ -461,8 +462,7 @@ final class DynamicBackgroundView extends View {
     @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
-        lastDrawUptimeMs = 0;
-        lastRotationTickUptimeMs = 0;
+        resetFrameTiming();
         updateActive();
     }
 
@@ -470,7 +470,14 @@ final class DynamicBackgroundView extends View {
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         removeCallbacks(frameRunnable);
+        wasMoving = false;
         releaseVisualizer();
+    }
+
+    private void resetFrameTiming() {
+        lastDrawUptimeMs = 0;
+        lastRotationTickUptimeMs = 0;
+        wasMoving = false;
     }
 
     @Override
@@ -488,6 +495,7 @@ final class DynamicBackgroundView extends View {
     private void updateActive() {
         if (!isActive()) {
             removeCallbacks(frameRunnable);
+            resetFrameTiming();
             releaseVisualizer();
             return;
         }
@@ -556,8 +564,12 @@ final class DynamicBackgroundView extends View {
         }
         if (needsNextFrame()) {
             invalidate();
-        } else if (isAnimated()) {
-            postDelayed(frameRunnable, PAUSED_POLL_INTERVAL_MS);
+        } else {
+            wasMoving = false;
+            lastRotationTickUptimeMs = 0;
+            if (isAnimated()) {
+                postDelayed(frameRunnable, PAUSED_POLL_INTERVAL_MS);
+            }
         }
     }
 
@@ -573,8 +585,10 @@ final class DynamicBackgroundView extends View {
         final long now = SystemClock.uptimeMillis();
         final boolean animated = isAnimated();
         final boolean moving = animated && (previewMode || LyricsManager.getInstance().isPlaying());
+        final boolean resumed = moving && !wasMoving;
+        wasMoving = moving;
 
-        final float elapsedSeconds = lastDrawUptimeMs > 0
+        final float elapsedSeconds = (lastDrawUptimeMs > 0 && !resumed)
                 ? Math.min((now - lastDrawUptimeMs) / 1000.0f, MAX_FRAME_ELAPSED_SECONDS)
                 : FRAME_INTERVAL_MS / 1000.0f;
         lastDrawUptimeMs = now;
@@ -599,7 +613,11 @@ final class DynamicBackgroundView extends View {
 
     /** The rotation advances in fixed ticks, and only while the track plays (or always in preview). */
     private void updateRotationTime(long now, boolean moving) {
-        if (!moving || lastRotationTickUptimeMs == 0) {
+        if (!moving) {
+            lastRotationTickUptimeMs = 0;
+            return;
+        }
+        if (lastRotationTickUptimeMs == 0) {
             lastRotationTickUptimeMs = now;
             return;
         }
