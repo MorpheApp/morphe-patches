@@ -56,6 +56,10 @@ public final class LiquidGlassSettings {
         return isActive(Settings.LIQUID_GLASS_PLAYER_BUTTONS);
     }
 
+    public static boolean isSnackbarActive() {
+        return isActive(Settings.LIQUID_GLASS_SNACKBAR);
+    }
+
     /**
      * @return If the detached search button is shown.
      */

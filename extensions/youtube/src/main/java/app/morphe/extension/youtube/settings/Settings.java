@@ -535,11 +535,12 @@ public class Settings extends SharedYouTubeSettings {
 
     // Snackbar (General)
     public static final BooleanSetting HIDE_SNACKBAR = new BooleanSetting("morphe_hide_snackbar", FALSE, true);
-    public static final BooleanSetting CUSTOM_SNACKBAR_THEME = new BooleanSetting("morphe_custom_snackbar_theme", FALSE, true, parentNot(HIDE_SNACKBAR));
-    public static final StringSetting CUSTOM_SNACKBAR_COLOR_DARK = new StringSetting("morphe_custom_snackbar_color_dark", "#212121", true, parentsAll(parentNot(HIDE_SNACKBAR), parent(CUSTOM_SNACKBAR_THEME)));
-    public static final StringSetting CUSTOM_SNACKBAR_COLOR_LIGHT = new StringSetting("morphe_custom_snackbar_color_light", "#F1F1F1", true, parentsAll(parentNot(HIDE_SNACKBAR), parent(CUSTOM_SNACKBAR_THEME)));
-    public static final StringSetting CUSTOM_SNACKBAR_STROKE_COLOR = new StringSetting("morphe_custom_snackbar_stroke_color", "#00000000", true, parentsAll(parentNot(HIDE_SNACKBAR), parent(CUSTOM_SNACKBAR_THEME)));
-    public static final IntegerSetting CUSTOM_SNACKBAR_CORNER_RADIUS = new IntegerSetting("morphe_custom_snackbar_corner_radius", 8, true, parentsAll(parentNot(HIDE_SNACKBAR), parent(CUSTOM_SNACKBAR_THEME)));
+    public static final BooleanSetting SNACKBAR_GLASS = new BooleanSetting("morphe_snackbar_glass", FALSE, true, parentNot(HIDE_SNACKBAR));
+    public static final BooleanSetting CUSTOM_SNACKBAR_THEME = new BooleanSetting("morphe_custom_snackbar_theme", FALSE, true, parentsAll(parentNot(HIDE_SNACKBAR), parentNot(SNACKBAR_GLASS)));
+    public static final StringSetting CUSTOM_SNACKBAR_COLOR_DARK = new StringSetting("morphe_custom_snackbar_color_dark", "#212121", true, parentsAll(parentNot(HIDE_SNACKBAR), parentNot(SNACKBAR_GLASS), parent(CUSTOM_SNACKBAR_THEME)));
+    public static final StringSetting CUSTOM_SNACKBAR_COLOR_LIGHT = new StringSetting("morphe_custom_snackbar_color_light", "#F1F1F1", true, parentsAll(parentNot(HIDE_SNACKBAR), parentNot(SNACKBAR_GLASS), parent(CUSTOM_SNACKBAR_THEME)));
+    public static final StringSetting CUSTOM_SNACKBAR_STROKE_COLOR = new StringSetting("morphe_custom_snackbar_stroke_color", "#00000000", true, parentsAll(parentNot(HIDE_SNACKBAR), parentNot(SNACKBAR_GLASS), parent(CUSTOM_SNACKBAR_THEME)));
+    public static final IntegerSetting CUSTOM_SNACKBAR_CORNER_RADIUS = new IntegerSetting("morphe_custom_snackbar_corner_radius", 8, true, parentsAll(parentNot(HIDE_SNACKBAR), parentsAny(CUSTOM_SNACKBAR_THEME, SNACKBAR_GLASS)));
 
     // Toolbar (General)
     public static final BooleanSetting HIDE_TOOLBAR_CAST_BUTTON = new BooleanSetting("morphe_hide_toolbar_cast_button", FALSE, true);
@@ -962,6 +963,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting LIQUID_GLASS_MENUS = new BooleanSetting("morphe_liquid_glass_menus", TRUE, parentsAll(LIQUID_GLASS, GLASS_MENUS));
     public static final BooleanSetting LIQUID_GLASS_BADGES = new BooleanSetting("morphe_liquid_glass_badges", TRUE, parentsAll(LIQUID_GLASS, FEED_GLASS_BADGES));
     public static final BooleanSetting LIQUID_GLASS_PLAYER_BUTTONS = new BooleanSetting("morphe_liquid_glass_player_buttons", TRUE, parentsAll(LIQUID_GLASS, GLASS_PLAYER_CONTROL_BUTTONS));
+    public static final BooleanSetting LIQUID_GLASS_SNACKBAR = new BooleanSetting("morphe_liquid_glass_snackbar", TRUE, parentsAll(LIQUID_GLASS, SNACKBAR_GLASS));
     public static final BooleanSetting LIQUID_GLASS_DETACHED_SEARCH = new BooleanSetting("morphe_liquid_glass_detached_search", TRUE, parentsAll(LIQUID_GLASS, NAVIGATION_BAR_GLASS, LIQUID_GLASS_NAVIGATION_BAR));
     public static final BooleanSetting LIQUID_GLASS_HOLD_DRAG_TABS = new BooleanSetting("morphe_liquid_glass_hold_drag_tabs", TRUE, parentsAll(LIQUID_GLASS, NAVIGATION_BAR_GLASS, LIQUID_GLASS_NAVIGATION_BAR));
     public static final BooleanSetting PLAYER_TOP_BUTTONS_BACKGROUND = new BooleanSetting("morphe_player_top_buttons_background", FALSE);

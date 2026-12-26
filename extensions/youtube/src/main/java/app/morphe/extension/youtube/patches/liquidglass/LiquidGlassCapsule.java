@@ -31,10 +31,27 @@ import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Surfac
 import app.morphe.extension.youtube.settings.Settings;
 
 /**
- * The liquid glass of a navigation bar or of a miniplayer. It is drawn again only when it changes by itself or when
+ * The liquid glass of a navigation bar, of a miniplayer or of a snackbar. It is drawn again only when it changes by itself or when
  * the copy of the page behind it is outdated, as the pages move in that copy by themselves.
  */
 final class LiquidGlassCapsule {
+
+    /**
+     * What is drawn as the glass.
+     */
+    enum Kind {
+        NAVIGATION_BAR,
+        MINIPLAYER,
+        SNACKBAR;
+
+        boolean isActive() {
+            return switch (this) {
+                case NAVIGATION_BAR -> LiquidGlassSettings.isNavbarActive();
+                case MINIPLAYER -> LiquidGlassSettings.isMiniplayerActive();
+                case SNACKBAR -> LiquidGlassSettings.isSnackbarActive();
+            };
+        }
+    }
 
     static final int TINT_DARK = 0xFF1A1C22;
     static final int TINT_LIGHT = 0xFFFFFFFF;
@@ -43,7 +60,7 @@ final class LiquidGlassCapsule {
     static final float MIN_TINT_ALPHA = 0.04f;
     static final float MAX_TINT_ALPHA = 0.78f;
     /**
-     * The blur of the miniplayer, as it has small text over the texts of the page.
+     * The blur of the miniplayer and of the snackbar, as they have small text over the texts of the page.
      */
     private static final float MINIPLAYER_BLUR_DP = 5;
     static final float CONTRAST_TINT = 0.55f;
@@ -82,6 +99,7 @@ final class LiquidGlassCapsule {
         ICON.setStrokeCap(Paint.Cap.ROUND);
     }
 
+    private final Kind kind;
     private final boolean navigationBar;
     private final Surface surface = new Surface();
     private final Surface searchSurface = new Surface();
@@ -119,10 +137,14 @@ final class LiquidGlassCapsule {
      */
     private int darkPlayerColor;
 
-    LiquidGlassCapsule(View view, boolean navigationBar) {
-        this.navigationBar = navigationBar;
+    LiquidGlassCapsule(View view, Kind kind) {
+        this.kind = kind;
+        navigationBar = kind == Kind.NAVIGATION_BAR;
         // The navigation bar is drawn over the player and the page that the app darkens under it.
-        backdrop = LiquidGlassEngine.SUPPORTED ? new LiquidGlassBackdrop(!navigationBar) : null;
+        // A snackbar is also shown over the page of the video, which is drawn after the player.
+        backdrop = LiquidGlassEngine.SUPPORTED
+                ? new LiquidGlassBackdrop(!navigationBar, kind == Kind.SNACKBAR)
+                : null;
 
         ViewTreeObserver.OnPreDrawListener preDrawListener = () -> {
             onPreDraw(view);
@@ -137,16 +159,12 @@ final class LiquidGlassCapsule {
                 });
     }
 
-    private boolean isActive() {
-        return navigationBar ? LiquidGlassSettings.isNavbarActive() : LiquidGlassSettings.isMiniplayerActive();
-    }
-
     /**
      * A view that is invalidated here is still drawn in the same frame.
      */
     private void onPreDraw(View view) {
         try {
-            if (!isActive()) {
+            if (!kind.isActive()) {
                 // Turned off in the settings.
                 clearBackdrop();
                 if (navigationBar) {

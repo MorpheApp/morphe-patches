@@ -7,6 +7,9 @@
 
 package app.morphe.patches.youtube.layout.buttons.overlay
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.misc.litho.hosts.lithoHostsPatch
@@ -19,7 +22,10 @@ import app.morphe.patches.youtube.layout.buttons.action.addQuickActionsContainer
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
+import app.morphe.util.findInstructionIndicesReversed
 import app.morphe.util.setExtensionIsPatchIncluded
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/GlassPlayerControlsPatch;"
@@ -28,8 +34,8 @@ private const val EXTENSION_CLASS =
 val glassPlayerControlButtonsPatch = patch(
     name = "Glass player control buttons",
     description = "Adds an option to draw the background of the player control buttons, of the video time, " +
-            "of the fullscreen quick actions, of the SponsorBlock skip buttons and of the swipe controls overlay " +
-            "as frosted glass.",
+            "of the fullscreen quick actions, of the SponsorBlock skip buttons and of the swipe controls overlay, " +
+            "and the heatmap shown while seeking, as frosted glass.",
 ) {
     dependsOn(
         sharedExtensionPatch,
@@ -63,6 +69,36 @@ val glassPlayerControlButtonsPatch = patch(
         )
 
         addQuickActionsContainerHook("$EXTENSION_CLASS->onQuickActionsContainer(Landroid/view/ViewGroup;)V")
+
+        // The app draws the heatmap with one of several styles, and every style draws its shapes as paths.
+        HeatmapDrawFingerprint.let {
+            it.classDef.methods.forEach { method ->
+                method.findInstructionIndicesReversed(HeatmapDrawFingerprint.filters!!.first()).forEach { index ->
+                    val drawPath = method.getInstruction<FiveRegisterInstruction>(index)
+                    method.replaceInstruction(
+                        index,
+                        "invoke-static { v${drawPath.registerC}, v${drawPath.registerD}, v${drawPath.registerE} }, " +
+                                "$EXTENSION_CLASS->drawHeatmapShape(Landroid/graphics/Canvas;Landroid/graphics/Path;Landroid/graphics/Paint;)V"
+                    )
+                }
+            }
+
+            it.method.apply {
+                val drawRect = it.instructionMatches.last()
+                val registers = drawRect.getInstruction<RegisterRangeInstruction>()
+                val firstRegister = registers.startRegister
+                replaceInstruction(
+                    drawRect.index,
+                    "invoke-static/range { v$firstRegister .. v${firstRegister + registers.registerCount - 1} }, " +
+                            "$EXTENSION_CLASS->drawHeatmapBase(Landroid/graphics/Canvas;FFFFLandroid/graphics/Paint;)V"
+                )
+            }
+
+            it.method.addInstruction(
+                0,
+                "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onDrawHeatmap(Landroid/view/View;)V"
+            )
+        }
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
     }
