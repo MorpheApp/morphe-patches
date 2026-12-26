@@ -304,6 +304,7 @@ final class CrossfadeTestEnv {
         ((java.util.Map<?, ?>) get("heldPlaybacks")).clear();
         set("streamFetchCheck", (java.util.function.BooleanSupplier) () -> false);
         set("pollIdleStreakStartMs", 0L);
+        set("nextSongRequested", false);
         ((java.util.Collection<?>) get("fadingOutPlayers")).clear();
     }
 
