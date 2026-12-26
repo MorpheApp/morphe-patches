@@ -3083,6 +3083,17 @@ Automatic recording stops in incognito, when account identity is unavailable, or
     <string name="morphe_shorts_playback_speed_flyout_button_title">Show Playback speed in the Shorts menu</string>
     <string name="morphe_shorts_playback_speed_flyout_button_summary">Adds a Playback speed item to the Shorts player menu</string>
 
+    <!-- video.speed.shorts.shortsSpeedLockPatch -->
+    <string name="morphe_shorts_speed_lock_title">Hold the side of a Short to play faster</string>
+    <string name="morphe_shorts_speed_lock_summary">Holding the left or right side plays at the tap and hold speed. Slide down while holding to keep that speed, and swipe down again for normal speed</string>
+    <string name="morphe_shorts_speed_lock_speed_pill">%s speed</string>
+    <string name="morphe_shorts_speed_lock_locked_pill">Locked at %s speed</string>
+    <string name="morphe_shorts_speed_lock_normal_pill">Back to normal speed</string>
+    <string name="morphe_shorts_speed_lock_slide_to_lock">Slide down to lock %s</string>
+    <string name="morphe_shorts_speed_lock_release_to_lock">Release to lock %s</string>
+    <string name="morphe_shorts_speed_lock_slide_for_normal">Slide down for normal speed</string>
+    <string name="morphe_shorts_speed_lock_release_for_normal">Release for normal speed</string>
+
     <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
     <string name="morphe_vot_screen_title">Voice over translation</string>
     <string name="morphe_vot_enabled_ai_hint">Dub foreign videos by speaking translated subtitles aloud with TTS</string>
