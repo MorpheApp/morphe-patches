@@ -54,6 +54,11 @@ public final class SmartDownloadsPatch {
     private SmartDownloadsPatch() {
     }
 
+    @SuppressWarnings("SameReturnValue")
+    public static boolean isPatchIncluded() {
+        return false; // Modified during patching.
+    }
+
     /**
      * Injection point.
      * Called when a download controller is created, which can be before Smart downloads is turned on.

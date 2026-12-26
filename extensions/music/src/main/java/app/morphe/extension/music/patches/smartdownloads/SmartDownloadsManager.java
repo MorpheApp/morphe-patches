@@ -11,12 +11,17 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.graphics.Bitmap;
 import android.media.MediaMetadata;
+import android.media.ThumbnailUtils;
 import android.os.SystemClock;
 
 import androidx.annotation.Nullable;
 
 import java.io.File;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
@@ -63,6 +68,10 @@ public final class SmartDownloadsManager {
      * Tracks that are not downloaded and were not played for this long are forgotten.
      */
     private static final long STALE_TRACK_DAYS = 90;
+    /**
+     * Songs that were only opened are kept at least this long, and otherwise until the end of the day.
+     */
+    private static final long ONLY_OPENED_MIN_AGE_MS = TimeUnit.HOURS.toMillis(1);
     private static final int THUMBNAIL_SIZE_PX = 120;
     /**
      * How long metadata of the next song can wait for its video id.
@@ -129,6 +138,19 @@ public final class SmartDownloadsManager {
             }
         }
         return current;
+    }
+
+    /**
+     * Runs work of the dashboard on the thread that reads and writes the tracks, in the order it is started.
+     */
+    void execute(Runnable task) {
+        executor.execute(() -> {
+            try {
+                task.run();
+            } catch (Exception ex) {
+                Logger.printException(() -> "execute failure", ex);
+            }
+        });
     }
 
     // region Settings.
@@ -259,10 +281,10 @@ public final class SmartDownloadsManager {
         Bitmap thumbnail = metadataThumbnail;
         executor.execute(() -> {
             try {
-                store.updateMetadata(videoId, currentTitle, currentArtist);
+                store.recordOpened(videoId, System.currentTimeMillis(), currentTitle, currentArtist);
                 if (thumbnail != null) store.saveThumbnail(videoId, thumbnail);
             } catch (Exception ex) {
-                Logger.printException(() -> "updateMetadata failure", ex);
+                Logger.printException(() -> "recordOpened failure", ex);
             }
         });
     }
@@ -303,8 +325,11 @@ public final class SmartDownloadsManager {
         lastPlaybackPositionMs = 0;
         countedCurrentPlay = false;
 
+        if (!Settings.SMART_DOWNLOADS.get()) return;
+        worker.resume();
+
         final long now = System.currentTimeMillis();
-        if (Settings.SMART_DOWNLOADS.get() && now - lastMaintenanceMs >= MAINTENANCE_INTERVAL_MS) {
+        if (now - lastMaintenanceMs >= MAINTENANCE_INTERVAL_MS) {
             lastMaintenanceMs = now;
             executor.execute(this::runMaintenance);
         }
@@ -393,9 +418,43 @@ public final class SmartDownloadsManager {
      * Downloads a song with the highest priority.
      */
     public void requestDownload(String videoId) {
+        requestDownload(videoId, null, null, false);
+    }
+
+    /**
+     * @param recommended If the song is one of the recommendations or of the songs of Ask Music.
+     */
+    public void requestDownload(String videoId, @Nullable String title, @Nullable String artist, boolean recommended) {
+        SmartDownloadTrack track = store.markRequested(
+                videoId, SmartDownloadTrack.PRIORITY_CRITICAL, recommended, title, artist);
+        worker.enqueue(videoId, SmartDownloadTrack.PRIORITY_CRITICAL,
+                Math.max(track.recommendationScore, EXPLICIT_DEFAULT_SCORE));
+    }
+
+    /**
+     * Turns Smart downloads on or off. The queue is kept while it's off.
+     */
+    public void setEnabled(boolean enabled) {
+        Settings.SMART_DOWNLOADS.save(enabled);
+        if (enabled) worker.resume();
+        SmartDownloadsToolbarButton.update();
+    }
+
+    void removeFromQueue(String videoId) {
+        worker.removeFromQueue(videoId);
+    }
+
+    /**
+     * @return If the download was canceled, which fails if it finished already
+     *         or the app cannot remove songs right now.
+     */
+    boolean cancelDownload(String videoId) {
         SmartDownloadTrack track = store.getTrack(videoId);
-        queue(videoId, SmartDownloadTrack.PRIORITY_CRITICAL,
-                track != null ? track.recommendationScore : EXPLICIT_DEFAULT_SCORE);
+        if (track == null || !track.isDownloading || !SmartDownloadsPatch.canRemoveTracks()) {
+            return false;
+        }
+        evictTrack(videoId, str("morphe_music_smart_downloads_reason_canceled"));
+        return true;
     }
 
     void onTrackDownloadStarted(String videoId) {
@@ -404,6 +463,7 @@ public final class SmartDownloadsManager {
 
     void onTrackDownloadVerified(String videoId) {
         store.markCached(videoId, System.currentTimeMillis(), 0);
+        SmartDownloadsToolbarButton.update();
         DownloadLyricsSync.onVideoDownloaded(videoId);
     }
 
@@ -444,9 +504,31 @@ public final class SmartDownloadsManager {
 
     // region Cleanup.
 
+    /**
+     * Forgets the songs of the previous days that were only opened.
+     */
+    void removeOnlyOpenedBeforeToday() {
+        final long startOfDayMs = LocalDate.now().atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli();
+        removeOnlyOpened(Math.min(startOfDayMs, System.currentTimeMillis() - ONLY_OPENED_MIN_AGE_MS));
+    }
+
+    /**
+     * Forgets all songs that were only opened.
+     *
+     * @return The number of songs that were forgotten.
+     */
+    int removeOnlyOpened() {
+        return removeOnlyOpened(Long.MAX_VALUE);
+    }
+
+    private int removeOnlyOpened(long cutoffMs) {
+        return store.removeOnlyOpened(cutoffMs, getQueuedIds());
+    }
+
     private void runMaintenance() {
         try {
             syncWithOfflineStorage();
+            removeOnlyOpenedBeforeToday();
             final long now = System.currentTimeMillis();
             store.removeStaleTracks(now - TimeUnit.DAYS.toMillis(STALE_TRACK_DAYS));
 
@@ -484,11 +566,12 @@ public final class SmartDownloadsManager {
     /**
      * Removes the least valuable songs if one more song would be over the limits.
      *
-     * @return If there is room for one more song.
+     * @return If there is room for one more song, which there is not if too many songs are pinned or protected.
      */
     boolean makeRoomForNewTrack() {
         List<SmartDownloadTrack> overLimits = SmartCleanupEngine.findTracksOverLimits(
                 store.getAllTracksSorted(), getMaxSongs(), getMaxStorageBytes(), getStorageMode(), true);
+        if (!hasRoomWithout(overLimits)) return false;
         if (overLimits.isEmpty()) return true;
         if (getCleanupMode() == CleanupMode.NEVER || !SmartDownloadsPatch.canRemoveTracks()) return false;
 
@@ -497,6 +580,14 @@ public final class SmartDownloadsManager {
             evictTrack(track.videoId, reason);
         }
         return true;
+    }
+
+    private boolean hasRoomWithout(List<SmartDownloadTrack> removed) {
+        long bytes = getUsedStorageBytes() + SmartDownloadTrack.DEFAULT_ESTIMATED_BYTES;
+        for (SmartDownloadTrack track : removed) {
+            bytes -= track.effectiveSizeBytes();
+        }
+        return store.getCachedCount() - removed.size() < getMaxSongs() && bytes <= getStorageBudgetBytes();
     }
 
     public List<SmartDownloadTrack> getCleanupCandidates() {
@@ -520,6 +611,7 @@ public final class SmartDownloadsManager {
     private void evictTrack(String videoId, String reason) {
         SmartDownloadsPatch.removeTrack(videoId);
         store.markEvicted(videoId, reason);
+        SmartDownloadsToolbarButton.update();
     }
 
     /**
@@ -592,6 +684,11 @@ public final class SmartDownloadsManager {
         return store.toggleProtected(videoId);
     }
 
+    @Nullable
+    public SmartDownloadTrack getTrack(String videoId) {
+        return store.getTrack(videoId);
+    }
+
     public boolean isPinned(String videoId) {
         return store.isPinned(videoId);
     }
@@ -604,25 +701,38 @@ public final class SmartDownloadsManager {
         return store.getActivityLog();
     }
 
-    public int getPendingCount() {
-        return worker.getPendingCount();
+    /**
+     * @return The number of songs that are downloading or waiting in the queue.
+     */
+    public int getQueuedCount() {
+        return worker.getPendingCount() + store.getDownloadingCount();
     }
 
     public List<SmartDownloadWorker.QueueItem> getPendingQueue() {
         return worker.getPendingSnapshot();
     }
 
+    Set<String> getQueuedIds() {
+        Set<String> queuedIds = new HashSet<>();
+        for (SmartDownloadWorker.QueueItem item : worker.getPendingSnapshot()) {
+            queuedIds.add(item.videoId);
+        }
+        return queuedIds;
+    }
+
     public long getUsedStorageBytes() {
         return store.getTotalCachedStorageBytes();
     }
 
-    public long getRemainingStorageBytes() {
-        final long budget = SmartCleanupEngine.effectiveStorageBudgetBytes(getMaxStorageBytes(), getStorageMode());
-        return Math.max(0, budget - getUsedStorageBytes());
+    static long getStorageBudgetBytes() {
+        return SmartCleanupEngine.effectiveStorageBudgetBytes(getMaxStorageBytes(), getStorageMode());
     }
 
-    public long getAvailableDeviceBytes() {
-        return SmartDownloadWorker.getAvailableDeviceBytes();
+    /**
+     * Saves the cover of a song that is downloaded before it was played.
+     */
+    void saveCover(String videoId, Bitmap cover) {
+        store.saveThumbnail(videoId, ThumbnailUtils.extractThumbnail(cover, THUMBNAIL_SIZE_PX, THUMBNAIL_SIZE_PX));
     }
 
     @Nullable

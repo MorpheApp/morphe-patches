@@ -88,7 +88,7 @@ final class AskMusicPanelDialogs {
             addRow.addView(add, addParams);
             content.addView(addRow);
 
-            List<String> memories = memory.memories();
+            List<String> memories = memory.all();
             if (memories.isEmpty()) {
                 content.addView(emptyText(context, str("morphe_music_ask_music_memory_empty")));
                 return;

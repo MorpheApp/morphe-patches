@@ -1582,20 +1582,14 @@ Turning crossfade on changes these settings for you. The app restarts when you l
     <string name="morphe_music_smart_downloads_toast_unpinned">Unpinned from Smart downloads</string>
 
     <string name="morphe_music_smart_downloads_dashboard_title">Smart downloads</string>
-    <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s queued</string>
     <string name="morphe_music_smart_downloads_search_hint">Search title or artist</string>
-    <string name="morphe_music_smart_downloads_sort_prefix">Sort: %s</string>
-    <string name="morphe_music_smart_downloads_sort_score">Score</string>
     <string name="morphe_music_smart_downloads_sort_plays">Plays</string>
     <string name="morphe_music_smart_downloads_sort_recent">Recent</string>
     <string name="morphe_music_smart_downloads_sort_size">Size</string>
     <string name="morphe_music_smart_downloads_tab_tracks">Songs</string>
-    <string name="morphe_music_smart_downloads_tab_overview">Overview</string>
     <string name="morphe_music_smart_downloads_tab_activity">Activity</string>
-    <string name="morphe_music_smart_downloads_tab_insights">Insights</string>
     <string name="morphe_music_smart_downloads_btn_backup">Back up</string>
     <string name="morphe_music_smart_downloads_btn_restore">Restore</string>
-    <string name="morphe_music_smart_downloads_btn_close">Close</string>
     <string name="morphe_music_smart_downloads_backup_saved">Backup saved to %s</string>
     <string name="morphe_music_smart_downloads_backup_failed">Could not save the backup</string>
     <string name="morphe_music_smart_downloads_restore_ok">%1$s songs restored, %2$s queued</string>
@@ -1618,28 +1612,7 @@ Turning crossfade on changes these settings for you. The app restarts when you l
     <string name="morphe_music_smart_downloads_tag_pinned">Pinned</string>
     <string name="morphe_music_smart_downloads_tag_protected">Protected</string>
     <string name="morphe_music_smart_downloads_tag_liked">Liked</string>
-    <string name="morphe_music_smart_downloads_overview_text">"Songs
-- Downloaded: %1$s / %2$s
-- Downloading: %3$s
-- Pinned: %4$s
-- Protected: %5$s
-- Liked: %6$s
-- Queued: %7$s
-- Failed: %8$s
-
-Storage
-- Used (estimated): %9$s MB
-- Maximum: %10$s MB (%11$s)
-- Remaining: %12$s MB
-- Free on the device: %13$s MB
-- Cleanup: %14$s
-- Songs to clean up: %15$s"</string>
     <string name="morphe_music_smart_downloads_activity_empty">No activity yet</string>
-    <string name="morphe_music_smart_downloads_insights_top">Most played</string>
-    <string name="morphe_music_smart_downloads_insights_approaching">Almost played enough</string>
-    <string name="morphe_music_smart_downloads_insights_none">None</string>
-    <string name="morphe_music_smart_downloads_insights_queue">Queue</string>
-    <string name="morphe_music_smart_downloads_insights_queue_empty">The queue is empty</string>
 
     <string name="morphe_music_smart_downloads_clear_title">Clean up</string>
     <string name="morphe_music_smart_downloads_clear_opt_preview">Show the songs to clean up</string>
@@ -1661,6 +1634,80 @@ Storage
     <string name="morphe_music_smart_downloads_confirm_clear_msg">Pinned and protected songs are kept</string>
     <string name="morphe_music_smart_downloads_clear_btn">Remove</string>
     <string name="morphe_music_smart_downloads_cleared_toast">Songs removed</string>
+
+    <string name="morphe_music_smart_downloads_recommendations_title">Song recommendations</string>
+    <string name="morphe_music_smart_downloads_recommendations_summary">Suggest songs that are similar to the songs you play often</string>
+    <string name="morphe_music_smart_downloads_toolbar_button_title">Show Smart downloads button</string>
+    <string name="morphe_music_smart_downloads_toolbar_button_summary">Button that opens Smart downloads is shown in the top bar</string>
+    <string name="morphe_music_smart_downloads_back">Back</string>
+    <string name="morphe_music_smart_downloads_more">More options</string>
+    <string name="morphe_music_smart_downloads_see_all">See all</string>
+    <string name="morphe_music_smart_downloads_refresh">Refresh</string>
+    <string name="morphe_music_smart_downloads_settings">Settings</string>
+    <string name="morphe_music_smart_downloads_recent">Recent activity</string>
+    <string name="morphe_music_smart_downloads_sync">Sync with the downloads of YouTube Music</string>
+    <string name="morphe_music_smart_downloads_toast_synced">Downloads synced</string>
+    <string name="morphe_music_smart_downloads_action_play">Play</string>
+    <string name="morphe_music_smart_downloads_turn_on_title">Turn on Smart downloads?</string>
+    <string name="morphe_music_smart_downloads_turn_on_message">Smart downloads is off. Songs are only downloaded while it is on</string>
+    <string name="morphe_music_smart_downloads_turn_on">Turn on and download</string>
+    <string name="morphe_music_smart_downloads_toast_turned_on">Smart downloads is on</string>
+    <string name="morphe_music_smart_downloads_toast_turned_off">Smart downloads is off</string>
+    <string name="morphe_music_smart_downloads_toast_queued_songs">%s songs added to the queue</string>
+    <!-- Recommendations -->
+    <string name="morphe_music_smart_downloads_recommendations_header">Recommendations</string>
+    <string name="morphe_music_smart_downloads_recommendations_loading">Finding songs…</string>
+    <string name="morphe_music_smart_downloads_recommendations_empty">Play a few songs to get recommendations</string>
+    <string name="morphe_music_smart_downloads_recommendations_refresh">Refresh recommendations</string>
+    <string name="morphe_music_smart_downloads_recommendations_reset">Reset recommendations</string>
+    <string name="morphe_music_smart_downloads_toast_recommendations_reset">Recommendations reset</string>
+    <string name="morphe_music_smart_downloads_recommendation_match">%s%% match</string>
+    <string name="morphe_music_smart_downloads_recommendation_similar">Similar to %s</string>
+    <string name="morphe_music_smart_downloads_recommendation_played">From your recent plays</string>
+    <string name="morphe_music_smart_downloads_activity_recommended">Recommended for you</string>
+    <string name="morphe_music_smart_downloads_action_download">Download</string>
+    <string name="morphe_music_smart_downloads_action_not_interested">Not interested</string>
+    <string name="morphe_music_smart_downloads_action_less_like_this">Show less like this</string>
+    <string name="morphe_music_smart_downloads_toast_hidden">Recommendation hidden</string>
+    <string name="morphe_music_smart_downloads_toast_less_like_this">Fewer songs like this will be recommended</string>
+    <!-- Library -->
+    <string name="morphe_music_smart_downloads_library">Downloaded songs</string>
+    <string name="morphe_music_smart_downloads_library_count">%1$s/%2$s songs</string>
+    <string name="morphe_music_smart_downloads_library_empty">No songs found</string>
+    <string name="morphe_music_smart_downloads_sort_title">Title</string>
+    <string name="morphe_music_smart_downloads_sort_artist">Artist</string>
+    <!-- Storage -->
+    <string name="morphe_music_smart_downloads_storage_limit">Of %s that Smart downloads can use</string>
+    <string name="morphe_music_smart_downloads_storage_used">Used on this device</string>
+    <string name="morphe_music_smart_downloads_storage_free">Free on this device</string>
+    <string name="morphe_music_smart_downloads_storage_total">Total on this device</string>
+    <string name="morphe_music_smart_downloads_storage_songs">Songs by size</string>
+    <!-- Pinned songs -->
+    <string name="morphe_music_smart_downloads_pinned">Pinned songs</string>
+    <string name="morphe_music_smart_downloads_pinned_summary">Pinned songs are never cleaned up</string>
+    <string name="morphe_music_smart_downloads_pinned_empty">No songs are pinned yet</string>
+    <string name="morphe_music_smart_downloads_pin_songs">Pin songs</string>
+    <!-- Queue -->
+    <string name="morphe_music_smart_downloads_queue">Queue</string>
+    <string name="morphe_music_smart_downloads_queue_empty">The queue is empty</string>
+    <string name="morphe_music_smart_downloads_queue_none_downloading">No song is downloading</string>
+    <string name="morphe_music_smart_downloads_queue_waiting">Waiting</string>
+    <string name="morphe_music_smart_downloads_queue_turned_off">Smart downloads is off</string>
+    <string name="morphe_music_smart_downloads_queue_wifi">Waiting for Wi-Fi</string>
+    <string name="morphe_music_smart_downloads_queue_battery">Paused, the battery is low</string>
+    <string name="morphe_music_smart_downloads_queue_storage">Paused, not enough free storage</string>
+    <string name="morphe_music_smart_downloads_queue_remove">Remove from the queue</string>
+    <string name="morphe_music_smart_downloads_toast_dequeued">Removed from the queue</string>
+    <string name="morphe_music_smart_downloads_action_cancel">Cancel the download</string>
+    <string name="morphe_music_smart_downloads_toast_canceled">Download canceled</string>
+    <string name="morphe_music_smart_downloads_cancel_unavailable">The download cannot be canceled anymore</string>
+    <string name="morphe_music_smart_downloads_reason_canceled">Canceled by you</string>
+    <string name="morphe_music_smart_downloads_not_downloaded">Not downloaded</string>
+    <string name="morphe_music_smart_downloads_enough_plays">Played enough to download</string>
+    <string name="morphe_music_smart_downloads_missing_plays">More plays needed: %s</string>
+    <string name="morphe_music_smart_downloads_only_opened">Only opened, forgotten after today</string>
+    <string name="morphe_music_smart_downloads_clear_opened">Clear unplayed</string>
+    <string name="morphe_music_smart_downloads_toast_opened_cleared">%s unplayed songs cleared</string>
 
     <!-- misc.assistant.settingsAssistantPatch -->
     <string name="morphe_settings_assistant_hint">e.g. hide the upgrade button, show lyrics, skip sponsored segments</string>

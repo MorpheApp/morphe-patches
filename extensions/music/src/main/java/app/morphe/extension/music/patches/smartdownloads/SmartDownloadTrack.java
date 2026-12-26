@@ -10,6 +10,8 @@ package app.morphe.extension.music.patches.smartdownloads;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.util.Locale;
+
 /**
  * Metadata and state model for a track managed by Smart Downloads.
  */
@@ -43,6 +45,8 @@ public final class SmartDownloadTrack {
     public int priorityLevel = PRIORITY_NORMAL;
     public int retryCount;
     public String failureReason = "";
+    /** If the user picked the song from the recommendations or the songs of Ask Music. */
+    public boolean isRecommended;
 
     public SmartDownloadTrack(String videoId) {
         this.videoId = videoId;
@@ -64,6 +68,32 @@ public final class SmartDownloadTrack {
 
     public boolean isEvictionProtected() {
         return isPinned || isProtected;
+    }
+
+    /**
+     * @return If the song was only opened, and never played long enough to count as a play.
+     */
+    boolean isOnlyOpened() {
+        return playCount == 0 && activeDayCount == 0 && !isCached && !isDownloading
+                && !isEvictionProtected() && !isLiked && !isExcluded;
+    }
+
+    /**
+     * @param search Lowercase text, or an empty string to match every song.
+     */
+    boolean matches(String search) {
+        return matches(title, artist, search);
+    }
+
+    static boolean matches(String title, String artist, String search) {
+        return (title + ' ' + artist).toLowerCase(Locale.ROOT).contains(search);
+    }
+
+    /**
+     * @return When the song was downloaded or last played, whichever is later.
+     */
+    long lastActivityMs() {
+        return Math.max(cachedAtMs, lastPlayedMs);
     }
 
     public JSONObject toJson() throws JSONException {
@@ -88,6 +118,7 @@ public final class SmartDownloadTrack {
         obj.put("priorityLevel", priorityLevel);
         obj.put("retryCount", retryCount);
         obj.put("failureReason", failureReason);
+        obj.put("isRecommended", isRecommended);
         return obj;
     }
 
@@ -112,6 +143,7 @@ public final class SmartDownloadTrack {
         track.priorityLevel = obj.optInt("priorityLevel", PRIORITY_NORMAL);
         track.retryCount = obj.optInt("retryCount", 0);
         track.failureReason = obj.optString("failureReason", "");
+        track.isRecommended = obj.optBoolean("isRecommended", false);
         return track;
     }
 }

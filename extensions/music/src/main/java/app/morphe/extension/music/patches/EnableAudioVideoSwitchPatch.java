@@ -135,7 +135,7 @@ public final class EnableAudioVideoSwitchPatch {
     static final String INNERTUBE_KEY_QUERY = "?key=AIzaSyAOghZGza2MQSZkY_zfZ370N-PUdXEo8AI";
     public static final String SEARCH_URL = INNERTUBE_URL + "search" + INNERTUBE_KEY_QUERY;
     public static final String PLAYER_URL = INNERTUBE_URL + "player" + INNERTUBE_KEY_QUERY;
-    private static final String NEXT_URL = INNERTUBE_URL + "next" + INNERTUBE_KEY_QUERY;
+    public static final String NEXT_URL = INNERTUBE_URL + "next" + INNERTUBE_KEY_QUERY;
 
     private static final String ANDROID_CLIENT_NAME = "ANDROID_MUSIC";
     private static final String ANDROID_CLIENT_VERSION = "7.27.52";

@@ -15,7 +15,7 @@ import org.json.JSONObject;
 
 import java.io.File;
 import java.io.IOException;
-import java.nio.file.Files;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -34,6 +34,8 @@ import app.morphe.extension.shared.utils.StreamUtils;
 final class AskMusicStore {
 
     private static final int MAX_MEMORIES = 40;
+    /** Notes of one day before they are merged into the memories. */
+    private static final int MAX_NOTES_BEFORE_MERGE = 8;
     private static final int MAX_SESSIONS = 25;
 
     private static final String MEMORY_FILE = "ask_music_memory.json";
@@ -47,11 +49,34 @@ final class AskMusicStore {
 
     /**
      * @param summary   Summary of the memories, written by the AI.
-     * @param memories  Tastes and facts the AI or the user saved.
+     * @param memories  Lasting tastes, which the user saved or the AI merged from the notes.
+     * @param notes     Tastes the AI noticed in the chats since then.
+     * @param notesDate Day of the first note, or an empty string if there are none.
      */
-    record Memory(String summary, List<String> memories) {
+    record Memory(String summary, List<String> memories, List<String> notes, String notesDate) {
         boolean isEmpty() {
-            return summary.isEmpty() && memories.isEmpty();
+            return summary.isEmpty() && memories.isEmpty() && notes.isEmpty();
+        }
+
+        /**
+         * @return The memories and the notes, the latest last.
+         */
+        List<String> all() {
+            List<String> all = new ArrayList<>(memories);
+            all.addAll(notes);
+            return all;
+        }
+
+        boolean contains(String memory) {
+            String key = toKey(memory);
+            for (String saved : all()) {
+                if (toKey(saved).equals(key)) return true;
+            }
+            return false;
+        }
+
+        boolean shouldMergeNotes(String today) {
+            return !notes.isEmpty() && (notes.size() >= MAX_NOTES_BEFORE_MERGE || !notesDate.equals(today));
         }
 
         /**
@@ -60,56 +85,102 @@ final class AskMusicStore {
         String toPrompt() {
             StringBuilder text = new StringBuilder();
             if (!summary.isEmpty()) text.append("Summary: ").append(summary).append('\n');
-            for (String memory : memories) text.append("- ").append(memory).append('\n');
+            for (String memory : all()) text.append("- ").append(memory).append('\n');
             return text.toString().trim();
         }
     }
 
     static synchronized Memory loadMemory() {
         JSONObject json = readObject(MEMORY_FILE);
-        return new Memory(json.optString("summary"), JsonUtils.strings(json.optJSONArray("memories")));
+        return new Memory(json.optString("summary"), JsonUtils.strings(json.optJSONArray("memories")),
+                JsonUtils.strings(json.optJSONArray("notes")), json.optString("notesDate"));
     }
 
     private static void saveMemory(Memory memory) {
         try {
             write(MEMORY_FILE, new JSONObject()
                     .put("summary", memory.summary())
-                    .put("memories", new JSONArray(memory.memories())).toString());
+                    .put("memories", new JSONArray(memory.memories()))
+                    .put("notes", new JSONArray(memory.notes()))
+                    .put("notesDate", memory.notesDate()).toString());
         } catch (JSONException ex) {
             Logger.printException(() -> "saveMemory failure", ex);
         }
     }
 
     /**
-     * Adds a memory, unless it is already saved. The oldest memories are removed past the limit.
+     * Adds a memory of the user, unless it is already saved. The oldest memories are removed past the limit.
      */
     static synchronized void addMemory(String memory) {
-        String trimmed = memory.trim();
-        if (trimmed.isEmpty()) return;
-
         Memory saved = loadMemory();
-        List<String> memories = new ArrayList<>(saved.memories());
-        for (String existing : memories) {
-            if (existing.toLowerCase(Locale.ROOT).equals(trimmed.toLowerCase(Locale.ROOT))) return;
-        }
-        memories.add(trimmed);
-        while (memories.size() > MAX_MEMORIES) memories.remove(0);
-        saveMemory(new Memory(saved.summary(), memories));
+        String trimmed = memory.trim();
+        if (trimmed.isEmpty() || saved.contains(trimmed)) return;
+
+        saveMemory(new Memory(saved.summary(), withLast(saved.memories(), trimmed), saved.notes(), saved.notesDate()));
+    }
+
+    /**
+     * Adds a memory the AI noticed in a chat, unless it is already saved.
+     */
+    static synchronized void addNote(String note) {
+        Memory saved = loadMemory();
+        String trimmed = note.trim();
+        if (trimmed.isEmpty() || saved.contains(trimmed)) return;
+
+        saveMemory(new Memory(saved.summary(), saved.memories(), withLast(saved.notes(), trimmed),
+                saved.notes().isEmpty() ? today() : saved.notesDate()));
+    }
+
+    private static List<String> withLast(List<String> memories, String memory) {
+        List<String> added = new ArrayList<>(memories);
+        added.add(memory);
+        return added.subList(Math.max(0, added.size() - MAX_MEMORIES), added.size());
+    }
+
+    /**
+     * Replaces the memories and the notes with the ones the AI merged.
+     *
+     * @param before The memory that was merged.
+     * @return False if nothing was merged, or the memory was changed since then.
+     */
+    static synchronized boolean saveMergedNotes(Memory before, String summary, List<String> merged) {
+        if (merged.isEmpty() || !loadMemory().equals(before)) return false;
+
+        saveMemory(new Memory(summary.trim().isEmpty() ? before.summary() : summary.trim(),
+                merged.subList(0, Math.min(merged.size(), MAX_MEMORIES)), List.of(), ""));
+        return true;
     }
 
     static synchronized void removeMemory(String memory) {
         Memory saved = loadMemory();
         List<String> memories = new ArrayList<>(saved.memories());
-        memories.remove(memory);
-        saveMemory(new Memory(saved.summary(), memories));
+        List<String> notes = new ArrayList<>(saved.notes());
+        if (!memories.remove(memory)) notes.remove(memory);
+        saveMemory(new Memory(saved.summary(), memories, notes, notes.isEmpty() ? "" : saved.notesDate()));
     }
 
     static synchronized void saveSummary(String summary) {
-        saveMemory(new Memory(summary.trim(), loadMemory().memories()));
+        Memory saved = loadMemory();
+        saveMemory(new Memory(summary.trim(), saved.memories(), saved.notes(), saved.notesDate()));
     }
 
     static synchronized void clearMemory() {
-        saveMemory(new Memory("", List.of()));
+        saveMemory(new Memory("", List.of(), List.of(), ""));
+    }
+
+    static String today() {
+        return LocalDate.now().toString();
+    }
+
+    /**
+     * @return The memory without the words that change with each wording, such as "User likes jazz songs".
+     */
+    private static String toKey(String memory) {
+        return memory.toLowerCase(Locale.ROOT)
+                .replaceAll("^(?:the )?(?:user|i) (?:likes?|enjoys?|loves?|prefers?|listens? to|is a fan of) ", "")
+                .replaceAll(" (?:songs?|music|tracks?|artists?)[.!]?$", "")
+                .replaceAll("[^\\p{L}\\p{N}]+", " ")
+                .trim();
     }
 
     // Chats.

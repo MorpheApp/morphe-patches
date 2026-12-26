@@ -25,6 +25,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
 
 import app.morphe.extension.shared.Logger;
@@ -167,13 +168,17 @@ public final class SmartDownloadStore {
     }
 
     /**
-     * Updates the title and artist of a track, if the track is known.
+     * Updates the title and artist of a song that was opened, and adds it once its title is known.
      */
-    public synchronized void updateMetadata(String videoId, @Nullable String title, @Nullable String artist) {
+    synchronized void recordOpened(String videoId, final long nowMs, @Nullable String title, @Nullable String artist) {
         ensureLoaded();
-        SmartDownloadTrack track = tracks.get(videoId);
-        if (track == null) return;
-        if (updateNames(track, title, artist)) saveLocked();
+        final boolean added = !tracks.containsKey(videoId);
+        if (added && (title == null || title.isBlank())) return;
+
+        SmartDownloadTrack track = getOrCreateLocked(videoId, nowMs);
+        final boolean renamed = updateNames(track, title, artist);
+        if (track.isOnlyOpened()) track.lastPlayedMs = nowMs;
+        if (added || renamed) saveLocked();
     }
 
     /**
@@ -234,6 +239,28 @@ public final class SmartDownloadStore {
                 str("morphe_music_smart_downloads_activity_score", track.recommendationScore),
                 System.currentTimeMillis());
         saveLocked();
+    }
+
+    /**
+     * Adds a song the user asked to download.
+     */
+    synchronized SmartDownloadTrack markRequested(String videoId, final int priority, final boolean recommended,
+                                                  @Nullable String title, @Nullable String artist) {
+        ensureLoaded();
+        final long now = System.currentTimeMillis();
+        SmartDownloadTrack track = getOrCreateLocked(videoId, now);
+        updateNames(track, title, artist);
+        if (recommended) track.isRecommended = true;
+        track.isExcluded = false;
+        track.priorityLevel = priority;
+        track.recommendationScore = SmartScoringEngine.computeRecommendationScore(track, now);
+        addActivityLocked("QUALIFIED", videoId, track.displayName(),
+                recommended
+                        ? str("morphe_music_smart_downloads_activity_recommended")
+                        : str("morphe_music_smart_downloads_activity_score", track.recommendationScore),
+                now);
+        saveLocked();
+        return copyOf(track);
     }
 
     public synchronized void markDownloading(String videoId, final long nowMs) {
@@ -351,6 +378,13 @@ public final class SmartDownloadStore {
         return count;
     }
 
+    synchronized int getDownloadingCount() {
+        ensureLoaded();
+        int count = 0;
+        for (SmartDownloadTrack t : tracks.values()) if (t.isDownloading) count++;
+        return count;
+    }
+
     public synchronized int getPinnedCount() {
         ensureLoaded();
         int count = 0;
@@ -413,6 +447,29 @@ public final class SmartDownloadStore {
             }
         }
         if (changed) saveLocked();
+    }
+
+    /**
+     * Forgets the songs that were only opened, and never played long enough to count as a play.
+     *
+     * @param cutoffMs Songs opened since then are kept.
+     * @param queuedIds Songs waiting to be downloaded, which are kept.
+     * @return The number of songs that were forgotten.
+     */
+    synchronized int removeOnlyOpened(final long cutoffMs, Set<String> queuedIds) {
+        ensureLoaded();
+        int removed = 0;
+        Iterator<SmartDownloadTrack> iterator = tracks.values().iterator();
+        while (iterator.hasNext()) {
+            SmartDownloadTrack track = iterator.next();
+            if (track.isOnlyOpened() && track.lastPlayedMs < cutoffMs && !queuedIds.contains(track.videoId)) {
+                deleteThumbnail(track.videoId);
+                iterator.remove();
+                removed++;
+            }
+        }
+        if (removed > 0) saveLocked();
+        return removed;
     }
 
     public synchronized List<String> clearNonPinned(final long nowMs) {
@@ -560,7 +617,7 @@ public final class SmartDownloadStore {
     }
 
     @Nullable
-    private static File storeDirectory() {
+    static File storeDirectory() {
         if (Utils.getContext() == null) return null;
         File dir = new File(Utils.getContext().getFilesDir(), DIR_NAME);
         if (!dir.exists() && !dir.mkdirs()) return null;
@@ -588,6 +645,7 @@ public final class SmartDownloadStore {
         copy.priorityLevel = src.priorityLevel;
         copy.retryCount = src.retryCount;
         copy.failureReason = src.failureReason;
+        copy.isRecommended = src.isRecommended;
         return copy;
     }
 }

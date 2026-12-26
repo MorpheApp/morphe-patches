@@ -437,8 +437,8 @@ final class AskMusicStudioDialog {
         memoryTitle.setTypeface(Typeface.SERIF, Typeface.BOLD);
         memoryCard.addView(memoryTitle);
         String memorySummary = !memory.summary().isEmpty() ? memory.summary()
-                : memory.memories().isEmpty() ? str("morphe_music_ask_music_memory_card_empty")
-                : str("morphe_music_ask_music_memory_card_count", memory.memories().size());
+                : memory.isEmpty() ? str("morphe_music_ask_music_memory_card_empty")
+                : str("morphe_music_ask_music_memory_card_count", memory.all().size());
         memoryCard.addView(singleLine(text(context, memorySummary, TEXT_LAVENDER, 11, false), 2), matchWidth(4, 0));
         drawer.addView(memoryCard);
 
@@ -643,8 +643,9 @@ final class AskMusicStudioDialog {
         Utils.runOnBackgroundThread(() -> {
             try {
                 Reply reply = AskMusicClient.reply(chat, AskMusicStore.loadMemory().toPrompt());
-                if (!reply.memory().isEmpty()) AskMusicStore.addMemory(reply.memory());
+                AskMusicStore.addNote(reply.memory());
                 Utils.runOnMainThread(() -> onReply(reply, playReply));
+                AskMusicClient.mergeNotes();
             } catch (Exception ex) {
                 Logger.printInfo(() -> "Ask Music reply failed", ex);
                 Utils.runOnMainThread(() -> onError(ex.getMessage()));

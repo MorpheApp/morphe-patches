@@ -19,8 +19,14 @@ import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
  * @param menuItemId Name of the id resource of the menu item.
  * @param titleString Name of the string resource of the title of the menu item.
  * @param extensionMethod Static method with the menu as its only parameter, which shows the menu item.
+ * @param first If the button is shown before the buttons of the app, instead of before the avatar.
  */
-internal fun addToolbarButton(menuItemId: String, titleString: String, extensionMethod: String) {
+internal fun addToolbarButton(
+    menuItemId: String,
+    titleString: String,
+    extensionMethod: String,
+    first: Boolean = false
+) {
     resourceXml("res/menu/main_menu.xml").use { menu ->
         val avatarItem = menu.elementByAttribute("android:id", "@id/action_avatar")
         // The namespace prefix of the app attributes depends on the resource decoder.
@@ -29,7 +35,11 @@ internal fun addToolbarButton(menuItemId: String, titleString: String, extension
         avatarItem.parent!!.insertChild(avatarItem.index, "item") {
             setAttribute("android:id", "@+id/$menuItemId")
             setAttribute("android:title", "@string/$titleString")
-            setAttribute("android:orderInCategory", avatarItem.attribute("android:orderInCategory")!!)
+            val avatarOrder = avatarItem.attribute("android:orderInCategory")!!
+            setAttribute(
+                "android:orderInCategory",
+                if (first) (avatarOrder.toInt() - 1).toString() else avatarOrder
+            )
             setAttribute("android:visible", "false")
             setAttribute(showAsActionAttribute, "always")
         }
