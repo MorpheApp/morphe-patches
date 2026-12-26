@@ -140,10 +140,10 @@ public final class AppleMusicPlayerPatch {
          * A page with at least this much alpha is seen by the user.
          */
         private static final float MOSTLY_OPAQUE_ALPHA = 0.5f;
-        private static final int MINIPLAYER_THUMBNAILS_ID =
-                ResourceUtils.getIdentifier(ResourceType.ID, "swipeable_mini_player_thumbnail_container");
         private static final int PLAYER_VIEW_PAGER_ID =
                 ResourceUtils.getIdentifier(ResourceType.ID, "player_view_pager");
+        private static final int SWIPEABLE_THUMBNAIL_ID =
+                ResourceUtils.getIdentifier(ResourceType.ID, "swipeable_thumbnail");
 
         private final ImageView thumbnail;
 
@@ -218,8 +218,12 @@ public final class AppleMusicPlayerPatch {
                 return;
             }
 
+            ViewGroup pager = findPager();
+            pagerImages.clear();
+            if (pager != null) findPagerImages(pager);
+
             // While the track is swiped, the app shows its pager instead of the artwork.
-            if (updateSwipe()) return;
+            if (updateSwipe(pager)) return;
             endSwipe();
 
             // The player hides the artwork while it shows a video.
@@ -234,7 +238,7 @@ public final class AppleMusicPlayerPatch {
             if (AnimatedArtworkPatch.isPlayerBackgroundShown()) {
                 handOff();
                 // The pages of the app must not show when a swipe starts.
-                hidePagerImages(playerPage);
+                hidePagerImages();
                 return;
             }
 
@@ -271,7 +275,7 @@ public final class AppleMusicPlayerPatch {
             // The animated album artwork is stretched in the same way as the still artwork.
             view.setArtwork(bitmap, width, height);
             updateVideo(view, width, height);
-            hidePagerImages(playerPage);
+            hidePagerImages();
             addSwipeView();
 
             // The artwork is drawn outside the bounds of its parents.
@@ -288,17 +292,13 @@ public final class AppleMusicPlayerPatch {
          *
          * @return If the track is swiped, or the player artwork is not yet back after a swipe.
          */
-        private boolean updateSwipe() {
-            ViewGroup pager = findPager();
+        private boolean updateSwipe(@Nullable ViewGroup pager) {
             if (pager == null || !pager.isShown() || pager.getWidth() == 0
                     || !(pager.getParent() instanceof ViewGroup parent)) {
                 return false;
             }
 
             final int pagerWidth = pager.getWidth();
-            pagerImages.clear();
-            findPagerImages(pager, pagerWidth / 2);
-
             pager.getLocationInWindow(parentLocation);
             final float pagerCenter = parentLocation[0] + pagerWidth / 2f;
             final int width = playerPage.getWidth();
@@ -309,6 +309,7 @@ public final class AppleMusicPlayerPatch {
             // A page is centered and shown while the player is at rest.
             boolean centeredPageShown = false;
             for (ImageView image : pagerImages) {
+                if (!image.isShown() || image.getWidth() < pagerWidth / 2) continue;
                 image.getLocationInWindow(viewLocation);
                 final float offset = viewLocation[0] + image.getWidth() / 2f - pagerCenter;
                 if (Math.abs(offset) >= pagerWidth * OFF_SCREEN_PAGE_RATIO) continue;
@@ -370,7 +371,7 @@ public final class AppleMusicPlayerPatch {
             ArtworkOverlayCleaner.hideViewsBehind(this, thumbnail, playerPage, view);
             ArtworkOverlayCleaner.clearViewsAbove(this, thumbnail, playerPage);
 
-            hidePagerImages(playerPage);
+            hidePagerImages();
             if (thumbnail.getImageAlpha() != 0) thumbnail.setImageAlpha(0);
             replacedArtwork = new WeakReference<>(thumbnail);
             return true;
@@ -445,34 +446,15 @@ public final class AppleMusicPlayerPatch {
         }
 
         /**
-         * Hides every image of the app that has the size of the player artwork, such as the
-         * pages of the track pager. They would show through the faded edge for a moment.
+         * The artwork briefly matches the size of the play button as the miniplayer expands.
+         * Only hide the pager thumbnails, including pages that could show through the faded edge.
          */
-        private void hidePagerImages(ViewGroup group) {
-            final int width = thumbnail.getWidth();
-            final int height = thumbnail.getHeight();
-            for (int i = 0, count = group.getChildCount(); i < count; i++) {
-                View child = group.getChildAt(i);
-                if (ArtworkOverlayCleaner.isPatchView(child) || isMiniplayerView(child)) continue;
-
-                if (child instanceof ViewGroup childGroup) {
-                    hidePagerImages(childGroup);
-                } else if (child instanceof ImageView image && image.getImageAlpha() != 0
-                        // A page can still be hidden, so its position is not checked.
-                        && Math.abs(image.getWidth() - width) <= width * ArtworkOverlayCleaner.BOUNDS_TOLERANCE
-                        && Math.abs(image.getHeight() - height) <= height * ArtworkOverlayCleaner.BOUNDS_TOLERANCE) {
-                    image.setImageAlpha(0);
-                    hiddenPagerImages.add(image);
-                }
+        private void hidePagerImages() {
+            for (ImageView image : pagerImages) {
+                if (image.getImageAlpha() == 0) continue;
+                image.setImageAlpha(0);
+                hiddenPagerImages.add(image);
             }
-        }
-
-        /**
-         * The glass miniplayer scales the player artwork down to the miniplayer, but the views
-         * still report their large size, so they must not be taken for the artwork.
-         */
-        private boolean isMiniplayerView(View view) {
-            return view == miniplayer || view.getId() == MINIPLAYER_THUMBNAILS_ID;
         }
 
         private void restorePagerImages() {
@@ -507,14 +489,13 @@ public final class AppleMusicPlayerPatch {
             Logger.printDebug(() -> "Apple Music player: " + state);
         }
 
-        private void findPagerImages(ViewGroup group, int minWidth) {
+        private void findPagerImages(ViewGroup group) {
             for (int i = 0, count = group.getChildCount(); i < count; i++) {
                 View child = group.getChildAt(i);
-                if (child.getVisibility() != View.VISIBLE) continue;
-                if (child instanceof ImageView image) {
-                    if (image.getWidth() >= minWidth) pagerImages.add(image);
+                if (child instanceof ImageView image && image.getId() == SWIPEABLE_THUMBNAIL_ID) {
+                    pagerImages.add(image);
                 } else if (child instanceof ViewGroup childGroup) {
-                    findPagerImages(childGroup, minWidth);
+                    findPagerImages(childGroup);
                 }
             }
         }
