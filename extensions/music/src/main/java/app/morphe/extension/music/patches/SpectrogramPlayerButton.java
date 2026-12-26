@@ -46,7 +46,7 @@ public final class SpectrogramPlayerButton extends ImageButton {
         super.onAttachedToWindow();
         try {
             PlayerTopBar.setButtonShown(this, SpectrogramPatch.isEnabled()
-                    && !Settings.SPECTROGRAM_IN_MENU.get());
+                    && Settings.SPECTROGRAM_TOP_BAR_BUTTON.get());
         } catch (Exception ex) {
             Logger.printException(() -> "Spectrogram button attach failure", ex);
         }

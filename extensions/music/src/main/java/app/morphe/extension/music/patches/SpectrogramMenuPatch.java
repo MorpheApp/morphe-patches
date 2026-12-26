@@ -17,22 +17,18 @@ import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.Menu.MenuNavigationItemRenderer;
+import app.morphe.extension.shared.innertube.IconOuterClass.YTIconType;
 
 /**
- * Adds the Spectrogram to the player menu, instead of the button in the top bar.
+ * Adds the Spectrogram to the player menu, unless its button is in the top bar.
  */
 @SuppressWarnings("unused")
 public final class SpectrogramMenuPatch {
 
-    /**
-     * Icon of a gear.
-     */
-    private static final int ICON_TYPE_SETTINGS_MATERIAL = 189;
-
     private static final PlayerMenuItem MENU_ITEM = new PlayerMenuItem(
-            Settings.SPECTROGRAM_IN_MENU,
+            Settings.SPECTROGRAM,
             "morphe_music_spectrogram_title",
-            ICON_TYPE_SETTINGS_MATERIAL,
+            YTIconType.EQUALIZER_VALUE,
             item -> item.setMorpheSpectrogram(true),
             MenuNavigationItemRenderer::getMorpheSpectrogram,
             SpectrogramMenuPatch::show
@@ -46,8 +42,7 @@ public final class SpectrogramMenuPatch {
      */
     @Nullable
     public static byte[] getSpectrogramMenuItem(List<?> items) {
-        // The menu setting keeps its value while the spectrogram is off.
-        return Settings.SPECTROGRAM.get() ? MENU_ITEM.create(items) : null;
+        return Settings.SPECTROGRAM_TOP_BAR_BUTTON.get() ? null : MENU_ITEM.create(items);
     }
 
     /**

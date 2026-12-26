@@ -31,7 +31,7 @@ private const val BUTTON_VIEW_TAG =
     "app.morphe.extension.music.patches.SpectrogramPlayerButton"
 
 private val spectrogramButtonResourcePatch = patch(
-    description = "Adds the Spectrogram button to the top bar of the player."
+    description = "Adds the optional Spectrogram button to the top bar of the player."
 ) {
     dependsOn(versionCheckPatch)
 
@@ -59,7 +59,7 @@ val spectrogramPatch = patch(
     execute {
         PreferenceScreen.PLAYER.addPreferences(
             SwitchPreference("morphe_music_spectrogram", summary = true),
-            SwitchPreference("morphe_music_spectrogram_in_menu", summary = true)
+            SwitchPreference("morphe_music_spectrogram_top_bar_button", summary = true)
         )
 
         addPlayerMenuItem(MENU_EXTENSION_CLASS, "Spectrogram")
