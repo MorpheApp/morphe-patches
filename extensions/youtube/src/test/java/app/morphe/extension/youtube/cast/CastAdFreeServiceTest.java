@@ -16,13 +16,17 @@ import android.app.Service;
 import android.content.Intent;
 import android.os.IBinder;
 
+import androidx.annotation.Nullable;
+
 import org.junit.BeforeClass;
 import org.junit.Test;
 
 import java.io.File;
+import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
 
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.TestEnvironment;
 import app.morphe.extension.shared.Utils;
 
@@ -30,7 +34,7 @@ public class CastAdFreeServiceTest {
     private static class Host extends Service implements CastAdFreeService.RemoteHost {
         final List<Service> registrations = new ArrayList<>();
 
-        @Override public void patch_setRemoteService(Service service) {
+        @Override public void patch_setRemoteService(@Nullable Service service) {
             registrations.add(service);
         }
 
@@ -48,7 +52,7 @@ public class CastAdFreeServiceTest {
         TestEnvironment.bootstrap();
     }
 
-    private static Intent command(String action) {
+    private static Intent command(@Nullable String action) {
         return new Intent() {
             @Override public String getAction() {
                 return action;
@@ -59,6 +63,32 @@ public class CastAdFreeServiceTest {
                 return new byte[1];
             }
         };
+    }
+
+    private static Intent unreadableCommand() {
+        return new Intent() {
+            @Override public String getAction() {
+                throw new IllegalStateException("Unreadable action");
+            }
+        };
+    }
+
+    @Test
+    public void unreadableActionFallsBackToTheOriginalService() {
+        Host host = new Host();
+        assertEquals(CastAdFreeService.NOT_HANDLED,
+                CastAdFreeService.onRemoteStartCommand(host, unreadableCommand(), 0, 1));
+        assertTrue(host.registrations.isEmpty());
+        assertTrue(Logger.getLogBuffer().stream().anyMatch(line -> line.contains("onRemoteStartCommand failure")));
+    }
+
+    @Test
+    public void dedicatedServiceDoesNotReturnTheRemoteFallbackCode() {
+        CastAdFreeService service = new CastAdFreeService();
+        assertEquals(Service.START_NOT_STICKY, service.onStartCommand(null, 0, 1));
+        assertEquals(Service.START_NOT_STICKY, service.onStartCommand(unreadableCommand(), 0, 2));
+        assertNull(CastAdFreeService.current());
+        assertTrue(Logger.getLogBuffer().stream().anyMatch(line -> line.contains("onStartCommand failure")));
     }
 
     @Test
@@ -95,5 +125,62 @@ public class CastAdFreeServiceTest {
         assertEquals(2, host.registrations.size());
         assertNull(host.registrations.get(0));
         assertSame(host, host.registrations.get(1));
+    }
+
+    @Test
+    public void cleanupFailureDoesNotPreventRestoringTheBoundService() {
+        Host host = new Host() {
+            @Override public File getCacheDir() {
+                throw new IllegalStateException("Cache unavailable");
+            }
+        };
+        assertEquals(Service.START_NOT_STICKY, CastAdFreeService.onRemoteStartCommand(host,
+                command(CastAdFreeService.ACTION_START), 0, 4));
+        assertNull(CastAdFreeService.current());
+        assertEquals(2, host.registrations.size());
+        assertSame(host, host.registrations.get(1));
+        assertTrue(Logger.getLogBuffer().stream().anyMatch(line -> line.contains("Cache unavailable")));
+    }
+
+    @Test
+    public void controllerFailureDoesNotForwardACastCommandToYouTube() {
+        Host host = new Host() {
+            @Override public void patch_setRemoteService(@Nullable Service service) {
+                if (service != null) {
+                    throw new IllegalStateException("Controller unavailable");
+                }
+            }
+        };
+        assertEquals(Service.START_NOT_STICKY, CastAdFreeService.onRemoteStartCommand(host,
+                command(CastAdFreeService.ACTION_START), 0, 5));
+        assertNull(CastAdFreeService.current());
+        assertTrue(Logger.getLogBuffer().stream().anyMatch(line -> line.contains("Controller unavailable")));
+    }
+
+    @Test
+    public void onlyTheActiveHostCanEndPlaybackAndItStaysDetachedOnDestroy() throws Exception {
+        Host host = new Host() {
+            @Override public File getCacheDir() {
+                throw new IllegalStateException("Host destroyed");
+            }
+        };
+        // Install a session without starting the network worker.
+        Field playback = CastAdFreeService.class.getDeclaredField("playback");
+        playback.setAccessible(true);
+        CastPlayback current = new CastPlayback(host);
+        playback.set(null, current);
+        try {
+            Host other = new Host();
+            assertEquals(Service.START_NOT_STICKY, CastAdFreeService.onRemoteStartCommand(other,
+                    command(CastAdFreeService.ACTION_STOP), 0, 6));
+            CastAdFreeService.onRemoteDestroy(other);
+            assertSame(current, CastAdFreeService.current());
+            CastAdFreeService.onRemoteDestroy(host);
+            assertNull(CastAdFreeService.current());
+            assertTrue(host.registrations.isEmpty());
+            assertTrue(Logger.getLogBuffer().stream().anyMatch(line -> line.contains("Host destroyed")));
+        } finally {
+            playback.set(null, null);
+        }
     }
 }

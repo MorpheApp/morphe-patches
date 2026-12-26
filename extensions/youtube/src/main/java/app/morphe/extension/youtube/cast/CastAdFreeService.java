@@ -17,6 +17,8 @@ import android.os.IBinder;
 
 import androidx.annotation.Nullable;
 
+import java.net.UnknownHostException;
+
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.cast.CastDeviceFinder;
@@ -114,56 +116,76 @@ public final class CastAdFreeService extends Service {
 
     @Override
     public int onStartCommand(@Nullable Intent intent, int flags, int startId) {
-        return handleCommand(this, intent, startId);
+        try {
+            handleCommand(this, intent, intent == null ? null : intent.getAction(), startId);
+        } catch (Exception ex) {
+            Logger.printException(() -> "onStartCommand failure", ex);
+            stopFailedCast(this);
+        }
+        return START_NOT_STICKY;
     }
 
     /** Injection point. Leave all of the app's own commands to the original service. */
     @SuppressWarnings("unused")
     public static int onRemoteStartCommand(Service service, @Nullable Intent intent, int flags, int startId) {
-        if (!isCastAction(intent == null ? null : intent.getAction())) {
-            return NOT_HANDLED;
+        @Nullable String action = null;
+        try {
+            action = intent == null ? null : intent.getAction();
+            if (!isCastAction(action)) {
+                return NOT_HANDLED;
+            }
+            handleCommand(service, intent, action, startId);
+        } catch (Exception ex) {
+            Logger.printException(() -> "onRemoteStartCommand failure", ex);
+            // Only consume commands we identified as ours.
+            if (action == null) {
+                return NOT_HANDLED;
+            }
+            stopFailedCast(service);
         }
-        return handleCommand(service, intent, startId);
+        return START_NOT_STICKY;
     }
 
-    static boolean isCastAction(@Nullable String action) {
+    private static boolean isCastAction(@Nullable String action) {
         return ACTION_START.equals(action) || ACTION_PLAY.equals(action)
                 || ACTION_PAUSE.equals(action) || ACTION_STOP.equals(action);
     }
 
-    private static int handleCommand(Service host, @Nullable Intent intent, int startId) {
-        String action = intent == null ? null : intent.getAction();
-        CastPlayback current = playback;
-        if (ACTION_START.equals(action)) {
+    private static void handleCommand(Service host, @Nullable Intent intent, @Nullable String action, int startId)
+            throws UnknownHostException {
+        @Nullable CastPlayback current = playback;
+        final boolean isStartCommand = ACTION_START.equals(action);
+        if (isStartCommand) {
             pendingStart = null;
         }
-        if (current == null && !ACTION_START.equals(action)) {
+        if ((current == null && !isStartCommand) || (current != null && current.host != host)) {
             // A stale notification action must not take over a stock service.
             host.stopSelfResult(startId);
-            return START_NOT_STICKY;
+            return;
         }
-        final boolean starting = current == null;
-        if (starting) {
+        final boolean newSession = current == null;
+        if (newSession) {
             current = new CastPlayback(host);
             playback = current;
         }
         current.startId = startId;
-        try {
-            if (starting && host instanceof RemoteHost remote) {
-                remote.patch_setRemoteService(null);
-            }
-            if (ACTION_START.equals(action)) {
-                current.startCast(intent);
-            } else if (ACTION_PLAY.equals(action) || ACTION_PAUSE.equals(action)) {
-                current.setPaused(ACTION_PAUSE.equals(action));
-            } else {
-                current.stopCast(true);
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "onStartCommand failure", ex);
+        if (newSession && host instanceof RemoteHost remote) {
+            remote.patch_setRemoteService(null);
+        }
+        if (isStartCommand) {
+            current.startCast(intent);
+        } else if (ACTION_PLAY.equals(action) || ACTION_PAUSE.equals(action)) {
+            current.setPaused(ACTION_PAUSE.equals(action));
+        } else {
+            current.stopCast(true);
+        }
+    }
+
+    private static void stopFailedCast(Service host) {
+        @Nullable CastPlayback current = playback;
+        if (current != null && current.host == host) {
             current.stopCast(false);
         }
-        return START_NOT_STICKY;
     }
 
     static void finish(CastPlayback current, boolean stopReceiverApp, boolean destroying) {
@@ -171,27 +193,37 @@ public final class CastAdFreeService extends Service {
             return;
         }
         playback = null;
-        try {
-            current.closeCast(stopReceiverApp);
-        } finally {
-            CastMenuLounge.onCastEnded();
-            if (!destroying) {
-                Service host = current.host;
-                host.stopForeground(STOP_FOREGROUND_REMOVE);
-                host.stopSelfResult(current.startId);
-                // YouTube can still be bound to the service after our started lifetime ends.
-                if (host instanceof RemoteHost remote) {
-                    remote.patch_setRemoteService(host);
-                }
+        // A failure in one step must not prevent returning notification control to YouTube.
+        runCleanup("closeCast", () -> current.closeCast(stopReceiverApp));
+        runCleanup("onCastEnded", CastMenuLounge::onCastEnded);
+        if (!destroying) {
+            Service host = current.host;
+            runCleanup("stopForeground", () -> host.stopForeground(STOP_FOREGROUND_REMOVE));
+            runCleanup("stopSelfResult", () -> host.stopSelfResult(current.startId));
+            // YouTube can still be bound to the service after our started lifetime ends.
+            if (host instanceof RemoteHost remote) {
+                runCleanup("patch_setRemoteService", () -> remote.patch_setRemoteService(host));
             }
+        }
+    }
+
+    private static void runCleanup(String method, Runnable cleanup) {
+        try {
+            cleanup.run();
+        } catch (Exception ex) {
+            Logger.printException(() -> method + " failure", ex);
         }
     }
 
     /** Injection point. A regular remote session can also destroy this service. */
     public static void onRemoteDestroy(Service service) {
-        CastPlayback current = playback;
-        if (current != null && current.host == service) {
-            finish(current, true, true);
+        try {
+            @Nullable CastPlayback current = playback;
+            if (current != null && current.host == service) {
+                finish(current, true, true);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onRemoteDestroy failure", ex);
         }
     }
 
