@@ -144,9 +144,9 @@ Pour que cela continue de fonctionner lors de la lecture en arrière-plan, régl
   <string name="morphe_discord_rpc_placeholders_summary">Variables de remplacement : {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">Retirer la vidéo de votre profil lorsque la lecture est en pause</string>
   <string name="morphe_discord_rpc_animated_artwork_title">Afficher l\'aperçu animé</string>
-  <string name="morphe_discord_rpc_animated_artwork_summary">"Afficher un court aperçu animé de la vidéo au lieu de sa miniature, si la vidéo en possède une
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Afficher un court aperçu animé de la vidéo à la place de sa miniature, si celle-ci en possède un
 
-Nécessite une connexion à votre compte Discord"</string>
+Nécessite de se connecter avec son compte Discord"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Afficher un bouton permettant d\'ouvrir la vidéo dans YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">Afficher le temps écoulé et le temps restant de la vidéo</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -629,6 +629,8 @@ Pour corriger cela, activez 'Falsifier les flux vidéo' et définissez 'Client p
   <string name="morphe_volume_boost_title">Amplification du volume</string>
   <string name="morphe_volume_boost_summary">Balayer vers le haut au-delà du volume maximal l\'amplifie, ce qui peut déformer les sons forts</string>
   <!-- layout.animations.forceAnimationsPatch -->
+  <string name="morphe_animate_search_cursor_title">Animer le curseur de la barre de recherche</string>
+  <string name="morphe_animate_search_cursor_summary">Le curseur glisse pendant la saisie et s\'estompe au lieu de clignoter</string>
   <string name="morphe_force_animations_title">Forcer les animations</string>
   <string name="morphe_force_animations_entry_default">Par défaut</string>
   <string name="morphe_force_animations_entry_always_on">Toujours activé</string>
@@ -746,6 +748,8 @@ Pour accéder à 'Paramètres', activez le bouton 'Paramètres' via :
   <string name="morphe_navigation_bar_glass_bottom_margin_summary">Ajustez l\'espace entre la barre de navigation en verre et le bas de l\'écran ou la navigation système</string>
   <string name="morphe_navigation_bar_glass_edge_title">Contour en verre de la barre de navigation</string>
   <string name="morphe_navigation_bar_glass_edge_summary">Affiche le contour lumineux autour de la barre de navigation en verre</string>
+  <string name="morphe_navigation_bar_glass_edge_match_player_title">Faire correspondre le contour des contrôles du lecteur en verre</string>
+  <string name="morphe_navigation_bar_glass_edge_match_player_summary">Affiche le contour de la barre de navigation en verre sous la forme d\'une ligne fine et uniforme, identique à celle du contour des contrôles du lecteur en verre</string>
   <string name="morphe_navigation_bar_glass_opacity_summary">Ajustez le niveau de transparence de la barre de navigation en verre (0 est transparent, 100 est opaque)</string>
   <string name="morphe_navigation_bar_glass_round_title">Barre de navigation en verre arrondie</string>
   <string name="morphe_navigation_bar_glass_round_summary">Donne à la barre de navigation en verre des extrémités arrondies, au lieu d\'avoir des coins comme le mini-lecteur en verre</string>
@@ -762,7 +766,6 @@ Pour accéder à 'Paramètres', activez le bouton 'Paramètres' via :
   <string name="morphe_show_downloads_button_title">Afficher un bouton \'Téléchargements\'</string>
   <string name="morphe_show_history_button_title">Afficher un bouton \'Historique\'</string>
   <string name="morphe_show_search_button_title">Afficher un bouton \'Rechercher\'</string>
-  <string name="morphe_show_settings_button_type_summary">Lorsque activée, un appui ouvre les paramètres Morphe et un appui long ouvre les paramètres YouTube. Désactivez cette option pour inverser le comportement.</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">Afficher un bouton \'À regarder plus tard\'</string>
   <string name="morphe_swap_create_with_notifications_button_title">Inverser le bouton \'Créer\' avec le bouton \'Notifications\'</string>
@@ -772,10 +775,10 @@ Pour accéder à 'Paramètres', activez le bouton 'Paramètres' via :
   <string name="morphe_you_button_account_switcher_title">Raccourci du sélecteur de compte</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">Appuyez longuement sur le bouton \'Vous\' pour ouvrir le sélecteur de compte</string>
-  <string name="morphe_hide_account_picture_title">Masquer la photo de profil du compte</string>
-  <string name="morphe_hide_account_picture_summary">Remplace votre photo de profil dans l\'onglet \'Vous\' par une icône de compte générique</string>
-  <string name="morphe_hide_account_picture_as_library_title">Afficher l\'onglet comme \'Bibliothèque\'</string>
-  <string name="morphe_hide_account_picture_as_library_summary">Remplace votre photo de profil dans l\'onglet \'Vous\' par une icône de bibliothèque vidéo et renomme cet onglet \'Bibliothèque\'</string>
+  <string name="morphe_you_tab_icon_title">Icône de l\'onglet « Vous »</string>
+  <string name="morphe_you_tab_icon_entry_account_picture">Icône de la photo de profil</string>
+  <string name="morphe_you_tab_icon_entry_generic">Icône de compte générique</string>
+  <string name="morphe_you_tab_icon_entry_library">Icône de bibliothèque vidéo, et l\'onglet s\'appelle Bibliothèque</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Boutons en superposition</string>
   <string name="morphe_overlay_buttons_screen_summary">Choisissez les boutons qui apparaissent sur le lecteur vidéo</string>
@@ -1172,8 +1175,6 @@ Chaque réponse contient alors davantage de données, ce qui peut ralentir le ch
   <string name="morphe_dearrow_titles_search_title">Résultats de recherche</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">Onglet \'Abonnements\'</string>
-  <string name="morphe_dearrow_unblur_thumbnails_title">Afficher les miniatures sans flou</string>
-  <string name="morphe_dearrow_unblur_thumbnails_summary">Remplace également les miniatures que YouTube floute en raison de leur contenu sensible afin qu\'elles ne soient plus floutées</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">Afficher un bouton DeArrow</string>
   <string name="morphe_dearrow_vote_button_summary">Ajoute un bouton en haut du lecteur vidéo permettant de voter pour les titres et miniatures DeArrow, ou d\'en soumettre de nouveaux</string>
@@ -1299,8 +1300,10 @@ Mise en page pour automobile
   <string name="morphe_bypass_ambient_mode_restrictions_title">Contourner les restrictions du mode Ambiant</string>
   <string name="morphe_bypass_ambient_mode_restrictions_summary">Permet au mode Ambiant de rester actif en mode économie d\'énergie</string>
   <string name="morphe_disable_ambient_mode_title">Désactiver le mode Ambiant</string>
-  <string name="morphe_disable_ambient_mode_ai_hint">La lueur de la couleur de la vidéo autour du lecteur en mode sombre</string>
-  <string name="morphe_disable_fullscreen_ambient_mode_title">Désactiver le mode Ambiant en plein écran</string>
+  <string name="morphe_disable_ambient_mode_where_ai_hint">La lueur de la couleur de la vidéo autour du lecteur en mode sombre</string>
+  <string name="morphe_disable_ambient_mode_where_entry_never">Jamais</string>
+  <string name="morphe_disable_ambient_mode_where_entry_fullscreen">En plein écran</string>
+  <string name="morphe_disable_ambient_mode_where_entry_always">Toujours</string>
   <string name="morphe_enhanced_ambient_mode_title">Mode Ambiant amélioré</string>
   <string name="morphe_enhanced_ambient_mode_summary">Illumine toute la page de lecture ainsi que les bandes noires autour de la vidéo, à la place du mode Ambiant</string>
   <string name="morphe_enhanced_ambient_mode_battery_saving_title">Économie de batterie</string>
@@ -1347,6 +1350,7 @@ Paramètres → Lecture (ou Lecture automatique) → Lecture automatique de la v
   <string name="morphe_hide_account_menu_badges_title">Masquer \'Badges\'</string>
   <string name="morphe_hide_account_menu_downloads_title">Masquer \'Télécharger\'</string>
   <string name="morphe_hide_account_menu_filter_strings_title">Filtre des menus inférieurs \'Bibliothèque\' / \'Vous\'</string>
+  <string name="morphe_filter_names_add_text_hint">Partie du nom à masquer</string>
   <string name="morphe_filter_names_discovered_hint">Les éléments sont listés ici dès qu\'ils ont été affichés dans l\'application</string>
   <string name="morphe_hide_account_menu_filter_strings_summary">Éléments du menu inférieur \'Bibliothèque / Vous\' à masquer</string>
   <string name="morphe_hide_account_menu_liked_videos_title">Masquer \'Vidéos \"J\'aime\"\'</string>
@@ -1435,10 +1439,11 @@ Paramètres → Lecture (ou Lecture automatique) → Lecture automatique de la v
           This button usually appears when searching for a YouTube creator. -->
   <string name="morphe_hide_show_more_button_title">Masquer le bouton \'Voir plus\'</string>
   <string name="morphe_hide_show_more_button_summary">Masque le bouton d\'extension sous les vidéos dans les résultats de recherche</string>
-  <string name="morphe_hide_subscribed_channels_bar_title">Masquer la liste des chaînes</string>
-  <string name="morphe_hide_subscribed_channels_bar_ai_hint">Supprimer la rangée horizontale d\'avatars de chaînes en haut de \'Abonnements\'</string>
-  <string name="morphe_hide_subscribed_channels_bar_names_title">Masquer le nom des chaînes auxquelles vous êtes abonné</string>
-  <string name="morphe_hide_subscribed_channels_bar_names_summary">Masque le nom des chaînes dans la barre des chaînes auxquelles vous êtes abonné</string>
+  <string name="morphe_subscribed_channels_bar_title">Barre des chaînes abonnées</string>
+  <string name="morphe_subscribed_channels_bar_ai_hint">Supprimer la rangée horizontale d\'avatars de chaînes en haut de \'Abonnements\'</string>
+  <string name="morphe_subscribed_channels_bar_entry_show">Afficher</string>
+  <string name="morphe_subscribed_channels_bar_entry_hide_names">Masquer les noms des chaînes</string>
+  <string name="morphe_subscribed_channels_bar_entry_hide">Masquer</string>
   <string name="morphe_hide_subscribers_community_guidelines_title">Masquer le règlement de la communauté</string>
   <string name="morphe_hide_surveys_title">Masquer les sondages</string>
   <string name="morphe_hide_surveys_summary">Masque les sondages et les incitations concernant la pertinence des recommandations du flux</string>
@@ -1520,6 +1525,7 @@ Paramètres → Lecture (ou Lecture automatique) → Lecture automatique de la v
   <string name="morphe_hide_comments_preview_comment_cards_title">Masquer les cartes d\'aperçu des commentaires</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Masque les cartes défilantes et l\'indicateur de page affichés sur le bouton des commentaires</string>
   <string name="morphe_hide_comments_section_title">Masquer la section \'Commentaires\'</string>
+  <string name="morphe_hide_comments_section_in_player_title">Masquer la section des commentaires dans le lecteur vidéo</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Masquer la section \'Commentaires\' sur la page d\'accueil</string>
   <string name="morphe_hide_comments_topics_title">Masquer \'Sujets\'</string>
   <string name="morphe_hide_comments_topics_summary">Masque le \'Sujets\' de la barre de filtres ainsi que les aperçus des commentaires \'Sujet\' sous la vidéo</string>
@@ -1695,7 +1701,11 @@ Limitations :
   <string name="morphe_post_buttons_screen_summary">Choisissez la mise en page des boutons sous les posts de la communauté et les boutons à masquer</string>
   <string name="morphe_hide_post_comments_preview_title">Masquer l\'aperçu des commentaires</string>
   <string name="morphe_hide_post_comments_preview_summary">Masque l\'aperçu des commentaires affichés sous les posts</string>
-  <string name="morphe_hide_post_dislike_button_summary">Avec la mise en page forcée, l\'espace du bouton est laissé</string>
+  <string name="morphe_post_like_dislike_buttons_title">Boutons J\'aime et Je n\'aime pas</string>
+  <string name="morphe_post_like_dislike_buttons_summary">Si seul le bouton Je n\'aime pas est masqué, la mise en page forcée laisse son espace vide</string>
+  <string name="morphe_post_like_dislike_buttons_entry_show">Afficher</string>
+  <string name="morphe_post_like_dislike_buttons_entry_hide_dislike">Masquer \'Je n\'aime pas\'</string>
+  <string name="morphe_post_like_dislike_buttons_entry_hide">Masquer les deux</string>
   <string name="morphe_hide_post_share_button_summary">Le bouton de téléchargement des images du post est affiché à côté du bouton \'Partager\', il est donc également masqué</string>
   <string name="morphe_post_buttons_layout_title">Mise en page des boutons des posts</string>
   <string name="morphe_post_buttons_layout_entry_1">Serveur</string>
@@ -1772,6 +1782,7 @@ Pour afficher le menu 'Piste audio', changez 'Falsifier les flux vidéo' et sél
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Désactiver le double appui pour aimer</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Désactiver le balayage horizontal</string>
+  <string name="morphe_disable_shorts_swiping_title">Désactiver le balayage</string>
   <string name="morphe_disable_shorts_vertical_swiping_title">Désactiver le balayage vertical</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Masquer les libellés des boutons d\'action</string>
   <string name="morphe_hide_shorts_ai_button_title">Masquer le bouton \'IA\'</string>
@@ -1780,6 +1791,7 @@ Pour afficher le menu 'Piste audio', changez 'Falsifier les flux vidéo' et sél
   <string name="morphe_hide_shorts_effect_button_title">Masquer le bouton \'Effets\'</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Masquer le libellé de lien vidéo</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Supprime le bouton en forme de pastille renvoyant vers la vidéo complète au-dessus du titre des Shorts</string>
+  <string name="morphe_hide_shorts_gemini_button_title">Masquer le bouton \'Gemini\'</string>
   <string name="morphe_hide_shorts_gesture_hints_title">Masquer les indications des gestes</string>
   <string name="morphe_hide_shorts_green_screen_button_title">Masquer le bouton \'Fond vert\'</string>
   <string name="morphe_hide_shorts_hashtag_button_title">Masquer le bouton \'Hashtag\'</string>
@@ -1973,6 +1985,7 @@ Pour afficher le menu 'Piste audio', changez 'Falsifier les flux vidéo' et sél
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Lors de la rediffusion des diffusions en direct et des Premières, les commentaires horodatés sont également affichés avec le chat</string>
   <string name="morphe_niconico_comments_translate_title">Traduire les commentaires</string>
   <string name="morphe_niconico_comments_translate_summary">Traduit les commentaires en langues étrangères avant de les afficher à l\'écran</string>
+  <string name="morphe_niconico_comments_translate_color_title">Couleur du texte traduit</string>
   <string name="morphe_niconico_comments_translation_title">Traduction</string>
   <string name="morphe_niconico_comments_travel_duration_title">Durée du trajet</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Combien de secondes les commentaires mettent à traverser l\'écran. Des valeurs faibles les font défiler plus rapidement</string>
@@ -2039,6 +2052,8 @@ Pour afficher le menu 'Piste audio', changez 'Falsifier les flux vidéo' et sél
   <string name="morphe_player_icon_style_entry_regular">Fin</string>
   <string name="morphe_player_icon_style_entry_bold">Gras</string>
   <string name="morphe_player_icon_style_entry_custom">Personnalisée</string>
+  <string name="morphe_tint_player_icons_title">Utiliser la couleur du thème pour les icônes du lecteur</string>
+  <string name="morphe_tint_player_icons_summary">Les boutons du lecteur utilisent la couleur du texte et des icônes du thème au lieu du blanc. Les couleurs trop sombres pour être visibles sur une vidéo ne sont pas utilisées</string>
   <!-- layout.player.overlay.customPlayerOverlayOpacityPatch -->
   <string name="morphe_player_overlay_opacity_title">Opacité de l\'overlay du lecteur</string>
   <!-- layout.player.playlistpanel.fullscreenPlaylistPanelPatch -->
@@ -2062,8 +2077,11 @@ Pour afficher le menu 'Piste audio', changez 'Falsifier les flux vidéo' et sél
   <string name="morphe_ryd_feed_counts_position_entry_1">À côté du nombre de vues</string>
   <string name="morphe_ryd_feed_counts_position_entry_2">Au milieu à droite</string>
   <string name="morphe_ryd_feed_counts_position_entry_3">En haut à gauche</string>
-  <string name="morphe_ryd_feed_like_count_title">Afficher le nombre j\'aime sur les miniatures du flux</string>
-  <string name="morphe_ryd_feed_like_ratio_title">Afficher le pourcentage de j\'aime sur les miniatures du flux</string>
+  <string name="morphe_ryd_feed_likes_title">J\'aime sur les miniatures du flux</string>
+  <string name="morphe_ryd_feed_likes_entry_off">Désactivée</string>
+  <string name="morphe_ryd_feed_likes_entry_count">Nombre de J\'aime</string>
+  <string name="morphe_ryd_feed_likes_entry_percentage">Pourcentage de J\'aime</string>
+  <string name="morphe_ryd_feed_likes_entry_both">Nombre et pourcentage de J\'aime</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Je n\'aime pas</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2185,12 +2203,13 @@ Pour afficher le menu 'Piste audio', changez 'Falsifier les flux vidéo' et sél
   <string name="morphe_change_start_page_entry_your_videos">Vos vidéos</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_hide_status_bar_title">Masquer la barre d\'état</string>
-  <string name="morphe_hide_status_bar_ai_hint">Masquer la barre système en haut avec l\'horloge, la batterie et les notifications</string>
-  <string name="morphe_hide_status_bar_summary">Masque la barre d\'état du système. Balayez vers le bas depuis le bord supérieur pour l\'afficher momentanément</string>
+  <string name="morphe_hide_status_bar_mode_ai_hint">Masquer la barre système en haut avec l\'horloge, la batterie et les notifications</string>
+  <string name="morphe_hide_status_bar_mode_summary">Faites glisser le doigt vers le bas depuis le bord supérieur pour afficher brièvement la barre d\'état. Le mode table est activé lorsque l\'appareil est plié à moitié, la vidéo sur la moitié supérieure et les commandes sur la moitié inférieure</string>
+  <string name="morphe_hide_status_bar_mode_entry_never">Jamais</string>
+  <string name="morphe_hide_status_bar_mode_entry_tabletop">En mode table</string>
+  <string name="morphe_hide_status_bar_mode_entry_always">Toujours</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">Maintenir le lecteur sous la découpe de l\'écran</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">Déplace le lecteur vidéo en mode portrait sous la découpe de l\'écran lorsque la barre d\'état est masquée, laissant une bande vide en haut. Désactivez cela pour permettre à la vidéo de remplir l\'écran derrière la découpe</string>
-  <string name="morphe_hide_status_bar_tabletop_title">Masquer la barre d\'état en mode table</string>
-  <string name="morphe_hide_status_bar_tabletop_summary">Masque la barre d\'état du système lorsque vous regardez une vidéo en mode table sur un appareil pliable à moitié ouvert, avec la vidéo sur la moitié supérieure et les contrôles de lecture sur la moitié inférieure</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Activer le dégradé sur l\'écran de chargement</string>
   <string name="morphe_gradient_loading_screen_summary">Affiche un arrière-plan dégradé sur l\'écran de chargement au lieu d\'une couleur unie</string>
@@ -2323,6 +2342,16 @@ La liste est téléchargée depuis GitHub et les vidéos sont filtrées sur votr
   <string name="morphe_external_browser_summary">Ouvre les liens dans un navigateur externe au lieu du navigateur intégré à l\'application</string>
   <!-- misc.links.openSharedLinksPatch -->
   <string name="morphe_open_shared_links_no_link">Aucun lien YouTube dans le texte partagé</string>
+  <!-- misc.litho.filter.lithoThreadLimitPatch -->
+  <string name="morphe_disable_litho_thread_limit_title">Désactiver la limite de threads Litho</string>
+  <string name="morphe_disable_litho_thread_limit_summary">Permet à l\'application de préparer plusieurs composants de mise en page en même temps au lieu un par un, ce qui peut accélérer le chargement des pages</string>
+  <string name="morphe_disable_litho_thread_limit_user_dialog_message">"Morphe limite Litho, le moteur de rendu de mise en page de l'application, à 1 thread pour éviter les problèmes de mise en page.
+
+Désactiver la limite peut entraîner :
+• Les sections de l'onglet Vous, comme Historique et Playlists, disparaissent parfois
+• Des composants masqués uniquement dans certains onglets sont parfois affichés, ou sont masqués dans le mauvais onglet
+
+Si vous remarquez ces problèmes, désactivez ce paramètre."</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">Forcer RenderNext</string>
   <string name="morphe_force_rendernext_summary">Affiche les composants de mise en page à l\'aide de RenderNext, le nouveau moteur de rendu de l\'application. Les composants masqués par Morphe sont toujours affichés à l\'aide de Litho</string>
@@ -2554,16 +2583,20 @@ La lecture de vidéos en AV1 peut présenter des saccades ou des pertes d'images
   <string name="morphe_playback_buffer_size_entry_medium">Moyen</string>
   <string name="morphe_playback_buffer_size_entry_maximum">Maximum</string>
   <!-- video.codecs.disableVideoCodecsPatch -->
-  <string name="morphe_disable_hdr_video_title">Désactiver les vidéos HDR</string>
-  <string name="morphe_disable_hdr_video_ai_hint">Les vidéos HDR semblent trop lumineuses, délavées ou les couleurs paraissent incorrectes</string>
-  <string name="morphe_force_hdr_video_title">Forcer la vidéo HDR</string>
-  <string name="morphe_force_hdr_video_summary">Force l\'application à reconnaître cet appareil comme compatible HDR</string>
-  <string name="morphe_force_hdr_video_user_dialog_message">"Utilisez cela si le décodage HDR fonctionne mais que YouTube ne propose pas le HDR, comme sur certains appareils HyperOS qui masquent le HLG.
+  <string name="morphe_hdr_video_title">Vidéo HDR</string>
+  <string name="morphe_hdr_video_ai_hint">Les vidéos HDR semblent trop lumineuses, délavées ou les couleurs paraissent incorrectes</string>
+  <string name="morphe_hdr_video_entry_default">Par défaut</string>
+  <string name="morphe_hdr_video_entry_disable">Désactiver</string>
+  <string name="morphe_hdr_video_entry_force">Forcer</string>
+  <string name="morphe_hdr_video_user_dialog_message">"Désactiver
+• Les vidéos sont lues sans HDR
 
-Limitations :
-• Les couleurs peuvent paraître incorrectes si l'écran ne prend pas réellement en charge le HDR
+Forcer
+• L'application considère cet appareil comme compatible HDR
+• Utilisez cette option si le décodage HDR fonctionne mais que YouTube ne propose pas le HDR, comme sur certains appareils HyperOS qui masquent le HLG
+• Les couleurs peuvent sembler incorrectes si l'écran ne peut pas réellement afficher le HDR
 • La lecture peut échouer si le décodeur ne peut pas gérer le HDR
-• Le HDR dépend toujours des flux vidéo proposés par le client"</string>
+• Le HDR dépend toujours des flux vidéo du client imitant les flux vidéo"</string>
   <string name="morphe_video_codec_title">Codec vidéo</string>
   <string name="morphe_video_codec_ai_hint">Choisir un format vidéo plus léger pour économiser la batterie et réduire la chauffe</string>
   <string name="morphe_video_codec_entry_default">Par défaut</string>
@@ -2666,6 +2699,7 @@ AVC (H.264)
 L'enregistrement automatique est facultatif. Il s'arrête en navigation privée ou lors d'un changement de compte"</string>
   <string name="morphe_series_tracker_follow_unavailable">Impossible de charger les épisodes. Vous pouvez enregistrer un lien vers la playlist</string>
   <string name="morphe_series_tracker_followed">Séries suivies</string>
+  <string name="morphe_series_tracker_hide_episode">Masquer l\'épisode dans cette série</string>
   <string name="morphe_series_tracker_hide_watched">Masquer les épisodes regardés</string>
   <string name="morphe_series_tracker_identity_unavailable">Le suivi ne peut pas être activé en navigation privée ou tant que YouTube n\'a pas chargé l\'état du compte actuel. Revenez à l\'accueil et réessayez. Aucune connexion à un compte n\'est nécessaire</string>
   <string name="morphe_series_tracker_marked">Épisodes marqués comme regardés</string>
@@ -2696,12 +2730,15 @@ L'enregistrement automatique s'arrête en navigation privée, lorsque l'identit�
   <string name="morphe_series_tracker_recovery_duplicate">Cet épisode apparaît désormais plusieurs fois. Choisissez celui à partir duquel reprendre</string>
   <string name="morphe_series_tracker_recovery_missing">L\'épisode enregistré ne figure plus dans cette playlist. Votre position de lecture est conservée</string>
   <string name="morphe_series_tracker_removed">Série supprimée</string>
+  <string name="morphe_series_tracker_restore_all_episodes">Restaurer tous les épisodes masqués</string>
+  <string name="morphe_series_tracker_restore_episode">Restaurer l\'épisode masqué</string>
   <string name="morphe_series_tracker_resume_at">Reprendre à %s</string>
   <string name="morphe_series_tracker_reverse_order">Inverser l\'ordre de la playlist</string>
   <string name="morphe_series_tracker_saved_position">Vidéo enregistrée · %s</string>
   <string name="morphe_series_tracker_search_series">Rechercher des séries</string>
   <string name="morphe_series_tracker_show_button_title">Afficher un bouton \'Suivi des séries\'</string>
   <string name="morphe_series_tracker_show_button_summary">Ajoute un bouton au lecteur pour suivre ou ouvrir la série de la vidéo en cours</string>
+  <string name="morphe_series_tracker_show_hidden_episodes">Afficher les épisodes masqués</string>
   <string name="morphe_series_tracker_show_navigation_button_title">Afficher \'Séries\' dans la barre de navigation</string>
   <string name="morphe_series_tracker_start_here">Commencer ici</string>
   <string name="morphe_series_tracker_start_saved">Point de départ enregistré</string>

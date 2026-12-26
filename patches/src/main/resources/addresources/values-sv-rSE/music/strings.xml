@@ -142,6 +142,8 @@ Second \"item\" text"</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">Använd extern nedladdare för menyn Nedladdningar</string>
   <string name="morphe_external_downloader_menu_summary">Alternativet Nedladdning i menyer öppnar din externa nedladdare istället</string>
+  <string name="morphe_download_force_1080p_title">Tvinga 1080p-nedladdning</string>
+  <string name="morphe_download_force_1080p_summary">Sparar 1080p-nedladdningar även om YouTube Music väljer en lägre kvalitet, om enheten kan avkoda dem</string>
   <string name="morphe_download_force_4k_summary">Sparar nedladdningar i 1440p och 4K även om YouTube Music anser att denna enhet inte kan spela upp dem</string>
   <string name="morphe_music_sync_in_app_downloads_title">Visa nedladdade låtar</string>
   <string name="morphe_music_sync_in_app_downloads_summary">Låtmenyer visar Nedladdad för nedladdade låtar, och Ladda ner ber om att ta bort en nedladdad låt</string>
@@ -233,10 +235,9 @@ Exportmapp: %s"</string>
   <string name="morphe_crossfade_duration_750ms">750 millisekunder</string>
   <string name="morphe_crossfade_duration_11000ms">11 sekunder</string>
   <string name="morphe_crossfade_duration_12000ms">12 sekunder</string>
+  <string name="morphe_music_crossfade_when_title">När crossfade ska användas</string>
   <string name="morphe_music_crossfade_on_skip_title">Övertoning vid manuell överhoppning</string>
-  <string name="morphe_music_crossfade_on_skip_summary">Tillämpar övertoningseffekten när du hoppar till nästa spår manuellt</string>
   <string name="morphe_music_crossfade_on_auto_advance_title">Övertoning vid automatisk fortsättning</string>
-  <string name="morphe_music_crossfade_on_auto_advance_summary">Tillämpar övertoningseffekten när en låt tar slut på naturligt sätt</string>
   <string name="morphe_music_crossfade_session_control_title">Sessionskontroll</string>
   <string name="morphe_music_crossfade_session_control_summary">Tryck länge på knappen Blanda för att pausa eller återuppta övertoningar</string>
   <string name="morphe_music_crossfade_paused_toast">Övertoningar pausades för den här sessionen</string>
@@ -275,6 +276,17 @@ Att pausa crossfade för att titta på en musikvideo kan lämna vissa videor sva
   <!-- interaction.casting.castingPatch -->
   <string name="morphe_music_casting_title">Sändning</string>
   <string name="morphe_music_casting_summary">Cast-knappen kan även casta utan annonser till Cast-enheter, samt strömma till Sonos och andra UPnP-högtalare på ditt Wi-Fi-nätverk</string>
+  <string name="morphe_music_casting_upnp_track_change_title">Spåra ändring på UPnP-högtalare</string>
+  <string name="morphe_music_casting_cast_track_change_title">Spåra ändring på Cast-enheter utan annonser</string>
+  <string name="morphe_music_casting_track_change_entry_queue">Förladda nästa spår</string>
+  <string name="morphe_music_casting_track_change_entry_load">Läs in nästa spår efter det föregående spåret</string>
+  <string name="morphe_music_casting_upnp_track_change_entry_continuous">Läs in samma ström för varje spår</string>
+  <string name="morphe_music_casting_cast_track_change_entry_continuous">Spela upp en ström och visa endast första spåret</string>
+  <string name="morphe_music_casting_track_start_correction_title">Dela upp mellan spår under casting</string>
+  <string name="morphe_music_casting_track_start_correction_entry_0">Automatisk</string>
+  <string name="morphe_music_casting_track_start_correction_entry_250">0,25 sekunder tidigare</string>
+  <string name="morphe_music_casting_track_start_correction_entry_500">0,5 sekunder tidigare</string>
+  <string name="morphe_music_casting_track_start_correction_entry_1000">1 sekund tidigare</string>
   <string name="morphe_music_casting_sheet_title">Anslut till en enhet</string>
   <string name="morphe_music_casting_searching">Söker efter högtalare på ditt Wi-Fi-nätverk…</string>
   <string name="morphe_music_casting_choose_speaker">Välj en högtalare på ditt Wi-Fi-nätverk</string>
@@ -358,6 +370,12 @@ Att pausa crossfade för att titta på en musikvideo kan lämna vissa videor sva
   <string name="morphe_music_playlist_track_tap_action_entry_add_to_queue">Lägg till den valda låten i kön</string>
   <!-- 'Added to queue' should be translated using the same localized wording YouTube Music displays for the toast. -->
   <string name="morphe_music_playlist_track_tap_added_to_queue">Tillagd i kön</string>
+  <!-- layout.uploaddate.showUploadDatePatch -->
+  <string name="morphe_music_show_upload_date_title">Visa uppladdningsdatum</string>
+  <string name="morphe_music_upload_date_summary">Visas under artisten, i spelaren och i låtmenyn</string>
+  <string name="morphe_music_upload_date_entry_off">Av</string>
+  <string name="morphe_music_upload_date_entry_relative">Hur länge sedan</string>
+  <string name="morphe_music_upload_date_entry_exact">Exakt datum</string>
   <!-- layout.playlisttags.playlistTagsPatch -->
   <string name="morphe_music_playlist_tags_screen_title">Taggning av spellistor</string>
   <string name="morphe_music_playlist_tags_screen_summary">Tagga spellistor och filtrera biblioteket efter tagg</string>
@@ -458,17 +476,18 @@ Att pausa crossfade för att titta på en musikvideo kan lämna vissa videor sva
   <string name="morphe_music_light_theme_title">Ljust tema</string>
   <string name="morphe_music_theme_colors_summary">Ljust tema, bakgrund, text och accentfärger för appen</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
-  <string name="morphe_music_change_miniplayer_color_title">Ändra färg</string>
-  <string name="morphe_music_change_miniplayer_color_summary">Minispelarens färg matchar helskärmsspelaren</string>
+  <string name="morphe_music_miniplayer_color_entry_default">Standard</string>
+  <string name="morphe_music_miniplayer_color_entry_match_player">Matcha helskärmsspelaren</string>
   <string name="morphe_music_custom_miniplayer_color_title">Anpassad färg</string>
-  <string name="morphe_music_custom_miniplayer_color_summary">Använder en anpassad färg istället för albumomslagets färger</string>
   <string name="morphe_music_custom_miniplayer_color_value_title">Minispelarfärg</string>
-  <string name="morphe_music_custom_miniplayer_color_value_summary">Bakgrundsfärg för minispelaren</string>
   <string name="morphe_music_change_navigation_bar_color_title">Ändra navigeringsfältets färg</string>
   <string name="morphe_music_change_navigation_bar_color_summary">Matchar navigeringsfältets färg med helskärmsspelaren</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
   <string name="morphe_music_miniplayer_next_button_title">Visa knappen Nästa</string>
   <string name="morphe_music_miniplayer_previous_button_title">Visa knappen Föregående</string>
+  <!-- layout.miniplayer.miniplayerTopProgressBarPatch -->
+  <string name="morphe_music_miniplayer_top_progress_bar_title">Visa förloppsindikator överst</string>
+  <string name="morphe_music_miniplayer_top_progress_bar_summary">Visar minispelarens förloppsindikator när minispelaren är överst på skärmen, till exempel när texter eller köfönstret är öppet</string>
   <!-- layout.miniplayer.enableForcedMiniplayerPatch -->
   <string name="morphe_music_enable_forced_miniplayer_title">Aktivera tvingad minispelare</string>
   <string name="morphe_music_enable_forced_miniplayer_summary">Förhindrar att spelaren automatiskt växlar till helskärmsläge när en ny låt startar</string>
@@ -476,6 +495,10 @@ Att pausa crossfade för att titta på en musikvideo kan lämna vissa videor sva
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_title">Aktivera svep för att stänga</string>
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">Tillåter att stänga minispelaren genom att svepa ner på den</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
+  <string name="morphe_music_back_opens_home_title">Bakåt öppnar Start innan appen stängs</string>
+  <string name="morphe_music_back_opens_home_summary">Att gå bakåt från en annan flik öppnar fliken Start. På fliken Start stänger två tryck bakåt appen</string>
+  <string name="morphe_music_back_opens_home_toast">Tryck bakåt igen för att stänga appen</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">Dölj knappen Hem</string>
   <!-- 'Samples' should be translated using the same localized wording YouTube Music displays for the tab. -->
@@ -491,9 +514,11 @@ Att pausa crossfade för att titta på en musikvideo kan lämna vissa videor sva
   <string name="morphe_music_restore_navigation_bar_samples_tab_title">Återställ fliken Samplingar</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_summary">Återställer fliken Samplingar som YouTube Music tog bort, mellan Hem och Sök</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">Återställer fliken med korta musikclips i menyraden längst ner</string>
+  <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_title">Visa knappen Prenumerationer</string>
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_summary">Öppnar en sida med de nya videorna, albumen och singlarna från artister och kanaler du prenumererar på, de nyaste först</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">Visa knappen Nedladdningar</string>
-  <string name="morphe_music_show_navigation_bar_settings_button_type_summary">När det här alternativet är aktiverat öppnar ett tryck Morphe-inställningarna och ett långt tryck YouTube Music-inställningarna. Inaktivera för att byta</string>
   <string name="morphe_music_navigation_bar_glass_summary">Visar navigeringsfältet som en flytande, rundad och genomskinlig kapsel</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Storlek och stil på glasnavigeringsfältet</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Justera höjden, bredden, knappavståndet, opaciteten och kantens ljusstyrka för glasnavigeringsfältet, med en förhandsvisning. Knappar som inte får plats inom skärmens bredd döljs</string>
@@ -681,6 +706,14 @@ Kräver inloggning med ditt Discord-konto"</string>
   <string name="morphe_music_soundproof_about_summary">"Artistdata kommer från SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps), nedladdad en gång om dagen. Hoppning skickar ingenting om vad du spelar. Att öppna SoundProof-bladet skickar det aktuella artistnamnet till SoundProof-servern för att visa aktuella röster och för att rösta. Servern skiljer på väljare via IP-adress, så din röst kan visas annorlunda på ett annat nätverk.
 
 Databasen är licensierad under ODC Open Database License (ODbL). Poster från Soul Over AI av xoundbyte är licensierade under CC BY 4.0. Inte ansluten till eller godkänd av SoundProof eller Soul Over AI."</string>
+  <!-- layout.subscriptions.subscriptionsFeedPatch -->
+  <string name="morphe_music_subscriptions_empty">Nya videor, album och singlar från artister och kanaler du prenumererar på visas här</string>
+  <string name="morphe_music_subscriptions_loading">Läser in resten av dina prenumerationer</string>
+  <!-- Filters at the top of the page: everything, only the releases, and only the videos (which has its own string). -->
+  <string name="morphe_music_subscriptions_filter_all">Alla</string>
+  <string name="morphe_music_subscriptions_filter_releases">Album och singlar</string>
+  <!-- 'Go to artist' should be translated using the same localized wording YouTube Music displays for the menu item. -->
+  <string name="morphe_music_subscriptions_go_to_artist">Gå till artist</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">Animerat artwork</string>
   <string name="morphe_music_animated_artwork_screen_summary">Visa animerade omslag från Spotify, Apple Music och Yandex Music i spelaren</string>
@@ -1022,10 +1055,11 @@ Obligatoriska cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_word_anim_character_desc">Tänder varje ord eller enhet samtidigt när dess tidsstämpel börjar</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Markerar endast det aktiva ordet och dimrar tidigare ord igen</string>
-  <string name="morphe_music_lyrics_spring_scroll_title">Använd fjädrande scrollning</string>
-  <string name="morphe_music_lyrics_spring_scroll_summary">Scrollar texten med fjäderfysik och flyttar varje rad lite efter raden ovanför. Stäng av för att spara batteri på långsammare enheter</string>
-  <string name="morphe_music_lyrics_relax_scroll_title">Avslappnad rullning</string>
-  <string name="morphe_music_lyrics_relax_scroll_summary">Saktar ner animationsrullningen av texten och behåller inaktiva rader i full storlek</string>
+  <string name="morphe_music_lyrics_scroll_animation_title">Rullningsanimering</string>
+  <string name="morphe_music_lyrics_scroll_animation_summary">Spring flyttar varje rad lite efter raden ovanför. Avslappnad är långsammare och håller overksamma rader i full storlek. Enkel sparar batteri på långsammare enheter</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_simple">Enkel</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_spring">Spring</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Avslappnad</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Suddiga inaktiva rader</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">Suddar mjukt varje rad som inte sjungs för tillfället, mer ju längre bort den är (Android 12 och senare). Före Android 12 förblir inaktiva rader skarpa</string>
   <string name="morphe_music_lyrics_gap_dots_title">Visa prickar för instrumentalpauser</string>
@@ -1036,10 +1070,11 @@ Obligatoriska cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_line_scale_summary">Ritar varje rad som inte sjungs just nu något mindre, ovanpå att dämpa den</string>
   <string name="morphe_music_lyrics_split_background_title">Visa bakgrundssång separat</string>
   <string name="morphe_music_lyrics_split_background_summary">Separerar bakgrundssång och harmoni från huvudraden. Flyttar en bakgrundssång skriven inom klammerparenteser, t.ex. \"(Oh) I want you\", från sjunglinjen till en egen, mer dämpad rad</string>
-  <string name="morphe_music_lyrics_hide_played_title">Dölj spelade texter</string>
-  <string name="morphe_music_lyrics_hide_played_summary">Dölj textrader ovanför den raden som spelas för tillfället</string>
-  <string name="morphe_music_lyrics_hide_unplayed_title">Dölj ospelade texter.</string>
-  <string name="morphe_music_lyrics_hide_unplayed_summary">Dölj textraderna under den rad som spelas.</string>
+  <string name="morphe_music_lyrics_hidden_lines_title">Dölj låttextrader</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_none">Av</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_played">Spelade rader</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_unplayed">Ospelade rader</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_both">Spelade och ospelade rader</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Animera dynamisk bakgrund</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Flytta bakgrunden under uppspelning, och låt den pulsera med musiken om YouTube Music har mikrofontillstånd. Stäng av för en stillastående bakgrund som drar mindre batteri</string>
   <string name="morphe_music_lyrics_panel_bg_title">Bakgrund för sångtext</string>
@@ -1287,12 +1322,10 @@ Låttexter kommer från tredjeparts tjänster som inte är anslutna till, sponsr
   <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">Övertoning vid casting</string>
   <string name="morphe_music_crossfade_cast_disclaimer_message">Crossfade stöds inte vid casting. Du kan fortfarande casta, och låtar kommer att växla utan crossfade tills du slutar casta</string>
   <string name="morphe_music_crossfade_on_seek_title">Övertoning vid sökning</string>
-  <string name="morphe_music_crossfade_on_seek_summary">Tonar in i den nya positionen när du söker, istället för att hoppa</string>
+  <string name="morphe_music_crossfade_pause_resume_title">Tona ut vid paus och återuppta</string>
   <string name="morphe_music_crossfade_pause_fade_title">Tona ut vid paus</string>
-  <string name="morphe_music_crossfade_pause_fade_summary">Sänker volymen mjukt innan paus, inklusive när en annan app börjar spela ljud</string>
   <string name="morphe_music_crossfade_pause_fade_duration_title">Tidsintervall för tona ut vid paus och tona in vid återupptagande</string>
   <string name="morphe_music_crossfade_resume_fade_title">Tona in vid återupptagande</string>
-  <string name="morphe_music_crossfade_resume_fade_summary">Höjer volymen mjukt när uppspelningen återupptas efter en paus</string>
   <string name="morphe_music_crossfade_seek_duration_title">Övertoningens längd vid sökning</string>
   <string name="morphe_music_crossfade_setup_dialog_message">"Övertoningar spelar två låtar samtidigt, vilket den nuvarande streamingen inte kan göra. Den kräver att \"Spoof video streams\" är aktiverad med klienten \"TV Simply\".
 
@@ -1706,4 +1739,27 @@ Lagring
   <string name="morphe_music_ask_music_save">Spara</string>
   <string name="morphe_music_ask_music_saved">Sparade %s och kopierade den som M3U</string>
   <string name="morphe_music_ask_music_replace_message">Ersätt %s med en annan låt</string>
+  <!-- interaction.spectrogram.spectrogramPatch -->
+  <string name="morphe_music_spectrogram_title">Spektrogram</string>
+  <string name="morphe_music_spectrogram_summary">Lägger till en knapp i spelarens översta fält som visar ett livespektrogram för låten</string>
+  <string name="morphe_music_spectrogram_settings">Inställningar</string>
+  <string name="morphe_music_spectrogram_now">nu</string>
+  <string name="morphe_music_spectrogram_waiting">Spela upp en låt för att se den här</string>
+  <string name="morphe_music_spectrogram_colors">Färger</string>
+  <string name="morphe_music_spectrogram_colors_fire">Eld</string>
+  <string name="morphe_music_spectrogram_colors_gray">Grå</string>
+  <string name="morphe_music_spectrogram_colors_blue_yellow">Blå-gul</string>
+  <string name="morphe_music_spectrogram_spacing">Tonhöjdsavstånd</string>
+  <string name="morphe_music_spectrogram_spacing_musical">Musikaliskt</string>
+  <string name="morphe_music_spectrogram_spacing_even">Jämnt</string>
+  <string name="morphe_music_spectrogram_quality">Kvalitet</string>
+  <string name="morphe_music_spectrogram_quality_low">Låg</string>
+  <string name="morphe_music_spectrogram_quality_medium">Medel</string>
+  <string name="morphe_music_spectrogram_quality_high">Hög</string>
+  <string name="morphe_music_spectrogram_quality_maximum">Max</string>
+  <string name="morphe_music_spectrogram_quiet">Tysta ljud: %s</string>
+  <string name="morphe_music_spectrogram_quiet_hidden">dolt</string>
+  <string name="morphe_music_spectrogram_quiet_normal">normal</string>
+  <string name="morphe_music_spectrogram_quiet_boosted">förstärkt</string>
+  <string name="morphe_music_spectrogram_sync">Synk: %s ms</string>
 </resources>

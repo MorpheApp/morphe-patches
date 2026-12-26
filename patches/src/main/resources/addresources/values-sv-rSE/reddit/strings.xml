@@ -712,6 +712,20 @@ Detta kan inte stängas av i appen. Endast rensning av appdata ångrar detta."</
   <string name="morphe_app_icon_choose_title">Välj appikon</string>
   <string name="morphe_app_icon_default">Standard</string>
   <string name="morphe_app_icon_unknown">Okänd</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">Automatiska textningar</string>
+  <string name="morphe_auto_captions_summary">Visar textning över videor som saknar det. Din telefon skapar texterna, så ljudet skickas inte någonstans. Kräver Android 13 eller senare. Reddit begär behörighet till mikrofonen, men endast videons ljud används</string>
+  <string name="morphe_auto_captions_ai_hint">Undertexter för videor, tal till text, titta utan ljud, hörselnedsatt</string>
+  <string name="morphe_auto_captions_engine_title">Textningsmotor</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">CC-knapp på videor</string>
+  <string name="morphe_auto_captions_button_summary">Tryck på CC på en video för att dölja eller visa textning</string>
+  <string name="morphe_auto_captions_button_show">Visa textning</string>
+  <string name="morphe_auto_captions_button_hide">Dölj textning</string>
+  <string name="morphe_auto_captions_downloading">Laddar ner textningsmodellen…</string>
+  <string name="morphe_auto_captions_nano_unavailable">Gemini Nano är inte tillgänglig på den här telefonen. Använder Android</string>
+  <string name="morphe_auto_captions_unavailable">Textning är inte tillgänglig på den här telefonen</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Inaktivera automatisk uppdatering av hemflödet</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">När du återvänder till appen efter ett tag laddas hemflödet inte längre om och flyttas till toppen. Dra för att uppdatera fungerar fortfarande</string>

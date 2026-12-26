@@ -712,6 +712,20 @@ Second \"item\" text"</string>
   <string name="morphe_app_icon_choose_title">Выберите значок приложения</string>
   <string name="morphe_app_icon_default">По умолчанию</string>
   <string name="morphe_app_icon_unknown">Неизвестно</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">Автосубтитры</string>
+  <string name="morphe_auto_captions_summary">Показывает субтитры к видео, у которых их нет. Субтитры создаёт ваш телефон, поэтому звук никуда не отправляется. Требуется Android 13 или новее. Reddit запрашивает разрешение на микрофон, но используется только звук видео</string>
+  <string name="morphe_auto_captions_ai_hint">Субтитры к видео, распознавание речи, просмотр без звука, нарушения слуха</string>
+  <string name="morphe_auto_captions_engine_title">Движок субтитров</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">Кнопка CC на видео</string>
+  <string name="morphe_auto_captions_button_summary">Нажмите CC на видео, чтобы скрыть или показать субтитры</string>
+  <string name="morphe_auto_captions_button_show">Показать субтитры</string>
+  <string name="morphe_auto_captions_button_hide">Скрыть субтитры</string>
+  <string name="morphe_auto_captions_downloading">Загрузка модели субтитров…</string>
+  <string name="morphe_auto_captions_nano_unavailable">Gemini Nano недоступен на этом телефоне. Используется Android</string>
+  <string name="morphe_auto_captions_unavailable">Субтитры недоступны на этом телефоне</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Отключить автообновление главной ленты</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">При возвращении в приложение спустя некоторое время главная лента больше не перезагружается и не прокручивается вверх. Обновление с помощью потягивания всё ещё работает</string>

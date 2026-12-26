@@ -712,6 +712,20 @@ Dette kan ikke slås fra i appen. Kun sletning af app-data fortryder det."</stri
   <string name="morphe_app_icon_choose_title">Vælg app-ikon</string>
   <string name="morphe_app_icon_default">Standard</string>
   <string name="morphe_app_icon_unknown">Ukendt</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">Automatiske undertekster</string>
+  <string name="morphe_auto_captions_summary">Viser undertekster over videoer, der ikke har nogen. Din telefon laver dem, så lyden ikke sendes nogen steder hen. Kræver Android 13 eller nyere. Reddit beder om tilladelse til mikrofonen, men kun lyden fra videoen bruges</string>
+  <string name="morphe_auto_captions_ai_hint">Undertekster til videoer, tale til tekst, se uden lyd, nedsat hørelse</string>
+  <string name="morphe_auto_captions_engine_title">Undertekstmotor</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">CC-knap på videoer</string>
+  <string name="morphe_auto_captions_button_summary">Tryk på CC på en video for at skjule eller vise undertekster</string>
+  <string name="morphe_auto_captions_button_show">Vis undertekster</string>
+  <string name="morphe_auto_captions_button_hide">Skjul undertekster</string>
+  <string name="morphe_auto_captions_downloading">Downloader undertekstmodellen…</string>
+  <string name="morphe_auto_captions_nano_unavailable">Gemini Nano er ikke tilgængelig på denne telefon. Bruger Android</string>
+  <string name="morphe_auto_captions_unavailable">Undertekster er ikke tilgængelige på denne telefon</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Deaktiver automatisk opdatering af hjemme-feed</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Når du vender tilbage til appen efter et stykke tid, genindlæses hjemme-feedet ikke længere og flyttes til toppen. Træk for at opdatere fungerer stadig</string>

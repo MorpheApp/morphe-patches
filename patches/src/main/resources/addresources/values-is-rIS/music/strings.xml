@@ -142,6 +142,8 @@ Second \"item\" text"</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">Nota utanaðkomandi niðurhalara fyrir niðurhalsvalmynd</string>
   <string name="morphe_external_downloader_menu_summary">Niðurhalsvalkostur í valmyndum opnar utanaðkomandi niðurhalara í staðinn</string>
+  <string name="morphe_download_force_1080p_title">Þvinga 1080p niðurhal</string>
+  <string name="morphe_download_force_1080p_summary">Vistar 1080p niðurhal jafnvel þótt YouTube Music velji lægri gæði, ef þetta tæki getur afkóðað þau</string>
   <string name="morphe_download_force_4k_summary">Vista 1440p og 4K niðurtölu jafnvel ef YouTube Music ákveður að þessu tæki sé ekki hægt að spila þær</string>
   <string name="morphe_music_sync_in_app_downloads_title">Sýna sótt lög</string>
   <string name="morphe_music_sync_in_app_downloads_summary">Valmyndir laga sýna \"Sótt“ fyrir lög sem hafa verið sótt, og „Sækja“ biður um að fjarlæga sótt lag</string>
@@ -233,10 +235,9 @@ Second \"item\" text"</string>
   <string name="morphe_crossfade_duration_750ms">750 millisekúndur</string>
   <string name="morphe_crossfade_duration_11000ms">11 sekúndur</string>
   <string name="morphe_crossfade_duration_12000ms">12 sekúndur</string>
+  <string name="morphe_music_crossfade_when_title">Hvenær á að krossblanda</string>
   <string name="morphe_music_crossfade_on_skip_title">Crossfade við handvirkt skip</string>
-  <string name="morphe_music_crossfade_on_skip_summary">Notar crossfade-áhrif þegar þú skiptir handvirkt á næsta lag</string>
   <string name="morphe_music_crossfade_on_auto_advance_title">Crossfade við sjálfvirka spilun næsta lags</string>
-  <string name="morphe_music_crossfade_on_auto_advance_summary">Notar crossfade-áhrif þegar lag endar sjálfkrafa</string>
   <string name="morphe_music_crossfade_session_control_title">Stjórn lotu</string>
   <string name="morphe_music_crossfade_session_control_summary">Haltu inni handahófshnappinum til að gera hlé á eða halda áfram crossfade</string>
   <string name="morphe_music_crossfade_paused_toast">Crossfade hefur verið gert hlé á fyrir þessa lotu</string>
@@ -275,6 +276,17 @@ Að gera hlé á crossfade til að horfa á tónlistarmyndband getur skilið sum
   <!-- interaction.casting.castingPatch -->
   <string name="morphe_music_casting_title">Senda til</string>
   <string name="morphe_music_casting_summary">Með Cast-hnappnum er einnig hægt að streymia án auglýsinga á Cast-tæki, og streymia á Sonos og aðra UPnP-háttara á Wi-Fi netinu þínu</string>
+  <string name="morphe_music_casting_upnp_track_change_title">Lagskipti á UPnP hátölurum</string>
+  <string name="morphe_music_casting_cast_track_change_title">Lagaskipti á Cast tækjum án auglýsinga</string>
+  <string name="morphe_music_casting_track_change_entry_queue">Hlaða næsta lagi fyrirfram</string>
+  <string name="morphe_music_casting_track_change_entry_load">Hlaða næsta lagi eftir fyrra lag</string>
+  <string name="morphe_music_casting_upnp_track_change_entry_continuous">Endurhlaða sama straumi fyrir hvert lag</string>
+  <string name="morphe_music_casting_cast_track_change_entry_continuous">Spila einn straum og sýna aðeins fyrsta lagið</string>
+  <string name="morphe_music_casting_track_start_correction_title">Skipta á milli laga við útsendingu</string>
+  <string name="morphe_music_casting_track_start_correction_entry_0">Sjálfvirkt</string>
+  <string name="morphe_music_casting_track_start_correction_entry_250">0,25 sekúndum fyrr</string>
+  <string name="morphe_music_casting_track_start_correction_entry_500">0,5 sekúndum fyrr</string>
+  <string name="morphe_music_casting_track_start_correction_entry_1000">1 sekúndu fyrr</string>
   <string name="morphe_music_casting_sheet_title">Tengdu við tæki</string>
   <string name="morphe_music_casting_searching">Leita að háttörum á Wi-Fi netinu þínu…</string>
   <string name="morphe_music_casting_choose_speaker">Veldu háttara á Wi-Fi netinu þínu</string>
@@ -358,6 +370,12 @@ Að gera hlé á crossfade til að horfa á tónlistarmyndband getur skilið sum
   <string name="morphe_music_playlist_track_tap_action_entry_add_to_queue">Bæta valda laginu við biðröðina</string>
   <!-- 'Added to queue' should be translated using the same localized wording YouTube Music displays for the toast. -->
   <string name="morphe_music_playlist_track_tap_added_to_queue">Bætt í biðröð</string>
+  <!-- layout.uploaddate.showUploadDatePatch -->
+  <string name="morphe_music_show_upload_date_title">Sýna upphleðsludagsetningu</string>
+  <string name="morphe_music_upload_date_summary">Birtist fyrir neðan flytjanda, í spilaranum og í lagavalmyndinni</string>
+  <string name="morphe_music_upload_date_entry_off">Slökkt</string>
+  <string name="morphe_music_upload_date_entry_relative">Hversu langt er síðan</string>
+  <string name="morphe_music_upload_date_entry_exact">Nákvæm dagsetning</string>
   <!-- layout.playlisttags.playlistTagsPatch -->
   <string name="morphe_music_playlist_tags_screen_title">Merki fyrir spilunarlista</string>
   <string name="morphe_music_playlist_tags_screen_summary">Merkja spilunarlista og sía safnið eftir merki</string>
@@ -458,17 +476,18 @@ Að gera hlé á crossfade til að horfa á tónlistarmyndband getur skilið sum
   <string name="morphe_music_light_theme_title">Ljós útgáfa</string>
   <string name="morphe_music_theme_colors_summary">Ljós útgáfa, bakgrunnur, textalitur og accentlitir appsins</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
-  <string name="morphe_music_change_miniplayer_color_title">Breyta lit</string>
-  <string name="morphe_music_change_miniplayer_color_summary">Samræmir lit smáspilarans við spilarann á öllum skjánum</string>
+  <string name="morphe_music_miniplayer_color_entry_default">Sjálfgefið</string>
+  <string name="morphe_music_miniplayer_color_entry_match_player">Passa við spilara á öllum skjánum</string>
   <string name="morphe_music_custom_miniplayer_color_title">Sérsniðinn litur</string>
-  <string name="morphe_music_custom_miniplayer_color_summary">Notar sérsniðinn lit í stað litanna á albúmmynd</string>
   <string name="morphe_music_custom_miniplayer_color_value_title">Litur smáspilara</string>
-  <string name="morphe_music_custom_miniplayer_color_value_summary">Bakgrunnslitur smáspilara</string>
   <string name="morphe_music_change_navigation_bar_color_title">Breyta lit leiðsögustikunnar</string>
   <string name="morphe_music_change_navigation_bar_color_summary">Samræmir lit leiðsögustikunnar við spilarann á öllum skjánum</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
   <string name="morphe_music_miniplayer_next_button_title">Sýna næsti-hnapp</string>
   <string name="morphe_music_miniplayer_previous_button_title">Sýna fyrri-hnapp</string>
+  <!-- layout.miniplayer.miniplayerTopProgressBarPatch -->
+  <string name="morphe_music_miniplayer_top_progress_bar_title">Sýna framvindustiku efst</string>
+  <string name="morphe_music_miniplayer_top_progress_bar_summary">Sýnir framvindustiku smáspilarans meðan smáspilarinn er efst á skjánum, til dæmis þegar textar eða biðraðarblaðið er opið</string>
   <!-- layout.miniplayer.enableForcedMiniplayerPatch -->
   <string name="morphe_music_enable_forced_miniplayer_title">Virkja þvingaða mini spilara</string>
   <string name="morphe_music_enable_forced_miniplayer_summary">Kemur í veg fyrir að spilarinn stækki sjálfkrafa á allan skjáinn þegar nýtt lag hefst</string>
@@ -476,6 +495,10 @@ Að gera hlé á crossfade til að horfa á tónlistarmyndband getur skilið sum
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_title">Virkja að strjúka til að fela</string>
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">Leyfir að fela smáspilarann með því að strjúka niður á honum</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
+  <string name="morphe_music_back_opens_home_title">Til baka opnar Heim áður en forritinu er lokað</string>
+  <string name="morphe_music_back_opens_home_summary">Að fara til baka úr öðrum flipa opnar flipann Heim. Á flipanum Heim lokar tvöföld afturábak-aðgerð forritinu</string>
+  <string name="morphe_music_back_opens_home_toast">Farðu til baka aftur til að loka forritinu</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">Fela heimhnappinn</string>
   <!-- 'Samples' should be translated using the same localized wording YouTube Music displays for the tab. -->
@@ -491,9 +514,11 @@ Að gera hlé á crossfade til að horfa á tónlistarmyndband getur skilið sum
   <string name="morphe_music_restore_navigation_bar_samples_tab_title">Endurheimtarekkja sýnum</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_summary">Endurkallar sýnumrekkjuna sem YouTube Music fjarlaði, á milli Heima og Leitar</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">Endurkallar rekkjuna fyrir stutta tónabrot í neðra hluta valmyndar</string>
+  <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_title">Sýna hnappinn Áskriftir</string>
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_summary">Opnar síðu með nýjum myndböndum, plötum og smáskífum frá listamönnum og rásum sem þú ert í áskrift að, nýjast fyrst</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">Sýna Niðurhal-hnappinn</string>
-  <string name="morphe_music_show_navigation_bar_settings_button_type_summary">Þegar virkt, opnar stutt ýtt Morphe-stillingar en langt ýtt YouTube Music-stillingar; slökktu á til að skipta</string>
   <string name="morphe_music_navigation_bar_glass_summary">Sýnir eigumreglustikuna sem flotandi, lögða og gjágæga capsule</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Stærð og stíll glerleiðsögustikunnar</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Stilltu hæð, breidd, hnappabil, gagnsæi og birtu randa glerleiðsögustikunnar með forskoðun. Hnappar sem komast ekki fyrir í breidd skjásins eru faldir</string>
@@ -681,6 +706,14 @@ Krefst innskráningar með Discord aðgangnum þínum"</string>
   <string name="morphe_music_soundproof_about_summary">"Gögn um listamenn koma frá SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps) og eru sótt einu sinni á dag. Að sleppa lögum sendir ekkert um það sem þú spilar. Þegar SoundProof-blaðið er opnað er núverandi nafn listamanns sent á SoundProof-þjóninn til að sýna nýjustu atkvæði og til að kjósa. Þjónninn greinir kjósendur eftir IP-tölu, svo atkvæðin þín geta birst öðruvísi á öðru neti.
 
 Gagnagrunnurinn er gefinn út undir ODC Open Database License (ODbL). Færslur frá Soul Over AI eftir xoundbyte eru með leyfi samkvæmt CC BY 4.0. Ekki tengt SoundProof eða Soul Over AI og ekki stutt af þeim."</string>
+  <!-- layout.subscriptions.subscriptionsFeedPatch -->
+  <string name="morphe_music_subscriptions_empty">Ný myndbönd, plötur og smáskífur frá listamönnum og rásum sem þú ert í áskrift að birtast hér</string>
+  <string name="morphe_music_subscriptions_loading">Hleð inn restinni af áskriftunum þínum</string>
+  <!-- Filters at the top of the page: everything, only the releases, and only the videos (which has its own string). -->
+  <string name="morphe_music_subscriptions_filter_all">Allt</string>
+  <string name="morphe_music_subscriptions_filter_releases">Plötur og smáskífur</string>
+  <!-- 'Go to artist' should be translated using the same localized wording YouTube Music displays for the menu item. -->
+  <string name="morphe_music_subscriptions_go_to_artist">Fara á listamann</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">Hreyfimynduð listverk</string>
   <string name="morphe_music_animated_artwork_screen_summary">Sýna hreyfðu artworks frá Spotify, Apple Music og Yandex Music í spilaranum</string>
@@ -1027,10 +1060,11 @@ Nauðsynlegar vafrakökur: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_word_anim_character_desc">Lýsir upp hvert orð eða eininguu í einu þegar tímasetning hefst</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Hápunktur aðeins á virku orði og dimmar fyrri orð aftur</string>
-  <string name="morphe_music_lyrics_spring_scroll_title">Nota fjarðöggun</string>
-  <string name="morphe_music_lyrics_spring_scroll_summary">Rullar textanum með fjarðöggun og færir hverja línu örlítið eftir þeirri yfir. Slökkvið til að spara rafhlöðu á hægari tækjum</string>
-  <string name="morphe_music_lyrics_relax_scroll_title">Slökkuð skrunning</string>
-  <string name="morphe_music_lyrics_relax_scroll_summary">Hægir niður á skrunningu texta og heldur óvirkum línum í fullri stærð</string>
+  <string name="morphe_music_lyrics_scroll_animation_title">Hreyfing flettingar</string>
+  <string name="morphe_music_lyrics_scroll_animation_summary">Spring færir hverja línu aðeins á eftir línunni fyrir ofan hana. Slakað er hægara og heldur óvirkum línum í fullri stærð. Einfalt sparar rafhlöðu á hægari tækjum</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_simple">Einfalt</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_spring">Spring</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Slakað</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Óskýrð óvirkar línur</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">Óskýrir létt hverja línu sem er ekki sungin í augnablikinu, og meira því fjarlegri (Android 12 og seinna). Fyrir Android 12 halda óvirkar línur sér skýrar</string>
   <string name="morphe_music_lyrics_gap_dots_title">Sýna punktana fyrir tækjahluta</string>
@@ -1041,10 +1075,11 @@ Nauðsynlegar vafrakökur: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_line_scale_summary">Teiknar hverja línu sem ekki er sungin núna smávegis minni, auk þess sem hún er dekkri</string>
   <string name="morphe_music_lyrics_split_background_title">Sýna bakraddir sérstaklega</string>
   <string name="morphe_music_lyrics_split_background_summary">Aðskilur bakraddir og harmóníu frá aðalröddinni. Færir bakrödd sem skrifuð er innan sviga, eins og \"(Oh) I want you\", úr sönglínunni yfir í sína eigin dekkri línu</string>
-  <string name="morphe_music_lyrics_hide_played_title">Fela spilaða texta</string>
-  <string name="morphe_music_lyrics_hide_played_summary">Fela textalínur fyrir ofan línuna sem spilast núna</string>
-  <string name="morphe_music_lyrics_hide_unplayed_title">Fela óspilaða texta</string>
-  <string name="morphe_music_lyrics_hide_unplayed_summary">Fela textalínur fyrir neðan línuna sem spilast núna</string>
+  <string name="morphe_music_lyrics_hidden_lines_title">Fela línur texta</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_none">Slökkt</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_played">Spilaðar línur</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_unplayed">Óspilaðar línur</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_both">Spilaðar og óspilaðar línur</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Láta bakgrunninn hreyfast</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Hreyfa bakgrunninn við spilun og láta hann púlsa með tónlistinni ef YouTube Music hefur leyfi fyrir hljóðnema. Slökktu á þessu fyrir kyrrstæðan bakgrunn sem notar minna rafhlöðu</string>
   <string name="morphe_music_lyrics_panel_bg_title">Bakgrunnur texta</string>
@@ -1292,12 +1327,10 @@ Textar koma frá þjónustum þriðja aðila sem hvorki tengjast, eru styrktar n
   <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">Krossfading við streymingu</string>
   <string name="morphe_music_crossfade_cast_disclaimer_message">Crossfade er ekki studdur við casting. Þú getur samt castað og lög munu skiptast án crossfade þar til þú hættir við casting</string>
   <string name="morphe_music_crossfade_on_seek_title">Crossfade við spólun</string>
-  <string name="morphe_music_crossfade_on_seek_summary">Blendir inn í nýja stöðuna þegar spólað er, í stað þess að hoppa</string>
+  <string name="morphe_music_crossfade_pause_resume_title">Dofna við hlé og áframhald</string>
   <string name="morphe_music_crossfade_pause_fade_title">Hægt að lækka hljóð við stansstöð</string>
-  <string name="morphe_music_crossfade_pause_fade_summary">Lækkrar hljóðstyrkinn smýjarlega fyrir stansstöð, einnig þegar önnur forrit byrja að spila hljóð</string>
   <string name="morphe_music_crossfade_pause_fade_duration_title">Tíminn fyrir hljóðbreytingu við stansstöð og endurspilun</string>
   <string name="morphe_music_crossfade_resume_fade_title">Hægt að hækka hljóð við endurspilun</string>
-  <string name="morphe_music_crossfade_resume_fade_summary">Hækkar hljóðstyrkinn smýjarlega þegar spilunin hefst aftur eftir stansstöð</string>
   <string name="morphe_music_crossfade_seek_duration_title">Tímalengd crossfade við spólun</string>
   <string name="morphe_music_crossfade_setup_dialog_message">"Crossfade spilar tveimur lögum samtímis, sem núverandi streyming getur ekki. Það þarf að virkja 'Herma eftir myndstreymingu' með 'TV Simply' viðmótinu.
 
@@ -1711,4 +1744,27 @@ Geymsla
   <string name="morphe_music_ask_music_save">Vista</string>
   <string name="morphe_music_ask_music_saved">Vistað %s og afritað sem M3U</string>
   <string name="morphe_music_ask_music_replace_message">Skiptu %s út fyrir annað lag</string>
+  <!-- interaction.spectrogram.spectrogramPatch -->
+  <string name="morphe_music_spectrogram_title">Litróf</string>
+  <string name="morphe_music_spectrogram_summary">Bætir hnappi í efri stiku spilarans sem sýnir litrófsmynd lagsins í rauntíma</string>
+  <string name="morphe_music_spectrogram_settings">Stillingar</string>
+  <string name="morphe_music_spectrogram_now">núna</string>
+  <string name="morphe_music_spectrogram_waiting">Spilaðu lag til að sjá það hér</string>
+  <string name="morphe_music_spectrogram_colors">Litir</string>
+  <string name="morphe_music_spectrogram_colors_fire">Eldur</string>
+  <string name="morphe_music_spectrogram_colors_gray">Grátt</string>
+  <string name="morphe_music_spectrogram_colors_blue_yellow">Blátt-gult</string>
+  <string name="morphe_music_spectrogram_spacing">Tónhæðarbil</string>
+  <string name="morphe_music_spectrogram_spacing_musical">Tónlistarlegt</string>
+  <string name="morphe_music_spectrogram_spacing_even">Jafnt</string>
+  <string name="morphe_music_spectrogram_quality">Gæði</string>
+  <string name="morphe_music_spectrogram_quality_low">Lágt</string>
+  <string name="morphe_music_spectrogram_quality_medium">Miðlungs</string>
+  <string name="morphe_music_spectrogram_quality_high">Hátt</string>
+  <string name="morphe_music_spectrogram_quality_maximum">Hámark</string>
+  <string name="morphe_music_spectrogram_quiet">Hljóð sem heyrast illa: %s</string>
+  <string name="morphe_music_spectrogram_quiet_hidden">falið</string>
+  <string name="morphe_music_spectrogram_quiet_normal">venjulegt</string>
+  <string name="morphe_music_spectrogram_quiet_boosted">magnað</string>
+  <string name="morphe_music_spectrogram_sync">Samstilling: %s ms</string>
 </resources>

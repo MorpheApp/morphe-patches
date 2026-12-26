@@ -258,9 +258,12 @@ Pentru a te autentifica, apasă continuă mai jos"</string>
   <string name="morphe_hide_notification_media_prev_next_summary">Ascunde butoanele Anterior și Următor din notificarea media, de pe ecranul de blocare și din comenzile căștilor</string>
   <string name="morphe_disable_notification_media_seekbar_title">Dezactivează bara de căutare</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Împiedică glisarea barei de căutare pe ecranul de blocare și în panoul de notificări</string>
-  <string name="morphe_seek_notification_media_prev_next_title">Caută cu butoanele Anterior &amp; Următor</string>
-  <string name="morphe_seek_notification_media_prev_next_ai_hint">Face ca butoanele de pe ecranul de notificări și cel de blocare să înainteze sau să revină în loc să schimbe piesele</string>
-  <string name="morphe_seek_notification_media_prev_next_summary">Modifică controlurile pentru notificarea media, ecranul blocat și căștile pentru a căuta în loc să schimbe videoclipurile</string>
+  <string name="morphe_notification_media_prev_next_title">Butoanele Anterior &amp; Următor</string>
+  <string name="morphe_notification_media_prev_next_ai_hint">Fă ca butoanele din notificare și de pe ecranul de blocare să sară înainte și înapoi în loc să schimbe melodiile</string>
+  <string name="morphe_notification_media_prev_next_summary">Pentru notificarea media, ecranul de blocare și comenzile pentru căști</string>
+  <string name="morphe_notification_media_prev_next_entry_change_video">Schimbă videoclipurile</string>
+  <string name="morphe_notification_media_prev_next_entry_seek">Derulare înapoi și înainte</string>
+  <string name="morphe_notification_media_prev_next_entry_hide">Ascunde</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Lungimea derulării înapoi</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Secunde pentru derularea înapoi cu butonul Anterior</string>
   <string name="morphe_seek_notification_media_fast_forward_length_title">Lungimea derulării înainte</string>
@@ -502,6 +505,10 @@ ID-ul videoclipului pe care îl urmărești este trimis către API-ul Return You
   <string name="morphe_glass_category_title">Sticlă</string>
   <string name="morphe_cancel">Anulează</string>
   <string name="morphe_comments_screen_summary">Alegeți ce componente apar în secțiunea de comentarii</string>
+  <string name="morphe_comment_translate_title">Traduce comentariile</string>
+  <string name="morphe_comment_translate_summary">Traduce comentariile odată ce sunt afișate pe ecran</string>
+  <string name="morphe_comment_translate_style_title">Stilul traducerii</string>
+  <string name="morphe_comment_translate_style_original_and_translated">Original (tradus)</string>
   <string name="morphe_copy_code">Copiați codul</string>
   <string name="morphe_corner_radius_title">Raza colțurilor</string>
   <string name="morphe_do_not_show_again">Nu mai afișa</string>
@@ -542,7 +549,9 @@ ID-ul videoclipului pe care îl urmărești este trimis către API-ul Return You
   <string name="morphe_private_user_id_title">ID-ul dvs. privat de utilizator</string>
   <string name="morphe_rename">Redenumire</string>
   <string name="morphe_show_settings_button_title">Afișează butonul Setări</string>
-  <string name="morphe_show_settings_button_type_title">Acțiunea butonului Setări</string>
+  <string name="morphe_settings_button_entry_off">Oprit</string>
+  <string name="morphe_settings_button_entry_morphe">Atingerea deschide setările Morphe, apăsarea lungă deschide setările aplicației</string>
+  <string name="morphe_settings_button_entry_app">Atingerea deschide setările aplicației, apăsarea lungă deschide setările Morphe</string>
   <string name="morphe_show_video_effect_menu_title">Afișează meniul de efecte video</string>
   <string name="morphe_submit">Trimite</string>
   <string name="morphe_time_adjustment_step_title">Pas de ajustare a timpului</string>

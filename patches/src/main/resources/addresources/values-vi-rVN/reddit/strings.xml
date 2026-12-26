@@ -712,6 +712,20 @@ Second \"item\" text"</string>
   <string name="morphe_app_icon_choose_title">Chọn biểu tượng ứng dụng</string>
   <string name="morphe_app_icon_default">Mặc định</string>
   <string name="morphe_app_icon_unknown">Không xác định</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">Phụ đề tự động</string>
+  <string name="morphe_auto_captions_summary">Hiển thị phụ đề trên các video không có phụ đề. Điện thoại của bạn tự tạo phụ đề nên âm thanh không được gửi đi đâu cả. Yêu cầu Android 13 trở lên. Reddit yêu cầu quyền micro, nhưng chỉ âm thanh của video được sử dụng</string>
+  <string name="morphe_auto_captions_ai_hint">Phụ đề video, chuyển giọng nói thành văn bản, xem không có âm thanh, khiếm thính</string>
+  <string name="morphe_auto_captions_engine_title">Công cụ phụ đề</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">Nút CC trên video</string>
+  <string name="morphe_auto_captions_button_summary">Nhấn CC trên video để ẩn hoặc hiện phụ đề</string>
+  <string name="morphe_auto_captions_button_show">Hiện phụ đề</string>
+  <string name="morphe_auto_captions_button_hide">Ẩn phụ đề</string>
+  <string name="morphe_auto_captions_downloading">Đang tải mô hình phụ đề…</string>
+  <string name="morphe_auto_captions_nano_unavailable">Gemini Nano không khả dụng trên điện thoại này. Đang sử dụng Android</string>
+  <string name="morphe_auto_captions_unavailable">Phụ đề không khả dụng trên điện thoại này</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Tắt tự động làm mới bảng tin chính</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Khi quay lại ứng dụng sau một thời gian, bảng tin chính sẽ không còn tự động tải lại và di chuyển lên trên cùng. Tính năng kéo để làm mới vẫn hoạt động</string>

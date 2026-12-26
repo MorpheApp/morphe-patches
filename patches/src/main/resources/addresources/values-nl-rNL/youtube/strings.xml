@@ -627,6 +627,8 @@ Om dit op te lossen, schakel 'Videostreams vervalsen' in en wijzig de 'Standaard
   <string name="morphe_volume_boost_title">Volumeboost</string>
   <string name="morphe_volume_boost_summary">Als je voorbij het maximale volume omhoog veegt, wordt het volume extra verhoogd, wat hard geluid kan vervormen</string>
   <!-- layout.animations.forceAnimationsPatch -->
+  <string name="morphe_animate_search_cursor_title">Zoekbalkcursor animeren</string>
+  <string name="morphe_animate_search_cursor_summary">De cursor glijdt mee tijdens het typen en vervaagt in plaats van te knipperen</string>
   <string name="morphe_force_animations_title">Forceer animaties</string>
   <string name="morphe_force_animations_entry_default">Standaard</string>
   <string name="morphe_force_animations_entry_always_on">Altijd aan</string>
@@ -744,6 +746,8 @@ Om toegang te krijgen tot Instellingen, schakel de Instellingen-knop in via:
   <string name="morphe_navigation_bar_glass_bottom_margin_summary">Pas de ruimte aan tussen de glazen navigatiebalk en de onderkant van het scherm of de systemnavigatie</string>
   <string name="morphe_navigation_bar_glass_edge_title">Glazen rand van navigatiebalk</string>
   <string name="morphe_navigation_bar_glass_edge_summary">Tekt de lichtrand rond de glazen navigatiebalk</string>
+  <string name="morphe_navigation_bar_glass_edge_match_player_title">Rand van glazen afspeelbedieningselementen laten overeenkomen</string>
+  <string name="morphe_navigation_bar_glass_edge_match_player_summary">Tekent de rand rond de glazen navigatiebalk als dezelfde dunne, gelijkmatige lijn als rond de glazen afspeelbedieningselementen</string>
   <string name="morphe_navigation_bar_glass_opacity_summary">Pas het transparantieniveau van de glazen navigatiebalk aan (0 is transparant, 100 is ondoorzichtig)</string>
   <string name="morphe_navigation_bar_glass_round_title">Ronde glazen navigatiebalk</string>
   <string name="morphe_navigation_bar_glass_round_summary">Geeft de glazen navigatiebalk ronde uiteinden, in plaats van hoeken zoals bij de glazen minispeler</string>
@@ -760,7 +764,6 @@ Om toegang te krijgen tot Instellingen, schakel de Instellingen-knop in via:
   <string name="morphe_show_downloads_button_title">Knop voor downloads weergeven</string>
   <string name="morphe_show_history_button_title">Knop voor geschiedenis weergeven</string>
   <string name="morphe_show_search_button_title">Toon Zoek-knop</string>
-  <string name="morphe_show_settings_button_type_summary">Wanneer ingeschakeld, opent een tik de Morphe-instellingen en een lange druk de YouTube-instellingen; schakel uit om te wisselen</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">Toon knop \'Later bekijken\'</string>
   <string name="morphe_swap_create_with_notifications_button_title">Wissel de knop \'Maken\' om met de knop \'Meldingen\'</string>
@@ -770,10 +773,10 @@ Om toegang te krijgen tot Instellingen, schakel de Instellingen-knop in via:
   <string name="morphe_you_button_account_switcher_title">Snelkoppeling voor accountwisselaar</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">Houd de knop \'Jij\' lang ingedrukt om de accountwisselaar te openen</string>
-  <string name="morphe_hide_account_picture_title">Accountfoto verbergen</string>
-  <string name="morphe_hide_account_picture_summary">Vervangt je profielfoto in het tabblad \'Jij\' door een algemeen accounticoon</string>
-  <string name="morphe_hide_account_picture_as_library_title">Tabblad weergeven als Bibliotheek</string>
-  <string name="morphe_hide_account_picture_as_library_summary">Vervangt je profielfoto in het tabblad \'Jij\' door een video-bibliotheekicoon en noemt het tabblad Bibliotheek</string>
+  <string name="morphe_you_tab_icon_title">Pictogram voor tabblad \'Jij\'</string>
+  <string name="morphe_you_tab_icon_entry_account_picture">Accountfoto</string>
+  <string name="morphe_you_tab_icon_entry_generic">Algemeen accountpictogram</string>
+  <string name="morphe_you_tab_icon_entry_library">Pictogram voor videobibliotheek; het tabblad heet Bibliotheek</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Overlayknoppen</string>
   <string name="morphe_overlay_buttons_screen_summary">Kies welke knoppen boven de videospeler verschijnen</string>
@@ -1169,8 +1172,6 @@ Elk antwoord bevat dan meer gegevens, waardoor titels en miniaturen langzamer ku
   <string name="morphe_dearrow_titles_search_title">Zoekresultaten</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">Tabblad Abonnementen</string>
-  <string name="morphe_dearrow_unblur_thumbnails_title">Toon onscherpte miniaturen</string>
-  <string name="morphe_dearrow_unblur_thumbnails_summary">Vervangt ook de miniaturen die YouTube vervaagt als gevoelige inhoud, zodat deze niet vervaagd zijn</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">Toon DeArrow-knop</string>
   <string name="morphe_dearrow_vote_button_summary">Voegt een knop toe aan de bovenkant van de videospeler om te stemmen op DeArrow-titels en miniaturen, of om nieuwe in te dienen</string>
@@ -1296,8 +1297,10 @@ Auto-indeling
   <string name="morphe_bypass_ambient_mode_restrictions_title">Omzeil beperkingen voor de sfeervolle modus</string>
   <string name="morphe_bypass_ambient_mode_restrictions_summary">Hiermee kan de omgevingsmodus actief blijven in de energiebesparingsmodus</string>
   <string name="morphe_disable_ambient_mode_title">Sfeervolle modus uitschakelen</string>
-  <string name="morphe_disable_ambient_mode_ai_hint">De gloed van videokleuren rond de speler in de donkere modus</string>
-  <string name="morphe_disable_fullscreen_ambient_mode_title">Schakel de ambientmodus in volledig scherm uit</string>
+  <string name="morphe_disable_ambient_mode_where_ai_hint">De gloed van videokleuren rond de speler in de donkere modus</string>
+  <string name="morphe_disable_ambient_mode_where_entry_never">Nooit</string>
+  <string name="morphe_disable_ambient_mode_where_entry_fullscreen">In volledig scherm</string>
+  <string name="morphe_disable_ambient_mode_where_entry_always">Altijd</string>
   <string name="morphe_enhanced_ambient_mode_title">Verbeterde sfeervolle modus</string>
   <string name="morphe_enhanced_ambient_mode_summary">Verlicht de hele videopagina en de zwarte balken met de video, in plaats van de sfeervolle modus</string>
   <string name="morphe_enhanced_ambient_mode_battery_saving_title">Batterijbesparing</string>
@@ -1343,6 +1346,7 @@ Instellingen → Weergave (of automatisch afspelen) → Volgende video automatis
   <string name="morphe_hide_account_menu_badges_title">Badges verbergen</string>
   <string name="morphe_hide_account_menu_downloads_title">Downloaden verbergen</string>
   <string name="morphe_hide_account_menu_filter_strings_title">Bibliotheek / U onderste menufilter</string>
+  <string name="morphe_filter_names_add_text_hint">Deel van een naam om te verbergen</string>
   <string name="morphe_filter_names_discovered_hint">Items worden hier vermeld zodra ze in de app zijn getoond</string>
   <string name="morphe_hide_account_menu_filter_strings_summary">Menu-items onderaan Bibliotheek / Jij om te verbergen</string>
   <string name="morphe_hide_account_menu_liked_videos_title">\' leuk gevonden video\'s\' verbergen</string>
@@ -1431,10 +1435,11 @@ Instellingen → Weergave (of automatisch afspelen) → Volgende video automatis
           This button usually appears when searching for a YouTube creator. -->
   <string name="morphe_hide_show_more_button_title">Verberg knop \'Meer weergeven\'</string>
   <string name="morphe_hide_show_more_button_summary">Verbergt de uitbreidingsknop onder video\'s in de zoekresultaten</string>
-  <string name="morphe_hide_subscribed_channels_bar_title">Verberg de balk met geabonneerde kanalen</string>
-  <string name="morphe_hide_subscribed_channels_bar_ai_hint">Verwijder de horizontale rij met kanaalavatars bovenaan Abonnementen</string>
-  <string name="morphe_hide_subscribed_channels_bar_names_title">Verberg namen van geabonneerde kanalen</string>
-  <string name="morphe_hide_subscribed_channels_bar_names_summary">Verbergt de kanaalnamen in de balk met geabonneerde kanalen</string>
+  <string name="morphe_subscribed_channels_bar_title">Balk met geabonneerde kanalen</string>
+  <string name="morphe_subscribed_channels_bar_ai_hint">Verwijder de horizontale rij met kanaalavatars bovenaan Abonnementen</string>
+  <string name="morphe_subscribed_channels_bar_entry_show">Tonen</string>
+  <string name="morphe_subscribed_channels_bar_entry_hide_names">Kanaalnamen verbergen</string>
+  <string name="morphe_subscribed_channels_bar_entry_hide">Verbergen</string>
   <string name="morphe_hide_subscribers_community_guidelines_title">Richtlijnen voor abonnees verbergen</string>
   <string name="morphe_hide_surveys_title">Enquêtes verbergen</string>
   <string name="morphe_hide_surveys_summary">Verbergt enquêtes en aanmoedigingen over de nauwkeurigheid van feed-aanbevelingen</string>
@@ -1516,6 +1521,7 @@ Instellingen → Weergave (of automatisch afspelen) → Volgende video automatis
   <string name="morphe_hide_comments_preview_comment_cards_title">Voorbeeldkaarten van reacties verbergen</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Verbergt de schuivende kaarten en de pagina-indicator die op de reactieknop worden weergegeven</string>
   <string name="morphe_hide_comments_section_title">Reacties sectie verbergen</string>
+  <string name="morphe_hide_comments_section_in_player_title">Reacties verbergen in videospeler</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Verberg reactiessectie in Home-feed</string>
   <string name="morphe_hide_comments_topics_title">Verberg \'Onderwerpen\'</string>
   <string name="morphe_hide_comments_topics_summary">Verbergt de optie \'Onderwerpen\' in de filterbalk en de voorbeelden van reacties per \'Onderwerp\' onder de video</string>
@@ -1691,7 +1697,11 @@ Beperkingen:
   <string name="morphe_post_buttons_screen_summary">Kies de lay-out van de knoppen onder de communityberichten en welke knoppen moeten worden verborgen</string>
   <string name="morphe_hide_post_comments_preview_title">Voorvertoning van reacties verbergen</string>
   <string name="morphe_hide_post_comments_preview_summary">Verbergt de voorvertoning van de reacties onder de berichten</string>
-  <string name="morphe_hide_post_dislike_button_summary">Bij de afgedwongen lay-out blijft de ruimte van de knop leeg</string>
+  <string name="morphe_post_like_dislike_buttons_title">Knoppen Vind ik leuk en Vind ik niet leuk</string>
+  <string name="morphe_post_like_dislike_buttons_summary">Als alleen Vind ik niet leuk is verborgen, laat de Afgedwongen indeling de ruimte leeg</string>
+  <string name="morphe_post_like_dislike_buttons_entry_show">Tonen</string>
+  <string name="morphe_post_like_dislike_buttons_entry_hide_dislike">Vind ik niet leuk verbergen</string>
+  <string name="morphe_post_like_dislike_buttons_entry_hide">Beide verbergen</string>
   <string name="morphe_hide_post_share_button_summary">De downloadknop van de afbeeldingen van het bericht wordt naast de deelknop getekend, dus deze is ook verborgen</string>
   <string name="morphe_post_buttons_layout_title">Lay-out van berichtknoppen</string>
   <string name="morphe_post_buttons_layout_entry_1">Server</string>
@@ -1768,6 +1778,7 @@ Om het 'Audio Track'-menu weer te geven, wijzig 'Spoof video streams' naar elke 
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Dubbeltikken om een like te geven uitschakelen</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Horizontaal swipen uitschakelen</string>
+  <string name="morphe_disable_shorts_swiping_title">Vegen uitschakelen</string>
   <string name="morphe_disable_shorts_vertical_swiping_title">Verticaal swipen uitschakelen</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Actieknoppenlabels verbergen</string>
   <string name="morphe_hide_shorts_ai_button_title">AI-knop verbergen</string>
@@ -1776,6 +1787,7 @@ Om het 'Audio Track'-menu weer te geven, wijzig 'Spoof video streams' naar elke 
   <string name="morphe_hide_shorts_effect_button_title">Verberg effectknop</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Videolinklabel verbergen</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Verwijder de bijbehorende volledige clip-pill boven de Shorts-titel</string>
+  <string name="morphe_hide_shorts_gemini_button_title">Gemini-knop verbergen</string>
   <string name="morphe_hide_shorts_gesture_hints_title">Verberg gebarenhints</string>
   <string name="morphe_hide_shorts_green_screen_button_title">Verberg \'Groen scherm\' knop</string>
   <string name="morphe_hide_shorts_hashtag_button_title">Verberg de knop \"Hashtag\"</string>
@@ -1969,6 +1981,7 @@ Om het 'Audio Track'-menu weer te geven, wijzig 'Spoof video streams' naar elke 
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Bij terugspoelingen van livestreams en premières worden tijdgebonden reacties ook samen met de chat getoond</string>
   <string name="morphe_niconico_comments_translate_title">Reacties vertalen</string>
   <string name="morphe_niconico_comments_translate_summary">Vertaalt reacties in vreemde talen voordat ze op het scherm worden getoond</string>
+  <string name="morphe_niconico_comments_translate_color_title">Kleur van vertaalde tekst</string>
   <string name="morphe_niconico_comments_translation_title">Vertaling</string>
   <string name="morphe_niconico_comments_travel_duration_title">Reistijd</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Hoeveel seconden reacties erover doen om het scherm te kruisen. Lagere waarden bewegen sneller</string>
@@ -2035,6 +2048,8 @@ Om het 'Audio Track'-menu weer te geven, wijzig 'Spoof video streams' naar elke 
   <string name="morphe_player_icon_style_entry_regular">Dun</string>
   <string name="morphe_player_icon_style_entry_bold">Vet</string>
   <string name="morphe_player_icon_style_entry_custom">Aangepast</string>
+  <string name="morphe_tint_player_icons_title">Themakleur gebruiken voor afspeelpictogrammen</string>
+  <string name="morphe_tint_player_icons_summary">Afspeelknoppen gebruiken de tekst- en pictogramkleur van het thema in plaats van wit. Kleuren die te donker zijn om over een video te zien, worden niet gebruikt</string>
   <!-- layout.player.overlay.customPlayerOverlayOpacityPatch -->
   <string name="morphe_player_overlay_opacity_title">Speler-overlaytransparantie</string>
   <!-- layout.player.playlistpanel.fullscreenPlaylistPanelPatch -->
@@ -2058,8 +2073,11 @@ Om het 'Audio Track'-menu weer te geven, wijzig 'Spoof video streams' naar elke 
   <string name="morphe_ryd_feed_counts_position_entry_1">Naast aantal weergaven</string>
   <string name="morphe_ryd_feed_counts_position_entry_2">Midden rechts</string>
   <string name="morphe_ryd_feed_counts_position_entry_3">Links boven</string>
-  <string name="morphe_ryd_feed_like_count_title">Aantal likes van feed-miniatuur weergeven</string>
-  <string name="morphe_ryd_feed_like_ratio_title">Percentage likes van feed-miniatuur weergeven</string>
+  <string name="morphe_ryd_feed_likes_title">Likes op miniaturen in feed</string>
+  <string name="morphe_ryd_feed_likes_entry_off">Uit</string>
+  <string name="morphe_ryd_feed_likes_entry_count">Aantal likes</string>
+  <string name="morphe_ryd_feed_likes_entry_percentage">Percentage likes</string>
+  <string name="morphe_ryd_feed_likes_entry_both">Aantal likes en percentage</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Ong liked</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2181,12 +2199,13 @@ Om het 'Audio Track'-menu weer te geven, wijzig 'Spoof video streams' naar elke 
   <string name="morphe_change_start_page_entry_your_videos">Je video\'s</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_hide_status_bar_title">Statusbalk verbergen</string>
-  <string name="morphe_hide_status_bar_ai_hint">Verberg de systeembald bovenaan met de klok, batterij en meldingen</string>
-  <string name="morphe_hide_status_bar_summary">Verbergt de systeemstatusbalk. Veeg omlaag vanaf de bovenrand om hem even weer te tonen</string>
+  <string name="morphe_hide_status_bar_mode_ai_hint">Verberg de systeembalk bovenaan met klok, batterij en meldingen</string>
+  <string name="morphe_hide_status_bar_mode_summary">Veeg vanaf de bovenrand omlaag om de statusbalk even te tonen. Tafelbladmodus is wanneer een apparaat half is dichtgeklapt, met de video op de bovenste helft en de bediening op de onderste helft</string>
+  <string name="morphe_hide_status_bar_mode_entry_never">Nooit</string>
+  <string name="morphe_hide_status_bar_mode_entry_tabletop">In tafelbladmodus</string>
+  <string name="morphe_hide_status_bar_mode_entry_always">Altijd</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">Houd speler onder display-uitsparing</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">Verplaatst de portretvideospeler onder de display-uitsparing wanneer de statusbalk is verborgen, waardoor er een lege balk aan de bovenkant overblijft. Schakel dit uit om de video het scherm achter de uitsparing te laten vullen</string>
-  <string name="morphe_hide_status_bar_tabletop_title">Statusbalk verbergen in tabletop-modus</string>
-  <string name="morphe_hide_status_bar_tabletop_summary">Verbergt de systeemstatusbalk tijdens het bekijken van een video in de tabletop-modus van een half gevouwen apparaat, met de video op de bovenste helft en de afspeelbediening op de onderste helft</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Schakel het laden van het verloopscherm in</string>
   <string name="morphe_gradient_loading_screen_summary">Toont een verloop achtergrond op het laadscherm in plaats van een effen kleur</string>
@@ -2319,6 +2338,16 @@ De lijst wordt gedownload van GitHub en video's worden op uw apparaat gefilterd"
   <string name="morphe_external_browser_summary">Opent links in een externe browser in plaats van de in-app browser</string>
   <!-- misc.links.openSharedLinksPatch -->
   <string name="morphe_open_shared_links_no_link">Geen YouTube-link in de gedeelde tekst</string>
+  <!-- misc.litho.filter.lithoThreadLimitPatch -->
+  <string name="morphe_disable_litho_thread_limit_title">Litho-threadlimiet uitschakelen</string>
+  <string name="morphe_disable_litho_thread_limit_summary">Hiermee kan de app meerdere layoutcomponenten tegelijk voorbereiden in plaats van één voor één, wat pagina\'s sneller kan laten laden</string>
+  <string name="morphe_disable_litho_thread_limit_user_dialog_message">"Morphe beperkt Litho, de layoutrenderer van de app, tot 1 thread om layoutproblemen te voorkomen.
+
+Het uitschakelen van de limiet kan het volgende veroorzaken:
+• Schappen van het tabblad Jij, zoals Geschiedenis en Afspeellijsten, verdwijnen soms
+• Componenten die alleen in sommige tabbladen zijn verborgen, worden soms getoond of worden in het verkeerde tabblad verborgen
+
+Als je deze problemen opmerkt, schakel deze instelling dan uit."</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">Forceer RenderNext</string>
   <string name="morphe_force_rendernext_summary">Tekent lay-outcomponenten met RenderNext, de nieuwere renderer van de app. Componenten die door Morphe zijn verborgen, worden nog steeds getekend met Litho</string>
@@ -2550,16 +2579,20 @@ Het afspelen van video met AV1 kan haperen of frames overslaan"</string>
   <string name="morphe_playback_buffer_size_entry_medium">Gemiddeld</string>
   <string name="morphe_playback_buffer_size_entry_maximum">Maximaal</string>
   <!-- video.codecs.disableVideoCodecsPatch -->
-  <string name="morphe_disable_hdr_video_title">HDR-video uitschakelen</string>
-  <string name="morphe_disable_hdr_video_ai_hint">HDR-video\'s zien er te helder, flets uit of de kleuren kloppen niet</string>
-  <string name="morphe_force_hdr_video_title">Forceer HDR-video</string>
-  <string name="morphe_force_hdr_video_summary">Dwingt de app om dit apparaat als HDR-capabel te herkennen</string>
-  <string name="morphe_force_hdr_video_user_dialog_message">"Gebruik dit als HDR-decodering werkt, maar YouTube biedt geen HDR aan, zoals sommige HyperOS-apparaten die HLG verbergen.
+  <string name="morphe_hdr_video_title">HDR-video</string>
+  <string name="morphe_hdr_video_ai_hint">HDR-video\'s zien er te fel of uitgewassen uit, of de kleuren kloppen niet</string>
+  <string name="morphe_hdr_video_entry_default">Standaard</string>
+  <string name="morphe_hdr_video_entry_disable">Uitschakelen</string>
+  <string name="morphe_hdr_video_entry_force">Forceren</string>
+  <string name="morphe_hdr_video_user_dialog_message">"Uitschakelen
+• Video's worden afgespeeld zonder HDR
 
-Beperkingen:
-• Kleuren kunnen er verkeerd uitzien als het display daadwerkelijk geen HDR kan weergeven.
-• Afspelen kan mislukken als de decoder HDR niet aankan.
-• HDR hangt nog steeds af van de client die videostreams vervalst."</string>
+Forceren
+• De app behandelt dit apparaat als HDR-compatibel
+• Gebruik dit als HDR-decodering werkt maar YouTube geen HDR aanbiedt, zoals sommige HyperOS-apparaten die HLG verbergen
+• Kleuren kunnen er verkeerd uitzien als het scherm geen HDR kan tonen
+• Afspelen kan mislukken als de decoder HDR niet aankan
+• HDR is nog steeds afhankelijk van de client die nagebootste videostreams gebruikt"</string>
   <string name="morphe_video_codec_title">Videocodec</string>
   <string name="morphe_video_codec_ai_hint">Kies een lichter videoformaat om batterij te besparen en warmte te verminderen</string>
   <string name="morphe_video_codec_entry_default">Standaard</string>
@@ -2662,6 +2695,7 @@ AVC (H.264)
 Automatische registratie is optioneel. Deze stopt in incognito-modus of bij een accountwijziging"</string>
   <string name="morphe_series_tracker_follow_unavailable">Afleveringen konden niet worden geladen. Je kunt de afspeellijst opslaan als bladwijzer</string>
   <string name="morphe_series_tracker_followed">Series volgen</string>
+  <string name="morphe_series_tracker_hide_episode">Aflevering in deze serie verbergen</string>
   <string name="morphe_series_tracker_hide_watched">Bekeken items verbergen</string>
   <string name="morphe_series_tracker_identity_unavailable">Tracking kan niet worden ingeschakeld in incognito-modus of voordat YouTube de status van het huidige account heeft geladen. Ga terug naar Home en probeer het opnieuw. Er is geen aanmelding vereist</string>
   <string name="morphe_series_tracker_marked">Afleveringen gemarkeerd als bekeken</string>
@@ -2692,12 +2726,15 @@ Automatische registratie stopt in incognito-modus wanneer de accountidentiteit n
   <string name="morphe_series_tracker_recovery_duplicate">Deze aflevering verschijnt nu meer dan eens. Kies welke er moet worden vervolgd</string>
   <string name="morphe_series_tracker_recovery_missing">Je opgeslagen aflevering staat niet meer in deze afspeellijst. Je opgeslagen positie wordt bewaard</string>
   <string name="morphe_series_tracker_removed">Series verwijderd</string>
+  <string name="morphe_series_tracker_restore_all_episodes">Alle verborgen afleveringen herstellen</string>
+  <string name="morphe_series_tracker_restore_episode">Verborgen aflevering herstellen</string>
   <string name="morphe_series_tracker_resume_at">Hervatten bij %s</string>
   <string name="morphe_series_tracker_reverse_order">Afspeellijstvolgorde omkeren</string>
   <string name="morphe_series_tracker_saved_position">Opgeslagen video · %s</string>
   <string name="morphe_series_tracker_search_series">Series zoeken</string>
   <string name="morphe_series_tracker_show_button_title">Volg-series-tracker-knop weergeven</string>
   <string name="morphe_series_tracker_show_button_summary">Voegt een spelerknop toe om de serie van de huidige video te volgen of openen</string>
+  <string name="morphe_series_tracker_show_hidden_episodes">Verborgen afleveringen tonen</string>
   <string name="morphe_series_tracker_show_navigation_button_title">Series in navigatiebalk tonen</string>
   <string name="morphe_series_tracker_start_here">Hier beginnen</string>
   <string name="morphe_series_tracker_start_saved">Startpunt opgeslagen</string>

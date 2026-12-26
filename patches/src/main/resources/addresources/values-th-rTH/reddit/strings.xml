@@ -712,6 +712,20 @@ Second \"item\" text"</string>
   <string name="morphe_app_icon_choose_title">เลือกไอคอนแอป</string>
   <string name="morphe_app_icon_default">ค่าเริ่มต้น</string>
   <string name="morphe_app_icon_unknown">ไม่ทราบ</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">คำบรรยายอัตโนมัติ</string>
+  <string name="morphe_auto_captions_summary">แสดงคำบรรยายบนวิดีโอที่ไม่มีคำบรรยาย โทรศัพท์ของคุณเป็นผู้สร้างคำบรรยาย จึงไม่มีการส่งเสียงไปที่ใดเลย ต้องใช้ Android 13 ขึ้นไป Reddit ขอสิทธิ์เข้าถึงไมโครโฟน แต่จะใช้เฉพาะเสียงของวิดีโอเท่านั้น</string>
+  <string name="morphe_auto_captions_ai_hint">คำบรรยายวิดีโอ การแปลงเสียงพูดเป็นข้อความ รับชมโดยไม่ใช้เสียง ผู้มีปัญหาการได้ยิน</string>
+  <string name="morphe_auto_captions_engine_title">เอนจินคำบรรยาย</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">ปุ่ม CC บนวิดีโอ</string>
+  <string name="morphe_auto_captions_button_summary">แตะ CC บนวิดีโอเพื่อซ่อนหรือแสดงคำบรรยาย</string>
+  <string name="morphe_auto_captions_button_show">แสดงคำบรรยาย</string>
+  <string name="morphe_auto_captions_button_hide">ซ่อนคำบรรยาย</string>
+  <string name="morphe_auto_captions_downloading">กำลังดาวน์โหลดโมเดลคำบรรยาย…</string>
+  <string name="morphe_auto_captions_nano_unavailable">Gemini Nano ไม่พร้อมใช้งานบนโทรศัพท์นี้ กำลังใช้ Android</string>
+  <string name="morphe_auto_captions_unavailable">โทรศัพท์นี้ไม่รองรับคำบรรยาย</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">ปิดใช้งานการรีเฟรชฟีดหน้าแรกอัตโนมัติ</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">เมื่อกลับเข้าสู่แอปหลังจากผ่านไปสักพัก จะไม่มีการรีโหลดฟีดหน้าแรกและเลื่อนขึ้นไปด้านบนอีกครั้ง โดยที่การดึงเพื่อรีเฟรชยังคงใช้งานได้</string>

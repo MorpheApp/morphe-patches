@@ -712,6 +712,20 @@ Această setare nu poate fi modificată în aplicație. Doar ștergerea datelor 
   <string name="morphe_app_icon_choose_title">Alege pictograma aplicației</string>
   <string name="morphe_app_icon_default">Implicit</string>
   <string name="morphe_app_icon_unknown">Necunoscut</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">Subtitrări automate</string>
+  <string name="morphe_auto_captions_summary">Afișează subtitrări peste videoclipurile care nu au. Telefonul tău le creează, deci sunetul nu este trimis nicăieri. Necesită Android 13 sau o versiune mai nouă. Reddit solicită permisiunea pentru microfon, dar se folosește doar sunetul videoclipului</string>
+  <string name="morphe_auto_captions_ai_hint">Subtitrări pentru videoclipuri, voce în text, vizionare fără sunet, persoane cu deficiențe de auz</string>
+  <string name="morphe_auto_captions_engine_title">Motor de subtitrare</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">Buton CC pe videoclipuri</string>
+  <string name="morphe_auto_captions_button_summary">Atinge CC pe un videoclip pentru a ascunde sau a afișa subtitrările</string>
+  <string name="morphe_auto_captions_button_show">Afișează subtitrările</string>
+  <string name="morphe_auto_captions_button_hide">Ascunde subtitrările</string>
+  <string name="morphe_auto_captions_downloading">Se descarcă modelul de subtitrare…</string>
+  <string name="morphe_auto_captions_nano_unavailable">Gemini Nano nu este disponibil pe acest telefon. Se folosește Android</string>
+  <string name="morphe_auto_captions_unavailable">Subtitrările nu sunt disponibile pe acest telefon</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Dezactivează actualizarea automată a feed-ului de start</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Reîntoarcerea în aplicație după un timp nu mai reîncarcă feed-ul de start și nu îl mai mută în partea de sus. Opțiunea „Trage pentru a actualiza” funcționează în continuare</string>

@@ -142,6 +142,8 @@ Second \"item\" text"</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">استخدام أداة التنزيل الخارجية لقائمة التنزيل</string>
   <string name="morphe_external_downloader_menu_summary">خيار التنزيل في القوائم يفتح أداة التنزيل الخارجية الخاصة بك بدلًا من ذلك</string>
+  <string name="morphe_download_force_1080p_title">فرض تنزيل 1080p</string>
+  <string name="morphe_download_force_1080p_summary">يحفظ عمليات التنزيل بدقة 1080p حتى إذا اختار YouTube Music جودة أقل، طالما أن هذا الجهاز قادر على فك ترميزها</string>
   <string name="morphe_download_force_4k_summary">يحفظ تنزيلات 1440p و4K حتى لو قرر YouTube Music أن هذا الجهاز لا يمكنه تشغيلها</string>
   <string name="morphe_music_sync_in_app_downloads_title">عرض الأغاني التي تم تنزيلها</string>
   <string name="morphe_music_sync_in_app_downloads_summary">تعرض قوائم الأغاني خيار \"تم تنزيله\" للأغاني التي تم تنزيلها، ويطلب خيار \"تنزيل\" إزالة أغنية تم تنزيلها</string>
@@ -233,10 +235,9 @@ Second \"item\" text"</string>
   <string name="morphe_crossfade_duration_750ms">750 جزء من الثانية</string>
   <string name="morphe_crossfade_duration_11000ms">11 ثوانٍ</string>
   <string name="morphe_crossfade_duration_12000ms">12 ثوانٍ</string>
+  <string name="morphe_music_crossfade_when_title">متى يتم التلاشي المتقاطع</string>
   <string name="morphe_music_crossfade_on_skip_title">التلاشي عند التخطي يدويًا</string>
-  <string name="morphe_music_crossfade_on_skip_summary">يطبّق تأثير التلاشي التدريجي عند الانتقال يدويًا إلى المسار التالي</string>
   <string name="morphe_music_crossfade_on_auto_advance_title">التلاشي أثناء التقدم التلقائي</string>
-  <string name="morphe_music_crossfade_on_auto_advance_summary">يطبّق تأثير التلاشي التدريجي عند انتهاء مسار بشكل طبيعي</string>
   <string name="morphe_music_crossfade_session_control_title">التحكم في الجلسة</string>
   <string name="morphe_music_crossfade_session_control_summary">اضغط مطولاً على زر التشغيل العشوائي للإيقاف المؤقت أو استئناف التلاشي التدريجي</string>
   <string name="morphe_music_crossfade_paused_toast">تم إيقاف التلاشي التدريجي لهذه الجلسة</string>
@@ -275,6 +276,17 @@ Second \"item\" text"</string>
   <!-- interaction.casting.castingPatch -->
   <string name="morphe_music_casting_title">البث</string>
   <string name="morphe_music_casting_summary">يمكن لزر Cast أيضاً البث بدون إعلانات إلى أجهزة Cast، والبث إلى Sonos ومكبرات الصوت الأخرى التي تدعم UPnP على شبكة Wi-Fi الخاصة بك</string>
+  <string name="morphe_music_casting_upnp_track_change_title">تغيير المقطع على مكبرات الصوت UPnP</string>
+  <string name="morphe_music_casting_cast_track_change_title">تغيير المقطع على أجهزة Cast بدون إعلانات</string>
+  <string name="morphe_music_casting_track_change_entry_queue">تحميل المقطع التالي مسبقًا</string>
+  <string name="morphe_music_casting_track_change_entry_load">تحميل المقطع التالي بعد المقطع السابق</string>
+  <string name="morphe_music_casting_upnp_track_change_entry_continuous">إعادة تحميل الدفق نفسه لكل مقطع</string>
+  <string name="morphe_music_casting_cast_track_change_entry_continuous">تشغيل دفق واحد وإظهار المقطع الأول فقط</string>
+  <string name="morphe_music_casting_track_start_correction_title">التقسيم بين المقاطع أثناء البث</string>
+  <string name="morphe_music_casting_track_start_correction_entry_0">تلقائي</string>
+  <string name="morphe_music_casting_track_start_correction_entry_250">قبل 0.25 ثانية</string>
+  <string name="morphe_music_casting_track_start_correction_entry_500">قبل 0.5 ثانية</string>
+  <string name="morphe_music_casting_track_start_correction_entry_1000">قبل ثانية واحدة</string>
   <string name="morphe_music_casting_sheet_title">الاتصال بجهاز</string>
   <string name="morphe_music_casting_searching">جارٍ البحث عن مكبرات الصوت على شبكة Wi-Fi الخاصة بك...</string>
   <string name="morphe_music_casting_choose_speaker">اختر مكبر صوت على شبكة Wi-Fi الخاصة بك</string>
@@ -358,6 +370,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_playlist_track_tap_action_entry_add_to_queue">إضافة الأغنية المحددة إلى قائمة الانتظار</string>
   <!-- 'Added to queue' should be translated using the same localized wording YouTube Music displays for the toast. -->
   <string name="morphe_music_playlist_track_tap_added_to_queue">تمت الإضافة إلى قائمة الانتظار</string>
+  <!-- layout.uploaddate.showUploadDatePatch -->
+  <string name="morphe_music_show_upload_date_title">إظهار تاريخ الرفع</string>
+  <string name="morphe_music_upload_date_summary">يظهر أسفل اسم الفنان، في المشغل وفي قائمة الأغنية</string>
+  <string name="morphe_music_upload_date_entry_off">متوقف</string>
+  <string name="morphe_music_upload_date_entry_relative">منذ متى</string>
+  <string name="morphe_music_upload_date_entry_exact">التاريخ الدقيق</string>
   <!-- layout.playlisttags.playlistTagsPatch -->
   <string name="morphe_music_playlist_tags_screen_title">وسوم قوائم التشغيل</string>
   <string name="morphe_music_playlist_tags_screen_summary">أضف وسومًا إلى قوائم التشغيل وصفِّ المكتبة حسب الوسم</string>
@@ -458,17 +476,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_light_theme_title">المظهر الفاتح</string>
   <string name="morphe_music_theme_colors_summary">المظهر الفاتح، وألوان الخلفية والنصوص وألوان التمييز في التطبيق</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
-  <string name="morphe_music_change_miniplayer_color_title">تغيير اللون</string>
-  <string name="morphe_music_change_miniplayer_color_summary">يتطابق لون المشغل المصغر مع المشغل بملء الشاشة</string>
+  <string name="morphe_music_miniplayer_color_entry_default">الوضع الافتراضي</string>
+  <string name="morphe_music_miniplayer_color_entry_match_player">مطابقة مشغل ملء الشاشة</string>
   <string name="morphe_music_custom_miniplayer_color_title">اللون المخصص</string>
-  <string name="morphe_music_custom_miniplayer_color_summary">يستخدم لونًا مخصصًا بدلاً من ألوان غلاف الألبوم</string>
   <string name="morphe_music_custom_miniplayer_color_value_title">لون المشغل المصغر</string>
-  <string name="morphe_music_custom_miniplayer_color_value_summary">لون خلفية المشغل المصغر</string>
   <string name="morphe_music_change_navigation_bar_color_title">تغيير لون شريط التنقل</string>
   <string name="morphe_music_change_navigation_bar_color_summary">مطابقة لون شريط التنقل مع مشغل ملء الشاشة</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
   <string name="morphe_music_miniplayer_next_button_title">عرض زر التالي</string>
   <string name="morphe_music_miniplayer_previous_button_title">عرض زر السابق</string>
+  <!-- layout.miniplayer.miniplayerTopProgressBarPatch -->
+  <string name="morphe_music_miniplayer_top_progress_bar_title">إظهار شريط التقدم في الأعلى</string>
+  <string name="morphe_music_miniplayer_top_progress_bar_summary">يعرض شريط تقدم المشغل المصغر عندما يكون المشغل المصغر في أعلى الشاشة، مثل فتح كلمات الأغاني أو قائمة الانتظار</string>
   <!-- layout.miniplayer.enableForcedMiniplayerPatch -->
   <string name="morphe_music_enable_forced_miniplayer_title">تمكين فرض المشغل المصغر</string>
   <string name="morphe_music_enable_forced_miniplayer_summary">يمنع المشغل من التوسع تلقائيًا إلى ملء الشاشة عند بدء مسار جديد</string>
@@ -476,6 +495,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_title">تمكين إيماءة التمرير للإغلاق</string>
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">يسمح بإغلاق المشغل المصغر عن طريق تمرير الإصبع للأسفل عليه</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
+  <string name="morphe_music_back_opens_home_title">زر الرجوع يفتح الصفحة الرئيسية قبل إغلاق التطبيق</string>
+  <string name="morphe_music_back_opens_home_summary">الرجوع من تبويب آخر يفتح تبويب الصفحة الرئيسية. في تبويب الصفحة الرئيسية، الرجوع مرتين يغلق التطبيق</string>
+  <string name="morphe_music_back_opens_home_toast">ارجع مرة أخرى لإغلاق التطبيق</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">إخفاء زر الصفحة الرئيسية</string>
   <!-- 'Samples' should be translated using the same localized wording YouTube Music displays for the tab. -->
@@ -491,9 +514,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_title">استعادة علامة تبويب \"عينات\"</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_summary">يعيد علامة تبويب \"عينات\" التي أزالها YouTube Music، بين \"الصفحة الرئيسية\" و\"البحث\"</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">يعيد علامة تبويب مقاطع الموسيقى القصيرة في الشريط السفلي</string>
+  <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_title">إظهار زر الاشتراكات</string>
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_summary">يفتح صفحة تعرض الفيديوهات والألبومات والأغاني المنفردة الجديدة للفنانين والقنوات التي اشتركت فيها، الأحدث أولاً</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">عرض زر التنزيلات</string>
-  <string name="morphe_music_show_navigation_bar_settings_button_type_summary">عند التمكين، يفتح النقر إعدادات Morphe، ويفتح الضغط المطوّل إعدادات YouTube Music، قم بتعطيله للتبديل بينهما</string>
   <string name="morphe_music_navigation_bar_glass_summary">يعرض شريط التنقل ككبسولة عائمة ومستديرة وشبه شفافة</string>
   <string name="morphe_music_navigation_bar_glass_size_title">حجم ونمط شريط التنقل الزجاجي</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">ضبط الارتفاع، والعرض، وتباعد الأزرار، والشفافية وسطوع الحافة لشريط التنقل الزجاجي، مع معاينة. يتم إخفاء الأزرار التي لا تتناسب مع عرض الشاشة</string>
@@ -681,6 +706,14 @@ Second \"item\" text"</string>
   <string name="morphe_music_soundproof_about_summary">"تأتي بيانات الفنان من SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps)، ويتم تنزيلها مرة واحدة يومياً. التخطي لا يرسل أي شيء بخصوص ما تشغله. فتح ورقة SoundProof يرسل اسم الفنان الحالي إلى خادم SoundProof لعرض أحدث الأصوات وللتصويت. يميز الخادم المصوتين عن طريق عنوان IP، لذا قد يظهر تصويتك بشكل مختلف على شبكة أخرى.
 
 قاعدة البيانات مرخصة بموجب رخصة قاعدة البيانات المفتوحة ODC (ODbL). المدخلات من Soul Over AI بواسطة xoundbyte مرخصة بموجب CC BY 4.0. غير تابع لـ SoundProof أو Soul Over AI أو معتمد منهما."</string>
+  <!-- layout.subscriptions.subscriptionsFeedPatch -->
+  <string name="morphe_music_subscriptions_empty">تظهر هنا الفيديوهات والألبومات والأغاني المنفردة الجديدة للفنانين والقنوات التي تشترك فيها</string>
+  <string name="morphe_music_subscriptions_loading">جارٍ تحميل بقية اشتراكاتك</string>
+  <!-- Filters at the top of the page: everything, only the releases, and only the videos (which has its own string). -->
+  <string name="morphe_music_subscriptions_filter_all">الكل</string>
+  <string name="morphe_music_subscriptions_filter_releases">الألبومات والأغاني المنفردة</string>
+  <!-- 'Go to artist' should be translated using the same localized wording YouTube Music displays for the menu item. -->
+  <string name="morphe_music_subscriptions_go_to_artist">الانتقال إلى الفنان</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">عمل فني متحرك</string>
   <string name="morphe_music_animated_artwork_screen_summary">عرض العمل الفني المتحرك لـ Spotify وApple Music وYandex Music في المشغل</string>
@@ -1027,10 +1060,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_word_anim_character_desc">إضاءة كل كلمة أو وحدة دفعة واحدة عند بدء الطابع الزمني الخاص بها</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">كاراوكي</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">تمييز الكلمة النشطة فقط وتعتيم الكلمات السابقة مرة أخرى</string>
-  <string name="morphe_music_lyrics_spring_scroll_title">استخدام التمرير المرن</string>
-  <string name="morphe_music_lyrics_spring_scroll_summary">تمرير كلمات الأغنية بفيزياء مرنة، وتحريك كل سطر قليلاً بعد السطر الذي يسبقه. قم بإيقاف هذه الميزة لتوفير البطارية في الأجهزة البطيئة</string>
-  <string name="morphe_music_lyrics_relax_scroll_title">التمرير المريح</string>
-  <string name="morphe_music_lyrics_relax_scroll_summary">يبطئ حركة تمرير كلمات الأغاني ويحافظ على الأسطر غير النشطة بحجمها الكامل</string>
+  <string name="morphe_music_lyrics_scroll_animation_title">رسوم متحركة للتمرير</string>
+  <string name="morphe_music_lyrics_scroll_animation_summary">يتحرك النمط «Spring» كل سطر بعد السطر الذي يعلوه بقليل. النمط «Relaxed» أبطأ ويُبقي الأسطر غير النشطة بالحجم الكامل. النمط «Simple» يوفر البطارية على الأجهزة الأبطأ</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_simple">بسيط</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_spring">زنبركي</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">مريح</string>
   <string name="morphe_music_lyrics_blur_inactive_title">تضبيب الأسطر غير النشطة</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">يقوم بتضبيب كل سطر لا يتم غناؤه حالياً بشكل خفيف، ويزداد التضبيب كلما ابتعد السطر (Android 12 والإصدارات الأحدث). قبل Android 12، تظل الأسطر غير النشطة واضحة</string>
   <string name="morphe_music_lyrics_gap_dots_title">إظهار نقاط الفاصل الموسيقي</string>
@@ -1041,10 +1075,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_line_scale_summary">يرسم كل سطر ليس جزءًا من الغناء الحالي بشكل أصغر قليلاً، فوق تعتيمه</string>
   <string name="morphe_music_lyrics_split_background_title">إظهار الأصوات الخلفية بشكل منفصل</string>
   <string name="morphe_music_lyrics_split_background_summary">يفصل الأصوات الخلفية والتوافق عن السطر الرئيسي. ينقل صوت خلفية مكتوب بين أقواس، مثل \"(أوه) أريدك\"، خارج السطر المغني إلى سطر أكثر تعتيمًا خاصًا به</string>
-  <string name="morphe_music_lyrics_hide_played_title">إخفاء الكلمات المشغّلة</string>
-  <string name="morphe_music_lyrics_hide_played_summary">إخفاء سطور الكلمات الموجودة فوق السطر الحالي</string>
-  <string name="morphe_music_lyrics_hide_unplayed_title">إخفاء الكلمات غير المشغّلة</string>
-  <string name="morphe_music_lyrics_hide_unplayed_summary">إخفاء أسطر الكلمات أسفل السطر الجاري تشغيله على الشاشة.</string>
+  <string name="morphe_music_lyrics_hidden_lines_title">إخفاء أسطر كلمات الأغنية</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_none">متوقف</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_played">الأسطر المُشغّلة</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_unplayed">الأسطر غير المُشغّلة</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_both">الأسطر المُشغّلة وغير المُشغّلة</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_title">تحريك الخلفية الديناميكية</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">تحريك الخلفية أثناء التشغيل، وجعلها تنبض مع الموسيقى إذا كان لدى YouTube Music إذن الوصول إلى الميكروفون. قم بإيقاف التشغيل للحصول على خلفية ثابتة تستهلك طاقة أقل من البطارية</string>
   <string name="morphe_music_lyrics_panel_bg_title">خلفية كلمات الأغاني</string>
@@ -1292,12 +1327,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">التلاشي المتقاطع أثناء البث</string>
   <string name="morphe_music_crossfade_cast_disclaimer_message">التلاشي المتقاطع غير مدعوم أثناء البث. لا يزال بإمكانك البث، وستتغير الأغاني بدون تلاشٍ متقاطع حتى تتوقف عن البث</string>
   <string name="morphe_music_crossfade_on_seek_title">تلاشٍ متداخل عند البحث</string>
-  <string name="morphe_music_crossfade_on_seek_summary">يحدث دمج تدريجي عند الانتقال إلى موضع جديد بدلاً من القفز المباشر</string>
+  <string name="morphe_music_crossfade_pause_resume_title">التلاشي عند الإيقاف المؤقت والاستئناف</string>
   <string name="morphe_music_crossfade_pause_fade_title">تلاشٍ تدريجي عند الإيقاف المؤقت</string>
-  <string name="morphe_music_crossfade_pause_fade_summary">يخفض مستوى الصوت بسلاسة قبل الإيقاف المؤقت، بما في ذلك عند بدء تطبيق آخر في تشغيل الصوت</string>
   <string name="morphe_music_crossfade_pause_fade_duration_title">مدة التلاشي عند الإيقاف المؤقت والاستئناف</string>
   <string name="morphe_music_crossfade_resume_fade_title">تلاشٍ تدريجي عند الاستئناف</string>
-  <string name="morphe_music_crossfade_resume_fade_summary">يرفع مستوى الصوت بسلاسة عند استئناف التشغيل بعد إيقاف مؤقت</string>
   <string name="morphe_music_crossfade_seek_duration_title">مدة التلاشي المتقاطع عند الانتقال</string>
   <string name="morphe_music_crossfade_setup_dialog_message">"يقوم التلاشي المتقاطع بتشغيل أغنيتين في آن واحد، وهو ما لا يمكن للبث الحالي القيام به. يتطلب ذلك تفعيل \"محاكاة تدفقات الفيديو\" باستخدام عميل \"TV Simply\".
 
@@ -1711,4 +1744,27 @@ Second \"item\" text"</string>
   <string name="morphe_music_ask_music_save">حفظ</string>
   <string name="morphe_music_ask_music_saved">تم حفظ %s ونسخه بتنسيق M3U</string>
   <string name="morphe_music_ask_music_replace_message">استبدل %s بأغنية أخرى</string>
+  <!-- interaction.spectrogram.spectrogramPatch -->
+  <string name="morphe_music_spectrogram_title">مخطط الطيف</string>
+  <string name="morphe_music_spectrogram_summary">يضيف زرًا إلى الشريط العلوي للمشغل يعرض مخطط طيف مباشر للأغنية</string>
+  <string name="morphe_music_spectrogram_settings">الإعدادات</string>
+  <string name="morphe_music_spectrogram_now">الآن</string>
+  <string name="morphe_music_spectrogram_waiting">شغّل أغنية لرؤية الطيف هنا</string>
+  <string name="morphe_music_spectrogram_colors">الألوان</string>
+  <string name="morphe_music_spectrogram_colors_fire">نار</string>
+  <string name="morphe_music_spectrogram_colors_gray">رمادي</string>
+  <string name="morphe_music_spectrogram_colors_blue_yellow">أزرق-أصفر</string>
+  <string name="morphe_music_spectrogram_spacing">تباعد النغمات</string>
+  <string name="morphe_music_spectrogram_spacing_musical">موسيقي</string>
+  <string name="morphe_music_spectrogram_spacing_even">متساوٍ</string>
+  <string name="morphe_music_spectrogram_quality">الجودة</string>
+  <string name="morphe_music_spectrogram_quality_low">منخفضة</string>
+  <string name="morphe_music_spectrogram_quality_medium">متوسط</string>
+  <string name="morphe_music_spectrogram_quality_high">عالية</string>
+  <string name="morphe_music_spectrogram_quality_maximum">أقصى</string>
+  <string name="morphe_music_spectrogram_quiet">الأصوات الخافتة: %s</string>
+  <string name="morphe_music_spectrogram_quiet_hidden">مخفي</string>
+  <string name="morphe_music_spectrogram_quiet_normal">عادية</string>
+  <string name="morphe_music_spectrogram_quiet_boosted">معزز</string>
+  <string name="morphe_music_spectrogram_sync">المزامنة: %s مللي ثانية</string>
 </resources>

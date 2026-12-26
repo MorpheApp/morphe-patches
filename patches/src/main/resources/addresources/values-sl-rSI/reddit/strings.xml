@@ -712,6 +712,20 @@ Second \"item\" text"</string>
   <string name="morphe_app_icon_choose_title">Izberite ikono aplikacije</string>
   <string name="morphe_app_icon_default">Privzeto</string>
   <string name="morphe_app_icon_unknown">Neznano</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">Samodejni podnapisi</string>
+  <string name="morphe_auto_captions_summary">Prikaže podnapise na videoposnetkih, ki jih nimajo. Telefon jih ustvari, zato zvok ni nikamor poslan. Potrebuje Android 13 ali novejši. Reddit zahteva dovoljenje za mikrofon, vendar se uporablja samo zvok videoposnetka</string>
+  <string name="morphe_auto_captions_ai_hint">Podnapisi za videoposnetke, pretvorba govora v besedilo, gledanje brez zvoka, naglušni</string>
+  <string name="morphe_auto_captions_engine_title">Motor podnapisov</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">Gumb CC na videoposnetkih</string>
+  <string name="morphe_auto_captions_button_summary">Dotaknite se CC na videoposnetku, da skrijete ali prikažete podnapise</string>
+  <string name="morphe_auto_captions_button_show">Prikaži podnapise</string>
+  <string name="morphe_auto_captions_button_hide">Skrij podnapise</string>
+  <string name="morphe_auto_captions_downloading">Prenašanje modela za podnapise…</string>
+  <string name="morphe_auto_captions_nano_unavailable">Gemini Nano ni na voljo na tem telefonu. Uporablja se Android</string>
+  <string name="morphe_auto_captions_unavailable">Podnapisi na tem telefonu niso na voljo</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Onemogoči samodejno osvežitev glavnega feeda</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Povratek v aplikacijo po nekaj časih ne bo več ponovno nalagal glavnega feeda in ga premikal na vrh. Povleka za osvežitev še vedno deluje</string>

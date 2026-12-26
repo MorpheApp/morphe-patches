@@ -712,6 +712,20 @@ Dit kan nie in die toepassing afgeskakel word nie. Slegs die skoonmaak van toepa
   <string name="morphe_app_icon_choose_title">Kies program-ikoon</string>
   <string name="morphe_app_icon_default">Verstek</string>
   <string name="morphe_app_icon_unknown">Onbekend</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">Outomatiese onderskrifte</string>
+  <string name="morphe_auto_captions_summary">Wys onderskrifte oor video\'s wat geen het nie. Jou foon maak dit, so die klank word nêrens gestuur nie. Benodig Android 13 of nuwer. Reddit vra vir die mikrofoontoestemming, maar slegs die klank van die video word gebruik</string>
+  <string name="morphe_auto_captions_ai_hint">Onderskrifte vir video\'s, spraak na teks, kyk sonder klank, swaar of hardhorend</string>
+  <string name="morphe_auto_captions_engine_title">Onderskrifmotor</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">CC-knoppie op video\'s</string>
+  <string name="morphe_auto_captions_button_summary">Tik op CC op \'n video om onderskrifte te verberg of te wys</string>
+  <string name="morphe_auto_captions_button_show">Wys onderskrifte</string>
+  <string name="morphe_auto_captions_button_hide">Verberg onderskrifte</string>
+  <string name="morphe_auto_captions_downloading">Onderskrifmodel word afgelaai…</string>
+  <string name="morphe_auto_captions_nano_unavailable">Gemini Nano is nie op hierdie foon beskikbaar nie. Gebruik Android</string>
+  <string name="morphe_auto_captions_unavailable">Onderskrifte is nie op hierdie foon beskikbaar nie</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Deaktiveer outomatiese verversing van tuisvoer</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Om na \'n rukkie na die toepassing terug te keer, herlaai nie meer die tuisvoer en skuif dit na bo nie. Trek om te ververs werk steeds</string>

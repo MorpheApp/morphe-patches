@@ -258,9 +258,12 @@ Za prijavo pritisnite spodnji gumb za nadaljevanje"</string>
   <string name="morphe_hide_notification_media_prev_next_summary">Skrije gumba za prejšnjo in naslednjo skladbo v medijskem obvestilu, na zaklenjenem zaslonu in v kontrolnikih za slušalke.</string>
   <string name="morphe_disable_notification_media_seekbar_title">Onemogoči drsnik.</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Prepreči vlečenje drsnika na zaklenjenem zaslonu in plošči z obvestili.</string>
-  <string name="morphe_seek_notification_media_prev_next_title">Išči s gumijema <b>Prejšnji</b> in <b>Naslednji</b></string>
-  <string name="morphe_seek_notification_media_prev_next_ai_hint">Nastavi gumbe v obvestilih in na zaklenjenem zaslonu tako, da preskočijo naprej in nazaj, namesto da bi menjali skladbe</string>
-  <string name="morphe_seek_notification_media_prev_next_summary">Spremeni nadzore za obvestilo o medijih, zaklenjen zaslon in slušalke za iskanje namesto spreminjanja videoposnetkov</string>
+  <string name="morphe_notification_media_prev_next_title">Gumba »Prejšnja« &amp; »Naslednja«</string>
+  <string name="morphe_notification_media_prev_next_ai_hint">Naj gumbi za obvestila in zaklenjenega zaslona preskakujeta naprej in nazaj namesto menjave sledi</string>
+  <string name="morphe_notification_media_prev_next_summary">Za nadzor predvajanja v obvestilu, na zaklenjenem zaslonu in z slušalkami</string>
+  <string name="morphe_notification_media_prev_next_entry_change_video">Spreminjanje videoposnetkov</string>
+  <string name="morphe_notification_media_prev_next_entry_seek">Previjanje naprej in nazaj</string>
+  <string name="morphe_notification_media_prev_next_entry_hide">Skrij</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Dolžina vračanja</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Sekund za vračanje s gumbom Prejšnji</string>
   <string name="morphe_seek_notification_media_fast_forward_length_title">Dolžina pospešenega predvajanja</string>
@@ -502,6 +505,10 @@ ID videoposnetka, ki ga gledate, se pošlje API-ju Return YouTube Dislike, vaši
   <string name="morphe_glass_category_title">Steklo</string>
   <string name="morphe_cancel">Prekliči</string>
   <string name="morphe_comments_screen_summary">Izberi katere komponente so prikazane v odseku s komentarji</string>
+  <string name="morphe_comment_translate_title">Prevajaj komentarje</string>
+  <string name="morphe_comment_translate_summary">Prevaja komentarje, ko so prikazani na zaslonu</string>
+  <string name="morphe_comment_translate_style_title">Slog prevajanja</string>
+  <string name="morphe_comment_translate_style_original_and_translated">Izvirnik (prevod)</string>
   <string name="morphe_copy_code">Kopiraj kodo</string>
   <string name="morphe_corner_radius_title">Radius kotov</string>
   <string name="morphe_do_not_show_again">Ne prikazuj več</string>
@@ -542,7 +549,9 @@ ID videoposnetka, ki ga gledate, se pošlje API-ju Return YouTube Dislike, vaši
   <string name="morphe_private_user_id_title">Vaša zasebna uporabniška identifikacija</string>
   <string name="morphe_rename">Preimenuj</string>
   <string name="morphe_show_settings_button_title">Prikaži gumb za nastavitve</string>
-  <string name="morphe_show_settings_button_type_title">Dejanje gumba za nastavitve</string>
+  <string name="morphe_settings_button_entry_off">Izklopljeno</string>
+  <string name="morphe_settings_button_entry_morphe">Dotik odpre nastavitve Morphe, dolg pritisk odpre nastavitve aplikacije</string>
+  <string name="morphe_settings_button_entry_app">Dotik odpre nastavitve aplikacije, dolg pritisk odpre nastavitve Morphe</string>
   <string name="morphe_show_video_effect_menu_title">Prikaži meni za videoučinek</string>
   <string name="morphe_submit">Pošlji</string>
   <string name="morphe_time_adjustment_step_title">Korak prilagoditve časa</string>

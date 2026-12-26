@@ -201,6 +201,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_no_automatic_mix_summary">மிக்ஸைத் தொடங்குவதற்குப் பதிலாக ஒரு ஒற்றை பாடலை மட்டும் இயக்கும். ஆட்டோப்ளே ஆன் செய்யப்பட்டிருந்தால் மட்டுமே அதற்குப் பிறகு மிக்ஸ் இயங்கும்</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <!-- 'Added to queue' should be translated using the same localized wording YouTube Music displays for the toast. -->
+  <!-- layout.uploaddate.showUploadDatePatch -->
   <!-- layout.playlisttags.playlistTagsPatch -->
   <string name="morphe_music_playlist_tags_screen_title">பிளேலிஸ்ட் குறிச்சொற்கள்</string>
   <string name="morphe_music_playlist_tags_screen_summary">பிளேலிஸ்ட்களுக்குக் குறிச்சொற்களை இடுங்கள் மற்றும் குறிச்சொற்களைக் கொண்டு லைப்ரரியை வடிகட்டுங்கள்</string>
@@ -255,18 +256,17 @@ Second \"item\" text"</string>
   <string name="morphe_music_light_theme_title">லைட் தீம்</string>
   <string name="morphe_music_theme_colors_summary">ஆப்பின் லைட் தீம், பின்னணி, உரை மற்றும் ஆக்சென்ட் வண்ணங்கள்</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
-  <string name="morphe_music_change_miniplayer_color_title">நிறத்தை மாற்றவும்</string>
   <string name="morphe_music_custom_miniplayer_color_title">தனிப்பயன் நிறம்</string>
-  <string name="morphe_music_custom_miniplayer_color_summary">ஆல்பம் கலை வண்ணங்களுக்குப் பதிலாக தனிப்பயன் வண்ணத்தைப் பயன்படுத்துகிறது</string>
   <string name="morphe_music_custom_miniplayer_color_value_title">குறைக்கப்பட்ட பிளேயர் வண்ணம்</string>
-  <string name="morphe_music_custom_miniplayer_color_value_summary">குறைக்கப்பட்ட பிளேயரின் பின்னணி வண்ணம்</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
   <string name="morphe_music_miniplayer_next_button_title">அடுத்த பொத்தானைக் காட்டு</string>
   <string name="morphe_music_miniplayer_previous_button_title">முந்தைய பொத்தானைக் காட்டு</string>
+  <!-- layout.miniplayer.miniplayerTopProgressBarPatch -->
   <!-- layout.miniplayer.enableForcedMiniplayerPatch -->
   <!-- layout.miniplayer.enableSwipeToDismissMiniplayerPatch -->
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_title">தள்ளுவதற்கு ஸ்வைப் வசதியை இயக்கு</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <!-- 'Samples' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_samples_button_ai_hint">கீழ் பட்டையிலிருந்து குறுகிய இசை கிளிப்கள் தாவலை நீக்குகிறது</string>
@@ -277,9 +277,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_title">மாதிரிகள் தாவலை மீட்டமைக்கவும்</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_summary">YouTube Music நீக்கிய Samples தாவலை, முகப்பு மற்றும் தேடலுக்கு இடையில் மீண்டும் கொண்டுவருகிறது</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">கீழ் பட்டையில் உள்ள குறுகிய இசை துண்டுகளின் தாவலை மீண்டும் கொண்டுவருகிறது</string>
+  <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">பதிவிறக்கங்கள் பொத்தானைக் காட்டவும்</string>
-  <string name="morphe_music_show_navigation_bar_settings_button_type_summary">இது செயல்படுத்தப்பட்டிருக்கும் போது, தட்டினால் Morphe அமைப்புகள் திறக்கும் மற்றும் நீண்ட நேரம் அழுத்தினால் YouTube Music அமைப்புகள் திறக்கும், மாற்றியமைக்க இதை முடக்கவும்</string>
   <string name="morphe_music_navigation_bar_glass_summary">வழிசெலுத்தல் பட்டையை மிதக்கும், உருண்டையான, ஒளிபுகும் கேப்சூலாகக் காட்டுகிறது</string>
   <string name="morphe_music_navigation_bar_glass_size_title">கண்ணாடி நேவிகேஷன் பார் அளவு மற்றும் பாணி</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">கிளாஸ் நேவிகேஷன் பாரின் உயரம், அகலம், பொத்தான்களின் இடைவெளி, ஒளிபுகும் தன்மை மற்றும் விளிம்பின் பிரகாசம் ஆகியவற்றை முன்கூட்டியே பார்த்து சரிசெய்யவும். திரையின் அகலத்திற்குள் பொருந்தாத பொத்தான்கள் மறைக்கப்படும்</string>
@@ -411,6 +411,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_soundproof_about_summary">"கலைஞர் தரவு SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps) இலிருந்து வருகிறது, இது ஒரு நாளைக்கு ஒரு முறை பதிவிறக்கம் செய்யப்படுகிறது. இதைத் தவிர்த்தால் நீங்கள் எதைப் இயக்குகிறீர்கள் என்பது பற்றிய எந்தத் தகவலும் அனுப்பப்படாது. SoundProof தாளைத் திறப்பது, சமீபத்திய வாக்குகளைக் காட்டவும் வாக்களிக்கவும் தற்போதைய கலைஞர் பெயரை SoundProof சேவையகத்திற்கு அனுப்பும். சேவையகம் வாக்காளர்களை IP முகவரி மூலம் வேறுபடுத்துகிறது, எனவே உங்கள் வாக்கு மற்றொரு நெட்வொர்க்கில் வித்தியாசமாகத் தோன்றலாம்.
 
 தரவுத்தளம் ODC Open Database License (ODbL) கீழ் உரிமம் பெற்றுள்ளது. xoundbyte-ன் Soul Over AI-லிருந்து பெறப்பட்ட பதிவுகள் CC BY 4.0 கீழ் உரிமம் பெற்றுள்ளன. SoundProof அல்லது Soul Over AI உடன் இணைக்கப்படவில்லை அல்லது அங்கீகரிக்கப்படவில்லை."</string>
+  <!-- layout.subscriptions.subscriptionsFeedPatch -->
+  <!-- Filters at the top of the page: everything, only the releases, and only the videos (which has its own string). -->
+  <!-- 'Go to artist' should be translated using the same localized wording YouTube Music displays for the menu item. -->
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">அனிமேட்டட் கலைப்படைப்பு</string>
   <string name="morphe_music_animated_artwork_screen_summary">பிளேயரில் Spotify, Apple Music மற்றும் Yandex Music-ன் அனிமேட்டட் கலைப்படைப்புகளைக் காட்டவும்</string>
@@ -682,10 +685,6 @@ Spotify கணக்கை இந்த வழியில் பயன்பட
   <string name="morphe_music_lyrics_word_anim_character_desc">ஒவ்வொரு வார்த்தை அல்லது யூனிட்டின் டைம்ஸ்டாம்ப் தொடங்கும் போது அதை ஒரே நேரத்தில் ஒளிரச் செய்யும்</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">கரோக்கி</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">செயலில் உள்ள வார்த்தையை மட்டும் ஹைலைட் செய்து, அதற்கு முந்தைய வார்த்தைகளை மீண்டும் மங்கலாக்கும்</string>
-  <string name="morphe_music_lyrics_spring_scroll_title">ஸ்பிரிங் ஸ்க்ரோலிங்கைப் பயன்படுத்தவும்</string>
-  <string name="morphe_music_lyrics_spring_scroll_summary">ஸ்பிரிங் இயற்பியலுடன் பாடலை நகர்த்துகிறது, மேலும் ஒவ்வொரு வரியையும் அதற்கு மேலே உள்ள வரிக்கு சற்றுப் பின்னால் நகர்த்துகிறது. மெதுவான சாதனங்களில் பேட்டரியைச் சேமிக்க இதை அணைக்கவும்</string>
-  <string name="morphe_music_lyrics_relax_scroll_title">தளர்வான ஸ்க்ரோலிங்</string>
-  <string name="morphe_music_lyrics_relax_scroll_summary">பாடல் வரிகளின் ஸ்க்ரோல் அனிமேஷனை மெதுவாக்குகிறது மற்றும் செயலில் இல்லாத வரிகளை முழு அளவில் வைத்திருக்கிறது</string>
   <string name="morphe_music_lyrics_blur_inactive_title">செயலில் இல்லாத வரிகளை மங்கலாக்கு</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">தற்போது பாடப்படாத ஒவ்வொரு வரியையும் மென்மையாக மங்கலாக்குகிறது, தூரம் அதிகரிக்க அதிகரிக்க மங்கலும் (Android 12 மற்றும் அதற்குப் பிறகு). Android 12-க்கு முன்பு, செயலில் இல்லாத வரிகள் தெளிவாக இருக்கும்</string>
   <string name="morphe_music_lyrics_gap_dots_title">இசை இடைவெளிப் புள்ளிகளைக் காட்டு</string>
@@ -858,12 +857,9 @@ SponsorBlock பகுதியை பதிவு செய்ய கீழே 
   <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">காஸ்டிங் செய்யும்போது கிராஸ்ஃபேடு</string>
   <string name="morphe_music_crossfade_cast_disclaimer_message">காஸ்டிங் செய்யும்போது கிராஸ்ஃபேட் ஆதரிக்கப்படாது. நீங்கள் தொடர்ந்து காஸ்ட் செய்யலாம், ஆனால் நீங்கள் காஸ்டிங்கை நிறுத்தும் வரை பாடல்கள் கிராஸ்ஃபேட் இல்லாமல் மாறும்</string>
   <string name="morphe_music_crossfade_on_seek_title">தேடலின் போது Crossfade</string>
-  <string name="morphe_music_crossfade_on_seek_summary">நீங்கள் தேடும்போது, திடீரெனத் தாவாமல் புதிய இடத்திற்கு மென்மையாக இணைகிறது</string>
   <string name="morphe_music_crossfade_pause_fade_title">இடைநிறுத்தும்போது ஃபேட் அவுட்</string>
-  <string name="morphe_music_crossfade_pause_fade_summary">இடைநிறுத்துவதற்கு முன்பு, மற்றொரு ஆப் ஆடியோவை இயக்கத் தொடங்கும்போது உட்பட, ஒலியளவை மெதுவாகக் குறைக்கிறது</string>
   <string name="morphe_music_crossfade_pause_fade_duration_title">இடைநிறுத்தம் மற்றும் மீளத் தொடங்கும் ஃபேடு கால அளவு</string>
   <string name="morphe_music_crossfade_resume_fade_title">மீளத் தொடங்கும் போது ஃபேட் இன்</string>
-  <string name="morphe_music_crossfade_resume_fade_summary">இடைநிறுத்தத்திற்குப் பிறகு பிளேபேக் மீண்டும் தொடங்கும் போது ஒலியளவை மெதுவாக உயர்த்துகிறது</string>
   <string name="morphe_music_crossfade_seek_duration_title">தேடல் crossfade கால அளவு</string>
   <string name="morphe_music_crossfade_setup_dialog_message">"Crossfade ஒரே நேரத்தில் இரண்டு பாடல்களை இயக்கும், ஆனால் தற்போதைய ஸ்ட்ரீமிங்கால் அதைச் செய்ய முடியாது. இதற்கு 'TV Simply' கிளையண்ட்டுடன் 'Spoof video streams' ஆன் செய்யப்பட வேண்டும்.
 
@@ -1277,4 +1273,6 @@ Crossfade-ஐ ஆன் செய்வது இந்த அமைப்பு
   <string name="morphe_music_ask_music_save">சேமி</string>
   <string name="morphe_music_ask_music_saved">%s சேமிக்கப்பட்டது மற்றும் M3U-வாக நகலெடுக்கப்பட்டது</string>
   <string name="morphe_music_ask_music_replace_message">%s-க்கு பதிலாக மற்றொரு பாடலை மாற்றவும்</string>
+  <!-- interaction.spectrogram.spectrogramPatch -->
+  <string name="morphe_music_spectrogram_settings">அமைப்புகள்</string>
 </resources>

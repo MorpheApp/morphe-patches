@@ -258,9 +258,12 @@ Za prijavu pritisnite nastavite ispod"</string>
   <string name="morphe_hide_notification_media_prev_next_summary">Sakriva dugmad Prethodno i Sljedeće u obavještenju o medijima, na zaključanom ekranu i kontrolama slušalica</string>
   <string name="morphe_disable_notification_media_seekbar_title">Onemogući traku napretka</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Onemogućava povlačenje trake napretka na zaključanom ekranu i panelu obavještenja</string>
-  <string name="morphe_seek_notification_media_prev_next_title">Premotavanje pomoću dugmadi Prethodno &amp; Sljedeće</string>
-  <string name="morphe_seek_notification_media_prev_next_ai_hint">Učinite da dugmad za obavještenja i zaključani ekran preskaču unaprijed i unatrag umjesto mijenjanja traka</string>
-  <string name="morphe_seek_notification_media_prev_next_summary">Mijenja kontrole za obavijest o medijima, ekran zaključavanja i slušalice kako bi premotavale umjesto mijenjanja videozapisa</string>
+  <string name="morphe_notification_media_prev_next_title">Prethodno &amp; Sljedeće dugmad</string>
+  <string name="morphe_notification_media_prev_next_ai_hint">Neka dugmad na obavještenju i zaključanom ekranu preskaču unaprijed i unazad umjesto mijenjanja zapisa</string>
+  <string name="morphe_notification_media_prev_next_summary">Za kontrole obavještenja o medijima, zaključanog ekrana i slušalica</string>
+  <string name="morphe_notification_media_prev_next_entry_change_video">Promjena videozapisa</string>
+  <string name="morphe_notification_media_prev_next_entry_seek">Premotavanje unazad i unaprijed</string>
+  <string name="morphe_notification_media_prev_next_entry_hide">Sakrij</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Dužina vraćanja</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Sekunde za vraćanje pomoću dugmeta Prethodno</string>
   <string name="morphe_seek_notification_media_fast_forward_length_title">Dužina brzog pomaka</string>
@@ -502,6 +505,10 @@ ID videozapisa koji gledate šalje se Return YouTube Dislike API-ju, a vaši lik
   <string name="morphe_glass_category_title">Staklo</string>
   <string name="morphe_cancel">Otkaži</string>
   <string name="morphe_comments_screen_summary">Odaberite koje komponente se pojavljuju u odjeljku sa komentarima</string>
+  <string name="morphe_comment_translate_title">Prevedi komentare</string>
+  <string name="morphe_comment_translate_summary">Prevodi komentare čim se prikažu na ekranu</string>
+  <string name="morphe_comment_translate_style_title">Stil prevoda</string>
+  <string name="morphe_comment_translate_style_original_and_translated">Originalni (prevedeni)</string>
   <string name="morphe_copy_code">Kopiraj kod</string>
   <string name="morphe_corner_radius_title">Radijus ugla</string>
   <string name="morphe_do_not_show_again">Ne prikazuj ponovo</string>
@@ -542,7 +549,9 @@ ID videozapisa koji gledate šalje se Return YouTube Dislike API-ju, a vaši lik
   <string name="morphe_private_user_id_title">Vaš privatni korisnički ID</string>
   <string name="morphe_rename">Preimenuj</string>
   <string name="morphe_show_settings_button_title">Prikaži dugme Postavke</string>
-  <string name="morphe_show_settings_button_type_title">Akcija dugmeta za postavke</string>
+  <string name="morphe_settings_button_entry_off">Isključeno</string>
+  <string name="morphe_settings_button_entry_morphe">Dodir otvara Morphe postavke, dugi pritisak otvara postavke aplikacije</string>
+  <string name="morphe_settings_button_entry_app">Dodir otvara postavke aplikacije, dugi pritisak otvara Morphe postavke</string>
   <string name="morphe_show_video_effect_menu_title">Prikaži meni za video efekte</string>
   <string name="morphe_submit">Pošalji</string>
   <string name="morphe_time_adjustment_step_title">Korak prilagođavanja vremena</string>

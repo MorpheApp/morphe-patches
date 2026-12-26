@@ -712,6 +712,20 @@ Second \"item\" text"</string>
   <string name="morphe_app_icon_choose_title">בחר אייקון אפליקציה</string>
   <string name="morphe_app_icon_default">ברירת מחדל</string>
   <string name="morphe_app_icon_unknown">לא ידוע</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">כתוביות אוטומטיות</string>
+  <string name="morphe_auto_captions_summary">מציג כתוביות על גבי סרטונים שאין להם כתוביות. הטלפון שלך יוצר אותן, כך שהשמע לא נשלח לשום מקום. דורש Android 13 ומעלה. Reddit מבקשת הרשאה למיקרופון, אבל נעשה שימוש רק בשמע של הסרטון</string>
+  <string name="morphe_auto_captions_ai_hint">כתוביות לסרטונים, המרת דיבור לטקסט, לצפייה ללא קול, לקויי שמיעה</string>
+  <string name="morphe_auto_captions_engine_title">מנוע כתוביות</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">לחצן CC בסרטונים</string>
+  <string name="morphe_auto_captions_button_summary">הקישו על CC בסרטון כדי להסתיר או להציג כתוביות</string>
+  <string name="morphe_auto_captions_button_show">הצג כתוביות</string>
+  <string name="morphe_auto_captions_button_hide">הסתר כתוביות</string>
+  <string name="morphe_auto_captions_downloading">מוריד את מודל הכתוביות…</string>
+  <string name="morphe_auto_captions_nano_unavailable">Gemini Nano אינו זמין בטלפון הזה. משתמש ב-Android</string>
+  <string name="morphe_auto_captions_unavailable">הכתוביות אינן זמינות בטלפון הזה</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">השבת רענון אוטומטי של פיד הבית</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">חזרה לאפליקציה לאחר זמן מה לא תטען יותר מחדש את פיד הבית ותעביר אותו לראש הדף. משיכה לרענון עדיין תעבוד</string>

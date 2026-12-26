@@ -629,6 +629,8 @@ Second \"item\" text"</string>
   <string name="morphe_volume_boost_title">ხმის გაძლიერება</string>
   <string name="morphe_volume_boost_summary">მაქსიმალური ხმის დონის ზემოთ სვა მას კიდევ უფრო ამაღლებს, რამაც შესაძლოა ხმის დამახინჯება გამოიწვიოს</string>
   <!-- layout.animations.forceAnimationsPatch -->
+  <string name="morphe_animate_search_cursor_title">საძიებო ზოლის კურსორის ანიმაცია</string>
+  <string name="morphe_animate_search_cursor_summary">კურსორი წერისას სრიალებს და ქრება, ციმციმის ნაცვლად</string>
   <string name="morphe_force_animations_title">ანიმაციების იძულებით ჩართვა</string>
   <string name="morphe_force_animations_entry_default">ნაგულისხმები</string>
   <string name="morphe_force_animations_entry_always_on">ყოველთვის ჩართულია</string>
@@ -746,6 +748,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_glass_bottom_margin_summary">დაარეგულირეთ სივრცე შუშის навіგაციის პანელსა და ეკრანის ქვედა ნაწილს ან სისტემურ навіგაციას შორის</string>
   <string name="morphe_navigation_bar_glass_edge_title">მინისებრი ნავიგაციის პანელის კიდე</string>
   <string name="morphe_navigation_bar_glass_edge_summary">ხატავს სინათლის კიდეს მინისებრი ნავიგაციის პანელის გარშემო</string>
+  <string name="morphe_navigation_bar_glass_edge_match_player_title">მინისებური ფლეერის მართვის ელემენტების კიდის მორგება</string>
+  <string name="morphe_navigation_bar_glass_edge_match_player_summary">ნავიგაციის მინისებური პანელის კიდეს ხაზავს იმავე თხელი და თანაბარი ხაზით, როგორითაც მინისებური ფლეერის მართვის ელემენტების კიდეს</string>
   <string name="morphe_navigation_bar_glass_opacity_summary">დაარეგულირეთ მინისებრი ნავიგაციის პანელის გამჭვირვალობის დონე (0 არის გამჭვირვალე, 100 არის გაუმჭვირვალე)</string>
   <string name="morphe_navigation_bar_glass_round_title">ნავიგაციის პანელის მომრგვალებული შუშის ეფექტი</string>
   <string name="morphe_navigation_bar_glass_round_summary">ნავიგაციის შუშის პანელს აქვს მომრგვალებული კიდეები, განსხვავებით მინიმალური პლეერის კუთხეებისგან</string>
@@ -762,7 +766,6 @@ Second \"item\" text"</string>
   <string name="morphe_show_downloads_button_title">ჩამოტვირთვების ღილაკის ჩვენება</string>
   <string name="morphe_show_history_button_title">ისტორიის ღილაკის ჩვენება</string>
   <string name="morphe_show_search_button_title">აჩვენეთ ძიების ღილაკი</string>
-  <string name="morphe_show_settings_button_type_summary">გააქტიურების შემთხვევაში, დაჭერა ხსნის Morphe-ის პარამეტრებს, ხოლო გრძელვადიანი დაჭერა - YouTube-ის პარამეტრებს; გასაწყვეტად გამორთეთ</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">აჩვენეთ ღილაკი „მოგვიანებით ნახვა“</string>
   <string name="morphe_swap_create_with_notifications_button_title">შექმნის ღილაკის შეცვლა შეტყობინებების ღილაკით</string>
@@ -772,10 +775,10 @@ Second \"item\" text"</string>
   <string name="morphe_you_button_account_switcher_title">គარიცის გადამრთველის ჩა Recorded-ი</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">გააჭერეთ ღილაკს \"თქვენ\", რათა გახსნათគარიცის გადამრთველი</string>
-  <string name="morphe_hide_account_picture_title">აკვანტსის სურათის დამალვა</string>
-  <string name="morphe_hide_account_picture_summary">ჩანართში \"თქვენ\" თქვენი პროფილის სურათი ჩანაცვლდება აკვანტსის ზოგადი ხატულით</string>
-  <string name="morphe_hide_account_picture_as_library_title">ჩანართის ჩვენება როგორც \"ბიბლიოთეკა\"</string>
-  <string name="morphe_hide_account_picture_as_library_summary">ჩანართში \"თქვენ\" თქვენი პროფილის სურათი ჩანაცვლდება ვიდეო ბიბლიოთეკის ხატულით, ხოლო ჩანართს ერქმევა \"ბიბლიოთეკა\"</string>
+  <string name="morphe_you_tab_icon_title">„თქვენ“ ჩანართის ხატულა</string>
+  <string name="morphe_you_tab_icon_entry_account_picture">ანგარიშის სურათი</string>
+  <string name="morphe_you_tab_icon_entry_generic">ზოგადი ანგარიშის ხატულა</string>
+  <string name="morphe_you_tab_icon_entry_library">ვიდეობიბლიოთეკის ხატულა, ჩანართს ეწოდება ბიბლიოთეკა</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">ზედა ფენის ღილაკები</string>
   <string name="morphe_overlay_buttons_screen_summary">აირჩიეთ, რომელი ღილაკები გამოჩნდეს ვიდეო პლეერის თავზე</string>
@@ -1171,8 +1174,6 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <string name="morphe_dearrow_titles_search_title">ძებნის შედეგები</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">გამოწერების ჩანართი</string>
-  <string name="morphe_dearrow_unblur_thumbnails_title">გააჩინეთ გაუფერულებული მინიატურები</string>
-  <string name="morphe_dearrow_unblur_thumbnails_summary">ასევე ანაცვლებს იმ მინიატურებს, რომლებსაც YouTube ფერადებს როგორც სენსიტიურ კონტენტს, რათა ისინი აღარ იყოს გაფერილებული</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">აჩვენეთ DeArrow ღილაკი</string>
   <string name="morphe_dearrow_vote_button_summary">ამატებს ღილაკს ვიდეოპლეერის ზედა ნაწილში DeArrow-ის სათაურებსა და მინიატურებზე დასაგłosხმელად ან ახალების გასაგზავნად</string>
@@ -1298,8 +1299,10 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <string name="morphe_bypass_ambient_mode_restrictions_title">Ambient რეჟიმის შეზღუდვების გვერდის ავლით</string>
   <string name="morphe_bypass_ambient_mode_restrictions_summary">Ambient რეჟიმი აქტიური რჩება ბატარეის დაზოგვის რეჟიმშიც</string>
   <string name="morphe_disable_ambient_mode_title">Ambient რეჟიმის გამორთვა</string>
-  <string name="morphe_disable_ambient_mode_ai_hint">ვიდეოს ფერების განათება პლეერის გარშემო მუქ რეჟიმში</string>
-  <string name="morphe_disable_fullscreen_ambient_mode_title">Ambient რეჟიმის გამორთვა სრული ეკრანის დროს</string>
+  <string name="morphe_disable_ambient_mode_where_ai_hint">ვიდეოს ფერების ანარეკლი მოთამაშის გარშემო მუქ რეჟიმში</string>
+  <string name="morphe_disable_ambient_mode_where_entry_never">არასდროს</string>
+  <string name="morphe_disable_ambient_mode_where_entry_fullscreen">სრულ ეკრანზე</string>
+  <string name="morphe_disable_ambient_mode_where_entry_always">ყოველთვის</string>
   <string name="morphe_enhanced_ambient_mode_title">გაუმჯობესებული Ambient რეჟიმი</string>
   <string name="morphe_enhanced_ambient_mode_summary">Ambient რეჟიმის ნაცვლად, ვიდეოს ფერებში განანათებს მთელ გვერდსა და შავ ზოლებს</string>
   <string name="morphe_enhanced_ambient_mode_battery_saving_title">ელემენტის დაზოგვა</string>
@@ -1345,6 +1348,7 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <string name="morphe_hide_account_menu_badges_title">ბეიჯების დამალვა</string>
   <string name="morphe_hide_account_menu_downloads_title">ჩამოტვირთვების დამალვა</string>
   <string name="morphe_hide_account_menu_filter_strings_title">ბიბლიოთეკის / თქვენი ქვედა მენიუს ფილტრი</string>
+  <string name="morphe_filter_names_add_text_hint">სახელის ნაწილი დასამალად</string>
   <string name="morphe_filter_names_discovered_hint">ელემენტები აქ ჩნდება მას შემდეგ, რაც ისინი გამოჩნდნენ აპლიკაციაში</string>
   <string name="morphe_hide_account_menu_filter_strings_summary">ბიბლიოთეკის / თქვენი ქვედა მენიუს ელემენტები დასამალად</string>
   <string name="morphe_hide_account_menu_liked_videos_title">\"მოწონებული ვიდეოების\" დამალვა</string>
@@ -1433,10 +1437,11 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
           This button usually appears when searching for a YouTube creator. -->
   <string name="morphe_hide_show_more_button_title">\'მეტი\' ღილაკის დამალვა</string>
   <string name="morphe_hide_show_more_button_summary">მალავს გაფართოების ღილაკს ძიების შედეგებში ვიდეოების ქვემოთ</string>
-  <string name="morphe_hide_subscribed_channels_bar_title">დამალეთ გამოწერილი არხების პანელი</string>
-  <string name="morphe_hide_subscribed_channels_bar_ai_hint">წაშალეთ არხების ავატარების ჰორიზონტალური ზოლი „გამოწერები“-ს ზედა ნაწილში</string>
-  <string name="morphe_hide_subscribed_channels_bar_names_title">გამოწერილი არხების სახელების დამალვა</string>
-  <string name="morphe_hide_subscribed_channels_bar_names_summary">მალავს არხების სახელებს გამოწერილი არხების პანელში</string>
+  <string name="morphe_subscribed_channels_bar_title">გამოწერილი არხების პანელი</string>
+  <string name="morphe_subscribed_channels_bar_ai_hint">ამოიღეთ არხების ავატარების ჰორიზონტალური რიგი გამოწერების ზედა ნაწილში</string>
+  <string name="morphe_subscribed_channels_bar_entry_show">ჩვენება</string>
+  <string name="morphe_subscribed_channels_bar_entry_hide_names">არხების სახელების დამალვა</string>
+  <string name="morphe_subscribed_channels_bar_entry_hide">დამალვა</string>
   <string name="morphe_hide_subscribers_community_guidelines_title">გამოწერების წესებისა და გაიდლაინების დამალვა</string>
   <string name="morphe_hide_surveys_title">კვლევების დამალვა</string>
   <string name="morphe_hide_surveys_summary">მალავს გამოკითხვებსა და შეხსენებებს ფიდის რეკომენდაციების სიზუსტის შესახებ</string>
@@ -1518,6 +1523,7 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <string name="morphe_hide_comments_preview_comment_cards_title">კომენტარების წინსწრებადნახვის ბარათების დამალვა</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">მალავს მოძრავ ბარათებსა და გვერდის ინდიკატორს, რომლებიც ჩანს კომენტარების ღილაკზე</string>
   <string name="morphe_hide_comments_section_title">კომენტარების სექციის დამალვა</string>
+  <string name="morphe_hide_comments_section_in_player_title">კომენტარების სექციის დამალვა ვიდეო მოთამაშეში</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">კომენტარების სექციის დამალვა მთავარ ფიდზე</string>
   <string name="morphe_hide_comments_topics_title">დამალეთ \"თემები\"</string>
   <string name="morphe_hide_comments_topics_summary">მალავს \"თემების\" ფილტრის პანელის ოფციას და \"თემის\" კომენტარების წინასწარ გადახედვას ვიდეოს ქვემოთ</string>
@@ -1693,7 +1699,11 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <string name="morphe_post_buttons_screen_summary">აირჩიეთ საზოგადოების პოსტების ქვემოთ ღილაკების განლაგება და ის ღილაკები, რომლებიც გსურთ დამალოთ</string>
   <string name="morphe_hide_post_comments_preview_title">კომენტარების გადახედვის დამალვა</string>
   <string name="morphe_hide_post_comments_preview_summary">მალავს პოსტების ქვემოთ მოთავსებული კომენტარების გადახედვას</string>
-  <string name="morphe_hide_post_dislike_button_summary">აიძულებული განლაგების შემთხვევაში, ღილაკის ადგილი რჩება თავისუფალი</string>
+  <string name="morphe_post_like_dislike_buttons_title">მოწონებისა და არ მოწონების ღილაკები</string>
+  <string name="morphe_post_like_dislike_buttons_summary">თუ იმალება მხოლოდ „არ მოწონება“, იძულებითი განლაგება მის ადგილს ცარიელს ტოვებს</string>
+  <string name="morphe_post_like_dislike_buttons_entry_show">ჩვენება</string>
+  <string name="morphe_post_like_dislike_buttons_entry_hide_dislike">„არ მოწონების“ დამალვა</string>
+  <string name="morphe_post_like_dislike_buttons_entry_hide">ორივეს დამალვა</string>
   <string name="morphe_hide_post_share_button_summary">პოსტის სურათების ჩამოტვირთვის ღილაკი გამორჩეულია გაზიარების ღილაკის გვერდით, ამიტომ ისიც மறைებულია</string>
   <string name="morphe_post_buttons_layout_title">პოსტის ღილაკების განლაგება</string>
   <string name="morphe_post_buttons_layout_entry_1">სერვერი</string>
@@ -1770,6 +1780,7 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">გამოთიშეთ ორჯერ დაჭერით მოწონება</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">ჰორიზონტალური სვაიპის გათიშვა</string>
+  <string name="morphe_disable_shorts_swiping_title">სვაიპის გამორთვა</string>
   <string name="morphe_disable_shorts_vertical_swiping_title">ვერტიკალური სვაიპის გამორთვა</string>
   <string name="morphe_hide_shorts_action_button_labels_title">მოქმედების ღილაკების წარწერების დამალვა</string>
   <string name="morphe_hide_shorts_ai_button_title">AI ღილაკის დამალვა</string>
@@ -1778,6 +1789,7 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <string name="morphe_hide_shorts_effect_button_title">ეფექტის ღილაკის დამალვა</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">ვიდეოს ბმულის ეტიკეტის დამალვა</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">წაშალეთ შესაბამისი სრულმეტრაჟიანი კლიპის ღილაკი Shorts-ის სათაურის ზემოთ</string>
+  <string name="morphe_hide_shorts_gemini_button_title">Gemini ღილაკის დამალვა</string>
   <string name="morphe_hide_shorts_gesture_hints_title">ჟესტების მინიშნებების დამალვა</string>
   <string name="morphe_hide_shorts_green_screen_button_title">\"მწვანე ეკრანის\" ღილაკის დამალვა</string>
   <string name="morphe_hide_shorts_hashtag_button_title">ჰეშთეგის ღილაკის დამალვა</string>
@@ -1971,6 +1983,7 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">ცოცხალი ეთერებისა და პრემიერების ჩანაწერებზე დროითი კომენტარები ასევე ჩნდება ჩატთან ერთად</string>
   <string name="morphe_niconico_comments_translate_title">კომენტარების თარგმნა</string>
   <string name="morphe_niconico_comments_translate_summary">თარგმნის უცხოენოვან კომენტარებს ეკრანზე გამოჩენამდე</string>
+  <string name="morphe_niconico_comments_translate_color_title">თარგმნილი ტექსტის ფერი</string>
   <string name="morphe_niconico_comments_translation_title">თარგმანი</string>
   <string name="morphe_niconico_comments_travel_duration_title">მოგზაურობის ხანგრძლივობა</string>
   <string name="morphe_niconico_comments_travel_duration_summary">რამდენ წამში კვეთენ კომენტარები ეკრანს. დაბალი მნიშვნელობები უფრო სწრაფად მოძრაობენ</string>
@@ -2037,6 +2050,8 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <string name="morphe_player_icon_style_entry_regular">თხელი</string>
   <string name="morphe_player_icon_style_entry_bold">სქელი</string>
   <string name="morphe_player_icon_style_entry_custom">საკუთარი</string>
+  <string name="morphe_tint_player_icons_title">თემის ფერის გამოყენება ფლეერის ხატულებისთვის</string>
+  <string name="morphe_tint_player_icons_summary">ფლეერის ღილაკები იყენებენ თემის ტექსტისა და ხატულის ფერს თეთრის ნაცვლად. ძალიან მუქი ფერები, რომლებიც ვიდეოზე ვერ გამოჩნდება, არ გამოიყენება</string>
   <!-- layout.player.overlay.customPlayerOverlayOpacityPatch -->
   <string name="morphe_player_overlay_opacity_title">პლეიერის ზედაფენის გამჭვირვალობა</string>
   <!-- layout.player.playlistpanel.fullscreenPlaylistPanelPatch -->
@@ -2060,8 +2075,11 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <string name="morphe_ryd_feed_counts_position_entry_1">ნახვების რაოდენობის გვერდით</string>
   <string name="morphe_ryd_feed_counts_position_entry_2">მარჯვნივ, შუაში</string>
   <string name="morphe_ryd_feed_counts_position_entry_3">ზედა მარცხნივ</string>
-  <string name="morphe_ryd_feed_like_count_title">ფიდის მინიატიურის მოწონებების რაოდენობის ჩვენება</string>
-  <string name="morphe_ryd_feed_like_ratio_title">ფიდის მინიატურის მოწონებების პროცენტის ჩვენება</string>
+  <string name="morphe_ryd_feed_likes_title">მინიატურების მოწონებები ლენტაში</string>
+  <string name="morphe_ryd_feed_likes_entry_off">გამორთულია</string>
+  <string name="morphe_ryd_feed_likes_entry_count">მოწონებების რაოდენობა</string>
+  <string name="morphe_ryd_feed_likes_entry_percentage">მოწონების პროცენტი</string>
+  <string name="morphe_ryd_feed_likes_entry_both">მოწონებების რაოდენობა და პროცენტი</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">არ მოწონს</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2183,12 +2201,13 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <string name="morphe_change_start_page_entry_your_videos">თქვენი ვიდეოები</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_hide_status_bar_title">სტატუსის პანელის დამალვა</string>
-  <string name="morphe_hide_status_bar_ai_hint">დამალეთ სისტემური ზოლი ზედა ნაწილში, სადაც განთავსებულია საათი, ელემენტი და შეტყობინებები</string>
-  <string name="morphe_hide_status_bar_summary">მალავს სისტემის სტატუსის პანელს. მისი დროებითი გამოჩენისთვის ჩამოაცურეთ ზედა კიდიდან</string>
+  <string name="morphe_hide_status_bar_mode_ai_hint">დაიმალოს ზედა სისტემური პანელი საათით, ბატარეით და შეტყობინებებით</string>
+  <string name="morphe_hide_status_bar_mode_summary">ზედა კიდიდან ჩამოსწიეთ სტატუსის პანელის მცირე ხნით გამოსაჩენად. მაგიდის რეჟიმი არის მაშინ, როცა მოწყობილობა ნახევრად არის დაკეცილი, ვიდეო ზედა ნახევარზეა, მართვის ელემენტები კი ქვედაზე</string>
+  <string name="morphe_hide_status_bar_mode_entry_never">არასდროს</string>
+  <string name="morphe_hide_status_bar_mode_entry_tabletop">მაგიდის რეჟიმში</string>
+  <string name="morphe_hide_status_bar_mode_entry_always">ყოველთვის</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">დატოვეთ პლეერი ეკრანის ღრუეთის ქვემოთ</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">სტატუსის პანელის დამალვისას, პორტრეტული ვიდეო პლეერი გადაინაცვლებს ეკრანის ღრუეთის ქვემოთ, რის შედეგንም ზედა ნაწილში ცარიელი ზოლი დარჩება. გამორთეთ ეს ფუნქცია, რათა ვიდეომ შეავსოს ეკრანი ღრუეთის უკისკენ</string>
-  <string name="morphe_hide_status_bar_tabletop_title">სტატუსის პანელის დამალვა მაგიდის რეჟიმში</string>
-  <string name="morphe_hide_status_bar_tabletop_summary">მალავს სისტემური სტატუსის პანელს ნახევრად złożილი მოწყობილობის მაგიდის რეჟიმში ვიდეოს ყურებისას, როდესაც ვიდეო განთავსებულია ზედა ნახევარზე, ხოლო აღსრულების მართვის ელემენტები — ქვედა ნახევარზე</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">ჩატვირთვის ეკრანის გრადიენტის ჩართვა</string>
   <string name="morphe_gradient_loading_screen_summary">ჩატვირთვის ეკრანზე ერთფეროვანი ფერის ნაცვლად გრადიენტული ფონი გამოჩნდება</string>
@@ -2321,6 +2340,16 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <string name="morphe_external_browser_summary">ხსნის ბმულებს გარე ბრაუზერში და არა აპლიკაციის შიგნით არსებულ ბრაუზერში</string>
   <!-- misc.links.openSharedLinksPatch -->
   <string name="morphe_open_shared_links_no_link">გაგზავნილ ტექსტში YouTube ბმული არ არის</string>
+  <!-- misc.litho.filter.lithoThreadLimitPatch -->
+  <string name="morphe_disable_litho_thread_limit_title">Litho ნაკადების ლიმიტის გამორთვა</string>
+  <string name="morphe_disable_litho_thread_limit_summary">საშუალებას აძლევს აპს, ერთდროულად მოამზადოს რამდენიმე განლაგების კომპონენტი ერთ-ერთის ნაცვლად, რაც გვერდებს უფრო სწრაფად ჩატვირთავს</string>
+  <string name="morphe_disable_litho_thread_limit_user_dialog_message">"Morphe ზღუდავს Litho-ს, აპის განლაგების რენდერერს, 1 ნაკადამდე განლაგების პრობლემების თავიდანასაცილებლად.
+
+ლიმიტის გამორთვამ შეიძლება გამოიწვიოს:
+• You ჩანართის განყოფილებები, როგორიცაა ისტორია და დასაკრავი სიები, ზოგჯერ უჩინარდება
+• მხოლოდ ზოგიერთ ჩანართში დამალული კომპონენტები ზოგჯერ ჩანს, ან იმალება არასწორ ჩანართში
+
+თუ ამ პრობლემებს შენიშნავთ, გამორთეთ ეს პარამეტრი."</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">RenderNext-ის იძულებითი რენდერინგი</string>
   <string name="morphe_force_rendernext_summary">ხატავს განლაგების კომპონენტებს RenderNext-ით, აპლიკაციის უფრო ახალი რენდერით. Morphe-ით დამალული კომპონენტები კვლავ Litho-თი იხატება</string>
@@ -2552,16 +2581,20 @@ AV1-ით ვიდეოს დაკვრა შესაძლოა იყ
   <string name="morphe_playback_buffer_size_entry_medium">საშუალო</string>
   <string name="morphe_playback_buffer_size_entry_maximum">მაქსიმალური</string>
   <!-- video.codecs.disableVideoCodecsPatch -->
-  <string name="morphe_disable_hdr_video_title">გამორთეთ HDR ვიდეო</string>
-  <string name="morphe_disable_hdr_video_ai_hint">HDR ვიდეოები ზედმეტად კაშკაშაა, ფერგამომცლელია ან ფერები არასწორად ჩანს</string>
-  <string name="morphe_force_hdr_video_title">HDR ვიდეოს იძულება</string>
-  <string name="morphe_force_hdr_video_summary">აიძულებს აპლიკაციას, აღიქვას ეს მოწყობილობა როგორც HDR-ის მხარდამჭერი</string>
-  <string name="morphe_force_hdr_video_user_dialog_message">"გამოიყენეთ ეს, თუ HDR დეკოდირება მუშაობს, მაგრამ YouTube არ გვთავაზობს HDR-ს, მაგალითად, ზოგიერთ HyperOS მოწყობილობაზე, რომლებიც მალავენ HLG-ს.
+  <string name="morphe_hdr_video_title">HDR ვიდეო</string>
+  <string name="morphe_hdr_video_ai_hint">HDR ვიდეოები ზედმეტად კაშკაშა ან გაქრობილია, ან ფერები არასწორად გამოიყურება</string>
+  <string name="morphe_hdr_video_entry_default">ნაგულისხმები</string>
+  <string name="morphe_hdr_video_entry_disable">გამორთვა</string>
+  <string name="morphe_hdr_video_entry_force">იძულება</string>
+  <string name="morphe_hdr_video_user_dialog_message">"გამორთვა
+• ვიდეოები ითამაშებს HDR-ის გარეშე
 
-შეზღუდვები:
-• ფერები შესაძლოა არასწორად გამოჩნდეს, თუ დისპლეის რეალურად არ შეუძლია HDR-ის ჩვენება
-• დაკვრა შესაძლოა ჩაიშალოს, თუ დეკოდერს არ შეუძლია HDR-ის დამუშავება
-• HDR კვლავ დამოკიდებულია ვიდეო ნაკადების იმიტაციის კლიენტზე (spoof)"</string>
+იძულება
+• აპლიკაცია ამ მოწყობილობას HDR-ის მხარდამჭერად მიიჩნევს
+• გამოიყენეთ, თუ HDR დეკოდირება მუშაობს, მაგრამ YouTube HDR-ს არ გთავაზობთ, მაგალითად, ზოგიერთ HyperOS მოწყობილობაზე, რომლებიც HLG-ს მალავენ
+• ფერები შეიძლება არასწორად გამოიყურებოდეს, თუ ეკრანი რეალურად ვერ აჩვენებს HDR-ს
+• დაკვრა შეიძლება ჩაიშალოს, თუ დეკოდერი HDR-ს ვერ ამუშავებს
+• HDR კვლავ დამოკიდებულია იმიტირებული ვიდეო ნაკადების კლიენტზე"</string>
   <string name="morphe_video_codec_title">ვიდეოკოდეკი</string>
   <string name="morphe_video_codec_ai_hint">აირჩიეთ ვიდეოს უფრო მსუბუქი ფორმატი ბატარეის დასაზოგად და გადახურების შესამცირებლად</string>
   <string name="morphe_video_codec_entry_default">ნაგულისხმები</string>
@@ -2664,6 +2697,7 @@ AVC (H.264)
 ავტომატური ჩაწერა სურვილისამებრაა. ის ჩერდება ინკოგნიტო რეჟიმში ან ანგარიშის შეცვლისას"</string>
   <string name="morphe_series_tracker_follow_unavailable">ეპიზოდების ჩატვირთვა ვერ მოხერხდა. თქვენ შეგიძლიათ შეინახოთ ფლეილისტი ჩანიშნულად</string>
   <string name="morphe_series_tracker_followed">გამოწერილი სერიალები</string>
+  <string name="morphe_series_tracker_hide_episode">ამ სერიალის ეპიზოდის დამალვა</string>
   <string name="morphe_series_tracker_hide_watched">ნანახის დამალვა</string>
   <string name="morphe_series_tracker_identity_unavailable">თვალთვალის ჩართვა შეუძლებელია ინკოგნიტო რეჟიმში ან მანამ, სანამ YouTube ჩატვირთავს მიმდინარე ანგარიშის მდგომარეობას. დაბრუნდით მთავარ გვერდზე და სცადეთ ხელახლა. ავტორიზაცია არ არის საჭირო</string>
   <string name="morphe_series_tracker_marked">ეპიზოდები მონიშნულია როგორც ნანახი</string>
@@ -2694,12 +2728,15 @@ AVC (H.264)
   <string name="morphe_series_tracker_recovery_duplicate">ეს ეპიზოდი ახლა ერთზე მეტჯერ ჩანს. აირჩიეთ, რომელიდან გააგრძელოთ</string>
   <string name="morphe_series_tracker_recovery_missing">თქვენი შენახული ეპიზოდი აღარ არის ამ ფლეილისტში. თქვენი შენახული პოზიცია შენარჩუნებულია</string>
   <string name="morphe_series_tracker_removed">სერიალი წაშლილია</string>
+  <string name="morphe_series_tracker_restore_all_episodes">ყველა დამალული ეპიზოდის აღდგენა</string>
+  <string name="morphe_series_tracker_restore_episode">დამალული ეპიზოდის აღდგენა</string>
   <string name="morphe_series_tracker_resume_at">გააგრძელეთ %s-დან</string>
   <string name="morphe_series_tracker_reverse_order">პლეილისტის თანმიმდევრობის შებრუნება</string>
   <string name="morphe_series_tracker_saved_position">შენახული ვიდეო · %s</string>
   <string name="morphe_series_tracker_search_series">სერიალების ძებნა</string>
   <string name="morphe_series_tracker_show_button_title">სერიების თრექერის ღილაკის ჩვენება</string>
   <string name="morphe_series_tracker_show_button_summary">ამატებს პლეერის ღილაკს მიმდევრობისთვის ან მიმდინარე ვიდეოს სერიის გასახსნელად</string>
+  <string name="morphe_series_tracker_show_hidden_episodes">დამალული ეპიზოდების ჩვენება</string>
   <string name="morphe_series_tracker_show_navigation_button_title">სერიების ჩვენება ნავიგაციის პანელში</string>
   <string name="morphe_series_tracker_start_here">დაიწყეთ აქედან</string>
   <string name="morphe_series_tracker_start_saved">დაწყების წერტილი შენახულია</string>

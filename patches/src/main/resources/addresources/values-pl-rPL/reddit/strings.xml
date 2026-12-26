@@ -712,6 +712,20 @@ Second \"item\" text"</string>
   <string name="morphe_app_icon_choose_title">Wybierz ikonę aplikacji</string>
   <string name="morphe_app_icon_default">Domyślna</string>
   <string name="morphe_app_icon_unknown">Nieznana</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">Automatyczne napisy</string>
+  <string name="morphe_auto_captions_summary">Wyświetla napisy na filmach, które ich nie mają. Twój telefon generuje je lokalnie, więc dźwięk nie jest nigdzie wysyłany. Wymaga systemu Android 13 lub nowszego. Reddit prosi o uprawnienie do mikrofonu, ale używany jest wyłącznie dźwięk filmu</string>
+  <string name="morphe_auto_captions_ai_hint">Napisy do filmów, mowa na tekst, oglądanie bez dźwięku, osoby niedosłyszące</string>
+  <string name="morphe_auto_captions_engine_title">Silnik napisów</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">Przycisk CC na filmach</string>
+  <string name="morphe_auto_captions_button_summary">Dotknij CC na filmie, aby ukryć lub pokazać napisy</string>
+  <string name="morphe_auto_captions_button_show">Pokaż napisy</string>
+  <string name="morphe_auto_captions_button_hide">Ukryj napisy</string>
+  <string name="morphe_auto_captions_downloading">Pobieranie modelu napisów…</string>
+  <string name="morphe_auto_captions_nano_unavailable">Gemini Nano nie jest dostępne na tym telefonie. Używanie Androida</string>
+  <string name="morphe_auto_captions_unavailable">Napisy nie są dostępne na tym telefonie</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Wyłącz automatyczne odświeżanie strony głównej</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Powrót do aplikacji po chwili nie przeładowuje już strony głównej i nie przewija jej na górę. Pociągnięcie w dół, aby odświeżyć, nadal działa</string>

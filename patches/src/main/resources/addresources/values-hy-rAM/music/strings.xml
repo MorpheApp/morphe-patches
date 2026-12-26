@@ -142,6 +142,8 @@ Second \"item\" text"</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">Օգտագործել արտաքին ներբեռնիչ «Ներբեռնում» մենյուի համար</string>
   <string name="morphe_external_downloader_menu_summary">Մենյուների «Ներբեռնում» տարբերակը փոխարենը կբացի ձեր արտաքին ներբեռնիչը</string>
+  <string name="morphe_download_force_1080p_title">Պարտադրել 1080p ներբեռնում</string>
+  <string name="morphe_download_force_1080p_summary">Պահպանում է 1080p ներբեռնումները, նույնիսկ եթե YouTube Music-ը ընտրում է ավելի ցածր որակ, եթե այս սարքը կարող է դրանք վերծանել</string>
   <string name="morphe_download_force_4k_summary">Պահպանում է 1440p և 4K ներբեռնումները, նույնիսկ եթե YouTube Music-ը որոշի, որ այս սարքը չի կարող նվագարկել դրանք</string>
   <string name="morphe_music_sync_in_app_downloads_title">Ցուցադրել ներբեռնված երգերը</string>
   <string name="morphe_music_sync_in_app_downloads_summary">Երգերի մենյուներում ներբեռնված երգերի համար ցուցադրվում է \"Ներբեռնված է\", իսկ \"Ներբեռնելը\" հարցնում է ներբեռնված երգը հեռացնելու մասին</string>
@@ -233,10 +235,9 @@ Second \"item\" text"</string>
   <string name="morphe_crossfade_duration_750ms">750 միլիվայրկյան</string>
   <string name="morphe_crossfade_duration_11000ms">11 վայրկյան</string>
   <string name="morphe_crossfade_duration_12000ms">12 վայրկյան</string>
+  <string name="morphe_music_crossfade_when_title">Երբ խառնել (crossfade)</string>
   <string name="morphe_music_crossfade_on_skip_title">Crossfade-ի միացում ձեռքով բաց թողնելիս</string>
-  <string name="morphe_music_crossfade_on_skip_summary">Կիրառում է crossfade էֆեկտը, երբ դուք ձեռքով անցնում եք հաջորդ տրեկին</string>
   <string name="morphe_music_crossfade_on_auto_advance_title">Crossfade-ի միացում ավտոմատ անցման ժամանակ</string>
-  <string name="morphe_music_crossfade_on_auto_advance_summary">Կիրառում է crossfade էֆեկտը, երբ տրեկն ավարտվում է բնական ճանապարհով</string>
   <string name="morphe_music_crossfade_session_control_title">Սեսիայի կառավարում</string>
   <string name="morphe_music_crossfade_session_control_summary">Սեղմեք shuffle կոճակը երկար՝ crossfade-ը դադարեցնելու կամ վերսկսելու համար</string>
   <string name="morphe_music_crossfade_paused_toast">Crossfade-ը դադարեցված է այս սեսիայի համար</string>
@@ -275,6 +276,17 @@ Crossfade-ի դադարեցումը տեսահոլովակը դիտելու հա
   <!-- interaction.casting.castingPatch -->
   <string name="morphe_music_casting_title">Հեռարձակում</string>
   <string name="morphe_music_casting_summary">Cast կոճակը կարող է նաև առանց գովազդների հեռարձակել Cast սարքերին, ինչպես նաև հոսք ուղարկել Sonos և ձեր Wi-Fi ցանցի այլ UPnP բարձրախոսների</string>
+  <string name="morphe_music_casting_upnp_track_change_title">Թրեքի փոփոխություն UPnP խոսնակների վրա</string>
+  <string name="morphe_music_casting_cast_track_change_title">Թրեքի փոփոխություն Cast սարքերի վրա առանց գովազդի</string>
+  <string name="morphe_music_casting_track_change_entry_queue">Նախապես բեռնել հաջորդ թրեքը</string>
+  <string name="morphe_music_casting_track_change_entry_load">Բեռնել հաջորդ թրեքը նախորդից հետո</string>
+  <string name="morphe_music_casting_upnp_track_change_entry_continuous">Վերբեռնել նույն հոսքը յուրաքանչյուր թրեքի համար</string>
+  <string name="morphe_music_casting_cast_track_change_entry_continuous">Նվագարկել մեկ հոսք և ցուցադրել միայն առաջին թրեքը</string>
+  <string name="morphe_music_casting_track_start_correction_title">Բաժանել թրեքների միջև հեռարձակման ժամանակ</string>
+  <string name="morphe_music_casting_track_start_correction_entry_0">Ավտոմատ</string>
+  <string name="morphe_music_casting_track_start_correction_entry_250">0.25 վայրկյան շուտ</string>
+  <string name="morphe_music_casting_track_start_correction_entry_500">0.5 վայրկյան շուտ</string>
+  <string name="morphe_music_casting_track_start_correction_entry_1000">1 վայրկյան շուտ</string>
   <string name="morphe_music_casting_sheet_title">Միացեք սարքին</string>
   <string name="morphe_music_casting_searching">Ձեր Wi-Fi ցանցում բարձրախոսների փնտրում…</string>
   <string name="morphe_music_casting_choose_speaker">Ընտրեք բարձրախոս ձեր Wi-Fi ցանցում</string>
@@ -358,6 +370,12 @@ Crossfade-ի դադարեցումը տեսահոլովակը դիտելու հա
   <string name="morphe_music_playlist_track_tap_action_entry_add_to_queue">Ավելացնել ընտրված տրեկը հերթի մեջ</string>
   <!-- 'Added to queue' should be translated using the same localized wording YouTube Music displays for the toast. -->
   <string name="morphe_music_playlist_track_tap_added_to_queue">Ավելացված է հերթի մեջ</string>
+  <!-- layout.uploaddate.showUploadDatePatch -->
+  <string name="morphe_music_show_upload_date_title">Ցույց տալ տեղադրման ամսաթիվը</string>
+  <string name="morphe_music_upload_date_summary">Ցուցադրվում է կատարողի անունից ներքև՝ նվագարկիչում և երգի ընտրացանկում</string>
+  <string name="morphe_music_upload_date_entry_off">Անջատված</string>
+  <string name="morphe_music_upload_date_entry_relative">Որքան ժամանակ առաջ</string>
+  <string name="morphe_music_upload_date_entry_exact">Ճշգրիտ ամսաթիվ</string>
   <!-- layout.playlisttags.playlistTagsPatch -->
   <string name="morphe_music_playlist_tags_screen_title">Պլեյլիստների թեգեր</string>
   <string name="morphe_music_playlist_tags_screen_summary">Թեգավորեք պլեյլիստները և զտեք Գրադարանը ըստ թեգի</string>
@@ -458,17 +476,18 @@ Crossfade-ի դադարեցումը տեսահոլովակը դիտելու հա
   <string name="morphe_music_light_theme_title">Լուսավոր թեմա</string>
   <string name="morphe_music_theme_colors_summary">Լուսավոր թեմա, հավելվածի ֆոնի, տեքստի և շեշտադրման գույները</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
-  <string name="morphe_music_change_miniplayer_color_title">Փոխել գույնը</string>
-  <string name="morphe_music_change_miniplayer_color_summary">Համապատասխանեցնում է մինի-նվագիչի գույնը լիարժեք էկրանի նվագիչին</string>
+  <string name="morphe_music_miniplayer_color_entry_default">Լռելյայն</string>
+  <string name="morphe_music_miniplayer_color_entry_match_player">Համապատասխանեցնել լիաէկրան նվագարկիչին</string>
   <string name="morphe_music_custom_miniplayer_color_title">Անհատական գույն</string>
-  <string name="morphe_music_custom_miniplayer_color_summary">Օգտագործում է հատուկ գույն՝ ալբոմի շապատի գույների փոխարեն</string>
   <string name="morphe_music_custom_miniplayer_color_value_title">Մինի-նվագիչի գույնը</string>
-  <string name="morphe_music_custom_miniplayer_color_value_summary">Մինի-նվագիչի ֆոնի գույնը</string>
   <string name="morphe_music_change_navigation_bar_color_title">Փոխել նավիգացիոն վահանակի գույնը</string>
   <string name="morphe_music_change_navigation_bar_color_summary">Համապատասխանեցնում է նավիգացիոն վահանակի գույնը լրամասն էկրանի նվագարկիչին</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
   <string name="morphe_music_miniplayer_next_button_title">Ցուցադրել «Հաջորդ» կոճակը</string>
   <string name="morphe_music_miniplayer_previous_button_title">Ցուցադրել «Նախորդ» կոճակը</string>
+  <!-- layout.miniplayer.miniplayerTopProgressBarPatch -->
+  <string name="morphe_music_miniplayer_top_progress_bar_title">Ցույց տալ առաջընթացի գիծը վերևում</string>
+  <string name="morphe_music_miniplayer_top_progress_bar_summary">Ցույց է տալիս մինի նվագարկիչի առաջընթացի գիծը, երբ մինի նվագարկիչը էկրանի վերևում է, օրինակ՝ երբ բաց են երգերի տեքստը կամ հերթի թերթիկը</string>
   <!-- layout.miniplayer.enableForcedMiniplayerPatch -->
   <string name="morphe_music_enable_forced_miniplayer_title">Միացնել հարկադիր մինիպլեյերը</string>
   <string name="morphe_music_enable_forced_miniplayer_summary">Խոչընդոտում է նվագիչի ավտոմատ լիարժեք էկրանի անցումը նոր թրեկի սկզբում</string>
@@ -476,6 +495,10 @@ Crossfade-ի դադարեցումը տեսահոլովակը դիտելու հա
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_title">Միացնել սահեցնելով փակելու հնարավորությունը</string>
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">Թույլ է տալիս փակել մինիպլեյերը՝ այն ներքև սահեցնելով</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
+  <string name="morphe_music_back_opens_home_title">Հետ գնալը բացում է Գլխավորը նախքան հավելվածը փակելը</string>
+  <string name="morphe_music_back_opens_home_summary">Մեկ այլ ներդիրից հետ գնալը բացում է Գլխավոր ներդիրը։ Գլխավոր ներդիրում երկու անգամ հետ գնալը փակում է հավելվածը</string>
+  <string name="morphe_music_back_opens_home_toast">Նորից հետ գնացեք՝ հավելվածը փակելու համար</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">Թաքցնել Գլխավոր էջ կոճակը</string>
   <!-- 'Samples' should be translated using the same localized wording YouTube Music displays for the tab. -->
@@ -491,9 +514,11 @@ Crossfade-ի դադարեցումը տեսահոլովակը դիտելու հա
   <string name="morphe_music_restore_navigation_bar_samples_tab_title">Վերականգնել «Հատվածներ» ներդիրը</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_summary">Վերադարձնում է YouTube Music-ի կողմից հեռացված «Հատվածներ» ներդիրը՝ «Գլխավոր» և «Որոնում» էջերի միջև</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">Վերադարձնում է երաժշտական կարճ հատվածների ներդիրը ստորին տողում</string>
+  <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_title">Ցույց տալ Բաժանորդագրություններ կոճակը</string>
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_summary">Բացում է էջ՝ ձեր բաժանորդագրված կատարողների և ալիքների նոր տեսանյութերով, ալբոմներով և սինգլներով, նորագույնները առաջինը</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">Ցուցադրել «Ներբեռնումներ» կոճակը</string>
-  <string name="morphe_music_show_navigation_bar_settings_button_type_summary">Երբ միացված է, հպումը բացում է Morphe-ի կարգավորումները, իսկ երկար սեղմումը՝ YouTube Music-ի կարգավորումները. անջատեք՝ դրանք փոխելու համար</string>
   <string name="morphe_music_navigation_bar_glass_summary">Ցույց է տալիս նավիգացիայի վահանակը որպես լողացող, կլորացված, կիսաթափանցիկ պատյան</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Ապակե նավիգացիոն վահանակի չափսը և ոճը</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Կարգավորեք ապակե նավիգացիոն վահանակի բարձրությունը, լայնությունը, կոճակների հեռավորությունը, թափանցիկությունը և եզրերի պայծառությունը՝ նախնական դիտման հնարավորությամբ: Էկրանի լայնությանը չհամապատասխանող կոճակները թաքցվում են</string>
@@ -681,6 +706,14 @@ Crossfade-ի դադարեցումը տեսահոլովակը դիտելու հա
   <string name="morphe_music_soundproof_about_summary">"Կատարողների տվյալները ստացվում են SoundProof-Dumps-ից (github.com/NuclearBlox/SoundProof-Dumps), որը ներբեռնվում է օրական մեկ անգամ: Բաց թողնելը նշանակում է, որ ոչինչ չի ուղարկվի ձեր լսած երգերի մասին: SoundProof աղյուսակի բացումը ուղարկում է արտիստի ընթացիկ անունը SoundProof սերվերին՝ թարմ ձայներ ցուցադրելու և քվեարկելու համար: Սերվերը տարբերակում է քվեարկողներին IP հասցեով, ուստի ձեր ձայնը կարող է տարբեր կերպ արտացոլվել մեկ այլ ցանցում:
 
 Տվյալների բազան լիցենզավորված է ODC Open Database License (ODbL)-ով: xoundbyte-ի Soul Over AI-ից վերցված գրառումները լիցենզավորված են CC BY 4.0-ով: Կապված չէ և չի հաստատվել SoundProof-ի կամ Soul Over AI-ի կողմից:"</string>
+  <!-- layout.subscriptions.subscriptionsFeedPatch -->
+  <string name="morphe_music_subscriptions_empty">Ձեր բաժանորդագրված կատարողների և ալիքների նոր տեսանյութերը, ալբոմները և սինգլները հայտնվում են այստեղ</string>
+  <string name="morphe_music_subscriptions_loading">Բեռնվում են ձեր մնացած բաժանորդագրությունները</string>
+  <!-- Filters at the top of the page: everything, only the releases, and only the videos (which has its own string). -->
+  <string name="morphe_music_subscriptions_filter_all">Բոլորը</string>
+  <string name="morphe_music_subscriptions_filter_releases">Ալբոմներ և սինգլներ</string>
+  <!-- 'Go to artist' should be translated using the same localized wording YouTube Music displays for the menu item. -->
+  <string name="morphe_music_subscriptions_go_to_artist">Անցնել կատարողին</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">Անիմացիոն պատկերներ</string>
   <string name="morphe_music_animated_artwork_screen_summary">Ցուցադրել Spotify-ի, Apple Music-ի և Yandex Music-ի անիմացիոն շապատկերները նվագարկիչում</string>
@@ -1027,10 +1060,11 @@ Spotify-ի հաշիվն այս կերպ օգտագործելը չի համապա
   <string name="morphe_music_lyrics_word_anim_character_desc">Լուսավորում է յուրաքանչյուր բառը կամ միավորը միանգամից, երբ սկսվում է դրա ժամանակային նշումը</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">Կարաոկե</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Ընդգծում է միայն ակտիվ բառը և նորից մթնեցնում է նախորդ բառերը</string>
-  <string name="morphe_music_lyrics_spring_scroll_title">Օգտագործել զնբർկող թերթում</string>
-  <string name="morphe_music_lyrics_spring_scroll_summary">Թերթում է երգի տեքստը զնբർկող ֆիզիկայի միջոցով և յուրաքանչյուր տողը մի փոքր տեղաշարժում է նախորդից հետո: Անջատեք՝ դանդաղ սարքերի վրա մարտկոցի ծախսը նվազեցնելու համար</string>
-  <string name="morphe_music_lyrics_relax_scroll_title">Հանգիստ թափառում</string>
-  <string name="morphe_music_lyrics_relax_scroll_summary">Դանդաղեցնում է երգի տեքստի թափառման անիմացիան և ոչ ակտիվ տողերը թողնում է ամբողջական չափսի</string>
+  <string name="morphe_music_lyrics_scroll_animation_title">Ոլորման անիմացիա</string>
+  <string name="morphe_music_lyrics_scroll_animation_summary">Spring-ը յուրաքանչյուր տողը մի փոքր ուշ է շարժում, քան դրան նախորդողը։ Relaxed-ը ավելի դանդաղ է և պահում է ոչ ակտիվ տողերը լրիվ չափով։ Simple-ը խնայում է մարտկոցը ավելի թույլ սարքերում</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_simple">Simple</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_spring">Spring</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Relaxed</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Շատել ոչ ակտիվ տողերը</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">Մեղմորեն շատում է յուրաքանչյուր տող, որը տվյալ պահին չի երգվում, իսկ որքան հեռու է, այնքան ավելի ուժեղ (Android 12 և ավելի ուշ): Android 12-ից առաջ ոչ ակտիվ տողերը մնում են հստակ</string>
   <string name="morphe_music_lyrics_gap_dots_title">Ցույց տալ ինստրումենտալ դադարի կետերը</string>
@@ -1041,10 +1075,11 @@ Spotify-ի հաշիվն այս կերպ օգտագործելը չի համապա
   <string name="morphe_music_lyrics_line_scale_summary">Այն տողերը, որոնք տվյալ պահին չեն երգվում, դարձնում է մի փոքր ավելի փոքր և գունամոռացնում</string>
   <string name="morphe_music_lyrics_split_background_title">Ցուցադրել հետնապլանի վոկալը առանձին</string>
   <string name="morphe_music_lyrics_split_background_summary">Առանձնացնում է հետնապլանի վոկալը և ներդաշնակությունը հիմնական տողից: Փակագծերում գրված հետնապլանի վոկալը, օրինակ՝ \"(Oh) I want you\", տեղափոխում է երգվող տողից դեպի իր սեփական ավելի մգլի տողը</string>
-  <string name="morphe_music_lyrics_hide_played_title">Թաքցնել հնչեցված տեքստերը</string>
-  <string name="morphe_music_lyrics_hide_played_summary">Թաքցնել տեքստի տողերը, որոնք գտնվում են ընթացիկ տողից վերև</string>
-  <string name="morphe_music_lyrics_hide_unplayed_title">Թաքցնել չհնչեցված տեքստերը</string>
-  <string name="morphe_music_lyrics_hide_unplayed_summary">Թաքցնել տեքստի տողերը, որոնք գտնվում են ընթացիկ տողից ներքև</string>
+  <string name="morphe_music_lyrics_hidden_lines_title">Թաքցնել երգի տողերը</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_none">Անջատված</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_played">Նվագարկված տողեր</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_unplayed">Չնվագարկված տողեր</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_both">Նվագարկված և չնվագարկված տողեր</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Անիմացնել դինամիկ ֆոնը</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Շարժել ֆոնը նվագարկման ժամանակ և համաժամեցնել այն երաժշտության հետ, եթե YouTube Music-ը ունի միկրոֆոնի թույլտվություն: Անջատեք՝ անշարժ ֆոնի համար, որն ավելի քիչ է սպառում մարտկոցը</string>
   <string name="morphe_music_lyrics_panel_bg_title">Լիրիկայի ֆոնը</string>
@@ -1292,12 +1327,10 @@ Lyrics-ները տրամադրվում են երրորդ կողմի ծառայո
   <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">Փոխանցում հեռարձակման ժամանակ</string>
   <string name="morphe_music_crossfade_cast_disclaimer_message">Crossfade-ը չի աջակցվում հեռարտայացման ժամանակ: Դուք դեռ կարող եք հեռարտայացնել, և երգերը կփոխվեն առանց crossfade-ի, մինչև դադարեցնեք հեռարտայացումը</string>
   <string name="morphe_music_crossfade_on_seek_title">Crossfade փնտրման ժամանակ</string>
-  <string name="morphe_music_crossfade_on_seek_summary">Փնտրելիս սահունに անցում է կատարում դեպի նոր դիրքը՝ փոխարեն ուղղակի ցատկելու</string>
+  <string name="morphe_music_crossfade_pause_resume_title">Մարել դադարի և շարունակման ժամանակ</string>
   <string name="morphe_music_crossfade_pause_fade_title">Ձայնի մարում դադարեցման ժամանակ</string>
-  <string name="morphe_music_crossfade_pause_fade_summary">Սահուն կերպով իջեցնում է ձայնի մակարդակը դադարեցնելուց առաջ, ներառյալ այն դեպքերը, երբ մեկ այլ հավելված է սկսում ձայնային հեռարձակում</string>
   <string name="morphe_music_crossfade_pause_fade_duration_title">Դադարեցման և վերսկսման մարման տևողությունը</string>
   <string name="morphe_music_crossfade_resume_fade_title">Ձայնի հայտն appearing վերսկսելու ժամանակ</string>
-  <string name="morphe_music_crossfade_resume_fade_summary">Սահուն կերպով բարձրացնում է ձայնի մակարդակը, երբ վերսկսվում է վերարտադրումը դադարեցումից հետո</string>
   <string name="morphe_music_crossfade_seek_duration_title">Փոխանցման տևողությունը</string>
   <string name="morphe_music_crossfade_setup_dialog_message">"Crossfade-ը միաժամանակ նվագում է երկու երգ, ինչը հնարավոր չէ ընթացիկ սթրիմինգի դեպքում: Այն պահանջում է միացնել \"Spoof video streams\"-ը \"TV Simply\" հաճախորդով:
 
@@ -1711,4 +1744,27 @@ Crossfade-ի միացումը փոխում է այս կարգավորումնե�
   <string name="morphe_music_ask_music_save">Պահպանել</string>
   <string name="morphe_music_ask_music_saved">Պահպանվեց %s-ը և պատճենվեց որպես M3U</string>
   <string name="morphe_music_ask_music_replace_message">Փոխարինել %s-ը մեկ այլ երգով</string>
+  <!-- interaction.spectrogram.spectrogramPatch -->
+  <string name="morphe_music_spectrogram_title">Սպեկտրոգրամ</string>
+  <string name="morphe_music_spectrogram_summary">Նվագարկչի վերևի գոտուն ավելացնում է կոճակ, որը ցույց է տալիս երգի կենդանի սպեկտրոգրամը</string>
+  <string name="morphe_music_spectrogram_settings">Կարգավորումներ</string>
+  <string name="morphe_music_spectrogram_now">հիմա</string>
+  <string name="morphe_music_spectrogram_waiting">Նվագարկեք երգ՝ այն այստեղ տեսնելու համար</string>
+  <string name="morphe_music_spectrogram_colors">Գույներ</string>
+  <string name="morphe_music_spectrogram_colors_fire">Կրակ</string>
+  <string name="morphe_music_spectrogram_colors_gray">Մոխրագույն</string>
+  <string name="morphe_music_spectrogram_colors_blue_yellow">Կապույտ-դեղին</string>
+  <string name="morphe_music_spectrogram_spacing">Ձայնային բարձրության տարածություն</string>
+  <string name="morphe_music_spectrogram_spacing_musical">Երաժշտական</string>
+  <string name="morphe_music_spectrogram_spacing_even">Հավասար</string>
+  <string name="morphe_music_spectrogram_quality">Որակ</string>
+  <string name="morphe_music_spectrogram_quality_low">Ցածր</string>
+  <string name="morphe_music_spectrogram_quality_medium">Միջին</string>
+  <string name="morphe_music_spectrogram_quality_high">Բարձր</string>
+  <string name="morphe_music_spectrogram_quality_maximum">Առավելագույն</string>
+  <string name="morphe_music_spectrogram_quiet">Հանգիստ ձայներ՝ %s</string>
+  <string name="morphe_music_spectrogram_quiet_hidden">թաքցված</string>
+  <string name="morphe_music_spectrogram_quiet_normal">սովորական</string>
+  <string name="morphe_music_spectrogram_quiet_boosted">ուժեղացված</string>
+  <string name="morphe_music_spectrogram_sync">Համաժամեցում՝ %s մվ</string>
 </resources>

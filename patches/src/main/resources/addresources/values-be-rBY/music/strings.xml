@@ -142,6 +142,8 @@ Second \"item\" text"</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">Выкарыстоўваць знешні загрузчык для меню \"Спампаваць\"</string>
   <string name="morphe_external_downloader_menu_summary">Пункт \"Спампаваць\" у меню будзе адкрываць ваш знешні загрузчык</string>
+  <string name="morphe_download_force_1080p_title">Прымусовая загрузка ў 1080p</string>
+  <string name="morphe_download_force_1080p_summary">Захоўвае загрузкі ў 1080p нават тады, калі YouTube Music выбірае больш нізкую якасць, калі гэта прылада можа іх дэкадаваць</string>
   <string name="morphe_download_force_4k_summary">Захаваць загрузкі ў 1440p і 4K, нават калі YouTube Music вырашыць, што гэтая прылада не можа іх праграваць</string>
   <string name="morphe_music_sync_in_app_downloads_title">Паказваць загружаныя песні</string>
   <string name="morphe_music_sync_in_app_downloads_summary">У меню песень для загружаных трэкаў паказваецца пункт \"Загружана\", а пункт \"Загрузіць\" прапануе выдаліць загружаную песню</string>
@@ -233,10 +235,9 @@ Second \"item\" text"</string>
   <string name="morphe_crossfade_duration_750ms">750 мілісекунд</string>
   <string name="morphe_crossfade_duration_11000ms">11 секунд</string>
   <string name="morphe_crossfade_duration_12000ms">12 секунд</string>
+  <string name="morphe_music_crossfade_when_title">Когда выконваць плаўны пераход</string>
   <string name="morphe_music_crossfade_on_skip_title">Кросфейд пры ручным пераскоку</string>
-  <string name="morphe_music_crossfade_on_skip_summary">Уключае эфект кросфейду, калі вы пераскакуеце на наступны трэк уручную</string>
   <string name="morphe_music_crossfade_on_auto_advance_title">Кросфейд пры аўтаматычным пераходзе</string>
-  <string name="morphe_music_crossfade_on_auto_advance_summary">Прымяняе эфект кросфейду, калі трэк заканчваецца натуральным чынам</string>
   <string name="morphe_music_crossfade_session_control_title">Кіраванне сесіяй</string>
   <string name="morphe_music_crossfade_session_control_summary">Націсніце і ўтрымайце кнопку перамешавання, каб прыпыніць або ўзнавіць кросфейд</string>
   <string name="morphe_music_crossfade_paused_toast">Кросфейд прыпынены для гэтай сесіі</string>
@@ -275,6 +276,17 @@ Second \"item\" text"</string>
   <!-- interaction.casting.castingPatch -->
   <string name="morphe_music_casting_title">Трансляцыя</string>
   <string name="morphe_music_casting_summary">Кнопка Cast таксама дазваляе перадаваць кантэнт без рэкламы на прылады Cast, а таксама стрыміць на Sonos і іншыя дынамікі UPnP ў вашай сетцы Wi-Fi</string>
+  <string name="morphe_music_casting_upnp_track_change_title">Змена трэка на прыладах UPnP</string>
+  <string name="morphe_music_casting_cast_track_change_title">Змена трэка на Cast-прыладах без рэклам</string>
+  <string name="morphe_music_casting_track_change_entry_queue">Загружаць наступны трэк загадзя</string>
+  <string name="morphe_music_casting_track_change_entry_load">Загружаць наступны трэк пасля папярэдняга</string>
+  <string name="morphe_music_casting_upnp_track_change_entry_continuous">Перазапускаць той жа паток для кожнага трэка</string>
+  <string name="morphe_music_casting_cast_track_change_entry_continuous">Прайграваць адзін паток і паказваць толькі першы трэк</string>
+  <string name="morphe_music_casting_track_start_correction_title">Падзел паміж трэкамі падчас трансляцыі</string>
+  <string name="morphe_music_casting_track_start_correction_entry_0">Аўтаматычна</string>
+  <string name="morphe_music_casting_track_start_correction_entry_250">на 0,25 секунды раней</string>
+  <string name="morphe_music_casting_track_start_correction_entry_500">на 0,5 секунды раней</string>
+  <string name="morphe_music_casting_track_start_correction_entry_1000">на 1 секунду раней</string>
   <string name="morphe_music_casting_sheet_title">Падключыцца да прылады</string>
   <string name="morphe_music_casting_searching">Пошук дынамікаў у вашай сетцы Wi-Fi…</string>
   <string name="morphe_music_casting_choose_speaker">Выберыце дынамік у вашай сетцы Wi-Fi</string>
@@ -358,6 +370,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_playlist_track_tap_action_entry_add_to_queue">Дадаць выбраны трэк у чаргу</string>
   <!-- 'Added to queue' should be translated using the same localized wording YouTube Music displays for the toast. -->
   <string name="morphe_music_playlist_track_tap_added_to_queue">Дададзена ў чаргу</string>
+  <!-- layout.uploaddate.showUploadDatePatch -->
+  <string name="morphe_music_show_upload_date_title">Паказваць дату загрузкі</string>
+  <string name="morphe_music_upload_date_summary">Паказваецца пад выканаўцам, у плэеры і ў меню песні</string>
+  <string name="morphe_music_upload_date_entry_off">Выкл.</string>
+  <string name="morphe_music_upload_date_entry_relative">Колькі часу таму</string>
+  <string name="morphe_music_upload_date_entry_exact">Dокладная дата</string>
   <!-- layout.playlisttags.playlistTagsPatch -->
   <string name="morphe_music_playlist_tags_screen_title">Тэгі плэйлістаў</string>
   <string name="morphe_music_playlist_tags_screen_summary">Адзначайце плэйлісты тэгамі і фільтруйце Бібліятэку па тэгу</string>
@@ -458,17 +476,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_light_theme_title">Святловая тэма</string>
   <string name="morphe_music_theme_colors_summary">Святловая тэма, фон, тэкст і акцэнтныя колеры праграмы</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
-  <string name="morphe_music_change_miniplayer_color_title">Змяніць колер</string>
-  <string name="morphe_music_change_miniplayer_color_summary">Падагнаць колер мініплэера да колеру плэера на ўвесь экран</string>
+  <string name="morphe_music_miniplayer_color_entry_default">Звычайны</string>
+  <string name="morphe_music_miniplayer_color_entry_match_player">Адпавядаць поўнаэкранаму плэеру</string>
   <string name="morphe_music_custom_miniplayer_color_title">Уласны колер</string>
-  <string name="morphe_music_custom_miniplayer_color_summary">Выкарыстоўваецца ўласны колер замест колераў абкладанкі альбома</string>
   <string name="morphe_music_custom_miniplayer_color_value_title">Колер мініплэера</string>
-  <string name="morphe_music_custom_miniplayer_color_value_summary">Колер фона мініплэера</string>
   <string name="morphe_music_change_navigation_bar_color_title">Змяніць колер панэлі навігацыі</string>
   <string name="morphe_music_change_navigation_bar_color_summary">Падагнаць колер панэлі навігацыі пад паўнаэкранны прайгравач</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
   <string name="morphe_music_miniplayer_next_button_title">Паказваць кнопку \"Наступны\"</string>
   <string name="morphe_music_miniplayer_previous_button_title">Паказваць кнопку \"Папярэдні\"</string>
+  <!-- layout.miniplayer.miniplayerTopProgressBarPatch -->
+  <string name="morphe_music_miniplayer_top_progress_bar_title">Паказваць панэль прагрэсу ўверсе</string>
+  <string name="morphe_music_miniplayer_top_progress_bar_summary">Паказвае панэль прагрэсу міні-плэера, калі міні-плэер знаходзіцца ўверсе экрана, напрыклад, калі адкрыты тэксты песень або чарга</string>
   <!-- layout.miniplayer.enableForcedMiniplayerPatch -->
   <string name="morphe_music_enable_forced_miniplayer_title">Уключаць прымусовы мініплэер</string>
   <string name="morphe_music_enable_forced_miniplayer_summary">Забараніць плэеру аўтаматычна разгортвацца на ўвесь экран пры пачатку новага трэка</string>
@@ -476,6 +495,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_title">Уключаць прагортванне для закрыцця</string>
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">Дазваляе закрыць мініплэер, свайпаючы яго ўніз</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
+  <string name="morphe_music_back_opens_home_title">Кнопка «Назад» адкрывае галоўную старонку перад закрыццём праграмы</string>
+  <string name="morphe_music_back_opens_home_summary">Вяртанне з іншай укладкі адкрывае ўкладку «Галоўная». На ўкладцы «Галоўная» двойчы націсніце «Назад», каб закрыць праграму</string>
+  <string name="morphe_music_back_opens_home_toast">Націсніце «Назад» яшчэ раз, каб закрыць праграму</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">Схаваць кнопку \"Галоўная\"</string>
   <!-- 'Samples' should be translated using the same localized wording YouTube Music displays for the tab. -->
@@ -491,9 +514,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_title">Адаптаваць ўкладку \"Узіркі\"</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_summary">Павяртае ўкладку \"Узіркі\", якую YouTube Music выдаліў паміж \"Галоўнай\" і \"Пошукам\"</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">Павяртае ўкладку з кароткімі музычнымі кліпамі ў ніжняй панэлі</string>
+  <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_title">Паказваць кнопку «Падпіскі»</string>
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_summary">Адкрывае старонку з новымі відэа, альбомамі і сінгламі выканаўцаў і канałаў, на якія вы падпісаны, спачатку самыя новыя</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">Паказваць кнопку \"Загрузкі\"</string>
-  <string name="morphe_music_show_navigation_bar_settings_button_type_summary">Калі ўключана, націсканне адкрывае налады Morphe, а доўгае націсканне — налады YouTube Music; адключайце, каб памяняць іх месцамі</string>
   <string name="morphe_music_navigation_bar_glass_summary">Паказвае панэль навігацыі як плаваючую закругленую празрыстую капсулу</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Памер і стыль шклянай панэлі навігацыі</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Рэгулюйце вышыню, шырыню, інтэрвал паміж кнопкамі, празрыстасць і яркасць краю шклянай панэлі навігацыі з папярэднім праглядам. Кнопкі, якія не ўмяшчаюцца ў шырыню экрана, схаваныя</string>
@@ -681,6 +706,14 @@ Second \"item\" text"</string>
   <string name="morphe_music_soundproof_about_summary">"Даныя аб артыстах бяруцца з SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps) і абнаўляюцца раз у дзень. Прапуск не перадае інфармацыі пра тое, што вы слухаеце. Адкрыццё панэлі SoundProof адпраўляе бягучае імя артыста на сервер SoundProof, каб паказаць свежыя голасы і даць магчымасць прагаласаваць. Сервер адрознівае галасуючых па IP-адрасе, таму ваш голас можа паказвацца інакш у іншай сетцы.
 
 База дадзеных ліцэнзіруецца па ліцэнзіі ODC Open Database License (ODbL). Запісы з Soul Over AI ад xoundbyte ліцэнзіруюцца па CC BY 4.0. Не звязана з SoundProof або Soul Over AI і не падтрымліваецца імі."</string>
+  <!-- layout.subscriptions.subscriptionsFeedPatch -->
+  <string name="morphe_music_subscriptions_empty">Новыя відэа, альбомы і сінглы выканаўцаў і канałаў, на якія вы падпісаны, з\'яўляюцца тут</string>
+  <string name="morphe_music_subscriptions_loading">Загрузка астатніх вашых падпісак</string>
+  <!-- Filters at the top of the page: everything, only the releases, and only the videos (which has its own string). -->
+  <string name="morphe_music_subscriptions_filter_all">Усе</string>
+  <string name="morphe_music_subscriptions_filter_releases">Альбомы і сінглы</string>
+  <!-- 'Go to artist' should be translated using the same localized wording YouTube Music displays for the menu item. -->
+  <string name="morphe_music_subscriptions_go_to_artist">Перайсці да выканаўцы</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">Анімаваная обложка</string>
   <string name="morphe_music_animated_artwork_screen_summary">Паказваць анімаваную абложку Spotify, Apple Music і Яндекс Музыкі ў плееры</string>
@@ -1027,10 +1060,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_word_anim_character_desc">Пасвятляе кожнае слова або адзінку адразу па пачатку яго часавай меткі</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">Караоке</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Выдзяляе толькі актыўнае слова і зноў прыглушае папярэднія словы</string>
-  <string name="morphe_music_lyrics_spring_scroll_title">Выкарыстоўваць пружынную пракрутку</string>
-  <string name="morphe_music_lyrics_spring_scroll_summary">Пракручвае тэкст з выкарыстаннем пружыннай фізікі і трохі зсувае кожны радок адносна папярэдняга. Вымкніце гэтую функцыю, каб захаваць зарад батарэі на павольных прыладах</string>
-  <string name="morphe_music_lyrics_relax_scroll_title">Спакойная пракрутка</string>
-  <string name="morphe_music_lyrics_relax_scroll_summary">Запавольвае анімацыю пракруткі тэксту песень і пакідае неактыўныя радкі ў поўны памер</string>
+  <string name="morphe_music_lyrics_scroll_animation_title">Анімацыя прагортвання</string>
+  <string name="morphe_music_lyrics_scroll_animation_summary">Spring рухае кожны радок trochi пасля радка вышэй. Relaxed - павольней, і неактыўныя радкі застаюцца поўнага памеру. Simple эканоміць батарэю на павольных прыладах</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_simple">Simple</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_spring">Spring</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Relaxed</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Размыццё неактыўных радкоў</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">Мякка размывае кожны радок, які ў дадзены момант не спяваецца, чым далей радок, тым больш размыццё (Android 12 і пазнейшыя). Да Android 12 неактыўныя радкі застаюцца выразнамі</string>
   <string name="morphe_music_lyrics_gap_dots_title">Паказваць кропкі інструментальных перабіваў</string>
@@ -1041,10 +1075,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_line_scale_summary">Малюе кожную лінію, якая ў дадзены момант не спявається, трохі меншай, а таксама прыглушае яе</string>
   <string name="morphe_music_lyrics_split_background_title">Паказваць бэк-вакал асобна</string>
   <string name="morphe_music_lyrics_split_background_summary">Аддзяляе бэк-вакал і гармонію ад галоўнай лініі. Пераносіць бэк-вакал, запісаны ў дужках, напрыклад, \"(Oh) I want you\", са спяванай лініі ў асобную прыглушаную лінію</string>
-  <string name="morphe_music_lyrics_hide_played_title">Схаваць прайграныя радкі тэксту</string>
-  <string name="morphe_music_lyrics_hide_played_summary">Схаваць радкі тэксту вышэй за той, які прайграваецца ў дадзены момант</string>
-  <string name="morphe_music_lyrics_hide_unplayed_title">Схаваць непрайграныя радкі тэксту</string>
-  <string name="morphe_music_lyrics_hide_unplayed_summary">Схаваць радкі тэксту ніжэй за бягучы</string>
+  <string name="morphe_music_lyrics_hidden_lines_title">Схаваць радкі тэксту песні</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_none">Выкл.</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_played">Прайгranыя радкі</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_unplayed">Непрайгranыя радкі</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_both">Прайгranыя і непрайгranыя радкі</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Анімацыя дынамічнага фона</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Рухаць фон падчас прайгравання і пульсаваць яго у такт музыцы, калі YouTube Music мае дазвол на выкарыстанне мікрафона. Выключайце для статычнага фона, які выкарыстоўвае менш зарада батарэі</string>
   <string name="morphe_music_lyrics_panel_bg_title">Фон тэксту песні</string>
@@ -1292,12 +1327,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">Кросфейд падчас трансляцыі logarithms</string>
   <string name="morphe_music_crossfade_cast_disclaimer_message">Кросфейд не падтрымліваецца падчас трансляцыі. Вы ўсё яшчэ можаце трансліяваць, і песні будуць змяняцца без кросфейда, пакуль вы не спыніце трансляцыю</string>
   <string name="morphe_music_crossfade_on_seek_title">Кросфейд пры пераматыванні logarithms</string>
-  <string name="morphe_music_crossfade_on_seek_summary">Плаўна пераходзіць да новай пазіцыі пры пераматыванні замест рэзкага скачка</string>
+  <string name="morphe_music_crossfade_pause_resume_title">Згасанне пры паўзе і ўзнаўленні</string>
   <string name="morphe_music_crossfade_pause_fade_title">Заціханьне пры паўсце</string>
-  <string name="morphe_music_crossfade_pause_fade_summary">Плаўна зніжае гучнасць перад паўсце, у тым ліку пры запуску аўдыя ў іншай праграме logarithms</string>
   <string name="morphe_music_crossfade_pause_fade_duration_title">Працягласць заціхання пры паўзе і ўзнаўленні</string>
   <string name="morphe_music_crossfade_resume_fade_title">Паступовае павялічэнне гучнасці пры ўзнаўленні</string>
-  <string name="morphe_music_crossfade_resume_fade_summary">Плаўна павялічвае гучнасць пры ўзнаўленні прайгравання пасля паўзы</string>
   <string name="morphe_music_crossfade_seek_duration_title">Хуткасць кросфейду пры пераматыванні logarithms</string>
   <string name="morphe_music_crossfade_setup_dialog_message">"Кросфейд прайгравае дзве песні адначасова, чаго бягучы стрымінг зрабіць не можа. Для гэтага павінна быць уключана \"Імітацыя відэапатокаў\" з кліентам \"TV Simply\".
 
@@ -1711,4 +1744,27 @@ Second \"item\" text"</string>
   <string name="morphe_music_ask_music_save">Захаваць</string>
   <string name="morphe_music_ask_music_saved">%s захаваны і скапіяваны як M3U</string>
   <string name="morphe_music_ask_music_replace_message">Замяніць %s іншай песняй</string>
+  <!-- interaction.spectrogram.spectrogramPatch -->
+  <string name="morphe_music_spectrogram_title">Спектраграма</string>
+  <string name="morphe_music_spectrogram_summary">Дадае кнопку ў верхнюю панэль плэера, якая паказвае жывую спектраграму песні</string>
+  <string name="morphe_music_spectrogram_settings">Налады</string>
+  <string name="morphe_music_spectrogram_now">зараз</string>
+  <string name="morphe_music_spectrogram_waiting">Прайграйце песню, каб убачыць яе тут</string>
+  <string name="morphe_music_spectrogram_colors">Колеры</string>
+  <string name="morphe_music_spectrogram_colors_fire">Агонь</string>
+  <string name="morphe_music_spectrogram_colors_gray">Шэры</string>
+  <string name="morphe_music_spectrogram_colors_blue_yellow">Сіне-жоўты</string>
+  <string name="morphe_music_spectrogram_spacing">Інтэрвал вышыні тонаў</string>
+  <string name="morphe_music_spectrogram_spacing_musical">Музычны</string>
+  <string name="morphe_music_spectrogram_spacing_even">Раўнамерны</string>
+  <string name="morphe_music_spectrogram_quality">Якасць</string>
+  <string name="morphe_music_spectrogram_quality_low">Нізкая</string>
+  <string name="morphe_music_spectrogram_quality_medium">Сярэдняя</string>
+  <string name="morphe_music_spectrogram_quality_high">Высокая</string>
+  <string name="morphe_music_spectrogram_quality_maximum">Максімальная</string>
+  <string name="morphe_music_spectrogram_quiet">Ціхія гукі: %s</string>
+  <string name="morphe_music_spectrogram_quiet_hidden">схаваныя</string>
+  <string name="morphe_music_spectrogram_quiet_normal">звычайныя</string>
+  <string name="morphe_music_spectrogram_quiet_boosted">узмоцненыя</string>
+  <string name="morphe_music_spectrogram_sync">Сінхранізацыя: %s мс</string>
 </resources>

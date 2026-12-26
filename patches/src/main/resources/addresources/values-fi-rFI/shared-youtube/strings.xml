@@ -258,9 +258,12 @@ Kirjautuaksesi paina alla olevaa Jatka-painiketta"</string>
   <string name="morphe_hide_notification_media_prev_next_summary">Piilottaa Edellinen- ja seuraava-painikkeet mediailmoituksessa, lukitusnäytössä ja kuulokkeiden säätimissä.</string>
   <string name="morphe_disable_notification_media_seekbar_title">Poista kelauspalkki käytöstä</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Estää kelauspalkin vetämisen lukitusnäytössä ja ilmoituspaneelissa.</string>
-  <string name="morphe_seek_notification_media_prev_next_title">Haku edellisen &amp; seuraavan painikkeilla</string>
-  <string name="morphe_seek_notification_media_prev_next_ai_hint">Aseta ilmoitus- ja lukitusnäytön painikkeet kelamaan eteen- ja taaksepäin kappaleiden vaihtamisen sijaan</string>
-  <string name="morphe_seek_notification_media_prev_next_summary">Muuttaa mediatilailmoituksen, lukitusnäytön ja kuulokkeiden ohjaimia hakuun videoiden vaihtamisen sijaan</string>
+  <string name="morphe_notification_media_prev_next_title">Edellinen &amp; Seuraava -painikkeet</string>
+  <string name="morphe_notification_media_prev_next_ai_hint">Ilmoituksen ja lukitusnäytön painikkeet siirtävät eteenpäin ja taaksepäin raidan vaihtamisen sijaan</string>
+  <string name="morphe_notification_media_prev_next_summary">Median ilmoituksen, lukitusnäytön ja kuulokkeiden ohjaimille</string>
+  <string name="morphe_notification_media_prev_next_entry_change_video">Vaihda videoita</string>
+  <string name="morphe_notification_media_prev_next_entry_seek">Kelaus taaksepäin ja eteenpäin</string>
+  <string name="morphe_notification_media_prev_next_entry_hide">Piilota</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Kelauksen pituus</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Sekuntimäärä, jolla kelataan taaksepäin Edellinen-painikkeella</string>
   <string name="morphe_seek_notification_media_fast_forward_length_title">Kelauksen pituus eteenpäin</string>
@@ -502,6 +505,10 @@ Katsomasi videon tunnus lähetetään Return YouTube Dislike -rajapintaan, ja ty
   <string name="morphe_glass_category_title">Lasi</string>
   <string name="morphe_cancel">Peruuta</string>
   <string name="morphe_comments_screen_summary">Valitse, mitkä komponentit näkyvät kommenttiosiossa</string>
+  <string name="morphe_comment_translate_title">Käännä kommentit</string>
+  <string name="morphe_comment_translate_summary">Kääntää kommentit, kun ne ovat näytöllä</string>
+  <string name="morphe_comment_translate_style_title">Käännöstyyli</string>
+  <string name="morphe_comment_translate_style_original_and_translated">Alkuperäinen (käännetty)</string>
   <string name="morphe_copy_code">Kopioi koodi</string>
   <string name="morphe_corner_radius_title">Kulman pyöristys</string>
   <string name="morphe_do_not_show_again">Älä näytä uudelleen</string>
@@ -542,7 +549,9 @@ Katsomasi videon tunnus lähetetään Return YouTube Dislike -rajapintaan, ja ty
   <string name="morphe_private_user_id_title">Yksityinen UserID:si</string>
   <string name="morphe_rename">Nimeä uudelleen</string>
   <string name="morphe_show_settings_button_title">Näytä Asetukset-painike</string>
-  <string name="morphe_show_settings_button_type_title">Asetusten painikkeen toiminto</string>
+  <string name="morphe_settings_button_entry_off">Pois</string>
+  <string name="morphe_settings_button_entry_morphe">Napautus avaa Morphe-asetukset, pitkä painallus avaa sovelluksen asetukset</string>
+  <string name="morphe_settings_button_entry_app">Napautus avaa sovelluksen asetukset, pitkä painallus avaa Morphe-asetukset</string>
   <string name="morphe_show_video_effect_menu_title">Näytä videotehostevalikko</string>
   <string name="morphe_submit">Lähetä</string>
   <string name="morphe_time_adjustment_step_title">Ajan säätöaskel</string>

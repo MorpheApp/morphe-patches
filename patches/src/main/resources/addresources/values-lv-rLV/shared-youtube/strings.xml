@@ -258,9 +258,12 @@ Lai pierakstītos, nospiediet turpmākālīgo pogu \"Turpināt\""</string>
   <string name="morphe_hide_notification_media_prev_next_summary">Slēpj pogas \"Iepriekšējais\" un \"Nākamais\" mediju paziņojumā, bloķēšanas ekrānā un austiņu vadībā</string>
   <string name="morphe_disable_notification_media_seekbar_title">Atslēgt meklēšanas joslu</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Novērš iespēju velkt meklēšanas joslu uz slēgtā ekrāna un paziņojumu panelī</string>
-  <string name="morphe_seek_notification_media_prev_next_title">Meklēt ar pogām \"Iepriekšējais\" &amp; \"Nākamais\"</string>
-  <string name="morphe_seek_notification_media_prev_next_ai_hint">Iestatiet tā, lai paziņojumu un bloķēšanas ekrāna pogas pārlēktu uz priekšu un atpakaļ, nevis mainītu trekus</string>
-  <string name="morphe_seek_notification_media_prev_next_summary">Maina mediju paziņojuma, bloķēšanas ekrāna un austiņu vadības elementus, lai meklētu, nevis mainītu video</string>
+  <string name="morphe_notification_media_prev_next_title">Iepriekšējās un nākamās pogas</string>
+  <string name="morphe_notification_media_prev_next_ai_hint">Padarīt paziņojumu un bloķēšanas ekrāna pogas par pārtīšanu uz priekšu un atpakaļ, nevis celiņu maiņu</string>
+  <string name="morphe_notification_media_prev_next_summary">Multivides paziņojumam, bloķēšanas ekrānam un austiņu vadībai</string>
+  <string name="morphe_notification_media_prev_next_entry_change_video">Mainīt videoklipus</string>
+  <string name="morphe_notification_media_prev_next_entry_seek">Attīt atpakaļ un uz priekšu</string>
+  <string name="morphe_notification_media_prev_next_entry_hide">Paslēpt</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Attīšanas garums</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Sekundes, par cik attīt atpakaļ ar pogu \"Iepriekšējais\"</string>
   <string name="morphe_seek_notification_media_fast_forward_length_title">Pārtīšanas uz priekšu garums</string>
@@ -502,6 +505,10 @@ Video ID, kuru jūs skatāties, tiek nosūtīts Return YouTube Dislike API, bet 
   <string name="morphe_glass_category_title">Stikls</string>
   <string name="morphe_cancel">Atcelt</string>
   <string name="morphe_comments_screen_summary">Izvēlieties, kuras komponentes parādās komentāru sadaļā</string>
+  <string name="morphe_comment_translate_title">Tulkot komentārus</string>
+  <string name="morphe_comment_translate_summary">Tulko komentārus, tiklīdz tie ir redzami ekrānā</string>
+  <string name="morphe_comment_translate_style_title">Tulkošanas stils</string>
+  <string name="morphe_comment_translate_style_original_and_translated">Oriģinālais (tulkotais)</string>
   <string name="morphe_copy_code">Kopēt kodu</string>
   <string name="morphe_corner_radius_title">Stūra rādiuss</string>
   <string name="morphe_do_not_show_again">Nerādīt vairs</string>
@@ -542,7 +549,9 @@ Video ID, kuru jūs skatāties, tiek nosūtīts Return YouTube Dislike API, bet 
   <string name="morphe_private_user_id_title">Jūsu privātais lietotāja ID</string>
   <string name="morphe_rename">Pārdēvēt</string>
   <string name="morphe_show_settings_button_title">Rādīt iestatījumu pogu</string>
-  <string name="morphe_show_settings_button_type_title">Iestatījumu pogas darbība</string>
+  <string name="morphe_settings_button_entry_off">Izslēgts</string>
+  <string name="morphe_settings_button_entry_morphe">Pieskaroties, tiek atvērti Morphe iestatījumi, ilgi turot, tiek atvērti lietotnes iestatījumi</string>
+  <string name="morphe_settings_button_entry_app">Pieskaroties, tiek atvērti lietotnes iestatījumi, ilgi turot, tiek atvērti Morphe iestatījumi</string>
   <string name="morphe_show_video_effect_menu_title">Rādīt video efekta izvēlni</string>
   <string name="morphe_submit">Iesniegt</string>
   <string name="morphe_time_adjustment_step_title">Laika korekcijas solis</string>

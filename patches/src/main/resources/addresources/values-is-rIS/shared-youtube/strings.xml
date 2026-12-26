@@ -258,9 +258,12 @@ Til að skrá þig inn, Ýttu á halda áfram hér að neðan"</string>
   <string name="morphe_hide_notification_media_prev_next_summary">Felur fyrri og næstu hnappa í spilunartilkynningu, á læsiskjá og í heyrnartólstýringum</string>
   <string name="morphe_disable_notification_media_seekbar_title">Slökkva á framvindustiku</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Kemur í veg fyrir að hægt sé að draga framvindustikuna á læsiskjánum og tilkynningaspjaldinu</string>
-  <string name="morphe_seek_notification_media_prev_next_title">Leita með fyrra og næsta hnöppum</string>
-  <string name="morphe_seek_notification_media_prev_next_ai_hint">Gera hnappa í tilkynningum og á læsingarskjá spretta áfram og til baka í stað þess að skipta um lög</string>
-  <string name="morphe_seek_notification_media_prev_next_summary">Breytir stýringum fyrir margmiðlunartilkynningu, læsiskjá og heyrnartól þannig að þær leiti í myndbandinu í stað þess að skipta um myndbönd</string>
+  <string name="morphe_notification_media_prev_next_title">Hnappar fyrri &amp; næsta</string>
+  <string name="morphe_notification_media_prev_next_ai_hint">Láta hnappana í tilkynningunni og á læsiskjánum hoppa áfram og afturábak í stað þess að skipta um lög</string>
+  <string name="morphe_notification_media_prev_next_summary">Fyrir tilkynningu margmiðlunar, læsiskjá og stjórntæki heyrnartóla</string>
+  <string name="morphe_notification_media_prev_next_entry_change_video">Skipta um myndskeið</string>
+  <string name="morphe_notification_media_prev_next_entry_seek">Spóla til baka og áfram</string>
+  <string name="morphe_notification_media_prev_next_entry_hide">Fela</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Skref til baka</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Sekúndur til að spóla til baka með fyrri hnappnum</string>
   <string name="morphe_seek_notification_media_fast_forward_length_title">Skref áfram</string>
@@ -502,6 +505,10 @@ Auðkenni myndbandsins sem þú horfir á er sent til Return YouTube Dislike API
   <string name="morphe_glass_category_title">Gler</string>
   <string name="morphe_cancel">Hætta við</string>
   <string name="morphe_comments_screen_summary">Veldu hvaða hlutar birtast í athugasemdahlutanum</string>
+  <string name="morphe_comment_translate_title">Þýða athugasemdir</string>
+  <string name="morphe_comment_translate_summary">Þýðir athugasemdir þegar þær birtast á skjánum</string>
+  <string name="morphe_comment_translate_style_title">Þýðingarstíll</string>
+  <string name="morphe_comment_translate_style_original_and_translated">Upprunalegt (þýtt)</string>
   <string name="morphe_copy_code">Afrita kóða</string>
   <string name="morphe_corner_radius_title">Rásgeislun horns</string>
   <string name="morphe_do_not_show_again">Ekki sýna aftur</string>
@@ -542,7 +549,9 @@ Auðkenni myndbandsins sem þú horfir á er sent til Return YouTube Dislike API
   <string name="morphe_private_user_id_title">Persónulegt notendaauðkenni þitt</string>
   <string name="morphe_rename">Endurnefna</string>
   <string name="morphe_show_settings_button_title">Sýna Stillingar-hnappinn</string>
-  <string name="morphe_show_settings_button_type_title">Aðgerð stillingarhnapps</string>
+  <string name="morphe_settings_button_entry_off">Slökkt</string>
+  <string name="morphe_settings_button_entry_morphe">Ýtt er á til að opna stillingar Morphe, ýtt lengi opnar stillingar forritsins</string>
+  <string name="morphe_settings_button_entry_app">Ýtt er á til að opna stillingar forritsins, ýtt lengi opnar stillingar Morphe</string>
   <string name="morphe_show_video_effect_menu_title">Sýna valmynd fyrir myndbandaáhrif</string>
   <string name="morphe_submit">Senda</string>
   <string name="morphe_time_adjustment_step_title">Skref tímastillingar</string>

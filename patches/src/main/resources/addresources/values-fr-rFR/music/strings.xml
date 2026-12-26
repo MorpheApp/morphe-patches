@@ -142,6 +142,8 @@ Second \"item\" text"</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">Utiliser le téléchargeur externe pour le menu \'Télécharger\'</string>
   <string name="morphe_external_downloader_menu_summary">L\'option Télécharger des menus ouvre votre téléchargeur externe à la place</string>
+  <string name="morphe_download_force_1080p_title">Forcer le téléchargement en 1080p</string>
+  <string name="morphe_download_force_1080p_summary">Enregistre les téléchargements en 1080p même si YouTube Music sélectionne une qualité inférieure, si cet appareil peut les décoder</string>
   <string name="morphe_download_force_4k_summary">Enregistre les téléchargements en 1440p et 4K même si YouTube Music décide que cet appareil ne peut pas les lire</string>
   <string name="morphe_music_sync_in_app_downloads_title">Afficher les chansons téléchargées</string>
   <string name="morphe_music_sync_in_app_downloads_summary">Les menus des chansons affichent \'Téléchargés\' pour les chansons téléchargées, et \'Télécharger\' pour proposer de supprimer une chanson téléchargée</string>
@@ -233,10 +235,9 @@ Dossier d'exportation : %s"</string>
   <string name="morphe_crossfade_duration_750ms">750 millisecondes</string>
   <string name="morphe_crossfade_duration_11000ms">11 secondes</string>
   <string name="morphe_crossfade_duration_12000ms">12 secondes</string>
+  <string name="morphe_music_crossfade_when_title">Quand activer le fondu enchaîné</string>
   <string name="morphe_music_crossfade_on_skip_title">Fondu enchaîné lors des passages manuels</string>
-  <string name="morphe_music_crossfade_on_skip_summary">Applique l\'effet de fondu enchaîné lorsque vous passez manuellement au morceau suivant</string>
   <string name="morphe_music_crossfade_on_auto_advance_title">Fondu enchaîné lors des passages automatiques</string>
-  <string name="morphe_music_crossfade_on_auto_advance_summary">Applique l\'effet de fondu enchaîné lorsque le morceau se termine naturellement</string>
   <string name="morphe_music_crossfade_session_control_title">Contrôle de session</string>
   <string name="morphe_music_crossfade_session_control_summary">Appuyez longuement sur le bouton \'Lecture aléatoire\' pour activer ou désactiver le fondu enchaîné</string>
   <string name="morphe_music_crossfade_paused_toast">Fondu enchaîné mis en pause pour cette session</string>
@@ -275,6 +276,17 @@ Mettre le fondu enchaîné en pause pour regarder un clip vidéo peut entraîner
   <!-- interaction.casting.castingPatch -->
   <string name="morphe_music_casting_title">Casting</string>
   <string name="morphe_music_casting_summary">Le bouton \'Caster\' permet également de caster sans publicité vers les appareils Cast, ainsi que de diffuser de la musique sur Sonos et d\'autres enceintes UPnP sur votre réseau Wi-Fi</string>
+  <string name="morphe_music_casting_upnp_track_change_title">Changement de morceau sur les enceintes UPnP</string>
+  <string name="morphe_music_casting_cast_track_change_title">Changement de morceau sur les appareils Cast sans publicité</string>
+  <string name="morphe_music_casting_track_change_entry_queue">Précharger le morceau suivant</string>
+  <string name="morphe_music_casting_track_change_entry_load">Charger le morceau suivant après le morceau précédent</string>
+  <string name="morphe_music_casting_upnp_track_change_entry_continuous">Recharger le même flux pour chaque morceau</string>
+  <string name="morphe_music_casting_cast_track_change_entry_continuous">Lire un seul flux et afficher uniquement le premier morceau</string>
+  <string name="morphe_music_casting_track_start_correction_title">Séparer entre les morceaux lors du casting</string>
+  <string name="morphe_music_casting_track_start_correction_entry_0">Automatique</string>
+  <string name="morphe_music_casting_track_start_correction_entry_250">0,25 seconde plus tôt</string>
+  <string name="morphe_music_casting_track_start_correction_entry_500">0,5 seconde plus tôt</string>
+  <string name="morphe_music_casting_track_start_correction_entry_1000">1 seconde plus tôt</string>
   <string name="morphe_music_casting_sheet_title">Se connecter à un appareil</string>
   <string name="morphe_music_casting_searching">Recherche d\'enceintes sur votre réseau Wi-Fi…</string>
   <string name="morphe_music_casting_choose_speaker">Choisir une enceinte sur votre réseau Wi-Fi</string>
@@ -358,6 +370,12 @@ Mettre le fondu enchaîné en pause pour regarder un clip vidéo peut entraîner
   <string name="morphe_music_playlist_track_tap_action_entry_add_to_queue">Ajouter le morceau sélectionné à la file d\'attente</string>
   <!-- 'Added to queue' should be translated using the same localized wording YouTube Music displays for the toast. -->
   <string name="morphe_music_playlist_track_tap_added_to_queue">Ajouté à la file d\'attente</string>
+  <!-- layout.uploaddate.showUploadDatePatch -->
+  <string name="morphe_music_show_upload_date_title">Afficher la date de mise en ligne</string>
+  <string name="morphe_music_upload_date_summary">Affiché sous l\'artiste, dans le lecteur et dans le menu de la chanson</string>
+  <string name="morphe_music_upload_date_entry_off">Désactivée</string>
+  <string name="morphe_music_upload_date_entry_relative">Il y a combien de temps</string>
+  <string name="morphe_music_upload_date_entry_exact">Date exacte</string>
   <!-- layout.playlisttags.playlistTagsPatch -->
   <string name="morphe_music_playlist_tags_screen_title">Tags des playlists</string>
   <string name="morphe_music_playlist_tags_screen_summary">Attribuer des tags aux playlists et filtrer la Bibliothèque par tag</string>
@@ -458,17 +476,18 @@ Mettre le fondu enchaîné en pause pour regarder un clip vidéo peut entraîner
   <string name="morphe_music_light_theme_title">Thème clair</string>
   <string name="morphe_music_theme_colors_summary">Thème clair, couleurs d\'arrière-plan, du texte et d\'accentuation de l\'application</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
-  <string name="morphe_music_change_miniplayer_color_title">Changer la couleur</string>
-  <string name="morphe_music_change_miniplayer_color_summary">Adapte la couleur du mini-lecteur à celle du lecteur en plein écran</string>
+  <string name="morphe_music_miniplayer_color_entry_default">Par défaut</string>
+  <string name="morphe_music_miniplayer_color_entry_match_player">Correspondre au lecteur plein écran</string>
   <string name="morphe_music_custom_miniplayer_color_title">Couleur personnalisée</string>
-  <string name="morphe_music_custom_miniplayer_color_summary">Utilise une couleur personnalisée au lieu des couleurs de la pochette de l\'album</string>
   <string name="morphe_music_custom_miniplayer_color_value_title">Couleur du mini-lecteur</string>
-  <string name="morphe_music_custom_miniplayer_color_value_summary">Couleur d\'arrière-plan du mini-lecteur</string>
   <string name="morphe_music_change_navigation_bar_color_title">Changer la couleur de la barre de navigation</string>
   <string name="morphe_music_change_navigation_bar_color_summary">Adapte la couleur de la barre de navigation à celle du lecteur en plein écran</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
   <string name="morphe_music_miniplayer_next_button_title">Afficher le bouton \'Suivant\'</string>
   <string name="morphe_music_miniplayer_previous_button_title">Afficher le bouton \'Précédent\'</string>
+  <!-- layout.miniplayer.miniplayerTopProgressBarPatch -->
+  <string name="morphe_music_miniplayer_top_progress_bar_title">Afficher la barre de progression en haut</string>
+  <string name="morphe_music_miniplayer_top_progress_bar_summary">Affiche la barre de progression du mini-lecteur lorsque celui-ci se trouve en haut de l\'écran, par ex. lorsque les paroles ou la file d\'attente sont ouvertes</string>
   <!-- layout.miniplayer.enableForcedMiniplayerPatch -->
   <string name="morphe_music_enable_forced_miniplayer_title">Activer le mini-lecteur forcé</string>
   <string name="morphe_music_enable_forced_miniplayer_summary">Empêche le lecteur de passer automatiquement en plein écran lorsqu\'un nouveau morceau commence</string>
@@ -476,6 +495,10 @@ Mettre le fondu enchaîné en pause pour regarder un clip vidéo peut entraîner
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_title">Activer le balayage pour fermer</string>
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">Permet de fermer le mini-lecteur en effectuant un balayage vers le bas dessus</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
+  <string name="morphe_music_back_opens_home_title">Retour ouvre Accueil avant de fermer l\'application</string>
+  <string name="morphe_music_back_opens_home_summary">Revenir depuis un autre onglet ouvre l\'onglet Accueil. Dans l\'onglet Accueil, revenir deux fois ferme l\'application</string>
+  <string name="morphe_music_back_opens_home_toast">Appuyez à nouveau sur Retour pour fermer l\'application</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">Masquer le bouton \'Accueil\'</string>
   <!-- 'Samples' should be translated using the same localized wording YouTube Music displays for the tab. -->
@@ -491,9 +514,11 @@ Mettre le fondu enchaîné en pause pour regarder un clip vidéo peut entraîner
   <string name="morphe_music_restore_navigation_bar_samples_tab_title">Restaurer l\'onglet \'Samples\'</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_summary">Rétablit l\'onglet \'Samples\' que YouTube Music a supprimé, entre \'Accueil\' et \'Rechercher\'</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">Rétablit l\'onglet des courts extraits musicaux dans la barre inférieure</string>
+  <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_title">Afficher le bouton Abonnements</string>
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_summary">Ouvre une page avec les nouvelles vidéos, albums et singles des artistes et chaînes auxquels vous êtes abonné, les plus récents en premier</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">Afficher le bouton \'Téléchargements\'</string>
-  <string name="morphe_music_show_navigation_bar_settings_button_type_summary">Lorsque activée, un appui ouvre les paramètres Morphe et un appui long ouvre les paramètres YouTube Music, désactivez-la pour inverser le comportement</string>
   <string name="morphe_music_navigation_bar_glass_summary">Affiche la barre de navigation sous forme d\'une capsule flottante, arrondie et translucide</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Taille et style de la barre de navigation en verre</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Ajustez la hauteur, la largeur, l\'espacement des boutons, l\'opacité et la luminosité du contour de la barre de navigation en verre, avec un aperçu. Les boutons qui ne tiennent pas dans la largeur de l\'écran sont masqués</string>
@@ -629,9 +654,9 @@ Pour que cela continue de fonctionner lors de la lecture en arrière-plan, régl
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">Nettoyer les métadonnées</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Supprimer les éléments superflus tels que \"Official Video\", \"Remastered\" et \"- Topic\"</string>
   <string name="morphe_discord_rpc_animated_artwork_title">Afficher la pochette animée</string>
-  <string name="morphe_discord_rpc_animated_artwork_summary">"Afficher l'illustration animée du titre si l'option Illustration animée est activée, ou un aperçu animé court si une vidéo est en cours de lecture
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Afficher la pochette animée de la chanson si 'Pochette animée' est activée, ou un court aperçu animé si une vidéo est en cours de lecture
 
-Nécessite une connexion à votre compte Discord"</string>
+Nécessite de se connecter avec son compte Discord"</string>
   <string name="morphe_discord_rpc_show_album_title">Afficher le nom de l\'album</string>
   <string name="morphe_discord_rpc_show_album_summary">Afficher le nom de l\'album avec la pochette</string>
   <string name="morphe_discord_rpc_show_buttons_summary">Afficher un bouton permettant d\'ouvrir le morceau dans YouTube Music</string>
@@ -681,6 +706,14 @@ Nécessite une connexion à votre compte Discord"</string>
   <string name="morphe_music_soundproof_about_summary">"Les données des artistes proviennent de SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps), téléchargées une fois par jour. Le passage des morceaux n'envoie aucune information sur ce que vous écoutez. L'ouverture de la feuille SoundProof envoie le nom de l'artiste en cours d'écoute au serveur SoundProof pour afficher les votes les plus récents et permettre de voter. Le serveur distingue les votants à l'aide de leur adresse IP, donc votre vote peut apparaître différemment sur un autre réseau.
 
 La base de données est sous licence ODC Open Database License (ODbL). Les entrées de Soul Over AI par xoundbyte sont sous licence CC BY 4.0. Non affilié ni approuvé par SoundProof ou Soul Over AI."</string>
+  <!-- layout.subscriptions.subscriptionsFeedPatch -->
+  <string name="morphe_music_subscriptions_empty">Les nouvelles vidéos, albums et singles des artistes et chaînes auxquels vous êtes abonné apparaissent ici</string>
+  <string name="morphe_music_subscriptions_loading">Chargement du reste de vos abonnements</string>
+  <!-- Filters at the top of the page: everything, only the releases, and only the videos (which has its own string). -->
+  <string name="morphe_music_subscriptions_filter_all">Toutes</string>
+  <string name="morphe_music_subscriptions_filter_releases">Albums et singles</string>
+  <!-- 'Go to artist' should be translated using the same localized wording YouTube Music displays for the menu item. -->
+  <string name="morphe_music_subscriptions_go_to_artist">Accéder à l\'artiste</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">Pochettes animées</string>
   <string name="morphe_music_animated_artwork_screen_summary">Afficher les pochettes animées de Spotify, Apple Music et Yandex Music dans le lecteur</string>
@@ -1027,10 +1060,11 @@ Cookies nécessaires : SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_word_anim_character_desc">Illumine chaque mot ou unité instantanément dès le début de son horodatage</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaoké</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Met en évidence uniquement le mot actif et atténue à nouveau les mots précédents</string>
-  <string name="morphe_music_lyrics_spring_scroll_title">Utiliser le défilement à ressort</string>
-  <string name="morphe_music_lyrics_spring_scroll_summary">Fait défiler les paroles avec une physique de ressort, en déplaçant chaque ligne légèrement après celle qui la précède. Désactivez cette option pour économiser la batterie sur les appareils plus lents</string>
-  <string name="morphe_music_lyrics_relax_scroll_title">Défilement fluide</string>
-  <string name="morphe_music_lyrics_relax_scroll_summary">Ralentit l\'animation de défilement des paroles et conserve la taille normale des lignes inactives</string>
+  <string name="morphe_music_lyrics_scroll_animation_title">Animation de défilement</string>
+  <string name="morphe_music_lyrics_scroll_animation_summary">Ressort décale chaque ligne légèrement après celle du dessus. Détendu est plus lent et garde les lignes inactives à taille normale. Simple économise la batterie sur les appareils plus lents</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_simple">Simple</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_spring">Ressort</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Détendu</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Flouter les lignes inactives</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">Floute légèrement chaque ligne qui n\'est pas chantée, de plus en plus intensément à mesure qu\'elle s\'éloigne (Android 12 et versions ultérieures). Avant Android 12, les lignes inactives restent nettes</string>
   <string name="morphe_music_lyrics_gap_dots_title">Afficher les points de pause instrumentale</string>
@@ -1041,10 +1075,11 @@ Cookies nécessaires : SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_line_scale_summary">Affiche chaque ligne qui n\'est pas en cours de chant dans une taille légèrement plus petite, en plus de l\'atténuer</string>
   <string name="morphe_music_lyrics_split_background_title">Afficher les chœurs séparément</string>
   <string name="morphe_music_lyrics_split_background_summary">Sépare les chœurs et l\'harmonie de la ligne principale. Déplace un chœur écrit entre parenthèses, comme \'(Oh) I want you\', hors de la ligne chantée vers une ligne atténuée dédiée</string>
-  <string name="morphe_music_lyrics_hide_played_title">Masquer les paroles déjà lues</string>
-  <string name="morphe_music_lyrics_hide_played_summary">Masquer les lignes de paroles au-dessus de la ligne en cours de lecture</string>
-  <string name="morphe_music_lyrics_hide_unplayed_title">Masquer les paroles non lues</string>
-  <string name="morphe_music_lyrics_hide_unplayed_summary">Masquer les lignes de paroles au-dessous de la ligne en cours de lecture</string>
+  <string name="morphe_music_lyrics_hidden_lines_title">Masquer les lignes des paroles</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_none">Désactivée</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_played">Lignes lues</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_unplayed">Lignes non lues</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_both">Lignes lues et non lues</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Animer l\'arrière-plan dynamique</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Déplacer l\'arrière-plan pendant la lecture, et le faire vibrer au rythme de la musique si YouTube Music dispose de l\'autorisation d\'accès au microphone. Désactivez pour conserver un arrière-plan fixe qui consomme moins de batterie</string>
   <string name="morphe_music_lyrics_panel_bg_title">Arrière-plan des paroles</string>
@@ -1292,12 +1327,10 @@ Les paroles proviennent de services tiers qui ne sont ni affiliés, ni sponsoris
   <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">Fondu enchaîné pendant le casting</string>
   <string name="morphe_music_crossfade_cast_disclaimer_message">Le fondu enchaîné n\'est pas pris en charge pendant le casting. Vous pouvez toujours caster, et les chansons s\'enchaîneront sans fondu enchaîné jusqu\'à ce que vous arrêtiez le casting</string>
   <string name="morphe_music_crossfade_on_seek_title">Fondu enchaîné lors de la navigation</string>
-  <string name="morphe_music_crossfade_on_seek_summary">Effectue un fondu vers la nouvelle position lors de la navigation, au lieu de sauter directement à celle-ci</string>
+  <string name="morphe_music_crossfade_pause_resume_title">Fondu en pause et reprise</string>
   <string name="morphe_music_crossfade_pause_fade_title">Fondu à la mise en pause</string>
-  <string name="morphe_music_crossfade_pause_fade_summary">Diminue progressivement le volume avant la mise en pause, y compris lorsqu\'une autre application commence à lire de l\'audio</string>
   <string name="morphe_music_crossfade_pause_fade_duration_title">Durée du fondu lors de la mise en pause et de la reprise</string>
   <string name="morphe_music_crossfade_resume_fade_title">Fondu à la reprise</string>
-  <string name="morphe_music_crossfade_resume_fade_summary">Augmente progressivement le volume lorsque la lecture reprend après une pause</string>
   <string name="morphe_music_crossfade_seek_duration_title">Durée du fondu enchaîné lors de la navigation</string>
   <string name="morphe_music_crossfade_setup_dialog_message">"Le fondu enchaîné lit deux chansons simultanément, ce que le streaming actuel ne permet pas. Il nécessite que 'Falsifier les flux vidéo' soit activée avec le client 'TV Simply'.
 
@@ -1711,4 +1744,27 @@ Stockage
   <string name="morphe_music_ask_music_save">Enregistrer</string>
   <string name="morphe_music_ask_music_saved">%s enregistrée et copiée au format M3U</string>
   <string name="morphe_music_ask_music_replace_message">Remplacer %s par une autre chanson</string>
+  <!-- interaction.spectrogram.spectrogramPatch -->
+  <string name="morphe_music_spectrogram_title">Spectrogramme</string>
+  <string name="morphe_music_spectrogram_summary">Ajoute un bouton dans la barre supérieure du lecteur qui affiche un spectrogramme en temps réel de la chanson</string>
+  <string name="morphe_music_spectrogram_settings">Paramètres</string>
+  <string name="morphe_music_spectrogram_now">maintenant</string>
+  <string name="morphe_music_spectrogram_waiting">Lancez une chanson pour la voir apparaître ici</string>
+  <string name="morphe_music_spectrogram_colors">Couleurs</string>
+  <string name="morphe_music_spectrogram_colors_fire">Feu</string>
+  <string name="morphe_music_spectrogram_colors_gray">Gris</string>
+  <string name="morphe_music_spectrogram_colors_blue_yellow">Bleu-jaune</string>
+  <string name="morphe_music_spectrogram_spacing">Espacement des hauteurs tonales</string>
+  <string name="morphe_music_spectrogram_spacing_musical">Musical</string>
+  <string name="morphe_music_spectrogram_spacing_even">Égal</string>
+  <string name="morphe_music_spectrogram_quality">Qualité</string>
+  <string name="morphe_music_spectrogram_quality_low">Faible</string>
+  <string name="morphe_music_spectrogram_quality_medium">Moyenne</string>
+  <string name="morphe_music_spectrogram_quality_high">Élevée</string>
+  <string name="morphe_music_spectrogram_quality_maximum">Max</string>
+  <string name="morphe_music_spectrogram_quiet">Sons faibles : %s</string>
+  <string name="morphe_music_spectrogram_quiet_hidden">masqué</string>
+  <string name="morphe_music_spectrogram_quiet_normal">normal</string>
+  <string name="morphe_music_spectrogram_quiet_boosted">amplifié</string>
+  <string name="morphe_music_spectrogram_sync">Synchro : %s ms</string>
 </resources>

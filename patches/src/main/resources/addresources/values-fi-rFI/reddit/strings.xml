@@ -712,6 +712,20 @@ Tätä ei voi kytkeä pois päältä sovelluksessa. Vain sovelluksen tietojen ty
   <string name="morphe_app_icon_choose_title">Valitse sovelluskuvake</string>
   <string name="morphe_app_icon_default">Oletus</string>
   <string name="morphe_app_icon_unknown">Tuntematon</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">Automaattiset tekstitykset</string>
+  <string name="morphe_auto_captions_summary">Näyttää tekstitykset videoissa, joissa niitä ei ole. Puhelimesi luo ne, joten ääntä ei lähetetä minnekään. Vaatii Androidin version 13 tai uudemman. Reddit pyytää mikrofonin käyttöoikeutta, mutta videon ääntä käytetään vain</string>
+  <string name="morphe_auto_captions_ai_hint">Videoiden tekstitykset, puheen tunnistus tekstiksi, katsominen ilman ääntä, kuulovamma</string>
+  <string name="morphe_auto_captions_engine_title">Tekstitysmoottori</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">CC-painike videoissa</string>
+  <string name="morphe_auto_captions_button_summary">Piilota tai näytä tekstitykset napauttamalla videon CC-painiketta</string>
+  <string name="morphe_auto_captions_button_show">Näytä tekstitykset</string>
+  <string name="morphe_auto_captions_button_hide">Piilota tekstitykset</string>
+  <string name="morphe_auto_captions_downloading">Ladataan tekstitysmallia…</string>
+  <string name="morphe_auto_captions_nano_unavailable">Gemini Nano ei ole käytettävissä tässä puhelimessa. Käytetään Androidia</string>
+  <string name="morphe_auto_captions_unavailable">Tekstitykset eivät ole käytettävissä tässä puhelimessa</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Poista kotisyötteen automaattinen päivitys</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Sovellukseen palaaminen hetken kuluttua ei enää lataa kotisyötettä uudelleen eikä siirrä sitä alkuun. Vedä päivittääkseen toimii edelleen</string>

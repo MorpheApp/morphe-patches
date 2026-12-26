@@ -142,6 +142,8 @@ Second \"item\" text"</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">Kasuta allalaadimismenüü jaoks välist allalaadimisprogrammi</string>
   <string name="morphe_external_downloader_menu_summary">Menüüde valik Laadi alla avab selle asemel sinu välise allalaadimisprogrammi</string>
+  <string name="morphe_download_force_1080p_title">Sunni 1080p allalaadimine</string>
+  <string name="morphe_download_force_1080p_summary">Salvestab 1080p allalaadimised isegi siis, kui YouTube Music valib madalama kvaliteedi, kui see seade suudab neid dekodeerida</string>
   <string name="morphe_download_force_4k_summary">Salvestab 1440p ja 4K allalaadistusi, isegi kui YouTube Music otsustab, et see seade ei saa neid esitada</string>
   <string name="morphe_music_sync_in_app_downloads_title">Kuva allalaaditud laulud</string>
   <string name="morphe_music_sync_in_app_downloads_summary">Laulude menüüdes kuvatakse allalaaditud lugude puhul teade Allalaaditud ja Allalaadimine küsib, kas allalaaditud lugu eemaldada</string>
@@ -233,10 +235,9 @@ Ekspordikaust: %s"</string>
   <string name="morphe_crossfade_duration_750ms">750 millisekundit</string>
   <string name="morphe_crossfade_duration_11000ms">11 sekundit</string>
   <string name="morphe_crossfade_duration_12000ms">12 sekundit</string>
+  <string name="morphe_music_crossfade_when_title">Millal ristuda</string>
   <string name="morphe_music_crossfade_on_skip_title">Üleminekuefekt käsitsi vahele jätmisel</string>
-  <string name="morphe_music_crossfade_on_skip_summary">Rakendab sujuva ülemineku efekti, kui liigud käsitsi järgmisele palale</string>
   <string name="morphe_music_crossfade_on_auto_advance_title">Automaatsel üleminekul sujuv üleminek</string>
-  <string name="morphe_music_crossfade_on_auto_advance_summary">Rakendab sujuva ülemineku efekti, kui lugu lõpeb loomulikul viisil</string>
   <string name="morphe_music_crossfade_session_control_title">Seansi juhtimine</string>
   <string name="morphe_music_crossfade_session_control_summary">Vajuta ja hoia all segamisnuppu, et sujuva ülemineku peatada või jätkata</string>
   <string name="morphe_music_crossfade_paused_toast">Selle seansi ajaks on sujuv üleminek peatatud</string>
@@ -275,6 +276,17 @@ Kui peatad sujuva ülemineku muusikavideo vaatamiseks, võib video jääda musta
   <!-- interaction.casting.castingPatch -->
   <string name="morphe_music_casting_title">Streaming</string>
   <string name="morphe_music_casting_summary">Nupp Cast võimaldab ülekannet teha ka ilma reklaamideta Cast-seadmetesse ning voimeda Sonosile ja teisidele UPnP-kõlaritele teie Wi-Fi võrgus</string>
+  <string name="morphe_music_casting_upnp_track_change_title">Lugude vahetus UPnP kõlaritel</string>
+  <string name="morphe_music_casting_cast_track_change_title">Lugude vahetus Cast-seadmetel ilma reklaamideta</string>
+  <string name="morphe_music_casting_track_change_entry_queue">Järgmise loo eellaadimine</string>
+  <string name="morphe_music_casting_track_change_entry_load">Järgmise loo laadimine pärast eelmist lugu</string>
+  <string name="morphe_music_casting_upnp_track_change_entry_continuous">Sama voogu laaditakse uuesti iga loo jaoks</string>
+  <string name="morphe_music_casting_cast_track_change_entry_continuous">Esita üks voog ja näita ainult esimest lugu</string>
+  <string name="morphe_music_casting_track_start_correction_title">Jaga lugude vahel edastamise ajal</string>
+  <string name="morphe_music_casting_track_start_correction_entry_0">Automaatne</string>
+  <string name="morphe_music_casting_track_start_correction_entry_250">0,25 sekundit varem</string>
+  <string name="morphe_music_casting_track_start_correction_entry_500">0,5 sekundit varem</string>
+  <string name="morphe_music_casting_track_start_correction_entry_1000">1 sekund varem</string>
   <string name="morphe_music_casting_sheet_title">Ühenda seadmega</string>
   <string name="morphe_music_casting_searching">Otsitakse kõlareid teie Wi-Fi võrgust…</string>
   <string name="morphe_music_casting_choose_speaker">Valige kõlar oma Wi-Fi võrgust</string>
@@ -358,6 +370,12 @@ Kui peatad sujuva ülemineku muusikavideo vaatamiseks, võib video jääda musta
   <string name="morphe_music_playlist_track_tap_action_entry_add_to_queue">Lisa valitud loo järjekorda</string>
   <!-- 'Added to queue' should be translated using the same localized wording YouTube Music displays for the toast. -->
   <string name="morphe_music_playlist_track_tap_added_to_queue">Lisatud järjekorda</string>
+  <!-- layout.uploaddate.showUploadDatePatch -->
+  <string name="morphe_music_show_upload_date_title">Kuva üleslaadimise kuupäev</string>
+  <string name="morphe_music_upload_date_summary">Kuvatakse artisti all, mängijas ja laulu menüüs</string>
+  <string name="morphe_music_upload_date_entry_off">Väljas</string>
+  <string name="morphe_music_upload_date_entry_relative">Kui kaua aega tagasi</string>
+  <string name="morphe_music_upload_date_entry_exact">Täpne kuupäev</string>
   <!-- layout.playlisttags.playlistTagsPatch -->
   <string name="morphe_music_playlist_tags_screen_title">Esitusloendi märgid</string>
   <string name="morphe_music_playlist_tags_screen_summary">Märkistage esitusloendeid ja filtreerige raamatukogu märgi järgi</string>
@@ -458,17 +476,18 @@ Kui peatad sujuva ülemineku muusikavideo vaatamiseks, võib video jääda musta
   <string name="morphe_music_light_theme_title">Hela teema</string>
   <string name="morphe_music_theme_colors_summary">Hela teema, rakenduse taust, tekst ja aktsendvärvid</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
-  <string name="morphe_music_change_miniplayer_color_title">Muuda värvi</string>
-  <string name="morphe_music_change_miniplayer_color_summary">Ühtlustab minipleieri värvi täisekraanipleieriga</string>
+  <string name="morphe_music_miniplayer_color_entry_default">Vaikimisi</string>
+  <string name="morphe_music_miniplayer_color_entry_match_player">Sobita täisekraani mängijaga</string>
   <string name="morphe_music_custom_miniplayer_color_title">Kohandatud värv</string>
-  <string name="morphe_music_custom_miniplayer_color_summary">Kasutab albumikunsti värvide asemel kohandatud värvi</string>
   <string name="morphe_music_custom_miniplayer_color_value_title">Minipleieri värv</string>
-  <string name="morphe_music_custom_miniplayer_color_value_summary">Minipleieri taustavärv</string>
   <string name="morphe_music_change_navigation_bar_color_title">Muuda navigeerimisriba värvi</string>
   <string name="morphe_music_change_navigation_bar_color_summary">Ühtlustab navigeerimisriba värvi täisekraanipleieriga</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
   <string name="morphe_music_miniplayer_next_button_title">Kuva nupp Järgmine</string>
   <string name="morphe_music_miniplayer_previous_button_title">Kuva nupp Eelmine</string>
+  <!-- layout.miniplayer.miniplayerTopProgressBarPatch -->
+  <string name="morphe_music_miniplayer_top_progress_bar_title">Kuva edenemisriba üleval</string>
+  <string name="morphe_music_miniplayer_top_progress_bar_summary">Kuvab minimeeritud mängija edenemisriba, kui minimeeritud mängija on ekraani ülaosas, näiteks kui on avatud sõnad või järjekorra leht</string>
   <!-- layout.miniplayer.enableForcedMiniplayerPatch -->
   <string name="morphe_music_enable_forced_miniplayer_title">Luba minipleieri sundimine</string>
   <string name="morphe_music_enable_forced_miniplayer_summary">Takistab pleieril uue loo alguses automaatselt täisekraanile laienemast</string>
@@ -476,6 +495,10 @@ Kui peatad sujuva ülemineku muusikavideo vaatamiseks, võib video jääda musta
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_title">Luba sulgemine viipega</string>
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">Võimaldab minipleierit sulgeda, libistades sellel allapoole</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
+  <string name="morphe_music_back_opens_home_title">Tagasi avab avalehe enne rakenduse sulgemist</string>
+  <string name="morphe_music_back_opens_home_summary">Teisest vahelehest tagasi liikumine avab avalehe vahelehe. Avalehel sulgeb kaks korda tagasi liikumine rakenduse</string>
+  <string name="morphe_music_back_opens_home_toast">Rakenduse sulgemiseks vajuta uuesti tagasi</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">Peida avalehnupp</string>
   <!-- 'Samples' should be translated using the same localized wording YouTube Music displays for the tab. -->
@@ -491,9 +514,11 @@ Kui peatad sujuva ülemineku muusikavideo vaatamiseks, võib video jääda musta
   <string name="morphe_music_restore_navigation_bar_samples_tab_title">Taasta sakk \"Proovid\"</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_summary">Too tagasi sakke \"Proovid\", mille YouTube Music eemaldas Avalehe ja Otsingu vahelt</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">Too allriba lühikeste muusikaklippide sakke tagasi</string>
+  <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_title">Kuva nupp Tellimused</string>
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_summary">Avab lehe, kus on tellitud artistide ja kanalite uued videod, albumid ja singlid, uusimad enne</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">Kuva allalaadimisnupp</string>
-  <string name="morphe_music_show_navigation_bar_settings_button_type_summary">Kui see on sisse lülitatud, avab lühike puudutus Morphe seaded ja pikk vajutus YouTube Musici seaded. Funktsioonide vastupidiseks muutmiseks lülita see välja</string>
   <string name="morphe_music_navigation_bar_glass_summary">Kuvab navigeerimisiriba kui hõljuval, ümarate nurkadega poolläbipaatva kapslina</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Klaasise navigeerimisriba suurus ja stiil</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Reguleerige klaasise navigeerimisriba kõrgust, laialgust, nuppude vahemaad, läbipaistvust ja serva heledust koos eelvaatega. Nupud, mis ei mahu ekraani laialgusse, on peidetud</string>
@@ -628,8 +653,8 @@ Et see töötaks ka taustal esituse ajal, määrake YouTube Musicu akukasutus se
   <string name="morphe_discord_rpc_hide_when_paused_summary">Eemalda lug profiilist, kui esitus on peatatud</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">Korrasta metaandmed</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Eemalda üleliigne info nagu \"Official Video\", \"Remastered\" ja \"- Topic\"</string>
-  <string name="morphe_discord_rpc_animated_artwork_title">Näita animeeritud kunstiteost</string>
-  <string name="morphe_discord_rpc_animated_artwork_summary">"Näita laulu animeeritud kunstiteost, kui animeeritud kunstiteos on sisse lülitatud, või lühikest animeeritud eelvaadet, kui mängitakse videot
+  <string name="morphe_discord_rpc_animated_artwork_title">Kuva animeeritud kunstiteost</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Kuva laulu animeeritud kunstiteost, kui animeeritud kunstiteos on sisse lülitatud, või lühikest animeeritud eelvaadet, kui esitatakse videot
 
 Nõuab sisselogimist oma Discordi kontoga"</string>
   <string name="morphe_discord_rpc_show_album_title">Kuva albumi nimi</string>
@@ -681,6 +706,14 @@ Nõuab sisselogimist oma Discordi kontoga"</string>
   <string name="morphe_music_soundproof_about_summary">"Artistide andmed pärinevad SoundProof-Dumpsist (github.com/NuclearBlox/SoundProof-Dumps) ja neid laaditakse alla kord päevas. Loo vahelejätmisel ei saadeta mingit teavet selle kohta, mida parasjagu kuulad. SoundProofi tabeli avamisel saadetakse praeguse artisti nimi SoundProofi serverisse, et kuvada värskeid hääli ja võimaldada hääletamist. Server eristab hääletajaid IP-aadressi alusel, mistõttu võib sinu hääl teises võrgus teistmoodi kajastuda.
 
 Andmebaas on litsentseeritud ODC Open Database License (ODbL) järgi. xoundbyte'i Soul Over AI kirjekandmed on litsentseeritud CC BY 4.0 järgi. Mitte seotud SoundProofi või Soul Over AI-ga ega nende poolt heaks kiidetud."</string>
+  <!-- layout.subscriptions.subscriptionsFeedPatch -->
+  <string name="morphe_music_subscriptions_empty">Siin kuvatakse tellitud artistide ja kanalite uued videod, albumid ja singlid</string>
+  <string name="morphe_music_subscriptions_loading">Ülejäänud tellimuste laadimine</string>
+  <!-- Filters at the top of the page: everything, only the releases, and only the videos (which has its own string). -->
+  <string name="morphe_music_subscriptions_filter_all">Kõik</string>
+  <string name="morphe_music_subscriptions_filter_releases">Albumid ja singlid</string>
+  <!-- 'Go to artist' should be translated using the same localized wording YouTube Music displays for the menu item. -->
+  <string name="morphe_music_subscriptions_go_to_artist">Mine artisti juurde</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">Animeeritud albumikunst</string>
   <string name="morphe_music_animated_artwork_screen_summary">Kuva Spotify, Apple Music ja Yandex Musici animeeritud albumikunst pleieris</string>
@@ -1028,10 +1061,11 @@ Nõutavad küpsised: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_word_anim_character_desc">Valgustab iga sõna või üksuse korraga, kui selle aegamärk algab</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Esiletõstab ainult aktiivset sõna ja hämardab varem olnud sõnad uuesti</string>
-  <string name="morphe_music_lyrics_spring_scroll_title">Kasuta vedru-kerimist</string>
-  <string name="morphe_music_lyrics_spring_scroll_summary">Kerib laulusõnadi vedrufüüsika abil ja liigutab iga rea veidi üle eelmise rea. Lülita välja, et säästa aegsemate seadmete akut</string>
-  <string name="morphe_music_lyrics_relax_scroll_title">Sujuv kerimine</string>
-  <string name="morphe_music_lyrics_relax_scroll_summary">Aeglustab lüürika kerimise animatsiooni ja hoiab passiivsed read algses suuruses</string>
+  <string name="morphe_music_lyrics_scroll_animation_title">Kerimise animatsioon</string>
+  <string name="morphe_music_lyrics_scroll_animation_summary">Spring liigutab iga rida veidi pärast seda, mis on sellest üleval. Relaxed on aeglasem ja hoiab mitteaktiivsed read täissuuruses. Simple säästab akut aeglasematel seadmetel</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_simple">Lihtne</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_spring">Spring</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Relaxed</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Hägusta passiivseid ride</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">Hägustab pehmetilt kõiki read, mida parasjagu ei laulda, ning mida kaugemal on, hägustus tugevam (Android 12 ja uuem). Enne Androidit 12 jäävad mitteaktiivsed read teravaks</string>
   <string name="morphe_music_lyrics_gap_dots_title">Näita instrumentaalset vaheosa punkte</string>
@@ -1042,10 +1076,11 @@ Nõutavad küpsised: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_line_scale_summary">Joonistab hetkel mittelauldavad read veidi väiksemalt ning muudab need ka tumedamaks</string>
   <string name="morphe_music_lyrics_split_background_title">Kuva taustahääled eraldi</string>
   <string name="morphe_music_lyrics_split_background_summary">Eraldab taustahääled ja harmoonia peavokaalist. Liigutab sulgudes oleva taustahääle, näiteks \"(Oh) I want you\", lauldavalt realt eraldi, tuhmimale reale</string>
-  <string name="morphe_music_lyrics_hide_played_title">Peida esitatud laulusõnad</string>
-  <string name="morphe_music_lyrics_hide_played_summary">Peida laulusõnade read, mis jäävad parajasti esitatavast reast ülespoole</string>
-  <string name="morphe_music_lyrics_hide_unplayed_title">Peida esitamata laulusõnad</string>
-  <string name="morphe_music_lyrics_hide_unplayed_summary">Peida laulusõnade read, mis jäävad parajasti esitatavast reast allapoole</string>
+  <string name="morphe_music_lyrics_hidden_lines_title">Peida laulusõnade read</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_none">Väljas</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_played">Esitatud read</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_unplayed">Esitamata read</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_both">Esitatud ja esitamata read</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Animeeri dünaamiline taust</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Liiguta tausta esitamise ajal ja pane see muusikaga koos pulseerima, eeldusel, et YouTube Musicul on luba mikrofonile ligi pääseda. Lülita see välja, kui soovid staatilist tausta, mis tarbib vähem akut</string>
   <string name="morphe_music_lyrics_panel_bg_title">Laulusõnade taust</string>
@@ -1293,12 +1328,10 @@ Laulutekstid pärinevad kolmandate osapoolte teenustest, mis ei ole Morphega seo
   <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">Sujuv üleminek ülekande ajal</string>
   <string name="morphe_music_crossfade_cast_disclaimer_message">Üleminekute suvistamist ei toetata ekraanile edastamise ajal. Saad edastamist siiski jätkata ning laulud vahelduvad ilma suvistamiseta kuni edastamise lõpuni</string>
   <string name="morphe_music_crossfade_on_seek_title">Sujuv üleminek otsingul</string>
-  <string name="morphe_music_crossfade_on_seek_summary">Sujuv üleminek uuele asendile otsingul, selle asemel et hüpata</string>
+  <string name="morphe_music_crossfade_pause_resume_title">Hääbu pausil ja jätkamisel</string>
   <string name="morphe_music_crossfade_pause_fade_title">Hivestamine peatmisel</string>
-  <string name="morphe_music_crossfade_pause_fade_summary">Alandab helitugevust sujuvalt enne peatamist, sealhulgas juhul, kui teine rakendus hakkab heli esitama</string>
   <string name="morphe_music_crossfade_pause_fade_duration_title">Peatamise ja jätkamise hiivamise kestus</string>
   <string name="morphe_music_crossfade_resume_fade_title">Tõustmine jätkamisel</string>
-  <string name="morphe_music_crossfade_resume_fade_summary">Tõstab helitugevust sujuvalt, kui esitus pärast peatamist jätkub</string>
   <string name="morphe_music_crossfade_seek_duration_title">Otsingu ülemineku kestus</string>
   <string name="morphe_music_crossfade_setup_dialog_message">"Ristuv üleminek mängib kahte lugust korraga, mida praegune striiming ei suuda. Selle jaoks peab olema funktsioon \"Spoof video streams\" sisse lülitatud kliendiga \"TV Simply\".
 
@@ -1712,4 +1745,27 @@ Salvestusruum
   <string name="morphe_music_ask_music_save">Salvesta</string>
   <string name="morphe_music_ask_music_saved">Salvestatud %s ja kopeeritud M3U failiks</string>
   <string name="morphe_music_ask_music_replace_message">Asenda %s teise lauluga</string>
+  <!-- interaction.spectrogram.spectrogramPatch -->
+  <string name="morphe_music_spectrogram_title">Spektrogramm</string>
+  <string name="morphe_music_spectrogram_summary">Lisab mängija ülaribale nupu, mis kuvab laulu reaalajas spektrogrammi</string>
+  <string name="morphe_music_spectrogram_settings">Seaded</string>
+  <string name="morphe_music_spectrogram_now">praegu</string>
+  <string name="morphe_music_spectrogram_waiting">Esita laul, et seda siin näha</string>
+  <string name="morphe_music_spectrogram_colors">Värvid</string>
+  <string name="morphe_music_spectrogram_colors_fire">Tuli</string>
+  <string name="morphe_music_spectrogram_colors_gray">Hall</string>
+  <string name="morphe_music_spectrogram_colors_blue_yellow">Sinine-kollane</string>
+  <string name="morphe_music_spectrogram_spacing">Helikõrguse vahe</string>
+  <string name="morphe_music_spectrogram_spacing_musical">Muusikaline</string>
+  <string name="morphe_music_spectrogram_spacing_even">Ühtlane</string>
+  <string name="morphe_music_spectrogram_quality">Kvaliteet</string>
+  <string name="morphe_music_spectrogram_quality_low">Madal</string>
+  <string name="morphe_music_spectrogram_quality_medium">Keskmine</string>
+  <string name="morphe_music_spectrogram_quality_high">Kõrge</string>
+  <string name="morphe_music_spectrogram_quality_maximum">Maksimaalne</string>
+  <string name="morphe_music_spectrogram_quiet">Vaiksed helid: %s</string>
+  <string name="morphe_music_spectrogram_quiet_hidden">peidetud</string>
+  <string name="morphe_music_spectrogram_quiet_normal">tavaline</string>
+  <string name="morphe_music_spectrogram_quiet_boosted">võimendatud</string>
+  <string name="morphe_music_spectrogram_sync">Sünkroonimine: %s ms</string>
 </resources>

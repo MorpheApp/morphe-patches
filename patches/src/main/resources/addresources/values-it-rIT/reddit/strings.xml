@@ -712,6 +712,20 @@ Questa opzione non può essere disattivata dall'app. Solo la cancellazione dei d
   <string name="morphe_app_icon_choose_title">Scegli l\'icona dell\'app</string>
   <string name="morphe_app_icon_default">Predefinita</string>
   <string name="morphe_app_icon_unknown">Sconosciuto</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">Sottotitoli automatici</string>
+  <string name="morphe_auto_captions_summary">Mostra i sottotitoli sui video che ne sono privi. Il telefono li genera, quindi l\'audio non viene inviato a nessuno. Richiede Android 13 o versione successiva. Reddit chiede l\'autorizzazione al microfono, ma viene usato solo l\'audio del video</string>
+  <string name="morphe_auto_captions_ai_hint">Sottotitoli per video, da voce a testo, guarda senza audio, ipoacusia</string>
+  <string name="morphe_auto_captions_engine_title">Motore dei sottotitoli</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">Pulsante CC sui video</string>
+  <string name="morphe_auto_captions_button_summary">Tocca CC su un video per nascondere o mostrare i sottotitoli</string>
+  <string name="morphe_auto_captions_button_show">Mostra sottotitoli</string>
+  <string name="morphe_auto_captions_button_hide">Nascondi sottotitoli</string>
+  <string name="morphe_auto_captions_downloading">Download del modello di sottotitoli in corso…</string>
+  <string name="morphe_auto_captions_nano_unavailable">Gemini Nano non è disponibile su questo telefono. Viene usato Android</string>
+  <string name="morphe_auto_captions_unavailable">I sottotitoli non sono disponibili su questo telefono</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Disabilita l\'aggiornamento automatico del feed home</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Ritornando all\'app dopo un po\' di tempo, il feed home non verrà più ricaricato e spostato all\'inizio. L\'aggiornamento tramite trascinamento continua a funzionare</string>

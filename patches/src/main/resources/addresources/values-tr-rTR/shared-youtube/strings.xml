@@ -257,9 +257,12 @@ Oturum açmak için aşağıdan devam'a basın"</string>
   <string name="morphe_hide_notification_media_prev_next_summary">Medya bildirimi, kilit ekranı ve kulaklık kontrollerindeki Önceki ve Sonraki butonlarını gizler</string>
   <string name="morphe_disable_notification_media_seekbar_title">Sardırma çubuğunu devre dışı bırak</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Bildirim paneli ve kilit ekranındaki sardırma çubuğunu sürüklemeyi engeller</string>
-  <string name="morphe_seek_notification_media_prev_next_title">Önceki &amp; Sonraki düğmeleriyle sardırma</string>
-  <string name="morphe_seek_notification_media_prev_next_ai_hint">Bildirim ve kilit ekranı düğmelerinin parçaları değiştirmek yerine ileri ve geri sarmasını sağlar</string>
-  <string name="morphe_seek_notification_media_prev_next_summary">Medya bildirimi, kilit ekranı ve kulaklık kontrollerinin videoları değiştirmek yerine sardırma yapmasını sağlar</string>
+  <string name="morphe_notification_media_prev_next_title">Önceki &amp; Sonraki düğmeleri</string>
+  <string name="morphe_notification_media_prev_next_ai_hint">Bildirim ve kilit ekranı düğmelerinin parçaları değiştirmek yerine ileri ve geri atlamasını sağlayın</string>
+  <string name="morphe_notification_media_prev_next_summary">Medya bildirimi, kilit ekranı ve kulaklık denetimleri için</string>
+  <string name="morphe_notification_media_prev_next_entry_change_video">Videoları değiştir</string>
+  <string name="morphe_notification_media_prev_next_entry_seek">Geri sarma ve ileri sarma</string>
+  <string name="morphe_notification_media_prev_next_entry_hide">Gizle</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Geri sarma süresi</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Önceki düğmesiyle geri sarılacak saniye sayısı</string>
   <string name="morphe_seek_notification_media_fast_forward_length_title">İleri sarma süresi</string>
@@ -501,6 +504,10 @@ Daha sonra bu özellik kapatılırsa, arayüz hatalarını önlemek için uygula
   <string name="morphe_glass_category_title">Cam</string>
   <string name="morphe_cancel">İptal</string>
   <string name="morphe_comments_screen_summary">Yorumlar bölümünde hangi bileşenlerin görüneceğini seçin</string>
+  <string name="morphe_comment_translate_title">Yorumları çevir</string>
+  <string name="morphe_comment_translate_summary">Yorumlar ekranda göründüğünde çevirir</string>
+  <string name="morphe_comment_translate_style_title">Çeviri stili</string>
+  <string name="morphe_comment_translate_style_original_and_translated">Orijinal (çevrilmiş)</string>
   <string name="morphe_copy_code">Kodu kopyala</string>
   <string name="morphe_corner_radius_title">Köşe yarıçapı</string>
   <string name="morphe_do_not_show_again">Bir daha gösterme</string>
@@ -541,7 +548,9 @@ Daha sonra bu özellik kapatılırsa, arayüz hatalarını önlemek için uygula
   <string name="morphe_private_user_id_title">Özel kullanıcı kimliğiniz</string>
   <string name="morphe_rename">Yeniden adlandır</string>
   <string name="morphe_show_settings_button_title">Ayarlar düğmesini göster</string>
-  <string name="morphe_show_settings_button_type_title">Ayarlar düğmesi işlevi</string>
+  <string name="morphe_settings_button_entry_off">Kapalı</string>
+  <string name="morphe_settings_button_entry_morphe">Dokunmak Morphe ayarlarını açar, uzun basmak uygulama ayarlarını açar</string>
+  <string name="morphe_settings_button_entry_app">Dokunmak uygulama ayarlarını açar, uzun basmak Morphe ayarlarını açar</string>
   <string name="morphe_show_video_effect_menu_title">Video efekti menüsünü göster</string>
   <string name="morphe_submit">Gönder</string>
   <string name="morphe_time_adjustment_step_title">Zaman ayarlama adımı</string>

@@ -258,9 +258,12 @@ Aby się zalogować, naciśnij \"Kontynuuj\" poniżej"</string>
   <string name="morphe_hide_notification_media_prev_next_summary">Ukrywa przyciski Poprzedni i Następny w powiadomieniu o multimediach, na ekranie blokady i w sterowaniu słuchawkami</string>
   <string name="morphe_disable_notification_media_seekbar_title">Wyłącz pasek postępu</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Zapobiega przeciąganiu paska postępu na ekranie blokady i w panelu powiadomień</string>
-  <string name="morphe_seek_notification_media_prev_next_title">Przewijaj przyciskami Poprzedni i Następny</string>
-  <string name="morphe_seek_notification_media_prev_next_ai_hint">Spraw, aby przyciski w powiadomieniach i na ekranie blokady przewijały do przodu i do tyłu, zamiast zmieniać utwory</string>
-  <string name="morphe_seek_notification_media_prev_next_summary">Zmienia działanie przycisków w powiadomieniu multimedialnym, na ekranie blokady oraz na słuchawkach na przewijanie zamiast przełączania filmów</string>
+  <string name="morphe_notification_media_prev_next_title">Przyciski Poprzedni &amp; Następny</string>
+  <string name="morphe_notification_media_prev_next_ai_hint">Spraw, aby przyciski w powiadomieniach i na ekranie blokady przewijały do przodu i do tyłu, zamiast zmieniać utwory</string>
+  <string name="morphe_notification_media_prev_next_summary">Dotyczy powiadomienia o multimediach, ekranu blokady i sterowania słuchawkami</string>
+  <string name="morphe_notification_media_prev_next_entry_change_video">Zmiana filmów</string>
+  <string name="morphe_notification_media_prev_next_entry_seek">Przewijanie do tyłu i do przodu</string>
+  <string name="morphe_notification_media_prev_next_entry_hide">Ukryj</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Czas przewijania do tyłu</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Liczba sekund przewijania do tyłu przyciskiem Poprzedni</string>
   <string name="morphe_seek_notification_media_fast_forward_length_title">Czas przewijania do przodu</string>
@@ -502,6 +505,10 @@ Identyfikator oglądanego filmu jest wysyłany do API Return YouTube Dislike, a 
   <string name="morphe_glass_category_title">Szkło</string>
   <string name="morphe_cancel">Anuluj</string>
   <string name="morphe_comments_screen_summary">Zdecyduj, które elementy będą wyświetlane w sekcji komentarzy</string>
+  <string name="morphe_comment_translate_title">Tłumacz komentarze</string>
+  <string name="morphe_comment_translate_summary">Tłumaczy komentarze, gdy pojawią się na ekranie</string>
+  <string name="morphe_comment_translate_style_title">Styl tłumaczenia</string>
+  <string name="morphe_comment_translate_style_original_and_translated">Oryginał (tłumaczenie)</string>
   <string name="morphe_copy_code">Skopiuj kod</string>
   <string name="morphe_corner_radius_title">Promień zaokrąglenia rogów</string>
   <string name="morphe_do_not_show_again">Nie pokazuj ponownie</string>
@@ -542,7 +549,9 @@ Identyfikator oglądanego filmu jest wysyłany do API Return YouTube Dislike, a 
   <string name="morphe_private_user_id_title">Twój prywatny identyfikator użytkownika</string>
   <string name="morphe_rename">Zmień nazwę</string>
   <string name="morphe_show_settings_button_title">Pokaż przycisk Ustawienia</string>
-  <string name="morphe_show_settings_button_type_title">Działanie przycisku Ustawienia</string>
+  <string name="morphe_settings_button_entry_off">Wyłączono</string>
+  <string name="morphe_settings_button_entry_morphe">Dotknięcie otwiera ustawienia Morphe, długie naciśnięcie otwiera ustawienia aplikacji</string>
+  <string name="morphe_settings_button_entry_app">Dotknięcie otwiera ustawienia aplikacji, długie naciśnięcie otwiera ustawienia Morphe</string>
   <string name="morphe_show_video_effect_menu_title">Pokaż menu \"Efekt filmu\"</string>
   <string name="morphe_submit">Wyślij</string>
   <string name="morphe_time_adjustment_step_title">Krok regulacji czasu</string>

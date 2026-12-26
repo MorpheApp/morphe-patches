@@ -142,6 +142,8 @@ Second \"item\" text"</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">다운로드 메뉴에 외부 다운로더 사용하기</string>
   <string name="morphe_external_downloader_menu_summary">메뉴에서 다운로드 옵션을 탭하면 외부 다운로더를 실행합니다</string>
+  <string name="morphe_download_force_1080p_title">1080p 다운로드 강제</string>
+  <string name="morphe_download_force_1080p_summary">이 기기에서 디코딩할 수 있는 경우, YouTube Music이 더 낮은 품질을 선택하더라도 1080p 다운로드를 저장합니다</string>
   <string name="morphe_download_force_4k_summary">YouTube Music이 이 기기에서 재생할 수 없다고 판단하더라도 1440p 및 4K 다운로드를 저장합니다</string>
   <string name="morphe_music_sync_in_app_downloads_title">다운로드한 노래 표시하기</string>
   <string name="morphe_music_sync_in_app_downloads_summary">노래 메뉴에서 다운로드한 노래는 \'다운로드됨\'으로 표시되며, \'다운로드\'를 선택하면 다운로드한 노래를 삭제할지 묻습니다</string>
@@ -233,10 +235,9 @@ Second \"item\" text"</string>
   <string name="morphe_crossfade_duration_750ms">750 밀리초</string>
   <string name="morphe_crossfade_duration_11000ms">11 초</string>
   <string name="morphe_crossfade_duration_12000ms">12 초</string>
+  <string name="morphe_music_crossfade_when_title">크로스페이드 시점</string>
   <string name="morphe_music_crossfade_on_skip_title">수동 트랙 넘김 시 크로스페이드</string>
-  <string name="morphe_music_crossfade_on_skip_summary">다음 트랙으로 수동으로 넘길 경우에 크로스페이드 효과를 적용합니다</string>
   <string name="morphe_music_crossfade_on_auto_advance_title">자동 트랙 넘김 시 크로스페이드</string>
-  <string name="morphe_music_crossfade_on_auto_advance_summary">트랙이 자연스럽게 종료될 경우에 크로스페이드 효과를 적용합니다</string>
   <string name="morphe_music_crossfade_session_control_title">세션 제어</string>
   <string name="morphe_music_crossfade_session_control_summary">셔플 버튼을 길게 탭하여 크로스페이드를 일시 중지하거나 다시 실행할 수 있습니다</string>
   <string name="morphe_music_crossfade_paused_toast">이 세션에서 크로스페이드를 일시 중지하였습니다</string>
@@ -275,6 +276,17 @@ Second \"item\" text"</string>
   <!-- interaction.casting.castingPatch -->
   <string name="morphe_music_casting_title">캐스팅</string>
   <string name="morphe_music_casting_summary">Cast 버튼을 사용하여 Cast 기기로 광고 없이 전송하거나, Wi-Fi 네트워크의 Sonos 및 기타 UPnP 스피커로 스트리밍할 수도 있습니다</string>
+  <string name="morphe_music_casting_upnp_track_change_title">UPnP 스피커에서 트랙 변경</string>
+  <string name="morphe_music_casting_cast_track_change_title">광고 없이 Cast 기기에서 트랙 변경</string>
+  <string name="morphe_music_casting_track_change_entry_queue">다음 트랙 미리 불러오기</string>
+  <string name="morphe_music_casting_track_change_entry_load">이전 트랙 후 다음 트랙 불러오기</string>
+  <string name="morphe_music_casting_upnp_track_change_entry_continuous">각 트랙에 대해 동일한 스트림 다시 불러오기</string>
+  <string name="morphe_music_casting_cast_track_change_entry_continuous">하나의 스트림을 재생하고 첫 번째 트랙만 표시</string>
+  <string name="morphe_music_casting_track_start_correction_title">캐스팅 중 트랙 간 분할</string>
+  <string name="morphe_music_casting_track_start_correction_entry_0">자동</string>
+  <string name="morphe_music_casting_track_start_correction_entry_250">0.25 초 전</string>
+  <string name="morphe_music_casting_track_start_correction_entry_500">0.5 초 전</string>
+  <string name="morphe_music_casting_track_start_correction_entry_1000">1 초 전</string>
   <string name="morphe_music_casting_sheet_title">기기에 연결</string>
   <string name="morphe_music_casting_searching">Wi-Fi 네트워크에서 스피커를 찾는 중…</string>
   <string name="morphe_music_casting_choose_speaker">Wi-Fi 네트워크에서 스피커를 선택하십시오</string>
@@ -358,6 +370,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_playlist_track_tap_action_entry_add_to_queue">선택한 트랙을 현재 재생목록에 추가</string>
   <!-- 'Added to queue' should be translated using the same localized wording YouTube Music displays for the toast. -->
   <string name="morphe_music_playlist_track_tap_added_to_queue">대기열에 추가되었습니다</string>
+  <!-- layout.uploaddate.showUploadDatePatch -->
+  <string name="morphe_music_show_upload_date_title">업로드 날짜 표시</string>
+  <string name="morphe_music_upload_date_summary">아티스트 아래, 플레이어와 곡 메뉴에 표시됩니다</string>
+  <string name="morphe_music_upload_date_entry_off">사용 안함</string>
+  <string name="morphe_music_upload_date_entry_relative">얼마 전</string>
+  <string name="morphe_music_upload_date_entry_exact">정확한 날짜</string>
   <!-- layout.playlisttags.playlistTagsPatch -->
   <string name="morphe_music_playlist_tags_screen_title">재생목록 태그</string>
   <string name="morphe_music_playlist_tags_screen_summary">재생목록에 태그를 지정하고 태그별로 라이브러리를 필터링하세요</string>
@@ -458,17 +476,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_light_theme_title">라이트 테마</string>
   <string name="morphe_music_theme_colors_summary">앱의 라이트 테마, 배경, 텍스트 및 강조 색상</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
-  <string name="morphe_music_change_miniplayer_color_title">색상 변경</string>
-  <string name="morphe_music_change_miniplayer_color_summary">미니 플레이어 색상을 전체 화면 플레이어와 일치하도록 변경합니다</string>
+  <string name="morphe_music_miniplayer_color_entry_default">기본값</string>
+  <string name="morphe_music_miniplayer_color_entry_match_player">전체 화면 플레이어와 일치</string>
   <string name="morphe_music_custom_miniplayer_color_title">사용자 정의 색상</string>
-  <string name="morphe_music_custom_miniplayer_color_summary">앨범 아트 색상 대신 사용자 지정 색상을 사용합니다</string>
   <string name="morphe_music_custom_miniplayer_color_value_title">미니 플레이어 색상</string>
-  <string name="morphe_music_custom_miniplayer_color_value_summary">미니 플레이어의 배경 색상</string>
   <string name="morphe_music_change_navigation_bar_color_title">하단바 색상 변경하기</string>
   <string name="morphe_music_change_navigation_bar_color_summary">하단바 색상을 전체 화면 플레이어와 일치하도록 변경합니다</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
   <string name="morphe_music_miniplayer_next_button_title">다음 버튼 표시하기</string>
   <string name="morphe_music_miniplayer_previous_button_title">이전 버튼 표시하기</string>
+  <!-- layout.miniplayer.miniplayerTopProgressBarPatch -->
+  <string name="morphe_music_miniplayer_top_progress_bar_title">상단에 진행 표시줄 표시</string>
+  <string name="morphe_music_miniplayer_top_progress_bar_summary">가사나 현재 재생목록 시트가 열려 있을 때처럼 미니플레이어가 화면 상단에 있을 경우에 미니플레이어 진행 표시줄을 표시합니다.</string>
   <!-- layout.miniplayer.enableForcedMiniplayerPatch -->
   <string name="morphe_music_enable_forced_miniplayer_title">강제된 미니 플레이어 활성화하기</string>
   <string name="morphe_music_enable_forced_miniplayer_summary">새 트랙이 시작될 때 플레이어가 자동으로 전체 화면으로 펼쳐지는 것을 방지합니다</string>
@@ -476,6 +495,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_title">스와이프 제스처로 미니 플레이어 닫기</string>
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">아래로 스와이프하여 미니 플레이어를 닫을 수 있습니다</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
+  <string name="morphe_music_back_opens_home_title">앱을 닫기 전에 뒤로 가기로 홈 열기</string>
+  <string name="morphe_music_back_opens_home_summary">다른 탭에서 뒤로 가면 홈 탭이 열립니다. 홈 탭에서 뒤로 가기를 두 번 누르면 앱이 닫힙니다</string>
+  <string name="morphe_music_back_opens_home_toast">앱을 닫으려면 한 번 더 뒤로 가기를 누르세요</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">홈 버튼 숨기기</string>
   <!-- 'Samples' should be translated using the same localized wording YouTube Music displays for the tab. -->
@@ -491,9 +514,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_title">샘플 탭 복구</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_summary">YouTube Music에서 삭제한 홈과 검색 사이의 샘플 탭을 다시 가져옵니다</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">하단 바에 짧은 음악 클립 탭을 다시 가져옵니다</string>
+  <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_title">구독 버튼 표시</string>
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_summary">구독한 아티스트 및 채널의 새 동영상, 앨범, 싱글을 최신순으로 보여주는 페이지를 엽니다</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">오프라인 저장 버튼 표시</string>
-  <string name="morphe_music_show_navigation_bar_settings_button_type_summary">활성화하면 버튼을 탭했을 경우에 Morphe 설정이 열리고, 길게 탭했을 경우에 YouTube Music 설정이 열립니다. 비활성화하면 작업이 반대로 바뀝니다</string>
   <string name="morphe_music_navigation_bar_glass_summary">탐색 바를 플로팅 형태의 둥글고 반투명한 캡슐 모양으로 표시합니다</string>
   <string name="morphe_music_navigation_bar_glass_size_title">글래스 내비게이션 바 크기 및 스타일</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">글래스 내비게이션 바의 높이, 너비, 버튼 간격, 불투명도 및 테두리 밝기를 미리보기와 함께 조정합니다. 화면 너비에 맞지 않는 버튼은 숨겨짐</string>
@@ -530,7 +555,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_miniplayer_glass_spinning_artwork_title">회전하는 아트워크</string>
   <string name="morphe_music_miniplayer_glass_spinning_artwork_summary">글래스 미니 플레이어의 아트워크를 둥글게 만들고, 곡이 재생되는 동안 레코드처럼 회전시킴</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_title">진행 표시줄 숨기기</string>
-  <string name="morphe_music_miniplayer_glass_hide_progress_bar_summary">글래스 미니 플레이어 하단의 진행 표시줄을 숨김</string>
+  <string name="morphe_music_miniplayer_glass_hide_progress_bar_summary">글래스 미니 플레이어 하단에서 진행 표시줄을 숨깁니다</string>
   <!-- Labels of the preview, shown before the navigation bar was seen. Use the same localized wording YouTube Music displays for the tabs. -->
   <string name="morphe_music_navigation_bar_glass_preview_home">홈</string>
   <string name="morphe_music_navigation_bar_glass_preview_samples">샘플</string>
@@ -681,6 +706,14 @@ Discord 계정으로 로그인해야 합니다"</string>
   <string name="morphe_music_soundproof_about_summary">"아티스트 데이터는 하루에 한 번 다운로드되는 SoundProof-Dumps(github.com/NuclearBlox/SoundProof-Dumps)에서 제공됩니다. 건너뛰기를 사용하면 재생 중인 곡에 대한 정보가 전송되지 않습니다. SoundProof 시트를 열면 최신 투표 결과 확인 및 투표를 위해 현재 아티스트 이름이 SoundProof 서버로 전송됩니다. 서버는 IP 주소로 투표자를 구분하므로, 다른 네트워크에서는 투표 결과가 다르게 표시될 수 있습니다.
 
 데이터베이스는 ODC Open Database License (ODbL)에 따라 라이선스가 부여됩니다. xoundbyte의 Soul Over AI 항목은 CC BY 4.0 라이선스를 따릅니다. SoundProof 또는 Soul Over AI와 제휴하거나 보증받지 않았습니다."</string>
+  <!-- layout.subscriptions.subscriptionsFeedPatch -->
+  <string name="morphe_music_subscriptions_empty">구독한 아티스트 및 채널의 새 동영상, 앨범, 싱글이 여기에 표시됩니다</string>
+  <string name="morphe_music_subscriptions_loading">나머지 구독 항목을 불러오는 중</string>
+  <!-- Filters at the top of the page: everything, only the releases, and only the videos (which has its own string). -->
+  <string name="morphe_music_subscriptions_filter_all">모두</string>
+  <string name="morphe_music_subscriptions_filter_releases">앨범 및 싱글</string>
+  <!-- 'Go to artist' should be translated using the same localized wording YouTube Music displays for the menu item. -->
+  <string name="morphe_music_subscriptions_go_to_artist">아티스트로 이동</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">애니메이션 아트워크</string>
   <string name="morphe_music_animated_artwork_screen_summary">플레이어에 Spotify, Apple Music 및 Yandex Music의 애니메이션 아트워크를 표시합니다</string>
@@ -1029,10 +1062,11 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_word_anim_character_desc">타임스탬프가 시작되는 즉시 각 단어나 단위를 한 번에 조명함</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">가라오케</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">활성 단어만 하이라이트 표시하고 이전 단어들은 다시 어둡게 처리함</string>
-  <string name="morphe_music_lyrics_spring_scroll_title">스프링 스크롤 사용</string>
-  <string name="morphe_music_lyrics_spring_scroll_summary">스프링 물리 효과를 사용하여 가사를 스크롤하며, 각 줄을 위쪽 줄보다 약간 뒤에 배치합니다. 성능이 낮은 기기에서 배터리를 절약하려면 이 기능을 끄십시오</string>
-  <string name="morphe_music_lyrics_relax_scroll_title">여유로운 스크롤</string>
-  <string name="morphe_music_lyrics_relax_scroll_summary">가사 스크롤 애니메이션 속도를 늦추고 비활성 라인을 전체 크기로 유지합니다</string>
+  <string name="morphe_music_lyrics_scroll_animation_title">스크롤 애니메이션</string>
+  <string name="morphe_music_lyrics_scroll_animation_summary">Spring은 각 줄이 바로 위 줄 다음에 약간 늦게 움직입니다. Relaxed는 더 느리며 비활성 줄을 원래 크기로 유지합니다. Simple은 느린 기기에서 배터리를 절약합니다</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_simple">Simple</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_spring">Spring</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Relaxed</string>
   <string name="morphe_music_lyrics_blur_inactive_title">비활성 줄 흐리게 처리</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">현재 노래하고 있지 않은 모든 줄을 부드럽게 흐리게 처리하며, 멀어질수록 더 흐리게 표시합니다 (Android 12 및 이후 버전). Android 12 이전 버전에서는 비활성 줄이 선명하게 유지됨</string>
   <string name="morphe_music_lyrics_gap_dots_title">간주 점 표시</string>
@@ -1043,10 +1077,11 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_line_scale_summary">현재 노래가 재생되고 있지 않은 모든 가사 줄을 어둡게 표시하는 것에 더해, 글자 크기도 약간 작게 표시합니다</string>
   <string name="morphe_music_lyrics_split_background_title">백그라운드 보컬 별도 표시하기</string>
   <string name="morphe_music_lyrics_split_background_summary">배경 보컬과 화음을 리드 보컬 파트에서 분리합니다. \'(Oh) I want you\'처럼 괄호 안에 적힌 배경 보컬을 실제로 부르는 가사에서 분리하여, 별도의 흐릿한 표시가 있는 줄로 옮깁니다</string>
-  <string name="morphe_music_lyrics_hide_played_title">재생된 가사 숨기기</string>
-  <string name="morphe_music_lyrics_hide_played_summary">현재 재생 중인 줄 위의 가사 줄을 숨깁니다</string>
-  <string name="morphe_music_lyrics_hide_unplayed_title">재생되지 않은 가사 숨기기</string>
-  <string name="morphe_music_lyrics_hide_unplayed_summary">현재 재생 중인 줄 아래의 가사 줄을 숨깁니다</string>
+  <string name="morphe_music_lyrics_hidden_lines_title">가사 줄 숨기기</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_none">사용 안함</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_played">재생된 줄</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_unplayed">재생되지 않은 줄</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_both">재생된 줄과 재생되지 않은 줄</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_title">동적 배경 애니메이션</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">음악을 재생하는 중에 배경이 움직이고, YouTube Music에 마이크 권한이 허용되어 있으면 음악에 맞춰 배경이 반응합니다. 배터리 소모를 줄이려면 이 기능을 비활성화하세요. 그러면 배경이 움직이지 않고 고정됩니다</string>
   <string name="morphe_music_lyrics_panel_bg_title">가사 배경</string>
@@ -1294,12 +1329,10 @@ LOGIN_INFO"</string>
   <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">캐스팅 중 크로스페이드</string>
   <string name="morphe_music_crossfade_cast_disclaimer_message">캐스팅 중에는 크로스페이드를 지원하지 않습니다. 캐스팅은 계속할 수 있으며, 캐스팅을 중단할 때까지 곡이 크로스페이드 없이 변경됩니다</string>
   <string name="morphe_music_crossfade_on_seek_title">탐색 시 크로스페이드</string>
-  <string name="morphe_music_crossfade_on_seek_summary">탐색 시 바로 건너뛰지 않고 새로운 위치로 부드럽게 전환됩니다</string>
+  <string name="morphe_music_crossfade_pause_resume_title">일시정지 및 재개 시 페이드</string>
   <string name="morphe_music_crossfade_pause_fade_title">일시 중지 시 페이드 아웃</string>
-  <string name="morphe_music_crossfade_pause_fade_summary">다른 앱에서 오디오를 재생하기 시작하는 경우를 포함하여, 일시 중지하기 전에 볼륨을 부드럽게 낮춥니다</string>
   <string name="morphe_music_crossfade_pause_fade_duration_title">일시 중지 및 재개 페이드 지속 시간</string>
   <string name="morphe_music_crossfade_resume_fade_title">재개 시 페이드 인</string>
-  <string name="morphe_music_crossfade_resume_fade_summary">일시 중지 후 재생이 재개될 때 볼륨을 부드럽게 높입니다</string>
   <string name="morphe_music_crossfade_seek_duration_title">탐색 크로스페이드 지속 시간</string>
   <string name="morphe_music_crossfade_setup_dialog_message">"크로스페이드는 두 곡을 동시에 재생하지만, 현재 스트리밍 방식으로는 불가능합니다. 이를 위해서는 'TV Simply' 클라이언트로 '비디오 스트림 스푸핑'을 켜야 합니다.
 
@@ -1713,4 +1746,27 @@ LOGIN_INFO"</string>
   <string name="morphe_music_ask_music_save">저장하기</string>
   <string name="morphe_music_ask_music_saved">%s 저장 및 M3U로 복사 완료</string>
   <string name="morphe_music_ask_music_replace_message">%s을(를) 다른 곡으로 교체</string>
+  <!-- interaction.spectrogram.spectrogramPatch -->
+  <string name="morphe_music_spectrogram_title">스펙트로그램</string>
+  <string name="morphe_music_spectrogram_summary">재생 중인 곡의 실시간 스펙트로그램을 보여주는 버튼을 플레이어 상단 바에 추가합니다</string>
+  <string name="morphe_music_spectrogram_settings">설정</string>
+  <string name="morphe_music_spectrogram_now">현재</string>
+  <string name="morphe_music_spectrogram_waiting">곡을 재생하면 여기에 표시됩니다</string>
+  <string name="morphe_music_spectrogram_colors">색상</string>
+  <string name="morphe_music_spectrogram_colors_fire">불꽃</string>
+  <string name="morphe_music_spectrogram_colors_gray">회색</string>
+  <string name="morphe_music_spectrogram_colors_blue_yellow">파랑-노랑</string>
+  <string name="morphe_music_spectrogram_spacing">음높이 간격</string>
+  <string name="morphe_music_spectrogram_spacing_musical">음악적</string>
+  <string name="morphe_music_spectrogram_spacing_even">균등</string>
+  <string name="morphe_music_spectrogram_quality">품질</string>
+  <string name="morphe_music_spectrogram_quality_low">낮음</string>
+  <string name="morphe_music_spectrogram_quality_medium">중간</string>
+  <string name="morphe_music_spectrogram_quality_high">높음</string>
+  <string name="morphe_music_spectrogram_quality_maximum">최대</string>
+  <string name="morphe_music_spectrogram_quiet">작은 소리: %s</string>
+  <string name="morphe_music_spectrogram_quiet_hidden">숨겨짐</string>
+  <string name="morphe_music_spectrogram_quiet_normal">보통</string>
+  <string name="morphe_music_spectrogram_quiet_boosted">증폭</string>
+  <string name="morphe_music_spectrogram_sync">동기화: %s ms</string>
 </resources>

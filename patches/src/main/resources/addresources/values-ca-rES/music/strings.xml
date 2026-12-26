@@ -142,6 +142,8 @@ Second \"item\" text"</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">Utilitza un descarregador extern per al menú de Descàrrega</string>
   <string name="morphe_external_downloader_menu_summary">L\'opció de Descàrrega dels menus obre el teu descarregador extern en el seu lloc</string>
+  <string name="morphe_download_force_1080p_title">Força la descàrrega en 1080p</string>
+  <string name="morphe_download_force_1080p_summary">Desa les descàrregues en 1080p fins i tot si YouTube Music tria una qualitat més baixa, sempre que aquest dispositiu pugui descodificar-les</string>
   <string name="morphe_download_force_4k_summary">Descarrega les versions 1440p i 4K encara que YouTube Music decideixi que aquest dispositiu no pot reproduir-les</string>
   <string name="morphe_music_sync_in_app_downloads_title">Mostra les cançons descarregades</string>
   <string name="morphe_music_sync_in_app_downloads_summary">Els menus de les cançons mostren \"Descarregada\" per a les cançons descarregades, i \"Descarregar\" sol·licita eliminar una cançó descarregada</string>
@@ -233,10 +235,9 @@ Carpeta d'exportació: %s"</string>
   <string name="morphe_crossfade_duration_750ms">750 mil·lisegons</string>
   <string name="morphe_crossfade_duration_11000ms">11 segons</string>
   <string name="morphe_crossfade_duration_12000ms">12 segons</string>
+  <string name="morphe_music_crossfade_when_title">Quan fer crossfade</string>
   <string name="morphe_music_crossfade_on_skip_title">Dissolvència en salt manual</string>
-  <string name="morphe_music_crossfade_on_skip_summary">Aplica l\'efecte de dissolvència quan saltes manualment a la pista següent</string>
   <string name="morphe_music_crossfade_on_auto_advance_title">Dissolvència en l\'avanç automàtic</string>
-  <string name="morphe_music_crossfade_on_auto_advance_summary">Aplica l\'efecte de dissolvència quan una pista finalitza naturalment</string>
   <string name="morphe_music_crossfade_session_control_title">Control de la sessió</string>
   <string name="morphe_music_crossfade_session_control_summary">Mantén premut el botó de reproducció aleatòria per pausar o reprendre la dissolvència</string>
   <string name="morphe_music_crossfade_paused_toast">Dissolvència pausada per a aquesta sessió</string>
@@ -275,6 +276,17 @@ Pausar el crossfade per veure un vídeo musical pot deixar alguns vídeos en neg
   <!-- interaction.casting.castingPatch -->
   <string name="morphe_music_casting_title">Transmissió</string>
   <string name="morphe_music_casting_summary">El botó Cast també pot transmetre sense anuncis a dispositius Cast, i fer streaming a Sonos i altres altaveus UPnP de la vostra xarxa Wi-Fi</string>
+  <string name="morphe_music_casting_upnp_track_change_title">Canvi de pista als altaveus UPnP</string>
+  <string name="morphe_music_casting_cast_track_change_title">Canvi de pista als dispositius Cast sense anuncis</string>
+  <string name="morphe_music_casting_track_change_entry_queue">Precarrega la pista següent</string>
+  <string name="morphe_music_casting_track_change_entry_load">Carrega la pista següent després de l\'anterior</string>
+  <string name="morphe_music_casting_upnp_track_change_entry_continuous">Torna a carregar el mateix flux per a cada pista</string>
+  <string name="morphe_music_casting_cast_track_change_entry_continuous">Reprodueix un flux i mostra només la primera pista</string>
+  <string name="morphe_music_casting_track_start_correction_title">Divideix entre pistes durant l\'emissió</string>
+  <string name="morphe_music_casting_track_start_correction_entry_0">Automàtic</string>
+  <string name="morphe_music_casting_track_start_correction_entry_250">0,25 segons abans</string>
+  <string name="morphe_music_casting_track_start_correction_entry_500">0,5 segons abans</string>
+  <string name="morphe_music_casting_track_start_correction_entry_1000">1 segon abans</string>
   <string name="morphe_music_casting_sheet_title">Connecteu-vos a un dispositiu</string>
   <string name="morphe_music_casting_searching">Buscant altaveus a la vostra xarxa Wi-Fi…</string>
   <string name="morphe_music_casting_choose_speaker">Trieu un altaveu de la vostra xarxa Wi-Fi</string>
@@ -358,6 +370,12 @@ Pausar el crossfade per veure un vídeo musical pot deixar alguns vídeos en neg
   <string name="morphe_music_playlist_track_tap_action_entry_add_to_queue">Afegeix la pista seleccionada a la cua</string>
   <!-- 'Added to queue' should be translated using the same localized wording YouTube Music displays for the toast. -->
   <string name="morphe_music_playlist_track_tap_added_to_queue">S\'ha afegit a la cua</string>
+  <!-- layout.uploaddate.showUploadDatePatch -->
+  <string name="morphe_music_show_upload_date_title">Mostra la data de publicació</string>
+  <string name="morphe_music_upload_date_summary">Es mostra sota l\'artista, al reproductor i al menú de la cançó</string>
+  <string name="morphe_music_upload_date_entry_off">Desactivat</string>
+  <string name="morphe_music_upload_date_entry_relative">Fa quant de temps</string>
+  <string name="morphe_music_upload_date_entry_exact">Data exacta</string>
   <!-- layout.playlisttags.playlistTagsPatch -->
   <string name="morphe_music_playlist_tags_screen_title">Etiquetes de llista de reproducció</string>
   <string name="morphe_music_playlist_tags_screen_summary">Etiqueta llistes de reproducció i filtra la Biblioteca per etiqueta</string>
@@ -458,17 +476,18 @@ Pausar el crossfade per veure un vídeo musical pot deixar alguns vídeos en neg
   <string name="morphe_music_light_theme_title">Tema clar</string>
   <string name="morphe_music_theme_colors_summary">Tema clar, fons, text i colors d\'accent de l\'aplicació</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
-  <string name="morphe_music_change_miniplayer_color_title">Canvia el color</string>
-  <string name="morphe_music_change_miniplayer_color_summary">Ajusta el color del miniplayer al del reproductor a pantalla completa</string>
+  <string name="morphe_music_miniplayer_color_entry_default">Predeterminat</string>
+  <string name="morphe_music_miniplayer_color_entry_match_player">Coincidir amb el reproductor a pantalla completa</string>
   <string name="morphe_music_custom_miniplayer_color_title">Color personalitzat</string>
-  <string name="morphe_music_custom_miniplayer_color_summary">Utilitza un color personalitzat en lloc dels colors de la portada de l\'àlbum</string>
   <string name="morphe_music_custom_miniplayer_color_value_title">Color del miniplayer</string>
-  <string name="morphe_music_custom_miniplayer_color_value_summary">Color de fons del miniplayer</string>
   <string name="morphe_music_change_navigation_bar_color_title">Canvia el color de la barra de navegació</string>
   <string name="morphe_music_change_navigation_bar_color_summary">Ajusta el color de la barra de navegació al reproductor de pantalla completa</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
   <string name="morphe_music_miniplayer_next_button_title">Mostra el botó Següent</string>
   <string name="morphe_music_miniplayer_previous_button_title">Mostra el botó Anterior</string>
+  <!-- layout.miniplayer.miniplayerTopProgressBarPatch -->
+  <string name="morphe_music_miniplayer_top_progress_bar_title">Mostra la barra de progrés a dalt</string>
+  <string name="morphe_music_miniplayer_top_progress_bar_summary">Mostra la barra de progrés del minireproductor mentre aquest és a la part superior de la pantalla, com quan hi ha obert la lletra o la cua de reproducció</string>
   <!-- layout.miniplayer.enableForcedMiniplayerPatch -->
   <string name="morphe_music_enable_forced_miniplayer_title">Habilitar el miniplayer forçat</string>
   <string name="morphe_music_enable_forced_miniplayer_summary">Evita que el reproductor s\'expanda automàticament a pantalla completa quan comença una nova cançó</string>
@@ -476,6 +495,10 @@ Pausar el crossfade per veure un vídeo musical pot deixar alguns vídeos en neg
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_title">Activa lliscar per descartar</string>
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">Permet tancar el miniplayer desllisant-lo cap avall</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
+  <string name="morphe_music_back_opens_home_title">En prémer enrere, s\'obre l\'Inici abans de tancar l\'aplicació</string>
+  <string name="morphe_music_back_opens_home_summary">En tornar enrere des d\'una altra pestanya s\'obre la pestanya Inici. A la pestanya Inici, en tornar enrere dues vegades es tanca l\'aplicació</string>
+  <string name="morphe_music_back_opens_home_toast">Torna enrere una altra vegada per tancar l\'aplicació</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">Amaga el botó d\'Inici</string>
   <!-- 'Samples' should be translated using the same localized wording YouTube Music displays for the tab. -->
@@ -491,9 +514,11 @@ Pausar el crossfade per veure un vídeo musical pot deixar alguns vídeos en neg
   <string name="morphe_music_restore_navigation_bar_samples_tab_title">Restaurar la pestanya de Mostres</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_summary">Restaura la pestanya de Mostres que YouTube Music va eliminar, entre Inici i Cerca</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">Restaura la pestanya de clips musicals curts a la barra inferior</string>
+  <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_title">Mostra el botó de Subscripcions</string>
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_summary">Obre una pàgina amb els vídeos, àlbums i senzills nous dels artistes i canals que has subscrit, els més recents primer</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">Mostrar botó de Descàrregues</string>
-  <string name="morphe_music_show_navigation_bar_settings_button_type_summary">Quan està activat, tocar obre la configuració de Morphe i mantenir premut obre la configuració de YouTube Music; desactiva per intercanviar-ho</string>
   <string name="morphe_music_navigation_bar_glass_summary">Mostra la barra de navegació com una càpsula flotant, arrodonida i translúcida</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Mida i estil de la barra de navegació de vidre</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Ajusta l\'alçada, l\'amplada, l\'espaiat dels botons, l\'opacitat i la brillantor del ratge de la barra de navegació de vidre, amb una vista prèvia. Els botons que no caben a l\'amplada de la pantalla s\'oculten</string>
@@ -681,6 +706,14 @@ Cal iniciar sessió amb el vostre compte de Discord"</string>
   <string name="morphe_music_soundproof_about_summary">"Les dades de l'artista provenen de SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps), descarregades una vegada al dia. Saltar cançons no envia res sobre el que escoltes. Obrir la fulla de SoundProof envia el nom de l'artista actual al servidor de SoundProof per mostrar vots actuals i per votar. El servidor diferencia els votants per l'adreça IP, per la qual cosa el teu vot pot aparèixer de manera diferent en una altra xarxa.
 
 La base de dades està llicenciada sota la llicència ODC Open Database License (ODbL). Les entrades de Soul Over AI de xoundbyte estan llicenciades sota CC BY 4.0. No està afiliat ni recolzat per SoundProof o Soul Over AI."</string>
+  <!-- layout.subscriptions.subscriptionsFeedPatch -->
+  <string name="morphe_music_subscriptions_empty">Aquí apareixen els vídeos, àlbums i senzills nous dels artistes i canals als quals estàs subscrit</string>
+  <string name="morphe_music_subscriptions_loading">S\'estan carregant la resta de les teves subscripcions</string>
+  <!-- Filters at the top of the page: everything, only the releases, and only the videos (which has its own string). -->
+  <string name="morphe_music_subscriptions_filter_all">Tot</string>
+  <string name="morphe_music_subscriptions_filter_releases">Àlbums i senzills</string>
+  <!-- 'Go to artist' should be translated using the same localized wording YouTube Music displays for the menu item. -->
+  <string name="morphe_music_subscriptions_go_to_artist">Ves a l\'artista</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">Obra artística animada</string>
   <string name="morphe_music_animated_artwork_screen_summary">Mostra l\'art animat de Spotify, Apple Music i Yandex Music al reproductor</string>
@@ -1027,10 +1060,11 @@ Cookies requerides: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_word_anim_character_desc">Il·lumina cada paraula o unitat a la vegada quan comença la seva marca temporal</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Ressalta només la paraula activa i torna a atenuar les paraules anteriors</string>
-  <string name="morphe_music_lyrics_spring_scroll_title">Utilitza el desplaçament amb molla</string>
-  <string name="morphe_music_lyrics_spring_scroll_summary">Desplaça les lletres amb física de molla i mou cada línia una mica després de la de dalt. Desactiva aquesta opció per estalviar bateria en dispositius més lentils</string>
-  <string name="morphe_music_lyrics_relax_scroll_title">Desplaçament relaxat</string>
-  <string name="morphe_music_lyrics_relax_scroll_summary">Reduceix la velocitat de l\'animació del desplaçament de la lletra i manté les línies inactives a mida sencera</string>
+  <string name="morphe_music_lyrics_scroll_animation_title">Animació de desplaçament</string>
+  <string name="morphe_music_lyrics_scroll_animation_summary">Primavera mou cada línia una mica després de la que hi ha just a sobre. Relaxat és més lent i manté les línies inactives a mida completa. Simple estalvia bateria en dispositius més lents</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_simple">Simple</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_spring">Primavera</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Relaxat</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Desenfocar línies inactives</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">Desenfoca lleugerament cada línia que no s\'estigui cantant en aquest moment, i més còncidment quant més lluny estigui (Android 12 i versions posteriors). Abans d\'Android 12, les línies inactives es mantenen nítides</string>
   <string name="morphe_music_lyrics_gap_dots_title">Mostra els punts de pausa instrumental</string>
@@ -1041,10 +1075,11 @@ Cookies requerides: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_line_scale_summary">Dibuixa cada línia que no s\'està cantant actualment una mica més petita, a més d\'atenuar-la</string>
   <string name="morphe_music_lyrics_split_background_title">Mostra les veus de fons separatament</string>
   <string name="morphe_music_lyrics_split_background_summary">Separa les veus de fons i l\'harmonia de la línia principal. Desplaça una veu de fons escrita entre parèntesis, com per exemple \"(Oh) I want you\", fora de la línia cantada cap a una línia pròpia més atenuada</string>
-  <string name="morphe_music_lyrics_hide_played_title">Ocultar lletres reproduïdes</string>
-  <string name="morphe_music_lyrics_hide_played_summary">Ocultar les línies de lletres per sobre de la línia que s\'està reproduint actualment</string>
-  <string name="morphe_music_lyrics_hide_unplayed_title">Ocultar lletres no reproduïdes</string>
-  <string name="morphe_music_lyrics_hide_unplayed_summary">Ocultar les línies de lletres per sota de la línia que s\'està reproduint actualment</string>
+  <string name="morphe_music_lyrics_hidden_lines_title">Amagar línies de la lletra</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_none">Desactivat</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_played">Línies reproduïdes</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_unplayed">Línies no reproduïdes</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_both">Línies reproduïdes i no reproduïdes</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Animar el fons dinàmic</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Mou el fons mentre es reprodueix, i fes-lo pulsar amb la música si YouTube Music té el permís del micròfon. Desactiva\'ho per tenir un fons estàtic que consumeixi menys bateria</string>
   <string name="morphe_music_lyrics_panel_bg_title">Fons de la lletra</string>
@@ -1292,12 +1327,10 @@ Les lletres provenen de serveis de tercers que no estan afiliats, patrocinats ni
   <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">Crossfade mentre es fa cast</string>
   <string name="morphe_music_crossfade_cast_disclaimer_message">El crossfade no és compatible mentre es fa streaming. Podeu continuar fent streaming, i les cançons canviaran sense crossfade fins que pareu la transmissió</string>
   <string name="morphe_music_crossfade_on_seek_title">Crossfade en la recerca</string>
-  <string name="morphe_music_crossfade_on_seek_summary">Es fusiona amb la nova posició quan fas una recerca, en lloc de saltar</string>
+  <string name="morphe_music_crossfade_pause_resume_title">Fades en pausar i reprendre</string>
   <string name="morphe_music_crossfade_pause_fade_title">Esvaniment en la pausa</string>
-  <string name="morphe_music_crossfade_pause_fade_summary">Baixa el volum progressivament abans de posar en pausa, incloent quan una altra aplicació comença a reproduir àudio</string>
   <string name="morphe_music_crossfade_pause_fade_duration_title">Durada de l\'esvaniment en pausa i represa</string>
   <string name="morphe_music_crossfade_resume_fade_title">Esvaniment d\'entrada en reprendre</string>
-  <string name="morphe_music_crossfade_resume_fade_summary">Puja el volum progressivament quan la reproducció es repren després d\'una pausa</string>
   <string name="morphe_music_crossfade_seek_duration_title">Durada del crossfade de recerca</string>
   <string name="morphe_music_crossfade_setup_dialog_message">"El crossfade reprodueix dues cançons alhora, cosa que l'actual streaming no pot fer. Necessita que 'Simular fluxos de vídeo' estigui activat amb el client 'TV Simply'.
 
@@ -1711,4 +1744,27 @@ Espace d'emmagatzematge
   <string name="morphe_music_ask_music_save">Desar</string>
   <string name="morphe_music_ask_music_saved">S\'ha desat %s i s\'ha copiat com a M3U</string>
   <string name="morphe_music_ask_music_replace_message">Substitueix %s per una altra cançó</string>
+  <!-- interaction.spectrogram.spectrogramPatch -->
+  <string name="morphe_music_spectrogram_title">Espectrograma</string>
+  <string name="morphe_music_spectrogram_summary">Afegeix un botó a la barra superior del reproductor que mostra un espectrograma en directe de la cançó</string>
+  <string name="morphe_music_spectrogram_settings">Configuració</string>
+  <string name="morphe_music_spectrogram_now">ara</string>
+  <string name="morphe_music_spectrogram_waiting">Reprodueix una cançó per veure-la aquí</string>
+  <string name="morphe_music_spectrogram_colors">Colors</string>
+  <string name="morphe_music_spectrogram_colors_fire">Foc</string>
+  <string name="morphe_music_spectrogram_colors_gray">Gris</string>
+  <string name="morphe_music_spectrogram_colors_blue_yellow">Blau-groc</string>
+  <string name="morphe_music_spectrogram_spacing">Espaiat de to</string>
+  <string name="morphe_music_spectrogram_spacing_musical">Musical</string>
+  <string name="morphe_music_spectrogram_spacing_even">Uniforme</string>
+  <string name="morphe_music_spectrogram_quality">Qualitat</string>
+  <string name="morphe_music_spectrogram_quality_low">Baixa</string>
+  <string name="morphe_music_spectrogram_quality_medium">Mitjana</string>
+  <string name="morphe_music_spectrogram_quality_high">Alta</string>
+  <string name="morphe_music_spectrogram_quality_maximum">Màxima</string>
+  <string name="morphe_music_spectrogram_quiet">Sons suaus: %s</string>
+  <string name="morphe_music_spectrogram_quiet_hidden">amagats</string>
+  <string name="morphe_music_spectrogram_quiet_normal">normal</string>
+  <string name="morphe_music_spectrogram_quiet_boosted">amplificats</string>
+  <string name="morphe_music_spectrogram_sync">Sincronització: %s ms</string>
 </resources>

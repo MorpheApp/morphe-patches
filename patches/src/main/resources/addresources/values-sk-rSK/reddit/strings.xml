@@ -712,6 +712,20 @@ V aplikácii je toto nastavenie možné vypnúť. Operáciu zruší len vymazani
   <string name="morphe_app_icon_choose_title">Vybrať ikonu aplikácie</string>
   <string name="morphe_app_icon_default">Predvolený</string>
   <string name="morphe_app_icon_unknown">Neznáme</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">Automatické titulky</string>
+  <string name="morphe_auto_captions_summary">Zobrazuje titulky k videám, ktoré ich nemajú. Titulky vytvára váš telefón, takže zvuk nikam neodosiela. Vyžaduje Android 13 alebo novší. Reddit žiada o povolenie na mikrofón, ale používa sa iba zvuk videa</string>
+  <string name="morphe_auto_captions_ai_hint">Titulky k videám, prepis reči na text, sledovanie bez zvuku, nedoslýchavosť</string>
+  <string name="morphe_auto_captions_engine_title">Engine titulkov</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">Tlačidlo CC pri videách</string>
+  <string name="morphe_auto_captions_button_summary">Klepnutím na CC vo videu skryjete alebo zobrazíte titulky</string>
+  <string name="morphe_auto_captions_button_show">Zobraziť titulky</string>
+  <string name="morphe_auto_captions_button_hide">Skryť titulky</string>
+  <string name="morphe_auto_captions_downloading">Sťahuje sa model titulkov…</string>
+  <string name="morphe_auto_captions_nano_unavailable">Gemini Nano nie je v tomto telefóne dostupný. Používa sa Android</string>
+  <string name="morphe_auto_captions_unavailable">Titulky nie sú v tomto telefóne dostupné</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Zakázať automatické obnovenie domovského feedu</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Návrat do aplikácie po nejakom čase už nespustí opätovné načítanie domovského feedu a jeho presun na vrchol. Potiahnutie nadol pre obnovenie stále funguje</string>

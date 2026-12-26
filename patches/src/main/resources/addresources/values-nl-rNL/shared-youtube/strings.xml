@@ -258,9 +258,12 @@ Druk hieronder op doorgaan om aan te melden"</string>
   <string name="morphe_hide_notification_media_prev_next_summary">Verbergt de knoppen Vorige en Volgende in mediameldingen, op het vergrendelscherm en in de hoofdtelefoonbediening</string>
   <string name="morphe_disable_notification_media_seekbar_title">Schuifregelaar uitschakelen</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Voorkomt dat de schuifregelaar op het vergrendelscherm en in het meldingspaneel wordt versleept</string>
-  <string name="morphe_seek_notification_media_prev_next_title">Zoeken met knoppen Vorige &amp; Volgende</string>
-  <string name="morphe_seek_notification_media_prev_next_ai_hint">Zorg dat de knoppen in de meldingen en op het vergrendelscherm vooruit en terug spoelen in plaats van van track te wisselen</string>
-  <string name="morphe_seek_notification_media_prev_next_summary">Bedieningselementen voor mediemeldingen, vergrendelscherm en koptelefoon wijzigen om te zoeken in plaats van video\'s te veranderen</string>
+  <string name="morphe_notification_media_prev_next_title">Vorige- en volgende-knoppen</string>
+  <string name="morphe_notification_media_prev_next_ai_hint">Laat de knoppen in de meldings- en vergrendelingsschermbediening vooruit en achteruit springen in plaats van van nummer te wisselen</string>
+  <string name="morphe_notification_media_prev_next_summary">Voor de mediameldingen, het vergrendelingsscherm en de bediening van koptelefoons</string>
+  <string name="morphe_notification_media_prev_next_entry_change_video">Video\'s wijzigen</string>
+  <string name="morphe_notification_media_prev_next_entry_seek">Terugspoelen en vooruitspoelen</string>
+  <string name="morphe_notification_media_prev_next_entry_hide">Verbergen</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Spoellengte achteruit</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Seconden om terug te spoelen met de vorige knop</string>
   <string name="morphe_seek_notification_media_fast_forward_length_title">Spoellengte vooruit</string>
@@ -502,6 +505,10 @@ De ID van de video die je bekijkt wordt naar de Return YouTube Dislike API gestu
   <string name="morphe_glass_category_title">Glas</string>
   <string name="morphe_cancel">Annuleren</string>
   <string name="morphe_comments_screen_summary">Kies welke componenten er in het reactiegedeelte verschijnen</string>
+  <string name="morphe_comment_translate_title">Opmerkingen vertalen</string>
+  <string name="morphe_comment_translate_summary">Vertaalt opmerkingen zodra ze op het scherm verschijnen</string>
+  <string name="morphe_comment_translate_style_title">Vertaalstijl</string>
+  <string name="morphe_comment_translate_style_original_and_translated">Origineel (vertaald)</string>
   <string name="morphe_copy_code">Code kopiëren</string>
   <string name="morphe_corner_radius_title">Hoekstraal</string>
   <string name="morphe_do_not_show_again">Niet meer tonen</string>
@@ -542,7 +549,9 @@ De ID van de video die je bekijkt wordt naar de Return YouTube Dislike API gestu
   <string name="morphe_private_user_id_title">Je persoonlijke gebruikers-ID</string>
   <string name="morphe_rename">Hernoemen</string>
   <string name="morphe_show_settings_button_title">Toon Instellingen-knop</string>
-  <string name="morphe_show_settings_button_type_title">Actie instellingen-knop</string>
+  <string name="morphe_settings_button_entry_off">Uit</string>
+  <string name="morphe_settings_button_entry_morphe">Tik om Morphe-instellingen te openen, lang indrukken opent app-instellingen</string>
+  <string name="morphe_settings_button_entry_app">Tik om app-instellingen te openen, lang indrukken opent Morphe-instellingen</string>
   <string name="morphe_show_video_effect_menu_title">Menu voor video-effect tonen</string>
   <string name="morphe_submit">Indienen</string>
   <string name="morphe_time_adjustment_step_title">Stap voor tijdaanpassing</string>

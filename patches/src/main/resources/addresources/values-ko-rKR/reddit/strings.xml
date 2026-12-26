@@ -712,6 +712,20 @@ Second \"item\" text"</string>
   <string name="morphe_app_icon_choose_title">앱 아이콘 선택</string>
   <string name="morphe_app_icon_default">기본값</string>
   <string name="morphe_app_icon_unknown">알 수 없음</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">자동 자막</string>
+  <string name="morphe_auto_captions_summary">자막이 없는 동영상에도 자막을 표시합니다. 자막은 휴대폰에서 직접 생성되므로 음성 데이터가 외부로 전송되지 않습니다. Android 13 이상이 필요합니다. Reddit에서 마이크 권한을 요청하지만, 실제로 사용되는 소리는 동영상의 오디오뿐입니다</string>
+  <string name="morphe_auto_captions_ai_hint">동영상 자막, 음성-텍스트 변환, 소리 없이 시청, 청각 장애</string>
+  <string name="morphe_auto_captions_engine_title">자막 엔진</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">동영상의 CC 버튼</string>
+  <string name="morphe_auto_captions_button_summary">동영상에서 CC를 탭하여 자막을 숨기거나 표시할 수 있습니디</string>
+  <string name="morphe_auto_captions_button_show">자막 보이기</string>
+  <string name="morphe_auto_captions_button_hide">자막 숨기기</string>
+  <string name="morphe_auto_captions_downloading">캡션 모델을 다운로드 중...</string>
+  <string name="morphe_auto_captions_nano_unavailable">이 휴대폰에서는 Gemini Nano를 사용할 수 없습니다. Android를 사용 중입니다</string>
+  <string name="morphe_auto_captions_unavailable">이 휴대폰에서는 자막을 사용할 수 없습니다</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">홈 피드 자동 새로고침 비활성화</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">한동안 앱을 벗어났다가 돌아와도 더 이상 홈 피드를 다시 로드하거나 상단으로 이동시키지 않습니다. 당겨서 새로고침 기능은 여전히 작동합니다</string>

@@ -258,9 +258,12 @@ Per accedere, premi continua qui sotto"</string>
   <string name="morphe_hide_notification_media_prev_next_summary">Nasconde i pulsanti Precedente e Successivo nelle notifiche multimediali, nella schermata di blocco e per i controlli delle cuffie</string>
   <string name="morphe_disable_notification_media_seekbar_title">Disattiva barra di avanzamento</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Impedisce di trascinare la barra di avanzamento sulla schermata di blocco e nel pannello delle notifiche</string>
-  <string name="morphe_seek_notification_media_prev_next_title">Cerca con pulsanti Precedente e Successivo</string>
-  <string name="morphe_seek_notification_media_prev_next_ai_hint">Rendi i pulsanti delle notifiche e della schermata di blocco in grado di saltare avanti e indietro invece di cambiare traccia</string>
-  <string name="morphe_seek_notification_media_prev_next_summary">I controlli della notifica multimediale, della schermata di blocco e delle cuffie cercano invece di cambiare video</string>
+  <string name="morphe_notification_media_prev_next_title">Pulsanti Precedente e Successivo</string>
+  <string name="morphe_notification_media_prev_next_ai_hint">Fai in modo che i pulsanti della notifica e della schermata di blocco saltino avanti e indietro invece di cambiare traccia</string>
+  <string name="morphe_notification_media_prev_next_summary">Per la notifica multimediale, la schermata di blocco e i controlli delle cuffie</string>
+  <string name="morphe_notification_media_prev_next_entry_change_video">Cambia video</string>
+  <string name="morphe_notification_media_prev_next_entry_seek">Riavvolgi e avanza veloce</string>
+  <string name="morphe_notification_media_prev_next_entry_hide">Nascondi</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Durata riavvolgimento</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Secondi da retrocedere con il pulsante Precedente</string>
   <string name="morphe_seek_notification_media_fast_forward_length_title">Durata avanzamento rapido</string>
@@ -502,6 +505,10 @@ L'ID del video che guardi viene inviato all'API di Return YouTube Dislike, e i t
   <string name="morphe_glass_category_title">Vetro</string>
   <string name="morphe_cancel">Annulla</string>
   <string name="morphe_comments_screen_summary">Scegli quali componenti mostrare nella sezione commenti</string>
+  <string name="morphe_comment_translate_title">Traduci commenti</string>
+  <string name="morphe_comment_translate_summary">Traduce i commenti una volta visualizzati sullo schermo</string>
+  <string name="morphe_comment_translate_style_title">Stile di traduzione</string>
+  <string name="morphe_comment_translate_style_original_and_translated">Originale (tradotto)</string>
   <string name="morphe_copy_code">Copia codice</string>
   <string name="morphe_corner_radius_title">Raggio d\'angolo</string>
   <string name="morphe_do_not_show_again">Non mostrare più</string>
@@ -542,7 +549,9 @@ L'ID del video che guardi viene inviato all'API di Return YouTube Dislike, e i t
   <string name="morphe_private_user_id_title">Il tuo ID utente privato</string>
   <string name="morphe_rename">Rinomina</string>
   <string name="morphe_show_settings_button_title">Mostra il pulsante Impostazioni</string>
-  <string name="morphe_show_settings_button_type_title">Azione pulsante Impostazioni</string>
+  <string name="morphe_settings_button_entry_off">Spento</string>
+  <string name="morphe_settings_button_entry_morphe">Tocca per aprire le impostazioni di Morphe, tieni premuto per aprire le impostazioni dell\'app</string>
+  <string name="morphe_settings_button_entry_app">Tocca per aprire le impostazioni dell\'app, tieni premuto per aprire le impostazioni di Morphe</string>
   <string name="morphe_show_video_effect_menu_title">Mostra menu effetti video</string>
   <string name="morphe_submit">Invia</string>
   <string name="morphe_time_adjustment_step_title">Passo di regolazione del tempo</string>

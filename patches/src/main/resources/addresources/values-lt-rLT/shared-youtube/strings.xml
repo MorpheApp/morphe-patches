@@ -258,9 +258,12 @@ Norėdami prisijungti, žemiau spauskite „Tęsti“"</string>
   <string name="morphe_hide_notification_media_prev_next_summary">Slėpia „Ankstesnis“ ir „Kitas“ mygtukus medijos pranešime, užrakintame ekrane ir ausinių valdikliuose</string>
   <string name="morphe_disable_notification_media_seekbar_title">Išjungti slankiklį</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Neleidžia vilkti slankiklio užrakintame ekrane ir pranešimų skydelyje</string>
-  <string name="morphe_seek_notification_media_prev_next_title">Ieškoti su mygtukais „Ankstesnis“ ir „Kitas“</string>
-  <string name="morphe_seek_notification_media_prev_next_ai_hint">Nustato, kad pranešimų ir užrakinto ekrano mygtukai perkeltų į pirmą arba paskutinį įrašą, vietoj to, kad keistų takelius</string>
-  <string name="morphe_seek_notification_media_prev_next_summary">Medijos pranešimo, užrakinto ekrano ir ausinių valdikliai vietoj vaizdo įrašų keitimo atlieka paiešką</string>
+  <string name="morphe_notification_media_prev_next_title">Ankstesnio ir kito mygtukai</string>
+  <string name="morphe_notification_media_prev_next_ai_hint">Pranešimo ir užrakinimo ekrano mygtukai peršoka į priekį ir atgal, o ne keičia takelius</string>
+  <string name="morphe_notification_media_prev_next_summary">Medijos pranešimui, užrakinimo ekranui ir ausinių valdymui</string>
+  <string name="morphe_notification_media_prev_next_entry_change_video">Keisti vaizdo įrašus</string>
+  <string name="morphe_notification_media_prev_next_entry_seek">Sukti atgal ir pirmyn</string>
+  <string name="morphe_notification_media_prev_next_entry_hide">Slėpti</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Gręžimo ilgis</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Ankstesnio mygtuko gręžimo sekundžių skaičius</string>
   <string name="morphe_seek_notification_media_fast_forward_length_title">Persukimo į priekį ilgis</string>
@@ -502,6 +505,10 @@ Jei vėliau išjungiate, rekomenduojama išvalyti programos duomenis, kad būtų
   <string name="morphe_glass_category_title">Stiklas</string>
   <string name="morphe_cancel">Atšaukti</string>
   <string name="morphe_comments_screen_summary">Pasirinkite, kurie komponentai turėtų būti rodomi komentarų skiltyje</string>
+  <string name="morphe_comment_translate_title">Išversti komentarus</string>
+  <string name="morphe_comment_translate_summary">Išverčia komentarus, kai jie pasirodo ekrane</string>
+  <string name="morphe_comment_translate_style_title">Vertimo stilius</string>
+  <string name="morphe_comment_translate_style_original_and_translated">Originalas (išverstas)</string>
   <string name="morphe_copy_code">Kopijuoti kodą</string>
   <string name="morphe_corner_radius_title">Kampų radiusas</string>
   <string name="morphe_do_not_show_again">Rodyti daugiau nerodyti</string>
@@ -542,7 +549,9 @@ Jei vėliau išjungiate, rekomenduojama išvalyti programos duomenis, kad būtų
   <string name="morphe_private_user_id_title">Jūsų privatus vartotojo ID</string>
   <string name="morphe_rename">Pervardyti</string>
   <string name="morphe_show_settings_button_title">Rodyti nustatymų mygtuką</string>
-  <string name="morphe_show_settings_button_type_title">Nustatymų mygtuko veiksmas</string>
+  <string name="morphe_settings_button_entry_off">Išjungta</string>
+  <string name="morphe_settings_button_entry_morphe">Palietus atidaromi Morphe nustatymai, ilgai paspaudus – programos nustatymai</string>
+  <string name="morphe_settings_button_entry_app">Palietus atidaromi programos nustatymai, ilgai paspaudus – Morphe nustatymai</string>
   <string name="morphe_show_video_effect_menu_title">Rodyti vaizdo efekto meniu</string>
   <string name="morphe_submit">Pateikti</string>
   <string name="morphe_time_adjustment_step_title">Laiko koregavimo žingsnis</string>

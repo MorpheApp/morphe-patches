@@ -142,6 +142,8 @@ Second \"item\" text"</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">Gunakan pengunduh eksternal untuk menu Unduh</string>
   <string name="morphe_external_downloader_menu_summary">Opsi Unduh pada menu akan membuka pengunduh eksternal Anda</string>
+  <string name="morphe_download_force_1080p_title">Paksa unduhan 1080p</string>
+  <string name="morphe_download_force_1080p_summary">Menyimpan unduhan 1080p meskipun YouTube Music memilih kualitas yang lebih rendah, jika perangkat ini dapat memutarnya</string>
   <string name="morphe_download_force_4k_summary">Menyimpan unduhan 1440p dan 4K meskipun YouTube Music memutuskan bahwa perangkat ini tidak dapat memutarnya</string>
   <string name="morphe_music_sync_in_app_downloads_title">Tampilkan lagu yang diunduh</string>
   <string name="morphe_music_sync_in_app_downloads_summary">Menu lagu menampilkan Unduh untuk lagu yang telah diunduh, dan Unduh meminta untuk menghapus lagu yang diunduh</string>
@@ -233,10 +235,9 @@ Folder ekspor: %s"</string>
   <string name="morphe_crossfade_duration_750ms">750 milidetik</string>
   <string name="morphe_crossfade_duration_11000ms">11 detik</string>
   <string name="morphe_crossfade_duration_12000ms">12 detik</string>
+  <string name="morphe_music_crossfade_when_title">Kapan crossfade</string>
   <string name="morphe_music_crossfade_on_skip_title">Pudar silang saat melewatkan manual</string>
-  <string name="morphe_music_crossfade_on_skip_summary">Menerapkan efek pudar silang saat Anda melewati trek berikutnya secara manual</string>
   <string name="morphe_music_crossfade_on_auto_advance_title">Fade silang saat otomatis maju</string>
-  <string name="morphe_music_crossfade_on_auto_advance_summary">Menerapkan efek pudar silang saat sebuah trek berakhir secara alami</string>
   <string name="morphe_music_crossfade_session_control_title">Kontrol sesi</string>
   <string name="morphe_music_crossfade_session_control_summary">Tekan lama tombol acak untuk menjeda atau melanjutkan pudar silang</string>
   <string name="morphe_music_crossfade_paused_toast">Pudar silang dijeda untuk sesi ini</string>
@@ -275,6 +276,17 @@ Menjeda crossfade untuk menonton video musik dapat membuat beberapa video menjad
   <!-- interaction.casting.castingPatch -->
   <string name="morphe_music_casting_title">Casting</string>
   <string name="morphe_music_casting_summary">Tombol Cast juga dapat melakukan cast tanpa iklan ke perangkat Cast, serta melakukan streaming ke Sonos dan speaker UPnP lainnya di jaringan Wi-Fi Anda</string>
+  <string name="morphe_music_casting_upnp_track_change_title">Pergantian lagu di speaker UPnP</string>
+  <string name="morphe_music_casting_cast_track_change_title">Pergantian lagu di perangkat Cast tanpa iklan</string>
+  <string name="morphe_music_casting_track_change_entry_queue">Pramuat lagu berikutnya</string>
+  <string name="morphe_music_casting_track_change_entry_load">Muat lagu berikutnya setelah lagu sebelumnya</string>
+  <string name="morphe_music_casting_upnp_track_change_entry_continuous">Muat ulang stream yang sama untuk setiap lagu</string>
+  <string name="morphe_music_casting_cast_track_change_entry_continuous">Putar satu stream dan hanya tampilkan lagu pertama</string>
+  <string name="morphe_music_casting_track_start_correction_title">Pisahkan antarlagu saat melakukan cast</string>
+  <string name="morphe_music_casting_track_start_correction_entry_0">Otomatis</string>
+  <string name="morphe_music_casting_track_start_correction_entry_250">0.25 detik lebih awal</string>
+  <string name="morphe_music_casting_track_start_correction_entry_500">0.5 detik lebih awal</string>
+  <string name="morphe_music_casting_track_start_correction_entry_1000">1 detik lebih awal</string>
   <string name="morphe_music_casting_sheet_title">Hubungkan ke perangkat</string>
   <string name="morphe_music_casting_searching">Mencari speaker di jaringan Wi-Fi Anda…</string>
   <string name="morphe_music_casting_choose_speaker">Pilih speaker di jaringan Wi-Fi Anda</string>
@@ -358,6 +370,12 @@ Menjeda crossfade untuk menonton video musik dapat membuat beberapa video menjad
   <string name="morphe_music_playlist_track_tap_action_entry_add_to_queue">Tambahkan lagu yang dipilih ke antrean</string>
   <!-- 'Added to queue' should be translated using the same localized wording YouTube Music displays for the toast. -->
   <string name="morphe_music_playlist_track_tap_added_to_queue">Ditambahkan ke antrean</string>
+  <!-- layout.uploaddate.showUploadDatePatch -->
+  <string name="morphe_music_show_upload_date_title">Tampilkan tanggal unggah</string>
+  <string name="morphe_music_upload_date_summary">Ditampilkan di bawah nama artis, di pemutar dan di menu lagu</string>
+  <string name="morphe_music_upload_date_entry_off">Nonaktif</string>
+  <string name="morphe_music_upload_date_entry_relative">Sudah berapa lama</string>
+  <string name="morphe_music_upload_date_entry_exact">Tanggal pasti</string>
   <!-- layout.playlisttags.playlistTagsPatch -->
   <string name="morphe_music_playlist_tags_screen_title">Tag daftar putar</string>
   <string name="morphe_music_playlist_tags_screen_summary">Beri tag pada daftar putar dan saring Perpustakaan berdasarkan tag</string>
@@ -458,17 +476,18 @@ Menjeda crossfade untuk menonton video musik dapat membuat beberapa video menjad
   <string name="morphe_music_light_theme_title">Tema terang</string>
   <string name="morphe_music_theme_colors_summary">Tema terang, latar belakang, teks dan warna aksen aplikasi</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
-  <string name="morphe_music_change_miniplayer_color_title">Ganti warna</string>
-  <string name="morphe_music_change_miniplayer_color_summary">Menyesuaikan warna pemutar mini dengan pemutar layar penuh</string>
+  <string name="morphe_music_miniplayer_color_entry_default">Bawaan</string>
+  <string name="morphe_music_miniplayer_color_entry_match_player">Sesuaikan dengan pemutar layar penuh</string>
   <string name="morphe_music_custom_miniplayer_color_title">Warna kustom</string>
-  <string name="morphe_music_custom_miniplayer_color_summary">Menggunakan warna kustom alih-alih warna sampul album</string>
   <string name="morphe_music_custom_miniplayer_color_value_title">Warna pemutar mini</string>
-  <string name="morphe_music_custom_miniplayer_color_value_summary">Warna latar belakang pemutar mini</string>
   <string name="morphe_music_change_navigation_bar_color_title">Ubah warna bilah navigasi</string>
   <string name="morphe_music_change_navigation_bar_color_summary">Menyesuaikan warna bilah navigasi dengan pemutar layar penuh</string>
   <!-- layout.miniplayer.miniplayerNextPreviousButtonsPatch -->
   <string name="morphe_music_miniplayer_next_button_title">Tampilkan tombol Berikutnya</string>
   <string name="morphe_music_miniplayer_previous_button_title">Tampilkan tombol Sebelumnya</string>
+  <!-- layout.miniplayer.miniplayerTopProgressBarPatch -->
+  <string name="morphe_music_miniplayer_top_progress_bar_title">Tampilkan bilah progres di bagian atas</string>
+  <string name="morphe_music_miniplayer_top_progress_bar_summary">Menampilkan bilah progres pemutar mini saat pemutar mini berada di bagian atas layar, misalnya saat panel lirik atau antrean dibuka</string>
   <!-- layout.miniplayer.enableForcedMiniplayerPatch -->
   <string name="morphe_music_enable_forced_miniplayer_title">Aktifkan paksa pemutar mini</string>
   <string name="morphe_music_enable_forced_miniplayer_summary">Mencegah pemutar otomatis membesar ke layar penuh saat trek baru dimulai</string>
@@ -476,6 +495,10 @@ Menjeda crossfade untuk menonton video musik dapat membuat beberapa video menjad
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_title">Aktifkan usap untuk menutup</string>
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">Mengizinkan untuk menutup pemutar mini dengan mengusapnya ke bawah</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
+  <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
+  <string name="morphe_music_back_opens_home_title">Kembali membuka Beranda sebelum menutup aplikasi</string>
+  <string name="morphe_music_back_opens_home_summary">Kembali dari tab lain membuka tab Beranda. Di tab Beranda, kembali dua kali akan menutup aplikasi</string>
+  <string name="morphe_music_back_opens_home_toast">Tekan kembali sekali lagi untuk menutup aplikasi</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">Sembunyikan tombol Beranda</string>
   <!-- 'Samples' should be translated using the same localized wording YouTube Music displays for the tab. -->
@@ -491,9 +514,11 @@ Menjeda crossfade untuk menonton video musik dapat membuat beberapa video menjad
   <string name="morphe_music_restore_navigation_bar_samples_tab_title">Pulihkan tab Sampel</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_summary">Mengembalikan tab Sampel yang dihapus YouTube Music, di antara Beranda dan Telusuri</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">Mengembalikan tab klip musik pendek di bilah bawah</string>
+  <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_title">Tampilkan tombol Langganan</string>
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_summary">Membuka halaman dengan video, album, dan single baru dari artis dan channel yang Anda langganan, yang terbaru di urutan teratas</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">Tampilkan tombol Download</string>
-  <string name="morphe_music_show_navigation_bar_settings_button_type_summary">Saat diaktifkan, ketuk membuka setelan Morphe dan tahan membuka setelan YouTube Music, nonaktifkan untuk menukarnya</string>
   <string name="morphe_music_navigation_bar_glass_summary">Menampilkan bilah navigasi sebagai kapsul transparan, bulat, dan mengapung</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Ukuran dan gaya bilah navigasi kaca</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Sesuaikan tinggi, lebar, jarak tombol, opasitas, dan kecerahan tepi bilah navigasi kaca, dengan pratinjau. Tombol yang tidak pas dengan lebar layar akan disembunyikan</string>
@@ -681,6 +706,14 @@ Memerlukan login dengan akun Discord Anda"</string>
   <string name="morphe_music_soundproof_about_summary">"Data artis berasal dari SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps), yang diunduh sekali sehari. Melewati tidak mengirimkan apa pun tentang apa yang Anda mainkan. Membuka lembar SoundProof mengirimkan nama artis saat ini ke server SoundProof untuk menampilkan pemungutan suara terbaru dan untuk memberikan suara. Server membedakan pemilih berdasarkan alamat IP, sehingga suara Anda mungkin muncul secara berbeda di jaringan lain.
 
 Basis data ini dilisensikan di bawah ODC Open Database License (ODbL). Entri dari Soul Over AI oleh xoundbyte dilisensikan di bawah CC BY 4.0. Tidak terafiliasi dengan atau didukung oleh SoundProof atau Soul Over AI."</string>
+  <!-- layout.subscriptions.subscriptionsFeedPatch -->
+  <string name="morphe_music_subscriptions_empty">Video, album, dan single baru dari artis dan channel yang Anda langganan akan muncul di sini</string>
+  <string name="morphe_music_subscriptions_loading">Memuat sisa langganan Anda</string>
+  <!-- Filters at the top of the page: everything, only the releases, and only the videos (which has its own string). -->
+  <string name="morphe_music_subscriptions_filter_all">Semua</string>
+  <string name="morphe_music_subscriptions_filter_releases">Album dan single</string>
+  <!-- 'Go to artist' should be translated using the same localized wording YouTube Music displays for the menu item. -->
+  <string name="morphe_music_subscriptions_go_to_artist">Buka artis</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">Karya seni animasi</string>
   <string name="morphe_music_animated_artwork_screen_summary">Tampilkan artwork animasi dari Spotify, Apple Music, dan Yandex Music di pemutar</string>
@@ -1027,10 +1060,11 @@ Cookie yang diperlukan: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1P
   <string name="morphe_music_lyrics_word_anim_character_desc">Menerangi setiap kata atau unit sekaligus saat stempel waktunya dimulai</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Hanya menyoroti kata yang aktif dan meredupkan kembali kata-kata sebelumnya</string>
-  <string name="morphe_music_lyrics_spring_scroll_title">Gunakan pengguliran spring</string>
-  <string name="morphe_music_lyrics_spring_scroll_summary">Menggulir lirik dengan fisika spring, dan menggerakkan setiap baris sedikit setelah baris di atasnya. Matikan untuk menghemat baterai pada perangkat yang lebih lambat</string>
-  <string name="morphe_music_lyrics_relax_scroll_title">Penggulungan santai</string>
-  <string name="morphe_music_lyrics_relax_scroll_summary">Memperlambat animasi gulir lirik dan menjaga baris tidak aktif tetap dalam ukuran penuh</string>
+  <string name="morphe_music_lyrics_scroll_animation_title">Animasi gulir</string>
+  <string name="morphe_music_lyrics_scroll_animation_summary">Pegas menggerakkan setiap baris sedikit setelah baris di atasnya. Santai lebih lambat dan membuat baris yang tidak aktif tetap berukuran penuh. Sederhana menghemat baterai pada perangkat yang lebih lambat</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_simple">Sederhana</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_spring">Pegas</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Santai</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Buramkan baris tidak aktif</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">Memburamkan setiap baris yang tidak sedang dinyanyikan secara halus, semakin jauh semakin buram (Android 12 dan yang lebih baru). Sebelum Android 12, baris tidak aktif tetap tajam</string>
   <string name="morphe_music_lyrics_gap_dots_title">Tampilkan titik jeda instrumental</string>
@@ -1041,10 +1075,11 @@ Cookie yang diperlukan: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1P
   <string name="morphe_music_lyrics_line_scale_summary">Menggambar setiap baris yang tidak sedang dinyanyikan sedikit lebih kecil, di atas efek meredupkannya</string>
   <string name="morphe_music_lyrics_split_background_title">Tampilkan vokal latar belakang secara terpisah</string>
   <string name="morphe_music_lyrics_split_background_summary">Memisahkan vokal latar belakang dan harmoni dari garis utama. Memindahkan vokal latar belakang yang ditulis dalam kurung, seperti \"(Oh) aku menginginkanmu\", keluar dari garis yang dinyanyikan ke dalam garis redup tersendiri</string>
-  <string name="morphe_music_lyrics_hide_played_title">Sembunyikan lirik yang telah diputar</string>
-  <string name="morphe_music_lyrics_hide_played_summary">Sembunyikan baris lirik di atas garis yang sedang diputar</string>
-  <string name="morphe_music_lyrics_hide_unplayed_title">Sembunyikan lirik yang belum diputar</string>
-  <string name="morphe_music_lyrics_hide_unplayed_summary">Sembunyikan baris lirik di bawah garis yang sedang diputar</string>
+  <string name="morphe_music_lyrics_hidden_lines_title">Sembunyikan baris lirik</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_none">Nonaktif</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_played">Baris yang diputar</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_unplayed">Baris yang belum diputar</string>
+  <string name="morphe_music_lyrics_hidden_lines_entry_both">Baris yang diputar dan belum diputar</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Animasikan latar belakang dinamis</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Gerakkan latar belakang saat diputar, dan buat berdenyut mengikuti musik jika YouTube Music memiliki izin mikrofon. Matikan untuk latar belakang statis yang lebih hemat baterai</string>
   <string name="morphe_music_lyrics_panel_bg_title">Latar belakang lirik</string>
@@ -1292,12 +1327,10 @@ Lirik berasal dari layanan pihak ketiga yang tidak berafiliasi, disponsori, atau
   <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">Pudar silang saat casting</string>
   <string name="morphe_music_crossfade_cast_disclaimer_message">Crossfade tidak didukung saat casting. Anda tetap dapat melakukan casting, dan lagu akan berganti tanpa crossfade sampai Anda berhenti melakukan casting</string>
   <string name="morphe_music_crossfade_on_seek_title">Crossfade saat mencari</string>
-  <string name="morphe_music_crossfade_on_seek_summary">Beralih ke posisi baru saat Anda menggeser, alih-alih melompat</string>
+  <string name="morphe_music_crossfade_pause_resume_title">Pudar saat jeda dan lanjut</string>
   <string name="morphe_music_crossfade_pause_fade_title">Pudar keluar saat jeda</string>
-  <string name="morphe_music_crossfade_pause_fade_summary">Menurunkan volume secara halus sebelum jeda, termasuk saat aplikasi lain mulai memutar audio</string>
   <string name="morphe_music_crossfade_pause_fade_duration_title">Durasi fade jeda dan lanjut</string>
   <string name="morphe_music_crossfade_resume_fade_title">Pudar masuk saat dilanjutkan</string>
-  <string name="morphe_music_crossfade_resume_fade_summary">Meningkatkan volume secara halus saat pemutaran dilanjutkan setelah jeda</string>
   <string name="morphe_music_crossfade_seek_duration_title">Durasi pudar silang geser</string>
   <string name="morphe_music_crossfade_setup_dialog_message">"Pudar silang memutar dua lagu sekaligus, yang tidak dapat dilakukan oleh streaming saat ini. Ini membutuhkan 'Spoof video streams' diaktifkan dengan klien 'TV Simply'.
 
@@ -1711,4 +1744,27 @@ Penyimpanan
   <string name="morphe_music_ask_music_save">Simpan</string>
   <string name="morphe_music_ask_music_saved">%s disimpan dan disalin sebagai M3U</string>
   <string name="morphe_music_ask_music_replace_message">Ganti %s dengan lagu lain</string>
+  <!-- interaction.spectrogram.spectrogramPatch -->
+  <string name="morphe_music_spectrogram_title">Spektrogram</string>
+  <string name="morphe_music_spectrogram_summary">Menambahkan tombol di bilah atas pemutar untuk menampilkan spektrogram lagu secara langsung</string>
+  <string name="morphe_music_spectrogram_settings">Setelan</string>
+  <string name="morphe_music_spectrogram_now">sekarang</string>
+  <string name="morphe_music_spectrogram_waiting">Putar lagu untuk melihatnya di sini</string>
+  <string name="morphe_music_spectrogram_colors">Warna</string>
+  <string name="morphe_music_spectrogram_colors_fire">Api</string>
+  <string name="morphe_music_spectrogram_colors_gray">Abu-abu</string>
+  <string name="morphe_music_spectrogram_colors_blue_yellow">Biru-kuning</string>
+  <string name="morphe_music_spectrogram_spacing">Jarak nada</string>
+  <string name="morphe_music_spectrogram_spacing_musical">Musikal</string>
+  <string name="morphe_music_spectrogram_spacing_even">Rata</string>
+  <string name="morphe_music_spectrogram_quality">Kualitas</string>
+  <string name="morphe_music_spectrogram_quality_low">Rendah</string>
+  <string name="morphe_music_spectrogram_quality_medium">Sedang</string>
+  <string name="morphe_music_spectrogram_quality_high">Tinggi</string>
+  <string name="morphe_music_spectrogram_quality_maximum">Maks</string>
+  <string name="morphe_music_spectrogram_quiet">Suara pelan: %s</string>
+  <string name="morphe_music_spectrogram_quiet_hidden">disembunyikan</string>
+  <string name="morphe_music_spectrogram_quiet_normal">normal</string>
+  <string name="morphe_music_spectrogram_quiet_boosted">diperkuat</string>
+  <string name="morphe_music_spectrogram_sync">Sinkron: %s ms</string>
 </resources>

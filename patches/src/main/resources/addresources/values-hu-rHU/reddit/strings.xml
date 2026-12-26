@@ -712,6 +712,20 @@ Ez az alkalmazásban nem kapcsolható ki. Csak az alkalmazás adatainak törlés
   <string name="morphe_app_icon_choose_title">Alkalmazásikon kiválasztása</string>
   <string name="morphe_app_icon_default">Alapértelmezett</string>
   <string name="morphe_app_icon_unknown">Ismeretlen</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">Automatikus feliratok</string>
+  <string name="morphe_auto_captions_summary">Feliratokat jelenít meg azokon a videókon, amelyeknek nincs. A feliratokat a telefon készíti, így a hang nem kerül továbbításra. Android 13 vagy újabb verzió szükséges. A Reddit a mikrofon engedélyét kéri, de csak a videó hangját használja fel</string>
+  <string name="morphe_auto_captions_ai_hint">Feliratok videókhoz, beszéd szöveggé alakítása, nézés hang nélkül, nagyothallók</string>
+  <string name="morphe_auto_captions_engine_title">Felirat motor</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">CC gomb a videókon</string>
+  <string name="morphe_auto_captions_button_summary">Koppintson a CC gombra egy videón a feliratok elrejtéséhez vagy megjelenítéséhez</string>
+  <string name="morphe_auto_captions_button_show">Feliratok megjelenítése</string>
+  <string name="morphe_auto_captions_button_hide">Feliratok elrejtése</string>
+  <string name="morphe_auto_captions_downloading">A feliratmodell letöltése…</string>
+  <string name="morphe_auto_captions_nano_unavailable">A Gemini Nano nem érhető el ezen a telefonon. Android használata</string>
+  <string name="morphe_auto_captions_unavailable">A feliratok nem érhetők el ezen a telefonon</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Kezdőlap feed automatikus frissítésének kikapcsolása</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Egy idő utáni visszatérés az alkalmazáshoz már nem tölti újra a kezdőlap feedet és nem görgeti azt vissza a tetejére. A lehúzással történő frissítés továbbra is működik</string>

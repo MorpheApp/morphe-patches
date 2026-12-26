@@ -712,6 +712,20 @@ Seda ei saa rakenduses välja lülitada. See on tühistatav ainult rakenduse and
   <string name="morphe_app_icon_choose_title">Valige rakenduse ikoon</string>
   <string name="morphe_app_icon_default">Vaikimisi</string>
   <string name="morphe_app_icon_unknown">Tundmatu</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">Automaatsed subtiitrid</string>
+  <string name="morphe_auto_captions_summary">Kuvab videotel subtiitrid, kui neid pole. Subtiitrid loob sinu telefon, seega heli ei saadeta kuhugi. Nõuab Androidi 13 või uuemat versiooni. Reddit küsib mikrofoni luba, kuid kasutatakse ainult video heli</string>
+  <string name="morphe_auto_captions_ai_hint">Videote subtiitrid, kõnest tekst, vaatamine ilma helita, kuulmispuue</string>
+  <string name="morphe_auto_captions_engine_title">Subtiitrite mootor</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">CC-nupp videotel</string>
+  <string name="morphe_auto_captions_button_summary">Subtiitrite peitmiseks või kuvamiseks puuduta videol nuppu CC</string>
+  <string name="morphe_auto_captions_button_show">Kuva subtiitrid</string>
+  <string name="morphe_auto_captions_button_hide">Peida subtiitrid</string>
+  <string name="morphe_auto_captions_downloading">Subtiitrite mudelit laaditakse alla…</string>
+  <string name="morphe_auto_captions_nano_unavailable">Gemini Nano ei ole selles telefonis saadaval. Kasutatakse Androidi</string>
+  <string name="morphe_auto_captions_unavailable">Subtiitrid pole selles telefonis saadaval</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Keela avalehe voo automaatne värskendus</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Rakendusse mõne aja pärast naastulemine ei laadi enam avalehe voo uuesti ega liiguta seda üles. Lohista värskendamiseks toimib endiselt</string>

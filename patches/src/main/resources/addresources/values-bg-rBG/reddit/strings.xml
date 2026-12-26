@@ -712,6 +712,20 @@ Second \"item\" text"</string>
   <string name="morphe_app_icon_choose_title">Изберете икона на приложението</string>
   <string name="morphe_app_icon_default">По подразбиране</string>
   <string name="morphe_app_icon_unknown">Неизвестен</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">Автоматични субтитри</string>
+  <string name="morphe_auto_captions_summary">Показва субтитри върху видеа, които нямат такива. Телефонът ви ги генерира, така че звукът не се изпраща никъде. Изисква Android 13 или по-нов. Reddit иска разрешение за микрофона, но се използва само звукът от видеото</string>
+  <string name="morphe_auto_captions_ai_hint">Субтитри за видеа, преобразуване на реч в текст, гледане без звук, слаб слух</string>
+  <string name="morphe_auto_captions_engine_title">Двигател за субтитри</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">Бутон CC при видеата</string>
+  <string name="morphe_auto_captions_button_summary">Докоснете CC във видео, за да скриете или покажете субтитрите</string>
+  <string name="morphe_auto_captions_button_show">Показване на субтитрите</string>
+  <string name="morphe_auto_captions_button_hide">Скриване на субтитрите</string>
+  <string name="morphe_auto_captions_downloading">Изтегляне на езиковия модел за субтитри…</string>
+  <string name="morphe_auto_captions_nano_unavailable">Gemini Nano не е налично на този телефон. Използва се Android</string>
+  <string name="morphe_auto_captions_unavailable">Субтитрите не са налични на този телефон</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Деактивиране на автоматичното опресняване на началния фийд</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Връщането в приложението след известно време вече не презарежда началния фийд и не го премества най-горе. Плъзгането за опресняване все още работи</string>

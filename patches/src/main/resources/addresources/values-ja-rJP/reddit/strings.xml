@@ -712,6 +712,20 @@ Second \"item\" text"</string>
   <string name="morphe_app_icon_choose_title">アプリアイコンを選択</string>
   <string name="morphe_app_icon_default">デフォルト</string>
   <string name="morphe_app_icon_unknown">不明</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">自動生成字幕</string>
+  <string name="morphe_auto_captions_summary">字幕のない動画に字幕を表示します。端末内で生成するため、音声が外部に送信されることはありません。Android 13以降が必要です。Redditからマイクの権限を求められますが、使用されるのは動画の音声のみです</string>
+  <string name="morphe_auto_captions_ai_hint">動画の字幕, 音声文字起こし, 音なしで視聴, 難聴</string>
+  <string name="morphe_auto_captions_engine_title">字幕生成エンジン</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">動画上のCCボタン</string>
+  <string name="morphe_auto_captions_button_summary">動画上のCCボタンをタップすると、字幕の表示・非表示を切り替えられます</string>
+  <string name="morphe_auto_captions_button_show">字幕を表示</string>
+  <string name="morphe_auto_captions_button_hide">字幕を非表示</string>
+  <string name="morphe_auto_captions_downloading">字幕生成モデルをダウンロード中…</string>
+  <string name="morphe_auto_captions_nano_unavailable">この端末ではGemini Nanoを利用できないため、Android標準機能を使用します</string>
+  <string name="morphe_auto_captions_unavailable">この端末では字幕を利用できません</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">「ホーム」フィードの自動更新を無効化</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">しばらく経ってからアプリに戻っても、「ホーム」フィードが再読み込みされて最上部に移動することがなくなります。プルして更新する機能は引き続き利用可能です</string>

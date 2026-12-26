@@ -712,6 +712,20 @@ V aplikaci již nebude možné tuto funkci vypnout. Změna je možná pouze vyma
   <string name="morphe_app_icon_choose_title">Vyberte ikonu aplikace</string>
   <string name="morphe_app_icon_default">Výchozí</string>
   <string name="morphe_app_icon_unknown">Neznámá</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">Automatické titulky</string>
+  <string name="morphe_auto_captions_summary">Zobrazuje titulky u videí, které je nemají. Titulky vytváří váš telefon, takže zvuk nikam neodesílá. Vyžaduje Android 13 nebo novější. Reddit žádá o oprávnění k mikrofonu, ale používá se pouze zvuk videa</string>
+  <string name="morphe_auto_captions_ai_hint">Titulky k videím, převod řeči na text, sledování bez zvuku, neslyšící a nedoslýchaví</string>
+  <string name="morphe_auto_captions_engine_title">Engine titulků</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">Tlačítko CC u videí</string>
+  <string name="morphe_auto_captions_button_summary">Klepnutím na CC u videa skryjete nebo zobrazíte titulky</string>
+  <string name="morphe_auto_captions_button_show">Zobrazit titulky</string>
+  <string name="morphe_auto_captions_button_hide">Skrýt titulky</string>
+  <string name="morphe_auto_captions_downloading">Stahování modelu titulků…</string>
+  <string name="morphe_auto_captions_nano_unavailable">Gemini Nano není v tomto telefonu dostupný. Používá se Android</string>
+  <string name="morphe_auto_captions_unavailable">Titulky nejsou v tomto telefonu dostupné</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Zakázat automatické aktualizování domovského feedu</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Návrat do aplikace po nějaké době již neaktualizuje domovský feed a nepřesouvá jej nahoru. Přitáhnutí k aktualizaci stále funguje</string>

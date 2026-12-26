@@ -258,9 +258,12 @@ For at logge ind skal du trykke på fortsæt nedenfor"</string>
   <string name="morphe_hide_notification_media_prev_next_summary">Skjuler Forrige- og Næste-knapperne i medienotifikationen, på låseskærmen og i hovedtelefonkontrollerne</string>
   <string name="morphe_disable_notification_media_seekbar_title">Deaktiver søgebjælken</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Forhindrer, at søgebjælken kan trækkes på låseskærmen og i meddelelsespanelet</string>
-  <string name="morphe_seek_notification_media_prev_next_title">Søg med knapperne Forrige &amp; Næste</string>
-  <string name="morphe_seek_notification_media_prev_next_ai_hint">Gør knapperne på meddelelses- og låseskærmen til at spole frem og tilbage i stedet for at skifte spor</string>
-  <string name="morphe_seek_notification_media_prev_next_summary">Ændrer kontroller for medie-meddelelse, låseskærm og hovedtelefoner til at søge i stedet for at ændre videoer</string>
+  <string name="morphe_notification_media_prev_next_title">Knapperne Forrige &amp; Næste</string>
+  <string name="morphe_notification_media_prev_next_ai_hint">Få knapperne i notifikationen og på låseskærmen til at springe frem og tilbage i stedet for at skifte spor</string>
+  <string name="morphe_notification_media_prev_next_summary">Til medienotifikationen, låseskærmen og knapperne på headsettet</string>
+  <string name="morphe_notification_media_prev_next_entry_change_video">Skift videoer</string>
+  <string name="morphe_notification_media_prev_next_entry_seek">Spol tilbage og frem</string>
+  <string name="morphe_notification_media_prev_next_entry_hide">Skjul</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Længde for tilbagespoling</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Sekunder til at spole tilbage med knappen Forrige</string>
   <string name="morphe_seek_notification_media_fast_forward_length_title">Længde for fremspoling</string>
@@ -502,6 +505,10 @@ ID'et på den video, du ser, sendes til Return YouTube Dislike's API, og dine li
   <string name="morphe_glass_category_title">Glas</string>
   <string name="morphe_cancel">Annuller</string>
   <string name="morphe_comments_screen_summary">Vælg hvilke komponenter der vises i kommentarsektionen</string>
+  <string name="morphe_comment_translate_title">Oversæt kommentarer</string>
+  <string name="morphe_comment_translate_summary">Oversætter kommentarer, når de vises på skærmen</string>
+  <string name="morphe_comment_translate_style_title">Oversættelsesstil</string>
+  <string name="morphe_comment_translate_style_original_and_translated">Original (oversat)</string>
   <string name="morphe_copy_code">Kopiér kode</string>
   <string name="morphe_corner_radius_title">Hjørneradius</string>
   <string name="morphe_do_not_show_again">Vis ikke igen</string>
@@ -542,7 +549,9 @@ ID'et på den video, du ser, sendes til Return YouTube Dislike's API, og dine li
   <string name="morphe_private_user_id_title">Dit private bruger-id</string>
   <string name="morphe_rename">Omdøb</string>
   <string name="morphe_show_settings_button_title">Vis indstillingsknap</string>
-  <string name="morphe_show_settings_button_type_title">Indstillinger-knappen vises</string>
+  <string name="morphe_settings_button_entry_off">Fra</string>
+  <string name="morphe_settings_button_entry_morphe">Et tryk åbner Morphe-indstillinger, et langt tryk åbner appindstillinger</string>
+  <string name="morphe_settings_button_entry_app">Et tryk åbner appindstillinger, et langt tryk åbner Morphe-indstillinger</string>
   <string name="morphe_show_video_effect_menu_title">Vis menu for videoeffekter</string>
   <string name="morphe_submit">Indsend</string>
   <string name="morphe_time_adjustment_step_title">Trin for tidsjustering</string>

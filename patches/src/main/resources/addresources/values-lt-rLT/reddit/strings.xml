@@ -712,6 +712,20 @@ Programėlėje šios funkcijos įjungti nebebus galima. Galima atkurti tik išva
   <string name="morphe_app_icon_choose_title">Pasirinkite programos piktogramą</string>
   <string name="morphe_app_icon_default">Numatytasis</string>
   <string name="morphe_app_icon_unknown">Nežinoma</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">Automatiniai subtitrai</string>
+  <string name="morphe_auto_captions_summary">Rodo subtitrus vaizdo įrašams, kurie jų neturi. Subtitrus sukuria jūsų telefonas, todėl garsas niekur nesiunčiamas. Reikia Android 13 ar naujesnės versijos. Reddit prašo mikrofono leidimo, tačiau naudojamas tik vaizdo įrašo garsas</string>
+  <string name="morphe_auto_captions_ai_hint">Vaizdo įrašų subtitrai, kalbos vertimas į tekstą, žiūrėjimas be garso, klausos sutrikimas</string>
+  <string name="morphe_auto_captions_engine_title">Subtitrų variklis</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">CC mygtukas vaizdo įrašuose</string>
+  <string name="morphe_auto_captions_button_summary">Palieskite CC vaizdo įraše, kad paslėptumėte arba rodytumėte subtitrus</string>
+  <string name="morphe_auto_captions_button_show">Rodyti subtitrus</string>
+  <string name="morphe_auto_captions_button_hide">Slėpti subtitrus</string>
+  <string name="morphe_auto_captions_downloading">Atsisiunčiamas subtitrų modelis…</string>
+  <string name="morphe_auto_captions_nano_unavailable">Gemini Nano šiame telefone nepasiekiamas. Naudojamas Android</string>
+  <string name="morphe_auto_captions_unavailable">Subtitrai šiame telefone nepasiekiami</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Išjungti automatinį pagrindinio srauto atnaujinimą</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Grįžus į programėlę po kurio laiko, pagrindinis srautas nebebus automatiškai perkraunamas ir perkeltas į viršų. Traukiant žemyn atnaujinimo funkcija vis tiek veikia</string>

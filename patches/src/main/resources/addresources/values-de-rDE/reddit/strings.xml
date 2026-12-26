@@ -712,6 +712,20 @@ Dies kann nicht in der App deaktiviert werden. Nur das Löschen der App-Daten ma
   <string name="morphe_app_icon_choose_title">App-Symbol auswählen</string>
   <string name="morphe_app_icon_default">Standard</string>
   <string name="morphe_app_icon_unknown">Unbekannt</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">Automatische Untertitel</string>
+  <string name="morphe_auto_captions_summary">Zeigt Untertitel für Videos an, die keine haben. Dein Telefon erstellt sie, daher wird der Ton nirgendwohin gesendet. Benötigt Android 13 oder neuer. Reddit fragt nach der Berechtigung für das Mikrofon, aber es wird nur der Ton des Videos verwendet</string>
+  <string name="morphe_auto_captions_ai_hint">Untertitel für Videos, Sprache-zu-Text, Video ohne Ton ansehen, schwerhörig</string>
+  <string name="morphe_auto_captions_engine_title">Untertitel-Engine</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">CC-Schaltfläche bei Videos</string>
+  <string name="morphe_auto_captions_button_summary">Tippe auf CC bei einem Video, um Untertitel auszublenden oder anzuzeigen</string>
+  <string name="morphe_auto_captions_button_show">Untertitel anzeigen</string>
+  <string name="morphe_auto_captions_button_hide">Untertitel ausblenden</string>
+  <string name="morphe_auto_captions_downloading">Caption-Modell wird heruntergeladen…</string>
+  <string name="morphe_auto_captions_nano_unavailable">Gemini Nano ist auf diesem Telefon nicht verfügbar. Android wird verwendet</string>
+  <string name="morphe_auto_captions_unavailable">Untertitel sind auf diesem Telefon nicht verfügbar</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">Automatisches Aktualisieren des Home-Feeds deaktivieren</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Wenn man nach einer Weile zur App zurückkehrt, wird der Home-Feed nicht mehr neu geladen und an den Anfang verschoben. „Nach unten ziehen zum Aktualisieren“ funktioniert weiterhin</string>

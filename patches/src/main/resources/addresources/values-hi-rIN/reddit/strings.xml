@@ -712,6 +712,20 @@ Second \"item\" text"</string>
   <string name="morphe_app_icon_choose_title">ऐप आइकन चुनें</string>
   <string name="morphe_app_icon_default">डिफ़ॉल्ट</string>
   <string name="morphe_app_icon_unknown">अज्ञात</string>
+  <!-- misc.autocaptions.autoCaptionsPatch -->
+  <string name="morphe_auto_captions_title">स्वचालित कैप्शन</string>
+  <string name="morphe_auto_captions_summary">उन वीडियो पर कैप्शन दिखाता है जिनमें कोई कैप्शन नहीं है। कैप्शन आपका फ़ोन बनाता है, इसलिए आवाज़ कहीं नहीं भेजी जाती। इसके लिए Android 13 या उसके बाद का संस्करण चाहिए। Reddit माइक्रोफ़ोन की अनुमति माँगता है, लेकिन केवल वीडियो की आवाज़ का उपयोग होता है</string>
+  <string name="morphe_auto_captions_ai_hint">वीडियो के लिए सबटाइटल, भाषण से टेक्स्ट, बिना आवाज़ के देखें, कम सुनने वाले</string>
+  <string name="morphe_auto_captions_engine_title">कैप्शन इंजन</string>
+  <string name="morphe_auto_captions_engine_entry_android">Android</string>
+  <string name="morphe_auto_captions_engine_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_auto_captions_button_title">वीडियो पर CC बटन</string>
+  <string name="morphe_auto_captions_button_summary">कैप्शन छिपाने या दिखाने के लिए किसी वीडियो पर CC पर टैप करें</string>
+  <string name="morphe_auto_captions_button_show">कैप्शन दिखाएं</string>
+  <string name="morphe_auto_captions_button_hide">कैप्शन छिपाएं</string>
+  <string name="morphe_auto_captions_downloading">कैप्शन मॉडल डाउनलोड हो रहा है…</string>
+  <string name="morphe_auto_captions_nano_unavailable">इस फ़ोन पर Gemini Nano उपलब्ध नहीं है। Android का उपयोग किया जा रहा है</string>
+  <string name="morphe_auto_captions_unavailable">इस फ़ोन पर कैप्शन उपलब्ध नहीं हैं</string>
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <string name="morphe_disable_home_feed_auto_refresh_title">होम फ़ीड का अपने आप रीफ़्रेश होना बंद करें</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">कुछ समय बाद ऐप पर वापस आने से अब होम फ़ीड दोबारा लोड नहीं होता और न ही वह ऊपर चला जाता है। \'Pull to refresh\' अभी भी काम करता है</string>

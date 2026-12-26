@@ -629,6 +629,8 @@ Per solucionar-ho, activa \"Simular retransmissions de vídeo\" i canvia el \"Cl
   <string name="morphe_volume_boost_title">Augment de volum</string>
   <string name="morphe_volume_boost_summary">Desllisar cap amunt passat el volum màxim l\'augmenta, cosa que pot distorsionar l\'àudio fort</string>
   <!-- layout.animations.forceAnimationsPatch -->
+  <string name="morphe_animate_search_cursor_title">Anima el cursor de la barra de cerca</string>
+  <string name="morphe_animate_search_cursor_summary">El cursor es desplaça mentre escrius i s\'esvaeix en lloc de parpellejar</string>
   <string name="morphe_force_animations_title">Forçar animacions</string>
   <string name="morphe_force_animations_entry_default">Per defecte</string>
   <string name="morphe_force_animations_entry_always_on">Sempre activat</string>
@@ -746,6 +748,8 @@ Per accedir a la Configuració, activeu el botó de Configuració a través de:
   <string name="morphe_navigation_bar_glass_bottom_margin_summary">Ajusta l\'espai entre la barra de navegació de vidre i la part inferior de la pantalla o la navegació del sistema</string>
   <string name="morphe_navigation_bar_glass_edge_title">Borda de la barra de navegació de vidre</string>
   <string name="morphe_navigation_bar_glass_edge_summary">Dibuixa la borda de llum al voltant de la barra de navegació de vidre</string>
+  <string name="morphe_navigation_bar_glass_edge_match_player_title">Fes coincidir la vora amb els controls del reproductor</string>
+  <string name="morphe_navigation_bar_glass_edge_match_player_summary">Dibuixa la vora de la barra de navegació de vidre amb la mateixa línia fina i uniforme que la dels controls de vidre del reproductor</string>
   <string name="morphe_navigation_bar_glass_opacity_summary">Ajusta el nivell de transparència de la barra de navegació de vidre (0 és transparent, 100 és opac)</string>
   <string name="morphe_navigation_bar_glass_round_title">Barra de navegació de vid arrodonida</string>
   <string name="morphe_navigation_bar_glass_round_summary">Dona a la barra de navegació de vid extrems arrodonits, en lloc de cantonades com el miniplayer de vid</string>
@@ -762,7 +766,6 @@ Per accedir a la Configuració, activeu el botó de Configuració a través de:
   <string name="morphe_show_downloads_button_title">Mostrar botó de descàrregues</string>
   <string name="morphe_show_history_button_title">Mostrar botó d\'historial</string>
   <string name="morphe_show_search_button_title">Mostra el botó de Cerca</string>
-  <string name="morphe_show_settings_button_type_summary">Quan està activat, tocar obre els ajustos de Morphe i mantenir premut obre els ajustos de YouTube, desactiva per intercanviar</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_show_watch_later_button_title">Mostrar el botó Veure més tard</string>
   <string name="morphe_swap_create_with_notifications_button_title">Intercanvia el botó de Crear amb el de Notificacions</string>
@@ -772,10 +775,10 @@ Per accedir a la Configuració, activeu el botó de Configuració a través de:
   <string name="morphe_you_button_account_switcher_title">Accés directe al canvi de compte</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">Mantingueu premut el botó \"Tu\" per obrir el canvi de compte</string>
-  <string name="morphe_hide_account_picture_title">Oculta la foto del compte</string>
-  <string name="morphe_hide_account_picture_summary">Substitueix la foto del teu perfil a la pestanya \"Tu\" per una icona de compte genèrica</string>
-  <string name="morphe_hide_account_picture_as_library_title">Mostra la pestanya com a Biblioteca</string>
-  <string name="morphe_hide_account_picture_as_library_summary">Substitueix la foto del teu perfil a la pestanya \"Tu\" per una icona de biblioteca de vídeos i anomena la pestanya Biblioteca</string>
+  <string name="morphe_you_tab_icon_title">Icona de la pestanya \'Tu\'</string>
+  <string name="morphe_you_tab_icon_entry_account_picture">Imatge del compte</string>
+  <string name="morphe_you_tab_icon_entry_generic">Icona genèrica del compte</string>
+  <string name="morphe_you_tab_icon_entry_library">Icona de la biblioteca de vídeos; la pestanya s\'anomena Biblioteca</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Botons de superposició</string>
   <string name="morphe_overlay_buttons_screen_summary">Tria quins botons apareixen sobre el reproductor de vídeo</string>
@@ -1169,8 +1172,6 @@ Cada resposta conté més dades, per la qual cosa els títols i les miniatures p
   <string name="morphe_dearrow_titles_search_title">Resultats de la cerca</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">Pestanya Subscripcions</string>
-  <string name="morphe_dearrow_unblur_thumbnails_title">Mostra miniatures sense desenfocar</string>
-  <string name="morphe_dearrow_unblur_thumbnails_summary">També substitueix les miniatures que YouTube desenfoca com a contingut sensible, perquè no estiguin desenfocades</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">Mostra el botó de DeArrow</string>
   <string name="morphe_dearrow_vote_button_summary">Afegeix un botó a la part superior del reproductor de vídeo per votar els títols i miniatures de DeArrow, o per enviar-ne de nous</string>
@@ -1296,8 +1297,10 @@ Disseny d'automoció
   <string name="morphe_bypass_ambient_mode_restrictions_title">Omiteix les restriccions del mode ambient</string>
   <string name="morphe_bypass_ambient_mode_restrictions_summary">Permet que el mode Ambient es mantingui actiu en el mode d\'estalvi de bateria</string>
   <string name="morphe_disable_ambient_mode_title">Desactivar el mode ambient</string>
-  <string name="morphe_disable_ambient_mode_ai_hint">La resplendora dels colors del vídeo al voltant del reproductor en el mode fosc</string>
-  <string name="morphe_disable_fullscreen_ambient_mode_title">Desactivar el mode Ambient a pantalla completa</string>
+  <string name="morphe_disable_ambient_mode_where_ai_hint">El resplendor dels colors del vídeo al voltant del reproductor en mode fosc</string>
+  <string name="morphe_disable_ambient_mode_where_entry_never">Mai</string>
+  <string name="morphe_disable_ambient_mode_where_entry_fullscreen">A pantalla completa</string>
+  <string name="morphe_disable_ambient_mode_where_entry_always">Sempre</string>
   <string name="morphe_enhanced_ambient_mode_title">Mode Ambient millorat</string>
   <string name="morphe_enhanced_ambient_mode_summary">Il·lumina tota la pàgina de visionat i les barres negres amb el vídeo, en lloc del mode Ambient</string>
   <string name="morphe_enhanced_ambient_mode_battery_saving_title">Estalvi de bateria</string>
@@ -1343,6 +1346,7 @@ Configuració → Reproducció (o Reproducció automàtica) → Reproducció aut
   <string name="morphe_hide_account_menu_badges_title">Amaga els distintius</string>
   <string name="morphe_hide_account_menu_downloads_title">Oculta les descàrregues</string>
   <string name="morphe_hide_account_menu_filter_strings_title">Filtre del menú inferior de Biblioteca / Tu</string>
+  <string name="morphe_filter_names_add_text_hint">Part d\'un nom per amagar</string>
   <string name="morphe_filter_names_discovered_hint">Els elements s\'enumeren aquí un cop s\'han mostrat a l\'aplicació</string>
   <string name="morphe_hide_account_menu_filter_strings_summary">Elements del menú inferior de Biblioteca / Tu per ocultar</string>
   <string name="morphe_hide_account_menu_liked_videos_title">Amaga \"Vídeos que m\'agraden\"</string>
@@ -1431,10 +1435,11 @@ Configuració → Reproducció (o Reproducció automàtica) → Reproducció aut
           This button usually appears when searching for a YouTube creator. -->
   <string name="morphe_hide_show_more_button_title">Amaga el botó \"Mostra\'n més\"</string>
   <string name="morphe_hide_show_more_button_summary">Amaga el botó d\'expandir sota els vídeos dels resultats de la cerca</string>
-  <string name="morphe_hide_subscribed_channels_bar_title">Ocultar barra de canals subscrits</string>
-  <string name="morphe_hide_subscribed_channels_bar_ai_hint">Elimina la fila horitzontal d\'avatars de canals a la part superior de Subscripcions</string>
-  <string name="morphe_hide_subscribed_channels_bar_names_title">Ocultar noms de canals subscrits</string>
-  <string name="morphe_hide_subscribed_channels_bar_names_summary">Oculta els noms dels canals a la barra de canals subscrits</string>
+  <string name="morphe_subscribed_channels_bar_title">Barra de canals subscrits</string>
+  <string name="morphe_subscribed_channels_bar_ai_hint">Elimina la fila horitzontal d\'avatars de canals a la part superior de Subscripcions</string>
+  <string name="morphe_subscribed_channels_bar_entry_show">Mostra</string>
+  <string name="morphe_subscribed_channels_bar_entry_hide_names">Amaga els noms dels canals</string>
+  <string name="morphe_subscribed_channels_bar_entry_hide">Amaga</string>
   <string name="morphe_hide_subscribers_community_guidelines_title">Amaga les directrius per als subscriptors</string>
   <string name="morphe_hide_surveys_title">Amaga les enquestes</string>
   <string name="morphe_hide_surveys_summary">Amagar les enquestes i els avisos sobre la precisió de les recomanacions del flux</string>
@@ -1516,6 +1521,7 @@ Configuració → Reproducció (o Reproducció automàtica) → Reproducció aut
   <string name="morphe_hide_comments_preview_comment_cards_title">Amagar les targetes de vista prèvia dels comentaris</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Amaga les targetes lliscants i l\'indicador de pàgina que apareixen al botó de comentaris</string>
   <string name="morphe_hide_comments_section_title">Amagar secció de comentaris</string>
+  <string name="morphe_hide_comments_section_in_player_title">Amaga la secció de comentaris al reproductor de vídeo</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Ocultar la secció de comentaris al feed de l\'Inici</string>
   <string name="morphe_hide_comments_topics_title">Ocultar \"Temes\"</string>
   <string name="morphe_hide_comments_topics_summary">Oculta l\'opció de la barra de filtres \"Temes\" i les previsualitzacions de comentaris per \"Tema\" sota el vídeo</string>
@@ -1691,7 +1697,11 @@ Limitacions:
   <string name="morphe_post_buttons_screen_summary">Tria la disposició dels botons sota les publicacions de la comunitat i quins botons vols ocultar</string>
   <string name="morphe_hide_post_comments_preview_title">Ocultar vista prèvia de comentaris</string>
   <string name="morphe_hide_post_comments_preview_summary">Oculta la vista prèvia dels comentaris sota les publicacions</string>
-  <string name="morphe_hide_post_dislike_button_summary">Amb el disseny Imposat, l\'espai del botó es manté buit</string>
+  <string name="morphe_post_like_dislike_buttons_title">Botons de m\'agrada i no m\'agrada</string>
+  <string name="morphe_post_like_dislike_buttons_summary">Si només s\'amaga el botó de no m\'agrada, el disseny forçat deixa el seu espai buit</string>
+  <string name="morphe_post_like_dislike_buttons_entry_show">Mostra</string>
+  <string name="morphe_post_like_dislike_buttons_entry_hide_dislike">Amaga el no m\'agrada</string>
+  <string name="morphe_post_like_dislike_buttons_entry_hide">Amaga tots dos</string>
   <string name="morphe_hide_post_share_button_summary">El botó de descàrrega de les imatges de la publicació s\'està dibuixant al costat del botó de Compartir, per així que també s\'oculta</string>
   <string name="morphe_post_buttons_layout_title">Disseny dels botons de publicació</string>
   <string name="morphe_post_buttons_layout_entry_1">Servidor</string>
@@ -1768,6 +1778,7 @@ Per mostrar el menú 'Audio Track', canvia 'Spoof video streams' a qualsevol cli
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Desactivar el toc doble per a M\'agrada</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Desactivar el desplaçament horitzontal</string>
+  <string name="morphe_disable_shorts_swiping_title">Desactiva el desplaçament amb lliscament</string>
   <string name="morphe_disable_shorts_vertical_swiping_title">Desactivar el desllisement vertical</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Ocultar les etiquetes dels botons d\'acció</string>
   <string name="morphe_hide_shorts_ai_button_title">Ocultar botó d\'IA</string>
@@ -1776,6 +1787,7 @@ Per mostrar el menú 'Audio Track', canvia 'Spoof video streams' a qualsevol cli
   <string name="morphe_hide_shorts_effect_button_title">Amaga el botó d\'efectes</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Ocultar l\'etiqueta de l\'enllaç del vídeo</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Elimina la píxula del clip complet related superior al títol dels Shorts</string>
+  <string name="morphe_hide_shorts_gemini_button_title">Amaga el botó de Gemini</string>
   <string name="morphe_hide_shorts_gesture_hints_title">Ocultar indicadors de gestos</string>
   <string name="morphe_hide_shorts_green_screen_button_title">Amaga el botó \"Pantalla verda\"</string>
   <string name="morphe_hide_shorts_hashtag_button_title">Amaga el botó de Hashtag</string>
@@ -1969,6 +1981,7 @@ Per mostrar el menú 'Audio Track', canvia 'Spoof video streams' a qualsevol cli
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">En les reproduccions de transmissions en directe i Estrenes, els comentaris temporitzats també es mostren amb el xat</string>
   <string name="morphe_niconico_comments_translate_title">Traduir comentaris</string>
   <string name="morphe_niconico_comments_translate_summary">Tradueix els comentaris en llengües estranyes abans de mostrar-los a la pantalla</string>
+  <string name="morphe_niconico_comments_translate_color_title">Color del text traduït</string>
   <string name="morphe_niconico_comments_translation_title">Traducció</string>
   <string name="morphe_niconico_comments_travel_duration_title">Durada del trajecte</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Quants segons triguen els comentaris a creuar la pantalla. Els valors més baixos es mouen més ràpid</string>
@@ -2035,6 +2048,8 @@ Per mostrar el menú 'Audio Track', canvia 'Spoof video streams' a qualsevol cli
   <string name="morphe_player_icon_style_entry_regular">Fina</string>
   <string name="morphe_player_icon_style_entry_bold">Negreta</string>
   <string name="morphe_player_icon_style_entry_custom">Personalitzat</string>
+  <string name="morphe_tint_player_icons_title">Utilitza el color del tema per a les icones del reproductor</string>
+  <string name="morphe_tint_player_icons_summary">Els botons del reproductor usen el color del text i de les icones del tema en lloc del blanc. No s\'usen els colors massa foscos per veure\'s sobre un vídeo</string>
   <!-- layout.player.overlay.customPlayerOverlayOpacityPatch -->
   <string name="morphe_player_overlay_opacity_title">Opacitat de la capa superposada del reproductor</string>
   <!-- layout.player.playlistpanel.fullscreenPlaylistPanelPatch -->
@@ -2058,8 +2073,11 @@ Per mostrar el menú 'Audio Track', canvia 'Spoof video streams' a qualsevol cli
   <string name="morphe_ryd_feed_counts_position_entry_1">Al costat del recompte de visualitzacions</string>
   <string name="morphe_ryd_feed_counts_position_entry_2">Centre dreta</string>
   <string name="morphe_ryd_feed_counts_position_entry_3">Superior esquerra</string>
-  <string name="morphe_ryd_feed_like_count_title">Mostrar el recompte de m\'agrada de la miniatura del feed</string>
-  <string name="morphe_ryd_feed_like_ratio_title">Mostrar el percentatge de m\'agrada de la miniatura del feed</string>
+  <string name="morphe_ryd_feed_likes_title">M\'agrada a les miniatures del fil</string>
+  <string name="morphe_ryd_feed_likes_entry_off">Desactivat</string>
+  <string name="morphe_ryd_feed_likes_entry_count">Recompte de m\'agrada</string>
+  <string name="morphe_ryd_feed_likes_entry_percentage">Percentatge de m\'agrada</string>
+  <string name="morphe_ryd_feed_likes_entry_both">Recompte i percentatge de m\'agrada</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">No m\'agrada</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2181,12 +2199,13 @@ Per mostrar el menú 'Audio Track', canvia 'Spoof video streams' a qualsevol cli
   <string name="morphe_change_start_page_entry_your_videos">Els teus vídeos</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_hide_status_bar_title">Ocultar la barra d\'estat</string>
-  <string name="morphe_hide_status_bar_ai_hint">Oculta la barra del sistema de la part superior amb el rellotge, la bateria i les notificacions</string>
-  <string name="morphe_hide_status_bar_summary">Oculta la barra d\'estat del sistema. Desllisa cap avall des de la part superior per mostrar-la durant un moment</string>
+  <string name="morphe_hide_status_bar_mode_ai_hint">Amaga la barra del sistema a la part superior amb l\'hora, la bateria i les notificacions</string>
+  <string name="morphe_hide_status_bar_mode_summary">Llisca cap avall des de la vora superior per mostrar la barra d\'estat durant un moment. El mode taula és quan un dispositiu està plegat per la meitat, amb el vídeo a la meitat superior i els controls a la meitat inferior</string>
+  <string name="morphe_hide_status_bar_mode_entry_never">Mai</string>
+  <string name="morphe_hide_status_bar_mode_entry_tabletop">En mode taula</string>
+  <string name="morphe_hide_status_bar_mode_entry_always">Sempre</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">Mantenir el reproductor sota el retall de la pantalla</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">Desplaça el reproductor de vídeo en vertical sota el retall de la pantalla quan la barra d\'estat està oculta, deixant una barra buida a la part superior. Desactiva aquesta opció per permetre que el vídeo ompli la pantalla darrere del retall</string>
-  <string name="morphe_hide_status_bar_tabletop_title">Ocultar la barra d\'estat en mode taula</string>
-  <string name="morphe_hide_status_bar_tabletop_summary">Oculta la barra d\'estat del sistema mentre es mira un vídeo en mode taula d\'un dispositiu plegat per la meitat, amb el vídeo a la meitat superior i els controls de reproducció a la meitat inferior</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Habilitar la pantalla de càrrega amb degradat</string>
   <string name="morphe_gradient_loading_screen_summary">Mostra un fons degradat a la pantalla de càrrega en lloc d\'un color sòlid</string>
@@ -2319,6 +2338,16 @@ La llista es descarrega des de GitHub i els vídeos es filtren al vostre disposi
   <string name="morphe_external_browser_summary">Obre els enllaços en un navegador extern en lloc del navegador de l\'aplicació</string>
   <!-- misc.links.openSharedLinksPatch -->
   <string name="morphe_open_shared_links_no_link">No hi ha cap enllaç de YouTube al text compartit</string>
+  <!-- misc.litho.filter.lithoThreadLimitPatch -->
+  <string name="morphe_disable_litho_thread_limit_title">Desactiva el límit de fils de Litho</string>
+  <string name="morphe_disable_litho_thread_limit_summary">Permet que l\'aplicació prepari diversos components de disseny alhora en lloc d\'un per un, cosa que pot fer que les pàgines es carreguin més ràpid</string>
+  <string name="morphe_disable_litho_thread_limit_user_dialog_message">"Morphe limita Litho, el renderitzador de disseny de l'aplicació, a 1 fil per evitar problemes de disseny.
+
+Desactivar el límit pot causar:
+• Que els prestatges de la pestanya Tu, com Historial i Llistes de reproducció, a vegades desapareguin
+• Que es mostrin components amagats només en algunes pestanyes o que s'amaguin a la pestanya equivocada
+
+Si notes aquests problemes, desactiva aquesta configuració."</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">Forçar RenderNext</string>
   <string name="morphe_force_rendernext_summary">Dibuixa els components del layout amb RenderNext, el renderitzador més nou de l\'app. Els components ocults per Morphe encara es dibuixen amb Litho</string>
@@ -2550,16 +2579,20 @@ La reproducció de vídeos amb AV1 pot tenir talls o pèrdues de fotogrames"</st
   <string name="morphe_playback_buffer_size_entry_medium">Mitjana</string>
   <string name="morphe_playback_buffer_size_entry_maximum">Màxima</string>
   <!-- video.codecs.disableVideoCodecsPatch -->
-  <string name="morphe_disable_hdr_video_title">Desactivar vídeo HDR</string>
-  <string name="morphe_disable_hdr_video_ai_hint">Els vídeos HDR es veuen massa brillants, descolorits o els colors no són correctes</string>
-  <string name="morphe_force_hdr_video_title">Forçar vídeo HDR</string>
-  <string name="morphe_force_hdr_video_summary">Força l\'aplicació a reconèixer aquest dispositiu com a compatible amb HDR</string>
-  <string name="morphe_force_hdr_video_user_dialog_message">"Utilitza això si la descodificació HDR funciona però YouTube no ofereix HDR, com passa en alguns dispositius HyperOS que oculten HLG.
+  <string name="morphe_hdr_video_title">Vídeo HDR</string>
+  <string name="morphe_hdr_video_ai_hint">Els vídeos HDR es veuen massa brillants, desdibuixats o els colors es veuen malament</string>
+  <string name="morphe_hdr_video_entry_default">Predeterminat</string>
+  <string name="morphe_hdr_video_entry_disable">Desactivar</string>
+  <string name="morphe_hdr_video_entry_force">Força</string>
+  <string name="morphe_hdr_video_user_dialog_message">"Desactiva
+• Els vídeos es reprodueixen sense HDR
 
-Limitacions:
-• Els colors poden veure's incorrectament si la pantalla no pot mostrar HDR realment
+Força
+• L'aplicació considera aquest dispositiu compatible amb HDR
+• Utilitza-ho si la descodificació HDR funciona però YouTube no ofereix HDR, com passa en alguns dispositius HyperOS que amaguen HLG
+• Els colors es poden veure malament si la pantalla no pot mostrar HDR realment
 • La reproducció pot fallar si el descodificador no pot gestionar HDR
-• L'HDR encara depèn del client que emula els fluxos de vídeo"</string>
+• L'HDR depèn igualment dels fluxos de vídeo del client simulat"</string>
   <string name="morphe_video_codec_title">Còdec de vídeo</string>
   <string name="morphe_video_codec_ai_hint">Trieu un format de vídeo més lleuger per estalviar bateria i reduir la calor</string>
   <string name="morphe_video_codec_entry_default">Per defecte</string>
@@ -2662,6 +2695,7 @@ AVC (H.264)
 El registre automàtic és opcional. S'atura en mode incògnit o quan canvia el compte"</string>
   <string name="morphe_series_tracker_follow_unavailable">No s\'han pogut carregar els episodis. Pots desar la llista de reproducció com a marcador</string>
   <string name="morphe_series_tracker_followed">Sèries seguides</string>
+  <string name="morphe_series_tracker_hide_episode">Amaga l\'episodi en aquesta sèrie</string>
   <string name="morphe_series_tracker_hide_watched">Ocultar els vistos</string>
   <string name="morphe_series_tracker_identity_unavailable">El seguiment no es pot activar en mode incògnit o abans que YouTube hagi carregat l\'estat actual del compte. Torna a l\'Inici i torna-ho a intentar. No cal iniciar sessió</string>
   <string name="morphe_series_tracker_marked">Episodis marcats com a vistos</string>
@@ -2692,12 +2726,15 @@ El registre automàtic s'atura en mode incògnit, quan la identitat del compte n
   <string name="morphe_series_tracker_recovery_duplicate">Aquest episodi ara apareix més d\'una vegada. Escolliu des de quin voleu continuar</string>
   <string name="morphe_series_tracker_recovery_missing">L\'episodi desat ja no està en aquesta llista de reproducció. S\'ha conservat la vostra posició desada</string>
   <string name="morphe_series_tracker_removed">Sèries eliminades</string>
+  <string name="morphe_series_tracker_restore_all_episodes">Restaura tots els episodis amagats</string>
+  <string name="morphe_series_tracker_restore_episode">Restaura l\'episodi amagat</string>
   <string name="morphe_series_tracker_resume_at">Reprèn a %s</string>
   <string name="morphe_series_tracker_reverse_order">Invertir l\'ordre de la llista de reproducció</string>
   <string name="morphe_series_tracker_saved_position">Vídeo desat · %s</string>
   <string name="morphe_series_tracker_search_series">Cercar sèries</string>
   <string name="morphe_series_tracker_show_button_title">Mostrar botó de Seguiment de sèries</string>
   <string name="morphe_series_tracker_show_button_summary">Afegeix un botó al reproductor per seguir o obrir la sèrie del vídeo actual</string>
+  <string name="morphe_series_tracker_show_hidden_episodes">Mostra els episodis amagats</string>
   <string name="morphe_series_tracker_show_navigation_button_title">Mostrar Sèries a la barra de navegació</string>
   <string name="morphe_series_tracker_start_here">Comença aquí</string>
   <string name="morphe_series_tracker_start_saved">Punt de partida desat</string>
