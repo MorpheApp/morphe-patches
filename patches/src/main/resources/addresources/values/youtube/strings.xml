@@ -117,6 +117,8 @@ Second \"item\" text"</string>
     <string name="morphe_copy_comments_title">Copy comments</string>
     <string name="morphe_copy_comments_summary">Tap and hold a comment to copy it</string>
     <string name="morphe_copy_comments_success">Comment copied to clipboard</string>
+    <string name="morphe_copy_post_text_title">Copy full post text</string>
+    <string name="morphe_copy_post_text_summary">Long press a post to copy its full text to the clipboard</string>
     <string name="morphe_copy_select_text_title">Select text of descriptions and posts</string>
     <string name="morphe_copy_select_text_summary">Tap and hold a video description or a post to select and copy any part of it</string>
     <string name="morphe_copy_select_text_copy_all">Copy all</string>
@@ -536,6 +538,13 @@ Info: May not work on live streams"</string>
     <!-- interaction.postimages.openPostImagesFullscreenPatch -->
     <string name="morphe_open_post_images_fullscreen_title">Open post images in fullscreen</string>
     <string name="morphe_open_post_images_fullscreen_summary">Tapping an image of a post opens it in fullscreen, instead of the posts feed</string>
+
+    <string name="morphe_expand_feed_post_text_title">Expand feed post text on tap</string>
+    <string name="morphe_expand_feed_post_text_summary">Tap community post text in the feed to expand or collapse it</string>
+    <string name="morphe_show_full_feed_post_text_title">Show full feed post text</string>
+    <string name="morphe_show_full_feed_post_text_summary">Always show the complete text of community posts in feed carousels</string>
+    <string name="morphe_disable_post_card_community_navigation_title">Disable community navigation from post cards</string>
+    <string name="morphe_disable_post_card_community_navigation_summary">Prevent text and card background taps from opening the community. Tap the community title to visit it</string>
 
     <!-- interaction.postimages.postImageDownloadPatch -->
     <string name="morphe_post_image_download_title">Download post images</string>

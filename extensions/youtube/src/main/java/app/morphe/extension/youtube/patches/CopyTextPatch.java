@@ -56,8 +56,9 @@ public final class CopyTextPatch {
 
     private static final boolean COPY_VIDEO_TITLE = Settings.COPY_VIDEO_TITLE.get();
     private static final boolean COPY_COMMENTS = Settings.COPY_COMMENTS.get();
+    private static final boolean COPY_POST_TEXT = Settings.COPY_POST_TEXT.get();
     private static final boolean SELECT_TEXT = Settings.COPY_SELECT_TEXT.get();
-    private static final boolean ENABLED = COPY_VIDEO_TITLE || COPY_COMMENTS || SELECT_TEXT;
+    private static final boolean ENABLED = COPY_VIDEO_TITLE || COPY_COMMENTS || SELECT_TEXT || COPY_POST_TEXT;
 
     /**
      * Element of the description panel, which is a list of segments: texts, and attachments
@@ -96,6 +97,7 @@ public final class CopyTextPatch {
      * Shorter texts of a post are the counts and the buttons, such as "12" or "Like".
      */
     private static final int MIN_POST_TEXT_LENGTH = 8;
+    private static final Map<String, String> postTexts = Utils.createSizeRestrictedMap(300, true);
     private static final int MAX_SELECTABLE_TEXTS = 300;
 
     private static final int MAX_COMMENTS = 200;
@@ -198,6 +200,13 @@ public final class CopyTextPatch {
                 return text;
             }
 
+            if (COPY_POST_TEXT && isSelectableText(contextInterface, trimmed)
+                    && contextInterface.patch_getIdentifier() != null
+                    && contextInterface.patch_getIdentifier().startsWith("post")) {
+                synchronized (postTexts) {
+                    postTexts.put(normalize(trimmed), trimmed);
+                }
+            }
             if (SELECT_TEXT && isSelectableText(contextInterface, trimmed)) {
                 String key = normalize(trimmed);
                 synchronized (selectableTexts) {
@@ -728,6 +737,17 @@ public final class CopyTextPatch {
                     return true;
                 }
             }
+            if (COPY_POST_TEXT) {
+                String post;
+                synchronized (postTexts) {
+                    String key = findShownText(normalize(itemText), postTexts.keySet());
+                    post = key == null ? null : postTexts.get(key);
+                }
+                if (post != null) {
+                    setTouchedText(post, "morphe_copy_select_text_success", false);
+                    return true;
+                }
+            }
             if (SELECT_TEXT && selectableTexts) {
                 String selectable = findSelectableText(itemText);
                 if (selectable != null) {
@@ -768,7 +788,7 @@ public final class CopyTextPatch {
     /**
      * Shows the text in a dialog where any part of it can be selected and copied.
      */
-    private static void showSelectTextDialog(Context context, String text) {
+    public static void showSelectTextDialog(Context context, String text) {
         try {
             new CustomDialog.Builder(context)
                     .setTitle(str("morphe_copy_select_text_dialog_title"))
