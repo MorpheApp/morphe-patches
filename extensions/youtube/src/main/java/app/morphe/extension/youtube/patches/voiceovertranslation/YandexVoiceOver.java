@@ -274,6 +274,11 @@ final class YandexVoiceOver {
                     }
 
                     @Override
+                    public void onRetry() {
+                        startTextToSpeech();
+                    }
+
+                    @Override
                     public void onTrack(TranslatedTrack track, YandexVoice voice) {
                         trackVoice = voice;
                         prepare(track);

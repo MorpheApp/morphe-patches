@@ -93,6 +93,11 @@ public final class YandexTranslationJob {
         void onStep(Step step, long done, long total);
 
         /**
+         * A request failed, and is sent again after some seconds.
+         */
+        void onRetry();
+
+        /**
          * Called again with the complete track, if the first one is not.
          */
         void onTrack(TranslatedTrack track, YandexVoice voice);
@@ -290,24 +295,18 @@ public final class YandexTranslationJob {
             throw new FailedException(Failure.SIGN_IN, "Not signed in");
         }
 
-        Availability availability = YandexTranslationClient.getAvailability(
-                video, sourceLanguage, targetLanguage, live);
-        Logger.printDebug(() -> "Yandex " + voice + " translation of " + video.id() + ": " + availability);
-        checkCanceled();
-        if (availability == Availability.FAILED) {
-            throw new FailedException(Failure.TRANSLATION, "The server failed to translate the video before");
-        }
-        if (availability == Availability.NOT_TRANSLATED && !uploadedAudio.contains(key)) {
-            getSourceAudio();
-        }
-
         final long deadline = System.nanoTime() + MAX_WAIT_NANOS;
         int connectionFailures = 0;
+        boolean prepared = false;
         boolean partOpened = false;
         boolean sessionReplaced = false;
         while (System.nanoTime() - deadline < 0) {
             checkCanceled();
             try {
+                if (!prepared) {
+                    prepare(sourceLanguage, voice, key);
+                    prepared = true;
+                }
                 Translation translation = YandexTranslationClient.translate(
                         video, sourceLanguage, targetLanguage, token);
                 switch (translation.progress()) {
@@ -357,16 +356,33 @@ public final class YandexTranslationJob {
                     throw ex;
                 }
                 Logger.printInfo(() -> "Asking for the translation again: " + video.id(), ex);
+                report(listener::onRetry);
                 waitSeconds(MIN_POLL_SECONDS * connectionFailures);
             }
         }
         throw new FailedException(Failure.TRANSLATION, "The server did not finish in time");
     }
 
+    /**
+     * Downloads the source audio if the server will ask for it.
+     */
+    private void prepare(String sourceLanguage, YandexVoice voice, String key) throws IOException, FailedException {
+        Availability availability = YandexTranslationClient.getAvailability(
+                video, sourceLanguage, targetLanguage, voice == YandexVoice.LIVE);
+        Logger.printDebug(() -> "Yandex " + voice + " translation of " + video.id() + ": " + availability);
+        checkCanceled();
+        if (availability == Availability.FAILED) {
+            throw new FailedException(Failure.TRANSLATION, "The server failed to translate the video before");
+        }
+        if (availability == Availability.NOT_TRANSLATED && !uploadedAudio.contains(key)) {
+            getSourceAudio();
+        }
+    }
+
     static int pollSeconds(int estimate) {
         return estimate <= 0
                 ? POLL_SECONDS_WITHOUT_ESTIMATE
-                : Math.max(MIN_POLL_SECONDS, Math.min(MAX_POLL_SECONDS, (int) (estimate * POLL_FRACTION_OF_ESTIMATE)));
+                : Utils.clamp((int) (estimate * POLL_FRACTION_OF_ESTIMATE), MIN_POLL_SECONDS, MAX_POLL_SECONDS);
     }
 
     static Failure failureOf(String message) {
@@ -374,10 +390,18 @@ public final class YandexTranslationJob {
     }
 
     private void openTrack(Translation translation, boolean complete, YandexVoice voice) throws IOException {
-        TranslatedTrack track = TranslatedTrack.open(translation.audioUrl(), complete);
+        openTrack(translation.audioUrl(), complete, voice);
         if (complete) {
             finishedTracks.put(translationKey(voice), new FinishedTrack(translation.audioUrl(), System.nanoTime()));
         }
+    }
+
+    /**
+     * The player closes the track. An open track holds no connection, so one that is not reported needs no closing.
+     */
+    @SuppressWarnings("resource")
+    private void openTrack(String url, boolean complete, YandexVoice voice) throws IOException {
+        TranslatedTrack track = TranslatedTrack.open(url, complete);
         report(() -> listener.onTrack(track, voice));
     }
 
@@ -393,8 +417,7 @@ public final class YandexTranslationJob {
         }
         if (!finished.isExpired()) {
             try {
-                TranslatedTrack track = TranslatedTrack.open(finished.url, true);
-                report(() -> listener.onTrack(track, voice));
+                openTrack(finished.url, true, voice);
                 return true;
             } catch (IOException ex) {
                 Logger.printInfo(() -> "Asking for the track again", ex);
