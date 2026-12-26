@@ -8,6 +8,7 @@
 package app.morphe.extension.music.patches;
 
 import android.app.Activity;
+import android.widget.ImageView;
 
 import androidx.annotation.Nullable;
 
@@ -43,6 +44,22 @@ public final class SpectrogramMenuPatch {
     @Nullable
     public static byte[] getSpectrogramMenuItem(List<?> items) {
         return Settings.SPECTROGRAM_TOP_BAR_BUTTON.get() ? null : MENU_ITEM.create(items);
+    }
+
+    /**
+     * Injection point.
+     * Called after a native menu item has set its icon. The app has no drawable for the icon.
+     */
+    public static void setMenuItemIcon(@Nullable Object item, ImageView icon) {
+        if (!Settings.SPECTROGRAM.get()) return;
+
+        try {
+            if (MENU_ITEM.isItem(item)) {
+                icon.setImageDrawable(new SpectrogramIcon(SpectrogramIcon.Type.SPECTROGRAM));
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "setMenuItemIcon failure", ex);
+        }
     }
 
     /**

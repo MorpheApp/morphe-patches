@@ -10,6 +10,7 @@ package app.morphe.patches.music.interaction.spectrogram
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.music.interaction.casting.audioSinkWriteHookPatch
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
+import app.morphe.patches.music.misc.playermenu.addMenuItemIconHook
 import app.morphe.patches.music.misc.playermenu.addPlayerMenuItem
 import app.morphe.patches.music.misc.playermenu.playerMenuItemPatch
 import app.morphe.patches.music.misc.playertopbar.addPlayerTopBarButton
@@ -63,6 +64,7 @@ val spectrogramPatch = patch(
         )
 
         addPlayerMenuItem(MENU_EXTENSION_CLASS, "Spectrogram")
+        addMenuItemIconHook(MENU_EXTENSION_CLASS)
 
         // The playback buttons of the page control the media session of the app.
         addSetMetadataWithSessionHook(
