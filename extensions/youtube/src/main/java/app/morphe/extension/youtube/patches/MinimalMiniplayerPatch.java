@@ -918,8 +918,9 @@ public final class MinimalMiniplayerPatch {
             }
         }
 
-        // A rail beside the content says nothing about where the bar ends.
-        if (navigationBar != null && navigationBar.isShown()
+        // A rail beside the content says nothing about where the bar ends, nor does a navigation bar that
+        // has no height yet, whose place is still the top of the window.
+        if (navigationBar != null && navigationBar.isShown() && navigationBar.getHeight() > 0
                 && navigationBar.getWidth() >= navigationBar.getHeight()) {
             navigationBar.getLocationInWindow(windowLocation);
 
@@ -1053,7 +1054,9 @@ public final class MinimalMiniplayerPatch {
         if (playerLayout == null) return Integer.MAX_VALUE;
 
         final boolean keyboardMarginRemoved = NavigationBarPatch.isKeyboardMarginRemoved();
-        final boolean translucentNavigationBar = NavigationBarPatch.isTranslucentNavigationBarForced();
+        // Also if the account got the translucent navigation bar. While the bar is hidden on scroll,
+        // YouTube keeps no room for it, and would rest the player behind the system navigation buttons.
+        final boolean translucentNavigationBar = NavigationBarPatch.isNavigationBarCoveringSystemButtons();
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R
                 && !keyboardMarginRemoved && !translucentNavigationBar) {
             return Integer.MAX_VALUE;
