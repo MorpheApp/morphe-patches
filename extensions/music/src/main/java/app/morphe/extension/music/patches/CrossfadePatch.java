@@ -929,11 +929,14 @@ public class CrossfadePatch {
      * @return True to keep the playback open until its player is released.
      */
     public static boolean onBeforeClosePlayback(Object playback) {
-        if (playback == heldPlaybackClosing || pendingInPlayer == null) return false;
+        if (playback == heldPlaybackClosing) return false;
+        // Closed again while its player still fades out.
+        if (heldPlaybacks.containsKey(playback)) return true;
+        if (pendingInPlayer == null) return false;
         ExoPlayerAccess outgoing = getOutgoingPlayer();
         if (outgoing == null) return false;
 
-        heldPlaybacks.putIfAbsent(playback, outgoing);
+        heldPlaybacks.put(playback, outgoing);
         logDebug(() -> "Holding playback @" + System.identityHashCode(playback)
                 + " open for @" + System.identityHashCode(outgoing));
         return true;
