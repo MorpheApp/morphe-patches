@@ -58,10 +58,13 @@ import app.morphe.extension.youtube.settings.Settings;
 public final class OpenPostImagesFullscreenPatch {
 
     /**
-     * Images can open the posts feed or the community of the channel a member posted in.
+     * Browse id of the posts feed that the images of a post open when tapped.
      */
     private static final String POSTS_FEED_BROWSE_ID = "FEpost_home";
-    private static final String COMMUNITY_PAGE_BROWSE_ID = "FEcommunity_page";
+    /**
+     * Browse id of the community of a channel, which the images of a post of a member open when tapped.
+     */
+    static final String COMMUNITY_BROWSE_ID = "FEcommunity_page";
 
     /**
      * Field numbers of the command an image of a post runs when tapped:
@@ -72,7 +75,7 @@ public final class OpenPostImagesFullscreenPatch {
             {9, 1, 30},
             {2, 30}
     };
-    private static final int INNERTUBE_COMMAND_FIELD = 169495254;
+    static final int INNERTUBE_COMMAND_FIELD = 169495254;
     private static final int BROWSE_ENDPOINT_FIELD = 48687626;
     private static final int BROWSE_ID_FIELD = 2;
 
@@ -96,164 +99,93 @@ public final class OpenPostImagesFullscreenPatch {
     private static final int MULTI_IMAGE_STATE_KEY_FIELD = 2;
     private static final String FULLSCREEN_INDEX_STATE_SUFFIX = "_lb";
 
-    private static final String NESTED_VIEWER_KEY = "morphe_nested_image_";
-    private static final byte[] NESTED_VIEWER_PREFIX = NESTED_VIEWER_KEY.getBytes(java.nio.charset.StandardCharsets.US_ASCII);
-    private record ImageSelection(List<String> urls, int index) {}
-    private static final Map<String, ImageSelection> NESTED_IMAGES = java.util.Collections.synchronizedMap(
-            new java.util.LinkedHashMap<String, ImageSelection>(256, 0.75f, true) {
-                @Override
-                protected boolean removeEldestEntry(Map.Entry<String, ImageSelection> entry) {
-                    return size() > 4096;
-                }
-            });
-    private static final java.util.concurrent.atomic.AtomicLong IMAGE_SEQUENCE = new java.util.concurrent.atomic.AtomicLong();
-
-    public static boolean onNestedCommand(com.google.protobuf.MessageLite command, Map<String, Object> context) {
-        if (command == null || !Settings.OPEN_POST_IMAGES_FULLSCREEN.get()) return false;
-        try {
-            byte[] bytes = command.toByteArray();
-            if (!containsNestedViewerKey(bytes)) return false;
-            List<ProtoNode> fields = ProtoNode.parse(bytes);
-            if (fields == null) return false;
-            ProtoNode id = ProtoNode.field(ProtoNode.message(fields, BROWSE_ENDPOINT_FIELD), BROWSE_ID_FIELD);
-            String key = id == null ? null : id.decodeText();
-            if (key == null || !key.startsWith(NESTED_VIEWER_KEY)) return false;
-            ImageSelection selection = NESTED_IMAGES.get(key);
-            if (selection != null) {
-                NestedPostImageViewer.show(selection.urls(), selection.index());
-            }
-            return true;
-        } catch (Exception | LinkageError ignored) {
-            return false;
-        }
-    }
-
-    private static boolean containsNestedViewerKey(byte[] bytes) {
-        outer: for (int i = 0; i <= bytes.length - NESTED_VIEWER_PREFIX.length; i++) {
-            for (int j = 0; j < NESTED_VIEWER_PREFIX.length; j++) {
-                if (bytes[i + j] != NESTED_VIEWER_PREFIX[j]) continue outer;
-            }
-            return true;
-        }
-        return false;
-    }
-
     private OpenPostImagesFullscreenPatch() {
     }
 
     /**
      * Injection point.
      * <p>
-     * The images of a post open the posts feed when tapped, where the image must be tapped
-     * again to open it in fullscreen. Without the command of the image, the post opens
+     * The images of a post open the posts feed or a community when tapped, where the image must
+     * be tapped again to open it in fullscreen. Without the command of the image, the post opens
      * the image in fullscreen. The images of the card layout do nothing without their command,
      * so their command opens the image in fullscreen instead.
      */
     @Nullable
     public static byte[] onElementLoaded(@Nullable byte[] bytes) {
-        boolean openImages = Settings.OPEN_POST_IMAGES_FULLSCREEN.get();
-        boolean disableNavigation = Settings.DISABLE_POST_CARD_COMMUNITY_NAVIGATION.get();
-        boolean fullText = Settings.SHOW_FULL_FEED_POST_TEXT.get();
-        boolean inlineText = Settings.EXPAND_FEED_POST_TEXT.get();
-        if (bytes == null || (!openImages && !disableNavigation && !fullText && !inlineText)) {
-            return bytes;
-        }
-        String text = FeedVideoCardsPatch.getElementText(bytes);
-        if (!text.contains(POSTS_FEED_BROWSE_ID) && !text.contains(COMMUNITY_PAGE_BROWSE_ID)) {
+        if (!Settings.OPEN_POST_IMAGES_FULLSCREEN.get() || bytes == null) {
             return bytes;
         }
 
         try {
-            byte[] prepared = inlineText || fullText ? FeedPostTextExpansion.prepare(bytes, fullText) : bytes;
-            byte[] result = rewriteCommands(prepared, openImages, disableNavigation);
-            if (result != bytes) {
-                Logger.printDebug(() -> "Changed the navigation command of post images");
+            String elementText = FeedVideoCardsPatch.getElementText(bytes);
+            if (!elementText.contains(POSTS_FEED_BROWSE_ID) && !elementText.contains(COMMUNITY_BROWSE_ID)) {
+                return bytes;
             }
-            return result;
+            return openImagesInFullscreen(bytes);
         } catch (Exception ex) {
             Logger.printException(() -> "onElementLoaded failure", ex);
             return bytes;
         }
     }
 
-    static byte[] rewriteImageCommands(byte[] bytes) throws IOException {
-        return rewriteCommands(bytes, true, false);
-    }
-
-    static byte[] rewriteCommands(byte[] bytes, boolean openImages, boolean disableNavigation) throws IOException {
+    /**
+     * @return The element with changed image commands, or the same bytes if it has none.
+     */
+    static byte[] openImagesInFullscreen(byte[] bytes) throws IOException {
         List<ProtoNode> root = ProtoNode.parse(bytes);
         if (root == null) {
             return bytes;
         }
 
         boolean modified = false;
-        if (openImages) {
-            for (int[] path : IMAGE_TAP_COMMAND_PATHS) {
-                for (ProtoNode command : ProtoNode.findMessages(root, path)) {
-                    if (opensPostDestination(command)) {
-                        command.remove();
-                        modified = true;
-                    }
-                }
-            }
-            modified |= replaceCardImageCommands(bytes, root);
-        }
-        if (disableNavigation) {
-            modified |= disableNestedPostNavigation(root);
-        }
-        return modified ? ProtoNode.write(root) : bytes;
-    }
-
-    // Only remove the card's own community action. The shelf title, image,
-    // text controls and other actions have separate commands.
-    static boolean disableNestedPostNavigation(List<ProtoNode> root) {
-        boolean modified = false;
-        for (ProtoNode model : ProtoNode.findMessages(root, 263835042)) {
-            for (ProtoNode command : ProtoNode.findMessages(model.children, 4, 1, 17)) {
-                if (isCommunityBrowse(command)) {
+        for (int[] path : IMAGE_TAP_COMMAND_PATHS) {
+            for (ProtoNode command : ProtoNode.findMessages(root, path)) {
+                if (opensPosts(command)) {
                     command.remove();
                     modified = true;
                 }
             }
         }
-        return modified;
+        if (replaceCardImageCommands(bytes, root)) {
+            modified = true;
+        }
+        if (!modified) {
+            return bytes;
+        }
+
+        Logger.printDebug(() -> "Changed the command of post images");
+        return ProtoNode.write(root);
     }
 
-    private static boolean opensPostDestination(ProtoNode command) {
-        List<ProtoNode> fields = command.children;
-        if (fields == null) {
-            return false;
-        }
-        ProtoNode browseId = ProtoNode.field(ProtoNode.message(fields,
-                INNERTUBE_COMMAND_FIELD, BROWSE_ENDPOINT_FIELD), BROWSE_ID_FIELD);
-        if (browseId == null) {
-            return false;
-        }
-        String id = browseId.decodeText();
-        if (POSTS_FEED_BROWSE_ID.equals(id)) {
+    /**
+     * @param command The command of an image of a post.
+     * @return If the command opens the posts feed, or the community that the post is from.
+     */
+    private static boolean opensPosts(ProtoNode command) {
+        String browseId = getBrowseId(command);
+        if (POSTS_FEED_BROWSE_ID.equals(browseId)) {
             return true;
         }
-        if (!COMMUNITY_PAGE_BROWSE_ID.equals(id)) {
-            return false;
-        }
-
-        // Nested shelf commands are handled separately.
-        if (command.pathEndsWith(15, 7)) {
-            return false;
-        }
-
+        // The titles of communities can have the same field numbers.
         ProtoNode image = command.getParent();
-        if (image != null && image.children != null) {
-            for (String text : ProtoNode.texts(imageFieldsWithoutCommand(image))) {
-                if (text.contains(".ggpht.com/") || text.contains(".googleusercontent.com/")) {
-                    return true;
-                }
-            }
-        }
-        return false;
+        return COMMUNITY_BROWSE_ID.equals(browseId) && image != null
+                && !PostImageDownloadPatch.findImages(ProtoNode.texts(getFieldsWithoutCommand(image))).isEmpty();
     }
 
-    private static List<ProtoNode> imageFieldsWithoutCommand(ProtoNode image) {
+    /**
+     * @return The id of the page that a command of an element opens, or null if it does not open a page.
+     */
+    @Nullable
+    static String getBrowseId(ProtoNode command) {
+        if (command.children == null) {
+            return null;
+        }
+        ProtoNode browseId = ProtoNode.field(ProtoNode.message(command.children,
+                INNERTUBE_COMMAND_FIELD, BROWSE_ENDPOINT_FIELD), BROWSE_ID_FIELD);
+        return browseId == null ? null : browseId.decodeText();
+    }
+
+    private static List<ProtoNode> getFieldsWithoutCommand(ProtoNode image) {
         List<ProtoNode> fields = image.children == null ? new ArrayList<>() : new ArrayList<>(image.children);
         fields.removeIf(field -> field.getFieldNumber() == IMAGE_COMMAND_FIELD);
         return fields;
@@ -268,12 +200,8 @@ public final class OpenPostImagesFullscreenPatch {
      */
     private static boolean replaceCardImageCommands(byte[] bytes, List<ProtoNode> root) throws IOException {
         List<ProtoNode> images = ProtoNode.findMessages(root, CARD_IMAGE_FIELD);
-        List<ProtoNode> nestedCommands = new ArrayList<>(ProtoNode.findMessages(root, 15, 7));
-        // The shelf also places a browse action on the image container itself.
-        nestedCommands.addAll(ProtoNode.findMessages(root, 4, 1, 2, 1, 3));
-        boolean replaced = replaceNestedShelfCommands(nestedCommands);
         if (images.isEmpty()) {
-            return replaced;
+            return false;
         }
         ComponentType card = Element.parseFrom(bytes).getType().getComponentType();
         LockupModel model = card.getModel().getLockupModel();
@@ -283,18 +211,19 @@ public final class OpenPostImagesFullscreenPatch {
         if (!model.hasContext() || !model.hasEnvironment()
                 || !theme.hasIdentifier() || !capabilities.hasIdentifier()) {
             Logger.printDebug(() -> "Post card has no theme or environment");
-            return replaced;
+            return false;
         }
         String uri = Lightbox.TEMPLATE.getUri();
         if (uri == null) {
             // The images still open the posts feed.
             Logger.printDebug(() -> "Fullscreen post image template is not cached");
-            return replaced;
+            return false;
         }
 
         Lightbox lightbox = new Lightbox(uri, model, theme.getIdentifier(), capabilities.getIdentifier(),
                 str("morphe_settings_close"));
 
+        boolean replaced = false;
         for (Map.Entry<ProtoNode, List<ProtoNode>> post : getPostImages(images).entrySet()) {
             String indexState = null;
             if (post.getKey().getFieldNumber() == MULTI_IMAGE_FIELD) {
@@ -309,104 +238,18 @@ public final class OpenPostImagesFullscreenPatch {
             // The fullscreen view shows the images without their command.
             List<ByteString> imageBytes = new ArrayList<>(postImages.size());
             for (ProtoNode image : postImages) {
-                imageBytes.add(ByteString.copyFrom(ProtoNode.write(imageFieldsWithoutCommand(image))));
+                imageBytes.add(ByteString.copyFrom(ProtoNode.write(getFieldsWithoutCommand(image))));
             }
             Command show = lightbox.show(imageBytes, indexState);
             for (int index = 0; index < postImages.size(); index++) {
                 ProtoNode command = ProtoNode.field(postImages.get(index).children, IMAGE_COMMAND_FIELD);
-                if (command != null && opensPostDestination(command)) {
+                if (command != null && opensPosts(command)) {
                     command.setPayload(Lightbox.open(show, index, indexState).toByteArray());
                     replaced = true;
                 }
             }
         }
         return replaced;
-    }
-
-    /** Route only nested member-photo taps to the fullscreen viewer. */
-    static boolean replaceNestedShelfCommands(List<ProtoNode> commands) throws IOException {
-        // Group only commands belonging to the same shelf post model.
-        Map<ProtoNode, List<ProtoNode>> groups = new java.util.LinkedHashMap<>();
-        Map<ProtoNode, List<String>> sources = new java.util.LinkedHashMap<>();
-        for (ProtoNode command : commands) {
-            ProtoNode member = command.getParent();
-            if (member == null || member.children == null || !isCommunityBrowse(command)) continue;
-            if (sources.containsKey(command)) continue;
-            ProtoNode photo = command.pathEndsWith(4, 1, 2, 1, 3)
-                    ? ProtoNode.field(ProtoNode.message(member.children, 15), 15)
-                    : ProtoNode.field(member.children, 15);
-            // Some shelf layouts keep the repeated image items on the command's
-            // parent itself, without an additional field-15 wrapper.
-            if (!command.pathEndsWith(4, 1, 2, 1, 3)
-                    && !ProtoNode.findMessages(member.children, 2, 1, 1, 2).isEmpty()) {
-                photo = member;
-            }
-            if (photo == null || photo.children == null) continue;
-            List<String> urls = new ArrayList<>();
-            ProtoNode single = ProtoNode.field(ProtoNode.message(photo.children, 1, 2), 1);
-            if (single != null) addImageUrl(urls, single);
-            // Multi-image shelf containers hold repeated image items beneath field 2.
-            for (ProtoNode source : ProtoNode.findMessages(photo.children, 2, 1, 1, 2)) {
-                ProtoNode url = ProtoNode.field(source.children, 1);
-                if (url != null) addImageUrl(urls, url);
-            }
-            if (urls.isEmpty()) continue;
-            ProtoNode id = ProtoNode.field(ProtoNode.message(command.children,
-                    INNERTUBE_COMMAND_FIELD, BROWSE_ENDPOINT_FIELD), BROWSE_ID_FIELD);
-            if (id == null) continue;
-            ProtoNode group = member;
-            for (ProtoNode n = member; n != null; n = n.getParent()) {
-                if (n.getFieldNumber() == 263835042) { group = n; break; }
-            }
-            groups.computeIfAbsent(group, ignored -> new ArrayList<>()).add(command);
-            sources.put(command, urls);
-        }
-        boolean replaced = false;
-        for (Map.Entry<ProtoNode, List<ProtoNode>> entry : groups.entrySet()) {
-            List<ProtoNode> group = entry.getValue();
-            List<String> urls = new ArrayList<>();
-            Map<ProtoNode, Integer> indices = new java.util.LinkedHashMap<>();
-            for (ProtoNode command : group) {
-                List<String> commandUrls = sources.get(command);
-                int first = urls.indexOf(commandUrls.get(0));
-                if (first < 0) first = urls.size();
-                indices.put(command, first);
-                for (String url : commandUrls) if (!urls.contains(url)) urls.add(url);
-            }
-            List<String> images = java.util.Collections.unmodifiableList(new ArrayList<>(urls));
-            if (images.size() > 1 && entry.getKey().getFieldNumber() == 263835042) {
-                // Let the image's own command handle taps. The card frame must not
-                // capture text taps or long presses.
-                for (ProtoNode frame : ProtoNode.findMessages(entry.getKey().children, 4, 1, 17)) {
-                    if (isCommunityBrowse(frame)) {
-                        frame.remove();
-                        replaced = true;
-                    }
-                }
-            }
-            for (ProtoNode command : group) {
-                int index = indices.get(command);
-                ProtoNode id = ProtoNode.field(ProtoNode.message(command.children,
-                        INNERTUBE_COMMAND_FIELD, BROWSE_ENDPOINT_FIELD), BROWSE_ID_FIELD);
-                String key = NESTED_VIEWER_KEY + IMAGE_SEQUENCE.incrementAndGet();
-                NESTED_IMAGES.put(key, new ImageSelection(images, index));
-                id.setText(key);
-                replaced = true;
-            }
-        }
-        return replaced;
-    }
-
-    private static void addImageUrl(List<String> urls, ProtoNode source) {
-        String url = source.decodeText();
-        if (url != null && (url.contains(".ggpht.com/") || url.contains(".googleusercontent.com/"))
-                && !urls.contains(url)) urls.add(url);
-    }
-
-    private static boolean isCommunityBrowse(ProtoNode command) {
-        ProtoNode id = ProtoNode.field(ProtoNode.message(command.children,
-                INNERTUBE_COMMAND_FIELD, BROWSE_ENDPOINT_FIELD), BROWSE_ID_FIELD);
-        return id != null && COMMUNITY_PAGE_BROWSE_ID.equals(id.decodeText());
     }
 
     /**
@@ -434,7 +277,7 @@ public final class OpenPostImagesFullscreenPatch {
          * The fullscreen view of the images of a post (post_image_lightbox.e), shown in a dialog
          * the same as the posts feed shows it, with the context of the model of the card.
          */
-        record Lightbox(String uri, LockupModel cardModel, ByteString themeIdentifier,
+        private record Lightbox(String uri, LockupModel cardModel, ByteString themeIdentifier,
                                 String capabilitiesIdentifier, String closeLabel) {
             /**
              * Fields of the model that the subscriptions write: the capabilities of the app, the index

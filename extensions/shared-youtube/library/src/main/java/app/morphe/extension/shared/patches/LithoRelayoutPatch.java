@@ -94,6 +94,12 @@ public final class LithoRelayoutPatch {
          * only if the size changed.
          */
         void patch_forceLayoutAsync();
+
+        /**
+         * Same as {@link #patch_forceLayoutAsync()}, but as an update of the state of a component.
+         * A list that is as tall as its tallest item changes its height only after such an update of an item.
+         */
+        void patch_forceStateUpdateAsync();
     }
 
     /**
