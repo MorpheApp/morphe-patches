@@ -363,7 +363,7 @@ public final class LyricsBackgroundStyle {
     }
 
     /**
-     * {@return the lyrics text colour for a slot} Default white turns dark on a light solid
+     * {@return the lyrics text color for a slot} Default white turns dark on a light solid
      * background, so the lyrics stay readable.
      */
     public static int resolveTextColor(int slot, @Nullable String customColor, boolean lightSolidBackground) {
@@ -373,7 +373,7 @@ public final class LyricsBackgroundStyle {
         return LyricsTextColor.resolve(slot, customColor);
     }
 
-    /** {@return whether the panel or fullscreen surface uses a light solid colour background} */
+    /** {@return whether the panel or fullscreen surface uses a light solid color background} */
     static boolean hasLightSolidBackground(boolean fullscreen) {
         return savedSurfaceMode(fullscreen) == BackgroundMode.SOLID_COLOR
                 && isLightColor(surfaceSolidColor(fullscreen, ThemeUtils.getAppBackgroundColor()));
@@ -407,7 +407,7 @@ public final class LyricsBackgroundStyle {
     }
 
     /**
-     * {@return whether the surface keeps the app's own text colours} True for the default white
+     * {@return whether the surface keeps the app's own text colors} True for the default white
      * slot, unless a light solid background needs the dark text.
      */
     static boolean keepsAppTextColor(boolean fullscreen) {
@@ -415,7 +415,7 @@ public final class LyricsBackgroundStyle {
                 && !hasLightSolidBackground(fullscreen);
     }
 
-    /** {@return the saved text colour of the panel or fullscreen surface} */
+    /** {@return the saved text color of the panel or fullscreen surface} */
     static int resolveSurfaceTextColor(boolean fullscreen) {
         return resolveTextColor(savedTextColorSlot(fullscreen), savedCustomTextColor(fullscreen),
                 hasLightSolidBackground(fullscreen));

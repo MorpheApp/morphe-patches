@@ -162,9 +162,8 @@ val ambientModePatch = patch(
                             summary = true,
                             tag = WATCH_PAGE_LIGHT_PREFERENCE_TAG
                         ),
-                        SwitchPreference("morphe_bypass_ambient_mode_restrictions", summary = true),
-                        SwitchPreference("morphe_disable_ambient_mode"),
-                        SwitchPreference("morphe_disable_fullscreen_ambient_mode")
+                        ListPreference("morphe_disable_ambient_mode_where", titleKey = "morphe_disable_ambient_mode_title"),
+                        SwitchPreference("morphe_bypass_ambient_mode_restrictions", summary = true)
                     )
                 )
             )

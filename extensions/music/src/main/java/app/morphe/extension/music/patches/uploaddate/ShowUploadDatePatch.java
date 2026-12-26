@@ -54,10 +54,16 @@ import app.morphe.extension.shared.requests.Requester;
 @SuppressWarnings("unused")
 public final class ShowUploadDatePatch {
 
+    public enum UploadDateFormat {
+        OFF,
+        RELATIVE,
+        EXACT
+    }
+
     /**
      * The setting requires a restart, as the views are set up when the player is created.
      */
-    static final boolean ENABLED = Settings.SHOW_UPLOAD_DATE.get();
+    public static final boolean ENABLED = Settings.UPLOAD_DATE.get() != UploadDateFormat.OFF;
 
     private static final String MENU_HEADER_PATH = "panel_header.";
 
@@ -143,7 +149,7 @@ public final class ShowUploadDatePatch {
      */
     static String formatDate(LocalDate date) {
         Locale locale = Requester.getAppLocale();
-        return Settings.SHOW_UPLOAD_DATE_EXACT.get()
+        return Settings.UPLOAD_DATE.get() == UploadDateFormat.EXACT
                 ? date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale))
                 : formatRelativeDate(date, locale);
     }
@@ -235,7 +241,10 @@ public final class ShowUploadDatePatch {
             if (!ENABLED || Utils.isEmpty(original)) return original;
 
             MenuHeader header = menuHeader;
-            if (header == null || !Utils.startsWith(context.patch_getPathBuilder(), MENU_HEADER_PATH)
+            if (header == null) return original;
+
+            StringBuilder path = context.patch_getPathBuilder();
+            if (Utils.isEmpty(path) || !Utils.startsWith(path, MENU_HEADER_PATH)
                     || !header.isArtist(original.toString())) {
                 return original;
             }

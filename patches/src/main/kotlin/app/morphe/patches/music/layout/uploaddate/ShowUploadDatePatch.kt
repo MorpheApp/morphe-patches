@@ -28,7 +28,8 @@ import app.morphe.patches.music.video.information.playerResponseVideoIdMethod
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
 import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
 import app.morphe.patches.shared.misc.litho.relayout.lithoRelayoutPatch
-import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.shared.misc.settings.preference.EXPLAINED_LIST_PREFERENCE
+import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.textcomponent.hookSpannableStringResult
 import app.morphe.patches.shared.misc.textcomponent.textComponentPatch
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -62,8 +63,11 @@ val showUploadDatePatch = patch(
 
     execute {
         PreferenceScreen.PLAYER.addPreferences(
-            SwitchPreference("morphe_music_show_upload_date", summary = true),
-            SwitchPreference("morphe_music_show_upload_date_exact", summary = true),
+            ListPreference(
+                "morphe_music_upload_date",
+                titleKey = "morphe_music_show_upload_date_title",
+                tag = EXPLAINED_LIST_PREFERENCE
+            ),
         )
 
         // region Player.

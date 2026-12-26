@@ -39,8 +39,10 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Random;
 import java.util.Set;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 
 import app.morphe.extension.assistant.AssistantCatalog.SettingEntry;
 import app.morphe.extension.assistant.AssistantKeywords.BuiltInMatch;
@@ -198,9 +200,22 @@ final class AssistantModel {
                 if (future != null) {
                     future.cancel(true);
                 }
-                Logger.printException(() -> "Gemini Nano blocking generation failed", ex);
+                logGenerationFailure(ex);
                 return null;
             }
+        }
+    }
+
+    /**
+     * The model of the phone can fail at any time, and all callers have a fallback,
+     * so its failures are not shown as an error.
+     */
+    private static void logGenerationFailure(Throwable ex) {
+        if (ex instanceof ExecutionException || ex instanceof TimeoutException
+                || ex instanceof GenAiException) {
+            Logger.printInfo(() -> "Gemini Nano generation failed", (Exception) ex);
+        } else {
+            Logger.printException(() -> "Gemini Nano generation failure", ex);
         }
     }
 
@@ -438,14 +453,14 @@ final class AssistantModel {
                 try {
                     text = extractResponseText(future.get());
                 } catch (Throwable ex) {
-                    Logger.printException(() -> "generateContent failure", ex);
+                    logGenerationFailure(ex);
                     listener.onError();
                     return;
                 }
                 listener.onReply(text);
             }, mainExecutor(context));
         } catch (Throwable ex) {
-            Logger.printException(() -> "generateContent failure", ex);
+            logGenerationFailure(ex);
             listener.onError();
         }
     }

@@ -62,8 +62,9 @@ import app.morphe.extension.youtube.settings.Settings;
 public final class FeedEngagementCountsPatch {
 
     private static final boolean RYD_ENABLED = Settings.RYD_ENABLED.get();
-    private static final boolean LIKE_COUNT = RYD_ENABLED && Settings.RYD_FEED_LIKE_COUNT.get();
-    private static final boolean LIKE_RATIO = RYD_ENABLED && Settings.RYD_FEED_LIKE_RATIO.get();
+    private static final FeedLikes FEED_LIKES = RYD_ENABLED ? Settings.RYD_FEED_LIKES.get() : FeedLikes.OFF;
+    private static final boolean LIKE_COUNT = FEED_LIKES == FeedLikes.COUNT || FEED_LIKES == FeedLikes.BOTH;
+    private static final boolean LIKE_RATIO = FEED_LIKES == FeedLikes.PERCENTAGE || FEED_LIKES == FeedLikes.BOTH;
     public static final boolean ENABLED = LIKE_COUNT || LIKE_RATIO;
     /**
      * If the counts are shown in one row at the bottom of the thumbnail, right after the view count badge,
@@ -84,6 +85,16 @@ public final class FeedEngagementCountsPatch {
     public static boolean isAtTopLeft(View view) {
         return ENABLED && !NEXT_TO_VIEW_COUNT && !MIDDLE_RIGHT
                 && !FeedViewCountPatch.isRtl(view);
+    }
+
+    /**
+     * What is shown on the thumbnails.
+     */
+    public enum FeedLikes {
+        OFF,
+        COUNT,
+        PERCENTAGE,
+        BOTH
     }
 
     /**

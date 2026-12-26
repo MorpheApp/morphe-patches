@@ -53,6 +53,8 @@ public class YouTubePreferenceFragment extends ToolbarPreferenceFragment {
             intent.removeExtra(YouTubeActivityHook.EXTRA_SCREEN_KEY);
             if (screenKey != null && findPreference(screenKey) instanceof PreferenceScreen screen) {
                 performClick(screen, preferenceScreen);
+                // The framework does not report clicks until the fragment is started.
+                onPreferenceTreeClick(preferenceScreen, screen);
                 // Opened from outside the settings, so closing the screen goes straight back.
                 Dialog dialog = screen.getDialog();
                 if (dialog != null) {

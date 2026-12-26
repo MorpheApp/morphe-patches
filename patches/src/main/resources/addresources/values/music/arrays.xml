@@ -523,4 +523,52 @@
         <item>unlisted</item>
         <item>public</item>
     </string-array>
+
+    <!-- layout.uploaddate.showUploadDatePatch -->
+    <string-array name="morphe_music_upload_date_entries">
+        <item>@string/morphe_music_upload_date_entry_off</item>
+        <item>@string/morphe_music_upload_date_entry_relative</item>
+        <item>@string/morphe_music_upload_date_entry_exact</item>
+    </string-array>
+    <string-array name="morphe_music_upload_date_entry_values">
+        <item>OFF</item>
+        <item>RELATIVE</item>
+        <item>EXACT</item>
+    </string-array>
+
+    <!-- layout.miniplayer.changeMiniplayerColorPatch -->
+    <string-array name="morphe_music_miniplayer_color_entries">
+        <item>@string/morphe_music_miniplayer_color_entry_default</item>
+        <item>@string/morphe_music_miniplayer_color_entry_match_player</item>
+        <item>@string/morphe_music_custom_miniplayer_color_title</item>
+    </string-array>
+    <string-array name="morphe_music_miniplayer_color_entry_values">
+        <item>default</item>
+        <item>match_player</item>
+        <item>custom</item>
+    </string-array>
+
+    <!-- layout.lyrics.lyricsPatch -->
+    <string-array name="morphe_music_lyrics_scroll_animation_entries">
+        <item>@string/morphe_music_lyrics_scroll_animation_entry_simple</item>
+        <item>@string/morphe_music_lyrics_scroll_animation_entry_spring</item>
+        <item>@string/morphe_music_lyrics_scroll_animation_entry_relaxed</item>
+    </string-array>
+    <string-array name="morphe_music_lyrics_scroll_animation_entry_values">
+        <item>SIMPLE</item>
+        <item>SPRING</item>
+        <item>RELAXED</item>
+    </string-array>
+    <string-array name="morphe_music_lyrics_hidden_lines_entries">
+        <item>@string/morphe_music_lyrics_hidden_lines_entry_none</item>
+        <item>@string/morphe_music_lyrics_hidden_lines_entry_played</item>
+        <item>@string/morphe_music_lyrics_hidden_lines_entry_unplayed</item>
+        <item>@string/morphe_music_lyrics_hidden_lines_entry_both</item>
+    </string-array>
+    <string-array name="morphe_music_lyrics_hidden_lines_entry_values">
+        <item>NONE</item>
+        <item>PLAYED</item>
+        <item>UNPLAYED</item>
+        <item>PLAYED_AND_UNPLAYED</item>
+    </string-array>
 </resources>

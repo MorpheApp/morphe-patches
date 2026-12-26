@@ -8,7 +8,6 @@
 package app.morphe.extension.music.patches.components;
 
 import app.morphe.extension.music.patches.uploaddate.ShowUploadDatePatch;
-import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.patches.components.BufferAsciiStrings;
 import app.morphe.extension.shared.patches.components.ContextInterface;
@@ -22,12 +21,14 @@ import app.morphe.extension.shared.patches.components.StringFilterGroup;
 public final class UploadDateMenuFilter extends Filter {
 
     public UploadDateMenuFilter() {
-        addIdentifierCallbacks(
-                new StringFilterGroup(
-                        Settings.SHOW_UPLOAD_DATE,
-                        "panel_header."
-                )
-        );
+        if (ShowUploadDatePatch.ENABLED) {
+            addIdentifierCallbacks(
+                    new StringFilterGroup(
+                            null,
+                            "panel_header."
+                    )
+            );
+        }
     }
 
     @Override

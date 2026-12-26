@@ -13,7 +13,6 @@ import static app.morphe.extension.shared.settings.Setting.ImportExport;
 
 import android.app.Activity;
 import android.content.Context;
-import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.os.PowerManager;
 
@@ -487,7 +486,7 @@ public final class SettingsAssistant {
         int accent = host.getAccentColor();
         int base = accent != 0 ? accent : host.getTextColor();
         int tint = base != 0
-                ? Color.argb(26, Color.red(base), Color.green(base), Color.blue(base))
+                ? Utils.withAlpha(base, 26)
                 : 0x14888888;
         GradientDrawable background = new GradientDrawable();
         background.setShape(GradientDrawable.RECTANGLE);

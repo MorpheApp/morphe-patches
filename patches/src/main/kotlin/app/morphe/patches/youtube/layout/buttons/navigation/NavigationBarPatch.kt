@@ -50,6 +50,7 @@ import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPrefer
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.seekBarPreference
+import app.morphe.patches.shared.misc.settings.preference.settingsButtonPreference
 import app.morphe.patches.youtube.layout.hide.general.MoreCommentsIconFingerprint
 import app.morphe.patches.youtube.layout.hide.shorts.ShortsPlayerViewCreatedFingerprint
 import app.morphe.patches.youtube.misc.auth.authHookPatch
@@ -274,14 +275,12 @@ val navigationBarPatch = patch(
             SwitchPreference("morphe_hide_notifications_button"),
             SwitchPreference("morphe_hide_you_button"),
             SwitchPreference("morphe_move_you_button_to_toolbar", summary = true),
-            SwitchPreference("morphe_hide_account_picture", summary = true),
-            SwitchPreference("morphe_hide_account_picture_as_library", summary = true),
+            ListPreference("morphe_you_tab_icon"),
             SwitchPreference("morphe_show_search_button"),
             SwitchPreference("morphe_show_watch_later_button"),
             SwitchPreference("morphe_show_downloads_button"),
             SwitchPreference("morphe_show_history_button"),
-            SwitchPreference("morphe_show_settings_button"),
-            SwitchPreference("morphe_show_settings_button_type", summary = true),
+            settingsButtonPreference("morphe_settings_button"),
             SwitchPreference("morphe_you_button_account_switcher", summary = true),
             NonInteractivePreference(
                 "morphe_navigation_buttons_order",
@@ -1037,13 +1036,8 @@ val navigationBarPatch = patch(
             SwitchPreference("morphe_hide_toolbar_microphone_button"),
             SwitchPreference("morphe_hide_toolbar_notification_button", titleKey = "morphe_hide_notifications_button_title"),
             SwitchPreference("morphe_hide_toolbar_search_button", titleKey = "morphe_hide_search_button_title"),
+            settingsButtonPreference("morphe_toolbar_settings_button"),
             SwitchPreference("morphe_hide_toolbar_settings_button", summary = true),
-            SwitchPreference("morphe_show_toolbar_settings_button", titleKey = "morphe_show_settings_button_title"),
-            SwitchPreference(
-                "morphe_show_toolbar_settings_button_type",
-                titleKey = "morphe_show_settings_button_type_title",
-                summaryKey = "morphe_show_settings_button_type_summary"
-            ),
             NonInteractivePreference(
                 "morphe_toolbar_buttons_order",
                 tag = "app.morphe.extension.youtube.settings.preference.NavigationButtonsOrderPreference",

@@ -18,6 +18,7 @@ import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
 import app.morphe.patches.shared.misc.settings.preference.bulletPointPreference
 import app.morphe.patches.shared.misc.settings.preference.screenInfoPreferenceCategory
+import app.morphe.patches.shared.misc.settings.preference.switchesDialogPreference
 import app.morphe.patches.youtube.layout.flyout.flyoutPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.litho.filter.lithoFilterPatch
@@ -56,9 +57,8 @@ val aiSListPatch = patch(
                 key = "morphe_hide_aislist_screen",
                 sorting = Sorting.UNSORTED,
                 preferences = setOf(
-                    PreferenceCategory(
+                    switchesDialogPreference(
                         key = "morphe_hide_aislist_blocklist_category",
-                        sorting = Sorting.UNSORTED,
                         preferences = setOf(
                             SwitchPreference(
                                 key = "morphe_hide_aislist_blocklist_home",
@@ -70,9 +70,8 @@ val aiSListPatch = patch(
                             )
                         )
                     ),
-                    PreferenceCategory(
+                    switchesDialogPreference(
                         key = "morphe_hide_aislist_warnlist_category",
-                        sorting = Sorting.UNSORTED,
                         preferences = setOf(
                             SwitchPreference(
                                 key = "morphe_hide_aislist_warnlist_home",

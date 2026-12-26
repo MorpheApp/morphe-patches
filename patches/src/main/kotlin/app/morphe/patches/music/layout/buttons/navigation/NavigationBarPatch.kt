@@ -46,6 +46,7 @@ import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPrefer
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.seekBarPreference
+import app.morphe.patches.shared.misc.settings.preference.settingsButtonPreference
 import app.morphe.util.ResourceGroup
 import app.morphe.util.copyResources
 import app.morphe.util.findInstructionIndicesReversedOrThrow
@@ -119,8 +120,7 @@ val navigationBarPatch = patch(
                             SwitchPreference("morphe_music_restore_navigation_bar_samples_tab", summary = true),
                             SwitchPreference("morphe_music_show_navigation_bar_subscriptions_button", summary = true),
                             SwitchPreference("morphe_music_show_navigation_bar_downloads_button"),
-                            SwitchPreference("morphe_music_show_navigation_bar_settings_button", titleKey = "morphe_show_settings_button_title"),
-                            SwitchPreference("morphe_music_show_navigation_bar_settings_button_type", titleKey = "morphe_show_settings_button_type_title", summary = true),
+                            settingsButtonPreference("morphe_music_navigation_bar_settings_button"),
                             NonInteractivePreference(
                                 "morphe_music_navigation_buttons_order",
                                 titleKey = "morphe_navigation_buttons_order_title",
@@ -448,15 +448,7 @@ val navigationBarPatch = patch(
             SwitchPreference("morphe_music_hide_search_button", titleKey = "morphe_hide_search_button_title"),
             SwitchPreference("morphe_music_hide_sound_search_button"),
             SwitchPreference("morphe_music_hide_voice_search_button"),
-            SwitchPreference(
-                "morphe_music_show_toolbar_settings_button",
-                titleKey = "morphe_show_settings_button_title"
-            ),
-            SwitchPreference(
-                "morphe_music_show_toolbar_settings_button_type",
-                titleKey = "morphe_show_settings_button_type_title",
-                summaryKey = "morphe_music_show_navigation_bar_settings_button_type_summary"
-            )
+            settingsButtonPreference("morphe_music_toolbar_settings_button")
         )
 
         PreferenceScreen.NAVIGATION.addPreferences(

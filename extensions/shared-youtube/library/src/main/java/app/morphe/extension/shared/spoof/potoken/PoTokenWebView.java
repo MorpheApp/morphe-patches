@@ -291,7 +291,7 @@ public class PoTokenWebView {
     }
 
     public void close() {
-        if (Looper.myLooper() != Looper.getMainLooper()) {
+        if (!Utils.isCurrentlyOnMainThread()) {
             mainHandler.post(this::close);
             return;
         }

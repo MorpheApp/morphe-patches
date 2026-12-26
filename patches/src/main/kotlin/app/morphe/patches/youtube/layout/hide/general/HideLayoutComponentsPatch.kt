@@ -37,6 +37,7 @@ import app.morphe.patches.shared.misc.litho.context.EXTENSION_CONTEXT_INTERFACE
 import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
 import app.morphe.patches.shared.misc.litho.node.hookTreeNodeResult
 import app.morphe.patches.shared.misc.proto.hookElement
+import app.morphe.patches.shared.misc.settings.preference.EXPLAINED_LIST_PREFERENCE
 import app.morphe.patches.shared.misc.settings.preference.InputType
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
@@ -211,9 +212,8 @@ val hideLayoutComponentsPatch = patch(
                     SwitchPreference("morphe_hide_subscribe_button"),
                     SwitchPreference("morphe_hide_transcript_section"),
                     SwitchPreference("morphe_hide_video_details_section"),
-                    PreferenceCategory(
+                    switchesDialogPreference(
                         key = "morphe_hide_description_featured_category",
-                        sorting = Sorting.UNSORTED,
                         preferences = setOf(
                             SwitchPreference("morphe_hide_featured_videos_section"),
                             SwitchPreference("morphe_hide_featured_playlists_section"),
@@ -222,9 +222,8 @@ val hideLayoutComponentsPatch = patch(
                             SwitchPreference("morphe_hide_channel_links_section")
                         )
                     ),
-                    PreferenceCategory(
+                    switchesDialogPreference(
                         key = "morphe_hide_description_learning_category",
-                        sorting = Sorting.UNSORTED,
                         preferences = setOf(
                             SwitchPreference("morphe_hide_course_progress_section"),
                             SwitchPreference("morphe_hide_explore_course_section"),
@@ -239,8 +238,14 @@ val hideLayoutComponentsPatch = patch(
         PreferenceScreen.COMMENTS_SECTION.addPreferences(
             SwitchPreference("morphe_hide_comments_channel_guidelines"),
             SwitchPreference("morphe_hide_comments_by_members_header"),
-            SwitchPreference("morphe_hide_comments_section"),
-            SwitchPreference("morphe_hide_comments_section_in_home_feed"),
+            switchesDialogPreference(
+                key = "morphe_hide_comments_section_where",
+                titleKey = "morphe_hide_comments_section_title",
+                preferences = setOf(
+                    SwitchPreference("morphe_hide_comments_section", titleKey = "morphe_hide_comments_section_in_player_title"),
+                    SwitchPreference("morphe_hide_comments_section_in_home_feed")
+                )
+            ),
             SwitchPreference("morphe_hide_comments_community_guidelines"),
             SwitchPreference("morphe_hide_comments_contexts"),
             SwitchPreference("morphe_hide_comments_filter_bar_options", summary = true),
@@ -331,9 +336,8 @@ val hideLayoutComponentsPatch = patch(
                     preferences = setOf(
                         SwitchPreference("morphe_hide_explore_button"),
                         SwitchPreference("morphe_hide_privacy_tos_footer"),
-                        PreferenceCategory(
+                        switchesDialogPreference(
                             key = "morphe_explore_menu_sections_category",
-                            sorting = Sorting.UNSORTED,
                             preferences = setOf(
                                 SwitchPreference("morphe_hide_shopping_menu"),
                                 SwitchPreference("morphe_hide_music_menu"),
@@ -352,9 +356,8 @@ val hideLayoutComponentsPatch = patch(
                                 SwitchPreference("morphe_hide_memberships_menu")
                             )
                         ),
-                        PreferenceCategory(
+                        switchesDialogPreference(
                             key = "morphe_explore_menu_apps_category",
-                            sorting = Sorting.UNSORTED,
                             preferences = setOf(
                                 SwitchPreference("morphe_hide_youtube_premium_menu"),
                                 SwitchPreference("morphe_hide_youtube_studio_menu"),
@@ -560,8 +563,7 @@ val hideLayoutComponentsPatch = patch(
             SwitchPreference("morphe_hide_latest_videos_button", summary = true),
             SwitchPreference("morphe_hide_notify_me_button", summary = true),
             SwitchPreference("morphe_hide_show_more_button", summary = true),
-            SwitchPreference("morphe_hide_subscribed_channels_bar"),
-            SwitchPreference("morphe_hide_subscribed_channels_bar_names", summary = true),
+            ListPreference("morphe_subscribed_channels_bar"),
             SwitchPreference("morphe_hide_view_channel_button"),
             SwitchPreference("morphe_hide_visit_channel_button"),
             SwitchPreference("morphe_hide_visit_community_button")
@@ -615,8 +617,7 @@ val hideLayoutComponentsPatch = patch(
                 sorting = Sorting.UNSORTED,
                 preferences = setOf(
                     ListPreference("morphe_post_buttons_layout"),
-                    SwitchPreference("morphe_hide_post_like_dislike_buttons", titleKey = "morphe_hide_like_dislike_buttons_title"),
-                    SwitchPreference("morphe_hide_post_dislike_button", titleKey = "morphe_hide_dislike_button_title", summary = true),
+                    ListPreference("morphe_post_like_dislike_buttons", tag = EXPLAINED_LIST_PREFERENCE),
                     SwitchPreference("morphe_hide_post_comment_button"),
                     SwitchPreference("morphe_hide_post_comments_preview", summary = true),
                     SwitchPreference("morphe_hide_post_share_button", titleKey = "morphe_hide_share_button_title", summary = true)

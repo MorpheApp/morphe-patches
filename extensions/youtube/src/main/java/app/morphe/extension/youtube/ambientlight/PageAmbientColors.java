@@ -1088,7 +1088,7 @@ public final class PageAmbientColors {
             // The page color, a darker one, and a slightly raised one, which is drawn as a
             // translucent fill, as the Enhanced ambient mode does on the watch page.
             int replacement = seeThroughColor(color);
-            if (Looper.myLooper() != Looper.getMainLooper()) {
+            if (!Utils.isCurrentlyOnMainThread()) {
                 if (replacement != color) {
                     Drawable pending = drawable;
                     handler.post(() -> lithoPending.put(pending, Boolean.TRUE));
@@ -1256,7 +1256,7 @@ public final class PageAmbientColors {
             int replacement = seeThroughColor(color);
             if (replacement == color) {
                 keepRenderNextColor(unit);
-                if (Looper.myLooper() == Looper.getMainLooper()) {
+                if (Utils.isCurrentlyOnMainThread()) {
                     View view = RenderNextElementsPatch.getBackgroundView(unit);
                     if (view != null) {
                         Rect bounds = RenderNextElementsPatch.getBounds(view, unit);
@@ -1269,7 +1269,7 @@ public final class PageAmbientColors {
                 return color;
             }
             View view = RenderNextElementsPatch.getBackgroundView(unit);
-            if (view == null || Looper.myLooper() != Looper.getMainLooper()) return color;
+            if (view == null || !Utils.isCurrentlyOnMainThread()) return color;
 
             replacement = seeThroughColor(view, color, replacement);
             PageLight light = shownLight();

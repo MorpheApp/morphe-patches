@@ -245,17 +245,17 @@ final class GapLineView extends View {
             invalidate();
         });
         expandAnimator.addListener(new AnimatorListenerAdapter() {
-            private boolean cancelled;
+            private boolean canceled;
 
             @Override
             public void onAnimationCancel(Animator animation) {
-                cancelled = true;
+                canceled = true;
             }
 
             @Override
             public void onAnimationEnd(Animator animation) {
                 expandAnimator = null;
-                if (!cancelled) {
+                if (!canceled) {
                     groupScale = 1.0f;
                     groupAlpha = 1.0f;
                     enterProgress = 1.0f;
@@ -336,17 +336,17 @@ final class GapLineView extends View {
             invalidate();
         });
         exitAnimator.addListener(new AnimatorListenerAdapter() {
-            private boolean cancelled;
+            private boolean canceled;
 
             @Override
             public void onAnimationCancel(Animator animation) {
-                cancelled = true;
+                canceled = true;
             }
 
             @Override
             public void onAnimationEnd(Animator animation) {
                 exitAnimator = null;
-                if (!cancelled) {
+                if (!canceled) {
                     finishSeamlessCollapse();
                 }
             }
@@ -361,7 +361,7 @@ final class GapLineView extends View {
         groupScale = 0f;
         groupAlpha = 0f;
         lastRenderedScale = 0f;
-        final boolean springOn = Settings.LYRICS_SPRING_SCROLL.get();
+        final boolean springOn = Settings.LYRICS_SCROLL_ANIMATION.get().isSpring();
         if (springOn || getHeight() <= 0 || !isAttachedToWindow()) {
             animatedCollapseH = -1;
             updateLayoutState();
