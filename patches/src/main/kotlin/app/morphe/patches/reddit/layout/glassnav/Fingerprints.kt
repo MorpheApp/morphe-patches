@@ -248,20 +248,24 @@ internal object NavScreenContentFingerprint : Fingerprint(
         checkCast("Lcom/reddit/screen/BaseScreen;"),
         string("bottomNavAccessibilityFeatures"),
         methodCall(definingClass = "Lcom/reddit/screen/BaseScreen;", parameters = emptyList(), returnType = "L"),
-        // padContentForBottomNav, before Reddit applies its accessibility override.
+        // If the content ends above the navigation bar.
         fieldAccess(opcode = Opcode.IGET_BOOLEAN),
         newInstance({ NavScreenContentStateToStringFingerprint.originalClassDef.type })
     )
 )
 
-/** Before 2026.47.0 the host reads the visibility and padding flags separately and pads the screen itself. */
+/**
+ * Same as [NavScreenContentFingerprint] before 2026.47.0, which pads the content of the screen itself.
+ */
 internal object NavScreenContentLegacyFingerprint : Fingerprint(
     returnType = "V",
     filters = listOf(
         string("bottomNavAccessibilityFeatures"),
         checkCast("Lcom/reddit/screen/BaseScreen;"),
+        // If the navigation bar is shown.
         fieldAccess(opcode = Opcode.IGET_BOOLEAN),
         methodCall(definingClass = "Lcom/reddit/screen/BaseScreen;", parameters = emptyList(), returnType = "L"),
+        // If the content ends above the navigation bar.
         fieldAccess(opcode = Opcode.IGET_BOOLEAN),
         literal(50f)
     )
@@ -272,6 +276,36 @@ internal object CustomFeedsListFingerprint : Fingerprint(
     returnType = "Landroid/view/View;",
     filters = listOf(
         methodCall(definingClass = "Landroidx/recyclerview/widget/RecyclerView;", name = "setLayoutManager")
+    )
+)
+
+/**
+ * Communities tab of a custom feed.
+ */
+internal object CustomFeedCommunitiesListFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/screen/customfeed/communitylist/CustomFeedCommunityListScreen;",
+    returnType = "Landroid/view/View;",
+    filters = listOf(
+        methodCall(definingClass = "Landroidx/recyclerview/widget/RecyclerView;", name = "setLayoutManager")
+    )
+)
+
+/**
+ * Composable that shows a feed as a list, with the height of the system navigation bar as the bottom padding.
+ */
+internal object FeedBottomPaddingFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/feeds/ui/composables/feed/",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = "V",
+    filters = listOf(
+        // Density.toDp
+        methodCall(
+            opcode = Opcode.INVOKE_INTERFACE,
+            parameters = listOf("I"),
+            returnType = "F"
+        ),
+        opcode(Opcode.MOVE_RESULT, MatchAfterImmediately()),
+        methodCall(definingClass = "Lcom/google/accompanist/swiperefresh/")
     )
 )
 

@@ -293,6 +293,7 @@ public final class GlassNavigationBarPatch {
      * Chat view source of the Chats tab of the Inbox.
      */
     private static final String CHAT_SOURCE_INBOX = "MessageInbox";
+    private static final String FEED_TYPE_CUSTOM = "CUSTOM";
 
     private static final int GLASS_RGB_DARK = 0x1C1C1E;
     private static final int GLASS_RGB_LIGHT = 0xF2F2F7;
@@ -622,9 +623,19 @@ public final class GlassNavigationBarPatch {
                 : modifier;
     }
 
-    /** Keep Reddit's padding on static screens so the floating bar cannot cover their controls. */
+    /**
+     * Injection point.
+     * <p>
+     * Reddit ends the content of some screens above the navigation bar, which leaves a solid strip
+     * behind the floating bar. Only screens with a list at the bottom are changed, since the bar
+     * would cover the controls of any other screen.
+     *
+     * @param original If the content of the screen ends above the navigation bar.
+     */
     public static boolean padContentForBottomNav(Object screen, boolean original) {
-        if (!original || !GLASS_ENABLED) return original;
+        if (!original || !isBarPillActive()) {
+            return original;
+        }
 
         try {
             return switch (screen.getClass().getName()) {
@@ -634,27 +645,74 @@ public final class GlassNavigationBarPatch {
                      "com.reddit.screen.customfeed.customfeed.CustomFeedScreen",
                      "com.reddit.feeds.custom.impl.screen.CustomFeedPostsScreen",
                      "com.reddit.screen.customfeed.host.MyCustomFeedsHostScreen",
-                     "com.reddit.screen.customfeed.mine.MyCustomFeedsScreen" -> !isBarPillActive();
-                default -> original;
+                     "com.reddit.screen.customfeed.mine.MyCustomFeedsScreen" -> false;
+                default -> true;
             };
         } catch (Exception ex) {
             Logger.printException(() -> "padContentForBottomNav failure", ex);
-            return original;
         }
+
+        return true;
     }
 
-    /** Let rows scroll behind the bar while keeping the last custom feed reachable. */
+    /**
+     * Injection point.
+     *
+     * @param list My custom feeds list. Reddit adds the height of the system navigation bar to its padding.
+     */
     public static void setCustomFeedsListPadding(ViewGroup list) {
         try {
-            if (!isBarPillActive()) return;
-
-            final int bottom = Math.round(getBarRowHeightPx(getDensity()) + getLift());
-            list.setClipToPadding(false);
-            list.setPadding(list.getPaddingLeft(), list.getPaddingTop(), list.getPaddingRight(),
-                    list.getPaddingBottom() + bottom);
+            if (isBarPillActive()) {
+                addListBottomPadding(list, 0);
+            }
         } catch (Exception ex) {
             Logger.printException(() -> "setCustomFeedsListPadding failure", ex);
         }
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param list Communities of a custom feed. Reddit adds no padding for the system navigation bar.
+     */
+    public static void setCustomFeedCommunitiesListPadding(ViewGroup list) {
+        try {
+            if (isBarPillActive()) {
+                // The window insets are not available until the list is attached.
+                list.post(() -> addListBottomPadding(list,
+                        GlassNavigationBarSearchButton.getNavigationBarInset(list)));
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "setCustomFeedCommunitiesListPadding failure", ex);
+        }
+    }
+
+    /**
+     * Lets the rows scroll behind the floating bar while the last row can still be scrolled above it.
+     */
+    private static void addListBottomPadding(ViewGroup list, int navigationBarInset) {
+        list.setClipToPadding(false);
+        list.setPadding(list.getPaddingLeft(), list.getPaddingTop(), list.getPaddingRight(),
+                list.getPaddingBottom() + navigationBarInset + Math.round(getFloatingBarSpacePx(getDensity())));
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param original Space below the last post for the system navigation bar, in dp.
+     * @param feedType Type of the feed, or null if the feed has none.
+     */
+    public static float getFeedBottomPadding(float original, @Nullable Enum<?> feedType) {
+        try {
+            if (feedType != null && FEED_TYPE_CUSTOM.equals(feedType.name()) && isBarPillActive()) {
+                final float density = getDensity();
+                return original + getFloatingBarSpacePx(density) / density;
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "getFeedBottomPadding failure", ex);
+        }
+
+        return original;
     }
 
     /**
@@ -1604,6 +1662,13 @@ public final class GlassNavigationBarPatch {
      */
     static float getBarRowHeightPx(float density) {
         return (BAR_ROW_HEIGHT_DP + BAR_ROW_EXTRA_HEIGHT_DP) * density;
+    }
+
+    /**
+     * @return Space the floating bar takes above the system navigation bar, in pixels.
+     */
+    private static float getFloatingBarSpacePx(float density) {
+        return getBarRowHeightPx(density) + getLift();
     }
 
     static float getBarCapsuleHeightPx(float density, int heightPercent) {
