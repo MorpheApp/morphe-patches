@@ -27,6 +27,7 @@ import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMuta
 import app.morphe.patches.music.layout.miniplayer.miniplayerColorHookPatch
 import app.morphe.patches.music.layout.subscriptions.subscriptionsFeedPatch
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
+import app.morphe.patches.music.misc.playservice.is_9_30_or_greater
 import app.morphe.patches.music.misc.playservice.is_9_38_or_greater
 import app.morphe.patches.music.misc.playservice.is_9_39_or_greater
 import app.morphe.patches.music.misc.playservice.is_9_50_or_greater
@@ -90,6 +91,7 @@ val navigationBarPatch = patch(
                     "musicnavigationbar",
                     ResourceGroup(
                         "drawable",
+                        "morphe_music_downloads_selected.xml",
                         "morphe_music_subscriptions.xml",
                         "morphe_music_subscriptions_fill.xml",
                         "morphe_music_subscriptions_outline.xml"
@@ -340,8 +342,87 @@ val navigationBarPatch = patch(
             }
         }
 
-        // The Subscriptions button has its own icon, the Downloads button highlights when Downloads
-        // is active and visible, and the glass navigation bar shows the indicator behind the selected button.
+        // The app opens the Downloads page in the Library tab, and shows the Library button as selected.
+        // With the Downloads button the page has its own tab.
+        val (libraryTabPageFingerprint, checkIndices) = if (is_9_30_or_greater) {
+            // The method returns after the first check if the page is not part of the library.
+            LibraryTabPageFingerprint to listOf(0)
+        } else {
+            LibraryTabPageLegacyFingerprint to listOf(4, 1)
+        }
+        libraryTabPageFingerprint.let {
+            it.method.apply {
+                // Modify in reverse order to preserve match indices.
+                checkIndices.forEach { checkIndex ->
+                    val pageRegister = it.instructionMatches[checkIndex]
+                        .getInstruction<FiveRegisterInstruction>().registerD
+                    val resultIndex = it.instructionMatches[checkIndex + 1].index
+                    val resultRegister = getInstruction<OneRegisterInstruction>(resultIndex).registerA
+
+                    addInstructions(
+                        resultIndex + 1,
+                        """
+                            invoke-static { v$pageRegister }, $EXTENSION_CLASS->isDownloadsButtonPage(Ljava/lang/String;)Z
+                            move-result t0
+                            if-eqz t0, :not_downloads_button
+                            const/4 v$resultRegister, 0x0
+                            :not_downloads_button
+                            nop
+                        """
+                    )
+                }
+            }
+        }
+
+        // The chips of the Downloads page show other pages of the library in the same tab,
+        // so the Downloads button always opens its page and not the last page of the tab.
+        OpenTabFingerprint.let {
+            it.method.apply {
+                // Modify in reverse order to preserve match indices.
+                addInstruction(
+                    it.instructionMatches[5].index,
+                    "invoke-static { p1 }, $EXTENSION_CLASS->openPageOfTab(Ljava/lang/String;)V"
+                )
+
+                listOf(4, 1).forEach { matchIndex ->
+                    val index = it.instructionMatches[matchIndex].index
+                    val register = getInstruction<OneRegisterInstruction>(index).registerA
+
+                    addInstructions(
+                        index + 1,
+                        """
+                            invoke-static { p1 }, $EXTENSION_CLASS->isDownloadsButtonPage(Ljava/lang/String;)Z
+                            move-result t0
+                            if-eqz t0, :not_downloads_button
+                            const/4 v$register, 0x0
+                            :not_downloads_button
+                            nop
+                        """
+                    )
+                }
+            }
+        }
+
+        // The Library button opens the page of the library that was used last, also after a restart.
+        // If that is the Downloads page then open the library, the same as the app does for the old liked page.
+        OpenPageFingerprint.let {
+            it.method.apply {
+                val pageRegister = it.instructionMatches[1].getInstruction<FiveRegisterInstruction>().registerC
+                val resultIndex = it.instructionMatches[2].index
+                val resultRegister = getInstruction<OneRegisterInstruction>(resultIndex).registerA
+
+                addInstructions(
+                    resultIndex + 1,
+                    """
+                        invoke-static { v$pageRegister, v$resultRegister }, $EXTENSION_CLASS->openLibrary(Ljava/lang/String;Z)Z
+                        move-result v$resultRegister
+                    """
+                )
+            }
+        }
+
+        // The Subscriptions button and the selected Downloads button have their own icons, and the glass
+        // navigation bar shows the indicator behind the button the app shows as selected.
         NavigationButtonIconsFingerprint.let {
             it.method.apply {
                 val setIconIndex = it.instructionMatches.last().index
@@ -362,8 +443,6 @@ val navigationBarPatch = patch(
                 addInstructions(
                     iconIndex + 1,
                     """
-                        invoke-static { v$iconRegister, v$selectedRegister }, $EXTENSION_CLASS->overrideNavigationButtonSelected(Landroid/widget/ImageView;Z)Z
-                        move-result v$selectedRegister
                         invoke-static { v$iconRegister, v$selectedRegister }, $EXTENSION_CLASS->setNavigationButtonSelected(Landroid/view/View;Z)V
                         invoke-static { v$iconRegister, v$selectedRegister }, $EXTENSION_GLASS_CLASS->navigationButtonIconSet(Landroid/view/View;Z)V
                     """
@@ -377,23 +456,8 @@ val navigationBarPatch = patch(
                     "invoke-static { v${equalsInstruction.registerC}, v${equalsInstruction.registerD} }, " +
                             "$EXTENSION_CLASS->setSelectedButton(Ljava/lang/String;Ljava/lang/String;)V"
                 )
-
-                addInstruction(
-                    0,
-                    "invoke-static { p0, p1 }, $EXTENSION_CLASS->onNavigationButtonIconsUpdated(Ljava/lang/Object;Ljava/lang/String;)V"
-                )
             }
         }
-
-        val iconsControllerMethod = NavigationButtonIconsFingerprint.originalMethod
-        Fingerprint(definingClass = EXTENSION_CLASS, name = "updateNavigationButtonIcons").method.addInstructions(
-            0,
-            """
-                check-cast p0, ${iconsControllerMethod.definingClass}
-                invoke-virtual { p0, p1 }, $iconsControllerMethod
-                return-void
-            """
-        )
 
         // Back opens the Home tab, and closes the app from there if it is used again. The first page of a tab
         // has no page to go back to, so the back callback of the app is enabled for it.
@@ -497,11 +561,6 @@ val navigationBarPatch = patch(
                         move-result v$register
                     """
                 )
-
-                addInstruction(
-                    0,
-                    "invoke-static { }, $EXTENSION_CLASS->onNonOfflinePageShown()V"
-                )
             }
         }
 
@@ -516,11 +575,6 @@ val navigationBarPatch = patch(
                         invoke-static { v$register }, $EXTENSION_CLASS->hideHistoryButton(Z)Z
                         move-result v$register
                     """
-                )
-
-                addInstruction(
-                    0,
-                    "invoke-static { }, $EXTENSION_CLASS->onOfflinePageShown()V"
                 )
             }
         }

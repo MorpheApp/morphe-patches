@@ -164,17 +164,12 @@ public class NavigationBarPatch {
     private static WeakReference<ImageView> subscriptionsIcon = new WeakReference<>(null);
 
     /**
-     * Filled download icon shown when the Downloads navigation button is selected.
+     * Icon of the selected Downloads button. The app has no filled icon for it.
      */
-    private static final int FILLED_DOWNLOAD_ICON_ID =
-            ResourceUtils.getIdentifier(ResourceType.DRAWABLE, "yt_fill_download_white_24");
+    private static final int DOWNLOADS_SELECTED_ICON_ID =
+            ResourceUtils.getIdentifier(ResourceType.DRAWABLE, "morphe_music_downloads_selected");
 
-    private static WeakReference<View> downloadsButton = new WeakReference<>(null);
     private static WeakReference<ImageView> downloadsIcon = new WeakReference<>(null);
-    private static WeakReference<ImageView> libraryIcon = new WeakReference<>(null);
-    private static WeakReference<Object> navigationIconsController = new WeakReference<>(null);
-    private static String lastActiveBrowseId = "";
-    private static boolean downloadsPageActive;
 
     /**
      * Name of the app string used as the label of the Settings buttons.
@@ -345,13 +340,6 @@ public class NavigationBarPatch {
     }
 
     /**
-     * Method is modified during patching to refresh the navigation bar button icons.
-     */
-    private static void updateNavigationButtonIcons(Object controller, String activeBrowseId) {
-        throw new UnsupportedOperationException();
-    }
-
-    /**
      * Injection point.
      * Called for every navigation button, after {@link #setLastAppNavigationEnum(Enum)}.
      */
@@ -367,108 +355,48 @@ public class NavigationBarPatch {
     /**
      * Injection point.
      * Called for every navigation button, after {@link #setLastAppNavigationEnum(Enum)}.
-     * Tracks the Downloads and Library buttons so selection shifts to Downloads only when
-     * the Downloads button is visible in the navigation bar.
      */
-    @SuppressLint("ClickableViewAccessibility")
     public static void setNavigationDownloadsButton(View view) {
-        if (!Settings.SHOW_NAVIGATION_BAR_DOWNLOADS_BUTTON.get()) return;
+        if (!YTIconType.OFFLINE_DOWNLOAD.name().equals(lastYTNavigationEnumName)) return;
 
-        final boolean isDownloads = YTIconType.OFFLINE_DOWNLOAD.name().equals(lastYTNavigationEnumName);
-        final boolean isLibrary = NavigationButton.LIBRARY.ytEnumNames.contains(lastYTNavigationEnumName);
-        if (!isDownloads && !isLibrary) return;
-
-        try {
-            ImageView icon = BUTTON_ICON_ID == 0 ? null : view.findViewById(BUTTON_ICON_ID);
-            if (isDownloads) {
-                downloadsButton = new WeakReference<>(view);
-                downloadsIcon = new WeakReference<>(icon);
-            } else {
-                libraryIcon = new WeakReference<>(icon);
-            }
-
-            view.setOnTouchListener((v, event) -> {
-                if (event.getActionMasked() == MotionEvent.ACTION_UP
-                        && event.getX() >= 0 && event.getX() < v.getWidth()
-                        && event.getY() >= 0 && event.getY() < v.getHeight()) {
-                    setDownloadsPageActive(isDownloads);
-                }
-                return false;
-            });
-        } catch (Exception ex) {
-            Logger.printException(() -> "setNavigationDownloadsButton failure", ex);
-        }
+        downloadsIcon = new WeakReference<>(view.findViewById(BUTTON_ICON_ID));
     }
 
     /**
      * Injection point.
-     * Records the navigation icon controller and updates whether the Downloads page is active.
+     *
+     * @param browseId ID of a page, which is also the pivot identifier if the page has a navigation button.
+     * @return If the page is the Downloads page, and it has a navigation button.
      */
-    public static void onNavigationButtonIconsUpdated(Object controller, @Nullable String activeBrowseId) {
-        if (!Settings.SHOW_NAVIGATION_BAR_DOWNLOADS_BUTTON.get()) return;
+    public static boolean isDownloadsButtonPage(String browseId) {
+        return Settings.SHOW_NAVIGATION_BAR_DOWNLOADS_BUTTON.get() && DOWNLOADS_BUTTON_BROWSE_ID.equals(browseId);
+    }
 
-        navigationIconsController = new WeakReference<>(controller);
-        if (activeBrowseId != null) {
-            lastActiveBrowseId = activeBrowseId;
-            if (DOWNLOADS_BUTTON_BROWSE_ID.equals(activeBrowseId)) {
-                downloadsPageActive = true;
-            } else if (!LIBRARY_BUTTON_BROWSE_ID.equals(activeBrowseId)) {
-                downloadsPageActive = false;
-            }
-        }
+    /**
+     * If the page that is opened next is for the Library button.
+     */
+    private static boolean openPageOfLibraryButton;
+
+    /**
+     * Injection point.
+     * Called when a navigation button opens a page, before {@link #openLibrary(String, boolean)}.
+     */
+    public static void openPageOfTab(String browseId) {
+        openPageOfLibraryButton = LIBRARY_BUTTON_BROWSE_ID.equals(browseId);
     }
 
     /**
      * Injection point.
-     * Called when the Offline Downloads page toolbar is bound.
+     *
+     * @param browseId ID of the page that is opened.
+     * @param original If the app opens the library instead of the page.
      */
-    public static void onOfflinePageShown() {
-        if (!Settings.SHOW_NAVIGATION_BAR_DOWNLOADS_BUTTON.get()) return;
+    public static boolean openLibrary(String browseId, boolean original) {
+        final boolean isLibraryButton = openPageOfLibraryButton;
+        openPageOfLibraryButton = false;
 
-        setDownloadsPageActive(true);
-    }
-
-    /**
-     * Injection point.
-     * Called when a non-offline page toolbar is bound.
-     */
-    public static void onNonOfflinePageShown() {
-        if (!Settings.SHOW_NAVIGATION_BAR_DOWNLOADS_BUTTON.get()) return;
-
-        setDownloadsPageActive(false);
-    }
-
-    private static void setDownloadsPageActive(boolean active) {
-        if (downloadsPageActive == active) return;
-        downloadsPageActive = active;
-
-        Object controller = navigationIconsController.get();
-        if (controller != null && !lastActiveBrowseId.isEmpty()) {
-            try {
-                updateNavigationButtonIcons(controller, lastActiveBrowseId);
-            } catch (Exception ex) {
-                Logger.printException(() -> "updateNavigationButtonIcons failure", ex);
-            }
-        }
-    }
-
-    private static boolean isDownloadsSelected() {
-        if (!downloadsPageActive || !Settings.SHOW_NAVIGATION_BAR_DOWNLOADS_BUTTON.get()) {
-            return false;
-        }
-        View downloadsTab = downloadsButton.get();
-        return downloadsTab != null && downloadsTab.getVisibility() == View.VISIBLE;
-    }
-
-    /**
-     * Injection point.
-     * Shifts selection from Library to Downloads when Downloads is open and visible in the bar.
-     */
-    public static boolean overrideNavigationButtonSelected(ImageView icon, boolean selected) {
-        if (!isDownloadsSelected()) return selected;
-        if (icon == downloadsIcon.get()) return true;
-        if (icon == libraryIcon.get()) return false;
-        return selected;
+        // Without a connection the library cannot be shown, and the app opens the Downloads page.
+        return original || (isLibraryButton && isDownloadsButtonPage(browseId) && Utils.isNetworkConnected());
     }
 
     /**
@@ -476,10 +404,11 @@ public class NavigationBarPatch {
      * Called for the icon of every navigation button when the app shows which button is selected.
      */
     public static void setNavigationButtonSelected(View icon, boolean selected) {
-        if (icon != subscriptionsIcon.get()) return;
+        final boolean isSubscriptions = icon == subscriptionsIcon.get();
+        if (!isSubscriptions && icon != downloadsIcon.get()) return;
 
         icon.setSelected(selected);
-        if (selected) NewEntriesDot.update();
+        if (isSubscriptions && selected) NewEntriesDot.update();
     }
 
     /**
@@ -490,9 +419,7 @@ public class NavigationBarPatch {
      */
     public static int getNavigationButtonIcon(ImageView icon, int iconId) {
         if (icon == subscriptionsIcon.get()) return SUBSCRIPTIONS_ICON_ID;
-        if (FILLED_DOWNLOAD_ICON_ID != 0 && icon == downloadsIcon.get() && isDownloadsSelected()) {
-            return FILLED_DOWNLOAD_ICON_ID;
-        }
+        if (icon == downloadsIcon.get() && icon.isSelected()) return DOWNLOADS_SELECTED_ICON_ID;
         return iconId;
     }
 
