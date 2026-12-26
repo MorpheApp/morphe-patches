@@ -74,9 +74,9 @@ final class AskMusicClient {
             Plan YouTube Music searches before replying (also read any attached image).
             Answer with only JSON:
             {"searches": [""], "altSearch": "", "includeVideos": false, "lyricsTitle": "", "lyricsArtist": ""}
-            - searches: up to 10 short queries (2 to 6 words, romanized, typos fixed). For lists of songs \
-            (in text or image), put each "Title Artist". For topics/moods (e.g. rain songs), add theme queries \
-            plus known candidate songs. Use the playing song for "this song". Empty for greetings.
+            - searches: up to 10 short queries (2 to 6 words, romanized, typos fixed). For song lists \
+            (in text or image), put each "Title Artist". For topics/moods/actors, add search queries plus \
+            candidate songs. Use playing song for "this song". Empty for greetings.
             - altSearch: shorter fallback if searches return nothing, or empty.
             - includeVideos: true for movie/show themes, OSTs, covers, live versions; else false.
             - lyricsTitle, lyricsArtist: song whose lyrics/meaning is requested, or empty.
@@ -144,7 +144,6 @@ final class AskMusicClient {
         String playingLine = playing == null ? "" : "\nPlaying now: " + playing.label()
                 + " [videoId: " + playing.videoId() + "]" + AskMusicSmartDownloads.getTag(playing.videoId()) + "\n";
 
-        // Image-aware multi-search planner (MAX 10 parallel).
         JSONObject lookup = requestJson(LOOKUP_PROMPT + playingLine + "\nConversation:\n" + conversation, last.image());
         List<String> queries = new ArrayList<>(JsonUtils.strings(lookup.optJSONArray("searches")));
         String single = lookup.optString("search").trim();
@@ -169,6 +168,10 @@ final class AskMusicClient {
                 .append(chat.size() == 1 ? "\nFirst turn: yes\n" : "\nFirst turn: no\n");
         if (SoundFxEngine.isAvailable()) prompt.append(soundFxPrompt());
         prompt.append(AskMusicSmartDownloads.getPrompt());
+
+        List<String> localQueries = new ArrayList<>(queries);
+        if (!last.text().isEmpty()) localQueries.add(last.text());
+        prompt.append(AskMusicSmartDownloads.searchLocal(localQueries));
         if (!memory.isEmpty()) prompt.append("\nMemory of the user:\n").append(memory).append('\n');
 
         Map<String, Track> songs = new HashMap<>();
@@ -192,7 +195,6 @@ final class AskMusicClient {
         JSONObject json = requestJson(prompt.toString(), last.image());
         Reply reply = Reply.fromJson(json);
 
-        // Parallel post-verification: strict title+artist matcher + mashup/duplicate filter.
         List<Track> rawTracks = reply.playlist().tracks();
         List<Track> tracks = AskMusicPlaylists.verifyTracksParallel(rawTracks, songs);
         reply = (!rawTracks.isEmpty() && tracks.isEmpty())
