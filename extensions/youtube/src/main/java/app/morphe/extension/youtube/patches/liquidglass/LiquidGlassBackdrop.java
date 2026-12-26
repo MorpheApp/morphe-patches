@@ -7,6 +7,7 @@
 
 package app.morphe.extension.youtube.patches.liquidglass;
 
+import android.graphics.BlendMode;
 import android.graphics.Canvas;
 import android.graphics.RecordingCanvas;
 import android.graphics.RenderNode;
@@ -129,8 +130,6 @@ final class LiquidGlassBackdrop {
             node.setPosition(-MARGIN, -MARGIN, target.getWidth() + MARGIN, target.getHeight() + MARGIN);
             RecordingCanvas canvas = node.beginRecording();
             try {
-                // The page has no background of its own everywhere, and the glass is never see-through.
-                canvas.drawColor(ThemeUtils.getAppBackgroundColor());
                 canvas.translate(MARGIN, MARGIN);
                 for (View view : views) {
                     getParentOffset(view);
@@ -139,6 +138,10 @@ final class LiquidGlassBackdrop {
                     GlassBackdrop.drawLive(canvas, view, null);
                     canvas.restoreToCount(saveCount);
                 }
+                // The page has no background of its own everywhere, and the glass is never see-through.
+                // Drawn below the page after it, as the app clears its window where a surface below the window is
+                // shown, such as the light of the ambient mode, and that would also clear a color drawn before.
+                canvas.drawColor(ThemeUtils.getAppBackgroundColor(), BlendMode.DST_OVER);
             } finally {
                 node.endRecording();
             }
