@@ -283,13 +283,22 @@ public class FullscreenVideoScalePatch {
         float translationY = displayH / 2f - centerY;
 
         Rect videoBounds = getLaidOutVideoBounds(view);
+        CaptionViewportPolicy.Bounds content = videoBounds == null
+                ? CaptionViewportPolicy.fit(viewW, viewH, videoAR)
+                : CaptionViewportPolicy.fit(videoBounds.width(), videoBounds.height(), videoAR);
+        if (videoBounds != null && content != null) {
+            content = new CaptionViewportPolicy.Bounds(
+                    videoBounds.left + content.left(), videoBounds.top + content.top(),
+                    videoBounds.left + content.right(), videoBounds.top + content.bottom());
+        }
+
         switch (Settings.FULLSCREEN_VIDEO_SCALE.get()) {
             case DEFAULT -> {
                 translationX = 0;
                 VideoVerticalAlignment alignment = Settings.FULLSCREEN_VIDEO_ALIGNMENT.get();
                 final float space = getAlignmentSpace(view, videoBounds, centerY, displayH, videoAR, scaleY);
                 translationY = alignment == VideoVerticalAlignment.AUTOMATIC
-                        ? getCutoutOffset(view, videoBounds, centerX, centerY, videoAR, scaleY, space)
+                        ? getCutoutOffset(view, content, centerX, centerY, scaleY, space)
                         : alignment.direction * space;
             }
             case STRETCH -> {
@@ -303,20 +312,12 @@ public class FullscreenVideoScalePatch {
             }
         }
 
-        CaptionViewportPolicy.Bounds content = videoBounds == null
-                ? CaptionViewportPolicy.fit(viewW, viewH, videoAR)
-                : CaptionViewportPolicy.fit(videoBounds.width(), videoBounds.height(), videoAR);
-        if (videoBounds != null && content != null) {
-            content = new CaptionViewportPolicy.Bounds(
-                    videoBounds.left + content.left(), videoBounds.top + content.top(),
-                    videoBounds.left + content.right(), videoBounds.top + content.bottom());
-        }
         applyTransform(view, viewW, viewH, scaleX, scaleY, translationX, translationY, content);
     }
 
-    private static float getCutoutOffset(View view, @Nullable Rect bounds, float centerX, float centerY,
-                                         float videoAR, float scale, float space) {
-        if (space <= 0 || Build.VERSION.SDK_INT < Build.VERSION_CODES.P) {
+    private static float getCutoutOffset(View view, @Nullable CaptionViewportPolicy.Bounds content,
+                                         float centerX, float centerY, float scale, float space) {
+        if (content == null || space <= 0 || Build.VERSION.SDK_INT < Build.VERSION_CODES.P) {
             return 0;
         }
         // Read window-relative bounds on each pre-draw. A half turn can change only the insets.
@@ -326,16 +327,11 @@ public class FullscreenVideoScalePatch {
             return 0;
         }
 
-        final int width = bounds == null ? view.getWidth() : bounds.width();
-        final int height = bounds == null ? view.getHeight() : bounds.height();
-        if (bounds != null) {
-            centerX += (bounds.exactCenterX() - view.getWidth() / 2f) * scale;
-            centerY += (bounds.exactCenterY() - view.getHeight() / 2f) * scale;
-        }
-        final float halfWidth = Math.min(width, height * videoAR) * scale / 2f;
-        final float halfHeight = Math.min(height, width / videoAR) * scale / 2f;
-        return CutoutAlignment.offset(centerX - halfWidth, centerY - halfHeight,
-                centerX + halfWidth, centerY + halfHeight, space, cutout.getBoundingRects());
+        // Map the same fitted rectangle used by captions, before applying any translation.
+        final float x = centerX - view.getWidth() * scale / 2f;
+        final float y = centerY - view.getHeight() * scale / 2f;
+        return CutoutAlignment.offset(x + content.left() * scale, y + content.top() * scale,
+                x + content.right() * scale, y + content.bottom() * scale, space, cutout.getBoundingRects());
     }
 
     /**
