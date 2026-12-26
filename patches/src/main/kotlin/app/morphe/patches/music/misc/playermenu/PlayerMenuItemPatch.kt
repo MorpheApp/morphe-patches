@@ -11,7 +11,10 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
+import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.music.interaction.downloads.hookMenuItemClick
+import app.morphe.patches.music.layout.hide.flyoutmenu.MenuItemFingerprint
+import app.morphe.patches.music.layout.hide.flyoutmenu.MenuItemIconFingerprint
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
 import app.morphe.patches.shared.misc.fix.proto.parseByteArrayMethodRef
@@ -90,4 +93,33 @@ internal fun addPlayerMenuItem(
 
     // The item has no command, so the app only closes the menu when it is clicked.
     hookMenuItemClick("$extensionClass->onMenuItemClick(Ljava/lang/Object;)V")
+}
+
+/**
+ * Lets an extension set the icon of its menu item, for icons the app has no drawable for.
+ * The extension class has the injection point `void setMenuItemIcon(Object, ImageView)`.
+ */
+internal fun addMenuItemIconHook(extensionClass: String) {
+    MenuItemSetIconFingerprint.let {
+        // Another patch can have changed the method.
+        it.clearMatch()
+        val menuItemRendererField = MenuItemIconFingerprint.instructionMatches[1].fieldReference
+        val setNoIcon = it.instructionMatches.last()
+        val imageViewRegister = setNoIcon.instruction.registersUsed.first()
+
+        // After both the icon and no icon branches.
+        it.method.addInstructionsAtControlFlowLabel(
+            setNoIcon.index + 1,
+            """
+                move-object/from16 t0, p0
+                iget-object t0, t0, $menuItemRendererField
+                invoke-static { t0, v$imageViewRegister }, $extensionClass->setMenuItemIcon(Ljava/lang/Object;Landroid/widget/ImageView;)V
+            """
+        )
+
+        // Before 9.44 this is the same method as the menu item, so its matches are outdated.
+        it.clearMatch()
+        MenuItemIconFingerprint.clearMatch()
+        MenuItemFingerprint.clearMatch()
+    }
 }
