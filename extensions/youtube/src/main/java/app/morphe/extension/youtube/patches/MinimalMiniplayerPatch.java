@@ -1240,6 +1240,7 @@ public final class MinimalMiniplayerPatch {
     }
 
     private static void cancelMorph() {
+        barClosing = false;
         ValueAnimator animator = morphAnimator;
         morphAnimator = null;
         morphing = false;
@@ -1295,6 +1296,11 @@ public final class MinimalMiniplayerPatch {
     }
 
     /**
+     * If the bar is leaving the screen before the player is closed. Accessed only on the main thread.
+     */
+    private static boolean barClosing;
+
+    /**
      * The close button hides the miniplayer outright, so the bar sees itself out first.
      */
     private static void closeBar() {
@@ -1313,7 +1319,15 @@ public final class MinimalMiniplayerPatch {
                 ? -currentBounds.bottom
                 : Dim.getScreenHeight() - currentBounds.top);
 
-        runMorph(false, () -> clickModernButton(modernCloseButtonRef, "close"));
+        barClosing = true;
+        runMorph(false, () -> {
+            barClosing = false;
+            clickModernButton(modernCloseButtonRef, "close");
+        });
+    }
+
+    static boolean isBarClosing() {
+        return barClosing;
     }
 
     @SuppressLint("ClickableViewAccessibility")
