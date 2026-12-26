@@ -31,6 +31,7 @@ import app.morphe.extension.youtube.patches.NavigationBarPatch;
 import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Params;
 import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Style;
 import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Surface;
+import app.morphe.extension.youtube.settings.Settings;
 
 /**
  * Handles the touches of the liquid glass navigation bar: the search button next to the capsule, and holding or
@@ -161,7 +162,7 @@ final class LiquidGlassTabLens extends TranslucentDrawable {
                     touchedBar.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
                     return null;
                 }
-                if (LiquidGlassSettings.holdDragTabs && glass.capsule.contains(x, y)) {
+                if (Settings.LIQUID_GLASS_HOLD_DRAG_TABS.get() && glass.capsule.contains(x, y)) {
                     bar = touchedBar;
                     pressed = true;
                     downX = touchX = x;
@@ -420,7 +421,7 @@ final class LiquidGlassTabLens extends TranslucentDrawable {
         return !dragging || lift < 1 || springsMoving;
     }
 
-    private float targetWidth(View touchedBar, float density) {
+    private float targetWidth(float density) {
         final RectF capsule = glass.capsule;
         final float capMax = Math.max(1f, Math.min(capsule.width() * MAX_WIDTH_FRACTION, MAX_WIDTH_DP * density));
         final float tabCount = Math.max(1, buttons.size());
@@ -432,7 +433,7 @@ final class LiquidGlassTabLens extends TranslucentDrawable {
     private boolean stepEdges(@Nullable View touchedBar, float seconds, float density) {
         if (touchedBar == null) return false;
         final RectF capsule = glass.capsule;
-        final float baseWidth = targetWidth(touchedBar, density);
+        final float baseWidth = targetWidth(density);
         final float minLeft = capsule.left - 1.5f * density;
         final float maxRight = capsule.right + 1.5f * density;
         final float clampedCenter = LiquidGlassEngine.clamp(targetX, minLeft + baseWidth / 2f, maxRight - baseWidth / 2f);

@@ -11,14 +11,12 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
-import android.content.SharedPreferences;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Typeface;
 import android.graphics.drawable.InsetDrawable;
 import android.os.Bundle;
-import android.preference.Preference;
 import android.util.AttributeSet;
 import android.util.DisplayMetrics;
 import android.util.TypedValue;
@@ -45,10 +43,10 @@ import java.util.Objects;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.BooleanSetting;
 import app.morphe.extension.shared.settings.IntegerSetting;
-import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
+import app.morphe.extension.shared.settings.preference.SettingsPreviewPreference;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.AccessibilityActions;
 import app.morphe.extension.shared.ui.CustomDialog;
@@ -66,7 +64,7 @@ import app.morphe.extension.youtube.videoplayer.PlayerOverlayButton;
  * Only has the buttons that are turned on.
  */
 @SuppressWarnings({"unused", "deprecation"})
-public final class PlayerButtonsLayoutPreference extends Preference {
+public final class PlayerButtonsLayoutPreference extends SettingsPreviewPreference {
 
     // Preferences are compared by subtracting the order, which must not overflow.
     private static final int PINNED_TO_TOP_ORDER = -10_000;
@@ -76,8 +74,6 @@ public final class PlayerButtonsLayoutPreference extends Preference {
 
     public PlayerButtonsLayoutPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        setSelectable(false);
-        setPersistent(false);
     }
 
     /**
@@ -89,21 +85,14 @@ public final class PlayerButtonsLayoutPreference extends Preference {
         super.setOrder(getOrder() == DEFAULT_ORDER ? order : PINNED_TO_TOP_ORDER);
     }
 
-    @SuppressLint("MissingSuperCall")
     @Override
-    protected View onCreateView(ViewGroup parent) {
-        Context context = getContext();
+    protected View createView(Context context) {
         playerView = new PlayerView(context, getSummary());
-
-        FrameLayout container = new FrameLayout(context);
-        container.setPadding(Dim.dp16, Dim.dp8, Dim.dp16, Dim.dp8);
-        container.addView(playerView);
-        return container;
+        return createRow(playerView, ViewGroup.LayoutParams.WRAP_CONTENT);
     }
 
     @Override
-    protected void onBindView(View view) {
-        super.onBindView(view);
+    protected void refresh() {
         if (playerView != null) {
             playerView.refresh();
         }
@@ -206,18 +195,6 @@ public final class PlayerButtonsLayoutPreference extends Preference {
         private float dragOffsetX;
         private float dragOffsetY;
 
-        /**
-         * Buttons appear when they are turned on below the picture. Kept in a field,
-         * because the preferences only hold a weak reference.
-         */
-        private final SharedPreferences.OnSharedPreferenceChangeListener settingsListener =
-                (preferences, key) -> {
-                    // The layout itself only changes here, where it is already refreshed.
-                    if (!setting.key.equals(key)) {
-                        post(this::refresh);
-                    }
-                };
-
         PlayerView(Context context, CharSequence hint) {
             super(context);
             this.hint = hint;
@@ -260,18 +237,6 @@ public final class PlayerButtonsLayoutPreference extends Preference {
             // The seekbar leaves less space at the bottom.
             centerParams.bottomMargin = SEEKBAR_BOTTOM_MARGIN;
             addView(center, centerParams);
-        }
-
-        @Override
-        protected void onAttachedToWindow() {
-            super.onAttachedToWindow();
-            Setting.preferences.preferences.registerOnSharedPreferenceChangeListener(settingsListener);
-        }
-
-        @Override
-        protected void onDetachedFromWindow() {
-            Setting.preferences.preferences.unregisterOnSharedPreferenceChangeListener(settingsListener);
-            super.onDetachedFromWindow();
         }
 
         /**
@@ -326,7 +291,6 @@ public final class PlayerButtonsLayoutPreference extends Preference {
 
         private void reset() {
             save(setting.defaultValue);
-            refresh();
         }
 
         private void save(String newValue) {
@@ -763,7 +727,6 @@ public final class PlayerButtonsLayoutPreference extends Preference {
                     }
                 }
                 save(layout.serialize());
-                refresh();
                 return true;
             }
         }

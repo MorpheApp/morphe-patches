@@ -78,6 +78,7 @@ import app.morphe.extension.shared.settings.preference.NewIndicatorSpan;
 import app.morphe.extension.shared.settings.preference.NoTitlePreferenceCategory;
 import app.morphe.extension.shared.settings.preference.PreferenceNavigator;
 import app.morphe.extension.shared.settings.preference.SettingsGroupCategory;
+import app.morphe.extension.shared.settings.preference.SettingsPreviewPreference;
 import app.morphe.extension.shared.settings.preference.ToolbarButtons;
 import app.morphe.extension.shared.settings.preference.about.MorpheAboutPreference;
 import app.morphe.extension.shared.theme.ThemeUtils;
@@ -403,7 +404,8 @@ public abstract class BaseSearchViewController {
         return includeDepth <= currentDepth
                 && !(preference instanceof PreferenceCategory)
                 && !(preference instanceof NoTitlePreferenceCategory)
-                && !(preference instanceof PreferenceScreen);
+                && !(preference instanceof PreferenceScreen)
+                && !(preference instanceof SettingsPreviewPreference && Utils.isEmpty(preference.getTitle()));
     }
 
     /**

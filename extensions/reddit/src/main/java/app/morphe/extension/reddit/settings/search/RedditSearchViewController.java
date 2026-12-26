@@ -8,7 +8,6 @@
 package app.morphe.extension.reddit.settings.search;
 
 import android.app.Activity;
-import android.preference.Preference;
 import android.preference.PreferenceScreen;
 import android.view.Window;
 import android.widget.FrameLayout;
@@ -20,7 +19,6 @@ import app.morphe.extension.reddit.patches.ThemePatch;
 import app.morphe.extension.reddit.settings.RedditActivityHook;
 import app.morphe.extension.reddit.settings.preference.RedditPreferenceFragment;
 import app.morphe.extension.reddit.settings.preference.RedditSettingsStyle;
-import app.morphe.extension.reddit.settings.preference.SettingsPreviewPreference;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.search.BaseSearchViewController;
 
@@ -41,7 +39,7 @@ public class RedditSearchViewController extends BaseSearchViewController {
      */
     public RedditSearchViewController(Activity activity, Window window, Toolbar toolbar,
                                       FrameLayout searchContainer, FrameLayout overlayParent,
-                                      RedditPreferenceFragment fragment, Runnable closeSettings) {
+                                      RedditPreferenceFragment fragment, @Nullable Runnable closeSettings) {
         super(activity, window, toolbar, searchContainer, overlayParent, fragment);
         this.closeSettings = closeSettings;
         styleOverlay();
@@ -61,12 +59,6 @@ public class RedditSearchViewController extends BaseSearchViewController {
         if (RedditSettingsStyle.isModernStyle()) {
             overlayContainer.setBackgroundColor(RedditSettingsStyle.getBackgroundColor());
         }
-    }
-
-    @Override
-    protected boolean shouldIncludePreference(Preference preference, int currentDepth, int includeDepth) {
-        return super.shouldIncludePreference(preference, currentDepth, includeDepth)
-                && !(preference instanceof SettingsPreviewPreference);
     }
 
     @Override

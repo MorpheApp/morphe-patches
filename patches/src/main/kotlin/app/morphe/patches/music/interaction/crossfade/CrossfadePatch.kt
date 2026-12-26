@@ -117,6 +117,7 @@ val crossfadePatch = patch(
                     ListPreference("morphe_music_crossfade_curve"),
                     NonInteractivePreference(
                         key = "morphe_music_crossfade_curve_preview",
+                        titleKey = null,
                         summaryKey = null,
                         tag = "app.morphe.extension.music.settings.preference.CrossfadeCurvePreference",
                     ),

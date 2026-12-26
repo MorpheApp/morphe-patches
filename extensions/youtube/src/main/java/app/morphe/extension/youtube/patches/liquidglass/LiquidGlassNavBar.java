@@ -18,6 +18,7 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.settings.preference.SettingsChangeListener;
 import app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable;
 
 /**
@@ -29,6 +30,14 @@ public final class LiquidGlassNavBar {
      * The views whose glass is or was drawn as liquid glass.
      */
     private static final Map<View, LiquidGlassCapsule> CAPSULES = new WeakHashMap<>();
+
+    // The bar and the miniplayer are behind the settings while a setting changes.
+    private static final SettingsChangeListener SETTINGS_LISTENER =
+            new SettingsChangeListener(LiquidGlassNavBar::invalidateActive);
+
+    static {
+        SETTINGS_LISTENER.register();
+    }
 
     private LiquidGlassNavBar() {
     }
@@ -71,10 +80,7 @@ public final class LiquidGlassNavBar {
         }
     }
 
-    /**
-     * Draws the glass again after the settings changed.
-     */
-    static void invalidateActive() {
+    private static void invalidateActive() {
         for (View view : CAPSULES.keySet()) {
             view.invalidate();
         }

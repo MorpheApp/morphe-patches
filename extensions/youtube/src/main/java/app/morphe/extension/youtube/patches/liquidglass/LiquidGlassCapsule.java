@@ -28,6 +28,7 @@ import app.morphe.extension.shared.ui.glass.GlassNavigationBarLayout;
 import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Params;
 import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Style;
 import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Surface;
+import app.morphe.extension.youtube.settings.Settings;
 
 /**
  * The liquid glass of a navigation bar or of a miniplayer. It is drawn again only when it changes by itself or when
@@ -185,7 +186,7 @@ final class LiquidGlassCapsule {
 
         capsule.set(bounds);
         if (navigationBar) {
-            placeSearch(view, LiquidGlassSettings.detachedSearch && !overDarkPlayer, density);
+            placeSearch(view, Settings.LIQUID_GLASS_DETACHED_SEARCH.get() && !overDarkPlayer, density);
             View buttons = getButtons(view);
             if (buttons != null && !search.isEmpty()) {
                 bounds.left = buttons.getLeft() + buttons.getTranslationX();
@@ -202,7 +203,7 @@ final class LiquidGlassCapsule {
                     Color.alpha(TINT_VIDEO) / 255f * LiquidGlassSettings.getReadabilityTint()));
             canvas.drawRoundRect(capsule, cornerRadius, cornerRadius, FILL);
             LiquidGlassEngine.drawFinish(canvas, capsule, cornerRadius, true, false,
-                    LiquidGlassSettings.glossPercent / 100f, rimScale, 1, density);
+                    LiquidGlassSettings.GLOSS_PERCENT / 100f, rimScale, 1, density);
             return;
         }
         if (overDarkPlayer) {
@@ -222,7 +223,7 @@ final class LiquidGlassCapsule {
         if (hasBubble) {
             PARAMS.indicator = bubbleBounds;
             PARAMS.indRadius = GlassCapsuleDrawable.getIndicatorRadius(cornerRadius, bubbleBounds.height());
-            PARAMS.indZoom = LiquidGlassSettings.bubbleZoom;
+            PARAMS.indZoom = true;
             PARAMS.stretchHint = bubble.getStretch();
         }
         if (lens.isPressed() && capsule.contains(lens.getTouchX(), lens.getTouchY())) {
@@ -253,7 +254,7 @@ final class LiquidGlassCapsule {
                 : overDarkPlayer ? TINT_DARK_PLAYER
                 : isDark ? TINT_DARK : TINT_LIGHT;
         final float opacity = LiquidGlassEngine.clamp(0.65f + drawable.getOpacityScale() * 0.45f, 0.35f, 1.85f);
-        final float tint = LiquidGlassSettings.tintOpacityPercent / 100f;
+        final float tint = LiquidGlassSettings.getTint();
         PARAMS.tintAlpha = overDarkPlayer
                 ? LiquidGlassEngine.clamp(Math.max(0.28f, tint) * opacity, 0.16f, 0.65f)
                 : LiquidGlassEngine.clamp(tint * opacity, MIN_TINT_ALPHA * readabilityTint, MAX_TINT_ALPHA);
@@ -278,7 +279,7 @@ final class LiquidGlassCapsule {
                            GlassCapsuleDrawable.Host host, float density) {
         PARAMS.getArea(shape, density, AREA);
         if (!glass.render(canvas, shape, AREA, density, PARAMS,
-                LiquidGlassEngine.SUPPORTED && showsBackdrop ? backdrop::draw : null)) {
+                LiquidGlassEngine.SUPPORTED && showsBackdrop && backdrop != null ? backdrop::draw : null)) {
             drawFallback(canvas, shape, radius, drawable, host, density);
         }
     }
@@ -368,7 +369,7 @@ final class LiquidGlassCapsule {
      */
     private boolean placeBubble(GlassCapsuleDrawable.Host host, View bar, float density) {
         View button = host.getSelectedTabView();
-        if (!LiquidGlassSettings.bubbleIndicator || lens.isLifted() || button == null
+        if (lens.isLifted() || button == null
                 || button.getVisibility() != View.VISIBLE || button.getWidth() <= 0) {
             return false;
         }

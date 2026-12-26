@@ -26,20 +26,24 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
 
+import androidx.annotation.NonNull;
+
 import java.util.Arrays;
 
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable;
 import app.morphe.extension.youtube.patches.YouTubeGlassNavigationBar;
 import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Params;
 import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Style;
 import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Surface;
+import app.morphe.extension.youtube.settings.Settings;
 
 /**
- * The preview of the liquid glass settings: a navigation bar and a thumbnail badge over a picture. The picture moves
- * by itself or is dragged, and the buttons of the bar can be used.
+ * The preview of the liquid glass settings: a navigation bar and a thumbnail badge over a picture that moves.
+ * The buttons of the bar can be used.
  */
 @SuppressLint("ViewConstructor")
-final class LiquidGlassPreview extends View {
+public final class LiquidGlassPreview extends View {
 
     private static final int BUTTONS = 4;
     private static final String BADGE_TEXT = "12:34";
@@ -53,10 +57,8 @@ final class LiquidGlassPreview extends View {
     private static final float BADGE_CORNERS = 0.35f;
     private static final float LENS_WIDTH_DP = 86;
 
-    private static final float MAX_PAN_X_DP = 90;
-    private static final float MAX_PAN_Y_DP = 40;
     /**
-     * How far and how fast the picture moves by itself.
+     * How far and how fast the picture moves.
      */
     private static final float MOVE_X_DP = 38;
     private static final float MOVE_Y_DP = 12;
@@ -76,10 +78,10 @@ final class LiquidGlassPreview extends View {
     private static final int DIMMED_TEXT_COLOR_LIGHT = 0xB81E293B;
 
     private final String[] labels = {
-            str("morphe_liquid_glass_studio_preview_tab_home"),
-            str("morphe_liquid_glass_studio_preview_tab_shorts"),
+            str("morphe_unwatched_videos_home_title"),
+            str("morphe_shorts_title"),
             str("morphe_liquid_glass_studio_preview_tab_subscriptions"),
-            str("morphe_liquid_glass_studio_preview_tab_you")
+            str("morphe_you_button")
     };
 
     private final float density = getResources().getDisplayMetrics().density;
@@ -103,13 +105,12 @@ final class LiquidGlassPreview extends View {
     private final RectF lens = new RectF();
 
     /**
-     * The sky, and what moves in front of it.
+     * The sky and what moves in front of it.
      */
     private final Paint skyPaint = new Paint();
     private final Picture scene = new Picture();
 
-    private boolean isDark;
-    private boolean moving = true;
+    private final boolean isDark = Utils.isDarkModeEnabled();
     private float moved;
     private long lastDraw;
     private float panX;
@@ -117,41 +118,18 @@ final class LiquidGlassPreview extends View {
 
     private int selected;
     private boolean touched;
-    private boolean touchedBar;
     private boolean dragged;
     private float downX;
     private float downY;
-    private float downPanX;
-    private float downPanY;
     private float lensX;
     private float lensLift;
 
-    LiquidGlassPreview(Context context, boolean isDark) {
+    public LiquidGlassPreview(Context context) {
         super(context);
-        this.isDark = isDark;
         textPaint.setTextAlign(Paint.Align.CENTER);
         textPaint.setTypeface(Typeface.DEFAULT_BOLD);
         iconPaint.setStrokeCap(Paint.Cap.ROUND);
         iconPaint.setStrokeJoin(Paint.Join.ROUND);
-    }
-
-    boolean isDark() {
-        return isDark;
-    }
-
-    void setDark(boolean isDark) {
-        this.isDark = isDark;
-        createScene();
-        invalidate();
-    }
-
-    boolean isMoving() {
-        return moving;
-    }
-
-    void setMoving(boolean moving) {
-        this.moving = moving;
-        invalidate();
     }
 
     @Override
@@ -165,7 +143,7 @@ final class LiquidGlassPreview extends View {
         final float bottom = getHeight() - BAR_BOTTOM_DP * density;
         bar.set(margin, bottom - height, getWidth() - margin, bottom);
         search.setEmpty();
-        if (LiquidGlassSettings.detachedSearch) {
+        if (Settings.LIQUID_GLASS_DETACHED_SEARCH.get()) {
             search.set(bar.right - height, bar.top, bar.right, bar.bottom);
             bar.right = search.left - SEARCH_GAP_DP * density;
         }
@@ -183,16 +161,14 @@ final class LiquidGlassPreview extends View {
         final float y = event.getY();
         switch (event.getActionMasked()) {
             case MotionEvent.ACTION_DOWN -> {
+                // A touch outside the bar scrolls the settings.
+                if (!bar.contains(x, y)) return false;
                 touched = true;
-                touchedBar = bar.contains(x, y);
                 dragged = false;
                 downX = x;
                 downY = y;
-                downPanX = panX;
-                downPanY = panY;
                 lensX = x;
-                getParent().requestDisallowInterceptTouchEvent(true);
-                invalidate();
+                getParent().requestDisallowInterceptTouchEvent(isLensLifted());
             }
             case MotionEvent.ACTION_MOVE -> {
                 if (Math.hypot(x - downX, y - downY) > ViewConfiguration.get(getContext()).getScaledTouchSlop()) {
@@ -201,37 +177,27 @@ final class LiquidGlassPreview extends View {
                 if (isLensLifted()) {
                     lensX = x;
                     selected = buttonAt(x);
-                } else if (dragged && !touchedBar) {
-                    moving = false;
-                    final float maxX = MAX_PAN_X_DP * density;
-                    final float maxY = MAX_PAN_Y_DP * density;
-                    panX = LiquidGlassEngine.clamp(downPanX + x - downX, -maxX, maxX);
-                    panY = LiquidGlassEngine.clamp(downPanY + y - downY, -maxY, maxY);
                 }
-                invalidate();
             }
             case MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
-                if (touchedBar && !dragged && bar.contains(x, y)) selected = buttonAt(x);
+                if (event.getActionMasked() == MotionEvent.ACTION_UP && !dragged) selected = buttonAt(x);
                 touched = false;
-                touchedBar = false;
-                getParent().requestDisallowInterceptTouchEvent(false);
-                invalidate();
             }
         }
+        invalidate();
         return true;
     }
 
     private boolean isLensLifted() {
-        return touchedBar && LiquidGlassSettings.holdDragTabs;
+        return touched && Settings.LIQUID_GLASS_HOLD_DRAG_TABS.get();
     }
 
     @Override
-    protected void onDraw(Canvas canvas) {
+    protected void onDraw(@NonNull Canvas canvas) {
         final long now = SystemClock.uptimeMillis();
         final float seconds = Math.min(MAX_STEP_SECONDS, (now - lastDraw) / 1000f);
         lastDraw = now;
-        final boolean moves = moving && !touched;
-        if (moves) {
+        if (!touched) {
             moved += seconds * MOVE_SPEED;
             panX = (float) Math.sin(moved) * MOVE_X_DP * density;
             panY = (float) Math.cos(moved * MOVE_Y_SPEED) * MOVE_Y_DP * density;
@@ -249,11 +215,11 @@ final class LiquidGlassPreview extends View {
         params.vibrance = Math.min(params.vibrance, 1.24f);
         params.isDark = isDark;
         params.tintColor = isDark ? LiquidGlassCapsule.TINT_DARK : LiquidGlassCapsule.TINT_LIGHT;
-        params.tintAlpha = LiquidGlassEngine.clamp(LiquidGlassSettings.tintOpacityPercent / 100f,
+        params.tintAlpha = LiquidGlassEngine.clamp(LiquidGlassSettings.getTint(),
                 LiquidGlassCapsule.MIN_TINT_ALPHA * readabilityTint, LiquidGlassCapsule.MAX_TINT_ALPHA);
         params.rimScale = YouTubeGlassNavigationBar.getRimScale();
         LiquidGlassCapsule.setNavigationBarShadow(params, density);
-        final boolean bubbleMoves = LiquidGlassSettings.bubbleIndicator && placeBubble(radius);
+        final boolean bubbleMoves = placeBubble(radius);
         drawGlass(canvas, barSurface, bar, radius);
         drawButtons(canvas);
 
@@ -269,7 +235,7 @@ final class LiquidGlassPreview extends View {
         lensLift = LiquidGlassEngine.clamp(lensLift + (lifted ? seconds : -seconds) * LENS_SPEED, 0, 1);
         if (lensLift > 0) drawLens(canvas);
 
-        if (moves || bubbleMoves || (lifted ? lensLift < 1 : lensLift > 0)) {
+        if (!touched || bubbleMoves || (lifted ? lensLift < 1 : lensLift > 0)) {
             postInvalidateOnAnimation();
         }
     }
@@ -317,7 +283,7 @@ final class LiquidGlassPreview extends View {
         final boolean moves = bubble.move(bubbleBounds, bar.left, bar.right, density);
         params.indicator = bubbleBounds;
         params.indRadius = GlassCapsuleDrawable.getIndicatorRadius(barRadius, bubbleBounds.height());
-        params.indZoom = LiquidGlassSettings.bubbleZoom;
+        params.indZoom = true;
         params.stretchHint = bubble.getStretch();
         return moves;
     }
@@ -338,13 +304,13 @@ final class LiquidGlassPreview extends View {
         params.setRadius(Math.min(height / 2f, Math.max(0f, barR - inset)));
         params.alphaMul = lensLift;
         params.getArea(lens, density, area);
-        if (!lensSurface.render(canvas, lens, area, density, params, backdrop -> {
+        lensSurface.render(canvas, lens, area, density, params, backdrop -> {
             drawScene(backdrop);
             backdrop.drawColor(LiquidGlassEngine.withAlpha(
                     isDark ? LiquidGlassCapsule.TINT_DARK : LiquidGlassCapsule.TINT_LIGHT,
                     (isDark ? 0.48f : 0.68f) * LiquidGlassSettings.getReadabilityTint()));
             drawButtons(backdrop);
-        })) return;
+        });
     }
 
     private void drawScene(Canvas canvas) {

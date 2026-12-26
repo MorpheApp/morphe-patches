@@ -10,6 +10,11 @@ package app.morphe.patches.youtube.layout.liquidglass
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
+import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
+import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
+import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
+import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.shared.misc.settings.preference.seekBarPreference
 import app.morphe.patches.youtube.layout.buttons.navigation.navigationBarGlassPreferences
 import app.morphe.patches.youtube.layout.buttons.navigation.navigationBarPatch
 import app.morphe.patches.youtube.layout.buttons.overlay.glassPlayerControlButtonsPatch
@@ -44,10 +49,66 @@ val liquidGlassPatch = patch(
     execute {
         setExtensionIsPatchIncluded(EXTENSION_SETTINGS_CLASS)
 
-        navigationBarGlassPreferences += NonInteractivePreference(
-            key = "morphe_liquid_glass_settings",
-            tag = "app.morphe.extension.youtube.settings.preference.LiquidGlassPreference",
-            selectable = true
+        navigationBarGlassPreferences += PreferenceScreenPreference(
+            key = "morphe_liquid_glass_screen",
+            titleKey = "morphe_liquid_glass_settings_title",
+            summaryKey = "morphe_liquid_glass_settings_summary",
+            sorting = Sorting.UNSORTED,
+            preferences = setOf(
+                NonInteractivePreference(
+                    key = "morphe_liquid_glass_preview",
+                    titleKey = null,
+                    summaryKey = null,
+                    tag = "app.morphe.extension.youtube.settings.preference.LiquidGlassPreviewPreference"
+                ),
+                SwitchPreference(
+                    key = "morphe_liquid_glass",
+                    titleKey = "morphe_liquid_glass_settings_title",
+                    summaryKey = "morphe_liquid_glass_studio_enabled_summary"
+                ),
+                seekBarPreference(
+                    key = "morphe_liquid_glass_tint_opacity",
+                    titleKey = "morphe_liquid_glass_studio_tint_title",
+                    summaryKey = "morphe_liquid_glass_studio_tint_summary"
+                ),
+                PreferenceCategory(
+                    key = "morphe_liquid_glass_where_category",
+                    titleKey = "morphe_liquid_glass_studio_section_where",
+                    sorting = Sorting.UNSORTED,
+                    preferences = setOf(
+                        SwitchPreference(
+                            key = "morphe_liquid_glass_navigation_bar",
+                            titleKey = "morphe_navigation_bar_screen_title",
+                            summaryKey = "morphe_liquid_glass_navigation_bar_summary"
+                        ),
+                        SwitchPreference(
+                            key = "morphe_liquid_glass_miniplayer",
+                            titleKey = "morphe_miniplayer_screen_title",
+                            summaryKey = "morphe_liquid_glass_miniplayer_summary"
+                        ),
+                        SwitchPreference("morphe_liquid_glass_menus", summary = true),
+                        SwitchPreference("morphe_liquid_glass_badges", summary = true),
+                        SwitchPreference("morphe_liquid_glass_player_buttons", summary = true)
+                    )
+                ),
+                PreferenceCategory(
+                    key = "morphe_liquid_glass_navigation_bar_category",
+                    titleKey = "morphe_navigation_bar_screen_title",
+                    sorting = Sorting.UNSORTED,
+                    preferences = setOf(
+                        SwitchPreference(
+                            key = "morphe_liquid_glass_detached_search",
+                            titleKey = "morphe_liquid_glass_studio_detached_search_title",
+                            summaryKey = "morphe_liquid_glass_studio_detached_search_summary"
+                        ),
+                        SwitchPreference(
+                            key = "morphe_liquid_glass_hold_drag_tabs",
+                            titleKey = "morphe_liquid_glass_studio_hold_drag_title",
+                            summaryKey = "morphe_liquid_glass_studio_hold_drag_summary"
+                        )
+                    )
+                )
+            )
         )
 
         // The glass menus are drawn with liquid glass once the renderer is set.
