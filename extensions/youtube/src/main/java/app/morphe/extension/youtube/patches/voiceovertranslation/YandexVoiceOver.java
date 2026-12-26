@@ -607,6 +607,7 @@ final class YandexVoiceOver {
         return str(failure == null ? "morphe_vot_yandex_failed_translation" : switch (failure) {
             case CONNECTION -> "morphe_vot_yandex_failed_connection";
             case NO_SPEECH -> "morphe_vot_yandex_failed_no_speech";
+            case PRIVATE_VIDEO -> "morphe_vot_yandex_failed_private_video";
             case SAME_LANGUAGE -> "morphe_vot_yandex_failed_same_language";
             case SOURCE_AUDIO -> "morphe_vot_yandex_failed_source_audio";
             case TOO_LONG -> "morphe_vot_yandex_failed_too_long";

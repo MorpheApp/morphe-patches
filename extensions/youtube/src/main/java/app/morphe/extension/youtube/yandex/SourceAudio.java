@@ -7,6 +7,8 @@
 
 package app.morphe.extension.youtube.yandex;
 
+import static app.morphe.extension.shared.patches.ForceOriginalAudioPatch.ORIGINAL_AUDIO_TRACK_ID_SUFFIX;
+
 import androidx.annotation.Nullable;
 
 import java.io.File;
@@ -29,9 +31,11 @@ import app.morphe.extension.shared.spoof.requests.StreamingDataRequest.StreamDat
  */
 final class SourceAudio {
 
-    private static final String ORIGINAL_TRACK_SUFFIX = ".4";
     private static final String TEMP_FILE_PREFIX = "morphe_yandex_";
     private static final String TEMP_FILE_SUFFIX = ".audio";
+
+    static final class PrivateVideoException extends IOException {
+    }
 
     interface ProgressListener {
         void onProgress(long downloadedBytes, long totalBytes) throws IOException;
@@ -42,6 +46,8 @@ final class SourceAudio {
 
     /**
      * Blocks the calling thread. The caller deletes the file.
+     *
+     * @throws PrivateVideoException The clients are signed in, so they also get the videos only the user can watch.
      */
     static File download(String videoId, ProgressListener listener) throws IOException {
         IOException failure = new IOException("No client has the audio of: " + videoId);
@@ -52,8 +58,11 @@ final class SourceAudio {
             if (streams == null) {
                 continue;
             }
-            Format format = pickSmallestOriginal(PlayerResponse.parseFrom(streams.streamingData())
-                    .getStreamingData().getAdaptiveFormatsList());
+            PlayerResponse response = PlayerResponse.parseFrom(streams.streamingData());
+            if (response.getVideoDetails().getIsPrivate()) {
+                throw new PrivateVideoException();
+            }
+            Format format = pickSmallestOriginal(response.getStreamingData().getAdaptiveFormatsList());
             if (format == null) {
                 Logger.printDebug(() -> "No original audio from: " + client);
                 continue;
@@ -108,6 +117,6 @@ final class SourceAudio {
 
     static boolean isOriginal(String trackId) {
         // Videos with a single audio track do not name it.
-        return trackId.isEmpty() || trackId.endsWith(ORIGINAL_TRACK_SUFFIX);
+        return trackId.isEmpty() || trackId.endsWith(ORIGINAL_AUDIO_TRACK_ID_SUFFIX);
     }
 }

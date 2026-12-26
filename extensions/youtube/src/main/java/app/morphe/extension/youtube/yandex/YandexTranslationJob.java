@@ -68,6 +68,7 @@ public final class YandexTranslationJob {
     public enum Failure {
         CONNECTION,
         NO_SPEECH,
+        PRIVATE_VIDEO,
         SAME_LANGUAGE,
         SIGN_IN,
         SOURCE_AUDIO,
@@ -231,7 +232,8 @@ public final class YandexTranslationJob {
                     translate(sourceLanguage, YandexVoice.LIVE);
                     return;
                 } catch (FailedException ex) {
-                    if (ex.failure == Failure.NO_SPEECH || ex.failure == Failure.SOURCE_AUDIO) {
+                    if (ex.failure == Failure.NO_SPEECH || ex.failure == Failure.SOURCE_AUDIO
+                            || ex.failure == Failure.PRIVATE_VIDEO) {
                         throw ex;
                     }
                     if (ex.failure == Failure.SIGN_IN) {
@@ -445,6 +447,8 @@ public final class YandexTranslationJob {
             return sourceAudio;
         } catch (CanceledException ex) {
             throw ex;
+        } catch (SourceAudio.PrivateVideoException ex) {
+            throw new FailedException(Failure.PRIVATE_VIDEO, "Private videos are not sent", ex);
         } catch (Exception ex) {
             throw new FailedException(Failure.SOURCE_AUDIO, "Could not download the source audio", ex);
         }
