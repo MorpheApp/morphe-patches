@@ -110,11 +110,11 @@ val themePatch = patch(
                     move-result-wide p3
                     invoke-static { p1, p2 }, $EXTENSION_CLASS->getBackgroundColor(J)J
                     move-result-wide p1
-                    invoke-static { p5, p6 }, $EXTENSION_CLASS->getCanvasColor(J)J
+                    invoke-static { p5, p6 }, $EXTENSION_CLASS->getContainerBackgroundColor(J)J
                     move-result-wide p5
                     invoke-static { p9, p10 }, $EXTENSION_CLASS->getStrongContainerBackgroundColor(J)J
                     move-result-wide p9
-                    invoke-static { p21, p22 }, $EXTENSION_CLASS->getCanvasColor(J)J
+                    invoke-static { p21, p22 }, $EXTENSION_CLASS->getContainerBackgroundColor(J)J
                     move-result-wide p21
                     invoke-static { p27, p28 }, $EXTENSION_CLASS->getStrongBackgroundColor(J)J
                     move-result-wide p27
@@ -153,7 +153,7 @@ val themePatch = patch(
 
         // The gilded color of highlighted Mod Tools rows is used for golden backgrounds elsewhere,
         // so only this use gets the color of the sort bars.
-        ModToolHighlightBackgroundFingerprint.replaceColorResult(4, "getCanvasColor")
+        ModToolHighlightBackgroundFingerprint.replaceColorResult(4, "getContainerBackgroundColor")
 
         // endregion
 
@@ -181,9 +181,14 @@ val themePatch = patch(
 
         CommunityInfoOnCreateViewFingerprint.hookResult(0, "setCommunityInfoBackground(Landroid/view/View;)V")
         AlertDialogOnCreateFingerprint.hookResult(2, "setAlertDialogBackground(Landroid/view/View;)V")
-        AlertDialogNegativeButtonFingerprint.hookResult(
-            4,
-            "setAlertDialogNegativeButtonBackground(Landroid/graphics/drawable/Drawable;)V"
+        // Negative button first, so the index of the neutral button stays valid.
+        AlertDialogButtonsFingerprint.hookResult(
+            6,
+            "setAlertDialogButtonBackground(Landroid/graphics/drawable/Drawable;)V"
+        )
+        AlertDialogButtonsFingerprint.hookResult(
+            3,
+            "setAlertDialogButtonBackground(Landroid/graphics/drawable/Drawable;)V"
         )
 
         // The community and user rows share a constructor. Hook the later inflation first.

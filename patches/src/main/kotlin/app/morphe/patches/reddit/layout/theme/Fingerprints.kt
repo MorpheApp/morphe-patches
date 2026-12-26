@@ -203,12 +203,17 @@ internal object AlertDialogOnCreateFingerprint : Fingerprint(
  * After showing the dialog, Reddit applies the tertiary background to the neutral button
  * and then to the negative button.
  */
-internal object AlertDialogNegativeButtonFingerprint : Fingerprint(
+internal object AlertDialogButtonsFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf("L", "Z"),
     filters = listOf(
         resourceLiteral(ResourceType.ID, "title_template"),
         resourceLiteral(ResourceType.ATTR, "tertiaryButtonBackground"),
+        methodCall(
+            parameters = listOf("Landroid/content/Context;", "I"),
+            returnType = "Landroid/graphics/drawable/Drawable;"
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately()),
         methodCall(smali = "Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V"),
         methodCall(
             parameters = listOf("Landroid/content/Context;", "I"),

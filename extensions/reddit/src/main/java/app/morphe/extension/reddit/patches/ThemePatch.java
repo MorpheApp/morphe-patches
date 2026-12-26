@@ -70,6 +70,9 @@ public final class ThemePatch {
     private static final int DARK_SECONDARY = 0xFF2A3236;
     private static final int DARK_SECONDARY_HOVERED = 0xFF333D42;
     private static final int DARK_SECONDARY_SELECTED = 0xFF3D494E;
+    private static final int AMOLED_SECONDARY = 0xFF1E1E1E;
+    private static final int AMOLED_SECONDARY_HOVERED = 0xFF2A2A2A;
+    private static final int AMOLED_SECONDARY_SELECTED = 0xFF3A3A3A;
 
     /**
      * How much of black (light theme) or white (dark theme) is blended into
@@ -799,10 +802,11 @@ public final class ThemePatch {
     }
 
     /**
-     * Injection point. Settings containers and hovered backgrounds share the same
-     * stock colors. The latter include sort bars and highlighted Mod Tools rows.
+     * Injection point. Containers of the Reddit settings pages, and hovered backgrounds
+     * such as sort bars and highlighted Mod Tools rows. Both have the same stock colors,
+     * except that the AMOLED palette has its own hovered background.
      */
-    public static long getCanvasColor(long original) {
+    public static long getContainerBackgroundColor(long original) {
         return getCanvas(getColors(original, LIGHT_WEAK_BACKGROUND, DARK_STRONG_BACKGROUND, AMOLED_HOVERED_BACKGROUND),
                 original);
     }
@@ -835,9 +839,12 @@ public final class ThemePatch {
             case LIGHT_SECONDARY -> tintBackground(color, false, LIGHT_SECONDARY_TINT);
             case LIGHT_SECONDARY_HOVERED -> tintBackground(color, false, LIGHT_SECONDARY_HOVERED_TINT);
             case LIGHT_SECONDARY_SELECTED -> tintBackground(color, false, LIGHT_SECONDARY_SELECTED_TINT);
-            case DARK_SECONDARY -> tintBackground(color, true, DARK_SECONDARY_TINT);
-            case DARK_SECONDARY_HOVERED -> tintBackground(color, true, DARK_SECONDARY_HOVERED_TINT);
-            case DARK_SECONDARY_SELECTED -> tintBackground(color, true, DARK_SECONDARY_SELECTED_TINT);
+            case DARK_SECONDARY, AMOLED_SECONDARY ->
+                    tintBackground(color, true, DARK_SECONDARY_TINT);
+            case DARK_SECONDARY_HOVERED, AMOLED_SECONDARY_HOVERED ->
+                    tintBackground(color, true, DARK_SECONDARY_HOVERED_TINT);
+            case DARK_SECONDARY_SELECTED, AMOLED_SECONDARY_SELECTED ->
+                    tintBackground(color, true, DARK_SECONDARY_SELECTED_TINT);
             default -> color;
         });
     }
@@ -950,12 +957,23 @@ public final class ThemePatch {
     }
 
     /**
+     * @return If both themes use the app default backgrounds, and XML backgrounds are left alone.
+     */
+    private static boolean areBackgroundsAppDefault() {
+        return lightColors.equals(ThemeColors.APP_DEFAULT) && darkColors.equals(ThemeColors.APP_DEFAULT);
+    }
+
+    /**
      * Injection point. XML screen and row backgrounds outside the Compose palette.
      */
     public static void setLegacyBackground(View view) {
-        if (lightColors.palette() == null && darkColors.palette() == null) return;
+        if (areBackgroundsAppDefault()) return;
 
-        setLegacyViewBackground(view, false);
+        try {
+            setLegacyViewBackground(view, false);
+        } catch (Exception ex) {
+            Logger.printException(() -> "setLegacyBackground failure", ex);
+        }
     }
 
     private static void setLegacyScreenBackground(View root, boolean canvas) {
@@ -967,7 +985,7 @@ public final class ThemePatch {
      * Injection point. Custom feeds and the message composer use a canvas behind the toolbar.
      */
     public static void setLegacyCanvasScreen(View root) {
-        if (lightColors.canvas() == null && darkColors.canvas() == null) return;
+        if (areBackgroundsAppDefault()) return;
 
         try {
             setLegacyScreenBackground(root, true);
@@ -980,7 +998,7 @@ public final class ThemePatch {
      * Injection point. The post editor uses the same background as its toolbar.
      */
     public static void setEditBackground(View root) {
-        if (lightColors.background() == null && darkColors.background() == null) return;
+        if (areBackgroundsAppDefault()) return;
 
         try {
             setLegacyScreenBackground(root, false);
@@ -993,7 +1011,7 @@ public final class ThemePatch {
      * Injection point. The scheduled posts list shows through the gaps between rows.
      */
     public static void setScheduledPostsBackground(View root) {
-        if (lightColors.canvas() == null && darkColors.canvas() == null) return;
+        if (areBackgroundsAppDefault()) return;
 
         try {
             setLegacyScreenBackground(root, false);
@@ -1008,14 +1026,14 @@ public final class ThemePatch {
      * Injection point. The search field has a rounded background inside the toolbar.
      */
     public static void setFollowerListBackground(View root) {
-        if (lightColors.canvas() == null && darkColors.canvas() == null) return;
+        if (areBackgroundsAppDefault()) return;
 
         try {
             setLegacyScreenBackground(root, true);
             setLegacyViewBackground(root.findViewById(FollowerListIds.SEARCH_BUTTON), false);
             setLegacyViewBackground(root.findViewById(FollowerListIds.SEARCH_RESULT), false);
             View input = root.findViewById(FollowerListIds.SEARCH_INPUT);
-            if (input != null) setDrawableBackground(input.getBackground(), true);
+            if (input != null) setSecondaryDrawableBackground(input.getBackground());
         } catch (Exception ex) {
             Logger.printException(() -> "setFollowerListBackground failure", ex);
         }
@@ -1025,7 +1043,7 @@ public final class ThemePatch {
      * Injection point. Community information and the quarantine notice have their own fills.
      */
     public static void setCommunityInfoBackground(View root) {
-        if (lightColors.background() == null && darkColors.background() == null) return;
+        if (areBackgroundsAppDefault()) return;
 
         try {
             setLegacyScreenBackground(root, false);
@@ -1040,7 +1058,7 @@ public final class ThemePatch {
      * Injection point. Reddit applies the rounded alert background to the window.
      */
     public static void setAlertDialogBackground(View parentPanel) {
-        if (lightColors.background() == null && darkColors.background() == null) return;
+        if (areBackgroundsAppDefault()) return;
 
         try {
             setDrawableBackground(parentPanel.getRootView().getBackground(), false);
@@ -1050,32 +1068,20 @@ public final class ThemePatch {
     }
 
     /**
-     * Injection point. Only recolor the rounded fill inside the negative button's ripple.
+     * Injection point. Background of the neutral and negative alert buttons,
+     * which is a ripple with a rounded fill.
      */
-    public static void setAlertDialogNegativeButtonBackground(@Nullable Drawable drawable) {
-        if (lightColors.palette() == null && darkColors.palette() == null
-                && lightColors.secondaryColor() == null && darkColors.secondaryColor() == null) return;
+    public static void setAlertDialogButtonBackground(@Nullable Drawable drawable) {
+        if (areBackgroundsAppDefault()) return;
 
         try {
-            if (!(drawable instanceof RippleDrawable ripple)
-                    || !(ripple.getDrawable(0) instanceof GradientDrawable background)) return;
-
-            ColorStateList fill = background.getColor();
-            if (fill == null) return;
-
-            final int original = fill.getDefaultColor();
-            final int color = getSecondaryBackgroundColor(original, isDark(original));
-            if (color != original) {
-                int[] disabled = {-android.R.attr.state_enabled};
-                final int disabledAlpha = Color.alpha(fill.getColorForState(disabled, original));
-                background.mutate();
-                background.setColor(new ColorStateList(
-                        new int[][]{disabled, {}},
-                        new int[]{ColorUtils.setAlphaComponent(color, disabledAlpha), color}
-                ));
+            if (drawable instanceof RippleDrawable ripple) {
+                // The layers are shared with the resource cache, and so with later buttons.
+                ripple.mutate();
+                setSecondaryDrawableBackground(ripple.getDrawable(0));
             }
         } catch (Exception ex) {
-            Logger.printException(() -> "setAlertDialogNegativeButtonBackground failure", ex);
+            Logger.printException(() -> "setAlertDialogButtonBackground failure", ex);
         }
     }
 
@@ -1083,18 +1089,16 @@ public final class ThemePatch {
      * Injection point. Keep the selectable layer above the fill of the create row.
      */
     public static void setCreateCustomFeedBackground(View view) {
-        if (lightColors.background() == null && darkColors.background() == null) return;
+        if (areBackgroundsAppDefault()) return;
 
         try {
-            if (!(view.getBackground() instanceof LayerDrawable layers)
-                    || !(layers.getDrawable(0) instanceof ColorDrawable fill)) return;
+            if (!(view.getBackground() instanceof LayerDrawable layers)) return;
 
-            final int original = fill.getColor();
-            final int color = getLegacyBackgroundColor(original);
-            if (color != original) {
-                fill.mutate();
-                fill.setColor(color);
-            }
+            // The layers are shared with the resource cache.
+            layers.mutate();
+            if (!(layers.getDrawable(0) instanceof ColorDrawable fill)) return;
+
+            fill.setColor(getLegacyBackgroundColor(fill.getColor()));
         } catch (Exception ex) {
             Logger.printException(() -> "setCreateCustomFeedBackground failure", ex);
         }
@@ -1154,6 +1158,28 @@ public final class ThemePatch {
         if (color != original) {
             background.mutate();
             background.setColor(color);
+        }
+    }
+
+    /**
+     * Recolors the fill of a search field or button, and keeps the opacity of its disabled state.
+     */
+    private static void setSecondaryDrawableBackground(@Nullable Drawable drawable) {
+        if (!(drawable instanceof GradientDrawable background)) return;
+
+        ColorStateList fill = background.getColor();
+        if (fill == null) return;
+
+        final int original = fill.getDefaultColor();
+        final int color = getSecondaryBackgroundColor(original, isDark(original));
+        if (color != original) {
+            int[] disabled = {-android.R.attr.state_enabled};
+            final int disabledAlpha = Color.alpha(fill.getColorForState(disabled, original));
+            background.mutate();
+            background.setColor(new ColorStateList(
+                    new int[][]{disabled, {}},
+                    new int[]{ColorUtils.setAlphaComponent(color, disabledAlpha), color}
+            ));
         }
     }
 
