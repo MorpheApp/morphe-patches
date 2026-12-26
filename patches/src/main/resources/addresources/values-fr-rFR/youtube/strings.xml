@@ -775,10 +775,10 @@ Pour accéder à 'Paramètres', activez le bouton 'Paramètres' via :
   <string name="morphe_you_button_account_switcher_title">Raccourci du sélecteur de compte</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">Appuyez longuement sur le bouton \'Vous\' pour ouvrir le sélecteur de compte</string>
-  <string name="morphe_you_tab_icon_title">Icône de l\'onglet « Vous »</string>
-  <string name="morphe_you_tab_icon_entry_account_picture">Icône de la photo de profil</string>
+  <string name="morphe_you_tab_icon_title">Icône de l\'onglet \'Vous\'</string>
+  <string name="morphe_you_tab_icon_entry_account_picture">Photo de profil du compte</string>
   <string name="morphe_you_tab_icon_entry_generic">Icône de compte générique</string>
-  <string name="morphe_you_tab_icon_entry_library">Icône de bibliothèque vidéo, et l\'onglet s\'appelle Bibliothèque</string>
+  <string name="morphe_you_tab_icon_entry_library">Icône de la bibliothèque vidéo, et l\'onglet s\'appelle \'Bibliothèque\'</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Boutons en superposition</string>
   <string name="morphe_overlay_buttons_screen_summary">Choisissez les boutons qui apparaissent sur le lecteur vidéo</string>
@@ -1439,10 +1439,10 @@ Paramètres → Lecture (ou Lecture automatique) → Lecture automatique de la v
           This button usually appears when searching for a YouTube creator. -->
   <string name="morphe_hide_show_more_button_title">Masquer le bouton \'Voir plus\'</string>
   <string name="morphe_hide_show_more_button_summary">Masque le bouton d\'extension sous les vidéos dans les résultats de recherche</string>
-  <string name="morphe_subscribed_channels_bar_title">Barre des chaînes abonnées</string>
+  <string name="morphe_subscribed_channels_bar_title">Barre des chaînes auxquelles vous êtes abonné</string>
   <string name="morphe_subscribed_channels_bar_ai_hint">Supprimer la rangée horizontale d\'avatars de chaînes en haut de \'Abonnements\'</string>
   <string name="morphe_subscribed_channels_bar_entry_show">Afficher</string>
-  <string name="morphe_subscribed_channels_bar_entry_hide_names">Masquer les noms des chaînes</string>
+  <string name="morphe_subscribed_channels_bar_entry_hide_names">Masquer le nom des chaînes</string>
   <string name="morphe_subscribed_channels_bar_entry_hide">Masquer</string>
   <string name="morphe_hide_subscribers_community_guidelines_title">Masquer le règlement de la communauté</string>
   <string name="morphe_hide_surveys_title">Masquer les sondages</string>
@@ -1701,8 +1701,8 @@ Limitations :
   <string name="morphe_post_buttons_screen_summary">Choisissez la mise en page des boutons sous les posts de la communauté et les boutons à masquer</string>
   <string name="morphe_hide_post_comments_preview_title">Masquer l\'aperçu des commentaires</string>
   <string name="morphe_hide_post_comments_preview_summary">Masque l\'aperçu des commentaires affichés sous les posts</string>
-  <string name="morphe_post_like_dislike_buttons_title">Boutons J\'aime et Je n\'aime pas</string>
-  <string name="morphe_post_like_dislike_buttons_summary">Si seul le bouton Je n\'aime pas est masqué, la mise en page forcée laisse son espace vide</string>
+  <string name="morphe_post_like_dislike_buttons_title">Boutons \'J\'aime\' et \'Je n\'aime pas\'</string>
+  <string name="morphe_post_like_dislike_buttons_summary">Si seul le bouton \'Je n\'aime pas\' est masqué, la mise en page forcée laisse son espace vide</string>
   <string name="morphe_post_like_dislike_buttons_entry_show">Afficher</string>
   <string name="morphe_post_like_dislike_buttons_entry_hide_dislike">Masquer \'Je n\'aime pas\'</string>
   <string name="morphe_post_like_dislike_buttons_entry_hide">Masquer les deux</string>
@@ -2079,9 +2079,9 @@ Pour afficher le menu 'Piste audio', changez 'Falsifier les flux vidéo' et sél
   <string name="morphe_ryd_feed_counts_position_entry_3">En haut à gauche</string>
   <string name="morphe_ryd_feed_likes_title">J\'aime sur les miniatures du flux</string>
   <string name="morphe_ryd_feed_likes_entry_off">Désactivée</string>
-  <string name="morphe_ryd_feed_likes_entry_count">Nombre de J\'aime</string>
-  <string name="morphe_ryd_feed_likes_entry_percentage">Pourcentage de J\'aime</string>
-  <string name="morphe_ryd_feed_likes_entry_both">Nombre et pourcentage de J\'aime</string>
+  <string name="morphe_ryd_feed_likes_entry_count">Nombre de j\'aime</string>
+  <string name="morphe_ryd_feed_likes_entry_percentage">Pourcentage de j\'aime</string>
+  <string name="morphe_ryd_feed_likes_entry_both">Nombre et pourcentage de j\'aime</string>
   <!-- Title of the dislike count row, added below the 'Likes' row of the 'Video details' section of the video description. -->
   <string name="morphe_ryd_video_details_dislikes">Je n\'aime pas</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
@@ -2204,9 +2204,9 @@ Pour afficher le menu 'Piste audio', changez 'Falsifier les flux vidéo' et sél
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_hide_status_bar_title">Masquer la barre d\'état</string>
   <string name="morphe_hide_status_bar_mode_ai_hint">Masquer la barre système en haut avec l\'horloge, la batterie et les notifications</string>
-  <string name="morphe_hide_status_bar_mode_summary">Faites glisser le doigt vers le bas depuis le bord supérieur pour afficher brièvement la barre d\'état. Le mode table est activé lorsque l\'appareil est plié à moitié, la vidéo sur la moitié supérieure et les commandes sur la moitié inférieure</string>
+  <string name="morphe_hide_status_bar_mode_summary">Balayez vers le bas depuis le bord supérieur pour afficher temporairement la barre d\'état. Le mode Tabletop correspond à un appareil à moitié plié, avec la vidéo sur la moitié supérieure et les contrôles sur la moitié inférieure</string>
   <string name="morphe_hide_status_bar_mode_entry_never">Jamais</string>
-  <string name="morphe_hide_status_bar_mode_entry_tabletop">En mode table</string>
+  <string name="morphe_hide_status_bar_mode_entry_tabletop">En mode tabletop</string>
   <string name="morphe_hide_status_bar_mode_entry_always">Toujours</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">Maintenir le lecteur sous la découpe de l\'écran</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">Déplace le lecteur vidéo en mode portrait sous la découpe de l\'écran lorsque la barre d\'état est masquée, laissant une bande vide en haut. Désactivez cela pour permettre à la vidéo de remplir l\'écran derrière la découpe</string>
@@ -2344,14 +2344,14 @@ La liste est téléchargée depuis GitHub et les vidéos sont filtrées sur votr
   <string name="morphe_open_shared_links_no_link">Aucun lien YouTube dans le texte partagé</string>
   <!-- misc.litho.filter.lithoThreadLimitPatch -->
   <string name="morphe_disable_litho_thread_limit_title">Désactiver la limite de threads Litho</string>
-  <string name="morphe_disable_litho_thread_limit_summary">Permet à l\'application de préparer plusieurs composants de mise en page en même temps au lieu un par un, ce qui peut accélérer le chargement des pages</string>
-  <string name="morphe_disable_litho_thread_limit_user_dialog_message">"Morphe limite Litho, le moteur de rendu de mise en page de l'application, à 1 thread pour éviter les problèmes de mise en page.
+  <string name="morphe_disable_litho_thread_limit_summary">Permet à l\'application de préparer plusieurs composants de mise en page simultanément plutôt que l\'un après l\'autre, ce qui peut accélérer le chargement des pages</string>
+  <string name="morphe_disable_litho_thread_limit_user_dialog_message">"Morphe limite Litho, le moteur de rendu de mise en page de l'application, à un seul thread afin d'éviter des problèmes de mise en page.
 
-Désactiver la limite peut entraîner :
-• Les sections de l'onglet Vous, comme Historique et Playlists, disparaissent parfois
-• Des composants masqués uniquement dans certains onglets sont parfois affichés, ou sont masqués dans le mauvais onglet
+Désactiver cette limite peut entraîner : 
+• Les sections de l'onglet 'Vous', telles que 'Historique' et 'Playlists'; disparaissent parfois
+• Des composants masqués uniquement dans certains onglets sont parfois affichés, ou sont masqué dans le mauvais onglet
 
-Si vous remarquez ces problèmes, désactivez ce paramètre."</string>
+Si vous constatez ces problèmes, désactivez ce paramètre."</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
   <string name="morphe_force_rendernext_title">Forcer RenderNext</string>
   <string name="morphe_force_rendernext_summary">Affiche les composants de mise en page à l\'aide de RenderNext, le nouveau moteur de rendu de l\'application. Les composants masqués par Morphe sont toujours affichés à l\'aide de Litho</string>
@@ -2593,10 +2593,10 @@ La lecture de vidéos en AV1 peut présenter des saccades ou des pertes d'images
 
 Forcer
 • L'application considère cet appareil comme compatible HDR
-• Utilisez cette option si le décodage HDR fonctionne mais que YouTube ne propose pas le HDR, comme sur certains appareils HyperOS qui masquent le HLG
-• Les couleurs peuvent sembler incorrectes si l'écran ne peut pas réellement afficher le HDR
+• Utilisez cela si le décodage HDR fonctionne mais que YouTube ne propose pas le HDR, comme sur certains appareils HyperOS qui masquent le HLG
+• Les couleurs peuvent paraître incorrectes si l'écran ne peut pas réellement afficher le HDR
 • La lecture peut échouer si le décodeur ne peut pas gérer le HDR
-• Le HDR dépend toujours des flux vidéo du client imitant les flux vidéo"</string>
+• Le HDR dépend toujours du client falsifié des flux vidéo"</string>
   <string name="morphe_video_codec_title">Codec vidéo</string>
   <string name="morphe_video_codec_ai_hint">Choisir un format vidéo plus léger pour économiser la batterie et réduire la chauffe</string>
   <string name="morphe_video_codec_entry_default">Par défaut</string>

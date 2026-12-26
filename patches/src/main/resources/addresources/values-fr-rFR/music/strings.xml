@@ -235,7 +235,7 @@ Dossier d'exportation : %s"</string>
   <string name="morphe_crossfade_duration_750ms">750 millisecondes</string>
   <string name="morphe_crossfade_duration_11000ms">11 secondes</string>
   <string name="morphe_crossfade_duration_12000ms">12 secondes</string>
-  <string name="morphe_music_crossfade_when_title">Quand activer le fondu enchaîné</string>
+  <string name="morphe_music_crossfade_when_title">Quand appliquer le fondu enchaîné</string>
   <string name="morphe_music_crossfade_on_skip_title">Fondu enchaîné lors des passages manuels</string>
   <string name="morphe_music_crossfade_on_auto_advance_title">Fondu enchaîné lors des passages automatiques</string>
   <string name="morphe_music_crossfade_session_control_title">Contrôle de session</string>
@@ -477,7 +477,7 @@ Mettre le fondu enchaîné en pause pour regarder un clip vidéo peut entraîner
   <string name="morphe_music_theme_colors_summary">Thème clair, couleurs d\'arrière-plan, du texte et d\'accentuation de l\'application</string>
   <!-- layout.miniplayer.changeMiniplayerColorPatch -->
   <string name="morphe_music_miniplayer_color_entry_default">Par défaut</string>
-  <string name="morphe_music_miniplayer_color_entry_match_player">Correspondre au lecteur plein écran</string>
+  <string name="morphe_music_miniplayer_color_entry_match_player">Correspondre au lecteur en plein écran</string>
   <string name="morphe_music_custom_miniplayer_color_title">Couleur personnalisée</string>
   <string name="morphe_music_custom_miniplayer_color_value_title">Couleur du mini-lecteur</string>
   <string name="morphe_music_change_navigation_bar_color_title">Changer la couleur de la barre de navigation</string>
@@ -496,9 +496,9 @@ Mettre le fondu enchaîné en pause pour regarder un clip vidéo peut entraîner
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">Permet de fermer le mini-lecteur en effectuant un balayage vers le bas dessus</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
-  <string name="morphe_music_back_opens_home_title">Retour ouvre Accueil avant de fermer l\'application</string>
-  <string name="morphe_music_back_opens_home_summary">Revenir depuis un autre onglet ouvre l\'onglet Accueil. Dans l\'onglet Accueil, revenir deux fois ferme l\'application</string>
-  <string name="morphe_music_back_opens_home_toast">Appuyez à nouveau sur Retour pour fermer l\'application</string>
+  <string name="morphe_music_back_opens_home_title">\'Retour\' ouvre \'Accueil\' avant de fermer l\'application</string>
+  <string name="morphe_music_back_opens_home_summary">Revenir depuis un autre onglet ouvre l\'onglet \'Accueil\'. Dans l\'onglet \'Accueil\', revenir deux fois en arrière ferme l\'application</string>
+  <string name="morphe_music_back_opens_home_toast">Appuyez à nouveau sur \'Retour\' pour fermer l\'application</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">Masquer le bouton \'Accueil\'</string>
   <!-- 'Samples' should be translated using the same localized wording YouTube Music displays for the tab. -->
@@ -515,8 +515,8 @@ Mettre le fondu enchaîné en pause pour regarder un clip vidéo peut entraîner
   <string name="morphe_music_restore_navigation_bar_samples_tab_summary">Rétablit l\'onglet \'Samples\' que YouTube Music a supprimé, entre \'Accueil\' et \'Rechercher\'</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">Rétablit l\'onglet des courts extraits musicaux dans la barre inférieure</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
-  <string name="morphe_music_show_navigation_bar_subscriptions_button_title">Afficher le bouton Abonnements</string>
-  <string name="morphe_music_show_navigation_bar_subscriptions_button_summary">Ouvre une page avec les nouvelles vidéos, albums et singles des artistes et chaînes auxquels vous êtes abonné, les plus récents en premier</string>
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_title">Afficher un bouton \'Abonnements\'</string>
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_summary">Ouvre une page présentant les nouveaux clips, albums et singles des artistes et des chaînes auxquels vous êtes abonné, du plus récent au plus ancien</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">Afficher le bouton \'Téléchargements\'</string>
   <string name="morphe_music_navigation_bar_glass_summary">Affiche la barre de navigation sous forme d\'une capsule flottante, arrondie et translucide</string>
@@ -707,10 +707,10 @@ Nécessite de se connecter avec son compte Discord"</string>
 
 La base de données est sous licence ODC Open Database License (ODbL). Les entrées de Soul Over AI par xoundbyte sont sous licence CC BY 4.0. Non affilié ni approuvé par SoundProof ou Soul Over AI."</string>
   <!-- layout.subscriptions.subscriptionsFeedPatch -->
-  <string name="morphe_music_subscriptions_empty">Les nouvelles vidéos, albums et singles des artistes et chaînes auxquels vous êtes abonné apparaissent ici</string>
+  <string name="morphe_music_subscriptions_empty">Les nouveaux clips, albums et singles des artistes et des chaînes auxquels vous êtes abonné apparaissent ici</string>
   <string name="morphe_music_subscriptions_loading">Chargement du reste de vos abonnements</string>
   <!-- Filters at the top of the page: everything, only the releases, and only the videos (which has its own string). -->
-  <string name="morphe_music_subscriptions_filter_all">Toutes</string>
+  <string name="morphe_music_subscriptions_filter_all">Tout</string>
   <string name="morphe_music_subscriptions_filter_releases">Albums et singles</string>
   <!-- 'Go to artist' should be translated using the same localized wording YouTube Music displays for the menu item. -->
   <string name="morphe_music_subscriptions_go_to_artist">Accéder à l\'artiste</string>
@@ -1061,10 +1061,10 @@ Cookies nécessaires : SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaoké</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Met en évidence uniquement le mot actif et atténue à nouveau les mots précédents</string>
   <string name="morphe_music_lyrics_scroll_animation_title">Animation de défilement</string>
-  <string name="morphe_music_lyrics_scroll_animation_summary">Ressort décale chaque ligne légèrement après celle du dessus. Détendu est plus lent et garde les lignes inactives à taille normale. Simple économise la batterie sur les appareils plus lents</string>
+  <string name="morphe_music_lyrics_scroll_animation_summary">\'Spring\' déplace légèrement chaque ligne après celle qui la précède. \'Relaxed\' est plus lent et conserve la taille normale des lignes inactives. \'Simple\' économise la batterie sur les appareils plus lents</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">Simple</string>
-  <string name="morphe_music_lyrics_scroll_animation_entry_spring">Ressort</string>
-  <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Détendu</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_spring">Spring</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Relaxed</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Flouter les lignes inactives</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">Floute légèrement chaque ligne qui n\'est pas chantée, de plus en plus intensément à mesure qu\'elle s\'éloigne (Android 12 et versions ultérieures). Avant Android 12, les lignes inactives restent nettes</string>
   <string name="morphe_music_lyrics_gap_dots_title">Afficher les points de pause instrumentale</string>
@@ -1327,7 +1327,7 @@ Les paroles proviennent de services tiers qui ne sont ni affiliés, ni sponsoris
   <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">Fondu enchaîné pendant le casting</string>
   <string name="morphe_music_crossfade_cast_disclaimer_message">Le fondu enchaîné n\'est pas pris en charge pendant le casting. Vous pouvez toujours caster, et les chansons s\'enchaîneront sans fondu enchaîné jusqu\'à ce que vous arrêtiez le casting</string>
   <string name="morphe_music_crossfade_on_seek_title">Fondu enchaîné lors de la navigation</string>
-  <string name="morphe_music_crossfade_pause_resume_title">Fondu en pause et reprise</string>
+  <string name="morphe_music_crossfade_pause_resume_title">Fondu lors de la mise en pause et de la reprise</string>
   <string name="morphe_music_crossfade_pause_fade_title">Fondu à la mise en pause</string>
   <string name="morphe_music_crossfade_pause_fade_duration_title">Durée du fondu lors de la mise en pause et de la reprise</string>
   <string name="morphe_music_crossfade_resume_fade_title">Fondu à la reprise</string>

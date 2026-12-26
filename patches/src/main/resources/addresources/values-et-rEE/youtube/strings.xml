@@ -748,8 +748,8 @@ Seadetele pääsemiseks aktiveerige seadete nupp järgmiselt:
   <string name="morphe_navigation_bar_glass_bottom_margin_summary">Reguleeri vahe klaasist navigatsiooniriba ja ekraani alumise osa või süsteemi navigatsiooni vahel</string>
   <string name="morphe_navigation_bar_glass_edge_title">Klaasise navigeerimisriba serv</string>
   <string name="morphe_navigation_bar_glass_edge_summary">Joonistab klaasise navigeerimisriba ümber valgusriba</string>
-  <string name="morphe_navigation_bar_glass_edge_match_player_title">Sobita klaasjate mängijanuppude servaga</string>
-  <string name="morphe_navigation_bar_glass_edge_match_player_summary">Joonistab klaasist navigeerimisriba ümber serva samasuguse õhukese ja ühtlase joonena nagu klaasist mängijanuppude ümber</string>
+  <string name="morphe_navigation_bar_glass_edge_match_player_title">Sobita klaasjate pleierinuppude servaga</string>
+  <string name="morphe_navigation_bar_glass_edge_match_player_summary">Joonistab klaasist navigeerimisriba ümber serva samasuguse õhukese ja ühtlase joonena nagu klaasist pleierinuppude ümber</string>
   <string name="morphe_navigation_bar_glass_opacity_summary">Reguleeri klaasist navigeerimisriba läbipaistvust (0 on läbipaistev, 100 on läbipaistmatu)</string>
   <string name="morphe_navigation_bar_glass_round_title">Ümar klaasist navigeerimisriba</string>
   <string name="morphe_navigation_bar_glass_round_summary">Annab klaasist navigeerimisribale ümarad otsad, mitte nurgad nagu klaasist minipleieril</string>
@@ -775,10 +775,10 @@ Seadetele pääsemiseks aktiveerige seadete nupp järgmiselt:
   <string name="morphe_you_button_account_switcher_title">Konto vahetamise otsetee</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">Konto vahetamise avamiseks hoia nuppu \"Teie\" pikka</string>
-  <string name="morphe_you_tab_icon_title">„Sina” vahekaardi ikoon</string>
+  <string name="morphe_you_tab_icon_title">\"Teie\" vahekaardi ikoon</string>
   <string name="morphe_you_tab_icon_entry_account_picture">Konto pilt</string>
   <string name="morphe_you_tab_icon_entry_generic">Üldine kontoikoon</string>
-  <string name="morphe_you_tab_icon_entry_library">Videoteegi ikoon, vahekaardi nimi on Teek</string>
+  <string name="morphe_you_tab_icon_entry_library">Videokoogu ikoon, vahekaardi nimi on Kogu</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Ülekattenupud</string>
   <string name="morphe_overlay_buttons_screen_summary">Valige, millised nupud kuvatakse üle videopleieri</string>
@@ -1299,7 +1299,7 @@ Auto paigutus
   <string name="morphe_bypass_ambient_mode_restrictions_title">Ümbergaa ambient režiimi piirangud</string>
   <string name="morphe_bypass_ambient_mode_restrictions_summary">Lubab ambient režiimi jääda aktiivseks akusäästurežiimis</string>
   <string name="morphe_disable_ambient_mode_title">Keela ambientrežiim</string>
-  <string name="morphe_disable_ambient_mode_where_ai_hint">Video värvide hõljumine mängija ümber tumerežiimis</string>
+  <string name="morphe_disable_ambient_mode_where_ai_hint">Video värvide hõljumine pleieri ümber tumerežiimis</string>
   <string name="morphe_disable_ambient_mode_where_entry_never">Kunagi mitte</string>
   <string name="morphe_disable_ambient_mode_where_entry_fullscreen">Täisekraanil</string>
   <string name="morphe_disable_ambient_mode_where_entry_always">Alati</string>
@@ -1523,7 +1523,7 @@ Seaded → Esitus (või Automaatne esitus) → Järgmise video automaatne esitus
   <string name="morphe_hide_comments_preview_comment_cards_title">Peida kommentaaride eelvaadekaardid</string>
   <string name="morphe_hide_comments_preview_comment_cards_summary">Peidab kommentaaride nupul kuvatavaid libisevaid kaarte ja leheindikaatorit</string>
   <string name="morphe_hide_comments_section_title">Peida kommentaaride jaotis</string>
-  <string name="morphe_hide_comments_section_in_player_title">Peida kommentaaride osa videomängijas</string>
+  <string name="morphe_hide_comments_section_in_player_title">Peida kommentaaride osa videopleieris</string>
   <string name="morphe_hide_comments_section_in_home_feed_title">Peida kommentaaride jaotist Avalehe voos</string>
   <string name="morphe_hide_comments_topics_title">Peida \"Teemad\"</string>
   <string name="morphe_hide_comments_topics_summary">Peidab filtri riba valiku \"Teemad\" ja kommentaaride eelvaate \"Teema\" video all</string>
@@ -2050,8 +2050,8 @@ Menüü \"Audio Track\" kuvamiseks muutke \"Videovoogude imiteerimine\" suvalise
   <string name="morphe_player_icon_style_entry_regular">Õõsas</string>
   <string name="morphe_player_icon_style_entry_bold">Paks</string>
   <string name="morphe_player_icon_style_entry_custom">Kohandatud</string>
-  <string name="morphe_tint_player_icons_title">Kasuta mängija ikoonide jaoks teema värvi</string>
-  <string name="morphe_tint_player_icons_summary">Mängija nupud kasutavad valge asemel teema teksti- ja ikoonivärvi. Videol nähtamatuks jäävaid liiga tumedaid värve ei kasutata</string>
+  <string name="morphe_tint_player_icons_title">Kasuta pleieri ikoonide jaoks teema värvi</string>
+  <string name="morphe_tint_player_icons_summary">Pleieri nupud kasutavad valge asemel teema teksti- ja ikoonivärvi. Videol nähtamatuks jäävaid liiga tumedaid värve ei kasutata</string>
   <!-- layout.player.overlay.customPlayerOverlayOpacityPatch -->
   <string name="morphe_player_overlay_opacity_title">Pleieri ülekatte läbipaistvus</string>
   <!-- layout.player.playlistpanel.fullscreenPlaylistPanelPatch -->
@@ -2346,7 +2346,7 @@ Nimekiri allalaaditakse GitHubist ja videod filtreeritakse teie seadmel"</string
   <string name="morphe_disable_litho_thread_limit_user_dialog_message">"Morphe piirab rakenduse paigutusrenderdaja Lithot 1 lõimeni, et vältida paigutusprobleeme.
 
 Piirangu keelamine võib põhjustada:
-• Sinu-vahekaardi riiulid, nagu Ajalugu ja Esitusloendid, mõnikord kaovad
+• Teie-vahekaardi riiulid, nagu Ajalugu ja Esitusloendid, mõnikord kaovad
 • Ainult mõnel vahekaardil peidetud komponendid kuvatakse mõnikord või peidetakse vales vahekaardis
 
 Kui märkate neid probleeme, lülitage see seade välja."</string>

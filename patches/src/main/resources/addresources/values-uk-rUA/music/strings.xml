@@ -276,13 +276,13 @@ Second \"item\" text"</string>
   <!-- interaction.casting.castingPatch -->
   <string name="morphe_music_casting_title">Трансляція</string>
   <string name="morphe_music_casting_summary">Кнопка Cast також може транслювати звук без реклами на пристрої Cast, а також на Sonos і інші колонки UPnP у вашій мережі Wi-Fi</string>
-  <string name="morphe_music_casting_upnp_track_change_title">Відстеження зміни треку на динаміках UPnP</string>
-  <string name="morphe_music_casting_cast_track_change_title">Відстеження зміни треку на пристроях Cast без реклами</string>
+  <string name="morphe_music_casting_upnp_track_change_title">Зміна треку на динаміках UPnP</string>
+  <string name="morphe_music_casting_cast_track_change_title">Зміна треку на пристроях Cast без реклами</string>
   <string name="morphe_music_casting_track_change_entry_queue">Попереднє завантаження наступного треку</string>
   <string name="morphe_music_casting_track_change_entry_load">Завантаження наступного треку після попереднього</string>
-  <string name="morphe_music_casting_upnp_track_change_entry_continuous">Повторне відтворення того самого потоку для кожного треку</string>
+  <string name="morphe_music_casting_upnp_track_change_entry_continuous">Повторне завантаження того самого потоку для кожного треку</string>
   <string name="morphe_music_casting_cast_track_change_entry_continuous">Відтворення одного потоку з показом лише першого треку</string>
-  <string name="morphe_music_casting_track_start_correction_title">Розділяти між треками під час трансляції</string>
+  <string name="morphe_music_casting_track_start_correction_title">Межа між треками під час трансляції</string>
   <string name="morphe_music_casting_track_start_correction_entry_0">Автоматична</string>
   <string name="morphe_music_casting_track_start_correction_entry_250">На 0,25 секунди раніше</string>
   <string name="morphe_music_casting_track_start_correction_entry_500">На 0,5 секунди раніше</string>
@@ -372,7 +372,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_playlist_track_tap_added_to_queue">Додано до черги</string>
   <!-- layout.uploaddate.showUploadDatePatch -->
   <string name="morphe_music_show_upload_date_title">Показувати дату завантаження</string>
-  <string name="morphe_music_upload_date_summary">Відображається під виконавцем, у плеєрі та в меню пісні</string>
+  <string name="morphe_music_upload_date_summary">Показується під виконавцем, у плеєрі та в меню пісні</string>
   <string name="morphe_music_upload_date_entry_off">Вимк.</string>
   <string name="morphe_music_upload_date_entry_relative">Як давно</string>
   <string name="morphe_music_upload_date_entry_exact">Точна дата</string>
@@ -487,7 +487,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_miniplayer_previous_button_title">Показувати кнопку \"Попередній\"</string>
   <!-- layout.miniplayer.miniplayerTopProgressBarPatch -->
   <string name="morphe_music_miniplayer_top_progress_bar_title">Показувати індикатор прогресу вгорі</string>
-  <string name="morphe_music_miniplayer_top_progress_bar_summary">Показує індикатор прогресу міні-плеєра, поки міні-плеєр знаходиться у верхній частині екрана, наприклад, коли відкрито текст пісні або чергу</string>
+  <string name="morphe_music_miniplayer_top_progress_bar_summary">Показує індикатор прогресу міні плеєра, поки міні плеєр перебуває у верхній частині екрана, наприклад, коли відкрито текст пісні або чергу</string>
   <!-- layout.miniplayer.enableForcedMiniplayerPatch -->
   <string name="morphe_music_enable_forced_miniplayer_title">Увімкнути примусовий міні плеєр</string>
   <string name="morphe_music_enable_forced_miniplayer_summary">Запобігає автоматичному розгортанню плеєра на весь екран під час запуску нового треку</string>
@@ -496,9 +496,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_enable_swipe_to_dismiss_miniplayer_summary">Дозволяє закрити міні плеєр, провівши по ньому вниз</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
-  <string name="morphe_music_back_opens_home_title">Кнопка «Назад» відкриває головну перед закриттям застосунку</string>
-  <string name="morphe_music_back_opens_home_summary">Повернення з іншої вкладки відкриває вкладку «Головна». На вкладці «Головна» повернення двічі закриває застосунок</string>
-  <string name="morphe_music_back_opens_home_toast">Натисніть «Назад» ще раз, щоб закрити застосунок</string>
+  <string name="morphe_music_back_opens_home_title">Кнопка \"Назад\" відкриває \"Головну\" перед закриттям застосунку</string>
+  <string name="morphe_music_back_opens_home_summary">Повернення з іншої вкладки відкриває вкладку \"Головна\". Якщо на вкладці \"Головна\" повернутися двічі, застосунок закриється</string>
+  <string name="morphe_music_back_opens_home_toast">Натисніть \"Назад\" ще раз, щоб закрити застосунок</string>
   <!-- 'Home' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_home_button_title">Приховати кнопку \"Головна\"</string>
   <!-- 'Samples' should be translated using the same localized wording YouTube Music displays for the tab. -->
@@ -515,7 +515,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_summary">Повертає вкладку \"Семпли\", яку YouTube Music видалив між розділами \"Головна\" та \"Пошук\"</string>
   <string name="morphe_music_restore_navigation_bar_samples_tab_ai_hint">Повертає вкладку коротких музичних кліпів у нижній панелі</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
-  <string name="morphe_music_show_navigation_bar_subscriptions_button_title">Показувати кнопку «Підписки»</string>
+  <string name="morphe_music_show_navigation_bar_subscriptions_button_title">Показувати кнопку \"Підписки\"</string>
   <string name="morphe_music_show_navigation_bar_subscriptions_button_summary">Відкриває сторінку з новими відео, альбомами та синглами виконавців і каналів, на які ви підписані, спочатку найновіші</string>
   <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_show_navigation_bar_downloads_button_title">Показувати кнопку \"Завантаження\"</string>
@@ -1061,10 +1061,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">Караоке</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Виділяє лише активне слово, знову приглушуючи попередні слова</string>
   <string name="morphe_music_lyrics_scroll_animation_title">Анімація прокручування</string>
-  <string name="morphe_music_lyrics_scroll_animation_summary">Spring переміщує кожен рядок трохи пізніше за рядок над ним. Relaxed працює повільніше та зберігає повний розмір неактивних рядків. Simple заощаджує заряд батареї на повільніших пристроях</string>
-  <string name="morphe_music_lyrics_scroll_animation_entry_simple">Simple</string>
-  <string name="morphe_music_lyrics_scroll_animation_entry_spring">Spring</string>
-  <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Relaxed</string>
+  <string name="morphe_music_lyrics_scroll_animation_summary">\"Пружинна\" переміщує кожен рядок трохи пізніше за рядок над ним. \"Спокійна\" працює повільніше та зберігає повний розмір неактивних рядків. \"Проста\" заощаджує заряд батареї на повільніших пристроях</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_simple">Проста</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_spring">Пружинна</string>
+  <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Спокійна</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Розмиття неактивних рядків</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">М\'яко розмиває кожен рядок, який зараз не співається, і чим далі рядок, тим сильніше розмиття (Android 12 і новіше). До Android 12 неактивні рядки залишаються чіткими</string>
   <string name="morphe_music_lyrics_gap_dots_title">Показувати крапки інструментальної перерви</string>
@@ -1327,7 +1327,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">Плавний перехід під час трансляції</string>
   <string name="morphe_music_crossfade_cast_disclaimer_message">Плавний перехід не підтримується під час трансляції. Ви все одно можете транслювати, але пісні змінюватимуться без плавного переходу, доки ви не зупините трансляцію</string>
   <string name="morphe_music_crossfade_on_seek_title">Плавний перехід під час перемотування</string>
-  <string name="morphe_music_crossfade_pause_resume_title">Плавний перехід під час паузи та відновлення</string>
+  <string name="morphe_music_crossfade_pause_resume_title">Плавне згасання під час паузи та наростання під час відновлення</string>
   <string name="morphe_music_crossfade_pause_fade_title">Поступове затихання під час паузи</string>
   <string name="morphe_music_crossfade_pause_fade_duration_title">Тривалість затихання під час паузи та відновлення</string>
   <string name="morphe_music_crossfade_resume_fade_title">Поступове наростання під час відновлення</string>
@@ -1746,7 +1746,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_ask_music_replace_message">Замініть %s іншою піснею</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">Спектрограма</string>
-  <string name="morphe_music_spectrogram_summary">Додає кнопку у верхню панель плеєра, яка показує живу спектрограму пісні</string>
+  <string name="morphe_music_spectrogram_summary">Додає кнопку у верхню панель плеєра, яка показує спектрограму пісні в реальному часі</string>
   <string name="morphe_music_spectrogram_settings">Налаштування</string>
   <string name="morphe_music_spectrogram_now">зараз</string>
   <string name="morphe_music_spectrogram_waiting">Відтворіть пісню, щоб побачити її тут</string>
@@ -1763,8 +1763,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_spectrogram_quality_high">Висока</string>
   <string name="morphe_music_spectrogram_quality_maximum">Максимальна</string>
   <string name="morphe_music_spectrogram_quiet">Тихі звуки: %s</string>
-  <string name="morphe_music_spectrogram_quiet_hidden">приховано</string>
-  <string name="morphe_music_spectrogram_quiet_normal">нормальна</string>
+  <string name="morphe_music_spectrogram_quiet_hidden">приховані</string>
+  <string name="morphe_music_spectrogram_quiet_normal">звичайні</string>
   <string name="morphe_music_spectrogram_quiet_boosted">підсилені</string>
   <string name="morphe_music_spectrogram_sync">Синхронізація: %s мс</string>
 </resources>

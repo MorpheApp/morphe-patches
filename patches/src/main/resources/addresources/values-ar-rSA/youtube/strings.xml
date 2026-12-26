@@ -1704,7 +1704,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_like_dislike_buttons_summary">إذا أُخفي زر عدم الإعجاب فقط، فإن التخطيط المفروض يترك مساحته فارغة</string>
   <string name="morphe_post_like_dislike_buttons_entry_show">عرض</string>
   <string name="morphe_post_like_dislike_buttons_entry_hide_dislike">إخفاء لم يعجبني</string>
-  <string name="morphe_post_like_dislike_buttons_entry_hide">إخفاء الزرين معاً</string>
+  <string name="morphe_post_like_dislike_buttons_entry_hide">إخفاء الزرين معًا</string>
   <string name="morphe_hide_post_share_button_summary">زر تنزيل صور المنشور مرسوم بجانب زر مشاركة، لذلك فهو مخفي أيضًا</string>
   <string name="morphe_post_buttons_layout_title">تخطيط أزرار المنشور</string>
   <string name="morphe_post_buttons_layout_entry_1">الخادم</string>
@@ -2202,8 +2202,8 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_your_videos">فيديوهاتك</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_hide_status_bar_title">إخفاء شريط الحالة</string>
-  <string name="morphe_hide_status_bar_mode_ai_hint">إخفاء شريط النظام في الأعلى الذي يحتوي على الساعة والبطارية والإشعارات</string>
-  <string name="morphe_hide_status_bar_mode_summary">اسحب للأسفل من الحافة العلوية لإظهار شريط الحالة للحظة. وضع الطاولة هو عندما يُطوى الجهاز إلى نصفين، مع عرض الفيديو في النصف العلوي وعناصر التحكم في النصف السفلي</string>
+  <string name="morphe_hide_status_bar_mode_ai_hint">إخفاء شريط النظام في الأعلى الذي يحتوي على الساعة، البطارية والإشعارات</string>
+  <string name="morphe_hide_status_bar_mode_summary">مرّر للأسفل من الحافة العلوية لإظهار شريط الحالة للحظة. وضع الطاولة هو عندما يُطوى الجهاز إلى نصفين، مع عرض الفيديو في النصف العلوي وعناصر التحكم في النصف السفلي</string>
   <string name="morphe_hide_status_bar_mode_entry_never">أبدًا</string>
   <string name="morphe_hide_status_bar_mode_entry_tabletop">في وضع الطاولة</string>
   <string name="morphe_hide_status_bar_mode_entry_always">دائمًا</string>
@@ -2343,11 +2343,11 @@ Second \"item\" text"</string>
   <string name="morphe_open_shared_links_no_link">لا يوجد رابط YouTube في النص المشارك</string>
   <!-- misc.litho.filter.lithoThreadLimitPatch -->
   <string name="morphe_disable_litho_thread_limit_title">تعطيل حد خيوط Litho</string>
-  <string name="morphe_disable_litho_thread_limit_summary">يتيح للتطبيق تحضير عدة مكونات تخطيط في الوقت نفسه بدلاً من واحد تلو الآخر، مما قد يجعل الصفحات تُحمّل بشكل أسرع</string>
+  <string name="morphe_disable_litho_thread_limit_summary">يتيح للتطبيق تحضير عدة مكونات تخطيط في الوقت نفسه بدلًا من واحد تلو الآخر، مما قد يجعل الصفحات تُحمّل بشكل أسرع</string>
   <string name="morphe_disable_litho_thread_limit_user_dialog_message">"يحدّ Morphe من Litho، مُعرِض التخطيط الخاص بالتطبيق، إلى خيط واحد لمنع مشكلات التخطيط.
 
 قد يؤدي تعطيل الحد إلى:
-• اختفاء أقسام تبويب \"أنت\"، مثل السجل وقوائم التشغيل، أحياناً
+• اختفاء أقسام تبويب أنت، مثل السجلّ وقوائم التشغيل، أحيانًا 
 • ظهور مكونات مخفية في بعض التبويبات فقط، أو إخفاؤها في التبويب الخطأ
 
 إذا لاحظت هذه المشكلات، فأوقف تشغيل هذا الإعداد."</string>
@@ -2588,14 +2588,14 @@ Second \"item\" text"</string>
   <string name="morphe_hdr_video_entry_disable">تعطيل</string>
   <string name="morphe_hdr_video_entry_force">فرض</string>
   <string name="morphe_hdr_video_user_dialog_message">"تعطيل
-• تُشغَّل الفيديوهات بدون HDR
+• يتم تشغيل الفيديوهات بدون HDR
 
 فرض
 • يعامل التطبيق هذا الجهاز على أنه قادر على HDR
 • استخدم هذا الخيار إذا كان فك ترميز HDR يعمل لكن YouTube لا يقدم HDR، مثل بعض أجهزة HyperOS التي تخفي HLG
-• قد تبدو الألوان غير صحيحة إذا كانت الشاشة لا تستطيع عرض HDR فعلياً
+• قد تبدو الألوان غير صحيحة إذا كانت الشاشة لا تستطيع عرض HDR فعليًا
 • قد يفشل التشغيل إذا لم يتمكن برنامج فك الترميز من التعامل مع HDR
-• لا يزال HDR يعتمد على عميل مقاطع الفيديو المحاكاة"</string>
+• لا يزال HDR يعتمد على عميل الفيديوهات المحاكاة"</string>
   <string name="morphe_video_codec_title">ترميز الفيديو</string>
   <string name="morphe_video_codec_ai_hint">اختر تنسيق فيديو أخف لتوفير البطارية وتقليل الحرارة</string>
   <string name="morphe_video_codec_entry_default">الافتراضي</string>
