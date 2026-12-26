@@ -22,6 +22,7 @@ import java.util.Locale;
 import java.util.Map;
 
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
+import app.morphe.extension.music.patches.lyrics.model.LyricsBracketSplitter;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.model.Word;
@@ -65,7 +66,8 @@ public final class LyricsPlusProvider implements LyricsProvider {
             return null;
         }
 
-        final boolean stripBgBrackets = isBackground && !Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.get();
+        final boolean preserveBrackets = Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.get();
+        final boolean stripBrackets = isBackground && !preserveBrackets;
         List<Word> words = new ArrayList<>(candidates.size());
         StringBuilder textBuf = new StringBuilder();
 
@@ -76,12 +78,10 @@ public final class LyricsPlusProvider implements LyricsProvider {
             String text = HtmlEntities.decode(candidate.syl.optString("text", ""));
             boolean endsWithSpace = text.endsWith(" ") || text.endsWith("\t");
 
-            String cleanWord = stripBgBrackets
-                    ? text.replaceAll("[()（）]", "").trim()
-                    : text.trim();
+            String cleanWord = (stripBrackets ? LyricsBracketSplitter.stripAllBrackets(text) : text).trim();
             String cleanRoma = HtmlEntities.decode(candidate.romaji);
-            if (stripBgBrackets && cleanRoma != null) {
-                cleanRoma = cleanRoma.replaceAll("[()（）]", "").trim();
+            if (stripBrackets && cleanRoma != null) {
+                cleanRoma = LyricsBracketSplitter.stripAllBrackets(cleanRoma).trim();
             }
 
             if (!cleanWord.isEmpty()) {
@@ -95,18 +95,20 @@ public final class LyricsPlusProvider implements LyricsProvider {
 
         String fullText = textBuf.toString().trim();
 
-        // Words with no spaces between them in a spaced script are joined with spaces,
-        // without inserting spaces right inside standalone bracket tokens.
-        String firstContentWord = firstNonBracketText(words);
+        // Words with no spaces between them in a spaced script are joined with spaces.
         if (fullText.indexOf(' ') < 0 && words.size() > 1
-                && (firstContentWord == null || !TTMLParser.isContinuousCjk(firstContentWord))) {
+                && !TTMLParser.isContinuousCjk(firstWordText(words, preserveBrackets))) {
             StringBuilder reconstructed = new StringBuilder();
             for (int i = 0; i < words.size(); i++) {
                 Word word = words.get(i);
                 reconstructed.append(word.text());
-                boolean hasSpace = i < words.size() - 1
-                        && !endsWithOpenBracket(word.text())
-                        && !startsWithCloseBracket(words.get(i + 1).text());
+                boolean hasSpace = i < words.size() - 1;
+                if (hasSpace && preserveBrackets) {
+                    // A bracket can be a word of its own, and stays next to the text it surrounds.
+                    String text = word.text();
+                    hasSpace = !LyricsBracketSplitter.isOpen(text.charAt(text.length() - 1))
+                            && !LyricsBracketSplitter.isClose(words.get(i + 1).text().charAt(0));
+                }
                 if (hasSpace) {
                     reconstructed.append(' ');
                 }
@@ -140,34 +142,17 @@ public final class LyricsPlusProvider implements LyricsProvider {
         return new LyricsLine(start, end, fullText, words, agentId, isDuet, isBackground, songPart);
     }
 
-    @Nullable
-    private static String firstNonBracketText(List<Word> words) {
-        for (Word word : words) {
-            String text = word.text();
-            for (int i = 0; i < text.length(); i++) {
-                char c = text.charAt(i);
-                if (c != '(' && c != ')' && c != '（' && c != '）') {
+    /** The text that tells the script of the line, which a bracket does not. */
+    private static String firstWordText(List<Word> words, boolean preserveBrackets) {
+        if (preserveBrackets) {
+            for (Word word : words) {
+                String text = LyricsBracketSplitter.stripAllBrackets(word.text());
+                if (!text.isEmpty()) {
                     return text;
                 }
             }
         }
-        return null;
-    }
-
-    private static boolean endsWithOpenBracket(String text) {
-        if (text.isEmpty()) {
-            return false;
-        }
-        char last = text.charAt(text.length() - 1);
-        return last == '(' || last == '（';
-    }
-
-    private static boolean startsWithCloseBracket(String text) {
-        if (text.isEmpty()) {
-            return false;
-        }
-        char first = text.charAt(0);
-        return first == ')' || first == '）';
+        return words.get(0).text();
     }
 
     private static boolean isAgentDuet(@Nullable String agentId) {
@@ -511,7 +496,10 @@ public final class LyricsPlusProvider implements LyricsProvider {
                 boolean isBg = false;
                 if ((text.startsWith("(") && text.endsWith(")")) || (text.startsWith("（") && text.endsWith("）"))) {
                     isBg = true;
-                    text = text.substring(1, text.length() - 1).trim();
+                    String inner = text.substring(1, text.length() - 1).trim();
+                    if (inner.isEmpty() || !Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.get()) {
+                        text = inner;
+                    }
                 }
                 if (!text.isEmpty()) {
                     lines.add(new LyricsLine(lineTime, lineEndTime, text, List.of(), agentId, isDuet, isBg, songPart));

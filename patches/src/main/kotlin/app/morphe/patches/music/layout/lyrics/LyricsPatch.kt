@@ -47,7 +47,6 @@ import app.morphe.patches.shared.misc.mediasession.addSetPlaybackStateHook
 import app.morphe.patches.shared.misc.mediasession.mediaSessionHookPatch
 import app.morphe.patches.shared.misc.proto.hookElement
 import app.morphe.patches.shared.misc.settings.preference.BasePreference
-import app.morphe.patches.shared.misc.settings.preference.EXPLAINED_LIST_PREFERENCE
 import app.morphe.patches.shared.misc.settings.preference.InputType
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference

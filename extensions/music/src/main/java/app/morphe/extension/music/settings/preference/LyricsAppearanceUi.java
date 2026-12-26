@@ -51,18 +51,18 @@ public final class LyricsAppearanceUi {
     }
 
     /**
-     * Runs the update when a background photo changes, for as long as the view is shown.
+     * Runs the update when a background photo or the lyrics font changes, for as long as the view is shown.
      */
-    static void followPhoto(View view, Runnable update) {
+    static void followPhotoAndFont(View view, Runnable update) {
         view.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
             @Override
             public void onViewAttachedToWindow(@NonNull View attached) {
-                LyricsBackgroundStyle.addPhotoLoadedListener(update);
+                LyricsBackgroundStyle.addPreviewListener(update);
             }
 
             @Override
             public void onViewDetachedFromWindow(@NonNull View detached) {
-                LyricsBackgroundStyle.removePhotoLoadedListener(update);
+                LyricsBackgroundStyle.removePreviewListener(update);
             }
         });
     }

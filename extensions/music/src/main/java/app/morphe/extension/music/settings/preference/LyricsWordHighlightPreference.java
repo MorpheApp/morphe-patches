@@ -7,165 +7,72 @@
 
 package app.morphe.extension.music.settings.preference;
 
-import static app.morphe.extension.shared.StringRef.str;
-
 import android.content.Context;
-import android.graphics.drawable.GradientDrawable;
-import android.preference.Preference;
 import android.util.AttributeSet;
-import android.util.TypedValue;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 
+import java.util.List;
+
+import app.morphe.extension.music.patches.lyrics.ui.LoopingPreviewView;
 import app.morphe.extension.music.patches.lyrics.ui.WordHighlightPreviewView;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.settings.Settings.WordHighlightMode;
-import app.morphe.extension.shared.theme.ThemeUtils;
-import app.morphe.extension.shared.ui.CustomDialog;
-import app.morphe.extension.shared.ui.Dim;
-import app.morphe.extension.shared.utils.ActivityUtils;
 
 /**
- * Settings preference for choosing the word highlight animation style with a looping live preview.
+ * How the sung word is highlighted.
  */
-@SuppressWarnings({"unused", "deprecation"})
-public class LyricsWordHighlightPreference extends Preference {
+@SuppressWarnings("unused")
+public class LyricsWordHighlightPreference extends LyricsAnimationStylePreference<WordHighlightMode> {
 
-    private record ModeOption(WordHighlightMode mode, String titleKey, String descriptionKey) {
-    }
-
-    private static final ModeOption[] OPTIONS = {
-            new ModeOption(
+    private static final List<Option<WordHighlightMode>> OPTIONS = List.of(
+            new Option<>(
                     WordHighlightMode.SMOOTH,
                     "morphe_music_lyrics_word_anim_smooth",
                     "morphe_music_lyrics_word_anim_smooth_desc"),
-            new ModeOption(
+            new Option<>(
                     WordHighlightMode.SHARP,
                     "morphe_music_lyrics_word_anim_sharp",
                     "morphe_music_lyrics_word_anim_sharp_desc"),
-            new ModeOption(
+            new Option<>(
                     WordHighlightMode.CHARACTER,
                     "morphe_music_lyrics_word_anim_character",
                     "morphe_music_lyrics_word_anim_character_desc"),
-            new ModeOption(
+            new Option<>(
                     WordHighlightMode.KARAOKE,
                     "morphe_music_lyrics_word_anim_karaoke",
-                    "morphe_music_lyrics_word_anim_karaoke_desc")
-    };
-
-    private boolean dialogOpen;
+                    "morphe_music_lyrics_word_anim_karaoke_desc"));
 
     public LyricsWordHighlightPreference(Context context, AttributeSet attrs) {
-        super(context, attrs);
-        initialize();
+        super(context, attrs, "morphe_music_lyrics_word_animation_mode_title",
+                "morphe_music_lyrics_word_anim_style_label", OPTIONS);
     }
 
-    private void initialize() {
-        setTitle(str("morphe_music_lyrics_word_animation_mode_title"));
-        updateSummary();
-        setOnPreferenceClickListener(preference -> {
-            showHighlightDialog(getContext());
-            return true;
-        });
+    @Override
+    WordHighlightMode savedStyle() {
+        return Settings.wordHighlightMode();
     }
 
-    public void updateSummary() {
-        setSummary(str(optionFor(Settings.wordHighlightMode()).titleKey()));
+    @Override
+    void saveStyle(WordHighlightMode style) {
+        Settings.LYRICS_WORD_ANIMATION_MODE.save(style.value);
     }
 
-    private void showHighlightDialog(Context context) {
-        if (dialogOpen || !ActivityUtils.canShowDialog(context)) {
-            return;
-        }
-
-        WordHighlightMode[] draftMode = {Settings.wordHighlightMode()};
-        int fg = ThemeUtils.getDialogTextColor();
-
-        LinearLayout container = new LinearLayout(context);
-        container.setOrientation(LinearLayout.VERTICAL);
-        container.setPadding(0, Dim.dp4, 0, Dim.dp4);
-
-        // Dark contrast preview card consistent with LyricsAppearanceUi's preview framing.
-        FrameLayout previewRoot = LyricsAppearanceUi.createRoundedPreviewFrame(context, 104);
-        GradientDrawable cardBg = new GradientDrawable(
-                GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[]{0xFF1A1D24, 0xFF12141A});
-        cardBg.setCornerRadius(Dim.dp(14));
-        previewRoot.setBackground(cardBg);
-        container.addView(previewRoot);
-
-        WordHighlightPreviewView previewView = new WordHighlightPreviewView(context);
-        FrameLayout.LayoutParams previewViewLp = new FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT);
-        previewViewLp.topMargin = Dim.dp(14);
-        previewRoot.addView(previewView, previewViewLp);
-
-        TextView badge = LyricsAppearanceUi.addPreviewBadge(previewRoot);
-        LyricsAppearanceUi.addPreviewBorder(previewRoot, fg);
-
-        TextView descriptionView = new TextView(context);
-        descriptionView.setTextColor(ThemeUtils.getDialogSecondaryTextColor());
-        descriptionView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
-        descriptionView.setPadding(Dim.dp(2), 0, Dim.dp(2), Dim.dp8);
-        container.addView(descriptionView);
-
-        container.addView(CustomDialog.createSectionTitle(
-                context, str("morphe_music_lyrics_word_anim_style_label")));
-
-        TextView[] optionChips = new TextView[OPTIONS.length];
-        Runnable refreshUi = () -> {
-            ModeOption selected = optionFor(draftMode[0]);
-            badge.setText(str(selected.titleKey()));
-            descriptionView.setText(str(selected.descriptionKey()));
-            previewView.setHighlightMode(draftMode[0]);
-            for (int i = 0; i < OPTIONS.length; i++) {
-                CustomDialog.setButtonColors(optionChips[i], OPTIONS[i].mode() == draftMode[0]);
-            }
-        };
-
-        for (int i = 0; i < OPTIONS.length; i++) {
-            WordHighlightMode optionMode = OPTIONS[i].mode();
-            TextView chip = CustomDialog.createButton(context, str(OPTIONS[i].titleKey()), null);
-            LinearLayout.LayoutParams chipLp = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-            if (i < OPTIONS.length - 1) {
-                chipLp.bottomMargin = Dim.dp8;
-            }
-            chip.setOnClickListener(v -> {
-                draftMode[0] = optionMode;
-                refreshUi.run();
-            });
-            optionChips[i] = chip;
-            container.addView(chip, chipLp);
-        }
-
-        refreshUi.run();
-
-        CustomDialog dialog = new CustomDialog.Builder(context)
-                .setTitle(str("morphe_music_lyrics_word_animation_mode_title"))
-                .addScrollableContent(container)
-                .setOkButton(str("morphe_settings_save"), () -> {
-                    Settings.LYRICS_WORD_ANIMATION_MODE.save(draftMode[0].value);
-                    updateSummary();
-                })
-                .setCancelButton()
-                .setNeutralButton(str("morphe_settings_reset"), () -> {
-                    Settings.LYRICS_WORD_ANIMATION_MODE.resetToDefault();
-                    updateSummary();
-                })
-                .build();
-        dialog.getDialog().setOnDismissListener(d -> dialogOpen = false);
-        dialog.show();
-        dialogOpen = true;
+    @Override
+    void resetStyle() {
+        Settings.LYRICS_WORD_ANIMATION_MODE.resetToDefault();
     }
 
-    private static ModeOption optionFor(WordHighlightMode mode) {
-        for (ModeOption option : OPTIONS) {
-            if (option.mode() == mode) {
-                return option;
-            }
-        }
-        return OPTIONS[0];
+    @Override
+    LoopingPreviewView<WordHighlightMode> createPreview(Context context, WordHighlightMode style) {
+        return new WordHighlightPreviewView(context, style);
+    }
+
+    @Override
+    int previewHeightDp() {
+        return 104;
+    }
+
+    @Override
+    int previewTopMarginDp() {
+        return 14;
     }
 }

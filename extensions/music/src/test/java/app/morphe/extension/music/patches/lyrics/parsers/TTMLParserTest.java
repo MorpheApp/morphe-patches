@@ -550,4 +550,21 @@ public class TTMLParserTest {
         assertTrue(lyrics.lines().get(1).isBG());
         assertEquals("明日の夢を見て", lyrics.lines().get(1).text());
     }
+
+    @Test
+    public void lineBreakInRubyOfBackgroundWordStaysInRuby() {
+        String ttml = "<tt xmlns=\"http://www.w3.org/ns/ttml\""
+                + " xmlns:ttm=\"http://www.w3.org/ns/ttml#metadata\""
+                + " xmlns:tts=\"http://www.w3.org/ns/ttml#styling\">"
+                + "<body><div><p begin=\"00:01.000\" end=\"00:04.000\">"
+                + "<span begin=\"00:01.000\" end=\"00:02.000\">そら</span>"
+                + "<span ttm:role=\"x-bg\"><span begin=\"00:02.000\" end=\"00:03.000\">"
+                + "<span tts:ruby=\"container\"><span tts:ruby=\"base\">夢</span>"
+                + "<span tts:ruby=\"textContainer\"><span tts:ruby=\"text\">ゆ<br/>め</span></span></span>"
+                + "を</span></span></p></div></body></tt>";
+        Lyrics lyrics = TTMLParser.ttmlToLyrics(ttml, "TestProvider", null);
+        assertNotNull(lyrics);
+        assertEquals("夢を", lyrics.lines().get(1).text());
+        assertEquals("ゆ め", lyrics.lines().get(1).words().get(0).ruby());
+    }
 }

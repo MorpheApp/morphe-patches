@@ -183,22 +183,44 @@ public class LyricsPlusProviderStaticTest {
     public void preserveBracketsKeepsStandaloneBracketTokensWithoutInnerSpaces() throws Exception {
         Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.save(true);
         try {
-            JSONObject item = new JSONObject()
-                    .put("time", 1000)
-                    .put("duration", 1000)
-                    .put("text", "(oh yeah)")
-                    .put("isBackground", true)
-                    .put("syllabus", new JSONArray()
-                            .put(new JSONObject().put("time", 1000).put("duration", 100).put("text", "("))
-                            .put(new JSONObject().put("time", 1100).put("duration", 400).put("text", "oh"))
-                            .put(new JSONObject().put("time", 1500).put("duration", 400).put("text", "yeah"))
-                            .put(new JSONObject().put("time", 1900).put("duration", 100).put("text", ")")));
+            for (boolean isBackground : new boolean[]{false, true}) {
+                JSONArray syllabus = new JSONArray();
+                for (String text : List.of("(", "oh", "yeah", ")")) {
+                    syllabus.put(new JSONObject()
+                            .put("time", 1000 + syllabus.length() * 200)
+                            .put("duration", 200)
+                            .put("text", text)
+                            .put("isBackground", isBackground));
+                }
+                Lyrics parsed = new LyricsPlusProvider().parseLyricsJson(new JSONObject()
+                        .put("lyrics", new JSONArray().put(new JSONObject()
+                                .put("time", 1000)
+                                .put("duration", 800)
+                                .put("syllabus", syllabus))));
+                assertNotNull(parsed);
+                assertEquals(1, parsed.lines().size());
+                assertEquals("(oh yeah)", parsed.lines().get(0).text());
+                assertEquals(isBackground, parsed.lines().get(0).isBG());
+            }
+        } finally {
+            Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.save(false);
+        }
+    }
 
-            Lyrics parsed = new LyricsPlusProvider().parseLyricsJson(
-                    new JSONObject().put("lyrics", new JSONArray().put(item)));
-            assertNotNull(parsed);
-            assertEquals(1, parsed.lines().size());
-            assertEquals("(oh yeah)", parsed.lines().get(0).text());
+    @Test
+    public void lineTimedBackgroundVocalFollowsBracketSetting() throws Exception {
+        JSONObject json = new JSONObject().put("lyrics", new JSONArray().put(new JSONObject()
+                .put("time", 1000)
+                .put("duration", 1000)
+                .put("text", "(oh yeah)")));
+        try {
+            for (boolean preserveBrackets : new boolean[]{false, true}) {
+                Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.save(preserveBrackets);
+                Lyrics parsed = new LyricsPlusProvider().parseLyricsJson(json);
+                assertNotNull(parsed);
+                assertEquals(preserveBrackets ? "(oh yeah)" : "oh yeah", parsed.lines().get(0).text());
+                assertTrue(parsed.lines().get(0).isBG());
+            }
         } finally {
             Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.save(false);
         }

@@ -21,10 +21,6 @@ import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
-import java.util.Collections;
-import java.util.Set;
-import java.util.WeakHashMap;
-
 import app.morphe.extension.music.patches.lyrics.ui.LyricsBackgroundStyle;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsBackgroundStyle.PreviewBackground;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsFontManager;
@@ -44,8 +40,6 @@ import app.morphe.extension.shared.ui.Dim;
 public final class LyricsPreviewPreference extends SettingsPreviewPreference {
 
     private static final int HEIGHT_DP = 224;
-    private static final Set<LyricsPreviewPreference> OPEN_PREVIEWS =
-            Collections.newSetFromMap(new WeakHashMap<>());
 
     private final boolean fullscreen = LyricsAppearanceUi.isFullscreenRow(this);
     @Nullable
@@ -58,18 +52,11 @@ public final class LyricsPreviewPreference extends SettingsPreviewPreference {
     @Override
     protected View createView(Context context) {
         card = new PreviewCard(context);
-        OPEN_PREVIEWS.add(this);
-        LyricsAppearanceUi.followPhoto(card.row, this::refresh);
+        LyricsAppearanceUi.followPhotoAndFont(card.row, this::refresh);
         // A hidden row of a list keeps its height, so the hidden view is the one inside it.
         FrameLayout container = new FrameLayout(context);
         container.addView(card.row);
         return container;
-    }
-
-    static void refreshOpenPreviews() {
-        for (LyricsPreviewPreference pref : OPEN_PREVIEWS) {
-            pref.refresh();
-        }
     }
 
     @Override
@@ -104,24 +91,21 @@ public final class LyricsPreviewPreference extends SettingsPreviewPreference {
             lines.setOrientation(LinearLayout.VERTICAL);
             lines.setGravity(Gravity.CENTER_VERTICAL);
             lines.setPadding(Dim.dp16, Dim.dp12, Dim.dp16, Dim.dp12);
-            activeLine = addLine(lines, "morphe_music_lyrics_preview_line_active", true, 0);
-            translation = addLine(lines, "morphe_music_lyrics_preview_line_translation", false, Dim.dp2);
-            nextLine = addLine(lines, "morphe_music_lyrics_preview_line_next", true, Dim.dp6);
-            backgroundVocal = addLine(lines, "morphe_music_lyrics_preview_line_background", true, Dim.dp6);
+            activeLine = addLine(lines, "morphe_music_lyrics_preview_line_active", 0);
+            translation = addLine(lines, "morphe_music_lyrics_preview_line_translation", Dim.dp2);
+            nextLine = addLine(lines, "morphe_music_lyrics_preview_line_next", Dim.dp6);
+            backgroundVocal = addLine(lines, "morphe_music_lyrics_preview_line_background", Dim.dp6);
             backgroundTranslation = addLine(lines,
-                    "morphe_music_lyrics_preview_line_background_translation", false, Dim.dp2);
+                    "morphe_music_lyrics_preview_line_background_translation", Dim.dp2);
             root.addView(lines);
             LyricsAppearanceUi.addPreviewBorder(root, ThemeUtils.getAppForegroundColor());
             row = createRow(root, Dim.dp(HEIGHT_DP));
         }
 
-        private static TextView addLine(LinearLayout lines, String textKey, boolean bold, int topPadding) {
+        private static TextView addLine(LinearLayout lines, String textKey, int topPadding) {
             TextView line = CustomDialog.toSingleLine(new TextView(lines.getContext()));
             line.setText(str(textKey));
             line.setPadding(0, topPadding, 0, 0);
-            if (bold) {
-                line.setTypeface(null, Typeface.BOLD);
-            }
             lines.addView(line);
             return line;
         }
@@ -150,12 +134,10 @@ public final class LyricsPreviewPreference extends SettingsPreviewPreference {
         }
 
         private static void styleLine(TextView line, float textSize, int color, int alpha,
-                                      @Nullable Typeface typeface, @Nullable String fontVariation) {
+                                      Typeface typeface, @Nullable String fontVariation) {
             line.setTextSize(TypedValue.COMPLEX_UNIT_SP, textSize);
             line.setTextColor(Utils.withAlpha(color, alpha));
-            if (typeface != null) {
-                line.setTypeface(typeface);
-            }
+            line.setTypeface(typeface);
             line.setFontVariationSettings(fontVariation);
         }
     }

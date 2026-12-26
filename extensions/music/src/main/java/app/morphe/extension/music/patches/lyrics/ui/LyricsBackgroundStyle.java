@@ -147,7 +147,7 @@ public final class LyricsBackgroundStyle {
 
     @Nullable
     private static Runnable styleChangedListener;
-    private static final CopyOnWriteArraySet<Runnable> photoLoadedListeners = new CopyOnWriteArraySet<>();
+    private static final CopyOnWriteArraySet<Runnable> previewListeners = new CopyOnWriteArraySet<>();
 
     private LyricsBackgroundStyle() {
     }
@@ -157,12 +157,19 @@ public final class LyricsBackgroundStyle {
         styleChangedListener = listener;
     }
 
-    public static void addPhotoLoadedListener(Runnable listener) {
-        photoLoadedListeners.add(listener);
+    public static void addPreviewListener(Runnable listener) {
+        previewListeners.add(listener);
     }
 
-    public static void removePhotoLoadedListener(Runnable listener) {
-        photoLoadedListeners.remove(listener);
+    public static void removePreviewListener(Runnable listener) {
+        previewListeners.remove(listener);
+    }
+
+    /** Call when a photo or font the settings previews draw with was loaded, which no setting tells. */
+    static void notifyPreviews() {
+        for (Runnable listener : previewListeners) {
+            listener.run();
+        }
     }
 
     public static void notifyStyleChanged() {
@@ -176,9 +183,7 @@ public final class LyricsBackgroundStyle {
      */
     public static void notifyPhotoChanged() {
         notifyStyleChanged();
-        for (Runnable listener : photoLoadedListeners) {
-            listener.run();
-        }
+        notifyPreviews();
     }
 
     private static BackgroundMode parseMode(@Nullable String value) {

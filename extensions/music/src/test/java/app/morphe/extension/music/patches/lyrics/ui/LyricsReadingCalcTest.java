@@ -21,6 +21,7 @@ import java.util.List;
 import java.util.Objects;
 
 import app.morphe.extension.music.patches.lyrics.LyricsTestEnv;
+import app.morphe.extension.music.patches.lyrics.model.LyricsBracketSplitter;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.Word;
 import app.morphe.extension.music.settings.Settings;
@@ -734,53 +735,92 @@ public class LyricsReadingCalcTest {
         assertEquals("kuroi kanjou mo kimi e tsunagu", joinedRomaji(timings));
     }
 
-    @Test
-    public void preserveBackgroundBracketsWrapsReadingAndShiftsWordSpans() {
+    private static LyricsLine backgroundVocal(boolean spaced, String... words) {
+        List<Word> timed = new ArrayList<>();
+        for (int i = 0; i < words.length; i++) {
+            timed.add(new Word(i * 300L, (i + 1) * 300L, words[i], null, spaced && i < words.length - 1));
+        }
+        return new LyricsLine(0, words.length * 300L, Word.join(timed), timed, null, false, true, null);
+    }
+
+    /**
+     * The words and times of a reading, once spread over the line and once for each syllable,
+     * without the brackets.
+     */
+    private static List<String> readingsOf(LyricsLine vocal, LyricsLine romanized,
+                                           String open, String close) {
+        List<LyricsLine> romanizedLines = List.of(romanized);
+        List<WordTiming> timings = LyricsWordTimingCalc.computeWordTimings(List.of(vocal), 0, true);
+        String drawnText = LyricsTextUtils.displayLineText(vocal);
+        List<String> out = new ArrayList<>();
+
+        LyricsReadingCalc.Reading reading = LyricsReadingCalc.readingFor(
+                vocal, 0, romanizedLines, false, timings);
+        assertNotNull(reading.text());
+        assertTrue(reading.text(), reading.text().startsWith(open) && reading.text().endsWith(close));
+        out.add(LyricsBracketSplitter.stripAllBrackets(reading.text()));
+        assertNotNull(reading.spans());
+        for (WordTiming span : reading.spans()) {
+            out.add(span.startMs() + "-" + span.endMs() + " " + LyricsBracketSplitter.stripAllBrackets(
+                    reading.text().substring(span.start(), span.end())));
+        }
+
+        List<WordTiming> syllables = LyricsReadingCalc.buildSyllableRomanizedTimings(
+                vocal, 0, romanizedLines, false, timings, drawnText, false);
+        assertNotNull(syllables);
+        String joined = joinedRomaji(syllables);
+        assertTrue(joined, joined.startsWith(open) && joined.endsWith(close));
+        for (WordTiming syllable : syllables) {
+            String drawn = LyricsBracketSplitter.stripAllBrackets(
+                    drawnText.substring(syllable.start(), syllable.end())).trim();
+            // Without the setting there is no word for a bracket of its own.
+            if (!drawn.isEmpty()) {
+                out.add(syllable.startMs() + "-" + syllable.endMs() + " " + drawn + "="
+                        + LyricsBracketSplitter.stripAllBrackets(String.valueOf(syllable.romaji())));
+            }
+        }
+
+        String shared = LyricsReadingCalc.shareRomanization(
+                vocal, 0, romanizedLines, false, timings, drawnText);
+        assertNotNull(shared);
+        assertTrue(shared, shared.startsWith(open) && shared.endsWith(close));
+        out.add(LyricsBracketSplitter.stripAllBrackets(shared));
+        return out;
+    }
+
+    private static void assertBracketsOnlySurroundReadings(LyricsLine vocal, String romanization,
+                                                           String open, String close) {
+        LyricsLine romanized = new LyricsLine(0, romanization);
+        List<String> without = readingsOf(vocal, romanized, "", "");
         Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.save(true);
         try {
-            LyricsLine bg = new LyricsLine(0, 600, "(사랑 해)", List.of(
-                    new Word(0, 300, "(사랑"),
-                    new Word(300, 600, "해)")), null, false, true, null);
-            LyricsLine romanized = new LyricsLine(0, "sarang hae");
-
-            List<WordTiming> lineTimings = List.of(
-                    new WordTiming(0, 3, 0, 300, null, true),
-                    new WordTiming(3, 6, 300, 600, null, false)
-            );
-            LyricsReadingCalc.Reading reading = LyricsReadingCalc.readingFor(
-                    bg, 0, List.of(romanized), false, lineTimings);
-
-            assertEquals("(sarang hae)", reading.text());
-            assertNotNull(reading.spans());
-            assertFalse(reading.spans().isEmpty());
-            assertEquals(1, reading.spans().get(0).start());
-            assertEquals("(sarang hae)", LyricsReadingCalc.shareRomanization(
-                    bg, 0, List.of(romanized), false, lineTimings, bg.text()));
+            assertEquals(without, readingsOf(vocal, romanized, open, close));
         } finally {
             Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.save(false);
         }
     }
 
     @Test
-    public void preserveBackgroundBracketsWrapsSyllableRomaji() {
-        Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.save(true);
-        try {
-            LyricsLine bg = new LyricsLine(0, 800, "(ムリムリ！)", List.of(
-                    new Word(0, 400, "(ムリ"),
-                    new Word(400, 800, "ムリ！)")), null, false, true, null);
-            LyricsLine romanized = new LyricsLine(0, "Muri muri!");
-            List<WordTiming> lineTimings = List.of(
-                    new WordTiming(0, 3, 0, 400, null, false),
-                    new WordTiming(3, 7, 400, 800, null, false)
-            );
-            List<WordTiming> result = LyricsReadingCalc.buildSyllableRomanizedTimings(
-                    bg, 0, List.of(romanized), false, lineTimings, bg.text(), true);
-            assertNotNull(result);
-            assertEquals(2, result.size());
-            assertEquals("(Muri", result.get(0).romaji().trim());
-            assertEquals("muri!)", result.get(1).romaji().trim());
-        } finally {
-            Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.save(false);
-        }
+    public void keptBracketsOnlySurroundReadings() {
+        assertBracketsOnlySurroundReadings(
+                backgroundVocal(true, "(사랑", "해)"), "sarang hae", "(", ")");
+        assertBracketsOnlySurroundReadings(
+                backgroundVocal(false, "（ムリ", "ムリ）"), "muri muri", "（", "）");
+    }
+
+    @Test
+    public void keptBracketsThatAreWordsOfTheirOwnHaveNoReading() {
+        assertBracketsOnlySurroundReadings(
+                backgroundVocal(false, "(", "ムリ", "ムリ", ")"), "muri muri", "(", ")");
+    }
+
+    @Test
+    public void readingsHaveNoBracketsIfTheVocalIsNotInOnePair() {
+        assertBracketsOnlySurroundReadings(
+                backgroundVocal(true, "(사랑", "해"), "sarang hae", "", "");
+        assertBracketsOnlySurroundReadings(
+                backgroundVocal(true, "(사랑)", "(해)"), "sarang hae", "", "");
+        assertBracketsOnlySurroundReadings(
+                backgroundVocal(true, "((사랑)", "해)"), "sarang hae", "(", ")");
     }
 }

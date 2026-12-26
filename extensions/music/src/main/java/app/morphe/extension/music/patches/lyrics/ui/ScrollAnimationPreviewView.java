@@ -11,12 +11,8 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
-import android.graphics.Typeface;
-import android.os.SystemClock;
 import android.text.TextPaint;
 import android.util.TypedValue;
-import android.view.Choreographer;
-import android.view.View;
 
 import androidx.annotation.NonNull;
 
@@ -24,11 +20,10 @@ import app.morphe.extension.music.patches.lyrics.model.LyricsScrollAnimation;
 import app.morphe.extension.shared.ui.Dim;
 
 /**
- * Looping multi-line preview demonstrating {@link LyricsScrollAnimation} modes:
- * Simple (direct uniform scroll), Spring (staggered cascade with overshoot and inactive scaling),
- * and Relaxed (slower gentle wave keeping inactive lines full size).
+ * Lines that scroll the way the lyrics do with the chosen {@link LyricsScrollAnimation}: all at once,
+ * one after the other with an overshoot, or slower and without shrinking the inactive lines.
  */
-public final class ScrollAnimationPreviewView extends View implements Choreographer.FrameCallback {
+public final class ScrollAnimationPreviewView extends LoopingPreviewView<LyricsScrollAnimation> {
 
     private static final String[] SAMPLE_LINES = {
             "Feel the rhythm",
@@ -37,178 +32,90 @@ public final class ScrollAnimationPreviewView extends View implements Choreograp
             "Fade into the night"
     };
 
-    private static final float BASE_TEXT_SIZE_SP = 16f;
-    private static final float ACTIVE_ALPHA = 1.0f;
-    private static final float INACTIVE_ALPHA = 0.38f;
-    private static final float RELAXED_INACTIVE_ALPHA = 0.44f;
+    private static final float TEXT_SIZE_SP = 16f;
+    private static final float LINE_SPACING_DP = 34f;
+    /** Lines drawn before and after the active one, enough to fill the preview while it scrolls. */
+    private static final int LINES_BEFORE = 2;
+    private static final int LINES_AFTER = 3;
+    /** How far the spring moves past its target before it settles. */
+    private static final float SPRING_TENSION = 1.35f;
+
+    /**
+     * @param stepMs    Time from one line to the next.
+     * @param scrollMs  Time a line moves within a step.
+     * @param staggerMs Delay of a line after the one above it.
+     */
+    private record Motion(long stepMs, long scrollMs, long staggerMs,
+                          float activeScale, float inactiveScale, float inactiveAlpha) {
+
+        static Motion of(LyricsScrollAnimation style) {
+            return switch (style) {
+                case SIMPLE -> new Motion(1150, 240, 0, 1f, 0.86f, 0.38f);
+                case SPRING -> new Motion(1250, 560, 75, 1.06f, 0.86f, 0.38f);
+                case RELAXED -> new Motion(1600, 820, 95, 1f, 1f, 0.44f);
+            };
+        }
+    }
 
     private final TextPaint textPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
-    private final float baselineOffset;
-    private LyricsScrollAnimation mode = LyricsScrollAnimation.SPRING;
-    private long loopStartUptimeMs;
-    private boolean frameLoopActive;
+    private final float lineSpacing = Dim.dp(LINE_SPACING_DP);
+    private Motion motion;
 
-    public ScrollAnimationPreviewView(Context context) {
-        super(context);
-        textPaint.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
+    public ScrollAnimationPreviewView(Context context, LyricsScrollAnimation style) {
+        super(context, style);
+        motion = Motion.of(style);
+        textPaint.setTypeface(LyricsFontManager.mainTypeface());
         textPaint.setTextSize(TypedValue.applyDimension(
-                TypedValue.COMPLEX_UNIT_SP, BASE_TEXT_SIZE_SP, getResources().getDisplayMetrics()));
+                TypedValue.COMPLEX_UNIT_SP, TEXT_SIZE_SP, getResources().getDisplayMetrics()));
         textPaint.setTextAlign(Paint.Align.CENTER);
-        Paint.FontMetrics fm = textPaint.getFontMetrics();
-        baselineOffset = -(fm.ascent + fm.descent) * 0.5f;
-        loopStartUptimeMs = SystemClock.uptimeMillis();
-    }
-
-    public void setScrollMode(@NonNull LyricsScrollAnimation mode) {
-        if (this.mode == mode) {
-            return;
-        }
-        this.mode = mode;
-        loopStartUptimeMs = SystemClock.uptimeMillis();
-        invalidate();
+        textPaint.setColor(Color.WHITE);
     }
 
     @Override
-    protected void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        loopStartUptimeMs = SystemClock.uptimeMillis();
-        updateFrameLoop();
-    }
-
-    @Override
-    protected void onDetachedFromWindow() {
-        stopFrameLoop();
-        super.onDetachedFromWindow();
-    }
-
-    @Override
-    protected void onWindowVisibilityChanged(int visibility) {
-        super.onWindowVisibilityChanged(visibility);
-        updateFrameLoop();
-    }
-
-    @Override
-    protected void onVisibilityChanged(@NonNull View changedView, int visibility) {
-        super.onVisibilityChanged(changedView, visibility);
-        updateFrameLoop();
-    }
-
-    private void updateFrameLoop() {
-        boolean shouldRun = isAttachedToWindow() && getWindowVisibility() == VISIBLE && isShown();
-        if (shouldRun && !frameLoopActive) {
-            frameLoopActive = true;
-            Choreographer.getInstance().postFrameCallback(this);
-        } else if (!shouldRun && frameLoopActive) {
-            stopFrameLoop();
-        }
-    }
-
-    private void stopFrameLoop() {
-        if (!frameLoopActive) {
-            return;
-        }
-        frameLoopActive = false;
-        Choreographer.getInstance().removeFrameCallback(this);
-    }
-
-    @Override
-    public void doFrame(long frameTimeNanos) {
-        if (!frameLoopActive) {
-            return;
-        }
-        if (!isAttachedToWindow() || !isShown()) {
-            stopFrameLoop();
-            return;
-        }
-        invalidate();
-        Choreographer.getInstance().postFrameCallback(this);
+    protected void onStyleChanged() {
+        motion = Motion.of(getStyle());
     }
 
     @Override
     protected void onDraw(@NonNull Canvas canvas) {
         super.onDraw(canvas);
-        if (getWidth() <= 0 || getHeight() <= 0) {
-            return;
-        }
+        final long elapsed = getLoopElapsedMs();
+        final int step = (int) (elapsed / motion.stepMs());
+        final long stepElapsed = elapsed % motion.stepMs();
+        final float centerX = getWidth() * 0.5f;
+        final float centerY = getHeight() * 0.5f;
+        final float baselineOffset = -(textPaint.ascent() + textPaint.descent()) * 0.5f;
 
-        final long stepMs = switch (mode) {
-            case SIMPLE -> 1150L;
-            case SPRING -> 1250L;
-            case RELAXED -> 1600L;
-        };
-        final long animMs = switch (mode) {
-            case SIMPLE -> 240L;
-            case SPRING -> 560L;
-            case RELAXED -> 820L;
-        };
-        final long staggerMs = switch (mode) {
-            case SIMPLE -> 0L;
-            case SPRING -> 75L;
-            case RELAXED -> 95L;
-        };
+        for (int line = -LINES_BEFORE; line <= LINES_AFTER; line++) {
+            final long delay = (line + LINES_BEFORE) * motion.staggerMs();
+            final float progress = Math.max(0f, Math.min(1f,
+                    (float) (stepElapsed - delay) / motion.scrollMs()));
 
-        long elapsed = SystemClock.uptimeMillis() - loopStartUptimeMs;
-        int currentStep = (int) (elapsed / stepMs);
-        long stepElapsed = elapsed % stepMs;
+            // Each step moves a line up by one, so the line below the center becomes the active one.
+            final float position = line + 1 - ease(progress);
+            final float distance = Math.abs(position);
+            final float focus = Math.max(0f, 1f - distance);
+            final float edgeFade = Math.max(0f, Math.min(1f, 2f - distance / 0.9f));
+            final float alpha = (motion.inactiveAlpha() + (1f - motion.inactiveAlpha()) * focus) * edgeFade;
+            final float scale = motion.inactiveScale()
+                    + (motion.activeScale() - motion.inactiveScale()) * focus;
+            final float y = centerY + position * lineSpacing;
 
-        float lineSpacing = Dim.dp(34);
-        float centerX = getWidth() * 0.5f;
-        float centerY = getHeight() * 0.5f + baselineOffset;
-
-        // Draw visible window around the active line (-2..+3) for seamless infinite scrolling.
-        for (int rel = -2; rel <= 3; rel++) {
-            int staggerSlot = rel + 2;
-            long localElapsed = Math.max(0L, stepElapsed - staggerSlot * staggerMs);
-            float rawT = Math.min(1f, (float) localElapsed / animMs);
-            float easedT = easeForMode(rawT, mode);
-
-            // Transition moves each line up by 1 slot from (rel + 1) to rel.
-            float visualSlot = (rel + 1) - easedT;
-            float y = centerY + visualSlot * lineSpacing;
-            if (y < -lineSpacing || y > getHeight() + lineSpacing) {
-                continue;
-            }
-
-            float focus = Math.max(0f, 1f - Math.abs(visualSlot));
-            float inactiveScale = mode == LyricsScrollAnimation.RELAXED ? 1.0f : 0.86f;
-            float activeScale = mode == LyricsScrollAnimation.SPRING ? 1.06f : 1.0f;
-            float scale = inactiveScale + (activeScale - inactiveScale) * focus;
-
-            float baseInactiveAlpha = mode == LyricsScrollAnimation.RELAXED
-                    ? RELAXED_INACTIVE_ALPHA
-                    : INACTIVE_ALPHA;
-            float alpha = baseInactiveAlpha + (ACTIVE_ALPHA - baseInactiveAlpha) * focus;
-            // Fade smoothly near top and bottom card edges.
-            float distFromCenter = Math.abs(y - centerY);
-            float edgeFade = Math.max(0f, 1f - Math.max(0f, distFromCenter - lineSpacing * 0.9f) / (lineSpacing * 0.9f));
-            alpha *= edgeFade;
-
-            int lineIndex = Math.floorMod(currentStep + rel + 1, SAMPLE_LINES.length);
-            String line = SAMPLE_LINES[lineIndex];
-
-            textPaint.setColor(Color.WHITE);
-            textPaint.setAlpha(Math.max(0, Math.min(255, Math.round(alpha * 255f))));
-
+            textPaint.setAlpha(Math.round(alpha * 255f));
             canvas.save();
-            canvas.scale(scale, scale, centerX, y - baselineOffset);
-            canvas.drawText(line, centerX, y, textPaint);
+            canvas.scale(scale, scale, centerX, y);
+            canvas.drawText(SAMPLE_LINES[Math.floorMod(step + line + 1, SAMPLE_LINES.length)],
+                    centerX, y + baselineOffset, textPaint);
             canvas.restore();
         }
     }
 
-    private static float easeForMode(float t, LyricsScrollAnimation mode) {
-        return switch (mode) {
-            case SIMPLE -> 1f - (1f - t) * (1f - t);
-            case RELAXED -> {
-                float inv = 1f - t;
-                yield 1f - inv * inv * inv;
-            }
-            case SPRING -> {
-                // Critically damped-like spring with a subtle overshoot.
-                float s = t - 1f;
-                float tension = 1.35f;
-                yield s * s * ((tension + 1f) * s + tension) + 1f;
-            }
+    private float ease(float progress) {
+        final float left = 1f - progress;
+        return switch (getStyle()) {
+            case SIMPLE -> 1f - left * left;
+            case SPRING -> 1f + left * left * (SPRING_TENSION - (SPRING_TENSION + 1f) * left);
+            case RELAXED -> 1f - left * left * left;
         };
     }
 }

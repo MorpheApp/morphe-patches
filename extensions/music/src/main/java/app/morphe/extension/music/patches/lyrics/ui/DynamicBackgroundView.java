@@ -143,7 +143,6 @@ final class DynamicBackgroundView extends View {
     private long transitionStartUptimeMs;
     private long lastDrawUptimeMs;
     private long lastRotationTickUptimeMs;
-    private boolean wasMoving;
 
     private final boolean previewMode;
     private boolean previewAnimated = true;
@@ -204,8 +203,7 @@ final class DynamicBackgroundView extends View {
             return;
         }
         fullscreenSurface = fullscreen;
-        lastDrawUptimeMs = 0;
-        lastRotationTickUptimeMs = 0;
+        resetFrameTiming();
         updateActive();
         invalidate();
     }
@@ -470,14 +468,13 @@ final class DynamicBackgroundView extends View {
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         removeCallbacks(frameRunnable);
-        wasMoving = false;
         releaseVisualizer();
     }
 
+    /** The next frame starts a new time span, so time without frames does not move the animation. */
     private void resetFrameTiming() {
         lastDrawUptimeMs = 0;
         lastRotationTickUptimeMs = 0;
-        wasMoving = false;
     }
 
     @Override
@@ -565,8 +562,7 @@ final class DynamicBackgroundView extends View {
         if (needsNextFrame()) {
             invalidate();
         } else {
-            wasMoving = false;
-            lastRotationTickUptimeMs = 0;
+            resetFrameTiming();
             if (isAnimated()) {
                 postDelayed(frameRunnable, PAUSED_POLL_INTERVAL_MS);
             }
@@ -585,10 +581,8 @@ final class DynamicBackgroundView extends View {
         final long now = SystemClock.uptimeMillis();
         final boolean animated = isAnimated();
         final boolean moving = animated && (previewMode || LyricsManager.getInstance().isPlaying());
-        final boolean resumed = moving && !wasMoving;
-        wasMoving = moving;
 
-        final float elapsedSeconds = (lastDrawUptimeMs > 0 && !resumed)
+        final float elapsedSeconds = lastDrawUptimeMs > 0
                 ? Math.min((now - lastDrawUptimeMs) / 1000.0f, MAX_FRAME_ELAPSED_SECONDS)
                 : FRAME_INTERVAL_MS / 1000.0f;
         lastDrawUptimeMs = now;
@@ -613,11 +607,7 @@ final class DynamicBackgroundView extends View {
 
     /** The rotation advances in fixed ticks, and only while the track plays (or always in preview). */
     private void updateRotationTime(long now, boolean moving) {
-        if (!moving) {
-            lastRotationTickUptimeMs = 0;
-            return;
-        }
-        if (lastRotationTickUptimeMs == 0) {
+        if (!moving || lastRotationTickUptimeMs == 0) {
             lastRotationTickUptimeMs = now;
             return;
         }

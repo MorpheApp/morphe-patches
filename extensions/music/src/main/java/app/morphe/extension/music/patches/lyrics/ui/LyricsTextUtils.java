@@ -17,12 +17,12 @@ import java.util.IdentityHashMap;
 import java.util.List;
 
 import app.morphe.extension.music.patches.lyrics.LyricsPresentation;
-import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsBracketSplitter;
 import app.morphe.extension.music.patches.lyrics.model.LyricsFilter;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
+import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Utils;
 
 /**
@@ -83,17 +83,18 @@ public final class LyricsTextUtils {
         return line.isBG() || LyricsBracketSplitter.isBracketedVocal(line.text());
     }
 
-    /** Whether a secondary line should have its surrounding brackets stripped for display/readings. */
-    public static boolean shouldStripSecondaryBrackets(LyricsLine line) {
-        return isSecondaryLine(line) && !Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.get();
+    /** Whether the line is a background vocal drawn without its brackets. */
+    static boolean losesBrackets(LyricsLine line) {
+        return !Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.get() && isSecondaryLine(line);
     }
 
-    /** The text a line is drawn with: a background vocal sits on a line of its own, so it loses its brackets. */
+    /**
+     * The text a line is drawn with: a background vocal sits on a line of its own, so it loses its
+     * brackets unless the user keeps them.
+     */
     public static String displayLineText(LyricsLine line) {
         String raw = line.text();
-        return shouldStripSecondaryBrackets(line)
-                ? LyricsBracketSplitter.stripAllBrackets(raw).trim()
-                : raw;
+        return losesBrackets(line) ? LyricsBracketSplitter.stripAllBrackets(raw).trim() : raw;
     }
 
     /**

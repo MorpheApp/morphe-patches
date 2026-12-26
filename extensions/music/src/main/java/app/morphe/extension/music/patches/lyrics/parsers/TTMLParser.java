@@ -939,14 +939,14 @@ public final class TTMLParser {
                         bgTransBuf.append(' ');
                     } else if (inBgRoman) {
                         bgRomanBuf.append(' ');
-                    } else if (inBgWord) {
-                        bgWordBuf.append(' ');
                     } else if (inRubyContainer) {
                         if (inRubyBase) {
                             rubyBaseBuf.append(' ');
                         } else if (inRubyText) {
                             rubyTextBuf.append(' ');
                         }
+                    } else if (inBgWord) {
+                        bgWordBuf.append(' ');
                     } else if (inBg && bgWrapperDepth == 0) {
                         endWordWithBreak(bgWords, bgFullText);
                     } else if (inTranslation) {
@@ -993,6 +993,7 @@ public final class TTMLParser {
                             rubyContainerEnd = wordEnd;
                         }
                     }
+                    // The word stays open around the ruby. What it holds so far comes before the ruby.
                     if (inBg && inBgWord && Utils.isNotEmpty(bgWordBuf)) {
                         String rawBgWord = bgWordBuf.toString();
                         addWord(bgWords, bgFullText, rawBgWord, bgWordBegin, bgWordEnd, rawBgWord.contains("\n"));
@@ -1300,11 +1301,9 @@ public final class TTMLParser {
         }
         String bgText = normalizeText(bgFullText.toString());
         if (!bgText.trim().isEmpty()) {
-            final boolean preserveBgBrackets = Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.get();
-            String cleanBgText = preserveBgBrackets
-                    ? bgText.trim()
-                    : bgText.replaceAll("^[(（]+", "").replaceAll("[)）]+$", "").trim();
-            if (!preserveBgBrackets) {
+            String cleanBgText = bgText.trim();
+            if (!Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.get()) {
+                cleanBgText = bgText.replaceAll("^[(（]+", "").replaceAll("[)）]+$", "").trim();
                 stripBgWordParens(bgWords);
             }
             if (!cleanBgText.isEmpty()) {

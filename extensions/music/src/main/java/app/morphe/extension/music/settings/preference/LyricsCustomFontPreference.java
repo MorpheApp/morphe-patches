@@ -83,7 +83,6 @@ public class LyricsCustomFontPreference extends Preference {
                             LyricsFontManager.clearCustomFont(appContext);
                             Utils.runOnMainThread(() -> {
                                 updateSummary();
-                                LyricsPreviewPreference.refreshOpenPreviews();
                                 LyricsPanelInstaller.onCustomFontLoaded();
                                 Utils.showToastShort(str("morphe_music_lyrics_custom_font_cleared"));
                             });
@@ -130,7 +129,6 @@ public class LyricsCustomFontPreference extends Preference {
                         if (pref != null) {
                             pref.updateSummary();
                         }
-                        LyricsPreviewPreference.refreshOpenPreviews();
                         LyricsPanelInstaller.onCustomFontLoaded();
                         Utils.showToastShort(str("morphe_music_lyrics_custom_font_applied", result.displayLabel()));
                     });

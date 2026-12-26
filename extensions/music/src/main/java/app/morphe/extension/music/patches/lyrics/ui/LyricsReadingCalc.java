@@ -22,6 +22,7 @@ import app.morphe.extension.music.patches.lyrics.romanizers.KoreanReadingAligner
 import app.morphe.extension.music.patches.lyrics.romanizers.LocalRomanizer;
 import app.morphe.extension.music.patches.lyrics.romanizers.ReadingSlotAligner;
 import app.morphe.extension.music.patches.lyrics.romanizers.ScriptDetector;
+import app.morphe.extension.music.patches.lyrics.utils.TextTrim;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Utils;
 
@@ -45,12 +46,77 @@ final class LyricsReadingCalc {
     }
 
     /**
+     * A background vocal that is drawn with its brackets, seen without them. Readings are always
+     * made for this form, so they are the same if the brackets are kept or not.
+     *
+     * @param line    The line without brackets.
+     * @param text    The drawn text without brackets.
+     * @param timings The word timings, with their offsets in {@code text}.
+     */
+    private record Unbracketed(LyricsLine line, String text, @Nullable List<WordTiming> timings) {
+
+        /** {@return null if the line is drawn without any brackets} */
+        @Nullable
+        static Unbracketed of(LyricsLine line, String drawnText, @Nullable List<WordTiming> drawnTimings) {
+            if (!Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.get() || !LyricsTextUtils.isSecondaryLine(line)) {
+                return null;
+            }
+            String text = LyricsBracketSplitter.stripAllBrackets(drawnText);
+            if (text.length() == drawnText.length()) {
+                return null;
+            }
+
+            List<WordTiming> timings = null;
+            if (drawnTimings != null) {
+                timings = new ArrayList<>(drawnTimings.size());
+                for (WordTiming timing : drawnTimings) {
+                    if (!holdsOnlyBrackets(timing, drawnText)) {
+                        timings.add(withOffsets(timing, offsetWithoutBrackets(drawnText, timing.start()),
+                                offsetWithoutBrackets(drawnText, timing.end())));
+                    }
+                }
+            }
+
+            LyricsLine unbracketed = new LyricsLine(line.startTimeMs(), line.endTimeMs(),
+                    LyricsBracketSplitter.stripAllBrackets(line.text()), line.words(),
+                    line.agentId(), line.isDuet(), true, line.songPart());
+            return new Unbracketed(unbracketed, text, timings);
+        }
+
+        private static int offsetWithoutBrackets(String drawnText, int offset) {
+            return LyricsBracketSplitter.stripAllBrackets(
+                    drawnText.substring(0, Math.min(offset, drawnText.length()))).length();
+        }
+    }
+
+    private static boolean holdsOnlyBrackets(WordTiming timing, String text) {
+        final int end = Math.min(timing.end(), text.length());
+        return LyricsBracketSplitter.stripAllBrackets(
+                text.substring(Math.min(timing.start(), end), end)).trim().isEmpty();
+    }
+
+    private static WordTiming withOffsets(WordTiming timing, int start, int end) {
+        return new WordTiming(start, end, timing.startMs(), timing.endMs(), timing.romaji(),
+                timing.hasTrailingSpace(), timing.ruby(), timing.averaged(), timing.wordGroup());
+    }
+
+    private static WordTiming withRomaji(WordTiming timing, String romaji) {
+        return new WordTiming(timing.start(), timing.end(), timing.startMs(), timing.endMs(), romaji,
+                timing.hasTrailingSpace(), timing.ruby(), timing.averaged(), timing.wordGroup());
+    }
+
+    /**
      * @param timings Null when the caller wants the reading's text alone: they are what a
      *                whole-line reading is spread over.
      */
     static Reading readingFor(LyricsLine line, int index,
                               @Nullable List<LyricsLine> romanizedLines, boolean perWordRomaji,
                               @Nullable List<WordTiming> timings) {
+        Unbracketed unbracketed = Unbracketed.of(line, LyricsTextUtils.displayLineText(line), timings);
+        if (unbracketed != null) {
+            return withBracketsOf(line, readingFor(unbracketed.line(), index, romanizedLines,
+                    perWordRomaji, unbracketed.timings()));
+        }
         String orig = LyricsTextUtils.displayLineText(line).trim();
         if (orig.isEmpty() || LyricsRomanizer.isPurelyLatinScript(orig)) {
             return new Reading(null, null);
@@ -64,8 +130,8 @@ final class LyricsReadingCalc {
                 StringBuilder text = new StringBuilder();
                 List<WordTiming> spans = new ArrayList<>(words.size());
                 String original = LyricsTextUtils.displayLineText(line);
-                // A background vocal is drawn without its brackets unless preserving them is enabled.
-                final boolean secondary = LyricsTextUtils.shouldStripSecondaryBrackets(line);
+                // A background vocal is drawn without its brackets, so its readings lose them too.
+                final boolean secondary = LyricsTextUtils.isSecondaryLine(line);
                 int at = 0;
                 String previous = null;
                 final boolean avg = timings != null && isEntirelyAveraged(timings);
@@ -117,32 +183,65 @@ final class LyricsReadingCalc {
                 String builtReading = text.toString();
                 int totalTokens = LocalRomanizer.readingTokens(builtReading).length;
                 if (!spans.isEmpty() && (spans.size() > 1 || totalTokens <= 1 || timings == null || timings.size() <= 1)) {
-                    return maybeWrapReading(new Reading(builtReading, closeReadingGaps(spans, line)), line);
+                    return new Reading(builtReading, closeReadingGaps(spans, line));
                 }
             }
         }
-        return maybeWrapReading(wholeLineReading(line, index, romanizedLines, timings), line);
+        return wholeLineReading(line, index, romanizedLines, timings);
     }
 
-    private static Reading maybeWrapReading(Reading reading, LyricsLine line) {
-        String text = reading.text();
-        if (text == null) {
+    /** The brackets of the reading are lit with the words next to them. */
+    private static Reading withBracketsOf(LyricsLine line, Reading reading) {
+        if (reading.text() == null) {
             return reading;
         }
-        String wrapped = wrapSecondaryReading(text, line);
-        if (wrapped.equals(text)) {
-            return reading;
-        }
+        String text = LyricsBracketSplitter.withBracketsOf(line.text(), reading.text());
         List<WordTiming> spans = reading.spans();
-        if (spans == null || spans.isEmpty()) {
-            return new Reading(wrapped, spans);
+        if (spans == null || spans.isEmpty() || text.equals(reading.text())) {
+            return new Reading(text, spans);
         }
-        List<WordTiming> shifted = new ArrayList<>(spans.size());
-        for (WordTiming span : spans) {
-            shifted.add(new WordTiming(span.start() + 1, span.end() + 1, span.startMs(), span.endMs(),
-                    span.romaji(), span.hasTrailingSpace(), span.ruby(), span.averaged(), span.wordGroup()));
+        List<WordTiming> shifted = new ArrayList<>(LyricsSpanBuilder.shiftSpans(spans, 1));
+        shifted.set(0, withOffsets(shifted.get(0), 0, shifted.get(0).end()));
+        final int last = shifted.size() - 1;
+        shifted.set(last, withOffsets(shifted.get(last), shifted.get(last).start(), text.length()));
+        return new Reading(text, shifted);
+    }
+
+    /**
+     * Puts the readings on the timings of the drawn text, with the brackets of the line around the
+     * first and last reading.
+     */
+    private static List<WordTiming> withBracketsOf(LyricsLine line, String drawnText,
+                                                   List<WordTiming> drawnTimings,
+                                                   List<WordTiming> readings) {
+        List<WordTiming> out = new ArrayList<>(drawnTimings.size());
+        int first = -1;
+        int last = -1;
+        int next = 0;
+        for (WordTiming drawn : drawnTimings) {
+            if (holdsOnlyBrackets(drawn, drawnText)) {
+                out.add(drawn);
+                continue;
+            }
+            WordTiming reading = readings.get(next++);
+            if (reading.romaji() != null) {
+                last = out.size();
+                if (first < 0) {
+                    first = last;
+                }
+            }
+            out.add(withOffsets(reading, drawn.start(), drawn.end()));
         }
-        return new Reading(wrapped, shifted);
+        if (first >= 0) {
+            String brackets = LyricsBracketSplitter.withBracketsOf(line.text(), "");
+            if (!brackets.isEmpty()) {
+                out.set(first, withRomaji(out.get(first), brackets.charAt(0) + out.get(first).romaji()));
+                WordTiming closing = out.get(last);
+                out.set(last, withRomaji(closing, TextTrim.stripTrailing(closing.romaji())
+                        + brackets.charAt(1) + (closing.hasTrailingSpace() ? " " : "")));
+            }
+        }
+        return out;
     }
 
     /**
@@ -162,6 +261,12 @@ final class LyricsReadingCalc {
             boolean embeddedReading) {
         if (timings == null || timings.isEmpty() || mainText.isEmpty()) {
             return null;
+        }
+        Unbracketed unbracketed = Unbracketed.of(line, mainText, timings);
+        if (unbracketed != null) {
+            List<WordTiming> readings = buildSyllableRomanizedTimings(unbracketed.line(), index,
+                    romanizedLines, perWordRomaji, unbracketed.timings(), unbracketed.text(), embeddedReading);
+            return readings == null ? null : withBracketsOf(line, mainText, timings, readings);
         }
         final boolean wantRoman = romanizedLines != null || perWordRomaji;
         final boolean lineHasRuby = hasAnyRuby(timings);
@@ -243,9 +348,7 @@ final class LyricsReadingCalc {
                     romTrailingSpaces[i] = false;
                 } else {
                     String r = timings.get(i).romaji();
-                    r = r != null ? LyricsTextUtils.stripBidiControls(
-                            LyricsTextUtils.shouldStripSecondaryBrackets(line)
-                                    ? LyricsBracketSplitter.stripAllBrackets(r) : r) : "";
+                    r = r != null ? LyricsTextUtils.stripBidiControls(LyricsTextUtils.isSecondaryLine(line) ? LyricsBracketSplitter.stripAllBrackets(r) : r) : "";
                     String trimmed = r.trim();
                     if (trimmed.isEmpty() || (!allowTransliteration && ScriptDetector.containsCjk(trimmed))
                             || trimmed.equalsIgnoreCase(ownWords[i])) {
@@ -286,7 +389,7 @@ final class LyricsReadingCalc {
                         // Skip romaji that equals the original, as it is not a reading.
                         if (r != null && !r.trim().isEmpty() && !r.trim().equalsIgnoreCase(rw.text().trim())
                                 && (allowTransliteration || !ScriptDetector.containsCjk(r))) {
-                            if (LyricsTextUtils.shouldStripSecondaryBrackets(line)) {
+                            if (LyricsTextUtils.isSecondaryLine(line)) {
                                 r = LyricsBracketSplitter.stripAllBrackets(r);
                             }
                             if (Utils.isNotEmpty(sb) && sb.charAt(sb.length() - 1) != ' ') {
@@ -462,60 +565,7 @@ final class LyricsReadingCalc {
                     r.isEmpty() ? null : r, trailSpace, drawnRuby, wt.averaged(), wt.wordGroup()));
         }
 
-        if (anyRoman) {
-            wrapSyllableRomajiBrackets(out, line);
-        }
         return (anyRoman || anyRuby) ? out : null;
-    }
-
-    private static void wrapSyllableRomajiBrackets(List<WordTiming> out, LyricsLine line) {
-        if (!Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.get()
-                || !LyricsTextUtils.isSecondaryLine(line)
-                || !LyricsBracketSplitter.isBracketedVocal(line.text())) {
-            return;
-        }
-        int first = -1;
-        int last = -1;
-        for (int i = 0; i < out.size(); i++) {
-            if (out.get(i).romaji() != null) {
-                if (first < 0) {
-                    first = i;
-                }
-                last = i;
-            }
-        }
-        if (first < 0) {
-            return;
-        }
-        if (first == last) {
-            WordTiming wt = out.get(first);
-            String core = wt.romaji().trim();
-            String wrapped = LyricsBracketSplitter.matchOuterBrackets(core, line.text());
-            if (wrapped != null && !wrapped.equals(core)) {
-                out.set(first, withRomaji(wt, wrapped + (wt.hasTrailingSpace() ? " " : "")));
-            }
-            return;
-        }
-        char open = line.text().trim().charAt(0);
-        char close = LyricsBracketSplitter.closerOf(open);
-        if (close == 0) {
-            return;
-        }
-        WordTiming firstWt = out.get(first);
-        String firstRom = firstWt.romaji();
-        if (!firstRom.isEmpty() && !LyricsBracketSplitter.isOpen(firstRom.charAt(0))) {
-            out.set(first, withRomaji(firstWt, open + firstRom));
-        }
-        WordTiming lastWt = out.get(last);
-        String lastCore = lastWt.romaji().trim();
-        if (!lastCore.isEmpty() && !LyricsBracketSplitter.isClose(lastCore.charAt(lastCore.length() - 1))) {
-            out.set(last, withRomaji(lastWt, lastCore + close + (lastWt.hasTrailingSpace() ? " " : "")));
-        }
-    }
-
-    private static WordTiming withRomaji(WordTiming wt, String romaji) {
-        return new WordTiming(wt.start(), wt.end(), wt.startMs(), wt.endMs(),
-                romaji, wt.hasTrailingSpace(), wt.ruby(), wt.averaged(), wt.wordGroup());
     }
 
     static int countFilledChunks(String[] chunks) {
@@ -1011,17 +1061,14 @@ final class LyricsReadingCalc {
             return null;
         }
         if (LyricsTextUtils.isSecondaryLine(line)) {
-            String stripped = LyricsBracketSplitter.stripAllBrackets(roma);
+            roma = LyricsBracketSplitter.stripAllBrackets(roma);
             // The lead's reading carried down onto a far shorter background vocal is not its own.
             if (index > 0) {
                 String prevRoma = romanizedLines.get(index - 1).text();
-                if (prevRoma != null && prevRoma.trim().equalsIgnoreCase(stripped.trim())
+                if (prevRoma != null && prevRoma.trim().equalsIgnoreCase(roma.trim())
                         && prevRoma.trim().length() > origTrimmed.length() * 2 + 4) {
                     return null;
                 }
-            }
-            if (!Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.get()) {
-                roma = stripped;
             }
         }
         roma = roma.trim();
@@ -1252,6 +1299,12 @@ final class LyricsReadingCalc {
             boolean perWordRomaji,
             @Nullable List<WordTiming> timings,
             String mainText) {
+        Unbracketed unbracketed = Unbracketed.of(line, mainText, timings);
+        if (unbracketed != null) {
+            String reading = shareRomanization(unbracketed.line(), index, romanizedLines, perWordRomaji,
+                    unbracketed.timings(), unbracketed.text());
+            return reading == null ? null : LyricsBracketSplitter.withBracketsOf(line.text(), reading);
+        }
         final boolean embeddedReading = perWordRomaji
                 && (romanizedLines == null || index >= romanizedLines.size());
         if (timings != null && !timings.isEmpty() && !mainText.isEmpty()
@@ -1285,13 +1338,13 @@ final class LyricsReadingCalc {
                 }
                 String joined = sb.toString().trim();
                 if (!joined.isEmpty() && !joined.equalsIgnoreCase(mainText.trim())) {
-                    return wrapSecondaryReading(joined, line);
+                    return joined;
                 }
             }
         }
         String whole = lineRomanizationAt(line, index, romanizedLines);
         if (whole != null && !whole.isEmpty()) {
-            return wrapSecondaryReading(whole, line);
+            return whole;
         }
         if (perWordRomaji) {
             String fallback = readingFor(line, index, romanizedLines, true, timings).text();
@@ -1303,14 +1356,5 @@ final class LyricsReadingCalc {
             }
         }
         return null;
-    }
-
-    private static String wrapSecondaryReading(String reading, LyricsLine line) {
-        if (!Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.get()
-                || !LyricsTextUtils.isSecondaryLine(line)) {
-            return reading;
-        }
-        String wrapped = LyricsBracketSplitter.matchOuterBrackets(reading, line.text());
-        return wrapped != null ? wrapped : reading;
     }
 }

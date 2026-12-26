@@ -33,6 +33,7 @@ import app.morphe.extension.music.patches.lyrics.model.LyricsEmbeddingIndex;
 import app.morphe.extension.music.patches.lyrics.model.LyricsFilterDefaults;
 import app.morphe.extension.music.patches.lyrics.session.LockScreenLyrics;
 import app.morphe.extension.music.patches.lyrics.session.MiniplayerLyrics;
+import app.morphe.extension.music.patches.lyrics.storage.LyricsCache;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.shared.PlayerActionBar;
 import app.morphe.extension.shared.Logger;
@@ -108,6 +109,7 @@ public final class LyricsPanelInstaller {
         if (panelView != null) {
             panelView.applyCustomFont();
         }
+        LyricsBackgroundStyle.notifyPreviews();
         PlayerLiveLyricsView.onSettingsChanged();
     }
 
@@ -146,15 +148,27 @@ public final class LyricsPanelInstaller {
                 Context appContext = Utils.getContext();
                 if (appContext != null) {
                     Utils.runOnBackgroundThread(() -> {
-                        LyricsFontManager.reload(appContext);
-                        Utils.runOnMainThread(LyricsPanelInstaller::onCustomFontLoaded);
+                        if (LyricsFontManager.reloadIfChanged(appContext)) {
+                            Utils.runOnMainThread(LyricsPanelInstaller::onCustomFontLoaded);
+                        }
                     });
                 }
                 return;
             }
+            if (Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.key.equals(key)) {
+                // The brackets are cut off while parsing, so parsed lyrics are of no use anymore.
+                // A line that is all brackets is parsed the same either way and only drawn
+                // differently, which the reload below does not see as a change.
+                LyricsCache.clearMemory();
+                LyricsPanelView panelView = panelReference.get();
+                if (panelView != null) {
+                    panelView.applyLyricLayoutSettings();
+                }
+                LyricsManager.getInstance().reloadAfterSettingsChange();
+                return;
+            }
             if (isAny(key,
                     Settings.LYRICS_SOURCE, Settings.LYRICS_SPLIT_BACKGROUND,
-                    Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS,
                     LyricsFilterDefaults.LYRICS_SHOW_INSTRUMENTAL,
                     LyricsFilterDefaults.LYRICS_EMBEDDING_REMOVE_THRESHOLD,
                     LyricsFilterDefaults.LYRICS_EMBEDDING_MARGIN,

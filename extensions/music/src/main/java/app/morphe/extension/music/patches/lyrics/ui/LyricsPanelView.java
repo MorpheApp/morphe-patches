@@ -362,6 +362,8 @@ public final class LyricsPanelView extends FrameLayout
     private Runnable stopBackCallback;
     private final ProgressBar progressBar;
     private final TextView transcribePromptView;
+    /** Whether the empty panel is shown for an instrumental track, and not for missing lyrics. */
+    private boolean emptyStateInstrumental;
     private final TextView jumpToCurrentView;
     private final LyricsFullscreenController fullscreenController;
 
@@ -500,6 +502,7 @@ public final class LyricsPanelView extends FrameLayout
             boolean formattingEnabled,
             boolean relaxScroll,
             boolean splitBackground,
+            boolean preserveBrackets,
             boolean duetPaletteEnabled,
             int duetPaletteHash) {
     }
@@ -1575,7 +1578,8 @@ public final class LyricsPanelView extends FrameLayout
                 } else if (newLyrics != lyrics) {
                     lastRawInputLyrics = newLyrics;
                     if (Settings.LYRICS_SPLIT_BACKGROUND.get()) {
-                        newLyrics = LyricsBracketSplitter.apply(newLyrics);
+                        newLyrics = LyricsBracketSplitter.apply(newLyrics,
+                                Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.get());
                     }
                 }
             } else {
@@ -2114,6 +2118,7 @@ public final class LyricsPanelView extends FrameLayout
         offsetSliderBarView.setTextColor(color);
         LyricsViewSupport.applyFooterStyle(footerView);
         LyricsViewSupport.applyFooterStyle(transcribePromptView);
+        updateEmptyStateText();
         retintButton(translateView);
         retintButton(romanizeView);
         retintButton(dualPillView);
@@ -2157,7 +2162,6 @@ public final class LyricsPanelView extends FrameLayout
     }
 
     private void showLyrics(Lyrics newLyrics) {
-        hideTranscribePrompt();
         try {
             applyBackground();
             applyTextColorOverrideForCurrentState();
@@ -2223,6 +2227,7 @@ public final class LyricsPanelView extends FrameLayout
                 LyricsPresentation.isFormattingEnabled(),
                 LyricsViewSupport.isRelaxScrollEnabled(),
                 Settings.LYRICS_SPLIT_BACKGROUND.get(),
+                Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.get(),
                 duetEnabled,
                 duetHash);
     }
@@ -4888,62 +4893,60 @@ public final class LyricsPanelView extends FrameLayout
      * @return If there is a track to show it for.
      */
     private boolean showEmptyStatePrompt(boolean instrumental) {
-        TrackInfo track = LyricsManager.getInstance().getCurrentTrack();
-        if (track == null) {
+        if (LyricsManager.getInstance().getCurrentTrack() == null) {
             return false;
         }
-        final boolean canTranscribe = !instrumental && QuickLRCClient.isConfigured();
+        emptyStateInstrumental = instrumental;
         // Without the button it is only a text, which must not react to touches.
-        transcribePromptView.setEnabled(canTranscribe);
-        String title = str(instrumental
-                ? "morphe_music_lyrics_instrumental"
-                : canTranscribe
-                        ? "morphe_music_lyrics_transcribe_prompt"
-                        : "morphe_music_lyrics_none_available");
-        String subtitle = emptyStateSubtitle(instrumental, canTranscribe, track);
-        transcribePromptView.setText(buildEmptyStateText(instrumental, title, subtitle));
+        transcribePromptView.setEnabled(!instrumental && QuickLRCClient.isConfigured());
         transcribePromptView.setVisibility(VISIBLE);
+        updateEmptyStateText();
         progressBar.setVisibility(GONE);
         return true;
     }
 
-    @Nullable
-    private String emptyStateSubtitle(boolean instrumental, boolean canTranscribe, TrackInfo track) {
-        if (instrumental) {
-            String videoId = VideoInformation.getVideoId();
-            String keyBase = (videoId == null || videoId.isEmpty()) ? track.title() : videoId;
-            int index = (keyBase.hashCode() & 0x7fffffff) % INSTRUMENTAL_SUBTITLE_KEYS.length;
-            return str(INSTRUMENTAL_SUBTITLE_KEYS[index]);
+    /** Call after a change of anything the text of the empty panel depends on. */
+    private void updateEmptyStateText() {
+        TrackInfo track = LyricsManager.getInstance().getCurrentTrack();
+        if (transcribePromptView.getVisibility() != VISIBLE || track == null) {
+            return;
         }
-        if (!canTranscribe && refreshView != null) {
-            return str("morphe_music_lyrics_none_available_subtitle");
+        SpannableStringBuilder text = new SpannableStringBuilder();
+        if (emptyStateInstrumental) {
+            appendEmptyStateTitle(text, "♪\n", 32);
+            appendEmptyStateTitle(text, str("morphe_music_lyrics_instrumental"), 18);
+            final int subtitle = Math.floorMod(track.title().hashCode(), INSTRUMENTAL_SUBTITLE_KEYS.length);
+            appendEmptyStateSubtitle(text, str(INSTRUMENTAL_SUBTITLE_KEYS[subtitle]));
+        } else if (transcribePromptView.isEnabled()) {
+            appendEmptyStateTitle(text, str(transcribeBusy || QuickLRCClient.isRunning()
+                    ? "morphe_music_lyrics_transcribe_working"
+                    : "morphe_music_lyrics_transcribe_prompt"), 18);
+        } else {
+            appendEmptyStateTitle(text, str("morphe_music_lyrics_none_available"), 18);
+            if (refreshView != null) {
+                appendEmptyStateSubtitle(text, str("morphe_music_lyrics_none_available_subtitle"));
+            }
         }
-        return null;
+        transcribePromptView.setText(text);
     }
 
-    private static CharSequence buildEmptyStateText(boolean instrumental, String title,
-                                                    @Nullable String subtitle) {
-        SpannableStringBuilder text = new SpannableStringBuilder();
-        int titleColor = LyricsColors.lineTextColor();
-        if (instrumental) {
-            text.append("♪\n");
-            text.setSpan(new AbsoluteSizeSpan(32, true), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            text.setSpan(new ForegroundColorSpan(titleColor), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        }
-        int titleStart = text.length();
+    private static void appendEmptyStateTitle(SpannableStringBuilder text, String title, int sizeDp) {
+        final int start = text.length();
         text.append(title);
-        int titleEnd = text.length();
-        text.setSpan(new AbsoluteSizeSpan(18, true), titleStart, titleEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        text.setSpan(new StyleSpan(Typeface.BOLD), titleStart, titleEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        text.setSpan(new ForegroundColorSpan(titleColor), titleStart, titleEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        if (subtitle != null && !subtitle.isEmpty()) {
-            text.append("\n\n");
-            int subStart = text.length();
-            text.append(subtitle);
-            text.setSpan(new AbsoluteSizeSpan(13, true), subStart, text.length(),
-                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        }
-        return text;
+        setSpan(text, new AbsoluteSizeSpan(sizeDp, true), start);
+        setSpan(text, new StyleSpan(Typeface.BOLD), start);
+        setSpan(text, new ForegroundColorSpan(LyricsColors.lineTextColor()), start);
+    }
+
+    private static void appendEmptyStateSubtitle(SpannableStringBuilder text, String subtitle) {
+        text.append("\n\n");
+        final int start = text.length();
+        text.append(subtitle);
+        setSpan(text, new AbsoluteSizeSpan(13, true), start);
+    }
+
+    private static void setSpan(SpannableStringBuilder text, Object span, int start) {
+        text.setSpan(span, start, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
     }
 
     private void hideTranscribePrompt() {
@@ -5088,11 +5091,7 @@ public final class LyricsPanelView extends FrameLayout
 
     private void updateTranscribeAffordances() {
         final boolean running = transcribeBusy || QuickLRCClient.isRunning();
-        if (transcribePromptView.isEnabled() && transcribePromptView.getVisibility() == VISIBLE) {
-            transcribePromptView.setText(str(running
-                    ? "morphe_music_lyrics_transcribe_working"
-                    : "morphe_music_lyrics_transcribe_prompt"));
-        }
+        updateEmptyStateText();
         // A pending result is offered in the search dialog; taking this tap instead made the
         // button read as dead.
         TextView alignButton = dialogAlignButton;
@@ -7039,6 +7038,7 @@ public final class LyricsPanelView extends FrameLayout
         updateRefreshLabel();
         if (transcribePromptView.getVisibility() == VISIBLE) {
             showOnlyRefreshButton();
+            updateEmptyStateText();
         }
         // Lines laid out against the old row have to be measured again against the new one.
         Lyrics current = lyrics;

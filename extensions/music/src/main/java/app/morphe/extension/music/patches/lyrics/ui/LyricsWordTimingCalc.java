@@ -209,14 +209,14 @@ final class LyricsWordTimingCalc {
             return Collections.emptyList();
         }
 
-        // The drawn text of a background vocal keeps its brackets when preserve-brackets is on.
-        final boolean secondary = LyricsTextUtils.shouldStripSecondaryBrackets(line);
+        // A background vocal drawn without its brackets has words without them too.
+        final boolean stripBrackets = LyricsTextUtils.losesBrackets(line);
         // Ruby on a plain-text line has no real timing; all its timings are averaged.
         final boolean averaged = !hasRealTimings;
         int offset = 0;
         for (int wi = 0; wi < line.words().size(); wi++) {
             Word word = line.words().get(wi);
-            String rawWordText = secondary
+            String rawWordText = stripBrackets
                     ? LyricsBracketSplitter.stripAllBrackets(word.text()) : word.text();
             String trimmed = rawWordText.trim();
             if (trimmed.isEmpty()) {
@@ -224,7 +224,7 @@ final class LyricsWordTimingCalc {
             }
             final boolean wordTrailingSpace = word.endsWithSpace() || rawWordText.endsWith(" ");
             String rawRom = word.romaji();
-            if (rawRom != null && secondary) {
+            if (rawRom != null && stripBrackets) {
                 rawRom = LyricsBracketSplitter.stripAllBrackets(rawRom);
             }
 
