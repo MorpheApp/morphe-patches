@@ -39,6 +39,11 @@ import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LockupIma
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LockupMetadataViewModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LockupModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LockupViewModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LockupViewModelHolder;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ReelChannelBarViewModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ReelMetapanelItem;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ReelMetapanelViewModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ReelPlayerOverlayViewModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.RendererContext;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarData;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarItem;
@@ -48,6 +53,7 @@ import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActi
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoData;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoWithContextData;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoWithContextModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.WatchEndpoint;
 import app.morphe.extension.youtube.patches.utils.Elements;
 import app.morphe.extension.youtube.patches.utils.requests.ChannelIdRequest;
 import app.morphe.extension.youtube.settings.Settings;
@@ -65,18 +71,20 @@ public final class OpenChannelOfLiveAvatarPatch {
      */
     private static final char LIVE_AVATAR_LABEL_MARKER = '\u180E';
     /**
-     * Templates of the feed videos (the cards and the classic layout) and of the channel bar of the watch page:
-     * beside the buttons of the action bar (also compactify_video_action_bar.e) or in its own row.
+     * Templates of the feed videos (the cards and the classic layout), of the channel bar of the watch page:
+     * beside the buttons of the action bar (also compactify_video_action_bar.e) or in its own row,
+     * and of the channel bar of the Shorts player: in the overlay, or in its own element on older app versions.
      */
     private static final ByteTrieSearch liveAvatarTemplateSearch = new ByteTrieSearch(
             ByteTrieSearch.convertStringsToBytes("lockup.e", "video_lockup_with_attachment.e",
-                    "video_action_bar.e", "compact_channel_bar.e"));
+                    "video_action_bar.e", "compact_channel_bar.e",
+                    "reel_player_overlay.e", "reel_metapanel.e"));
     private static volatile ChannelIdRequest channelIdRequest;
 
     /**
      * Injection point.
      * <p>
-     * The live ring of the avatar of the feed videos and of the channel bar of the watch page
+     * The live ring of the avatar of the feed videos and of the channel bar of the watch page and the Shorts player
      * opens the live video or the live tab of the channel.
      * The live tab is changed to the home of the channel. The label of the live ring that opens the live video
      * ends with the marker and its command is marked, so a tap on it is told apart from the other views
@@ -121,6 +129,24 @@ public final class OpenChannelOfLiveAvatarPatch {
                 }
                 markedModel = model.toBuilder().setLockupModel(card.toBuilder()
                         .setViewModel(card.getViewModel().toBuilder().setVideoActionBarViewModel(markedActionBar)));
+            }
+
+            // Channel bar of the Shorts player.
+            LockupViewModelHolder cardViewModel = card.getViewModel();
+            ReelPlayerOverlayViewModel shortsOverlay = cardViewModel.getReelPlayerOverlayViewModel();
+            ReelMetapanelViewModel overlayMetapanel = markMetapanel(
+                    shortsOverlay.getMetapanel().getReelMetapanelViewModel());
+            if (overlayMetapanel != null) {
+                markedModel = model.toBuilder().setLockupModel(card.toBuilder()
+                        .setViewModel(cardViewModel.toBuilder()
+                                .setReelPlayerOverlayViewModel(shortsOverlay.toBuilder()
+                                        .setMetapanel(shortsOverlay.getMetapanel().toBuilder()
+                                                .setReelMetapanelViewModel(overlayMetapanel)))));
+            }
+            ReelMetapanelViewModel metapanel = markMetapanel(cardViewModel.getReelMetapanelViewModel());
+            if (metapanel != null) {
+                markedModel = model.toBuilder().setLockupModel(card.toBuilder()
+                        .setViewModel(cardViewModel.toBuilder().setReelMetapanelViewModel(metapanel)));
             }
 
             // Action bar of the large screens.
@@ -255,6 +281,25 @@ public final class OpenChannelOfLiveAvatarPatch {
     }
 
     /**
+     * @return The texts over a Short with the avatar of {@link #markLiveAvatar(LockupImage)},
+     * or null if none is the channel bar of a live channel.
+     */
+    @Nullable
+    private static ReelMetapanelViewModel markMetapanel(ReelMetapanelViewModel metapanel)
+            throws InvalidProtocolBufferException {
+        for (int i = 0, count = metapanel.getMetadataItemsCount(); i < count; i++) {
+            ReelMetapanelItem item = metapanel.getMetadataItems(i);
+            ReelChannelBarViewModel channelBar = item.getReelChannelBarViewModel();
+            LockupImage avatar = markLiveAvatar(channelBar.getAvatar());
+            if (avatar != null) {
+                return metapanel.toBuilder().setMetadataItems(i, item.toBuilder()
+                        .setReelChannelBarViewModel(channelBar.toBuilder().setAvatar(avatar))).build();
+            }
+        }
+        return null;
+    }
+
+    /**
      * @return The command that opens the home of the channel instead of the tab of the params, such as the live tab.
      */
     private static ByteString openChannelHome(InnertubeCommandHolder onTap) {
@@ -265,11 +310,19 @@ public final class OpenChannelOfLiveAvatarPatch {
     }
 
     /**
+     * A live video for the Shorts player is changed to a video of the regular player, which is never opened:
+     * only the regular player gets the mark of the command, and the live ring of the Shorts player has no label.
+     *
      * @return The command of the live ring that opens the live video, with the mark of {@link #onWatchCommand}.
      */
     private static ByteString markLiveAvatarCommand(InnertubeCommandHolder onTap) {
-        return onTap.toBuilder().setInnertubeCommand(onTap.getInnertubeCommand().toBuilder()
-                .setOpenChannelOfLiveAvatar(true)).build().toByteString();
+        InnertubeCommand command = onTap.getInnertubeCommand();
+        InnertubeCommand.Builder marked = command.toBuilder().setOpenChannelOfLiveAvatar(true);
+        if (command.hasReelWatchEndpoint()) {
+            marked.clearReelWatchEndpoint().setWatchEndpoint(WatchEndpoint.newBuilder()
+                    .setVideoId(command.getReelWatchEndpoint().getVideoId()));
+        }
+        return onTap.toBuilder().setInnertubeCommand(marked).build().toByteString();
     }
 
     /**
