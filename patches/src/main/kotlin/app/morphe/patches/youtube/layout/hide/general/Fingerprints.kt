@@ -1158,6 +1158,84 @@ internal object LiveChatControllerResumeFingerprint : Fingerprint(
 )
 
 /**
+ * Pauses a started live chat. The responses of a paused live chat are dropped.
+ */
+internal object LiveChatControllerPauseFingerprint : Fingerprint(
+    classFingerprint = LiveChatControllerStartFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL, AccessFlags.DECLARED_SYNCHRONIZED),
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET, definingClass = "this", type = "I"),
+        // The state of a started chat.
+        literal(1, location = MatchAfterImmediately()),
+        // The state of a paused chat.
+        literal(2, location = MatchAfterWithin(5)),
+        fieldAccess(opcode = Opcode.IPUT, definingClass = "this", type = "I", location = MatchAfterImmediately())
+    )
+)
+
+/**
+ * Stops the live chat and clears its messages.
+ */
+internal object LiveChatControllerStopFingerprint : Fingerprint(
+    classFingerprint = LiveChatControllerStartFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("Z"),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = "this", type = "Ljava/util/List;"),
+        fieldAccess(opcode = Opcode.IPUT, definingClass = "this", type = "I")
+    )
+)
+
+/**
+ * Shows the messages of a response that was not dropped.
+ */
+internal object LiveChatControllerResponseFingerprint : Fingerprint(
+    classFingerprint = LiveChatControllerStartFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("L"),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = "this", type = "Ljava/util/List;")
+    )
+)
+
+/**
+ * Shows an error message with a retry button in the live chat.
+ */
+internal object LiveChatControllerErrorFingerprint : Fingerprint(
+    classFingerprint = LiveChatControllerStartFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("Ljava/lang/CharSequence;", "Ljava/lang/Runnable;")
+)
+
+/**
+ * Starts the live chat when its panel is shown, unless the panel already shows the same chat and
+ * the live chat controller is not stopped, which the last match checks.
+ */
+internal fun liveChatPanelStartFingerprint(controllerType: String) = Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("L"),
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf("Ljava/lang/Object;", "Ljava/lang/Object;"),
+            returnType = "Z"
+        ),
+        methodCall(
+            definingClass = controllerType,
+            parameters = listOf(),
+            returnType = "Z",
+            location = MatchAfterWithin(5)
+        )
+    )
+)
+
+/**
  * 21.46+ Shows the live chat gift button as an overlay above a placeholder in the chat input bar.
  */
 internal object LiveChatJewelsButtonOverlayFeatureFlagFingerprint : Fingerprint(

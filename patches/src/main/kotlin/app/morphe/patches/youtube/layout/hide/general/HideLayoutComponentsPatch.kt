@@ -1922,6 +1922,42 @@ val hideLayoutComponentsPatch = patch(
                         nop
                     """
                 )
+
+                // The chat can also be paused while its panel is not shown, such as in landscape. The app
+                // does not start a chat again that is not stopped, and only resumes it if the panel was
+                // already shown. Resume it when the panel is shown. This does nothing if it is not paused.
+                liveChatPanelStartFingerprint(it.classDef.type).let { panel ->
+                    val isNotStopped = panel.instructionMatches.last()
+                    panel.method.addInstruction(
+                        isNotStopped.index,
+                        "invoke-virtual { v${isNotStopped.getInstruction<FiveRegisterInstruction>().registerC} }, " +
+                                resume.method
+                    )
+                }
+
+                // Log the steps of the live chat, to find why it is blank.
+                val stateField = resume.instructionMatches.first().fieldReference
+                mapOf(
+                    "start" to LiveChatControllerStartFingerprint,
+                    "request" to it,
+                    "response" to LiveChatControllerResponseFingerprint,
+                    "pause" to LiveChatControllerPauseFingerprint,
+                    "resume" to resume,
+                    "stop" to LiveChatControllerStopFingerprint,
+                    "error" to LiveChatControllerErrorFingerprint
+                ).forEach { (event, fingerprint) ->
+                    fingerprint.method.addInstructions(
+                        0,
+                        """
+                            move-object/from16 t0, p0
+                            iget t1, t0, $stateField
+                            iget-boolean t2, t0, $awaitsFirstResponseField
+                            iget-object t3, t0, $controllerField
+                            const-string t0, "$event"
+                            invoke-static { t0, t1, t2, t3 }, $COMMENTS_FILTER->logLiveChat(Ljava/lang/String;IZLjava/lang/Object;)V
+                        """
+                    )
+                }
             }
         }
 
