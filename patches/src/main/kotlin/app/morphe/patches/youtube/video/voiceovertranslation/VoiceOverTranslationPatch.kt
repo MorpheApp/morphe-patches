@@ -76,6 +76,8 @@ val voiceOverTranslationPatch = patch(
                         tag = "app.morphe.extension.youtube.settings.preference.VoiceOverTranslationMyMemoryInfoPreference",
                         selectable = true),
                     TextPreference("morphe_vot_mymemory_email"),
+                    ListPreference("morphe_vot_yandex_server"),
+                    TextPreference("morphe_vot_yandex_custom_server"),
                     NonInteractivePreference("morphe_vot_yandex_account",
                         summaryKey = null,
                         tag = "app.morphe.extension.youtube.settings.preference.VoiceOverTranslationYandexAccountPreference",

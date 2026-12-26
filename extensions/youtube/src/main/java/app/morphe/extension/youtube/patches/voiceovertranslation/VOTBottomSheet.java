@@ -51,6 +51,7 @@ import app.morphe.extension.shared.ui.SheetBottomDialog;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PipDismissHelper;
 import app.morphe.extension.youtube.yandex.YandexAccount;
+import app.morphe.extension.youtube.yandex.YandexServer;
 import app.morphe.extension.youtube.yandex.YandexSignIn;
 import app.morphe.extension.youtube.yandex.YandexVoice;
 
@@ -386,6 +387,7 @@ public final class VOTBottomSheet {
         if (selectedValue == null) selectedValue = TTS_ENGINE_SYSTEM;
 
         for (YandexVoice voice : YandexVoice.values()) {
+            if (voice == YandexVoice.LIVE && YandexServer.selected().isPublicProxy()) continue;
             if (voice.speaks(lang)) addYandexVoiceRow(context, listLayout, voice, pickerDialog);
         }
         if (YandexVoiceOver.isSelected()) {

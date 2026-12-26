@@ -13,11 +13,14 @@ import androidx.annotation.Nullable;
 import com.google.protobuf.ByteString;
 import com.google.protobuf.MessageLite;
 
+import org.json.JSONObject;
+
 import java.io.IOException;
 import java.net.HttpURLConnection;
 import java.nio.charset.StandardCharsets;
 import java.security.GeneralSecurityException;
 import java.security.SecureRandom;
+import java.util.Base64;
 import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -49,7 +52,6 @@ final class YandexTranslationClient {
 
     static final int MAX_AUDIO_PART_BYTES = 5_295_308;
 
-    private static final String API_URL = "https://api.browser.yandex.ru";
     private static final String SESSION_PATH = "/session/create";
     private static final String STATE_PATH = "/video-translation/cache";
     private static final String TRANSLATE_PATH = "/video-translation/translate";
@@ -63,6 +65,14 @@ final class YandexTranslationClient {
     private static final int PROTOCOL_VERSION = 2;
     private static final int AUDIO_FORMAT_VERSION = 1;
 
+    /**
+     * The proxy servers send these headers to Yandex, and not the headers of the request.
+     */
+    private static final String PROXY_HEADERS = "X-VOT-Headers";
+    /**
+     * Has the reason if a proxy server fails.
+     */
+    private static final String PROXY_STATUS_HEADER = "X-Yandex-Status";
     private static final String PROTOBUF_TYPE = "application/x-protobuf";
     private static final String SIGNATURE_ALGORITHM = "HmacSHA256";
     private static final int DEVICE_ID_BYTES = 16;
@@ -74,8 +84,8 @@ final class YandexTranslationClient {
     static final class ServerException extends IOException {
         final int statusCode;
 
-        ServerException(String path, int statusCode) {
-            super("HTTP " + statusCode + " of " + path);
+        ServerException(String path, int statusCode, @Nullable String proxyStatus) {
+            super("HTTP " + statusCode + " of " + path + (proxyStatus == null ? "" : " " + proxyStatus));
             this.statusCode = statusCode;
         }
     }
@@ -127,7 +137,7 @@ final class YandexTranslationClient {
         }
     }
 
-    private record Session(String deviceId, String secretKey, long expiresAtNanos) {
+    private record Session(String apiUrl, String deviceId, String secretKey, long expiresAtNanos) {
         boolean isExpired() {
             return System.nanoTime() - expiresAtNanos >= 0;
         }
@@ -210,9 +220,13 @@ final class YandexTranslationClient {
 
     private static byte[] sendSigned(String method, String path, MessageLite message,
                                      @Nullable String accountToken) throws IOException {
+        YandexServer server = YandexServer.selected();
+        if (accountToken != null && server.isPublicProxy()) {
+            throw new IOException("The server was changed to: " + server);
+        }
         byte[] body = message.toByteArray();
         try {
-            return send(method, path, body, signedHeaders(getSession(), path, body, accountToken));
+            return send(server, method, path, body, signedHeaders(getSession(server), path, body, accountToken));
         } catch (ServerException ex) {
             if (ex.statusCode != HttpURLConnection.HTTP_FORBIDDEN
                     && ex.statusCode != HttpURLConnection.HTTP_UNAUTHORIZED) {
@@ -221,7 +235,7 @@ final class YandexTranslationClient {
             // The server can forget a session before it expires.
             Logger.printDebug(() -> "Replacing the Yandex session", ex);
             forgetSession();
-            return send(method, path, body, signedHeaders(getSession(), path, body, accountToken));
+            return send(server, method, path, body, signedHeaders(getSession(server), path, body, accountToken));
         }
     }
 
@@ -238,9 +252,11 @@ final class YandexTranslationClient {
         return headers;
     }
 
-    private static Session getSession() throws IOException {
+    private static Session getSession(YandexServer server) throws IOException {
+        String apiUrl = server.apiUrl();
         synchronized (sessionLock) {
-            if (session == null || session.isExpired()) {
+            // A session is not shared with another server, so its owner cannot connect the requests.
+            if (session == null || session.isExpired() || !session.apiUrl.equals(apiUrl)) {
                 byte[] id = new byte[DEVICE_ID_BYTES];
                 new SecureRandom().nextBytes(id);
                 String deviceId = HashUtils.toHex(id).toUpperCase(Locale.ROOT);
@@ -250,9 +266,9 @@ final class YandexTranslationClient {
                         .setService(SERVICE)
                         .build().toByteArray();
                 SessionResponse response = SessionResponse.parseFrom(
-                        send("POST", SESSION_PATH, body, Map.of("Vtrans-Signature", sign(body))));
+                        send(server, "POST", SESSION_PATH, body, Map.of("Vtrans-Signature", sign(body))));
                 final int lifetime = Math.max(0, response.getLifetimeSeconds() - SESSION_MARGIN_SECONDS);
-                session = new Session(deviceId, response.getSecretKey(),
+                session = new Session(apiUrl, deviceId, response.getSecretKey(),
                         System.nanoTime() + TimeUnit.SECONDS.toNanos(lifetime));
             }
             return session;
@@ -265,30 +281,43 @@ final class YandexTranslationClient {
         }
     }
 
-    private static byte[] send(String method, String path, byte[] body,
+    private static byte[] send(YandexServer server, String method, String path, byte[] body,
                                Map<String, String> headers) throws IOException {
         Utils.verifyOffMainThread();
-        HttpURLConnection connection = Requester.openConnection(API_URL + path);
+        Map<String, String> yandexHeaders = new LinkedHashMap<>();
+        yandexHeaders.put("User-Agent", BROWSER_USER_AGENT);
+        yandexHeaders.put("Accept", PROTOBUF_TYPE);
+        yandexHeaders.put("Content-Type", PROTOBUF_TYPE);
+        yandexHeaders.putAll(headers);
+
+        HttpURLConnection connection = Requester.openConnection(server.apiUrl() + path);
         try {
             connection.setRequestMethod(method);
             connection.setConnectTimeout(CONNECT_TIMEOUT_MILLISECONDS);
             connection.setReadTimeout(READ_TIMEOUT_MILLISECONDS);
             connection.setInstanceFollowRedirects(false);
-            connection.setRequestProperty("User-Agent", BROWSER_USER_AGENT);
-            connection.setRequestProperty("Accept", PROTOBUF_TYPE);
-            connection.setRequestProperty("Content-Type", PROTOBUF_TYPE);
-            Requester.setHeaders(connection, headers);
+            if (server == YandexServer.DIRECT) {
+                Requester.setHeaders(connection, yandexHeaders);
+            } else {
+                connection.setRequestProperty("Content-Type", PROTOBUF_TYPE);
+                connection.setRequestProperty(PROXY_HEADERS, encodeProxyHeaders(yandexHeaders));
+            }
             connection.setDoOutput(true);
             Requester.writeBody(connection, body);
 
             final int statusCode = connection.getResponseCode();
             if (statusCode != Requester.HTTP_STATUS_CODE_SUCCESS) {
-                throw new ServerException(path, statusCode);
+                throw new ServerException(path, statusCode, connection.getHeaderField(PROXY_STATUS_HEADER));
             }
             return Requester.parseBytes(connection);
         } finally {
             connection.disconnect();
         }
+    }
+
+    static String encodeProxyHeaders(Map<String, String> headers) {
+        return Base64.getEncoder().encodeToString(
+                new JSONObject(headers).toString().getBytes(StandardCharsets.UTF_8));
     }
 
     static String sign(byte[] data) {

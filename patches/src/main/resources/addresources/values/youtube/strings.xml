@@ -3136,8 +3136,10 @@ Tap here to open OpenRouter.ai"</string>
     <!-- Translation provider while a Yandex voice is selected. The placeholder is the provider used until the voice is ready, such as Google Translate. -->
     <string name="morphe_vot_yandex_and_fallback">Yandex, then %s</string>
     <string name="morphe_vot_yandex_checking">Looking for a translation</string>
+    <string name="morphe_vot_yandex_custom_server_title">Custom Yandex proxy server</string>
+    <string name="morphe_vot_yandex_custom_server_summary">Address of a server that runs vot-worker, such as vot.example.com</string>
     <string name="morphe_vot_yandex_downloading">Downloading the audio of the video</string>
-    <string name="morphe_vot_yandex_failed_connection">Yandex is not available. A VPN or proxy may be needed in your network</string>
+    <string name="morphe_vot_yandex_failed_connection">Yandex is not available. A VPN may be needed in your network, or a proxy server in the settings</string>
     <string name="morphe_vot_yandex_failed_no_speech">Yandex found no speech in this video</string>
     <string name="morphe_vot_yandex_failed_private_video">Private videos are not sent to Yandex</string>
     <string name="morphe_vot_yandex_failed_same_language">This video is already in the selected language</string>
@@ -3154,6 +3156,15 @@ Yandex receives the link and the title of each video you translate, and your IP 
     <string name="morphe_vot_yandex_ready">Translation is ready</string>
     <string name="morphe_vot_yandex_remaining">About %s seconds left</string>
     <string name="morphe_vot_yandex_retry">Retry</string>
+    <string name="morphe_vot_yandex_server_title">Yandex proxy server</string>
+    <string name="morphe_vot_yandex_server_direct">Direct connection</string>
+    <string name="morphe_vot_yandex_server_toil_dump" translatable="false">vot-new.toil-dump.workers.dev</string>
+    <string name="morphe_vot_yandex_server_user_dialog_message">"A proxy server helps if Yandex is blocked in your network. The listed servers are run by volunteers, not by Yandex or Morphe, and can stop working at any time.
+
+The owner of the server can see your IP address, the videos you translate, and the audio sent to Yandex.
+
+The live voice only works directly or with a custom server, which also receives the access to your Yandex account"</string>
+    <string name="morphe_vot_yandex_server_vtrans" translatable="false">vot-worker.vtrans.eu.cc</string>
     <string name="morphe_vot_yandex_sign_in_again">Sign in to Yandex again to use the live voice</string>
     <string name="morphe_vot_yandex_sign_in_failed">Could not sign in to Yandex</string>
     <string name="morphe_vot_yandex_translating">Yandex is translating</string>

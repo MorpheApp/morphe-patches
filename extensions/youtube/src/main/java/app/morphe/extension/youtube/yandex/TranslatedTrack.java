@@ -60,8 +60,11 @@ public final class TranslatedTrack extends MediaDataSource {
 
     /**
      * Blocks the calling thread.
+     *
+     * @param yandexUrl Url as Yandex gives it, also if a proxy server is used.
      */
-    static TranslatedTrack open(String url, boolean complete) throws IOException {
+    static TranslatedTrack open(String yandexUrl, boolean complete) throws IOException {
+        String url = YandexServer.selected().audioUrl(yandexUrl);
         HttpURLConnection connection = openRange(url, 0, Mp3Layout.HEAD_BYTES);
         try {
             byte[] head = Requester.parseBytes(connection);

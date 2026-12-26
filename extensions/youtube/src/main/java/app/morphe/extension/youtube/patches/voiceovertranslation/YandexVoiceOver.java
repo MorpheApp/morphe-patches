@@ -22,6 +22,7 @@ import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.VideoState;
 import app.morphe.extension.youtube.yandex.TranslatedTrack;
+import app.morphe.extension.youtube.yandex.YandexServer;
 import app.morphe.extension.youtube.yandex.YandexTranslationJob;
 import app.morphe.extension.youtube.yandex.YandexTranslationJob.Failure;
 import app.morphe.extension.youtube.yandex.YandexTranslationJob.Step;
@@ -121,12 +122,14 @@ final class YandexVoiceOver {
     }
 
     /**
-     * @return The selected voice, or the regular voice if the live voice does not speak the language.
+     * @return The selected voice, or the regular voice if the live voice does not speak the language,
+     * or if the server must not receive the account that the live voice requires.
      */
     static YandexVoice resolveVoice() {
         String language = VoiceCatalog.getIso639(VoiceOverTranslationPatch.resolveTargetLang());
         YandexVoice voice = Settings.VOT_YANDEX_VOICE.get();
-        if (voice == YandexVoice.LIVE && !voice.speaks(language)) {
+        if (voice == YandexVoice.LIVE
+                && (!voice.speaks(language) || YandexServer.selected().isPublicProxy())) {
             voice = YandexVoice.REGULAR;
         }
         return voice.speaks(language) ? voice : YandexVoice.OFF;
