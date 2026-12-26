@@ -124,6 +124,10 @@ public class VoiceOverTranslationPatch {
     }
     private static String currentVideoId = "";
     private static boolean isLoading;
+    /** If the transcript that is loading is no longer needed. */
+    private static boolean loadingCanceled;
+    /** If a transcript must be loaded after the canceled one, since only one can be translated at a time. */
+    private static boolean loadAgain;
     private static boolean sessionEnabled = Settings.VOT_SESSION_ENABLED.get();
     private static boolean wasExplicitSeek;
     private static volatile boolean httpErrorDialogShownThisVideo;
@@ -148,6 +152,7 @@ public class VoiceOverTranslationPatch {
                 Logger.printDebug(() -> "Stopping TTS for player type: " + playerType);
                 stopTts();
                 if (playerType == PlayerType.NONE) {
+                    cancelTranscript();
                     YandexVoiceOver.close();
                     currentVideoId = "";
                     segments = new ArrayList<>();
@@ -193,7 +198,7 @@ public class VoiceOverTranslationPatch {
         if (videoId.equals(currentVideoId)) return;
 
         Logger.printDebug(() -> "preloadTranslations newVideoLoaded");
-        TranscriptTranslator.requestAbort();
+        cancelTranscript();
         YandexVoiceOver.close();
         stopTts();
         currentVideoId = videoId;
@@ -371,12 +376,9 @@ public class VoiceOverTranslationPatch {
         }
         sessionEnabled = true;
         Settings.VOT_SESSION_ENABLED.save(true);
-        if (!currentVideoId.isEmpty()) {
-            if (YandexVoiceOver.isSelected()) {
-                if (!YandexVoiceOver.resume(currentVideoId)) startVoice(currentVideoId);
-            } else if (segments.isEmpty() && !isLoading) {
-                loadTranscript(currentVideoId);
-            }
+        if (!currentVideoId.isEmpty() && !YandexVoiceOver.resume(currentVideoId)
+                && (YandexVoiceOver.isSelected() || segments.isEmpty())) {
+            startVoice(currentVideoId);
         }
         notifyStateChanged();
     }
@@ -400,7 +402,8 @@ public class VoiceOverTranslationPatch {
     /** Stops the text-to-speech voices and their downloads. */
     static void releaseTextToSpeech() {
         Utils.verifyOnMainThread();
-        TranscriptTranslator.requestAbort();
+        cancelTranscript();
+        segments = new ArrayList<>();
         TTSPrefetcher.clear();
         stopTts();
     }
@@ -448,15 +451,19 @@ public class VoiceOverTranslationPatch {
         stopTts();
         segments = new ArrayList<>();
         lastSpokenIndex = -1;
-        // Without this, in-flight onUpdate callbacks for the old language would restore
-        // stale segments after we cleared them.
-        TranscriptTranslator.requestAbort();
+        cancelTranscript();
         YandexVoiceOver.close();
-        if (YandexVoiceOver.isSelected()) {
-            if (sessionEnabled) startVoice(currentVideoId);
-        } else if (!isLoading) {
-            loadTranscript(currentVideoId);
-        }
+        // Otherwise it is loaded when the user turns the voice on.
+        if (sessionEnabled) startVoice(currentVideoId);
+    }
+
+    /**
+     * Without this, in-flight onUpdate callbacks of the old transcript would restore stale segments.
+     */
+    private static void cancelTranscript() {
+        TranscriptTranslator.requestAbort();
+        loadingCanceled = true;
+        loadAgain = false;
     }
 
     /**
@@ -479,21 +486,23 @@ public class VoiceOverTranslationPatch {
     private static void loadTranscript(String videoId) {
         Logger.printDebug(() -> "loadTranscript: " + videoId);
         Utils.verifyOnMainThread();
-        if (isLoading) return;
+        if (isLoading) {
+            loadAgain = loadingCanceled;
+            return;
+        }
         isLoading = true;
-        String loadLang = resolveTargetLang();
-        String loadService = Settings.VOT_TRANSLATION_SERVICE.get();
+        loadingCanceled = false;
 
         Utils.runOnBackgroundThread(() -> {
             try {
                 // Later translation batches arrive asynchronously; swap the list in only
-                // while the same video is still playing. Timings and size are identical
+                // while the transcript is still needed. Timings and size are identical
                 // across updates, so lastSpokenIndex stays valid.
                 List<TranscriptSegment> fetched = TranscriptFetcher.fetch(
                         videoId,
                         updated -> {
                             Utils.verifyOnMainThread();
-                            if (videoId.equals(currentVideoId) && loadLang.equals(resolveTargetLang())) {
+                            if (!loadingCanceled) {
                                 // If the segment we last started speaking had its text replaced
                                 // by a freshly-arrived translation, stop and let videoTimeChanged
                                 // re-speak it with the translated text on the next tick.
@@ -508,12 +517,11 @@ public class VoiceOverTranslationPatch {
                         },
                         () -> {
                             Utils.verifyOnMainThread();
-                            return !videoId.equals(currentVideoId)
-                                    || VideoState.getCurrent() == VideoState.ENDED;
+                            return loadingCanceled || VideoState.getCurrent() == VideoState.ENDED;
                         });
 
                 Utils.runOnMainThread(() -> {
-                    if (videoId.equals(currentVideoId) && loadLang.equals(resolveTargetLang())) {
+                    if (!loadingCanceled) {
                         // With sequential batch execution, cancelCheck.get() ensures every
                         // onUpdate fires before translate() returns, so segments is already
                         // fully translated by the time we arrive here. Only fall back to the
@@ -522,7 +530,7 @@ public class VoiceOverTranslationPatch {
                         if (segments.isEmpty()) segments = fetched;
                         TTSPrefetcher.updateVideo(videoId, segments);
                         Logger.printDebug(() -> "Loaded: " + fetched.size() + " segments for :" + videoId);
-                        if (fetched.isEmpty() && sessionEnabled) {
+                        if (fetched.isEmpty() && sessionEnabled && !YandexVoiceOver.isWorking()) {
                             Utils.showSnackbarLong(str("morphe_vot_no_captions"));
                         }
                         notifyStateChanged();
@@ -533,11 +541,8 @@ public class VoiceOverTranslationPatch {
             } finally {
                 Utils.runOnMainThread(() -> {
                     isLoading = false;
-                    // Restart if the video, language, or translation provider changed while this fetch was in flight.
-                    if (!currentVideoId.isEmpty() && Settings.VOT_ENABLED.get()
-                            && (!currentVideoId.equals(videoId)
-                            || !loadLang.equals(resolveTargetLang())
-                            || !loadService.equals(Settings.VOT_TRANSLATION_SERVICE.get()))) {
+                    if (loadAgain) {
+                        loadAgain = false;
                         loadTranscript(currentVideoId);
                     }
                 });
@@ -876,8 +881,12 @@ public class VoiceOverTranslationPatch {
 
     static void notifyVoiceUnavailable(String voiceId) {
         VoiceCatalog.setNotResponding(voiceId);
-        Utils.showSnackbarLong(str("morphe_vot_voice_unavailable", VoiceCatalog.getDisplayName(voiceId),
-                VoiceCatalog.getDisplayName(resolveVoice(resolveTargetLang()))));
+        Utils.runOnMainThread(() -> {
+            // The last request can fail after the voice was replaced by Yandex.
+            if (YandexVoiceOver.isUsed()) return;
+            Utils.showSnackbarLong(str("morphe_vot_voice_unavailable", VoiceCatalog.getDisplayName(voiceId),
+                    VoiceCatalog.getDisplayName(resolveVoice(resolveTargetLang()))));
+        });
     }
 
     static void notifyHttpError(int statusCode) {

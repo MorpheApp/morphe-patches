@@ -48,6 +48,12 @@ public final class YandexTranslationJob {
     private static final long UPLOAD_RETRY_MILLISECONDS = 2_000;
     private static final int MAX_CONNECTION_FAILURES = 4;
 
+    /**
+     * The urls of tracks work for two hours.
+     */
+    private static final long TRACK_URL_LIFETIME_NANOS = TimeUnit.MINUTES.toNanos(110);
+    private static final int MAX_REMEMBERED_TRANSLATIONS = 50;
+
     private static final String LANGUAGE_AUTO = "auto";
     /**
      * Yandex has to recognize any other language.
@@ -103,21 +109,14 @@ public final class YandexTranslationJob {
         final Failure failure;
 
         FailedException(Failure failure, String message) {
-            super(message);
+            this(failure, message, null);
+        }
+
+        FailedException(Failure failure, String message, @Nullable Throwable cause) {
+            super(message, cause);
             this.failure = failure;
         }
     }
-
-    /**
-     * Videos whose audio the server has or is receiving.
-     */
-    private static final Map<String, Boolean> uploadedVideos = Collections.synchronizedMap(
-            Utils.createSizeRestrictedMap(50));
-
-    /**
-     * The urls of tracks work for two hours.
-     */
-    private static final long TRACK_URL_LIFETIME_NANOS = TimeUnit.MINUTES.toNanos(110);
 
     private record FinishedTrack(String url, long createdNanos) {
         boolean isExpired() {
@@ -125,8 +124,14 @@ public final class YandexTranslationJob {
         }
     }
 
+    /**
+     * The keys of the translations whose audio the server has or is receiving, see {@link #translationKey}.
+     */
+    private static final Set<String> uploadedAudio = Collections.synchronizedSet(Collections.newSetFromMap(
+            Utils.createSizeRestrictedMap(MAX_REMEMBERED_TRANSLATIONS)));
+
     private static final Map<String, FinishedTrack> finishedTracks = Collections.synchronizedMap(
-            Utils.createSizeRestrictedMap(50));
+            Utils.createSizeRestrictedMap(MAX_REMEMBERED_TRANSLATIONS));
 
     private final Video video;
     private final String targetLanguage;
@@ -243,9 +248,7 @@ public final class YandexTranslationJob {
             Logger.printException(() -> "Yandex translation failure", ex);
             report(() -> listener.onFailure(Failure.TRANSLATION));
         } finally {
-            if (sourceAudio != null) {
-                SourceAudio.delete(sourceAudio);
-            }
+            Utils.deleteQuietly(sourceAudio);
         }
     }
 
@@ -280,6 +283,7 @@ public final class YandexTranslationJob {
     }
 
     private void translate(String sourceLanguage, YandexVoice voice) throws IOException, FailedException {
+        String key = translationKey(voice);
         final boolean live = voice == YandexVoice.LIVE;
         String token = live ? YandexAccount.getToken() : null;
         if (live && token == null) {
@@ -293,8 +297,8 @@ public final class YandexTranslationJob {
         if (availability == Availability.FAILED) {
             throw new FailedException(Failure.TRANSLATION, "The server failed to translate the video before");
         }
-        if (availability == Availability.NOT_TRANSLATED) {
-            prepareSourceAudio();
+        if (availability == Availability.NOT_TRANSLATED && !uploadedAudio.contains(key)) {
+            getSourceAudio();
         }
 
         final long deadline = System.nanoTime() + MAX_WAIT_NANOS;
@@ -323,11 +327,10 @@ public final class YandexTranslationJob {
                         waitSeconds(pollSeconds(translation.remainingSeconds()));
                     }
                     case AUDIO_REQUIRED -> {
-                        if (uploadedVideos.containsKey(video.id())) {
+                        if (uploadedAudio.contains(key)) {
                             waitSeconds(MIN_POLL_SECONDS);
                         } else {
-                            prepareSourceAudio();
-                            upload(translation.id());
+                            upload(translation.id(), key, getSourceAudio());
                         }
                     }
                     case SIGN_IN_REQUIRED -> {
@@ -337,8 +340,10 @@ public final class YandexTranslationJob {
                             YandexTranslationClient.forgetSession();
                             continue;
                         }
-                        YandexAccount.signOut();
-                        throw new FailedException(Failure.SIGN_IN, "Token was not accepted");
+                        if (live) {
+                            YandexAccount.signOut();
+                        }
+                        throw new FailedException(Failure.SIGN_IN, "The server requires another sign in");
                     }
                     case FAILED -> throw new FailedException(
                             failureOf(translation.message()), translation.message());
@@ -351,6 +356,7 @@ public final class YandexTranslationJob {
                 if (++connectionFailures == MAX_CONNECTION_FAILURES) {
                     throw ex;
                 }
+                Logger.printInfo(() -> "Asking for the translation again: " + video.id(), ex);
                 waitSeconds(MIN_POLL_SECONDS * connectionFailures);
             }
         }
@@ -370,17 +376,18 @@ public final class YandexTranslationJob {
     private void openTrack(Translation translation, boolean complete, YandexVoice voice) throws IOException {
         TranslatedTrack track = TranslatedTrack.open(translation.audioUrl(), complete);
         if (complete) {
-            finishedTracks.put(trackKey(voice), new FinishedTrack(translation.audioUrl(), System.nanoTime()));
+            finishedTracks.put(translationKey(voice), new FinishedTrack(translation.audioUrl(), System.nanoTime()));
         }
         report(() -> listener.onTrack(track, voice));
     }
 
-    private String trackKey(YandexVoice voice) {
+    private String translationKey(YandexVoice voice) {
         return video.id() + " " + targetLanguage + " " + voice;
     }
 
     private boolean openFinishedTrack() {
-        FinishedTrack finished = finishedTracks.get(trackKey(voice));
+        String key = translationKey(voice);
+        FinishedTrack finished = finishedTracks.get(key);
         if (finished == null) {
             return false;
         }
@@ -393,36 +400,41 @@ public final class YandexTranslationJob {
                 Logger.printInfo(() -> "Asking for the track again", ex);
             }
         }
-        finishedTracks.remove(trackKey(voice));
+        finishedTracks.remove(key);
         return false;
     }
 
-    private void prepareSourceAudio() throws CanceledException, FailedException {
-        if (sourceAudio != null || uploadedVideos.containsKey(video.id())) {
-            return;
+    private File getSourceAudio() throws CanceledException, FailedException {
+        if (sourceAudio != null) {
+            return sourceAudio;
         }
         reportStep(Step.DOWNLOADING, 0, 0);
         try {
+            long[] reportedPercent = {0};
             sourceAudio = SourceAudio.download(video.id(), (downloaded, total) -> {
                 checkCanceled();
-                reportStep(Step.DOWNLOADING, downloaded, total);
+                final long percent = 100 * downloaded / total;
+                if (percent != reportedPercent[0]) {
+                    reportedPercent[0] = percent;
+                    reportStep(Step.DOWNLOADING, percent, 100);
+                }
             });
+            return sourceAudio;
         } catch (CanceledException ex) {
             throw ex;
         } catch (Exception ex) {
-            Logger.printInfo(() -> "Could not download the source audio", ex);
-            throw new FailedException(Failure.SOURCE_AUDIO, "No source audio");
+            throw new FailedException(Failure.SOURCE_AUDIO, "Could not download the source audio", ex);
         }
     }
 
     /**
      * Not canceled when the user leaves the video, as the server waits for the audio.
      */
-    private void upload(String translationId) throws IOException {
+    private void upload(String translationId, String key, File audio) throws IOException {
         String fileId = UUID.randomUUID().toString();
-        uploadedVideos.put(video.id(), true);
+        uploadedAudio.add(key);
         boolean sent = false;
-        try (RandomAccessFile file = new RandomAccessFile(sourceAudio, "r")) {
+        try (RandomAccessFile file = new RandomAccessFile(audio, "r")) {
             final long length = file.length();
             final int partCount = (int) ((length + YandexTranslationClient.MAX_AUDIO_PART_BYTES - 1)
                     / YandexTranslationClient.MAX_AUDIO_PART_BYTES);
@@ -436,7 +448,7 @@ public final class YandexTranslationJob {
             sent = true;
         } finally {
             if (!sent) {
-                uploadedVideos.remove(video.id());
+                uploadedAudio.remove(key);
             }
         }
         reportStep(Step.TRANSLATING, 0, 0);

@@ -13,6 +13,8 @@ import android.os.SystemClock;
 
 import androidx.annotation.Nullable;
 
+import java.util.function.Consumer;
+
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.youtube.patches.PlayerVolumePatch;
@@ -52,6 +54,16 @@ final class YandexVoiceOver {
     private static final long MAX_WAIT_FOR_LENGTH_MILLISECONDS = 5_000;
     private static final int MAX_TRACK_ERRORS = 3;
 
+    // The part of the ring that is filled when each step begins.
+    private static final float PROGRESS_CHECKING = 0.03f;
+    private static final float PROGRESS_DOWNLOADING = 0.05f;
+    private static final float PROGRESS_UPLOADING = 0.25f;
+    /**
+     * The server takes about as long as all steps before it.
+     */
+    private static final float PROGRESS_TRANSLATING = 0.5f;
+    private static final float PROGRESS_ALMOST_READY = 0.95f;
+
     private static String videoId = "";
     @Nullable
     private static Runnable textToSpeech;
@@ -90,6 +102,10 @@ final class YandexVoiceOver {
     @Nullable
     private static Failure failure;
     private static YandexVoice trackVoice = YandexVoice.OFF;
+    private static boolean videoDucked;
+    /**
+     * If the user was told to sign in again. Shown once, and not for each video.
+     */
     private static boolean signInRequested;
 
     private YandexVoiceOver() {
@@ -119,6 +135,7 @@ final class YandexVoiceOver {
         openTime = SystemClock.elapsedRealtime();
         trackErrors = 0;
         setStep(Step.CHECKING, 0, 0);
+        setPhase(Phase.WORKING);
     }
 
     static void close() {
@@ -127,17 +144,12 @@ final class YandexVoiceOver {
             return;
         }
         cancelJob();
-        final boolean wasPlaying = currentPlayer != null;
         releasePlayers();
         videoId = "";
         textToSpeech = null;
         failure = null;
-        phase = Phase.OFF;
         suspended = false;
-        if (wasPlaying) {
-            PlayerVolumePatch.clearDuckMultiplier();
-        }
-        VoiceOverTranslationPatch.notifyStateChanged();
+        setPhase(Phase.OFF);
     }
 
     /**
@@ -149,12 +161,8 @@ final class YandexVoiceOver {
             return;
         }
         suspended = true;
-        for (TrackPlayer player : new TrackPlayer[]{currentPlayer, replacedPlayer}) {
-            if (player != null) {
-                player.pause();
-            }
-        }
-        PlayerVolumePatch.clearDuckMultiplier();
+        forEachPlayer(TrackPlayer::pause);
+        restoreVideoVolume();
         VoiceOverTranslationPatch.notifyStateChanged();
     }
 
@@ -206,17 +214,23 @@ final class YandexVoiceOver {
     }
 
     static void onVideoSeeked() {
-        if (currentPlayer != null) {
-            currentPlayer.pause();
-        }
+        forEachPlayer(TrackPlayer::pause);
     }
 
     static void updateVolume() {
         final float volume = getVolume();
-        for (TrackPlayer player : new TrackPlayer[]{currentPlayer, nextPlayer, replacedPlayer}) {
-            if (player != null) {
-                player.setVolume(volume);
-            }
+        forEachPlayer(player -> player.setVolume(volume));
+    }
+
+    private static void forEachPlayer(Consumer<TrackPlayer> action) {
+        if (currentPlayer != null) {
+            action.accept(currentPlayer);
+        }
+        if (nextPlayer != null) {
+            action.accept(nextPlayer);
+        }
+        if (replacedPlayer != null) {
+            action.accept(replacedPlayer);
         }
     }
 
@@ -228,6 +242,7 @@ final class YandexVoiceOver {
         cancelJob();
         failure = null;
         setStep(Step.CHECKING, 0, 0);
+        setPhase(Phase.WORKING);
 
         job = new YandexTranslationJob(videoId, VideoInformation.getVideoLength(), VideoInformation.getVideoTitle(),
                 VoiceCatalog.getIso639(VoiceOverTranslationPatch.resolveTargetLang()), resolveVoice(),
@@ -282,12 +297,18 @@ final class YandexVoiceOver {
             return;
         }
         failure = newFailure;
-        phase = Phase.FAILED;
+        setPhase(Phase.FAILED);
         if (newFailure != Failure.SAME_LANGUAGE) {
             startTextToSpeech();
             Utils.showSnackbarLong(getFailureText(newFailure));
         }
-        VoiceOverTranslationPatch.notifyStateChanged();
+    }
+
+    private static void setPhase(Phase newPhase) {
+        if (phase != newPhase) {
+            phase = newPhase;
+            VoiceOverTranslationPatch.notifyStateChanged();
+        }
     }
 
     private static void setStep(Step newStep, long done, long total) {
@@ -305,21 +326,15 @@ final class YandexVoiceOver {
         step = newStep;
         stepDone = done;
         stepTotal = total;
-        final boolean changed = phase != Phase.WORKING;
-        if (phase != Phase.PARTLY_READY) {
-            phase = Phase.WORKING;
-        }
-        if (changed) {
-            VoiceOverTranslationPatch.notifyStateChanged();
-        }
     }
 
     private static void prepare(TranslatedTrack track) {
         if (nextPlayer != null) {
             nextPlayer.release();
+            nextPlayer = null;
         }
         nextPrepared = false;
-        phase = track.isComplete() ? Phase.READY : Phase.PARTLY_READY;
+        setPhase(track.isComplete() ? Phase.READY : Phase.PARTLY_READY);
         if (!track.isComplete()) {
             // Speaks after the end of the track, until the rest is ready.
             startTextToSpeech();
@@ -341,10 +356,10 @@ final class YandexVoiceOver {
                 }
             });
         } catch (RuntimeException ex) {
+            // The media service of Android can refuse another player.
             Logger.printInfo(() -> "Could not create the track player", ex);
             fail(Failure.TRANSLATION);
         }
-        VoiceOverTranslationPatch.notifyStateChanged();
     }
 
     private static void onTrackError(TrackPlayer player) {
@@ -360,7 +375,6 @@ final class YandexVoiceOver {
             return;
         }
         releasePlayers();
-        PlayerVolumePatch.clearDuckMultiplier();
         if (++trackErrors == MAX_TRACK_ERRORS) {
             cancelJob();
             fail(Failure.CONNECTION);
@@ -370,15 +384,12 @@ final class YandexVoiceOver {
     }
 
     private static void releasePlayers() {
-        for (TrackPlayer player : new TrackPlayer[]{currentPlayer, nextPlayer, replacedPlayer}) {
-            if (player != null) {
-                player.release();
-            }
-        }
+        forEachPlayer(TrackPlayer::release);
         currentPlayer = null;
         nextPlayer = null;
         replacedPlayer = null;
         nextPrepared = false;
+        restoreVideoVolume();
     }
 
     private static void startTicking() {
@@ -421,10 +432,7 @@ final class YandexVoiceOver {
             return;
         }
         if (!playing) {
-            player.pause();
-            if (replacedPlayer != null) {
-                replacedPlayer.pause();
-            }
+            forEachPlayer(TrackPlayer::pause);
         } else if (moved) {
             player.follow(timeMs, VideoInformation.getPlaybackSpeed());
         }
@@ -436,14 +444,25 @@ final class YandexVoiceOver {
             }
             duckVideo();
         } else if (!playing || !player.covers(timeMs)) {
-            if (!TTSEngine.INSTANCE.isSpeaking()) {
-                PlayerVolumePatch.clearDuckMultiplier();
-            }
+            restoreVideoVolume();
         }
     }
 
     private static void duckVideo() {
+        videoDucked = true;
         PlayerVolumePatch.setDuckMultiplier(Settings.VOT_ORIGINAL_AUDIO_VOLUME.get() / 100f);
+    }
+
+    /**
+     * Only undoes {@link #duckVideo()}, as the text-to-speech voices also lower the volume.
+     */
+    private static void restoreVideoVolume() {
+        if (videoDucked) {
+            videoDucked = false;
+            if (!TTSEngine.INSTANCE.isSpeaking()) {
+                PlayerVolumePatch.clearDuckMultiplier();
+            }
+        }
     }
 
     private static boolean isSentenceSpoken(long now) {
@@ -473,6 +492,16 @@ final class YandexVoiceOver {
         return suspended ? Phase.OFF : phase;
     }
 
+    /**
+     * @return If all or the rest of the translation is still being prepared.
+     */
+    static boolean isWorking() {
+        return !suspended && (phase == Phase.WORKING || phase == Phase.PARTLY_READY);
+    }
+
+    /**
+     * @return If the voice of Yandex speaks this video.
+     */
     static boolean isUsed() {
         return currentPlayer != null && !suspended;
     }
@@ -481,25 +510,25 @@ final class YandexVoiceOver {
         return switch (phase) {
             case OFF, FAILED -> 0;
             case READY -> 1;
-            case PARTLY_READY -> 0.95f;
+            case PARTLY_READY -> PROGRESS_ALMOST_READY;
             case WORKING -> progressOf(step, stepDone, stepTotal, estimateMs,
                     estimateEndTime - SystemClock.elapsedRealtime());
         };
     }
 
-    /**
-     * The server takes about as long as all steps before it.
-     */
     static float progressOf(Step step, long done, long total, long estimateMs, long remainingMs) {
-        final float part = total > 0 ? Math.min(1, done / (float) total) : 0;
         return switch (step) {
-            case CHECKING -> 0.03f;
-            case DOWNLOADING -> 0.05f + 0.2f * part;
-            case UPLOADING -> 0.25f + 0.25f * part;
-            case TRANSLATING -> estimateMs <= 0
-                    ? 0.5f
-                    : 0.5f + 0.45f * Math.max(0, Math.min(1, 1 - remainingMs / (float) estimateMs));
+            case CHECKING -> PROGRESS_CHECKING;
+            case DOWNLOADING -> progressBetween(PROGRESS_DOWNLOADING, PROGRESS_UPLOADING, done, total);
+            case UPLOADING -> progressBetween(PROGRESS_UPLOADING, PROGRESS_TRANSLATING, done, total);
+            case TRANSLATING -> progressBetween(PROGRESS_TRANSLATING, PROGRESS_ALMOST_READY,
+                    estimateMs - remainingMs, estimateMs);
         };
+    }
+
+    private static float progressBetween(float start, float end, long done, long total) {
+        final float part = total > 0 ? Math.max(0, Math.min(1, done / (float) total)) : 0;
+        return start + (end - start) * part;
     }
 
     static String getTitle() {

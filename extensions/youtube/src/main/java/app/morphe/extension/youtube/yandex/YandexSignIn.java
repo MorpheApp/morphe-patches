@@ -11,10 +11,8 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Dialog;
 import android.content.Context;
-import android.content.Intent;
 import android.graphics.Bitmap;
 import android.net.Uri;
-import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
 import android.webkit.RenderProcessGoneDetail;
@@ -86,22 +84,16 @@ public final class YandexSignIn {
         // Sign in pages can refuse the user agent of a WebView.
         settings.setUserAgentString(ClientType.MWEB.getUserAgent());
 
-        Dialog dialog = new Dialog(context, android.R.style.Theme_DeviceDefault_NoActionBar);
-        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
-        dialog.setContentView(webView, new ViewGroup.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        Window window = dialog.getWindow();
-        if (window != null) {
-            window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
-        }
-        dialog.setOnDismissListener(d -> {
-            webView.stopLoading();
-            webView.destroy();
+        Dialog dialog = SignInWebView.createDialog(context, webView, d -> {
             YandexAccount.removeCookies();
             if (!codeReceived) {
                 onFinished.accept(false);
             }
         });
+        Window window = dialog.getWindow();
+        if (window != null) {
+            window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+        }
 
         webView.setWebViewClient(new WebViewClient() {
             @Override
@@ -113,11 +105,7 @@ public final class YandexSignIn {
                 if (SignInWebView.isAllowed(uri, SIGN_IN_HOSTS)) {
                     return false;
                 }
-                try {
-                    context.startActivity(new Intent(Intent.ACTION_VIEW, uri));
-                } catch (Exception ex) {
-                    Logger.printInfo(() -> "Could not open link", ex);
-                }
+                SignInWebView.openInBrowser(context, uri);
                 return true;
             }
 

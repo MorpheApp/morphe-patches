@@ -223,12 +223,16 @@ public final class VOTBottomSheet {
 
         TextView labelView = CustomDialog.createBoldText(context, label, 16);
         labelView.setLayoutParams(new LinearLayout.LayoutParams(
-                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
         row.addView(labelView);
 
+        // A long value wraps, and does not squeeze the label.
         TextView valueView = CustomDialog.createText(context, "", 14);
-        valueView.setLayoutParams(new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        valueView.setGravity(Gravity.END);
+        LinearLayout.LayoutParams valueParams = new LinearLayout.LayoutParams(
+                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+        valueParams.setMarginStart(Dim.dp12);
+        valueView.setLayoutParams(valueParams);
         row.addView(valueView);
 
         ImageView chevron = new ImageView(context);
@@ -381,7 +385,7 @@ public final class VOTBottomSheet {
         // With no cached/online voices, System TTS remains a usable option.
         if (selectedValue == null) selectedValue = TTS_ENGINE_SYSTEM;
 
-        for (YandexVoice voice : new YandexVoice[]{YandexVoice.REGULAR, YandexVoice.LIVE}) {
+        for (YandexVoice voice : YandexVoice.values()) {
             if (voice.speaks(lang)) addYandexVoiceRow(context, listLayout, voice, pickerDialog);
         }
         if (YandexVoiceOver.isSelected()) {

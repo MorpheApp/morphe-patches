@@ -17,8 +17,6 @@ import android.graphics.Bitmap;
 import android.net.Uri;
 import android.preference.Preference;
 import android.util.AttributeSet;
-import android.view.ViewGroup;
-import android.view.Window;
 import android.webkit.CookieManager;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebResourceRequest;
@@ -169,16 +167,10 @@ public abstract class WebsiteSignInPreference extends SelfUpdatingPreference imp
         cookieManager.setAcceptCookie(true);
         cookieManager.setAcceptThirdPartyCookies(webView, true);
 
-        Dialog dialog = new Dialog(context, android.R.style.Theme_DeviceDefault_NoActionBar);
-        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
-        dialog.setContentView(webView, new ViewGroup.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        dialog.setOnDismissListener(d -> {
+        Dialog dialog = SignInWebView.createDialog(context, webView, d -> {
             if (signInDialog == d) {
                 signInDialog = null;
             }
-            webView.stopLoading();
-            webView.destroy();
         });
 
         webView.setWebViewClient(new WebViewClient() {
@@ -216,12 +208,7 @@ public abstract class WebsiteSignInPreference extends SelfUpdatingPreference imp
                         Logger.printInfo(() -> "Could not read intent link", ex);
                     }
                 }
-                // Help, privacy and other links of the sign-in page.
-                try {
-                    context.startActivity(new Intent(Intent.ACTION_VIEW, uri));
-                } catch (Exception ex) {
-                    Logger.printInfo(() -> "Could not open link", ex);
-                }
+                SignInWebView.openInBrowser(context, uri);
                 return true;
             }
 

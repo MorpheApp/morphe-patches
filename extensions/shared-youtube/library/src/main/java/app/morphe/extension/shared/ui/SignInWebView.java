@@ -8,11 +8,20 @@
 package app.morphe.extension.shared.ui;
 
 import android.annotation.SuppressLint;
+import android.app.Dialog;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.content.Intent;
 import android.net.Uri;
+import android.view.ViewGroup;
+import android.view.Window;
 import android.webkit.CookieManager;
 import android.webkit.WebSettings;
+import android.webkit.WebView;
 
 import androidx.annotation.Nullable;
+
+import app.morphe.extension.shared.Logger;
 
 /**
  * Helpers of the WebViews that show the sign in page of a website.
@@ -35,6 +44,37 @@ public final class SignInWebView {
         settings.setAllowContentAccess(false);
         settings.setSaveFormData(false);
         settings.setSupportMultipleWindows(false);
+    }
+
+    /**
+     * @param listener Called after the WebView is destroyed.
+     * @return A fullscreen dialog with the WebView, which is not shown yet.
+     */
+    public static Dialog createDialog(Context context, WebView webView,
+                                      @Nullable DialogInterface.OnDismissListener listener) {
+        Dialog dialog = new Dialog(context, android.R.style.Theme_DeviceDefault_NoActionBar);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setContentView(webView, new ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        dialog.setOnDismissListener(d -> {
+            webView.stopLoading();
+            webView.destroy();
+            if (listener != null) {
+                listener.onDismiss(d);
+            }
+        });
+        return dialog;
+    }
+
+    /**
+     * Opens a link that is not part of the sign in, such as help or privacy.
+     */
+    public static void openInBrowser(Context context, Uri uri) {
+        try {
+            context.startActivity(new Intent(Intent.ACTION_VIEW, uri));
+        } catch (Exception ex) {
+            Logger.printInfo(() -> "Could not open link", ex);
+        }
     }
 
     /**

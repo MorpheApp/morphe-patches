@@ -8,7 +8,6 @@
 package app.morphe.extension.youtube.yandex;
 
 import android.net.Uri;
-import android.util.Base64;
 import android.webkit.CookieManager;
 
 import androidx.annotation.Nullable;
@@ -19,14 +18,13 @@ import org.json.JSONObject;
 import java.io.IOException;
 import java.net.HttpURLConnection;
 import java.nio.charset.StandardCharsets;
-import java.security.SecureRandom;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.requests.Pkce;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.requests.UrlEncoding;
 import app.morphe.extension.shared.ui.SignInWebView;
-import app.morphe.extension.shared.utils.HashUtils;
 import app.morphe.extension.youtube.settings.Settings;
 
 /**
@@ -52,12 +50,11 @@ public final class YandexAccount {
     };
 
     private static final int RANDOM_BYTES = 32;
-    private static final int BASE64_URL_FLAGS = Base64.URL_SAFE | Base64.NO_WRAP | Base64.NO_PADDING;
     private static final int TIMEOUT_MILLISECONDS = 15_000;
 
     record Attempt(String state, String verifier) {
         static Attempt create() {
-            return new Attempt(randomText(), randomText());
+            return new Attempt(Pkce.randomText(RANDOM_BYTES), Pkce.randomText(RANDOM_BYTES));
         }
 
         String pageUrl() {
@@ -67,21 +64,14 @@ public final class YandexAccount {
                     .appendQueryParameter("redirect_uri", REDIRECT_URL)
                     .appendQueryParameter("force_confirm", "1")
                     .appendQueryParameter("state", state)
-                    .appendQueryParameter("code_challenge", Base64.encodeToString(
-                            HashUtils.hash(HashUtils.SHA_256, verifier), BASE64_URL_FLAGS))
-                    .appendQueryParameter("code_challenge_method", "S256")
+                    .appendQueryParameter("code_challenge", Pkce.challenge(verifier))
+                    .appendQueryParameter("code_challenge_method", Pkce.CHALLENGE_METHOD)
                     .build()
                     .toString();
         }
     }
 
     private YandexAccount() {
-    }
-
-    private static String randomText() {
-        byte[] bytes = new byte[RANDOM_BYTES];
-        new SecureRandom().nextBytes(bytes);
-        return Base64.encodeToString(bytes, BASE64_URL_FLAGS);
     }
 
     @Nullable

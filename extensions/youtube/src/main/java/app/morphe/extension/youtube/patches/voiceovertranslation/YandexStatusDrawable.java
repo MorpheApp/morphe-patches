@@ -29,9 +29,27 @@ import app.morphe.extension.youtube.patches.GlassPlayerControlsPatch;
 public final class YandexStatusDrawable extends TranslucentDrawable {
 
     private static final int BADGE_COLOR = 0xFFFC3F1D;
-    private static final String BADGE_TEXT = "\u042F";
+    private static final String BADGE_TEXT = "Я";
+    private static final float BADGE_TEXT_SIZE_OF_RADIUS = 1.4f;
+    /**
+     * Distance of the badge from the middle of the ring, in both directions.
+     */
+    private static final float BADGE_OFFSET_OF_RADIUS = 0.7f;
     private static final int RING_TRACK_ALPHA = 70;
+    private static final int RING_ALPHA = 255;
+    private static final float RING_START_DEGREES = -90;
     private static final long UPDATE_MILLISECONDS = 500;
+
+    private static final Paint badgeCircle = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private static final Paint badgeText = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private static final Rect badgeTextBounds = new Rect();
+
+    static {
+        badgeCircle.setColor(BADGE_COLOR);
+        badgeText.setColor(Color.WHITE);
+        badgeText.setTextAlign(Paint.Align.CENTER);
+        badgeText.setTypeface(Typeface.DEFAULT_BOLD);
+    }
 
     private final Paint ring = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF circle = new RectF();
@@ -46,10 +64,7 @@ public final class YandexStatusDrawable extends TranslucentDrawable {
 
     @Override
     public void draw(@NonNull Canvas canvas) {
-        final boolean working = switch (YandexVoiceOver.getPhase()) {
-            case WORKING, PARTLY_READY -> true;
-            case OFF, READY, FAILED -> false;
-        };
+        final boolean working = YandexVoiceOver.isWorking();
         final boolean speaking = YandexVoiceOver.isUsed();
         if ((!working && !speaking) || !(getCallback() instanceof View button)) {
             return;
@@ -62,13 +77,15 @@ public final class YandexStatusDrawable extends TranslucentDrawable {
         if (working) {
             ring.setAlpha(RING_TRACK_ALPHA);
             canvas.drawCircle(centerX, centerY, radius, ring);
-            ring.setAlpha(255);
+            ring.setAlpha(RING_ALPHA);
             canvas.drawArc(centerX - radius, centerY - radius, centerX + radius, centerY + radius,
-                    -90, 360 * YandexVoiceOver.getProgress(), false, ring);
+                    RING_START_DEGREES, 360 * YandexVoiceOver.getProgress(), false, ring);
+            // The button is also drawn while it fades, and each draw would keep its own updates going.
+            unscheduleSelf(update);
             scheduleSelf(update, SystemClock.uptimeMillis() + UPDATE_MILLISECONDS);
         }
         if (speaking) {
-            final float offset = radius * 0.7f;
+            final float offset = radius * BADGE_OFFSET_OF_RADIUS;
             drawBadge(canvas, centerX + offset, centerY + offset, Dim.dp6);
         }
     }
@@ -88,16 +105,10 @@ public final class YandexStatusDrawable extends TranslucentDrawable {
     }
 
     static void drawBadge(Canvas canvas, float centerX, float centerY, float radius) {
-        Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        paint.setColor(BADGE_COLOR);
-        canvas.drawCircle(centerX, centerY, radius, paint);
+        canvas.drawCircle(centerX, centerY, radius, badgeCircle);
 
-        paint.setColor(Color.WHITE);
-        paint.setTextAlign(Paint.Align.CENTER);
-        paint.setTypeface(Typeface.DEFAULT_BOLD);
-        paint.setTextSize(radius * 1.4f);
-        Rect text = new Rect();
-        paint.getTextBounds(BADGE_TEXT, 0, BADGE_TEXT.length(), text);
-        canvas.drawText(BADGE_TEXT, centerX, centerY - text.exactCenterY(), paint);
+        badgeText.setTextSize(radius * BADGE_TEXT_SIZE_OF_RADIUS);
+        badgeText.getTextBounds(BADGE_TEXT, 0, BADGE_TEXT.length(), badgeTextBounds);
+        canvas.drawText(BADGE_TEXT, centerX, centerY - badgeTextBounds.exactCenterY(), badgeText);
     }
 }

@@ -17,6 +17,7 @@ import java.net.HttpURLConnection;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.utils.StreamUtils;
 
@@ -128,6 +129,7 @@ public final class TranslatedTrack extends MediaDataSource {
                 if (attempt == ATTEMPTS) {
                     throw ex;
                 }
+                Logger.printInfo(() -> "Downloading the page of the track again: " + pageIndex, ex);
             } finally {
                 activeConnection = null;
                 if (connection != null) {

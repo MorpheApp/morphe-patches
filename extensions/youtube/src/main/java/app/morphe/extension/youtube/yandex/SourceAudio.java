@@ -77,17 +77,11 @@ final class SourceAudio {
                 failure = ex;
             } finally {
                 if (!complete) {
-                    delete(file);
+                    Utils.deleteQuietly(file);
                 }
             }
         }
         throw failure;
-    }
-
-    static void delete(File file) {
-        if (!file.delete()) {
-            Logger.printInfo(() -> "Could not delete: " + file);
-        }
     }
 
     /**

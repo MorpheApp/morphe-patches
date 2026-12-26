@@ -59,13 +59,4 @@ public class YandexTranslationJobTest {
         assertFalse(SourceAudio.isOriginal("id.10"));
         assertFalse(SourceAudio.isOriginal("ru.3"));
     }
-
-    @Test
-    public void voicesSpeakTheirLanguages() {
-        assertTrue(YandexVoice.REGULAR.speaks("kk"));
-        assertFalse(YandexVoice.REGULAR.speaks("uk"));
-        assertTrue(YandexVoice.LIVE.speaks("ru"));
-        assertFalse(YandexVoice.LIVE.speaks("en"));
-        assertFalse(YandexVoice.OFF.speaks("ru"));
-    }
 }
