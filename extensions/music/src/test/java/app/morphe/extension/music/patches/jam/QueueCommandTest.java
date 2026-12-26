@@ -9,7 +9,9 @@ package app.morphe.extension.music.patches.jam;
 
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
@@ -18,6 +20,7 @@ import app.morphe.extension.shared.innertube.utils.ProtoWriter;
 
 public class QueueCommandTest {
     private static final int WATCH_ENDPOINT = 48687757;
+    private static final int WATCH_PLAYLIST_ENDPOINT = 52666186;
     private static final int QUEUE_EDIT_ENDPOINT = 163162354;
     private static final String VIDEO_ID = "abcdefghijk";
 
@@ -60,6 +63,34 @@ public class QueueCommandTest {
         assertNull("no video", QueueCommand.watchVideo(watchEndpoint(playlist())));
         assertNull("two videos", QueueCommand.watchVideo(
                 watchEndpoint(video().writeRaw(video().toByteArray()))));
+    }
+
+    @Test
+    public void playlistOfCollection() {
+        byte[] playlistWatch = watchEndpoint(playlist());
+        byte[] collection = QueueCommand.playPlaylist("PLplaylist");
+
+        assertEquals("PLplaylist", QueueCommand.watchPlaylist(playlistWatch));
+        assertEquals("PLplaylist", QueueCommand.watchPlaylist(collection));
+        assertTrue(QueueCommand.isPlayback(playlistWatch));
+        assertTrue(QueueCommand.isPlayback(collection));
+
+        assertNull("song of a playlist", QueueCommand.watchPlaylist(
+                watchEndpoint(video().writeRaw(playlist().toByteArray()))));
+        assertNull("invalid playlist", QueueCommand.watchPlaylist(new ProtoWriter()
+                .writeMessage(WATCH_PLAYLIST_ENDPOINT, new ProtoWriter().writeString(1, "PL/invalid"))
+                .toByteArray()));
+        assertThrows(IllegalArgumentException.class, () -> QueueCommand.playPlaylist("PL/invalid"));
+        assertThrows("malformed", IllegalArgumentException.class,
+                () -> QueueCommand.watchPlaylist(new byte[]{-1}));
+    }
+
+    @Test
+    public void otherCommandsAreNotPlayback() {
+        byte[] queueEdit = QueueCommand.encode(VIDEO_ID, true);
+
+        assertFalse(QueueCommand.isPlayback(queueEdit));
+        assertNull(QueueCommand.watchPlaylist(queueEdit));
     }
 
     @Test

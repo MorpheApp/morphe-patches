@@ -117,7 +117,7 @@ public final class JamBar extends LinearLayout {
         action.setText(
                 "Host".equals(role)
                         ? str("morphe_music_manage")
-                        : "Participant".equals(role)
+                        : JamPanel.listener(role)
                         ? str("morphe_music_jam_details")
                         : "Joining".equals(role)
                         ? str("morphe_cancel")
