@@ -1135,10 +1135,13 @@ Required cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
     <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
     <string name="morphe_music_lyrics_word_anim_karaoke_desc">Highlights only the active word and dims earlier words again</string>
     <string name="morphe_music_lyrics_scroll_animation_title">Scroll animation</string>
-    <string name="morphe_music_lyrics_scroll_animation_summary">Spring moves each line a little after the one above it. Relaxed is slower and keeps inactive lines full size. Simple saves battery on slower devices</string>
     <string name="morphe_music_lyrics_scroll_animation_entry_simple">Simple</string>
     <string name="morphe_music_lyrics_scroll_animation_entry_spring">Spring</string>
     <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Relaxed</string>
+    <string name="morphe_music_lyrics_scroll_animation_style_label">Animation style</string>
+    <string name="morphe_music_lyrics_scroll_animation_simple_desc">Moves all lines together with a direct scroll, saving battery on slower devices</string>
+    <string name="morphe_music_lyrics_scroll_animation_spring_desc">Moves each line a little after the one above it with a smooth spring curve</string>
+    <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Scrolls more slowly with a gentle wave and keeps inactive lines full size</string>
     <string name="morphe_music_lyrics_blur_inactive_title">Blur inactive lines</string>
     <string name="morphe_music_lyrics_blur_inactive_summary">Softly blurs every line that is not currently being sung, more so further away (Android 12 and later). Before Android 12, inactive lines stay sharp</string>
     <string name="morphe_music_lyrics_gap_dots_title">Show instrumental break dots</string>

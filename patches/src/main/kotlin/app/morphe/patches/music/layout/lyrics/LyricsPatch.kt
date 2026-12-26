@@ -366,7 +366,13 @@ val lyricsPatch = patch(
                         selectable = true,
                         dependency = "morphe_music_lyrics_word_sync"
                     ),
-                    ListPreference("morphe_music_lyrics_scroll_animation", tag = EXPLAINED_LIST_PREFERENCE),
+                    NonInteractivePreference(
+                        key = "morphe_music_lyrics_scroll_animation",
+                        summaryKey = "morphe_music_lyrics_scroll_animation_entry_spring",
+                        tag = "app.morphe.extension.music.settings.preference.LyricsScrollAnimationPreference",
+                        selectable = true,
+                        dependency = "morphe_music_lyrics_enabled"
+                    ),
                     SwitchPreference("morphe_music_lyrics_gap_dots", summary = true),
                     SwitchPreference("morphe_music_lyrics_focus_spotlight", summary = true),
                     SwitchPreference("morphe_music_lyrics_blur_inactive", summary = true),
