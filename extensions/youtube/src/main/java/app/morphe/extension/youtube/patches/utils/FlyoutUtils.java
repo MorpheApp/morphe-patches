@@ -607,8 +607,10 @@ public final class FlyoutUtils {
      * The item uses the icon of a playlist or of a bookmark, depending on the app version.
      */
     private static final String[] SAVE_TO_PLAYLIST_ICON_NAMES = {"PLAYLIST_ADD", "ADD_TO_PLAYLIST", "BOOKMARK", "SAVE"};
+    private static final Pattern SAVE_TO_PLAYLIST_BUTTON_PATTERN =
+            Pattern.compile(String.join("|", SAVE_TO_PLAYLIST_ICON_NAMES));
     private static final Pattern APP_SAVE_BUTTON_PATTERN =
-            Pattern.compile("WATCH_LATER|" + String.join("|", SAVE_TO_PLAYLIST_ICON_NAMES));
+            Pattern.compile("WATCH_LATER|" + SAVE_TO_PLAYLIST_BUTTON_PATTERN.pattern());
     /**
      * Icon names of the download items, such as download, resume, or remove from downloads.
      */
@@ -1504,6 +1506,33 @@ public final class FlyoutUtils {
         }
 
         return -1;
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * The server gives the save button of a Short either as an action button, which the Shorts filter hides,
+     * or as an item of the menu of the Shorts player.
+     *
+     * @param buttonText The text of the item.
+     * @return The text of the item, or null for the app to leave the item out of the menu.
+     */
+    @Nullable
+    public static CharSequence hideShortsSaveButton(@Nullable Enum<?> buttonEnum, @Nullable CharSequence buttonText) {
+        if (buttonEnum == null || buttonText == null || !Settings.HIDE_SHORTS_SAVE_BUTTON.get()
+                || !ShortsPlayerState.isOpen()
+                // Menus opened inside a panel, such as the menu of a comment.
+                || EngagementPanel.getLastOpenedShortsPanelId() != null) {
+            return buttonText;
+        }
+
+        String name = buttonEnum.name();
+        if (!SAVE_TO_PLAYLIST_BUTTON_PATTERN.matcher(name).find()) {
+            return buttonText;
+        }
+
+        Logger.printDebug(() -> "Hiding save item of the Shorts player menu: " + name);
+        return null;
     }
 
     /**

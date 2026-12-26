@@ -171,6 +171,8 @@ val flyoutPatch = patch(
                         iget t0, v$enumMethodRegister, $enumIntField
                         invoke-static { t0 }, $enumMethodCall
                         move-result-object t0
+                        invoke-static { t0, v$buttonTextRegister }, $EXTENSION_UTILS_CLASS->hideShortsSaveButton(Ljava/lang/Enum;Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
+                        move-result-object v$buttonTextRegister
                         invoke-static { t0, v$charCheckRegister, v$buttonTextRegister }, $EXTENSION_UTILS_CLASS->setCurrentButtonInfo(Ljava/lang/Enum;Ljava/lang/Object;Ljava/lang/CharSequence;)V
                     """
                 )
