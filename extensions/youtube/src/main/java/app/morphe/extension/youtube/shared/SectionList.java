@@ -21,6 +21,7 @@ import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.youtube.patches.UnwatchedChannelButton;
+import app.morphe.extension.youtube.patches.components.CommentsSearchFilter;
 
 /**
  * Section lists, such as the feeds, the channel tabs and the list of the comments panel.
@@ -66,6 +67,7 @@ public final class SectionList {
             if (listView != null) {
                 lists.put(listView, new WeakReference<>(sectionList));
                 UnwatchedChannelButton.onSectionListCreated(listView);
+                CommentsSearchFilter.onSectionListCreated(listView);
             }
         } catch (Exception ex) {
             Logger.printException(() -> "onCreated failure", ex);

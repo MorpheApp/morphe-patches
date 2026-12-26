@@ -73,8 +73,7 @@ public final class CommentsSearchFilter extends Filter {
     /**
      * Start of the ids of the comments panels of videos, posts and Shorts. Newer app versions use
      * the first id for videos, and the id of the panel of a post ends with the id of the post.
-     * Other panels with "comment" in their id are not searched, such as the replies of a comment,
-     * which open in a panel of their own.
+     * The separate replies panel can also be opened from a comment notification.
      */
     private static final String[] COMMENTS_PANEL_ID_PREFIXES = {
             "comment-item-section",
@@ -82,6 +81,19 @@ public final class CommentsSearchFilter extends Filter {
             "post-comments-",
             "shorts-comments-panel"
     };
+
+    private static final String[] THREAD_PANEL_ID_PREFIXES = {
+            "comment-replies-item-section",
+            "engagement-panel-comment-replies",
+            "highlighted-comment",
+            "comment-highlight",
+            "engagement-panel-comments-highlight",
+            "engagement-panel-highlighted-comment"
+    };
+
+    private static boolean isThreadPanel(@Nullable String id) {
+        return id != null && Utils.startsWithAny(id, THREAD_PANEL_ID_PREFIXES);
+    }
 
     private static final int ID_CLOSE_BUTTON =
             ResourceUtils.getIdentifier(ResourceType.ID, "close_button");
@@ -96,6 +108,9 @@ public final class CommentsSearchFilter extends Filter {
      */
     private static volatile String searchVideoId = "";
 
+    @Nullable
+    private static volatile String searchThreadPanelId;
+    private static final String COMMENT_PATH = "comment.e";
     private static final String COMMENT_THREAD_PATH = "comment_thread.e";
 
     /**
@@ -232,7 +247,7 @@ public final class CommentsSearchFilter extends Filter {
     public CommentsSearchFilter() {
         StringFilterGroup commentThread = new StringFilterGroup(
                 Settings.COMMENT_SEARCH,
-                COMMENT_THREAD_PATH
+                COMMENT_THREAD_PATH, "|" + COMMENT_PATH, "comment.e|"
         );
         addPathCallbacks(commentThread, commentReplies);
     }
@@ -250,6 +265,15 @@ public final class CommentsSearchFilter extends Filter {
         List<String> terms = searchTerms;
         if (terms.isEmpty() || !isSearchForCurrentVideo()) {
             return false;
+        }
+
+        // Replies can be standalone comments. Never filter an inner comment a second time,
+        // or mistake its controls for a separate replies button.
+        if (!Utils.contains(path, COMMENT_THREAD_PATH) && Utils.contains(path, COMMENT_PATH)) {
+            if (searchThreadPanelId == null || matchedGroup == commentReplies
+                    || !COMMENT_PATH.equals(identifier)) {
+                return false;
+            }
         }
 
         CommentDecision last = lastComment.get();
@@ -492,18 +516,28 @@ public final class CommentsSearchFilter extends Filter {
     }
 
     private static boolean isSearchForCurrentVideo() {
-        return searchVideoId.equals(VideoInformation.getVideoId());
+        if (PAGE_SCOPE.equals(searchThreadPanelId)) return pageOwner.get() != null;
+        if (!searchVideoId.equals(VideoInformation.getVideoId())) return false;
+
+        String panelId = EngagementPanel.getLastOpenedPanelId();
+        String threadId = searchThreadPanelId;
+        return threadId == null ? !isThreadPanel(panelId) : threadId.equals(panelId);
     }
 
     private static boolean isSearching() {
         return !searchTerms.isEmpty() && isSearchForCurrentVideo();
     }
 
-    private static void setSearch(String text) {
+    private static void setSearch(String text, View source) {
         text = text.trim();
         List<String> terms = parseSearch(text);
 
-        // Set the video first, so a filter thread does not apply the terms to another video.
+        // Suspend filtering while switching the video or thread.
+        searchTerms = Collections.emptyList();
+        String panelId = EngagementPanel.getLastOpenedPanelId();
+        boolean page = !terms.isEmpty() && PAGE_BUTTON_TAG.equals(source.getTag());
+        pageOwner = new java.lang.ref.WeakReference<>(page ? source : null);
+        searchThreadPanelId = page ? PAGE_SCOPE : isThreadPanel(panelId) ? panelId : null;
         searchVideoId = VideoInformation.getVideoId();
         searchText = text;
         searchTerms = Collections.unmodifiableList(terms);
@@ -725,7 +759,9 @@ public final class CommentsSearchFilter extends Filter {
             }
         }
 
-        final boolean isCommentsPanel = Utils.startsWithAny(EngagementPanel.getLastOpenedPanelId(), COMMENTS_PANEL_ID_PREFIXES);
+        String panelId = EngagementPanel.getLastOpenedPanelId();
+        final boolean isCommentsPanel = Utils.startsWithAny(panelId, COMMENTS_PANEL_ID_PREFIXES)
+                || isThreadPanel(panelId);
         searchButton.setVisibility(isCommentsPanel ? View.VISIBLE : View.GONE);
         if (isCommentsPanel) {
             updateSearchButtonIcon(searchButton);
@@ -756,6 +792,80 @@ public final class CommentsSearchFilter extends Filter {
             return null;
         }
 
+        FrameLayout button = makeButton(context, icon);
+        header.addView(button, Math.max(header.indexOfChild(closeButton), 0), params);
+        return button;
+    }
+
+    // A comment notification can also open a full browse page without a panel header.
+    private static final String PAGE_BUTTON_TAG = "morphe_comment_page_search";
+    private static final String PAGE_SCOPE = "morphe-comment-page";
+    private static volatile java.lang.ref.WeakReference<View> pageOwner =
+            new java.lang.ref.WeakReference<>(null);
+
+    public static void onSectionListCreated(View list) {
+        if (!Settings.COMMENT_SEARCH.get()) return;
+        list.post(() -> {
+            try {
+                int browseId = ResourceUtils.getIdentifier(ResourceType.ID, "browse_fragment_layout_coordinator_layout");
+                if (browseId == 0) return;
+                for (android.view.ViewParent parent = list.getParent(); parent instanceof View page;
+                     parent = page.getParent()) {
+                    if (page.getId() != browseId) continue;
+                    ViewGroup toolbar = Utils.getChildViewByResourceName(page, "toolbar");
+                    if (toolbar == null) return;
+                    toolbar.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) ->
+                            updatePageButton(toolbar));
+                    updatePageButton(toolbar);
+                    return;
+                }
+            } catch (Exception ex) {
+                Logger.printException(() -> "Comment page setup failure", ex);
+            }
+        });
+    }
+
+    private static void updatePageButton(ViewGroup toolbar) {
+        try {
+            boolean comments = false;
+            for (int i = 0; i < toolbar.getChildCount(); i++) {
+                if (toolbar.getChildAt(i) instanceof android.widget.TextView title
+                        && title.getVisibility() == View.VISIBLE
+                        && str("morphe_comments_screen_title").contentEquals(title.getText())) {
+                    comments = true;
+                    break;
+                }
+            }
+            View button = toolbar.findViewWithTag(PAGE_BUTTON_TAG);
+            if (!comments) {
+                if (button != null) toolbar.removeView(button);
+                return;
+            }
+            if (button != null) return;
+            Drawable icon = ResourceUtils.getDrawable("morphe_comment_search_button");
+            if (icon == null) return;
+            FrameLayout search = makeButton(toolbar.getContext(), icon);
+            search.setTag(PAGE_BUTTON_TAG);
+            search.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+                public void onViewAttachedToWindow(View view) {}
+                public void onViewDetachedFromWindow(View view) {
+                    if (pageOwner.get() == view) setSearch("", view);
+                }
+            });
+            toolbar.addView(search, Dim.dp48, Dim.dp48);
+            updateSearchButtonIcon(search);
+        } catch (Exception ex) {
+            Logger.printException(() -> "Comment page button failure", ex);
+        }
+    }
+
+    private static boolean reloadComments(View button) {
+        return PAGE_BUTTON_TAG.equals(button.getTag())
+                ? SectionList.refreshClosest(button)
+                : SectionList.reloadClosest(button);
+    }
+
+    private static FrameLayout makeButton(Context context, Drawable icon) {
         FrameLayout button = new FrameLayout(context);
         button.setTag(SEARCH_BUTTON_TAG);
         button.setContentDescription(str("morphe_comment_search_title"));
@@ -768,7 +878,6 @@ public final class CommentsSearchFilter extends Filter {
         button.addView(iconView, new FrameLayout.LayoutParams(Dim.dp24, Dim.dp24, Gravity.CENTER));
         button.setOnClickListener(view -> showSearchDialog(view.getContext(), view));
 
-        header.addView(button, Math.max(header.indexOfChild(closeButton), 0), params);
         return button;
     }
 
@@ -792,9 +901,9 @@ public final class CommentsSearchFilter extends Filter {
                 str("morphe_comment_search_hint"),
                 isSearching() ? searchText : "",
                 newText -> {
-                    setSearch(newText);
+                    setSearch(newText, searchButton);
                     updateSearchButtonIcon(searchButton);
-                    if (!SectionList.reloadClosest(searchButton)) {
+                    if (!reloadComments(searchButton)) {
                         // Such as only quotes, which are not a search.
                         Utils.showSnackbarLong(str(!isSearching()
                                 ? "morphe_comment_search_cleared"
@@ -803,9 +912,9 @@ public final class CommentsSearchFilter extends Filter {
                 },
                 str("morphe_settings_clear"),
                 () -> {
-                    setSearch("");
+                    setSearch("", searchButton);
                     updateSearchButtonIcon(searchButton);
-                    if (!SectionList.reloadClosest(searchButton)) {
+                    if (!reloadComments(searchButton)) {
                         Utils.showSnackbarLong(str("morphe_comment_search_cleared"));
                     }
                 }
