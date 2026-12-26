@@ -18,12 +18,8 @@ import app.morphe.patches.music.misc.playservice.versionCheckPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
-import app.morphe.patches.shared.misc.mediasession.addSetMetadataWithSessionHook
 import app.morphe.patches.shared.misc.mediasession.mediaSessionHookPatch
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
-
-private const val EXTENSION_CLASS =
-    "Lapp/morphe/extension/music/patches/SpectrogramPatch;"
 
 private const val MENU_EXTENSION_CLASS =
     "Lapp/morphe/extension/music/patches/SpectrogramMenuPatch;"
@@ -65,10 +61,5 @@ val spectrogramPatch = patch(
 
         addPlayerMenuItem(MENU_EXTENSION_CLASS, "Spectrogram")
         addMenuItemIconHook(MENU_EXTENSION_CLASS)
-
-        // The playback buttons of the page control the media session of the app.
-        addSetMetadataWithSessionHook(
-            "$EXTENSION_CLASS->onSetMetadata(Landroid/media/session/MediaSession;Landroid/media/MediaMetadata;)V"
-        )
     }
 }

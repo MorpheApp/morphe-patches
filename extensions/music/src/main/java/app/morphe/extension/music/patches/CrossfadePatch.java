@@ -2,6 +2,7 @@
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/1065
  * https://github.com/MorpheApp/morphe-patches/pull/3635
+ * https://github.com/MorpheApp/morphe-patches/pull/7132
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -27,7 +28,6 @@ import android.os.SystemClock;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.os.VibratorManager;
-import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.Surface;
 import android.view.View;
@@ -35,12 +35,15 @@ import android.view.ViewTreeObserver;
 
 import androidx.annotation.Nullable;
 
+import java.io.Closeable;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.IdentityHashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.concurrent.CopyOnWriteArraySet;
 import java.util.function.BooleanSupplier;
 import java.util.stream.Stream;
@@ -52,10 +55,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.ExoPlayerInterface;
-import app.morphe.extension.shared.settings.Setting;
-import app.morphe.extension.shared.settings.SharedYouTubeSettings;
-import app.morphe.extension.shared.spoof.ClientType;
-import app.morphe.extension.shared.spoof.SpoofVideoStreamsPatch;
+import app.morphe.extension.shared.patches.MediaSessionPatch;
 import app.morphe.extension.shared.spoof.requests.StreamingDataRequest;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.ViewTree;
@@ -67,35 +67,6 @@ import app.morphe.extension.shared.utils.ActivityUtils;
  */
 @SuppressWarnings("unused")
 public class CrossfadePatch {
-
-    /**
-     * The outgoing song of a SABR stream falls silent on the track change, so crossfade needs
-     * a spoofed client without SABR.
-     */
-    public static final class CrossfadeAvailability implements Setting.Availability {
-        @Override
-        public boolean isAvailable() {
-            return SpoofVideoStreamsPatch.isPatchIncluded()
-                    && Settings.SPOOF_VIDEO_STREAMS_CLIENT_TYPE.isAvailable()
-                    && clientCanCrossfade(Settings.SPOOF_VIDEO_STREAMS_CLIENT_TYPE.get(),
-                            !SharedYouTubeSettings.OAUTH2_REFRESH_TOKEN.get().isEmpty());
-        }
-
-        /**
-         * If the client is the one that streams, and streams without SABR. A client that needs the
-         * Android VR sign in is skipped without it, and the next client in line streams with SABR.
-         */
-        public static boolean clientCanCrossfade(ClientType client, boolean signedInToAndroidVr) {
-            if (client.requireSABR) return false;
-            return !(client.supportsOAuth2 && client.requireLogin) || signedInToAndroidVr;
-        }
-
-        @Override
-        public List<Setting<?>> getParentSettings() {
-            return List.of(Settings.SPOOF_VIDEO_STREAMS, Settings.SPOOF_VIDEO_STREAMS_CLIENT_TYPE,
-                    SharedYouTubeSettings.OAUTH2_REFRESH_TOKEN);
-        }
-    }
 
     public enum CrossFadeDuration {
         MILLISECONDS_250(250),
@@ -394,12 +365,11 @@ public class CrossfadePatch {
     }
 
     /**
-     * Changing the setting or the spoofed client restarts the app, so it is read once.
+     * Changing the setting restarts the app, so it is read once.
      */
     // Not final, so unit tests can turn crossfade on. Nothing else assigns it.
     @SuppressWarnings("FieldMayBeFinal")
-    private static boolean CROSSFADE_ENABLED = Settings.CROSSFADE_ENABLED.get()
-            && new CrossfadeAvailability().isAvailable();
+    private static boolean CROSSFADE_ENABLED = Settings.CROSSFADE_ENABLED.get();
 
     /**
      * The internal second stopVideo(5) arrives about 1 ms after the first, a real double skip 200 ms+.
@@ -449,7 +419,7 @@ public class CrossfadePatch {
      */
     private static final long AUTO_ADVANCE_TRIGGER_BUFFER_MS = 300;
     /**
-     * Least song left for an auto-advance crossfade. MEDIA_NEXT must be handled before the song
+     * Least song left for an auto-advance crossfade. The skip must be handled before the song
      * ends by itself, or both advance the queue.
      */
     private static final long MIN_AUTO_ADVANCE_REMAINING_MS = 1000;
@@ -471,6 +441,16 @@ public class CrossfadePatch {
      * Kept for the outgoing player, the coordinator's volume changes to the one of the next track.
      */
     private static volatile float outgoingAppVolume = 1.0f;
+
+    /**
+     * Playbacks of SABR streams the app closed, with the outgoing player that still plays each one.
+     */
+    private static final Map<Object, ExoPlayerAccess> heldPlaybacks =
+            Collections.synchronizedMap(new IdentityHashMap<>());
+    /**
+     * Lets the close of a held playback through its own hook.
+     */
+    private static volatile Object heldPlaybackClosing = null;
 
     private static final List<FadingPlayer> fadingOutPlayers =
             Collections.synchronizedList(new ArrayList<>());
@@ -627,7 +607,6 @@ public class CrossfadePatch {
 
         if (isFromTaskRemoval()) {
             logDebug(() -> "stopVideo(5): skip, triggered by onTaskRemoved (activity killed)");
-            if (crossfadeInProgress) cleanupAllPlayers();
             return false;
         }
 
@@ -647,31 +626,16 @@ public class CrossfadePatch {
 
             final boolean isAutoAdvance = isAutoAdvanceStop(currentExo);
             if (isAutoAdvance) {
-                // The skip the monitor asked for has arrived. MEDIA_NEXT does not always pass
+                // The skip the monitor asked for has arrived. It does not always pass
                 // through playNext, which also clears it, and a flag left set skips every later
                 // pause fade.
                 monitorTriggeredSkip = false;
             }
 
-            if (!isTrackCrossfadeEnabled(isAutoAdvance)) {
+            if (isTrackCrossfadeDisabled(isAutoAdvance)) {
                 logDebug(() -> "stopVideo(5): skip, " + (isAutoAdvance
                         ? "auto-advance crossfade disabled or end of song sleep timer"
                         : "manual skip crossfade disabled"));
-                return false;
-            }
-
-            // SABR feeds the outgoing only through YouTube Music's session, which stops on the track
-            // change. The old song falls silent within about a second, whatever its buffer reports (#2748).
-            if (isSabrStream()) {
-                logDebug(() -> "stopVideo(5): skip, SABR stream");
-                if (!sabrToastShown) {
-                    sabrToastShown = true;
-                    // The spoofed client failed and playback fell back to a client with SABR.
-                    ClientType client = Settings.SPOOF_VIDEO_STREAMS_CLIENT_TYPE.get();
-                    Utils.showToastShort(str(client == ClientType.VISIONOS_1_02
-                            ? "morphe_music_crossfade_visionos_toast"
-                            : "morphe_music_crossfade_spoof_client_toast"));
-                }
                 return false;
             }
 
@@ -915,12 +879,12 @@ public class CrossfadePatch {
     }
 
     /**
-     * If the settings allow a crossfade for this kind of track change.
+     * If the settings do not allow a crossfade for this kind of track change.
      */
-    private static boolean isTrackCrossfadeEnabled(boolean isAutoAdvance) {
+    private static boolean isTrackCrossfadeDisabled(boolean isAutoAdvance) {
         return isAutoAdvance
-                ? Settings.CROSSFADE_ON_AUTO_ADVANCE.get() && !sleepTimerEndOfTrack
-                : Settings.CROSSFADE_ON_SKIP.get();
+                ? !Settings.CROSSFADE_ON_AUTO_ADVANCE.get() || sleepTimerEndOfTrack
+                : !Settings.CROSSFADE_ON_SKIP.get();
     }
 
     /**
@@ -950,20 +914,57 @@ public class CrossfadePatch {
     }
 
     /**
-     * Native SABR playback or a spoofed client that falls back to SABR.
+     * The player the pending player takes over from.
      */
-    private static boolean isSabrStream() {
-        return sabrStreamCheck.getAsBoolean();
+    @Nullable
+    private static ExoPlayerAccess getOutgoingPlayer() {
+        ExoPlayerAccess outgoing = pendingOutPlayer;
+        return outgoing != null ? outgoing : crossfadeInPlayer;
     }
 
     /**
-     * Replaced by unit tests, which have no spoofed streams.
+     * Injection point. A SABR stream is played from the buffer of its playback. The app closes that
+     * when the next song loads, and the outgoing would fall silent within a second (#2748).
+     *
+     * @return True to keep the playback open until its player is released.
      */
-    @SuppressWarnings("FieldMayBeFinal")
-    private static BooleanSupplier sabrStreamCheck =
-            () -> !SpoofVideoStreamsPatch.disableSABR();
+    public static boolean onBeforeClosePlayback(Object playback) {
+        if (playback == heldPlaybackClosing || pendingInPlayer == null) return false;
+        ExoPlayerAccess outgoing = getOutgoingPlayer();
+        if (outgoing == null) return false;
 
-    private static volatile boolean sabrToastShown = false;
+        heldPlaybacks.putIfAbsent(playback, outgoing);
+        logDebug(() -> "Holding playback @" + System.identityHashCode(playback)
+                + " open for @" + System.identityHashCode(outgoing));
+        return true;
+    }
+
+    /**
+     * A player whose playback was closed gets no more media, so it can fade out but not play on.
+     */
+    private static boolean isPlaybackHeld(@Nullable ExoPlayerAccess player) {
+        return player != null && heldPlaybacks.containsValue(player);
+    }
+
+    private static void closeHeldPlaybacks(ExoPlayerAccess player) {
+        List<Object> playbacks = new ArrayList<>();
+        synchronized (heldPlaybacks) {
+            heldPlaybacks.forEach((playback, holder) -> {
+                if (holder == player) playbacks.add(playback);
+            });
+            playbacks.forEach(heldPlaybacks::remove);
+        }
+        for (Object playback : playbacks) {
+            heldPlaybackClosing = playback;
+            try {
+                ((Closeable) playback).close();
+            } catch (Exception e) {
+                logWarn(() -> "Could not close held playback", e);
+            } finally {
+                heldPlaybackClosing = null;
+            }
+        }
+    }
 
     private static ExoPlayerAccess createNewPlayer(PlayerCoordinatorAccess coordinator) {
         try {
@@ -1065,8 +1066,8 @@ public class CrossfadePatch {
             return false;
         }
 
-        if (!isTrackCrossfadeEnabled(true) || isSabrStream()) {
-            logDebug(() -> "PlayNext: skip, auto-advance crossfade disabled, end of song sleep timer or SABR");
+        if (isTrackCrossfadeDisabled(true)) {
+            logDebug(() -> "PlayNext: skip, auto-advance crossfade disabled or end of song sleep timer");
             return false;
         }
 
@@ -2066,7 +2067,6 @@ public class CrossfadePatch {
         if (SystemClock.uptimeMillis() - pauseFadeLastLoadMs < SEEK_AFTER_LOAD_GUARD_MS) {
             return "track just loaded";
         }
-        if (isSabrStream()) return "SABR stream";
         if (isAudioRoutedToCast()) return "casting";
         if (isCurrentlyInVideoMode()) return "video mode";
         return null;
@@ -2142,7 +2142,7 @@ public class CrossfadePatch {
      * The shadow is to play from {@code targetMs} and crossfade in once it does.
      */
     private static void commitSeek(long targetMs) {
-        ExoPlayerAccess outgoing = pendingOutPlayer != null ? pendingOutPlayer : crossfadeInPlayer;
+        ExoPlayerAccess outgoing = getOutgoingPlayer();
         long from = outgoing == null ? -1 : outgoing.patch_getCurrentPosition();
 
         boolean smallJump = from >= 0 && Math.abs(targetMs - from) < SEEK_SMALL_JUMP_MS;
@@ -2168,13 +2168,15 @@ public class CrossfadePatch {
         // Lets the second stop of this skip through.
         swapStartTimeMs = System.currentTimeMillis();
         try {
-            ExoPlayerAccess outgoing = pendingOutPlayer != null ? pendingOutPlayer : crossfadeInPlayer;
+            ExoPlayerAccess outgoing = getOutgoingPlayer();
             final boolean isAutoAdvance = isAutoAdvanceStop(outgoing);
-            if (!isTrackCrossfadeEnabled(isAutoAdvance)) {
+            if (isTrackCrossfadeDisabled(isAutoAdvance)) {
                 // Not applied to the old song, or its new position would decide whether the
                 // second stop is a skip.
                 seekTargetMs = -1;
-                returnFromSeekShadow("track change without a crossfade");
+                if (!returnFromSeekShadow("track change without a crossfade")) {
+                    abortCrossfadeNow();
+                }
                 return;
             }
 
@@ -2199,7 +2201,10 @@ public class CrossfadePatch {
         if (shadow == null || !seekAwaitingRelease || shadow != pendingInPlayer) return;
         // The playing player is already where the song should be. Crossfading the shadow in
         // at the same spot would overlap the same audio a moment apart.
-        returnFromSeekShadow("touch ended without a seek");
+        if (returnFromSeekShadow("touch ended without a seek")) return;
+        // That player cannot play on, so the shadow has to take over where it is.
+        ExoPlayerAccess outgoing = getOutgoingPlayer();
+        if (outgoing != null) commitSeek(outgoing.patch_getCurrentPosition());
     };
 
     /**
@@ -2318,7 +2323,7 @@ public class CrossfadePatch {
      * That is the outgoing, or for a seek during a seek crossfade the player fading in, whose
      * fade in then goes on. A committed seek is applied to it, without a crossfade.
      *
-     * @return True if there was a shadow to drop.
+     * @return False if there is no shadow, or the player it took over from cannot play on.
      */
     private static boolean returnFromSeekShadow(String why) {
         ExoPlayerAccess shadow = seekShadowPlayer;
@@ -2326,8 +2331,8 @@ public class CrossfadePatch {
         if (shadow == null || shadow != pendingInPlayer || coordinator == null) {
             return false;
         }
-        ExoPlayerAccess previous = pendingOutPlayer != null ? pendingOutPlayer : crossfadeInPlayer;
-        if (previous == null) return false;
+        ExoPlayerAccess previous = getOutgoingPlayer();
+        if (previous == null || isPlaybackHeld(previous)) return false;
         boolean fadingIn = previous == crossfadeInPlayer;
         logInfo(() -> "Seek crossfade: " + why + ", returning to the "
                 + (fadingIn ? "player fading in" : "outgoing player"));
@@ -2733,158 +2738,105 @@ public class CrossfadePatch {
         autoAdvanceMonitorRunnable = new Runnable() {
             @Override
             public void run() {
-                if (isCrossfadePaused
-                        || !Settings.CROSSFADE_ON_AUTO_ADVANCE.get()
-                        || crossfadeInProgress
-                        || autoAdvanceCrossfadeActive) {
-                    return;
-                }
-
-                // Keeps polling, so it resumes once casting stops (#1549), the end of song
-                // sleep timer is cleared (#2017) or the stream is no longer SABR (#2748).
-                // A pause fading out near the end of a song must not start a crossfade.
-                // An A-B loop pulls the song back only about once a second, so it would lose
-                // a loop end in the last seconds to the crossfade.
-                if (isAudioRoutedToCast() || sleepTimerEndOfTrack || isSabrStream()
-                        // A resume fading in would jump back to full volume for the fade-out.
-                        || pauseFadeRunning
-                        || LoopVideoPatch.isLoopActive()) {
-                    mainHandler.postDelayed(this, MONITOR_POLL_MS);
-                    return;
-                }
-
-                Object atad = lastAtadRef.get();
-                if (atad == null) {
-                    mainHandler.postDelayed(this, MONITOR_POLL_MS);
-                    return;
-                }
-
+                long nextPollMs = MONITOR_POLL_MS;
                 try {
-                    PlayerCoordinatorAccess coordinator = getCoordinatorFromAtad(atad, false);
-                    if (coordinator == null) {
-                        mainHandler.postDelayed(this, MONITOR_POLL_MS);
-                        return;
-                    }
-                    ExoPlayerAccess exo =
-                            (ExoPlayerAccess) coordinator.patch_getExoPlayer();
-                    if (exo == null) {
-                        mainHandler.postDelayed(this, MONITOR_POLL_MS);
-                        return;
-                    }
-
-                    int state = exo.patch_getPlaybackState();
-                    if (state != STATE_READY) {
-                        mainHandler.postDelayed(this, MONITOR_POLL_MS);
-                        return;
-                    }
-
-                    long pos = exo.patch_getCurrentPosition();
-                    long dur = exo.patch_getDuration();
-                    // A paused player is still READY. Its position stands still, and a skip
-                    // would play the next song after the person paused.
-                    long lastPos = monitorLastPositionMs;
-                    monitorLastPositionMs = pos;
-                    boolean positionMoving = lastPos >= 0 && pos > lastPos;
-                    if (dur <= 0) {
-                        mainHandler.postDelayed(this, MONITOR_POLL_MS);
-                        return;
-                    }
-
-                    // Player positions are media time. Fade durations and the next-track
-                    // load buffer are measured in elapsed time.
-                    long remaining = toPlaybackTimeMs(exo, dur - pos);
-                    long fadeDuration = getCrossfadeDurationMs();
-
-                    if (remaining % 5000 < MONITOR_POLL_MS) {
-                        logDebug(() -> "Auto-advance monitor: pos=" + pos
-                                                + "ms dur=" + dur + "ms remaining=" + remaining
-                                                + "ms trigger@" + (fadeDuration + AUTO_ADVANCE_TRIGGER_BUFFER_MS) + "ms");
-                    }
-
-                    if (toPlaybackTimeMs(exo, dur) <= fadeDuration + AUTO_ADVANCE_TRIGGER_BUFFER_MS) {
-                        mainHandler.postDelayed(this, MONITOR_POLL_MS);
-                        return;
-                    }
-
-                    // A seek can land right at the end, such as SponsorBlock skipping an outro.
-                    // The song then ends by itself before MEDIA_NEXT is handled, and both would
-                    // advance the queue, skipping a song. With too little left it ends natively.
-                    if (remaining > 0 && remaining < MIN_AUTO_ADVANCE_REMAINING_MS) {
-                        if (!tooLateForCrossfadeLogged) {
-                            tooLateForCrossfadeLogged = true;
-                            logDebug(() -> "Auto-advance: only " + remaining
-                                    + "ms left, letting the song end natively");
-                        }
-                        mainHandler.postDelayed(this, MONITOR_POLL_MS);
-                        return;
-                    }
-                    tooLateForCrossfadeLogged = false;
-
-                    if (remaining <= fadeDuration + AUTO_ADVANCE_TRIGGER_BUFFER_MS && remaining > 0
-                            && positionMoving) {
-                        logDebug(() -> "Auto-advance: monitor trigger at remaining=" + remaining
-                                                + "ms (fadeDuration=" + fadeDuration + "ms)");
-                        stopAutoAdvanceMonitor();
-
-                        // MEDIA_NEXT ignores repeat-one. If the self crossfade cannot start,
-                        // MEDIA_NEXT still loops the song, only without a crossfade.
-                        if (repeatSingleActive) {
-                            logInfo(() -> "Auto-advance: REPEAT_SINGLE, crossfading song onto itself");
-                            if (startRepeatSelfCrossfade(atad, coordinator, exo)) {
-                                return;
-                            }
-                            logWarn(() -> "REPEAT_SINGLE self-crossfade could not engage, falling back to MEDIA_NEXT");
-                        }
-
-                        // Calling playNextInQueue or stopVideo(5) directly does not advance
-                        // the queue on 9.x, only the MediaSession skip handler does.
-                        logDebug(() -> "Auto-advance: TRIGGER FIRED"
-                                + " outgoing=@" + System.identityHashCode(exo)
-                                + " coordExo=@" + System.identityHashCode(coordinator.patch_getExoPlayer())
-                                + " fadeDur=" + fadeDuration + "ms state=" + state
-                                + " pos=" + pos + " dur=" + dur);
-                        monitorTriggeredSkip = true;
-                        queueAdvancedByMonitor = true;
-                        Context ctx = Utils.getContext();
-                        if (ctx == null) {
-                            monitorTriggeredSkip = false;
-                            queueAdvancedByMonitor = false;
-                            logWarn(()-> "Auto-advance: no Context, cannot dispatch MEDIA_NEXT");
-                            return;
-                        }
-                        AudioManager am = (AudioManager) ctx.getSystemService(Context.AUDIO_SERVICE);
-                        if (am == null) {
-                            monitorTriggeredSkip = false;
-                            queueAdvancedByMonitor = false;
-                            logWarn(()-> "Auto-advance: no AudioManager, cannot dispatch MEDIA_NEXT");
-                            return;
-                        }
-                        try {
-                            long evTime = SystemClock.uptimeMillis();
-                            KeyEvent down = new KeyEvent(evTime, evTime,
-                                    KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_MEDIA_NEXT, 0);
-                            KeyEvent up = new KeyEvent(evTime, evTime,
-                                    KeyEvent.ACTION_UP, KeyEvent.KEYCODE_MEDIA_NEXT, 0);
-                            am.dispatchMediaKeyEvent(down);
-                            am.dispatchMediaKeyEvent(up);
-                            logDebug(() -> "Auto-advance: dispatched MEDIA_NEXT key event");
-                        } catch (Exception e) {
-                            monitorTriggeredSkip = false;
-                            queueAdvancedByMonitor = false;
-                            logWarn(()-> "Auto-advance: dispatchMediaKeyEvent failed: " + e.getMessage());
-                        }
-                        return;
-                    }
-
-                    mainHandler.postDelayed(this, MONITOR_POLL_MS);
+                    if (!pollAutoAdvance()) return;
                 } catch (Exception e) {
                     logWarn(()-> "Auto-advance monitor error", e);
-                    mainHandler.postDelayed(this, MONITOR_POLL_MS * 2);
+                    nextPollMs *= 2;
                 }
+                mainHandler.postDelayed(this, nextPollMs);
             }
         };
         mainHandler.postDelayed(autoAdvanceMonitorRunnable, MONITOR_POLL_MS);
         logDebug(() -> "Auto-advance monitor started");
+    }
+
+    /**
+     * @return False once the monitor is done, because a crossfade started or none can.
+     */
+    private static boolean pollAutoAdvance() {
+        if (isCrossfadePaused
+                || !Settings.CROSSFADE_ON_AUTO_ADVANCE.get()
+                || crossfadeInProgress
+                || autoAdvanceCrossfadeActive) {
+            return false;
+        }
+
+        // Keeps polling, so it resumes once casting stops (#1549) or the end of song
+        // sleep timer is cleared (#2017).
+        // A pause fading out near the end of a song must not start a crossfade.
+        // An A-B loop pulls the song back only about once a second, so it would lose
+        // a loop end in the last seconds to the crossfade.
+        if (isAudioRoutedToCast() || sleepTimerEndOfTrack
+                // A resume fading in would jump back to full volume for the fade-out.
+                || pauseFadeRunning
+                || LoopVideoPatch.isLoopActive()) {
+            return true;
+        }
+
+        Object atad = lastAtadRef.get();
+        PlayerCoordinatorAccess[] coordinatorOut = new PlayerCoordinatorAccess[1];
+        ExoPlayerAccess exo = getPlayingExoPlayer(atad, coordinatorOut);
+        if (!isReady(exo)) return true;
+
+        final long pos = exo.patch_getCurrentPosition();
+        final long dur = exo.patch_getDuration();
+        // A paused player is still READY. Its position stands still, and a skip
+        // would play the next song after the person paused.
+        final long lastPos = monitorLastPositionMs;
+        monitorLastPositionMs = pos;
+        final boolean positionMoving = lastPos >= 0 && pos > lastPos;
+        if (dur <= 0) return true;
+
+        // Player positions are media time. Fade durations and the next-track
+        // load buffer are measured in elapsed time.
+        final long remaining = toPlaybackTimeMs(exo, dur - pos);
+        final long triggerMs = getCrossfadeDurationMs() + AUTO_ADVANCE_TRIGGER_BUFFER_MS;
+
+        if (remaining % 5000 < MONITOR_POLL_MS) {
+            logDebug(() -> "Auto-advance monitor: pos=" + pos + "ms dur=" + dur
+                    + "ms remaining=" + remaining + "ms trigger@" + triggerMs + "ms");
+        }
+
+        if (toPlaybackTimeMs(exo, dur) <= triggerMs) return true;
+
+        // A seek can land right at the end, such as SponsorBlock skipping an outro.
+        // The song then ends by itself before the skip is handled, and both would
+        // advance the queue, skipping a song. With too little left it ends natively.
+        if (remaining > 0 && remaining < MIN_AUTO_ADVANCE_REMAINING_MS) {
+            if (!tooLateForCrossfadeLogged) {
+                tooLateForCrossfadeLogged = true;
+                logDebug(() -> "Auto-advance: only " + remaining + "ms left, letting the song end natively");
+            }
+            return true;
+        }
+        tooLateForCrossfadeLogged = false;
+
+        if (remaining > triggerMs || remaining <= 0 || !positionMoving) return true;
+
+        logDebug(() -> "Auto-advance: monitor trigger at pos=" + pos + "ms dur=" + dur
+                + "ms remaining=" + remaining + "ms outgoing=@" + System.identityHashCode(exo));
+        stopAutoAdvanceMonitor();
+
+        // The skip ignores repeat-one. If the self crossfade cannot start,
+        // it still loops the song, only without a crossfade.
+        if (repeatSingleActive) {
+            logInfo(() -> "Auto-advance: REPEAT_SINGLE, crossfading song onto itself");
+            if (startRepeatSelfCrossfade(atad, coordinatorOut[0], exo)) return false;
+            logWarn(() -> "REPEAT_SINGLE self-crossfade could not engage, falling back to a skip");
+        }
+
+        // Calling playNextInQueue or stopVideo(5) directly does not advance
+        // the queue on 9.x, only the MediaSession skip handler does.
+        monitorTriggeredSkip = true;
+        queueAdvancedByMonitor = true;
+        if (!MediaSessionPatch.skipToNext()) {
+            monitorTriggeredSkip = false;
+            queueAdvancedByMonitor = false;
+            logWarn(() -> "Auto-advance: could not skip to the next song");
+        }
+        return false;
     }
 
     private static void stopAutoAdvanceMonitor() {
@@ -2922,7 +2874,7 @@ public class CrossfadePatch {
 
     /**
      * Same swap as an auto-advance, but the current track is reloaded instead of advancing
-     * the queue. Returns false when it cannot start, so the caller falls back to MEDIA_NEXT.
+     * the queue. Returns false when it cannot start, so the caller falls back to a skip.
      */
     private static boolean startRepeatSelfCrossfade(Object atad,
             PlayerCoordinatorAccess coordinator, ExoPlayerAccess currentExo) {
@@ -2965,7 +2917,7 @@ public class CrossfadePatch {
         } catch (Exception e) {
             logError(() -> "startRepeatSelfCrossfade error", e);
             cleanupAllPlayers();
-            // State was already changed, so MEDIA_NEXT must not fire as well.
+            // State was already changed, so the skip must not run as well.
             return true;
         }
     }
@@ -2980,7 +2932,7 @@ public class CrossfadePatch {
         PlayerCoordinatorAccess coord = activeCoordinator;
 
         ExoPlayerAccess bestPlayer;
-        if (isReady(pending)) {
+        if (isReady(pending) || (pending != null && isPlaybackHeld(getOutgoingPlayer()))) {
             bestPlayer = pending;
         } else if (isReady(inp)) {
             bestPlayer = inp;
@@ -3005,9 +2957,9 @@ public class CrossfadePatch {
         }
 
         removeFromFading(pendOut);
-        if (inp != null && inp != bestPlayer) releasePlayer(inp);
-        if (pending != null && pending != bestPlayer) releasePlayer(pending);
-        if (pendOut != null && pendOut != bestPlayer) releasePlayer(pendOut);
+        if (inp != bestPlayer) releasePlayer(inp);
+        if (pending != bestPlayer) releasePlayer(pending);
+        if (pendOut != bestPlayer) releasePlayer(pendOut);
 
         releaseAllFadingPlayers();
         clearCrossfadeState();
@@ -3270,6 +3222,7 @@ public class CrossfadePatch {
         } finally {
             suppressCwhU = false;
         }
+        closeHeldPlaybacks(p);
 
         if (callback != null) {
             Object postCqb = callback.patch_getCqb();
@@ -3342,8 +3295,7 @@ public class CrossfadePatch {
             }
         }
         pendingInPlayer = null;
-        ExoPlayerAccess po = pendingOutPlayer;
-        if (po != null) { releasePlayer(po); pendingOutPlayer = null; }
+        releasePlayer(pendingOutPlayer);
         ExoPlayerAccess cip = crossfadeInPlayer;
         if (cip != null && pin != null) {
             // The coordinator has moved on to the pending player.
@@ -3449,12 +3401,9 @@ public class CrossfadePatch {
         if (pi != null) {
             releasePlayer(crossfadeInPlayer);
             releasePlayer(pi);
-            pendingInPlayer = null;
         }
-        ExoPlayerAccess po = pendingOutPlayer;
-        if (po != null) { releasePlayer(po); pendingOutPlayer = null; }
+        releasePlayer(pendingOutPlayer);
         clearCrossfadeState();
-        monitorTriggeredSkip = false;
     }
 
     /**
@@ -3792,7 +3741,7 @@ public class CrossfadePatch {
 
         static final View.OnLongClickListener LONG_CLICK_LISTENER = view -> {
             // The listener stays attached after session control is turned off.
-            if (!isSessionControlEnabled()) return false;
+            if (isSessionControlDisabled()) return false;
             toggleSessionPause();
             logDebug(() -> "Shuffle long-press fired on: " + view);
             return true;
@@ -3815,12 +3764,12 @@ public class CrossfadePatch {
      */
     private static volatile boolean pendingLongPressAttach = false;
 
-    private static boolean isSessionControlEnabled() {
-        return CROSSFADE_ENABLED && Settings.CROSSFADE_SESSION_CONTROL.get();
+    private static boolean isSessionControlDisabled() {
+        return !CROSSFADE_ENABLED || !Settings.CROSSFADE_SESSION_CONTROL.get();
     }
 
     private static void tryAttachLongPressHandler() {
-        if (!isSessionControlEnabled()) return;
+        if (isSessionControlDisabled()) return;
         if (pendingLongPressAttach) return;
         pendingLongPressAttach = true;
 
@@ -3833,7 +3782,7 @@ public class CrossfadePatch {
 
     private static void tryAttachLongPressNow() {
         // The layout listener outlives changes to the session control setting.
-        if (!isSessionControlEnabled()) return;
+        if (isSessionControlDisabled()) return;
         try {
             Activity activity = Utils.getActivity();
             if (activity == null || activity.getWindow() == null) return;

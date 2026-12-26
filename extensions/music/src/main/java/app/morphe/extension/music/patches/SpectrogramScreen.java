@@ -25,17 +25,17 @@ import android.widget.ScrollView;
 import android.widget.SeekBar;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.List;
-import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.IntConsumer;
 import java.util.function.IntFunction;
 
 import app.morphe.extension.music.settings.Settings;
-import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.MediaSessionPatch;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.ChoiceGroup;
@@ -180,13 +180,7 @@ final class SpectrogramScreen {
     private View createPlaybackButtons() {
         SpectrogramIcon playIcon = new SpectrogramIcon(SpectrogramIcon.Type.PLAY);
         ImageView play = createIconButton(SpectrogramIcon.Type.PLAY, str("accessibility_play"),
-                () -> control(controller -> {
-                    if (isPlaying(controller.getPlaybackState())) {
-                        controller.getTransportControls().pause();
-                    } else {
-                        controller.getTransportControls().play();
-                    }
-                }));
+                MediaSessionPatch::togglePlayPause);
         play.setImageDrawable(playIcon);
         play.setColorFilter(ThemeUtils.getAppBackgroundColor());
         final int padding = Dim.dp(PLAY_BUTTON_PADDING_DP);
@@ -203,22 +197,13 @@ final class SpectrogramScreen {
         LinearLayout buttons = new LinearLayout(context);
         buttons.setGravity(Gravity.CENTER);
         buttons.addView(createIconButton(SpectrogramIcon.Type.PREVIOUS, str("accessibility_previous"),
-                        () -> control(controller -> controller.getTransportControls().skipToPrevious())),
+                        MediaSessionPatch::skipToPrevious),
                 new LinearLayout.LayoutParams(skipSize, skipSize));
         buttons.addView(play, playParams);
         buttons.addView(createIconButton(SpectrogramIcon.Type.NEXT, str("accessibility_next"),
-                        () -> control(controller -> controller.getTransportControls().skipToNext())),
+                        MediaSessionPatch::skipToNext),
                 new LinearLayout.LayoutParams(skipSize, skipSize));
         return buttons;
-    }
-
-    private static void control(Consumer<MediaController> action) {
-        MediaController controller = SpectrogramPatch.getMediaController();
-        if (controller == null) {
-            Logger.printDebug(() -> "No media session to control");
-            return;
-        }
-        action.accept(controller);
     }
 
     /**
@@ -226,34 +211,29 @@ final class SpectrogramScreen {
      * a headset or at the end of a song.
      */
     private static void showPlaybackState(ImageView play, SpectrogramIcon icon) {
-        MediaController controller = SpectrogramPatch.getMediaController();
+        MediaController controller = MediaSessionPatch.getController();
         if (controller == null) return;
 
         MediaController.Callback callback = new MediaController.Callback() {
             @Override
             public void onPlaybackStateChanged(@Nullable PlaybackState state) {
-                final boolean isPlaying = isPlaying(state);
+                final boolean isPlaying = MediaSessionPatch.isPlaying(state);
                 icon.setType(isPlaying ? SpectrogramIcon.Type.PAUSE : SpectrogramIcon.Type.PLAY);
                 play.setContentDescription(str(isPlaying ? "accessibility_pause" : "accessibility_play"));
             }
         };
         play.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
             @Override
-            public void onViewAttachedToWindow(View view) {
+            public void onViewAttachedToWindow(@NonNull View view) {
                 controller.registerCallback(callback);
                 callback.onPlaybackStateChanged(controller.getPlaybackState());
             }
 
             @Override
-            public void onViewDetachedFromWindow(View view) {
+            public void onViewDetachedFromWindow(@NonNull View view) {
                 controller.unregisterCallback(callback);
             }
         });
-    }
-
-    private static boolean isPlaying(@Nullable PlaybackState state) {
-        return state != null && (state.getState() == PlaybackState.STATE_PLAYING
-                || state.getState() == PlaybackState.STATE_BUFFERING);
     }
 
     // endregion

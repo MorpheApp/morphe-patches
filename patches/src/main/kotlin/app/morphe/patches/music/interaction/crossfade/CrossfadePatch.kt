@@ -31,6 +31,7 @@ import app.morphe.patches.shared.MdxMediaRouteButtonPerformClickFingerprint
 import app.morphe.patches.music.shared.MedialibPlayerSeekToFingerprint
 import app.morphe.patches.music.video.mode.AudioVideoToggleFingerprint
 import app.morphe.patches.music.video.mode.audioVideoModePatch
+import app.morphe.patches.shared.misc.mediasession.mediaSessionHookPatch
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
@@ -100,6 +101,7 @@ val crossfadePatch = patch(
         settingsPatch,
         versionCheckPatch,
         audioVideoModePatch,
+        mediaSessionHookPatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
@@ -110,10 +112,7 @@ val crossfadePatch = patch(
                 key = "morphe_music_crossfade_screen",
                 sorting = PreferenceScreenPreference.Sorting.UNSORTED,
                 preferences = setOf(
-                    SwitchPreference(
-                        key = "morphe_music_crossfade_enabled",
-                        tag = "app.morphe.extension.music.settings.preference.CrossfadeEnabledPreference"
-                    ),
+                    SwitchPreference("morphe_music_crossfade_enabled"),
                     ListPreference("morphe_music_crossfade_curve"),
                     NonInteractivePreference(
                         key = "morphe_music_crossfade_curve_preview",
@@ -157,6 +156,12 @@ val crossfadePatch = patch(
         StopVideoFingerprint.method.addReturnEarlyHook(
             "p0, p1",
             "onBeforeStopVideo(Ljava/lang/Object;I)Z"
+        )
+
+        // Returns early for the playback of an outgoing player, the extension closes it later.
+        CloseSabrPlaybackFingerprint.method.addReturnEarlyHook(
+            "p0",
+            "onBeforeClosePlayback(Ljava/lang/Object;)Z"
         )
 
         // Runs before the dismissal's stopVideo(5), so that stop is let through instead of
