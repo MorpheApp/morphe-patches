@@ -17,6 +17,7 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.newInstance
 import app.morphe.patcher.opcode
 import app.morphe.patcher.string
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
 /**
@@ -160,6 +161,23 @@ internal object RecyclerBinderUnmountFingerprint : Fingerprint(
             type = "Landroid/support/v7/widget/RecyclerView;",
             location = MatchAfterImmediately()
         )
+    )
+)
+
+/**
+ * Calculates a layout, or waits until the thread that already calculates it is done.
+ */
+internal object LayoutStateFutureFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    parameters = listOf("I"),
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            returnType = "Ljava/lang/Object;",
+            parameters = listOf("Ljava/util/concurrent/Future;")
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        string("FUTURE_TASK_END", location = MatchAfterWithin(15))
     )
 )
 

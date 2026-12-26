@@ -7,6 +7,7 @@
 
 package app.morphe.extension.youtube.patches;
 
+import android.os.SystemClock;
 import android.support.v7.widget.RecyclerView;
 
 import androidx.annotation.Nullable;
@@ -35,6 +36,16 @@ public final class FixLithoLayoutLoopPatch {
      * How long to wait before checking again if a list is measured.
      */
     private static final long MEASURE_CHECK_DELAY_MILLISECONDS = 100;
+
+    /**
+     * The main thread waiting for a layout for at least this long is logged.
+     */
+    private static final long SLOW_LAYOUT_WAIT_MILLISECONDS = 500;
+
+    /**
+     * When the main thread started to wait for a layout. Accessed only on the main thread.
+     */
+    private static long layoutWaitStartTime;
 
     /**
      * Injection point.
@@ -81,5 +92,29 @@ public final class FixLithoLayoutLoopPatch {
                 list.patch_releaseItems();
             }
         }, MEASURE_CHECK_DELAY_MILLISECONDS);
+    }
+
+    /**
+     * Injection point.
+     * Called on any thread before it gets a layout, which another thread may still calculate.
+     */
+    public static void onLayoutWaitStarted() {
+        if (Logger.isDebugEnabled() && Utils.isCurrentlyOnMainThread()) {
+            layoutWaitStartTime = SystemClock.elapsedRealtime();
+        }
+    }
+
+    /**
+     * Injection point.
+     * Called on any thread after it got the layout.
+     */
+    public static void onLayoutWaitFinished() {
+        if (!Logger.isDebugEnabled() || !Utils.isCurrentlyOnMainThread() || layoutWaitStartTime == 0) return;
+
+        final long duration = SystemClock.elapsedRealtime() - layoutWaitStartTime;
+        layoutWaitStartTime = 0;
+        if (duration >= SLOW_LAYOUT_WAIT_MILLISECONDS) {
+            Logger.printDebug(() -> "Main thread was frozen by a layout of another thread for: " + duration + "ms");
+        }
     }
 }

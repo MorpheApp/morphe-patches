@@ -184,5 +184,19 @@ val fixLithoLayoutLoopPatch = patch(
                 )
             }
         }
+
+        // Log how long the main thread waits for a layout thread, as the app is frozen until then.
+        LayoutStateFutureFingerprint.let {
+            it.method.apply {
+                addInstruction(
+                    it.instructionMatches[1].index + 1,
+                    "invoke-static { }, $EXTENSION_CLASS->onLayoutWaitFinished()V"
+                )
+                addInstruction(
+                    it.instructionMatches.first().index,
+                    "invoke-static { }, $EXTENSION_CLASS->onLayoutWaitStarted()V"
+                )
+            }
+        }
     }
 }
