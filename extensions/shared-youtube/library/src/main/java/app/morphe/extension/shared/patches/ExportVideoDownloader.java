@@ -8,6 +8,7 @@
 package app.morphe.extension.shared.patches;
 
 import static app.morphe.extension.shared.StringRef.str;
+import static app.morphe.extension.shared.patches.ForceOriginalAudioPatch.ORIGINAL_AUDIO_TRACK_ID_SUFFIX;
 
 import android.app.Activity;
 import android.content.Context;
@@ -132,10 +133,6 @@ public final class ExportVideoDownloader {
 
     private static final Pattern CODECS_PATTERN = Pattern.compile("codecs=\"([^\"]+)\"");
     private static final Pattern QUALITY_LABEL_PATTERN = Pattern.compile("^(\\d+)p");
-    /**
-     * The id of the audio track of the original language ends with this, such as "en.4".
-     */
-    private static final String ORIGINAL_AUDIO_TRACK_SUFFIX = ".4";
 
     private static final String TEMP_FOLDER = "morphe_downloads";
     private static final String TEMP_FILE_SUFFIX = ".tmp";
@@ -332,7 +329,7 @@ public final class ExportVideoDownloader {
                         final int dot = trackId.lastIndexOf('.');
                         String language = dot < 0 ? trackId : trackId.substring(0, dot);
                         String name = track.getDisplayName().isEmpty() ? language : track.getDisplayName();
-                        tracks.add(new Track(trackId, name, language, trackId.endsWith(ORIGINAL_AUDIO_TRACK_SUFFIX)));
+                        tracks.add(new Track(trackId, name, language, trackId.endsWith(ORIGINAL_AUDIO_TRACK_ID_SUFFIX)));
                     }
                 }
             }

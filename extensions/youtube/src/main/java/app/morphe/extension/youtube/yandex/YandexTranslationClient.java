@@ -18,16 +18,12 @@ import org.json.JSONObject;
 import java.io.IOException;
 import java.net.HttpURLConnection;
 import java.nio.charset.StandardCharsets;
-import java.security.GeneralSecurityException;
 import java.security.SecureRandom;
 import java.util.Base64;
 import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
-
-import javax.crypto.Mac;
-import javax.crypto.spec.SecretKeySpec;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -74,7 +70,6 @@ final class YandexTranslationClient {
      */
     private static final String PROXY_STATUS_HEADER = "X-Yandex-Status";
     private static final String PROTOBUF_TYPE = "application/x-protobuf";
-    private static final String SIGNATURE_ALGORITHM = "HmacSHA256";
     private static final int DEVICE_ID_BYTES = 16;
 
     private static final int CONNECT_TIMEOUT_MILLISECONDS = 15_000;
@@ -321,12 +316,6 @@ final class YandexTranslationClient {
     }
 
     static String sign(byte[] data) {
-        try {
-            Mac mac = Mac.getInstance(SIGNATURE_ALGORITHM);
-            mac.init(new SecretKeySpec(BROWSER_SIGNING_KEY.getBytes(StandardCharsets.US_ASCII), SIGNATURE_ALGORITHM));
-            return HashUtils.toHex(mac.doFinal(data));
-        } catch (GeneralSecurityException ex) {
-            throw new IllegalStateException(ex);
-        }
+        return HashUtils.toHex(HashUtils.hmac(HashUtils.HMAC_SHA_256, BROWSER_SIGNING_KEY, data));
     }
 }

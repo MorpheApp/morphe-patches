@@ -18,16 +18,11 @@ import java.io.IOException;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
-import java.security.InvalidKeyException;
-import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
-
-import javax.crypto.Mac;
-import javax.crypto.spec.SecretKeySpec;
 
 import app.morphe.extension.music.patches.animatedartwork.ArtworkDuration;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
@@ -40,6 +35,7 @@ import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.utils.HashUtils;
 import app.morphe.extension.shared.utils.JsonUtils;
 
 public final class SpotifyProvider implements LyricsProvider {
@@ -213,8 +209,7 @@ public final class SpotifyProvider implements LyricsProvider {
         return connection;
     }
 
-    private static String generateTotp(long timestampMs, String secret)
-            throws NoSuchAlgorithmException, InvalidKeyException {
+    private static String generateTotp(long timestampMs, String secret) {
         final long epochSeconds = timestampMs / 1000;
         final long counter = epochSeconds / 30;
 
@@ -225,10 +220,7 @@ public final class SpotifyProvider implements LyricsProvider {
             tmp >>= 8;
         }
 
-        Mac mac = Mac.getInstance("HmacSHA1");
-        byte[] secretBytes = secret.getBytes(StandardCharsets.UTF_8);
-        mac.init(new SecretKeySpec(secretBytes, "HmacSHA1"));
-        byte[] hash = mac.doFinal(counterBytes);
+        byte[] hash = HashUtils.hmac(HashUtils.HMAC_SHA_1, secret, counterBytes);
 
         final int offset = hash[hash.length - 1] & 0x0F;
         final int binary = ((hash[offset] & 0x7F) << 24)
