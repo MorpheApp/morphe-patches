@@ -532,7 +532,7 @@ final class GlassNavigationBarSearchButton extends View {
     }
 
     @SuppressWarnings("deprecation")
-    private static int getNavigationBarInset(View view) {
+    static int getNavigationBarInset(View view) {
         WindowInsets insets = view.getRootWindowInsets();
         if (insets == null) {
             return 0;
