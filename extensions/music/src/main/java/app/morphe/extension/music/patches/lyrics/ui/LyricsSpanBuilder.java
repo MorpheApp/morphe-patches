@@ -449,7 +449,7 @@ public final class LyricsSpanBuilder {
                 shiftSpans(words, wordsOnSmall ? smallStart : 0), wordsOnSmall);
     }
 
-    private static List<WordTiming> shiftSpans(@Nullable List<WordTiming> spans, int by) {
+    static List<WordTiming> shiftSpans(@Nullable List<WordTiming> spans, int by) {
         if (spans == null || spans.isEmpty() || by == 0) {
             return spans;
         }
@@ -473,20 +473,26 @@ public final class LyricsSpanBuilder {
         if (raw == null) {
             return null;
         }
-        if (LyricsTextUtils.isSecondaryLine(line)) {
-            raw = LyricsBracketSplitter.stripAllBrackets(raw);
+        final boolean secondary = LyricsTextUtils.isSecondaryLine(line);
+        String translation = raw.trim();
+        String original = line.text().trim();
+        if (secondary) {
+            translation = LyricsBracketSplitter.stripAllBrackets(translation).trim();
+            original = LyricsBracketSplitter.stripAllBrackets(original).trim();
             // The lead's translation carried down onto its background vocal would only repeat it.
             if (index > 0) {
                 String prevRaw = translatedLines.get(index - 1);
-                if (prevRaw != null && prevRaw.trim().equalsIgnoreCase(raw.trim())) {
+                if (prevRaw != null && prevRaw.trim().equalsIgnoreCase(translation)) {
                     return null;
                 }
             }
         }
-        String trimmed = raw.trim();
-        String origTrimmed = LyricsTextUtils.displayLineText(line).trim();
-        return !trimmed.isEmpty() && !trimmed.equalsIgnoreCase(origTrimmed)
-                ? trimmed : null;
+        if (translation.isEmpty() || translation.equalsIgnoreCase(original)) {
+            return null;
+        }
+        return secondary && Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.get()
+                ? LyricsBracketSplitter.withBracketsOf(line.text(), translation)
+                : translation;
     }
 
     @Nullable

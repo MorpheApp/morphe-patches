@@ -1,0 +1,104 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches/pull/7134
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ */
+
+package app.morphe.extension.music.patches.lyrics.ui;
+
+import android.content.Context;
+import android.os.SystemClock;
+import android.view.Choreographer;
+import android.view.View;
+
+import androidx.annotation.NonNull;
+
+/**
+ * Preview of an animation style in the settings. Plays in a loop for as long as it can be seen.
+ *
+ * @param <T> The style to choose.
+ */
+public abstract class LoopingPreviewView<T> extends View implements Choreographer.FrameCallback {
+
+    private T style;
+    private long loopStartUptimeMs;
+    private boolean frameLoopActive;
+
+    LoopingPreviewView(Context context, T initialStyle) {
+        super(context);
+        style = initialStyle;
+    }
+
+    final T getStyle() {
+        return style;
+    }
+
+    public final void setStyle(T newStyle) {
+        if (style != newStyle) {
+            style = newStyle;
+            onStyleChanged();
+            restartLoop();
+        }
+    }
+
+    protected void onStyleChanged() {
+    }
+
+    /** Plays the animation from its start. */
+    protected void restartLoop() {
+        loopStartUptimeMs = SystemClock.uptimeMillis();
+        invalidate();
+    }
+
+    final long getLoopElapsedMs() {
+        return SystemClock.uptimeMillis() - loopStartUptimeMs;
+    }
+
+    @Override
+    protected void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        restartLoop();
+        updateFrameLoop();
+    }
+
+    @Override
+    protected void onDetachedFromWindow() {
+        stopFrameLoop();
+        super.onDetachedFromWindow();
+    }
+
+    @Override
+    protected void onWindowVisibilityChanged(int visibility) {
+        super.onWindowVisibilityChanged(visibility);
+        updateFrameLoop();
+    }
+
+    @Override
+    protected void onVisibilityChanged(@NonNull View changedView, int visibility) {
+        super.onVisibilityChanged(changedView, visibility);
+        updateFrameLoop();
+    }
+
+    private void updateFrameLoop() {
+        if (!isAttachedToWindow() || getWindowVisibility() != VISIBLE || !isShown()) {
+            stopFrameLoop();
+        } else if (!frameLoopActive) {
+            frameLoopActive = true;
+            Choreographer.getInstance().postFrameCallback(this);
+        }
+    }
+
+    private void stopFrameLoop() {
+        frameLoopActive = false;
+        Choreographer.getInstance().removeFrameCallback(this);
+    }
+
+    @Override
+    public final void doFrame(long frameTimeNanos) {
+        if (frameLoopActive) {
+            invalidate();
+            Choreographer.getInstance().postFrameCallback(this);
+        }
+    }
+}

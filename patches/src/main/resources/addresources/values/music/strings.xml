@@ -1135,10 +1135,13 @@ Required cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
     <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
     <string name="morphe_music_lyrics_word_anim_karaoke_desc">Highlights only the active word and dims earlier words again</string>
     <string name="morphe_music_lyrics_scroll_animation_title">Scroll animation</string>
-    <string name="morphe_music_lyrics_scroll_animation_summary">Spring moves each line a little after the one above it. Relaxed is slower and keeps inactive lines full size. Simple saves battery on slower devices</string>
     <string name="morphe_music_lyrics_scroll_animation_entry_simple">Simple</string>
     <string name="morphe_music_lyrics_scroll_animation_entry_spring">Spring</string>
     <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Relaxed</string>
+    <string name="morphe_music_lyrics_scroll_animation_style_label">Animation style</string>
+    <string name="morphe_music_lyrics_scroll_animation_simple_desc">Moves all lines together with a direct scroll, saving battery on slower devices</string>
+    <string name="morphe_music_lyrics_scroll_animation_spring_desc">Moves each line a little after the one above it with a smooth spring curve</string>
+    <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Scrolls more slowly with a gentle wave and keeps inactive lines full size</string>
     <string name="morphe_music_lyrics_blur_inactive_title">Blur inactive lines</string>
     <string name="morphe_music_lyrics_blur_inactive_summary">Softly blurs every line that is not currently being sung, more so further away (Android 12 and later). Before Android 12, inactive lines stay sharp</string>
     <string name="morphe_music_lyrics_gap_dots_title">Show instrumental break dots</string>
@@ -1149,6 +1152,8 @@ Required cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
     <string name="morphe_music_lyrics_line_scale_summary">Draws every line that is not currently being sung slightly smaller, on top of dimming it</string>
     <string name="morphe_music_lyrics_split_background_title">Show background vocals separately</string>
     <string name="morphe_music_lyrics_split_background_summary">Separates background vocals and harmony from the lead line. Moves a background vocal written in brackets, such as \"(Oh) I want you\", out of the sung line into a dimmer line of its own</string>
+    <string name="morphe_music_lyrics_preserve_background_brackets_title">Keep brackets on background vocals</string>
+    <string name="morphe_music_lyrics_preserve_background_brackets_summary">Keeps parentheses like \"(Oh)\" around background vocals, including their translations and romanization</string>
     <string name="morphe_music_lyrics_hidden_lines_title">Hide lyrics lines</string>
     <string name="morphe_music_lyrics_hidden_lines_entry_none">Off</string>
     <string name="morphe_music_lyrics_hidden_lines_entry_played">Played lines</string>
@@ -1309,7 +1314,12 @@ Tap below twice to record a SponsorBlock segment"</string>
     <string name="morphe_music_lyrics_transcribe_apply_align">Apply alignment</string>
     <string name="morphe_music_lyrics_transcribe_prompt">Request QuickLRC transcription</string>
     <string name="morphe_music_lyrics_none_available">No lyrics available</string>
+    <string name="morphe_music_lyrics_none_available_subtitle">Long-press refresh below to search or import lyrics</string>
     <string name="morphe_music_lyrics_instrumental">Instrumental</string>
+    <string name="morphe_music_lyrics_instrumental_subtitle_1">Let it flow and enjoy the music</string>
+    <string name="morphe_music_lyrics_instrumental_subtitle_2">No vocals here, just the music</string>
+    <string name="morphe_music_lyrics_instrumental_subtitle_3">Sit back and let the melody play</string>
+    <string name="morphe_music_lyrics_instrumental_subtitle_4">Pure music, no words needed</string>
     <string name="morphe_music_lyrics_show_instrumental_title">Show Instrumental</string>
     <string name="morphe_music_lyrics_show_instrumental_summary">Shows \"Instrumental\" on the lyrics page for instrumental tracks instead of lyrics</string>
     <string name="morphe_music_lyrics_transcribe_working">Transcribing</string>

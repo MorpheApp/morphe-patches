@@ -23,6 +23,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 import app.morphe.extension.music.patches.lyrics.ui.LyricsFontManager;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsFontManager.FontImportResult;
+import app.morphe.extension.music.patches.lyrics.ui.LyricsPanelInstaller;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.ui.CustomDialog;
@@ -82,6 +83,7 @@ public class LyricsCustomFontPreference extends Preference {
                             LyricsFontManager.clearCustomFont(appContext);
                             Utils.runOnMainThread(() -> {
                                 updateSummary();
+                                LyricsPanelInstaller.onCustomFontLoaded();
                                 Utils.showToastShort(str("morphe_music_lyrics_custom_font_cleared"));
                             });
                         }) : null)
@@ -127,6 +129,7 @@ public class LyricsCustomFontPreference extends Preference {
                         if (pref != null) {
                             pref.updateSummary();
                         }
+                        LyricsPanelInstaller.onCustomFontLoaded();
                         Utils.showToastShort(str("morphe_music_lyrics_custom_font_applied", result.displayLabel()));
                     });
                 } catch (Exception ex) {

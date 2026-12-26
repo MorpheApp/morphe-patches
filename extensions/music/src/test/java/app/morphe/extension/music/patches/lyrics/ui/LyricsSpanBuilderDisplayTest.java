@@ -9,6 +9,7 @@ package app.morphe.extension.music.patches.lyrics.ui;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Before;
@@ -19,6 +20,7 @@ import java.util.List;
 import app.morphe.extension.music.patches.lyrics.LyricsTestEnv;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.Word;
+import app.morphe.extension.music.settings.Settings;
 
 public class LyricsSpanBuilderDisplayTest {
 
@@ -226,5 +228,29 @@ public class LyricsSpanBuilderDisplayTest {
     @Test
     public void isSecondaryLineTagBrackets() {
         assertFalse(LyricsTextUtils.isSecondaryLine(new LyricsLine(0, "【Verse】hello")));
+    }
+
+    @Test
+    public void preserveBackgroundBracketsKeepsDisplayAndTranslationBrackets() {
+        Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.save(true);
+        try {
+            LyricsLine lead = new LyricsLine(0, "hello");
+            LyricsLine bg = new LyricsLine(100, "(あ)", List.of(), null, false, true);
+            LyricsLine standaloneBracketed = new LyricsLine(150, "(い)");
+            LyricsLine unbracketedBg = new LyricsLine(200, "え", List.of(), null, false, true);
+
+            assertEquals("(あ)", LyricsTextUtils.displayLineText(bg));
+            assertEquals("(い)", LyricsTextUtils.displayLineText(standaloneBracketed));
+            assertEquals("え", LyricsTextUtils.displayLineText(unbracketedBg));
+
+            List<String> translations = List.of("hello", "ah", "ee", "eh");
+            assertEquals("(ah)", LyricsSpanBuilder.translationAt(bg, 1, translations));
+            assertEquals("(ee)", LyricsSpanBuilder.translationAt(standaloneBracketed, 2, translations));
+            assertEquals("eh", LyricsSpanBuilder.translationAt(unbracketedBg, 3, translations));
+            assertNull(LyricsSpanBuilder.translationAt(bg, 1, List.of("hello", "(hello)", "eh")));
+            assertEquals(lead.text(), LyricsTextUtils.displayLineText(lead));
+        } finally {
+            Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.save(false);
+        }
     }
 }

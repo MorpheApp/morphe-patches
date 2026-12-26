@@ -34,6 +34,7 @@ import app.morphe.extension.music.patches.lyrics.model.Word;
 import app.morphe.extension.music.patches.lyrics.romanizers.KanaRomanizer;
 import app.morphe.extension.music.patches.lyrics.romanizers.ScriptDetector;
 import app.morphe.extension.music.patches.lyrics.utils.TextTrim;
+import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 
@@ -938,14 +939,14 @@ public final class TTMLParser {
                         bgTransBuf.append(' ');
                     } else if (inBgRoman) {
                         bgRomanBuf.append(' ');
-                    } else if (inBgWord) {
-                        bgWordBuf.append(' ');
                     } else if (inRubyContainer) {
                         if (inRubyBase) {
                             rubyBaseBuf.append(' ');
                         } else if (inRubyText) {
                             rubyTextBuf.append(' ');
                         }
+                    } else if (inBgWord) {
+                        bgWordBuf.append(' ');
                     } else if (inBg && bgWrapperDepth == 0) {
                         endWordWithBreak(bgWords, bgFullText);
                     } else if (inTranslation) {
@@ -987,12 +988,20 @@ public final class TTMLParser {
                         if (inBg && inBgWord) {
                             rubyContainerBegin = bgWordBegin;
                             rubyContainerEnd = bgWordEnd;
-                            inBgWord = false;
                         } else if (!inBg && inWord) {
                             rubyContainerBegin = wordBegin;
                             rubyContainerEnd = wordEnd;
-                            inWord = false;
                         }
+                    }
+                    // The word stays open around the ruby. What it holds so far comes before the ruby.
+                    if (inBg && inBgWord && Utils.isNotEmpty(bgWordBuf)) {
+                        String rawBgWord = bgWordBuf.toString();
+                        addWord(bgWords, bgFullText, rawBgWord, bgWordBegin, bgWordEnd, rawBgWord.contains("\n"));
+                        bgWordBuf.setLength(0);
+                    } else if (!inBg && inWord && Utils.isNotEmpty(wordBuf)) {
+                        String rawWord = wordBuf.toString();
+                        addWord(words, fullText, rawWord, wordBegin, wordEnd, rawWord.contains("\n"));
+                        wordBuf.setLength(0);
                     }
                 } else if ("base".equals(ruby) && inRubyContainer) {
                     inRubyBase = true;
@@ -1081,11 +1090,6 @@ public final class TTMLParser {
                     } else if (inBgRoman) {
                         inBgRoman = false;
                         addInlineText(bgInlineRoma, "bg", bgRomanBuf);
-                    } else if (inBgWord) {
-                        inBgWord = false;
-                        // A line break in the word is only layout of the file.
-                        String rawBgWord = bgWordBuf.toString();
-                        addWord(bgWords, bgFullText, rawBgWord, bgWordBegin, bgWordEnd, rawBgWord.contains("\n"));
                     } else if (inRubyText && inRubyContainer) {
                         if (rubyTextInnerDepth > 0) {
                             rubyTextInnerDepth--;
@@ -1153,6 +1157,11 @@ public final class TTMLParser {
                                 }
                             }
                         }
+                    } else if (inBgWord) {
+                        inBgWord = false;
+                        // A line break in the word is only layout of the file.
+                        String rawBgWord = bgWordBuf.toString();
+                        addWord(bgWords, bgFullText, rawBgWord, bgWordBegin, bgWordEnd, rawBgWord.contains("\n"));
                     } else if (inBg && bgWrapperDepth > 0) {
                         bgWrapperDepth--;
                     } else if (inBg) {
@@ -1187,14 +1196,14 @@ public final class TTMLParser {
                     bgTransBuf.append(raw);
                 } else if (inBgRoman) {
                     bgRomanBuf.append(raw);
-                } else if (inBgWord) {
-                    bgWordBuf.append(raw);
                 } else if (inRubyBase && inRubyContainer) {
                     rubyBaseBuf.append(raw);
                 } else if (inRubyText && inRubyContainer) {
                     rubyTextBuf.append(raw);
                 } else if (inRubyContainer) {
                     // Text between the base and the ruby text is only layout whitespace.
+                } else if (inBgWord) {
+                    bgWordBuf.append(raw);
                 } else if (inBg && bgWrapperDepth == 0) {
                     if (!isWhitespace) {
                         bgFullText.append(raw);
@@ -1292,8 +1301,11 @@ public final class TTMLParser {
         }
         String bgText = normalizeText(bgFullText.toString());
         if (!bgText.trim().isEmpty()) {
-            String cleanBgText = bgText.replaceAll("^[(（]+", "").replaceAll("[)）]+$", "").trim();
-            stripBgWordParens(bgWords);
+            String cleanBgText = bgText.trim();
+            if (!Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.get()) {
+                cleanBgText = bgText.replaceAll("^[(（]+", "").replaceAll("[)）]+$", "").trim();
+                stripBgWordParens(bgWords);
+            }
             if (!cleanBgText.isEmpty()) {
                 final long bgStart = bgBeginMs > 0 ? bgBeginMs : (bgWords.isEmpty() ? pBegin : bgWords.get(0).startMs());
                 final long bgEnd = bgEndMs > 0 ? bgEndMs : (bgWords.isEmpty() ? pEnd : bgWords.get(bgWords.size() - 1).endMs());

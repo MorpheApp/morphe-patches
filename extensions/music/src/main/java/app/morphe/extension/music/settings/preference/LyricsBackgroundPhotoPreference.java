@@ -53,7 +53,7 @@ public final class LyricsBackgroundPhotoPreference extends Preference {
     @Override
     protected View onCreateView(ViewGroup parent) {
         View view = super.onCreateView(parent);
-        LyricsAppearanceUi.followPhoto(view, this::notifyChanged);
+        LyricsAppearanceUi.followPhotoAndFont(view, this::notifyChanged);
         return view;
     }
 

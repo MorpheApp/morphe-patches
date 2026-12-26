@@ -69,6 +69,9 @@ public final class LyricsFontManager {
     private static volatile Typeface cachedRegularTypeface;
     @Nullable
     private static volatile FontMetadata cachedMetadata;
+    /** Value of the font setting the cached typefaces were loaded for. */
+    @Nullable
+    private static String loadedFontSetting;
 
     private LyricsFontManager() {
     }
@@ -397,6 +400,19 @@ public final class LyricsFontManager {
         return fontRevision;
     }
 
+    /**
+     * Reloads the font after the setting changed. Importing and clearing a font already does.
+     *
+     * @return If the font was reloaded.
+     */
+    static synchronized boolean reloadIfChanged(Context context) {
+        if (Settings.LYRICS_CUSTOM_FONT.get().equals(loadedFontSetting)) {
+            return false;
+        }
+        reload(context);
+        return true;
+    }
+
     /** Reloads the active custom font from disk (or clears caches when reset to default). */
     public static synchronized void reload(@Nullable Context context) {
         initialized = true;
@@ -404,6 +420,7 @@ public final class LyricsFontManager {
         cachedMainTypeface = null;
         cachedRegularTypeface = null;
         cachedMetadata = null;
+        loadedFontSetting = Settings.LYRICS_CUSTOM_FONT.get();
 
         if (context == null) {
             return;

@@ -55,7 +55,7 @@ final class DynamicBackgroundView extends View {
     private static final long FRAME_INTERVAL_MS = 50L;
     private static final long MIN_FRAME_DELAY_MS = 16L;
     /** How often a paused track is checked for playback resuming. */
-    private static final long PAUSED_POLL_INTERVAL_MS = 250L;
+    private static final long PAUSED_POLL_INTERVAL_MS = 100L;
     private static final long ARTWORK_TRANSITION_DURATION_MS = 1000L;
     private static final long ROTATION_TICK_INTERVAL_MS = 50L;
     /** Frames further apart than this, such as after a pause, do not jump the animation ahead. */
@@ -203,8 +203,7 @@ final class DynamicBackgroundView extends View {
             return;
         }
         fullscreenSurface = fullscreen;
-        lastDrawUptimeMs = 0;
-        lastRotationTickUptimeMs = 0;
+        resetFrameTiming();
         updateActive();
         invalidate();
     }
@@ -461,8 +460,7 @@ final class DynamicBackgroundView extends View {
     @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
-        lastDrawUptimeMs = 0;
-        lastRotationTickUptimeMs = 0;
+        resetFrameTiming();
         updateActive();
     }
 
@@ -471,6 +469,12 @@ final class DynamicBackgroundView extends View {
         super.onDetachedFromWindow();
         removeCallbacks(frameRunnable);
         releaseVisualizer();
+    }
+
+    /** The next frame starts a new time span, so time without frames does not move the animation. */
+    private void resetFrameTiming() {
+        lastDrawUptimeMs = 0;
+        lastRotationTickUptimeMs = 0;
     }
 
     @Override
@@ -488,6 +492,7 @@ final class DynamicBackgroundView extends View {
     private void updateActive() {
         if (!isActive()) {
             removeCallbacks(frameRunnable);
+            resetFrameTiming();
             releaseVisualizer();
             return;
         }
@@ -556,8 +561,11 @@ final class DynamicBackgroundView extends View {
         }
         if (needsNextFrame()) {
             invalidate();
-        } else if (isAnimated()) {
-            postDelayed(frameRunnable, PAUSED_POLL_INTERVAL_MS);
+        } else {
+            resetFrameTiming();
+            if (isAnimated()) {
+                postDelayed(frameRunnable, PAUSED_POLL_INTERVAL_MS);
+            }
         }
     }
 
