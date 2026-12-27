@@ -61,11 +61,8 @@ public final class LocalRomanizer {
         return romanizeTrack(lines, false, background);
     }
 
-    /**
-     * Same reading, but the Han characters come from the Rime word table of the chosen
-     * language instead of the Mandarin one. This is the Rime Wordlist provider's reading;
-     * the local dictionaries still cover the scripts around the Han.
-     */
+    /** Same reading, but Han comes from the chosen language's Rime word table; the local
+     * dictionaries still cover the scripts around the Han. */
     @Nullable
     public static Result romanizeRime(List<String> lines) {
         return romanizeTrack(lines, true, null);
@@ -855,10 +852,13 @@ public final class LocalRomanizer {
         return switch (script) {
             case HAN -> {
                 if (rime) {
-                    yield RimeDictionaryStore.isReady()
-                            ? new Read(RimeRomanizer.romanize(text),
-                            "UniDict, " + RimeDictionaryStore.dictionaryName())
-                            : new Read(text, null);
+                    if (!RimeDictionaryStore.isReady()) yield new Read(text, null);
+                    // Polyphones are read from the covering compound, as on the pinyin path below.
+                    String contextual = line == null
+                            ? null : contextualPinyinSyllableReading(text, line,
+                                    RimeDictionaryStore.word());
+                    yield new Read(contextual != null ? contextual : RimeRomanizer.romanize(text),
+                            "UniDict, " + RimeDictionaryStore.dictionaryName());
                 }
                 if (!PinyinDictionaryStore.isReady()) yield new Read(text, null);
                 // Read polyphones from the covering compound, whose reading can differ from the
@@ -1112,7 +1112,7 @@ public final class LocalRomanizer {
     @Nullable
     static String contextualPinyinSyllableReading(String word, String line,
                                                   @Nullable WordReadingTable table) {
-        if (word == null || line == null || table == null || RimeDictionaryStore.isActive()) {
+        if (word == null || line == null || table == null) {
             return null;
         }
         String clean = word.trim();

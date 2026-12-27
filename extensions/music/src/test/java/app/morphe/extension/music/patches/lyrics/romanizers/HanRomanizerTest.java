@@ -12,6 +12,7 @@ import static org.junit.Assert.assertEquals;
 import org.junit.Test;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class HanRomanizerTest {
@@ -124,6 +125,43 @@ public class HanRomanizerTest {
     }
 
     // -- word followed by character --
+
+    // -- dynamic programming segmentation --
+
+    @Test
+    public void romanizeDpBeatsGreedyLongestMatch() {
+        // Greedy strands 界 alone; DP also covers 世界, so it wins.
+        HanRomanizer.Readings r = readings(
+                words("你好世", "greedy", "你好", "ni hao", "世界", "shi jie"),
+                chars('界', "jie"));
+        assertEquals("ni hao shi jie", HanRomanizer.romanize("你好世界", r));
+    }
+
+    @Test
+    public void romanizeDpPicksHeaviestCandidate() {
+        HanRomanizer.Readings r = new HanRomanizer.Readings() {
+            @Override
+            public String word(String word) {
+                return null;
+            }
+
+            @Override
+            public List<WordReadingTable.Candidate> candidates(String word) {
+                if (word.equals("一")) {
+                    return List.of(
+                            new WordReadingTable.Candidate("yi4", 2f, true, true),
+                            new WordReadingTable.Candidate("yi1", 98f, true, true));
+                }
+                return List.of();
+            }
+
+            @Override
+            public String character(char c) {
+                return null;
+            }
+        };
+        assertEquals("yi1", HanRomanizer.romanize("一", r));
+    }
 
     @Test
     public void romanizeWordThenCharacter() {

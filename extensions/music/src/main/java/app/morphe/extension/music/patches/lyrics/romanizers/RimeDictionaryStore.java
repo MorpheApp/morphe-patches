@@ -18,6 +18,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.net.MalformedURLException;
+import java.net.URI;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -25,6 +26,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -88,9 +90,9 @@ public final class RimeDictionaryStore {
                     "https://raw.githubusercontent.com/rime/rime-cantonese/"
                             + "259f0e48bba840c3a2e0d117539e96937f3d89bc/jyut6ping3.words.dict.yaml",
                     "cantonese_words.yaml",
-                    "cantonese_words_259f0e48bba840c3a2e0d117539e96937f3d89bc.bin",
+                    "cantonese_words_259f0e48bba840c3a2e0d117539e96937f3d89bc_v2.bin",
                     "粤语",
-                    new byte[]{'M', 'C', 'Y', 'W', '0', '0', '0', '1'},
+                    new byte[]{'M', 'C', 'Y', 'W', '0', '0', '0', '2'},
                     1 << 20, CHAR_SOURCE_CANTONESE, false));
     /** The word table files, one per language, opened on first use. */
     private static final Map<String, WordTableFile> TABLES = new HashMap<>();
@@ -169,7 +171,22 @@ public final class RimeDictionaryStore {
 
     /** Whether the chosen language needs a character table at all, and has it. */
     private static boolean characterTablesReady(RimeLang lang) {
-        return lang.charSource == CHAR_SOURCE_NONE || UniDictionaryStore.isReady();
+        return effectiveCharSource(lang) == CHAR_SOURCE_NONE || UniDictionaryStore.isReady();
+    }
+
+    /** What {@code AUTO} resolves to: Cantonese for {@code yue}/Hakka, none for Hokkien/Min Dong
+     * (their lists carry their own readings), pinyin otherwise. */
+    static int effectiveCharSource(RimeLang lang) {
+        return effectiveCharSource(lang.charSource, lang.code);
+    }
+
+    static int effectiveCharSource(int charSource, String code) {
+        if (charSource != CHAR_SOURCE_AUTO) return charSource;
+        return switch (code) {
+            case "yue", "hak" -> CHAR_SOURCE_CANTONESE;
+            case "nan", "cdo" -> CHAR_SOURCE_NONE;
+            default -> CHAR_SOURCE_PINYIN;
+        };
     }
 
     /**
@@ -257,7 +274,7 @@ public final class RimeDictionaryStore {
     @Nullable
     private static String reading(char c, @Nullable RimeLang lang) {
         if (lang == null) return null;
-        return switch (lang.charSource) {
+        return switch (effectiveCharSource(lang)) {
             case CHAR_SOURCE_CANTONESE -> UniDictionaryStore.cantoneseReading(c);
             case CHAR_SOURCE_PINYIN -> UniDictionaryStore.pinyinReading(c);
             default -> null;
@@ -531,13 +548,13 @@ public final class RimeDictionaryStore {
     /** Whether the table of the language in use needs the character tables beside it. */
     public static boolean needsCharacterTable() {
         RimeLang lang = lang();
-        return lang != null && lang.charSource != CHAR_SOURCE_NONE;
+        return lang != null && effectiveCharSource(lang) != CHAR_SOURCE_NONE;
     }
 
     /** Whether any ticked table reads characters through the character tables. */
     private static boolean anySelectedNeedsCharacterTable() {
         for (RimeLang lang : langs().values()) {
-            if (lang.charSource != CHAR_SOURCE_NONE) return true;
+            if (effectiveCharSource(lang) != CHAR_SOURCE_NONE) return true;
         }
         return false;
     }
@@ -594,38 +611,328 @@ public final class RimeDictionaryStore {
         WordTableFile table = table(lang);
         // A word list larger than the table it is read into cannot add anything the table
         // would keep, so a list past this size is not fetched at all.
-        table.build(directory, lang.url, lang.archive, RimeDictionaryStore::addWords, listener,
-                lang.custom ? MAX_SOURCE_BYTES : Long.MAX_VALUE);
+        table.build(directory, lang.url, lang.archive,
+                (archive, builder, buildListener) -> addWords(lang.url, lang.custom, archive, builder,
+                        buildListener),
+                listener, MAX_SOURCE_BYTES);
         WordReadingTable built = table.open();
         listener.onReady(built == null ? 0 : built.size());
     }
 
+    /** How many dictionaries one list may pull in through {@code import_tables}, itself included. */
+    private static final int MAX_IMPORTED_FILES = 32;
+    /** Download bytes for one whole list, its imports included, however many files that spans. */
+    private static final long MAX_TOTAL_DOWNLOAD_BYTES = 128L << 20;
+    /** How long one whole list may take to fetch and read, imports included. */
+    private static final long DOWNLOAD_DEADLINE_NANOS =
+            java.util.concurrent.TimeUnit.SECONDS.toNanos(120);
+    /** Entries one archive may carry before its main list is looked for no further. */
+    private static final int MAX_ZIP_ENTRIES = 1024;
+    /** Decompressed bytes one archive may expand to while being scanned or read. */
+    private static final long MAX_ZIP_BYTES = 192L << 20;
+    /** Column labels one header may declare; librime only ever reads four of them. */
+    private static final int MAX_COLUMNS = 64;
+    /** Characters of composed reading a codeless word may reach before it is left out. */
+    private static final int MAX_COMPOSED_READING_CHARS = 512;
+
+    /** The reading weight read from one column, with the column's own spelling still attached. */
+    record ParsedWeight(float weight, boolean hasWeight, boolean percent) {
+        static final ParsedWeight MISSING = new ParsedWeight(0f, false, false);
+    }
+
     /**
-     * Reads a word list into the table. A list may arrive as the YAML itself or as a zip holding
-     * it; the zip is read from its entry rather than unpacked, so nothing it names can be written
-     * outside the dictionary directory.
-     *
-     * <p>A word may list the readings it shares with others in brackets; the first is the one
-     * wanted. The table itself keeps the first reading of a surface form, which is the one a list
-     * sorted by frequency puts first.
+     * Reads a word list and its header imports into the table. A zip is read from its entries,
+     * never unpacked to disk; a plain list's imports are fetched from beside it under the same
+     * bounds. Parsing follows librime (see {@link #collectFromStream}); words listed without a
+     * reading are composed afterwards from the single-character readings.
      */
-    private static void addWords(File archive, WordReadingTable.Builder builder,
+    static void addWords(String baseUrl, boolean custom, File archive,
+                       WordReadingTable.Builder builder,
                                  RomanizationDictionary.Listener listener) throws IOException {
+        CollectState state = new CollectState();
+        state.downloadRemaining = Math.max(0,
+                MAX_TOTAL_DOWNLOAD_BYTES - archive.length());
+        Set<String> visited = new LinkedHashSet<>();
         // The address decides the name, but the bytes decide how to read it: an archive served
         // from an address without ".zip" at the end is still an archive, and reading it as text
         // would fill the table with the zip header instead of failing.
         if (!isArchive(archive)) {
+            Header header;
             try (InputStream in = new BufferedInputStream(new FileInputStream(archive), 1 << 16)) {
-                readWords(in, builder, listener);
+                header = collectFromStream(in, builder, state, listener);
             }
-            return;
+            visited.add(canonicalImportKey(baseUrl));
+            collectRemoteImports(baseUrl, header.imports, visited, state, builder, listener);
+        } else {
+            List<String> entries = zipEntryNames(archive);
+            String main = firstEntry(entries, true);
+            if (main == null) main = firstEntry(entries, false);
+            if (main == null) {
+                throw new IOException("no .dict.yaml inside " + archive.getName());
+            }
+            // Imports resolve from the main .dict.yaml, never from sibling zip entries.
+            collectZipEntry(archive, main, builder, state, listener);
+        }
+        composeCodeless(state, builder);
+        listener.onBuilding(100);
+    }
+
+    /** The first entry of the archive that is a word list, preferring {@code .dict.yaml} names. */
+    @Nullable
+    private static String firstEntry(List<String> entries, boolean dictOnly) {
+        for (String entry : entries) {
+            if (dictOnly ? isDictFile(entry) : isWordList(entry)) return entry;
+        }
+        return null;
+    }
+
+    /** Fetches and reads the dictionaries a plain list imports from beside it, recursively. */
+    private static void collectRemoteImports(String baseUrl, List<String> imports,
+                                             Set<String> visited, CollectState state,
+                                             WordReadingTable.Builder builder,
+                                             RomanizationDictionary.Listener listener) {
+        for (String importName : imports) {
+            for (String candidate : importCandidates(importName)) {
+                if (visited.size() >= MAX_IMPORTED_FILES || state.budget.exhausted
+                        || state.downloadRemaining <= 0) return;
+                String resolved = resolveImportUrl(baseUrl, candidate);
+                if (resolved == null || !visited.add(canonicalImportKey(resolved))) continue;
+                if (collectRemoteFile(baseUrl, resolved, importName, visited, state, builder,
+                        listener)) {
+                    break;
+                }
+            }
+        }
+    }
+
+    /** Downloads one imported list, reads it recursively, then removes it. @return whether it was read. */
+    private static boolean collectRemoteFile(String baseUrl, String url, String importName,
+                                             Set<String> visited, CollectState state,
+                                             WordReadingTable.Builder builder,
+                                             RomanizationDictionary.Listener listener) {
+        File directory = RomanizationDictionary.directory();
+        if (directory == null) return false;
+        if (state.downloadRemaining <= 0) return false;
+        File file = null;
+        try {
+            // Fresh temp name per import, so leftovers/collisions cannot fake its content.
+            file = java.nio.file.Files.createTempFile(directory.toPath(),
+                    "rime_import_", ".tmp").toFile();
+            long cap = Math.min(MAX_SOURCE_BYTES, state.downloadRemaining);
+            RomanizationDictionary.download(url, file, importName, listener, cap,
+                    state.budget.deadlineNanos,
+                    target -> isAllowedImportRedirect(baseUrl, target));
+            state.downloadRemaining = Math.max(0, state.downloadRemaining - file.length());
+            Header header;
+            try (InputStream in = new BufferedInputStream(new FileInputStream(file), 1 << 16)) {
+                header = collectFromStream(in, builder, state, listener);
+            }
+            // Removed before recursing, so import chains do not pile downloads on disk.
+            Utils.deleteQuietly(file);
+            file = null;
+            collectRemoteImports(url, header.imports, visited, state, builder, listener);
+            return true;
+        } catch (IOException ex) {
+            // A failed import leaves the main list's readings standing.
+            Logger.printDebug(() -> "Rime import skipped: " + url, ex);
+            return false;
+        } finally {
+            if (file != null) Utils.deleteQuietly(file);
+        }
+    }
+
+    /** The file names an imported table name may resolve to, most specific first. */
+    static List<String> importCandidates(String importName) {
+        String name = importName.trim();
+        if (name.isEmpty()) return List.of();
+        String lower = name.toLowerCase(Locale.ROOT);
+        if (lower.endsWith(".dict.yaml") || lower.endsWith(".dict.yml")
+                || lower.endsWith(".yaml") || lower.endsWith(".yml")) {
+            return List.of(name);
+        }
+        return List.of(name + ".dict.yaml", name + ".yaml", name);
+    }
+
+    /** The import's address beside {@code baseUrl}, or null if it would leave its https/host/directory. */
+    @Nullable
+    static String resolveImportUrl(String baseUrl, String candidate) {
+        // Only a plain relative file name; nothing a server could reinterpret past the checks.
+        if (candidate == null || candidate.isEmpty()
+                || candidate.contains("%") || candidate.contains("?") || candidate.contains("#")
+                || candidate.contains("\\")) {
+            return null;
+        }
+        for (String segment : candidate.split("/")) {
+            if (segment.equals("..") || segment.equals(".")) return null;
+        }
+        try {
+            URI base = new URI(baseUrl);
+            String basePath = base.getPath();
+            if (basePath == null || base.getHost() == null) return null;
+            int slash = basePath.lastIndexOf('/');
+            if (slash < 0) return null;
+            String directory = basePath.substring(0, slash + 1);
+            URI resolved = base.resolve(candidate).normalize();
+            if (!"https".equals(resolved.getScheme())) return null;
+            if (!base.getHost().equalsIgnoreCase(resolved.getHost())) return null;
+            String path = resolved.getPath();
+            if (path == null || !path.startsWith(directory)) return null;
+            return resolved.toString();
+        } catch (Exception ex) {
+            return null;
+        }
+    }
+
+    /** Whether a redirect target stays inside the directory {@code baseUrl} lives in. */
+    static boolean isAllowedImportRedirect(String baseUrl, String target) {
+        try {
+            URI base = new URI(baseUrl);
+            URI dest = new URI(target);
+            String basePath = base.getPath();
+            if (basePath == null || base.getHost() == null || dest.getHost() == null) {
+                return false;
+            }
+            if (!"https".equals(dest.getScheme())) return false;
+            if (!base.getHost().equalsIgnoreCase(dest.getHost())) return false;
+            int slash = basePath.lastIndexOf('/');
+            if (slash < 0) return false;
+            String path = dest.normalize().getPath();
+            return path != null && path.startsWith(basePath.substring(0, slash + 1));
+        } catch (Exception ex) {
+            return false;
+        }
+    }
+
+    /** Dedup identity of an import: scheme/host lowered, default port and query/fragment dropped. */
+    static String canonicalImportKey(String url) {
+        try {
+            URI uri = new URI(url);
+            StringBuilder key = new StringBuilder();
+            key.append(uri.getScheme() == null ? "" : uri.getScheme().toLowerCase(Locale.ROOT));
+            key.append("://");
+            if (uri.getHost() != null) {
+                key.append(uri.getHost().toLowerCase(Locale.ROOT));
+                if (uri.getPort() > 0 && uri.getPort() != 443) key.append(':').append(uri.getPort());
+            } else {
+                key.append(uri.getRawAuthority() == null ? "" : uri.getRawAuthority());
+            }
+            key.append(uri.getPath() == null ? "" : uri.getPath());
+            return key.toString();
+        } catch (Exception ex) {
+            return url;
+        }
+    }
+
+    /** Reads one named entry of the archive, returning its header, or null when it is absent. */
+    @Nullable
+    private static Header collectZipEntry(File archive, String entry,
+                                          WordReadingTable.Builder builder, CollectState state,
+                                          RomanizationDictionary.Listener listener)
+            throws IOException {
+        try (ZipInputStream zip = openZip(archive)) {
+            long expanded = 0;
+            ZipEntry current;
+            while ((current = zip.getNextEntry()) != null) {
+                if (current.getName().equals(entry)) {
+                    return collectFromStream(zip, builder, state, listener);
+                }
+                expanded = consumeCounted(zip, expanded);
+            }
+        }
+        return null;
+    }
+
+    private static List<String> zipEntryNames(File archive) throws IOException {
+        List<String> names = new ArrayList<>();
+        long expanded = 0;
+        try (ZipInputStream zip = openZip(archive)) {
+            ZipEntry entry;
+            while ((entry = zip.getNextEntry()) != null) {
+                if (!entry.isDirectory()) names.add(entry.getName());
+                // Skipping an entry still decompresses it; count that work like reading it.
+                expanded = consumeCounted(zip, expanded);
+                if (names.size() > MAX_ZIP_ENTRIES) break;
+            }
+        }
+        return names;
+    }
+
+    private static ZipInputStream openZip(File archive) throws IOException {
+        return new ZipInputStream(new BufferedInputStream(
+                new FileInputStream(archive), 1 << 16));
+    }
+
+    /** Reads and discards the current entry, returning the expanded total so far. */
+    private static long consumeCounted(ZipInputStream zip, long expanded) throws IOException {
+        byte[] scratch = new byte[1 << 13];
+        int read;
+        while ((read = zip.read(scratch)) != -1) {
+            expanded += read;
+            if (expanded > MAX_ZIP_BYTES) {
+                throw new IOException("zip expands past " + MAX_ZIP_BYTES + " bytes");
+            }
+        }
+        return expanded;
+    }
+
+    /** Reads codeless words from their single characters' readings; uncovered words are left out. */
+    static void composeCodeless(CollectState state, WordReadingTable.Builder builder) {
+        for (String text : state.codeless) {
+            if (builder.contains(text)) continue;
+            StringBuilder reading = new StringBuilder();
+            boolean composed = true;
+            for (int i = 0; i < text.length(); ) {
+                int codePoint = text.codePointAt(i);
+                i += Character.charCount(codePoint);
+                WordReadingTable.Candidate entry =
+                        state.charReadings.get(new String(Character.toChars(codePoint)));
+                if (entry == null) {
+                    composed = false;
+                    break;
+                }
+                if (reading.length() > 0) reading.append(' ');
+                reading.append(entry.reading());
+                if (reading.length() > MAX_COMPOSED_READING_CHARS) {
+                    composed = false;
+                    break;
+                }
+            }
+            if (composed && reading.length() > 0) {
+                builder.put(text, reading.toString());
+            }
+        }
+    }
+
+    /** The shared budget and lookups of one whole list, its imports included. */
+    static final class CollectState {
+        final Budget budget = new Budget(System.nanoTime() + DOWNLOAD_DEADLINE_NANOS);
+        /** Download bytes still available to this list's imports, main file already spent. */
+        long downloadRemaining = MAX_TOTAL_DOWNLOAD_BYTES;
+        /** The heaviest reading seen for each single character, for {@link #composeCodeless}. */
+        final Map<String, WordReadingTable.Candidate> charReadings = new HashMap<>();
+        /** Words listed without a reading, deduplicated, in the order the lists name them. */
+        final Set<String> codeless = new LinkedHashSet<>();
+    }
+
+    /** The line and character budget of a whole list; an exhausted budget stops the read. */
+    static final class Budget {
+        int seen;
+        long chars;
+        boolean exhausted;
+        private final long deadlineNanos;
+
+        Budget(long deadlineNanos) {
+            this.deadlineNanos = deadlineNanos;
         }
 
-        // A Rime archive holds other YAML beside the list, so the list proper is looked for
-        // first and any YAML is only a fallback.
-        if (readArchive(archive, builder, listener, true)) return;
-        if (readArchive(archive, builder, listener, false)) return;
-        throw new IOException("no .dict.yaml inside " + archive.getName());
+        /** Counts one line by the characters actually read for it; false when spent. */
+        boolean count(long readChars) {
+            if (++seen > MAX_LINES) exhausted = true;
+            chars += readChars;
+            if (chars > MAX_SOURCE_CHARS) exhausted = true;
+            if (deadlineNanos > 0 && System.nanoTime() > deadlineNanos) exhausted = true;
+            return !exhausted;
+        }
     }
 
     /** Whether the file starts with the bytes a zip starts with. */
@@ -635,21 +942,254 @@ public final class RimeDictionaryStore {
         }
     }
 
-    /** Reads the first word list in the archive whose name passes {@link #isWordList}. */
-    private static boolean readArchive(File archive, WordReadingTable.Builder builder,
-                                       RomanizationDictionary.Listener listener, boolean dictOnly) throws IOException {
-        try (ZipInputStream zip = new ZipInputStream(new BufferedInputStream(
-                new FileInputStream(archive), 1 << 16))) {
-            ZipEntry entry;
-            while ((entry = zip.getNextEntry()) != null) {
-                if (entry.isDirectory()) continue;
-                String name = entry.getName();
-                if (dictOnly ? !isDictFile(name) : !isWordList(name)) continue;
-                readWords(zip, builder, listener);
-                return true;
-            }
+    /** One list's header: where its columns are, and which other lists it imports. */
+    static final class Header {
+        /** The declared column labels in order, or null when the header declares none. */
+        List<String> columns;
+        final List<String> imports = new ArrayList<>();
+        int textColumn = 0;
+        int codeColumn = 1;
+        int weightColumn = 2;
+        int stemColumn = -1;
+        /** False when the declared columns name no text or code column: librime rejects the file. */
+        boolean usable = true;
+
+        /** Settles the column indices from the declaration, once the header has been read. */
+        void applyColumns() {
+            if (columns == null) return;
+            textColumn = columns.indexOf("text");
+            codeColumn = columns.indexOf("code");
+            weightColumn = columns.indexOf("weight");
+            stemColumn = columns.indexOf("stem");
+            usable = textColumn >= 0 && codeColumn >= 0;
         }
-        return false;
+    }
+
+    /** Reads one list into the table, returning its header for the caller to resolve imports.
+     * A data line before any {@code ...} separator ends the header there (headerless lists). */
+    static Header collectFromStream(InputStream in, WordReadingTable.Builder builder,
+                                            CollectState state,
+                                            RomanizationDictionary.Listener listener)
+            throws IOException {
+        Header header = new Header();
+        boolean dataMode = false;
+        boolean enableComment = true;
+        boolean inColumns = false;
+        boolean inImports = false;
+        boolean firstLine = true;
+
+        try (LineReader reader = new LineReader(in)) {
+            String raw;
+            long readBefore = 0;
+            while (!state.budget.exhausted && (raw = reader.readLine()) != null) {
+                // Count bytes actually read, so overlong lines still spend budget.
+                long readNow = reader.consumed();
+                boolean within = state.budget.count(readNow - readBefore);
+                readBefore = readNow;
+                if (!within) break;
+                String line = rtrim(raw);
+                if (firstLine) {
+                    line = stripBom(line);
+                    firstLine = false;
+                }
+                String trimmed = line.trim();
+
+                if (!dataMode) {
+                    if (trimmed.equals("...")) {
+                        header.applyColumns();
+                        dataMode = true;
+                        continue;
+                    }
+                    // Blank/comment lines inside a block list do not close the block.
+                    if ((inColumns || inImports)
+                            && (trimmed.isEmpty() || trimmed.startsWith("#"))) {
+                        continue;
+                    }
+                    if (inColumns && trimmed.startsWith("-")) {
+                        addDeclared(header.columns, cleanListItem(trimmed));
+                        continue;
+                    }
+                    inColumns = false;
+                    if (inImports && trimmed.startsWith("-")) {
+                        addImport(header, cleanListItem(trimmed));
+                        continue;
+                    }
+                    inImports = false;
+                    if (trimmed.startsWith("columns:")) {
+                        String rest = trimmed.substring("columns:".length()).trim();
+                        if (rest.startsWith("[")) {
+                            header.columns = parseInlineList(rest);
+                        } else if (rest.isEmpty()) {
+                            header.columns = new ArrayList<>();
+                            inColumns = true;
+                        } else {
+                            header.columns = new ArrayList<>(List.of(cleanListItem(rest)));
+                        }
+                        continue;
+                    }
+                    if (trimmed.startsWith("import_tables:")) {
+                        String rest = trimmed.substring("import_tables:".length()).trim();
+                        if (rest.startsWith("[")) {
+                            for (String item : parseInlineList(rest)) addImport(header, item);
+                        } else if (rest.isEmpty()) {
+                            inImports = true;
+                        } else {
+                            addImport(header, rest);
+                        }
+                        continue;
+                    }
+                    if (isHeaderLine(trimmed)) continue;
+                    // The first data line before any separator: this list has no header end.
+                    header.applyColumns();
+                    dataMode = true;
+                }
+
+                if (line.isEmpty()) continue;
+                if (enableComment && line.startsWith("#")) {
+                    if (trimmed.equals("# no comment")) enableComment = false;
+                    continue;
+                }
+                if (!header.usable) continue;
+                processDataLine(line, header, state, builder);
+                if (state.budget.seen % WordTableFile.PROGRESS_EVERY == 0) {
+                    listener.onBuilding(Math.min(99,
+                            state.budget.seen / WordTableFile.PROGRESS_EVERY));
+                }
+            }
+            // Charge the unread tail (an overlong final line) to the budget too.
+            long tail = reader.consumed() - readBefore;
+            if (tail > 0) state.budget.count(tail);
+        }
+        return header;
+    }
+
+    private static void addDeclared(@Nullable List<String> columns, String item) {
+        // A block under columns: can only follow the declaration that opened the list.
+        if (columns != null && !item.isEmpty() && columns.size() < MAX_COLUMNS) {
+            columns.add(item);
+        }
+    }
+
+    private static void addImport(Header header, String item) {
+        // Capped at build time, so a huge import list cannot blow up later dedup.
+        if (!item.isEmpty() && header.imports.size() < MAX_IMPORTED_FILES
+                && !header.imports.contains(item)) {
+            header.imports.add(item);
+        }
+    }
+
+    /** A {@code - item} list line without its dash, its comment, or its quotes. */
+    private static String cleanListItem(String trimmed) {
+        String item = trimmed.startsWith("-") ? trimmed.substring(1).trim() : trimmed;
+        int comment = item.indexOf('#');
+        if (comment >= 0) item = item.substring(0, comment).trim();
+        if (item.length() >= 2 && item.startsWith("\"") && item.endsWith("\"")) {
+            item = item.substring(1, item.length() - 1).trim();
+        }
+        return item;
+    }
+
+    /** The items of a flow list like {@code [text, code, weight]}. */
+    static List<String> parseInlineList(String rest) {
+        int end = rest.lastIndexOf(']');
+        String inside = end >= 0 ? rest.substring(1, end) : rest.substring(1);
+        List<String> out = new ArrayList<>();
+        for (String part : inside.split(",")) {
+            String item = cleanListItem(part.trim());
+            if (!item.isEmpty()) out.add(item);
+            if (out.size() >= MAX_COLUMNS) break;
+        }
+        return out;
+    }
+
+    /** Whether a header-mode line is header matter rather than the first data line. */
+    private static boolean isHeaderLine(String trimmed) {
+        return trimmed.isEmpty()
+                || trimmed.startsWith("#")
+                || trimmed.equals("---")
+                || trimmed.matches("[A-Za-z_][A-Za-z0-9_-]*\\s*:.*");
+    }
+
+    /**
+     * One data line: text, reading and weight out of the columns the header named, the stem
+     * reading beside the reading when the header declares a stem column, and a word without a
+     * reading set aside for {@link #composeCodeless}.
+     */
+    private static void processDataLine(String line, Header header, CollectState state,
+                                WordReadingTable.Builder builder) {
+        String[] fields = line.split("\t", -1);
+        if (fields.length <= header.textColumn) return;
+        String text = rtrim(fields[header.textColumn]);
+        if (text.isEmpty()) return;
+
+        String code = field(fields, header.codeColumn);
+        // Bracketed shared readings: keep the first, ahead of any annotation.
+        int cut = code.indexOf('[');
+        if (cut >= 0) code = code.substring(0, cut);
+        code = code.trim();
+        if (code.isEmpty()) {
+            // Longer forms are dropped by the builder anyway; do not collect them.
+            if (text.length() <= WordReadingTable.MAX_WORD_LENGTH) {
+                state.codeless.add(text);
+            }
+            return;
+        }
+
+        ParsedWeight weight = parseWeight(field(fields, header.weightColumn));
+        builder.putWeighted(text, code, weight.weight(), weight.hasWeight(), weight.percent());
+        noteCharReading(state, text, code, weight);
+        String stem = field(fields, header.stemColumn).trim();
+        cut = stem.indexOf('[');
+        if (cut >= 0) stem = stem.substring(0, cut).trim();
+        if (!stem.isEmpty() && !stem.equals(code)) {
+            builder.putWeighted(text, stem, weight.weight(), weight.hasWeight(), weight.percent());
+            noteCharReading(state, text, stem, weight);
+        }
+    }
+
+    /** Remembers the heaviest reading of a single character, for {@link #composeCodeless}. */
+    private static void noteCharReading(CollectState state, String text, String code,
+                                        ParsedWeight weight) {
+        if (text.codePointCount(0, text.length()) != 1) return;
+        WordReadingTable.Candidate candidate = new WordReadingTable.Candidate(code,
+                weight.weight(), weight.hasWeight(), weight.percent());
+        WordReadingTable.Candidate kept = state.charReadings.get(text);
+        if (kept == null
+                || (candidate.hasWeight() ? candidate.weight() : 0f)
+                        > (kept.hasWeight() ? kept.weight() : 0f)) {
+            state.charReadings.put(text, candidate);
+        }
+    }
+
+    private static String field(String[] fields, int column) {
+        return column >= 0 && column < fields.length ? fields[column] : "";
+    }
+
+    /** Parses a weight as librime does: {@code %} = relative to one surface form; empty,
+     * unparseable, negative or non-finite means no weight. */
+    static ParsedWeight parseWeight(@Nullable String raw) {
+        if (raw == null) return ParsedWeight.MISSING;
+        String value = raw.trim();
+        if (value.isEmpty()) return ParsedWeight.MISSING;
+        boolean percent = value.endsWith("%");
+        if (percent) value = value.substring(0, value.length() - 1).trim();
+        try {
+            double parsed = Double.parseDouble(value);
+            if (!Double.isFinite(parsed) || parsed < 0) return ParsedWeight.MISSING;
+            return new ParsedWeight((float) parsed, true, percent);
+        } catch (NumberFormatException ex) {
+            return ParsedWeight.MISSING;
+        }
+    }
+
+    private static String rtrim(String line) {
+        int end = line.length();
+        while (end > 0 && Character.isWhitespace(line.charAt(end - 1))) end--;
+        return end == line.length() ? line : line.substring(0, end);
+    }
+
+    private static String stripBom(String line) {
+        return line.startsWith("\uFEFF") ? line.substring(1) : line;
     }
 
     /** A file named as a Rime dictionary, rather than some other YAML beside it. */
@@ -664,40 +1204,11 @@ public final class RimeDictionaryStore {
         return isDictFile(lower) || lower.endsWith(".yaml") || lower.endsWith(".yml");
     }
 
-    private static void readWords(InputStream in, WordReadingTable.Builder builder,
-                                  RomanizationDictionary.Listener listener) throws IOException {
-        int seen = 0;
-        try (LineReader reader = new LineReader(in)) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                if (++seen > MAX_LINES || reader.consumed() > MAX_SOURCE_CHARS) break;
-
-                int tab = line.indexOf('\t');
-                if (tab <= 0) continue;
-
-                String reading = line.substring(tab + 1);
-                // A list may add a frequency or code column after the reading; the reading is
-                // the first column only, so a word is never read as "tam\t50%".
-                int next = reading.indexOf('\t');
-                if (next >= 0) reading = reading.substring(0, next);
-                int cut = reading.indexOf('[');
-                if (cut >= 0) reading = reading.substring(0, cut);
-                reading = reading.trim();
-                if (reading.isEmpty()) continue;
-
-                builder.put(line.substring(0, tab), reading);
-                if (seen % WordTableFile.PROGRESS_EVERY == 0) {
-                    listener.onBuilding(Math.min(99, seen / WordTableFile.PROGRESS_EVERY));
-                }
-            }
-        }
-        listener.onBuilding(100);
-    }
-
     /** The table of the language, or a new one named by the row. */
     private static WordTableFile table(RimeLang lang) {
         synchronized (TABLES) {
-            return TABLES.computeIfAbsent(lang.code, k -> new WordTableFile(lang.tableName, lang.magic, lang.slotCount));
+            return TABLES.computeIfAbsent(lang.code,
+                    k -> new WordTableFile(lang.tableName, lang.magic, lang.slotCount, 2, true));
         }
     }
 
@@ -855,7 +1366,8 @@ public final class RimeDictionaryStore {
     }
 
     static String tableName(String code, String url) {
-        return "rime_" + code + "_" + Integer.toHexString(url.hashCode()) + ".bin";
+        // The v2 suffix retires tables written in the single-reading layout.
+        return "rime_" + code + "_" + Integer.toHexString(url.hashCode()) + "_v2.bin";
     }
 
     /**

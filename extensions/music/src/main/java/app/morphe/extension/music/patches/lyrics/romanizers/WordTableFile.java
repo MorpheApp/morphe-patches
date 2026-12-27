@@ -22,6 +22,8 @@ final class WordTableFile {
     private final String name;
     private final byte[] magic;
     private final int slotCount;
+    private final int version;
+    private final boolean multiCandidate;
     @Nullable
     private volatile WordReadingTable table;
 
@@ -32,9 +34,17 @@ final class WordTableFile {
      *                  there will be.
      */
     WordTableFile(String name, byte[] magic, int slotCount) {
+        this(name, magic, slotCount, 0, false);
+    }
+
+    /** @param version header version (a multi-candidate builder stamps 2 over it).
+     *  @param multiCandidate several readings per surface form; see {@link WordReadingTable.Builder}. */
+    WordTableFile(String name, byte[] magic, int slotCount, int version, boolean multiCandidate) {
         this.name = name;
         this.magic = magic;
         this.slotCount = slotCount;
+        this.version = version;
+        this.multiCandidate = multiCandidate;
     }
 
     @Nullable
@@ -75,7 +85,7 @@ final class WordTableFile {
     }
 
     WordReadingTable.Builder newBuilder(File built) throws IOException {
-        return new WordReadingTable.Builder(built.toPath(), magic, slotCount);
+        return new WordReadingTable.Builder(built.toPath(), magic, slotCount, multiCandidate);
     }
 
     /** Downloads the source unless an earlier attempt left it behind, and builds the table. */
@@ -102,7 +112,7 @@ final class WordTableFile {
         WordReadingTable.Builder builder = newBuilder(built);
         try {
             source.addTo(archive, builder, listener);
-            builder.finish(0);
+            builder.finish(version);
         } catch (IOException | RuntimeException ex) {
             // A source that cannot be read must not leave a partial table behind that the next
             // open would take for a finished one.
