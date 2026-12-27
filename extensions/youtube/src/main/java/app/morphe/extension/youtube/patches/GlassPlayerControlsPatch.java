@@ -1273,7 +1273,8 @@ public final class GlassPlayerControlsPatch {
         private boolean drawBlur(Canvas canvas, ViewGroup container, View video, boolean windowBlur,
                                  int index, Pill pill) {
             if (windowBlur) {
-                if (index == windowBlurs.size()) {
+                // The pills before this one can be drawn as liquid glass, which adds nothing to the lists.
+                while (index >= windowBlurs.size()) {
                     windowBlurs.add(new WindowBlur());
                 }
                 if (windowBlurs.get(index).draw(canvas, container, pill.shape, radii, pill.blurAlpha)) {
@@ -1286,7 +1287,7 @@ public final class GlassPlayerControlsPatch {
             if (copy == null) {
                 return false;
             }
-            if (index == blurredCopies.size()) {
+            while (index >= blurredCopies.size()) {
                 blurredCopies.add(new BlurredVideoCopy());
             }
             updateVideoRect(container, video);
