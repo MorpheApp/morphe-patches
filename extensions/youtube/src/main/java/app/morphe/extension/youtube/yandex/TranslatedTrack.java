@@ -74,6 +74,13 @@ public final class TranslatedTrack extends MediaDataSource {
         }
     }
 
+    /**
+     * @return The same track for another reader, since a player closes its track.
+     */
+    public TranslatedTrack copy() {
+        return new TranslatedTrack(url, layout, trackBytes, complete);
+    }
+
     public boolean isComplete() {
         return complete;
     }

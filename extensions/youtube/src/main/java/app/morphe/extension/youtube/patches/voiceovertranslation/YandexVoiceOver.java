@@ -17,6 +17,7 @@ import java.util.function.Consumer;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.OfflineVideoExporter;
 import app.morphe.extension.youtube.patches.PlayerVolumePatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.settings.Settings;
@@ -126,6 +127,7 @@ final class YandexVoiceOver {
     private static Failure failure;
     private static YandexVoice trackVoice = YandexVoice.OFF;
     private static boolean videoDucked;
+    private static boolean downloading;
     /**
      * If the user was told to sign in again. Shown once, and not for each video.
      */
@@ -570,6 +572,45 @@ final class YandexVoiceOver {
      */
     static boolean isUsed() {
         return currentPlayer != null && !suspended;
+    }
+
+    /**
+     * @return The track of the whole video, or null if it is not ready.
+     */
+    @Nullable
+    private static TranslatedTrack getCompleteTrack() {
+        for (TrackPlayer player : new TrackPlayer[]{nextPlayer, currentPlayer}) {
+            if (player != null && player.getTrack().isComplete()) {
+                return player.getTrack();
+            }
+        }
+        return null;
+    }
+
+    static boolean canDownload() {
+        return !downloading && phase == Phase.READY && getCompleteTrack() != null;
+    }
+
+    /**
+     * Saves the translation as an audio file.
+     */
+    static void download() {
+        Utils.verifyOnMainThread();
+        TranslatedTrack track = getCompleteTrack();
+        if (track == null || downloading) {
+            return;
+        }
+        downloading = true;
+        String title = VideoInformation.getVideoTitle() + " (" + getDetails() + ", "
+                + VoiceCatalog.getIso639(VoiceOverTranslationPatch.resolveTargetLang()) + ")";
+        Utils.runOnBackgroundThread(() -> {
+            try (TranslatedTrack audio = track.copy()) {
+                OfflineVideoExporter.exportAudio(audio, audio.getSize(), title, ".mp3", "audio/mpeg",
+                        "morphe_vot_yandex_track_downloading", "morphe_native_playlist_queue_saved_to");
+            } finally {
+                Utils.runOnMainThread(() -> downloading = false);
+            }
+        });
     }
 
     static float getProgress() {

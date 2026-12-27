@@ -172,6 +172,10 @@ public final class VOTBottomSheet {
         row.addView(retry, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 
+        Button download = CustomDialog.createButton(context, str("morphe_download"), YandexVoiceOver::download);
+        row.addView(download, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+
         Runnable update = new Runnable() {
             @Override
             public void run() {
@@ -181,6 +185,7 @@ public final class VOTBottomSheet {
                 details.setVisibility(text.isEmpty() ? View.GONE : View.VISIBLE);
                 retry.setVisibility(YandexVoiceOver.getPhase() == YandexVoiceOver.Phase.FAILED
                         ? View.VISIBLE : View.GONE);
+                download.setVisibility(YandexVoiceOver.canDownload() ? View.VISIBLE : View.GONE);
                 row.removeCallbacks(this);
                 row.postDelayed(this, YANDEX_STATUS_UPDATE_MILLISECONDS);
             }
