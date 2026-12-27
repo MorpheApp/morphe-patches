@@ -8,13 +8,7 @@
 package app.morphe.extension.music.patches;
 
 import android.media.AudioTrack;
-import android.media.MediaMetadata;
-import android.media.session.MediaController;
-import android.media.session.MediaSession;
 
-import androidx.annotation.Nullable;
-
-import java.lang.ref.WeakReference;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.util.List;
@@ -34,31 +28,7 @@ public final class SpectrogramPatch {
     /** Samples to analyze for each column, or 0 while no picture is shown. */
     private static volatile int windowSize;
 
-    /**
-     * The media session of the app. A media key goes to the app that played audio last,
-     * which can be another one.
-     */
-    private static volatile WeakReference<MediaSession> sessionRef = new WeakReference<>(null);
-
     private SpectrogramPatch() {
-    }
-
-    /**
-     * Injection point.
-     */
-    public static void onSetMetadata(MediaSession session, MediaMetadata metadata) {
-        if (sessionRef.get() != session) {
-            sessionRef = new WeakReference<>(session);
-        }
-    }
-
-    /**
-     * @return Controls of the player, or null if nothing was played yet.
-     */
-    @Nullable
-    static MediaController getMediaController() {
-        MediaSession session = sessionRef.get();
-        return session == null ? null : session.getController();
     }
 
     public static boolean isEnabled() {

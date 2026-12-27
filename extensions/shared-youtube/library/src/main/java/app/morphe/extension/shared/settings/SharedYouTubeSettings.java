@@ -139,11 +139,6 @@ public class SharedYouTubeSettings extends BaseSettings {
     public static final EnumSetting<MicroGStreamSpoofing> MICROG_STREAM_SPOOFING = new EnumSetting<>("morphe_microg_stream_spoofing", MicroGStreamSpoofing.getDefault(), true, new MicroGStreamSpoofingAvailability());
     public static final LongSetting MICROG_STREAM_SPOOFING_DIALOG_LAST_SHOWN = new LongSetting("morphe_microg_stream_spoofing_dialog_last_shown", 0L, false, ImportExport.EXCLUDE);
 
-    /**
-     * If 'Spoof video streams' was on until this start of the app, such as before MicroG spoofing was the default.
-     */
-    protected static final boolean MICROG_REPLACED_SPOOF_VIDEO_STREAMS;
-
     // Spoof video streams
     public static final BooleanSetting SPOOF_VIDEO_STREAMS = new BooleanSetting("morphe_spoof_video_streams", TRUE, true, "morphe_spoof_video_streams_user_dialog_message", new SpoofVideoStreamsAvailability());
     public static final BooleanSetting SPOOF_VIDEO_STREAMS_STATS_FOR_NERDS = new BooleanSetting("morphe_spoof_video_streams_stats_for_nerds", TRUE, new StatsForNerdsAvailability());
@@ -292,9 +287,7 @@ public class SharedYouTubeSettings extends BaseSettings {
         } else if (IS_YOUTUBE_MUSIC && MICROG_STREAM_SPOOFING.get() == MicroGStreamSpoofing.LOCAL) {
             MICROG_STREAM_SPOOFING.resetToDefault();
         }
-        final boolean useMicroG = MICROG_STREAM_SPOOFING.get() != MicroGStreamSpoofing.DISABLED;
-        MICROG_REPLACED_SPOOF_VIDEO_STREAMS = useMicroG && SPOOF_VIDEO_STREAMS.get();
-        if (useMicroG) {
+        if (MICROG_STREAM_SPOOFING.get() != MicroGStreamSpoofing.DISABLED) {
             SPOOF_VIDEO_STREAMS.save(false);
         }
 

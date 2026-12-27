@@ -26,7 +26,6 @@ import app.morphe.patches.music.video.mode.audioVideoModePatch
 import app.morphe.patches.music.video.playerresponse.Hook
 import app.morphe.patches.music.video.playerresponse.addPlayerResponseMethodHook
 import app.morphe.patches.music.video.playerresponse.musicPlayerResponseMethodHookPatch
-import app.morphe.patches.shared.misc.mediasession.addSetMetadataWithSessionHook
 import app.morphe.patches.shared.misc.mediasession.mediaSessionHookPatch
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
@@ -137,9 +136,6 @@ val enableAudioVideoSwitchPatch = patch(
         }
 
         // Restoring the playback state after a switch must not undo what the user did meanwhile.
-        addSetMetadataWithSessionHook(
-            "$EXTENSION_CLASS->setMediaSession(Landroid/media/session/MediaSession;Landroid/media/MediaMetadata;)V"
-        )
         mapOf(
             "onPlay" to listOf(),
             "onPause" to listOf(),

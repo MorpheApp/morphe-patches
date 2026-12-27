@@ -9,8 +9,6 @@ package app.morphe.extension.music.patches;
 
 import static app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.*;
 
-import android.content.Context;
-
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
@@ -221,10 +219,12 @@ final class ManualSongReplacement {
         return pendingInsert != null && pendingInsert.target.equals(videoId);
     }
 
-    static boolean sent(QueueAccess queue, Object[] before, Object source, String target) {
-        if (insertion != null) return false;
+    static boolean isInsertionPending() {
+        return insertion != null;
+    }
+
+    static void sent(QueueAccess queue, Object[] before, Object source, String target) {
         insertion = new Insertion(queue, queue.patch_atvPrimaryLane(), before.clone(), source, target);
-        return true;
     }
 
     static void removing(Object[] expected) {
@@ -297,7 +297,7 @@ final class ManualSongReplacement {
      * @param stillSelected If the replacement is still wanted.
      * @return If the item was replaced.
      */
-    static boolean replace(@Nullable Context context, QueueAccess queue, Object selected, String target,
+    static boolean replace(QueueAccess queue, Object selected, String target,
                            BooleanSupplier stillSelected) throws Exception {
         String sourceId = queue.patch_atvVideoId(selected);
         if (sourceId.equals(target)) return false;
@@ -319,8 +319,8 @@ final class ManualSongReplacement {
                 if (current < 0 || position < current) return false;
                 if (position > current) return replaceUpcoming(queue, lane, selected, target, stillSelected);
 
-                if (context == null || !sourceId.equals(VideoInformation.getVideoId())
-                        || !switchManualInQueue(context, queue, sourceId, target)) return false;
+                if (!sourceId.equals(VideoInformation.getVideoId())
+                        || !switchManualInQueue(queue, sourceId, target)) return false;
                 Object[] after = queue.patch_atvItems();
                 if (!replaced(before, after, current) || !target.equals(queue.patch_atvVideoId(after[current]))) {
                     return false;
@@ -344,13 +344,14 @@ final class ManualSongReplacement {
         Object[] before = queue.patch_atvItems();
         int current = queue.patch_atvCurrentIndex();
         int position = index(before, selected);
-        if (executor == null || current < 0 || position <= current || !sameQueue(queue, lane)) return false;
+        if (executor == null || current < 0 || position <= current || isOtherQueue(queue, lane)) return false;
 
         final int next = current + 1;
         byte[] command = QueueCommand.encode(target, true);
         boolean sent = onExecutor(executor, () -> {
-            if (!stillSelected.getAsBoolean() || !sameQueue(queue, lane) || current != queue.patch_atvCurrentIndex()
-                    || !sameRows(before, queue.patch_atvItems()) || !sent(queue, before, selected, target)) return false;
+            if (!stillSelected.getAsBoolean() || isOtherQueue(queue, lane) || current != queue.patch_atvCurrentIndex()
+                    || !sameRows(before, queue.patch_atvItems()) || isInsertionPending()) return false;
+            sent(queue, before, selected, target);
             queue.patch_atvEnqueue(command);
             return true;
         });
@@ -358,7 +359,7 @@ final class ManualSongReplacement {
 
         Object[] added = new Object[1];
         boolean confirmed = await(() -> {
-            if (!sameQueue(queue, lane) || current != queue.patch_atvCurrentIndex()) return true;
+            if (isOtherQueue(queue, lane) || current != queue.patch_atvCurrentIndex()) return true;
             Object[] rows = queue.patch_atvItems();
             if (!inserted(before, rows, next) || !target.equals(queue.patch_atvVideoId(rows[next]))) return false;
             added[0] = rows[next];
@@ -374,7 +375,7 @@ final class ManualSongReplacement {
         try {
             boolean moved = onExecutor(executor, () -> {
                 Object[] rows = queue.patch_atvItems();
-                if (!stillSelected.getAsBoolean() || !sameQueue(queue, lane) || queue.patch_atvCurrentIndex() != current
+                if (!stillSelected.getAsBoolean() || isOtherQueue(queue, lane) || queue.patch_atvCurrentIndex() != current
                         || !inserted(before, rows, next) || rows[next] != insertedItem) return false;
                 if (next != position) queue.patch_atvMove(next, position);
                 return true;
@@ -385,7 +386,7 @@ final class ManualSongReplacement {
 
             committed = onExecutor(executor, () -> {
                 Object[] rows = queue.patch_atvItems();
-                if (!stillSelected.getAsBoolean() || !sameQueue(queue, lane) || !inserted(before, rows, position)
+                if (!stillSelected.getAsBoolean() || isOtherQueue(queue, lane) || !inserted(before, rows, position)
                         || rows[position] != insertedItem || queue.patch_atvCurrentIndex() != current) return false;
                 Object[] expected = before.clone();
                 expected[position] = insertedItem;
@@ -414,7 +415,7 @@ final class ManualSongReplacement {
             if (!committed) {
                 // Put the queue back how it was.
                 onExecutor(executor, () -> {
-                    if (!sameQueue(queue, lane)) return null;
+                    if (isOtherQueue(queue, lane)) return null;
                     Object[] rows = queue.patch_atvItems();
                     int at = index(rows, insertedItem);
                     if (at >= 0 && at != queue.patch_atvCurrentIndex() && index(rows, selected) >= 0) {
@@ -438,8 +439,8 @@ final class ManualSongReplacement {
         }
     }
 
-    private static boolean sameQueue(QueueAccess queue, Object lane) {
-        return capturedQueue() == queue && queue.patch_atvLocal() && queue.patch_atvPrimaryLane() == lane;
+    private static boolean isOtherQueue(QueueAccess queue, Object lane) {
+        return capturedQueue() != queue || !queue.patch_atvLocal() || queue.patch_atvPrimaryLane() != lane;
     }
 
     private static boolean sameRows(@Nullable Object[] left, @Nullable Object[] right) {
