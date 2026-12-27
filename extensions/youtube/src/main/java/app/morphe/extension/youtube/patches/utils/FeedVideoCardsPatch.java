@@ -1912,10 +1912,11 @@ public final class FeedVideoCardsPatch {
                 // and its duration, and then only some of its texts, so it's not known by them yet. The like count
                 // and the view count of the thumbnail are shown at once if the description of the card is a text
                 // of only a video with a duration. A card shown up to its bottom without a duration is a mix or
-                // a playlist.
+                // a playlist. A card with a badge that is not known by its texts, such as if its title is cut off,
+                // is known by its description also while its top is above the list.
                 String enteringVideoId = null;
                 if (fullWidthCard && isUnknownVideo(videoId)
-                        && root.getLocalVisibleRect(visibleRect) && visibleRect.top == 0
+                        && root.getLocalVisibleRect(visibleRect) && (videoId == null || visibleRect.top == 0)
                         && (!PLAYLIST.equals(videoId) || visibleRect.bottom < root.getHeight())) {
                     enteringVideoId = findVideoIdByDescription(root, true);
                     // A row of a grid of Shorts is shaped like a card too, and its Shorts have their own badges.
