@@ -112,17 +112,6 @@ public class FullscreenVideoScalePatch {
     public static final class AutomaticAlignmentAvailability implements Setting.Availability {
         public static final int DEFAULT_OFFSET = CutoutAlignment.defaultOffset(Build.MANUFACTURER, Build.MODEL);
 
-        // Inspect the settings window without starting the fullscreen display listener.
-        public static boolean showOffset(View root) {
-            if (!Settings.FULLSCREEN_VIDEO_ALIGNMENT_OFFSET.isAvailable()) {
-                return false;
-            }
-            Display display = root.getDisplay();
-            // Until the window is attached there is no evidence of a usable cutout.
-            return display == null || !root.isAttachedToWindow()
-                    || FullscreenCutouts.readBounds(root, display, root.getRootWindowInsets()).isEmpty();
-        }
-
         @Override
         public boolean isAvailable() {
             return Settings.FULLSCREEN_VIDEO_ALIGNMENT.isAvailable()

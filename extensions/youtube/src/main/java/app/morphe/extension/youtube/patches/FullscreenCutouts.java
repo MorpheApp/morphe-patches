@@ -56,7 +56,7 @@ final class FullscreenCutouts implements DisplayManager.DisplayListener, View.On
         return bounds;
     }
 
-    static List<Rect> readBounds(View root, Display display, @Nullable WindowInsets insets) {
+    private static List<Rect> readBounds(View root, Display display, @Nullable WindowInsets insets) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) {
             return List.of();
         }
