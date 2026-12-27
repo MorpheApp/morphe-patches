@@ -418,8 +418,11 @@ public final class LocalQueuePatch {
             String name = navigationIntent.name();
             Logger.printDebug(() -> "Navigation intent: " + name);
             if ("PREVIOUS".equals(name)) {
-                // Mirror NEXT: cancel duplicates while a start is in flight.
-                return canNavigate(false) && (isAdvanceGuardActive() || navigatePrevious());
+                // Mirror NEXT: cancel duplicates while a start is in flight. One press
+                // can reach this hook twice (player button handler, then the navigation
+                // method it calls), and the second pass must not let stock navigation
+                // race the start the first pass dispatched.
+                return isAdvanceGuardActive() || navigatePrevious();
             }
             if (!"NEXT".equals(name) && !"AUTOPLAY".equals(name) && !"AUTONAV".equals(name)) {
                 return false;
