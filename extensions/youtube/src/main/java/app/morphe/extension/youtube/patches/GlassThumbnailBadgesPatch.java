@@ -1647,8 +1647,9 @@ public final class GlassThumbnailBadgesPatch {
         /** If a part of the badge was no longer drawn the last time, and the card is searched again. */
         private boolean lostBadge;
         /**
-         * If the badge is a label, and the card plays its video. The player then shows a badge of its own, which has
-         * another text and size, such as of a live video, so the badges are left to the app.
+         * If the badge is a label, and the video of the card is shown without a badge of the player with the same
+         * label. The badge of the player can have another text, such as of a live video, so the badges are left
+         * to the app.
          */
         private boolean labelOfPlayingVideo;
         /** The host where the glass was drawn last, relative to the root host. */
@@ -1682,7 +1683,9 @@ public final class GlassThumbnailBadgesPatch {
                     if (labelOfPlayingVideo) {
                         // Stays until the glass is drawn again.
                         translated = true;
-                        if (!isPlayingInline(root)) {
+                        // The player can show its badge later than the video.
+                        if (!isPlayingInline(root)
+                                || findPlayerBadge(root, rectF, findDurationText(shown.host)) != null) {
                             root.invalidate();
                         }
                     }
@@ -1722,29 +1725,35 @@ public final class GlassThumbnailBadgesPatch {
         }
 
         /**
-         * Finds the badge of the inline player that shows the time left, at the place of the badge of the card.
+         * Finds the badge of the inline player that shows the time left, or the label of the card,
+         * at the place of the badge of the card.
          *
          * @param badge The badge of the card, relative to the root host.
+         * @param label The label the badge of the player must show, or null for the time left.
          * @return The badge of the player, or null if not found.
          */
         @Nullable
-        private View findPlayerBadge(View root, RectF badge) {
+        private View findPlayerBadge(View root, RectF badge, @Nullable String label) {
             root.getLocationInWindow(rootLocation);
             View cached = playerBadgeRef.get();
-            if (cached != null && isPlayerBadge(root, cached, badge)) {
+            // The view of the badge is used again for the next videos, which can have another label.
+            if (cached != null && isPlayerBadge(root, cached, badge)
+                    && (label == null || showsLabel(playerTimeRef.get(), label))) {
                 return cached;
             }
-            View found = findPlayerBadge(root, root.getRootView(), badge);
+            View found = findPlayerBadge(root, root.getRootView(), badge, label);
             playerBadgeRef = new WeakReference<>(found);
             return found;
         }
 
         @Nullable
-        private View findPlayerBadge(View root, View view, RectF badge) {
-            if (view == root || view.getVisibility() != View.VISIBLE) {
+        private View findPlayerBadge(View root, View view, RectF badge, @Nullable String label) {
+            if (view == root || view.getVisibility() != View.VISIBLE
+                    // The cards of the list, which are not the player.
+                    || (label != null && ElementHostsPatch.isElementHost(view))) {
                 return null;
             }
-            if (showsDuration(view, false)) {
+            if (label == null ? showsDuration(view, false) : showsLabel(view, label)) {
                 // The badge is the text with the background of its parent, if the parent is not larger than a badge.
                 View badgeView = view;
                 while (badgeView.getParent() instanceof View parent && parent != root
@@ -1759,7 +1768,7 @@ public final class GlassThumbnailBadgesPatch {
             }
             if (view instanceof ViewGroup group) {
                 for (int i = 0, count = group.getChildCount(); i < count; i++) {
-                    View found = findPlayerBadge(root, group.getChildAt(i), badge);
+                    View found = findPlayerBadge(root, group.getChildAt(i), badge, label);
                     if (found != null) {
                         return found;
                     }
@@ -1783,6 +1792,11 @@ public final class GlassThumbnailBadgesPatch {
             }
             return text != null && (FeedVideoCardsPatch.isDurationText(text)
                     || (labels && FeedVideoCardsPatch.getBadgeLabel(text) != null));
+        }
+
+        private static boolean showsLabel(@Nullable View view, String label) {
+            return view instanceof TextView textView && textView.getText() != null
+                    && label.equalsIgnoreCase(textView.getText().toString().trim());
         }
 
         private static boolean isPlayingInline(View root) {
@@ -1888,6 +1902,7 @@ public final class GlassThumbnailBadgesPatch {
             View root = rootRef.get();
             DurationBadge shown = badge;
             if (root == null || shown == null || !isShown(root, shown)) {
+                labelOfPlayingVideo = false;
                 if (root != null && !isPlayingInline(root)) {
                     showPlayerBadge(root);
                 }
@@ -1907,8 +1922,22 @@ public final class GlassThumbnailBadgesPatch {
             View host = shown.host;
             String text = findDurationText(host);
             Boolean live = text == null ? null : FeedVideoCardsPatch.getBadgeLabel(text);
-            labelOfPlayingVideo = live != null && isPlayingInline(root);
-            if ((getRectIn(root, host, hostRect) || shown.units != null || labelOfPlayingVideo)
+            final boolean translated = getRectIn(root, host, hostRect);
+            shown.getBadgeRect(badgeRect, iconRect);
+            final boolean empty = badgeRect.isEmpty();
+            badgeRect.offset(hostRect.left, hostRect.top);
+            for (BadgePart background : shown.backgrounds) {
+                unionBackground(root, background, badgeRect);
+            }
+            rectF.set(badgeRect);
+            View playerLabel = null;
+            labelOfPlayingVideo = false;
+            // Until the video is shown, the glass is over the thumbnail.
+            if (live != null && isPlayingInline(root) && isOverSurfaceView(root, rectF)) {
+                playerLabel = findPlayerBadge(root, rectF, text);
+                labelOfPlayingVideo = playerLabel == null;
+            }
+            if ((translated || shown.units != null || labelOfPlayingVideo)
                     && translationObserver == null) {
                 ViewTreeObserver observer = root.getViewTreeObserver();
                 if (observer.isAlive()) {
@@ -1922,17 +1951,11 @@ public final class GlassThumbnailBadgesPatch {
                 showPlayerBadge(root);
                 return;
             }
-            shown.getBadgeRect(badgeRect, iconRect);
-            if (badgeRect.isEmpty()) {
+            if (empty) {
                 glass.clearBlur();
                 return;
             }
-            badgeRect.offset(hostRect.left, hostRect.top);
-            for (BadgePart background : shown.backgrounds) {
-                unionBackground(root, background, badgeRect);
-            }
-            rectF.set(badgeRect);
-            View shownPlayerTime = glass.drewOverVideo && hiddenPlayerBadgeRef.get() != null
+            View shownPlayerTime = live == null && glass.drewOverVideo && hiddenPlayerBadgeRef.get() != null
                     && playerBadgeCardRef.get() == root ? playerTimeRef.get() : null;
             if (shownPlayerTime != null) {
                 // The time left can be wider than the duration, such as with the music note of a music video.
@@ -1955,10 +1978,15 @@ public final class GlassThumbnailBadgesPatch {
             View playerTime = null;
             // While the app fades the card out, the player shows its own badge.
             if (glass.drewOverVideo && glass.shownBlurAlpha > 0) {
-                View playerBadge = findPlayerBadge(root, rectF);
+                View playerBadge = live == null ? findPlayerBadge(root, rectF, null) : playerLabel;
                 hidePlayerBadge(root, playerBadge);
                 if (playerBadge != null) {
-                    playerTime = playerTimeRef.get();
+                    if (live == null) {
+                        playerTime = playerTimeRef.get();
+                    } else {
+                        // The badge of the card shows the same label. Drawn again if the label of the player changes.
+                        watch(playerTimeRef.get(), root);
+                    }
                 }
             } else {
                 showPlayerBadge(root);
