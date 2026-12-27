@@ -237,6 +237,17 @@ public final class FeedVideoCardsPatch {
     private static final Map<String, Boolean> shortsVideoIds = Utils
             .createSizeRestrictedMap(MAX_SHORTS, true);
 
+    /** Badge labels that are kept. */
+    private static final int MAX_BADGE_LABELS = 500;
+
+    /**
+     * Texts of the badges that thumbnails show in place of the duration, such as of a Short or a mix,
+     * found by their elements, and if they are the red badge of a live video.
+     */
+    @GuardedBy("itself")
+    private static final Map<String, Boolean> badgeLabels = Utils
+            .createSizeRestrictedMap(MAX_BADGE_LABELS, true);
+
     /**
      * Text of a Short in its element, followed by its video id, such as 'shorts-shelf-item-abcdefghijk'.
      * Also in the elements of many videos, such as a row of the Shorts grid of a channel.
@@ -738,6 +749,13 @@ public final class FeedVideoCardsPatch {
             }
             List<ProtoNode> textNodes = ProtoNode.textNodes(root);
 
+            if (GlassThumbnailBadgesPatch.ENABLED) {
+                Map<String, Boolean> labels = ElementVideoParser.findBadgeLabels(textNodes);
+                synchronized (badgeLabels) {
+                    badgeLabels.putAll(labels);
+                }
+            }
+
             ElementVideoParser.Thumbnails thumbnails = ElementVideoParser.findThumbnails(textNodes);
             if (thumbnails.videoIdCounts().isEmpty()) {
                 return;
@@ -971,6 +989,18 @@ public final class FeedVideoCardsPatch {
 
     public static boolean isDurationText(String text) {
         return ElementVideoParser.isDurationText(text);
+    }
+
+    /**
+     * @return Null if the text is not a badge that a thumbnail shows in place of the duration, such as of a Short,
+     *         otherwise if it is the red badge of a live video.
+     *         Other views can show the same text, such as the title of the Shorts shelf.
+     */
+    @Nullable
+    public static Boolean getBadgeLabel(String text) {
+        synchronized (badgeLabels) {
+            return badgeLabels.get(text);
+        }
     }
 
     /**

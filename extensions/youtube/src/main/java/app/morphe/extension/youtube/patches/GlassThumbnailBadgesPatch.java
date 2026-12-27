@@ -92,6 +92,10 @@ public final class GlassThumbnailBadgesPatch {
     private static final float BLUR_RADIUS_DP = 8;
     /** Darkens the blurred thumbnail, so the white texts can be read over a bright thumbnail. */
     private static final int TINT_COLOR = 0x4D000000;
+    /** Shown over the glass of the badge of a live video, which stays red. */
+    private static final int LIVE_COLOR = 0x99FF0033;
+    /** Text and icons of the labels are drawn if they are brighter than about 1 - 1 / contrast. */
+    private static final float LABEL_CONTRAST = 1.7f;
     /** Shown over the glass of a pressed button. */
     public static final int PRESSED_COLOR = 0x40000000;
     /** The thumbnail behind a badge is at least this many times as large. */
@@ -120,6 +124,17 @@ public final class GlassThumbnailBadgesPatch {
             0, 0, 0, 0, 255,
             0, 0, 0, 0, 255,
             0.299f, 0.587f, 0.114f, 0, 0
+    });
+
+    /**
+     * The same for the badges that are not a duration, whose background can have a color, such as the red one
+     * of a live video. Colors that are not bright are clear.
+     */
+    private static final ColorMatrixColorFilter WHITE_LABEL_COLORS = new ColorMatrixColorFilter(new float[]{
+            0, 0, 0, 0, 255,
+            0, 0, 0, 0, 255,
+            0, 0, 0, 0, 255,
+            0.299f * LABEL_CONTRAST, 0.587f * LABEL_CONTRAST, 0.114f * LABEL_CONTRAST, 0, 255 * (1 - LABEL_CONTRAST)
     });
 
     static {
@@ -1055,7 +1070,12 @@ public final class GlassThumbnailBadgesPatch {
             return;
         }
         try {
-            DurationBadge badge = findDurationBadge(root, root, 0);
+            DurationBadge badge = findDurationBadge(root, root, 0, false);
+            if (badge == null) {
+                // The labels are found by the elements. Most cards show a duration, and do not wait for them.
+                FeedVideoCardsPatch.awaitElementAnalyses();
+                badge = findDurationBadge(root, root, 0, true);
+            }
             // The parts of a card that is partly shown are drawn, and no longer drawn, one by one while it scrolls,
             // such as the music note and the text of a badge in a horizontal list, so a found badge is searched again.
             FeedVideoCardsPatch.scheduleScrollCheck(root);
@@ -1090,7 +1110,8 @@ public final class GlassThumbnailBadgesPatch {
         }
         try {
             DurationBadge badge = null;
-            if (duration != null && isShownIn(duration, thumbnail) && DurationGlass.showsDuration(duration)) {
+            if (duration != null && isShownIn(duration, thumbnail)
+                    && DurationGlass.showsDuration(duration, true)) {
                 // The view is only as large as the badge.
                 badge = new DurationBadge(duration, new Rect(0, 0, duration.getWidth(), duration.getHeight()),
                         null, Collections.emptyList(), null);
@@ -1366,7 +1387,10 @@ public final class GlassThumbnailBadgesPatch {
         // The list grows while the children are added.
         for (int i = 0; i < cardViews.size(); i++) {
             View view = cardViews.get(i);
-            findDrawables = findDrawables || (findDrawnDurationText(view) != null && canFindDrawables(view));
+            if (!findDrawables) {
+                String text = findDurationText(view);
+                findDrawables = text != null && FeedVideoCardsPatch.isDurationText(text) && canFindDrawables(view);
+            }
             cardViews.addAll(FeedVideoCardsPatch.getCardChildren(view));
         }
 
@@ -1399,25 +1423,40 @@ public final class GlassThumbnailBadgesPatch {
         return outermost;
     }
 
+    /**
+     * @param labels If the badge can also be a label that is shown in place of the duration, such as of a Short.
+     *               Other labels can be shown beside the duration, so they are searched only if there is no duration.
+     */
     @Nullable
-    private static DurationBadge findDurationBadge(ViewGroup root, View view, int depth) {
-        if (!LithoHostsPatch.isLithoHost(view)) {
-            DurationBadge badge = createPaintUnitBadge(view);
+    private static DurationBadge findDurationBadge(ViewGroup root, View view, int depth, boolean labels) {
+        ElementHostsPatch.DrawnText drawnText = findDrawnDurationText(view);
+        if (drawnText != null) {
+            String text = drawnText.text().toString().trim();
+            // The label of a badge is also drawn elsewhere, such as the title of the Shorts shelf.
+            boolean onThumbnail = FeedVideoCardsPatch.isDurationText(text);
+            if (!onThumbnail && labels) {
+                Rect viewRect = new Rect();
+                getRectIn(root, view, viewRect);
+                Rect badgeRect = ElementHostsPatch.getTextBackgroundBounds(view, drawnText);
+                badgeRect.offset(viewRect.left, viewRect.top);
+                onThumbnail = FeedVideoCardsPatch.isThumbnailBadge(root, badgeRect)
+                        // The Litho host of a whole small thumbnail, such as of a playlist, draws the badge.
+                        || (LithoHostsPatch.isLithoHost(view) && FeedVideoCardsPatch.isThumbnailBadge(root,
+                        estimateBadgeInHost(view, viewRect, text)));
+            }
+            DurationBadge badge = null;
+            if (onThumbnail && !LithoHostsPatch.isLithoHost(view)) {
+                badge = createPaintUnitBadge(view);
+            } else if (onThumbnail && view instanceof ViewGroup host) {
+                badge = createDurationBadge(root, host, text);
+            }
             if (badge != null) {
                 return badge;
-            }
-        } else if (view instanceof ViewGroup host) {
-            String text = findDurationText(host);
-            if (text != null) {
-                DurationBadge badge = createDurationBadge(root, host, text);
-                if (badge != null) {
-                    return badge;
-                }
             }
         }
         if (depth < MAX_DURATION_SEARCH_DEPTH) {
             for (View child : FeedVideoCardsPatch.getCardChildren(view)) {
-                DurationBadge badge = findDurationBadge(root, child, depth + 1);
+                DurationBadge badge = findDurationBadge(root, child, depth + 1, labels);
                 if (badge != null) {
                     return badge;
                 }
@@ -1434,12 +1473,17 @@ public final class GlassThumbnailBadgesPatch {
 
     @Nullable
     private static ElementHostsPatch.DrawnText findDrawnDurationText(View host) {
+        ElementHostsPatch.DrawnText label = null;
         for (ElementHostsPatch.DrawnText text : ElementHostsPatch.getDrawnTexts(host)) {
-            if (FeedVideoCardsPatch.isDurationText(text.text().toString().trim())) {
+            String item = text.text().toString().trim();
+            if (FeedVideoCardsPatch.isDurationText(item)) {
                 return text;
             }
+            if (label == null && FeedVideoCardsPatch.getBadgeLabel(item) != null) {
+                label = text;
+            }
         }
-        return null;
+        return label;
     }
 
     /**
@@ -1493,6 +1537,17 @@ public final class GlassThumbnailBadgesPatch {
         return new DurationBadge(host, badge, null, Collections.emptyList(), units);
     }
 
+    /**
+     * @param hostRect The host, relative to the root host.
+     * @return Where the badge is about, relative to the root host, if the host is the whole thumbnail.
+     */
+    private static Rect estimateBadgeInHost(View host, Rect hostRect, String text) {
+        Rect estimate = FeedViewCountPatch.estimateDurationBadge(host,
+                new Rect(0, 0, host.getWidth(), host.getHeight()), text);
+        estimate.offset(hostRect.left, hostRect.top);
+        return estimate;
+    }
+
     @Nullable
     private static DurationBadge createDurationBadge(ViewGroup root, ViewGroup host, String text) {
         Rect hostRect = new Rect();
@@ -1507,6 +1562,10 @@ public final class GlassThumbnailBadgesPatch {
         // The host of the whole thumbnail draws the badge, with drawables of its own. They are found near where
         // the badge is estimated to be.
         Rect thumbnail = FeedViewCountPatch.findThumbnailFrame(root).thumbnail();
+        if (thumbnail == null) {
+            // Such as of a mix, which is below the edges of the videos behind it.
+            thumbnail = FeedVideoCardsPatch.findBadgeImage(root, estimateBadgeInHost(host, hostRect, text));
+        }
         if (thumbnail == null) {
             return null;
         }
@@ -1569,6 +1628,8 @@ public final class GlassThumbnailBadgesPatch {
     private static final class DurationGlass extends TranslucentDrawable {
         private final Glass glass = new Glass();
         private final Paint contentPaint = new Paint();
+        private final Paint labelPaint = new Paint();
+        private final Paint livePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final float[] radii = new float[8];
         private final Rect hostRect = new Rect();
         private final Rect iconRect = new Rect();
@@ -1585,6 +1646,11 @@ public final class GlassThumbnailBadgesPatch {
         private DurationBadge badge;
         /** If a part of the badge was no longer drawn the last time, and the card is searched again. */
         private boolean lostBadge;
+        /**
+         * If the badge is a label, and the card plays its video. The player then shows a badge of its own, which has
+         * another text and size, such as of a live video, so the badges are left to the app.
+         */
+        private boolean labelOfPlayingVideo;
         /** The host where the glass was drawn last, relative to the root host. */
         private final Rect drawnHostRect = new Rect();
         private final Rect movedHostRect = new Rect();
@@ -1613,6 +1679,13 @@ public final class GlassThumbnailBadgesPatch {
                         translated = true;
                         root.invalidate();
                     }
+                    if (labelOfPlayingVideo) {
+                        // Stays until the glass is drawn again.
+                        translated = true;
+                        if (!isPlayingInline(root)) {
+                            root.invalidate();
+                        }
+                    }
                 }
                 ViewTreeObserver observer = translationObserver;
                 if (!translated && observer != null) {
@@ -1629,6 +1702,8 @@ public final class GlassThumbnailBadgesPatch {
 
         DurationGlass() {
             contentPaint.setColorFilter(WHITE_CONTENT_COLORS);
+            labelPaint.setColorFilter(WHITE_LABEL_COLORS);
+            livePaint.setColor(LIVE_COLOR);
         }
 
         /**
@@ -1669,7 +1744,7 @@ public final class GlassThumbnailBadgesPatch {
             if (view == root || view.getVisibility() != View.VISIBLE) {
                 return null;
             }
-            if (showsDuration(view)) {
+            if (showsDuration(view, false)) {
                 // The badge is the text with the background of its parent, if the parent is not larger than a badge.
                 View badgeView = view;
                 while (badgeView.getParent() instanceof View parent && parent != root
@@ -1693,12 +1768,26 @@ public final class GlassThumbnailBadgesPatch {
             return null;
         }
 
-        private static boolean showsDuration(View view) {
-            if (view instanceof TextView text) {
-                CharSequence chars = text.getText();
-                return chars != null && FeedVideoCardsPatch.isDurationText(chars.toString().trim());
+        /**
+         * @param labels If the view can also show a label in place of the duration, such as of a Short.
+         */
+        private static boolean showsDuration(View view, boolean labels) {
+            String text = null;
+            if (view instanceof TextView textView) {
+                CharSequence chars = textView.getText();
+                if (chars != null) {
+                    text = chars.toString().trim();
+                }
+            } else if (ElementHostsPatch.isElementHost(view)) {
+                text = findDurationText(view);
             }
-            return ElementHostsPatch.isElementHost(view) && findDurationText(view) != null;
+            return text != null && (FeedVideoCardsPatch.isDurationText(text)
+                    || (labels && FeedVideoCardsPatch.getBadgeLabel(text) != null));
+        }
+
+        private static boolean isPlayingInline(View root) {
+            return root instanceof ViewGroup card && ElementHostsPatch.isElementHost(card)
+                    && FeedVideoCardsPatch.isCardPlayingInline(card);
         }
 
         private static boolean isBadgeSized(View view, RectF badge) {
@@ -1747,7 +1836,7 @@ public final class GlassThumbnailBadgesPatch {
          */
         private boolean isShown(View root, DurationBadge shown) {
             View host = shown.host;
-            if (!isShownIn(host, root) || !showsDuration(host)) {
+            if (!isShownIn(host, root) || !showsDuration(host, true)) {
                 return false;
             }
             if (shown.units != null) {
@@ -1799,8 +1888,7 @@ public final class GlassThumbnailBadgesPatch {
             View root = rootRef.get();
             DurationBadge shown = badge;
             if (root == null || shown == null || !isShown(root, shown)) {
-                if (root != null && !(root instanceof ViewGroup card && ElementHostsPatch.isElementHost(card)
-                        && FeedVideoCardsPatch.isCardPlayingInline(card))) {
+                if (root != null && !isPlayingInline(root)) {
                     showPlayerBadge(root);
                 }
                 glass.clearBlur();
@@ -1817,7 +1905,11 @@ public final class GlassThumbnailBadgesPatch {
             }
             lostBadge = false;
             View host = shown.host;
-            if ((getRectIn(root, host, hostRect) || shown.units != null) && translationObserver == null) {
+            String text = findDurationText(host);
+            Boolean live = text == null ? null : FeedVideoCardsPatch.getBadgeLabel(text);
+            labelOfPlayingVideo = live != null && isPlayingInline(root);
+            if ((getRectIn(root, host, hostRect) || shown.units != null || labelOfPlayingVideo)
+                    && translationObserver == null) {
                 ViewTreeObserver observer = root.getViewTreeObserver();
                 if (observer.isAlive()) {
                     translationObserver = observer;
@@ -1825,6 +1917,11 @@ public final class GlassThumbnailBadgesPatch {
                 }
             }
             drawnHostRect.set(hostRect);
+            if (labelOfPlayingVideo) {
+                glass.clearBlur();
+                showPlayerBadge(root);
+                return;
+            }
             shown.getBadgeRect(badgeRect, iconRect);
             if (badgeRect.isEmpty()) {
                 glass.clearBlur();
@@ -1866,7 +1963,10 @@ public final class GlassThumbnailBadgesPatch {
             } else {
                 showPlayerBadge(root);
             }
-            final int saveCount = canvas.saveLayer(rectF, contentPaint);
+            if (Boolean.TRUE.equals(live)) {
+                canvas.drawRoundRect(rectF, radius, radius, livePaint);
+            }
+            final int saveCount = canvas.saveLayer(rectF, live == null ? contentPaint : labelPaint);
             if (playerTime != null) {
                 if (playerTime != shownPlayerTime && playerTime.getWidth() > rectF.width()) {
                     // The glass is as wide as the time left once it is drawn again.
