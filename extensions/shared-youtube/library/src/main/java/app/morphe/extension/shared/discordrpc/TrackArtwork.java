@@ -11,12 +11,22 @@ package app.morphe.extension.shared.discordrpc;
 import static app.morphe.extension.shared.patches.AppCheckPatch.IS_YOUTUBE_MUSIC;
 import static app.morphe.extension.shared.spoof.ClientType.WEB;
 
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.media.MediaMetadataRetriever;
+import android.media.ThumbnailUtils;
+import android.net.Uri;
+import android.os.Build;
+import android.util.Size;
+
 import androidx.annotation.Nullable;
 
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.net.HttpURLConnection;
 import java.nio.charset.StandardCharsets;
@@ -28,7 +38,7 @@ import app.morphe.extension.shared.utils.JsonUtils;
 
 /**
  * Finds the artwork of a track or video as a public image URL, which the media session does not have,
- * and the animated preview of a video.
+ * the animated preview of a video, and the cover of a local file.
  */
 final class TrackArtwork {
 
@@ -41,6 +51,8 @@ final class TrackArtwork {
             + "&fields=" + PREVIEW_VIDEO_FIELD + ".videoId"
             + "," + PREVIEW_VIDEO_FIELD + ".richThumbnail.movingThumbnailRenderer.movingThumbnailDetails.thumbnails.url";
     private static final int TIMEOUT_MS = 8_000;
+    private static final int COVER_SIZE = 512;
+    private static final int COVER_QUALITY = 80;
 
     private TrackArtwork() {
     }
@@ -138,6 +150,49 @@ final class TrackArtwork {
             }
         }
         return null;
+    }
+
+    /**
+     * @return WebP image of the cover, or null if the file has none.
+     */
+    // The replacement of the WEBP format needs Android 11.
+    @SuppressWarnings("deprecation")
+    @Nullable
+    static byte[] readCover(Uri localFile) {
+        Utils.verifyOffMainThread();
+        Bitmap cover;
+        try {
+            cover = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
+                    // Also finds an image in the folder of the file.
+                    ? Utils.getContext().getContentResolver().loadThumbnail(
+                            localFile, new Size(COVER_SIZE, COVER_SIZE), null)
+                    : readEmbeddedCover(localFile);
+        } catch (IOException ex) {
+            // Also if the file has no cover.
+            Logger.printDebug(() -> "No cover of: " + localFile, ex);
+            return null;
+        }
+        if (cover == null) return null;
+
+        ByteArrayOutputStream image = new ByteArrayOutputStream();
+        final boolean encoded = cover.compress(Bitmap.CompressFormat.WEBP, COVER_QUALITY, image);
+        cover.recycle();
+        return encoded ? image.toByteArray() : null;
+    }
+
+    @Nullable
+    private static Bitmap readEmbeddedCover(Uri localFile) throws IOException {
+        Context context = Utils.getContext();
+        MediaMetadataRetriever retriever = new MediaMetadataRetriever();
+        try {
+            retriever.setDataSource(context, localFile);
+            byte[] picture = retriever.getEmbeddedPicture();
+            Bitmap cover = picture == null ? null : BitmapFactory.decodeByteArray(picture, 0, picture.length);
+            return cover == null ? null : ThumbnailUtils.extractThumbnail(
+                    cover, COVER_SIZE, COVER_SIZE, ThumbnailUtils.OPTIONS_RECYCLE_INPUT);
+        } finally {
+            retriever.release();
+        }
     }
 
     private static HttpURLConnection openConnection(String url) throws IOException {

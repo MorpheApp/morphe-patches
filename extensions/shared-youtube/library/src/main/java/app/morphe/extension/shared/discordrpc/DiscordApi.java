@@ -121,7 +121,7 @@ public final class DiscordApi {
     }
 
     /**
-     * Uploads an animated image. This only works if Activities are enabled for the Discord application.
+     * Uploads an image that has no URL. This only works if Activities are enabled for the Discord application.
      *
      * @param image WebP image.
      * @return Null if Discord did not accept the image.

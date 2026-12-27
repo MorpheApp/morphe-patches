@@ -131,10 +131,15 @@ final class DiscordRpcManager {
      */
     private final Map<String, String> artworkAssets
             = Utils.createSizeRestrictedMap(MAX_CACHED_ARTWORK, true);
+    /**
+     * Covers of local files for the gateway. These have no URL, so the image itself is uploaded.
+     */
+    private final Map<String, UploadedImage> localCovers
+            = Utils.createSizeRestrictedMap(MAX_CACHED_ARTWORK, true);
     @Nullable
-    private String artworkLookupVideoId;
+    private String artworkLookupId;
     @Nullable
-    private String failedArtworkVideoId;
+    private String failedArtworkId;
     /**
      * Animated artwork of the tracks for the gateway, shown instead of the still artwork.
      */
@@ -341,15 +346,18 @@ final class DiscordRpcManager {
             Track currentTrack = current.track;
             JSONObject activity = null;
             if (currentTrack != null && (current.playing || !SharedYouTubeSettings.DISCORD_RPC_HIDE_WHEN_PAUSED.get())) {
-                String videoId = currentTrack.videoId;
-                // Only a login can upload the animated artwork.
-                String image = token == null ? null : getAnimatedArtwork(videoId, token);
+                String artworkId = currentTrack.getArtworkId();
+                // Only a login can upload the animated artwork, and the cover of a local file.
+                String image = token == null ? null : getAnimatedArtwork(currentTrack.videoId, token);
                 if (image == null) {
                     // The Discord app takes the artwork URL, the gateway an asset key of it.
-                    image = (useApp ? artworkUrls : artworkAssets).get(videoId);
+                    image = currentTrack.localFile != null
+                            ? getUsableAsset(localCovers, artworkId)
+                            : (useApp ? artworkUrls : artworkAssets).get(artworkId);
                 }
-                // A track without a video id has no artwork to look up.
-                if (image == null && !videoId.isEmpty() && !videoId.equals(failedArtworkVideoId)) {
+                final boolean canLookUp = !artworkId.isEmpty()
+                        && (token != null || currentTrack.localFile == null);
+                if (image == null && canLookUp && !artworkId.equals(failedArtworkId)) {
                     // Updates again when the artwork is found.
                     lookUpArtwork(currentTrack, token);
                     return;
@@ -374,22 +382,28 @@ final class DiscordRpcManager {
 
     /**
      * @param token Access token to also look up the asset key for the gateway,
-     *              or null to only look up the URL for the Discord app.
+     *              or null to only look up the URL for the Discord app. Never null for a local file.
      */
     private void lookUpArtwork(Track track, @Nullable String token) {
         // Only one lookup at a time. The update after it looks up the artwork of the newest track.
-        if (artworkLookupVideoId != null) return;
-        String videoId = track.videoId;
-        artworkLookupVideoId = videoId;
+        if (artworkLookupId != null) return;
+        String artworkId = track.getArtworkId();
+        artworkLookupId = artworkId;
 
         Utils.runOnBackgroundThread(() -> {
             String url = null;
             String asset = null;
+            UploadedImage cover = null;
             try {
-                // The media session has the artwork only as a bitmap.
-                url = TrackArtwork.getThumbnailUrl(videoId);
-                if (token != null) {
-                    asset = DiscordApi.fetchExternalAsset(token, url);
+                if (track.localFile != null) {
+                    byte[] image = TrackArtwork.readCover(track.localFile);
+                    cover = image == null ? null : DiscordApi.uploadImage(token, image);
+                } else {
+                    // The media session has the artwork only as a bitmap.
+                    url = TrackArtwork.getThumbnailUrl(track.videoId);
+                    if (token != null) {
+                        asset = DiscordApi.fetchExternalAsset(token, url);
+                    }
                 }
             } catch (Exception ex) {
                 Logger.printException(() -> "Could not look up the artwork", ex);
@@ -397,17 +411,24 @@ final class DiscordRpcManager {
 
             String foundUrl = url;
             String foundAsset = asset;
+            UploadedImage foundCover = cover;
             executor.execute(() -> {
-                artworkLookupVideoId = null;
+                artworkLookupId = null;
                 if (foundUrl != null) {
-                    artworkUrls.put(videoId, foundUrl);
+                    artworkUrls.put(artworkId, foundUrl);
                 }
                 if (foundAsset != null) {
-                    artworkAssets.put(videoId, foundAsset);
+                    artworkAssets.put(artworkId, foundAsset);
                 }
-                if (foundUrl == null || (token != null && foundAsset == null)) {
+                if (foundCover != null) {
+                    localCovers.put(artworkId, foundCover);
+                }
+                final boolean found = track.localFile != null
+                        ? foundCover != null
+                        : foundUrl != null && (token == null || foundAsset != null);
+                if (!found) {
                     // Shown without an image, instead of looking it up again with every update.
-                    failedArtworkVideoId = videoId;
+                    failedArtworkId = artworkId;
                 }
                 requestUpdate();
             });
@@ -421,7 +442,7 @@ final class DiscordRpcManager {
      */
     @Nullable
     private String getAnimatedArtwork(String videoId, String token) {
-        // A track without a video id, such as a local file, is shown without artwork.
+        // A track without a video id, such as a local file, has no animated artwork.
         if (videoId.isEmpty() || !SharedYouTubeSettings.DISCORD_RPC_ANIMATED_ARTWORK.get()) return null;
 
         String artwork = getUsableAsset(animatedArtwork, videoId);
