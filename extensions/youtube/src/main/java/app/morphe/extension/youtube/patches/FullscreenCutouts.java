@@ -7,7 +7,6 @@
 
 package app.morphe.extension.youtube.patches;
 
-import android.app.Activity;
 import android.graphics.Rect;
 import android.hardware.display.DisplayManager;
 import android.os.Build;
@@ -15,6 +14,7 @@ import android.view.Display;
 import android.view.DisplayCutout;
 import android.view.View;
 import android.view.WindowInsets;
+import android.view.WindowManager;
 
 import androidx.annotation.Nullable;
 
@@ -22,8 +22,6 @@ import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-
-import app.morphe.extension.shared.Utils;
 
 /** Window-relative camera bounds, refreshed on rotation, resize or inset changes. */
 final class FullscreenCutouts implements DisplayManager.DisplayListener, View.OnAttachStateChangeListener {
@@ -58,7 +56,7 @@ final class FullscreenCutouts implements DisplayManager.DisplayListener, View.On
         return bounds;
     }
 
-    private static List<Rect> readBounds(View root, Display display, @Nullable WindowInsets insets) {
+    static List<Rect> readBounds(View root, Display display, @Nullable WindowInsets insets) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) {
             return List.of();
         }
@@ -67,9 +65,9 @@ final class FullscreenCutouts implements DisplayManager.DisplayListener, View.On
             return rects;
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            Activity activity = Utils.getActivity();
-            if (activity != null) {
-                rects = fromInsets(activity.getWindowManager().getCurrentWindowMetrics().getWindowInsets());
+            WindowManager windows = root.getContext().getSystemService(WindowManager.class);
+            if (windows != null) {
+                rects = fromInsets(windows.getCurrentWindowMetrics().getWindowInsets());
                 if (!rects.isEmpty()) {
                     return rects;
                 }
