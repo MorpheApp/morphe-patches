@@ -1060,6 +1060,27 @@ public final class FeedVideoCardsPatch {
                 : rect.centerX() > image.centerX());
     }
 
+    /**
+     * The bounds of a text of Litho are the whole host, which can also hold the thumbnail, such as if a Short draws
+     * its title with the same host.
+     *
+     * @return Where a text of a card is drawn, relative to the view.
+     */
+    public static Rect getTextBounds(View view, ElementHostsPatch.DrawnText text) {
+        if (view instanceof LithoTextDrawables.ComponentHostInterface host
+                && view instanceof ViewGroup group && group.getChildCount() != 0) {
+            String shown = text.text().toString();
+            for (Object content : host.patch_getMountedContents()) {
+                if (content instanceof LithoTextDrawables.TextDrawableInterface textDrawable
+                        && content instanceof Drawable drawable && textDrawable.patch_getText() != null
+                        && shown.contentEquals(textDrawable.patch_getText())) {
+                    return new Rect(drawable.getBounds());
+                }
+            }
+        }
+        return new Rect(text.bounds());
+    }
+
     /** An image that a badge of its video is drawn on, such as the thumbnail, is at least this many times as large. */
     private static final int MIN_IMAGE_SIZE_OF_BADGE = 2;
 
@@ -2013,7 +2034,7 @@ public final class FeedVideoCardsPatch {
                         View host;
                         while ((host = cardHosts.poll()) != null) {
                             for (ElementHostsPatch.DrawnText text : ElementHostsPatch.getDrawnTexts(host)) {
-                                Rect textRect = new Rect(text.bounds());
+                                Rect textRect = getTextBounds(host, text);
                                 card.offsetDescendantRectToMyCoords(host, textRect);
                                 textRects.add(textRect);
                             }

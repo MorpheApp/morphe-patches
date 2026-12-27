@@ -1178,6 +1178,14 @@ public final class FeedViewCountPatch {
                     // The duration is drawn by the view of the whole thumbnail.
                     info.thumbnail = new Rect(rect);
                     info.thumbnailShowsDuration = true;
+                    // The view can also hold the texts below the thumbnail, which is then the image below the duration.
+                    Rect textRect = FeedVideoCardsPatch.getTextBounds(view, drawnText);
+                    root.offsetDescendantRectToMyCoords(view, textRect);
+                    Rect image = FeedVideoCardsPatch.findBadgeImage(root, textRect);
+                    if (image != null && image.height() < rect.height()
+                            - TOLERANCE_DP * root.getResources().getDisplayMetrics().density) {
+                        info.thumbnail = new Rect(image);
+                    }
                 }
             }
         }

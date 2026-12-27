@@ -16,6 +16,7 @@ import app.morphe.patches.youtube.layout.originaltitles.hookCompactVideoTitle
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextLayout
 import app.morphe.patches.youtube.misc.litho.rendernext.renderNextHookPatch
+import app.morphe.patches.youtube.misc.litho.text.lithoTextDrawablePatch
 import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
 import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
 import app.morphe.patches.youtube.video.information.videoInformationPatch
@@ -54,6 +55,8 @@ internal val feedVideoCardsHookPatch = patch(
         videoIdPatch,
         // Reads the texts of the cards, drawn by Litho or RenderNext.
         renderNextHookPatch,
+        // Finds where Litho draws a text of a card.
+        lithoTextDrawablePatch,
     )
 
     execute {
