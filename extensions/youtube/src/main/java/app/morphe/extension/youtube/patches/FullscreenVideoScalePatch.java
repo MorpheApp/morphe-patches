@@ -118,8 +118,9 @@ public class FullscreenVideoScalePatch {
                 return false;
             }
             Display display = root.getDisplay();
-            return display != null && root.isAttachedToWindow()
-                    && FullscreenCutouts.readBounds(root, display, root.getRootWindowInsets()).isEmpty();
+            // Until the window is attached there is no evidence of a usable cutout.
+            return display == null || !root.isAttachedToWindow()
+                    || FullscreenCutouts.readBounds(root, display, root.getRootWindowInsets()).isEmpty();
         }
 
         @Override

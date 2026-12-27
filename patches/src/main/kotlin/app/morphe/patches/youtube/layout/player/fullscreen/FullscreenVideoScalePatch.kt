@@ -104,8 +104,10 @@ val fullscreenVideoScalePatch = patch(
 
         PreferenceScreen.VIDEO_PICTURE.addPreferences(
             ListPreference("morphe_fullscreen_video_scale"),
-            ListPreference("morphe_fullscreen_video_alignment"),
-            TextPreference("morphe_fullscreen_video_alignment_offset", inputType = InputType.NUMBER_SIGNED)
+            noTitleUnsortedPreferenceCategory(
+                ListPreference("morphe_fullscreen_video_alignment"),
+                TextPreference("morphe_fullscreen_video_alignment_offset", inputType = InputType.NUMBER_SIGNED)
+            )
         )
 
         addPlayerOverlayPreferences(

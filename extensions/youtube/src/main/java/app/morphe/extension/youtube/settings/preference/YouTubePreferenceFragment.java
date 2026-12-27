@@ -14,6 +14,7 @@ import android.app.Activity;
 import android.app.Dialog;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.preference.Preference;
 import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
 import android.view.View;
@@ -24,6 +25,7 @@ import androidx.annotation.Nullable;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.BaseActivityHook;
 import app.morphe.extension.shared.settings.preference.ResettableEditTextPreference;
+import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.preference.ToolbarPreferenceFragment;
 import app.morphe.extension.youtube.patches.FullscreenVideoScalePatch.AutomaticAlignmentAvailability;
 import app.morphe.extension.youtube.patches.HideStatusBarPatch;
@@ -43,11 +45,25 @@ public class YouTubePreferenceFragment extends ToolbarPreferenceFragment {
 
     private final SharedPreferences.OnSharedPreferenceChangeListener alignmentListener = (prefs, key) -> {
         if (Settings.FULLSCREEN_VIDEO_ALIGNMENT.key.equals(key) || Settings.FULLSCREEN_VIDEO_SCALE.key.equals(key)) {
-            Activity activity = getActivity();
-            if (activity != null) {
-                activity.getWindow().getDecorView().post(this::updateOffsetVisibility);
-            }
+            scheduleOffsetUpdate();
         }
+    };
+
+    private final Runnable offsetUpdate = this::updateOffsetVisibility;
+
+    private void scheduleOffsetUpdate() {
+        Activity activity = getActivity();
+        if (activity != null && offset != null) {
+            View root = activity.getWindow().getDecorView();
+            root.removeCallbacks(offsetUpdate);
+            root.post(offsetUpdate);
+        }
+    }
+
+    private final Preference.OnPreferenceChangeListener selectionListener = (preference, value) -> {
+        // The list saves its new value after this callback returns.
+        scheduleOffsetUpdate();
+        return true;
     };
 
     private final View.OnLayoutChangeListener layoutListener =
@@ -89,8 +105,10 @@ public class YouTubePreferenceFragment extends ToolbarPreferenceFragment {
     @Override
     public void onDestroy() {
         if (offset != null) {
-            getPreferenceManager().getSharedPreferences().unregisterOnSharedPreferenceChangeListener(alignmentListener);
-            getActivity().getWindow().getDecorView().removeOnLayoutChangeListener(layoutListener);
+            Setting.preferences.preferences.unregisterOnSharedPreferenceChangeListener(alignmentListener);
+            View root = getActivity().getWindow().getDecorView();
+            root.removeCallbacks(offsetUpdate);
+            root.removeOnLayoutChangeListener(layoutListener);
             offset = null;
             picture = null;
         }
@@ -119,7 +137,9 @@ public class YouTubePreferenceFragment extends ToolbarPreferenceFragment {
                     instanceof ResettableEditTextPreference preference) {
                 offset = preference;
                 picture = preference.getParent();
-                getPreferenceManager().getSharedPreferences().registerOnSharedPreferenceChangeListener(alignmentListener);
+                findPreference(Settings.FULLSCREEN_VIDEO_ALIGNMENT.key).setOnPreferenceChangeListener(selectionListener);
+                findPreference(Settings.FULLSCREEN_VIDEO_SCALE.key).setOnPreferenceChangeListener(selectionListener);
+                Setting.preferences.preferences.registerOnSharedPreferenceChangeListener(alignmentListener);
                 activity.getWindow().getDecorView().addOnLayoutChangeListener(layoutListener);
                 updateOffsetVisibility();
             }
@@ -155,6 +175,9 @@ public class YouTubePreferenceFragment extends ToolbarPreferenceFragment {
         HideStatusBarPatch.hideStatusBar(preferenceScreenDialog);
 
         super.onPostToolbarSetup(toolbar, preferenceScreenDialog);
+        if (offset != null) {
+            toolbar.post(this::updateOffsetVisibility);
+        }
     }
 
     @Override
