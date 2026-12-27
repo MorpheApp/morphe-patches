@@ -33,7 +33,11 @@ internal object Constants {
                 isExperimental = true
             ),
             AppTarget(
-                version = "21.35.448",
+                version = "21.40.166",
+                minSdk = 29
+            ),
+            AppTarget(
+                version = "21.35.448", // TODO: Remove this version
                 minSdk = 29
             ),
             AppTarget(

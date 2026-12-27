@@ -197,11 +197,11 @@ internal fun watchNextResponseModelVideoIdFingerprint(
     returnType = "V",
     filters = listOf(
         literal(50631000),
+        // Some versions, such as 21.40, have other code between the literal and this.
         fieldAccess(
             opcode = Opcode.IGET_OBJECT,
             definingClass = "this",
-            type = "Ljava/lang/String;",
-            location = MatchAfterWithin(25)
+            type = "Ljava/lang/String;"
         ),
         methodCall(
             smali = "Ljava/lang/String;->hashCode()I",
