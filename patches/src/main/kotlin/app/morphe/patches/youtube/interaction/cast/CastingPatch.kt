@@ -30,8 +30,6 @@ import app.morphe.patches.youtube.misc.gms.Constants.YOUTUBE_PACKAGE_NAME
 import app.morphe.patches.youtube.misc.playservice.is_21_23_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_28_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater
-import app.morphe.patches.youtube.misc.playservice.is_21_35_or_greater
-import app.morphe.patches.youtube.misc.playservice.is_21_36_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_47_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
@@ -497,9 +495,8 @@ val castingPatch = patch(
     }
 
     finalize {
-        // Only the 21.35 target has been checked for this service lifecycle. A standard install
-        // changes the package name during execute and has its own service in the patched manifest.
-        if (is_21_35_or_greater && !is_21_36_or_greater &&
+        // A standard install changes the package name and has its own service.
+        if (is_21_23_or_greater &&
             setOrGetFallbackPackageName(YOUTUBE_PACKAGE_NAME) == YOUTUBE_PACKAGE_NAME
         ) {
             hookRemotePlaybackService()
