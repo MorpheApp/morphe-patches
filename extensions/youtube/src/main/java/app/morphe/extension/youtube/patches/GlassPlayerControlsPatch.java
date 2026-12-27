@@ -363,7 +363,7 @@ public final class GlassPlayerControlsPatch {
             VideoCopy.worker.get().post(() -> {
                 try {
                     if (video.getHolder().getSurface().isValid()) {
-                        PixelCopy.request(video, target, VideoTint::onSampled, handler);
+                        VideoSurfaces.requestCopy(video.getHolder().getSurface(), target, VideoTint::onSampled, handler);
                         return;
                     }
                 } catch (IllegalArgumentException ex) {

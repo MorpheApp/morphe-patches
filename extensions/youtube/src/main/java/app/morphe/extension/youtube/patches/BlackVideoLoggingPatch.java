@@ -282,7 +282,7 @@ public final class BlackVideoLoggingPatch {
             Bitmap picture = Bitmap.createBitmap(COPY_WIDTH, COPY_HEIGHT, Bitmap.Config.ARGB_8888);
             if (video instanceof SurfaceView surfaceView) {
                 if (surfaceView.getHolder().getSurface().isValid()) {
-                    PixelCopy.request(surfaceView, picture,
+                    VideoSurfaces.requestCopy(surfaceView.getHolder().getSurface(), picture,
                             result -> checkViewsOverVideo(activity, video, result, picture), MAIN_HANDLER);
                 } else {
                     checkViewsOverVideo(activity, video, COPY_NOT_POSSIBLE, picture);

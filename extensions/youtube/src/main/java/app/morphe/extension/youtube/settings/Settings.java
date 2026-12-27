@@ -673,6 +673,8 @@ public class Settings extends SharedYouTubeSettings {
     public static final IntegerSetting QUICK_ACTIONS_TOP_MARGIN = new IntegerSetting("morphe_quick_actions_top_margin", 0, true);
 
     // Ambient mode (Player)
+    /** Build of the system that crashed the app while it copied a video, or empty. */
+    public static final StringSetting VIDEO_COPY_CRASH_SYSTEM = new StringSetting("morphe_video_copy_crash_system", "", false, ImportExport.EXCLUDE);
     public static final BooleanSetting ENHANCED_AMBIENT_MODE = new BooleanSetting("morphe_enhanced_ambient_mode", FALSE, true,
             () -> Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q);
     public static final EnumSetting<AmbientPlacement> ENHANCED_AMBIENT_MODE_PLACEMENT = new EnumSetting<>("morphe_enhanced_ambient_mode_placement", AmbientPlacement.EVERYWHERE, parent(ENHANCED_AMBIENT_MODE));
