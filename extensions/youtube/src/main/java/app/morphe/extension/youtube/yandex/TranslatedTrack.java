@@ -148,6 +148,8 @@ public final class TranslatedTrack extends MediaDataSource {
         HttpURLConnection connection = Requester.openConnection(url);
         connection.setConnectTimeout(TIMEOUT_MILLISECONDS);
         connection.setReadTimeout(TIMEOUT_MILLISECONDS);
+        // The default user agent of Android has the model of the phone.
+        connection.setRequestProperty("User-Agent", YandexBrowser.USER_AGENT);
         connection.setRequestProperty("Accept-Encoding", "identity");
         connection.setRequestProperty("Range", "bytes=" + start + "-" + (start + length - 1));
         final int statusCode = connection.getResponseCode();

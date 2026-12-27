@@ -24,8 +24,6 @@ public enum YandexServer {
     CUSTOM(null);
 
     private static final String YANDEX_API_URL = "https://api.browser.yandex.ru";
-    private static final String YANDEX_AUDIO_URL = "https://vtrans.s3-private.mds.yandex.net/tts/prod/";
-    private static final String PROXY_AUDIO_PATH = "/video-translation/audio-proxy/";
 
     private static final Pattern SCHEME = Pattern.compile("^https?://", Pattern.CASE_INSENSITIVE);
     private static final Pattern HOST = Pattern.compile("[A-Za-z0-9.-]+(:\\d{1,5})?");
@@ -68,13 +66,7 @@ public enum YandexServer {
      * @param url Url of a track as Yandex gives it.
      */
     String audioUrl(String url) throws IOException {
-        return this == DIRECT ? url : proxyAudioUrl(url, apiUrl());
-    }
-
-    static String proxyAudioUrl(String url, String proxyUrl) {
-        return url.startsWith(YANDEX_AUDIO_URL)
-                ? proxyUrl + PROXY_AUDIO_PATH + url.substring(YANDEX_AUDIO_URL.length())
-                : url;
+        return this == DIRECT ? url : YandexAudioProxy.audioUrl(url, apiUrl());
     }
 
     /**

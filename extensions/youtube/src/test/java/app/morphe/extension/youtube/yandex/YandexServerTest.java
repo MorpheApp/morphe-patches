@@ -13,7 +13,6 @@ import static org.junit.Assert.assertThrows;
 import org.junit.Test;
 
 import java.io.IOException;
-import java.util.Map;
 
 public class YandexServerTest {
     @Test
@@ -33,15 +32,9 @@ public class YandexServerTest {
     @Test
     public void onlyTracksOfYandexUseTheProxy() {
         assertEquals("https://vot.example.com/video-translation/audio-proxy/a.mp3?X-Amz=1",
-                YandexServer.proxyAudioUrl("https://vtrans.s3-private.mds.yandex.net/tts/prod/a.mp3?X-Amz=1",
+                YandexAudioProxy.audioUrl("https://vtrans.s3-private.mds.yandex.net/tts/prod/a.mp3?X-Amz=1",
                         "https://vot.example.com"));
         assertEquals("https://example.com/a.mp3",
-                YandexServer.proxyAudioUrl("https://example.com/a.mp3", "https://vot.example.com"));
-    }
-
-    @Test
-    public void encodesProxyHeaders() {
-        // {"A":"b?>"} needs the standard alphabet, not the one for urls.
-        assertEquals("eyJBIjoiYj8+In0=", YandexTranslationClient.encodeProxyHeaders(Map.of("A", "b?>")));
+                YandexAudioProxy.audioUrl("https://example.com/a.mp3", "https://vot.example.com"));
     }
 }

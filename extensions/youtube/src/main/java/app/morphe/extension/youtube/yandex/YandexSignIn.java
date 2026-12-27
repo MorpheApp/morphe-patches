@@ -27,7 +27,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.spoof.ClientType;
 import app.morphe.extension.shared.ui.SignInWebView;
-import app.morphe.extension.youtube.yandex.YandexAccount.Attempt;
+import app.morphe.extension.youtube.yandex.YandexOAuth.Attempt;
 
 /**
  * Shows the sign in page of Yandex, and takes the code from the address of its last page.
@@ -129,7 +129,7 @@ public final class YandexSignIn {
     }
 
     private boolean takeCode(Dialog dialog, String url) {
-        if (!YandexAccount.isRedirect(url)) {
+        if (!YandexOAuth.isRedirect(url)) {
             return false;
         }
         if (codeReceived) {

@@ -21,25 +21,15 @@ import java.nio.charset.StandardCharsets;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.requests.Pkce;
 import app.morphe.extension.shared.requests.Requester;
-import app.morphe.extension.shared.requests.UrlEncoding;
 import app.morphe.extension.shared.ui.SignInWebView;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.yandex.YandexOAuth.Attempt;
 
 /**
- * The account that the live voice requires. Signs in with OAuth2 and PKCE.
+ * The account that the live voice requires.
  */
 public final class YandexAccount {
-
-    /**
-     * The application of the "Voice Over Translation" userscript, whose tokens the live voice accepts.
-     */
-    private static final String CLIENT_ID = "1666fbe22f3749c581002a4f97b2592d";
-    private static final String AUTHORIZE_URL = "https://oauth.yandex.ru/authorize";
-    private static final String TOKEN_URL = "https://oauth.yandex.ru/token";
-    private static final String REDIRECT_URL = "https://oauth.yandex.ru/verification_code";
-    private static final String PROFILE_URL = "https://login.yandex.ru/info?format=json";
 
     private static final String[] COOKIE_URLS = {
             "https://yandex.ru",
@@ -49,27 +39,7 @@ public final class YandexAccount {
             "https://ya.ru",
     };
 
-    private static final int RANDOM_BYTES = 32;
     private static final int TIMEOUT_MILLISECONDS = 15_000;
-
-    record Attempt(String state, String verifier) {
-        static Attempt create() {
-            return new Attempt(Pkce.randomText(RANDOM_BYTES), Pkce.randomText(RANDOM_BYTES));
-        }
-
-        String pageUrl() {
-            return Uri.parse(AUTHORIZE_URL).buildUpon()
-                    .appendQueryParameter("response_type", "code")
-                    .appendQueryParameter("client_id", CLIENT_ID)
-                    .appendQueryParameter("redirect_uri", REDIRECT_URL)
-                    .appendQueryParameter("force_confirm", "1")
-                    .appendQueryParameter("state", state)
-                    .appendQueryParameter("code_challenge", Pkce.challenge(verifier))
-                    .appendQueryParameter("code_challenge_method", Pkce.CHALLENGE_METHOD)
-                    .build()
-                    .toString();
-        }
-    }
 
     private YandexAccount() {
     }
@@ -90,10 +60,6 @@ public final class YandexAccount {
         return Settings.VOT_YANDEX_ACCOUNT_NAME.get();
     }
 
-    static boolean isRedirect(String url) {
-        return url.startsWith(REDIRECT_URL + "?");
-    }
-
     /**
      * Exchanges the code of the redirect for a token. Blocks the calling thread.
      */
@@ -104,20 +70,15 @@ public final class YandexAccount {
         if (code == null) {
             throw new IOException("Declined: " + redirect.getQueryParameter("error"));
         }
-        if (!attempt.state.equals(redirect.getQueryParameter("state"))) {
+        if (!attempt.state().equals(redirect.getQueryParameter("state"))) {
             throw new IOException("The code is of another sign in");
         }
 
-        HttpURLConnection connection = open(TOKEN_URL);
+        HttpURLConnection connection = open(YandexOAuth.TOKEN_URL);
         connection.setRequestMethod("POST");
         connection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
         connection.setDoOutput(true);
-        String form = "grant_type=authorization_code"
-                + "&client_id=" + CLIENT_ID
-                + "&redirect_uri=" + UrlEncoding.encode(REDIRECT_URL)
-                + "&code=" + UrlEncoding.encode(code)
-                + "&code_verifier=" + UrlEncoding.encode(attempt.verifier);
-        Requester.writeBody(connection, form.getBytes(StandardCharsets.UTF_8));
+        Requester.writeBody(connection, attempt.tokenForm(code).getBytes(StandardCharsets.UTF_8));
         JSONObject response = readJson(connection);
         String token = response.getString("access_token");
 
@@ -128,8 +89,8 @@ public final class YandexAccount {
 
     private static String fetchName(String token) {
         try {
-            HttpURLConnection connection = open(PROFILE_URL);
-            connection.setRequestProperty("Authorization", "OAuth " + token);
+            HttpURLConnection connection = open(YandexOAuth.PROFILE_URL);
+            connection.setRequestProperty("Authorization", YandexOAuth.authorizationHeader(token));
             return readJson(connection).optString("login");
         } catch (IOException | JSONException ex) {
             // The account works without the name.

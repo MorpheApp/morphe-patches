@@ -26,9 +26,9 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.StreamDownloader.CanceledException;
 import app.morphe.extension.youtube.patches.captions.CaptionTrackRequest;
-import app.morphe.extension.youtube.yandex.YandexTranslationClient.Availability;
-import app.morphe.extension.youtube.yandex.YandexTranslationClient.Translation;
-import app.morphe.extension.youtube.yandex.YandexTranslationClient.Video;
+import app.morphe.extension.youtube.yandex.YandexProtocol.Availability;
+import app.morphe.extension.youtube.yandex.YandexProtocol.Translation;
+import app.morphe.extension.youtube.yandex.YandexProtocol.Video;
 
 /**
  * Gets the translation of a video from Yandex. The audio of a video that was not translated before is downloaded
@@ -467,12 +467,12 @@ public final class YandexTranslationJob {
         boolean sent = false;
         try (RandomAccessFile file = new RandomAccessFile(audio, "r")) {
             final long length = file.length();
-            final int partCount = (int) ((length + YandexTranslationClient.MAX_AUDIO_PART_BYTES - 1)
-                    / YandexTranslationClient.MAX_AUDIO_PART_BYTES);
+            final int partCount = (int) ((length + YandexBrowser.MAX_AUDIO_PART_BYTES - 1)
+                    / YandexBrowser.MAX_AUDIO_PART_BYTES);
             for (int i = 0; i < partCount; i++) {
                 reportStep(Step.UPLOADING, i, partCount);
                 byte[] part = new byte[(int) Math.min(
-                        YandexTranslationClient.MAX_AUDIO_PART_BYTES, length - file.getFilePointer())];
+                        YandexBrowser.MAX_AUDIO_PART_BYTES, length - file.getFilePointer())];
                 file.readFully(part);
                 uploadPart(translationId, fileId, i, partCount, part);
             }
