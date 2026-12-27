@@ -2090,8 +2090,14 @@ public final class NativePlaylistQueuePatch {
     public static int notificationNavigationAvailability(NotificationControls controls) {
         try {
             if (LocalQueuePatch.isEnabled()) {
-                return (LocalQueuePatch.canNavigate(false) ? 1 : 0)
-                        | (LocalQueuePatch.canNavigate(true) ? 2 : 0);
+                boolean previous = LocalQueuePatch.canNavigate(false);
+                boolean next = LocalQueuePatch.canNavigate(true)
+                        || LocalQueuePatch.hasPendingNotificationNext();
+                if (!previous && !next) return -1;
+                // The Local Queue owns the direction it can navigate. The other
+                // direction falls through to YouTube on press, as in the player,
+                // so enable both instead of greying out a working button.
+                return 3;
             }
 
             ServiceNavigator service = controls.patch_getQueueMediaControls().patch_getQueueNavigator();
@@ -2115,10 +2121,15 @@ public final class NativePlaylistQueuePatch {
     public static boolean playerControlAvailability(PlayerControls controls, boolean next, boolean original) {
         try {
             if (LocalQueuePatch.isEnabled()) {
-                // Keep both controls in the player even when the Local Queue has no
-                // adjacent video. Presses are consumed by onPlayerControlPressed().
-                return (ShortsPlayerState.isOpen() || PlayerType.getCurrent() == PlayerType.INLINE_MINIMAL)
-                        ? original : true;
+                if (ShortsPlayerState.isOpen()
+                        || PlayerType.getCurrent() == PlayerType.INLINE_MINIMAL) {
+                    return original;
+                }
+                // Keep both controls in the player when the Local Queue has an adjacent
+                // video. A direction without a queued target keeps YouTube's own
+                // availability and press handling (see onPlayerControlPressed()).
+                return LocalQueuePatch.canNavigate(next)
+                        || next && LocalQueuePatch.hasPendingNotificationNext() || original;
             }
 
             if (controls.patch_getNavigator() instanceof ServiceNavigator service && ownsNativePlayback(service)) {
