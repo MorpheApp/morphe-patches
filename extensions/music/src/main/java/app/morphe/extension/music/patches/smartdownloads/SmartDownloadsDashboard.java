@@ -2,7 +2,7 @@
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/7079
  *
- * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
 package app.morphe.extension.music.patches.smartdownloads;
@@ -11,15 +11,11 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PixelFormat;
+import android.graphics.Color;
 import android.graphics.RadialGradient;
-import android.graphics.RectF;
 import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.graphics.drawable.shapes.RectShape;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -33,7 +29,6 @@ import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.Comparator;
@@ -45,9 +40,9 @@ import java.util.Map;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.settings.preference.SmartDownloadsCleanupPreference;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.BooleanSetting;
-import app.morphe.extension.shared.theme.ThemeColorPatch;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
@@ -62,12 +57,19 @@ public final class SmartDownloadsDashboard extends SmartDownloadsPage {
     private static final int MAX_SEARCH_RESULTS = 20;
     private static final int CARD_SIZE = Dim.dp(142);
 
+    private static final int COLOR_SWITCH_ON = 0xFFFF6D00;
+    private static final int COLOR_SWITCH_OFF = 0xFF3F3F46;
+    /** The glow behind the title and the totals, over the background of the app. */
+    private static final int[] GLOW_COLORS = {0x3D683412, 0x183B1E0B, Color.TRANSPARENT};
+    private static final int MATCH_BACKGROUND_ALPHA = 0xB8;
+
     private record State(int downloaded, long downloadedBytes, int pinned, int queued,
                          List<SmartDownloadTrack> recentTracks, List<SmartRecommendation> recommendations) {
     }
 
     private final Runnable onClosed;
     private final EditText searchBar;
+    /** The switch and the totals, which make room for the results of a search. */
     private final LinearLayout overview;
     private final LinearLayout bottomButtons;
     private final Switch enabledSwitch;
@@ -81,6 +83,9 @@ public final class SmartDownloadsDashboard extends SmartDownloadsPage {
     private String query = "";
     private boolean loadingRecommendations;
 
+    /**
+     * @param onClosed Called on the main thread after the dashboard was closed.
+     */
     public static void show(Context context, Runnable onClosed) {
         SmartDownloadsDashboard dashboard = new SmartDownloadsDashboard(context, onClosed);
         dashboard.open();
@@ -91,7 +96,7 @@ public final class SmartDownloadsDashboard extends SmartDownloadsPage {
     private SmartDownloadsDashboard(Context context, Runnable onClosed) {
         super(context, null, str("morphe_music_smart_downloads_dashboard_title"));
         this.onClosed = onClosed;
-        content.setBackground(new WarmAuraDrawable(isDark()));
+        content.setBackground(createGlow());
 
         final int iconColor = ThemeUtils.getAppForegroundColor();
         addTitleButton(createIconButton("yt_outline_search_white_24", iconColor,
@@ -119,23 +124,27 @@ public final class SmartDownloadsDashboard extends SmartDownloadsPage {
         enabledSwitch = CustomDialog.createSwitch(
                 context, str("morphe_music_smart_downloads_title"), Settings.SMART_DOWNLOADS.get());
         enabledSwitch.setPadding(Dim.dp16, 0, Dim.dp16, 0);
-        enabledSwitch.setThumbTintList(ColorStateList.valueOf(0xFFFFFFFF));
+        enabledSwitch.setThumbTintList(ColorStateList.valueOf(Color.WHITE));
         enabledSwitch.setTrackTintList(new ColorStateList(
                 new int[][]{{android.R.attr.state_checked}, {}},
-                new int[]{0xFFFF6D00, isDark() ? 0xFF3F3F46 : 0xFFBDBDBD}));
+                new int[]{COLOR_SWITCH_ON, COLOR_SWITCH_OFF}));
         enabledSwitch.setOnCheckedChangeListener((button, checked) -> setSmartDownloadsEnabled(checked));
         overview.addView(enabledSwitch);
         overview.addView(createEmptyRow(str("morphe_music_smart_downloads_screen_summary")));
 
         LinearLayout totals = new LinearLayout(context);
         totals.setPadding(Dim.dp8, 0, Dim.dp8, Dim.dp16);
-        downloadedCount = addTotal(totals, StatIcon.MUSIC, str("morphe_music_smart_downloads_state_cached"),
+        downloadedCount = addTotal(totals, "yt_outline_music_shape_vd_theme_24",
+                str("morphe_music_smart_downloads_state_cached"),
                 () -> new SmartDownloadsSubPages.LibraryPage(this).open());
-        storageSize = addTotal(totals, StatIcon.STORAGE, str("morphe_music_smart_downloads_storage_category_title"),
+        storageSize = addTotal(totals, "yt_outline_mobile_vd_theme_24",
+                str("morphe_music_smart_downloads_storage_category_title"),
                 () -> new SmartDownloadsSubPages.StoragePage(this).open());
-        pinnedCount = addTotal(totals, StatIcon.PIN, str("morphe_music_smart_downloads_tag_pinned"),
+        pinnedCount = addTotal(totals, "yt_outline_pin_vd_theme_24",
+                str("morphe_music_smart_downloads_tag_pinned"),
                 () -> new SmartDownloadsSubPages.PinnedPage(this).open());
-        queuedCount = addTotal(totals, StatIcon.QUEUE, str("morphe_music_smart_downloads_queue"),
+        queuedCount = addTotal(totals, "yt_outline_list_queue_vd_theme_24",
+                str("morphe_music_smart_downloads_queue"),
                 () -> new SmartDownloadsSubPages.QueuePage(this).open());
         overview.addView(totals);
 
@@ -165,10 +174,6 @@ public final class SmartDownloadsDashboard extends SmartDownloadsPage {
                 CustomDialog.createAccentButton(context, str("morphe_music_smart_downloads_settings"), this::showSettings));
         ((LinearLayout.LayoutParams) bottomButtons.getLayoutParams()).setMargins(Dim.dp16, Dim.dp12, Dim.dp16, Dim.dp12);
         content.addView(bottomButtons);
-    }
-
-    private static boolean isDark() {
-        return Utils.isDarkModeEnabled() != ThemeColorPatch.isInverted();
     }
 
     @Override
@@ -234,6 +239,11 @@ public final class SmartDownloadsDashboard extends SmartDownloadsPage {
         }
     }
 
+    /**
+     * Finds the songs that were downloaded or removed by the app.
+     *
+     * @param message Shown once it's done, or null for none.
+     */
     private void sync(@Nullable String message) {
         load(() -> {
             manager.syncWithOfflineStorage();
@@ -245,6 +255,9 @@ public final class SmartDownloadsDashboard extends SmartDownloadsPage {
         });
     }
 
+    /**
+     * @param onLoaded Called on the main thread once the recommendations were loaded.
+     */
     void loadRecommendations(boolean refresh, Runnable onLoaded) {
         loadingRecommendations = true;
         reload();
@@ -267,6 +280,7 @@ public final class SmartDownloadsDashboard extends SmartDownloadsPage {
     // region Actions.
 
     private void setSmartDownloadsEnabled(boolean enabled) {
+        // Also called when the switch shows a change made elsewhere.
         if (Settings.SMART_DOWNLOADS.get() != enabled) manager.setEnabled(enabled);
     }
 
@@ -275,8 +289,11 @@ public final class SmartDownloadsDashboard extends SmartDownloadsPage {
         searchBar.setVisibility(show ? View.VISIBLE : View.GONE);
         overview.setVisibility(show ? View.GONE : View.VISIBLE);
         bottomButtons.setVisibility(show ? View.GONE : View.VISIBLE);
-        if (show) searchBar.requestFocus();
-        else searchBar.setText("");
+        if (show) {
+            searchBar.requestFocus();
+        } else {
+            searchBar.setText("");
+        }
     }
 
     private void showMenu() {
@@ -353,28 +370,45 @@ public final class SmartDownloadsDashboard extends SmartDownloadsPage {
 
     // region Views.
 
-    private TextView addTotal(LinearLayout totals, int iconType, String label, Runnable onClick) {
+    /**
+     * A warm glow at the top of the page.
+     */
+    private static ShapeDrawable createGlow() {
+        ShapeDrawable glow = new ShapeDrawable(new RectShape());
+        glow.setShaderFactory(new ShapeDrawable.ShaderFactory() {
+            @Override
+            public Shader resize(int width, int height) {
+                return new RadialGradient(width * 0.5f, height * 0.08f, Math.max(1, width * 0.85f),
+                        GLOW_COLORS, new float[]{0, 0.5f, 1}, Shader.TileMode.CLAMP);
+            }
+        });
+        return glow;
+    }
+
+    private TextView addTotal(LinearLayout totals, String icon, String label, Runnable onClick) {
         LinearLayout total = new LinearLayout(context);
         total.setOrientation(LinearLayout.VERTICAL);
-        total.setGravity(Gravity.CENTER_HORIZONTAL);
         total.setPadding(Dim.dp4, Dim.dp8, Dim.dp4, Dim.dp8);
         total.setBackgroundResource(ThemeUtils.getThemeResourceId(context, android.R.attr.selectableItemBackground));
         total.setOnClickListener(v -> onClick.run());
+
+        // Above the label and not beside it, where a longer label would be cut off.
+        ImageView iconView = new ImageView(context);
+        iconView.setImageResource(ResourceUtils.getDrawableIdentifier(icon));
+        iconView.setImageTintList(ColorStateList.valueOf(ThemeUtils.getDialogSecondaryTextColor()));
+        LinearLayout.LayoutParams iconParams = new LinearLayout.LayoutParams(Dim.dp20, Dim.dp20);
+        iconParams.gravity = Gravity.CENTER_HORIZONTAL;
+        iconParams.bottomMargin = Dim.dp4;
+        total.addView(iconView, iconParams);
 
         TextView value = CustomDialog.toSingleLine(CustomDialog.createBoldText(context, "", 20));
         value.setGravity(Gravity.CENTER);
         total.addView(value);
 
-        LinearLayout labelRow = new LinearLayout(context);
-        labelRow.setGravity(Gravity.CENTER_VERTICAL);
-        labelRow.setPadding(0, Dim.dp4, 0, 0);
-        ImageView icon = new ImageView(context);
-        icon.setImageDrawable(new StatIcon(iconType, ThemeUtils.getDialogSecondaryTextColor()));
-        LinearLayout.LayoutParams iLp = new LinearLayout.LayoutParams(Dim.dp(13), Dim.dp(13));
-        iLp.setMarginEnd(Dim.dp4);
-        labelRow.addView(icon, iLp);
-        labelRow.addView(CustomDialog.toSingleLine(CustomDialog.createSecondaryText(context, label, 12)));
-        total.addView(labelRow);
+        TextView labelView = CustomDialog.toSingleLine(CustomDialog.createSecondaryText(context, label, 12));
+        labelView.setGravity(Gravity.CENTER);
+        labelView.setPadding(0, Dim.dp4, 0, 0);
+        total.addView(labelView);
 
         totals.addView(total, fillRow());
         return value;
@@ -396,7 +430,8 @@ public final class SmartDownloadsDashboard extends SmartDownloadsPage {
         cover.addView(createCover(recommendation.videoId(), CARD_SIZE));
         TextView match = CustomDialog.createBoldText(context, getMatchText(recommendation), 11);
         match.setPadding(Dim.dp8, Dim.dp2, Dim.dp8, Dim.dp2);
-        match.setBackground(CustomDialog.createRoundedBackground(10, isDark() ? 0xB818181B : 0xCCFFFFFF));
+        match.setBackground(CustomDialog.createRoundedBackground(10,
+                Utils.withAlpha(ThemeUtils.getAppBackgroundColor(), MATCH_BACKGROUND_ALPHA)));
         FrameLayout.LayoutParams matchParams = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.END);
         matchParams.setMargins(0, Dim.dp6, Dim.dp6, 0);
@@ -418,56 +453,6 @@ public final class SmartDownloadsDashboard extends SmartDownloadsPage {
         card.addView(CustomDialog.createButton(context, str("morphe_music_smart_downloads_action_download"),
                 () -> download(recommendation)));
         return card;
-    }
-
-    private static final class WarmAuraDrawable extends Drawable {
-        private final boolean dark;
-        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-
-        WarmAuraDrawable(boolean dark) { this.dark = dark; }
-
-        @Override public void draw(@NonNull Canvas c) {
-            float w = getBounds().width(), h = getBounds().height();
-            if (w <= 0 || h <= 0) return;
-            paint.setShader(new RadialGradient(w * 0.5f, h * 0.08f, w * 0.85f,
-                    new int[]{dark ? 0x3D683412 : 0x1AD97706, dark ? 0x183B1E0B : 0x08D97706, 0},
-                    new float[]{0f, 0.5f, 1f}, Shader.TileMode.CLAMP));
-            c.drawRect(0, 0, w, h * 0.5f, paint);
-            paint.setShader(null);
-        }
-
-        @Override public void setAlpha(int a) {}
-        @Override public void setColorFilter(@Nullable ColorFilter cf) {}
-        @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
-    }
-
-    private static final class StatIcon extends Drawable {
-        static final int MUSIC = 0, STORAGE = 1, PIN = 2, QUEUE = 3;
-        private final int type, color;
-        private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final Path path = new Path();
-        private final RectF rect = new RectF();
-
-        StatIcon(int type, int color) { this.type = type; this.color = color; }
-
-        @Override public void draw(@NonNull Canvas c) {
-            float sx = getBounds().width() / 24f, sy = getBounds().height() / 24f;
-            p.setColor(color);
-            p.setStrokeCap(Paint.Cap.ROUND);
-            p.setStrokeJoin(Paint.Join.ROUND);
-            p.setStrokeWidth(2f * sx);
-            path.reset();
-            switch (type) {
-                case MUSIC -> { p.setStyle(Paint.Style.FILL); c.drawCircle(9 * sx, 17 * sy, 3.2f * sx, p); p.setStyle(Paint.Style.STROKE); path.moveTo(12 * sx, 17 * sy); path.lineTo(12 * sx, 5 * sy); path.lineTo(18 * sx, 7 * sy); c.drawPath(path, p); }
-                case STORAGE -> { p.setStyle(Paint.Style.STROKE); rect.set(5 * sx, 5 * sy, 19 * sx, 9 * sy); c.drawOval(rect, p); path.moveTo(5 * sx, 7 * sy); path.lineTo(5 * sx, 17 * sy); path.arcTo(5 * sx, 15 * sy, 19 * sx, 19 * sy, 180, -180, false); path.lineTo(19 * sx, 7 * sy); c.drawPath(path, p); c.drawArc(5 * sx, 10 * sy, 19 * sx, 14 * sy, 0, 180, false, p); }
-                case PIN -> { p.setStyle(Paint.Style.STROKE); path.moveTo(15 * sx, 4 * sy); path.lineTo(20 * sx, 9 * sy); path.moveTo(16 * sx, 6 * sy); path.lineTo(10 * sx, 12 * sy); path.lineTo(7 * sx, 12 * sy); path.lineTo(12 * sx, 17 * sy); path.lineTo(12 * sx, 14 * sy); path.lineTo(18 * sx, 8 * sy); path.moveTo(9.5f * sx, 14.5f * sy); path.lineTo(5 * sx, 19 * sy); c.drawPath(path, p); }
-                case QUEUE -> { p.setStyle(Paint.Style.STROKE); c.drawLine(9 * sx, 7 * sy, 19 * sx, 7 * sy, p); c.drawLine(9 * sx, 12 * sy, 19 * sx, 12 * sy, p); c.drawLine(9 * sx, 17 * sy, 19 * sx, 17 * sy, p); p.setStyle(Paint.Style.FILL); c.drawCircle(5.5f * sx, 7 * sy, 1.3f * sx, p); c.drawCircle(5.5f * sx, 12 * sy, 1.3f * sx, p); c.drawCircle(5.5f * sx, 17 * sy, 1.3f * sx, p); }
-            }
-        }
-
-        @Override public void setAlpha(int a) {}
-        @Override public void setColorFilter(@Nullable ColorFilter cf) {}
-        @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
     }
 
     // endregion

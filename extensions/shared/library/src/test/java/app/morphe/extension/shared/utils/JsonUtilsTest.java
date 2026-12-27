@@ -88,4 +88,15 @@ public class JsonUtilsTest {
                 .put(3);
         assertEquals(List.of("one", "two", "3"), JsonUtils.strings(array));
     }
+
+    @Test
+    public void removesNullsOfNestedObjects() throws JSONException {
+        JSONObject json = new JSONObject(
+                "{\"a\":null,\"b\":\"\",\"c\":{\"d\":null,\"e\":1},\"list\":[{\"f\":null},[{\"g\":null,\"h\":2}],null]}");
+        JsonUtils.removeNulls(json);
+        assertEquals(3, json.length());
+        assertEquals(1, json.getJSONObject("c").length());
+        assertEquals(0, json.getJSONArray("list").getJSONObject(0).length());
+        assertEquals(1, json.getJSONArray("list").getJSONArray(1).getJSONObject(0).length());
+    }
 }

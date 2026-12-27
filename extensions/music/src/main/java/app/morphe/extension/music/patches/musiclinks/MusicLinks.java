@@ -255,7 +255,7 @@ public final class MusicLinks {
     /**
      * @return Result of the request, which is tried again once if it fails.
      */
-    private static <T> T retryOnce(Callable<T> request) throws Exception {
+    public static <T> T retryOnce(Callable<T> request) throws Exception {
         try {
             return request.call();
         } catch (Exception ex) {
@@ -458,14 +458,6 @@ public final class MusicLinks {
         String playlistId = Uri.parse(location).getQueryParameter("list");
         if (playlistId == null) Logger.printInfo(() -> "No temporary playlist, redirected to: " + location);
         return playlistId;
-    }
-
-    /**
-     * @return Video ID of the top song result, or null if there is none.
-     */
-    @Nullable
-    public static String searchSong(String query) {
-        return search(query, ItemType.TRACK);
     }
 
     /**
