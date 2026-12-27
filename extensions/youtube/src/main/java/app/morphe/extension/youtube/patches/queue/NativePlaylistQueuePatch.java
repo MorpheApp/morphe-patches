@@ -2091,14 +2091,13 @@ public final class NativePlaylistQueuePatch {
         try {
             if (LocalQueuePatch.isEnabled()) {
                 boolean previous = LocalQueuePatch.canNavigate(false);
-                boolean next = LocalQueuePatch.canNavigate(true);
-                if (!LocalQueuePatch.isCurrentLocalQueueVideo()) {
-                    // Outside the Local Queue, keep YouTube's own previous history
-                    // (and, when nothing is queued, its native flags entirely).
-                    if (!previous && !next) return -1;
-                    previous = true;
-                }
-                return (previous ? 1 : 0) | (next ? 2 : 0);
+                boolean next = LocalQueuePatch.canNavigate(true)
+                        || LocalQueuePatch.hasPendingNotificationNext();
+                if (!previous && !next) return -1;
+                // The Local Queue owns the direction it can navigate. The other
+                // direction falls through to YouTube on press, as in the player,
+                // so enable both instead of greying out a working button.
+                return 3;
             }
 
             ServiceNavigator service = controls.patch_getQueueMediaControls().patch_getQueueNavigator();
@@ -2129,7 +2128,8 @@ public final class NativePlaylistQueuePatch {
                 // Keep both controls in the player when the Local Queue has an adjacent
                 // video. A direction without a queued target keeps YouTube's own
                 // availability and press handling (see onPlayerControlPressed()).
-                return LocalQueuePatch.canNavigate(next) ? true : original;
+                return LocalQueuePatch.canNavigate(next)
+                        || next && LocalQueuePatch.hasPendingNotificationNext() || original;
             }
 
             if (controls.patch_getNavigator() instanceof ServiceNavigator service && ownsNativePlayback(service)) {

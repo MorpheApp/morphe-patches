@@ -196,10 +196,21 @@ public final class LocalQueuePatch {
         synchronized (LOCK) {
             load();
             if (next) {
-                return !items.isEmpty() && pendingNotificationVideoId == null;
+                if (pendingNotificationVideoId != null) return false;
+                // A just-started head is the current video, not a Next target.
+                final int firstTarget = !items.isEmpty()
+                        && items.get(0).videoId.equals(VideoInformation.getVideoId()) ? 1 : 0;
+                return items.size() > firstTarget;
             }
 
             return previousPlayedIndex(VideoInformation.getVideoId()) >= 0;
+        }
+    }
+
+    /** Whether a notification Next target is still being dispatched. */
+    public static boolean hasPendingNotificationNext() {
+        synchronized (LOCK) {
+            return pendingNotificationVideoId != null;
         }
     }
 
@@ -217,16 +228,18 @@ public final class LocalQueuePatch {
         // buttons dead on every video outside the queue (and at its boundaries), and
         // Previous on an outside video returned to the last video the queue played,
         // however long ago, instead of the video watched just before it.
-        if (!canNavigate(next)) return false;
-
-        if (!isAdvanceGuardActive()) {
-            if (next) {
-                advance();
-            } else {
-                navigatePrevious();
-            }
+        if (!canNavigate(next)) {
+            // A pending notification Next already owns Next while its video loads.
+            // Consuming the press keeps the player from racing it to a stock video.
+            return next && hasPendingNotificationNext();
         }
-        return true;
+
+        if (isAdvanceGuardActive()) return true;
+
+        // Fall through to YouTube when starting the target fails, instead of
+        // leaving the press dead. A failure right after a start was dispatched
+        // still counts as handled via the advance guard.
+        return (next ? advance() : navigatePrevious()) || isAdvanceGuardActive();
     }
 
     /**
@@ -405,7 +418,8 @@ public final class LocalQueuePatch {
             String name = navigationIntent.name();
             Logger.printDebug(() -> "Navigation intent: " + name);
             if ("PREVIOUS".equals(name)) {
-                return navigatePrevious();
+                // Mirror NEXT: cancel duplicates while a start is in flight.
+                return canNavigate(false) && (isAdvanceGuardActive() || navigatePrevious());
             }
             if (!"NEXT".equals(name) && !"AUTOPLAY".equals(name) && !"AUTONAV".equals(name)) {
                 return false;
@@ -438,6 +452,10 @@ public final class LocalQueuePatch {
                 load();
                 if (pendingNotificationVideoId != null) {
                     return true;
+                }
+                // A just-started head is already playing, so it is not the Next target.
+                if (!items.isEmpty() && items.get(0).videoId.equals(VideoInformation.getVideoId())) {
+                    moveToPlayed(items.get(0).videoId);
                 }
                 if (items.isEmpty()) {
                     // Nothing queued, so YouTube's own Next handles the press.
@@ -606,10 +624,10 @@ public final class LocalQueuePatch {
                 return false;
             }
 
-            // Let YouTube show its normal Replay action when there is nothing left to play.
-            // The player Next button remains visible and is consumed separately by
-            // onPlayerControlPressed(), so it cannot fall through to a suggested video.
-            if (size() == 0) {
+            // Let YouTube show its normal Replay action when there is nothing left to play:
+            // the queue is empty, or its only item is the video that just ended.
+            // A pending notification Next still owns the next start.
+            if (size() == 0 || !canNavigate(true) && !hasPendingNotificationNext()) {
                 return false;
             }
 
@@ -656,6 +674,10 @@ public final class LocalQueuePatch {
             // navigation callback launch the same video while its dispatch is pending.
             if (pendingNotificationVideoId != null) {
                 return true;
+            }
+            // A just-started head is the current video, not the next one.
+            if (!items.isEmpty() && items.get(0).videoId.equals(VideoInformation.getVideoId())) {
+                moveToPlayed(items.get(0).videoId);
             }
             if (items.isEmpty()) {
                 return false;
@@ -794,21 +816,6 @@ public final class LocalQueuePatch {
 
         if (changed) notifyChanged();
         if (advanceAfterFailure) advance();
-    }
-
-    /**
-     * Whether the current video belongs to the Local Queue playback history: a played
-     * video, or a queued head that just started and has not been moved to played yet.
-     * Any other current video (feed, search, recommended, playlist) is outside the
-     * queue, so Previous must fall through to YouTube's own history.
-     */
-    public static boolean isCurrentLocalQueueVideo() {
-        synchronized (LOCK) {
-            load();
-            final String currentVideoId = VideoInformation.getVideoId();
-            return indexOfPlayed(currentVideoId) >= 0
-                    || (!items.isEmpty() && items.get(0).videoId.equals(currentVideoId));
-        }
     }
 
     private static int previousPlayedIndex(String currentVideoId) {
