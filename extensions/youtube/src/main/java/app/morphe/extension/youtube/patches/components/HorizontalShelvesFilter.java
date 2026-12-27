@@ -17,6 +17,7 @@ import app.morphe.extension.shared.patches.components.ByteArrayFilterGroupList;
 import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.shared.patches.components.Filter;
 import app.morphe.extension.shared.patches.components.StringFilterGroup;
+import app.morphe.extension.youtube.patches.ClassicSubscriptionsLayoutPatch;
 import app.morphe.extension.youtube.patches.LayoutReloadObserverPatch;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.EngagementPanel;
@@ -76,7 +77,7 @@ public final class HorizontalShelvesFilter extends Filter {
     private final ByteArrayFilterGroupList descriptionBuffers = new ByteArrayFilterGroupList();
     private final ByteArrayFilterGroupList generalBuffers = new ByteArrayFilterGroupList();
     private final ByteArrayFilterGroup moviesSection;
-    private final ByteArrayFilterGroup libraryYourVideosShelf;
+    private final ByteArrayFilterGroup yourVideosShelf;
 
     public HorizontalShelvesFilter() {
         StringFilterGroup forYouShelf = new StringFilterGroup(
@@ -124,11 +125,6 @@ public final class HorizontalShelvesFilter extends Filter {
                 )
         );
 
-        libraryYourVideosShelf = new ByteArrayFilterGroup(
-                Settings.HIDE_ACCOUNT_MENU_YOUR_VIDEOS,
-                "FEmy_videos"
-        );
-
         moviesSection = new ByteArrayFilterGroup(
                 Settings.HIDE_MOVIES_SECTION,
                 "movie_card.e",
@@ -136,6 +132,12 @@ public final class HorizontalShelvesFilter extends Filter {
                 // which open the Movies page with the header and the 'Explore more movies' button.
                 MOVIES_PAGE_BROWSE_ID,
                 MOVIES_PAGE_URL
+        );
+
+        yourVideosShelf = new ByteArrayFilterGroup(
+                Settings.HIDE_ACCOUNT_MENU_YOUR_VIDEOS,
+                // Browse id of the Your videos page.
+                "FEmy_videos"
         );
     }
 
@@ -190,13 +192,13 @@ public final class HorizontalShelvesFilter extends Filter {
         if (generalBuffers.check(buffer).isFiltered()) {
             return true;
         }
-        if ("FElibrary".equals(LayoutComponentsFilter.browseId)
-                && NavigationButton.getSelectedNavigationButton() == NavigationButton.LIBRARY
-                && libraryYourVideosShelf.check(buffer).isFiltered()) {
+        String browseId = LayoutComponentsFilter.browseId;
+        // The 'You' tab can also be the start page, where another navigation button is selected.
+        if (ClassicSubscriptionsLayoutPatch.LIBRARY_BROWSE_ID.equals(browseId)
+                && yourVideosShelf.check(buffer).isFiltered()) {
             return true;
         }
         // The movies of the Movies page are its content.
-        String browseId = LayoutComponentsFilter.browseId;
         if (!MOVIES_PAGE_BROWSE_ID.equals(browseId) && !MOVIES_CHANNEL_ID.equals(browseId)
                 && moviesSection.check(buffer).isFiltered()) {
             return true;
