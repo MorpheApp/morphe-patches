@@ -33,6 +33,7 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -108,9 +109,12 @@ public final class VOTBottomSheet {
         LinearLayout translationRow = makeValueRow(context, str("morphe_vot_translation_service_title"));
         String service = str("morphe_vot_service_" + Settings.VOT_TRANSLATION_SERVICE.get());
         final boolean yandex = YandexVoiceOver.isSelected();
-        ((TextView) translationRow.getTag()).setText(yandex
-                ? str("morphe_vot_yandex_and_fallback", service)
-                : service);
+        if (yandex) {
+            service = Settings.VOT_YANDEX_FALLBACK.get()
+                    ? str("morphe_vot_yandex_and_fallback", service)
+                    : str("morphe_vot_yandex_voice_regular");
+        }
+        ((TextView) translationRow.getTag()).setText(service);
         translationRow.setOnClickListener(v -> showTranslationServicePicker(context, mainRef[0]));
 
         LinearLayout content = new LinearLayout(context);
@@ -252,7 +256,13 @@ public final class VOTBottomSheet {
     }
 
     private static void refreshEngineRow(LinearLayout row) {
-        TextView valueView = (TextView) row.getTag();
+        ((TextView) row.getTag()).setText(getSelectedVoiceName());
+    }
+
+    /**
+     * @return The name of the voice that speaks the selected language.
+     */
+    public static String getSelectedVoiceName() {
         String lang = VoiceOverTranslationPatch.resolveTargetLang();
 
         String voiceId = Settings.VOT_TTS_VOICE_TYPE.get();
@@ -260,14 +270,15 @@ public final class VOTBottomSheet {
 
         YandexVoice yandexVoice = YandexVoiceOver.resolveVoice();
         if (yandexVoice != YandexVoice.OFF) {
-            valueView.setText(getYandexVoiceName(yandexVoice));
-        } else if (Settings.VOT_USE_NATIVE_TTS.get()) {
-            valueView.setText(str("morphe_vot_tts_system"));
-        } else if (voice != null && (voice.languageTag.equalsIgnoreCase(VoiceCatalog.getIso639(lang)) || voice.isMultilingual)) {
-            valueView.setText(voice.dialogDisplayName);
-        } else {
-            valueView.setText(VoiceCatalog.getDisplayName(VoiceCatalog.resolve(lang, null)));
+            return getYandexVoiceName(yandexVoice);
         }
+        if (Settings.VOT_USE_NATIVE_TTS.get()) {
+            return str("morphe_vot_tts_system");
+        }
+        if (voice != null && (voice.languageTag.equalsIgnoreCase(VoiceCatalog.getIso639(lang)) || voice.isMultilingual)) {
+            return voice.dialogDisplayName;
+        }
+        return VoiceCatalog.getDisplayName(VoiceCatalog.resolve(lang, null));
     }
 
     private static String getYandexVoiceName(YandexVoice voice) {
@@ -275,12 +286,17 @@ public final class VOTBottomSheet {
     }
 
     /**
-     * Shows a picker in place of the main sheet, which is shown again if nothing is picked.
+     * Shows a picker in place of the main sheet, which is shown again when the picker is canceled.
+     * The picker also cancels itself after a pick.
+     *
+     * @param mainDialog The main sheet, or null if the picker is not opened from it.
      */
-    private static void showPicker(Context context, SheetBottomDialog.SlideDialog mainDialog,
+    private static void showPicker(Context context, @Nullable SheetBottomDialog.SlideDialog mainDialog,
                                    SheetBottomDialog.SlideDialog pickerDialog) {
-        mainDialog.dismiss();
-        pickerDialog.setOnCancelListener(d -> VOTBottomSheet.show(context));
+        if (mainDialog != null) {
+            mainDialog.dismiss();
+            pickerDialog.setOnCancelListener(d -> VOTBottomSheet.show(context));
+        }
         PipDismissHelper.dismissOnPip(pickerDialog);
         pickerDialog.show();
     }
@@ -329,8 +345,7 @@ public final class VOTBottomSheet {
                 }
                 Settings.VOT_TRANSLATION_SERVICE.save(value);
                 VoiceOverTranslationPatch.reloadTranscript();
-                VOTBottomSheet.show(context);
-                pickerDialog.dismiss();
+                pickerDialog.cancel();
             });
 
             pickerRoot.addView(row);
@@ -339,7 +354,15 @@ public final class VOTBottomSheet {
         showPicker(context, mainDialog, pickerDialog);
     }
 
-    private static void showEnginePicker(Context context, SheetBottomDialog.SlideDialog mainDialog) {
+    /**
+     * Shows only the voices, for the settings screen.
+     */
+    public static void showVoicePicker(Context context) {
+        VoiceOverTranslationPatch.ensureTts();
+        showEnginePicker(context, null);
+    }
+
+    private static void showEnginePicker(Context context, @Nullable SheetBottomDialog.SlideDialog mainDialog) {
         String lang = VoiceCatalog.getIso639(VoiceOverTranslationPatch.resolveTargetLang());
         LinearLayout pickerRoot = SheetBottomDialog.createMainLayout(context, str("morphe_vot_tts_voice_type"));
         SheetBottomDialog.SlideDialog pickerDialog =
@@ -464,8 +487,7 @@ public final class VOTBottomSheet {
         }
         Settings.VOT_YANDEX_VOICE.save(voice);
         VoiceOverTranslationPatch.reloadTranscript();
-        pickerDialog.dismiss();
-        VOTBottomSheet.show(context);
+        pickerDialog.cancel();
     }
 
     private static void addVoiceRow(Context context, LinearLayout listLayout, String value, String label,
@@ -506,8 +528,7 @@ public final class VOTBottomSheet {
             }
             VoiceOverTranslationPatch.resetPlaybackState();
             VoiceOverTranslationPatch.interruptSpeech();
-            VOTBottomSheet.show(context);
-            pickerDialog.dismiss();
+            pickerDialog.cancel();
         });
 
         listLayout.addView(row);
@@ -533,8 +554,7 @@ public final class VOTBottomSheet {
         listView.setOnItemClickListener((parent, view, position, id) -> {
             Settings.VOT_CAPTION_LANGUAGE.save(langValues[position]);
             VoiceOverTranslationPatch.reloadTranscript();
-            VOTBottomSheet.show(context);
-            pickerDialog.dismiss();
+            pickerDialog.cancel();
         });
 
         pickerRoot.addView(listView);

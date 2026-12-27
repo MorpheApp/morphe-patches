@@ -731,7 +731,7 @@ public class VoiceOverTranslationPatch {
     private static float calculateSpeechRate(long speechDurationMs, long availableMs) {
         final float maxRate = Settings.VOT_MAX_SPEECH_RATE.get() / 10.0f;
         if (availableMs <= 0) return maxRate;
-        return Math.max(MIN_SPEECH_RATE, Math.min(maxRate, speechDurationMs / (float) availableMs));
+        return Utils.clamp(speechDurationMs / (float) availableMs, MIN_SPEECH_RATE, maxRate);
     }
 
     private static long getSpeechDurationMs(TranscriptSegment seg, int index, String voice, String lang) {

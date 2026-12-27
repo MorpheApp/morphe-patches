@@ -3160,6 +3160,8 @@ Tap here to open OpenRouter.ai"</string>
     <string name="morphe_vot_yandex_failed_source_audio">Could not get the audio of this video for Yandex</string>
     <string name="morphe_vot_yandex_failed_too_long">Yandex does not translate videos longer than 4 hours</string>
     <string name="morphe_vot_yandex_failed_translation">Yandex could not translate this video</string>
+    <string name="morphe_vot_yandex_fallback_title">Fallback voice for Yandex</string>
+    <string name="morphe_vot_yandex_fallback_summary">Use another voice while Yandex prepares the translation, or if it fails. Turn off to hear the original audio instead</string>
     <string name="morphe_vot_yandex_intro_title">Yandex voices</string>
     <string name="morphe_vot_yandex_intro_message">"Yandex both translates and speaks, so the translation provider is only used until the Yandex voice is ready.
 
@@ -3189,7 +3191,7 @@ Never share the token, it gives access to your Yandex account"</string>
     <string name="morphe_vot_yandex_track_downloading">Downloading the translation: %s%%</string>
     <string name="morphe_vot_yandex_translating">Yandex is translating</string>
     <string name="morphe_vot_yandex_uploading">Sending the audio to Yandex</string>
-    <string name="morphe_vot_yandex_voice_live">Yandex, live</string>
+    <string name="morphe_vot_yandex_voice_live">Yandex, live voice</string>
     <string name="morphe_vot_yandex_voice_live_summary">Clones the original voice as closely as possible. Requires a Yandex account</string>
     <string name="morphe_vot_yandex_voice_regular">Yandex</string>
 

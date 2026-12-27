@@ -31,7 +31,7 @@ import app.morphe.extension.youtube.yandex.YandexVoice;
 
 /**
  * Speaks a video with a voice of Yandex, whose translation is one track of the whole video.
- * The text-to-speech voices speak until the track is ready, or if there is none.
+ * The text-to-speech voices speak until the track is ready, or if there is none, unless the user turned that off.
  * Must be used on the main thread.
  */
 final class YandexVoiceOver {
@@ -208,7 +208,7 @@ final class YandexVoiceOver {
         }
         suspended = false;
         if (phase == Phase.PARTLY_READY) {
-            startTextToSpeech();
+            startFallback();
         }
         startTicking();
         VoiceOverTranslationPatch.notifyStateChanged();
@@ -231,6 +231,7 @@ final class YandexVoiceOver {
         }
         if (phase == Phase.WORKING && job == null) {
             if (VideoInformation.isLiveStream()) {
+                // Yandex never translates live streams, so another voice is not a fallback here.
                 startTextToSpeech();
                 close();
                 return false;
@@ -238,7 +239,7 @@ final class YandexVoiceOver {
             if (VideoInformation.getVideoLength() > 0 && VideoInformation.getVideoId().equals(videoId)) {
                 startJob();
             } else if (SystemClock.elapsedRealtime() - openTime > MAX_WAIT_FOR_LENGTH_MILLISECONDS) {
-                startTextToSpeech();
+                startFallback();
             }
         }
         return (currentPlayer != null && currentPlayer.covers(timeMs))
@@ -303,14 +304,14 @@ final class YandexVoiceOver {
                     @Override
                     public void onStep(Step newStep, long done, long total) {
                         if (newStep != Step.CHECKING) {
-                            startTextToSpeech();
+                            startFallback();
                         }
                         setStep(newStep, done, total);
                     }
 
                     @Override
                     public void onRetry() {
-                        startTextToSpeech();
+                        startFallback();
                     }
 
                     @Override
@@ -342,6 +343,12 @@ final class YandexVoiceOver {
         }
     }
 
+    private static void startFallback() {
+        if (Settings.VOT_YANDEX_FALLBACK.get()) {
+            startTextToSpeech();
+        }
+    }
+
     private static void startTextToSpeech() {
         if (!suspended && !textToSpeechStarted && textToSpeech != null) {
             textToSpeechStarted = true;
@@ -357,7 +364,7 @@ final class YandexVoiceOver {
         failure = newFailure;
         setPhase(Phase.FAILED);
         if (newFailure != Failure.SAME_LANGUAGE) {
-            startTextToSpeech();
+            startFallback();
             Utils.showSnackbarLong(getFailureText(newFailure));
         }
     }
@@ -395,7 +402,7 @@ final class YandexVoiceOver {
         setPhase(track.isComplete() ? Phase.READY : Phase.PARTLY_READY);
         if (!track.isComplete()) {
             // Speaks after the end of the track, until the rest is ready.
-            startTextToSpeech();
+            startFallback();
         }
         try {
             nextPlayer = new TrackPlayer(track, getVolume(), new TrackPlayer.Listener() {

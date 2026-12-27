@@ -11,6 +11,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
+import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
@@ -61,6 +62,12 @@ val voiceOverTranslationPatch = patch(
                 preferences = setOf(
                     SwitchPreference("morphe_vot_enabled", titleKey = "morphe_vot_screen_title", summary = true),
                     ListPreference("morphe_vot_caption_language"),
+                    // Has the key of a setting, so the settings that depend on the voice lead to it.
+                    NonInteractivePreference("morphe_vot_yandex_voice",
+                        titleKey = "morphe_vot_tts_voice_type",
+                        summaryKey = null,
+                        tag = "app.morphe.extension.youtube.settings.preference.VoiceOverTranslationVoicePreference",
+                        selectable = true),
                     seekBarPreference("morphe_vot_max_speech_rate", selectable = true),
                     ListPreference("morphe_vot_translation_service"),
                     NonInteractivePreference("morphe_vot_openrouter_info",
@@ -76,12 +83,20 @@ val voiceOverTranslationPatch = patch(
                         tag = "app.morphe.extension.youtube.settings.preference.VoiceOverTranslationMyMemoryInfoPreference",
                         selectable = true),
                     TextPreference("morphe_vot_mymemory_email"),
-                    ListPreference("morphe_vot_yandex_server"),
-                    TextPreference("morphe_vot_yandex_custom_server"),
-                    NonInteractivePreference("morphe_vot_yandex_account",
-                        summaryKey = null,
-                        tag = "app.morphe.extension.youtube.settings.preference.VoiceOverTranslationYandexAccountPreference",
-                        selectable = true)
+                    PreferenceCategory(
+                        key = "morphe_vot_yandex_category",
+                        titleKey = "morphe_vot_yandex_voice_regular",
+                        sorting = PreferenceScreenPreference.Sorting.UNSORTED,
+                        preferences = setOf(
+                            SwitchPreference("morphe_vot_yandex_fallback", summary = true),
+                            ListPreference("morphe_vot_yandex_server"),
+                            TextPreference("morphe_vot_yandex_custom_server"),
+                            NonInteractivePreference("morphe_vot_yandex_account",
+                                summaryKey = null,
+                                tag = "app.morphe.extension.youtube.settings.preference.VoiceOverTranslationYandexAccountPreference",
+                                selectable = true)
+                        )
+                    )
                 )
             )
         )

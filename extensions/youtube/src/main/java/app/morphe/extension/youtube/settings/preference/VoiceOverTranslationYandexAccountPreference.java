@@ -10,12 +10,10 @@ package app.morphe.extension.youtube.settings.preference;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
-import android.preference.Preference;
-import android.preference.PreferenceManager;
 import android.util.AttributeSet;
 
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.settings.preference.SettingsChangeListener;
+import app.morphe.extension.shared.settings.preference.SelfUpdatingPreference;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.yandex.YandexAccount;
@@ -25,8 +23,7 @@ import app.morphe.extension.youtube.yandex.YandexSignIn;
  * Signs in to the Yandex account of the live voice, and signs out.
  */
 @SuppressWarnings({"unused", "deprecation"})
-public class VoiceOverTranslationYandexAccountPreference extends Preference {
-    private final SettingsChangeListener listener = new SettingsChangeListener(this::updateUI);
+public class VoiceOverTranslationYandexAccountPreference extends SelfUpdatingPreference {
 
     public VoiceOverTranslationYandexAccountPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
@@ -34,7 +31,8 @@ public class VoiceOverTranslationYandexAccountPreference extends Preference {
         setPersistent(false);
     }
 
-    private void updateUI() {
+    @Override
+    protected void updateUI() {
         setEnabled(Settings.VOT_ENABLED.get());
         setSummary(getAccountSummary());
     }
@@ -47,19 +45,6 @@ public class VoiceOverTranslationYandexAccountPreference extends Preference {
         return name.isEmpty()
                 ? str("morphe_vot_yandex_account_signed_in")
                 : str("morphe_vot_yandex_account_signed_in_name", name);
-    }
-
-    @Override
-    protected void onAttachedToHierarchy(PreferenceManager preferenceManager) {
-        super.onAttachedToHierarchy(preferenceManager);
-        updateUI();
-        listener.register();
-    }
-
-    @Override
-    protected void onPrepareForRemoval() {
-        super.onPrepareForRemoval();
-        listener.unregister();
     }
 
     @Override
