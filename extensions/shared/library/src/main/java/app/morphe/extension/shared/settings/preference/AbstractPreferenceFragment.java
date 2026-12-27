@@ -158,7 +158,12 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
                 lastTapTimeMs = now;
                 return false;
             }
-            return position == lastTapPosition && now - lastTapTimeMs < ClickDebouncer.FAST_CLICK_MS;
+            final long elapsed = now - lastTapTimeMs;
+            if (position != lastTapPosition || elapsed >= ClickDebouncer.FAST_CLICK_MS) return false;
+
+            Logger.printDebug(() -> "Ignoring second click of the same tap, position: " + position
+                    + " after: " + elapsed + "ms");
+            return true;
         }
     }
 
