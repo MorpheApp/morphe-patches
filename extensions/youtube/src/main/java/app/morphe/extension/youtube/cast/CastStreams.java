@@ -8,6 +8,8 @@
 package app.morphe.extension.youtube.cast;
 
 
+import static app.morphe.extension.shared.patches.ForceOriginalAudioPatch.ORIGINAL_AUDIO_TRACK_ID_SUFFIX;
+
 import androidx.annotation.Nullable;
 
 import java.io.IOException;
@@ -131,10 +133,6 @@ final class CastStreams {
     private static final Pattern CODECS_PATTERN = Pattern.compile("codecs=\"([^\"]+)\"");
     private static final Pattern QUALITY_LABEL_PATTERN = Pattern.compile("^(\\d+)p");
     /**
-     * The id of the audio track of the original language ends with this, such as "en.4".
-     */
-    private static final String ORIGINAL_AUDIO_TRACK_SUFFIX = ".4";
-    /**
      * Highest H.264 stream YouTube offers, and what every Cast device decodes.
      */
     static final int MAX_H264_HEIGHT = 1080;
@@ -253,7 +251,7 @@ final class CastStreams {
         String defaultId = "";
         for (Format format : formats) {
             AudioTrack track = format.getAudioTrack();
-            if (track.getId().endsWith(ORIGINAL_AUDIO_TRACK_SUFFIX)) {
+            if (track.getId().endsWith(ORIGINAL_AUDIO_TRACK_ID_SUFFIX)) {
                 originalId = track.getId();
             }
             if (track.getAudioIsDefault()) {

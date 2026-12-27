@@ -72,7 +72,9 @@ class LicensesDialog extends AboutWebViewDialog {
             new License("rime-cantonese", LicenseContent.RIME_CANTONESE),
             new License("SudachiDict", List.of(LicenseContent.SUDACHI_NOTICE, LicenseContent.APACHE_2)),
             new License("Tabler Icons", LicenseContent.TABLER_ICONS),
-            new License("Unicode Han Database", List.of(LicenseContent.UNIHAN_NOTICE, LicenseContent.UNICODE_3))
+            new License("Unicode Han Database", List.of(LicenseContent.UNIHAN_NOTICE, LicenseContent.UNICODE_3)),
+            new License("Voice Over Translation (browser extension)", LicenseContent.VOICE_OVER_TRANSLATION),
+            new License("vot.js", LicenseContent.VOT_JS)
     );
 
     record License(String name, List<LicenseContent> staticContent) {
@@ -1187,6 +1189,25 @@ class LicensesDialog extends AboutWebViewDialog {
                 MIT License
 
                 Copyright (c) 2020-2026 Paweł Kuna
+                """);
+
+        static final LicenseContent VOICE_OVER_TRANSLATION = mit("MIT License", """
+                Voice Over Translation (browser extension)
+                https://github.com/ilyhalight/voice-over-translation
+
+                MIT License
+
+                Copyright (c) 2021 [sodapng](https://github.com/sodapng/voice-over-translation)
+                Copyright (c) 2022-present ilyhalight
+                """);
+
+        static final LicenseContent VOT_JS = mit("MIT License", """
+                vot.js
+                https://github.com/FOSWLY/vot.js
+
+                MIT License
+
+                Copyright (c) 2024 FOSWLY
                 """);
 
         static final LicenseContent PINYIN_PRO_DATA = mitWithNotes("""

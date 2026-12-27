@@ -124,6 +124,10 @@ public class VoiceOverTranslationPatch {
     }
     private static String currentVideoId = "";
     private static boolean isLoading;
+    /** If the transcript that is loading is no longer needed. */
+    private static boolean loadingCanceled;
+    /** If a transcript must be loaded after the canceled one, since only one can be translated at a time. */
+    private static boolean loadAgain;
     private static boolean sessionEnabled = Settings.VOT_SESSION_ENABLED.get();
     private static boolean wasExplicitSeek;
     private static volatile boolean httpErrorDialogShownThisVideo;
@@ -148,6 +152,8 @@ public class VoiceOverTranslationPatch {
                 Logger.printDebug(() -> "Stopping TTS for player type: " + playerType);
                 stopTts();
                 if (playerType == PlayerType.NONE) {
+                    cancelTranscript();
+                    YandexVoiceOver.close();
                     currentVideoId = "";
                     segments = new ArrayList<>();
                     TTSPrefetcher.clear();
@@ -157,6 +163,7 @@ public class VoiceOverTranslationPatch {
 
         VideoState.getOnChange().addObserver(state -> {
             if (state == VideoState.PAUSED) {
+                YandexVoiceOver.onVideoPaused();
                 // System TTS has no pause API, so fall back to stop+restart for it.
                 // Edge TTS pauses in place to avoid restarting the segment and re-arming
                 // audio focus (which would clip the first frames after resume).
@@ -169,6 +176,7 @@ public class VoiceOverTranslationPatch {
                     ttsEngine.pause();
                 }
             } else if (state == VideoState.PLAYING) {
+                YandexVoiceOver.onVideoPlaying();
                 ttsEngine.resume();
             } else if (state == VideoState.ENDED) {
                 Logger.printDebug(() -> "Stopping TTS prefetch and abandoning ducking: " + state);
@@ -192,7 +200,8 @@ public class VoiceOverTranslationPatch {
         if (videoId.equals(currentVideoId)) return;
 
         Logger.printDebug(() -> "preloadTranslations newVideoLoaded");
-        TranscriptTranslator.requestAbort();
+        cancelTranscript();
+        YandexVoiceOver.close();
         stopTts();
         currentVideoId = videoId;
         segments = new ArrayList<>();
@@ -200,6 +209,18 @@ public class VoiceOverTranslationPatch {
 
         if (!Settings.VOT_ENABLED.get() || !sessionEnabled) return;
         if (PlayerType.getCurrent() == PlayerType.INLINE_MINIMAL) return;
+        startVoice(videoId);
+    }
+
+    private static void startVoice(String videoId) {
+        if (YandexVoiceOver.isSelected()) {
+            YandexVoiceOver.open(videoId, () -> startTextToSpeech(videoId));
+        } else {
+            startTextToSpeech(videoId);
+        }
+    }
+
+    private static void startTextToSpeech(String videoId) {
         if (!Settings.VOT_USE_NATIVE_TTS.get()) {
             final boolean missingVoices = VoiceCatalog.resolve(resolveTargetLang(), null) == null;
             EdgeTtsVoiceRepository.load(Utils.getContext(), () -> {
@@ -251,6 +272,11 @@ public class VoiceOverTranslationPatch {
         if (state != null && state != VideoState.PLAYING) {
             Logger.printDebug(() -> "Ignoring TTS for video state: " + state);
             return; // paused, ended, or loading
+        }
+
+        if (YandexVoiceOver.onVideoTime(timeMs)) {
+            lastVideoTimeMs = timeMs;
+            return;
         }
 
         propagatePlaybackSpeedIfChanged();
@@ -352,8 +378,9 @@ public class VoiceOverTranslationPatch {
         }
         sessionEnabled = true;
         Settings.VOT_SESSION_ENABLED.save(true);
-        if (!currentVideoId.isEmpty() && segments.isEmpty() && !isLoading) {
-            loadTranscript(currentVideoId);
+        if (!currentVideoId.isEmpty() && !YandexVoiceOver.resume(currentVideoId)
+                && (YandexVoiceOver.isSelected() || segments.isEmpty())) {
+            startVoice(currentVideoId);
         }
         notifyStateChanged();
     }
@@ -368,9 +395,19 @@ public class VoiceOverTranslationPatch {
         if (!sessionEnabled) return;
         sessionEnabled = false;
         Settings.VOT_SESSION_ENABLED.save(false);
+        YandexVoiceOver.suspend();
         stopTts();
         lastSpokenIndex = -1;
         notifyStateChanged();
+    }
+
+    /** Stops the text-to-speech voices and their downloads. */
+    static void releaseTextToSpeech() {
+        Utils.verifyOnMainThread();
+        cancelTranscript();
+        segments = new ArrayList<>();
+        TTSPrefetcher.clear();
+        stopTts();
     }
 
     /** Stops any in-progress TTS without changing session state. */
@@ -398,6 +435,7 @@ public class VoiceOverTranslationPatch {
     public static void updatePlaybackVolume() {
         Utils.verifyOnMainThread();
         ttsEngine.setVolume(Settings.VOT_TRANSLATION_VOLUME.get() / 100.0f);
+        YandexVoiceOver.updateVolume();
     }
 
     /** Re-applies the ducking multiplier so a Settings change takes effect immediately. */
@@ -415,12 +453,19 @@ public class VoiceOverTranslationPatch {
         stopTts();
         segments = new ArrayList<>();
         lastSpokenIndex = -1;
-        // Without this, in-flight onUpdate callbacks for the old language would restore
-        // stale segments after we cleared them.
+        cancelTranscript();
+        YandexVoiceOver.close();
+        // Otherwise it is loaded when the user turns the voice on.
+        if (sessionEnabled) startVoice(currentVideoId);
+    }
+
+    /**
+     * Without this, in-flight onUpdate callbacks of the old transcript would restore stale segments.
+     */
+    private static void cancelTranscript() {
         TranscriptTranslator.requestAbort();
-        if (!isLoading) {
-            loadTranscript(currentVideoId);
-        }
+        loadingCanceled = true;
+        loadAgain = false;
     }
 
     /**
@@ -432,7 +477,7 @@ public class VoiceOverTranslationPatch {
         if (callback != null) stateChangeCallbacks.add(callback);
     }
 
-    private static void notifyStateChanged() {
+    static void notifyStateChanged() {
         Logger.printDebug(() -> "notifyStateChanged");
         Utils.verifyOnMainThread();
         for (Runnable callback : stateChangeCallbacks) {
@@ -443,21 +488,23 @@ public class VoiceOverTranslationPatch {
     private static void loadTranscript(String videoId) {
         Logger.printDebug(() -> "loadTranscript: " + videoId);
         Utils.verifyOnMainThread();
-        if (isLoading) return;
+        if (isLoading) {
+            loadAgain = loadingCanceled;
+            return;
+        }
         isLoading = true;
-        String loadLang = resolveTargetLang();
-        String loadService = Settings.VOT_TRANSLATION_SERVICE.get();
+        loadingCanceled = false;
 
         Utils.runOnBackgroundThread(() -> {
             try {
                 // Later translation batches arrive asynchronously; swap the list in only
-                // while the same video is still playing. Timings and size are identical
+                // while the transcript is still needed. Timings and size are identical
                 // across updates, so lastSpokenIndex stays valid.
                 List<TranscriptSegment> fetched = TranscriptFetcher.fetch(
                         videoId,
                         updated -> {
                             Utils.verifyOnMainThread();
-                            if (videoId.equals(currentVideoId) && loadLang.equals(resolveTargetLang())) {
+                            if (!loadingCanceled) {
                                 // If the segment we last started speaking had its text replaced
                                 // by a freshly-arrived translation, stop and let videoTimeChanged
                                 // re-speak it with the translated text on the next tick.
@@ -472,12 +519,11 @@ public class VoiceOverTranslationPatch {
                         },
                         () -> {
                             Utils.verifyOnMainThread();
-                            return !videoId.equals(currentVideoId)
-                                    || VideoState.getCurrent() == VideoState.ENDED;
+                            return loadingCanceled || VideoState.getCurrent() == VideoState.ENDED;
                         });
 
                 Utils.runOnMainThread(() -> {
-                    if (videoId.equals(currentVideoId) && loadLang.equals(resolveTargetLang())) {
+                    if (!loadingCanceled) {
                         // With sequential batch execution, cancelCheck.get() ensures every
                         // onUpdate fires before translate() returns, so segments is already
                         // fully translated by the time we arrive here. Only fall back to the
@@ -486,7 +532,7 @@ public class VoiceOverTranslationPatch {
                         if (segments.isEmpty()) segments = fetched;
                         TTSPrefetcher.updateVideo(videoId, segments);
                         Logger.printDebug(() -> "Loaded: " + fetched.size() + " segments for :" + videoId);
-                        if (fetched.isEmpty() && sessionEnabled) {
+                        if (fetched.isEmpty() && sessionEnabled && !YandexVoiceOver.isWorking()) {
                             Utils.showSnackbarLong(str("morphe_vot_no_captions"));
                         }
                         notifyStateChanged();
@@ -497,11 +543,8 @@ public class VoiceOverTranslationPatch {
             } finally {
                 Utils.runOnMainThread(() -> {
                     isLoading = false;
-                    // Restart if the video, language, or translation provider changed while this fetch was in flight.
-                    if (!currentVideoId.isEmpty() && Settings.VOT_ENABLED.get()
-                            && (!currentVideoId.equals(videoId)
-                            || !loadLang.equals(resolveTargetLang())
-                            || !loadService.equals(Settings.VOT_TRANSLATION_SERVICE.get()))) {
+                    if (loadAgain) {
+                        loadAgain = false;
                         loadTranscript(currentVideoId);
                     }
                 });
@@ -709,6 +752,7 @@ public class VoiceOverTranslationPatch {
         Logger.printDebug(() -> "onVideoSeeked");
         Utils.verifyOnMainThread();
         wasExplicitSeek = true;
+        YandexVoiceOver.onVideoSeeked();
 
         // If no segment is mid-playback there is nothing to stop or preserve. This also
         // skips the redundant work when videoTimeChanged's jump detection just handled
@@ -839,8 +883,12 @@ public class VoiceOverTranslationPatch {
 
     static void notifyVoiceUnavailable(String voiceId) {
         VoiceCatalog.setNotResponding(voiceId);
-        Utils.showSnackbarLong(str("morphe_vot_voice_unavailable", VoiceCatalog.getDisplayName(voiceId),
-                VoiceCatalog.getDisplayName(resolveVoice(resolveTargetLang()))));
+        Utils.runOnMainThread(() -> {
+            // The last request can fail after the voice was replaced by Yandex.
+            if (YandexVoiceOver.isUsed()) return;
+            Utils.showSnackbarLong(str("morphe_vot_voice_unavailable", VoiceCatalog.getDisplayName(voiceId),
+                    VoiceCatalog.getDisplayName(resolveVoice(resolveTargetLang()))));
+        });
     }
 
     static void notifyHttpError(int statusCode) {

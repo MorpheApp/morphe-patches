@@ -11,6 +11,8 @@ import static org.junit.Assert.assertEquals;
 
 import org.junit.Test;
 
+import java.nio.charset.StandardCharsets;
+
 public class HashUtilsTest {
 
     @Test
@@ -20,6 +22,15 @@ public class HashUtilsTest {
         assertEquals("a9993e364706816aba3e25717850c26c9cd0d89d", HashUtils.hashHex(HashUtils.SHA_1, "abc"));
         assertEquals("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
                 HashUtils.hashHex(HashUtils.SHA_256, "abc"));
+    }
+
+    @Test
+    public void hmacOfKnownText() {
+        byte[] data = "The quick brown fox jumps over the lazy dog".getBytes(StandardCharsets.UTF_8);
+        assertEquals("de7c9b85b8b78aa6bc8a7a36f70a90701c9db4d9",
+                HashUtils.toHex(HashUtils.hmac(HashUtils.HMAC_SHA_1, "key", data)));
+        assertEquals("f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8",
+                HashUtils.toHex(HashUtils.hmac(HashUtils.HMAC_SHA_256, "key", data)));
     }
 
     @Test
