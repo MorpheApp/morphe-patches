@@ -8,9 +8,9 @@
 package app.morphe.patches.youtube.interaction.cast
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterLast
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
-import app.morphe.patcher.InstructionLocation.MatchBeforeImmediately
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
@@ -21,46 +21,35 @@ import com.android.tools.smali.dexlib2.Opcode
 
 internal const val COPY_ON_WRITE_ARRAY_LIST = "Ljava/util/concurrent/CopyOnWriteArrayList;"
 
-internal object RemoteServiceClassFingerprint : Fingerprint(
-    definingClass = EXTENSION_SERVICE_CLASS,
-    name = "remoteServiceClass",
-    parameters = listOf(),
-    returnType = "Ljava/lang/Class;"
-)
-
 /**
- * The remote controls service registers itself with the foreground notification controller.
+ * Service that the app binds to while a TV is connected. It gives itself to the notification controller of the
+ * app, which moves the service into the foreground with the notification, and also stops the service.
  */
-internal object RemotePlaybackServiceCreateFingerprint : Fingerprint(
+internal object RemoteControlsServiceCreateFingerprint : Fingerprint(
     definingClass = "Lcom/google/android/libraries/youtube/mdx/mediaroute/service/RemotePlaybackControlsService;",
     name = "onCreate",
-    parameters = listOf(),
     returnType = "V",
+    parameters = listOf(),
     filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this"
+        ),
         methodCall(
             opcode = Opcode.INVOKE_VIRTUAL,
+            returnType = "V",
             parameters = listOf("Landroid/app/Service;"),
-            returnType = "V"
-        ),
-        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", location = MatchBeforeImmediately())
+            // The field is the notification controller the method is called on.
+            location = MatchAfterImmediately()
+        )
     )
 )
 
-/**
- * Unregisters with the same setter, passing null.
- */
-internal object RemotePlaybackServiceDestroyFingerprint : Fingerprint(
-    classFingerprint = RemotePlaybackServiceCreateFingerprint,
+internal object RemoteControlsServiceDestroyFingerprint : Fingerprint(
+    classFingerprint = RemoteControlsServiceCreateFingerprint,
     name = "onDestroy",
-    parameters = listOf(),
     returnType = "V",
-    filters = listOf(
-        methodCall(reference = { RemotePlaybackServiceCreateFingerprint.instructionMatches.first().methodReference }),
-        fieldAccess(
-            reference = { RemotePlaybackServiceCreateFingerprint.instructionMatches.last().fieldReference },
-            location = MatchBeforeImmediately()
-        )
-    )
+    parameters = listOf()
 )
 
 /**

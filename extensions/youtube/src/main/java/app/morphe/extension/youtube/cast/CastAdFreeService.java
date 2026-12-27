@@ -22,20 +22,39 @@ import java.net.UnknownHostException;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.cast.CastDeviceFinder;
+import app.morphe.extension.shared.patches.MicroGSupportPatch;
 
 /**
- * Hosts playback in the dedicated service, or in the app's remote controls service when a
- * root mount leaves Android with the original manifest. Service callbacks run on the main thread.
+ * Keeps a {@link CastPlayback} running while the app is in the background.
+ * <p>
+ * Android only knows the services of the original manifest if the app is root mounted, and cannot start
+ * this one. The cast then runs in the remote controls service of the app, which is also declared for media
+ * playback. The app only binds to that service, so its start commands are free to use.
+ * <p>
+ * Everything here is used on the main thread, except {@link #current()}.
  */
 public final class CastAdFreeService extends Service {
+
     /**
-     * Added to the app's remote playback controls service. While we own its notification,
-     * the app's notification controller must not demote or stop the service.
+     * Added to the remote controls service of the app.
      */
-    public interface RemoteHost {
-        void patch_setRemoteService(@Nullable Service service);
+    public interface RemoteControlsServiceInterface {
+        /**
+         * Sets the service that the notification controller of the app shows its notification with, moves out of
+         * the foreground, and stops. Null while a cast runs in the service, so the app does none of that.
+         */
+        void patch_setNotificationService(@Nullable Service service);
     }
 
+    /**
+     * The patch adds the hooks to the class with the same name.
+     */
+    private static final String REMOTE_CONTROLS_SERVICE =
+            "com.google.android.libraries.youtube.mdx.mediaroute.service.RemotePlaybackControlsService";
+
+    /**
+     * Not a result of {@link Service#onStartCommand}, which are never negative.
+     */
     static final int NOT_HANDLED = -1;
 
     static final String ACTION_START = "app.morphe.youtube.cast.START";
@@ -48,66 +67,71 @@ public final class CastAdFreeService extends Service {
     static final String EXTRA_DEVICE_ADDRESS = "device_address";
     static final String EXTRA_DEVICE_PORT = "device_port";
     static final String EXTRA_START_SECONDS = "start_seconds";
+    private static final String EXTRA_START_NUMBER = "start_number";
 
     @Nullable
     private static volatile CastPlayback playback;
 
-    // A disconnect can arrive before Android dispatches the start to either service.
-    @Nullable
-    private static ComponentName pendingStart;
+    /**
+     * Number of the last start command.
+     */
+    private static int lastStart;
+    /**
+     * Number of the last start command when the cast was stopped. Android delivers the commands later,
+     * so one with this number or a lower one is for a cast that is already stopped.
+     */
+    private static int lastStoppedStart;
 
+    /**
+     * @return The running cast, if any.
+     */
     @Nullable
     static CastPlayback current() {
         return playback;
     }
 
-    /**
-     * Replaced by the patch only when the service hooks have been installed.
-     */
-    @Nullable
-    private static Class<? extends Service> remoteServiceClass() {
-        return null;
-    }
-
     static void start(Context context, CastDeviceFinder.CastDevice device, String videoId, double startSeconds) {
-        try {
-            Intent intent = new Intent(context, CastAdFreeService.class);
-            @Nullable Class<? extends Service> remote = remoteServiceClass();
-            if (remote != null && context.getPackageManager().resolveService(intent, 0) == null) {
-                intent.setClass(context, remote);
-                Logger.printDebug(() -> "Casting with the app's remote playback service");
-            }
-            intent.setAction(ACTION_START)
-                    .putExtra(EXTRA_VIDEO_ID, videoId)
-                    .putExtra(EXTRA_DEVICE_NAME, device.name())
-                    .putExtra(EXTRA_DEVICE_ADDRESS, device.host().getAddress())
-                    .putExtra(EXTRA_DEVICE_PORT, device.port())
-                    .putExtra(EXTRA_START_SECONDS, startSeconds);
-            pendingStart = context.startForegroundService(intent);
-            if (pendingStart != null) {
-                return;
-            }
-            Logger.printException(() -> "Cast service not registered: " + intent.getComponent());
-        } catch (RuntimeException ex) {
-            Logger.printException(() -> "Could not start cast service", ex);
+        Intent intent = new Intent(context, CastAdFreeService.class)
+                .setAction(ACTION_START)
+                .putExtra(EXTRA_VIDEO_ID, videoId)
+                .putExtra(EXTRA_DEVICE_NAME, device.name())
+                .putExtra(EXTRA_DEVICE_ADDRESS, device.host().getAddress())
+                .putExtra(EXTRA_DEVICE_PORT, device.port())
+                .putExtra(EXTRA_START_SECONDS, startSeconds)
+                .putExtra(EXTRA_START_NUMBER, ++lastStart);
+        // An app with the original package name can also be a regular install, which has this service.
+        if (MicroGSupportPatch.isPackageNameOriginal()
+                && context.getPackageManager().resolveService(intent, 0) == null) {
+            Logger.printDebug(() -> "App is root mounted. Casting with the remote controls service");
+            intent.setClassName(context, REMOTE_CONTROLS_SERVICE);
         }
-        // The lounge has already told the player that it is buffering.
-        CastMenuLounge.onCastEnded();
-        Utils.showToastLong(str("morphe_cast_ad_free_failed", device.name()));
+        @Nullable ComponentName started = null;
+        try {
+            started = context.startForegroundService(intent);
+            if (started == null) {
+                Logger.printException(() -> "Cast service not found: " + intent.getComponent());
+            }
+        } catch (IllegalStateException ex) {
+            // Android 12 and later can refuse it while the app is in the background.
+            Logger.printException(() -> "Could not start the cast service", ex);
+        }
+        if (started == null) {
+            Utils.showToastLong(str("morphe_cast_ad_free_failed", device.name()));
+            CastPlayback current = playback;
+            if (current == null) {
+                CastMenuLounge.onCastEnded();
+            } else {
+                // The cast of the previous video.
+                current.stopCast(true);
+            }
+        }
     }
 
+    /**
+     * Does not send a command to the service, as Android can refuse that while the app is in the background.
+     */
     static void stop() {
-        if (pendingStart != null) {
-            // Deliver STOP after START, to the same component, even if the service is still starting.
-            try {
-                Intent stop = new Intent(ACTION_STOP).setComponent(pendingStart);
-                if (Utils.getContext().startService(stop) != null) {
-                    return;
-                }
-            } catch (RuntimeException ex) {
-                Logger.printException(() -> "Could not queue cast stop", ex);
-            }
-        }
+        lastStoppedStart = lastStart;
         CastPlayback current = playback;
         if (current != null) {
             current.stopCast(true);
@@ -116,120 +140,111 @@ public final class CastAdFreeService extends Service {
 
     @Override
     public int onStartCommand(@Nullable Intent intent, int flags, int startId) {
+        handleCommand(this, intent, startId);
+        return START_NOT_STICKY;
+    }
+
+    /**
+     * Injection point: start command of the remote controls service of the app.
+     *
+     * @return The result of the command, or {@link #NOT_HANDLED} for the original.
+     */
+    public static int onRemoteStartCommand(Service service, @Nullable Intent intent, int startId) {
+        String action = intent == null ? null : intent.getAction();
+        if (!ACTION_START.equals(action) && !ACTION_PLAY.equals(action)
+                && !ACTION_PAUSE.equals(action) && !ACTION_STOP.equals(action)) {
+            return NOT_HANDLED;
+        }
+        handleCommand(service, intent, startId);
+        return START_NOT_STICKY;
+    }
+
+    private static void handleCommand(Service service, @Nullable Intent intent, int startId) {
         try {
-            handleCommand(this, intent, intent == null ? null : intent.getAction(), startId);
+            String action = intent == null ? null : intent.getAction();
+            if (ACTION_START.equals(action)) {
+                startCast(service, intent, startId);
+                return;
+            }
+            CastPlayback current = playback;
+            if (current == null) {
+                // The cast already ended.
+                service.stopSelfResult(startId);
+                return;
+            }
+            current.startId = startId;
+            if (ACTION_PLAY.equals(action) || ACTION_PAUSE.equals(action)) {
+                current.setPaused(ACTION_PAUSE.equals(action));
+            } else {
+                current.stopCast(true);
+            }
         } catch (Exception ex) {
             Logger.printException(() -> "onStartCommand failure", ex);
-            stopFailedCast(this);
-        }
-        return START_NOT_STICKY;
-    }
-
-    /** Injection point. Leave all of the app's own commands to the original service. */
-    @SuppressWarnings("unused")
-    public static int onRemoteStartCommand(Service service, @Nullable Intent intent, int flags, int startId) {
-        @Nullable String action = null;
-        try {
-            action = intent == null ? null : intent.getAction();
-            if (!isCastAction(action)) {
-                return NOT_HANDLED;
+            CastPlayback current = playback;
+            if (current != null) {
+                current.stopCast(false);
             }
-            handleCommand(service, intent, action, startId);
-        } catch (Exception ex) {
-            Logger.printException(() -> "onRemoteStartCommand failure", ex);
-            // Only consume commands we identified as ours.
-            if (action == null) {
-                return NOT_HANDLED;
-            }
-            stopFailedCast(service);
         }
-        return START_NOT_STICKY;
     }
 
-    private static boolean isCastAction(@Nullable String action) {
-        return ACTION_START.equals(action) || ACTION_PLAY.equals(action)
-                || ACTION_PAUSE.equals(action) || ACTION_STOP.equals(action);
-    }
-
-    private static void handleCommand(Service host, @Nullable Intent intent, @Nullable String action, int startId)
-            throws UnknownHostException {
-        @Nullable CastPlayback current = playback;
-        final boolean isStartCommand = ACTION_START.equals(action);
-        if (isStartCommand) {
-            pendingStart = null;
-        }
-        if ((current == null && !isStartCommand) || (current != null && current.host != host)) {
-            // A stale notification action must not take over a stock service.
-            host.stopSelfResult(startId);
-            return;
-        }
-        final boolean newSession = current == null;
-        if (newSession) {
-            current = new CastPlayback(host);
+    private static void startCast(Service service, Intent intent, int startId) throws UnknownHostException {
+        CastPlayback current = playback;
+        if (current == null) {
+            current = new CastPlayback(service);
             playback = current;
+            if (service instanceof RemoteControlsServiceInterface remoteControls) {
+                remoteControls.patch_setNotificationService(null);
+            }
         }
         current.startId = startId;
-        if (newSession && host instanceof RemoteHost remote) {
-            remote.patch_setRemoteService(null);
-        }
-        if (isStartCommand) {
-            current.startCast(intent);
-        } else if (ACTION_PLAY.equals(action) || ACTION_PAUSE.equals(action)) {
-            current.setPaused(ACTION_PAUSE.equals(action));
-        } else {
+        // Always started, as the service must move to the foreground before it can stop.
+        current.startCast(intent);
+        if (intent.getIntExtra(EXTRA_START_NUMBER, 0) <= lastStoppedStart) {
             current.stopCast(true);
         }
     }
 
-    private static void stopFailedCast(Service host) {
-        @Nullable CastPlayback current = playback;
-        if (current != null && current.host == host) {
-            current.stopCast(false);
-        }
-    }
-
-    static void finish(CastPlayback current, boolean stopReceiverApp, boolean destroying) {
-        if (current != playback) {
+    /**
+     * Ends the cast and its service. Does nothing if the cast already ended.
+     *
+     * @param stopReceiverApp If the receiver app is closed, which returns the device to its idle screen.
+     */
+    static void endCast(CastPlayback cast, boolean stopReceiverApp) {
+        if (cast != playback) {
             return;
         }
         playback = null;
-        // A failure in one step must not prevent returning notification control to YouTube.
-        runCleanup("closeCast", () -> current.closeCast(stopReceiverApp));
-        runCleanup("onCastEnded", CastMenuLounge::onCastEnded);
-        if (!destroying) {
-            Service host = current.host;
-            runCleanup("stopForeground", () -> host.stopForeground(STOP_FOREGROUND_REMOVE));
-            runCleanup("stopSelfResult", () -> host.stopSelfResult(current.startId));
-            // YouTube can still be bound to the service after our started lifetime ends.
-            if (host instanceof RemoteHost remote) {
-                runCleanup("patch_setRemoteService", () -> remote.patch_setRemoteService(host));
-            }
+        cast.closeCast(stopReceiverApp);
+        CastMenuLounge.onCastEnded();
+        Service service = cast.service;
+        service.stopForeground(STOP_FOREGROUND_REMOVE);
+        // Keeps the service if a start command of another cast is waiting.
+        service.stopSelfResult(cast.startId);
+        if (service instanceof RemoteControlsServiceInterface remoteControls) {
+            // The app can still be bound to the service.
+            remoteControls.patch_setNotificationService(service);
         }
     }
 
-    private static void runCleanup(String method, Runnable cleanup) {
+    /**
+     * Injection point: start of destroying the remote controls service of the app.
+     */
+    public static void onServiceDestroyed(Service service) {
         try {
-            cleanup.run();
-        } catch (Exception ex) {
-            Logger.printException(() -> method + " failure", ex);
-        }
-    }
-
-    /** Injection point. A regular remote session can also destroy this service. */
-    public static void onRemoteDestroy(Service service) {
-        try {
-            @Nullable CastPlayback current = playback;
-            if (current != null && current.host == service) {
-                finish(current, true, true);
+            CastPlayback current = playback;
+            if (current != null && current.service == service) {
+                playback = null;
+                current.closeCast(true);
+                CastMenuLounge.onCastEnded();
             }
         } catch (Exception ex) {
-            Logger.printException(() -> "onRemoteDestroy failure", ex);
+            Logger.printException(() -> "onServiceDestroyed failure", ex);
         }
     }
 
     @Override
     public void onDestroy() {
-        onRemoteDestroy(this);
+        onServiceDestroyed(this);
         super.onDestroy();
     }
 

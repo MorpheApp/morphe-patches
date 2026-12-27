@@ -66,6 +66,11 @@ final class CastPlayback {
     private static final String MP4_CONTENT_TYPE = "video/mp4";
 
     private static final String NOTIFICATION_CHANNEL = "morphe_cast_ad_free";
+    /**
+     * Notification icon of the Cast library of the app.
+     */
+    private static final int NOTIFICATION_ICON = ResourceUtils.getIdentifier(
+            ResourceType.DRAWABLE, "cast_ic_notification_small_icon");
     private static final int NOTIFICATION_ID = NOTIFICATION_CHANNEL.hashCode();
     private static final int PROGRESS_MAX = 100;
     private static final String CAST_FOLDER = "morphe_cast";
@@ -74,13 +79,6 @@ final class CastPlayback {
      * The stream urls expire after about 6 hours, so no cast lasts longer.
      */
     private static final long MAX_CAST_MILLISECONDS = 6 * 60 * 60 * 1000L;
-
-    final Service host;
-    int startId;
-
-    CastPlayback(Service host) {
-        this.host = host;
-    }
 
     /**
      * The captions the app shows, or empty for none. Kept for the next videos, as the app sends them once.
@@ -94,8 +92,8 @@ final class CastPlayback {
      */
     static void setCaptions(String vssId) {
         captionsVssId = vssId;
-        CastPlayback service = CastAdFreeService.current();
-        @Nullable CastStreams streams = service == null ? null : service.castStreams;
+        CastPlayback playback = CastAdFreeService.current();
+        @Nullable CastStreams streams = playback == null ? null : playback.castStreams;
         if (streams != null) {
             final int trackId = captionsTrackId(streams.captionsIndex(vssId));
             command(connection -> connection.setActiveTextTrack(trackId));
@@ -110,12 +108,20 @@ final class CastPlayback {
      * Sends a command to the running cast, if any.
      */
     static void command(Command command) {
-        CastPlayback service = CastAdFreeService.current();
-        if (service != null) {
-            service.sendCommand(command);
+        CastPlayback playback = CastAdFreeService.current();
+        if (playback != null) {
+            playback.sendCommand(command);
         }
     }
 
+    /**
+     * The service that keeps the cast running.
+     */
+    final Service service;
+    /**
+     * Id of the last start command of the service.
+     */
+    int startId;
     @Nullable
     private volatile Thread worker;
     @Nullable
@@ -139,9 +145,13 @@ final class CastPlayback {
     private volatile boolean paused;
     private int lastProgress = -1;
 
+    CastPlayback(Service service) {
+        this.service = service;
+    }
+
     void startCast(Intent intent) throws UnknownHostException {
         String videoId = intent.getStringExtra(EXTRA_VIDEO_ID);
-        InetAddress deviceAddress = InetAddress.getByAddress(intent.getByteArrayExtra(EXTRA_DEVICE_ADDRESS));
+        InetAddress host = InetAddress.getByAddress(intent.getByteArrayExtra(EXTRA_DEVICE_ADDRESS));
         final int port = intent.getIntExtra(EXTRA_DEVICE_PORT, 0);
         final double startSeconds = intent.getDoubleExtra(EXTRA_START_SECONDS, 0);
 
@@ -150,7 +160,7 @@ final class CastPlayback {
         CastConnection current = connection;
         Thread currentWorker = worker;
         if (current != null && currentWorker != null && currentWorker.isAlive() && !current.isClosed()
-                && deviceAddress.equals(castHost) && port == castPort) {
+                && host.equals(castHost) && port == castPort) {
             Logger.printDebug(() -> "Casting " + videoId + " on the running receiver");
             nextVideo.set(new Video(videoId, startSeconds));
             current.stopReading();
@@ -160,20 +170,20 @@ final class CastPlayback {
         // A new cast replaces the previous one.
         closeCast(true);
         deviceName = intent.getStringExtra(EXTRA_DEVICE_NAME);
-        castHost = deviceAddress;
+        castHost = host;
         castPort = port;
 
         Notification notification = buildProgressNotification(0);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            host.startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
+            service.startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
         } else {
-            host.startForeground(NOTIFICATION_ID, notification);
+            service.startForeground(NOTIFICATION_ID, notification);
         }
 
-        locks = new StreamingLocks(host, LOCK_TAG);
+        locks = new StreamingLocks(service, LOCK_TAG);
         locks.acquire(MAX_CAST_MILLISECONDS);
 
-        Thread thread = new Thread(() -> runCast(new Video(videoId, startSeconds), deviceAddress, port), "Morphe cast");
+        Thread thread = new Thread(() -> runCast(new Video(videoId, startSeconds), host, port), "Morphe cast");
         worker = thread;
         thread.start();
     }
@@ -253,10 +263,10 @@ final class CastPlayback {
         } catch (Exception ex) {
             Logger.printException(() -> "runCast failure", ex);
         } finally {
-            Thread finished = Thread.currentThread();
+            Thread thread = Thread.currentThread();
             Utils.runOnMainThread(() -> {
-                // A newer video may have replaced this worker before the main thread ran.
-                if (worker == finished) {
+                // The cast can be replaced before the main thread runs this.
+                if (worker == thread) {
                     stopCast(false);
                 }
             });
@@ -293,11 +303,12 @@ final class CastPlayback {
                 streams.dashManifest(maxHeight, Settings.CAST_AD_FREE_CODECS.get()).getBytes(StandardCharsets.UTF_8),
                 DASH_CONTENT_TYPE));
 
-        CastMediaSession session = new CastMediaSession(host, streams.title, createControls());
+        CastMediaSession session = new CastMediaSession(service, streams.title, createControls());
         session.setVolume(castConnection.getVolumeLevel());
         CastMediaSession previousSession;
         synchronized (this) {
             if (worker != Thread.currentThread()) {
+                // Stopped or replaced.
                 session.release();
                 return null;
             }
@@ -337,7 +348,7 @@ final class CastPlayback {
                 File file;
                 try {
                     file = CastMediaFile.create(streams, videoStream, audio,
-                            new File(host.getCacheDir(), CAST_FOLDER), this::showProgress,
+                            new File(service.getCacheDir(), CAST_FOLDER), this::showProgress,
                             () -> nextVideo.get() != null);
                 } catch (CastMediaFile.CancelledException ex) {
                     return null;
@@ -456,7 +467,7 @@ final class CastPlayback {
      * @param stopReceiverApp If the receiver app is closed, which returns the device to its idle screen.
      */
     void stopCast(boolean stopReceiverApp) {
-        CastAdFreeService.finish(this, stopReceiverApp, false);
+        CastAdFreeService.endCast(this, stopReceiverApp);
     }
 
     void closeCast(boolean stopReceiverApp) {
@@ -512,7 +523,7 @@ final class CastPlayback {
         paused = false;
         lastProgress = -1;
 
-        File folder = new File(host.getCacheDir(), CAST_FOLDER);
+        File folder = new File(service.getCacheDir(), CAST_FOLDER);
         Utils.runOnBackgroundThread(() -> CastMediaFile.deleteFiles(folder));
     }
 
@@ -543,6 +554,7 @@ final class CastPlayback {
     @SuppressLint("NotificationPermission")
     private void showPlaybackNotification(String title) {
         if (worker != Thread.currentThread()) {
+            // Stopped or replaced, and the notification is already removed.
             return;
         }
         Notification.Builder builder = createBuilder()
@@ -564,22 +576,21 @@ final class CastPlayback {
 
     private Notification.Builder createBuilder() {
         createChannel();
-        return new Notification.Builder(host, NOTIFICATION_CHANNEL)
-                .setSmallIcon(ResourceUtils.getIdentifierOrThrow(
-                        ResourceType.DRAWABLE, "cast_ic_notification_small_icon"))
+        return new Notification.Builder(service, NOTIFICATION_CHANNEL)
+                .setSmallIcon(NOTIFICATION_ICON)
                 .setOngoing(true)
                 .setOnlyAlertOnce(true);
     }
 
     private Notification.Action createAction(String action, String title) {
-        PendingIntent intent = PendingIntent.getService(host, action.hashCode(),
-                new Intent(host, host.getClass()).setAction(action),
+        PendingIntent intent = PendingIntent.getService(service, action.hashCode(),
+                new Intent(service, service.getClass()).setAction(action),
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         return new Notification.Action.Builder(null, title, intent).build();
     }
 
     private NotificationManager getManager() {
-        return host.getSystemService(NotificationManager.class);
+        return service.getSystemService(NotificationManager.class);
     }
 
     private void createChannel() {

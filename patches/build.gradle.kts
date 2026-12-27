@@ -120,15 +120,13 @@ tasks {
         useJUnitPlatform()
         dependsOn(":extensions:youtube:generateReleaseProto", ":extensions:youtube:compileReleaseJavaWithJavac")
         jamApk.orNull?.let { systemProperty("jamApk", it) }
-        listOf("captionsApk", "castingApk").forEach { property ->
-            providers.gradleProperty(property).orNull?.let {
-                val apk = rootProject.file(it)
-                systemProperty(property, apk.absolutePath)
-                maxHeapSize = "4g"
-                maxParallelForks = 1
-                forkEvery = 1
-                inputs.file(apk).withPathSensitivity(PathSensitivity.NONE)
-            }
+        providers.gradleProperty("captionsApk").orNull?.let {
+            val apk = rootProject.file(it)
+            systemProperty("captionsApk", apk.absolutePath)
+            maxHeapSize = "4g"
+            maxParallelForks = 1
+            forkEvery = 1
+            inputs.file(apk).withPathSensitivity(PathSensitivity.NONE)
         }
         crossfadeApks.orNull?.let {
             systemProperty("crossfadeApks", it)
