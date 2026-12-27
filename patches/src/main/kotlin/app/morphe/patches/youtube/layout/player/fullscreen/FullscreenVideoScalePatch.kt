@@ -76,7 +76,7 @@ internal fun hookWatchPlayerViewLayout(extensionClass: String) {
 val fullscreenVideoScalePatch = patch(
     name = "Fullscreen video scale",
     description = "Adds options to stretch or zoom videos to fill the screen in fullscreen mode, " +
-            "or to align videos vertically by hand or automatically to avoid display cutouts.",
+            "or to align videos to the top or bottom of the screen or away from the camera cutout.",
 ) {
     dependsOn(
         sharedExtensionPatch,

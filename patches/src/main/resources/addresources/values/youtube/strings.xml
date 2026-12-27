@@ -2187,10 +2187,10 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <string name="morphe_fullscreen_video_alignment_entry_top">Top</string>
     <string name="morphe_fullscreen_video_alignment_entry_center">Center</string>
     <string name="morphe_fullscreen_video_alignment_entry_bottom">Bottom</string>
-    <string name="morphe_fullscreen_video_alignment_entry_automatic">Automatic</string>
-    <string name="morphe_fullscreen_video_alignment_offset_title">Optional 16:9 offset (0 = Automatic)</string>
-    <string name="morphe_fullscreen_video_alignment_offset_summary">Leave at 0 unless the camera still covers the picture. If Android reports no cutout, you can enter the shift in pixels for a 16:9 video. Other ratios adjust automatically. Use a negative value to reverse direction.</string>
-    <string name="morphe_fullscreen_video_alignment_no_cutout">If the camera covers the picture, try the optional 16:9 offset in Video → Picture.</string>
+    <string name="morphe_fullscreen_video_alignment_entry_automatic">Automatic (avoid camera)</string>
+    <string name="morphe_fullscreen_video_alignment_offset_title">Optional 16:9 offset</string>
+    <string name="morphe_fullscreen_video_alignment_offset_summary">Leave at 0 unless the camera still covers the video. Moves 16:9 videos by this many pixels in landscape, and videos with other aspect ratios to match. Use a negative number to move them the other way. Has no effect on screens where Android reports the camera cutout</string>
+    <string name="morphe_fullscreen_video_alignment_offset_hint">If the camera covers the video, change \'Optional 16:9 offset\' in Video → Picture</string>
     <string name="morphe_fullscreen_video_alignment_button_title">Show video alignment button</string>
     <string name="morphe_fullscreen_video_alignment_button_summary">Tap to cycle Top, Center, Bottom, and Automatic in fullscreen</string>
     <string name="morphe_fullscreen_video_scale_title">Fullscreen video scale</string>

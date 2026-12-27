@@ -9,123 +9,138 @@ package app.morphe.extension.youtube.patches;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
-import android.graphics.Rect;
 import android.view.Surface;
 
 import org.junit.Test;
 
 import java.util.List;
 
+import app.morphe.extension.youtube.patches.CutoutAlignment.MeasuredCamera;
+import app.morphe.extension.youtube.patches.captions.CaptionViewportPolicy;
+import app.morphe.extension.youtube.patches.captions.CaptionViewportPolicy.Bounds;
+
 public class CutoutAlignmentTest {
-    @Test
-    public void onlyNativeFold8UltraLandscapeUsesMeasuredBounds() {
-        assertTrue(CutoutAlignment.hasFoldCamera("samsung", "SM-F976B", 0, 2504, 2256, Surface.ROTATION_90));
-        assertTrue(CutoutAlignment.hasFoldCamera("Samsung", "SM-F976U1", 0, 2504, 2256, Surface.ROTATION_270));
-        assertFalse(CutoutAlignment.hasFoldCamera("samsung", "SM-F971U", 0, 2504, 2256, Surface.ROTATION_90));
-        assertFalse(CutoutAlignment.hasFoldCamera("other", "SM-F976B", 0, 2504, 2256, Surface.ROTATION_90));
-        assertFalse(CutoutAlignment.hasFoldCamera("samsung", "SM-F976B", 1, 2504, 2256, Surface.ROTATION_90));
-        assertFalse(CutoutAlignment.hasFoldCamera("samsung", "SM-F976B", 0, 2520, 1080, Surface.ROTATION_90));
-        assertFalse(CutoutAlignment.hasFoldCamera("samsung", "SM-F976B", 0, 2256, 2504, Surface.ROTATION_0));
+    private static final float WIDESCREEN = 16 / 9f;
+
+    // Inner display of the Galaxy Z Fold8 Ultra in landscape.
+    private static final int FOLD_WIDTH = 2504;
+    private static final int FOLD_HEIGHT = 2256;
+    private static final int FOLD_MARGIN = 18;
+
+    private static float foldOffset(int rotation, double aspectRatio, float space) {
+        MeasuredCamera camera = MeasuredCamera.find("SM-F976B");
+        assertNotNull(camera);
+        return CutoutAlignment.getOffset(CaptionViewportPolicy.fit(FOLD_WIDTH, FOLD_HEIGHT, aspectRatio),
+                space, List.of(camera.getBounds(rotation)), FOLD_MARGIN);
+    }
+
+    private static float customOffset(int offset, int rotation, double aspectRatio, float space) {
+        return CutoutAlignment.getCustomOffset(offset, rotation, FOLD_WIDTH, FOLD_HEIGHT,
+                CaptionViewportPolicy.fit(FOLD_WIDTH, FOLD_HEIGHT, aspectRatio), space);
+    }
+
+    /**
+     * Video from 100 to 700 in a window with 100 pixels of space above and below it.
+     */
+    private static float offset(Bounds... cutouts) {
+        return CutoutAlignment.getOffset(new Bounds(50, 100, 950, 700), 100, List.of(cutouts), 0);
     }
 
     @Test
-    public void foldAddsMarginToActualOverlapInBothRotations() {
-        assertEquals(185, CutoutAlignment.foldOffset(Surface.ROTATION_90, 0, 424, 2504, 1832, 424), 0);
-        assertEquals(-185, CutoutAlignment.foldOffset(Surface.ROTATION_270, 0, 424, 2504, 1832, 424), 0);
-        assertEquals(107, CutoutAlignment.foldOffset(Surface.ROTATION_90, 0, 502, 2504, 1754, 502), 0);
-        assertEquals(-107, CutoutAlignment.foldOffset(Surface.ROTATION_270, 0, 502, 2504, 1754, 502), 0);
+    public void measuredCameraIsOnlyUsedForTheWholeDisplay() {
+        assertNull(MeasuredCamera.find("SM-F971U"));
+
+        MeasuredCamera camera = MeasuredCamera.find("SM-F976U1");
+        assertNotNull(camera);
+        assertTrue(camera.isDisplaySize(FOLD_WIDTH, FOLD_HEIGHT));
+        assertTrue(camera.isDisplaySize(FOLD_HEIGHT, FOLD_WIDTH));
+        // Cover display and a window in split screen.
+        assertFalse(camera.isDisplaySize(2520, 1080));
+        assertFalse(camera.isDisplaySize(FOLD_WIDTH / 2, FOLD_HEIGHT));
     }
 
     @Test
-    public void foldLeavesClearPicturesCenteredEvenInsideMargin() {
-        assertEquals(0, CutoutAlignment.foldOffset(Surface.ROTATION_90, 0, 591, 2504, 1665, 591), 0);
-        assertEquals(0, CutoutAlignment.foldOffset(Surface.ROTATION_270, 0, 600, 2504, 1656, 600), 0);
-        assertEquals(0, CutoutAlignment.foldOffset(Surface.ROTATION_90, 104, 424, 2400, 1832, 424), 0);
-        assertEquals(0, CutoutAlignment.foldOffset(Surface.ROTATION_270, 104, 424, 2400, 1832, 424), 0);
+    public void measuredCameraFollowsTheRotation() {
+        MeasuredCamera camera = MeasuredCamera.find("SM-F976B");
+        assertNotNull(camera);
+        assertEquals(new Bounds(1665, 22, 1747, 104), camera.getBounds(Surface.ROTATION_0));
+        assertEquals(new Bounds(22, 509, 104, 591), camera.getBounds(Surface.ROTATION_90));
+        assertEquals(new Bounds(509, 2400, 591, 2482), camera.getBounds(Surface.ROTATION_180));
+        assertEquals(new Bounds(2400, 1665, 2482, 1747), camera.getBounds(Surface.ROTATION_270));
     }
 
     @Test
-    public void foldLimitsMarginAndNeverCrops() {
-        assertEquals(170, CutoutAlignment.foldOffset(Surface.ROTATION_90, 0, 424, 2504, 1832, 170), 0);
-        assertEquals(0, CutoutAlignment.foldOffset(Surface.ROTATION_90, 0, 424, 2504, 1832, 166), 0);
+    public void videoMovesAwayFromTheMeasuredCamera() {
+        assertEquals(185, foldOffset(Surface.ROTATION_90, WIDESCREEN, 423), 0.5);
+        assertEquals(-185, foldOffset(Surface.ROTATION_270, WIDESCREEN, 423), 0.5);
+        assertEquals(107, foldOffset(Surface.ROTATION_90, 2, 502), 0);
+        // The camera is above the video, but closer than the margin.
+        assertEquals(0, foldOffset(Surface.ROTATION_90, 2.4, 606), 0);
+        // The space limits only the margin.
+        assertEquals(170, foldOffset(Surface.ROTATION_90, WIDESCREEN, 170), 0);
+        assertEquals(0, foldOffset(Surface.ROTATION_90, WIDESCREEN, 166), 0);
     }
 
     @Test
-    public void fallbackFollowsTheFoldThroughAHalfTurn() {
-        assertEquals(185, CutoutAlignment.fallback(185, Surface.ROTATION_90, 2504, 2256, 424, 1832, 424), 0);
-        assertEquals(-185, CutoutAlignment.fallback(185, Surface.ROTATION_270, 2504, 2256, 424, 1832, 424), 0);
-        assertEquals(185, CutoutAlignment.fallback(-185, Surface.ROTATION_270, 2504, 2256, 424, 1832, 424), 0);
+    public void customOffsetFollowsTheRotation() {
+        assertEquals(185, customOffset(185, Surface.ROTATION_90, WIDESCREEN, 423), 0.01);
+        assertEquals(-185, customOffset(185, Surface.ROTATION_270, WIDESCREEN, 423), 0.01);
+        assertEquals(-185, customOffset(-185, Surface.ROTATION_90, WIDESCREEN, 423), 0.01);
+        assertEquals(185, customOffset(-185, Surface.ROTATION_270, WIDESCREEN, 423), 0.01);
+        // Tablets where landscape is the natural orientation.
+        assertEquals(185, customOffset(185, Surface.ROTATION_0, WIDESCREEN, 423), 0.01);
+        assertEquals(-185, customOffset(185, Surface.ROTATION_180, WIDESCREEN, 423), 0.01);
     }
 
     @Test
-    public void fallbackSupportsNaturalLandscapeAndClampsToAvailableSpace() {
-        assertEquals(40, CutoutAlignment.fallback(185, Surface.ROTATION_0, 1200, 800, 63, 737, 40), 0);
-        assertEquals(-40, CutoutAlignment.fallback(185, Surface.ROTATION_180, 1200, 800, 63, 737, 40), 0);
-        assertEquals(40, CutoutAlignment.fallback(Integer.MIN_VALUE, Surface.ROTATION_180, 1200, 800, 63, 737, 40), 0);
+    public void customOffsetIsForWidescreenVideosInLandscape() {
+        // The bars of wider videos already clear a part or all of the offset.
+        assertEquals(106.75, customOffset(185, Surface.ROTATION_90, 2, 502), 0.01);
+        assertEquals(-106.75, customOffset(185, Surface.ROTATION_270, 2, 502), 0.01);
+        assertEquals(0, customOffset(185, Surface.ROTATION_90, 2.5, 627), 0);
+        // The smaller bars of a 16:10 video need a larger distance.
+        assertEquals(263.25, customOffset(185, Surface.ROTATION_90, 1.6, 345), 0.01);
+
+        assertEquals(100, customOffset(185, Surface.ROTATION_90, WIDESCREEN, 100), 0);
+        assertEquals(-100, customOffset(Integer.MIN_VALUE, Surface.ROTATION_90, WIDESCREEN, 100), 0);
+
+        assertEquals(0, CutoutAlignment.getCustomOffset(185, Surface.ROTATION_0, 1080, 1920,
+                CaptionViewportPolicy.fit(1080, 1920, WIDESCREEN), 656), 0);
     }
 
     @Test
-    public void fallbackLeavesPortraitAndZeroOffsetCentered() {
-        assertEquals(0, CutoutAlignment.fallback(185, Surface.ROTATION_0, 800, 1200, 375, 825, 100), 0);
-        assertEquals(0, CutoutAlignment.fallback(0, Surface.ROTATION_90, 1200, 800, 63, 737, 100), 0);
-        assertEquals(0, CutoutAlignment.fallback(185, Surface.ROTATION_90, 1200, 800, 63, 737, 0), 0);
+    public void videoMovesTheSmallestDistance() {
+        assertEquals(24, offset(new Bounds(0, 80, 86, 124)), 0);
+        assertEquals(-24, offset(new Bounds(914, 676, 1000, 720)), 0);
+        assertEquals(100, offset(new Bounds(0, 150, 86, 200)), 0);
     }
 
     @Test
-    public void calibrationSubtractsExtraLetterboxingAndStopsAtCenter() {
-        assertEquals(107, CutoutAlignment.fallback(185, Surface.ROTATION_90, 2504, 2256, 502, 1754, 502), 0);
-        assertEquals(-107, CutoutAlignment.fallback(185, Surface.ROTATION_270, 2504, 2256, 502, 1754, 502), 0);
-        assertEquals(3, CutoutAlignment.fallback(185, Surface.ROTATION_90, 2504, 2256, 606, 1650, 606), 0);
-        assertEquals(0, CutoutAlignment.fallback(185, Surface.ROTATION_90, 2504, 2256, 627, 1629, 627), 0);
-        assertEquals(0, CutoutAlignment.fallback(-185, Surface.ROTATION_90, 2504, 2256, 627, 1629, 627), 0);
-    }
-
-    @Test
-    public void calibrationUsesTheCameraSideAndAvailableRoom() {
-        assertEquals(-109, CutoutAlignment.fallback(-185, Surface.ROTATION_90, 2504, 2256, 502, 1756, 500), 0);
-        assertEquals(209, CutoutAlignment.fallback(185, Surface.ROTATION_90, 2504, 2256, 400, 1856, 400), 0);
-        assertEquals(100, CutoutAlignment.fallback(185, Surface.ROTATION_90, 2504, 2256, 100, 2156, 100), 0);
-        assertEquals(0, CutoutAlignment.fallback(0, Surface.ROTATION_90, 2504, 2256, 100, 2156, 100), 0);
-    }
-
-    private static Rect cutout(int left, int top, int right, int bottom) {
-        Rect rect = new Rect();
-        rect.left = left;
-        rect.top = top;
-        rect.right = right;
-        rect.bottom = bottom;
-        return rect;
-    }
-
-    private static float offset(Rect... cutouts) {
-        return CutoutAlignment.offset(0, 100, 1000, 700, 100, List.of(cutouts));
-    }
-
-    @Test
-    public void halfTurnReversesOnlyTheOverlap() {
-        assertEquals(24, offset(cutout(0, 80, 36, 124)), 0);
-        assertEquals(-24, offset(cutout(964, 676, 1000, 720)), 0);
+    public void videoStaysCenteredIfItIsClear() {
         assertEquals(0, offset(), 0);
+        // Above and next to the video.
+        assertEquals(0, offset(new Bounds(480, 0, 520, 100)), 0);
+        assertEquals(0, offset(new Bounds(0, 95, 50, 120)), 0);
     }
 
     @Test
-    public void ignoresLetterboxAndPillarbox() {
-        assertEquals(0, offset(cutout(480, 0, 520, 100)), 0);
-        assertEquals(0, CutoutAlignment.offset(50, 100, 950, 700, 100,
-                List.of(cutout(0, 95, 50, 120))), 0);
+    public void videoStaysCenteredIfThereIsNotEnoughSpace() {
+        assertEquals(0, offset(new Bounds(0, 150, 86, 201)), 0);
+        assertEquals(0, offset(new Bounds(0, 380, 86, 420)), 0);
+        assertEquals(0, offset(new Bounds(0, 0, 86, 800)), 0);
     }
 
     @Test
-    public void staysCenteredWhenNeitherDirectionFits() {
-        assertEquals(0, offset(cutout(0, 380, 40, 420)), 0);
-        assertEquals(0, offset(cutout(0, 80, 40, 120), cutout(960, 710, 1000, 740)), 0);
-    }
-
-    @Test
-    public void clearsAllCutoutsWithoutExceedingAvailableSpace() {
-        assertEquals(100, offset(cutout(0, 150, 40, 200), cutout(470, 0, 530, 130)), 0);
-        assertEquals(0, offset(cutout(0, 150, 40, 201)), 0);
+    public void videoMovesClearOfAllCutouts() {
+        assertEquals(100, offset(new Bounds(0, 150, 86, 200), new Bounds(470, 0, 530, 130)), 0);
+        // Moving down from the first cutout moves the video onto the second one, in either order.
+        Bounds first = new Bounds(0, 80, 86, 120);
+        Bounds second = new Bounds(914, 710, 1000, 740);
+        assertEquals(0, offset(first, second), 0);
+        assertEquals(0, offset(second, first), 0);
     }
 }

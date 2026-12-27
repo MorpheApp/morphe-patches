@@ -7,13 +7,10 @@
 
 package app.morphe.extension.youtube.patches;
 
-import static app.morphe.extension.shared.StringRef.str;
-
 import android.app.Activity;
 import android.graphics.Rect;
 import android.os.Build;
 import android.util.DisplayMetrics;
-import android.view.Display;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
@@ -46,7 +43,7 @@ import app.morphe.extension.youtube.shared.ShortsPlayerState;
  * <p>
  * Stretch fills the screen for any source aspect ratio by distorting.
  * Zoom covers the screen uniformly (crops). Default leaves YouTube letterboxing,
- * which the vertical alignment can move to the top or bottom of the window.
+ * which the vertical alignment can move to the top or bottom of the window, or away from the camera.
  */
 @SuppressWarnings("unused")
 public class FullscreenVideoScalePatch {
@@ -79,6 +76,9 @@ public class FullscreenVideoScalePatch {
         TOP("morphe_fullscreen_video_alignment_top", -1),
         CENTER("morphe_fullscreen_video_alignment_center", 0),
         BOTTOM("morphe_fullscreen_video_alignment_bottom", 1),
+        /**
+         * In the center, or as close to it as possible if the camera covers the video there.
+         */
         AUTOMATIC("morphe_fullscreen_video_alignment_automatic", 0);
 
         public final String iconBaseName;
@@ -121,8 +121,6 @@ public class FullscreenVideoScalePatch {
             return List.of(Settings.FULLSCREEN_VIDEO_SCALE, Settings.FULLSCREEN_VIDEO_ALIGNMENT);
         }
     }
-
-    private static final FullscreenCutouts cutouts = new FullscreenCutouts();
 
     /**
      * Matches YouTube's hardcoded PlayerView aspect ({@code 1.777f}).
@@ -245,8 +243,8 @@ public class FullscreenVideoScalePatch {
             // Scale the player view itself so the SurfaceView hardware layer follows
             // the parent transform. Scaling only the SurfaceView is ignored on some OEMs.
             disableClipping(target);
-            attachPreDraw(target);
             mapContentToDisplay(target);
+            attachPreDraw(target);
         } catch (Exception ex) {
             Logger.printException(() -> "applyScale failure", ex);
         }
@@ -308,18 +306,33 @@ public class FullscreenVideoScalePatch {
                     videoBounds.left + content.right(), videoBounds.top + content.bottom());
         }
 
-        VideoScaleMode mode = Settings.FULLSCREEN_VIDEO_SCALE.get();
+        VideoScaleMode scaleMode = Settings.FULLSCREEN_VIDEO_SCALE.get();
         VideoVerticalAlignment alignment = Settings.FULLSCREEN_VIDEO_ALIGNMENT.get();
-        if (mode != VideoScaleMode.DEFAULT || alignment != VideoVerticalAlignment.AUTOMATIC) {
-            cutouts.stop();
+        final boolean automaticAlignment = scaleMode == VideoScaleMode.DEFAULT
+                && alignment == VideoVerticalAlignment.AUTOMATIC;
+        if (!automaticAlignment) {
+            FullscreenCutouts.stop();
         }
-        switch (mode) {
+        switch (scaleMode) {
             case DEFAULT -> {
                 translationX = 0;
                 final float space = getAlignmentSpace(view, videoBounds, centerY, displayH, videoAR, scaleY);
-                translationY = alignment == VideoVerticalAlignment.AUTOMATIC
-                        ? getCutoutOffset(view, content, centerX, centerY, scaleY, space)
-                        : alignment.direction * space;
+                if (automaticAlignment && content != null) {
+                    // Without the zoom, so the video does not jump back to the center while zooming in
+                    // when there is not enough space left to clear the camera. The app zooms by making
+                    // the video view larger than the player view.
+                    final float zoom = Math.max(1, (content.right() - content.left()) / viewW);
+                    final float halfWidth = (content.right() - content.left()) / zoom / 2;
+                    final float halfHeight = (content.bottom() - content.top()) / zoom / 2;
+                    final float videoX = centerX + (content.left() + content.right() - viewW) / 2;
+                    final float videoY = centerY + (content.top() + content.bottom() - viewH) / 2;
+                    final float offset = FullscreenCutouts.getOffset(view, new CaptionViewportPolicy.Bounds(
+                            videoX - halfWidth, videoY - halfHeight,
+                            videoX + halfWidth, videoY + halfHeight), displayW, displayH);
+                    translationY = Math.max(-space, Math.min(space, offset));
+                } else {
+                    translationY = alignment.direction * space;
+                }
             }
             case STRETCH -> {
                 scaleX *= displayW / contentW;
@@ -333,38 +346,6 @@ public class FullscreenVideoScalePatch {
         }
 
         applyTransform(view, viewW, viewH, scaleX, scaleY, translationX, translationY, content);
-    }
-
-    private static float getCutoutOffset(View view, @Nullable CaptionViewportPolicy.Bounds content,
-                                         float centerX, float centerY, float scale, float space) {
-        Display display = view.getDisplay();
-        if (content == null || space <= 0 || display == null) {
-            return 0;
-        }
-        View root = view.getRootView();
-        final int rotation = display.getRotation();
-        List<Rect> bounds = cutouts.get(root, display, rotation);
-        // Map the same fitted rectangle used by captions, before applying any translation.
-        final float x = centerX - view.getWidth() * scale / 2f;
-        final float y = centerY - view.getHeight() * scale / 2f;
-        final float left = x + content.left() * scale;
-        final float top = y + content.top() * scale;
-        final float right = x + content.right() * scale;
-        final float bottom = y + content.bottom() * scale;
-        if (bounds.isEmpty()) {
-            final int pixels = Settings.FULLSCREEN_VIDEO_ALIGNMENT_OFFSET.get();
-            if (pixels == 0 && CutoutAlignment.hasFoldCamera(Build.MANUFACTURER, Build.MODEL,
-                    display.getDisplayId(), root.getWidth(), root.getHeight(), rotation)) {
-                return CutoutAlignment.foldOffset(rotation, left, top, right, bottom, space);
-            }
-            if (pixels == 0 && root.getWidth() > root.getHeight()
-                    && !Settings.FULLSCREEN_VIDEO_ALIGNMENT_HINT_SHOWN.get()) {
-                Settings.FULLSCREEN_VIDEO_ALIGNMENT_HINT_SHOWN.save(true);
-                Utils.showToastLong(str("morphe_fullscreen_video_alignment_no_cutout"));
-            }
-            return CutoutAlignment.fallback(pixels, rotation, root.getWidth(), root.getHeight(), top, bottom, space);
-        }
-        return CutoutAlignment.offset(left, top, right, bottom, space, bounds);
     }
 
     /**
@@ -536,6 +517,7 @@ public class FullscreenVideoScalePatch {
         resetViewTransform(scaledViewRef.get());
         scaledViewRef = new WeakReference<>(null);
         restoreClipping();
+        FullscreenCutouts.stop();
     }
 
     private static void resetViewTransform(@Nullable View view) {
@@ -605,7 +587,6 @@ public class FullscreenVideoScalePatch {
     }
 
     private static void detachPreDraw() {
-        cutouts.stop();
         if (!preDrawAttached) {
             return;
         }
