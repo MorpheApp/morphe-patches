@@ -10,6 +10,7 @@ package app.morphe.extension.music.patches.lyrics.requests;
 import androidx.annotation.Nullable;
 
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.IOException;
@@ -89,38 +90,30 @@ public final class DeezerProvider extends ScoredSongProvider {
     /**
      * Trades the arl cookie for the short-lived bearer token that the GraphQL API wants.
      */
-    @Nullable
-    private static synchronized String getJwt(String arl) {
+    private static synchronized String getJwt(String arl) throws IOException, JSONException {
         final long now = System.currentTimeMillis();
         if (arl.equals(cachedArl) && cachedJwt != null && now < jwtExpiryMs) {
             return cachedJwt;
         }
-        try {
-            Map<String, String> headers = new HashMap<>();
-            headers.put("Cookie", "arl=" + arl);
-            headers.put("Accept", "*/*");
+        Map<String, String> headers = new HashMap<>();
+        headers.put("Cookie", "arl=" + arl);
+        headers.put("Accept", "*/*");
 
-            HttpURLConnection connection = LyricsRequests.postJson(AUTH_URL, "", headers);
-            try {
-                if (LyricsRequests.hasFailed("Deezer", connection)) {
-                    return null;
-                }
-                // The answer is sent as text/plain even though it is JSON.
-                JSONObject response = new JSONObject(Requester.parseString(connection));
-                String jwt = JsonUtils.findString(response, "jwt");
-                if (jwt == null) {
-                    return null;
-                }
-                cachedArl = arl;
-                cachedJwt = jwt;
-                jwtExpiryMs = now + JWT_TTL_MS;
-                return jwt;
-            } finally {
-                connection.disconnect();
+        HttpURLConnection connection = LyricsRequests.postJson(AUTH_URL, "", headers);
+        try {
+            LyricsRequests.requireSuccess("Deezer", connection);
+            // The answer is sent as text/plain even though it is JSON.
+            JSONObject response = new JSONObject(Requester.parseString(connection));
+            String jwt = JsonUtils.findString(response, "jwt");
+            if (jwt == null) {
+                throw new IOException("Deezer sent no token");
             }
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "Could not get Deezer JWT", ex);
-            return null;
+            cachedArl = arl;
+            cachedJwt = jwt;
+            jwtExpiryMs = now + JWT_TTL_MS;
+            return jwt;
+        } finally {
+            connection.disconnect();
         }
     }
 
@@ -217,9 +210,6 @@ public final class DeezerProvider extends ScoredSongProvider {
         LyricsRequests.throttle(lastRequestTime, REQUEST_THROTTLE_MS);
 
         String jwt = getJwt(arl);
-        if (jwt == null) {
-            return null;
-        }
 
         Map<String, String> headers = new HashMap<>();
         headers.put("Authorization", "Bearer " + jwt);
@@ -230,15 +220,14 @@ public final class DeezerProvider extends ScoredSongProvider {
             final int httpCode = connection.getResponseCode();
             if (httpCode == 401 || httpCode == 403) {
                 dropJwt();
-                return retryOnExpiry ? postPipe(body, arl, false) : null;
+                if (retryOnExpiry) {
+                    return postPipe(body, arl, false);
+                }
             }
             if (LyricsRequests.hasFailed("Deezer", connection)) {
                 return null;
             }
             return Requester.parseJSONObject(connection);
-        } catch (IOException ex) {
-            Logger.printDebug(() -> "Could not postPipe", ex);
-            return null;
         } finally {
             connection.disconnect();
         }
@@ -332,10 +321,8 @@ public final class DeezerProvider extends ScoredSongProvider {
             return Collections.emptyList();
         }
 
-        String jwt = getJwt(arl);
-        if (jwt == null) {
-            return Collections.emptyList();
-        }
+        // Without a token there is no use in searching.
+        getJwt(arl);
 
         JSONArray searchResults = searchTracks(track);
         if (searchResults == null || searchResults.length() == 0) {
@@ -343,7 +330,7 @@ public final class DeezerProvider extends ScoredSongProvider {
         }
 
         List<JSONObject> sorted = sortCandidates(searchResults, track);
-        return LyricsRequests.fetchCandidates(name(), sorted, item -> {
+        return LyricsRequests.fetchCandidatesOrThrow(name(), sorted, item -> {
             final long trackId = item.optLong("id", -1);
             Lyrics lyrics = trackId <= 0 ? null : fetchLyricsByTrackId(trackId, arl);
             if (lyrics == null) {
@@ -368,22 +355,13 @@ public final class DeezerProvider extends ScoredSongProvider {
                 + "&limit=10"
                 + "&output=json";
 
-        HttpURLConnection connection;
+        HttpURLConnection connection = LyricsRequests.openConnection(url, Map.of("Accept", "application/json"));
         try {
-            connection = LyricsRequests.openConnection(url, Map.of("Accept", "application/json"));
-        } catch (IOException ex) {
-            Logger.printDebug(() -> "Could not open Deezer search connection", ex);
-            return null;
-        }
-
-        try {
-            final int httpCode = connection.getResponseCode();
-            if (httpCode != Requester.HTTP_STATUS_CODE_SUCCESS) return null;
+            if (LyricsRequests.hasFailed(name(), connection)) {
+                return null;
+            }
             JSONObject response = Requester.parseJSONObject(connection);
             return response.optJSONArray("data");
-        } catch (IOException ex) {
-            Logger.printDebug(() -> "Could not parse Deezer search response", ex);
-            return null;
         } finally {
             connection.disconnect();
         }

@@ -728,7 +728,7 @@ public final class PetitLyricsProvider implements LyricsProvider {
 
     @Nullable
     @Override
-    public FetchResult fetch(TrackInfo track) {
+    public FetchResult fetch(TrackInfo track) throws Exception {
         Stash stash = new Stash();
 
         collectTier(track, TIER_WORD_SYNC, stash);
@@ -760,6 +760,9 @@ public final class PetitLyricsProvider implements LyricsProvider {
         if (result != null) {
             return FetchResult.of(result, stash.sourceTitle, stash.sourceArtist, stash.sourceDurationSec, track);
         }
+        if (stash.failure != null) {
+            throw stash.failure;
+        }
         return null;
     }
 
@@ -776,6 +779,7 @@ public final class PetitLyricsProvider implements LyricsProvider {
         } catch (Exception ex) {
             Logger.printDebug(
                     () -> "PetitLyrics request failed for type " + lyricsType, ex);
+            stash.failure = ex;
         }
     }
 
@@ -974,15 +978,11 @@ public final class PetitLyricsProvider implements LyricsProvider {
             return null;
         }
 
-        String xml;
         try {
-            xml = LyricsRequests.parseGzipString(connection);
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "PetitLyrics response read failed", ex);
+            return parseResponse(LyricsRequests.parseGzipString(connection));
+        } finally {
             connection.disconnect();
-            return null;
         }
-        return parseResponse(xml);
     }
 
     private record RawToken(String text, long startMs, long endMs) {
@@ -1018,6 +1018,9 @@ public final class PetitLyricsProvider implements LyricsProvider {
         @Nullable
         String sourceArtist;
         long sourceDurationSec;
+        /** Why a request failed, if one did. */
+        @Nullable
+        Exception failure;
     }
 
     private static final class Response {

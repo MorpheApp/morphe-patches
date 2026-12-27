@@ -131,13 +131,13 @@ public final class SimpMusicProvider implements LyricsProvider {
 
     @Nullable
     @Override
-    public FetchResult fetch(TrackInfo track) {
+    public FetchResult fetch(TrackInfo track) throws IOException, JSONException {
         return fetch(track, RequestContext.none());
     }
 
     @Nullable
     @Override
-    public FetchResult fetch(TrackInfo track, RequestContext context) {
+    public FetchResult fetch(TrackInfo track, RequestContext context) throws IOException, JSONException {
         String videoId = context.videoId();
         if (videoId == null || videoId.isEmpty()) {
             return null;
@@ -146,12 +146,13 @@ public final class SimpMusicProvider implements LyricsProvider {
     }
 
     @Override
-    public List<Lyrics.ScoredLyrics> fetchCandidates(TrackInfo track) {
+    public List<Lyrics.ScoredLyrics> fetchCandidates(TrackInfo track) throws IOException, JSONException {
         return fetchCandidates(track, RequestContext.none());
     }
 
     @Override
-    public List<Lyrics.ScoredLyrics> fetchCandidates(TrackInfo track, RequestContext context) {
+    public List<Lyrics.ScoredLyrics> fetchCandidates(TrackInfo track, RequestContext context)
+            throws IOException, JSONException {
         String videoId = context.videoId();
         JSONArray data = videoId == null || videoId.isEmpty() ? null : fetchEntries(videoId);
         if (data == null) {
@@ -166,19 +167,19 @@ public final class SimpMusicProvider implements LyricsProvider {
      */
     @Nullable
     @Override
-    public FetchResult fetchBySearch(TrackInfo track) {
-        return LyricsRequests.firstSearchHitLyrics(searchHits(track),
+    public FetchResult fetchBySearch(TrackInfo track) throws Exception {
+        return LyricsRequests.firstSearchHitLyrics(name(), searchHits(track),
                 hit -> fetchByVideoId(hit.videoId()), track);
     }
 
     @Override
-    public List<Lyrics.ScoredLyrics> fetchCandidatesBySearch(TrackInfo track) {
-        return LyricsRequests.scoreSearchHitLyrics(searchHits(track),
+    public List<Lyrics.ScoredLyrics> fetchCandidatesBySearch(TrackInfo track) throws IOException, JSONException {
+        return LyricsRequests.scoreSearchHitLyrics(name(), searchHits(track),
                 hit -> fetchByVideoId(hit.videoId()), track);
     }
 
     /** The search hits worth asking for lyrics, the best first. */
-    private List<SearchHit> searchHits(TrackInfo track) {
+    private List<SearchHit> searchHits(TrackInfo track) throws IOException, JSONException {
         if (!track.hasTitleAndArtist()) {
             return Collections.emptyList();
         }
@@ -196,7 +197,7 @@ public final class SimpMusicProvider implements LyricsProvider {
 
     /** Metadata-only search; each hit's lyric is fetched by its video id. */
     @Nullable
-    private JSONArray fetchSearchResults(String query) {
+    private JSONArray fetchSearchResults(String query) throws IOException, JSONException {
         return fetchData("search?q=" + LyricsRequests.encode(query) + "&limit=" + SEARCH_LIMIT);
     }
 
@@ -205,17 +206,12 @@ public final class SimpMusicProvider implements LyricsProvider {
      * @return The data of the response, or null if the API has none.
      */
     @Nullable
-    private JSONArray fetchData(String path) {
-        HttpURLConnection connection = null;
+    private JSONArray fetchData(String path) throws IOException, JSONException {
+        HttpURLConnection connection = LyricsRequests.openConnection(baseUrl() + path);
         try {
-            connection = LyricsRequests.openConnection(baseUrl() + path);
             connection.setRequestProperty("User-Agent", CLIENT_USER_AGENT);
             connection.setRequestProperty("Accept", "application/json");
 
-            final int code = connection.getResponseCode();
-            if (code == 404) {
-                return null;
-            }
             if (LyricsRequests.hasFailed(name(), connection)) {
                 return null;
             }
@@ -225,13 +221,8 @@ public final class SimpMusicProvider implements LyricsProvider {
                 return null;
             }
             return root.optJSONArray("data");
-        } catch (IOException | JSONException ex) {
-            Logger.printDebug(() -> "Could not query SimpMusic API", ex);
-            return null;
         } finally {
-            if (connection != null) {
-                connection.disconnect();
-            }
+            connection.disconnect();
         }
     }
 
@@ -241,14 +232,14 @@ public final class SimpMusicProvider implements LyricsProvider {
     }
 
     @Nullable
-    private Lyrics fetchByVideoId(String videoId) {
+    private Lyrics fetchByVideoId(String videoId) throws IOException, JSONException {
         JSONArray data = fetchEntries(videoId);
         return data == null ? null : pickBestEntry(data, videoId);
     }
 
     /** Every lyric the API has for the video, or null when it has none. */
     @Nullable
-    private JSONArray fetchEntries(String videoId) {
+    private JSONArray fetchEntries(String videoId) throws IOException, JSONException {
         JSONArray data = fetchData(LyricsRequests.encode(videoId));
         return data == null || data.length() == 0 ? null : data;
     }

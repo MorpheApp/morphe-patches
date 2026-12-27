@@ -177,22 +177,14 @@ public final class GeniusProvider implements LyricsProvider {
         String term = track.artist() + " " + track.title();
         String url = SEARCH + LyricsRequests.encode(term);
         JSONObject root;
-        HttpURLConnection connection = null;
+        HttpURLConnection connection = openGenius(url, true);
         try {
-            connection = openGenius(url, true);
-            final int code = connection.getResponseCode();
-            if (code != 200) {
-                Logger.printDebug(() -> "Genius search returned HTTP " + code);
+            if (LyricsRequests.hasFailed("Genius", connection)) {
                 return null;
             }
             root = LyricsRequests.parseGzipJsonObject(connection);
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "Could not search Genius", ex);
-            return null;
         } finally {
-            if (connection != null) {
-                connection.disconnect();
-            }
+            connection.disconnect();
         }
 
         JSONArray sections = JsonUtils.findArray(root, "response", "sections");
@@ -292,7 +284,7 @@ public final class GeniusProvider implements LyricsProvider {
         if (wanted == null) {
             return null;
         }
-        String html = fetchPage(wanted);
+        String html = fetchOptionalPage(wanted);
         if (html == null) {
             return null;
         }
@@ -471,8 +463,9 @@ public final class GeniusProvider implements LyricsProvider {
         return trimmed.length() > 2 && trimmed.startsWith("[") && trimmed.endsWith("]");
     }
 
+    /** A page that the lyrics can do without, or null if it could not be read. */
     @Nullable
-    private static String fetchPage(String url) {
+    private static String fetchOptionalPage(String url) {
         try {
             return get(url, false, PAGE_READ_TIMEOUT_MS, LyricsRequests::parseGzipString);
         } catch (Exception ex) {
@@ -521,15 +514,16 @@ public final class GeniusProvider implements LyricsProvider {
     }
 
     @Nullable
-    private static <T> T get(String url, boolean json, int readTimeoutMs, Reader<T> reader)
+    static <T> T get(String url, boolean json, int readTimeoutMs, Reader<T> reader)
             throws IOException {
         for (int attempt = 0; ; attempt++) {
             LyricsRequests.throttle(lastRequestTime, REQUEST_THROTTLE_MS);
             HttpURLConnection connection = null;
+            final int code;
             try {
                 connection = openGenius(url, json);
                 connection.setReadTimeout(readTimeoutMs);
-                int code = connection.getResponseCode();
+                code = connection.getResponseCode();
                 if (code == 200) {
                     return reader.read(connection);
                 }
@@ -550,8 +544,6 @@ public final class GeniusProvider implements LyricsProvider {
                         }
                     }
                 }
-                Logger.printDebug(() -> "Genius returned HTTP " + code + " for " + url);
-                return null;
             } catch (IOException ex) {
                 // A reset or timed-out connection is worth one more try, but only while the
                 // lookup still wants the answer: the manager cancels a stage by interrupting,
@@ -568,6 +560,11 @@ public final class GeniusProvider implements LyricsProvider {
                     connection.disconnect();
                 }
             }
+            // Thrown here because the request would be repeated if it was thrown above.
+            if (code != 404) {
+                throw new IOException("Genius HTTP " + code + " for " + url);
+            }
+            return null;
         }
     }
 
@@ -713,7 +710,7 @@ public final class GeniusProvider implements LyricsProvider {
                 "Genius song record");
         recordThread.start();
 
-        String html = fetchPage(url);
+        String html = get(url, false, PAGE_READ_TIMEOUT_MS, LyricsRequests::parseGzipString);
         try {
             recordThread.join(RECORD_JOIN_MS);
         } catch (InterruptedException ex) {
@@ -745,7 +742,7 @@ public final class GeniusProvider implements LyricsProvider {
                 title, artist, 0L, track);
     }
 
-    private interface Reader<T> {
+    interface Reader<T> {
         @Nullable
         T read(HttpURLConnection connection) throws Exception;
     }

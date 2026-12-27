@@ -423,14 +423,15 @@ public final class SpotifyProvider implements LyricsProvider {
     private SearchHit searchTrack(String spDc, String title, String artist, long expectedDurationMs) throws Exception {
         String accessToken = getAccessToken(spDc);
         if (accessToken == null) {
-            return null;
+            throw new IOException("No Spotify access token");
         }
 
         String clientToken = getClientToken(spDc);
 
         String query = title + " " + artist;
 
-        for (String hash : SEARCH_HASHES) {
+        // Spotify can retire one of the queries while the other one still works.
+        return LyricsRequests.firstMirrorResult(name(), List.of(SEARCH_HASHES), hash -> {
             String body = new JSONObject()
                     .put("extensions", new JSONObject()
                             .put("persistedQuery", new JSONObject()
@@ -444,13 +445,8 @@ public final class SpotifyProvider implements LyricsProvider {
                             .put("offset", 0))
                     .toString();
 
-            SearchHit hit = executeSearch(accessToken, clientToken, body, expectedDurationMs);
-            if (hit != null) {
-                return hit;
-            }
-        }
-
-        return null;
+            return executeSearch(accessToken, clientToken, body, expectedDurationMs);
+        });
     }
 
     @Nullable
@@ -479,11 +475,7 @@ public final class SpotifyProvider implements LyricsProvider {
                 String json = Requester.parseString(connection);
                 connection.disconnect();
 
-                SearchHit hit = parseSearchResult(json, expectedDurationMs);
-                if (hit != null) {
-                    return hit;
-                }
-                break;
+                return parseSearchResult(json, expectedDurationMs);
             }
 
             if (code == 429) {
@@ -493,12 +485,11 @@ public final class SpotifyProvider implements LyricsProvider {
             }
 
             onRequestFailed(code);
-
             connection.disconnect();
-            return null;
+            throw new IOException("Spotify search HTTP " + code);
         }
 
-        return null;
+        throw new IOException("Spotify search is rate limited");
     }
 
     @Nullable
@@ -570,7 +561,7 @@ public final class SpotifyProvider implements LyricsProvider {
     private JSONObject fetchLyrics(String spDc, String trackId) throws Exception {
         String accessToken = getAccessToken(spDc);
         if (accessToken == null) {
-            return null;
+            throw new IOException("No Spotify access token");
         }
 
         String url = LYRICS_URL + trackId + "?format=json&market=from_token";
@@ -582,7 +573,8 @@ public final class SpotifyProvider implements LyricsProvider {
         final int code = connection.getResponseCode();
         if (code != 200) {
             onRequestFailed(code);
-            LyricsRequests.logFailure(name(), connection);
+        }
+        if (LyricsRequests.hasFailed(name(), connection)) {
             return null;
         }
 

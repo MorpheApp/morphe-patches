@@ -92,7 +92,7 @@ public final class LunaProvider extends ScoredSongProvider {
 
     @Override
     protected List<ScoredSong> fetchScoredSongs(TrackInfo track) throws Exception {
-        return LyricsRequests.fetchCandidates(name(), searchTracks(track), trackObj -> {
+        return LyricsRequests.fetchCandidatesOrThrow(name(), searchTracks(track), trackObj -> {
             String trackId = trackObj.optString("id", "");
             Lyrics lyrics = trackId.isEmpty() ? null : fetchLyricsByTrackId(trackId);
             if (lyrics == null) {

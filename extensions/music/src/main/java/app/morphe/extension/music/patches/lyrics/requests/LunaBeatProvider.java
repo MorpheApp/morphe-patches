@@ -12,6 +12,7 @@ import androidx.annotation.Nullable;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.io.IOException;
 import java.net.HttpURLConnection;
 import java.text.Normalizer;
 import java.util.ArrayList;
@@ -175,8 +176,11 @@ public final class LunaBeatProvider extends ScoredSongProvider {
     }
 
     @Override
-    protected List<ScoredSong> fetchScoredSongs(TrackInfo track) {
+    protected List<ScoredSong> fetchScoredSongs(TrackInfo track) throws Exception {
         ensureIndexLoaded();
+        if (lunabeatSongs.isEmpty()) {
+            throw new IOException("LunaBeat index is not loaded");
+        }
 
         List<Song> matches = searchLunabeatIndex(track);
         if (matches.isEmpty()) {
@@ -184,6 +188,7 @@ public final class LunaBeatProvider extends ScoredSongProvider {
         }
 
         List<ScoredSong> scored = new ArrayList<>(matches.size());
+        Exception failure = null;
         for (Song song : matches) {
             if (scored.size() >= LyricsRequests.MAX_CANDIDATES) break;
             String artist = song.artists.length > 0 ? song.artists[0] : "";
@@ -191,12 +196,22 @@ public final class LunaBeatProvider extends ScoredSongProvider {
             if (trackScore < LyricsRequests.SOFT_MIN && !scored.isEmpty()) {
                 continue;
             }
-            Lyrics lyrics = fetchLunabeatLyrics(song);
+            Lyrics lyrics;
+            try {
+                lyrics = fetchLunabeatLyrics(song);
+            } catch (Exception ex) {
+                Logger.printDebug(() -> "Could not fetch LunaBeat lyrics", ex);
+                failure = ex;
+                continue;
+            }
             if (lyrics != null && !lyrics.isEmpty()) {
                 int score = LyricsRequests.scoreTrackCandidate(song.title(), artist, 0, track)
                         + LyricsRequests.syncRank(lyrics);
                 scored.add(new ScoredSong(score, lyrics, song.title(), artist, 0L));
             }
+        }
+        if (scored.isEmpty() && failure != null) {
+            throw failure;
         }
 
         return scored;
@@ -225,22 +240,19 @@ public final class LunaBeatProvider extends ScoredSongProvider {
     }
 
     @Nullable
-    private Lyrics fetchLunabeatLyrics(Song song) {
+    private Lyrics fetchLunabeatLyrics(Song song) throws IOException {
         String url = baseUrl() + song.path;
         HttpURLConnection conn = null;
         try {
             LyricsRequests.throttle(lastRequestTime, REQUEST_THROTTLE_MS);
             conn = LyricsRequests.openConnection(url);
-            if (conn.getResponseCode() != Requester.HTTP_STATUS_CODE_SUCCESS) {
+            if (LyricsRequests.hasFailed(name(), conn)) {
                 return null;
             }
 
             String ttml = Requester.parseString(conn);
 
             return TTMLParser.ttmlToLyrics(ttml, name(), null);
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "Could not fetch LunaBeat lyrics", ex);
-            return null;
         } finally {
             if (conn != null) conn.disconnect();
         }

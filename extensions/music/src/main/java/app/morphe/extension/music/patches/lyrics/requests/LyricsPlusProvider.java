@@ -29,7 +29,6 @@ import app.morphe.extension.music.patches.lyrics.model.Word;
 import app.morphe.extension.music.patches.lyrics.parsers.TTMLParser;
 import app.morphe.extension.music.patches.lyrics.utils.HtmlEntities;
 import app.morphe.extension.music.settings.Settings;
-import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.utils.JsonUtils;
 
@@ -42,8 +41,8 @@ public final class LyricsPlusProvider implements LyricsProvider {
             "https://lyricsplus.prjktla.workers.dev",
     };
 
-    private static String[] hosts() {
-        return LyricsEndpoints.hosts(API_HOSTS, Settings.LYRICS_PLUS_ENDPOINT.get());
+    private static List<String> hosts() {
+        return List.of(LyricsEndpoints.hosts(API_HOSTS, Settings.LYRICS_PLUS_ENDPOINT.get()));
     }
 
     private static final String BROWSER_USER_AGENT =
@@ -175,16 +174,13 @@ public final class LyricsPlusProvider implements LyricsProvider {
 
     @Nullable
     @Override
-    public FetchResult fetch(TrackInfo track) {
+    public FetchResult fetch(TrackInfo track) throws Exception {
         if (!track.hasTitleAndArtist()) {
             return null;
         }
 
-        Lyrics lyrics = fetchFromApi(track);
-        if (lyrics != null && !lyrics.lines().isEmpty()) {
-            return FetchResult.of(lyrics, track);
-        }
-
+        List<TrackInfo> queries = new ArrayList<>(2);
+        queries.add(track);
         // A title with a video tag is asked again without it.
         String cleanTitle = track.title()
                 .replace("(Official Video)", "")
@@ -192,14 +188,13 @@ public final class LyricsPlusProvider implements LyricsProvider {
                 .replace("(Official Audio)", "")
                 .trim();
         if (!cleanTitle.equals(track.title())) {
-            TrackInfo cleanTrack = new TrackInfo(cleanTitle, track.artist(), track.album(), track.durationSeconds());
-            lyrics = fetchFromApi(cleanTrack);
-            if (lyrics != null && !lyrics.lines().isEmpty()) {
-                return FetchResult.of(lyrics, cleanTrack);
-            }
+            queries.add(new TrackInfo(cleanTitle, track.artist(), track.album(), track.durationSeconds()));
         }
 
-        return null;
+        return LyricsRequests.firstResult(name(), queries, query -> {
+            Lyrics lyrics = fetchFromApi(query);
+            return lyrics == null || lyrics.lines().isEmpty() ? null : FetchResult.of(lyrics, query);
+        });
     }
 
     @Nullable
@@ -220,24 +215,13 @@ public final class LyricsPlusProvider implements LyricsProvider {
     }
 
     @Nullable
-    private Lyrics fetchFromApi(TrackInfo track) {
-        for (String host : hosts()) {
-            try {
-                Lyrics lyrics = fetchFromUrl(buildUrl(host, track));
-                if (lyrics != null) {
-                    return lyrics;
-                }
-            } catch (Exception ex) {
-                Logger.printDebug(() -> "LyricsPlus fetch failed: " + host, ex);
-            }
-        }
-        return null;
+    private Lyrics fetchFromApi(TrackInfo track) throws Exception {
+        return LyricsRequests.firstMirrorResult(name(), hosts(), host -> fetchFromUrl(buildUrl(host, track)));
     }
 
     /** Look up a candidate by ISRC, then platform id, then title/artist. */
     @Nullable
-    private Lyrics fetchCandidateLyrics(JSONObject item)
-            throws IOException, JSONException {
+    private Lyrics fetchCandidateLyrics(JSONObject item) throws Exception {
         String isrc = item.optString("isrc", "");
         if (!isrc.isEmpty()) {
             Lyrics l = fetchLyricsWithParam("isrc", isrc);
@@ -265,32 +249,21 @@ public final class LyricsPlusProvider implements LyricsProvider {
     }
 
     @Nullable
-    private Lyrics fetchLyricsWithParam(String param, String value) {
-        for (String host : hosts()) {
-            String url = host + "/v1/ttml/get?" + param + "=" + encode(value);
-            try {
-                Lyrics l = fetchFromUrl(url);
-                if (l != null) return l;
-            } catch (Exception ex) {
-                Logger.printDebug(() -> "LyricsPlus candidate fetch failed: " + host, ex);
-            }
-        }
-        return null;
+    private Lyrics fetchLyricsWithParam(String param, String value) throws Exception {
+        return LyricsRequests.firstMirrorResult(name(), hosts(),
+                host -> fetchFromUrl(host + "/v1/ttml/get?" + param + "=" + encode(value)));
     }
 
     @Nullable
-    private JSONArray searchCandidates(TrackInfo track) throws IOException, JSONException {
+    private JSONArray searchCandidates(TrackInfo track) throws Exception {
         String q = (track.title() + " " + track.artist()).trim();
         if (q.isEmpty()) {
             return null;
         }
-        for (String host : hosts()) {
+        return LyricsRequests.firstMirrorResult(name(), hosts(), host -> {
             JSONArray results = searchCandidatesFromHost(host, q);
-            if (results != null && results.length() > 0) {
-                return results;
-            }
-        }
-        return null;
+            return results == null || results.length() == 0 ? null : results;
+        });
     }
 
     @Nullable
@@ -304,7 +277,7 @@ public final class LyricsPlusProvider implements LyricsProvider {
                     "Accept", "application/json"));
             connection.setConnectTimeout(5000);
             connection.setReadTimeout(8000);
-            if (connection.getResponseCode() != Requester.HTTP_STATUS_CODE_SUCCESS) {
+            if (hasFailed(connection)) {
                 return null;
             }
             JSONObject root = Requester.parseJSONObject(connection);
@@ -325,8 +298,7 @@ public final class LyricsPlusProvider implements LyricsProvider {
                     "Accept", "application/json"));
             connection.setConnectTimeout(5000);
             connection.setReadTimeout(8000);
-            final int code = connection.getResponseCode();
-            if (code != Requester.HTTP_STATUS_CODE_SUCCESS) {
+            if (hasFailed(connection)) {
                 return null;
             }
             JSONObject root = Requester.parseJSONObject(connection);
@@ -352,6 +324,19 @@ public final class LyricsPlusProvider implements LyricsProvider {
                 connection.disconnect();
             }
         }
+    }
+
+    /**
+     * The API explains a 404 with JSON. A mirror that was taken down answers everything with a web
+     * page and a 404, which says nothing about the song.
+     *
+     * @throws JSONException If a 404 is not from the API.
+     */
+    private boolean hasFailed(HttpURLConnection connection) throws IOException, JSONException {
+        if (connection.getResponseCode() == Requester.HTTP_STATUS_CODE_NOT_FOUND) {
+            new JSONObject(Requester.parseErrorString(connection));
+        }
+        return LyricsRequests.hasFailed(name(), connection);
     }
 
     static String buildUrl(String host, TrackInfo track) {

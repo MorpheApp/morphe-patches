@@ -9,8 +9,10 @@
 package app.morphe.extension.music.patches.lyrics.requests;
 
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.io.IOException;
 import java.net.HttpURLConnection;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -18,7 +20,6 @@ import java.util.List;
 import java.util.Locale;
 
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
-import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.utils.JsonUtils;
 
 /**
@@ -31,25 +32,18 @@ final class ITunesSearch {
     }
 
     /**
-     * @return The songs that match the track, see {@link #rank}, or an empty list if the search failed.
+     * @return The songs that match the track, see {@link #rank}.
      */
-    static List<JSONObject> search(TrackInfo track) {
-        HttpURLConnection connection = null;
+    static List<JSONObject> search(TrackInfo track) throws IOException, JSONException {
+        String term = LyricsRequests.encode(track.title() + " " + track.artist());
+        HttpURLConnection connection = LyricsRequests.openConnection(
+                SEARCH_URL + "?term=" + term + "&entity=song&limit=5");
         try {
-            String term = LyricsRequests.encode(track.title() + " " + track.artist());
-            connection = LyricsRequests.openConnection(SEARCH_URL + "?term=" + term + "&entity=song&limit=5");
-            if (connection.getResponseCode() != 200) {
-                return List.of();
-            }
+            LyricsRequests.requireSuccess("iTunes", connection);
             JSONArray results = LyricsRequests.parseGzipJsonObject(connection).optJSONArray("results");
             return results == null ? List.of() : rank(results, track);
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "Could not search iTunes for song", ex);
-            return List.of();
         } finally {
-            if (connection != null) {
-                connection.disconnect();
-            }
+            connection.disconnect();
         }
     }
 

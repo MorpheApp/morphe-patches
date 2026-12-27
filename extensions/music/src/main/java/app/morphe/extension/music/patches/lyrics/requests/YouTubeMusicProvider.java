@@ -296,54 +296,61 @@ public final class YouTubeMusicProvider implements LyricsProvider {
             return null;
         }
 
-        Lyrics plainResult = fetchLyrics(browseId, false);
-        if (plainResult != null && !plainResult.isEmpty()) {
-            if (plainResult.synced()) {
-                return FetchResult.of(plainResult);
-            }
-            Lyrics timedResult = fetchLyrics(browseId, true);
-            if (timedResult != null && timedResult.synced()) {
-                return FetchResult.of(timedResult);
-            }
+        Exception failure = null;
+        Lyrics plainResult = null;
+        try {
+            plainResult = fetchLyrics(browseId, false);
+        } catch (Exception ex) {
+            Logger.printDebug(() -> "Could not fetch YTMusic lyrics", ex);
+            failure = ex;
+        }
+        final boolean plainFound = plainResult != null && !plainResult.isEmpty();
+        if (plainFound && plainResult.synced()) {
             return FetchResult.of(plainResult);
         }
 
-        Lyrics androidResult = fetchLyrics(browseId, true);
+        Lyrics androidResult = null;
+        try {
+            androidResult = fetchLyrics(browseId, true);
+        } catch (Exception ex) {
+            Logger.printDebug(() -> "Could not fetch timed YTMusic lyrics", ex);
+            failure = ex;
+        }
+        if (plainFound) {
+            return FetchResult.of(androidResult != null && androidResult.synced() ? androidResult : plainResult);
+        }
         if (androidResult != null && !androidResult.isEmpty()) {
             return FetchResult.of(androidResult);
         }
 
-        return plainResult == Lyrics.INSTRUMENTAL || androidResult == Lyrics.INSTRUMENTAL
-                ? FetchResult.of(Lyrics.INSTRUMENTAL)
-                : null;
+        if (plainResult == Lyrics.INSTRUMENTAL || androidResult == Lyrics.INSTRUMENTAL) {
+            return FetchResult.of(Lyrics.INSTRUMENTAL);
+        }
+        if (failure != null) {
+            throw failure;
+        }
+        return null;
     }
 
     @Nullable
-    private Lyrics fetchLyrics(String browseId, boolean useAndroidClient) {
-        try {
-            String clientVersion = useAndroidClient
-                    ? ANDROID_MUSIC_VERSION : WEB_REMIX_VERSION;
-            JSONObject body = new JSONObject();
-            body.put("context", buildContext(
-                    useAndroidClient ? "ANDROID_MUSIC" : "WEB_REMIX", clientVersion));
-            body.put("browseId", browseId);
+    private Lyrics fetchLyrics(String browseId, boolean useAndroidClient) throws Exception {
+        String clientVersion = useAndroidClient
+                ? ANDROID_MUSIC_VERSION : WEB_REMIX_VERSION;
+        JSONObject body = new JSONObject();
+        body.put("context", buildContext(
+                useAndroidClient ? "ANDROID_MUSIC" : "WEB_REMIX", clientVersion));
+        body.put("browseId", browseId);
 
-            HttpURLConnection conn = postInnertube(BROWSE_URL, body.toString(),
-                    clientVersion);
-            try {
-                final int code = conn.getResponseCode();
-                if (code != 200) {
-                    conn.disconnect();
-                    return null;
-                }
-                JSONObject response = Requester.parseJSONObject(conn);
-                return parseLyricsResponse(response);
-            } finally {
-                conn.disconnect();
+        HttpURLConnection conn = postInnertube(BROWSE_URL, body.toString(),
+                clientVersion);
+        try {
+            if (LyricsRequests.hasFailed(name(), conn)) {
+                return null;
             }
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "Could not fetch YTMusic lyrics", ex);
-            return null;
+            JSONObject response = Requester.parseJSONObject(conn);
+            return parseLyricsResponse(response);
+        } finally {
+            conn.disconnect();
         }
     }
 }

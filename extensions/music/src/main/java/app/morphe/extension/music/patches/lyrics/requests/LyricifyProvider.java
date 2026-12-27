@@ -11,6 +11,7 @@ import android.util.Base64;
 
 import androidx.annotation.Nullable;
 
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.IOException;
@@ -31,7 +32,6 @@ import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.parsers.LyricifyParser;
-import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.utils.JsonUtils;
 
@@ -64,7 +64,7 @@ public final class LyricifyProvider implements LyricsProvider {
     }
 
     @Nullable
-    private static Resolved resolveFromCreditsFm(String title, String artist) {
+    private static Resolved resolveFromCreditsFm(String title, String artist) throws IOException, JSONException {
         HttpURLConnection connection = null;
         try {
             String url = "https://api.credits.fm/v1/resolve/track";
@@ -86,36 +86,33 @@ public final class LyricifyProvider implements LyricsProvider {
             byte[] bodyBytes = body.getBytes(StandardCharsets.UTF_8);
             Requester.writeBody(connection, bodyBytes);
 
-            final int code = connection.getResponseCode();
-            if (code == 200) {
-                String responseBody = LyricsRequests.parseGzipString(connection);
-                if (responseBody.isEmpty()) {
-                    return null;
-                }
-                JSONObject response = new JSONObject(responseBody);
-                String isrc = JsonUtils.findString(response, "isrc");
-                if (isrc == null || isrc.isEmpty()) {
-                    return null;
-                }
-                List<String> titles = new ArrayList<>(2);
-                String recordingTitle =
-                        JsonUtils.findString(response, "recording_title");
-                if (recordingTitle != null) {
-                    titles.add(recordingTitle);
-                }
-                String songTitle = JsonUtils.findString(response, "song_title");
-                if (songTitle != null && !titles.contains(songTitle)) {
-                    titles.add(songTitle);
-                }
-                return new Resolved(isrc, titles,
-                        JsonUtils.strings(response.optJSONArray("artist_names")));
+            if (LyricsRequests.hasFailed("credits.fm", connection)) {
+                return null;
             }
-        } catch (Exception e) {
-            Logger.printDebug(() -> "Could not read the ISRC", e);
+            String responseBody = LyricsRequests.parseGzipString(connection);
+            if (responseBody.isEmpty()) {
+                return null;
+            }
+            JSONObject response = new JSONObject(responseBody);
+            String isrc = JsonUtils.findString(response, "isrc");
+            if (isrc == null || isrc.isEmpty()) {
+                return null;
+            }
+            List<String> titles = new ArrayList<>(2);
+            String recordingTitle =
+                    JsonUtils.findString(response, "recording_title");
+            if (recordingTitle != null) {
+                titles.add(recordingTitle);
+            }
+            String songTitle = JsonUtils.findString(response, "song_title");
+            if (songTitle != null && !titles.contains(songTitle)) {
+                titles.add(songTitle);
+            }
+            return new Resolved(isrc, titles,
+                    JsonUtils.strings(response.optJSONArray("artist_names")));
         } finally {
             if (connection != null) connection.disconnect();
         }
-        return null;
     }
 
     private static String generateUsername() {

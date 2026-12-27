@@ -135,7 +135,15 @@ public final class LRCLIBProvider implements LyricsProvider {
         // but it fails for any track whose duration differs from the database entry.
         // Synced always wins over plain, so a plain exact match only stands when no search
         // result has timings either.
-        FetchResult exact = fetchExact(track);
+        FetchResult exact = null;
+        IOException exactFailure = null;
+        try {
+            exact = fetchExact(track);
+        } catch (IOException ex) {
+            // After a rate limit the search fails too, without a request.
+            Logger.printDebug(() -> "Searching without the exact match", ex);
+            exactFailure = ex;
+        }
         final boolean exactFound = exact != null && !exact.lyrics().isEmpty();
         if (exactFound && LyricsRequests.syncRank(exact.lyrics()) > 0) {
             return exact;
@@ -143,7 +151,7 @@ public final class LRCLIBProvider implements LyricsProvider {
         FetchResult searched;
         try {
             searched = fetchSearch(track);
-        } catch (RateLimitedException ex) {
+        } catch (IOException ex) {
             if (!exactFound) {
                 throw ex;
             }
@@ -152,6 +160,9 @@ public final class LRCLIBProvider implements LyricsProvider {
         }
         final boolean searchedFound = searched != null && !searched.lyrics().isEmpty();
         if (!exactFound) {
+            if (searched == null && exactFailure != null) {
+                throw exactFailure;
+            }
             // An instrumental entry only counts if no other entry has lyrics.
             return searchedFound || exact == null ? searched : exact;
         }
@@ -166,7 +177,12 @@ public final class LRCLIBProvider implements LyricsProvider {
     public List<Lyrics.ScoredLyrics> fetchCandidates(TrackInfo track) throws Exception {
         List<Lyrics.ScoredLyrics> scored = new ArrayList<>();
 
-        FetchResult exact = fetchExact(track);
+        FetchResult exact = null;
+        try {
+            exact = fetchExact(track);
+        } catch (IOException ex) {
+            Logger.printDebug(() -> "Searching without the exact match", ex);
+        }
         if (exact != null) {
             Lyrics exactLyrics = exact.lyrics();
             scored.add(new Lyrics.ScoredLyrics(
@@ -178,7 +194,10 @@ public final class LRCLIBProvider implements LyricsProvider {
         HttpURLConnection connection;
         try {
             connection = openConnection(url);
-        } catch (RateLimitedException ex) {
+        } catch (IOException ex) {
+            if (exact == null) {
+                throw ex;
+            }
             Logger.printDebug(() -> "Could not search for more candidates", ex);
             return scored;
         }
@@ -346,11 +365,6 @@ public final class LRCLIBProvider implements LyricsProvider {
     @Nullable
     private JSONObject getJsonObject(String url) throws IOException, JSONException {
         HttpURLConnection connection = openConnection(url);
-        final int responseCode = connection.getResponseCode();
-        if (responseCode == 404) {
-            connection.disconnect();
-            return null;
-        }
         if (LyricsRequests.hasFailed(name(), connection)) {
             return null;
         }

@@ -10,11 +10,14 @@ package app.morphe.extension.music.patches.lyrics.requests;
 import androidx.annotation.Nullable;
 
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.io.IOException;
 import java.net.HttpURLConnection;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.Callable;
 
 import app.morphe.extension.music.patches.lyrics.model.CreditLink;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
@@ -61,36 +64,26 @@ public final class SpicyLyricsProvider implements LyricsProvider {
     }
 
     @Nullable
-    private static JSONObject fetchJson(String url, @Nullable String key) {
-        HttpURLConnection connection = null;
+    private static JSONObject fetchJson(String url, @Nullable String key) throws IOException, JSONException {
+        HttpURLConnection connection = LyricsRequests.openConnection(url);
         try {
-            connection = LyricsRequests.openConnection(url);
             if (key != null) {
                 connection.setRequestProperty("Authorization", "Bearer " + key);
             }
             connection.setRequestProperty("Accept", "application/json");
             connection.setReadTimeout(READ_TIMEOUT_MS);
-            final int code = connection.getResponseCode();
-            if (code != 200) {
-                if (code != 404) {
-                    Logger.printDebug(() -> "SpicyLyrics request failed: " + code + " for " + url);
-                }
+            if (LyricsRequests.hasFailed("SpicyLyrics", connection)) {
                 return null;
             }
             return LyricsRequests.parseGzipJsonObject(connection);
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "Could not fetch lyrics from " + url, ex);
-            return null;
         } finally {
-            if (connection != null) {
-                connection.disconnect();
-            }
+            connection.disconnect();
         }
     }
 
     /** The official response, or null when the key is missing or the API has no lyrics. */
     @Nullable
-    private static Lyrics fetchOfficial(long trackId, @Nullable String key) {
+    private static Lyrics fetchOfficial(long trackId, @Nullable String key) throws IOException, JSONException {
         if (key == null || key.isEmpty()) {
             return null;
         }
@@ -99,9 +92,11 @@ public final class SpicyLyricsProvider implements LyricsProvider {
         return body == null ? null : buildOfficialLyrics(body);
     }
 
+    /** The response that needs no key, or null when it has no lyrics. */
     @Nullable
-    private static JSONObject fetchRmmJson(long trackId) {
-        return fetchJson(RMM_LYRICS + trackId, null);
+    private static Lyrics fetchFallback(long trackId) throws IOException, JSONException {
+        JSONObject root = fetchJson(RMM_LYRICS + trackId, null);
+        return root == null ? null : buildFallbackLyrics(root);
     }
 
     /** SpicyLyrics hands urls over without a scheme, which nothing can open. */
@@ -405,13 +400,11 @@ public final class SpicyLyricsProvider implements LyricsProvider {
     }
 
     @Nullable
-    private static Lyrics fetchLyrics(long trackId, @Nullable String key) {
-        Lyrics official = fetchOfficial(trackId, key);
-        if (official != null) {
-            return official;
-        }
-        JSONObject fallback = fetchRmmJson(trackId);
-        return fallback == null ? null : buildFallbackLyrics(fallback);
+    private static Lyrics fetchLyrics(long trackId, @Nullable String key) throws Exception {
+        List<Callable<Lyrics>> sources = List.of(
+                () -> fetchOfficial(trackId, key),
+                () -> fetchFallback(trackId));
+        return LyricsRequests.firstResult("SpicyLyrics", sources, Callable::call);
     }
 
     @Override
@@ -426,7 +419,7 @@ public final class SpicyLyricsProvider implements LyricsProvider {
 
     @Nullable
     @Override
-    public FetchResult fetch(TrackInfo track) {
+    public FetchResult fetch(TrackInfo track) throws Exception {
         List<JSONObject> candidates = ITunesSearch.search(track);
         if (candidates.isEmpty()) {
             return null;
@@ -448,7 +441,7 @@ public final class SpicyLyricsProvider implements LyricsProvider {
     }
 
     @Override
-    public List<Lyrics.ScoredLyrics> fetchCandidates(TrackInfo track) {
+    public List<Lyrics.ScoredLyrics> fetchCandidates(TrackInfo track) throws Exception {
         List<JSONObject> candidates = ITunesSearch.search(track);
         List<Lyrics.ScoredLyrics> scored = new ArrayList<>();
         String key = Settings.SPICY_LYRICS_KEY.get();
