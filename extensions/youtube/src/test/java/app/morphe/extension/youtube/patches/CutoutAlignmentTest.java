@@ -8,6 +8,8 @@
 package app.morphe.extension.youtube.patches;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
 import android.graphics.Rect;
 import android.view.Surface;
@@ -18,49 +20,74 @@ import java.util.List;
 
 public class CutoutAlignmentTest {
     @Test
-    public void onlyFold8UltraVariantsGetThePreset() {
-        assertEquals(185, CutoutAlignment.defaultOffset("samsung", "SM-F976B"));
-        assertEquals(185, CutoutAlignment.defaultOffset("Samsung", "SM-F976U1"));
-        assertEquals(0, CutoutAlignment.defaultOffset("samsung", "SM-F971U"));
-        assertEquals(0, CutoutAlignment.defaultOffset("samsung", "SM-F966B"));
-        assertEquals(0, CutoutAlignment.defaultOffset("other", "SM-F976B"));
-        assertEquals(0, CutoutAlignment.defaultOffset(null, null));
+    public void onlyNativeFold8UltraLandscapeUsesMeasuredBounds() {
+        assertTrue(CutoutAlignment.hasFoldCamera("samsung", "SM-F976B", 0, 2504, 2256, Surface.ROTATION_90));
+        assertTrue(CutoutAlignment.hasFoldCamera("Samsung", "SM-F976U1", 0, 2504, 2256, Surface.ROTATION_270));
+        assertFalse(CutoutAlignment.hasFoldCamera("samsung", "SM-F971U", 0, 2504, 2256, Surface.ROTATION_90));
+        assertFalse(CutoutAlignment.hasFoldCamera("other", "SM-F976B", 0, 2504, 2256, Surface.ROTATION_90));
+        assertFalse(CutoutAlignment.hasFoldCamera("samsung", "SM-F976B", 1, 2504, 2256, Surface.ROTATION_90));
+        assertFalse(CutoutAlignment.hasFoldCamera("samsung", "SM-F976B", 0, 2520, 1080, Surface.ROTATION_90));
+        assertFalse(CutoutAlignment.hasFoldCamera("samsung", "SM-F976B", 0, 2256, 2504, Surface.ROTATION_0));
     }
 
     @Test
-    public void presetOnlyAppliesToTheUnfoldedLandscapeWindow() {
-        assertEquals(185, CutoutAlignment.effectiveOffset(185, 185, 0, 2504, 2256));
-        assertEquals(0, CutoutAlignment.effectiveOffset(185, 185, 0, 2520, 1080));
-        assertEquals(0, CutoutAlignment.effectiveOffset(185, 185, 0, 2256, 2504));
-        assertEquals(0, CutoutAlignment.effectiveOffset(185, 185, 1, 2504, 2256));
+    public void foldAddsMarginToActualOverlapInBothRotations() {
+        assertEquals(185, CutoutAlignment.foldOffset(Surface.ROTATION_90, 0, 424, 2504, 1832, 424), 0);
+        assertEquals(-185, CutoutAlignment.foldOffset(Surface.ROTATION_270, 0, 424, 2504, 1832, 424), 0);
+        assertEquals(107, CutoutAlignment.foldOffset(Surface.ROTATION_90, 0, 502, 2504, 1754, 502), 0);
+        assertEquals(-107, CutoutAlignment.foldOffset(Surface.ROTATION_270, 0, 502, 2504, 1754, 502), 0);
     }
 
     @Test
-    public void manualOverridesAndOtherDevicesKeepTheirValues() {
-        assertEquals(0, CutoutAlignment.effectiveOffset(0, 185, 0, 2504, 2256));
-        assertEquals(-120, CutoutAlignment.effectiveOffset(-120, 185, 0, 2504, 2256));
-        assertEquals(185, CutoutAlignment.effectiveOffset(185, 0, 0, 1920, 1080));
+    public void foldLeavesClearPicturesCenteredEvenInsideMargin() {
+        assertEquals(0, CutoutAlignment.foldOffset(Surface.ROTATION_90, 0, 591, 2504, 1665, 591), 0);
+        assertEquals(0, CutoutAlignment.foldOffset(Surface.ROTATION_270, 0, 600, 2504, 1656, 600), 0);
+        assertEquals(0, CutoutAlignment.foldOffset(Surface.ROTATION_90, 104, 424, 2400, 1832, 424), 0);
+        assertEquals(0, CutoutAlignment.foldOffset(Surface.ROTATION_270, 104, 424, 2400, 1832, 424), 0);
+    }
+
+    @Test
+    public void foldLimitsMarginAndNeverCrops() {
+        assertEquals(170, CutoutAlignment.foldOffset(Surface.ROTATION_90, 0, 424, 2504, 1832, 170), 0);
+        assertEquals(0, CutoutAlignment.foldOffset(Surface.ROTATION_90, 0, 424, 2504, 1832, 166), 0);
     }
 
     @Test
     public void fallbackFollowsTheFoldThroughAHalfTurn() {
-        assertEquals(185, CutoutAlignment.fallback(185, Surface.ROTATION_90, 2504, 2256, 424), 0);
-        assertEquals(-185, CutoutAlignment.fallback(185, Surface.ROTATION_270, 2504, 2256, 424), 0);
-        assertEquals(185, CutoutAlignment.fallback(-185, Surface.ROTATION_270, 2504, 2256, 424), 0);
+        assertEquals(185, CutoutAlignment.fallback(185, Surface.ROTATION_90, 2504, 2256, 424, 1832, 424), 0);
+        assertEquals(-185, CutoutAlignment.fallback(185, Surface.ROTATION_270, 2504, 2256, 424, 1832, 424), 0);
+        assertEquals(185, CutoutAlignment.fallback(-185, Surface.ROTATION_270, 2504, 2256, 424, 1832, 424), 0);
     }
 
     @Test
     public void fallbackSupportsNaturalLandscapeAndClampsToAvailableSpace() {
-        assertEquals(40, CutoutAlignment.fallback(185, Surface.ROTATION_0, 1200, 800, 40), 0);
-        assertEquals(-40, CutoutAlignment.fallback(185, Surface.ROTATION_180, 1200, 800, 40), 0);
-        assertEquals(40, CutoutAlignment.fallback(Integer.MIN_VALUE, Surface.ROTATION_180, 1200, 800, 40), 0);
+        assertEquals(40, CutoutAlignment.fallback(185, Surface.ROTATION_0, 1200, 800, 63, 737, 40), 0);
+        assertEquals(-40, CutoutAlignment.fallback(185, Surface.ROTATION_180, 1200, 800, 63, 737, 40), 0);
+        assertEquals(40, CutoutAlignment.fallback(Integer.MIN_VALUE, Surface.ROTATION_180, 1200, 800, 63, 737, 40), 0);
     }
 
     @Test
     public void fallbackLeavesPortraitAndZeroOffsetCentered() {
-        assertEquals(0, CutoutAlignment.fallback(185, Surface.ROTATION_0, 800, 1200, 100), 0);
-        assertEquals(0, CutoutAlignment.fallback(0, Surface.ROTATION_90, 1200, 800, 100), 0);
-        assertEquals(0, CutoutAlignment.fallback(185, Surface.ROTATION_90, 1200, 800, 0), 0);
+        assertEquals(0, CutoutAlignment.fallback(185, Surface.ROTATION_0, 800, 1200, 375, 825, 100), 0);
+        assertEquals(0, CutoutAlignment.fallback(0, Surface.ROTATION_90, 1200, 800, 63, 737, 100), 0);
+        assertEquals(0, CutoutAlignment.fallback(185, Surface.ROTATION_90, 1200, 800, 63, 737, 0), 0);
+    }
+
+    @Test
+    public void calibrationSubtractsExtraLetterboxingAndStopsAtCenter() {
+        assertEquals(107, CutoutAlignment.fallback(185, Surface.ROTATION_90, 2504, 2256, 502, 1754, 502), 0);
+        assertEquals(-107, CutoutAlignment.fallback(185, Surface.ROTATION_270, 2504, 2256, 502, 1754, 502), 0);
+        assertEquals(3, CutoutAlignment.fallback(185, Surface.ROTATION_90, 2504, 2256, 606, 1650, 606), 0);
+        assertEquals(0, CutoutAlignment.fallback(185, Surface.ROTATION_90, 2504, 2256, 627, 1629, 627), 0);
+        assertEquals(0, CutoutAlignment.fallback(-185, Surface.ROTATION_90, 2504, 2256, 627, 1629, 627), 0);
+    }
+
+    @Test
+    public void calibrationUsesTheCameraSideAndAvailableRoom() {
+        assertEquals(-109, CutoutAlignment.fallback(-185, Surface.ROTATION_90, 2504, 2256, 502, 1756, 500), 0);
+        assertEquals(209, CutoutAlignment.fallback(185, Surface.ROTATION_90, 2504, 2256, 400, 1856, 400), 0);
+        assertEquals(100, CutoutAlignment.fallback(185, Surface.ROTATION_90, 2504, 2256, 100, 2156, 100), 0);
+        assertEquals(0, CutoutAlignment.fallback(0, Surface.ROTATION_90, 2504, 2256, 100, 2156, 100), 0);
     }
 
     private static Rect cutout(int left, int top, int right, int bottom) {

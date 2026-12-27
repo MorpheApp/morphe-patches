@@ -1256,7 +1256,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final StringSetting REMEMBER_LIVE_STREAM_POSITION_TIMES = new StringSetting("morphe_remember_live_stream_position_times", "", false, ImportExport.EXCLUDE);
     public static final EnumSetting<VideoScaleMode> FULLSCREEN_VIDEO_SCALE = new EnumSetting<>("morphe_fullscreen_video_scale", VideoScaleMode.DEFAULT);
     public static final EnumSetting<VideoVerticalAlignment> FULLSCREEN_VIDEO_ALIGNMENT = new EnumSetting<>("morphe_fullscreen_video_alignment", VideoVerticalAlignment.CENTER, new VideoAlignmentAvailability());
-    public static final IntegerSetting FULLSCREEN_VIDEO_ALIGNMENT_OFFSET = new IntegerSetting("morphe_fullscreen_video_alignment_offset", AutomaticAlignmentAvailability.DEFAULT_OFFSET, new AutomaticAlignmentAvailability());
+    public static final IntegerSetting FULLSCREEN_VIDEO_ALIGNMENT_OFFSET = new IntegerSetting("morphe_fullscreen_video_alignment_offset", 0, new AutomaticAlignmentAvailability());
     public static final BooleanSetting FULLSCREEN_VIDEO_ALIGNMENT_HINT_SHOWN = new BooleanSetting("morphe_fullscreen_video_alignment_hint_shown", FALSE, false, ImportExport.EXCLUDE);
 
     // Playback speed (Video)

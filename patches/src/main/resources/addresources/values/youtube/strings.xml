@@ -2188,9 +2188,9 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <string name="morphe_fullscreen_video_alignment_entry_center">Center</string>
     <string name="morphe_fullscreen_video_alignment_entry_bottom">Bottom</string>
     <string name="morphe_fullscreen_video_alignment_entry_automatic">Automatic</string>
-    <string name="morphe_fullscreen_video_alignment_offset_title">Fallback offset (pixels)</string>
-    <string name="morphe_fullscreen_video_alignment_offset_summary">If the playback screen reports no camera cutout, shift landscape videos by this many pixels. Rotating 180° reverses the shift. Use a negative number to swap directions or 0 to stay centered.</string>
-    <string name="morphe_fullscreen_video_alignment_no_cutout">No camera cutout detected. Set a fallback offset in Video → Picture.</string>
+    <string name="morphe_fullscreen_video_alignment_offset_title">Optional 16:9 offset (0 = Automatic)</string>
+    <string name="morphe_fullscreen_video_alignment_offset_summary">Leave at 0 unless the camera still covers the picture. If Android reports no cutout, you can enter the shift in pixels for a 16:9 video. Other ratios adjust automatically. Use a negative value to reverse direction.</string>
+    <string name="morphe_fullscreen_video_alignment_no_cutout">If the camera covers the picture, try the optional 16:9 offset in Video → Picture.</string>
     <string name="morphe_fullscreen_video_alignment_button_title">Show video alignment button</string>
     <string name="morphe_fullscreen_video_alignment_button_summary">Tap to cycle Top, Center, Bottom, and Automatic in fullscreen</string>
     <string name="morphe_fullscreen_video_scale_title">Fullscreen video scale</string>
