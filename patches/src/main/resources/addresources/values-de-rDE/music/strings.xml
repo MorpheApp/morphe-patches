@@ -634,13 +634,15 @@ Wenn du Crossfade pausierst, um ein Musikvideo anzusehen, kann das dazu führen,
 Um sicherzustellen, dass Scrobbling während der Wiedergabe im Hintergrund synchronisiert wird, stelle sicher, dass die App-Akku-Nutzung von YouTube Music auf \"Uneingeschränkt\" eingestellt ist."</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_enabled_ai_hint">Zeigt den Song, den du gerade hörst, in deinem Discord-Benutzerprofilstatus an</string>
-  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence zeigt den aktuellen Titel in Ihrem Discord-Profil an
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence zeigt den aktuell wiedergegebenen Titel auf deinem Discord-Profil
 
-Wenn die Discord-App auf diesem Gerät installiert ist, wird der Titel in dem Konto angezeigt, in dem man angemeldet ist. Andernfalls melden Sie sich mit Ihrem Discord-Konto an
+Wenn die Discord-App auf diesem Gerät installiert ist, wird der Titel für das Konto angezeigt, bei dem sie angemeldet ist. Melde dich andernfalls mit deinem Discord-Konto an
 
-Falls der Titel nicht angezeigt wird, aktivieren Sie in den Datenschutzeinstellungen für Aktivitäten von Discord die Option \"Deine erkannten Aktivitäten mit anderen teilen\"
+Das Cover einer Gerätedatei wird nur angezeigt, wenn du dich mit deinem Discord-Konto anmeldest
 
-Damit dies auch bei der Wiedergabe im Hintergrund funktioniert, setzen Sie die Akkunutzung von YouTube Music auf \"Nicht eingeschränkt\""</string>
+Wenn der Titel nicht angezeigt wird, aktiviere \"Deine erkannten Aktivitäten mit anderen teilen\" in den Aktivitäts-Datenschutzeinstellungen von Discord
+
+Um die Funktion während der Wiedergabe im Hintergrund aufrechtzuerhalten, stelle die Akkunutzung von YouTube Music auf \"Uneingeschränkt\" ein"</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">Künstler</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Songtitel</string>
   <string name="morphe_discord_rpc_button_label_summary">Text der Schaltfläche, die den Titel öffnet</string>

@@ -634,13 +634,15 @@ Att pausa crossfade för att titta på en musikvideo kan lämna vissa videor sva
 För att säkerställa att scrobbling synkroniseras under bakgrundsuppspelning, se till att YouTube Musics appbatterianvändning är inställd på \"Unrestricted\""</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_enabled_ai_hint">Visar låten du lyssnar på i din Discord-profilstatus</string>
-  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence visar den spelade låten i din Discord-profil
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence visar den spelade låten på din Discord-profil
 
-Om Discord-appen är installerad på den här enheten visas låten på det konto som är inloggat. Logga annars in med ditt Discord-konto
+Om Discord-appen är installerad på den här enheten visas låten på kontot som är inloggat där. Annars loggar du in med ditt Discord-konto
 
-Om låten inte visas, aktivera \"Dela dina upptäckta aktiviteter med andra\" i Discords inställningar för integritet för aktivitet
+Albumomslaget för en enhetsfil visas bara om du loggar in med ditt Discord-konto
 
-För att det ska fortsätta fungera under uppspelning i bakgrunden, ställ in batterianvändningen för YouTube Music på \"Obegränsad\""</string>
+Om låten inte visas, aktivera \"Dela dina identifierade aktiviteter med andra\" i aktivitetsintegritetsinställningarna i Discord
+
+För att det ska fungera under bakgrundsuppspelning, ställ in batterianvändningen för YouTube Music på \"Obegränsad\""</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">Artist</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Låttitel</string>
   <string name="morphe_discord_rpc_button_label_summary">Texten på knappen som öppnar låten</string>

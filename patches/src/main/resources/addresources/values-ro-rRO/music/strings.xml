@@ -634,13 +634,15 @@ Ecranul de blocare sau notificarea pot afișa temporar o stare învechită în t
 Pentru a vă asigura că scrobbling-ul este sincronizat în timpul redării în fundal, verificați ca utilizarea bateriei aplicației YouTube Music să fie setată la \"Nerestrictivă\"."</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_enabled_ai_hint">Afișează melodia pe care o asculți în statusul profilului tău de utilizator Discord</string>
-  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence afișează piesa redată pe profilul tău de Discord
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence afișează melodia redată pe profilul tău Discord
 
-Dacă aplicația Discord este instalată pe acest dispozitiv, aceasta afișează piesa pe contul în care este autentificat. În caz contrar, autentifică-te cu contul tău Discord
+Dacă aplicația Discord este instalată pe acest dispozitiv, afișează melodia din contul în care este conectată. Altfel, conectează-te cu contul tău Discord
 
-Dacă piesa nu este afișată, activează „Partajează activitățile detectate cu alții” în setările de Confidențialitate a Activității din Discord
+Coperta unui fișier de pe dispozitiv se afișează doar dacă te conectezi cu contul tău Discord
 
-Pentru a menține funcționarea în timpul redării în fundal, setează utilizarea bateriei pentru YouTube Music ca „Nerestrâns”"</string>
+Dacă melodia nu se afișează, activează „Partajează activitățile detectate cu alții” în setările de confidențialitate a activității din Discord
+
+Pentru ca funcția să rămână activă în timpul redării în fundal, setează utilizarea bateriei pentru YouTube Music la „Fără restricții”"</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">Artist</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Titlul melodiei</string>
   <string name="morphe_discord_rpc_button_label_summary">Textul butonului care deschide piesa</string>

@@ -634,13 +634,15 @@ Crossfaden keskeyttäminen musiikkivideon katsomiseksi voi jättää jotkin vide
 Varmistaaksesi, että scrobbling synkronoidaan taustatoiston aikana, varmista, että YouTube Musiikin sovelluksen akun käyttö on asetettu arvoon \"Rajoittamaton\"."</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_enabled_ai_hint">Näyttää Discord-profiilisi tilassa kappaleen, jota kuuntelet</string>
-  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence näyttää soittavan kappaleen Discord-profiilissasi
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence näyttää toistettavan kappaleen Discord-profiilissasi
 
-Jos Discord-sovellus on asennettu tälle laitteelle, se näyttää kappaleen tilillä, johon on kirjauduttu sisään. Muussa tapauksessa kirjaudu sisään Discord-tililläsi
+Jos Discord-sovellus on asennettu tälle laitteelle, se näyttää kappaleen tilille, johon se on kirjautunut. Muuten kirjaudu sisään Discord-tililläsi
 
-Jos kappaletta ei näy, ota käyttöön \"Jaa havaitut toimintasi muiden kanssa\" Discorden toiminnan yksityisyysasetuksista
+Laitetiedoston kansikuva näkyy vain, jos kirjaudut sisään Discord-tililläsi
 
-Jotta toiminto pysyy käytössä taustatoiston aikana, aseta YouTube Musicin akun käyttö kohtaan \"Rajoittamaton\""</string>
+Jos kappale ei näy, ota Discordin Toiminnan yksityisyys -asetuksissa käyttöön \"Jaa havaitsemasi toiminnot muiden kanssa\"
+
+Jotta se toimii edelleen taustatoiston aikana, aseta YouTube Musicin akun käyttöasetukseksi \"Rajoittamaton\""</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">Artisti</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Kappaleen nimi</string>
   <string name="morphe_discord_rpc_button_label_summary">Painikkeen teksti, joka avaa kappaleen</string>

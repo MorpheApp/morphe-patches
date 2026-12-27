@@ -634,13 +634,15 @@ Pristabdžius crossfade norint žiūrėti muzikinį vaizdo įrašą, kai kurie v
 Kad scrobbling būtų sinchronizuojamas foninio atkūrimo metu, įsitikinkite, kad „YouTube Music“ programėlės baterijos naudojimas nustatytas kaip „Neribojamas“"</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_enabled_ai_hint">Rodo dainą, kurios klausotės, jūsų „Discord“ vartotojo profilio būsenoje</string>
-  <string name="morphe_discord_rpc_about_summary">"„Discord Rich Presence“ rodo grojamą takelį jūsų „Discord“ profilyje
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence rodo grojamą takelį jūsų Discord profilyje
 
-Jei šiame įrenginyje yra įdiegta „Discord“ programėlė, takelis bus rodomas paskyroje, kurioje prisijungta. Kitaip, prisijunkite prie savo „Discord“ paskyros
+Jei Discord programa įdiegta šiame įrenginyje, ji rodo takelį paskyroje, į kurią prisijungta. Priešingu atveju prisijunkite su savo Discord paskyra
 
-Jei takelis nėra rodomas, „Discord“ privatumo nustatymuose įjunkite „Share your detected activities with others“ (dalintis aptikta veikla su kitais)
+Įrenginio failo viršelis rodomas tik tuo atveju, jei prisijungiate su savo Discord paskyra
 
-Kad funkcija veiktų grojant fone, „YouTube Music“ baterijos naudojimą nustatykite kaip „Unrestricted“ (be apribojimų)"</string>
+Jei takelis nerodomas, Discord nustatymuose Activity Privacy skiltyje įjunkite \"Share your detected activities with others\"
+
+Norint, kad veiktų fone grojant, nustatykite YouTube Music akumuliatoriaus naudojimą kaip \"Unrestricted\""</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">Atlikėjas</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Dainos pavadinimas</string>
   <string name="morphe_discord_rpc_button_label_summary">Mygtuko, kuris atidaro takelį, tekstas</string>

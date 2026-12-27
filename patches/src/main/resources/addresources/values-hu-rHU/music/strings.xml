@@ -634,13 +634,15 @@ A crossfade szüneteltetése a zenei videó megtekintéséhez néhány videót f
 A háttérlejátszás közbeni szinkronizálás biztosításához győződjön meg róla, hogy a YouTube Music alkalmazás akkumulátorhasználata \"Korlátozatlan\" értékre van állítva."</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_enabled_ai_hint">Megjeleníti a jelenleg hallgatott dalt a Discord felhasználói profil állapotában</string>
-  <string name="morphe_discord_rpc_about_summary">"A Discord Rich Presence megjeleníti a lejátszási számot a Discord profilodon
+  <string name="morphe_discord_rpc_about_summary">"A Discord Rich Presence megjeleníti a lejátszott számot a Discord profilodon
 
-Ha a Discord alkalmazás telepítve van ezen a készüléken, a bejelentkezett fiókban jeleníti meg a számot. Ellenkező esetben jelentkezz be a Discord fiókoddal
+Ha a Discord alkalmazás telepítve van ezen az eszközön, a szám megjelenik annak a fióknak, amelybe be vagy jelentkezve. Ellenkező esetben jelentkezz be a Discord-fiókodba
 
-Ha a szám nem jelenik meg, kapcsold be a \"Osztom meg az észlelt tevékenységeimet másokkal\" opciót a Discord tevékenységi adatvédelmi beállításai között
+Az eszközön lévő fájl borítója csak akkor jelenik meg, ha a Discord-fiókodba be vagy jelentkezve
 
-A háttérben történő lejátszás során történő működéshez állítsd a YouTube Music akkumulátor-használatát \"Korlátlan\" értékre"</string>
+Ha a szám nem jelenik meg, kapcsold be a \"Felismert tevékenységek megosztása másokkal\" opciót a Discord Tevékenységadatvédelmi beállításaiban
+
+Ahhoz, hogy háttérlejátszás közben is működjön, állítsd a YouTube Music akkumulátor-használatát \"Korlátlan\" értékre"</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">Művész</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Dal címe</string>
   <string name="morphe_discord_rpc_button_label_summary">A számot megnyitó gomb szövege</string>

@@ -634,13 +634,15 @@ Müzik videosu izlemek için çapraz geçişi duraklatmak bazı videoların siya
 Scrobbling'in arka planda çalma sırasında senkronize olduğundan emin olmak için, YouTube Music'in uygulama pil kullanımının \"Kısıtlanmamış\" olarak ayarlandığından emin olun"</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_enabled_ai_hint">Dinlediğiniz şarkıyı Discord kullanıcı profil durumunuzda gösterir</string>
-  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence, çalınan parçayı Discord profilinizde gösterir
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence, YouTube Music'te çalan parçayı Discord profilinizde gösterir
 
-Discord uygulaması bu cihaza yüklüyse, parçayı oturum açılmış olan hesapta gösterir. Aksi takdirde Discord hesabınızla giriş yapın
+Discord uygulaması bu cihaza yüklüyse, giriş yapılmış olan hesapta parçayı gösterir. Aksi takdirde Discord hesabınızla giriş yapın
 
-Parça görünmüyorsa, Discord'un Etkinlik Gizliliği ayarlarından \"Algılanan etkinliklerini başkalarıyla paylaş\" seçeneğini açın
+Cihaz dosyasının kapak resmi yalnızca Discord hesabınızla giriş yaptıysanız gösterilir
 
-Arka planda oynatma sırasında çalışmaya devam etmesi için YouTube Music'in pil kullanımını \"Kısıtlanmamış\" olarak ayarlayın"</string>
+Parça görünmüyorsa, Discord'un Etkinlik Gizliliği ayarlarında \"Algılanan etkinliklerimi diğerleriyle paylaş\" seçeneğini açın
+
+Arka planda çalma sırasında çalışmaya devam etmesi için YouTube Music'in pil kullanımını \"Kısıtlama yok\" olarak ayarlayın"</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">Sanatçı</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Şarkı başlığı</string>
   <string name="morphe_discord_rpc_button_label_summary">Parçayı açan butonun metni</string>

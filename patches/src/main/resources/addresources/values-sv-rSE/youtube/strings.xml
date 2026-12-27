@@ -2967,8 +2967,14 @@ Yandex får länken och titeln för varje video du översätter, samt din IP-adr
 Serverns ägare kan se din IP-adress, de videor du översätter och ljudet som skickas till Yandex.
 
 Den levande rösten fungerar bara direkt eller med en anpassad server, som också får åtkomst till ditt Yandex-konto"</string>
+  <string name="morphe_vot_yandex_sign_in">Logga in</string>
   <string name="morphe_vot_yandex_sign_in_again">Logga in på Yandex igen för att använda den levande rösten</string>
   <string name="morphe_vot_yandex_sign_in_failed">Det gick inte att logga in på Yandex</string>
+  <string name="morphe_vot_yandex_token_title">Ange token</string>
+  <string name="morphe_vot_yandex_token_message">"Använd detta om inloggningssidan inte fungerar. Klistra in Yandex-token för Voice Over Translation, till exempel från webbläsartillägget, eller adressen till sidan som innehåller token
+
+Dela aldrig token, eftersom den ger åtkomst till ditt Yandex-konto"</string>
+  <string name="morphe_vot_yandex_token_invalid">Yandex godkänner inte denna token</string>
   <string name="morphe_vot_yandex_track_downloading">Laddar ned översättningen: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex översätter</string>
   <string name="morphe_vot_yandex_uploading">Skickar ljudet till Yandex</string>

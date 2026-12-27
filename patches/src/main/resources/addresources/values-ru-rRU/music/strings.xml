@@ -634,13 +634,15 @@ Second \"item\" text"</string>
 Чтобы скробблинг работал при фоновом воспроизведении, для YouTube Music должен быть выбран режим расхода батареи \"Без ограничений\""</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_enabled_ai_hint">Отображает песню, которую вы слушаете, в статусе вашего профиля Discord</string>
-  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence отображает воспроизводимый трек в вашем профиле Discord
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence показывает воспроизводимый трек в вашем профиле Discord
 
 Если приложение Discord установлено на этом устройстве, трек отображается в аккаунте, в который выполнен вход. В противном случае войдите в свой аккаунт Discord
 
-Если трек не отображается, включите «Передавать информацию о ваших действиях другим пользователям» в настройках конфиденциальности Discord
+Обложка файла на устройстве отображается только при входе в аккаунт Discord
 
-Чтобы функция работала во время фонового воспроизведения, установите использование батареи для YouTube Music на «Не ограничено»"</string>
+Если трек не отображается, включите параметр \"Делиться обнаруженными действиями с другими\" в настройках конфиденциальности действий в Discord
+
+Чтобы воспроизведение в фоновом режиме работало стабильно, установите для использования батареи приложением YouTube Music значение \"Без ограничений\""</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">Исполнитель</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Название песни</string>
   <string name="morphe_discord_rpc_button_label_summary">Текст кнопки, открывающей трек</string>

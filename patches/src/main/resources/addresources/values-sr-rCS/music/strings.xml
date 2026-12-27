@@ -634,13 +634,15 @@ Pauziranje Crossfade-a da biste gledali muzički spot može ostaviti neke spotov
 Da biste obezbedili sinhronizaciju scrobbling-a tokom reprodukcije u pozadini, uverite se da je korišćenje baterije aplikacije YouTube Music podešeno na \"Nestrojeno\""</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_enabled_ai_hint">Prikazuje pesmu koju slušate u statusu vašeg Discord korisničkog profila</string>
-  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence prikazuje traku koja se reprodukuje na vašem Discord profilu
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence prikazuje numeru koja se trenutno pušta na vašem Discord profilu
 
-Ako je Discord aplikacija instalirana na ovom uređaju, prikazuje traku na nalogu na koji je prijavljena. U suprotnom, prijavite se sa svojim Discord nalogom
+Ako je Discord aplikacija instalirana na ovom uređaju, prikazuje numeru na nalogu na koji je prijavljena. U suprotnom, prijavite se sa svojim Discord nalogom
 
-Ako se traka ne prikazuje, uključite \"Share your detected activities with others\" u Activity Privacy podešavanjima Discord-a
+Omot datoteke sa uređaja se prikazuje samo ako se prijavite sa svojim Discord nalogom
 
-Da biste omogućili rad tokom reprodukcije u pozadini, postavite potrošnju baterije za YouTube Music na \"Unrestricted\""</string>
+Ako se numera ne prikazuje, uključite opciju \"Share your detected activities with others\" u podešavanjima Activity Privacy na Discord-u
+
+Da bi radilo tokom reprodukcije u pozadini, postavite potrošnju baterije za YouTube Music na \"Unrestricted\""</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">Izvođač</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Naslov pesme</string>
   <string name="morphe_discord_rpc_button_label_summary">Tekst dugmeta koje otvara traku</string>

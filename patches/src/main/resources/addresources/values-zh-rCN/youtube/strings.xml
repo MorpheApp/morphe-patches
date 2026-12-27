@@ -201,7 +201,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_long_press_menu_title">长按打开视频菜单</string>
   <string name="morphe_feed_long_press_menu_summary">在信息流视频中任意位置长按可打开其菜单</string>
   <string name="morphe_feed_watch_later_button_title">在缩略图上显示稍后观看按钮</string>
-  <string name="morphe_feed_watch_later_button_summary">在 Feed 视频的缩略图上显示“稍后观看”按钮，如果视频已保存则显示勾选标记。点击可保存或移除视频，长按可打开“保存到播放列表”</string>
+  <string name="morphe_feed_watch_later_button_summary">在信息流视频的缩略图上显示「稍后观看」按钮，如果视频已保存则显示勾选标记。点击可保存或移除视频，长按可打开「保存到播放列表」</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">触感反馈</string>
   <string name="morphe_disable_haptic_feedback_chapters_title">禁用章节触感反馈</string>
@@ -294,11 +294,11 @@ Second \"item\" text"</string>
   <!-- interaction.livecalendar.liveStreamCalendarPatch -->
   <string name="morphe_live_stream_calendar_title">将直播添加到日历</string>
   <!-- 'Notify me' should be translated using the same localized wording YouTube displays for the button of an upcoming live stream. -->
-  <string name="morphe_live_stream_calendar_summary">点击即将开始的直播上的“提醒我”，会提示将其添加到日历；关闭提醒时，会提示将其从日历中移除</string>
+  <string name="morphe_live_stream_calendar_summary">点击即将开始的直播上的「通知我」，会提示将其添加到日历；关闭提醒时，会提示将其从日历中移除</string>
   <string name="morphe_live_stream_calendar_access_allow">允许</string>
   <string name="morphe_live_stream_calendar_access_first">请先允许访问日历</string>
   <string name="morphe_live_stream_calendar_access_message">接下来选择日历</string>
-  <string name="morphe_live_stream_calendar_access_settings">打开“权限”，然后允许“日历”</string>
+  <string name="morphe_live_stream_calendar_access_settings">打开权限管理，然后允许「日历」权限</string>
   <string name="morphe_live_stream_calendar_access_title">需要日历访问权限</string>
   <string name="morphe_live_stream_calendar_add">添加</string>
   <string name="morphe_live_stream_calendar_add_duplicate">仍然添加</string>
@@ -754,7 +754,7 @@ Second \"item\" text"</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">隐藏首页按钮</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
-  <string name="morphe_you_button">个人中心</string>
+  <string name="morphe_you_button">「我」</string>
   <string name="morphe_move_you_button_to_toolbar_title">将「我」按钮移至工具栏</string>
   <string name="morphe_move_you_button_to_toolbar_summary">在工具栏而非导航栏中显示「我」按钮</string>
   <string name="morphe_hide_you_button_title">隐藏「我」按钮</string>
@@ -819,10 +819,10 @@ Second \"item\" text"</string>
   <string name="morphe_you_button_account_switcher_title">账号切换器快捷方式</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">长按「我」按钮以打开账号切换器</string>
-  <string name="morphe_you_tab_icon_title">“You”标签图标</string>
+  <string name="morphe_you_tab_icon_title">「我」页面图标</string>
   <string name="morphe_you_tab_icon_entry_account_picture">账户头像</string>
   <string name="morphe_you_tab_icon_entry_generic">通用账户图标</string>
-  <string name="morphe_you_tab_icon_entry_library">视频库图标，标签名为“资料库”</string>
+  <string name="morphe_you_tab_icon_entry_library">视频库图标，标签名为「媒体库」</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">悬浮按钮</string>
   <string name="morphe_overlay_buttons_screen_summary">选择要在视频播放器上显示的按钮</string>
@@ -1186,7 +1186,7 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_dearrow_guidelines_popup_title">遵循指南</string>
   <string name="morphe_dearrow_guidelines_popup_already_read">已读</string>
   <string name="morphe_dearrow_guidelines_popup_content">在提交或为标题和缩略图投票之前，请阅读 DeArrow 指南</string>
-  <string name="morphe_dearrow_guidelines_popup_open">展示</string>
+  <string name="morphe_dearrow_guidelines_popup_open">显示</string>
   <string name="morphe_dearrow_private_user_id_summary">与 SponsorBlock 相同的用户 ID。此 ID 应保持私密。它就像密码一样，不应与任何人共享。如果有人获得此 ID，他们就可以冒充您</string>
   <string name="morphe_dearrow_submitting_title">正在提交标题和缩略图</string>
   <string name="morphe_dearrow_icon_title">显示原始标题 &amp; 缩略图的图标</string>
@@ -1318,19 +1318,19 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_change_form_factor_user_dialog_message">"更改包括：
 
 平板电脑布局
-• 隐藏社区帖子
-• 无法使用“Feed 中播放”设置
-• Shorts 中无法使用 Remix 按钮和声音按钮
-• 可能无法使用“更多视频”叠加层
+• 社区帖子将被隐藏
+• 无法使用「在信息流中播放」设置
+• Shorts 中无法使用混剪按钮和声音按钮
+• 可能无法使用「更多视频」叠加层
 • 显示未折叠的旧视频操作栏
-• 弹出式菜单项可能无法正常工作
+• 弹出式菜单中的项目可能无法正常工作
 
 车载布局
-• Feed 按主题和频道组织
-• 无法使用“Feed 中播放”设置
-• Shorts 中无法使用 Remix 按钮和声音按钮
-• 可能无法使用“更多视频”叠加层
-• Shorts 在常规播放器中打开
+• 信息流按主题和频道组织
+• 无法使用「在信息流中播放」设置
+• Shorts 中无法使用混剪按钮和声音按钮
+• 可能无法使用「更多视频」叠加层
+• Shorts 将在常规播放器中打开
 • 显示未折叠的旧视频操作栏"</string>
   <string name="morphe_change_form_factor_car_display_title">车载显示屏上的车载布局</string>
   <string name="morphe_change_form_factor_car_display_any_title">在任何外部显示屏上使用</string>
@@ -1394,7 +1394,7 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_hide_account_menu_filter_strings_title">「资料库」/「我」页面底部的菜单筛选</string>
   <string name="morphe_filter_names_add_text_hint">要隐藏的名称部分</string>
   <string name="morphe_filter_names_discovered_hint">项目在应用中显示后将列在此处</string>
-  <string name="morphe_hide_account_menu_filter_strings_summary">要隐藏的“资料库/您”底部菜单项</string>
+  <string name="morphe_hide_account_menu_filter_strings_summary">要隐藏的「媒体库」/「我」页面底部菜单项</string>
   <string name="morphe_hide_account_menu_liked_videos_title">隐藏“赞过视频”</string>
   <string name="morphe_hide_account_menu_privacy_tos_footer_title">隐藏“隐私政策”和“服务条款”页脚</string>
   <string name="morphe_hide_account_menu_watch_later_title">隐藏“稍后观看”</string>
@@ -1511,7 +1511,7 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_hide_view_count_title">隐藏观看次数</string>
   <!-- Translations should match the language used in 'morphe_hide_upload_time_summary'. -->
   <string name="morphe_hide_view_count_summary">"限制：
-• Shorts 专区可能仍会显示观看次数
+• Shorts 搁架可能仍会显示观看次数
 • 不适用于车载布局"</string>
   <!-- 'View channel' should be translated using the same localized wording YouTube displays for the button.
           This button appears under the account name at the top of the 'You' tab. -->
@@ -2321,9 +2321,9 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_daily_video_limit_screen_title">每日视频限制</string>
   <string name="morphe_daily_video_limit_screen_summary">在一天中观看一定数量的视频后，隐藏首页和订阅信息流</string>
   <string name="morphe_daily_video_limit_enabled_title">启用每日视频限制</string>
-  <string name="morphe_daily_video_limit_enabled_summary">达到每日限制后，首页和订阅 Feed 将被隐藏。仅在 Feed 中播放的视频不计入其中</string>
+  <string name="morphe_daily_video_limit_enabled_summary">达到每日限制后，首页和订阅信息流将被隐藏。仅在信息流中播放的视频不计入其中</string>
   <string name="morphe_daily_video_limit_max_title">每日最大视频数</string>
-  <string name="morphe_daily_video_limit_max_summary">在隐藏 Feed 之前每天可观看的唯一视频最大数量。将在午夜自动重置</string>
+  <string name="morphe_daily_video_limit_max_summary">在隐藏信息流之前每天可观看的唯一视频最大数量。将在午夜自动重置</string>
   <string name="morphe_daily_video_limit_reached_message">已达到每日视频上限 (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_render_next_title">RenderNext 日志记录</string>
@@ -2958,8 +2958,14 @@ AVC (H.264)
   <string name="morphe_vot_yandex_server_title">Yandex 代理服务器</string>
   <string name="morphe_vot_yandex_server_direct">直接连接</string>
   <string name="morphe_vot_yandex_server_user_dialog_message">"如果您所在网络屏蔽了 Yandex，代理服务器会有所帮助。列出的服务器由志愿者运行，并非由 Yandex 或 Morphe 运营，可能随时停止工作。\n\n服务器所有者可以看到您的 IP 地址、您翻译的视频以及发送给 Yandex 的音频。\n\n实时语音仅支持直接连接或自定义服务器，而自定义服务器还会获得您 Yandex 账户的访问权限"</string>
+  <string name="morphe_vot_yandex_sign_in">登录</string>
   <string name="morphe_vot_yandex_sign_in_again">请重新登录 Yandex 以使用实时语音</string>
   <string name="morphe_vot_yandex_sign_in_failed">无法登录 Yandex</string>
+  <string name="morphe_vot_yandex_token_title">输入令牌</string>
+  <string name="morphe_vot_yandex_token_message">"如果登录页面无法使用，请使用此方式。粘贴 Voice Over Translation 的 Yandex 令牌（例如来自其浏览器扩展程序的令牌），或包含该令牌的页面地址
+
+切勿分享该令牌，它可访问您的 Yandex 账户"</string>
+  <string name="morphe_vot_yandex_token_invalid">Yandex 不接受此令牌</string>
   <string name="morphe_vot_yandex_track_downloading">正在下载翻译：%s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex 正在翻译</string>
   <string name="morphe_vot_yandex_uploading">正在将音频发送至 Yandex</string>

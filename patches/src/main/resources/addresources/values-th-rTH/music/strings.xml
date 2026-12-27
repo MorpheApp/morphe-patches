@@ -634,13 +634,15 @@ Second \"item\" text"</string>
 เพื่อให้แน่ใจว่าการ scrobbling จะซิงค์ระหว่างการเล่นในเบื้องหลัง ตรวจสอบให้แน่ใจว่าการใช้แบตเตอรี่ของแอป YouTube Music ถูกตั้งค่าเป็น \"ไม่จำกัด\""</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_enabled_ai_hint">แสดงเพลงที่คุณกำลังฟังอยู่บนสถานะโปรไฟล์ผู้ใช้ Discord ของคุณ</string>
-  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence จะแสดงแทร็กที่กำลังเล่นบนโปรไฟล์ Discord ของคุณ
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence แสดงเพลงที่กำลังเล่นบนโปรไฟล์ Discord ของคุณ
 
-หากติดตั้งแอป Discord ในอุปกรณ์นี้ จะแสดงแทร็กบนบัญชีที่เข้าสู่ระบบไว้ มิฉะนั้น ให้เข้าสู่ระบบด้วยบัญชี Discord ของคุณ
+หากติดตั้งแอป Discord บนอุปกรณ์นี้ จะแสดงเพลงในบัญชีที่ล็อกอินอยู่ มิฉะนั้น ให้ล็อกอินด้วยบัญชี Discord ของคุณ
 
-หากแทร็กไม่แสดง ให้เปิด \"แชร์กิจกรรมที่ตรวจพบกับผู้อื่น\" ในการตั้งค่าความเป็นส่วนตัวของกิจกรรมใน Discord
+ปกของไฟล์บนอุปกรณ์จะแสดงก็ต่อเมื่อคุณล็อกอินด้วยบัญชี Discord ของคุณ
 
-เพื่อให้ทำงานได้ในระหว่างการเล่นพื้นหลัง ให้ตั้งค่าการใช้แบตเตอรี่ของ YouTube Music เป็น \"ไม่จำกัด\""</string>
+หากเพลงไม่แสดง ให้เปิด \"Share your detected activities with others\" ในการตั้งค่า Activity Privacy ของ Discord
+
+เพื่อให้ทำงานต่อเนื่องขณะเล่นในพื้นหลัง ให้ตั้งค่าการใช้งานแบตเตอรี่ของ YouTube Music เป็น \"Unrestricted\""</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">ศิลปิน</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">ชื่อเพลง</string>
   <string name="morphe_discord_rpc_button_label_summary">ข้อความของปุ่มที่จะเปิดแทร็ก</string>

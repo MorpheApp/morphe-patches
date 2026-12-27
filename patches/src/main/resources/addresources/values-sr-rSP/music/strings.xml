@@ -634,13 +634,15 @@ Second \"item\" text"</string>
 Да бисте осигурали синхронизацију scrobbling-а током репродукције у позадини, уверите се да је коришћење батерије за апликацију YouTube Music постављено на \"Неограничено\""</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_enabled_ai_hint">Приказује песму коју слушате на статусу вашег Discord корисничког профила</string>
-  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence приказује траку која се пушта на вашем Discord профилу
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence приказује нумеру која се репродукује на вашем Discord профилу
 
-Ако је Discord апликација инсталирана на овом уређају, приказиваће траку на налогу на који је пријављена. У супротном, пријавите се на свој Discord налог
+Ако је Discord апликација инсталирана на овом уређају, приказује нумеру на налогу на који је пријављена. У супротном, пријавите се са својим Discord налогом
 
-Ако се трака не приказује, укључите \"Share your detected activities with others\" у Activity Privacy подешавањима Discord-а
+Омот датотеке уређаја приказује се само ако се пријавите са својим Discord налогом
 
-Да би ово функционисало током репродукције у позадини, поставите потрошњу батерије за YouTube Music на \"Unrestricted\""</string>
+Ако нумера не буде приказана, укључите опцију \"Share your detected activities with others\" у подешавањима Activity Privacy у Discord-у
+
+Да бисте одржали рад током репродукције у позадини, подесите потрошњу батерије за YouTube Music на \"Unrestricted\""</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">Уметник</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Наслов песме</string>
   <string name="morphe_discord_rpc_button_label_summary">Текст дугмета које отвара траку</string>

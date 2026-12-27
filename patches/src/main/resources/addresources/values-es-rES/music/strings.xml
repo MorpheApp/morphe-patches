@@ -636,11 +636,13 @@ Para garantizar que la sincronización se realice durante la reproducción en se
   <string name="morphe_discord_rpc_enabled_ai_hint">Muestra la canción que estás escuchando en el estado de tu perfil de usuario de Discord</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence muestra la pista que se está reproduciendo en tu perfil de Discord
 
-Si la aplicación de Discord está instalada en este dispositivo, se muestra la pista en la cuenta en la que se ha iniciado sesión. De lo contrario, inicia sesión con tu cuenta de Discord
+Si la aplicación de Discord está instalada en este dispositivo, muestra la pista de la cuenta en la que has iniciado sesión. De lo contrario, inicia sesión con tu cuenta de Discord
 
-Si la pista no aparece, activa \"Comparte tus actividades detectadas con otros\" en la configuración de Privacidad de la actividad de Discord
+La portada de un archivo del dispositivo solo se muestra si inicias sesión con tu cuenta de Discord
 
-Para que siga funcionando durante la reproducción en segundo plano, establece el uso de batería de YouTube Music en \"Sin restricciones\""</string>
+Si la pista no se muestra, activa \"Compartir tus actividades detectadas con otros\" en la configuración de privacidad de actividad de Discord
+
+Para que siga funcionando durante la reproducción en segundo plano, configura el uso de batería de YouTube Music como \"Sin restricciones\""</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">Artista</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Título de la canción</string>
   <string name="morphe_discord_rpc_button_label_summary">Texto del botón que abre la pista</string>

@@ -636,11 +636,13 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_enabled_ai_hint">Показує пісню, яку ви слухаєте, у статусі профілю користувача Discord</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence показує трек, що відтворюється, у вашому профілі Discord
 
-Якщо застосунок Discord встановлено на цьому пристрої, трек показується в обліковому записі, під яким здійснено вхід. В іншому випадку увійдіть у свій обліковий запис Discord
+Якщо застосунок Discord встановлено на цьому пристрої, трек відображається в обліковому записі, до якого виконано вхід. Інакше увійдіть у свій обліковий запис Discord
 
-Якщо трек не показується, увімкніть \"Поділитися виявленими діями з іншими\" в налаштуваннях конфіденційності дій Discord
+Обкладинка файлу на пристрої відображається лише тоді, коли ви увійшли в обліковий запис Discord
 
-Щоб функція працювала під час відтворення у фоновому режимі, встановіть використання батареї для YouTube Music на \"Не обмежено\""</string>
+Якщо трек не відображається, увімкніть параметр \"Ділитися виявленими активностями з іншими\" в налаштуваннях конфіденційності активності Discord
+
+Щоб він продовжував працювати у фоновому режимі, встановіть для YouTube Music використання батареї \"Без обмежень\""</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">Виконавець</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Назва пісні</string>
   <string name="morphe_discord_rpc_button_label_summary">Текст кнопки, що відкриває трек</string>
@@ -1060,9 +1062,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Пружинна</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Спокійна</string>
   <string name="morphe_music_lyrics_scroll_animation_style_label">Стиль анімації</string>
-  <string name="morphe_music_lyrics_scroll_animation_simple_desc">Переміщує всі рядки разом із прямою прокруткою, заощаджуючи заряд акумулятора на повільніших пристроях</string>
-  <string name="morphe_music_lyrics_scroll_animation_spring_desc">Переміщує кожен рядок трохи після попереднього з плавною пружинною кривою</string>
-  <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Прокручує повільніше з плавною хвилею і зберігає неактивні рядки повного розміру</string>
+  <string name="morphe_music_lyrics_scroll_animation_simple_desc">Переміщує всі рядки разом простим прокручуванням, заощаджуючи заряд батареї на повільніших пристроях</string>
+  <string name="morphe_music_lyrics_scroll_animation_spring_desc">Переміщує кожен рядок трохи пізніше за попередній з плавним пружинним ефектом</string>
+  <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Прокручує повільніше з м\'якою хвилею та зберігає повний розмір неактивних рядків</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Розмиття неактивних рядків</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">М\'яко розмиває кожен рядок, який зараз не співається, і чим далі рядок, тим сильніше розмиття (Android 12 і новіше). До Android 12 неактивні рядки залишаються чіткими</string>
   <string name="morphe_music_lyrics_gap_dots_title">Показувати крапки інструментальної перерви</string>
@@ -1073,8 +1075,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_line_scale_summary">Малює кожен рядок, що зараз не виконується, трохи меншим, на додачу до затемнення</string>
   <string name="morphe_music_lyrics_split_background_title">Показувати бек-вокал окремо</string>
   <string name="morphe_music_lyrics_split_background_summary">Відокремлює бек-вокал і гармонію від основного рядка. Виносить бек-вокал, записаний у дужках, наприклад \"(Oh) I want you\", із рядка основного вокалу в окремий, тьмяніший рядок</string>
-  <string name="morphe_music_lyrics_preserve_background_brackets_title">Зберігати дужки у фонових вокалах</string>
-  <string name="morphe_music_lyrics_preserve_background_brackets_summary">Зберігає круглі дужки на кшталт \"(Oh)\" навколо фонових вокалів, включно з їх перекладами та транслітерацією</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_title">Зберігати дужки навколо бек-вокалу</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_summary">Зберігає круглі дужки на кшталт \"(Oh)\" навколо бек-вокалу, зокрема в перекладах і романізації</string>
   <string name="morphe_music_lyrics_hidden_lines_title">Приховувати рядки тексту пісні</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_none">Вимк.</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_played">Відтворені рядки</string>
@@ -1235,12 +1237,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Застосувати вирівнювання</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Запросити транскрипцію QuickLRC</string>
   <string name="morphe_music_lyrics_none_available">Тексти недоступні</string>
-  <string name="morphe_music_lyrics_none_available_subtitle">Натисніть і утримуйте оновлення внизу, щоб знайти або імпортувати текст пісні</string>
+  <string name="morphe_music_lyrics_none_available_subtitle">Натисніть і утримуйте кнопку оновлення внизу, щоб знайти або імпортувати текст пісні</string>
   <string name="morphe_music_lyrics_instrumental">Інструментал</string>
-  <string name="morphe_music_lyrics_instrumental_subtitle_1">Насолоджуйтеся музикою</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_1">Віддайтеся потоку та насолоджуйтеся музикою</string>
   <string name="morphe_music_lyrics_instrumental_subtitle_2">Тут немає вокалу, лише музика</string>
-  <string name="morphe_music_lyrics_instrumental_subtitle_3">Розслабтеся і слухайте мелодію</string>
-  <string name="morphe_music_lyrics_instrumental_subtitle_4">Чиста музика, слів не потрібно</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_3">Розслабтеся та дайте мелодії звучати</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_4">Чиста музика, слова не потрібні</string>
   <string name="morphe_music_lyrics_show_instrumental_title">Показувати інструментал</string>
   <string name="morphe_music_lyrics_show_instrumental_summary">Показує \"Інструментал\" на сторінці з текстом для інструментальних треків замість тексту пісні</string>
   <string name="morphe_music_lyrics_transcribe_working">Транскрибування</string>
@@ -1740,9 +1742,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_ask_music_replace_message">Замініть %s іншою піснею</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">Спектрограма</string>
-  <string name="morphe_music_spectrogram_summary">Додає спектрограму до меню плеєра, яка показує спектрограму пісні в реальному часі</string>
+  <string name="morphe_music_spectrogram_summary">Додає до меню плеєра пункт \"Спектрограма\", який показує спектрограму пісні в реальному часі</string>
   <string name="morphe_music_spectrogram_top_bar_button_title">Кнопка спектрограми у верхній панелі</string>
-  <string name="morphe_music_spectrogram_top_bar_button_summary">Переміщує спектрограму з меню плеєра у верхню панель плеєра</string>
+  <string name="morphe_music_spectrogram_top_bar_button_summary">Переміщує \"Спектрограму\" з меню плеєра на його верхню панель</string>
   <string name="morphe_music_spectrogram_settings">Налаштування</string>
   <string name="morphe_music_spectrogram_now">зараз</string>
   <string name="morphe_music_spectrogram_waiting">Відтворіть пісню, щоб побачити її тут</string>

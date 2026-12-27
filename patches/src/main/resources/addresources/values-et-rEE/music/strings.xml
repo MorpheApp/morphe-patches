@@ -634,13 +634,15 @@ Kui peatad sujuva ülemineku muusikavideo vaatamiseks, võib video jääda musta
 Et tagada scrobblingi sünkroonimine taustal taasesituse ajal, veendu, et YouTube Musicu rakenduse aku kasutuse seadeks on määratud \"Piiranguteta\""</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_enabled_ai_hint">Kuvab sinu Discordi kasutajaprofiili staatuses laulu, mida kuulad</string>
-  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence kuvab mängivat lugu teie Discordi profiilis
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence kuvab sinu Discordi profiilil esitatavat lugu
 
-Kui Discordi rakendus on sellele seadmele installitud, kuvatakse lugu kontol, millega on sisse logitud. Vastasel juhul logige sisse oma Discordi kontoga
+Kui Discordi rakendus on selles seadmes installitud, kuvab see lugu kontol, millesse see on sisse logitud. Vastasel juhul logi sisse oma Discordi kontoga
 
-Kui lugu ei kuvata, lülitage Discordi tegevuse privaatsuse seadetes sisse valik \"Jaga oma tuvastatud tegevusi teistega\"
+Seadme faili kaane kuvamiseks pead sisse logima oma Discordi kontoga
 
-Et see töötaks ka taustal esituse ajal, määrake YouTube Musicu akukasutus seadeks \"Piiranguteta\""</string>
+Kui lugu ei kuvata, lülita Discordi tegevuse privaatsuse seadetes sisse valik \"Jaga oma tuvastatud tegevusi teistega\"
+
+Taustal esitamise ajal töötamise tagamiseks sea YouTube Musicu akukasutus valikule \"Piiranguteta\""</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">Esitaja</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Laulu pealkiri</string>
   <string name="morphe_discord_rpc_button_label_summary">Nupu tekst, mis avab loo</string>
@@ -669,11 +671,11 @@ Nõuab sisselogimist oma Discordi kontoga"</string>
   <string name="morphe_music_soundproof_threshold_title">Tuvastamise lävi</string>
   <string name="morphe_music_soundproof_minimum_ai_percent_title">Minimaalsed AI hääled</string>
   <string name="morphe_music_soundproof_minimum_ai_percent_summary">Esineja on tehisintellekt, kui vähemalt selline osa tema häältest viitab tehisintellektile</string>
-  <string name="morphe_music_soundproof_minimum_votes_title">Minimaalne häältede arv</string>
+  <string name="morphe_music_soundproof_minimum_votes_title">Minimaalne häälte arv</string>
   <string name="morphe_music_soundproof_minimum_votes_summary">Artiste, kellel on hääletusi vähem kui siin märgitud, ei hüppata kunagi mööda</string>
   <!-- %1$s is the artist name, %2$s the share of AI votes. Example: Skipped 10mm (AI, 100%) -->
-  <string name="morphe_music_soundproof_skipped_toast">Jäeti üle %1$s (AI, %2$s%%)</string>
-  <string name="morphe_music_soundproof_button_description">SoundProof häälab selle esitaja poolt</string>
+  <string name="morphe_music_soundproof_skipped_toast">Jäeti vahele %1$s (AI, %2$s%%)</string>
+  <string name="morphe_music_soundproof_button_description">SoundProof hääletab selle esitaja poolt</string>
   <string name="morphe_music_soundproof_sheet_verified">Kinnitatud</string>
   <!-- Share of the votes on the majority side. Example: 93% AI -->
   <string name="morphe_music_soundproof_sheet_percent_ai">%s%% AI</string>
@@ -1741,7 +1743,7 @@ Salvestusruum
   <string name="morphe_music_ask_music_replace_message">Asenda %s teise lauluga</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">Spektrogramm</string>
-  <string name="morphe_music_spectrogram_summary">Lisab mängija menüüsse spektrogrammi, mis kuvab loo reaalajas spektrogrammi</string>
+  <string name="morphe_music_spectrogram_summary">Lisab pleieri menüüsse Spektrogrammi, mis kuvab loo reaalajas spektrogrammi</string>
   <string name="morphe_music_spectrogram_top_bar_button_title">Spektrogrammi nupp ülaribal</string>
   <string name="morphe_music_spectrogram_top_bar_button_summary">Teisaldab spektrogrammi mängija menüüst mängija ülaribale</string>
   <string name="morphe_music_spectrogram_settings">Seaded</string>

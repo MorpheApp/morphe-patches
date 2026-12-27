@@ -634,13 +634,15 @@ Pauziranje crossfadea radi gledanja glazbenog videozapisa može ostaviti neke vi
 Kako biste osigurali sinkronizaciju scrobblinga tijekom reprodukcije u pozadini, provjerite da je upotreba baterije aplikacije YouTube Music postavljena na \"Neograničeno\""</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_enabled_ai_hint">Prikazuje pjesmu koju slušate u statusu vašeg Discord korisničkog profila</string>
-  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence prikazuje pjesmu koja se reproducira na vašem Discord profilu
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence prikazuje trenutačno reproducirani zapis na vašem Discord profilu
 
-Ako je aplikacija Discord instalirana na ovom uređaju, prikazat će pjesmu na računu na koji je prijavljena. U suprotnom, prijavite se sa svojim Discord računom
+Ako je aplikacija Discord instalirana na ovom uređaju, prikazuje zapis na računu u koji ste prijavljeni. U suprotnom se prijavite svojim Discord računom
 
-Ako se pjesma ne prikazuje, uključite \"Dijeli svoje detektirane aktivnosti s drugima\" u postavkama privatnosti aktivnosti u Discordu
+Naslovna slika datoteke na uređaju prikazuje se samo ako se prijavite svojim Discord računom
 
-Kako bi funkcija radila tijekom reprodukcije u pozadini, postavite potrošnju baterije za YouTube Music na \"Neograničeno\""</string>
+Ako se zapis ne prikazuje, uključite opciju \"Dijeli otkrivene aktivnosti s drugima\" u postavkama privatnosti aktivnosti u Discordu
+
+Da bi radio tijekom reprodukcije u pozadini, postavite potrošnju baterije za YouTube Music na \"Neograničeno\""</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">Uitvođač</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Naslov pjesme</string>
   <string name="morphe_discord_rpc_button_label_summary">Tekst gumba koji otvara pjesmu</string>

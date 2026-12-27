@@ -636,9 +636,11 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_enabled_ai_hint">Discord 사용자 프로필 상태에 현재 듣고 있는 곡을 표시합니다</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence는 Discord 프로필에 재생 중인 트랙을 표시합니다
 
-이 기기에 Discord 앱이 설치되어 있는 경우, 로그인된 계정에 트랙을 표시합니다. 그렇지 않은 경우 Discord 계정으로 로그인하세요
+Discord 앱이 이 기기에 설치되어 있으면 로그인된 계정에 트랙을 표시합니다. 그렇지 않으면 Discord 계정으로 로그인하세요
 
-트랙이 표시되지 않는 경우, Discord의 활동 개인정보 보호 설정에서 \"감지된 활동을 다른 사용자와 공유\"를 켜세요
+기기 파일의 앨범 커버는 Discord 계정으로 로그인한 경우에만 표시됩니다
+
+트랙이 표시되지 않으면 Discord의 활동 개인정보 보호 설정에서 \"다른 사람과 감지된 활동 공유\"를 켜세요
 
 백그라운드 재생 중에도 계속 작동하게 하려면 YouTube Music의 배터리 사용량을 \"제한 없음\"으로 설정하세요"</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">아티스트</string>

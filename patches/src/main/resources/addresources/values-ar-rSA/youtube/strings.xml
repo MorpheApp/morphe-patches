@@ -112,7 +112,7 @@ Second \"item\" text"</string>
   <string name="morphe_copy_comments_summary">اضغط مع الاستمرار على تعليق لنسخه</string>
   <string name="morphe_copy_comments_success">تم نسخ التعليق إلى الحافظة</string>
   <string name="morphe_copy_post_text_title">نسخ نص المنشور</string>
-  <string name="morphe_copy_post_text_summary">اضغط مطولاً على منشور لنسخ نصه الكامل بدلاً من تحديد جزء منه</string>
+  <string name="morphe_copy_post_text_summary">اضغط مطولًا على منشور لنسخ نصه الكامل بدلًا من تحديد جزء منه</string>
   <string name="morphe_copy_select_text_title">تحديد نص الأوصاف والمنشورات</string>
   <string name="morphe_copy_select_text_summary">اضغط مع الاستمرار على وصف فيديو أو منشور لتحديد ونسخ أي جزء منه</string>
   <string name="morphe_copy_select_text_copy_all">نسخ الكل</string>
@@ -497,14 +497,14 @@ Second \"item\" text"</string>
   <string name="morphe_save_to_playlist_search_hint">البحث في قوائم التشغيل</string>
   <!-- interaction.postimages.openPostImagesFullscreenPatch -->
   <string name="morphe_open_post_images_fullscreen_title">فتح صور المنشور في وضع ملء الشاشة</string>
-  <string name="morphe_open_post_images_fullscreen_summary">النقر على صورة منشور يفتحها في ملء الشاشة بدلاً من خلاصة المنشورات أو المجتمع</string>
+  <string name="morphe_open_post_images_fullscreen_summary">النقر على صورة منشور يفتحها في ملء الشاشة بدلًا من خلاصة المنشورات أو المنتدى</string>
   <string name="morphe_open_post_images_fullscreen_failed">تعذر تحميل الصورة</string>
-  <string name="morphe_show_full_feed_post_text_title">عرض النص الكامل لمنشورات رفوف المجتمع</string>
-  <string name="morphe_show_full_feed_post_text_summary">نص المنشورات في رفوف المجتمع ضمن الخلاصة غير مقتطع</string>
-  <string name="morphe_expand_feed_post_text_title">توسيع نص منشورات رفوف المجتمع</string>
-  <string name="morphe_expand_feed_post_text_summary">النقر على نص منشور مقتطع في رف مجتمع يوسعه أو يطويه بدلاً من فتح المجتمع</string>
-  <string name="morphe_disable_post_card_community_navigation_title">تعطيل النقر على منشورات رفوف المجتمع</string>
-  <string name="morphe_disable_post_card_community_navigation_summary">النقر على منشور في رف مجتمع لا يفتح المجتمع. اضغط على عنوان الرف لفتحه</string>
+  <string name="morphe_show_full_feed_post_text_title">عرض النص الكامل لمنشورات رفوف المنتدى</string>
+  <string name="morphe_show_full_feed_post_text_summary">نص المنشورات في رفوف المنتدى ضمن الخلاصة غير مقتطع</string>
+  <string name="morphe_expand_feed_post_text_title">توسيع نص منشورات رفوف المنتدى</string>
+  <string name="morphe_expand_feed_post_text_summary">النقر على نص منشور مقتطع في رف المنتدى يوسعه أو يطويه بدلًا من فتح المنتدى</string>
+  <string name="morphe_disable_post_card_community_navigation_title">تعطيل النقر على منشورات رفوف المنتدى</string>
+  <string name="morphe_disable_post_card_community_navigation_summary">النقر على منشور في رف المنتدى لا يفتح المنتدى. انقر على عنوان الرف لفتحه</string>
   <!-- interaction.postimages.postImageDownloadPatch -->
   <string name="morphe_post_image_download_title">تنزيل صور المنشورات</string>
   <string name="morphe_post_image_download_summary">يظهر زر التنزيل بجانب زر المشاركة في المنشورات التي تحتوي على صور أو ملفات GIF، كما يتم إضافة عنصر تنزيل إلى القائمة الخاصة بها</string>
@@ -2958,7 +2958,7 @@ Mistral Nemo هو الخيار الأرخص، بينما توفر Gemma 4 أعل
   <string name="morphe_vot_yandex_intro_title">أصوات Yandex</string>
   <string name="morphe_vot_yandex_intro_message">"يترجم Yandex ويتحدث في الوقت نفسه، لذا يُستخدم مزود الترجمة فقط حتى يصبح صوت Yandex جاهزًا.
 
-يستلم Yandex الرابط وعنوان كل فيديو تترجمه، وعنوان IP الخاص بك. إذا لم يترجم أحد الفيديو من قبل، يُنزَّل صوته ويُرسل إلى Yandex. يستهلك هذا نحو 0.7 ميغابايت عن كل دقيقة من الفيديو، حتى على بيانات الهاتف المحمول"</string>
+يستلم Yandex الرابط وعنوان كل فيديو تترجمه، وعنوان IP الخاص بك. إذا لم يترجم أحد الفيديو من قبل، يُنزَّل صوته ويُرسل إلى Yandex. يستهلك هذا نحو 0.7 ميغابايت عن كل دقيقة من الفيديو، حتى على بيانات الجوّال"</string>
   <!-- Which part of a file is being sent, such as "Part 1 of 3". -->
   <string name="morphe_vot_yandex_part">الجزء %1$s من %2$s</string>
   <string name="morphe_vot_yandex_partly_ready">البداية جاهزة، وجارٍ ترجمة الباقي</string>
@@ -2971,10 +2971,16 @@ Mistral Nemo هو الخيار الأرخص، بينما توفر Gemma 4 أعل
 يمكن لمالك الخادم رؤية عنوان IP الخاص بك، والفيديوهات التي تترجمها، والصوت المرسل إلى Yandex.
 
 يعمل الصوت المباشر فقط بشكل مباشر أو عبر خادم مخصص، وهو الذي يتلقى أيضًا وصولًا إلى حساب Yandex الخاص بك"</string>
+  <string name="morphe_vot_yandex_sign_in">تسجيل الدخول</string>
   <string name="morphe_vot_yandex_sign_in_again">سجّل الدخول إلى Yandex مرة أخرى لاستخدام الصوت المباشر</string>
   <string name="morphe_vot_yandex_sign_in_failed">تعذر تسجيل الدخول إلى Yandex</string>
+  <string name="morphe_vot_yandex_token_title">أدخل الرمز المميز</string>
+  <string name="morphe_vot_yandex_token_message">"استخدم هذا إذا لم تعمل صفحة تسجيل الدخول. الصق رمز Yandex المميز الخاص بترجمة الصوت التراكبية، مثل الرمز الموجود في إضافة المتصفح الخاصة بها، أو عنوان الصفحة التي تحتوي على الرمز المميز
+
+لا تشارك الرمز المميز أبدًا، فهو يمنح الوصول إلى حساب Yandex الخاص بك"</string>
+  <string name="morphe_vot_yandex_token_invalid">لا يقبل Yandex هذا الرمز المميز</string>
   <string name="morphe_vot_yandex_track_downloading">جارٍ تنزيل الترجمة: %s%%</string>
-  <string name="morphe_vot_yandex_translating">Yandex يترجم</string>
+  <string name="morphe_vot_yandex_translating">Yandex يُترجم</string>
   <string name="morphe_vot_yandex_uploading">جارٍ إرسال الصوت إلى Yandex</string>
   <string name="morphe_vot_yandex_voice_live">Yandex، مباشر</string>
   <string name="morphe_vot_yandex_voice_live_summary">يستنسخ الصوت الأصلي بأقرب شكل ممكن. يتطلب حساب Yandex</string>

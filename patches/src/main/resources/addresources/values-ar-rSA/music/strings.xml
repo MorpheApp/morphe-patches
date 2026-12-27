@@ -634,13 +634,15 @@ Second \"item\" text"</string>
 لضمان مزامنة التتبع أثناء التشغيل في الخلفية، تأكد من تعيين استخدام تطبيق YouTube Music للبطارية على \"غير مقيد\"."</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_enabled_ai_hint">يعرض الأغنية التي تستمع إليها في حالة ملف تعريف المستخدم الخاص بك على Discord</string>
-  <string name="morphe_discord_rpc_about_summary">"تعرض ميزة Discord Rich Presence المقطع الذي يتم تشغيله في ملف تعريف Discord الخاص بك
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence يعرض المقطع الجاري تشغيله على ملفك الشخصي في Discord
 
-إذا كان تطبيق Discord مثبتاً على هذا الجهاز، فسيظهر المقطع في الحساب الذي تم تسجيل الدخول إليه. خلاف ذلك، قم بتسجيل الدخول باستخدام حساب Discord الخاص بك
+إذا كان تطبيق Discord مثبتًا على هذا الجهاز، فسيعرض المقطع على الحساب المسجَّل فيه. وإلا، فسجِّل الدخول بحساب Discord الخاص بك
 
-إذا لم يظهر المقطع، فقم بتفعيل \"مشاركة أنشطتك المكتشفة مع الآخرين\" في إعدادات خصوصية النشاط في Discord
+لا يظهر غلاف الملف المحلي إلا إذا سجّلت الدخول بحساب Discord الخاص بك
 
-لضمان استمرار عملها أثناء التشغيل في الخلفية، اضبط استخدام البطارية لـ YouTube Music على \"غير مقيد\""</string>
+إذا لم يظهر المقطع، فشغِّل خيار \"مشاركة الأنشطة المكتشفة مع الآخرين\" في إعدادات خصوصية النشاط في Discord
+
+لإبقاء الميزة تعمل أثناء التشغيل في الخلفية، اضبط استخدام البطارية لتطبيق YouTube Music على \"غير مقيَّد\""</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">الفنان</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">عنوان الأغنية</string>
   <string name="morphe_discord_rpc_button_label_summary">نص الزر الذي يفتح المقطع</string>

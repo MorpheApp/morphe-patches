@@ -111,8 +111,8 @@ Second \"item\" text"</string>
   <string name="morphe_copy_comments_title">Kopiuj komentarze</string>
   <string name="morphe_copy_comments_summary">Przytrzymaj komentarz, aby go skopiować</string>
   <string name="morphe_copy_comments_success">Skopiowano komentarz do schowka</string>
-  <string name="morphe_copy_post_text_title">Kopiuj tekst posta</string>
-  <string name="morphe_copy_post_text_summary">Naciśnij i przytrzymaj post, aby skopiować cały jego tekst, zamiast zaznaczać jego część</string>
+  <string name="morphe_copy_post_text_title">Kopiuj treść posta</string>
+  <string name="morphe_copy_post_text_summary">Przytrzymaj post, aby skopiować jego pełną treść, zamiast zaznaczać jej fragment</string>
   <string name="morphe_copy_select_text_title">Zaznacz tekst opisów i postów</string>
   <string name="morphe_copy_select_text_summary">Przytrzymaj opis filmu lub post, aby zaznaczyć i skopiować dowolny jego fragment</string>
   <string name="morphe_copy_select_text_copy_all">Skopiuj wszystko</string>
@@ -496,14 +496,14 @@ Uwaga: Może nie działać na transmisjach na żywo"</string>
   <string name="morphe_save_to_playlist_search_hint">Szukaj playlist</string>
   <!-- interaction.postimages.openPostImagesFullscreenPatch -->
   <string name="morphe_open_post_images_fullscreen_title">Otwieraj obrazy z postów na pełnym ekranie</string>
-  <string name="morphe_open_post_images_fullscreen_summary">Dotknięcie obrazu posta otwiera go na pełnym ekranie, zamiast w kanale postów lub społeczności</string>
+  <string name="morphe_open_post_images_fullscreen_summary">Dotknięcie obrazu w poście otwiera go na pełnym ekranie zamiast strony postów lub społeczności</string>
   <string name="morphe_open_post_images_fullscreen_failed">Nie udało się wczytać obrazu</string>
-  <string name="morphe_show_full_feed_post_text_title">Pokaż pełny tekst postów z półek społeczności</string>
-  <string name="morphe_show_full_feed_post_text_summary">Tekst postów na półkach społeczności w kanale nie jest ucinany</string>
-  <string name="morphe_expand_feed_post_text_title">Rozwiń tekst postów z półek społeczności</string>
-  <string name="morphe_expand_feed_post_text_summary">Dotknięcie ucinanego tekstu posta na półce społeczności rozwija lub zwija go, zamiast otwierać społeczność</string>
-  <string name="morphe_disable_post_card_community_navigation_title">Wyłącz dotykanie postów z półek społeczności</string>
-  <string name="morphe_disable_post_card_community_navigation_summary">Dotknięcie posta na półce społeczności nie otwiera społeczności. Aby ją otworzyć, dotknij tytułu półki</string>
+  <string name="morphe_show_full_feed_post_text_title">Pokaż pełną treść postów w sekcji społeczności</string>
+  <string name="morphe_show_full_feed_post_text_summary">Treść postów w sekcji społeczności na stronie nie jest ucinana</string>
+  <string name="morphe_expand_feed_post_text_title">Rozwijaj treść postów w sekcji społeczności</string>
+  <string name="morphe_expand_feed_post_text_summary">Dotknięcie uciętej treści posta w sekcji społeczności rozwija ją lub zwija, zamiast otwierać społeczność</string>
+  <string name="morphe_disable_post_card_community_navigation_title">Wyłącz dotykanie postów w sekcji społeczności</string>
+  <string name="morphe_disable_post_card_community_navigation_summary">Dotknięcie posta w sekcji społeczności nie otwiera społeczności. Dotknij tytułu sekcji, aby ją otworzyć</string>
   <!-- interaction.postimages.postImageDownloadPatch -->
   <string name="morphe_post_image_download_title">Pobieraj obrazy z postów</string>
   <string name="morphe_post_image_download_summary">Wyświetla przycisk pobierania obok przycisku \"Udostępnij\" pod postami z obrazami lub plikami GIF oraz dodaje opcję pobierania do ich menu</string>
@@ -1397,7 +1397,7 @@ To ustawienie działa tylko wtedy, gdy autoodtwarzanie jest wyłączone. Możesz
   <string name="morphe_hide_account_menu_liked_videos_title">Ukryj \"Polubione filmy\"</string>
   <string name="morphe_hide_account_menu_privacy_tos_footer_title">Ukryj stopkę \"Polityka prywatności\" i \"Warunki usługi\"</string>
   <string name="morphe_hide_account_menu_watch_later_title">Ukryj \"Do obejrzenia\"</string>
-  <string name="morphe_hide_account_menu_your_videos_title">Ukryj \'Twoje filmy\'</string>
+  <string name="morphe_hide_account_menu_your_videos_title">Ukryj \"Twoje filmy\"</string>
   <string name="morphe_hide_album_cards_title">Ukryj karty albumów</string>
   <string name="morphe_hide_album_cards_summary">Ukrywa karty albumów pod opisem wykonawcy</string>
   <string name="morphe_hide_artist_cards_title">Ukryj karty wykonawców</string>
@@ -2255,8 +2255,8 @@ Ograniczenia:
   <string name="morphe_bypass_image_region_restrictions_title">Omiń regionalne ograniczenia obrazów</string>
   <string name="morphe_bypass_image_region_restrictions_summary">Przekierowuje żądania miniaturek na alternatywny serwer, aby naprawić brakujące obrazy w krajach objętych ograniczeniami</string>
   <!-- layout.thumbnails.uncensorThumbnailsPatch -->
-  <string name="morphe_uncensor_thumbnails_title">Odcenzuruj miniatury</string>
-  <string name="morphe_uncensor_thumbnails_summary">Pokazuje miniatury, które YouTube rozmywa jako treści wrażliwe, bez rozmycia</string>
+  <string name="morphe_uncensor_thumbnails_title">Odcenzuruj miniaturki</string>
+  <string name="morphe_uncensor_thumbnails_summary">Wyświetla bez rozmycia miniaturki, które YouTube rozmywa jako treści wrażliwe</string>
   <!-- layout.widesearchbar.wideSearchBarPatch -->
   <string name="morphe_searchbar_type_title">Pasek wyszukiwania</string>
   <string name="morphe_searchbar_type_entry_disabled">Wyłączony</string>
@@ -2930,15 +2930,15 @@ AVC (H.264)
   <string name="morphe_vot_voice_gender_male_multilingual">Męski wielojęzyczny</string>
   <string name="morphe_vot_voice_unavailable">Głos %1$s nie odpowiada, użyto %2$s</string>
   <string name="morphe_vot_yandex_account_title">Konto Yandex</string>
-  <string name="morphe_vot_yandex_account_sign_out_message">Żywy głos Yandex wymaga konta. Aby cofnąć też dostęp aplikacji, otwórz ustawienia swojego konta Yandex</string>
+  <string name="morphe_vot_yandex_account_sign_out_message">Głos na żywo Yandex wymaga konta. Aby usunąć również dostęp aplikacji, otwórz ustawienia swojego konta Yandex</string>
   <string name="morphe_vot_yandex_account_signed_in">Zalogowano</string>
   <string name="morphe_vot_yandex_account_signed_in_name">Zalogowano jako %s</string>
-  <string name="morphe_vot_yandex_account_signed_out">Nie zalogowano. Tylko żywy głos Yandex wymaga konta</string>
+  <string name="morphe_vot_yandex_account_signed_out">Nie zalogowano. Tylko głos na żywo Yandex wymaga konta</string>
   <string name="morphe_vot_yandex_account_signed_out_toast">Wylogowano z Yandex</string>
   <string name="morphe_vot_yandex_almost_ready">Prawie gotowe</string>
   <!-- Translation provider while a Yandex voice is selected. The placeholder is the provider used until the voice is ready, such as Google Translate. -->
   <string name="morphe_vot_yandex_and_fallback">Yandex, potem %s</string>
-  <string name="morphe_vot_yandex_checking">Szukanie tłumaczenia</string>
+  <string name="morphe_vot_yandex_checking">Wyszukiwanie tłumaczenia</string>
   <string name="morphe_vot_yandex_custom_server_title">Niestandardowy serwer proxy Yandex</string>
   <string name="morphe_vot_yandex_custom_server_summary">Adres serwera uruchamiającego vot-worker, np. vot.example.com</string>
   <string name="morphe_vot_yandex_downloading">Pobieranie dźwięku filmu</string>
@@ -2966,8 +2966,14 @@ Yandex otrzymuje link i tytuł każdego tłumaczonego filmu oraz Twój adres IP.
 Właściciel serwera może zobaczyć Twój adres IP, filmy, które tłumaczysz, oraz dźwięk wysyłany do Yandex.
 
 Żywy głos działa tylko bezpośrednio lub z niestandardowym serwerem, który otrzymuje też dostęp do Twojego konta Yandex"</string>
+  <string name="morphe_vot_yandex_sign_in">Zaloguj się</string>
   <string name="morphe_vot_yandex_sign_in_again">Zaloguj się ponownie do Yandex, aby używać żywego głosu</string>
   <string name="morphe_vot_yandex_sign_in_failed">Nie udało się zalogować do Yandex</string>
+  <string name="morphe_vot_yandex_token_title">Wpisz token</string>
+  <string name="morphe_vot_yandex_token_message">"Użyj tego, jeśli strona logowania nie działa. Wklej token Yandex z Voice Over Translation, np. z jego rozszerzenia do przeglądarki, lub adres strony zawierającej token
+
+Nigdy nie udostępniaj tokenu, ponieważ daje on dostęp do Twojego konta Yandex"</string>
+  <string name="morphe_vot_yandex_token_invalid">Yandex nie akceptuje tego tokenu</string>
   <string name="morphe_vot_yandex_track_downloading">Pobieranie tłumaczenia: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex tłumaczy</string>
   <string name="morphe_vot_yandex_uploading">Wysyłanie dźwięku do Yandex</string>

@@ -634,13 +634,15 @@ Second \"item\" text"</string>
 为了确保在后台播放期间同步 scrobbling，请确保 YouTube Music 的应用电池使用量设置为“无限制”。"</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_enabled_ai_hint">在您的 Discord 用户个人资料状态中显示您正在听的歌曲</string>
-  <string name="morphe_discord_rpc_about_summary">"Discord 富状态会在你的 Discord 资料上显示正在播放的曲目
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence 会在您的 Discord 个人资料中显示正在播放的曲目
 
-如果此设备上安装了 Discord 应用，它将显示在已登录账户的曲目。否则，请使用你的 Discord 账户登录
+如果此设备上安装了 Discord 应用，它会显示登录账户上的曲目。否则，请使用您的 Discord 账户登录
 
-如果曲目未显示，请在 Discord 的“活动隐私”设置中开启“与他人分享检测到的活动”
+只有使用 Discord 账户登录后，设备文件的封面才会显示
 
-为了在后台播放期间保持运行，请将 YouTube Music 的电池使用量设置为“无限制”"</string>
+如果曲目未显示，请在 Discord 的“活动隐私”设置中开启“与他人分享我检测到的活动”
+
+要在后台播放期间保持其正常工作，请将 YouTube Music 的电池用量设置为“不受限制”"</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">艺术家</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">歌曲标题</string>
   <string name="morphe_discord_rpc_button_label_summary">打开曲目按钮的文本</string>

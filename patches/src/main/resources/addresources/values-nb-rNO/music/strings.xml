@@ -634,13 +634,15 @@ Låseskjermen eller varselet kan kort vise en utdatert tilstand midt i en overga
 For å sikre at scrobbling synkroniseres under avspilling i bakgrunnen, må du sørge for at YouTube Music sin app-batteribruk er satt til \"Ubegrenset\"."</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_enabled_ai_hint">Viser sangen du lytter til på statusen i din Discord-brukerprofil</string>
-  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence viser sporet som spilles på din Discord-profil
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence viser sporet som spilles av på Discord-profilen din
 
-Hvis Discord-appen er installert på denne enheten, vises sporet på kontoen den er logget inn på. Logg ellers inn med din Discord-konto
+Hvis Discord-appen er installert på denne enheten, vises sporet på kontoen den er logget inn på. Ellers logger du inn med Discord-kontoen din
 
-Hvis sporet ikke vises, slå på \"Del dine registrerte aktiviteter med andre\" i personverninnstillingene for aktivitet i Discord
+Coveret til en fil på enheten vises bare hvis du logger inn med Discord-kontoen din
 
-For at dette skal fungere under avspilling i bakgrunnen, må batteribruken for YouTube Music settes til \"Ubegrenset\""</string>
+Hvis sporet ikke vises, slå på «Del aktivitetene dine som er oppdaget med andre» i personverninnstillingene for aktivitet i Discord
+
+For at det skal fungere under avspilling i bakgrunnen, sett batteribruken til YouTube Music til «Ubegrenset»"</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">Artist</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Sangtittel</string>
   <string name="morphe_discord_rpc_button_label_summary">Tekst på knappen som åpner sporet</string>

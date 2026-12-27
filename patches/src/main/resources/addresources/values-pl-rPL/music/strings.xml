@@ -634,13 +634,15 @@ Wstrzymanie przenikania, aby obejrzeć teledysk, może skutkować czarnym ekrane
 Aby zapewnić ciągłość synchronizacji podczas odtwarzania w tle, upewnij się, że zużycie baterii dla aplikacji YouTube Music jest ustawione na \"Bez ograniczeń\""</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_enabled_ai_hint">Wyświetla słuchany utwór w statusie Twojego profilu użytkownika na Discordzie</string>
-  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence wyświetla odtwarzany utwór na Twoim profilu Discord
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence pokazuje odtwarzany utwór na Twoim profilu Discord
 
-​Jeśli aplikacja Discord jest zainstalowana na tym urządzeniu, utwór jest wyświetlany na koncie, na którym jest ona zalogowana. W przeciwnym razie zaloguj się na swoje konto Discord
+Jeśli aplikacja Discord jest zainstalowana na tym urządzeniu, pokazuje utwór na koncie, na które jesteś zalogowany. W przeciwnym razie zaloguj się na swoje konto Discord
 
-​Jeśli utwór się nie wyświetla, włącz opcję \"Udostępniaj moją aktywność\" w ustawieniach treści i społeczności na Discordzie
+Okładka pliku z urządzenia pojawia się tylko wtedy, gdy zalogujesz się na swoje konto Discord
 
-​Aby działało podczas odtwarzania w tle, ustaw zużycie baterii dla aplikacji YouTube Music na \"Bez ograniczeń\""</string>
+Jeśli utwór się nie wyświetla, włącz opcję \"Udostępniaj innym wykryte aktywności\" w ustawieniach prywatności aktywności w Discord
+
+Aby działało to podczas odtwarzania w tle, ustaw użycie baterii dla YouTube Music na \"Bez ograniczeń\""</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">Wykonawca</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Tytuł utworu</string>
   <string name="morphe_discord_rpc_button_label_summary">Tekst przycisku otwierającego utwór</string>
@@ -1059,10 +1061,10 @@ Wymagane ciasteczka: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">Prosta</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Sprężysta</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Spokojna</string>
-  <string name="morphe_music_lyrics_scroll_animation_style_label">Styl animacji przewijania</string>
-  <string name="morphe_music_lyrics_scroll_animation_simple_desc">Przesuwa wszystkie wiersze razem za pomocą bezpośredniego przewijania, oszczędzając baterię na wolniejszych urządzeniach</string>
-  <string name="morphe_music_lyrics_scroll_animation_spring_desc">Przesuwa każdy wiersz nieco po wierszu powyżej, z płynną krzywą sprężyny</string>
-  <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Przewija wolniej z delikatną falą i utrzymuje nieaktywne wiersze w pełnym rozmiarze</string>
+  <string name="morphe_music_lyrics_scroll_animation_style_label">Styl animacji</string>
+  <string name="morphe_music_lyrics_scroll_animation_simple_desc">Przesuwa wszystkie wersy razem z bezpośrednim przewijaniem, oszczędzając baterię na wolniejszych urządzeniach</string>
+  <string name="morphe_music_lyrics_scroll_animation_spring_desc">Przesuwa każdy wers chwilę po poprzednim z płynną, sprężystą animacją</string>
+  <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Przewija wolniej łagodną falą i zachowuje pełny rozmiar nieaktywnych wersów</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Rozmywaj nieaktywne wersy</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">Delikatnie rozmywa każdy wers, który nie jest aktualnie śpiewany: im dalej, tym mocniej (Android 12 i nowsze). W wersjach starszych niż Android 12, nieaktywne wersy pozostają ostre</string>
   <string name="morphe_music_lyrics_gap_dots_title">Pokazuj kropki przerwy instrumentalnej</string>
@@ -1073,8 +1075,8 @@ Wymagane ciasteczka: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_line_scale_summary">Oprócz przyciemnienia lekko pomniejsza każdy wers, który nie jest w danej chwili śpiewany</string>
   <string name="morphe_music_lyrics_split_background_title">Pokaż wokal w tle osobno</string>
   <string name="morphe_music_lyrics_split_background_summary">Oddziela chórki i harmonie od głównego wokalu. Przenosi partie wokalne w tle zapisane w nawiasach, takie jak \"(Och) chcę cię\", ze śpiewanego wersu do osobnego, przyciemnionego wiersza</string>
-  <string name="morphe_music_lyrics_preserve_background_brackets_title">Zachowaj nawiasy w chórkach w tle</string>
-  <string name="morphe_music_lyrics_preserve_background_brackets_summary">Zachowuje nawiasy, takie jak \"(Oh)\", wokół chórków w tle, łącznie z ich tłumaczeniami i romanizacją</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_title">Zachowaj nawiasy przy chórkach</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_summary">Zachowuje nawiasy, takie jak \"(Oh)\", wokół chórków, w tym w ich tłumaczeniach i romanizacji</string>
   <string name="morphe_music_lyrics_hidden_lines_title">Ukryj wersy tekstu</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_none">Wyłączone</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_played">Odtworzone wersy</string>
@@ -1235,12 +1237,12 @@ Dotknij dwukrotnie poniżej, aby nagrać segment SponsorBlock"</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Zastosuj synchronizację</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Zleć transkrypcję w QuickLRC</string>
   <string name="morphe_music_lyrics_none_available">Brak dostępnego tekstu</string>
-  <string name="morphe_music_lyrics_none_available_subtitle">Przytrzymaj odświeżanie poniżej, aby wyszukać lub zaimportować teksty piosenek</string>
+  <string name="morphe_music_lyrics_none_available_subtitle">Przytrzymaj przycisk odświeżania poniżej, aby wyszukać lub zaimportować tekst</string>
   <string name="morphe_music_lyrics_instrumental">Utwór instrumentalny</string>
-  <string name="morphe_music_lyrics_instrumental_subtitle_1">Pozwól muzyce płynąć iciesz się nią</string>
-  <string name="morphe_music_lyrics_instrumental_subtitle_2">Brak wokalu, tylko muzyka</string>
-  <string name="morphe_music_lyrics_instrumental_subtitle_3">Usiądź wygodnie i pozwól melodii wybrzmieć</string>
-  <string name="morphe_music_lyrics_instrumental_subtitle_4">Czysta muzyka, bez potrzeby słów</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_1">Daj się ponieść i ciesz się muzyką</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_2">Brak wokalu, sama muzyka</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_3">Usiądź wygodnie i pozwól melodii płynąć</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_4">Czysta muzyka, słowa są zbędne</string>
   <string name="morphe_music_lyrics_show_instrumental_title">Pokaż \"Utwór instrumentalny\"</string>
   <string name="morphe_music_lyrics_show_instrumental_summary">Wyświetla \"Utwór instrumentalny\" na stronie tekstu dla utworów instrumentalnych zamiast tekstu</string>
   <string name="morphe_music_lyrics_transcribe_working">Transkrybowanie</string>
@@ -1740,8 +1742,8 @@ Pamięć
   <string name="morphe_music_ask_music_replace_message">Zamień %s na inny utwór</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">Spektrogram</string>
-  <string name="morphe_music_spectrogram_summary">Dodaje Spektrogram do menu odtwarzacza, który pokazuje na żywo spektrogram utworu</string>
-  <string name="morphe_music_spectrogram_top_bar_button_title">Przycisk spektrogramu na pasku górnym</string>
+  <string name="morphe_music_spectrogram_summary">Dodaje Spektrogram do menu odtwarzacza, który wyświetla spektrogram utworu na żywo</string>
+  <string name="morphe_music_spectrogram_top_bar_button_title">Przycisk spektrogramu na górnym pasku</string>
   <string name="morphe_music_spectrogram_top_bar_button_summary">Przenosi Spektrogram z menu odtwarzacza na górny pasek odtwarzacza</string>
   <string name="morphe_music_spectrogram_settings">Ustawienia</string>
   <string name="morphe_music_spectrogram_now">teraz</string>

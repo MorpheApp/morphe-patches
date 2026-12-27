@@ -2965,8 +2965,14 @@ Yandex 會接收您翻譯的每部影片的連結和標題，以及您的 IP 位
 伺服器擁有者可以看到您的 IP 位址、您翻譯的影片，以及傳送至 Yandex 的音訊。
 
 即時語音僅能直接或透過自訂伺服器使用，而自訂伺服器也會取得您 Yandex 帳戶的存取權"</string>
+  <string name="morphe_vot_yandex_sign_in">登入</string>
   <string name="morphe_vot_yandex_sign_in_again">請重新登入 Yandex 以使用即時語音</string>
   <string name="morphe_vot_yandex_sign_in_failed">無法登入 Yandex</string>
+  <string name="morphe_vot_yandex_token_title">輸入權杖</string>
+  <string name="morphe_vot_yandex_token_message">"如果登入頁面無法運作，請使用此方法。貼上 Voice Over Translation 的 Yandex 權杖（例如來自其瀏覽器擴充功能），或包含該權杖的頁面網址
+
+切勿分享權杖，因為它可存取您的 Yandex 帳戶"</string>
+  <string name="morphe_vot_yandex_token_invalid">Yandex 不接受此權杖</string>
   <string name="morphe_vot_yandex_track_downloading">正在下載翻譯：%s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex 翻譯中</string>
   <string name="morphe_vot_yandex_uploading">正在將音訊傳送至 Yandex</string>

@@ -634,13 +634,15 @@ Second \"item\" text"</string>
 За да сте сигурни, че scrobbling е синхронизиран по време на възпроизвеждане във фонов режим, се уверете, че използването на батерията от приложението YouTube Music е зададено на \"Без ограничения\"."</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_enabled_ai_hint">Показва песента, която слушате, в статуса на вашия потребителски профил в Discord</string>
-  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence показва възпроизвежданата песен във вашия профил в Discord
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence показва песента, която се възпроизвежда, във вашия профил в Discord
 
-Ако приложението Discord е инсталирано на това устройство, тя се показва в профила, в който е вписан. В противен случай влезте с вашия акаунт в Discord
+Ако приложението Discord е инсталирано на това устройство, песента се показва в акаунта, с който е влязло. В противен случай влезте с вашия акаунт в Discord
 
-Ако песента не се показва, включете \"Споделяйте откритите си дейности с другите\" в настройките за поверителност на дейностите в Discord
+Обложката на файл от устройството се показва само ако сте влезли с акаунта си в Discord
 
-За да продължи да работи по време на възпроизвеждане във фонов режим, настройте използването на батерията на YouTube Music на \"Неограничено\""</string>
+Ако песента не се показва, включете \"Share your detected activities with others\" в настройките за Activity Privacy на Discord
+
+За да работи и при възпроизвеждане във фонов режим, задайте използването на батерията за YouTube Music на \"Без ограничения\""</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">Изпълнител</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Заглавие на песента</string>
   <string name="morphe_discord_rpc_button_label_summary">Текст на бутона, който отваря песента</string>

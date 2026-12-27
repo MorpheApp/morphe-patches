@@ -634,13 +634,15 @@ Začasna ustavitev crossfadea za ogled glasbenega videoposnetka lahko pusti neka
 Za zagotovitev sinhronizacije med predvajanjem v ozadju poskrbite, da je uporaba baterije za YouTube Music nastavljena na \"Neomejeno\"."</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_enabled_ai_hint">V statusu tvojega uporabniškega profila na Discordu prikaže pesem, ki ji poslušaš</string>
-  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence na vašem profilu Discord prikaže predvavavo skladbo
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence prikazuje predvajano skladbo na vašem profilu Discord
 
-Če je aplikacija Discord nameščena na tej napravi, prikaže skladbo na računu, v katerega je prijavljen uporabnik. V nasprotnem primeru se prijavite s svojim računom Discord
+Če je aplikacija Discord nameščena v tej napravi, prikazuje skladbo na računu, v katerega je prijavljena. Sicer se prijavite s svojim računom Discord
 
-Če se skladba ne prikaže, v nastavitvah zasebnosti dejavnosti v Discordu vklopite \"Share your detected activities with others\"
+Naslovnica datoteke v napravi se prikaže samo, če se prijavite s svojim računom Discord
 
-Da bi funkcija delovala tudi med predvajanjem v ozadju, nastavite uporabo baterije za YouTube Music na \"Unrestricted\""</string>
+Če skladba ni prikazana, v nastavitvah zasebnosti dejavnosti aplikacije Discord vklopite »Deli svoje zaznane dejavnosti z drugimi«
+
+Da bo delovanje ohranjeno tudi med predvajanjem v ozadju, nastavite porabo baterije za YouTube Music na »Neomejeno«"</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">Umetnik</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Naslov pesmi</string>
   <string name="morphe_discord_rpc_button_label_summary">Besedilo gumba, ki odpre skladbo</string>

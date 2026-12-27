@@ -634,13 +634,15 @@ Second \"item\" text"</string>
 バックグラウンドで再生した楽曲を Scrobble するには、デバイスの設定で YouTube Music を「バックグラウンド実行時に電池を使用可能」にしてください"</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_enabled_ai_hint">Discord のユーザー プロフィールのステータスに、再生中の曲を表示します</string>
-  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presenceは、Discordのプロファイルに再生中のトラックを表示します
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence は、Discord プロフィールに再生中の曲を表示します
 
-このデバイスにDiscordアプリがインストールされている場合は、ログインしているアカウントにトラックを表示します。そうでない場合は、Discordアカウントでログインしてください
+このデバイスに Discord アプリがインストールされている場合は、ログインしているアカウントに曲を表示します。インストールされていない場合は、Discord アカウントでログインしてください
 
-トラックが表示されない場合は、Discordの「アクティビティのプライバシー」設定で「検出したアクティビティを他のユーザーと共有する」をオンにしてください
+デバイス内のファイルのカバーアートは、Discord アカウントでログインしている場合にのみ表示されます
 
-バックグラウンド再生中も動作させるには、YouTube Musicのバッテリー使用量を「制限なし」に設定してください"</string>
+曲が表示されない場合は、Discord の「アクティビティのプライバシー」設定で「検出されたアクティビティを他のユーザーと共有する」をオンにしてください
+
+バックグラウンド再生中も動作させるには、YouTube Music のバッテリー使用量を「制限なし」に設定してください"</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">アーティスト</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">曲名</string>
   <string name="morphe_discord_rpc_button_label_summary">トラックを開くボタンのテキスト</string>

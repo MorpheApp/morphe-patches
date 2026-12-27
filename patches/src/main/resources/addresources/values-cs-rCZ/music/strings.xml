@@ -634,13 +634,15 @@ Pozastavení crossfade kvůli sledování hudebního videa může zanechat někt
 Pro zajištění synchronizace scrobblingu během přehrávání na pozadí se ujistěte, že využití baterie aplikace YouTube Music je nastaveno na \"Neomezené\"."</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_enabled_ai_hint">Zobrazuje skladbu, kterou právě posloucháte, ve stavu vašeho uživatelského profilu na Discordu</string>
-  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence zobrazuje přehrávaný sklad ve vašem profilu na Discordu
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence zobrazuje přehrávanou skladbu na vašem profilu Discord
 
-Pokud je aplikace Discord v tomto zařízení nainstalována, zobrazí sklad na účtu, na kterém je přihlášena. V opačném případě se přihlaste svým účtem Discord
+Pokud je aplikace Discord nainstalována na tomto zařízení, zobrazuje skladbu u účtu, do kterého je přihlášena. Jinak se přihlaste pomocí svého účtu Discord
 
-Pokud se sklad nezobrazuje, zapněte možnost \"Sdílet detekované aktivity s ostatními\" v nastavení soukromí aktivit na Discordu
+Obal souboru uloženého v zařízení se zobrazí pouze tehdy, pokud se přihlásíte pomocí svého účtu Discord
 
-Pro zajištění funkčnosti během přehrávání na pozadí nastavte využití baterie pro YouTube Music na \"Neomezené\""</string>
+Pokud se skladba nezobrazuje, zapněte v nastavení Ochrany osobních údajů aktivity v Discordu možnost \"Sdílet rozpoznané aktivity s ostatními\"
+
+Chcete-li zajistit její fungování i při přehrávání na pozadí, nastavte využití baterie aplikace YouTube Music na \"Neomezeno\""</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">Umělec</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Název skladby</string>
   <string name="morphe_discord_rpc_button_label_summary">Text tlačítka, které otevře skladbu</string>

@@ -2968,8 +2968,14 @@ Yandex には、翻訳する各動画のリンクとタイトル、およびお�
 サーバーの管理者は、お使いの IP アドレス、翻訳する動画、Yandex に送信される音声を閲覧できます。
 
 ライブ音声は直接接続またはカスタムサーバー経由でのみ動作し、カスタムサーバーは Yandex アカウントへのアクセス権も受け取ります"</string>
+  <string name="morphe_vot_yandex_sign_in">ログイン</string>
   <string name="morphe_vot_yandex_sign_in_again">ライブ音声を使用するには、Yandex に再度サインインしてください</string>
   <string name="morphe_vot_yandex_sign_in_failed">Yandex にサインインできませんでした</string>
+  <string name="morphe_vot_yandex_token_title">トークンを入力</string>
+  <string name="morphe_vot_yandex_token_message">"サインインページが機能しない場合にこちらを使用してください。ブラウザ拡張機能などから取得したVoice Over TranslationのYandexトークン、またはトークンが含まれているページのアドレスを貼り付けてください
+
+トークンは決して他人と共有しないでください。トークンはYandexアカウントへのアクセス権を与えます"</string>
+  <string name="morphe_vot_yandex_token_invalid">Yandexがこのトークンを受け付けません</string>
   <string name="morphe_vot_yandex_track_downloading">翻訳をダウンロード中: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex が翻訳中</string>
   <string name="morphe_vot_yandex_uploading">音声を Yandex に送信中</string>

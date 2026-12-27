@@ -112,7 +112,7 @@ Second \"item\" text"</string>
   <string name="morphe_copy_comments_summary">Натисніть і утримуйте коментар, щоб скопіювати його</string>
   <string name="morphe_copy_comments_success">Коментар скопійовано в буфер обміну</string>
   <string name="morphe_copy_post_text_title">Копіювати текст допису</string>
-  <string name="morphe_copy_post_text_summary">Натисніть і утримуйте допис, щоб скопіювати весь його текст, замість вибору частини тексту</string>
+  <string name="morphe_copy_post_text_summary">Натисніть і утримуйте допис, щоб скопіювати весь його текст, замість виділення його частини</string>
   <string name="morphe_copy_select_text_title">Вибирати текст описів і дописів</string>
   <string name="morphe_copy_select_text_summary">Натисніть і утримуйте опис відео або допис, щоб вибрати та скопіювати будь-яку його частину</string>
   <string name="morphe_copy_select_text_copy_all">Копіювати все</string>
@@ -294,11 +294,11 @@ Second \"item\" text"</string>
   <!-- interaction.livecalendar.liveStreamCalendarPatch -->
   <string name="morphe_live_stream_calendar_title">Додати трансляції в календар</string>
   <!-- 'Notify me' should be translated using the same localized wording YouTube displays for the button of an upcoming live stream. -->
-  <string name="morphe_live_stream_calendar_summary">Натискання «Нагадати мені» біля майбутньої трансляції пропонує додати її до календаря, а вимкнення нагадування пропонує її вилучити</string>
+  <string name="morphe_live_stream_calendar_summary">Натискання \"Нагадати мені\" на запланованій трансляції пропонує додати її до календаря, а вимкнення нагадування - видалити її</string>
   <string name="morphe_live_stream_calendar_access_allow">Дозволити</string>
   <string name="morphe_live_stream_calendar_access_first">Спочатку дозвольте доступ до календаря</string>
   <string name="morphe_live_stream_calendar_access_message">Далі виберіть календар</string>
-  <string name="morphe_live_stream_calendar_access_settings">Відкрийте «Дозволи», потім увімкніть «Календар»</string>
+  <string name="morphe_live_stream_calendar_access_settings">Відкрийте \"Дозволи\", потім увімкніть \"Календар\"</string>
   <string name="morphe_live_stream_calendar_access_title">Потрібен доступ до календаря</string>
   <string name="morphe_live_stream_calendar_add">Додати</string>
   <string name="morphe_live_stream_calendar_add_duplicate">Додати дублікат</string>
@@ -309,21 +309,21 @@ Second \"item\" text"</string>
   <string name="morphe_live_stream_calendar_another_title">Додати до іншого календаря?</string>
   <string name="morphe_live_stream_calendar_change">Змінити</string>
   <string name="morphe_live_stream_calendar_choose_title">Вибрати календар</string>
-  <string name="morphe_live_stream_calendar_duplicate_message">Якщо додати цю трансляцію знову, буде створено дубльовану подію</string>
+  <string name="morphe_live_stream_calendar_duplicate_message">Якщо додати цю трансляцію знову, буде створено дублікат події</string>
   <string name="morphe_live_stream_calendar_duplicate_title">Уже в цьому календарі</string>
   <string name="morphe_live_stream_calendar_edited_message">Цю подію змінили після додавання з YouTube. Перевірте, чи вона вам ще потрібна</string>
   <string name="morphe_live_stream_calendar_failed">Не вдалося змінити календар</string>
-  <string name="morphe_live_stream_calendar_linked_message">Ця подія посилається на трансляцію, але її могли створити самостійно. Перевірте її перед видаленням</string>
+  <string name="morphe_live_stream_calendar_linked_message">Ця подія містить посилання на трансляцію, але, можливо, ви створили її самі. Перевірте її перед видаленням</string>
   <string name="morphe_live_stream_calendar_no_calendar">Не знайдено календаря, до якого можна додати подію</string>
   <string name="morphe_live_stream_calendar_no_start_time">Не вдалося визначити час початку трансляції</string>
   <string name="morphe_live_stream_calendar_open_app">Відкрити застосунок календаря</string>
-  <string name="morphe_live_stream_calendar_original_time">Початковий час</string>
+  <string name="morphe_live_stream_calendar_original_time">Оригінальний час</string>
   <string name="morphe_live_stream_calendar_original_title">Оригінальна назва</string>
   <string name="morphe_live_stream_calendar_remove">Видалити</string>
-  <string name="morphe_live_stream_calendar_remove_another_title">Видалити й інший запис?</string>
-  <string name="morphe_live_stream_calendar_remove_title">Вилучити з календаря</string>
+  <string name="morphe_live_stream_calendar_remove_another_title">Видалити й іншу подію?</string>
+  <string name="morphe_live_stream_calendar_remove_title">Видалити з календаря</string>
   <string name="morphe_live_stream_calendar_remove_unsure_title">Видалити цю подію?</string>
-  <string name="morphe_live_stream_calendar_removed">Вилучено з календаря</string>
+  <string name="morphe_live_stream_calendar_removed">Видалено з календаря</string>
   <string name="morphe_live_stream_calendar_stream_time">Час трансляції</string>
   <string name="morphe_live_stream_calendar_stream_title">Назва трансляції</string>
   <!-- interaction.loop.loopCountPatch -->
@@ -496,14 +496,14 @@ Second \"item\" text"</string>
   <string name="morphe_save_to_playlist_search_hint">Пошук списків відтворення</string>
   <!-- interaction.postimages.openPostImagesFullscreenPatch -->
   <string name="morphe_open_post_images_fullscreen_title">Відкривати зображення дописів у повноекранному режимі</string>
-  <string name="morphe_open_post_images_fullscreen_summary">Натискання на зображення допису відкриває його на весь екран, а не стрічку дописів або спільноту</string>
+  <string name="morphe_open_post_images_fullscreen_summary">Натискання на зображення допису відкриває його на весь екран, замість стрічки дописів чи спільноти</string>
   <string name="morphe_open_post_images_fullscreen_failed">Не вдалося завантажити зображення</string>
   <string name="morphe_show_full_feed_post_text_title">Показувати повний текст дописів у блоках спільнот</string>
   <string name="morphe_show_full_feed_post_text_summary">Текст дописів у блоках спільнот у стрічці не обрізається</string>
   <string name="morphe_expand_feed_post_text_title">Розгорнути текст дописів у блоках спільнот</string>
   <string name="morphe_expand_feed_post_text_summary">Натискання на обрізаний текст допису в блоці спільноти розгортає або згортає його, а не відкриває спільноту</string>
   <string name="morphe_disable_post_card_community_navigation_title">Вимкнути натискання на дописи блоків спільнот</string>
-  <string name="morphe_disable_post_card_community_navigation_summary">Натискання на допис у блоці спільноти не відкриває спільноту. Натисніть на назву блоку, щоб відкрити його</string>
+  <string name="morphe_disable_post_card_community_navigation_summary">Натискання на допис у блоці спільноти не відкриває спільноту. Натисніть назву блоку, щоб відкрити його</string>
   <!-- interaction.postimages.postImageDownloadPatch -->
   <string name="morphe_post_image_download_title">Завантажити зображення з допису</string>
   <string name="morphe_post_image_download_summary">Кнопка завантаження показується поруч із кнопкою \"Поділитися\" для дописів із зображеннями або GIF, а до їхнього меню додається пункт завантаження</string>
@@ -846,7 +846,7 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">Також показує фон кнопок керування за кнопками у верхній частині плеєра, щоб вони залишалися розбірливими на світлому відео</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Скляний фон елементів керування плеєром</string>
-  <string name="morphe_glass_player_control_buttons_summary">Малює фон кнопок керування програвачем, час відео, швидкі дії в повноекранному режимі, кнопки пропуску SponsorBlock, накладку керування жестами та теплокарту, що з\'являється під час перемотування, у вигляді матового скла. Потрібен Android 12 або новіший</string>
+  <string name="morphe_glass_player_control_buttons_summary">Малює фон кнопок керування плеєрем, час відео, швидкі дії в повноекранному режимі, кнопки пропуску SponsorBlock, накладку керування жестами та теплокарту, що з\'являється під час перемотування, у вигляді матового скла. Потрібен Android 12 або новіший</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Край скляних елементів керування плеєром</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Малює світлий край навколо скляних елементів керування плеєром</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Відтінок скляних елементів керування плеєром</string>
@@ -1398,7 +1398,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_account_menu_liked_videos_title">Приховати \"Вподобані відео\"</string>
   <string name="morphe_hide_account_menu_privacy_tos_footer_title">Приховати нижній колонтитул \"Політика конфіденційності\" \"Умови використання\"</string>
   <string name="morphe_hide_account_menu_watch_later_title">Приховати \"Дивитися пізніше\"</string>
-  <string name="morphe_hide_account_menu_your_videos_title">Приховати «Ваші відео»</string>
+  <string name="morphe_hide_account_menu_your_videos_title">Приховати \"Ваші відео\"</string>
   <string name="morphe_hide_album_cards_title">Приховати картки альбому</string>
   <string name="morphe_hide_album_cards_summary">Приховує картки альбомів під описом виконавця</string>
   <string name="morphe_hide_artist_cards_title">Приховати картки виконавця</string>
@@ -1684,9 +1684,9 @@ Second \"item\" text"</string>
   <string name="morphe_unwatched_videos_channels_title">Сторінки каналів</string>
   <string name="morphe_unwatched_videos_related_title">Пов\'язані відео</string>
   <string name="morphe_unwatched_videos_about_category_title">Про непереглянуті відео</string>
-  <string name="morphe_unwatched_videos_about_summary">"Відео приховуються смужкою перегляду на їх мініатюрі
+  <string name="morphe_unwatched_videos_about_summary">"Відео приховуються за смужкою перегляду на їхній мініатюрі
 Відео без смужки перегляду завжди показуються. Shorts, плейлисти й мікси ніколи не приховуються
-Обрані екрани фільтруються і показують перемикач на панелі інструментів. Пов'язані відео фільтруються, але перемикача не мають
+Вибрані екрани фільтруються і показують перемикач на панелі інструментів. Пов'язані відео фільтруються, але перемикача не мають
 Перемикач на панелі інструментів перезавантажує сторінку. Після зміни фільтра тут оновіть або знову відкрийте сторінку, щоб застосувати фільтр"</string>
   <string name="morphe_unwatched_videos_show_all">Показати всі відео</string>
   <string name="morphe_unwatched_videos_chip">Непереглянуті</string>
@@ -1871,14 +1871,14 @@ Second \"item\" text"</string>
   <string name="morphe_hide_timestamp_title">Приховати мітку часу відео</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">Рідке скло</string>
-  <string name="morphe_liquid_glass_settings_summary">Малює скляну панель навігації, міні-програвач, меню, значки на мініатюрах, спливаючі повідомлення та кнопки програвача й міні-програвача у вигляді рідкого скла</string>
+  <string name="morphe_liquid_glass_settings_summary">Малює скляну панель навігації, міні плеєр, меню, значки на мініатюрах, спливаючі повідомлення та кнопки плеєра й міні плеєра у вигляді рідкого скла</string>
   <string name="morphe_liquid_glass_badges_summary">Застосовує рідке скло до скляних значків мініатюр</string>
   <string name="morphe_liquid_glass_badges_title">Значки мініатюр</string>
   <string name="morphe_liquid_glass_menus_summary">Застосовує рідке скло до скляних панелей, меню та спливаючих вікон</string>
   <string name="morphe_liquid_glass_menus_title">Меню та спливаючі вікна</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Застосовує ефект рідкого скла до скляного мінімалістичного міні плеєра</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Застосовує ефект рідкого скла до скляної панелі навігації</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Застосовує рідке скло до скляних елементів керування програвачем, теплокарти під час перемотування та кнопок міні-програвача, якщо увімкнено скляні елементи керування програвачем</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Застосовує рідке скло до скляних елементів керування плеєрем, теплокарти під час перемотування та кнопок міні плеєра, якщо увімкнено скляні елементи керування плеєрем</string>
   <string name="morphe_liquid_glass_player_buttons_title">Кнопки плеєра та міні плеєра</string>
   <string name="morphe_liquid_glass_snackbar_summary">Застосовує рідке скло до скляних спливаючих повідомлень</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Показує кнопку пошуку у власному скляному колі</string>
@@ -2146,7 +2146,7 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_icon_style_title">Стиль значків Shorts</string>
   <string name="morphe_shorts_like_photo_title">Серце \"Подобається\" у Shorts</string>
   <string name="morphe_shorts_like_photo_summary">Виберіть PNG або фото, щоб заповнити сердечко лайка в Shorts</string>
-  <string name="morphe_shorts_like_photo_heart_shape_summary">Обрізає фото до серця. Вимкніть, щоб показувати оригінальний PNG</string>
+  <string name="morphe_shorts_like_photo_heart_shape_summary">Обрізає фото у формі серця. Вимкніть, щоб показувати оригінальний PNG</string>
   <string name="morphe_shorts_like_photo_studio_big_heart_summary">Також заповнює велике сердечко, що з\'являється під час подвійного натискання на Short</string>
   <string name="morphe_shorts_like_photo_studio_big_heart_title">Також заповнити велике сердечко</string>
   <string name="morphe_shorts_like_photo_studio_change">Змінити фото</string>
@@ -2185,7 +2185,7 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_seekbar_studio_side_margin_title">Бічний простір</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Спливаючі повідомлення</string>
-  <string name="morphe_snackbar_screen_summary">Приховувати спливаючі повідомлення, малювати їх як скло або змінювати їх кольори та форму</string>
+  <string name="morphe_snackbar_screen_summary">Приховувати спливаючі повідомлення, малювати їх як скло або змінювати їхні кольори та форму</string>
   <string name="morphe_custom_snackbar_color_dark_title">Колір фону темної теми</string>
   <string name="morphe_custom_snackbar_color_dark_summary">Колір фону спливаючих повідомлень у темній темі. Текст буде чорним або білим, залежно від того, що легше читати</string>
   <string name="morphe_custom_snackbar_color_light_title">Колір фону світлої теми</string>
@@ -2871,11 +2871,11 @@ AVC (H.264)
   <string name="morphe_shorts_playback_speed_flyout_button_title">Показувати \"Швидкість відтворення\" в меню Shorts</string>
   <string name="morphe_shorts_playback_speed_flyout_button_summary">Додає пункт \"Швидкість відтворення\" до меню плеєра Shorts</string>
   <!-- video.speed.shorts.shortsSpeedLockPatch -->
-  <string name="morphe_shorts_speed_lock_title">Утримуйте бік Short, щоб відтворювати швидше</string>
-  <string name="morphe_shorts_speed_lock_summary">Утримання лівого або правого боку відтворює з швидкістю, яка застосовується при натисканні й утриманні. Проведіть вниз під час утримання, щоб зберегти цю швидкість, а знову проведіть вниз для звичайної швидкості</string>
+  <string name="morphe_shorts_speed_lock_title">Утримуйте бічний край Short, щоб відтворювати швидше</string>
+  <string name="morphe_shorts_speed_lock_summary">Під час утримання лівого або правого боку відео відтворюється зі швидкістю, заданою для натискання та утримання. Проведіть униз, не відпускаючи, щоб зберегти цю швидкість, і ще раз проведіть униз, щоб повернути звичайну швидкість</string>
   <string name="morphe_shorts_speed_lock_speed_pill">Швидкість %s</string>
   <string name="morphe_shorts_speed_lock_locked_pill">Зафіксовано на швидкості %s</string>
-  <string name="morphe_shorts_speed_lock_normal_pill">Повернутися до звичайної швидкості</string>
+  <string name="morphe_shorts_speed_lock_normal_pill">Повернення до звичайної швидкості</string>
   <string name="morphe_shorts_speed_lock_slide_to_lock">Проведіть вниз, щоб зафіксувати %s</string>
   <string name="morphe_shorts_speed_lock_release_to_lock">Відпустіть, щоб зафіксувати %s</string>
   <string name="morphe_shorts_speed_lock_slide_for_normal">Проведіть вниз для звичайної швидкості</string>
@@ -2932,9 +2932,9 @@ AVC (H.264)
   <string name="morphe_vot_voice_unavailable">Голос %1$s не відповідає, використовується %2$s</string>
   <string name="morphe_vot_yandex_account_title">Обліковий запис Yandex</string>
   <string name="morphe_vot_yandex_account_sign_out_message">Жива озвучка Yandex потребує облікового запису. Щоб також скасувати доступ застосунку, відкрийте налаштування свого облікового запису Yandex</string>
-  <string name="morphe_vot_yandex_account_signed_in">Увійдено</string>
-  <string name="morphe_vot_yandex_account_signed_in_name">Увійдено як %s</string>
-  <string name="morphe_vot_yandex_account_signed_out">Не ввійдено. Лише жива озвучка Yandex потребує облікового запису</string>
+  <string name="morphe_vot_yandex_account_signed_in">Вхід виконано</string>
+  <string name="morphe_vot_yandex_account_signed_in_name">Вхід виконано: %s</string>
+  <string name="morphe_vot_yandex_account_signed_out">Вхід не виконано. Обліковий запис потрібен лише для живої озвучки Yandex</string>
   <string name="morphe_vot_yandex_account_signed_out_toast">Вихід з Yandex виконано</string>
   <string name="morphe_vot_yandex_almost_ready">Майже готово</string>
   <!-- Translation provider while a Yandex voice is selected. The placeholder is the provider used until the voice is ready, such as Google Translate. -->
@@ -2942,24 +2942,24 @@ AVC (H.264)
   <string name="morphe_vot_yandex_checking">Шукаємо переклад</string>
   <string name="morphe_vot_yandex_custom_server_title">Власний проксі-сервер Yandex</string>
   <string name="morphe_vot_yandex_custom_server_summary">Адреса сервера, на якому працює vot-worker, наприклад vot.example.com</string>
-  <string name="morphe_vot_yandex_downloading">Завантаження аудіо відео</string>
+  <string name="morphe_vot_yandex_downloading">Завантаження аудіодоріжки відео</string>
   <string name="morphe_vot_yandex_failed_connection">Yandex недоступний. У вашій мережі може знадобитися VPN або проксі-сервер у налаштуваннях</string>
   <string name="morphe_vot_yandex_failed_no_speech">Yandex не знайшов мовлення у цьому відео</string>
   <string name="morphe_vot_yandex_failed_private_video">Приватні відео не надсилаються до Yandex</string>
   <string name="morphe_vot_yandex_failed_same_language">Це відео вже мовою, яку ви вибрали</string>
   <string name="morphe_vot_yandex_failed_server_address">Адреса власного проксі-сервера Yandex відсутня або недійсна</string>
   <string name="morphe_vot_yandex_failed_source_audio">Не вдалося отримати аудіо цього відео для Yandex</string>
-  <string name="morphe_vot_yandex_failed_too_long">Yandex не перекладає відео довші за 4 години</string>
+  <string name="morphe_vot_yandex_failed_too_long">Yandex не перекладає відео, довші за 4 години</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex не зміг перекласти це відео</string>
   <string name="morphe_vot_yandex_intro_title">Голоси Yandex</string>
-  <string name="morphe_vot_yandex_intro_message">"Yandex одночасно перекладає і озвучує, тому провайдер перекладу використовується лише до готовності голосу Yandex.
+  <string name="morphe_vot_yandex_intro_message">"Yandex одночасно перекладає і озвучує, тому постачальник перекладу використовується лише доти, доки голос Yandex не буде готовий.
 
-Yandex отримує посилання та назву кожного відео, яке ви перекладаєте, а також вашу IP-адресу. Якщо відео ще ніхто не перекладав, його аудіо завантажується й надсилається до Yandex. Це займає близько 0,7 МБ за кожну хвилину відео, також у мобільній мережі"</string>
+Yandex отримує посилання та назву кожного відео, яке ви перекладаєте, а також вашу IP-адресу. Якщо відео ще ніхто не перекладав, його аудіо завантажується й надсилається до Yandex. Це витрачає близько 0,7 МБ на кожну хвилину відео, також у мобільній мережі"</string>
   <!-- Which part of a file is being sent, such as "Part 1 of 3". -->
   <string name="morphe_vot_yandex_part">Частина %1$s з %2$s</string>
   <string name="morphe_vot_yandex_partly_ready">Початок готовий, решта перекладається</string>
   <string name="morphe_vot_yandex_ready">Переклад готовий</string>
-  <string name="morphe_vot_yandex_remaining">Залишилось близько %s с</string>
+  <string name="morphe_vot_yandex_remaining">Залишилося приблизно %s с</string>
   <string name="morphe_vot_yandex_server_title">Проксі-сервер Yandex</string>
   <string name="morphe_vot_yandex_server_direct">Пряме з\'єднання</string>
   <string name="morphe_vot_yandex_server_user_dialog_message">"Проксі-сервер допомагає, якщо Yandex заблоковано у вашій мережі. Перелічені сервери підтримують волонтери, а не Yandex чи Morphe, і вони можуть припинити роботу будь-коли.
@@ -2967,8 +2967,14 @@ Yandex отримує посилання та назву кожного віде
 Власник сервера може бачити вашу IP-адресу, відео, які ви перекладаєте, і аудіо, надіслане до Yandex.
 
 Жива озвучка працює лише напряму або з власним сервером, який також отримує доступ до вашого облікового запису Yandex"</string>
+  <string name="morphe_vot_yandex_sign_in">Увійти</string>
   <string name="morphe_vot_yandex_sign_in_again">Увійдіть до Yandex знову, щоб використовувати живу озвучку</string>
-  <string name="morphe_vot_yandex_sign_in_failed">Не вдалося ввійти в Yandex</string>
+  <string name="morphe_vot_yandex_sign_in_failed">Не вдалося увійти в Yandex</string>
+  <string name="morphe_vot_yandex_token_title">Введіть токен</string>
+  <string name="morphe_vot_yandex_token_message">"Використовуйте це, якщо сторінка входу не працює. Вставте токен Yandex для Voice Over Translation, наприклад, з його розширення для браузера, або адресу сторінки, що містить токен
+
+Ніколи не передавайте токен, оскільки він надає доступ до вашого облікового запису Yandex"</string>
+  <string name="morphe_vot_yandex_token_invalid">Yandex не приймає цей токен</string>
   <string name="morphe_vot_yandex_track_downloading">Завантаження перекладу: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex перекладає</string>
   <string name="morphe_vot_yandex_uploading">Надсилання аудіо до Yandex</string>
