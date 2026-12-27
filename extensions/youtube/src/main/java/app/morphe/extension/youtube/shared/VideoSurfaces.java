@@ -26,7 +26,6 @@ import androidx.annotation.Nullable;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
-import java.util.function.Consumer;
 import java.util.function.ToLongFunction;
 
 import app.morphe.extension.shared.Logger;
@@ -176,31 +175,49 @@ public final class VideoSurfaces {
         PixelCopy.request(surface, null, bitmap, listener, handler);
     }
 
+    public interface CopyListener {
+        /**
+         * @param copied If the video was copied, which it is not if it is a video with DRM, for example.
+         * @param same   If the copy is the same as the previous one.
+         */
+        void onCopied(boolean copied, boolean same);
+    }
+
     /**
      * Copies what a video surface shows, scaled to the size of the bitmap.
      *
+     * @param previous The copy to compare the new one with, or null. Compared on the worker thread if possible, as
+     *                 all the pixels of a still video are compared.
      * @param worker   A background thread, as the copy blocks the thread before Android 14.
-     * @param onCopied Called later on the main thread, with false if the video could not be copied, such as a video
-     *                 with DRM.
+     * @param listener Called later on the main thread.
      */
-    public static void copy(View video, Bitmap bitmap, Handler worker, Consumer<Boolean> onCopied) {
+    public static void copy(View video, Bitmap bitmap, @Nullable Bitmap previous, Handler worker,
+                            CopyListener listener) {
         if (video instanceof SurfaceView surface) {
             worker.post(() -> {
                 try {
                     if (surface.getHolder().getSurface().isValid()) {
-                        requestCopy(surface.getHolder().getSurface(), bitmap,
-                                result -> onCopied.accept(result == PixelCopy.SUCCESS), MAIN_HANDLER);
+                        requestCopy(surface.getHolder().getSurface(), bitmap, result -> {
+                            final boolean copied = result == PixelCopy.SUCCESS;
+                            if (previous == null) {
+                                listener.onCopied(copied, false);
+                                return;
+                            }
+                            final boolean same = copied && bitmap.sameAs(previous);
+                            MAIN_HANDLER.post(() -> listener.onCopied(copied, same));
+                        }, previous == null ? MAIN_HANDLER : worker);
                         return;
                     }
                 } catch (IllegalArgumentException ex) {
                     Logger.printDebug(() -> "The video surface went away during the copy", ex);
                 }
-                MAIN_HANDLER.post(() -> onCopied.accept(false));
+                MAIN_HANDLER.post(() -> listener.onCopied(false, false));
             });
         } else {
             final boolean copied = video instanceof TextureView texture && texture.isAvailable()
                     && texture.getBitmap(bitmap) != null;
-            MAIN_HANDLER.post(() -> onCopied.accept(copied));
+            MAIN_HANDLER.post(() -> listener.onCopied(copied,
+                    copied && previous != null && bitmap.sameAs(previous)));
         }
     }
 }

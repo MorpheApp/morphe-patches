@@ -596,7 +596,8 @@ public final class LiquidGlassMenus implements GlassMenusPatch.BackdropRenderer 
             copying = true;
             lastCopyTime = SystemClock.uptimeMillis();
             Bitmap target = bitmap;
-            VideoSurfaces.copy(video, target, WORKER.get(), copied -> onCopied(video, target, copied));
+            VideoSurfaces.copy(video, target, null, WORKER.get(),
+                    (copied, same) -> onCopied(video, target, copied));
         }
 
         private void onCopied(View video, Bitmap bitmap, boolean copied) {

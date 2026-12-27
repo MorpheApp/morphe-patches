@@ -728,10 +728,14 @@ public final class GlassPlayerControlsPatch {
             copyStarted = SystemClock.uptimeMillis();
             Bitmap target = bitmap;
             // Not called while the glass is drawn.
-            VideoSurfaces.copy(video, target, worker.get(), copied -> onCopied(video, copied, target));
+            VideoSurfaces.copy(video, target, shownCover == null ? shown : null, worker.get(),
+                    (copied, same) -> onCopied(video, copied, same, target));
         }
 
-        private void onCopied(View video, boolean copied, Bitmap bitmap) {
+        /**
+         * @param same If the copy is the same as the copy of the video shown when it was started.
+         */
+        private void onCopied(View video, boolean copied, boolean same, Bitmap bitmap) {
             copying = false;
             final long now = SystemClock.uptimeMillis();
             final long copyTime = now - copyStarted;
@@ -743,7 +747,7 @@ public final class GlassPlayerControlsPatch {
             if (copied) {
                 failedCopies = 0;
                 // The glass over a still video is not drawn again.
-                if (shown == null || shownCover != null || !bitmap.sameAs(shown)) {
+                if (shown == null || shownCover != null || !same) {
                     next = shownCover == null ? shown : null;
                     shown = bitmap;
                     shownCover = null;
