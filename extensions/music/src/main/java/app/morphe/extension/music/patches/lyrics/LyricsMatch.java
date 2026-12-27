@@ -22,6 +22,8 @@ import app.morphe.extension.music.settings.Settings;
 
 public final class LyricsMatch {
 
+    private static final String SPICY_DISPLAY_NAME = "Spicy Lyrics";
+
     private LyricsMatch() {
     }
 
@@ -58,17 +60,17 @@ public final class LyricsMatch {
 
     public static String formatProviderName(@Nullable String providerName) {
         if (providerName == null) {
-            return "Spicy Lyrics";
+            return SPICY_DISPLAY_NAME;
         }
         if (providerName.contains("RMM Revival")) {
-            return "Spicy Lyrics (via RMM Revival)";
+            return SPICY_DISPLAY_NAME + " (via RMM Revival)";
         }
         if (providerName.startsWith("SpicyLyrics") || providerName.startsWith("Spicy Lyrics")) {
             final int via = providerName.indexOf("(via ");
             if (via >= 0) {
-                return "Spicy Lyrics " + providerName.substring(via);
+                return SPICY_DISPLAY_NAME + " " + providerName.substring(via);
             }
-            return "Spicy Lyrics";
+            return SPICY_DISPLAY_NAME;
         }
         return providerName;
     }

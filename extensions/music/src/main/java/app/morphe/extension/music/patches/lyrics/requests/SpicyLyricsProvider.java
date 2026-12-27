@@ -44,8 +44,10 @@ public final class SpicyLyricsProvider implements LyricsProvider {
     private static final String API_BASE = "https://api.spicylyrics.org/v1/lyrics/";
     private static final String RMM_LYRICS = "https://lyrics.rmmreviv.al/lyrics?id=";
 
+    private static final String PROVIDER_ID = "SpicyLyrics";
     private static final String DISPLAY_NAME = "Spicy Lyrics";
-    private static final String DISPLAY_NAME_VIA = "Spicy Lyrics (via %s)";
+    private static final String DISPLAY_NAME_VIA = DISPLAY_NAME + " (via %s)";
+    private static final String RMM_DISPLAY_NAME = "RMM Revival";
 
     private static final int READ_TIMEOUT_MS = 20_000;
     private static final int HIGH_MATCH_SCORE = 10;
@@ -342,7 +344,9 @@ public final class SpicyLyricsProvider implements LyricsProvider {
         }
 
         Uploader uploader = parseUploader(root);
-        String providerName = uploader != null ? "RMM Revival (via SpicyLyrics)" : "RMM Revival";
+        String providerName = uploader != null
+                ? RMM_DISPLAY_NAME + " (via " + PROVIDER_ID + ")"
+                : RMM_DISPLAY_NAME;
         String sourceUrl = uploader != null ? usableUrl(uploader.url()) : null;
 
         List<String> jsonSongwriters = songwriters(root.optJSONArray("songWriters"));
@@ -409,7 +413,7 @@ public final class SpicyLyricsProvider implements LyricsProvider {
 
     @Override
     public String name() {
-        return "SpicyLyrics";
+        return PROVIDER_ID;
     }
 
     @Override
