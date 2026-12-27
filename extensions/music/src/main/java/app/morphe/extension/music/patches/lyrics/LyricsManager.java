@@ -1043,6 +1043,35 @@ public final class LyricsManager {
         return !LyricsMatch.fingerprint(current).equals(LyricsMatch.fingerprint(fresh));
     }
 
+    /** Whether refresh may show the next candidate. While word-synced lyrics are shown with
+     * word sync on, line-synced candidates are skipped so highlighting is not dropped. */
+    static boolean shouldPublishRefreshedCandidate(@Nullable Lyrics candidate,
+                                                   @Nullable Lyrics current, boolean wantWordSync) {
+        if (!wantWordSync || candidate == null || current == null) {
+            return true;
+        }
+        return LyricsRequests.syncRank(current) < 2 || LyricsRequests.syncRank(candidate) >= 2;
+    }
+
+    /** Whether a remembered lyric is a stale auto-saved line-synced one. Custom-search lyrics
+     * are exempt: the user searched for them. */
+    static boolean isStaleLineSyncedPreference(@Nullable Lyrics raw,
+                                               @Nullable String queryTitle, boolean wantWordSync) {
+        return wantWordSync && queryTitle == null && raw != null
+                && LyricsRequests.syncRank(raw) < 2;
+    }
+
+    /** Whether showing {@code shown} may be saved as the track's preferred lyric. */
+    static boolean shouldRememberPreference(@Nullable Lyrics shown,
+                                            @Nullable Lyrics existingPreferred,
+                                            boolean wantWordSync) {
+        if (!wantWordSync || shown == null || existingPreferred == null) {
+            return true;
+        }
+        return !(LyricsRequests.syncRank(existingPreferred) == 2
+                && LyricsRequests.syncRank(shown) < 2);
+    }
+
     /**
      * Starts the refresh cycle over at the embedded lyrics once the provider candidates run out.
      * The embedded lyrics are not a provider and never enter the candidate queue, so without this
@@ -1098,6 +1127,12 @@ public final class LyricsManager {
             if (next.lyrics() != currentLyrics
                     && !shownFingerprints.contains(LyricsMatch.fingerprint(next.lyrics()))
                     && LyricsMatch.isValidLyrics(next.lyrics(), track)) {
+                if (!shouldPublishRefreshedCandidate(next.lyrics(), currentLyrics,
+                        Settings.LYRICS_WORD_SYNC.get())) {
+                    Logger.printDebug(() -> "Refresh skipped a candidate without word timings"
+                            + " while word-synced lyrics are shown");
+                    continue;
+                }
                 publishFromLookup(id, next.lyrics());
                 return true;
             }
@@ -1219,10 +1254,7 @@ public final class LyricsManager {
             Logger.printInfo(() -> "LyricsPref skipped: filters keep out the remembered lyric");
             return false;
         }
-        if (Settings.LYRICS_WORD_SYNC.get()
-                && LyricsRequests.syncRank(raw) < 2
-                && queryTitle == null
-                && queue.isEmpty()) {
+        if (isStaleLineSyncedPreference(raw, queryTitle, Settings.LYRICS_WORD_SYNC.get())) {
             Logger.printInfo(() -> "LyricsPref skipped: stale auto-saved line-synced lyric while word sync is enabled");
             return false;
         }
@@ -1554,6 +1586,14 @@ public final class LyricsManager {
             if (writeGeneration != rebindingGeneration || writeRequest != requestId.get()
                     || !videoId.equals(preferenceVideoId) || !videoId.equals(currentVideoId)) {
                 Logger.printDebug(() -> "Skipping stale preference write for videoId=" + videoId);
+                return;
+            }
+            LyricsPreference existing = LyricsCache.getPreference(videoId, track);
+            Lyrics existingPreferred = existing != null ? existing.preferred() : null;
+            if (!shouldRememberPreference(shown, existingPreferred,
+                    Settings.LYRICS_WORD_SYNC.get())) {
+                Logger.printDebug(() -> "Skipping line-synced preference overwrite for videoId="
+                        + videoId);
                 return;
             }
             LyricsCache.putPreference(videoId, track,
