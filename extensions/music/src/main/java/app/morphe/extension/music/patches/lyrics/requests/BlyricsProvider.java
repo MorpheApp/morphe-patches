@@ -11,6 +11,7 @@ import androidx.annotation.Nullable;
 
 import org.json.JSONObject;
 
+import java.io.IOException;
 import java.net.HttpURLConnection;
 
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
@@ -52,8 +53,15 @@ public final class BlyricsProvider implements LyricsProvider {
         HttpURLConnection connection = null;
         try {
             connection = LyricsRequests.openConnection(url.toString());
-            if (LyricsRequests.hasFailed(name(), connection)) {
+            final int code = connection.getResponseCode();
+            // Only 404 is a definitive miss; other errors must fail, not return null
+            // (null would be cached as NOT_FOUND and never retried).
+            if (code == Requester.HTTP_STATUS_CODE_NOT_FOUND) {
                 return null;
+            }
+            if (code != Requester.HTTP_STATUS_CODE_SUCCESS) {
+                LyricsRequests.logFailure(name(), connection);
+                throw new IOException("bLyrics HTTP " + code);
             }
             JSONObject root = Requester.parseJSONObject(connection);
             String ttml = JsonUtils.findString(root, "ttml");
