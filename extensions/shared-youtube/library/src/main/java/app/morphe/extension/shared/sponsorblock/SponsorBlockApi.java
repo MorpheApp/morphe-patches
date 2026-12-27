@@ -240,6 +240,12 @@ public final class SponsorBlockApi {
          */
         void setChapters(List<SponsorChapter> chapters);
 
+        /**
+         * Called on the main thread after a vote hides or restores a segment. The host app may not
+         * draw the seekbar again on its own while the video is paused.
+         */
+        void redrawSeekbar();
+
         UiBridge NO_OP = new UiBridge() {
             @Override public void showSkipSegmentButton(SponsorSegment segment) {}
             @Override public void hideSkipSegmentButton() {}
@@ -253,6 +259,7 @@ public final class SponsorBlockApi {
             @Override public void notifyNewSegmentPreviewed() {}
             @Override public void clearUnsubmittedSegmentTimes() {}
             @Override public void setChapters(List<SponsorChapter> chapters) {}
+            @Override public void redrawSeekbar() {}
         };
     }
 

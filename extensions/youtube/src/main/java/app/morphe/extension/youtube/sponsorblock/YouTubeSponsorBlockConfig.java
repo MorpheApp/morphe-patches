@@ -286,6 +286,7 @@ public final class YouTubeSponsorBlockConfig implements Configuration {
         @Override public void notifyNewSegmentPreviewed()                              { SponsorBlockUtils.setNewSponsorSegmentPreviewed(); }
         @Override public void clearUnsubmittedSegmentTimes()                           { SponsorBlockUtils.clearUnsubmittedSegmentTimes(); }
         @Override public void setChapters(List<SponsorChapter> chapters)      { SponsorBlockChapters.setChapters(chapters); }
+        @Override public void redrawSeekbar()                                          { SponsorBlockViewController.redrawSeekbar(); }
     };
 
     private static final ChannelWhitelistAdapter YT_CHANNEL_WHITELIST = new ChannelWhitelistAdapter() {

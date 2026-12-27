@@ -384,6 +384,7 @@ public class SegmentPlaybackController {
             return;
         }
         setSegments(allSegments);
+        ui().redrawSeekbar();
 
         // Anything still shown or scheduled for a hidden segment must be cleared here,
         // as the video time updates do nothing if no other segments are left.
