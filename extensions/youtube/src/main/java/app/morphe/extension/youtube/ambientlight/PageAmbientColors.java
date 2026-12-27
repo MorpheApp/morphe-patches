@@ -73,6 +73,7 @@ import app.morphe.extension.shared.ui.TranslucentDrawable;
 import app.morphe.extension.shared.ui.ViewParents;
 import app.morphe.extension.youtube.patches.AmbientModePatch;
 import app.morphe.extension.youtube.patches.FeedCardLayoutPatch;
+import app.morphe.extension.youtube.patches.GlassTopBarPatch.GlassTopBarDrawable;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.ChannelIds;
@@ -218,7 +219,7 @@ public final class PageAmbientColors {
 
     /**
      * The blur behind the bar at the top of a page, shown once the page is scrolled. It blurs
-     * the list, but not the glow behind it.
+     * the list, but not the glow behind it, which {@link GlassTopBarDrawable} draws below the blur.
      */
     private static final int FROSTED_TOP_BAR_BACKDROP_ID = ResourceUtils.getIdentifier(ResourceType.ID, "frosted_top_bar_backdrop");
     /** The bar of the filter chips below the toolbar, which is part of the top bar whatever its color is. */
@@ -3268,6 +3269,12 @@ public final class PageAmbientColors {
         // fills, as the bar that is filled when the page is scrolled, and not twice. Also
         // outside the page, where a background without a fill would show a cut glow.
         if (original == null) return;
+        if (original instanceof GlassTopBarDrawable glass) {
+            // Over the glass the glow would cover the blurred feed.
+            glass.draw(canvas, (glassCanvas, glassBounds) ->
+                    light.drawGlow(glassCanvas, glassBounds, overlayLocation[0], overlayLocation[1], false));
+            return;
+        }
         if (original instanceof ColorDrawable color) {
             final int alpha = Color.alpha(color.getColor()) * color.getAlpha() / 255;
             if (alpha == 0) return;

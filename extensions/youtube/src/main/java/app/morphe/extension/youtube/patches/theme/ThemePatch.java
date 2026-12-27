@@ -77,6 +77,7 @@ import app.morphe.extension.shared.utils.Bytes;
 import app.morphe.extension.shared.utils.StreamUtils;
 import app.morphe.extension.youtube.ambientlight.PageAmbientColors;
 import app.morphe.extension.youtube.patches.FeedCardLayoutPatch;
+import app.morphe.extension.youtube.patches.GlassTopBarPatch;
 import app.morphe.extension.youtube.patches.NavigationBarPatch.NavigationBarStyle;
 import app.morphe.extension.youtube.patches.VersionCheckPatch;
 import app.morphe.extension.youtube.patches.playback.RestoredMiniplayerLabel;
@@ -175,10 +176,21 @@ public class ThemePatch extends BaseThemePatch {
      * <p>
      * The flags that leave the top bar, the tabs bar and the header of a page without the background
      * of the theme. On a feed page that glows with Interface ambient colors, the glow goes
-     * on below them, as the app has it. Other pages keep the background of the theme.
+     * on below them, as the app has it. The same goes for a page with the glass top bar.
+     * Other pages keep the background of the theme.
      */
     public static boolean useTransparentTopBar(boolean original) {
-        return original && PageAmbientColors.hasTransparentTopBar();
+        return original && (GlassTopBarPatch.isTopBarGlass() || PageAmbientColors.hasTransparentTopBar());
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Without this flag, the header of the top bar is given the background of the theme when it is made.
+     * No page is shown yet then, so the flag is left on for the glass top bar.
+     */
+    public static boolean usePageTransitionTopBarBackground(boolean original) {
+        return original && (GlassTopBarPatch.isEnabled() || PageAmbientColors.hasTransparentTopBar());
     }
 
     /**

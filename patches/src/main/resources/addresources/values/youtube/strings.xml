@@ -2402,6 +2402,13 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <string name="morphe_hide_status_bar_avoid_cutout_title">Keep player below display cutout</string>
     <string name="morphe_hide_status_bar_avoid_cutout_summary">Moves the portrait video player below the display cutout when the status bar is hidden, leaving an empty bar at the top. Turn this off to let the video fill the screen behind the cutout</string>
 
+    <!-- layout.topbar.glassTopBarPatch -->
+    <string name="morphe_top_bar_glass_title">Glass top bar</string>
+    <string name="morphe_top_bar_glass_summary">On Home, the videos scroll behind the top bar and the status bar, and are blurred through them like glass. Requires Android 12 or later</string>
+    <string name="morphe_top_bar_glass_opacity_summary">Adjust the transparency level of the glass top bar (0 is transparent, 100 is opaque)</string>
+    <string name="morphe_top_bar_glass_fade_title">Fade out glass top bar</string>
+    <string name="morphe_top_bar_glass_fade_summary">The glass goes on a little below the top bar and fades out there, instead of ending with an edge</string>
+
     <!-- layout.theme.themePatch -->
     <string name="morphe_gradient_loading_screen_title">Enable gradient loading screen</string>
     <string name="morphe_gradient_loading_screen_summary">Shows a gradient background on the loading screen instead of a solid color</string>
