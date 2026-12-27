@@ -685,7 +685,8 @@ public final class LayoutComponentsFilter extends Filter {
 
         libraryItem = new StringFilterGroup(
                 null,
-                "video_lockup_with_attachment.e"
+                "video_lockup_with_attachment.e",
+                "lockup.e"
         );
 
         // The titles are localized, so the items are found by their thumbnail, icon, playlist or page.
