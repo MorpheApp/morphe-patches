@@ -219,8 +219,6 @@ Exportmapp: %s"</string>
   <string name="morphe_music_crossfade_screen_title">Övertoningar</string>
   <string name="morphe_music_crossfade_screen_summary">Smidiga övertoningar mellan låtar</string>
   <string name="morphe_music_crossfade_enabled_title">Aktivera övertoningar</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">För att använda crossfade, ändra \'Spoof video streams\' \'Default client\' till \'TV Simply\' eller \'visionOS\'</string>
   <string name="morphe_music_crossfade_curve_title">Övertoningskurva</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">Lika effekt</string>
   <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">Subtil dröjning</string>
@@ -243,9 +241,6 @@ Exportmapp: %s"</string>
   <string name="morphe_music_crossfade_paused_toast">Övertoningar pausades för den här sessionen</string>
   <string name="morphe_music_crossfade_resumed_toast">Övertoningar återupptogs</string>
   <string name="morphe_music_crossfade_video_mode_disabled_toast">Videoläge är inte tillgängligt när övertoningar är aktiverade</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_visionos_toast">Crossfade fungerar inte med \'visionOS\'. Ändra \'Standardklient\' för \'Spoofa videoströmmar\' till \'TV Simply\'</string>
-  <string name="morphe_music_crossfade_spoof_client_toast">Crossfade fungerar inte med den här spoof-strömklienten</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">Crossfade är avstängt under casting</string>
   <string name="morphe_music_crossfade_about_how_title">Hur det fungerar</string>
   <string name="morphe_music_crossfade_about_how_summary">"Crossfade överlappar slutet av en låt med början av nästa, med hjälp av din varaktighet och kurva
@@ -1056,10 +1051,13 @@ Obligatoriska cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Markerar endast det aktiva ordet och dimrar tidigare ord igen</string>
   <string name="morphe_music_lyrics_scroll_animation_title">Rullningsanimering</string>
-  <string name="morphe_music_lyrics_scroll_animation_summary">Spring flyttar varje rad lite efter raden ovanför. Avslappnad är långsammare och håller overksamma rader i full storlek. Enkel sparar batteri på långsammare enheter</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">Enkel</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Spring</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Avslappnad</string>
+  <string name="morphe_music_lyrics_scroll_animation_style_label">Animeringsstil</string>
+  <string name="morphe_music_lyrics_scroll_animation_simple_desc">Flyttar alla rader samtidigt med en direkt rullning, vilket sparar batteri på långsammare enheter</string>
+  <string name="morphe_music_lyrics_scroll_animation_spring_desc">Flyttar varje rad lite efter raden ovanför med en mjuk fjäderkurva</string>
+  <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Rullar långsammare med en mjuk våg och håller inaktiva rader i full storlek</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Suddiga inaktiva rader</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">Suddar mjukt varje rad som inte sjungs för tillfället, mer ju längre bort den är (Android 12 och senare). Före Android 12 förblir inaktiva rader skarpa</string>
   <string name="morphe_music_lyrics_gap_dots_title">Visa prickar för instrumentalpauser</string>
@@ -1070,6 +1068,8 @@ Obligatoriska cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_line_scale_summary">Ritar varje rad som inte sjungs just nu något mindre, ovanpå att dämpa den</string>
   <string name="morphe_music_lyrics_split_background_title">Visa bakgrundssång separat</string>
   <string name="morphe_music_lyrics_split_background_summary">Separerar bakgrundssång och harmoni från huvudraden. Flyttar en bakgrundssång skriven inom klammerparenteser, t.ex. \"(Oh) I want you\", från sjunglinjen till en egen, mer dämpad rad</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_title">Behåll parenteser för bakgrundssång</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_summary">Behåller parenteser som \"(Oh)\" runt bakgrundssång, inklusive deras översättningar och romanisering</string>
   <string name="morphe_music_lyrics_hidden_lines_title">Dölj låttextrader</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_none">Av</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_played">Spelade rader</string>
@@ -1095,14 +1095,7 @@ Obligatoriska cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_appearance_separate_title">Separat panel och helskärm</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Använd olika bakgrundsstilar för textpanelen och helskärmen</string>
   <string name="morphe_music_lyrics_text_color_separate_summary">Använd olika textstorlek och färg för textpanelen och helskärmsläget</string>
-  <string name="morphe_music_lyrics_surface_panel">Panel</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Helskärm</string>
-  <string name="morphe_music_lyrics_surface_pair_summary">Panel: %1$s · Helskärm: %2$s</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both_short">Båda</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Dynamisk (Animerad)</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dynamisk (Statisk)</string>
-  <string name="morphe_music_lyrics_panel_bg_off">Av (Appens standard)</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both">Helskärm &amp; panel</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Textfärg</string>
   <string name="morphe_music_lyrics_text_color_auto">Albumfärg</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Bärnsten</string>
@@ -1112,6 +1105,10 @@ Obligatoriska cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_text_color_preset_5">Lavendel</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Varmvit</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Svart</string>
+  <string name="morphe_music_lyrics_bg_color_preset_1">Mörklila</string>
+  <string name="morphe_music_lyrics_bg_color_preset_2">Vinröd</string>
+  <string name="morphe_music_lyrics_bg_color_preset_3">Mörk turkos</string>
+  <string name="morphe_music_lyrics_bg_color_preset_6">Vit</string>
   <string name="morphe_music_lyrics_duet_palette">Redigera färger för duett</string>
   <string name="morphe_music_lyrics_duet_palette_flash">Åtskillnad på röstfärger</string>
   <string name="morphe_music_lyrics_duet_colors_title">Vokalfärger för duett</string>
@@ -1233,7 +1230,12 @@ Tryck två gånger nedanför för att spela in ett SponsorBlock-segment"</string
   <string name="morphe_music_lyrics_transcribe_apply_align">Verkställ synkning</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Begär QuickLRC-transkription</string>
   <string name="morphe_music_lyrics_none_available">Inga texter tillgängliga</string>
+  <string name="morphe_music_lyrics_none_available_subtitle">Tryck länge på uppdatera nedan för att söka efter eller importera låttexter</string>
   <string name="morphe_music_lyrics_instrumental">Instrumental</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_1">Låt den flyta och njut av musiken</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_2">Ingen sång här, bara musiken</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_3">Slappna av och låt melodin spela</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_4">Ren musik, inga ord behövs</string>
   <string name="morphe_music_lyrics_show_instrumental_title">Visa instrumental</string>
   <string name="morphe_music_lyrics_show_instrumental_summary">Visar \"Instrumental\" på lyrics-sidan för instrumentala spår istället för text</string>
   <string name="morphe_music_lyrics_transcribe_working">Transkriberar</string>
@@ -1327,14 +1329,6 @@ Låttexter kommer från tredjeparts tjänster som inte är anslutna till, sponsr
   <string name="morphe_music_crossfade_pause_fade_duration_title">Tidsintervall för tona ut vid paus och tona in vid återupptagande</string>
   <string name="morphe_music_crossfade_resume_fade_title">Tona in vid återupptagande</string>
   <string name="morphe_music_crossfade_seek_duration_title">Övertoningens längd vid sökning</string>
-  <string name="morphe_music_crossfade_setup_dialog_message">"Övertoningar spelar två låtar samtidigt, vilket den nuvarande streamingen inte kan göra. Den kräver att \"Spoof video streams\" är aktiverad med klienten \"TV Simply\".
-
-Att aktivera övertoningar ändrar dessa inställningar åt dig. Appen startas om när du lämnar inställningarna."</string>
-  <string name="morphe_music_crossfade_setup_dialog_confirm">Slå på</string>
-  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\" kommer att stängas av</string>
-  <string name="morphe_music_crossfade_setup_dialog_title">Konfigurera övertoningar</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade kräver patchen \"Spoof video streams\". Patcha appen igen med den inkluderad</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Spela på YouTube Music</string>
@@ -1741,7 +1735,9 @@ Lagring
   <string name="morphe_music_ask_music_replace_message">Ersätt %s med en annan låt</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">Spektrogram</string>
-  <string name="morphe_music_spectrogram_summary">Lägger till en knapp i spelarens översta fält som visar ett livespektrogram för låten</string>
+  <string name="morphe_music_spectrogram_summary">Lägger till Spektrogram i spelarmenyn, som visar ett levande spektrogram av låten</string>
+  <string name="morphe_music_spectrogram_top_bar_button_title">Spektrogramknapp i översta fältet</string>
+  <string name="morphe_music_spectrogram_top_bar_button_summary">Flyttar Spektrogram från spelarmenyn till spelarens översta fält</string>
   <string name="morphe_music_spectrogram_settings">Inställningar</string>
   <string name="morphe_music_spectrogram_now">nu</string>
   <string name="morphe_music_spectrogram_waiting">Spela upp en låt för att se den här</string>

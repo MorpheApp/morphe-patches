@@ -111,6 +111,8 @@ Second \"item\" text"</string>
   <string name="morphe_copy_comments_title">Kopijuoti komentarus</string>
   <string name="morphe_copy_comments_summary">Palieskite ir palaikykite komentarą, kad jį nukopijuotumėte</string>
   <string name="morphe_copy_comments_success">Komentaras nukopijuotas į iškarpinę</string>
+  <string name="morphe_copy_post_text_title">Kopijuoti įrašo tekstą</string>
+  <string name="morphe_copy_post_text_summary">Palaikykite įrašą, kad nukopijuotumėte visą jo tekstą, o ne pasirinktumėte jo dalį</string>
   <string name="morphe_copy_select_text_title">Pasirinkti aprašymų ir įrašų tekstą</string>
   <string name="morphe_copy_select_text_summary">Bakstelėkite ir palaikykite pirštą ant vaizdo įrašo aprašymo arba įrašo, kad pasirinktumėte ir nukopijuotumėte bet kurią jo dalį</string>
   <string name="morphe_copy_select_text_copy_all">Kopijuoti viską</string>
@@ -289,6 +291,41 @@ Eksporto aplankas: %s"</string>
   <string name="morphe_keyboard_shortcuts_show_list_summary">Paspaudus tik „Control“ klavišą, programėlė atidaro savo trumpinių sąrašą. Išjunkite šią funkciją, kad tai sustabdytumėte. „Control“ vis tiek veiks kaip trumpinio dalis</string>
   <string name="morphe_keyboard_shortcuts_hide_controls_title">Slėpti grotuvo valdymo elementus</string>
   <string name="morphe_keyboard_shortcuts_hide_controls_summary">Sustabdo grotuvo valdymo elementų rodymą, kai trumpinis sustabdymo arba perklavimo metu yra aktyvavus, nes naudojatės klaviatūra, o ne mygtukais</string>
+  <!-- interaction.livecalendar.liveStreamCalendarPatch -->
+  <string name="morphe_live_stream_calendar_title">Pridėti tiesiogines transliacijas prie kalendoriaus</string>
+  <!-- 'Notify me' should be translated using the same localized wording YouTube displays for the button of an upcoming live stream. -->
+  <string name="morphe_live_stream_calendar_summary">Bakstelėjus \'Pranešti man\' prie būsimos tiesioginės transliacijos siūloma ją pridėti prie kalendoriaus, o išjungus priminimą siūloma ją pašalinti</string>
+  <string name="morphe_live_stream_calendar_access_allow">Leisti</string>
+  <string name="morphe_live_stream_calendar_access_first">Pirmiausia leiskite prieigą prie kalendoriaus</string>
+  <string name="morphe_live_stream_calendar_access_message">Toliau pasirinksite kalendorių</string>
+  <string name="morphe_live_stream_calendar_access_settings">Atidarykite Leidimus, tada leiskite Kalendorių</string>
+  <string name="morphe_live_stream_calendar_access_title">Reikalinga prieiga prie kalendoriaus</string>
+  <string name="morphe_live_stream_calendar_add">Pridėti</string>
+  <string name="morphe_live_stream_calendar_add_duplicate">Pridėti dublikatą</string>
+  <string name="morphe_live_stream_calendar_add_title">Pridėti prie kalendoriaus</string>
+  <string name="morphe_live_stream_calendar_added">Pridėta prie %s</string>
+  <string name="morphe_live_stream_calendar_already_added">Jau pridėta</string>
+  <string name="morphe_live_stream_calendar_another_message">Ši transliacija jau yra %s</string>
+  <string name="morphe_live_stream_calendar_another_title">Pridėti prie kito kalendoriaus?</string>
+  <string name="morphe_live_stream_calendar_change">Keisti</string>
+  <string name="morphe_live_stream_calendar_choose_title">Pasirinkti kalendorių</string>
+  <string name="morphe_live_stream_calendar_duplicate_message">Pridėjus šią transliaciją dar kartą bus sukurtas dublikatas</string>
+  <string name="morphe_live_stream_calendar_duplicate_title">Jau yra šiame kalendoriuje</string>
+  <string name="morphe_live_stream_calendar_edited_message">Šis įvykis buvo redaguotas po to, kai buvo pridėtas iš YouTube. Patikrinkite, ar jo dar reikia</string>
+  <string name="morphe_live_stream_calendar_failed">Nepavyko pakeisti kalendoriaus</string>
+  <string name="morphe_live_stream_calendar_linked_message">Šis įvykis nukreipia į transliaciją, tačiau galbūt tai įvykis, kurį sukūrėte patys. Patikrinkite jį prieš pašalindami</string>
+  <string name="morphe_live_stream_calendar_no_calendar">Nerasta kalendoriaus, į kurį būtų galima pridėti</string>
+  <string name="morphe_live_stream_calendar_no_start_time">Nepavyko nustatyti transliacijos pradžios laiko</string>
+  <string name="morphe_live_stream_calendar_open_app">Atidaryti kalendoriaus programą</string>
+  <string name="morphe_live_stream_calendar_original_time">Pradinis laikas</string>
+  <string name="morphe_live_stream_calendar_original_title">Pradinis pavadinimas</string>
+  <string name="morphe_live_stream_calendar_remove">Šalinti</string>
+  <string name="morphe_live_stream_calendar_remove_another_title">Pašalinti ir kitą?</string>
+  <string name="morphe_live_stream_calendar_remove_title">Pašalinti iš kalendoriaus</string>
+  <string name="morphe_live_stream_calendar_remove_unsure_title">Pašalinti šį įvykį?</string>
+  <string name="morphe_live_stream_calendar_removed">Pašalinta iš kalendoriaus</string>
+  <string name="morphe_live_stream_calendar_stream_time">Transliacijos laikas</string>
+  <string name="morphe_live_stream_calendar_stream_title">Transliacijos pavadinimas</string>
   <!-- interaction.loop.loopCountPatch -->
   <string name="morphe_loop_count_screen_title">Kartotimų skaičius</string>
   <string name="morphe_loop_count_screen_summary">Pasirinkite, kiek kartų vaizdo įrašas turi būti atkartotas prieš pradedant kitą vaizdo įrašą</string>
@@ -459,7 +496,14 @@ Informacija: gali neveikti tiesioginių transliacijų atveju"</string>
   <string name="morphe_save_to_playlist_search_hint">Ieškoti grojaraščių</string>
   <!-- interaction.postimages.openPostImagesFullscreenPatch -->
   <string name="morphe_open_post_images_fullscreen_title">Atidaryti įrašo nuotraukas visame ekrane</string>
-  <string name="morphe_open_post_images_fullscreen_summary">Bakstelėjus įrašo nuotrauką, ji atsidaro visame ekrane, o ne įrašų sraute</string>
+  <string name="morphe_open_post_images_fullscreen_summary">Bakstelėjus įrašo nuotrauką ji atidaroma viso ekrano režimu, o ne įrašų srautu ar bendruomene</string>
+  <string name="morphe_open_post_images_fullscreen_failed">Nepavyko įkelti nuotraukos</string>
+  <string name="morphe_show_full_feed_post_text_title">Rodyti visą bendruomenės skyrių įrašų tekstą</string>
+  <string name="morphe_show_full_feed_post_text_summary">Bendruomenės skyrių srauto įrašų tekstas nėra nukerpamas</string>
+  <string name="morphe_expand_feed_post_text_title">Išplėsti bendruomenės skyrių įrašų tekstą</string>
+  <string name="morphe_expand_feed_post_text_summary">Bakstelėjus nukirptą įrašo tekstą bendruomenės skyriuje jis išplečiamas arba suskleidžiamas, o ne atidaroma bendruomenė</string>
+  <string name="morphe_disable_post_card_community_navigation_title">Išjungti bendruomenės skyrių įrašų bakstelėjimą</string>
+  <string name="morphe_disable_post_card_community_navigation_summary">Bakstelėjus įrašą bendruomenės skyriuje bendruomenė neatidaroma. Norėdami ją atidaryti, bakstelėkite skyriaus pavadinimą</string>
   <!-- interaction.postimages.postImageDownloadPatch -->
   <string name="morphe_post_image_download_title">Atsisiųsti įrašų nuotraukas</string>
   <string name="morphe_post_image_download_summary">Šalia įrašų su nuotraukomis arba GIF failais esančio bendrinimo mygtuko rodomas atsisiuntimo mygtukas, o jų meniu pridedama atsisiuntimo parinktis</string>
@@ -802,7 +846,7 @@ Norėdami pasiekti nustatymus, įjunkite nustatymų mygtuką per:
   <string name="morphe_player_top_buttons_background_summary">Taip pat rodo valdymo mygtukų foną už plejelio viršuje esančių mygtukų, kad jie išliktų įskaitomi paleidus šviesų vaizdo įrašą</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Stiklo grotuvo valdymo fono</string>
-  <string name="morphe_glass_player_control_buttons_summary">Žaidėjo valdymo mygtukų, vaizdo įrašo laiko, visos ekrano greitųjų veiksmų, \"SponsorBlock\" praleidimo mygtukų ir braukimo valdymo sluoksnio fonas vaizduojamas kaip matuminis stiklas. Reikia „Android 12“ arba naujesnės versijos</string>
+  <string name="morphe_glass_player_control_buttons_summary">Fone piešia valdymo mygtukų, vaizdo laiko, viso ekrano greitųjų veiksmų, SponsorBlock praleidimo mygtukų, perbraukimo valdiklių perdangos ir paieškos metu rodomo šilumos žemėlapio foną kaip matinį stiklą. Reikalinga Android 12 arba naujesnė versija</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Stiklinio grotuvo valdymo kraštas</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Brėžia šviesų kraštą aplink grotuvo valdymo stiklą</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Stiklo grotuvo valdymo atspalvis</string>
@@ -1354,6 +1398,7 @@ Nustatymai → Atkūrimas (arba Automatinis atkūrimas) → Automatiškai leisti
   <string name="morphe_hide_account_menu_liked_videos_title">Slėpti „Patinkusius vaizdo įrašus“</string>
   <string name="morphe_hide_account_menu_privacy_tos_footer_title">Slėpti „Privatumo politikos“ ir „Tarnavimo sąlygų“ apačioje esančią skiltį</string>
   <string name="morphe_hide_account_menu_watch_later_title">Slėpti „Žiūrėti vėliau“</string>
+  <string name="morphe_hide_account_menu_your_videos_title">Slėpti \'Jūsų vaizdo įrašai\'</string>
   <string name="morphe_hide_album_cards_title">Slėpti albumų korteles</string>
   <string name="morphe_hide_album_cards_summary">Paslepia albumų korteles po atlikėjo aprašymu</string>
   <string name="morphe_hide_artist_cards_title">Slėpti atlikėjų korteles</string>
@@ -1637,11 +1682,12 @@ Raktiniai žodžiai gali būti bet koks tekstas, rodomas vaizdo įrašų pavadin
   <string name="morphe_unwatched_videos_subscriptions_title">Prenumeratos</string>
   <string name="morphe_unwatched_videos_search_title">Paieškos rezultatai</string>
   <string name="morphe_unwatched_videos_channels_title">Kanalų puslapiai</string>
+  <string name="morphe_unwatched_videos_related_title">Susiję vaizdo įrašai</string>
   <string name="morphe_unwatched_videos_about_category_title">Apie neperžiūrėtus vaizdo įrašus</string>
-  <string name="morphe_unwatched_videos_about_summary">"Vaizdo įrašai yra paslėpti pagal jų miniatures stebėjimo eigos juostą
-Vaizdo įrašai be eigos juostos visada rodomi. Shorts, groslistės ir miksai niekada nėra paslėpti
-Pasirinkti ekranai yra filtruojami ir rodo įrankių juostos perjungiklį
-Įrankių juostos perjungiklis perkrauna puslapį. Pakeitus filtrą čia, atnaujinkite arba vėl atidarykite puslapį, kad jis būtų vėl antifiltruotas"</string>
+  <string name="morphe_unwatched_videos_about_summary">"Vaizdo įrašai paslepiami pagal peržiūros progreso juostą jų miniatiūroje
+Vaizdo įrašai be progreso juostos visada rodomi. Shorts, grojaraščiai ir mišiniai niekada nepaslepiami
+Pasirinkti ekranai filtruojami ir rodomas įrankių juostos perjungiklis. Susiję vaizdo įrašai filtruojami, tačiau perjungiklio neturi
+Įrankių juostos perjungiklis perkrauna puslapį. Pakeitus filtrą čia, atnaujinkite arba iš naujo atidarykite puslapį, kad jis vėl būtų filtruojamas"</string>
   <string name="morphe_unwatched_videos_show_all">Rodyti visus vaizdo įrašus</string>
   <string name="morphe_unwatched_videos_chip">Neperžiūrėti</string>
   <string name="morphe_unwatched_videos_show_unwatched">Rodyti neperžiūrėtus vaizdo įrašus</string>
@@ -1825,40 +1871,25 @@ Kad būtų rodomas meniu „Garso takelis“, parinktyje „Maskuoti vaizdo įra
   <string name="morphe_hide_timestamp_title">Slėpti vaizdo įrašo laiko žymę</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">Skystas stiklas</string>
-  <string name="morphe_liquid_glass_settings_summary">Stiklinė navigacijos juosta, miniplayeris, meniu, miniaturų žymos bei grotuvo ir miniplayerio mygtukai vaizduojami kaip skystas stiklas</string>
+  <string name="morphe_liquid_glass_settings_summary">Piešia stiklinę navigacijos juostą, mini grotuvą, meniu, miniatiūrų ženklelius, pranešimus ir grotuvo bei mini grotuvo mygtukus kaip skystą stiklą</string>
   <string name="morphe_liquid_glass_badges_summary">Taikyti skystą stiklą stiklinėms miniaturų žymėms</string>
   <string name="morphe_liquid_glass_badges_title">Miniaturų žymės</string>
   <string name="morphe_liquid_glass_menus_summary">Taikyti skystą stiklą stiklinėms lapams, meniu ir iššokančiams langams</string>
   <string name="morphe_liquid_glass_menus_title">Meniu ir išskleidžiamieji langai</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Taikyti skystą stiklą stikliniam minimalistiniam miniplayeriui</string>
-  <string name="morphe_liquid_glass_miniplayer_title">Miniplayeris</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Taikyti skystą stiklą stikliniam navigacijos juostai</string>
-  <string name="morphe_liquid_glass_navigation_bar_title">Naršymo juosta</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Taikoma skystasis stiklas stiklo grotuvo valdymo elementams ir miniplayerio mygtukams, jei stiklo grotuvo valdymo elementai yra įjungti</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Taiko skystą stiklą stikliniams grotuvo valdikliams, paieškos metu rodomam šilumos žemėlapiui ir mini grotuvo mygtukams, jei įjungti stikliniai grotuvo valdikliai</string>
   <string name="morphe_liquid_glass_player_buttons_title">Grotuvo ir miniplayerio mygtukai</string>
-  <string name="morphe_liquid_glass_settings_summary_none">Įjungta, bet niekur nepริtaikyta</string>
-  <string name="morphe_liquid_glass_settings_summary_off">Išjungta</string>
-  <string name="morphe_liquid_glass_settings_summary_on">Įjungta: %s</string>
+  <string name="morphe_liquid_glass_snackbar_summary">Taiko skystą stiklą stikliniam pranešimui</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Rodyti paieškos mygtuką atskirame stiklo apskritime</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Atskirta paieškos mygtuko funkcija</string>
   <string name="morphe_liquid_glass_studio_enabled_summary">Išjungia arba įjungia skysto stiklo efektą visur</string>
-  <string name="morphe_liquid_glass_studio_hint">Vilkykite peržiūrą arba bakstelėkite skirtukus</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Paspauskite ir vilkite per skirtukus su pakeltu stiklo lęšiu</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Paspauskite ir slinkykite skirtukus</string>
-  <string name="morphe_liquid_glass_studio_note">Skystasis stiklas brėžiamas ant stiklo navigacijos juostos, stiklo miniplayerio, stiklo meniu, stiklo miniaturų žymės ir stiklo grotuvo valdymo elementų. Įjunkite juos jų nustatymuose. Miniplayerio mygtukai naudoja stiklo grotuvo valdymo elementų nustatymą</string>
-  <string name="morphe_liquid_glass_studio_preview_dark">Tamsi</string>
-  <string name="morphe_liquid_glass_studio_preview_light">Šviesi</string>
-  <string name="morphe_liquid_glass_studio_preview_move">Perkelti</string>
-  <string name="morphe_liquid_glass_studio_preview_pause">Pristabdyti</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_home">Pradžia</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_shorts">„Shorts“</string>
   <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">Prenumerata</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_you">Jūs</string>
-  <string name="morphe_liquid_glass_studio_section_navigation_bar">Naršymo juosta</string>
   <string name="morphe_liquid_glass_studio_section_where">Kur naudoti</string>
   <string name="morphe_liquid_glass_studio_tint_summary">Prideda švelnų sluoksnį, kad piktogramos ir tekstas išliktų lengvai įskaitomi ant ryškio turinio</string>
   <string name="morphe_liquid_glass_studio_tint_title">Atspalvis</string>
-  <string name="morphe_liquid_glass_studio_title">Skystas stiklas</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Gyvo čato vertimas</string>
   <string name="morphe_live_chat_translate_screen_summary">Vertinkite gyvo čato ir gyvo čato atkūrimo žinutes</string>
@@ -2115,14 +2146,13 @@ Kad būtų rodomas meniu „Garso takelis“, parinktyje „Maskuoti vaizdo įra
   <string name="morphe_shorts_icon_style_title">„Shorts“ piktogramos stilius</string>
   <string name="morphe_shorts_like_photo_title">Shorts patinkėta širdelė</string>
   <string name="morphe_shorts_like_photo_summary">Pasirinkite PNG failą arba nuotrauką, kuria užpildysite patinkėtą širdelę Shorts</string>
+  <string name="morphe_shorts_like_photo_heart_shape_summary">Apkarpo nuotrauką į širdelę. Išjunkite, kad būtų rodomas originalus PNG</string>
   <string name="morphe_shorts_like_photo_studio_big_heart_summary">Taip pat užpildo didelę širdelę, kuri pasirodo dukart paspaudus Short</string>
   <string name="morphe_shorts_like_photo_studio_big_heart_title">Taip pat užpildyti didelę širdelę</string>
   <string name="morphe_shorts_like_photo_studio_change">Pakeisti nuotrauką</string>
   <string name="morphe_shorts_like_photo_studio_enabled_summary">Pakeičia patinkėjimų širdelę tik Shorts</string>
   <string name="morphe_shorts_like_photo_studio_enabled_title">Rodyti Shorts</string>
   <string name="morphe_shorts_like_photo_studio_heart_fill">Širdelės užpildymas</string>
-  <string name="morphe_shorts_like_photo_studio_hint">Norėdami išbandyti, palieskite širdelę</string>
-  <string name="morphe_shorts_like_photo_studio_original">Originalus PNG</string>
   <string name="morphe_shorts_like_photo_studio_pick">Pasirinkite nuotrauką arba PNG</string>
   <string name="morphe_shorts_like_photo_studio_preview_liked_custom">Patiko su nuotrauka. Bakstelėkite, kad neبهpatiktų</string>
   <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">Patiko. Žemiau pasirinkite nuotrauką</string>
@@ -2130,15 +2160,8 @@ Kad būtų rodomas meniu „Garso takelis“, parinktyje „Maskuoti vaizdo įra
   <string name="morphe_shorts_like_photo_studio_preview_unliked">Nepatiko. Bakstelėkite, kad patiktų</string>
   <string name="morphe_shorts_like_photo_studio_rim_summary">Prideda ploną kontūrą aplink širdelės užpildymo nuotraukas</string>
   <string name="morphe_shorts_like_photo_studio_rim_title">Plonas baltas kraštas</string>
-  <string name="morphe_shorts_like_photo_studio_section_options">Parinktys</string>
-  <string name="morphe_shorts_like_photo_studio_section_shape">Užpildyti formą</string>
   <string name="morphe_shorts_like_photo_studio_size_summary">Didesnė nuotrauka visiškai uždengia raudonius kraštus</string>
   <string name="morphe_shorts_like_photo_studio_size_title">Nuotraukos dydis</string>
-  <string name="morphe_shorts_like_photo_studio_title">Shorts patinkėta širdelė</string>
-  <string name="morphe_shorts_like_photo_summary_heart_fill">Širdelės užpildymas, tik Shorts</string>
-  <string name="morphe_shorts_like_photo_summary_no_photo">Pasirinkite PNG failą arba nuotrauką, kad užpildytumėte „patikėta“ širdelę Shorts</string>
-  <string name="morphe_shorts_like_photo_summary_off">Išjungta. Nuotrauka išsaugota</string>
-  <string name="morphe_shorts_like_photo_summary_original">Originalus PNG, tik Shorts</string>
   <string name="morphe_shorts_like_photo_toast_invalid">Nepavyko įkrauti šio vaizdo</string>
   <string name="morphe_shorts_like_photo_toast_updated">Atnaujinta Shorts patinkimų širdelė</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
@@ -2155,19 +2178,14 @@ Kad būtų rodomas meniu „Garso takelis“, parinktyje „Maskuoti vaizdo įra
   <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <string name="morphe_shorts_seekbar_position_title">Shorts slankiklis</string>
   <string name="morphe_shorts_seekbar_position_summary">Perkelkite Shorts grotuvo slankiklį ir pakeiskite jo šoninius marginus</string>
-  <string name="morphe_shorts_seekbar_position_summary_default">Pagrindinė padėtis</string>
-  <string name="morphe_shorts_seekbar_position_summary_height">Aukštis %s%%</string>
   <string name="morphe_shorts_seekbar_studio_height_summary">Perstumo juostą perkelkite iš apačios (0%%) į viršų (100%%)</string>
   <string name="morphe_shorts_seekbar_studio_height_title">Aukštis</string>
-  <string name="morphe_shorts_seekbar_studio_note">Palieskite ir slinkite aukštį viršutiniame peržiūros lange, kad nustatytumėte perstumo juostos aukštį</string>
   <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (apie %2$s dp)</string>
-  <string name="morphe_shorts_seekbar_studio_section_position">Pozicija</string>
   <string name="morphe_shorts_seekbar_studio_side_margin_summary">Užtikrina, kad perstumo juostos galai nebūtų per arti apvalintų ekrano kampų. 0 išlaiko standartinį tarpą</string>
   <string name="morphe_shorts_seekbar_studio_side_margin_title">Šoninė erdvė</string>
-  <string name="morphe_shorts_seekbar_studio_title">Shorts slankiklis</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">„Snackbar“ pranešimai</string>
-  <string name="morphe_snackbar_screen_summary">Slėpkite „snackbar“ pranešimus arba pakeiskite jų spalvas ir formą</string>
+  <string name="morphe_snackbar_screen_summary">Slėpti pranešimus, piešti juos kaip stiklą arba keisti jų spalvas ir formą</string>
   <string name="morphe_custom_snackbar_color_dark_title">Tamsios temos fono spalva</string>
   <string name="morphe_custom_snackbar_color_dark_summary">„Snackbar“ pranešimų fono spalva tamsioje temoje. Tekstas bus juodas arba baltas, priklausomai nuo to, kas geriau įskaitoma</string>
   <string name="morphe_custom_snackbar_color_light_title">Šviesios temos fono spalva</string>
@@ -2177,6 +2195,8 @@ Kad būtų rodomas meniu „Garso takelis“, parinktyje „Maskuoti vaizdo įra
   <string name="morphe_custom_snackbar_stroke_color_summary">„Snackbar“ pranešimų rėmelio spalva. Skaidri spalva reiškia, kad rėmelio nėra</string>
   <string name="morphe_custom_snackbar_theme_title">Pasirinktinis „snackbar“</string>
   <string name="morphe_custom_snackbar_theme_summary">„Snackbar“ pranešimams naudojamos žemiau nurodytos spalvos ir kampų radiusas, o ne priešingos temos spalvos</string>
+  <string name="morphe_snackbar_glass_title">Stiklinis pranešimas</string>
+  <string name="morphe_snackbar_glass_summary">Pranešimai piešiami kaip matinis stiklas virš puslapio. Tinkintos spalvos nenaudojamos</string>
   <string name="morphe_hide_snackbar_title">Slėpti pranešimų juostą</string>
   <string name="morphe_hide_snackbar_ai_hint">Maža žinutės juosta, kuri iššoka apačioje, pavyzdžiui, „Išsaugota į žiūrėti vėliau“</string>
   <!-- layout.startpage.changeStartPagePatch -->
@@ -2235,6 +2255,9 @@ Kad būtų rodomas meniu „Garso takelis“, parinktyje „Maskuoti vaizdo įra
   <!-- layout.thumbnails.bypassImageRegionRestrictionsPatch -->
   <string name="morphe_bypass_image_region_restrictions_title">Apeiti vaizdų regiono apribojimus</string>
   <string name="morphe_bypass_image_region_restrictions_summary">Nukreipia miniatiūrų užklausas į alternatyvų serverį, kad būtų išspręstos trūkstamų paveikslėlių problemos apribotose šalyse</string>
+  <!-- layout.thumbnails.uncensorThumbnailsPatch -->
+  <string name="morphe_uncensor_thumbnails_title">Atskleisti miniatiūras</string>
+  <string name="morphe_uncensor_thumbnails_summary">Rodo miniatiūras, kurias YouTube užtemdo kaip jautrų turinį, be užtemdymo</string>
   <!-- layout.widesearchbar.wideSearchBarPatch -->
   <string name="morphe_searchbar_type_title">Paieškos juosta</string>
   <string name="morphe_searchbar_type_entry_disabled">Išjungtas</string>
@@ -2847,6 +2870,16 @@ Automatinis įrašymas sustabdomas slaptajame režime, kai paskyros tapatybė ne
   <string name="morphe_shorts_playback_speed_flyout_title">Atgrojimo greitis · %s</string>
   <string name="morphe_shorts_playback_speed_flyout_button_title">Rodyti atkūrimo greitį Shorts meniu</string>
   <string name="morphe_shorts_playback_speed_flyout_button_summary">Prideda atkūrimo greities punktą į Shorts grotuvo meniu</string>
+  <!-- video.speed.shorts.shortsSpeedLockPatch -->
+  <string name="morphe_shorts_speed_lock_title">Laikykite Short šoną, kad žiūrėtumėte greičiau</string>
+  <string name="morphe_shorts_speed_lock_summary">Laikant kairįjį ar dešinįjį šoną grojama greičiu, nustatytu palaikant. Braukite žemyn laikydami, kad išliktumėte tuo greičiu, o dar kartą braukite žemyn normaliam greičiui</string>
+  <string name="morphe_shorts_speed_lock_speed_pill">%s greitis</string>
+  <string name="morphe_shorts_speed_lock_locked_pill">Užfiksuota %s greičiu</string>
+  <string name="morphe_shorts_speed_lock_normal_pill">Grįžti prie įprasto greičio</string>
+  <string name="morphe_shorts_speed_lock_slide_to_lock">Braukite žemyn, kad užfiksuotumėte %s</string>
+  <string name="morphe_shorts_speed_lock_release_to_lock">Atleiskite, kad užfiksuotumėte %s</string>
+  <string name="morphe_shorts_speed_lock_slide_for_normal">Braukite žemyn, kad pasiektumėte įprastą greitį</string>
+  <string name="morphe_shorts_speed_lock_release_for_normal">Atleiskite, kad pasiektumėte įprastą greitį</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">Balso vertimas</string>
   <string name="morphe_vot_enabled_ai_hint">Dubuokite užsienio vaizdo įrašus garsiai perskaitydami išverstus subtitrus naudojant TTS</string>
@@ -2897,6 +2930,51 @@ Spustelėkite čia, kad atidarytumėte OpenRouter.ai"</string>
   <string name="morphe_vot_voice_gender_male">Vyriškas</string>
   <string name="morphe_vot_voice_gender_male_multilingual">Daugiakalbis vyriškas</string>
   <string name="morphe_vot_voice_unavailable">Balsas %1$s neatsako, naudojamas %2$s</string>
+  <string name="morphe_vot_yandex_account_title">Yandex paskyra</string>
+  <string name="morphe_vot_yandex_account_sign_out_message">Tiesioginis Yandex balsas reikalauja paskyros. Norėdami panaikinti ir programos prieigą, atidarykite savo Yandex paskyros nustatymus</string>
+  <string name="morphe_vot_yandex_account_signed_in">Prisijungta</string>
+  <string name="morphe_vot_yandex_account_signed_in_name">Prisijungta kaip %s</string>
+  <string name="morphe_vot_yandex_account_signed_out">Neprisijungta. Tik tiesioginis Yandex balsas reikalauja paskyros</string>
+  <string name="morphe_vot_yandex_account_signed_out_toast">Atsijungta nuo Yandex</string>
+  <string name="morphe_vot_yandex_almost_ready">Beveik paruošta</string>
+  <!-- Translation provider while a Yandex voice is selected. The placeholder is the provider used until the voice is ready, such as Google Translate. -->
+  <string name="morphe_vot_yandex_and_fallback">Yandex, tada %s</string>
+  <string name="morphe_vot_yandex_checking">Ieškoma vertimo</string>
+  <string name="morphe_vot_yandex_custom_server_title">Tinkintas Yandex tarpinis serveris</string>
+  <string name="morphe_vot_yandex_custom_server_summary">Serverio, kuriame veikia vot-worker, adresas, pvz., vot.example.com</string>
+  <string name="morphe_vot_yandex_downloading">Atsisiunčiamas vaizdo įrašo garsas</string>
+  <string name="morphe_vot_yandex_failed_connection">Yandex nepasiekiamas. Jūsų tinkle gali prireikti VPN arba tarpinio serverio nustatymuose</string>
+  <string name="morphe_vot_yandex_failed_no_speech">Yandex šiame vaizdo įraše kalbos nerado</string>
+  <string name="morphe_vot_yandex_failed_private_video">Privatūs vaizdo įrašai Yandex nesiunčiami</string>
+  <string name="morphe_vot_yandex_failed_same_language">Šis vaizdo įrašas jau yra pasirinkta kalba</string>
+  <string name="morphe_vot_yandex_failed_server_address">Tinkinto Yandex tarpinio serverio adresas trūksta arba yra neteisingas</string>
+  <string name="morphe_vot_yandex_failed_source_audio">Nepavyko gauti šio vaizdo įrašo garso, skirto Yandex</string>
+  <string name="morphe_vot_yandex_failed_too_long">Yandex neverčia vaizdo įrašų, ilgesnių nei 4 valandos</string>
+  <string name="morphe_vot_yandex_failed_translation">Yandex nepavyko išversti šio vaizdo įrašo</string>
+  <string name="morphe_vot_yandex_intro_title">Yandex balsai</string>
+  <string name="morphe_vot_yandex_intro_message">"Yandex verčia ir kalba, todėl vertimo teikėjas naudojamas tik tol, kol paruoštas Yandex balsas.
+
+Yandex gauna kiekvieno jūsų verčiamo vaizdo įrašo nuorodą ir pavadinimą bei jūsų IP adresą. Jei vaizdo įrašo anksčiau niekas neišvertė, jo garsas atsisiunčiamas ir siunčiamas Yandex. Tam naudojama apie 0,7 MB kiekvienai vaizdo įrašo minutei, taip pat naudojant mobiliuosius duomenis"</string>
+  <!-- Which part of a file is being sent, such as "Part 1 of 3". -->
+  <string name="morphe_vot_yandex_part">Dalis %1$s iš %2$s</string>
+  <string name="morphe_vot_yandex_partly_ready">Pradžia paruošta, likusi dalis verčiama</string>
+  <string name="morphe_vot_yandex_ready">Vertimas paruoštas</string>
+  <string name="morphe_vot_yandex_remaining">Liko apie %s sekundžių</string>
+  <string name="morphe_vot_yandex_server_title">Yandex tarpinis serveris</string>
+  <string name="morphe_vot_yandex_server_direct">Tiesioginis ryšys</string>
+  <string name="morphe_vot_yandex_server_user_dialog_message">"Tarpinis serveris padeda, jei Yandex yra užblokuotas jūsų tinkle. Nurodytus serverius administruoja savanoriai, o ne Yandex ar Morphe, ir jie gali nustoti veikti bet kada.
+
+Serverio savininkas gali matyti jūsų IP adresą, vaizdo įrašus, kuriuos verčiate, ir garsą, siunčiamą Yandex.
+
+Tiesioginis balsas veikia tik tiesiogiai arba su tinkintu serveriu, kuris taip pat gauna prieigą prie jūsų Yandex paskyros"</string>
+  <string name="morphe_vot_yandex_sign_in_again">Norėdami naudoti tiesioginį balsą, prisijunkite prie Yandex dar kartą</string>
+  <string name="morphe_vot_yandex_sign_in_failed">Nepavyko prisijungti prie Yandex</string>
+  <string name="morphe_vot_yandex_track_downloading">Atsisiunčiamas vertimas: %s%%</string>
+  <string name="morphe_vot_yandex_translating">Yandex verčia</string>
+  <string name="morphe_vot_yandex_uploading">Garsas siunčiamas Yandex</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, tiesiogiai</string>
+  <string name="morphe_vot_yandex_voice_live_summary">Kuo tiksliau klonuoja originalų balsą. Reikalinga Yandex paskyra</string>
+  <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">Visi nustatymai</string>
   <string name="morphe_clear_all">Išvalyti viską</string>

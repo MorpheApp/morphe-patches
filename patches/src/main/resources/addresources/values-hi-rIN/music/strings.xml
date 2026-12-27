@@ -219,8 +219,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_screen_title">क्रॉसफ़ेड</string>
   <string name="morphe_music_crossfade_screen_summary">ट्रैक को आपस में सहजता से मिलाएं</string>
   <string name="morphe_music_crossfade_enabled_title">क्रॉसफ़ेड सक्षम करें</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">Crossfade का उपयोग करने के लिए, \'Spoof video streams\' के \'Default client\' को \'TV Simply\' या \'visionOS\' में बदलें</string>
   <string name="morphe_music_crossfade_curve_title">फे़ड वक्र</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">समान शक्ति</string>
   <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">सूक्ष्म होल्ड</string>
@@ -243,9 +241,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_paused_toast">इस सत्र के लिए क्रॉसफ़ेड रोका गया</string>
   <string name="morphe_music_crossfade_resumed_toast">क्रॉसफ़ेड फिर से शुरू हुआ</string>
   <string name="morphe_music_crossfade_video_mode_disabled_toast">क्रॉसफ़ेड सक्षम होने पर वीडियो मोड उपलब्ध नहीं है</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_visionos_toast">Crossfade \'visionOS\' के साथ काम नहीं करता है। \'Spoof video streams\' के \'Default client\' को \'TV Simply\' में बदलें</string>
-  <string name="morphe_music_crossfade_spoof_client_toast">क्रॉसफ़ेड इस spoof स्ट्रीम क्लाइंट के साथ काम नहीं करता है</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">कास्टिंग करते समय क्रॉसफ़ेड बंद है</string>
   <string name="morphe_music_crossfade_about_how_title">यह कैसे काम करता है</string>
   <string name="morphe_music_crossfade_about_how_summary">"क्रॉसफ़ेड आपकी अवधि और वक्र का उपयोग करते हुए, एक गाने के अंत को अगले गाने की शुरुआत के साथ ओवरलैप करता है
@@ -1056,10 +1051,13 @@ Discord अकाउंट से लॉग इन करना ज़रूर�
   <string name="morphe_music_lyrics_word_anim_karaoke">कैरओके</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">केवल सक्रिय शब्द को हाइलाइट करता है और पिछले शब्दों को फिर से धुंधला कर देता है</string>
   <string name="morphe_music_lyrics_scroll_animation_title">स्क्रॉल एनिमेशन</string>
-  <string name="morphe_music_lyrics_scroll_animation_summary">स्प्रिंग हर पंक्ति को उसके ऊपर वाली पंक्ति के बाद थोड़ा सा चलाता है। आरामदायक धीमा होता है और निष्क्रिय पंक्तियों को पूरे आकार में रखता है। सरल धीमे उपकरणों पर बैटरी बचाता है</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">सरल</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">स्प्रिंग</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">आरामदायक</string>
+  <string name="morphe_music_lyrics_scroll_animation_style_label">एनिमेशन शैली</string>
+  <string name="morphe_music_lyrics_scroll_animation_simple_desc">सीधे स्क्रॉल के साथ सभी पंक्तियाँ एक साथ चलती हैं, जिससे धीमे डिवाइस पर बैटरी बचती है</string>
+  <string name="morphe_music_lyrics_scroll_animation_spring_desc">हर पंक्ति ऊपर वाली पंक्ति के थोड़ी देर बाद एक सहज स्प्रिंग वक्र के साथ चलती है</string>
+  <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">नरम लहर के साथ धीरे स्क्रॉल होता है और निष्क्रिय पंक्तियों को पूरा आकार देता है</string>
   <string name="morphe_music_lyrics_blur_inactive_title">निष्क्रिय लाइनों को धुंधला करें</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">हर उस लाइन को हल्का धुंधला करता है जिसे वर्तमान में नहीं गाया जा रहा है, और दूरी बढ़ने पर यह और अधिक धुंधला हो जाता है (Android 12 और उसके बाद)। Android 12 से पहले, निष्क्रिय लाइनें साफ़ रहती हैं</string>
   <string name="morphe_music_lyrics_gap_dots_title">इंस्ट्रुमेंटल ब्रेक डॉट्स दिखाएं</string>
@@ -1070,6 +1068,8 @@ Discord अकाउंट से लॉग इन करना ज़रूर�
   <string name="morphe_music_lyrics_line_scale_summary">वर्तमान में न गाई जा रही प्रत्येक रेखा को धुंधला करने के अलावा थोड़ा छोटा दिखाता है</string>
   <string name="morphe_music_lyrics_split_background_title">पृष्ठभूमि वोकल्स अलग से दिखाएं</string>
   <string name="morphe_music_lyrics_split_background_summary">पृष्ठभूमि वोकल्स और सुर को नेतृत्व वाली रेखा से अलग करता है। ब्रैकेट में लिखी गई पृष्ठभूमि वोकल, जैसे \"(Oh) I want you\", को गाए गए रेखा से निकालकर अपने खुद के धुंधली रेखा में ले जाता है</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_title">बैकग्राउंड वोकल्स पर कोष्ठक रखें</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_summary">बैकग्राउंड वोकल्स के चारों ओर \"(Oh)\" जैसे कोष्ठक रखता है, जिसमें उनके अनुवाद और रोमनीकरण भी शामिल हैं</string>
   <string name="morphe_music_lyrics_hidden_lines_title">बोल की पंक्तियाँ छिपाएँ</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_none">बंद</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_played">चलाई गई पंक्तियाँ</string>
@@ -1095,14 +1095,7 @@ Discord अकाउंट से लॉग इन करना ज़रूर�
   <string name="morphe_music_lyrics_appearance_separate_title">पैनल और फुलस्क्रीन अलग करें</string>
   <string name="morphe_music_lyrics_bg_separate_summary">लिरिक्स पैनल और फुलस्क्रीन के लिए अलग-अलग बैकग्राउंड स्टाइल का उपयोग करें</string>
   <string name="morphe_music_lyrics_text_color_separate_summary">लिरिक्स पैनल और फुलस्क्रीन के लिए अलग टेक्स्ट आकार और रंग का उपयोग करें</string>
-  <string name="morphe_music_lyrics_surface_panel">पैनल</string>
   <string name="morphe_music_lyrics_surface_fullscreen">फुलस्क्रीन</string>
-  <string name="morphe_music_lyrics_surface_pair_summary">पैनल: %1$s · फुलस्क्रीन: %2$s</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both_short">दोनों</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">डायनेमिक (एनिमेटेड)</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_static">डायनेमिक (स्टेटिक)</string>
-  <string name="morphe_music_lyrics_panel_bg_off">बंद (ऐप डिफॉल्ट)</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both">फुलस्क्रीन और पैनल</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">टेक्स्ट का रंग</string>
   <string name="morphe_music_lyrics_text_color_auto">एल्बम का रंग</string>
   <string name="morphe_music_lyrics_text_color_preset_1">एम्बर</string>
@@ -1112,6 +1105,10 @@ Discord अकाउंट से लॉग इन करना ज़रूर�
   <string name="morphe_music_lyrics_text_color_preset_5">लैवेंडर</string>
   <string name="morphe_music_lyrics_text_color_preset_6">वॉर्म वाइट</string>
   <string name="morphe_music_lyrics_text_color_preset_7">ब्लैक</string>
+  <string name="morphe_music_lyrics_bg_color_preset_1">गहरा बैंगनी</string>
+  <string name="morphe_music_lyrics_bg_color_preset_2">बरगंडी</string>
+  <string name="morphe_music_lyrics_bg_color_preset_3">गहरा टील</string>
+  <string name="morphe_music_lyrics_bg_color_preset_6">सफ़ेद</string>
   <string name="morphe_music_lyrics_duet_palette">डुएट रंग बदलें</string>
   <string name="morphe_music_lyrics_duet_palette_flash">वोकल रंगों में अंतर करें</string>
   <string name="morphe_music_lyrics_duet_colors_title">डुएट वोकल कलर्स</string>
@@ -1233,7 +1230,12 @@ SponsorBlock सेगमेंट रिकॉर्ड करने के ल
   <string name="morphe_music_lyrics_transcribe_apply_align">संरेखण लागू करें</string>
   <string name="morphe_music_lyrics_transcribe_prompt">QuickLRC रूपांतरण का अनुरोध करें</string>
   <string name="morphe_music_lyrics_none_available">कोई लिरिक्स उपलब्ध नहीं है</string>
+  <string name="morphe_music_lyrics_none_available_subtitle">खोजने या बोल आयात करने के लिए नीचे रिफ़्रेश को देर तक दबाएँ</string>
   <string name="morphe_music_lyrics_instrumental">इंस्ट्रुमेंटल</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_1">बहने दें और संगीत का आनंद लें</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_2">यहाँ कोई गायन नहीं है, बस संगीत</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_3">आराम से बैठें और धुन बजने दें</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_4">शुद्ध संगीत, कोई शब्द ज़रूरी नहीं</string>
   <string name="morphe_music_lyrics_show_instrumental_title">इंस्ट्रुमेंटल दिखाएं</string>
   <string name="morphe_music_lyrics_show_instrumental_summary">इंस्ट्रुमेंटल ट्रैक के लिए लिरिक्स पेज पर लिरिक्स के बजाय \"Instrumental\" दिखाता है</string>
   <string name="morphe_music_lyrics_transcribe_working">रूपांतरण किया जा रहा है</string>
@@ -1327,14 +1329,6 @@ SponsorBlock सेगमेंट रिकॉर्ड करने के ल
   <string name="morphe_music_crossfade_pause_fade_duration_title">पॉज़ और रीज़्यूम फेड अवधि</string>
   <string name="morphe_music_crossfade_resume_fade_title">रीज़्यूम करने पर फेड इन करें</string>
   <string name="morphe_music_crossfade_seek_duration_title">Seek crossfade की अवधि</string>
-  <string name="morphe_music_crossfade_setup_dialog_message">"क्रॉसफ़ेड एक साथ दो गाने चलाता है, जो वर्तमान स्ट्रीमिंग नहीं कर सकती। इसके लिए 'TV Simply' क्लाइंट के साथ 'Spoof video streams' चालू होना आवश्यक है।
-
-क्रॉसफ़ेड चालू करने से ये सेटिंग्स आपके लिए बदल जाती हैं। जब आप सेटिंग्स से बाहर निकलेंगे तो ऐप पुनरारंभ होगा।"</string>
-  <string name="morphe_music_crossfade_setup_dialog_confirm">चालू करें</string>
-  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_music_crossfade_setup_dialog_microg">\'Morphe MicroG stream spoofing\' बंद कर दिया जाएगा</string>
-  <string name="morphe_music_crossfade_setup_dialog_title">क्रॉसफ़ेड सेटअप करें</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade के लिए \'Spoof video streams\' पैच की आवश्यकता है। इसे शामिल करते हुए ऐप को फिर से पैच करें</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">YouTube Music पर चलाएं</string>
@@ -1741,7 +1735,9 @@ SponsorBlock सेगमेंट रिकॉर्ड करने के ल
   <string name="morphe_music_ask_music_replace_message">%s को किसी अन्य गाने से बदलें</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">स्पेक्ट्रोग्राम</string>
-  <string name="morphe_music_spectrogram_summary">प्लेयर की ऊपरी पट्टी में एक बटन जोड़ता है जो गाने का लाइव स्पेक्ट्रोग्राम दिखाता है</string>
+  <string name="morphe_music_spectrogram_summary">प्लेयर मेनू में स्पेक्ट्रोग्राम जोड़ता है, जो गाने का लाइव स्पेक्ट्रोग्राम दिखाता है</string>
+  <string name="morphe_music_spectrogram_top_bar_button_title">शीर्ष बार में स्पेक्ट्रोग्राम बटन</string>
+  <string name="morphe_music_spectrogram_top_bar_button_summary">स्पेक्ट्रोग्राम को प्लेयर मेनू से प्लेयर की शीर्ष बार में ले जाता है</string>
   <string name="morphe_music_spectrogram_settings">सेटिंग्स</string>
   <string name="morphe_music_spectrogram_now">अब</string>
   <string name="morphe_music_spectrogram_waiting">यहां देखने के लिए कोई गाना चलाएं</string>

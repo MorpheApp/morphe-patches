@@ -219,8 +219,6 @@ Eksporta mapi: %s"</string>
   <string name="morphe_music_crossfade_screen_title">Krosfeids</string>
   <string name="morphe_music_crossfade_screen_summary">Plūstoši savienot trekus viens ar otru</string>
   <string name="morphe_music_crossfade_enabled_title">Iespējot pāreju</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">Lai izmantotu crossfade, mainiet \'Spoof video streams\' \'Default client\' uz \'TV Simply\' vai \'visionOS\'</string>
   <string name="morphe_music_crossfade_curve_title">Pārejas līkne</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">Vienāda jauda</string>
   <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">Klusā pieturēšana</string>
@@ -243,9 +241,6 @@ Eksporta mapi: %s"</string>
   <string name="morphe_music_crossfade_paused_toast">Šai sesijai krosfeids ir apturēts</string>
   <string name="morphe_music_crossfade_resumed_toast">Krosfeids atsākts</string>
   <string name="morphe_music_crossfade_video_mode_disabled_toast">Video režīms nav pieejams, kamēr krosfeids ir iespējots</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_visionos_toast">Crossfade nedarbojas ar \'visionOS\'. Mainiet \'Spoof video streams\' \'Default client\' uz \'TV Simply\'</string>
-  <string name="morphe_music_crossfade_spoof_client_toast">Pāreja nedarbojas ar šo imitācijas plūsmas klientu</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">Pārraidīšanas laikā krosfēidings ir izslēgts</string>
   <string name="morphe_music_crossfade_about_how_title">Kā tas darbojas</string>
   <string name="morphe_music_crossfade_about_how_summary">"Krosfēidings pārklāj vienas dziesmas beigas ar nākamās sākumu, izmantojot jūsu norādīto ilgumu un līkni
@@ -1061,10 +1056,13 @@ Obligātie sīkfaili: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Izceļ tikai aktīvo vārdu un atkal aptumšo iepriekšējos vārdus</string>
   <string name="morphe_music_lyrics_scroll_animation_title">Ritināšanas animācija</string>
-  <string name="morphe_music_lyrics_scroll_animation_summary">Spring pārvieto katru rindu nedaudz pēc iepriekšējās. Relaxed ir lēnāka un neļauj neaktīvajām rindām samazināties. Simple taupa akumulatoru lēnākās ierīcēs</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">Simple</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Spring</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Relaxed</string>
+  <string name="morphe_music_lyrics_scroll_animation_style_label">Animācijas stils</string>
+  <string name="morphe_music_lyrics_scroll_animation_simple_desc">Pārvieto visas rindas kopā ar tiešu ritināšanu, taupot akumulatoru lēnākās ierīcēs</string>
+  <string name="morphe_music_lyrics_scroll_animation_spring_desc">Pārvieto katru rindu nedaudz pēc rindas virs tās, izmantojot vienmērīgu atsperes līkni</string>
+  <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Ritina lēnāk ar maigu viļņojumu un neaktīvās rindas saglabā pilnā izmērā</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Izplūrināt neaktīvas rindas</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">Maigi izplūrina katru rindu, kas pašlaik netiek dzīdzāta, jo tālāk tā ir, jo vairāk (Android 12 un jaunākās versijas). Pirms Android 12 neaktīvas rindas paliek skaidras</string>
   <string name="morphe_music_lyrics_gap_dots_title">Rādīt instrumentālo pauzes punktus</string>
@@ -1075,6 +1073,8 @@ Obligātie sīkfaili: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_line_scale_summary">Zīmē katru rindu, kuru pašlaik nedzied, nedaudz mazāku, papildus tās izbalināšanai</string>
   <string name="morphe_music_lyrics_split_background_title">Rādīt background vokālus atsevišķi</string>
   <string name="morphe_music_lyrics_split_background_summary">Atdala background vokālus un harmoniju no galvenās rindas. Pārvieto iekavās rakstītus background vokālus, piemēram, \"(Oh) I want you\", no dziedātās rindas savā aptumšotajā rindā</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_title">Saglabāt iekavas fona vokāliem</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_summary">Saglabā iekavas, piemēram, \"(Oh)\", ap fona vokāliem, ieskaitot to tulkojumus un romanizāciju</string>
   <string name="morphe_music_lyrics_hidden_lines_title">Paslēpt dziesmu teksta rindas</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_none">Izslēgts</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_played">Atskaņotās rindas</string>
@@ -1100,14 +1100,7 @@ Obligātie sīkfaili: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_appearance_separate_title">Atsevišķi panele un piln ekrāna režīms</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Izmantot dažādus fona stilus dziesmu teksta panelei un piln ekrāna režīmam</string>
   <string name="morphe_music_lyrics_text_color_separate_summary">Izmantot dažādu teksta izmēru un krāsu dziesmu vārdu panelei un piln ekrāna režīmam</string>
-  <string name="morphe_music_lyrics_surface_panel">Panele</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Piln ekrāna režīms</string>
-  <string name="morphe_music_lyrics_surface_pair_summary">Panele: %1$s · Piln ekrāna režīms: %2$s</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both_short">Abi</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Dinamisks (animēts)</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dinamisks (statisks)</string>
-  <string name="morphe_music_lyrics_panel_bg_off">Izslēgts (Lietotnes noklusējums)</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both">Piln ekrāna režīms &amp; panele</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Teksta krāsa</string>
   <string name="morphe_music_lyrics_text_color_auto">Albūma krāsa</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Dzintara</string>
@@ -1117,6 +1110,10 @@ Obligātie sīkfaili: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_text_color_preset_5">Lavandas</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Silta baltā</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Melnā</string>
+  <string name="morphe_music_lyrics_bg_color_preset_1">Tumši violeta</string>
+  <string name="morphe_music_lyrics_bg_color_preset_2">Bordo</string>
+  <string name="morphe_music_lyrics_bg_color_preset_3">Tumši zilganzaļa</string>
+  <string name="morphe_music_lyrics_bg_color_preset_6">Balta</string>
   <string name="morphe_music_lyrics_duet_palette">Rediģēt dueta krāsas</string>
   <string name="morphe_music_lyrics_duet_palette_flash">Izšķirt vokālo krāsu</string>
   <string name="morphe_music_lyrics_duet_colors_title">Dueta vokāla krāsas</string>
@@ -1238,7 +1235,12 @@ Kārtīgi pieskarieties zemāk divreiz, lai ierakstītu SponsorBlock segmentu"</
   <string name="morphe_music_lyrics_transcribe_apply_align">Pielietot izlīdzināšanu</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Pieprasīt QuickLRC transkripciju</string>
   <string name="morphe_music_lyrics_none_available">Dziesmu teksti nav pieejami</string>
+  <string name="morphe_music_lyrics_none_available_subtitle">Ilgi turiet nospiestu zemāk esošo atsvaidzināšanu, lai meklētu vai importētu dziesmu tekstus</string>
   <string name="morphe_music_lyrics_instrumental">Instrumentāls</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_1">Ļaujiet tam plūst un baudiet mūziku</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_2">Šeit nav vokāla, tikai mūzika</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_3">Atpūtieties un ļaujiet melodijai skanēt</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_4">Tikai mūzika, vārdi nav vajadzīgi</string>
   <string name="morphe_music_lyrics_show_instrumental_title">Rādīt instrumentālu</string>
   <string name="morphe_music_lyrics_show_instrumental_summary">Instrumentālu trekam līdz dziesmu tekstam rādīs \"Instrumentāls\"</string>
   <string name="morphe_music_lyrics_transcribe_working">Transkribēšana</string>
@@ -1332,14 +1334,6 @@ Dziesmu teksti nāk no trešo pušu pakalpojumiem, kas nav saistīti ar Morphe, 
   <string name="morphe_music_crossfade_pause_fade_duration_title">Pauzes un sakārtošanas efekta ilgums</string>
   <string name="morphe_music_crossfade_resume_fade_title">Pakāpeniska skaļuma palielināšana pēc pauzes</string>
   <string name="morphe_music_crossfade_seek_duration_title">Pārvērtēšanas krosfeida ilgums</string>
-  <string name="morphe_music_crossfade_setup_dialog_message">"Crossfade atskaņo divas dziesmas vienlaicīgi, ko pašreizējā straumēšana nevar veikt. Tam ir jābūt iespējotai opcijai 'Spoof video streams' ar 'TV Simply' klientu.
-
-Iespējojot crossfade, šie iestatījumi tiks mainīti jūsu vietā. Iejot no iestatījumiem, lietotne restartēs."</string>
-  <string name="morphe_music_crossfade_setup_dialog_confirm">Ieslēgt</string>
-  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG straumēšanas spoifings\" tiks izslēgts</string>
-  <string name="morphe_music_crossfade_setup_dialog_title">Iestatīt crossfade</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">Pērslēgšanai ir nepieciešams \"Imitatēt video plūdes\" atlapa. Pielāgojiet lietotni vēlreiz, iekļaujot šo atlapu</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Atskaņot YouTube Music</string>
@@ -1746,7 +1740,9 @@ Krātuve
   <string name="morphe_music_ask_music_replace_message">Aizstāt %s ar citu dziesmu</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">Spektrogramma</string>
-  <string name="morphe_music_spectrogram_summary">Atskaņotāja augšējā joslā pievieno pogu, kas rāda dziesmas tiešraides spektrogrammu</string>
+  <string name="morphe_music_spectrogram_summary">Pievieno atskaņotāja izvēlnei spektrogrammu, kas rāda dziesmas spektrogrammu reāllaikā</string>
+  <string name="morphe_music_spectrogram_top_bar_button_title">Spektrogrammas poga augšējā joslā</string>
+  <string name="morphe_music_spectrogram_top_bar_button_summary">Pārvieto spektrogrammu no atskaņotāja izvēlnes uz atskaņotāja augšējo joslu</string>
   <string name="morphe_music_spectrogram_settings">Iestatījumi</string>
   <string name="morphe_music_spectrogram_now">tagad</string>
   <string name="morphe_music_spectrogram_waiting">Atskaņojiet dziesmu, lai to redzētu šeit</string>

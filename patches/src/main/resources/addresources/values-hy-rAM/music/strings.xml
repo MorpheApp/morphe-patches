@@ -219,8 +219,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_screen_title">Crossfade</string>
   <string name="morphe_music_crossfade_screen_summary">Հարթ կերպով միացրեք տրեկները միմյանց</string>
   <string name="morphe_music_crossfade_enabled_title">Միացնել crossfade-ը</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">Crossfade-ն օգտագործելու համար փոխեք \"Spoof video streams\"-ի \"Default client\"-ը \"TV Simply\"-ի կամ \"visionOS\"-ի</string>
   <string name="morphe_music_crossfade_curve_title">Մարման կորը</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">Հավասար հզորություն</string>
   <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">Նուրբ պահում</string>
@@ -243,9 +241,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_paused_toast">Crossfade-ը դադարեցված է այս սեսիայի համար</string>
   <string name="morphe_music_crossfade_resumed_toast">Crossfade-ը վերսկսված է</string>
   <string name="morphe_music_crossfade_video_mode_disabled_toast">Տեսանյութի ռեժիմը հասանելի չէ, երբ crossfade-ը միացված է</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_visionos_toast">Crossfade-ը չի աշխատում \"visionOS\"-ի հետ: Փոխեք \"Spoof video streams\" բաժնի \"Default client\"-ը \"TV Simply\"-ի</string>
-  <string name="morphe_music_crossfade_spoof_client_toast">Crossfade-ը չի աշխատում այս spoof հոսքի կլիենտի հետ</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">Crossfade-ը անջատված է casting-ի ժամանակ</string>
   <string name="morphe_music_crossfade_about_how_title">Ինչպես է այն աշխատում</string>
   <string name="morphe_music_crossfade_about_how_summary">"Crossfade-ը համընկացնում է մի երգի ավարտը հաջորդի սկզբնակի դի հիման上で ձեր կողմից սահմանված տևողության և կորի
@@ -1061,10 +1056,13 @@ Spotify-ի հաշիվն այս կերպ օգտագործելը չի համապա
   <string name="morphe_music_lyrics_word_anim_karaoke">Կարաոկե</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Ընդգծում է միայն ակտիվ բառը և նորից մթնեցնում է նախորդ բառերը</string>
   <string name="morphe_music_lyrics_scroll_animation_title">Ոլորման անիմացիա</string>
-  <string name="morphe_music_lyrics_scroll_animation_summary">Spring-ը յուրաքանչյուր տողը մի փոքր ուշ է շարժում, քան դրան նախորդողը։ Relaxed-ը ավելի դանդաղ է և պահում է ոչ ակտիվ տողերը լրիվ չափով։ Simple-ը խնայում է մարտկոցը ավելի թույլ սարքերում</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">Simple</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Spring</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Relaxed</string>
+  <string name="morphe_music_lyrics_scroll_animation_style_label">Անիմացիայի ոճ</string>
+  <string name="morphe_music_lyrics_scroll_animation_simple_desc">Բոլոր տողերը միասին են շարժվում ուղղակի ոլորմամբ՝ խնայելով մարտկոցը ավելի դանդաղ սարքերում</string>
+  <string name="morphe_music_lyrics_scroll_animation_spring_desc">Յուրաքանչյուր տող մի փոքր հետո է շարժվում նախորդից՝ սահուն զսպանակային կորով</string>
+  <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Ոլորվում է ավելի դանդաղ՝ նուրբ ալիքով և պահում ոչ ակտիվ տողերը լրիվ չափսով</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Շատել ոչ ակտիվ տողերը</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">Մեղմորեն շատում է յուրաքանչյուր տող, որը տվյալ պահին չի երգվում, իսկ որքան հեռու է, այնքան ավելի ուժեղ (Android 12 և ավելի ուշ): Android 12-ից առաջ ոչ ակտիվ տողերը մնում են հստակ</string>
   <string name="morphe_music_lyrics_gap_dots_title">Ցույց տալ ինստրումենտալ դադարի կետերը</string>
@@ -1075,6 +1073,8 @@ Spotify-ի հաշիվն այս կերպ օգտագործելը չի համապա
   <string name="morphe_music_lyrics_line_scale_summary">Այն տողերը, որոնք տվյալ պահին չեն երգվում, դարձնում է մի փոքր ավելի փոքր և գունամոռացնում</string>
   <string name="morphe_music_lyrics_split_background_title">Ցուցադրել հետնապլանի վոկալը առանձին</string>
   <string name="morphe_music_lyrics_split_background_summary">Առանձնացնում է հետնապլանի վոկալը և ներդաշնակությունը հիմնական տողից: Փակագծերում գրված հետնապլանի վոկալը, օրինակ՝ \"(Oh) I want you\", տեղափոխում է երգվող տողից դեպի իր սեփական ավելի մգլի տողը</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_title">Պահել փակագծերը ֆոնային երգեցողության վրա</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_summary">Պահում է \"(Oh)\" տիպի փակագծերը ֆոնային երգեցողության շուրջ, ներառյալ դրանց թարգմանությունները և լատինատառ տառադարձումը</string>
   <string name="morphe_music_lyrics_hidden_lines_title">Թաքցնել երգի տողերը</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_none">Անջատված</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_played">Նվագարկված տողեր</string>
@@ -1100,14 +1100,7 @@ Spotify-ի հաշիվն այս կերպ օգտագործելը չի համապա
   <string name="morphe_music_lyrics_appearance_separate_title">Առանձնացնել վահանակը և ամբողջ էկրանը</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Օգտագործել ֆոնի տարբեր ոճեր բառերի վահանակի և ամբողջ էկրանի համար</string>
   <string name="morphe_music_lyrics_text_color_separate_summary">Օգտագործեք տեքստի տարբեր չափսեր և գույներ երգերի վահանակի և լրիվ էկրանի համար</string>
-  <string name="morphe_music_lyrics_surface_panel">Վահանակ</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Լրամասն էկրան</string>
-  <string name="morphe_music_lyrics_surface_pair_summary">Պատուհան՝ %1$s · Լրամասն էկրան՝ %2$s</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both_short">Երկուսն էլ</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Դինամիկ (Անիմացիոն)</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Դինամիկ (Ստատիկ)</string>
-  <string name="morphe_music_lyrics_panel_bg_off">Անջատված (Հավելվածի լռելյայն)</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both">Լրամասն էկրան &amp; պատուհան</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Տեքստի գույնը</string>
   <string name="morphe_music_lyrics_text_color_auto">Ալբոմի գույնը</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Հնարյուն</string>
@@ -1117,6 +1110,10 @@ Spotify-ի հաշիվն այս կերպ օգտագործելը չի համապա
   <string name="morphe_music_lyrics_text_color_preset_5">Լավանդա</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Տաք սպիտակ</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Սև</string>
+  <string name="morphe_music_lyrics_bg_color_preset_1">Մուգ մանուշակագույն</string>
+  <string name="morphe_music_lyrics_bg_color_preset_2">Բորդո</string>
+  <string name="morphe_music_lyrics_bg_color_preset_3">Մուգ կապտականաչ</string>
+  <string name="morphe_music_lyrics_bg_color_preset_6">Սպիտակ</string>
   <string name="morphe_music_lyrics_duet_palette">Խմբագրել դուետի գույները</string>
   <string name="morphe_music_lyrics_duet_palette_flash">Տարբերակել ձայնի գույները</string>
   <string name="morphe_music_lyrics_duet_colors_title">Դուետի վոկալի գույները</string>
@@ -1238,7 +1235,12 @@ Spotify-ի հաշիվն այս կերպ օգտագործելը չի համապա
   <string name="morphe_music_lyrics_transcribe_apply_align">Կիրառել համապատասխանեցումը</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Հարցումել QuickLRC տրանսկրիպցիա</string>
   <string name="morphe_music_lyrics_none_available">Տեքստերը հասանելի չեն</string>
+  <string name="morphe_music_lyrics_none_available_subtitle">Ներքևում երկար սեղմեք թարմացնելու համար՝ տեքստերը որոնելու կամ ներմուծելու համար</string>
   <string name="morphe_music_lyrics_instrumental">Ինստրումենտալ</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_1">Թող ամեն ինչ հոսի և վայելեք երաժշտությունը</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_2">Այստեղ երգ չկա, միայն երաժշտություն</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_3">Նստեք հանգիստ և թող մեղեդին հնչի</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_4">Մաքուր երաժշտություն, բառեր պետք չեն</string>
   <string name="morphe_music_lyrics_show_instrumental_title">Ցուցադրել instrumental</string>
   <string name="morphe_music_lyrics_show_instrumental_summary">Instrumental տրեկների համար լիրիկայի էջում ցուցադրում է \"Instrumental\" լիրիկայի փոխարեն</string>
   <string name="morphe_music_lyrics_transcribe_working">Տրանսկրիպցիա</string>
@@ -1332,14 +1334,6 @@ Lyrics-ները տրամադրվում են երրորդ կողմի ծառայո
   <string name="morphe_music_crossfade_pause_fade_duration_title">Դադարեցման և վերսկսման մարման տևողությունը</string>
   <string name="morphe_music_crossfade_resume_fade_title">Ձայնի հայտն appearing վերսկսելու ժամանակ</string>
   <string name="morphe_music_crossfade_seek_duration_title">Փոխանցման տևողությունը</string>
-  <string name="morphe_music_crossfade_setup_dialog_message">"Crossfade-ը միաժամանակ նվագում է երկու երգ, ինչը հնարավոր չէ ընթացիկ սթրիմինգի դեպքում: Այն պահանջում է միացնել \"Spoof video streams\"-ը \"TV Simply\" հաճախորդով:
-
-Crossfade-ի միացումը փոխում է այս կարգավորումները ձեր փոխարեն: Հավելվածը կվերագործարկվի, երբ դուրս գաք կարգավորումներից։"</string>
-  <string name="morphe_music_crossfade_setup_dialog_confirm">Միացնել</string>
-  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\"-ը կանջատվի</string>
-  <string name="morphe_music_crossfade_setup_dialog_title">Կարգավորել crossfade-ը</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade-ին անհրաժեշտ է \"Spoof video streams\" փաթեթը: Փաթեթավորեք հավելվածը նորից՝ ներառելով այն</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Լսել YouTube Music-ում</string>
@@ -1746,7 +1740,9 @@ Crossfade-ի միացումը փոխում է այս կարգավորումնե�
   <string name="morphe_music_ask_music_replace_message">Փոխարինել %s-ը մեկ այլ երգով</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">Սպեկտրոգրամ</string>
-  <string name="morphe_music_spectrogram_summary">Նվագարկչի վերևի գոտուն ավելացնում է կոճակ, որը ցույց է տալիս երգի կենդանի սպեկտրոգրամը</string>
+  <string name="morphe_music_spectrogram_summary">Ավելացնում է Սպեկտրոգրամը նվագարկիչի ցանկին, որը ցույց է տալիս երգի կենդանի սպեկտրոգրամը</string>
+  <string name="morphe_music_spectrogram_top_bar_button_title">Սպեկտրոգրամի կոճակ վերևի գոտում</string>
+  <string name="morphe_music_spectrogram_top_bar_button_summary">Տեղափոխում է Սպեկտրոգրամը նվագարկիչի ցանկից նվագարկիչի վերևի գոտի</string>
   <string name="morphe_music_spectrogram_settings">Կարգավորումներ</string>
   <string name="morphe_music_spectrogram_now">հիմա</string>
   <string name="morphe_music_spectrogram_waiting">Նվագարկեք երգ՝ այն այստեղ տեսնելու համար</string>

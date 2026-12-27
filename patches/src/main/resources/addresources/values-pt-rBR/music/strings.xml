@@ -219,8 +219,6 @@ Pasta de exportação: %s"</string>
   <string name="morphe_music_crossfade_screen_title">Crossfade</string>
   <string name="morphe_music_crossfade_screen_summary">Misture as faixas de forma suave</string>
   <string name="morphe_music_crossfade_enabled_title">Ativar crossfade</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">Para usar o crossfade, altere o \'Cliente padrão\' de \'Simular fluxos de vídeo\' para \'TV Simply\' ou \'visionOS\'</string>
   <string name="morphe_music_crossfade_curve_title">Curva de desvanecimento</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">Igual potência</string>
   <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">Pausa sutil</string>
@@ -243,9 +241,6 @@ Pasta de exportação: %s"</string>
   <string name="morphe_music_crossfade_paused_toast">Crossfade pausado para esta sessão</string>
   <string name="morphe_music_crossfade_resumed_toast">Crossfade retomado</string>
   <string name="morphe_music_crossfade_video_mode_disabled_toast">O modo de vídeo não está disponível enquanto o crossfade estiver habilitado</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_visionos_toast">O crossfade não funciona com \'visionOS\'. Altere o \"\'liente padrão\' de \'Simular fluxos de vídeo\' para \'TV Simply\'</string>
-  <string name="morphe_music_crossfade_spoof_client_toast">O crossfade não funciona com este cliente de fluxo simulado</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">O crossfade fica desativado durante a transmissão</string>
   <string name="morphe_music_crossfade_about_how_title">Como funciona</string>
   <string name="morphe_music_crossfade_about_how_summary">"O Crossfade sobrepõe o final de uma música ao início da próxima, usando sua duração e curva
@@ -1056,10 +1051,13 @@ Cookies necessários: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaokê</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Destaca apenas a palavra ativa e escurece as palavras anteriores novamente</string>
   <string name="morphe_music_lyrics_scroll_animation_title">Animação de rolagem</string>
-  <string name="morphe_music_lyrics_scroll_animation_summary">A animação Spring move cada linha um pouco depois da linha acima dela. Relaxed é mais lenta e mantém as linhas inativas em tamanho normal. Simple economiza bateria em dispositivos mais lentos</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">Simples</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Spring</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Relaxada</string>
+  <string name="morphe_music_lyrics_scroll_animation_style_label">Estilo de animação</string>
+  <string name="morphe_music_lyrics_scroll_animation_simple_desc">Move todas as linhas juntas com uma rolagem direta, economizando bateria em dispositivos mais lentos</string>
+  <string name="morphe_music_lyrics_scroll_animation_spring_desc">Move cada linha um pouco depois da linha acima dela com uma curva de mola suave</string>
+  <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Rola mais devagar com uma onda suave e mantém as linhas inativas em tamanho normal</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Desfocar linhas inativas</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">Desfoca suavemente cada linha que não está sendo cantada no momento, intensificando o efeito quanto mais distante (Android 12 e posterior). Antes do Android 12, as linhas inativas permanecem nítidas</string>
   <string name="morphe_music_lyrics_gap_dots_title">Mostrar pontos de intervalo instrumental</string>
@@ -1070,6 +1068,8 @@ Cookies necessários: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_line_scale_summary">Desenha cada linha que não está sendo cantada atualmente ligeiramente menor, sobrepondo-a ao escurecimento</string>
   <string name="morphe_music_lyrics_split_background_title">Mostrar vocais de fundo separadamente</string>
   <string name="morphe_music_lyrics_split_background_summary">Separa vocais de fundo e harmonia da linha principal. Move um vocal de fundo escrito entre colchetes, como \"(Oh) eu quero você\", da linha cantada para uma linha mais escura por conta própria</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_title">Manter colchetes nos vocais de fundo</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_summary">Mantém parênteses como \"(Oh)\" ao redor dos vocais de fundo, incluindo suas traduções e romanização</string>
   <string name="morphe_music_lyrics_hidden_lines_title">Ocultar linhas da letra</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_none">Desativado</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_played">Linhas reproduzidas</string>
@@ -1095,14 +1095,7 @@ Cookies necessários: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_appearance_separate_title">Painel e tela cheia separados</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Use estilos de fundo diferentes para o painel de letras e para a tela cheia</string>
   <string name="morphe_music_lyrics_text_color_separate_summary">Use tamanho e cor de texto diferentes para o painel de letras e tela cheia</string>
-  <string name="morphe_music_lyrics_surface_panel">Painel</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Tela cheia</string>
-  <string name="morphe_music_lyrics_surface_pair_summary">Painel: %1$s · Tela cheia: %2$s</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both_short">Ambos</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Dinâmico (Animado)</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dinâmico (Estático)</string>
-  <string name="morphe_music_lyrics_panel_bg_off">Desativado (Padrão do aplicativo)</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both">Tela cheia &amp; painel</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Cor do texto</string>
   <string name="morphe_music_lyrics_text_color_auto">Cor do álbum</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Âmbar</string>
@@ -1112,6 +1105,10 @@ Cookies necessários: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_text_color_preset_5">Lavanda</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Branco quente</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Preto</string>
+  <string name="morphe_music_lyrics_bg_color_preset_1">Roxo escuro</string>
+  <string name="morphe_music_lyrics_bg_color_preset_2">Bordô</string>
+  <string name="morphe_music_lyrics_bg_color_preset_3">Verde-azulado escuro</string>
+  <string name="morphe_music_lyrics_bg_color_preset_6">Branco</string>
   <string name="morphe_music_lyrics_duet_palette">Editar cores de dueto</string>
   <string name="morphe_music_lyrics_duet_palette_flash">Distinguir cores vocais</string>
   <string name="morphe_music_lyrics_duet_colors_title">Cores de vozes em dueto</string>
@@ -1233,7 +1230,12 @@ Toque duas vezes abaixo para gravar um segmento do SponsorBlock"</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Aplicar alinhamento</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Solicitar transcrição do QuickLRC</string>
   <string name="morphe_music_lyrics_none_available">Nenhuma letra disponível</string>
+  <string name="morphe_music_lyrics_none_available_subtitle">Pressione e segure o botão de atualizar abaixo para pesquisar ou importar letras</string>
   <string name="morphe_music_lyrics_instrumental">Instrumental</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_1">Deixe fluir e aproveite a música</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_2">Não há vocais aqui, apenas a música</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_3">Relaxe e deixe a melodia tocar</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_4">Música pura, sem necessidade de palavras</string>
   <string name="morphe_music_lyrics_show_instrumental_title">Mostrar Instrumental</string>
   <string name="morphe_music_lyrics_show_instrumental_summary">Exibe \"Instrumental\" na página de letras para faixas instrumentais em vez de letras</string>
   <string name="morphe_music_lyrics_transcribe_working">Transcrevendo</string>
@@ -1327,14 +1329,6 @@ As letras vêm de serviços de terceiros que não estão afiliados, patrocinados
   <string name="morphe_music_crossfade_pause_fade_duration_title">Duração do fade de pausa e retomada</string>
   <string name="morphe_music_crossfade_resume_fade_title">Fade in ao retomar</string>
   <string name="morphe_music_crossfade_seek_duration_title">Duração do crossfade de busca</string>
-  <string name="morphe_music_crossfade_setup_dialog_message">"O crossfade reproduz duas músicas ao mesmo tempo, o que a transmissão atual não consegue fazer. Ele precisa que \"Simular fluxos de vídeo\" esteja ativado com o cliente \"TV Simply\".
-
-Ativar o crossfade altera essas configurações para você. O aplicativo reinicia quando você sai das configurações."</string>
-  <string name="morphe_music_crossfade_setup_dialog_confirm">Ativar</string>
-  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\" será desativado</string>
-  <string name="morphe_music_crossfade_setup_dialog_title">Configurar crossfade</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">O Crossfade precisa da modificação \'Spoof video streams\'. Modifique o aplicativo novamente com ele incluído</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Reproduzir no YouTube Music</string>
@@ -1741,7 +1735,9 @@ Armazenamento
   <string name="morphe_music_ask_music_replace_message">Substituir %s por outra música</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">Espectrograma</string>
-  <string name="morphe_music_spectrogram_summary">Adiciona um botão na barra superior do player que mostra um espectrograma ao vivo da música</string>
+  <string name="morphe_music_spectrogram_summary">Adiciona o Espectrograma ao menu do player, que mostra um espectrograma ao vivo da música</string>
+  <string name="morphe_music_spectrogram_top_bar_button_title">Botão de espectrograma na barra superior</string>
+  <string name="morphe_music_spectrogram_top_bar_button_summary">Move o Espectrograma do menu do player para a barra superior do player</string>
   <string name="morphe_music_spectrogram_settings">Configurações</string>
   <string name="morphe_music_spectrogram_now">agora</string>
   <string name="morphe_music_spectrogram_waiting">Reproduza uma música para vê-la aqui</string>

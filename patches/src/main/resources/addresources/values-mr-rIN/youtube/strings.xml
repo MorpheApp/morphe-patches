@@ -111,6 +111,8 @@ Second \"item\" text"</string>
   <string name="morphe_copy_comments_title">कमेंट्स कॉपी करा</string>
   <string name="morphe_copy_comments_summary">कमेंट कॉपी करण्यासाठी त्यावर दाबून धरा</string>
   <string name="morphe_copy_comments_success">कमेंट क्लिपबोर्डवर कॉपी केली</string>
+  <string name="morphe_copy_post_text_title">पोस्टचा मजकूर कॉपी करा</string>
+  <string name="morphe_copy_post_text_summary">पोस्टचा काही भाग निवडण्याऐवजी, पूर्ण मजकूर कॉपी करण्यासाठी पोस्टवर दाबून धरा</string>
   <string name="morphe_copy_select_text_title">वर्णन आणि पोस्टमधील मजकूर निवडा</string>
   <string name="morphe_copy_select_text_summary">व्हिडिओ वर्णन किंवा पोस्टचा कोणताही भाग निवडण्यासाठी आणि कॉपी करण्यासाठी त्यावर दाबून धरा</string>
   <string name="morphe_copy_select_text_copy_all">सर्व कॉपी करा</string>
@@ -289,6 +291,41 @@ Second \"item\" text"</string>
   <string name="morphe_keyboard_shortcuts_show_list_summary">जेव्हा कंट्रोल स्वतंत्रपणे दाबले जाते तेव्हा हे ॲप शॉर्टकट्सची स्वतःची यादी उघडते. हे थांबवण्यासाठी हे बंद करा. कंट्रोल अजूनही शॉर्टकटचा भाग म्हणून काम करेल</string>
   <string name="morphe_keyboard_shortcuts_hide_controls_title">प्लेअर कंट्रोल्स लपवून ठेवा</string>
   <string name="morphe_keyboard_shortcuts_hide_controls_summary">जेव्हा एखादा शॉर्टकट पॉज किंवा सीक करतो, तेव्हा प्लेअर कंट्रोल्स दिसणे थांबवते, कारण तुम्ही बटणांऐवजी कीबोर्डचा वापर केला आहे</string>
+  <!-- interaction.livecalendar.liveStreamCalendarPatch -->
+  <string name="morphe_live_stream_calendar_title">कॅलेंडरमध्ये लाइव्ह स्ट्रीम जोडा</string>
+  <!-- 'Notify me' should be translated using the same localized wording YouTube displays for the button of an upcoming live stream. -->
+  <string name="morphe_live_stream_calendar_summary">आगामी लाइव्ह स्ट्रीमवर \'मला सूचित करा\' दाबल्यास ते तुमच्या कॅलेंडरमध्ये जोडण्याचा पर्याय दिसतो, आणि स्मरणपत्र बंद केल्यास ते काढून टाकण्याचा पर्याय दिसतो</string>
+  <string name="morphe_live_stream_calendar_access_allow">मान्य</string>
+  <string name="morphe_live_stream_calendar_access_first">आधी कॅलेंडर प्रवेशास परवानगी द्या</string>
+  <string name="morphe_live_stream_calendar_access_message">पुढे तुम्ही कॅलेंडर निवडा</string>
+  <string name="morphe_live_stream_calendar_access_settings">परवानग्या उघडा, नंतर कॅलेंडरला परवानगी द्या</string>
+  <string name="morphe_live_stream_calendar_access_title">कॅलेंडर प्रवेशाची आवश्यकता आहे</string>
+  <string name="morphe_live_stream_calendar_add">जोडा</string>
+  <string name="morphe_live_stream_calendar_add_duplicate">डुप्लिकेट जोडा</string>
+  <string name="morphe_live_stream_calendar_add_title">कॅलेंडरमध्ये जोडा</string>
+  <string name="morphe_live_stream_calendar_added">%s मध्ये जोडले</string>
+  <string name="morphe_live_stream_calendar_already_added">आधीच जोडले आहे</string>
+  <string name="morphe_live_stream_calendar_another_message">हा स्ट्रीम आधीच %s मध्ये आहे</string>
+  <string name="morphe_live_stream_calendar_another_title">दुसऱ्या कॅलेंडरमध्ये जोडायचे?</string>
+  <string name="morphe_live_stream_calendar_change">बदला</string>
+  <string name="morphe_live_stream_calendar_choose_title">कॅलेंडर निवडा</string>
+  <string name="morphe_live_stream_calendar_duplicate_message">हा स्ट्रीम पुन्हा जोडल्यास एक डुप्लिकेट इव्हेंट तयार होईल</string>
+  <string name="morphe_live_stream_calendar_duplicate_title">या कॅलेंडरमध्ये आधीच आहे</string>
+  <string name="morphe_live_stream_calendar_edited_message">YouTube वरून जोडल्यानंतर हा इव्हेंट संपादित केला गेला आहे. तुम्हाला तो अजूनही हवा आहे का ते तपासा</string>
+  <string name="morphe_live_stream_calendar_failed">कॅलेंडर बदलता आले नाही</string>
+  <string name="morphe_live_stream_calendar_linked_message">हा इव्हेंट स्ट्रीमशी जोडलेला आहे, पण तो तुम्ही स्वतः तयार केलेला असू शकतो. काढून टाकण्यापूर्वी तो तपासा</string>
+  <string name="morphe_live_stream_calendar_no_calendar">जोडण्यासाठी कोणतेही कॅलेंडर सापडले नाही</string>
+  <string name="morphe_live_stream_calendar_no_start_time">स्ट्रीम कधी सुरू होतो ते शोधता आले नाही</string>
+  <string name="morphe_live_stream_calendar_open_app">कॅलेंडर अॅप उघडा</string>
+  <string name="morphe_live_stream_calendar_original_time">मूळ वेळ</string>
+  <string name="morphe_live_stream_calendar_original_title">मूळ शीर्षक</string>
+  <string name="morphe_live_stream_calendar_remove">रिमूव्ह</string>
+  <string name="morphe_live_stream_calendar_remove_another_title">दुसरा इव्हेंटही काढायचा?</string>
+  <string name="morphe_live_stream_calendar_remove_title">कॅलेंडरमधून काढा</string>
+  <string name="morphe_live_stream_calendar_remove_unsure_title">हा इव्हेंट काढायचा?</string>
+  <string name="morphe_live_stream_calendar_removed">कॅलेंडरमधून काढले</string>
+  <string name="morphe_live_stream_calendar_stream_time">स्ट्रीमची वेळ</string>
+  <string name="morphe_live_stream_calendar_stream_title">स्ट्रीमचे शीर्षक</string>
   <!-- interaction.loop.loopCountPatch -->
   <string name="morphe_loop_count_screen_title">लूप संख्या</string>
   <string name="morphe_loop_count_screen_summary">पुढील व्हिडिओ सुरू होण्यापूर्वी व्हिडिओ किती वेळा लूप व्हावा हे निवडा</string>
@@ -459,7 +496,14 @@ Second \"item\" text"</string>
   <string name="morphe_save_to_playlist_search_hint">प्लेलिस्ट शोधा</string>
   <!-- interaction.postimages.openPostImagesFullscreenPatch -->
   <string name="morphe_open_post_images_fullscreen_title">पोस्टमधील प्रतिमा फुलस्क्रीनमध्ये उघडा</string>
-  <string name="morphe_open_post_images_fullscreen_summary">पोस्टच्या प्रतिमेवर टॅप केल्यावर ती पोस्टच्या फीडऐवजी फुलस्क्रीनमध्ये उघडते</string>
+  <string name="morphe_open_post_images_fullscreen_summary">पोस्टच्या प्रतिमेवर टॅप केल्यास ती पोस्ट फीड किंवा समुदायाऐवजी फुलस्क्रीनमध्ये उघडते</string>
+  <string name="morphe_open_post_images_fullscreen_failed">प्रतिमा लोड करता आली नाही</string>
+  <string name="morphe_show_full_feed_post_text_title">समुदाय शेल्फमधील पोस्टचा पूर्ण मजकूर दाखवा</string>
+  <string name="morphe_show_full_feed_post_text_summary">फीडच्या समुदाय शेल्फमधील पोस्टचा मजकूर कापला जात नाही</string>
+  <string name="morphe_expand_feed_post_text_title">समुदाय शेल्फमधील पोस्टचा मजकूर विस्तृत करा</string>
+  <string name="morphe_expand_feed_post_text_summary">समुदाय शेल्फमधील पोस्टचा कापलेला मजकूर टॅप केल्यास तो विस्तृत किंवा संक्षिप्त होतो, समुदाय उघडण्याऐवजी</string>
+  <string name="morphe_disable_post_card_community_navigation_title">समुदाय शेल्फ पोस्टवर टॅप करणे बंद करा</string>
+  <string name="morphe_disable_post_card_community_navigation_summary">समुदाय शेल्फमधील पोस्टवर टॅप केल्यास समुदाय उघडत नाही. तो उघडण्यासाठी शेल्फच्या शीर्षकावर टॅप करा</string>
   <!-- interaction.postimages.postImageDownloadPatch -->
   <string name="morphe_post_image_download_title">पोस्टची चित्रे डाउनलोड करा</string>
   <string name="morphe_post_image_download_summary">चित्रे किंवा GIFs असलेल्या पोस्टच्या शेअर बटणाजवळ डाउनलोड बटण दिसते आणि त्यांच्या मेनूमध्ये डाउनलोड पर्याय जोडला जातो</string>
@@ -802,7 +846,7 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">प्लेयरच्या वरच्या भागातील कंट्रोल बटणांच्या मागे बॅकग्राउंड दाखवते, जेणेकरून ते तेजस्वी व्हिडिओवर देखील स्पष्ट दिसतील</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">ग्लास प्लेअर कंट्रोल्स बॅकग्राउंड</string>
-  <string name="morphe_glass_player_control_buttons_summary">प्लेयर कंट्रोल बटणे, व्हिडिओ वेळ, फुलस्क्रीन क्विक ॲक्शन्स, SponsorBlock स्किप बटणे आणि स्वाइप कंट्रोल्स ओव्हरले यांचा बॅकग्राउंड फ्रॉस्टेड ग्लासप्रमाणे दर्शवते. यासाठी अँड्रॉइड १२ किंवा त्यावरील आवृत्ती आवश्यक आहे</string>
+  <string name="morphe_glass_player_control_buttons_summary">प्लेअर कंट्रोल बटणे, व्हिडिओ वेळ, फुलस्क्रीन जलद क्रिया, SponsorBlock स्किप बटणे, स्वाइप कंट्रोल ओव्हरले आणि शोधताना दिसणारा हीटमॅप यांची पार्श्वभूमी फ्रॉस्टेड ग्लास म्हणून काढली जाते. Android 12 किंवा नंतरची आवृत्ती आवश्यक आहे</string>
   <string name="morphe_glass_player_control_buttons_edge_title">ग्लास प्लेयर कंट्रोल्स एज</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">प्लेयर कंट्रोल्सच्या ग्लासभोवती लाइट एज तयार करते</string>
   <string name="morphe_glass_player_control_buttons_tint_title">ग्लास प्लेअर कंट्रोल्स टिंट</string>
@@ -1354,6 +1398,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_hide_account_menu_liked_videos_title">\'आवडलेले व्हिडिओ\' लपवा</string>
   <string name="morphe_hide_account_menu_privacy_tos_footer_title">\'गोपनीयता धोरण\' \'सेवाच्या अटी\' फूटर लपवा</string>
   <string name="morphe_hide_account_menu_watch_later_title">\'नंतर पहा\' लपवा</string>
+  <string name="morphe_hide_account_menu_your_videos_title">\'तुमचे व्हिडिओ\' लपवा</string>
   <string name="morphe_hide_album_cards_title">अल्बम कार्ड्स लपवा</string>
   <string name="morphe_hide_album_cards_summary">कलाकाराच्या वर्णनाखालील अल्बम कार्ड लपवते</string>
   <string name="morphe_hide_artist_cards_title">कलाकार कार्ड्स लपवा</string>
@@ -1637,11 +1682,12 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_unwatched_videos_subscriptions_title">सबस्क्रिप्शन</string>
   <string name="morphe_unwatched_videos_search_title">शोध परिणाम</string>
   <string name="morphe_unwatched_videos_channels_title">चॅनल पेजेस</string>
+  <string name="morphe_unwatched_videos_related_title">संबंधित व्हिडिओ</string>
   <string name="morphe_unwatched_videos_about_category_title">न पाहिलेल्या व्हिडिओंबद्दल</string>
-  <string name="morphe_unwatched_videos_about_summary">"व्हिडिओ त्यांच्या थंबनेलवरील वॉच प्रोग्रेस बारद्वारे लपवले जातात
-प्रोग्रेस बार नसलेले व्हिडिओ नेहमी दिसतात. Shorts, प्लेलिस्ट आणि मिक्स कधीही लपवले जात नाहीत
-निवडलेली स्क्रीन फिल्टर केली जाते आणि टूलबार टॉगल दाखवते
-टूलबार टॉगल पेज रीलोड करते. येथे फिल्टर बदलल्यानंतर, पुन्हा फिल्टर करण्यासाठी पेज रिफ्रेश करा किंवा पुन्हा उघडा"</string>
+  <string name="morphe_unwatched_videos_about_summary">"व्हिडिओ त्यांच्या थंबनेलवरील पाहण्याच्या प्रगती पट्टीमुळे लपवले जातात
+प्रगती पट्टी नसलेले व्हिडिओ नेहमी दाखवले जातात. Shorts, प्लेलिस्ट आणि मिक्स कधीही लपवले जात नाहीत
+निवडलेल्या स्क्रीनवर फिल्टर लागू होतो आणि टूलबार टॉगल दिसतो. संबंधित व्हिडिओवर फिल्टर लागू होतो, पण टॉगल नसतो
+टूलबार टॉगल पृष्ठ पुन्हा लोड करतो. येथे फिल्टर बदलल्यानंतर, ते पुन्हा फिल्टर करण्यासाठी पृष्ठ रिफ्रेश करा किंवा पुन्हा उघडा"</string>
   <string name="morphe_unwatched_videos_show_all">सर्व व्हिडिओ दाखवा</string>
   <string name="morphe_unwatched_videos_chip">न पाहिलेले</string>
   <string name="morphe_unwatched_videos_show_unwatched">न पाहिलेले व्हिडिओ दाखवा</string>
@@ -1825,40 +1871,25 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_hide_timestamp_title">व्हिडिओ टाइमस्टॅम्प लपवा</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">लिक्विड ग्लास</string>
-  <string name="morphe_liquid_glass_settings_summary">ग्लास नेव्हिगेशन बार, मिनीप्लेअर, मेनू, थंबनेल बॅजेस आणि प्लेयर व मिनीप्लेअर बटणे लिक्विड ग्लास म्हणून रेखाटले जातात</string>
+  <string name="morphe_liquid_glass_settings_summary">ग्लास नेव्हिगेशन बार, मिनीप्लेअर, मेनू, थंबनेल बॅज, स्नॅकबार आणि प्लेअर व मिनीप्लेअर बटणे लिक्विड ग्लास म्हणून दाखवा</string>
   <string name="morphe_liquid_glass_badges_summary">ग्लास थंबनेल बॅजेसला लिक्विड ग्लास लागू करते</string>
   <string name="morphe_liquid_glass_badges_title">थंबनेल बॅजेस</string>
   <string name="morphe_liquid_glass_menus_summary">ग्लास शीट्स, मेनू आणि पॉप-अप्सला लिक्विड ग्लास लागू करते</string>
   <string name="morphe_liquid_glass_menus_title">मेनू आणि पॉपअप्स</string>
   <string name="morphe_liquid_glass_miniplayer_summary">ग्लास मिनिमलिस्टिक मिनीप्लेअरला लिक्विड ग्लास लागू करते</string>
-  <string name="morphe_liquid_glass_miniplayer_title">मिनीप्लेअर</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">ग्लास नेव्हिगेशन बारला लिक्विड ग्लास लागू करते</string>
-  <string name="morphe_liquid_glass_navigation_bar_title">नेव्हिगेशन बार</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">जर ग्लास प्लेयर कंट्रोल्स चालू असतील, तर ग्लास प्लेयर कंट्रोल्स आणि मिनीप्लेयर बटणांना लिक्विड ग्लास लागू करते</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">ग्लास प्लेअर कंट्रोल्स चालू असल्यास, ग्लास प्लेअर कंट्रोल्स, शोधताना दिसणारा हीटमॅप आणि मिनीप्लेअर बटणांवर लिक्विड ग्लास लागू करा</string>
   <string name="morphe_liquid_glass_player_buttons_title">प्लेयर आणि मिनीप्लेअर बटणे</string>
-  <string name="morphe_liquid_glass_settings_summary_none">सुरू आहे, पण कुठेही लागू केलेले नाही</string>
-  <string name="morphe_liquid_glass_settings_summary_off">बंद</string>
-  <string name="morphe_liquid_glass_settings_summary_on">सुरू: %s</string>
+  <string name="morphe_liquid_glass_snackbar_summary">ग्लास स्नॅकबारवर लिक्विड ग्लास लागू करा</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">स्वतःच्या ग्लास सर्कलमध्ये शोध बटण दाखवते</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">डि tâcheड शोध बटण</string>
   <string name="morphe_liquid_glass_studio_enabled_summary">सर्वत्र लिक्विड ग्लास इफेक्ट चालू किंवा बंद करते</string>
-  <string name="morphe_liquid_glass_studio_hint">प्रिव्ह्यू ड्रॅग करा किंवा टॅबवर टॅप करा</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">उचलेल्या ग्लास लेन्ससह टॅबवर धरून ड्रॅग करा</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">टॅब धरून स्लाइड करा</string>
-  <string name="morphe_liquid_glass_studio_note">ग्लास नेव्हिगेशन बार, ग्लास मिनीप्लेयर, ग्लास मेनू, ग्लास थंबनेल बॅजेस आणि ग्लास प्लेयर कंट्रोल्सवर लिक्विड ग्लास रेखाटले जाते. त्यांच्या स्वतःच्या सेटिंग्जमध्ये ते चालू करा. मिनीप्लेयर बटणे ग्लास प्लेयर कंट्रोल्सच्या सेटिंगचा वापर करतात</string>
-  <string name="morphe_liquid_glass_studio_preview_dark">गडद</string>
-  <string name="morphe_liquid_glass_studio_preview_light">हलका</string>
-  <string name="morphe_liquid_glass_studio_preview_move">मूव्ह</string>
-  <string name="morphe_liquid_glass_studio_preview_pause">थांबवा</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_home">होम</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
   <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">सबस्क्रिप्शन्स</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_you">तुम्ही</string>
-  <string name="morphe_liquid_glass_studio_section_navigation_bar">नेव्हिगेशन बार</string>
   <string name="morphe_liquid_glass_studio_section_where">हे कुठे वापरावे</string>
   <string name="morphe_liquid_glass_studio_tint_summary">एक मऊ थर जोडतो जेणेकरून चमकदार सामग्रीवर आयकॉन्स आणि मजकूर वाचणे सोपे जाते</string>
   <string name="morphe_liquid_glass_studio_tint_title">टिंट</string>
-  <string name="morphe_liquid_glass_studio_title">लिक्विड ग्लास</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">लाईव्ह चॅट भाषांतर</string>
   <string name="morphe_live_chat_translate_screen_summary">लाईव्ह चॅट आणि लाईव्ह चॅट रिप्ले संदेशांचे भाषांतर करा</string>
@@ -2115,14 +2146,13 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_shorts_icon_style_title">Shorts आयकॉनची शैली</string>
   <string name="morphe_shorts_like_photo_title">Shorts लाईक केलेले हृदय</string>
   <string name="morphe_shorts_like_photo_summary">Shorts वरील लाईक केलेल्या हृदयाला भरण्यासाठी PNG किंवा फोटो निवडा</string>
+  <string name="morphe_shorts_like_photo_heart_shape_summary">फोटो हृदयाच्या आकारात कापते. मूळ PNG दाखवण्यासाठी बंद करा</string>
   <string name="morphe_shorts_like_photo_studio_big_heart_summary">Short ला डबल टॅप केल्यावर दिसणारे मोठे हृदय देखील भरते</string>
   <string name="morphe_shorts_like_photo_studio_big_heart_title">मोठे हृदय देखील भरा</string>
   <string name="morphe_shorts_like_photo_studio_change">फोटो बदला</string>
   <string name="morphe_shorts_like_photo_studio_enabled_summary">केवळ Shorts वरील आवडलेले हृदय बदलले जाईल</string>
   <string name="morphe_shorts_like_photo_studio_enabled_title">Shorts वर दाखवा</string>
   <string name="morphe_shorts_like_photo_studio_heart_fill">हृदयाचे फिल</string>
-  <string name="morphe_shorts_like_photo_studio_hint">चाचणी करण्यासाठी हृदयावर टॅप करा</string>
-  <string name="morphe_shorts_like_photo_studio_original">मूळ PNG</string>
   <string name="morphe_shorts_like_photo_studio_pick">फोटो किंवा PNG निवडा</string>
   <string name="morphe_shorts_like_photo_studio_preview_liked_custom">फोटोसह आवडले. अनलाईक करण्यासाठी टॅप करा</string>
   <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">आवडले. खाली फोटो निवडा</string>
@@ -2130,15 +2160,8 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_shorts_like_photo_studio_preview_unliked">आवडले नाही. लाईक करण्यासाठी टॅप करा</string>
   <string name="morphe_shorts_like_photo_studio_rim_summary">हार्ट फिल फोटोंच्या भोवती एक पातळ आउटलाईन जोडते</string>
   <string name="morphe_shorts_like_photo_studio_rim_title">पातळ पांढरी किनार</string>
-  <string name="morphe_shorts_like_photo_studio_section_options">पर्याय</string>
-  <string name="morphe_shorts_like_photo_studio_section_shape">फिल शेप</string>
   <string name="morphe_shorts_like_photo_studio_size_summary">मोठा फोटो लाल कडा पूर्णपणे झाकतो</string>
   <string name="morphe_shorts_like_photo_studio_size_title">फोटोचा आकार</string>
-  <string name="morphe_shorts_like_photo_studio_title">Shorts ला आवडलेले हृदय</string>
-  <string name="morphe_shorts_like_photo_summary_heart_fill">हृदय भरणे, फक्त Shorts वर</string>
-  <string name="morphe_shorts_like_photo_summary_no_photo">Shorts वरील आवडलेल्या हृदयाला भरण्यासाठी PNG किंवा फोटो निवडा</string>
-  <string name="morphe_shorts_like_photo_summary_off">बंद. फोटो सेव्ह केला आहे</string>
-  <string name="morphe_shorts_like_photo_summary_original">मूळ PNG, फक्त Shorts वर</string>
   <string name="morphe_shorts_like_photo_toast_invalid">ते इमेज लोड करता आले नाही</string>
   <string name="morphe_shorts_like_photo_toast_updated">Shorts लाईक केलेले हार्ट अपडेट झाले</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
@@ -2155,19 +2178,14 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <string name="morphe_shorts_seekbar_position_title">Shorts seekbar</string>
   <string name="morphe_shorts_seekbar_position_summary">Shorts प्लेयरचा seekbar हलवा आणि त्याच्या बाजूंच्या मार्जिनमध्ये बदल करा</string>
-  <string name="morphe_shorts_seekbar_position_summary_default">डिफॉल्ट स्थिती</string>
-  <string name="morphe_shorts_seekbar_position_summary_height">उंची %s%%</string>
   <string name="morphe_shorts_seekbar_studio_height_summary">Seekbar खालून (0%) वरच्या बाजूला (100%) हलवा</string>
   <string name="morphe_shorts_seekbar_studio_height_title">उंची</string>
-  <string name="morphe_shorts_seekbar_studio_note">सीकबार त्या उंचीवर ठेवण्यासाठी वर दिलेल्या प्रिव्ह्यूमध्ये टच करून स्लाईड करा</string>
   <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (सुमारे %2$s dp)</string>
-  <string name="morphe_shorts_seekbar_studio_section_position">स्थिती</string>
   <string name="morphe_shorts_seekbar_studio_side_margin_summary">सीकबारची टोके स्क्रीनच्या गोलाकार कोपऱ्यांपासून दूर ठेवते. 0 डिफॉल्ट मार्जिन ठेवते</string>
   <string name="morphe_shorts_seekbar_studio_side_margin_title">बाजूची जागा</string>
-  <string name="morphe_shorts_seekbar_studio_title">Shorts सीकबार</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">स्नॅकबार</string>
-  <string name="morphe_snackbar_screen_summary">स्नॅकबार लपवा किंवा त्यांचे रंग आणि आकार बदला</string>
+  <string name="morphe_snackbar_screen_summary">स्नॅकबार लपवा, ते ग्लास म्हणून काढा किंवा त्यांचे रंग आणि आकार बदला</string>
   <string name="morphe_custom_snackbar_color_dark_title">डार्क थीम बॅकग्राउंड रंग</string>
   <string name="morphe_custom_snackbar_color_dark_summary">डार्क थीममधील स्नॅकबार्‌सचा बॅकग्राउंड रंग. मजकूर काळा किंवा पांढरा असेल, जो वाचायला सोपा असेल</string>
   <string name="morphe_custom_snackbar_color_light_title">लाईट थीम बॅकग्राउंड कलर</string>
@@ -2177,6 +2195,8 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_custom_snackbar_stroke_color_summary">स्नॅकबार्स्च्या सभोवतालच्या बॉर्डरचा रंग. पारदर्शक रंग निवडल्यास बॉर्डर दिसणार नाही</string>
   <string name="morphe_custom_snackbar_theme_title">कस्टम स्नॅकबार</string>
   <string name="morphe_custom_snackbar_theme_summary">स्नॅकबार्स् विरुद्ध थीमच्या रंगांऐवजी खालील रंग आणि कॉर्नर रेडियस वापरतात</string>
+  <string name="morphe_snackbar_glass_title">ग्लास स्नॅकबार</string>
+  <string name="morphe_snackbar_glass_summary">स्नॅकबार पृष्ठावर फ्रॉस्टेड ग्लास म्हणून दाखवले जातात. सानुकूल रंग वापरले जात नाहीत</string>
   <string name="morphe_hide_snackbar_title">स्नॅकबार लपवा</string>
   <string name="morphe_hide_snackbar_ai_hint">तळाशी दिसणारी लहान मेसेज बार, जसे की \'Saved to Watch later\'</string>
   <!-- layout.startpage.changeStartPagePatch -->
@@ -2235,6 +2255,9 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <!-- layout.thumbnails.bypassImageRegionRestrictionsPatch -->
   <string name="morphe_bypass_image_region_restrictions_title">इमेज क्षेत्र निर्बंध बायपास करा</string>
   <string name="morphe_bypass_image_region_restrictions_summary">प्रतिबंधित (Restricted) देशांमधील गहाळ (Missing) प्रतिमांसाठी पर्यायी सर्व्हरवर थंबनेल (Thumbnail) विनंत्या पुनर्निर्देशित (Redirect) करते</string>
+  <!-- layout.thumbnails.uncensorThumbnailsPatch -->
+  <string name="morphe_uncensor_thumbnails_title">थंबनेल अनसेन्सॉर करा</string>
+  <string name="morphe_uncensor_thumbnails_summary">YouTube संवेदनशील मजकूर म्हणून ब्लर करणारे थंबनेल ब्लर न करता दाखवते</string>
   <!-- layout.widesearchbar.wideSearchBarPatch -->
   <string name="morphe_searchbar_type_title">शोध बार</string>
   <string name="morphe_searchbar_type_entry_disabled">अक्षम</string>
@@ -2847,6 +2870,16 @@ AVC (H.264)
   <string name="morphe_shorts_playback_speed_flyout_title">प्लेबॅक स्पीड · %s</string>
   <string name="morphe_shorts_playback_speed_flyout_button_title">Shorts मेनूमध्ये प्लेबॅक स्पीड दाखवा</string>
   <string name="morphe_shorts_playback_speed_flyout_button_summary">Shorts प्लेयर मेनूमध्ये प्लेबॅक स्पीड आइटम जोडते</string>
+  <!-- video.speed.shorts.shortsSpeedLockPatch -->
+  <string name="morphe_shorts_speed_lock_title">Short ची बाजू दाबून ठेवा, जलद प्ले करण्यासाठी</string>
+  <string name="morphe_shorts_speed_lock_summary">डावी किंवा उजवी बाजू दाबून ठेवल्यास टॅप-आणि-होल्ड वेगाने प्ले होईल. तो वेग कायम ठेवण्यासाठी दाबून ठेवताना खाली स्लाइड करा, आणि सामान्य वेगासाठी पुन्हा खाली स्वाइप करा</string>
+  <string name="morphe_shorts_speed_lock_speed_pill">%s वेग</string>
+  <string name="morphe_shorts_speed_lock_locked_pill">%s वेगावर लॉक केले</string>
+  <string name="morphe_shorts_speed_lock_normal_pill">सामान्य वेगावर परत जा</string>
+  <string name="morphe_shorts_speed_lock_slide_to_lock">%s लॉक करण्यासाठी खाली स्लाइड करा</string>
+  <string name="morphe_shorts_speed_lock_release_to_lock">%s लॉक करण्यासाठी सोडा</string>
+  <string name="morphe_shorts_speed_lock_slide_for_normal">सामान्य वेगासाठी खाली स्लाइड करा</string>
+  <string name="morphe_shorts_speed_lock_release_for_normal">सामान्य वेगासाठी सोडा</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">व्हॉईस ओव्हर भाषांतर</string>
   <string name="morphe_vot_enabled_ai_hint">TTS वापरून अनुवादित सबटायटल्स मोठ्याने बोलून परदेशी व्हिडिओ डब करा</string>
@@ -2897,6 +2930,51 @@ OpenRouter.ai उघडण्यासाठी येथे टॅप करा
   <string name="morphe_vot_voice_gender_male">पुरुष</string>
   <string name="morphe_vot_voice_gender_male_multilingual">बहुभाषिक पुरुष</string>
   <string name="morphe_vot_voice_unavailable">आवाज %1$s प्रतिसाद देत नाही, %2$s वापरत आहे</string>
+  <string name="morphe_vot_yandex_account_title">Yandex खाते</string>
+  <string name="morphe_vot_yandex_account_sign_out_message">Yandex चा लाइव्ह आवाज खात्याची आवश्यकता आहे. अॅपचा प्रवेश काढण्यासाठी, तुमच्या Yandex खात्याची सेटिंग्ज उघडा</string>
+  <string name="morphe_vot_yandex_account_signed_in">साइन इन केले आहे</string>
+  <string name="morphe_vot_yandex_account_signed_in_name">%s म्हणून साइन इन केले आहे</string>
+  <string name="morphe_vot_yandex_account_signed_out">साइन इन केलेले नाही. फक्त Yandex चा लाइव्ह आवाज खात्याची आवश्यकता आहे</string>
+  <string name="morphe_vot_yandex_account_signed_out_toast">Yandex मधून साइन आउट केले</string>
+  <string name="morphe_vot_yandex_almost_ready">जवळजवळ तयार</string>
+  <!-- Translation provider while a Yandex voice is selected. The placeholder is the provider used until the voice is ready, such as Google Translate. -->
+  <string name="morphe_vot_yandex_and_fallback">Yandex, नंतर %s</string>
+  <string name="morphe_vot_yandex_checking">भाषांतर शोधत आहे</string>
+  <string name="morphe_vot_yandex_custom_server_title">सानुकूल Yandex प्रॉक्सी सर्व्हर</string>
+  <string name="morphe_vot_yandex_custom_server_summary">vot-worker चालवणाऱ्या सर्व्हरचा पत्ता, उदा. vot.example.com</string>
+  <string name="morphe_vot_yandex_downloading">व्हिडिओचा ऑडिओ डाउनलोड होत आहे</string>
+  <string name="morphe_vot_yandex_failed_connection">Yandex उपलब्ध नाही. तुमच्या नेटवर्कमध्ये VPN आवश्यक असू शकते, किंवा सेटिंग्जमध्ये प्रॉक्सी सर्व्हर</string>
+  <string name="morphe_vot_yandex_failed_no_speech">Yandex ला या व्हिडिओमध्ये कोणतेही भाषण आढळले नाही</string>
+  <string name="morphe_vot_yandex_failed_private_video">खाजगी व्हिडिओ Yandex ला पाठवले जात नाहीत</string>
+  <string name="morphe_vot_yandex_failed_same_language">हा व्हिडिओ आधीच निवडलेल्या भाषेत आहे</string>
+  <string name="morphe_vot_yandex_failed_server_address">सानुकूल Yandex प्रॉक्सी सर्व्हरचा पत्ता गहाळ आहे किंवा वैध नाही</string>
+  <string name="morphe_vot_yandex_failed_source_audio">Yandex साठी या व्हिडिओचा ऑडिओ मिळवता आला नाही</string>
+  <string name="morphe_vot_yandex_failed_too_long">Yandex 4 तासांपेक्षा जास्त लांबीचे व्हिडिओ भाषांतरित करत नाही</string>
+  <string name="morphe_vot_yandex_failed_translation">Yandex हा व्हिडिओ भाषांतरित करू शकले नाही</string>
+  <string name="morphe_vot_yandex_intro_title">Yandex आवाज</string>
+  <string name="morphe_vot_yandex_intro_message">"Yandex भाषांतर आणि आवाज दोन्ही करते, त्यामुळे Yandex आवाज तयार होईपर्यंतच भाषांतर प्रदाता वापरला जातो.
+
+तुम्ही भाषांतर केलेल्या प्रत्येक व्हिडिओची लिंक आणि शीर्षक, तसेच तुमचा IP पत्ता Yandex ला मिळतो. व्हिडिओचे भाषांतर आधी कोणी केले नसल्यास, त्याचा ऑडिओ डाउनलोड करून Yandex ला पाठवला जातो. यासाठी व्हिडिओच्या प्रत्येक मिनिटासाठी सुमारे 0.7 MB वापरले जातात, मोबाइल डेटावरही"</string>
+  <!-- Which part of a file is being sent, such as "Part 1 of 3". -->
+  <string name="morphe_vot_yandex_part">%2$s पैकी %1$s भाग</string>
+  <string name="morphe_vot_yandex_partly_ready">सुरुवात तयार आहे, उर्वरित भाग भाषांतरित केला जात आहे</string>
+  <string name="morphe_vot_yandex_ready">भाषांतर तयार आहे</string>
+  <string name="morphe_vot_yandex_remaining">सुमारे %s सेकंद बाकी</string>
+  <string name="morphe_vot_yandex_server_title">Yandex प्रॉक्सी सर्व्हर</string>
+  <string name="morphe_vot_yandex_server_direct">थेट कनेक्शन</string>
+  <string name="morphe_vot_yandex_server_user_dialog_message">"तुमच्या नेटवर्कमध्ये Yandex ब्लॉक असल्यास प्रॉक्सी सर्व्हर मदत करतो. सूचीबद्ध सर्व्हर स्वयंसेवकांद्वारे चालवले जातात, Yandex किंवा Morphe द्वारे नाही, आणि ते कधीही काम करणे थांबवू शकतात.
+
+सर्व्हरच्या मालकाला तुमचा IP पत्ता, तुम्ही भाषांतरित केलेले व्हिडिओ आणि Yandex ला पाठवलेला ऑडिओ दिसू शकतो.
+
+लाइव्ह आवाज फक्त थेट किंवा सानुकूल सर्व्हरद्वारे काम करतो, जो तुमच्या Yandex खात्यामध्ये प्रवेशही मिळवतो"</string>
+  <string name="morphe_vot_yandex_sign_in_again">लाइव्ह आवाज वापरण्यासाठी पुन्हा Yandex मध्ये साइन इन करा</string>
+  <string name="morphe_vot_yandex_sign_in_failed">Yandex मध्ये साइन इन करता आले नाही</string>
+  <string name="morphe_vot_yandex_track_downloading">भाषांतर डाउनलोड होत आहे: %s%%</string>
+  <string name="morphe_vot_yandex_translating">Yandex भाषांतर करत आहे</string>
+  <string name="morphe_vot_yandex_uploading">Yandex ला ऑडिओ पाठवत आहे</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, लाइव्ह</string>
+  <string name="morphe_vot_yandex_voice_live_summary">मूळ आवाजाचे शक्य तितके जवळून अनुकरण करतो. Yandex खाते आवश्यक आहे</string>
+  <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">सर्व सेटिंग्ज</string>
   <string name="morphe_clear_all">सर्व पुसा</string>

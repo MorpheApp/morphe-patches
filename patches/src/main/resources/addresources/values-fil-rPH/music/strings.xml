@@ -219,8 +219,6 @@ Export folder: %s"</string>
   <string name="morphe_music_crossfade_screen_title">Crossfade</string>
   <string name="morphe_music_crossfade_screen_summary">Pagsamahin nang maayos ang mga track sa isa\'t isa</string>
   <string name="morphe_music_crossfade_enabled_title">I-enable ang crossfade</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">Para gamitin ang crossfade, palitan ang \'Default client\' ng \'Spoof video streams\' sa \'TV Simply\' o \'visionOS\'</string>
   <string name="morphe_music_crossfade_curve_title">Kurba ng fade</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">Pantay na kapangyarihan</string>
   <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">Mahinang pagpapanatili</string>
@@ -243,9 +241,6 @@ Export folder: %s"</string>
   <string name="morphe_music_crossfade_paused_toast">Naka-pause ang crossfade para sa sesyong ito</string>
   <string name="morphe_music_crossfade_resumed_toast">Ipinagpatuloy ang crossfade</string>
   <string name="morphe_music_crossfade_video_mode_disabled_toast">Hindi magagamit ang video mode habang naka-enable ang crossfade</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_visionos_toast">Hindi gumagana ang Crossfade sa \'visionOS\'. Palitan ang \'Default client\' ng \'Spoof video streams\' sa \'TV Simply\'</string>
-  <string name="morphe_music_crossfade_spoof_client_toast">Hindi gumagana ang Crossfade sa spoof stream client na ito</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">Naka-off ang crossfade habang nag-ca-cast</string>
   <string name="morphe_music_crossfade_about_how_title">Paano ito gumagana</string>
   <string name="morphe_music_crossfade_about_how_summary">"Ang Crossfade ay pinagpapatong ang dulo ng isang kanta sa simula ng susunod, gamit ang iyong duration at curve
@@ -1056,10 +1051,13 @@ Mga kinakailangang cookie: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">I-highlight lamang ang aktibong salita at muling papanuwaman ang mga naunang salita</string>
   <string name="morphe_music_lyrics_scroll_animation_title">Animasyon ng pag-scroll</string>
-  <string name="morphe_music_lyrics_scroll_animation_summary">Ang Spring ay gumagalaw sa bawat linya nang bahagya pagkatapos ng linyang nasa itaas nito. Ang Relaxed ay mas mabagal at pinananatiling buo ang laki ng mga hindi aktibong linya. Ang Simple ay nakakatipid ng baterya sa mas mabagal na device</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">Simple</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Spring</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Relaxed</string>
+  <string name="morphe_music_lyrics_scroll_animation_style_label">Estilo ng animasyon</string>
+  <string name="morphe_music_lyrics_scroll_animation_simple_desc">Ginagalaw ang lahat ng linya nang sabay gamit ang direktang pag-scroll, na nakakatipid ng baterya sa mas mabagal na device</string>
+  <string name="morphe_music_lyrics_scroll_animation_spring_desc">Ginagalaw ang bawat linya nang bahagyang sumusunod sa itaas nito gamit ang makinis na spring curve</string>
+  <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Mas mabagal mag-scroll na may banayad na alon at pinananatiling buo ang laki ng mga hindi aktibong linya</string>
   <string name="morphe_music_lyrics_blur_inactive_title">I-blur ang mga inactive line</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">Malambot na i-bi-blur ang bawat line na hindi kasalukuyang kinakanta, lalo na kung mas malayo (Android 12 at mas bago). Bago ang Android 12, mananatiling malinaw ang mga inactive line</string>
   <string name="morphe_music_lyrics_gap_dots_title">Ipakita ang mga tuldok ng instrumental break</string>
@@ -1070,6 +1068,8 @@ Mga kinakailangang cookie: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_line_scale_summary">Ginagawang bahagyang mas maliit ang bawat line na hindi kasalukuyang inaawit, bukod pa sa pagpapadilim nito</string>
   <string name="morphe_music_lyrics_split_background_title">Ipakita hiwalay ang background vocals</string>
   <string name="morphe_music_lyrics_split_background_summary">Hinihiwalay ang background vocals at harmony mula sa lead line. Ginagalaw ang background vocal na nakasulat sa brackets, tulad ng \"(Oh) I want you\", labas ng sung line patungo sa sarili nitong dimmed line</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_title">Panatilihin ang mga bracket sa background vocals</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_summary">Pinapanatili ang mga panaklong tulad ng \"(Oh)\" sa paligid ng background vocals, kasama ang kanilang mga salin at romanization</string>
   <string name="morphe_music_lyrics_hidden_lines_title">Itago ang mga linya ng lyrics</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_none">Naka-off</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_played">Mga napatugtog na linya</string>
@@ -1095,14 +1095,7 @@ Mga kinakailangang cookie: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_appearance_separate_title">Hiwalay na panel at fullscreen</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Gumamit ng magkaibang estilo ng background para sa lyrics panel at fullscreen</string>
   <string name="morphe_music_lyrics_text_color_separate_summary">Gumamit ng magkaibang laki ng teksto at kulay para sa lyrics panel at fullscreen</string>
-  <string name="morphe_music_lyrics_surface_panel">Panel</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Fullscreen</string>
-  <string name="morphe_music_lyrics_surface_pair_summary">Panel: %1$s · Fullscreen: %2$s</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both_short">Pareho</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Dynamic (Animated)</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dynamic (Static)</string>
-  <string name="morphe_music_lyrics_panel_bg_off">Off (Default ng app)</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both">Fullscreen &amp; panel</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Kulay ng teksto</string>
   <string name="morphe_music_lyrics_text_color_auto">Kulay ng album</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Amber</string>
@@ -1112,6 +1105,10 @@ Mga kinakailangang cookie: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_text_color_preset_5">Lavender</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Warm white</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Itim</string>
+  <string name="morphe_music_lyrics_bg_color_preset_1">Madilim na lila</string>
+  <string name="morphe_music_lyrics_bg_color_preset_2">Burgundy</string>
+  <string name="morphe_music_lyrics_bg_color_preset_3">Madilim na teal</string>
+  <string name="morphe_music_lyrics_bg_color_preset_6">Puti</string>
   <string name="morphe_music_lyrics_duet_palette">I-edit ang mga kulay ng duet</string>
   <string name="morphe_music_lyrics_duet_palette_flash">Ibahagi ang mga kulay ng boses</string>
   <string name="morphe_music_lyrics_duet_colors_title">Mga kulay ng boses sa duet</string>
@@ -1233,7 +1230,12 @@ I-tap ang ibaba nang dalawang beses para mag-record ng SponsorBlock segment"</st
   <string name="morphe_music_lyrics_transcribe_apply_align">Iaplay ang alignment</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Mag-request ng transkripsyon ng QuickLRC</string>
   <string name="morphe_music_lyrics_none_available">Walang magagamit na lyrics</string>
+  <string name="morphe_music_lyrics_none_available_subtitle">Pindutin nang matagal ang i-refresh sa ibaba para maghanap o mag-import ng lyrics</string>
   <string name="morphe_music_lyrics_instrumental">Instrumental</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_1">Hayaang dumaloy at namnamin ang musika</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_2">Walang vocals dito, musika lang</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_3">Magpahinga at hayaang tumugtog ang melodiya</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_4">Purong musika, walang kailangang salita</string>
   <string name="morphe_music_lyrics_show_instrumental_title">Ipakita ang Instrumental</string>
   <string name="morphe_music_lyrics_show_instrumental_summary">Nagpapakita ng \"Instrumental\" sa pahina ng lyrics para sa mga instrumental track sa halip na lyrics</string>
   <string name="morphe_music_lyrics_transcribe_working">Tinatranscribe</string>
@@ -1327,14 +1329,6 @@ Ang mga lyrics ay galing sa mga third-party service na hindi konektado sa, hindi
   <string name="morphe_music_crossfade_pause_fade_duration_title">Tagal ng fade sa pause at resume</string>
   <string name="morphe_music_crossfade_resume_fade_title">Fade in kapag nag-resume</string>
   <string name="morphe_music_crossfade_seek_duration_title">Tagal ng seek crossfade</string>
-  <string name="morphe_music_crossfade_setup_dialog_message">"Pinapatugtog ng crossfade ang dalawang kanta nang sabay, na hindi kayang gawin ng kasalukuyang streaming. Kailangan nito na naka-on ang 'Spoof video streams' gamit ang 'TV Simply' client.
-
-Ang pag-on ng crossfade ay babaguhin ang mga setting na ito para sa iyo. Magre-restart ang app kapag lumabas ka sa settings."</string>
-  <string name="morphe_music_crossfade_setup_dialog_confirm">I-on</string>
-  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_music_crossfade_setup_dialog_microg">Papatayin ang \'Morphe MicroG stream spoofing\'</string>
-  <string name="morphe_music_crossfade_setup_dialog_title">I-set up ang crossfade</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">Kailangan ng Crossfade ang \'Spoof video streams\' patch. I-patch muli ang app kasama ito</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">I-play sa YouTube Music</string>
@@ -1741,7 +1735,9 @@ Imbakan
   <string name="morphe_music_ask_music_replace_message">Palitan ang %s ng ibang kanta</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">Spectrogram</string>
-  <string name="morphe_music_spectrogram_summary">Nagdaragdag ng button sa itaas na bar ng player na nagpapakita ng live na spectrogram ng kanta</string>
+  <string name="morphe_music_spectrogram_summary">Nagdadagdag ng Spectrogram sa menu ng player, na nagpapakita ng live na spectrogram ng kanta</string>
+  <string name="morphe_music_spectrogram_top_bar_button_title">Button ng Spectrogram sa itaas na bar</string>
+  <string name="morphe_music_spectrogram_top_bar_button_summary">Inililipat ang Spectrogram mula sa menu ng player patungo sa itaas na bar ng player</string>
   <string name="morphe_music_spectrogram_settings">Mga setting</string>
   <string name="morphe_music_spectrogram_now">ngayon</string>
   <string name="morphe_music_spectrogram_waiting">Mag-play ng kanta para makita ito dito</string>

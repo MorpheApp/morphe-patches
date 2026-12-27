@@ -219,8 +219,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_screen_title">クロスフェード</string>
   <string name="morphe_music_crossfade_screen_summary">前後のトラックを重ね合わせてなめらかにつなぎます</string>
   <string name="morphe_music_crossfade_enabled_title">クロスフェードを有効化</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">クロスフェードを使用するには、[動画ストリームを偽装] で [デフォルト クライアント] を「TV Simply」または「visionOS」に変更してください</string>
   <string name="morphe_music_crossfade_curve_title">フェードカーブ</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">等電力（全体音量一定）</string>
   <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">ゆるやかなホールド（持続）</string>
@@ -243,9 +241,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_paused_toast">このセッションでのクロスフェードを一時停止します</string>
   <string name="morphe_music_crossfade_resumed_toast">クロスフェードを再開しました</string>
   <string name="morphe_music_crossfade_video_mode_disabled_toast">クロスフェードが有効になっている間は、動画モードは利用できません</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_visionos_toast">クロスフェードは「visionOS」では動作しません。[動画ストリームを偽装] で [デフォルト クライアント] を「TV Simply」に変更してください</string>
-  <string name="morphe_music_crossfade_spoof_client_toast">この偽装ストリーム クライアントではクロスフェードが動作しません</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">キャスト中はクロスフェードがオフになります</string>
   <string name="morphe_music_crossfade_about_how_title">仕組み</string>
   <string name="morphe_music_crossfade_about_how_summary">"クロスフェードは、設定した時間とカーブを使用して、1曲の終わりと次の曲の始まりを重ね合わせます
@@ -1061,10 +1056,13 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_word_anim_karaoke">カラオケ</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">アクティブな単語のみをハイライトし、それ以前の単語を再び暗くします</string>
   <string name="morphe_music_lyrics_scroll_animation_title">スクロールアニメーション</string>
-  <string name="morphe_music_lyrics_scroll_animation_summary">Springでは各行が上の行の少し後に移動します。Relaxedはよりゆっくりで、非アクティブな行も全サイズのまま表示されます。Simpleは低速なデバイスでバッテリーを節約します</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">シンプル</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">スプリング</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">リラックス</string>
+  <string name="morphe_music_lyrics_scroll_animation_style_label">アニメーションのスタイル</string>
+  <string name="morphe_music_lyrics_scroll_animation_simple_desc">直接スクロールですべての行をまとめて移動し、低速なデバイスではバッテリーを節約します</string>
+  <string name="morphe_music_lyrics_scroll_animation_spring_desc">各行が上の行の少し後に続いて移動し、滑らかなスプリングカーブを描きます</string>
+  <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">ゆるやかな波のような動きでよりゆっくりスクロールし、非アクティブな行は元のサイズのまま表示します</string>
   <string name="morphe_music_lyrics_blur_inactive_title">非アクティブな行をぼかす</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">現在歌われていないすべての行を柔らかくぼかします。離れている行ほどぼかしが強くなります（Android 12以降）。Android 12より前のバージョンでは、非アクティブな行は鮮明なまま表示されます</string>
   <string name="morphe_music_lyrics_gap_dots_title">間奏中のドットを表示</string>
@@ -1075,6 +1073,8 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_line_scale_summary">歌唱中ではない行 (薄く表示される) を小さめに表示します</string>
   <string name="morphe_music_lyrics_split_background_title">バックコーラスを分離して表示</string>
   <string name="morphe_music_lyrics_split_background_summary">バックコーラスとメインボーカルを分離して表示します。「(Oh) I want you」のように括弧で囲まれたバックコーラスの歌詞を、メインの歌詞の行から分離し、専用の独立した行に薄く表示します</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_title">バックグラウンドボーカルの括弧を残す</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_summary">翻訳やローマ字表記を含め、バックグラウンドボーカルを\"(Oh)\"のような括弧で囲んだまま表示します</string>
   <string name="morphe_music_lyrics_hidden_lines_title">歌詞の行を非表示</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_none">オフ</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_played">再生済みの行</string>
@@ -1100,14 +1100,7 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_appearance_separate_title">パネルとフルスクリーンを分ける</string>
   <string name="morphe_music_lyrics_bg_separate_summary">歌詞パネルとフルスクリーンで異なる背景スタイルを使用します</string>
   <string name="morphe_music_lyrics_text_color_separate_summary">歌詞パネルとフルスクリーンで異なるテキストサイズと色を使用します</string>
-  <string name="morphe_music_lyrics_surface_panel">パネル</string>
   <string name="morphe_music_lyrics_surface_fullscreen">全画面表示</string>
-  <string name="morphe_music_lyrics_surface_pair_summary">パネル: %1$s · 全画面表示: %2$s</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both_short">縦画面 &amp; 横画面</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">ダイナミック (アニメーション)</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_static">ダイナミック (静的)</string>
-  <string name="morphe_music_lyrics_panel_bg_off">オフ (アプリのデフォルト)</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both">全画面表示 &amp; パネル</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">テキストの色</string>
   <string name="morphe_music_lyrics_text_color_auto">アルバムの色</string>
   <string name="morphe_music_lyrics_text_color_preset_1">アンバー</string>
@@ -1117,6 +1110,10 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_text_color_preset_5">ラベンダー</string>
   <string name="morphe_music_lyrics_text_color_preset_6">ウォームホワイト</string>
   <string name="morphe_music_lyrics_text_color_preset_7">ブラック</string>
+  <string name="morphe_music_lyrics_bg_color_preset_1">濃い紫</string>
+  <string name="morphe_music_lyrics_bg_color_preset_2">バーガンディ</string>
+  <string name="morphe_music_lyrics_bg_color_preset_3">濃いティール</string>
+  <string name="morphe_music_lyrics_bg_color_preset_6">ホワイト</string>
   <string name="morphe_music_lyrics_duet_palette">デュエット色の編集</string>
   <string name="morphe_music_lyrics_duet_palette_flash">ボーカルの色を区別する</string>
   <string name="morphe_music_lyrics_duet_colors_title">デュエットボーカルの色</string>
@@ -1238,7 +1235,12 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_transcribe_apply_align">整列を適用</string>
   <string name="morphe_music_lyrics_transcribe_prompt">QuickLRCの変換をリクエスト</string>
   <string name="morphe_music_lyrics_none_available">利用可能な歌詞はありません</string>
+  <string name="morphe_music_lyrics_none_available_subtitle">下の更新ボタンを長押しして歌詞を検索またはインポート</string>
   <string name="morphe_music_lyrics_instrumental">インストゥルメンタル</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_1">流れに身を任せて音楽をお楽しみください</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_2">ボーカルはなく、音楽だけです</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_3">楽にしてメロディーをお楽しみください</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_4">言葉のいらない純粋な音楽</string>
   <string name="morphe_music_lyrics_show_instrumental_title">インストゥルメンタルを表示</string>
   <string name="morphe_music_lyrics_show_instrumental_summary">インストゥルメンタル曲の歌詞ページに、歌詞の代わりに\"Instrumental\"と表示します</string>
   <string name="morphe_music_lyrics_transcribe_working">変換中</string>
@@ -1333,14 +1335,6 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_crossfade_pause_fade_duration_title">一時停止および再開時のフェード時間</string>
   <string name="morphe_music_crossfade_resume_fade_title">再開時にフェードイン</string>
   <string name="morphe_music_crossfade_seek_duration_title">シーク時のクロスフェード時間</string>
-  <string name="morphe_music_crossfade_setup_dialog_message">"クロスフェードでは2曲を同時に再生しますが、現在のストリーミングでは不可能です。そのため、「TV Simply」クライアントで「ビデオストリームを偽装」をオンにする必要があります。
-
-クロスフェードをオンにすると、これらの設定が自動的に変更されます。設定画面を閉じるとアプリが再起動します。"</string>
-  <string name="morphe_music_crossfade_setup_dialog_confirm">オンにする</string>
-  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG ストリームスプーフィング\"がオフになります</string>
-  <string name="morphe_music_crossfade_setup_dialog_title">クロスフェードの設定</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">クロスフェードには「Spoof video streams」パッチが必要です。このパッチを含めた上で、再度アプリにパッチを適用してください</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">YouTube Music で再生</string>
@@ -1747,7 +1741,9 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_ask_music_replace_message">%sを別の曲で置き換えます</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">スペクトログラム</string>
-  <string name="morphe_music_spectrogram_summary">プレーヤーの上部バーに、曲のライブスペクトログラムを表示するボタンを追加します</string>
+  <string name="morphe_music_spectrogram_summary">プレーヤーメニューにスペクトログラムを追加します。曲のライブスペクトログラムを表示します</string>
+  <string name="morphe_music_spectrogram_top_bar_button_title">上部バーのスペクトログラムボタン</string>
+  <string name="morphe_music_spectrogram_top_bar_button_summary">スペクトログラムをプレーヤーメニューからプレーヤーの上部バーに移動します</string>
   <string name="morphe_music_spectrogram_settings">設定</string>
   <string name="morphe_music_spectrogram_now">現在の再生位置</string>
   <string name="morphe_music_spectrogram_waiting">曲を再生するとここに表示されます</string>

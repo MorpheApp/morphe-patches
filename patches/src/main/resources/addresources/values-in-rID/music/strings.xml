@@ -219,8 +219,6 @@ Folder ekspor: %s"</string>
   <string name="morphe_music_crossfade_screen_title">Pudar silang</string>
   <string name="morphe_music_crossfade_screen_summary">Padukan trek satu sama lain dengan mulus</string>
   <string name="morphe_music_crossfade_enabled_title">Aktifkan pudar silang</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">Untuk menggunakan crossfade, ubah \'Klien bawaan\' pada \'Palsukan aliran video\' menjadi \'TV Simply\' atau \'visionOS\'</string>
   <string name="morphe_music_crossfade_curve_title">Kurva pemudaran</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">Daya yang sama</string>
   <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">Genggaman yang halus</string>
@@ -243,9 +241,6 @@ Folder ekspor: %s"</string>
   <string name="morphe_music_crossfade_paused_toast">Pudar silang dijeda untuk sesi ini</string>
   <string name="morphe_music_crossfade_resumed_toast">Pudar silang dilanjutkan</string>
   <string name="morphe_music_crossfade_video_mode_disabled_toast">Mode video tidak tersedia saat pudar silang diaktifkan</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_visionos_toast">Crossfade tidak berfungsi dengan \'visionOS\'. Ubah \'Klien default\' \'Spoof video streams\' menjadi \'TV Simply\'</string>
-  <string name="morphe_music_crossfade_spoof_client_toast">Crossfade tidak berfungsi dengan klien spoof stream ini</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">Crossfade nonaktif saat casting</string>
   <string name="morphe_music_crossfade_about_how_title">Cara kerjanya</string>
   <string name="morphe_music_crossfade_about_how_summary">"Crossfade menumpangkan akhir satu lagu dengan awal lagu berikutnya, menggunakan durasi dan kurva Anda
@@ -1061,10 +1056,13 @@ Cookie yang diperlukan: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1P
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Hanya menyoroti kata yang aktif dan meredupkan kembali kata-kata sebelumnya</string>
   <string name="morphe_music_lyrics_scroll_animation_title">Animasi gulir</string>
-  <string name="morphe_music_lyrics_scroll_animation_summary">Pegas menggerakkan setiap baris sedikit setelah baris di atasnya. Santai lebih lambat dan membuat baris yang tidak aktif tetap berukuran penuh. Sederhana menghemat baterai pada perangkat yang lebih lambat</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">Sederhana</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Pegas</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Santai</string>
+  <string name="morphe_music_lyrics_scroll_animation_style_label">Gaya animasi</string>
+  <string name="morphe_music_lyrics_scroll_animation_simple_desc">Menggerakkan semua baris bersamaan dengan gulir langsung, menghemat baterai di perangkat yang lebih lambat</string>
+  <string name="morphe_music_lyrics_scroll_animation_spring_desc">Menggerakkan setiap baris sedikit setelah baris di atasnya dengan kurva pegas yang halus</string>
+  <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Menggulir lebih lambat dengan gelombang lembut dan membiarkan baris yang tidak aktif tetap berukuran penuh</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Buramkan baris tidak aktif</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">Memburamkan setiap baris yang tidak sedang dinyanyikan secara halus, semakin jauh semakin buram (Android 12 dan yang lebih baru). Sebelum Android 12, baris tidak aktif tetap tajam</string>
   <string name="morphe_music_lyrics_gap_dots_title">Tampilkan titik jeda instrumental</string>
@@ -1075,6 +1073,8 @@ Cookie yang diperlukan: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1P
   <string name="morphe_music_lyrics_line_scale_summary">Menggambar setiap baris yang tidak sedang dinyanyikan sedikit lebih kecil, di atas efek meredupkannya</string>
   <string name="morphe_music_lyrics_split_background_title">Tampilkan vokal latar belakang secara terpisah</string>
   <string name="morphe_music_lyrics_split_background_summary">Memisahkan vokal latar belakang dan harmoni dari garis utama. Memindahkan vokal latar belakang yang ditulis dalam kurung, seperti \"(Oh) aku menginginkanmu\", keluar dari garis yang dinyanyikan ke dalam garis redup tersendiri</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_title">Pertahankan tanda kurung pada vokal latar</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_summary">Mempertahankan tanda kurung seperti \"(Oh)\" di sekitar vokal latar, termasuk terjemahan dan romanisasinya</string>
   <string name="morphe_music_lyrics_hidden_lines_title">Sembunyikan baris lirik</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_none">Nonaktif</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_played">Baris yang diputar</string>
@@ -1100,14 +1100,7 @@ Cookie yang diperlukan: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1P
   <string name="morphe_music_lyrics_appearance_separate_title">Panel dan layar penuh terpisah</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Gunakan gaya latar belakang yang berbeda untuk panel lirik dan layar penuh</string>
   <string name="morphe_music_lyrics_text_color_separate_summary">Gunakan ukuran dan warna teks yang berbeda untuk panel lirik dan layar penuh</string>
-  <string name="morphe_music_lyrics_surface_panel">Panel</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Layar penuh</string>
-  <string name="morphe_music_lyrics_surface_pair_summary">Panel: %1$s · Layar penuh: %2$s</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both_short">Keduanya</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Dinamis (Berdinamika)</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dinamis (Statis)</string>
-  <string name="morphe_music_lyrics_panel_bg_off">Mati (Bawaan aplikasi)</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both">Layar penuh &amp; panel</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Warna teks</string>
   <string name="morphe_music_lyrics_text_color_auto">Warna album</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Amber</string>
@@ -1117,6 +1110,10 @@ Cookie yang diperlukan: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1P
   <string name="morphe_music_lyrics_text_color_preset_5">Lavender</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Putih hangat</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Hitam</string>
+  <string name="morphe_music_lyrics_bg_color_preset_1">Ungu tua</string>
+  <string name="morphe_music_lyrics_bg_color_preset_2">Merah anggur</string>
+  <string name="morphe_music_lyrics_bg_color_preset_3">Hijau toska tua</string>
+  <string name="morphe_music_lyrics_bg_color_preset_6">Putih</string>
   <string name="morphe_music_lyrics_duet_palette">Edit warna duet</string>
   <string name="morphe_music_lyrics_duet_palette_flash">Bedakan warna vokal</string>
   <string name="morphe_music_lyrics_duet_colors_title">Warna vokal duet</string>
@@ -1238,7 +1235,12 @@ Ketuk dua kali di bawah untuk merekam segmen SponsorBlock"</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Terapkan penyelarasan</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Permintaan transkripsi QuickLRC</string>
   <string name="morphe_music_lyrics_none_available">Tidak ada lirik yang tersedia</string>
+  <string name="morphe_music_lyrics_none_available_subtitle">Tekan lama segarkan di bawah untuk mencari atau mengimpor lirik</string>
   <string name="morphe_music_lyrics_instrumental">Instrumental</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_1">Biarkan mengalir dan nikmati musiknya</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_2">Tidak ada vokal di sini, hanya musik</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_3">Duduk santai dan biarkan melodinya mengalun</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_4">Musik murni, tanpa perlu kata-kata</string>
   <string name="morphe_music_lyrics_show_instrumental_title">Tampilkan Instrumental</string>
   <string name="morphe_music_lyrics_show_instrumental_summary">Menampilkan \"Instrumental\" pada halaman lirik untuk trek instrumental, bukan lirik</string>
   <string name="morphe_music_lyrics_transcribe_working">Mentranskripsi</string>
@@ -1332,14 +1334,6 @@ Lirik berasal dari layanan pihak ketiga yang tidak berafiliasi, disponsori, atau
   <string name="morphe_music_crossfade_pause_fade_duration_title">Durasi fade jeda dan lanjut</string>
   <string name="morphe_music_crossfade_resume_fade_title">Pudar masuk saat dilanjutkan</string>
   <string name="morphe_music_crossfade_seek_duration_title">Durasi pudar silang geser</string>
-  <string name="morphe_music_crossfade_setup_dialog_message">"Pudar silang memutar dua lagu sekaligus, yang tidak dapat dilakukan oleh streaming saat ini. Ini membutuhkan 'Spoof video streams' diaktifkan dengan klien 'TV Simply'.
-
-Mengaktifkan pudar silang akan mengubah pengaturan ini untuk Anda. Aplikasi akan dimulai ulang saat Anda keluar dari pengaturan."</string>
-  <string name="morphe_music_crossfade_setup_dialog_confirm">Aktifkan</string>
-  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_music_crossfade_setup_dialog_microg">\'Morphe MicroG stream spoofing\' akan dinonaktifkan</string>
-  <string name="morphe_music_crossfade_setup_dialog_title">Atur pudar silang</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade memerlukan patch \'Spoof video streams\'. Patch aplikasi lagi dengan menyertakannya</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Putar di YouTube Music</string>
@@ -1746,7 +1740,9 @@ Penyimpanan
   <string name="morphe_music_ask_music_replace_message">Ganti %s dengan lagu lain</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">Spektrogram</string>
-  <string name="morphe_music_spectrogram_summary">Menambahkan tombol di bilah atas pemutar untuk menampilkan spektrogram lagu secara langsung</string>
+  <string name="morphe_music_spectrogram_summary">Menambahkan Spektrogram ke menu pemutar, yang menampilkan spektrogram langsung dari lagu</string>
+  <string name="morphe_music_spectrogram_top_bar_button_title">Tombol spektrogram di bilah atas</string>
+  <string name="morphe_music_spectrogram_top_bar_button_summary">Memindahkan Spektrogram dari menu pemutar ke bilah atas pemutar</string>
   <string name="morphe_music_spectrogram_settings">Setelan</string>
   <string name="morphe_music_spectrogram_now">sekarang</string>
   <string name="morphe_music_spectrogram_waiting">Putar lagu untuk melihatnya di sini</string>

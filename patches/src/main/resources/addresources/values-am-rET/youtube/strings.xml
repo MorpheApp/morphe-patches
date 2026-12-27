@@ -111,6 +111,8 @@ Second \"item\" text"</string>
   <string name="morphe_copy_comments_title">አስተያየቶችን ቅዳ</string>
   <string name="morphe_copy_comments_summary">አንድን አስተያየት ለመቅዳት ተጭነው ይያዙ</string>
   <string name="morphe_copy_comments_success">አስተያየቱ ወደ ክሊፕቦርድ ተቀድቷል</string>
+  <string name="morphe_copy_post_text_title">የልጥፍ ጽሑፍን ቅዳ</string>
+  <string name="morphe_copy_post_text_summary">ሙሉ ጽሑፉን ለመቅዳት ልጥፉን ነክተው ይያዙ፣ ከፊሉን ከመምረጥ ይልቅ</string>
   <string name="morphe_copy_select_text_title">የመግለጫዎችን እና የፖስቶችን ጽሑፍ ይምረጡ</string>
   <string name="morphe_copy_select_text_summary">የማንኛውንም ክፍል ለመምረጥ እና ኮፒ ለማድረግ የቪዲዮ መግለጫን ወይም ፖስትን ተጭነው ይያዙ</string>
   <string name="morphe_copy_select_text_copy_all">ሁሉንም ቅዳ</string>
@@ -289,6 +291,41 @@ Second \"item\" text"</string>
   <string name="morphe_keyboard_shortcuts_show_list_summary">Control ብቻውን ሲጫን መተግበሪያው የራሱን የአቋራጭ ዝርዝር ይከፍታል። ይህ እንዳይሆን ለማቆም ይህንን ያጥፉ። Control አሁንም እንደ አቋራጭ አካል ሆኖ ይሰራል</string>
   <string name="morphe_keyboard_shortcuts_hide_controls_title">የተጫዋቹን ቁጥጥሮች ተደብቀው እንዲቆዩ አድርግ</string>
   <string name="morphe_keyboard_shortcuts_hide_controls_summary">ከቁልፎቹ ይልቅ ወደ ቁልፍ ሰሌዳው ስለሚሄዱ፣ አንድ አቋራጭ መንገድ ሲያቆም ወይም ሲያሻሽል የተጫዋቹ ቁጥጥሮች እንዳይታዩ ያደርጋል</string>
+  <!-- interaction.livecalendar.liveStreamCalendarPatch -->
+  <string name="morphe_live_stream_calendar_title">የቀጥታ ስርጭቶችን ወደ ቀን መቁጠሪያ ጨምር</string>
+  <!-- 'Notify me' should be translated using the same localized wording YouTube displays for the button of an upcoming live stream. -->
+  <string name="morphe_live_stream_calendar_summary">በሚመጣ የቀጥታ ስርጭት ላይ \'አሳውቀኝ\' የሚለውን ሲነኩ ወደ የቀን መቁጠሪያዎ ለመጨመር ያቀርባል፤ አስታዋሹን ሲያጠፉ ደግሞ ለማስወገድ ያቀርባል</string>
+  <string name="morphe_live_stream_calendar_access_allow">ፍቀድ</string>
+  <string name="morphe_live_stream_calendar_access_first">መጀመሪያ የቀን መቁጠሪያ መዳረሻን ፍቀድ</string>
+  <string name="morphe_live_stream_calendar_access_message">ከዚያ ቀን መቁጠሪያውን ትመርጣለህ</string>
+  <string name="morphe_live_stream_calendar_access_settings">ፈቃዶችን ክፈት፣ ከዚያ የቀን መቁጠሪያን ፍቀድ</string>
+  <string name="morphe_live_stream_calendar_access_title">የቀን መቁጠሪያ መዳረሻ ያስፈልጋል</string>
+  <string name="morphe_live_stream_calendar_add">አክል</string>
+  <string name="morphe_live_stream_calendar_add_duplicate">ተመሳሳይ ጨምር</string>
+  <string name="morphe_live_stream_calendar_add_title">ወደ ቀን መቁጠሪያ ጨምር</string>
+  <string name="morphe_live_stream_calendar_added">ወደ %s ታክሏል</string>
+  <string name="morphe_live_stream_calendar_already_added">ቀድሞውኑ ታክሏል</string>
+  <string name="morphe_live_stream_calendar_another_message">ይህ ስርጭት ቀድሞውኑ በ%s ውስጥ አለ</string>
+  <string name="morphe_live_stream_calendar_another_title">ወደ ሌላ የቀን መቁጠሪያ ይጨመር?</string>
+  <string name="morphe_live_stream_calendar_change">ቀይር</string>
+  <string name="morphe_live_stream_calendar_choose_title">የቀን መቁጠሪያ ምረጥ</string>
+  <string name="morphe_live_stream_calendar_duplicate_message">ይህን ስርጭት እንደገና ማከል ተመሳሳይ ክስተት ይፈጥራል</string>
+  <string name="morphe_live_stream_calendar_duplicate_title">ቀድሞውኑ በዚህ የቀን መቁጠሪያ ውስጥ አለ</string>
+  <string name="morphe_live_stream_calendar_edited_message">ይህ ክስተት ከ YouTube ከታከለ በኋላ ተስተካክሏል። አሁንም እንደሚያስፈልግህ አረጋግጥ</string>
+  <string name="morphe_live_stream_calendar_failed">የቀን መቁጠሪያውን መቀየር አልተቻለም</string>
+  <string name="morphe_live_stream_calendar_linked_message">ይህ ክስተት ወደ ስርጭቱ ያገናኛል፣ ነገር ግን እራስህ የፈጠርከው ሊሆን ይችላል። ከማስወገድህ በፊት አረጋግጥ</string>
+  <string name="morphe_live_stream_calendar_no_calendar">የሚጨመርበት የቀን መቁጠሪያ አልተገኘም</string>
+  <string name="morphe_live_stream_calendar_no_start_time">ስርጭቱ መቼ እንደሚጀምር ማግኘት አልተቻለም</string>
+  <string name="morphe_live_stream_calendar_open_app">የቀን መቁጠሪያ መተግበሪያን ክፈት</string>
+  <string name="morphe_live_stream_calendar_original_time">የመጀመሪያ ሰዓት</string>
+  <string name="morphe_live_stream_calendar_original_title">የመጀመሪያ ርዕስ</string>
+  <string name="morphe_live_stream_calendar_remove">አስወግድ</string>
+  <string name="morphe_live_stream_calendar_remove_another_title">ሌላውንም ይወገድ?</string>
+  <string name="morphe_live_stream_calendar_remove_title">ከቀን መቁጠሪያ አስወግድ</string>
+  <string name="morphe_live_stream_calendar_remove_unsure_title">ይህን ክስተት ይወገድ?</string>
+  <string name="morphe_live_stream_calendar_removed">ከቀን መቁጠሪያ ተወግዷል</string>
+  <string name="morphe_live_stream_calendar_stream_time">የስርጭት ሰዓት</string>
+  <string name="morphe_live_stream_calendar_stream_title">የስርጭት ርዕስ</string>
   <!-- interaction.loop.loopCountPatch -->
   <string name="morphe_loop_count_screen_title">የዙር ብዛት</string>
   <string name="morphe_loop_count_screen_summary">ቀጣዩ ቪዲዮ ከመጀመሩ በፊት አንድ ቪዲዮ ስንት ጊዜ እንዲደጋገም እንደሚፈልጉ ይምረጡ</string>
@@ -459,7 +496,14 @@ Second \"item\" text"</string>
   <string name="morphe_save_to_playlist_search_hint">የዘፈን ዝርዝሮችን ፈልግ</string>
   <!-- interaction.postimages.openPostImagesFullscreenPatch -->
   <string name="morphe_open_post_images_fullscreen_title">የፖስት ምስሎችን በሙሉ ስክሪን ክፈት</string>
-  <string name="morphe_open_post_images_fullscreen_summary">የፖስት ምስልን መጫን ከፖስቶቹ ፊድ ይልቅ በሙሉ ስክሪን ይከፍተዋል</string>
+  <string name="morphe_open_post_images_fullscreen_summary">የልጥፍ ምስል መንካት ከልጥፎች ምግብ ወይም ማህበረሰቡ ይልቅ በሙሉ ማያ ይከፍተዋል</string>
+  <string name="morphe_open_post_images_fullscreen_failed">ምስሉን መጫን አልተቻለም</string>
+  <string name="morphe_show_full_feed_post_text_title">የማህበረሰብ መደርደሪያ ልጥፎችን ሙሉ ጽሑፍ አሳይ</string>
+  <string name="morphe_show_full_feed_post_text_summary">በምግቡ የማህበረሰብ መደርደሪያዎች ውስጥ ያሉ የልጥፎች ጽሑፍ አይቋረጥም</string>
+  <string name="morphe_expand_feed_post_text_title">የማህበረሰብ መደርደሪያ ልጥፎች ጽሑፍን አስፋ</string>
+  <string name="morphe_expand_feed_post_text_summary">በማህበረሰብ መደርደሪያ ውስጥ የተቆረጠ የልጥፍ ጽሑፍ መንካት ማህበረሰቡን ከመክፈት ይልቅ ያሰፋዋል ወይም ይሰበስበዋል</string>
+  <string name="morphe_disable_post_card_community_navigation_title">የማህበረሰብ መደርደሪያ ልጥፎችን መንካት አሰናክል</string>
+  <string name="morphe_disable_post_card_community_navigation_summary">በማህበረሰብ መደርደሪያ ውስጥ ልጥፍ መንካት ማህበረሰቡን አይከፍትም። ለመክፈት የመደርደሪያውን ርዕስ ነክተው</string>
   <!-- interaction.postimages.postImageDownloadPatch -->
   <string name="morphe_post_image_download_title">የፖስት ምስሎችን አውርድ</string>
   <string name="morphe_post_image_download_summary">ምስሎች ወይም GIFs ላሏቸው ፖስቶች ከShare ቁልፍ ጎን የማውረጃ ቁልፍ ይታያል፣ እንዲሁም በሜኑ ውስጥ የማውረጃ ንጥል ይጨመራል</string>
@@ -802,7 +846,7 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">በተጫዋቹ የላይኛው ክፍል ላይ ያሉትን የአካ controllo አዝራሮች ዳራ ያሳያል፣ በዚህም ብሩህ በሆነ ቪዲዮ ላይ በግልጽ እንዲታዩ ያደርጋቸዋል</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">የ verre ተጫዋች መቆጣጠሪያዎች ዳራ</string>
-  <string name="morphe_glass_player_control_buttons_summary">የተጫዋች መቆጣጠሪያ ቁልፎችን፣ የቪዲዮ ጊዜን፣ የሙሉ ስክሪን ፈጣን ተግባራትን፣ የSponsorBlock ማለፊያ ቁልፎችን እና የስዊፕ መቆጣጠሪያዎች ኦቨርሌን እንደ በረዶ ብርጭቆ ያደርጋል። Android 12 ወይም ከዚያ በላይ ያስፈልጋል</string>
+  <string name="morphe_glass_player_control_buttons_summary">የማጫወቻ መቆጣጠሪያ አዝራሮችን፣ የቪዲዮ ጊዜን፣ የሙሉ ማያ ፈጣን እርምጃዎችን፣ የSponsorBlock መዝለያ አዝራሮችን፣ የማንሸራተቻ መቆጣጠሪያ ተደራቢውን እና በማፈላለግ ጊዜ የሚታየውን የሙቀት ካርታ እንደ ቀዘቀዘ መስታወት ይሳላል። Android 12 ወይም ከዚያ በኋላ ያስፈልጋል</string>
   <string name="morphe_glass_player_control_buttons_edge_title">የ verre ተጫዋች ቁጥጥሮች ጠርዝ</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">በተጫዋች ቁጥጥሮች verre ዙሪያ የብርሃን ጠርዝን ይስላል</string>
   <string name="morphe_glass_player_control_buttons_tint_title">የ verre ተጫዋች መቆጣጠሪያዎች ቀለም</string>
@@ -1354,6 +1398,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_account_menu_liked_videos_title">\'የተወደዱ ቪዲዮዎችን\' ደብቅ</string>
   <string name="morphe_hide_account_menu_privacy_tos_footer_title">የ\'የግላዊነት ፖሊሲ\' \'የአገልግሎት ውሎች\' Footer ደብቅ</string>
   <string name="morphe_hide_account_menu_watch_later_title">\'በኋላ ይመልከቱ\'ን ደብቅ</string>
+  <string name="morphe_hide_account_menu_your_videos_title">\'የእርስዎ ቪዲዮዎች\'ን ደብቅ</string>
   <string name="morphe_hide_album_cards_title">የአልበም ካርዶችን ደብቅ</string>
   <string name="morphe_hide_album_cards_summary">ከአርቲስቱ መግለጫ በታች ያሉትን የአልበም ካርዶች ይደብቃል</string>
   <string name="morphe_hide_artist_cards_title">የአርቲስት ካርዶችን ደብቅ</string>
@@ -1637,11 +1682,12 @@ Second \"item\" text"</string>
   <string name="morphe_unwatched_videos_subscriptions_title">ደንበኝነት ምዝገባዎች</string>
   <string name="morphe_unwatched_videos_search_title">የፍለጋ ውጤቶች</string>
   <string name="morphe_unwatched_videos_channels_title">የቻናል ገጾች</string>
+  <string name="morphe_unwatched_videos_related_title">ተዛማጅ ቪዲዮዎች</string>
   <string name="morphe_unwatched_videos_about_category_title">ስለ ያልታዩ ቪዲዮዎች</string>
-  <string name="morphe_unwatched_videos_about_summary">"ቪዲዮዎች በታምኔላቸው የዕይታ ሂደት ባር አማካኝነት ይደበቃሉ
-የዕይታ ሂደት ባር የሌላቸው ቪዲዮዎች ሁልጊዜ ይታያሉ። Shorts፣ የቪዲዮ ዝርዝሮች እና ቅልቅሎች በፍጹም አይደበቁም
-የተመረጡት ስክሪኖች ተጣርተው የቀረቡ ሲሆኑ የቱልባር መቀያየሪያውን ያሳያሉ
-የቱልባር መቀያየሪያው ገጹን እንደገና ይጭነዋል። እዚህ ማጣሪያውን ከቀየሩ በኋላ፣ እንደገና ለማጣራት ገጹን አድሱ ወይም እንደገና ክፈቱት"</string>
+  <string name="morphe_unwatched_videos_about_summary">"ቪዲዮዎች በድንክዬያቸው የእይታ ሂደት አሞሌ ይደበቃሉ
+ያለ ሂደት አሞሌ ያሉ ቪዲዮዎች ሁልጊዜ ይታያሉ። Shorts፣ አጫዋች ዝርዝሮች እና ድብልቆች መቼም አይደበቁም
+የተመረጡት ማያ ገጾች ይጣራሉ እና የመሳሪያ አሞሌው መቀያየሪያ ያሳያሉ። ተዛማጅ ቪዲዮዎች ይጣራሉ፣ ግን መቀያየሪያ የላቸውም
+የመሳሪያ አሞሌው መቀያየሪያ ገጹን ዳግም ይጭናል። እዚህ ማጣሪያውን ከቀየሩ በኋላ እንደገና ለማጣራት ገጹን ያድሱ ወይም እንደገና ይክፈቱ"</string>
   <string name="morphe_unwatched_videos_show_all">ሁሉንም ቪዲዮዎች አሳይ</string>
   <string name="morphe_unwatched_videos_chip">ያልታዩ</string>
   <string name="morphe_unwatched_videos_show_unwatched">ያልታዩ ቪዲዮዎችን አሳይ</string>
@@ -1825,40 +1871,25 @@ Second \"item\" text"</string>
   <string name="morphe_hide_timestamp_title">የቪዲዮ የጊዜ ምልክትን ደብቅ</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">ፈሳሽ መስታወት</string>
-  <string name="morphe_liquid_glass_settings_summary">የመስታወት አሰሳ አሞሌውን፣ ትንሹን ማጫወቻ፣ ሜኑዎችን፣ የጥሬ ምስል ምልክቶችን፣ እንዲሁም የማጫወቻ እና የትንሹ ማጫወቻ ቁልፎችን እንደ ፈሳሽ መስታወት ይስላል</string>
+  <string name="morphe_liquid_glass_settings_summary">የመስታወት አሰሳ አሞሌን፣ የተቀነሰ ማጫወቻን፣ ምናሌዎችን፣ የድንክዬ ምልክቶችን፣ ስናክባርን፣ እና የማጫወቻ እና የተቀነሰ ማጫወቻ አዝራሮችን እንደ ፈሳሽ መስታወት ይሳላል</string>
   <string name="morphe_liquid_glass_badges_summary">በመስታወት ናሙና ምስል ምልክቶች ላይ ፈሳሽ መስታወትን ይተገብራል</string>
   <string name="morphe_liquid_glass_badges_title">የናሙና ምስል ምልክቶች</string>
   <string name="morphe_liquid_glass_menus_summary">በመስታወት ሉሆች፣ ሜኑዎች እና ፖፕ-አፖች ላይ ፈሳሽ መስታወትን ይተገብራል</string>
   <string name="morphe_liquid_glass_menus_title">ሜኑዎች እና ፖፕአፖች</string>
   <string name="morphe_liquid_glass_miniplayer_summary">ለሚኒሚሊስት የብርጭቆ ሚኒ-ፕሌየር የፈሳሽ ብርጭቆ ይተግብራል</string>
-  <string name="morphe_liquid_glass_miniplayer_title">ሚኒ-ፕሌየር</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">ለብርጭቆ የናቪጌሽን ባር የፈሳሽ ብርጭቆ ይተግብራል</string>
-  <string name="morphe_liquid_glass_navigation_bar_title">የናቪጌሽን ባር</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">የመስተዋት ተጫዋች መቆጣጠሪያዎች በርተው ከሆነ በመስተዋት ተጫዋች መቆጣጠሪያዎች እና በትንሹ ተጫዋች ቁልፎች ላይ ፈሳሽ መስተዋትን ይተግብራል</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">የመስታወት ማጫወቻ መቆጣጠሪያዎች ከበሩ፣ በማፈላለግ ጊዜ ለሚታየው የሙቀት ካርታ እና ለተቀነሰ ማጫወቻ አዝራሮች ፈሳሽ መስታወት ይተገብራል</string>
   <string name="morphe_liquid_glass_player_buttons_title">የማጫወቻ እና የትንሹ ማጫወቻ ቁልፎች</string>
-  <string name="morphe_liquid_glass_settings_summary_none">በሥራ ላይ ነው፣ ነገር ግን የትም አልተተገበረም</string>
-  <string name="morphe_liquid_glass_settings_summary_off">ጠፍቷል</string>
-  <string name="morphe_liquid_glass_settings_summary_on">በሥራ ላይ ነው: %s</string>
+  <string name="morphe_liquid_glass_snackbar_summary">ለመስታወት ስናክባር ፈሳሽ መስታወት ይተገብራል</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">የፍለጋ ቁልፍን በራሱ የብርጭቆ ክበብ ውስጥ ያሳያል</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">የተለየ የፍለጋ ቁልፍ</string>
   <string name="morphe_liquid_glass_studio_enabled_summary">የፈሳሽ ብርጭቆ ውጤትን በሁሉም ቦታ ያበራዋል ወይም ያጠፋዋል</string>
-  <string name="morphe_liquid_glass_studio_hint">ቅድመእይታውን ይሳቡ ወይም ታቦቹን ይጫኑ</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">በተነሳ የብርጭቆ ሌንስ ታቦቹን ተጭነው ይሳቡ</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">ታቦቹን ተጭነው ያንሸራርቡ</string>
-  <string name="morphe_liquid_glass_studio_note">ፈሳሽ መስተዋት በመስተዋት የነቪጌሽን ባር፣ በመስተዋት ትንሹ ተጫዋች፣ በመስተዋት ሜኑዎች፣ በመስተዋት አነስተኛ ምስል ምልክቶች እና በመስተዋት ተጫዋች መቆጣጠሪያዎች ላይ ይሳላል። እነዚህን በየራሳቸው ቅንብሮች ውስጥ ያብሩ። የትንሹ ተጫዋች ቁልፎች የመስተዋት ተጫዋች መቆጣጠሪያዎችን ቅንብሮች ይጠቀማሉ</string>
-  <string name="morphe_liquid_glass_studio_preview_dark">ጥቁር</string>
-  <string name="morphe_liquid_glass_studio_preview_light">ነጭ</string>
-  <string name="morphe_liquid_glass_studio_preview_move">አንቀሳቅስ</string>
-  <string name="morphe_liquid_glass_studio_preview_pause">አቁም</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_home">መነሻ</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
   <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">የደንበኝነት ምዝገባዎች</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_you">እርስዎ</string>
-  <string name="morphe_liquid_glass_studio_section_navigation_bar">የናቪጌሽን ባር</string>
   <string name="morphe_liquid_glass_studio_section_where">የት ጥቅም ላይ እንደሚውል</string>
   <string name="morphe_liquid_glass_studio_tint_summary">አይኮኖች እና ጽሁፎች በብሩህ ይዘቶች ላይ በቀላሉ እንዲነበቡ ለስላሳ ንብርብር ይጨምራል</string>
   <string name="morphe_liquid_glass_studio_tint_title">ቲንት</string>
-  <string name="morphe_liquid_glass_studio_title">ሊኩዊድ ግላስ</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">የቀጥታ የውይይት ትርጉም</string>
   <string name="morphe_live_chat_translate_screen_summary">የቀጥታ የውይይት እና የቀጥታ የውይይት መልሶ ማጫወቻ መልዕክቶችን ተርጉም</string>
@@ -2115,14 +2146,13 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_icon_style_title">የShorts አይኮን ስታይል</string>
   <string name="morphe_shorts_like_photo_title">የShorts ተወዳጅ ልብ</string>
   <string name="morphe_shorts_like_photo_summary">በ Shorts ላይ የተወደደውን የልብ ምልክት ለመሙላት PNG ወይም ፎቶ ይምረጡ</string>
+  <string name="morphe_shorts_like_photo_heart_shape_summary">ፎቶውን ወደ ልብ ቅርጽ ይቆርጣል። የመጀመሪያውን PNG ለማሳየት ያጥፉ</string>
   <string name="morphe_shorts_like_photo_studio_big_heart_summary">Short በሁለት ጊዜ ሲነካ የሚታየውን ትልቅ የልብ ምልክትም ይሞላል</string>
   <string name="morphe_shorts_like_photo_studio_big_heart_title">ትልቁን የልብ ምልክትም ይሙሉት</string>
   <string name="morphe_shorts_like_photo_studio_change">ፎቶ ይቀይሩ</string>
   <string name="morphe_shorts_like_photo_studio_enabled_summary">የተወደደውን የልብ ምልክት በ Shorts ላይ ብቻ ይቀይራል</string>
   <string name="morphe_shorts_like_photo_studio_enabled_title">በShorts ላይ አሳይ</string>
   <string name="morphe_shorts_like_photo_studio_heart_fill">የልብ ምልክቱን ሙሉ አድርግ</string>
-  <string name="morphe_shorts_like_photo_studio_hint">ለመሞከር የልብ ምልክቱን ይጫኑ</string>
-  <string name="morphe_shorts_like_photo_studio_original">ኦሪጅናል PNG</string>
   <string name="morphe_shorts_like_photo_studio_pick">ፎቶ ወይም PNG ይምረጡ</string>
   <string name="morphe_shorts_like_photo_studio_preview_liked_custom">በፎቶው ተወድዷል። ለማስወገድ ይጫኑ</string>
   <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">ተወዷል። ከታች ፎቶ ይምረጡ</string>
@@ -2130,15 +2160,8 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_like_photo_studio_preview_unliked">አልተወደደም። ለመውደድ ይጫኑ</string>
   <string name="morphe_shorts_like_photo_studio_rim_summary">በልብ ቅርጽ ውስጥ ባሉ ፎቶዎች ዙሪያ ቀጭን የጠርዙ መስመር ይጨምራል</string>
   <string name="morphe_shorts_like_photo_studio_rim_title">ቀጭን ነጭ ጠርዝ</string>
-  <string name="morphe_shorts_like_photo_studio_section_options">አማራጮች</string>
-  <string name="morphe_shorts_like_photo_studio_section_shape">የቅርጽ ሙላላ</string>
   <string name="morphe_shorts_like_photo_studio_size_summary">ትልቅ ፎቶ ቀይ ጠርዞችን ሙሉ በሙሉ ይሸፍናል</string>
   <string name="morphe_shorts_like_photo_studio_size_title">የፎቶ መጠን</string>
-  <string name="morphe_shorts_like_photo_studio_title">የShorts ተወዳጅ የልብ ምልክት</string>
-  <string name="morphe_shorts_like_photo_summary_heart_fill">ልብን መሙላት በShorts ላይ ብቻ</string>
-  <string name="morphe_shorts_like_photo_summary_no_photo">በShorts ላይ የተወዳጀውን የልብ ምልክት ለመሙላት PNG ወይም ፎቶ ይምረጡ</string>
-  <string name="morphe_shorts_like_photo_summary_off">ጠፍቷል። ፎቶ ተቀምጧል</string>
-  <string name="morphe_shorts_like_photo_summary_original">ኦሪጅናል PNG፣ በ Shorts ላይ ብቻ</string>
   <string name="morphe_shorts_like_photo_toast_invalid">ያ ምስል መጫን አልተቻለም</string>
   <string name="morphe_shorts_like_photo_toast_updated">የ Shorts የተወደደ ልብ ተዘምኗል</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
@@ -2155,19 +2178,14 @@ Second \"item\" text"</string>
   <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <string name="morphe_shorts_seekbar_position_title">የShorts ፍለጋ አሞሌ</string>
   <string name="morphe_shorts_seekbar_position_summary">የShorts ማጫወቻውን ፍለጋ አሞሌ ያንቀሳቅሱ እና የጎን ህዳጎቹን ይቀይሩ</string>
-  <string name="morphe_shorts_seekbar_position_summary_default">መደበኛ ቦታ</string>
-  <string name="morphe_shorts_seekbar_position_summary_height">ቁመት %s%%</string>
   <string name="morphe_shorts_seekbar_studio_height_summary">የፍለጋ አሞሌውን ከታች (0%) ወደ ላይ (100%) ያንቀሳቅሱ</string>
   <string name="morphe_shorts_seekbar_studio_height_title">ቁመት</string>
-  <string name="morphe_shorts_seekbar_studio_note">የመፈለጊያ አሞሌውን በዚያ ቁመት ላይ ለማስቀመጥ ከላይ ባለው ቅድመእይታ ላይ ይንኩ እና ያንሸራትቱ</string>
   <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (ወደ %2$s dp ገደማ)</string>
-  <string name="morphe_shorts_seekbar_studio_section_position">ቦታ</string>
   <string name="morphe_shorts_seekbar_studio_side_margin_summary">የመፈለጊያ አሞሌው ጫፎች ክብ ከሆኑ የስክሪን ማዕዘኖች ርቀው እንዲቆዩ ያደርጋል። 0 መደበኛውን የዳር ርቀት ይጠብቃል</string>
   <string name="morphe_shorts_seekbar_studio_side_margin_title">የጎን ክፍተት</string>
-  <string name="morphe_shorts_seekbar_studio_title">የ Shorts ፍለጋ አሞሌ</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">ስናክባር</string>
-  <string name="morphe_snackbar_screen_summary">ስናክባሮችን ደብቁ ወይም ቀለማቸውን እና ቅርጻቸውን ቀይሩ</string>
+  <string name="morphe_snackbar_screen_summary">ስናክባሮችን ደብቅ፣ እንደ መስታወት ሳላቸው፣ ወይም ቀለማቸውን እና ቅርጻቸውን ቀይር</string>
   <string name="morphe_custom_snackbar_color_dark_title">የጨለማ ጭብጥ የጀርባ ቀለም</string>
   <string name="morphe_custom_snackbar_color_dark_summary">በጨለማ ጭብጥ ውስጥ የስናክባሮች የጀርባ ቀለም። ጽሁፉ ለማንበብ ይበልጥ ቀላል የሆነው ጥቁር ወይም ነጭ ይሆናል</string>
   <string name="morphe_custom_snackbar_color_light_title">የብርሃን ጭብጥ የጀርባ ቀለም</string>
@@ -2177,6 +2195,8 @@ Second \"item\" text"</string>
   <string name="morphe_custom_snackbar_stroke_color_summary">በስናክባሮች ዙሪያ ያለ የድንበር ቀለም። ግልጽ ቀለም ምንም ዓይነት ድንበር እንደሌለ ያሳያል</string>
   <string name="morphe_custom_snackbar_theme_title">ብጁ ስናክባር</string>
   <string name="morphe_custom_snackbar_theme_summary">ስናክባሮች ከተቃራኒው ጭብጥ ቀለሞች ይልቅ ከታች ያሉትን ቀለሞች እና የጥግ ራዲየስ ይጠቀማሉ</string>
+  <string name="morphe_snackbar_glass_title">የመስታወት ስናክባር</string>
+  <string name="morphe_snackbar_glass_summary">ስናክባሮች በገጹ ላይ እንደ ቀዘቀዘ መስታወት ይሳላሉ። ብጁ ቀለሞች ጥቅም ላይ አይውሉም</string>
   <string name="morphe_hide_snackbar_title">ስናክባርን ደብቅ</string>
   <string name="morphe_hide_snackbar_ai_hint">እንደ \'በኋላ ለማየት ተቀምጧል\' ያሉ በግርጌው ብቅ የሚሉ ትናንሽ የመልእክት አሞሌዎች</string>
   <!-- layout.startpage.changeStartPagePatch -->
@@ -2235,6 +2255,9 @@ Second \"item\" text"</string>
   <!-- layout.thumbnails.bypassImageRegionRestrictionsPatch -->
   <string name="morphe_bypass_image_region_restrictions_title">የምስል የክልል ገደቦችን ዝለል</string>
   <string name="morphe_bypass_image_region_restrictions_summary">በተገደቡ አገሮች ውስጥ የሌሉ ምስሎችን ለማስተካከል የThumbnail ጥያቄዎችን ወደ አማራጭ ሰርቨር ይልካል</string>
+  <!-- layout.thumbnails.uncensorThumbnailsPatch -->
+  <string name="morphe_uncensor_thumbnails_title">ድንክዬዎችን ግለጥ</string>
+  <string name="morphe_uncensor_thumbnails_summary">YouTube እንደ ስሱ ይዘት የሚያደበዝዛቸውን ድንክዬዎች ያለ ብዥታ ያሳያል</string>
   <!-- layout.widesearchbar.wideSearchBarPatch -->
   <string name="morphe_searchbar_type_title">የፍለጋ ባር</string>
   <string name="morphe_searchbar_type_entry_disabled">ተዘግቷል</string>
@@ -2847,6 +2870,16 @@ AVC (H.264)
   <string name="morphe_shorts_playback_speed_flyout_title">የመልሶ ማጫወት ፍጥነት · %s</string>
   <string name="morphe_shorts_playback_speed_flyout_button_title">በ Shorts ሜኑ ውስጥ የመልሶ ማጫወት ፍጥነትን አሳይ</string>
   <string name="morphe_shorts_playback_speed_flyout_button_summary">ለ Shorts ማጫወቻ ሜኑ የመልሶ ማጫወት ፍጥነት ንጥልን ይጨምራል</string>
+  <!-- video.speed.shorts.shortsSpeedLockPatch -->
+  <string name="morphe_shorts_speed_lock_title">ፈጣን ለመጫወት የShort ጎኑን ተጭነው ይያዙ</string>
+  <string name="morphe_shorts_speed_lock_summary">የግራ ወይም የቀኝ ጎኑን ተጭኖ መያዝ በመነካካት እና በመያዝ ፍጥነት ያጫውታል። ያንን ፍጥነት ለማቆየት በመያዝ ላይ ሳሉ ወደ ታች ያንሸራትቱ፣ ለመደበኛ ፍጥነት እንደገና ወደ ታች ያንሸራትቱ</string>
+  <string name="morphe_shorts_speed_lock_speed_pill">%s ፍጥነት</string>
+  <string name="morphe_shorts_speed_lock_locked_pill">በ%s ፍጥነት ተቆልፏል</string>
+  <string name="morphe_shorts_speed_lock_normal_pill">ወደ መደበኛ ፍጥነት ተመለስ</string>
+  <string name="morphe_shorts_speed_lock_slide_to_lock">%s ለመቆለፍ ወደ ታች ያንሸራትቱ</string>
+  <string name="morphe_shorts_speed_lock_release_to_lock">%s ለመቆለፍ ይልቀቁ</string>
+  <string name="morphe_shorts_speed_lock_slide_for_normal">ለመደበኛ ፍጥነት ወደ ታች ያንሸራትቱ</string>
+  <string name="morphe_shorts_speed_lock_release_for_normal">ለመደበኛ ፍጥነት ይልቀቁ</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">የድምፅ ትርጉም</string>
   <string name="morphe_vot_enabled_ai_hint">የተተረጎሙን የግርጌ ጽሁፎች በTTS ድምጽ በማሰማት የውጭ ሀገር ቪዲዮዎችን ይተርጉሙ</string>
@@ -2897,6 +2930,51 @@ OpenRouter.aiን ለመክፈት እዚህ ይጫኑ"</string>
   <string name="morphe_vot_voice_gender_male">ወንድ</string>
   <string name="morphe_vot_voice_gender_male_multilingual">ባለብዙ ቋንቋ ወንድ</string>
   <string name="morphe_vot_voice_unavailable">የድምፅ %1$s ምላሽ እየሰጠ አይደለም፣ %2$s ጥቅም ላይ እየዋለ ነው</string>
+  <string name="morphe_vot_yandex_account_title">የYandex መለያ</string>
+  <string name="morphe_vot_yandex_account_sign_out_message">የYandex የቀጥታ ድምፅ መለያ ያስፈልገዋል። የመተግበሪያውን መዳረሻም ለማስወገድ የYandex መለያዎን ቅንብሮች ይክፈቱ</string>
+  <string name="morphe_vot_yandex_account_signed_in">ገብቷል</string>
+  <string name="morphe_vot_yandex_account_signed_in_name">እንደ %s ገብቷል</string>
+  <string name="morphe_vot_yandex_account_signed_out">አልገባም። የYandex የቀጥታ ድምፅ ብቻ መለያ ያስፈልገዋል</string>
+  <string name="morphe_vot_yandex_account_signed_out_toast">ከYandex ወጥቷል</string>
+  <string name="morphe_vot_yandex_almost_ready">ሊዘጋጅ ነው</string>
+  <!-- Translation provider while a Yandex voice is selected. The placeholder is the provider used until the voice is ready, such as Google Translate. -->
+  <string name="morphe_vot_yandex_and_fallback">Yandex፣ ከዚያ %s</string>
+  <string name="morphe_vot_yandex_checking">ትርጉም በመፈለግ ላይ</string>
+  <string name="morphe_vot_yandex_custom_server_title">ብጁ የYandex ፕሮክሲ ሰርቨር</string>
+  <string name="morphe_vot_yandex_custom_server_summary">vot-worker የሚያሄድ ሰርቨር አድራሻ፣ ለምሳሌ vot.example.com</string>
+  <string name="morphe_vot_yandex_downloading">የቪዲዮውን ድምፅ በማውረድ ላይ</string>
+  <string name="morphe_vot_yandex_failed_connection">Yandex አይገኝም። በአውታረ መረብዎ ውስጥ VPN ወይም በቅንብሮች ውስጥ ፕሮክሲ ሰርቨር ሊያስፈልግ ይችላል</string>
+  <string name="morphe_vot_yandex_failed_no_speech">Yandex በዚህ ቪዲዮ ውስጥ ንግግር አላገኘም</string>
+  <string name="morphe_vot_yandex_failed_private_video">የግል ቪዲዮዎች ወደ Yandex አይላኩም</string>
+  <string name="morphe_vot_yandex_failed_same_language">ይህ ቪዲዮ ቀድሞውኑ በተመረጠው ቋንቋ ነው</string>
+  <string name="morphe_vot_yandex_failed_server_address">የብጁ Yandex ፕሮክሲ ሰርቨር አድራሻ ጠፍቷል ወይም ትክክል አይደለም</string>
+  <string name="morphe_vot_yandex_failed_source_audio">ለYandex የዚህን ቪዲዮ ድምፅ ማግኘት አልተቻለም</string>
+  <string name="morphe_vot_yandex_failed_too_long">Yandex ከ4 ሰዓት በላይ ያሉ ቪዲዮዎችን አይተረጉምም</string>
+  <string name="morphe_vot_yandex_failed_translation">Yandex ይህን ቪዲዮ መተርጎም አልቻለም</string>
+  <string name="morphe_vot_yandex_intro_title">የYandex ድምጾች</string>
+  <string name="morphe_vot_yandex_intro_message">"Yandex ሁለቱንም ይተረጉማል እና ይናገራል፣ ስለዚህ የትርጉም አቅራቢው የYandex ድምፅ እስኪዘጋጅ ድረስ ብቻ ያገለግላል።
+
+Yandex የሚተረጉሙትን እያንዳንዱን ቪዲዮ ማገናኛ እና ርዕስ፣ እንዲሁም የIP አድራሻዎን ይቀበላል። ቪዲዮውን ከዚህ በፊት ማንም ካልተረጎመው፣ ድምፁ ወርዶ ወደ Yandex ይላካል። ይህ ለእያንዳንዱ የቪዲዮ ደቂቃ ወደ 0.7 MB ይጠቀማል፣ በሞባይል ዳታም ጭምር"</string>
+  <!-- Which part of a file is being sent, such as "Part 1 of 3". -->
+  <string name="morphe_vot_yandex_part">ክፍል %1$s ከ%2$s</string>
+  <string name="morphe_vot_yandex_partly_ready">መጀመሪያው ዝግጁ ነው፣ ቀሪው በመተርጎም ላይ ነው</string>
+  <string name="morphe_vot_yandex_ready">ትርጉሙ ዝግጁ ነው</string>
+  <string name="morphe_vot_yandex_remaining">ወደ %s ሰከንድ ይቀራል</string>
+  <string name="morphe_vot_yandex_server_title">የYandex ፕሮክሲ ሰርቨር</string>
+  <string name="morphe_vot_yandex_server_direct">ቀጥታ ግንኙነት</string>
+  <string name="morphe_vot_yandex_server_user_dialog_message">"Yandex በአውታረ መረብዎ ከታገደ ፕሮክሲ ሰርቨር ይረዳል። የተዘረዘሩት ሰርቨሮች በበጎ ፈቃደኞች የሚሰሩ ናቸው፣ በYandex ወይም Morphe የማይሰሩ፣ እና በማንኛውም ጊዜ መስራት ሊያቆሙ ይችላሉ።
+
+የሰርቨሩ ባለቤት IP አድራሻዎን፣ የሚተረጉሙትን ቪዲዮዎች እና ወደ Yandex የተላከውን ድምፅ ማየት ይችላል።
+
+የቀጥታ ድምፁ በቀጥታ ወይም ብጁ ሰርቨር ብቻ ነው የሚሰራው፣ ይህም የYandex መለያዎ መዳረሻንም ይቀበላል"</string>
+  <string name="morphe_vot_yandex_sign_in_again">የቀጥታ ድምፁን ለመጠቀም እንደገና ወደ Yandex ይግቡ</string>
+  <string name="morphe_vot_yandex_sign_in_failed">ወደ Yandex መግባት አልተቻለም</string>
+  <string name="morphe_vot_yandex_track_downloading">ትርጉሙን በማውረድ ላይ፡ %s%%</string>
+  <string name="morphe_vot_yandex_translating">Yandex በመተርጎም ላይ ነው</string>
+  <string name="morphe_vot_yandex_uploading">ድምፁን ወደ Yandex በመላክ ላይ</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex፣ ቀጥታ</string>
+  <string name="morphe_vot_yandex_voice_live_summary">የመጀመሪያውን ድምፅ በተቻለ መጠን በቅርበት ይመስላል። የYandex መለያ ያስፈልጋል</string>
+  <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">ሁሉንም ቅንብሮች</string>
   <string name="morphe_clear_all">ሁሉንም አጽዳ</string>

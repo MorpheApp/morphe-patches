@@ -219,8 +219,6 @@ Eksportavimo aplankas: %s"</string>
   <string name="morphe_music_crossfade_screen_title">Kryžminis išnykimas</string>
   <string name="morphe_music_crossfade_screen_summary">Sklandžiai susijungti takelius vienas su kitu</string>
   <string name="morphe_music_crossfade_enabled_title">Įjungti kryžminis išnykimo efektą</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">Norėdami naudoti sklandų perėjimą, pakeiskite „Spoof video streams“ „Default client“ į „TV Simply“ arba „visionOS“</string>
   <string name="morphe_music_crossfade_curve_title">Išnykimo kreivė</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">Lygi galia</string>
   <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">Švelnus laikymas</string>
@@ -243,9 +241,6 @@ Eksportavimo aplankas: %s"</string>
   <string name="morphe_music_crossfade_paused_toast">Kryžminis išnykimas pristabdytas šiai sesijai</string>
   <string name="morphe_music_crossfade_resumed_toast">Kryžminis išnykimas atnaujintas</string>
   <string name="morphe_music_crossfade_video_mode_disabled_toast">Vaizdo režimas neprieinamas, kai įjungtas kryžminis išnykimas</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_visionos_toast">Perėjimo efektas neveikia su „visionOS“. Pakeiskite „Spoof video streams“ „Default client“ į „TV Simply“</string>
-  <string name="morphe_music_crossfade_spoof_client_toast">Perėjimo efektas neveikia su šiuo imituojamų srautų klientu</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">Transliuojant crossfade išjungtas</string>
   <string name="morphe_music_crossfade_about_how_title">Kaip tai veikia</string>
   <string name="morphe_music_crossfade_about_how_summary">"„Crossfade“ suteina vienos dainos pabaigą su kitos pradžia, naudojant jūsų nustatytą trukmę ir kreivę
@@ -1061,10 +1056,13 @@ Reikalingi slapukai: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaokė</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Pabrėžia tik aktyvų žodį ir vėl prigasina ankstesnius žodžius</string>
   <string name="morphe_music_lyrics_scroll_animation_title">Slinkimo animacija</string>
-  <string name="morphe_music_lyrics_scroll_animation_summary">Spyruoklinė animacija kiekvieną eilutę paslenka šiek tiek vėliau nei eilutę virš jos. Ramioji animacija lėtesnė, o neaktyvios eilutės lieka pilno dydžio. Paprastoji animacija taupo akumuliatorių lėtesniuose įrenginiuose</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">Paprastoji</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Spyruoklinė</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Ramioji</string>
+  <string name="morphe_music_lyrics_scroll_animation_style_label">Animacijos stilius</string>
+  <string name="morphe_music_lyrics_scroll_animation_simple_desc">Visas eilutes slenka kartu tiesioginiu slinkimu, taupant bateriją lėtesniuose įrenginiuose</string>
+  <string name="morphe_music_lyrics_scroll_animation_spring_desc">Kiekviena eilutė juda šiek tiek po eilutės virš jos, sklandžia spyruoklės kreive</string>
+  <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Slenka lėčiau su švelnia banga ir palieka neaktyvias eilutes pilno dydžio</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Sumaistyti neaktyvias eilutes</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">Švelniai sumaistoma kiekviena eilutė, kuri šiuo metu nėra dainuojama, o kuo toliau eilutė, tuo sumaistymas stipresnis („Android 12“ ir vėlesnėse versijose). Ankstesnėse nei „Android 12“ versijose neaktyvios eilutės lieka ryškios</string>
   <string name="morphe_music_lyrics_gap_dots_title">Rodyti instrumentalios pertraukos taškus</string>
@@ -1075,6 +1073,8 @@ Reikalingi slapukai: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_line_scale_summary">Kiekviena dabar nedainuojama eilutė piešiama šiek tiek mažesnė, be to, dar ir pritemdoma</string>
   <string name="morphe_music_lyrics_split_background_title">Rodyti foninę vokalinę atskirai</string>
   <string name="morphe_music_lyrics_split_background_summary">Atskiria foninį vokalą ir harmoniją nuo pagrindinės eilutės. Foninis vokalas skliaustuose, pvz., „(Oh) aš tavęs noriu“, perkeliamas iš dainuojamos eilutės į atskirą, tamsesnę eilutę</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_title">Palikti skliaustus fono vokalams</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_summary">Palieka tokius skliaustus kaip \"(Oh)\" aplink fono vokalus, įskaitant jų vertimus ir romanizaciją</string>
   <string name="morphe_music_lyrics_hidden_lines_title">Slėpti dainos žodžių eilutes</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_none">Išjungta</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_played">Atkurtos eilutės</string>
@@ -1100,14 +1100,7 @@ Reikalingi slapukai: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_appearance_separate_title">Atskirai paneliui ir visam ekranui</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Naudokite skirtingus fono stilius dainų žodžių paneliui ir visam ekranui</string>
   <string name="morphe_music_lyrics_text_color_separate_summary">Naudokite skirtingą teksto dydį ir spalvą dainos žodžių skydeliui ir visam ekranui</string>
-  <string name="morphe_music_lyrics_surface_panel">Panelis</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Visas ekranas</string>
-  <string name="morphe_music_lyrics_surface_pair_summary">Panelis: %1$s · Visas ekranas: %2$s</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both_short">Abu</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Dinamika (animuota)</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dinamika (statinė)</string>
-  <string name="morphe_music_lyrics_panel_bg_off">Išjungta (programos numatytinė)</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both">Visas ekranas &amp; skydelis</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Teksto spalva</string>
   <string name="morphe_music_lyrics_text_color_auto">Albumo spalva</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Gintarinė</string>
@@ -1117,6 +1110,10 @@ Reikalingi slapukai: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_text_color_preset_5">Lavandų</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Šiltos baltos</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Juoda</string>
+  <string name="morphe_music_lyrics_bg_color_preset_1">Tamsi violetinė</string>
+  <string name="morphe_music_lyrics_bg_color_preset_2">Bordo</string>
+  <string name="morphe_music_lyrics_bg_color_preset_3">Tamsi žalsvai mėlyna</string>
+  <string name="morphe_music_lyrics_bg_color_preset_6">Balta</string>
   <string name="morphe_music_lyrics_duet_palette">Redaguoti dueto spalvas</string>
   <string name="morphe_music_lyrics_duet_palette_flash">Iškirštite vokalo spalvas</string>
   <string name="morphe_music_lyrics_duet_colors_title">Dueto vokalo spalvos</string>
@@ -1238,7 +1235,12 @@ Bakstelėkite žemiau 두 gånger, kad įrašytumėte \"SponsorBlock\" segmentą
   <string name="morphe_music_lyrics_transcribe_apply_align">Taikyti sinchronizavimą</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Prašyti QuickLRC transkribuoti</string>
   <string name="morphe_music_lyrics_none_available">Žodžių nėra</string>
+  <string name="morphe_music_lyrics_none_available_subtitle">Ilgai spustelėkite atnaujinimą žemiau, kad ieškotumėte arba importuotumėte dainų žodžius</string>
   <string name="morphe_music_lyrics_instrumental">Instrumentalinis</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_1">Leiskitės su muzika ir mėgaukitės ja</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_2">Čia vokalo nėra, tik muzika</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_3">Atsipalaiduokite ir leiskite melodijai skambėti</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_4">Gryna muzika, žodžių nereikia</string>
   <string name="morphe_music_lyrics_show_instrumental_title">Rodyti instrumentalų</string>
   <string name="morphe_music_lyrics_show_instrumental_summary">Instrumentalinių takelių žodžių puslapyje vietoj žodžių rodomas užrašas \"Instrumentalinis\"</string>
   <string name="morphe_music_lyrics_transcribe_working">Transkribuojama</string>
@@ -1332,14 +1334,6 @@ Dainų tekstai ateina iš trečiųjų paslaugų, kurios nėra susijusios su Morp
   <string name="morphe_music_crossfade_pause_fade_duration_title">Sustabdymo ir atnaujinimo garsumo kintimo trukmė</string>
   <string name="morphe_music_crossfade_resume_fade_title">Garsumo augimas atnaujinant</string>
   <string name="morphe_music_crossfade_seek_duration_title">Perwindingo kryžminio išnykimą trukmė</string>
-  <string name="morphe_music_crossfade_setup_dialog_message">"Kryžminio išnykimo efektas leidžia groti dvi dainas vienu metu, ko dabartinis srautinis perdavimas nepalaiko. Tam reikia įjungti \"Spoof video streams\" naudojant \"TV Simply\" klientą.
-
-Įjungus kryžminį išnykimą, šie nustatymai bus pakeisti automatiškai. Išejus iš nustatymų, programėlė bus perkelta."</string>
-  <string name="morphe_music_crossfade_setup_dialog_confirm">Įjungti</string>
-  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG srautų klastojimas\" bus išjungtas</string>
-  <string name="morphe_music_crossfade_setup_dialog_title">Konfiguruoti kryžminį išnykimą</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">Plyniam perėjimui reikalingas pataisymas „Spoof video streams“. Dar kartą pataisykite programėlę, įtraukę jį</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Leistiį YouTube Music</string>
@@ -1746,7 +1740,9 @@ Kaina
   <string name="morphe_music_ask_music_replace_message">Pakeiskite %s kita daina</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">Spektrogramma</string>
-  <string name="morphe_music_spectrogram_summary">Prideda mygtuką į grotuvo viršutinę juostą, rodantį tiesioginę dainos spektrogramą</string>
+  <string name="morphe_music_spectrogram_summary">Prideda Spektrogramą į grotuvo meniu, kuris rodo dabartinės dainos gyvą spektrogramą</string>
+  <string name="morphe_music_spectrogram_top_bar_button_title">Spektrogramos mygtukas viršutinėje juostoje</string>
+  <string name="morphe_music_spectrogram_top_bar_button_summary">Perkelia Spektrogramą iš grotuvo meniu į viršutinę grotuvo juostą</string>
   <string name="morphe_music_spectrogram_settings">Nustatymai</string>
   <string name="morphe_music_spectrogram_now">dabar</string>
   <string name="morphe_music_spectrogram_waiting">Paleiskite dainą, kad ją čia pamatytumėte</string>

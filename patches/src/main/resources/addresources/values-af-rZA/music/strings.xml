@@ -219,8 +219,6 @@ Uitvoergids: %s"</string>
   <string name="morphe_music_crossfade_screen_title">Kruisverdof</string>
   <string name="morphe_music_crossfade_screen_summary">Meng snitte glad in mekaar</string>
   <string name="morphe_music_crossfade_enabled_title">Aktiveer kruisverdof</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">Om crossfade te gebruik, verander die \'Spoof video streams\' \'Default client\' na \'TV Simply\' of \'visionOS\'</string>
   <string name="morphe_music_crossfade_curve_title">Vervaagkurwe</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">Gelyke krag</string>
   <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">Subtiele vas</string>
@@ -243,9 +241,6 @@ Uitvoergids: %s"</string>
   <string name="morphe_music_crossfade_paused_toast">Die oorgangsvervaging is vir hierdie sessie gestop</string>
   <string name="morphe_music_crossfade_resumed_toast">Die oorgangsvervaging hervat</string>
   <string name="morphe_music_crossfade_video_mode_disabled_toast">Videoweergave is nie beskikbaar terwyl oorgangsvervaging geaktiveer is nie</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_visionos_toast">Crossfade werk nie met \'visionOS\' nie. Verander die \'Spoof video streams\' \'Default client\' na \'TV Simply\'</string>
-  <string name="morphe_music_crossfade_spoof_client_toast">Crossfade werk nie met hierdie spoof-stroomkliënt nie</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">Oorgangsvervaging is af terwyl jy cast</string>
   <string name="morphe_music_crossfade_about_how_title">Hoe dit werk</string>
   <string name="morphe_music_crossfade_about_how_summary">"Oorgangsvervaging laat die einde van een liedjie oorvleuel met die begin van die volgende, deur jou duur en kromme te gebruik
@@ -1061,10 +1056,13 @@ Vereiste koekies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Hoogpunt slegs die aktiewe woord en dim vroeëre woorde weer</string>
   <string name="morphe_music_lyrics_scroll_animation_title">Rolanimasie</string>
-  <string name="morphe_music_lyrics_scroll_animation_summary">Veer beweeg elke reël ietwat ná die een daarbo. Ontspanne is stadiger en hou onaktiewe reëls op volle grootte. Eenvoudig spaar batterykrag op stadiger toestelle</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">Eenvoudig</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Veer</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Ontspanne</string>
+  <string name="morphe_music_lyrics_scroll_animation_style_label">Animasiestyl</string>
+  <string name="morphe_music_lyrics_scroll_animation_simple_desc">Beweeg alle lyne saam met \'n direkte rol, wat battery op stadiger toestelle spaar</string>
+  <string name="morphe_music_lyrics_scroll_animation_spring_desc">Beweeg elke lyn \'n bietjie na die een bo dit met \'n gladde veerkromme</string>
+  <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Rol stadiger met \'n sagte golfbeweging en hou onaktiewe lyne op volle grootte</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Vervaag onaktiewe reëls</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">Vervaag elke reël wat nie tans gesing word nie saggies, meer so hoe verder weg dit is (Android 12 en later). Voor Android 12 bly onaktiewe reëls skerp</string>
   <string name="morphe_music_lyrics_gap_dots_title">Wys instrumentele onderbreking-stippels</string>
@@ -1075,6 +1073,8 @@ Vereiste koekies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_line_scale_summary">Trek elke lyn wat tans nie gesing word nie effens kleiner, bo-op die vervaging daarvan</string>
   <string name="morphe_music_lyrics_split_background_title">Vertoon agtergrondvokale afsonderlik</string>
   <string name="morphe_music_lyrics_split_background_summary">Skei agtergrondvokale en harmonie van die hooflyn. Verplaas \'n agtergrondvokaal wat in hakies geskryf is, soos \"(Oh) ek wil hê dat jy\", uit die gesong lyn na \'n eie doflyn</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_title">Behou hakies by agtergrondvokale</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_summary">Behou hakies soos \"(Oh)\" om agtergrondvokale, insluitend hul vertalings en romanisering</string>
   <string name="morphe_music_lyrics_hidden_lines_title">Versteek liedteksreëls</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_none">Af</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_played">Gespeelde reëls</string>
@@ -1100,14 +1100,7 @@ Vereiste koekies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_appearance_separate_title">Skif en volle skerm apart</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Gebruik verskillende agtergrondstyle vir die lirieke-skif en volle skerm</string>
   <string name="morphe_music_lyrics_text_color_separate_summary">Gebruik verskillende teksgrootte en kleur vir die lirieke-paneel en volle skerm</string>
-  <string name="morphe_music_lyrics_surface_panel">Skif</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Volle skerm</string>
-  <string name="morphe_music_lyrics_surface_pair_summary">Paneel: %1$s · Volskerm: %2$s</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both_short">Albei</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Dinemies (Geanimeer)</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dinemies (Staties)</string>
-  <string name="morphe_music_lyrics_panel_bg_off">Af (Toepassing-standaard)</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both">Volskerm &amp; paneel</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Tekskleur</string>
   <string name="morphe_music_lyrics_text_color_auto">Albumkleur</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Amber</string>
@@ -1117,6 +1110,10 @@ Vereiste koekies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_text_color_preset_5">Laventel</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Warm wit</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Swart</string>
+  <string name="morphe_music_lyrics_bg_color_preset_1">Donkerpers</string>
+  <string name="morphe_music_lyrics_bg_color_preset_2">Bourgonje</string>
+  <string name="morphe_music_lyrics_bg_color_preset_3">Donkerteal</string>
+  <string name="morphe_music_lyrics_bg_color_preset_6">Wit</string>
   <string name="morphe_music_lyrics_duet_palette">Wysig duetkleure</string>
   <string name="morphe_music_lyrics_duet_palette_flash">Onderskei vokale kleure</string>
   <string name="morphe_music_lyrics_duet_colors_title">Duet-vokaalkleure</string>
@@ -1238,7 +1235,12 @@ Tik twee keer hieronder om 'n SponsorBlock-segment op te teken"</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Pas belyning toe</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Vra QuickLRC-transkripsie aan</string>
   <string name="morphe_music_lyrics_none_available">Geen lirieke beskikbaar nie</string>
+  <string name="morphe_music_lyrics_none_available_subtitle">Druk lank op verfris hieronder om lirieke te soek of in te voer</string>
   <string name="morphe_music_lyrics_instrumental">Instrumenteel</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_1">Laat dit vloei en geniet die musiek</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_2">Geen vokale hier nie, net die musiek</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_3">Sit terug en laat die melodie speel</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_4">Suiwer musiek, geen woorde nodig nie</string>
   <string name="morphe_music_lyrics_show_instrumental_title">Wys Instrumentele</string>
   <string name="morphe_music_lyrics_show_instrumental_summary">Wys \"Instrumentele\" op die lirieke-blad vir instrumentele snitte in plaas van lirieke</string>
   <string name="morphe_music_lyrics_transcribe_working">Transkribeer tans</string>
@@ -1332,14 +1334,6 @@ Liriek kom van derdeparty diensverskaffers wat nie aan Morphe gelink, gesponsord
   <string name="morphe_music_crossfade_pause_fade_duration_title">Pouse- en hervattingvervaagduur</string>
   <string name="morphe_music_crossfade_resume_fade_title">Vervaag in by hervatting</string>
   <string name="morphe_music_crossfade_seek_duration_title">Soek-kruisverdof duur</string>
-  <string name="morphe_music_crossfade_setup_dialog_message">"Kruisverdof speel twee liedjies gelyktydig, wat die huidige streaming nie kan doen nie. Dit benodig 'Spoof video streams' aan met die 'TV Simply'-kliënt.
-
-Deur kruisverdof aan te skakel, word hierdie instellings vir jou verander. Die toepassing herbegin wanneer jy die instellings verlaat."</string>
-  <string name="morphe_music_crossfade_setup_dialog_confirm">Skakel aan</string>
-  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_music_crossfade_setup_dialog_microg">\'Morphe MicroG-stroomvervalsing\' sal afgeskakel word</string>
-  <string name="morphe_music_crossfade_setup_dialog_title">Stel kruisverdof op</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade benodig die \'Spoof video streams\'-kolk. Patch die toepassing weer met dit ingesluit</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Speel op YouTube Music</string>
@@ -1746,7 +1740,9 @@ Stoorplek
   <string name="morphe_music_ask_music_replace_message">Vervang %s met \'n ander liedjie</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">Spektrogram</string>
-  <string name="morphe_music_spectrogram_summary">Voeg \'n knoppie by die boonste balk van die speler wat \'n lewendige spektrogram van die liedjie wys</string>
+  <string name="morphe_music_spectrogram_summary">Voeg Spektrogram by die speler-kieslys, wat \'n lewendige spektrogram van die liedjie wys</string>
+  <string name="morphe_music_spectrogram_top_bar_button_title">Spektrogramknoppie in die boonste balk</string>
+  <string name="morphe_music_spectrogram_top_bar_button_summary">Skuif Spektrogram van die speler-kieslys na die boonste balk van die speler</string>
   <string name="morphe_music_spectrogram_settings">Instellings</string>
   <string name="morphe_music_spectrogram_now">nou</string>
   <string name="morphe_music_spectrogram_waiting">Speel \'n liedjie om dit hier te sien</string>

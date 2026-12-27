@@ -111,6 +111,8 @@ Second \"item\" text"</string>
   <string name="morphe_copy_comments_title">Şîroveyan kopî bike</string>
   <string name="morphe_copy_comments_summary">Ji bo kopîkirina şîroveyê, li ser bitikîne û bigire</string>
   <string name="morphe_copy_comments_success">Şîrove hate kopîkirin</string>
+  <string name="morphe_copy_post_text_title">Nivîsa şandiyê kopî bike</string>
+  <string name="morphe_copy_post_text_summary">Şandiyekê bi tikandin û girtinê ve nivîsa wê ya tevahî kopî bike, li şûna hilbijartina beşek</string>
   <string name="morphe_copy_select_text_title">Teksta şirove û postan hilbijêre</string>
   <string name="morphe_copy_select_text_summary">Ji bo ku beşek ji şiroveya vîdyoyê an postekê hilbijêrî û kopî bikî, lê bitikîne û bihêle</string>
   <string name="morphe_copy_select_text_copy_all">Hemû kopî bike</string>
@@ -289,6 +291,41 @@ Foldera eksportê: %s"</string>
   <string name="morphe_keyboard_shortcuts_show_list_summary">Dema control bi tenê tê gêşandin, app lîsteya shortcutên xwe vedike. Ji bo rawestandina vê yekê, vê guherîne. Control hîşta wekî beşek ji shortcutekê dixebite</string>
   <string name="morphe_keyboard_shortcuts_hide_controls_title">Kontrolên playerê veşartî bihêle</string>
   <string name="morphe_keyboard_shortcuts_hide_controls_summary">Rê li ber derketina kontrolên playerê digire gava shortcutek rawestîne yan lêdigere, ji ber ku te li şûma bişkan, destê xwe ber da klavyeyê</string>
+  <!-- interaction.livecalendar.liveStreamCalendarPatch -->
+  <string name="morphe_live_stream_calendar_title">Weşanên rasterast bi salnameyê ve zêde bike</string>
+  <!-- 'Notify me' should be translated using the same localized wording YouTube displays for the button of an upcoming live stream. -->
+  <string name="morphe_live_stream_calendar_summary">Li ser \'Notify me\' ya weşanekê rasterast a pêşdemûyî bikirtînin, pêşniyar dike ku wê li salnameyê zêde bike, û dema hatirnîşanê vedigerînin, pêşniyar dike ku wê jê bibe</string>
+  <string name="morphe_live_stream_calendar_access_allow">Destûr bide</string>
+  <string name="morphe_live_stream_calendar_access_first">Pêşî destûrê bidin salnameyê</string>
+  <string name="morphe_live_stream_calendar_access_message">Paşê hûn salnameyê hilbijêrin</string>
+  <string name="morphe_live_stream_calendar_access_settings">Mafan vekin, dûv re Salnameyê destûr bidin</string>
+  <string name="morphe_live_stream_calendar_access_title">Destûra salnameyê pêwîst e</string>
+  <string name="morphe_live_stream_calendar_add">Zêde bike</string>
+  <string name="morphe_live_stream_calendar_add_duplicate">Dubare zêde bike</string>
+  <string name="morphe_live_stream_calendar_add_title">Bi salnameyê ve zêde bike</string>
+  <string name="morphe_live_stream_calendar_added">Hate zêdekirin: %s</string>
+  <string name="morphe_live_stream_calendar_already_added">Berê zêde kirî</string>
+  <string name="morphe_live_stream_calendar_another_message">Ev weşan berê di %s de ye</string>
+  <string name="morphe_live_stream_calendar_another_title">Bo salnameyek din zêde bike?</string>
+  <string name="morphe_live_stream_calendar_change">Biguherîne</string>
+  <string name="morphe_live_stream_calendar_choose_title">Salnameyê hilbijêre</string>
+  <string name="morphe_live_stream_calendar_duplicate_message">Careke din zêdekirina vî weşanî dê bûyereke dubare çêbike</string>
+  <string name="morphe_live_stream_calendar_duplicate_title">Berê di vê salnameyê de ye</string>
+  <string name="morphe_live_stream_calendar_edited_message">Ev bûyer piştî zêdekirina ji YouTube hate guherandin. Kontrol bike ku hewce nakî</string>
+  <string name="morphe_live_stream_calendar_failed">Salname nehat guherandin</string>
+  <string name="morphe_live_stream_calendar_linked_message">Ev bûyer girêdayî weşanê ye, lê dibe ku te bi xwe çêkiribe. Berî jêbirinê kontrol bike</string>
+  <string name="morphe_live_stream_calendar_no_calendar">Salnameya ku were zêdekirin nehat dîtin</string>
+  <string name="morphe_live_stream_calendar_no_start_time">Dema destpêkirina weşanê nehat dîtin</string>
+  <string name="morphe_live_stream_calendar_open_app">Sepana salnameyê veke</string>
+  <string name="morphe_live_stream_calendar_original_time">Dema orîjînal</string>
+  <string name="morphe_live_stream_calendar_original_title">Sernavê orîjînal</string>
+  <string name="morphe_live_stream_calendar_remove">Jê bibe</string>
+  <string name="morphe_live_stream_calendar_remove_another_title">Yê din jî were jêbirin?</string>
+  <string name="morphe_live_stream_calendar_remove_title">Ji salnameyê jê bibe</string>
+  <string name="morphe_live_stream_calendar_remove_unsure_title">Ev bûyer were jêbirin?</string>
+  <string name="morphe_live_stream_calendar_removed">Ji salnameyê hat jêbirin</string>
+  <string name="morphe_live_stream_calendar_stream_time">Dema weşanê</string>
+  <string name="morphe_live_stream_calendar_stream_title">Sernavê weşanê</string>
   <!-- interaction.loop.loopCountPatch -->
   <string name="morphe_loop_count_screen_title">Hejmara dubarekirinê</string>
   <string name="morphe_loop_count_screen_summary">Hêlbijêre ka vîdyoyek çend caran dubare bibe berî vîdyoya din</string>
@@ -459,7 +496,14 @@ Agahî: Dibe ku li ser weşanên zindî nexebite"</string>
   <string name="morphe_save_to_playlist_search_hint">Li playlistan bigere</string>
   <!-- interaction.postimages.openPostImagesFullscreenPatch -->
   <string name="morphe_open_post_images_fullscreen_title">Wêne yên postan di ekrana tam de veke</string>
-  <string name="morphe_open_post_images_fullscreen_summary">Lêdana wêneyekî postî, li şûma feedê postan, wêneyê di ekrana tam de vedike</string>
+  <string name="morphe_open_post_images_fullscreen_summary">Tikandina wêneyek şandiyê wê bi tev-ekranê vedike, li şûna fîda şandiyan an komê</string>
+  <string name="morphe_open_post_images_fullscreen_failed">Wêne nehat barkirin</string>
+  <string name="morphe_show_full_feed_post_text_title">Nivîsa tevahî ya şandiyên raf-ên civakê nîşan bide</string>
+  <string name="morphe_show_full_feed_post_text_summary">Nivîsa şandiyên di raf-ên civakî yên fîdê de nayê birîn</string>
+  <string name="morphe_expand_feed_post_text_title">Nivîsa şandiyên raf-ên civakê dirêj bike</string>
+  <string name="morphe_expand_feed_post_text_summary">Tikandina nivîsa birîn a şandiyek di rafa civakê de wê dirêj an kurt dike, li şûna vekirina civakê</string>
+  <string name="morphe_disable_post_card_community_navigation_title">Tikandina şandiyên raf-ên civakê neçalak bike</string>
+  <string name="morphe_disable_post_card_community_navigation_summary">Tikandina şandiyek di rafa civakê de civakê venake. Ji bo vekirina wê sernavê rafê bitikîne</string>
   <!-- interaction.postimages.postImageDownloadPatch -->
   <string name="morphe_post_image_download_title">Wêneyên postan dakêşe</string>
   <string name="morphe_post_image_download_summary">Bişkojeke daxistinê li kêleka bişkoja Share ya postên bi wêne an GIF re tê nîşandan, û bendeke daxistinê li menuya wan tê zêdekirin</string>
@@ -802,7 +846,7 @@ Ji bo gihîştina Settings, bişka Settings bi vî rengî çalak bike:
   <string name="morphe_player_top_buttons_background_summary">Paşpera bişkokên kontrolê li pişt bişkokên jor ên dravê nîşan dide, da ku li ser vîdyoyek ronî bi hêsanî bêne xwendin</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Paşxana kontrolên lîstikvanê yên camê</string>
-  <string name="morphe_glass_player_control_buttons_summary">Paşperê butonên kontrolê yên lîstikvan, wextê vîdyoyê,lehiyên xira kirina tam-ekran, butonên derbas kirina SponsorBlock û overlayê kontrolên swipe wekî camê şil xêz dike. Android 12 an nûtir pêwîst e</string>
+  <string name="morphe_glass_player_control_buttons_summary">Bişkojkên lîstikvanê, demê vîdyoyê, kirinên bilez ên tev-ekranê, bişkojkên SponsorBlock, qatê kontrolkirina swipe û heatmapa ku dema lêgerînê tê nîşandan wekî camê mat xuya dike. Pêdivî bi Android 12 an jî paşê heye</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Tevê kontrolên lêyerekê yên şûşeyî</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Tevê ronahiyê li dora şûşeyê ya kontrolên lêyerekê dikşîne</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Rengê kontrolên lîstikvanê yên camê</string>
@@ -1352,6 +1396,7 @@ Settings → Playback (or Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_account_menu_liked_videos_title">\'Vîdyoyên hatine hezkirin\' veşêre</string>
   <string name="morphe_hide_account_menu_privacy_tos_footer_title">Footer\'\'Polîtîkaya Parastina Privacy\'\' \'\'Şert û Rêzikên Xizmetguzariyey\'\' veşêre</string>
   <string name="morphe_hide_account_menu_watch_later_title">\'Paşê temaşe bike\' veşêre</string>
+  <string name="morphe_hide_account_menu_your_videos_title">\'Vîdyoyên te\' veşêre</string>
   <string name="morphe_hide_album_cards_title">Kartên album hidin</string>
   <string name="morphe_hide_album_cards_summary">Kartên albûmê di bin danasîna hunermend de veşêre</string>
   <string name="morphe_hide_artist_cards_title">Kartên hunermend hidin</string>
@@ -1635,11 +1680,12 @@ Peyvên sereke dikarin her nivîseke ku di naڤê vîdyoyan de hebe bin. Peyva s
   <string name="morphe_unwatched_videos_subscriptions_title">Aboneman</string>
   <string name="morphe_unwatched_videos_search_title">Encamên lêgerîganê</string>
   <string name="morphe_unwatched_videos_channels_title">Rûpelên kanalan</string>
+  <string name="morphe_unwatched_videos_related_title">Vîdyoyên têkildar</string>
   <string name="morphe_unwatched_videos_about_category_title">Derbarê vîdyoyên ne-temaşakirî de</string>
-  <string name="morphe_unwatched_videos_about_summary">"Vîdyoy ji hêla şirîtê pêşkefta temaşekirina thumbnailê wan ve veşartî ne
-Vîdyoyên bê şirîtê pêşkeftê herDEMî tên nîşandan. Shorts, playlist û mix her qet nayên veşartin
-Rûpelên hatine hilbijartin hatine fîltrekirin û switchê toolbarê nîşan didin
-Switchê toolbarê rûpelê ownête. Piştî guherandina fîltreyê li vir, rûpelê ownête an jî ji nû ve veke da ku careke din fîltre bike"</string>
+  <string name="morphe_unwatched_videos_about_summary">"Vîdyo bi barê pêşveçûna temaşeya wêneya biçûk tên veşartin
+Vîdyoyên bê bara pêşveçûnê her dem tên nîşandan. Shorts, lîste û mix tu carî nayên veşartin
+Dîmenên hilbijartî parzûn dibin û dügmeya toolbarê nîşan dide. Vîdyoyên têkildar parzûn dibin, lê dügme nalin
+Dügmeya toolbarê rûpelê ji nû ve barkir dike. Piştî guhertina parzûnê li vir, rûpelê nû bike an ji nû veke da ku ew dîsa parzûn bike"</string>
   <string name="morphe_unwatched_videos_show_all">Hemû vîdyoyan nîşan bide</string>
   <string name="morphe_unwatched_videos_chip">Ne-temaşakirî</string>
   <string name="morphe_unwatched_videos_show_unwatched">Vîdyoyên ne-temaşakirî nîşan bide</string>
@@ -1823,40 +1869,25 @@ Ji bo nîşandana menûya 'Audio Track', 'Spoof video streams' biguherîne her c
   <string name="morphe_hide_timestamp_title">Demê vîdyoyê veşêre</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">Şişeya şaviş</string>
-  <string name="morphe_liquid_glass_settings_summary">Şirîta navîgasyonê ya şûşê, miniplayer, menyu, nîşanên thumbnaillê, û bişkojan ên player û miniplayer wekî şûşeya şîn xêz dike</string>
+  <string name="morphe_liquid_glass_settings_summary">Barra navîgasyona camî, miniplayer, menu, nîşanên wêneyan, snackbar, û bişkojkên lîstikvan û miniplayer wekî camê şil xuya dikin</string>
   <string name="morphe_liquid_glass_badges_summary">Şişeya şaviş li nîşanên thumbnail ên şîşeyî lêdide</string>
   <string name="morphe_liquid_glass_badges_title">Nîşanên thumbnail</string>
   <string name="morphe_liquid_glass_menus_summary">Şişeya şaviş li pelên şîşeyî, menu û pop-upan lêdide</string>
   <string name="morphe_liquid_glass_menus_title">Menû û pop-up</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Şûşeya şav li miniplayerê şûşeya mînimale aplîke dike</string>
-  <string name="morphe_liquid_glass_miniplayer_title">Minilîstik</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Şûşeya şav li barê navîgasyonê yê şûşeyî aplîke dike</string>
-  <string name="morphe_liquid_glass_navigation_bar_title">Barê navîgasyonê</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Şûşeya şav li kontrolên şûşeya lêyîkerê û li butonên miniplayerê aplîke dike, heke kontrolên şûşeya lêyîkerê vekirî bin</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Camê şil li kontrolên lîstikvanê yên camî, heatmapa dema lêgerînê û bişkojkên lîstikvanê biçûk dixe, eger kontrolên lîstikvanê yên camî çalak bin</string>
   <string name="morphe_liquid_glass_player_buttons_title">Bişkojan ên player û miniplayer</string>
-  <string name="morphe_liquid_glass_settings_summary_none">Vevekirî ye, lê li tu derê nayê aplîke kirin</string>
-  <string name="morphe_liquid_glass_settings_summary_off">Girtî</string>
-  <string name="morphe_liquid_glass_settings_summary_on">Vevekirî ye: %s</string>
+  <string name="morphe_liquid_glass_snackbar_summary">Camê şil li snackbara camî dixe</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Bişkokeke lêgeranê di xoka xwe ya şûşeyî de nîşan dide</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Bişkoja lêgerîna veqetandî</string>
   <string name="morphe_liquid_glass_studio_enabled_summary">Bandora camê şilekî li her derê veke an bigire</string>
-  <string name="morphe_liquid_glass_studio_hint">Pêşbazê bikişîne an li taban bitikîne</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Bi lensê camê ya bilind li ser taban bigire û bikişîne</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Taban bigire û bişilîne</string>
-  <string name="morphe_liquid_glass_studio_note">Şûşeya şav li ser şirîta navberê ya şûşeyî, miniplayerê yê şûşeyî, menuyên şûşeyî, nîşanên thumbnailên şûşeyî û kontrolên şûşeya lêyîkerê tê xêzkirin. Van di mîhengên wan de vekin. Butonên miniplayerê mîhenga kontrolên şûşeya lêyîkerê bi kar tînin</string>
-  <string name="morphe_liquid_glass_studio_preview_dark">Tarî</string>
-  <string name="morphe_liquid_glass_studio_preview_light">Ronahî</string>
-  <string name="morphe_liquid_glass_studio_preview_move">Bişande</string>
-  <string name="morphe_liquid_glass_studio_preview_pause">Sekine</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_home">Sêrut</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
   <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">Abone</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_you">Tu</string>
-  <string name="morphe_liquid_glass_studio_section_navigation_bar">Barê navîgasyonê</string>
   <string name="morphe_liquid_glass_studio_section_where">Li ku dê bê bikaranîn</string>
   <string name="morphe_liquid_glass_studio_tint_summary">Çireyeke nerm lê zêde dike da ku îkon û nivîs li ser naveroka ronahî hêsan bixwînin</string>
   <string name="morphe_liquid_glass_studio_tint_title">Reng</string>
-  <string name="morphe_liquid_glass_studio_title">Şişeya şav</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Wergera chatê ya zindî</string>
   <string name="morphe_live_chat_translate_screen_summary">Namên chatê ya zindî û namên replayê ya chatê ya zindî wergerîne</string>
@@ -2113,14 +2144,13 @@ Ji bo nîşandana menûya 'Audio Track', 'Spoof video streams' biguherîne her c
   <string name="morphe_shorts_icon_style_title">Stîla îkona Shorts</string>
   <string name="morphe_shorts_like_photo_title">Dilê weşandî yê Shorts</string>
   <string name="morphe_shorts_like_photo_summary">PNGyekê an wêneyekî hilbijêre da ku dilê weşandî li ser Shorts tije bike</string>
+  <string name="morphe_shorts_like_photo_heart_shape_summary">Wêneyê li dil dibire. Ji bo nîşandana PNG ya orîjînal vemirîne</string>
   <string name="morphe_shorts_like_photo_studio_big_heart_summary">Her weşanê dilê mezin tije dike ku gava Short du caran tê lêkirin xuya dibe</string>
   <string name="morphe_shorts_like_photo_studio_big_heart_title">Dilê mezin jî tije bike</string>
   <string name="morphe_shorts_like_photo_studio_change">Wêne biguherîne</string>
   <string name="morphe_shorts_like_photo_studio_enabled_summary">Tenê li ser Shorts dilê hatî hezkirin şop dike</string>
   <string name="morphe_shorts_like_photo_studio_enabled_title">Li ser Shorts nîşan bide</string>
   <string name="morphe_shorts_like_photo_studio_heart_fill">Têlika dil</string>
-  <string name="morphe_shorts_like_photo_studio_hint">Ji bo testkirinê li dil bitikîne</string>
-  <string name="morphe_shorts_like_photo_studio_original">PNG ya orjînal</string>
   <string name="morphe_shorts_like_photo_studio_pick">Wêne yan PNG-yekê hilbijêre</string>
   <string name="morphe_shorts_like_photo_studio_preview_liked_custom">Bi wêne hate hezkirin. Ji bo nehezkirinê bitikîne</string>
   <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">Hate hezkirin. Li jêr wêneyekê hilbijêre</string>
@@ -2128,15 +2158,8 @@ Ji bo nîşandana menûya 'Audio Track', 'Spoof video streams' biguherîne her c
   <string name="morphe_shorts_like_photo_studio_preview_unliked">Ne hatiye hesan kirin. Ji bo hesankirinê lê bitikîne</string>
   <string name="morphe_shorts_like_photo_studio_rim_summary">Li dora wêneyên dagirtina dilîyî xeteke zirav zêde dike</string>
   <string name="morphe_shorts_like_photo_studio_rim_title">Rimê spî yê zirav</string>
-  <string name="morphe_shorts_like_photo_studio_section_options">Hêlbûn</string>
-  <string name="morphe_shorts_like_photo_studio_section_shape">Şikla dagirtinê</string>
   <string name="morphe_shorts_like_photo_studio_size_summary">Wêneyeke mezinatir kenarên sor bi temamî weşandine</string>
   <string name="morphe_shorts_like_photo_studio_size_title">Mezinahiya wêne</string>
-  <string name="morphe_shorts_like_photo_studio_title">Dilê Shorts ê hatî hezkirin</string>
-  <string name="morphe_shorts_like_photo_summary_heart_fill">Têkilîya dil, tenê li ser Shorts</string>
-  <string name="morphe_shorts_like_photo_summary_no_photo">PNGyekê yan wêneyekî hilbijêre da ku dilê hatî hezkirin li ser Shorts tije bike</string>
-  <string name="morphe_shorts_like_photo_summary_off">Vegirya. Wêne hat parastin</string>
-  <string name="morphe_shorts_like_photo_summary_original">PNG rast, tenâ Shorts</string>
   <string name="morphe_shorts_like_photo_toast_invalid">Wêne nehat barkirin</string>
   <string name="morphe_shorts_like_photo_toast_updated">Dilâ Shorts hat nâvekirin</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
@@ -2153,19 +2176,14 @@ Ji bo nîşandana menûya 'Audio Track', 'Spoof video streams' biguherîne her c
   <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <string name="morphe_shorts_seekbar_position_title">Seekbara Shorts</string>
   <string name="morphe_shorts_seekbar_position_summary">Seekbara lîstera Shorts biguherîne û marjên wê yên lateral guhertine</string>
-  <string name="morphe_shorts_seekbar_position_summary_default">Pozîsyona xwerû</string>
-  <string name="morphe_shorts_seekbar_position_summary_height">Bilindî %s%%</string>
   <string name="morphe_shorts_seekbar_studio_height_summary">Seekbar ji jêr (0%) ber bi jor (100%) ve biguherîne</string>
   <string name="morphe_shorts_seekbar_studio_height_title">Bilindema</string>
-  <string name="morphe_shorts_seekbar_studio_note">Di pêşnivîşan de li ser bînim û bikişîne da ku seekbarê li wê bilindemayê bidanî</string>
   <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (nêzî %2$s dp)</string>
-  <string name="morphe_shorts_seekbar_studio_section_position">Pozîsyon</string>
   <string name="morphe_shorts_seekbar_studio_side_margin_summary">Serên seekbarê ji kunaveryên ekranê yên borî dûr dihele. 0 marjên default dihele</string>
   <string name="morphe_shorts_seekbar_studio_side_margin_title">Boşa alî</string>
-  <string name="morphe_shorts_seekbar_studio_title">Seekbar-ê Shorts</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
-  <string name="morphe_snackbar_screen_summary">Snackbaran veşêre an jî reng û şiklê wan biguhere</string>
+  <string name="morphe_snackbar_screen_summary">Snackbaran veşêre, wan wekî cam xuya bike, an rengên û şiklê wan biguherîne</string>
   <string name="morphe_custom_snackbar_color_dark_title">Rengê pîşta temayê tarî</string>
   <string name="morphe_custom_snackbar_color_dark_summary">Rengê pîşta snackbaran di temayê tarî de. Nivîs reş an spî ye, her çi hêsantir be xwendin</string>
   <string name="morphe_custom_snackbar_color_light_title">Rengê pîşta temayê ronî</string>
@@ -2175,6 +2193,8 @@ Ji bo nîşandana menûya 'Audio Track', 'Spoof video streams' biguherîne her c
   <string name="morphe_custom_snackbar_stroke_color_summary">Rengê sînorê li dora snackbaran. Rengeke şeffaf sînorê nîşan nade</string>
   <string name="morphe_custom_snackbar_theme_title">Snackbarê taybet</string>
   <string name="morphe_custom_snackbar_theme_summary">Snackbaran li şûna rengên temayê dijber, reng û tîrêjên quncikên jêrîn bikar tînin</string>
+  <string name="morphe_snackbar_glass_title">Snackbara camî</string>
+  <string name="morphe_snackbar_glass_summary">Snackbar wekî camê mat li ser rûpelê xuya dikin. Rengên xwerû nayên bikaranîn</string>
   <string name="morphe_hide_snackbar_title">Snackbarê veşêre</string>
   <string name="morphe_hide_snackbar_ai_hint">Astira peyama piçûk a ku li binê derdikeve, mînak \'Hat ji bo paşê hat save kirin\'</string>
   <!-- layout.startpage.changeStartPagePatch -->
@@ -2233,6 +2253,9 @@ Ji bo nîşandana menûya 'Audio Track', 'Spoof video streams' biguherîne her c
   <!-- layout.thumbnails.bypassImageRegionRestrictionsPatch -->
   <string name="morphe_bypass_image_region_restrictions_title">Sînorkirinên wêneyên herêmî derbas bike</string>
   <string name="morphe_bypass_image_region_restrictions_summary">Daxwazên wêneyên biçûk ber bi serverek din ve dişîne da ku wêneyên winda li welatên sînordar çareser bike</string>
+  <!-- layout.thumbnails.uncensorThumbnailsPatch -->
+  <string name="morphe_uncensor_thumbnails_title">Wêneyên biçûk nezelal bike</string>
+  <string name="morphe_uncensor_thumbnails_summary">Wêneyên biçûk ên ku YouTube wekî naveroka hestiyar tar dike nîşan dide, bêyî tarbûnê</string>
   <!-- layout.widesearchbar.wideSearchBarPatch -->
   <string name="morphe_searchbar_type_title">Bara lêgerînê</string>
   <string name="morphe_searchbar_type_entry_disabled">Vemirandî</string>
@@ -2845,6 +2868,16 @@ Tomarkirina otomatîk di incognito de, gava nasnameya hesabê tune be, an gava h
   <string name="morphe_shorts_playback_speed_flyout_title">Leza lêdanê · %s</string>
   <string name="morphe_shorts_playback_speed_flyout_button_title">Leza lêdanê di menuya Shorts de nîşan bide</string>
   <string name="morphe_shorts_playback_speed_flyout_button_summary">Bendekê leza lêdanê li menuya lîstikvana Shorts zêde dike</string>
+  <!-- video.speed.shorts.shortsSpeedLockPatch -->
+  <string name="morphe_shorts_speed_lock_title">Ji bo lêdana bileztir, li aliyê Short-ê bigire</string>
+  <string name="morphe_shorts_speed_lock_summary">Bi girtina aliyê çep an rast bi leza girtin û hilanînê dest pê dike. Dema girtî bikişîne jêr da ku wê lezê bigire, û dîsa jêr bikişîne ji bo leza normal</string>
+  <string name="morphe_shorts_speed_lock_speed_pill">Leza %s</string>
+  <string name="morphe_shorts_speed_lock_locked_pill">Di leza %s de hate kilîtkirin</string>
+  <string name="morphe_shorts_speed_lock_normal_pill">Vegere leza normal</string>
+  <string name="morphe_shorts_speed_lock_slide_to_lock">Ji bo kilîtkirina %s jêr bikişîne</string>
+  <string name="morphe_shorts_speed_lock_release_to_lock">Ji bo kilîtkirina %s berde</string>
+  <string name="morphe_shorts_speed_lock_slide_for_normal">Ji bo leza normal jêr bikişîne</string>
+  <string name="morphe_shorts_speed_lock_release_for_normal">Ji bo leza normal berde</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">Wergera bi deng</string>
   <string name="morphe_vot_enabled_ai_hint">Vîdyoyên biyanî yên derva bi axaftina subtitle\'ên wergêrandî bi TTS dublê bike</string>
@@ -2895,6 +2928,51 @@ Ji bo vekirina OpenRouter.ai vê bitikîne"</string>
   <string name="morphe_vot_voice_gender_male">Mêr</string>
   <string name="morphe_vot_voice_gender_male_multilingual">Mêr (pirzimanî)</string>
   <string name="morphe_vot_voice_unavailable">Dengê %1$s bersiv nade, %2$s tê bikaranîn</string>
+  <string name="morphe_vot_yandex_account_title">Hesabê Yandex</string>
+  <string name="morphe_vot_yandex_account_sign_out_message">Dengê zindî yê Yandex hesabekî hewce dike. Ji bo rakirina gihîştina sepanê jî, mîhengên hesabê xwe yê Yandex veke</string>
+  <string name="morphe_vot_yandex_account_signed_in">Têketî</string>
+  <string name="morphe_vot_yandex_account_signed_in_name">Wekî %s têketî</string>
+  <string name="morphe_vot_yandex_account_signed_out">Nehatiye têketin. Tenê dengê zindî yê Yandex hesab hewce dike</string>
+  <string name="morphe_vot_yandex_account_signed_out_toast">Ji Yandex derketî</string>
+  <string name="morphe_vot_yandex_almost_ready">Hema hema amade ye</string>
+  <!-- Translation provider while a Yandex voice is selected. The placeholder is the provider used until the voice is ready, such as Google Translate. -->
+  <string name="morphe_vot_yandex_and_fallback">Yandex, paşê %s</string>
+  <string name="morphe_vot_yandex_checking">Li wergerê digere</string>
+  <string name="morphe_vot_yandex_custom_server_title">Serverê proxy yê taybet ê Yandex</string>
+  <string name="morphe_vot_yandex_custom_server_summary">Navnîşana serverekî ku vot-worker dixebitîne, wek vot.example.com</string>
+  <string name="morphe_vot_yandex_downloading">Deng ji vîdyoyê tê daxistin</string>
+  <string name="morphe_vot_yandex_failed_connection">Yandex nayê bikaranîn. Dibe ku di tora te de VPN an serverek proxy di mîhengan de pêwîst be</string>
+  <string name="morphe_vot_yandex_failed_no_speech">Yandex di vê vîdyoyê de axaftin nedît</string>
+  <string name="morphe_vot_yandex_failed_private_video">Vîdyoyên taybet ji Yandex re nayên şandin</string>
+  <string name="morphe_vot_yandex_failed_same_language">Ev vîdyo berê bi zimanê hilbijartî ye</string>
+  <string name="morphe_vot_yandex_failed_server_address">Navnîşana serverê proxy yê taybet ê Yandex tune ye an derbasdar nîne</string>
+  <string name="morphe_vot_yandex_failed_source_audio">Deng ji bo vê vîdyoyê ji bo Yandex nehat wergirtin</string>
+  <string name="morphe_vot_yandex_failed_too_long">Yandex vîdyoyên dirêjtir ji 4 saetan wernagerîne</string>
+  <string name="morphe_vot_yandex_failed_translation">Yandex nikaribû vê vîdyoyê wergerîne</string>
+  <string name="morphe_vot_yandex_intro_title">Dengên Yandex</string>
+  <string name="morphe_vot_yandex_intro_message">"Yandex hem werdigerîne hem jî deng dide, ji ber vê yekê pêşkêşkera wergerê tenê heta amadebûna dengê Yandex tê bikaranîn.
+
+Yandex girêdan û sernavê her vîdyoyê ku tu werdigerînî, û navnîşana IP ya te distîne. Eger berê kesek vîdyoyê wernegerandibe, dengê wê tê daxistin û ji Yandex re tê şandin. Ev ji bo her deqeya vîdyoyê nêzî 0.7 MB bikar tîne, her wiha li ser daneya mobîl"</string>
+  <!-- Which part of a file is being sent, such as "Part 1 of 3". -->
+  <string name="morphe_vot_yandex_part">Beşa %1$s ji %2$s</string>
+  <string name="morphe_vot_yandex_partly_ready">Destpêk amade ye, yê mayî tê wergerandin</string>
+  <string name="morphe_vot_yandex_ready">Wergera amade ye</string>
+  <string name="morphe_vot_yandex_remaining">Nêzî %s çirkeyan maye</string>
+  <string name="morphe_vot_yandex_server_title">Serverê proxy yê Yandex</string>
+  <string name="morphe_vot_yandex_server_direct">Girêdana rasterast</string>
+  <string name="morphe_vot_yandex_server_user_dialog_message">"Serverê proxy alîkar e eger Yandex di tora te de asteng be. Serverên navnîşkirî ji hêla dilxwazan ve têne xebitandin, ne ji hêla Yandex an Morphe ve, û dibe ku di her demê de rawestin.
+
+Xwediyê serverê dikare navnîşana IP ya te, vîdyoyên ku tu werdigerînî, û dengê ku ji Yandex re tê şandin bibîne.
+
+Denga zindî tenê rasterast an bi serverekî taybet dixebite, ku ew jî gihîştina hesabê te yê Yandex distîne"</string>
+  <string name="morphe_vot_yandex_sign_in_again">Ji bo bikaranîna dengê zindî dîsa têkeve Yandex</string>
+  <string name="morphe_vot_yandex_sign_in_failed">Nehat ketin Yandex</string>
+  <string name="morphe_vot_yandex_track_downloading">Wergera daxistin: %s%%</string>
+  <string name="morphe_vot_yandex_translating">Yandex werdigerîne</string>
+  <string name="morphe_vot_yandex_uploading">Deng ji Yandex re tê şandin</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, zindî</string>
+  <string name="morphe_vot_yandex_voice_live_summary">Dengê orîjînal bi awayekî nêzîk kopî dike. Hesabê Yandex hewce dike</string>
+  <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">Hemû mîhengan</string>
   <string name="morphe_clear_all">Hemûyan paqij bike</string>

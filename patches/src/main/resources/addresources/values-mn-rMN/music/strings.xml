@@ -219,8 +219,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_screen_title">Кросфейд</string>
   <string name="morphe_music_crossfade_screen_summary">Дуунуудыг хооронд нь зөөлөн шилжүүлэх</string>
   <string name="morphe_music_crossfade_enabled_title">Кросфейдыг идэвхжүүлэх</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">Crossfade-ийг ашиглахын тулд \'Spoof video streams\' хэсгийн \'Default client\'-ийг \'TV Simply\' эсвэл \'visionOS\' болгож өөрчилнө үү</string>
   <string name="morphe_music_crossfade_curve_title">Бүдгэрэх муруй</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">Тэнцүү хүч</string>
   <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">Нарийн барилт</string>
@@ -243,9 +241,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_paused_toast">Энэ сешн дээр кроссфейдийг түр зогсоолоо</string>
   <string name="morphe_music_crossfade_resumed_toast">Кроссфейдийг сэргээлээ</string>
   <string name="morphe_music_crossfade_video_mode_disabled_toast">Кроссфейд идэвхжсэн үед видео горимыг ашиглах боломжгүй</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_visionos_toast">Crossfade нь \'visionOS\'-той ажиллахгүй. \'Spoof video streams\' хэсгийн \'Default client\'-ийг \'TV Simply\' болгож өөрчилнө үү</string>
-  <string name="morphe_music_crossfade_spoof_client_toast">Crossfade нь энэхүү spoof урсгалын клиенттэй ажиллахгүй байна</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">Casting хийж байх үед Crossfade идэвхгүй байна</string>
   <string name="morphe_music_crossfade_about_how_title">Хэрхэн ажилладаг вэ</string>
   <string name="morphe_music_crossfade_about_how_summary">"Crossfade нь таны тохируулсан хугацаа болон муруйн дагуу нэг дууны төгсгөлийг дараагийн дууны эхлэлтэй давхлуулдаг
@@ -1061,10 +1056,13 @@ Spotify-ийн бүртгэлийг ингэж ашиглах нь Spotify-ий�
   <string name="morphe_music_lyrics_word_anim_karaoke">Караоке</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Зөвхөн идэвхтэй үгийг онцолж, өмнөх үгсийг дахин бүдгэрүүлнэ</string>
   <string name="morphe_music_lyrics_scroll_animation_title">Гүйлгэх анимаци</string>
-  <string name="morphe_music_lyrics_scroll_animation_summary">Spring нь мөр бүрийг өмнөх мөрнөөс бага зэрэг хойш хөдөлгөнө. Relaxed илүү удаан бөгөөд идэвхгүй мөрүүдийг бүтэн хэмжээтэйгээр үлдээнэ. Simple нь удаан төхөөрөмж дээр батарейг хэмнэнэ</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">Энгийн</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Spring</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Relaxed</string>
+  <string name="morphe_music_lyrics_scroll_animation_style_label">Хөдөлгөөний хэв маяг</string>
+  <string name="morphe_music_lyrics_scroll_animation_simple_desc">Бүх мөрийг нэг дор шууд гүйлгэнэ, удаан төхөөрөмж дээр батарей хэмнэнэ</string>
+  <string name="morphe_music_lyrics_scroll_animation_spring_desc">Мөр бүрийг дээрх мөрнөөс бага зэрэг хойш, жигд пружин муруйтай хөдөлгөнө</string>
+  <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Зөөлөн долгионтой, илүү удаан гүйлгэж, идэвхгүй мөрүүдийг бүтэн хэмжээнд байлгана</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Идэвхгүй мөрүүдийг бүдгэрүүлэх</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">Одоогоор дуулж байгаагүй мөр бүрийг зөөлөн бүдгэрүүлнэ, холдох тусам илүү бүдгэрнэ (Android 12 ба түүнээс хойш). Android 12-оос өмнөх хувилбаруудад идэвхгүй мөрүүд тодорхой хэвээр байна</string>
   <string name="morphe_music_lyrics_gap_dots_title">Хөгжмийн зогсолт үеийн цэгүүдийг näyttэх</string>
@@ -1075,6 +1073,8 @@ Spotify-ийн бүртгэлийг ингэж ашиглах нь Spotify-ий�
   <string name="morphe_music_lyrics_line_scale_summary">Одоогоор дуулж байгаагүй бүх мөрийг бүдгэрүүлэхийн зэрэгцээ бага зэрэг жижигээр дүрсэлнэ</string>
   <string name="morphe_music_lyrics_split_background_title">Арын дууг тусад нь харуулах</string>
   <string name="morphe_music_lyrics_split_background_summary">Арын дуу болон эгшгийг үндсэн мөрнөөс салгана. Жишээ нь, \"(Oh) I want you\" гэх мэт хаалтанд бичигдсэн арын дууг дуулж буй мөрнөөс гаргаж, тусдаа бүдгэрүүлсэн мөр рүү шилжүүлнэ</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_title">Дэвсгэр дуу хоолойн хаалтыг хадгалах</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_summary">Дэвсгэр дуу хоолойг орчуулга болон латин галигтай нь хамт \"(Oh)\" мэт хаалтанд хадгална</string>
   <string name="morphe_music_lyrics_hidden_lines_title">Дууны үгийн мөрийг нуух</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_none">Унтраасан</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_played">Тоглуулсан мөрүүд</string>
@@ -1100,14 +1100,7 @@ Spotify-ийн бүртгэлийг ингэж ашиглах нь Spotify-ий�
   <string name="morphe_music_lyrics_appearance_separate_title">Панел болон бүтэн дэлгэцийг тусад нь</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Дууны үгийн панел болон бүтэн дэлгэцэнд өөр өөр ард фонсны загвар ашиглах</string>
   <string name="morphe_music_lyrics_text_color_separate_summary">Дууны үгний хэсэг болон бүтэн дэлгэцэд өөр өөр текстийн хэмжээ, өнгө ашиглах</string>
-  <string name="morphe_music_lyrics_surface_panel">Панел</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Бүтэн дэлгэц</string>
-  <string name="morphe_music_lyrics_surface_pair_summary">Панел: %1$s · Бүтэн дэлгэц: %2$s</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both_short">Хоёулаа</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Динамик (Хөдөлгөөнт)</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Динамик (Статик)</string>
-  <string name="morphe_music_lyrics_panel_bg_off">Унтраах (Аппликейшны үндсэн)</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both">Бүтэн дэлгэц &amp; панел</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Текстийн өнгө</string>
   <string name="morphe_music_lyrics_text_color_auto">Альбомын өнгө</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Шар бор</string>
@@ -1117,6 +1110,10 @@ Spotify-ийн бүртгэлийг ингэж ашиглах нь Spotify-ий�
   <string name="morphe_music_lyrics_text_color_preset_5">Лаванда</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Дулаан цагаан</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Хар</string>
+  <string name="morphe_music_lyrics_bg_color_preset_1">Бараан нил ягаан</string>
+  <string name="morphe_music_lyrics_bg_color_preset_2">Бургунди</string>
+  <string name="morphe_music_lyrics_bg_color_preset_3">Бараан цэнхэр ногоон</string>
+  <string name="morphe_music_lyrics_bg_color_preset_6">Цагаан</string>
   <string name="morphe_music_lyrics_duet_palette">Дуэт өнгөнүүдийг засах</string>
   <string name="morphe_music_lyrics_duet_palette_flash">Дуучин бүрийн өнгийг ялгах</string>
   <string name="morphe_music_lyrics_duet_colors_title">Дуэтийн хоолойны өнгө</string>
@@ -1238,7 +1235,12 @@ SponsorBlock хэсгийг бүртгэхийн тулд доорх хэсэг�
   <string name="morphe_music_lyrics_transcribe_apply_align">Тэнхрууллыг хэрэглэх</string>
   <string name="morphe_music_lyrics_transcribe_prompt">QuickLRC-ийн транскрипцийг хүсэх</string>
   <string name="morphe_music_lyrics_none_available">Дууны үг олдохгүй байна</string>
+  <string name="morphe_music_lyrics_none_available_subtitle">Доорх шинэчлэх товчийг удаан дарж дуунд үг хайх эсвэл импортлоно</string>
   <string name="morphe_music_lyrics_instrumental">Зөвхөн хөгжим</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_1">Урсгаад, хөгжмөө мэдэрч аз жаргаарай</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_2">Энд дуу хоолой байхгүй, зөвхөн хөгжим</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_3">Суугаад аяыг сонсоорой</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_4">Цэвэр хөгжим, үг шаардлагагүй</string>
   <string name="morphe_music_lyrics_show_instrumental_title">Хөгжмийн хэрэгслийн хэсгийг харуулах</string>
   <string name="morphe_music_lyrics_show_instrumental_summary">Хөгжмийн хэрэгслийн трекүүдийн хувьд дууны үгний оронд дууны үгний хуудсанд \"Хөгжмийн хэрэгсэл\" гэж харуулна</string>
   <string name="morphe_music_lyrics_transcribe_working">Транскрипци хийж байна</string>
@@ -1332,14 +1334,6 @@ SponsorBlock хэсгийг бүртгэхийн тулд доорх хэсэг�
   <string name="morphe_music_crossfade_pause_fade_duration_title">Түр зогсоох болон үргэлжлүүлэх хугацаа</string>
   <string name="morphe_music_crossfade_resume_fade_title">Үргэлжлүүлэх үед аялгаар ихэсгэх</string>
   <string name="morphe_music_crossfade_seek_duration_title">Ухраах/урагшлуулах crossfade-ийн хугацаа</string>
-  <string name="morphe_music_crossfade_setup_dialog_message">"Crossfade нь хоёр дууг нэгэн зэрэг тоглуулдаг бөгөөд энэ нь одоогийн урсгал тоглуулагчийн боломжгүй функц юм. Үүнийг ашиглахын тулд 'Видео урсгалыг дуурайх' тохиргоог 'TV Simply' клиентээр идэвхжүүлэх шаардлагатай.
-
-Crossfade-ийг идэвхжүүлснээр эдгээр тохиргоог автоматаар өөрчилнө. Та тохиргооноос гарах үед апп дахин ачаална."</string>
-  <string name="morphe_music_crossfade_setup_dialog_confirm">Асаах</string>
-  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\" функцийг унтраана</string>
-  <string name="morphe_music_crossfade_setup_dialog_title">Crossfade-ийг тохируулах</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade-д \'Видео урсгалыг дуурайх\' патч шаардлагатай. Тухайн патчийг багтааж апп-ыг дахин патчлаарай</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">YouTube Music дээр тоглуулах</string>
@@ -1746,7 +1740,9 @@ Crossfade-ийг идэвхжүүлснээр эдгээр тохиргоог а
   <string name="morphe_music_ask_music_replace_message">%s-ийг өөр дуугаар солих</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">Спектрограм</string>
-  <string name="morphe_music_spectrogram_summary">Тоглуулагчийн дээд мөрөнд дуугийн шууд спектрограмыг харуулах товчлуур нэмнэ</string>
+  <string name="morphe_music_spectrogram_summary">Тоглуулагчийн цэсэнд Спектрограмм нэмнэ, энэ нь дууны шууд спектрограммыг харуулна</string>
+  <string name="morphe_music_spectrogram_top_bar_button_title">Дээд талын самбар дахь Спектрограмм товч</string>
+  <string name="morphe_music_spectrogram_top_bar_button_summary">Спектрограммыг тоглуулагчийн цэснээс тоглуулагчийн дээд самбар руу зөөнө</string>
   <string name="morphe_music_spectrogram_settings">Тохиргоо</string>
   <string name="morphe_music_spectrogram_now">одоо</string>
   <string name="morphe_music_spectrogram_waiting">Энд харахын тулд дуу тоглуулна уу</string>

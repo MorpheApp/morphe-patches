@@ -219,8 +219,6 @@ Složka pro export: %s"</string>
   <string name="morphe_music_crossfade_screen_title">Prolínání</string>
   <string name="morphe_music_crossfade_screen_summary">Hladce prolínejte skladby do sebe</string>
   <string name="morphe_music_crossfade_enabled_title">Povolit prolínání</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">Pro použití plynulého přechodu změňte v položce \"Spoof video streams\" \"Default client\" na \"TV Simply\" nebo \"visionOS\"</string>
   <string name="morphe_music_crossfade_curve_title">Křivka prolínání</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">Rovnoměrný výkon</string>
   <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">Jemné přidržení</string>
@@ -243,9 +241,6 @@ Složka pro export: %s"</string>
   <string name="morphe_music_crossfade_paused_toast">Přechod mezi skladbami pozastaven pro tuto relaci</string>
   <string name="morphe_music_crossfade_resumed_toast">Přechod mezi skladbami obnoven</string>
   <string name="morphe_music_crossfade_video_mode_disabled_toast">Režim videa není dostupný při zapnutém přechodu mezi skladbami</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_visionos_toast">Plavné přechody nefungují s \"visionOS\". Změňte v položce \"Spoof video streams\" \"Default client\" na \"TV Simply\"</string>
-  <string name="morphe_music_crossfade_spoof_client_toast">Plavné přechody s tímto spoof klientem streamu nefungují</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">Crossfade je vypnutý při castingu</string>
   <string name="morphe_music_crossfade_about_how_title">Jak to funguje</string>
   <string name="morphe_music_crossfade_about_how_summary">"Crossfade překrývá konec jedné skladby začátkem další s využitím nastavené doby a křivky
@@ -1061,10 +1056,13 @@ Požadované cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Zvýrazní pouze aktivní slovo a předchozí slova opět ztlumí</string>
   <string name="morphe_music_lyrics_scroll_animation_title">Animace posouvání</string>
-  <string name="morphe_music_lyrics_scroll_animation_summary">Pružná posouvá každý řádek o něco později než řádek nad ním. Uvolněná je pomalejší a neaktivní řádky ponechává v plné velikosti. Jednoduchá šetří baterii na pomalejších zařízeních</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">Jednoduchá</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Pružná</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Uvolněná</string>
+  <string name="morphe_music_lyrics_scroll_animation_style_label">Styl animace</string>
+  <string name="morphe_music_lyrics_scroll_animation_simple_desc">Posouvá všechny řádky najednou přímým posunem, čímž šetří baterii na pomalejších zařízeních</string>
+  <string name="morphe_music_lyrics_scroll_animation_spring_desc">Posouvá každý řádek mírně po řádku nad ním s plynulou pružinovou křivkou</string>
+  <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Posouvá pomaleji jemnou vlnou a neaktivní řádky ponechává v plné velikosti</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Rozostření neaktivních řádků</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">Zjemně rozostří každý řádek, který se právě nezpívá, přičemž čím je řádek dále, tím je rozostření silnější (Android 12 a novější). Ve verzích starších než Android 12 zůstávají neaktivní řádky ostré</string>
   <string name="morphe_music_lyrics_gap_dots_title">Zobrazit tečky instrumentálního vstupu도</string>
@@ -1075,6 +1073,8 @@ Požadované cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_line_scale_summary">Řádky, které se právě nezpívají, se vykreslí o něco menší a navíc ztlumené</string>
   <string name="morphe_music_lyrics_split_background_title">Zobrazit záložní vokály samostatně</string>
   <string name="morphe_music_lyrics_split_background_summary">Oddělí záložní vokály a harmonii od hlavní linie. Přesune záložní vokál zapsaný v závorkách, např. „(Ó) chci tě“, ze zpívané linie do vlastního tlumeného řádku</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_title">Ponechat závorky u doprovodných hlasů</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_summary">Ponechává kulaté závorky typu \"(Oh)\" kolem doprovodných hlasů, včetně jejich překladů a přepisu</string>
   <string name="morphe_music_lyrics_hidden_lines_title">Skrýt řádky textu písně</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_none">Vypnuto</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_played">Přehrané řádky</string>
@@ -1100,14 +1100,7 @@ Požadované cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_appearance_separate_title">Oddělit panel a celou obrazovku</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Použít různé styly pozadí pro panel textu písní a celou obrazovku</string>
   <string name="morphe_music_lyrics_text_color_separate_summary">Použít jinou velikost textu a barvu pro panel s textem písní a celoobrazovkový režim</string>
-  <string name="morphe_music_lyrics_surface_panel">Panel</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Celá obrazovka</string>
-  <string name="morphe_music_lyrics_surface_pair_summary">Panel: %1$s · Celá obrazovka: %2$s</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both_short">Obojí</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Dynamické (animované)</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dynamické (statické)</string>
-  <string name="morphe_music_lyrics_panel_bg_off">Vypnuto (výchozí v aplikaci)</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both">Celá obrazovka &amp; panel</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Barva textu</string>
   <string name="morphe_music_lyrics_text_color_auto">Barva alba</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Jantarová</string>
@@ -1117,6 +1110,10 @@ Požadované cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_text_color_preset_5">Levandulová</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Teplá bílá</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Černá</string>
+  <string name="morphe_music_lyrics_bg_color_preset_1">Tmavě fialová</string>
+  <string name="morphe_music_lyrics_bg_color_preset_2">Vínová</string>
+  <string name="morphe_music_lyrics_bg_color_preset_3">Tmavě tyrkysová</string>
+  <string name="morphe_music_lyrics_bg_color_preset_6">Bílá</string>
   <string name="morphe_music_lyrics_duet_palette">Upravit barvy duetu</string>
   <string name="morphe_music_lyrics_duet_palette_flash">Rozlišovat barvy hlasů</string>
   <string name="morphe_music_lyrics_duet_colors_title">Barvy vokálů u duetu</string>
@@ -1238,7 +1235,12 @@ Klepněte níže dvakrát pro záznam segmentu SponsorBlock"</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Aplikovat zarovnání</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Požadavek na transkripci QuickLRC</string>
   <string name="morphe_music_lyrics_none_available">K dispozici nejsou žádné texty písní</string>
+  <string name="morphe_music_lyrics_none_available_subtitle">Dlouhým stisknutím obnovení níže vyhledáte nebo naimportujete texty písní</string>
   <string name="morphe_music_lyrics_instrumental">Instrumentální</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_1">Nechte se unášet a užijte si hudbu</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_2">Žádný zpěv, jen hudba</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_3">Posaďte se a nechte melodii hrát</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_4">Čistá hudba, bez slov</string>
   <string name="morphe_music_lyrics_show_instrumental_title">Zobrazit instrumentální</string>
   <string name="morphe_music_lyrics_show_instrumental_summary">Na stránce s textem u instrumentálních skladeb místo textu zobrazí nápis \"Instrumentální\"</string>
   <string name="morphe_music_lyrics_transcribe_working">Transkripce</string>
@@ -1332,14 +1334,6 @@ Texty pocházejí ze služeb třetích stran, které nejsou spojeny, nesponzorov
   <string name="morphe_music_crossfade_pause_fade_duration_title">Doba přechodu při pozastavení a obnovení</string>
   <string name="morphe_music_crossfade_resume_fade_title">Plavné zvýšení hlasitosti při obnovení</string>
   <string name="morphe_music_crossfade_seek_duration_title">Délka prolínání při přesunu</string>
-  <string name="morphe_music_crossfade_setup_dialog_message">"Prolínání přehrává dvě skladby současně, což současný streaming neumí. Vyžaduje zapnutí funkce \"Simulovat videostreamy\" s klientem \"TV Simply\".
-
-Zapnutím prolínání se tato nastavení změní automaticky. Po opuštění nastavení se aplikace restartuje."</string>
-  <string name="morphe_music_crossfade_setup_dialog_confirm">Zapnout</string>
-  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\" bude vypnuto</string>
-  <string name="morphe_music_crossfade_setup_dialog_title">Nastavit prolínání</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">Přechodový efekt vyžaduje patch \"Spoof video streams\". Aplikaci znovu zapatchujte s jeho zapojením</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Přehrát na YouTube Music</string>
@@ -1746,7 +1740,9 @@ Zapnutím prolínání se tato nastavení změní automaticky. Po opuštění na
   <string name="morphe_music_ask_music_replace_message">Nahradit %s jinou skladbou</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">Spektrogram</string>
-  <string name="morphe_music_spectrogram_summary">Přidá do horní lišty přehrávače tlačítko, které zobrazuje živý spektrogram skladby</string>
+  <string name="morphe_music_spectrogram_summary">Přidá do nabídky přehrávače Spektrogram, který zobrazuje živý spektrogram skladby</string>
+  <string name="morphe_music_spectrogram_top_bar_button_title">Tlačítko Spektrogram v horní liště</string>
+  <string name="morphe_music_spectrogram_top_bar_button_summary">Přesune Spektrogram z nabídky přehrávače do horní lišty přehrávače</string>
   <string name="morphe_music_spectrogram_settings">Nastavení</string>
   <string name="morphe_music_spectrogram_now">nyní</string>
   <string name="morphe_music_spectrogram_waiting">Přehrajte skladbu, abyste ji zde viděli</string>

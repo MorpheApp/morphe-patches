@@ -219,8 +219,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_screen_title">क्रॉसफेड</string>
   <string name="morphe_music_crossfade_screen_summary">ट्रॅक एकमेकांमध्ये सहजपणे मिसळा</string>
   <string name="morphe_music_crossfade_enabled_title">क्रॉसफेड सक्षम करा</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">Crossfade वापरण्यासाठी, \'Spoof video streams\' मधील \'Default client\' बदलून \'TV Simply\' किंवा \'visionOS\' करा</string>
   <string name="morphe_music_crossfade_curve_title">फेड वक्र</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">समान शक्ती</string>
   <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">हलकासा वेळ</string>
@@ -243,9 +241,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_paused_toast">या सत्रासाठी क्रॉसफेड थांबवले</string>
   <string name="morphe_music_crossfade_resumed_toast">क्रॉसफेड पुन्हा सुरू झाले</string>
   <string name="morphe_music_crossfade_video_mode_disabled_toast">क्रॉसफेड सक्षम असताना व्हिडिओ मोड उपलब्ध नाही</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_visionos_toast">Crossfade \'visionOS\' सोबत काम करत नाही. \'Spoof video streams\' मधील \'Default client\' बदलून \'TV Simply\' करा</string>
-  <string name="morphe_music_crossfade_spoof_client_toast">या spoof स्ट्रीम क्लायंटसह Crossfade काम करत नाही</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">कास्टिंग दरम्यान क्रॉसफेड बंद आहे</string>
   <string name="morphe_music_crossfade_about_how_title">हे कसे कार्य करते</string>
   <string name="morphe_music_crossfade_about_how_summary">"क्रॉसफेड तुमच्या कालावधी आणि कर्वचा वापर करून एका गाण्याचा शेवट दुसऱ्या गाण्याच्या सुरुवातीशी जोडतो
@@ -1061,10 +1056,13 @@ Spotify खाते या पद्धतीने वापरणे Spotify 
   <string name="morphe_music_lyrics_word_anim_karaoke">कॅराओके</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">केवळ सक्रिय शब्दाला हायलाईट करते आणि आधीच्या शब्दांना पुन्हा मंद करते</string>
   <string name="morphe_music_lyrics_scroll_animation_title">स्क्रोल अॅनिमेशन</string>
-  <string name="morphe_music_lyrics_scroll_animation_summary">स्प्रिंग प्रत्येक ओळ वरच्या ओळीनंतर थोडी हलवते. रिलॅक्स्ड अधिक हळू असते आणि निष्क्रिय ओळी पूर्ण आकारात ठेवते. सिंपल हळू उपकरणांवर बॅटरी वाचवते</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">सिंपल</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">स्प्रिंग</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">रिलॅक्स्ड</string>
+  <string name="morphe_music_lyrics_scroll_animation_style_label">अ‍ॅनिमेशन शैली</string>
+  <string name="morphe_music_lyrics_scroll_animation_simple_desc">थेट स्क्रोलसह सर्व ओळी एकत्र हलवते, कमी वेगाच्या उपकरणांवर बॅटरी वाचवते</string>
+  <string name="morphe_music_lyrics_scroll_animation_spring_desc">प्रत्येक ओळ वरच्या ओळीनंतर थोड्या वेळाने गुळगुळीत स्प्रिंग वक्राने हलवते</string>
+  <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">सौम्य लहरीसह अधिक हळू स्क्रोल करते आणि निष्क्रिय ओळी पूर्ण आकारात ठेवते</string>
   <string name="morphe_music_lyrics_blur_inactive_title">निष्क्रिय ओळी अस्पष्ट करा</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">सध्या गायली न जाणाऱ्या प्रत्येक ओळीला हळुवारपणे अस्पष्ट करते, जेवढ्या ओळी लांब असतील तेवढ्या अधिक अस्पष्ट (Android 12 आणि त्यानंतरची आवृत्ती). Android 12 पूर्वी, निष्क्रिय ओळी स्पष्ट राहतात</string>
   <string name="morphe_music_lyrics_gap_dots_title">इन्स्ट्रुमेंटल ब्रेक डॉट्स दाखवा</string>
@@ -1075,6 +1073,8 @@ Spotify खाते या पद्धतीने वापरणे Spotify 
   <string name="morphe_music_lyrics_line_scale_summary">सध्या गायली जात नसलेली प्रत्येक ओळ थोडी लहान करून दाखवते आणि ती अंधुक देखील करते</string>
   <string name="morphe_music_lyrics_split_background_title">बॅकग्राउंड व्होकल्स स्वतंत्रपणे दाखवा</string>
   <string name="morphe_music_lyrics_split_background_summary">बॅकग्राउंड व्होकल्स आणि हार्मनीला मुख्य ओळीपासून वेगळे करते. कंसात लिहिलेले बॅकग्राउंड व्होकल्स, जसे की \"(Oh) I want you\", गायल्या जाणाऱ्या ओळीतून काढून एका स्वतंत्र अंधुक ओळीत हलवते</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_title">पार्श्वगायनावरील कंस ठेवा</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_summary">पार्श्वगायनाभोवती \"(Oh)\" सारखे कंस ठेवते, त्यांचे भाषांतर आणि रोमनीकरणासह</string>
   <string name="morphe_music_lyrics_hidden_lines_title">गीतांच्या ओळी लपवा</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_none">बंद</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_played">वाजवलेल्या ओळी</string>
@@ -1100,14 +1100,7 @@ Spotify खाते या पद्धतीने वापरणे Spotify 
   <string name="morphe_music_lyrics_appearance_separate_title">पॅनेल आणि फुलस्क्रीन वेगळे करा</string>
   <string name="morphe_music_lyrics_bg_separate_summary">लिरिक्स पॅनेल आणि फुलस्क्रीनसाठी वेगवेगळ्या बॅकग्राउंड स्टाईल्स वापरा</string>
   <string name="morphe_music_lyrics_text_color_separate_summary">লিরिक्स पॅनेल आणि फुलस्क्रीनसाठी वेगवेगळे मजकूर आकार आणि रंग वापरा</string>
-  <string name="morphe_music_lyrics_surface_panel">पॅनेल</string>
   <string name="morphe_music_lyrics_surface_fullscreen">फुलस्क्रीन</string>
-  <string name="morphe_music_lyrics_surface_pair_summary">पॅनेल: %1$s · फुलस्क्रीन: %2$s</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both_short">दोन्ही</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">डायनॅमिक (ॲनिमेटेड)</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_static">डायनॅमिक (स्टॅटिक)</string>
-  <string name="morphe_music_lyrics_panel_bg_off">बंद (ॲप डिफॉल्ट)</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both">फुलस्क्रीन आणि पॅनेल</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">मजकुराचा रंग</string>
   <string name="morphe_music_lyrics_text_color_auto">अल्बम रंग</string>
   <string name="morphe_music_lyrics_text_color_preset_1">अंबर</string>
@@ -1117,6 +1110,10 @@ Spotify खाते या पद्धतीने वापरणे Spotify 
   <string name="morphe_music_lyrics_text_color_preset_5">लॅव्हेंडर</string>
   <string name="morphe_music_lyrics_text_color_preset_6">वॉर्म व्हाईट</string>
   <string name="morphe_music_lyrics_text_color_preset_7">काळा</string>
+  <string name="morphe_music_lyrics_bg_color_preset_1">गडद जांभळा</string>
+  <string name="morphe_music_lyrics_bg_color_preset_2">बर्गंडी</string>
+  <string name="morphe_music_lyrics_bg_color_preset_3">गडद टील</string>
+  <string name="morphe_music_lyrics_bg_color_preset_6">पांढरा</string>
   <string name="morphe_music_lyrics_duet_palette">ड्युएट रंग संपादित करा</string>
   <string name="morphe_music_lyrics_duet_palette_flash">व्होकल कलर्स वेगळे करा</string>
   <string name="morphe_music_lyrics_duet_colors_title">ड्युएट व्होकल रंग</string>
@@ -1238,7 +1235,12 @@ SponsorBlock विभाग रेकॉर्ड करण्यासाठ�
   <string name="morphe_music_lyrics_transcribe_apply_align">अलाइनमेंट लागू करा</string>
   <string name="morphe_music_lyrics_transcribe_prompt">QuickLRC ट्रान्स्क्रिप्शनची विनंती करा</string>
   <string name="morphe_music_lyrics_none_available">गीत उपलब्ध नाहीत</string>
+  <string name="morphe_music_lyrics_none_available_subtitle">शोधण्यासाठी किंवा गीते आयात करण्यासाठी खाली दीर्घ दाबून रिफ्रेश करा</string>
   <string name="morphe_music_lyrics_instrumental">इन्स्ट्रुमेंटल</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_1">त्याला वाहू द्या आणि संगीताचा आनंद घ्या</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_2">येथे गायन नाही, फक्त संगीत</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_3">निवांत बसा आणि सुरावट वाजू द्या</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_4">शुद्ध संगीत, शब्दांची गरज नाही</string>
   <string name="morphe_music_lyrics_show_instrumental_title">इन्स्ट्रुमेंटल दाखवा</string>
   <string name="morphe_music_lyrics_show_instrumental_summary">इन्स्ट्रुमेंटल ट्रॅकसाठी लिरिक्स पेजवर लिरिक्सऐवजी \"इन्स्ट्रुमेंटल\" दाखवते</string>
   <string name="morphe_music_lyrics_transcribe_working">ट्रान्स्क्राइब होत आहे</string>
@@ -1332,14 +1334,6 @@ SponsorBlock विभाग रेकॉर्ड करण्यासाठ�
   <string name="morphe_music_crossfade_pause_fade_duration_title">पॉज आणि रिझ्युम फेड कालावधी</string>
   <string name="morphe_music_crossfade_resume_fade_title">रिझ्युम केल्यावर फेड इन</string>
   <string name="morphe_music_crossfade_seek_duration_title">सीक क्रॉसफेड का कालावधी</string>
-  <string name="morphe_music_crossfade_setup_dialog_message">"क्रॉसफेड एकाच वेळी दोन गाणी प्ले करते, जे सध्याचे स्ट्रीमिंग करू शकत नाही. यासाठी 'TV Simply' क्लायंटसह 'Spoof video streams' चालू असणे आवश्यक आहे.
-
-क्रॉसफेड चालू केल्याने तुमच्यासाठी या सेटिंग्ज बदलल्या जातात. तुम्ही सेटिंग्जमधून बाहेर पडल्यावर ॲप रीस्टार्ट होईल."</string>
-  <string name="morphe_music_crossfade_setup_dialog_confirm">चालू करा</string>
-  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_music_crossfade_setup_dialog_microg">\'Morphe MicroG stream spoofing\' बंद केले जाईल</string>
-  <string name="morphe_music_crossfade_setup_dialog_title">क्रॉसफेड सेटअप करा</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade साठी \'Spoof video streams\' पॅचची आवश्यकता आहे. तो समाविष्ट करून पुन्हा ॲप पॅच करा</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">YouTube Music वर प्ले करा</string>
@@ -1746,7 +1740,9 @@ SponsorBlock विभाग रेकॉर्ड करण्यासाठ�
   <string name="morphe_music_ask_music_replace_message">%s च्या जागी दुसरे गाणे ठेवा</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">स्पेक्ट्रोग्राम</string>
-  <string name="morphe_music_spectrogram_summary">प्लेयरच्या वरच्या पट्टीत एक बटण जोडते, जे गाण्याचा थेट स्पेक्ट्रोग्राम दाखवते</string>
+  <string name="morphe_music_spectrogram_summary">प्लेयर मेनूमध्ये स्पेक्ट्रोग्राम जोडते, जे गाण्याचा थेट स्पेक्ट्रोग्राम दाखवते</string>
+  <string name="morphe_music_spectrogram_top_bar_button_title">वरच्या पट्टीमधील स्पेक्ट्रोग्राम बटण</string>
+  <string name="morphe_music_spectrogram_top_bar_button_summary">स्पेक्ट्रोग्राम प्लेयर मेनूमधून प्लेयरच्या वरच्या पट्टीमध्ये हलवते</string>
   <string name="morphe_music_spectrogram_settings">सेटिंग्ज</string>
   <string name="morphe_music_spectrogram_now">आता</string>
   <string name="morphe_music_spectrogram_waiting">येथे पाहण्यासाठी गाणे प्ले करा</string>

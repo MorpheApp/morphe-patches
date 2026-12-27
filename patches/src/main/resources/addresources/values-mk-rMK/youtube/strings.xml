@@ -111,6 +111,8 @@ Second \"item\" text"</string>
   <string name="morphe_copy_comments_title">Копирај коментари</string>
   <string name="morphe_copy_comments_summary">Допрете и држете некој коментар за да го копирате</string>
   <string name="morphe_copy_comments_success">Коментарот е копиран во клипбордот</string>
+  <string name="morphe_copy_post_text_title">Копирај текст на објава</string>
+  <string name="morphe_copy_post_text_summary">Допрете и задржете објава за да го копирате целиот текст, наместо да избирате дел од него</string>
   <string name="morphe_copy_select_text_title">Изберете текст од описите и објавите</string>
   <string name="morphe_copy_select_text_summary">Допрете и задржете на описот на видеото или на објавата за да изберете и копирате кој било дел од нив</string>
   <string name="morphe_copy_select_text_copy_all">Копирај сè</string>
@@ -289,6 +291,41 @@ Second \"item\" text"</string>
   <string name="morphe_keyboard_shortcuts_show_list_summary">Апликацијата ја отвора својата листа на кратенки кога Control е притиснат сам по себе. Исклучете го ова за да го запрете тоа. Control сè уште работи како дел од кратенка</string>
   <string name="morphe_keyboard_shortcuts_hide_controls_title">Криј ги контролите на плеерот</string>
   <string name="morphe_keyboard_shortcuts_hide_controls_summary">Спречува појавувањето на контролите на плеерот кога прекратката паузира или пренасочува, бидејќи сте ја користиле тастатурата наместо копчињата</string>
+  <!-- interaction.livecalendar.liveStreamCalendarPatch -->
+  <string name="morphe_live_stream_calendar_title">Додај директни преноси во календар</string>
+  <!-- 'Notify me' should be translated using the same localized wording YouTube displays for the button of an upcoming live stream. -->
+  <string name="morphe_live_stream_calendar_summary">Со допирање на „Извести ме“ кај претстоен директен пренос се нуди додавање во календарот, а со исклучување на потсетникот се нуди негово отстранување</string>
+  <string name="morphe_live_stream_calendar_access_allow">Дозволи</string>
+  <string name="morphe_live_stream_calendar_access_first">Прво дозволете пристап до календарот</string>
+  <string name="morphe_live_stream_calendar_access_message">Потоа избирате календар</string>
+  <string name="morphe_live_stream_calendar_access_settings">Отворете ги дозволите, па дозволете пристап до Календар</string>
+  <string name="morphe_live_stream_calendar_access_title">Потребен е пристап до календарот</string>
+  <string name="morphe_live_stream_calendar_add">Додај</string>
+  <string name="morphe_live_stream_calendar_add_duplicate">Додај дупликат</string>
+  <string name="morphe_live_stream_calendar_add_title">Додај во календар</string>
+  <string name="morphe_live_stream_calendar_added">Додадено во %s</string>
+  <string name="morphe_live_stream_calendar_already_added">Веќе додадено</string>
+  <string name="morphe_live_stream_calendar_another_message">Овој пренос веќе е во %s</string>
+  <string name="morphe_live_stream_calendar_another_title">Да додадам во друг календар?</string>
+  <string name="morphe_live_stream_calendar_change">Промени</string>
+  <string name="morphe_live_stream_calendar_choose_title">Избери календар</string>
+  <string name="morphe_live_stream_calendar_duplicate_message">Повторното додавање на овој пренос ќе создаде дупликат настан</string>
+  <string name="morphe_live_stream_calendar_duplicate_title">Веќе е во овој календар</string>
+  <string name="morphe_live_stream_calendar_edited_message">Овој настан е уредуван откако е додаден од YouTube. Проверете дали повеќе ви е потребен</string>
+  <string name="morphe_live_stream_calendar_failed">Не можеше да се промени календарот</string>
+  <string name="morphe_live_stream_calendar_linked_message">Овој настан води до преносот, но можеби сте го создале сами. Проверете го пред да го отстраните</string>
+  <string name="morphe_live_stream_calendar_no_calendar">Не е пронајден календар во кој може да се додаде</string>
+  <string name="morphe_live_stream_calendar_no_start_time">Не можеше да се утврди кога почнува преносот</string>
+  <string name="morphe_live_stream_calendar_open_app">Отвори ја апликацијата за календар</string>
+  <string name="morphe_live_stream_calendar_original_time">Оригинално време</string>
+  <string name="morphe_live_stream_calendar_original_title">Оригинален наслов</string>
+  <string name="morphe_live_stream_calendar_remove">Отстрани</string>
+  <string name="morphe_live_stream_calendar_remove_another_title">Да го отстранам и другиот?</string>
+  <string name="morphe_live_stream_calendar_remove_title">Отстрани од календар</string>
+  <string name="morphe_live_stream_calendar_remove_unsure_title">Да го отстранам овој настан?</string>
+  <string name="morphe_live_stream_calendar_removed">Отстрането од календар</string>
+  <string name="morphe_live_stream_calendar_stream_time">Време на преносот</string>
+  <string name="morphe_live_stream_calendar_stream_title">Наслов на преносот</string>
   <!-- interaction.loop.loopCountPatch -->
   <string name="morphe_loop_count_screen_title">Број на повторувања</string>
   <string name="morphe_loop_count_screen_summary">Изберете колку пати видеото да се повтори пред следното видео</string>
@@ -459,7 +496,14 @@ Second \"item\" text"</string>
   <string name="morphe_save_to_playlist_search_hint">Пребарувај листи за репродукција</string>
   <!-- interaction.postimages.openPostImagesFullscreenPatch -->
   <string name="morphe_open_post_images_fullscreen_title">Отвори слики од објава во цел екран</string>
-  <string name="morphe_open_post_images_fullscreen_summary">Допирот на слика од објава ја отвора во цел екран, наместо во фидот на објавите</string>
+  <string name="morphe_open_post_images_fullscreen_summary">Допирањето на слика од објава ја отвора на цел екран, наместо во фидот на објавите или заедницата</string>
+  <string name="morphe_open_post_images_fullscreen_failed">Не можеше да се вчита сликата</string>
+  <string name="morphe_show_full_feed_post_text_title">Прикажи го целиот текст на објавите во полицата на заедницата</string>
+  <string name="morphe_show_full_feed_post_text_summary">Текстот на објавите во полиците на заедницата во фидот не се скратува</string>
+  <string name="morphe_expand_feed_post_text_title">Прошири текст на објавите во полицата на заедницата</string>
+  <string name="morphe_expand_feed_post_text_summary">Допирањето на скратен текст на објава во полицата на заедницата го проширува или собира, наместо да ја отвора заедницата</string>
+  <string name="morphe_disable_post_card_community_navigation_title">Оневозможи допирање на објавите во полицата на заедницата</string>
+  <string name="morphe_disable_post_card_community_navigation_summary">Допирањето на објава во полицата на заедницата не ја отвора заедницата. Допрете го насловот на полицата за да ја отворите</string>
   <!-- interaction.postimages.postImageDownloadPatch -->
   <string name="morphe_post_image_download_title">Преземај слики од објави</string>
   <string name="morphe_post_image_download_summary">Копче за преземање се прикажува покрај копчето за споделување на објавите со слики или GIF-ови, а ставка за преземање е додадена во нивното мени</string>
@@ -802,7 +846,7 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">Прикажува ја позадината на контролните копчиња и зад копчињата на врвот на плејерот, за да останат читливи над светло видео</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">За backgrounds на стаклени контроли на плеерот</string>
-  <string name="morphe_glass_player_control_buttons_summary">Ги црта позадината на копчињата за контрола на плејерот, времето на видеото, брзите акции за цел екран, копчињата за прескокнување на SponsorBlock и преклопот за контроли со прелистување како матирано стакло. Потребен е Android 12 или понова верзија</string>
+  <string name="morphe_glass_player_control_buttons_summary">Ја црта позадината на копчињата за контрола на плеерот, времето на видеото, брзите дејства на цел екран, копчињата за прескокнување на SponsorBlock, слојот со контроли за повлекување и топлинската мапа што се прикажува при пребарување како матирано стакло. Бара Android 12 или понов</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Ивица на стаклените контроли на пуштачот</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Црта светлезна ивица околу стаклото на контролите на пуштачот</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Нијанса на стаклени контроли на плеерот</string>
@@ -1354,6 +1398,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_account_menu_liked_videos_title">Скриј ги \"Додадени во омилени видеа\"</string>
   <string name="morphe_hide_account_menu_privacy_tos_footer_title">Скриј го подножјето за \"Политика за приватност\" и \"Услови на користење\"</string>
   <string name="morphe_hide_account_menu_watch_later_title">Скриј ги \"Гледај подоцна\"</string>
+  <string name="morphe_hide_account_menu_your_videos_title">Сокриј „Вашите видеа“</string>
   <string name="morphe_hide_album_cards_title">Скриј ги албумските картички</string>
   <string name="morphe_hide_album_cards_summary">Прикриј ги картичките на албуми под описот на изведувачот</string>
   <string name="morphe_hide_artist_cards_title">Скриј ги картичките на изведувачите</string>
@@ -1637,11 +1682,9 @@ Second \"item\" text"</string>
   <string name="morphe_unwatched_videos_subscriptions_title">Претплати</string>
   <string name="morphe_unwatched_videos_search_title">Резултати од пребарувањето</string>
   <string name="morphe_unwatched_videos_channels_title">Страници на канали</string>
+  <string name="morphe_unwatched_videos_related_title">Поврзани видеа</string>
   <string name="morphe_unwatched_videos_about_category_title">За негледани видеа</string>
-  <string name="morphe_unwatched_videos_about_summary">"Видеата се кријат од лентата за напредок на гледањето на нивната сликичка
-Видеата без лента за напредок секогаш се прикажуваат. Shorts, плејлистите и миксовите никогаш не се кријат
-Избраните екрани се филтрирани и ја прикажуваат контролата на алатката
-Контролата на алатката ја освежува страницата. По промената на филтерот овде, освежете ја или повторно отворете страницата за да ја филтрирате повторно"</string>
+  <string name="morphe_unwatched_videos_about_summary">"Видеата се скриени според лентата за напредок на гледање на нивната минијатура\nВидеата без лента за напредок секогаш се прикажуваат. Shorts, листи за репродукција и миксеви никогаш не се скриени\nИзбраните екрани се филтрирани и го прикажуваат копчето во алатката. Поврзаните видеа се филтрирани, но немаат копче\nКопчето во алатката ја повторно вчитува страницата. По промена на филтерот овде, освежете или повторно отворете страница за да ја филтрирате повторно"</string>
   <string name="morphe_unwatched_videos_show_all">Прикажи ги сите видеа</string>
   <string name="morphe_unwatched_videos_chip">Негледани</string>
   <string name="morphe_unwatched_videos_show_unwatched">Прикажи негледани видеа</string>
@@ -1825,40 +1868,25 @@ Second \"item\" text"</string>
   <string name="morphe_hide_timestamp_title">Скриј временска ознака на видео</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">Течно стакло</string>
-  <string name="morphe_liquid_glass_settings_summary">Ги црта стаклената лента за навигација, мини-плеерот, менијата, значките на сликите-минијатури, како и копчињата на плеерот и мини-плеерот како течно стакло</string>
+  <string name="morphe_liquid_glass_settings_summary">Ја црта стаклената навигациона лента, мини плеерот, менијата, значките на минијатурите, snackbar и копчињата на плеерот и мини плеерот како течно стакло</string>
   <string name="morphe_liquid_glass_badges_summary">Применува течно стакло на стаклените ознаки на сликите</string>
   <string name="morphe_liquid_glass_badges_title">Ознаки на сликите</string>
   <string name="morphe_liquid_glass_menus_summary">Применува течно стакло на стаклените листови, менијата и прозорците</string>
   <string name="morphe_liquid_glass_menus_title">Менија и искокачки прозорци</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Применува течно стакло на минималистичкиот стаклен миниплеер</string>
-  <string name="morphe_liquid_glass_miniplayer_title">Миниплеер</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Применува течно стакло на стаклената лента за навигација</string>
-  <string name="morphe_liquid_glass_navigation_bar_title">Лента за навигација</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Применува течно стакло на стаклените контроли на плеерот и на копчињата на мини-плеерот доколку стаклените контроли на плеерот се вклучени</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Применува течно стакло на стаклените контроли на плеерот, на топлинската мапа што се прикажува при пребарување и на копчињата на мини плеерот ако се вклучени стаклените контроли на плеерот</string>
   <string name="morphe_liquid_glass_player_buttons_title">Копчиња на плеерот и мини-плеерот</string>
-  <string name="morphe_liquid_glass_settings_summary_none">Вклучено, но не е применето никаде</string>
-  <string name="morphe_liquid_glass_settings_summary_off">Исклучено</string>
-  <string name="morphe_liquid_glass_settings_summary_on">Вклучено: %s</string>
+  <string name="morphe_liquid_glass_snackbar_summary">Применува течно стакло на стаклениот snackbar</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Прикажува копче за пребарување во сопствен стаклен круг</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Одвоено копче за пребарување</string>
   <string name="morphe_liquid_glass_studio_enabled_summary">Го вклучува или исклучува ефектот на течно стакло насекаде</string>
-  <string name="morphe_liquid_glass_studio_hint">Повлечете го прегледот или допрете ги разделите</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">Држете и влечете низ разделите со подигната стаклена леќа</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">Држете и поместувајте раздели</string>
-  <string name="morphe_liquid_glass_studio_note">Течното стакло се црта над стаклената лента за навигација, стаклениот мини-плеер, стаклените менија, стаклените значки на сликите во минијатура и стаклените контроли на плеерот. Вклучете ги истите во нивните сопствени поставки. Копчињата на мини-плеерот ја користат поставката на стаклените контроли на плеерот</string>
-  <string name="morphe_liquid_glass_studio_preview_dark">Темно</string>
-  <string name="morphe_liquid_glass_studio_preview_light">Светло</string>
-  <string name="morphe_liquid_glass_studio_preview_move">Помести</string>
-  <string name="morphe_liquid_glass_studio_preview_pause">Пауза</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_home">Почетна</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
   <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">Претплати</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_you">Вие</string>
-  <string name="morphe_liquid_glass_studio_section_navigation_bar">Лента за навигација</string>
   <string name="morphe_liquid_glass_studio_section_where">Каде да се користи</string>
   <string name="morphe_liquid_glass_studio_tint_summary">Додава мек слој за иконите и текстот да останат лесни за читање над светлата содржина</string>
   <string name="morphe_liquid_glass_studio_tint_title">Нијанса</string>
-  <string name="morphe_liquid_glass_studio_title">Течно стакло</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Превод на разговор во живо</string>
   <string name="morphe_live_chat_translate_screen_summary">Преведи пораки од чет во живо и репродукција на чет во живо</string>
@@ -2115,14 +2143,13 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_icon_style_title">Стил на иконата за Shorts</string>
   <string name="morphe_shorts_like_photo_title">Срце за лајк на Shorts</string>
   <string name="morphe_shorts_like_photo_summary">Изберете PNG или фотографија за да го пополните срцето за „свиѓање“ на Shorts</string>
+  <string name="morphe_shorts_like_photo_heart_shape_summary">Ја сече фотографијата во форма на срце. Исклучете за да се прикаже оригиналниот PNG</string>
   <string name="morphe_shorts_like_photo_studio_big_heart_summary">Исто така го пополнува големото срце што се појавува кога ќе се допре двапати Short</string>
   <string name="morphe_shorts_like_photo_studio_big_heart_title">Пополнете го и големото срце</string>
   <string name="morphe_shorts_like_photo_studio_change">Променете ја фотографијата</string>
   <string name="morphe_shorts_like_photo_studio_enabled_summary">Го заменува срцето за „свиѓање“ само во Shorts</string>
   <string name="morphe_shorts_like_photo_studio_enabled_title">Прикажи во Shorts</string>
   <string name="morphe_shorts_like_photo_studio_heart_fill">Полнатост на срцето</string>
-  <string name="morphe_shorts_like_photo_studio_hint">Допрете го срцето за да тестирате</string>
-  <string name="morphe_shorts_like_photo_studio_original">Оригинален PNG</string>
   <string name="morphe_shorts_like_photo_studio_pick">Изберете фотографија или PNG</string>
   <string name="morphe_shorts_like_photo_studio_preview_liked_custom">Додадено е во омилени со фотографија. Допрете за да тргнете</string>
   <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">Додадено е во омилени. Изберете фотографија подолу</string>
@@ -2130,15 +2157,8 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_like_photo_studio_preview_unliked">Не е во омилени. Допрете за да додадете</string>
   <string name="morphe_shorts_like_photo_studio_rim_summary">Додава тенка рамка околу фотографиите што го пополнуваат срцето</string>
   <string name="morphe_shorts_like_photo_studio_rim_title">Тенка бела рамка</string>
-  <string name="morphe_shorts_like_photo_studio_section_options">Options</string>
-  <string name="morphe_shorts_like_photo_studio_section_shape">Форма на полнење</string>
   <string name="morphe_shorts_like_photo_studio_size_summary">Поголемата фотографија целосно ги покрива црвените рабови</string>
   <string name="morphe_shorts_like_photo_studio_size_title">Големина на фотографијата</string>
-  <string name="morphe_shorts_like_photo_studio_title">Срце за омилени Shorts</string>
-  <string name="morphe_shorts_like_photo_summary_heart_fill">Пополнување на срцето, само во Shorts</string>
-  <string name="morphe_shorts_like_photo_summary_no_photo">Изберете PNG или фотографија за да го пополните срцето за омилени во Shorts</string>
-  <string name="morphe_shorts_like_photo_summary_off">Исклучено. Фотографијата е зачувана</string>
-  <string name="morphe_shorts_like_photo_summary_original">Оригинален PNG, само на Shorts</string>
   <string name="morphe_shorts_like_photo_toast_invalid">Сликата не може да се вчита</string>
   <string name="morphe_shorts_like_photo_toast_updated">Срцето за Shorts што се допаѓа е ажурирано</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
@@ -2155,19 +2175,14 @@ Second \"item\" text"</string>
   <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <string name="morphe_shorts_seekbar_position_title">Лента за потрага за Shorts</string>
   <string name="morphe_shorts_seekbar_position_summary">Поместете ја лентата за потрага на Shorts плеерот и променете ги неговите странични маргини</string>
-  <string name="morphe_shorts_seekbar_position_summary_default">Стандардна позиција</string>
-  <string name="morphe_shorts_seekbar_position_summary_height">Висина %s%%</string>
   <string name="morphe_shorts_seekbar_studio_height_summary">Поместете ја лентата за потрага од дното (0%) кон врвот (100%)</string>
   <string name="morphe_shorts_seekbar_studio_height_title">Висина</string>
-  <string name="morphe_shorts_seekbar_studio_note">Допрете и повлечете во прегледот погоре за да ја поставите лентата за потрага на таа висина</string>
   <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (околу %2$s dp)</string>
-  <string name="morphe_shorts_seekbar_studio_section_position">Позиција</string>
   <string name="morphe_shorts_seekbar_studio_side_margin_summary">Ги држи краите на лентата за потрага подалеку од заоблените агли на екранот. 0 ја задржува стандардната маргина</string>
   <string name="morphe_shorts_seekbar_studio_side_margin_title">Страначен простор</string>
-  <string name="morphe_shorts_seekbar_studio_title">Лента за потрага за Shorts</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Снакбар</string>
-  <string name="morphe_snackbar_screen_summary">Скријте ги snackbar-ите или променете ги нивните бои и форма</string>
+  <string name="morphe_snackbar_screen_summary">Скријте ги snackbar-овите, прикажете ги како стакло или променете им боја и облик</string>
   <string name="morphe_custom_snackbar_color_dark_title">Боја на позадината на темната тема</string>
   <string name="morphe_custom_snackbar_color_dark_summary">Боја на позадината на snackbars во темната тема. Текстот е црн или бел, во зависност од тоа што е полесно за читање</string>
   <string name="morphe_custom_snackbar_color_light_title">Боја на позадината за светла тема</string>
@@ -2177,6 +2192,8 @@ Second \"item\" text"</string>
   <string name="morphe_custom_snackbar_stroke_color_summary">Боја на рамката околу snackbars. Проѕирна боја значи дека нема рамка</string>
   <string name="morphe_custom_snackbar_theme_title">Прилагоден snackbar</string>
   <string name="morphe_custom_snackbar_theme_summary">Snackbar-ите ги користат боите и радиусот на аглите подолу наместо боите на спротивната тема</string>
+  <string name="morphe_snackbar_glass_title">Стаклен snackbar</string>
+  <string name="morphe_snackbar_glass_summary">Snackbar-овите се прикажуваат како матирано стакло преку страницата. Прилагодените бои не се користат</string>
   <string name="morphe_hide_snackbar_title">Скриј го snackbar-от</string>
   <string name="morphe_hide_snackbar_ai_hint">Малата лента со пораки што се појавува на дното, како на пример „Зачувано за подоцна“</string>
   <!-- layout.startpage.changeStartPagePatch -->
@@ -2235,6 +2252,9 @@ Second \"item\" text"</string>
   <!-- layout.thumbnails.bypassImageRegionRestrictionsPatch -->
   <string name="morphe_bypass_image_region_restrictions_title">Поминете ги ограничувањата на регионот на сликата</string>
   <string name="morphe_bypass_image_region_restrictions_summary">Пренасочува барања за слички до алтернативен сервер за да се реши проблемот со недостатните слики во ограничените земји</string>
+  <!-- layout.thumbnails.uncensorThumbnailsPatch -->
+  <string name="morphe_uncensor_thumbnails_title">Одцензурирај минијатури</string>
+  <string name="morphe_uncensor_thumbnails_summary">Ги прикажува минијатурите што YouTube ги замаглува како чувствителна содржина, без замаглување</string>
   <!-- layout.widesearchbar.wideSearchBarPatch -->
   <string name="morphe_searchbar_type_title">Лента за пребарување</string>
   <string name="morphe_searchbar_type_entry_disabled">Оневозможено</string>
@@ -2847,6 +2867,16 @@ AVC (H.264)
   <string name="morphe_shorts_playback_speed_flyout_title">Брзина на репродукција · %s</string>
   <string name="morphe_shorts_playback_speed_flyout_button_title">Прикажи ја брзината на репродукција во менито за Shorts</string>
   <string name="morphe_shorts_playback_speed_flyout_button_summary">Додава ставка за брзина на репродукција во менито на Shorts плеерот</string>
+  <!-- video.speed.shorts.shortsSpeedLockPatch -->
+  <string name="morphe_shorts_speed_lock_title">Задржете на страната на Short за побрза репродукција</string>
+  <string name="morphe_shorts_speed_lock_summary">Задржувањето на левата или десната страна пушта со брзина на допир и задржување. Повлечете надолу додека држите за да ја задржите таа брзина, а повторно повлечете надолу за нормална брзина</string>
+  <string name="morphe_shorts_speed_lock_speed_pill">Брзина %s</string>
+  <string name="morphe_shorts_speed_lock_locked_pill">Заклучено на брзина %s</string>
+  <string name="morphe_shorts_speed_lock_normal_pill">Назад на нормална брзина</string>
+  <string name="morphe_shorts_speed_lock_slide_to_lock">Повлечете надолу за да заклучите %s</string>
+  <string name="morphe_shorts_speed_lock_release_to_lock">Пуштете за да заклучите %s</string>
+  <string name="morphe_shorts_speed_lock_slide_for_normal">Повлечете надолу за нормална брзина</string>
+  <string name="morphe_shorts_speed_lock_release_for_normal">Пуштете за нормална брзина</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">Превод со глас</string>
   <string name="morphe_vot_enabled_ai_hint">Дублирај странби од видеа преку гласно читање на преведените титлови со TTS</string>
@@ -2897,6 +2927,45 @@ AVC (H.264)
   <string name="morphe_vot_voice_gender_male">Машки</string>
   <string name="morphe_vot_voice_gender_male_multilingual">Мултијазичен машки</string>
   <string name="morphe_vot_voice_unavailable">Гласот %1$s не одговара, се користи %2$s</string>
+  <string name="morphe_vot_yandex_account_title">Yandex сметка</string>
+  <string name="morphe_vot_yandex_account_sign_out_message">Живиот глас на Yandex бара сметка. За да го отстраните и пристапот на апликацијата, отворете ги поставките на вашата Yandex сметка</string>
+  <string name="morphe_vot_yandex_account_signed_in">Најавени сте</string>
+  <string name="morphe_vot_yandex_account_signed_in_name">Најавени како %s</string>
+  <string name="morphe_vot_yandex_account_signed_out">Не сте најавени. Само живиот глас на Yandex бара сметка</string>
+  <string name="morphe_vot_yandex_account_signed_out_toast">Одјавени сте од Yandex</string>
+  <string name="morphe_vot_yandex_almost_ready">Скоро готово</string>
+  <!-- Translation provider while a Yandex voice is selected. The placeholder is the provider used until the voice is ready, such as Google Translate. -->
+  <string name="morphe_vot_yandex_and_fallback">Yandex, потоа %s</string>
+  <string name="morphe_vot_yandex_checking">Се бара превод</string>
+  <string name="morphe_vot_yandex_custom_server_title">Прилагоден Yandex прокси сервер</string>
+  <string name="morphe_vot_yandex_custom_server_summary">Адреса на сервер што работи vot-worker, како vot.example.com</string>
+  <string name="morphe_vot_yandex_downloading">Се презема аудиото на видеото</string>
+  <string name="morphe_vot_yandex_failed_connection">Yandex не е достапен. Во вашата мрежа може да биде потребен VPN, или прокси сервер во поставките</string>
+  <string name="morphe_vot_yandex_failed_no_speech">Yandex не најде говор во ова видео</string>
+  <string name="morphe_vot_yandex_failed_private_video">Приватните видеа не се испраќаат до Yandex</string>
+  <string name="morphe_vot_yandex_failed_same_language">Ова видео веќе е на избраниот јазик</string>
+  <string name="morphe_vot_yandex_failed_server_address">Адресата на прилагодениот Yandex прокси сервер недостасува или не е валидна</string>
+  <string name="morphe_vot_yandex_failed_source_audio">Не можеше да се добие аудиото на ова видео за Yandex</string>
+  <string name="morphe_vot_yandex_failed_too_long">Yandex не преведува видеа подолги од 4 часа</string>
+  <string name="morphe_vot_yandex_failed_translation">Yandex не можеше да го преведе ова видео</string>
+  <string name="morphe_vot_yandex_intro_title">Yandex гласови</string>
+  <string name="morphe_vot_yandex_intro_message">"Yandex и преведува и зборува, затоа давателот на превод се користи само додека гласот од Yandex не е готов.\n\nYandex ја добива врската и насловот на секое видео што го преведувате, како и вашата IP адреса. Ако претходно никој не го превел видеото, неговото аудио се презема и се испраќа до Yandex. Ова користи околу 0,7 MB за секоја минута од видеото, дури и на мобилни податоци"</string>
+  <!-- Which part of a file is being sent, such as "Part 1 of 3". -->
+  <string name="morphe_vot_yandex_part">Дел %1$s од %2$s</string>
+  <string name="morphe_vot_yandex_partly_ready">Почетокот е готов, останатото се преведува</string>
+  <string name="morphe_vot_yandex_ready">Преводот е готов</string>
+  <string name="morphe_vot_yandex_remaining">Уште околу %s секунди</string>
+  <string name="morphe_vot_yandex_server_title">Yandex прокси сервер</string>
+  <string name="morphe_vot_yandex_server_direct">Директна врска</string>
+  <string name="morphe_vot_yandex_server_user_dialog_message">"Прокси серверот помага ако Yandex е блокиран во вашата мрежа. Наведените сервери ги одржуваат волонтери, не Yandex или Morphe, и можат да престанат да работат во секое време.\n\nСопственикот на серверот може да ги види вашата IP адреса, видеата што ги преведувате и аудиото испратено до Yandex.\n\nЖивиот глас работи само директно или со прилагоден сервер, кој исто така го добива пристапот до вашата Yandex сметка"</string>
+  <string name="morphe_vot_yandex_sign_in_again">Најавете се повторно на Yandex за да го користите живиот глас</string>
+  <string name="morphe_vot_yandex_sign_in_failed">Не можеше да се најавите на Yandex</string>
+  <string name="morphe_vot_yandex_track_downloading">Се презема преводот: %s%%</string>
+  <string name="morphe_vot_yandex_translating">Yandex преведува</string>
+  <string name="morphe_vot_yandex_uploading">Аудиото се испраќа до Yandex</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, во живо</string>
+  <string name="morphe_vot_yandex_voice_live_summary">Го копира оригиналниот глас што е можно поверно. Бара Yandex сметка</string>
+  <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">Сите поставки</string>
   <string name="morphe_clear_all">Исчисти сè</string>

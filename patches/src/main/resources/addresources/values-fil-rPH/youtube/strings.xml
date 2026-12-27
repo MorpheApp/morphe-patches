@@ -111,6 +111,8 @@ Second \"item\" text"</string>
   <string name="morphe_copy_comments_title">Kopyahin ang mga komento</string>
   <string name="morphe_copy_comments_summary">Pindutin nang matagal ang isang komento upang kopyahin ito</string>
   <string name="morphe_copy_comments_success">Nakopya ang komento sa clipboard</string>
+  <string name="morphe_copy_post_text_title">Kopyahin ang teksto ng post</string>
+  <string name="morphe_copy_post_text_summary">Pindutin nang matagal ang isang post para kopyahin ang buong teksto nito, sa halip na pumili ng bahagi nito</string>
   <string name="morphe_copy_select_text_title">Piliin ang teksto ng mga deskripsyon at post</string>
   <string name="morphe_copy_select_text_summary">I-tap at i-hold ang deskripsyon ng video o isang post upang piliin at kopyahin ang anumang bahagi nito</string>
   <string name="morphe_copy_select_text_copy_all">Kopyahin lahat</string>
@@ -289,6 +291,41 @@ Folder ng export: %s"</string>
   <string name="morphe_keyboard_shortcuts_show_list_summary">Binubuksan ng app ang sarili nitong listahan ng mga shortcut kapag pinindot ang control nang mag-isa. I-off ito para itigil iyon. Gumagana pa rin ang Control bilang bahagi ng shortcut</string>
   <string name="morphe_keyboard_shortcuts_hide_controls_title">Panatilihing nakatago ang mga player control</string>
   <string name="morphe_keyboard_shortcuts_hide_controls_summary">Pinipigilan ang paglitaw ng mga player control kapag ang isang shortcut ay nag-pause o nag-seek, dahil keyboard ang ginamit mo sa halip na ang mga button</string>
+  <!-- interaction.livecalendar.liveStreamCalendarPatch -->
+  <string name="morphe_live_stream_calendar_title">Idagdag ang mga live stream sa kalendaryo</string>
+  <!-- 'Notify me' should be translated using the same localized wording YouTube displays for the button of an upcoming live stream. -->
+  <string name="morphe_live_stream_calendar_summary">Kapag pinindot ang \'Ipaalam sa akin\' sa paparating na live stream, iaalok na idagdag ito sa iyong kalendaryo, at kapag pinatay ang paalala, iaalok na alisin ito</string>
+  <string name="morphe_live_stream_calendar_access_allow">Payagan</string>
+  <string name="morphe_live_stream_calendar_access_first">Payagan muna ang access sa kalendaryo</string>
+  <string name="morphe_live_stream_calendar_access_message">Pagkatapos, piliin ang kalendaryo</string>
+  <string name="morphe_live_stream_calendar_access_settings">Buksan ang Permissions, saka payagan ang Calendar</string>
+  <string name="morphe_live_stream_calendar_access_title">Kailangan ng access sa kalendaryo</string>
+  <string name="morphe_live_stream_calendar_add">Idagdag</string>
+  <string name="morphe_live_stream_calendar_add_duplicate">Idagdag pa rin</string>
+  <string name="morphe_live_stream_calendar_add_title">Idagdag sa kalendaryo</string>
+  <string name="morphe_live_stream_calendar_added">Naidagdag sa %s</string>
+  <string name="morphe_live_stream_calendar_already_added">Naidagdag na</string>
+  <string name="morphe_live_stream_calendar_another_message">Nasa %s na ang stream na ito</string>
+  <string name="morphe_live_stream_calendar_another_title">Idagdag sa ibang kalendaryo?</string>
+  <string name="morphe_live_stream_calendar_change">Palitan</string>
+  <string name="morphe_live_stream_calendar_choose_title">Piliin ang kalendaryo</string>
+  <string name="morphe_live_stream_calendar_duplicate_message">Ang muling pagdagdag ng stream na ito ay gagawa ng duplicate na event</string>
+  <string name="morphe_live_stream_calendar_duplicate_title">Nasa kalendaryong ito na</string>
+  <string name="morphe_live_stream_calendar_edited_message">Binago ang event na ito pagkatapos itong idagdag mula sa YouTube. Tingnan kung hindi mo na ito kailangan</string>
+  <string name="morphe_live_stream_calendar_failed">Hindi mapalitan ang kalendaryo</string>
+  <string name="morphe_live_stream_calendar_linked_message">Naka-link sa stream ang event na ito, pero maaaring ikaw mismo ang gumawa nito. Tingnan muna bago ito alisin</string>
+  <string name="morphe_live_stream_calendar_no_calendar">Walang nakitang kalendaryong pagdadagdagan</string>
+  <string name="morphe_live_stream_calendar_no_start_time">Hindi mahanap kung kailan magsisimula ang stream</string>
+  <string name="morphe_live_stream_calendar_open_app">Buksan ang calendar app</string>
+  <string name="morphe_live_stream_calendar_original_time">Orihinal na oras</string>
+  <string name="morphe_live_stream_calendar_original_title">Orihinal na pamagat</string>
+  <string name="morphe_live_stream_calendar_remove">Alisin</string>
+  <string name="morphe_live_stream_calendar_remove_another_title">Alisin din ang isa pa?</string>
+  <string name="morphe_live_stream_calendar_remove_title">Alisin sa kalendaryo</string>
+  <string name="morphe_live_stream_calendar_remove_unsure_title">Alisin ang event na ito?</string>
+  <string name="morphe_live_stream_calendar_removed">Naalis sa kalendaryo</string>
+  <string name="morphe_live_stream_calendar_stream_time">Oras ng stream</string>
+  <string name="morphe_live_stream_calendar_stream_title">Pamagat ng stream</string>
   <!-- interaction.loop.loopCountPatch -->
   <string name="morphe_loop_count_screen_title">Bilang ng loop</string>
   <string name="morphe_loop_count_screen_summary">Piliin kung ilang beses mag-lo-loop ang isang video bago ang susunod na video</string>
@@ -459,7 +496,14 @@ Impormasyon: Maaaring hindi gumana sa mga live stream"</string>
   <string name="morphe_save_to_playlist_search_hint">Maghanap ng mga playlist</string>
   <!-- interaction.postimages.openPostImagesFullscreenPatch -->
   <string name="morphe_open_post_images_fullscreen_title">Buksan ang mga imahe ng post sa fullscreen</string>
-  <string name="morphe_open_post_images_fullscreen_summary">Ang pag-tap sa imahe ng isang post ay bubuksan ito sa fullscreen, sa halip na sa feed ng mga post</string>
+  <string name="morphe_open_post_images_fullscreen_summary">Ang pag-tap sa larawan ng post ay magbubukas nito sa fullscreen, sa halip na sa feed ng mga post o sa komunidad</string>
+  <string name="morphe_open_post_images_fullscreen_failed">Hindi na-load ang larawan</string>
+  <string name="morphe_show_full_feed_post_text_title">Ipakita ang buong teksto ng mga post sa community shelf</string>
+  <string name="morphe_show_full_feed_post_text_summary">Hindi pinuputol ang teksto ng mga post sa community shelf ng feed</string>
+  <string name="morphe_expand_feed_post_text_title">I-expand ang teksto ng mga post sa community shelf</string>
+  <string name="morphe_expand_feed_post_text_summary">Ang pag-tap sa putol na teksto ng post sa community shelf ay nagpapalawak o nagpapaliit dito, sa halip na buksan ang komunidad</string>
+  <string name="morphe_disable_post_card_community_navigation_title">I-disable ang pag-tap sa mga post sa community shelf</string>
+  <string name="morphe_disable_post_card_community_navigation_summary">Ang pag-tap sa post sa community shelf ay hindi magbubukas ng komunidad. I-tap ang pamagat ng shelf para buksan ito</string>
   <!-- interaction.postimages.postImageDownloadPatch -->
   <string name="morphe_post_image_download_title">I-download ang mga imahe ng post</string>
   <string name="morphe_post_image_download_summary">May lalabas na button para sa pag-download sa tabi ng button na Share ng mga post na may mga imahe o GIF, at may idaragdag na download item sa kanilang menu</string>
@@ -802,7 +846,7 @@ Para ma-access ang Settings, i-enable ang Settings button via:
   <string name="morphe_player_top_buttons_background_summary">Ipinapakita rin ang background ng mga control button sa likod ng mga button sa itaas ng player, para manatili itong nababasa sa ibabaw ng maliwanag na video</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Background ng glass player controls</string>
-  <string name="morphe_glass_player_control_buttons_summary">Iguguhit ang background ng mga player control button, ang oras ng video, ang mga fullscreen quick action, ang mga SponsorBlock skip button at ang swipe controls overlay bilang frosted glass. Nangangailangan ng Android 12 o mas bago</string>
+  <string name="morphe_glass_player_control_buttons_summary">Ginagawang frosted glass ang background ng mga button ng player, ang oras ng video, ang mabilisang aksyon sa fullscreen, ang mga SponsorBlock skip button, ang overlay ng swipe controls, at ang heatmap na lumalabas habang nag-seek. Kailangan ng Android 12 o mas bago</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Gilid ng glass player controls</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Gumuhit ng light edge sa paligid ng glass ng mga player control</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Tint ng glass player controls</string>
@@ -1354,6 +1398,7 @@ Mga Setting → Playback (o Autoplay) → Autoplay ng susunod na video."</string
   <string name="morphe_hide_account_menu_liked_videos_title">Itago ang \'Mga nagustuhang video\'</string>
   <string name="morphe_hide_account_menu_privacy_tos_footer_title">Itago ang footer ng \'Patakaran sa Privacy\' \'Mga tuntunin ng Serbisyo\'</string>
   <string name="morphe_hide_account_menu_watch_later_title">Itago ang \'Panoorin mamaya\'</string>
+  <string name="morphe_hide_account_menu_your_videos_title">Itago ang \'Your videos\'</string>
   <string name="morphe_hide_album_cards_title">Itago ang mga album card</string>
   <string name="morphe_hide_album_cards_summary">Itinatago ang mga album card sa ilalim ng paglalarawan ng artist</string>
   <string name="morphe_hide_artist_cards_title">Itago ang mga artist card</string>
@@ -1637,11 +1682,12 @@ Ang mga keyword ay maaaring anumang text na ipinapakita sa mga titulo ng video. 
   <string name="morphe_unwatched_videos_subscriptions_title">Subkripsyon</string>
   <string name="morphe_unwatched_videos_search_title">Mga resulta ng paghahanap</string>
   <string name="morphe_unwatched_videos_channels_title">Mga pahina ng channel</string>
+  <string name="morphe_unwatched_videos_related_title">Mga kaugnay na video</string>
   <string name="morphe_unwatched_videos_about_category_title">Tungkol sa mga hindi pa napanood na video</string>
-  <string name="morphe_unwatched_videos_about_summary">"Ang mga video ay nakatago base sa watch progress bar ng kanilang thumbnail
-Ang mga video na walang progress bar ay laging ipinapakita. Ang Shorts, mga playlist at mix ay hindi kailanman itinatago
-Ang mga napiling screen ay sinasala at ipinapakita ang toolbar toggle
-Inire-reload ng toolbar toggle ang pahina. Pagkatapos baguhin ang filter dito, i-refresh o muling buksan ang pahina para masala ito muli"</string>
+  <string name="morphe_unwatched_videos_about_summary">"Nakatago ang mga video ayon sa progress bar ng thumbnail nila
+Ang mga video na walang progress bar ay palaging ipinapakita. Hindi kailanman nakatago ang Shorts, playlist, at mix
+Sinasala ang mga napiling screen at ipinapakita ang toolbar toggle. Sinasala ang mga kaugnay na video, pero walang toggle
+Nire-reload ng toolbar toggle ang pahina. Pagkatapos baguhin ang filter dito, i-refresh o buksang muli ang pahina para ma-filter ito ulit"</string>
   <string name="morphe_unwatched_videos_show_all">Ipakita ang lahat ng video</string>
   <string name="morphe_unwatched_videos_chip">Hindi pa napanood</string>
   <string name="morphe_unwatched_videos_show_unwatched">Ipakita ang mga hindi pa napanood na video</string>
@@ -1825,40 +1871,25 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_hide_timestamp_title">Itago ang timestamp ng video</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">Liquid glass</string>
-  <string name="morphe_liquid_glass_settings_summary">Iginuhit ang glass navigation bar, miniplayer, mga menu, thumbnail badge, at mga button ng player at miniplayer bilang liquid glass</string>
+  <string name="morphe_liquid_glass_settings_summary">Ipinapakita ang glass navigation bar, miniplayer, menu, thumbnail badge, snackbar, at mga button ng player at miniplayer bilang liquid glass</string>
   <string name="morphe_liquid_glass_badges_summary">Naglalapat ng liquid glass sa mga glass thumbnail badge</string>
   <string name="morphe_liquid_glass_badges_title">Mga thumbnail badge</string>
   <string name="morphe_liquid_glass_menus_summary">Naglalapat ng liquid glass sa mga glass sheet, menu at popup</string>
   <string name="morphe_liquid_glass_menus_title">Mga menu at popup</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Naglalapat ng liquid glass sa glass minimalistic na miniplayer</string>
-  <string name="morphe_liquid_glass_miniplayer_title">Miniplayer</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Naglalapat ng liquid glass sa glass navigation bar</string>
-  <string name="morphe_liquid_glass_navigation_bar_title">Navigation bar</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Naglalapat ng liquid glass sa mga glass player control at sa mga button ng miniplayer kung naka-on ang mga glass player control</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Ipinapatupad ang liquid glass sa glass player controls, sa heatmap na lumalabas habang nag-seek, at sa mga button ng miniplayer kung naka-on ang glass player controls</string>
   <string name="morphe_liquid_glass_player_buttons_title">Mga button ng player at miniplayer</string>
-  <string name="morphe_liquid_glass_settings_summary_none">Naka-on, pero hindi nailapat kahit saan</string>
-  <string name="morphe_liquid_glass_settings_summary_off">Naka-off</string>
-  <string name="morphe_liquid_glass_settings_summary_on">Naka-on: %s</string>
+  <string name="morphe_liquid_glass_snackbar_summary">Ipinapatupad ang liquid glass sa glass snackbar</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Nagpapakita ng button sa paghahanap sa sarili nitong glass circle</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Hiwalay na search button</string>
   <string name="morphe_liquid_glass_studio_enabled_summary">Binubuksan o pinapatay ang liquid glass effect kahit saan</string>
-  <string name="morphe_liquid_glass_studio_hint">I-drag ang preview o i-tap ang mga tab</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">I-hold at i-drag sa mga tab gamit ang nakataas na glass lens</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">I-hold at i-slide ang mga tab</string>
-  <string name="morphe_liquid_glass_studio_note">Ang liquid glass ay iginuguhit sa ibabaw ng glass navigation bar, glass miniplayer, glass menu, glass thumbnail badge at glass player control. I-on ang mga ito sa kani-kanilang setting. Ang mga button ng miniplayer ay gumagamit ng setting ng glass player control</string>
-  <string name="morphe_liquid_glass_studio_preview_dark">Madilim</string>
-  <string name="morphe_liquid_glass_studio_preview_light">Maliwanag</string>
-  <string name="morphe_liquid_glass_studio_preview_move">Ilipat</string>
-  <string name="morphe_liquid_glass_studio_preview_pause">I-pause</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_home">Bahay</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
   <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">Mga Subs</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_you">Ikaw</string>
-  <string name="morphe_liquid_glass_studio_section_navigation_bar">Navigation bar</string>
   <string name="morphe_liquid_glass_studio_section_where">Saan ito gagamitin</string>
   <string name="morphe_liquid_glass_studio_tint_summary">Nagdaragdag ng malambot na layer para manatiling madaling basahin ang mga icon at text sa ibabaw ng maliwanag na content</string>
   <string name="morphe_liquid_glass_studio_tint_title">Tint</string>
-  <string name="morphe_liquid_glass_studio_title">Liquid glass</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">Pagsasalin ng live chat</string>
   <string name="morphe_live_chat_translate_screen_summary">Isalin ang mga mensahe ng live chat at live chat replay</string>
@@ -2115,14 +2146,13 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_shorts_icon_style_title">Estilo ng icon ng Shorts</string>
   <string name="morphe_shorts_like_photo_title">Liked heart ng Shorts</string>
   <string name="morphe_shorts_like_photo_summary">Pumili ng PNG o larawan para punan ang liked heart sa Shorts</string>
+  <string name="morphe_shorts_like_photo_heart_shape_summary">Ginagawang hugis puso ang larawan. I-off para ipakita ang orihinal na PNG</string>
   <string name="morphe_shorts_like_photo_studio_big_heart_summary">Pinupunan din nito ang malaking heart na lumalabas kapag i-double tap ang isang Short</string>
   <string name="morphe_shorts_like_photo_studio_big_heart_title">Punan din ang malaking heart</string>
   <string name="morphe_shorts_like_photo_studio_change">Baguhin ang larawan</string>
   <string name="morphe_shorts_like_photo_studio_enabled_summary">Pinapalitan ang liked heart sa Shorts lang</string>
   <string name="morphe_shorts_like_photo_studio_enabled_title">Ipakita sa Shorts</string>
   <string name="morphe_shorts_like_photo_studio_heart_fill">Fill ng heart</string>
-  <string name="morphe_shorts_like_photo_studio_hint">I-tap ang heart para i-test</string>
-  <string name="morphe_shorts_like_photo_studio_original">Orihinal na PNG</string>
   <string name="morphe_shorts_like_photo_studio_pick">Pumili ng larawan o PNG</string>
   <string name="morphe_shorts_like_photo_studio_preview_liked_custom">Ni-like gamit ang larawan. I-tap para i-unlike</string>
   <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">Ni-like. Pumili ng larawan sa ibaba</string>
@@ -2130,15 +2160,8 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_shorts_like_photo_studio_preview_unliked">Hindi ni-like. I-tap para i-like</string>
   <string name="morphe_shorts_like_photo_studio_rim_summary">Nagdaragdag ng manipis na outline sa paligid ng mga heart fill photo</string>
   <string name="morphe_shorts_like_photo_studio_rim_title">Manipis na puting rim</string>
-  <string name="morphe_shorts_like_photo_studio_section_options">Mga opsyon</string>
-  <string name="morphe_shorts_like_photo_studio_section_shape">Punan ang hugis</string>
   <string name="morphe_shorts_like_photo_studio_size_summary">Ganap na natatakpan ng mas malaking larawan ang mga pulang gilid</string>
   <string name="morphe_shorts_like_photo_studio_size_title">Sukat ng larawan</string>
-  <string name="morphe_shorts_like_photo_studio_title">Puso ng liked sa Shorts</string>
-  <string name="morphe_shorts_like_photo_summary_heart_fill">Puno ang puso, sa Shorts lang</string>
-  <string name="morphe_shorts_like_photo_summary_no_photo">Pumili ng PNG o larawan para punan ang liked heart sa Shorts</string>
-  <string name="morphe_shorts_like_photo_summary_off">Naka-off. Nakasave ang larawan</string>
-  <string name="morphe_shorts_like_photo_summary_original">Original na PNG, sa Shorts lang</string>
   <string name="morphe_shorts_like_photo_toast_invalid">Hindi ma-load ang larawang iyon</string>
   <string name="morphe_shorts_like_photo_toast_updated">Na-update ang heart ng mga ni-like na Shorts</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
@@ -2155,19 +2178,14 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <string name="morphe_shorts_seekbar_position_title">Seekbar ng Shorts</string>
   <string name="morphe_shorts_seekbar_position_summary">Igalaw ang seekbar ng Shorts player at baguhin ang side margins nito</string>
-  <string name="morphe_shorts_seekbar_position_summary_default">Default na posisyon</string>
-  <string name="morphe_shorts_seekbar_position_summary_height">Taas %s%%</string>
   <string name="morphe_shorts_seekbar_studio_height_summary">Igalaw ang seekbar mula sa ibaba (0%) hanggang sa itaas (100%)</string>
   <string name="morphe_shorts_seekbar_studio_height_title">Taas</string>
-  <string name="morphe_shorts_seekbar_studio_note">I-touch at i-slide sa preview sa itaas para ilagay ang seekbar sa taas na iyon</string>
   <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (mga %2$s dp)</string>
-  <string name="morphe_shorts_seekbar_studio_section_position">Posisyon</string>
   <string name="morphe_shorts_seekbar_studio_side_margin_summary">Pinapanatili ang mga dulo ng seekbar na malayo sa mga rounded corner ng screen. Ang 0 ay pinapanatili ang default margin</string>
   <string name="morphe_shorts_seekbar_studio_side_margin_title">Space sa gilid</string>
-  <string name="morphe_shorts_seekbar_studio_title">Seekbar ng Shorts</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
-  <string name="morphe_snackbar_screen_summary">Itago ang mga snackbar o baguhin ang kanilang mga kulay at hugis</string>
+  <string name="morphe_snackbar_screen_summary">Itago ang snackbar, ipakita ang mga ito bilang glass, o baguhin ang kulay at hugis nito</string>
   <string name="morphe_custom_snackbar_color_dark_title">Kulay ng likuran sa madilim na tema</string>
   <string name="morphe_custom_snackbar_color_dark_summary">Kulay ng background ng mga snackbar sa dark theme. Ang teksto ay itim o puti, alinman ang mas madaling basahin</string>
   <string name="morphe_custom_snackbar_color_light_title">Kulay ng likuran sa maliwanag na tema</string>
@@ -2177,6 +2195,8 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_custom_snackbar_stroke_color_summary">Kulay ng border sa paligid ng mga snackbar. Ang transparent na kulay ay nagpapakita ng walang border</string>
   <string name="morphe_custom_snackbar_theme_title">Pasadyang snackbar</string>
   <string name="morphe_custom_snackbar_theme_summary">Gumagamit ang mga Snackbar ng mga kulay at corner radius sa ibaba sa halip na ang mga kulay ng kabaligtarang theme</string>
+  <string name="morphe_snackbar_glass_title">Glass snackbar</string>
+  <string name="morphe_snackbar_glass_summary">Ipinapakita ang snackbar bilang frosted glass sa ibabaw ng pahina. Hindi ginagamit ang mga custom na kulay</string>
   <string name="morphe_hide_snackbar_title">Itago ang snackbar</string>
   <string name="morphe_hide_snackbar_ai_hint">Ang maliit na message bar na lumalabas sa ibaba, gaya ng \'Saved to Watch later\'</string>
   <!-- layout.startpage.changeStartPagePatch -->
@@ -2235,6 +2255,9 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <!-- layout.thumbnails.bypassImageRegionRestrictionsPatch -->
   <string name="morphe_bypass_image_region_restrictions_title">Bypass image region restrictions</string>
   <string name="morphe_bypass_image_region_restrictions_summary">Nagre-redirect ng mga request ng thumbnail sa isang alternatibong server para ayusin ang mga nawawalang imahe sa mga restricted country</string>
+  <!-- layout.thumbnails.uncensorThumbnailsPatch -->
+  <string name="morphe_uncensor_thumbnails_title">I-uncensor ang mga thumbnail</string>
+  <string name="morphe_uncensor_thumbnails_summary">Ipinapakita ang mga thumbnail na nilalagyan ng blur ng YouTube bilang sensitibong content nang walang blur</string>
   <!-- layout.widesearchbar.wideSearchBarPatch -->
   <string name="morphe_searchbar_type_title">Bar ng paghahanap</string>
   <string name="morphe_searchbar_type_entry_disabled">Nakapatay</string>
@@ -2847,6 +2870,16 @@ Humihinto ang automatic recording sa incognito, kapag hindi available ang identi
   <string name="morphe_shorts_playback_speed_flyout_title">Bilis ng playback · %s</string>
   <string name="morphe_shorts_playback_speed_flyout_button_title">Ipakita ang Playback speed sa menu ng Shorts</string>
   <string name="morphe_shorts_playback_speed_flyout_button_summary">Nagdaragdag ng item na Playback speed sa menu ng Shorts player</string>
+  <!-- video.speed.shorts.shortsSpeedLockPatch -->
+  <string name="morphe_shorts_speed_lock_title">Pindutin nang matagal ang gilid ng Short para mag-play nang mas mabilis</string>
+  <string name="morphe_shorts_speed_lock_summary">Ang pagpindot nang matagal sa kaliwa o kanang gilid ay nagpapatakbo sa bilis ng pagpindot nang matagal. I-slide pababa habang nakapindot para manatili sa bilis na iyon, at mag-swipe pababa muli para bumalik sa normal na bilis</string>
+  <string name="morphe_shorts_speed_lock_speed_pill">Bilis na %s</string>
+  <string name="morphe_shorts_speed_lock_locked_pill">Naka-lock sa bilis na %s</string>
+  <string name="morphe_shorts_speed_lock_normal_pill">Bumalik sa normal na bilis</string>
+  <string name="morphe_shorts_speed_lock_slide_to_lock">I-slide pababa para i-lock ang %s</string>
+  <string name="morphe_shorts_speed_lock_release_to_lock">Bitawan para i-lock ang %s</string>
+  <string name="morphe_shorts_speed_lock_slide_for_normal">I-slide pababa para sa normal na bilis</string>
+  <string name="morphe_shorts_speed_lock_release_for_normal">Bitawan para sa normal na bilis</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">Pagsasalin ng boses</string>
   <string name="morphe_vot_enabled_ai_hint">I-dub ang mga dayuhang video sa pamamagitan ng pagbigkas nang malakas ng mga isinaling subtitle gamit ang TTS</string>
@@ -2897,6 +2930,51 @@ I-tap dito upang buksan ang OpenRouter.ai"</string>
   <string name="morphe_vot_voice_gender_male">Lalaki</string>
   <string name="morphe_vot_voice_gender_male_multilingual">Multilingual na lalaki</string>
   <string name="morphe_vot_voice_unavailable">Hindi tumutugon ang Voice %1$s, ginagamit ang %2$s</string>
+  <string name="morphe_vot_yandex_account_title">Yandex account</string>
+  <string name="morphe_vot_yandex_account_sign_out_message">Kailangan ng account ang live voice ng Yandex. Para alisin din ang access ng app, buksan ang mga setting ng iyong Yandex account</string>
+  <string name="morphe_vot_yandex_account_signed_in">Naka-sign in</string>
+  <string name="morphe_vot_yandex_account_signed_in_name">Naka-sign in bilang %s</string>
+  <string name="morphe_vot_yandex_account_signed_out">Hindi naka-sign in. Ang live voice ng Yandex lang ang nangangailangan ng account</string>
+  <string name="morphe_vot_yandex_account_signed_out_toast">Naka-sign out sa Yandex</string>
+  <string name="morphe_vot_yandex_almost_ready">Halos handa na</string>
+  <!-- Translation provider while a Yandex voice is selected. The placeholder is the provider used until the voice is ready, such as Google Translate. -->
+  <string name="morphe_vot_yandex_and_fallback">Yandex, pagkatapos %s</string>
+  <string name="morphe_vot_yandex_checking">Naghahanap ng salin</string>
+  <string name="morphe_vot_yandex_custom_server_title">Custom na proxy server ng Yandex</string>
+  <string name="morphe_vot_yandex_custom_server_summary">Address ng server na nagpapatakbo ng vot-worker, gaya ng vot.example.com</string>
+  <string name="morphe_vot_yandex_downloading">Dina-download ang audio ng video</string>
+  <string name="morphe_vot_yandex_failed_connection">Hindi available ang Yandex. Maaaring kailanganin ng VPN sa iyong network, o proxy server sa mga setting</string>
+  <string name="morphe_vot_yandex_failed_no_speech">Walang nakitang pananalita ang Yandex sa video na ito</string>
+  <string name="morphe_vot_yandex_failed_private_video">Hindi ipinapadala sa Yandex ang mga private na video</string>
+  <string name="morphe_vot_yandex_failed_same_language">Nasa napiling wika na ang video na ito</string>
+  <string name="morphe_vot_yandex_failed_server_address">Nawawala o hindi valid ang address ng custom na proxy server ng Yandex</string>
+  <string name="morphe_vot_yandex_failed_source_audio">Hindi nakuha ang audio ng video na ito para sa Yandex</string>
+  <string name="morphe_vot_yandex_failed_too_long">Hindi isinasalin ng Yandex ang mga video na mas mahaba sa 4 na oras</string>
+  <string name="morphe_vot_yandex_failed_translation">Hindi maisalin ng Yandex ang video na ito</string>
+  <string name="morphe_vot_yandex_intro_title">Mga boses ng Yandex</string>
+  <string name="morphe_vot_yandex_intro_message">"Parehong nagsasalin at nagsasalita ang Yandex, kaya ginagamit lang ang translation provider hanggang maging handa ang boses ng Yandex.
+
+Tumatanggap ang Yandex ng link at pamagat ng bawat video na isinasalin mo, at ng iyong IP address. Kung walang nagsalin ng video dati, dina-download ang audio nito at ipinapadala sa Yandex. Gumagamit ito ng humigit-kumulang 0.7 MB sa bawat minuto ng video, kahit sa mobile data"</string>
+  <!-- Which part of a file is being sent, such as "Part 1 of 3". -->
+  <string name="morphe_vot_yandex_part">Bahagi %1$s ng %2$s</string>
+  <string name="morphe_vot_yandex_partly_ready">Handa na ang simula, isinasalin pa ang natitira</string>
+  <string name="morphe_vot_yandex_ready">Handa na ang salin</string>
+  <string name="morphe_vot_yandex_remaining">Humigit-kumulang %s segundo na lang</string>
+  <string name="morphe_vot_yandex_server_title">Proxy server ng Yandex</string>
+  <string name="morphe_vot_yandex_server_direct">Direktang koneksyon</string>
+  <string name="morphe_vot_yandex_server_user_dialog_message">"Nakakatulong ang proxy server kung naka-block ang Yandex sa iyong network. Ang mga nakalistang server ay pinatatakbo ng mga volunteer, hindi ng Yandex o Morphe, at maaaring huminto sa paggana anumang oras.
+
+Makikita ng may-ari ng server ang iyong IP address, ang mga video na isinasalin mo, at ang audio na ipinapadala sa Yandex.
+
+Gumagana lang ang live voice nang direkta o kasama ang custom na server, na tumatanggap din ng access sa iyong Yandex account"</string>
+  <string name="morphe_vot_yandex_sign_in_again">Mag-sign in ulit sa Yandex para magamit ang live voice</string>
+  <string name="morphe_vot_yandex_sign_in_failed">Hindi maka-sign in sa Yandex</string>
+  <string name="morphe_vot_yandex_track_downloading">Dina-download ang salin: %s%%</string>
+  <string name="morphe_vot_yandex_translating">Isinasalin ng Yandex</string>
+  <string name="morphe_vot_yandex_uploading">Ipinapadala ang audio sa Yandex</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, live</string>
+  <string name="morphe_vot_yandex_voice_live_summary">Ginagaya ang orihinal na boses nang kasing-tumpak hangga\'t maaari. Kailangan ng Yandex account</string>
+  <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">Lahat ng mga pagpipilian</string>
   <string name="morphe_clear_all">Alisin lahat</string>

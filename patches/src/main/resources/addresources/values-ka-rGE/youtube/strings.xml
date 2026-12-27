@@ -111,6 +111,8 @@ Second \"item\" text"</string>
   <string name="morphe_copy_comments_title">კომენტარების კოპირება</string>
   <string name="morphe_copy_comments_summary">დააჭირეთ და გეჭირავთ კომენტარს მის საკოპირებლად</string>
   <string name="morphe_copy_comments_success">კომენტარი კოპირებულია ბუფერში</string>
+  <string name="morphe_copy_post_text_title">პოსტის ტექსტის კოპირება</string>
+  <string name="morphe_copy_post_text_summary">პოსტზე შეხებით და დაჭერით კოპირდება მთელი ტექსტი, ნაწილის მონიშვნის ნაცვლად</string>
   <string name="morphe_copy_select_text_title">აღწერილობებისა და პოსტების ტექსტის მონიშვნა</string>
   <string name="morphe_copy_select_text_summary">დააჭირეთ და გეჭიროთ ვიდეოს აღწერილობას ან პოსტს, რათა მონიშნოთ და დააკოპიროთ მისი ნებისმიერი ნაწილი</string>
   <string name="morphe_copy_select_text_copy_all">ყველას კოპირება</string>
@@ -289,6 +291,41 @@ Second \"item\" text"</string>
   <string name="morphe_keyboard_shortcuts_show_list_summary">აპლიკაცია ხსნის ჩემოდანების საკუთარ სიას, როდესაც control ღილაკი და독립ებლად არის დაჭერილი. ამის გასაჩერებლად გამორთეთ ეს ფუნქცია. Control კვლავ იმუშავებს როგორც ჩემოდანების ნაწილი</string>
   <string name="morphe_keyboard_shortcuts_hide_controls_title">მოთამაშის მართვის ელემენტების დამალვა</string>
   <string name="morphe_keyboard_shortcuts_hide_controls_summary">იمنკლებს მოთამაშის მართვის ელემენტების გამოჩენას, როდესაც ჩემოდანების გამოყენებით ხდება პაუზა ან გადახვევა, რადგან თქვენ კლავიატურას იყენებთ და არა ღილაკებს</string>
+  <!-- interaction.livecalendar.liveStreamCalendarPatch -->
+  <string name="morphe_live_stream_calendar_title">ცოცხალი ეთერების კალენდარში დამატება</string>
+  <!-- 'Notify me' should be translated using the same localized wording YouTube displays for the button of an upcoming live stream. -->
+  <string name="morphe_live_stream_calendar_summary">მოახლოებული ცოცხალი ეთერის ღილაკზე „შეტყობინება მომივიდეს“ შეხებისას შემოგთავაზებთ მის კალენდარში დამატებას, ხოლო შეხსენების გამორთვისას — წაშლას</string>
+  <string name="morphe_live_stream_calendar_access_allow">დაშვება</string>
+  <string name="morphe_live_stream_calendar_access_first">ჯერ კალენდარზე წვდომა დაუშვით</string>
+  <string name="morphe_live_stream_calendar_access_message">შემდეგ კალენდარს თავად აირჩევთ</string>
+  <string name="morphe_live_stream_calendar_access_settings">გახსენით ნებართვები და შემდეგ დაუშვით კალენდარი</string>
+  <string name="morphe_live_stream_calendar_access_title">საჭიროა კალენდარზე წვდომა</string>
+  <string name="morphe_live_stream_calendar_add">დამატება</string>
+  <string name="morphe_live_stream_calendar_add_duplicate">დუბლიკატის დამატება</string>
+  <string name="morphe_live_stream_calendar_add_title">კალენდარში დამატება</string>
+  <string name="morphe_live_stream_calendar_added">დამატებულია %s-ში</string>
+  <string name="morphe_live_stream_calendar_already_added">უკვე დამატებულია</string>
+  <string name="morphe_live_stream_calendar_another_message">ეს ეთერი უკვე %s-შია</string>
+  <string name="morphe_live_stream_calendar_another_title">სხვა კალენდარში დაამატოთ?</string>
+  <string name="morphe_live_stream_calendar_change">შეცვლა</string>
+  <string name="morphe_live_stream_calendar_choose_title">კალენდარის არჩევა</string>
+  <string name="morphe_live_stream_calendar_duplicate_message">ამ ეთერის თავიდან დამატება დუბლიკატ ღონისძიებას შექმნის</string>
+  <string name="morphe_live_stream_calendar_duplicate_title">ეს კალენდარი უკვე შეიცავს მას</string>
+  <string name="morphe_live_stream_calendar_edited_message">ეს ღონისძიება შეიცვალა YouTube-იდან დამატების შემდეგ. შეამოწმეთ, კვლავ გჭირდებათ თუ არა</string>
+  <string name="morphe_live_stream_calendar_failed">კალენდრის შეცვლა ვერ მოხერხდა</string>
+  <string name="morphe_live_stream_calendar_linked_message">ეს ღონისძიება ეთერს უკავშირდება, მაგრამ შესაძლოა თქვენ თვითონ შეგექმნათ. წაშლამდე შეამოწმეთ</string>
+  <string name="morphe_live_stream_calendar_no_calendar">დასამატებელი კალენდარი ვერ მოიძებნა</string>
+  <string name="morphe_live_stream_calendar_no_start_time">ეთერის დაწყების დრო ვერ მოიძებნა</string>
+  <string name="morphe_live_stream_calendar_open_app">კალენდრის აპლიკაციის გახსნა</string>
+  <string name="morphe_live_stream_calendar_original_time">ორიგინალური დრო</string>
+  <string name="morphe_live_stream_calendar_original_title">ორიგინალური სათაური</string>
+  <string name="morphe_live_stream_calendar_remove">წაშლა</string>
+  <string name="morphe_live_stream_calendar_remove_another_title">მეორეც წაიშალოს?</string>
+  <string name="morphe_live_stream_calendar_remove_title">კალენდრიდან წაშლა</string>
+  <string name="morphe_live_stream_calendar_remove_unsure_title">წაიშალოს ეს ღონისძიება?</string>
+  <string name="morphe_live_stream_calendar_removed">კალენდრიდან წაიშალა</string>
+  <string name="morphe_live_stream_calendar_stream_time">ეთერის დრო</string>
+  <string name="morphe_live_stream_calendar_stream_title">ეთერის სათაური</string>
   <!-- interaction.loop.loopCountPatch -->
   <string name="morphe_loop_count_screen_title">ციკლის რაოდენობა</string>
   <string name="morphe_loop_count_screen_summary">აირჩიეთ, რამდენჯერ განმეორდეს ვიდეო შემდეგ ვიდეომდე</string>
@@ -459,7 +496,14 @@ Second \"item\" text"</string>
   <string name="morphe_save_to_playlist_search_hint">ფლეილისტების ძებნა</string>
   <!-- interaction.postimages.openPostImagesFullscreenPatch -->
   <string name="morphe_open_post_images_fullscreen_title">გახსენით პოსტის სურათები სრულ ეკრანზე</string>
-  <string name="morphe_open_post_images_fullscreen_summary">პოსტის სურათზე დაჭერა მას სრულ ეკრანზე გახსნის, ნაცვლად პოსტების ფიდისა</string>
+  <string name="morphe_open_post_images_fullscreen_summary">პოსტის სურათზე შეხებისას ის სრულ ეკრანზე იხსნება, პოსტების ფიდის ან საზოგადოების ნაცვლად</string>
+  <string name="morphe_open_post_images_fullscreen_failed">სურათის ჩატვირთვა ვერ მოხერხდა</string>
+  <string name="morphe_show_full_feed_post_text_title">საზოგადოების თაროს პოსტების სრული ტექსტის ჩვენება</string>
+  <string name="morphe_show_full_feed_post_text_summary">ფიდის საზოგადოების თაროებში პოსტების ტექსტი არ იჭრება</string>
+  <string name="morphe_expand_feed_post_text_title">საზოგადოების თაროს პოსტების ტექსტის გაფართოება</string>
+  <string name="morphe_expand_feed_post_text_summary">საზოგადოების თაროს პოსტში მოკვეცილ ტექსტზე შეხებისას ის იშლება ან იკეცება, საზოგადოების გახსნის ნაცვლად</string>
+  <string name="morphe_disable_post_card_community_navigation_title">საზოგადოების თაროს პოსტებზე შეხების გათიშვა</string>
+  <string name="morphe_disable_post_card_community_navigation_summary">საზოგადოების თაროს პოსტზე შეხება საზოგადოებას არ ხსნის. თაროს სათაურზე შეხებით გახსენით იგი</string>
   <!-- interaction.postimages.postImageDownloadPatch -->
   <string name="morphe_post_image_download_title">პოსტის სურათების ჩამოტვირთვა</string>
   <string name="morphe_post_image_download_summary">სურათების ან GIF-ების მქონე პოსტების „გაზიარების“ ღილაკის გვერდით ჩნდება ჩამოტვირთვის ღილაკი, ხოლო მათ მენიუს ჩამოტვირთვის პუნქტი ემატება</string>
@@ -802,7 +846,7 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">აჩვენებს საკონტროლო ღილაკების ფონს მოთამაშებლის ზედა ნაწილში მდებარე ღილაკების უკანაც, რათა ისინი კვლავ წაკითხვადი იყოს ღია ფერების ვიდეოზე</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">მოთამაშის მართვის ღილაკების შუშისფერი ფონი</string>
-  <string name="morphe_glass_player_control_buttons_summary">მოთამაშის მართვის ღილაკების, ვიდეოს დროის, სრულეკრანიანი სწრაფი მოქმედებების, SponsorBlock-ის გამოტოვების ღილაკებისა და სვაიპის მართვის ზეფენის ფონს ხატავს როგორც „მაისფას მინას“. საჭიროებს Android 12-ს ან უფრო ახალ ვერსიას</string>
+  <string name="morphe_glass_player_control_buttons_summary">ფლეერის მართვის ღილაკების, ვიდეოს დროის, სრულ ეკრანზე სწრაფი მოქმედებების, SponsorBlock-ის გამოტოვების ღილაკების, გადასრიალების მართვის ფენისა და გადახვევისას ნაჩვენები თერმული რუკის ფონს მქრქალი მინის ეფექტით დახატავს. მოითხოვს Android 12-ს ან უფრო ახალს</string>
   <string name="morphe_glass_player_control_buttons_edge_title">შფის მოთამაშის მართვის კიდე</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">ხატავს სინათლის კიდეს მოთამაშის მართვის შფის გარშემო</string>
   <string name="morphe_glass_player_control_buttons_tint_title">მოთამაშის მართვის ღილაკების შუშისფერი ტონალობა</string>
@@ -1354,6 +1398,7 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <string name="morphe_hide_account_menu_liked_videos_title">\"მოწონებული ვიდეოების\" დამალვა</string>
   <string name="morphe_hide_account_menu_privacy_tos_footer_title">დამალეთ \"კონფიდენციალურობის პოლიტიკის\" და \"მომსახურების პირობების\" ქვედა პანელი</string>
   <string name="morphe_hide_account_menu_watch_later_title">\"მოგვიანებით ნახვის\" დამალვა</string>
+  <string name="morphe_hide_account_menu_your_videos_title">„თქვენი ვიდეოების“ დამალვა</string>
   <string name="morphe_hide_album_cards_title">ალბომის ბარათების დამალვა</string>
   <string name="morphe_hide_album_cards_summary">მალავს ალბომის ბარათებს არტისტის აღწერილობის ქვემოთ</string>
   <string name="morphe_hide_artist_cards_title">არტისტების ბარათების დამალვა</string>
@@ -1637,11 +1682,12 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <string name="morphe_unwatched_videos_subscriptions_title">გამოწერები</string>
   <string name="morphe_unwatched_videos_search_title">ძებნის შედეგები</string>
   <string name="morphe_unwatched_videos_channels_title">არხების გვერდები</string>
+  <string name="morphe_unwatched_videos_related_title">დაკავშირებული ვიდეოები</string>
   <string name="morphe_unwatched_videos_about_category_title">აუნახავი ვიდეოების შესახებ</string>
-  <string name="morphe_unwatched_videos_about_summary">"ვიდეოები იმალება მათი მინიატურის ნახვის პროგრესის ზოლის მიხედვით
-ვიდეოები პროგრესის ზოლის გარეშე ყოველთვის ჩანს. Shorts, ფლეილისტები და მიქსები არასოდეს იმალება
-შერჩეული ეკრანები გაფილტრულია და აჩვენებს ხელსაწყოების პანელის გადამრთველს
-ხელსაწყოების პანელის გადამრთველი ანახლებს გვერდს. აქ ფილტრის შეცვლის შემდეგ, განაახლეთ ან თავიდან გახსენით გვერდი მისი ხელახლა გასაფილტრებლად"</string>
+  <string name="morphe_unwatched_videos_about_summary">"ვიდეოები იმალება მათი მინიატურის ყურების პროგრესის ზოლით
+პროგრესის ზოლის გარეშე ვიდეოები ყოველთვის ჩანს. Shorts, დაკრავის სიები და მიქსები არასდროს იმალება
+არჩეული ეკრანები ფილტრირდება და აჩვენებს ხელსაწყოთა პანელის გადამრთველს. დაკავშირებული ვიდეოები ფილტრირდება, მაგრამ გადამრთველი არ აქვთ
+ხელსაწყოთა პანელის გადამრთველი გვერდს თავიდან ტვირთავს. ფილტრის აქ შეცვლის შემდეგ განაახლეთ ან ხელახლა გახსენით გვერდი, რომ ის ხელახლა გაფილტრდეს"</string>
   <string name="morphe_unwatched_videos_show_all">ყველა ვიდეოს ჩვენება</string>
   <string name="morphe_unwatched_videos_chip">აუნახავი</string>
   <string name="morphe_unwatched_videos_show_unwatched">აუნახავი ვიდეოების ჩვენება</string>
@@ -1825,40 +1871,25 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <string name="morphe_hide_timestamp_title">ვიდეოს დროის აღნიშვნის დამალვა</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">სითხისებრი შუშა</string>
-  <string name="morphe_liquid_glass_settings_summary">ხატავს მინის навіგაციის პანელს, მინი-პლეერს, მენიუებს, მინიატურების ნიშნებს და პლეერისა და მინი-პლეერის ღილაკებს, როგორც თხევად მინას</string>
+  <string name="morphe_liquid_glass_settings_summary">ნავიგაციის პანელს, მინიფლეერს, მენიუებს, მინიატურების ნიშნებს, snackbar-ს და ფლეერისა და მინიფლეერის ღილაკებს სითხისებრი მინის ეფექტით ხატავს</string>
   <string name="morphe_liquid_glass_badges_summary">ას applies სითხისებრ შუშას მინიატურების შუშის ნიშნებზე</string>
   <string name="morphe_liquid_glass_badges_title">მინიატურების ნიშნები</string>
   <string name="morphe_liquid_glass_menus_summary">ას applies სითხისებრ შუშას შუშის ფურცლებს, მენიებსა და ფანჯრებს</string>
   <string name="morphe_liquid_glass_menus_title">მენიები და პოპაპები</string>
   <string name="morphe_liquid_glass_miniplayer_summary">გამოიყენებს თხევად შუშას მინიმალისტური მინიმალ-პლეიერისათვის</string>
-  <string name="morphe_liquid_glass_miniplayer_title">მინიმალ-პლეიერი</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">გამოიყენებს თხევად შუშას ნავიგაციის პანელისთვის</string>
-  <string name="morphe_liquid_glass_navigation_bar_title">ნავიგაციის პანელი</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">ასმავს თხევად მინას შუშის პლეერის მართვის ელემენტებს და მინი-პლეერის ღილაკებს, თუ შუშის პლეერის მართვის ელემენტები ჩართულია</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">სითხისებრ მინის ეფექტს ანიჭებს მინის ფლეერის მართვის ღილაკებს, გადახვევისას ნაჩვენებ თერმულ რუკას და მინიფლეერის ღილაკებს, თუ მინის ფლეერის მართვის ღილაკები ჩართულია</string>
   <string name="morphe_liquid_glass_player_buttons_title">პლეერისა და მინი-პლეერის ღილაკები</string>
-  <string name="morphe_liquid_glass_settings_summary_none">ჩართულია, მაგრამ არსად არ არის გამოყენებული</string>
-  <string name="morphe_liquid_glass_settings_summary_off">გამორთულია</string>
-  <string name="morphe_liquid_glass_settings_summary_on">ჩართულია: %s</string>
+  <string name="morphe_liquid_glass_snackbar_summary">სითხისებრ მინის ეფექტს ანიჭებს მინის snackbar-ს</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">აჩვენებს ძებნის ღილაკს ცალკეულ შუშის წრეში</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">ცალკეული ძებნის ღილაკი</string>
   <string name="morphe_liquid_glass_studio_enabled_summary">რთავს ან გამორთავს სითხისებრი შუშის ეფექტს ყველგან</string>
-  <string name="morphe_liquid_glass_studio_hint">გადაიტანეთ წინასწარი ნახვა ან დააჭირეთ ჩანართებს</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">დააჭირეთ და გადაიტანეთ ჩანართებზე ამაღალებადი შუშის ლინზით</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">დააჭირეთ და გადასვინეთ ჩანართები</string>
-  <string name="morphe_liquid_glass_studio_note">თხევადი მინა绘制 არის შუშის навіგაციის პანელის, შუშის მინი-პლეერის, შუშის მენიუების, შუშის მინიატურების ნიშნებისა და შუშის პლეერის მართვის ელემენტების თავზე. ჩართეთ ისინი შესაბამის პარამეტრებში. მინი-პლეერის ღილაკები იყენებს შუშის პლეერის მართვის ელემენტების პარამეტრებს</string>
-  <string name="morphe_liquid_glass_studio_preview_dark">მუქი</string>
-  <string name="morphe_liquid_glass_studio_preview_light">ღია</string>
-  <string name="morphe_liquid_glass_studio_preview_move">გადინადით</string>
-  <string name="morphe_liquid_glass_studio_preview_pause">პაუზა</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_home">მთავარი</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
   <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">გამოწერები</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_you">თქვენ</string>
-  <string name="morphe_liquid_glass_studio_section_navigation_bar">ნავიგაციის პანელი</string>
   <string name="morphe_liquid_glass_studio_section_where">სად გამოიყენოთ იგი</string>
   <string name="morphe_liquid_glass_studio_tint_summary">ამატებს რბილ ფენას, რათა ნიშნები და ტექსტი მარტივად წასაკითხი იყოს ნათელ კონტენტზე</string>
   <string name="morphe_liquid_glass_studio_tint_title">ფერი</string>
-  <string name="morphe_liquid_glass_studio_title">სითხისებრი მინა</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">ცოცხალი ჩატის თარგმნა</string>
   <string name="morphe_live_chat_translate_screen_summary">თარგმნეთ ცოცხალი ჩატისა და ჩატის ჩანაწერების შეტყობინებები</string>
@@ -2115,14 +2146,13 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <string name="morphe_shorts_icon_style_title">Shorts-ის ხატულის სტილი</string>
   <string name="morphe_shorts_like_photo_title">Shorts-ის მოწონების გული</string>
   <string name="morphe_shorts_like_photo_summary">აირჩიეთ PNG ან ფოტო Shorts-ის მოწონების გულის შესავსებად</string>
+  <string name="morphe_shorts_like_photo_heart_shape_summary">ფოტოს გულის ფორმად ჭრის. გამორთვისას ნაჩვენები იქნება ორიგინალი PNG</string>
   <string name="morphe_shorts_like_photo_studio_big_heart_summary">ასევე ავსებს დიდ გულს, რომელიც ჩნდება Short-ის ორჯერ დაწკაპუნებისას</string>
   <string name="morphe_shorts_like_photo_studio_big_heart_title">შეავსეთ დიდი გულიც</string>
   <string name="morphe_shorts_like_photo_studio_change">ფოტოს შეცვლა</string>
   <string name="morphe_shorts_like_photo_studio_enabled_summary">ანაცვლებს მოწონებულ გულს მხოლოდ Shorts-ზე</string>
   <string name="morphe_shorts_like_photo_studio_enabled_title">ჩვენება Shorts-ზე</string>
   <string name="morphe_shorts_like_photo_studio_heart_fill">გულის შევსება</string>
-  <string name="morphe_shorts_like_photo_studio_hint">შემოწმებისთვის დააჭირეთ გულს</string>
-  <string name="morphe_shorts_like_photo_studio_original">ორიგინალი PNG</string>
   <string name="morphe_shorts_like_photo_studio_pick">აირჩიეთ ფოტო ან PNG</string>
   <string name="morphe_shorts_like_photo_studio_preview_liked_custom">მოწონებულია ფოტოთი. დააჭირეთ მოწონების გასაუქმებლად</string>
   <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">მოწონებულია. აირჩიეთ ფოტო ქვემოთ</string>
@@ -2130,15 +2160,8 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <string name="morphe_shorts_like_photo_studio_preview_unliked">არ არის მოწონებული. დააჭირეთ მოსაწონებლად</string>
   <string name="morphe_shorts_like_photo_studio_rim_summary">ამატებს თხელ კონტურს გულის შიგნით ჩასმული ფოტოების გარშემო</string>
   <string name="morphe_shorts_like_photo_studio_rim_title">თხელი თეთრი კონტური</string>
-  <string name="morphe_shorts_like_photo_studio_section_options">ვარიანტები</string>
-  <string name="morphe_shorts_like_photo_studio_section_shape">ფიგურის შევსება</string>
   <string name="morphe_shorts_like_photo_studio_size_summary">უფრო დიდი ფოტო სრულად ფარავს წითელ კიდეებს</string>
   <string name="morphe_shorts_like_photo_studio_size_title">ფოტოს ზომა</string>
-  <string name="morphe_shorts_like_photo_studio_title">Shorts-ის მოწონების გული</string>
-  <string name="morphe_shorts_like_photo_summary_heart_fill">გულის შევსება, მხოლოდ Shorts-ისთვის</string>
-  <string name="morphe_shorts_like_photo_summary_no_photo">აირჩიეთ PNG ან ფოტო Shorts-ზე მოწონებული გულის შესავსებად</string>
-  <string name="morphe_shorts_like_photo_summary_off">გამორთულია. ფოტო შენახულია</string>
-  <string name="morphe_shorts_like_photo_summary_original">ორიგინალი PNG, მხოლოდ Shorts-ისთვის</string>
   <string name="morphe_shorts_like_photo_toast_invalid">გვერდზე სურათის ჩატვირთვა ვერ მოხერხდა</string>
   <string name="morphe_shorts_like_photo_toast_updated">Shorts-ის მოწონების გულაკი განახლდა</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
@@ -2155,19 +2178,14 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <string name="morphe_shorts_seekbar_position_title">Shorts-ის დროის ზოლი</string>
   <string name="morphe_shorts_seekbar_position_summary">გადააადგილეთ Shorts-ის პლეერის დროის ზოლი და შეცვალეთ მისი გვერдиანი დაშორებები</string>
-  <string name="morphe_shorts_seekbar_position_summary_default">ნაგულისხმევი პოზიცია</string>
-  <string name="morphe_shorts_seekbar_position_summary_height">სიმაღლე %s%%</string>
   <string name="morphe_shorts_seekbar_studio_height_summary">გადააადგილეთ სლაიდერი ქვემოდან (0%) ზემოთ (100%)</string>
   <string name="morphe_shorts_seekbar_studio_height_title">სიმაღლე</string>
-  <string name="morphe_shorts_seekbar_studio_note">შეხეთ და გადაისროლეთ ზემოთ მოცემულ პრევューში, რათა სლაიდერი სასურველ სიმაღლეზე განათავსოთ</string>
   <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (დაახლოებით %2$s dp)</string>
-  <string name="morphe_shorts_seekbar_studio_section_position">პოზიცია</string>
   <string name="morphe_shorts_seekbar_studio_side_margin_summary">სლაიდერის ბოლოებს ეკრანის მომრგვალებული კუთხეებისგან სცილდება. 0 ინარჩუნებს ნაგულისხმევ მარგინს</string>
   <string name="morphe_shorts_seekbar_studio_side_margin_title">გვერდითა სივრცე</string>
-  <string name="morphe_shorts_seekbar_studio_title">Shorts-ის დროის ზოლი</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">სნექბარი</string>
-  <string name="morphe_snackbar_screen_summary">დამალეთ snackbar-ები ან შეცვალეთ მათი ფერები და ფორმა</string>
+  <string name="morphe_snackbar_screen_summary">დამალეთ snackbar-ები, დახატეთ ისინი მინის ეფექტით ან შეცვალეთ მათი ფერები და ფორმა</string>
   <string name="morphe_custom_snackbar_color_dark_title">მუქი თემის ფონის ფერი</string>
   <string name="morphe_custom_snackbar_color_dark_summary">სნეკბარების ფონის ფერი მუქ თემაში. ტექსტი იქნება შავი ან თეთრი, იმის მიხედვით, თუ რომელია უფრო ადვილად წასაკითხი</string>
   <string name="morphe_custom_snackbar_color_light_title">ღია თემის ფონის ფერი</string>
@@ -2177,6 +2195,8 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <string name="morphe_custom_snackbar_stroke_color_summary">სნეკბარების გარშემო არსებული საზღვრის ფერი. გამჭვირვალე ფერი ნიშნავს, რომ საზღვარი არ არის</string>
   <string name="morphe_custom_snackbar_theme_title">საკუთარი snackbar</string>
   <string name="morphe_custom_snackbar_theme_summary">სნეკბარები იყენებენ ქვემოთ მოცემულ ფერებსა და კუთხის რადიუსს საპირისპირო თემის ფერების ნაცვლად</string>
+  <string name="morphe_snackbar_glass_title">მინის snackbar</string>
+  <string name="morphe_snackbar_glass_summary">Snackbar-ები გვერდზე მქრქალი მინის ეფექტით იხატება. მორგებული ფერები არ გამოიყენება</string>
   <string name="morphe_hide_snackbar_title">Snackbar-ის დამალვა</string>
   <string name="morphe_hide_snackbar_ai_hint">პატარა შეტყობინებების ზოლი, რომელიც ქვემოდან ჩნდება, მაგალითად: \'შენახულია მოგვიანებით სანახავად\'</string>
   <!-- layout.startpage.changeStartPagePatch -->
@@ -2235,6 +2255,9 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <!-- layout.thumbnails.bypassImageRegionRestrictionsPatch -->
   <string name="morphe_bypass_image_region_restrictions_title">სურათების რეგიონული შეზღუდვების გვერდის ავლით</string>
   <string name="morphe_bypass_image_region_restrictions_summary">გადაამისამართეთ მინიატურების მოთხოვნები ალტერნატიულ სერვერზე შეზღუდული ქვეყნების მიერ გამოწვეული გამოსახულებების ნაკლებობის გამოსასწორებლად</string>
+  <!-- layout.thumbnails.uncensorThumbnailsPatch -->
+  <string name="morphe_uncensor_thumbnails_title">მინიატურების ცენზურის მოხსნა</string>
+  <string name="morphe_uncensor_thumbnails_summary">აჩვენებს მინიატურებს, რომლებსაც YouTube მგრძნობიარე შინაარსად ბუნდოვანებს, ბუნდოვანების გარეშე</string>
   <!-- layout.widesearchbar.wideSearchBarPatch -->
   <string name="morphe_searchbar_type_title">საძიებო პანელი</string>
   <string name="morphe_searchbar_type_entry_disabled">გათიშულია</string>
@@ -2847,6 +2870,16 @@ AVC (H.264)
   <string name="morphe_shorts_playback_speed_flyout_title">დაკვრის სიჩქარე · %s</string>
   <string name="morphe_shorts_playback_speed_flyout_button_title">აჩვენეთ დაკვრის სიჩქარე Shorts-ების მენიუში</string>
   <string name="morphe_shorts_playback_speed_flyout_button_summary">ამატებს დაკვრის სიჩქარის პუნქტს Shorts-ების პლეერის მენიუში</string>
+  <!-- video.speed.shorts.shortsSpeedLockPatch -->
+  <string name="morphe_shorts_speed_lock_title">Short-ის გვერდზე დაჭერა სწრაფად სათამაშოდ</string>
+  <string name="morphe_shorts_speed_lock_summary">მარცხენა ან მარჯვენა მხარეზე დაჭერით დაკვრა იმ სიჩქარით მიმდინარეობს, რომლითაც შეხებით დაჭერისას. დაჭერილი მდგომარეობისას ჩამოსრიალებით შეინარჩუნებთ ამ სიჩქარეს, ხოლო ხელახალი ჩამოსრიალებით დაბრუნდებით ნორმალურ სიჩქარეზე</string>
+  <string name="morphe_shorts_speed_lock_speed_pill">%s სიჩქარე</string>
+  <string name="morphe_shorts_speed_lock_locked_pill">ჩაკეტილია %s სიჩქარეზე</string>
+  <string name="morphe_shorts_speed_lock_normal_pill">დაბრუნება ნორმალურ სიჩქარეზე</string>
+  <string name="morphe_shorts_speed_lock_slide_to_lock">ჩამოასრიალეთ %s-ის ჩასაკეტად</string>
+  <string name="morphe_shorts_speed_lock_release_to_lock">გაუშვით %s-ის ჩასაკეტად</string>
+  <string name="morphe_shorts_speed_lock_slide_for_normal">ჩამოასრიალეთ ნორმალური სიჩქარისთვის</string>
+  <string name="morphe_shorts_speed_lock_release_for_normal">გაუშვით ნორმალური სიჩქარისთვის</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">ხმოვანი თარგმანი</string>
   <string name="morphe_vot_enabled_ai_hint">გადუბორedეთ უცხოური ვიდეოები თარგმნილი სუბტიტრების ხმოვანი წაკითხვით TTS-ის მეშვეობით</string>
@@ -2897,6 +2930,51 @@ AVC (H.264)
   <string name="morphe_vot_voice_gender_male">მამრობითი</string>
   <string name="morphe_vot_voice_gender_male_multilingual">მულტიენოვანი მამაკაცი</string>
   <string name="morphe_vot_voice_unavailable">ხმა %1$s არ პასუხობს, გამოიყენება %2$s</string>
+  <string name="morphe_vot_yandex_account_title">Yandex-ის ანგარიში</string>
+  <string name="morphe_vot_yandex_account_sign_out_message">Yandex-ის ცოცხალი ხმა ანგარიშს მოითხოვს. აპის წვდომის მოსახსნელად ასევე გახსენით თქვენი Yandex-ის ანგარიშის პარამეტრები</string>
+  <string name="morphe_vot_yandex_account_signed_in">შესული ხართ</string>
+  <string name="morphe_vot_yandex_account_signed_in_name">შესული ხართ როგორც %s</string>
+  <string name="morphe_vot_yandex_account_signed_out">არ ხართ შესული. ანგარიში მხოლოდ Yandex-ის ცოცხალ ხმას სჭირდება</string>
+  <string name="morphe_vot_yandex_account_signed_out_toast">Yandex-იდან გამოხვედით</string>
+  <string name="morphe_vot_yandex_almost_ready">თითქმის მზადაა</string>
+  <!-- Translation provider while a Yandex voice is selected. The placeholder is the provider used until the voice is ready, such as Google Translate. -->
+  <string name="morphe_vot_yandex_and_fallback">Yandex, შემდეგ %s</string>
+  <string name="morphe_vot_yandex_checking">თარგმანის ძებნა</string>
+  <string name="morphe_vot_yandex_custom_server_title">მორგებული Yandex პროქსი სერვერი</string>
+  <string name="morphe_vot_yandex_custom_server_summary">vot-worker-ის გაშვებული სერვერის მისამართი, მაგალითად, vot.example.com</string>
+  <string name="morphe_vot_yandex_downloading">ვიდეოს აუდიოს ჩამოტვირთვა</string>
+  <string name="morphe_vot_yandex_failed_connection">Yandex მიუწვდომელია. თქვენს ქსელში შესაძლოა VPN დაგჭირდეთ, ან პარამეტრებში პროქსი სერვერი</string>
+  <string name="morphe_vot_yandex_failed_no_speech">Yandex-მა ამ ვიდეოში მეტყველება ვერ იპოვა</string>
+  <string name="morphe_vot_yandex_failed_private_video">პირადი ვიდეოები Yandex-ს არ გადაეცემა</string>
+  <string name="morphe_vot_yandex_failed_same_language">ეს ვიდეო უკვე არჩეულ ენაზეა</string>
+  <string name="morphe_vot_yandex_failed_server_address">მორგებული Yandex პროქსი სერვერის მისამართი აკლია ან არასწორია</string>
+  <string name="morphe_vot_yandex_failed_source_audio">ამ ვიდეოს აუდიო Yandex-ისთვის ვერ მოიძებნა</string>
+  <string name="morphe_vot_yandex_failed_too_long">Yandex 4 საათზე გრძელ ვიდეოებს არ თარგმნის</string>
+  <string name="morphe_vot_yandex_failed_translation">Yandex-მა ამ ვიდეოს თარგმნა ვერ შეძლო</string>
+  <string name="morphe_vot_yandex_intro_title">Yandex-ის ხმები</string>
+  <string name="morphe_vot_yandex_intro_message">"Yandex ერთდროულად თარგმნის და ილაპარაკებს, ამიტომ თარგმანის პროვაიდერი მხოლოდ მაშინ გამოიყენება, სანამ Yandex-ის ხმა მზად არ იქნება.
+
+Yandex იღებს თითოეული თარგმნილი ვიდეოს ბმულსა და სათაურს, ასევე თქვენს IP მისამართს. თუ ვიდეო ადრე არავის უთარგმნია, მისი აუდიო ჩამოიტვირთება და იგზავნება Yandex-ში. ეს იხარჯება დაახლოებით 0.7 MB ვიდეოს ყოველ წუთზე, მობილური ინტერნეტის დროსაც"</string>
+  <!-- Which part of a file is being sent, such as "Part 1 of 3". -->
+  <string name="morphe_vot_yandex_part">ნაწილი %1$s-დან %2$s</string>
+  <string name="morphe_vot_yandex_partly_ready">დასაწყისი მზადაა, დანარჩენი ითარგმნება</string>
+  <string name="morphe_vot_yandex_ready">თარგმანი მზადაა</string>
+  <string name="morphe_vot_yandex_remaining">დარჩენილია დაახლოებით %s წამი</string>
+  <string name="morphe_vot_yandex_server_title">Yandex პროქსი სერვერი</string>
+  <string name="morphe_vot_yandex_server_direct">პირდაპირი კავშირი</string>
+  <string name="morphe_vot_yandex_server_user_dialog_message">"პროქსი სერვერი ეხმარება, თუ Yandex თქვენს ქსელში დაბლოკილია. ჩამოთვლილ სერვერებს მოხალისეები მართავენ და არა Yandex ან Morphe, და ნებისმიერ დროს შეწყვეტენ მუშაობას.
+
+სერვერის მფლობელს შეუძლია ნახოს თქვენი IP მისამართი, ვიდეოები, რომლებსაც თარგმნით, და Yandex-ში გაგზავნილი აუდიო.
+
+ცოცხალი ხმა მუშაობს მხოლოდ პირდაპირ ან მორგებულ სერვერთან ერთად, რომელიც თქვენს Yandex ანგარიშზე წვდომასაც იღებს"</string>
+  <string name="morphe_vot_yandex_sign_in_again">ცოცხალი ხმის გამოსაყენებლად კვლავ შედით Yandex-ის ანგარიშში</string>
+  <string name="morphe_vot_yandex_sign_in_failed">Yandex-ში შესვლა ვერ მოხერხდა</string>
+  <string name="morphe_vot_yandex_track_downloading">თარგმანის ჩამოტვირთვა: %s%%</string>
+  <string name="morphe_vot_yandex_translating">Yandex თარგმნის</string>
+  <string name="morphe_vot_yandex_uploading">აუდიოს Yandex-ში გაგზავნა</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, ცოცხალი</string>
+  <string name="morphe_vot_yandex_voice_live_summary">ორიგინალ ხმას რაც შეიძლება ზუსტად იმეორებს. მოითხოვს Yandex-ის ანგარიშს</string>
+  <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">ყველა პარამეტრი</string>
   <string name="morphe_clear_all">ყველას გასუფთავება</string>

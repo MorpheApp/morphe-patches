@@ -219,8 +219,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_screen_title">淡入淡出</string>
   <string name="morphe_music_crossfade_screen_summary">平滑地将曲目混合在一起</string>
   <string name="morphe_music_crossfade_enabled_title">启用淡入淡出</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">要使用交叉淡入淡出，请将“模拟视频流”的“默认客户端”更改为“TV Simply”或“visionOS”</string>
   <string name="morphe_music_crossfade_curve_title">淡入曲线</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">平均功率</string>
   <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">微妙的延迟</string>
@@ -243,9 +241,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_paused_toast">此会话已暂停交叉淡入</string>
   <string name="morphe_music_crossfade_resumed_toast">交叉淡入已恢复</string>
   <string name="morphe_music_crossfade_video_mode_disabled_toast">启用交叉淡入时，视频模式不可用</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_visionos_toast">淡入淡出不适用于“visionOS”。请将“模拟视频流”的“默认客户端”更改为“TV Simply”</string>
-  <string name="morphe_music_crossfade_spoof_client_toast">交叉淡出不适用于此模拟流客户端</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">投射时交叉淡化已关闭</string>
   <string name="morphe_music_crossfade_about_how_title">它的工作原理</string>
   <string name="morphe_music_crossfade_about_how_summary">"淡入淡出将一首歌的结尾与下一首歌的开头重叠，并使用您设置的时长和曲线
@@ -1061,10 +1056,13 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">卡拉OK</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">仅高亮当前活动单词，并再次调暗之前的单词</string>
   <string name="morphe_music_lyrics_scroll_animation_title">滚动动画</string>
-  <string name="morphe_music_lyrics_scroll_animation_summary">弹性模式会让每行歌词在上一行之后稍有延迟地移动。舒缓模式速度较慢，并使非活动行保持全尺寸。简单模式可在较慢的设备上节省电量</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">简单</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">弹性</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">舒缓</string>
+  <string name="morphe_music_lyrics_scroll_animation_style_label">动画风格</string>
+  <string name="morphe_music_lyrics_scroll_animation_simple_desc">直接滚动所有歌词行，在较慢的设备上更省电</string>
+  <string name="morphe_music_lyrics_scroll_animation_spring_desc">每行歌词依次跟随上一行移动，并采用平滑的弹性曲线</string>
+  <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">以柔和的波浪效果缓慢滚动，并保持非当前歌词行为完整大小</string>
   <string name="morphe_music_lyrics_blur_inactive_title">模糊未激活行</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">轻微模糊当前未在演唱的每一行，距离越远模糊程度越高（Android 12 及更高版本）。在 Android 12 之前，未激活行保持清晰</string>
   <string name="morphe_music_lyrics_gap_dots_title">显示乐器间奏点</string>
@@ -1075,6 +1073,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_line_scale_summary">将当前未演唱的每行稍微缩小，并在变暗的基础上绘制</string>
   <string name="morphe_music_lyrics_split_background_title">单独显示背景人声</string>
   <string name="morphe_music_lyrics_split_background_summary">将背景人声和和声从主唱行分开。将写在括号中的背景人声（例如“哦 我想要你”）移出演唱行，进入自己的一条较暗的行</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_title">保留背景人声的括号</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_summary">保留背景人声周围的括号，例如 \"(Oh)\"，包括其翻译和罗马音</string>
   <string name="morphe_music_lyrics_hidden_lines_title">隐藏歌词行</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_none">关闭</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_played">已播放的行</string>
@@ -1100,14 +1100,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_appearance_separate_title">面板与全屏分离</string>
   <string name="morphe_music_lyrics_bg_separate_summary">为歌词面板和全屏使用不同的背景样式</string>
   <string name="morphe_music_lyrics_text_color_separate_summary">为歌词面板和全屏使用不同的文本大小和颜色</string>
-  <string name="morphe_music_lyrics_surface_panel">面板</string>
   <string name="morphe_music_lyrics_surface_fullscreen">全屏</string>
-  <string name="morphe_music_lyrics_surface_pair_summary">面板：%1$s · 全屏：%2$s</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both_short">两者</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">动态（动画）</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_static">动态（静态）</string>
-  <string name="morphe_music_lyrics_panel_bg_off">关闭（应用默认）</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both">全屏 &amp; 面板</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">文本颜色</string>
   <string name="morphe_music_lyrics_text_color_auto">专辑颜色</string>
   <string name="morphe_music_lyrics_text_color_preset_1">琥珀色</string>
@@ -1117,6 +1110,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_text_color_preset_5">薰衣草色</string>
   <string name="morphe_music_lyrics_text_color_preset_6">暖白色</string>
   <string name="morphe_music_lyrics_text_color_preset_7">黑色</string>
+  <string name="morphe_music_lyrics_bg_color_preset_1">深紫色</string>
+  <string name="morphe_music_lyrics_bg_color_preset_2">酒红色</string>
+  <string name="morphe_music_lyrics_bg_color_preset_3">深青色</string>
+  <string name="morphe_music_lyrics_bg_color_preset_6">白色</string>
   <string name="morphe_music_lyrics_duet_palette">编辑合唱颜色</string>
   <string name="morphe_music_lyrics_duet_palette_flash">区分人声色彩</string>
   <string name="morphe_music_lyrics_duet_colors_title">合唱人声颜色</string>
@@ -1238,7 +1235,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">应用对齐</string>
   <string name="morphe_music_lyrics_transcribe_prompt">请求 QuickLRC 转录</string>
   <string name="morphe_music_lyrics_none_available">无可用歌词</string>
+  <string name="morphe_music_lyrics_none_available_subtitle">长按下方刷新以搜索或导入歌词</string>
   <string name="morphe_music_lyrics_instrumental">纯音乐</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_1">让音乐流淌，尽情享受</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_2">这里没有人声，只有音乐</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_3">放松身心，静静聆听旋律</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_4">纯音乐，无需歌词</string>
   <string name="morphe_music_lyrics_show_instrumental_title">显示纯音乐</string>
   <string name="morphe_music_lyrics_show_instrumental_summary">对于纯音乐曲目，在歌词页显示\"纯音乐\"而不是歌词</string>
   <string name="morphe_music_lyrics_transcribe_working">转录中</string>
@@ -1332,14 +1334,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_pause_fade_duration_title">暂停和恢复淡入淡出时长</string>
   <string name="morphe_music_crossfade_resume_fade_title">恢复播放时淡入</string>
   <string name="morphe_music_crossfade_seek_duration_title">快进淡入淡出时长</string>
-  <string name="morphe_music_crossfade_setup_dialog_message">"淡入淡出可同时播放两首歌曲，而目前的流媒体无法实现。它需要开启“伪装视频流”并使用“TV Simply”客户端。
-
-开启淡入淡出将为您更改这些设置。离开设置页面时应用程序将重启。"</string>
-  <string name="morphe_music_crossfade_setup_dialog_confirm">开启</string>
-  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG 流伪装\"将被关闭</string>
-  <string name="morphe_music_crossfade_setup_dialog_title">设置淡入淡出</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">淡入淡出需要“伪装视频流”补丁。请重新修补应用并包含该补丁</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">在 YouTube Music 上播放</string>
@@ -1746,7 +1740,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_ask_music_replace_message">将 %s 替换为另一首歌曲</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">频谱图</string>
-  <string name="morphe_music_spectrogram_summary">在播放器顶部栏添加一个按钮，点击后显示歌曲的实时频谱图</string>
+  <string name="morphe_music_spectrogram_summary">在播放器菜单中添加频谱图，可实时显示歌曲的频谱</string>
+  <string name="morphe_music_spectrogram_top_bar_button_title">顶部栏中的频谱图按钮</string>
+  <string name="morphe_music_spectrogram_top_bar_button_summary">将频谱图从播放器菜单移至播放器顶部栏</string>
   <string name="morphe_music_spectrogram_settings">设置</string>
   <string name="morphe_music_spectrogram_now">现在</string>
   <string name="morphe_music_spectrogram_waiting">播放一首歌曲后即可在此处查看</string>

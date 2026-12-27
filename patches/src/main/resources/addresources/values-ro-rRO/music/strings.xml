@@ -219,8 +219,6 @@ Folder de export: %s"</string>
   <string name="morphe_music_crossfade_screen_title">Estompare încrucișată</string>
   <string name="morphe_music_crossfade_screen_summary">Amestecă lin piesele una în alta</string>
   <string name="morphe_music_crossfade_enabled_title">Activează estomparea încrucișată</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">Pentru a utiliza crossfade, schimbați \"Clientul implicit\" din \"Simulați fluxurile video\" în \"TV Simply\" sau \"visionOS\"</string>
   <string name="morphe_music_crossfade_curve_title">Curba de estompare</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">Putere egală</string>
   <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">Pauză subtilă</string>
@@ -243,9 +241,6 @@ Folder de export: %s"</string>
   <string name="morphe_music_crossfade_paused_toast">Estomparea încrucișată întreruptă pentru această sesiune</string>
   <string name="morphe_music_crossfade_resumed_toast">Estomparea încrucișată reluată</string>
   <string name="morphe_music_crossfade_video_mode_disabled_toast">Modul video nu este disponibil când estomparea încrucișată este activată</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_visionos_toast">Crossfade nu funcționează cu \"visionOS\". Modificați \"Clientul implicit\" din \"Simulează fluxurile video\" în \"TV Simply\"</string>
-  <string name="morphe_music_crossfade_spoof_client_toast">Crossfade nu funcționează cu acest client de flux spoof</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">Crossfade-ul este dezactivat în timpul difuzării</string>
   <string name="morphe_music_crossfade_about_how_title">Cum funcționează</string>
   <string name="morphe_music_crossfade_about_how_summary">"Crossfade-ul suprapune sfârșitul unei melodii cu începutul următoarei, folosind durata și curba dvs.
@@ -1056,10 +1051,13 @@ Cookie-uri necesare: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Evidențiază doar cuvântul activ și inversează luminozitatea cuvintelor anterioare</string>
   <string name="morphe_music_lyrics_scroll_animation_title">Animația de derulare</string>
-  <string name="morphe_music_lyrics_scroll_animation_summary">Spring mută fiecare linie puțin după cea de deasupra. Relaxed este mai lent și păstrează liniile inactive la dimensiunea completă. Simple economisește bateria pe dispozitivele mai lente</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">Simplă</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Spring</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Relaxat</string>
+  <string name="morphe_music_lyrics_scroll_animation_style_label">Stil de animație</string>
+  <string name="morphe_music_lyrics_scroll_animation_simple_desc">Mută toate liniile împreună printr-o derulare directă, economisind bateria pe dispozitivele mai lente</string>
+  <string name="morphe_music_lyrics_scroll_animation_spring_desc">Mută fiecare linie puțin după cea de deasupra, cu o curbă fluidă de tip arc</string>
+  <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Derulează mai lent, cu un val blând, și păstrează liniile inactive la dimensiune completă</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Estombare liniile inactive</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">Estombează ușor fiecare linie care nu este cântată în prezent, efectul fiind mai pronunțat pe măsură ce sunt mai îndepărtate (Android 12 și versiuni ulterioare). În versiunile anterioare de Android 12, liniile inactive rămân clare</string>
   <string name="morphe_music_lyrics_gap_dots_title">Afișează puncte pentru pauzele instrumentale</string>
@@ -1070,6 +1068,8 @@ Cookie-uri necesare: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_line_scale_summary">Desenează fiecare linie care nu este cântată în prezent puțin mai mică, suprapus peste estomparea acesteia</string>
   <string name="morphe_music_lyrics_split_background_title">Afișați vocalurile de fundal separat</string>
   <string name="morphe_music_lyrics_split_background_summary">Separă vocalurile de fundal și armonia de linia principală. Mută o voce de fundal scrisă între paranteze, cum ar fi „(Oh) te vreau”, din linia cântată într-o linie distinctă, mai estompată</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_title">Păstrează parantezele la vocile de fundal</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_summary">Păstrează parantezele precum \"(Oh)\" în jurul vocilor de fundal, inclusiv traducerile și romanizarea lor</string>
   <string name="morphe_music_lyrics_hidden_lines_title">Ascunde liniile versurilor</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_none">Oprit</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_played">Linii redate</string>
@@ -1095,14 +1095,7 @@ Cookie-uri necesare: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_appearance_separate_title">Panou și ecran complet separat</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Folosește stiluri de fundal diferite pentru panoul de versuri și pentru ecranul complet</string>
   <string name="morphe_music_lyrics_text_color_separate_summary">Folosește dimensiuni și culori diferite ale textului pentru panoul de versuri și pentru modul fullscreen</string>
-  <string name="morphe_music_lyrics_surface_panel">Panou</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Ecran complet</string>
-  <string name="morphe_music_lyrics_surface_pair_summary">Panou: %1$s · Ecran complet: %2$s</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both_short">Ambele</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Dinamic (Animat)</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dinamic (Static)</string>
-  <string name="morphe_music_lyrics_panel_bg_off">Dezactivat (Implicit aplicație)</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both">Ecran complet &amp; panou</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Culoarea textului</string>
   <string name="morphe_music_lyrics_text_color_auto">Culoarea albumului</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Chihlimbar</string>
@@ -1112,6 +1105,10 @@ Cookie-uri necesare: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_text_color_preset_5">Lavandă</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Alb cald</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Negru</string>
+  <string name="morphe_music_lyrics_bg_color_preset_1">Mov închis</string>
+  <string name="morphe_music_lyrics_bg_color_preset_2">Vișiniu</string>
+  <string name="morphe_music_lyrics_bg_color_preset_3">Turcoaz închis</string>
+  <string name="morphe_music_lyrics_bg_color_preset_6">Alb</string>
   <string name="morphe_music_lyrics_duet_palette">Editează culorile pentru duet</string>
   <string name="morphe_music_lyrics_duet_palette_flash">Distingerea culorilor vocale</string>
   <string name="morphe_music_lyrics_duet_colors_title">Culori vocale pentru duet</string>
@@ -1233,7 +1230,12 @@ Apasă de două ori mai jos pentru a înregistra un segment SponsorBlock"</strin
   <string name="morphe_music_lyrics_transcribe_apply_align">Aplicare aliniere</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Solicitare transcriere QuickLRC</string>
   <string name="morphe_music_lyrics_none_available">Nu sunt disponibile versuri</string>
+  <string name="morphe_music_lyrics_none_available_subtitle">Apasă lung pe reîmprospătare de mai jos pentru a căuta sau importa versurile</string>
   <string name="morphe_music_lyrics_instrumental">Instrumental</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_1">Lasă-te purtat și bucură-te de muzică</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_2">Nicio voce aici, doar muzica</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_3">Relaxează-te și lasă melodia să cânte</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_4">Muzică pură, fără cuvinte</string>
   <string name="morphe_music_lyrics_show_instrumental_title">Afișare Instrumental</string>
   <string name="morphe_music_lyrics_show_instrumental_summary">Afișează \"Instrumental\" pe pagina de versuri pentru piesele instrumentale în locul versurilor</string>
   <string name="morphe_music_lyrics_transcribe_working">Transcriere</string>
@@ -1327,14 +1329,6 @@ Versurile provin de la servicii terțe care nu sunt afiliate, sponsorizate sau s
   <string name="morphe_music_crossfade_pause_fade_duration_title">Durata fade-ului la pauză și reluare</string>
   <string name="morphe_music_crossfade_resume_fade_title">Fade in la reluare</string>
   <string name="morphe_music_crossfade_seek_duration_title">Durata crossfade la căutare</string>
-  <string name="morphe_music_crossfade_setup_dialog_message">"Crossfade redă două melodii simultan, ceea ce streaming-ul actual nu poate face. Este necesară activarea opțiunii \"Spoof video streams\" cu clientul \"TV Simply\".
-
-Activarea crossfade modifică aceste setări pentru tine. Aplicația va reporni când părăsești setările."</string>
-  <string name="morphe_music_crossfade_setup_dialog_confirm">Activare</string>
-  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\" va fi dezactivat</string>
-  <string name="morphe_music_crossfade_setup_dialog_title">Configurare crossfade</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade necesită patch-ul \"Spoof video streams\". Patchuieți aplicația din nou cu acesta inclus</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Redu pe YouTube Music</string>
@@ -1741,7 +1735,9 @@ Stocare
   <string name="morphe_music_ask_music_replace_message">Înlocuiește %s cu o altă melodie</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">Spectrogramă</string>
-  <string name="morphe_music_spectrogram_summary">Adaugă un buton în bara de sus a playerului care afișează o spectrogramă live a melodiei</string>
+  <string name="morphe_music_spectrogram_summary">Adaugă Spectrograma în meniul playerului, care afișează o spectrogramă live a melodiei</string>
+  <string name="morphe_music_spectrogram_top_bar_button_title">Buton Spectrogramă în bara de sus</string>
+  <string name="morphe_music_spectrogram_top_bar_button_summary">Mută Spectrograma din meniul playerului în bara de sus a playerului</string>
   <string name="morphe_music_spectrogram_settings">Setări</string>
   <string name="morphe_music_spectrogram_now">acum</string>
   <string name="morphe_music_spectrogram_waiting">Redă o melodie pentru a o vedea aici</string>

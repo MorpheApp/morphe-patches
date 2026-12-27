@@ -111,6 +111,8 @@ Second \"item\" text"</string>
   <string name="morphe_copy_comments_title">کپی کردن نظرات</string>
   <string name="morphe_copy_comments_summary">برای کپی کردن نظر، آن را لمس کنید و نگه دارید</string>
   <string name="morphe_copy_comments_success">نظر در کلیپ‌بورد کپی شد</string>
+  <string name="morphe_copy_post_text_title">کپی متن پست</string>
+  <string name="morphe_copy_post_text_summary">برای کپی کامل متن پست، روی آن نگه دارید، به‌جای انتخاب بخشی از آن</string>
   <string name="morphe_copy_select_text_title">انتخاب متن توضیحات و پست‌ها</string>
   <string name="morphe_copy_select_text_summary">برای انتخاب و کپی کردن هر بخشی از توضیحات ویدیو یا یک پست، آن را لمس کرده و نگه دارید</string>
   <string name="morphe_copy_select_text_copy_all">کپی همه</string>
@@ -289,6 +291,41 @@ Second \"item\" text"</string>
   <string name="morphe_keyboard_shortcuts_show_list_summary">وقتی کلید Control به تنهایی فشار داده شود، برنامه لیست میانبرهای خود را باز می‌کند. برای متوقف کردن این اتفاق، این گزینه را خاموش کنید. Control همچنان به عنوان بخشی از یک میانبر کار می‌کند</string>
   <string name="morphe_keyboard_shortcuts_hide_controls_title">کنترل‌های پخش‌کننده را مخفی نگه دارید</string>
   <string name="morphe_keyboard_shortcuts_hide_controls_summary">جلوگیری از نمایش کنترل‌های پخش‌کننده هنگام توقف یا جستجوی سریع با میانبرها، زیرا شما به جای دکمه‌ها از صفحه‌کلید استفاده کرده‌اید</string>
+  <!-- interaction.livecalendar.liveStreamCalendarPatch -->
+  <string name="morphe_live_stream_calendar_title">افزودن پخش‌های زنده به تقویم</string>
+  <!-- 'Notify me' should be translated using the same localized wording YouTube displays for the button of an upcoming live stream. -->
+  <string name="morphe_live_stream_calendar_summary">با زدن «به من اطلاع بده» روی یک پخش زنده آینده، گزینه افزودن آن به تقویم نمایش داده می‌شود و با خاموش کردن یادآور، گزینه حذف آن از تقویم نمایش داده می‌شود</string>
+  <string name="morphe_live_stream_calendar_access_allow">اجازه‌دادن</string>
+  <string name="morphe_live_stream_calendar_access_first">ابتدا دسترسی به تقویم را مجاز کنید</string>
+  <string name="morphe_live_stream_calendar_access_message">سپس تقویم را انتخاب می‌کنید</string>
+  <string name="morphe_live_stream_calendar_access_settings">مجوزها را باز کنید، سپس «تقویم» را مجاز کنید</string>
+  <string name="morphe_live_stream_calendar_access_title">دسترسی به تقویم لازم است</string>
+  <string name="morphe_live_stream_calendar_add">افزودن</string>
+  <string name="morphe_live_stream_calendar_add_duplicate">افزودن تکراری</string>
+  <string name="morphe_live_stream_calendar_add_title">افزودن به تقویم</string>
+  <string name="morphe_live_stream_calendar_added">به %s اضافه شد</string>
+  <string name="morphe_live_stream_calendar_already_added">از قبل اضافه شده</string>
+  <string name="morphe_live_stream_calendar_another_message">این پخش از قبل در %s است</string>
+  <string name="morphe_live_stream_calendar_another_title">به تقویم دیگری اضافه شود؟</string>
+  <string name="morphe_live_stream_calendar_change">تغییر</string>
+  <string name="morphe_live_stream_calendar_choose_title">انتخاب تقویم</string>
+  <string name="morphe_live_stream_calendar_duplicate_message">افزودن دوباره این پخش یک رویداد تکراری ایجاد می‌کند</string>
+  <string name="morphe_live_stream_calendar_duplicate_title">از قبل در این تقویم است</string>
+  <string name="morphe_live_stream_calendar_edited_message">این رویداد پس از افزوده شدن از YouTube ویرایش شده است. بررسی کنید که دیگر به آن نیاز ندارید</string>
+  <string name="morphe_live_stream_calendar_failed">تغییر تقویم انجام نشد</string>
+  <string name="morphe_live_stream_calendar_linked_message">این رویداد به پخش پیوند دارد، اما ممکن است خودتان ایجادش کرده باشید. پیش از حذف آن را بررسی کنید</string>
+  <string name="morphe_live_stream_calendar_no_calendar">تقویمی برای افزودن پیدا نشد</string>
+  <string name="morphe_live_stream_calendar_no_start_time">زمان شروع پخش پیدا نشد</string>
+  <string name="morphe_live_stream_calendar_open_app">باز کردن برنامه تقویم</string>
+  <string name="morphe_live_stream_calendar_original_time">زمان اصلی</string>
+  <string name="morphe_live_stream_calendar_original_title">عنوان اصلی</string>
+  <string name="morphe_live_stream_calendar_remove">حذف</string>
+  <string name="morphe_live_stream_calendar_remove_another_title">آن یکی را هم حذف شود؟</string>
+  <string name="morphe_live_stream_calendar_remove_title">حذف از تقویم</string>
+  <string name="morphe_live_stream_calendar_remove_unsure_title">این رویداد حذف شود؟</string>
+  <string name="morphe_live_stream_calendar_removed">از تقویم حذف شد</string>
+  <string name="morphe_live_stream_calendar_stream_time">زمان پخش</string>
+  <string name="morphe_live_stream_calendar_stream_title">عنوان پخش</string>
   <!-- interaction.loop.loopCountPatch -->
   <string name="morphe_loop_count_screen_title">تعداد دفعات تکرار</string>
   <string name="morphe_loop_count_screen_summary">انتخاب کنید که یک ویدئو پیش از ویدئوی بعدی چند بار تکرار شود</string>
@@ -459,7 +496,14 @@ Second \"item\" text"</string>
   <string name="morphe_save_to_playlist_search_hint">جستجوی فهرست‌های پخش</string>
   <!-- interaction.postimages.openPostImagesFullscreenPatch -->
   <string name="morphe_open_post_images_fullscreen_title">باز کردن تصاویر پست در حالت تمام‌صفحه</string>
-  <string name="morphe_open_post_images_fullscreen_summary">با ضربه زدن روی تصویر یک پست، به جای فید پست‌ها، تصویر در حالت تمام‌صفحه باز می‌شود</string>
+  <string name="morphe_open_post_images_fullscreen_summary">با زدن روی تصویر یک پست، آن در حالت تمام‌صفحه باز می‌شود، به‌جای فید پست‌ها یا جامعه</string>
+  <string name="morphe_open_post_images_fullscreen_failed">تصویر بارگذاری نشد</string>
+  <string name="morphe_show_full_feed_post_text_title">نمایش متن کامل پست‌های بخش‌های جامعه</string>
+  <string name="morphe_show_full_feed_post_text_summary">متن پست‌های بخش‌های جامعه در فید قطع نمی‌شود</string>
+  <string name="morphe_expand_feed_post_text_title">گسترش متن پست‌های بخش‌های جامعه</string>
+  <string name="morphe_expand_feed_post_text_summary">زدن روی متن قطع‌شده یک پست در بخش جامعه، آن را گسترش یا جمع می‌کند، به‌جای باز کردن جامعه</string>
+  <string name="morphe_disable_post_card_community_navigation_title">غیرفعال کردن زدن روی پست‌های بخش جامعه</string>
+  <string name="morphe_disable_post_card_community_navigation_summary">زدن روی یک پست در بخش جامعه، جامعه را باز نمی‌کند. برای باز کردن آن، روی عنوان بخش بزنید</string>
   <!-- interaction.postimages.postImageDownloadPatch -->
   <string name="morphe_post_image_download_title">دانلود تصاویر پست</string>
   <string name="morphe_post_image_download_summary">یک دکمه دانلود در کنار دکمه اشتراک‌گذاری پست‌های دارای تصویر یا GIF نمایش داده می‌شود و یک گزینه دانلود به منوی آن‌ها اضافه می‌شود</string>
@@ -802,7 +846,7 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">پس‌زمینه دکمه‌های کنترل را در پشت دکمه‌های بالای پخش‌کننده نیز نمایش می‌دهد تا در ویدیوهای روشن، خوانایی آن‌ها حفظ شود</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">پس‌زمینه شیشه‌ای کنترل‌های پخش‌کننده</string>
-  <string name="morphe_glass_player_control_buttons_summary">پس‌زمینه دکمه‌های کنترل پخش‌کننده، زمان ویدیو، اقدامات سریع تمام‌صفحه، دکمه‌های رد کردن SponsorBlock و لایه کنترل‌های کشویی را به صورت شیشه مات رسم می‌کند. نیازمند اندروید ۱۲ یا بالاتر است</string>
+  <string name="morphe_glass_player_control_buttons_summary">کنترل‌های دکمه‌های پخش‌کننده، زمان ویدیو، اقدامات سریع تمام‌صفحه، دکمه‌های رد کردن SponsorBlock، لایه کنترل کشیدن و نمودار گرمایی نمایش‌داده‌شده هنگام جستجو را به‌صورت شیشه مات رسم می‌کند. نیازمند اندروید ۱۲ یا بالاتر است</string>
   <string name="morphe_glass_player_control_buttons_edge_title">لبه کنترل‌های شیشه‌ای پخش‌کننده</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">یک لبه نوری دور شیشه کنترل‌های پخش‌کننده رسم می‌کند</string>
   <string name="morphe_glass_player_control_buttons_tint_title">رنگ کنترل‌های شیشه‌ای پخش‌کننده</string>
@@ -1353,6 +1397,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_hide_account_menu_liked_videos_title">پنهان کردن \"ویدئوهای پسندیده\"</string>
   <string name="morphe_hide_account_menu_privacy_tos_footer_title">پنهان کردن فوتر \"سیاست حریم خصوصی\" و \"شرایط خدمات\"</string>
   <string name="morphe_hide_account_menu_watch_later_title">پنهان کردن \"مته بعداً تماشا کنید\"</string>
+  <string name="morphe_hide_account_menu_your_videos_title">پنهان کردن «ویدیوهای شما»</string>
   <string name="morphe_hide_album_cards_title">پنهان‌کردن کارت‌های آلبوم</string>
   <string name="morphe_hide_album_cards_summary">کارت‌های آلبوم زیر توضیحات هنرمند را پنهان می‌کند</string>
   <string name="morphe_hide_artist_cards_title">پنهان‌کردن کارت‌های هنرمند</string>
@@ -1636,11 +1681,12 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_unwatched_videos_subscriptions_title">عضویت‌ها</string>
   <string name="morphe_unwatched_videos_search_title">نتایج جست‌وجو</string>
   <string name="morphe_unwatched_videos_channels_title">صفحات کانال</string>
+  <string name="morphe_unwatched_videos_related_title">ویدیوهای مرتبط</string>
   <string name="morphe_unwatched_videos_about_category_title">درباره ویدیوهای تماشا نشده</string>
-  <string name="morphe_unwatched_videos_about_summary">"ویدیوها بر اساس نوار پیشرفت تماشای تصویر بندانگشتی‌شان پنهان می‌شوند
-ویدیوهای بدون نوار پیشرفت همیشه نمایش داده می‌شوند. Shorts، لیست‌های پخش و میکس‌ها هرگز پنهان نمی‌شوند
-صفحات انتخاب‌شده فیلتر می‌شوند و دکمه تغییر وضعیت نوار ابزار را نمایش می‌دهند
-دکمه تغییر وضعیت نوار ابزار صفحه را دوباره بارگذاری می‌کند. پس از تغییر فیلتر در اینجا، برای اعمال مجدد فیلتر، صفحه را رفرش کرده یا دوباره باز کنید"</string>
+  <string name="morphe_unwatched_videos_about_summary">"ویدیوهایی که تماشا نشده‌اند با نوار پیشرفت تماشا در تصویر بندانگشتی‌شان پنهان می‌شوند
+ویدیوهای بدون نوار پیشرفت همیشه نمایش داده می‌شوند. Shorts، فهرست‌های پخش و میکس‌ها هرگز پنهان نمی‌شوند
+صفحه‌های انتخاب‌شده فیلتر می‌شوند و کلید نوار ابزار را نشان می‌دهند. ویدیوهای مرتبط فیلتر می‌شوند، اما کلید ندارند
+کلید نوار ابزار صفحه را دوباره بارگذاری می‌کند. پس از تغییر فیلتر در اینجا، صفحه را تازه‌سازی یا دوباره باز کنید تا دوباره فیلتر شود"</string>
   <string name="morphe_unwatched_videos_show_all">نمایش همه ویدیوها</string>
   <string name="morphe_unwatched_videos_chip">تماشا نشده</string>
   <string name="morphe_unwatched_videos_show_unwatched">نمایش ویدیوهای تماشا نشده</string>
@@ -1824,40 +1870,25 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_hide_timestamp_title">پنهان‌کردن زمان‌نمای ویدئو</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">شیشه مایع</string>
-  <string name="morphe_liquid_glass_settings_summary">نوار ناوبری شیشه‌ای، پخش‌کننده کوچک‌شده، منوها، نشان‌های بندانگشتی و دکمه‌های پخش‌کننده و پخش‌کننده کوچک‌شده را به صورت شیشه مایع رسم می‌کند</string>
+  <string name="morphe_liquid_glass_settings_summary">نوار ناوبری شیشه‌ای، مینی‌پلیر، منوها، نشان‌های تصویر بندانگشتی، اسنک‌بار، و دکمه‌های پخش‌کننده و مینی‌پلیر را به‌صورت شیشه مایع رسم می‌کند</string>
   <string name="morphe_liquid_glass_badges_summary">شیشه مایع را روی نشان‌های بندانگشتی شیشه‌ای اعمال می‌کند</string>
   <string name="morphe_liquid_glass_badges_title">نشان‌های بندانگشتی</string>
   <string name="morphe_liquid_glass_menus_summary">شیشه مایع را روی صفحات شیشه‌ای، منوها و پاپ‌آپ‌ها اعمال می‌کند</string>
   <string name="morphe_liquid_glass_menus_title">منوها و پاپ‌آپ‌ها</string>
   <string name="morphe_liquid_glass_miniplayer_summary">افزودن شیشه مایع به مینی‌پلییر مینیمال شیشه‌ای</string>
-  <string name="morphe_liquid_glass_miniplayer_title">مینی‌پخش‌کننده</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">افزودن شیشه مایع به نوار ناوبری شیشه‌ای</string>
-  <string name="morphe_liquid_glass_navigation_bar_title">نوار پیمایش</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">شیشه مایع را به کنترل‌های پخش شیشه‌ای و دکمه‌های پخش‌کننده کوچک‌شده اعمال می‌کند، در صورتی که کنترل‌های پخش شیشه‌ای فعال باشند</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">شیشه مایع را روی کنترل‌های پخش‌کننده شیشه‌ای، نمودار گرمایی نمایش‌داده‌شده هنگام جستجو و دکمه‌های مینی‌پلیر اعمال می‌کند، اگر کنترل‌های پخش‌کننده شیشه‌ای روشن باشند</string>
   <string name="morphe_liquid_glass_player_buttons_title">دکمه‌های پخش‌کننده و پخش‌کننده کوچک‌شده</string>
-  <string name="morphe_liquid_glass_settings_summary_none">روشن، اما در هیچ‌جا اعمال نشده است</string>
-  <string name="morphe_liquid_glass_settings_summary_off">خاموش</string>
-  <string name="morphe_liquid_glass_settings_summary_on">روشن: %s</string>
+  <string name="morphe_liquid_glass_snackbar_summary">شیشه مایع را روی اسنک‌بار شیشه‌ای اعمال می‌کند</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">نمایش دکمهٔ جست‌وجو در دایره شیشه‌ای مجزا</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">دکمهٔ جست‌وجوی مجزا</string>
   <string name="morphe_liquid_glass_studio_enabled_summary">افکت شیشه مایع را در همه جا فعال یا غیرفعال می‌کند</string>
-  <string name="morphe_liquid_glass_studio_hint">پیش‌نمایش را بکشید یا روی تب‌ها ضربه بزنید</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">با یک لنز شیشه‌ای بلند شده، نگه دارید و روی تب‌ها بکشید</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">نگه داشتن و لغزاندن تب‌ها</string>
-  <string name="morphe_liquid_glass_studio_note">شیشه مایع روی نوار ناوبری شیشه‌ای، پخش‌کننده کوچک‌شده شیشه‌ای، منوهای شیشه‌ای، نشان‌های پیش‌نمایش شیشه‌ای و کنترل‌های پخش شیشه‌ای رسم می‌شود. این موارد را در تنظیمات مربوط به خودشان فعال کنید. دکمه‌های پخش‌کننده کوچک‌شده از تنظیمات کنترل‌های پخش شیشه‌ای استفاده می‌کنند</string>
-  <string name="morphe_liquid_glass_studio_preview_dark">تیره</string>
-  <string name="morphe_liquid_glass_studio_preview_light">روشن</string>
-  <string name="morphe_liquid_glass_studio_preview_move">جابه‌جایی</string>
-  <string name="morphe_liquid_glass_studio_preview_pause">مکث</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_home">خانه</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
   <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">اشتراک‌ها</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_you">شما</string>
-  <string name="morphe_liquid_glass_studio_section_navigation_bar">نوار پیمایش</string>
   <string name="morphe_liquid_glass_studio_section_where">کجا استفاده شود</string>
   <string name="morphe_liquid_glass_studio_tint_summary">یک لایه نرم اضافه می‌کند تا آیکون‌ها و متن روی محتوای روشن، خوانا باقی بمانند</string>
   <string name="morphe_liquid_glass_studio_tint_title">تینت</string>
-  <string name="morphe_liquid_glass_studio_title">شیشه مایع</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">ترجمهٔ چت زنده</string>
   <string name="morphe_live_chat_translate_screen_summary">ترجمهٔ پیام‌های چت زنده و بازپخش چت زنده</string>
@@ -2114,14 +2145,13 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_shorts_icon_style_title">سبک آیکون Shorts</string>
   <string name="morphe_shorts_like_photo_title">قلب لایک شده Shorts</string>
   <string name="morphe_shorts_like_photo_summary">یک PNG یا عکس انتخاب کنید تا قلب لایک شده در Shorts پر شود</string>
+  <string name="morphe_shorts_like_photo_heart_shape_summary">تصویر را به شکل قلب برش می‌دهد. برای نمایش PNG اصلی خاموش کنید</string>
   <string name="morphe_shorts_like_photo_studio_big_heart_summary">همچنین قلب بزرگی را که هنگام دو بار ضربه زدن روی یک Short نمایش داده می‌شود، پر می‌کند</string>
   <string name="morphe_shorts_like_photo_studio_big_heart_title">قلب بزرگ را هم پر کن</string>
   <string name="morphe_shorts_like_photo_studio_change">تغییر عکس</string>
   <string name="morphe_shorts_like_photo_studio_enabled_summary">فقط در Shorts، قلب لایک شده را جایگزین می‌کند</string>
   <string name="morphe_shorts_like_photo_studio_enabled_title">نمایش در Shorts</string>
   <string name="morphe_shorts_like_photo_studio_heart_fill">پر کردن قلب</string>
-  <string name="morphe_shorts_like_photo_studio_hint">برای آزمایش روی قلب ضربه بزنید</string>
-  <string name="morphe_shorts_like_photo_studio_original">PNG اصلی</string>
   <string name="morphe_shorts_like_photo_studio_pick">انتخاب عکس یا PNG</string>
   <string name="morphe_shorts_like_photo_studio_preview_liked_custom">با عکس لایک شد. برای لایک نکردن ضربه بزنید</string>
   <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">لایک شد. یک عکس از پایین انتخاب کنید</string>
@@ -2129,15 +2159,8 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_shorts_like_photo_studio_preview_unliked">لایک نشده. برای لایک کردن ضربه بزنید</string>
   <string name="morphe_shorts_like_photo_studio_rim_summary">یک حاشیه نازک دور عکس‌های پرشده در قلب اضافه می‌کند</string>
   <string name="morphe_shorts_like_photo_studio_rim_title">حاشیه سفید نازک</string>
-  <string name="morphe_shorts_like_photo_studio_section_options">گزینه‌ها</string>
-  <string name="morphe_shorts_like_photo_studio_section_shape">شکل پرکننده</string>
   <string name="morphe_shorts_like_photo_studio_size_summary">یک عکس بزرگ‌تر لبه‌های قرمز را به‌طور کامل می‌پوشاند</string>
   <string name="morphe_shorts_like_photo_studio_size_title">اندازه عکس</string>
-  <string name="morphe_shorts_like_photo_studio_title">قلب لایک‌شده Shorts</string>
-  <string name="morphe_shorts_like_photo_summary_heart_fill">پر کردن قلب، فقط در Shorts</string>
-  <string name="morphe_shorts_like_photo_summary_no_photo">یک PNG یا عکس انتخاب کنید تا قلب لایک‌شده در Shorts پر شود</string>
-  <string name="morphe_shorts_like_photo_summary_off">خاموش. عکس ذخیره شد</string>
-  <string name="morphe_shorts_like_photo_summary_original">PNG اصلی، فقط در Shorts</string>
   <string name="morphe_shorts_like_photo_toast_invalid">تصویر بارگذاری نشد</string>
   <string name="morphe_shorts_like_photo_toast_updated">قلب لایک‌شده Shorts به‌روزرسانی شد</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
@@ -2154,19 +2177,14 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <string name="morphe_shorts_seekbar_position_title">نوار جست‌وجوی Shorts</string>
   <string name="morphe_shorts_seekbar_position_summary">نوار جست‌وجوی پخش‌کننده Shorts را جابه‌جا کنید و حاشیه‌های کناری آن را تغییر دهید</string>
-  <string name="morphe_shorts_seekbar_position_summary_default">موقعیت پیش‌فرض</string>
-  <string name="morphe_shorts_seekbar_position_summary_height">ارتفاع %s%%</string>
   <string name="morphe_shorts_seekbar_studio_height_summary">نوار جست‌وجو را از پایین (0%%) به بالا (100%%) منتقل کنید</string>
   <string name="morphe_shorts_seekbar_studio_height_title">ارتفاع</string>
-  <string name="morphe_shorts_seekbar_studio_note">برای قرار دادن نوار پیشرفت در آن ارتفاع، در پیش‌نمایش بالا لمس کرده و بکشید</string>
   <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (حدود %2$s dp)</string>
-  <string name="morphe_shorts_seekbar_studio_section_position">موقعیت</string>
   <string name="morphe_shorts_seekbar_studio_side_margin_summary">انتهای نوار پیشرفت را از گوشه‌های گرد صفحه دور نگه می‌دارد. مقدار ۰ حاشیه پیش‌فرض را حفظ می‌کند</string>
   <string name="morphe_shorts_seekbar_studio_side_margin_title">فضای کناری</string>
-  <string name="morphe_shorts_seekbar_studio_title">نوار جست‌وجوی Shorts</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">اسنک‌بار</string>
-  <string name="morphe_snackbar_screen_summary">پنهان کردن اسنک‌بارها یا تغییر رنگ و شکل آن‌ها</string>
+  <string name="morphe_snackbar_screen_summary">اسنک‌بارها را پنهان کنید، آن‌ها را شیشه‌ای رسم کنید یا رنگ و شکلشان را تغییر دهید</string>
   <string name="morphe_custom_snackbar_color_dark_title">رنگ پس‌زمینهٔ طرح تاریک</string>
   <string name="morphe_custom_snackbar_color_dark_summary">رنگ پس‌زمینهٔ اسنک‌بارها در طرح تاریک. متن، بسته به اینکه کدام خواناتر باشد، سیاه یا سفید خواهد بود</string>
   <string name="morphe_custom_snackbar_color_light_title">رنگ پس‌زمینهٔ طرح روشن</string>
@@ -2176,6 +2194,8 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_custom_snackbar_stroke_color_summary">رنگ حاشیهٔ دور اسنک‌بارها. رنگ شفاف به معنای عدم نمایش حاشیه است</string>
   <string name="morphe_custom_snackbar_theme_title">اسنک‌بار سفارشی</string>
   <string name="morphe_custom_snackbar_theme_summary">اسنک‌بارها به جای رنگ‌های طرح متضاد، از رنگ‌ها و شعاع گوشه‌های زیر استفاده می‌کنند</string>
+  <string name="morphe_snackbar_glass_title">اسنک‌بار شیشه‌ای</string>
+  <string name="morphe_snackbar_glass_summary">اسنک‌بارها به‌صورت شیشه مات روی صفحه رسم می‌شوند. رنگ‌های سفارشی استفاده نمی‌شوند</string>
   <string name="morphe_hide_snackbar_title">پنهان‌کردن نوار پیام</string>
   <string name="morphe_hide_snackbar_ai_hint">نوار پیام کوچک که در پایین ظاهر می‌شود، مانند \"ذخیره شد در موردای بعداً تماشا شود\"</string>
   <!-- layout.startpage.changeStartPagePatch -->
@@ -2234,6 +2254,9 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <!-- layout.thumbnails.bypassImageRegionRestrictionsPatch -->
   <string name="morphe_bypass_image_region_restrictions_title">دورزدن محدودیت‌های منطقه‌ای تصویر</string>
   <string name="morphe_bypass_image_region_restrictions_summary">درخواست‌های تصاویر بندانگشتی را به سرور جایگزین هدایت می‌کند تا تصاویر گمشده در کشورهای دارای محدودیت را اصلاح کند</string>
+  <!-- layout.thumbnails.uncensorThumbnailsPatch -->
+  <string name="morphe_uncensor_thumbnails_title">نمایش تصاویر بندانگشتی بدون سانسور</string>
+  <string name="morphe_uncensor_thumbnails_summary">تصاویر بندانگشتی را که YouTube به‌عنوان محتوای حساس تار می‌کند، بدون تار شدن نشان می‌دهد</string>
   <!-- layout.widesearchbar.wideSearchBarPatch -->
   <string name="morphe_searchbar_type_title">نوار جست‌وجو</string>
   <string name="morphe_searchbar_type_entry_disabled">غیرفعال</string>
@@ -2846,6 +2869,16 @@ AVC (H.264)
   <string name="morphe_shorts_playback_speed_flyout_title">سرعت پخش · %s</string>
   <string name="morphe_shorts_playback_speed_flyout_button_title">نمایش سرعت پخش در منوی Shorts</string>
   <string name="morphe_shorts_playback_speed_flyout_button_summary">یک مورد سرعت پخش را به منوی پخش‌کننده Shorts اضافه می‌کند</string>
+  <!-- video.speed.shorts.shortsSpeedLockPatch -->
+  <string name="morphe_shorts_speed_lock_title">برای پخش سریع‌تر، کنار یک Short را نگه دارید</string>
+  <string name="morphe_shorts_speed_lock_summary">نگه داشتن سمت چپ یا راست سرعت نگه داشتن کوتاه را پخش می‌کند. هنگام نگه داشتن به پایین بکشید تا همان سرعت حفظ شود و دوباره به پایین بکشید تا به سرعت عادی برگردید</string>
+  <string name="morphe_shorts_speed_lock_speed_pill">سرعت %s</string>
+  <string name="morphe_shorts_speed_lock_locked_pill">قفل‌شده در سرعت %s</string>
+  <string name="morphe_shorts_speed_lock_normal_pill">بازگشت به سرعت عادی</string>
+  <string name="morphe_shorts_speed_lock_slide_to_lock">برای قفل کردن %s به پایین بکشید</string>
+  <string name="morphe_shorts_speed_lock_release_to_lock">برای قفل کردن %s رها کنید</string>
+  <string name="morphe_shorts_speed_lock_slide_for_normal">برای سرعت عادی به پایین بکشید</string>
+  <string name="morphe_shorts_speed_lock_release_for_normal">برای سرعت عادی رها کنید</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">ترجمهٔ صوتی</string>
   <string name="morphe_vot_enabled_ai_hint">دوبله ویدیوهای خارجی با خواندن بلند زیرنویس‌های ترجمه شده توسط TTS</string>
@@ -2896,6 +2929,51 @@ AVC (H.264)
   <string name="morphe_vot_voice_gender_male">مرد</string>
   <string name="morphe_vot_voice_gender_male_multilingual">مرد چندزبانه</string>
   <string name="morphe_vot_voice_unavailable">صدای %1$s پاسخ نمی‌دهد، در حال استفاده از %2$s</string>
+  <string name="morphe_vot_yandex_account_title">حساب Yandex</string>
+  <string name="morphe_vot_yandex_account_sign_out_message">صدای زنده Yandex به حساب کاربری نیاز دارد. برای حذف دسترسی برنامه نیز، تنظیمات حساب Yandex خود را باز کنید</string>
+  <string name="morphe_vot_yandex_account_signed_in">وارد شده</string>
+  <string name="morphe_vot_yandex_account_signed_in_name">وارد شده به عنوان %s</string>
+  <string name="morphe_vot_yandex_account_signed_out">وارد نشده‌اید. فقط صدای زنده Yandex به حساب کاربری نیاز دارد</string>
+  <string name="morphe_vot_yandex_account_signed_out_toast">از Yandex خارج شدید</string>
+  <string name="morphe_vot_yandex_almost_ready">تقریباً آماده است</string>
+  <!-- Translation provider while a Yandex voice is selected. The placeholder is the provider used until the voice is ready, such as Google Translate. -->
+  <string name="morphe_vot_yandex_and_fallback">Yandex، سپس %s</string>
+  <string name="morphe_vot_yandex_checking">در حال جستجوی ترجمه</string>
+  <string name="morphe_vot_yandex_custom_server_title">سرور پروکسی Yandex سفارشی</string>
+  <string name="morphe_vot_yandex_custom_server_summary">نشانی سروری که vot-worker را اجرا می‌کند، مانند vot.example.com</string>
+  <string name="morphe_vot_yandex_downloading">در حال دانلود صدای ویدیو</string>
+  <string name="morphe_vot_yandex_failed_connection">Yandex در دسترس نیست. ممکن است شبکه شما به VPN یا سرور پروکسی در تنظیمات نیاز داشته باشد</string>
+  <string name="morphe_vot_yandex_failed_no_speech">Yandex در این ویدیو گفتاری پیدا نکرد</string>
+  <string name="morphe_vot_yandex_failed_private_video">ویدیوهای خصوصی به Yandex ارسال نمی‌شوند</string>
+  <string name="morphe_vot_yandex_failed_same_language">این ویدیو از قبل به زبان انتخاب‌شده است</string>
+  <string name="morphe_vot_yandex_failed_server_address">نشانی سرور پروکسی Yandex سفارشی وجود ندارد یا معتبر نیست</string>
+  <string name="morphe_vot_yandex_failed_source_audio">صدای این ویدیو برای Yandex دریافت نشد</string>
+  <string name="morphe_vot_yandex_failed_too_long">Yandex ویدیوهای طولانی‌تر از ۴ ساعت را ترجمه نمی‌کند</string>
+  <string name="morphe_vot_yandex_failed_translation">Yandex نتوانست این ویدیو را ترجمه کند</string>
+  <string name="morphe_vot_yandex_intro_title">صداهای Yandex</string>
+  <string name="morphe_vot_yandex_intro_message">"Yandex هم ترجمه می‌کند و هم صدا می‌دهد، بنابراین ارائه‌دهنده ترجمه فقط تا آماده شدن صدای Yandex استفاده می‌شود.
+
+Yandex پیوند و عنوان هر ویدیویی را که ترجمه می‌کنید و نشانی IP شما را دریافت می‌کند. اگر پیش‌تر کسی ویدیو را ترجمه نکرده باشد، صدای آن دانلود و به Yandex ارسال می‌شود. این حدود ۰٫۷ مگابایت برای هر دقیقه ویدیو مصرف می‌کند، حتی با داده تلفن همراه"</string>
+  <!-- Which part of a file is being sent, such as "Part 1 of 3". -->
+  <string name="morphe_vot_yandex_part">بخش %1$s از %2$s</string>
+  <string name="morphe_vot_yandex_partly_ready">ابتدای آن آماده است، بقیه در حال ترجمه است</string>
+  <string name="morphe_vot_yandex_ready">ترجمه آماده است</string>
+  <string name="morphe_vot_yandex_remaining">حدود %s ثانیه باقی مانده</string>
+  <string name="morphe_vot_yandex_server_title">سرور پروکسی Yandex</string>
+  <string name="morphe_vot_yandex_server_direct">اتصال مستقیم</string>
+  <string name="morphe_vot_yandex_server_user_dialog_message">"سرور پروکسی کمک می‌کند اگر Yandex در شبکه شما مسدود باشد. سرورهای فهرست‌شده توسط داوطلبان اداره می‌شوند، نه توسط Yandex یا Morphe، و ممکن است در هر زمان از کار بیفتند.
+
+مالک سرور می‌تواند نشانی IP شما، ویدیوهایی که ترجمه می‌کنید و صدای ارسال‌شده به Yandex را ببیند.
+
+صدای زنده فقط مستقیم یا با سرور سفارشی کار می‌کند، و سرور سفارشی دسترسی به حساب Yandex شما را هم دریافت می‌کند"</string>
+  <string name="morphe_vot_yandex_sign_in_again">برای استفاده از صدای زنده دوباره به Yandex وارد شوید</string>
+  <string name="morphe_vot_yandex_sign_in_failed">ورود به Yandex انجام نشد</string>
+  <string name="morphe_vot_yandex_track_downloading">در حال دانلود ترجمه: %s%%</string>
+  <string name="morphe_vot_yandex_translating">Yandex در حال ترجمه است</string>
+  <string name="morphe_vot_yandex_uploading">در حال ارسال صدا به Yandex</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex، زنده</string>
+  <string name="morphe_vot_yandex_voice_live_summary">صدای اصلی را تا حد امکان شبیه‌سازی می‌کند. به حساب Yandex نیاز دارد</string>
+  <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">همه تنظیمات</string>
   <string name="morphe_clear_all">پاک کردن همه</string>

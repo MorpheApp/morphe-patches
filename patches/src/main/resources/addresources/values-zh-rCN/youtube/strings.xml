@@ -111,6 +111,8 @@ Second \"item\" text"</string>
   <string name="morphe_copy_comments_title">复制评论</string>
   <string name="morphe_copy_comments_summary">点按并按住评论即可复制</string>
   <string name="morphe_copy_comments_success">评论已复制到剪贴板</string>
+  <string name="morphe_copy_post_text_title">复制帖子文本</string>
+  <string name="morphe_copy_post_text_summary">长按帖子即可复制其全部文本，而不是选中其中一部分</string>
   <string name="morphe_copy_select_text_title">选择描述和帖子中的文本</string>
   <string name="morphe_copy_select_text_summary">长按视频描述或帖子，即可选择并复制其中任何部分</string>
   <string name="morphe_copy_select_text_copy_all">全部复制</string>
@@ -289,6 +291,41 @@ Second \"item\" text"</string>
   <string name="morphe_keyboard_shortcuts_show_list_summary">当单独按下 Ctrl 键时，应用会打开自己的快捷键列表。关闭此选项可停止该操作。Ctrl 键在作为快捷键组合的一部分时依然有效</string>
   <string name="morphe_keyboard_shortcuts_hide_controls_title">隐藏播放控制栏</string>
   <string name="morphe_keyboard_shortcuts_hide_controls_summary">当使用快捷键暂停或快进/快退时，停止显示播放控制栏，因为此时您使用的是键盘而非按钮</string>
+  <!-- interaction.livecalendar.liveStreamCalendarPatch -->
+  <string name="morphe_live_stream_calendar_title">将直播添加到日历</string>
+  <!-- 'Notify me' should be translated using the same localized wording YouTube displays for the button of an upcoming live stream. -->
+  <string name="morphe_live_stream_calendar_summary">点击即将开始的直播上的“提醒我”，会提示将其添加到日历；关闭提醒时，会提示将其从日历中移除</string>
+  <string name="morphe_live_stream_calendar_access_allow">允许</string>
+  <string name="morphe_live_stream_calendar_access_first">请先允许访问日历</string>
+  <string name="morphe_live_stream_calendar_access_message">接下来选择日历</string>
+  <string name="morphe_live_stream_calendar_access_settings">打开“权限”，然后允许“日历”</string>
+  <string name="morphe_live_stream_calendar_access_title">需要日历访问权限</string>
+  <string name="morphe_live_stream_calendar_add">添加</string>
+  <string name="morphe_live_stream_calendar_add_duplicate">仍然添加</string>
+  <string name="morphe_live_stream_calendar_add_title">添加至日历</string>
+  <string name="morphe_live_stream_calendar_added">已添加到 %s</string>
+  <string name="morphe_live_stream_calendar_already_added">已经添加过了</string>
+  <string name="morphe_live_stream_calendar_another_message">此直播已在 %s 中</string>
+  <string name="morphe_live_stream_calendar_another_title">要添加到其他日历吗？</string>
+  <string name="morphe_live_stream_calendar_change">更改</string>
+  <string name="morphe_live_stream_calendar_choose_title">选择日历</string>
+  <string name="morphe_live_stream_calendar_duplicate_message">再次添加此直播将创建重复事件</string>
+  <string name="morphe_live_stream_calendar_duplicate_title">已在此日历中</string>
+  <string name="morphe_live_stream_calendar_edited_message">此事件在从 YouTube 添加后已被编辑。请确认您是否仍需要它</string>
+  <string name="morphe_live_stream_calendar_failed">无法更改日历</string>
+  <string name="morphe_live_stream_calendar_linked_message">此事件链接到该直播，但它可能是您自己创建的。删除前请先确认</string>
+  <string name="morphe_live_stream_calendar_no_calendar">未找到可添加到的日历</string>
+  <string name="morphe_live_stream_calendar_no_start_time">无法找到直播的开始时间</string>
+  <string name="morphe_live_stream_calendar_open_app">打开日历应用</string>
+  <string name="morphe_live_stream_calendar_original_time">原始时间</string>
+  <string name="morphe_live_stream_calendar_original_title">原始标题</string>
+  <string name="morphe_live_stream_calendar_remove">移除</string>
+  <string name="morphe_live_stream_calendar_remove_another_title">也要删除另一个吗？</string>
+  <string name="morphe_live_stream_calendar_remove_title">从日历中移除</string>
+  <string name="morphe_live_stream_calendar_remove_unsure_title">要删除此事件吗？</string>
+  <string name="morphe_live_stream_calendar_removed">已从日历中移除</string>
+  <string name="morphe_live_stream_calendar_stream_time">直播时间</string>
+  <string name="morphe_live_stream_calendar_stream_title">直播标题</string>
   <!-- interaction.loop.loopCountPatch -->
   <string name="morphe_loop_count_screen_title">循环次数</string>
   <string name="morphe_loop_count_screen_summary">选择在播放下一个视频之前，当前视频循环播放的次数</string>
@@ -459,7 +496,14 @@ Second \"item\" text"</string>
   <string name="morphe_save_to_playlist_search_hint">搜索播放列表</string>
   <!-- interaction.postimages.openPostImagesFullscreenPatch -->
   <string name="morphe_open_post_images_fullscreen_title">全屏打开帖子图片</string>
-  <string name="morphe_open_post_images_fullscreen_summary">点击帖子的图片将全屏打开，而不是在帖子信息流中打开</string>
+  <string name="morphe_open_post_images_fullscreen_summary">点击帖子中的图片将全屏打开，而不是打开信息流或社区</string>
+  <string name="morphe_open_post_images_fullscreen_failed">无法加载图片</string>
+  <string name="morphe_show_full_feed_post_text_title">显示社区推荐帖子的完整文本</string>
+  <string name="morphe_show_full_feed_post_text_summary">信息流中社区推荐栏内帖子的文本不会被截断</string>
+  <string name="morphe_expand_feed_post_text_title">展开社区推荐帖子的文本</string>
+  <string name="morphe_expand_feed_post_text_summary">点击社区推荐栏中帖子被截断的文本可展开或收起，而不是打开社区</string>
+  <string name="morphe_disable_post_card_community_navigation_title">禁用点击社区推荐帖子</string>
+  <string name="morphe_disable_post_card_community_navigation_summary">点击社区推荐栏中的帖子不会打开社区。点击栏目标题可打开社区</string>
   <!-- interaction.postimages.postImageDownloadPatch -->
   <string name="morphe_post_image_download_title">下载帖子图片</string>
   <string name="morphe_post_image_download_summary">在带有图片或 GIF 的帖子中，分享按钮旁边会显示下载按钮，并且其菜单中会添加一个下载选项</string>
@@ -802,7 +846,7 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">同时显示播放器顶部按钮背后的控制按钮背景，使其在明亮的视频上依然清晰可见</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">玻璃质感播放器控件背景</string>
-  <string name="morphe_glass_player_control_buttons_summary">将播放控制按钮、视频时间、全屏快捷操作、SponsorBlock 跳过按钮和滑动控制覆盖层的背景绘制为磨砂玻璃效果。需要 Android 12 或更高版本</string>
+  <string name="morphe_glass_player_control_buttons_summary">为播放器控件按钮、视频时间、全屏快捷操作、SponsorBlock 跳过按钮、滑动控制覆盖层以及拖动进度时显示的热力图绘制磨砂玻璃背景。需要 Android 12 或更高版本</string>
   <string name="morphe_glass_player_control_buttons_edge_title">玻璃播放控件边缘</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">在播放控件的玻璃周围绘制光边</string>
   <string name="morphe_glass_player_control_buttons_tint_title">玻璃质感播放器控件色调</string>
@@ -1354,6 +1398,7 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_hide_account_menu_liked_videos_title">隐藏“赞过视频”</string>
   <string name="morphe_hide_account_menu_privacy_tos_footer_title">隐藏“隐私政策”和“服务条款”页脚</string>
   <string name="morphe_hide_account_menu_watch_later_title">隐藏“稍后观看”</string>
+  <string name="morphe_hide_account_menu_your_videos_title">隐藏“你的视频”</string>
   <string name="morphe_hide_album_cards_title">隐藏专辑卡片</string>
   <string name="morphe_hide_album_cards_summary">隐藏艺术家描述下方的专辑卡片</string>
   <string name="morphe_hide_artist_cards_title">隐藏艺人卡片</string>
@@ -1637,11 +1682,9 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_unwatched_videos_subscriptions_title">订阅</string>
   <string name="morphe_unwatched_videos_search_title">搜索结果</string>
   <string name="morphe_unwatched_videos_channels_title">频道页面</string>
+  <string name="morphe_unwatched_videos_related_title">相关视频</string>
   <string name="morphe_unwatched_videos_about_category_title">关于未观看视频</string>
-  <string name="morphe_unwatched_videos_about_summary">"视频被其缩略图的观看进度条隐藏
-没有进度条的视频将始终显示。Shorts、播放列表和 mixes 永远不会被隐藏
-所选屏幕已过滤并显示工具栏切换开关
-工具栏切换开关会重新加载页面。在此更改过滤器后，请刷新或重新打开页面以再次过滤"</string>
+  <string name="morphe_unwatched_videos_about_summary">"视频会根据缩略图上的观看进度条被隐藏\n没有进度条的视频始终显示。Shorts、播放列表和合辑从不被隐藏\n所选页面会被过滤，并显示工具栏开关。相关视频会被过滤，但没有开关\n工具栏开关会重新加载页面。在此更改过滤器后，请刷新或重新打开页面以再次应用过滤"</string>
   <string name="morphe_unwatched_videos_show_all">显示所有视频</string>
   <string name="morphe_unwatched_videos_chip">未观看</string>
   <string name="morphe_unwatched_videos_show_unwatched">显示未观看视频</string>
@@ -1825,40 +1868,25 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_hide_timestamp_title">隐藏视频时间戳</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">液态玻璃</string>
-  <string name="morphe_liquid_glass_settings_summary">将玻璃导航栏、迷你播放器、菜单、缩略图徽章以及播放器和迷你播放器按钮绘制为液态玻璃</string>
+  <string name="morphe_liquid_glass_settings_summary">将玻璃导航栏、迷你播放器、菜单、缩略图角标、Snackbar 以及播放器和迷你播放器按钮绘制为液态玻璃效果</string>
   <string name="morphe_liquid_glass_badges_summary">将液态玻璃应用于玻璃缩略图徽章</string>
   <string name="morphe_liquid_glass_badges_title">缩略图徽章</string>
   <string name="morphe_liquid_glass_menus_summary">将液态玻璃应用于玻璃面板、菜单和弹出窗口</string>
   <string name="morphe_liquid_glass_menus_title">菜单和弹出窗口</string>
   <string name="morphe_liquid_glass_miniplayer_summary">将液态玻璃效果应用于极简迷你播放器</string>
-  <string name="morphe_liquid_glass_miniplayer_title">小型播放器</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">将液态玻璃效果应用于玻璃导航栏</string>
-  <string name="morphe_liquid_glass_navigation_bar_title">导航栏</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">将液态玻璃效果应用于玻璃播放器控件；如果开启了玻璃播放器控件，还将应用于迷你播放器按钮</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">如果已开启玻璃播放器控件，则将液态玻璃效果应用于玻璃播放器控件、拖动进度时显示的热力图以及迷你播放器按钮</string>
   <string name="morphe_liquid_glass_player_buttons_title">播放器和迷你播放器按钮</string>
-  <string name="morphe_liquid_glass_settings_summary_none">已开启，但未应用于任何位置</string>
-  <string name="morphe_liquid_glass_settings_summary_off">关闭</string>
-  <string name="morphe_liquid_glass_settings_summary_on">开启：%s</string>
+  <string name="morphe_liquid_glass_snackbar_summary">将液态玻璃效果应用于玻璃 Snackbar</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">在独立的玻璃圆圈中显示搜索按钮</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">分离式搜索按钮</string>
   <string name="morphe_liquid_glass_studio_enabled_summary">在所有地方开启或关闭液态玻璃效果</string>
-  <string name="morphe_liquid_glass_studio_hint">拖动预览或点击标签页</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">按住并使用抬起的玻璃镜片在标签页上拖动</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">按住并滑动标签页</string>
-  <string name="morphe_liquid_glass_studio_note">液态玻璃效果将绘制在玻璃导航栏、玻璃迷你播放器、玻璃菜单、玻璃缩略图徽章和玻璃播放器控件之上。请在各自的设置中开启这些选项。迷你播放器按钮使用玻璃播放器控件的设置</string>
-  <string name="morphe_liquid_glass_studio_preview_dark">深色</string>
-  <string name="morphe_liquid_glass_studio_preview_light">浅色</string>
-  <string name="morphe_liquid_glass_studio_preview_move">移动</string>
-  <string name="morphe_liquid_glass_studio_preview_pause">暂停</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_home">首页</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
   <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">订阅</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_you">「我」</string>
-  <string name="morphe_liquid_glass_studio_section_navigation_bar">导航栏</string>
   <string name="morphe_liquid_glass_studio_section_where">使用位置</string>
   <string name="morphe_liquid_glass_studio_tint_summary">添加一个柔和层，使图标和文本在明亮内容之上依然清晰易读</string>
   <string name="morphe_liquid_glass_studio_tint_title">色调</string>
-  <string name="morphe_liquid_glass_studio_title">液态玻璃</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">实时聊天翻译</string>
   <string name="morphe_live_chat_translate_screen_summary">翻译实时聊天和实时聊天回放消息</string>
@@ -2084,9 +2112,9 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_ryd_video_details_dislikes">不喜欢</string>
   <!-- layout.returnyoutubeusername.returnYouTubeUsernamePatch -->
   <string name="morphe_return_youtube_username_screen_title">恢复 YouTube 用户名</string>
-  <string name="morphe_return_youtube_username_screen_summary">显示频道名称而非句柄</string>
+  <string name="morphe_return_youtube_username_screen_summary">显示频道名称而非标识名</string>
   <string name="morphe_return_youtube_username_title">显示频道名称</string>
-  <string name="morphe_return_youtube_username_summary">在评论、视频标题下方和 Shorts 中显示频道名称而非句柄</string>
+  <string name="morphe_return_youtube_username_summary">在评论、视频标题下方和 Shorts 中显示频道名称而非标识名</string>
   <string name="morphe_return_youtube_username_display_format_title">频道名称格式</string>
   <string name="morphe_return_youtube_username_display_format_entry_1">频道名称</string>
   <string name="morphe_return_youtube_username_display_format_entry_2">频道名称 (@handle)</string>
@@ -2115,14 +2143,13 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_shorts_icon_style_title">Shorts 图标样式</string>
   <string name="morphe_shorts_like_photo_title">Shorts 点赞心形</string>
   <string name="morphe_shorts_like_photo_summary">选择一张 PNG 或照片来填充 Shorts 中被点赞的心形</string>
+  <string name="morphe_shorts_like_photo_heart_shape_summary">将照片裁剪为心形。关闭后将显示原始 PNG</string>
   <string name="morphe_shorts_like_photo_studio_big_heart_summary">同时填充双击 Short 时显示的大心形</string>
   <string name="morphe_shorts_like_photo_studio_big_heart_title">同时填充大心形</string>
   <string name="morphe_shorts_like_photo_studio_change">更改照片</string>
   <string name="morphe_shorts_like_photo_studio_enabled_summary">仅在 Shorts 中替换被点赞的心形</string>
   <string name="morphe_shorts_like_photo_studio_enabled_title">在 Shorts 上显示</string>
   <string name="morphe_shorts_like_photo_studio_heart_fill">心形填充</string>
-  <string name="morphe_shorts_like_photo_studio_hint">点击心形进行测试</string>
-  <string name="morphe_shorts_like_photo_studio_original">原始 PNG</string>
   <string name="morphe_shorts_like_photo_studio_pick">选择照片或 PNG</string>
   <string name="morphe_shorts_like_photo_studio_preview_liked_custom">已使用该照片点赞。点击以取消点赞</string>
   <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">已点赞。请在下方选择一张照片</string>
@@ -2130,15 +2157,8 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_shorts_like_photo_studio_preview_unliked">未点赞。轻点以点赞</string>
   <string name="morphe_shorts_like_photo_studio_rim_summary">在填充心形的照片周围添加细轮廓</string>
   <string name="morphe_shorts_like_photo_studio_rim_title">细白色边框</string>
-  <string name="morphe_shorts_like_photo_studio_section_options">选项</string>
-  <string name="morphe_shorts_like_photo_studio_section_shape">填充形状</string>
   <string name="morphe_shorts_like_photo_studio_size_summary">较大的照片可完全覆盖红色边缘</string>
   <string name="morphe_shorts_like_photo_studio_size_title">照片尺寸</string>
-  <string name="morphe_shorts_like_photo_studio_title">Shorts 点赞心形</string>
-  <string name="morphe_shorts_like_photo_summary_heart_fill">心形填充，仅限 Shorts</string>
-  <string name="morphe_shorts_like_photo_summary_no_photo">选择一个 PNG 或照片来填充 Shorts 上的点赞心形</string>
-  <string name="morphe_shorts_like_photo_summary_off">关闭。照片已保存</string>
-  <string name="morphe_shorts_like_photo_summary_original">原始 PNG，仅限 Shorts</string>
   <string name="morphe_shorts_like_photo_toast_invalid">无法加载该图像</string>
   <string name="morphe_shorts_like_photo_toast_updated">Shorts 点赞心形已更新</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
@@ -2155,19 +2175,14 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <string name="morphe_shorts_seekbar_position_title">Shorts 进度条</string>
   <string name="morphe_shorts_seekbar_position_summary">移动 Shorts 播放器的进度条并更改其侧边距</string>
-  <string name="morphe_shorts_seekbar_position_summary_default">默认位置</string>
-  <string name="morphe_shorts_seekbar_position_summary_height">高度 %s%%</string>
   <string name="morphe_shorts_seekbar_studio_height_summary">将进度条从底部 (0%) 移动到顶部 (100%)</string>
   <string name="morphe_shorts_seekbar_studio_height_title">高度</string>
-  <string name="morphe_shorts_seekbar_studio_note">在上方预览中点击并滑动，将进度条放置在该高度</string>
   <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (约 %2$s dp)</string>
-  <string name="morphe_shorts_seekbar_studio_section_position">位置</string>
   <string name="morphe_shorts_seekbar_studio_side_margin_summary">使进度条两端远离圆角屏幕边缘。0 为保持默认边距</string>
   <string name="morphe_shorts_seekbar_studio_side_margin_title">侧边间距</string>
-  <string name="morphe_shorts_seekbar_studio_title">Shorts 进度条</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
-  <string name="morphe_snackbar_screen_summary">隐藏 Snackbar 或更改其颜色和形状</string>
+  <string name="morphe_snackbar_screen_summary">隐藏 Snackbar，将其绘制为玻璃效果，或更改其颜色和形状</string>
   <string name="morphe_custom_snackbar_color_dark_title">深色主题背景颜色</string>
   <string name="morphe_custom_snackbar_color_dark_summary">深色主题下 Snackbar 的背景颜色。文本将根据可读性自动显示为黑色或白色</string>
   <string name="morphe_custom_snackbar_color_light_title">浅色主题背景颜色</string>
@@ -2177,6 +2192,8 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_custom_snackbar_stroke_color_summary">Snackbar 周围边框的颜色。设置为透明色则不显示边框</string>
   <string name="morphe_custom_snackbar_theme_title">自定义 Snackbar</string>
   <string name="morphe_custom_snackbar_theme_summary">Snackbar 将使用下方的颜色和圆角半径，而非相反主题的颜色</string>
+  <string name="morphe_snackbar_glass_title">玻璃 Snackbar</string>
+  <string name="morphe_snackbar_glass_summary">Snackbar 将以磨砂玻璃效果显示在页面上方。不使用自定义颜色</string>
   <string name="morphe_hide_snackbar_title">隐藏提示栏</string>
   <string name="morphe_hide_snackbar_ai_hint">底部弹出的短消息栏，例如“已保存到稍后观看”</string>
   <!-- layout.startpage.changeStartPagePatch -->
@@ -2235,6 +2252,9 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <!-- layout.thumbnails.bypassImageRegionRestrictionsPatch -->
   <string name="morphe_bypass_image_region_restrictions_title">绕过图像区域限制</string>
   <string name="morphe_bypass_image_region_restrictions_summary">绕过图像区域限制以修复受限制国家/地区中缺失的图像</string>
+  <!-- layout.thumbnails.uncensorThumbnailsPatch -->
+  <string name="morphe_uncensor_thumbnails_title">取消缩略图模糊</string>
+  <string name="morphe_uncensor_thumbnails_summary">显示 YouTube 以敏感内容为由模糊处理的缩略图，但不进行模糊</string>
   <!-- layout.widesearchbar.wideSearchBarPatch -->
   <string name="morphe_searchbar_type_title">搜索栏</string>
   <string name="morphe_searchbar_type_entry_disabled">已禁用</string>
@@ -2243,7 +2263,7 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <!-- misc.aislist.aiSListPatch -->
   <string name="morphe_hide_aislist_screen_title">AI频道过滤</string>
   <string name="morphe_hide_aislist_blocklist_home_ai_hint">使用 AiSList 数据库屏蔽低质量内容以及合成语音或视觉上传内容</string>
-  <string name="morphe_hide_aislist_screen_summary">隐藏来自AiSList社区列表标记为AI生成内容的频道视频</string>
+  <string name="morphe_hide_aislist_screen_summary">隐藏来自 AiSList 社区列表标记为AI生成内容的频道视频</string>
   <string name="morphe_aislist_submit_title">举报 AI 频道</string>
   <string name="morphe_aislist_submit_dialog_message">"将 %s 提交到 AiSList，并将此视频作为证据？
 
@@ -2270,11 +2290,11 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_aislist_submit_success">频道已举报，等待审核</string>
   <string name="morphe_aislist_submit_username_title">提交者名称</string>
   <string name="morphe_aislist_submit_username_summary">此名称会显示在公开 AiSList 排行榜中你的举报旁边。此项为空时无法举报。</string>
-  <string name="morphe_hide_aislist_about_summary">"主页和搜索结果经过过滤，以隐藏AiSList标记的视频
+  <string name="morphe_hide_aislist_about_summary">"主页和搜索结果经过过滤，以隐藏 AiSList 标记的视频
 
 限制：
-• 过滤后的AI Shorts可能显示为空白
-• 某些AI视频可能仍然显示"</string>
+• 过滤后的 AI Shorts 可能显示为空白
+• 某些 AI 视频可能仍然显示"</string>
   <string name="morphe_hide_aislist_attribution_summary">"AiSList 是一个由志愿者维护的开源 YouTube 频道列表，其中收录的是发布 AI 生成内容的频道。频道由用户举报，审核通过后才会被添加
 
 该列表从 GitHub 下载，视频在您的设备上进行过滤"</string>
@@ -2377,8 +2397,8 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_ghost_play_channel_removed_toast">已将 \"%s\" 从自动幽灵频道中移除</string>
   <string name="morphe_ghost_play_channels_add_current">正在播放：%s</string>
   <string name="morphe_ghost_play_channels_added_badge">已添加</string>
-  <string name="morphe_ghost_play_channels_empty">尚未添加频道。切换到“搜索 &amp; 添加”通过名称、@句柄或 URL 查找频道</string>
-  <string name="morphe_ghost_play_channels_filter_hint">通过名称、@句柄或主题筛选已添加的频道……</string>
+  <string name="morphe_ghost_play_channels_empty">尚未添加频道。切换到“搜索 &amp; 添加”通过名称、@标识名或 URL 查找频道</string>
+  <string name="morphe_ghost_play_channels_filter_hint">通过名称、@标识名或主题筛选已添加的频道……</string>
   <string name="morphe_ghost_play_channels_filter_no_match">没有已添加的频道匹配您的筛选条件</string>
   <string name="morphe_ghost_play_channels_loading_details">正在加载最近的视频……</string>
   <string name="morphe_ghost_play_channels_no_recent_videos">未找到最近的视频（点击重试）</string>
@@ -2386,7 +2406,7 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_ghost_play_channels_search_count">找到 %s 个频道。点击“添加”以启用自动 Ghost 模式</string>
   <string name="morphe_ghost_play_channels_search_error">搜索失败。请检查网络连接后重试</string>
   <string name="morphe_ghost_play_channels_search_guide">输入频道名称、@ handle 或 YouTube 频道 URL，然后点击搜索</string>
-  <string name="morphe_ghost_play_channels_search_hint">频道名称、@句柄或 URL……</string>
+  <string name="morphe_ghost_play_channels_search_hint">频道名称、@标识名或 URL……</string>
   <string name="morphe_ghost_play_channels_search_no_results">未找到该查询条件的频道</string>
   <string name="morphe_ghost_play_channels_searching">正在搜索 YouTube 频道……</string>
   <string name="morphe_ghost_play_channels_tab_saved">已添加 (%s)</string>
@@ -2648,13 +2668,13 @@ AVC (H.264)
   <string name="morphe_series_tracker_title">启用系列跟踪</string>
   <string name="morphe_series_tracker_summary">在历史记录中添加系列页面，并在播放列表中提供跟随系列选项</string>
   <string name="morphe_series_tracker_backup_title">备份和还原</string>
-  <string name="morphe_series_tracker_backup_summary">将您的剧集资料库保存到文件或恢复备份</string>
+  <string name="morphe_series_tracker_backup_summary">将您的系列剧集资料库保存到文件或恢复备份</string>
   <string name="morphe_series_tracker_backup_explanation">保存关注的系列、剧集位置和观看选择。不包含记录和 YouTube 进度的权限</string>
   <string name="morphe_series_tracker_backup_preview">添加 %1$s 个系列。库中已存在的 %2$s 个系列将被保留。现有视频进度将被保留</string>
   <string name="morphe_series_tracker_backup_restore">还原备份</string>
   <string name="morphe_series_tracker_backup_restored">已还原 %s 个系列</string>
   <string name="morphe_series_tracker_backup_save">保存备份</string>
-  <string name="morphe_series_tracker_backup_saved">剧集备份已保存</string>
+  <string name="morphe_series_tracker_backup_saved">系列剧集备份已保存</string>
   <string name="morphe_series_tracker_catalog_unavailable">刷新以尝试加载剧集。私人播放列表需要账户访问权限；其书签仍会在 YouTube 中打开</string>
   <string name="morphe_series_tracker_clear_progress_title">清除所有本地进度？</string>
   <string name="morphe_series_tracker_clear_progress_message">这将清除所有视频的位置、观看覆盖和继续播放选择。已保存的系列及其目录保持不变。如果启用了记录，将记录新的播放进度</string>
@@ -2769,7 +2789,7 @@ AVC (H.264)
   <string name="morphe_series_tracker_ui_restart_from_0_00">从 0:00 重新开始</string>
   <string name="morphe_series_tracker_ui_retry_saving">重试保存</string>
   <string name="morphe_series_tracker_ui_save_bookmark">保存书签</string>
-  <string name="morphe_series_tracker_ui_series">剧集</string>
+  <string name="morphe_series_tracker_ui_series">系列剧集</string>
   <string name="morphe_series_tracker_ui_series_name">剧集名称</string>
   <string name="morphe_series_tracker_ui_series_options">剧集选项</string>
   <string name="morphe_series_tracker_ui_status_saved">状态已保存</string>
@@ -2847,6 +2867,16 @@ AVC (H.264)
   <string name="morphe_shorts_playback_speed_flyout_title">播放速度 · %s</string>
   <string name="morphe_shorts_playback_speed_flyout_button_title">在 Shorts 菜单中显示播放速度</string>
   <string name="morphe_shorts_playback_speed_flyout_button_summary">在 Shorts 播放器菜单中添加“播放速度”项目</string>
+  <!-- video.speed.shorts.shortsSpeedLockPatch -->
+  <string name="morphe_shorts_speed_lock_title">按住 Short 的一侧以加速播放</string>
+  <string name="morphe_shorts_speed_lock_summary">按住左侧或右侧将以长按速度播放。按住时向下滑动可保持该速度，再次向下滑动可恢复正常速度</string>
+  <string name="morphe_shorts_speed_lock_speed_pill">%s 速度</string>
+  <string name="morphe_shorts_speed_lock_locked_pill">已锁定为 %s 速度</string>
+  <string name="morphe_shorts_speed_lock_normal_pill">恢复正常速度</string>
+  <string name="morphe_shorts_speed_lock_slide_to_lock">向下滑动以锁定 %s</string>
+  <string name="morphe_shorts_speed_lock_release_to_lock">松开以锁定 %s</string>
+  <string name="morphe_shorts_speed_lock_slide_for_normal">向下滑动以恢复正常速度</string>
+  <string name="morphe_shorts_speed_lock_release_for_normal">松开以恢复正常速度</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">语音旁白翻译</string>
   <string name="morphe_vot_enabled_ai_hint">通过 TTS 大声朗读翻译后的字幕来为外语视频配音</string>
@@ -2897,6 +2927,45 @@ AVC (H.264)
   <string name="morphe_vot_voice_gender_male">男声</string>
   <string name="morphe_vot_voice_gender_male_multilingual">多语言男声</string>
   <string name="morphe_vot_voice_unavailable">语音 %1$s 没有响应，正在使用 %2$s</string>
+  <string name="morphe_vot_yandex_account_title">Yandex 账户</string>
+  <string name="morphe_vot_yandex_account_sign_out_message">Yandex 实时语音需要账户。若要同时撤销本应用的访问权限，请打开您的 Yandex 账户设置</string>
+  <string name="morphe_vot_yandex_account_signed_in">已登录</string>
+  <string name="morphe_vot_yandex_account_signed_in_name">已登录为 %s</string>
+  <string name="morphe_vot_yandex_account_signed_out">未登录。仅 Yandex 实时语音需要账户</string>
+  <string name="morphe_vot_yandex_account_signed_out_toast">已退出 Yandex 账户</string>
+  <string name="morphe_vot_yandex_almost_ready">即将就绪</string>
+  <!-- Translation provider while a Yandex voice is selected. The placeholder is the provider used until the voice is ready, such as Google Translate. -->
+  <string name="morphe_vot_yandex_and_fallback">Yandex，然后是 %s</string>
+  <string name="morphe_vot_yandex_checking">正在查找翻译</string>
+  <string name="morphe_vot_yandex_custom_server_title">自定义 Yandex 代理服务器</string>
+  <string name="morphe_vot_yandex_custom_server_summary">运行 vot-worker 的服务器地址，例如 vot.example.com</string>
+  <string name="morphe_vot_yandex_downloading">正在下载视频音频</string>
+  <string name="morphe_vot_yandex_failed_connection">无法连接 Yandex。您的网络可能需要 VPN，或需要在设置中配置代理服务器</string>
+  <string name="morphe_vot_yandex_failed_no_speech">Yandex 未在此视频中检测到语音</string>
+  <string name="morphe_vot_yandex_failed_private_video">私密视频不会发送给 Yandex</string>
+  <string name="morphe_vot_yandex_failed_same_language">此视频已是所选语言</string>
+  <string name="morphe_vot_yandex_failed_server_address">自定义 Yandex 代理服务器的地址缺失或无效</string>
+  <string name="morphe_vot_yandex_failed_source_audio">无法获取此视频的音频以供 Yandex 使用</string>
+  <string name="morphe_vot_yandex_failed_too_long">Yandex 不翻译时长超过 4 小时的视频</string>
+  <string name="morphe_vot_yandex_failed_translation">Yandex 无法翻译此视频</string>
+  <string name="morphe_vot_yandex_intro_title">Yandex 语音</string>
+  <string name="morphe_vot_yandex_intro_message">"Yandex 同时提供翻译和语音，因此翻译服务提供方仅在 Yandex 语音准备就绪前使用。\n\nYandex 会接收您翻译的每个视频的链接和标题，以及您的 IP 地址。如果此前没有人翻译过该视频，其音频将被下载并发送给 Yandex。每分钟视频约消耗 0.7 MB 流量，移动数据下同样如此"</string>
+  <!-- Which part of a file is being sent, such as "Part 1 of 3". -->
+  <string name="morphe_vot_yandex_part">第 %1$s 部分，共 %2$s 部分</string>
+  <string name="morphe_vot_yandex_partly_ready">开头部分已就绪，其余部分正在翻译</string>
+  <string name="morphe_vot_yandex_ready">翻译已就绪</string>
+  <string name="morphe_vot_yandex_remaining">约剩 %s 秒</string>
+  <string name="morphe_vot_yandex_server_title">Yandex 代理服务器</string>
+  <string name="morphe_vot_yandex_server_direct">直接连接</string>
+  <string name="morphe_vot_yandex_server_user_dialog_message">"如果您所在网络屏蔽了 Yandex，代理服务器会有所帮助。列出的服务器由志愿者运行，并非由 Yandex 或 Morphe 运营，可能随时停止工作。\n\n服务器所有者可以看到您的 IP 地址、您翻译的视频以及发送给 Yandex 的音频。\n\n实时语音仅支持直接连接或自定义服务器，而自定义服务器还会获得您 Yandex 账户的访问权限"</string>
+  <string name="morphe_vot_yandex_sign_in_again">请重新登录 Yandex 以使用实时语音</string>
+  <string name="morphe_vot_yandex_sign_in_failed">无法登录 Yandex</string>
+  <string name="morphe_vot_yandex_track_downloading">正在下载翻译：%s%%</string>
+  <string name="morphe_vot_yandex_translating">Yandex 正在翻译</string>
+  <string name="morphe_vot_yandex_uploading">正在将音频发送至 Yandex</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex，实时</string>
+  <string name="morphe_vot_yandex_voice_live_summary">尽可能接近原始声音地克隆语音。需要 Yandex 账户</string>
+  <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">所有设置</string>
   <string name="morphe_clear_all">全部清除</string>

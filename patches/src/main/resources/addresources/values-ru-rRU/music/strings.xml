@@ -219,8 +219,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_screen_title">Плавный переход</string>
   <string name="morphe_music_crossfade_screen_summary">Плавное переключение между треками</string>
   <string name="morphe_music_crossfade_enabled_title">Включить плавный переход</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">Чтобы использовать плавный переход, измените \"Клиент по умолчанию\" в разделе \"Подмена видеопотоков\" на \"TV Simply\" или \"visionOS\"</string>
   <string name="morphe_music_crossfade_curve_title">Кривая плавного затухания</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">Равномерная мощность</string>
   <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">Плавное удержание</string>
@@ -243,9 +241,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_paused_toast">Плавный переход приостановлен для текущей сессии</string>
   <string name="morphe_music_crossfade_resumed_toast">Плавный переход возобновлён</string>
   <string name="morphe_music_crossfade_video_mode_disabled_toast">Видеорежим недоступен при включенном плавном переходе</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_visionos_toast">Плавный переход не работает с \"visionOS\". Измените \"Клиент по умолчанию\" в разделе \"Подмена видеопотоков\" на \"TV Simply\"</string>
-  <string name="morphe_music_crossfade_spoof_client_toast">Плавный переход не работает с этим клиентом подмены потоков</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">Плавный переход отключён во время трансляции</string>
   <string name="morphe_music_crossfade_about_how_title">Как это работает</string>
   <string name="morphe_music_crossfade_about_how_summary">"Плавный переход накладывает конец одной песни на начало следующей, используя выбранную вами продолжительность и кривую
@@ -1061,10 +1056,13 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">Караоке</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Выделяет только активное слово, снова приглушая предыдущие</string>
   <string name="morphe_music_lyrics_scroll_animation_title">Анимация прокрутки</string>
-  <string name="morphe_music_lyrics_scroll_animation_summary">«Пружинная» анимация сдвигает каждую строку немного позже строки над ней. «Спокойная» работает медленнее и оставляет неактивные строки полного размера. «Простая» экономит заряд на медленных устройствах</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">Простая</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Пружинная</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Спокойная</string>
+  <string name="morphe_music_lyrics_scroll_animation_style_label">Стиль анимации</string>
+  <string name="morphe_music_lyrics_scroll_animation_simple_desc">Все строки прокручиваются вместе при прямой прокрутке, что экономит заряд батареи на более медленных устройствах</string>
+  <string name="morphe_music_lyrics_scroll_animation_spring_desc">Каждая строка немного отстаёт от строки над ней, плавно двигаясь по пружинной кривой</string>
+  <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Прокрутка медленнее, с мягкой волной; неактивные строки остаются полного размера</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Размытие неактивных строк</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">Мягко размывает каждую строку, которая не исполняется в данный момент, причем чем дальше строка, тем сильнее размытие (Android 12 и выше). В версиях до Android 12 неактивные строки остаются четкими</string>
   <string name="morphe_music_lyrics_gap_dots_title">Показывать точки инструментального проигрыша</string>
@@ -1075,6 +1073,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_line_scale_summary">Рисует каждую строку, которая в данный момент не исполняется, чуть меньше, поверх затемнения</string>
   <string name="morphe_music_lyrics_split_background_title">Показывать фоновый вокал отдельно</string>
   <string name="morphe_music_lyrics_split_background_summary">Разделяет фоновый вокал и гармонию от главной строки. Перемещает фоновый вокал, написанный в скобках, например \"(О) я хочу тебя\", из исполняемой строки в отдельную затемненную строку</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_title">Сохранять скобки у фоновых голосов</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_summary">Сохраняет круглые скобки, например \"(Oh)\", вокруг фонового вокала, включая перевод и транслитерацию</string>
   <string name="morphe_music_lyrics_hidden_lines_title">Скрывать строки текста песни</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_none">Выключено</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_played">Проигранные строки</string>
@@ -1100,14 +1100,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_appearance_separate_title">Раздельно: панель и полный экран</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Использовать разные стили фона для панели с текстом песен и полноэкранного режима</string>
   <string name="morphe_music_lyrics_text_color_separate_summary">Использовать разный размер и цвет текста для панели с текстом песни и полноэкранного режима</string>
-  <string name="morphe_music_lyrics_surface_panel">Панель</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Полный экран</string>
-  <string name="morphe_music_lyrics_surface_pair_summary">Панель: %1$s · Полный экран: %2$s</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both_short">Оба</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Динамический (анимированный)</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Динамический (статичный)</string>
-  <string name="morphe_music_lyrics_panel_bg_off">Выкл. (по умолчанию)</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both">Полный экран &amp; панель</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Цвет текста</string>
   <string name="morphe_music_lyrics_text_color_auto">Цвет альбома</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Янтарный</string>
@@ -1117,6 +1110,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_text_color_preset_5">Лавандовый</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Теплый белый</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Чёрный</string>
+  <string name="morphe_music_lyrics_bg_color_preset_1">Тёмно-фиолетовый</string>
+  <string name="morphe_music_lyrics_bg_color_preset_2">Бордовый</string>
+  <string name="morphe_music_lyrics_bg_color_preset_3">Тёмно-бирюзовый</string>
+  <string name="morphe_music_lyrics_bg_color_preset_6">Белый</string>
   <string name="morphe_music_lyrics_duet_palette">Изменить цвета дуэта</string>
   <string name="morphe_music_lyrics_duet_palette_flash">Различать тембры голосов</string>
   <string name="morphe_music_lyrics_duet_colors_title">Цвета вокала для дуэтов</string>
@@ -1238,7 +1235,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Применить выравнивание</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Запросить расшифровку в QuickLRC</string>
   <string name="morphe_music_lyrics_none_available">Тексты песен недоступны</string>
+  <string name="morphe_music_lyrics_none_available_subtitle">Нажмите и удерживайте кнопку обновления ниже, чтобы найти или импортировать текст песни</string>
   <string name="morphe_music_lyrics_instrumental">Инструментальная композиция</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_1">Отпустите себя и наслаждайтесь музыкой</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_2">Здесь нет вокала, только музыка</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_3">Расслабьтесь и слушайте мелодию</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_4">Чистая музыка, слова не нужны</string>
   <string name="morphe_music_lyrics_show_instrumental_title">Показывать «Инструментал»</string>
   <string name="morphe_music_lyrics_show_instrumental_summary">Отображает надпись \"Инструментал\" на странице с текстом для инструментальных треков вместо текста песни</string>
   <string name="morphe_music_lyrics_transcribe_working">Транскрибируется</string>
@@ -1332,14 +1334,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_pause_fade_duration_title">Длительность затухания при паузе и возобновлении</string>
   <string name="morphe_music_crossfade_resume_fade_title">Постепенное усиление при возобновлении</string>
   <string name="morphe_music_crossfade_seek_duration_title">Длительность плавного перехода при перемотке</string>
-  <string name="morphe_music_crossfade_setup_dialog_message">"Плавный переход воспроизводит две песни одновременно, чего не поддерживает текущий способ потоковой передачи. Для этого нужна включённая \"Подмена видеопотоков\" с клиентом \"TV Simply\".
-
-Включение плавного перехода изменит эти настройки за вас. Приложение перезапустится, когда вы выйдете из настроек."</string>
-  <string name="morphe_music_crossfade_setup_dialog_confirm">Включить</string>
-  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_music_crossfade_setup_dialog_microg">\"Спуфинг потока Morphe MicroG\" будет отключен</string>
-  <string name="morphe_music_crossfade_setup_dialog_title">Настройка плавного перехода</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">Для плавного перехода нужен патч \"Spoof video streams\". Пропатчите приложение заново, включив его</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Воспроизвести в YouTube Music</string>
@@ -1746,7 +1740,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_ask_music_replace_message">Заменить %s другой песней</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">Спектрограмма</string>
-  <string name="morphe_music_spectrogram_summary">Добавляет кнопку в верхнюю панель плеера, которая показывает живую спектрограмму песни</string>
+  <string name="morphe_music_spectrogram_summary">Добавляет спектрограмму в меню плеера, которая показывает спектрограмму песни в реальном времени</string>
+  <string name="morphe_music_spectrogram_top_bar_button_title">Кнопка спектрограммы в верхней панели</string>
+  <string name="morphe_music_spectrogram_top_bar_button_summary">Перемещает спектрограмму из меню плеера в верхнюю панель плеера</string>
   <string name="morphe_music_spectrogram_settings">Настройки</string>
   <string name="morphe_music_spectrogram_now">сейчас</string>
   <string name="morphe_music_spectrogram_waiting">Воспроизведите песню, чтобы увидеть её здесь</string>

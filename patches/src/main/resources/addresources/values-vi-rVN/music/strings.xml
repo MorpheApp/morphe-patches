@@ -219,8 +219,6 @@ Xuất: %s"</string>
   <string name="morphe_music_crossfade_screen_title">Chuyển bài</string>
   <string name="morphe_music_crossfade_screen_summary">Trộn các bài hát với nhau khi chuyển bài</string>
   <string name="morphe_music_crossfade_enabled_title">Bật hiệu ứng chuyển bài</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">Để sử dụng crossfade, hãy thay đổi \'Default client\' của \'Spoof video streams\' thành \'TV Simply\' hoặc \'visionOS\'</string>
   <string name="morphe_music_crossfade_curve_title">Hiệu ứng làm mờ âm thanh</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">Âm lượng cân bằng</string>
   <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">Duy trì nhẹ</string>
@@ -243,9 +241,6 @@ Xuất: %s"</string>
   <string name="morphe_music_crossfade_paused_toast">Hiệu ứng chuyển bài đã tạm dừng cho phiên phát này</string>
   <string name="morphe_music_crossfade_resumed_toast">Hiệu ứng chuyển bài đã được bật lại</string>
   <string name="morphe_music_crossfade_video_mode_disabled_toast">Không thể dùng chế độ video khi đang bật hiệu ứng chuyển bài</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_visionos_toast">Crossfade không hoạt động với \'visionOS\'. Hãy thay đổi \'Default client\' của \'Spoof video streams\' thành \'TV Simply\'</string>
-  <string name="morphe_music_crossfade_spoof_client_toast">Crossfade không hoạt động với client luồng giả lập này</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">Crossfade bị tắt khi đang phát lên thiết bị khác</string>
   <string name="morphe_music_crossfade_about_how_title">Cơ chế hoạt động</string>
   <string name="morphe_music_crossfade_about_how_summary">"Hiệu ứng chuyển bài sẽ ghép đoạn cuối của một bài hát với đoạn đầu của bài tiếp theo, sử dụng thời lượng và đường cong hiệu ứng của bạn
@@ -1061,10 +1056,13 @@ Cookie bắt buộc: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Chỉ làm nổi bật từ hiện tại và làm mờ lại các từ trước đó</string>
   <string name="morphe_music_lyrics_scroll_animation_title">Hiệu ứng cuộn</string>
-  <string name="morphe_music_lyrics_scroll_animation_summary">Spring di chuyển từng dòng hơi chậm hơn so với dòng phía trên. Relaxed chậm hơn và giữ các dòng không hoạt động ở kích thước đầy đủ. Simple tiết kiệm pin trên thiết bị chậm hơn</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">Simple</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Spring</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Relaxed</string>
+  <string name="morphe_music_lyrics_scroll_animation_style_label">Kiểu hoạt ảnh</string>
+  <string name="morphe_music_lyrics_scroll_animation_simple_desc">Di chuyển tất cả các dòng cùng lúc khi cuộn trực tiếp, giúp tiết kiệm pin trên thiết bị chậm hơn</string>
+  <string name="morphe_music_lyrics_scroll_animation_spring_desc">Di chuyển từng dòng hơi chậm hơn dòng phía trên với hiệu ứng lò xo mượt mà</string>
+  <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Cuộn chậm hơn với chuyển động nhẹ nhàng và giữ các dòng không hoạt động ở kích thước đầy đủ</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Làm mờ các dòng không hoạt động</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">Làm mờ nhẹ mọi dòng hiện không được hát, mức độ mờ tăng dần khi càng xa (Android 12 trở lên). Trước Android 12, các dòng không hoạt động vẫn hiển thị sắc nét</string>
   <string name="morphe_music_lyrics_gap_dots_title">Hiện các dấu chấm nghỉ nhạc</string>
@@ -1075,6 +1073,8 @@ Cookie bắt buộc: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_line_scale_summary">Vẽ mọi dòng không được hát ngay lập tức nhỏ hơn một chút, bên trên việc làm mờ nó</string>
   <string name="morphe_music_lyrics_split_background_title">Hiển thị giọng hát nền riêng biệt</string>
   <string name="morphe_music_lyrics_split_background_summary">Tách giọng hát nền và hòa âm khỏi dòng chính. Di chuyển giọng hát nền được viết trong ngoặc, chẳng hạn như \"(Ồ) Tôi muốn bạn\", khỏi dòng đang hát thành một dòng mờ hơn của riêng nó</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_title">Giữ dấu ngoặc ở giọng hát nền</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_summary">Giữ các dấu ngoặc đơn như \"(Oh)\" xung quanh giọng hát nền, bao gồm cả bản dịch và phiên âm</string>
   <string name="morphe_music_lyrics_hidden_lines_title">Ẩn các dòng lời bài hát</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_none">Tắt</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_played">Các dòng đã phát</string>
@@ -1100,14 +1100,7 @@ Cookie bắt buộc: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_appearance_separate_title">Tách biệt bảng và toàn màn hình</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Sử dụng các kiểu nền khác nhau cho bảng lời bài hát và chế độ toàn màn hình</string>
   <string name="morphe_music_lyrics_text_color_separate_summary">Sử dụng kích thước và màu chữ khác nhau cho bảng lời bài hát và toàn màn hình</string>
-  <string name="morphe_music_lyrics_surface_panel">Bảng</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Toàn màn hình</string>
-  <string name="morphe_music_lyrics_surface_pair_summary">Bảng: %1$s · Toàn màn hình: %2$s</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both_short">Cả hai</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Động (Hoạt họa)</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Động (Tĩnh)</string>
-  <string name="morphe_music_lyrics_panel_bg_off">Tắt (Mặc định của ứng dụng)</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both">Toàn màn hình &amp; bảng điều khiển</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Màu văn bản</string>
   <string name="morphe_music_lyrics_text_color_auto">Màu album</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Hổ phách</string>
@@ -1117,6 +1110,10 @@ Cookie bắt buộc: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_text_color_preset_5">Oải hương</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Trắng ấm</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Đen</string>
+  <string name="morphe_music_lyrics_bg_color_preset_1">Tím đậm</string>
+  <string name="morphe_music_lyrics_bg_color_preset_2">Đỏ tía</string>
+  <string name="morphe_music_lyrics_bg_color_preset_3">Xanh lục lam đậm</string>
+  <string name="morphe_music_lyrics_bg_color_preset_6">Trắng</string>
   <string name="morphe_music_lyrics_duet_palette">Chỉnh sửa màu song ca</string>
   <string name="morphe_music_lyrics_duet_palette_flash">Phân biệt màu sắc giọng hát</string>
   <string name="morphe_music_lyrics_duet_colors_title">Màu giọng hát song ca</string>
@@ -1238,7 +1235,12 @@ Nhấn đúp vào bên dưới để ghi lại một phân đoạn SponsorBlock"
   <string name="morphe_music_lyrics_transcribe_apply_align">Áp dụng căn chỉnh</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Yêu cầu ghi âm QuickLRC</string>
   <string name="morphe_music_lyrics_none_available">Không có lời bài hát khả dụng</string>
+  <string name="morphe_music_lyrics_none_available_subtitle">Nhấn giữ nút làm mới bên dưới để tìm kiếm hoặc nhập lời bài hát</string>
   <string name="morphe_music_lyrics_instrumental">Nhạc không lời</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_1">Hãy thả lỏng và thưởng thức âm nhạc</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_2">Không có giọng hát ở đây, chỉ có âm nhạc</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_3">Ngồi thư giãn và để giai điệu vang lên</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_4">Âm nhạc thuần túy, không cần lời</string>
   <string name="morphe_music_lyrics_show_instrumental_title">Hiển thị Nhạc không lời</string>
   <string name="morphe_music_lyrics_show_instrumental_summary">Hiển thị \"Nhạc không lời\" trên trang lời bài hát cho các bản nhạc không lời thay vì lời bài hát</string>
   <string name="morphe_music_lyrics_transcribe_working">Đang ghi âm</string>
@@ -1332,14 +1334,6 @@ Lời bài hát đến từ các dịch vụ bên thứ ba không liên quan, t�
   <string name="morphe_music_crossfade_pause_fade_duration_title">Thời lượng mờ dần khi tạm dừng và tiếp tục</string>
   <string name="morphe_music_crossfade_resume_fade_title">Hiệu ứng mờ dần khi tiếp tục</string>
   <string name="morphe_music_crossfade_seek_duration_title">Thời gian chuyển bài khi tua</string>
-  <string name="morphe_music_crossfade_setup_dialog_message">"Hiệu ứng chuyển bài phát hai bài hát cùng lúc, điều mà trình phát hiện tại không thể thực hiện. Nó yêu cầu bật 'Giả lập luồng video' với trình khách 'TV Simply'.
-
-Bật hiệu ứng chuyển bài sẽ thay đổi các cài đặt này cho bạn. Ứng dụng sẽ khởi động lại khi bạn thoát khỏi cài đặt."</string>
-  <string name="morphe_music_crossfade_setup_dialog_confirm">Bật</string>
-  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\" sẽ bị tắt</string>
-  <string name="morphe_music_crossfade_setup_dialog_title">Thiết lập hiệu ứng chuyển bài</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade cần bản vá \'Giả lập luồng video\'. Hãy vá lại ứng dụng bao gồm cả bản vá này</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Phát trên YouTube Music</string>
@@ -1746,7 +1740,9 @@ Bộ nhớ
   <string name="morphe_music_ask_music_replace_message">Thay thế %s bằng một bài hát khác</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">Máy phân tích phổ</string>
-  <string name="morphe_music_spectrogram_summary">Thêm nút vào thanh trên cùng của trình phát để hiển thị phổ tần số trực tiếp của bài hát</string>
+  <string name="morphe_music_spectrogram_summary">Thêm Spectrogram vào menu trình phát, hiển thị phổ tần số trực tiếp của bài hát</string>
+  <string name="morphe_music_spectrogram_top_bar_button_title">Nút Spectrogram trên thanh trên cùng</string>
+  <string name="morphe_music_spectrogram_top_bar_button_summary">Chuyển Spectrogram từ menu trình phát lên thanh trên cùng của trình phát</string>
   <string name="morphe_music_spectrogram_settings">Thiết lập</string>
   <string name="morphe_music_spectrogram_now">bây giờ</string>
   <string name="morphe_music_spectrogram_waiting">Phát một bài hát để xem tại đây</string>

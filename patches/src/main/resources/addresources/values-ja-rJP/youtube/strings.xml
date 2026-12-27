@@ -111,6 +111,8 @@ Second \"item\" text"</string>
   <string name="morphe_copy_comments_title">コメントをコピー</string>
   <string name="morphe_copy_comments_summary">コメントを長押しするとコピーできます</string>
   <string name="morphe_copy_comments_success">コメントをクリップボードにコピーしました</string>
+  <string name="morphe_copy_post_text_title">投稿のテキストをコピー</string>
+  <string name="morphe_copy_post_text_summary">投稿を長押しすると、一部を選択する代わりに全文をコピーします</string>
   <string name="morphe_copy_select_text_title">説明文と投稿のテキストを選択</string>
   <string name="morphe_copy_select_text_summary">動画の説明文または投稿を長押しして、任意の部分を選択してコピーします</string>
   <string name="morphe_copy_select_text_copy_all">すべてコピー</string>
@@ -289,6 +291,41 @@ Discordアカウントでのログインが必要です"</string>
   <string name="morphe_keyboard_shortcuts_show_list_summary">Control キーを単独で押すと、アプリ独自のショートカット リストが開きます。これを無効にするには、この機能をオフにしてください。なお、ショートカットの一部として操作する場合は引き続き機能します</string>
   <string name="morphe_keyboard_shortcuts_hide_controls_title">プレーヤー コントロールを非表示</string>
   <string name="morphe_keyboard_shortcuts_hide_controls_summary">ボタンではなくキーボードを操作した場合、ショートカットで再生を一時停止したり早送り・巻き戻ししたりした際に、プレーヤー コントロールが表示されないようにします</string>
+  <!-- interaction.livecalendar.liveStreamCalendarPatch -->
+  <string name="morphe_live_stream_calendar_title">ライブ配信をカレンダーに追加</string>
+  <!-- 'Notify me' should be translated using the same localized wording YouTube displays for the button of an upcoming live stream. -->
+  <string name="morphe_live_stream_calendar_summary">予定されているライブ配信の「通知を受け取る」をタップするとカレンダーへの追加が提案され、リマインダーをオフにすると削除が提案されます</string>
+  <string name="morphe_live_stream_calendar_access_allow">許可</string>
+  <string name="morphe_live_stream_calendar_access_first">先にカレンダーへのアクセスを許可してください</string>
+  <string name="morphe_live_stream_calendar_access_message">次にカレンダーを選択します</string>
+  <string name="morphe_live_stream_calendar_access_settings">「権限」を開き、「カレンダー」を許可してください</string>
+  <string name="morphe_live_stream_calendar_access_title">カレンダーへのアクセスが必要です</string>
+  <string name="morphe_live_stream_calendar_add">追加</string>
+  <string name="morphe_live_stream_calendar_add_duplicate">重複して追加</string>
+  <string name="morphe_live_stream_calendar_add_title">カレンダーに追加</string>
+  <string name="morphe_live_stream_calendar_added">%s に追加しました</string>
+  <string name="morphe_live_stream_calendar_already_added">追加済み</string>
+  <string name="morphe_live_stream_calendar_another_message">この配信はすでに %s にあります</string>
+  <string name="morphe_live_stream_calendar_another_title">別のカレンダーに追加しますか？</string>
+  <string name="morphe_live_stream_calendar_change">変更</string>
+  <string name="morphe_live_stream_calendar_choose_title">カレンダーを選択</string>
+  <string name="morphe_live_stream_calendar_duplicate_message">この配信を再度追加すると、重複したイベントが作成されます</string>
+  <string name="morphe_live_stream_calendar_duplicate_title">このカレンダーにはすでに追加されています</string>
+  <string name="morphe_live_stream_calendar_edited_message">このイベントは YouTube から追加された後に編集されています。不要になったかどうか確認してください</string>
+  <string name="morphe_live_stream_calendar_failed">カレンダーを変更できませんでした</string>
+  <string name="morphe_live_stream_calendar_linked_message">このイベントは配信にリンクしていますが、ご自身で作成したものかもしれません。削除する前に確認してください</string>
+  <string name="morphe_live_stream_calendar_no_calendar">追加先のカレンダーが見つかりませんでした</string>
+  <string name="morphe_live_stream_calendar_no_start_time">配信の開始時刻が見つかりませんでした</string>
+  <string name="morphe_live_stream_calendar_open_app">カレンダーアプリを開く</string>
+  <string name="morphe_live_stream_calendar_original_time">元の時刻</string>
+  <string name="morphe_live_stream_calendar_original_title">元のタイトル</string>
+  <string name="morphe_live_stream_calendar_remove">削除</string>
+  <string name="morphe_live_stream_calendar_remove_another_title">もう一方も削除しますか？</string>
+  <string name="morphe_live_stream_calendar_remove_title">カレンダーから削除</string>
+  <string name="morphe_live_stream_calendar_remove_unsure_title">このイベントを削除しますか？</string>
+  <string name="morphe_live_stream_calendar_removed">カレンダーから削除しました</string>
+  <string name="morphe_live_stream_calendar_stream_time">配信時刻</string>
+  <string name="morphe_live_stream_calendar_stream_title">配信タイトル</string>
   <!-- interaction.loop.loopCountPatch -->
   <string name="morphe_loop_count_screen_title">ループ回数</string>
   <string name="morphe_loop_count_screen_summary">次の動画に移動するまでに、動画を何回ループさせるかを選択してください</string>
@@ -459,7 +496,14 @@ Discordアカウントでのログインが必要です"</string>
   <string name="morphe_save_to_playlist_search_hint">再生リストを検索</string>
   <!-- interaction.postimages.openPostImagesFullscreenPatch -->
   <string name="morphe_open_post_images_fullscreen_title">投稿画像をフルスクリーンで開く</string>
-  <string name="morphe_open_post_images_fullscreen_summary">投稿の画像をタップすると、フィードではなくフルスクリーンで開かれます</string>
+  <string name="morphe_open_post_images_fullscreen_summary">投稿の画像をタップすると、フィードやコミュニティではなく全画面で開きます</string>
+  <string name="morphe_open_post_images_fullscreen_failed">画像を読み込めませんでした</string>
+  <string name="morphe_show_full_feed_post_text_title">コミュニティ棚の投稿の全文を表示</string>
+  <string name="morphe_show_full_feed_post_text_summary">フィードのコミュニティ棚にある投稿のテキストが省略されません</string>
+  <string name="morphe_expand_feed_post_text_title">コミュニティ棚の投稿のテキストを展開</string>
+  <string name="morphe_expand_feed_post_text_summary">コミュニティ棚の投稿の省略されたテキストをタップすると、コミュニティを開く代わりに展開または折りたたみます</string>
+  <string name="morphe_disable_post_card_community_navigation_title">コミュニティ棚の投稿のタップを無効化</string>
+  <string name="morphe_disable_post_card_community_navigation_summary">コミュニティ棚の投稿をタップしてもコミュニティは開きません。開くには棚のタイトルをタップしてください</string>
   <!-- interaction.postimages.postImageDownloadPatch -->
   <string name="morphe_post_image_download_title">投稿の画像をダウンロード</string>
   <string name="morphe_post_image_download_summary">画像または GIF 画像を含む投稿の共有ボタンの隣に、表示中の画像をダウンロードするボタンを表示します。同様の投稿のフライアウト メニューに、投稿内のすべての画像をダウンロードするための項目を追加します</string>
@@ -802,7 +846,7 @@ Discordアカウントでのログインが必要です"</string>
   <string name="morphe_player_top_buttons_background_summary">プレイヤー上部のボタン背後にもコントロールボタンの背景を表示し、明るいビデオ上でも視認性を維持します</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">プレーヤーコントロールのグラス背景</string>
-  <string name="morphe_glass_player_control_buttons_summary">プレイヤー操作ボタン、ビデオ時間、フルスクリーンクイックアクション、SponsorBlockスキップボタン、およびスワイプ操作オーバーレイの背景をフロストガラスとして描画します。Android 12以降が必要です</string>
+  <string name="morphe_glass_player_control_buttons_summary">プレーヤーのコントロールボタン、動画の時間、全画面のクイックアクション、SponsorBlock のスキップボタン、スワイプ操作のオーバーレイ、シーク中に表示されるヒートマップの背景をすりガラスのように描画します。Android 12 以降が必要です</string>
   <string name="morphe_glass_player_control_buttons_edge_title">ガラス風プレーヤーコントロールの縁</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">プレーヤーコントロールのガラス部分の周囲に細い縁線を描画します</string>
   <string name="morphe_glass_player_control_buttons_tint_title">プレーヤーコントロールのグラス色合い</string>
@@ -1354,6 +1398,7 @@ Automotive レイアウト
   <string name="morphe_hide_account_menu_liked_videos_title">「高く評価した動画」を非表示</string>
   <string name="morphe_hide_account_menu_privacy_tos_footer_title">「プライバシー ポリシー」「利用規約」のフッターを非表示</string>
   <string name="morphe_hide_account_menu_watch_later_title">「後で見る」を非表示</string>
+  <string name="morphe_hide_account_menu_your_videos_title">「自分の動画」を非表示</string>
   <string name="morphe_hide_album_cards_title">アルバムカードを非表示</string>
   <string name="morphe_hide_album_cards_summary">アーティストの概要欄の下のアルバムカードを非表示にします</string>
   <string name="morphe_hide_artist_cards_title">アーティスト カードを非表示</string>
@@ -1637,11 +1682,12 @@ Automotive レイアウト
   <string name="morphe_unwatched_videos_subscriptions_title">登録チャンネル</string>
   <string name="morphe_unwatched_videos_search_title">検索結果</string>
   <string name="morphe_unwatched_videos_channels_title">チャンネル ページ</string>
+  <string name="morphe_unwatched_videos_related_title">関連動画</string>
   <string name="morphe_unwatched_videos_about_category_title">未視聴のビデオについて</string>
-  <string name="morphe_unwatched_videos_about_summary">"動画はサムネイルの再生進捗バーによって非表示になります
-進捗バーのない動画は常に表示されます。ショート、プレイリスト、ミックスは非表示になりません
-選択した画面がフィルタリングされ、ツールバーの切り替えが表示されます
-ツールバーの切り替えを行うとページがリロードされます。ここでフィルターを変更した後、ページを更新または再度開いてフィルタリングを適用してください"</string>
+  <string name="morphe_unwatched_videos_about_summary">"動画はサムネイルの視聴進捗バーによって非表示になります
+進捗バーのない動画は常に表示されます。Shorts、再生リスト、ミックスは非表示になることはありません
+選択された画面はフィルタリングされ、ツールバーの切り替えが表示されます。関連動画はフィルタリングされますが、切り替えはありません
+ツールバーの切り替えはページを再読み込みします。ここでフィルターを変更した後は、ページを更新するか開き直すと再度フィルタリングされます"</string>
   <string name="morphe_unwatched_videos_show_all">すべての動画を表示</string>
   <string name="morphe_unwatched_videos_chip">未視聴</string>
   <string name="morphe_unwatched_videos_show_unwatched">未視聴の動画を表示</string>
@@ -1825,40 +1871,25 @@ Automotive レイアウト
   <string name="morphe_hide_timestamp_title">動画の再生位置 (時間) を非表示</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">リキッドガラス</string>
-  <string name="morphe_liquid_glass_settings_summary">ガラスのナビゲーションバー、ミニプレーヤー、メニュー、サムネイルバッジ、およびプレーヤーとミニプレーヤーのボタンをリキッドガラスとして描画します</string>
+  <string name="morphe_liquid_glass_settings_summary">ガラス状のナビゲーションバー、ミニプレーヤー、メニュー、サムネイルのバッジ、スナックバー、プレーヤーとミニプレーヤーのボタンをリキッドグラスとして描画します</string>
   <string name="morphe_liquid_glass_badges_summary">ガラス製サムネイルバッジにリキッドガラスを適用します</string>
   <string name="morphe_liquid_glass_badges_title">サムネイルバッジ</string>
   <string name="morphe_liquid_glass_menus_summary">ガラス製シート、メニュー、ポップアップにリキッドガラスを適用します</string>
   <string name="morphe_liquid_glass_menus_title">メニューとポップアップ</string>
   <string name="morphe_liquid_glass_miniplayer_summary">ミニマリスティックなガラス製ミニプレーヤーにリキッドガラスを適用します</string>
-  <string name="morphe_liquid_glass_miniplayer_title">ミニプレーヤー</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">ガラス製ナビゲーションバーにリキッドガラスを適用します</string>
-  <string name="morphe_liquid_glass_navigation_bar_title">ナビゲーションバー</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">グラスプレイヤーコントロールにリキッドグラスを適用します。グラスプレイヤーコントロールがオンになっている場合は、ミニプレイヤーのボタンにも適用されます</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">ガラス状のプレーヤーコントロールが有効な場合、ガラス状のプレーヤーコントロール、シーク中のヒートマップ、ミニプレーヤーのボタンにリキッドグラスを適用します</string>
   <string name="morphe_liquid_glass_player_buttons_title">プレーヤーとミニプレーヤーのボタン</string>
-  <string name="morphe_liquid_glass_settings_summary_none">オンですが、どこにも適用されていません</string>
-  <string name="morphe_liquid_glass_settings_summary_off">オフ</string>
-  <string name="morphe_liquid_glass_settings_summary_on">オン: %s</string>
+  <string name="morphe_liquid_glass_snackbar_summary">ガラス状のスナックバーにリキッドグラスを適用します</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">独立したガラスの円の中に検索ボタンを表示します</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">独立した検索ボタン</string>
   <string name="morphe_liquid_glass_studio_enabled_summary">あらゆる場所でリキッドガラスエフェクトをオンまたはオフにします</string>
-  <string name="morphe_liquid_glass_studio_hint">プレビューをドラッグするか、タブをタップしてください</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">ガラスレンズを持ち上げた状態で、タブを長押ししてドラッグします</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">タブを長押ししてスライド</string>
-  <string name="morphe_liquid_glass_studio_note">グラスナビゲーションバー、グラスミニプレイヤー、グラスメニュー、グラスサムネイルバッジ、およびグラスプレイヤーコントロールの上にリキッドグラスが描画されます。これらはそれぞれの設定でオンにしてください。ミニプレイヤーのボタンは、グラスプレイヤーコントロールの設定に従います</string>
-  <string name="morphe_liquid_glass_studio_preview_dark">ダーク</string>
-  <string name="morphe_liquid_glass_studio_preview_light">ライト</string>
-  <string name="morphe_liquid_glass_studio_preview_move">移動</string>
-  <string name="morphe_liquid_glass_studio_preview_pause">一時停止</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_home">ホーム</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_shorts">ショート</string>
   <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">登録チャンネル</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_you">マイページ</string>
-  <string name="morphe_liquid_glass_studio_section_navigation_bar">ナビゲーションバー</string>
   <string name="morphe_liquid_glass_studio_section_where">使用場所</string>
   <string name="morphe_liquid_glass_studio_tint_summary">ソフトなレイヤーを追加して、明るいコンテンツの上でもアイコンやテキストを読みやすくします</string>
   <string name="morphe_liquid_glass_studio_tint_title">ティント</string>
-  <string name="morphe_liquid_glass_studio_title">リキッドガラス</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">ライブチャット翻訳</string>
   <string name="morphe_live_chat_translate_screen_summary">ライブチャットとライブチャットのリプレイメッセージを翻訳します</string>
@@ -2115,14 +2146,13 @@ Automotive レイアウト
   <string name="morphe_shorts_icon_style_title">ショート アイコンのスタイル</string>
   <string name="morphe_shorts_like_photo_title">ショートの高評価ハート</string>
   <string name="morphe_shorts_like_photo_summary">ショートの高評価ハートを埋めるためのPNGまたは写真を選択してください</string>
+  <string name="morphe_shorts_like_photo_heart_shape_summary">写真をハート形に切り抜きます。オフにすると元の PNG を表示します</string>
   <string name="morphe_shorts_like_photo_studio_big_heart_summary">ショートをダブルタップしたときに表示される大きなハートも塗りつぶします</string>
   <string name="morphe_shorts_like_photo_studio_big_heart_title">大きなハートも塗りつぶす</string>
   <string name="morphe_shorts_like_photo_studio_change">写真を変更</string>
   <string name="morphe_shorts_like_photo_studio_enabled_summary">ショートの「高評価」ハートのみを置き換えます</string>
   <string name="morphe_shorts_like_photo_studio_enabled_title">ショートで表示</string>
   <string name="morphe_shorts_like_photo_studio_heart_fill">ハートの塗りつぶし</string>
-  <string name="morphe_shorts_like_photo_studio_hint">ハートをタップしてテスト</string>
-  <string name="morphe_shorts_like_photo_studio_original">オリジナルの PNG</string>
   <string name="morphe_shorts_like_photo_studio_pick">写真または PNG を選択</string>
   <string name="morphe_shorts_like_photo_studio_preview_liked_custom">写真で高評価されました。タップして高評価を解除</string>
   <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">高評価済みです。以下から写真を選択してください</string>
@@ -2130,15 +2160,8 @@ Automotive レイアウト
   <string name="morphe_shorts_like_photo_studio_preview_unliked">高評価されていません。タップして高評価にする</string>
   <string name="morphe_shorts_like_photo_studio_rim_summary">ハートの中の写真の周囲に細い外枠を追加します</string>
   <string name="morphe_shorts_like_photo_studio_rim_title">細い白の外枠</string>
-  <string name="morphe_shorts_like_photo_studio_section_options">オプション</string>
-  <string name="morphe_shorts_like_photo_studio_section_shape">塗りつぶしの形状</string>
   <string name="morphe_shorts_like_photo_studio_size_summary">写真を大きくすると、赤い縁を完全に覆います</string>
   <string name="morphe_shorts_like_photo_studio_size_title">写真のサイズ</string>
-  <string name="morphe_shorts_like_photo_studio_title">ショートの高評価ハート</string>
-  <string name="morphe_shorts_like_photo_summary_heart_fill">ハートの塗りつぶし（ショートのみ）</string>
-  <string name="morphe_shorts_like_photo_summary_no_photo">ショートの高評価ハートを塗りつぶすPNGまたは写真を選択してください</string>
-  <string name="morphe_shorts_like_photo_summary_off">オフ。写真を保存しました</string>
-  <string name="morphe_shorts_like_photo_summary_original">オリジナルPNG、ショートのみ</string>
   <string name="morphe_shorts_like_photo_toast_invalid">この画像を読み込めませんでした</string>
   <string name="morphe_shorts_like_photo_toast_updated">ショートの高評価ハートを更新しました</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
@@ -2155,19 +2178,14 @@ Automotive レイアウト
   <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <string name="morphe_shorts_seekbar_position_title">ショートのシークバー</string>
   <string name="morphe_shorts_seekbar_position_summary">ショートプレーヤーのシークバーを移動し、左右のマージンを変更します</string>
-  <string name="morphe_shorts_seekbar_position_summary_default">デフォルトの位置</string>
-  <string name="morphe_shorts_seekbar_position_summary_height">高さ %s%%</string>
   <string name="morphe_shorts_seekbar_studio_height_summary">シークバーを最下部 (0%) から最上部 (100%) まで移動します</string>
   <string name="morphe_shorts_seekbar_studio_height_title">高さ</string>
-  <string name="morphe_shorts_seekbar_studio_note">上のプレビューをタッチしてスライドさせ、シークバーの高さを調整してください</string>
   <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (約 %2$s dp)</string>
-  <string name="morphe_shorts_seekbar_studio_section_position">位置</string>
   <string name="morphe_shorts_seekbar_studio_side_margin_summary">シークバーの両端を画面の丸い角から離します。0に設定するとデフォルトのマージンが適用されます</string>
   <string name="morphe_shorts_seekbar_studio_side_margin_title">サイドスペース</string>
-  <string name="morphe_shorts_seekbar_studio_title">ショートのシークバー</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">スナックバー</string>
-  <string name="morphe_snackbar_screen_summary">スナックバーを非表示にするか、色や形状を変更します</string>
+  <string name="morphe_snackbar_screen_summary">スナックバーを非表示にしたり、ガラスとして描画したり、色や形を変更したりします</string>
   <string name="morphe_custom_snackbar_color_dark_title">ダークテーマのバックグラウンド カラー</string>
   <string name="morphe_custom_snackbar_color_dark_summary">ダークテーマにおけるスナックバーの背景色です。テキストは、より読みやすい黒または白になります</string>
   <string name="morphe_custom_snackbar_color_light_title">ライトテーマのバックグラウンド カラー</string>
@@ -2177,6 +2195,8 @@ Automotive レイアウト
   <string name="morphe_custom_snackbar_stroke_color_summary">スナックバーの周囲の境界線の色です。透明色にすると境界線が表示されません</string>
   <string name="morphe_custom_snackbar_theme_title">カスタム スナックバー</string>
   <string name="morphe_custom_snackbar_theme_summary">スナックバーには、反対のテーマの色ではなく、以下の色とコーナー半径が使用されます</string>
+  <string name="morphe_snackbar_glass_title">ガラス状のスナックバー</string>
+  <string name="morphe_snackbar_glass_summary">スナックバーはページの上にすりガラスとして描画されます。カスタムの色は使用されません</string>
   <string name="morphe_hide_snackbar_title">スナックバー通知を非表示</string>
   <string name="morphe_hide_snackbar_ai_hint">「後で見る」に保存しましたなどの、下部に表示される小さなメッセージバーです</string>
   <!-- layout.startpage.changeStartPagePatch -->
@@ -2235,6 +2255,9 @@ Automotive レイアウト
   <!-- layout.thumbnails.bypassImageRegionRestrictionsPatch -->
   <string name="morphe_bypass_image_region_restrictions_title">画像表示の地域制限を回避</string>
   <string name="morphe_bypass_image_region_restrictions_summary">制限されている地域で画像を表示するために、デフォルトとは別のサーバーから画像を取得します</string>
+  <!-- layout.thumbnails.uncensorThumbnailsPatch -->
+  <string name="morphe_uncensor_thumbnails_title">サムネイルのぼかし解除</string>
+  <string name="morphe_uncensor_thumbnails_summary">YouTube がセンシティブなコンテンツとしてぼかしているサムネイルを、ぼかしなしで表示します</string>
   <!-- layout.widesearchbar.wideSearchBarPatch -->
   <string name="morphe_searchbar_type_title">検索バー</string>
   <string name="morphe_searchbar_type_entry_disabled">無効</string>
@@ -2549,7 +2572,7 @@ AI について扱っているだけのチャンネルや、動画の一部に A
   <string name="morphe_spoof_video_streams_av1_summary">クライアントが Android VR または visionOS のときに AV1 のソフトウェア デコードを許可します</string>
   <string name="morphe_spoof_video_streams_av1_user_dialog_message">"この設定を有効にすると、AV1 のソフトウェア デコードが使用される場合があります。
 
-AV1 による動画再生は、カクつきやコマ落ちが発生する可能性があります。"</string>
+AV1 での動画再生は、カクつきやコマ落ちが発生する可能性があります。"</string>
   <string name="morphe_spoof_video_streams_player_js_variant_title">JavaScript 版プレーヤー</string>
   <string name="morphe_spoof_video_streams_stats_for_nerds_title">統計情報にクライアントを表示</string>
   <!-- misc.whitelist.channelWhitelistPatch -->
@@ -2848,6 +2871,16 @@ AVC (H.264)
   <string name="morphe_shorts_playback_speed_flyout_title">再生速度 · %s</string>
   <string name="morphe_shorts_playback_speed_flyout_button_title">ショートのメニューに「再生速度」を表示</string>
   <string name="morphe_shorts_playback_speed_flyout_button_summary">ショート プレーヤーのフライアウト メニューに「再生速度」を追加します</string>
+  <!-- video.speed.shorts.shortsSpeedLockPatch -->
+  <string name="morphe_shorts_speed_lock_title">ショートの端を長押しすると再生速度が上がります</string>
+  <string name="morphe_shorts_speed_lock_summary">左右のどちらかの端を押したままにすると、タップ長押しの速度で再生されます。押したまま下にスライドするとその速度を維持し、もう一度下にスワイプすると通常の速度に戻ります</string>
+  <string name="morphe_shorts_speed_lock_speed_pill">%s の速度</string>
+  <string name="morphe_shorts_speed_lock_locked_pill">%s の速度でロック中</string>
+  <string name="morphe_shorts_speed_lock_normal_pill">通常の速度に戻る</string>
+  <string name="morphe_shorts_speed_lock_slide_to_lock">下にスライドして %s をロック</string>
+  <string name="morphe_shorts_speed_lock_release_to_lock">%s をロック解除</string>
+  <string name="morphe_shorts_speed_lock_slide_for_normal">下にスライドして通常の速度に</string>
+  <string name="morphe_shorts_speed_lock_release_for_normal">指を離して通常の速度に</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">吹き替え翻訳</string>
   <string name="morphe_vot_enabled_ai_hint">TTS で翻訳された字幕を読み上げることで、外国語の動画に吹き替えを入れます</string>
@@ -2898,6 +2931,51 @@ MyMemory.translated.netを開くには、ここをタップしてください"</
   <string name="morphe_vot_voice_gender_male">男性</string>
   <string name="morphe_vot_voice_gender_male_multilingual">多言語男性</string>
   <string name="morphe_vot_voice_unavailable">音声 %1$s が応答していないため、%2$s を使用します</string>
+  <string name="morphe_vot_yandex_account_title">Yandex アカウント</string>
+  <string name="morphe_vot_yandex_account_sign_out_message">Yandex のライブ音声にはアカウントが必要です。アプリのアクセス権も削除するには、Yandex アカウントの設定を開いてください</string>
+  <string name="morphe_vot_yandex_account_signed_in">サインイン済み</string>
+  <string name="morphe_vot_yandex_account_signed_in_name">%s としてサインイン済み</string>
+  <string name="morphe_vot_yandex_account_signed_out">サインインしていません。Yandex のライブ音声のみアカウントが必要です</string>
+  <string name="morphe_vot_yandex_account_signed_out_toast">Yandex からサインアウトしました</string>
+  <string name="morphe_vot_yandex_almost_ready">まもなく準備完了</string>
+  <!-- Translation provider while a Yandex voice is selected. The placeholder is the provider used until the voice is ready, such as Google Translate. -->
+  <string name="morphe_vot_yandex_and_fallback">Yandex、その後 %s</string>
+  <string name="morphe_vot_yandex_checking">翻訳を検索中</string>
+  <string name="morphe_vot_yandex_custom_server_title">カスタム Yandex プロキシサーバー</string>
+  <string name="morphe_vot_yandex_custom_server_summary">vot-worker を実行しているサーバーのアドレス（例: vot.example.com）</string>
+  <string name="morphe_vot_yandex_downloading">動画の音声をダウンロード中</string>
+  <string name="morphe_vot_yandex_failed_connection">Yandex は利用できません。ネットワークで VPN が必要か、設定でプロキシサーバーが必要かもしれません</string>
+  <string name="morphe_vot_yandex_failed_no_speech">Yandex はこの動画で音声を検出できませんでした</string>
+  <string name="morphe_vot_yandex_failed_private_video">非公開の動画は Yandex に送信されません</string>
+  <string name="morphe_vot_yandex_failed_same_language">この動画はすでに選択された言語です</string>
+  <string name="morphe_vot_yandex_failed_server_address">カスタム Yandex プロキシサーバーのアドレスがないか、無効です</string>
+  <string name="morphe_vot_yandex_failed_source_audio">この動画の音声を Yandex 用に取得できませんでした</string>
+  <string name="morphe_vot_yandex_failed_too_long">Yandex は 4 時間を超える動画を翻訳しません</string>
+  <string name="morphe_vot_yandex_failed_translation">Yandex はこの動画を翻訳できませんでした</string>
+  <string name="morphe_vot_yandex_intro_title">Yandex の音声</string>
+  <string name="morphe_vot_yandex_intro_message">"Yandex は翻訳と読み上げの両方を行うため、翻訳プロバイダーは Yandex の音声が準備できるまでのみ使用されます。
+
+Yandex には、翻訳する各動画のリンクとタイトル、およびお使いの IP アドレスが送信されます。以前に誰も動画を翻訳していない場合、その音声がダウンロードされて Yandex に送信されます。これには動画 1 分あたり約 0.7 MB を使用します。モバイルデータ通信でも同様です"</string>
+  <!-- Which part of a file is being sent, such as "Part 1 of 3". -->
+  <string name="morphe_vot_yandex_part">%2$s 件中 %1$s 件目</string>
+  <string name="morphe_vot_yandex_partly_ready">最初の部分は準備ができ、残りを翻訳中です</string>
+  <string name="morphe_vot_yandex_ready">翻訳の準備ができました</string>
+  <string name="morphe_vot_yandex_remaining">残り約 %s 秒</string>
+  <string name="morphe_vot_yandex_server_title">Yandex プロキシサーバー</string>
+  <string name="morphe_vot_yandex_server_direct">直接接続</string>
+  <string name="morphe_vot_yandex_server_user_dialog_message">"Yandex がネットワークでブロックされている場合、プロキシサーバーが役立ちます。掲載されているサーバーはボランティアが運営しており、Yandex や Morphe によるものではなく、いつでも停止する可能性があります。
+
+サーバーの管理者は、お使いの IP アドレス、翻訳する動画、Yandex に送信される音声を閲覧できます。
+
+ライブ音声は直接接続またはカスタムサーバー経由でのみ動作し、カスタムサーバーは Yandex アカウントへのアクセス権も受け取ります"</string>
+  <string name="morphe_vot_yandex_sign_in_again">ライブ音声を使用するには、Yandex に再度サインインしてください</string>
+  <string name="morphe_vot_yandex_sign_in_failed">Yandex にサインインできませんでした</string>
+  <string name="morphe_vot_yandex_track_downloading">翻訳をダウンロード中: %s%%</string>
+  <string name="morphe_vot_yandex_translating">Yandex が翻訳中</string>
+  <string name="morphe_vot_yandex_uploading">音声を Yandex に送信中</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex、ライブ</string>
+  <string name="morphe_vot_yandex_voice_live_summary">元の音声をできるだけ忠実に再現します。Yandex アカウントが必要です</string>
+  <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">すべての設定</string>
   <string name="morphe_clear_all">すべて消去</string>

@@ -219,8 +219,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_screen_title">კროსფეიდი</string>
   <string name="morphe_music_crossfade_screen_summary">ტრეკების გლუვად გადაბმა ერთმანეთში</string>
   <string name="morphe_music_crossfade_enabled_title">კროსფეიდის ჩართვა</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">crossfade-ის გამოსაყენებლად, შეცვალეთ \'Spoof video streams\'-ის \'Default client\' მნიშვნელობა \'TV Simply\'-ით ან \'visionOS\'-ით</string>
   <string name="morphe_music_crossfade_curve_title">გაქრობის მრუდი</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">თანაბარი სიმძლავრე</string>
   <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">მსუბუქი შეკავება</string>
@@ -243,9 +241,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_paused_toast">ამ სესიისთვის Crossfade-ი შეჩერებულია</string>
   <string name="morphe_music_crossfade_resumed_toast">Crossfade-ი განახლდა</string>
   <string name="morphe_music_crossfade_video_mode_disabled_toast">ვიდეო რეჟიმი მიუწვდომელია Crossfade-ის ჩართვისას</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_visionos_toast">Crossfade არ მუშაობს \'visionOS\'-თან. შეცვალეთ \'Spoof video streams\'-ის \'Default client\' მნიშვნელობა \'TV Simply\'-ით</string>
-  <string name="morphe_music_crossfade_spoof_client_toast">Crossfade არ მუშაობს ამ spoof ნაკადის კლიენტთან</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">Crossfade გამორთულია ტრანსლაციისას</string>
   <string name="morphe_music_crossfade_about_how_title">როგორ მუშაობს</string>
   <string name="morphe_music_crossfade_about_how_summary">"Crossfade ერთი სიმღერის დასასრულს ადებს მომდევნო სიმღერის დასაწყისს, თქვენი ხანგრძლივობისა და მრუდის გამოყენებით
@@ -1061,10 +1056,13 @@ Spotify-ის ანგარიშის ამგვარი გამოყ
   <string name="morphe_music_lyrics_word_anim_karaoke">კარაოკე</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">კვეთს მხოლოდ აქტიურ სიტყვას და კვლავ ამაღრუბებს წინა სიტყვებს</string>
   <string name="morphe_music_lyrics_scroll_animation_title">გადაადგილების ანიმაცია</string>
-  <string name="morphe_music_lyrics_scroll_animation_summary">ზამბარა თითოეულ ხაზს ზედა ხაზის შემდეგ ოდნავ გადააადგილებს. მშვიდი უფრო ნელია და არააქტიურ ხაზებს სრულ ზომას უნარჩუნებს. მარტივი ბატარეას ზოგავს ნელ მოწყობილობებზე</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">მარტივი</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">ზამბარა</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">მშვიდი</string>
+  <string name="morphe_music_lyrics_scroll_animation_style_label">ანიმაციის სტილი</string>
+  <string name="morphe_music_lyrics_scroll_animation_simple_desc">ყველა ხაზს ერთად გადააადგილებს პირდაპირი გადახვევით, რაც ნელ მოწყობილობებზე ბატარეას ზოგავს</string>
+  <string name="morphe_music_lyrics_scroll_animation_spring_desc">თითოეულ ხაზს ზემოთ მდებარე ხაზის შემდეგ ოდნავ გადააადგილებს რბილი ზამბარისებრი მრუდით</string>
+  <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">უფრო ნელა გადაადგილდება რბილი ტალღით და არააქტიურ ხაზებს სრულ ზომას შეუნარჩუნებს</string>
   <string name="morphe_music_lyrics_blur_inactive_title">არააქტიური ხაზების გაბუნდოვნება</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">მსუბუქად ბუნდოვნის ყველა ხაზს, რომელიც ამჟამად არ ისმის, რაც უფრო შორს არის, მით უფრო მეტად (Android 12 და უფრო ახალ ვერსიებზე). Android 12-მდე არააქტიური ხაზები რჩება მკვეთრი</string>
   <string name="morphe_music_lyrics_gap_dots_title">ინსტრუმენტალური პაუზის წერტილების ჩვენება</string>
@@ -1075,6 +1073,8 @@ Spotify-ის ანგარიშის ამგვარი გამოყ
   <string name="morphe_music_lyrics_line_scale_summary">ხაზებს, რომლებიც ამჟამად არ იმღერება, ოდნავ ამცირებს და ამავდროულად აფერმკრთალებს</string>
   <string name="morphe_music_lyrics_split_background_title">ფონური ვოკალის ცალკე ჩვენება</string>
   <string name="morphe_music_lyrics_split_background_summary">ფონურ ვოკალსა და ჰარმონიას მთავარი ხაზისგან გამოყოფს. ფრჩხილებში ჩაწერილ ფონურ ვოკალს, მაგალითად: \"(Oh) I want you\", გადაიტანს შესრულებული ხაზიდან ცალკე, შეფერმკრთალებულ ხაზში</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_title">ფრჩხილების შენარჩუნება ფონურ ვოკალზე</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_summary">ინარჩუნებს ფრჩხილებს, როგორიცაა \"(ოჰ)\" ფონურ ვოკალებს ირგვლივ, მათ თარგმანებსა და რომანიზაციასთან ერთად</string>
   <string name="morphe_music_lyrics_hidden_lines_title">ტექსტის ხაზების დამალვა</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_none">გამორთულია</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_played">დაკვრილი ხაზები</string>
@@ -1100,14 +1100,7 @@ Spotify-ის ანგარიშის ამგვარი გამოყ
   <string name="morphe_music_lyrics_appearance_separate_title">ცალკე პანელი და სრული ეკრანი</string>
   <string name="morphe_music_lyrics_bg_separate_summary">გამოიყენეთ ფონის განსხვავებული სტილები ტექსტის პანელისა და სრული ეკრანისთვის</string>
   <string name="morphe_music_lyrics_text_color_separate_summary">გამოიყენეთ ტექსტის განსხვავებული ზომა და ფერი ლირიკის პანელისა და სრული ეკრანისთვის</string>
-  <string name="morphe_music_lyrics_surface_panel">პანელი</string>
   <string name="morphe_music_lyrics_surface_fullscreen">სრული ეკრანი</string>
-  <string name="morphe_music_lyrics_surface_pair_summary">პანელი: %1$s · სრული ეკრანი: %2$s</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both_short">ორივე</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">დინამიკური (ანიმირებული)</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_static">დინამიკური (სტატიკური)</string>
-  <string name="morphe_music_lyrics_panel_bg_off">გამორთვრულია (აპლიკაციის ნაგულისხმევი)</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both">სრული ეკრანი &amp; პანელი</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">ტექსტის ფერი</string>
   <string name="morphe_music_lyrics_text_color_auto">ალბომის ფერი</string>
   <string name="morphe_music_lyrics_text_color_preset_1">ქარვისფერი</string>
@@ -1117,6 +1110,10 @@ Spotify-ის ანგარიშის ამგვარი გამოყ
   <string name="morphe_music_lyrics_text_color_preset_5">ლავანდისფერი</string>
   <string name="morphe_music_lyrics_text_color_preset_6">თბილი თეთრი</string>
   <string name="morphe_music_lyrics_text_color_preset_7">შავი</string>
+  <string name="morphe_music_lyrics_bg_color_preset_1">მუქი იისფერი</string>
+  <string name="morphe_music_lyrics_bg_color_preset_2">ბორდო</string>
+  <string name="morphe_music_lyrics_bg_color_preset_3">მუქი ფირუზისფერი</string>
+  <string name="morphe_music_lyrics_bg_color_preset_6">თეთრი</string>
   <string name="morphe_music_lyrics_duet_palette">დუეტის ფერების რედაქტირება</string>
   <string name="morphe_music_lyrics_duet_palette_flash">ვოკალის ფერების გარჩევა</string>
   <string name="morphe_music_lyrics_duet_colors_title">დუეტის ვოკალის ფერები</string>
@@ -1238,7 +1235,12 @@ Spotify-ის ანგარიშის ამგვარი გამოყ
   <string name="morphe_music_lyrics_transcribe_apply_align">გასწორების გამოყენება</string>
   <string name="morphe_music_lyrics_transcribe_prompt">მოითხოვეთ QuickLRC ტრანსკრიფცია</string>
   <string name="morphe_music_lyrics_none_available">ტექსტები ხელმისაწვდომი არ არის</string>
+  <string name="morphe_music_lyrics_none_available_subtitle">ძიებისთვის ან ტექსტის იმპორტისთვის ქვემოთ განახლებაზე ხანგრძლივად დააჭირეთ</string>
   <string name="morphe_music_lyrics_instrumental">ინსტრუმენტული</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_1">მიჰყევით ნაკადს და ისიამოვნეთ მუსიკით</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_2">აქ ვოკალი არ არის, მხოლოდ მუსიკა</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_3">დაისვენეთ და მიჰყევით მელოდიას</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_4">სუფთა მუსიკა, სიტყვები არ სჭირდება</string>
   <string name="morphe_music_lyrics_show_instrumental_title">იიპოას ინსტრუმენტალი</string>
   <string name="morphe_music_lyrics_show_instrumental_summary">ინსტრუმენტალური ტრეკების შემთხვევაში, ტექსტების გვერდზე ტექსტის ნაცვლად გამოჩნდება \"ინსტრუმენტალი\"</string>
   <string name="morphe_music_lyrics_transcribe_working">ტრანსკრიფცია მიმდინარეობს</string>
@@ -1332,14 +1334,6 @@ Spotify-ის ანგარიშის ამგვარი გამოყ
   <string name="morphe_music_crossfade_pause_fade_duration_title">პაუზის და განახლების ხმის ცვლილების ხანგრძლივობა</string>
   <string name="morphe_music_crossfade_resume_fade_title">ხმის თანდაक्रमით ამაღლება განახლებისას</string>
   <string name="morphe_music_crossfade_seek_duration_title">გადახვევის crossfade-ის ხანგრძლივობა</string>
-  <string name="morphe_music_crossfade_setup_dialog_message">"Crossfade ერთდროულად უკრავს ორ სიმღერას, რასაც მიმდინარე სტრიმინგი ვერ ახერხებს. ამისთვის საჭიროა 'ვიდეო ნაკადების იმიტაციის' ჩართვა 'TV Simply' კლიენტის მეშვეობით.
-
-Crossfade-ის ჩართვა თქვენთვის შეცვლის ამ პარამეტრებს. პარამეტრებიდან გასვლისას აპლიკაცია გადატვირთავს."</string>
-  <string name="morphe_music_crossfade_setup_dialog_confirm">ჩართვა</string>
-  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\" გამორთვება</string>
-  <string name="morphe_music_crossfade_setup_dialog_title">crossfade-ის გამართვა</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade-ს სჭირდება \'ვიდეო ნაკადების იმიტაციის\' პატჩი. ხელახლა დააპატჩეთ აპლიკაცია მისი ჩართვით</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">განათიბეთ YouTube Music-ზე</string>
@@ -1746,7 +1740,9 @@ Crossfade-ის ჩართვა თქვენთვის შეცვლ�
   <string name="morphe_music_ask_music_replace_message">შეცვალეთ %s სხვა სიმღერით</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">სპექტროგრამა</string>
-  <string name="morphe_music_spectrogram_summary">პლეერის ზედა პანელში ამატებს ღილაკს, რომელიც სიმღერის ცოცხალ სპექტროგრამას აჩვენებს</string>
+  <string name="morphe_music_spectrogram_summary">ამატებს სპექტროგრამას დამკვრელის მენიუში, რომელიც სიმღერის ცოცხალ სპექტროგრამას აჩვენებს</string>
+  <string name="morphe_music_spectrogram_top_bar_button_title">სპექტროგრამის ღილაკი ზედა პანელში</string>
+  <string name="morphe_music_spectrogram_top_bar_button_summary">სპექტროგრამას დამკვრელის მენიუდან დამკვრელის ზედა პანელში გადაიტანს</string>
   <string name="morphe_music_spectrogram_settings">პარამეტრები</string>
   <string name="morphe_music_spectrogram_now">ახლა</string>
   <string name="morphe_music_spectrogram_waiting">დაუკარით სიმღერა, რომ აქ ნახოთ</string>

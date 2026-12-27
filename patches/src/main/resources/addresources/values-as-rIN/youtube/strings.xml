@@ -285,6 +285,9 @@ Second \"item\" text"</string>
   <string name="morphe_keyboard_shortcuts_show_list_summary">কেৱল কণ্ট্ৰলটো চাপিলে এপটোৱে ইয়াৰ নিজৰ চৰ্টকাট তালিকাটো খোলে। এইটো বন্ধ কৰিবলৈ ইয়াক অফ কৰক। কণ্ট্ৰলটো এতিয়াও এটা চৰ্টকাটৰ অংশ হিচাপে কাম কৰিব</string>
   <string name="morphe_keyboard_shortcuts_hide_controls_title">প্লেয়াৰ কণ্ট্ৰলসমূহ লুকুৱাই ৰাখক</string>
   <string name="morphe_keyboard_shortcuts_hide_controls_summary">যেতিয়া কোনো চৰ্টকাটে পজ বা সীক কৰে তেতিয়া প্লেয়াৰ কণ্ট্ৰলসমূহ প্ৰকাশ হোৱাটো বন্ধ কৰে, কাৰণ আপুনি বুটামৰ পৰিৱৰ্তে কীবৰ্ডটো ব্যৱহাৰ কৰিছে</string>
+  <!-- interaction.livecalendar.liveStreamCalendarPatch -->
+  <!-- 'Notify me' should be translated using the same localized wording YouTube displays for the button of an upcoming live stream. -->
+  <string name="morphe_live_stream_calendar_remove">আঁতৰাওক</string>
   <!-- interaction.loop.loopCountPatch -->
   <string name="morphe_loop_count_screen_title">লুপৰ সংখ্যা</string>
   <string name="morphe_loop_count_screen_summary">পিছৰ ভিডিঅ’টোৰ আগতে এটা ভিডিঅ’ কিমানবাৰ লুপ হ’ব সেয়া নিৰ্বাচন কৰক</string>
@@ -455,7 +458,6 @@ Second \"item\" text"</string>
   <string name="morphe_save_to_playlist_search_hint">প্লেলিষ্টবোৰ সন্ধান কৰক</string>
   <!-- interaction.postimages.openPostImagesFullscreenPatch -->
   <string name="morphe_open_post_images_fullscreen_title">পোষ্টৰ ছবিসমূহ ফুলস্ক্ৰীনত খোলক</string>
-  <string name="morphe_open_post_images_fullscreen_summary">পোষ্টৰ এখন ছবিত টেপ কৰিলে ই পোষ্টৰ ফিডৰ পৰিৱৰ্তে ফুলস্ক্ৰীনত খোল যাব</string>
   <!-- interaction.postimages.postImageDownloadPatch -->
   <string name="morphe_post_image_download_title">পোষ্টৰ ছবিসমূহ ডাউনলোড কৰক</string>
   <string name="morphe_post_image_download_summary">ছবি বা GIF থকা পোষ্টবোৰৰ Share বুটামত এটা ডাউনলোড বুটাম দেখুৱা হয়, আৰু সিহঁতৰ মেনুত এটা ডাউনলোড আইটেম যোগ কৰা হয়</string>
@@ -790,7 +792,6 @@ Settingsত প্ৰৱেশ কৰিবলৈ, তলত দিয়াৰ 
   <string name="morphe_player_top_buttons_background_summary">প্লেয়াৰৰ ওপৰৰ বুটামবোৰৰ পিছত কণ্ট্ৰল বুটামৰ পটভূমিটোও দেখুৱায়, যাতে উজ্জ্বল ভিডিঅ’ৰ ওপৰত এইবোৰ পঢ়িব পৰা হয়</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">গ্লাছ প্লেয়াৰ কন্ট্ৰোলছ বেকগ্ৰাউণ্ড</string>
-  <string name="morphe_glass_player_control_buttons_summary">প্লেয়াৰ কন্ট্ৰোল বুটাম, ভিডিঅ\'ৰ সময়, ফুলস্ক্ৰীন কুইক এক্সন, SponsorBlock স্কিপ বুটাম আৰু সোয়াইপ কন্ট্ৰোল অভাৰলেৰ পৃষ্ঠভূমিত ফ্ৰস্টেড গ্লাছ এফেক্ট প্ৰদান কৰে। ইয়াৰ বাবে Android 12 বা ততোধিক সংস্কৰণৰ প্ৰয়োজন</string>
   <string name="morphe_glass_player_control_buttons_edge_title">গ্লাছ প্লেয়াৰ কণ্ট্ৰলৰ কাষৰ অংশ</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">প্লেয়াৰ কণ্ট্ৰলৰ গ্লাছটোৰ চাৰিওফালে পোহৰৰ কাষৰ অংশ অংকন কৰে</string>
   <string name="morphe_glass_player_control_buttons_tint_title">গ্লাছ প্লেয়াৰ কন্ট্ৰোলছ টিন্ট</string>
@@ -1606,10 +1607,6 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_unwatched_videos_search_title">সন্ধানৰ ফলাফলসমূহ</string>
   <string name="morphe_unwatched_videos_channels_title">চেনেল পৃষ্ঠা সমূহ</string>
   <string name="morphe_unwatched_videos_about_category_title">নচাব পৰা ভিডিঅ’ৰ বিষয়ে</string>
-  <string name="morphe_unwatched_videos_about_summary">"থাম্বনেইলৰ ৱাচ প্ৰগ্ৰেছ বাৰৰ দ্বাৰা ভিডিঅ’সমূহ লুকুৱাই দিয়া হয়
-প্ৰগ্ৰেছ বাৰ নথকা ভিডিঅ’সমূহ সদায় দেখুওৱা হয়। Shorts, প্লেলিষ্ট আৰু মিক্সসমূহ কেতিয়াও লুকুৱাব নোৱাৰি
-নিৰ্বাচিত স্ক্ৰীনসমূহ ফিল্টাৰ কৰা হয় আৰু টুলবাৰ টগলটো দেখুৱায়
-টুলবাৰ টগলটোৱে পৃষ্ঠাখন পুনৰ লোড কৰে। ইয়াত ফিল্টাৰটো পৰিৱৰ্তন কৰাৰ পিছত, ইয়াক পুনৰ ফিল্টাৰ কৰিবলৈ পৃষ্ঠাখন ৰিফ্ৰেছ বা পুনৰ খোলক"</string>
   <string name="morphe_unwatched_videos_show_all">সকলো ভিডিঅ’ দেখুৱাওক</string>
   <string name="morphe_unwatched_videos_chip">নচাব পৰা</string>
   <string name="morphe_unwatched_videos_show_unwatched">নচাব পৰা ভিডিঅ’সমূহ দেখুৱাওক</string>
@@ -1786,40 +1783,22 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_timestamp_title">ভিডিঅ’ টাইমষ্টেম্প লুকুৱাওক</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">লিকুইড গ্লাছ</string>
-  <string name="morphe_liquid_glass_settings_summary">গ্লাছ নেভিগেশ্যন বাৰ, মিনিপ্লেয়াৰ, মেনু, থাম্বনেইল বেজ আৰু প্লেয়াৰ আৰু মিনিপ্লেয়াৰ বুটামবোৰক লিকুইড গ্লাছ হিচাপে অংকন কৰে</string>
   <string name="morphe_liquid_glass_badges_summary">গ্লাছ থাম্বনেইল বেজবোৰত লিকুইড গ্লাছ প্ৰয়োগ কৰে</string>
   <string name="morphe_liquid_glass_badges_title">থাম্বনেইল বেজ</string>
   <string name="morphe_liquid_glass_menus_summary">গ্লাছ শ্বীট, মেনু আৰু পপআপবোৰত লিকুইড গ্লাছ প্ৰয়োগ কৰে</string>
   <string name="morphe_liquid_glass_menus_title">মেনু আৰু পপ-আপসমূহ</string>
   <string name="morphe_liquid_glass_miniplayer_summary">গ্লাছ মিনিমাল মিনিপ্লেয়াৰত লিকুইড গ্লাছ প্ৰয়োগ কৰে</string>
-  <string name="morphe_liquid_glass_miniplayer_title">মিনিপ্লেয়াৰ</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">গ্লাছ নেভিগেচন বাৰত লিকুইড গ্লাছ প্ৰয়োগ কৰে</string>
-  <string name="morphe_liquid_glass_navigation_bar_title">নেভিগেচন বাৰ</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">কাঁচৰ প্লেয়াৰ কন্ট্ৰলসমূহ আৰু যদি কাঁচৰ প্লেয়াৰ কন্ট্ৰলসমূহ অন কৰা থাকে তেন্তে মিনিপ্লেয়াৰৰ বুটামবোৰত লিকুইড গ্লাছ প্ৰয়োগ কৰে</string>
   <string name="morphe_liquid_glass_player_buttons_title">প্লেয়াৰ আৰু মিনিপ্লেয়াৰ বুটামবোৰ</string>
-  <string name="morphe_liquid_glass_settings_summary_none">অন হৈ আছে, কিন্তু ক’তো প্ৰয়োগ কৰা হোৱা নাই</string>
-  <string name="morphe_liquid_glass_settings_summary_off">বন্ধ</string>
-  <string name="morphe_liquid_glass_settings_summary_on">চালু: %s</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">নিজাক কাঁচৰ বৃত্তত এটা চাৰ্চ বুটাম দেখুৱায়</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">পৃথক কৰা চাৰ্চ বুটাম</string>
   <string name="morphe_liquid_glass_studio_enabled_summary">সকলো ঠাইতে লিকুইড গ্লাছ এফেক্টটো অন বা অফ কৰে</string>
-  <string name="morphe_liquid_glass_studio_hint">প্ৰিভিউটো টানি আনক বা টেববোত টেপ কৰক</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">এটা তোলা গ্লাছ লেন্সৰ সৈতে টেববোৰৰ ওপৰেৰে ধৰি টানি আনক</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">ধৰি টেববোৰ সলাই লওক</string>
-  <string name="morphe_liquid_glass_studio_note">কাঁচৰ নেভিগেচন বাৰ, কাঁচৰ মিনিপ্লেয়াৰ, কাঁচৰ মেনু, কাঁচৰ থাম্বনেইল বেজ আৰু কাঁচৰ প্লেয়াৰ কন্ট্ৰলৰ ওপৰত লিকুইড গ্লাছ অংকন কৰা হয়। সেইবোৰক নিজৰ ছেটিংছত অন কৰক। মিনিপ্লেয়াৰৰ বুটামবোৰে কাঁচৰ প্লেয়াৰ কন্ট্ৰলৰ ছেটিংছ ব্যৱহাৰ কৰে</string>
-  <string name="morphe_liquid_glass_studio_preview_dark">গাঢ়</string>
-  <string name="morphe_liquid_glass_studio_preview_light">হালুকা</string>
-  <string name="morphe_liquid_glass_studio_preview_move">সৰকাই লওক</string>
-  <string name="morphe_liquid_glass_studio_preview_pause">পজ কৰক</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_home">গৃহ</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
   <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">চাবস্ক্ৰিপচন</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_you">আপুনি</string>
-  <string name="morphe_liquid_glass_studio_section_navigation_bar">নেভিগেচন বাৰ</string>
   <string name="morphe_liquid_glass_studio_section_where">ইয়াক ক’ত ব্যৱহাৰ কৰিব</string>
   <string name="morphe_liquid_glass_studio_tint_summary">এটি কোমল স্তৰ যোগ কৰে যাতে উজ্জ্বল বিষয়বস্তুৰ ওপৰত আইকন আৰু পাঠ পঢ়ি পাবলৈ সহজ হয়</string>
   <string name="morphe_liquid_glass_studio_tint_title">টিংট</string>
-  <string name="morphe_liquid_glass_studio_title">লিকুইড গ্লাছ</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">লাইভ চেট অনুবাদ</string>
   <string name="morphe_live_chat_translate_screen_summary">লাইভ চেট আৰু লাইভ চেট ৰিপ্লে মেছেজসমূহ অনুবাদ কৰক</string>
@@ -2074,8 +2053,6 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_shorts_like_photo_studio_enabled_summary">কেৱল Shorts-ত লাইক কৰা হৃদয়টো সলনি কৰে</string>
   <string name="morphe_shorts_like_photo_studio_enabled_title">Shorts-ত দেখুৱাওক</string>
   <string name="morphe_shorts_like_photo_studio_heart_fill">হৃদয় ভৰোৱা</string>
-  <string name="morphe_shorts_like_photo_studio_hint">পৰীক্ষা কৰিবলৈ হৃদয়টোত টেপ কৰক</string>
-  <string name="morphe_shorts_like_photo_studio_original">মূল PNG</string>
   <string name="morphe_shorts_like_photo_studio_pick">ফটো বা PNG বাছনি কৰক</string>
   <string name="morphe_shorts_like_photo_studio_preview_liked_custom">ফটোৰ সৈতে লাইক কৰা হৈছে। আনলাইক কৰিবলৈ টেপ কৰক</string>
   <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">লাইক কৰা হৈছে। তলত এখন ফটো বাছনি কৰক</string>
@@ -2083,15 +2060,8 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_shorts_like_photo_studio_preview_unliked">লাইক কৰা হোৱা নাই। লাইক কৰিবলৈ টেপ কৰক</string>
   <string name="morphe_shorts_like_photo_studio_rim_summary">হাৰ্ট ফিল ফটোগুলোৰ চাৰিওফালে এটা পাতল আউটলাইন যোগ কৰে</string>
   <string name="morphe_shorts_like_photo_studio_rim_title">পাতল বগা ৰিম</string>
-  <string name="morphe_shorts_like_photo_studio_section_options">বিকল্পসমূহ</string>
-  <string name="morphe_shorts_like_photo_studio_section_shape">ফিল শেপ</string>
   <string name="morphe_shorts_like_photo_studio_size_summary">এটাৰ পৰা ডাঙৰ ফটো এখনৰ দ্বাৰা ৰঙা কাৰিনাশীসমূহ সম্পূৰ্ণৰূপে ঢাকি থাকে</string>
   <string name="morphe_shorts_like_photo_studio_size_title">ফটোৰ আকাৰ</string>
-  <string name="morphe_shorts_like_photo_studio_title">Shorts পছন্দ কৰা হৃদয়</string>
-  <string name="morphe_shorts_like_photo_summary_heart_fill">Heart fill, কেৱল Shorts-তহে উপলব্ধ</string>
-  <string name="morphe_shorts_like_photo_summary_no_photo">Shorts-ত লাইক কৰা হৃদযটো পূৰ কৰিবলৈ এটা PNG বা ফটো বাছনি কৰক</string>
-  <string name="morphe_shorts_like_photo_summary_off">বন্ধ। ফটো সংৰক্ষিত হৈছে</string>
-  <string name="morphe_shorts_like_photo_summary_original">মূল PNG, কেৱল Shorts-ত</string>
   <string name="morphe_shorts_like_photo_toast_invalid">সেই ছবিখন লোড কৰিব নোৱাৰিল</string>
   <string name="morphe_shorts_like_photo_toast_updated">Shorts লাইক কৰা হৃদযটো আপডেট কৰা হৈছে</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
@@ -2108,19 +2078,13 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <string name="morphe_shorts_seekbar_position_title">Shorts seekbar</string>
   <string name="morphe_shorts_seekbar_position_summary">Shorts প্লেয়াৰৰ seekbar টো সৰাই ইয়াৰ দুই দিশৰ মার্জিন সলনি কৰক</string>
-  <string name="morphe_shorts_seekbar_position_summary_default">ডিফল্ট স্থান</string>
-  <string name="morphe_shorts_seekbar_position_summary_height">উচ্চতা %s%%</string>
   <string name="morphe_shorts_seekbar_studio_height_summary">Seekbar-টো তলৰ পৰা (0%) ওপৰলৈ (100%) লৈ নিয়ক</string>
   <string name="morphe_shorts_seekbar_studio_height_title">উচ্চতা</string>
-  <string name="morphe_shorts_seekbar_studio_note">Seekbar-টো সেই উচ্চতাত স্থাপন কৰিবলৈ ওপৰৰ প্ৰিভিউত স্পৰ্শ কৰি সৰকাই দিয়ক</string>
   <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (প্ৰায় %2$s dp)</string>
-  <string name="morphe_shorts_seekbar_studio_section_position">স্থান</string>
   <string name="morphe_shorts_seekbar_studio_side_margin_summary">Seekbar-ৰ দুই শেষৰ অংশক স্ক্ৰীৰ গোলাকাৰ কোণবোৰৰ পৰা আঁতৰত ৰাখে। 0-এ ডিফল্ট মাৰ্জিন ৰাখে</string>
   <string name="morphe_shorts_seekbar_studio_side_margin_title">চামৰ ঠাই</string>
-  <string name="morphe_shorts_seekbar_studio_title">Shorts seekbar</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">স্নেকবাৰ</string>
-  <string name="morphe_snackbar_screen_summary">স্নেকবাৰবোৰ লুকুৱাই থওক অথবা ইহঁতৰ ৰং আৰু আকৃতি সলনি কৰক</string>
   <string name="morphe_custom_snackbar_color_dark_title">গাঢ় থিমৰ পটভূমিৰ ৰং</string>
   <string name="morphe_custom_snackbar_color_dark_summary">গাঢ় থিমত Snackbars-ৰ পটভূমিৰ ৰং। পাঠটো ক\'লা বা বগা হ\'ব, যাৰ সহায়ত পঢ়িবলৈ সহজ হয়</string>
   <string name="morphe_custom_snackbar_color_light_title">হালকা থিমৰ পটভূমিৰ ৰং</string>
@@ -2183,6 +2147,7 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <!-- layout.thumbnails.bypassImageRegionRestrictionsPatch -->
   <string name="morphe_bypass_image_region_restrictions_title">ছবিৰ আঞ্চলিক বাধা অতিক্ৰম কৰক</string>
   <string name="morphe_bypass_image_region_restrictions_summary">প্ৰতিবন্ধক দেশসমূহত অনুপস্থিত ছবিসমূহ ঠিক কৰিবলৈ থাম্বনেইল অনুৰোধসমূহক এটা বিকল্প চাৰ্ভাৰলৈ পুনৰ নিৰ্দেশিত কৰে</string>
+  <!-- layout.thumbnails.uncensorThumbnailsPatch -->
   <!-- layout.widesearchbar.wideSearchBarPatch -->
   <string name="morphe_searchbar_type_title">সন্ধানৰ বাৰ</string>
   <string name="morphe_searchbar_type_entry_disabled">নিষ্ক্ৰিয়</string>
@@ -2769,6 +2734,7 @@ AVC (H.264)
   <string name="morphe_shorts_playback_speed_flyout_title">প্লেবেক স্পীড · %s</string>
   <string name="morphe_shorts_playback_speed_flyout_button_title">Shorts মেনুত Playback speed দেখুৱাওক</string>
   <string name="morphe_shorts_playback_speed_flyout_button_summary">Shorts প্লেয়াৰ মেনুতো এটা Playback speed আইটেম যোগ কৰে</string>
+  <!-- video.speed.shorts.shortsSpeedLockPatch -->
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">ভইচ অভাৰ অনুবাদ</string>
   <string name="morphe_vot_enabled_ai_hint">TTS-ৰ সহায়ত অনুবাদিত চাবটাইটেলসমূহ উচ্চস্বৰে পঢ়ি বিদেশী ভিডিঅ’সমূহ ডাব কৰক</string>
@@ -2819,6 +2785,8 @@ OpenRouter.ai খুলিবলৈ ইয়াত টিপক"</string>
   <string name="morphe_vot_voice_gender_male">পুৰুষ</string>
   <string name="morphe_vot_voice_gender_male_multilingual">বহুভাষী পুৰুষ</string>
   <string name="morphe_vot_voice_unavailable">ভইচ %1$s-এ সঁহাৰি পোৱা নাই, %2$s ব্যৱহাৰ কৰা হৈছে</string>
+  <!-- Translation provider while a Yandex voice is selected. The placeholder is the provider used until the voice is ready, such as Google Translate. -->
+  <!-- Which part of a file is being sent, such as "Part 1 of 3". -->
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">সকলো ছেটিংছ</string>
   <string name="morphe_clear_all">সকলো মুছক</string>

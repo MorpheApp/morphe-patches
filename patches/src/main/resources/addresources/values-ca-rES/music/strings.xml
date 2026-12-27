@@ -219,8 +219,6 @@ Carpeta d'exportació: %s"</string>
   <string name="morphe_music_crossfade_screen_title">Crossfade</string>
   <string name="morphe_music_crossfade_screen_summary">Mescla les pistes suaument entre elles</string>
   <string name="morphe_music_crossfade_enabled_title">Habilita el crossfade</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">Per utilitzar el crossfade, canvia el \'Client per defecte\' de \'Spoof video streams\' a \'TV Simply\' o \'visionOS\'</string>
   <string name="morphe_music_crossfade_curve_title">Curva de fade</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">Potència igual</string>
   <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">Retenció subtil</string>
@@ -243,9 +241,6 @@ Carpeta d'exportació: %s"</string>
   <string name="morphe_music_crossfade_paused_toast">Dissolvència pausada per a aquesta sessió</string>
   <string name="morphe_music_crossfade_resumed_toast">Dissolvència reprèsa</string>
   <string name="morphe_music_crossfade_video_mode_disabled_toast">El mode de vídeo no està disponible mentre la dissolvència està activada</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_visionos_toast">El crossfade no funciona amb \'visionOS\'. Canvia el \'Client per defecte\' de \'Spoof video streams\' a \'TV Simply\'</string>
-  <string name="morphe_music_crossfade_spoof_client_toast">El crossfade no funciona amb aquest client de flux spoof</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">El crossfade està desactivat mentre s\'està transmitent</string>
   <string name="morphe_music_crossfade_about_how_title">Com funciona</string>
   <string name="morphe_music_crossfade_about_how_summary">"El fade creua la fi d'una cançó amb l'inici de la següent, utilitzant la durada i la corba escollides
@@ -1061,10 +1056,13 @@ Cookies requerides: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Ressalta només la paraula activa i torna a atenuar les paraules anteriors</string>
   <string name="morphe_music_lyrics_scroll_animation_title">Animació de desplaçament</string>
-  <string name="morphe_music_lyrics_scroll_animation_summary">Primavera mou cada línia una mica després de la que hi ha just a sobre. Relaxat és més lent i manté les línies inactives a mida completa. Simple estalvia bateria en dispositius més lents</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">Simple</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Primavera</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Relaxat</string>
+  <string name="morphe_music_lyrics_scroll_animation_style_label">Estil d\'animació</string>
+  <string name="morphe_music_lyrics_scroll_animation_simple_desc">Mou totes les línies juntes amb un desplaçament directe, estalviant bateria en dispositius més lents</string>
+  <string name="morphe_music_lyrics_scroll_animation_spring_desc">Mou cada línia una mica després de la de sobre amb una corba d\'elasticitat suau</string>
+  <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Es desplaça més lentament amb una ona suau i manté les línies inactives a mida completa</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Desenfocar línies inactives</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">Desenfoca lleugerament cada línia que no s\'estigui cantant en aquest moment, i més còncidment quant més lluny estigui (Android 12 i versions posteriors). Abans d\'Android 12, les línies inactives es mantenen nítides</string>
   <string name="morphe_music_lyrics_gap_dots_title">Mostra els punts de pausa instrumental</string>
@@ -1075,6 +1073,8 @@ Cookies requerides: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_line_scale_summary">Dibuixa cada línia que no s\'està cantant actualment una mica més petita, a més d\'atenuar-la</string>
   <string name="morphe_music_lyrics_split_background_title">Mostra les veus de fons separatament</string>
   <string name="morphe_music_lyrics_split_background_summary">Separa les veus de fons i l\'harmonia de la línia principal. Desplaça una veu de fons escrita entre parèntesis, com per exemple \"(Oh) I want you\", fora de la línia cantada cap a una línia pròpia més atenuada</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_title">Mantén els parèntesis a les veus de fons</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_summary">Manté els parèntesis com \"(Oh)\" al voltant de les veus de fons, incloent-hi les seves traduccions i romanització</string>
   <string name="morphe_music_lyrics_hidden_lines_title">Amagar línies de la lletra</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_none">Desactivat</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_played">Línies reproduïdes</string>
@@ -1100,14 +1100,7 @@ Cookies requerides: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_appearance_separate_title">Panell i pantalla completa separats</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Utilitza estils de fons diferents per al panell de la lletra i la pantalla completa</string>
   <string name="morphe_music_lyrics_text_color_separate_summary">Utilitza una mida i un color de text diferents per al panell de lletres i la pantalla completa</string>
-  <string name="morphe_music_lyrics_surface_panel">Panell</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Pantalla completa</string>
-  <string name="morphe_music_lyrics_surface_pair_summary">Panell: %1$s · Pantalla completa: %2$s</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both_short">Tots dos</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Dinëamic (Animat)</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dinëamic (Estëatic)</string>
-  <string name="morphe_music_lyrics_panel_bg_off">Desactivat (Per defecte de l\'app)</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both">Pantalla completa &amp; panell</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Color del text</string>
   <string name="morphe_music_lyrics_text_color_auto">Color de l\'ëëum</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Ambre</string>
@@ -1117,6 +1110,10 @@ Cookies requerides: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_text_color_preset_5">Llavanda</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Blanc càlid</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Negre</string>
+  <string name="morphe_music_lyrics_bg_color_preset_1">Lila fosc</string>
+  <string name="morphe_music_lyrics_bg_color_preset_2">Granat</string>
+  <string name="morphe_music_lyrics_bg_color_preset_3">Turquesa fosc</string>
+  <string name="morphe_music_lyrics_bg_color_preset_6">Blanc</string>
   <string name="morphe_music_lyrics_duet_palette">Edita els colors del duet</string>
   <string name="morphe_music_lyrics_duet_palette_flash">Distingir els colors vocals</string>
   <string name="morphe_music_lyrics_duet_colors_title">Colors de veus de duet</string>
@@ -1238,7 +1235,12 @@ Toca dues vegades a sota per gravar un segment de SponsorBlock"</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Aplicar alineació</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Sol·licitar la transcripció de QuickLRC</string>
   <string name="morphe_music_lyrics_none_available">No hi ha lets dies disponibles</string>
+  <string name="morphe_music_lyrics_none_available_subtitle">Mantén premut l\'element d\'actualització de sota per cercar o importar lletres</string>
   <string name="morphe_music_lyrics_instrumental">Instrumental</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_1">Deixa\'t portar i gaudeix de la música</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_2">Aquí no hi ha veus, només la música</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_3">Relaxa\'t i deixa que soni la melodia</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_4">Música pura, sense necessitat de paraules</string>
   <string name="morphe_music_lyrics_show_instrumental_title">Mostrar instrumental</string>
   <string name="morphe_music_lyrics_show_instrumental_summary">Mostra \"Instrumental\" a la pàgina de lets per a les pistes instrumentals en lloc de les lets</string>
   <string name="morphe_music_lyrics_transcribe_working">Transcribent</string>
@@ -1332,14 +1334,6 @@ Les lletres provenen de serveis de tercers que no estan afiliats, patrocinats ni
   <string name="morphe_music_crossfade_pause_fade_duration_title">Durada de l\'esvaniment en pausa i represa</string>
   <string name="morphe_music_crossfade_resume_fade_title">Esvaniment d\'entrada en reprendre</string>
   <string name="morphe_music_crossfade_seek_duration_title">Durada del crossfade de recerca</string>
-  <string name="morphe_music_crossfade_setup_dialog_message">"El crossfade reprodueix dues cançons alhora, cosa que l'actual streaming no pot fer. Necessita que 'Simular fluxos de vídeo' estigui activat amb el client 'TV Simply'.
-
-Activar el crossfade canvia aquests ajusts per a tu. L'aplicació es reiniciarà quan surtis dels ajusts."</string>
-  <string name="morphe_music_crossfade_setup_dialog_confirm">Activa</string>
-  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\" s\'estarà desactivant</string>
-  <string name="morphe_music_crossfade_setup_dialog_title">Configura el crossfade</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">El crossfade requereix el patch \"Simular fluxos de vídeo\". Torneu a aplicar el patch a l\'aplicació incloent-lo</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Reprodueix a YouTube Music</string>
@@ -1746,7 +1740,9 @@ Espace d'emmagatzematge
   <string name="morphe_music_ask_music_replace_message">Substitueix %s per una altra cançó</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">Espectrograma</string>
-  <string name="morphe_music_spectrogram_summary">Afegeix un botó a la barra superior del reproductor que mostra un espectrograma en directe de la cançó</string>
+  <string name="morphe_music_spectrogram_summary">Afegeix Espectrograma al menú del reproductor, que mostra un espectrograma en directe de la cançó</string>
+  <string name="morphe_music_spectrogram_top_bar_button_title">Botó d\'espectrograma a la barra superior</string>
+  <string name="morphe_music_spectrogram_top_bar_button_summary">Mou l\'Espectrograma del menú del reproductor a la barra superior del reproductor</string>
   <string name="morphe_music_spectrogram_settings">Configuració</string>
   <string name="morphe_music_spectrogram_now">ara</string>
   <string name="morphe_music_spectrogram_waiting">Reprodueix una cançó per veure-la aquí</string>

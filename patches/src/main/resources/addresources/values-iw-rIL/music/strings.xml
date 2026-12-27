@@ -219,8 +219,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_screen_title">מעבר הדרגתי</string>
   <string name="morphe_music_crossfade_screen_summary">ערבבו בצורה חלקה רצועות זו בזו</string>
   <string name="morphe_music_crossfade_enabled_title">הפעלת מעבר הדרגתי</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">כדי להשתמש ב-crossfade, שנה את \'Default client\' של \'Spoof video streams\' ל-\'TV Simply\' או \'visionOS\'</string>
   <string name="morphe_music_crossfade_curve_title">עקומת דעיכה</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">עוצמה שווה</string>
   <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">השהייה עדינה</string>
@@ -243,9 +241,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_paused_toast">המעבר בין השירים הופסק עבור סשן זה</string>
   <string name="morphe_music_crossfade_resumed_toast">המעבר בין השירים התחדש</string>
   <string name="morphe_music_crossfade_video_mode_disabled_toast">מצב וידאו אינו זמין כאשר מעבר בין השירים מופעל</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_visionos_toast">Crossfade אינו עובד עם \'visionOS\'. שנה את \'Default client\' תחת \'Spoof video streams\' ל-\'TV Simply\'</string>
-  <string name="morphe_music_crossfade_spoof_client_toast">Crossfade אינו עובד עם לקוח זרם מזויף זה</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">קרוספייד כבוי בזמן שידור</string>
   <string name="morphe_music_crossfade_about_how_title">איך זה עובד</string>
   <string name="morphe_music_crossfade_about_how_summary">"מעבר הדרגתי מחפיף את סוף השיר עם תחילתו של השיר הבא, תוך שימוש במשך ובמסלול שהגדרת
@@ -1061,10 +1056,13 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">קריוקי</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">מדגיש רק את המילה הפעילה ומעמעם שוב מילים קודמות</string>
   <string name="morphe_music_lyrics_scroll_animation_title">אנימציית גלילה</string>
-  <string name="morphe_music_lyrics_scroll_animation_summary">קפיץ מזיז כל שורה מעט אחרי השורה שמעליה. רגוע איטי יותר ושומר על גודל מלא לשורות לא פעילות. פשוט חוסך סוללה במכשירים איטיים יותר</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">פשוט</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">קפיץ</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">רגוע</string>
+  <string name="morphe_music_lyrics_scroll_animation_style_label">סגנון אנימציה</string>
+  <string name="morphe_music_lyrics_scroll_animation_simple_desc">מזיז את כל השורות יחד בגלילה ישירה, וחוסך בסוללה במכשירים איטיים יותר</string>
+  <string name="morphe_music_lyrics_scroll_animation_spring_desc">מזיז כל שורה מעט אחרי השורה שמעליה, בעקומת קפיץ חלקה</string>
+  <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">גוללת לאט יותר עם גל עדין ומשאירה שורות לא פעילות בגודל מלא</string>
   <string name="morphe_music_lyrics_blur_inactive_title">טשטוש שורות לא פעילות</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">מטשטש בעדינות כל שורה שאינה מושרת כעת, יותר ככל שהיא רחוקה יותר (אנדרואיד 12 ומעלה). לפני אנדרואיד 12, שורות לא פעילות נשארות חדות</string>
   <string name="morphe_music_lyrics_gap_dots_title">הצג נקודות הפסקה אינסטרומנטלית.</string>
@@ -1075,6 +1073,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_line_scale_summary">מקטין מעט כל קו שאינו נשר כרגע, בנוסף לעמעומו</string>
   <string name="morphe_music_lyrics_split_background_title">הצג שירה ברקע בנפרד</string>
   <string name="morphe_music_lyrics_split_background_summary">מפריד בין שירת רקע והרמוניה לקו הראשי. מעביר שירת רקע הכתובה בסוגריים, כמו \"(Oh) אני רוצה אותך\", מחוץ לשורת השיר לשורה עמומה משלה</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_title">שמירת סוגריים על קולות רקע</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_summary">שומר על סוגריים כמו \"(Oh)\" סביב קולות רקע, כולל התרגומים וההגייה הלטינית שלהם</string>
   <string name="morphe_music_lyrics_hidden_lines_title">הסתרת שורות מילים</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_none">כבוי</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_played">שורות שהושמעו</string>
@@ -1100,14 +1100,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_appearance_separate_title">הפרדה בין פאנל למסך מלא</string>
   <string name="morphe_music_lyrics_bg_separate_summary">השתמש בסגנונות רקע שונים עבור פאנל מילות השיר ועבור מסך מלא</string>
   <string name="morphe_music_lyrics_text_color_separate_summary">השתמש בגודל טקסט ובצבע שונים עבור פאנל המילים ומסך מלא</string>
-  <string name="morphe_music_lyrics_surface_panel">פאנל</string>
   <string name="morphe_music_lyrics_surface_fullscreen">מסך מלא</string>
-  <string name="morphe_music_lyrics_surface_pair_summary">פאנל: %1$s · מסך מלא: %2$s</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both_short">שניהם</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">דינמי (מונפש)</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_static">דינמי (סטטי)</string>
-  <string name="morphe_music_lyrics_panel_bg_off">כבוי (ברירת מחדל של האפליקציה)</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both">מסך מלא &amp; פאנל</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">צבע טקסט</string>
   <string name="morphe_music_lyrics_text_color_auto">צבע אלבום</string>
   <string name="morphe_music_lyrics_text_color_preset_1">ענבר</string>
@@ -1117,6 +1110,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_text_color_preset_5">לבנדר</string>
   <string name="morphe_music_lyrics_text_color_preset_6">לבן חם</string>
   <string name="morphe_music_lyrics_text_color_preset_7">שחור</string>
+  <string name="morphe_music_lyrics_bg_color_preset_1">סגול כהה</string>
+  <string name="morphe_music_lyrics_bg_color_preset_2">בורדו</string>
+  <string name="morphe_music_lyrics_bg_color_preset_3">טורקיז כהה</string>
+  <string name="morphe_music_lyrics_bg_color_preset_6">לבן</string>
   <string name="morphe_music_lyrics_duet_palette">עריכת צבעי דואט</string>
   <string name="morphe_music_lyrics_duet_palette_flash">הבחנה בין גווני קול</string>
   <string name="morphe_music_lyrics_duet_colors_title">צבעי שירה לדואט</string>
@@ -1238,7 +1235,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">החל יישור</string>
   <string name="morphe_music_lyrics_transcribe_prompt">בקשת תמלול QuickLRC</string>
   <string name="morphe_music_lyrics_none_available">אין מילים זמינות</string>
+  <string name="morphe_music_lyrics_none_available_subtitle">לחיצה ארוכה על רענון למטה כדי לחפש או לייבא מילות שיר</string>
   <string name="morphe_music_lyrics_instrumental">אינסטרומנטלי</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_1">תנו לזה לזרום ותיהנו מהמוזיקה</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_2">אין כאן שירה, רק המוזיקה</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_3">שבו בנוחות ותנו למנגינה לנגן</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_4">מוזיקה טהורה, בלי צורך במילים</string>
   <string name="morphe_music_lyrics_show_instrumental_title">הצג אינסטרומנטלי</string>
   <string name="morphe_music_lyrics_show_instrumental_summary">מציג \"אינסטרומנטלי\" בדף המילים עבור רצועות אינסטרומנטליות במקום מילים</string>
   <string name="morphe_music_lyrics_transcribe_working">מתמלל</string>
@@ -1332,14 +1334,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_pause_fade_duration_title">משך הגברה הדרגתית בהשהיה ובחידוש פעולה</string>
   <string name="morphe_music_crossfade_resume_fade_title">הגברת עוצמה הדרגתית בחידוש הפעלה</string>
   <string name="morphe_music_crossfade_seek_duration_title">משך ה-Crossfade בעת דילוג</string>
-  <string name="morphe_music_crossfade_setup_dialog_message">"מעבר הדרגתי מנגן שני שירים בו-זמנית, דבר שהזרמה הנוכחית אינה מסוגלת לעשות. הוא דורש ש'זייף נהלי וידאו' יהיה מופעל עם הלקוח 'TV Simply'.
-
-הפעלת מעבר הדרגתי תשנה הגדרות אלו עבורך. האפליקציה תופעל מחדש כאשר תעזוב את ההגדרות."</string>
-  <string name="morphe_music_crossfade_setup_dialog_confirm">הפעל</string>
-  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\" יבטל</string>
-  <string name="morphe_music_crossfade_setup_dialog_title">הגדר מעבר הדרגתי</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade דורש את הפאץ\' \'Spoof video streams\'. פתח את האפליקציה שוב עם הפאץ\' כלול</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">נגן ב-YouTube Music</string>
@@ -1746,7 +1740,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_ask_music_replace_message">החלף את %s בשיר אחר</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">ספקטרוגרמה</string>
-  <string name="morphe_music_spectrogram_summary">מוסיף לחצן לסרגל העליון של הנגן שמציג ספקטרוגרמה חיה של השיר</string>
+  <string name="morphe_music_spectrogram_summary">מוסיף ספקטרוגרמה לתפריט הנגן, שמציגה ספקטרוגרמה חיה של השיר</string>
+  <string name="morphe_music_spectrogram_top_bar_button_title">לחצן ספקטרוגרמה בסרגל העליון</string>
+  <string name="morphe_music_spectrogram_top_bar_button_summary">מעביר את הספקטרוגרמה מתפריט הנגן לסרגל העליון של הנגן</string>
   <string name="morphe_music_spectrogram_settings">הגדרות</string>
   <string name="morphe_music_spectrogram_now">עכשיו</string>
   <string name="morphe_music_spectrogram_waiting">הפעל שיר כדי לראות אותו כאן</string>

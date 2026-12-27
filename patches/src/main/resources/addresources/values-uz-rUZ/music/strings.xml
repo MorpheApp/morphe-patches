@@ -219,8 +219,6 @@ Eksport papkasi: %s"</string>
   <string name="morphe_music_crossfade_screen_title">Krosfeyd</string>
   <string name="morphe_music_crossfade_screen_summary">Treklarni bir-biriga silliq ulash</string>
   <string name="morphe_music_crossfade_enabled_title">Silliq ulashni yoqish</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">Crossfade-dan foydalanish uchun \"Spoof video streams\" bo\"ydagi \"Default client\"ni \"TV Simply\" yoki \"visionOS\"ga o\"zgartiring</string>
   <string name="morphe_music_crossfade_curve_title">Ovozning so‘nish chizig‘i</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">Teng quvvat</string>
   <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">Yumshoq ushlab turish</string>
@@ -243,9 +241,6 @@ Eksport papkasi: %s"</string>
   <string name="morphe_music_crossfade_paused_toast">Krosfeyd ushbu seans davomida pauza qilindi</string>
   <string name="morphe_music_crossfade_resumed_toast">Krosfeyd tiklandi</string>
   <string name="morphe_music_crossfade_video_mode_disabled_toast">Krosfeyd yoqilganda video rejimidan foydalanib bo‘lmaydi</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_visionos_toast">Crossfade \'visionOS\' bilan ishlamaydi. \'Spoof video streams\' bo\'limidagi \'Default client\'ni \'TV Simply\'ga o\'zgartiring</string>
-  <string name="morphe_music_crossfade_spoof_client_toast">Crossfade ushbu spoof oqim mijozi bilan ishlamaydi</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">Translyatsiya paytida Crossfade o\'chirilgan</string>
   <string name="morphe_music_crossfade_about_how_title">Qanday ishlaydi</string>
   <string name="morphe_music_crossfade_about_how_summary">"Krosfeyd bir qo‘shiqning oxirini keyingi qo‘shiqning boshlanishi bilan ustma-ust qo‘yadi va siz tanlagan davomiylik hamda egri chiziqdan foydalanadi
@@ -1061,10 +1056,13 @@ Talab qilinadigan cookie-lar: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Sec
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Faqat faol so\'zni ajratib ko\'rsatadi va oldingi so\'zlarni qayta xiralashtiradi</string>
   <string name="morphe_music_lyrics_scroll_animation_title">Aylantirish animatsiyasi</string>
-  <string name="morphe_music_lyrics_scroll_animation_summary">Spring har bir qatorni yuqoridagisidan biroz keyin siljitadi. Relaxed sekinroq bo\'ladi va faol bo\'lmagan qatorlarni to\'liq o\'lchamda saqlaydi. Simple sekinroq qurilmalarda batareyani tejaydi</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">Oddiy</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Prujinali</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Yengil</string>
+  <string name="morphe_music_lyrics_scroll_animation_style_label">Animatsiya uslubi</string>
+  <string name="morphe_music_lyrics_scroll_animation_simple_desc">Barcha qatorlarni to‘g‘ridan-to‘g‘ri siljitadi, sekinroq qurilmalarda batareya quvvatini tejaydi</string>
+  <string name="morphe_music_lyrics_scroll_animation_spring_desc">Har bir qatorni o‘zidan oldingi qatordan biroz keyin, silliq prujinali egri chiziq bo‘ylab siljitadi</string>
+  <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Yumshoq to‘lqin bilan sekinroq siljiydi va faol bo‘lmagan qatorlarni to‘liq o‘lchamda saqlaydi</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Faol bo\'lmagan qatorlarni xiralashtirish</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">Hozirda aytilmayotgan har bir qatorni yumshoq tarzda xiralashtiradi, uzoqlashgan sayin xiralik ortadi (Android 12 va undan keyingi versiyalar). Android 12 gacha bo\'lgan versiyalarda faol bo\'lmagan qatorlar tiniq qoladi</string>
   <string name="morphe_music_lyrics_gap_dots_title">Instrumental tanaffus nuqtalarini ko\'rsatish</string>
@@ -1075,6 +1073,8 @@ Talab qilinadigan cookie-lar: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Sec
   <string name="morphe_music_lyrics_line_scale_summary">Hozirda aytilmayotgan har bir qatorni xiralashtirish bilan birga biroz kichikroq qilib chizadi</string>
   <string name="morphe_music_lyrics_split_background_title">Fon vokallarini alohida ko\'rsatish</string>
   <string name="morphe_music_lyrics_split_background_summary">Fon vokallari va garmoniyani asosiy qatordan ajratadi. Qavslarda yozilgan fon vokalini, masalan, \"(Oh) I want you\", aytilayotgan qatordan chiqarib, alohida xiraroq qatorga ko\'chiradi</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_title">Fon ovozlaridagi qavslarni saqlash</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_summary">Fon ovozlari atrofidagi \"(Oh)\" kabi qavslarni, ularning tarjimalari va transliteratsiyasi bilan birga saqlaydi</string>
   <string name="morphe_music_lyrics_hidden_lines_title">Qo\'shiq matni qatorlarini yashirish</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_none">O\'chirilgan</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_played">Ijro etilgan qatorlar</string>
@@ -1100,14 +1100,7 @@ Talab qilinadigan cookie-lar: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Sec
   <string name="morphe_music_lyrics_appearance_separate_title">Panel va to\'liq ekranni ajratish</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Matnlar paneli va to\'liq ekran uchun turli orqa fon uslublaridan foydalaning</string>
   <string name="morphe_music_lyrics_text_color_separate_summary">Lirika paneli va to\'liq ekran uchun matnning turli o\'lchami va rangidan foydalanish</string>
-  <string name="morphe_music_lyrics_surface_panel">Panel</string>
   <string name="morphe_music_lyrics_surface_fullscreen">To\'liq ekran</string>
-  <string name="morphe_music_lyrics_surface_pair_summary">Panel: %1$s · To\'liq ekran: %2$s</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both_short">Ikkalasi</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Dinamik (Animatsiyali)</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dinamik (Statik)</string>
-  <string name="morphe_music_lyrics_panel_bg_off">O\"chirilgan (Ilova standarti)</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both">To\"liq ekran &amp; panel</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Matn rangi</string>
   <string name="morphe_music_lyrics_text_color_auto">Albom rangi</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Sariq</string>
@@ -1117,6 +1110,10 @@ Talab qilinadigan cookie-lar: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Sec
   <string name="morphe_music_lyrics_text_color_preset_5">Lavanda rang</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Iliq oq</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Qora</string>
+  <string name="morphe_music_lyrics_bg_color_preset_1">To‘q binafsha</string>
+  <string name="morphe_music_lyrics_bg_color_preset_2">Bordo</string>
+  <string name="morphe_music_lyrics_bg_color_preset_3">To‘q moviy-yashil</string>
+  <string name="morphe_music_lyrics_bg_color_preset_6">Oq</string>
   <string name="morphe_music_lyrics_duet_palette">Duet ranglarini tahrirlash</string>
   <string name="morphe_music_lyrics_duet_palette_flash">Vokal ranglarini farqlash</string>
   <string name="morphe_music_lyrics_duet_colors_title">Duet vokal ranglari</string>
@@ -1238,7 +1235,12 @@ SponsorBlock segmentini yozish uchun pastga ikki marta bosing"</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Tekislikni qo\'llash</string>
   <string name="morphe_music_lyrics_transcribe_prompt">QuickLRC transkripsiyasini so\'rash</string>
   <string name="morphe_music_lyrics_none_available">Matnlar mavjud emas</string>
+  <string name="morphe_music_lyrics_none_available_subtitle">Qo‘shiq matnlarini qidirish yoki import qilish uchun pastdagi yangilash tugmasini uzoq bosing</string>
   <string name="morphe_music_lyrics_instrumental">Instrumental</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_1">Musiqadan zavqlaning va o‘zingizni oqimga qo‘yib bering</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_2">Bu yerda qo‘shiq aytilmaydi, faqat musiqa</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_3">Orqaga suyanib, kuyning ijro etilishiga quloq soling</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_4">Faqat sof musiqa, so‘zlar kerak emas</string>
   <string name="morphe_music_lyrics_show_instrumental_title">Instrumentalni ko\'rsatish</string>
   <string name="morphe_music_lyrics_show_instrumental_summary">Instrumental treklar uchun matnlar sahifasida matnlar o\'rniga \"Instrumental\" yozuvini ko\'rsatadi</string>
   <string name="morphe_music_lyrics_transcribe_working">Transkripsiya qilinmoqda</string>
@@ -1332,14 +1334,6 @@ Matnlar Morphe bilan bog'liq bo'lmagan, u tomonidan homiylik qilinmagan yoki tas
   <string name="morphe_music_crossfade_pause_fade_duration_title">To\'xtatish va tiklash effektining davomiyligi</string>
   <string name="morphe_music_crossfade_resume_fade_title">Tiklanganda ovozni ko\'tarish</string>
   <string name="morphe_music_crossfade_seek_duration_title">Qidiruv krosfeyd davomiyligi</string>
-  <string name="morphe_music_crossfade_setup_dialog_message">"Silliq ulash ikki qo'shiqni bir vaqtda ijro etadi, hozirgi striming buni qila olmaydi. Buning uchun 'Spoof video streams' funksiyasi 'TV Simply' mijozi bilan yoqilgan bo'lishi kerak.
-
-Silliq ulashni yoqish ushbu sozlamalarni siz uchun o'zgartiradi. Sozlamalardan chiqqaningizda ilova qayta ishga tushadi."</string>
-  <string name="morphe_music_crossfade_setup_dialog_confirm">Yoqish</string>
-  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\" o\"chiriladi</string>
-  <string name="morphe_music_crossfade_setup_dialog_title">Silliq ulashni sozlash</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade uchun \"Spoof video streams\" patchi kerak. Ilovani ushbu patch bilan qayta patchlang</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">YouTube Musicавикланда иккилинг</string>
@@ -1746,7 +1740,9 @@ Xotira
   <string name="morphe_music_ask_music_replace_message">%s qo\"shig\"ini boshqa qo\"shiq bilan almashtirish</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">Spektrogramma</string>
-  <string name="morphe_music_spectrogram_summary">Pleerning yuqori panelига qo\'shiqning jonli spektrogrammasini ko\'rsatuvchi tugma qo\'shadi</string>
+  <string name="morphe_music_spectrogram_summary">Pleyer menyusiga qo‘shiqning jonli spektrogrammasini ko‘rsatadigan Spektrogrammani qo‘shadi</string>
+  <string name="morphe_music_spectrogram_top_bar_button_title">Yuqori paneldagi spektrogramma tugmasi</string>
+  <string name="morphe_music_spectrogram_top_bar_button_summary">Spektrogrammani pleyer menyusidan pleyerning yuqori paneliga ko‘chiradi</string>
   <string name="morphe_music_spectrogram_settings">Sozlamalar</string>
   <string name="morphe_music_spectrogram_now">hozir</string>
   <string name="morphe_music_spectrogram_waiting">Bu yerda ko\'rish uchun qo\'shiqni ijro eting</string>

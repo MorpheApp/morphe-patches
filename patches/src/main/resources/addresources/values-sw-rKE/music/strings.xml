@@ -219,8 +219,6 @@ Folda ya usadirishaji: %s"</string>
   <string name="morphe_music_crossfade_screen_title">Crossfade</string>
   <string name="morphe_music_crossfade_screen_summary">Unganisha nyimbo kwa ulaini moja baada ya nyingine</string>
   <string name="morphe_music_crossfade_enabled_title">Washa crossfade</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">Ili kutumia crossfade, badilisha \'Spoof video streams\' \'Default client\' kuwa \'TV Simply\' au \'visionOS\'</string>
   <string name="morphe_music_crossfade_curve_title">Mstari wa kufifia</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">Nguvu sawa</string>
   <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">Shikilia kidogo</string>
@@ -243,9 +241,6 @@ Folda ya usadirishaji: %s"</string>
   <string name="morphe_music_crossfade_paused_toast">Crossfade imesitishwa kwa kipindi hiki</string>
   <string name="morphe_music_crossfade_resumed_toast">Crossfade imeendelea</string>
   <string name="morphe_music_crossfade_video_mode_disabled_toast">Hali ya video haipatikani wakati crossfade imewashwa</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_visionos_toast">Crossfade haifanyi kazi na \'visionOS\'. Badilisha \'Default client\' ya \'Spoof video streams\' kuwa \'TV Simply\'</string>
-  <string name="morphe_music_crossfade_spoof_client_toast">Crossfade haifanyi kazi na spoof stream client hii</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">Crossfade imezimwa wakati wa kutuma</string>
   <string name="morphe_music_crossfade_about_how_title">Inavyofanya kazi</string>
   <string name="morphe_music_crossfade_about_how_summary">"Crossfade huingiliana mwisho wa wimbo mmoja na mwanzo wa unaofuata, ikitumia muda na mteremko wako
@@ -1061,10 +1056,13 @@ Kuki zinazohitajika: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Huangazia neno linalotumika tu na kufifisha maneno ya awali tena</string>
   <string name="morphe_music_lyrics_scroll_animation_title">Uhuishaji wa kusogeza</string>
-  <string name="morphe_music_lyrics_scroll_animation_summary">Spring husogeza kila mstari kidogo baada ya ule ulio juu yake. Relaxed ni polepole zaidi na huweka mistari isiyo hai katika ukubwa kamili. Simple huokoa betri kwenye vifaa vya polepole</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">Rahisi</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Spring</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Tulivu</string>
+  <string name="morphe_music_lyrics_scroll_animation_style_label">Mtindo wa uhuishaji</string>
+  <string name="morphe_music_lyrics_scroll_animation_simple_desc">Husogeza mistari yote pamoja kwa kusogeza moja kwa moja, na kuokoa betri kwenye vifaa vya polepole</string>
+  <string name="morphe_music_lyrics_scroll_animation_spring_desc">Husogeza kila mstari kidogo baada ya mstari ulio juu yake kwa mkunjo laini wa chemchemi</string>
+  <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Husogeza polepole zaidi kwa mawimbi laini na huweka mistari isiyo hai katika ukubwa kamili</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Futa mistari isiyotumika</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">Inafuta kwa upole kila mstari ambao hauimbwi kwa sasa, zaidi kadiri unavyokuwa mbali (Android 12 na baada ya hapo). Kabla ya Android 12, mistari isiyotumika inabaki kuwa wazi</string>
   <string name="morphe_music_lyrics_gap_dots_title">Onyesha nukta za mapumziko ya ala</string>
@@ -1075,6 +1073,8 @@ Kuki zinazohitajika: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_line_scale_summary">Huchora kila mstari ambao kwa sasa hauimbwi ukiwa mdogo kidogo, pamoja na kuufifisha</string>
   <string name="morphe_music_lyrics_split_background_title">Onyesha sauti za nyuma kando</string>
   <string name="morphe_music_lyrics_split_background_summary">Hutenganisha sauti za nyuma na mawiano kutoka kwa mstari mkuu. Huhamisha sauti ya nyuma iliyoandikwa kwenye mabano, kama vile \"(Oh) I want you\", kutoka kwenye mstari unaoimbwa kwenda kwenye mstari wake mfifio</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_title">Weka mabano kwenye sauti za usuli</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_summary">Huweka mabano kama \"(Oh)\" kuzunguka sauti za usuli, pamoja na tafsiri zake na romanization</string>
   <string name="morphe_music_lyrics_hidden_lines_title">Ficha mistari ya maneno ya wimbo</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_none">Imezimwa</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_played">Mistari iliyochezwa</string>
@@ -1100,14 +1100,7 @@ Kuki zinazohitajika: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_appearance_separate_title">Tenganisha paneli na kioo chote</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Tumia mitindo tofauti ya kioo cha nyuma kwa paneli ya mashairi na kioo chote</string>
   <string name="morphe_music_lyrics_text_color_separate_summary">Tumia ukubwa na rangi tofauti ya maandishi kwa paneli ya mashairi na skrini kamili</string>
-  <string name="morphe_music_lyrics_surface_panel">Paneli</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Kioo chote</string>
-  <string name="morphe_music_lyrics_surface_pair_summary">Paneli: %1$s · Kioo chote: %2$s</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both_short">Zote mbili</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Kitenzi (Inayocheza)</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Kitenzi (Tuli)</string>
-  <string name="morphe_music_lyrics_panel_bg_off">Zimwa (Chaguo la app)</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both">Kioo chote &amp; jopo</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Rangi ya maandishi</string>
   <string name="morphe_music_lyrics_text_color_auto">Rangi ya albamu</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Amber</string>
@@ -1117,6 +1110,10 @@ Kuki zinazohitajika: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_text_color_preset_5">Lavender</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Nyeupe ya joto</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Nyeusi</string>
+  <string name="morphe_music_lyrics_bg_color_preset_1">Zambarau iliyokolea</string>
+  <string name="morphe_music_lyrics_bg_color_preset_2">Burgundy</string>
+  <string name="morphe_music_lyrics_bg_color_preset_3">Buluu-kijani iliyokolea</string>
+  <string name="morphe_music_lyrics_bg_color_preset_6">Nyeupe</string>
   <string name="morphe_music_lyrics_duet_palette">Hariri rangi za dueti</string>
   <string name="morphe_music_lyrics_duet_palette_flash">Tofautisha rangi za sauti</string>
   <string name="morphe_music_lyrics_duet_colors_title">Rangi za sauti za waimbaji wa dueti</string>
@@ -1238,7 +1235,12 @@ Gusa hapa chini mara mbili ili kurekodi sehemu ya SponsorBlock"</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Tumia mpangilio</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Omba unukuzi wa QuickLRC</string>
   <string name="morphe_music_lyrics_none_available">Hakuna mashairi yanayopatikana</string>
+  <string name="morphe_music_lyrics_none_available_subtitle">Bonyeza kwa muda mrefu kitufe cha kuonyesha upya hapa chini ili kutafuta au kuingiza mashairi</string>
   <string name="morphe_music_lyrics_instrumental">Ala pekee</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_1">Acha muziki utiririke na ufurahie</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_2">Hakuna sauti hapa, ni muziki tu</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_3">Keti kwa utulivu na acha wimbo uchezwe</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_4">Muziki safi, hakuna maneno yanayohitajika</string>
   <string name="morphe_music_lyrics_show_instrumental_title">Onyesha Ala za Muziki</string>
   <string name="morphe_music_lyrics_show_instrumental_summary">Huonyesha \"Ala za Muziki\" kwenye ukurasa wa mashairi kwa nyimbo za ala badala ya mashairi</string>
   <string name="morphe_music_lyrics_transcribe_working">Inafanya unukuzi</string>
@@ -1332,14 +1334,6 @@ Mashairi yanatoka kwa huduma za upande wa tatu ambazo hazihusiani, hazifadhiliwi
   <string name="morphe_music_crossfade_pause_fade_duration_title">Muda wa kupunguza na kuongeza sauti wakati wa kusitisha na kuendelea</string>
   <string name="morphe_music_crossfade_resume_fade_title">Ongeza sauti polepole wakati wa kuendelea</string>
   <string name="morphe_music_crossfade_seek_duration_title">Muda wa crossfade wa kutafuta</string>
-  <string name="morphe_music_crossfade_setup_dialog_message">"Crossfade inacheza nyimbo mbili kwa wakati mmoja, jambo ambalo utiririshaji wa sasa hauwezi kufanya. Inahitaji 'Spoof video streams' iwashwe kwa kutumia klijenti ya 'TV Simply'.
-
-Kuwasha crossfade hubadilisha mipangilio hii kwa ajili yako. Programu inaanza upya unaponda mipangilio."</string>
-  <string name="morphe_music_crossfade_setup_dialog_confirm">Washa</string>
-  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_music_crossfade_setup_dialog_microg">\'Morphe MicroG stream spoofing\' itazimwa</string>
-  <string name="morphe_music_crossfade_setup_dialog_title">Sanidi crossfade</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade inahitaji patch ya \'Spoof video streams\'. Patch programu tena ikiwa imejumuishwa</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Cheza kwenye YouTube Music</string>
@@ -1746,7 +1740,9 @@ Hifadhi
   <string name="morphe_music_ask_music_replace_message">Badilisha %s na wimbo mwingine</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">Spektrogramu</string>
-  <string name="morphe_music_spectrogram_summary">Huongeza kitufe kwenye upau wa juu wa kicheza kinachoonyesha spektrogramu ya moja kwa moja ya wimbo</string>
+  <string name="morphe_music_spectrogram_summary">Huongeza Spectrogram kwenye menyu ya kicheza, inayoonyesha spectrogram hai ya wimbo</string>
+  <string name="morphe_music_spectrogram_top_bar_button_title">Kitufe cha Spectrogram kwenye upau wa juu</string>
+  <string name="morphe_music_spectrogram_top_bar_button_summary">Husogeza Spectrogram kutoka menyu ya kicheza hadi upau wa juu wa kicheza</string>
   <string name="morphe_music_spectrogram_settings">Mipangilio</string>
   <string name="morphe_music_spectrogram_now">sasa</string>
   <string name="morphe_music_spectrogram_waiting">Cheza wimbo ili kuuona hapa</string>

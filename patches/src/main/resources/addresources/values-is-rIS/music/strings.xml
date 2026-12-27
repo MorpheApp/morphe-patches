@@ -219,8 +219,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_screen_title">Krossfade</string>
   <string name="morphe_music_crossfade_screen_summary">Blanda lagum saman á sléttan hátt</string>
   <string name="morphe_music_crossfade_enabled_title">Virkja crossfade</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">Til að nota crossfade, breyttu \'Default client\' fyrir \'Spoof video streams\' í \'TV Simply\' eða \'visionOS\'</string>
   <string name="morphe_music_crossfade_curve_title">Ferill deyfingar</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">Jafnt afl</string>
   <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">Lúmskt hald</string>
@@ -243,9 +241,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_paused_toast">Crossfade hefur verið gert hlé á fyrir þessa lotu</string>
   <string name="morphe_music_crossfade_resumed_toast">Crossfade hefur verið virkjað aftur</string>
   <string name="morphe_music_crossfade_video_mode_disabled_toast">Myndbandsstilling er ekki í boði þegar crossfade er virkt</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_visionos_toast">Crossfade virkar ekki með \'visionOS\'. Breyttu \'Default client\' fyrir \'Spoof video streams\' í \'TV Simply\'</string>
-  <string name="morphe_music_crossfade_spoof_client_toast">Crossfade virkar ekki með þessum spoof-straumsklient</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">Crossfade er óvirkt meðan streymt er</string>
   <string name="morphe_music_crossfade_about_how_title">Hvernig það virkar</string>
   <string name="morphe_music_crossfade_about_how_summary">"Crossfadeaðstæður overlapa endingu eins lags við upphaf næsta, með því að nota þinn tíma og ljósboga
@@ -1061,10 +1056,13 @@ Nauðsynlegar vafrakökur: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Hápunktur aðeins á virku orði og dimmar fyrri orð aftur</string>
   <string name="morphe_music_lyrics_scroll_animation_title">Hreyfing flettingar</string>
-  <string name="morphe_music_lyrics_scroll_animation_summary">Spring færir hverja línu aðeins á eftir línunni fyrir ofan hana. Slakað er hægara og heldur óvirkum línum í fullri stærð. Einfalt sparar rafhlöðu á hægari tækjum</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">Einfalt</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Spring</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Slakað</string>
+  <string name="morphe_music_lyrics_scroll_animation_style_label">Hreyfistíll</string>
+  <string name="morphe_music_lyrics_scroll_animation_simple_desc">Færir allar línur saman í einni beinni skrun, sem sparar rafhlöðu í hægvirkari tækjum</string>
+  <string name="morphe_music_lyrics_scroll_animation_spring_desc">Færir hverja línu aðeins á eftir þeirri fyrir ofan með mjúkri gormakúrfu</string>
+  <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Skrunar hægar með mjúkri bylgju og heldur óvirkum línum í fullri stærð</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Óskýrð óvirkar línur</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">Óskýrir létt hverja línu sem er ekki sungin í augnablikinu, og meira því fjarlegri (Android 12 og seinna). Fyrir Android 12 halda óvirkar línur sér skýrar</string>
   <string name="morphe_music_lyrics_gap_dots_title">Sýna punktana fyrir tækjahluta</string>
@@ -1075,6 +1073,8 @@ Nauðsynlegar vafrakökur: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_line_scale_summary">Teiknar hverja línu sem ekki er sungin núna smávegis minni, auk þess sem hún er dekkri</string>
   <string name="morphe_music_lyrics_split_background_title">Sýna bakraddir sérstaklega</string>
   <string name="morphe_music_lyrics_split_background_summary">Aðskilur bakraddir og harmóníu frá aðalröddinni. Færir bakrödd sem skrifuð er innan sviga, eins og \"(Oh) I want you\", úr sönglínunni yfir í sína eigin dekkri línu</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_title">Halda svigum á bakgrunnsröddum</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_summary">Heldur svigum eins og \"(Oh)\" utan um bakgrunnsraddir, þar á meðal þýðingar þeirra og umritun</string>
   <string name="morphe_music_lyrics_hidden_lines_title">Fela línur texta</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_none">Slökkt</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_played">Spilaðar línur</string>
@@ -1100,14 +1100,7 @@ Nauðsynlegar vafrakökur: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_appearance_separate_title">Aðskildur pallur og fullskjár</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Nota mismunandi bakgrunnsstíla fyrir lagatextapall og fullskjá</string>
   <string name="morphe_music_lyrics_text_color_separate_summary">Notaðu mismunandi textastærð og lit fyrir lagatextapanninn og fullskjá</string>
-  <string name="morphe_music_lyrics_surface_panel">Pallur</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Fullskjár</string>
-  <string name="morphe_music_lyrics_surface_pair_summary">Rakki: %1$s · Fullskjár: %2$s</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both_short">Bæði</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Dýnamísk (Lífsleg)</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dýnamísk (Kyrrstæð)</string>
-  <string name="morphe_music_lyrics_panel_bg_off">Slökkt ( álfrásetning apps)</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both">Fullskjár &amp; rakki</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Textalit</string>
   <string name="morphe_music_lyrics_text_color_auto">Albumlitun</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Rabarberugul</string>
@@ -1117,6 +1110,10 @@ Nauðsynlegar vafrakökur: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_text_color_preset_5">Lila</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Hitaður hvítur</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Svartur</string>
+  <string name="morphe_music_lyrics_bg_color_preset_1">Dökkfjólublátt</string>
+  <string name="morphe_music_lyrics_bg_color_preset_2">Vínrautt</string>
+  <string name="morphe_music_lyrics_bg_color_preset_3">Dökkblágrænt</string>
+  <string name="morphe_music_lyrics_bg_color_preset_6">Hvítt</string>
   <string name="morphe_music_lyrics_duet_palette">Breyta litum duetta</string>
   <string name="morphe_music_lyrics_duet_palette_flash">Greina raddir</string>
   <string name="morphe_music_lyrics_duet_colors_title">Litur radda í dg. söng</string>
@@ -1238,7 +1235,12 @@ Tappaðu tvífallt hér að neðan til að skrá SponsorBlock hluta"</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Beita jöfnun</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Biðja QuickLRC um umritun</string>
   <string name="morphe_music_lyrics_none_available">Enginn texti tiltækur</string>
+  <string name="morphe_music_lyrics_none_available_subtitle">Ýttu lengi á endurnýjun hér að neðan til að leita að eða flytja inn texta</string>
   <string name="morphe_music_lyrics_instrumental">Hljóðlagaverk</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_1">Leyfðu tónlistinni að streyma og njóttu hennar</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_2">Engir söngvar hér, bara tónlistin</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_3">Hallaðu þér aftur og leyfðu laglínunni að hljóma</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_4">Hrein tónlist, engin orð þörf</string>
   <string name="morphe_music_lyrics_show_instrumental_title">Sýna hljóðlög</string>
   <string name="morphe_music_lyrics_show_instrumental_summary">Sýnir \"Hljóðlag\" á textasíðunni fyrir tónlistalög án söngs í stað texta</string>
   <string name="morphe_music_lyrics_transcribe_working">Umrita</string>
@@ -1332,14 +1334,6 @@ Textar koma frá þjónustum þriðja aðila sem hvorki tengjast, eru styrktar n
   <string name="morphe_music_crossfade_pause_fade_duration_title">Tíminn fyrir hljóðbreytingu við stansstöð og endurspilun</string>
   <string name="morphe_music_crossfade_resume_fade_title">Hægt að hækka hljóð við endurspilun</string>
   <string name="morphe_music_crossfade_seek_duration_title">Tímalengd crossfade við spólun</string>
-  <string name="morphe_music_crossfade_setup_dialog_message">"Crossfade spilar tveimur lögum samtímis, sem núverandi streyming getur ekki. Það þarf að virkja 'Herma eftir myndstreymingu' með 'TV Simply' viðmótinu.
-
-Með því að virkja crossfade breytast þessar stillingar fyrir þig. Appið endurræsir sig þegar þú yfirgefir stillingarnar."</string>
-  <string name="morphe_music_crossfade_setup_dialog_confirm">Kveikja á</string>
-  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG straumsherming\" verður slökkuð</string>
-  <string name="morphe_music_crossfade_setup_dialog_title">Setja upp crossfade</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade þarf \"Spoof video streams\" patchið. Patchið appið aftur með því innifalið</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Spila á YouTube Music</string>
@@ -1746,7 +1740,9 @@ Geymsla
   <string name="morphe_music_ask_music_replace_message">Skiptu %s út fyrir annað lag</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">Litróf</string>
-  <string name="morphe_music_spectrogram_summary">Bætir hnappi í efri stiku spilarans sem sýnir litrófsmynd lagsins í rauntíma</string>
+  <string name="morphe_music_spectrogram_summary">Bætir litrófsriti við valmynd spilarans, sem sýnir lifandi litrófsrit lagsins</string>
+  <string name="morphe_music_spectrogram_top_bar_button_title">Litrófsrithnappur í efstu stiku</string>
+  <string name="morphe_music_spectrogram_top_bar_button_summary">Færir litrófsrit úr valmynd spilarans í efstu stiku spilarans</string>
   <string name="morphe_music_spectrogram_settings">Stillingar</string>
   <string name="morphe_music_spectrogram_now">núna</string>
   <string name="morphe_music_spectrogram_waiting">Spilaðu lag til að sjá það hér</string>

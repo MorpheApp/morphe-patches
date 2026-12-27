@@ -111,6 +111,8 @@ Second \"item\" text"</string>
   <string name="morphe_copy_comments_title">คัดลอกความคิดเห็น</string>
   <string name="morphe_copy_comments_summary">แตะค้างที่ความคิดเห็นเพื่อคัดลอก</string>
   <string name="morphe_copy_comments_success">คัดลอกความคิดเห็นไปยังคลิปบอร์ดแล้ว</string>
+  <string name="morphe_copy_post_text_title">คัดลอกข้อความโพสต์</string>
+  <string name="morphe_copy_post_text_summary">กดค้างที่โพสต์เพื่อคัดลอกข้อความทั้งหมด แทนการเลือกบางส่วน</string>
   <string name="morphe_copy_select_text_title">เลือกข้อความของคำอธิบายและโพสต์</string>
   <string name="morphe_copy_select_text_summary">แตะค้างที่คำอธิบายวิดีโอหรือโพสต์เพื่อเลือกและคัดลอกส่วนใดส่วนหนึ่ง</string>
   <string name="morphe_copy_select_text_copy_all">คัดลอกทั้งหมด</string>
@@ -289,6 +291,41 @@ Second \"item\" text"</string>
   <string name="morphe_keyboard_shortcuts_show_list_summary">แอปจะเปิดรายการทางลัดของตัวเองเมื่อกดปุ่ม Control เพียงปุ่มเดียว ปิดฟังก์ชันนี้เพื่อหยุดการทำงานดังกล่าว โดยปุ่ม Control จะยังคงใช้งานได้ในฐานะส่วนหนึ่งของทางลัด</string>
   <string name="morphe_keyboard_shortcuts_hide_controls_title">ซ่อนการควบคุมเครื่องเล่นไว้</string>
   <string name="morphe_keyboard_shortcuts_hide_controls_summary">หยุดการแสดงการควบคุมเครื่องเล่นเมื่อมีการใช้ทางลัดเพื่อหยุดชั่วคราวหรือเลื่อนหา เนื่องจากคุณเลือกใช้คีย์บอร์ดแทนการใช้ปุ่มกด</string>
+  <!-- interaction.livecalendar.liveStreamCalendarPatch -->
+  <string name="morphe_live_stream_calendar_title">เพิ่มสตรีมสดลงในปฏิทิน</string>
+  <!-- 'Notify me' should be translated using the same localized wording YouTube displays for the button of an upcoming live stream. -->
+  <string name="morphe_live_stream_calendar_summary">การแตะ \'แจ้งเตือนฉัน\' ที่สตรีมสดที่กำลังจะมาถึงจะเสนอให้เพิ่มลงในปฏิทินของคุณ และการปิดการเตือนจะเสนอให้ลบออก</string>
+  <string name="morphe_live_stream_calendar_access_allow">อนุญาต</string>
+  <string name="morphe_live_stream_calendar_access_first">อนุญาตการเข้าถึงปฏิทินก่อน</string>
+  <string name="morphe_live_stream_calendar_access_message">จากนั้นคุณเลือกปฏิทิน</string>
+  <string name="morphe_live_stream_calendar_access_settings">เปิดสิทธิ์ แล้วอนุญาตปฏิทิน</string>
+  <string name="morphe_live_stream_calendar_access_title">ต้องการสิทธิ์เข้าถึงปฏิทิน</string>
+  <string name="morphe_live_stream_calendar_add">เพิ่ม</string>
+  <string name="morphe_live_stream_calendar_add_duplicate">เพิ่มซ้ำ</string>
+  <string name="morphe_live_stream_calendar_add_title">เพิ่มลงในปฏิทิน</string>
+  <string name="morphe_live_stream_calendar_added">เพิ่มลงใน %s แล้ว</string>
+  <string name="morphe_live_stream_calendar_already_added">เพิ่มแล้ว</string>
+  <string name="morphe_live_stream_calendar_another_message">สตรีมนี้อยู่ใน %s แล้ว</string>
+  <string name="morphe_live_stream_calendar_another_title">เพิ่มลงในปฏิทินอื่นไหม</string>
+  <string name="morphe_live_stream_calendar_change">เปลี่ยน</string>
+  <string name="morphe_live_stream_calendar_choose_title">เลือกปฏิทิน</string>
+  <string name="morphe_live_stream_calendar_duplicate_message">หากเพิ่มสตรีมนี้อีกครั้ง จะสร้างกิจกรรมที่ซ้ำกัน</string>
+  <string name="morphe_live_stream_calendar_duplicate_title">อยู่ในปฏิทินนี้แล้ว</string>
+  <string name="morphe_live_stream_calendar_edited_message">กิจกรรมนี้ถูกแก้ไขหลังจากเพิ่มจาก YouTube ตรวจสอบว่าคุณยังต้องการอยู่หรือไม่</string>
+  <string name="morphe_live_stream_calendar_failed">ไม่สามารถเปลี่ยนปฏิทินได้</string>
+  <string name="morphe_live_stream_calendar_linked_message">กิจกรรมนี้เชื่อมโยงกับสตรีม แต่อาจเป็นกิจกรรมที่คุณสร้างขึ้นเอง ตรวจสอบก่อนลบ</string>
+  <string name="morphe_live_stream_calendar_no_calendar">ไม่พบปฏิทินที่จะเพิ่มได้</string>
+  <string name="morphe_live_stream_calendar_no_start_time">ไม่พบเวลาที่สตรีมจะเริ่ม</string>
+  <string name="morphe_live_stream_calendar_open_app">เปิดแอปปฏิทิน</string>
+  <string name="morphe_live_stream_calendar_original_time">เวลาเดิม</string>
+  <string name="morphe_live_stream_calendar_original_title">ชื่อเรื่องเดิม</string>
+  <string name="morphe_live_stream_calendar_remove">นำออก</string>
+  <string name="morphe_live_stream_calendar_remove_another_title">ลบอีกรายการด้วยไหม</string>
+  <string name="morphe_live_stream_calendar_remove_title">ลบออกจากปฏิทิน</string>
+  <string name="morphe_live_stream_calendar_remove_unsure_title">ลบกิจกรรมนี้ไหม</string>
+  <string name="morphe_live_stream_calendar_removed">ลบออกจากปฏิทินแล้ว</string>
+  <string name="morphe_live_stream_calendar_stream_time">เวลาสตรีม</string>
+  <string name="morphe_live_stream_calendar_stream_title">ชื่อสตรีม</string>
   <!-- interaction.loop.loopCountPatch -->
   <string name="morphe_loop_count_screen_title">จำนวนรอบการเล่นซ้ำ</string>
   <string name="morphe_loop_count_screen_summary">เลือกจำนวนครั้งที่วิดีโอจะเล่นซ้ำก่อนที่จะเปลี่ยนไปวิดีโอถัดไป</string>
@@ -459,7 +496,14 @@ Second \"item\" text"</string>
   <string name="morphe_save_to_playlist_search_hint">ค้นหาเพลย์ลิสต์</string>
   <!-- interaction.postimages.openPostImagesFullscreenPatch -->
   <string name="morphe_open_post_images_fullscreen_title">เปิดรูปภาพของโพสต์แบบเต็มจอ</string>
-  <string name="morphe_open_post_images_fullscreen_summary">การแตะที่รูปภาพของโพสต์จะเปิดรูปภาพนั้นแบบเต็มจอ แทนที่จะเปิดในฟีดของโพสต์</string>
+  <string name="morphe_open_post_images_fullscreen_summary">การแตะที่รูปภาพของโพสต์จะเปิดในโหมดเต็มจอ แทนที่จะเปิดฟีดโพสต์หรือชุมชน</string>
+  <string name="morphe_open_post_images_fullscreen_failed">ไม่สามารถโหลดรูปภาพได้</string>
+  <string name="morphe_show_full_feed_post_text_title">แสดงข้อความเต็มของโพสต์ในชั้นชุมชนบนฟีด</string>
+  <string name="morphe_show_full_feed_post_text_summary">ข้อความของโพสต์ในชั้นชุมชนบนฟีดจะไม่ถูกตัด</string>
+  <string name="morphe_expand_feed_post_text_title">ขยายข้อความของโพสต์ในชั้นชุมชน</string>
+  <string name="morphe_expand_feed_post_text_summary">การแตะข้อความที่ถูกตัดของโพสต์ในชั้นชุมชนจะขยายหรือยุบข้อความ แทนที่จะเปิดชุมชน</string>
+  <string name="morphe_disable_post_card_community_navigation_title">ปิดการแตะโพสต์ในชั้นชุมชน</string>
+  <string name="morphe_disable_post_card_community_navigation_summary">การแตะโพสต์ในชั้นชุมชนจะไม่เปิดชุมชน แตะชื่อของชั้นเพื่อเปิด</string>
   <!-- interaction.postimages.postImageDownloadPatch -->
   <string name="morphe_post_image_download_title">ดาวน์โหลดรูปภาพในโพสต์</string>
   <string name="morphe_post_image_download_summary">ปุ่มดาวน์โหลดจะแสดงขึ้นถัดจากปุ่มแชร์ของโพสต์ที่มีรูปภาพหรือ GIF และจะมีการเพิ่มรายการดาวน์โหลดลงในเมนูของโพสต์ดังกล่าว</string>
@@ -802,7 +846,7 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">แสดงพื้นหลังของปุ่มควบคุมที่อยู่ด้านหลังปุ่มที่ด้านบนของเครื่องเล่นด้วย เพื่อให้ปุ่มเหล่านั้นยังคงอ่านออกได้เมื่ออยู่บนวิดีโอที่มีความสว่าง</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">พื้นหลังส่วนควบคุมเครื่องเล่นแบบกระจก</string>
-  <string name="morphe_glass_player_control_buttons_summary">วาดพื้นหลังของปุ่มควบคุมผู้เล่น, เวลาของวิดีโอ, การดำเนินการด่วนแบบเต็มหน้าจอ, ปุ่มข้ามของ SponsorBlock และเลเยอร์ควบคุมการปัดเป็นแบบกระจกฝ้า ต้องใช้ Android 12 หรือเวอร์ชันที่ใหม่กว่า</string>
+  <string name="morphe_glass_player_control_buttons_summary">วาดพื้นหลังของปุ่มควบคุมเครื่องเล่น เวลาวิดีโอ ทางลัดการทำงานด่วนในโหมดเต็มจอ ปุ่มข้ามของ SponsorBlock การซ้อนทับควบคุมการปัด และแผนที่ความร้อนที่แสดงขณะเลื่อนหาตำแหน่ง ให้เป็นกระจกฝ้า ต้องใช้ Android 12 ขึ้นไป</string>
   <string name="morphe_glass_player_control_buttons_edge_title">ขอบปุ่มควบคุมเครื่องเล่นแบบ Glass</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">วาดขอบแสงรอบๆ ส่วน Glass ของปุ่มควบคุมเครื่องเล่น</string>
   <string name="morphe_glass_player_control_buttons_tint_title">สีแต้มส่วนควบคุมเครื่องเล่นแบบกระจก</string>
@@ -1354,6 +1398,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_account_menu_liked_videos_title">ซ่อน \'วิดีโอที่ชอบ\'</string>
   <string name="morphe_hide_account_menu_privacy_tos_footer_title">ซ่อนส่วนท้าย \'นโยบายความเป็นส่วนตัว\' \'ข้อกำหนดการให้บริการ\'</string>
   <string name="morphe_hide_account_menu_watch_later_title">ซ่อน \'ดูภายหลัง\'</string>
+  <string name="morphe_hide_account_menu_your_videos_title">ซ่อน \'วิดีโอของคุณ\'</string>
   <string name="morphe_hide_album_cards_title">ซ่อนการ์ดอัลบั้ม</string>
   <string name="morphe_hide_album_cards_summary">ซ่อนการ์ดอัลบั้มภายใต้คำอธิบายของศิลปิน</string>
   <string name="morphe_hide_artist_cards_title">ซ่อนการ์ดศิลปิน</string>
@@ -1637,11 +1682,12 @@ Second \"item\" text"</string>
   <string name="morphe_unwatched_videos_subscriptions_title">การติดตาม</string>
   <string name="morphe_unwatched_videos_search_title">ผลลัพธ์การค้นหา</string>
   <string name="morphe_unwatched_videos_channels_title">หน้าช่อง</string>
+  <string name="morphe_unwatched_videos_related_title">วิดีโอที่เกี่ยวข้อง</string>
   <string name="morphe_unwatched_videos_about_category_title">เกี่ยวกับวิดีโอที่ยังไม่ได้ดู</string>
-  <string name="morphe_unwatched_videos_about_summary">"วิดีโอจะถูกซ่อนโดยแถบความคืบหน้าในการรับชมของรูปภาพตัวอย่าง
+  <string name="morphe_unwatched_videos_about_summary">"วิดีโอจะถูกซ่อนตามแถบความคืบหน้าการรับชมบนภาพขนาดย่อ
 วิดีโอที่ไม่มีแถบความคืบหน้าจะแสดงเสมอ Shorts, เพลย์ลิสต์ และมิกซ์จะไม่ถูกซ่อน
-หน้าจอที่เลือกจะถูกกรองและแสดงปุ่มสลับบนแถบเครื่องมือ
-ปุ่มสลับบนแถบเครื่องมือจะโหลดหน้าเว็บใหม่ หลังจากเปลี่ยนตัวกรองที่นี่ ให้รีเฟรชหรือเปิดหน้าเว็บใหม่เพื่อกรองอีกครั้ง"</string>
+หน้าจอที่เลือกจะถูกกรองและแสดงปุ่มสลับบนแถบเครื่องมือ วิดีโอที่เกี่ยวข้องจะถูกกรองแต่ไม่มีปุ่มสลับ
+ปุ่มสลับบนแถบเครื่องมือจะโหลดหน้าใหม่ หลังเปลี่ยนตัวกรองที่นี่ ให้รีเฟรชหรือเปิดหน้าใหม่เพื่อกรองอีกครั้ง"</string>
   <string name="morphe_unwatched_videos_show_all">แสดงวิดีโอทั้งหมด</string>
   <string name="morphe_unwatched_videos_chip">ยังไม่ได้ดู</string>
   <string name="morphe_unwatched_videos_show_unwatched">แสดงวิดีโอที่ยังไม่ได้ดู</string>
@@ -1825,40 +1871,25 @@ Second \"item\" text"</string>
   <string name="morphe_hide_timestamp_title">ซ่อนเวลาของวิดีโอ</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">กระจกเหลว</string>
-  <string name="morphe_liquid_glass_settings_summary">วาดแถบการนำทางแบบกระจก เครื่องเล่นขนาดเล็ก เมนู ป้ายกำกับรูปขนาดย่อ รวมถึงปุ่มเครื่องเล่นและปุ่มเครื่องเล่นขนาดเล็กให้เป็นแบบ liquid glass</string>
+  <string name="morphe_liquid_glass_settings_summary">วาดแถบนำทางแบบกระจก มินิเพลเยอร์ เมนู ป้ายรูปขนาดย่อ สแนคบาร์ และปุ่มของเครื่องเล่นและมินิเพลเยอร์ ให้เป็นกระจกเหลว</string>
   <string name="morphe_liquid_glass_badges_summary">ใช้เอฟเฟกต์กระจกเหลวกับป้ายกำกับภาพตัวอย่างแบบกระจก</string>
   <string name="morphe_liquid_glass_badges_title">ป้ายกำกับภาพตัวอย่าง</string>
   <string name="morphe_liquid_glass_menus_summary">ใช้เอฟเฟกต์กระจกเหลวกับแผ่นกระจก, เมนู และหน้าต่างป๊อปอัป</string>
   <string name="morphe_liquid_glass_menus_title">เมนูและป๊อปอัป</string>
   <string name="morphe_liquid_glass_miniplayer_summary">ใช้ liquid glass กับมินิเพลเยอร์แบบมินิมอลที่เป็นกระจก</string>
-  <string name="morphe_liquid_glass_miniplayer_title">มินิเพลเยอร์</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">ใช้ liquid glass กับแถบนำทางที่เป็นกระจก</string>
-  <string name="morphe_liquid_glass_navigation_bar_title">แถบนำทาง</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">ใช้ Liquid glass กับปุ่มควบคุมเครื่องเล่นแบบโปร่งแสง และปุ่มมินิเพลเยอร์หากเปิดใช้งานปุ่มควบคุมเครื่องเล่นแบบโปร่งแสง</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">ใช้กระจกเหลวกับการควบคุมเครื่องเล่นแบบกระจก แผนที่ความร้อนที่แสดงขณะเลื่อนหาตำแหน่ง และปุ่มของมินิเพลเยอร์ หากเปิดการควบคุมเครื่องเล่นแบบกระจกไว้</string>
   <string name="morphe_liquid_glass_player_buttons_title">ปุ่มเครื่องเล่นและปุ่มเครื่องเล่นขนาดเล็ก</string>
-  <string name="morphe_liquid_glass_settings_summary_none">เปิดอยู่ แต่ไม่ได้นำไปใช้ที่ใดเลย</string>
-  <string name="morphe_liquid_glass_settings_summary_off">ปิด</string>
-  <string name="morphe_liquid_glass_settings_summary_on">เปิด: %s</string>
+  <string name="morphe_liquid_glass_snackbar_summary">ใช้กระจกเหลวกับสแนคบาร์แบบกระจก</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">แสดงปุ่มค้นหาในวงกลมกระจกของตัวเอง</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">ปุ่มค้นหาแบบแยกส่วน</string>
   <string name="morphe_liquid_glass_studio_enabled_summary">เปิดหรือปิดเอฟเฟกต์กระจกเหลวในทุกที่</string>
-  <string name="morphe_liquid_glass_studio_hint">ลากพรีวิวหรือแตะที่แท็บ</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">กดค้างแล้วลากผ่านแท็บต่างๆ ด้วยเลนส์กระจกยกสูง</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">กดค้างและเลื่อนแท็บ</string>
-  <string name="morphe_liquid_glass_studio_note">Liquid glass จะถูกวาดทับบนแถบนำทางแบบโปร่งแสง, มินิเพลเยอร์แบบโปร่งแสง, เมนูแบบโปร่งแสง, ป้ายชื่อรูปขนาดย่อแบบโปร่งแสง และปุ่มควบคุมเครื่องเล่นแบบโปร่งแสง โปรดเปิดใช้งานสิ่งเหล่านี้ในการตั้งค่าของแต่ละส่วน ปุ่มมินิเพลเยอร์จะใช้การตั้งค่าของปุ่มควบคุมเครื่องเล่นแบบโปร่งแสง</string>
-  <string name="morphe_liquid_glass_studio_preview_dark">มืด</string>
-  <string name="morphe_liquid_glass_studio_preview_light">สว่าง</string>
-  <string name="morphe_liquid_glass_studio_preview_move">ย้าย</string>
-  <string name="morphe_liquid_glass_studio_preview_pause">หยุดชั่วคราว</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_home">หน้าแรก</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
   <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">การติดตาม</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_you">คุณ</string>
-  <string name="morphe_liquid_glass_studio_section_navigation_bar">แถบนำทาง</string>
   <string name="morphe_liquid_glass_studio_section_where">ตำแหน่งที่ใช้งาน</string>
   <string name="morphe_liquid_glass_studio_tint_summary">เพิ่มเลเยอร์แบบซอฟต์เพื่อให้ไอคอนและข้อความอ่านง่ายขึ้นเมื่ออยู่บนเนื้อหาที่มีความสว่าง</string>
   <string name="morphe_liquid_glass_studio_tint_title">การย้อมสี</string>
-  <string name="morphe_liquid_glass_studio_title">กระจกเหลว</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">การแปลแชทสด</string>
   <string name="morphe_live_chat_translate_screen_summary">แปลข้อความแชทสดและข้อความรีเพลย์แชทสด</string>
@@ -2115,14 +2146,13 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_icon_style_title">สไตล์ไอคอน Shorts</string>
   <string name="morphe_shorts_like_photo_title">หัวใจที่ถูกใจใน Shorts</string>
   <string name="morphe_shorts_like_photo_summary">เลือกไฟล์ PNG หรือรูปภาพเพื่อเติมในรูปหัวใจที่ถูกใจบน Shorts</string>
+  <string name="morphe_shorts_like_photo_heart_shape_summary">ครอปรูปภาพให้เป็นรูปหัวใจ ปิดเพื่อแสดงไฟล์ PNG ต้นฉบับ</string>
   <string name="morphe_shorts_like_photo_studio_big_heart_summary">เติมในรูปหัวใจดวงใหญ่ที่แสดงขึ้นเมื่อแตะ Short สองครั้งด้วย</string>
   <string name="morphe_shorts_like_photo_studio_big_heart_title">เติมในรูปหัวใจดวงใหญ่ด้วย</string>
   <string name="morphe_shorts_like_photo_studio_change">เปลี่ยนรูปภาพ</string>
   <string name="morphe_shorts_like_photo_studio_enabled_summary">เปลี่ยนรูปหัวใจที่กดถูกใจเฉพาะใน Shorts เท่านั้น</string>
   <string name="morphe_shorts_like_photo_studio_enabled_title">แสดงใน Shorts</string>
   <string name="morphe_shorts_like_photo_studio_heart_fill">การเติมสีหัวใจ</string>
-  <string name="morphe_shorts_like_photo_studio_hint">แตะที่รูปหัวใจเพื่อทดสอบ</string>
-  <string name="morphe_shorts_like_photo_studio_original">PNG ต้นฉบับ</string>
   <string name="morphe_shorts_like_photo_studio_pick">เลือกรูปภาพหรือ PNG</string>
   <string name="morphe_shorts_like_photo_studio_preview_liked_custom">กดไลก์ด้วยรูปภาพ แตะเพื่อเลิกไลก์</string>
   <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">กดไลก์แล้ว เลือกรูปภาพด้านล่าง</string>
@@ -2130,15 +2160,8 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_like_photo_studio_preview_unliked">ไม่ได้กดไลก์ แตะเพื่อไลก์</string>
   <string name="morphe_shorts_like_photo_studio_rim_summary">เพิ่มเส้นขอบบางๆ รอบรูปภาพที่เติมในรูปหัวใจ</string>
   <string name="morphe_shorts_like_photo_studio_rim_title">ขอบสีขาวบาง</string>
-  <string name="morphe_shorts_like_photo_studio_section_options">ตัวเลือก</string>
-  <string name="morphe_shorts_like_photo_studio_section_shape">เติมรูปร่าง</string>
   <string name="morphe_shorts_like_photo_studio_size_summary">รูปภาพที่มีขนาดใหญ่กว่าจะปกคลุมขอบสีแดงทั้งหมด</string>
   <string name="morphe_shorts_like_photo_studio_size_title">ขนาดรูปภาพ</string>
-  <string name="morphe_shorts_like_photo_studio_title">หัวใจที่ถูกกดไลก์ใน Shorts</string>
-  <string name="morphe_shorts_like_photo_summary_heart_fill">การเติมสีหัวใจ เฉพาะใน Shorts เท่านั้น</string>
-  <string name="morphe_shorts_like_photo_summary_no_photo">เลือกไฟล์ PNG หรือรูปภาพเพื่อเติมในรูปหัวใจที่ถูกกดไลค์บน Shorts</string>
-  <string name="morphe_shorts_like_photo_summary_off">ปิด บันทึกรูปภาพแล้ว</string>
-  <string name="morphe_shorts_like_photo_summary_original">PNG ต้นฉบับ เฉพาะบน Shorts เท่านั้น</string>
   <string name="morphe_shorts_like_photo_toast_invalid">ไม่สามารถโหลดรูปภาพนั้นได้</string>
   <string name="morphe_shorts_like_photo_toast_updated">อัปเดตหัวใจที่ถูกใจใน Shorts แล้ว</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
@@ -2155,19 +2178,14 @@ Second \"item\" text"</string>
   <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <string name="morphe_shorts_seekbar_position_title">แถบเลื่อนของ Shorts</string>
   <string name="morphe_shorts_seekbar_position_summary">เลื่อนแถบเลื่อนของเครื่องเล่น Shorts และเปลี่ยนระยะขอบด้านข้าง</string>
-  <string name="morphe_shorts_seekbar_position_summary_default">ตำแหน่งเริ่มต้น</string>
-  <string name="morphe_shorts_seekbar_position_summary_height">ความสูง %s%%</string>
   <string name="morphe_shorts_seekbar_studio_height_summary">เลื่อนแถบเลื่อนจากด้านล่าง (0%) ไปยังด้านบน (100%)</string>
   <string name="morphe_shorts_seekbar_studio_height_title">ความสูง</string>
-  <string name="morphe_shorts_seekbar_studio_note">แตะและเลื่อนในตัวอย่างด้านบนเพื่อวางแถบเลื่อนไว้ที่ความสูงนั้น</string>
   <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (ประมาณ %2$s dp)</string>
-  <string name="morphe_shorts_seekbar_studio_section_position">ตำแหน่ง</string>
   <string name="morphe_shorts_seekbar_studio_side_margin_summary">ช่วยให้ปลายของแถบเลื่อนอยู่ห่างจากมุมโค้งของหน้าจอ โดย 0 จะใช้ระยะขอบเริ่มต้น</string>
   <string name="morphe_shorts_seekbar_studio_side_margin_title">พื้นที่ด้านข้าง</string>
-  <string name="morphe_shorts_seekbar_studio_title">แถบเลื่อน Shorts</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">แถบแจ้งเตือนชั่วคราว</string>
-  <string name="morphe_snackbar_screen_summary">ซ่อนแถบแจ้งเตือนชั่วคราวหรือเปลี่ยนสีและรูปร่าง</string>
+  <string name="morphe_snackbar_screen_summary">ซ่อนสแนคบาร์ วาดเป็นกระจก หรือเปลี่ยนสีและรูปร่าง</string>
   <string name="morphe_custom_snackbar_color_dark_title">สีพื้นหลังของธีมมืด</string>
   <string name="morphe_custom_snackbar_color_dark_summary">สีพื้นหลังของแถบแจ้งเตือนชั่วคราวในธีมมืด ส่วนข้อความจะเป็นสีดำหรือสีขาวตามความเหมาะสมเพื่อให้สามารถอ่านได้ง่ายที่สุด</string>
   <string name="morphe_custom_snackbar_color_light_title">สีพื้นหลังของธีมสว่าง</string>
@@ -2177,6 +2195,8 @@ Second \"item\" text"</string>
   <string name="morphe_custom_snackbar_stroke_color_summary">สีของเส้นขอบรอบแถบแจ้งเตือนชั่วคราวหากใช้สีโปร่งใสจะไม่แสดงเส้นขอบ</string>
   <string name="morphe_custom_snackbar_theme_title">แถบแจ้งเตือนชั่วคราวแบบกำหนดเอง</string>
   <string name="morphe_custom_snackbar_theme_summary">แถบแจ้งเตือนชั่วคราวจะใช้สีและรัศมีมุมด้านล่างแทนสีของธีมที่ตรงกันข้าม</string>
+  <string name="morphe_snackbar_glass_title">สแนคบาร์แบบกระจก</string>
+  <string name="morphe_snackbar_glass_summary">สแนคบาร์จะถูกวาดเป็นกระจกฝ้าทับหน้าเพจ ไม่ใช้สีที่กำหนดเอง</string>
   <string name="morphe_hide_snackbar_title">ซ่อนแถบแจ้งเตือนชั่วคราว</string>
   <string name="morphe_hide_snackbar_ai_hint">แถบข้อความขนาดเล็กที่ปรากฏขึ้นที่ด้านล่าง เช่น \'บันทึกไว้ในดูภายหลัง\'</string>
   <!-- layout.startpage.changeStartPagePatch -->
@@ -2235,6 +2255,9 @@ Second \"item\" text"</string>
   <!-- layout.thumbnails.bypassImageRegionRestrictionsPatch -->
   <string name="morphe_bypass_image_region_restrictions_title">เลี่ยงข้อจำกัดด้านภูมิภาคของรูปภาพ</string>
   <string name="morphe_bypass_image_region_restrictions_summary">เปลี่ยนเส้นทางการขอภาพขนาดย่อไปยังเซิร์ฟเวอร์อื่นเพื่อแก้ไขปัญหาภาพที่หายไปในประเทศที่ถูกจำกัด</string>
+  <!-- layout.thumbnails.uncensorThumbnailsPatch -->
+  <string name="morphe_uncensor_thumbnails_title">ยกเลิกการเซ็นเซอร์ภาพขนาดย่อ</string>
+  <string name="morphe_uncensor_thumbnails_summary">แสดงภาพขนาดย่อที่ YouTube เบลอในฐานะเนื้อหาที่ละเอียดอ่อนโดยไม่เบลอ</string>
   <!-- layout.widesearchbar.wideSearchBarPatch -->
   <string name="morphe_searchbar_type_title">แถบค้นหา</string>
   <string name="morphe_searchbar_type_entry_disabled">ปิดการใช้งานอยู่</string>
@@ -2847,6 +2870,16 @@ AVC (H.264)
   <string name="morphe_shorts_playback_speed_flyout_title">ความเร็วในการเล่น · %s</string>
   <string name="morphe_shorts_playback_speed_flyout_button_title">แสดงความเร็วในการเล่นในเมนู Shorts</string>
   <string name="morphe_shorts_playback_speed_flyout_button_summary">เพิ่มรายการความเร็วในการเล่นในเมนูเครื่องเล่น Shorts</string>
+  <!-- video.speed.shorts.shortsSpeedLockPatch -->
+  <string name="morphe_shorts_speed_lock_title">กดค้างที่ขอบของ Short เพื่อเล่นให้เร็วขึ้น</string>
+  <string name="morphe_shorts_speed_lock_summary">การกดค้างที่ด้านซ้ายหรือขวาจะเล่นด้วยความเร็วเท่ากับการแตะค้าง เลื่อนลงขณะกดค้างเพื่อคงความเร็วนั้น และปัดลงอีกครั้งเพื่อกลับสู่ความเร็วปกติ</string>
+  <string name="morphe_shorts_speed_lock_speed_pill">ความเร็ว %s</string>
+  <string name="morphe_shorts_speed_lock_locked_pill">ล็อกที่ความเร็ว %s</string>
+  <string name="morphe_shorts_speed_lock_normal_pill">กลับสู่ความเร็วปกติ</string>
+  <string name="morphe_shorts_speed_lock_slide_to_lock">เลื่อนลงเพื่อล็อก %s</string>
+  <string name="morphe_shorts_speed_lock_release_to_lock">ปล่อยเพื่อล็อก %s</string>
+  <string name="morphe_shorts_speed_lock_slide_for_normal">เลื่อนลงเพื่อความเร็วปกติ</string>
+  <string name="morphe_shorts_speed_lock_release_for_normal">ปล่อยเพื่อความเร็วปกติ</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">การแปลเสียงบรรยาย</string>
   <string name="morphe_vot_enabled_ai_hint">พากย์วิดีโอต่างประเทศโดยการอ่านคำบรรยายที่แปลแล้วออกเสียงด้วย TTS</string>
@@ -2897,6 +2930,51 @@ AVC (H.264)
   <string name="morphe_vot_voice_gender_male">ชาย</string>
   <string name="morphe_vot_voice_gender_male_multilingual">ชายหลายภาษา</string>
   <string name="morphe_vot_voice_unavailable">เสียง %1$s ไม่ตอบสนอง กำลังใช้ %2$s</string>
+  <string name="morphe_vot_yandex_account_title">บัญชี Yandex</string>
+  <string name="morphe_vot_yandex_account_sign_out_message">เสียงสดของ Yandex ต้องใช้บัญชี หากต้องการเพิกถอนการเข้าถึงของแอปด้วย ให้เปิดการตั้งค่าบัญชี Yandex ของคุณ</string>
+  <string name="morphe_vot_yandex_account_signed_in">ลงชื่อเข้าใช้แล้ว</string>
+  <string name="morphe_vot_yandex_account_signed_in_name">ลงชื่อเข้าใช้เป็น %s</string>
+  <string name="morphe_vot_yandex_account_signed_out">ยังไม่ได้ลงชื่อเข้าใช้ เฉพาะเสียงสดของ Yandex เท่านั้นที่ต้องใช้บัญชี</string>
+  <string name="morphe_vot_yandex_account_signed_out_toast">ลงชื่อออกจาก Yandex แล้ว</string>
+  <string name="morphe_vot_yandex_almost_ready">เกือบพร้อมแล้ว</string>
+  <!-- Translation provider while a Yandex voice is selected. The placeholder is the provider used until the voice is ready, such as Google Translate. -->
+  <string name="morphe_vot_yandex_and_fallback">Yandex แล้วตามด้วย %s</string>
+  <string name="morphe_vot_yandex_checking">กำลังค้นหาการแปล</string>
+  <string name="morphe_vot_yandex_custom_server_title">เซิร์ฟเวอร์พร็อกซี Yandex ที่กำหนดเอง</string>
+  <string name="morphe_vot_yandex_custom_server_summary">ที่อยู่ของเซิร์ฟเวอร์ที่รัน vot-worker เช่น vot.example.com</string>
+  <string name="morphe_vot_yandex_downloading">กำลังดาวน์โหลดเสียงของวิดีโอ</string>
+  <string name="morphe_vot_yandex_failed_connection">Yandex ไม่พร้อมใช้งาน อาจต้องใช้ VPN ในเครือข่ายของคุณ หรือเซิร์ฟเวอร์พร็อกซีในการตั้งค่า</string>
+  <string name="morphe_vot_yandex_failed_no_speech">Yandex ไม่พบเสียงพูดในวิดีโอนี้</string>
+  <string name="morphe_vot_yandex_failed_private_video">วิดีโอส่วนตัวจะไม่ถูกส่งไปยัง Yandex</string>
+  <string name="morphe_vot_yandex_failed_same_language">วิดีโอนี้เป็นภาษาที่เลือกอยู่แล้ว</string>
+  <string name="morphe_vot_yandex_failed_server_address">ที่อยู่ของเซิร์ฟเวอร์พร็อกซี Yandex ที่กำหนดเองหายไปหรือไม่ถูกต้อง</string>
+  <string name="morphe_vot_yandex_failed_source_audio">ไม่สามารถรับเสียงของวิดีโอนี้สำหรับ Yandex ได้</string>
+  <string name="morphe_vot_yandex_failed_too_long">Yandex ไม่แปลวิดีโอที่ยาวกว่า 4 ชั่วโมง</string>
+  <string name="morphe_vot_yandex_failed_translation">Yandex ไม่สามารถแปลวิดีโอนี้ได้</string>
+  <string name="morphe_vot_yandex_intro_title">เสียง Yandex</string>
+  <string name="morphe_vot_yandex_intro_message">"Yandex ทั้งแปลและพูด ดังนั้นผู้ให้บริการแปลจะใช้เฉพาะจนกว่าเสียง Yandex จะพร้อม
+
+Yandex จะได้รับลิงก์และชื่อของทุกวิดีโอที่คุณแปล รวมถึงที่อยู่ IP ของคุณ หากยังไม่มีใครแปลวิดีโอนี้มาก่อน เสียงจะถูกดาวน์โหลดและส่งไปยัง Yandex ซึ่งใช้ข้อมูลประมาณ 0.7 MB ต่อหนึ่งนาทีของวิดีโอ แม้ใช้ข้อมูลมือถือ"</string>
+  <!-- Which part of a file is being sent, such as "Part 1 of 3". -->
+  <string name="morphe_vot_yandex_part">ส่วนที่ %1$s จาก %2$s</string>
+  <string name="morphe_vot_yandex_partly_ready">ส่วนแรกพร้อมแล้ว ส่วนที่เหลือกำลังแปล</string>
+  <string name="morphe_vot_yandex_ready">แปลเสร็จแล้ว</string>
+  <string name="morphe_vot_yandex_remaining">เหลืออีกประมาณ %s วินาที</string>
+  <string name="morphe_vot_yandex_server_title">เซิร์ฟเวอร์พร็อกซี Yandex</string>
+  <string name="morphe_vot_yandex_server_direct">การเชื่อมต่อโดยตรง</string>
+  <string name="morphe_vot_yandex_server_user_dialog_message">"เซิร์ฟเวอร์พร็อกซีช่วยได้หาก Yandex ถูกบล็อกในเครือข่ายของคุณ เซิร์ฟเวอร์ที่แสดงรายการดำเนินการโดยอาสาสมัคร ไม่ใช่โดย Yandex หรือ Morphe และอาจหยุดทำงานได้ตลอดเวลา
+
+เจ้าของเซิร์ฟเวอร์สามารถเห็นที่อยู่ IP ของคุณ วิดีโอที่คุณแปล และเสียงที่ส่งไปยัง Yandex
+
+เสียงสดทำงานได้เฉพาะแบบโดยตรงหรือผ่านเซิร์ฟเวอร์ที่กำหนดเอง ซึ่งจะได้รับสิทธิ์เข้าถึงบัญชี Yandex ของคุณด้วย"</string>
+  <string name="morphe_vot_yandex_sign_in_again">ลงชื่อเข้าใช้ Yandex อีกครั้งเพื่อใช้เสียงสด</string>
+  <string name="morphe_vot_yandex_sign_in_failed">ไม่สามารถลงชื่อเข้าใช้ Yandex ได้</string>
+  <string name="morphe_vot_yandex_track_downloading">กำลังดาวน์โหลดการแปล: %s%%</string>
+  <string name="morphe_vot_yandex_translating">Yandex กำลังแปล</string>
+  <string name="morphe_vot_yandex_uploading">กำลังส่งเสียงไปยัง Yandex</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex สด</string>
+  <string name="morphe_vot_yandex_voice_live_summary">โคลนเสียงต้นฉบับให้ใกล้เคียงที่สุด ต้องใช้บัญชี Yandex</string>
+  <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">การตั้งค่าทั้งหมด</string>
   <string name="morphe_clear_all">ล้างทั้งหมด</string>

@@ -219,8 +219,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_screen_title">Кросфейд</string>
   <string name="morphe_music_crossfade_screen_summary">Плаўна змешвайце трэкі адзін з адным</string>
   <string name="morphe_music_crossfade_enabled_title">Уключаць кросфейд</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">Каб выкарыстаць кросфейд, змяніце \"Default client\" у раздзеле \"Spoof video streams\" на \"TV Simply\" або \"visionOS\"</string>
   <string name="morphe_music_crossfade_curve_title">Крывая затухання</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">Роўнамерная магутнасць</string>
   <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">Мяккая затрымка</string>
@@ -243,9 +241,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_paused_toast">Кросфейд прыпынены для гэтай сесіі</string>
   <string name="morphe_music_crossfade_resumed_toast">Кросфейд узноўлены</string>
   <string name="morphe_music_crossfade_video_mode_disabled_toast">Відэорэжым недаступны, пакуль уключаны кросфейд</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_visionos_toast">Кросфейд не працуе з \"visionOS\". Змяніце \"Кліент па памілчанні\" ў раздзеле \"Падмена відэапатокаў\" на \"TV Simply\"</string>
-  <string name="morphe_music_crossfade_spoof_client_toast">Пераход не працуе з гэтым spoof-кліентам патока</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">Кросфейд выключаны падчас трансляцыі</string>
   <string name="morphe_music_crossfade_about_how_title">Як гэта працуе</string>
   <string name="morphe_music_crossfade_about_how_summary">"Кросфейд накладае канец адной песні на пачатак наступнай, выкарыстоўваючы вашу працягласць і крывую
@@ -1061,10 +1056,13 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">Караоке</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Выдзяляе толькі актыўнае слова і зноў прыглушае папярэднія словы</string>
   <string name="morphe_music_lyrics_scroll_animation_title">Анімацыя прагортвання</string>
-  <string name="morphe_music_lyrics_scroll_animation_summary">Spring рухае кожны радок trochi пасля радка вышэй. Relaxed - павольней, і неактыўныя радкі застаюцца поўнага памеру. Simple эканоміць батарэю на павольных прыладах</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">Simple</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Spring</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Relaxed</string>
+  <string name="morphe_music_lyrics_scroll_animation_style_label">Стыль анімацыі</string>
+  <string name="morphe_music_lyrics_scroll_animation_simple_desc">Перамяшчае ўсе радкі разам пры прамым прагортванні, эканомячы заряд батарэі на больш павольных прыладах</string>
+  <string name="morphe_music_lyrics_scroll_animation_spring_desc">Перамяшчае кожны радок трохі пасля папярэдняга па плыўнай пружыністай крывой</string>
+  <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Прагортвае больш павольна з мяккай хваляй і захоўвае неактыўныя радкі поўнага памеру</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Размыццё неактыўных радкоў</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">Мякка размывае кожны радок, які ў дадзены момант не спяваецца, чым далей радок, тым больш размыццё (Android 12 і пазнейшыя). Да Android 12 неактыўныя радкі застаюцца выразнамі</string>
   <string name="morphe_music_lyrics_gap_dots_title">Паказваць кропкі інструментальных перабіваў</string>
@@ -1075,6 +1073,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_line_scale_summary">Малюе кожную лінію, якая ў дадзены момант не спявається, трохі меншай, а таксама прыглушае яе</string>
   <string name="morphe_music_lyrics_split_background_title">Паказваць бэк-вакал асобна</string>
   <string name="morphe_music_lyrics_split_background_summary">Аддзяляе бэк-вакал і гармонію ад галоўнай лініі. Пераносіць бэк-вакал, запісаны ў дужках, напрыклад, \"(Oh) I want you\", са спяванай лініі ў асобную прыглушаную лінію</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_title">Захоўваць дужкі ў фонавым вакале</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_summary">Захоўвае круглыя дужкі тыпу \"(Oh)\" вакол фонавага вакалу, уключаючы іх пераклады і транслітарацыю</string>
   <string name="morphe_music_lyrics_hidden_lines_title">Схаваць радкі тэксту песні</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_none">Выкл.</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_played">Прайгranыя радкі</string>
@@ -1100,14 +1100,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_appearance_separate_title">Асобна для панэлі і паўнаэкраннага рэжыму</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Выкарыстоўваць розныя стылі фона для панэлі тэкстаў і паўнаэкраннага рэжыму</string>
   <string name="morphe_music_lyrics_text_color_separate_summary">Выкарыстоўваць розны памер і колер тэксту для панэлі тэкстаў і паўнаэкраннага рэжыму</string>
-  <string name="morphe_music_lyrics_surface_panel">Панэль</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Паўнаэкранны рэжым</string>
-  <string name="morphe_music_lyrics_surface_pair_summary">Панэль: %1$s · Паўнаэкранны рэжым: %2$s</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both_short">Абодва</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Дынамічны (анімаваны)</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Дынамічны (статычны)</string>
-  <string name="morphe_music_lyrics_panel_bg_off">Выключана (Па змаўчанні ў праграме)</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both">Поўны экран &amp; панэль</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Колер тэксту</string>
   <string name="morphe_music_lyrics_text_color_auto">Колер альбома</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Янтарны</string>
@@ -1117,6 +1110,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_text_color_preset_5">Лаванда</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Ціплы белы</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Чорны</string>
+  <string name="morphe_music_lyrics_bg_color_preset_1">Цёмна-фіялетавы</string>
+  <string name="morphe_music_lyrics_bg_color_preset_2">Бардовы</string>
+  <string name="morphe_music_lyrics_bg_color_preset_3">Цёмна-бірузавы</string>
+  <string name="morphe_music_lyrics_bg_color_preset_6">Белы</string>
   <string name="morphe_music_lyrics_duet_palette">Рэдагаваць колеры дуэту</string>
   <string name="morphe_music_lyrics_duet_palette_flash">Адрозніць вакальныя колеры</string>
   <string name="morphe_music_lyrics_duet_colors_title">Колеры вакалу ў дуэце</string>
@@ -1238,7 +1235,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Прымяніць выраўнянне</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Запытаць транскрыпцыю QuickLRC</string>
   <string name="morphe_music_lyrics_none_available">Тэксты недаступныя</string>
+  <string name="morphe_music_lyrics_none_available_subtitle">Націсніце і ўтрымлівайце абнаўленне ніжэй, каб знайсці або імпартаваць тэксты песень</string>
   <string name="morphe_music_lyrics_instrumental">Інструментальная</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_1">Дайце музыцы плыць і насалоджвайцеся ёй</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_2">Тут няма вакалу, толькі музыка</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_3">Расслабцеся і слухайце мелодыю</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_4">Чыстая музыка, словы не патрэбныя</string>
   <string name="morphe_music_lyrics_show_instrumental_title">Паказваць \"Інструментал\"</string>
   <string name="morphe_music_lyrics_show_instrumental_summary">Паказвае \"Інструментал\" на старонцы з тэкстам для інструментальных трэкаў замест тэксту песні</string>
   <string name="morphe_music_lyrics_transcribe_working">Транскрыбацыя</string>
@@ -1332,14 +1334,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_pause_fade_duration_title">Працягласць заціхання пры паўзе і ўзнаўленні</string>
   <string name="morphe_music_crossfade_resume_fade_title">Паступовае павялічэнне гучнасці пры ўзнаўленні</string>
   <string name="morphe_music_crossfade_seek_duration_title">Хуткасць кросфейду пры пераматыванні logarithms</string>
-  <string name="morphe_music_crossfade_setup_dialog_message">"Кросфейд прайгравае дзве песні адначасова, чаго бягучы стрымінг зрабіць не можа. Для гэтага павінна быць уключана \"Імітацыя відэапатокаў\" з кліентам \"TV Simply\".
-
-Уключэнне кросфейду змяніць гэтыя налады за вас. Праграма перазапусціцца пасля выхаду з налад."</string>
-  <string name="morphe_music_crossfade_setup_dialog_confirm">Уключыць</string>
-  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\" будзе выключана</string>
-  <string name="morphe_music_crossfade_setup_dialog_title">Налада кросфейду</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">Для кросфейду патчы \'Spoof video streams\'. Патчы праграму паўторна, уключыўшы яго</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Слухаць у YouTube Music</string>
@@ -1746,7 +1740,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_ask_music_replace_message">Замяніць %s іншай песняй</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">Спектраграма</string>
-  <string name="morphe_music_spectrogram_summary">Дадае кнопку ў верхнюю панэль плэера, якая паказвае жывую спектраграму песні</string>
+  <string name="morphe_music_spectrogram_summary">Дадае спектраграму ў меню плэера, якая паказвае спектраграму песні ў рэжыме рэальнага часу</string>
+  <string name="morphe_music_spectrogram_top_bar_button_title">Кнопка спектраграмы ў верхняй панэлі</string>
+  <string name="morphe_music_spectrogram_top_bar_button_summary">Перамяшчае спектраграму з меню плэера ў верхнюю панэль плэера</string>
   <string name="morphe_music_spectrogram_settings">Налады</string>
   <string name="morphe_music_spectrogram_now">зараз</string>
   <string name="morphe_music_spectrogram_waiting">Прайграйце песню, каб убачыць яе тут</string>

@@ -219,8 +219,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_screen_title">Прелазак са превлачењем</string>
   <string name="morphe_music_crossfade_screen_summary">Нежно спојите нумере једна у другу</string>
   <string name="morphe_music_crossfade_enabled_title">Омогући прелазак са превлачењем</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">Да бисте користили crossfade, промените \'Default client\' у \'Spoof video streams\' на \'TV Simply\' или \'visionOS\'</string>
   <string name="morphe_music_crossfade_curve_title">Крива прелаза</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">Једнака снага</string>
   <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">Суптилно задржавање</string>
@@ -243,9 +241,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_paused_toast">Прелазак је паузиран за ову сесију</string>
   <string name="morphe_music_crossfade_resumed_toast">Прелазак настављен</string>
   <string name="morphe_music_crossfade_video_mode_disabled_toast">Видео режим није доступан док је прелазак укључен</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_visionos_toast">Crossfade не ради са \'visionOS\'. Промените \'Default client\' у опцији \'Spoof video streams\' на \'TV Simply\'</string>
-  <string name="morphe_music_crossfade_spoof_client_toast">Crossfade не ради са овим spoof стриминг клијентом</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">Кросфејд је искључен током емитовања</string>
   <string name="morphe_music_crossfade_about_how_title">Како то ради</string>
   <string name="morphe_music_crossfade_about_how_summary">"Кросфејд преклапа крај једне песме са почетком следеће, користећи ваше трајање и криву
@@ -1059,10 +1054,13 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">Караоке</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Истиче само активну реч и поново затамњује претходне речи</string>
   <string name="morphe_music_lyrics_scroll_animation_title">Анимација померања</string>
-  <string name="morphe_music_lyrics_scroll_animation_summary">Опружна анимација помера сваки ред мало након реда изнад њега. Опуштена је спорија и задржава неактивне редове пуне величине. Једноставна штеди батерију на споријим уређајима</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">Једноставна</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Опружна</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Опуштена</string>
+  <string name="morphe_music_lyrics_scroll_animation_style_label">Стил анимације</string>
+  <string name="morphe_music_lyrics_scroll_animation_simple_desc">Помера све редове заједно директним скроловањем, штедећи батерију на спорим уређајима</string>
+  <string name="morphe_music_lyrics_scroll_animation_spring_desc">Помера сваки ред нешто касније од реда изнад њега уз глатку опружну криву</string>
+  <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Скролује спорије уз нежан талас и задржава неактивне редове пуне величине</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Замути неактивне редове classics</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">Нежно замућује сваки ред који се тренутно не пева, што је изразитије што је ред даље (Android 12 и новији). Пре Android-а 12, неактивни редови остају оштри</string>
   <string name="morphe_music_lyrics_gap_dots_title">Прикажи тачкице за инструменталне делове</string>
@@ -1073,6 +1071,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_line_scale_summary">Црта сваку линију која се тренутно не пева мало мањом, поред тога што је и затамњена</string>
   <string name="morphe_music_lyrics_split_background_title">Прикажи позадинске вокале засебно</string>
   <string name="morphe_music_lyrics_split_background_summary">Раздваја позадинске вокале и хармонију од водеће линије. Премешта позадински вокал написан у заградама, попут „(Oh) I want you”, ван певане линије у сопствену тамнију линију</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_title">Задржи заграде за пратеће вокале</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_summary">Задржава заграде попут \"(Oh)\" око пратећих вокала, укључујући њихове преводе и романизацију</string>
   <string name="morphe_music_lyrics_hidden_lines_title">Сакриј редове текста песме</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_none">Искључено</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_played">Пуштени редови</string>
@@ -1098,14 +1098,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_appearance_separate_title">Раздвајање панела и целог екрана</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Користите различите стилове позадине за панел са текстом песме и за цео екран</string>
   <string name="morphe_music_lyrics_text_color_separate_summary">Користите другачију величину и боју текста за панел са текстовима и пун екран</string>
-  <string name="morphe_music_lyrics_surface_panel">Панел</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Цео екран</string>
-  <string name="morphe_music_lyrics_surface_pair_summary">Панел: %1$s · Цео екран: %2$s</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both_short">Оба</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Динамичка (Анимирана)</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Динамичка (Статична)</string>
-  <string name="morphe_music_lyrics_panel_bg_off">Искључено (Подразмевано за апликацију)</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both">Цео екран &amp; панел</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Боја текста</string>
   <string name="morphe_music_lyrics_text_color_auto">Боја албума</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Ћилестна</string>
@@ -1115,6 +1108,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_text_color_preset_5">Лаванду</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Топла бела</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Црна</string>
+  <string name="morphe_music_lyrics_bg_color_preset_1">Тамно љубичаста</string>
+  <string name="morphe_music_lyrics_bg_color_preset_2">Бордо</string>
+  <string name="morphe_music_lyrics_bg_color_preset_3">Тамно тиркизна</string>
+  <string name="morphe_music_lyrics_bg_color_preset_6">Бела</string>
   <string name="morphe_music_lyrics_duet_palette">Уредите боје дуета</string>
   <string name="morphe_music_lyrics_duet_palette_flash">Раздвоји боје вокала</string>
   <string name="morphe_music_lyrics_duet_colors_title">Боје вокала у дуету</string>
@@ -1236,7 +1233,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Примени поравнање</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Захтев за QuickLRC транскрипцију</string>
   <string name="morphe_music_lyrics_none_available">Текст није доступан</string>
+  <string name="morphe_music_lyrics_none_available_subtitle">Дуго притисните опцију освежавања испод да бисте претражили или увезли текст песме</string>
   <string name="morphe_music_lyrics_instrumental">Инструментална</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_1">Пустите да тече и уживајте у музици</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_2">Овде нема вокала, само музика</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_3">Опустите се и пустите мелодију да свира</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_4">Чиста музика, без речи</string>
   <string name="morphe_music_lyrics_show_instrumental_title">Прикажи инструментал</string>
   <string name="morphe_music_lyrics_show_instrumental_summary">Приказује \"Инструментал\" на страници са текстом за инструменталне траке уместо текста</string>
   <string name="morphe_music_lyrics_transcribe_working">Транскрипција у току</string>
@@ -1330,14 +1332,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_pause_fade_duration_title">Трајање стишања при паузирању и појачавања при наставку</string>
   <string name="morphe_music_crossfade_resume_fade_title">Постепено појачавање при наставку</string>
   <string name="morphe_music_crossfade_seek_duration_title">Трајање прелаза при претраживању</string>
-  <string name="morphe_music_crossfade_setup_dialog_message">"Crossfade пушта две песме истовремено, што тренутни стриминг не може. За то је потребно да опција 'Spoof video streams' буде укључена са 'TV Simply' клијентом.
-
-Укључивање crossfade-а ће изменити ова these подешавања за вас. Апликација ће се поново покренути када напустите подешавања."</string>
-  <string name="morphe_music_crossfade_setup_dialog_confirm">Укључи</string>
-  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\" ће бити искључено</string>
-  <string name="morphe_music_crossfade_setup_dialog_title">Подесите crossfade</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade захтева \'Spoof video streams\' пач. Поново пачирујте апликацију са укљученим пачем</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Пусти на YouTube Music</string>
@@ -1744,7 +1738,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_ask_music_replace_message">Замени %s другом песмом</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">Спектрограм</string>
-  <string name="morphe_music_spectrogram_summary">Додаје дугме на горњу траку плејера које приказује живи спектрограм песме</string>
+  <string name="morphe_music_spectrogram_summary">Додаје Спектрограм у мени плејера, који приказује спектрограм песме у реалном времену</string>
+  <string name="morphe_music_spectrogram_top_bar_button_title">Дугме Спектрограм у горњој траци</string>
+  <string name="morphe_music_spectrogram_top_bar_button_summary">Премешта Спектрограм из менија плејера у горњу траку плејера</string>
   <string name="morphe_music_spectrogram_settings">Подешавања</string>
   <string name="morphe_music_spectrogram_now">sada</string>
   <string name="morphe_music_spectrogram_waiting">Пусти песму да је видиш овде</string>

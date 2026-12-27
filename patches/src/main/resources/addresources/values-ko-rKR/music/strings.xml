@@ -219,8 +219,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_screen_title">크로스페이드</string>
   <string name="morphe_music_crossfade_screen_summary">트랙을 서로 부드럽게 이어지도록 재생할 수 있습니다</string>
   <string name="morphe_music_crossfade_enabled_title">크로스페이드 활성화하기</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">크로스페이드를 사용하려면 \'비디오 스트림 스푸핑\'의 \'기본 클라이언트\'를 \'TV Simply\' 또는 \'visionOS\'로 변경하세요</string>
   <string name="morphe_music_crossfade_curve_title">페이드 곡선</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">동일한 음량</string>
   <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">미묘한 홀드</string>
@@ -243,9 +241,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_paused_toast">이 세션에서 크로스페이드를 일시 중지하였습니다</string>
   <string name="morphe_music_crossfade_resumed_toast">크로스페이드를 다시 시작하였습니다</string>
   <string name="morphe_music_crossfade_video_mode_disabled_toast">크로스페이드가 활성화된 동안에는 동영상 모드를 사용할 수 없습니다</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_visionos_toast">크로스페이드는 \'visionOS\'에서 작동하지 않습니다. \'비디오 스트림 스푸핑\'의 \'기본 클라이언트\'를 \'TV Simply\'로 변경하세요</string>
-  <string name="morphe_music_crossfade_spoof_client_toast">이 spoof 스트림 클라이언트에서는 크로스페이드가 작동하지 않습니다</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">캐스팅 중에는 크로스페이드가 비활성화됩니다</string>
   <string name="morphe_music_crossfade_about_how_title">작동 방식</string>
   <string name="morphe_music_crossfade_about_how_summary">"크로스페이드는 한 곡의 끝부분과 다음 곡의 시작 부분을 겹쳐 재생하는 기능으로, 설정한 지속 시간과 곡선에 따라 크로스페이드를 적용합니다
@@ -1063,10 +1058,13 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">가라오케</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">활성 단어만 하이라이트 표시하고 이전 단어들은 다시 어둡게 처리함</string>
   <string name="morphe_music_lyrics_scroll_animation_title">스크롤 애니메이션</string>
-  <string name="morphe_music_lyrics_scroll_animation_summary">Spring은 각 줄이 바로 위 줄 다음에 약간 늦게 움직입니다. Relaxed는 더 느리며 비활성 줄을 원래 크기로 유지합니다. Simple은 느린 기기에서 배터리를 절약합니다</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">Simple</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Spring</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Relaxed</string>
+  <string name="morphe_music_lyrics_scroll_animation_style_label">애니메이션 스타일</string>
+  <string name="morphe_music_lyrics_scroll_animation_simple_desc">모든 줄을 직접 스크롤로 함께 이동하여, 느린 기기에서 배터리를 절약합니다</string>
+  <string name="morphe_music_lyrics_scroll_animation_spring_desc">각 줄이 위 줄보다 조금 뒤에 부드러운 스프링 곡선을 따라 이동합니다</string>
+  <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">부드러운 물결 효과로 더 천천히 스크롤되며, 비활성 줄은 원래 크기를 유지합니다</string>
   <string name="morphe_music_lyrics_blur_inactive_title">비활성 줄 흐리게 처리</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">현재 노래하고 있지 않은 모든 줄을 부드럽게 흐리게 처리하며, 멀어질수록 더 흐리게 표시합니다 (Android 12 및 이후 버전). Android 12 이전 버전에서는 비활성 줄이 선명하게 유지됨</string>
   <string name="morphe_music_lyrics_gap_dots_title">간주 점 표시</string>
@@ -1077,6 +1075,8 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_line_scale_summary">현재 노래가 재생되고 있지 않은 모든 가사 줄을 어둡게 표시하는 것에 더해, 글자 크기도 약간 작게 표시합니다</string>
   <string name="morphe_music_lyrics_split_background_title">백그라운드 보컬 별도 표시하기</string>
   <string name="morphe_music_lyrics_split_background_summary">배경 보컬과 화음을 리드 보컬 파트에서 분리합니다. \'(Oh) I want you\'처럼 괄호 안에 적힌 배경 보컬을 실제로 부르는 가사에서 분리하여, 별도의 흐릿한 표시가 있는 줄로 옮깁니다</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_title">배경 보컬의 괄호 유지</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_summary">배경 보컬의 번역과 로마자 표기를 포함하여 \"(Oh)\"와 같은 괄호를 유지합니다</string>
   <string name="morphe_music_lyrics_hidden_lines_title">가사 줄 숨기기</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_none">사용 안함</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_played">재생된 줄</string>
@@ -1102,14 +1102,7 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_appearance_separate_title">패널과 전체 화면 분리</string>
   <string name="morphe_music_lyrics_bg_separate_summary">가사 패널과 전체 화면에 서로 다른 배경 스타일 사용</string>
   <string name="morphe_music_lyrics_text_color_separate_summary">가사 패널과 전체 화면에 서로 다른 텍스트 크기 및 색상 사용</string>
-  <string name="morphe_music_lyrics_surface_panel">패널</string>
   <string name="morphe_music_lyrics_surface_fullscreen">전체 화면</string>
-  <string name="morphe_music_lyrics_surface_pair_summary">패널: %1$s · 전체 화면: %2$s</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both_short">둘 다</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">다이내믹 (애니메이션)</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_static">다이내믹 (정적)</string>
-  <string name="morphe_music_lyrics_panel_bg_off">끔 (앱 기본값)</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both">전체 화면 &amp; 패널</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">텍스트 색상</string>
   <string name="morphe_music_lyrics_text_color_auto">앨범 색상</string>
   <string name="morphe_music_lyrics_text_color_preset_1">앰버</string>
@@ -1119,6 +1112,10 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_text_color_preset_5">라벤더</string>
   <string name="morphe_music_lyrics_text_color_preset_6">웜 화이트</string>
   <string name="morphe_music_lyrics_text_color_preset_7">검정</string>
+  <string name="morphe_music_lyrics_bg_color_preset_1">진한 보라색</string>
+  <string name="morphe_music_lyrics_bg_color_preset_2">버건디</string>
+  <string name="morphe_music_lyrics_bg_color_preset_3">진한 청록색</string>
+  <string name="morphe_music_lyrics_bg_color_preset_6">하얀</string>
   <string name="morphe_music_lyrics_duet_palette">듀엣 색상 편집</string>
   <string name="morphe_music_lyrics_duet_palette_flash">보컬 색상 구분</string>
   <string name="morphe_music_lyrics_duet_colors_title">듀엣 보컬 색상</string>
@@ -1240,7 +1237,12 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">정렬 적용</string>
   <string name="morphe_music_lyrics_transcribe_prompt">QuickLRC 기록 요청</string>
   <string name="morphe_music_lyrics_none_available">사용 가능한 가사가 없습니다</string>
+  <string name="morphe_music_lyrics_none_available_subtitle">아래의 새로고침을 길게 눌러 가사를 검색하거나 가져오세요</string>
   <string name="morphe_music_lyrics_instrumental">연주곡</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_1">흐름에 맡기고 음악을 즐기세요</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_2">보컬 없이 음악만 흐릅니다</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_3">편히 앉아 멜로디를 감상하세요</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_4">가사 없이 순수한 음악만</string>
   <string name="morphe_music_lyrics_show_instrumental_title">인스트루멘털 표시</string>
   <string name="morphe_music_lyrics_show_instrumental_summary">인스트루멘털 트랙의 경우 가사 페이지에 가사 대신 \"인스트루멘털\"을 표시합니다</string>
   <string name="morphe_music_lyrics_transcribe_working">기록하는 중</string>
@@ -1334,14 +1336,6 @@ LOGIN_INFO"</string>
   <string name="morphe_music_crossfade_pause_fade_duration_title">일시 중지 및 재개 페이드 지속 시간</string>
   <string name="morphe_music_crossfade_resume_fade_title">재개 시 페이드 인</string>
   <string name="morphe_music_crossfade_seek_duration_title">탐색 크로스페이드 지속 시간</string>
-  <string name="morphe_music_crossfade_setup_dialog_message">"크로스페이드는 두 곡을 동시에 재생하지만, 현재 스트리밍 방식으로는 불가능합니다. 이를 위해서는 'TV Simply' 클라이언트로 '비디오 스트림 스푸핑'을 켜야 합니다.
-
-크로스페이드를 켜면 이러한 설정이 자동으로 변경됩니다. 설정 화면을 나가면 앱이 재시작됩니다."</string>
-  <string name="morphe_music_crossfade_setup_dialog_confirm">활성화</string>
-  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_music_crossfade_setup_dialog_microg">\'Morphe MicroG 스트림 스푸핑\'이 꺼집니다</string>
-  <string name="morphe_music_crossfade_setup_dialog_title">크로스페이드 설정하기</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">크로스페이드 기능을 사용하려면 \'Spoof video streams\' 패치가 필요합니다. 해당 패치를 포함하여 앱을 다시 패치하세요</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">YouTube Music에서 재생</string>
@@ -1748,7 +1742,9 @@ LOGIN_INFO"</string>
   <string name="morphe_music_ask_music_replace_message">%s을(를) 다른 곡으로 교체</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">스펙트로그램</string>
-  <string name="morphe_music_spectrogram_summary">재생 중인 곡의 실시간 스펙트로그램을 보여주는 버튼을 플레이어 상단 바에 추가합니다</string>
+  <string name="morphe_music_spectrogram_summary">플레이어 메뉴에 스펙트로그램을 추가합니다. 곡의 실시간 스펙트로그램을 보여줍니다</string>
+  <string name="morphe_music_spectrogram_top_bar_button_title">상단 바의 스펙트로그램 버튼</string>
+  <string name="morphe_music_spectrogram_top_bar_button_summary">플레이어 메뉴의 스펙트로그램을 플레이어 상단 바로 이동합니다</string>
   <string name="morphe_music_spectrogram_settings">설정</string>
   <string name="morphe_music_spectrogram_now">현재</string>
   <string name="morphe_music_spectrogram_waiting">곡을 재생하면 여기에 표시됩니다</string>

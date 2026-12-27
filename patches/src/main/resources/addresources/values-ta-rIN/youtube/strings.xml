@@ -221,6 +221,8 @@ Second \"item\" text"</string>
   <string name="morphe_keyboard_shortcuts_show_list_summary">கட்டுப்பாடு அழுத்தப்படும்போது ஆப் அதன் சொந்த குறுக்குவழிப் பட்டியலைத் திறக்கும். அதை நிறுத்த இதை அணைக்கவும். கட்டுப்பாடு இன்னும் ஒரு குறுக்குவழியின் பகுதியாகச் செயல்படும்</string>
   <string name="morphe_keyboard_shortcuts_hide_controls_title">பிளேயர் கட்டுப்பாடுகளை மறைத்து வைத்திருங்கள்</string>
   <string name="morphe_keyboard_shortcuts_hide_controls_summary">குறுக்குவழி இடைநிறுத்தும்போது அல்லது தேடும்போது பிளேயர் கட்டுப்பாடுகள் தோன்றுவதை இது நிறுத்துகிறது, ஏனெனில் நீங்கள் பொத்தான்களுக்குப் பதிலாக விசைப்பலகையை அணுகினீர்கள்</string>
+  <!-- interaction.livecalendar.liveStreamCalendarPatch -->
+  <!-- 'Notify me' should be translated using the same localized wording YouTube displays for the button of an upcoming live stream. -->
   <!-- interaction.loop.loopCountPatch -->
   <string name="morphe_loop_count_screen_title">லூப் எண்ணிக்கை</string>
   <string name="morphe_loop_count_screen_summary">அடுத்த வீடியோவிற்கு முன்னே ஒரு வீடியோ எத்தனை முறை லூப் ஆக வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்</string>
@@ -349,7 +351,6 @@ Second \"item\" text"</string>
   <string name="morphe_save_to_playlist_search_hint">பிளேலிஸ்ட்டுகளைத் தேடவும்</string>
   <!-- interaction.postimages.openPostImagesFullscreenPatch -->
   <string name="morphe_open_post_images_fullscreen_title">பதிவுப் படங்களை முழுத் திரையில் திறக்கவும்</string>
-  <string name="morphe_open_post_images_fullscreen_summary">ஒரு பதிவின் படத்தை தட்டும்போது, அது பதிவுகளின் ஃபீடிற்குப் பதிலாக முழுத் திரையில் திறக்கும்</string>
   <!-- interaction.postimages.postImageDownloadPatch -->
   <string name="morphe_post_image_download_saved">%1$s படங்கள் %2$s-இல் சேமிக்கப்பட்டன</string>
   <string name="morphe_post_image_download_started">%s படங்கள் பதிவிறக்கம் செய்யப்படுகின்றன…</string>
@@ -497,7 +498,6 @@ Settings-ஐ அணுக, Navigation → Toolbar → Show Settings button வ�
   <string name="morphe_player_top_buttons_background_summary">பிளேயரின் மேற்பகுதியிலுள்ள பொத்தான்களுக்குப் பின்னாலும் கட்டுப்பாட்டுப் பொத்தான்களின் பின்னணியைக் காட்டுகிறது, இதனால் பிரகாசமான வீடியோக்களின் மீதும் அவை தெளிவாகத் தெரியும்</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">கண்ணாடி பிளேயர் கட்டுப்பாடுகளின் பின்னணி</string>
-  <string name="morphe_glass_player_control_buttons_summary">பிளேயர் கட்டுப்பாட்டு பொத்தான்கள், வீடியோ நேரம், முழுத்திரை விரைவு செயல்கள், SponsorBlock 건너뛰தல் பொத்தான்கள் மற்றும் ஸ்வைப் கட்டுப்பாட்டு மேலடுக்கு ஆகியவற்றின் பின்னணியை உறைபனி கண்ணாடி போல வரைகிறது. இதற்கு ஆண்ட்ராய்டு 12 அல்லது அதற்குப் பிந்தைய பதிப்பு தேவை</string>
   <string name="morphe_glass_player_control_buttons_edge_title">கிளாஸ் பிளேயர் கட்டுப்பாட்டு விளிம்பு</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">பிளேயர் கட்டுப்பாடுகளின் கிளாஸைச் சுற்றி ஒளி விளிம்பை வரைகிறது</string>
   <string name="morphe_glass_player_control_buttons_tint_title">கண்ணாடி பிளேயர் கட்டுப்பாடுகளின் நிறம்</string>
@@ -994,10 +994,6 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_unwatched_videos_search_title">தேடல் முடிவுகள்</string>
   <string name="morphe_unwatched_videos_channels_title">சேனல் பக்கங்கள்</string>
   <string name="morphe_unwatched_videos_about_category_title">பார்க்காத வீடியோக்களைப் பற்றி</string>
-  <string name="morphe_unwatched_videos_about_summary">"வீடியோக்களின் தம்ப்நெயிலில் உள்ள வாட்ச் பிராகிரஸ் பாரினால் வீடியோக்கள் மறைக்கப்படுகின்றன
-பிராகிரஸ் பார் இல்லாத வீடியோக்கள் எப்போதும் காட்டப்படும். Shorts, பிளேலிஸ்ட்கள் மற்றும் மிக்ஸ்கள் ஒருபோதும் மறைக்கப்படாது
-தேர்ந்தெடுக்கப்பட்ட திரைகள் வடிகட்டப்பட்டு டூல் பார் டொகிளைக் காண்பிக்கின்றன
-டூல் பார் டொகிளை பக்கத்தை மீண்டும் ஏற்றும். இங்கே ஃபில்டரை மாற்றிய பிறகு, அதை மீண்டும் வடிகட்ட பக்கத்தைப் புதுப்பிக்கவும் அல்லது மீண்டும் திறக்கவும்"</string>
   <string name="morphe_unwatched_videos_show_all">அனைத்து வீடியோக்களையும் காட்டு</string>
   <string name="morphe_unwatched_videos_chip">பார்க்கப்படாதவை</string>
   <string name="morphe_unwatched_videos_show_unwatched">பார்க்கப்படாத வீடியோக்களைக் காட்டு</string>
@@ -1114,40 +1110,22 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <!-- layout.hide.time.hideTimestampPatch -->
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">லிக்விட் கிளாஸ்</string>
-  <string name="morphe_liquid_glass_settings_summary">கண்ணாடி நேவிகேஷன் பார், மினிபிளேயர், மெனுக்கள், தம்ப்நைல் பேட்ஜ்கள் மற்றும் பிளேயர் மற்றும் மினிபிளேயர் பொத்தான்களை லிக்விட் கிளாஸாக வரைகிறது</string>
   <string name="morphe_liquid_glass_badges_summary">கிளாஸ் தம்ப்னைல் பேட்ஜ்களுக்கு லிக்விட் கிளாஸைப் பயன்படுத்துகிறது</string>
   <string name="morphe_liquid_glass_badges_title">தம்ப்னைல் பேட்ஜ்கள்</string>
   <string name="morphe_liquid_glass_menus_summary">கிளாஸ் ஷீட்கள், மெனுக்கள் மற்றும் பாப்அப்களுக்கு லிக்விட் கிளாஸைப் பயன்படுத்துகிறது</string>
   <string name="morphe_liquid_glass_menus_title">மெனுக்கள் மற்றும் பாப்அப்கள்</string>
   <string name="morphe_liquid_glass_miniplayer_summary">கிளாஸ் மினிமலிஸ்டிக் மினிபிளேயருக்கு லிக்விட் கிளாஸைப் பயன்படுத்துகிறது</string>
-  <string name="morphe_liquid_glass_miniplayer_title">மினிபிளேயர்</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">கிளாஸ் நேவிகேஷன் பாரிற்கு லிக்விட் கிளாஸைப் பயன்படுத்துகிறது</string>
-  <string name="morphe_liquid_glass_navigation_bar_title">நேவிகேஷன் பார்</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">கிளாஸ் பிளேயர் கட்டுப்பாடுகள் இயக்கத்தில் இருந்தால், அவை மற்றும் மினிபிளேயர் பொத்தான்களுக்கு லிக்விட் கிளாஸ் பயன்படுத்தப்படும்</string>
   <string name="morphe_liquid_glass_player_buttons_title">பிளேயர் மற்றும் மினிபிளேயர் பொத்தான்கள்</string>
-  <string name="morphe_liquid_glass_settings_summary_none">ஆன், ஆனால் எங்கும் பயன்படுத்தப்படவில்லை</string>
-  <string name="morphe_liquid_glass_settings_summary_off">ஆஃப்</string>
-  <string name="morphe_liquid_glass_settings_summary_on">ஆன்: %s</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">தனிப்பட்ட கண்ணாடி வட்டத்திற்குள் தேடல் பொத்தானைக் காட்டுகிறது</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">தனிப்பட்ட தேடல் பொத்தான்</string>
   <string name="morphe_liquid_glass_studio_enabled_summary">அனைத்து இடங்களிலும் லிக்விட் கிளாஸ் விளைவை ஆன் அல்லது ஆஃப் செய்கிறது</string>
-  <string name="morphe_liquid_glass_studio_hint">முன்னோட்டத்தை இழுக்கவும் அல்லது தாவல்களைத் தட்டவும்</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">உயர்த்தப்பட்ட கண்ணாடி லென்ஸுடன் தாவல்கள் முழுவதும் அழுத்தி இழுக்கவும்</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">தாவல்களை அழுத்தி நகர்த்தவும்</string>
-  <string name="morphe_liquid_glass_studio_note">கிளாஸ் நேவிகேஷன் பார், கிளாஸ் மினிபிளேயர், கிளாஸ் மெனுக்கள், கிளாஸ் தம்ப்னைல் பேட்ஜ்கள் மற்றும் கிளாஸ் பிளேயர் கட்டுப்பாடுகளின் மேல் லிக்விட் கிளாஸ் வரையப்படும். அவற்றை அவற்றின் சொந்த அமைப்புகளில் இயக்கவும். மினிபிளேயர் பொத்தான்கள், கிளாஸ் பிளேயர் கட்டுப்பாடுகளின் அமைப்பையே பயன்படுத்தும்</string>
-  <string name="morphe_liquid_glass_studio_preview_dark">இருண்ட</string>
-  <string name="morphe_liquid_glass_studio_preview_light">வெளிச்சமான</string>
-  <string name="morphe_liquid_glass_studio_preview_move">நகர்த்து</string>
-  <string name="morphe_liquid_glass_studio_preview_pause">இடைநிறுத்து</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_home">முகப்பு</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_shorts">Shorts</string>
   <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">சந்தாக்கள்</string>
-  <string name="morphe_liquid_glass_studio_preview_tab_you">நீங்கள்</string>
-  <string name="morphe_liquid_glass_studio_section_navigation_bar">வழிசெலுத்தல் பட்டை</string>
   <string name="morphe_liquid_glass_studio_section_where">இதை எங்கு பயன்படுத்துவது</string>
   <string name="morphe_liquid_glass_studio_tint_summary">பிரகாசமான உள்ளடக்கத்தின் மீதும் ஐகான்கள் மற்றும் உரையை எளிதாகப் படிக்கும் வகையில் ஒரு மென்மையான அடுக்கைச் சேர்க்கிறது</string>
   <string name="morphe_liquid_glass_studio_tint_title">டிண்ட்</string>
-  <string name="morphe_liquid_glass_studio_title">லிக்விட் கிளாஸ்</string>
   <!-- layout.livechat.liveChatTranslatePatch -->
   <string name="morphe_live_chat_translate_screen_title">நேரலை அரட்டை மொழிபெயர்ப்பு</string>
   <string name="morphe_live_chat_translate_screen_summary">நேரலை அரட்டை மற்றும் நேரலை அரட்டை மறுஇயக்க செய்திகளை மொழிபெயர்க்கவும்</string>
@@ -1313,8 +1291,6 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_shorts_like_photo_studio_enabled_summary">Shorts-இல் மட்டும் விருப்பப்பட்ட இதயத்தை மாற்றுகிறது</string>
   <string name="morphe_shorts_like_photo_studio_enabled_title">Shorts-இல் காண்பிக்கவும்</string>
   <string name="morphe_shorts_like_photo_studio_heart_fill">இதய நிரப்புதல்</string>
-  <string name="morphe_shorts_like_photo_studio_hint">சோதிக்க இதயத்தைத் தட்டவும்</string>
-  <string name="morphe_shorts_like_photo_studio_original">அசல் PNG</string>
   <string name="morphe_shorts_like_photo_studio_pick">புகைப்படம் அல்லது PNG-ஐத் தேர்ந்தெடுக்கவும்</string>
   <string name="morphe_shorts_like_photo_studio_preview_liked_custom">புகைப்படத்துடன் விருப்பப்பட்டது. விருப்பமில்லாததாக மாற்ற தட்டவும்</string>
   <string name="morphe_shorts_like_photo_studio_preview_liked_no_photo">விருப்பப்பட்டது. கீழே ஒரு புகைப்படத்தைத் தேர்ந்தெடுக்கவும்</string>
@@ -1322,15 +1298,8 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_shorts_like_photo_studio_preview_unliked">விருப்பமில்லை. விருப்பப்படுத்த தட்டவும்</string>
   <string name="morphe_shorts_like_photo_studio_rim_summary">இதயம் நிரப்பப்பட்ட புகைப்படங்களைச் சுற்றி மெல்லிய விளிம்பைச் சேர்க்கிறது</string>
   <string name="morphe_shorts_like_photo_studio_rim_title">மெல்லிய வெள்ளை விளிம்பு</string>
-  <string name="morphe_shorts_like_photo_studio_section_options">விருப்பங்கள்</string>
-  <string name="morphe_shorts_like_photo_studio_section_shape">வடிவத்தை நிரப்பு</string>
   <string name="morphe_shorts_like_photo_studio_size_summary">பெரிய புகைப்படம் சிவப்பு விளிம்புகளை முழுமையாக மறைக்கிறது</string>
   <string name="morphe_shorts_like_photo_studio_size_title">புகைப்பட அளவு</string>
-  <string name="morphe_shorts_like_photo_studio_title">Shorts விருப்பப்பட்ட இதயம்</string>
-  <string name="morphe_shorts_like_photo_summary_heart_fill">இதயத்தை நிரப்பு, Shorts-இல் மட்டும்</string>
-  <string name="morphe_shorts_like_photo_summary_no_photo">Shorts-ல் விருப்பப்பட்ட இதயத்தை நிரப்ப ஒரு PNG அல்லது புகைப்படத்தைத் தேர்வு செய்யவும்</string>
-  <string name="morphe_shorts_like_photo_summary_off">அணைக்கப்பட்டது. புகைப்படம் சேமிக்கப்பட்டது</string>
-  <string name="morphe_shorts_like_photo_summary_original">அசல் PNG, Shorts-ல் மட்டும்</string>
   <string name="morphe_shorts_like_photo_toast_invalid">அந்தப் படத்தை ஏற்ற முடியவில்லை</string>
   <string name="morphe_shorts_like_photo_toast_updated">Shorts விருப்ப இதய அடையாளம் புதுப்பிக்கப்பட்டது</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
@@ -1342,19 +1311,13 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <!-- layout.shortsseekbar.shortsSeekbarPositionPatch -->
   <string name="morphe_shorts_seekbar_position_title">Shorts சீக் பார்</string>
   <string name="morphe_shorts_seekbar_position_summary">Shorts பிளேயரின் seekbar-ஐ நகர்த்தி அதன் பக்க ஓரங்களை மாற்றவும்</string>
-  <string name="morphe_shorts_seekbar_position_summary_default">இயல்பு நிலை</string>
-  <string name="morphe_shorts_seekbar_position_summary_height">உயரம் %s%%</string>
   <string name="morphe_shorts_seekbar_studio_height_summary">சீக் பாரை கீழிருந்து (0%) மேலേക്ക് (100%) நகர்த்தவும்</string>
   <string name="morphe_shorts_seekbar_studio_height_title">உயரம்</string>
-  <string name="morphe_shorts_seekbar_studio_note">சீக் பாரை அந்த உயரத்தில் வைக்க மேலே உள்ள முன்னோட்டத்தில் தொட்டு and நகர்த்தவும்</string>
   <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (சுமார் %2$s dp)</string>
-  <string name="morphe_shorts_seekbar_studio_section_position">நிலை</string>
   <string name="morphe_shorts_seekbar_studio_side_margin_summary">திரையின் உருண்டையான மூலைகளிலிருந்து சீக் பாரின் முனைகளைத் தள்ளி வைத்திருக்கும். 0 என்பது இயல்புநிலை ஓரத்தை வைத்திருக்கும்</string>
   <string name="morphe_shorts_seekbar_studio_side_margin_title">பக்க இடைவெளி</string>
-  <string name="morphe_shorts_seekbar_studio_title">Shorts சீக் பார்</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">ஸ்நாக் பார்</string>
-  <string name="morphe_snackbar_screen_summary">Snackbar-களை மறைக்கவும் அல்லது அவற்றின் நிறங்கள் மற்றும் வடிவத்தை மாற்றவும்</string>
   <string name="morphe_custom_snackbar_color_dark_title">டார்க் தீம் பின்னணி வண்ணம்</string>
   <string name="morphe_custom_snackbar_color_dark_summary">டார்க் தீமில் உள்ள ஸ்நாக் பார்களின் பின்னணி வண்ணம். வாசிப்பதற்கு எது எளிதாக இருக்குமோ, அதற்கேற்ப உரை கருப்பு அல்லது வெள்ளை நிறத்தில் இருக்கும்</string>
   <string name="morphe_custom_snackbar_color_light_title">லைட் தீம் பின்னணி வண்ணம்</string>
@@ -1380,6 +1343,7 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_splash_screen_style_entry_7">Morphe Glow 1</string>
   <string name="morphe_splash_screen_style_entry_8">Morphe Glow 2</string>
   <!-- layout.thumbnails.bypassImageRegionRestrictionsPatch -->
+  <!-- layout.thumbnails.uncensorThumbnailsPatch -->
   <!-- layout.widesearchbar.wideSearchBarPatch -->
   <!-- misc.aislist.aiSListPatch -->
   <string name="morphe_hide_aislist_blocklist_home_ai_hint">AiSList தரவுத்தளத்தைப் பயன்படுத்தி ஸ்லாப் மற்றும் செயற்கை குரல் அல்லது காட்சி பதிவேற்றங்களைத் தடுக்கவும்</string>
@@ -1652,11 +1616,14 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_replay_video_swipe_preview">%s விநாடிகள் மீண்டும் காண்பி</string>
   <string name="morphe_replay_video_unavailable">இந்த வீடியோவிற்கு மெதுவான ரீப்ளே வசதி இல்லை</string>
   <!-- video.speed.shorts.shortsPlaybackSpeedFlyoutPatch -->
+  <!-- video.speed.shorts.shortsSpeedLockPatch -->
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_enabled_ai_hint">TTS மூலம் மொழிபெயர்க்கப்பட்ட வசனங்களை உரக்கப் பேசி வெளிநாட்டு வீடியோக்களை டப் செய்யுங்கள்</string>
   <!-- %s is dollar cost, e.g., $0.10 per 100 hours -->
   <string name="morphe_vot_no_captions">இந்த வீடியோவில் மொழிபெயர்ப்பதற்கான வசனங்கள் இல்லை</string>
   <string name="morphe_vot_voice_unavailable">குரல் %1$s பதிலளிக்கவில்லை, %2$s பயன்படுத்தப்படுகிறது</string>
+  <!-- Translation provider while a Yandex voice is selected. The placeholder is the provider used until the voice is ready, such as Google Translate. -->
+  <!-- Which part of a file is being sent, such as "Part 1 of 3". -->
   <!-- Shared YouTube strings -->
   <string name="morphe_all_settings">அனைத்து அமைப்புகள்</string>
   <string name="morphe_clear_all">அனைத்தையும் அழிக்கவும்</string>

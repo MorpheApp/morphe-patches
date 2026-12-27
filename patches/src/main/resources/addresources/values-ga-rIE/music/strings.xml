@@ -219,8 +219,6 @@ Fillteán easpórtála: %s"</string>
   <string name="morphe_music_crossfade_screen_title">Traschéimniú</string>
   <string name="morphe_music_crossfade_screen_summary">Cumasc rianta go réidh lena chéile</string>
   <string name="morphe_music_crossfade_enabled_title">Cumasaigh traschéimniú</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">Chun traschéimniú a úsáid, athraigh an \'Cliant réamhshocraithe\' de na \'Sruthanna físe spoof\' go \'TV Simply\' nó \'visionOS\'</string>
   <string name="morphe_music_crossfade_curve_title">Cuar céimnithe</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">Cumhacht chomhionann</string>
   <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">Greim chaolchúiseach</string>
@@ -243,9 +241,6 @@ Fillteán easpórtála: %s"</string>
   <string name="morphe_music_crossfade_paused_toast">Traschéimniú curtha ar sos don seisiún seo</string>
   <string name="morphe_music_crossfade_resumed_toast">Atosaíodh traschéimniú</string>
   <string name="morphe_music_crossfade_video_mode_disabled_toast">Níl mód físe ar fáil agus traschéimniú cumasaithe</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_visionos_toast">Ní oibríonn Crossfade le \'visionOS\'. Athraigh \'Default client\' do \'Spoof video streams\' go \'TV Simply\'</string>
-  <string name="morphe_music_crossfade_spoof_client_toast">Ní oibríonn Crossfade leis an gcliant sruthaithe bréige seo</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">Tá croschéimniú as le linn craolta</string>
   <string name="morphe_music_crossfade_about_how_title">Conas a oibríonn sé</string>
   <string name="morphe_music_crossfade_about_how_summary">"Forluíonn traschéimniú deireadh amhráin amháin le tús an chéad amhráin eile, ag baint úsáide as do ré agus do chuar.
@@ -1061,10 +1056,13 @@ Fianáin riachtanacha: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Ní aibhsítear ach an focal gníomhach, agus déantar na focail roimhe sin a dhoiléiriú arís</string>
   <string name="morphe_music_lyrics_scroll_animation_title">Beochan scrollaithe</string>
-  <string name="morphe_music_lyrics_scroll_animation_summary">Bogann Spring gach líne beagán tar éis an líne thuas. Is moille atá Relaxed agus coinníonn sé línte neamhghníomhacha ar an méid iomlán. Sábhálann Simple ceallraigh ar ghléasanna nach bhfuil chomh tapa</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">Simplí</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Earrach</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Réidh</string>
+  <string name="morphe_music_lyrics_scroll_animation_style_label">Stíl animeacháin</string>
+  <string name="morphe_music_lyrics_scroll_animation_simple_desc">Bogann gach líne le chéile le scrollú díreach, rud a shábhálann ceallraí ar ghléasanna níos moille</string>
+  <string name="morphe_music_lyrics_scroll_animation_spring_desc">Bogann gach líne beagán tar éis na líne thuas di le cuar spriongaí réidh</string>
+  <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Scrollann níos moille le tonn mhín agus coimeádann línte neamhghníomhacha an méid iomlán</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Déan línte neamhghníomhacha doiléir</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">Déanann sé gach líne nach bhfuil á canadh faoi láthair a dhoiléiriú go bog — bíonn an doiléiriú níos láidre dá fhaide amach ón lár (Android 12 agus níos déanaí). Roimh Android 12, fanann línte nach bhfuil gníomhach géar.</string>
   <string name="morphe_music_lyrics_gap_dots_title">Taispeáin poncanna don bhriseadh uirlise</string>
@@ -1075,6 +1073,8 @@ Fianáin riachtanacha: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_line_scale_summary">Tarraingíonn sé gach líne nach bhfuil á canadh faoi láthair beagán níos lú, chomh maith le í a dhéanamh níos doiléire</string>
   <string name="morphe_music_lyrics_split_background_title">Taispeáin guthanna tacaíochta ar leithligh</string>
   <string name="morphe_music_lyrics_split_background_summary">Scarann ​​sé guthanna tacaíochta agus armóin ón bpríomhlíne. Bogann sé guth tacaíochta atá scríofa idir lúibíní — mar shampla, \"(Oh) I want you\" — amach ón líne amhránaíochta agus cuireann sé i líne ar leith é, líne atá níos éadroime.</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_title">Coinnigh lúibíní ar ghutaí cúlra</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_summary">Coinníonn lúibíní cosúil le \"(Oh)\" timpeall ar ghutaí cúlra, lena n-aistriúcháin agus romhaniú san áireamh</string>
   <string name="morphe_music_lyrics_hidden_lines_title">Folaigh línte liricí</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_none">As</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_played">Línte seinnte</string>
@@ -1100,14 +1100,7 @@ Fianáin riachtanacha: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_appearance_separate_title">Painéal ar leith agus lánscáileán</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Úsáid stíleanna cúlra éagsúla don phainéal liricí agus don scáileán iomlán</string>
   <string name="morphe_music_lyrics_text_color_separate_summary">Úsáid méid téacs agus dath éagsúil don phainéal liricí agus don scáileán iomlán</string>
-  <string name="morphe_music_lyrics_surface_panel">Painéal</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Lánscáileán</string>
-  <string name="morphe_music_lyrics_surface_pair_summary">Painéal: %1$s · Lánscáileán: %2$s</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both_short">An dá cheann</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Dinimiciúil (Beoite)</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dinimiciúil (Statach)</string>
-  <string name="morphe_music_lyrics_panel_bg_off">Múchta (Réamhshocrú an aip)</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both">Lánscáileán &amp; painéal</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Dath an téacs</string>
   <string name="morphe_music_lyrics_text_color_auto">Dath an albaim</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Ómra</string>
@@ -1117,6 +1110,10 @@ Fianáin riachtanacha: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_text_color_preset_5">Labhandar</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Bán te</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Dubh</string>
+  <string name="morphe_music_lyrics_bg_color_preset_1">Corcra dorcha</string>
+  <string name="morphe_music_lyrics_bg_color_preset_2">Burgúnd</string>
+  <string name="morphe_music_lyrics_bg_color_preset_3">Gormghlas dorcha</string>
+  <string name="morphe_music_lyrics_bg_color_preset_6">Bán</string>
   <string name="morphe_music_lyrics_duet_palette">Cuir dathanna duet in eagar</string>
   <string name="morphe_music_lyrics_duet_palette_flash">Déan idirdhealú idir dathanna gutha</string>
   <string name="morphe_music_lyrics_duet_colors_title">Dathanna gutha i nduét</string>
@@ -1238,7 +1235,12 @@ Tapáil thíos faoi dhó chun deighleog SponsorBlock a thaifeadadh"</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Cuir ailíniú i bhfeidhm</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Iarr tras-scríbhinn QuickLRC</string>
   <string name="morphe_music_lyrics_none_available">Níl aon liricí ar fáil</string>
+  <string name="morphe_music_lyrics_none_available_subtitle">Brúigh agus coinnigh an athnuachan thíos chun liricí a chuardach nó a iompórtáil</string>
   <string name="morphe_music_lyrics_instrumental">Uirlise</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_1">Lig dó sruthú agus bain sult as an gceol</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_2">Gan gutaí anseo, ach an ceol amháin</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_3">Suigh siar agus lig don fhonn seinm</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_4">Ceol glan, gan focail de dhíth</string>
   <string name="morphe_music_lyrics_show_instrumental_title">Taispeáin Uirlise</string>
   <string name="morphe_music_lyrics_show_instrumental_summary">Taispeánann \"Uirlise\" ar leathanach na liricí le haghaidh rianta uirlise in ionad liricí</string>
   <string name="morphe_music_lyrics_transcribe_working">Ag tras-scríobh</string>
@@ -1332,14 +1334,6 @@ Tagann liricí ó sheirbhísí tríú páirtí nach bhfuil cleamhnaithe le, urra
   <string name="morphe_music_crossfade_pause_fade_duration_title">Fad an chéimnithe agus an próiseas á chur ar sos nó á atosú</string>
   <string name="morphe_music_crossfade_resume_fade_title">Tosaigh le céimniú isteach</string>
   <string name="morphe_music_crossfade_seek_duration_title">Fad an tras-chéimnithe a shocrú</string>
-  <string name="morphe_music_crossfade_setup_dialog_message">"Seinneann traschéimniú dhá amhrán ag an aon am, rud nach féidir leis an sruthú reatha a dhéanamh. Teastaíonn 'Sruthanna físeáin a mhaimsiú' cur ar siúl leis an gcliant 'TV Simply'.
-
-Athraíonn cur traschéimniú ar siúl na socruithe seo duit. Atógraíonn an app nuair a fhágann tú na socruithe."</string>
-  <string name="morphe_music_crossfade_setup_dialog_confirm">Cuir ar siúl</string>
-  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_music_crossfade_setup_dialog_microg">Cuirfear \"Morphe MicroG stream spoofing\" as falbh</string>
-  <string name="morphe_music_crossfade_setup_dialog_title">Socrú traschéimniú</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">Teastaíonn an paiste \'Spoof video streams\' le haghaidh Crossfade. Cuir an paiste i bhfeidhm ar an aip arís, agus an paiste sin san áireamh.</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Seinn ar YouTube Music</string>
@@ -1746,7 +1740,9 @@ Stóráil
   <string name="morphe_music_ask_music_replace_message">Cuir amhrán eile in áit %s</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">Speictrigram</string>
-  <string name="morphe_music_spectrogram_summary">Cuireann cnaipe leis an barra uachtarach den seinnteoir a thaispeánann speictrigram beo den amhrán</string>
+  <string name="morphe_music_spectrogram_summary">Cuireann Speictreagram leis an roghchlár seinnteora, a thaispeánann speictreagram bheo den amhrán</string>
+  <string name="morphe_music_spectrogram_top_bar_button_title">Cnaipe Speictreagram sa bharra uachtair</string>
+  <string name="morphe_music_spectrogram_top_bar_button_summary">Bogann Speictreagram ó roghchlár an seinnteora go barr an tseinnteora</string>
   <string name="morphe_music_spectrogram_settings">Settings</string>
   <string name="morphe_music_spectrogram_now">anois</string>
   <string name="morphe_music_spectrogram_waiting">Seinn amhrán chun é a fheiceáil anseo</string>

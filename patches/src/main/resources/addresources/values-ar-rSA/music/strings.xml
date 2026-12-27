@@ -219,8 +219,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_screen_title">تلاشي</string>
   <string name="morphe_music_crossfade_screen_summary">امزج المسارات مع بعضها بسلاسة</string>
   <string name="morphe_music_crossfade_enabled_title">تفعيل التلاشي</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">لاستخدام التلاشي المتقاطع، قم بتغيير \"العميل الافتراضي\" في \"انتحال تدفقات الفيديو\" إلى \"TV Simply\" أو \"visionOS\"</string>
   <string name="morphe_music_crossfade_curve_title">منحنى التلاشي</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">قوة متساوية</string>
   <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">تأخير لطيف</string>
@@ -243,9 +241,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_paused_toast">تم إيقاف التلاشي التدريجي لهذه الجلسة</string>
   <string name="morphe_music_crossfade_resumed_toast">تم استئناف التلاشي التدريجي</string>
   <string name="morphe_music_crossfade_video_mode_disabled_toast">وضع الفيديو غير متاح أثناء تمكين التلاشي التدريجي</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_visionos_toast">التلاشي المتداخل لا يعمل مع \'visionOS\'. قم بتغيير \'العميل الافتراضي\' في \'تزييف تدفقات الفيديو\' إلى \'TV Simply\'</string>
-  <string name="morphe_music_crossfade_spoof_client_toast">التلاشي المتقاطع لا يعمل مع عميل تدفق المحاكاة هذا</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">التلاشي المتقاطع متوقف أثناء الإرسال</string>
   <string name="morphe_music_crossfade_about_how_title">كيف يعمل</string>
   <string name="morphe_music_crossfade_about_how_summary">"يعمل التلاشي المتقاطع على دمج نهاية أغنية مع بداية الأغنية التالية، باستخدام المدة والمنحنى اللذين اخترتهما
@@ -1061,10 +1056,13 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">كاراوكي</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">تمييز الكلمة النشطة فقط وتعتيم الكلمات السابقة مرة أخرى</string>
   <string name="morphe_music_lyrics_scroll_animation_title">رسوم متحركة للتمرير</string>
-  <string name="morphe_music_lyrics_scroll_animation_summary">يتحرك النمط «Spring» كل سطر بعد السطر الذي يعلوه بقليل. النمط «Relaxed» أبطأ ويُبقي الأسطر غير النشطة بالحجم الكامل. النمط «Simple» يوفر البطارية على الأجهزة الأبطأ</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">بسيط</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">زنبركي</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">مريح</string>
+  <string name="morphe_music_lyrics_scroll_animation_style_label">نمط الحركة</string>
+  <string name="morphe_music_lyrics_scroll_animation_simple_desc">يحرك جميع الأسطر معًا بتمرير مباشر، مما يوفر البطارية على الأجهزة الأبطأ</string>
+  <string name="morphe_music_lyrics_scroll_animation_spring_desc">يحرك كل سطر بعد السطر الذي فوقه بقليل بمنحنى نابض سلس</string>
+  <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">يتمرر ببطء أكبر مع موجة لطيفة ويُبقي الأسطر غير النشطة بالحجم الكامل</string>
   <string name="morphe_music_lyrics_blur_inactive_title">تضبيب الأسطر غير النشطة</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">يقوم بتضبيب كل سطر لا يتم غناؤه حالياً بشكل خفيف، ويزداد التضبيب كلما ابتعد السطر (Android 12 والإصدارات الأحدث). قبل Android 12، تظل الأسطر غير النشطة واضحة</string>
   <string name="morphe_music_lyrics_gap_dots_title">إظهار نقاط الفاصل الموسيقي</string>
@@ -1075,6 +1073,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_line_scale_summary">يرسم كل سطر ليس جزءًا من الغناء الحالي بشكل أصغر قليلاً، فوق تعتيمه</string>
   <string name="morphe_music_lyrics_split_background_title">إظهار الأصوات الخلفية بشكل منفصل</string>
   <string name="morphe_music_lyrics_split_background_summary">يفصل الأصوات الخلفية والتوافق عن السطر الرئيسي. ينقل صوت خلفية مكتوب بين أقواس، مثل \"(أوه) أريدك\"، خارج السطر المغني إلى سطر أكثر تعتيمًا خاصًا به</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_title">الاحتفاظ بالأقواس في الأصوات الخلفية</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_summary">يُبقي الأقواس مثل \"(Oh)\" حول الأصوات الخلفية، بما في ذلك ترجماتها وكتابتها بالحروف اللاتينية</string>
   <string name="morphe_music_lyrics_hidden_lines_title">إخفاء أسطر كلمات الأغنية</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_none">متوقف</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_played">الأسطر المُشغّلة</string>
@@ -1100,14 +1100,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_appearance_separate_title">فصل اللوحة ووضع ملء الشاشة</string>
   <string name="morphe_music_lyrics_bg_separate_summary">استخدام أنماط خلفية مختلفة للوحة كلمات الأغاني ووضع ملء الشاشة</string>
   <string name="morphe_music_lyrics_text_color_separate_summary">استخدام حجم نص ولون مختلفين للوحة كلمات الأغاني والشاشة الكاملة</string>
-  <string name="morphe_music_lyrics_surface_panel">اللوحة</string>
   <string name="morphe_music_lyrics_surface_fullscreen">ملء الشاشة</string>
-  <string name="morphe_music_lyrics_surface_pair_summary">اللوحة: %1$s · ملء الشاشة: %2$s</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both_short">كلاهما</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">ديناميكي (متحرك)</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_static">ديناميكي (ثابت)</string>
-  <string name="morphe_music_lyrics_panel_bg_off">متوقف (الافتراضي للتطبيق)</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both">ملء الشاشة &amp; اللوحة</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">لون النص</string>
   <string name="morphe_music_lyrics_text_color_auto">لون الألبوم</string>
   <string name="morphe_music_lyrics_text_color_preset_1">كهرماني</string>
@@ -1117,6 +1110,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_text_color_preset_5">لافندر</string>
   <string name="morphe_music_lyrics_text_color_preset_6">أبيض دافئ</string>
   <string name="morphe_music_lyrics_text_color_preset_7">أسود</string>
+  <string name="morphe_music_lyrics_bg_color_preset_1">بنفسجي داكن</string>
+  <string name="morphe_music_lyrics_bg_color_preset_2">عنابي</string>
+  <string name="morphe_music_lyrics_bg_color_preset_3">أزرق مخضر داكن</string>
+  <string name="morphe_music_lyrics_bg_color_preset_6">أبيض</string>
   <string name="morphe_music_lyrics_duet_palette">تعديل ألوان الدويتو</string>
   <string name="morphe_music_lyrics_duet_palette_flash">تمييز ألوان الأصوات الغنائية</string>
   <string name="morphe_music_lyrics_duet_colors_title">ألوان صوت الدويتو</string>
@@ -1238,7 +1235,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">تطبيق المحاذاة</string>
   <string name="morphe_music_lyrics_transcribe_prompt">طلب نسخ QuickLRC</string>
   <string name="morphe_music_lyrics_none_available">لا توجد كلمات متاحة</string>
+  <string name="morphe_music_lyrics_none_available_subtitle">اضغط مطولاً على التحديث أدناه للبحث عن كلمات الأغاني أو استيرادها</string>
   <string name="morphe_music_lyrics_instrumental">مقطوعة موسيقية</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_1">دعها تتدفق واستمتع بالموسيقى</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_2">لا توجد أصوات هنا، الموسيقى فقط</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_3">استرخِ ودع اللحن يعزف</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_4">موسيقى خالصة، لا حاجة للكلمات</string>
   <string name="morphe_music_lyrics_show_instrumental_title">إظهار مقطوعة موسيقية</string>
   <string name="morphe_music_lyrics_show_instrumental_summary">يظهر كلمة \"مقطوعة موسيقية\" في صفحة كلمات الأغاني للمقطوعات الموسيقية بدلاً من الكلمات</string>
   <string name="morphe_music_lyrics_transcribe_working">جارٍ النسخ</string>
@@ -1332,14 +1334,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_pause_fade_duration_title">مدة التلاشي عند الإيقاف المؤقت والاستئناف</string>
   <string name="morphe_music_crossfade_resume_fade_title">تلاشٍ تدريجي عند الاستئناف</string>
   <string name="morphe_music_crossfade_seek_duration_title">مدة التلاشي المتقاطع عند الانتقال</string>
-  <string name="morphe_music_crossfade_setup_dialog_message">"يقوم التلاشي المتقاطع بتشغيل أغنيتين في آن واحد، وهو ما لا يمكن للبث الحالي القيام به. يتطلب ذلك تفعيل \"محاكاة تدفقات الفيديو\" باستخدام عميل \"TV Simply\".
-
-تفعيل التلاشي المتقاطع يغير هذه الإعدادات نيابة عنك. سيعيد التطبيق التشغيل عند مغادرة الإعدادات."</string>
-  <string name="morphe_music_crossfade_setup_dialog_confirm">تشغيل</string>
-  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_music_crossfade_setup_dialog_microg">سيتم إيقاف تشغيل \'Morphe MicroG Stream Spoofing\'</string>
-  <string name="morphe_music_crossfade_setup_dialog_title">إعداد التلاشي المتقاطع</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">يتطلب التلاشي المتقاطع رقعة \"تزييف تدفقات الفيديو\". قم بتثبيت الرقعة للتطبيق مرة أخرى مع تضمينها</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">تشغيل على YouTube Music</string>
@@ -1746,7 +1740,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_ask_music_replace_message">استبدل %s بأغنية أخرى</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">مخطط الطيف</string>
-  <string name="morphe_music_spectrogram_summary">يضيف زرًا إلى الشريط العلوي للمشغل يعرض مخطط طيف مباشر للأغنية</string>
+  <string name="morphe_music_spectrogram_summary">يضيف مخطط الطيف إلى قائمة المشغل، والذي يعرض مخططًا طيفيًا مباشرًا للأغنية</string>
+  <string name="morphe_music_spectrogram_top_bar_button_title">زر مخطط الطيف في الشريط العلوي</string>
+  <string name="morphe_music_spectrogram_top_bar_button_summary">ينقل مخطط الطيف من قائمة المشغل إلى الشريط العلوي للمشغل</string>
   <string name="morphe_music_spectrogram_settings">الإعدادات</string>
   <string name="morphe_music_spectrogram_now">الآن</string>
   <string name="morphe_music_spectrogram_waiting">شغّل أغنية لرؤية الطيف هنا</string>

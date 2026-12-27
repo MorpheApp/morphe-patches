@@ -219,8 +219,6 @@ Dışa aktarma klasörü: %s"</string>
   <string name="morphe_music_crossfade_screen_title">Geçiş</string>
   <string name="morphe_music_crossfade_screen_summary">Parçaları yumuşak bir şekilde birbirine karıştırır</string>
   <string name="morphe_music_crossfade_enabled_title">Geçişi etkinleştir</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">Crossfade\'ü kullanmak için \'Video akışlarını taklit et\' kısmındaki \'Varsayılan istemci\' ayarını \'TV Simply\' veya \'visionOS\' olarak değiştirin</string>
   <string name="morphe_music_crossfade_curve_title">Solma eğrisi</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">Eşit güç</string>
   <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">Hafif tutma</string>
@@ -243,9 +241,6 @@ Dışa aktarma klasörü: %s"</string>
   <string name="morphe_music_crossfade_paused_toast">Geçiş bu oturum için duraklatıldı</string>
   <string name="morphe_music_crossfade_resumed_toast">Geçiş devam ettirildi</string>
   <string name="morphe_music_crossfade_video_mode_disabled_toast">Geçiş etkinken video modu kullanılamaz</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_visionos_toast">Çapraz geçiş \'visionOS\' ile çalışmaz. \'Video akışlarını taklit et\' \'Varsayılan istemci\' ayarını \'TV Simply\' olarak değiştirin</string>
-  <string name="morphe_music_crossfade_spoof_client_toast">Crossfade, bu spoof akış istemcisiyle çalışmaz</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">Yayınlama sırasında çapraz geçiş kapalı</string>
   <string name="morphe_music_crossfade_about_how_title">Nasıl çalışır</string>
   <string name="morphe_music_crossfade_about_how_summary">"Crossfade, bir şarkının sonunu sonrakinin başlangıcıyla üst üste bindirir, sürenizi ve eğrinizi kullanır.
@@ -1061,10 +1056,13 @@ Gerekli çerezler: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Yalnızca aktif kelimeyi vurgular ve önceki kelimeleri tekrar karartır</string>
   <string name="morphe_music_lyrics_scroll_animation_title">Kaydırma animasyonu</string>
-  <string name="morphe_music_lyrics_scroll_animation_summary">Spring, her satırı kendinden önceki satırdan biraz sonra hareket ettirir. Relaxed daha yavaştır ve etkin olmayan satırları tam boyutta tutar. Simple, daha yavaş cihazlarda pil tasarrufu sağlar</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">Simple</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Spring</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Relaxed</string>
+  <string name="morphe_music_lyrics_scroll_animation_style_label">Animasyon stili</string>
+  <string name="morphe_music_lyrics_scroll_animation_simple_desc">Tüm satırları doğrudan kaydırarak hareket ettirir, daha yavaş cihazlarda pil tasarrufu sağlar</string>
+  <string name="morphe_music_lyrics_scroll_animation_spring_desc">Her satırı, üstündeki satırdan biraz sonra yumuşak bir yay eğrisiyle hareket ettirir</string>
+  <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Hafif bir dalgayla daha yavaş kaydırır ve etkin olmayan satırları tam boyutta tutar</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Aktif olmayan satırları bulanıklaştır</string>
   <string name="morphe_music_lyrics_blur_inactive_summary">Şu anda söylenmeyen her satırı hafifçe bulanıklaştırır, uzaklaştıkça bu etki artar (Android 12 ve sonrası). Android 12 öncesinde aktif olmayan satırlar net kalır</string>
   <string name="morphe_music_lyrics_gap_dots_title">Enstrümantal ara noktalarını göster</string>
@@ -1075,6 +1073,8 @@ Gerekli çerezler: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_line_scale_summary">Şu an söylenmeyen her satırı biraz daha küçük çizer, üstüne karartma efekti uygular</string>
   <string name="morphe_music_lyrics_split_background_title">Arka plan vokallerini ayrı göster</string>
   <string name="morphe_music_lyrics_split_background_summary">Arka plan vokallerini ve uyumu ana satırdan ayırır. Parantez içinde yazılan arka plan vokallerini, örn. \"(Oh) Seni istiyorum\", ana satırdan çıkarıp kendine özgü bir karartılmış satıra taşır</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_title">Arka plan vokallerinde parantezleri koru</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_summary">Arka plan vokallerinin çevirileri ve romanizasyonları dahil olmak üzere, \"(Oh)\" gibi parantezleri korur</string>
   <string name="morphe_music_lyrics_hidden_lines_title">Şarkı sözü satırlarını gizle</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_none">Kapalı</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_played">Çalınan satırlar</string>
@@ -1100,14 +1100,7 @@ Gerekli çerezler: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_appearance_separate_title">Panel ve tam ekranı ayır</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Şarkı sözü paneli ve tam ekran için farklı arka plan stilleri kullan</string>
   <string name="morphe_music_lyrics_text_color_separate_summary">Şarkı sözleri paneli ve tam ekran için farklı metin boyutu ve rengi kullanın</string>
-  <string name="morphe_music_lyrics_surface_panel">Panel</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Tam ekran</string>
-  <string name="morphe_music_lyrics_surface_pair_summary">Panel: %1$s · Tam ekran: %2$s</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both_short">Her ikisi</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Dinamik (Animasyonlu)</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dinamik (Statik)</string>
-  <string name="morphe_music_lyrics_panel_bg_off">Kapalı (Uygulama varsayılanı)</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both">Tam ekran &amp; panel</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Metin rengi</string>
   <string name="morphe_music_lyrics_text_color_auto">Albüm rengi</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Kehribar</string>
@@ -1117,6 +1110,10 @@ Gerekli çerezler: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_text_color_preset_5">Lavanta</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Sıcak beyaz</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Siyah</string>
+  <string name="morphe_music_lyrics_bg_color_preset_1">Koyu mor</string>
+  <string name="morphe_music_lyrics_bg_color_preset_2">Bordo</string>
+  <string name="morphe_music_lyrics_bg_color_preset_3">Koyu turkuaz</string>
+  <string name="morphe_music_lyrics_bg_color_preset_6">Beyaz</string>
   <string name="morphe_music_lyrics_duet_palette">Düet renklerini düzenle</string>
   <string name="morphe_music_lyrics_duet_palette_flash">Vokal renklerini ayırt et</string>
   <string name="morphe_music_lyrics_duet_colors_title">Düet vokal renkleri</string>
@@ -1238,7 +1235,12 @@ SponsorBlock segmenti kaydetmek için aşağıya iki kez dokunun"</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Hizalamayı uygula</string>
   <string name="morphe_music_lyrics_transcribe_prompt">QuickLRC transkripsiyonu iste</string>
   <string name="morphe_music_lyrics_none_available">Şarkı sözü mevcut değil</string>
+  <string name="morphe_music_lyrics_none_available_subtitle">Şarkı sözlerini aramak veya içe aktarmak için aşağıdaki yenileme simgesine uzun basın</string>
   <string name="morphe_music_lyrics_instrumental">Enstrümantal</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_1">Akışa bırakın ve müziğin keyfini çıkarın</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_2">Burada vokal yok, sadece müzik</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_3">Yaslanın ve melodinin çalmasına izin verin</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_4">Saf müzik, söz gerekmez</string>
   <string name="morphe_music_lyrics_show_instrumental_title">Enstrümantal Göster</string>
   <string name="morphe_music_lyrics_show_instrumental_summary">Enstrümantal parçalar için şarkı sözleri sayfasında sözler yerine \"Enstrümantal\" gösterir</string>
   <string name="morphe_music_lyrics_transcribe_working">Transkribe ediliyor</string>
@@ -1332,14 +1334,6 @@ SponsorBlock segmenti kaydetmek için aşağıya iki kez dokunun"</string>
   <string name="morphe_music_crossfade_pause_fade_duration_title">Duraklatma ve devam ettirme geçiş süresi</string>
   <string name="morphe_music_crossfade_resume_fade_title">Devam ettirirken yavaşça artır</string>
   <string name="morphe_music_crossfade_seek_duration_title">Arama çapraz geçiş süresi</string>
-  <string name="morphe_music_crossfade_setup_dialog_message">"Crossfade iki şarkıyı aynı anda çalar, ancak mevcut akış bunu yapamaz. Bunun için 'Video akışlarını taklit et' seçeneğinin 'TV Simply' istemcisiyle açık olması gerekir.
-
-Crossfade'i açmak, bu ayarları sizin için değiştirir. Ayarlardan çıktığınızda uygulama yeniden başlatılır."</string>
-  <string name="morphe_music_crossfade_setup_dialog_confirm">Aç</string>
-  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_music_crossfade_setup_dialog_microg">\'Morphe MicroG akış taklidi\' kapatılacak</string>
-  <string name="morphe_music_crossfade_setup_dialog_title">Crossfade\'i ayarla</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">Çapraz geçiş için \'Video akışlarını taklit et\' yaması gerekiyor. Uygulamayı bu yama dahil olacak şekilde tekrar yamalayın</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">YouTube Music\'te oynat</string>
@@ -1746,7 +1740,9 @@ Depolama
   <string name="morphe_music_ask_music_replace_message">%s şarkısını başka bir şarkıyla değiştir</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">Spektrogram</string>
-  <string name="morphe_music_spectrogram_summary">Oynatıcının üst çubuğuna, şarkının canlı spektrogramını gösteren bir düğme ekler</string>
+  <string name="morphe_music_spectrogram_summary">Oynatıcı menüsüne, şarkının canlı spektrogramını gösteren Spektrogram ekler</string>
+  <string name="morphe_music_spectrogram_top_bar_button_title">Üst çubukta Spektrogram düğmesi</string>
+  <string name="morphe_music_spectrogram_top_bar_button_summary">Spektrogramı oynatıcı menüsünden oynatıcının üst çubuğuna taşır</string>
   <string name="morphe_music_spectrogram_settings">Ayarlar</string>
   <string name="morphe_music_spectrogram_now">şimdi</string>
   <string name="morphe_music_spectrogram_waiting">Burada görmek için bir şarkı çalın</string>
