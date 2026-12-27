@@ -12,6 +12,7 @@ import androidx.annotation.Nullable;
 import java.io.BufferedInputStream;
 import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -19,14 +20,12 @@ import java.io.OutputStream;
 import java.io.OutputStreamWriter;
 import java.io.Writer;
 import java.net.HttpURLConnection;
-import java.net.URI;
-import java.net.URL;
 import java.nio.charset.StandardCharsets;
-import java.util.function.Predicate;
 
 import app.morphe.extension.music.patches.lyrics.LyricsDirectories;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.requests.Requester;
 
 /**
  * What the two reading dictionaries have in common: how they are fetched and how the settings row
@@ -100,60 +99,10 @@ public final class RomanizationDictionary {
      */
     static void download(String url, File target, String reportedName, Listener listener,
                          long maxBytes) throws IOException {
-        download(url, target, reportedName, listener, maxBytes, 0L, null);
-    }
-
-    /**
-     * As {@link #download(String, File, String, Listener, long)}, plus bounds for addresses a
-     * downloaded file chose: {@code deadlineNanos} caps the whole transfer, and
-     * {@code redirectAllowed} (when set) gates every redirect target.
-     */
-    static void download(String url, File target, String reportedName, Listener listener,
-                         long maxBytes, long deadlineNanos,
-                         @Nullable Predicate<String> redirectAllowed) throws IOException {
         File partial = new File(target.getPath() + DOWNLOAD_SUFFIX);
         HttpURLConnection connection = null;
         try {
-            String current = url;
-            int status;
-            int redirects = 0;
-            while (true) {
-                connection = (HttpURLConnection) new URL(current).openConnection();
-                connection.setConnectTimeout(CONNECT_TIMEOUT_MS);
-                connection.setReadTimeout(READ_TIMEOUT_MS);
-                connection.setRequestProperty("User-Agent", "MorpheMusic");
-                // Android adds gzip by default: the header then reports the compressed length while
-                // the stream yields decompressed bytes, which breaks the length check below.
-                connection.setRequestProperty("Accept-Encoding", "identity");
-                connection.setInstanceFollowRedirects(false);
-
-                status = connection.getResponseCode();
-                boolean redirect = status == HttpURLConnection.HTTP_MOVED_PERM
-                        || status == HttpURLConnection.HTTP_MOVED_TEMP
-                        || status == HttpURLConnection.HTTP_SEE_OTHER
-                        || status == 307 || status == 308;
-                if (!redirect) break;
-                String location = connection.getHeaderField("Location");
-                connection.disconnect();
-                connection = null;
-                if (location == null || ++redirects > 5) {
-                    throw new IOException("download of " + reportedName + " returned " + status);
-                }
-                String next;
-                try {
-                    next = new URI(current).resolve(location).toString();
-                } catch (Exception ex) {
-                    throw new IOException("download of " + reportedName + " has a bad redirect");
-                }
-                if (redirectAllowed != null && !redirectAllowed.test(next)) {
-                    throw new IOException("download of " + reportedName
-                            + " redirected outside its allowed address");
-                }
-                current = next;
-            }
-            if (status != HttpURLConnection.HTTP_OK) {
-                throw new IOException("download of " + reportedName + " returned " + status);
-            }
+            connection = openConnection(url, reportedName);
 
             long expected = connection.getContentLength();
             String encoding = connection.getContentEncoding();
@@ -176,9 +125,6 @@ public final class RomanizationDictionary {
                 int read;
                 while ((read = in.read(buffer)) != -1) {
                     written += read;
-                    if (deadlineNanos > 0 && System.nanoTime() > deadlineNanos) {
-                        throw new IOException("download of " + reportedName + " timed out");
-                    }
                     if (written > maxBytes) {
                         throw new IOException("download of " + reportedName
                                 + " is larger than " + maxBytes + " bytes");
@@ -211,6 +157,30 @@ public final class RomanizationDictionary {
                 Utils.deleteQuietly(partial);
             }
         }
+    }
+
+    /**
+     * Opens a file that is there to be read.
+     *
+     * @throws FileNotFoundException If the server does not have the file.
+     */
+    static HttpURLConnection openConnection(String url, String reportedName) throws IOException {
+        HttpURLConnection connection = Requester.openConnection(url);
+        connection.setConnectTimeout(CONNECT_TIMEOUT_MS);
+        connection.setReadTimeout(READ_TIMEOUT_MS);
+        connection.setRequestProperty("User-Agent", "MorpheMusic");
+        // Android adds gzip by default: the header then reports the compressed length while the
+        // stream yields decompressed bytes, which breaks the length check of a download.
+        connection.setRequestProperty("Accept-Encoding", "identity");
+
+        final int status = connection.getResponseCode();
+        if (status == Requester.HTTP_STATUS_CODE_SUCCESS) return connection;
+
+        connection.disconnect();
+        String message = "download of " + reportedName + " returned " + status;
+        throw status == Requester.HTTP_STATUS_CODE_NOT_FOUND
+                ? new FileNotFoundException(message)
+                : new IOException(message);
     }
 
     /**

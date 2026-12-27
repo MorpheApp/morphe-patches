@@ -61,8 +61,11 @@ public final class LocalRomanizer {
         return romanizeTrack(lines, false, background);
     }
 
-    /** Same reading, but Han comes from the chosen language's Rime word table; the local
-     * dictionaries still cover the scripts around the Han. */
+    /**
+     * Same reading, but the Han characters come from the Rime word table of the chosen
+     * language instead of the Mandarin one. This is the Rime Wordlist provider's reading;
+     * the local dictionaries still cover the scripts around the Han.
+     */
     @Nullable
     public static Result romanizeRime(List<String> lines) {
         return romanizeTrack(lines, true, null);
@@ -853,10 +856,8 @@ public final class LocalRomanizer {
             case HAN -> {
                 if (rime) {
                     if (!RimeDictionaryStore.isReady()) yield new Read(text, null);
-                    // Polyphones are read from the covering compound, as on the pinyin path below.
-                    String contextual = line == null
-                            ? null : contextualPinyinSyllableReading(text, line,
-                                    RimeDictionaryStore.word());
+                    String contextual = line == null ? null
+                            : contextualPinyinSyllableReading(text, line, RimeDictionaryStore.word());
                     yield new Read(contextual != null ? contextual : RimeRomanizer.romanize(text),
                             "UniDict, " + RimeDictionaryStore.dictionaryName());
                 }

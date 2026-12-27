@@ -7,18 +7,29 @@
 
 package app.morphe.extension.music.patches.lyrics;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Before;
 import org.junit.Test;
 
+import java.lang.reflect.Field;
 import java.util.List;
+import java.util.PriorityQueue;
+import java.util.Set;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 
+import app.morphe.extension.music.patches.lyrics.LyricsManager.ScoredCandidate;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
+import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
+import app.morphe.extension.music.patches.lyrics.requests.LyricsProvider;
 
-/** Refresh must not drop word highlighting, nor remember a downgraded lyric over a word-synced one. */
+/** Word timings are not given up without need, and what the user picked is not replaced. */
 public class LyricsManagerRefreshSyncTest {
 
     @Before
@@ -36,71 +47,71 @@ public class LyricsManagerRefreshSyncTest {
                 provider, true, null, null, null, null, null, "lrc", null);
     }
 
-    private static Lyrics plain(String provider) {
-        return new Lyrics(List.of(new LyricsLine(0, "Look up")),
-                provider, false, null, null, null, null, null, "lrc", null);
+    @Test
+    public void refreshTakesWordSyncedCandidatesFirst() {
+        ScoredCandidate line = new ScoredCandidate(91, 1, lineSynced("LRCLIB"));
+        ScoredCandidate word = new ScoredCandidate(82, 2, wordSynced("QQ"));
+        ScoredCandidate betterWord = new ScoredCandidate(92, 2, wordSynced("Apple"));
+        PriorityQueue<ScoredCandidate> queue = new PriorityQueue<>(List.of(word, line, betterWord));
+
+        assertEquals(betterWord, LyricsManager.pollWordSynced(queue));
+        assertEquals(word, LyricsManager.pollWordSynced(queue));
+        assertNull(LyricsManager.pollWordSynced(queue));
+        // Still there for when there are no others left.
+        assertEquals(line, queue.poll());
     }
 
     @Test
-    public void refreshDoesNotDowngradeWordSyncedLyrics() {
-        Lyrics shown = wordSynced("Apple");
-        assertFalse(LyricsManager.shouldPublishRefreshedCandidate(lineSynced("LRCLIB"), shown, true));
-        assertFalse(LyricsManager.shouldPublishRefreshedCandidate(plain("LRCLIB"), shown, true));
+    public void wordSyncedLyricsReplaceWhatAnEarlierLookupFound() {
+        assertTrue(LyricsManager.replacesRemembered(
+                wordSynced("Apple"), lineSynced("LRCLIB"), false, true));
+        assertFalse(LyricsManager.replacesRemembered(
+                lineSynced("QQ"), lineSynced("LRCLIB"), false, true));
+        assertFalse(LyricsManager.replacesRemembered(
+                wordSynced("Apple"), wordSynced("QQ"), false, true));
+        assertFalse(LyricsManager.replacesRemembered(
+                wordSynced("Apple"), lineSynced("LRCLIB"), false, false));
+        assertFalse(LyricsManager.replacesRemembered(null, lineSynced("LRCLIB"), false, true));
     }
 
     @Test
-    public void refreshStillPublishesWordSyncedCandidates() {
-        assertTrue(LyricsManager.shouldPublishRefreshedCandidate(
-                wordSynced("bLyrics"), wordSynced("Apple"), true));
+    public void nothingReplacesWhatTheUserPicked() {
+        assertFalse(LyricsManager.replacesRemembered(
+                wordSynced("Apple"), lineSynced("LRCLIB"), true, true));
     }
 
     @Test
-    public void refreshPublishesAnythingWhenWordSyncIsOffOrNotShown() {
-        assertTrue(LyricsManager.shouldPublishRefreshedCandidate(
-                lineSynced("LRCLIB"), wordSynced("Apple"), false));
-        assertTrue(LyricsManager.shouldPublishRefreshedCandidate(
-                lineSynced("LRCLIB"), lineSynced("Apple"), true));
-        assertTrue(LyricsManager.shouldPublishRefreshedCandidate(
-                lineSynced("LRCLIB"), null, true));
-        assertTrue(LyricsManager.shouldPublishRefreshedCandidate(
-                null, wordSynced("Apple"), true));
+    public void aProviderThatDoesNotAnswerInTimeIsNotAMiss() throws Exception {
+        LyricsManager manager = LyricsManager.getInstance();
+        Field requestId = LyricsManager.class.getDeclaredField("requestId");
+        requestId.setAccessible(true);
+        LyricsManager.FetchRound round = manager.new FetchRound(((AtomicInteger) requestId.get(manager)).get());
+        LyricsManager.VariantQuery query = new LyricsManager.VariantQuery(
+                new TrackInfo("Look up", "Singer", "", 100), 0, true);
+
+        CountDownLatch answer = new CountDownLatch(1);
+        round.submit(query, provider("Slow", answer));
+        round.submit(query, provider("Quick", new CountDownLatch(0)));
+        round.futures.get(1).get(5, TimeUnit.SECONDS);
+        round.markUnansweredAsFailed();
+        answer.countDown();
+
+        assertEquals(Set.of("Slow"), round.failed);
     }
 
-    @Test
-    public void rememberedLineSyncedLyricIsStaleWhileWordSyncIsOn() {
-        assertTrue(LyricsManager.isStaleLineSyncedPreference(lineSynced("LRCLIB"), null, true));
-        assertTrue(LyricsManager.isStaleLineSyncedPreference(plain("LRCLIB"), null, true));
-    }
+    /** Finds nothing, but only says so after the signal. */
+    private static LyricsProvider provider(String name, CountDownLatch answer) {
+        return new LyricsProvider() {
+            @Override
+            public String name() {
+                return name;
+            }
 
-    @Test
-    public void customSearchLyricIsNeverStale() {
-        assertFalse(LyricsManager.isStaleLineSyncedPreference(lineSynced("LRCLIB"), "custom", true));
-    }
-
-    @Test
-    public void wordSyncedOrWordSyncOffLyricIsNeverStale() {
-        assertFalse(LyricsManager.isStaleLineSyncedPreference(wordSynced("Apple"), null, true));
-        assertFalse(LyricsManager.isStaleLineSyncedPreference(lineSynced("LRCLIB"), null, false));
-        assertFalse(LyricsManager.isStaleLineSyncedPreference(null, null, true));
-    }
-
-    @Test
-    public void lineSyncedLyricDoesNotOverwriteAWordSyncedPreference() {
-        assertFalse(LyricsManager.shouldRememberPreference(
-                lineSynced("LRCLIB"), wordSynced("Apple"), true));
-    }
-
-    @Test
-    public void otherPreferenceWritesAreKept() {
-        assertTrue(LyricsManager.shouldRememberPreference(
-                wordSynced("bLyrics"), wordSynced("Apple"), true));
-        assertTrue(LyricsManager.shouldRememberPreference(
-                lineSynced("LRCLIB"), lineSynced("Apple"), true));
-        assertTrue(LyricsManager.shouldRememberPreference(
-                lineSynced("LRCLIB"), null, true));
-        assertTrue(LyricsManager.shouldRememberPreference(
-                lineSynced("LRCLIB"), wordSynced("Apple"), false));
-        assertTrue(LyricsManager.shouldRememberPreference(
-                null, wordSynced("Apple"), true));
+            @Override
+            public FetchResult fetch(TrackInfo track) throws InterruptedException {
+                answer.await();
+                return null;
+            }
+        };
     }
 }

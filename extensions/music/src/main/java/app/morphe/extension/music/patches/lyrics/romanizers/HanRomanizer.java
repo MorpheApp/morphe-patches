@@ -9,18 +9,13 @@ package app.morphe.extension.music.patches.lyrics.romanizers;
 
 import androidx.annotation.Nullable;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
 /**
  * Reads a line of Han characters a word at a time, since a character alone cannot say which of its
  * readings the surrounding word wants, and a character at a time when no word is known. Kana are
  * read by rule and the rest is passed through, so a line that mixes scripts keeps its other half.
  *
- * <p>Segmented by dynamic programming, not greedy longest match (which can starve the following
- * word). Score is lexicographic: most covered characters, then highest total weight, then fewest
- * pieces; a percentage weight only breaks ties within one word form.
+ * <p>A line can often be split into words in more than one way. The split with the most characters
+ * in a word is used, then the one with the fewest words, and then the one with the most common ones.
  */
 final class HanRomanizer {
 
@@ -34,117 +29,95 @@ final class HanRomanizer {
 
     /** {@code lookup} is the same length as {@code line}, used as the word-table key. */
     static String romanize(String line, String lookup, Readings readings) {
-        int n = line.length();
-        if (n == 0) return "";
+        return join(line, split(line, lookup, readings));
+    }
 
-        int[] covered = new int[n + 1];
-        double[] weightScore = new double[n + 1];
-        int[] pieces = new int[n + 1];
-        int[] next = new int[n + 1];
-        String[] reading = new String[n + 1];
-        Map<String, List<WordReadingTable.Candidate>> cache = new HashMap<>();
+    /** The reading of a word put together from the words it consists of, or null if one is unknown. */
+    @Nullable
+    static String romanizeWord(String word, Readings readings) {
+        Split[] splits = split(word, word, readings);
+        return splits[0].covered == word.length() ? join(word, splits) : null;
+    }
 
-        for (int i = n - 1; i >= 0; i--) {
-            int bestCovered = -1;
-            double bestWeight = 0;
-            int bestPieces = Integer.MAX_VALUE;
-            int bestNext = -1;
-            String bestReading = null;
+    /**
+     * How a line is read from one of its characters on.
+     *
+     * @param reading The reading of the first word, or null for a character nothing reads.
+     * @param end     Where the first word ends.
+     * @param covered How many characters are in a word.
+     * @param pieces  How many words and single characters there are.
+     * @param weight  How common the words are together.
+     */
+    private record Split(@Nullable String reading, int end, int covered, int pieces, double weight) {
 
-            // Word edges, longest first so an exact tie keeps the longest word.
-            int longest = Math.min(WordReadingTable.MAX_WORD_LENGTH,
-                    Math.min(n - i, lookup.length() - i));
-            for (int length = longest; length >= 1; length--) {
-                String key = lookup.substring(i, i + length);
-                List<WordReadingTable.Candidate> candidates =
-                        cache.computeIfAbsent(key, readings::candidates);
-                for (WordReadingTable.Candidate candidate : candidates) {
-                    int cov = length + covered[i + length];
-                    double score = candidateScore(candidate) + weightScore[i + length];
-                    int count = 1 + pieces[i + length];
-                    if (isBetter(cov, score, count, bestCovered, bestWeight, bestPieces)) {
-                        bestCovered = cov;
-                        bestWeight = score;
-                        bestPieces = count;
-                        bestNext = i + length;
-                        bestReading = candidate.reading();
-                    }
-                }
+        boolean isBetterThan(@Nullable Split other) {
+            if (other == null) return true;
+            if (covered != other.covered) return covered > other.covered;
+            if (pieces != other.pieces) return pieces < other.pieces;
+            return weight > other.weight;
+        }
+    }
+
+    /** The best way to read a line from each of its characters on. */
+    private static Split[] split(String line, String lookup, Readings readings) {
+        final int length = line.length();
+        Split[] splits = new Split[length + 1];
+        splits[length] = new Split(null, length, 0, 0, 0);
+
+        // Word lists have entries for single letters and for English words, and those would
+        // replace the letters and words of English lyrics.
+        int nonAscii = length;
+        for (int start = length - 1; start >= 0; start--) {
+            final char c = line.charAt(start);
+            if (c > 0x7F) nonAscii = start;
+
+            Split best = null;
+            // The longest word first, as it is kept when a shorter one is not better.
+            for (int end = Math.min(length, start + WordReadingTable.MAX_WORD_LENGTH);
+                 end > nonAscii; end--) {
+                String word = lookup.substring(start, end);
+                String reading = readings.word(word);
+                if (reading == null) continue;
+
+                Split rest = splits[end];
+                Split split = new Split(reading, end, rest.covered + end - start, rest.pieces + 1,
+                        // Weights can be apart by orders of magnitude, and the most common word
+                        // should not outweigh all others.
+                        rest.weight + Math.log1p(readings.weight(word)));
+                if (split.isBetterThan(best)) best = split;
             }
 
-            char c = line.charAt(i);
-            String syllable = character(c, readings);
-            if (syllable != null) {
-                int cov = covered[i + 1];
-                double score = weightScore[i + 1];
-                int count = 1 + pieces[i + 1];
-                if (isBetter(cov, score, count, bestCovered, bestWeight, bestPieces)) {
-                    bestCovered = cov;
-                    bestWeight = score;
-                    bestPieces = count;
-                    bestNext = i + 1;
-                    bestReading = syllable;
-                }
-            } else if (ScriptDetector.isKana(c)) {
-                int end = i + 1;
-                while (end < n && ScriptDetector.isKana(line.charAt(end))) end++;
-                int cov = covered[end];
-                double score = weightScore[end];
-                int count = 1 + pieces[end];
-                if (isBetter(cov, score, count, bestCovered, bestWeight, bestPieces)) {
-                    bestCovered = cov;
-                    bestWeight = score;
-                    bestPieces = count;
-                    bestNext = end;
-                    bestReading = KanaRomanizer.romanize(line.substring(i, end));
-                }
-            } else {
-                // Everything else passes through as one run, stopping where a reading resumes.
-                int end = i + 1;
-                while (end < n && character(line.charAt(end), readings) == null
-                        && !ScriptDetector.isKana(line.charAt(end))) {
+            Split rest = splits[start + 1];
+            Split single = new Split(character(c, readings), start + 1, rest.covered,
+                    rest.pieces + 1, rest.weight);
+            splits[start] = single.isBetterThan(best) ? single : best;
+        }
+        return splits;
+    }
+
+    private static String join(String line, Split[] splits) {
+        final int length = line.length();
+        StringBuilder out = new StringBuilder(length * 3);
+        int start = 0;
+        while (start < length) {
+            Split split = splits[start];
+            int end = split.end;
+            String reading = split.reading;
+            if (reading == null) {
+                // A line with too little kana to count as Japanese can still carry some, and kana
+                // need no dictionary. Everything else is kept as it is.
+                final boolean kana = ScriptDetector.isKana(line.charAt(start));
+                while (end < length && splits[end].reading == null
+                        && ScriptDetector.isKana(line.charAt(end)) == kana) {
                     end++;
                 }
-                int cov = covered[end];
-                double score = weightScore[end];
-                int count = 1 + pieces[end];
-                if (isBetter(cov, score, count, bestCovered, bestWeight, bestPieces)) {
-                    bestCovered = cov;
-                    bestWeight = score;
-                    bestPieces = count;
-                    bestNext = end;
-                    bestReading = line.substring(i, end).trim();
-                }
+                String run = line.substring(start, end);
+                reading = kana ? KanaRomanizer.romanize(run) : run.trim();
             }
-
-            covered[i] = Math.max(bestCovered, 0);
-            weightScore[i] = bestWeight;
-            pieces[i] = bestNext < 0 ? 0 : bestPieces;
-            next[i] = bestNext < 0 ? i + 1 : bestNext;
-            reading[i] = bestReading == null ? line.substring(i, i + 1) : bestReading;
-        }
-
-        StringBuilder out = new StringBuilder(n * 3);
-        for (int i = 0; i < n; ) {
-            Romanizations.appendWord(out, reading[i]);
-            i = next[i];
+            Romanizations.appendWord(out, reading);
+            start = end;
         }
         return out.toString().trim();
-    }
-
-    /** Lexicographic comparison of (covered characters, weight score, piece count). */
-    private static boolean isBetter(int covered, double score, int pieces,
-                                    int bestCovered, double bestScore, int bestPieces) {
-        if (covered != bestCovered) return covered > bestCovered;
-        if (Math.abs(score - bestScore) > 1e-9) return score > bestScore;
-        return pieces < bestPieces;
-    }
-
-    /** How much one candidate's weight counts, as decided in the class note. */
-    private static double candidateScore(WordReadingTable.Candidate candidate) {
-        if (!candidate.hasWeight()) return 0;
-        if (candidate.percent()) return candidate.weight() * 0.001;
-        return Math.log1p(candidate.weight());
     }
 
     @Nullable
@@ -156,11 +129,9 @@ final class HanRomanizer {
         @Nullable
         String word(String word);
 
-        /** Every reading of a word, best first; by default the single {@link #word} reading. */
-        default List<WordReadingTable.Candidate> candidates(String word) {
-            String reading = word(word);
-            return reading == null ? List.of()
-                    : List.of(new WordReadingTable.Candidate(reading, 0f, false, false));
+        /** How common a word is, for a dictionary that says so. */
+        default float weight(String word) {
+            return WordReadingTable.DEFAULT_WEIGHT;
         }
 
         @Nullable

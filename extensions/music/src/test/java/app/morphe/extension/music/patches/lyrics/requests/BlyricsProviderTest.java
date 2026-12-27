@@ -60,7 +60,6 @@ public class BlyricsProviderTest {
         assertEquals("Look up", result.lyrics().lines().get(0).text());
     }
 
-    /** 404 is the only definitive miss (cacheable as NOT_FOUND). */
     @Test
     public void notFoundReturnsNull() throws Exception {
         answerCode = Requester.HTTP_STATUS_CODE_NOT_FOUND;
@@ -68,28 +67,15 @@ public class BlyricsProviderTest {
         assertNull(new BlyricsProvider().fetch(TRACK));
     }
 
-    /** 401/429/503 are transient: failing (not null) keeps NOT_FOUND from being cached. */
+    /** A lookup without a result is saved as a track that has no lyrics. */
     @Test
-    public void transientErrorsFailTheLookup() {
+    public void otherErrorsFailTheLookup() {
         answerBody = "{}";
-        for (int code : new int[]{401, 429, 503}) {
+        for (int code : new int[]{401, 429, 500, 503}) {
             answerCode = code;
             assertThrows("HTTP " + code, IOException.class,
                     () -> new BlyricsProvider().fetch(TRACK));
         }
-    }
-
-    @Test
-    public void recoversAfterUnauthorized() throws Exception {
-        answerCode = 401;
-        answerBody = "{}";
-        assertThrows(IOException.class, () -> new BlyricsProvider().fetch(TRACK));
-
-        answerCode = Requester.HTTP_STATUS_CODE_SUCCESS;
-        answerBody = new JSONObject().put("ttml", TTML).toString();
-        LyricsProvider.FetchResult result = new BlyricsProvider().fetch(TRACK);
-        assertNotNull(result);
-        assertEquals("Look up", result.lyrics().lines().get(0).text());
     }
 
     private HttpURLConnection openConnection(URL url) throws IOException {

@@ -81,6 +81,7 @@ public final class LyricsCache {
     private static final String HEADER_FINGERPRINT = "#fp=";
     private static final String HEADER_VIDEO_ID = "#videoId=";
     private static final String HEADER_TRACK = "#track=";
+    private static final String HEADER_CHOSEN = "#chosen=";
     private static final String NOT_FOUND_MARKER = "#notfound";
     private static final String INSTRUMENTAL_MARKER = "#instrumental";
     private static final String RAW_SUFFIX = ".raw";
@@ -262,6 +263,7 @@ public final class LyricsCache {
             String fingerprint = null;
             String storedTrackKey = null;
             String videoId = null;
+            Boolean chosen = null;
             List<String> queue = new ArrayList<>();
             int contentStart = 0;
 
@@ -284,6 +286,8 @@ public final class LyricsCache {
                     videoId = emptyToNull(line.substring(HEADER_VIDEO_ID.length()));
                 } else if (line.startsWith(HEADER_TRACK)) {
                     storedTrackKey = emptyToNull(line.substring(HEADER_TRACK.length()));
+                } else if (line.startsWith(HEADER_CHOSEN)) {
+                    chosen = Boolean.valueOf(line.substring(HEADER_CHOSEN.length()));
                 } else {
                     // The lyric's own headers and its content start here.
                     break;
@@ -295,8 +299,13 @@ public final class LyricsCache {
             if (preferred == null || preferred == Lyrics.NOT_FOUND) {
                 return null;
             }
+            if (chosen == null) {
+                // Older files do not say it. Without search terms and other candidates there was
+                // nothing to pick from.
+                chosen = queryTitle != null || !queue.isEmpty();
+            }
             return new LyricsPreference(queryTitle, queryArtist, preferred,
-                    List.copyOf(queue), fingerprint, storedTrackKey, videoId);
+                    List.copyOf(queue), fingerprint, storedTrackKey, videoId, chosen);
         } catch (Exception ex) {
             Logger.printDebug(() -> "Could not read the lyrics preference", ex);
             return null;
@@ -312,7 +321,8 @@ public final class LyricsCache {
     public static void putPreference(@Nullable String videoId, TrackInfo track,
                                      @Nullable String queryTitle,
                                      @Nullable String queryArtist, Lyrics preferred,
-                                     List<String> queue, @Nullable String fingerprint) {
+                                     List<String> queue, @Nullable String fingerprint,
+                                     boolean chosenByUser) {
         File file = preferenceFile(videoId, track);
         File fileByTrack = preferenceFile(null, track);
         if ((file == null && fileByTrack == null) || preferred == null
@@ -335,6 +345,7 @@ public final class LyricsCache {
             if (fingerprint != null && !fingerprint.isEmpty()) {
                 fileLines.add(HEADER_FINGERPRINT + fingerprint);
             }
+            fileLines.add(HEADER_CHOSEN + chosenByUser);
             appendLyrics(fileLines, preferred, videoId);
 
             writePreference(videoId, track, file, fileLines, preferred);

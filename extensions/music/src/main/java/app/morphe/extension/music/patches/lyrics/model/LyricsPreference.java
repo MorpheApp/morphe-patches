@@ -12,7 +12,7 @@ import androidx.annotation.Nullable;
 import java.util.List;
 
 /**
- * What the user picked for one track.
+ * The lyric that was last shown for one track.
  *
  * @param queryTitle  custom title search terms, or null when the default terms were used
  * @param queryArtist custom artist search terms, or null when the default terms were used
@@ -22,6 +22,8 @@ import java.util.List;
  *                    was taken from. Null when it was never computed.
  * @param videoId     the video the lyric was picked for, or null when it was written without
  *                    one, which is the case for the entries meant to answer any video.
+ * @param chosenByUser whether the user picked the lyric, instead of it being what a lookup
+ *                    found first
  */
 public record LyricsPreference(@Nullable String queryTitle,
                                @Nullable String queryArtist,
@@ -29,5 +31,6 @@ public record LyricsPreference(@Nullable String queryTitle,
                                List<String> queue,
                                @Nullable String fingerprint,
                                @Nullable String trackKey,
-                               @Nullable String videoId) {
+                               @Nullable String videoId,
+                               boolean chosenByUser) {
 }

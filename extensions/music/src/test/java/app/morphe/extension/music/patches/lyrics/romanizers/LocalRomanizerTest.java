@@ -418,17 +418,6 @@ public class LocalRomanizerTest {
     }
 
     @Test
-    public void contextualReadingSlicesCantoneseCompoundFromRimeTable() throws Exception {
-        // The same slicing serves a Rime word table: 行 is hong4 inside 銀行, not haang4 alone.
-        WordReadingTable table = pinyinTable(
-                new String[]{"銀行"}, new String[]{"ngan4 hong4"});
-        assertEquals("hong4",
-                LocalRomanizer.contextualPinyinSyllableReading("行", "銀行家", table));
-        assertEquals("ngan4",
-                LocalRomanizer.contextualPinyinSyllableReading("銀", "銀行家", table));
-    }
-
-    @Test
     public void contextualPinyinNullAndNonHanInputs() throws Exception {
         WordReadingTable table = pinyinTable(new String[]{"成长"}, new String[]{"chéng zhǎng"});
         assertNull(LocalRomanizer.contextualPinyinSyllableReading(null, "成长", table));

@@ -7,6 +7,8 @@
 
 package app.morphe.extension.music.patches.lyrics.romanizers;
 
+import androidx.annotation.Nullable;
+
 import java.io.IOException;
 import java.io.RandomAccessFile;
 import java.nio.ByteBuffer;
@@ -17,9 +19,6 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
 
 import app.morphe.extension.shared.Logger;
 
@@ -37,11 +36,9 @@ import app.morphe.extension.shared.Logger;
  *   16  entry count
  *   20  the offset the records start at
  *   24  how many bytes of records there are
+ *   28  one when every record ends with the weight of its reading, else zero
  *   32  slots: one int per slot, the offset of a record plus one, or zero when the slot is empty
- *       records: surface length, surface bytes, reading length, reading bytes
- *
- * <p>Version 2 records append weight, flags (bit 0: percent, bit 1: weighted) and a
- * next-record offset, chaining several readings per surface form; version 1 is unchanged.
+ *       records: surface length, surface bytes, reading length, reading bytes, weight as a float
  * </pre>
  */
 public final class WordReadingTable {
@@ -53,37 +50,26 @@ public final class WordReadingTable {
     static final int ENTRY_COUNT_OFFSET = 16;
     static final int RECORDS_OFFSET_FIELD = 20;
     static final int RECORDS_LENGTH_FIELD = 24;
+    static final int WEIGHTED_OFFSET = 28;
     static final int HEADER_BYTES = 32;
     // Clearing what the largest table asks for, since passing either ceiling drops the entries
     // that no longer fit rather than failing, and they would only be missed later.
     static final int MAX_FILE_BYTES = 128 << 20;
     private static final int MAX_SLOT_COUNT = 1 << 23;
-    /** Header version marking a multi-candidate record chain (see the class note). */
-    static final int VERSION_MULTI = 2;
-    private static final int FLAG_PERCENT = 1;
-    private static final int FLAG_HAS_WEIGHT = 2;
-    /** Bytes a version 2 record carries past its reading: float weight, flags, next offset. */
-    private static final int V2_EXTRA_BYTES = 9;
-    /** Bound on the readings one surface form may carry, against a hostile or broken source. */
-    static final int MAX_CANDIDATES_PER_SURFACE = 128;
-    /** librime drops encodings below 5% of a surface form's total weight; readings keep them. */
-    private static final double MIN_SIGNIFICANT_RATIO = 0.05;
-    private final MappedByteBuffer buffer;
+    /** What a reading weighs when its dictionary gives no weight. */
+    static final float DEFAULT_WEIGHT = 1;
+    private final ByteBuffer buffer;
     private final int recordsOffset;
     private final int entryCount;
     private final int slotMask;
-    private final boolean multiCandidate;
+    private final boolean weighted;
 
-    private WordReadingTable(MappedByteBuffer buffer, int slotCount) {
+    private WordReadingTable(ByteBuffer buffer, int slotCount) {
         this.buffer = buffer;
         this.recordsOffset = buffer.getInt(RECORDS_OFFSET_FIELD);
         this.entryCount = buffer.getInt(ENTRY_COUNT_OFFSET);
         this.slotMask = slotCount - 1;
-        this.multiCandidate = buffer.getInt(VERSION_OFFSET) == VERSION_MULTI;
-    }
-
-    /** One reading of a surface form. {@code weight} is a percentage when {@code percent} is set. */
-    public record Candidate(String reading, float weight, boolean hasWeight, boolean percent) {
+        this.weighted = buffer.getInt(WEIGHTED_OFFSET) != 0;
     }
 
     /** Null when the file is missing, oversized, or is not a table this build can read. */
@@ -130,78 +116,54 @@ public final class WordReadingTable {
         return value & 0x7FFFFFFF;
     }
 
-    /** The first record of {@code query}, or -1 when the surface form is not in the table. */
-    private int findRecord(byte[] query) {
-        int slot = hash(query) & slotMask;
+    /** The slot of a word, the empty one it can be put in, or -1 when absent from a full table. */
+    private int findSlot(byte[] word) {
+        int slot = hash(word) & slotMask;
 
         for (int probe = 0; probe <= slotMask; probe++) {
-            int offset = buffer.getInt(HEADER_BYTES + (slot << 2));
-            if (offset == 0) return -1;
+            int record = recordAt(slot);
+            if (record < 0) return slot;
 
-            int record = recordsOffset + offset - 1;
             int surfaceLength = buffer.get(record) & 0xFF;
-            if (surfaceLength == query.length && matches(record + 1, query, query.length)) {
-                return record;
+            if (surfaceLength == word.length && matches(record + 1, word, word.length)) {
+                return slot;
             }
             slot = (slot + 1) & slotMask;
         }
         return -1;
     }
 
-    /** The heaviest reading, empty for a kana-listed word, or null when absent. */
+    /** Where the record of a slot starts, or -1 for an empty slot. */
+    private int recordAt(int slot) {
+        int offset = buffer.getInt(HEADER_BYTES + (slot << 2));
+        return offset == 0 ? -1 : recordsOffset + offset - 1;
+    }
+
+    /** Where the record of a word starts, or -1 when absent. */
+    private int findRecord(String surface) {
+        int slot = findSlot(surface.getBytes(StandardCharsets.UTF_8));
+        return slot < 0 ? -1 : recordAt(slot);
+    }
+
+    /** The reading in katakana, empty for a word listed in kana, or null when absent. */
+    @Nullable
     public String reading(String surface) {
-        List<Candidate> candidates = readings(surface);
-        return candidates.isEmpty() ? null : candidates.get(0).reading();
+        int record = findRecord(surface);
+        if (record < 0) return null;
+
+        int lengthAt = record + 1 + (buffer.get(record) & 0xFF);
+        return decode(lengthAt + 1, buffer.get(lengthAt) & 0xFF);
     }
 
-    /** Every reading, heaviest first; weighted ones below {@link #MIN_SIGNIFICANT_RATIO} of the
-     * total are dropped, unweighted ones never are. Empty when absent. */
-    public List<Candidate> readings(String surface) {
-        int record = findRecord(surface.getBytes(StandardCharsets.UTF_8));
-        if (record < 0) return List.of();
-
-        List<Candidate> out = new ArrayList<>();
-        int current = record;
-        // A chain longer than the cap can only be a corrupt table; stop instead of circling.
-        for (int hops = 0; current >= 0 && hops <= MAX_CANDIDATES_PER_SURFACE; hops++) {
-            int surfaceLength = buffer.get(current) & 0xFF;
-            int readingStart = current + 2 + surfaceLength;
-            int readingLength = buffer.get(current + 1 + surfaceLength) & 0xFF;
-            String reading = decode(readingStart, readingLength);
-            if (!multiCandidate) {
-                out.add(new Candidate(reading, 0f, false, false));
-                break;
-            }
-            int extra = readingStart + readingLength;
-            float weight = buffer.getFloat(extra);
-            int flags = buffer.get(extra + 4) & 0xFF;
-            out.add(new Candidate(reading, weight,
-                    (flags & FLAG_HAS_WEIGHT) != 0, (flags & FLAG_PERCENT) != 0));
-            int next = buffer.getInt(extra + 5);
-            current = next == 0 ? -1 : recordsOffset + next - 1;
-        }
-
-        if (out.size() > 1) {
-            out.sort((a, b) -> Float.compare(score(b), score(a)));
-            double total = 0;
-            for (Candidate candidate : out) {
-                if (candidate.hasWeight()) total += candidate.weight();
-            }
-            if (total > 0) {
-                List<Candidate> kept = new ArrayList<>(out.size());
-                for (Candidate candidate : out) {
-                    if (!candidate.hasWeight() || candidate.weight() >= total * MIN_SIGNIFICANT_RATIO) {
-                        kept.add(candidate);
-                    }
-                }
-                if (!kept.isEmpty()) out = kept;
-            }
-        }
-        return Collections.unmodifiableList(out);
+    /** How common the reading of a word is. */
+    float weight(String surface) {
+        int record = weighted ? findRecord(surface) : -1;
+        return record < 0 ? DEFAULT_WEIGHT : weightAt(record);
     }
 
-    private static float score(Candidate candidate) {
-        return candidate.hasWeight() ? candidate.weight() : 0f;
+    private float weightAt(int record) {
+        int lengthAt = record + 1 + (buffer.get(record) & 0xFF);
+        return buffer.getFloat(lengthAt + 1 + (buffer.get(lengthAt) & 0xFF));
     }
 
     private boolean matches(int start, byte[] query, int length) {
@@ -242,8 +204,9 @@ public final class WordReadingTable {
         private final ByteBuffer buffer;
         private final int recordsOffset;
         private final int maxFileBytes;
-        private final int slotMask;
-        private final boolean multiCandidate;
+        private final boolean weighted;
+        /** The words added so far. */
+        final WordReadingTable words;
         private int recordsLength;
         private int entryCount;
 
@@ -251,24 +214,23 @@ public final class WordReadingTable {
             this(file, magic, slotCount, false);
         }
 
-        /** @param multiCandidate allow several readings per surface form (version 2 chains);
-         *                       otherwise the first reading wins. */
-        public Builder(Path file, byte[] magic, int slotCount, boolean multiCandidate)
-                throws IOException {
-            this.multiCandidate = multiCandidate;
+        /** @param weighted Whether to keep the heaviest reading of a word, instead of the first. */
+        Builder(Path file, byte[] magic, int slotCount, boolean weighted) throws IOException {
             this.file = file;
+            this.weighted = weighted;
             // Room to spare, since streaming the source does not say how many entries there will be.
             this.maxFileBytes = Math.min(MAX_FILE_BYTES,
                     WordReadingTable.HEADER_BYTES + (slotCount << 2) + (96 << 20));
             buffer = ByteBuffer.allocateDirect(maxFileBytes);
             buffer.order(ByteOrder.LITTLE_ENDIAN);
-            slotMask = slotCount - 1;
             recordsOffset = HEADER_BYTES + (slotCount << 2);
             for (int i = 0; i < magic.length; i++) {
                 buffer.put(MAGIC_OFFSET + i, magic[i]);
             }
             buffer.putInt(SLOT_COUNT_OFFSET, slotCount);
             buffer.putInt(RECORDS_OFFSET_FIELD, recordsOffset);
+            buffer.putInt(WEIGHTED_OFFSET, weighted ? 1 : 0);
+            words = new WordReadingTable(buffer, slotCount);
         }
 
         private static byte[] pack(String reading) {
@@ -291,15 +253,13 @@ public final class WordReadingTable {
             return packed;
         }
 
-        /** Adds an unweighted reading; multi-candidate builders chain it instead of replacing. */
+        /** The first reading of a surface form wins: the one a listener is likelier to mean. */
         public void put(String surface, String reading) {
-            putWeighted(surface, reading, 0f, false, false);
+            put(surface, reading, DEFAULT_WEIGHT);
         }
 
-        /** Adds a weighted reading. A {@code percent} weight ranks only within one surface form;
-         * re-adding a known reading merges weights instead of duplicating it. */
-        public void putWeighted(String surface, String reading, float weight,
-                                boolean hasWeight, boolean percent) {
+        /** The heaviest reading of a surface form wins, and the first of equally heavy ones. */
+        void put(String surface, String reading, float weight) {
             if (surface.isEmpty()) return;
             if (surface.length() > MAX_WORD_LENGTH) return;
 
@@ -307,50 +267,19 @@ public final class WordReadingTable {
             if (key.length == 0 || key.length > 0xFF) return;
             byte[] value = pack(reading);
             if (value.length > 0xFF) return;
-            int extra = multiCandidate ? V2_EXTRA_BYTES : 0;
-            if (!Float.isFinite(weight) || weight < 0) {
-                weight = 0;
-                hasWeight = false;
-                percent = false;
-            }
-            if (recordsOffset + recordsLength + 2 + key.length + value.length + extra
-                    > maxFileBytes) {
+            int start = recordsOffset + recordsLength;
+            int end = start + 2 + key.length + value.length + (weighted ? Float.BYTES : 0);
+            if (end > maxFileBytes) return;
+
+            int slot = words.findSlot(key);
+            if (slot < 0) return;
+            int record = words.recordAt(slot);
+            if (record < 0) {
+                entryCount++;
+            } else if (!weighted || weight <= words.weightAt(record)) {
                 return;
             }
 
-            int slot = hash(key) & slotMask;
-            int emptySlot = -1;
-            for (int probe = 0; probe <= slotMask; probe++) {
-                int offset = buffer.getInt(HEADER_BYTES + (slot << 2));
-                if (offset == 0) {
-                    emptySlot = slot;
-                    break;
-                }
-                int record = recordsOffset + offset - 1;
-                int surfaceLength = buffer.get(record) & 0xFF;
-                if (surfaceLength == key.length && matches(record + 1, key, key.length)) {
-                    if (multiCandidate) {
-                        appendCandidate(record, key, value, weight, hasWeight, percent);
-                    }
-                    return;
-                }
-                slot = (slot + 1) & slotMask;
-            }
-            // Full table: never write into a wrapped-around probe slot (it would steal
-            // another entry's pointer); existing forms still append above.
-            if (emptySlot < 0) return;
-            slot = emptySlot;
-
-            int recordStart = recordsOffset + recordsLength;
-            int end = writeRecord(recordStart, key, value, weight, hasWeight, percent);
-            recordsLength = end - recordsOffset;
-            buffer.putInt(HEADER_BYTES + (slot << 2), recordStart - recordsOffset + 1);
-            entryCount++;
-        }
-
-        /** Writes one record at {@code start} and returns the offset just past it. */
-        private int writeRecord(int start, byte[] key, byte[] value, float weight,
-                                boolean hasWeight, boolean percent) {
             int at = start;
             buffer.put(at++, (byte) key.length);
             for (byte b : key) {
@@ -360,79 +289,9 @@ public final class WordReadingTable {
             for (byte b : value) {
                 buffer.put(at++, b);
             }
-            if (multiCandidate) {
-                buffer.putFloat(at, weight);
-                at += 4;
-                buffer.put(at++, (byte) ((percent ? FLAG_PERCENT : 0)
-                        | (hasWeight ? FLAG_HAS_WEIGHT : 0)));
-                buffer.putInt(at, 0);
-                at += 4;
-            }
-            return at;
-        }
-
-        /** Appends a reading to the chain at {@code first}, merging weights if already present. */
-        private void appendCandidate(int first, byte[] key, byte[] value, float weight,
-                                     boolean hasWeight, boolean percent) {
-            int current = first;
-            int last = first;
-            int candidates = 0;
-            while (current >= 0 && candidates <= MAX_CANDIDATES_PER_SURFACE) {
-                candidates++;
-                last = current;
-                int surfaceLength = buffer.get(current) & 0xFF;
-                int readingStart = current + 2 + surfaceLength;
-                int readingLength = buffer.get(current + 1 + surfaceLength) & 0xFF;
-                if (readingLength == value.length
-                        && matches(readingStart, value, value.length)) {
-                    int extraAt = readingStart + readingLength;
-                    float kept = buffer.getFloat(extraAt);
-                    int flags = buffer.get(extraAt + 4) & 0xFF;
-                    boolean keptHas = (flags & FLAG_HAS_WEIGHT) != 0;
-                    float mine = hasWeight ? weight : 0f;
-                    float theirs = keptHas ? kept : 0f;
-                    if (mine > theirs) {
-                        buffer.putFloat(extraAt, weight);
-                        buffer.put(extraAt + 4, (byte) ((percent ? FLAG_PERCENT : 0)
-                                | (hasWeight ? FLAG_HAS_WEIGHT : 0)));
-                    }
-                    return;
-                }
-                int next = buffer.getInt(readingStart + readingLength + 5);
-                current = next == 0 ? -1 : recordsOffset + next - 1;
-            }
-            if (candidates > MAX_CANDIDATES_PER_SURFACE) return;
-
-            int start = recordsOffset + recordsLength;
-            int end = writeRecord(start, key, value, weight, hasWeight, percent);
+            if (weighted) buffer.putFloat(at, weight);
             recordsLength = end - recordsOffset;
-            int lastSurface = buffer.get(last) & 0xFF;
-            int lastReading = buffer.get(last + 1 + lastSurface) & 0xFF;
-            buffer.putInt(last + 2 + lastSurface + lastReading + 5, start - recordsOffset + 1);
-        }
-
-        private boolean matches(int start, byte[] query, int length) {
-            for (int i = 0; i < length; i++) {
-                if (buffer.get(start + i) != query[i]) return false;
-            }
-            return true;
-        }
-
-        /** Whether the surface form is already in the table being built, candidates included. */
-        boolean contains(String surface) {
-            byte[] key = surface.getBytes(StandardCharsets.UTF_8);
-            int slot = hash(key) & slotMask;
-            for (int probe = 0; probe <= slotMask; probe++) {
-                int offset = buffer.getInt(HEADER_BYTES + (slot << 2));
-                if (offset == 0) return false;
-                int record = recordsOffset + offset - 1;
-                int surfaceLength = buffer.get(record) & 0xFF;
-                if (surfaceLength == key.length && matches(record + 1, key, key.length)) {
-                    return true;
-                }
-                slot = (slot + 1) & slotMask;
-            }
-            return false;
+            buffer.putInt(HEADER_BYTES + (slot << 2), start - recordsOffset + 1);
         }
 
         public int size() {
@@ -441,7 +300,7 @@ public final class WordReadingTable {
 
         /** Writes the header and writes the table to disk at its exact size. */
         public void finish(int version) throws IOException {
-            buffer.putInt(VERSION_OFFSET, multiCandidate ? VERSION_MULTI : version);
+            buffer.putInt(VERSION_OFFSET, version);
             buffer.putInt(ENTRY_COUNT_OFFSET, entryCount);
             buffer.putInt(RECORDS_LENGTH_FIELD, recordsLength);
 

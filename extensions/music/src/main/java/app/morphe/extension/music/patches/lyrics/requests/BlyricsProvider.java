@@ -54,13 +54,12 @@ public final class BlyricsProvider implements LyricsProvider {
         try {
             connection = LyricsRequests.openConnection(url.toString());
             final int code = connection.getResponseCode();
-            // Only 404 is a definitive miss; other errors must fail, not return null
-            // (null would be cached as NOT_FOUND and never retried).
             if (code == Requester.HTTP_STATUS_CODE_NOT_FOUND) {
                 return null;
             }
             if (code != Requester.HTTP_STATUS_CODE_SUCCESS) {
-                LyricsRequests.logFailure(name(), connection);
+                // Such as 401 for a song that is not in the cache of the server yet. Returning
+                // nothing instead would save the track as one that has no lyrics.
                 throw new IOException("bLyrics HTTP " + code);
             }
             JSONObject root = Requester.parseJSONObject(connection);

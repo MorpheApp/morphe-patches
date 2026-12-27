@@ -18,6 +18,9 @@ import org.junit.Before;
 import org.junit.Test;
 
 import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
@@ -29,6 +32,7 @@ import app.morphe.extension.music.patches.lyrics.LyricsFixtures;
 import app.morphe.extension.music.patches.lyrics.LyricsTestEnv;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
+import app.morphe.extension.music.patches.lyrics.model.LyricsPreference;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.model.Word;
 
@@ -241,10 +245,43 @@ public class LyricsCacheTest {
     @Test
     public void deletePreferenceRemovesTheSavedChoice() {
         Lyrics lyrics = LyricsFixtures.synced(new LyricsLine(0, "hello"));
-        LyricsCache.putPreference("vid1", track, null, null, lyrics, List.of(), "fp1");
+        LyricsCache.putPreference("vid1", track, null, null, lyrics, List.of(), "fp1", false);
         assertNotNull(LyricsCache.getPreference("vid1", track));
         LyricsCache.deletePreference("vid1", track);
         assertNull(LyricsCache.getPreference("vid1", track));
+    }
+
+    @Test
+    public void preferenceSaysWhoChoseIt() {
+        Lyrics lyrics = LyricsFixtures.synced(new LyricsLine(0, "hello"));
+        LyricsCache.putPreference("vid1", track, null, null, lyrics, List.of("fp2"), "fp1", true);
+        assertTrue(LyricsCache.getPreference("vid1", track).chosenByUser());
+        LyricsCache.putPreference("vid1", track, null, null, lyrics, List.of("fp2"), "fp1", false);
+        assertFalse(LyricsCache.getPreference("vid1", track).chosenByUser());
+    }
+
+    @Test
+    public void olderPreferenceCountsAsChosenIfThereWasAChoice() throws IOException {
+        Lyrics lyrics = LyricsFixtures.synced(new LyricsLine(0, "hello"));
+        LyricsCache.putPreference("vid1", track, null, null, lyrics, List.of("fp2"), "fp1", false);
+        removeChosenHeader();
+        LyricsPreference preference = LyricsCache.getPreference("vid1", track);
+        assertTrue(preference.chosenByUser());
+        assertEquals("hello", preference.preferred().lines().get(0).text());
+
+        LyricsCache.putPreference("vid1", track, null, null, lyrics, List.of(), "fp1", true);
+        removeChosenHeader();
+        assertFalse(LyricsCache.getPreference("vid1", track).chosenByUser());
+    }
+
+    /** Makes the stored preferences look like the ones of earlier versions. */
+    private static void removeChosenHeader() throws IOException {
+        File[] files = LyricsDirectories.directory(LyricsDirectories.OFFLINE).listFiles();
+        for (File file : files) {
+            List<String> lines = new ArrayList<>(Files.readAllLines(file.toPath()));
+            lines.removeIf(line -> line.startsWith("#chosen="));
+            Files.write(file.toPath(), lines);
+        }
     }
 
     // -- clear / size --
@@ -314,7 +351,7 @@ public class LyricsCacheTest {
         LyricsCache.clear();
         Lyrics lyrics = LyricsFixtures.synced(new LyricsLine(0, "hello"));
         LyricsCache.put(track, "MissingProvider", Lyrics.NOT_FOUND, "vid1");
-        LyricsCache.putPreference("vid1", track, null, null, lyrics, List.of(), "fp1");
+        LyricsCache.putPreference("vid1", track, null, null, lyrics, List.of(), "fp1", false);
 
         LyricsCache.CacheStats stats = LyricsCache.stats();
         assertEquals(1, stats.lyrics().items());

@@ -9,8 +9,6 @@ package app.morphe.extension.music.patches.lyrics.romanizers;
 
 import androidx.annotation.Nullable;
 
-import java.util.List;
-
 /**
  * The reading of a line of Han characters in the romanization language's script: {@link
  * RimeDictionaryStore#word()} reads it a word at a time, and {@link RimeDictionaryStore#reading(char)} reads
@@ -32,8 +30,8 @@ public final class RimeRomanizer {
             }
 
             @Override
-            public List<WordReadingTable.Candidate> candidates(String word) {
-                return table != null ? table.readings(word) : List.of();
+            public float weight(String word) {
+                return table != null ? table.weight(word) : WordReadingTable.DEFAULT_WEIGHT;
             }
 
             @Nullable

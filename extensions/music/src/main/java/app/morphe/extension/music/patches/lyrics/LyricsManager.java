@@ -24,6 +24,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.PriorityQueue;
+import java.util.Queue;
 import java.util.Set;
 import java.util.concurrent.Callable;
 import java.util.concurrent.CancellationException;
@@ -198,6 +199,8 @@ public final class LyricsManager {
      */
     @Nullable
     private volatile String preferredFingerprint;
+    /** Whether the user picked the lyric on screen, instead of it being what a lookup found first. */
+    private volatile boolean chosenByUser;
     /** The lyric a re-time replaced, so tapping the credit line can put it back. */
     @Nullable
     private volatile SyncPatch activeSyncPatch;
@@ -892,6 +895,7 @@ public final class LyricsManager {
         suppressForRequest = -1;
         staleLyricsDropped = false;
         preferredFingerprint = null;
+        chosenByUser = false;
         rememberedQueue = null;
         activeSyncPatch = null;
         searchQueryTitle = null;
@@ -947,6 +951,11 @@ public final class LyricsManager {
         suppressForRequest = -1;
 
         Lyrics current = currentLyrics;
+        // Without lyrics on screen this only looks them up again.
+        chosenByUser = current != null;
+        // Word timings are not given up while there are other lyrics that have them.
+        final boolean wordSyncedFirst = Settings.LYRICS_WORD_SYNC.get()
+                && current != null && LyricsRequests.syncRank(current) == 2;
         final boolean wasInstrumental = state == State.INSTRUMENTAL;
         setState(State.LOADING, current);
 
@@ -958,7 +967,7 @@ public final class LyricsManager {
             if (refreshEmbeddedLyrics(id, searchTrack)) {
                 return;
             }
-            if (pollAndPublishNext(id, track)) {
+            if (pollAndPublishNext(id, track, wordSyncedFirst)) {
                 return;
             }
 
@@ -974,12 +983,15 @@ public final class LyricsManager {
                 collectRemainingCandidates(id, queryTrack != null ? queryTrack : searchTrack,
                         providers, queryTrack != null);
 
-                if (pollAndPublishNext(id, track)) {
+                if (pollAndPublishNext(id, track, wordSyncedFirst)) {
                     return;
                 }
                 if (id == requestId.get()) {
                     phase2Done = true;
                 }
+            }
+            if (wordSyncedFirst && pollAndPublishNext(id, track, false)) {
+                return;
             }
 
             if (wrapToEmbeddedLyrics(id, searchTrack)) {
@@ -1043,35 +1055,6 @@ public final class LyricsManager {
         return !LyricsMatch.fingerprint(current).equals(LyricsMatch.fingerprint(fresh));
     }
 
-    /** Whether refresh may show the next candidate. While word-synced lyrics are shown with
-     * word sync on, line-synced candidates are skipped so highlighting is not dropped. */
-    static boolean shouldPublishRefreshedCandidate(@Nullable Lyrics candidate,
-                                                   @Nullable Lyrics current, boolean wantWordSync) {
-        if (!wantWordSync || candidate == null || current == null) {
-            return true;
-        }
-        return LyricsRequests.syncRank(current) < 2 || LyricsRequests.syncRank(candidate) >= 2;
-    }
-
-    /** Whether a remembered lyric is a stale auto-saved line-synced one. Custom-search lyrics
-     * are exempt: the user searched for them. */
-    static boolean isStaleLineSyncedPreference(@Nullable Lyrics raw,
-                                               @Nullable String queryTitle, boolean wantWordSync) {
-        return wantWordSync && queryTitle == null && raw != null
-                && LyricsRequests.syncRank(raw) < 2;
-    }
-
-    /** Whether showing {@code shown} may be saved as the track's preferred lyric. */
-    static boolean shouldRememberPreference(@Nullable Lyrics shown,
-                                            @Nullable Lyrics existingPreferred,
-                                            boolean wantWordSync) {
-        if (!wantWordSync || shown == null || existingPreferred == null) {
-            return true;
-        }
-        return !(LyricsRequests.syncRank(existingPreferred) == 2
-                && LyricsRequests.syncRank(shown) < 2);
-    }
-
     /**
      * Starts the refresh cycle over at the embedded lyrics once the provider candidates run out.
      * The embedded lyrics are not a provider and never enter the candidate queue, so without this
@@ -1112,11 +1095,12 @@ public final class LyricsManager {
                 || !LyricsMatch.fingerprint(current).equals(LyricsMatch.fingerprint(local));
     }
 
-    private boolean pollAndPublishNext(int id, TrackInfo track) {
+    /** @param onlyWordSynced Whether to leave candidates without word timings in the queue. */
+    private boolean pollAndPublishNext(int id, TrackInfo track, boolean onlyWordSynced) {
         while (true) {
             ScoredCandidate next;
             synchronized (candidateQueue) {
-                next = candidateQueue.poll();
+                next = onlyWordSynced ? pollWordSynced(candidateQueue) : candidateQueue.poll();
             }
             if (next == null) {
                 return false;
@@ -1127,16 +1111,23 @@ public final class LyricsManager {
             if (next.lyrics() != currentLyrics
                     && !shownFingerprints.contains(LyricsMatch.fingerprint(next.lyrics()))
                     && LyricsMatch.isValidLyrics(next.lyrics(), track)) {
-                if (!shouldPublishRefreshedCandidate(next.lyrics(), currentLyrics,
-                        Settings.LYRICS_WORD_SYNC.get())) {
-                    Logger.printDebug(() -> "Refresh skipped a candidate without word timings"
-                            + " while word-synced lyrics are shown");
-                    continue;
-                }
                 publishFromLookup(id, next.lyrics());
                 return true;
             }
         }
+    }
+
+    /** The first candidate with word timings, which can be behind others that match the track better. */
+    @Nullable
+    static ScoredCandidate pollWordSynced(Queue<ScoredCandidate> queue) {
+        ScoredCandidate first = null;
+        for (ScoredCandidate candidate : queue) {
+            if (candidate.rank() == 2 && (first == null || candidate.compareTo(first) < 0)) {
+                first = candidate;
+            }
+        }
+        if (first != null) queue.remove(first);
+        return first;
     }
 
     private void collectRemainingCandidates(int id, TrackInfo track,
@@ -1254,10 +1245,6 @@ public final class LyricsManager {
             Logger.printInfo(() -> "LyricsPref skipped: filters keep out the remembered lyric");
             return false;
         }
-        if (isStaleLineSyncedPreference(raw, queryTitle, Settings.LYRICS_WORD_SYNC.get())) {
-            Logger.printInfo(() -> "LyricsPref skipped: stale auto-saved line-synced lyric while word sync is enabled");
-            return false;
-        }
         if (id != requestId.get()) {
             return false;
         }
@@ -1268,6 +1255,7 @@ public final class LyricsManager {
         searchQueryTitle = queryTitle;
         searchQueryArtist = queryArtist;
         preferredFingerprint = storedFingerprint;
+        chosenByUser = preference.chosenByUser();
         suppressForRequest = id;
         if (id != requestId.get()) {
             rememberPreferenceDisarmed();
@@ -1325,6 +1313,18 @@ public final class LyricsManager {
         searchQueryTitle = null;
         searchQueryArtist = null;
         preferredFingerprint = null;
+        chosenByUser = false;
+    }
+
+    /**
+     * Whether a lookup shows what it found in place of the remembered lyric. The provider with
+     * the word timings can have failed when the lyric was remembered, but a lyric the user picked
+     * stays.
+     */
+    static boolean replacesRemembered(@Nullable Lyrics found, @Nullable Lyrics remembered,
+                                      boolean chosenByUser, boolean wordSync) {
+        return wordSync && !chosenByUser && found != null && remembered != null
+                && LyricsRequests.syncRank(found) == 2 && LyricsRequests.syncRank(remembered) < 2;
     }
 
     /**
@@ -1443,6 +1443,7 @@ public final class LyricsManager {
         shownFingerprints.add(chosen);
         rememberedQueue = null;
         preferredFingerprint = chosen;
+        chosenByUser = true;
         // Holds back anything still arriving for this request from taking the screen instead.
         suppressForRequest = id;
 
@@ -1578,6 +1579,7 @@ public final class LyricsManager {
         String queryArtist = searchQueryArtist;
         String fingerprint = LyricsMatch.fingerprint(shown);
         List<String> queue = orderedQueueFingerprints();
+        final boolean chosen = chosenByUser;
         preferredFingerprint = fingerprint;
         // Pin the write to this generation so a queued write cannot land on another video.
         final int writeGeneration = rebindingGeneration;
@@ -1588,16 +1590,8 @@ public final class LyricsManager {
                 Logger.printDebug(() -> "Skipping stale preference write for videoId=" + videoId);
                 return;
             }
-            LyricsPreference existing = LyricsCache.getPreference(videoId, track);
-            Lyrics existingPreferred = existing != null ? existing.preferred() : null;
-            if (!shouldRememberPreference(shown, existingPreferred,
-                    Settings.LYRICS_WORD_SYNC.get())) {
-                Logger.printDebug(() -> "Skipping line-synced preference overwrite for videoId="
-                        + videoId);
-                return;
-            }
             LyricsCache.putPreference(videoId, track,
-                    queryTitle, queryArtist, shown, queue, fingerprint);
+                    queryTitle, queryArtist, shown, queue, fingerprint, chosen);
             if (writeBackSource != null
                     && writeBackSource != Lyrics.NOT_FOUND
                     && !writeBackSource.isEmpty()
@@ -1763,6 +1757,7 @@ public final class LyricsManager {
         setState(State.LOADING, current);
         suppressForRequest = -1;
         rememberedQueue = null;
+        chosenByUser = true;
         LyricsRequests.setCustomMatchMode(true);
         if (defaultTerms) {
             searchQueryTitle = null;
@@ -2229,6 +2224,7 @@ public final class LyricsManager {
         }
 
         failed[0] = round.threadFailed.get();
+        round.markUnansweredAsFailed();
         finishFetches(round.futures);
 
         Lyrics bestResult = display.bestResult;
@@ -2352,12 +2348,14 @@ public final class LyricsManager {
     }
 
     /** The requests of a lookup to the providers, and what is known of each provider after them. */
-    private final class FetchRound {
+    final class FetchRound {
         private final int id;
         /** The binding of the lookup, since the current track can change while the requests run. */
         private final LyricsProvider.RequestContext context = lookupContext;
         final CompletionService<ProviderFetch> service = new ExecutorCompletionService<>(fetchExecutor);
         final List<Future<ProviderFetch>> futures = new ArrayList<>();
+        /** The name of the provider each of the futures asks. */
+        private final List<String> asked = new ArrayList<>();
         final Set<String> attempted = ConcurrentHashMap.newKeySet();
         final Set<String> withResults = ConcurrentHashMap.newKeySet();
         final Set<String> failed = ConcurrentHashMap.newKeySet();
@@ -2379,6 +2377,19 @@ public final class LyricsManager {
 
         void submit(VariantQuery query, LyricsProvider provider) {
             futures.add(submitFetch(id, service, () -> fetch(provider, query)));
+            asked.add(provider.name());
+        }
+
+        /**
+         * A provider that did not answer before the lookup ended can still have lyrics, so it
+         * must not be saved as one that has none.
+         */
+        void markUnansweredAsFailed() {
+            for (int i = 0; i < futures.size(); i++) {
+                if (!futures.get(i).isDone()) {
+                    failed.add(asked.get(i));
+                }
+            }
         }
 
         @Nullable
@@ -2548,7 +2559,8 @@ public final class LyricsManager {
             return;
         }
 
-        if (suppressForRequest == id) {
+        if (suppressForRequest == id && !replacesRemembered(raw, currentLyrics, chosenByUser,
+                Settings.LYRICS_WORD_SYNC.get())) {
             if (raw != null && raw != Lyrics.NOT_FOUND && !raw.isEmpty()) {
                 enqueueWhileSuppressed(raw, prepared);
             }

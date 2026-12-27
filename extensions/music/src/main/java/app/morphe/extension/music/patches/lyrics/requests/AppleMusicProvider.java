@@ -14,11 +14,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.IOException;
-import java.io.InterruptedIOException;
 import java.net.HttpURLConnection;
-import java.time.Instant;
-import java.time.ZonedDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -44,15 +40,14 @@ public final class AppleMusicProvider implements LyricsProvider {
     private static final String BROWSE_URL = "https://music.apple.com";
     private static final String API_BASE = "https://amp-api.music.apple.com/v1/catalog/";
     private static final String LYRICALLY_BASE = "https://lyrics.paxsenix.org";
-    // Lyrically is a small community service with no published quota, so this fallback stays
-    // well inside any reasonable limit: at most one request per second, transient failures
-    // retried twice at most. Local to this fallback; no shared provider setting changes.
-    private static final long LYRICALLY_THROTTLE_MS = 1_000;
-    private static final int LYRICALLY_MAX_RETRIES = 2;
-    private static final long LYRICALLY_DEFAULT_RETRY_AFTER_MS = 3_000;
-    private static final long LYRICALLY_MAX_RETRY_AFTER_MS = 30_000;
-    private static final long LYRICALLY_RETRY_BUDGET_MS = 45_000;
-    private static final AtomicLong LYRICALLY_LAST_REQUEST_TIME = new AtomicLong(0);
+    /** Lyrically does not say how often it can be asked. */
+    private static final long LYRICALLY_THROTTLE_MS = 1000;
+    /**
+     * The wait Lyrically asks for while it is busy. A lookup is over a few seconds later, so it
+     * is not asked again if it wants a longer one.
+     */
+    private static final int LYRICALLY_RETRY_SECONDS = 3;
+    static final AtomicLong lastLyricallyRequestTime = new AtomicLong();
 
     private static final String BROWSER_USER_AGENT =
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -293,153 +288,66 @@ public final class AppleMusicProvider implements LyricsProvider {
         return connection;
     }
 
-    private static void sleepInterruptibly(long waitMs) throws InterruptedIOException {
-        if (waitMs <= 0) {
-            return;
-        }
+    private static HttpURLConnection openLyrically(String trackId) throws IOException {
+        LyricsRequests.throttle(lastLyricallyRequestTime, LYRICALLY_THROTTLE_MS);
+        return LyricsRequests.openConnection(
+                LYRICALLY_BASE + "/apple-music/lyrics?id=" + trackId,
+                Map.of("Accept", "application/json"));
+    }
+
+    /**
+     * @return The lyrics Lyrically has for a song of Apple Music, or null if it has none.
+     * @throws IOException If it did not answer that. Returning null instead would save the track
+     *                     as one that has no lyrics.
+     */
+    @Nullable
+    private Lyrics fetchLyrically(String trackId) throws Exception {
+        HttpURLConnection connection = openLyrically(trackId);
         try {
-            Thread.sleep(waitMs);
-        } catch (InterruptedException ex) {
-            Thread.currentThread().interrupt();
-            throw new InterruptedIOException("Interrupted during Lyrically wait");
-        }
-    }
-
-    /** The wait Lyrically asks for, capped so a hostile header cannot stall the lookup. */
-    static long parseRetryAfterMs(HttpURLConnection connection) {
-        final String value = connection.getHeaderField("Retry-After");
-        if (value != null) {
-            final String trimmed = value.trim();
-            try {
-                final long seconds = Long.parseLong(trimmed);
-                if (seconds >= 0) {
-                    if (seconds > LYRICALLY_MAX_RETRY_AFTER_MS / 1000) {
-                        return LYRICALLY_MAX_RETRY_AFTER_MS;
-                    }
-                    return seconds * 1000;
-                }
-            } catch (NumberFormatException ex) {
-                // Retry-After may be an HTTP date instead of seconds.
-                try {
-                    final Instant when = ZonedDateTime.parse(trimmed,
-                            DateTimeFormatter.RFC_1123_DATE_TIME).toInstant();
-                    final long waitMs = when.toEpochMilli() - System.currentTimeMillis();
-                    return waitMs <= 0 ? 0 : Math.min(waitMs, LYRICALLY_MAX_RETRY_AFTER_MS);
-                } catch (RuntimeException dateEx) {
-                    Logger.printDebug(() -> "Lyrically sent an unreadable Retry-After: " + value);
-                }
-            }
-        }
-        return LYRICALLY_DEFAULT_RETRY_AFTER_MS;
-    }
-
-    private static boolean isRetryableLyricallyStatus(int code) {
-        return code == 429 || code == 500 || code == 502 || code == 503 || code == 504;
-    }
-
-    private static long defaultRetryBackoffMs(int attempt) {
-        final long shifted = LYRICALLY_DEFAULT_RETRY_AFTER_MS << Math.min(attempt, 3);
-        return Math.min(shifted, LYRICALLY_MAX_RETRY_AFTER_MS);
-    }
-
-    /**
-     * One logical Lyrically request for a track: a plain cached lookup (never a cache-busting
-     * parameter), retried only for transient statuses or IO failures, honoring
-     * {@code Retry-After} within a total budget, and throttled before every attempt. A null
-     * result is a definitive miss (for example HTTP 404); a transient failure that exhausts its
-     * retries fails with {@link IOException} instead, so it is not cached as not-found.
-     */
-    @Nullable
-    private static Lyrics fetchLyrically(String trackId, String providerName,
-                                         String sourceUrl) throws IOException {
-        final String url = LYRICALLY_BASE + "/apple-music/lyrics?id="
-                + LyricsRequests.encode(trackId);
-        final long startedMs = System.currentTimeMillis();
-        for (int attempt = 0; ; attempt++) {
-            LyricsRequests.throttle(LYRICALLY_LAST_REQUEST_TIME, LYRICALLY_THROTTLE_MS);
-            long waitBeforeRetryMs = -1;
-            IOException failure = null;
-            HttpURLConnection connection = null;
-            try {
-                connection = LyricsRequests.openConnection(url,
-                        Map.of("Accept", "application/json"));
-                final int code = connection.getResponseCode();
-                if (code == 200) {
-                    JSONObject root = LyricsRequests.parseGzipJsonObject(connection);
-                    return lyricsFromLyricallyResponse(root, providerName, sourceUrl);
-                }
-                if (code == 400 || code == Requester.HTTP_STATUS_CODE_NOT_FOUND) {
-                    Logger.printDebug(() -> "Lyrically returned HTTP " + code
-                            + " for track " + trackId);
-                    return null;
-                }
-                failure = new IOException("Lyrically HTTP " + code);
-                if (isRetryableLyricallyStatus(code)) {
-                    waitBeforeRetryMs = parseRetryAfterMs(connection);
-                } else {
-                    // Only 404/400 are definitive misses; anything else must fail the lookup,
-                    // not return null (null would be cached as not-found and never retried).
+            int code = connection.getResponseCode();
+            if (code == Requester.HTTP_STATUS_CODE_TOO_MANY_REQUESTS || code >= 500) {
+                final int waitSeconds = connection.getHeaderFieldInt("Retry-After", LYRICALLY_RETRY_SECONDS);
+                if (waitSeconds <= LYRICALLY_RETRY_SECONDS) {
                     LyricsRequests.logFailure("Lyrically", connection);
-                    connection = null;
-                }
-            } catch (InterruptedIOException ex) {
-                throw ex;
-            } catch (Exception ex) {
-                if (failure == null) {
-                    failure = ex instanceof IOException
-                            ? (IOException) ex
-                            : new IOException("Could not fetch Lyrically lyrics", ex);
-                    waitBeforeRetryMs = defaultRetryBackoffMs(attempt);
-                }
-                Logger.printDebug(() -> "Could not fetch Lyrically lyrics", ex);
-            } finally {
-                if (connection != null) {
-                    connection.disconnect();
+                    Thread.sleep(waitSeconds * 1000L);
+                    connection = openLyrically(trackId);
+                    code = connection.getResponseCode();
                 }
             }
-            if (waitBeforeRetryMs < 0 || attempt >= LYRICALLY_MAX_RETRIES
-                    || System.currentTimeMillis() - startedMs + waitBeforeRetryMs
-                    > LYRICALLY_RETRY_BUDGET_MS) {
-                throw failure;
+            if (code == Requester.HTTP_STATUS_CODE_NOT_FOUND) {
+                return null;
             }
-            final long waitMs = waitBeforeRetryMs;
-            Logger.printDebug(() -> "Retrying Lyrically request for track " + trackId
-                    + " in " + waitMs + "ms");
-            sleepInterruptibly(waitMs);
+            if (LyricsRequests.hasFailed("Lyrically", connection)) {
+                throw new IOException("Lyrically request failed: " + code);
+            }
+            return parseLyrically(LyricsRequests.parseGzipJsonObject(connection),
+                    "https://music.apple.com/song/" + trackId);
+        } finally {
+            connection.disconnect();
         }
     }
 
-    /**
-     * The Lyrically response in the richest synced format it carries: TTML first (it has word
-     * timing, agents and translations), then enhanced or plain LRC through the LRC parser,
-     * which keeps the {@code [by:]} attribution as a credit.
-     */
+    /** Reads the format with the most details first: only TTML has translations. */
     @Nullable
-    private static Lyrics lyricsFromLyricallyResponse(JSONObject root, String providerName,
-                                                      String sourceUrl) {
-        final String ttml = root.optString("ttmlContent", "");
-        if (!ttml.isEmpty()) {
-            Lyrics parsed = TTMLParser.ttmlToLyrics(ttml, providerName, sourceUrl);
-            if (parsed != null && !parsed.isEmpty()) {
-                return parsed;
+    private Lyrics parseLyrically(JSONObject response, String sourceUrl) {
+        // The cache finds the provider by the start of the name.
+        String providerName = name() + " (via Lyrically)";
+
+        String ttml = JsonUtils.findString(response, "ttmlContent");
+        if (ttml != null) {
+            Lyrics lyrics = TTMLParser.ttmlToLyrics(ttml, providerName, sourceUrl);
+            if (lyrics != null) {
+                return lyrics;
             }
         }
 
-        String syncedText = root.optString("elrcMultiPerson", "");
-        if (syncedText.isEmpty()) {
-            syncedText = root.optString("elrc", "");
-        }
-        if (syncedText.isEmpty()) {
-            syncedText = root.optString("lrc", "");
-        }
-        if (!syncedText.isEmpty()) {
-            LRCParser.LrcParseResult parsed = LRCParser.parseSyncedWithCreditLines(syncedText);
-            if (!parsed.lines.isEmpty()) {
-                boolean synced = parsed.lines.stream()
-                        .anyMatch(line -> line.startTimeMs() != LyricsLine.NO_TIME);
-                return new Lyrics(parsed.lines, providerName, synced, null, null, null, null,
-                        parsed.creditLines.isEmpty() ? null : parsed.creditLines,
-                        syncedText, "lrc", sourceUrl, null, null);
+        for (String key : new String[]{"elrcMultiPerson", "elrc", "lrc"}) {
+            String lrc = JsonUtils.findString(response, key);
+            LRCParser.LrcParseResult result = LRCParser.parseSyncedWithCreditLines(lrc);
+            if (!result.lines.isEmpty()) {
+                return new Lyrics(result.lines, providerName, true, null, null, null,
+                        null, result.creditLines.isEmpty() ? null : result.creditLines,
+                        lrc, "lrc", sourceUrl, null, null);
             }
         }
         return null;
@@ -484,7 +392,7 @@ public final class AppleMusicProvider implements LyricsProvider {
 
     @Nullable
     @Override
-    public FetchResult fetch(TrackInfo track) throws IOException {
+    public FetchResult fetch(TrackInfo track) throws Exception {
         ResolvedContext ctx = resolveContext();
         if (ctx == null) {
             return fetchViaLyrically(track);
@@ -511,7 +419,7 @@ public final class AppleMusicProvider implements LyricsProvider {
     }
 
     @Override
-    public List<Lyrics.ScoredLyrics> fetchCandidates(TrackInfo track) throws IOException {
+    public List<Lyrics.ScoredLyrics> fetchCandidates(TrackInfo track) throws Exception {
         ResolvedContext ctx = resolveContext();
         if (ctx == null) {
             FetchResult single = fetchViaLyrically(track);
@@ -766,43 +674,25 @@ public final class AppleMusicProvider implements LyricsProvider {
         }
     }
 
-    /**
-     * The no-token Apple fallback: find the Apple track on iTunes, then ask Lyrically for its
-     * lyrics. A transient Lyrically failure propagates as {@link IOException} (after its bounded
-     * retries) rather than being reported as a miss.
-     */
+    /** Used without a token: finds the song on iTunes, and asks Lyrically for its lyrics. */
     @Nullable
-    private FetchResult fetchViaLyrically(TrackInfo track) throws IOException {
+    private FetchResult fetchViaLyrically(TrackInfo track) throws Exception {
         if (!track.hasTitleAndArtist()) {
             return null;
         }
-        final List<JSONObject> songs;
-        try {
-            songs = ITunesSearch.search(track);
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "Could not fetch lyrics via Lyrically", ex);
-            return null;
-        }
+        List<JSONObject> songs = ITunesSearch.search(track);
         if (songs.isEmpty()) {
             return null;
         }
-        JSONObject item = songs.get(0);
-        final long trackIdValue = item.optLong("trackId", 0);
-        if (trackIdValue == 0) {
-            return null;
-        }
-        String trackId = String.valueOf(trackIdValue);
-        String sourceUrl = "https://music.apple.com/song/" + trackId;
-        // Keep the "(via Lyrically)" qualifier on the shown name so fallback lyrics are not
-        // mistaken for the direct Apple path; the cache strips it back to this provider.
-        Lyrics lyrics = fetchLyrically(trackId, name() + " (via Lyrically)", sourceUrl);
+        JSONObject song = songs.get(0);
+        Lyrics lyrics = fetchLyrically(String.valueOf(song.optLong("trackId")));
         if (lyrics == null) {
             return null;
         }
         return FetchResult.of(lyrics,
-                item.optString("trackName", ""),
-                item.optString("artistName", ""),
-                item.optLong("trackTimeMillis", 0) / 1000, track);
+                song.optString("trackName", ""),
+                song.optString("artistName", ""),
+                song.optLong("trackTimeMillis", 0) / 1000, track);
     }
 
     private record ResolvedContext(String userToken, String storefront, String language) {
