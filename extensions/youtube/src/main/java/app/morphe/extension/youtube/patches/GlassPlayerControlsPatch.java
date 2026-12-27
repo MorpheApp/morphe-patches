@@ -568,6 +568,9 @@ public final class GlassPlayerControlsPatch {
         /** What was copied from the thumbnail that covers the video, or null if the shown copy is of the video. */
         @Nullable
         private Cover shownCover;
+        /** The thumbnail as last read from the graphics memory, which is slow, or null if it was not needed. */
+        @Nullable
+        private ReadableCover readableCover;
         private boolean copying;
         private int failedCopies;
         private long copyStarted;
@@ -575,8 +578,17 @@ public final class GlassPlayerControlsPatch {
         private long nextCopyTime;
         private long lastShown;
 
-        /** What the view of a thumbnail showed when it was copied. */
-        private record Cover(@Nullable Drawable drawable, Matrix matrix, int width, int height) {
+        /**
+         * What the view of a thumbnail showed when it was copied. It is the same at any size of the view, such as
+         * while the player is minimized, as long as the same part of the thumbnail is seen.
+         *
+         * @param area   Where the thumbnail is on the copy.
+         * @param height The height of the copy.
+         */
+        private record Cover(@Nullable Drawable drawable, Rect area, int height) {
+        }
+
+        private record ReadableCover(Bitmap hardware, @Nullable Bitmap readable) {
         }
 
         private VideoCopy(boolean feed) {
@@ -633,31 +645,50 @@ public final class GlassPlayerControlsPatch {
          * Copies the thumbnail that covers the video, if it is not the copy already shown.
          */
         private void copyCover(ImageView view) {
-            Drawable drawable = view.getDrawable();
             final int width = view.getWidth();
             final int height = view.getHeight();
-            Cover cover = new Cover(drawable, new Matrix(view.getImageMatrix()), width, height);
-            if (cover.equals(shownCover) || width <= 0 || height <= 0) {
+            if (width <= 0 || height <= 0) {
                 return;
             }
-            final int copyWidth = copyWidth(width);
+            Drawable drawable = view.getDrawable();
+            // Not smaller with the view, or the thumbnail is copied again in each frame while the player is minimized.
+            final int copyWidth = copyWidth(Integer.MAX_VALUE);
             final int copyHeight = Math.max(1, Math.round(copyWidth * (float) height / width));
+            RectF area = new RectF();
+            if (drawable != null) {
+                area.set(drawable.getBounds());
+                view.getImageMatrix().mapRect(area);
+                area.offset(view.getPaddingLeft(), view.getPaddingTop());
+                final float scaleX = copyWidth / (float) width;
+                final float scaleY = copyHeight / (float) height;
+                area.set(area.left * scaleX, area.top * scaleY, area.right * scaleX, area.bottom * scaleY);
+            }
+            Rect copyArea = new Rect();
+            area.round(copyArea);
+            Cover cover = new Cover(drawable, copyArea, copyHeight);
+            if (cover.equals(shownCover)) {
+                return;
+            }
             // Not the bitmap the video can still be copied to.
             Bitmap copy = Bitmap.createBitmap(copyWidth, copyHeight, Bitmap.Config.ARGB_8888);
             Canvas canvas = new Canvas(copy);
             // The app shows the thumbnail on black.
             canvas.drawColor(Color.BLACK);
-            canvas.scale(copyWidth / (float) width, copyHeight / (float) height);
-            canvas.translate(view.getPaddingLeft(), view.getPaddingTop());
-            canvas.concat(cover.matrix);
             if (drawable instanceof BitmapDrawable image && image.getBitmap() != null
                     && image.getBitmap().getConfig() == Bitmap.Config.HARDWARE) {
                 // Cannot be drawn on a bitmap.
-                Bitmap readable = image.getBitmap().copy(Bitmap.Config.ARGB_8888, false);
-                if (readable != null) {
-                    canvas.drawBitmap(readable, null, drawable.getBounds(), new Paint(Paint.FILTER_BITMAP_FLAG));
+                Bitmap hardware = image.getBitmap();
+                if (readableCover == null || readableCover.hardware != hardware) {
+                    readableCover = new ReadableCover(hardware, hardware.copy(Bitmap.Config.ARGB_8888, false));
                 }
-            } else if (drawable != null) {
+                if (readableCover.readable != null) {
+                    canvas.drawBitmap(readableCover.readable, null, copyArea, new Paint(Paint.FILTER_BITMAP_FLAG));
+                }
+            } else if (drawable != null && !drawable.getBounds().isEmpty()) {
+                Rect bounds = drawable.getBounds();
+                canvas.translate(copyArea.left, copyArea.top);
+                canvas.scale(copyArea.width() / (float) bounds.width(), copyArea.height() / (float) bounds.height());
+                canvas.translate(-bounds.left, -bounds.top);
                 drawable.draw(canvas);
             }
             shown = copy;
@@ -716,6 +747,7 @@ public final class GlassPlayerControlsPatch {
                     next = shownCover == null ? shown : null;
                     shown = bitmap;
                     shownCover = null;
+                    readableCover = null;
                     updateDrawnGlass();
                 }
             } else {
@@ -724,6 +756,7 @@ public final class GlassPlayerControlsPatch {
                     // The thumbnail is no longer shown.
                     shown = null;
                     shownCover = null;
+                    readableCover = null;
                     updateDrawnGlass();
                 }
             }
