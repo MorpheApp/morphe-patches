@@ -342,6 +342,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final EnumSetting<LyricsHiddenLines> LYRICS_HIDDEN_LINES = new EnumSetting<>("morphe_music_lyrics_hidden_lines", LyricsHiddenLines.NONE, false, parent(LYRICS_ENABLED));
     /** Master switch for separating background vocals and harmony from the lead line. */
     public static final BooleanSetting LYRICS_SPLIT_BACKGROUND = new BooleanSetting("morphe_music_lyrics_split_background", TRUE, false, parent(LYRICS_ENABLED));
+    public static final BooleanSetting LYRICS_PRESERVE_BACKGROUND_BRACKETS = new BooleanSetting("morphe_music_lyrics_preserve_background_brackets", FALSE, false, parent(LYRICS_ENABLED));
     public static final IntegerSetting LYRICS_TEXT_SIZE = new IntegerSetting("morphe_music_lyrics_text_size", 28, false, parent(LYRICS_ENABLED));
     public static final IntegerSetting LYRICS_OFFSET_MS = new IntegerSetting("morphe_music_lyrics_offset_ms", 0, false, parent(LYRICS_ENABLED));
     public static final BooleanSetting LYRICS_SB_MATCHING = new BooleanSetting("morphe_music_lyrics_sb_matching", TRUE, false, parent(LYRICS_ENABLED));

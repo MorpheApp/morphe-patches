@@ -47,7 +47,6 @@ import app.morphe.patches.shared.misc.mediasession.addSetPlaybackStateHook
 import app.morphe.patches.shared.misc.mediasession.mediaSessionHookPatch
 import app.morphe.patches.shared.misc.proto.hookElement
 import app.morphe.patches.shared.misc.settings.preference.BasePreference
-import app.morphe.patches.shared.misc.settings.preference.EXPLAINED_LIST_PREFERENCE
 import app.morphe.patches.shared.misc.settings.preference.InputType
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
@@ -144,6 +143,13 @@ private fun lyricsTextScreen() = PreferenceScreenPreference(
         lyricsPreviewPreference("morphe_music_lyrics_text_preview"),
         lyricsTextSizePreference("morphe_music_lyrics_text_size"),
         lyricsTextColorPreference("morphe_music_lyrics_text_color_slot"),
+        NonInteractivePreference(
+            key = "morphe_music_lyrics_custom_font",
+            summaryKey = "morphe_music_lyrics_custom_font_summary_default",
+            tag = "app.morphe.extension.music.settings.preference.LyricsCustomFontPreference",
+            selectable = true,
+            dependency = "morphe_music_lyrics_enabled"
+        ),
         lyricsFullscreenCategory(
             key = "morphe_music_lyrics_section_fullscreen_text",
             separateKey = "morphe_music_lyrics_text_color_separate",
@@ -351,13 +357,6 @@ val lyricsPatch = patch(
                 sorting = Sorting.UNSORTED,
                 preferences = setOf(
                     lyricsTextScreen(),
-                    NonInteractivePreference(
-                        key = "morphe_music_lyrics_custom_font",
-                        summaryKey = "morphe_music_lyrics_custom_font_summary_default",
-                        tag = "app.morphe.extension.music.settings.preference.LyricsCustomFontPreference",
-                        selectable = true,
-                        dependency = "morphe_music_lyrics_enabled"
-                    ),
                     SwitchPreference("morphe_music_lyrics_word_sync", summary = true),
                     NonInteractivePreference(
                         key = "morphe_music_lyrics_word_animation_mode",
@@ -366,7 +365,13 @@ val lyricsPatch = patch(
                         selectable = true,
                         dependency = "morphe_music_lyrics_word_sync"
                     ),
-                    ListPreference("morphe_music_lyrics_scroll_animation", tag = EXPLAINED_LIST_PREFERENCE),
+                    NonInteractivePreference(
+                        key = "morphe_music_lyrics_scroll_animation",
+                        summaryKey = "morphe_music_lyrics_scroll_animation_entry_spring",
+                        tag = "app.morphe.extension.music.settings.preference.LyricsScrollAnimationPreference",
+                        selectable = true,
+                        dependency = "morphe_music_lyrics_enabled"
+                    ),
                     SwitchPreference("morphe_music_lyrics_gap_dots", summary = true),
                     SwitchPreference("morphe_music_lyrics_focus_spotlight", summary = true),
                     SwitchPreference("morphe_music_lyrics_blur_inactive", summary = true),
@@ -380,6 +385,7 @@ val lyricsPatch = patch(
                 preferences = setOf(
                     SwitchPreference("morphe_music_lyrics_force_capitalize", summary = true),
                     SwitchPreference("morphe_music_lyrics_strip_trailing_punctuation", summary = true),
+                    SwitchPreference("morphe_music_lyrics_preserve_background_brackets", summary = true),
                     SwitchPreference("morphe_music_lyrics_han_form", summary = true),
                     SwitchPreference("morphe_music_lyrics_swap_trans_roma", summary = true),
                     ListPreference("morphe_music_lyrics_alignment_mode")

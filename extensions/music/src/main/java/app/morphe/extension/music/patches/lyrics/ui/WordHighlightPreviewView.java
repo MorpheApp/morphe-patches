@@ -16,8 +16,6 @@ import android.os.SystemClock;
 import android.text.Layout;
 import android.text.TextPaint;
 import android.util.TypedValue;
-import android.view.Choreographer;
-import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -33,7 +31,7 @@ import app.morphe.extension.shared.ui.Dim;
  * per-character wave/spread/scale, glow blur, Sharp wipe, Character boundaries, and Karaoke match
  * the main lyrics panel identically.
  */
-public final class WordHighlightPreviewView extends View implements Choreographer.FrameCallback {
+public final class WordHighlightPreviewView extends LoopingPreviewView<WordHighlightMode> {
 
     private static final String SAMPLE_TEXT = "Feel the music glow";
     private static final List<WordTimestamp> SAMPLE_WORDS = List.of(
@@ -51,33 +49,26 @@ public final class WordHighlightPreviewView extends View implements Choreographe
     @Nullable
     private WordSweepAnimator animator;
     private int builtForWidth = -1;
-    private WordHighlightMode mode = WordHighlightMode.SMOOTH;
-    private long loopStartUptimeMs;
     private long lastPosMs = Long.MIN_VALUE;
-    private boolean frameLoopActive;
 
-    public WordHighlightPreviewView(Context context) {
-        super(context);
+    public WordHighlightPreviewView(Context context, WordHighlightMode mode) {
+        super(context, mode);
         Typeface main = LyricsFontManager.mainTypeface();
         textPaint.setTypeface(main != null ? main : Typeface.DEFAULT_BOLD);
         textPaint.setFakeBoldText(main == null);
         textPaint.setColor(Color.WHITE);
     }
 
-    public void setHighlightMode(WordHighlightMode highlightMode) {
-        if (highlightMode == null || mode == highlightMode) {
-            return;
-        }
-        mode = highlightMode;
+    @Override
+    protected void onStyleChanged() {
         if (animator != null) {
-            animator.setModeOverride(mode);
+            animator.setModeOverride(getStyle());
         }
-        resetPlayback();
-        invalidate();
     }
 
-    private void resetPlayback() {
-        loopStartUptimeMs = SystemClock.uptimeMillis();
+    @Override
+    protected void restartLoop() {
+        super.restartLoop();
         lastPosMs = Long.MIN_VALUE;
         if (animator != null) {
             animator.reset();
@@ -123,9 +114,9 @@ public final class WordHighlightPreviewView extends View implements Choreographe
                 Color.WHITE,
                 true,
                 null);
-        created.setModeOverride(mode);
+        created.setModeOverride(getStyle());
         animator = created;
-        resetPlayback();
+        restartLoop();
     }
 
     private void releaseAnimator() {
@@ -136,54 +127,9 @@ public final class WordHighlightPreviewView extends View implements Choreographe
     }
 
     @Override
-    protected void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        resetPlayback();
-        syncFrameLoop();
-    }
-
-    @Override
     protected void onDetachedFromWindow() {
-        stopFrameLoop();
         releaseAnimator();
         super.onDetachedFromWindow();
-    }
-
-    @Override
-    protected void onVisibilityChanged(@NonNull View changedView, int visibility) {
-        super.onVisibilityChanged(changedView, visibility);
-        syncFrameLoop();
-    }
-
-    private void syncFrameLoop() {
-        boolean shouldRun = isAttachedToWindow() && isShown();
-        if (shouldRun && !frameLoopActive) {
-            frameLoopActive = true;
-            Choreographer.getInstance().postFrameCallback(this);
-        } else if (!shouldRun && frameLoopActive) {
-            stopFrameLoop();
-        }
-    }
-
-    private void stopFrameLoop() {
-        if (!frameLoopActive) {
-            return;
-        }
-        frameLoopActive = false;
-        Choreographer.getInstance().removeFrameCallback(this);
-    }
-
-    @Override
-    public void doFrame(long frameTimeNanos) {
-        if (!frameLoopActive) {
-            return;
-        }
-        if (!isAttachedToWindow() || !isShown()) {
-            stopFrameLoop();
-            return;
-        }
-        invalidate();
-        Choreographer.getInstance().postFrameCallback(this);
     }
 
     @Override
@@ -194,8 +140,7 @@ public final class WordHighlightPreviewView extends View implements Choreographe
             return;
         }
 
-        long now = SystemClock.uptimeMillis();
-        long positionMs = (now - loopStartUptimeMs) % LOOP_DURATION_MS;
+        long positionMs = getLoopElapsedMs() % LOOP_DURATION_MS;
         if (positionMs < lastPosMs) {
             anim.reset();
         }
@@ -216,7 +161,7 @@ public final class WordHighlightPreviewView extends View implements Choreographe
                 UNSUNG_ALPHA,
                 1.0f,
                 true,
-                now);
+                SystemClock.uptimeMillis());
         canvas.restore();
     }
 }
