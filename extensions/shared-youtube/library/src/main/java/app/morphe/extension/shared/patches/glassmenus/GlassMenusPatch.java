@@ -209,11 +209,12 @@ public final class GlassMenusPatch {
          * @param bounds        The glass, in the menu.
          * @param appToMenu     Maps the window of the activity to the menu. Only valid during the call.
          * @param systemBlurred If the system blurs behind the menu, so the glass must be see-through.
+         * @param overlayMenu   If the app shows the menu as an overlay of a video, with light text in any theme.
          * @param dimAmount     How much the window behind the menu is dimmed.
          * @return If it was drawn. If not, the usual glass is drawn.
          */
         boolean drawBackdrop(Canvas canvas, Rect bounds, View menu, View app, Matrix appToMenu,
-                             boolean systemBlurred, float dimAmount,
+                             boolean systemBlurred, boolean overlayMenu, float dimAmount,
                              float cornerRadius, boolean roundTop, boolean roundBottom);
     }
 
@@ -1278,7 +1279,12 @@ public final class GlassMenusPatch {
             for (int menu : menuColors) {
                 if (isSimilarOpaqueColor(color, menu)) return true;
             }
-            return overlayMenuColor != null && color == overlayMenuColor;
+            if (overlayMenuColor == null || color != overlayMenuColor) return false;
+            if (!tint.overlayMenu) {
+                tint.overlayMenu = true;
+                view.invalidate();
+            }
+            return true;
         }
     }
 
@@ -1295,6 +1301,10 @@ public final class GlassMenusPatch {
          * If the {@link BackdropRenderer} drew the glass, so nothing is drawn over it.
          */
         boolean drawnByRenderer;
+        /**
+         * If the panel of the menu has the color of the menus shown over a video, which have light text in any theme.
+         */
+        boolean overlayMenu;
         private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Paint rim = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Path fillPath = new Path();

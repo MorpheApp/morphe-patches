@@ -176,7 +176,7 @@ final class AppBackdropDrawable extends TranslucentDrawable {
 
         GlassMenusPatch.BackdropRenderer renderer = activeRenderer();
         if (renderer != null && renderer.drawBackdrop(canvas, bounds, menu, app, appToMenu,
-                systemBlurred, windowDimAmount(), tint.radius, tint.roundTop, tint.roundBottom)) {
+                systemBlurred, tint.overlayMenu, windowDimAmount(), tint.radius, tint.roundTop, tint.roundBottom)) {
             tint.drawnByRenderer = true;
             return;
         }
