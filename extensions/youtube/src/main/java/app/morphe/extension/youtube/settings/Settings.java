@@ -568,6 +568,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting BACK_BUTTON_ALWAYS_EXITS_FEED = new BooleanSetting("morphe_back_button_always_exits_feed", TRUE, true);
     public static final BooleanSetting DISABLE_SCROLLING_SPEED = new BooleanSetting("morphe_disable_scrolling_speed_limit", TRUE, true);
     public static final BooleanSetting REMOVE_BACKGROUND_PLAYBACK_RESTRICTIONS = new BooleanSetting("morphe_remove_background_playback_restrictions", TRUE, true);
+    public static final BooleanSetting MEDIA_NOTIFICATION_ONLY_IN_BACKGROUND = new BooleanSetting("morphe_media_notification_only_in_background", FALSE);
     public static final EnumSetting<AutoPauseOnLockMode> AUTO_PAUSE_ON_LOCK = new EnumSetting<>("morphe_auto_pause_on_screen_lock", AutoPauseOnLockMode.OFF);
     public static final BooleanSetting DEBUG_SAVE_PUSH_NOTIFICATIONS = new BooleanSetting("morphe_debug_save_push_notifications", FALSE);
     public static final BooleanSetting DEBUG_RENDER_NEXT = new BooleanSetting("morphe_debug_render_next", FALSE, false, "morphe_debug_render_next_user_dialog_message", parentNot(DEBUG_LEVEL, DebugLevel.DISABLED));
