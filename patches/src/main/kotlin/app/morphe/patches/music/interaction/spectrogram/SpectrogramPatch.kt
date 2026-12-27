@@ -10,6 +10,9 @@ package app.morphe.patches.music.interaction.spectrogram
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.music.interaction.casting.audioSinkWriteHookPatch
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
+import app.morphe.patches.music.misc.playermenu.addMenuItemIconHook
+import app.morphe.patches.music.misc.playermenu.addPlayerMenuItem
+import app.morphe.patches.music.misc.playermenu.playerMenuItemPatch
 import app.morphe.patches.music.misc.playertopbar.addPlayerTopBarButton
 import app.morphe.patches.music.misc.playservice.versionCheckPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
@@ -21,6 +24,9 @@ import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/music/patches/SpectrogramPatch;"
+
+private const val MENU_EXTENSION_CLASS =
+    "Lapp/morphe/extension/music/patches/SpectrogramMenuPatch;"
 
 private const val BUTTON_VIEW_TAG =
     "app.morphe.extension.music.patches.SpectrogramPlayerButton"
@@ -38,22 +44,27 @@ private val spectrogramButtonResourcePatch = patch(
 @Suppress("unused")
 val spectrogramPatch = patch(
     name = "Spectrogram",
-    description = "Adds an option to show a live spectrogram of the song from a button in the player.",
+    description = "Adds an option to show a live spectrogram of the song from the player menu or a button in the player.",
 ) {
     dependsOn(
         sharedExtensionPatch,
         settingsPatch,
         audioSinkWriteHookPatch,
         mediaSessionHookPatch,
-        spectrogramButtonResourcePatch
+        spectrogramButtonResourcePatch,
+        playerMenuItemPatch
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
 
     execute {
         PreferenceScreen.PLAYER.addPreferences(
-            SwitchPreference("morphe_music_spectrogram", summary = true)
+            SwitchPreference("morphe_music_spectrogram", summary = true),
+            SwitchPreference("morphe_music_spectrogram_top_bar_button", summary = true)
         )
+
+        addPlayerMenuItem(MENU_EXTENSION_CLASS, "Spectrogram")
+        addMenuItemIconHook(MENU_EXTENSION_CLASS)
 
         // The playback buttons of the page control the media session of the app.
         addSetMetadataWithSessionHook(
