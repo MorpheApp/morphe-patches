@@ -2001,6 +2001,7 @@ public final class FeedViewCountPatch {
             radii[6] = radii[7] = left;
             rect.set(bounds);
             if (host == null || !glass.draw(canvas, host, rect, radii, 0, 0, alpha)) {
+                GlassThumbnailBadgesPatch.roundWithoutGlass(radii, rect.height());
                 backgroundPath.reset();
                 backgroundPath.addRoundRect(rect, radii, Path.Direction.CW);
                 canvas.drawPath(backgroundPath, backgroundPaint);

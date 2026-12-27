@@ -181,6 +181,18 @@ public final class GlassThumbnailBadgesPatch {
     }
 
     /**
+     * Rounds the corners of a badge that is not drawn as glass, such as while the thumbnail is not loaded:
+     * a pill, as the duration badge of the app is then. The corners that are not rounded stay so.
+     */
+    public static void roundWithoutGlass(float[] radii, float height) {
+        for (int i = 0; i < radii.length; i++) {
+            if (radii[i] > 0) {
+                radii[i] = height / 2;
+            }
+        }
+    }
+
+    /**
      * @return If a copy of a view is being drawn for the glass. The badges then draw nothing,
      *         so a badge on the overlay of a thumbnail is not drawn into the glass behind it.
      */
