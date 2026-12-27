@@ -52,6 +52,7 @@ public final class YandexAccount {
                 : token;
     }
 
+    @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     public static boolean isSignedIn() {
         return getToken() != null;
     }
@@ -81,16 +82,45 @@ public final class YandexAccount {
         Requester.writeBody(connection, attempt.tokenForm(code).getBytes(StandardCharsets.UTF_8));
         JSONObject response = readJson(connection);
         String token = response.getString("access_token");
+        String name = fetchName(token);
+        save(token, System.currentTimeMillis() + response.getLong("expires_in") * 1000, name == null ? "" : name);
+    }
 
-        Settings.VOT_YANDEX_ACCOUNT_NAME.save(fetchName(token));
-        Settings.VOT_YANDEX_TOKEN_EXPIRY.save(System.currentTimeMillis() + response.getLong("expires_in") * 1000);
+    /**
+     * Signs in with a token the user already has. Blocks the calling thread.
+     *
+     * @return False if the text has no token, or Yandex rejects it.
+     */
+    static boolean signInWithToken(String text) {
+        Utils.verifyOffMainThread();
+        String token = YandexOAuth.findToken(text);
+        String name = token == null ? null : fetchName(token);
+        if (name == null) {
+            return false;
+        }
+        // The lifetime is not known, and the live voice signs out once Yandex rejects the token.
+        save(token, Long.MAX_VALUE, name);
+        return true;
+    }
+
+    private static void save(String token, long expiry, String name) {
+        Settings.VOT_YANDEX_ACCOUNT_NAME.save(name);
+        Settings.VOT_YANDEX_TOKEN_EXPIRY.save(expiry);
         Settings.VOT_YANDEX_TOKEN.save(token);
     }
 
+    /**
+     * @return The name, empty if it is not available, or null if Yandex rejects the token.
+     */
+    @Nullable
     private static String fetchName(String token) {
         try {
             HttpURLConnection connection = open(YandexOAuth.PROFILE_URL);
             connection.setRequestProperty("Authorization", YandexOAuth.authorizationHeader(token));
+            if (connection.getResponseCode() == HttpURLConnection.HTTP_UNAUTHORIZED) {
+                connection.disconnect();
+                return null;
+            }
             return readJson(connection).optString("login");
         } catch (IOException | JSONException ex) {
             // The account works without the name.

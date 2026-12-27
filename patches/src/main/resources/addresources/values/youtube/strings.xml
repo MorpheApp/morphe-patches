@@ -3178,8 +3178,14 @@ The owner of the server can see your IP address, the videos you translate, and t
 
 The live voice only works directly or with a custom server, which also receives the access to your Yandex account"</string>
     <string name="morphe_vot_yandex_server_vtrans" translatable="false">vot-worker.vtrans.eu.cc</string>
+    <string name="morphe_vot_yandex_sign_in">Sign in</string>
     <string name="morphe_vot_yandex_sign_in_again">Sign in to Yandex again to use the live voice</string>
     <string name="morphe_vot_yandex_sign_in_failed">Could not sign in to Yandex</string>
+    <string name="morphe_vot_yandex_token_title">Enter token</string>
+    <string name="morphe_vot_yandex_token_message">"Use this if the sign in page does not work. Paste the Yandex token of Voice Over Translation, such as from its browser extension, or the address of the page that contains the token
+
+Never share the token, it gives access to your Yandex account"</string>
+    <string name="morphe_vot_yandex_token_invalid">Yandex does not accept this token</string>
     <string name="morphe_vot_yandex_track_downloading">Downloading the translation: %s%%</string>
     <string name="morphe_vot_yandex_translating">Yandex is translating</string>
     <string name="morphe_vot_yandex_uploading">Sending the audio to Yandex</string>

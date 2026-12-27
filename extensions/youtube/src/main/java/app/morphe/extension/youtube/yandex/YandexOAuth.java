@@ -38,6 +38,11 @@ package app.morphe.extension.youtube.yandex;
 
 import android.net.Uri;
 
+import androidx.annotation.Nullable;
+
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 import app.morphe.extension.shared.requests.Pkce;
 import app.morphe.extension.shared.requests.UrlEncoding;
 
@@ -58,6 +63,11 @@ final class YandexOAuth {
     static final String PROFILE_URL = "https://login.yandex.ru/info?format=json";
 
     private static final int RANDOM_BYTES = 32;
+
+    /**
+     * A token, also as part of an authorization header or of the address Yandex redirects to.
+     */
+    private static final Pattern TOKEN = Pattern.compile("(?:OAuth\\s+|\\S*[#?&]access_token=)?([\\w.-]+)(?:&\\S*)?");
 
     record Attempt(String state, String verifier) {
         static Attempt create() {
@@ -94,6 +104,16 @@ final class YandexOAuth {
 
     static boolean isRedirect(String url) {
         return url.startsWith(REDIRECT_URL + "?");
+    }
+
+    /**
+     * @param text What the user pasted.
+     * @return The token, or null if the text has none.
+     */
+    @Nullable
+    static String findToken(String text) {
+        Matcher matcher = TOKEN.matcher(text.trim());
+        return matcher.matches() ? matcher.group(1) : null;
     }
 
     static String authorizationHeader(String token) {
