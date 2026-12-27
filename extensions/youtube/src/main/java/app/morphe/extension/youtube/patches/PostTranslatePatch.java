@@ -57,6 +57,8 @@ import app.morphe.extension.shared.ui.TranslucentDrawable;
 import app.morphe.extension.youtube.patches.spoof.SpoofAppVersionPatch;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.FlyoutUtils;
+import app.morphe.extension.youtube.patches.utils.LithoTextDrawables.ComponentHostInterface;
+import app.morphe.extension.youtube.patches.utils.LithoTextDrawables.TextDrawableInterface;
 import app.morphe.extension.youtube.patches.utils.PostTexts;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
 import app.morphe.extension.youtube.settings.Settings;
@@ -150,31 +152,6 @@ public final class PostTranslatePatch {
      */
     private record TranslatedDrawable(Layout originalLayout, CharSequence originalText,
                                       Layout translatedLayout, String key) {
-    }
-
-    /**
-     * Interface added to the Litho component host class during patching.
-     */
-    public interface ComponentHostInterface {
-        /**
-         * @return The contents mounted in the host, such as its drawables and views.
-         */
-        List<Object> patch_getMountedContents();
-    }
-
-    /**
-     * Interface added to the Litho text drawable class during patching.
-     */
-    public interface TextDrawableInterface {
-        @Nullable
-        Layout patch_getLayout();
-
-        void patch_setLayout(Layout layout);
-
-        @Nullable
-        CharSequence patch_getText();
-
-        void patch_setText(CharSequence text);
     }
 
     @SuppressWarnings("SameReturnValue")

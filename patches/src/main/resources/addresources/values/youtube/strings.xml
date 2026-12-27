@@ -117,6 +117,8 @@ Second \"item\" text"</string>
     <string name="morphe_copy_comments_title">Copy comments</string>
     <string name="morphe_copy_comments_summary">Tap and hold a comment to copy it</string>
     <string name="morphe_copy_comments_success">Comment copied to clipboard</string>
+    <string name="morphe_copy_post_text_title">Copy post text</string>
+    <string name="morphe_copy_post_text_summary">Tap and hold a post to copy its full text, instead of selecting a part of it</string>
     <string name="morphe_copy_select_text_title">Select text of descriptions and posts</string>
     <string name="morphe_copy_select_text_summary">Tap and hold a video description or a post to select and copy any part of it</string>
     <string name="morphe_copy_select_text_copy_all">Copy all</string>
@@ -535,7 +537,14 @@ Info: May not work on live streams"</string>
 
     <!-- interaction.postimages.openPostImagesFullscreenPatch -->
     <string name="morphe_open_post_images_fullscreen_title">Open post images in fullscreen</string>
-    <string name="morphe_open_post_images_fullscreen_summary">Tapping an image of a post opens it in fullscreen, instead of the posts feed</string>
+    <string name="morphe_open_post_images_fullscreen_summary">Tapping an image of a post opens it in fullscreen, instead of the posts feed or the community</string>
+    <string name="morphe_open_post_images_fullscreen_failed">Could not load the image</string>
+    <string name="morphe_show_full_feed_post_text_title">Show full text of community shelf posts</string>
+    <string name="morphe_show_full_feed_post_text_summary">The text of the posts in community shelves of the feed is not cut off</string>
+    <string name="morphe_expand_feed_post_text_title">Expand text of community shelf posts</string>
+    <string name="morphe_expand_feed_post_text_summary">Tapping a cut off text of a post in a community shelf expands or collapses it, instead of opening the community</string>
+    <string name="morphe_disable_post_card_community_navigation_title">Disable tapping community shelf posts</string>
+    <string name="morphe_disable_post_card_community_navigation_summary">Tapping a post in a community shelf does not open the community. Tap the title of the shelf to open it</string>
 
     <!-- interaction.postimages.postImageDownloadPatch -->
     <string name="morphe_post_image_download_title">Download post images</string>

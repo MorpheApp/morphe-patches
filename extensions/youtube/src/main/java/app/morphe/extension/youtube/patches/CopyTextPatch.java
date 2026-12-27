@@ -56,8 +56,9 @@ public final class CopyTextPatch {
 
     private static final boolean COPY_VIDEO_TITLE = Settings.COPY_VIDEO_TITLE.get();
     private static final boolean COPY_COMMENTS = Settings.COPY_COMMENTS.get();
+    private static final boolean COPY_POST_TEXT = Settings.COPY_POST_TEXT.get();
     private static final boolean SELECT_TEXT = Settings.COPY_SELECT_TEXT.get();
-    private static final boolean ENABLED = COPY_VIDEO_TITLE || COPY_COMMENTS || SELECT_TEXT;
+    private static final boolean ENABLED = COPY_VIDEO_TITLE || COPY_COMMENTS || COPY_POST_TEXT || SELECT_TEXT;
 
     /**
      * Element of the description panel, which is a list of segments: texts, and attachments
@@ -126,7 +127,15 @@ public final class CopyTextPatch {
             Utils.createSizeRestrictedMap(MAX_SHORTS_TITLES, true);
 
     /**
-     * Normalized texts of the descriptions and posts laid out recently -> the texts.
+     * Normalized texts of the posts laid out recently -> the texts, if all of the text is copied.
+     */
+    @GuardedBy("itself")
+    private static final Map<String, String> postTexts =
+            Utils.createSizeRestrictedMap(MAX_SELECTABLE_TEXTS, true);
+
+    /**
+     * Normalized texts of the descriptions and posts laid out recently -> the texts,
+     * if a part of the text is selected to copy it.
      */
     @GuardedBy("itself")
     private static final Map<String, String> selectableTexts =
@@ -198,11 +207,10 @@ public final class CopyTextPatch {
                 return text;
             }
 
-            if (SELECT_TEXT && isSelectableText(contextInterface, trimmed)) {
-                String key = normalize(trimmed);
-                synchronized (selectableTexts) {
-                    selectableTexts.put(key, trimmed);
-                }
+            if (SELECT_TEXT && isDescription(contextInterface)) {
+                addFullText(selectableTexts, trimmed);
+            } else if ((COPY_POST_TEXT || SELECT_TEXT) && isPostText(contextInterface, trimmed)) {
+                addFullText(COPY_POST_TEXT ? postTexts : selectableTexts, trimmed);
             } else if (COPY_COMMENTS && CommentTranslatePatch.isCommentTextPath(contextInterface.patch_getPathBuilder())) {
                 synchronized (commentTexts) {
                     commentTexts.put(trimmed, Boolean.TRUE);
@@ -243,18 +251,15 @@ public final class CopyTextPatch {
         return path != null && path.indexOf("|shorts_video_title.e") >= 0 && Utils.endsWith(path, "|TextType|");
     }
 
-    /**
-     * @return If the text is of a description or a post, which can be selected to copy a part of it.
-     */
-    private static boolean isSelectableText(ContextInterface contextInterface, String text) {
+    private static boolean isDescription(ContextInterface contextInterface) {
         String identifier = contextInterface.patch_getIdentifier();
-        if (identifier == null) {
-            return false;
-        }
-        if (identifier.startsWith(DESCRIPTION_IDENTIFIER) || identifier.startsWith(SHORTS_DESCRIPTION_IDENTIFIER)) {
-            return true;
-        }
-        if (text.length() < MIN_POST_TEXT_LENGTH) {
+        return identifier != null && (identifier.startsWith(DESCRIPTION_IDENTIFIER)
+                || identifier.startsWith(SHORTS_DESCRIPTION_IDENTIFIER));
+    }
+
+    private static boolean isPostText(ContextInterface contextInterface, String text) {
+        String identifier = contextInterface.patch_getIdentifier();
+        if (identifier == null || text.length() < MIN_POST_TEXT_LENGTH) {
             return false;
         }
         // Only the first element of the identifier is the post itself.
@@ -266,6 +271,16 @@ public final class CopyTextPatch {
         // The element of a post can include comments, such as when the post is opened.
         StringBuilder path = contextInterface.patch_getPathBuilder();
         return path != null && path.indexOf("|comment.e") < 0;
+    }
+
+    /**
+     * @param fullTexts {@link #postTexts} or {@link #selectableTexts}.
+     */
+    private static void addFullText(Map<String, String> fullTexts, String text) {
+        String key = normalize(text);
+        synchronized (fullTexts) {
+            fullTexts.put(key, text);
+        }
     }
 
     /**
@@ -618,12 +633,10 @@ public final class CopyTextPatch {
     }
 
     private static void addSelectableTexts(List<CharSequence> texts) {
-        synchronized (selectableTexts) {
-            for (CharSequence text : texts) {
-                String trimmed = removeEllipsisPadding(text.toString()).trim();
-                if (!trimmed.isEmpty()) {
-                    selectableTexts.put(normalize(trimmed), trimmed);
-                }
+        for (CharSequence text : texts) {
+            String trimmed = removeEllipsisPadding(text.toString()).trim();
+            if (!trimmed.isEmpty()) {
+                addFullText(selectableTexts, trimmed);
             }
         }
     }
@@ -664,13 +677,11 @@ public final class CopyTextPatch {
                 type = RenderNextElementType.COMMENT;
             } else if (identifier.contains(POST)) {
                 type = RenderNextElementType.POST;
-                if (SELECT_TEXT) {
-                    synchronized (selectableTexts) {
-                        for (String text : texts) {
-                            String trimmed = text.trim();
-                            if (trimmed.length() >= MIN_POST_TEXT_LENGTH && !FeedVideoCardsPatch.hasTemplate(trimmed)) {
-                                selectableTexts.put(normalize(trimmed), trimmed);
-                            }
+                if (COPY_POST_TEXT || SELECT_TEXT) {
+                    for (String text : texts) {
+                        String trimmed = text.trim();
+                        if (trimmed.length() >= MIN_POST_TEXT_LENGTH && !FeedVideoCardsPatch.hasTemplate(trimmed)) {
+                            addFullText(COPY_POST_TEXT ? postTexts : selectableTexts, trimmed);
                         }
                     }
                 }
@@ -681,10 +692,11 @@ public final class CopyTextPatch {
     }
 
     /**
-     * @param comments        If the texts can be of a comment.
-     * @param selectableTexts If the texts can be of a description or a post.
+     * @param comments            If the texts can be of a comment.
+     * @param descriptionsOrPosts If the texts can be of a description or a post.
      */
-    private static boolean findCopyableText(List<CharSequence> shownTexts, boolean comments, boolean selectableTexts) {
+    private static boolean findCopyableText(List<CharSequence> shownTexts, boolean comments,
+                                            boolean descriptionsOrPosts) {
         String shown = shownTitle;
         // Restore original titles replaces the shown title when its text hook runs after this one.
         String title = COPY_VIDEO_TITLE ? VideoInformation.getVideoTitle().trim() : "";
@@ -728,8 +740,15 @@ public final class CopyTextPatch {
                     return true;
                 }
             }
-            if (SELECT_TEXT && selectableTexts) {
-                String selectable = findSelectableText(itemText);
+            if (COPY_POST_TEXT && descriptionsOrPosts) {
+                String post = findFullText(postTexts, itemText);
+                if (post != null) {
+                    setTouchedText(post, "morphe_copy_select_text_success", false);
+                    return true;
+                }
+            }
+            if (SELECT_TEXT && descriptionsOrPosts) {
+                String selectable = findFullText(selectableTexts, itemText);
                 if (selectable != null) {
                     setTouchedText(selectable, "", true);
                     return true;
@@ -754,14 +773,16 @@ public final class CopyTextPatch {
     }
 
     /**
-     * @return The full text of a description or a post, which can be the start of a collapsed post.
+     * @param fullTexts {@link #postTexts} or {@link #selectableTexts}.
+     * @param text      The shown text, which can be the start of a collapsed post.
+     * @return The full text of a description or a post.
      */
     @Nullable
-    private static String findSelectableText(String text) {
+    private static String findFullText(Map<String, String> fullTexts, String text) {
         String shown = normalize(text);
-        synchronized (selectableTexts) {
-            String key = findShownText(shown, selectableTexts.keySet());
-            return key == null ? null : selectableTexts.get(key);
+        synchronized (fullTexts) {
+            String key = findShownText(shown, fullTexts.keySet());
+            return key == null ? null : fullTexts.get(key);
         }
     }
 
