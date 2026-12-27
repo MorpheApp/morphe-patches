@@ -637,6 +637,7 @@ public final class LayoutComponentsFilter extends Filter {
     private final StringFilterGroup shortsLabels;
     private final StringFilterGroup singleItemInformationPanel;
     private final StringFilterGroup postDislikeButton;
+    private final StringFilterGroup postsShelf;
     private final StringFilterGroup subscribedChannelsBar;
     private final StringFilterGroup subscribedChannelsBarName;
     private final StringFilterGroup surveys;
@@ -1020,7 +1021,7 @@ public final class LayoutComponentsFilter extends Filter {
                 "post_dislike_button.e"
         );
 
-        var postsShelf = new StringFilterGroup(
+        postsShelf = new StringFilterGroup(
                 Settings.HIDE_POSTS_SHELF,
                 "post_shelf"
         );
@@ -1626,6 +1627,18 @@ public final class LayoutComponentsFilter extends Filter {
 
         if (matchedGroup == playables) {
             return !("FEmini_app_destination".equals(browseId));
+        }
+
+        if (matchedGroup == postsShelf) {
+            // The setting is of the channel page and is on by default, while the posts of the home feed
+            // and of the Subscriptions tab, which can also be in a shelf, have their own settings.
+            // RenderNext only has the root. The element is then drawn with Litho, and hidden there.
+            final WatchedVideoFilter.Screen page = WatchedVideoFilter.getCurrentPage(contextInterface);
+            return RenderNextElementsPatch.isRenderNextContext(contextInterface)
+                    || (page == WatchedVideoFilter.Screen.HOME
+                            ? Settings.HIDE_COMMUNITY_POSTS_HOME.get()
+                            : page != WatchedVideoFilter.Screen.SUBSCRIPTIONS
+                                    || Settings.HIDE_COMMUNITY_POSTS_SUBSCRIPTIONS.get());
         }
 
         // This identifier is used not only in players but also in search results: Until 2024, medical

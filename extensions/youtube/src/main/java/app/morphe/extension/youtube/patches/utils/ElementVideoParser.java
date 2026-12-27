@@ -12,6 +12,7 @@ import androidx.annotation.Nullable;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -57,6 +58,10 @@ final class ElementVideoParser {
     private static final Pattern DURATION_PATTERN =
             Pattern.compile("(?:^|[^\\p{L}\\p{N}])\\d{1,2}(?:[:.]\\d{2}){1,2}$");
     private static final int MAX_DURATION_TEXT_LENGTH = 12;
+
+    /** Field of the badges in the overlays of a thumbnail. */
+    private static final int THUMBNAIL_BADGE_FIELD = 1128;
+    private static final int LIVE_BADGE_STYLE = 2;
 
     /**
      * The bytes of the element last searched on each thread, and their string.
@@ -245,6 +250,47 @@ final class ElementVideoParser {
             }
         }
         return false;
+    }
+
+    /**
+     * Finds the badges that a thumbnail shows in place of the duration, such as of a Short, a live video, a mix
+     * or a playlist. Their text depends on the language, and only some of them show an icon beside it, so they are
+     * known by the field of the element.
+     *
+     * @return The texts of the badges, and if they are the red badge of a live video.
+     */
+    static Map<String, Boolean> findBadgeLabels(List<ProtoNode> textNodes) {
+        Map<String, Boolean> labels = new HashMap<>();
+        for (ProtoNode node : textNodes) {
+            ProtoNode badge = node.getParent();
+            String text = node.getText().trim();
+            if (badge == null || text.isEmpty() || isDurationText(text)) {
+                continue;
+            }
+            final int field = node.getFieldNumber();
+            final int styleField;
+            if (badge.getFieldNumber() == THUMBNAIL_BADGE_FIELD) {
+                if (field != 2) {
+                    continue;
+                }
+                styleField = 3;
+            } else {
+                // The timestamp of a video, or the video count of a playlist.
+                if (field != 2 && field != 6) {
+                    continue;
+                }
+                // The message of the thumbnail starts with its image, which has the url.
+                ProtoNode url = ProtoNode.field(ProtoNode.message(badge.children, 1, 1), 1);
+                if (url == null || !url.isText() || !url.getText().contains(THUMBNAIL_PATH)) {
+                    continue;
+                }
+                styleField = 4;
+            }
+            ProtoNode style = ProtoNode.field(badge.children, styleField);
+            Long value = style == null ? null : style.getVarint();
+            labels.put(text, value != null && value == LIVE_BADGE_STYLE);
+        }
+        return labels;
     }
 
     static Thumbnails findThumbnails(List<ProtoNode> textNodes) {

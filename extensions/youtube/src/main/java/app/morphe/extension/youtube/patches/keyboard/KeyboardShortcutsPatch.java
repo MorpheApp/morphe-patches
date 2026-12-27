@@ -8,14 +8,10 @@
 package app.morphe.extension.youtube.patches.keyboard;
 
 import android.app.Activity;
-import android.media.MediaMetadata;
-import android.media.session.MediaSession;
 import android.util.SparseBooleanArray;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewTreeObserver;
-
-import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
 
@@ -58,15 +54,6 @@ public final class KeyboardShortcutsPatch {
     private static WeakReference<View> watchedWindowRef = new WeakReference<>(null);
 
     private KeyboardShortcutsPatch() {
-    }
-
-    /**
-     * Injection point.
-     */
-    public static void onSetMetadata(MediaSession session, @Nullable MediaMetadata metadata) {
-        // Does not check the setting, otherwise turning on the setting while a video is open
-        // has no session until the next video.
-        ShortcutActions.setMediaSession(session);
     }
 
     /**

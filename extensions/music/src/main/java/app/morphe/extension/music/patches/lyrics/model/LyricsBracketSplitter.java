@@ -29,7 +29,10 @@ public final class LyricsBracketSplitter {
     private LyricsBracketSplitter() {
     }
 
-    public static Lyrics apply(Lyrics lyrics) {
+    /**
+     * @param preserveBrackets If a background vocal keeps its brackets on the line of its own.
+     */
+    public static Lyrics apply(Lyrics lyrics, boolean preserveBrackets) {
         if (lyrics == null || lyrics.isEmpty()) {
             return lyrics;
         }
@@ -39,7 +42,7 @@ public final class LyricsBracketSplitter {
         int[] room = new int[count];
         int extra = 0;
         for (int i = 0; i < count; i++) {
-            room[i] = cut(lines, i) == null ? 1 : 2;
+            room[i] = cut(lines, i, preserveBrackets) == null ? 1 : 2;
             extra += room[i] - 1;
         }
         if (extra == 0) {
@@ -48,7 +51,7 @@ public final class LyricsBracketSplitter {
 
         List<LyricsLine> split = new ArrayList<>(count + extra);
         for (int i = 0; i < count; i++) {
-            Cut cut = cut(lines, i);
+            Cut cut = cut(lines, i, preserveBrackets);
             if (cut == null) {
                 split.add(lines.get(i));
             } else {
@@ -67,7 +70,7 @@ public final class LyricsBracketSplitter {
 
     /** Reading brackets on top of a stated split would put two background lines under one sung line. */
     @Nullable
-    private static Cut cut(List<LyricsLine> lines, int index) {
+    private static Cut cut(List<LyricsLine> lines, int index, boolean preserveBrackets) {
         LyricsLine line = lines.get(index);
         if (line.isBG() || line.text().trim().isEmpty()) {
             return null;
@@ -75,11 +78,11 @@ public final class LyricsBracketSplitter {
         if (index + 1 < lines.size() && lines.get(index + 1).isBG()) {
             return null;
         }
-        return line.hasWords() ? cutWordTimed(line) : cutLineTimed(line);
+        return line.hasWords() ? cutWordTimed(line, preserveBrackets) : cutLineTimed(line, preserveBrackets);
     }
 
     @Nullable
-    private static Cut cutWordTimed(LyricsLine line) {
+    private static Cut cutWordTimed(LyricsLine line, boolean preserveBrackets) {
         String text = line.text();
         List<Word> words = line.words();
         // The renderer reads the words back out of the line text, so the two have to cover the
@@ -129,12 +132,12 @@ public final class LyricsBracketSplitter {
             }
         }
 
-        return finish(line, sung, background);
+        return finish(line, sung, background, preserveBrackets);
     }
 
     /** Both halves keep the line's one timing, there being none to divide. */
     @Nullable
-    private static Cut cutLineTimed(LyricsLine line) {
+    private static Cut cutLineTimed(LyricsLine line, boolean preserveBrackets) {
         String text = line.text();
 
         Run head = headRun(text);
@@ -149,44 +152,56 @@ public final class LyricsBracketSplitter {
             return null;
         }
 
-        StringBuilder backgroundText = new StringBuilder();
+        String inner = backgroundText(text, head, tail, false);
+        if (!sung(inner)) {
+            return null;
+        }
+        return finishText(line, text.substring(sungFrom, sungTo),
+                preserveBrackets ? backgroundText(text, head, tail, true) : inner);
+    }
+
+    private static String backgroundText(String text, @Nullable Run head, @Nullable Run tail,
+                                         boolean withBrackets) {
+        final int bracket = withBrackets ? 0 : 1;
+        StringBuilder background = new StringBuilder();
         if (head != null) {
-            backgroundText.append(text, head.open() + 1, head.close());
+            background.append(text, head.open() + bracket, head.close() + 1 - bracket);
         }
         if (tail != null) {
-            if (Utils.isNotEmpty(backgroundText)) {
-                backgroundText.append(' ');
+            if (Utils.isNotEmpty(background)) {
+                background.append(' ');
             }
-            backgroundText.append(text, tail.open() + 1, tail.close());
+            background.append(text, tail.open() + bracket, tail.close() + 1 - bracket);
         }
-
-        return finishText(line, text.substring(sungFrom, sungTo), backgroundText.toString());
+        return background.toString();
     }
 
     @Nullable
-    private static Cut finish(LyricsLine line, List<Word> sung, List<Word> background) {
+    private static Cut finish(LyricsLine line, List<Word> sung, List<Word> background,
+                              boolean preserveBrackets) {
         if (sung.isEmpty() || background.isEmpty()) {
             return null;
         }
-        List<Word> trimmed = trimBrackets(sung);
-        List<Word> trimmedBackground = trimBrackets(background);
+        List<Word> trimmed = trimWords(sung, true);
+        List<Word> keptBackground = trimWords(background, !preserveBrackets);
         String sungText = textOf(trimmed);
-        String backgroundText = textOf(trimmedBackground);
+        String backgroundText = textOf(keptBackground);
         if (sungText.trim().isEmpty() || backgroundText.trim().isEmpty()) {
             return null;
         }
         return new Cut(plain(line, sungText, trimmed, false),
-                plain(line, backgroundText, trimmedBackground, true));
+                plain(line, backgroundText, keptBackground, true));
     }
 
     @Nullable
     private static Cut finishText(LyricsLine line, String sungText, String backgroundText) {
         String kept = sungText.trim();
-        if (kept.isEmpty() || !sung(backgroundText)) {
+        String keptBackground = backgroundText.trim();
+        if (kept.isEmpty() || keptBackground.isEmpty()) {
             return null;
         }
         return new Cut(plain(line, kept, List.of(), false),
-                plain(line, backgroundText.trim(), List.of(), true));
+                plain(line, keptBackground, List.of(), true));
     }
 
     private static LyricsLine plain(LyricsLine line, String text, List<Word> words, boolean isBG) {
@@ -195,19 +210,19 @@ public final class LyricsBracketSplitter {
     }
 
     /** Whitespace goes first and last too, or a bracket touching the text is never reached. */
-    private static List<Word> trimBrackets(List<Word> words) {
+    private static List<Word> trimWords(List<Word> words, boolean stripBrackets) {
         List<Word> out = new ArrayList<>(words.size());
         for (int i = 0; i < words.size(); i++) {
             String body = words.get(i).text();
             if (i == 0) {
                 body = TextTrim.stripLeading(body);
-                while (isOpen(body.charAt(0))) {
+                while (stripBrackets && !body.isEmpty() && isOpen(body.charAt(0))) {
                     body = TextTrim.stripLeading(body.substring(1));
                 }
             }
             if (i == words.size() - 1) {
                 body = TextTrim.stripTrailing(body);
-                while (!body.isEmpty() && isClose(body.charAt(body.length() - 1))) {
+                while (stripBrackets && !body.isEmpty() && isClose(body.charAt(body.length() - 1))) {
                     body = TextTrim.stripTrailing(body.substring(0, body.length() - 1));
                 }
             }
@@ -294,11 +309,11 @@ public final class LyricsBracketSplitter {
     }
 
     /** Round brackets only: a square bracket or a brace is far more likely to be quoting. */
-    private static boolean isOpen(char c) {
+    public static boolean isOpen(char c) {
         return closerOf(c) != 0;
     }
 
-    private static boolean isClose(char c) {
+    public static boolean isClose(char c) {
         return openerOf(c) != 0;
     }
 
@@ -435,6 +450,20 @@ public final class LyricsBracketSplitter {
             }
         }
         return sb.toString();
+    }
+
+    /**
+     * Puts a translation or reading into the brackets its background vocal is written in.
+     *
+     * @param text Text without any brackets.
+     * @return The text itself, if the vocal is not in brackets as a whole.
+     */
+    public static String withBracketsOf(String vocal, String text) {
+        if (!isBracketedVocal(vocal)) {
+            return text;
+        }
+        final char open = vocal.trim().charAt(0);
+        return open + text + closerOf(open);
     }
 
     private record Run(int open, int close) {

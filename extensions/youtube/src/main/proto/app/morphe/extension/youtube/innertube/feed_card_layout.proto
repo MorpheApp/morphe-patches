@@ -305,6 +305,8 @@ message ReelMetapanelItem {
 }
 
 message ReelChannelBarViewModel {
+    // Avatar of the channel, with the live ring if the channel is live.
+    LockupImage avatar = 1;
     SubscribeButtonViewModelHolder subscribeButton = 3;
 }
 

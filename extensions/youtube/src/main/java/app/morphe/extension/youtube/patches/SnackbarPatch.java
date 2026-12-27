@@ -380,6 +380,9 @@ public final class SnackbarPatch {
 
         GlassHost(View snackbar) {
             this.snackbar = snackbar;
+            // A snackbar that fades in is drawn in a layer of its own. Where the page is see-through for the light of
+            // the ambient mode, the glass is clear in that layer, and the sharp text of the page would show.
+            snackbar.forceHasOverlappingRendering(false);
             // The page is blurred again when it scrolls, and while the snackbar slides over it.
             ViewTreeObserver.OnScrollChangedListener scrollListener = snackbar::invalidate;
             ViewTreeObserver.OnPreDrawListener preDrawListener = () -> {

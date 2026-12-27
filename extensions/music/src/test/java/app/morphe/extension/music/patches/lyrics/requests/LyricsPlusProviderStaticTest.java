@@ -24,6 +24,7 @@ import app.morphe.extension.music.patches.lyrics.LyricsTestEnv;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
+import app.morphe.extension.music.settings.Settings;
 
 public class LyricsPlusProviderStaticTest {
 
@@ -176,5 +177,52 @@ public class LyricsPlusProviderStaticTest {
         assertEquals(1, parsed.lines().size());
         assertNull(parsed.romanization());
         assertNull(parsed.translations());
+    }
+
+    @Test
+    public void preserveBracketsKeepsStandaloneBracketTokensWithoutInnerSpaces() throws Exception {
+        Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.save(true);
+        try {
+            for (boolean isBackground : new boolean[]{false, true}) {
+                JSONArray syllabus = new JSONArray();
+                for (String text : List.of("(", "oh", "yeah", ")")) {
+                    syllabus.put(new JSONObject()
+                            .put("time", 1000 + syllabus.length() * 200)
+                            .put("duration", 200)
+                            .put("text", text)
+                            .put("isBackground", isBackground));
+                }
+                Lyrics parsed = new LyricsPlusProvider().parseLyricsJson(new JSONObject()
+                        .put("lyrics", new JSONArray().put(new JSONObject()
+                                .put("time", 1000)
+                                .put("duration", 800)
+                                .put("syllabus", syllabus))));
+                assertNotNull(parsed);
+                assertEquals(1, parsed.lines().size());
+                assertEquals("(oh yeah)", parsed.lines().get(0).text());
+                assertEquals(isBackground, parsed.lines().get(0).isBG());
+            }
+        } finally {
+            Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.save(false);
+        }
+    }
+
+    @Test
+    public void lineTimedBackgroundVocalFollowsBracketSetting() throws Exception {
+        JSONObject json = new JSONObject().put("lyrics", new JSONArray().put(new JSONObject()
+                .put("time", 1000)
+                .put("duration", 1000)
+                .put("text", "(oh yeah)")));
+        try {
+            for (boolean preserveBrackets : new boolean[]{false, true}) {
+                Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.save(preserveBrackets);
+                Lyrics parsed = new LyricsPlusProvider().parseLyricsJson(json);
+                assertNotNull(parsed);
+                assertEquals(preserveBrackets ? "(oh yeah)" : "oh yeah", parsed.lines().get(0).text());
+                assertTrue(parsed.lines().get(0).isBG());
+            }
+        } finally {
+            Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.save(false);
+        }
     }
 }

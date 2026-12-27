@@ -1200,6 +1200,9 @@ public final class FeedEngagementCountsPatch {
         private void drawBackground(Canvas canvas) {
             View host = hostRef.get();
             if (host == null || !glass.draw(canvas, host, rect, radii, 0, 0, 255)) {
+                if (row) {
+                    GlassThumbnailBadgesPatch.roundWithoutGlass(radii, rect.height());
+                }
                 backgroundPath.reset();
                 backgroundPath.addRoundRect(rect, radii, Path.Direction.CW);
                 canvas.drawPath(backgroundPath, backgroundPaint);

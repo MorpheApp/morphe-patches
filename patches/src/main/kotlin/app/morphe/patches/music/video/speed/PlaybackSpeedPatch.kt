@@ -9,11 +9,8 @@ package app.morphe.patches.music.video.speed
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
-import app.morphe.patcher.util.registersUsed
-import app.morphe.patches.music.layout.hide.flyoutmenu.MenuItemFingerprint
-import app.morphe.patches.music.layout.hide.flyoutmenu.MenuItemIconFingerprint
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
+import app.morphe.patches.music.misc.playermenu.addMenuItemIconHook
 import app.morphe.patches.music.misc.playermenu.addPlayerMenuItem
 import app.morphe.patches.music.misc.playermenu.playerMenuItemPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
@@ -60,29 +57,7 @@ val playbackSpeedPatch = patch(
 
         addPlayerMenuItem(MENU_EXTENSION_CLASS, "PlaybackSpeed")
 
-        // Set the icon of the menu item.
-        MenuItemSetIconFingerprint.let {
-            // Another patch can have changed the method.
-            it.clearMatch()
-            val menuItemRendererField = MenuItemIconFingerprint.instructionMatches[1].fieldReference
-            val setNoIcon = it.instructionMatches.last()
-            val imageViewRegister = setNoIcon.instruction.registersUsed.first()
-
-            // After both the icon and no icon branches.
-            it.method.addInstructionsAtControlFlowLabel(
-                setNoIcon.index + 1,
-                """
-                    move-object/from16 t0, p0
-                    iget-object t0, t0, $menuItemRendererField
-                    invoke-static { t0, v$imageViewRegister }, $MENU_EXTENSION_CLASS->setMenuItemIcon(Ljava/lang/Object;Landroid/widget/ImageView;)V
-                """
-            )
-
-            // Before 9.44 this is the same method as the menu item, so its matches are outdated.
-            it.clearMatch()
-            MenuItemIconFingerprint.clearMatch()
-            MenuItemFingerprint.clearMatch()
-        }
+        addMenuItemIconHook(MENU_EXTENSION_CLASS)
 
         // Show the playback speed sheet in place of the one of the app.
         PlaybackSpeedButtonClickFingerprint.method.addInstructions(

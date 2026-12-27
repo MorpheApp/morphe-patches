@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/4451
+ * https://github.com/MorpheApp/morphe-patches/pull/7132
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -14,6 +15,8 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.MediaSessionSetMetadataFingerprint
 import app.morphe.patches.shared.MediaSessionSetPlaybackStateFingerprint
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+
+private const val EXTENSION_CLASS = "Lapp/morphe/extension/shared/patches/MediaSessionPatch;"
 
 private class Hook(val extensionMethod: String, val passSession: Boolean = false)
 
@@ -49,10 +52,16 @@ internal fun addSetPlaybackStateHook(extensionMethod: String) {
 }
 
 internal val mediaSessionHookPatch = patch(
-    description = "Hooks the metadata and the playback state that the app gives to its media session."
+    description = "Hooks the metadata and the playback state that the app gives to its media session, " +
+            "and lets extension code control the session."
 ) {
     finalize {
-        MediaSessionSetMetadataFingerprint.addHooks(setMetadataHooks)
+        // First, so the other hooks can already use the session.
+        val sessionHook = Hook(
+            "$EXTENSION_CLASS->onSetMetadata(Landroid/media/session/MediaSession;Landroid/media/MediaMetadata;)V",
+            passSession = true
+        )
+        MediaSessionSetMetadataFingerprint.addHooks(listOf(sessionHook) + setMetadataHooks)
         MediaSessionSetPlaybackStateFingerprint.addHooks(setPlaybackStateHooks)
 
         setMetadataHooks.clear()

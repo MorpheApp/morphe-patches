@@ -144,6 +144,11 @@ public final class LyricsCache {
         writeEmbedded(key, lyrics);
     }
 
+    /** Drops the parsed lyrics, so they are read from disk again with the current settings. */
+    public static void clearMemory() {
+        memoryCache.clear();
+    }
+
     /** Only SpicyLyrics' terms cap how long a fetched response may be kept (30 days). */
     static boolean needsProviderTtl(@Nullable String provider) {
         return LyricsMatch.isSpicyLyricsName(provider);

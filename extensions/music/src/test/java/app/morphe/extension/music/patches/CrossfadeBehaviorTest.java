@@ -334,6 +334,19 @@ public class CrossfadeBehaviorTest {
     }
 
     @Test
+    public void requestedSongIsNotTakenForADismissedQueue() {
+        // On a slow network the load came 5.3 s after the request.
+        CrossfadePatch.onPlayerRequest("video");
+        assertFalse(idleLoadFailed(1_000));
+        assertFalse(idleLoadFailed(6_300));
+
+        // The next skip waits for a request of its own.
+        call("awaitNextLoad", new Class<?>[]{});
+        assertFalse(idleLoadFailed(7_000));
+        assertTrue(idleLoadFailed(9_000));
+    }
+
+    @Test
     public void issuedLoadIsNeverGivenUpEarly() {
         set("pendingLoadIssued", true);
         assertFalse(idleLoadFailed(1_000));

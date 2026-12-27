@@ -62,15 +62,7 @@ public final class PlaybackSpeedMenuPatch {
      * Called after a native menu item has set its icon.
      */
     public static void setMenuItemIcon(@Nullable Object item, ImageView icon) {
-        if (!Settings.PLAYBACK_SPEED_ENABLED.get()) return;
-
-        try {
-            if (MENU_ITEM.isItem(item)) {
-                icon.setImageResource(SPEED_ICON);
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "setMenuItemIcon failure", ex);
-        }
+        MENU_ITEM.setIcon(item, () -> icon.setImageResource(SPEED_ICON));
     }
 
     /**

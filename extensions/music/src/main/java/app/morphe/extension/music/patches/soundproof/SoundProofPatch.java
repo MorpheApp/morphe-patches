@@ -8,7 +8,6 @@
 package app.morphe.extension.music.patches.soundproof;
 
 import android.media.MediaMetadata;
-import android.media.session.MediaSession;
 
 import androidx.annotation.Nullable;
 
@@ -25,7 +24,7 @@ public final class SoundProofPatch {
     /**
      * Injection point. Called right before YouTube Music runs {@code MediaSession.setMetadata}.
      */
-    public static void onSetMetadata(MediaSession session, @Nullable MediaMetadata metadata) {
+    public static void onSetMetadata(@Nullable MediaMetadata metadata) {
         if (metadata == null
                 || !(Settings.SOUNDPROOF_SKIP_AI_ARTISTS.get() || Settings.SOUNDPROOF_SHOW_BUTTON.get())) {
             return;
@@ -33,7 +32,7 @@ public final class SoundProofPatch {
         // Posted so that a skip never runs inside the app's own metadata publication.
         Utils.runOnMainThread(() -> {
             try {
-                SoundProofManager.getInstance().onSetMetadata(session, metadata);
+                SoundProofManager.getInstance().onSetMetadata(metadata);
             } catch (Exception ex) {
                 Logger.printException(() -> "SoundProof onSetMetadata failure", ex);
             }

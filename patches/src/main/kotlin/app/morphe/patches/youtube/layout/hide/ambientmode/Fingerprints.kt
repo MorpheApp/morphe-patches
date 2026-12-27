@@ -360,3 +360,22 @@ internal object BackgroundPromoBindFingerprint : Fingerprint(
         methodCall(smali = "Landroid/view/ViewGroup;->setBackgroundColor(I)V")
     )
 )
+
+/**
+ * Called by the app for its copies of the surface of the player, except the one for Google Lens.
+ */
+internal object CopySurfaceFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf(
+        "Landroid/view/Surface;",
+        "Landroid/graphics/Bitmap;",
+        "Landroid/view/PixelCopy\$OnPixelCopyFinishedListener;",
+        "Landroid/os/Handler;"
+    ),
+    filters = listOf(
+        methodCall(
+            smali = "Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Bitmap;" +
+                    "Landroid/view/PixelCopy\$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+        )
+    )
+)

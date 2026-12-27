@@ -237,6 +237,17 @@ public final class FeedVideoCardsPatch {
     private static final Map<String, Boolean> shortsVideoIds = Utils
             .createSizeRestrictedMap(MAX_SHORTS, true);
 
+    /** Badge labels that are kept. */
+    private static final int MAX_BADGE_LABELS = 500;
+
+    /**
+     * Texts of the badges that thumbnails show in place of the duration, such as of a Short or a mix,
+     * found by their elements, and if they are the red badge of a live video.
+     */
+    @GuardedBy("itself")
+    private static final Map<String, Boolean> badgeLabels = Utils
+            .createSizeRestrictedMap(MAX_BADGE_LABELS, true);
+
     /**
      * Text of a Short in its element, followed by its video id, such as 'shorts-shelf-item-abcdefghijk'.
      * Also in the elements of many videos, such as a row of the Shorts grid of a channel.
@@ -738,6 +749,13 @@ public final class FeedVideoCardsPatch {
             }
             List<ProtoNode> textNodes = ProtoNode.textNodes(root);
 
+            if (GlassThumbnailBadgesPatch.ENABLED) {
+                Map<String, Boolean> labels = ElementVideoParser.findBadgeLabels(textNodes);
+                synchronized (badgeLabels) {
+                    badgeLabels.putAll(labels);
+                }
+            }
+
             ElementVideoParser.Thumbnails thumbnails = ElementVideoParser.findThumbnails(textNodes);
             if (thumbnails.videoIdCounts().isEmpty()) {
                 return;
@@ -807,8 +825,8 @@ public final class FeedVideoCardsPatch {
                 synchronized (liveVideoIds) {
                     if (live) {
                         liveVideoIds.put(videoId, Boolean.TRUE);
-                    } else {
-                        // The live stream ended.
+                    } else if (ElementVideoParser.hasDuration(videoNodes)) {
+                        // The live stream ended. A mix of the live stream has its video id too, but no live icon.
                         liveVideoIds.remove(videoId);
                     }
                 }
@@ -974,6 +992,18 @@ public final class FeedVideoCardsPatch {
     }
 
     /**
+     * @return Null if the text is not a badge that a thumbnail shows in place of the duration, such as of a Short,
+     *         otherwise if it is the red badge of a live video.
+     *         Other views can show the same text, such as the title of the Shorts shelf.
+     */
+    @Nullable
+    public static Boolean getBadgeLabel(String text) {
+        synchronized (badgeLabels) {
+            return badgeLabels.get(text);
+        }
+    }
+
+    /**
      * Classify the actual tapped card without the optional text-to-video cache.
      * Music-video cards have a duration even when their watch command starts a Mix.
      * An intentional Mix/playlist card has no duration. Unknown layouts are left alone.
@@ -1058,6 +1088,27 @@ public final class FeedVideoCardsPatch {
         return image != null && (FeedViewCountPatch.isRtl(root)
                 ? rect.centerX() < image.centerX()
                 : rect.centerX() > image.centerX());
+    }
+
+    /**
+     * The bounds of a text of Litho are the whole host, which can also hold the thumbnail, such as if a Short draws
+     * its title with the same host.
+     *
+     * @return Where a text of a card is drawn, relative to the view.
+     */
+    public static Rect getTextBounds(View view, ElementHostsPatch.DrawnText text) {
+        if (view instanceof LithoTextDrawables.ComponentHostInterface host
+                && view instanceof ViewGroup group && group.getChildCount() != 0) {
+            String shown = text.text().toString();
+            for (Object content : host.patch_getMountedContents()) {
+                if (content instanceof LithoTextDrawables.TextDrawableInterface textDrawable
+                        && content instanceof Drawable drawable && textDrawable.patch_getText() != null
+                        && shown.contentEquals(textDrawable.patch_getText())) {
+                    return new Rect(drawable.getBounds());
+                }
+            }
+        }
+        return new Rect(text.bounds());
     }
 
     /** An image that a badge of its video is drawn on, such as the thumbnail, is at least this many times as large. */
@@ -2013,7 +2064,7 @@ public final class FeedVideoCardsPatch {
                         View host;
                         while ((host = cardHosts.poll()) != null) {
                             for (ElementHostsPatch.DrawnText text : ElementHostsPatch.getDrawnTexts(host)) {
-                                Rect textRect = new Rect(text.bounds());
+                                Rect textRect = getTextBounds(host, text);
                                 card.offsetDescendantRectToMyCoords(host, textRect);
                                 textRects.add(textRect);
                             }

@@ -8,6 +8,7 @@
 package app.morphe.extension.shared.patches.glassmenus;
 
 import android.app.Activity;
+import android.graphics.BlendMode;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Matrix;
@@ -184,11 +185,15 @@ final class AppBackdropDrawable extends TranslucentDrawable {
         node.setPosition(bounds);
         RecordingCanvas recording = node.beginRecording();
         try {
-            // Without a color below, blurred text would be mostly clear and the sharp text would show.
-            recording.drawColor(ThemeUtils.getAppBackgroundColor());
+            final int appSaveCount = recording.save();
             recording.translate(-bounds.left, -bounds.top);
             recording.concat(appToMenu);
             GlassBackdrop.drawWithoutSurfaceViews(recording, app);
+            recording.restoreToCount(appSaveCount);
+            // Without a color below, blurred text would be mostly clear and the sharp text would show.
+            // Drawn below the app after it, as the app clears its window where a surface below the window is
+            // shown, such as the light of the ambient mode, and that would also clear a color drawn before.
+            recording.drawColor(ThemeUtils.getAppBackgroundColor(), BlendMode.DST_OVER);
         } finally {
             node.endRecording();
         }
