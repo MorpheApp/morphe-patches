@@ -179,11 +179,13 @@ public final class FixPagePaddingPatch {
      * cannot scroll, causing the top items (such as the watch history search bar and shelf)
      * to be squished and hidden. The keyboard height is removed from the bottom padding.
      * <p>
-     * A list with a bottom padding does not clip its items to the padding, so they are drawn behind
-     * the navigation bar, as the app does when it sets the padding of the list from its edges.
+     * The list does not clip its items to the padding, so they are drawn behind the navigation bar,
+     * as the app does when it sets the padding of the list from its edges.
      * The app clips the items when that padding is none, and then sets the bottom padding of a list laid out
      * behind the navigation bar without changing the clipping, such as after closing the comments
      * and the player, so the items stopped above the navigation bar, and the page showed behind it.
+     * That padding can also be set from the window insets, without this hook, so the clipping is already turned off
+     * while the padding is none, when it changes nothing.
      * <p>
      * The pages are always laid out behind the glass navigation bar, but if it does not cover the system
      * navigation buttons, the app can leave no room for it in the padding, and the last item of the list
@@ -197,7 +199,7 @@ public final class FixPagePaddingPatch {
         final int adjustedPadding = bottomPadding == 0 && pageLists.contains(view)
                 ? YouTubeGlassNavigationBar.getPageRoom()
                 : getBottomRoomWithoutKeyboard(view, bottomPadding);
-        if (adjustedPadding > 0 && view instanceof ViewGroup list && list.getClipToPadding()) {
+        if (view instanceof ViewGroup list && list.getClipToPadding()) {
             list.setClipToPadding(false);
         }
         return adjustedPadding;
