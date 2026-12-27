@@ -39,6 +39,7 @@ import app.morphe.extension.shared.requests.Route;
 import app.morphe.extension.shared.settings.BooleanSetting;
 import app.morphe.extension.shared.settings.FloatSetting;
 import app.morphe.extension.shared.settings.LongSetting;
+import app.morphe.extension.shared.sponsorblock.SegmentPlaybackController;
 import app.morphe.extension.shared.sponsorblock.SponsorBlockApi;
 import app.morphe.extension.shared.sponsorblock.SponsorBlockApi.SettingsAdapter;
 import app.morphe.extension.shared.sponsorblock.SponsorBlockHelpers;
@@ -296,30 +297,24 @@ public class SBRequester {
         }
     }
 
-    public static void voteForSegmentOnBackgroundThread(SponsorSegment segment, SegmentVote voteOption) {
-        sendVoteOnBackgroundThread(segment.UUID, segment, SBRoutes.VOTE_ON_SEGMENT_QUALITY,
-                String.valueOf(voteOption.apiVoteType), null);
+    /**
+     * @param uuid UUID of a segment or a chapter.
+     */
+    public static void voteOnBackgroundThread(String uuid, SegmentVote voteOption) {
+        sendVoteOnBackgroundThread(uuid, SBRoutes.VOTE_ON_SEGMENT_QUALITY,
+                String.valueOf(voteOption.apiVoteType),
+                () -> SegmentPlaybackController.onVoted(uuid, voteOption == SegmentVote.DOWNVOTE));
     }
 
     public static void voteToChangeCategoryOnBackgroundThread(SponsorSegment segment, SegmentCategory categoryToVoteFor) {
-        sendVoteOnBackgroundThread(segment.UUID, segment, SBRoutes.VOTE_ON_SEGMENT_CATEGORY,
+        sendVoteOnBackgroundThread(segment.UUID, SBRoutes.VOTE_ON_SEGMENT_CATEGORY,
                 categoryToVoteFor.keyValue, null);
     }
 
     /**
      * @param onSuccess Called on the main thread if the vote succeeds.
      */
-    public static void voteForChapterOnBackgroundThread(SponsorChapter chapter, SegmentVote voteOption,
-                                                        @Nullable Runnable onSuccess) {
-        sendVoteOnBackgroundThread(chapter.UUID, chapter, SBRoutes.VOTE_ON_SEGMENT_QUALITY,
-                String.valueOf(voteOption.apiVoteType), onSuccess);
-    }
-
-    /**
-     * @param voteTarget The segment or chapter, used only for logging.
-     */
-    private static void sendVoteOnBackgroundThread(String segmentUuid, Object voteTarget,
-                                                   Route route, String voteParam,
+    private static void sendVoteOnBackgroundThread(String segmentUuid, Route route, String voteParam,
                                                    @Nullable Runnable onSuccess) {
         Utils.runOnBackgroundThread(() -> {
             try {
@@ -330,7 +325,7 @@ public class SBRequester {
                 String userMessage;
                 switch (responseCode) {
                     case HTTP_STATUS_CODE_SUCCESS:
-                        Logger.printDebug(() -> "Vote success for: " + voteTarget);
+                        Logger.printDebug(() -> "Vote success for: " + segmentUuid);
                         if (onSuccess != null) {
                             Utils.runOnMainThread(onSuccess);
                         }

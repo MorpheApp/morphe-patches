@@ -216,6 +216,7 @@ public final class YouTubeSponsorBlockConfig implements Configuration {
         @Override public BooleanSetting autoHideSkipButton()          { return Settings.SB_AUTO_HIDE_SKIP_BUTTON; }
         @Override public BooleanSetting userIsVip()                   { return Settings.SB_USER_IS_VIP; }
         @Override public StringSetting  privateUserId()               { return Settings.SB_PRIVATE_USER_ID; }
+        @Override public StringSetting  downvotedSegments()           { return Settings.SB_DOWNVOTED_SEGMENTS; }
         @Override public FloatSetting   segmentMinDurationSeconds()   { return Settings.SB_SEGMENT_MIN_DURATION; }
         @Override public LongSetting    lastVipCheck()                { return Settings.SB_LAST_VIP_CHECK; }
         @Override public BooleanSetting trackSkipCount()              { return Settings.SB_TRACK_SKIP_COUNT; }
@@ -285,6 +286,7 @@ public final class YouTubeSponsorBlockConfig implements Configuration {
         @Override public void notifyNewSegmentPreviewed()                              { SponsorBlockUtils.setNewSponsorSegmentPreviewed(); }
         @Override public void clearUnsubmittedSegmentTimes()                           { SponsorBlockUtils.clearUnsubmittedSegmentTimes(); }
         @Override public void setChapters(List<SponsorChapter> chapters)      { SponsorBlockChapters.setChapters(chapters); }
+        @Override public void redrawSeekbar()                                          { SponsorBlockViewController.redrawSeekbar(); }
     };
 
     private static final ChannelWhitelistAdapter YT_CHANNEL_WHITELIST = new ChannelWhitelistAdapter() {
