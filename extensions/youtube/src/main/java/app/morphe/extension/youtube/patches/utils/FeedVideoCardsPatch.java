@@ -807,8 +807,8 @@ public final class FeedVideoCardsPatch {
                 synchronized (liveVideoIds) {
                     if (live) {
                         liveVideoIds.put(videoId, Boolean.TRUE);
-                    } else {
-                        // The live stream ended.
+                    } else if (ElementVideoParser.hasDuration(videoNodes)) {
+                        // The live stream ended. A mix of the live stream has its video id too, but no live icon.
                         liveVideoIds.remove(videoId);
                     }
                 }
