@@ -9,6 +9,7 @@ package app.morphe.patches.reddit.layout.blockedcomments
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.checkCast
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.instanceOf
@@ -70,13 +71,16 @@ internal object RichTextLinkToStringFingerprint : Fingerprint(
     )
 )
 
-/** The handler of comment events, which opens tapped links. */
+/**
+ * The handler of comment events, which opens tapped links.
+ */
 internal fun commentLinkHandlerFingerprint(linkClickClass: String) = Fingerprint(
     definingClass = "Lcom/reddit/comments/events/handler/",
     returnType = "Ljava/lang/Object;",
     filters = listOf(
         checkCast("Landroid/content/Context;"),
-        instanceOf(linkClickClass),
-        fieldAccess(opcode = Opcode.SGET_OBJECT, definingClass = "Lkotlin/Unit;")
+        // Result of the method if there is no context. The class is kotlin.Unit, which is obfuscated in old versions.
+        fieldAccess(opcode = Opcode.SGET_OBJECT, location = MatchAfterWithin(2)),
+        instanceOf(linkClickClass)
     )
 )
