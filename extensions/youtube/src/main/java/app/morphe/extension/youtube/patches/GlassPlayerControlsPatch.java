@@ -16,6 +16,7 @@ import android.graphics.Color;
 import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Path;
+import android.graphics.Picture;
 import android.graphics.RecordingCanvas;
 import android.graphics.Rect;
 import android.graphics.RectF;
@@ -57,6 +58,8 @@ import java.util.WeakHashMap;
 import java.util.function.Supplier;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.ResourceType;
+import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.LithoHostsPatch;
 import app.morphe.extension.shared.patches.glassmenus.BlurRegion;
@@ -282,6 +285,12 @@ public final class GlassPlayerControlsPatch {
      * The views that show a thumbnail over the video, such as the ones of each player.
      */
     private static final Set<ImageView> videoCovers = Collections.newSetFromMap(new WeakHashMap<>());
+    /**
+     * Next to the thumbnail of the next video in the miniplayer. 21.16+ can show an element in it, and then hides
+     * the thumbnail.
+     */
+    private static final int MINIPLAYER_ELEMENT_COVER_ID =
+            ResourceUtils.getIdentifier(ResourceType.ID, "mini_element_renderer_container");
 
     /**
      * Injection point.
@@ -301,11 +310,18 @@ public final class GlassPlayerControlsPatch {
      */
     @RequiresApi(Build.VERSION_CODES.S)
     private static View findCoverOrVideo(View host, View video) {
-        for (ImageView cover : videoCovers) {
+        for (ImageView thumbnail : videoCovers) {
+            View cover = thumbnail;
+            if (thumbnail.getVisibility() != View.VISIBLE && MINIPLAYER_ELEMENT_COVER_ID != 0
+                    && thumbnail.getParent() instanceof ViewGroup layout
+                    && layout.findViewById(MINIPLAYER_ELEMENT_COVER_ID) instanceof ViewGroup element
+                    && element.getChildCount() > 0) {
+                cover = element;
+            }
             if (!cover.isShown() || cover.getWidth() == 0 || cover.getHeight() == 0
                     || getShownAlpha(255, cover, null) == 0
                     // Without the thumbnail, the video can be seen through the view.
-                    || (cover.getDrawable() == null
+                    || (cover == thumbnail && thumbnail.getDrawable() == null
                     && !(cover.getBackground() instanceof ColorDrawable color && color.getAlpha() == 255))) {
                 continue;
             }
@@ -334,7 +350,8 @@ public final class GlassPlayerControlsPatch {
     }
 
     /**
-     * @return If the view covers the video, with a thumbnail or in black, and does not show the video itself.
+     * @return If the view covers the video, with a thumbnail, an element or in black, and does not show the video
+     *         itself.
      */
     private static boolean isCover(View video) {
         return !(video instanceof SurfaceView || video instanceof TextureView);
@@ -627,6 +644,8 @@ public final class GlassPlayerControlsPatch {
         /** Liquid glass is not blurred, so its copy is sharper and follows the video more closely. */
         private static final int LIQUID_GLASS_COPY_WIDTH = 720;
         private static final long LIQUID_GLASS_COPY_INTERVAL_MS = 33;
+        /** What an element shows can change at any time, such as when its image is loaded. */
+        private static final long ELEMENT_COPY_INTERVAL_MS = 250;
         /** Most of the video in the feed is not behind the badges. */
         private static final int FEED_COPY_WIDTH = 480;
         /** After this time without glass over the video of the feed, the same view can show another video. */
@@ -641,6 +660,7 @@ public final class GlassPlayerControlsPatch {
 
         private final boolean feed;
         private final Runnable copyAgain = this::copy;
+        private final Runnable updateGlass = this::updateDrawnGlass;
         /** The glass drawn since the last new copy, drawn again with the next one. */
         private final Set<User> drawnGlass = Collections.newSetFromMap(new WeakHashMap<>());
         private WeakReference<View> videoRef = new WeakReference<>(null);
@@ -670,8 +690,9 @@ public final class GlassPlayerControlsPatch {
          * @param image  The bitmap of the thumbnail, as an image view can show another one with the same drawable.
          * @param area   Where the thumbnail is on the copy.
          * @param height The height of the copy.
+         * @param time   When an element was copied, in steps of {@link #ELEMENT_COPY_INTERVAL_MS}, otherwise 0.
          */
-        private record Cover(@Nullable Drawable drawable, @Nullable Bitmap image, Rect area, int height) {
+        private record Cover(@Nullable Drawable drawable, @Nullable Bitmap image, Rect area, int height, long time) {
         }
 
         private record ReadableCover(Bitmap hardware, @Nullable Bitmap readable) {
@@ -728,7 +749,8 @@ public final class GlassPlayerControlsPatch {
         }
 
         /**
-         * Copies the thumbnail that covers the video, or the black view, if it is not the copy already shown.
+         * Copies the thumbnail or the element that covers the video, or the black view, if it is not the copy
+         * already shown.
          */
         private void copyCover(View view) {
             final int width = view.getWidth();
@@ -753,16 +775,27 @@ public final class GlassPlayerControlsPatch {
             Rect copyArea = new Rect();
             area.round(copyArea);
             Bitmap bitmap = drawable instanceof BitmapDrawable image ? image.getBitmap() : null;
-            Cover cover = new Cover(drawable, bitmap, copyArea, copyHeight);
+            Cover cover = new Cover(drawable, bitmap, copyArea, copyHeight,
+                    view instanceof ViewGroup ? lastShown / ELEMENT_COPY_INTERVAL_MS : 0);
             if (cover.equals(shownCover)) {
                 return;
             }
+            Picture picture = view instanceof ViewGroup ? new Picture() : null;
             // Not the bitmap the video can still be copied to.
-            Bitmap copy = Bitmap.createBitmap(copyWidth, copyHeight, Bitmap.Config.ARGB_8888);
-            Canvas canvas = new Canvas(copy);
+            Bitmap copy = picture == null
+                    ? Bitmap.createBitmap(copyWidth, copyHeight, Bitmap.Config.ARGB_8888) : null;
+            Canvas canvas = picture == null ? new Canvas(copy) : picture.beginRecording(copyWidth, copyHeight);
             // The app shows the thumbnail on black.
             canvas.drawColor(Color.BLACK);
-            if (bitmap != null && bitmap.getConfig() == Bitmap.Config.HARDWARE) {
+            if (picture != null) {
+                // The images of an element can be in the graphics memory, which only a picture can draw on a bitmap.
+                canvas.scale(copyWidth / (float) width, copyHeight / (float) height);
+                view.draw(canvas);
+                picture.endRecording();
+                copy = Bitmap.createBitmap(picture, copyWidth, copyHeight, Bitmap.Config.ARGB_8888);
+                handler.removeCallbacks(updateGlass);
+                handler.postDelayed(updateGlass, ELEMENT_COPY_INTERVAL_MS);
+            } else if (bitmap != null && bitmap.getConfig() == Bitmap.Config.HARDWARE) {
                 // Cannot be drawn on a bitmap.
                 if (readableCover == null || readableCover.hardware != bitmap) {
                     readableCover = new ReadableCover(bitmap, bitmap.copy(Bitmap.Config.ARGB_8888, false));
