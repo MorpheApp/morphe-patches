@@ -35,7 +35,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v2.9.0-dev.3](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.3)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;340 patches total
+> **[v2.9.0-dev.4](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.9.0-dev.4)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;341 patches total
 <details>
 <summary>📦 YouTube Music&nbsp;&nbsp;•&nbsp;&nbsp;81 patches</summary>
 <br>
@@ -220,7 +220,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Hide video action buttons](#hide-video-action-buttons) | Adds options to hide video action buttons in fullscreen and portrait modes. |  |
 | [Hold gesture](#hold-gesture) | Adds options to change the playback speed, to keep it and to run actions by dragging after tapping and holding the video player. |  |
 | [Keyboard shortcuts](#keyboard-shortcuts) | Adds options to control the player from a hardware keyboard, using the same keys the website does. |  |
-| [Liquid glass](#liquid-glass) | Adds an option to draw the glass navigation bar, glass miniplayer, glass menus, glass thumbnail badges, glass snackbar and the player and miniplayer buttons as liquid glass. Before Android 13 a simpler glass is drawn. |  |
+| [Liquid glass](#liquid-glass) | Adds an option to draw the glass navigation bar, glass miniplayer, glass menus, glass thumbnail badges, glass snackbar and glass player controls as liquid glass. Before Android 13 a simpler glass is drawn. |  |
 | [Live stream calendar](#live-stream-calendar) | Adds an option to add an upcoming live stream to the calendar of the device when 'Notify me' is tapped, and to remove it when the reminder is turned off. |  |
 | [Loop count](#loop-count) | Adds a player settings menu item to choose how many times the app loops a video, before it plays the next video. In a playlist, the loop count is remembered for each video. |  |
 | [Loop video](#loop-video) | Adds an option to loop videos and display loop video button in the video player. |  |
@@ -296,7 +296,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 </details>
 
 <details>
-<summary>📦 Reddit&nbsp;&nbsp;•&nbsp;&nbsp;104 patches</summary>
+<summary>📦 Reddit&nbsp;&nbsp;•&nbsp;&nbsp;105 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -336,6 +336,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Downloads](#downloads) | Adds options to choose the folder and file name of downloaded images and videos, to download videos that Reddit offers no download for, such as the videos of some subreddits and videos in comments, and to download every item of a gallery post. Downloading videos in comments works with Reddit 2026.37.0 and newer, and downloading every item of a gallery works with Reddit 2026.44.0 and newer. |  |
 | [Enable debugging](#enable-debugging) | Adds options for exporting Morphe logs and for blocking or forcing Reddit experiments. |  |
 | [Feed auto-scroll](#feed-auto-scroll) | Adds an option to slowly scroll the feed on screen automatically. |  |
+| [Feed follows swiped posts](#feed-follows-swiped-posts) | Adds an option to show the last viewed post in the feed after swiping between posts, instead of the post that was opened first. This patch works with Reddit 2026.40.0 and newer. |  |
 | [Feed media max height](#feed-media-max-height) | Adds an option to change the maximum height of images, videos and galleries in the feed. |  |
 | [Finer text size](#finer-text-size) | Adds an option to give the Increase text size slider finer steps, from 85% to 200%. |  |
 | [Fix NSFW warnings and unintended reveals](#fix-nsfw-warnings-and-unintended-reveals) | Makes the NSFW warning and the back gesture return to the previous screen instead of the home screen. This patch works with Reddit 2026.24.0 and newer. With Reddit 2026.40.0 and newer, also prevents brief flashes of NSFW posts and profiles and stops tagged feed images from opening when NSFW viewing is off. |  |
