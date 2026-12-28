@@ -13,25 +13,24 @@ import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.Opcode
 
 /**
- * 21.30+
- *
- * Gives what the last group of startup tasks waits for: the content of the first page, or a timeout.
- * If there is nothing to wait for, a static field with a completed result is returned.
+ * Gives what the last group of startup tasks waits for: the first video that plays, or a timeout.
+ * Only some kinds of first pages are waited for. For all others an already completed result is returned.
  */
 internal object StartupTasksWaitFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "L",
     parameters = listOf("L"),
     filters = listOf(
-        // State of the first page.
-        literal(0x100),
-        methodCall(parameters = listOf("I"), returnType = "I", location = MatchAfterWithin(1)),
-        literal(3, location = MatchAfterWithin(3)),
-        // Timeouts.
-        fieldAccess(opcode = Opcode.SGET_OBJECT, smali = "Ljava/util/concurrent/TimeUnit;->SECONDS:Ljava/util/concurrent/TimeUnit;"),
-        fieldAccess(opcode = Opcode.SGET_OBJECT, smali = "Ljava/util/concurrent/TimeUnit;->SECONDS:Ljava/util/concurrent/TimeUnit;")
+        // Kind of the first page, from the startup state.
+        methodCall(parameters = listOf("I"), returnType = "I"),
+        literal(3, location = MatchAfterWithin(5)),
+        // Timeout.
+        fieldAccess("Ljava/util/concurrent/TimeUnit;->SECONDS:Ljava/util/concurrent/TimeUnit;"),
+        methodCall(
+            parameters = listOf("J", "Ljava/util/concurrent/TimeUnit;", "L", "L"),
+            returnType = "L"
+        )
     )
 )

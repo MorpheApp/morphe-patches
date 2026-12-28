@@ -7,52 +7,45 @@
 
 package app.morphe.patches.youtube.misc.fix.offlinestartup
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
-import app.morphe.patcher.extensions.InstructionExtensions.instructions
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getReference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
-import app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater
-import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
-import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.reference.FieldReference
+import app.morphe.util.findInstructionIndicesReversedOrThrow
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/youtube/patches/FixOfflineStartupPatch;"
 
 internal val fixOfflineStartupPatch = patch(
     description = "Fixes a black screen for several seconds when the app is opened without a connection."
 ) {
-    dependsOn(
-        sharedExtensionPatch,
-        versionCheckPatch
-    )
+    dependsOn(sharedExtensionPatch)
 
     execute {
-        if (!is_21_30_or_greater) return@execute
+        // The last group of startup tasks waits until a video plays on the first page, or for a timeout.
+        // One of these tasks loads the downloads. Without a connection no video plays, and the first page
+        // is not shown until the downloads are loaded, so the screen is black until the timeout (#7207).
+        // The timeout is 4 seconds in 21.41+. In older versions the server sets the timeout,
+        // and if the tasks wait at all.
+        StartupTasksWaitFingerprint.let {
+            val firstPageMethod = it.instructionMatches.first().methodReference
 
-        // The last group of startup tasks waits for the content of the first page. One of these tasks
-        // loads the downloads, and without a connection the first page is not created until the downloads
-        // are loaded, so both wait for each other until a timeout (#7207).
-        // The timeout is 4 seconds in 21.45+, and is set by the server in older versions.
-        StartupTasksWaitFingerprint.method.apply {
-            val completedField = instructions.firstNotNullOf { instruction ->
-                instruction.takeIf { it.opcode == Opcode.SGET_OBJECT }
-                    ?.getReference<FieldReference>()
-                    ?.takeIf { it.type == returnType }
+            it.method.apply {
+                // 21.40 and older get the first page twice.
+                findInstructionIndicesReversedOrThrow(methodCall(firstPageMethod)).forEach { index ->
+                    val resultIndex = index + 1
+                    val register = getInstruction<OneRegisterInstruction>(resultIndex).registerA
+
+                    addInstructions(
+                        resultIndex + 1,
+                        """
+                            invoke-static { v$register }, $EXTENSION_CLASS->getFirstPageToWaitFor(I)I
+                            move-result v$register
+                        """
+                    )
+                }
             }
-
-            addInstructionsWithLabels(
-                0,
-                """
-                    invoke-static { }, $EXTENSION_CLASS->skipStartupTasksWait()Z
-                    move-result v0
-                    if-eqz v0, :wait
-                    sget-object v0, $completedField
-                    return-object v0
-                    :wait
-                    nop
-                """
-            )
         }
     }
 }
