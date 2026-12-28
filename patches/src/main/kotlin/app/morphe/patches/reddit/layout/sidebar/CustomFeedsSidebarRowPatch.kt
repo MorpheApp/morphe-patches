@@ -355,7 +355,7 @@ private fun addCreateButton() {
 /**
  * Replaces an extension placeholder method with smali code. The parameters start at `p0`.
  */
-private fun MutableClass.implementPlaceholder(name: String, smali: String) {
+internal fun MutableClass.implementPlaceholder(name: String, smali: String) {
     val placeholder = methods.single { it.name == name }
     methods.remove(placeholder)
 
