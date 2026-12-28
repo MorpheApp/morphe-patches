@@ -33,7 +33,6 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.utils.ActivityUtils;
-import app.morphe.extension.youtube.patches.PlayerVolumePatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PlayerType;
@@ -49,7 +48,7 @@ import app.morphe.extension.youtube.shared.VideoState;
  *   <li>{@link TranscriptFetcher} / {@link TranscriptTranslator} - caption pipeline</li>
  *   <li>{@link TTSPrefetcher} - background synthesis into {@link TTSCache}</li>
  *   <li>{@link TTSEngine} - Edge TTS WebSocket + MediaPlayer playback</li>
- *   <li>{@link PlayerVolumePatch} - ducks the original audio while TTS speaks</li>
+ *   <li>{@link OriginalAudioDucker} - lowers the original audio while a voice speaks</li>
  * </ul>
  *
  * <p>State is touched only on the main thread; the few cross-thread reads use volatile fields.
@@ -176,12 +175,13 @@ public class VoiceOverTranslationPatch {
                     ttsEngine.pause();
                 }
             } else if (state == VideoState.PLAYING) {
+                OriginalAudioDucker.restartSilence();
                 YandexVoiceOver.onVideoPlaying();
                 ttsEngine.resume();
             } else if (state == VideoState.ENDED) {
                 Logger.printDebug(() -> "Stopping TTS prefetch and abandoning ducking: " + state);
                 // Do not stop TTS to allow any currently playing TTS to finish.
-                PlayerVolumePatch.clearDuckMultiplier();
+                OriginalAudioDucker.restore();
                 TTSPrefetcher.clear();
             }
         });
@@ -252,7 +252,7 @@ public class VoiceOverTranslationPatch {
      */
     public static void videoTimeChanged(long timeMs) {
         if (!Settings.VOT_ENABLED.get() || !sessionEnabled) {
-            PlayerVolumePatch.clearDuckMultiplier();
+            OriginalAudioDucker.restore();
             return; // Feature or session disabled.
         }
         Utils.verifyOnMainThread();
@@ -358,9 +358,9 @@ public class VoiceOverTranslationPatch {
         // ttsEndVideoTimeMs keeps the duck alive while TTS speaks into the gap before the next
         // segment, preventing a brief volume flicker mid-utterance.
         if (ttsEngine.isSpeaking() || isTestSpeaking || timeMs < ttsEndVideoTimeMs) {
-            PlayerVolumePatch.setDuckMultiplier(Settings.VOT_ORIGINAL_AUDIO_VOLUME.get() / 100.0f);
+            OriginalAudioDucker.onSpeech();
         } else {
-            PlayerVolumePatch.clearDuckMultiplier();
+            OriginalAudioDucker.onSilence();
         }
     }
 
@@ -442,7 +442,7 @@ public class VoiceOverTranslationPatch {
     public static void updateOriginalAudioMultiplier() {
         Utils.verifyOnMainThread();
         if (ttsEngine.isSpeaking() || isTestSpeaking) {
-            PlayerVolumePatch.setDuckMultiplier(Settings.VOT_ORIGINAL_AUDIO_VOLUME.get() / 100.0f);
+            OriginalAudioDucker.onSpeech();
         }
     }
 
@@ -685,7 +685,7 @@ public class VoiceOverTranslationPatch {
                 return;
             }
             updateTtsLanguage();
-            PlayerVolumePatch.setDuckMultiplier(Settings.VOT_ORIGINAL_AUDIO_VOLUME.get() / 100.0f);
+            OriginalAudioDucker.onSpeech();
             tts.setSpeechRate(rate * VideoInformation.getPlaybackSpeed());
             Bundle params = new Bundle();
             params.putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, volume);
@@ -695,7 +695,7 @@ public class VoiceOverTranslationPatch {
             return;
         }
 
-        PlayerVolumePatch.setDuckMultiplier(Settings.VOT_ORIGINAL_AUDIO_VOLUME.get() / 100.0f);
+        OriginalAudioDucker.onSpeech();
         // Multiply by playback speed so TTS keeps pace with non-1.0x video.
         final float playbackRate = rate * VideoInformation.getPlaybackSpeed();
         final long playbackId = ttsEngine.markBusy();
@@ -705,6 +705,8 @@ public class VoiceOverTranslationPatch {
 
     private static void triggerNextSegmentCheck() {
         Utils.runOnMainThreadNowOrLater(() -> {
+            // The time of the video is reported too seldom to know when the sentence ended.
+            OriginalAudioDucker.restartSilence();
             if (VideoState.getCurrent() == VideoState.PLAYING) {
                 videoTimeChanged(VideoInformation.getVideoTime());
             }
@@ -806,7 +808,7 @@ public class VoiceOverTranslationPatch {
                 return;
             }
             updateTtsLanguage();
-            PlayerVolumePatch.setDuckMultiplier(Settings.VOT_ORIGINAL_AUDIO_VOLUME.get() / 100.0f);
+            OriginalAudioDucker.onSpeech();
             Bundle params = new Bundle();
             params.putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, volume);
             tts.setSpeechRate(1.0f);
@@ -820,13 +822,13 @@ public class VoiceOverTranslationPatch {
         String sample = getTestString();
         byte[] cached = TTSCache.getPreview(voiceId, lang, sample);
         if (cached != null) {
-            PlayerVolumePatch.setDuckMultiplier(Settings.VOT_ORIGINAL_AUDIO_VOLUME.get() / 100.0f);
+            OriginalAudioDucker.onSpeech();
             final long id = ttsEngine.markBusy();
             ttsEngine.play(cached, volume, id, () -> updateIsTestSpeaking(testId));
             return;
         }
 
-        PlayerVolumePatch.setDuckMultiplier(Settings.VOT_ORIGINAL_AUDIO_VOLUME.get() / 100.0f);
+        OriginalAudioDucker.onSpeech();
         ttsEngine.speak(sample, voiceId, lang, volume, () -> updateIsTestSpeaking(testId));
     }
 
@@ -837,7 +839,7 @@ public class VoiceOverTranslationPatch {
 
     private static void stopTts() {
         stopTtsInternal();
-        PlayerVolumePatch.clearDuckMultiplier();
+        OriginalAudioDucker.restore();
     }
 
     /**

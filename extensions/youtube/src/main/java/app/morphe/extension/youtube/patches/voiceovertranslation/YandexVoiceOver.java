@@ -18,7 +18,6 @@ import java.util.function.Consumer;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.OfflineVideoExporter;
-import app.morphe.extension.youtube.patches.PlayerVolumePatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.VideoState;
@@ -64,10 +63,6 @@ final class YandexVoiceOver {
      */
     private static final long MAX_WAIT_FOR_LENGTH_MILLISECONDS = 5_000;
     private static final int MAX_TRACK_ERRORS = 3;
-    /**
-     * How long the video stays quiet while the track seeks or loads.
-     */
-    private static final long MAX_SILENCE_MILLISECONDS = 1_500;
 
     // The part of the ring that is filled when each step begins.
     private static final float PROGRESS_CHECKING = 0.03f;
@@ -111,7 +106,6 @@ final class YandexVoiceOver {
      * When the video moved, paused or started, to know how long it stands still.
      */
     private static long lastActiveTime;
-    private static long lastSpeechTime;
 
     private static Phase phase = Phase.OFF;
     /**
@@ -126,7 +120,6 @@ final class YandexVoiceOver {
     @Nullable
     private static Failure failure;
     private static YandexVoice trackVoice = YandexVoice.OFF;
-    private static boolean videoDucked;
     private static boolean downloading;
     /**
      * If the user was told to sign in again. Shown once, and not for each video.
@@ -518,31 +511,21 @@ final class YandexVoiceOver {
                 replacedPlayer.release();
                 replacedPlayer = null;
             }
-            duckVideo();
+            OriginalAudioDucker.onSpeech();
+        } else if (playing) {
+            OriginalAudioDucker.onSilence();
+        } else {
+            // Not restored for a pause or a seek, as the video would be loud until the track plays again.
+            OriginalAudioDucker.restartSilence();
         }
-        if (player.isPlaying() || !playing) {
-            lastSpeechTime = now;
-        }
-        // Not restored for a pause or a seek, as the video would be loud until the track plays again.
-        if (!player.covers(timeMs) || now - lastSpeechTime > MAX_SILENCE_MILLISECONDS) {
-            restoreVideoVolume();
-        }
-    }
-
-    private static void duckVideo() {
-        videoDucked = true;
-        PlayerVolumePatch.setDuckMultiplier(Settings.VOT_ORIGINAL_AUDIO_VOLUME.get() / 100f);
     }
 
     /**
-     * Only undoes {@link #duckVideo()}, as the text-to-speech voices also lower the volume.
+     * The text-to-speech voices also lower the volume, and can still speak.
      */
     private static void restoreVideoVolume() {
-        if (videoDucked) {
-            videoDucked = false;
-            if (!TTSEngine.INSTANCE.isSpeaking()) {
-                PlayerVolumePatch.clearDuckMultiplier();
-            }
+        if (!TTSEngine.INSTANCE.isSpeaking()) {
+            OriginalAudioDucker.restore();
         }
     }
 
@@ -564,8 +547,7 @@ final class YandexVoiceOver {
             VoiceOverTranslationPatch.interruptSpeech();
         }
         // Stopping the text-to-speech voice restored the volume.
-        lastSpeechTime = SystemClock.elapsedRealtime();
-        duckVideo();
+        OriginalAudioDucker.onSpeech();
         VoiceOverTranslationPatch.notifyStateChanged();
     }
 
