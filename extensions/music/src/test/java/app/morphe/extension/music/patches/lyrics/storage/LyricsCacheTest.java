@@ -300,7 +300,7 @@ public class LyricsCacheTest {
     }
 
     @Test
-    public void olderPreferenceCountsAsChosen() throws IOException {
+    public void olderPreferenceCountsAsChosenIfThereWasAChoice() throws IOException {
         Lyrics lyrics = LyricsFixtures.synced(new LyricsLine(0, "hello"));
         LyricsCache.putPreference("vid1", track, null, null, lyrics, List.of("fp2"), "fp1", false);
         removeChosenHeader();
@@ -308,11 +308,9 @@ public class LyricsCacheTest {
         assertTrue(preference.chosenByUser());
         assertEquals("hello", preference.preferred().lines().get(0).text());
 
-        // Even with nothing left in the queue: all that remained after a pick looks exactly
-        // like this, and losing the pick to an automatic replacement cannot be undone.
         LyricsCache.putPreference("vid1", track, null, null, lyrics, List.of(), "fp1", true);
         removeChosenHeader();
-        assertTrue(LyricsCache.getPreference("vid1", track).chosenByUser());
+        assertFalse(LyricsCache.getPreference("vid1", track).chosenByUser());
     }
 
     /** Makes the stored preferences look like the ones of earlier versions. */

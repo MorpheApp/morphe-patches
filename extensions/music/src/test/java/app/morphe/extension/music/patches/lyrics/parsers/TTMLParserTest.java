@@ -644,4 +644,37 @@ public class TTMLParserTest {
         assertEquals(2000, lyrics.lines().get(1).words().get(0).startMs());
         assertEquals(3000, lyrics.lines().get(1).words().get(0).endMs());
     }
+
+    @Test
+    public void spansInsideATranslationKeepTheirText() {
+        String ttml = "<tt xmlns=\"http://www.w3.org/ns/ttml\""
+                + " xmlns:ttm=\"http://www.w3.org/ns/ttml#metadata\""
+                + " xmlns:itunes=\"http://music.apple.com/lyric-ttml-internal\""
+                + " itunes:timing=\"Word\" xml:lang=\"ja\">"
+                + "<head><metadata><iTunesMetadata xmlns=\"http://music.apple.com/lyric-ttml-internal\">"
+                + "<translations><translation type=\"subtitle\" xml:lang=\"en\">"
+                + "<text for=\"L1\"><span ttm:role=\"x-bg\">"
+                + "<span begin=\"00:03.000\" end=\"00:03.500\">oh</span> "
+                + "<span begin=\"00:03.500\" end=\"00:04.000\">yes</span></span>"
+                + "<span begin=\"00:01.000\" end=\"00:02.000\">s<span>k</span>y</span></text>"
+                + "<text for=\"L2\"><span>sea</span></text>"
+                + "<text for=\"L3\">land</text>"
+                + "</translation></translations></iTunesMetadata></metadata></head><body><div>"
+                + "<p begin=\"00:01.000\" end=\"00:04.000\" itunes:key=\"L1\">"
+                + "<span begin=\"00:01.000\" end=\"00:02.000\">そら</span>"
+                + "<span ttm:role=\"x-bg\"><span begin=\"00:03.000\" end=\"00:04.000\">ああ</span></span></p>"
+                + "<p begin=\"00:05.000\" end=\"00:06.000\" itunes:key=\"L2\">うみ</p>"
+                + "<p begin=\"00:07.000\" end=\"00:08.000\" itunes:key=\"L3\">りく</p>"
+                + "</div></body></tt>";
+        Lyrics lyrics = TTMLParser.ttmlToLyrics(ttml, "TestProvider", null);
+        assertNotNull(lyrics);
+        assertNotNull(lyrics.translations());
+        var main = lyrics.translations().get("en");
+        assertEquals("sky", main.get(0).text());
+        assertEquals("sea", main.get(2).text());
+        assertEquals("land", main.get(3).text());
+        var background = lyrics.translations().get("bg:en").get(1);
+        assertEquals("oh yes", background.text());
+        assertEquals(2, background.words().size());
+    }
 }

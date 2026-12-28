@@ -7,92 +7,98 @@
 
 package app.morphe.extension.music.patches.lyrics.derive;
 
+import static app.morphe.extension.shared.StringRef.str;
+
 import android.media.AudioDeviceInfo;
+import android.os.Build;
 
 import androidx.annotation.Nullable;
 
-import java.util.Locale;
-
-/** Stable output-device identity keyed by type and address, so reconnects keep their saved offset. */
+/**
+ * An audio output of the phone.
+ *
+ * @param key   Is the same after a reconnect. It is a hash, because the address and the name of
+ *              the device are personal data.
+ * @param label Name shown to the user.
+ */
 public record LyricsOutputDevice(String key, String label) {
 
-    public static final String UNKNOWN_KEY = "";
-    public static final String UNKNOWN_LABEL = "";
-    public static final LyricsOutputDevice UNKNOWN = new LyricsOutputDevice(UNKNOWN_KEY, UNKNOWN_LABEL);
+    /** The kinds of outputs, from the least to the most likely one if several are connected. */
+    enum Kind {
+        SPEAKER,
+        EXTERNAL,
+        USB,
+        WIRED,
+        BLUETOOTH;
 
-    public static final String BUILTIN_KEY = "builtin";
-    private static final String BUILTIN_LABEL = "Phone speaker";
+        /**
+         * {@return the kind, or null for an output that never plays music, such as the call
+         * connection that Bluetooth headphones have next to the one for music}
+         */
+        @Nullable
+        static Kind of(int type) {
+            return switch (type) {
+                case AudioDeviceInfo.TYPE_BUILTIN_SPEAKER,
+                     AudioDeviceInfo.TYPE_BUILTIN_SPEAKER_SAFE -> SPEAKER;
+                case AudioDeviceInfo.TYPE_HDMI,
+                     AudioDeviceInfo.TYPE_HDMI_ARC,
+                     AudioDeviceInfo.TYPE_HDMI_EARC,
+                     AudioDeviceInfo.TYPE_DOCK,
+                     AudioDeviceInfo.TYPE_LINE_DIGITAL -> EXTERNAL;
+                case AudioDeviceInfo.TYPE_USB_HEADSET,
+                     AudioDeviceInfo.TYPE_USB_DEVICE,
+                     AudioDeviceInfo.TYPE_USB_ACCESSORY -> USB;
+                case AudioDeviceInfo.TYPE_WIRED_HEADSET,
+                     AudioDeviceInfo.TYPE_WIRED_HEADPHONES,
+                     AudioDeviceInfo.TYPE_LINE_ANALOG -> WIRED;
+                case AudioDeviceInfo.TYPE_BLUETOOTH_A2DP,
+                     AudioDeviceInfo.TYPE_BLE_HEADSET,
+                     AudioDeviceInfo.TYPE_BLE_SPEAKER,
+                     AudioDeviceInfo.TYPE_BLE_BROADCAST,
+                     AudioDeviceInfo.TYPE_BLE_HEARING_AID,
+                     AudioDeviceInfo.TYPE_HEARING_AID -> BLUETOOTH;
+                default -> null;
+            };
+        }
+    }
 
+    /** {@return the device, or null if it does not play music} */
     @Nullable
-    public static LyricsOutputDevice from(@Nullable AudioDeviceInfo info) {
-        return from(info == null ? null : info.getType(),
-                info == null ? null : info.getAddress(),
-                info == null ? null : info.getProductName());
-    }
-
-    /** Testable factory over {@link AudioDeviceInfo} fields. */
-    @Nullable
-    public static LyricsOutputDevice from(Integer typeObj, @Nullable String address,
-                                          @Nullable CharSequence productName) {
-        if (typeObj == null) {
-            return null;
-        }
-        final int type = typeObj;
-        if (type == AudioDeviceInfo.TYPE_UNKNOWN) {
-            return null;
-        }
-        if (isBuiltin(type)) {
-            return new LyricsOutputDevice(BUILTIN_KEY, BUILTIN_LABEL);
-        }
-        final String product = productName == null ? null : productName.toString();
-        final String identity = firstNonEmpty(address, product);
-        if (identity == null) {
-            return null;
-        }
-        final String prefix = typePrefix(type);
-        final String key = prefix + ":" + identity.toLowerCase(Locale.ROOT);
-        final String label = firstNonEmpty(product, address, defaultLabel(type));
-        return new LyricsOutputDevice(key, label == null ? prefix : label);
-    }
-
-    private static boolean isBuiltin(int type) {
-        return type == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER
-                || type == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER_SAFE
-                || type == AudioDeviceInfo.TYPE_BUILTIN_EARPIECE;
-    }
-
-    private static String typePrefix(int type) {
-        if (isBluetooth(type)) return "bt";
-        return "type" + type;
-    }
-
-    private static boolean isBluetooth(int type) {
-        return type == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP
-                || type == AudioDeviceInfo.TYPE_BLE_HEADSET
-                || type == AudioDeviceInfo.TYPE_BLE_SPEAKER
-                || type == AudioDeviceInfo.TYPE_HEARING_AID
-                || type == AudioDeviceInfo.TYPE_BLE_HEARING_AID;
-    }
-
-    private static String defaultLabel(int type) {
-        return switch (type) {
-            case AudioDeviceInfo.TYPE_WIRED_HEADSET, AudioDeviceInfo.TYPE_WIRED_HEADPHONES -> "Wired headphones";
-            case AudioDeviceInfo.TYPE_USB_HEADSET, AudioDeviceInfo.TYPE_USB_DEVICE -> "USB audio";
-            case AudioDeviceInfo.TYPE_BLUETOOTH_A2DP, AudioDeviceInfo.TYPE_BLE_HEADSET,
-                 AudioDeviceInfo.TYPE_BLE_SPEAKER -> "Bluetooth audio";
-            case AudioDeviceInfo.TYPE_HEARING_AID, AudioDeviceInfo.TYPE_BLE_HEARING_AID -> "Hearing aid";
-            case AudioDeviceInfo.TYPE_HDMI, AudioDeviceInfo.TYPE_HDMI_ARC -> "HDMI";
-            default -> "Audio output";
-        };
+    static LyricsOutputDevice from(AudioDeviceInfo info) {
+        return from(info.getType(),
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.P ? info.getAddress() : "",
+                info.getProductName().toString());
     }
 
     @Nullable
-    private static String firstNonEmpty(@Nullable String... values) {
-        for (String value : values) {
-            if (value != null && !value.trim().isEmpty()) {
-                return value.trim();
+    static LyricsOutputDevice from(int type, String address, String name) {
+        Kind kind = Kind.of(type);
+        if (kind == null) {
+            return null;
+        }
+        // These two have no address, and Android gives them the name of the phone.
+        if (kind == Kind.SPEAKER) {
+            return new LyricsOutputDevice(kind.name(), str("morphe_music_lyrics_device_offset_speaker"));
+        }
+        if (kind == Kind.WIRED) {
+            return new LyricsOutputDevice(kind.name(), str("morphe_music_lyrics_device_offset_wired"));
+        }
+        String identity = address.isEmpty() ? name : address;
+        return new LyricsOutputDevice(Integer.toHexString((kind.name() + identity).hashCode()), name);
+    }
+
+    /** The one that Android most likely plays music on. */
+    @Nullable
+    static LyricsOutputDevice mostLikely(AudioDeviceInfo[] outputs) {
+        AudioDeviceInfo best = null;
+        Kind bestKind = null;
+        for (AudioDeviceInfo output : outputs) {
+            Kind kind = Kind.of(output.getType());
+            if (kind != null && (bestKind == null || kind.compareTo(bestKind) > 0)) {
+                best = output;
+                bestKind = kind;
             }
         }
-        return null;
+        return best == null ? null : from(best);
     }
 }

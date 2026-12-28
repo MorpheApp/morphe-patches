@@ -26,6 +26,9 @@ import org.junit.Test;
 import java.io.IOException;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.time.ZoneOffset;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
@@ -163,12 +166,10 @@ public class ITunesSearchTest {
         assertEquals(60_000L, retryAfterOf("60"));
         assertEquals(3_000L, retryAfterOf(null));
         assertEquals(3_000L, retryAfterOf("soon"));
-        assertEquals(0L, retryAfterOf("-5"));
-        String date = new java.text.SimpleDateFormat(
-                "EEE, dd MMM yyyy HH:mm:ss zzz", java.util.Locale.US)
-                .format(new java.util.Date(System.currentTimeMillis() + 2000));
-        long wait = retryAfterOf(date);
-        assertTrue("wait: " + wait, wait >= 0 && wait <= 2000);
+        assertEquals(0L, retryAfterOf("Wed, 21 Oct 2015 07:28:00 GMT"));
+        final long wait = retryAfterOf(DateTimeFormatter.RFC_1123_DATE_TIME.format(
+                ZonedDateTime.now(ZoneOffset.UTC).plusMinutes(1)));
+        assertTrue("wait: " + wait, wait > 50_000 && wait <= 60_000);
     }
 
     private static long retryAfterOf(String header) throws Exception {
@@ -179,6 +180,6 @@ public class ITunesSearchTest {
                 return name.equals("Retry-After") ? header : null;
             }
         };
-        return AppleMusicProvider.retryAfterMs(connection);
+        return LyricsRequests.retryAfterMs(connection);
     }
 }

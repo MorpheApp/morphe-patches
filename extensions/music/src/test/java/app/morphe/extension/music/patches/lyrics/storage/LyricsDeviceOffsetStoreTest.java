@@ -8,54 +8,51 @@
 package app.morphe.extension.music.patches.lyrics.storage;
 
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
 
+import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.Test;
 
-import java.util.List;
-
+import app.morphe.extension.music.patches.lyrics.derive.LyricsOutputDevice;
 import app.morphe.extension.shared.TestEnvironment;
 
 public class LyricsDeviceOffsetStoreTest {
+
+    private static final LyricsOutputDevice DEVICE = device(0);
 
     @BeforeClass
     public static void bootstrap() {
         TestEnvironment.bootstrap();
     }
 
-    @Test
-    public void unknownDeviceDefaultsToZero() {
+    private static LyricsOutputDevice device(int index) {
+        return new LyricsOutputDevice("device" + index, "Name");
+    }
+
+    @Before
+    public void clear() {
         LyricsDeviceOffsetStore.clear();
-        assertEquals(0, LyricsDeviceOffsetStore.get(null));
-        assertEquals(0, LyricsDeviceOffsetStore.get(""));
-        assertEquals(0, LyricsDeviceOffsetStore.get("bt:never-seen"));
     }
 
     @Test
-    public void clampsToRequiredRangeAndRemovesOnZero() {
-        LyricsDeviceOffsetStore.clear();
-        LyricsDeviceOffsetStore.put("bt:aa:bb", 99999);
-        assertEquals(5000, LyricsDeviceOffsetStore.get("bt:aa:bb"));
-        LyricsDeviceOffsetStore.put("bt:aa:bb", -99999);
-        assertEquals(-5000, LyricsDeviceOffsetStore.get("bt:aa:bb"));
-
-        LyricsDeviceOffsetStore.put("bt:aa:bb", 0);
-        assertEquals(0, LyricsDeviceOffsetStore.get("bt:aa:bb"));
+    public void offsetIsClampedAndZeroIsNotStored() {
+        assertEquals(0, LyricsDeviceOffsetStore.get(DEVICE));
+        LyricsDeviceOffsetStore.put(DEVICE, 99_999);
+        assertEquals(LyricsDeviceOffsetStore.MAX_OFFSET_MS, LyricsDeviceOffsetStore.get(DEVICE));
+        LyricsDeviceOffsetStore.put(DEVICE, -99_999);
+        assertEquals(-LyricsDeviceOffsetStore.MAX_OFFSET_MS, LyricsDeviceOffsetStore.get(DEVICE));
+        assertEquals(1, LyricsDeviceOffsetStore.count());
+        LyricsDeviceOffsetStore.put(DEVICE, 0);
         assertEquals(0, LyricsDeviceOffsetStore.count());
     }
 
     @Test
-    public void entriesAreBoundedAndNewestFirst() {
-        LyricsDeviceOffsetStore.clear();
-        for (int i = 0; i < 55; i++) {
-            LyricsDeviceOffsetStore.put("bt:dev" + i, i);
+    public void oldestDevicesAreForgotten() {
+        for (int i = 1; i <= 55; i++) {
+            LyricsDeviceOffsetStore.put(device(i), i);
         }
         assertEquals(50, LyricsDeviceOffsetStore.count());
-        List<LyricsDeviceOffsetStore.Entry> entries = LyricsDeviceOffsetStore.entries();
-        assertEquals(50, entries.size());
-        assertEquals("bt:dev54", entries.get(0).key());
-        assertEquals(54, entries.get(0).offsetMs());
-        assertEquals(0, LyricsDeviceOffsetStore.get("bt:dev0"));
+        assertEquals(0, LyricsDeviceOffsetStore.get(device(1)));
+        assertEquals(55, LyricsDeviceOffsetStore.get(device(55)));
     }
 }

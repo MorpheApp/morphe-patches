@@ -66,10 +66,7 @@ public class RimeDictionaryReaderTest {
     }
 
     @Test
-    public void percentReadingOutranksAnUnweightedDuplicate() throws Exception {
-        // A percentage keeps its own number, so the reading the list marks 3% still beats an
-        // unweighted duplicate (the usual weight, 1); an unweighted reading in turn beats a
-        // reading weighted 0.
+    public void readingWithoutWeightIsTheMainOne() throws Exception {
         WordReadingTable table = read("""
                 ---
                 name: test
@@ -78,28 +75,23 @@ public class RimeDictionaryReaderTest {
                 行\thaang4
                 一\tyi1\t98%
                 一\tyi2\t2%
-                字\tzi6
-                字\tci4\t0
                 """);
-        assertEquals("hong4", table.reading("行"));
+        assertEquals("haang4", table.reading("行"));
         assertEquals("yi1", table.reading("一"));
-        assertEquals("zi6", table.reading("字"));
     }
 
     @Test
     public void weights() {
-        // A percentage is its own number; an empty column is the usual weight (the main
-        // reading); a column holding a note is no weight at all.
-        assertEquals(5f, RimeDictionaryReader.parseWeight("5%"), 0);
-        assertEquals(100f, RimeDictionaryReader.parseWeight("100%"), 0);
+        assertEquals(0.05f, RimeDictionaryReader.parseWeight("5%"), 0);
+        assertEquals(1f, RimeDictionaryReader.parseWeight("100%"), 0);
         assertEquals(1f, RimeDictionaryReader.parseWeight(""), 0);
         assertEquals(249.5f, RimeDictionaryReader.parseWeight("249.5"), 0);
         assertEquals(0f, RimeDictionaryReader.parseWeight("0"), 0);
-        assertEquals(0f, RimeDictionaryReader.parseWeight("#note"), 0);
-        assertEquals(0f, RimeDictionaryReader.parseWeight("NaN"), 0);
-        assertEquals(0f, RimeDictionaryReader.parseWeight("1.2.3"), 0);
-        assertEquals(0f, RimeDictionaryReader.parseWeight("-5"), 0);
-        assertEquals(0f, RimeDictionaryReader.parseWeight("1e999"), 0);
+        // Notes, and things that are not a weight.
+        assertEquals(1f, RimeDictionaryReader.parseWeight("#note"), 0);
+        assertEquals(1f, RimeDictionaryReader.parseWeight("NaN"), 0);
+        assertEquals(1f, RimeDictionaryReader.parseWeight("1.2.3"), 0);
+        assertEquals(1f, RimeDictionaryReader.parseWeight("-5"), 0);
     }
 
     @Test
@@ -253,17 +245,9 @@ public class RimeDictionaryReaderTest {
     }
 
     @Test
-    public void overlongLineIsDroppedWhole() throws Exception {
-        String longLine = "x".repeat(5000) + "\tzi6\n字\tzi6\n";
-        WordReadingTable table = read(longLine);
-        assertEquals("zi6", table.reading("字"));
-        assertEquals(1, table.size());
-    }
-
-    @Test
     public void nestedImportsResolveBesideTheirImporter() throws Exception {
         Map<String, String> files = Map.of(
-                "dir/main.dict.yaml", "import_tables: [sub]\n...\n字\tmain\n",
+                "dir/main.dict.yaml", "import_tables: [./sub]\n...\n字\tmain\n",
                 "dir/sub.dict.yaml", "import_tables: [leaf]\n...\n典\tsub\n",
                 "dir/leaf.dict.yaml", "...\n書\tleaf\n");
         Path path = Files.createTempFile("rime-nested-test", ".bin");

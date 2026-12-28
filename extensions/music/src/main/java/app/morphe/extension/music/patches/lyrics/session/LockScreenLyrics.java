@@ -106,7 +106,7 @@ public final class LockScreenLyrics {
         }
 
         @Override
-        public void onTemporaryOffsetChanged(int offsetMs) {
+        public void onOffsetChanged() {
             ticker.schedule();
         }
     };

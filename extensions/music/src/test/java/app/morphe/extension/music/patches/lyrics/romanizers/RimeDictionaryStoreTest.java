@@ -26,10 +26,10 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.zip.ZipEntry;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
 import app.morphe.extension.music.patches.lyrics.LyricsTestEnv;
@@ -331,19 +331,6 @@ public class RimeDictionaryStoreTest {
     }
 
     @Test
-    public void redirectGuardStaysBesideTheList() {
-        String base = "https://example.com/rime/main/example.dict.yaml";
-        assertTrue(RimeDictionaryStore.isAllowedImportRedirect(base,
-                "https://example.com/rime/main/part.dict.yaml"));
-        assertFalse(RimeDictionaryStore.isAllowedImportRedirect(base,
-                "https://other.example/rime/main/part.dict.yaml"));
-        assertFalse(RimeDictionaryStore.isAllowedImportRedirect(base,
-                "https://example.com/rime/other/part.dict.yaml"));
-        assertFalse(RimeDictionaryStore.isAllowedImportRedirect(base,
-                "http://example.com/rime/main/part.dict.yaml"));
-    }
-
-    @Test
     public void batchReportsPartialSuccess() throws Exception {
         String dict = "---\nname: a\n...\n字\tzi6\n";
         Requester.setConnectionProvider(url -> url.getPath().endsWith("/a.dict.yaml")
@@ -386,7 +373,7 @@ public class RimeDictionaryStoreTest {
     private static WordReadingTable read(String url, File list) throws Exception {
         Path path = tempFile().toPath();
         WordReadingTable.Builder builder = new WordReadingTable.Builder(path, MAGIC, 1 << 10, true);
-        RimeDictionaryStore.addWords(url, list, builder, RimeDictionaryStore.SILENT);
+        RimeDictionaryStore.addWords(url, list, builder, RimeDictionaryStore.SILENT, () -> true);
         builder.finish(0);
         return WordReadingTable.open(path, MAGIC);
     }

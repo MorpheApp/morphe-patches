@@ -42,11 +42,6 @@ public final class AppleMusicProvider implements LyricsProvider {
     private static final String LYRICALLY_BASE = "https://lyrics.paxsenix.org";
     /** Lyrically does not say how often it can be asked. */
     private static final long LYRICALLY_THROTTLE_MS = 1000;
-    /**
-     * The wait Lyrically asks for while it is busy. A lookup is over a few seconds later, so it
-     * is not asked again if it wants a longer one.
-     */
-    private static final int LYRICALLY_RETRY_SECONDS = 3;
     static final AtomicLong lastLyricallyRequestTime = new AtomicLong();
 
     private static final String BROWSER_USER_AGENT =
@@ -302,7 +297,8 @@ public final class AppleMusicProvider implements LyricsProvider {
      */
     @Nullable
     private Lyrics fetchLyrically(String trackId) throws Exception {
-        HttpURLConnection connection = openLyricallyWithRetry(trackId);
+        HttpURLConnection connection = LyricsRequests.openWithRetry(
+                "Lyrically", () -> openLyrically(trackId));
         try {
             int code = connection.getResponseCode();
             if (code == Requester.HTTP_STATUS_CODE_NOT_FOUND) {
@@ -316,65 +312,6 @@ public final class AppleMusicProvider implements LyricsProvider {
         } finally {
             connection.disconnect();
         }
-    }
-
-    /**
-     * Opens a Lyrically request, asking once more when the service is busy or the first
-     * attempt dies on the way. The wait is the one the service asks for, capped at the few
-     * seconds a lookup has left, and a second connection failure is handed back to the
-     * caller as the failure it is instead of being retold as a missing lyric.
-     */
-    private static HttpURLConnection openLyricallyWithRetry(String trackId) throws Exception {
-        HttpURLConnection connection;
-        int code;
-        try {
-            connection = openLyrically(trackId);
-            code = connection.getResponseCode();
-        } catch (IOException first) {
-            sleepLyrically(LYRICALLY_RETRY_SECONDS * 1000L);
-            return openLyrically(trackId);
-        }
-        if (code == Requester.HTTP_STATUS_CODE_TOO_MANY_REQUESTS || code >= 500) {
-            long waitMs = retryAfterMs(connection);
-            if (waitMs <= LYRICALLY_RETRY_SECONDS * 1000L) {
-                LyricsRequests.logFailure("Lyrically", connection);
-                connection.disconnect();
-                sleepLyrically(waitMs);
-                return openLyrically(trackId);
-            }
-        }
-        return connection;
-    }
-
-    /**
-     * How long Lyrically asks to wait before asking again. Uncapped on purpose: a wait
-     * longer than a lookup has left means not asking again at all, which the caller
-     * decides by comparing against its cap. A date in the past is no wait.
-     */
-    static long retryAfterMs(HttpURLConnection connection) {
-        String header = connection.getHeaderField("Retry-After");
-        if (header == null || header.isBlank()) {
-            return LYRICALLY_RETRY_SECONDS * 1000L;
-        }
-        header = header.trim();
-        try {
-            long seconds = Long.parseLong(header);
-            return Math.max(0, seconds * 1000L);
-        } catch (NumberFormatException ignored) {
-            // HTTP-date form: wait until that moment.
-        }
-        try {
-            java.text.SimpleDateFormat format = new java.text.SimpleDateFormat(
-                    "EEE, dd MMM yyyy HH:mm:ss zzz", java.util.Locale.US);
-            long at = format.parse(header).getTime();
-            return Math.max(0, at - System.currentTimeMillis());
-        } catch (Exception ex) {
-            return LYRICALLY_RETRY_SECONDS * 1000L;
-        }
-    }
-
-    private static void sleepLyrically(long waitMs) throws InterruptedException {
-        if (waitMs > 0) Thread.sleep(waitMs);
     }
 
     /** Reads the format with the most details first: only TTML has translations. */

@@ -307,11 +307,11 @@ public final class LyricsRimeDictionaryDialog {
             @Override
             public void onPartial(int entries, int failedCount) {
                 Utils.runOnMainThread(() -> {
+                    String message = str("morphe_music_lyrics_rime_dict_partial", entries, failedCount);
                     if (sink != null) {
-                        sink.onHint(str("morphe_music_lyrics_rime_dict_ready"));
+                        sink.onHint(message);
                     }
-                    Utils.showToastShort(str("morphe_music_lyrics_rime_dict_partial_toast",
-                            entries, failedCount));
+                    Utils.showToastShort(message);
                 });
             }
 

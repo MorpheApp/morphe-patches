@@ -17,7 +17,7 @@ import app.morphe.extension.music.patches.lyrics.model.LyricsFilterDefaults;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.MiniLyricsTimeline;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
-import app.morphe.extension.music.patches.lyrics.model.Word;
+import app.morphe.extension.music.patches.lyrics.requests.LyricsPlusProvider;
 import app.morphe.extension.music.patches.lyrics.requests.LyricsProvider;
 import app.morphe.extension.music.settings.Settings;
 
@@ -105,16 +105,16 @@ public final class LyricsMatch {
         if (lyrics == null) return "";
         String provider = lyrics.providerName();
         String raw = lyrics.rawFormat();
-        // Hash the raw format too: format tags alone can collide across lyrics.
+        // The JSON of LyricsPlus also says how long the request took, so it is never the same.
+        if (raw != null && !raw.isEmpty()
+                && !LyricsPlusProvider.FORMAT_TYPE.equals(lyrics.formatType())) {
+            return provider + "|" + raw.hashCode();
+        }
         StringBuilder sb = new StringBuilder();
         for (LyricsLine line : lyrics.lines()) {
             sb.append(line.text());
-            for (Word word : line.words()) {
-                sb.append(word.text());
-            }
         }
-        int rawHash = raw == null ? 0 : raw.hashCode();
-        return provider + "|" + (31 * rawHash + sb.toString().hashCode());
+        return provider + "|" + sb.toString().hashCode();
     }
 
     /**

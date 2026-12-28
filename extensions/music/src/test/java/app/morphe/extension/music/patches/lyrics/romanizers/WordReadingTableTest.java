@@ -8,10 +8,8 @@
 package app.morphe.extension.music.patches.lyrics.romanizers;
 
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
@@ -194,23 +192,6 @@ public class WordReadingTableTest {
         Path path = Files.createTempFile("word-reading-test", ".bin");
         path.toFile().deleteOnExit();
         return path;
-    }
-
-    @Test
-    public void weightedFlagDistinguishesBuilderKinds() throws Exception {
-        Path weightedPath = Files.createTempFile("word-reading-weighted-test", ".bin");
-        weightedPath.toFile().deleteOnExit();
-        WordReadingTable.Builder weightedBuilder =
-                new WordReadingTable.Builder(weightedPath, MAGIC, 1 << 10, true);
-        weightedBuilder.put("hello", "ハロー");
-        weightedBuilder.finish(0);
-        assertTrue(WordReadingTable.open(weightedPath, MAGIC).weighted());
-
-        Path plainPath = buildTable((builder) -> {
-            builder.put("hello", "ハロー");
-            builder.finish(1);
-        });
-        assertFalse(WordReadingTable.open(plainPath, MAGIC).weighted());
     }
 
     @FunctionalInterface

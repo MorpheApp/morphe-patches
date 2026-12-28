@@ -16,12 +16,15 @@ import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InterruptedIOException;
 import java.io.OutputStream;
 import java.io.OutputStreamWriter;
 import java.io.Writer;
 import java.net.HttpURLConnection;
-import java.net.URI;
 import java.nio.charset.StandardCharsets;
+import java.util.Locale;
+import java.util.Set;
+import java.util.function.BooleanSupplier;
 
 import app.morphe.extension.music.patches.lyrics.LyricsDirectories;
 import app.morphe.extension.shared.Logger;
@@ -41,10 +44,10 @@ public final class RomanizationDictionary {
     private static final int BUFFER_BYTES = 1 << 16;
 
     private static final int PROGRESS_STEP_PERCENT = 2;
-    /** Attempts for one download, counting the first try. A 404 is never retried. */
-    private static final int MAX_DOWNLOAD_ATTEMPTS = 3;
-    /** Backoff before the second and third attempt, in milliseconds. */
-    private static final long[] DOWNLOAD_BACKOFF_MS = {1000L, 3000L};
+    /** The waits before a failed request is sent again. */
+    private static final long[] RETRY_WAIT_MS = {1000, 3000};
+    /** A later request can succeed after these: timeout, too early and too many requests. */
+    private static final Set<Integer> PASSING_CLIENT_ERRORS = Set.of(408, 425, 429);
 
     private RomanizationDictionary() {
     }
@@ -104,27 +107,54 @@ public final class RomanizationDictionary {
      */
     static void download(String url, File target, String reportedName, Listener listener,
                          long maxBytes) throws IOException {
-        IOException failure = null;
-        for (int attempt = 0; attempt < MAX_DOWNLOAD_ATTEMPTS; attempt++) {
+        download(url, target, reportedName, listener, maxBytes, () -> true);
+    }
+
+    /** @param isWanted Whether a failed download is still worth another try. */
+    static void download(String url, File target, String reportedName, Listener listener,
+                         long maxBytes, BooleanSupplier isWanted) throws IOException {
+        withRetries(reportedName, isWanted, () -> {
+            downloadAttempt(url, target, reportedName, listener, maxBytes);
+            return null;
+        });
+    }
+
+    /** A failure that another try would run into again. */
+    static final class LastingFailure extends IOException {
+        LastingFailure(String message) {
+            super(message);
+        }
+    }
+
+    interface Request<T> {
+        T send() throws IOException;
+    }
+
+    /**
+     * Tries again if a request fails for a reason that can pass, such as a connection that breaks
+     * or a server that is busy.
+     *
+     * @param isWanted Whether the result is still needed.
+     */
+    static <T> T withRetries(String reportedName, BooleanSupplier isWanted, Request<T> request)
+            throws IOException {
+        for (long waitMs : RETRY_WAIT_MS) {
             try {
-                downloadAttempt(url, target, reportedName, listener, maxBytes);
-                return;
-            } catch (FileNotFoundException ex) {
-                // The server does not have the file; asking again cannot change that.
+                return request.send();
+            } catch (FileNotFoundException | LastingFailure ex) {
                 throw ex;
             } catch (IOException ex) {
-                failure = ex;
-                if (attempt + 1 >= MAX_DOWNLOAD_ATTEMPTS) throw ex;
-                try {
-                    Thread.sleep(DOWNLOAD_BACKOFF_MS[attempt]);
-                } catch (InterruptedException interrupted) {
-                    Thread.currentThread().interrupt();
-                    throw new IOException("download of " + reportedName + " was interrupted",
-                            interrupted);
-                }
+                if (!isWanted.getAsBoolean()) throw ex;
+                Logger.printDebug(() -> "Trying to download " + reportedName + " again", ex);
+            }
+            try {
+                Thread.sleep(waitMs);
+            } catch (InterruptedException ex) {
+                Thread.currentThread().interrupt();
+                throw new InterruptedIOException("download of " + reportedName + " was interrupted");
             }
         }
-        throw failure;
+        return request.send();
     }
 
     private static void downloadAttempt(String url, File target, String reportedName,
@@ -137,16 +167,15 @@ public final class RomanizationDictionary {
             long expected = connection.getContentLength();
             String encoding = connection.getContentEncoding();
             boolean compressed = encoding != null
-                    && encoding.toLowerCase(java.util.Locale.ROOT).contains("gzip");
+                    && encoding.toLowerCase(Locale.ROOT).contains("gzip");
             if (expected > maxBytes) {
-                throw new IOException("download of " + reportedName + " is larger than "
+                throw new LastingFailure("download of " + reportedName + " is larger than "
                         + maxBytes + " bytes");
             }
             long written = 0;
             int lastPercent = -1;
 
             // A compressed response reports no length, so the file is named before the wait starts.
-            // A proxy may decompress gzip while keeping Content-Length; extra bytes mean complete, not truncated.
             if (expected <= 0) listener.onDownload(reportedName, 0);
 
             try (InputStream in = new BufferedInputStream(connection.getInputStream(),
@@ -157,7 +186,7 @@ public final class RomanizationDictionary {
                 while ((read = in.read(buffer)) != -1) {
                     written += read;
                     if (written > maxBytes) {
-                        throw new IOException("download of " + reportedName
+                        throw new LastingFailure("download of " + reportedName
                                 + " is larger than " + maxBytes + " bytes");
                     }
                     out.write(buffer, 0, read);
@@ -172,15 +201,16 @@ public final class RomanizationDictionary {
                 out.flush();
             }
 
+            // A proxy can unpack the file and still send the length it had before.
             if (expected > 0 && !compressed && written < expected) {
                 throw new IOException("download of " + reportedName + " was cut short: "
                         + written + " of " + expected + " bytes");
             }
             if (target.exists() && !target.delete()) {
-                throw new IOException("could not replace an earlier " + reportedName);
+                throw new LastingFailure("could not replace an earlier " + reportedName);
             }
             if (!partial.renameTo(target)) {
-                throw new IOException("could not put " + reportedName + " in place");
+                throw new LastingFailure("could not put " + reportedName + " in place");
             }
             listener.onDownload(reportedName, 100);
         } finally {
@@ -197,57 +227,23 @@ public final class RomanizationDictionary {
      * @throws FileNotFoundException If the server does not have the file.
      */
     static HttpURLConnection openConnection(String url, String reportedName) throws IOException {
-        return openConnection(url, reportedName, null);
-    }
+        HttpURLConnection connection = Requester.openConnection(url);
+        connection.setConnectTimeout(CONNECT_TIMEOUT_MS);
+        connection.setReadTimeout(READ_TIMEOUT_MS);
+        connection.setRequestProperty("User-Agent", "MorpheMusic");
+        // Android adds gzip by default: the header then reports the compressed length while the
+        // stream yields decompressed bytes, which breaks the length check of a download.
+        connection.setRequestProperty("Accept-Encoding", "identity");
 
-    /**
-     * As {@link #openConnection(String, String)}, following redirects by hand so that
-     * {@code redirectAllowed}, when set, can refuse a target outside the folder a list
-     * agreed to fetch from. Automatic following would let a same-host address bounce the
-     * fetch anywhere.
-     */
-    static HttpURLConnection openConnection(String url, String reportedName,
-                                            @Nullable java.util.function.Predicate<String> redirectAllowed)
-            throws IOException {
-        String current = url;
-        int redirects = 0;
-        while (true) {
-            HttpURLConnection connection = Requester.openConnection(current);
-            connection.setConnectTimeout(CONNECT_TIMEOUT_MS);
-            connection.setReadTimeout(READ_TIMEOUT_MS);
-            connection.setRequestProperty("User-Agent", "MorpheMusic");
-            // Android adds gzip by default: the header then reports the compressed length while the
-            // stream yields decompressed bytes, which breaks the length check of a download.
-            connection.setRequestProperty("Accept-Encoding", "identity");
-            connection.setInstanceFollowRedirects(false);
+        final int status = connection.getResponseCode();
+        if (status == Requester.HTTP_STATUS_CODE_SUCCESS) return connection;
 
-            final int status = connection.getResponseCode();
-            if (status == Requester.HTTP_STATUS_CODE_SUCCESS) return connection;
-
-            boolean redirect = status == HttpURLConnection.HTTP_MOVED_PERM
-                    || status == HttpURLConnection.HTTP_MOVED_TEMP
-                    || status == HttpURLConnection.HTTP_SEE_OTHER
-                    || status == 307 || status == 308;
-            String location = redirect ? connection.getHeaderField("Location") : null;
-            connection.disconnect();
-            if (!redirect || location == null || ++redirects > 5) {
-                String message = "download of " + reportedName + " returned " + status;
-                throw status == Requester.HTTP_STATUS_CODE_NOT_FOUND
-                        ? new FileNotFoundException(message)
-                        : new IOException(message);
-            }
-            final String next;
-            try {
-                next = new URI(current).resolve(location).toString();
-            } catch (Exception ex) {
-                throw new IOException("download of " + reportedName + " has a bad redirect");
-            }
-            if (redirectAllowed != null && !redirectAllowed.test(next)) {
-                throw new IOException("download of " + reportedName
-                        + " redirected outside its allowed address");
-            }
-            current = next;
-        }
+        connection.disconnect();
+        String message = "download of " + reportedName + " returned " + status;
+        if (status == Requester.HTTP_STATUS_CODE_NOT_FOUND) throw new FileNotFoundException(message);
+        throw status >= 500 || PASSING_CLIENT_ERRORS.contains(status)
+                ? new IOException(message)
+                : new LastingFailure(message);
     }
 
     /**
@@ -314,11 +310,7 @@ public final class RomanizationDictionary {
 
         void onReady(int entries);
 
-        /**
-         * Some of a batch landed and the rest did not. {@code entries} counts what did;
-         * {@code failedCount} counts the languages that did not. Defaults to {@link #onFailed}
-         * so existing listeners keep their old all-or-nothing behaviour.
-         */
+        /** Only some of several dictionaries are ready, with this many entries. */
         default void onPartial(int entries, int failedCount) {
             onFailed();
         }

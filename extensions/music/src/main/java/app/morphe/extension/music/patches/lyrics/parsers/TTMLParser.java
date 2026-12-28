@@ -679,7 +679,7 @@ public final class TTMLParser {
         StringBuilder bgFullText = new StringBuilder();
         List<Word> bgWords = new ArrayList<>();
         boolean inBg = false;
-        int bgWrapperDepth = 0;
+        int bgDepth = 0;
 
         boolean inMainWord = false;
         StringBuilder mainWordBuf = new StringBuilder();
@@ -689,6 +689,7 @@ public final class TTMLParser {
         StringBuilder bgWordBuf = new StringBuilder();
         long bgWordBegin = 0, bgWordEnd = 0;
 
+        int wordDepth = 0;
         int depth = 1;
 
         while (depth > 0) {
@@ -703,6 +704,7 @@ public final class TTMLParser {
 
                 if ("x-bg".equals(role)) {
                     inBg = true;
+                    bgDepth = depth;
                 } else if ("br".equals(local)) {
                     // A line break inside the translation: treat as a word separator.
                     if (inBgWord) {
@@ -718,9 +720,9 @@ public final class TTMLParser {
                     String beginAttr = getAttr(p, null, "begin", "begin");
                     String endAttr = getAttr(p, null, "end", "end");
                     String durAttr = getAttr(p, null, "dur", "dur");
-                    if (inBgWord || inMainWord) {
-                        // Nested in a timed word: its text belongs to the word.
-                    } else if (hasTiming(beginAttr, endAttr, durAttr)) {
+                    // The text of a span inside a timed word belongs to the word.
+                    if (!inBgWord && !inMainWord && hasTiming(beginAttr, endAttr, durAttr)) {
+                        wordDepth = depth;
                         if (inBg) {
                             inBgWord = true;
                             bgWordBuf.setLength(0);
@@ -732,29 +734,21 @@ public final class TTMLParser {
                             mainWordBegin = parseTime(beginAttr);
                             mainWordEnd = resolveEndTime(mainWordBegin, endAttr, durAttr, DEFAULT_FRAME_RATE);
                         }
-                    } else if (inBg) {
-                        bgWrapperDepth++;
-                    } else {
-                        depth++; // plain wrapper span
                     }
-                } else {
-                    depth++;
                 }
             } else if (event == XmlPullParser.END_TAG) {
-                depth--;
-                if (depth <= 1) {
+                if ((inBgWord || inMainWord) && depth == wordDepth) {
                     if (inBgWord) {
                         inBgWord = false;
                         addWord(bgWords, bgFullText, bgWordBuf.toString(), bgWordBegin, bgWordEnd, false);
-                    } else if (inMainWord) {
+                    } else {
                         inMainWord = false;
                         addWord(mainWords, mainFullText, mainWordBuf.toString(), mainWordBegin, mainWordEnd, false);
-                    } else if (inBg && bgWrapperDepth > 0) {
-                        bgWrapperDepth--;
-                    } else if (inBg) {
-                        inBg = false;
                     }
+                } else if (inBg && depth == bgDepth) {
+                    inBg = false;
                 }
+                depth--;
             } else if (event == XmlPullParser.TEXT) {
                 String raw = p.getText();
                 if (raw == null || raw.isEmpty()) continue;
@@ -762,13 +756,13 @@ public final class TTMLParser {
                     bgWordBuf.append(raw);
                 } else if (inMainWord) {
                     mainWordBuf.append(raw);
-                } else if (inBg && bgWrapperDepth == 0) {
+                } else if (inBg) {
                     bgFullText.append(raw);
                     // Whitespace between bg word spans
                     if (!raw.contains("\n") && raw.trim().isEmpty()) {
                         endLastWordWithSpace(bgWords);
                     }
-                } else if (!inBg) {
+                } else {
                     mainFullText.append(raw);
                     // Whitespace between main word spans
                     if (!raw.contains("\n") && raw.trim().isEmpty()) {
@@ -823,8 +817,8 @@ public final class TTMLParser {
         }
     }
 
-    /** Splits one timed word's span over the pieces a nested ruby made of it, by text length. */
-    private static void retimeBorrowedWordSpan(List<Word> words, int from, long beginMs, long endMs) {
+    /** Splits the time of a word over the pieces that a ruby inside it made of it, by text length. */
+    private static void splitWordTime(List<Word> words, int from, long beginMs, long endMs) {
         if (from < 0 || words.size() - from <= 1 || endMs <= beginMs) {
             return;
         }
@@ -832,7 +826,8 @@ public final class TTMLParser {
         for (int i = from; i < words.size(); i++) {
             Word w = words.get(i);
             if (w.startMs() != beginMs || w.endMs() != endMs) {
-                return; // A piece with timings of its own: leave the span alone.
+                // The ruby has a time of its own.
+                return;
             }
             total += Math.max(1, w.text().length());
         }
@@ -1084,7 +1079,7 @@ public final class TTMLParser {
                         inBgRoman = true;
                         bgRomanBuf.setLength(0);
                     } else if (inBgWord) {
-                        bgWordInnerDepth++; // Nested in the timed word: part of it.
+                        bgWordInnerDepth++;
                     } else if (hasTiming(beginAttr, endAttr, durAttr)) {
                         inBgWord = true;
                         bgWordInnerDepth = 0;
@@ -1112,7 +1107,7 @@ public final class TTMLParser {
                     romanBuf.setLength(0);
                     romanLang = getAttr(p, NS_XML, "lang", "xml:lang");
                 } else if (inWord) {
-                    wordInnerDepth++; // Nested in the timed word: part of it.
+                    wordInnerDepth++;
                 } else if (hasTiming(beginAttr, endAttr, durAttr)) {
                     inWord = true;
                     wordInnerDepth = 0;
@@ -1207,7 +1202,7 @@ public final class TTMLParser {
                         // A line break in the word is only layout of the file.
                         String rawBgWord = bgWordBuf.toString();
                         addWord(bgWords, bgFullText, rawBgWord, bgWordBegin, bgWordEnd, rawBgWord.contains("\n"));
-                        retimeBorrowedWordSpan(bgWords, bgWordSegmentStart, bgWordBegin, bgWordEnd);
+                        splitWordTime(bgWords, bgWordSegmentStart, bgWordBegin, bgWordEnd);
                     } else if (inBg && bgWrapperDepth > 0) {
                         bgWrapperDepth--;
                     } else if (inBg) {
@@ -1229,7 +1224,7 @@ public final class TTMLParser {
                         // A line break in the word is only layout of the file.
                         String rawWord = wordBuf.toString();
                         addWord(words, fullText, rawWord, wordBegin, wordEnd, rawWord.contains("\n"));
-                        retimeBorrowedWordSpan(words, wordSegmentStart, wordBegin, wordEnd);
+                        splitWordTime(words, wordSegmentStart, wordBegin, wordEnd);
                     } else if (wrapperDepth > 0) {
                         wrapperDepth--;
                     }

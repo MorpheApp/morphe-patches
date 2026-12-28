@@ -8,60 +8,61 @@
 package app.morphe.extension.music.patches.lyrics.derive;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
 
+import android.media.AudioDeviceInfo;
+
+import org.junit.BeforeClass;
 import org.junit.Test;
+
+import app.morphe.extension.music.patches.lyrics.derive.LyricsOutputDevice.Kind;
+import app.morphe.extension.shared.TestEnvironment;
 
 public class LyricsOutputDeviceTest {
 
-    @Test
-    public void nullDeviceIsNull() {
-        assertNull(LyricsOutputDevice.from(null));
+    private static final String ADDRESS = "AA:BB:CC:00:11:22";
+
+    @BeforeClass
+    public static void bootstrap() {
+        TestEnvironment.bootstrap();
+    }
+
+    private static LyricsOutputDevice bluetooth(String address, String name) {
+        LyricsOutputDevice device = LyricsOutputDevice.from(AudioDeviceInfo.TYPE_BLUETOOTH_A2DP, address, name);
+        assertNotNull(device);
+        return device;
     }
 
     @Test
-    public void builtinSpeakerAndEarpiecesShareOneKey() {
-        LyricsOutputDevice speaker = LyricsOutputDevice.from(
-                android.media.AudioDeviceInfo.TYPE_BUILTIN_SPEAKER, "", "Speaker");
-        LyricsOutputDevice safe = LyricsOutputDevice.from(
-                android.media.AudioDeviceInfo.TYPE_BUILTIN_SPEAKER_SAFE, "", "Speaker");
-        LyricsOutputDevice earpiece = LyricsOutputDevice.from(
-                android.media.AudioDeviceInfo.TYPE_BUILTIN_EARPIECE, "", "Earpiece");
-        assertNotNull(speaker);
-        assertEquals(LyricsOutputDevice.BUILTIN_KEY, speaker.key());
-        assertEquals(speaker.key(), safe.key());
-        assertEquals(speaker.key(), earpiece.key());
-        assertEquals("Phone speaker", speaker.label());
+    public void callOutputsAreIgnored() {
+        assertNull(LyricsOutputDevice.from(AudioDeviceInfo.TYPE_BLUETOOTH_SCO, ADDRESS, "Car"));
+        assertNull(LyricsOutputDevice.from(AudioDeviceInfo.TYPE_BUILTIN_EARPIECE, "", "Phone"));
+        assertNull(LyricsOutputDevice.from(AudioDeviceInfo.TYPE_TELEPHONY, "", "Phone"));
     }
 
     @Test
-    public void bluetoothDevicesAreDistinguishedByAddressNotTransientId() {
-        LyricsOutputDevice first = LyricsOutputDevice.from(
-                android.media.AudioDeviceInfo.TYPE_BLUETOOTH_A2DP, "AA:BB:CC:00:11:22", "Car Stereo");
-        LyricsOutputDevice sameSpeakerNewId = LyricsOutputDevice.from(
-                android.media.AudioDeviceInfo.TYPE_BLUETOOTH_A2DP, "AA:BB:CC:00:11:22", "Car Stereo");
-        LyricsOutputDevice other = LyricsOutputDevice.from(
-                android.media.AudioDeviceInfo.TYPE_BLUETOOTH_A2DP, "AA:BB:CC:33:44:55", "Living Room");
-        assertNotNull(first);
-        assertEquals(first.key(), sameSpeakerNewId.key());
-        assertEquals("bt:aa:bb:cc:00:11:22", first.key());
-        assertEquals("Car Stereo", first.label());
-        assertEquals(false, first.key().equals(other.key()));
+    public void connectedDevicesWinOverTheSpeaker() {
+        Kind speaker = Kind.of(AudioDeviceInfo.TYPE_BUILTIN_SPEAKER);
+        Kind wired = Kind.of(AudioDeviceInfo.TYPE_WIRED_HEADPHONES);
+        Kind bluetooth = Kind.of(AudioDeviceInfo.TYPE_BLUETOOTH_A2DP);
+        assertNotNull(wired);
+        assertNotNull(bluetooth);
+        assertTrue(wired.compareTo(speaker) > 0);
+        assertTrue(bluetooth.compareTo(wired) > 0);
     }
 
     @Test
-    public void missingAddressAndProductIsIgnored() {
-        assertNull(LyricsOutputDevice.from(
-                android.media.AudioDeviceInfo.TYPE_USB_HEADSET, null, null));
-    }
-
-    @Test
-    public void wiredDeviceFallsBackToProductNameThenDefaultLabel() {
-        LyricsOutputDevice named = LyricsOutputDevice.from(
-                android.media.AudioDeviceInfo.TYPE_USB_HEADSET, null, "USB DAC");
-        assertNotNull(named);
-        assertEquals("type" + android.media.AudioDeviceInfo.TYPE_USB_HEADSET + ":usb dac", named.key());
-        assertEquals("USB DAC", named.label());
+    public void keyIsStableAndHasNoPersonalData() {
+        LyricsOutputDevice device = bluetooth(ADDRESS, "Car");
+        assertEquals("Car", device.label());
+        // The name can be changed, and does not make it another device.
+        assertEquals(device.key(), bluetooth(ADDRESS, "New name").key());
+        assertNotEquals(device.key(), bluetooth("AA:BB:CC:33:44:55", "Car").key());
+        assertFalse(device.key().contains(ADDRESS));
+        assertFalse(bluetooth("", "Car").key().contains("Car"));
     }
 }

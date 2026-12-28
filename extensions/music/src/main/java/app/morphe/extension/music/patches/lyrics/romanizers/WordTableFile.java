@@ -11,6 +11,7 @@ import androidx.annotation.Nullable;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.function.BooleanSupplier;
 
 import app.morphe.extension.shared.Utils;
 
@@ -89,21 +90,24 @@ final class WordTableFile {
     /** Downloads the source unless an earlier attempt left it behind, and builds the table. */
     void build(File directory, String url, String archiveName, Source source,
                RomanizationDictionary.Listener listener) throws IOException {
-        build(directory, url, archiveName, source, listener, Long.MAX_VALUE);
+        build(directory, url, archiveName, source, listener, Long.MAX_VALUE, () -> true);
     }
 
     /**
      * As {@link #build(File, String, String, Source, RomanizationDictionary.Listener)}, refusing a
      * source larger than {@code maxBytes}.
+     *
+     * @param isWanted Whether a failed download is still worth another try.
      */
     void build(File directory, String url, String archiveName, Source source,
-               RomanizationDictionary.Listener listener, long maxBytes) throws IOException {
+               RomanizationDictionary.Listener listener, long maxBytes,
+               BooleanSupplier isWanted) throws IOException {
         if (open() != null) return;
         File target = new File(directory, name);
 
         File archive = new File(directory, archiveName);
         if (!archive.isFile()) {
-            RomanizationDictionary.download(url, archive, archiveName, listener, maxBytes);
+            RomanizationDictionary.download(url, archive, archiveName, listener, maxBytes, isWanted);
         }
 
         File built = RomanizationDictionary.buildingFile(target);

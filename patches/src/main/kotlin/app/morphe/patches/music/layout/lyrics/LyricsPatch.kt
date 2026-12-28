@@ -23,6 +23,7 @@ import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.all.misc.resources.addResourcesPatch
+import app.morphe.patches.music.interaction.casting.audioSinkWriteHookPatch
 import app.morphe.patches.music.interaction.crossfade.PauseVideoFingerprint
 import app.morphe.patches.music.interaction.crossfade.PlayVideoFingerprint
 import app.morphe.patches.music.interaction.downloads.MusicOfflineVideoEndpointFingerprint
@@ -46,7 +47,6 @@ import app.morphe.patches.shared.misc.mediasession.addSetMetadataWithSessionHook
 import app.morphe.patches.shared.misc.mediasession.addSetPlaybackStateHook
 import app.morphe.patches.shared.misc.mediasession.mediaSessionHookPatch
 import app.morphe.patches.shared.misc.proto.hookElement
-import app.morphe.patches.shared.misc.settings.preference.BasePreference
 import app.morphe.patches.shared.misc.settings.preference.InputType
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
@@ -84,9 +84,6 @@ private const val TAB_CONTROLLER_INTERFACE =
 private const val LYRICS_PANEL_FILTER =
     "Lapp/morphe/extension/music/patches/components/LyricsPanelFilter;"
 
-private const val PREFERENCE_PACKAGE = "app.morphe.extension.music.settings.preference"
-
-
 val lyricsPatch = patch(
     name = "Third-party lyrics",
     description = "Adds synced lyrics from 20+ providers with word-sync karaoke, translation, " +
@@ -105,6 +102,8 @@ val lyricsPatch = patch(
         mediaSessionHookPatch,
         musicVideoInformationPatch,
         versionCheckPatch,
+        // Tells which audio output plays, for the timing offset of the output.
+        audioSinkWriteHookPatch,
         // Gemini Nano on-device lyrics need the AICore / network permissions at runtime.
         settingsAssistantManifestPatch(),
         // The copy, romanize, and jump-to-current buttons need their icons whether

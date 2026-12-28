@@ -308,6 +308,7 @@ final class LyricsFullscreenController {
         panel.updateBackCallback();
         applyTextColorOverride();
         panel.applyTextSize();
+        panel.applySurfaceFont();
         panel.applyLyricColors();
         applyCoverInfoColors();
         applyButtonLook();

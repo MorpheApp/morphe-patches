@@ -11,7 +11,6 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
-import android.graphics.Typeface;
 import android.os.SystemClock;
 import android.text.Layout;
 import android.text.TextPaint;
@@ -99,9 +98,7 @@ public final class AnimationPreviewView extends LoopingPreviewView<AnimationPrev
     public AnimationPreviewView(Context context, Style style) {
         super(context, style);
         motion = Motion.of(style.scroll());
-        Typeface main = LyricsFontManager.mainTypeface();
-        textPaint.setTypeface(main != null ? main : Typeface.DEFAULT_BOLD);
-        textPaint.setFakeBoldText(main == null);
+        LyricsViewSupport.applyLyricsBoldPaint(textPaint);
         float textSizePx = TypedValue.applyDimension(
                 TypedValue.COMPLEX_UNIT_SP, TEXT_SIZE_SP, getResources().getDisplayMetrics());
         textPaint.setTextSize(textSizePx);
@@ -113,11 +110,6 @@ public final class AnimationPreviewView extends LoopingPreviewView<AnimationPrev
     @Override
     protected void onStyleChanged() {
         motion = Motion.of(getStyle().scroll());
-        if (animators != null) {
-            for (WordSweepAnimator animator : animators) {
-                animator.setModeOverride(getStyle().word());
-            }
-        }
         rebuildAnimators();
     }
 

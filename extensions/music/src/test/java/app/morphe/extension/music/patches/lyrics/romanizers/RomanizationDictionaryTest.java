@@ -17,6 +17,7 @@ import org.junit.Test;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.net.URL;
 import java.nio.file.Files;
 import java.util.ArrayDeque;
 import java.util.Deque;
@@ -51,11 +52,11 @@ public class RomanizationDictionaryTest {
         AtomicInteger attempts = new AtomicInteger();
         Deque<FakeHttpConnection> answers = new ArrayDeque<>();
         answers.add(new FakeHttpConnection(
-                new java.net.URL("https://example.com/x.dict.yaml"), 503, "{}"));
+                new URL("https://example.com/x.dict.yaml"), 503, "{}"));
         answers.add(new FakeHttpConnection(
-                new java.net.URL("https://example.com/x.dict.yaml"), 503, "{}"));
+                new URL("https://example.com/x.dict.yaml"), 503, "{}"));
         answers.add(new FakeHttpConnection(
-                new java.net.URL("https://example.com/x.dict.yaml"), 200, "hello"));
+                new URL("https://example.com/x.dict.yaml"), 200, "hello"));
         Requester.setConnectionProvider(url -> {
             attempts.incrementAndGet();
             return answers.remove();
@@ -64,7 +65,7 @@ public class RomanizationDictionaryTest {
         File target = Files.createTempFile("download-test", ".yaml").toFile();
         target.delete();
         RomanizationDictionary.download("https://example.com/x.dict.yaml", target,
-                "x.dict.yaml", NOOP, 1 << 20);
+                "x.dict.yaml", NOOP);
 
         assertEquals(3, attempts.get());
         assertEquals("hello", Files.readString(target.toPath()));
@@ -81,8 +82,31 @@ public class RomanizationDictionaryTest {
         File target = new File("build/download-test-missing.yaml");
         assertThrows(FileNotFoundException.class, () ->
                 RomanizationDictionary.download("https://example.com/x.dict.yaml", target,
-                        "x.dict.yaml", NOOP, 1 << 20));
+                        "x.dict.yaml", NOOP));
         assertEquals(1, attempts.get());
+    }
+
+    @Test
+    public void refusedOrUnwantedFileIsNotRetried() {
+        AtomicInteger attempts = new AtomicInteger();
+        AtomicInteger status = new AtomicInteger(403);
+        Requester.setConnectionProvider(url -> {
+            attempts.incrementAndGet();
+            return new FakeHttpConnection(url, status.get(), "");
+        });
+
+        File target = new File("build/download-test-refused.yaml");
+        assertThrows(IOException.class, () ->
+                RomanizationDictionary.download("https://example.com/x.dict.yaml", target,
+                        "x.dict.yaml", NOOP));
+        assertEquals(1, attempts.get());
+
+        // The user took the list away.
+        status.set(503);
+        assertThrows(IOException.class, () ->
+                RomanizationDictionary.download("https://example.com/x.dict.yaml", target,
+                        "x.dict.yaml", NOOP, 1 << 20, () -> false));
+        assertEquals(2, attempts.get());
     }
 
     @Test
@@ -98,7 +122,7 @@ public class RomanizationDictionaryTest {
         File target = Files.createTempFile("download-io-test", ".yaml").toFile();
         target.delete();
         RomanizationDictionary.download("https://example.com/x.dict.yaml", target,
-                "x.dict.yaml", NOOP, 1 << 20);
+                "x.dict.yaml", NOOP);
 
         assertEquals(2, attempts.get());
         assertEquals("hello", Files.readString(target.toPath()));
@@ -117,7 +141,7 @@ public class RomanizationDictionaryTest {
         File target = Files.createTempFile("download-decompressed-test", ".yaml").toFile();
         target.delete();
         RomanizationDictionary.download("https://example.com/x.dict.yaml", target,
-                "x.dict.yaml", NOOP, 1 << 20);
+                "x.dict.yaml", NOOP);
 
         assertEquals("hello world", Files.readString(target.toPath()));
     }
@@ -139,7 +163,7 @@ public class RomanizationDictionaryTest {
         target.delete();
         assertThrows(IOException.class, () ->
                 RomanizationDictionary.download("https://example.com/x.dict.yaml", target,
-                        "x.dict.yaml", NOOP, 1 << 20));
+                        "x.dict.yaml", NOOP));
         assertEquals(3, attempts.get());
     }
 }

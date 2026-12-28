@@ -220,7 +220,8 @@ final class LyricsReadingCalc {
         int next = 0;
         for (WordTiming drawn : drawnTimings) {
             if (holdsOnlyBrackets(drawn, drawnText)) {
-                out.add(withRomaji(drawn, null)); // The brackets go around the readings below.
+                // The brackets are added to the readings below.
+                out.add(withRomaji(drawn, null));
                 continue;
             }
             WordTiming reading = readings.get(next++);
@@ -235,23 +236,15 @@ final class LyricsReadingCalc {
         if (first >= 0) {
             String brackets = LyricsBracketSplitter.withBracketsOf(line.text(), "");
             if (!brackets.isEmpty()) {
+                // The provider can have put a bracket into the reading itself.
                 WordTiming opening = out.get(first);
                 out.set(first, withRomaji(opening, brackets.charAt(0)
                         + LyricsBracketSplitter.stripAllBrackets(opening.romaji())));
                 WordTiming closing = out.get(last);
-                String tail = closing.romaji();
-                while (tail.length() > 1) { // Keep a leading bracket just added above.
-                    tail = TextTrim.stripTrailing(tail);
-                    if (tail.isEmpty()) {
-                        break;
-                    }
-                    char c = tail.charAt(tail.length() - 1);
-                    if (!LyricsBracketSplitter.isOpen(c) && !LyricsBracketSplitter.isClose(c)) {
-                        break;
-                    }
-                    tail = tail.substring(0, tail.length() - 1);
-                }
-                out.set(last, withRomaji(closing, tail
+                String reading = first == last
+                        ? closing.romaji()
+                        : LyricsBracketSplitter.stripAllBrackets(closing.romaji());
+                out.set(last, withRomaji(closing, TextTrim.stripTrailing(reading)
                         + brackets.charAt(1) + (closing.hasTrailingSpace() ? " " : "")));
             }
         }

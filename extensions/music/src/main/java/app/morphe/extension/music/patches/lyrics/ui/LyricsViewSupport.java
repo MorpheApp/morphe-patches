@@ -405,10 +405,10 @@ public final class LyricsViewSupport {
         view.setScaleY(scale);
     }
 
-    static void applyFooterStyle(TextView footer) {
+    static void applyFooterStyle(TextView footer, boolean fullscreen) {
         footer.setTextSize(TypedValue.COMPLEX_UNIT_SP, FOOTER_TEXT_SIZE_SP);
         footer.setTextColor(LyricsColors.secondaryTextColor());
-        footer.setTypeface(LyricsFontManager.regularOrMainTypeface());
+        footer.setTypeface(LyricsFontManager.regularOrMainTypeface(fullscreen));
         // The secondary color alone is brighter than the app draws this line, which
         // sits dimmer than even the inactive lyrics above it.
         footer.setAlpha(FOOTER_ALPHA);

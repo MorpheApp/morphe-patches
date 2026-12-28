@@ -14,8 +14,6 @@ import android.graphics.drawable.GradientDrawable;
 import android.preference.Preference;
 import android.util.AttributeSet;
 import android.util.TypedValue;
-import android.view.View;
-import android.view.WindowManager;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -26,7 +24,6 @@ import app.morphe.extension.music.patches.lyrics.model.LyricsScrollAnimation;
 import app.morphe.extension.music.patches.lyrics.ui.AnimationPreviewView;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.settings.Settings.WordHighlightMode;
-import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
@@ -69,28 +66,24 @@ public final class LyricsAnimationPreference extends Preference {
     public LyricsAnimationPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
         setTitle(str("morphe_music_lyrics_animation_style_title"));
-        updateSummary();
-        setOnPreferenceClickListener(preference -> {
-            showAnimationDialog(getContext());
-            return true;
-        });
-    }
-
-    private void updateSummary() {
-        setSummary(str(wordOptionOf(Settings.wordHighlightMode()).titleKey())
-                + " · " + str(scrollOptionOf(Settings.LYRICS_SCROLL_ANIMATION.get()).titleKey()));
     }
 
     @Override
-    protected void onBindView(View view) {
-        updateSummary();
-        super.onBindView(view);
+    public CharSequence getSummary() {
+        return str(wordOptionOf(Settings.wordHighlightMode()).titleKey())
+                + " · " + str(scrollOptionOf(Settings.LYRICS_SCROLL_ANIMATION.get()).titleKey());
     }
 
-    private void showAnimationDialog(Context context) {
-        if (dialogOpen || !ActivityUtils.canShowDialog(context)) {
-            return;
+    @Override
+    protected void onClick() {
+        Context context = getContext();
+        if (!dialogOpen && ActivityUtils.canShowDialog(context)) {
+            dialogOpen = true;
+            showDialog(context);
         }
+    }
+
+    private void showDialog(Context context) {
         final boolean wordSyncOn = Settings.LYRICS_WORD_SYNC.get();
         final WordHighlightMode[] selectedWord = {Settings.wordHighlightMode()};
         final LyricsScrollAnimation[] selectedScroll = {Settings.LYRICS_SCROLL_ANIMATION.get()};
@@ -123,7 +116,7 @@ public final class LyricsAnimationPreference extends Preference {
         container.addView(wordSection);
         wordSection.addView(CustomDialog.createSectionTitle(
                 context, str("morphe_music_lyrics_word_animation_mode_title")));
-        LinearLayout wordCards = LyricsAppearanceUi.createSwipeCardRow(context, wordSection);
+        LinearLayout wordCards = LyricsAppearanceUi.createSwipeRow(context, wordSection);
         TextView wordHint = CustomDialog.createSecondaryText(context, "", 12.5f);
         wordHint.setPadding(Dim.dp2, Dim.dp2, Dim.dp2, Dim.dp4);
         wordSection.addView(wordHint);
@@ -140,8 +133,8 @@ public final class LyricsAnimationPreference extends Preference {
         wordSection.setAlpha(wordSyncOn ? 1f : 0.45f);
 
         container.addView(CustomDialog.createSectionTitle(
-                context, str("morphe_music_lyrics_scroll_animation_style_label")));
-        LinearLayout scrollCards = LyricsAppearanceUi.createSwipeCardRow(context, container);
+                context, str("morphe_music_lyrics_scroll_animation_title")));
+        LinearLayout scrollCards = LyricsAppearanceUi.createSwipeRow(context, container);
         TextView scrollHint = CustomDialog.createSecondaryText(context, "", 12.5f);
         scrollHint.setPadding(Dim.dp2, Dim.dp2, Dim.dp2, Dim.dp4);
         container.addView(scrollHint);
@@ -177,32 +170,21 @@ public final class LyricsAnimationPreference extends Preference {
         refreshRef[0] = refreshUi;
         refreshUi.run();
 
-        CustomDialog dialog = new CustomDialog.Builder(context)
-                .setTitle(str("morphe_music_lyrics_animation_style_title"))
-                .addScrollableContent(container)
-                .setOkButton(str("morphe_settings_save"), () -> {
+        LyricsAppearanceUi.showSettingsDialog(
+                context,
+                str("morphe_music_lyrics_animation_style_title"),
+                container,
+                () -> {
                     Settings.LYRICS_WORD_ANIMATION_MODE.save(selectedWord[0].value);
                     Settings.LYRICS_SCROLL_ANIMATION.save(selectedScroll[0]);
-                    updateSummary();
-                })
-                .setCancelButton()
-                .setNeutralButton(str("morphe_settings_reset"), () -> {
-                    Settings.LYRICS_WORD_ANIMATION_MODE.resetToDefault();
-                    Settings.LYRICS_SCROLL_ANIMATION.resetToDefault();
-                    selectedWord[0] = Settings.wordHighlightMode();
-                    selectedScroll[0] = Settings.LYRICS_SCROLL_ANIMATION.get();
-                    refreshRef[0].run();
-                    updateSummary();
-                })
-                .build();
-        dialog.getDialog().setOnDismissListener(d -> dialogOpen = false);
-        dialogOpen = true;
-        try {
-            dialog.show();
-        } catch (WindowManager.BadTokenException ex) {
-            dialogOpen = false;
-            Logger.printDebug(() -> "Could not show animation dialog", ex);
-        }
+                    notifyChanged();
+                },
+                () -> {
+                    selectedWord[0] = Settings.wordHighlightMode(Settings.LYRICS_WORD_ANIMATION_MODE.defaultValue);
+                    selectedScroll[0] = Settings.LYRICS_SCROLL_ANIMATION.defaultValue;
+                    refreshUi.run();
+                },
+                () -> dialogOpen = false);
     }
 
     private static WordOption wordOptionOf(WordHighlightMode style) {

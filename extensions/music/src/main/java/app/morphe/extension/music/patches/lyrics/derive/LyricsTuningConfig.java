@@ -12,7 +12,6 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.Utils;
 
 /**
  * Visible tuning variables for lyric visuals, scroll, layout and dynamic background.
@@ -103,28 +102,21 @@ public record LyricsTuningConfig(
     }
 
     private static float clamp(float v, float lo, float hi) {
-        if (Float.isNaN(v) || Float.isInfinite(v)) return lo;
-        return Math.max(lo, Math.min(hi, v));
-    }
-
-    private static int clampInt(int v, int lo, int hi) {
-        return Math.max(lo, Math.min(hi, v));
-    }
-
-    private static long clampLong(long v, long lo, long hi) {
         return Math.max(lo, Math.min(hi, v));
     }
 
     private static float clampedFloat(JSONObject o, String name, float defaultValue, float lo, float hi) {
-        return clamp((float) o.optDouble(name, defaultValue), lo, hi);
+        final float value = (float) o.optDouble(name, defaultValue);
+        // The text "NaN" is read as a number.
+        return Float.isNaN(value) ? defaultValue : clamp(value, lo, hi);
     }
 
     private static int clampedInt(JSONObject o, String name, int defaultValue, int lo, int hi) {
-        return clampInt(o.optInt(name, defaultValue), lo, hi);
+        return (int) clampedLong(o, name, defaultValue, lo, hi);
     }
 
     private static long clampedLong(JSONObject o, String name, long defaultValue, long lo, long hi) {
-        return clampLong(o.optLong(name, defaultValue), lo, hi);
+        return Math.max(lo, Math.min(hi, o.optLong(name, defaultValue)));
     }
 
     /**
@@ -183,7 +175,7 @@ public record LyricsTuningConfig(
                     clampedFloat(o, "relaxMaxZeta", d.relaxMaxZeta, 0.01f, 0.99f),
                     clampedFloat(o, "maxGapMs", d.maxGapMs, 100f, 10000f),
                     clampedFloat(o, "settleRatio", d.settleRatio, 0.2f, 4f),
-                    Utils.clamp(o.optInt("maxStaggerSteps", d.maxStaggerSteps), 1, 32),
+                    clampedInt(o, "maxStaggerSteps", d.maxStaggerSteps, 1, 32),
                     clampedFloat(o, "relaxUpwardFactor", d.relaxUpwardFactor, 0.1f, 1f));
         }
     }
@@ -307,7 +299,7 @@ public record LyricsTuningConfig(
             int maxDistanceLines, float nearBlurEm, float farBlurEm, long animationDurationMs
     ) {
         public static Blur defaults() {
-            return new Blur(10, 0.035f, 0.070f, 300L);
+            return new Blur(6, 0.035f, 0.070f, 300L);
         }
 
         JSONObject toJson() throws JSONException {

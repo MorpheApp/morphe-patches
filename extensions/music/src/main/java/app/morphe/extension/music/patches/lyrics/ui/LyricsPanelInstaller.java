@@ -118,27 +118,49 @@ public final class LyricsPanelInstaller {
         if (settingsListenerRegistered) {
             return;
         }
-        LyricsTuningConfig.reload(Settings.LYRICS_TUNING_PARAMS.get());
+        if (!Settings.LYRICS_TUNING_PARAMS.isSetToDefault()) {
+            Utils.runOnMainThread(LyricsPanelInstaller::reloadTuning);
+        }
         Setting.preferences.preferences.registerOnSharedPreferenceChangeListener(
                 SETTINGS_LISTENER);
         settingsListenerRegistered = true;
     }
 
+    /** Main thread. */
+    private static void reloadTuning() {
+        LyricsTuningConfig.reload(Settings.LYRICS_TUNING_PARAMS.get());
+        SpringEasing.onTuningChanged();
+        LyricsViewSupport.onTuningChanged();
+        WordAnimationUtils.onTuningChanged();
+        LyricsScrollEngine.onTuningChanged();
+        LyricsFit.onTuningChanged();
+        GapLineView.onTuningChanged();
+        LyricsLineView.onTuningChanged();
+        DynamicBackgroundView.onTuningChanged();
+    }
+
     private static void onLyricsSettingChanged(String key) {
         try {
+            if (Settings.LYRICS_TUNING_PARAMS.key.equals(key)) {
+                reloadTuning();
+                PlayerLiveLyricsView.onSettingsChanged(false);
+                LyricsPanelView panelView = panelReference.get();
+                if (panelView != null) {
+                    panelView.applyTuningSettings();
+                }
+                return;
+            }
             if (Settings.LYRICS_ENABLED.key.equals(key)) {
                 if (Settings.LYRICS_ENABLED.get()) {
                     if (isLyricsPanelOpen()) {
                         onLyricsPanelDetected();
                     }
                     LyricsManager.getInstance().reloadAfterSettingsChange();
-                    LyricsOutputDeviceMonitor.register(
-                            LyricsManager.getInstance()::onOutputDeviceChanged);
                 } else {
                     uninstallLyricsPanel();
                     DeviceLyricsTab.removeTabs();
-                    LyricsOutputDeviceMonitor.unregister();
                 }
+                LyricsOutputDeviceMonitor.setEnabled(Settings.LYRICS_ENABLED.get());
                 MiniplayerLyrics.onSettingsChanged();
                 PlayerLiveLyricsView.onSettingsChanged(false);
                 return;
@@ -293,9 +315,6 @@ public final class LyricsPanelInstaller {
                 panelView.applyLandscapeCoverSetting();
             } else if (isAny(key, Settings.LYRICS_COVER_STYLE, Settings.LYRICS_COVER_STYLE_PARAMS)) {
                 panelView.applyCoverStyleSetting();
-            } else if (Settings.LYRICS_TUNING_PARAMS.key.equals(key)) {
-                LyricsTuningConfig.reload(Settings.LYRICS_TUNING_PARAMS.get());
-                panelView.applyTuningSettings();
             } else if (textColorChanged) {
                 panelView.applyFullscreenTextColorSetting();
             } else if (isAny(key,

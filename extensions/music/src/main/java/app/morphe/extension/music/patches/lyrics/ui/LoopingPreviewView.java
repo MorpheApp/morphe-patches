@@ -89,7 +89,8 @@ public abstract class LoopingPreviewView<T> extends View implements Choreographe
         if (!isAttachedToWindow() || getWindowVisibility() != VISIBLE || !isShown()) {
             stopFrameLoop();
         } else if (!frameLoopActive) {
-            if (loopPaused) { // Resume where the loop stopped, not where the clock is now.
+            if (loopPaused) {
+                // Continue where it stopped.
                 loopStartUptimeMs = SystemClock.uptimeMillis() - pausedElapsedMs;
                 loopPaused = false;
             }

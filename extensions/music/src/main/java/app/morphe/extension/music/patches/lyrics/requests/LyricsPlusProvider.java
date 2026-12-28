@@ -34,7 +34,7 @@ import app.morphe.extension.shared.utils.JsonUtils;
 
 public final class LyricsPlusProvider implements LyricsProvider {
 
-    /** Legacy v2 JSON format; kept raw so cached lyrics reparse with current settings. */
+    /** The JSON of older mirrors, which is saved and read again as it holds more than an LRC file. */
     public static final String FORMAT_TYPE = "lyricsplus-json";
 
     /** The official server first, then the mirrors the official client lists. */
@@ -493,7 +493,6 @@ public final class LyricsPlusProvider implements LyricsProvider {
                 if (mainLine != null) {
                     lines.add(mainLine);
                     addedLines++;
-
                     String romaLine = transliterationText != null ? transliterationText.trim() : "";
                     if (!romaLine.isEmpty()) hasAnyRomanization = true;
                     romanization.add(new LyricsLine(LyricsLine.NO_TIME, romaLine));
@@ -504,7 +503,6 @@ public final class LyricsPlusProvider implements LyricsProvider {
                 if (bgLine != null) {
                     lines.add(bgLine);
                     addedLines++;
-
                     romanization.add(new LyricsLine(LyricsLine.NO_TIME, ""));
                 }
             } else {

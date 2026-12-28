@@ -33,6 +33,7 @@ import app.morphe.extension.music.patches.lyrics.derive.WeightedWord;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
+import app.morphe.extension.music.settings.Settings;
 
 public class LyricsFontAndShareTest {
 
@@ -137,28 +138,20 @@ public class LyricsFontAndShareTest {
 
     @Test
     public void fullscreenFontFollowsPanelUntilSeparatedAndSet() {
-        boolean prevSeparate =
-                app.morphe.extension.music.settings.Settings.LYRICS_TEXT_COLOR_SEPARATE.get();
-        String prevPanel = app.morphe.extension.music.settings.Settings.LYRICS_CUSTOM_FONT.get();
-        String prevFullscreen =
-                app.morphe.extension.music.settings.Settings.LYRICS_FULLSCREEN_CUSTOM_FONT.get();
+        final boolean separate = Settings.LYRICS_TEXT_COLOR_SEPARATE.get();
+        String fullscreenFont = Settings.LYRICS_FULLSCREEN_CUSTOM_FONT.get();
         try {
-            app.morphe.extension.music.settings.Settings.LYRICS_CUSTOM_FONT.save("panel.ttf|Panel Font");
-            app.morphe.extension.music.settings.Settings.LYRICS_FULLSCREEN_CUSTOM_FONT.save("");
-            app.morphe.extension.music.settings.Settings.LYRICS_TEXT_COLOR_SEPARATE.save(false);
-            assertEquals("Panel Font", LyricsFontManager.activeFontSummaryName(true));
-            app.morphe.extension.music.settings.Settings.LYRICS_TEXT_COLOR_SEPARATE.save(true);
-            assertEquals("Panel Font", LyricsFontManager.activeFontSummaryName(true));
-            app.morphe.extension.music.settings.Settings.LYRICS_FULLSCREEN_CUSTOM_FONT.save(
-                    "fullscreen.ttf|Fullscreen Font");
-            assertEquals("Fullscreen Font", LyricsFontManager.activeFontSummaryName(true));
-            assertEquals("Panel Font", LyricsFontManager.activeFontSummaryName(false));
-            app.morphe.extension.music.settings.Settings.LYRICS_TEXT_COLOR_SEPARATE.save(false);
-            assertEquals("Panel Font", LyricsFontManager.activeFontSummaryName(true));
+            Settings.LYRICS_TEXT_COLOR_SEPARATE.save(true);
+            Settings.LYRICS_FULLSCREEN_CUSTOM_FONT.save("");
+            assertFalse(LyricsFontManager.hasFullscreenFont());
+            Settings.LYRICS_FULLSCREEN_CUSTOM_FONT.save("fullscreen.ttf|Fullscreen Font");
+            assertTrue(LyricsFontManager.hasFullscreenFont());
+            assertEquals("Fullscreen Font", LyricsFontManager.fontName(true));
+            Settings.LYRICS_TEXT_COLOR_SEPARATE.save(false);
+            assertFalse(LyricsFontManager.hasFullscreenFont());
         } finally {
-            app.morphe.extension.music.settings.Settings.LYRICS_TEXT_COLOR_SEPARATE.save(prevSeparate);
-            app.morphe.extension.music.settings.Settings.LYRICS_CUSTOM_FONT.save(prevPanel);
-            app.morphe.extension.music.settings.Settings.LYRICS_FULLSCREEN_CUSTOM_FONT.save(prevFullscreen);
+            Settings.LYRICS_TEXT_COLOR_SEPARATE.save(separate);
+            Settings.LYRICS_FULLSCREEN_CUSTOM_FONT.save(fullscreenFont);
         }
     }
 
@@ -621,7 +614,7 @@ public class LyricsFontAndShareTest {
     @Test
     public void reloadIncrementsFontRevision() {
         int before = LyricsFontManager.revision();
-        LyricsFontManager.reload(null);
+        LyricsFontManager.reload(null, false);
         int after = LyricsFontManager.revision();
         assertEquals(before + 1, after);
     }

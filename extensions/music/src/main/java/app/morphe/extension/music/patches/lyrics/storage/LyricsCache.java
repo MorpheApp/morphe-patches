@@ -9,6 +9,7 @@ package app.morphe.extension.music.patches.lyrics.storage;
 
 import androidx.annotation.Nullable;
 
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.BufferedReader;
@@ -303,11 +304,9 @@ public final class LyricsCache {
                 return null;
             }
             if (chosen == null) {
-                // Older files do not say it, and the queue left in the file is what remained
-                // after the pick, so it cannot say whether there was a choice. Assume the
-                // lyric was picked: losing it to an automatic replacement cannot be undone,
-                // while a wrongly protected lyric can still be refreshed by hand.
-                chosen = true;
+                // Older files do not say it. Without search terms and other candidates there was
+                // nothing to pick from.
+                chosen = queryTitle != null || !queue.isEmpty();
             }
             return new LyricsPreference(queryTitle, queryArtist, preferred,
                     List.copyOf(queue), fingerprint, storedTrackKey, videoId, chosen);
@@ -1210,6 +1209,34 @@ public final class LyricsCache {
                 .replace(HEADER_LIST_SEPARATOR, " ").replace("=", " ").trim();
     }
 
+    /** Whether {@link #parseRawFormat} reads the format, which holds the translations as well. */
+    private static boolean isRawFormatParsed(@Nullable String formatType) {
+        return TTML_FORMAT_TYPE.equals(formatType) || LyricsPlusProvider.FORMAT_TYPE.equals(formatType);
+    }
+
+    /**
+     * An LRC line cannot hold a reading on the word or the reading keyed by language, and both are
+     * gone for good once written as one. Reading what the provider sent brings them back.
+     *
+     * @return Null if the lyrics have to be read from the LRC lines.
+     */
+    @Nullable
+    static Lyrics parseRawFormat(@Nullable String rawFormat, @Nullable String formatType,
+                                 String provider, @Nullable String sourceUrl) {
+        if (rawFormat == null || rawFormat.isEmpty() || !isRawFormatParsed(formatType)) {
+            return null;
+        }
+        try {
+            Lyrics lyrics = TTML_FORMAT_TYPE.equals(formatType)
+                    ? TTMLParser.ttmlToLyrics(rawFormat, provider, sourceUrl)
+                    : new LyricsPlusProvider().parseLyricsJson(new JSONObject(rawFormat));
+            return lyrics == null || lyrics.isEmpty() ? null : lyrics;
+        } catch (JSONException ex) {
+            Logger.printDebug(() -> "Could not read the saved response of " + provider, ex);
+            return null;
+        }
+    }
+
     @Nullable
     private static Lyrics parseContentLines(String content, boolean synced, String provider,
                                             @Nullable List<String> songwriters,
@@ -1219,23 +1246,9 @@ public final class LyricsCache {
                                             @Nullable String rawFormat, String key,
                                             @Nullable String about,
                                             @Nullable Map<String, String> agentNames) {
-        // An LRC line cannot hold a reading on the word or the reading keyed by language, and
-        // both are gone for good once written as one. Reading the file back brings them.
-        if (TTML_FORMAT_TYPE.equals(formatType) && rawFormat != null && !rawFormat.isEmpty()) {
-            Lyrics reread = TTMLParser.ttmlToLyrics(rawFormat, provider, sourceUrl);
-            if (reread != null && !reread.isEmpty()) {
-                return withStoredInfo(reread, credits, about);
-            }
-        }
-        if (LyricsPlusProvider.FORMAT_TYPE.equals(formatType) && rawFormat != null && !rawFormat.isEmpty()) {
-            try {
-                Lyrics reread = new LyricsPlusProvider().parseLyricsJson(new JSONObject(rawFormat));
-                if (reread != null && !reread.isEmpty()) {
-                    return withStoredInfo(reread, credits, about);
-                }
-            } catch (Exception ex) {
-                Logger.printDebug(() -> "Could not re-read the cached LyricsPlus JSON", ex);
-            }
+        Lyrics reread = parseRawFormat(rawFormat, formatType, provider, sourceUrl);
+        if (reread != null) {
+            return withStoredInfo(reread, credits, about);
         }
 
         List<LyricsLine> parsed = synced
@@ -1542,12 +1555,12 @@ public final class LyricsCache {
                     || name.endsWith(RAW_SUFFIX);
         }
         if (bucket == CacheBucket.TRANSLATION) {
-            return isTtmlOrOrphanRaw(file);
+            return isParsedOrOrphanRaw(file);
         }
         return false;
     }
 
-    private static boolean isTtmlOrOrphanRaw(File rawFile) {
+    private static boolean isParsedOrOrphanRaw(File rawFile) {
         String name = rawFile.getName();
         if (!name.endsWith(RAW_SUFFIX)) {
             return false;
@@ -1564,7 +1577,7 @@ public final class LyricsCache {
             String line;
             while ((line = reader.readLine()) != null) {
                 if (line.startsWith(HEADER_FORMAT_TYPE)) {
-                    return TTML_FORMAT_TYPE.equals(line.substring(HEADER_FORMAT_TYPE.length()));
+                    return isRawFormatParsed(line.substring(HEADER_FORMAT_TYPE.length()));
                 }
                 if (!line.startsWith("#")) {
                     return false;

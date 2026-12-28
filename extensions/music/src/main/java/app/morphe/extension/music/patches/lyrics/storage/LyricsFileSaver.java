@@ -85,7 +85,8 @@ public final class LyricsFileSaver {
         String content = lyrics.rawFormat();
         String formatType = lyrics.formatType();
         if (LyricsPlusProvider.FORMAT_TYPE.equals(formatType)) {
-            content = null; // The stored JSON is for re-reading, not a file to hand out.
+            // Only this app can read the JSON.
+            content = null;
         }
 
         if (content == null || content.isEmpty()) {

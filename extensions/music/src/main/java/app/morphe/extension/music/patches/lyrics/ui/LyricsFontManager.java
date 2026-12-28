@@ -14,6 +14,7 @@ import android.graphics.fonts.FontFamily;
 import android.graphics.fonts.FontStyle;
 import android.net.Uri;
 import android.os.Build;
+import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
@@ -35,8 +36,8 @@ import java.util.Objects;
 import app.morphe.extension.music.patches.lyrics.LyricsDirectories;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.utils.Folders;
 
 /**
@@ -90,10 +91,6 @@ public final class LyricsFontManager {
             boolean hasWidthAxis
     ) {
         static final FontMetadata INVALID = new FontMetadata(false, "", 400, false, false, false);
-    }
-
-    /** Result of importing a user-picked font URI. */
-    public record FontImportResult(boolean success, String displayLabel) {
     }
 
     /**
@@ -333,17 +330,15 @@ public final class LyricsFontManager {
         return fullscreenSlot ? Settings.LYRICS_FULLSCREEN_CUSTOM_FONT : Settings.LYRICS_CUSTOM_FONT;
     }
 
-    /** The slot a surface actually reads: fullscreen has its own only when separated and set. */
-    private static Slot slotForSurface(boolean fullscreen) {
-        return fullscreen && Settings.LYRICS_TEXT_COLOR_SEPARATE.get()
-                && !Settings.LYRICS_FULLSCREEN_CUSTOM_FONT.get().trim().isEmpty()
-                ? FULLSCREEN_SLOT : PANEL_SLOT;
+    /** If fullscreen has a font of its own, and does not use the one of the panel. */
+    static boolean hasFullscreenFont() {
+        return Settings.LYRICS_TEXT_COLOR_SEPARATE.get()
+                && !Settings.LYRICS_FULLSCREEN_CUSTOM_FONT.get().trim().isEmpty();
     }
 
-    private static String effectiveSettingValue(boolean fullscreen) {
-        return slotForSurface(fullscreen) == FULLSCREEN_SLOT
-                ? Settings.LYRICS_FULLSCREEN_CUSTOM_FONT.get()
-                : Settings.LYRICS_CUSTOM_FONT.get();
+    /** The font a surface uses, which is the one of the panel if fullscreen has none of its own. */
+    private static Slot slotForSurface(boolean fullscreen) {
+        return slotOf(fullscreen && hasFullscreenFont());
     }
 
     /** Returns the primary bold/display typeface used for lyric lines, romaji, ruby, and share cards. */
@@ -351,9 +346,13 @@ public final class LyricsFontManager {
         return mainTypeface(false);
     }
 
-    public static Typeface mainTypeface(boolean fullscreen) {
+    static Typeface mainTypeface(boolean fullscreen) {
+        return mainTypeface(slotForSurface(fullscreen));
+    }
+
+    private static Typeface mainTypeface(Slot slot) {
         ensureLoaded();
-        Typeface custom = slotForSurface(fullscreen).main;
+        Typeface custom = slot.main;
         return custom != null ? custom : Typeface.DEFAULT_BOLD;
     }
 
@@ -362,10 +361,19 @@ public final class LyricsFontManager {
         return regularOrMainTypeface(false);
     }
 
-    public static Typeface regularOrMainTypeface(boolean fullscreen) {
+    static Typeface regularOrMainTypeface(boolean fullscreen) {
+        return regularOrMainTypeface(slotForSurface(fullscreen));
+    }
+
+    private static Typeface regularOrMainTypeface(Slot slot) {
         ensureLoaded();
-        Typeface custom = slotForSurface(fullscreen).regular;
+        Typeface custom = slot.regular;
         return custom != null ? custom : Typeface.create("sans-serif", Typeface.NORMAL);
+    }
+
+    @Nullable
+    public static String mainFontVariation() {
+        return mainFontVariation(false);
     }
 
     /**
@@ -373,14 +381,13 @@ public final class LyricsFontManager {
      * using the platform default.
      */
     @Nullable
-    public static String mainFontVariation() {
-        return mainFontVariation(false);
+    static String mainFontVariation(boolean fullscreen) {
+        return mainFontVariation(slotForSurface(fullscreen));
     }
 
     @Nullable
-    public static String mainFontVariation(boolean fullscreen) {
+    private static String mainFontVariation(Slot slot) {
         ensureLoaded();
-        Slot slot = slotForSurface(fullscreen);
         FontMetadata meta = slot.metadata;
         if (slot.main != null && meta != null && meta.hasWeightAxis()) {
             int targetWeight = Math.max(700, meta.weight());
@@ -389,28 +396,30 @@ public final class LyricsFontManager {
         return null;
     }
 
-    /** {@return human-readable label for the active custom font, or empty string if default} */
-    public static String activeFontSummaryName() {
-        return activeFontSummaryName(false);
+    /**
+     * Shows a line of a settings preview in the font set for a surface.
+     *
+     * @param main If the line is a lyrics line, and not a translation.
+     */
+    public static void applyPreviewFont(TextView view, boolean fullscreenSlot, boolean main) {
+        Slot slot = slotOf(fullscreenSlot);
+        view.setTypeface(main ? mainTypeface(slot) : regularOrMainTypeface(slot));
+        view.setFontVariationSettings(main ? mainFontVariation(slot) : null);
     }
 
-    public static String activeFontSummaryName(boolean fullscreen) {
-        String raw = effectiveSettingValue(fullscreen);
-        if (raw == null || raw.trim().isEmpty()) {
-            return "";
-        }
+    /** {@return human-readable label of the font set for a surface, or empty string if default} */
+    public static String fontName(boolean fullscreenSlot) {
+        String raw = settingOf(fullscreenSlot).get();
         int sep = raw.indexOf('|');
         return sep >= 0 ? raw.substring(sep + 1).trim() : raw.trim();
     }
 
     @Nullable
     private static String storedFileNameFromSetting(String raw) {
-        if (raw == null || raw.trim().isEmpty()) {
-            return null;
-        }
         int sep = raw.indexOf('|');
-        String filePart = sep >= 0 ? raw.substring(0, sep).trim() : raw.trim();
-        return filePart.isEmpty() ? null : filePart;
+        // An imported setting must not reach files outside of the font directory.
+        String fileName = new File((sep >= 0 ? raw.substring(0, sep) : raw).trim()).getName();
+        return fileName.isEmpty() ? null : fileName;
     }
 
     private static void ensureLoaded() {
@@ -449,10 +458,6 @@ public final class LyricsFontManager {
      *
      * @return If the font was reloaded.
      */
-    static synchronized boolean reloadIfChanged(Context context) {
-        return reloadIfChanged(context, false);
-    }
-
     static synchronized boolean reloadIfChanged(Context context, boolean fullscreenSlot) {
         Slot slot = slotOf(fullscreenSlot);
         if (Objects.equals(settingOf(fullscreenSlot).get(), slot.loadedSetting)) {
@@ -462,11 +467,7 @@ public final class LyricsFontManager {
         return true;
     }
 
-    public static synchronized void reload(@Nullable Context context) {
-        reload(context, false);
-    }
-
-    public static synchronized void reload(@Nullable Context context, boolean fullscreenSlot) {
+    static synchronized void reload(@Nullable Context context, boolean fullscreenSlot) {
         Slot slot = slotOf(fullscreenSlot);
         initialized = true;
         fontRevision++;
@@ -566,22 +567,17 @@ public final class LyricsFontManager {
     /**
      * Copies a picked {@code .ttf} / {@code .otf} document URI into the lyrics font directory,
      * validates both SFNT headers and Android {@link Typeface} decoding, and activates it.
+     *
+     * @return If the font was imported.
      */
-    public static synchronized FontImportResult importFontFile(
-            Context context,
-            Uri uri,
-            @Nullable String pickedDisplayName) {
-        return importFontFile(context, uri, pickedDisplayName, false);
-    }
-
-    public static synchronized FontImportResult importFontFile(
+    public static synchronized boolean importFontFile(
             Context context,
             Uri uri,
             @Nullable String pickedDisplayName,
             boolean fullscreenSlot) {
         File dir = LyricsDirectories.directory(context, LyricsDirectories.FONT);
         if (dir == null || (!dir.exists() && !dir.mkdirs())) {
-            return new FontImportResult(false, "");
+            return false;
         }
         String safePicked = pickedDisplayName == null ? "" : pickedDisplayName.trim();
         String lower = safePicked.toLowerCase(Locale.ROOT);
@@ -593,14 +589,14 @@ public final class LyricsFontManager {
             try (InputStream in = context.getContentResolver().openInputStream(uri);
                  OutputStream out = new FileOutputStream(tempFile)) {
                 if (in == null) {
-                    return new FontImportResult(false, "");
+                    return false;
                 }
                 byte[] buffer = new byte[64 * 1024];
                 int read;
                 while ((read = in.read(buffer)) != -1) {
                     totalBytes += read;
                     if (totalBytes > MAX_FONT_BYTES) {
-                        return new FontImportResult(false, "");
+                        return false;
                     }
                     out.write(buffer, 0, read);
                 }
@@ -608,15 +604,14 @@ public final class LyricsFontManager {
 
             FontMetadata meta = parseFontMetadata(tempFile);
             if (!meta.valid()) {
-                return new FontImportResult(false, "");
+                return false;
             }
             Typeface testTypeface = buildAndroidTypeface(tempFile, meta, true);
             if (testTypeface == null) {
-                return new FontImportResult(false, "");
+                return false;
             }
 
-            String basename = fullscreenSlot ? STORED_FONT_BASENAME + "_fullscreen" : STORED_FONT_BASENAME;
-            String targetName = basename + ext;
+            String targetName = storedBasename(fullscreenSlot) + ext;
             File targetFile = new File(dir, targetName);
             Files.move(tempFile.toPath(), targetFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
             Folders.deleteFiles(dir, name -> isSlotFontFile(name, fullscreenSlot)
@@ -630,25 +625,24 @@ public final class LyricsFontManager {
             slotOf(fullscreenSlot).loadedSetting = null;
             settingOf(fullscreenSlot).save(targetName + "|" + label);
             reloadIfChanged(context, fullscreenSlot);
-            return new FontImportResult(true, label);
+            return true;
         } catch (Exception ex) {
             Logger.printException(() -> "Failed to import custom lyrics font", ex);
-            return new FontImportResult(false, "");
+            return false;
         } finally {
             Utils.deleteQuietly(tempFile);
         }
     }
 
+    private static String storedBasename(boolean fullscreenSlot) {
+        return fullscreenSlot ? STORED_FONT_BASENAME + "_fullscreen" : STORED_FONT_BASENAME;
+    }
+
     private static boolean isSlotFontFile(String name, boolean fullscreenSlot) {
-        String basename = fullscreenSlot ? STORED_FONT_BASENAME + "_fullscreen" : STORED_FONT_BASENAME;
-        return name.startsWith(basename + ".");
+        return name.startsWith(storedBasename(fullscreenSlot) + ".");
     }
 
     /** Deletes the uploaded custom font and restores the default lyrics font. */
-    public static synchronized void clearCustomFont(Context context) {
-        clearCustomFont(context, false);
-    }
-
     public static synchronized void clearCustomFont(Context context, boolean fullscreenSlot) {
         File dir = LyricsDirectories.directory(context, LyricsDirectories.FONT);
         if (dir != null) {

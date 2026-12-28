@@ -34,9 +34,6 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.ui.Dim;
 
 public final class LyricsSpanBuilder {
-    public static final float TRANSLATION_RELATIVE_SIZE = 0.7f;
-    static final float MAIN_LINE_SPACING = 1.22f;
-
     /**
      * @param showSyllableRomanization The reading is drawn under each syllable by the view, and
      *                                 {@code readingSpans} carry it.
@@ -504,15 +501,16 @@ public final class LyricsSpanBuilder {
                                                   boolean isRightAligned, boolean centered, boolean applyKaraoke,
                                                   int baseColorOverride) {
         final int lineRgb = (baseColorOverride != 0 ? baseColorOverride : LyricsColors.lineTextColor()) | 0xFF000000;
+        final float smallSize = LyricsTuningConfig.get().typography().translationRelativeSize();
         ForegroundColorSpan unsungSpan = null;
         if (romaStart >= 0 && romaEnd > romaStart) {
-            text.setSpan(new RelativeSizeSpan(LyricsTuningConfig.get().typography().translationRelativeSize()), romaStart, romaEnd,
+            text.setSpan(new RelativeSizeSpan(smallSize), romaStart, romaEnd,
                     Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             text.setSpan(new ForegroundColorSpan(lineRgb),
                     romaStart, romaEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
         if (transStart >= 0 && transEnd > transStart) {
-            text.setSpan(new RelativeSizeSpan(LyricsTuningConfig.get().typography().translationRelativeSize()), transStart, transEnd,
+            text.setSpan(new RelativeSizeSpan(smallSize), transStart, transEnd,
                     Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             text.setSpan(new ForegroundColorSpan(lineRgb),
                     transStart, transEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
