@@ -1,7 +1,8 @@
 package com.reddit.domain.model;
 
-public class SearchPost {
-    public final Link getLink() {
-        throw new UnsupportedOperationException();
+@SuppressWarnings("unused")
+public final class SearchPost {
+    public Link getLink() {
+        throw new UnsupportedOperationException("Stub");
     }
 }

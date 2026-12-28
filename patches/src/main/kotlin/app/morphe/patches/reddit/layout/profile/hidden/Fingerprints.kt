@@ -8,169 +8,408 @@
 package app.morphe.patches.reddit.layout.profile.hidden
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.InstructionFilter
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.checkCast
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.newInstance
 import app.morphe.patcher.opcode
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
 
-private const val POSTS_STATE =
+private const val LOAD_POSTS_STATE_CLASS =
     $$"Lcom/reddit/profile/submittedpostsfeed/data/SubmittedPostsFeedPagingDataSource$getPagedData$1;"
-private const val COMMENTS_STATE =
+private const val LOAD_COMMENTS_STATE_CLASS =
     $$"Lcom/reddit/profile/submittedcommentsfeed/data/SubmittedCommentsFeedPagingDataSource$getPagedData$1;"
-private const val SEARCH_STATE = "Lcom/reddit/search/remote/RedditRemoteSearchGqlDataSource"
-private const val MAPPER_STATE =
+private const val SEARCH_POSTS_STATE_CLASS =
+    $$"Lcom/reddit/search/remote/RedditRemoteSearchGqlDataSource$searchPosts$1;"
+private const val SEARCH_COMMENTS_STATE_CLASS =
+    $$"Lcom/reddit/search/remote/RedditRemoteSearchGqlDataSource$searchComments$1;"
+private const val GET_FEED_ELEMENTS_STATE_CLASS =
     $$"Lcom/reddit/feeds/impl/data/mapper/link/RedditListingFeedElementMapper$getFeedElements$1;"
 
 /**
- * A suspend method, found by the state object it creates. The matches are the field of the state
- * that tells the method to reuse it, and the constructor of the state.
+ * Loads a page of the Posts tab of a profile.
  */
-private fun suspendMethodFingerprint(stateClass: String) = Fingerprint(
+internal object LoadPostsPageFingerprint : Fingerprint(
     returnType = "Ljava/lang/Object;",
+    parameters = listOf("L", "L"),
     filters = listOf(
-        fieldAccess(opcode = Opcode.IGET, definingClass = stateClass, type = "I"),
-        methodCall(definingClass = stateClass, name = "<init>", location = MatchAfterWithin(10))
+        methodCall(definingClass = LOAD_POSTS_STATE_CLASS, name = "<init>"),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this"),
+        methodCall(
+            parameters = listOf(),
+            returnType = "Lcom/reddit/type/FeedLayout;",
+            // The provider of the sort order is used the same way a few instructions earlier.
+            location = MatchAfterWithin(2)
+        ),
+        // Removes the elements that earlier pages already have.
+        methodCall(
+            parameters = listOf("L", "I", "Ljava/lang/String;"),
+            returnType = "L"
+        )
     )
 )
 
-internal val PostsLoaderFingerprint = suspendMethodFingerprint(POSTS_STATE)
-
-internal val CommentsLoaderFingerprint = suspendMethodFingerprint(COMMENTS_STATE)
-
-internal val SearchPostsFingerprint = suspendMethodFingerprint($$"$$SEARCH_STATE$searchPosts$1;")
-
-internal val SearchCommentsFingerprint = suspendMethodFingerprint($$"$$SEARCH_STATE$searchComments$1;")
-
-internal val FeedElementMapperFingerprint = suspendMethodFingerprint(MAPPER_STATE)
-
-/** The post search, where it wraps the results of a search that did not fail. */
-internal fun searchSuccessFingerprint(resultsClass: String) = Fingerprint(
+/**
+ * Loads a page of the Comments tab of a profile.
+ */
+internal object LoadCommentsPageFingerprint : Fingerprint(
     returnType = "Ljava/lang/Object;",
+    parameters = listOf("L", "L"),
     filters = listOf(
-        methodCall(definingClass = $$"$$SEARCH_STATE$searchPosts$1;", name = "<init>"),
-        methodCall(definingClass = resultsClass, name = "<init>"),
-        methodCall(name = "<init>", parameters = listOf("Ljava/lang/Object;"), location = MatchAfterWithin(3))
+        methodCall(definingClass = LOAD_COMMENTS_STATE_CLASS, name = "<init>"),
+        // Removes the elements that earlier pages already have.
+        methodCall(
+            parameters = listOf("L", "I", "Ljava/lang/String;"),
+            returnType = "L"
+        )
     )
 )
 
-/** The constructor of the search result wrapper, storing the wrapped value. */
-internal fun wrappedValueFingerprint(wrapperClass: String) = Fingerprint(
-    definingClass = wrapperClass,
+internal object SearchPostsFingerprint : Fingerprint(
+    returnType = "Ljava/lang/Object;",
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IGET,
+            definingClass = SEARCH_POSTS_STATE_CLASS,
+            name = "label"
+        ),
+        methodCall(definingClass = SEARCH_POSTS_STATE_CLASS, name = "<init>"),
+        methodCall(
+            definingClass = { SearchResultsToStringFingerprint.originalClassDef.type },
+            name = "<init>"
+        ),
+        // Wraps the results of a search that did not fail.
+        methodCall(
+            name = "<init>",
+            parameters = listOf("Ljava/lang/Object;"),
+            location = MatchAfterWithin(5)
+        )
+    )
+)
+
+internal object SearchCommentsFingerprint : Fingerprint(
+    returnType = "Ljava/lang/Object;",
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IGET,
+            definingClass = SEARCH_COMMENTS_STATE_CLASS,
+            name = "label"
+        ),
+        methodCall(definingClass = SEARCH_COMMENTS_STATE_CLASS, name = "<init>")
+    )
+)
+
+internal object SearchSuccessConstructorFingerprint : Fingerprint(
+    definingClass = { SearchPostsFingerprint.instructionMatches.last().methodReference.definingClass },
     name = "<init>",
+    parameters = listOf("Ljava/lang/Object;"),
     filters = listOf(
         fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = "this")
     )
 )
 
-internal val ContinuationInterceptedFingerprint = Fingerprint(
+/**
+ * Constructor with default arguments.
+ */
+internal object SearchContextConstructorFingerprint : Fingerprint(
+    definingClass = { SearchPostsFingerprint.originalMethod.parameterTypes[1] },
+    name = "<init>",
+    parameters = listOf(
+        "Ljava/lang/String;",
+        "Ljava/lang/String;",
+        "Ljava/lang/String;",
+        "Ljava/lang/Boolean;",
+        "Ljava/lang/String;",
+        "Ljava/lang/String;",
+        "Ljava/lang/String;",
+        "Ljava/lang/Boolean;",
+        "Ljava/lang/Boolean;",
+        "Lcom/reddit/search/analytics/SearchStructureType;",
+        "Lcom/reddit/domain/model/search/SearchCorrelation;",
+        "Ljava/lang/String;",
+        "Ljava/lang/String;",
+        "Ljava/lang/String;",
+        "I"
+    )
+)
+
+/**
+ * The other constructors call this one.
+ */
+internal object SearchCorrelationConstructorFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/domain/model/search/SearchCorrelation;",
+    name = "<init>",
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = "this",
+            type = "Lcom/reddit/domain/model/search/OriginElement;"
+        )
+    )
+)
+
+/**
+ * Creates the feed elements of posts.
+ */
+internal object GetFeedElementsFingerprint : Fingerprint(
+    returnType = "Ljava/lang/Object;",
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IGET,
+            definingClass = GET_FEED_ELEMENTS_STATE_CLASS,
+            name = "label"
+        ),
+        methodCall(definingClass = GET_FEED_ELEMENTS_STATE_CLASS, name = "<init>")
+    )
+)
+
+internal object ContinuationInterceptedFingerprint : Fingerprint(
     definingClass = "Lkotlin/coroutines/jvm/internal/ContinuationImpl;",
     name = "intercepted",
     parameters = listOf()
 )
 
-/** A method creating the data source of a profile tab, using the dependency component. */
-internal fun profileFeedFactoryFingerprint(dataSourceClass: String) = Fingerprint(
-    filters = listOf(
-        methodCall(definingClass = dataSourceClass, name = "<init>")
-    )
-)
-
-/** Places where a lazy dependency of the component is read and used as the given type. */
-internal fun lazyDependencyFingerprint(type: String) = Fingerprint(
+/**
+ * Methods that get the search data source from the dependency component.
+ */
+internal object SearchDependencyFingerprint : Fingerprint(
     filters = listOf(
         fieldAccess(opcode = Opcode.IGET_OBJECT),
+        // Is always called on the field, and other dependencies are read before and after it.
         methodCall(name = "getValue", parameters = listOf(), location = MatchAfterImmediately()),
         opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
-        // The value can be moved to a high register before it is cast.
-        checkCast(type, location = MatchAfterWithin(3))
+        checkCast(
+            type = { SearchPostsFingerprint.originalClassDef.interfaces.single() },
+            location = MatchAfterWithin(3)
+        )
     )
 )
 
-private fun toStringFingerprint(vararg filters: InstructionFilter) = Fingerprint(
-    name = "toString",
+/**
+ * Methods that get the feed element mapper from the dependency component.
+ */
+internal object FeedElementMapperDependencyFingerprint : Fingerprint(
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT),
+        // Is always called on the field, and other dependencies are read before and after it.
+        methodCall(name = "getValue", parameters = listOf(), location = MatchAfterImmediately()),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        checkCast(
+            type = { GetFeedElementsFingerprint.originalClassDef },
+            location = MatchAfterWithin(3)
+        )
+    )
+)
+
+/**
+ * Creates the data source of the Posts tab. Uses the dependency component.
+ */
+internal object CreatePostsFeedFingerprint : Fingerprint(
+    returnType = "Ljava/lang/Object;",
     parameters = listOf(),
+    filters = listOf(
+        newInstance(type = { LoadPostsPageFingerprint.originalClassDef }),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            type = {
+                SearchDependencyFingerprint.matchAll().first()
+                    .instructionMatches.first().fieldReference.definingClass
+            },
+            location = MatchAfterWithin(10)
+        )
+    )
+)
+
+/**
+ * Creates the data source of the Comments tab. Uses the dependency component.
+ */
+internal object CreateCommentsFeedFingerprint : Fingerprint(
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf(),
+    filters = listOf(
+        newInstance(type = { LoadCommentsPageFingerprint.originalClassDef }),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            type = {
+                SearchDependencyFingerprint.matchAll().first()
+                    .instructionMatches.first().fieldReference.definingClass
+            },
+            location = MatchAfterWithin(10)
+        )
+    )
+)
+
+internal object PageParamsToStringFingerprint : Fingerprint(
+    name = "toString",
     returnType = "Ljava/lang/String;",
-    filters = filters.toList()
+    parameters = listOf(),
+    filters = listOf(
+        string("FeedPageParams(key="),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = "Ljava/lang/String;"),
+        string(", currentFeedSize="),
+        fieldAccess(opcode = Opcode.IGET, definingClass = "this", type = "I")
+    )
 )
 
-/** A read of a field of the class itself, shortly after the previous filter. */
-private fun ownField(type: String? = null, opcode: Opcode = Opcode.IGET_OBJECT) = fieldAccess(
-    opcode = opcode,
-    definingClass = "this",
-    type = type,
-    location = MatchAfterWithin(8)
+internal object PageToStringFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    parameters = listOf(),
+    filters = listOf(
+        string("PagedData(data="),
+        // Next key.
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = "Ljava/lang/String;"),
+        // Elements.
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = "Ljava/util/List;"),
+        // Sort.
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this"),
+        string(", adDistance="),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = "Ljava/lang/Integer;"),
+        string(", prefetchDistance="),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = "Ljava/lang/Integer;")
+    )
 )
 
-internal val PageParamsToStringFingerprint = toStringFingerprint(
-    string("FeedPageParams(key="),
-    ownField("Ljava/lang/String;")
+internal object PageConstructorFingerprint : Fingerprint(
+    classFingerprint = PageToStringFingerprint,
+    name = "<init>",
+    parameters = listOf(
+        "Ljava/util/List;", // Elements.
+        "Ljava/lang/String;", // Next key.
+        "L", // Sort.
+        "Ljava/lang/Integer;", // Ad distance.
+        "Ljava/lang/Integer;", // Prefetch distance.
+        "Ljava/util/List;" // Errors.
+    )
 )
 
-internal val PageToStringFingerprint = toStringFingerprint(
-    string("PagedData(data="),
-    ownField("Ljava/lang/String;"), // Next key.
-    ownField("Ljava/util/List;"), // Elements.
-    ownField(), // Sort.
-    string(", adDistance="),
-    ownField("Ljava/lang/Integer;"),
-    string(", prefetchDistance="),
-    ownField("Ljava/lang/Integer;")
+internal object NoContentBannerToStringFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    parameters = listOf(),
+    filters = listOf(
+        string("ProfileNoContentBannerElement(identifier="),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = "Lcom/reddit/type/ProfileNoContentType;"
+        ),
+        string(", username="),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = "Ljava/lang/String;")
+    )
 )
 
-internal val NoContentBannerToStringFingerprint = toStringFingerprint(
-    string("ProfileNoContentBannerElement(identifier="),
-    string(", profileNoContentType="),
-    ownField(),
-    string(", username="),
-    ownField("Ljava/lang/String;")
+internal object SearchResultsToStringFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    parameters = listOf(),
+    filters = listOf(
+        string("SearchQueryData(results="),
+        // Cursor of the next page.
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = "Ljava/lang/String;"),
+        // Results.
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = "Ljava/util/List;")
+    )
 )
 
-internal val SearchResultsToStringFingerprint = toStringFingerprint(
-    string("SearchQueryData(results="),
-    ownField("Ljava/lang/String;"), // Cursor.
-    ownField("Ljava/util/List;") // Results.
+internal object SearchCommentToStringFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    parameters = listOf(),
+    filters = listOf(
+        string("SearchComment(commentId="),
+        // Id.
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = "Ljava/lang/String;"),
+        string(", createdAt="),
+        fieldAccess(opcode = Opcode.IGET_WIDE, definingClass = "this", type = "J"),
+        string(", score="),
+        fieldAccess(opcode = Opcode.IGET, definingClass = "this", type = "I"),
+        string(", isScoreHidden="),
+        fieldAccess(opcode = Opcode.IGET_BOOLEAN, definingClass = "this", type = "Z"),
+        string(", content="),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this"),
+        string(", postInfo="),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this")
+    )
 )
 
-internal val SearchCommentToStringFingerprint = toStringFingerprint(
-    string("SearchComment(commentId="),
-    ownField("Ljava/lang/String;"), // Id.
-    string(", createdAt="),
-    ownField("J", Opcode.IGET_WIDE),
-    string(", score="),
-    ownField("I", Opcode.IGET),
-    string(", isScoreHidden="),
-    ownField("Z", Opcode.IGET_BOOLEAN),
-    string(", content="),
-    ownField(),
-    string(", postInfo="),
-    ownField()
+internal object SearchCommentContentToStringFingerprint : Fingerprint(
+    definingClass = { SearchCommentToStringFingerprint.instructionMatches[9].fieldReference.type },
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    parameters = listOf(),
+    filters = listOf(
+        string("Content(markdown="),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = "Ljava/lang/String;")
+    )
 )
 
-internal val SearchCommentContentToStringFingerprint = toStringFingerprint(
-    string("Content(markdown="),
-    ownField("Ljava/lang/String;"),
-    string(", isTranslated=")
+internal object SearchCommentPostToStringFingerprint : Fingerprint(
+    definingClass = { SearchCommentToStringFingerprint.instructionMatches[11].fieldReference.type },
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    parameters = listOf(),
+    filters = listOf(
+        string("PostInfo(postIdentifier="),
+        // Post id.
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = "Ljava/lang/String;"),
+        string(", createdUtc="),
+        // Post id with the prefix of its kind.
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = "Ljava/lang/String;"),
+        // Title.
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = "Ljava/lang/String;"),
+        string(", subredditNamePrefixed="),
+        // Subreddit name.
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = "Ljava/lang/String;"),
+        // Subreddit name with the r/ or u/ prefix.
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = "Ljava/lang/String;")
+    )
 )
 
-internal val SearchPostInfoToStringFingerprint = toStringFingerprint(
-    string("PostInfo(postIdentifier="),
-    ownField("Ljava/lang/String;"), // Post id.
-    string(", createdUtc="),
-    ownField("Ljava/lang/String;"),
-    ownField("Ljava/lang/String;"), // Title.
-    string(", subredditNamePrefixed="),
-    ownField("Ljava/lang/String;")
+internal object CommentElementToStringFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    parameters = listOf(),
+    filters = listOf(
+        string("ProfileCommentFeedElement(identifier=")
+    )
 )
 
-internal val CommentFeedElementToStringFingerprint = toStringFingerprint(
-    string("ProfileCommentFeedElement(identifier=")
+internal object CommentElementConstructorFingerprint : Fingerprint(
+    classFingerprint = CommentElementToStringFingerprint,
+    name = "<init>",
+    parameters = listOf(
+        "Ljava/lang/String;", // Comment id.
+        "Ljava/time/Instant;", // Creation time.
+        "Ljava/lang/Float;", // Score.
+        "Ljava/lang/String;", // Markdown.
+        "Ljava/lang/String;", // Subreddit name.
+        "Ljava/lang/String;", // Post id.
+        "Ljava/lang/String;", // Post title.
+        "Lcom/reddit/type/VoteState;",
+        "Z", // If the overflow menu is shown.
+        "L" // Media.
+    )
 )
 
-internal val CommentHolderElementToStringFingerprint = toStringFingerprint(
-    string("CommentHolderElement(identifier=")
+internal object CommentHolderElementToStringFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    parameters = listOf(),
+    filters = listOf(
+        string("CommentHolderElement(identifier=")
+    )
+)
+
+internal object CommentHolderElementConstructorFingerprint : Fingerprint(
+    classFingerprint = CommentHolderElementToStringFingerprint,
+    name = "<init>",
+    parameters = listOf(
+        "Ljava/lang/String;", // Comment id.
+        "L", // Comment element.
+        "L" // Element below the comment.
+    )
 )
