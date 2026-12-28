@@ -511,7 +511,8 @@ public final class SmartDownloadStore {
             track.isExcluded |= s.hasFlag(SmartSyncPayload.FLAG_EXCLUDED);
             track.isRecommended |= s.hasFlag(SmartSyncPayload.FLAG_RECOMMENDED);
 
-            if (s.hasFlag(SmartSyncPayload.FLAG_CACHED) && !track.isCached && !track.isDownloading && !track.isExcluded) {
+            if ((s.hasFlag(SmartSyncPayload.FLAG_CACHED) || track.isPinned)
+                    && !track.isCached && !track.isDownloading && !track.isExcluded) {
                 requeue.add(track.videoId);
             }
             track.recommendationScore = SmartScoringEngine.computeRecommendationScore(track, now);
