@@ -39,8 +39,25 @@ public final class SmartSyncManager {
 
     private static final ExecutorService EXEC = Executors.newSingleThreadExecutor();
     private static volatile boolean syncing;
+    @Nullable private static volatile String cachedPid;
+    private static volatile boolean pidLoaded;
 
     private SmartSyncManager() {}
+
+    public static boolean isSyncPlaylistBrowseId(@Nullable String browseId) {
+        if (browseId == null) return false;
+        if (!pidLoaded && Utils.getContext() != null) {
+            cachedPid = prefs(Utils.getContext()).getString(KEY_PID, null);
+            pidLoaded = true;
+        }
+        String pid = cachedPid;
+        return pid != null && !pid.isEmpty() && (browseId.equals("VL" + pid) || browseId.equals(pid));
+    }
+
+    private static void savePidCache(String pid) {
+        cachedPid = pid;
+        pidLoaded = true;
+    }
 
     public static boolean hasPendingWelcome(@Nullable Context ctx) {
         return ctx != null && prefs(ctx).getBoolean(KEY_WELCOME_PENDING, false);
@@ -109,6 +126,7 @@ public final class SmartSyncManager {
                 }
 
                 if (pid != null) {
+                    savePidCache(pid);
                     p.edit().putString(KEY_PID, pid).putLong(KEY_LAST_MS, System.currentTimeMillis())
                             .putString(KEY_HASH, local.computeContentHash()).putBoolean(KEY_CHECKED, true).apply();
                     notify(uiCallback, str("morphe_music_smart_downloads_sync_backup_success", local.tracks.size()));
@@ -143,6 +161,7 @@ public final class SmartSyncManager {
                     if (manual) notify(uiCallback, str("morphe_music_smart_downloads_sync_no_backup_found"));
                     return;
                 }
+                savePidCache(pid);
                 SmartSyncPayload remote = client.fetchRemotePayload(pid);
                 if (remote == null || remote.tracks.isEmpty()) {
                     p.edit().putString(KEY_PID, pid).putBoolean(KEY_CHECKED, true).apply();
