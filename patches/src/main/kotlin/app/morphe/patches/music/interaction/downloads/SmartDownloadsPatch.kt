@@ -9,6 +9,8 @@ package app.morphe.patches.music.interaction.downloads
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.patch.classDefForEach
+import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patches.music.misc.command.commandResolverHookPatch
@@ -189,7 +191,7 @@ val smartDownloadsPatch = patch(
             if (!hasCronetCall) return@classDefForEach
 
             mutableClassDefBy(classDef).methods.forEach { method ->
-                val instructions = method.implementation?.instructions ?: return@forEach
+                val instructions = method.implementation?.instructions?.toList() ?: return@forEach
                 for (index in instructions.indices.reversed()) {
                     val instr = instructions[index]
                     if (!isCronetTargetCall(instr)) continue
