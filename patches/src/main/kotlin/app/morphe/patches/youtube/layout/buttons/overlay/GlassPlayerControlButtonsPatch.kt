@@ -25,6 +25,7 @@ import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.util.findInstructionIndicesReversed
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 
 private const val EXTENSION_CLASS =
@@ -83,6 +84,17 @@ val glassPlayerControlButtonsPatch = patch(
 
             it.method.addInstruction(
                 scaleTypeCall.index + 1,
+                "invoke-static { v$coverRegister }, " +
+                        "$EXTENSION_CLASS->onVideoCoverCreated(Landroid/widget/ImageView;)V"
+            )
+        }
+
+        MiniplayerEndScreenFingerprint.let {
+            val castToImageView = it.instructionMatches.last()
+            val coverRegister = castToImageView.getInstruction<OneRegisterInstruction>().registerA
+
+            it.method.addInstruction(
+                castToImageView.index + 1,
                 "invoke-static { v$coverRegister }, " +
                         "$EXTENSION_CLASS->onVideoCoverCreated(Landroid/widget/ImageView;)V"
             )

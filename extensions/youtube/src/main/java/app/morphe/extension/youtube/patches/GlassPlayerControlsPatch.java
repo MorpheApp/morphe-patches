@@ -35,6 +35,7 @@ import android.os.Process;
 import android.os.SystemClock;
 import android.view.PixelCopy;
 import android.view.SurfaceView;
+import android.view.TextureView;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
@@ -268,7 +269,7 @@ public final class GlassPlayerControlsPatch {
     }
 
     /**
-     * The views that show the thumbnail over the video, one for each player.
+     * The views that show a thumbnail over the video, such as the ones of each player.
      */
     private static final Set<ImageView> videoCovers = Collections.newSetFromMap(new WeakHashMap<>());
 
@@ -276,7 +277,8 @@ public final class GlassPlayerControlsPatch {
      * Injection point.
      *
      * @param cover The view the player shows the thumbnail with, over the video while the video has no frame,
-     *              such as after the app returns from the background with the video paused.
+     *              such as after the app returns from the background with the video paused, or the view the
+     *              miniplayer shows the thumbnail of the next video with, over the last frame of the ended video.
      */
     public static void onVideoCoverCreated(ImageView cover) {
         if (Settings.GLASS_PLAYER_CONTROL_BUTTONS.get()) {
@@ -285,7 +287,7 @@ public final class GlassPlayerControlsPatch {
     }
 
     /**
-     * @return What is shown behind the host: the thumbnail that covers the video, or the video itself.
+     * @return What is shown behind the host: what covers the video, see {@link #isCover(View)}, or the video itself.
      */
     @RequiresApi(Build.VERSION_CODES.S)
     private static View findCoverOrVideo(View host, View video) {
@@ -306,7 +308,26 @@ public final class GlassPlayerControlsPatch {
                 return cover;
             }
         }
+        // The app covers the last frame of a video with a black view next to it, until the next video has a frame.
+        if (video.getParent() instanceof ViewGroup layout) {
+            for (int i = layout.indexOfChild(video) + 1, count = layout.getChildCount(); i < count; i++) {
+                View view = layout.getChildAt(i);
+                if (view.getVisibility() == View.VISIBLE && view.getAlpha() == 1
+                        && view.getBackground() instanceof ColorDrawable color && color.getColor() == Color.BLACK
+                        && view.getLeft() <= video.getLeft() && view.getTop() <= video.getTop()
+                        && view.getRight() >= video.getRight() && view.getBottom() >= video.getBottom()) {
+                    return view;
+                }
+            }
+        }
         return video;
+    }
+
+    /**
+     * @return If the view covers the video, with a thumbnail or in black, and does not show the video itself.
+     */
+    private static boolean isCover(View video) {
+        return !(video instanceof SurfaceView || video instanceof TextureView);
     }
 
     private static boolean isInside(View view, ViewParent layout) {
@@ -673,8 +694,8 @@ public final class GlassPlayerControlsPatch {
                 nextCopyTime = 0;
             }
             lastShown = now;
-            if (video instanceof ImageView cover) {
-                copyCover(cover);
+            if (isCover(video)) {
+                copyCover(video);
                 return;
             }
             if (!copying && lastShown >= nextCopyTime) {
@@ -694,22 +715,23 @@ public final class GlassPlayerControlsPatch {
         }
 
         /**
-         * Copies the thumbnail that covers the video, if it is not the copy already shown.
+         * Copies the thumbnail that covers the video, or the black view, if it is not the copy already shown.
          */
-        private void copyCover(ImageView view) {
+        private void copyCover(View view) {
             final int width = view.getWidth();
             final int height = view.getHeight();
             if (width <= 0 || height <= 0) {
                 return;
             }
-            Drawable drawable = view.getDrawable();
+            ImageView thumbnail = view instanceof ImageView image ? image : null;
+            Drawable drawable = thumbnail == null ? null : thumbnail.getDrawable();
             // Not smaller with the view, or the thumbnail is copied again in each frame while the player is minimized.
             final int copyWidth = copyWidth(Integer.MAX_VALUE);
             final int copyHeight = Math.max(1, Math.round(copyWidth * (float) height / width));
             RectF area = new RectF();
             if (drawable != null) {
                 area.set(drawable.getBounds());
-                view.getImageMatrix().mapRect(area);
+                thumbnail.getImageMatrix().mapRect(area);
                 area.offset(view.getPaddingLeft(), view.getPaddingTop());
                 final float scaleX = copyWidth / (float) width;
                 final float scaleY = copyHeight / (float) height;
@@ -746,7 +768,7 @@ public final class GlassPlayerControlsPatch {
             shown = copy;
             shownCover = cover;
             VideoTint.setCover(copy);
-            Logger.printDebug(() -> "Player controls glass shows the thumbnail over the video");
+            Logger.printDebug(() -> "Player controls glass shows what covers the video");
             updateDrawnGlass();
         }
 
@@ -760,7 +782,7 @@ public final class GlassPlayerControlsPatch {
         private void copy() {
             View video = videoRef.get();
             // Stops once the glass is not shown with the copy, such as when the controls are hidden.
-            if (copying || video == null || video instanceof ImageView || !video.isAttachedToWindow()
+            if (copying || video == null || isCover(video) || !video.isAttachedToWindow()
                     || SystemClock.uptimeMillis() - lastShown > 2 * interval()) {
                 return;
             }
@@ -1074,7 +1096,7 @@ public final class GlassPlayerControlsPatch {
         }
 
         /**
-         * @return The view the video below the glass is drawn on, or the thumbnail shown over it, or null if not found.
+         * @return The view the video below the glass is drawn on, or what covers it, or null if not found.
          */
         @Nullable
         final View findVideo(View host) {
@@ -1127,7 +1149,7 @@ public final class GlassPlayerControlsPatch {
             drawnWithCopy = !windowBlur;
             logGlassMode(windowBlur ? "window blur"
                     : !drawnWindowBlurEnabled ? "blurred copy of the video, the window blur is off"
-                    : video instanceof ImageView ? "blurred copy of the thumbnail over the video"
+                    : isCover(video) ? "blurred copy of what covers the video"
                     : video instanceof SurfaceView ? "blurred copy of the video, the window blur is not available"
                     : "blurred copy of the video, the video is drawn by the window");
         }
