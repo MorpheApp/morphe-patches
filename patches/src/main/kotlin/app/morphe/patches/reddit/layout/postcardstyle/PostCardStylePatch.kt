@@ -13,14 +13,14 @@ import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.reddit.layout.feedcards.PostUnitFingerprint
 import app.morphe.patches.reddit.layout.flair.FeedPostSectionToStringFingerprint
-import app.morphe.patches.reddit.layout.fullwidth.FeedPostStyleToStringFingerprint
-import app.morphe.patches.reddit.layout.fullwidth.MediaInsetGetterFingerprint
-import app.morphe.patches.reddit.layout.fullwidth.feedPostStyleMediaInsetFingerprint
+import app.morphe.patches.reddit.layout.fullwidth.YouTubeVideoSectionContentFingerprint
+import app.morphe.patches.reddit.layout.fullwidth.feedMediaInsetPatch
 import app.morphe.patches.reddit.layout.glassnav.BottomNavButtonFingerprint
 import app.morphe.patches.reddit.layout.navigation.COMPOSABLE_LAMBDA_TYPE
 import app.morphe.patches.reddit.layout.navigation.ComposableLambdaConstructorFingerprint
@@ -29,9 +29,7 @@ import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_50_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
-import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.setExtensionIsPatchIncluded
-import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
@@ -51,7 +49,7 @@ val postCardStylePatch = patch(
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 
-    dependsOn(settingsPatch, versionCheckPatch, composePatch)
+    dependsOn(settingsPatch, versionCheckPatch, composePatch, feedMediaInsetPatch)
 
     execute {
         if (!is_2026_50_0_or_greater) {
@@ -153,28 +151,12 @@ val postCardStylePatch = patch(
 
         // endregion
 
-        // region Media inset getter shared with Full width feed media.
+        // region YouTube videos, which are sized for the padding of a repost.
 
-        val styleClass = FeedPostStyleToStringFingerprint.classDef
-        val insetGetterName = MediaInsetGetterFingerprint.method.name
-
-        feedPostStyleMediaInsetFingerprint(
-            styleClass.superclass!!,
-            insetGetterName
-        ).matchAll().forEach { match ->
-            match.method.apply {
-                findInstructionIndicesReversedOrThrow(Opcode.RETURN).forEach { index ->
-                    val register = getInstruction<OneRegisterInstruction>(index).registerA
-                    addInstructions(
-                        index,
-                        """
-                            invoke-static { v$register }, $EXTENSION_CLASS->insetMedia(Z)Z
-                            move-result v$register
-                        """
-                    )
-                }
-            }
-        }
+        YouTubeVideoSectionContentFingerprint.method.addInstructions(
+            0,
+            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->beginYouTube(Ljava/lang/Object;)V"
+        )
 
         // endregion
 
@@ -184,11 +166,11 @@ val postCardStylePatch = patch(
         val darkMethod = DarkThemeWrapperFingerprint.instructionMatches[3].methodReference
         val colorsType = wrapperMethod.parameterTypes[0].toString()
         val composerType = wrapperMethod.parameterTypes[5].toString()
-        if (darkMethod.returnType != colorsType) {
+        if (validate && darkMethod.returnType != colorsType) {
             throw PatchException("Expected dark colors helper returning $colorsType, found ${darkMethod.returnType}")
         }
 
-        DarkColorsFingerprint.method.addInstructions(
+        GetDarkColorsFingerprint.method.addInstructions(
             0,
             """
                 check-cast p0, $composerType
@@ -223,14 +205,6 @@ val postCardStylePatch = patch(
             """
         )
 
-        KotlinUnitFingerprint.method.addInstructions(
-            0,
-            """
-                sget-object t0, ${KotlinUnitClassFingerprint.instructionMatches[0].fieldReference}
-                return-object t0
-            """
-        )
-
         // endregion
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
@@ -250,69 +224,6 @@ val postCardStylePatch = patch(
                 backgroundMatch.index,
                 "invoke-static/range { v$colorRegister .. v${colorRegister + 1} }, " +
                     "$EXTENSION_CLASS->observeCardColor(J)V"
-            )
-        }
-
-        // Finalize runs after Full width feed media, so both patches can wrap the YouTube rounding calls.
-        YoutubeVideoSectionFingerprint.let { match ->
-            val roundMethod = match.instructionMatches[2].methodReference
-            val roundType = roundMethod.returnType
-            val roundIndices = listOf(
-                match.instructionMatches[2].index to match.instructionMatches[3].index,
-                match.instructionMatches[5].index to match.instructionMatches[6].index
-            )
-            val inset16Idx = match.instructionMatches[0].index
-            val inset32Idx = match.instructionMatches[4].index
-
-            match.method.apply {
-                val edits = mutableListOf<Pair<Int, () -> Unit>>()
-                for ((callIdx, moveIdx) in roundIndices) {
-                    val argReg = getInstruction(callIdx).registersUsed.single()
-                    val resReg = getInstruction<OneRegisterInstruction>(moveIdx).registerA
-                    edits.add(
-                        callIdx to {
-                            addInstructions(moveIdx + 1, "check-cast v$resReg, $roundType")
-                            replaceInstruction(
-                                callIdx,
-                                "invoke-static/range { v$argReg .. v$argReg }, " +
-                                    "$EXTENSION_CLASS->youtubeShape(Ljava/lang/Object;)Ljava/lang/Object;"
-                            )
-                        }
-                    )
-                }
-                for ((idx, helper) in listOf(inset16Idx to "youtubeInset", inset32Idx to "youtubeWidthInset")) {
-                    val reg = getInstruction<OneRegisterInstruction>(idx).registerA
-                    edits.add(
-                        idx to {
-                            addInstructions(
-                                idx + 1,
-                                """
-                                    invoke-static/range { v$reg .. v$reg }, $EXTENSION_CLASS->$helper(F)F
-                                    move-result v$reg
-                                """
-                            )
-                        }
-                    )
-                }
-
-                // Edit from the highest index down so earlier indices stay valid.
-                for ((_, apply) in edits.sortedByDescending { it.first }) {
-                    apply()
-                }
-                addInstructions(
-                    0,
-                    "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->beginYoutube(Ljava/lang/Object;)V"
-                )
-            }
-
-            RoundMediaFingerprint.method.addInstructions(
-                0,
-                """
-                    check-cast p0, ${roundMethod.parameterTypes[0]}
-                    invoke-static { p0 }, $roundMethod
-                    move-result-object t0
-                    return-object t0
-                """
             )
         }
     }

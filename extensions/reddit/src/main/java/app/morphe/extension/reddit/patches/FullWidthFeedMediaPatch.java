@@ -36,9 +36,72 @@ public final class FullWidthFeedMediaPatch {
     }
 
     /**
+     * Post card style also needs media without side padding, because the
+     * blurred picture around the media fills the width of the card.
+     */
+    private static boolean isFeedMediaFullWidth() {
+        return PostCardStylePatch.isEnabled()
+                || (isPatchIncluded() && Settings.FULL_WIDTH_FEED_MEDIA.get());
+    }
+
+    /**
      * Injection point.
      * <p>
      * Feed post styles inset media with side padding and rounded corners when this is true.
+     */
+    public static boolean isFeedMediaInsetEnabled(boolean original) {
+        return original && !isFeedMediaFullWidth();
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Height of feed media is computed for the screen width minus this inset (in pixels).
+     */
+    public static int getFeedMediaInset(int original) {
+        if (PostCardStylePatch.isEnabled()) return PostCardStylePatch.getMediaInset();
+        return isFeedMediaFullWidth() ? 0 : original;
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Same as {@link #getFeedMediaInset(int)}, for YouTube videos in the feed.
+     */
+    public static int getFeedYouTubeInset(int original) {
+        if (PostCardStylePatch.isEnabled()) return PostCardStylePatch.getYouTubeInset(original);
+        return isFeedMediaFullWidth() ? 0 : original;
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Side padding of YouTube videos in the feed, in dp.
+     */
+    public static float getFeedYouTubeSidePadding(float original) {
+        return isFeedMediaFullWidth() ? 0 : original;
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Clips YouTube videos in the feed with rounded corners and an outline.
+     */
+    public static Object applyMediaShape(Object modifier) {
+        return isFeedMediaFullWidth() ? modifier : applyOriginalMediaShape(modifier);
+    }
+
+    /**
+     * @return The modifier, clipped with rounded corners and an outline.
+     */
+    public static Object applyOriginalMediaShape(Object modifier) {
+        return modifier;  // Modified during patching.
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * The post details inset media with side padding and rounded corners when this is true.
      */
     public static boolean isMediaInsetEnabled(boolean original) {
         return original && !Settings.FULL_WIDTH_FEED_MEDIA.get();
@@ -47,35 +110,10 @@ public final class FullWidthFeedMediaPatch {
     /**
      * Injection point.
      * <p>
-     * Media height is computed for the screen width minus this inset (in pixels).
-     */
-    public static int getMediaInset(int original) {
-        return Settings.FULL_WIDTH_FEED_MEDIA.get() ? 0 : original;
-    }
-
-    /**
-     * Injection point.
-     * <p>
-     * Side padding of inset media, in dp.
+     * Side padding of embedded media in the post details, in dp.
      */
     public static float getMediaSidePadding(float original) {
         return Settings.FULL_WIDTH_FEED_MEDIA.get() ? 0 : original;
-    }
-
-    /**
-     * Injection point.
-     * <p>
-     * Clips media with rounded corners and an outline.
-     */
-    public static Object applyMediaShape(Object modifier) {
-        return Settings.FULL_WIDTH_FEED_MEDIA.get() ? modifier : applyOriginalMediaShape(modifier);
-    }
-
-    /**
-     * @return The modifier, clipped with rounded corners and an outline.
-     */
-    public static Object applyOriginalMediaShape(Object modifier) {
-        return modifier;  // Modified during patching.
     }
 
     /**

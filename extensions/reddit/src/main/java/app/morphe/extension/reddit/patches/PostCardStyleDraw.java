@@ -7,6 +7,8 @@
 
 package app.morphe.extension.reddit.patches;
 
+import static app.morphe.extension.shared.Utils.withAlpha;
+
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.ColorMatrix;
@@ -22,159 +24,231 @@ import android.graphics.RenderNode;
 import android.graphics.Shader;
 import android.os.Build;
 
+import androidx.annotation.ChecksSdkIntAtLeast;
+import androidx.annotation.ColorInt;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
 import app.morphe.extension.reddit.patches.PostCardStylePatch.PostCardButtons;
 import app.morphe.extension.reddit.patches.PostCardStylePatch.PostCardStyle;
 import app.morphe.extension.reddit.utils.ComposeUtils;
+import app.morphe.extension.reddit.utils.RenderNodeUtils;
 
 /**
- * Draws the blended title/footer continuations and floating glass button pills for a post card.
+ * Draws one post card: the blurred media behind the title and below the media, and the glass
+ * buttons. Used by the feed and by the settings preview.
  */
 final class PostCardStyleDraw {
 
     private static final float DENSITY = ComposeUtils.getDensity();
-    private static final float OVERLAP_PX =
-            (PostCardStylePatch.STYLE == PostCardStyle.MATCH ? 40f : 24f) * DENSITY;
-    private static final float BOTTOM_SEAM_PX =
-            (PostCardStylePatch.STYLE == PostCardStyle.MATCH ? 24f : 16f) * DENSITY;
-    private static final float TEXT_RAMP_PX = 32f * DENSITY;
-    private static final int FADE_TEXT_TOP_ALPHA = 0xCC;
-    private static final float FADE_END_INSET_PX = 28f * DENSITY;
-    private static final float FULL_MID_INSET_PX = 12f * DENSITY;
-    private static final float FULL_OVERLAP_PX = 48f * DENSITY;
-    private static final float LEGACY_OVERLAP_PX = 48f * DENSITY;
-    private static final float BLUR_FADE_FULL_PX = 24f * DENSITY;
-    private static final float BLUR_MATCH_PX = 72f * DENSITY;
 
-    private static final float MATCH_TINT_LIGHT = 1.0f;
-    private static final float MATCH_TINT_DARK = 0.7f;
+    private static final float FADE_END_INSET_PX = 28 * DENSITY;
+    private static final float FULL_MID_INSET_PX = 12 * DENSITY;
+    private static final float FULL_OVERLAP_PX = 48 * DENSITY;
+    private static final float NO_BLUR_OVERLAP_PX = 48 * DENSITY;
+    private static final float TEXT_RAMP_PX = 32 * DENSITY;
+
+    private static final float BLUR_RADIUS_PX = 24 * DENSITY;
+    private static final float MATCH_BLUR_RADIUS_PX = 72 * DENSITY;
+
+    private static final int FADE_TEXT_TOP_ALPHA = 0xCC;
+    private static final int FULL_TOP_COLOR = 0xC7000000;
+    private static final int FULL_MID_COLOR = 0xA8000000;
+    private static final int FULL_NO_BLUR_COLOR = 0xFF14181E;
+
+    private static final double DARK_LUMINANCE = 127.5;
     private static final float LUMA_R = 0.2126f;
     private static final float LUMA_G = 0.7152f;
     private static final float LUMA_B = 0.0722f;
-    private static final int FULL_TOP_COLOR = 0xC7000000;
-    private static final int FULL_MID_COLOR = 0xA8000000;
-    private static final int FULL_LEGACY_COLOR = 0xFF14181E;
-
-    private static final float PILL_BLUR_FROSTED_PX = 16f * DENSITY;
-    private static final float PILL_BLUR_CLEAR_PX = 3f * DENSITY;
-    private static final float PILL_BLUR_COLOR_PX = 40f * DENSITY;
+    /**
+     * How much of the media colors is kept around the card color.
+     */
+    private static final float MATCH_TINT_LIGHT = 1;
+    private static final float MATCH_TINT_DARK = 0.7f;
 
     private static final int PILL_TINT_FROSTED_LIGHT = 0x8FFAFBFE;
     private static final int PILL_TINT_FROSTED_DARK = 0x8016191E;
-    private static final int PILL_TINT_FROSTED_FALLBACK_LIGHT = 0xD0FAFBFE;
-    private static final int PILL_TINT_FROSTED_FALLBACK_DARK = 0xD016191E;
+    private static final int PILL_TINT_FROSTED_NO_BLUR_LIGHT = 0xD0FAFBFE;
+    private static final int PILL_TINT_FROSTED_NO_BLUR_DARK = 0xD016191E;
     private static final int PILL_TINT_CLEAR = 0x420C1622;
-    private static final int PILL_TINT_COLOR_FALLBACK = 0xB0222831;
+    private static final int PILL_TINT_COLOR_NO_BLUR = 0xB0222831;
     private static final int PILL_SHINE_PERCENT = 70;
 
-    private static final float[] FULL_POSITIONS = new float[3];
+    private static final Path PILL_PATH = new Path();
 
+    /**
+     * Effects are the same for all cards. Only used by the main thread.
+     */
     @Nullable
-    private static RenderEffect sharedContinuationEffect;
+    private static RenderEffect blurEffect;
     @Nullable
-    private static RenderEffect sharedMatchEffect;
-    private static int sharedMatchCardArgb;
-    private static boolean sharedMatchCardDark;
+    private static RenderEffect matchEffect;
+    @ColorInt
+    private static int matchEffectColor;
     @Nullable
-    private static RenderEffect sharedPillEffect;
+    private static RenderEffect pillEffect;
     @Nullable
-    private static Paint sharedSeamFadePaint;
-    @Nullable
-    private static Paint sharedBottomSeamFadePaint;
+    private static PostCardButtons pillEffectButtons;
+
+    /**
+     * Glass button with its own blurred copy of what is behind it. Always drawn with the same
+     * {@link PostCardStyleDraw}, or one with the same settings.
+     */
+    static final class Pill {
+        @Nullable
+        private RenderNode blurNode;
+    }
+
+    /**
+     * Paint with a vertical gradient. The shader is only created again if a value changes.
+     */
+    private static final class GradientPaint {
+        final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private float startY = Float.NaN, middleY, endY;
+        @ColorInt
+        private int startColor, middleColor, endColor;
+
+        Paint set(float startY, @ColorInt int startColor, float endY, @ColorInt int endColor) {
+            return set(startY, startColor, startY, startColor, endY, endColor);
+        }
+
+        Paint set(float startY, @ColorInt int startColor, float middleY, @ColorInt int middleColor,
+                  float endY, @ColorInt int endColor) {
+            if (this.startY != startY || this.middleY != middleY || this.endY != endY
+                    || this.startColor != startColor || this.middleColor != middleColor
+                    || this.endColor != endColor) {
+                this.startY = startY;
+                this.middleY = middleY;
+                this.endY = endY;
+                this.startColor = startColor;
+                this.middleColor = middleColor;
+                this.endColor = endColor;
+                paint.setShader(middleY > startY
+                        ? new LinearGradient(0, startY, 0, endY,
+                                new int[]{startColor, middleColor, endColor},
+                                new float[]{0, (middleY - startY) / (endY - startY), 1},
+                                Shader.TileMode.CLAMP)
+                        : new LinearGradient(0, startY, 0, endY,
+                                middleColor, endColor, Shader.TileMode.CLAMP));
+            }
+            return paint;
+        }
+    }
+
+    /**
+     * Blurred copy of the media, which also fills the area above and below the media with
+     * mirrored copies of it.
+     */
+    @RequiresApi(Build.VERSION_CODES.S)
+    private final class MirroredMedia {
+        private final RenderNode node;
+        private float mediaTop;
+        boolean outdated;
+        @Nullable
+        private RenderEffect effect;
+
+        MirroredMedia(String name) {
+            node = new RenderNode(name);
+        }
+
+        /**
+         * @param mediaTop Position of the media in the area. Can be negative.
+         */
+        RenderNode record(RenderNode media, int width, int height, float mediaTop) {
+            // The display list can be discarded while the card is not drawn.
+            if (!outdated && this.mediaTop == mediaTop && node.hasDisplayList()
+                    && node.getWidth() == width && node.getHeight() == height) {
+                return node;
+            }
+
+            RenderEffect newEffect = getMirroredMediaEffect();
+            if (effect != newEffect) {
+                effect = newEffect;
+                node.setRenderEffect(newEffect);
+            }
+
+            node.setPosition(0, 0, width, height);
+            RecordingCanvas recording = node.beginRecording(width, height);
+            try {
+                recording.drawColor(cardColor);
+                drawMedia(recording, media, mediaTop, false);
+
+                final int mediaHeight = media.getHeight();
+                boolean mirrored = true;
+                for (float bottom = mediaTop; bottom > 0; bottom -= mediaHeight) {
+                    drawMedia(recording, media, bottom - mediaHeight, mirrored);
+                    mirrored = !mirrored;
+                }
+                mirrored = true;
+                for (float top = mediaTop + mediaHeight; top < height; top += mediaHeight) {
+                    drawMedia(recording, media, top, mirrored);
+                    mirrored = !mirrored;
+                }
+            } finally {
+                node.endRecording();
+            }
+
+            this.mediaTop = mediaTop;
+            outdated = false;
+            return node;
+        }
+
+        private void drawMedia(Canvas canvas, RenderNode media, float top, boolean mirrored) {
+            final int saveCount = canvas.save();
+            if (mirrored) {
+                canvas.translate(0, top + media.getHeight());
+                canvas.scale(1, -1);
+            } else {
+                canvas.translate(0, top);
+            }
+            canvas.drawRenderNode(media);
+            canvas.restoreToCount(saveCount);
+        }
+    }
+
+    private final PostCardStyle style;
+    private final PostCardButtons buttons;
+    /**
+     * Size of the area where the blurred media fades into the media.
+     */
+    private final int overlap;
+    private final float bottomSeam;
 
     @Nullable
     private RenderNode mediaNode;
     @Nullable
-    private RenderNode topBlurNode;
+    private MirroredMedia topMedia;
     @Nullable
-    private RenderNode bottomBlurNode;
-    private boolean mediaValid;
-    private int mediaW;
-    private int mediaH;
-    private boolean topDirty = true;
-    private boolean bottomDirty = true;
-    private int topBlurW;
-    private int topBlurH;
-    private float topBlurMediaTop;
-    private int topBlurCardArgb;
-    private boolean topBlurCardDark;
-    private boolean topBlurEffectSet;
-    private int bottomBlurW;
-    private int bottomBlurH;
-    private boolean bottomNodeValid;
-    private int bottomBlurCardArgb;
-    private boolean bottomBlurCardDark;
-    private boolean bottomBlurEffectSet;
+    private MirroredMedia bottomMedia;
 
-    private int cardArgb = Color.WHITE;
+    @ColorInt
+    private int cardColor = Color.WHITE;
     private boolean cardDark;
 
-    private final Paint solidPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint fadeTopPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint fullTopPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint legacyOverlayPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint bottomOverlayPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint textRampPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint fadeTextStripPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint fillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final GradientPaint titleGradient = new GradientPaint();
+    private final GradientPaint noBlurGradient = new GradientPaint();
+    private final GradientPaint textRampGradient = new GradientPaint();
+    private final GradientPaint bottomGradient = new GradientPaint();
+    private final GradientPaint topSeamMask = new GradientPaint();
+    private final GradientPaint bottomSeamMask = new GradientPaint();
 
-    @Nullable
-    private LinearGradient fadeTopShader;
-    private float cachedFadeTopH = -1f;
-    private int cachedFadeTopColor;
-
-    @Nullable
-    private LinearGradient fullTopShader;
-    private float cachedFullTopH = -1f;
-
-    @Nullable
-    private LinearGradient legacyOverlayShader;
-    private float cachedLegacyH = -1f;
-    private int cachedLegacyColor;
-
-    @Nullable
-    private LinearGradient bottomOverlayShader;
-    private float cachedBottomH = -1f;
-    private int cachedBottomColor;
-
-    @Nullable
-    private LinearGradient textRampShader;
-    private float cachedTextRampH = -1f;
-    private int cachedTextRampColor;
-
-    @Nullable
-    private LinearGradient fadeTextStripShader;
-    private float cachedFadeTextStripH = -1f;
-    private float cachedFadeTextStripFadeEnd = -1f;
-    private int cachedFadeTextStripColor;
-
-    static final class PillDraw {
-        @Nullable
-        RenderNode blurNode;
-        final Path clipPath = new Path();
-        final Paint tintPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        boolean effectApplied;
-        float cachedW = -1f;
-        float cachedH = -1f;
+    PostCardStyleDraw(PostCardStyle style, PostCardButtons buttons) {
+        this.style = style;
+        this.buttons = buttons;
+        final boolean match = style == PostCardStyle.MATCH;
+        overlap = Math.round((match ? 40 : 24) * DENSITY);
+        bottomSeam = (match ? 24 : 16) * DENSITY;
+        PorterDuffXfermode mask = new PorterDuffXfermode(PorterDuff.Mode.DST_IN);
+        topSeamMask.paint.setXfermode(mask);
+        bottomSeamMask.paint.setXfermode(mask);
     }
 
-    PostCardStyleDraw() {
-        solidPaint.setStyle(Paint.Style.FILL);
-        fadeTopPaint.setStyle(Paint.Style.FILL);
-        fullTopPaint.setStyle(Paint.Style.FILL);
-        legacyOverlayPaint.setStyle(Paint.Style.FILL);
-        bottomOverlayPaint.setStyle(Paint.Style.FILL);
-        textRampPaint.setStyle(Paint.Style.FILL);
-        fadeTextStripPaint.setStyle(Paint.Style.FILL);
-    }
-
-    void setCardColor(int argb, boolean dark) {
-        if (this.cardArgb != argb || this.cardDark != dark) {
-            this.cardArgb = argb;
-            this.cardDark = dark;
-            this.topDirty = true;
-            this.bottomDirty = true;
+    void setCardColor(@ColorInt int color) {
+        if (cardColor != color) {
+            cardColor = color;
+            cardDark = isDarkColor(color);
+            onMediaChanged();
         }
     }
 
@@ -182,705 +256,363 @@ final class PostCardStyleDraw {
         return cardDark;
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.S)
-    RecordingCanvas beginMediaRecording(int w, int h) {
+    private static boolean isDarkColor(@ColorInt int color) {
+        return LUMA_R * Color.red(color) + LUMA_G * Color.green(color)
+                + LUMA_B * Color.blue(color) <= DARK_LUMINANCE;
+    }
+
+    // region Media.
+
+    /**
+     * @return Node the media must be recorded into. Call {@link #onMediaChanged()} after recording.
+     */
+    @RequiresApi(Build.VERSION_CODES.S)
+    RenderNode getMediaNode() {
         if (mediaNode == null) {
             mediaNode = new RenderNode("morphe_post_media");
         }
-        mediaNode.setPosition(0, 0, w, h);
-        mediaW = w;
-        mediaH = h;
-        mediaValid = true;
-        topDirty = true;
-        bottomDirty = true;
-        return mediaNode.beginRecording(w, h);
+        return mediaNode;
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.S)
-    void endMediaRecording() {
-        if (mediaNode != null) {
-            mediaNode.endRecording();
-        }
+    void onMediaChanged() {
+        if (topMedia != null) topMedia.outdated = true;
+        if (bottomMedia != null) bottomMedia.outdated = true;
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.S)
-    void drawMediaAndOverlay(
-            Canvas real,
-            float w,
-            float h,
-            float mediaTop,
-            boolean stripBelow,
-            boolean hasText,
-            float stripW,
-            float stripH) {
-        if (mediaNode != null && mediaValid) {
-            real.drawRenderNode(mediaNode);
-        }
-        drawMediaOverlay(real, w, h, mediaTop, stripBelow, hasText, stripW, stripH);
+    @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.S)
+    private boolean canBlur(Canvas canvas) {
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && canvas.isHardwareAccelerated()
+                && mediaNode != null && mediaNode.hasDisplayList();
     }
 
-    void drawTitleBackground(Canvas canvas, float cardW, float mediaTop, float nodeWFloat, float nodeHFloat) {
-        if (cardW <= 0f || mediaTop <= 0f) {
+    /**
+     * The title is drawn before the media, so the media node can be empty or have an old size.
+     * This gives the node the new size, and the media is recorded into it later in the same frame.
+     */
+    @RequiresApi(Build.VERSION_CODES.S)
+    private void prepareMediaNode(int width, int height) {
+        if (width <= 0 || height <= 0) {
             return;
         }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && canvas.isHardwareAccelerated()) {
-            final int nodeW = (int) Math.ceil(nodeWFloat);
-            final int nodeH = (int) Math.ceil(nodeHFloat);
-            if (nodeW > 0 && nodeH > 0 && (mediaNode == null || !mediaValid || mediaW != nodeW || mediaH != nodeH)) {
-                // Create and size the node before the media section records into it later this frame.
-                if (mediaNode == null) {
-                    mediaNode = new RenderNode("morphe_post_media");
-                }
-                mediaNode.setPosition(0, 0, nodeW, nodeH);
-                mediaNode.beginRecording(nodeW, nodeH);
-                mediaNode.endRecording();
-                mediaW = nodeW;
-                mediaH = nodeH;
-                mediaValid = true;
-                topDirty = true;
-                bottomDirty = true;
-            }
-        }
-        final boolean canBlur = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-                && canvas.isHardwareAccelerated()
-                && mediaValid
-                && mediaNode != null
-                && mediaW > 0
-                && mediaH > 0;
-        if (!canBlur) {
-            solidPaint.setColor(PostCardStylePatch.STYLE == PostCardStyle.FULL
-                    ? FULL_LEGACY_COLOR
-                    : cardArgb);
-            canvas.drawRect(0f, 0f, cardW, mediaTop, solidPaint);
-            return;
-        }
-
-        ensureTopBlur(mediaTop);
-        if (topBlurNode != null) {
-            final int sc = canvas.save();
-            try {
-                canvas.clipRect(0f, 0f, cardW, mediaTop);
-                canvas.drawRenderNode(topBlurNode);
-            } finally {
-                canvas.restoreToCount(sc);
-            }
-        }
-
-        if (PostCardStylePatch.STYLE == PostCardStyle.FADE) {
-            ensureFadeTopShader(mediaTop);
-            canvas.drawRect(0f, 0f, cardW, mediaTop, fadeTopPaint);
-        } else if (PostCardStylePatch.STYLE == PostCardStyle.FULL) {
-            ensureFullTopShader(mediaTop);
-            canvas.drawRect(0f, 0f, cardW, mediaTop, fullTopPaint);
+        RenderNode node = getMediaNode();
+        if (!node.hasDisplayList() || node.getWidth() != width || node.getHeight() != height) {
+            node.setPosition(0, 0, width, height);
+            node.beginRecording(width, height);
+            node.endRecording();
+            onMediaChanged();
         }
     }
 
-    void drawMediaOverlay(
-            Canvas canvas,
-            float w,
-            float h,
-            float mediaTop,
-            boolean stripBelow,
-            boolean hasText,
-            float stripW,
-            float stripH) {
-        if (w <= 0f || h <= 0f) {
-            return;
+    /**
+     * @return Blurred media from the top of the card to a little below the top edge of the media.
+     */
+    @RequiresApi(Build.VERSION_CODES.S)
+    private RenderNode getTopMedia(float mediaTop) {
+        if (topMedia == null) {
+            topMedia = new MirroredMedia("morphe_post_top_blur");
         }
-        final boolean canBlur = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-                && canvas.isHardwareAccelerated()
-                && mediaValid
-                && mediaNode != null
-                && mediaW > 0
-                && mediaH > 0;
-        if (!canBlur) {
-            final float legH = Math.min(LEGACY_OVERLAP_PX, h);
-            final int baseColor = PostCardStylePatch.STYLE == PostCardStyle.FULL
-                    ? FULL_LEGACY_COLOR
-                    : cardArgb;
-            ensureLegacyShader(legH, baseColor);
-            canvas.drawRect(0f, 0f, w, legH, legacyOverlayPaint);
-            return;
-        }
-        if (mediaTop > 0f) {
-            ensureTopBlur(mediaTop);
-            final float overlap = Math.min(OVERLAP_PX, h);
-            if (topBlurNode != null && overlap > 0f) {
-                final int sc = canvas.saveLayer(0f, 0f, w, overlap, null);
-                try {
-                    canvas.save();
-                    canvas.translate(0f, -mediaTop);
-                    canvas.drawRenderNode(topBlurNode);
-                    canvas.restore();
-                    canvas.drawRect(0f, 0f, w, overlap, seamFadePaint());
-                } finally {
-                    canvas.restoreToCount(sc);
-                }
-            }
-
-            // Reuse the title shaders translated by -mediaTop so the seam is exact.
-            if (PostCardStylePatch.STYLE == PostCardStyle.FADE) {
-                ensureFadeTopShader(mediaTop);
-                final int sc = canvas.save();
-                try {
-                    canvas.translate(0f, -mediaTop);
-                    canvas.drawRect(0f, mediaTop, w, mediaTop + overlap, fadeTopPaint);
-                } finally {
-                    canvas.restoreToCount(sc);
-                }
-            } else if (PostCardStylePatch.STYLE == PostCardStyle.FULL) {
-                ensureFullTopShader(mediaTop);
-                final float fullOv = Math.min(FULL_OVERLAP_PX, h);
-                final int sc = canvas.save();
-                try {
-                    canvas.translate(0f, -mediaTop);
-                    canvas.drawRect(0f, mediaTop, w, mediaTop + fullOv, fullTopPaint);
-                } finally {
-                    canvas.restoreToCount(sc);
-                }
-            }
-        }
-
-        drawBottomSeam(canvas, w, h, stripBelow, stripW, stripH);
-        if (hasText) {
-            drawTextMediaRamp(canvas, w, h);
-        }
+        RenderNode media = getMediaNode();
+        return topMedia.record(media, media.getWidth(), (int) Math.ceil(mediaTop) + overlap, mediaTop);
     }
 
-    private void drawTextMediaRamp(Canvas canvas, float w, float h) {
-        final float rampH = Math.min(TEXT_RAMP_PX, h);
-        if (rampH <= 0f) {
-            return;
+    /**
+     * @return Blurred media from a little above the bottom edge of the media to the end of the
+     *         area below it.
+     */
+    @RequiresApi(Build.VERSION_CODES.S)
+    private RenderNode getBottomMedia(float areaWidth, float areaHeight) {
+        if (bottomMedia == null) {
+            bottomMedia = new MirroredMedia("morphe_post_bottom_blur");
         }
-        final int endColor;
-        if (PostCardStylePatch.STYLE == PostCardStyle.FULL) {
-            endColor = FULL_MID_COLOR;
-        } else if (PostCardStylePatch.STYLE == PostCardStyle.FADE) {
-            endColor = (FADE_TEXT_TOP_ALPHA << 24) | (cardArgb & 0x00FFFFFF);
-        } else {
-            return;
-        }
-        final int startColor = endColor & 0x00FFFFFF;
-        ensureTextRampShader(rampH, startColor, endColor);
-        final int sc = canvas.save();
-        try {
-            canvas.translate(0f, h - rampH);
-            canvas.drawRect(0f, 0f, w, rampH, textRampPaint);
-        } finally {
-            canvas.restoreToCount(sc);
-        }
+        RenderNode media = getMediaNode();
+        return bottomMedia.record(media, Math.max(media.getWidth(), (int) Math.ceil(areaWidth)),
+                (int) Math.ceil(areaHeight) + overlap, overlap - media.getHeight());
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.S)
-    private void drawBottomSeam(
-            Canvas canvas, float w, float h, boolean stripBelow, float stripW, float stripH) {
-        if (!stripBelow || stripW <= 0f || stripH <= 0f) {
-            return;
+    @RequiresApi(Build.VERSION_CODES.S)
+    private RenderEffect getMirroredMediaEffect() {
+        // Android 12.0 can keep showing the old blurred content until the node gets a new effect.
+        final boolean alwaysNew = Build.VERSION.SDK_INT == Build.VERSION_CODES.S;
+
+        if (style != PostCardStyle.MATCH) {
+            if (blurEffect == null || alwaysNew) {
+                blurEffect = RenderEffect.createBlurEffect(
+                        BLUR_RADIUS_PX, BLUR_RADIUS_PX, Shader.TileMode.CLAMP);
+            }
+            return blurEffect;
         }
-        final int overlap = Math.round(OVERLAP_PX);
-        ensureBottomBlur((int) Math.ceil(stripW), (int) Math.ceil(stripH), overlap);
-        if (bottomBlurNode == null || !bottomNodeValid) {
-            return;
+
+        if (matchEffect == null || matchEffectColor != cardColor || alwaysNew) {
+            matchEffectColor = cardColor;
+            matchEffect = RenderEffect.createChainEffect(
+                    RenderEffect.createBlurEffect(
+                            MATCH_BLUR_RADIUS_PX, MATCH_BLUR_RADIUS_PX, Shader.TileMode.CLAMP),
+                    RenderEffect.createColorFilterEffect(
+                            new ColorMatrixColorFilter(getMatchColors(cardColor, cardDark))));
         }
-        final float seam = Math.min(BOTTOM_SEAM_PX, Math.min(overlap, h));
-        if (seam <= 0f) {
-            return;
-        }
-        final float topY = h - seam;
-        final int sc = canvas.saveLayer(0f, topY, w, h, null);
-        try {
-            canvas.save();
-            canvas.translate(0f, h - overlap);
-            canvas.drawRenderNode(bottomBlurNode);
-            canvas.restore();
-            canvas.save();
-            canvas.translate(0f, h - BOTTOM_SEAM_PX);
-            canvas.drawRect(0f, 0f, w, BOTTOM_SEAM_PX, bottomSeamFadePaint());
-            canvas.restore();
-        } finally {
-            canvas.restoreToCount(sc);
-        }
+        return matchEffect;
     }
 
-    void drawBottomBackground(Canvas canvas, float w, float h, boolean hasText, float textH) {
-        if (w <= 0f || h <= 0f) {
-            return;
-        }
-        final boolean canBlur = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-                && canvas.isHardwareAccelerated()
-                && mediaValid
-                && mediaNode != null
-                && mediaW > 0
-                && mediaH > 0;
-        if (!canBlur) {
-            bottomNodeValid = false;
-            return;
-        }
-        final int actionsW = (int) Math.ceil(w);
-        final int actionsH = (int) Math.ceil(h);
-        final int overlap = Math.round(OVERLAP_PX);
-        ensureBottomBlur(actionsW, actionsH, overlap);
-        if (bottomBlurNode != null && bottomNodeValid) {
-            final int sc = canvas.save();
-            try {
-                canvas.clipRect(0f, 0f, w, h);
-                canvas.translate(0f, -overlap);
-                canvas.drawRenderNode(bottomBlurNode);
-            } finally {
-                canvas.restoreToCount(sc);
-            }
-        }
-
-        if (hasText) {
-            if (PostCardStylePatch.STYLE == PostCardStyle.FADE) {
-                final int topColor = (FADE_TEXT_TOP_ALPHA << 24) | (cardArgb & 0x00FFFFFF);
-                final float fadeEnd = textH > 0f ? textH : h;
-                ensureFadeTextStripShader(h, fadeEnd, topColor, cardArgb);
-                canvas.drawRect(0f, 0f, w, h, fadeTextStripPaint);
-            } else if (PostCardStylePatch.STYLE == PostCardStyle.FULL) {
-                solidPaint.setColor(FULL_MID_COLOR);
-                canvas.drawRect(0f, 0f, w, h, solidPaint);
-            }
-        } else if (PostCardStylePatch.STYLE == PostCardStyle.FADE) {
-            ensureBottomOverlayShader(h, cardArgb & 0x00FFFFFF, cardArgb);
-            canvas.drawRect(0f, 0f, w, h, bottomOverlayPaint);
-        } else if (PostCardStylePatch.STYLE == PostCardStyle.FULL) {
-            ensureBottomOverlayShader(h, 0x00000000, FULL_MID_COLOR);
-            canvas.drawRect(0f, 0f, w, h, bottomOverlayPaint);
-        }
-    }
-
-    void drawPillGlass(
-            Canvas canvas,
-            PillDraw pill,
-            float w,
-            float h,
-            boolean stripBelow,
-            float textHeight,
-            float srcX,
-            float srcY,
-            boolean hasSrc) {
-        if (w <= 0f || h <= 0f) {
-            return;
-        }
-        final float radius = h / 2f;
-        if (pill.cachedW != w || pill.cachedH != h) {
-            pill.clipPath.reset();
-            pill.clipPath.addRoundRect(0f, 0f, w, h, radius, radius, Path.Direction.CW);
-            pill.cachedW = w;
-            pill.cachedH = h;
-        }
-
-        final boolean canBlur = Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE
-                && canvas.isHardwareAccelerated()
-                && hasSrc
-                && (stripBelow
-                        ? (bottomNodeValid && bottomBlurNode != null)
-                        : (mediaValid && mediaNode != null));
-
-        final float sampleY = stripBelow ? srcY + textHeight + OVERLAP_PX : srcY;
-        final boolean shineDark;
-        final int tintColor;
-        boolean drawBlur = false;
-        int blurMargin = 0;
-
-        switch (PostCardStylePatch.BUTTONS) {
-            case CLEAR -> {
-                drawBlur = canBlur;
-                blurMargin = Math.round(PILL_BLUR_CLEAR_PX);
-                tintColor = PILL_TINT_CLEAR;
-                shineDark = true;
-            }
-            case COLOR -> {
-                if (canBlur) {
-                    drawBlur = true;
-                    blurMargin = Math.round(PILL_BLUR_COLOR_PX);
-                    tintColor = 0;
-                } else {
-                    tintColor = PILL_TINT_COLOR_FALLBACK;
-                }
-                shineDark = true;
-            }
-            default -> {
-                if (canBlur) {
-                    drawBlur = true;
-                    blurMargin = Math.round(PILL_BLUR_FROSTED_PX);
-                    tintColor = cardDark ? PILL_TINT_FROSTED_DARK : PILL_TINT_FROSTED_LIGHT;
-                } else {
-                    tintColor = cardDark ? PILL_TINT_FROSTED_FALLBACK_DARK : PILL_TINT_FROSTED_FALLBACK_LIGHT;
-                }
-                shineDark = cardDark;
-            }
-        }
-
-        final int sc = canvas.save();
-        try {
-            canvas.clipPath(pill.clipPath);
-            if (drawBlur && Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-                RenderNode source = stripBelow ? bottomBlurNode : mediaNode;
-                recordPillBlur(pill, source, w, h, blurMargin, srcX, sampleY);
-                if (pill.blurNode != null) {
-                    canvas.save();
-                    canvas.translate(-blurMargin, -blurMargin);
-                    canvas.drawRenderNode(pill.blurNode);
-                    canvas.restore();
-                }
-            }
-            if (tintColor != 0) {
-                pill.tintPaint.setColor(tintColor);
-                canvas.drawRect(0f, 0f, w, h, pill.tintPaint);
-            }
-        } finally {
-            canvas.restoreToCount(sc);
-        }
-
-        GlassNavigationBarShine.drawSurface(canvas, 0f, 0f, w, h, radius, shineDark, PILL_SHINE_PERCENT, 0);
-        GlassNavigationBarShine.drawRim(canvas, 0f, 0f, w, h, radius, shineDark, PILL_SHINE_PERCENT);
-    }
-
-    @RequiresApi(api = Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
-    private void recordPillBlur(
-            PillDraw pill,
-            RenderNode source,
-            float w,
-            float h,
-            int margin,
-            float srcX,
-            float srcY) {
-        final int nodeW = (int) Math.ceil(w) + 2 * margin;
-        final int nodeH = (int) Math.ceil(h) + 2 * margin;
-        if (nodeW <= 0 || nodeH <= 0) {
-            return;
-        }
-        if (pill.blurNode == null) {
-            pill.blurNode = new RenderNode("morphe_post_pill_blur");
-            pill.effectApplied = false;
-        }
-        pill.blurNode.setPosition(0, 0, nodeW, nodeH);
-        if (!pill.effectApplied) {
-            pill.blurNode.setRenderEffect(pillEffect());
-            pill.effectApplied = true;
-        }
-        RecordingCanvas rec = pill.blurNode.beginRecording(nodeW, nodeH);
-        try {
-            rec.drawColor(cardArgb);
-            rec.translate(-(srcX - margin), -(srcY - margin));
-            rec.drawRenderNode(source);
-        } finally {
-            pill.blurNode.endRecording();
-        }
-    }
-
-    @RequiresApi(api = Build.VERSION_CODES.S)
-    private void ensureTopBlur(float mediaTop) {
-        final int overlap = Math.round(OVERLAP_PX);
-        final int targetW = mediaW;
-        final int targetH = (int) Math.ceil(mediaTop) + overlap;
-        if (targetW <= 0 || targetH <= 0) {
-            return;
-        }
-        if (!topDirty && topBlurNode != null && topBlurW == targetW
-                && topBlurH == targetH && topBlurMediaTop == mediaTop) {
-            return;
-        }
-        if (topBlurNode == null) {
-            topBlurNode = new RenderNode("morphe_post_top_blur");
-            topBlurEffectSet = false;
-        }
-        if (!topBlurEffectSet
-                || (PostCardStylePatch.STYLE == PostCardStyle.MATCH
-                        && (topBlurCardArgb != cardArgb || topBlurCardDark != cardDark))) {
-            topBlurNode.setRenderEffect(continuationEffect(cardArgb, cardDark));
-            topBlurCardArgb = cardArgb;
-            topBlurCardDark = cardDark;
-            topBlurEffectSet = true;
-        }
-        topBlurNode.setPosition(0, 0, targetW, targetH);
-        RecordingCanvas rec = topBlurNode.beginRecording(targetW, targetH);
-        try {
-            rec.drawColor(cardArgb);
-            rec.save();
-            rec.clipRect(0f, 0f, targetW, mediaTop);
-            float edgeY = mediaTop;
-            boolean flipped = true;
-            while (edgeY > 0f) {
-                rec.save();
-                if (flipped) {
-                    rec.translate(0f, edgeY);
-                    rec.scale(1f, -1f);
-                } else {
-                    rec.translate(0f, edgeY - mediaH);
-                }
-                rec.drawRenderNode(mediaNode);
-                rec.restore();
-                edgeY -= mediaH;
-                flipped = !flipped;
-            }
-            rec.restore();
-
-            rec.save();
-            rec.clipRect(0f, mediaTop, targetW, targetH);
-            rec.translate(0f, mediaTop);
-            rec.drawRenderNode(mediaNode);
-            rec.restore();
-        } finally {
-            topBlurNode.endRecording();
-        }
-        topBlurW = targetW;
-        topBlurH = targetH;
-        topBlurMediaTop = mediaTop;
-        topDirty = false;
-    }
-
-    @RequiresApi(api = Build.VERSION_CODES.S)
-    private void ensureBottomBlur(int actionsW, int actionsH, int overlap) {
-        final int targetW = Math.max(mediaW, actionsW);
-        final int targetH = actionsH + overlap;
-        if (targetW <= 0 || targetH <= 0) {
-            return;
-        }
-        if (!bottomDirty && bottomBlurNode != null && bottomNodeValid
-                && bottomBlurW == targetW && bottomBlurH == targetH) {
-            return;
-        }
-        if (bottomBlurNode == null) {
-            bottomBlurNode = new RenderNode("morphe_post_bottom_blur");
-            bottomBlurEffectSet = false;
-        }
-        if (!bottomBlurEffectSet
-                || (PostCardStylePatch.STYLE == PostCardStyle.MATCH
-                        && (bottomBlurCardArgb != cardArgb || bottomBlurCardDark != cardDark))) {
-            bottomBlurNode.setRenderEffect(continuationEffect(cardArgb, cardDark));
-            bottomBlurCardArgb = cardArgb;
-            bottomBlurCardDark = cardDark;
-            bottomBlurEffectSet = true;
-        }
-        bottomBlurNode.setPosition(0, 0, targetW, targetH);
-        RecordingCanvas rec = bottomBlurNode.beginRecording(targetW, targetH);
-        try {
-            rec.drawColor(cardArgb);
-            rec.save();
-            rec.clipRect(0f, 0f, targetW, overlap);
-            rec.translate(0f, overlap - mediaH);
-            rec.drawRenderNode(mediaNode);
-            rec.restore();
-
-            rec.save();
-            rec.clipRect(0f, overlap, targetW, targetH);
-            float edgeY = overlap;
-            boolean flipped = true;
-            while (edgeY < targetH) {
-                rec.save();
-                if (flipped) {
-                    rec.translate(0f, edgeY + mediaH);
-                    rec.scale(1f, -1f);
-                } else {
-                    rec.translate(0f, edgeY);
-                }
-                rec.drawRenderNode(mediaNode);
-                rec.restore();
-                edgeY += mediaH;
-                flipped = !flipped;
-            }
-            rec.restore();
-        } finally {
-            bottomBlurNode.endRecording();
-        }
-        bottomBlurW = targetW;
-        bottomBlurH = targetH;
-        bottomNodeValid = true;
-        bottomDirty = false;
-    }
-
-    private static ColorMatrix matchMatrix(int card, boolean dark) {
-        final float k = dark ? MATCH_TINT_DARK : MATCH_TINT_LIGHT;
-        final float cr = (card >>> 16) & 0xFF;
-        final float cg = (card >>> 8) & 0xFF;
-        final float cb = card & 0xFF;
+    /**
+     * Replaces the brightness of the media with the card color, and keeps the difference of
+     * the media colors to it.
+     */
+    private static ColorMatrix getMatchColors(@ColorInt int color, boolean dark) {
+        final float tint = dark ? MATCH_TINT_DARK : MATCH_TINT_LIGHT;
+        final float r = tint * LUMA_R;
+        final float g = tint * LUMA_G;
+        final float b = tint * LUMA_B;
         return new ColorMatrix(new float[]{
-                k * (1f - LUMA_R), -k * LUMA_G, -k * LUMA_B, 0f, cr,
-                -k * LUMA_R, k * (1f - LUMA_G), -k * LUMA_B, 0f, cg,
-                -k * LUMA_R, -k * LUMA_G, k * (1f - LUMA_B), 0f, cb,
-                0f, 0f, 0f, 1f, 0f
+                tint - r, -g, -b, 0, Color.red(color),
+                -r, tint - g, -b, 0, Color.green(color),
+                -r, -g, tint - b, 0, Color.blue(color),
+                0, 0, 0, 1, 0
         });
     }
 
-    static int matchTint(int argb, int card, boolean dark) {
-        final float k = dark ? MATCH_TINT_DARK : MATCH_TINT_LIGHT;
-        final int r = (argb >>> 16) & 0xFF;
-        final int g = (argb >>> 8) & 0xFF;
-        final int b = argb & 0xFF;
-        final float luma = LUMA_R * r + LUMA_G * g + LUMA_B * b;
-        final int outR = clampByte(Math.round(((card >>> 16) & 0xFF) + k * (r - luma)));
-        final int outG = clampByte(Math.round(((card >>> 8) & 0xFF) + k * (g - luma)));
-        final int outB = clampByte(Math.round((card & 0xFF) + k * (b - luma)));
-        return 0xFF000000 | (outR << 16) | (outG << 8) | outB;
+    // endregion
+
+    // region Card.
+
+    /**
+     * Draws behind everything that is above the media.
+     *
+     * @param mediaTop Height of the area above the media.
+     */
+    void drawTitleBackground(Canvas canvas, float width, float mediaTop, float mediaWidth, float mediaHeight) {
+        if (width <= 0 || mediaTop <= 0) {
+            return;
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && canvas.isHardwareAccelerated()) {
+            prepareMediaNode((int) Math.ceil(mediaWidth), (int) Math.ceil(mediaHeight));
+        }
+        if (!canBlur(canvas)) {
+            fillPaint.setColor(getNoBlurColor());
+            canvas.drawRect(0, 0, width, mediaTop, fillPaint);
+            return;
+        }
+
+        final int saveCount = canvas.save();
+        canvas.clipRect(0, 0, width, mediaTop);
+        canvas.drawRenderNode(getTopMedia(mediaTop));
+        canvas.restoreToCount(saveCount);
+        drawTitleGradient(canvas, width, mediaTop, 0, mediaTop);
     }
 
-    private static int clampByte(int value) {
-        if (value < 0) {
-            return 0;
+    /**
+     * Draws a part of the gradient that starts behind the title and ends over the media.
+     */
+    private void drawTitleGradient(Canvas canvas, float width, float mediaTop, float top, float bottom) {
+        final Paint paint;
+        if (style == PostCardStyle.FADE) {
+            paint = titleGradient.set(Math.max(0, mediaTop - FADE_END_INSET_PX), cardColor,
+                    mediaTop + overlap, withAlpha(cardColor, 0));
+        } else if (style == PostCardStyle.FULL) {
+            paint = titleGradient.set(0, FULL_TOP_COLOR,
+                    Math.max(0, mediaTop - FULL_MID_INSET_PX), FULL_MID_COLOR,
+                    mediaTop + FULL_OVERLAP_PX, Color.TRANSPARENT);
+        } else {
+            return;
         }
-        return Math.min(value, 255);
+        canvas.drawRect(0, top, width, bottom, paint);
     }
 
-    private void ensureFadeTopShader(float mediaTop) {
-        if (fadeTopShader == null || cachedFadeTopH != mediaTop || cachedFadeTopColor != cardArgb) {
-            final float startY = Math.max(0f, mediaTop - FADE_END_INSET_PX);
-            final float endY = mediaTop + OVERLAP_PX;
-            fadeTopShader = new LinearGradient(
-                    0f, startY, 0f, endY, cardArgb, cardArgb & 0x00FFFFFF, Shader.TileMode.CLAMP);
-            fadeTopPaint.setShader(fadeTopShader);
-            cachedFadeTopH = mediaTop;
-            cachedFadeTopColor = cardArgb;
+    /**
+     * Draws over the edges of the media, to blend it into the areas above and below it.
+     *
+     * @param mediaTop     Height of the area above the media.
+     * @param hasText      If text is between the media and the buttons.
+     * @param bottomWidth  Width of the area below the media, or 0 if there is none.
+     * @param bottomHeight Height of the area below the media, or 0 if there is none.
+     */
+    void drawMediaOverlay(Canvas canvas, float width, float height, float mediaTop,
+                          boolean hasText, float bottomWidth, float bottomHeight) {
+        if (width <= 0 || height <= 0) {
+            return;
         }
-    }
-
-    private void ensureFullTopShader(float mediaTop) {
-        if (fullTopShader == null || cachedFullTopH != mediaTop) {
-            final float endY = mediaTop + FULL_OVERLAP_PX;
-            final float midY = Math.max(0f, mediaTop - FULL_MID_INSET_PX);
-            FULL_POSITIONS[0] = 0f;
-            FULL_POSITIONS[1] = endY > 0f ? midY / endY : 0f;
-            FULL_POSITIONS[2] = 1f;
-            fullTopShader = new LinearGradient(
-                    0f, 0f, 0f, endY,
-                    new int[]{FULL_TOP_COLOR, FULL_MID_COLOR, 0x00000000},
-                    FULL_POSITIONS,
-                    Shader.TileMode.CLAMP);
-            fullTopPaint.setShader(fullTopShader);
-            cachedFullTopH = mediaTop;
+        if (!canBlur(canvas)) {
+            final int color = getNoBlurColor();
+            final float fadeHeight = Math.min(NO_BLUR_OVERLAP_PX, height);
+            canvas.drawRect(0, 0, width, fadeHeight,
+                    noBlurGradient.set(0, color, fadeHeight, withAlpha(color, 0)));
+            return;
         }
-    }
 
-    private void ensureLegacyShader(float h, int baseColor) {
-        if (legacyOverlayShader == null || cachedLegacyH != h || cachedLegacyColor != baseColor) {
-            legacyOverlayShader = new LinearGradient(
-                    0f, 0f, 0f, h, baseColor, baseColor & 0x00FFFFFF, Shader.TileMode.CLAMP);
-            legacyOverlayPaint.setShader(legacyOverlayShader);
-            cachedLegacyH = h;
-            cachedLegacyColor = baseColor;
+        if (mediaTop > 0) {
+            final float seam = Math.min(overlap, height);
+            final int layer = canvas.saveLayer(0, 0, width, seam, null);
+            canvas.translate(0, -mediaTop);
+            canvas.drawRenderNode(getTopMedia(mediaTop));
+            canvas.translate(0, mediaTop);
+            canvas.drawRect(0, 0, width, seam,
+                    topSeamMask.set(0, Color.BLACK, overlap, Color.TRANSPARENT));
+            canvas.restoreToCount(layer);
+
+            final float gradientHeight = style == PostCardStyle.FULL ? FULL_OVERLAP_PX : overlap;
+            final int saveCount = canvas.save();
+            canvas.translate(0, -mediaTop);
+            drawTitleGradient(canvas, width, mediaTop, mediaTop, mediaTop + Math.min(gradientHeight, height));
+            canvas.restoreToCount(saveCount);
         }
-    }
 
-    private void ensureBottomOverlayShader(float h, int topColor, int bottomColor) {
-        final int key = topColor ^ (bottomColor * 31);
-        if (bottomOverlayShader == null || cachedBottomH != h || cachedBottomColor != key) {
-            bottomOverlayShader = new LinearGradient(
-                    0f, 0f, 0f, h, topColor, bottomColor, Shader.TileMode.CLAMP);
-            bottomOverlayPaint.setShader(bottomOverlayShader);
-            cachedBottomH = h;
-            cachedBottomColor = key;
+        if (bottomWidth > 0 && bottomHeight > 0) {
+            final float seamTop = height - Math.min(bottomSeam, height);
+            final int layer = canvas.saveLayer(0, seamTop, width, height, null);
+            canvas.translate(0, height - overlap);
+            canvas.drawRenderNode(getBottomMedia(bottomWidth, bottomHeight));
+            canvas.translate(0, overlap - height);
+            canvas.drawRect(0, seamTop, width, height,
+                    bottomSeamMask.set(height - bottomSeam, Color.TRANSPARENT, height, Color.BLACK));
+            canvas.restoreToCount(layer);
         }
-    }
 
-    private void ensureTextRampShader(float h, int startColor, int endColor) {
-        final int key = startColor ^ (endColor * 31);
-        if (textRampShader == null || cachedTextRampH != h || cachedTextRampColor != key) {
-            textRampShader = new LinearGradient(
-                    0f, 0f, 0f, h, startColor, endColor, Shader.TileMode.CLAMP);
-            textRampPaint.setShader(textRampShader);
-            cachedTextRampH = h;
-            cachedTextRampColor = key;
-        }
-    }
-
-    private void ensureFadeTextStripShader(float h, float fadeEnd, int topColor, int bottomColor) {
-        final int key = topColor ^ (bottomColor * 31);
-        if (fadeTextStripShader == null || cachedFadeTextStripH != h
-                || cachedFadeTextStripFadeEnd != fadeEnd || cachedFadeTextStripColor != key) {
-            fadeTextStripShader = new LinearGradient(
-                    0f, 0f, 0f, fadeEnd, topColor, bottomColor, Shader.TileMode.CLAMP);
-            fadeTextStripPaint.setShader(fadeTextStripShader);
-            cachedFadeTextStripH = h;
-            cachedFadeTextStripFadeEnd = fadeEnd;
-            cachedFadeTextStripColor = key;
+        if (hasText && style != PostCardStyle.MATCH) {
+            final int color = style == PostCardStyle.FULL
+                    ? FULL_MID_COLOR
+                    : withAlpha(cardColor, FADE_TEXT_TOP_ALPHA);
+            final float rampTop = height - Math.min(TEXT_RAMP_PX, height);
+            canvas.drawRect(0, rampTop, width, height,
+                    textRampGradient.set(rampTop, withAlpha(color, 0), height, color));
         }
     }
 
-    private static Paint seamFadePaint() {
-        Paint paint = sharedSeamFadePaint;
-        if (paint == null) {
-            paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-            paint.setShader(new LinearGradient(
-                    0f, 0f, 0f, OVERLAP_PX, Color.BLACK, 0x00000000, Shader.TileMode.CLAMP));
-            paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
-            sharedSeamFadePaint = paint;
+    /**
+     * Draws behind everything that is below the media.
+     *
+     * @param textHeight Height of the text between the media and the buttons, or 0 if there is none.
+     */
+    void drawBottomBackground(Canvas canvas, float width, float height, boolean hasText, float textHeight) {
+        if (width <= 0 || height <= 0 || !canBlur(canvas)) {
+            return;
         }
-        return paint;
+
+        final int saveCount = canvas.save();
+        canvas.clipRect(0, 0, width, height);
+        canvas.translate(0, -overlap);
+        canvas.drawRenderNode(getBottomMedia(width, height));
+        canvas.restoreToCount(saveCount);
+
+        final Paint paint;
+        if (style == PostCardStyle.FADE) {
+            paint = bottomGradient.set(0, withAlpha(cardColor, hasText ? FADE_TEXT_TOP_ALPHA : 0),
+                    textHeight > 0 ? textHeight : height, cardColor);
+        } else if (style == PostCardStyle.FULL) {
+            paint = bottomGradient.set(0, hasText ? FULL_MID_COLOR : Color.TRANSPARENT,
+                    height, FULL_MID_COLOR);
+        } else {
+            return;
+        }
+        canvas.drawRect(0, 0, width, height, paint);
     }
 
-    private static Paint bottomSeamFadePaint() {
-        Paint paint = sharedBottomSeamFadePaint;
-        if (paint == null) {
-            paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-            paint.setShader(new LinearGradient(
-                    0f, 0f, 0f, BOTTOM_SEAM_PX, 0x00000000, Color.BLACK, Shader.TileMode.CLAMP));
-            paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
-            sharedBottomSeamFadePaint = paint;
-        }
-        return paint;
+    @ColorInt
+    private int getNoBlurColor() {
+        return style == PostCardStyle.FULL ? FULL_NO_BLUR_COLOR : cardColor;
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.S)
-    private static RenderEffect continuationEffect(int cardArgb, boolean cardDark) {
-        if (PostCardStylePatch.STYLE == PostCardStyle.MATCH) {
-            if (sharedMatchEffect == null
-                    || sharedMatchCardArgb != cardArgb
-                    || sharedMatchCardDark != cardDark) {
-                sharedMatchEffect = RenderEffect.createChainEffect(
-                        RenderEffect.createBlurEffect(
-                                BLUR_MATCH_PX, BLUR_MATCH_PX, Shader.TileMode.CLAMP),
-                        RenderEffect.createColorFilterEffect(
-                                new ColorMatrixColorFilter(matchMatrix(cardArgb, cardDark))));
-                sharedMatchCardArgb = cardArgb;
-                sharedMatchCardDark = cardDark;
-            }
-            return sharedMatchEffect;
-        }
-        RenderEffect effect = sharedContinuationEffect;
-        if (effect == null) {
-            effect = RenderEffect.createBlurEffect(
-                    BLUR_FADE_FULL_PX, BLUR_FADE_FULL_PX, Shader.TileMode.CLAMP);
-            sharedContinuationEffect = effect;
-        }
-        return effect;
-    }
+    // endregion
 
-    @RequiresApi(api = Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
-    private static RenderEffect pillEffect() {
-        RenderEffect effect = sharedPillEffect;
-        if (effect != null) {
-            return effect;
+    // region Buttons.
+
+    /**
+     * Draws the glass behind a button.
+     *
+     * @param belowMedia  If the button is in the area below the media, and not over the media.
+     * @param hasPosition If the position is known. Without it the glass is not blurred.
+     * @param x           Position of the button in the media, or in the area below the media.
+     */
+    void drawPill(Canvas canvas, Pill pill, float width, float height,
+                  boolean belowMedia, boolean hasPosition, float x, float y) {
+        if (width <= 0 || height <= 0) {
+            return;
         }
-        switch (PostCardStylePatch.BUTTONS) {
-            case CLEAR -> effect = RenderEffect.createBlurEffect(
-                    PILL_BLUR_CLEAR_PX, PILL_BLUR_CLEAR_PX, Shader.TileMode.CLAMP);
-            case COLOR -> {
-                ColorMatrix cm = new ColorMatrix();
-                cm.setSaturation(1.8f);
-                final float s = 0.55f;
-                cm.postConcat(new ColorMatrix(new float[]{
-                        s, 0f, 0f, 0f, 0f,
-                        0f, s, 0f, 0f, 0f,
-                        0f, 0f, s, 0f, 0f,
-                        0f, 0f, 0f, 1f, 0f
-                }));
-                effect = RenderEffect.createChainEffect(
-                        RenderEffect.createBlurEffect(
-                                PILL_BLUR_COLOR_PX, PILL_BLUR_COLOR_PX, Shader.TileMode.CLAMP),
-                        RenderEffect.createColorFilterEffect(new ColorMatrixColorFilter(cm)));
-            }
-            default -> {
-                ColorMatrix cm = new ColorMatrix();
-                cm.setSaturation(1.4f);
-                effect = RenderEffect.createChainEffect(
-                        RenderEffect.createBlurEffect(
-                                PILL_BLUR_FROSTED_PX, PILL_BLUR_FROSTED_PX, Shader.TileMode.CLAMP),
-                        RenderEffect.createColorFilterEffect(new ColorMatrixColorFilter(cm)));
+
+        RenderNode source = null;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE && hasPosition && canBlur(canvas)) {
+            if (!belowMedia) {
+                source = mediaNode;
+            } else if (bottomMedia != null && bottomMedia.node.hasDisplayList()) {
+                source = bottomMedia.node;
+                y += overlap;
             }
         }
-        sharedPillEffect = effect;
-        return effect;
+        final boolean blur = source != null;
+        final boolean dark = buttons != PostCardButtons.FROSTED || cardDark;
+        final int tint = switch (buttons) {
+            case CLEAR -> PILL_TINT_CLEAR;
+            case COLOR -> blur ? Color.TRANSPARENT : PILL_TINT_COLOR_NO_BLUR;
+            case FROSTED -> dark
+                    ? (blur ? PILL_TINT_FROSTED_DARK : PILL_TINT_FROSTED_NO_BLUR_DARK)
+                    : (blur ? PILL_TINT_FROSTED_LIGHT : PILL_TINT_FROSTED_NO_BLUR_LIGHT);
+        };
+
+        final float radius = height / 2;
+        PILL_PATH.rewind();
+        PILL_PATH.addRoundRect(0, 0, width, height, radius, radius, Path.Direction.CW);
+
+        final int saveCount = canvas.save();
+        canvas.clipPath(PILL_PATH);
+        if (blur) {
+            drawPillBlur(canvas, pill, source, width, height, x, y);
+        }
+        if (tint != Color.TRANSPARENT) {
+            fillPaint.setColor(tint);
+            canvas.drawRect(0, 0, width, height, fillPaint);
+        }
+        canvas.restoreToCount(saveCount);
+
+        GlassNavigationBarShine.drawSurface(canvas, 0, 0, width, height, radius, dark, PILL_SHINE_PERCENT, 0);
+        GlassNavigationBarShine.drawRim(canvas, 0, 0, width, height, radius, dark, PILL_SHINE_PERCENT);
     }
+
+    @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+    private void drawPillBlur(Canvas canvas, Pill pill, RenderNode source,
+                              float width, float height, float x, float y) {
+        if (pill.blurNode == null) {
+            if (pillEffect == null || pillEffectButtons != buttons) {
+                pillEffectButtons = buttons;
+                pillEffect = createPillEffect(buttons);
+            }
+            pill.blurNode = new RenderNode("morphe_post_pill_blur");
+            pill.blurNode.setRenderEffect(pillEffect);
+        }
+
+        final int margin = Math.round(getPillBlurRadius(buttons));
+        RenderNodeUtils.recordArea(pill.blurNode, source, x - margin, y - margin,
+                (int) Math.ceil(width) + 2 * margin, (int) Math.ceil(height) + 2 * margin, cardColor);
+        canvas.translate(-margin, -margin);
+        canvas.drawRenderNode(pill.blurNode);
+        canvas.translate(margin, margin);
+    }
+
+    private static float getPillBlurRadius(PostCardButtons buttons) {
+        return DENSITY * switch (buttons) {
+            case FROSTED -> 16;
+            case CLEAR -> 3;
+            case COLOR -> 40;
+        };
+    }
+
+    @RequiresApi(Build.VERSION_CODES.S)
+    private static RenderEffect createPillEffect(PostCardButtons buttons) {
+        final float blurRadius = getPillBlurRadius(buttons);
+        RenderEffect blur = RenderEffect.createBlurEffect(blurRadius, blurRadius, Shader.TileMode.CLAMP);
+        if (buttons == PostCardButtons.CLEAR) {
+            return blur;
+        }
+
+        ColorMatrix colors = new ColorMatrix();
+        if (buttons == PostCardButtons.COLOR) {
+            colors.setSaturation(1.8f);
+            ColorMatrix darker = new ColorMatrix();
+            darker.setScale(0.55f, 0.55f, 0.55f, 1);
+            colors.postConcat(darker);
+        } else {
+            colors.setSaturation(1.4f);
+        }
+        return RenderEffect.createChainEffect(blur,
+                RenderEffect.createColorFilterEffect(new ColorMatrixColorFilter(colors)));
+    }
+
+    // endregion
 }

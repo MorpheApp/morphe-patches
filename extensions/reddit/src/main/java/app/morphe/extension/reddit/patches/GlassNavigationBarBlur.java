@@ -10,13 +10,14 @@ package app.morphe.extension.reddit.patches;
 import static app.morphe.extension.reddit.utils.ComposeUtils.getDensity;
 import static app.morphe.extension.reddit.utils.ComposeUtils.unpackFirst;
 import static app.morphe.extension.reddit.utils.ComposeUtils.unpackSecond;
+import static app.morphe.extension.reddit.utils.RenderNodeUtils.drawContentInto;
+import static app.morphe.extension.reddit.utils.RenderNodeUtils.recordArea;
 
 import android.graphics.Canvas;
 import android.graphics.ColorMatrix;
 import android.graphics.ColorMatrixColorFilter;
 import android.graphics.Matrix;
 import android.graphics.Path;
-import android.graphics.RecordingCanvas;
 import android.graphics.RenderEffect;
 import android.graphics.RenderNode;
 import android.graphics.Shader;
@@ -28,7 +29,6 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
 import app.morphe.extension.reddit.settings.Settings;
-import app.morphe.extension.reddit.utils.ComposeUtils.ComposeCanvas;
 import app.morphe.extension.reddit.utils.ComposeUtils.ContentDrawScope;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import kotlin.jvm.functions.Function1;
@@ -410,37 +410,6 @@ final class GlassNavigationBarBlur {
     }
 
     /**
-     * Draws the content of a scope into a render node, and the render node into the canvas.
-     *
-     * @return If the content was recorded.
-     */
-    private static boolean drawContentInto(ContentDrawScope scope, RenderNode node) {
-        ComposeCanvas composeCanvas = scope.patch_getCanvas();
-        Canvas canvas = composeCanvas.patch_getNativeCanvas();
-        final long size = scope.patch_getSize();
-        final int width = (int) Math.ceil(unpackFirst(size));
-        final int height = (int) Math.ceil(unpackSecond(size));
-
-        if (!canvas.isHardwareAccelerated() || width <= 0 || height <= 0) {
-            scope.patch_drawContent();
-            return false;
-        }
-
-        node.setPosition(0, 0, width, height);
-        RecordingCanvas recording = node.beginRecording(width, height);
-        composeCanvas.patch_setNativeCanvas(recording);
-        try {
-            scope.patch_drawContent();
-        } finally {
-            composeCanvas.patch_setNativeCanvas(canvas);
-            node.endRecording();
-        }
-
-        canvas.drawRenderNode(node);
-        return true;
-    }
-
-    /**
      * Records the areas of the page that are behind the capsule and the search button.
      */
     private static void recordBackdrop() {
@@ -472,19 +441,6 @@ final class GlassNavigationBarBlur {
         // Android 12.0 can keep showing the old blurred content until the node gets a new effect.
         if (Build.VERSION.SDK_INT == Build.VERSION_CODES.S) {
             target.setRenderEffect(createRenderEffect(effectDark));
-        }
-    }
-
-    static void recordArea(RenderNode target, RenderNode source, int left, int top,
-                           int width, int height, @ColorInt int color) {
-        target.setPosition(0, 0, width, height);
-        RecordingCanvas recording = target.beginRecording(width, height);
-        try {
-            recording.drawColor(color);
-            recording.translate(-left, -top);
-            recording.drawRenderNode(source);
-        } finally {
-            target.endRecording();
         }
     }
 }

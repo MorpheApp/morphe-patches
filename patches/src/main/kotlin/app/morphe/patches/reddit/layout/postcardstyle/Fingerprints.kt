@@ -17,7 +17,6 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.string
 import app.morphe.patches.reddit.layout.flair.FeedPostSectionToStringFingerprint
-import app.morphe.patches.reddit.layout.fullwidth.YouTubeVideoSectionToStringFingerprint
 import app.morphe.patches.reddit.layout.navigation.COMPOSABLE_LAMBDA_TYPE
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -88,46 +87,6 @@ internal object FeedPostSectionUnitFingerprint : Fingerprint(
     )
 )
 
-/**
- * YouTube video section composable in a feed post. Matched in finalize so it also works
- * after Full width feed media replaces the rounding calls.
- */
-internal object YoutubeVideoSectionFingerprint : Fingerprint(
-    classFingerprint = YouTubeVideoSectionToStringFingerprint,
-    returnType = "V",
-    filters = listOf(
-        // [0] 16dp side padding
-        literal(16.0f),
-        // [1] horizontal padding call (widened for Full width feed media's inserted hook)
-        methodCall(
-            parameters = listOf("L", "F", "F", "I"),
-            returnType = "L",
-            location = MatchAfterWithin(6)
-        ),
-        // [2] first rounding call (or FullWidthFeedMediaPatch.applyMediaShape)
-        methodCall(
-            opcode = Opcode.INVOKE_STATIC,
-            parameters = listOf("L"),
-            returnType = "L",
-            location = MatchAfterWithin(4)
-        ),
-        // [3] move-result-object after first rounding call
-        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
-        // [4] 32dp total horizontal inset used for width and height
-        literal(32.0f),
-        // [5] second rounding call (or FullWidthFeedMediaPatch.applyMediaShape)
-        methodCall(
-            opcode = Opcode.INVOKE_STATIC,
-            parameters = listOf("L"),
-            returnType = "L"
-        ),
-        // [6] move-result-object after second rounding call
-        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
-        // [7] "post_youtube_play_icon"
-        string("post_youtube_play_icon", location = MatchAfterWithin(5))
-    )
-)
-
 private object FbpHorizontalPagerClassFingerprint : Fingerprint(
     definingClass = "Lcom/reddit/fullbleedplayer/ui/composables/",
     filters = listOf(
@@ -168,21 +127,9 @@ internal object DarkThemeWrapperFingerprint : Fingerprint(
     )
 )
 
-internal object KotlinUnitClassFingerprint : Fingerprint(
-    definingClass = "Lkotlin/Unit;",
-    name = "<clinit>",
-    filters = listOf(
-        fieldAccess(
-            opcode = Opcode.SPUT_OBJECT,
-            definingClass = "this",
-            type = "Lkotlin/Unit;"
-        )
-    )
-)
-
-internal object DarkColorsFingerprint : Fingerprint(
+internal object GetDarkColorsFingerprint : Fingerprint(
     definingClass = EXTENSION_CLASS,
-    name = "darkColors",
+    name = "getDarkColors",
     returnType = "Ljava/lang/Object;",
     parameters = listOf("Ljava/lang/Object;")
 )
@@ -208,18 +155,4 @@ internal object NewComposableLambdaFingerprint : Fingerprint(
     name = "newComposableLambda",
     returnType = "Ljava/lang/Object;",
     parameters = listOf("I", "Z", "Ljava/lang/Object;")
-)
-
-internal object KotlinUnitFingerprint : Fingerprint(
-    definingClass = EXTENSION_CLASS,
-    name = "kotlinUnit",
-    returnType = "Ljava/lang/Object;",
-    parameters = listOf()
-)
-
-internal object RoundMediaFingerprint : Fingerprint(
-    definingClass = EXTENSION_CLASS,
-    name = "roundMedia",
-    returnType = "Ljava/lang/Object;",
-    parameters = listOf("Ljava/lang/Object;")
 )

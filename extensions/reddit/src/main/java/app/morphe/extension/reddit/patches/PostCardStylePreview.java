@@ -13,11 +13,15 @@ import android.graphics.Color;
 import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.Path;
+import android.graphics.RecordingCanvas;
 import android.graphics.RectF;
+import android.graphics.RenderNode;
 import android.graphics.Shader;
+import android.os.Build;
 import android.view.View;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.RequiresApi;
 
 import app.morphe.extension.reddit.patches.PostCardStylePatch.PostCardButtons;
 import app.morphe.extension.reddit.patches.PostCardStylePatch.PostCardStyle;
@@ -27,6 +31,7 @@ import app.morphe.extension.shared.Utils;
 
 /**
  * Live preview of a single feed post card for the Post card style settings.
+ * The style is drawn with the same code as in the feed.
  */
 public final class PostCardStylePreview extends View {
 
@@ -35,11 +40,8 @@ public final class PostCardStylePreview extends View {
     private static final float HEADER_PAD_DP = 14f;
     private static final float AVATAR_RADIUS_DP = 12f;
     private static final float IMAGE_CORNER_DP = 12f;
-    private static final float OVERLAP_DP = 24f;
-    private static final float MATCH_OVERLAP_DP = 40f;
-    private static final float FADE_INSET_DP = 28f;
-    private static final float FULL_MID_INSET_DP = 12f;
-    private static final float FULL_OVERLAP_DP = 48f;
+    private static final float MEDIA_TOP_DP = 78f;
+    private static final int PILL_COUNT = 4;
 
     private static final int CARD_LIGHT = Color.WHITE;
     private static final int CARD_DARK = 0xFF14181E;
@@ -62,29 +64,15 @@ public final class PostCardStylePreview extends View {
     private static final int WATER_BOTTOM_COLOR = 0xFF23405A;
     private static final int WATER_GLINT_COLOR = 0x44FFF0D4;
 
-    private static final int FULL_TOP_COLOR = 0xC7000000;
-    private static final int FULL_MID_COLOR = 0xA8000000;
-
-    private static final int PILL_FROSTED_LIGHT = 0x8FFAFBFE;
-    private static final int PILL_FROSTED_DARK = 0x8016191E;
-    private static final int PILL_CLEAR = 0x420C1622;
-    private static final int PILL_COLOR = 0xB0234A70;
-
     private static final int[] SKY_COLORS = {SKY_TOP_COLOR, SKY_MID_COLOR, SKY_HORIZON_COLOR};
     private static final float[] SKY_POSITIONS = {0f, 0.58f, 1f};
-    private static final int[] FULL_COLORS = {FULL_TOP_COLOR, FULL_MID_COLOR, 0x00000000};
 
     private final float density = ComposeUtils.getDensity();
-    private final float[] fullPositions = new float[3];
 
     private final Paint fillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint borderPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint skyPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint waterPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint overlayPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint pillFillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint pillRimPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint pillTopLinePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint iconPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
     private final Path cardClipPath = new Path();
@@ -97,20 +85,20 @@ public final class PostCardStylePreview extends View {
     private final RectF pillRect = new RectF();
     private final RectF rimRect = new RectF();
 
-    private PostCardStyle style = PostCardStyle.REDDIT;
-    private PostCardButtons buttons = PostCardButtons.FROSTED;
+    private final PostCardStyleDraw.Pill[] pills = new PostCardStyleDraw.Pill[PILL_COUNT];
+    private PostCardStyle style;
+    private PostCardButtons buttons;
+    private PostCardStyleDraw draw;
     private boolean darkMode;
     private float horizonY;
     private float sunX;
     private float sunY;
     private float sunRadius;
     private float sunHaloRadius;
-    private float overlayEndY;
 
     private float cachedW = -1f;
     private float cachedH = -1f;
     private PostCardStyle cachedStyle;
-    private int cachedBackground;
 
     public PostCardStylePreview(Context context) {
         super(context);
@@ -119,11 +107,6 @@ public final class PostCardStylePreview extends View {
         borderPaint.setStrokeWidth(density);
         skyPaint.setStyle(Paint.Style.FILL);
         waterPaint.setStyle(Paint.Style.FILL);
-        overlayPaint.setStyle(Paint.Style.FILL);
-        pillFillPaint.setStyle(Paint.Style.FILL);
-        pillRimPaint.setStyle(Paint.Style.STROKE);
-        pillTopLinePaint.setStyle(Paint.Style.STROKE);
-        pillTopLinePaint.setStrokeCap(Paint.Cap.ROUND);
         iconPaint.setStyle(Paint.Style.STROKE);
         iconPaint.setStrokeCap(Paint.Cap.ROUND);
         iconPaint.setStrokeJoin(Paint.Join.ROUND);
@@ -132,9 +115,18 @@ public final class PostCardStylePreview extends View {
     }
 
     public void refresh() {
-        style = Settings.POST_CARD_STYLE.get();
-        buttons = Settings.POST_CARD_BUTTONS.get();
+        PostCardStyle newStyle = Settings.POST_CARD_STYLE.get();
+        PostCardButtons newButtons = Settings.POST_CARD_BUTTONS.get();
+        if (style != newStyle || buttons != newButtons) {
+            style = newStyle;
+            buttons = newButtons;
+            draw = new PostCardStyleDraw(style, buttons);
+            for (int i = 0; i < PILL_COUNT; i++) {
+                pills[i] = new PostCardStyleDraw.Pill();
+            }
+        }
         darkMode = Utils.isDarkModeEnabled();
+        draw.setCardColor(darkMode ? CARD_DARK : CARD_LIGHT);
         invalidate();
     }
 
@@ -162,22 +154,20 @@ public final class PostCardStylePreview extends View {
 
         final float pad = HEADER_PAD_DP * density;
         final float cardCorner = CARD_CORNER_DP * density;
-        final float mediaTop = 78f * density;
+        final float mediaTop = MEDIA_TOP_DP * density;
         final float imageSide = styled ? 0f : pad;
         final float imageBottom = styled ? h : h - 46f * density;
 
         cardRect.set(0f, 0f, w, h);
         imageRect.set(imageSide, mediaTop, w - imageSide, imageBottom);
 
-        if (cachedW != w || cachedH != h || cachedStyle != style || cachedBackground != background) {
+        if (cachedW != w || cachedH != h || cachedStyle != style) {
             cardClipPath.rewind();
             cardClipPath.addRoundRect(cardRect, cardCorner, cardCorner, Path.Direction.CW);
             updateSceneGeometry(imageRect, !styled);
-            updateOverlayShader(background, 0f, mediaTop);
             cachedW = w;
             cachedH = h;
             cachedStyle = style;
-            cachedBackground = background;
         }
 
         final int saveCount = canvas.save();
@@ -187,21 +177,9 @@ public final class PostCardStylePreview extends View {
         canvas.drawRect(cardRect, fillPaint);
 
         if (styled) {
-            fillPaint.setColor(SKY_TOP_COLOR);
-            canvas.drawRect(0f, 0f, w, mediaTop, fillPaint);
-        }
-
-        drawImage(canvas);
-
-        if (styled) {
-            if (style == PostCardStyle.MATCH) {
-                fillPaint.setColor(PostCardStyleDraw.matchTint(
-                        SKY_TOP_COLOR, background, PostCardStylePatch.isDarkColor(background)));
-                canvas.drawRect(0f, 0f, w, mediaTop, fillPaint);
-                canvas.drawRect(0f, mediaTop, w, Math.min(overlayEndY, imageRect.bottom), overlayPaint);
-            } else {
-                canvas.drawRect(0f, 0f, w, Math.min(overlayEndY, imageRect.bottom), overlayPaint);
-            }
+            drawStyledImage(canvas, w, mediaTop);
+        } else {
+            drawImage(canvas);
         }
 
         drawHeaderAndTitle(canvas, w, pad, headerColor, titleColor);
@@ -261,33 +239,36 @@ public final class PostCardStylePreview extends View {
 
         float x = pad;
         pillRect.set(x, top, x + voteW, bottom);
-        drawActionPill(canvas, pillRect, styled);
+        drawActionPill(canvas, 0, styled);
         drawVoteContent(canvas, pillRect, contentColor);
 
         x += voteW + gap;
         pillRect.set(x, top, x + smallW, bottom);
-        drawActionPill(canvas, pillRect, styled);
+        drawActionPill(canvas, 1, styled);
         drawCommentIcon(canvas, pillRect.centerX(), pillRect.centerY(), contentColor);
 
         x += smallW + gap;
         pillRect.set(x, top, x + smallW, bottom);
-        drawActionPill(canvas, pillRect, styled);
+        drawActionPill(canvas, 2, styled);
         drawRepostIcon(canvas, pillRect.centerX(), pillRect.centerY(), contentColor);
 
         pillRect.set(w - pad - smallW, top, w - pad, bottom);
-        drawActionPill(canvas, pillRect, styled);
+        drawActionPill(canvas, 3, styled);
         drawShareIcon(canvas, pillRect.centerX(), pillRect.centerY(), contentColor);
     }
 
-    private void drawActionPill(Canvas canvas, RectF rect, boolean styled) {
+    private void drawActionPill(Canvas canvas, int index, boolean styled) {
         if (styled) {
-            drawGlassPill(canvas, rect);
+            final int saveCount = canvas.save();
+            canvas.translate(pillRect.left, pillRect.top);
+            draw.drawPill(canvas, pills[index], pillRect.width(), pillRect.height(),
+                    false, true, pillRect.left, pillRect.top - imageRect.top);
+            canvas.restoreToCount(saveCount);
             return;
         }
-        final float radius = rect.height() / 2f;
-        rimRect.set(rect);
+        final float radius = pillRect.height() / 2f;
         borderPaint.setColor(darkMode ? BORDER_DARK : BORDER_LIGHT);
-        canvas.drawRoundRect(rimRect, radius, radius, borderPaint);
+        canvas.drawRoundRect(pillRect, radius, radius, borderPaint);
     }
 
     private void drawVoteContent(Canvas canvas, RectF rect, int color) {
@@ -405,31 +386,48 @@ public final class PostCardStylePreview extends View {
         nearRidgePath.close();
     }
 
-    private void updateOverlayShader(int bg, float sheetTop, float mediaTop) {
-        if (style == PostCardStyle.FADE) {
-            final float startY = Math.max(sheetTop, mediaTop - FADE_INSET_DP * density);
-            overlayEndY = mediaTop + OVERLAP_DP * density;
-            overlayPaint.setShader(new LinearGradient(
-                    0f, startY, 0f, overlayEndY, bg, bg & 0x00FFFFFF, Shader.TileMode.CLAMP));
-        } else if (style == PostCardStyle.MATCH) {
-            overlayEndY = mediaTop + MATCH_OVERLAP_DP * density;
-            final int tint = PostCardStyleDraw.matchTint(
-                    SKY_TOP_COLOR, bg, PostCardStylePatch.isDarkColor(bg));
-            overlayPaint.setShader(new LinearGradient(
-                    0f, mediaTop, 0f, overlayEndY, tint, tint & 0x00FFFFFF, Shader.TileMode.CLAMP));
-        } else if (style == PostCardStyle.FULL) {
-            overlayEndY = mediaTop + FULL_OVERLAP_DP * density;
-            final float span = overlayEndY - sheetTop;
-            final float midY = Math.max(sheetTop, mediaTop - FULL_MID_INSET_DP * density);
-            fullPositions[0] = 0f;
-            fullPositions[1] = span > 0f ? (midY - sheetTop) / span : 0f;
-            fullPositions[2] = 1f;
-            overlayPaint.setShader(new LinearGradient(
-                    0f, sheetTop, 0f, overlayEndY, FULL_COLORS, fullPositions, Shader.TileMode.CLAMP));
-        } else {
-            overlayEndY = sheetTop;
-            overlayPaint.setShader(null);
+    /**
+     * Draws the image, its blurred copy behind the title, and the transition between them.
+     */
+    private void drawStyledImage(Canvas canvas, float w, float mediaTop) {
+        final float mediaH = imageRect.height();
+        final boolean recorded = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+                && canvas.isHardwareAccelerated();
+        if (recorded) {
+            recordImage((int) Math.ceil(w), (int) Math.ceil(mediaH), mediaTop);
         }
+
+        draw.drawTitleBackground(canvas, w, mediaTop, w, mediaH);
+        if (!recorded) {
+            drawImage(canvas);
+        }
+
+        final int saveCount = canvas.save();
+        canvas.translate(0f, mediaTop);
+        if (recorded) {
+            canvas.drawRenderNode(draw.getMediaNode());
+        }
+        draw.drawMediaOverlay(canvas, w, mediaH, mediaTop, false, 0f, 0f);
+        canvas.restoreToCount(saveCount);
+    }
+
+    @RequiresApi(Build.VERSION_CODES.S)
+    private void recordImage(int width, int height, float mediaTop) {
+        RenderNode node = draw.getMediaNode();
+        // The display list can be discarded while the view is not drawn.
+        if (node.hasDisplayList() && node.getWidth() == width && node.getHeight() == height) {
+            return;
+        }
+
+        node.setPosition(0, 0, width, height);
+        RecordingCanvas recording = node.beginRecording(width, height);
+        try {
+            recording.translate(0f, -mediaTop);
+            drawImage(recording);
+        } finally {
+            node.endRecording();
+        }
+        draw.onMediaChanged();
     }
 
     private void drawImage(Canvas canvas) {
@@ -462,39 +460,5 @@ public final class PostCardStylePreview extends View {
         canvas.drawRect(sunX - glintW, glintY, sunX + glintW, glintY + 1.5f * density, fillPaint);
 
         canvas.restoreToCount(saveCount);
-    }
-
-    private void drawGlassPill(Canvas canvas, RectF rect) {
-        final float radius = rect.height() / 2f;
-        final boolean lightFrosted = buttons == PostCardButtons.FROSTED && !darkMode;
-        final int fillColor;
-        if (buttons == PostCardButtons.CLEAR) {
-            fillColor = PILL_CLEAR;
-        } else if (buttons == PostCardButtons.COLOR) {
-            fillColor = PILL_COLOR;
-        } else {
-            fillColor = darkMode ? PILL_FROSTED_DARK : PILL_FROSTED_LIGHT;
-        }
-
-        pillFillPaint.setColor(fillColor);
-        canvas.drawRoundRect(rect, radius, radius, pillFillPaint);
-
-        final float lineInset = radius * 0.6f;
-        final float lineLeft = rect.left + lineInset;
-        final float lineRight = rect.right - lineInset;
-        if (lineRight > lineLeft) {
-            final float lineY = rect.top + 1.5f * density;
-            pillTopLinePaint.setStrokeWidth(density);
-            pillTopLinePaint.setColor(lightFrosted ? 0xB3FFFFFF : 0x80FFFFFF);
-            canvas.drawLine(lineLeft, lineY, lineRight, lineY, pillTopLinePaint);
-        }
-
-        final float halfStroke = 0.5f * density;
-        rimRect.set(rect);
-        rimRect.inset(halfStroke, halfStroke);
-        final float rimRadius = Math.max(0f, radius - halfStroke);
-        pillRimPaint.setStrokeWidth(density);
-        pillRimPaint.setColor(lightFrosted ? 0xCCFFFFFF : 0x99FFFFFF);
-        canvas.drawRoundRect(rimRect, rimRadius, rimRadius, pillRimPaint);
     }
 }
