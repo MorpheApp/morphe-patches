@@ -688,7 +688,9 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting SMART_DOWNLOADS_BATTERY_GUARD = new BooleanSetting("morphe_music_smart_downloads_battery_guard", TRUE, parent(SMART_DOWNLOADS));
     public static final BooleanSetting SMART_DOWNLOADS_TOOLBAR_BUTTON = new BooleanSetting("morphe_music_smart_downloads_toolbar_button", TRUE, parent(SMART_DOWNLOADS));
     public static final BooleanSetting SMART_DOWNLOADS_RECOMMENDATIONS = new BooleanSetting("morphe_music_smart_downloads_recommendations", TRUE, parent(SMART_DOWNLOADS));
-
+    public static final BooleanSetting SMART_DOWNLOADS_CLOUD_SYNC = new BooleanSetting("morphe_music_smart_downloads_cloud_sync", true);
+    public static final StringSetting SMART_DOWNLOADS_SYNC_SCHEDULE = new StringSetting("morphe_music_smart_downloads_sync_schedule", "daily");
+    
     // Ask Music
     public static final BooleanSetting ASK_MUSIC_ENABLED = new BooleanSetting("morphe_music_ask_music_enabled", FALSE, true);
     public static final IntegerSetting ASK_MUSIC_TRACK_COUNT = new IntegerSetting("morphe_music_ask_music_track_count", 15, parent(ASK_MUSIC_ENABLED));
