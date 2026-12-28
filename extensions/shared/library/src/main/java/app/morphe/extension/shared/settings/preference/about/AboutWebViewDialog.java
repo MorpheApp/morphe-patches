@@ -59,10 +59,11 @@ class AboutWebViewDialog extends Dialog {
     private ImageView loadingLogo;
 
     /**
-     * Height of the status bar in CSS pixels, once the window knows it, for a page drawn under it.
+     * CSS variables with the heights of the system bars, once the window knows them, for a page
+     * drawn under them.
      */
     @Nullable
-    private String statusBarHeight;
+    private String systemBarHeights;
 
     private boolean pageLoaded;
 
@@ -101,9 +102,10 @@ class AboutWebViewDialog extends Dialog {
 
     /**
      * The head of a list takes its band up under the status bar, which the system no longer paints
-     * for the window, so the band and the status bar fade in as one.
+     * for the window, so the band and the status bar fade in as one. The list itself runs on under
+     * the navigation bar, or it would be cut off below the buttons floating over it.
      */
-    private boolean drawsUnderStatusBar() {
+    private boolean drawsUnderSystemBars() {
         return hasListHeader() && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R;
     }
 
@@ -229,26 +231,27 @@ class AboutWebViewDialog extends Dialog {
 
     private void loadPageWhenReady() {
         if (pageLoaded || webView == null || htmlContent == null) return;
-        // A page drawn under the status bar waits for its height, so it never lays out twice.
-        if (drawsUnderStatusBar() && statusBarHeight == null) return;
+        // A page drawn under the system bars waits for their heights, so it never lays out twice.
+        if (drawsUnderSystemBars() && systemBarHeights == null) return;
 
-        String page = statusBarHeight == null
+        String page = systemBarHeights == null
                 ? htmlContent
-                : htmlContent.replaceFirst("<html ", "<html style=\"--status-bar-height: " + statusBarHeight + "\" ");
+                : htmlContent.replaceFirst("<html ", "<html style=\"" + systemBarHeights + "\" ");
         pageLoaded = true;
         webView.loadDataWithBaseURL(null, page, "text/html", "utf-8", null);
         webView.animate().alpha(1f).setStartDelay(100).setDuration(200);
     }
 
-    private void setStatusBarHeight(int heightPixels) {
-        String height = String.format(Locale.US, "%.2fpx",
-                heightPixels / getContext().getResources().getDisplayMetrics().density);
-        if (height.equals(statusBarHeight)) return;
-        statusBarHeight = height;
+    private void setSystemBarHeights(int statusBarPixels, int navigationBarPixels) {
+        final float density = getContext().getResources().getDisplayMetrics().density;
+        String heights = String.format(Locale.US,
+                "--status-bar-height: %.2fpx; --navigation-bar-height: %.2fpx",
+                statusBarPixels / density, navigationBarPixels / density);
+        if (heights.equals(systemBarHeights)) return;
+        systemBarHeights = heights;
 
         if (pageLoaded && webView != null) {
-            webView.evaluateJavascript("document.documentElement.style.setProperty("
-                    + "'--status-bar-height', '" + height + "');", null);
+            webView.evaluateJavascript("document.documentElement.style.cssText = '" + heights + "';", null);
         } else {
             loadPageWhenReady();
         }
@@ -272,15 +275,15 @@ class AboutWebViewDialog extends Dialog {
             Insets navInsets = insets.getInsets(WindowInsets.Type.navigationBars());
             Insets cutoutInsets = insets.getInsets(WindowInsets.Type.displayCutout());
 
-            final boolean underStatusBar = drawsUnderStatusBar();
+            final boolean underSystemBars = drawsUnderSystemBars();
             v.setPadding(
                     cutoutInsets.left,
-                    underStatusBar ? 0 : statusInsets.top,
+                    underSystemBars ? 0 : statusInsets.top,
                     cutoutInsets.right,
-                    navInsets.bottom
+                    underSystemBars ? 0 : navInsets.bottom
             );
-            if (underStatusBar) {
-                setStatusBarHeight(statusInsets.top);
+            if (underSystemBars) {
+                setSystemBarHeights(statusInsets.top, navInsets.bottom);
             }
             return insets;
         });
