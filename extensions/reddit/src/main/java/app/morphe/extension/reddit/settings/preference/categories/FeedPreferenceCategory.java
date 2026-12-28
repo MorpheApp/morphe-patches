@@ -16,6 +16,7 @@ import app.morphe.extension.reddit.patches.DisableHomeFeedAutoRefreshPatch;
 import app.morphe.extension.reddit.patches.DisableModernHomePatch;
 import app.morphe.extension.reddit.patches.DisableRefreshOnBackPatch;
 import app.morphe.extension.reddit.patches.FeedAutoScrollPatch;
+import app.morphe.extension.reddit.patches.FeedFollowSwipePatch;
 import app.morphe.extension.reddit.patches.FeedMediaMaxHeightPatch;
 import app.morphe.extension.reddit.patches.FullWidthFeedMediaPatch;
 import app.morphe.extension.reddit.patches.HideAnswersPreviewPatch;
@@ -57,6 +58,7 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
                 SavedHomeTabPatch.isPatchIncluded() ||
                 HideHomeTabsPatch.isPatchIncluded() ||
                 KeepFeedPositionPatch.isPatchIncluded() ||
+                FeedFollowSwipePatch.isPatchIncluded() ||
                 DisableHomeFeedAutoRefreshPatch.isPatchIncluded() ||
                 DisableRefreshOnBackPatch.isPatchIncluded() ||
                 FeedAutoScrollPatch.isPatchIncluded() ||
@@ -120,6 +122,10 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
     private void addRefreshPreferences(PreferenceGroup group) {
         if (KeepFeedPositionPatch.isPatchIncluded()) {
             addSwitches(group, Settings.KEEP_FEED_POSITION);
+        }
+
+        if (FeedFollowSwipePatch.isPatchIncluded()) {
+            addSwitches(group, Settings.FEED_FOLLOWS_SWIPE);
         }
 
         if (DisableHomeFeedAutoRefreshPatch.isPatchIncluded()) {
