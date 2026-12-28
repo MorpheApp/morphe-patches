@@ -33,8 +33,7 @@ import app.morphe.extension.shared.requests.Requester;
 /**
  * Serves media to the Cast device over HTTP, with byte ranges and CORS.
  * <p>
- * Nothing is stored: every range the receiver asks for is fetched from YouTube when it is asked for,
- * so playback starts at once and seeking only fetches what is played.
+ * DASH requests can share a short read-ahead buffer in memory. Single files are served on demand.
  * <p>
  * The receiver needs ranges for single files, as it reads the index at the start or the end of the file,
  * and CORS for DASH, as its player fetches the segments with scripts from another origin.
@@ -79,6 +78,11 @@ final class CastStreamServer implements Closeable {
 
     private final Map<String, Source> sources = new ConcurrentHashMap<>();
     private final LocalHttpServer server;
+    @Nullable
+    private CastReadAhead videoBuffer;
+    @Nullable
+    private CastReadAhead audioBuffer;
+    private boolean closed;
 
     /**
      * Serves only on the network of the Cast device, and only to it.
@@ -91,11 +95,35 @@ final class CastStreamServer implements Closeable {
         sources.put(path, source);
     }
 
-    /**
-     * Stops serving the media of the previous video. Requests that already started end normally.
-     */
-    void clear() {
+    synchronized void putStreams(String pathPrefix, CastStreams streams, boolean readAhead) throws IOException {
+        if (closed) {
+            throw new IOException("Cast server closed");
+        }
+        stopReadAhead();
         sources.clear();
+        if (readAhead) {
+            videoBuffer = new CastReadAhead(true);
+            audioBuffer = new CastReadAhead(false);
+        }
+        for (CastStreams.Stream stream : streams.streams) {
+            Source source = stream(stream, streams.userAgent);
+            @Nullable CastReadAhead buffer = stream.isVideo() ? videoBuffer : audioBuffer;
+            if (buffer != null) {
+                source = buffer.wrap(source, stream, streams.durationSeconds);
+            }
+            put(pathPrefix + streamPath(stream.itag), source);
+        }
+    }
+
+    synchronized void stopReadAhead() {
+        if (videoBuffer != null) {
+            videoBuffer.close();
+            videoBuffer = null;
+        }
+        if (audioBuffer != null) {
+            audioBuffer.close();
+            audioBuffer = null;
+        }
     }
 
     String getUrl(String path) {
@@ -185,7 +213,10 @@ final class CastStreamServer implements Closeable {
     }
 
     @Override
-    public void close() throws IOException {
+    public synchronized void close() throws IOException {
+        closed = true;
+        stopReadAhead();
+        sources.clear();
         server.close();
     }
 
@@ -245,7 +276,7 @@ final class CastStreamServer implements Closeable {
     /**
      * A YouTube stream, passed through.
      */
-    static Source stream(CastStreams.Stream stream, String userAgent) {
+    private static Source stream(CastStreams.Stream stream, String userAgent) {
         return new Source() {
             @Override
             public long length() {
@@ -339,6 +370,7 @@ final class CastStreamServer implements Closeable {
         final long end = start + count;
         while (position < end) {
             final long chunkEnd = Math.min(end, position + UPSTREAM_CHUNK_BYTES);
+            final long chunkStart = position;
             HttpURLConnection connection = openUpstream(url, userAgent, position, chunkEnd - 1);
             try (InputStream input = connection.getInputStream()) {
                 int read;
@@ -349,6 +381,9 @@ final class CastStreamServer implements Closeable {
                     }
                     output.write(buffer, 0, read);
                     position += read;
+                }
+                if (position == chunkStart) {
+                    throw new IOException("Empty response for stream range at " + position);
                 }
             } finally {
                 connection.disconnect();
