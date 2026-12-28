@@ -27,9 +27,13 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.zip.ZipEntry;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.zip.ZipOutputStream;
 
 import app.morphe.extension.music.patches.lyrics.LyricsTestEnv;
+import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.requests.FakeHttpConnection;
 import app.morphe.extension.shared.requests.Requester;
 
@@ -337,6 +341,46 @@ public class RimeDictionaryStoreTest {
                 "https://example.com/rime/other/part.dict.yaml"));
         assertFalse(RimeDictionaryStore.isAllowedImportRedirect(base,
                 "http://example.com/rime/main/part.dict.yaml"));
+    }
+
+    @Test
+    public void batchReportsPartialSuccess() throws Exception {
+        String dict = "---\nname: a\n...\n字\tzi6\n";
+        Requester.setConnectionProvider(url -> url.getPath().endsWith("/a.dict.yaml")
+                ? new FakeHttpConnection(url, 200, dict)
+                : new FakeHttpConnection(url, 404, ""));
+        Settings.LYRICS_RIME_CUSTOM_DICTS.save(
+                "hak|Hakka|https://example.com/a.dict.yaml|NONE"
+                        + "\nwuu|Wu|https://example.com/b.dict.yaml|NONE");
+        RimeDictionaryStore.reset();
+        try {
+            CountDownLatch done = new CountDownLatch(1);
+            AtomicInteger entries = new AtomicInteger(-1);
+            AtomicInteger failed = new AtomicInteger(-1);
+            RimeDictionaryStore.ensureSelected(new RomanizationDictionary.Listener() {
+                @Override public void onDownload(String fileName, int percent) { }
+                @Override public void onBuilding(int percent) { }
+                @Override public void onReady(int count) {
+                    entries.set(count);
+                    done.countDown();
+                }
+                @Override public void onPartial(int count, int failedCount) {
+                    entries.set(count);
+                    failed.set(failedCount);
+                    done.countDown();
+                }
+                @Override public void onFailed() {
+                    failed.set(99);
+                    done.countDown();
+                }
+            });
+            assertTrue("batch did not finish", done.await(60, TimeUnit.SECONDS));
+            assertEquals(1, failed.get());
+            assertTrue("entries: " + entries.get(), entries.get() >= 1);
+        } finally {
+            Settings.LYRICS_RIME_CUSTOM_DICTS.save("");
+            RimeDictionaryStore.reset();
+        }
     }
 
     private static WordReadingTable read(String url, File list) throws Exception {

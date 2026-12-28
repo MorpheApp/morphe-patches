@@ -41,6 +41,10 @@ public final class RomanizationDictionary {
     private static final int BUFFER_BYTES = 1 << 16;
 
     private static final int PROGRESS_STEP_PERCENT = 2;
+    /** Attempts for one download, counting the first try. A 404 is never retried. */
+    private static final int MAX_DOWNLOAD_ATTEMPTS = 3;
+    /** Backoff before the second and third attempt, in milliseconds. */
+    private static final long[] DOWNLOAD_BACKOFF_MS = {1000L, 3000L};
 
     private RomanizationDictionary() {
     }
@@ -100,6 +104,31 @@ public final class RomanizationDictionary {
      */
     static void download(String url, File target, String reportedName, Listener listener,
                          long maxBytes) throws IOException {
+        IOException failure = null;
+        for (int attempt = 0; attempt < MAX_DOWNLOAD_ATTEMPTS; attempt++) {
+            try {
+                downloadAttempt(url, target, reportedName, listener, maxBytes);
+                return;
+            } catch (FileNotFoundException ex) {
+                // The server does not have the file; asking again cannot change that.
+                throw ex;
+            } catch (IOException ex) {
+                failure = ex;
+                if (attempt + 1 >= MAX_DOWNLOAD_ATTEMPTS) throw ex;
+                try {
+                    Thread.sleep(DOWNLOAD_BACKOFF_MS[attempt]);
+                } catch (InterruptedException interrupted) {
+                    Thread.currentThread().interrupt();
+                    throw new IOException("download of " + reportedName + " was interrupted",
+                            interrupted);
+                }
+            }
+        }
+        throw failure;
+    }
+
+    private static void downloadAttempt(String url, File target, String reportedName,
+                                        Listener listener, long maxBytes) throws IOException {
         File partial = new File(target.getPath() + DOWNLOAD_SUFFIX);
         HttpURLConnection connection = null;
         try {
@@ -283,6 +312,15 @@ public final class RomanizationDictionary {
 
         void onReady(int entries);
 
+        /**
+         * Some of a batch landed and the rest did not. {@code entries} counts what did;
+         * {@code failedCount} counts the languages that did not. Defaults to {@link #onFailed}
+         * so existing listeners keep their old all-or-nothing behaviour.
+         */
+        default void onPartial(int entries, int failedCount) {
+            onFailed();
+        }
+
         void onFailed();
     }
 
@@ -332,6 +370,12 @@ public final class RomanizationDictionary {
         public void onReady(int entries) {
             Listener current = to;
             if (current != null) current.onReady(entries);
+        }
+
+        @Override
+        public void onPartial(int entries, int failedCount) {
+            Listener current = to;
+            if (current != null) current.onPartial(entries, failedCount);
         }
 
         @Override

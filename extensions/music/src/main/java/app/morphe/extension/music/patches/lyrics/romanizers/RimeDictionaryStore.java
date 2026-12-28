@@ -303,6 +303,17 @@ public final class RimeDictionaryStore {
             CHANNEL.detach();
             return;
         }
+        // Automatic fetches wait out the cooldown after a failure; an explicit Save goes
+        // through ensureSelected instead, which always tries again.
+        synchronized (LAST_FAILURES) {
+            Long failedAt = LAST_FAILURES.get(lang.code);
+            if (failedAt != null && System.nanoTime() - failedAt < FAILURE_COOLDOWN_NANOS) {
+                RUNNING.set(false);
+                CHANNEL.onFailed();
+                CHANNEL.detach();
+                return;
+            }
+        }
         WORKER.execute(() -> {
             try {
                 build(lang, CHANNEL);
@@ -337,7 +348,7 @@ public final class RimeDictionaryStore {
         BATCHING.set(true);
         CHANNEL.attach(listener, false);
         WORKER.execute(() -> {
-            boolean failed = false;
+            int failedCount = 0;
             int entries = 0;
             try {
                 // A one-off fetch may have run in between and let go of the channel.
@@ -348,16 +359,22 @@ public final class RimeDictionaryStore {
                             build(target, BATCH_PROGRESS);
                         }
                         WordReadingTable open = table(target).open();
-                        if (open != null) entries = open.size();
+                        if (open != null) {
+                            entries += open.size();
+                        } else {
+                            failedCount++;
+                        }
                     } catch (Exception ex) {
                         Logger.printDebug(() -> "Rime dictionary build failed: " + target.code, ex);
-                        failed = true;
+                        failedCount++;
                     }
                 }
-                if (failed) {
-                    CHANNEL.onFailed();
-                } else {
+                if (failedCount == 0) {
                     CHANNEL.onReady(entries);
+                } else if (failedCount < targets.size()) {
+                    CHANNEL.onPartial(entries, failedCount);
+                } else {
+                    CHANNEL.onFailed();
                 }
             } finally {
                 BATCHING.set(false);
@@ -597,12 +614,6 @@ public final class RimeDictionaryStore {
         // A language taken away while the fetch ran has nothing to write and nothing to say.
         if (!isCurrent(lang)) return;
 
-        synchronized (LAST_FAILURES) {
-            Long failedAt = LAST_FAILURES.get(lang.code);
-            if (failedAt != null && System.nanoTime() - failedAt < FAILURE_COOLDOWN_NANOS) {
-                throw new IOException("word list for " + lang.code + " failed recently");
-            }
-        }
         WordTableFile table = table(lang);
         WordReadingTable existing = table.open();
         if (existing != null && !existing.weighted()) {
@@ -709,13 +720,27 @@ public final class RimeDictionaryStore {
         if (budget.remaining <= 0) {
             throw new IOException("word list imports pass the download limit");
         }
-        try {
-            InputStream in = RomanizationDictionary.openConnection(url, fileName,
-                    target -> isAllowedImportRedirect(listUrl, target)).getInputStream();
-            return new CountingInputStream(in, budget);
-        } catch (FileNotFoundException ex) {
-            Logger.printDebug(() -> "No word list at " + url, ex);
-            return null;
+        // One more attempt after a short wait: a reset or a busy answer at open time is
+        // common enough that losing the whole list to it would be wrong, but a file that
+        // stays unreachable fails the list it belongs to (the reader tries its other
+        // spellings first, then gives up).
+        for (int attempt = 0; ; attempt++) {
+            try {
+                InputStream in = RomanizationDictionary.openConnection(url, fileName,
+                        target -> isAllowedImportRedirect(listUrl, target)).getInputStream();
+                return new CountingInputStream(in, budget);
+            } catch (FileNotFoundException ex) {
+                Logger.printDebug(() -> "No word list at " + url, ex);
+                return null;
+            } catch (IOException ex) {
+                if (attempt > 0) throw ex;
+                try {
+                    Thread.sleep(1000L);
+                } catch (InterruptedException interrupted) {
+                    Thread.currentThread().interrupt();
+                    throw new IOException("word list import was interrupted", interrupted);
+                }
+            }
         }
     }
 
