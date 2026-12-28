@@ -107,28 +107,30 @@ public final class SmartSyncManager {
         EXEC.execute(() -> {
             try {
                 SmartSyncPayload local = bridge.exportFullState();
+                String hash = local.computeContentHash();
                 SharedPreferences p = prefs(ctx);
-                if (!manual && local.computeContentHash().equals(p.getString(KEY_HASH, ""))) {
+                if (!manual && hash.equals(p.getString(KEY_HASH, ""))) {
                     p.edit().putLong(KEY_LAST_MS, System.currentTimeMillis()).apply();
                     return;
                 }
+
                 InnerTubeSyncClient client = new InnerTubeSyncClient();
                 String pid = p.getString(KEY_PID, null);
                 if (pid == null) pid = client.findSyncPlaylistId();
 
+                String encoded = local.encodeForDescription();
                 if (pid != null) {
-                    SmartSyncPayload remote = client.fetchRemotePayload(pid);
-                    if (remote != null) local = SmartSyncPayload.merge(local, remote);
-                    String encoded = local.encodeForDescription();
-                    if (!client.updatePlaylistDescription(pid, encoded)) pid = client.createSyncPlaylist(encoded);
+                    if (!client.updatePlaylistDescription(pid, encoded)) {
+                        pid = client.createSyncPlaylist(encoded);
+                    }
                 } else {
-                    pid = client.createSyncPlaylist(local.encodeForDescription());
+                    pid = client.createSyncPlaylist(encoded);
                 }
 
                 if (pid != null) {
                     savePidCache(pid);
                     p.edit().putString(KEY_PID, pid).putLong(KEY_LAST_MS, System.currentTimeMillis())
-                            .putString(KEY_HASH, local.computeContentHash()).putBoolean(KEY_CHECKED, true).apply();
+                            .putString(KEY_HASH, hash).putBoolean(KEY_CHECKED, true).apply();
                     notify(uiCallback, str("morphe_music_smart_downloads_sync_backup_success", local.tracks.size()));
                 } else if (manual) {
                     notify(uiCallback, str("morphe_music_smart_downloads_sync_backup_failed"));
