@@ -23,6 +23,7 @@ import androidx.annotation.Nullable;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.ui.WindowListeners;
+import app.morphe.extension.shared.ui.glass.GlassBackdrop;
 import app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable;
 import app.morphe.extension.shared.ui.glass.GlassNavigationBarLayout;
 import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Params;
@@ -115,6 +116,11 @@ final class LiquidGlassCapsule {
      * If the glass was last drawn with the page behind it.
      */
     private boolean showsBackdrop;
+    /**
+     * Draws in place of the videos behind the glass, or null if they are left out.
+     */
+    @Nullable
+    private GlassBackdrop.SurfaceDrawer surfaces;
 
     /**
      * The touches of the navigation bar. Not used by the miniplayer.
@@ -174,7 +180,7 @@ final class LiquidGlassCapsule {
                 return;
             }
             if (LiquidGlassEngine.SUPPORTED && backdrop != null && showsBackdrop && view.isShown()
-                    && view.getBackground() instanceof GlassCapsuleDrawable && backdrop.isOutdated(view)) {
+                    && view.getBackground() instanceof GlassCapsuleDrawable && backdrop.isOutdated(view, surfaces)) {
                 view.invalidate();
             }
         } catch (Exception ex) {
@@ -229,7 +235,8 @@ final class LiquidGlassCapsule {
         }
 
         if (LiquidGlassEngine.SUPPORTED && backdrop != null && !overDarkPlayer && canvas.isHardwareAccelerated()) {
-            backdrop.update(view);
+            surfaces = host.getSurfaceDrawer();
+            backdrop.update(view, surfaces);
             showsBackdrop = true;
         } else {
             clearBackdrop();

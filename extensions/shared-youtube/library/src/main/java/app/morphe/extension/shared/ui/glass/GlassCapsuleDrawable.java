@@ -104,6 +104,14 @@ public final class GlassCapsuleDrawable extends Drawable {
         }
 
         /**
+         * @return Draws in place of the videos behind the capsule, or null if they are left out.
+         */
+        @Nullable
+        default GlassBackdrop.SurfaceDrawer getSurfaceDrawer() {
+            return null;
+        }
+
+        /**
          * @return The corner radius of the capsule, by default half its height.
          */
         default float getCornerRadius(RectF capsule) {

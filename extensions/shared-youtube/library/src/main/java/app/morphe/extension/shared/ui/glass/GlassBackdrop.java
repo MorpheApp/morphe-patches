@@ -126,6 +126,10 @@ public final class GlassBackdrop {
         return false;
     }
 
+    private static boolean isSurfaceDrawn(View surfaceView, @Nullable SurfaceDrawer surfaces) {
+        return surfaces != null && surfaceView.getVisibility() == View.VISIBLE && surfaceView.getAlpha() > 0;
+    }
+
     private static boolean isDrawn(View child) {
         return !isSurfaceView(child) && child.getVisibility() == View.VISIBLE && child.getAlpha() > 0;
     }
@@ -143,13 +147,16 @@ public final class GlassBackdrop {
     public static void drawWithoutSurfaceViews(Canvas canvas, View view) {
         recordingDepth++;
         try {
-            drawSkippingSurfaceViews(canvas, view);
+            drawCopied(canvas, view, null);
         } finally {
             recordingDepth--;
         }
     }
 
-    private static void drawSkippingSurfaceViews(Canvas canvas, View view) {
+    /**
+     * @param surfaces Draws in place of the surface views, or null.
+     */
+    private static void drawCopied(Canvas canvas, View view, @Nullable SurfaceDrawer surfaces) {
         if (!(view instanceof ViewGroup group) || !holdsSurfaceView(group)) {
             view.draw(canvas);
             return;
@@ -159,12 +166,17 @@ public final class GlassBackdrop {
         drawBackgroundAndClip(canvas, group);
         for (int i = 0, count = group.getChildCount(); i < count; i++) {
             View child = group.getChildAt(i);
-            if (!isDrawn(child)) continue;
+            final boolean surface = isSurfaceView(child);
+            if (surface ? !isSurfaceDrawn(child, surfaces) : !isDrawn(child)) continue;
 
             final int saveCount = canvas.save();
             moveToChild(canvas, child, group.getClipChildren());
-            canvas.translate(-child.getScrollX(), -child.getScrollY());
-            drawSkippingSurfaceViews(canvas, child);
+            if (surface) {
+                surfaces.drawSurface(canvas, child);
+            } else {
+                canvas.translate(-child.getScrollX(), -child.getScrollY());
+                drawCopied(canvas, child, surfaces);
+            }
             canvas.restoreToCount(saveCount);
         }
         canvas.restoreToCount(groupSaveCount);
@@ -215,6 +227,13 @@ public final class GlassBackdrop {
          * @param canvas A canvas that starts where the surface view starts.
          */
         void drawSurface(Canvas canvas, View surfaceView);
+
+        /**
+         * @return A hash that changes when something else is drawn, or in another place.
+         */
+        default int stateHash() {
+            return 0;
+        }
     }
 
     /**
@@ -238,7 +257,7 @@ public final class GlassBackdrop {
 
     private static void drawLiveChild(Canvas canvas, View view, boolean clip, @Nullable SurfaceDrawer surfaces) {
         final boolean surface = isSurfaceView(view);
-        if (surface ? surfaces == null || view.getVisibility() != View.VISIBLE || view.getAlpha() <= 0 : !isDrawn(view)) {
+        if (surface ? !isSurfaceDrawn(view, surfaces) : !isDrawn(view)) {
             return;
         }
         if (!surface && !(view instanceof ViewGroup viewGroup && holdsSurfaceView(viewGroup))) {
@@ -408,7 +427,7 @@ public final class GlassBackdrop {
         RecordingCanvas recording = beginRecording(canvas, target, background);
         if (recording == null) return;
         try {
-            drawSource(recording, source);
+            drawSource(recording, source, null);
         } finally {
             endRecording();
         }
@@ -418,14 +437,16 @@ public final class GlassBackdrop {
     /**
      * Draws the sources blurred, over a background color, where they are behind the target.
      *
-     * @param sources The views behind the target, in the order they are drawn. None may hold the target.
+     * @param sources  The views behind the target, in the order they are drawn. None may hold the target.
+     * @param surfaces Draws in place of the surface views, or null.
      */
-    public void draw(Canvas canvas, View target, List<View> sources, @ColorInt int background) {
+    public void draw(Canvas canvas, View target, List<View> sources, @ColorInt int background,
+                     @Nullable SurfaceDrawer surfaces) {
         RecordingCanvas recording = beginRecording(canvas, target, background);
         if (recording == null) return;
         try {
             for (View source : sources) {
-                drawSource(recording, source);
+                drawSource(recording, source, surfaces);
             }
         } finally {
             endRecording();
@@ -473,11 +494,11 @@ public final class GlassBackdrop {
         if (RENEW_BLUR_AFTER_RECORDING) setRenderEffect();
     }
 
-    private void drawSource(RecordingCanvas recording, View source) {
+    private void drawSource(RecordingCanvas recording, View source, @Nullable SurfaceDrawer surfaces) {
         source.getLocationInWindow(sourceLocation);
         final int saveCount = recording.save();
         recording.translate(sourceLocation[0] - targetLocation[0], sourceLocation[1] - targetLocation[1]);
-        drawSkippingSurfaceViews(recording, source);
+        drawCopied(recording, source, surfaces);
         recording.restoreToCount(saveCount);
     }
 }

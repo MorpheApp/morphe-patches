@@ -26,12 +26,13 @@ import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.ViewParents;
 import app.morphe.extension.shared.ui.glass.GlassBackdrop;
+import app.morphe.extension.shared.ui.glass.GlassBackdrop.SurfaceDrawer;
 
 /**
  * The page behind a glass view, recorded from the render nodes of the views behind it. The pages scroll and change
- * in it by themselves. It only has to be recorded again when {@link #isOutdated(View)} finds that something it copied
- * changed: which views are behind the glass, where they are, or a view that holds a video ({@link
- * GlassBackdrop#liveStateHash(View)}).
+ * in it by themselves. It only has to be recorded again when {@link #isOutdated(View, SurfaceDrawer)} finds that
+ * something it copied changed: which views are behind the glass, where they are, a view that holds a video ({@link
+ * GlassBackdrop#liveStateHash(View)}), or what is drawn in place of the video.
  */
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 final class LiquidGlassBackdrop {
@@ -69,9 +70,10 @@ final class LiquidGlassBackdrop {
     /**
      * Finds the views behind the target. The player and what is drawn over it are only behind the glass if they can be.
      *
+     * @param surfaces Draws in place of the videos, or null.
      * @return A hash of everything that is copied from them.
      */
-    private int collectViews(View target) {
+    private int collectViews(View target, @Nullable SurfaceDrawer surfaces) {
         views.clear();
         GlassBackdrop.collectViewsBehind(target, withPlayer ? null : findPlayer(target), views);
         if (!withScrim && SCRIM != 0) {
@@ -89,6 +91,7 @@ final class LiquidGlassBackdrop {
             hash = 31 * hash + parentLocation[1];
             hash = 31 * hash + GlassBackdrop.liveStateHash(view);
         }
+        if (surfaces != null) hash = 31 * hash + surfaces.stateHash();
         return hash;
     }
 
@@ -113,17 +116,19 @@ final class LiquidGlassBackdrop {
         parentLocation[1] -= parent.getScrollY() + targetLocation[1];
     }
 
-    boolean isOutdated(View target) {
-        final int hash = collectViews(target);
+    boolean isOutdated(View target, @Nullable SurfaceDrawer surfaces) {
+        final int hash = collectViews(target, surfaces);
         views.clear();
         return !node.hasDisplayList() || hash != recordedHash;
     }
 
     /**
      * Records the page again if it is outdated.
+     *
+     * @param surfaces Draws in place of the videos behind the target, or null if they are left out.
      */
-    void update(View target) {
-        final int hash = collectViews(target);
+    void update(View target, @Nullable SurfaceDrawer surfaces) {
+        final int hash = collectViews(target, surfaces);
         try {
             if (node.hasDisplayList() && hash == recordedHash) return;
 
@@ -135,7 +140,7 @@ final class LiquidGlassBackdrop {
                     getParentOffset(view);
                     final int saveCount = canvas.save();
                     canvas.translate(parentLocation[0], parentLocation[1]);
-                    GlassBackdrop.drawLive(canvas, view, null);
+                    GlassBackdrop.drawLive(canvas, view, surfaces);
                     canvas.restoreToCount(saveCount);
                 }
                 // The page has no background of its own everywhere, and the glass is never see-through.

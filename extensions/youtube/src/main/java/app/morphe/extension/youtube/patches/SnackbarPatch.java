@@ -9,8 +9,11 @@ package app.morphe.extension.youtube.patches;
 
 import static app.morphe.extension.youtube.shared.LithoDrawables.getDrawableView;
 
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Matrix;
+import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
@@ -29,6 +32,7 @@ import android.widget.TextView;
 
 import androidx.annotation.ColorInt;
 import androidx.annotation.Nullable;
+import androidx.annotation.RequiresApi;
 
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
@@ -47,8 +51,10 @@ import app.morphe.extension.shared.ui.ViewParents;
 import app.morphe.extension.shared.ui.WindowListeners;
 import app.morphe.extension.shared.ui.glass.GlassBackdrop;
 import app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable;
+import app.morphe.extension.youtube.patches.GlassPlayerControlsPatch.VideoCopy;
 import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassNavBar;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.shared.VideoSurfaces;
 
 @SuppressWarnings("unused")
 public final class SnackbarPatch {
@@ -377,9 +383,15 @@ public final class SnackbarPatch {
         @Nullable
         private GlassBackdrop backdrop;
         private boolean backdropFailed;
+        /**
+         * The video behind the snackbar, or null before Android 12.
+         */
+        @Nullable
+        private final VideoBehind video;
 
         GlassHost(View snackbar) {
             this.snackbar = snackbar;
+            video = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ? new VideoBehind(snackbar) : null;
             // A snackbar that fades in is drawn in a layer of its own. Where the page is see-through for the light of
             // the ambient mode, the glass is clear in that layer, and the sharp text of the page would show.
             snackbar.forceHasOverlappingRendering(false);
@@ -393,6 +405,7 @@ public final class SnackbarPatch {
                     lastY = location[1];
                     snackbar.invalidate();
                 }
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && video != null) video.update();
                 return true;
             };
             WindowListeners.addWhileAttached(snackbar,
@@ -427,6 +440,12 @@ public final class SnackbarPatch {
             return LiquidGlassNavBar.drawSnackbar(drawable, this, canvas, capsule);
         }
 
+        @Nullable
+        @Override
+        public GlassBackdrop.SurfaceDrawer getSurfaceDrawer() {
+            return video;
+        }
+
         /**
          * The page is blurred on Android 12 and later. Before, the snackbar has the background of the app.
          */
@@ -443,7 +462,7 @@ public final class SnackbarPatch {
                 if (backdrop == null) {
                     backdrop = new GlassBackdrop("GlassSnackbar", BLUR_RADIUS);
                 }
-                backdrop.draw(canvas, snackbar, viewsBehind, background);
+                backdrop.draw(canvas, snackbar, viewsBehind, background, video);
             } catch (Exception ex) {
                 backdropFailed = true;
                 Logger.printException(() -> "Glass snackbar backdrop failure", ex);
@@ -451,6 +470,84 @@ public final class SnackbarPatch {
             } finally {
                 viewsBehind.clear();
             }
+        }
+    }
+
+    /**
+     * Draws a copy of the video behind a snackbar, such as a Short that plays above its comments. The video is on a
+     * surface of its own, which the glass cannot draw, and would be black behind it.
+     */
+    @RequiresApi(Build.VERSION_CODES.S)
+    private static final class VideoBehind implements GlassBackdrop.SurfaceDrawer, VideoCopy.User {
+        private final View snackbar;
+        private final Matrix matrix = new Matrix();
+        private final Paint paint = new Paint(Paint.FILTER_BITMAP_FLAG);
+        /**
+         * Where the video is, relative to the snackbar.
+         */
+        private final RectF bounds = new RectF();
+        private final RectF newBounds = new RectF();
+        private WeakReference<View> videoRef = new WeakReference<>(null);
+        private int copies;
+
+        VideoBehind(View snackbar) {
+            this.snackbar = snackbar;
+        }
+
+        /**
+         * Called before each frame. Draws the glass again if another video is behind the snackbar, or if it moved.
+         */
+        void update() {
+            try {
+                View video = snackbar.isShown() && GlassPlayerControlsPatch.getShownAlpha(255, snackbar, null) > 0
+                        ? VideoSurfaces.findLargestSurface(snackbar.getRootView(), this::getAreaBehind)
+                        : null;
+                if (video == null) {
+                    newBounds.setEmpty();
+                } else {
+                    VideoCopy.getVideoRect(snackbar, video, matrix, newBounds);
+                    // The video changes while the snackbar is not drawn again.
+                    VideoCopy.SNACKBAR.keepCopying(this, video);
+                }
+                if (video != videoRef.get() || !newBounds.equals(bounds)) {
+                    videoRef = new WeakReference<>(video);
+                    bounds.set(newBounds);
+                    snackbar.invalidate();
+                }
+            } catch (Exception ex) {
+                Logger.printException(() -> "Glass snackbar video failure", ex);
+            }
+        }
+
+        /**
+         * @return How much of the snackbar is over the video.
+         */
+        private long getAreaBehind(View video) {
+            VideoCopy.getVideoRect(snackbar, video, matrix, newBounds);
+            return newBounds.intersect(0, 0, snackbar.getWidth(), snackbar.getHeight())
+                    ? (long) Math.ceil(newBounds.width() * newBounds.height()) : 0;
+        }
+
+        @Override
+        public void drawSurface(Canvas canvas, View surfaceView) {
+            if (surfaceView != videoRef.get()) return;
+
+            Bitmap copy = VideoCopy.SNACKBAR.get(this, surfaceView);
+            if (copy != null) {
+                canvas.drawBitmap(copy, null,
+                        new Rect(0, 0, surfaceView.getWidth(), surfaceView.getHeight()), paint);
+            }
+        }
+
+        @Override
+        public int stateHash() {
+            return 31 * bounds.hashCode() + copies;
+        }
+
+        @Override
+        public void onVideoCopied() {
+            copies++;
+            snackbar.invalidate();
         }
     }
 

@@ -1984,7 +1984,7 @@ public final class MinimalMiniplayerPatch {
                 if (glassBackdrop == null) {
                     glassBackdrop = new GlassBackdrop("GlassMinimalMiniplayer", GLASS_BLUR_RADIUS);
                 }
-                glassBackdrop.draw(canvas, container, viewsBehind, background);
+                glassBackdrop.draw(canvas, container, viewsBehind, background, null);
             } catch (Exception ex) {
                 backdropFailed = true;
                 Logger.printException(() -> "Glass miniplayer backdrop failure", ex);
