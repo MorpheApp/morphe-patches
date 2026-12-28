@@ -962,6 +962,12 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting HIDE_PLAYER_CONTROL_BUTTONS_BACKGROUND = new BooleanSetting("morphe_hide_player_control_buttons_background", FALSE, true);
     public static final IntegerSetting PLAYER_CONTROL_BUTTONS_BACKGROUND_OPACITY = new IntegerSetting("morphe_player_control_buttons_background_opacity", 30, true, parentNot(HIDE_PLAYER_CONTROL_BUTTONS_BACKGROUND));
     public static final BooleanSetting GLASS_PLAYER_CONTROL_BUTTONS = new BooleanSetting("morphe_glass_player_control_buttons", FALSE, true, parentsAll(parentNot(HIDE_PLAYER_CONTROL_BUTTONS_BACKGROUND), new GlassMenusAvailability()));
+    public static final BooleanSetting GLASS_PLAYER_CONTROLS_PLAYER_BUTTONS = new BooleanSetting("morphe_glass_player_controls_player_buttons", TRUE, true, parentsAll(parent(GLASS_PLAYER_CONTROL_BUTTONS), parentNot(HIDE_PLAYER_CONTROL_BUTTONS_BACKGROUND), new GlassMenusAvailability()));
+    public static final BooleanSetting GLASS_PLAYER_CONTROLS_MINIPLAYER_BUTTONS = new BooleanSetting("morphe_glass_player_controls_miniplayer_buttons", TRUE, true, parentsAll(parent(GLASS_PLAYER_CONTROL_BUTTONS), parentNot(HIDE_PLAYER_CONTROL_BUTTONS_BACKGROUND), new GlassMenusAvailability()));
+    public static final BooleanSetting GLASS_PLAYER_CONTROLS_QUICK_ACTIONS = new BooleanSetting("morphe_glass_player_controls_quick_actions", TRUE, true, parentsAll(parent(GLASS_PLAYER_CONTROL_BUTTONS), parentNot(HIDE_PLAYER_CONTROL_BUTTONS_BACKGROUND), new GlassMenusAvailability()));
+    public static final BooleanSetting GLASS_PLAYER_CONTROLS_SKIP_BUTTONS = new BooleanSetting("morphe_glass_player_controls_skip_buttons", TRUE, true, parentsAll(parent(GLASS_PLAYER_CONTROL_BUTTONS), parentNot(HIDE_PLAYER_CONTROL_BUTTONS_BACKGROUND), new GlassMenusAvailability()));
+    public static final BooleanSetting GLASS_PLAYER_CONTROLS_SWIPE_OVERLAY = new BooleanSetting("morphe_glass_player_controls_swipe_overlay", TRUE, true, parentsAll(parent(GLASS_PLAYER_CONTROL_BUTTONS), parentNot(HIDE_PLAYER_CONTROL_BUTTONS_BACKGROUND), new GlassMenusAvailability()));
+    public static final BooleanSetting GLASS_PLAYER_CONTROLS_HEATMAP = new BooleanSetting("morphe_glass_player_controls_heatmap", TRUE, true, parentsAll(parent(GLASS_PLAYER_CONTROL_BUTTONS), parentNot(HIDE_PLAYER_CONTROL_BUTTONS_BACKGROUND), new GlassMenusAvailability()));
     public static final BooleanSetting GLASS_PLAYER_CONTROL_BUTTONS_EDGE = new BooleanSetting("morphe_glass_player_control_buttons_edge", TRUE, true, parentsAll(parent(GLASS_PLAYER_CONTROL_BUTTONS), parentNot(HIDE_PLAYER_CONTROL_BUTTONS_BACKGROUND), new GlassMenusAvailability()));
     /** {@code none}, a color such as #3EA6FF, {@code custom} or {@code ambient}. */
     public static final StringSetting GLASS_PLAYER_CONTROL_BUTTONS_TINT = new StringSetting("morphe_glass_player_control_buttons_tint", "none", parentsAll(parent(GLASS_PLAYER_CONTROL_BUTTONS), parentNot(HIDE_PLAYER_CONTROL_BUTTONS_BACKGROUND), new GlassMenusAvailability()));
@@ -974,7 +980,12 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting LIQUID_GLASS_MINIPLAYER = new BooleanSetting("morphe_liquid_glass_miniplayer", TRUE, parentsAll(LIQUID_GLASS, NAVIGATION_BAR_GLASS, MINIPLAYER_GLASS));
     public static final BooleanSetting LIQUID_GLASS_MENUS = new BooleanSetting("morphe_liquid_glass_menus", TRUE, parentsAll(LIQUID_GLASS, GLASS_MENUS));
     public static final BooleanSetting LIQUID_GLASS_BADGES = new BooleanSetting("morphe_liquid_glass_badges", TRUE, parentsAll(LIQUID_GLASS, FEED_GLASS_BADGES));
-    public static final BooleanSetting LIQUID_GLASS_PLAYER_BUTTONS = new BooleanSetting("morphe_liquid_glass_player_buttons", TRUE, parentsAll(LIQUID_GLASS, GLASS_PLAYER_CONTROL_BUTTONS));
+    public static final BooleanSetting LIQUID_GLASS_PLAYER_BUTTONS = new BooleanSetting("morphe_liquid_glass_player_buttons", TRUE, parentsAll(LIQUID_GLASS, GLASS_PLAYER_CONTROL_BUTTONS, GLASS_PLAYER_CONTROLS_PLAYER_BUTTONS));
+    public static final BooleanSetting LIQUID_GLASS_MINIPLAYER_BUTTONS = new BooleanSetting("morphe_liquid_glass_miniplayer_buttons", TRUE, parentsAll(LIQUID_GLASS, GLASS_PLAYER_CONTROL_BUTTONS, GLASS_PLAYER_CONTROLS_MINIPLAYER_BUTTONS));
+    public static final BooleanSetting LIQUID_GLASS_QUICK_ACTIONS = new BooleanSetting("morphe_liquid_glass_quick_actions", TRUE, parentsAll(LIQUID_GLASS, GLASS_PLAYER_CONTROL_BUTTONS, GLASS_PLAYER_CONTROLS_QUICK_ACTIONS));
+    public static final BooleanSetting LIQUID_GLASS_SKIP_BUTTONS = new BooleanSetting("morphe_liquid_glass_skip_buttons", TRUE, parentsAll(LIQUID_GLASS, GLASS_PLAYER_CONTROL_BUTTONS, GLASS_PLAYER_CONTROLS_SKIP_BUTTONS));
+    public static final BooleanSetting LIQUID_GLASS_SWIPE_OVERLAY = new BooleanSetting("morphe_liquid_glass_swipe_overlay", TRUE, parentsAll(LIQUID_GLASS, GLASS_PLAYER_CONTROL_BUTTONS, GLASS_PLAYER_CONTROLS_SWIPE_OVERLAY));
+    public static final BooleanSetting LIQUID_GLASS_HEATMAP = new BooleanSetting("morphe_liquid_glass_heatmap", TRUE, parentsAll(LIQUID_GLASS, GLASS_PLAYER_CONTROL_BUTTONS, GLASS_PLAYER_CONTROLS_HEATMAP));
     public static final BooleanSetting LIQUID_GLASS_SNACKBAR = new BooleanSetting("morphe_liquid_glass_snackbar", TRUE, parentsAll(LIQUID_GLASS, SNACKBAR_GLASS));
     public static final BooleanSetting LIQUID_GLASS_DETACHED_SEARCH = new BooleanSetting("morphe_liquid_glass_detached_search", TRUE, parentsAll(LIQUID_GLASS, NAVIGATION_BAR_GLASS, LIQUID_GLASS_NAVIGATION_BAR));
     public static final BooleanSetting LIQUID_GLASS_HOLD_DRAG_TABS = new BooleanSetting("morphe_liquid_glass_hold_drag_tabs", TRUE, parentsAll(LIQUID_GLASS, NAVIGATION_BAR_GLASS, LIQUID_GLASS_NAVIGATION_BAR));
@@ -1336,6 +1347,7 @@ public class Settings extends SharedYouTubeSettings {
     private static final BooleanSetting ENHANCED_AMBIENT_MODE_DEFAULTS_MIGRATED = new BooleanSetting("morphe_enhanced_ambient_mode_defaults_migrated", FALSE, false, ImportExport.EXCLUDE);
     private static final BooleanSetting ENHANCED_AMBIENT_MODE_PLACEMENT_MIGRATED = new BooleanSetting("morphe_enhanced_ambient_mode_placement_migrated", FALSE, false, ImportExport.EXCLUDE);
     private static final BooleanSetting REPLAY_VIDEO_SWIPE_WITHOUT_BUTTON_MIGRATED = new BooleanSetting("morphe_replay_video_swipe_without_button_migrated", FALSE, false, ImportExport.EXCLUDE);
+    private static final BooleanSetting LIQUID_GLASS_PLAYER_BUTTONS_MIGRATED = new BooleanSetting("morphe_liquid_glass_player_buttons_migrated", FALSE, false, ImportExport.EXCLUDE);
     private static final BooleanSetting DEPRECATED_HIDE_STATUS_BAR = new BooleanSetting("morphe_hide_status_bar", FALSE);
     private static final BooleanSetting DEPRECATED_HIDE_STATUS_BAR_TABLETOP = new BooleanSetting("morphe_hide_status_bar_tabletop", FALSE);
     private static final BooleanSetting DEPRECATED_DISABLE_HDR_VIDEO = new BooleanSetting("morphe_disable_hdr_video", FALSE);
@@ -1542,6 +1554,7 @@ public class Settings extends SharedYouTubeSettings {
         migrateEnhancedAmbientModePlacement();
         migrateSwitchesToLists();
         migrateReplayVideoSwipeWithoutButton();
+        migrateLiquidGlassPlayerButtons();
 
         // SponsorBlock key namespace unification (sb_* -> morphe_sb_*).
         migrateOldSettingToNew(DEPRECATED_SB_PRIVATE_USER_ID, SB_PRIVATE_USER_ID);
@@ -1925,6 +1938,24 @@ public class Settings extends SharedYouTubeSettings {
             REPLAY_VIDEO_SWIPE.save(true);
         }
         REPLAY_VIDEO_SWIPE_WITHOUT_BUTTON_MIGRATED.save(true);
+    }
+
+    /**
+     * One setting turned the liquid glass on or off for everything drawn with the glass player controls, before each
+     * place got its own setting. That setting stays in use, so a marker is the only way to tell this already ran.
+     */
+    private static void migrateLiquidGlassPlayerButtons() {
+        if (LIQUID_GLASS_PLAYER_BUTTONS_MIGRATED.get()) {
+            return;
+        }
+        if (!LIQUID_GLASS_PLAYER_BUTTONS.get()) {
+            LIQUID_GLASS_MINIPLAYER_BUTTONS.save(false);
+            LIQUID_GLASS_QUICK_ACTIONS.save(false);
+            LIQUID_GLASS_SKIP_BUTTONS.save(false);
+            LIQUID_GLASS_SWIPE_OVERLAY.save(false);
+            LIQUID_GLASS_HEATMAP.save(false);
+        }
+        LIQUID_GLASS_PLAYER_BUTTONS_MIGRATED.save(true);
     }
 
     /**

@@ -58,6 +58,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.LithoHostsPatch;
 import app.morphe.extension.shared.patches.glassmenus.BlurRegion;
+import app.morphe.extension.shared.settings.BooleanSetting;
 import app.morphe.extension.shared.settings.preference.ColorListPreference;
 import app.morphe.extension.shared.ui.WindowListeners;
 import app.morphe.extension.shared.ui.glass.GlassBackdrop;
@@ -93,9 +94,47 @@ import app.morphe.extension.youtube.shared.VideoSurfaces;
 public final class GlassPlayerControlsPatch {
 
     @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.S)
-    public static final boolean ENABLED = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+    private static final boolean ENABLED = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
             && isPatchIncluded() && Settings.GLASS_PLAYER_CONTROL_BUTTONS.get()
             && !Settings.HIDE_PLAYER_CONTROL_BUTTONS_BACKGROUND.get();
+
+    /**
+     * Where the glass is drawn. Each place has a setting for the glass and one for the liquid glass.
+     */
+    public enum Surface {
+        /** The control buttons, the video time and the other pills of the player. */
+        PLAYER_BUTTONS(Settings.GLASS_PLAYER_CONTROLS_PLAYER_BUTTONS, Settings.LIQUID_GLASS_PLAYER_BUTTONS),
+        MINIPLAYER_BUTTONS(Settings.GLASS_PLAYER_CONTROLS_MINIPLAYER_BUTTONS, Settings.LIQUID_GLASS_MINIPLAYER_BUTTONS),
+        QUICK_ACTIONS(Settings.GLASS_PLAYER_CONTROLS_QUICK_ACTIONS, Settings.LIQUID_GLASS_QUICK_ACTIONS),
+        SKIP_BUTTONS(Settings.GLASS_PLAYER_CONTROLS_SKIP_BUTTONS, Settings.LIQUID_GLASS_SKIP_BUTTONS),
+        SWIPE_OVERLAY(Settings.GLASS_PLAYER_CONTROLS_SWIPE_OVERLAY, Settings.LIQUID_GLASS_SWIPE_OVERLAY),
+        HEATMAP(Settings.GLASS_PLAYER_CONTROLS_HEATMAP, Settings.LIQUID_GLASS_HEATMAP);
+
+        private static final Surface[] SURFACES = values();
+
+        private final BooleanSetting glass;
+        private final BooleanSetting liquidGlass;
+
+        Surface(BooleanSetting glass, BooleanSetting liquidGlass) {
+            this.glass = glass;
+            this.liquidGlass = liquidGlass;
+        }
+
+        /**
+         * @return If the glass is drawn here, blurred or as liquid glass.
+         */
+        @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.S)
+        public boolean isGlass() {
+            return ENABLED && glass.get();
+        }
+
+        /**
+         * @return If the glass drawn here is liquid glass.
+         */
+        private boolean isLiquidGlass() {
+            return LiquidGlassSettings.isActive(liquidGlass);
+        }
+    }
 
     /** The tint of the glass that is the custom color. */
     public static final String TINT_CUSTOM = ColorListPreference.CUSTOM_COLOR;
@@ -125,35 +164,36 @@ public final class GlassPlayerControlsPatch {
      * @return The background drawn as glass, or the background itself if the glass is off, or if it already
      *         is glass.
      */
-    public static Drawable toGlass(Drawable background) {
-        if (!ENABLED || background instanceof GlassBackground) {
+    public static Drawable toGlass(Drawable background, Surface surface) {
+        if (!surface.isGlass() || background instanceof GlassBackground) {
             return background;
         }
-        return new GlassBackground(background, true, false);
+        return new GlassBackground(background, surface, true, false);
     }
 
     /**
      * Draws the background of a button of the miniplayer as liquid glass, also if the app sets it later.
-     * The background is drawn as before while the liquid glass of the buttons is off, or if the glass player controls
-     * are turned off.
+     * The background is drawn as before while the liquid glass of the buttons is off, or if their glass
+     * is turned off.
      *
      * @param replaced If the liquid glass is drawn without the background, except while the button is pressed.
      */
     public static void setLiquidGlass(View button, boolean replaced) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || !LiquidGlassSettings.isPatchIncluded()
-                || !isPatchIncluded() || !Settings.GLASS_PLAYER_CONTROL_BUTTONS.get()) {
+                || !isPatchIncluded() || !Settings.GLASS_PLAYER_CONTROL_BUTTONS.get()
+                || !Surface.MINIPLAYER_BUTTONS.glass.get()) {
             return;
         }
         ViewTreeObserver.OnPreDrawListener listener = () -> {
             Drawable background = button.getBackground();
             if (background != null && !(background instanceof GlassBackground)
-                    && LiquidGlassSettings.isPlayerButtonsActive()) {
+                    && Surface.MINIPLAYER_BUTTONS.isLiquidGlass()) {
                 // The padding of the background replaces the one of the button, which sets the size of its icon.
                 final int left = button.getPaddingLeft();
                 final int top = button.getPaddingTop();
                 final int right = button.getPaddingRight();
                 final int bottom = button.getPaddingBottom();
-                button.setBackground(new GlassBackground(background, false, replaced));
+                button.setBackground(new GlassBackground(background, Surface.MINIPLAYER_BUTTONS, false, replaced));
                 button.setPadding(left, top, right, bottom);
             }
             return true;
@@ -163,8 +203,18 @@ public final class GlassPlayerControlsPatch {
                 observer -> observer.removeOnPreDrawListener(listener));
     }
 
+    /**
+     * @return If the copy of the video, which every glass over the player shares, can be drawn as liquid glass.
+     */
     private static boolean isLiquidGlassDrawnWithCopy() {
-        return LiquidGlassEngine.SUPPORTED && LiquidGlassSettings.isPlayerButtonsActive();
+        if (LiquidGlassEngine.SUPPORTED) {
+            for (Surface surface : Surface.SURFACES) {
+                if (surface.isLiquidGlass()) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     /**
@@ -208,7 +258,7 @@ public final class GlassPlayerControlsPatch {
      */
     public static void onQuickActionsContainer(ViewGroup container) {
         try {
-            if (!ENABLED || container.getBackground() instanceof QuickActionsGlass) {
+            if (!Surface.QUICK_ACTIONS.isGlass() || container.getBackground() instanceof QuickActionsGlass) {
                 return;
             }
             container.setBackground(new QuickActionsGlass(container.getBackground()));
@@ -280,7 +330,7 @@ public final class GlassPlayerControlsPatch {
      * Called before the heatmap draws its shapes.
      */
     public static void onDrawHeatmap(View heatmap) {
-        if (!ENABLED) {
+        if (!Surface.HEATMAP.isGlass()) {
             return;
         }
         try {
@@ -306,7 +356,7 @@ public final class GlassPlayerControlsPatch {
      * Called in place of {@link Canvas#drawPath} for each shape of the heatmap.
      */
     public static void drawHeatmapShape(Canvas canvas, Path path, Paint paint) {
-        if (ENABLED && drawnHeatmap != null) {
+        if (Surface.HEATMAP.isGlass() && drawnHeatmap != null) {
             try {
                 if (drawnHeatmap.drawShape(canvas, path, paint)) {
                     return;
@@ -325,7 +375,7 @@ public final class GlassPlayerControlsPatch {
      * of the heatmap covers as well.
      */
     public static void drawHeatmapBase(Canvas canvas, float left, float top, float right, float bottom, Paint paint) {
-        if (!ENABLED || drawnHeatmap == null || !drawnHeatmap.isDrawn()) {
+        if (!Surface.HEATMAP.isGlass() || drawnHeatmap == null || !drawnHeatmap.isDrawn()) {
             canvas.drawRect(left, top, right, bottom, paint);
         }
     }
@@ -1150,6 +1200,8 @@ public final class GlassPlayerControlsPatch {
         private final RectF shape = new RectF();
         /** The corner radii of the shape, as of {@link Path#addRoundRect(RectF, float[], Path.Direction)}. */
         private final float[] radii = new float[8];
+        /** What the background belongs to. */
+        private final Surface surface;
         /** If the background is blurred while it is not drawn as liquid glass. */
         private final boolean blur;
         /**
@@ -1171,8 +1223,9 @@ public final class GlassPlayerControlsPatch {
         /** The alpha the blur was last invalidated for, so a view that is not drawn is not invalidated again. */
         private int invalidatedAlpha = -1;
 
-        GlassBackground(Drawable background, boolean blur, boolean replaced) {
+        GlassBackground(Drawable background, Surface surface, boolean blur, boolean replaced) {
             super(background);
+            this.surface = surface;
             this.blur = blur;
             this.replaced = replaced;
         }
@@ -1180,7 +1233,7 @@ public final class GlassPlayerControlsPatch {
         @Override
         public void draw(@NonNull Canvas canvas) {
             View host = getCallback() instanceof View view ? view : null;
-            final boolean liquid = LiquidGlassSettings.isPlayerButtonsActive();
+            final boolean liquid = surface.isLiquidGlass();
             final boolean shaped = (liquid || blur) && host != null && canvas.isHardwareAccelerated() && setShape();
             if (shaped && liquid) {
                 View video = findVideo(host);
@@ -1333,7 +1386,7 @@ public final class GlassPlayerControlsPatch {
                 return null;
             }
             if (state == null || state.background != backgroundState) {
-                state = new GlassState(backgroundState, blur, replaced);
+                state = new GlassState(backgroundState, surface, blur, replaced);
             }
             return state;
         }
@@ -1342,11 +1395,13 @@ public final class GlassPlayerControlsPatch {
     @RequiresApi(Build.VERSION_CODES.S)
     private static final class GlassState extends Drawable.ConstantState {
         private final Drawable.ConstantState background;
+        private final Surface surface;
         private final boolean blur;
         private final boolean replaced;
 
-        GlassState(Drawable.ConstantState background, boolean blur, boolean replaced) {
+        GlassState(Drawable.ConstantState background, Surface surface, boolean blur, boolean replaced) {
             this.background = background;
+            this.surface = surface;
             this.blur = blur;
             this.replaced = replaced;
         }
@@ -1354,13 +1409,13 @@ public final class GlassPlayerControlsPatch {
         @NonNull
         @Override
         public Drawable newDrawable() {
-            return new GlassBackground(background.newDrawable(), blur, replaced);
+            return new GlassBackground(background.newDrawable(), surface, blur, replaced);
         }
 
         @NonNull
         @Override
         public Drawable newDrawable(@Nullable Resources res) {
-            return new GlassBackground(background.newDrawable(res), blur, replaced);
+            return new GlassBackground(background.newDrawable(res), surface, blur, replaced);
         }
 
         @Override
@@ -1412,7 +1467,7 @@ public final class GlassPlayerControlsPatch {
             if (!(getCallback() instanceof ViewGroup container)) {
                 return;
             }
-            final boolean liquid = LiquidGlassSettings.isPlayerButtonsActive();
+            final boolean liquid = Surface.QUICK_ACTIONS.isLiquidGlass();
             View video = canvas.isHardwareAccelerated() ? findVideo(container) : null;
             List<Pill> pills = video != null ? findPills(container) : Collections.emptyList();
             drawnPills = pills;
@@ -1624,7 +1679,7 @@ public final class GlassPlayerControlsPatch {
             final float density = host.getResources().getDisplayMetrics().density;
             colorPaint.setColor(paint.getColor());
             colorPaint.setAlpha(Math.round(paint.getAlpha() * COLOR_SHARE));
-            if (isLiquidGlassDrawnWithCopy() && LiquidGlassEngine.SUPPORTED) {
+            if (Surface.HEATMAP.isLiquidGlass() && LiquidGlassEngine.SUPPORTED) {
                 while (index >= liquidGlass.size()) {
                     liquidGlass.add(new LiquidGlassHeatmap());
                 }

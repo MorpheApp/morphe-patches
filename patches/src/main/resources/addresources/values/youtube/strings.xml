@@ -915,7 +915,19 @@ To access Settings, enable the Settings button via:
 
     <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
     <string name="morphe_glass_player_control_buttons_title">Glass player controls background</string>
-    <string name="morphe_glass_player_control_buttons_summary">Draws the background of the player control buttons, the video time, the fullscreen quick actions, the SponsorBlock skip buttons, the swipe controls overlay and the heatmap shown while seeking as frosted glass. Requires Android 12 or later</string>
+    <string name="morphe_glass_player_control_buttons_summary">Draws the background of the player controls as frosted glass. Choose below where to use it. Requires Android 12 or later</string>
+    <string name="morphe_glass_player_controls_player_buttons_title">Player buttons</string>
+    <string name="morphe_glass_player_controls_player_buttons_summary">Draws the player buttons and the video time as glass</string>
+    <string name="morphe_glass_player_controls_miniplayer_buttons_title">Miniplayer buttons</string>
+    <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Draws the buttons of the minimal miniplayer as glass, and allows liquid glass for the buttons of all miniplayers</string>
+    <string name="morphe_glass_player_controls_quick_actions_title">Fullscreen quick actions</string>
+    <string name="morphe_glass_player_controls_quick_actions_summary">Draws the fullscreen quick actions as glass</string>
+    <string name="morphe_glass_player_controls_skip_buttons_title">SponsorBlock skip buttons</string>
+    <string name="morphe_glass_player_controls_skip_buttons_summary">Draws the SponsorBlock skip buttons as glass</string>
+    <string name="morphe_glass_player_controls_swipe_overlay_title">Swipe controls overlay</string>
+    <string name="morphe_glass_player_controls_swipe_overlay_summary">Draws the swipe controls overlay as glass</string>
+    <string name="morphe_glass_player_controls_heatmap_title">Seekbar heatmap</string>
+    <string name="morphe_glass_player_controls_heatmap_summary">Draws the heatmap shown while seeking as glass</string>
     <string name="morphe_glass_player_control_buttons_edge_title">Glass player controls edge</string>
     <string name="morphe_glass_player_control_buttons_edge_summary">Draws the light edge around the glass of the player controls</string>
     <string name="morphe_glass_player_control_buttons_tint_title">Glass player controls tint</string>
@@ -1995,8 +2007,12 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <string name="morphe_liquid_glass_menus_title">Menus and popups</string>
     <string name="morphe_liquid_glass_miniplayer_summary">Applies liquid glass to the glass minimal miniplayer</string>
     <string name="morphe_liquid_glass_navigation_bar_summary">Applies liquid glass to the glass navigation bar</string>
-    <string name="morphe_liquid_glass_player_buttons_summary">Applies liquid glass to the glass player controls, to the heatmap shown while seeking and to the miniplayer buttons if the glass player controls are turned on</string>
-    <string name="morphe_liquid_glass_player_buttons_title">Player and miniplayer buttons</string>
+    <string name="morphe_liquid_glass_player_buttons_summary">Applies liquid glass to the player buttons and the video time</string>
+    <string name="morphe_liquid_glass_miniplayer_buttons_summary">Applies liquid glass to the miniplayer buttons</string>
+    <string name="morphe_liquid_glass_quick_actions_summary">Applies liquid glass to the fullscreen quick actions</string>
+    <string name="morphe_liquid_glass_skip_buttons_summary">Applies liquid glass to the SponsorBlock skip buttons</string>
+    <string name="morphe_liquid_glass_swipe_overlay_summary">Applies liquid glass to the swipe controls overlay</string>
+    <string name="morphe_liquid_glass_heatmap_summary">Applies liquid glass to the heatmap shown while seeking</string>
     <string name="morphe_liquid_glass_snackbar_summary">Applies liquid glass to the glass snackbar</string>
     <string name="morphe_liquid_glass_studio_detached_search_summary">Shows a search button in its own glass circle</string>
     <string name="morphe_liquid_glass_studio_detached_search_title">Detached search button</string>

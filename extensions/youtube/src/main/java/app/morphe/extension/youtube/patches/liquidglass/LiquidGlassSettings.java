@@ -32,7 +32,10 @@ public final class LiquidGlassSettings {
         return false; // Modified during patching.
     }
 
-    private static boolean isActive(BooleanSetting surface) {
+    /**
+     * @param surface The setting of where the liquid glass is drawn.
+     */
+    public static boolean isActive(BooleanSetting surface) {
         return isPatchIncluded() && Settings.LIQUID_GLASS.get() && surface.get();
     }
 
@@ -50,10 +53,6 @@ public final class LiquidGlassSettings {
 
     public static boolean isBadgesActive() {
         return isActive(Settings.LIQUID_GLASS_BADGES);
-    }
-
-    public static boolean isPlayerButtonsActive() {
-        return isActive(Settings.LIQUID_GLASS_PLAYER_BUTTONS);
     }
 
     public static boolean isSnackbarActive() {
