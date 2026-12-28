@@ -47,7 +47,7 @@ public final class HidePlayerOverlayButtonsPatch {
     private static final int INLINE_CAPTIONS_BUTTON_CONTAINER_ID =
             ResourceUtils.getIdentifier(ResourceType.ID, "caption_toggle_container");
 
-    private static final int CONTROL_BUTTONS_BACKGROUND_OPACITY =
+    static final int CONTROL_BUTTONS_BACKGROUND_OPACITY =
             SeekBarPreference.clampToRange(Settings.PLAYER_CONTROL_BUTTONS_BACKGROUND_OPACITY);
 
     /** At the app default the drawables are left untouched, so the stock look stays exact. */

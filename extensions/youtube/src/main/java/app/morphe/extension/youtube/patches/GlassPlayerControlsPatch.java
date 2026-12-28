@@ -54,6 +54,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 import java.util.WeakHashMap;
+import java.util.function.Supplier;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -74,9 +75,9 @@ import app.morphe.extension.youtube.shared.LithoMountedDrawables;
 import app.morphe.extension.youtube.shared.VideoSurfaces;
 
 /**
- * Draws the dark backgrounds of the player control buttons, of the video time, of the quick actions of the
- * fullscreen player, of the SponsorBlock skip buttons and of the swipe controls overlay, and the heatmap shown
- * while seeking, as frosted glass.
+ * Draws the dark backgrounds of the player control buttons, of the video time, of the texts of the seekbar
+ * thumbnail, of the quick actions of the fullscreen player, of the SponsorBlock skip buttons and of the swipe
+ * controls overlay, and the heatmap shown while seeking, as frosted glass.
  * <p>
  * The video is a surface below the window, so it is blurred within each background by the window blur
  * ({@link BlurRegion}). As the other glass of the app, the glass does not depend on the window blur: while the system
@@ -103,7 +104,7 @@ public final class GlassPlayerControlsPatch {
      * Where the glass is drawn. Each place has a setting for the glass and one for the liquid glass.
      */
     public enum Surface {
-        /** The control buttons, the video time and the other pills of the player. */
+        /** The control buttons, the video time, the other pills of the player and the texts of the seekbar thumbnail. */
         PLAYER_BUTTONS(Settings.GLASS_PLAYER_CONTROLS_PLAYER_BUTTONS, Settings.LIQUID_GLASS_PLAYER_BUTTONS),
         MINIPLAYER_BUTTONS(Settings.GLASS_PLAYER_CONTROLS_MINIPLAYER_BUTTONS, Settings.LIQUID_GLASS_MINIPLAYER_BUTTONS),
         QUICK_ACTIONS(Settings.GLASS_PLAYER_CONTROLS_QUICK_ACTIONS, Settings.LIQUID_GLASS_QUICK_ACTIONS),
@@ -169,7 +170,16 @@ public final class GlassPlayerControlsPatch {
         if (!surface.isGlass() || background instanceof GlassBackground) {
             return background;
         }
-        return new GlassBackground(background, surface, true, false);
+        return new GlassBackground(background, surface, true, false, null);
+    }
+
+    /**
+     * @param behind What is behind the background, if it's not in the player, such as in a popup: a view of the
+     *               player whose video is behind it, or an image view whose image is.
+     * @return The background drawn as glass, or the background itself if the glass is off.
+     */
+    public static Drawable toGlass(Drawable background, Surface surface, Supplier<View> behind) {
+        return surface.isGlass() ? new GlassBackground(background, surface, true, false, behind) : background;
     }
 
     /**
@@ -194,7 +204,7 @@ public final class GlassPlayerControlsPatch {
                 final int top = button.getPaddingTop();
                 final int right = button.getPaddingRight();
                 final int bottom = button.getPaddingBottom();
-                button.setBackground(new GlassBackground(background, Surface.MINIPLAYER_BUTTONS, false, replaced));
+                button.setBackground(new GlassBackground(background, Surface.MINIPLAYER_BUTTONS, false, replaced, null));
                 button.setPadding(left, top, right, bottom);
             }
             return true;
@@ -603,6 +613,8 @@ public final class GlassPlayerControlsPatch {
         static final VideoCopy PLAYER = new VideoCopy(false);
         /** The copy of the video that plays in the feed, for the badges over it. */
         static final VideoCopy FEED = new VideoCopy(true);
+        /** The copy of the image behind a glass that is over an image, such as the thumbnail of the seekbar preview. */
+        static final VideoCopy IMAGE = new VideoCopy(false);
         /** The copy of the video behind a snackbar, which can be shown over any player and over the feed. */
         static final VideoCopy SNACKBAR = new VideoCopy(true);
 
@@ -655,10 +667,11 @@ public final class GlassPlayerControlsPatch {
          * What the view of a thumbnail showed when it was copied. It is the same at any size of the view, such as
          * while the player is minimized, as long as the same part of the thumbnail is seen.
          *
+         * @param image  The bitmap of the thumbnail, as an image view can show another one with the same drawable.
          * @param area   Where the thumbnail is on the copy.
          * @param height The height of the copy.
          */
-        private record Cover(@Nullable Drawable drawable, Rect area, int height) {
+        private record Cover(@Nullable Drawable drawable, @Nullable Bitmap image, Rect area, int height) {
         }
 
         private record ReadableCover(Bitmap hardware, @Nullable Bitmap readable) {
@@ -739,7 +752,8 @@ public final class GlassPlayerControlsPatch {
             }
             Rect copyArea = new Rect();
             area.round(copyArea);
-            Cover cover = new Cover(drawable, copyArea, copyHeight);
+            Bitmap bitmap = drawable instanceof BitmapDrawable image ? image.getBitmap() : null;
+            Cover cover = new Cover(drawable, bitmap, copyArea, copyHeight);
             if (cover.equals(shownCover)) {
                 return;
             }
@@ -748,12 +762,10 @@ public final class GlassPlayerControlsPatch {
             Canvas canvas = new Canvas(copy);
             // The app shows the thumbnail on black.
             canvas.drawColor(Color.BLACK);
-            if (drawable instanceof BitmapDrawable image && image.getBitmap() != null
-                    && image.getBitmap().getConfig() == Bitmap.Config.HARDWARE) {
+            if (bitmap != null && bitmap.getConfig() == Bitmap.Config.HARDWARE) {
                 // Cannot be drawn on a bitmap.
-                Bitmap hardware = image.getBitmap();
-                if (readableCover == null || readableCover.hardware != hardware) {
-                    readableCover = new ReadableCover(hardware, hardware.copy(Bitmap.Config.ARGB_8888, false));
+                if (readableCover == null || readableCover.hardware != bitmap) {
+                    readableCover = new ReadableCover(bitmap, bitmap.copy(Bitmap.Config.ARGB_8888, false));
                 }
                 if (readableCover.readable != null) {
                     canvas.drawBitmap(readableCover.readable, null, copyArea, new Paint(Paint.FILTER_BITMAP_FLAG));
@@ -767,8 +779,10 @@ public final class GlassPlayerControlsPatch {
             }
             shown = copy;
             shownCover = cover;
-            VideoTint.setCover(copy);
-            Logger.printDebug(() -> "Player controls glass shows what covers the video");
+            if (this == PLAYER) {
+                VideoTint.setCover(copy);
+                Logger.printDebug(() -> "Player controls glass shows what covers the video");
+            }
             updateDrawnGlass();
         }
 
@@ -1028,9 +1042,17 @@ public final class GlassPlayerControlsPatch {
         private boolean drawnWithCopy;
         /** If the glass was last not drawn, as it was not over the video. */
         private boolean drawnBesideVideo;
+        /** See {@link #toGlass(Drawable, Surface, Supplier)}, or null if the glass is in the player. */
+        @Nullable
+        final Supplier<View> behind;
 
         WatchedGlass(@Nullable Drawable background) {
+            this(background, null);
+        }
+
+        WatchedGlass(@Nullable Drawable background, @Nullable Supplier<View> behind) {
             super(background);
+            this.behind = behind;
         }
 
         /**
@@ -1067,7 +1089,8 @@ public final class GlassPlayerControlsPatch {
                 }
                 VideoTint.step();
                 View surface = surfaceRef.get();
-                View video = surface == null ? null : findCoverOrVideo(host, surface);
+                View player = behind == null ? host : behind.get();
+                View video = surface == null || player == null ? null : findCoverOrVideo(player, surface);
                 final boolean videoChanged = video != null && video != drawnVideoRef.get();
                 if (videoChanged) {
                     // Once, even if the glass is then not drawn.
@@ -1081,7 +1104,7 @@ public final class GlassPlayerControlsPatch {
                 boolean videoMoved = false;
                 if (drawnWithCopy && video != null && host.isShown() && getShownAlpha(255, host, null) > 0) {
                     // The video changes while the controls are shown, but they are not drawn again.
-                    VideoCopy.PLAYER.keepCopying(this, video);
+                    copyOf(surface).keepCopying(this, video);
                     videoMoved = updateVideoRect(host, video);
                 } else if (drawnBesideVideo && video != null) {
                     // The video can move below the glass, such as when it is zoomed.
@@ -1101,15 +1124,20 @@ public final class GlassPlayerControlsPatch {
         @Nullable
         final View findVideo(View host) {
             View surface = surfaceRef.get();
+            View player = behind == null ? host : behind.get();
+            if (player == null) {
+                return null;
+            }
             if (surface == null || !surface.isAttachedToWindow() || !surface.isShown() || surface.getAlpha() == 0) {
-                surface = VideoSurfaces.findVideoSurface(host, MAX_VIDEO_ANCESTORS);
+                surface = player instanceof ImageView ? player
+                        : VideoSurfaces.findVideoSurface(player, MAX_VIDEO_ANCESTORS);
                 surfaceRef = new WeakReference<>(surface);
             }
             if (surface == null) {
                 logGlassMode("no video found");
                 return null;
             }
-            View video = findCoverOrVideo(host, surface);
+            View video = findCoverOrVideo(player, surface);
             if (video != drawnVideoRef.get()) {
                 drawnVideoRef = new WeakReference<>(video);
             }
@@ -1124,7 +1152,8 @@ public final class GlassPlayerControlsPatch {
             final boolean enabled = BlurRegion.isWindowBlurEnabled(host);
             drawnWindowBlurEnabled = enabled;
             BlurRegion.logBlurEnabled(host.getContext(), enabled);
-            return enabled && !WINDOW_BLUR_LOST_AFTER_FADE && video instanceof SurfaceView;
+            // The window blur belongs to the window it was created for, and a popup has another one each time it's shown.
+            return enabled && !WINDOW_BLUR_LOST_AFTER_FADE && behind == null && video instanceof SurfaceView;
         }
 
         /**
@@ -1160,7 +1189,14 @@ public final class GlassPlayerControlsPatch {
         @Nullable
         final Bitmap videoCopy(View video) {
             drawnWithCopy = true;
-            return VideoCopy.PLAYER.get(this, video);
+            return copyOf(surfaceRef.get()).get(this, video);
+        }
+
+        /**
+         * @param surface The surface of the video, or the image view that is behind the glass.
+         */
+        private static VideoCopy copyOf(@Nullable View surface) {
+            return surface instanceof ImageView ? VideoCopy.IMAGE : VideoCopy.PLAYER;
         }
 
         /**
@@ -1245,8 +1281,9 @@ public final class GlassPlayerControlsPatch {
         /** The alpha the blur was last invalidated for, so a view that is not drawn is not invalidated again. */
         private int invalidatedAlpha = -1;
 
-        GlassBackground(Drawable background, Surface surface, boolean blur, boolean replaced) {
-            super(background);
+        GlassBackground(Drawable background, Surface surface, boolean blur, boolean replaced,
+                        @Nullable Supplier<View> behind) {
+            super(background, behind);
             this.surface = surface;
             this.blur = blur;
             this.replaced = replaced;
@@ -1408,7 +1445,7 @@ public final class GlassPlayerControlsPatch {
                 return null;
             }
             if (state == null || state.background != backgroundState) {
-                state = new GlassState(backgroundState, surface, blur, replaced);
+                state = new GlassState(backgroundState, surface, blur, replaced, behind);
             }
             return state;
         }
@@ -1420,24 +1457,28 @@ public final class GlassPlayerControlsPatch {
         private final Surface surface;
         private final boolean blur;
         private final boolean replaced;
+        @Nullable
+        private final Supplier<View> behind;
 
-        GlassState(Drawable.ConstantState background, Surface surface, boolean blur, boolean replaced) {
+        GlassState(Drawable.ConstantState background, Surface surface, boolean blur, boolean replaced,
+                   @Nullable Supplier<View> behind) {
             this.background = background;
             this.surface = surface;
             this.blur = blur;
             this.replaced = replaced;
+            this.behind = behind;
         }
 
         @NonNull
         @Override
         public Drawable newDrawable() {
-            return new GlassBackground(background.newDrawable(), surface, blur, replaced);
+            return new GlassBackground(background.newDrawable(), surface, blur, replaced, behind);
         }
 
         @NonNull
         @Override
         public Drawable newDrawable(@Nullable Resources res) {
-            return new GlassBackground(background.newDrawable(res), surface, blur, replaced);
+            return new GlassBackground(background.newDrawable(res), surface, blur, replaced, behind);
         }
 
         @Override
