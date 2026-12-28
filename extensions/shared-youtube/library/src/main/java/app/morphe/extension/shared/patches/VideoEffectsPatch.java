@@ -922,18 +922,27 @@ public final class VideoEffectsPatch {
      * If the size of a surface changes, Android scales the frame that is still shown as if it already had
      * the new size. Frames of the decoder are scaled to the surface, but frames drawn with OpenGL are not,
      * so the video is zoomed until the next frame is drawn. To prevent that, the surface is as large as
-     * the screen and keeps its size if the quality changes. It only grows if the video is larger.
+     * the screen and keeps its size if the quality changes, also to a quality larger than the screen.
      */
     public static void setVideoSize(int width, int height) {
         videoWidth = width;
         videoHeight = height;
         try {
             if (width > 0 && height > 0 && isEnabled() && glVideoRendererUsed) {
+                Point screen = new Point();
+                Utils.getContext().getSystemService(WindowManager.class).getDefaultDisplay().getRealSize(screen);
+                final int screenLong = Math.max(screen.x, screen.y);
+                final int screenShort = Math.min(screen.x, screen.y);
+                final float screenScale = Math.min(
+                        (float) screenLong / Math.max(width, height),
+                        (float) screenShort / Math.min(width, height));
+
                 String videoId = currentVideoId;
+                // The screen of a foldable can become larger while the video plays.
                 // The app also uses this size for the aspect ratio of the player.
                 // Qualities with another aspect ratio, such as with black bars, need another surface size.
                 if (videoId != null && videoId.equals(surfaceVideoId)
-                        && width <= surfaceWidth && height <= surfaceHeight
+                        && surfaceWidth >= width * screenScale * (1 - SURFACE_ASPECT_RATIO_TOLERANCE)
                         && Math.abs((float) width * surfaceHeight / (height * (float) surfaceWidth) - 1)
                         < SURFACE_ASPECT_RATIO_TOLERANCE) {
                     Logger.printDebug(() -> "Video size changed to: " + width + "x" + height
@@ -941,13 +950,7 @@ public final class VideoEffectsPatch {
                     return;
                 }
 
-                Point screen = new Point();
-                Utils.getContext().getSystemService(WindowManager.class).getDefaultDisplay().getRealSize(screen);
-                final int screenLong = Math.max(screen.x, screen.y);
-                final int screenShort = Math.min(screen.x, screen.y);
-                final float scale = Math.max(1, Math.min(
-                        (float) screenLong / Math.max(width, height),
-                        (float) screenShort / Math.min(width, height)));
+                final float scale = Math.max(1, screenScale);
                 surfaceVideoId = videoId;
                 surfaceWidth = Math.round(width * scale);
                 surfaceHeight = Math.round(height * scale);
