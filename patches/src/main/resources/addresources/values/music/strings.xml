@@ -1707,7 +1707,26 @@ Lyrics come from third-party services that are not affiliated with, sponsored, o
     <string name="morphe_music_smart_downloads_only_opened">Only opened, forgotten after today</string>
     <string name="morphe_music_smart_downloads_clear_opened">Clear unplayed</string>
     <string name="morphe_music_smart_downloads_toast_opened_cleared">%s unplayed songs cleared</string>
-
+    <string name="morphe_music_smart_downloads_sync_category_title">Cloud backup &amp; sync</string>
+    <string name="morphe_music_smart_downloads_cloud_sync_title">Google account sync</string>
+    <string name="morphe_music_smart_downloads_cloud_sync_summary_on">Automatically backs up and restores Smart Downloads across devices using a private YouTube playlist.</string>
+    <string name="morphe_music_smart_downloads_cloud_sync_summary_off">Cloud backup and restore are disabled.</string>
+    <string name="morphe_music_smart_downloads_sync_schedule_title">Auto-backup schedule</string>
+    <string name="morphe_music_smart_downloads_sync_schedule_summary">Choose how often Smart Downloads backs up your tracks and progress.</string>
+    <string name="morphe_music_smart_downloads_sync_now_title">Back up now</string>
+    <string name="morphe_music_smart_downloads_restore_now_title">Restore from Google account</string>
+    <string name="morphe_music_smart_downloads_sync_never">Last backup: Never</string>
+    <string name="morphe_music_smart_downloads_sync_last_format">Last backup: %s</string>
+    <string name="morphe_music_smart_downloads_sync_backing_up">Backing up Smart Downloads…</string>
+    <string name="morphe_music_smart_downloads_sync_restoring">Checking your Google account for backups…</string>
+    <string name="morphe_music_smart_downloads_sync_session_not_ready">Play any song or browse Home first to initialize your Google session.</string>
+    <string name="morphe_music_smart_downloads_sync_backup_success">Backed up %d Smart Downloads tracks to your Google account.</string>
+    <string name="morphe_music_smart_downloads_sync_backup_failed">Cloud backup failed. Check connection and try again.</string>
+    <string name="morphe_music_smart_downloads_sync_no_backup_found">No Smart Downloads cloud backup found on this Google account.</string>
+    <string name="morphe_music_smart_downloads_sync_restore_failed">Cloud restore failed. Check connection and try again.</string>
+    <string name="morphe_music_smart_downloads_sync_welcome_title">Smart Downloads</string>
+    <string name="morphe_music_smart_downloads_sync_welcome_message">Hey I\'m back with your Favorites! Restored %1$d tracked songs (%2$d queued to download).</string>
+    
     <!-- misc.assistant.settingsAssistantPatch -->
     <string name="morphe_settings_assistant_hint">e.g. hide the upgrade button, show lyrics, skip sponsored segments</string>
     <string name="morphe_settings_assistant_offtopic_note">I only find settings to customize and mod the YouTube Music app. Try something like \"hide the upgrade button\" or \"show lyrics\"</string>
