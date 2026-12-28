@@ -12,6 +12,7 @@ import android.os.Bundle;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
+import java.util.Map;
 import java.util.WeakHashMap;
 
 import app.morphe.extension.reddit.settings.Settings;
@@ -33,29 +34,28 @@ public final class FeedFollowSwipePatch {
 
     private static final String ARG_SELECTED_LINK_ID = "selectedLinkId";
 
-    private static final WeakHashMap<Object, PagerState> pagers = new WeakHashMap<>();
+    /**
+     * Post pagers opened from a feed, and the post each was opened with.
+     */
+    private static final Map<Object, OpenedPost> pagers = new WeakHashMap<>();
 
+    /**
+     * Last post opened from a feed, until the next post pager is created.
+     */
     @Nullable
     private static OpenedPost lastOpened;
 
     private static final class OpenedPost {
         final WeakReference<OpenedPostProvider> provider;
         final String postId;
-
-        OpenedPost(WeakReference<OpenedPostProvider> provider, String postId) {
-            this.provider = provider;
-            this.postId = postId;
-        }
-    }
-
-    private static final class PagerState {
-        final WeakReference<OpenedPostProvider> provider;
-        final String openedPostId;
+        /**
+         * If another post was selected in the pager.
+         */
         boolean swiped;
 
-        PagerState(WeakReference<OpenedPostProvider> provider, String openedPostId) {
-            this.provider = provider;
-            this.openedPostId = openedPostId;
+        OpenedPost(OpenedPostProvider provider, String postId) {
+            this.provider = new WeakReference<>(provider);
+            this.postId = postId;
         }
     }
 
@@ -73,10 +73,10 @@ public final class FeedFollowSwipePatch {
      * Called when a post is opened from a feed, before "Keep feed position" can return early.
      */
     public static synchronized void onPostOpened(OpenedPostProvider provider, @Nullable String id) {
-        if (!Settings.FEED_FOLLOWS_SWIPE.get()) return;
         try {
-            if (provider == null || id == null) return;
-            lastOpened = new OpenedPost(new WeakReference<>(provider), PostIds.withoutPrefix(id));
+            if (!Settings.FEED_FOLLOWS_SWIPE.get() || id == null) return;
+
+            lastOpened = new OpenedPost(provider, PostIds.withoutPrefix(id));
         } catch (Exception ex) {
             Logger.printException(() -> "onPostOpened failure", ex);
         }
@@ -88,18 +88,18 @@ public final class FeedFollowSwipePatch {
      * Pairs a newly created post pager with the feed provider that opened it.
      */
     public static synchronized void onPagerCreated(Object screen, @Nullable Bundle args) {
-        if (!Settings.FEED_FOLLOWS_SWIPE.get()) return;
         try {
+            if (!Settings.FEED_FOLLOWS_SWIPE.get()) return;
+
             OpenedPost opened = lastOpened;
             lastOpened = null;
-            if (opened == null || screen == null || args == null) return;
+            if (opened == null || args == null) return;
 
-            OpenedPostProvider provider = opened.provider.get();
+            // The pager can also be opened from elsewhere, such as a link or a notification.
             String selectedId = args.getString(ARG_SELECTED_LINK_ID);
-            if (provider == null || selectedId == null) return;
-            if (!opened.postId.equals(PostIds.withoutPrefix(selectedId))) return;
+            if (selectedId == null || !opened.postId.equals(PostIds.withoutPrefix(selectedId))) return;
 
-            pagers.put(screen, new PagerState(opened.provider, opened.postId));
+            pagers.put(screen, opened);
         } catch (Exception ex) {
             Logger.printException(() -> "onPagerCreated failure", ex);
         }
@@ -110,24 +110,23 @@ public final class FeedFollowSwipePatch {
      * <p>
      * Updates the feed provider's last visited post id when the user swipes to another post.
      */
-    public static synchronized void onPageSelected(Object screen, @Nullable PostPage page, @Nullable String id) {
-        if (!Settings.FEED_FOLLOWS_SWIPE.get()) return;
+    public static synchronized void onPageSelected(Object screen, PostPage page, String id) {
         try {
-            if (screen == null || page == null || id == null) return;
+            if (!Settings.FEED_FOLLOWS_SWIPE.get()) return;
 
-            PagerState state = pagers.get(screen);
+            OpenedPost opened = pagers.get(screen);
             // Only ads have another id than their base post,
             // and an id that is not in the feed moves it back to the first post.
-            if (state == null || !id.equals(page.patch_getBasePostId())) return;
+            if (opened == null || !id.equals(page.patch_getBasePostId())) return;
 
-            OpenedPostProvider provider = state.provider.get();
+            // Can also be called for the post the pager was opened with. Without a swipe
+            // the feed is left as is, so "Keep feed position" still works.
+            if (!opened.swiped && opened.postId.equals(PostIds.withoutPrefix(id))) return;
+            opened.swiped = true;
+
+            OpenedPostProvider provider = opened.provider.get();
             if (provider == null) return;
 
-            if (!state.swiped && state.openedPostId.equals(PostIds.withoutPrefix(id))) {
-                return;
-            }
-
-            state.swiped = true;
             provider.patch_setOpenedPost(id);
             // Next to a side panel or behind a bottom sheet the feed stays visible,
             // so Reddit does not apply the updated id by itself.

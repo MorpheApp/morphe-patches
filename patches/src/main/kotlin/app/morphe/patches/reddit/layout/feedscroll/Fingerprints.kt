@@ -13,11 +13,9 @@ import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.newInstance
 import app.morphe.patcher.string
+import app.morphe.patches.reddit.layout.volumekeys.PostDetailPagerPageSelectedFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-
-private const val POST_DETAIL_PAGER_SCREEN_CLASS =
-    "Lcom/reddit/frontpage/presentation/listing/linkpager/refactor/PostDetailPagerScreen;"
 
 /**
  * toString of the feed view state (com.reddit.feeds `Feed(sections=..., lastPostIdVisited=...)`).
@@ -102,7 +100,7 @@ internal object PostDetailPageToStringFingerprint : Fingerprint(
  * Primary constructor of the post detail pager screen.
  */
 internal object PostDetailPagerConstructorFingerprint : Fingerprint(
-    definingClass = POST_DETAIL_PAGER_SCREEN_CLASS,
+    classFingerprint = PostDetailPagerPageSelectedFingerprint,
     name = "<init>",
     parameters = listOf("Landroid/os/Bundle;"),
     filters = listOf(
@@ -111,28 +109,6 @@ internal object PostDetailPagerConstructorFingerprint : Fingerprint(
             name = "<init>",
             parameters = listOf("Landroid/os/Bundle;"),
             returnType = "V"
-        )
-    )
-)
-
-/**
- * Updates the post detail pager's active post id and page model when the shown post changes.
- */
-internal object PostDetailPagerPageChangedFingerprint : Fingerprint(
-    definingClass = POST_DETAIL_PAGER_SCREEN_CLASS,
-    isStatic = true,
-    returnType = "V",
-    parameters = listOf(POST_DETAIL_PAGER_SCREEN_CLASS, "I"),
-    filters = listOf(
-        fieldAccess(
-            opcode = Opcode.IPUT_OBJECT,
-            definingClass = POST_DETAIL_PAGER_SCREEN_CLASS,
-            type = "Ljava/lang/String;"
-        ),
-        fieldAccess(
-            opcode = Opcode.IPUT_OBJECT,
-            definingClass = POST_DETAIL_PAGER_SCREEN_CLASS,
-            type = { PostDetailPageToStringFingerprint.originalClassDef.type }
         )
     )
 )

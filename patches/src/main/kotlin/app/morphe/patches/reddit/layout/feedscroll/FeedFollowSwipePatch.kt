@@ -9,7 +9,9 @@ package app.morphe.patches.reddit.layout.feedscroll
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.validate
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patches.reddit.layout.volumekeys.PostDetailPagerPageSelectedFingerprint
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_40_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
@@ -86,10 +88,17 @@ val feedFollowSwipePatch = patch(
             )
         }
 
-        PostDetailPagerPageChangedFingerprint.let {
-            val linkIdMatch = it.instructionMatches[0]
-            val pageRegister = it.instructionMatches[1].getInstruction<TwoRegisterInstruction>().registerA
+        PostDetailPagerPageSelectedFingerprint.let {
+            val linkIdMatch = it.instructionMatches[1]
+            val pageMatch = it.instructionMatches[2]
             val linkIdRegister = linkIdMatch.getInstruction<TwoRegisterInstruction>().registerA
+            val pageRegister = pageMatch.getInstruction<TwoRegisterInstruction>().registerA
+
+            if (validate) {
+                check(pageMatch.fieldReference.type == PostDetailPageToStringFingerprint.originalClassDef.type) {
+                    "Unexpected page model type: ${pageMatch.fieldReference.type}"
+                }
+            }
 
             it.method.addInstructions(
                 linkIdMatch.index + 1,
