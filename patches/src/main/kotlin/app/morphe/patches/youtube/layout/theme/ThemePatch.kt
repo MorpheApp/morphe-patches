@@ -627,13 +627,11 @@ val themePatch = baseThemePatch(
             val transparentTopBar = "$EXTENSION_CLASS->useTransparentTopBar(Z)Z"
             // The header of a page, such as the one of a channel, gets the background of the theme
             // only while the page transition flag is off.
-            val headerFlagFingerprints = buildList {
-                add(PageTransitionTopBarBackgroundFeatureFlagFingerprint)
-                if (is_21_41_or_greater)
-                    add(ChannelHeaderBelowTopBarFeatureFlagFingerprint)
+            PageTransitionTopBarBackgroundFeatureFlagFingerprint.matchAllMethodIndicesForEach { index ->
+                insertLiteralOverride(index, "$EXTENSION_CLASS->usePageTransitionTopBarBackground(Z)Z")
             }
-            headerFlagFingerprints.forEach { fingerprint ->
-                fingerprint.matchAllMethodIndicesForEach { index ->
+            if (is_21_41_or_greater) {
+                ChannelHeaderBelowTopBarFeatureFlagFingerprint.matchAllMethodIndicesForEach { index ->
                     insertLiteralOverride(index, transparentTopBar)
                 }
             }
