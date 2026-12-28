@@ -7,7 +7,14 @@
 
 package app.morphe.extension.music.patches.subscriptions;
 
-import android.graphics.drawable.GradientDrawable;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PixelFormat;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.view.Gravity;
 import android.widget.ImageView;
 
@@ -74,7 +81,8 @@ public final class NewEntriesDot {
                     Settings.SUBSCRIPTIONS_SEEN_ENTRIES.save(String.join(SEPARATOR, ids));
                     icon.setForeground(null);
                 } else {
-                    icon.setForeground(hasNewEntries(ids, Settings.SUBSCRIPTIONS_SEEN_ENTRIES.get()) ? createDot() : null);
+                    icon.setForeground(hasNewEntries(ids, Settings.SUBSCRIPTIONS_SEEN_ENTRIES.get())
+                            ? new DotDrawable(icon) : null);
                     icon.setForegroundGravity(Gravity.TOP | Gravity.END);
                 }
             });
@@ -92,11 +100,69 @@ public final class NewEntriesDot {
         return ids.stream().limit(COMPARED_ENTRIES).anyMatch(id -> !seenIds.contains(id));
     }
 
-    private static GradientDrawable createDot() {
-        GradientDrawable dot = new GradientDrawable();
-        dot.setShape(GradientDrawable.OVAL);
-        dot.setColor(COLOR);
-        dot.setSize(Dim.dp7, Dim.dp7);
-        return dot;
+    /**
+     * Dot at the top right corner of the icon itself. The image view can be larger than the icon drawn in it.
+     */
+    private static final class DotDrawable extends Drawable {
+        private static final int SIZE = Dim.dp7;
+
+        private final ImageView icon;
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Rect bounds = new Rect();
+        private final RectF drawn = new RectF();
+
+        DotDrawable(ImageView icon) {
+            this.icon = icon;
+            paint.setColor(COLOR);
+        }
+
+        @Override
+        public void draw(Canvas canvas) {
+            Drawable image = icon.getDrawable();
+            if (image == null) return;
+
+            Rect iconBounds = image.getBounds();
+            if (iconBounds.isEmpty()) {
+                iconBounds.set(0, 0, image.getIntrinsicWidth(), image.getIntrinsicHeight());
+            }
+            if (iconBounds.isEmpty()) return;
+
+            drawn.set(iconBounds);
+            Matrix matrix = icon.getImageMatrix();
+            if (!matrix.isIdentity()) {
+                matrix.mapRect(drawn);
+            }
+            drawn.offset(icon.getPaddingLeft(), icon.getPaddingTop());
+
+            final float radius = SIZE / 2f;
+            canvas.drawCircle(drawn.right - radius, drawn.top + radius, radius, paint);
+        }
+
+        @Override
+        public int getIntrinsicWidth() {
+            return SIZE;
+        }
+
+        @Override
+        public int getIntrinsicHeight() {
+            return SIZE;
+        }
+
+        @Override
+        public void setAlpha(int alpha) {
+            paint.setAlpha(alpha);
+            invalidateSelf();
+        }
+
+        @Override
+        public void setColorFilter(ColorFilter colorFilter) {
+            paint.setColorFilter(colorFilter);
+            invalidateSelf();
+        }
+
+        @Override
+        public int getOpacity() {
+            return PixelFormat.TRANSLUCENT;
+        }
     }
 }
