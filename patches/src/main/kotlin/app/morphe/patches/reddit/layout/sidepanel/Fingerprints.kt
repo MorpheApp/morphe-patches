@@ -10,9 +10,11 @@ package app.morphe.patches.reddit.layout.sidepanel
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.newInstance
 import app.morphe.patcher.opcode
+import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -154,4 +156,94 @@ internal object ScreenPushFingerprint : Fingerprint(
             returnType = "V"
         )
     )
+)
+
+/**
+ * Search comments icon button in the post top bar. 2026.24.0+
+ */
+internal object SearchCommentsButtonFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("J", "Lkotlin/jvm/functions/Function1;", "L", "L", "I"),
+    filters = listOf(
+        string("action_search_comments")
+    )
+)
+
+/**
+ * Lays out the action buttons in the post top bar. 2026.24.0+
+ */
+internal object PostTopBarActionsFingerprint : Fingerprint(
+    name = "invoke",
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("Ljava/lang/Object;", "Ljava/lang/Object;"),
+    filters = listOf(
+        // startReplaceGroup(key)
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            parameters = listOf("I"),
+            returnType = "V"
+        ),
+        // Icon color.
+        fieldAccess(
+            opcode = Opcode.IGET_WIDE,
+            type = "J"
+        ),
+        // Event handler.
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            type = "Lkotlin/jvm/functions/Function1;"
+        ),
+        methodCall(reference = { SearchCommentsButtonFingerprint.originalMethod }),
+        // endReplaceGroup()
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            parameters = listOf("Z"),
+            returnType = "V"
+        )
+    )
+)
+
+/**
+ * Static initializer of the Android composition locals, which creates LocalView.
+ */
+internal object LocalViewFingerprint : Fingerprint(
+    definingClass = "Landroidx/compose/ui/platform/AndroidCompositionLocals_androidKt;",
+    name = "<clinit>",
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.SGET_OBJECT,
+            definingClass = $$"Landroidx/compose/ui/platform/AndroidCompositionLocals_androidKt$LocalView$1;",
+            name = "INSTANCE"
+        ),
+        // LocalView field.
+        fieldAccess(
+            opcode = Opcode.SPUT_OBJECT,
+            definingClass = "this",
+            location = MatchAfterWithin(5)
+        )
+    )
+)
+
+/**
+ * Composer method that returns the current value of a CompositionLocal. 2026.24.0+
+ */
+internal object ReadCompositionLocalFingerprint : Fingerprint(
+    definingClass = { PostTopBarActionsFingerprint.instructionMatches.first().methodReference.definingClass },
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("L")
+)
+
+internal object DrawRefreshIconFingerprint : Fingerprint(
+    definingClass = REFRESH_EXTENSION_CLASS,
+    name = "drawRefreshIcon",
+    returnType = "V",
+    parameters = listOf("Ljava/lang/Object;", "Ljava/lang/String;", "J")
+)
+
+internal object DrawRefreshButtonFingerprint : Fingerprint(
+    definingClass = REFRESH_EXTENSION_CLASS,
+    name = "drawButton",
+    returnType = "V",
+    parameters = listOf("Ljava/lang/Object;", "Ljava/lang/Object;", "Ljava/lang/Object;")
 )
