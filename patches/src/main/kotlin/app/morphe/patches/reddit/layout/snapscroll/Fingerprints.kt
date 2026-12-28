@@ -138,16 +138,19 @@ internal object FeedListStateFingerprint : Fingerprint(
 )
 
 /**
- * Coroutine that reads the list state of a community feed, which is not made by the other feeds.
+ * Coroutine of the community feed screen, which creates its own list state
+ * and does not use the feed list state holder of the other feeds.
  */
 internal object CommunityFeedListStateFingerprint : Fingerprint(
-    definingClass = $$"Lcom/reddit/screens/listing/compose/SubredditFeedScreen$Content$3$2$1$1;",
+    // The numbers after 'Content' differ between app versions.
+    definingClass = $$"Lcom/reddit/screens/listing/compose/SubredditFeedScreen$Content$",
     name = "invokeSuspend",
     filters = listOf(
         fieldAccess(
             opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
             name = $$"$listState",
-            type = "Landroidx/compose/foundation/lazy/b;"
+            type = { LazyListRequestScrollToItemFingerprint.originalClassDef.type }
         )
     )
 )
