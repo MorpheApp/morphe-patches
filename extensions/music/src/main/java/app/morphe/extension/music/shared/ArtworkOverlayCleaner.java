@@ -134,7 +134,8 @@ public final class ArtworkOverlayCleaner {
             for (int i = 0, count = group.getChildCount(); i < count; i++) {
                 clearDimming(owner, thumbnail, group.getChildAt(i), depth + 1);
             }
-        } else if (matches && !(view instanceof TextView) && !(view instanceof ImageView)) {
+        } else if (matches && !(view instanceof TextView)) {
+            // Also an ImageView, such as the view that dims the artwork with its image.
             hideView(owner, view);
         }
     }
