@@ -107,7 +107,7 @@ public class MicroGSupportPatch {
      * instead of the GitHub API, which has a low rate limit for requests without a login.
      */
     private static final String MICROG_LATEST_RELEASE_URL =
-            "https://raw.githubusercontent.com/MorpheApp/MicroG-RE/main/microg-release.json";
+            "https://raw.githubusercontent.com/MorpheApp/morphe-microg/main/microg-release.json";
 
     /**
      * SHA-256 digest of the signing certificate used by official Morphe MicroG releases.
