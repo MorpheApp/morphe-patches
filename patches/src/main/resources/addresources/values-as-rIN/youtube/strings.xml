@@ -792,6 +792,19 @@ Settingsত প্ৰৱেশ কৰিবলৈ, তলত দিয়াৰ 
   <string name="morphe_player_top_buttons_background_summary">প্লেয়াৰৰ ওপৰৰ বুটামবোৰৰ পিছত কণ্ট্ৰল বুটামৰ পটভূমিটোও দেখুৱায়, যাতে উজ্জ্বল ভিডিঅ’ৰ ওপৰত এইবোৰ পঢ়িব পৰা হয়</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">গ্লাছ প্লেয়াৰ কন্ট্ৰোলছ বেকগ্ৰাউণ্ড</string>
+  <string name="morphe_glass_player_control_buttons_summary">প্লেয়াৰ কন্ট্ৰলবোৰৰ বেকগ্ৰাউণ্ডক ফ্ৰোষ্টেড গ্লাছ হিচাপে আঁকে। ইয়াৰ ব্যৱহাৰ ক’ত কৰিব সেইটো তলত বাছনি কৰক। ইয়াৰ বাবে Android 12 বা তাৰ পিছৰ সংস্কৰণৰ প্ৰয়োজন</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">প্লেয়াৰ বুটামবোৰ</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">প্লেয়াৰ বুটামবোৰ আৰু ভিডিঅ’ৰ সময়ক গ্লাছ হিচাপে আঁকে</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">মিনিপ্লেয়াৰ বুটামবোৰ</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Minimal miniplayer-ৰ বুটൺবোৰক কাঁচৰ দৰে আঁকে, আৰু সকলো miniplayer-ৰ বুটൺৰ বাবে liquid glass-ৰ অনুমতি দিয়ে</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">ফুলস্ক্ৰীন কুইক এক্সনবোৰ</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">ফুলস্ক্ৰীন কুইক এক্সনবোৰক গ্লাছ হিচাপে আঁকে</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">SponsorBlock স্কিপ বুটামবোৰ</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">SponsorBlock স্কিপ বুটামবোৰক গ্লাছ হিচাপে আঁকে</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">চুইপ নিয়ন্ত্ৰণ অভাৰলে</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">চুইপ নিয়ন্ত্ৰণ অভাৰলেৰক গ্লাছ হিচাপে আঁকে</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Seekbar heatmap</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Glass হিচাপে seeking কৰোঁতে দেখুওৱা heatmap টো আঁকে</string>
   <string name="morphe_glass_player_control_buttons_edge_title">গ্লাছ প্লেয়াৰ কণ্ট্ৰলৰ কাষৰ অংশ</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">প্লেয়াৰ কণ্ট্ৰলৰ গ্লাছটোৰ চাৰিওফালে পোহৰৰ কাষৰ অংশ অংকন কৰে</string>
   <string name="morphe_glass_player_control_buttons_tint_title">গ্লাছ প্লেয়াৰ কন্ট্ৰোলছ টিন্ট</string>
@@ -1789,7 +1802,12 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_liquid_glass_menus_title">মেনু আৰু পপ-আপসমূহ</string>
   <string name="morphe_liquid_glass_miniplayer_summary">গ্লাছ মিনিমাল মিনিপ্লেয়াৰত লিকুইড গ্লাছ প্ৰয়োগ কৰে</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">গ্লাছ নেভিগেচন বাৰত লিকুইড গ্লাছ প্ৰয়োগ কৰে</string>
-  <string name="morphe_liquid_glass_player_buttons_title">প্লেয়াৰ আৰু মিনিপ্লেয়াৰ বুটামবোৰ</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">প্লেয়াৰ বুটাম আৰু ভিডিঅ\'ৰ সময়ত liquid glass প্ৰয়োগ কৰে</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Miniplayer বুটামবোৰত liquid glass প্ৰয়োগ কৰে</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Fullscreen quick actions-ত liquid glass প্ৰয়োগ কৰে</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">SponsorBlock skip বুটামবোৰত liquid glass প্ৰয়োগ কৰে</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Swipe controls overlay-ত liquid glass প্ৰয়োগ কৰে</string>
+  <string name="morphe_liquid_glass_heatmap_summary">ছন্দ অন্বেষণ কৰাৰ সময়ত দেখুওৱা হিটমেপটোত লিকুইড গ্লাছ প্ৰয়োগ কৰে</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">নিজাক কাঁচৰ বৃত্তত এটা চাৰ্চ বুটাম দেখুৱায়</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">পৃথক কৰা চাৰ্চ বুটাম</string>
   <string name="morphe_liquid_glass_studio_enabled_summary">সকলো ঠাইতে লিকুইড গ্লাছ এফেক্টটো অন বা অফ কৰে</string>

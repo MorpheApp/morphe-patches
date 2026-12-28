@@ -846,7 +846,19 @@ Seadetele pääsemiseks aktiveerige seadete nupp järgmiselt:
   <string name="morphe_player_top_buttons_background_summary">Kuvab ka juhtnupude tausta pleieri ülaosas olevate nuppude taga, et need oleksid loetavad valgela video peal</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Pleieri juhtimiste klaasjas taust</string>
-  <string name="morphe_glass_player_control_buttons_summary">Joonistab taustaks mängija juhtnuppude, video aja, täisekraani kiirtegevuste, SponsorBlocki vahelejätmise nuppude, libistamise juhtnuppude kattekihi ja otsimise ajal kuvatava soojuskaardi hõõgklaasina. Nõuab Android 12 või uuemat versiooni</string>
+  <string name="morphe_glass_player_control_buttons_summary">Kujutab mängija juhtimise tausta kui matte klaase. Vali allpool, kus seda kasutada. Jäis nõudeb Android 12 või uuem</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Mängija nupud</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Kujutab mängija nupud ja video aja kui klaasi</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Minimängija nupud</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Kujutab minimalistliku minimängija nupud kui klaasi ja võimaldab vedelklaasi kõigi minimängijate nuppude jaoks</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Täisekraani kiirtoimingud</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Kujundab täisekraani kiirtoimingud klaasina</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">SponsorBlocki sätted kiireks möödahüppamiseks</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Kujundab SponsorBlocki kiireid möödahüppamise nuppe klaasina</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Liputamisjuhtide kestkiht</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Kujundab liputamisjuhtide kestkihti klaasina</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Seekbari soojuskaart</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Joonistab soojuskaardi, mis kuvatakse otsingu ajal klaasina</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Klaaspleieri juhtimispaneeli serv</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Joonistab klaaspleieri juhtimispaneeli ümber valgusriba</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Pleieri juhtimiste klaasjas toon</string>
@@ -1878,8 +1890,12 @@ Menüü \"Audio Track\" kuvamiseks muutke \"Videovoogude imiteerimine\" suvalise
   <string name="morphe_liquid_glass_menus_title">Menüüd ja hüpikaknad</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Kannab vedelklaasi klaasist minimalistilisele minipleierile</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Kannab vedelklaasi klaasist navigeerimisribale</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Rakendab vedela klaasi mängija klaasjuhtnuppudele, otsimise ajal kuvatavale soojuskaardile ja miniesitaja nuppudele, kui klaasjuhtnupud on sisse lülitatud</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Pleieri ja minipleieri nupud</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Kannab vedelklaasi mängija nuppudele ja video ajale</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Kannab vedelklaasi minimängija nuppudele</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Kannab vedelklaasi täisekraani kiirtoimingutele</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Kannab vedelklaasi SponsorBlocki möödahüppamise nuppudele</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Kannab vedelklaasi pühkimiskontrollide ülevõttele</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Kannab vedelklaasi otsingu ajal kuvatavale soojuskaardile</string>
   <string name="morphe_liquid_glass_snackbar_summary">Rakendab vedela klaasi klaasist snackbarile</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Kuvab otsingunupu omaette klaasringis</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Eraldiseisev otsingunupp</string>

@@ -846,7 +846,19 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">Також показує фон кнопок керування за кнопками у верхній частині плеєра, щоб вони залишалися розбірливими на світлому відео</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Скляний фон елементів керування плеєром</string>
-  <string name="morphe_glass_player_control_buttons_summary">Малює фон кнопок керування плеєрем, час відео, швидкі дії в повноекранному режимі, кнопки пропуску SponsorBlock, накладку керування жестами та теплокарту, що з\'являється під час перемотування, у вигляді матового скла. Потрібен Android 12 або новіший</string>
+  <string name="morphe_glass_player_control_buttons_summary">Малює фон елементів керування плеєром як матове скло. Виберіть нижче, де саме його використовувати. Потрібен Android 12 або новіший</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Кнопки плеєра</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Малює кнопки плеєра та час відео як скло</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Кнопки міні плеєра</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Малює кнопки мінімалістичного міні плеєра як скло та дозволяє використовувати рідке скло для кнопок усіх міні плеєрів</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Швидкі дії в повноекранному режимі</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Малює швидкі дії в повноекранному режимі у вигляді скла</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">Кнопки пропуску SponsorBlock</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Малює кнопки пропуску SponsorBlock у вигляді скла</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Накладка керування жестами</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Малює накладку керування жестами у вигляді скла</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Теплокарта смуги відтворення</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Малює теплокарту, що показується під час перемотування, у вигляді скла</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Край скляних елементів керування плеєром</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Малює світлий край навколо скляних елементів керування плеєром</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Відтінок скляних елементів керування плеєром</string>
@@ -1878,8 +1890,12 @@ Second \"item\" text"</string>
   <string name="morphe_liquid_glass_menus_title">Меню та спливаючі вікна</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Застосовує ефект рідкого скла до скляного мінімалістичного міні плеєра</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Застосовує ефект рідкого скла до скляної панелі навігації</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Застосовує рідке скло до скляних елементів керування плеєрем, теплокарти під час перемотування та кнопок міні плеєра, якщо увімкнено скляні елементи керування плеєрем</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Кнопки плеєра та міні плеєра</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Застосовує рідке скло до кнопок плеєра та часу відео</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Застосовує рідке скло до кнопок міні плеєра</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Застосовує рідке скло до швидких дій у повноекранному режимі</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Застосовує рідке скло до кнопок пропуску SponsorBlock</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Застосовує рідке скло до накладки керування жестами</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Застосовує рідке скло до теплокарти, що показується під час перемотування</string>
   <string name="morphe_liquid_glass_snackbar_summary">Застосовує рідке скло до скляних спливаючих повідомлень</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Показує кнопку пошуку у власному скляному колі</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Від\'єднана кнопка пошуку</string>
@@ -2318,8 +2334,8 @@ Second \"item\" text"</string>
   <string name="morphe_auto_pause_on_screen_lock_always">Завжди призупиняти під час блокування</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">Призупиняти, якщо не підключено бездротовий звук</string>
   <string name="morphe_media_notification_only_in_background_title">Сповіщення медіа лише у фоновому режимі</string>
-  <string name="morphe_media_notification_only_in_background_summary">Показувати сповіщення медіа лише після виходу з застосунку, щоб елементи керування медіа музичного застосунку залишалися видимими під час відтворення відео</string>
-  <string name="morphe_media_notification_only_in_background_ai_hint">Зберігати Samsung Now Bar або сповіщення іншого музичного плеєра під час перегляду відео</string>
+  <string name="morphe_media_notification_only_in_background_summary">Показувати сповіщення медіа лише після виходу із застосунку, щоб елементи керування медіа музичного застосунку залишалися видимими під час відтворення відео</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">Залишати Samsung Now Bar або сповіщення іншого музичного плеєра під час перегляду відео</string>
   <string name="morphe_remove_background_playback_restrictions_title">Зняти обмеження фонового відтворення</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Продовжуйте відтворення аудіо з вимкненим екраном, заблокованим телефоном або після переходу в інший застосунок</string>
   <string name="morphe_shorts_disable_background_playback_title">Вимкнути фонове відтворення</string>
@@ -2546,7 +2562,7 @@ Second \"item\" text"</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Відновити стару поведінку субтитрів</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Відновити старе збереження до списку відтворення</string>
-  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Вимкнути товсті значки</string>
+  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Вимкнути жирні значки</string>
   <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Відновити назву каналу під відеоплеєром</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">Підміняти розміри пристрою</string>

@@ -846,7 +846,19 @@ Sozlamalarga kirish uchun Sozlamalar tugmasini quyidagilar orqali yoqing:
   <string name="morphe_player_top_buttons_background_summary">Pleyerning yuqori qismidagi tugmalarning orqa fonini ham ko\'rsatadi, shunda ular yorug\' videoda ham o\'qilishi oson bo\'ladi</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Glass pleyer boshqaruvi foni</string>
-  <string name="morphe_glass_player_control_buttons_summary">Pleer boshqaruv tugmalari, video vaqti, to\'liq ekran tezkor amallari, SponsorBlock o\'tkazib yuborish tugmalari, surish boshqaruvi qatlami va qidirish paytida ko\'rsatiladigan issiqlik xaritasi fon sifatida muzlatilgan oynadek chiziladi. Android 12 yoki undan yuqori versiya talab qilinadi</string>
+  <string name="morphe_glass_player_control_buttons_summary">Pleyer boshqaruvlari fonini xira shisha kabi chizadi. Uni qayerda ishlatishni quyida tanlang. Android 12 yoki undan yangiroq versiya talab qilinadi</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Pleyer tugmalari</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Pleyer tugmalari va video vaqtini shisha kabi chizadi</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Mini-pleyer tugmalari</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Minimalistik mini-pleyer tugmalarini shisha kabi chizadi va barcha mini-pleyerlar tugmalari uchun suyuq shishaga ruxsat beradi</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">To\'liq ekran tezkor harakatlari</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">To\'liq ekran tezkor harakatlarini shishasimon tarzda chizadi</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">SponsorBlock tashlab o\'tish tugmalari</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">SponsorBlock tashlab o\'tish tugmalarini shishasimon tarzda chizadi</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Surish boshqaruvi qatlami</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Surish boshqaruvi qatlamini shishasimon tarzda chizadi</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Seekbar issiqlik xaritasi</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Qidiruv paytida ko\'rsatiladigan issiqlik xaritasini shishasimon tarzda chizadi</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Shishali pleer boshqaruvi cheti</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Pleer boshqaruvining shisha atrofiga yorug\'lik chetini chizadi</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Glass pleyer boshqaruvi rangi</string>
@@ -1878,8 +1890,12 @@ Cheklovlar:
   <string name="morphe_liquid_glass_menus_title">Menyular va pop-aplar</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Minimal shishali mini-pleyerga suyuq shisha effektini qo\'llaydi</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Shishali navigatsiya paneliga suyuq shisha effektini qo\'llaydi</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Shisha pleyer boshqaruvlariga, qidirish paytidagi issiqlik xaritasiga va agar shisha pleyer boshqaruvlari yoqilgan bo\'lsa, mini-pleyer tugmalariga suyuq shisha effektini qo\'llaydi</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Pleer va miniplayer tugmalari</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Pleer tugmalari va video vaqtiga suyuq shisha effektini qo\'llaydi</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Miniplayer tugmalariga suyuq shisha effektini qo\'llaydi</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">To\'liq ekrandagi tezkor harakatlarga suyuq shisha effektini qo\'llaydi</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">SponsorBlock tashlab o\'tish tugmalariga suyuq shisha effektini qo\'llaydi</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Surish boshqaruvi qatlamiga suyuq shisha effektini qo\'llaydi</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Qidiruv paytida ko\'rsatiladigan issiqlik xaritasiga suyuq shisha effektini qo\'llaydi</string>
   <string name="morphe_liquid_glass_snackbar_summary">Shisha snackbar\'ga suyuq shisha effektini qo\'llaydi</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Qidiruv tugmasini alohida shisha doirasida ko\'rsatadi</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Alohida qidiruv tugmasi</string>

@@ -846,7 +846,19 @@ Pentru a accesa Setările, activați butonul Setări prin:
   <string name="morphe_player_top_buttons_background_summary">Afișează fundalul butoanelor de control și în spatele butoanelor de sus ale playerului, astfel încât acestea să rămână lizibile peste un video luminos</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Fundal de sticlă pentru controalele playerului</string>
-  <string name="morphe_glass_player_control_buttons_summary">Desenează fundalul butoanelor de control ale player-ului, al timpului videoclipului, al acțiunilor rapide din ecranul complet, al butoanelor de sărire SponsorBlock, al overlay-ului de control prin glisare și al hărții de căldură afișate la derulare, ca sticlă mată. Necesită Android 12 sau o versiune ulterioară</string>
+  <string name="morphe_glass_player_control_buttons_summary">Desenează fundalul controlelor playerului ca sticlă mată. Alege mai jos unde să îl utilizezi. Necesită Android 12 sau o versiune mai recentă</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Butoanele playerului</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Desenează butoanele playerului și timpul videoclipului ca sticlă</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Butoanele minijucătorului</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Desenează butoanele minijucătorului minimalist ca sticlă și permite sticlă lichidă pentru butoanele tuturor minijucătoarelor</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Acțiuni rapide în ecran complet</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Desenează acțiunile rapide în ecran complet cu efect de sticlă</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">Butoanele de săritare SponsorBlock</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Desenează butoanele de săritare SponsorBlock cu efect de sticlă</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Suprapunere controale prin glisare</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Desenează suprapunerea controalelor prin glisare cu efect de sticlă</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Heatmap Seekbar</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Desenează heatmap-ul afișat în timpul căutării sub formă de sticlă</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Marginea controlelor player din sticlă</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Desenează marginea luminoasă în jurul sticlei controlelor player</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Nuanță fundal sticlă controale player</string>
@@ -1880,8 +1892,12 @@ Pentru a afișa meniul 'Audio Track', schimbați 'Spoof video streams' în orice
   <string name="morphe_liquid_glass_menus_title">Meniuuri și pop-up-uri</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Aplică efectul de sticlă lichidă pentru miniplayerul minimalist de sticlă</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Aplică efectul de sticlă lichidă pentru bara de navigare din sticlă</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Aplică sticla lichidă la controalele player-ului din sticlă, la harta de căldură afișată la derulare și la butoanele miniplayerului, dacă controalele player-ului din sticlă sunt activate</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Butoanele playerului și ale miniplayerului</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Aplică sticlă lichidă butoanelor playerului și timpului video</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Aplică sticlă lichidă butoanelor playerului minimizat</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Aplică sticlă lichidă acțiunilor rapide din modul fullscreen</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Aplică sticlă lichidă butoanelor de săritare SponsorBlock</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Aplică sticlă lichidă suprapunerii controalelor prin glisare</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Aplică sticlă lichidă pe harta termică afișată în timpul căutării</string>
   <string name="morphe_liquid_glass_snackbar_summary">Aplică sticla lichidă la snackbar-ul din sticlă</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Afișează un buton de căutare în propriul său cerc de sticlă</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Buton de căutare detașat</string>

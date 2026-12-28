@@ -846,7 +846,19 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">Показва фона на бутоните за управление и зад бутоните в горната част на плейъра, така че те да останат четими върху светло видео</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Фон на стъклени контроли на плейъра</string>
-  <string name="morphe_glass_player_control_buttons_summary">Рисува фона на бутоните за управление на плейъра, времето на видеото, бързите действия на цял екран, бутоните за пропускане на SponsorBlock, слоя за контрол с плъзгане и топлинната карта, показвана при търсене, като матово стъкло. Изисква Android 12 или по-нов</string>
+  <string name="morphe_glass_player_control_buttons_summary">Изчертава фоновото изображение на контролите на плейъра като матирано стъкло. Изберете по-долу къде да го използвате. Изисква Android 12 или по-нова версия</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Бутони на плейъра</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Изчертава бутоните на плейъра и времето на видеото като стъкло</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Бутони на миниплейъра</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Изчертава бутоните на минималистичния миниплейър като стъкло и позволява течно стъкло за бутоните на всички миниплейъри</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Бързите действия в пълноекранен режим</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Изчертава бързите действия в пълноекранен режим като стъкло</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">Бутони за прескачане на SponsorBlock</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Изчертава бутоните за прескачане на SponsorBlock като стъкло</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Послоен панел с плъзгащи контроли</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Изчертава послойния панел с плъзгащи контроли като стъкло</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Топлинна карта на Seekbar</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Изчертава топлинната карта, показана по време на превъртането, като стъкло</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Ръб на стъклени контроли на плейъра</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Изчертава светлинен ръб около стъклото на контролите на плейъра</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Цвят на стъклените контроли на плейъра</string>
@@ -1878,8 +1890,12 @@ Second \"item\" text"</string>
   <string name="morphe_liquid_glass_menus_title">Менюта и изскачащите прозорци</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Прилага течно стъкло към стъкления минималистичен миниплейър</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Прилага течно стъкло към стъклената навигационна лента</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Прилага течно стъкло върху стъклените контроли на плейъра, топлинната карта, показвана при търсене, и бутоните на миниплейъра, ако стъклените контроли на плейъра са включени</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Бутони на плеера и миниплеера</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Прилага течно стъкло към бутоните на плейъра и времето на видеото</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Прилага течно стъкло към бутоните на миниплейъра</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Прилага течно стъкло към бързите действия на цял екран</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Прилага течно стъкло към бутоните за прескачане на SponsorBlock</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Прилага течно стъкло към оверлея за управление чрез плъзгане</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Прилага течно стъкло към топлинната карта, показана по време на търсенето</string>
   <string name="morphe_liquid_glass_snackbar_summary">Прилага течно стъкло върху стъкления snackbar</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Показва бутон за търсене в собствен стъклен кръг</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Отделен бутон за търсене</string>

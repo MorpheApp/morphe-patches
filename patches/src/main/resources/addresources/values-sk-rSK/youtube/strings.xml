@@ -846,7 +846,19 @@ Prístup k Nastaveniam umožnite aktivovaním tlačidla Nastavenia cez:
   <string name="morphe_player_top_buttons_background_summary">Zobrazuje pozadie ovládacích tlačidiel aj za tlačidlami v hornej časti prehrávača, aby zostali čitateľné aj pri jasnom videu</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Pozadie ovládacích prvkov prehrávača z vrstvového skla</string>
-  <string name="morphe_glass_player_control_buttons_summary">Vykreslí pozadie ovládacích tlačidiel prehrávača, času videa, rýchlych akcií na celú obrazovku, tlačidiel preskočenia SponsorBlock, prekrytia ovládania gestami a náhľadu priebehu pri posúvaní ako matné sklo. Vyžaduje Android 12 alebo novší</string>
+  <string name="morphe_glass_player_control_buttons_summary">Vykreslí pozadie ovládacích prvkov prehrávača ako mrazné sklo. Vyberte si nižšie, kde ho chcete použiť. Vyžaduje Android 12 alebo novší</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Tlačidlá prehrávača</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Vykreslí tlačidlá prehrávača a čas videa ako sklo</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Tlačidlá miniprehrávača</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Vykreslí tlačidlá minimalistického miniprehrávača ako sklo a umožňuje tekuté sklo pre tlačidlá všetkých miniprehrávačov</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Rýchle akcie vo celom obraze</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Vykreslí rýchle akcie vo celom obraze ako sklo</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">Tlačidlá preskočenia SponsorBlock</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Vykreslí tlačidlá preskočenia SponsorBlock ako sklo</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Vrstva ovládania potiahnutím</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Vykreslí vrstvu ovládania potiahnutím ako sklo</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Tepelná mapa lišty vyhľadávania</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Vykresľuje tepelnú mapu zobrazenú pri prepínaní ako sklo</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Hrana sklenených ovládačov prehrávača</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Vykreslí svetelnú hranu okolo skla ovládačov prehrávača</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Odtieň ovládacích prvkov prehrávača z vrstvového skla</string>
@@ -1878,8 +1890,12 @@ Ak chcete zobraziť menu 'Audio Track', zmeňte 'Spoofovanie video streamov' na 
   <string name="morphe_liquid_glass_menus_title">Menu a vyskakovacie okná</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Aplikuje efekt tekutého skla na minimalistický miniplayer</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Aplikuje efekt tekutého skla na sklenený navigačný panel</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Použije tekuté sklo na sklenené ovládacie prvky prehrávača, na náhľad priebehu pri posúvaní a na tlačidlá mini prehrávača, ak sú zapnuté sklenené ovládacie prvky prehrávača</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Tlačidlá prehrávača a minimalizovaného prehrávača</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Aplikuje tekuté sklo na tlačidlá prehrávača a čas videa</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Aplikuje tekuté sklo na tlačidlá minimalizovaného prehrávača</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Aplikuje tekuté sklo na rýchle akcie v celobildovom režime</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Aplikuje tekuté sklo na tlačidlá preskočenia SponsorBlock</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Aplikuje tekuté sklo na vrstvu ovládacích prvkov pre potiahnutie</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Aplikuje tekuté sklo na tepelnú mapu zobrazenú pri prepínaní</string>
   <string name="morphe_liquid_glass_snackbar_summary">Použije tekuté sklo na sklenený snackbar</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Zobrazuje tlačidlo vyhľadávania vo vlastnom sklenenom kruhu</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Oddelené tlačidlo vyhľadávania</string>

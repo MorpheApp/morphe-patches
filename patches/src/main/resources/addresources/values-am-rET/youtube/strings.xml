@@ -846,7 +846,19 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">በተጫዋቹ የላይኛው ክፍል ላይ ያሉትን የአካ controllo አዝራሮች ዳራ ያሳያል፣ በዚህም ብሩህ በሆነ ቪዲዮ ላይ በግልጽ እንዲታዩ ያደርጋቸዋል</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">የ verre ተጫዋች መቆጣጠሪያዎች ዳራ</string>
-  <string name="morphe_glass_player_control_buttons_summary">የማጫወቻ መቆጣጠሪያ አዝራሮችን፣ የቪዲዮ ጊዜን፣ የሙሉ ማያ ፈጣን እርምጃዎችን፣ የSponsorBlock መዝለያ አዝራሮችን፣ የማንሸራተቻ መቆጣጠሪያ ተደራቢውን እና በማፈላለግ ጊዜ የሚታየውን የሙቀት ካርታ እንደ ቀዘቀዘ መስታወት ይሳላል። Android 12 ወይም ከዚያ በኋላ ያስፈልጋል</string>
+  <string name="morphe_glass_player_control_buttons_summary">የተጫዋች ቁጥጥሮችን ዳራ እንደ በረዶ የረጋ መስታወት ያደርገዋል። የት ላይ እንደሚጠቀሙት ከታች ይምረጡ። Android 12 ወይም ከዚያ በላይ ያስፈልገዋል</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">የተጫዋች ቁልፎች</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">የተጫዋች ቁልፎችን እና የቪዲዮውን ጊዜ እንደ መስታወት ያደርጋል</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">የሚኒ ፕሌየር ቁልፎች</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">የትንሹ ሚኒ ፕሌየር ቁልፎችን እንደ መስታወት ያደርጋል፣ እና ለሁሉም ሚኒ ፕሌየሮች ቁልፎች ፈሳሽ መስታወት እንዲሆን ያስችላል</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">ሙሉ ስክሪን ፈጣን ተግባራት</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">ሙሉ ስክሪን ፈጣን ተግባራትን እንደ ብርጭቆ ይስላል</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">የSponsorBlock ዝላይ ቁልፎች</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">የSponsorBlock ዝላይ ቁልፎችን እንደ ብርጭቆ ይስላል</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">የስላይድ መቆጣጠሪያዎች ኦቨርሌ</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">የስላይድ መቆጣጠሪያዎች ኦቨርሌን እንደ ብርጭቆ ይስላል</string>
+  <string name="morphe_glass_player_controls_heatmap_title">የፈላጊው ባር ሂትማፕ</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">በመፈለግ ወቅት የሚታየውን ሂትማፕ እንደ ብርጭቆ ይስላል</string>
   <string name="morphe_glass_player_control_buttons_edge_title">የ verre ተጫዋች ቁጥጥሮች ጠርዝ</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">በተጫዋች ቁጥጥሮች verre ዙሪያ የብርሃን ጠርዝን ይስላል</string>
   <string name="morphe_glass_player_control_buttons_tint_title">የ verre ተጫዋች መቆጣጠሪያዎች ቀለም</string>
@@ -1878,8 +1890,12 @@ Second \"item\" text"</string>
   <string name="morphe_liquid_glass_menus_title">ሜኑዎች እና ፖፕአፖች</string>
   <string name="morphe_liquid_glass_miniplayer_summary">ለሚኒሚሊስት የብርጭቆ ሚኒ-ፕሌየር የፈሳሽ ብርጭቆ ይተግብራል</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">ለብርጭቆ የናቪጌሽን ባር የፈሳሽ ብርጭቆ ይተግብራል</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">የመስታወት ማጫወቻ መቆጣጠሪያዎች ከበሩ፣ በማፈላለግ ጊዜ ለሚታየው የሙቀት ካርታ እና ለተቀነሰ ማጫወቻ አዝራሮች ፈሳሽ መስታወት ይተገብራል</string>
-  <string name="morphe_liquid_glass_player_buttons_title">የማጫወቻ እና የትንሹ ማጫወቻ ቁልፎች</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">ለተጫዋች ቁልፎች እና ለቪዲዮው ጊዜ ፈሳሽ ብርጭቆን ይተግብራል</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">ለትንሽ ተጫዋች ቁልፎች ፈሳሽ ብርጭቆን ይተግብራል</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">ሙሉ ስክሪን ፈጣን ተግባራት ላይ ፈሳሽ ብርጭቆን ይተግብራል</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">በSponsorBlock ዝላይ ቁልፎች ላይ ፈሳሽ ብርጭቆን ይተግብራል</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">በስላይድ መቆጣጠሪያዎች ላይ ፈሳሽ ብርጭቆን ይተግብራል</string>
+  <string name="morphe_liquid_glass_heatmap_summary">ቪዲዮን በሚፈልጉበት ጊዜ በሚታየው የሙቀት ካርታ ላይ ፈሳሽ ብርጭቆን ይተግብራል</string>
   <string name="morphe_liquid_glass_snackbar_summary">ለመስታወት ስናክባር ፈሳሽ መስታወት ይተገብራል</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">የፍለጋ ቁልፍን በራሱ የብርጭቆ ክበብ ውስጥ ያሳያል</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">የተለየ የፍለጋ ቁልፍ</string>

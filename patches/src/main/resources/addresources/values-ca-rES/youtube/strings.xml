@@ -846,7 +846,19 @@ Per accedir a la Configuració, activeu el botó de Configuració a través de:
   <string name="morphe_player_top_buttons_background_summary">Mostra també el fons dels botons de control darrere dels botons a la part superior del reproductor, de manera que siguin llegibles sobre un vídeo lluminós</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Fons dels controls del reproductor de vidre</string>
-  <string name="morphe_glass_player_control_buttons_summary">Dibuixa el fons dels botons de control del reproductor, la durada del vídeo, les accions ràpides de pantalla completa, els botons de salt de SponsorBlock, la superposició dels controls de lliscament i la vista prèvia de la cerca com a vidre esmerilat. Requereix Android 12 o posterior</string>
+  <string name="morphe_glass_player_control_buttons_summary">Dibuixa el fons dels controls del reproductor com a vidre esmerilat. Tria a continuació on utilitzar-lo. Requereix Android 12 o posterior відбу</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Botons del reproductor</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Dibuixa els botons del reproductor i el temps del vídeo com a vidre</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Botons del mini-reproductor</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Dibuixa els botons del mini-reproductor minimalista com a vidre, i permet el vidre líquid per als botons de tots els mini-reproductors</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Accions ràpides de pantalla completa</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Dibuixa les accions ràpides de pantalla completa com a vidre</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">Botons de salt de SponsorBlock</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Dibuixa els botons de salt de SponsorBlock com a vidre</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Capa de controls de lliscada</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Dibuixa la capa de controls de lliscada com a vidre</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Mapa de calor de la barra de cerca</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Dibuixa el mapa de calor mostrat mentre es busca com a vidre</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Borda dels controls del reproductor de vidre</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Dibuixa la bora de llum al voltant del vidre dels controls del reproductor</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Tonalitat dels controls del reproductor de vidre</string>
@@ -1876,8 +1888,12 @@ Per mostrar el menú 'Audio Track', canvia 'Spoof video streams' a qualsevol cli
   <string name="morphe_liquid_glass_menus_title">Menus i popups</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Aplica vidre líquid al reproductor minimitzat minimal de vidre</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Aplica vidre líquid a la barra de navegació de vidre</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Aplica el vidre líquid als controls de vidre del reproductor, a la vista prèvia de la cerca i als botons del minireproductor si els controls de vidre del reproductor estan activats</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Botons del reproductor i del miniplayer</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Aplica vidre líquid als botons del reproductor i al temps del vídeo</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Aplica vidre líquid als botons del reproductor minimitzat</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Aplica vidre líquid a les accions ràpides de pantalla completa</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Aplica vidre líquid als botons de salt de SponsorBlock</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Aplica vidre líquid a la capa de controls de lliscat</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Aplica vidre líquid al mapa de calor mostrat mentre es busca</string>
   <string name="morphe_liquid_glass_snackbar_summary">Aplica el vidre líquid a la barra de notificació de vidre</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Mostra un botó de cerca en el seu propi cercle de vidre</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Botó de cerca desllligut</string>

@@ -846,7 +846,19 @@ A Beállítások eléréséhez engedélyezze a Beállítások gombot itt:
   <string name="morphe_player_top_buttons_background_summary">A lejátszó tetején lévő gombok mögött is megjeleníti a vezérlőgombok háttérjét, így világos videónál is olvashatóak maradnak</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Üveg efektusú lejátszóvezérlők háttér</string>
-  <string name="morphe_glass_player_control_buttons_summary">A lejátszóvezérlő gombok, a videó ideje, a teljes képernyős gyorsműveletek, a SponsorBlock átugrás gombok, a húzásos vezérlők rétege és a keresés közben megjelenő hőtérkép hátterét matt üvegként rajzolja ki. Android 12 vagy újabb verzió szükséges</string>
+  <string name="morphe_glass_player_control_buttons_summary">A lejátszóvezérlők hátterét matt üvegeként rajzolja. Válassza alább, hol deseja használni. Android 12 vagy újabb verziót igényel</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Lejátszó gombok</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">A lejátszó gombokat és a videó időtartamát üvegeként rajzolja</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Minilejátszó gombok</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">A minimalista minilejátszó gombjait üvegeként rajzolja, és lehetővé teszi a folyékony üveget minden minilejátszó gombjaihoz</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Teljes képernyős gyorsműveletek</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Üvegként rajzolja a teljes képernyős gyorsműveleteket</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">SponsorBlock átugrás gombok</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Üvegként rajzolja a SponsorBlock átugrás gombokat</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Csúsztatási vezérlők egy rétege</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Üvegként rajzolja a csúsztatási vezérlők egy rétegét</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Seekbar hőtérkép</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Üvegként rajzolja a keresés közben megjelenített hőtérképet</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Üveg lejátszóvezérlők széle</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Fényes szélet rajzol a lejátszóvezérlők üvegére</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Üveg efektusú lejátszóvezérlők árnyalata</string>
@@ -1878,8 +1890,12 @@ Az 'Audio Track' menü megjelenítéséhez állítsa a 'Videóstream-ek megtéve
   <string name="morphe_liquid_glass_menus_title">Menük és felugró ablakok</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Folyékony üveg effektet alkalmaz a minimalista üveg minilejátszóra</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Folyékony üveg effektet alkalmaz az üveg navigációs sávra</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Folyékony üveg hatást alkalmaz az üveges lejátszóvezérlőkre, a keresés közben megjelenő hőtérképre, valamint a minilejátszó gombjaira, ha az üveges lejátszóvezérlők be vannak kapcsolva</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Lejátszó és minimalizált lejátszó gombok</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Folytekvéget alkalmaz a lejátszó gombjaira és a videó idejére</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Folytekvéget alkalmaz a minimalizált lejátszó gombjaira</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Folytekvéget alkalmaz a teljes képernyős gyors műveletekre</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Folytekvéget alkalmaz a SponsorBlock átugrás gombjaira</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Folytekvéget alkalmaz a gesztusvezérlő overlayre</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Folyiglasszot alkalmaz a keresés közben megjelenített hőtérképre</string>
   <string name="morphe_liquid_glass_snackbar_summary">Folyékony üveg hatást alkalmaz az üveges snackbarra</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Külön üveg körben megjeleníti a keresés gombot</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Leválasztott keresés gomb</string>

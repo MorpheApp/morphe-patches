@@ -844,7 +844,19 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">Паказвае фон кнопак кіравання таксама і за кнопкамі ў верхняй частцы плеера, каб яны заставаліся чытальнымі на фоне светлага відэа</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Шкляны фон элементаў кіравання прайгравальнікам</string>
-  <string name="morphe_glass_player_control_buttons_summary">Малюе фон кнопак кіравання плэерам, час відэа, хуткія дзеянні ў поўнаэкранным рэжыме, кнопкі прапуску SponsorBlock, накладку элементаў кіравання жэстамі і цеплавую карту, якая паказваецца пры перамотцы, як матавае шкло. Патрабуецца Android 12 або новей</string>
+  <string name="morphe_glass_player_control_buttons_summary">Малюе фон элементаў кіравання прайлерам у выглядзе матавага шкла. Выберыце ніжэй, дзе яго выкарыстоўваць. Патрабуецца Android 12 або больш новая версія</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Кнопкі прайлера</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Малюе кнопкі прайлера і час відэа ў выглядзе шкла</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Кнопкі мініплайера</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Малюе кнопкі мінімалістычнага мініплайера ў выглядзе шкла і дазваляе выкарыстоўваць жыдкое шкло для кнопак усіх мініплайераў</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Хуткія дзеянні на ўвесь экран</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Малюе хуткія дзеянні на ўвесь экран у выглядзе шкла</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">Кнопкі прапуску SponsorBlock</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Малюе кнопкі прапуску SponsorBlock у выглядзе шкла</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Прынакладзіле панэлі кіравання прагартам</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Малюе прынакладзіле панэлі кіравання прагартам у выглядзе шкла</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Цеплавая карта палосы пракруткі</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Малюе цеплавую карту, якая паказваецца пры перакрутцы, у выглядзе шкла</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Край шкляных элементаў кіравання прайгравачом</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Малюе святловы край вакол шкла элементаў кіравання прайгравачом</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Адцені выводзіў шкляных элементаў кіравання прайгравальнікам</string>
@@ -1876,8 +1888,12 @@ Second \"item\" text"</string>
   <string name="morphe_liquid_glass_menus_title">Меню і ўсплывальныя вокны</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Прымяняе эфект \"рвадкага шкла\" да шклавага мінімалістычнага мініплэера</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Прымяняе эфект \"рвадкага шкла\" да шклавай панэлі навігацыі</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Ужывае вадкае шкло да шклянных элементаў кіравання плэерам, цеплавой карты пры перамотцы і кнопак міні-плэера, калі ўключаны шклянныя элементы кіравання плэерам</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Кнопкі плэера і мініплэера</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Дае эфект \"Жыдкага шкла\" кнопкам плеера і часу відэа</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Дае эфект \"Жыдкага шкла\" кнопкам мініплеера</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Дае эфект \"Жыдкага шкла\" хуткім дзеянням у паўнаэкранным рэжыме</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Дае эфект \"Жыдкага шкла\" кнопкам прапуску SponsorBlock</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Дае эфект \"Жыдкага шкла\" паверхні кіравання праз прагартаванне</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Дае эфект \"Жыдкага шкла\" тэплавой карце, якая паказваецца пры пераматыванні</string>
   <string name="morphe_liquid_glass_snackbar_summary">Ужывае вадкае шкло да шклянных паведамленняў</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Паказвае кнопку пошуку ў асобным шкляным крузе</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Асобная кнопка пошуку</string>

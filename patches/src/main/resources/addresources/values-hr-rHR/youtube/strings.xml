@@ -846,7 +846,19 @@ Za pristup Postavkama, omogućite gumb Postavke putem:
   <string name="morphe_player_top_buttons_background_summary">Prikazuje pozadinu kontrolnih gumba i iza gumba na vrhu playera, kako bi ostali čitljivi preko svijetlog videa</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Pozadina staklenih kontrola playera</string>
-  <string name="morphe_glass_player_control_buttons_summary">Iscrtava pozadinu gumba za upravljanje reprodukcijom, trajanje videa, brze radnje u cijelom zaslonu, gumbe za preskakanje SponsorBlock, sloj s kontrolama prevlačenja i toplinsku kartu prikazanu tijekom pretraživanja kao matirano staklo. Zahtijeva Android 12 ili noviji</string>
+  <string name="morphe_glass_player_control_buttons_summary">Crtaj pozadinu upravljača reproduktorom kao matirano staklo. Odaberite u nastavku gdje je koristiti. Zahtijeva Android 12 ili noviji</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Gumbi reproduktora</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Crtaj gumbe reproduktora i vrijeme videa kao staklo</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Gumbi mini reproduktora</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Crtaj gumbe minimalnog mini reproduktora kao staklo i omogući tekuće staklo za gumbe svih mini reproduktora</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Brze radnje u cijelom zaslonu</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Crtaj brze radnje u cijelom zaslonu kao staklo</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">SponsorBlock gumbi za preskakanje</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Crtaj SponsorBlock gumbe za preskakanje kao staklo</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Preklop upravljanja povlačenjem</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Crtaj preklop upravljanja povlačenjem kao staklo</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Heatmap trake za pomicanje</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Crta heatmap koji se prikazuje kao staklo tijekom pomicanja</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Rub staklenih kontrola playera</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Crtaj svijetleći rub oko stakla kontrola playera</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Nijansa staklenih kontrola playera</string>
@@ -1878,8 +1890,12 @@ Da biste prikazali izbornik audio zapisa, promijenite 'Parodija video streamova'
   <string name="morphe_liquid_glass_menus_title">Izbornici i skočni prozori</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Primjenjuje tekuće staklo na minimalistički stakleni miniplayer</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Primjenjuje tekuće staklo na staklenu navigacijsku traku</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Primjenjuje tekuće staklo na staklene kontrole playera, toplinsku kartu prikazanu tijekom pretraživanja i gumbe mini-playera ako su uključene staklene kontrole playera</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Gumbi playera i miniplayera</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Primjenjuje tekuće staklo na gumbe playera i vrijeme videa</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Primjenjuje tekuće staklo na gumbe minimiziranog playera</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Primjenjuje tekuće staklo na brze radnje u punom zaslonu</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Primjenjuje tekuće staklo na SponsorBlock gumbe za preskakanje</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Primjenjuje tekuće staklo na overlay upravljača za povlačenje</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Primjenjuje tekuće staklo na toplinsku mapu prikazanu tijekom pretraživanja</string>
   <string name="morphe_liquid_glass_snackbar_summary">Primjenjuje tekuće staklo na stakleni snackbar</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Prikazuje tipku za pretraživanje u vlastitom staklenom krugu</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Odvojena tipka za pretraživanje</string>

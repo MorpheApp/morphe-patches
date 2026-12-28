@@ -846,7 +846,19 @@ Om Instellings te open, aktiveer die Instellings-knoppie via:
   <string name="morphe_player_top_buttons_background_summary">Wys ook die agtergrond van die beheerknoppies agter die knoppies bo-aan die speler, sodat hulle leesbaar bly oor \'n helder video</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Glas-spelerbeheer agtergrond</string>
-  <string name="morphe_glass_player_control_buttons_summary">Teken die agtergrond van die speler se beheerknoppies, die videotyd, die vinnige aksies op volskerm, die SponsorBlock-oorslaanknoppies, die veegbeheerlaag en die hittekaart wat tydens soek as matglas wys. Vereis Android 12 of later</string>
+  <string name="morphe_glass_player_control_buttons_summary">Teken die agtergrond van die spelerbeheer as gerookte glas. Kies hieronder waar om dit te gebruik. Vereis Android 12 of later</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Spelerknoppies</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Teken die spelerknoppies en die videotyd as glas</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Mini-spelerknoppies</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Teken die knoppies van die minimalistiese mini-speler as glas, en laat vloeibare glas toe vir die knoppies van alle mini-spelers</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Volskerm velsnelaksies</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Teken die volskerm velsnelaksies as glas</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">SponsorBlock-skipknoppies</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Teken die SponsorBlock-skipknoppies as glas</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Swiepbeheer-oorlegging</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Teken die swiepbeheer-oorlegging as glas</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Soekbalk-hittekaart</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Teken die hittekaart wat vertoon word terwyl daar gesoek word as glas</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Glas spelerbeheer-rand</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Teken die ligrand rondom die glas van die spelerbeheer</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Glas-spelerbeheer tint</string>
@@ -1878,8 +1890,12 @@ Om die 'Audio Track'-kieslys te wys, verander 'Vervals videostrome' na enige kli
   <string name="morphe_liquid_glass_menus_title">Kieslyste en pop-ups</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Pas vloeibare glas toe op die minimalistiese glas mini-speler</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Pas vloeibare glas toe op die glas navigasiebalk</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Pas vloeibare glas toe op die glasspeelerbeheer, op die hittekaart wat tydens soek wys, en op die minispeler-knoppies as die glasspeelerbeheer aangeskakel is</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Speler- en mini-spelerknoppies</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Pas vloeibare glas toe op die speler-knoppies en die videotyd</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Pas vloeibare glas toe op die geminimeerde speler-knoppies</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Pas vloeibare glas toe op die volle skerm vinnige aksies</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Pas vloeibare glas toe op die SponsorBlock-slaan-oor-knoppies</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Pas vloeibare glas toe op die vee-beheer-oorlegs</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Pas vloeibare glas toe op die hittekaart wat vertoon word terwyl daar gesoek word</string>
   <string name="morphe_liquid_glass_snackbar_summary">Pas vloeibare glas toe op die glas-snackbar</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Wys \'n soekknoppie in sy eie glasirkel</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Losstaande soekknoppie</string>

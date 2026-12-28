@@ -846,7 +846,19 @@ bۆ گەیشتن بە ڕێکخستنەکان، دوگمەی ڕێکخستنەکا
   <string name="morphe_player_top_buttons_background_summary">پاشبنەمەی دوگمەکانی کۆنتڕۆڵ لە پشت دوگمەکانی سەرەوەی پەیەرەکەش پیشان دەدات، بۆ ئەوەی لەسەر ڤیدیۆیەکی ڕوون بە ڕوونی بخوێنرێنەوە</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">پاشخانی شیشەی کۆنتڕۆڵەکانی پەخش</string>
-  <string name="morphe_glass_player_control_buttons_summary">پاشبنەمای دوگمەکانی کۆنترۆڵی پلەیەر، کاتی ڤیدیۆ، کردارە خێراکانی پڕ-شاشە، دوگمەکانی پەڕاندنی SponsorBlock، ڕووکاری کۆنترۆڵی ڕاگواستن و نەخشەی گەرمی پیشاندراو کاتی گەڕان بە شووشەی بەفری دەکێشێت. پێویستە Android 12 یان نوێتر</string>
+  <string name="morphe_glass_player_control_buttons_summary">پاشبنەمای کۆنترۆڵەکانی پڵەیەرەکە وەک شووشەی لێڵ دەکێشێت. لە خوارەوە هەڵبژێرە لەکوێ بەکاری بهێنیت. پێویستی بە ئەندرۆید ١٢ یان نوێترە</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">دوگمەکانی پڵەیەر</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">دوگمەکانی پڵەیەر و کاتی ڤیدیۆکە وەک شووشە دەکێشێت</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">دوگمەکانی مینیپڵەیەر</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">دوگمەکانی مینیپڵەیەری مینیمال وەک شووشە دەکێشێت، و ڕێگەی بە شووشەی شل دەدات بۆ دوگمەکانی هەموو مینیپڵەیەرەکان</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">کردارە خێراکانی شاشەی تەواو</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">کردارە خێراکانی شاشەی تەواو وەک شوشە پیشان دەدات</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">دوگمەکانی تێپەڕاندنی SponsorBlock</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">دوگمەکانی تێپەڕاندنی SponsorBlock وەک شوشە پیشان دەدات</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">سەپەڵەی کۆنتڕۆڵەکانی لێڕاندن</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">سەپەڵەی کۆنتڕۆڵەکانی لێڕاندن وەک شوشە پیشان دەدات</string>
+  <string name="morphe_glass_player_controls_heatmap_title">نەخشەی گەرمییەکەی Seekbar</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">نەخشەی گەرمییەکەی کە لە کاتی گەڕاندا دەردەکەوێت وەک شوشەیە دەکێشێت</string>
   <string name="morphe_glass_player_control_buttons_edge_title">لێوارەی کۆنترۆڵەکانی پلەیەری شیشە</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">لێوارەیەکی ڕووناک لە دەوری شیشەی کۆنترۆڵەکانی پلەیەرەکە دەکێشێت</string>
   <string name="morphe_glass_player_control_buttons_tint_title">ڕەنگی شیشەی کۆنتڕۆڵەکانی پەخش</string>
@@ -1878,8 +1890,12 @@ Discovery تەنها IDی ڤیدیۆکە دەنێرێت، نەک کوکییەک�
   <string name="morphe_liquid_glass_menus_title">مێنووەکان و پەنجەرەکانی دەرکەوتنی خێرا</string>
   <string name="morphe_liquid_glass_miniplayer_summary">شوشەی شل بۆ مینیپلەیەری سادەی شوشەیی بەکار دەهێنێت</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">شوشەی شل بۆ شریتی گەڕانی شوشەیی بەکار دەهێنێت</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">شووشەی شل دەخاتە سەر کۆنترۆڵەکانی شووشەیی پلەیەر، نەخشەی گەرمی کاتی گەڕان، و دوگمەکانی پلەیەری بچووک ئەگەر کۆنترۆڵی شووشەیی پلەیەر چالاک بێت</string>
-  <string name="morphe_liquid_glass_player_buttons_title">دوگمەکانی پلیەر و مینیپلیەر</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">شوشەی شل بۆ دوگمەکانی پلەیەر و کاتی ڤیدیۆکە بەکاردەهێنێت</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">شوشەی شل بۆ دوگمەکانی پلەیەری بچووککراوە بەکاردەهێنێت</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">شوشەی شل بۆ کردارە خێراکانی شاشەی تەواو بەکاردەهێنێت</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">شوشەی شل بۆ دوگمەکانی تێپەڕاندنی SponsorBlock بەکاردەهێنێت</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">شوشەی شل بۆ ڕەقەکە لایەنی کۆنترۆڵەکانی ڕاکێشان بەکاردەهێنێت</string>
+  <string name="morphe_liquid_glass_heatmap_summary">شوشەی شل بۆ نەخشەی گەرمییەکەی کە لە کاتی گەڕاندا دەردەکەوێت بەکاردەهێنێت</string>
   <string name="morphe_liquid_glass_snackbar_summary">شووشەی شل دەخاتە سەر snackbarی شووشەیی</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">دوگمەیەکی گەڕان لەناو بازنەیەکی شوشەیی تایبەت بە خۆی نیشان دەدات</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">دوگمەی گەڕانی جیاکەراوە</string>

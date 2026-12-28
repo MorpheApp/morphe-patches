@@ -846,7 +846,19 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">同时显示播放器顶部按钮背后的控制按钮背景，使其在明亮的视频上依然清晰可见</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">玻璃质感播放器控件背景</string>
-  <string name="morphe_glass_player_control_buttons_summary">为播放器控件按钮、视频时间、全屏快捷操作、SponsorBlock 跳过按钮、滑动控制覆盖层以及拖动进度时显示的热力图绘制磨砂玻璃背景。需要 Android 12 或更高版本</string>
+  <string name="morphe_glass_player_control_buttons_summary">将播放控件的背景绘制为磨砂玻璃。在下方选择使用位置。需要 Android 12 或更高版本</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">播放器按钮</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">将播放器按钮和视频时间绘制为玻璃效果</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">小型播放器按钮</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">将极简小型播放器的按钮绘制为玻璃效果，并允许所有小型播放器的按钮使用流体玻璃效果</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">全屏快捷操作</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">将全屏快捷操作绘制为玻璃效果</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">SponsorBlock 跳过按钮</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">将 SponsorBlock 跳过按钮绘制为玻璃效果</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">滑动控制覆盖层</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">将滑动控制覆盖层绘制为玻璃效果</string>
+  <string name="morphe_glass_player_controls_heatmap_title">进度条热力图</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">将进度条跳转时显示的热力图绘制为玻璃效果</string>
   <string name="morphe_glass_player_control_buttons_edge_title">玻璃播放控件边缘</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">在播放控件的玻璃周围绘制光边</string>
   <string name="morphe_glass_player_control_buttons_tint_title">玻璃质感播放器控件色调</string>
@@ -1875,8 +1887,12 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_liquid_glass_menus_title">菜单和弹出窗口</string>
   <string name="morphe_liquid_glass_miniplayer_summary">将液态玻璃效果应用于极简迷你播放器</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">将液态玻璃效果应用于玻璃导航栏</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">如果已开启玻璃播放器控件，则将液态玻璃效果应用于玻璃播放器控件、拖动进度时显示的热力图以及迷你播放器按钮</string>
-  <string name="morphe_liquid_glass_player_buttons_title">播放器和迷你播放器按钮</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">为播放器按钮和视频时间应用液态玻璃效果</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">为迷你播放器按钮应用液态玻璃效果</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">为全屏快速操作应用液态玻璃效果</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">为 SponsorBlock 跳过按钮应用液态玻璃效果</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">为滑动控制覆盖层应用液态玻璃效果</string>
+  <string name="morphe_liquid_glass_heatmap_summary">为进度条跳转时显示的热力图应用液态玻璃效果</string>
   <string name="morphe_liquid_glass_snackbar_summary">将液态玻璃效果应用于玻璃 Snackbar</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">在独立的玻璃圆圈中显示搜索按钮</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">分离式搜索按钮</string>

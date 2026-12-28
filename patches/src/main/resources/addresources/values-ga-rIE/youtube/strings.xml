@@ -846,7 +846,19 @@ Chun rochtain a fháil ar na Socruithe, cuir an cnaipe Socruithe ar chumas trí:
   <string name="morphe_player_top_buttons_background_summary">Taispeánann sé cúlra na gcnaipí rialaithe taobh thiar de na cnaipí ag barr an imreora freisin, ionas go bhfanfaidh siad inléite thar fhíseán geal</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Cúlra rialuithe seinnteora gloine</string>
-  <string name="morphe_glass_player_control_buttons_summary">Tarraingíonn sé cúlra chnaipí rialaithe an imreora, am an fhíseáin, gníomhartha tapa lánscáileáin, cnaipí tumadh SponsorBlock, forléiriú rialaithe swipe agus an teas-léarscáil a thaispeántar agus tú ag cuardach mar ghloine reoite. Teastaíonn Android 12 nó níos déanaí</string>
+  <string name="morphe_glass_player_control_buttons_summary">Tarraingíonn cúilbhacked na rialaithe imreora mar ghloine fhróiteach. Roghnaigh thíos cá bhfuil sé le bhaithleáil. Teastaíonn Android 12 nó níos nua</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Cnaipí an imreora</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Tarraingíonn cnaipí an imreora agus am an físeáin mar ghloine</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Cnaipí an mhionimreora</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Tarraingíonn cnaipí an mhionimreora mionailístiúil mar ghloine, agus ceadaíonn sé gloine liquescent do chnaipí na mionimreoracha go léir</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Gníomhartha tapa scáileán iomlán</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Tarraingíonn sé na gníomhartha tapa scáileán iomlán mar ghloine</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">Cnaipí léimeadh SponsorBlock</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Tarraingíonn sé cnaipí léimeadh SponsorBlock mar ghloine</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Oirléimh rialuithe svaidhpeála</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Tarraingíonn sé oirléimh rialuithe svaidhpeála mar ghloine</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Heatmap seekbar</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Tarraíonn an heatmap a thaispeántar le linn seekála mar ghloine</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Rialuithe imreora gloine ar an imeall</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Tarraingíonn sé an imill gheal timpeall ar ghloine rialuithe an imreora</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Rialaíonn an t-imreoir an dathú</string>
@@ -1878,8 +1890,12 @@ Chun an roghchlár ‘Audio Track’ a thaispeáint, athraigh ‘Spoof video str
   <string name="morphe_liquid_glass_menus_title">Menús agus pop-ups</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Cuireann glás liquescent ar an mini-sealltóir gláis mínimálach</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Cuireann glás liquescent ar an gcbaran nabraííochta gláis</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Cuireann sé gloine leachtach i bhfeidhm ar rialuithe an imreora ghloine, ar an teas-léarscáil a thaispeántar agus tú ag cuardach, agus ar chnaipí an mhionseinnteora mura bhfuil rialuithe imreora ghloine casta air</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Cnaiapáin an pleachála agus an miniplayer</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Cuireann ghloine liobhánach ar na cnaippí seirbhísigh agus ar am an físeáin</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Cuireann ghloine liobhánach ar chnaippí an t-imleora beag</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Cuireann ghloine liobhánach ar na gníomhartha tapa scáileán iomlán</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Cuireann ghloine liobhánach ar chnaippí scipeáil SponsorBlock</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Cuireann ghloine liobhánach ar overlap na rialaithe swipe</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Cuireann gloine lheirithe ar an mapa teasa a thaispeántar le linn curdsí</string>
   <string name="morphe_liquid_glass_snackbar_summary">Cuireann sé gloine leachtach i bhfeidhm ar an snackbar gloine</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Taispeánann cnaipe cuardaigh ina chruinne gláis féin</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Cnaipe cuardaigh scaoilte</string>

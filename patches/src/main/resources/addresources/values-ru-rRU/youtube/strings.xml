@@ -846,7 +846,19 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">Также отображает фон кнопок управления за кнопками в верхней части плеера, чтобы они оставались читаемыми на светлом видео</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Стеклянный фон элементов управления плеером</string>
-  <string name="morphe_glass_player_control_buttons_summary">Рисует фон кнопок управления плеером, времени видео, быстрых действий в полноэкранном режиме, кнопок пропуска SponsorBlock, оверлея элементов управления свайпом и тепловой карты при перемотке в виде матового стекла. Требуется Android 12 или новее</string>
+  <string name="morphe_glass_player_control_buttons_summary">Отрисовывает фон элементов управления плеером в виде матового стекла. Выберите ниже, где его использовать. Требуется Android 12 или более поздняя версия</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Кнопки плеера</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Отрисовывает кнопки плеера и время видео в виде стекла</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Кнопки мини-проигрывателя</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Отрисовывает кнопки минималистичного мини-проигрывателя в виде стекла, а также позволяет использовать «жидкое стекло» для кнопок всех мини-проигрывателей</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Быстрые действия на весь экран</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Отрисовка быстрых действий на весь экран в стеклянном стиле</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">Кнопки пропуска SponsorBlock</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Отрисовка кнопок пропуска SponsorBlock в стеклянном стиле</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Оверлей управления жестами</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Отрисовка оверлея управления жестами в стеклянном стиле</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Тепловая карта перемотки</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Отрисовывает тепловую карту при перемотке в виде стекла</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Край стеклянных элементов управления плеером</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Рисует светящийся край вокруг стекла элементов управления плеером</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Оттенок стеклянных элементов управления плеером</string>
@@ -1878,8 +1890,12 @@ Second \"item\" text"</string>
   <string name="morphe_liquid_glass_menus_title">Меню и всплывающие окна</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Применяет эффект жидкого стекла к минималистичному миниплееру</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Применяет эффект жидкого стекла к стеклянной панели навигации</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Применяет жидкое стекло к стеклянным элементам управления плеером, тепловой карте при перемотке и кнопкам мини-плеера, если включены стеклянные элементы управления плеером</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Кнопки плеера и миниплеера</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Применяет эффект жидкого стекла к кнопкам плеера и времени видео</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Применяет эффект жидкого стекла к кнопкам миниплеера</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Применяет эффект жидкого стекла к быстрым действиям в полноэкранном режиме</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Применяет эффект жидкого стекла к кнопкам пропуска SponsorBlock</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Применяет эффект жидкого стекла к оверлею управления жестами</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Применяет эффект жидкого стекла к тепловой карте, отображаемой при перемотке</string>
   <string name="morphe_liquid_glass_snackbar_summary">Применяет жидкое стекло к стеклянному снекбару</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Отображает кнопку поиска в отдельном стеклянном круге</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Отдельная кнопка поиска</string>

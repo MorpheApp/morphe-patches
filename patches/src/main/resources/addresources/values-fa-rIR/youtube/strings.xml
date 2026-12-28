@@ -846,7 +846,19 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">پس‌زمینه دکمه‌های کنترل را در پشت دکمه‌های بالای پخش‌کننده نیز نمایش می‌دهد تا در ویدیوهای روشن، خوانایی آن‌ها حفظ شود</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">پس‌زمینه شیشه‌ای کنترل‌های پخش‌کننده</string>
-  <string name="morphe_glass_player_control_buttons_summary">کنترل‌های دکمه‌های پخش‌کننده، زمان ویدیو، اقدامات سریع تمام‌صفحه، دکمه‌های رد کردن SponsorBlock، لایه کنترل کشیدن و نمودار گرمایی نمایش‌داده‌شده هنگام جستجو را به‌صورت شیشه مات رسم می‌کند. نیازمند اندروید ۱۲ یا بالاتر است</string>
+  <string name="morphe_glass_player_control_buttons_summary">پس‌زمینه کنترل‌های پخش‌کننده را به صورت شیشه مات رسم می‌کند. در ادامه انتخاب کنید که در کجا از آن استفاده شود. به اندروید ۱۲ یا نسخه‌های جدیدتر نیاز دارد</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">دکمه‌های پخش‌کننده</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">دکمه‌های پخش‌کننده و زمان ویدیو را به صورت شیشه‌ای رسم می‌کند</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">دکمه‌های مینی‌پخش‌کننده</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">دکمه‌های مینی‌پخش‌کننده مینیمال را به صورت شیشه‌ای رسم می‌کند و امکان استفاده از شیشه مایع را برای دکمه‌های تمامی مینی‌پخش‌کننده‌ها فراهم می‌سازد</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">اکشن‌های سریع تمام‌صفحه</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">اکشن‌های سریع تمام‌صفحه را به صورت شیشه‌ای نمایش می‌دهد</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">دکمه‌های رد کردن SponsorBlock</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">دکمه‌های رد کردن SponsorBlock را به صورت شیشه‌ای نمایش می‌دهد</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">لایه رویی کنترل‌های کشیدنی</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">لایه رویی کنترل‌های کشیدنی را به صورت شیشه‌ای نمایش می‌دهد</string>
+  <string name="morphe_glass_player_controls_heatmap_title">نقشه حرارتی نوار پیشرفت</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">نقشه حرارتی را که هنگام جابه‌جایی در حالت شیشه‌ای نمایش داده می‌شود، رسم می‌کند</string>
   <string name="morphe_glass_player_control_buttons_edge_title">لبه کنترل‌های شیشه‌ای پخش‌کننده</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">یک لبه نوری دور شیشه کنترل‌های پخش‌کننده رسم می‌کند</string>
   <string name="morphe_glass_player_control_buttons_tint_title">رنگ کنترل‌های شیشه‌ای پخش‌کننده</string>
@@ -1877,8 +1889,12 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_liquid_glass_menus_title">منوها و پاپ‌آپ‌ها</string>
   <string name="morphe_liquid_glass_miniplayer_summary">افزودن شیشه مایع به مینی‌پلییر مینیمال شیشه‌ای</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">افزودن شیشه مایع به نوار ناوبری شیشه‌ای</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">شیشه مایع را روی کنترل‌های پخش‌کننده شیشه‌ای، نمودار گرمایی نمایش‌داده‌شده هنگام جستجو و دکمه‌های مینی‌پلیر اعمال می‌کند، اگر کنترل‌های پخش‌کننده شیشه‌ای روشن باشند</string>
-  <string name="morphe_liquid_glass_player_buttons_title">دکمه‌های پخش‌کننده و پخش‌کننده کوچک‌شده</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">افکت شیشه مایع را روی دکمه‌های پخش‌کننده و زمان ویدیو اعمال می‌کند</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">افکت شیشه مایع را روی دکمه‌های پخش‌کننده کوچک اعمال می‌کند</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">افکت شیشه مایع را روی اقدامات سریع حالت تمام‌صفحه اعمال می‌کند</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">افکت شیشه مایع را روی دکمه‌های رد کردن SponsorBlock اعمال می‌کند</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">افکت شیشه مایع را روی لایه کنترل‌های کشویی اعمال می‌کند</string>
+  <string name="morphe_liquid_glass_heatmap_summary">شیشه مایع را به نقشه‌ی حرارتی نمایش‌ داده شده هنگام جست‌وجو اعمال می‌کند</string>
   <string name="morphe_liquid_glass_snackbar_summary">شیشه مایع را روی اسنک‌بار شیشه‌ای اعمال می‌کند</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">نمایش دکمهٔ جست‌وجو در دایره شیشه‌ای مجزا</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">دکمهٔ جست‌وجوی مجزا</string>

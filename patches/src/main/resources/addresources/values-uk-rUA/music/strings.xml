@@ -636,13 +636,13 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_enabled_ai_hint">Показує пісню, яку ви слухаєте, у статусі профілю користувача Discord</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence показує трек, що відтворюється, у вашому профілі Discord
 
-Якщо застосунок Discord встановлено на цьому пристрої, трек відображається в обліковому записі, до якого виконано вхід. Інакше увійдіть у свій обліковий запис Discord
+Якщо застосунок Discord встановлено на цьому пристрої, трек показується в обліковому записі, до якого виконано вхід. Інакше увійдіть у свій обліковий запис Discord
 
-Обкладинка файлу на пристрої відображається лише тоді, коли ви увійшли в обліковий запис Discord
+Обкладинка файлу з пристрою показується лише тоді, коли ви увійшли в обліковий запис Discord
 
-Якщо трек не відображається, увімкніть параметр \"Ділитися виявленими активностями з іншими\" в налаштуваннях конфіденційності активності Discord
+Якщо трек не показується, увімкніть параметр \"Ділитися виявленими активностями з іншими\" в налаштуваннях конфіденційності активності Discord
 
-Щоб він продовжував працювати у фоновому режимі, встановіть для YouTube Music використання батареї \"Без обмежень\""</string>
+Щоб це працювало під час фонового відтворення, установіть для YouTube Music режим використання батареї \"Без обмежень\""</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">Виконавець</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Назва пісні</string>
   <string name="morphe_discord_rpc_button_label_summary">Текст кнопки, що відкриває трек</string>
@@ -1315,7 +1315,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_ai_section_apply">Застосувати розділи</string>
   <string name="morphe_music_lyrics_ai_section_no_text">Немає тексту пісні для визначення розділів</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
-  <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - Вимкнути товсті значки</string>
+  <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - Вимкнути жирні значки</string>
   <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - Відновити вкладки \"Далі\", \"Текст\" та \"Схожі\" в плеєрі</string>
   <!-- Shared YouTube Music strings -->
   <string name="morphe_music_manage">Керувати</string>
@@ -1549,8 +1549,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_downloads_cleared_toast">Пісні видалено</string>
   <string name="morphe_music_smart_downloads_recommendations_title">Рекомендації пісень</string>
   <string name="morphe_music_smart_downloads_recommendations_summary">Пропонувати пісні, схожі на ті, які ви часто слухаєте</string>
-  <string name="morphe_music_smart_downloads_toolbar_button_title">Показати кнопку розумних завантажень</string>
-  <string name="morphe_music_smart_downloads_toolbar_button_summary">Кнопка, що відкриває розумні завантаження, відображається у верхній панелі</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_title">Показувати кнопку розумних завантажень</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_summary">Кнопка, що відкриває розумні завантаження, показується у верхній панелі</string>
   <string name="morphe_music_smart_downloads_back">Назад</string>
   <string name="morphe_music_smart_downloads_more">Більше параметрів</string>
   <string name="morphe_music_smart_downloads_see_all">Показати всі</string>
@@ -1561,11 +1561,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_downloads_toast_synced">Завантаження синхронізовано</string>
   <string name="morphe_music_smart_downloads_action_play">Відтворити</string>
   <string name="morphe_music_smart_downloads_turn_on_title">Увімкнути розумні завантаження?</string>
-  <string name="morphe_music_smart_downloads_turn_on_message">Розумні завантаження вимкнено. Пісні завантажуються лише тоді, коли їх увімкнено</string>
+  <string name="morphe_music_smart_downloads_turn_on_message">Розумні завантаження вимкнено. Пісні завантажуються лише тоді, коли ця функція увімкнена</string>
   <string name="morphe_music_smart_downloads_turn_on">Увімкнути й завантажити</string>
   <string name="morphe_music_smart_downloads_toast_turned_on">Розумні завантаження увімкнено</string>
   <string name="morphe_music_smart_downloads_toast_turned_off">Розумні завантаження вимкнено</string>
-  <string name="morphe_music_smart_downloads_toast_queued_songs">%s пісень додано до черги</string>
+  <string name="morphe_music_smart_downloads_toast_queued_songs">Додано пісень до черги: %s</string>
   <!-- Recommendations -->
   <string name="morphe_music_smart_downloads_recommendations_header">Рекомендації</string>
   <string name="morphe_music_smart_downloads_recommendations_loading">Пошук пісень…</string>
@@ -1584,19 +1584,19 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_downloads_toast_less_like_this">Рекомендуватимемо менше подібних пісень</string>
   <!-- Library -->
   <string name="morphe_music_smart_downloads_library">Завантажені пісні</string>
-  <string name="morphe_music_smart_downloads_library_count">%1$s/%2$s пісень</string>
+  <string name="morphe_music_smart_downloads_library_count">Пісень: %1$s/%2$s</string>
   <string name="morphe_music_smart_downloads_library_empty">Пісень не знайдено</string>
   <string name="morphe_music_smart_downloads_sort_title">Назва</string>
   <string name="morphe_music_smart_downloads_sort_artist">Виконавець</string>
   <!-- Storage -->
-  <string name="morphe_music_smart_downloads_storage_limit">Із %s, які можуть використовувати розумні завантаження</string>
+  <string name="morphe_music_smart_downloads_storage_limit">Із %s, доступних для розумних завантажень</string>
   <string name="morphe_music_smart_downloads_storage_used">Використано на цьому пристрої</string>
   <string name="morphe_music_smart_downloads_storage_free">Вільно на цьому пристрої</string>
   <string name="morphe_music_smart_downloads_storage_total">Усього на цьому пристрої</string>
   <string name="morphe_music_smart_downloads_storage_songs">Пісні за розміром</string>
   <!-- Pinned songs -->
   <string name="morphe_music_smart_downloads_pinned">Закріплені пісні</string>
-  <string name="morphe_music_smart_downloads_pinned_summary">Закріплені пісні ніколи не видаляються</string>
+  <string name="morphe_music_smart_downloads_pinned_summary">Закріплені пісні ніколи не видаляються під час очищення</string>
   <string name="morphe_music_smart_downloads_pinned_empty">Закріплених пісень ще немає</string>
   <string name="morphe_music_smart_downloads_pin_songs">Закріпити пісні</string>
   <!-- Queue -->
@@ -1616,8 +1616,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_downloads_reason_canceled">Скасовано вами</string>
   <string name="morphe_music_smart_downloads_not_downloaded">Не завантажено</string>
   <string name="morphe_music_smart_downloads_enough_plays">Достатньо прослухано для завантаження</string>
-  <string name="morphe_music_smart_downloads_missing_plays">Потрібно ще прослухати: %s</string>
-  <string name="morphe_music_smart_downloads_only_opened">Лише відкрито, забуто після сьогодні</string>
+  <string name="morphe_music_smart_downloads_missing_plays">Потрібно ще прослуховувань: %s</string>
+  <string name="morphe_music_smart_downloads_only_opened">Лише відкрито, після сьогодні забудеться</string>
   <string name="morphe_music_smart_downloads_clear_opened">Очистити непрослухані</string>
   <string name="morphe_music_smart_downloads_toast_opened_cleared">Очищено непрослуханих пісень: %s</string>
   <!-- misc.assistant.settingsAssistantPatch -->

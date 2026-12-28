@@ -846,7 +846,19 @@ Ezagutpenetara sartzeko, aktibatu Ezagutpen botoia honen bidez:
   <string name="morphe_player_top_buttons_background_summary">Kontrol-botoien atzeondoa erakutsi ere seiatzailearen goiko botoien atzean, bideo argien gainean irakurgarriak jarraitzeko</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Erreprodukzio kontrolen atzeko planoa beiratsua</string>
-  <string name="morphe_glass_player_control_buttons_summary">Erreproduktorearen kontrol botoiak, bideoaren denbora, pantaila osoko ekintza azkarrak, SponsorBlock saltatzeko botoiak, irristatze kontrolen gainjarpena eta bilatzean erakusten den beroketa-mapa beira izoztu gisa marrazten ditu. Android 12 edo ondorengoa behar du</string>
+  <string name="morphe_glass_player_control_buttons_summary">Jokalari-kontrolen atzeondoa beirama frosted bezalakoa egiten du. Aukeratu behean non erabili. Android 12 edo berriagoa behar du</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Jokalari-botoiak</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Jokalari-botoiak eta bideo-denbora beirama bezalakoak egiten ditu</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Miniplayer-botoiak</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Miniplayer minimalistikoaren botoiak beirama bezalakoak egiten ditu, eta beirama likidoa ahalbidetzen du miniplayer guztien botoientzat</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Pantaila osoko ekintza azkarrak</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Pantaila osoko ekintza azkarrak beiramen gisa marrazten ditu</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">SponsorBlock-en saltze botoiak</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">SponsorBlock-en saltze botoiak beiramen gisa marrazten ditu</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Keinu kontrolen gainjarian</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Keinu kontrolen gainjaria beiramen gisa marrazten du</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Bilatzailearen mapa termikoa</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Bilaketan bidaiatzen ari zaren bitartean agertzen den bero-mapa kristal gisa marrazten du</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Atzakaritza beiratsuen kontrolak</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Atzakaritza beiratsuen kontrolak beiratsuen inguruko argia marraktu egiten du</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Erreprodukzio kontrolen beiratsuen tintatzea</string>
@@ -1878,8 +1890,12 @@ Mugaak:
   <string name="morphe_liquid_glass_menus_title">Menuak eta pop-upak</string>
   <string name="morphe_liquid_glass_miniplayer_summary">LikidGlass efektua aplikatzen dio beiramen minimaleko miniplayerrari</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">LikidGlass efektua aplikatzen dio beiramen nabigazio-barrari</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Beira likidoa aplikatzen die beira erreproduktore kontrolei, bilatzean erakusten den beroketa-mapari eta minierreproduktorearen botoiei, beira erreproduktore kontrolak aktibatuta badaude</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Playera eta mini-playeraren botoiak</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Kristal likidoa aplikatzen du seiatzailearen botoiei eta bideoaren denborari</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Kristal likidoa aplikatzen du mini-seiatzailearen botoiei</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Kristal likidoa aplikatzen du pantaila osoko ekintza azkarrei</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Kristal likidoa aplikatzen du SponsorBlock-en salto-botoiei</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Kristal likidoa aplikatzen du irrastek eta kontrolen gainjarian</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Kristal likidoa aplikatzen du bilaketan bidaiatzen ari zaren bitartean agertzen den bero-mapari</string>
   <string name="morphe_liquid_glass_snackbar_summary">Beira likidoa aplikatzen dio beiratutako snackbar-ari</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Bilaketa botoia berez gaindiki zirkulu beiratsun batean erakutsi</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Bilaketa botoi desartutakoa</string>

@@ -846,7 +846,19 @@ Til að aðganga stillingar, virkja stillingjarhnapp í gegnum:
   <string name="morphe_player_top_buttons_background_summary">Sýnir bakgrunn stýringahnappa einnig fyrir hnappa efst í spilaranum, svo þeir séu lesanlegir yfir björtum myndum</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Bakgrunn glerstýringa spilara</string>
-  <string name="morphe_glass_player_control_buttons_summary">Teiknar bakgrunn stjórnhnappa spilarans, lengd myndskeiðs, hraðaðgerðir í öllum skjá, SponsorBlock-hnappa til að sleppa, yfirlag strjúkastýringa og hitakortið sem birtist við leit sem matt gler. Krefst Android 12 eða nýrra</string>
+  <string name="morphe_glass_player_control_buttons_summary">Teiknar bakgrunn stýringu spilarans sem frostað gler. Veldu hér að neðan hvar það skal vera í notkun. Krefst Android 12 eða nýrra</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Hnappar spilarans</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Teiknar hnappa spilarans og tíma myndbandsins sem gler</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Hnappar smáspilarans</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Teiknar hnappa einfalda smáspilarans sem gler og leyfir vökva-gler fyrir hnappa allra smáspilara</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Hraðvirkni í fullskjá</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Teiknar hraðvirkni í fullskjá sem gler</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">SponsorBlock slekkja-hnappar</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Teiknar SponsorBlock slekkja-hnappa sem gler</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Yfirlag fyrir sveiflastýringar</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Teiknar yfirlag fyrir sveiflastýringar sem gler</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Hitaprjónn leitarstangar</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Teiknar hita kortið sem sýnt er við spólannefni sem gler</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Jaðarstýring glerstjálar</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Teiknar ljóslínuna kringum glerið á stýringum spilara</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Litur glerstýringa spilara</string>
@@ -1878,8 +1890,12 @@ Til að sýna valmyndina 'Hljóðrás', breyttu 'Falsa myndstrauma' í hvaða bi
   <string name="morphe_liquid_glass_menus_title">Valmyndir og uppsprettugluggar</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Beitur vökva-gler á glærann lágmarksmínispilara</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Beitur vökva-gler á glæra siglingarlínuna</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Beitir fljótandi gleri á glerstjórnhnappa spilarans, hitakortið sem birtist við leit og hnappa smáspilarans ef glerstjórnhnappar spilarans eru kveiktir</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Hnappar spilarans og lágmarkaða spilarans</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Sýnir fljótandi gler á hnöppum spilarans og tíma myndbandsins</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Sýnir fljótandi gler á hnöppum smáspilarans</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Sýnir fljótandi gler á hraðvirkum aðgerðum í fullskám</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Sýnir fljótandi gler á SponsorBlock sleppa-hnöppum</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Sýnir fljótandi gler á yfirsetningu sveiflastýringu</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Sýnir fljótandi gler á hita kortinu sem sýnt er við spólannefni</string>
   <string name="morphe_liquid_glass_snackbar_summary">Beitir fljótandi gleri á glerskilaboðastiku</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Sýnir leitahnapp í eigin glæra hring</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Aðskildur leitahnappur</string>

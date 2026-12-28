@@ -846,7 +846,19 @@ Discord аккаунтуңуз менен кирүүнү талап кылат"<
   <string name="morphe_player_top_buttons_background_summary">Плеердин жогору жагындагы башкаруу баскычтарынын артына фонду көрсөтөт, ошентип алар жарык видеодо да окулат болот</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Плеердин башкаруу кнопкаларынын айнек фону</string>
-  <string name="morphe_glass_player_control_buttons_summary">Ойнотуу башкаруу баскычтарын, видеонун убактысын, толук экрандагы тез аракеттерди, SponsorBlock өткөрүп жиберүү баскычтарын, сүрүү башкаруу катмарын жана издөөдө көрсөтүлгөн жылуулук картасын жарым мөлдүр айнек сымал фон менен чийет. Android 12 же андан жаңы версия талап кылынат</string>
+  <string name="morphe_glass_player_control_buttons_summary">Плеер башкарууучуларынын фонун бүдөмүк айнек сыяктуу кылат. Аны каякта колдонууну төмөндөн тандаңыз. Android 12 же андан кийинки версиялар талап кылынат</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Плеер баскычтары</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Плеер баскычтарын жана видео убактысын айнек сыяктуу кылат</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Миниплеер баскычтары</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Минималистикалык миниплеердин баскычтарын айнек сыяктуу кылат жана бардык миниплеерлердин баскычтары үчүн суюк айнек эффектин колдонууга мүмкүндүк берет</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Толук экрандагы тез аракеттер</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Толук экрандагы тез аракеттерди айнек сыяктуу сызат</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">SponsorBlock өткөрүп жиберүү баскычтары</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">SponsorBlock өткөрүп жиберүү баскычтарын айнек сыяктуу сызат</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Сыргуу башкарууларынын катмары</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Сыргуу башкарууларынын катмарын айнек сыяктуу сызат</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Издөө тилкесинин жылуулук картасы</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Издөө учурунда көрсөтүлгөн жылуулук картасын айнек сыяктуу сызат</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Плеер башкарууучуларынын айнек чети</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Плеер башкаруучуларынын айнегинин тегерегине жарык чегараны чийет</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Плеердин башкаруу кнопкаларынын айнек түсү</string>
@@ -1874,8 +1886,12 @@ CC баскычы учурдагы видео үчүн көрүнүүнү өзг
   <string name="morphe_liquid_glass_menus_title">Менюлар жана всплывающие терезелер</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Минималистикалык айнек миниплеерге суюк айнек эффектүү колдонот</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Айнек навигациялык панелге суюк айнек эффектүү колдонот</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Айнек ойнотуу башкаруу элементтерине, издөө учурунда көрсөтүлгөн жылуулук картасына жана айнек ойнотуу башкаруу элементтери күйгүзүлгөн болсо, миниплеердин баскычтарына суюк айнек эффектин колдонот</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Плеердин жана миниплеердин баскычтары</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Плеердин баскычтарына жана видео убактысына суюк айнек эффектин колдонот</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Миниплеердин баскычтарына суюк айнек эффектин колдонот</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Толук экрандагы тез аракеттерге суюк айнек эффектин колдонот</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">SponsorBlock\'тун өткөрүү баскычтарына суюк айнек эффектин колдонот</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Сыргылоо башкаруусунун катмарына суюк айнек эффектин колдонот</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Издөө учурунда көрсөтүлүүчү жылуулук картасына суюк айнек эффектин колдонот</string>
   <string name="morphe_liquid_glass_snackbar_summary">Айнек ыкчам билдирмеге суюк айнек эффектин колдонот</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Издөө баскычын өзүнчө айнек тегерегинде көрсөтөт</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Бөлүнгөн издөө баскычы</string>

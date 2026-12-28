@@ -846,7 +846,19 @@ Para acceder aos Axustes, activa o botón de Axustes a través de:
   <string name="morphe_player_top_buttons_background_summary">Mostra tamén o fondo dos botóns de control detrás dos botóns na parte superior do reproductor, para que sexan lexibles sobre un vídeo brillante</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Fondo de contros do reproductor de vidro</string>
-  <string name="morphe_glass_player_control_buttons_summary">Debuxa o fondo dos botóns de control do reprodutor, a duración do vídeo, as accións rápidas de pantalla completa, os botóns de omitir de SponsorBlock, os controis de desprazamento lateral e o mapa de calor que se mostra ao buscar como vidro esmerilado. Require Android 12 ou posterior</string>
+  <string name="morphe_glass_player_control_buttons_summary">Debuxa o fondo dos controlos do reprodutor como vidro esmerilado. Elixe a continuación onde usalo. Require Android 12 ou posterior</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Botóns do reprodutor</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Debuxa os botóns do reprodutor e o tempo do vídeo como vidro</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Botóns do mini-reprodutor</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Debuxa os botóns do mini-reprodutor minimalista como vidro, e permite vidro líquido para os botóns de todos os mini-reprodutores</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Acciones rápidas de pantalla completa</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Dibuas as acciones rápidas de pantalla completa como vidro</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">Botóns de salto de SponsorBlock</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Dibuas os botóns de salto de SponsorBlock como vidro</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Superposición de controis por esvaros</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Dibuas a superposición de controis por esvaros como vidro</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Mapa de calor da barra de busca</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Debuxa o mapa de calor mostrado ao buscar como vidro</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Borde dos controlos do reprodutor de vidro</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Debuxa o borde luminoso arredor do vidro dos controlos do reprodutor</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Tinte dos contros do reproductor de vidro</string>
@@ -1878,8 +1890,12 @@ Para amosar o menú 'Audio Track', cambie 'Spoof video streams' por calquera cli
   <string name="morphe_liquid_glass_menus_title">Menús e popups</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Aplica vidro líquido ao miniplayer minimalista de vidro</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Aplica vidro líquido á barra de navegación de vidro</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Aplica vidro líquido aos controis do reprodutor de vidro, ao mapa de calor que se mostra ao buscar e aos botóns do minirreprodutor se os controis de vidro do reprodutor están activados</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Botóns do reprodutor e do reprodutor minimizado</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Aplica vidro líquido aos botóns do reprodutor e ao tempo do vídeo</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Aplica vidro líquido aos botóns do reprodutor minimizado</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Aplica vidro líquido ás accións rápidas de pantalla completa</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Aplica vidro líquido aos botóns de salto de SponsorBlock</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Aplica vidro líquido á superposición de controls de deslizamento</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Aplica vidro líquido ao mapa de calor mostrado ao buscar</string>
   <string name="morphe_liquid_glass_snackbar_summary">Aplica vidro líquido á snackbar de vidro</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Mostra un botón de busca no seu propio círculo de vidro</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Botón de busca despregado</string>

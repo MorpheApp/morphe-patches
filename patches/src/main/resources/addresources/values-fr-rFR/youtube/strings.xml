@@ -846,7 +846,19 @@ Pour accéder à 'Paramètres', activez le bouton 'Paramètres' via :
   <string name="morphe_player_top_buttons_background_summary">Affiche également l\'arrière-plan derrière les boutons de contrôle situés en haut du lecteur, afin qu\'ils restent lisibles sur une vidéo lumineuse</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Arrière-plan des contrôles du lecteur en verre</string>
-  <string name="morphe_glass_player_control_buttons_summary">Affiche l\'arrière-plan des boutons de contrôle du lecteur, la durée de la vidéo, les actions rapides en plein écran, les boutons de saut de SponsorBlock, l\'overlay des contrôles de balayage ainsi que la carte thermique affichée pendant la navigation avec un effet de verre dépoli. Nécessite Android 12 ou version ultérieure</string>
+  <string name="morphe_glass_player_control_buttons_summary">Affiche l\'arrière-plan des contrôles du lecteur avec un effet de verre dépoli. Choisissez ci-dessous où l\'utiliser. Nécessite Android 12 ou version ultérieure</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Boutons du lecteur</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Affiche les boutons du lecteur et la durée de la vidéo avec un effet de verre</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Boutons du mini-lecteur</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Affiche les boutons du mini-lecteur minimaliste avec un effet de verre et permet l\'effet verre liquide pour les boutons de tous les mini-lecteurs</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Actions rapides en plein écran</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Affiche les actions rapides en plein écran avec un effet de verre</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">Boutons de saut SponsorBlock</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Affiche les boutons de saut SponsorBlock avec un effet de verre</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Overlay des contrôles par balayage</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Affiche l\'overlay des contrôles par balayage avec un effet de verre</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Carte thermique de la barre de progression</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Affiche la carte thermique affichée lors de la navigation avec un effet de verre</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Contour des contrôles du lecteur en verre</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Affiche le contour lumineux autour du verre des contrôles du lecteur</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Teinte des contrôles du lecteur en verre</string>
@@ -1880,8 +1892,12 @@ Pour afficher le menu 'Piste audio', changez 'Falsifier les flux vidéo' et sél
   <string name="morphe_liquid_glass_menus_title">Menus et pop-up</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Applique l\'effet de verre liquide au mini-lecteur minimaliste en verre</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Applique l\'effet de verre liquide à la barre de navigation en verre</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Applique l\'effet de verre liquide aux contrôles du lecteur en verre, la carte thermique affichée pendant la navigation ainsi qu\'aux boutons du mini-lecteur si les contrôles du lecteur en verre sont activées</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Boutons du lecteur et du mini-lecteur</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Applique l\'effet de verre liquide aux boutons du lecteur et à la durée de la vidéo</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Applique l\'effet de verre liquide aux boutons du mini-lecteur</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Applique l\'effet de verre liquide aux actions rapides en plein écran</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Applique l\'effet de verre liquide aux boutons de saut SponsorBlock</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Applique l\'effet de verre liquide à l\'overlay des contrôles par balayage</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Applique l\'effet de verre liquide à la carte thermique affichée lors de la navigation</string>
   <string name="morphe_liquid_glass_snackbar_summary">Applique l\'effet de verre liquide à la snackbar en verre</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Affiche un bouton de recherche dans son propre cercle en verre</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Bouton de recherche détaché</string>

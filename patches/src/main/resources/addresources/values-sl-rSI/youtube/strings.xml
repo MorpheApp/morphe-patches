@@ -846,7 +846,19 @@ Za dostop do nastavitev omogočite gumb za nastavitve preko:
   <string name="morphe_player_top_buttons_background_summary">Prikaže ozadje kontrolnih gumbov tudi za gumbe na vrhu predvajalnika, tako da ostanejo čitljivi nad svetlim videom</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Ozadje steklenih kontrolnikov predvajalnika</string>
-  <string name="morphe_glass_player_control_buttons_summary">Riše ozadje gumbov predvajalnika, čas videa, hitra dejanja celozaslonskega načina, gumbe za preskok SponsorBlock, prekrivni nadzor drsenja in toplotno karto, prikazano med iskanjem, kot matirano steklo. Zahteva Android 12 ali novejši</string>
+  <string name="morphe_glass_player_control_buttons_summary">Označi ozadje kontrolnikov predvajalnika kot zmrlto steklo. Spodaj izberite, kje ga želite uporabiti. Zahteva Android 12 ali novejši</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Gumbi predvajalnika</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Označi gumbe predvajalnika in čas videoposnetka kot steklo</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Gumbi mini-predvajalnika</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Označi gumbe minimalističnega mini-predvajalnika kot steklo in omogoči tekoče steklo za gumbe vseh mini-predvajalnikov</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Hitre akcije v polnem zaslonu</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Hitre akcije v polnem zaslonu prikaže kot steklo</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">Gumbi za preskok SponsorBlock</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Gumbon za preskok SponsorBlock prikaže kot steklo</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Prekrivanje nadzora s potezami</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Prekrivanje nadzora s potezami prikaže kot steklo</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Toplotski zemljevid oznake za iskanje</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Izriše toplotni zemljevid, ki se pri iskanju prikaže kot steklo</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Rob steklenih kontrolnikov predvajalnika</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Nariše svetlobni rob okoli stekla kontrolnikov predvajalnika</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Odtenek steklenih kontrolnikov predvajalnika</string>
@@ -1878,8 +1890,12 @@ Za prikaz menija 'Audio Track' spremenite 'Spoofanje video tokov' v katerega kol
   <string name="morphe_liquid_glass_menus_title">Meni in pojavna okna</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Uporabi tekoče steklo za minimalistični mini predvajalnik</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Uporabi tekoče steklo za navigacijsko vrstico</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Uporabi tekoče steklo na steklenih kontrolnikih predvajalnika, na toplotni karti med iskanjem in na gumbih mini predvajalnika, če so vklopljeni steklasti kontrolniki predvajalnika</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Gumbi predvajalnika in mini predvajalnika</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Uporabi tekoče steklo za gumbe predvajalnika in čas videa</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Uporabi tekoče steklo za gumbe minimiziranega predvajalnika</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Uporabi tekoče steklo za hitre ukrepe v polnem zaslonu</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Uporabi tekoče steklo za gumbe za preskok SponsorBlock</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Uporabi tekoče steklo za prevrtni sloj s kontrolami</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Uporabi tekoče steklo za toplotni zemljevid, ki se prikaže pri iskanju</string>
   <string name="morphe_liquid_glass_snackbar_summary">Uporabi tekoče steklo na steklenem obvestilu</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Prikaže gumb za iskanje v lastnem steklenem krogu</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Ločen gumb za iskanje</string>

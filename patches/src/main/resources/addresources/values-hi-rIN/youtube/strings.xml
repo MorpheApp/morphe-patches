@@ -846,7 +846,19 @@ Settings तक पहुँचने के लिए, निम्न के �
   <string name="morphe_player_top_buttons_background_summary">प्लेयर के शीर्ष पर स्थित बटनों के पीछे कंट्रोल बटनों का बैकग्राउंड भी दिखाता है, ताकि वे चमकीले वीडियो पर भी पढ़ने योग्य रहें</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">ग्लास प्लेयर कंट्रोल बैकग्राउंड</string>
-  <string name="morphe_glass_player_control_buttons_summary">प्लेयर कंट्रोल बटन, वीडियो का समय, फ़ुलस्क्रीन त्वरित कार्रवाइयाँ, SponsorBlock स्किप बटन, स्वाइप कंट्रोल ओवरले और सीक करते समय दिखने वाले हीटमैप का बैकग्राउंड फ़्रॉस्टेड ग्लास जैसा बनाता है। इसके लिए Android 12 या इसके बाद का संस्करण चाहिए</string>
+  <string name="morphe_glass_player_control_buttons_summary">प्लेयर कंट्रोल के बैकग्राउंड को फ्रॉस्टेड ग्लास के रूप में दिखाता है। नीचे चुनें कि इसे कहाँ उपयोग करना है। इसके लिए Android 12 या उसके बाद के वर्ज़न की आवश्यकता है</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">प्लेयर बटन</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">प्लेयर बटन और वीडियो समय को ग्लास के रूप में दिखाता है</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">मिनीप्लेयर बटन</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">मिनिमलिस्ट मिनीप्लेयर के बटनों को ग्लास के रूप में दिखाता है, और सभी मिनीप्लेयर के बटनों के लिए लिक्विड ग्लास की अनुमति देता है</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">फुलस्क्रीन त्वरित कार्रवाइयाँ</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">फुलस्क्रीन त्वरित कार्रवाइयों को ग्लास के रूप में प्रदर्शित करता है</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">SponsorBlock स्किप बटन</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">SponsorBlock स्किप बटनों को ग्लास के रूप में प्रदर्शित करता है</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">स्वाइप कंट्रोल्स ओवरले</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">स्वाइप कंट्रोल्स ओवरले को ग्लास के रूप में प्रदर्शित करता है</string>
+  <string name="morphe_glass_player_controls_heatmap_title">सीकबार हीटमैप</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">सीकिंग के दौरान ग्लास के रूप में दिखाए जाने वाले हीटमैप को ड्रा करता है</string>
   <string name="morphe_glass_player_control_buttons_edge_title">ग्लास प्लेयर कंट्रोल्स एज</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">प्लेयर कंट्रोल्स के ग्लास के चारों ओर लाइट एज बनाता है</string>
   <string name="morphe_glass_player_control_buttons_tint_title">ग्लास प्लेयर कंट्रोल टिंट</string>
@@ -1878,8 +1890,12 @@ CC बटन मौजूदा वीडियो के लिए विज़
   <string name="morphe_liquid_glass_menus_title">मेनू और पॉपअप</string>
   <string name="morphe_liquid_glass_miniplayer_summary">गिलास मिनिमल मिनीप्लेयर पर लिक्विड ग्लास लागू करता है</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">गिलास नेविगेशन बार पर लिक्विड ग्लास लागू करता है</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">ग्लास प्लेयर कंट्रोल, सीक करते समय दिखने वाले हीटमैप और ग्लास प्लेयर कंट्रोल चालू होने पर मिनीप्लेयर बटन पर लिक्विड ग्लास लागू करता है</string>
-  <string name="morphe_liquid_glass_player_buttons_title">प्लेयर और मिनीप्लेयर बटन</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">प्लेयर बटन और वीडियो समय पर लिक्विड ग्लास लागू करता है</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">मिनीप्लेयर बटन पर लिक्विड ग्लास लागू करता है</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">फुलस्क्रीन क्विक एक्शन पर लिक्विड ग्लास लागू करता है</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">SponsorBlock स्किप बटन पर लिक्विड ग्लास लागू करता है</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">स्वाइप कंट्रोल ओवरले पर लिक्विड ग्लास लागू करता है</string>
+  <string name="morphe_liquid_glass_heatmap_summary">सीकिंग के दौरान दिखाए गए हीटमैप पर लिक्विड ग्लास लागू करता है</string>
   <string name="morphe_liquid_glass_snackbar_summary">ग्लास स्नैकबार पर लिक्विड ग्लास लागू करता है</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">अपने स्वयं के गिलास सर्कल में एक खोज बटन दिखाता है</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">अलग खोज बटन</string>

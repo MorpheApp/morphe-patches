@@ -846,7 +846,19 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">Прикажува ја позадината на контролните копчиња и зад копчињата на врвот на плејерот, за да останат читливи над светло видео</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">За backgrounds на стаклени контроли на плеерот</string>
-  <string name="morphe_glass_player_control_buttons_summary">Ја црта позадината на копчињата за контрола на плеерот, времето на видеото, брзите дејства на цел екран, копчињата за прескокнување на SponsorBlock, слојот со контроли за повлекување и топлинската мапа што се прикажува при пребарување како матирано стакло. Бара Android 12 или понов</string>
+  <string name="morphe_glass_player_control_buttons_summary">Ја црта позадината на контролите на плеерот како матирано стакло. Изберете подолу каде да се користи. Потребен е Android 12 или понова верзија</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Копчиња на плеерот</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Ги црта копчињата на плеерот и времето на видеото како стакло</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Копчиња на мини-плеерот</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Ги црта копчињата на минималистичкиот мини-плеер како стакло и овозможува течно стакло за копчињата на сите мини-плеери</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Брзи акции во цел екран</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Ги црта брзите акции во цел екран како стакло</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">SponsorBlock копчиња за прескокнување</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Ги црта SponsorBlock копчињата за прескокнување како стакло</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Прекривач за контроли со прелистување</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Го црта прекривачот за контроли со прелистување како стакло</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Термомапа на лентата за пребарување</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Ја црта термомапата што се прикажува при пребарувањето како стакло</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Ивица на стаклените контроли на пуштачот</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Црта светлезна ивица околу стаклото на контролите на пуштачот</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Нијанса на стаклени контроли на плеерот</string>
@@ -1875,8 +1887,12 @@ Second \"item\" text"</string>
   <string name="morphe_liquid_glass_menus_title">Менија и искокачки прозорци</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Применува течно стакло на минималистичкиот стаклен миниплеер</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Применува течно стакло на стаклената лента за навигација</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Применува течно стакло на стаклените контроли на плеерот, на топлинската мапа што се прикажува при пребарување и на копчињата на мини плеерот ако се вклучени стаклените контроли на плеерот</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Копчиња на плеерот и мини-плеерот</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Применува течно стакло на копчињата на плејерот и времето на видеото</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Применува течно стакло на копчињата на мини-плејерот</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Применува течно стакло на брзите акции во целосен екран</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Применува течно стакло на копчињата за прескокнување на SponsorBlock</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Применува течно стакло на преклопот за контроли со повлекување</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Применува течно стакло на топлинската мапа што се прикажува при пребарување</string>
   <string name="morphe_liquid_glass_snackbar_summary">Применува течно стакло на стаклениот snackbar</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Прикажува копче за пребарување во сопствен стаклен круг</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Одвоено копче за пребарување</string>

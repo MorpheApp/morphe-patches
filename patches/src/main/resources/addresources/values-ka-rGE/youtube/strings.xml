@@ -846,7 +846,19 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">აჩვენებს საკონტროლო ღილაკების ფონს მოთამაშებლის ზედა ნაწილში მდებარე ღილაკების უკანაც, რათა ისინი კვლავ წაკითხვადი იყოს ღია ფერების ვიდეოზე</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">მოთამაშის მართვის ღილაკების შუშისფერი ფონი</string>
-  <string name="morphe_glass_player_control_buttons_summary">ფლეერის მართვის ღილაკების, ვიდეოს დროის, სრულ ეკრანზე სწრაფი მოქმედებების, SponsorBlock-ის გამოტოვების ღილაკების, გადასრიალების მართვის ფენისა და გადახვევისას ნაჩვენები თერმული რუკის ფონს მქრქალი მინის ეფექტით დახატავს. მოითხოვს Android 12-ს ან უფრო ახალს</string>
+  <string name="morphe_glass_player_control_buttons_summary">მოთამაშის მართვის პანელის ფონი გამოსახავდება როგორც მქრუდი მინი. აირჩიეთ ქვემოთ, სად გამოიყენოთ იგი. საჭიროებს Android 12-ს ან უფრო ახალ ვერსიას</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">მოთამაშის ღილაკები</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">მოთამაშის ღილაკები და ვიდეოს დრო გამოსახავდება როგორც მინი</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">მინიპლეიერის ღილაკები</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">მინიმალისტური მინიპლეიერის ღილაკები გამოსახავდება როგორც მინი და ამის საშუალებით შესაძლებელი იქნება თხევადი მინის ეფექტი ყველა მინიპლეიერის ღილაკისთვის</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">მთლიანი ეკრანის სწრაფი მოქმედებები</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">ხატავს მთლიანი ეკრანის სწრაფი მოქმედებების შუშის ეფექტით</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">SponsorBlock-ის გამოტოვების ღილაკები</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">ხატავს SponsorBlock-ის გამოტოვების ღილაკებს შუშის ეფექტით</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">სლაიდერიანი მართვის ფენა</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">ხატავს სლაიდერიანი მართვის ფენას შუშის ეფექტით</string>
+  <string name="morphe_glass_player_controls_heatmap_title">მძი 찾는ი სAppendLine-ის თერმული რუკა</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">ხატავს ძიებისას გამოჩენილ თერმულ რუკას შუშის ეფექტით</string>
   <string name="morphe_glass_player_control_buttons_edge_title">შფის მოთამაშის მართვის კიდე</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">ხატავს სინათლის კიდეს მოთამაშის მართვის შფის გარშემო</string>
   <string name="morphe_glass_player_control_buttons_tint_title">მოთამაშის მართვის ღილაკების შუშისფერი ტონალობა</string>
@@ -1878,8 +1890,12 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <string name="morphe_liquid_glass_menus_title">მენიები და პოპაპები</string>
   <string name="morphe_liquid_glass_miniplayer_summary">გამოიყენებს თხევად შუშას მინიმალისტური მინიმალ-პლეიერისათვის</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">გამოიყენებს თხევად შუშას ნავიგაციის პანელისთვის</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">სითხისებრ მინის ეფექტს ანიჭებს მინის ფლეერის მართვის ღილაკებს, გადახვევისას ნაჩვენებ თერმულ რუკას და მინიფლეერის ღილაკებს, თუ მინის ფლეერის მართვის ღილაკები ჩართულია</string>
-  <string name="morphe_liquid_glass_player_buttons_title">პლეერისა და მინი-პლეერის ღილაკები</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">ას applying სითხისებრ შუშას პლეერის ღილაკებსა და ვიდეოს დროს</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">ას applying სითხისებრ შუშას მინიპლეერის ღილაკებს</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">ას applying სითხისებრ შუშას სრულეკრანიან სწრაფ მოქმედებებს</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">ას applying სითხისებრ შუშას SponsorBlock-ის გამოტოვების ღილაკებს</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">ას applying სითხისებრ შუშას სვაიპის კონტროლის ფენას</string>
+  <string name="morphe_liquid_glass_heatmap_summary">ას applying სითხისებრ შუშას თერმულ რუკას, რომელიც ჩანს გადახვევისას</string>
   <string name="morphe_liquid_glass_snackbar_summary">სითხისებრ მინის ეფექტს ანიჭებს მინის snackbar-ს</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">აჩვენებს ძებნის ღილაკს ცალკეულ შუშის წრეში</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">ცალკეული ძებნის ღილაკი</string>

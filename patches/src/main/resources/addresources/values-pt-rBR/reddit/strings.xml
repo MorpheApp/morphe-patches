@@ -167,6 +167,9 @@ Second \"item\" text"</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">Manter a posição do feed</string>
   <string name="morphe_keep_feed_position_summary">Mantém o feed na mesma posição após fechar uma publicação, imagem ou vídeo, em vez de mover a publicação aberta para o topo</string>
+  <!-- layout.feedscroll.feedFollowSwipePatch -->
+  <string name="morphe_feed_follows_swipe_title">Feed acompanha posts deslizados</string>
+  <string name="morphe_feed_follows_swipe_summary">Após deslizar entre os posts, o feed fica no último post visualizado em vez do post que foi aberto primeiro</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">Filtros de flair</string>
   <string name="morphe_flair_filters_ai_hint">Bloquear ou silenciar publicações com tags de tópicos específicos em um subreddit</string>
@@ -808,7 +811,7 @@ Isso não pode ser desativado no aplicativo. Somente a limpeza dos dados do apli
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_screen_sidebar_title">Barra lateral</string>
   <string name="morphe_screen_filters_title">Filtros</string>
-  <string name="morphe_about_summary">Versão das modificações  e links oficiais</string>
+  <string name="morphe_about_summary">Versão das modificações e links oficiais</string>
   <string name="morphe_ads_and_filters_screen_title">Anúncios e filtros</string>
   <string name="morphe_ads_screen_summary">Anúncios, filtros de conteúdo, posts visualizados e filtros de palavras-chave</string>
   <string name="morphe_app_downgrade_dialog_message">"Esta instalação do Reddit foi rebaixada de &lt;b&gt;%1$s&lt;/b&gt; para &lt;b&gt;%2$s&lt;/b&gt;

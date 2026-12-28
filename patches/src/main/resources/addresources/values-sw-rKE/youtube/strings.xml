@@ -846,7 +846,19 @@ Ili kufikia Mipangilio, wezesha kitufe cha Mipangilio kupitia:
   <string name="morphe_player_top_buttons_background_summary">Inaonyesha mandhario ya vitufe vya udhibiti nyuma ya vitufe vya juu vya kivinjari, ili viendelee kusomeka kwenye video yenye mwanga mkali</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Mandhario ya vidhibiti vya kioo vya kinawiri</string>
-  <string name="morphe_glass_player_control_buttons_summary">Huchora usuli wa vitufe vya udhibiti wa kicheza, muda wa video, vitendo vya haraka vya skrini nzima, vitufe vya kuruka vya SponsorBlock, mwingiliano wa udhibiti wa kutelezesha na ramani ya joto inayoonyeshwa wakati wa kutafuta kama kioo chenye ukungu. Inahitaji Android 12 au toleo jipya zaidi</string>
+  <string name="morphe_glass_player_control_buttons_summary">Huchora mandhari ya kidhibiti cha mchezaji kama kioo cha ukungu. Chagua hapa chini mahali pa kukitumia. Inahitaji Android 12 au baadaye</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Vifungo vya mchezaji</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Huchora vifungo vya mchezaji na muda wa video kama kioo</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Vifungo vya mchezaji aliyepunguzwa</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Huchora vifungo vya mchezaji aliyepunguzwa wa kiminimalist kama kioo, na kuruhusu kioo cha majimaji kwa vifungo vya wachezaji wote waliopunguzwa</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Hatua za haraka za skrini nzima</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Huchora hatua za haraka za skrini nzima kama kioo</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">Vitufe vya kuruka vya SponsorBlock</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Huchora vitufe vya kuruka vya SponsorBlock kama kioo</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Tabaka la juu la vidhibiti vya kupapasa</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Huchora tabaka la juu la vidhibiti vya kupapasa kama kioo</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Ramani ya joto ya seekbar</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Huchora ramani ya joto inayoonekana wakati wa kutafuta kama kioo</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Ukingo wa vidhibiti vya kioo vya mchezaji</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Huchora ukingo wa mwanga kuzunguka kioo cha vidhibiti vya mchezaji</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Rangi ya vidhibiti vya kioo vya kinawiri</string>
@@ -1878,8 +1890,12 @@ Ili kuonyesha menyu ya 'Audio Track', badilisha 'Spoof video streams' kuwa mteja
   <string name="morphe_liquid_glass_menus_title">Menyu na popups</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Hutumia kioo cha majimaji kwenye kidchezaji kidogo cha kioo cha minimal</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Hutumia kioo cha majimaji kwenye baa ya urambazaji ya kioo</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Hutumia athari ya kioo kioevu kwenye vidhibiti vya kicheza cha kioo, ramani ya joto inayoonyeshwa wakati wa kutafuta, na vitufe vya kicheza kidogo ikiwa vidhibiti vya kicheza cha kioo vimewashwa</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Vitufe vya kicheza na kidchezaji kidogo</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Inaweka liquid glass kwenye vitufe vya kidchezaji na muda wa video</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Inaweka liquid glass kwenye vitufe vya miniplayer</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Inaweka liquid glass kwenye vitendo vya haraka vya skrini nzima</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Inaweka liquid glass kwenye vitufe vya kuruka vya SponsorBlock</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Inaweka liquid glass kwenye tabaka la vidhibiti vya kutelezesha</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Inaweka liquid glass kwenye ramani ya joto inayoonekana wakati wa kutafuta</string>
   <string name="morphe_liquid_glass_snackbar_summary">Hutumia athari ya kioo kioevu kwenye snackbar ya kioo</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Inaonyesha kitufe cha utafutaji katika duara lake la kioo</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Kitufe cha utafutaji kilichojitegemea</string>

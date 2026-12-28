@@ -846,7 +846,19 @@ För att komma åt inställningarna, aktivera inställningsknappen via:
   <string name="morphe_player_top_buttons_background_summary">Visar även bakgrunden för kontrollknapparna bakom knapparna längst upp i spelaren, så att de förblir läsbara över en ljus video</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Bakgrund för uppspelningens glaskontroller</string>
-  <string name="morphe_glass_player_control_buttons_summary">Ritar bakgrunden för spelarens kontrollknappar, videotiden, snabbåtgärderna i helskärm, SponsorBlocks hoppknappar, överlägget för svepkontroller och värmekartan som visas vid sökning som frostat glas. Kräver Android 12 eller senare</string>
+  <string name="morphe_glass_player_control_buttons_summary">Ritar bakgrunden för spelarkontrollerna som frostat glas. Välj nedan var det ska användas. Kräver Android 12 eller senare</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Spelarknappar</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Ritar spelarknapparna och videotiden som glas</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Knappar för minispelare</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Ritar knapparna för den minimalistiska minispelaren som glas, och möjliggör flytande glas för knapparna på alla minispelare</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Snabbåtgärder i helskärmsläge</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Ritar snabbåtgärder i helskärmsläge som glas</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">SponsorBlock-hoppknappar</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Ritar SponsorBlock-hoppknappar som glas</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Overlay för svepgester</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Ritar overlay för svepgester som glas</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Heatmap för sökfältet</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Ritar värmekartan som visas vid sökning som glas</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Kant för glaspelarkontroller</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Ritar den ljusa kanten runt glaset för spelarkontrollerna</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Färgton för uppspelningens glaskontroller</string>
@@ -1878,8 +1890,12 @@ För att visa menyn 'Ljudspår', ändra 'Förfalska videostreamar' till valfri k
   <string name="morphe_liquid_glass_menus_title">Menyer och popup-fönster</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Applicerar liquid glass på den minimalistiska miniplayern i glas</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Applicerar liquid glass på navigationsfältet i glas</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Tillämpar flytande glas på spelarens glaskontroller, värmekartan som visas vid sökning och minispelarknapparna om spelarens glaskontroller är påslagna</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Knappar för spelaren och minispelaren</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Applicerar flytande glas på spelarknapparna och videotiden</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Applicerar flytande glas på minispelarens knappar</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Applicerar flytande glas på snabbåtgärderna i helskärmsläge</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Applicerar flytande glas på SponsorBlocks hoppöver-knappar</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Applicerar flytande glas på överlägget för svepkontroller</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Applicerar flytande glas på värmekartan som visas vid sökning</string>
   <string name="morphe_liquid_glass_snackbar_summary">Tillämpar flytande glas på glas-snackbaren</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Visar en sökknapp i sin egen glascirkel</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Frilagd sökknapp</string>

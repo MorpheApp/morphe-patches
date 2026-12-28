@@ -846,7 +846,19 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">প্লেয়ারের উপরের বোতামগুলোর পিছনে কন্ট্রোল বোতামের ব্যাকগ্রাউন্ড প্রদর্শন করে, যাতে উজ্জ্বল ভিডিওর উপরেও সেগুলো স্পষ্টভাবে দেখা যায়</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">গ্লাস প্লেয়ার কন্ট্রোল ব্যাকগ্রাউন্ড</string>
-  <string name="morphe_glass_player_control_buttons_summary">প্লেয়ারের নিয়ন্ত্রণ বোতাম, ভিডিওর সময়, ফুলস্ক্রিন দ্রুত অ্যাকশন, SponsorBlock স্কিপ বোতাম, সোয়াইপ নিয়ন্ত্রণ ওভারলে এবং সিক করার সময় দেখানো হিটম্যাপের পটভূমি ফ্রসটেড কাচের মতো আঁকা হয়। Android 12 বা তার পরের সংস্করণ প্রয়োজন</string>
+  <string name="morphe_glass_player_control_buttons_summary">প্লেয়ার কন্ট্রোলগুলোর ব্যাকগ্রাউন্ডকে ফ্রস্টেড গ্লাস হিসেবে ড্র করে। নিচে বেছে নিন কোথায় এটি ব্যবহার করবেন। এর জন্য অ্যান্ড্রয়েড ১২ বা তার পরবর্তী সংস্করণ প্রয়োজন</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">প্লেয়ার বোতামগুলো</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">প্লেয়ার বোতাম এবং ভিডিওর সময়কে গ্লাস হিসেবে ড্র করে</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">মিনিপ্লেয়ারের বোতামগুলো</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">মিনিমাল মিনিপ্লেয়ারের বোতামগুলোকে গ্লাস হিসেবে ড্র করে এবং সমস্ত মিনিপ্লেয়ারের বোতামের জন্য লিকুইড গ্লাসের অনুমতি দেয়</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">ফুলস্ক্রিন কুইক অ্যাকশনস</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">ফুলস্ক্রিন কুইক অ্যাকশনসগুলোকে গ্লাস হিসেবে ড্র করে</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">SponsorBlock স্কিপ বোতামগুলি</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">SponsorBlock স্কিপ বোতামগুলোকে গ্লাস হিসেবে ড্র করে</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">সোয়াইপ কন্ট্রোল ওভারলে</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">সোয়াইপ কন্ট্রোল ওভারলেটিকে গ্লাস হিসেবে ড্র করে</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Seekbar হিটম্যাপ</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">সিকিং করার সময় গ্লাস হিসেবে প্রদর্শিত হিটম্যাপটি আঁকে</string>
   <string name="morphe_glass_player_control_buttons_edge_title">গ্লাস প্লেয়ার কন্ট্রোলস এজ</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">প্লেয়ার কন্ট্রোলসের গ্লাসের চারপাশে হালকা এজ তৈরি করে</string>
   <string name="morphe_glass_player_control_buttons_tint_title">গ্লাস প্লেয়ার কন্ট্রোল টিন্ট</string>
@@ -1878,8 +1890,12 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <string name="morphe_liquid_glass_menus_title">মেনু এবং পপআপ</string>
   <string name="morphe_liquid_glass_miniplayer_summary">গ্লাস মিনিমাল মিনিপ্লেয়ারে লিকুইড গ্লাস প্রয়োগ করে</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">গ্লাস নেভিগেশন বারে লিকুইড গ্লাস প্রয়োগ করে</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">গ্লাস প্লেয়ার নিয়ন্ত্রণে, সিক করার সময় দেখানো হিটম্যাপে এবং গ্লাস প্লেয়ার নিয়ন্ত্রণ চালু থাকলে মিনিপ্লেয়ারের বোতামে তরল কাচ প্রয়োগ করে</string>
-  <string name="morphe_liquid_glass_player_buttons_title">প্লেয়ার এবং মিনিপ্লেয়ার বোতাম</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">প্লেয়ার বাটন এবং ভিডিওর সময়ের উপর লিকুইড গ্লাস প্রয়োগ করে</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">মিনিপ্লেয়ার বাটনগুলোর উপর লিকুইড গ্লাস প্রয়োগ করে</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">ফুলস্ক্রিন কুইক অ্যাকশনগুলোর উপর লিকুইড গ্লাস প্রয়োগ করে</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">SponsorBlock স্কিপ বাটনগুলোর উপর লিকুইড গ্লাস প্রয়োগ করে</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">সুইপ কন্ট্রোল ওভারলে-এর উপর লিকুইড গ্লাস প্রয়োগ করে</string>
+  <string name="morphe_liquid_glass_heatmap_summary">সিকিং করার সময় প্রদর্শিত হিটম্যাপে লিকুইড গ্লাস প্রয়োগ করে</string>
   <string name="morphe_liquid_glass_snackbar_summary">গ্লাস স্ন্যাকবারে তরল কাচ প্রয়োগ করে</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">একটি পৃথক গ্লাস সার্কেলের মধ্যে একটি অনুসন্ধান বাটন দেখায়</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">পৃথক অনুসন্ধান বাটন</string>

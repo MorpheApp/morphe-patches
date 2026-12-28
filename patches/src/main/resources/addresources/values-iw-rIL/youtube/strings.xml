@@ -846,7 +846,19 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">מציג גם את הרקע של כפתורי הבקרה מאחורי הכפתורים בחלק העליון של הנגן, כך שיישארו קריאים על גבי וידאו בהיר</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">רקע זכוכית לפקדי הנגן</string>
-  <string name="morphe_glass_player_control_buttons_summary">מצייר את הרקע של כפתורי בקרת הנגן, זמן הסרטון, פעולות המהירות במסך מלא, כפתורי הדילוג של SponsorBlock, שכבת בקרות ההחלקה ומפת החום המוצגת בזמן חיפוש כזכוכית מט. דורש Android 12 ואילך</string>
+  <string name="morphe_glass_player_control_buttons_summary">מצייר את הרקע של בקרים הנגן כזכוכית חלבית. בחרו למטה היכן להשתמש בזה. דורש Android 12 ומעלה</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">כפתורי נגן</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">מצייר את כפתורי הנגן ואת זמן הווידאו כזכוכית</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">כפתורי מיני-נגן</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">מצייר את הכפתורים של המיני-נגן המינימליסטי כזכוכית, ומאפשר זכוכית נוזלית עבור הכפתורים של כל המיני-נגנים</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">פעולות מהירות במסך מלא</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">מציג את הפעולות המהירות במסך מלא כזכוכית</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">כפתורי דילוג של SponsorBlock</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">מציג את כפתורי הדילוג של SponsorBlock כזכוכית</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">שכבת פקדי החלקה</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">מציג את שכבת פקדי ההחלקה כזכוכית</string>
+  <string name="morphe_glass_player_controls_heatmap_title">מפת חום של סרגל ההתקדמות</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">מציירת את מפת החום המוצגת בזמן חיפוש כזכוכית</string>
   <string name="morphe_glass_player_control_buttons_edge_title">שולי בקרת נגן זכוכית</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">משרטט את שולי האור מסביב לזכוכית של בקרי הנגן</string>
   <string name="morphe_glass_player_control_buttons_tint_title">גוון רקע זכוכית לפקדי הנגן</string>
@@ -1878,8 +1890,12 @@ Second \"item\" text"</string>
   <string name="morphe_liquid_glass_menus_title">תפריטים וחלונות קופצים</string>
   <string name="morphe_liquid_glass_miniplayer_summary">מחיל זכוכית נוזלית על נגן המינימליסט הממוזער מזכוכית</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">מחיל זכוכית נוזלית על סרגל הניווט מזכוכית</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">מחיל זכוכית נוזלית על בקרות הנגן הזכוכית, על מפת החום המוצגת בזמן חיפוש ועל כפתורי הנגן המוקטן, אם בקרות הנגן הזכוכית מופעלות</string>
-  <string name="morphe_liquid_glass_player_buttons_title">כפתורי נגן ונגן ממוזער</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">מחיל זכוכית נוזלית על כפתורי הנגן ועל זמן הווידאו</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">מחיל זכוכית נוזלית על כפתורי הנגן הממוזער</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">מחיל זכוכית נוזלית על פעולות מהירות במסך מלא</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">מחיל זכוכית נוזלית על כפתורי הדילוג של SponsorBlock</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">מחיל זכוכית נוזלית על שכבת בקרת ההחלקה</string>
+  <string name="morphe_liquid_glass_heatmap_summary">מחיל זכוכית נוזלית על מפת החום המוצגת בזמן חיפוש</string>
   <string name="morphe_liquid_glass_snackbar_summary">מחיל זכוכית נוזלית על ה-snackbar הזכוכית</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">מציג לחצן חיפוש בתוך עיגול זכוכית נפרד</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">לחצן חיפוש נפרד</string>

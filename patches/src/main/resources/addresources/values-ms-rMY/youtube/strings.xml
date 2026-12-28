@@ -846,7 +846,19 @@ Untuk mengakses Tetapan, dayakan butang Tetapan melalui:
   <string name="morphe_player_top_buttons_background_summary">Menunjukkan latar belakang butang kawalan di belakang butang pada bahagian atas pemain juga, supaya ia kekal mudah dibaca pada video yang terang</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Latar belakang kawalan pemain kaca</string>
-  <string name="morphe_glass_player_control_buttons_summary">Melukis latar belakang butang kawalan pemain, masa video, tindakan pantas skrin penuh, butang langkau SponsorBlock, overlay kawalan leret dan peta haba yang ditunjukkan semasa mencari sebagai kaca beku. Memerlukan Android 12 atau lebih baharu</string>
+  <string name="morphe_glass_player_control_buttons_summary">Melukis latar belakang kawalan pemain sebagai kaca fros. Pilih di bawah tempat untuk menggunakannya. Memerlukan Android 12 atau versi kemudian</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Butang pemain</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Melukis butang pemain dan masa video sebagai kaca</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Butang pemain mini</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Melukis butang pemain mini minimalis sebagai kaca, dan membenarkan kaca cecair untuk butang semua pemain mini</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Tindakan pantas skrin penuh</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Melukis tindakan pantas skrin penuh sebagai kaca</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">Butang langkau SponsorBlock</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Melukis butang langkau SponsorBlock sebagai kaca</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Hamparan kawalan leretan</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Melukis hamparan kawalan leretan sebagai kaca</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Peta haba bar carian</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Melukis peta haba yang dipaparkan semasa mencari sebagai kaca</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Tepi kawalan pemain kaca</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Melukis tepi cahaya di sekeliling kaca kawalan pemain</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Tint kawalan pemain kaca</string>
@@ -1878,8 +1890,12 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <string name="morphe_liquid_glass_menus_title">Menu dan popup</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Menggunakan liquid glass pada miniplayer glass minimal</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Menggunakan liquid glass pada bar navigasi glass</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Menggunakan kaca cecair pada kawalan pemain kaca, pada peta haba yang ditunjukkan semasa mencari dan pada butang pemain mini jika kawalan pemain kaca dihidupkan</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Butang pemain dan pemain mini</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Menggunakan kaca cecair pada butang pemain dan masa video</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Menggunakan kaca cecair pada butang pemain kecil</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Menggunakan kaca cecair pada tindakan pantas skrin penuh</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Menggunakan kaca cecair pada butang langkau SponsorBlock</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Menggunakan kaca cecair pada hamparan kawalan leret</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Menggunakan kaca cecair pada peta haba yang dipaparkan semasa mencari</string>
   <string name="morphe_liquid_glass_snackbar_summary">Menggunakan kaca cecair pada snackbar kaca</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Menunjukkan butang carian dalam bulatan glass tersendiri</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Butang carian terpisah</string>

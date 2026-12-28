@@ -847,7 +847,19 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">يعرض خلفية أزرار التحكم خلف الأزرار الموجودة في الجزء العلوي من المشغل أيضًا، بحيث تظل مقروءة فوق الفيديو الساطع</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">خلفية زجاجية لعناصر التحكم بالمشغل</string>
-  <string name="morphe_glass_player_control_buttons_summary">يرسم خلفية أزرار التحكم في المشغل، وقت الفيديو، إجراءات ملء الشاشة السريعة، أزرار تخطي SponsorBlock، واجهة عناصر التحكم بالتمرير وخريطة الحرارة المعروضة أثناء التقدم كزجاج متجمد. يتطلب Android 12 أو إصدارًا أحدث</string>
+  <string name="morphe_glass_player_control_buttons_summary">يرسم خلفية عناصر تحكم المشغل كزجاج متجمد. اختر أدناه مكان استخدامها. يتطلب نظام Android 12 أو إصدارًا أحدث</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">أزرار المشغل</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">يرسم أزرار المشغل ووقت الفيديو كزجاج</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">أزرار المشغل المصغر</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">يرسم أزرار المشغل المصغر البسيط كزجاج، ويسمح باستخدام الزجاج السائل لأزرار جميع المشغلات المصغرة</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">الإجراءات السريعة بملء الشاشة</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">يرسم الإجراءات السريعة بملء الشاشة بتأثير زجاجي</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">أزرار تخطي SponsorBlock</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">يرسم أزرار تخطي SponsorBlock بتأثير زجاجي</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">تراكب عناصر التحكم بالتمرير</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">يرسم تراكب عناصر التحكم بالتمرير بتأثير زجاجي</string>
+  <string name="morphe_glass_player_controls_heatmap_title">الخريطة الحرارية لشريط التمرير</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">يرسم الخريطة الحرارية التي تظهر أثناء التمرير على شكل زجاج</string>
   <string name="morphe_glass_player_control_buttons_edge_title">حافة عناصر التحكم الزجاجية بالمشغل</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">يرسم حافة مضيئة حول الزجاج الخاص بعناصر التحكم بالمشغل</string>
   <string name="morphe_glass_player_control_buttons_tint_title">تلوين عناصر التحكم الزجاجية بالمشغل</string>
@@ -1879,8 +1891,12 @@ Second \"item\" text"</string>
   <string name="morphe_liquid_glass_menus_title">القوائم والنوافذ المنبثقة</string>
   <string name="morphe_liquid_glass_miniplayer_summary">يطبق الزجاج السائل على مشغل الوسائط المصغر البسيط الزجاجي</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">يطبق الزجاج السائل على شريط التنقل الزجاجي</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">يطبق الزجاج السائل على عناصر تحكم المشغل الزجاجية، على خريطة الحرارة المعروضة أثناء التقدم وعلى أزرار المشغل المصغر في حال تفعيل عناصر تحكم المشغل الزجاجية</string>
-  <string name="morphe_liquid_glass_player_buttons_title">أزرار المشغل والمشغل المصغر</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">يطبق الزجاج السائل على أزرار المشغل ووقت الفيديو</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">يطبق الزجاج السائل على أزرار المشغل المصغر</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">يطبق الزجاج السائل على الإجراءات السريعة في وضع ملء الشاشة</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">يطبق الزجاج السائل على أزرار تخطي SponsorBlock</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">يطبق الزجاج السائل على تراكب عناصر التحكم بالتمرير</string>
+  <string name="morphe_liquid_glass_heatmap_summary">يطبق الزجاج السائل على الخريطة الحرارية التي تظهر أثناء التمرير</string>
   <string name="morphe_liquid_glass_snackbar_summary">يطبق الزجاج السائل على شريط التنبيه السريع</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">عرض زر البحث في دائرة زجاجية خاصة به</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">زر البحث المنفصل</string>

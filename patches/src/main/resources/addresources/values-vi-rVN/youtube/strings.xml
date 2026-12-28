@@ -846,7 +846,19 @@ Lưu ý: Có thể không hoạt động với video phát trực tiếp"</strin
   <string name="morphe_player_top_buttons_background_summary">Hiển thị nền của các nút điều khiển phía sau các nút ở trên cùng của trình phát, giúp chúng dễ đọc hơn trên video có độ sáng cao</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Nền điều khiển trình phát dạng kính</string>
-  <string name="morphe_glass_player_control_buttons_summary">Vẽ nền của các nút điều khiển trình phát, thời gian video, các thao tác nhanh toàn màn hình, nút bỏ qua SponsorBlock, lớp phủ điều khiển vuốt và bản xem trước khi tua bằng kính mờ. Yêu cầu Android 12 trở lên</string>
+  <string name="morphe_glass_player_control_buttons_summary">Vẽ nền của các trình điều khiển trình phát dưới dạng kính mờ. Chọn nơi sử dụng bên dưới. Yêu cầu Android 12 trở lên</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Các nút trình phát</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Vẽ các nút trình phát và thời gian video dưới dạng kính</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Các nút trình phát thu nhỏ</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Vẽ các nút của trình phát thu nhỏ tối giản dưới dạng kính, và cho phép kính lỏng cho các nút của tất cả trình phát thu nhỏ</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Thao tác nhanh toàn màn hình</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Hiển thị các thao tác nhanh toàn màn hình dưới dạng kính</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">Nút bỏ qua SponsorBlock</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Hiển thị các nút bỏ qua SponsorBlock dưới dạng kính</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Lớp phủ cử chỉ vuốt</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Hiển thị lớp phủ cử chỉ vuốt dưới dạng kính</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Heatmap thanh tìm kiếm</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Vẽ heatmap hiển thị dưới dạng kính khi tìm kiếm</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Viền điều khiển trình phát dạng kính</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Vẽ viền sáng xung quanh phần kính của các nút điều khiển trình phát</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Màu tint điều khiển trình phát dạng kính</string>
@@ -1878,8 +1890,12 @@ Hạn chế:
   <string name="morphe_liquid_glass_menus_title">Menu và cửa sổ bật lên</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Áp dụng hiệu ứng kính lỏng cho trình phát thu nhỏ tối giản</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Áp dụng hiệu ứng kính lỏng cho thanh điều hướng kính</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Áp dụng kính lỏng cho các điều khiển trình phát kính, bản xem trước khi tua và các nút của trình phát thu nhỏ nếu điều khiển trình phát kính được bật</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Các nút của trình phát và trình phát thu nhỏ</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Áp dụng hiệu ứng kính lỏng cho các nút trình phát và thời gian video</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Áp dụng hiệu ứng kính lỏng cho các nút của trình phát thu nhỏ</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Áp dụng hiệu ứng kính lỏng cho các tác vụ nhanh toàn màn hình</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Áp dụng hiệu ứng kính lỏng cho các nút bỏ qua của SponsorBlock</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Áp dụng hiệu ứng kính lỏng cho lớp phủ điều khiển vuốt</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Áp dụng kính lỏng cho bản đồ nhiệt hiển thị khi tìm kiếm</string>
   <string name="morphe_liquid_glass_snackbar_summary">Áp dụng kính lỏng cho snackbar kính</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Hiển thị nút tìm kiếm trong vòng tròn kính riêng biệt</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Nút tìm kiếm tách rời</string>

@@ -846,7 +846,19 @@ Per accedere alle Impostazioni, abilita il pulsante Impostazioni tramite:
   <string name="morphe_player_top_buttons_background_summary">Mostra lo sfondo dei pulsanti di controllo anche dietro i pulsanti nella parte superiore del player, in modo che rimangano leggibili su un video luminoso</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Sfondo in vetro dei controlli del lettore</string>
-  <string name="morphe_glass_player_control_buttons_summary">Disegna lo sfondo dei pulsanti di controllo del player, del tempo del video, delle azioni rapide a schermo intero, dei pulsanti per saltare di SponsorBlock, della sovrapposizione dei controlli di scorrimento e della mappa di calore mostrata durante la ricerca come vetro smerigliato. Richiede Android 12 o versione successiva</string>
+  <string name="morphe_glass_player_control_buttons_summary">Disegna lo sfondo dei controlli del lettore come vetro smerigliato. Scegli qui sotto dove utilizzarlo. Richiede Android 12 o versioni successive</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Pulsanti del lettore</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Disegna i pulsanti del lettore e il tempo del video come vetro</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Pulsanti del lettore minimizzato</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Disegna i pulsanti del lettore minimizzato minimalista come vetro e consente il vetro liquido per i pulsanti di tutti i lettori minimizzati</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Azioni rapide a schermo intero</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Disegna le azioni rapide a schermo intero come vetro</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">Pulsanti di salto di SponsorBlock</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Disegna i pulsanti di salto di SponsorBlock come vetro</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Overlay dei controlli a gesti</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Disegna l\'overlay dei controlli a gesti come vetro</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Heatmap della barra di ricerca</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Disegna la heatmap mostrata durante la ricerca come vetro</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Bordo controlli player in vetro</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Disegna il bordo luminoso attorno al vetro dei controlli del player</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Tinta dei controlli del lettore in vetro</string>
@@ -1877,8 +1889,12 @@ Per mostrare il menu 'Audio Track', cambia 'Falsificazione dei flussi video' in 
   <string name="morphe_liquid_glass_menus_title">Menu e popup</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Applica l\'effetto liquid glass al miniplayer minimal in vetro</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Applica l\'effetto liquid glass alla barra di navigazione in vetro</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Applica il vetro liquido ai controlli del player in vetro, alla mappa di calore mostrata durante la ricerca e ai pulsanti del miniplayer se i controlli del player in vetro sono attivi</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Pulsanti del player e del miniplayer</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Applica il vetro liquido ai pulsanti del player e al tempo del video</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Applica il vetro liquido ai pulsanti del miniplayer</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Applica il vetro liquido alle azioni rapide a schermo intero</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Applica il vetro liquido ai pulsanti di salto di SponsorBlock</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Applica il vetro liquido all\'overlay dei controlli swipe</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Applica il vetro liquido alla heatmap mostrata durante la ricerca</string>
   <string name="morphe_liquid_glass_snackbar_summary">Applica il vetro liquido alla snackbar in vetro</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Mostra un pulsante di ricerca nel proprio cerchio in vetro</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Pulsante ricerca staccato</string>

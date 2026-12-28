@@ -846,7 +846,19 @@ Um auf die Einstellungen zuzugreifen, aktivieren Sie den Einstellungen-Button ü
   <string name="morphe_player_top_buttons_background_summary">Zeigt auch den Hintergrund der Steuerungsschaltflächen hinter den Schaltflächen am oberen Rand des Players an, damit diese über einem hellen Video lesbar bleiben</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Glas-Hintergrund der Player-Steuerelemente</string>
-  <string name="morphe_glass_player_control_buttons_summary">Zeichnet den Hintergrund der Player-Steuerungsschaltflächen, der Videozeit, der Schnellaktionen im Vollbild, der SponsorBlock-Überspringen-Schaltflächen, der Wischsteuerungs-Überlagerung und der Heatmap, die beim Spulen angezeigt wird, als Milchglas. Erfordert Android 12 oder neuer</string>
+  <string name="morphe_glass_player_control_buttons_summary">Zeichnet den Hintergrund der Player-Steuerungen als Milchglas. Wählen Sie unten aus, wo dies verwendet werden soll. Erfordert Android 12 oder neuer</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Player-Schaltflächen</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Zeichnet die Player-Schaltflächen und die Videozeit als Glas</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Miniplayer-Schaltflächen</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Zeichnet die Schaltflächen des minimalistischen Miniplayers als Glas und ermöglicht Flüssigglas für die Schaltflächen aller Miniplayer</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Vollbild-Schnellzugriff</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Zeichnet die Vollbild-Schnellzugriffe als Glas</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">SponsorBlock-Überspringen-Schaltflächen</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Zeichnet die SponsorBlock-Überspringen-Schaltflächen als Glas</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Overlay der Gestensteuerung</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Zeichnet das Overlay der Gestensteuerung als Glas</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Seekbar-Heatmap</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Zeichnet die während des Suchens angezeigte Heatmap als Glas</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Glas-Player-Steuerelemente Kante</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Zeichnet die Lichtkante um das Glas der Player-Steuerelemente</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Farbtönung der Glas-Player-Steuerelemente</string>
@@ -1878,8 +1890,12 @@ Um das Menü anzuzeigen, ändere \"Video-Streams vortäuschen\" in einen beliebi
   <string name="morphe_liquid_glass_menus_title">Menüs und Popups</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Wendet Liquid Glass auf den minimalistischen Glass-Miniplayer an</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Wendet Liquid Glass auf die Glass-Navigationsleiste an</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Wendet Flüssigglas auf die Glas-Player-Steuerungen, die beim Spulen angezeigte Heatmap und die Miniplayer-Schaltflächen an, wenn die Glas-Player-Steuerungen aktiviert sind</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Player- und Miniplayer-Buttons</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Wendet Flüssigglas auf die Player-Schaltflächen und die Videozeit an</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Wendet Flüssigglas auf die Schaltflächen des Miniplayers an</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Wendet Flüssigglas auf die Schnellaktionen im Vollbildmodus an</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Wendet Flüssigglas auf die SponsorBlock-Überspringen-Schaltflächen an</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Wendet Flüssigglas auf das Overlay der Swipe-Steuerung an</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Wendet Flüssigglas auf die während des Suchens angezeigte Heatmap an</string>
   <string name="morphe_liquid_glass_snackbar_summary">Wendet Flüssigglas auf die Glas-Snackbar an</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Zeigt eine Suchschaltfläche in einem eigenen Glaskreis an</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Abgetrennte Suchschaltfläche</string>

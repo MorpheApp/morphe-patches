@@ -846,7 +846,19 @@ Norėdami pasiekti nustatymus, įjunkite nustatymų mygtuką per:
   <string name="morphe_player_top_buttons_background_summary">Taip pat rodo valdymo mygtukų foną už plejelio viršuje esančių mygtukų, kad jie išliktų įskaitomi paleidus šviesų vaizdo įrašą</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Stiklo grotuvo valdymo fono</string>
-  <string name="morphe_glass_player_control_buttons_summary">Fone piešia valdymo mygtukų, vaizdo laiko, viso ekrano greitųjų veiksmų, SponsorBlock praleidimo mygtukų, perbraukimo valdiklių perdangos ir paieškos metu rodomo šilumos žemėlapio foną kaip matinį stiklą. Reikalinga Android 12 arba naujesnė versija</string>
+  <string name="morphe_glass_player_control_buttons_summary">Žaidtuvo valdymo elementų fonas vaizduojamas kaip matuminis stiklas. Pasirinkite žemiau, kur jį naudoti. Reikalinga „Android“ 12 arba naujesnė versija</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Žaidtuvo mygtukai</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Žaidtuvo mygtukai ir vaizdo įrašo laikas vaizduojami kaip stiklas</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Minižaidtuvo mygtukai</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Minimalistinio minižaidtuvo mygtukai vaizduojami kaip stiklas, taip pat leidžiama naudoti skystą stiklą visiems minižaidtuvo mygtukams</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Pilno ekrano greitieji veiksmai</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Piešia pilno ekrano greituosius veiksmus kaip stiklo efektą</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">SponsorBlock praleidimo mygtukai</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Piešia SponsorBlock praleidimo mygtukus kaip stiklo efektą</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Braukimo valdiklių sluoksnis</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Piešia braukimo valdiklių sluoksnį kaip stiklo efektą</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Klaidiklio šilumos žemėlapis</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Piešia ieškant vaizdo įrašo rodomą šilumos žemėlapį kaip stiklą</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Stiklinio grotuvo valdymo kraštas</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Brėžia šviesų kraštą aplink grotuvo valdymo stiklą</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Stiklo grotuvo valdymo atspalvis</string>
@@ -1878,8 +1890,12 @@ Kad būtų rodomas meniu „Garso takelis“, parinktyje „Maskuoti vaizdo įra
   <string name="morphe_liquid_glass_menus_title">Meniu ir išskleidžiamieji langai</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Taikyti skystą stiklą stikliniam minimalistiniam miniplayeriui</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Taikyti skystą stiklą stikliniam navigacijos juostai</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Taiko skystą stiklą stikliniams grotuvo valdikliams, paieškos metu rodomam šilumos žemėlapiui ir mini grotuvo mygtukams, jei įjungti stikliniai grotuvo valdikliai</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Grotuvo ir miniplayerio mygtukai</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Taiko skystą stiklą grotuvo mygtukams ir vaizdo įrašo laikui</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Taiko skystą stiklą mažo grotuvo mygtukams</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Taiko skystą stiklą visam ekranui skirtoms greitoms veiksmams</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Taiko skystą stiklą \"SponsorBlock\" praleidimo mygtukams</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Taiko skystą stiklą braukimo valdymo sluoksniui</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Taiko skystą stiklą ieškant rodomam šilumos žemėlapui</string>
   <string name="morphe_liquid_glass_snackbar_summary">Taiko skystą stiklą stikliniam pranešimui</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Rodyti paieškos mygtuką atskirame stiklo apskritime</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Atskirta paieškos mygtuko funkcija</string>

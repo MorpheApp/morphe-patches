@@ -846,7 +846,19 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">Εμφανίζει το φόντο των κουμπιών ελέγχου και πίσω από τα κουμπιά στο πάνω μέρος του παίκτη, ώστε να παραμένουν αναγνώσιμα πάνω σε ένα φωτεινό βίντεο</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Γυάλινο φόντο κουμπιών ελέγχου αναπαραγωγής</string>
-  <string name="morphe_glass_player_control_buttons_summary">Σχεδιάζει το φόντο των κουμπιών ελέγχου του προγράμματος αναπαραγωγής, τη διάρκεια του βίντεο, τις γρήγορες ενέργειες πλήρους οθόνης, τα κουμπιά παράλειψης SponsorBlock, την επικάλυψη των χειριστηρίων με κινήσεις σάρωσης και τον χάρτη θερμότητας που εμφανίζεται κατά την αναζήτηση ως θολωμένο γυαλί. Απαιτεί Android 12 ή νεότερο</string>
+  <string name="morphe_glass_player_control_buttons_summary">Σχεδιάζει το φόντο των ελεγών αναπαραγωγής ως θολό γυαλί. Επιλέξτε παρακάτω πού να χρησιμοποιηθεί. Απαιτείται Android 12 ή μεταγενέστερη έκδοση</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Κουμπιά αναπαραγωγής</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Σχεδιάζει τα κουμπιά αναπαραγωγής και τον χρόνο του βίντεο ως γυαλί</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Κουμπιά ελαχιστοποιημένου παίκτη</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Σχεδιάζει τα κουμπιά του μινιμάλ miniplayer ως γυαλί και επιτρέπει το υγρό γυαλί για τα κουμπιά όλων των miniplayers</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Γρήγορες ενέργειες πλήρους οθόνης</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Σχεδιάζει τις γρήγορες ενέργειες πλήρους οθόνης ως γυαλί</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">Κουμπιά παράλειψης SponsorBlock</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Σχεδιάζει τα κουμπιά παράλειψης SponsorBlock ως γυαλί</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Επικάλυψη ελέγχου με σάρωση οθόνης</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Σχεδιάζει την επικάλυψη ελέγχου με σάρωση οθόνης ως γυαλί</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Θερμικός χάρτης Seekbar</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Σχεδιάζει τον θερμικό χάρτη που εμφανίζεται κατά την αναζήτηση ως γυαλί</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Περιβάλλον ελέγχου αναπαραγωγής από γυαλί</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Σχεδιάζει τη φωτεινή άκρη γύρω από το γυαλί των ελέγχων αναπαραγωγής</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Απόχρωση γυάλινων κουμπιών ελέγχου αναπαραγωγής</string>
@@ -1878,8 +1890,12 @@ Second \"item\" text"</string>
   <string name="morphe_liquid_glass_menus_title">Μενού και αναδυόμενα παράθυρα</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Εφαρμόζει υγρό γυαλί στον μινιπαίκτη με μινιμαλιστικό γυαλί</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Εφαρμόζει υγρό γυαλί στη γραμμή πλοήγησης από γυαλί</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Εφαρμόζει υγρό γυαλί στα χειριστήρια του προγράμματος αναπαραγωγής σε γυαλί, στον χάρτη θερμότητας κατά την αναζήτηση και στα κουμπιά του μίνι προγράμματος αναπαραγωγής, αν τα χειριστήρια σε γυαλί είναι ενεργά</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Κουμπιά player και miniplayer</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Εφαρμόζει υγρό γυαλί στα κουμπιά του παίκτη και στον χρόνο του βίντεο</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Εφαρμόζει υγρό γυαλί στα κουμπιά του ελαχιστοποιημένου παίκτη</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Εφαρμόζει υγρό γυαλί στις γρήγορες ενέργειες πλήρους οθόνης</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Εφαρμόζει υγρό γυαλί στα κουμπιά παράλειψης του SponsorBlock</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Εφαρμόζει υγρό γυαλί στην επικάλυψη ελέγχων κύλισης</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Εφαρμόζει υγρό γυαλί στον χάρτη θερμότητας που εμφανίζεται κατά την αναζήτηση</string>
   <string name="morphe_liquid_glass_snackbar_summary">Εφαρμόζει υγρό γυαλί στο snackbar σε γυαλί</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Εμφανίζει ένα κουμπί αναζήτησης στον δικό του γυάλινο κύκλο</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Αποσπασμένο κουμπί αναζήτησης</string>

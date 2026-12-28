@@ -846,7 +846,19 @@ For å få tilgang til Innstillinger, aktiver Innstillinger-knappen via:
   <string name="morphe_player_top_buttons_background_summary">Viser også bakgrunnen for kontrollknappene bak knappene øverst i spilleren, slik at de forblir lesbare over en lys video</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Bakgrunn for glassavspillerkontroller</string>
-  <string name="morphe_glass_player_control_buttons_summary">Tegner bakgrunnen til spillerkontrollknappene, videotiden, hurtighandlingene for fullskjerm, SponsorBlock-hoppknappene, overlegget for sveipekontroller og varmekartet som vises ved søking, som matt glass. Krever Android 12 eller nyere</string>
+  <string name="morphe_glass_player_control_buttons_summary">Tegner bakgrunnen til spillerkontrollene som frostet glass. Velg nedenfor hvor det skal brukes. Krever Android 12 eller nyere</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Spillerknapper</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Tegner spillerknappene og videotiden som glass</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Minispillerknapper</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Tegner knappene til den minimalistiske minispilleren som glass, og tillater flytende glass for knappene til alle minispillere</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Hurtighandlinger i fullskjerm</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Tegner hurtighandlinger i fullskjerm som glass</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">SponsorBlock-hoppknapper</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Tegner SponsorBlock-hoppknapper som glass</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Overlegg for sveipkontroller</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Tegner overlegg for sveipkontroller som glass</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Varmekart for søkefelt</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Tegner varmekartet som vises under spoling som glass</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Glasskant for avspillingskontroller</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Tegner den lyse kanten rundt glasset til avspillingskontrollene</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Fargetone for glassavspillerkontroller</string>
@@ -1878,8 +1890,12 @@ For å vise 'Audio Track'-menyen, endre 'Forfalsk videostrømmer' til en hvilken
   <string name="morphe_liquid_glass_menus_title">Menyer og popup-vinduer</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Bruker flytende glass på den minimalistiske glass-minispilleren</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Bruker flytende glass på glass-navigasjonslinjen</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Bruker flytende glass på glassspillerkontrollene, varmekartet som vises ved søking, og minispillerknappene hvis glassspillerkontrollene er slått på</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Spiller- og minispillerknapper</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Bruker flytende glass på avspillingsknappene og videotiden</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Bruker flytende glass på knappene i minispilleren</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Bruker flytende glass på hurtighandlingene i fullskjerm</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Bruker flytende glass på SponsorBlock-hoppknappene</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Bruker flytende glass på overlegget for sveipkontroller</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Bruker flytende glass på varmekartet som vises under spoling</string>
   <string name="morphe_liquid_glass_snackbar_summary">Bruker flytende glass på glass-snackbaren</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Viser en søkeknapp i sin egen glassirkel</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Frittstående søkeknapp</string>

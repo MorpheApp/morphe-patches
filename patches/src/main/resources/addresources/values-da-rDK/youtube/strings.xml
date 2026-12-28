@@ -846,7 +846,19 @@ For at få adgang til Indstillinger skal du aktivere Indstillinger-knappen via:
   <string name="morphe_player_top_buttons_background_summary">Viser også baggrunden for kontrolknapperne bag knapperne øverst i afspilleren, så de forbliver læselige over en lys video</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Glasbaggrund for afspilningsknapper</string>
-  <string name="morphe_glass_player_control_buttons_summary">Tegner baggrunden for afspillerens kontrolknapper, videotiden, hurtige handlinger i fuldskærm, SponsorBlocks springknapper, overlayet til swipe-styring og søgeoversigten med varmekort som mat glas. Kræver Android 12 eller nyere</string>
+  <string name="morphe_glass_player_control_buttons_summary">Tegner baggrunden af afspillerkontrollerne som matteret glas. Vælg nedenfor, hvor det skal bruges. Kræver Android 12 eller nyere</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Afspillerknapper</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Tegner afspillerknapperne og videotiden som glas</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Miniplayer-knapper</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Tegner knapperne i den minimalistiske miniplayer som glas, og tillader flydende glas for knapperne i alle miniplayere</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Hurtige handlinger i fuldskærm</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Tegner de hurtige handlinger i fuldskærm som glas</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">SponsorBlock spring-knapper</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Tegner SponsorBlock spring-knapper som glas</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Overlay til strygekontroller</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Tegner overlayet til strygekontroller som glas</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Seekbar-heatmap</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Tegner heatmapet, der vises under søgning, som glas</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Kant på glassafspillerkontrol</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Tegner den lyse kant omkring glasset på afspillerkontrollerne</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Farvetone for glasafspilningsknapper</string>
@@ -1878,8 +1890,12 @@ For at vise 'Lydspor'-menuen skal du ændre 'Spoof video streams' til enhver kli
   <string name="morphe_liquid_glass_menus_title">Menuer og pop-ups</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Anvender liquid glass på den minimalistiske glass-miniplayer</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Anvender liquid glass på glass-navigationslinjen</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Anvender flydende glas på afspillerens glaskontrolknapper, varmekortet vist under søgning og minispillerknapperne, hvis afspillerens glaskontrolknapper er slået til</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Knapper til afspiller og miniplayer</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Anvender flydende glas på afspillerknapperne og videotiden</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Anvender flydende glas på miniafspillerens knapper</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Anvender flydende glas på hurtige handlinger i fuldskærm</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Anvender flydende glas på SponsorBlock-springknapperne</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Anvender flydende glas på overlayet til swipe-styring</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Anvender flydende glas på heatmapet, der vises under søgning</string>
   <string name="morphe_liquid_glass_snackbar_summary">Anvender flydende glas på glas-snackbaren</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Viser en søgeknap i sin egen glassirkel</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Frakoblet søgeknap</string>

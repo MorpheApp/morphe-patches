@@ -846,7 +846,19 @@ Discord бүртгэлээрээ нэвтрэх шаардлагатай"</strin
   <string name="morphe_player_top_buttons_background_summary">Тоглуулагчийн дээд хэсэгт байрлах удирдлагын товчнуудын арын дэвсгэрийг харуулснаар гэрэлтэй видео дээр товчнууд уншигдахуйц хэвээр байна</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Тоглуулах хяналтын шилэн дэвсгэр</string>
-  <string name="morphe_glass_player_control_buttons_summary">Тоглуулагчийн удирдлагын товчлуур, видеоны хугацаа, бүтэн дэлгэцийн хурдан үйлдлүүд, SponsorBlock алгасах товчлуурууд, шудрах удирдлагын давхарга болон хайлтын үед харагдах халуун зураглалыг хөлдсөн шилээр зурна. Android 12 эсвэл түүнээс дээш хувилбар шаарддаг</string>
+  <string name="morphe_glass_player_control_buttons_summary">Тоглуулагчийн удирдлагын арын дэвсгэрийг бүрсийгээр зурна. Хаана ашиглахыг доороос сонгоно уу. Android 12 эсвэл түүнээс хойшхий хувилбар шаардлагатай</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Тоглуулагчийн товчнууд</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Тоглуулагчийн товчнууд болон видеоны хугацааг шилэн мэтээр зурна</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Багасагдсан тоглуулагчийн товчнууд</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Минималист багасагдсан тоглуулагчийн товчнуудыг шилэн мэтээр зурж, бүх багасагдсан тоглуулагчийн товчнуудад шилэн эффект ашиглах боломжийг олгоно</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Дэлгэц дүүрэн хурдан үйлдлүүд</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Дэлгэц дүүрэн хурдан үйлдлүүдийг шилэн загвараар харуулна</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">SponsorBlock алгасах товчнууд</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">SponsorBlock алгасах товчнуудыг шилэн загвараар харуулна</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Гүйлгэх удирдлагын давхарга</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Гүйлгэх удирдлагын давхаргыг шилэн загвараар харуулна</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Хайх хэсгийн дулааны зураглал</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Хайх үед харагддаг дулааны зураглалыг шилэн загвараар харуулна</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Тоглуулах хяналтын шилэн ирмэг</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Тоглуулах хяналтын шилэн хүрээний эргэн тойронд гэрэлт ирмэг зурна</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Тоглуулах хяналтын шилэн өнгө</string>
@@ -1878,8 +1890,12 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_liquid_glass_menus_title">Цэс болон поп-ап цонхнууд</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Минималист шилэн мини-тоглуулагчид liquid glass эффект хэрэглэнэ</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Шилэн навигацийн мөрийнд liquid glass эффект хэрэглэнэ</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Шилэн тоглуулагчийн удирдлагад, хайлтын үед харагдах халуун зураглалд болон шилэн тоглуулагчийн удирдлага асаалттай үед жижиг тоглуулагчийн товчлуурт шингэн шил хэрэглэнэ</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Тоглуулагч болон жижиг тоглуулагчийн товчлуурууд</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Тоглуулагчийн товчлуурууд болон видеоны хугацаанд шилэн эффект нэмнэ</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Жижиг тоглуулагчийн товчлууруудад шилэн эффект нэмнэ</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Дүүрэн дэлгэцийн хурдан үйлдлүүдэд шилэн эффект нэмнэ</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">SponsorBlock-ийн алгасах товчлууруудад шилэн эффект нэмнэ</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Гүйлгэх удирдлагын давхаргад шилэн эффект нэмнэ</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Хайх үед харагддаг халууны зураглалд шилэн эффект нэмнэ</string>
   <string name="morphe_liquid_glass_snackbar_summary">Шилэн snackbar-д шингэн шил хэрэглэнэ</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Хайлтын товчийг тусдаа шилэн тойрогт харуулах</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Тусдаа хайлтын товч</string>

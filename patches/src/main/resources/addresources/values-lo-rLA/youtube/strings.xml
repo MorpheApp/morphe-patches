@@ -846,7 +846,19 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">ສະແດງພື້ນຫຼັງຂອງປຸ່ມຄວບຄຸມທີ່ຢູ່ທາງຫຼັງປຸ່ມດ້ານເທິງຂອງເຄື່ອງຫຼິ້ນນຳ ເພື່ອໃຫ້ສາມາດອ່ານໄດ້ຊັດເຈນໃນເວລາທີ່ວິດີໂອມີແສງສະຫວ່າງ</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">ພື້ນຫຼັງຂອງຕົວຄວບຄຸມເຄື່ອງຫຼິ້ນແບບແກ້ວ</string>
-  <string name="morphe_glass_player_control_buttons_summary">ສະແດງພື້ນຫຼັງຂອງປຸ່ມຄວບຄຸມຜູ້ຫຼິ້ນ, ເວລາວິດີໂອ, ການກະທຳດ່ວນເຕັມຈໍ, ປຸ່ມຂ້າມຂອງ SponsorBlock, ການຊ້ອນທັບການຄວບຄຸມດ້ວຍການປັດ ແລະ ແຜນທີ່ຄວາມຮ້ອນທີ່ສະແດງຕອນເລື່ອນ ເປັນແກ້ວຝ້າ. ຕ້ອງໃຊ້ Android 12 ຂຶ້ນໄປ</string>
+  <string name="morphe_glass_player_control_buttons_summary">ແຕ້ມພື້ນຫຼັງຂອງການຄວບຄຸມຜູ້ຫຼິ້ນໃຫ້ເປັນແກ້ວຝ້າ. ເລືອກບ່ອນທີ່ຈະໃຊ້ງານຢູ່ລຸ່ມນີ້. ຮຽກຮ້ອງ Android 12 ຫຼື ຫຼັງຈາກນັ້ນ</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">ປຸ່ມຜູ້ຫຼິ້ນ</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">ແຕ້ມປຸ່ມຜູ້ຫຼິ້ນ ແລະ ເວລາຂອງວິດີໂອໃຫ້ເປັນແກ້ວ</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">ປຸ່ມ miniplayer</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">ແຕ້ມປຸ່ມຂອງ miniplayer ແບບລຽບງ່າຍໃຫ້ເປັນແກ້ວ, ແລະ ອະນຸຍາດໃຫ້ໃຊ້ແກ້ວແບບຂອງແຫຼວສຳລັບປຸ່ມຂອງ miniplayer ທັງໝົດ</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">ການດຳເນີນການດ່ວນແບບເຕັມຈໍ</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">ວາດການດຳເນີນການດ່ວນແບບເຕັມຈໍເປັນແບບແກ້ວ</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">ປຸ່ມຂ້າມຂອງ SponsorBlock</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">ວາດປຸ່ມຂ້າມຂອງ SponsorBlock ເປັນແບບແກ້ວ</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">ຊັ້ນທັບການຄວບຄຸມດ້ວຍການປັດ</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">ວາດຊັ້ນທັບການຄວບຄຸມດ້ວຍການປັດເປັນແບບແກ້ວ</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Heatmap ຂອງ Seekbar</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">ແຕ້ມ heatmap ທີ່ສະແດງໃນຂະນະທີ່ຊອກຫາໃນຮູບແບບແກ້ວ</string>
   <string name="morphe_glass_player_control_buttons_edge_title">ຂອບປຸ່ມຄວບຄຸມເຄື່ອງຫຼິ້ນແບບແກ້ວ</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">ແຕ້ມຂອບແສງອ້ອມແກ້ວຂອງປຸ່ມຄວບຄຸມເຄື່ອງຫຼິ້ນ</string>
   <string name="morphe_glass_player_control_buttons_tint_title">ສີພື້ນຂອງຕົວຄວບຄຸມເຄື່ອງຫຼິ້ນແບບແກ້ວ</string>
@@ -1878,8 +1890,12 @@ Second \"item\" text"</string>
   <string name="morphe_liquid_glass_menus_title">ເມນູ ແລະ ປັອບອັບ</string>
   <string name="morphe_liquid_glass_miniplayer_summary">ນຳໃຊ້ liquid glass ໃສ່ເຄື່ອງຫຼິ້ນເພງຂະໜາດນ້ອຍແບບ minimal glass</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">ນຳໃຊ້ liquid glass ໃສ່ແຖບນຳທາງແບບ glass</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">ນຳໃຊ້ແກ້ວເຫຼວກັບປຸ່ມຄວບຄຸມແກ້ວຂອງເພລເລີ, ແຜນທີ່ຄວາມຮ້ອນທີ່ສະແດງຕອນເລື່ອນ ແລະ ປຸ່ມມິນິເພລເລີ ຖ້າເປີດການຄວບຄຸມເພລເລີແບບແກ້ວ</string>
-  <string name="morphe_liquid_glass_player_buttons_title">ປຸ່ມເຄື່ອງຫຼິ້ນ ແລະ ເຄື່ອງຫຼິ້ນຂະໜາດນ້ອຍ</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">ນຳໃຊ້ແກ້ວຂອງແຫຼວໃສ່ປຸ່ມຂອງເຄື່ອງຫຼິ້ນ ແລະ ເວລາຂອງວິດີໂອ</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">ນຳໃຊ້ແກ້ວຂອງແຫຼວໃສ່ປຸ່ມຂອງເຄື່ອງຫຼິ້ນຂະໜາດນ້ອຍ</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">ນຳໃຊ້ແກ້ວຂອງແຫຼວໃສ່ການດຳເນີນການດ່ວນແບບເຕັມຈໍ</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">ນຳໃຊ້ແກ້ວຂອງແຫຼວໃສ່ປຸ່ມຂ້າມຂອງ SponsorBlock</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">ນຳໃຊ້ແກ້ວຂອງແຫຼວໃສ່ຊັ້ນທັບຂອງການຄວບຄຸມການປັດ</string>
+  <string name="morphe_liquid_glass_heatmap_summary">ນຳໃຊ້ liquid glass ໃສ່ heatmap ທີ່ສະແດງໃນຂະນະທີ່ກຳລັງຊອກຫາ</string>
   <string name="morphe_liquid_glass_snackbar_summary">ນຳໃຊ້ແກ້ວເຫຼວກັບແຖບແຈ້ງເຕືອນສັ້ນແບບແກ້ວ</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">ສະແດງປຸ່ມຄົ້ນຫາໃນວົງມົນແກ້ວຂອງມັນເອງ</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">ປຸ່ມຄົ້ນຫາແບບແຍກ</string>

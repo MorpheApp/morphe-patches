@@ -846,7 +846,19 @@ Päästäksesi Asetuksiin, ota Asetukset-painike käyttöön kohdasta:
   <string name="morphe_player_top_buttons_background_summary">Näyttää myös soittimen yläreunassa olevien ohjauspainikkeiden taustan, jotta ne pysyvät luettavina kirkkaan videon päällä</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Lasimainen tausta soittimen ohjaimille</string>
-  <string name="morphe_glass_player_control_buttons_summary">Piirtää soittimen säätöpainikkeiden, videon ajan, koko näytön pikatoimintojen, SponsorBlockin ohitusnappien, pyyhkäisyohjainten peiton ja haun aikana näkyvän lämpökartan taustan huurrettuna lasina. Vaatii Android 12:n tai uudemman</string>
+  <string name="morphe_glass_player_control_buttons_summary">Piirtää soittimen ohjaimien taustan huurretulla lasilla. Valitse alta, missä sitä käytetään. Vaatii Android 12:n tai uudemman version</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Soittimen painikkeet</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Piirtää soittimen painikkeet ja videon keston lasimaisina</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Minisoittimen painikkeet</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Piirtää minimalistisen minisoittimen painikkeet lasimaisina ja sallii nestemäisen lasin kaikkien minisoittimien painikkeissa</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Koko näytön pikatoiminnot</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Piirtää koko näytön pikatoiminnot lasimaisina</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">SponsorBlock-ohituspainikkeet</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Piirtää SponsorBlock-ohituspainikkeet lasimaisina</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Pyyhkäisyohjauksen peite</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Piirtää pyyhkäisyohjauksen peitteen lasimaisena</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Seekbar-lämpökartta</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Piirtää kelauksen aikana näkyvän lämpökartan lasina</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Lasisoittimen ohjaimien reunus</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Piirtää valoreunuksen soittimen ohjainten lasin ympärille</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Lasimaisten soittimen ohjainten sävy</string>
@@ -1878,8 +1890,12 @@ Jos haluat näyttää ääniraitavalikon, vaihda \"Naamioi videovirrat\" -asetuk
   <string name="morphe_liquid_glass_menus_title">Valikot ja ponnahdusikkunat</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Käyttää nestemäistä lasia minimalistiseen lasiseen minisoittimeen</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Käyttää nestemäistä lasia lasiseen navigointipalkkiin</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Ottaa nestemäisen lasin käyttöön lasisoittimen säätimissä, haun aikana näkyvässä lämpökartassa ja minisoittimen painikkeissa, jos lasisoittimen säätimet ovat päällä</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Soittimen ja minisoittimen painikkeet</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Lisää nestemäistä lasia soittimen painikkeisiin ja videon keston kohtaan</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Lisää nestemäistä lasia minimisoidun soittimen painikkeisiin</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Lisää nestemäistä lasia koko näytön pikatoimintoihin</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Lisää nestemäistä lasia SponsorBlock-ohituspainikkeisiin</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Lisää nestemäistä lasia pyyhkäisyohjausten peittokuvaan</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Lisää nestemäistä lasia hakuun käytettävään lämpökarttaan</string>
   <string name="morphe_liquid_glass_snackbar_summary">Ottaa nestemäisen lasin käyttöön lasisessa tilapalkissa</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Näyttää hakupainikkeen omassa lasiympyrässään</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Irrotettu hakupainike</string>

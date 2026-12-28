@@ -846,7 +846,19 @@ Da biste pristupili Postavkama, omogućite dugme Postavke putem:
   <string name="morphe_player_top_buttons_background_summary">Prikazuje pozadinu kontrolnih dugmadi i iza dugmadi na vrhu plejera, tako da ostanu čitljivi preko svijetlog videa</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Pozadina staklenih kontrola plejera</string>
-  <string name="morphe_glass_player_control_buttons_summary">Iscrtava pozadinu dugmadi kontrola plejera, trajanje videa, brze radnje za cijeli ekran, dugmad za preskakanje SponsorBlock-a, sloj kontrola prevlačenjem i heatmap prikazan pri pretraživanju kao matirano staklo. Zahtijeva Android 12 ili noviji</string>
+  <string name="morphe_glass_player_control_buttons_summary">Iscrtava pozadinu kontrola 플레이era kao zamućeno staklo. Odaberite u nastavku gdje je koristiti. Zahtijeva Android 12 ili noviji</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Dugmad playera</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Iscrtava dugmad playera i vrijeme videa kao staklo</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Dugmad mini-playera</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Iscrtava dugmad minimalističkog mini-playera kao staklo, i omogućava tečno staklo za dugmad svih mini-playera</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Brze akcije u punom ekranu</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Iscrtava brze akcije u punom ekranu kao staklo</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">SponsorBlock dugmad za preskakanje</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Iscrtava SponsorBlock dugmad za preskakanje kao staklo</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Preklop za kontrole prevlačenjem</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Iscrtava preklop za kontrole prevlačenjem kao staklo</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Toplotna mapa trake za traženje</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Iscrtava toplotnu mapu koja se prikazuje tokom traženja kao staklo</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Rub staklenih kontrola playera</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Crtaj svjetlosni rub oko stakla kontrola playera</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Nijansa staklenih kontrola plejera</string>
@@ -1878,8 +1890,12 @@ Da biste prikazali meni 'Audio Track', promijenite 'Spoof video streams' na bilo
   <string name="morphe_liquid_glass_menus_title">Meni i popup prozori</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Primjenjuje tekuće staklo na minimalistički stakleni miniplayer</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Primjenjuje tekuće staklo na staklenu navigacijsku traku</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Primjenjuje tečno staklo na staklene kontrole plejera, na heatmap prikazan pri pretraživanju i na dugmad minimiziranog plejera ako su staklene kontrole plejera uključene</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Dugmad plejera i miniplayera</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Primjenjuje tečno staklo na dugmad plejera i vrijeme videa</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Primjenjuje tečno staklo na dugmad mini-plejera</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Primjenjuje tečno staklo na brze akcije u punom ekranu</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Primjenjuje tečno staklo na SponsorBlock dugmad za preskakanje</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Primjenjuje tečno staklo na preklopne kontrole prevlačenja</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Primjenjuje tečno staklo na toplotnu mapu koja se prikazuje tokom pretraživanja</string>
   <string name="morphe_liquid_glass_snackbar_summary">Primjenjuje tečno staklo na stakleni snackbar</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Prikazuje dugme za pretragu u zasebnom staklenom krugu</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Zasebno dugme za pretragu</string>

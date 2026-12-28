@@ -844,7 +844,19 @@ Om toegang te krijgen tot Instellingen, schakel de Instellingen-knop in via:
   <string name="morphe_player_top_buttons_background_summary">Toont ook de achtergrond van de bedieningsknoppen achter de knoppen bovenaan de speler, zodat ze leesbaar blijven over een heldere video</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Achtergrond van glazen spelerbediening</string>
-  <string name="morphe_glass_player_control_buttons_summary">Tekent de achtergrond van de knoppen van de speler, de videotijd, de snelle acties op volledig scherm, de SponsorBlock-overslagknoppen, de overlay voor swipe-bediening en de heatmap die bij zoeken wordt getoond als matglas. Vereist Android 12 of later</string>
+  <string name="morphe_glass_player_control_buttons_summary">Tekent de achtergrond van de spelersbediening als matglas. Kies hieronder waar dit moet worden gebruikt. Vereist Android 12 of hoger</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Spelerknoppen</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Tekent de spelerknoppen en de videotijd als glas</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Miniplayer-knoppen</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Tekent de knoppen van de minimalistische miniplayer als glas, en staat vloeibaar glas toe voor de knoppen van alle miniplayers</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Snelle acties voor volledig scherm</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Tekent de snelle acties voor volledig scherm als glas</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">SponsorBlock-overslaapknoppen</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Tekent de SponsorBlock-overslaapknoppen als glas</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Overlay van veegbediening</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Tekent de overlay van veegbediening als glas</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Heatmap van zoekbalk</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Tekent de heatmap die wordt weergegeven tijdens het zoeken als glas</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Rand van glazen spelerbediening</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Tekt de lichtrand rond het glas van de spelerbediening</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Tint van glazen spelerbediening</string>
@@ -1876,8 +1888,12 @@ Om het 'Audio Track'-menu weer te geven, wijzig 'Spoof video streams' naar elke 
   <string name="morphe_liquid_glass_menus_title">Menu\'s en pop-ups</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Past liquid glass toe aan de minimalistische glazen miniplayer</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Past liquid glass toe aan de glazen navigatiebalk</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Past vloeibaar glas toe op de glazen bedieningselementen van de speler, op de heatmap die bij zoeken wordt getoond en op de knoppen van de minispeler als de glazen bedieningselementen van de speler aan staan</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Knoppen van de player en miniplayer</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Past vloeibaar glas toe op de knoppen van de speler en de videotijd</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Past vloeibaar glas toe op de knoppen van de geminimaliseerde speler</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Past vloeibaar glas toe op de snelacties in volledig scherm</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Past vloeibaar glas toe op de SponsorBlock-overslaapknoppen</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Past vloeibaar glas toe op de overlay van de swipebediening</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Past vloeibaar glas toe op de heatmap die wordt weergegeven tijdens het zoeken</string>
   <string name="morphe_liquid_glass_snackbar_summary">Past vloeibaar glas toe op de glazen snackbar</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Toont een zoekknop in een eigen glazen cirkel</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Losgekoppelde zoekknop</string>

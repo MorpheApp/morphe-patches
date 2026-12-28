@@ -846,7 +846,19 @@ Ayarlara erişmek için, Ayarlar düğmesini şuradan etkinleştirin:
   <string name="morphe_player_top_buttons_background_summary">Kontrol düğmelerinin arka planını oynatıcının üst kısmındaki düğmelerin arkasında da gösterir, böylece parlak bir videoda okunabilir kalırlar</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Cam oynatıcı kontrolleri arka planı</string>
-  <string name="morphe_glass_player_control_buttons_summary">Oynatıcı kontrol düğmelerinin, video süresinin, tam ekran hızlı işlemlerinin, SponsorBlock atlama düğmelerinin, kaydırma denetimleri katmanının ve aranırken gösterilen ısı haritasının arka planını buzlu cam olarak çizer. Android 12 veya üzeri gerektirir</string>
+  <string name="morphe_glass_player_control_buttons_summary">Oynatıcı kontrollerinin arka planını buzlu cam olarak çizer. Nerede kullanılacağını aşağıdan seçin. Android 12 veya sonrası gereklidir</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Oynatıcı düğmeleri</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Oynatıcı düğmelerini ve video süresini cam olarak çizer</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Mini oynatıcı düğmeleri</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Minimal mini oynatıcının düğmelerini cam olarak çizer ve tüm mini oynatıcıların düğmeleri için sıvı cam kullanımına izin verir</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Tam ekran hızlı eylemler</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Tam ekran hızlı eylemleri cam efektiyle çizer</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">SponsorBlock atlama düğmeleri</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">SponsorBlock atlama düğmelerini cam efektiyle çizer</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Kaydırma denetimleri katmanı</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Kaydırma denetimleri katmanını cam efektiyle çizer</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Seekbar ısı haritası</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Sarma sırasında cam olarak gösterilen ısı haritasını çizer</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Cam oynatıcı kontroller kenarı</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Oynatıcı kontrollerinin camı etrafına ışıklı bir kenarlık çizer</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Cam oynatıcı kontrolleri rengi</string>
@@ -1878,8 +1890,12 @@ Sınırlamalar:
   <string name="morphe_liquid_glass_menus_title">Menüler ve açılır pencereler</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Minimal mini oynatıcıya sıvı cam uygular</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Cam navigasyon çubuğuna sıvı cam uygular</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Cam oynatıcı denetimlerine, aranırken gösterilen ısı haritasına ve cam oynatıcı denetimleri açıksa mini oynatıcı düğmelerine sıvı cam uygular</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Oynatıcı ve mini oynatıcı düğmeleri</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Oynatıcı düğmelerine ve video süresine sıvı cam uygular</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Küçültülmüş oynatıcı düğmelerine sıvı cam uygular</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Tam ekran hızlı eylemlere sıvı cam uygular</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">SponsorBlock atlama düğmelerine sıvı cam uygular</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Kaydırma kontrolleri katmanına sıvı cam uygular</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Arama yapılırken gösterilen ısı haritasına sıvı cam uygular</string>
   <string name="morphe_liquid_glass_snackbar_summary">Cam snackbar\'a sıvı cam uygular</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Arama tuşunu ayrı şekilde kendi cam halkası içinde gösterir</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Ayrılmış arama tuşu</string>

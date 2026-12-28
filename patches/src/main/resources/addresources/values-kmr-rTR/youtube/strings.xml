@@ -846,7 +846,19 @@ Ji bo gihîştina Settings, bişka Settings bi vî rengî çalak bike:
   <string name="morphe_player_top_buttons_background_summary">Paşpera bişkokên kontrolê li pişt bişkokên jor ên dravê nîşan dide, da ku li ser vîdyoyek ronî bi hêsanî bêne xwendin</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Paşxana kontrolên lîstikvanê yên camê</string>
-  <string name="morphe_glass_player_control_buttons_summary">Bişkojkên lîstikvanê, demê vîdyoyê, kirinên bilez ên tev-ekranê, bişkojkên SponsorBlock, qatê kontrolkirina swipe û heatmapa ku dema lêgerînê tê nîşandan wekî camê mat xuya dike. Pêdivî bi Android 12 an jî paşê heye</string>
+  <string name="morphe_glass_player_control_buttons_summary">Paşbingehê kontrolên lîstikvanî wekî şûşeyê şîvê dikişîne. Li jêr hilbijêre ku li ku dê bikeve. Android 12 an pêştir dixwaze</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Bişkojên lîstikvanî</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Bişkojên lîstikvanî û wextê vîdyoyê wekî şûşeyê dikişîne</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Bişkojên minîlîstikê</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Bişkojên mînîlîstikê yên mînîmal wekî şûşeyê dikişîne, û şûşeyê şiltî ji bo bişkojên hemû mînîlîstikan rê dide</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Çalakiyên bilez ên tam-ekranê</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Çalakiyên bilez ên tam-ekranê wekî şûşeye xêz dike</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">Bişkojên derbasîkirina SponsorBlock</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Bişkojên derbasîkirina SponsorBlock wekî şûşeye xêz dike</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Serevêya kontrolên xişandinê</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Serevêya kontrolên xişandinê wekî şûşeye xêz dike</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Hêtmepê ya seekbarê</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Heatmapê ku di dema lêgerînê de xuya dibe wekî şûşeyê dikşîne</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Tevê kontrolên lêyerekê yên şûşeyî</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Tevê ronahiyê li dora şûşeyê ya kontrolên lêyerekê dikşîne</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Rengê kontrolên lîstikvanê yên camê</string>
@@ -1876,8 +1888,12 @@ Ji bo nîşandana menûya 'Audio Track', 'Spoof video streams' biguherîne her c
   <string name="morphe_liquid_glass_menus_title">Menû û pop-up</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Şûşeya şav li miniplayerê şûşeya mînimale aplîke dike</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Şûşeya şav li barê navîgasyonê yê şûşeyî aplîke dike</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Camê şil li kontrolên lîstikvanê yên camî, heatmapa dema lêgerînê û bişkojkên lîstikvanê biçûk dixe, eger kontrolên lîstikvanê yên camî çalak bin</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Bişkojan ên player û miniplayer</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Şûşeya şil li ser bişkokên player û wextê vîdyoyê lêdide</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Şûşeya şil li ser bişkokên miniplayer lêdide</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Şûşeya şil li ser çalakiyên xira ya ekranê ya tam lêdide</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Şûşeya şil li ser bişkokên derbasakirina SponsorBlock lêdide</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Şûşeya şil li ser overlayê kontrolên swipe lêdide</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Şûşeya şil li ser heatmapê ku di dema lêgerînê de xuya dibe lêdide</string>
   <string name="morphe_liquid_glass_snackbar_summary">Camê şil li snackbara camî dixe</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Bişkokeke lêgeranê di xoka xwe ya şûşeyî de nîşan dide</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Bişkoja lêgerîna veqetandî</string>

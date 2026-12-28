@@ -846,7 +846,19 @@ Ayarlara daxil olmaq üçün Ayarlar düyməsini aşağıdakı vasitələrlə ak
   <string name="morphe_player_top_buttons_background_summary">Pleyerin yuxarı hissəsindəki idarəetmə düymələrinin arxa fonunu da göstərir, beləliklə, onlar parlaq videolar üzərində oxunaqlı qalır</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Şüşə oynadıcı idarəetmələri fonu</string>
-  <string name="morphe_glass_player_control_buttons_summary">Pleyerin idarəetmə düymələrinin, video vaxtının, tam ekran sürətli əməliyyatlarının, SponsorBlock ötürmə düymələrinin, sürüşdürmə idarəetmə örtüyünün və axtarış zamanı göstərilən istilik xəritəsinin fonunu buzlu şüşə kimi çəkir. Android 12 və ya daha yeni versiya tələb olunur</string>
+  <string name="morphe_glass_player_control_buttons_summary">Oynadıcı idarəetmə vasitələrinin fonunu buzlu şüşə kimi təsvir edir. Onu harada istifadə edəcəyinizi aşağıdan seçin. Android 12 və ya daha yeni versiya tələb olunur</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Oynadıcı düymələri</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Oynadıcı düymələrini və video vaxtını şüşə kimi təsvir edir</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Kiçik oynadıcı düymələri</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Minimal kiçik oynadıcının düymələrini şüşə kimi təsvir edir və bütün kiçik oynadıcıların düymələri üçün maye şüşəyə icazə verir</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Tam ekran cəld fəaliyyətləri</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Tam ekran cəld fəaliyyətlərini şüşə effektli şəkildə çəkir</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">SponsorBlock ötürmə düymələri</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">SponsorBlock ötürmə düymələrini şüşə effektli şəkildə çəkir</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Sürüşdürmə nəzarətçilərinin örtüyü</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Sürüşdürmə nəzarətçilərinin örtüyünü şüşə effektli şəkildə çəkir</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Seekbar istilik xəritəsi</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Axtarış zamanı şüşə kimi görünən istilik xəritəsini çəkir</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Şüşə pleyer idarəetmə kənarları</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Pleyer idarəetmə şüşəsi ətrafında işıqlı kənar çəkir</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Şüşə oynadıcı idarəetmələri rəngi</string>
@@ -1012,7 +1024,7 @@ Kəşf funksiyası YouTube kukilərini və ya hesab məlumatlarını yox, yalnı
   <string name="morphe_caption_appearance_shared_window">Pəncərə fonu (ortaq)</string>
   <string name="morphe_caption_appearance_matches_primary">Əsasla uyğundur (%s)</string>
   <string name="morphe_caption_appearance_matches_primary_style">Əsas stillə uyğundur</string>
-  <string name="morphe_caption_appearance_edge_default_detail">Defolt (orijinal kənardan istifadə edin)</string>
+  <string name="morphe_caption_appearance_edge_default_detail">İlkin (orijinal kənardan istifadə edin)</string>
   <string name="morphe_caption_appearance_font">Şrift ailəsi</string>
   <string name="morphe_caption_appearance_text_color">Mətn rəngi</string>
   <string name="morphe_caption_appearance_text_opacity">Mətnin şəffaflığı</string>
@@ -1878,8 +1890,12 @@ Alətlər panelindəki keçid səhifəni yenidən yükləyir. Burada filtri dəy
   <string name="morphe_liquid_glass_menus_title">Menyular və açılan pəncərələr</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Minimal şüşə miniplayer-ə maye şüşə effekti tətbiq edir</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Şüşə naviqasiya panelinə maye şüşə effekti tətbiq edir</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Şüşə pleyer idarəetmə düymələrinə, axtarış zamanı göstərilən istilik xəritəsinə və şüşə pleyer idarəetmə düymələri aktivdirsə, mini pleyer düymələrinə maye şüşə effekti tətbiq edir</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Pleyer və mini pleyer düymələri</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Pleyer düymələrinə və video vaxtına maye şüşə effekti tətbiq edir</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Mini pleyer düymələrinə maye şüşə effekti tətbiq edir</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Tam ekran sürətli hərəkətlərə maye şüşə effekti tətbiq edir</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">SponsorBlock keçid düymələrinə maye şüşə effekti tətbiq edir</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Sürüşdürmə idarəetməsi örtüyünə maye şüşə effekti tətbiq edir</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Axtarış zamanı göstərilən istilik xəritəsinə maye şüşə tətbiq edir</string>
   <string name="morphe_liquid_glass_snackbar_summary">Şüşə snackbar-a maye şüşə effekti tətbiq edir</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Axtarış düyməsini öz şüşə dairəsində göstərir</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Ayrı axtarış düyməsi</string>
@@ -2095,12 +2111,12 @@ Alətlər panelindəki keçid səhifəni yenidən yükləyir. Burada filtri dəy
   <string name="morphe_reverse_playlist_autoplay_title">Pleylist avtomatik oynatmasını tərsinə çevir</string>
   <string name="morphe_reverse_playlist_autoplay_summary">Pleylistlər sonuncu videodan birincisinə qədər avtomatik oynadılır. Mikslər tərsinə çevrilmir</string>
   <!-- layout.restorehomefeed.restoreHomeFeedPatch -->
-  <string name="morphe_restore_home_feed_title">Ana səhifə axınını bərpa et</string>
-  <string name="morphe_restore_home_feed_summary">Ana səhifə yeniləndikdən sonra, alətlər panelindəki geri qaytarma düyməsi əvəz etdiyi axını, skroll etdiyi yerə qədər geri gətirir</string>
+  <string name="morphe_restore_home_feed_title">Əsas səhifə axınını bərpa et</string>
+  <string name="morphe_restore_home_feed_summary">Əsas səhifə yeniləndikdən sonra, alətlər zolağındakı geri qaytarma düyməsi əvəz etdiyi axını, sürüşdürdüyü yerə qədər geri gətirir</string>
   <string name="morphe_restore_home_feed_redo_title">Təkrar et düyməsini göstər</string>
   <string name="morphe_restore_home_feed_redo_summary">Geri qaytarma əməliyyatından sonra düyməni saxlayır, beləliklə gəldiyiniz axın geri gətirilə bilər. Düymənin yalnız geri qaytarma funksiyasını yerinə yetirməsi üçün bunu söndürün</string>
-  <string name="morphe_restore_home_feed_undo_description">Ana səhifə axınının yenilənməsini geri al</string>
-  <string name="morphe_restore_home_feed_redo_description">Ana səhifə axınının yenilənməsini təkrarla</string>
+  <string name="morphe_restore_home_feed_undo_description">Əsas səhifə axınının yenilənməsini geri al</string>
+  <string name="morphe_restore_home_feed_redo_description">Əsas səhifə axınının yenilənməsini təkrarla</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_ryd_feed_counts_position_title">Axın miniatür bəyənmə mövqeyi</string>
   <string name="morphe_ryd_feed_counts_position_entry_1">Baxış sayının yanında</string>
@@ -2181,7 +2197,7 @@ Alətlər panelindəki keçid səhifəni yenidən yükləyir. Burada filtri dəy
   <string name="morphe_shorts_seekbar_studio_height_summary">Sürüşdürmə çubuğunu aşağıdan (0%) yuxarıya (100%) doğru hərəkət etdirin</string>
   <string name="morphe_shorts_seekbar_studio_height_title">Hündürlük</string>
   <string name="morphe_shorts_seekbar_studio_preview_label">%1$s%% (təxminən %2$s dp)</string>
-  <string name="morphe_shorts_seekbar_studio_side_margin_summary">Sürüşdürmə çubuğunun uclarını ekranın yuvarlaq künclərindən uzaq saxlayır. 0 default kənar boşluğu saxlayır</string>
+  <string name="morphe_shorts_seekbar_studio_side_margin_summary">Sürüşdürmə çubuğunun uclarını ekranın yuvarlaq künclərindən uzaq saxlayır. 0 ilkin kənar boşluğu saxlayır</string>
   <string name="morphe_shorts_seekbar_studio_side_margin_title">Yan sahə</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Bildiriş zolağı</string>

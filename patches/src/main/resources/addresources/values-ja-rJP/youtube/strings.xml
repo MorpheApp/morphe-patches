@@ -846,7 +846,19 @@ Discordアカウントでのログインが必要です"</string>
   <string name="morphe_player_top_buttons_background_summary">プレイヤー上部のボタン背後にもコントロールボタンの背景を表示し、明るいビデオ上でも視認性を維持します</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">プレーヤーコントロールのグラス背景</string>
-  <string name="morphe_glass_player_control_buttons_summary">プレーヤーのコントロールボタン、動画の時間、全画面のクイックアクション、SponsorBlock のスキップボタン、スワイプ操作のオーバーレイ、シーク中に表示されるヒートマップの背景をすりガラスのように描画します。Android 12 以降が必要です</string>
+  <string name="morphe_glass_player_control_buttons_summary">プレーヤーコントロールの背景をすりガラス状に描画します。以下で適用場所を選択してください。Android 12以降が必要です</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">プレーヤーボタン</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">プレーヤーボタンとビデオ時間をガラス状に描画します</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">ミニプレーヤーボタン</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">ミニマリストなミニプレーヤーのボタンをガラス状に描画し、すべてのミニプレーヤーのボタンにリキッドガラスを適用できます</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">フルスクリーンのクイック アクション</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">フルスクリーンのクイック アクションをグラス風に描画します</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">SponsorBlock スキップボタン</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">SponsorBlock スキップボタンをグラス風に描画します</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">スワイプ コントロール オーバーレイ</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">スワイプ コントロール オーバーレイをグラス風に描画します</string>
+  <string name="morphe_glass_player_controls_heatmap_title">シークバーのヒートマップ</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">シーク中に表示されるヒートマップをガラス状に描画します</string>
   <string name="morphe_glass_player_control_buttons_edge_title">ガラス風プレーヤーコントロールの縁</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">プレーヤーコントロールのガラス部分の周囲に細い縁線を描画します</string>
   <string name="morphe_glass_player_control_buttons_tint_title">プレーヤーコントロールのグラス色合い</string>
@@ -1878,8 +1890,12 @@ Automotive レイアウト
   <string name="morphe_liquid_glass_menus_title">メニューとポップアップ</string>
   <string name="morphe_liquid_glass_miniplayer_summary">ミニマリスティックなガラス製ミニプレーヤーにリキッドガラスを適用します</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">ガラス製ナビゲーションバーにリキッドガラスを適用します</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">ガラス状のプレーヤーコントロールが有効な場合、ガラス状のプレーヤーコントロール、シーク中のヒートマップ、ミニプレーヤーのボタンにリキッドグラスを適用します</string>
-  <string name="morphe_liquid_glass_player_buttons_title">プレーヤーとミニプレーヤーのボタン</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">プレイヤーボタンとビデオ時間にリキッドガラスを適用します</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">ミニプレイヤーのボタンにリキッドガラスを適用します</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">フルスクリーンクイックアクションにリキッドガラスを適用します</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">SponsorBlockのスキップボタンにリキッドガラスを適用します</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">スワイプコントロールのオーバーレイにリキッドガラスを適用します</string>
+  <string name="morphe_liquid_glass_heatmap_summary">シーク中に表示されるヒートマップにリキッドグラスを適用します</string>
   <string name="morphe_liquid_glass_snackbar_summary">ガラス状のスナックバーにリキッドグラスを適用します</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">独立したガラスの円の中に検索ボタンを表示します</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">独立した検索ボタン</string>

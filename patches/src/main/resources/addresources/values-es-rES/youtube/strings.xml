@@ -846,7 +846,19 @@ Para acceder a los Ajustes, activa el botón de Ajustes a través de:
   <string name="morphe_player_top_buttons_background_summary">Muestra también el fondo de los botones de control detrás de los botones en la parte superior del reproductor, para que sigan siendo legibles sobre un vídeo brillante</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Fondo de controles del reproductor de cristal</string>
-  <string name="morphe_glass_player_control_buttons_summary">Dibuja el fondo de los botones de control del reproductor, la hora del video, las acciones rápidas de pantalla completa, los botones de omitir de SponsorBlock, la superposición de controles de deslizamiento y el mapa de calor que se muestra al buscar, como cristal esmerilado. Requiere Android 12 o posterior</string>
+  <string name="morphe_glass_player_control_buttons_summary">Dibuja el fondo de los controles del reproductor como cristal esmerilado. Elige a continuación dónde usarlo. Requiere Android 12 o posterior</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Botones del reproductor</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Dibuja los botones del reproductor y el tiempo del video como cristal</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Botones del reproductor en miniatura</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Dibuja los botones del reproductor en miniatura minimalista como cristal, y permite cristal líquido para los botones de todos los reproductores en miniatura</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Acciones rápidas de pantalla completa</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Dibuja las acciones rápidas de pantalla completa como cristal</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">Botones de salto de SponsorBlock</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Dibuja los botones de salto de SponsorBlock como cristal</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Superposición de controles deslizantes</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Dibuja la superposición de controles deslizantes como cristal</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Mapa de calor de la barra de búsqueda</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Dibuja el mapa de calor mostrado al buscar como vidrio</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Borde de los controles de reproducción de cristal</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Dibuja el borde luminoso alrededor del cristal de los controles de reproducción</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Tinte de controles del reproductor de cristal</string>
@@ -1878,8 +1890,12 @@ Para mostrar el menú 'Pista de audio', cambia 'Falsificar transmisiones de víd
   <string name="morphe_liquid_glass_menus_title">Menús y ventanas emergentes</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Aplica cristal líquido al mini-reproductor minimalista de cristal</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Aplica cristal líquido a la barra de navegación de cristal</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Aplica cristal líquido a los controles de cristal del reproductor, al mapa de calor que se muestra al buscar y a los botones del reproductor en miniatura si los controles de cristal del reproductor están activados</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Botones del reproductor y del miniplayer</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Aplica vidrio líquido a los botones del reproductor y al tiempo del video</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Aplica vidrio líquido a los botones del reproductor minimizado</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Aplica vidrio líquido a las acciones rápidas de pantalla completa</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Aplica vidrio líquido a los botones de omitir de SponsorBlock</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Aplica vidrio líquido a la superposición de controles de deslizamiento</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Aplica vidrio líquido al mapa de calor mostrado al buscar</string>
   <string name="morphe_liquid_glass_snackbar_summary">Aplica cristal líquido a la snackbar de cristal</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Muestra un botón de búsqueda en su propio círculo de cristal</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Botón de búsqueda independiente</string>

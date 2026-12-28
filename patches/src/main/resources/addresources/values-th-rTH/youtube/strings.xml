@@ -846,7 +846,19 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">แสดงพื้นหลังของปุ่มควบคุมที่อยู่ด้านหลังปุ่มที่ด้านบนของเครื่องเล่นด้วย เพื่อให้ปุ่มเหล่านั้นยังคงอ่านออกได้เมื่ออยู่บนวิดีโอที่มีความสว่าง</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">พื้นหลังส่วนควบคุมเครื่องเล่นแบบกระจก</string>
-  <string name="morphe_glass_player_control_buttons_summary">วาดพื้นหลังของปุ่มควบคุมเครื่องเล่น เวลาวิดีโอ ทางลัดการทำงานด่วนในโหมดเต็มจอ ปุ่มข้ามของ SponsorBlock การซ้อนทับควบคุมการปัด และแผนที่ความร้อนที่แสดงขณะเลื่อนหาตำแหน่ง ให้เป็นกระจกฝ้า ต้องใช้ Android 12 ขึ้นไป</string>
+  <string name="morphe_glass_player_control_buttons_summary">วาดพื้นหลังของส่วนควบคุมเครื่องเล่นให้เป็นแบบกระจกฝ้า เลือกตำแหน่งที่ต้องการใช้งานได้ที่ด้านล่าง ต้องใช้ Android 12 หรือเวอร์ชันที่ใหม่กว่า</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">ปุ่มเครื่องเล่น</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">วาดปุ่มเครื่องเล่นและเวลาของวิดีโอให้เป็นแบบกระจก</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">ปุ่มมินิเพลเยอร์</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">วาดปุ่มของมินิเพลเยอร์แบบมินิมัลให้เป็นแบบกระจก และอนุญาตให้ใช้กระจกแบบลิควิดสำหรับปุ่มของมินิเพลเยอร์ทั้งหมด</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">การดำเนินการด่วนแบบเต็มหน้าจอ</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">วาดการดำเนินการด่วนแบบเต็มหน้าจอเป็นแบบกระจก</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">ปุ่มข้ามของ SponsorBlock</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">วาดปุ่มข้ามของ SponsorBlock เป็นแบบกระจก</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">โอเวอร์เลย์ตัวปัดควบคุม</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">วาดโอเวอร์เลย์ตัวปัดควบคุมเป็นแบบกระจก</string>
+  <string name="morphe_glass_player_controls_heatmap_title">ฮีทแมพของ Seekbar</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">วาดฮีทแมพที่แสดงขณะเลื่อนหาตำแหน่งในรูปแบบแก้ว</string>
   <string name="morphe_glass_player_control_buttons_edge_title">ขอบปุ่มควบคุมเครื่องเล่นแบบ Glass</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">วาดขอบแสงรอบๆ ส่วน Glass ของปุ่มควบคุมเครื่องเล่น</string>
   <string name="morphe_glass_player_control_buttons_tint_title">สีแต้มส่วนควบคุมเครื่องเล่นแบบกระจก</string>
@@ -1878,8 +1890,12 @@ Second \"item\" text"</string>
   <string name="morphe_liquid_glass_menus_title">เมนูและป๊อปอัป</string>
   <string name="morphe_liquid_glass_miniplayer_summary">ใช้ liquid glass กับมินิเพลเยอร์แบบมินิมอลที่เป็นกระจก</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">ใช้ liquid glass กับแถบนำทางที่เป็นกระจก</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">ใช้กระจกเหลวกับการควบคุมเครื่องเล่นแบบกระจก แผนที่ความร้อนที่แสดงขณะเลื่อนหาตำแหน่ง และปุ่มของมินิเพลเยอร์ หากเปิดการควบคุมเครื่องเล่นแบบกระจกไว้</string>
-  <string name="morphe_liquid_glass_player_buttons_title">ปุ่มเครื่องเล่นและปุ่มเครื่องเล่นขนาดเล็ก</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">ใช้เอฟเฟกต์ Liquid Glass กับปุ่มควบคุมเครื่องเล่นและเวลาของวิดีโอ</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">ใช้เอฟเฟกต์ Liquid Glass กับปุ่มในเครื่องเล่นขนาดเล็ก</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">ใช้เอฟเฟกต์ Liquid Glass กับการดำเนินการด่วนในโหมดเต็มหน้าจอ</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">ใช้เอฟเฟกต์ Liquid Glass กับปุ่มข้ามของ SponsorBlock</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">ใช้เอฟเฟกต์ Liquid Glass กับเลเยอร์ควบคุมการปัด</string>
+  <string name="morphe_liquid_glass_heatmap_summary">ใช้ liquid glass กับ heatmap ที่แสดงขณะเลื่อนหา</string>
   <string name="morphe_liquid_glass_snackbar_summary">ใช้กระจกเหลวกับสแนคบาร์แบบกระจก</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">แสดงปุ่มค้นหาในวงกลมกระจกของตัวเอง</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">ปุ่มค้นหาแบบแยกส่วน</string>

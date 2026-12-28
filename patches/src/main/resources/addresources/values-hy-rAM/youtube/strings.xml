@@ -846,7 +846,19 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">Ցույց է տալիս նաև կառավարման կոճակների հետնապատկերը նվագարկի վերևի կոճակների հետևում, որպեսզի դրանք ընթեռնելի մնան լուսավոր տեսանյութի ֆոնին</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Ապակյա նվագարկիչի կառավարման կոճակների ֆոն</string>
-  <string name="morphe_glass_player_control_buttons_summary">Նվագարկչի կառավարման կոճակների, տեսանյութի ժամանակի, լիաէկրան արագ գործողությունների, SponsorBlock-ի բաց թողնելու կոճակների, սահելու կառավարման վերադրման և փնտրման ժամանակ ցուցադրվող ջերմային քարտեզի ֆոնը կնկարվի սառցապատ ապակիով։ Պահանջում է Android 12 կամ ավելի նոր տարբերակ</string>
+  <string name="morphe_glass_player_control_buttons_summary">Նվագիչի կառավարման կոճակների ֆոնը պատկերում է որպես մատե ապակի: Ստորև ընտրեք, թե որտեղ օգտագործել այն: Պահանջվում է Android 12 կամ ավելի նոր տարբերակ</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Նվագիչի կոճակները</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Նվագիչի կոճակները և տեսանյութի ժամանակը պատկերում է որպես ապակի</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Մինի-նվագիչի կոճակները</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Մինիմալիստական մինի-նվագիչի կոճակները պատկերում է որպես ապակի, և թույլ է տալիս օգտագործել հեղուկ ապակի բոլոր մինի-նվագիչների կոճակների համար</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Լիահողմ արագ գործողություններ</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Լիահողմ արագ գործողությունները պատկերում է որպես ապակի</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">SponsorBlock-ի բաց թողնելու կոճակներ</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">SponsorBlock-ի բաց թողնելու կոճակները պատկերում է որպես ապակի</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Սահեցման կառավարման շերտ</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Սահեցման կառավարման շերտը պատկերում է որպես ապակի</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Seekbar-ի ջերմային քարտեզ</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Գծում է փնտրելու ժամանակ ցուցադրվող ջերմային քարտեզը ապակու էֆեկտով</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Անցուցիչի կառավարման ապակե եզրեր</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Գծում է լուսավոր եզր անցուցիչի կառավարման ապակու շուրջ</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Ապակյա նվագարկիչի կառավարման գույնը</string>
@@ -1878,8 +1890,12 @@ CC կոճիռը փոխում է տեսանելիությունը ընթացիկ 
   <string name="morphe_liquid_glass_menus_title">Մենյուներ և փոփ-ափ պատուհաններ</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Կիրառում է հեղուկ ապակու էֆեկտը ապակյա մինիմալիստական մինիպլեյերի համար</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Կիրառում է հեղուկ ապակու էֆեկտը ապակյա նավիգացիայի շերտի համար</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Հեղուկ ապակի կկիրառվի ապակե նվագարկչի կառավարումների, փնտրման ժամանակ ցուցադրվող ջերմային քարտեզի և մինինվագարկչի կոճակների վրա, եթե ապակե նվագարկչի կառավարումները միացված են</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Նվագարկիչի և մինիպլեյերի կոճակներ</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Կիրառում է հեղուկ ապակու էֆեկտը նվագարկիչի կոճակներին և տեսանյութի ժամանակին</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Կիրառում է հեղուկ ապակու էֆեկտը մինի-նվագարկիչի կոճակներին</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Կիրառում է հեղուկ ապակու էֆեկտը լիքն էկրանի արագ գործողություններին</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Կիրառում է հեղուկ ապակու էֆեկտը SponsorBlock-ի բաց թողման կոճակներին</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Կիրառում է հեղուկ ապակու էֆեկտը սահեցման կառավարման շերտին</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Կիրառում է հեղուկ ապակի փնտրելու ժամանակ ցուցադրվող ջերմային քարտեզի վրա</string>
   <string name="morphe_liquid_glass_snackbar_summary">Հեղուկ ապակի կկիրառվի ապակե snackbar-ի վրա</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Ցուցադրում է որոնման կոճակը իր սեփական ապակյա շրջանի մեջ</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Առանձնացված որոնման կոճակ</string>

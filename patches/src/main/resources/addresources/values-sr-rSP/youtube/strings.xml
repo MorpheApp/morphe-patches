@@ -846,7 +846,19 @@ Second \"item\" text"</string>
   <string name="morphe_player_top_buttons_background_summary">Приказује позадину контролних дугмади и иза дугмади на врху плејера, тако да остану читљиви преко светлог видео снимка</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Стеклена позадина контрола плејера</string>
-  <string name="morphe_glass_player_control_buttons_summary">Исцртава позадину дугмића за контролу плејера, време видеа, брзе радње за цео екран, дугмад SponsorBlock за прескакање, преклапање контрола превлачењем и топлотну мапу која се приказује при премотавању као матирано стакло. Захтева Android 12 или новији</string>
+  <string name="morphe_glass_player_control_buttons_summary">Црта позадину контрола плејера као мато стакло. Изаберите испод где ће се користити. Захтева Android 12 или новији</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Дугмад плејера</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Црта дугмад плејера и време видео снимка као стакло</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Дугмад мини-плејера</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Црта дугмад минималистичког мини-плејера као стакло и омогућава течно стакло за дугмад свих мини-плејера</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Брзе радње у пуном екрану</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Црта брзе радње у пуном екрану као стакло</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">SponsorBlock дугмад за прескакање</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Црта SponsorBlock дугмад за прескакање као стакло</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Преклоп контрола превлачења</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Црта преклоп контрола превлачења као стакло</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Heatmap траке за премотавање</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Црта heatmap који се приказује при премотавању као стакло</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Ивица стаклених контрола плејера</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Црта светлећу ивицу око стакла контрола плејера</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Нијанса стеклених контрола плејера</string>
@@ -1878,8 +1890,12 @@ Second \"item\" text"</string>
   <string name="morphe_liquid_glass_menus_title">Менији и искокачи</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Примењује течно стакло на стаклени минималистички миниплејер</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Примењује течно стакло на стаклену导航-траку</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Примењује течно стакло на стаклене контроле плејера, на топлотну мапу која се приказује при премотавању и на дугмад мини плејера ако су укључене стаклене контроле плејера</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Дугмад плејера и миниплејера</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Примењује течно стакло на дугмад плејера и време видео снимка</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Примењује течно стакло на дугмад минимизираног плејера</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Примењује течно стакло на брзе акције у пуном екрану</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Примењује течно стакло на SponsorBlock дугмади за прескакање</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Примењује течно стакло на преклоп контрола за повлачење</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Примењује течно стакло на мапу топлоте која се приказује током претраживања</string>
   <string name="morphe_liquid_glass_snackbar_summary">Примењује течно стакло на стаклени снекбар</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Приказује дугме за претрагу у сопственом стакленом кругу</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Одвојено дугме за претрагу</string>

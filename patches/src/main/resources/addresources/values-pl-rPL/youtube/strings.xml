@@ -846,7 +846,19 @@ Aby uzyskać dostęp do Ustawień, włącz przycisk Ustawienia w:
   <string name="morphe_player_top_buttons_background_summary">Wyświetla tło przycisków sterowania również za przyciskami u góry odtwarzacza, dzięki czemu pozostają czytelne na jasnym filmie</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Szklane tło przycisków odtwarzacza</string>
-  <string name="morphe_glass_player_control_buttons_summary">Rysuje tło przycisków sterowania odtwarzacza, czasu filmu, szybkich akcji na pełnym ekranie, przycisków pomijania SponsorBlock, nakładki sterowania gestami oraz mapy ciepła wyświetlanej podczas przewijania jako matowe szkło. Wymaga systemu Android 12 lub nowszego</string>
+  <string name="morphe_glass_player_control_buttons_summary">Rysuje tło sterowania odtwarzaczem jako matowe szkło. Wybierz poniżej, gdzie go użyć. Wymaga systemu Android 12 lub nowszego</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Przyciski odtwarzacza</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Rysuje przyciski odtwarzacza i czas filmu jako szkło</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Przyciski miniodtwarzacza</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Rysuje przyciski minimalistycznego miniplayera jako szklane i umożliwia efekt płynnego szkła dla przycisków wszystkich miniplayerów</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Szybkie akcje w trybie pełnoekranowym</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Wyświetla szybkie akcje w trybie pełnoekranowym jako szkło</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">Przyciski pomijania SponsorBlock</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Wyświetla przyciski pomijania SponsorBlock jako szkło</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Nakładka sterowania gestami</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Wyświetla nakładkę sterowania gestami jako szkło</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Mapa cieplna paska przewijania</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Rysuje mapę cieplną wyświetlaną podczas przewijania jako szkło</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Krawędź szklanych przycisków odtwarzacza</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Rysuje jasną krawędź wokół szklanych przycisków odtwarzacza</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Zabarwienie szklanych przycisków odtwarzacza</string>
@@ -1877,8 +1889,12 @@ Ograniczenia:
   <string name="morphe_liquid_glass_menus_title">Menu i wyskakujące okienka</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Stosuje efekt płynnego szkła do szklanego minimalnego miniodtwarzacza</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Stosuje efekt płynnego szkła do szklanego paska nawigacji</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Stosuje efekt płynnego szkła do szklanych przycisków odtwarzacza, mapy ciepła wyświetlanej podczas przewijania oraz przycisków miniodtwarzacza, jeśli szklane przyciski odtwarzacza są włączone</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Przyciski odtwarzacza i miniodtwarzacza</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Stosuje efekt płynnego szkła do przycisków odtwarzacza i czasu trwania wideo</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Stosuje efekt płynnego szkła do przycisków zminimalizowanego odtwarzacza</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Stosuje efekt płynnego szkła do szybkich akcji w trybie pełnoekranowym</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Stosuje efekt płynnego szkła do przycisków pomijania SponsorBlock</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Stosuje efekt płynnego szkła do nakładki sterowania przesunięciem</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Stosuje efekt płynnego szkła do mapy cieplnej wyświetlanej podczas przesuwania osi czasu</string>
   <string name="morphe_liquid_glass_snackbar_summary">Stosuje efekt płynnego szkła do szklanego paska powiadomień</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Wyświetla przycisk wyszukiwania w osobnym szklanym kółku</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Oddzielony przycisk wyszukiwania</string>

@@ -846,7 +846,19 @@ Lai piekļūtu iestatījumiem, iespējojiet Iestatījumu pogu šeit:
   <string name="morphe_player_top_buttons_background_summary">Rāda arī vadības pogu fonu aiz pogām spēlētāja augšdaļā, lai tās paliktu lasāmas uz gaiša video</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Stikla atskaītes vadības fona krāsa</string>
-  <string name="morphe_glass_player_control_buttons_summary">Atskaņotāja vadības pogas, video laiku, pilnekrāna ātrās darbības, SponsorBlock izlaišanas pogas, vilkšanas vadības pārklājumu un meklēšanas laikā rādīto karstuma karti zīmē kā matētu stiklu. Nepieciešams Android 12 vai jaunāka versija</string>
+  <string name="morphe_glass_player_control_buttons_summary">Zīmē atskaņotāja vadības pogu fonu kā matēnu stiklu. Zemāk izvēlieties, kur to izmantot. Nepieciešams Android 12 vai jaunāka versija</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Atskaņotāja pogas</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Zīmē atskaņotāja pogas un video laiku kā stiklu</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Miniatūrā atskaņotāja pogas</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Zīmē minimalistiskā miniatūrā atskaņotāja pogas kā stiklu un ļauj izmantot šķidro stiklu visu miniatūrā atskaņotāju pogām</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Pilnekrāna ātrās darbības</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Attēla pilnekrāna ātrās darbības kā stikla</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">SponsorBlock izlaišanas pogas</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Attēla SponsorBlock izlaišanas pogas kā stikla</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Vilkšanas kontroles pārklājums</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Attēla vilkšanas kontroles pārklājums kā stikla</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Seekbara siltumkarte</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Zīmē siltumkarte, kas tiek rādīta meklēšanas laikā, kā stikls</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Stikla atskaitītāja vadības malas</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Zīmē gaišu malu ap atskaitītāja vadības stiklu</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Stikla atskaītes vadības tonis</string>
@@ -1878,8 +1890,12 @@ Lai rādītu izvēlni 'Audio Track', mainiet 'Spoof video streams' uz jebkuru kl
   <string name="morphe_liquid_glass_menus_title">Izvēlnes un uznirstošie logi</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Pielieto šķidruma stikla efektu stikla minimalistiskajam miniplejerim</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Pielieto šķidruma stikla efektu stikla navigācijas joslai</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Šķidro stiklu piemēro stikla atskaņotāja vadības pogām, meklēšanas laikā rādītajai karstuma kartei un mini atskaņotāja pogām, ja ieslēgtas stikla atskaņotāja vadības pogas</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Atskaitītāja un minimālā atskaitītāja pogas</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Pielieto šķidro stiklu atskaitītāja pogām un video laikam</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Pielieto šķidro stiklu minimizētā atskaitītāja pogām</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Pielieto šķidro stiklu piln ekrāna ātrās darbībām</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Pielieto šķidro stiklu SponsorBlock izlaišanas pogām</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Pielieto šķidro stiklu slaucīšanas vadības pārklājumam</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Pielieto šķidro stiklu siltumkartē, kas rādīta meklēšanas laikā</string>
   <string name="morphe_liquid_glass_snackbar_summary">Šķidro stiklu piemēro stikla ziņojumu joslai</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Rāda meklēšanas pogu savā stikla apļā</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Atdalīta meklēšanas poga</string>

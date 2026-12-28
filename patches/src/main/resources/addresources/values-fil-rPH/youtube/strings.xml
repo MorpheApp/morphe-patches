@@ -846,7 +846,19 @@ Para ma-access ang Settings, i-enable ang Settings button via:
   <string name="morphe_player_top_buttons_background_summary">Ipinapakita rin ang background ng mga control button sa likod ng mga button sa itaas ng player, para manatili itong nababasa sa ibabaw ng maliwanag na video</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Background ng glass player controls</string>
-  <string name="morphe_glass_player_control_buttons_summary">Ginagawang frosted glass ang background ng mga button ng player, ang oras ng video, ang mabilisang aksyon sa fullscreen, ang mga SponsorBlock skip button, ang overlay ng swipe controls, at ang heatmap na lumalabas habang nag-seek. Kailangan ng Android 12 o mas bago</string>
+  <string name="morphe_glass_player_control_buttons_summary">Iginuguhit ang background ng mga player control bilang frosted glass. Pumili sa ibaba kung saan ito gagamitin. Kinakailangan ang Android 12 o mas bago</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Mga button ng player</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Iginuguhit ang mga button ng player at ang oras ng video bilang glass</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Mga button ng miniplayer</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Iginuguhit ang mga button ng minimal na miniplayer bilang glass, at pinapayagan ang liquid glass para sa mga button ng lahat ng miniplayer</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Mga mabilisang aksyon sa fullscreen</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Iginuguhit ang mga mabilisang aksyon sa fullscreen bilang glass</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">Mga button ng pag-skip ng SponsorBlock</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">Iginuguhit ang mga button ng pag-skip ng SponsorBlock bilang glass</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Overlay ng mga kontrol sa pag-swipe</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Iginuguhit ang overlay ng mga kontrol sa pag-swipe bilang glass</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Heatmap ng Seekbar</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Iguguhit ang heatmap na ipinapakita habang nagse-seek bilang glass</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Gilid ng glass player controls</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Gumuhit ng light edge sa paligid ng glass ng mga player control</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Tint ng glass player controls</string>
@@ -1878,8 +1890,12 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_liquid_glass_menus_title">Mga menu at popup</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Naglalapat ng liquid glass sa glass minimalistic na miniplayer</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Naglalapat ng liquid glass sa glass navigation bar</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Ipinapatupad ang liquid glass sa glass player controls, sa heatmap na lumalabas habang nag-seek, at sa mga button ng miniplayer kung naka-on ang glass player controls</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Mga button ng player at miniplayer</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Naglalapat ng liquid glass sa mga button ng player at sa oras ng video</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Naglalapat ng liquid glass sa mga button ng miniplayer</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Naglalapat ng liquid glass sa mga fullscreen quick action</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">Naglalapat ng liquid glass sa mga skip button ng SponsorBlock</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Naglalapat ng liquid glass sa swipe controls overlay</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Naglalapat ng liquid glass sa heatmap na ipinapakita habang naghahanap</string>
   <string name="morphe_liquid_glass_snackbar_summary">Ipinapatupad ang liquid glass sa glass snackbar</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Nagpapakita ng button sa paghahanap sa sarili nitong glass circle</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Hiwalay na search button</string>

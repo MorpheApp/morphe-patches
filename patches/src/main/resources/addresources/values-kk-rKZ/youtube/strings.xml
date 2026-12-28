@@ -846,7 +846,19 @@ Discord есептік жазбаңызбен кіруді талап етеді
   <string name="morphe_player_top_buttons_background_summary">Плеердің жоғарғы жағындағы басқару батырмаларының артына да фонды көрсетеді, сонда олар ашық түсті бейнелерде де анық көрінеді</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">Плеер басқару элементтерінің шыны фоны</string>
-  <string name="morphe_glass_player_control_buttons_summary">Ойнатқыш басқару түймелерінің, бейнедегі уақыттың, толық экрандағы жылдам әрекеттердің, SponsorBlock өткізу түймелерінің, сипау басқару қабатының және іздеу кезінде көрсетілетін жылу картасының фонын мат шыны түрінде салады. Android 12 немесе одан жоғары нұсқасы қажет</string>
+  <string name="morphe_glass_player_control_buttons_summary">Плеер басқару элементтерінің фонын күңгірт шыны ретінде салады. Оны қай жерде қолдануды төменнен таңдаңыз. Android 12 немесе одан жоғары нұсқасы қажет</string>
+  <string name="morphe_glass_player_controls_player_buttons_title">Плеер батырмалары</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Плеер батырмалары мен бейне уақытын шыны ретінде салады</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_title">Миниплеер батырмалары</string>
+  <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Минималистік миниплеердің батырмаларын шыны ретінде салады және барлық миниплеерлердің батырмалары үшін сұйық шыныны қолдануға мүмкіндік береді</string>
+  <string name="morphe_glass_player_controls_quick_actions_title">Толық экранды жылдам әрекеттер</string>
+  <string name="morphe_glass_player_controls_quick_actions_summary">Толық экранды жылдам әрекеттерді шыны ретінде салады</string>
+  <string name="morphe_glass_player_controls_skip_buttons_title">SponsorBlock өткізіп жіберу батырмалары</string>
+  <string name="morphe_glass_player_controls_skip_buttons_summary">SponsorBlock өткізіп жіберу батырмаларын шыны ретінде салады</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_title">Сырғыту басқару қабаты</string>
+  <string name="morphe_glass_player_controls_swipe_overlay_summary">Сырғыту басқару қабатын шыны ретінде салады</string>
+  <string name="morphe_glass_player_controls_heatmap_title">Іздеу жолағының жылу картасы</string>
+  <string name="morphe_glass_player_controls_heatmap_summary">Іздеу кезінде көрсетілетін жылу картасын шыны ретінде салады</string>
   <string name="morphe_glass_player_control_buttons_edge_title">Плеер басқару элементтерінің шыны жиегі</string>
   <string name="morphe_glass_player_control_buttons_edge_summary">Плеер басқару элементтерінің шынысының айналасына жарық жиегін сызады</string>
   <string name="morphe_glass_player_control_buttons_tint_title">Плеер басқару элементтерінің шыны түсі</string>
@@ -1875,8 +1887,12 @@ CC түймесі ағымдағы бейне үшін көрінуді өзге
   <string name="morphe_liquid_glass_menus_title">Мәзірлер мен всплывающие терезелер</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Минималистік шыны миниплеерге сұйық шыны әсерін қолданады</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Шыны навигациялық панеліне сұйық шыны әсерін қолданады</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Шыны ойнатқыш басқаруына, іздеу кезіндегі жылу картасына және шыны ойнатқыш басқару қосулы болса, шағын ойнатқыш түймелеріне сұйық шыны әсерін қолданады</string>
-  <string name="morphe_liquid_glass_player_buttons_title">Плеер мен миниплеер батырмалары</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Плеер батырмаларына және бейне уақытына сұйық шыныны қолданады</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">Миниплеер батырмаларына сұйық шыныны қолданады</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">Толық экранды жылдам әрекеттерге сұйық шыныны қолданады</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">SponsorBlock өткізіп жіберу батырмаларына сұйық шыныны қолданады</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">Сырғыту басқару қабатына сұйық шыныны қолданады</string>
+  <string name="morphe_liquid_glass_heatmap_summary">Іздеу кезінде көрсетілетін жылу картасына сұйық шыныны қолданады</string>
   <string name="morphe_liquid_glass_snackbar_summary">Шыны қысқа хабарламаға сұйық шыны әсерін қолданады</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Іздеу түймесін жеке шыны шеңберде көрсетеді</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Бөлек іздеу түймесі</string>
