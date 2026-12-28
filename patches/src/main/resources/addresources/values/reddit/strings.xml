@@ -830,6 +830,17 @@ This cannot be turned off in the app. Only clearing the app data undoes it."</st
     <string name="morphe_chat_bubbles_channel">Chat bubbles</string>
 
     <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
+    <string name="morphe_show_blocked_comments_title">Show comments from users who blocked you</string>
+    <string name="morphe_show_blocked_comments_summary">Looks up deleted-looking comments while logged out, on reddit.com. You still cannot reply to users who blocked you</string>
+    <string name="morphe_show_blocked_comments_on_tap_title">Load hidden comments only when tapped</string>
+    <string name="morphe_show_blocked_comments_on_tap_summary">Threads open faster. A button is shown in place of the hidden comment</string>
+    <string name="morphe_show_blocked_comments_label">u/%s - Blocked you</string>
+    <string name="morphe_show_blocked_comments_button">Show hidden comment</string>
+    <string name="morphe_show_blocked_comments_loading">Loading hidden comment</string>
+    <string name="morphe_show_blocked_comments_dialog_title">Hidden comment</string>
+    <string name="morphe_show_blocked_comments_refresh">Refresh the thread to see it in place.</string>
+    <string name="morphe_show_blocked_comments_not_found">Not visible when logged out either, so it was deleted or could not be matched.</string>
+    <string name="morphe_show_blocked_comments_failed">Could not load it: %s</string>
     <string name="morphe_remember_collapsed_comments_title">Remember collapsed comments</string>
     <string name="morphe_remember_collapsed_comments_summary">Comments you collapse stay collapsed when you reopen the post</string>
 

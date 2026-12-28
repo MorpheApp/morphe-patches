@@ -18,6 +18,7 @@ import app.morphe.extension.reddit.patches.CommentEmojiReplyPatch;
 import app.morphe.extension.reddit.patches.FullScreenReplyPatch;
 import app.morphe.extension.reddit.patches.HideCommentFlairsAndBadgesPatch;
 import app.morphe.extension.reddit.patches.RememberCollapsedCommentsPatch;
+import app.morphe.extension.reddit.patches.ShowBlockedCommentsPatch;
 import app.morphe.extension.reddit.settings.Settings;
 
 @SuppressWarnings("deprecation")
@@ -35,7 +36,8 @@ public class CommentsPreferenceCategory extends ConditionalPreferenceCategory {
                 CommentEmojiReplyPatch.isPatchIncluded() ||
                 FullScreenReplyPatch.isPatchIncluded() ||
                 ColorizeCommentIndentLinesPatch.isPatchIncluded() ||
-                RememberCollapsedCommentsPatch.isPatchIncluded();
+                RememberCollapsedCommentsPatch.isPatchIncluded() ||
+                ShowBlockedCommentsPatch.isPatchIncluded();
     }
 
     @Override
@@ -46,6 +48,12 @@ public class CommentsPreferenceCategory extends ConditionalPreferenceCategory {
     }
 
     private void addDisplayPreferences(PreferenceGroup group) {
+        if (ShowBlockedCommentsPatch.isPatchIncluded()) {
+            addSwitches(group,
+                    Settings.SHOW_BLOCKED_COMMENTS,
+                    Settings.SHOW_BLOCKED_COMMENTS_ON_TAP);
+        }
+
         if (AutoModeratorCommentsPatch.isPatchIncluded()) {
             addList(group, Settings.AUTOMODERATOR_COMMENTS);
         }
