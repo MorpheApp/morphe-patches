@@ -1402,6 +1402,10 @@ Changes include:
     <string name="morphe_feed_glass_badges_title">Glass thumbnail badges</string>
     <string name="morphe_feed_glass_badges_summary">The badges on the thumbnails of feed videos, such as the duration, the view count, the like count and the Watch later button, are drawn as frosted glass. Requires Android 12 or later</string>
 
+    <!-- layout.feedviews.shortsDurationPatch -->
+    <string name="morphe_feed_shorts_duration_title">Show duration on Shorts thumbnails</string>
+    <string name="morphe_feed_shorts_duration_summary">The duration of Shorts is shown on their thumbnails in the feeds. If YouTube does not include it in the feed, it is fetched for each Short shown on the screen</string>
+
     <!-- layout.flyout.addToQueuePatch -->
     <string name="morphe_local_queue_empty">Nothing queued</string>
     <string name="morphe_local_queue_empty_hint">Use Play next in queue on any video</string>
