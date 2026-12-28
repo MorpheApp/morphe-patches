@@ -9,6 +9,7 @@ package app.morphe.extension.music.patches.smartdownloads;
 
 import static app.morphe.extension.shared.StringRef.str;
 
+import android.content.Context;
 import android.graphics.Bitmap;
 import android.media.MediaMetadata;
 import android.media.ThumbnailUtils;
@@ -25,10 +26,13 @@ import java.util.Set;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
+import java.util.function.Consumer;
 
 import app.morphe.extension.music.patches.lyrics.DownloadLyricsSync;
 import app.morphe.extension.music.patches.smartdownloads.SmartCleanupEngine.CleanupMode;
 import app.morphe.extension.music.patches.smartdownloads.SmartCleanupEngine.StorageMode;
+import app.morphe.extension.music.patches.smartdownloads.sync.SmartSyncManager;
+import app.morphe.extension.music.patches.smartdownloads.sync.SmartSyncPayload;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.shared.Logger;
@@ -36,12 +40,6 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.OfflineVideoExporter;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 
-/**
- * Counts the plays of the songs, downloads the songs that are played often,
- * and removes the downloaded songs that are no longer played or are over the limits.
- * <p>
- * The tracks are read and written on one background thread, except for the changes made in the settings.
- */
 public final class SmartDownloadsManager {
 
     public static final int MIN_MAX_SONGS = 40;
@@ -49,13 +47,7 @@ public final class SmartDownloadsManager {
 
     private static final long BYTES_PER_MB = 1024L * 1024L;
 
-    /**
-     * Part of the length of a song that has to be played for the play to count.
-     */
     private static final double VALID_PLAY_RATIO = 0.65;
-    /**
-     * A song that starts again from the beginning after this part of it was played counts as a new play.
-     */
     private static final double LOOP_RESET_MIN_RATIO = 0.55;
     private static final long LOOP_RESET_MAX_POSITION_MS = 5000;
     private static final long TICK_INTERVAL_MS = 1000;
@@ -64,18 +56,9 @@ public final class SmartDownloadsManager {
     private static final int MIN_PLAY_THRESHOLD = 1;
     private static final double EXPLICIT_DEFAULT_SCORE = 50.0;
     private static final long MAINTENANCE_INTERVAL_MS = TimeUnit.MINUTES.toMillis(30);
-    /**
-     * Tracks that are not downloaded and were not played for this long are forgotten.
-     */
     private static final long STALE_TRACK_DAYS = 90;
-    /**
-     * Songs that were only opened are kept at least this long, and otherwise until the end of the day.
-     */
     private static final long ONLY_OPENED_MIN_AGE_MS = TimeUnit.HOURS.toMillis(1);
     private static final int THUMBNAIL_SIZE_PX = 120;
-    /**
-     * How long metadata of the next song can wait for its video id.
-     */
     private static final long NEXT_SONG_METADATA_MAX_WAIT_MS = 2000;
 
     private static final String SERVICE_LIKE = "like/like";
@@ -88,11 +71,20 @@ public final class SmartDownloadsManager {
     private final ScheduledExecutorService executor = Executors.newSingleThreadScheduledExecutor();
     private final SmartDownloadStore store = new SmartDownloadStore();
     private final SmartDownloadWorker worker = new SmartDownloadWorker(this, executor);
+    private final SmartSyncManager.Bridge syncBridge = new SmartSyncManager.Bridge() {
+        @Override
+        public SmartSyncPayload exportFullState() {
+            return store.exportSyncPayload();
+        }
 
-    /**
-     * The metadata of the media session can be published before the video id changes,
-     * so it's kept with the video it belongs to.
-     */
+        @Override
+        public SmartDownloadStore.RestoreResult applyRestoredState(SmartSyncPayload merged) {
+            SmartDownloadStore.RestoreResult result = store.applySyncPayload(merged);
+            execute(() -> requeueRestoredTracks(result));
+            return result;
+        }
+    };
+
     private volatile String metadataVideoId = "";
     private volatile String metadataTitle = "";
     private volatile String metadataArtist = "";
@@ -100,16 +92,9 @@ public final class SmartDownloadsManager {
     private volatile Bitmap metadataThumbnail;
     @Nullable
     private Bitmap metadataArt;
-    /**
-     * Metadata of another song that came before its video id, held for the next video id.
-     * Used only on the main thread.
-     */
     @Nullable
     private MediaMetadata nextSongMetadata;
     private long nextSongMetadataUptimeMs;
-    /**
-     * Metadata of more than one other song came before the video id changed.
-     */
     private boolean nextSongMetadataIsAmbiguous;
 
     private volatile String activeVideoId = "";
@@ -123,9 +108,6 @@ public final class SmartDownloadsManager {
         VideoInformation.addVideoIdListener(this::onNewVideoId);
     }
 
-    /**
-     * Created when first used, so nothing runs while Smart downloads is off.
-     */
     public static SmartDownloadsManager getInstance() {
         SmartDownloadsManager current = instance;
         if (current == null) {
@@ -140,9 +122,6 @@ public final class SmartDownloadsManager {
         return current;
     }
 
-    /**
-     * Runs work of the dashboard on the thread that reads and writes the tracks, in the order it is started.
-     */
     void execute(Runnable task) {
         executor.execute(() -> {
             try {
@@ -152,6 +131,37 @@ public final class SmartDownloadsManager {
             }
         });
     }
+
+    // region Cloud Sync.
+
+    public void onCloudSessionReady() {
+        Context ctx = Utils.getContext();
+        if (ctx != null) SmartSyncManager.onSessionReady(ctx, syncBridge);
+    }
+
+    public void triggerCloudBackup(boolean manual, @Nullable Consumer<String> onCompleteUi) {
+        Context ctx = Utils.getContext();
+        if (ctx != null) SmartSyncManager.backupNow(ctx, syncBridge, manual, onCompleteUi);
+    }
+
+    public void triggerCloudRestore(boolean manual, @Nullable Consumer<String> onCompleteUi) {
+        Context ctx = Utils.getContext();
+        if (ctx != null) SmartSyncManager.restoreNow(ctx, syncBridge, manual, onCompleteUi);
+    }
+
+    private void requeueRestoredTracks(SmartDownloadStore.RestoreResult result) {
+        final int threshold = getPlayThreshold();
+        for (String videoId : result.requeueVideoIds) {
+            SmartDownloadTrack track = store.getTrack(videoId);
+            if (track != null && !track.isCached && !track.isExcluded) {
+                worker.enqueue(videoId, SmartScoringEngine.computePriority(track, threshold),
+                        track.recommendationScore);
+            }
+        }
+        SmartDownloadsToolbarButton.update();
+    }
+
+    // endregion
 
     // region Settings.
 
@@ -183,23 +193,17 @@ public final class SmartDownloadsManager {
 
     // region Playback.
 
-    /**
-     * Called on the main thread with the metadata of the media session.
-     */
     void onMetadataUpdated(MediaMetadata metadata) {
         String mediaId = metadata.getString(MediaMetadata.METADATA_KEY_MEDIA_ID);
         final boolean hasMediaId = VideoInformation.isVideoId(mediaId);
         String videoId = hasMediaId ? mediaId : VideoInformation.getVideoId();
         if (!VideoInformation.isVideoId(videoId)) return;
 
-        // On a skip the app publishes the next song before the video id changes. Without a
-        // media id the only sign is a new title or artist for the same video id.
         if (!hasMediaId && videoId.equals(metadataVideoId)
                 && isOtherSong(metadataTitle, metadataArtist, metadata)) {
             MediaMetadata held = nextSongMetadata;
             if (held != null && isOtherSong(getText(held, MediaMetadata.METADATA_KEY_TITLE),
                     getText(held, MediaMetadata.METADATA_KEY_ARTIST), metadata)) {
-                // More than one song was skipped, and the next video id can be any of them.
                 nextSongMetadataIsAmbiguous = true;
             }
             nextSongMetadata = metadata;
@@ -211,9 +215,6 @@ public final class SmartDownloadsManager {
         applyMetadata(metadata, videoId);
     }
 
-    /**
-     * @return The trimmed text, or an empty string if the metadata has no text for the key.
-     */
     private static String getText(MediaMetadata metadata, String key) {
         String text = metadata.getString(key);
         return text == null ? "" : text.trim();
@@ -221,10 +222,8 @@ public final class SmartDownloadsManager {
 
     private static boolean isOtherSong(String title, String artist, MediaMetadata metadata) {
         if (title.isEmpty()) return false;
-
         String otherTitle = getText(metadata, MediaMetadata.METADATA_KEY_TITLE);
         if (!otherTitle.isEmpty() && !otherTitle.equals(title)) return true;
-
         String otherArtist = getText(metadata, MediaMetadata.METADATA_KEY_ARTIST);
         return !otherArtist.isEmpty() && !artist.isEmpty() && !otherArtist.equals(artist);
     }
@@ -234,10 +233,6 @@ public final class SmartDownloadsManager {
         nextSongMetadataIsAmbiguous = false;
     }
 
-    /**
-     * Applies the held metadata to the next video id if it came in time and belongs to one song.
-     * Otherwise it's dropped, as it can't be told which song it belongs to.
-     */
     private void applyNextSongMetadata(String newVideoId) {
         MediaMetadata nextSong = nextSongMetadata;
         if (nextSong == null) return;
@@ -261,8 +256,6 @@ public final class SmartDownloadsManager {
             metadataArt = null;
         }
 
-        // The app publishes metadata without an artist between two calls for the same song,
-        // so only text that is there is kept.
         String title = getText(metadata, MediaMetadata.METADATA_KEY_TITLE);
         String artist = getText(metadata, MediaMetadata.METADATA_KEY_ARTIST);
         if (!title.isEmpty()) metadataTitle = title;
@@ -271,7 +264,6 @@ public final class SmartDownloadsManager {
         Bitmap art = metadata.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART);
         if (art == null) art = metadata.getBitmap(MediaMetadata.METADATA_KEY_ART);
         if (art != null && art != metadataArt && !art.isRecycled()) {
-            // A small copy, as the app can recycle its bitmap.
             metadataArt = art;
             metadataThumbnail = Bitmap.createScaledBitmap(art, THUMBNAIL_SIZE_PX, THUMBNAIL_SIZE_PX, true);
         }
@@ -291,12 +283,10 @@ public final class SmartDownloadsManager {
 
     void onLikeClicked(@Nullable String serviceName, @Nullable String videoId) {
         final boolean liked = SERVICE_LIKE.equals(serviceName);
-        if (!liked && !SERVICE_REMOVE_LIKE.equals(serviceName) && !SERVICE_DISLIKE.equals(serviceName)) {
-            return;
-        }
+        if (!liked && !SERVICE_REMOVE_LIKE.equals(serviceName) && !SERVICE_DISLIKE.equals(serviceName)) return;
+
         String likedVideoId = videoId != null && VideoInformation.isVideoId(videoId)
-                ? videoId
-                : VideoInformation.getVideoId();
+                ? videoId : VideoInformation.getVideoId();
         if (!VideoInformation.isVideoId(likedVideoId)) return;
 
         executor.execute(() -> {
@@ -335,21 +325,15 @@ public final class SmartDownloadsManager {
         }
     }
 
-    /**
-     * Called on the main thread with the playback time of the playing song.
-     */
     void onPlaybackTick(long currentPlaybackTimeMs) {
         String videoId = VideoInformation.getVideoId();
         if (!VideoInformation.isVideoId(videoId)) return;
 
-        if (!videoId.equals(activeVideoId)) {
-            onNewVideoId(videoId);
-        }
+        if (!videoId.equals(activeVideoId)) onNewVideoId(videoId);
 
         final long lengthMs = VideoInformation.getVideoLength();
         final long now = System.currentTimeMillis();
 
-        // The song started again from the beginning, such as with repeat one.
         if (countedCurrentPlay && lengthMs > 0
                 && currentPlaybackTimeMs >= 0 && currentPlaybackTimeMs <= LOOP_RESET_MAX_POSITION_MS
                 && lastPlaybackPositionMs > (long) (lengthMs * LOOP_RESET_MIN_RATIO)) {
@@ -361,7 +345,6 @@ public final class SmartDownloadsManager {
 
         if (countedCurrentPlay) return;
 
-        // Time between two updates after a pause or a seek counts as one update.
         final long delta = now - lastTickWallMs;
         lastTickWallMs = now;
         accumulatedPlayMs += delta > 0 && delta <= MAX_TICK_DELTA_MS ? delta : TICK_INTERVAL_MS;
@@ -414,16 +397,10 @@ public final class SmartDownloadsManager {
         worker.enqueue(videoId, priority, score);
     }
 
-    /**
-     * Downloads a song with the highest priority.
-     */
     public void requestDownload(String videoId) {
         requestDownload(videoId, null, null, false);
     }
 
-    /**
-     * @param recommended If the song is one of the recommendations or of the songs of Ask Music.
-     */
     public void requestDownload(String videoId, @Nullable String title, @Nullable String artist, boolean recommended) {
         SmartDownloadTrack track = store.markRequested(
                 videoId, SmartDownloadTrack.PRIORITY_CRITICAL, recommended, title, artist);
@@ -431,12 +408,12 @@ public final class SmartDownloadsManager {
                 Math.max(track.recommendationScore, EXPLICIT_DEFAULT_SCORE));
     }
 
-    /**
-     * Turns Smart downloads on or off. The queue is kept while it's off.
-     */
     public void setEnabled(boolean enabled) {
         Settings.SMART_DOWNLOADS.save(enabled);
-        if (enabled) worker.resume();
+        if (enabled) {
+            worker.resume();
+            onCloudSessionReady();
+        }
         SmartDownloadsToolbarButton.update();
     }
 
@@ -444,15 +421,9 @@ public final class SmartDownloadsManager {
         worker.removeFromQueue(videoId);
     }
 
-    /**
-     * @return If the download was canceled, which fails if it finished already
-     *         or the app cannot remove songs right now.
-     */
     boolean cancelDownload(String videoId) {
         SmartDownloadTrack track = store.getTrack(videoId);
-        if (track == null || !track.isDownloading || !SmartDownloadsPatch.canRemoveTracks()) {
-            return false;
-        }
+        if (track == null || !track.isDownloading || !SmartDownloadsPatch.canRemoveTracks()) return false;
         evictTrack(videoId, str("morphe_music_smart_downloads_reason_canceled"));
         return true;
     }
@@ -467,10 +438,6 @@ public final class SmartDownloadsManager {
         DownloadLyricsSync.onVideoDownloaded(videoId);
     }
 
-    /**
-     * Called when a queued song turns out to be saved already.
-     * Songs the user saved are left alone, so they are never removed by Smart downloads.
-     */
     void onTrackAlreadySaved(String videoId) {
         SmartDownloadTrack track = store.getTrack(videoId);
         if (track != null && track.isDownloading) {
@@ -484,13 +451,9 @@ public final class SmartDownloadsManager {
         store.recordFailure(videoId, reason);
     }
 
-    /**
-     * Updates the songs that the app finished downloading, or that were removed in the app.
-     */
     public void syncWithOfflineStorage() {
         for (SmartDownloadTrack track : store.getAllTracksSorted()) {
             if (!track.isCached && !track.isDownloading) continue;
-
             final boolean saved = OfflineVideoExporter.isExportable(track.videoId);
             if (track.isCached && !saved) {
                 store.markEvicted(track.videoId, str("morphe_music_smart_downloads_reason_removed_in_app"));
@@ -504,19 +467,11 @@ public final class SmartDownloadsManager {
 
     // region Cleanup.
 
-    /**
-     * Forgets the songs of the previous days that were only opened.
-     */
     void removeOnlyOpenedBeforeToday() {
         final long startOfDayMs = LocalDate.now().atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli();
         removeOnlyOpened(Math.min(startOfDayMs, System.currentTimeMillis() - ONLY_OPENED_MIN_AGE_MS));
     }
 
-    /**
-     * Forgets all songs that were only opened.
-     *
-     * @return The number of songs that were forgotten.
-     */
     int removeOnlyOpened() {
         return removeOnlyOpened(Long.MAX_VALUE);
     }
@@ -531,6 +486,8 @@ public final class SmartDownloadsManager {
             removeOnlyOpenedBeforeToday();
             final long now = System.currentTimeMillis();
             store.removeStaleTracks(now - TimeUnit.DAYS.toMillis(STALE_TRACK_DAYS));
+
+            onCloudSessionReady();
 
             if (!SmartDownloadsPatch.canRemoveTracks()) return;
 
@@ -563,11 +520,6 @@ public final class SmartDownloadsManager {
         }
     }
 
-    /**
-     * Removes the least valuable songs if one more song would be over the limits.
-     *
-     * @return If there is room for one more song, which there is not if too many songs are pinned or protected.
-     */
     boolean makeRoomForNewTrack() {
         List<SmartDownloadTrack> overLimits = SmartCleanupEngine.findTracksOverLimits(
                 store.getAllTracksSorted(), getMaxSongs(), getMaxStorageBytes(), getStorageMode(), true);
@@ -595,9 +547,6 @@ public final class SmartDownloadsManager {
                 getMaxSongs(), getMaxStorageBytes(), getStorageMode(), System.currentTimeMillis());
     }
 
-    /**
-     * @return The number of removed songs, or -1 if the app cannot remove songs right now.
-     */
     public int runManualCleanup() {
         if (!SmartDownloadsPatch.canRemoveTracks()) return -1;
         List<SmartDownloadTrack> candidates = getCleanupCandidates();
@@ -614,9 +563,6 @@ public final class SmartDownloadsManager {
         SmartDownloadsToolbarButton.update();
     }
 
-    /**
-     * Removes the download of a song that Smart downloads saved, and does nothing for songs the user saved.
-     */
     private void removeDownloadIfManaged(String videoId) {
         SmartDownloadTrack track = store.getTrack(videoId);
         if (track != null && (track.isCached || track.isDownloading)) {
@@ -624,9 +570,6 @@ public final class SmartDownloadsManager {
         }
     }
 
-    /**
-     * @return If the song was removed, which fails if the app cannot remove songs right now.
-     */
     public boolean deleteTrack(String videoId) {
         if (!SmartDownloadsPatch.canRemoveTracks()) return false;
         worker.removeFromQueue(videoId);
@@ -635,9 +578,6 @@ public final class SmartDownloadsManager {
         return true;
     }
 
-    /**
-     * @return If the song was excluded, which fails if the app cannot remove songs right now.
-     */
     public boolean excludeTrack(String videoId) {
         if (!SmartDownloadsPatch.canRemoveTracks()) return false;
         worker.removeFromQueue(videoId);
@@ -646,11 +586,6 @@ public final class SmartDownloadsManager {
         return true;
     }
 
-    /**
-     * Removes all songs that are not pinned or protected, so the downloads are rebuilt from the next plays.
-     *
-     * @return If the songs were removed, which fails if the app cannot remove songs right now.
-     */
     public boolean resetNow() {
         if (!SmartDownloadsPatch.canRemoveTracks()) return false;
         worker.clearQueue();
@@ -664,11 +599,6 @@ public final class SmartDownloadsManager {
 
     // region Tracks.
 
-    /**
-     * Pins or unpins a song. A pinned song is never removed, and is downloaded if it's not downloaded yet.
-     *
-     * @return If the song is pinned now.
-     */
     public boolean togglePin(String videoId, @Nullable String title, @Nullable String artist) {
         final boolean pinned = store.togglePin(videoId, title, artist);
         if (pinned) {
@@ -701,9 +631,6 @@ public final class SmartDownloadsManager {
         return store.getActivityLog();
     }
 
-    /**
-     * @return The number of songs that are downloading or waiting in the queue.
-     */
     public int getQueuedCount() {
         return worker.getPendingCount() + store.getDownloadingCount();
     }
@@ -728,9 +655,6 @@ public final class SmartDownloadsManager {
         return SmartCleanupEngine.effectiveStorageBudgetBytes(getMaxStorageBytes(), getStorageMode());
     }
 
-    /**
-     * Saves the cover of a song that is downloaded before it was played.
-     */
     void saveCover(String videoId, Bitmap cover) {
         store.saveThumbnail(videoId, ThumbnailUtils.extractThumbnail(cover, THUMBNAIL_SIZE_PX, THUMBNAIL_SIZE_PX));
     }
@@ -749,14 +673,7 @@ public final class SmartDownloadsManager {
     public SmartDownloadStore.RestoreResult importBackup() {
         SmartDownloadStore.RestoreResult result = store.importBackup();
         if (result == null) return null;
-        final int threshold = getPlayThreshold();
-        for (String videoId : result.requeueVideoIds) {
-            SmartDownloadTrack track = store.getTrack(videoId);
-            if (track != null) {
-                worker.enqueue(videoId, SmartScoringEngine.computePriority(track, threshold),
-                        track.recommendationScore);
-            }
-        }
+        requeueRestoredTracks(result);
         return result;
     }
 
