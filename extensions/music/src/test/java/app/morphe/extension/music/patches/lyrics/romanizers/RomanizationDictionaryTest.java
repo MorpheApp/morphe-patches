@@ -103,4 +103,43 @@ public class RomanizationDictionaryTest {
         assertEquals(2, attempts.get());
         assertEquals("hello", Files.readString(target.toPath()));
     }
+
+    @Test
+    public void transparentlyDecompressedResponseIsAccepted() throws Exception {
+        // A proxy may decompress gzip while still reporting the compressed Content-Length.
+        Requester.setConnectionProvider(url -> new FakeHttpConnection(url, 200, "hello world") {
+            @Override
+            public int getContentLength() {
+                return 5;
+            }
+        });
+
+        File target = Files.createTempFile("download-decompressed-test", ".yaml").toFile();
+        target.delete();
+        RomanizationDictionary.download("https://example.com/x.dict.yaml", target,
+                "x.dict.yaml", NOOP, 1 << 20);
+
+        assertEquals("hello world", Files.readString(target.toPath()));
+    }
+
+    @Test
+    public void truncatedResponseStillFails() throws Exception {
+        AtomicInteger attempts = new AtomicInteger();
+        Requester.setConnectionProvider(url -> {
+            attempts.incrementAndGet();
+            return new FakeHttpConnection(url, 200, "hi") {
+                @Override
+                public int getContentLength() {
+                    return 20;
+                }
+            };
+        });
+
+        File target = Files.createTempFile("download-truncated-test", ".yaml").toFile();
+        target.delete();
+        assertThrows(IOException.class, () ->
+                RomanizationDictionary.download("https://example.com/x.dict.yaml", target,
+                        "x.dict.yaml", NOOP, 1 << 20));
+        assertEquals(3, attempts.get());
+    }
 }

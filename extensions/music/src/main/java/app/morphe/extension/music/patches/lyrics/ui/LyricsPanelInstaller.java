@@ -144,11 +144,13 @@ public final class LyricsPanelInstaller {
             } else if (affectsPlayerLiveLyricsDisplay(key)) {
                 PlayerLiveLyricsView.onSettingsChanged(false);
             }
-            if (Settings.LYRICS_CUSTOM_FONT.key.equals(key)) {
+            if (Settings.LYRICS_CUSTOM_FONT.key.equals(key)
+                    || Settings.LYRICS_FULLSCREEN_CUSTOM_FONT.key.equals(key)) {
+                final boolean fullscreenSlot = Settings.LYRICS_FULLSCREEN_CUSTOM_FONT.key.equals(key);
                 Context appContext = Utils.getContext();
                 if (appContext != null) {
                     Utils.runOnBackgroundThread(() -> {
-                        if (LyricsFontManager.reloadIfChanged(appContext)) {
+                        if (LyricsFontManager.reloadIfChanged(appContext, fullscreenSlot)) {
                             Utils.runOnMainThread(LyricsPanelInstaller::onCustomFontLoaded);
                         }
                     });
@@ -167,8 +169,14 @@ public final class LyricsPanelInstaller {
                 LyricsManager.getInstance().reloadAfterSettingsChange();
                 return;
             }
+            if (Settings.LYRICS_SPLIT_BACKGROUND.key.equals(key)) {
+                // Keeping brackets needs the split, and they are cut while parsing.
+                LyricsCache.clearMemory();
+                LyricsManager.getInstance().reloadAfterSettingsChange();
+                return;
+            }
             if (isAny(key,
-                    Settings.LYRICS_SOURCE, Settings.LYRICS_SPLIT_BACKGROUND,
+                    Settings.LYRICS_SOURCE,
                     LyricsFilterDefaults.LYRICS_SHOW_INSTRUMENTAL,
                     LyricsFilterDefaults.LYRICS_EMBEDDING_REMOVE_THRESHOLD,
                     LyricsFilterDefaults.LYRICS_EMBEDDING_MARGIN,

@@ -9,6 +9,8 @@ package app.morphe.extension.music.patches.lyrics.storage;
 
 import androidx.annotation.Nullable;
 
+import org.json.JSONObject;
+
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.IOException;
@@ -41,6 +43,7 @@ import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.model.Word;
 import app.morphe.extension.music.patches.lyrics.parsers.LRCParser;
 import app.morphe.extension.music.patches.lyrics.parsers.TTMLParser;
+import app.morphe.extension.music.patches.lyrics.requests.LyricsPlusProvider;
 import app.morphe.extension.music.patches.lyrics.requests.LyricsRequests;
 import app.morphe.extension.music.patches.lyrics.romanizers.ScriptDetector;
 import app.morphe.extension.music.settings.Settings;
@@ -1222,6 +1225,16 @@ public final class LyricsCache {
             Lyrics reread = TTMLParser.ttmlToLyrics(rawFormat, provider, sourceUrl);
             if (reread != null && !reread.isEmpty()) {
                 return withStoredInfo(reread, credits, about);
+            }
+        }
+        if (LyricsPlusProvider.FORMAT_TYPE.equals(formatType) && rawFormat != null && !rawFormat.isEmpty()) {
+            try {
+                Lyrics reread = new LyricsPlusProvider().parseLyricsJson(new JSONObject(rawFormat));
+                if (reread != null && !reread.isEmpty()) {
+                    return withStoredInfo(reread, credits, about);
+                }
+            } catch (Exception ex) {
+                Logger.printDebug(() -> "Could not re-read the cached LyricsPlus JSON", ex);
             }
         }
 

@@ -165,16 +165,32 @@ public final class LyricsBackgroundStyle {
         previewListeners.remove(listener);
     }
 
+    public static void addPhotoLoadedListener(Runnable listener) {
+        addPreviewListener(listener);
+    }
+
+    public static void removePhotoLoadedListener(Runnable listener) {
+        removePreviewListener(listener);
+    }
+
     /** Call when a photo or font the settings previews draw with was loaded, which no setting tells. */
     static void notifyPreviews() {
         for (Runnable listener : previewListeners) {
-            listener.run();
+            try {
+                listener.run();
+            } catch (Exception ex) {
+                Logger.printDebug(() -> "Lyrics preview listener failed", ex);
+            }
         }
     }
 
     public static void notifyStyleChanged() {
         if (styleChangedListener != null) {
-            styleChangedListener.run();
+            try {
+                styleChangedListener.run();
+            } catch (Exception ex) {
+                Logger.printDebug(() -> "Lyrics style listener failed", ex);
+            }
         }
     }
 
@@ -294,7 +310,7 @@ public final class LyricsBackgroundStyle {
                 ? Settings.LYRICS_FULLSCREEN_BG_COLOR : Settings.LYRICS_PANEL_BG_COLOR;
     }
 
-    static boolean hasSavedFullscreenBackground(@Nullable Context context) {
+    public static boolean hasSavedFullscreenBackground(@Nullable Context context) {
         return !Settings.LYRICS_FULLSCREEN_BG_MODE.isSetToDefault()
                 || !Settings.LYRICS_FULLSCREEN_DYNAMIC_BACKGROUND_ANIMATED.isSetToDefault()
                 || !Settings.LYRICS_FULLSCREEN_BG_COLOR_SLOT.isSetToDefault()
@@ -302,7 +318,7 @@ public final class LyricsBackgroundStyle {
                 || hasSavedSurfacePhoto(context, true);
     }
 
-    static boolean hasSavedFullscreenTextColor() {
+    public static boolean hasSavedFullscreenTextColor() {
         return !Settings.LYRICS_FULLSCREEN_TEXT_COLOR_SLOT.isSetToDefault()
                 || !Settings.LYRICS_FULLSCREEN_CUSTOM_TEXT_COLOR.isSetToDefault();
     }
@@ -354,6 +370,14 @@ public final class LyricsBackgroundStyle {
         target.save(encodeMode(mode));
     }
 
+    public static String savedSurfaceModeValue(boolean fullscreen) {
+        return modeSettingFor(fullscreen).get();
+    }
+
+    public static void saveSurfaceModeValue(boolean fullscreen, String value) {
+        modeSettingFor(fullscreen).save(value);
+    }
+
     public static boolean isDynamicBlurEnabled(boolean fullscreen) {
         return !Settings.LYRICS_BG_DEFAULT.equals(modeSettingFor(fullscreen).get());
     }
@@ -362,7 +386,7 @@ public final class LyricsBackgroundStyle {
         return animatedSettingFor(fullscreen).get();
     }
 
-    static int savedSurfaceColorSlot(boolean fullscreen) {
+    public static int savedSurfaceColorSlot(boolean fullscreen) {
         return colorSlotSettingFor(fullscreen).get();
     }
 
@@ -423,9 +447,15 @@ public final class LyricsBackgroundStyle {
     }
 
     public static PreviewBackground resolvePreviewBackground(Context appContext, boolean fullscreen) {
-        BackgroundMode mode = savedSurfaceMode(fullscreen);
-        boolean dynamicBlur = isDynamicBlurEnabled(fullscreen);
-        boolean animateBlur = isDynamicBlurAnimated(fullscreen);
+        return resolvePreviewBackground(appContext, fullscreen, null, null);
+    }
+
+    public static PreviewBackground resolvePreviewBackground(Context appContext, boolean fullscreen,
+            @Nullable String modeOverride, @Nullable Boolean animateOverride) {
+        BackgroundMode mode = modeOverride != null ? parseMode(modeOverride) : savedSurfaceMode(fullscreen);
+        boolean dynamicBlur = modeOverride != null
+                ? !Settings.LYRICS_BG_DEFAULT.equals(modeOverride) : isDynamicBlurEnabled(fullscreen);
+        boolean animateBlur = animateOverride != null ? animateOverride : isDynamicBlurAnimated(fullscreen);
         // Animated artwork previews as the dynamic background, which it falls back to.
         boolean useDynamic = mode == BackgroundMode.ANIMATED_ARTWORK
                 || (dynamicBlur && (mode == BackgroundMode.BLUR_MESH
@@ -459,7 +489,7 @@ public final class LyricsBackgroundStyle {
         return artwork == null || artwork.isRecycled();
     }
 
-    static int albumBackgroundColor() {
+    public static int albumBackgroundColor() {
         return LyricsPaletteCache.albumPalette().backgroundColor();
     }
 
@@ -482,7 +512,7 @@ public final class LyricsBackgroundStyle {
         }
     }
 
-    private static Drawable createPanelPreviewDrawable(
+    public static Drawable createPanelPreviewDrawable(
             BackgroundMode mode,
             boolean dynamicBlur,
             int solidColorArgb,
@@ -594,8 +624,16 @@ public final class LyricsBackgroundStyle {
     }
 
     @Nullable
-    static Bitmap getCachedSurfacePhoto(@Nullable Context context, boolean fullscreen) {
-        return getCachedPhoto(context, useSeparateBg(fullscreen) ? FULLSCREEN_PHOTO : PANEL_PHOTO);
+    public static Bitmap getCachedSurfacePhoto(@Nullable Context context, boolean fullscreen) {
+        return getCachedSurfacePhoto(context, fullscreen, true);
+    }
+
+    @Nullable
+    public static Bitmap getCachedSurfacePhoto(
+            @Nullable Context context, boolean fullscreen, boolean followSeparateSetting) {
+        PhotoStore store = fullscreen && (!followSeparateSetting || Settings.LYRICS_PANEL_BG_SEPARATE.get())
+                ? FULLSCREEN_PHOTO : PANEL_PHOTO;
+        return getCachedPhoto(context, store);
     }
 
     @Nullable
@@ -764,6 +802,67 @@ public final class LyricsBackgroundStyle {
     }
 
     /** Center-crops a bitmap to the view bounds with a dark readability scrim. */
+    public static void saveDynamicBlurEnabled(boolean fullscreen, boolean enabled) {
+        saveSurfaceMode(fullscreen, enabled ? BackgroundMode.BLUR_MESH : BackgroundMode.ALBUM_COVER);
+    }
+
+    public static void saveDynamicBlurAnimated(boolean fullscreen, boolean animated) {
+        animatedSettingFor(fullscreen).save(animated);
+    }
+
+    public static void saveSurfaceColor(boolean fullscreen, int argb) {
+        StringSetting target = fullscreen
+                ? Settings.LYRICS_FULLSCREEN_BG_COLOR : Settings.LYRICS_PANEL_BG_COLOR;
+        target.save("#" + Integer.toHexString(argb));
+    }
+
+    public static void saveSurfaceColorSlot(boolean fullscreen, int slot) {
+        colorSlotSettingFor(fullscreen).save(slot);
+    }
+
+    public static int savedSurfaceColor(boolean fullscreen, int fallback) {
+        return parseColor(colorSettingFor(fullscreen).get(), fallback);
+    }
+
+    public static int solidPresetCount() {
+        return LyricsShareCardRenderer.SOLID_PRESET_COLORS.length;
+    }
+
+    public static int solidPresetColor(int slot) {
+        return LyricsShareCardRenderer.solidPresetColor(slot);
+    }
+
+    public static void resetPanelBackground(@Nullable Context context) {
+        Settings.LYRICS_PANEL_BG_SEPARATE.resetToDefault();
+        Settings.LYRICS_DYNAMIC_BACKGROUND_ANIMATED.resetToDefault();
+        Settings.LYRICS_PANEL_BG_MODE.resetToDefault();
+        Settings.LYRICS_PANEL_BG_COLOR.resetToDefault();
+        Settings.LYRICS_PANEL_BG_COLOR_SLOT.resetToDefault();
+        Settings.LYRICS_FULLSCREEN_DYNAMIC_BACKGROUND_ANIMATED.resetToDefault();
+        Settings.LYRICS_FULLSCREEN_BG_MODE.resetToDefault();
+        Settings.LYRICS_FULLSCREEN_BG_COLOR.resetToDefault();
+        Settings.LYRICS_FULLSCREEN_BG_COLOR_SLOT.resetToDefault();
+        clearPhoto(context, PANEL_PHOTO);
+        clearPhoto(context, FULLSCREEN_PHOTO);
+        notifyStyleChanged();
+    }
+
+    public static void resetPanelTextColor() {
+        Settings.LYRICS_TEXT_COLOR_SEPARATE.resetToDefault();
+        Settings.LYRICS_TEXT_COLOR_SLOT.resetToDefault();
+        Settings.LYRICS_FULLSCREEN_TEXT_COLOR.resetToDefault();
+        Settings.LYRICS_FULLSCREEN_TEXT_COLOR_SLOT.resetToDefault();
+        Settings.LYRICS_FULLSCREEN_CUSTOM_TEXT_COLOR.resetToDefault();
+        notifyStyleChanged();
+    }
+
+    public static boolean hasSavedSurfacePhoto(
+            @Nullable Context context, boolean fullscreen, boolean followSeparateSetting) {
+        PhotoStore store = fullscreen && (!followSeparateSetting || Settings.LYRICS_PANEL_BG_SEPARATE.get())
+                ? FULLSCREEN_PHOTO : PANEL_PHOTO;
+        return hasSavedPhoto(context, store);
+    }
+
     private static final class CenterCropDrawable extends Drawable {
         private final Bitmap bitmap;
         private final boolean withScrim;

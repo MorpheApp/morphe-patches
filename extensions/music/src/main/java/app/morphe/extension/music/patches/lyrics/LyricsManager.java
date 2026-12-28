@@ -1307,7 +1307,7 @@ public final class LyricsManager {
      * their brackets if they were not kept at the time. The lyric the provider sent still has them.
      */
     private Lyrics withOriginalBrackets(Lyrics remembered, TrackInfo track) {
-        if (!Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.get()) {
+        if (!Settings.preserveBackgroundBrackets()) {
             return remembered;
         }
         Lyrics original = LyricsCache.get(track, LyricsMatch.cacheSourceFor(remembered), preferenceVideoId);
@@ -2709,7 +2709,7 @@ public final class LyricsManager {
      */
     private Lyrics prepareForDisplay(Lyrics lyrics) {
         final boolean splitBackground = Settings.LYRICS_SPLIT_BACKGROUND.get();
-        final boolean preserveBrackets = splitBackground && Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.get();
+        final boolean preserveBrackets = Settings.preserveBackgroundBrackets();
         String cacheKey = null;
         if (lyrics != null && lyrics != Lyrics.NOT_FOUND && !lyrics.isEmpty()) {
             // Split, bracket preservation, and section labels change the output, so all belong in the cache key.

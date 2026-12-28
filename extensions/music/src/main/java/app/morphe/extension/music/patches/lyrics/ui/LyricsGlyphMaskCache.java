@@ -43,11 +43,7 @@ final class LyricsGlyphMaskCache {
     static long PREWARM_BUDGET_NS = 1_500_000L;
 
     static void onTuningChanged() {
-        LyricsTuningConfig.Glow g = LyricsTuningConfig.get().glow();
-        MASK_RASTER_SCALE = g.maskRasterScale();
-        GLOW_RASTER_SCALE = g.glowRasterScale();
-        MAX_MASK_SIDE_PX = (int) g.maxMaskSidePx();
-        PREWARM_BUDGET_NS = g.prewarmBudgetNs();
+        // Raster scale and prewarm budget are internal performance limits, not tuning parameters.
     }
     private static final PorterDuffXfermode SCREEN_MODE = new PorterDuffXfermode(PorterDuff.Mode.SCREEN);
 

@@ -30,6 +30,7 @@ import app.morphe.extension.music.patches.lyrics.model.LyricsMerge;
 import app.morphe.extension.music.patches.lyrics.model.Word;
 import app.morphe.extension.music.patches.lyrics.parsers.LRCParser;
 import app.morphe.extension.music.patches.lyrics.parsers.TTMLParser;
+import app.morphe.extension.music.patches.lyrics.requests.LyricsPlusProvider;
 import app.morphe.extension.music.patches.lyrics.storage.LyricsCache.BucketStats;
 import app.morphe.extension.music.patches.lyrics.storage.LyricsCache.Header;
 import app.morphe.extension.shared.Logger;
@@ -139,6 +140,17 @@ public final class DownloadedLyricsStore {
                         header.sourceUrl());
                 if (reread != null && !reread.isEmpty()) {
                     return attachSidecars(file, reread, header.credits(), header.about());
+                }
+            }
+            if (LyricsPlusProvider.FORMAT_TYPE.equals(header.formatType())
+                    && rawFormat != null && !rawFormat.isEmpty()) {
+                try {
+                    Lyrics reread = new LyricsPlusProvider().parseLyricsJson(new JSONObject(rawFormat));
+                    if (reread != null && !reread.isEmpty()) {
+                        return attachSidecars(file, reread, header.credits(), header.about());
+                    }
+                } catch (Exception ex) {
+                    Logger.printDebug(() -> "Could not re-read the downloaded LyricsPlus JSON", ex);
                 }
             }
 

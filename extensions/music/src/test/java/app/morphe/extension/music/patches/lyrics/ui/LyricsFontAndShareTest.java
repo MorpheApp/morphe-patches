@@ -136,6 +136,33 @@ public class LyricsFontAndShareTest {
     }
 
     @Test
+    public void fullscreenFontFollowsPanelUntilSeparatedAndSet() {
+        boolean prevSeparate =
+                app.morphe.extension.music.settings.Settings.LYRICS_TEXT_COLOR_SEPARATE.get();
+        String prevPanel = app.morphe.extension.music.settings.Settings.LYRICS_CUSTOM_FONT.get();
+        String prevFullscreen =
+                app.morphe.extension.music.settings.Settings.LYRICS_FULLSCREEN_CUSTOM_FONT.get();
+        try {
+            app.morphe.extension.music.settings.Settings.LYRICS_CUSTOM_FONT.save("panel.ttf|Panel Font");
+            app.morphe.extension.music.settings.Settings.LYRICS_FULLSCREEN_CUSTOM_FONT.save("");
+            app.morphe.extension.music.settings.Settings.LYRICS_TEXT_COLOR_SEPARATE.save(false);
+            assertEquals("Panel Font", LyricsFontManager.activeFontSummaryName(true));
+            app.morphe.extension.music.settings.Settings.LYRICS_TEXT_COLOR_SEPARATE.save(true);
+            assertEquals("Panel Font", LyricsFontManager.activeFontSummaryName(true));
+            app.morphe.extension.music.settings.Settings.LYRICS_FULLSCREEN_CUSTOM_FONT.save(
+                    "fullscreen.ttf|Fullscreen Font");
+            assertEquals("Fullscreen Font", LyricsFontManager.activeFontSummaryName(true));
+            assertEquals("Panel Font", LyricsFontManager.activeFontSummaryName(false));
+            app.morphe.extension.music.settings.Settings.LYRICS_TEXT_COLOR_SEPARATE.save(false);
+            assertEquals("Panel Font", LyricsFontManager.activeFontSummaryName(true));
+        } finally {
+            app.morphe.extension.music.settings.Settings.LYRICS_TEXT_COLOR_SEPARATE.save(prevSeparate);
+            app.morphe.extension.music.settings.Settings.LYRICS_CUSTOM_FONT.save(prevPanel);
+            app.morphe.extension.music.settings.Settings.LYRICS_FULLSCREEN_CUSTOM_FONT.save(prevFullscreen);
+        }
+    }
+
+    @Test
     public void parsesStaticTrueTypeBoldFontMetadata() {
         byte[] sfProBold = buildSyntheticSfnt(0x00010000, 700, "SF Pro Bold", false);
         LyricsFontManager.FontMetadata meta = LyricsFontManager.parseFontMetadata(sfProBold);

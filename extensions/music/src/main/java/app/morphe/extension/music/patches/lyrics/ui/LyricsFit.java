@@ -17,15 +17,23 @@ import androidx.annotation.Nullable;
 
 import java.util.Objects;
 
+import app.morphe.extension.music.patches.lyrics.derive.LyricsTuningConfig;
 import app.morphe.extension.shared.Utils;
 
 final class LyricsFit {
-    private static final int ORPHAN_MAX_CHARS = 2;
     private static final int FIT_MAX_STEPS = 10;
     private static final float FIT_LETTER_SPACING_STEP_EM = 0.005f;
-    private static final float FIT_MIN_LETTER_SPACING_EM = -0.05f;
     private static final float FIT_SCALE_X_STEP = 0.015f;
-    private static final float FIT_MIN_SCALE_X = 0.85f;
+    private static int ORPHAN_MAX_CHARS = 2;
+    private static float FIT_MIN_LETTER_SPACING_EM = -0.05f;
+    private static float FIT_MIN_SCALE_X = 0.85f;
+
+    static void onTuningChanged() {
+        LyricsTuningConfig.Layout l = LyricsTuningConfig.get().layout();
+        ORPHAN_MAX_CHARS = l.orphanMaxChars();
+        FIT_MIN_LETTER_SPACING_EM = l.fitMinLetterSpacingEm();
+        FIT_MIN_SCALE_X = l.fitMinScaleX();
+    }
 
     private static boolean hasOrphanTail(Layout layout, CharSequence text) {
         final int length = text.length();

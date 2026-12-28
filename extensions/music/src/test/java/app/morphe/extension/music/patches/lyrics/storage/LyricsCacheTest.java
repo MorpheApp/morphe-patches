@@ -14,6 +14,8 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -35,6 +37,8 @@ import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.LyricsPreference;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.model.Word;
+import app.morphe.extension.music.patches.lyrics.requests.LyricsPlusProvider;
+import app.morphe.extension.music.settings.Settings;
 
 @SuppressWarnings("unused")
 public class LyricsCacheTest {
@@ -63,6 +67,41 @@ public class LyricsCacheTest {
         assertNotNull(result);
         assertEquals(1, result.lines().size());
         assertEquals("hello world", result.lines().get(0).text());
+    }
+
+    @Test
+    public void lyricsPlusJsonCacheReparseKeepsBracketsWithCurrentSetting() throws Exception {
+        boolean prevSplit = Settings.LYRICS_SPLIT_BACKGROUND.get();
+        boolean prevPreserve = Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.get();
+        try {
+            Settings.LYRICS_SPLIT_BACKGROUND.save(true);
+            Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.save(false);
+            JSONArray syllabus = new JSONArray();
+            for (String text : List.of("(", "oh", "yeah ", ")")) {
+                syllabus.put(new JSONObject()
+                        .put("time", 1000 + syllabus.length() * 200)
+                        .put("duration", 200)
+                        .put("text", text)
+                        .put("isBackground", true));
+            }
+            Lyrics parsed = new LyricsPlusProvider().parseLyricsJson(new JSONObject()
+                    .put("lyrics", new JSONArray().put(new JSONObject()
+                            .put("time", 1000)
+                            .put("duration", 800)
+                            .put("syllabus", syllabus))));
+            assertNotNull(parsed);
+            assertEquals("oh yeah", parsed.lines().get(0).text());
+            String source = LyricsMatch.cacheSourceFor(parsed);
+            LyricsCache.put(track, source, parsed, null);
+            Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.save(true);
+            LyricsCache.clearMemory();
+            Lyrics result = LyricsCache.get(track, source, null);
+            assertNotNull(result);
+            assertEquals("(oh yeah)", result.lines().get(0).text());
+        } finally {
+            Settings.LYRICS_SPLIT_BACKGROUND.save(prevSplit);
+            Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.save(prevPreserve);
+        }
     }
 
     @Test

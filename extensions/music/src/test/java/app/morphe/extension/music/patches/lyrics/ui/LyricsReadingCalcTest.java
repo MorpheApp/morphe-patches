@@ -815,6 +815,49 @@ public class LyricsReadingCalcTest {
     }
 
     @Test
+    public void bracketSyllablesWithReadingsDoNotDoubleTheBrackets() {
+        List<Word> timed = List.of(
+                new Word(0, 300, "(", "(", false),
+                new Word(300, 600, "ムリ", "muri", true),
+                new Word(600, 900, "ムリ", "muri", true),
+                new Word(900, 1200, ")", ")", false));
+        LyricsLine vocal = new LyricsLine(0, 1200, Word.join(timed), timed, null, false, true, null);
+        LyricsLine romanized = new LyricsLine(0, "muri muri");
+        Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.save(true);
+        try {
+            List<WordTiming> timings = LyricsWordTimingCalc.computeWordTimings(List.of(vocal), 0, true);
+            String drawnText = LyricsTextUtils.displayLineText(vocal);
+            List<WordTiming> syllables = LyricsReadingCalc.buildSyllableRomanizedTimings(
+                    vocal, 0, List.of(romanized), false, timings, drawnText, false);
+            assertNotNull(syllables);
+            assertNull(syllables.get(0).romaji());
+            assertNull(syllables.get(syllables.size() - 1).romaji());
+            assertEquals("(muri muri)", joinedRomaji(syllables));
+        } finally {
+            Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.save(false);
+        }
+    }
+
+    @Test
+    public void displayTextStripsBracketsWhenSplitIsOffDespitePreserve() {
+        LyricsLine vocal = backgroundVocal(false, "(", "ムリ", ")");
+        boolean prevSplit = Settings.LYRICS_SPLIT_BACKGROUND.get();
+        boolean prevPreserve = Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.get();
+        try {
+            Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.save(true);
+            Settings.LYRICS_SPLIT_BACKGROUND.save(false);
+            assertTrue(LyricsTextUtils.losesBrackets(vocal));
+            assertEquals("ムリ", LyricsTextUtils.displayLineText(vocal));
+            Settings.LYRICS_SPLIT_BACKGROUND.save(true);
+            assertFalse(LyricsTextUtils.losesBrackets(vocal));
+            assertEquals("(ムリ)", LyricsTextUtils.displayLineText(vocal));
+        } finally {
+            Settings.LYRICS_SPLIT_BACKGROUND.save(prevSplit);
+            Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.save(prevPreserve);
+        }
+    }
+
+    @Test
     public void readingsHaveNoBracketsIfTheVocalIsNotInOnePair() {
         assertBracketsOnlySurroundReadings(
                 backgroundVocal(true, "(사랑", "해"), "sarang hae", "", "");

@@ -203,7 +203,7 @@ public class LyricsMatchTest {
         Lyrics lyrics = lyricsWithRaw("Apple", raw,
                 LyricsFixtures.line(0, "Hello"),
                 LyricsFixtures.line(10_000, "World"));
-        String expected = "Apple|" + raw.hashCode();
+        String expected = "Apple|" + (31 * raw.hashCode() + "HelloWorld".hashCode());
         assertEquals(expected, LyricsMatch.fingerprint(lyrics));
     }
 
@@ -237,6 +237,36 @@ public class LyricsMatchTest {
         Lyrics withRaw2 = lyricsWithRaw("Apple", "raw-text-two",
                 LyricsFixtures.line(0, "Same"));
         assertNotEquals(LyricsMatch.fingerprint(withRaw1), LyricsMatch.fingerprint(withRaw2));
+    }
+
+    @Test
+    public void preserveBackgroundBracketsNeedsBothSwitches() {
+        boolean prevSplit = Settings.LYRICS_SPLIT_BACKGROUND.get();
+        boolean prevPreserve = Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.get();
+        try {
+            Settings.LYRICS_SPLIT_BACKGROUND.save(true);
+            Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.save(true);
+            assertTrue(Settings.preserveBackgroundBrackets());
+            Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.save(false);
+            assertFalse(Settings.preserveBackgroundBrackets());
+            Settings.LYRICS_SPLIT_BACKGROUND.save(false);
+            Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.save(true);
+            assertFalse(Settings.preserveBackgroundBrackets());
+            Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.save(false);
+            assertFalse(Settings.preserveBackgroundBrackets());
+        } finally {
+            Settings.LYRICS_SPLIT_BACKGROUND.save(prevSplit);
+            Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.save(prevPreserve);
+        }
+    }
+
+    @Test
+    public void fingerprint_tagRawFormatStillDistinguishesLyrics() {
+        Lyrics one = lyricsWithRaw("LyricsPlus", "syllable",
+                LyricsFixtures.line(0, "first song"));
+        Lyrics two = lyricsWithRaw("LyricsPlus", "syllable",
+                LyricsFixtures.line(0, "second song"));
+        assertNotEquals(LyricsMatch.fingerprint(one), LyricsMatch.fingerprint(two));
     }
 
     // ---- isVideoIdMatchedLyrics ----

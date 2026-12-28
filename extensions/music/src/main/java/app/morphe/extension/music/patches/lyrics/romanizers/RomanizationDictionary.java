@@ -146,6 +146,7 @@ public final class RomanizationDictionary {
             int lastPercent = -1;
 
             // A compressed response reports no length, so the file is named before the wait starts.
+            // A proxy may decompress gzip while keeping Content-Length; extra bytes mean complete, not truncated.
             if (expected <= 0) listener.onDownload(reportedName, 0);
 
             try (InputStream in = new BufferedInputStream(connection.getInputStream(),
@@ -161,7 +162,7 @@ public final class RomanizationDictionary {
                     }
                     out.write(buffer, 0, read);
                     if (expected > 0) {
-                        int percent = (int) (written * 100 / expected);
+                        int percent = (int) Math.min(100, written * 100 / expected);
                         if (percent - lastPercent >= PROGRESS_STEP_PERCENT || percent >= 100) {
                             lastPercent = percent;
                             listener.onDownload(reportedName, percent);
@@ -171,8 +172,9 @@ public final class RomanizationDictionary {
                 out.flush();
             }
 
-            if (expected > 0 && !compressed && written != expected) {
-                throw new IOException("download of " + reportedName + " was cut short");
+            if (expected > 0 && !compressed && written < expected) {
+                throw new IOException("download of " + reportedName + " was cut short: "
+                        + written + " of " + expected + " bytes");
             }
             if (target.exists() && !target.delete()) {
                 throw new IOException("could not replace an earlier " + reportedName);

@@ -39,8 +39,11 @@ import app.morphe.extension.shared.utils.DocumentPicker;
 public class LyricsCustomFontPreference extends Preference {
 
     public static final int PICK_FONT_REQUEST_CODE = 0xC025;
+    public static final int PICK_FULLSCREEN_FONT_REQUEST_CODE = 0xC028;
 
     private static final AtomicBoolean IMPORT_IN_FLIGHT = new AtomicBoolean(false);
+    @Nullable
+    private static volatile Runnable pendingOnChanged;
     private static WeakReference<LyricsCustomFontPreference> shownPreference = new WeakReference<>(null);
     private boolean dialogOpen;
 
@@ -70,43 +73,89 @@ public class LyricsCustomFontPreference extends Preference {
         if (dialogOpen || !ActivityUtils.canShowDialog(context)) {
             return;
         }
-        boolean hasActiveFont = !LyricsFontManager.activeFontSummaryName().isEmpty();
         dialogOpen = true;
+        showFontDialog(context, false, this::updateSummary, () -> dialogOpen = false);
+    }
+
+    /** Shows the font dialog for one surface slot; picking or resetting applies at once. */
+    public static void showFontDialog(Context context, boolean fullscreenSlot,
+                                      @Nullable Runnable onChanged, @Nullable Runnable onDismiss) {
+        if (!ActivityUtils.canShowDialog(context)) {
+            if (onDismiss != null) {
+                onDismiss.run();
+            }
+            return;
+        }
+        boolean hasActiveFont = !LyricsFontManager.activeFontSummaryName(fullscreenSlot).isEmpty();
         Context appContext = context.getApplicationContext();
         CustomDialog customDialog = new CustomDialog.Builder(context)
                 .setTitle(str("morphe_music_lyrics_custom_font_title"))
                 .setMessage(str("morphe_music_lyrics_custom_font_dialog_message"))
-                .setOkButton(str("morphe_music_lyrics_custom_font_choose"), this::openPicker)
+                .setOkButton(str("morphe_music_lyrics_custom_font_choose"), () -> {
+                    pendingOnChanged = onChanged;
+                    DocumentPicker.open(fullscreenSlot
+                                    ? PICK_FULLSCREEN_FONT_REQUEST_CODE : PICK_FONT_REQUEST_CODE,
+                            DocumentPicker.MIME_TYPE_ANY);
+                })
                 .setCancelButton()
                 .setNeutralButton(hasActiveFont ? str("morphe_music_lyrics_custom_font_reset") : null,
                         hasActiveFont ? () -> Utils.runOnBackgroundThread(() -> {
-                            LyricsFontManager.clearCustomFont(appContext);
+                            LyricsFontManager.clearCustomFont(appContext, fullscreenSlot);
                             Utils.runOnMainThread(() -> {
-                                updateSummary();
+                                if (onChanged != null) {
+                                    onChanged.run();
+                                }
                                 LyricsPanelInstaller.onCustomFontLoaded();
                                 Utils.showToastShort(str("morphe_music_lyrics_custom_font_cleared"));
                             });
                         }) : null)
                 .build();
-        customDialog.getDialog().setOnDismissListener(d -> dialogOpen = false);
+        customDialog.getDialog().setOnDismissListener(d -> {
+            if (onDismiss != null) {
+                onDismiss.run();
+            }
+        });
         try {
             customDialog.show();
         } catch (WindowManager.BadTokenException ex) {
-            dialogOpen = false;
+            if (onDismiss != null) {
+                onDismiss.run();
+            }
             Logger.printDebug(() -> "Could not show custom font dialog", ex);
-        } catch (RuntimeException ex) {
-            dialogOpen = false;
-            throw ex;
         }
     }
 
-    private void openPicker() {
-        // The SFNT header of the file is checked on import.
-        DocumentPicker.open(PICK_FONT_REQUEST_CODE, DocumentPicker.MIME_TYPE_ANY);
+    /** Opens the file picker directly, without a confirmation dialog, for one surface slot. */
+    public static void startFontPick(boolean fullscreenSlot, @Nullable Runnable onChanged) {
+        pendingOnChanged = onChanged;
+        DocumentPicker.open(fullscreenSlot
+                        ? PICK_FULLSCREEN_FONT_REQUEST_CODE : PICK_FONT_REQUEST_CODE,
+                DocumentPicker.MIME_TYPE_ANY);
+    }
+
+    /** Resets the font of one surface slot at once, then runs {@code onChanged} on the main thread. */
+    public static void resetFont(Context appContext, boolean fullscreenSlot,
+                                 @Nullable Runnable onChanged) {
+        Utils.runOnBackgroundThread(() -> {
+            LyricsFontManager.clearCustomFont(appContext, fullscreenSlot);
+            Utils.runOnMainThread(() -> {
+                if (onChanged != null) {
+                    onChanged.run();
+                }
+                LyricsPanelInstaller.onCustomFontLoaded();
+                Utils.showToastShort(str("morphe_music_lyrics_custom_font_cleared"));
+            });
+        });
     }
 
     /** Handles the result of {@link DocumentPicker} from {@link MusicPreferenceFragment}. */
     public static void handleActivityResult(@Nullable Context context, int resultCode, @Nullable Intent data) {
+        handleActivityResult(context, PICK_FONT_REQUEST_CODE, resultCode, data);
+    }
+
+    public static void handleActivityResult(@Nullable Context context, int requestCode,
+                                            int resultCode, @Nullable Intent data) {
+        final boolean fullscreenSlot = requestCode == PICK_FULLSCREEN_FONT_REQUEST_CODE;
         try {
             Uri uri = DocumentPicker.getPickedFile(resultCode, data);
             if (context == null || uri == null) {
@@ -119,15 +168,24 @@ public class LyricsCustomFontPreference extends Preference {
             Utils.runOnBackgroundThread(() -> {
                 try {
                     String fileName = DocumentPicker.getFileName(appContext, uri);
-                    FontImportResult result = LyricsFontManager.importFontFile(appContext, uri, fileName);
+                    FontImportResult result = LyricsFontManager.importFontFile(
+                            appContext, uri, fileName, fullscreenSlot);
                     Utils.runOnMainThread(() -> {
                         if (!result.success()) {
+                            pendingOnChanged = null;
                             Utils.showToastLong(str("morphe_music_lyrics_custom_font_invalid"));
                             return;
                         }
-                        LyricsCustomFontPreference pref = shownPreference.get();
-                        if (pref != null) {
-                            pref.updateSummary();
+                        if (!fullscreenSlot) {
+                            LyricsCustomFontPreference pref = shownPreference.get();
+                            if (pref != null) {
+                                pref.updateSummary();
+                            }
+                        }
+                        Runnable changed = pendingOnChanged;
+                        pendingOnChanged = null;
+                        if (changed != null) {
+                            changed.run();
                         }
                         LyricsPanelInstaller.onCustomFontLoaded();
                         Utils.showToastShort(str("morphe_music_lyrics_custom_font_applied", result.displayLabel()));

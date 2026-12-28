@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
 
+import app.morphe.extension.music.patches.lyrics.derive.LyricsTuningConfig;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.LyricsRetiming;
 import app.morphe.extension.music.patches.lyrics.model.Word;
@@ -86,7 +87,7 @@ final class LyricsActiveLines {
         if (retimed.isEmpty()) {
             return Collections.emptySet();
         }
-        final long scanTime = currentTimeMs + LyricsRetiming.HIGHLIGHT_LOOK_AHEAD_MS;
+        final long scanTime = currentTimeMs + LyricsTuningConfig.get().scroll().highlightLookAheadMs();
         // End a line at the real time: look-ahead would cut ~190ms off an overlapping line's last word.
         List<Integer> scanned = new ArrayList<>(LyricsRetiming.findActiveRetimedLineIndices(
                 retimed, ctx.retimedAdjustedEndMax(), currentTimeMs, 0L));
@@ -257,7 +258,7 @@ final class LyricsActiveLines {
             return false;
         }
         // Keep trailing secondary vocals open only when main words finished before lastLead entered look-ahead.
-        final long nextEnterMs = retimed.get(lastLead).startMs() - LyricsRetiming.HIGHLIGHT_LOOK_AHEAD_MS;
+        final long nextEnterMs = retimed.get(lastLead).startMs() - LyricsTuningConfig.get().scroll().highlightLookAheadMs();
         if (words.get(words.size() - 1).endMs() > nextEnterMs) {
             return false;
         }
@@ -280,7 +281,7 @@ final class LyricsActiveLines {
             return false;
         }
         // Without word timings, drop prevLead once look-ahead pre-lights lastLead.
-        return currentTimeMs >= retimed.get(lastLead).startMs() - LyricsRetiming.HIGHLIGHT_LOOK_AHEAD_MS;
+        return currentTimeMs >= retimed.get(lastLead).startMs() - LyricsTuningConfig.get().scroll().highlightLookAheadMs();
     }
 
     static int computePrimaryActiveIndex(Set<Integer> activeSet, long currentTimeMs,

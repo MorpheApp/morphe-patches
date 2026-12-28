@@ -457,8 +457,8 @@ final class LyricsShareDialog {
             if (tab == null) {
                 continue;
             }
-            tab.setMinHeight(Dim.dp(48));
-            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, Dim.dp(48), 1.0f);
+            tab.setMinHeight(Dim.dp(36));
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, Dim.dp(36), 1.0f);
             if (!first) {
                 params.setMarginStart(Dim.dp(8));
             }
@@ -705,7 +705,7 @@ final class LyricsShareDialog {
 
     private Button addOptionChip(LinearLayout optionsRow, String label, String iconName, boolean active) {
         Button chip = CustomDialog.createButton(context, label, null);
-        chip.setMinHeight(Dim.dp(48));
+        chip.setMinHeight(Dim.dp(36));
         chip.setContentDescription(label);
         styleOptionChip(chip, active, iconName);
         optionsRow.addView(chip, iconOptionLayoutParams(optionsRow.getChildCount() > 0));
@@ -772,8 +772,8 @@ final class LyricsShareDialog {
         Button share = CustomDialog.createButton(context,
                 str("morphe_music_lyrics_share_card_cta"), this::onShareClicked);
         styleOptionChip(share, true, ICON_SHARE);
-        copy.setMinHeight(Dim.dp(48));
-        share.setMinHeight(Dim.dp(48));
+        copy.setMinHeight(Dim.dp(36));
+        share.setMinHeight(Dim.dp(36));
         SheetButtons.addRow(sheet, 0, copy, share);
         this.copyBtn = copy;
         this.shareBtn = share;
@@ -1689,7 +1689,7 @@ final class LyricsShareDialog {
                 onChanged.run();
                 colorDialog.dismiss();
             });
-            presetRow.addView(target, new LinearLayout.LayoutParams(Dim.dp(48), Dim.dp(48)));
+            presetRow.addView(target, new LinearLayout.LayoutParams(Dim.dp(36), Dim.dp(36)));
         }
 
         container.addView(pickerView, new LinearLayout.LayoutParams(
@@ -1705,7 +1705,7 @@ final class LyricsShareDialog {
 
     private static LinearLayout.LayoutParams iconOptionLayoutParams(boolean leftSpace) {
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT, Dim.dp(48));
+                    LinearLayout.LayoutParams.WRAP_CONTENT, Dim.dp(36));
         if (leftSpace) params.leftMargin = Dim.dp8;
         return params;
     }

@@ -20,6 +20,7 @@ import java.util.List;
 
 import app.morphe.extension.music.patches.lyrics.LyricsTestEnv;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
+import app.morphe.extension.music.settings.Settings;
 
 public class TTMLParserTest {
 
@@ -566,5 +567,81 @@ public class TTMLParserTest {
         assertNotNull(lyrics);
         assertEquals("夢を", lyrics.lines().get(1).text());
         assertEquals("ゆ め", lyrics.lines().get(1).words().get(0).ruby());
+    }
+
+    @Test
+    public void backgroundBracketsNeedTheSplitSwitch() {
+        String ttml = "<tt xmlns=\"http://www.w3.org/ns/ttml\""
+                + " xmlns:ttm=\"http://www.w3.org/ns/ttml#metadata\""
+                + " xmlns:tts=\"http://www.w3.org/ns/ttml#styling\""
+                + " xmlns:itunes=\"http://music.apple.com/lyric-ttml-internal\""
+                + " itunes:timing=\"Word\" xml:lang=\"ja\">"
+                + "<body><div><p begin=\"00:01.000\" end=\"00:04.000\">"
+                + "<span begin=\"00:01.000\" end=\"00:02.000\">そら</span>"
+                + "<span ttm:role=\"x-bg\" begin=\"00:02.000\" end=\"00:03.000\">(oh yeah)</span>"
+                + "</p></div></body></tt>";
+        boolean prevSplit = Settings.LYRICS_SPLIT_BACKGROUND.get();
+        boolean prevPreserve = Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.get();
+        try {
+            Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.save(true);
+            Settings.LYRICS_SPLIT_BACKGROUND.save(false);
+            Lyrics stripped = TTMLParser.ttmlToLyrics(ttml, "TestProvider", null);
+            assertNotNull(stripped);
+            assertEquals("oh yeah", stripped.lines().get(1).text());
+            Settings.LYRICS_SPLIT_BACKGROUND.save(true);
+            Lyrics kept = TTMLParser.ttmlToLyrics(ttml, "TestProvider", null);
+            assertNotNull(kept);
+            assertEquals("(oh yeah)", kept.lines().get(1).text());
+        } finally {
+            Settings.LYRICS_SPLIT_BACKGROUND.save(prevSplit);
+            Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.save(prevPreserve);
+        }
+    }
+
+    @Test
+    public void rubyPiecesShareTheTimedWordSpanInOrder() {
+        String ttml = "<tt xmlns=\"http://www.w3.org/ns/ttml\""
+                + " xmlns:ttm=\"http://www.w3.org/ns/ttml#metadata\""
+                + " xmlns:tts=\"http://www.w3.org/ns/ttml#styling\">"
+                + "<body><div><p begin=\"00:01.000\" end=\"00:04.000\">"
+                + "<span begin=\"00:01.000\" end=\"00:02.000\">そら</span>"
+                + "<span ttm:role=\"x-bg\"><span begin=\"00:02.300\" end=\"00:03.000\">"
+                + "<span tts:ruby=\"container\"><span tts:ruby=\"base\">明日</span>"
+                + "<span tts:ruby=\"textContainer\"><span tts:ruby=\"text\">あした</span></span></span>"
+                + "の</span></span></p></div></body></tt>";
+        Lyrics lyrics = TTMLParser.ttmlToLyrics(ttml, "TestProvider", null);
+        assertNotNull(lyrics);
+        assertEquals("明日の", lyrics.lines().get(1).text());
+        var words = lyrics.lines().get(1).words();
+        assertEquals(2, words.size());
+        assertEquals("明日", words.get(0).text());
+        assertEquals(2300, words.get(0).startMs());
+        assertTrue(words.get(0).endMs() > words.get(0).startMs());
+        assertTrue(words.get(0).endMs() < 3000);
+        assertEquals("の", words.get(1).text());
+        assertEquals(words.get(0).endMs(), words.get(1).startMs());
+        assertEquals(3000, words.get(1).endMs());
+    }
+
+    @Test
+    public void plainNestedSpanInsideTimedBackgroundWordStaysInBackground() {
+        String ttml = "<tt xmlns=\"http://www.w3.org/ns/ttml\""
+                + " xmlns:ttm=\"http://www.w3.org/ns/ttml#metadata\""
+                + " xmlns:tts=\"http://www.w3.org/ns/ttml#styling\">"
+                + "<body><div><p begin=\"00:01.000\" end=\"00:04.000\">"
+                + "<span begin=\"00:01.000\" end=\"00:02.000\">そら</span>"
+                + "<span ttm:role=\"x-bg\"><span begin=\"00:02.000\" end=\"00:03.000\">"
+                + "a<span>b</span>c</span><span begin=\"00:03.000\" end=\"00:04.000\">d</span>"
+                + "</span></p></div></body></tt>";
+        Lyrics lyrics = TTMLParser.ttmlToLyrics(ttml, "TestProvider", null);
+        assertNotNull(lyrics);
+        assertEquals(2, lyrics.lines().size());
+        assertEquals("そら", lyrics.lines().get(0).text());
+        assertTrue(lyrics.lines().get(1).isBG());
+        assertEquals("abcd", lyrics.lines().get(1).text());
+        assertEquals(2, lyrics.lines().get(1).words().size());
+        assertEquals("abc", lyrics.lines().get(1).words().get(0).text());
+        assertEquals(2000, lyrics.lines().get(1).words().get(0).startMs());
+        assertEquals(3000, lyrics.lines().get(1).words().get(0).endMs());
     }
 }

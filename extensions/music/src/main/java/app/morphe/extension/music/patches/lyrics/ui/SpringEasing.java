@@ -38,7 +38,6 @@ final class SpringEasing {
 
     static void onTuningChanged() {
         LyricsTuningConfig.Spring s = LyricsTuningConfig.get().spring();
-        SPRING_SCROLL_EASING = new PathInterpolator(s.riseX1(), s.riseX2(), s.riseX3(), s.riseX4());
         DEFAULT_ZETA = s.zetaDefault();
         ZETA_TIGHT = s.zetaTight();
         ZETA_WIDE = s.zetaWide();

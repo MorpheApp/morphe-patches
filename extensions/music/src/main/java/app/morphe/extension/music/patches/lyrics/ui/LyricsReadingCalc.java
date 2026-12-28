@@ -58,7 +58,7 @@ final class LyricsReadingCalc {
         /** {@return null if the line is drawn without any brackets} */
         @Nullable
         static Unbracketed of(LyricsLine line, String drawnText, @Nullable List<WordTiming> drawnTimings) {
-            if (!Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.get() || !LyricsTextUtils.isSecondaryLine(line)) {
+            if (!Settings.preserveBackgroundBrackets() || !LyricsTextUtils.isSecondaryLine(line)) {
                 return null;
             }
             String text = LyricsBracketSplitter.stripAllBrackets(drawnText);
@@ -220,7 +220,7 @@ final class LyricsReadingCalc {
         int next = 0;
         for (WordTiming drawn : drawnTimings) {
             if (holdsOnlyBrackets(drawn, drawnText)) {
-                out.add(drawn);
+                out.add(withRomaji(drawn, null)); // The brackets go around the readings below.
                 continue;
             }
             WordTiming reading = readings.get(next++);
@@ -235,9 +235,23 @@ final class LyricsReadingCalc {
         if (first >= 0) {
             String brackets = LyricsBracketSplitter.withBracketsOf(line.text(), "");
             if (!brackets.isEmpty()) {
-                out.set(first, withRomaji(out.get(first), brackets.charAt(0) + out.get(first).romaji()));
+                WordTiming opening = out.get(first);
+                out.set(first, withRomaji(opening, brackets.charAt(0)
+                        + LyricsBracketSplitter.stripAllBrackets(opening.romaji())));
                 WordTiming closing = out.get(last);
-                out.set(last, withRomaji(closing, TextTrim.stripTrailing(closing.romaji())
+                String tail = closing.romaji();
+                while (tail.length() > 1) { // Keep a leading bracket just added above.
+                    tail = TextTrim.stripTrailing(tail);
+                    if (tail.isEmpty()) {
+                        break;
+                    }
+                    char c = tail.charAt(tail.length() - 1);
+                    if (!LyricsBracketSplitter.isOpen(c) && !LyricsBracketSplitter.isClose(c)) {
+                        break;
+                    }
+                    tail = tail.substring(0, tail.length() - 1);
+                }
+                out.set(last, withRomaji(closing, tail
                         + brackets.charAt(1) + (closing.hasTrailingSpace() ? " " : "")));
             }
         }

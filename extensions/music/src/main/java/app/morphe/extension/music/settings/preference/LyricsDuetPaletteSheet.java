@@ -89,7 +89,7 @@ public final class LyricsDuetPaletteSheet {
                 ThemeUtils.getCancelOrNeutralButtonTextColor(),
                 ThemeUtils.getCancelOrNeutralButtonBackgroundColor(), () -> {
                     dialog.dismissImmediately();
-                    MusicActivityHook.openSettings(context, "morphe_music_lyrics_text_screen");
+                    MusicActivityHook.openSettings(context, "morphe_music_lyrics_text_size");
                 });
         ScrollView scroll = SheetBottomDialog.createCappedScrollView(context, 70);
         scroll.addView(content);
@@ -153,7 +153,7 @@ public final class LyricsDuetPaletteSheet {
             tag.setEllipsize(TextUtils.TruncateAt.END);
             tag.setIncludeFontPadding(false);
             tag.setFocusable(true);
-            tag.setMinHeight(Dim.dp(48));
+            tag.setMinHeight(Dim.dp(36));
             tag.setPadding(Dim.dp12, Dim.dp8, Dim.dp12, Dim.dp8);
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.WRAP_CONTENT,
