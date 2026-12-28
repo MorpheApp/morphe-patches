@@ -7,6 +7,8 @@
 
 package app.morphe.extension.reddit.patches;
 
+import static app.morphe.extension.shared.StringRef.str;
+
 import android.os.SystemClock;
 import android.util.LruCache;
 
@@ -130,6 +132,12 @@ public final class QuickButtonsPatch {
         Object patch_newDownloadMedia();
 
         void patch_launchMediaDownload(Object block);
+
+        @Nullable
+        Object patch_getSheetScope();
+
+        @Nullable
+        Object patch_getSessionScope();
     }
 
     /**
@@ -145,6 +153,15 @@ public final class QuickButtonsPatch {
         int patch_getAwardId();
 
         void patch_clickItem(int id, String label);
+    }
+
+    /**
+     * Added during patching to the share sheet screen.
+     */
+    public interface ShareSheet {
+        void patch_close();
+
+        void patch_start();
     }
 
     /**
@@ -254,6 +271,16 @@ public final class QuickButtonsPatch {
             return action != null && !isExpired();
         }
 
+        synchronized boolean isClickRecent() {
+            return !isExpired();
+        }
+
+        synchronized boolean clear() {
+            final boolean hadAction = action != null;
+            action = null;
+            return hadAction;
+        }
+
         @Nullable
         synchronized T take() {
             T taken = action;
@@ -304,6 +331,11 @@ public final class QuickButtonsPatch {
     }
 
     private static volatile WeakReference<ShareSheetViewModel> shareSheetViewModelRef = new WeakReference<>(null);
+    private static volatile WeakReference<ShareSheet> hiddenShareSheetRef = new WeakReference<>(null);
+    private static volatile WeakReference<Object> downloadSheetScopeRef = new WeakReference<>(null);
+    private static volatile WeakReference<Object> downloadSessionScopeRef = new WeakReference<>(null);
+    private static volatile boolean hideNextShareSheet;
+    private static volatile boolean shareSheetOpen;
 
     /**
      * Click of a replaced button. A record, as Compose compares the buttons
@@ -323,6 +355,7 @@ public final class QuickButtonsPatch {
             // Repost and Share moved to the other position only run their own click.
             if (button != QuickButton.REPOST && button != QuickButton.SHARE) {
                 pendingShareSheetAction.set(button);
+                hideNextShareSheet = true;
             }
             return target.invoke();
         }
@@ -550,6 +583,109 @@ public final class QuickButtonsPatch {
     }
 
     /**
+     * Injection point. Skips drawing the share sheet content when opened by a quick button
+     * and starts loading the post directly.
+     *
+     * @return If the content is not to be drawn.
+     */
+    public static boolean hideShareSheetContent(Object screen) {
+        if (!(screen instanceof ShareSheet sheet)) {
+            return false;
+        }
+
+        try {
+            // Also true after closing so the sheet cannot flash while it leaves.
+            if (hiddenShareSheetRef.get() == sheet) {
+                return true;
+            }
+
+            final boolean shouldHideNew = hideNextShareSheet && pendingShareSheetAction.isClickRecent();
+            hideNextShareSheet = false;
+            if (!shouldHideNew) {
+                return false;
+            }
+
+            hiddenShareSheetRef = new WeakReference<>(sheet);
+            shareSheetOpen = true;
+            try {
+                sheet.patch_start();
+            } catch (Exception ex) {
+                Logger.printException(() -> "hideShareSheetContent start failure", ex);
+                hiddenShareSheetRef = new WeakReference<>(null);
+                shareSheetOpen = false;
+                pendingShareSheetAction.clear();
+                return false;
+            }
+
+            Utils.runOnMainThreadDelayed(() -> {
+                if (!shareSheetOpen || hiddenShareSheetRef.get() != sheet) {
+                    return;
+                }
+                if (pendingShareSheetAction.clear()) {
+                    failHiddenShareSheet();
+                } else {
+                    closeHiddenShareSheet();
+                }
+            }, PendingAction.TIMEOUT_MILLISECONDS);
+            return true;
+        } catch (Exception ex) {
+            Logger.printException(() -> "hideShareSheetContent failure", ex);
+            return false;
+        }
+    }
+
+    private static void failHiddenShareSheet() {
+        if (!shareSheetOpen) {
+            return;
+        }
+        closeHiddenShareSheet();
+        Utils.showToastShort(str("morphe_quick_buttons_action_failed"));
+    }
+
+    /**
+     * Closes the hidden share sheet.
+     */
+    private static void closeHiddenShareSheet() {
+        if (!shareSheetOpen) {
+            return;
+        }
+        shareSheetOpen = false;
+        ShareSheet sheet = hiddenShareSheetRef.get();
+        if (sheet == null) {
+            return;
+        }
+        Utils.runOnMainThread(() -> {
+            try {
+                sheet.patch_close();
+            } catch (Exception ex) {
+                Logger.printException(() -> "closeHiddenShareSheet failure", ex);
+            }
+        });
+    }
+
+    /**
+     * Injection point. Runs a quick-button download in the session's coroutine scope
+     * so closing the hidden share sheet does not cancel it.
+     */
+    @Nullable
+    public static Object getDownloadScope(@Nullable Object scope) {
+        if (scope == null) {
+            return null;
+        }
+        try {
+            if (downloadSheetScopeRef.get() == scope) {
+                Object sessionScope = downloadSessionScopeRef.get();
+                if (sessionScope != null) {
+                    return sessionScope;
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "getDownloadScope failure", ex);
+        }
+        return scope;
+    }
+
+    /**
      * Injection point. Called when the share sheet has loaded its post.
      */
     public static void onShareSheetLinkLoaded(ShareSheetLinkLoader loader) {
@@ -562,9 +698,12 @@ public final class QuickButtonsPatch {
             if (button == QuickButton.DOWNLOAD) {
                 ShareActionHandler handler = loader.patch_getShareActionHandler();
                 if (handler == null) {
+                    failHiddenShareSheet();
                     return;
                 }
 
+                downloadSheetScopeRef = new WeakReference<>(handler.patch_getSheetScope());
+                downloadSessionScopeRef = new WeakReference<>(handler.patch_getSessionScope());
                 Object block = handler.patch_newDownloadMedia();
                 if (handler instanceof DownloadAllFromGalleryPatch.ShareActionHandler galleryHandler) {
                     // Galleries then get the dialog to download every item.
@@ -572,12 +711,14 @@ public final class QuickButtonsPatch {
                 } else {
                     handler.patch_launchMediaDownload(block);
                 }
+                closeHiddenShareSheet();
                 return;
             }
 
             ShareSheetViewModel viewModel = shareSheetViewModelRef.get();
             if (viewModel == null || viewModel.patch_getEventHandler() != loader.patch_getEventHandler()) {
                 Logger.printDebug(() -> "No view model of the share sheet");
+                failHiddenShareSheet();
                 return;
             }
 
@@ -590,6 +731,7 @@ public final class QuickButtonsPatch {
             viewModel.patch_clickItem(id, ResourceUtils.getString(button.labelName));
         } catch (Exception ex) {
             Logger.printException(() -> "onShareSheetLinkLoaded failure", ex);
+            failHiddenShareSheet();
         }
     }
 

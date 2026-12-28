@@ -468,6 +468,121 @@ internal object IconStyleFingerprint : Fingerprint(
 )
 
 /**
+ * Share sheet screen.
+ */
+internal object ShareSheetFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/sharing/actions/ActionSheet;",
+    name = "<init>",
+    parameters = listOf("Landroid/os/Bundle;")
+)
+
+/**
+ * Closes a Compose bottom sheet screen.
+ */
+internal object CloseBottomSheetFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/screen/ComposeBottomSheetScreen;",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = emptyList()
+)
+
+/**
+ * Draws the content of a Compose bottom sheet screen.
+ */
+internal object BottomSheetContentFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/screen/ComposeBottomSheetScreen;",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("L", "I")
+)
+
+/**
+ * Gets the view model of the share sheet screen.
+ */
+internal object ActionSheetViewModelFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/sharing/actions/ActionSheet;",
+    returnType = "Lcom/reddit/sharing/actions/ActionsViewModel;",
+    parameters = emptyList()
+)
+
+/**
+ * Gets the state of a composition view model, which starts loading its data.
+ */
+internal object CompositionViewModelStateFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/screen/presentation/CompositionViewModel;",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "L",
+    parameters = emptyList()
+)
+
+private val downloadLaunchParameters = listOf(
+    "L",
+    "Lkotlin/coroutines/CoroutineContext;",
+    "Lkotlinx/coroutines/CoroutineStart;",
+    "Lkotlin/jvm/functions/Function2;",
+    "I"
+)
+
+/**
+ * Launches the download coroutine of the share sheet in the sheet's coroutine scope.
+ * The second match is the coroutine launch call.
+ */
+internal object ShareActionLaunchDownloadFingerprint : Fingerprint(
+    definingClass = { shareActionHandlerType },
+    returnType = "V",
+    parameters = listOf("Lkotlin/jvm/functions/Function1;"),
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_DIRECT,
+            definingClass = $$"Lcom/reddit/sharing/actions/handler/ActionsScreenShareActionHandler$launchDownloadAction$1;",
+            name = "<init>"
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = downloadLaunchParameters,
+            location = MatchAfterWithin(10)
+        )
+    )
+)
+
+/**
+ * Launches the download coroutine of the share sheet before 2026.42.0.
+ * The second match is the coroutine launch call.
+ */
+internal object ShareActionLaunchDownloadLegacyFingerprint : Fingerprint(
+    definingClass = { shareActionHandlerType },
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("L", $$"Lcom/reddit/sharing/SharingNavigator$ShareTrigger;", "L"),
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_DIRECT,
+            definingClass = $$"Lcom/reddit/sharing/actions/handler/ActionsScreenShareActionHandler$downloadMedia$1;",
+            name = "<init>"
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = downloadLaunchParameters,
+            location = MatchAfterWithin(10)
+        )
+    )
+)
+
+/**
+ * Constructor of the share sheet action handler, which stores its coroutine scopes.
+ */
+internal object ShareActionHandlerScopeConstructorFingerprint : Fingerprint(
+    definingClass = { shareActionHandlerType },
+    name = "<init>",
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = "this",
+            type = $$"Lcom/reddit/sharing/actions/ActionSheet$Args;"
+        )
+    )
+)
+
+/**
  * Static initializer of the outlined or filled icons, which sets the icon of the drawable.
  */
 internal fun iconFingerprint(drawableName: String, iconType: String) = Fingerprint(

@@ -37,7 +37,7 @@ private const val EXTENSION_ACTION_INTERFACE =
     $$"Lapp/morphe/extension/reddit/patches/QuickButtonsPatch$ActionBarAction;"
 private const val EXTENSION_LINK_LOADER_INTERFACE =
     $$"Lapp/morphe/extension/reddit/patches/QuickButtonsPatch$ShareSheetLinkLoader;"
-private const val EXTENSION_SHARE_ACTION_HANDLER_INTERFACE =
+internal const val EXTENSION_SHARE_ACTION_HANDLER_INTERFACE =
     $$"Lapp/morphe/extension/reddit/patches/QuickButtonsPatch$ShareActionHandler;"
 private const val EXTENSION_VIEW_MODEL_INTERFACE =
     $$"Lapp/morphe/extension/reddit/patches/QuickButtonsPatch$ShareSheetViewModel;"
@@ -86,6 +86,7 @@ val quickButtonsPatch = patch(
         hookShareSheetLinkLoader()
         if (is_2026_42_0_or_greater) hookShareSheetDownload() else hookShareSheetDownloadLegacy()
         hookShareSheetViewModel()
+        hideShareSheet()
         hookFeedPostClick()
         hookPostDetail()
         if (is_2026_47_0_or_greater) hookPostActionState()
