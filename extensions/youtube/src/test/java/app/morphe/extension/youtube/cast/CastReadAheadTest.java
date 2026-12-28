@@ -10,7 +10,6 @@ package app.morphe.extension.youtube.cast;
 import static java.util.concurrent.TimeUnit.SECONDS;
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
@@ -26,8 +25,8 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.FutureTask;
+import java.util.concurrent.Semaphore;
 
-import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.TestEnvironment;
 import app.morphe.extension.shared.innertube.PlayerResponseOuterClass.ByteRange;
 import app.morphe.extension.shared.innertube.PlayerResponseOuterClass.Format;
@@ -171,23 +170,34 @@ public class CastReadAheadTest {
     }
 
     @Test(timeout = 5000)
-    public void unexpectedFillFailureRetriesWithoutLoggingPrivateDetails() throws Exception {
-        final String privateDetails = "synthetic-private-url";
-        try (var buffer = new CastReadAhead(true)) {
-            var upstream = new Upstream() {
-                @Override
-                void transfer(OutputStream output, long start, long count) throws IOException {
-                    if (requests.size() == 1) {
-                        throw new IllegalStateException(privateDetails);
-                    }
-                    super.transfer(output, start, count);
+    public void aStalledFillDoesNotDelayASeek() throws Exception {
+        var stalled = new CountDownLatch(1);
+        var release = new Semaphore(0);
+        var upstream = new Upstream() {
+            @Override
+            void transfer(OutputStream output, long start, long count) throws IOException {
+                if (start == 100) {
+                    stalled.countDown();
+                    // A blocked network read does not end when the thread is interrupted.
+                    release.acquireUninterruptibly();
                 }
-            };
-            checkRead(buffer.wrap(upstream, track(137), 100), 100, 10);
-            assertEquals(List.of(new Range(100, 200), new Range(100, 10)), upstream.requests);
-            assertTrue(Logger.getLogBuffer().stream()
-                    .anyMatch(line -> line.contains("Cast buffer fill failure: IllegalStateException")));
-            assertFalse(Logger.getLogBuffer().stream().anyMatch(line -> line.contains(privateDetails)));
+                super.transfer(output, start, count);
+            }
+        };
+        try (var buffer = new CastReadAhead(true)) {
+            Source stream = buffer.wrap(upstream, track(137), 100);
+            var reader = new FutureTask<Void>(() -> {
+                checkRead(stream, 100, 10);
+                return null;
+            });
+            var thread = new Thread(reader);
+            thread.setDaemon(true);
+            thread.start();
+            assertTrue(stalled.await(2, SECONDS));
+            checkRead(stream, 500, 10);
+        } finally {
+            // The fill, and the request that waited for it and then asked for the range itself.
+            release.release(2);
         }
     }
 

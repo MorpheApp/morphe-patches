@@ -327,6 +327,7 @@ final class CastPlayback {
         boolean playing = castConnection.loadAndWait(streamServer.getUrl(pathPrefix + CastStreamServer.MANIFEST_PATH),
                 DASH_CONTENT_TYPE, media, listener);
         if (!playing) {
+            // Only the DASH streams are buffered.
             streamServer.stopReadAhead();
         }
         @Nullable CastStreams.Stream videoStream = streams.progressiveVideo(maxHeight);

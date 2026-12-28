@@ -19,7 +19,7 @@ public enum CastMinimumQuality {
     P1440(1440),
     P2160(2160);
 
-    public final int minHeight;
+    final int minHeight;
 
     CastMinimumQuality(int minHeight) {
         this.minHeight = minHeight;

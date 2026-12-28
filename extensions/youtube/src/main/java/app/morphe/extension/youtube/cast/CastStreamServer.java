@@ -82,7 +82,6 @@ final class CastStreamServer implements Closeable {
     private CastReadAhead videoBuffer;
     @Nullable
     private CastReadAhead audioBuffer;
-    private boolean closed;
 
     /**
      * Serves only on the network of the Cast device, and only to it.
@@ -95,10 +94,12 @@ final class CastStreamServer implements Closeable {
         sources.put(path, source);
     }
 
-    synchronized void putStreams(String pathPrefix, CastStreams streams, boolean readAhead) throws IOException {
-        if (closed) {
-            throw new IOException("Cast server closed");
-        }
+    /**
+     * Serves the streams of a video, and stops serving the media of the previous video.
+     *
+     * @param readAhead If the streams are buffered ahead of the receiver.
+     */
+    synchronized void putStreams(String pathPrefix, CastStreams streams, boolean readAhead) {
         stopReadAhead();
         sources.clear();
         if (readAhead) {
@@ -115,6 +116,9 @@ final class CastStreamServer implements Closeable {
         }
     }
 
+    /**
+     * Frees the buffers. The buffered streams can no longer be requested.
+     */
     synchronized void stopReadAhead() {
         if (videoBuffer != null) {
             videoBuffer.close();
@@ -214,7 +218,6 @@ final class CastStreamServer implements Closeable {
 
     @Override
     public synchronized void close() throws IOException {
-        closed = true;
         stopReadAhead();
         sources.clear();
         server.close();

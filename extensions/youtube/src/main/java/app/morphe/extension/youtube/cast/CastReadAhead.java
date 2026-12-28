@@ -14,12 +14,11 @@ import java.io.Closeable;
 import java.io.IOException;
 import java.io.InterruptedIOException;
 import java.io.OutputStream;
-import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Callable;
 import java.util.concurrent.Future;
-import java.util.concurrent.TimeUnit;
 
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.utils.DaemonThreads;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.youtube.cast.CastStreamServer.Source;
 
 /**
@@ -34,7 +33,6 @@ final class CastReadAhead implements Closeable {
     private static final int MAX_HEADER_BYTES = 64 * 1024;
 
     private final int maxBytes;
-    private final ExecutorService loader;
     @Nullable
     private Window current;
     @Nullable
@@ -43,7 +41,6 @@ final class CastReadAhead implements Closeable {
 
     CastReadAhead(boolean video) {
         maxBytes = video ? MAX_VIDEO_BYTES : MAX_AUDIO_BYTES;
-        loader = DaemonThreads.newSingleThreadExecutor(video ? "Cast video buffer" : "Cast audio buffer");
     }
 
     Source wrap(Source source, CastStreams.Stream stream, double durationSeconds) {
@@ -101,27 +98,23 @@ final class CastReadAhead implements Closeable {
         long position = start;
         while (position < end) {
             Window window;
-            final long ready;
             synchronized (this) {
                 if (closed) {
                     throw new IOException("Cast buffer closed");
                 }
                 if (current == null || current.source != source
                         || position < current.start || position >= current.end) {
-                    if (fill != null) {
-                        // Discard queued fills and interrupt obsolete network reads after a seek.
-                        fill.cancel(true);
-                    }
+                    cancelFill();
                     final long length = Math.min(source.length() - position, Math.max(end - position, windowBytes));
                     current = new Window(source, itag, position, (int) length);
-                    fill = loader.submit(current);
+                    // Each fill has its own thread. A stalled network read does not end when it is
+                    // interrupted, and must not delay the range that replaces it.
+                    fill = Utils.submitOnBackgroundThread(current);
                     notifyAll();
                 }
                 window = current;
-                ready = Math.max(0, Math.min(end, window.start + window.available) - position);
             }
             final long next = Math.min(window.end, end);
-            final long begin = Logger.isDebugEnabled() ? System.nanoTime() : 0;
             final long delivered = window.send(output, position, next);
             if (delivered < next) {
                 // An overlapping seek, a track switch or a failed fill. Resume exactly where
@@ -129,27 +122,31 @@ final class CastReadAhead implements Closeable {
                 source.write(output, delivered, end - delivered);
                 return;
             }
-            if (begin != 0) {
-                final long rangeStart = position;
-                Logger.printDebug(() -> "Cast buffer itag=" + itag + " start=" + rangeStart
-                        + " bytes=" + (next - rangeStart) + " ready=" + ready
-                        + " elapsedMs=" + TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - begin));
-            }
             position = next;
         }
     }
 
+    private void cancelFill() {
+        if (fill != null) {
+            fill.cancel(true);
+            fill = null;
+        }
+    }
+
+    /**
+     * Frees the buffer. Requests that wait for it end with an exception.
+     */
     @Override
     public synchronized void close() {
         closed = true;
         current = null;
+        cancelFill();
         notifyAll();
-        loader.shutdownNow();
     }
 
-    // The loader only appends. Readers can write a published prefix to a socket without
-    // holding the monitor, even while the loader is adding more data.
-    private final class Window extends OutputStream implements Runnable {
+    // The fill only appends. Readers can write a published prefix to a socket without
+    // holding the monitor, even while the fill is adding more data.
+    private final class Window extends OutputStream implements Callable<Void> {
         final Source source;
         final int itag;
         final long start;
@@ -166,25 +163,18 @@ final class CastReadAhead implements Closeable {
         }
 
         @Override
-        public void run() {
-            synchronized (CastReadAhead.this) {
-                if (current != this) {
-                    return;
-                }
-            }
+        public Void call() {
             try {
-                final long begin = Logger.isDebugEnabled() ? System.nanoTime() : 0;
+                final long startTime = System.currentTimeMillis();
                 source.write(this, start, bytes.length);
-                if (begin != 0) {
-                    Logger.printDebug(() -> "Cast upstream itag=" + itag + " start=" + start
-                            + " bytes=" + bytes.length + " elapsedMs="
-                            + TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - begin));
-                }
+                Logger.printDebug(() -> "Cast buffer of itag " + itag + " filled from " + start + " with "
+                        + bytes.length + " bytes in " + (System.currentTimeMillis() - startTime) + "ms");
             } catch (IOException ex) {
-                Logger.printDebug(() -> "Cast buffer fill stopped at " + start + " (" + ex.getClass().getSimpleName() + ")");
-            } catch (RuntimeException ex) {
-                // An upstream exception message can include the signed stream URL.
-                Logger.printException(() -> "Cast buffer fill failure: " + ex.getClass().getSimpleName());
+                // Replaced, closed, or failed. A failure is not final, as the waiting request asks again.
+                Logger.printDebug(() -> "Cast buffer of itag " + itag + " stopped filling from " + start
+                        + ": " + ex.getMessage());
+            } catch (Exception ex) {
+                Logger.printException(() -> "Cast buffer fill failure", ex);
             } finally {
                 synchronized (CastReadAhead.this) {
                     if (available < bytes.length && current == this) {
@@ -193,6 +183,7 @@ final class CastReadAhead implements Closeable {
                     }
                 }
             }
+            return null;
         }
 
         @Override

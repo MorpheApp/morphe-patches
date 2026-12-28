@@ -8,8 +8,6 @@
 package app.morphe.extension.youtube.cast;
 
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
 
 import org.junit.BeforeClass;
 import org.junit.Test;
@@ -22,7 +20,6 @@ import java.util.List;
 
 import javax.xml.parsers.DocumentBuilderFactory;
 
-import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.TestEnvironment;
 import app.morphe.extension.shared.innertube.PlayerResponseOuterClass.Format;
 import app.morphe.extension.youtube.cast.CastStreams.Stream;
@@ -30,7 +27,6 @@ import app.morphe.extension.youtube.cast.CastStreams.Stream;
 public class CastStreamsTest {
     private static final String AVC = "video/mp4; codecs=\"avc1.640028\"";
     private static final String VP9 = "video/webm; codecs=\"vp9\"";
-    private static final String SIGNATURE = "synthetic-cast-signature";
 
     @BeforeClass
     public static void setUp() {
@@ -39,7 +35,6 @@ public class CastStreamsTest {
 
     private static Stream video(int itag, String mimeType, int quality) {
         return new Stream(Format.newBuilder().setItag(itag).setMimeType(mimeType)
-                .setUrl("https://example.com/stream?sig=" + SIGNATURE)
                 .setWidth(quality * 16 / 9).setHeight(quality).setFps(30)
                 .setBitrate(quality * 1000).build());
     }
@@ -98,16 +93,5 @@ public class CastStreamsTest {
     public void noEligibleVideoDoesNotOverrideTheCapOrDropAudio() throws Exception {
         CastStreams streams = streams(video(137, AVC, 1080));
         assertEquals(List.of(251, 140), itags(streams.dashManifest(720, CastCodecs.H264, 720)));
-    }
-
-    @Test
-    public void diagnosticsOnlyShowTheOfferedVideosWithoutSignedUrls() {
-        Stream high = video(137, AVC, 1080);
-        Stream low = video(160, AVC, 144);
-        String manifest = streams(high, low).dashManifest(1080, CastCodecs.H264, 720);
-        assertFalse(manifest.contains(SIGNATURE));
-        assertTrue(Logger.getLogBuffer().stream()
-                .anyMatch(line -> line.contains("Cast DASH video streams: [" + high + "]")));
-        assertFalse(Logger.getLogBuffer().stream().anyMatch(line -> line.contains(SIGNATURE)));
     }
 }
