@@ -2,7 +2,7 @@
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches
  *
- * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
  */
 
 package app.morphe.extension.music.patches.components;
@@ -12,6 +12,7 @@ import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
+import app.morphe.extension.music.patches.smartdownloads.sync.SmartSyncManager;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
@@ -206,7 +207,8 @@ public final class LayoutComponentsFilter extends Filter {
     public static boolean isHideLibraryItemsEnabled() {
         return Settings.HIDE_LIBRARY_ARTISTS.get()
                 || Settings.HIDE_LIBRARY_EPISODES_FOR_LATER.get()
-                || Settings.HIDE_LIBRARY_LIKED_MUSIC.get();
+                || Settings.HIDE_LIBRARY_LIKED_MUSIC.get()
+                || Settings.SMART_DOWNLOADS_CLOUD_SYNC.get();
     }
 
     /**
@@ -217,6 +219,11 @@ public final class LayoutComponentsFilter extends Filter {
      */
     public static boolean hideLibraryItem(@Nullable String browseId) {
         if (browseId == null) return false;
+
+        if (SmartSyncManager.isSyncPlaylistBrowseId(browseId)) {
+            Logger.printDebug(() -> "Hiding Smart Downloads backup playlist: " + browseId);
+            return true;
+        }
 
         final boolean hide = switch (browseId) {
             case EPISODES_FOR_LATER_BROWSE_ID -> Settings.HIDE_LIBRARY_EPISODES_FOR_LATER.get();
