@@ -1315,8 +1315,8 @@ Rime Wordlist ሊያነባቸው የሚገቡትን ዝርዝሮች ምልክት
   <string name="morphe_music_lyrics_ai_section_apply">ክፍሎችን ተግብር</string>
   <string name="morphe_music_lyrics_ai_section_no_text">ክፍሎችን ለመለየት ምንም ግጥም የለም</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
-  <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - ደመቅ ያሉ ስዕላዊ ምልክቶችን አጥፋ</string>
-  <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - የቀጥሎቹ፣ የዘፈን ግጥሞች እና ተዛማጅ ታቦችን መልስ</string>
+  <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - ደፋር አዶዎችን አሰናክል</string>
+  <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - የአጫዋች ቀጣይ፣ የግጥሞች እና ተዛማጅ ትሮችን መልስ</string>
   <!-- Shared YouTube Music strings -->
   <string name="morphe_music_manage">አስተዳድር</string>
   <string name="morphe_music_opacity_title">ግልጽነት</string>
@@ -1496,20 +1496,14 @@ Rime Wordlist ሊያነባቸው የሚገቡትን ዝርዝሮች ምልክት
   <string name="morphe_music_smart_downloads_toast_pinned">በስማርት ውርዶች ላይ ተሰክቷል</string>
   <string name="morphe_music_smart_downloads_toast_unpinned">በስማርት ውርዶች ላይ ተሰናቅሏል</string>
   <string name="morphe_music_smart_downloads_dashboard_title">ስማርት ውርዶች</string>
-  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s በቅደም ተከተል ውስጥ ነው</string>
   <string name="morphe_music_smart_downloads_search_hint">ርዕስን ወይም አርቲስትን ይፈልጉ</string>
-  <string name="morphe_music_smart_downloads_sort_prefix">ደራጅ፦ %s</string>
-  <string name="morphe_music_smart_downloads_sort_score">ውጤት</string>
   <string name="morphe_music_smart_downloads_sort_plays">የተጫወቱት ብዛት</string>
   <string name="morphe_music_smart_downloads_sort_recent">የቅርብ ጊዜ</string>
   <string name="morphe_music_smart_downloads_sort_size">መጠን</string>
   <string name="morphe_music_smart_downloads_tab_tracks">ዘፈኖች</string>
-  <string name="morphe_music_smart_downloads_tab_overview">አጠቃላይ እይታ</string>
   <string name="morphe_music_smart_downloads_tab_activity">እንቅስቃሴ</string>
-  <string name="morphe_music_smart_downloads_tab_insights">ግንዛቤዎች</string>
   <string name="morphe_music_smart_downloads_btn_backup">ባክአፕ አድርግ</string>
   <string name="morphe_music_smart_downloads_btn_restore">ወደነበረበት መልስ</string>
-  <string name="morphe_music_smart_downloads_btn_close">ዝጋ</string>
   <string name="morphe_music_smart_downloads_backup_saved">ባክአፑ በ %s ተቀምጧል</string>
   <string name="morphe_music_smart_downloads_backup_failed">ባክአፑን ማስቀመጥ አልተቻለም</string>
   <string name="morphe_music_smart_downloads_restore_ok">%1$s ዘፈኖች ተመልሰዋል፣ %2$s በ очередь ውስጥ ናቸው</string>
@@ -1532,28 +1526,7 @@ Rime Wordlist ሊያነባቸው የሚገቡትን ዝርዝሮች ምልክት
   <string name="morphe_music_smart_downloads_tag_pinned">የተሰካ</string>
   <string name="morphe_music_smart_downloads_tag_protected">የተጠበቀ</string>
   <string name="morphe_music_smart_downloads_tag_liked">የተወደደ</string>
-  <string name="morphe_music_smart_downloads_overview_text">"ዘፈኖች
-- የተጫኑ: %1$s / %2$s
-- እየተጫኑ ያሉ: %3$s
-- የተሰኩ: %4$s
-- የተጠበቁ: %5$s
-- የተወደዱ: %6$s
-- ተራ የያዙ: %7$s
-- ያልተሳኩ: %8$s
-
-ማከማቻ
-- ጥቅም ላይ የዋለ (ግምት): %9$s MB
-- ከፍተኛው: %10$s MB (%11$s)
-- ቀሪ: %12$s MB
-- በስልኩ ላይ ክፍት የሆነ: %13$s MB
-- ማጽዳት: %14$s
-- የሚጽዳዱ ዘፈኖች: %15$s"</string>
   <string name="morphe_music_smart_downloads_activity_empty">እስካሁን ምንም እንቅስቃሴ የለም</string>
-  <string name="morphe_music_smart_downloads_insights_top">በብዛት የተጫወቱ</string>
-  <string name="morphe_music_smart_downloads_insights_approaching">በቂ ደረጃ ላይ ደርሷል</string>
-  <string name="morphe_music_smart_downloads_insights_none">ምንም</string>
-  <string name="morphe_music_smart_downloads_insights_queue">ተራ</string>
-  <string name="morphe_music_smart_downloads_insights_queue_empty">ተርታው ባዶ ነው</string>
   <string name="morphe_music_smart_downloads_clear_title">ጽዳት</string>
   <string name="morphe_music_smart_downloads_clear_opt_preview">የሚጠፉትን ዘፈኖች አሳይ</string>
   <string name="morphe_music_smart_downloads_clear_opt_select">ዘፈኖችን አስወግድ</string>
@@ -1574,6 +1547,79 @@ Rime Wordlist ሊያነባቸው የሚገቡትን ዝርዝሮች ምልክት
   <string name="morphe_music_smart_downloads_confirm_clear_msg">የተሰኩ እና የተጠበቁ ዘፈኖች ይቀራሉ</string>
   <string name="morphe_music_smart_downloads_clear_btn">አስወግድ</string>
   <string name="morphe_music_smart_downloads_cleared_toast">ዘፈኖች ተወግደዋል</string>
+  <string name="morphe_music_smart_downloads_recommendations_title">የዘፈን ምክሮች</string>
+  <string name="morphe_music_smart_downloads_recommendations_summary">ብዙ ጊዜ ከሚያጫውቷቸው ዘፈኖች ጋር የሚመሳሰሉ ዘፈኖችን ይጠቁማል</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_title">ስማርት ውርዶች ቁልፍን አሳይ</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_summary">ስማርት ውርዶችን የሚከፍት ቁልፍ በላይኛው አሞሌ ላይ ይታያል</string>
+  <string name="morphe_music_smart_downloads_back">ተመለስ</string>
+  <string name="morphe_music_smart_downloads_more">ተጨማሪ አማራጮች</string>
+  <string name="morphe_music_smart_downloads_see_all">ሁሉንም ይመልከቱ</string>
+  <string name="morphe_music_smart_downloads_refresh">አድስ</string>
+  <string name="morphe_music_smart_downloads_settings">ቅንብሮች</string>
+  <string name="morphe_music_smart_downloads_recent">የቅርብ ጊዜ እንቅስቃሴ</string>
+  <string name="morphe_music_smart_downloads_sync">ከYouTube Music ውርዶች ጋር አመሳስል</string>
+  <string name="morphe_music_smart_downloads_toast_synced">ውርዶች ተመሳስለዋል</string>
+  <string name="morphe_music_smart_downloads_action_play">አጫውት</string>
+  <string name="morphe_music_smart_downloads_turn_on_title">ስማርት ውርዶችን ማብራት ይፈልጋሉ?</string>
+  <string name="morphe_music_smart_downloads_turn_on_message">ስማርት ውርዶች ጠፍቷል። ዘፈኖች የሚወርዱት ሲበራ ብቻ ነው</string>
+  <string name="morphe_music_smart_downloads_turn_on">ያብሩና ያውርዱ</string>
+  <string name="morphe_music_smart_downloads_toast_turned_on">ስማርት ውርዶች በርቷል</string>
+  <string name="morphe_music_smart_downloads_toast_turned_off">ስማርት ውርዶች ጠፍቷል</string>
+  <string name="morphe_music_smart_downloads_toast_queued_songs">%s ዘፈኖች ወደ ወረፋው ተጨምረዋል</string>
+  <!-- Recommendations -->
+  <string name="morphe_music_smart_downloads_recommendations_header">ምክሮች</string>
+  <string name="morphe_music_smart_downloads_recommendations_loading">ዘፈኖችን በመፈለግ ላይ…</string>
+  <string name="morphe_music_smart_downloads_recommendations_empty">ምክሮችን ለማግኘት ጥቂት ዘፈኖችን ያጫውቱ</string>
+  <string name="morphe_music_smart_downloads_recommendations_refresh">ምክሮችን አድስ</string>
+  <string name="morphe_music_smart_downloads_recommendations_reset">ምክሮችን ዳግም አስጀምር</string>
+  <string name="morphe_music_smart_downloads_toast_recommendations_reset">ምክሮች ዳግም ተጀምረዋል</string>
+  <string name="morphe_music_smart_downloads_recommendation_match">%s%% ተመሳሳይነት</string>
+  <string name="morphe_music_smart_downloads_recommendation_similar">ከ%s ጋር ተመሳሳይ</string>
+  <string name="morphe_music_smart_downloads_recommendation_played">ከቅርብ ጊዜ ማጫወቻዎችዎ</string>
+  <string name="morphe_music_smart_downloads_activity_recommended">ለእርስዎ የተመከሩ</string>
+  <string name="morphe_music_smart_downloads_action_download">አውርድ</string>
+  <string name="morphe_music_smart_downloads_action_not_interested">ፍላጎት የለኝም</string>
+  <string name="morphe_music_smart_downloads_action_less_like_this">እንደዚህ ያሉ ነገሮችን ቀንስ</string>
+  <string name="morphe_music_smart_downloads_toast_hidden">ምክር ተደብቋል</string>
+  <string name="morphe_music_smart_downloads_toast_less_like_this">ይህን የመሰሉ ተጨማሪ ዘፈኖች ያነሱ ይመከራሉ</string>
+  <!-- Library -->
+  <string name="morphe_music_smart_downloads_library">የወረዱ ዘፈኖች</string>
+  <string name="morphe_music_smart_downloads_library_count">%1$s/%2$s ዘፈኖች</string>
+  <string name="morphe_music_smart_downloads_library_empty">ምንም ዘፈን አልተገኘም</string>
+  <string name="morphe_music_smart_downloads_sort_title">ርዕስ</string>
+  <string name="morphe_music_smart_downloads_sort_artist">አርቲስት</string>
+  <!-- Storage -->
+  <string name="morphe_music_smart_downloads_storage_limit">ከ%s ውስጥ ስማርት ውርዶች መጠቀም የሚችለው</string>
+  <string name="morphe_music_smart_downloads_storage_used">በዚህ መሳሪያ ላይ ጥቅም ላይ የዋለ</string>
+  <string name="morphe_music_smart_downloads_storage_free">በዚህ መሳሪያ ላይ ነጻ</string>
+  <string name="morphe_music_smart_downloads_storage_total">በዚህ መሳሪያ ላይ ጠቅላላ</string>
+  <string name="morphe_music_smart_downloads_storage_songs">ዘፈኖች በመጠን</string>
+  <!-- Pinned songs -->
+  <string name="morphe_music_smart_downloads_pinned">የተሰኩ ዘፈኖች</string>
+  <string name="morphe_music_smart_downloads_pinned_summary">የተሰኩ ዘፈኖች ፈጽሞ አይጸዱም</string>
+  <string name="morphe_music_smart_downloads_pinned_empty">እስካሁን ምንም ዘፈን አልተሰካም</string>
+  <string name="morphe_music_smart_downloads_pin_songs">ዘፈኖችን ሰክ</string>
+  <!-- Queue -->
+  <string name="morphe_music_smart_downloads_queue">ወረፋ</string>
+  <string name="morphe_music_smart_downloads_queue_empty">ወረፋው ባዶ ነው</string>
+  <string name="morphe_music_smart_downloads_queue_none_downloading">ምንም ዘፈን እየወረደ አይደለም</string>
+  <string name="morphe_music_smart_downloads_queue_waiting">በመጠበቅ ላይ</string>
+  <string name="morphe_music_smart_downloads_queue_turned_off">ስማርት ውርዶች ጠፍቷል</string>
+  <string name="morphe_music_smart_downloads_queue_wifi">Wi-Fi በመጠበቅ ላይ</string>
+  <string name="morphe_music_smart_downloads_queue_battery">ቆሟል፣ ባትሪው ዝቅተኛ ነው</string>
+  <string name="morphe_music_smart_downloads_queue_storage">ቆሟል፣ በቂ ነጻ ማከማቻ የለም</string>
+  <string name="morphe_music_smart_downloads_queue_remove">ከወረፋው አስወግድ</string>
+  <string name="morphe_music_smart_downloads_toast_dequeued">ከወረፋው ተወግዷል</string>
+  <string name="morphe_music_smart_downloads_action_cancel">ውርዱን ሰርዝ</string>
+  <string name="morphe_music_smart_downloads_toast_canceled">ውርዱ ተሰርዟል</string>
+  <string name="morphe_music_smart_downloads_cancel_unavailable">ውርዱ ከአሁን በኋላ መሰረዝ አይቻልም</string>
+  <string name="morphe_music_smart_downloads_reason_canceled">በእርስዎ ተሰርዟል</string>
+  <string name="morphe_music_smart_downloads_not_downloaded">አልወረደም</string>
+  <string name="morphe_music_smart_downloads_enough_plays">ለማውረድ በቂ ተጫውቷል</string>
+  <string name="morphe_music_smart_downloads_missing_plays">ተጨማሪ ማጫወቶች ያስፈልጋሉ፦ %s</string>
+  <string name="morphe_music_smart_downloads_only_opened">ተከፍቷል ብቻ፣ ከዛሬ በኋላ ይረሳል</string>
+  <string name="morphe_music_smart_downloads_clear_opened">ያልተጫወቱትን ያጽዱ</string>
+  <string name="morphe_music_smart_downloads_toast_opened_cleared">%s ያልተጫወቱ ዘፈኖች ጸድተዋል</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">ለምሳሌ የደረጃ ዕድገት ቁልፉን መደበቅ፣ ግጥሞችን ማሳየት፣ ስፖንሰር የተደረጉ ክፍሎችን ማለፍ</string>
   <string name="morphe_settings_assistant_offtopic_note">የ YouTube Music መተግበሪያን ለማስተካከል እና ለማሻሻል የሚያስችሉ ቅንብሮች ብቻ ነው የማገኘው። ለምሳሌ \"የማሻሻያ ቁልፉን ደብቅ\" ወይም \"ግጥሞችን አሳይ\" የሚሉትን ይሞክሩ</string>

@@ -2317,6 +2317,9 @@ Listen lastes ned fra GitHub og videoer filtreres på enheten din"</string>
   <string name="morphe_auto_pause_on_screen_lock_off">Av</string>
   <string name="morphe_auto_pause_on_screen_lock_always">Alltid pause når låst</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">Pause med mindre trådløs lyd er tilkoblet</string>
+  <string name="morphe_media_notification_only_in_background_title">Medievarsel kun i bakgrunnen</string>
+  <string name="morphe_media_notification_only_in_background_summary">Vis medievarselet først etter at du har forlatt appen, slik at mediekontrollene i en musikkapp forblir synlige mens en video spilles av</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">Behold Samsung Now Bar eller varselet fra en annen musikkspiller mens du ser på en video</string>
   <string name="morphe_remove_background_playback_restrictions_title">Fjern restriksjoner for avspilling i bakgrunnen</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Fortsett lydavspilling med skjermen av, mens telefonen er låst, eller etter bytte til en annen app</string>
   <string name="morphe_shorts_disable_background_playback_title">Deaktiver avspilling i bakgrunnen</string>
@@ -2542,8 +2545,8 @@ Hvis du merker disse problemene, slår du av denne innstillingen."</string>
   <string name="morphe_translation_screen_summary">Språk og tjeneste som brukes til å oversette live-chat, kommentarer og innlegg</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_target_entry_21_11">Gjenopprett gammel oppførsel for undertekster</string>
-  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 – Gjenopprett gammel lagring til spilleliste</string>
-  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 – Deaktiver uthevede ikoner</string>
+  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Gjenopprett gammel lagre i spilleliste</string>
+  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Deaktiver fete ikoner</string>
   <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Gjenopprett kanalnavn under videospilleren</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">Forfalske enhetsdimensjoner</string>
@@ -2951,6 +2954,8 @@ Trykk her for å åpne OpenRouter.ai"</string>
   <string name="morphe_vot_yandex_failed_source_audio">Kunne ikke hente lyden fra denne videoen for Yandex</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex oversetter ikke videoer som er lengre enn 4 timer</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex kunne ikke oversette denne videoen</string>
+  <string name="morphe_vot_yandex_fallback_title">Reservstemme for Yandex</string>
+  <string name="morphe_vot_yandex_fallback_summary">Bruk en annen stemme mens Yandex forbereder oversettelsen, eller hvis den mislykkes. Slå av for å høre originallyden i stedet</string>
   <string name="morphe_vot_yandex_intro_title">Yandex-stemmer</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex både oversetter og leser opp, så oversettelsestjenesten brukes bare til Yandex-stemmen er klar.
 
@@ -2978,7 +2983,7 @@ Del aldri tokenet, det gir tilgang til Yandex-kontoen din"</string>
   <string name="morphe_vot_yandex_track_downloading">Laster ned oversettelsen: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex oversetter</string>
   <string name="morphe_vot_yandex_uploading">Sender lyden til Yandex</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex, direkte</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, live-stemme</string>
   <string name="morphe_vot_yandex_voice_live_summary">Kloner den originale stemmen så nøyaktig som mulig. Krever en Yandex-konto</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

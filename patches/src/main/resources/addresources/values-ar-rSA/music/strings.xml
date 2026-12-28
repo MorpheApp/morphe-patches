@@ -1316,7 +1316,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_ai_section_no_text">لا توجد كلمات أغاني لاكتشاف المقاطع لها</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - تعطيل الأيقونات العريضة</string>
-  <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - استعادة علامات تبويب المشغل: التالي وكلمات الأغاني والمرتبطة</string>
+  <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - استعادة علامات التبويب «التشغيل التالي» و«كلمات الأغاني» و«ذات صلة» في المشغّل</string>
   <!-- Shared YouTube Music strings -->
   <string name="morphe_music_manage">إدارة</string>
   <string name="morphe_music_opacity_title">الشفافية</string>
@@ -1496,20 +1496,14 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_downloads_toast_pinned">تم التثبيت في التنزيلات الذكية</string>
   <string name="morphe_music_smart_downloads_toast_unpinned">تم إلغاء التثبيت من التنزيلات الذكية</string>
   <string name="morphe_music_smart_downloads_dashboard_title">التنزيلات الذكية</string>
-  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s في قائمة الانتظار</string>
   <string name="morphe_music_smart_downloads_search_hint">البحث عن العنوان أو الفنان</string>
-  <string name="morphe_music_smart_downloads_sort_prefix">فرز: %s</string>
-  <string name="morphe_music_smart_downloads_sort_score">النتيجة</string>
   <string name="morphe_music_smart_downloads_sort_plays">عدد مرات التشغيل</string>
   <string name="morphe_music_smart_downloads_sort_recent">الأحدث</string>
   <string name="morphe_music_smart_downloads_sort_size">الحجم</string>
   <string name="morphe_music_smart_downloads_tab_tracks">الأغاني</string>
-  <string name="morphe_music_smart_downloads_tab_overview">نظرة عامة</string>
   <string name="morphe_music_smart_downloads_tab_activity">النشاط</string>
-  <string name="morphe_music_smart_downloads_tab_insights">تحليلات</string>
   <string name="morphe_music_smart_downloads_btn_backup">نسخ احتياطي</string>
   <string name="morphe_music_smart_downloads_btn_restore">استعادة</string>
-  <string name="morphe_music_smart_downloads_btn_close">إغلاق</string>
   <string name="morphe_music_smart_downloads_backup_saved">تم حفظ النسخة الاحتياطية في %s</string>
   <string name="morphe_music_smart_downloads_backup_failed">تعذر حفظ النسخة الاحتياطية</string>
   <string name="morphe_music_smart_downloads_restore_ok">تم استعادة %1$s أغنية، وتم وضع %2$s في قائمة الانتظار</string>
@@ -1532,28 +1526,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_downloads_tag_pinned">مثبّت</string>
   <string name="morphe_music_smart_downloads_tag_protected">محمي</string>
   <string name="morphe_music_smart_downloads_tag_liked">مُعجب به</string>
-  <string name="morphe_music_smart_downloads_overview_text">"الأغاني
-- التي تم تنزيلها: %1$s / %2$s
-- قيد التنزيل: %3$s
-- المثبتة: %4$s
-- المحمية: %5$s
-- التي أعجبتني: %6$s
-- في قائمة الانتظار: %7$s
-- الفاشلة: %8$s
-
-التخزين
-- المستخدم (تقديرياً): %9$s ميجابايت
-- الحد الأقصى: %10$s ميجابايت (%11$s)
-- المتبقي: %12$s ميجابايت
-- المساحة المتوفرة على الجهاز: %13$s ميجابايت
-- التنظيف: %14$s
-- الأغاني التي سيتم تنظيفها: %15$s"</string>
   <string name="morphe_music_smart_downloads_activity_empty">لا يوجد نشاط بعد</string>
-  <string name="morphe_music_smart_downloads_insights_top">الأكثر تشغيلًا</string>
-  <string name="morphe_music_smart_downloads_insights_approaching">أوشكت على التشغيل بما يكفي</string>
-  <string name="morphe_music_smart_downloads_insights_none">بدون</string>
-  <string name="morphe_music_smart_downloads_insights_queue">قائمة المحتوى التالي</string>
-  <string name="morphe_music_smart_downloads_insights_queue_empty">قائمة المحتوى التالي فارغة</string>
   <string name="morphe_music_smart_downloads_clear_title">تنظيف</string>
   <string name="morphe_music_smart_downloads_clear_opt_preview">عرض الأغاني المراد تنظيفها</string>
   <string name="morphe_music_smart_downloads_clear_opt_select">إزالة الأغاني</string>
@@ -1574,6 +1547,79 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_downloads_confirm_clear_msg">سيتم الاحتفاظ بالأغاني المثبتة والمحمية</string>
   <string name="morphe_music_smart_downloads_clear_btn">إزالة</string>
   <string name="morphe_music_smart_downloads_cleared_toast">تمت إزالة الأغاني</string>
+  <string name="morphe_music_smart_downloads_recommendations_title">توصيات الأغاني</string>
+  <string name="morphe_music_smart_downloads_recommendations_summary">اقتراح أغانٍ مشابهة للأغاني التي تشغّلها غالباً</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_title">إظهار زر التنزيلات الذكية</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_summary">يظهر زر فتح التنزيلات الذكية في الشريط العلوي</string>
+  <string name="morphe_music_smart_downloads_back">رجوع</string>
+  <string name="morphe_music_smart_downloads_more">خيارات إضافية</string>
+  <string name="morphe_music_smart_downloads_see_all">عرض الكل</string>
+  <string name="morphe_music_smart_downloads_refresh">تحديث</string>
+  <string name="morphe_music_smart_downloads_settings">الإعدادات</string>
+  <string name="morphe_music_smart_downloads_recent">النشاط الأخير</string>
+  <string name="morphe_music_smart_downloads_sync">المزامنة مع التنزيلات في YouTube Music</string>
+  <string name="morphe_music_smart_downloads_toast_synced">تمت مزامنة التنزيلات</string>
+  <string name="morphe_music_smart_downloads_action_play">تشغيل</string>
+  <string name="morphe_music_smart_downloads_turn_on_title">تشغيل التنزيلات الذكية؟</string>
+  <string name="morphe_music_smart_downloads_turn_on_message">التنزيلات الذكية متوقفة. لا يتم تنزيل الأغاني إلا عند تشغيلها</string>
+  <string name="morphe_music_smart_downloads_turn_on">التشغيل والتنزيل</string>
+  <string name="morphe_music_smart_downloads_toast_turned_on">تم تشغيل التنزيلات الذكية</string>
+  <string name="morphe_music_smart_downloads_toast_turned_off">التنزيلات الذكية متوقفة</string>
+  <string name="morphe_music_smart_downloads_toast_queued_songs">%s أغنية أضيفت إلى قائمة الانتظار</string>
+  <!-- Recommendations -->
+  <string name="morphe_music_smart_downloads_recommendations_header">التوصيات</string>
+  <string name="morphe_music_smart_downloads_recommendations_loading">جارٍ البحث عن أغانٍ…</string>
+  <string name="morphe_music_smart_downloads_recommendations_empty">شغّل بعض الأغاني للحصول على توصيات</string>
+  <string name="morphe_music_smart_downloads_recommendations_refresh">تحديث التوصيات</string>
+  <string name="morphe_music_smart_downloads_recommendations_reset">إعادة تعيين التوصيات</string>
+  <string name="morphe_music_smart_downloads_toast_recommendations_reset">تمت إعادة تعيين التوصيات</string>
+  <string name="morphe_music_smart_downloads_recommendation_match">تطابق بنسبة %s%%</string>
+  <string name="morphe_music_smart_downloads_recommendation_similar">مشابهة لـ %s</string>
+  <string name="morphe_music_smart_downloads_recommendation_played">من أغانيك المشغّلة مؤخراً</string>
+  <string name="morphe_music_smart_downloads_activity_recommended">موصى به لك</string>
+  <string name="morphe_music_smart_downloads_action_download">تنزيل</string>
+  <string name="morphe_music_smart_downloads_action_not_interested">غير مهتم</string>
+  <string name="morphe_music_smart_downloads_action_less_like_this">إظهار أقل من هذا النوع</string>
+  <string name="morphe_music_smart_downloads_toast_hidden">تم إخفاء التوصية</string>
+  <string name="morphe_music_smart_downloads_toast_less_like_this">سيتم اقتراح أغانٍ مشابهة لهذه بشكل أقل</string>
+  <!-- Library -->
+  <string name="morphe_music_smart_downloads_library">الأغاني المنزلة</string>
+  <string name="morphe_music_smart_downloads_library_count">%1$s/%2$s أغنية</string>
+  <string name="morphe_music_smart_downloads_library_empty">لم يتم العثور على أغانٍ</string>
+  <string name="morphe_music_smart_downloads_sort_title">العنوان</string>
+  <string name="morphe_music_smart_downloads_sort_artist">الفنان</string>
+  <!-- Storage -->
+  <string name="morphe_music_smart_downloads_storage_limit">من %s التي يمكن للتنزيلات الذكية استخدامها</string>
+  <string name="morphe_music_smart_downloads_storage_used">المستخدم على هذا الجهاز</string>
+  <string name="morphe_music_smart_downloads_storage_free">المساحة الحرة على هذا الجهاز</string>
+  <string name="morphe_music_smart_downloads_storage_total">الإجمالي على هذا الجهاز</string>
+  <string name="morphe_music_smart_downloads_storage_songs">الأغاني حسب الحجم</string>
+  <!-- Pinned songs -->
+  <string name="morphe_music_smart_downloads_pinned">الأغاني المثبتة</string>
+  <string name="morphe_music_smart_downloads_pinned_summary">لا يتم تنظيف الأغاني المثبتة أبداً</string>
+  <string name="morphe_music_smart_downloads_pinned_empty">لا توجد أغانٍ مثبتة بعد</string>
+  <string name="morphe_music_smart_downloads_pin_songs">تثبيت الأغاني</string>
+  <!-- Queue -->
+  <string name="morphe_music_smart_downloads_queue">قائمة المحتوى التالي</string>
+  <string name="morphe_music_smart_downloads_queue_empty">قائمة الانتظار فارغة</string>
+  <string name="morphe_music_smart_downloads_queue_none_downloading">لا توجد أغنية قيد التنزيل</string>
+  <string name="morphe_music_smart_downloads_queue_waiting">في الانتظار</string>
+  <string name="morphe_music_smart_downloads_queue_turned_off">التنزيلات الذكية متوقفة</string>
+  <string name="morphe_music_smart_downloads_queue_wifi">في انتظار شبكة Wi-Fi</string>
+  <string name="morphe_music_smart_downloads_queue_battery">متوقف مؤقتاً، البطارية منخفضة</string>
+  <string name="morphe_music_smart_downloads_queue_storage">متوقف مؤقتاً، لا توجد مساحة تخزين حرة كافية</string>
+  <string name="morphe_music_smart_downloads_queue_remove">إزالة من قائمة الانتظار</string>
+  <string name="morphe_music_smart_downloads_toast_dequeued">تمت الإزالة من قائمة الانتظار</string>
+  <string name="morphe_music_smart_downloads_action_cancel">إلغاء التنزيل</string>
+  <string name="morphe_music_smart_downloads_toast_canceled">تم إلغاء التنزيل</string>
+  <string name="morphe_music_smart_downloads_cancel_unavailable">لم يعد من الممكن إلغاء التنزيل</string>
+  <string name="morphe_music_smart_downloads_reason_canceled">ألغيت بواسطتك</string>
+  <string name="morphe_music_smart_downloads_not_downloaded">لم يتم التنزيل</string>
+  <string name="morphe_music_smart_downloads_enough_plays">تم تشغيلها بما يكفي للتنزيل</string>
+  <string name="morphe_music_smart_downloads_missing_plays">مطلوب المزيد من مرات التشغيل: %s</string>
+  <string name="morphe_music_smart_downloads_only_opened">فُتحت فقط، ستُنسى بعد اليوم</string>
+  <string name="morphe_music_smart_downloads_clear_opened">مسح غير المشغّلة</string>
+  <string name="morphe_music_smart_downloads_toast_opened_cleared">تم مسح %s أغنية غير مشغّلة</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">مثلاً: إخفاء زر الترقية، إظهار كلمات الأغاني، تخطي المقاطع الممولة</string>
   <string name="morphe_settings_assistant_offtopic_note">أجد فقط إعدادات لتخصيص وتعديل تطبيق YouTube Music. جرّب شيئًا مثل \"إخفاء زر الترقية\" أو \"إظهار كلمات الأغاني\"</string>

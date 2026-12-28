@@ -2317,6 +2317,9 @@ Ro'yxat GitHub'dan yuklab olinadi va videolar qurilmangizda filtrlanadi"</string
   <string name="morphe_auto_pause_on_screen_lock_off">O\'chirilgan</string>
   <string name="morphe_auto_pause_on_screen_lock_always">Qulflanganda har doim to\'xtatish</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">Simsiz audio ulangan bo\'lmasa to\'xtatish</string>
+  <string name="morphe_media_notification_only_in_background_title">Media bildirishnoma faqat fonda</string>
+  <string name="morphe_media_notification_only_in_background_summary">Media bildirishnomani faqat ilovadan chiqqandan keyin ko\'rsatish, shunda video ijro etilayotganda musiqa ilovasining media boshqaruv elementlari ko\'rinib turadi</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">Video tomosha qilayotganda Samsung Now Bar yoki boshqa musiqa pleyerining bildirishnomasini saqlab qolish</string>
   <string name="morphe_remove_background_playback_restrictions_title">Fondan oʻynash cheklovlarini olib tashlash</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Ekran o\"chirilgan holda, telefon qulflanganida yoki boshqa ilovaga o\"tgandan keyin audioni ijro etishda davom etish</string>
   <string name="morphe_shorts_disable_background_playback_title">Shorts\'da fonda oʻynashni oʻchirish</string>
@@ -2541,10 +2544,10 @@ Agar bu muammolarni sezsangiz, ushbu sozlamani o'chiring."</string>
   <string name="morphe_shorts_player_screen_summary">Shorts pleyerida qaysi komponentlar ko\'rinishini tanlang</string>
   <string name="morphe_translation_screen_summary">Jonli chat, izohlar va postlarni tarjima qilish uchun foydalaniladigan til va xizmat</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
-  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Subtitrlarning eski ishlash tartibini tiklash</string>
-  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Eski pleyer saqlashni tiklash</string>
-  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Mubham belgilarini o\'chirish</string>
-  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Video pleer ostida kanal nomini tiklash</string>
+  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Eski subtitrlar xatti-harakatini qaytarish</string>
+  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Eski playlistga saqlashni qaytarish</string>
+  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Qalin piktogrammalarni o\'chirish</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Video pleyer ostida kanal nomini qaytarish</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">Qurilma o\'lchamlarini soxtalashtirish</string>
   <string name="morphe_spoof_device_dimensions_ai_hint">YouTube 1440p yoki 4K ijro variantlarini taklif qilishi uchun ekranning kattaroq ruxsatini soxtalashtiring</string>
@@ -2949,6 +2952,8 @@ Batafsil ma'lumot olish uchun MyMemory.translated.net ni oching."</string>
   <string name="morphe_vot_yandex_failed_source_audio">Bu videoning audiosini Yandex uchun olib bo\'lmadi</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex 4 soatdan uzun videolarni tarjima qilmaydi</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex bu videoni tarjima qila olmadi</string>
+  <string name="morphe_vot_yandex_fallback_title">Yandex uchun zaxira ovoz</string>
+  <string name="morphe_vot_yandex_fallback_summary">Yandex tarjimani tayyorlayotganda yoki xatolik yuz berganda boshqa ovozdan foydalaning. Asl audioni eshitish uchun o\'chiring</string>
   <string name="morphe_vot_yandex_intro_title">Yandex ovozlari</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex ham tarjima qiladi, ham gapiradi, shuning uchun tarjima provayderi faqat Yandex ovozi tayyor bo'lguncha ishlatiladi.
 
@@ -2976,7 +2981,7 @@ Tokenni hech qachon ulashmang, u Yandex hisobingizga kirish huquqini beradi"</st
   <string name="morphe_vot_yandex_track_downloading">Tarjima yuklanmoqda: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex tarjima qilmoqda</string>
   <string name="morphe_vot_yandex_uploading">Audio Yandex\'ga yuborilmoqda</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex, jonli</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, jonli ovoz</string>
   <string name="morphe_vot_yandex_voice_live_summary">Asl ovozni imkon qadar aniq klonlaydi. Yandex hisobi talab qilinadi</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

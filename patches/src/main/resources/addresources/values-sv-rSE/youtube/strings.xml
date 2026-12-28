@@ -2317,6 +2317,9 @@ Listan laddas ner från GitHub och videor filtreras på din enhet"</string>
   <string name="morphe_auto_pause_on_screen_lock_off">Av</string>
   <string name="morphe_auto_pause_on_screen_lock_always">Pausa alltid när enheten är låst</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">Pausa om trådlöst ljud inte är anslutet</string>
+  <string name="morphe_media_notification_only_in_background_title">Mediaavisering endast i bakgrunden</string>
+  <string name="morphe_media_notification_only_in_background_summary">Visa mediaaviseringen först när du lämnar appen, så att mediakontrollerna i en musikapp förblir synliga medan en video spelas</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">Behåll Samsung Now Bar eller aviseringen från en annan musikspelare medan du tittar på en video</string>
   <string name="morphe_remove_background_playback_restrictions_title">Ta bort begränsningar för uppspelning i bakgrunden</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Fortsätt spela ljud med skärmen avstängd, medan telefonen är låst eller efter att ha bytt till en annan app</string>
   <string name="morphe_shorts_disable_background_playback_title">Inaktivera uppspelning i bakgrunden</string>
@@ -2541,10 +2544,10 @@ Om du märker dessa problem, stäng av den här inställningen."</string>
   <string name="morphe_shorts_player_screen_summary">Välj vilka komponenter som visas i Shorts-spelaren</string>
   <string name="morphe_translation_screen_summary">Språk och tjänst som används för att översätta livechatt, kommentarer och inlägg</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
-  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Återställ det gamla undertextbeteendet</string>
+  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Återställ det gamla beteendet för undertexter</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 – Återställ gamla Spara i spellista</string>
   <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 – Inaktivera ikoner i fet stil</string>
-  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Återställ kanalnamnet nedanför videospelaren</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Återställ kanalnamnet under videospelaren</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">Förfalska enhetens mått</string>
   <string name="morphe_spoof_device_dimensions_ai_hint">Falska en större skärmupplösning så att YouTube erbjuder uppspelningsalternativ för 1440p eller 4K</string>
@@ -2951,6 +2954,8 @@ Tryck här för att öppna OpenRouter.ai"</string>
   <string name="morphe_vot_yandex_failed_source_audio">Kunde inte hämta videons ljud för Yandex</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex översätter inte videor som är längre än 4 timmar</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex kunde inte översätta den här videon</string>
+  <string name="morphe_vot_yandex_fallback_title">Reservröst för Yandex</string>
+  <string name="morphe_vot_yandex_fallback_summary">Använd en annan röst medan Yandex förbereder översättningen eller om den misslyckas. Stäng av för att höra originalljudet istället</string>
   <string name="morphe_vot_yandex_intro_title">Yandex-röster</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex både översätter och talar, så översättningstjänsten används endast tills Yandex-rösten är klar.
 
@@ -2978,7 +2983,7 @@ Dela aldrig token, eftersom den ger åtkomst till ditt Yandex-konto"</string>
   <string name="morphe_vot_yandex_track_downloading">Laddar ned översättningen: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex översätter</string>
   <string name="morphe_vot_yandex_uploading">Skickar ljudet till Yandex</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex, live</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, livröst</string>
   <string name="morphe_vot_yandex_voice_live_summary">Kopierar den ursprungliga rösten så nära som möjligt. Kräver ett Yandex-konto</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

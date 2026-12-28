@@ -2317,6 +2317,9 @@ Danh sách được tải xuống từ GitHub và video được lọc trên thi
   <string name="morphe_auto_pause_on_screen_lock_off">Tắt</string>
   <string name="morphe_auto_pause_on_screen_lock_always">Luôn tạm dừng khi khóa</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">Tạm dừng trừ khi có thiết bị âm thanh không dây được kết nối</string>
+  <string name="morphe_media_notification_only_in_background_title">Thông báo phương tiện chỉ hiển thị khi chạy nền</string>
+  <string name="morphe_media_notification_only_in_background_summary">Chỉ hiển thị thông báo phương tiện sau khi rời khỏi ứng dụng, để các nút điều khiển phương tiện của ứng dụng nhạc vẫn hiển thị khi video đang phát</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">Giữ Samsung Now Bar hoặc thông báo của trình phát nhạc khác khi xem video</string>
   <string name="morphe_remove_background_playback_restrictions_title">Bỏ hạn chế phát nền</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Tiếp tục phát âm thanh khi tắt màn hình, khi điện thoại bị khóa hoặc sau khi chuyển sang ứng dụng khác</string>
   <string name="morphe_shorts_disable_background_playback_title">Tắt phát nền</string>
@@ -2951,6 +2954,8 @@ Bấm vào đây để truy cập OpenRouter.ai"</string>
   <string name="morphe_vot_yandex_failed_source_audio">Không thể lấy âm thanh của video này cho Yandex</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex không dịch video dài hơn 4 giờ</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex không thể dịch video này</string>
+  <string name="morphe_vot_yandex_fallback_title">Giọng dự phòng cho Yandex</string>
+  <string name="morphe_vot_yandex_fallback_summary">Sử dụng giọng khác trong khi Yandex chuẩn bị bản dịch hoặc nếu quá trình này thất bại. Tắt để nghe âm thanh gốc thay thế</string>
   <string name="morphe_vot_yandex_intro_title">Giọng nói Yandex</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex vừa dịch vừa đọc, nên nhà cung cấp dịch chỉ được dùng cho đến khi giọng Yandex sẵn sàng.
 
@@ -2978,7 +2983,7 @@ Không bao giờ chia sẻ mã thông báo, vì nó cho phép truy cập vào t�
   <string name="morphe_vot_yandex_track_downloading">Đang tải bản dịch: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex đang dịch</string>
   <string name="morphe_vot_yandex_uploading">Đang gửi âm thanh đến Yandex</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex, trực tiếp</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, giọng trực tiếp</string>
   <string name="morphe_vot_yandex_voice_live_summary">Sao chép giọng nói gốc càng sát càng tốt. Yêu cầu tài khoản Yandex</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

@@ -2316,6 +2316,9 @@ L'elenco viene scaricato da GitHub e i video vengono filtrati sul tuo dispositiv
   <string name="morphe_auto_pause_on_screen_lock_off">Disattivato</string>
   <string name="morphe_auto_pause_on_screen_lock_always">Pausa sempre quando il dispositivo è bloccato</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">Pausa a meno che non sia connesso un audio wireless</string>
+  <string name="morphe_media_notification_only_in_background_title">Notifica multimediale solo in background</string>
+  <string name="morphe_media_notification_only_in_background_summary">Mostra la notifica multimediale solo dopo aver lasciato l\'app, così i controlli multimediali di un\'app musicale restano visibili mentre viene riprodotto un video</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">Mantieni la Samsung Now Bar o la notifica di un altro lettore musicale durante la visione di un video</string>
   <string name="morphe_remove_background_playback_restrictions_title">Rimuovi le restrizioni alla riproduzione in secondo piano</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Mantieni l\'audio in riproduzione a schermo spento, mentre il telefono è bloccato o dopo essere passato a un\'altra app</string>
   <string name="morphe_shorts_disable_background_playback_title">Disattiva la riproduzione degli Shorts in secondo piano</string>
@@ -2944,6 +2947,8 @@ Tocca qui per aprire OpenRouter.ai"</string>
   <string name="morphe_vot_yandex_failed_source_audio">Impossibile ottenere l\'audio di questo video per Yandex</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex non traduce video più lunghi di 4 ore</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex non è riuscito a tradurre questo video</string>
+  <string name="morphe_vot_yandex_fallback_title">Voce di riserva per Yandex</string>
+  <string name="morphe_vot_yandex_fallback_summary">Usa un\'altra voce mentre Yandex prepara la traduzione o se non riesce. Disattiva per ascoltare invece l\'audio originale</string>
   <string name="morphe_vot_yandex_intro_title">Voci Yandex</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex sia traduce sia parla, quindi il provider di traduzione viene usato solo finché la voce Yandex non è pronta.
 
@@ -2971,7 +2976,7 @@ Non condividere mai il token, perché concede l'accesso al tuo account Yandex"</
   <string name="morphe_vot_yandex_track_downloading">Download della traduzione: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex sta traducendo</string>
   <string name="morphe_vot_yandex_uploading">Invio dell\'audio a Yandex</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex, dal vivo</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, voce dal vivo</string>
   <string name="morphe_vot_yandex_voice_live_summary">Clona la voce originale il più fedelmente possibile. Richiede un account Yandex</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

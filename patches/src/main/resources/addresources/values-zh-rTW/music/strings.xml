@@ -1316,7 +1316,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_ai_section_no_text">沒有可偵測段落的歌詞</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - 停用粗體圖示</string>
-  <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - 恢復播放器「接下來播放」、「歌詞」和「相關」標籤</string>
+  <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - 還原播放器的「接下來播放」、「歌詞」和「相關」分頁</string>
   <!-- Shared YouTube Music strings -->
   <string name="morphe_music_manage">管理</string>
   <string name="morphe_music_opacity_title">不透明度</string>
@@ -1496,20 +1496,14 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_downloads_toast_pinned">已釘選至智慧下載</string>
   <string name="morphe_music_smart_downloads_toast_unpinned">已取消釘選智慧下載</string>
   <string name="morphe_music_smart_downloads_dashboard_title">智慧下載</string>
-  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s 已加入佇列</string>
   <string name="morphe_music_smart_downloads_search_hint">搜尋歌曲標題或藝人</string>
-  <string name="morphe_music_smart_downloads_sort_prefix">排序：%s</string>
-  <string name="morphe_music_smart_downloads_sort_score">評分</string>
   <string name="morphe_music_smart_downloads_sort_plays">播放次數</string>
   <string name="morphe_music_smart_downloads_sort_recent">最近</string>
   <string name="morphe_music_smart_downloads_sort_size">大小</string>
   <string name="morphe_music_smart_downloads_tab_tracks">歌曲</string>
-  <string name="morphe_music_smart_downloads_tab_overview">概覽</string>
   <string name="morphe_music_smart_downloads_tab_activity">活動</string>
-  <string name="morphe_music_smart_downloads_tab_insights">洞察</string>
   <string name="morphe_music_smart_downloads_btn_backup">備份</string>
   <string name="morphe_music_smart_downloads_btn_restore">還原</string>
-  <string name="morphe_music_smart_downloads_btn_close">關閉</string>
   <string name="morphe_music_smart_downloads_backup_saved">備份已儲存至 %s</string>
   <string name="morphe_music_smart_downloads_backup_failed">無法儲存備份</string>
   <string name="morphe_music_smart_downloads_restore_ok">已還原 %1$s 首歌曲，%2$s 首已加入佇列</string>
@@ -1532,28 +1526,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_downloads_tag_pinned">已釘選</string>
   <string name="morphe_music_smart_downloads_tag_protected">已保護</string>
   <string name="morphe_music_smart_downloads_tag_liked">已喜歡</string>
-  <string name="morphe_music_smart_downloads_overview_text">"歌曲
-- 已下載：%1$s / %2$s
-- 下載中：%3$s
-- 已釘選：%4$s
-- 已保護：%5$s
-- 已喜歡：%6$s
-- 已排隊：%7$s
-- 失敗：%8$s
-
-儲存空間
-- 已使用（估計）：%9$s MB
-- 最大值：%10$s MB (%11$s)
-- 剩餘：%12$s MB
-- 裝置可用空間：%13$s MB
-- 清理：%14$s
-- 待清理歌曲：%15$s"</string>
   <string name="morphe_music_smart_downloads_activity_empty">尚無活動</string>
-  <string name="morphe_music_smart_downloads_insights_top">播放最多</string>
-  <string name="morphe_music_smart_downloads_insights_approaching">播放次數已接近足夠</string>
-  <string name="morphe_music_smart_downloads_insights_none">無</string>
-  <string name="morphe_music_smart_downloads_insights_queue">佇列</string>
-  <string name="morphe_music_smart_downloads_insights_queue_empty">隊列為空</string>
   <string name="morphe_music_smart_downloads_clear_title">清理</string>
   <string name="morphe_music_smart_downloads_clear_opt_preview">顯示要清理的歌曲</string>
   <string name="morphe_music_smart_downloads_clear_opt_select">移除歌曲</string>
@@ -1574,6 +1547,79 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_downloads_confirm_clear_msg">已固定和保護的歌曲將被保留</string>
   <string name="morphe_music_smart_downloads_clear_btn">移除</string>
   <string name="morphe_music_smart_downloads_cleared_toast">歌曲已移除</string>
+  <string name="morphe_music_smart_downloads_recommendations_title">歌曲推薦</string>
+  <string name="morphe_music_smart_downloads_recommendations_summary">推薦與你經常播放的歌曲相似的歌曲</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_title">顯示智慧下載按鈕</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_summary">開啟智慧下載的按鈕會顯示在頂部列中</string>
+  <string name="morphe_music_smart_downloads_back">返回</string>
+  <string name="morphe_music_smart_downloads_more">更多選項</string>
+  <string name="morphe_music_smart_downloads_see_all">查看全部</string>
+  <string name="morphe_music_smart_downloads_refresh">重新整理</string>
+  <string name="morphe_music_smart_downloads_settings">設定</string>
+  <string name="morphe_music_smart_downloads_recent">最近活動</string>
+  <string name="morphe_music_smart_downloads_sync">與 YouTube Music 的下載內容同步</string>
+  <string name="morphe_music_smart_downloads_toast_synced">下載內容已同步</string>
+  <string name="morphe_music_smart_downloads_action_play">播放</string>
+  <string name="morphe_music_smart_downloads_turn_on_title">要開啟智慧下載嗎？</string>
+  <string name="morphe_music_smart_downloads_turn_on_message">智慧下載已關閉。只有在開啟時才會下載歌曲</string>
+  <string name="morphe_music_smart_downloads_turn_on">開啟並下載</string>
+  <string name="morphe_music_smart_downloads_toast_turned_on">智慧下載已開啟</string>
+  <string name="morphe_music_smart_downloads_toast_turned_off">智慧下載已關閉</string>
+  <string name="morphe_music_smart_downloads_toast_queued_songs">已將 %s 首歌曲加入佇列</string>
+  <!-- Recommendations -->
+  <string name="morphe_music_smart_downloads_recommendations_header">推薦</string>
+  <string name="morphe_music_smart_downloads_recommendations_loading">正在尋找歌曲…</string>
+  <string name="morphe_music_smart_downloads_recommendations_empty">播放幾首歌曲以獲得推薦</string>
+  <string name="morphe_music_smart_downloads_recommendations_refresh">重新整理推薦</string>
+  <string name="morphe_music_smart_downloads_recommendations_reset">重設推薦</string>
+  <string name="morphe_music_smart_downloads_toast_recommendations_reset">推薦已重設</string>
+  <string name="morphe_music_smart_downloads_recommendation_match">%s%% 相符</string>
+  <string name="morphe_music_smart_downloads_recommendation_similar">與 %s 相似</string>
+  <string name="morphe_music_smart_downloads_recommendation_played">來自你最近的播放</string>
+  <string name="morphe_music_smart_downloads_activity_recommended">為你推薦</string>
+  <string name="morphe_music_smart_downloads_action_download">下載</string>
+  <string name="morphe_music_smart_downloads_action_not_interested">不感興趣</string>
+  <string name="morphe_music_smart_downloads_action_less_like_this">減少顯示類似內容</string>
+  <string name="morphe_music_smart_downloads_toast_hidden">推薦已隱藏</string>
+  <string name="morphe_music_smart_downloads_toast_less_like_this">將減少推薦類似的歌曲</string>
+  <!-- Library -->
+  <string name="morphe_music_smart_downloads_library">已下載歌曲</string>
+  <string name="morphe_music_smart_downloads_library_count">%1$s/%2$s 首歌曲</string>
+  <string name="morphe_music_smart_downloads_library_empty">找不到歌曲</string>
+  <string name="morphe_music_smart_downloads_sort_title">標題</string>
+  <string name="morphe_music_smart_downloads_sort_artist">藝人</string>
+  <!-- Storage -->
+  <string name="morphe_music_smart_downloads_storage_limit">智慧下載可使用的 %s</string>
+  <string name="morphe_music_smart_downloads_storage_used">此裝置已使用</string>
+  <string name="morphe_music_smart_downloads_storage_free">此裝置的可用空間</string>
+  <string name="morphe_music_smart_downloads_storage_total">此裝置的總容量</string>
+  <string name="morphe_music_smart_downloads_storage_songs">依大小排列的歌曲</string>
+  <!-- Pinned songs -->
+  <string name="morphe_music_smart_downloads_pinned">已釘選歌曲</string>
+  <string name="morphe_music_smart_downloads_pinned_summary">已釘選的歌曲永遠不會被清除</string>
+  <string name="morphe_music_smart_downloads_pinned_empty">尚未釘選任何歌曲</string>
+  <string name="morphe_music_smart_downloads_pin_songs">釘選歌曲</string>
+  <!-- Queue -->
+  <string name="morphe_music_smart_downloads_queue">佇列</string>
+  <string name="morphe_music_smart_downloads_queue_empty">佇列是空的</string>
+  <string name="morphe_music_smart_downloads_queue_none_downloading">沒有歌曲正在下載</string>
+  <string name="morphe_music_smart_downloads_queue_waiting">正在等待</string>
+  <string name="morphe_music_smart_downloads_queue_turned_off">智慧下載已關閉</string>
+  <string name="morphe_music_smart_downloads_queue_wifi">等待 Wi-Fi</string>
+  <string name="morphe_music_smart_downloads_queue_battery">已暫停，電量不足</string>
+  <string name="morphe_music_smart_downloads_queue_storage">已暫停，可用儲存空間不足</string>
+  <string name="morphe_music_smart_downloads_queue_remove">從佇列中移除</string>
+  <string name="morphe_music_smart_downloads_toast_dequeued">已從佇列中移除</string>
+  <string name="morphe_music_smart_downloads_action_cancel">取消下載</string>
+  <string name="morphe_music_smart_downloads_toast_canceled">下載已取消</string>
+  <string name="morphe_music_smart_downloads_cancel_unavailable">無法再取消此下載</string>
+  <string name="morphe_music_smart_downloads_reason_canceled">已由你取消</string>
+  <string name="morphe_music_smart_downloads_not_downloaded">未下載</string>
+  <string name="morphe_music_smart_downloads_enough_plays">已播放足夠次數可下載</string>
+  <string name="morphe_music_smart_downloads_missing_plays">還需播放次數：%s</string>
+  <string name="morphe_music_smart_downloads_only_opened">僅開啟，今天後將被遺忘</string>
+  <string name="morphe_music_smart_downloads_clear_opened">清除未播放項目</string>
+  <string name="morphe_music_smart_downloads_toast_opened_cleared">已清除 %s 首未播放歌曲</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">例如：隱藏升級按鈕、顯示歌詞、跳過贊助片段</string>
   <string name="morphe_settings_assistant_offtopic_note">我只能找到自訂和修改 YouTube Music 應用程式的設定。請嘗試輸入例如 \"隱藏更新按鈕\" 或 \"顯示歌詞\"</string>

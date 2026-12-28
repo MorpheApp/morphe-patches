@@ -2314,6 +2314,9 @@ Seznam se stahuje z GitHubu a videa jsou filtrována na vašem zařízení"</str
   <string name="morphe_auto_pause_on_screen_lock_off">Vypnuto</string>
   <string name="morphe_auto_pause_on_screen_lock_always">Vždy pozastavit při zamknutí</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">Pozastavit, pokud není připojeno bezdrátové audio</string>
+  <string name="morphe_media_notification_only_in_background_title">Oznámení médií pouze na pozadí</string>
+  <string name="morphe_media_notification_only_in_background_summary">Zobrazovat oznámení médií až po opuštění aplikace, aby ovládací prvky hudební aplikace zůstaly viditelné během přehrávání videa</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">Ponechat Samsung Now Bar nebo oznámení jiného hudebního přehrávače během sledování videa</string>
   <string name="morphe_remove_background_playback_restrictions_title">Odstranit omezení přehrávání na pozadí</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Umožněte přehrávání zvuku při vypnutém displeji, zamčeném telefonu nebo po přepnutí na jinou aplikaci</string>
   <string name="morphe_shorts_disable_background_playback_title">Zakázat přehrávání na pozadí</string>
@@ -2540,8 +2543,8 @@ Pokud si těchto problémů všimnete, vypněte toto nastavení."</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Obnovit staré chování titulků</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Obnovit staré uložení do playlistu</string>
-  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Vypnout tučné ikony</string>
-  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 – Obnovit název kanálu pod přehrávačem videa</string>
+  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Zakázat tučné ikony</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Obnovit název kanálu pod přehrávačem videa</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">Spoofovat rozměry zařízení</string>
   <string name="morphe_spoof_device_dimensions_ai_hint">Napodobte vyšší rozlišení obrazovky, aby YouTube nabízel možnosti přehrávání ve 1440p nebo 4K</string>
@@ -2948,6 +2951,8 @@ Klepnutím zde otevřete OpenRouter.ai"</string>
   <string name="morphe_vot_yandex_failed_source_audio">Zvuk tohoto videa pro Yandex nelze získat</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex nepřekládá videa delší než 4 hodiny</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex toto video nedokázal přeložit</string>
+  <string name="morphe_vot_yandex_fallback_title">Záložní hlas pro Yandex</string>
+  <string name="morphe_vot_yandex_fallback_summary">Použít jiný hlas, zatímco Yandex připravuje překlad, nebo pokud selže. Vypněte pro přehrání původního zvuku</string>
   <string name="morphe_vot_yandex_intro_title">Hlasy Yandexu</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex překládá i mluví, takže poskytovatel překladu se používá jen do doby, než bude hlas Yandexu připraven.\n\nYandex obdrží odkaz a název každého videa, které přeložíte, a vaši IP adresu. Pokud video dosud nikdo nepřeložil, stáhne se jeho zvuk a odešle se Yandexu. To zabere přibližně 0,7 MB za každou minutu videa, i při mobilních datech"</string>
   <!-- Which part of a file is being sent, such as "Part 1 of 3". -->
@@ -2969,7 +2974,7 @@ Token nikdy nesdílejte, poskytuje přístup k vašemu účtu Yandex."</string>
   <string name="morphe_vot_yandex_track_downloading">Stahování překladu: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex překládá</string>
   <string name="morphe_vot_yandex_uploading">Odesílání zvuku do Yandexu</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex, živě</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, živý hlas</string>
   <string name="morphe_vot_yandex_voice_live_summary">Co nejvěrněji klonuje původní hlas. Vyžaduje účet Yandex</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

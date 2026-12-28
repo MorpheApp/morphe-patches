@@ -2317,6 +2317,9 @@ Second \"item\" text"</string>
   <string name="morphe_auto_pause_on_screen_lock_off">Ανενεργό</string>
   <string name="morphe_auto_pause_on_screen_lock_always">Πάντα παύση όταν η συσκευή είναι κλειδωμένη</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">Παύση εκτός αν είναι συνδεδεμένη ασύρματη συσκευή ήχου</string>
+  <string name="morphe_media_notification_only_in_background_title">Ειδοποίηση πολυμέσων μόνο στο παρασκήνιο</string>
+  <string name="morphe_media_notification_only_in_background_summary">Εμφάνιση της ειδοποίησης πολυμέσων μόνο μετά την έξοδο από την εφαρμογή, ώστε τα χειριστήρια πολυμέσων μιας εφαρμογής μουσικής να παραμένουν ορατά όσο αναπαράγεται ένα βίντεο</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">Διατήρηση της Samsung Now Bar ή της ειδοποίησης άλλου προγράμματος αναπαραγωγής μουσικής κατά την παρακολούθηση βίντεο</string>
   <string name="morphe_remove_background_playback_restrictions_title">Κατάργηση περιορισμών αναπαραγωγής στο παρασκήνιο</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Διατήρηση της αναπαραγωγής ήχου με την οθόνη απενεργοποιημένη, ενώ το τηλέφωνο είναι κλειδωμένο ή μετά τη μεταключение σε μια άλλη εφαρμογή</string>
   <string name="morphe_shorts_disable_background_playback_title">Απενεργοποίηση αναπαραγωγής παρασκηνίου</string>
@@ -2541,10 +2544,10 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_player_screen_summary">Επιλέξτε ποια στοιχεία εμφανίζονται στον προβολέα Shorts</string>
   <string name="morphe_translation_screen_summary">Γλώσσα και υπηρεσία που χρησιμοποιούνται για τη μετάφραση ζωντανής συνομιλίας, σχολίων και αναρτήσεων</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
-  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Επαναφορά παλιάς συμπεριφοράς λεζάντων</string>
+  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Επαναφορά της παλιάς συμπεριφοράς υποτίτλων</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Επαναφορά παλιάς αποθήκευσης σε λίστα αναπαραγωγής</string>
   <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Απενεργοποίηση έντονων εικονιδίων</string>
-  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Επαναφορά ονόματος καναλιού κάτω από τον πρόγραμμα αναπαραγωγής βίντεο</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Επαναφορά του ονόματος καναλιού κάτω από το πρόγραμμα αναπαραγωγής βίντεο</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">Παραποίηση διαστάσεων συσκευής</string>
   <string name="morphe_spoof_device_dimensions_ai_hint">Προσομοίωση μεγαλύτερης ανάλυσης οθόνης ώστε το YouTube να προσφέρει επιλογές αναπαραγωγής 1440p ή 4K</string>
@@ -2951,6 +2954,8 @@ AVC (H.264)
   <string name="morphe_vot_yandex_failed_source_audio">Δεν ήταν δυνατή η λήψη του ήχου αυτού του βίντεο για το Yandex</string>
   <string name="morphe_vot_yandex_failed_too_long">Το Yandex δεν μεταφράζει βίντεο διάρκειας άνω των 4 ωρών</string>
   <string name="morphe_vot_yandex_failed_translation">Το Yandex δεν μπόρεσε να μεταφράσει αυτό το βίντεο</string>
+  <string name="morphe_vot_yandex_fallback_title">Εναλλακτική φωνή για Yandex</string>
+  <string name="morphe_vot_yandex_fallback_summary">Χρησιμοποιήστε άλλη φωνή όσο το Yandex ετοιμάζει τη μετάφραση ή αν αποτύχει. Απενεργοποιήστε για να ακούσετε αντί αυτού το αρχικό ηχητικό κομμάτι</string>
   <string name="morphe_vot_yandex_intro_title">Φωνές Yandex</string>
   <string name="morphe_vot_yandex_intro_message">"Το Yandex μεταφράζει και μιλά, οπότε ο πάροχος μετάφρασης χρησιμοποιείται μόνο μέχρι να είναι έτοιμη η φωνή Yandex.
 
@@ -2978,7 +2983,7 @@ AVC (H.264)
   <string name="morphe_vot_yandex_track_downloading">Λήψη της μετάφρασης: %s%%</string>
   <string name="morphe_vot_yandex_translating">Το Yandex μεταφράζει</string>
   <string name="morphe_vot_yandex_uploading">Αποστολή του ήχου στο Yandex</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex, ζωντανά</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, ζωντανή φωνή</string>
   <string name="morphe_vot_yandex_voice_live_summary">Κλωνοποιεί την αρχική φωνή όσο πιο πιστά γίνεται. Απαιτεί λογαριασμό Yandex</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

@@ -1316,7 +1316,7 @@ SponsorBlock সেগমেন্ট রেকর্ড করতে নিচ�
   <string name="morphe_music_lyrics_ai_section_no_text">সেকশন সনাক্ত করার জন্য কোনো লিরিক্স নেই</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - বোল্ড আইকন নিষ্ক্রিয় করুন</string>
-  <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - প্লেয়ার আপ নেক্সট, লিরিক্স এবং সম্পর্কিত ট্যাব পুনরুদ্ধার করুন</string>
+  <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - প্লেয়ারের Up next, Lyrics ও Related ট্যাব পুনরুদ্ধার করুন</string>
   <!-- Shared YouTube Music strings -->
   <string name="morphe_music_manage">ব্যবস্থাপনা করুন</string>
   <string name="morphe_music_opacity_title">স্বচ্ছতা</string>
@@ -1496,20 +1496,14 @@ SponsorBlock সেগমেন্ট রেকর্ড করতে নিচ�
   <string name="morphe_music_smart_downloads_toast_pinned">স্মার্ট ডাউনলোডে পিন করা হয়েছে</string>
   <string name="morphe_music_smart_downloads_toast_unpinned">স্মার্ট ডাউনলোড থেকে আনপিন করা হয়েছে</string>
   <string name="morphe_music_smart_downloads_dashboard_title">স্মার্ট ডাউনলোড</string>
-  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s কিউতে আছে</string>
   <string name="morphe_music_smart_downloads_search_hint">শিরোনাম বা শিল্পী খুঁজুন</string>
-  <string name="morphe_music_smart_downloads_sort_prefix">সর্ট: %s</string>
-  <string name="morphe_music_smart_downloads_sort_score">স্কোর</string>
   <string name="morphe_music_smart_downloads_sort_plays">প্লেজ</string>
   <string name="morphe_music_smart_downloads_sort_recent">সাম্প্রতিক</string>
   <string name="morphe_music_smart_downloads_sort_size">সাইজ</string>
   <string name="morphe_music_smart_downloads_tab_tracks">গান</string>
-  <string name="morphe_music_smart_downloads_tab_overview">সারসংক্ষেপ</string>
   <string name="morphe_music_smart_downloads_tab_activity">অ্যাক্টিভিটি</string>
-  <string name="morphe_music_smart_downloads_tab_insights">ইনসাইটস</string>
   <string name="morphe_music_smart_downloads_btn_backup">ব্যাক আপ</string>
   <string name="morphe_music_smart_downloads_btn_restore">রিস্টোর</string>
-  <string name="morphe_music_smart_downloads_btn_close">বন্ধ করুন</string>
   <string name="morphe_music_smart_downloads_backup_saved">ব্যাকআপ %s-এ সংরক্ষণ করা হয়েছে</string>
   <string name="morphe_music_smart_downloads_backup_failed">ব্যাকআপ সংরক্ষণ করা সম্ভব হয়নি</string>
   <string name="morphe_music_smart_downloads_restore_ok">%1$s টি গান পুনরুদ্ধার করা হয়েছে, %2$s টি কিউতে রাখা হয়েছে</string>
@@ -1532,28 +1526,7 @@ SponsorBlock সেগমেন্ট রেকর্ড করতে নিচ�
   <string name="morphe_music_smart_downloads_tag_pinned">পিন করা হয়েছে</string>
   <string name="morphe_music_smart_downloads_tag_protected">সুরক্ষিত</string>
   <string name="morphe_music_smart_downloads_tag_liked">পছন্দ করা হয়েছে</string>
-  <string name="morphe_music_smart_downloads_overview_text">"গান
-- ডাউনলোড করা হয়েছে: %1$s / %2$s
-- ডাউনলোড হচ্ছে: %3$s
-- পিন করা: %4$s
-- সুরক্ষিত: %5$s
-- পছন্দ করা: %6$s
-- কিউতে থাকা: %7$s
-- ব্যর্থ: %8$s
-
-স্টোরেজ
-- ব্যবহৃত (আনুমানিক): %9$s MB
-- সর্বোচ্চ: %10$s MB (%11$s)
-- বাকি আছে: %12$s MB
-- ডিভাইসে খালি জায়গা: %13$s MB
-- ক্লিনআপ: %14$s
-- পরিষ্কার করার জন্য গান: %15$s"</string>
   <string name="morphe_music_smart_downloads_activity_empty">এখনো কোনো অ্যাক্টিভিটি নেই</string>
-  <string name="morphe_music_smart_downloads_insights_top">সবচেয়ে বেশি বাজানো</string>
-  <string name="morphe_music_smart_downloads_insights_approaching">প্রায় যথেষ্ট বাজানো হয়েছে</string>
-  <string name="morphe_music_smart_downloads_insights_none">কিছু নয়</string>
-  <string name="morphe_music_smart_downloads_insights_queue">কিউ</string>
-  <string name="morphe_music_smart_downloads_insights_queue_empty">সারি খালি</string>
   <string name="morphe_music_smart_downloads_clear_title">ক্লিন আপ</string>
   <string name="morphe_music_smart_downloads_clear_opt_preview">পরিষ্কার করার গানগুলো দেখান</string>
   <string name="morphe_music_smart_downloads_clear_opt_select">গানগুলো সরিয়ে ফেলুন</string>
@@ -1574,6 +1547,79 @@ SponsorBlock সেগমেন্ট রেকর্ড করতে নিচ�
   <string name="morphe_music_smart_downloads_confirm_clear_msg">পিন করা এবং সুরক্ষিত গানগুলো রাখা হবে</string>
   <string name="morphe_music_smart_downloads_clear_btn">সরান</string>
   <string name="morphe_music_smart_downloads_cleared_toast">গানগুলো সরানো হয়েছে</string>
+  <string name="morphe_music_smart_downloads_recommendations_title">গানের সুপারিশ</string>
+  <string name="morphe_music_smart_downloads_recommendations_summary">আপনি প্রায়ই যেসব গান চালান তার মতো গান সুপারিশ করুন</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_title">স্মার্ট ডাউনলোড বোতাম দেখান</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_summary">উপরের বারে স্মার্ট ডাউনলোড খোলার বোতাম দেখানো হয়</string>
+  <string name="morphe_music_smart_downloads_back">ফিরে যান</string>
+  <string name="morphe_music_smart_downloads_more">আরও বিকল্প</string>
+  <string name="morphe_music_smart_downloads_see_all">সব দেখুন</string>
+  <string name="morphe_music_smart_downloads_refresh">রিফ্রেশ করুন</string>
+  <string name="morphe_music_smart_downloads_settings">সেটিংস</string>
+  <string name="morphe_music_smart_downloads_recent">সাম্প্রতিক কার্যকলাপ</string>
+  <string name="morphe_music_smart_downloads_sync">YouTube Music-এর ডাউনলোডের সাথে সিঙ্ক করুন</string>
+  <string name="morphe_music_smart_downloads_toast_synced">ডাউনলোড সিঙ্ক হয়েছে</string>
+  <string name="morphe_music_smart_downloads_action_play">চালান</string>
+  <string name="morphe_music_smart_downloads_turn_on_title">স্মার্ট ডাউনলোড চালু করবেন?</string>
+  <string name="morphe_music_smart_downloads_turn_on_message">স্মার্ট ডাউনলোড বন্ধ আছে। এটি চালু থাকলেই কেবল গান ডাউনলোড হয়</string>
+  <string name="morphe_music_smart_downloads_turn_on">চালু করুন এবং ডাউনলোড করুন</string>
+  <string name="morphe_music_smart_downloads_toast_turned_on">স্মার্ট ডাউনলোড চালু আছে</string>
+  <string name="morphe_music_smart_downloads_toast_turned_off">স্মার্ট ডাউনলোড বন্ধ আছে</string>
+  <string name="morphe_music_smart_downloads_toast_queued_songs">%s টি গান সারিতে যোগ করা হয়েছে</string>
+  <!-- Recommendations -->
+  <string name="morphe_music_smart_downloads_recommendations_header">সুপারিশ</string>
+  <string name="morphe_music_smart_downloads_recommendations_loading">গান খোঁজা হচ্ছে…</string>
+  <string name="morphe_music_smart_downloads_recommendations_empty">সুপারিশ পেতে কয়েকটি গান চালান</string>
+  <string name="morphe_music_smart_downloads_recommendations_refresh">সুপারিশ রিফ্রেশ করুন</string>
+  <string name="morphe_music_smart_downloads_recommendations_reset">সুপারিশ রিসেট করুন</string>
+  <string name="morphe_music_smart_downloads_toast_recommendations_reset">সুপারিশ রিসেট করা হয়েছে</string>
+  <string name="morphe_music_smart_downloads_recommendation_match">%s%% মিল</string>
+  <string name="morphe_music_smart_downloads_recommendation_similar">%s-এর মতো</string>
+  <string name="morphe_music_smart_downloads_recommendation_played">আপনার সাম্প্রতিক চালানো থেকে</string>
+  <string name="morphe_music_smart_downloads_activity_recommended">আপনার জন্য সুপারিশকৃত</string>
+  <string name="morphe_music_smart_downloads_action_download">ডাউনলোড</string>
+  <string name="morphe_music_smart_downloads_action_not_interested">আগ্রহী নই</string>
+  <string name="morphe_music_smart_downloads_action_less_like_this">এর মতো আর কম দেখান</string>
+  <string name="morphe_music_smart_downloads_toast_hidden">সুপারিশ লুকানো হয়েছে</string>
+  <string name="morphe_music_smart_downloads_toast_less_like_this">এই ধরনের আরও কম গান সুপারিশ করা হবে</string>
+  <!-- Library -->
+  <string name="morphe_music_smart_downloads_library">ডাউনলোড করা গান</string>
+  <string name="morphe_music_smart_downloads_library_count">%1$s/%2$s টি গান</string>
+  <string name="morphe_music_smart_downloads_library_empty">কোনো গান পাওয়া যায়নি</string>
+  <string name="morphe_music_smart_downloads_sort_title">শিরোনাম</string>
+  <string name="morphe_music_smart_downloads_sort_artist">শিল্পী</string>
+  <!-- Storage -->
+  <string name="morphe_music_smart_downloads_storage_limit">স্মার্ট ডাউনলোড ব্যবহারযোগ্য %s-এর মধ্যে</string>
+  <string name="morphe_music_smart_downloads_storage_used">এই ডিভাইসে ব্যবহৃত</string>
+  <string name="morphe_music_smart_downloads_storage_free">এই ডিভাইসে খালি</string>
+  <string name="morphe_music_smart_downloads_storage_total">এই ডিভাইসে মোট</string>
+  <string name="morphe_music_smart_downloads_storage_songs">আকার অনুযায়ী গান</string>
+  <!-- Pinned songs -->
+  <string name="morphe_music_smart_downloads_pinned">পিন করা গান</string>
+  <string name="morphe_music_smart_downloads_pinned_summary">পিন করা গান কখনো মুছে ফেলা হয় না</string>
+  <string name="morphe_music_smart_downloads_pinned_empty">এখনো কোনো গান পিন করা হয়নি</string>
+  <string name="morphe_music_smart_downloads_pin_songs">গান পিন করুন</string>
+  <!-- Queue -->
+  <string name="morphe_music_smart_downloads_queue">সারি</string>
+  <string name="morphe_music_smart_downloads_queue_empty">সারি খালি</string>
+  <string name="morphe_music_smart_downloads_queue_none_downloading">কোনো গান ডাউনলোড হচ্ছে না</string>
+  <string name="morphe_music_smart_downloads_queue_waiting">অপেক্ষারত</string>
+  <string name="morphe_music_smart_downloads_queue_turned_off">স্মার্ট ডাউনলোড বন্ধ আছে</string>
+  <string name="morphe_music_smart_downloads_queue_wifi">Wi-Fi-এর জন্য অপেক্ষা করছে</string>
+  <string name="morphe_music_smart_downloads_queue_battery">বিরতি দেওয়া হয়েছে, ব্যাটারি কম</string>
+  <string name="morphe_music_smart_downloads_queue_storage">বিরতি দেওয়া হয়েছে, পর্যাপ্ত খালি স্টোরেজ নেই</string>
+  <string name="morphe_music_smart_downloads_queue_remove">সারি থেকে সরান</string>
+  <string name="morphe_music_smart_downloads_toast_dequeued">সারি থেকে সরানো হয়েছে</string>
+  <string name="morphe_music_smart_downloads_action_cancel">ডাউনলোড বাতিল করুন</string>
+  <string name="morphe_music_smart_downloads_toast_canceled">ডাউনলোড বাতিল হয়েছে</string>
+  <string name="morphe_music_smart_downloads_cancel_unavailable">ডাউনলোড আর বাতিল করা যাবে না</string>
+  <string name="morphe_music_smart_downloads_reason_canceled">আপনার দ্বারা বাতিল</string>
+  <string name="morphe_music_smart_downloads_not_downloaded">ডাউনলোড করা হয়নি</string>
+  <string name="morphe_music_smart_downloads_enough_plays">ডাউনলোডের জন্য যথেষ্ট চালানো হয়েছে</string>
+  <string name="morphe_music_smart_downloads_missing_plays">আরও চালানো প্রয়োজন: %s</string>
+  <string name="morphe_music_smart_downloads_only_opened">শুধু খোলা হয়েছে, আজকের পর ভুলে যাওয়া হবে</string>
+  <string name="morphe_music_smart_downloads_clear_opened">না চালানো গান মুছুন</string>
+  <string name="morphe_music_smart_downloads_toast_opened_cleared">%s টি না চালানো গান মুছে ফেলা হয়েছে</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">যেমন: আপগ্রেড বাটন লুকিয়ে রাখা, লিরিক্স দেখানো, স্পনসর্ড সেগমেন্টগুলো স্কিপ করা</string>
   <string name="morphe_settings_assistant_offtopic_note">আমি শুধুমাত্র YouTube Music অ্যাপটি কাস্টমাইজ এবং মোড করার সেটিংসগুলি খুঁজে পাই। \"আপগ্রেড বোতামটি হাইড করুন\" বা \"লিরিক্স দেখান\" এর মতো কিছু চেষ্টা করুন</string>

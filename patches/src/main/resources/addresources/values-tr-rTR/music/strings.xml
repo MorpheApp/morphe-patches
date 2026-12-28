@@ -1316,7 +1316,7 @@ SponsorBlock segmenti kaydetmek için aşağıya iki kez dokunun"</string>
   <string name="morphe_music_lyrics_ai_section_no_text">Bölümleri tespit edecek şarkı sözü yok</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - Kalın simgeleri devre dışı bırak</string>
-  <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - Çalardaki Sıradaki, Şarkı Sözleri ve İlgili sekmelerini geri yükle</string>
+  <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - Oynatıcı Sıradakiler, Şarkı Sözleri ve İlgili sekmelerini geri yükle</string>
   <!-- Shared YouTube Music strings -->
   <string name="morphe_music_manage">Yönet</string>
   <string name="morphe_music_opacity_title">Opaklık</string>
@@ -1496,20 +1496,14 @@ SponsorBlock segmenti kaydetmek için aşağıya iki kez dokunun"</string>
   <string name="morphe_music_smart_downloads_toast_pinned">Akıllı indirmelere sabitlendi</string>
   <string name="morphe_music_smart_downloads_toast_unpinned">Akıllı indirmelerden sabitleme kaldırıldı</string>
   <string name="morphe_music_smart_downloads_dashboard_title">Akıllı indirmeler</string>
-  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s kuyruğa alındı</string>
   <string name="morphe_music_smart_downloads_search_hint">Şarkı adı veya sanatçı ara</string>
-  <string name="morphe_music_smart_downloads_sort_prefix">Sırala: %s</string>
-  <string name="morphe_music_smart_downloads_sort_score">Puan</string>
   <string name="morphe_music_smart_downloads_sort_plays">Dinleme sayısı</string>
   <string name="morphe_music_smart_downloads_sort_recent">Yeni</string>
   <string name="morphe_music_smart_downloads_sort_size">Boyut</string>
   <string name="morphe_music_smart_downloads_tab_tracks">Şarkılar</string>
-  <string name="morphe_music_smart_downloads_tab_overview">Genel Bakış</string>
   <string name="morphe_music_smart_downloads_tab_activity">Etkinlik</string>
-  <string name="morphe_music_smart_downloads_tab_insights">İstatistikler</string>
   <string name="morphe_music_smart_downloads_btn_backup">Yedekle</string>
   <string name="morphe_music_smart_downloads_btn_restore">Geri Yükle</string>
-  <string name="morphe_music_smart_downloads_btn_close">Kapat</string>
   <string name="morphe_music_smart_downloads_backup_saved">Yedek %s\'ye kaydedildi</string>
   <string name="morphe_music_smart_downloads_backup_failed">Yedek kaydedilemedi</string>
   <string name="morphe_music_smart_downloads_restore_ok">%1$s şarkı geri yüklendi, %2$s sıraya alındı</string>
@@ -1532,28 +1526,7 @@ SponsorBlock segmenti kaydetmek için aşağıya iki kez dokunun"</string>
   <string name="morphe_music_smart_downloads_tag_pinned">Sabitlendi</string>
   <string name="morphe_music_smart_downloads_tag_protected">Korumalı</string>
   <string name="morphe_music_smart_downloads_tag_liked">Beğenildi</string>
-  <string name="morphe_music_smart_downloads_overview_text">"Şarkılar
-- İndirilenler: %1$s / %2$s
-- İndirilmekte olan: %3$s
-- Sabitlenenler: %4$s
-- Korunanlar: %5$s
-- Beğenilenler: %6$s
-- Kuyruktakiler: %7$s
-- Hatalı: %8$s
-
-Depolama
-- Kullanılan (tahmini): %9$s MB
-- Maksimum: %10$s MB (%11$s)
-- Kalan: %12$s MB
-- Cihazdaki boş alan: %13$s MB
-- Temizlik: %14$s
-- Temizlenecek şarkılar: %15$s"</string>
   <string name="morphe_music_smart_downloads_activity_empty">Henüz etkinlik yok</string>
-  <string name="morphe_music_smart_downloads_insights_top">En çok çalınanlar</string>
-  <string name="morphe_music_smart_downloads_insights_approaching">Neredeyse yeterince çalındı</string>
-  <string name="morphe_music_smart_downloads_insights_none">Yok</string>
-  <string name="morphe_music_smart_downloads_insights_queue">Sıra</string>
-  <string name="morphe_music_smart_downloads_insights_queue_empty">Sıra boş</string>
   <string name="morphe_music_smart_downloads_clear_title">Temizle</string>
   <string name="morphe_music_smart_downloads_clear_opt_preview">Temizlenecek şarkıları göster</string>
   <string name="morphe_music_smart_downloads_clear_opt_select">Şarkıları kaldır</string>
@@ -1574,6 +1547,79 @@ Depolama
   <string name="morphe_music_smart_downloads_confirm_clear_msg">Sabitlenen ve korunan şarkılar tutulur</string>
   <string name="morphe_music_smart_downloads_clear_btn">Kaldır</string>
   <string name="morphe_music_smart_downloads_cleared_toast">Şarkılar kaldırıldı</string>
+  <string name="morphe_music_smart_downloads_recommendations_title">Şarkı önerileri</string>
+  <string name="morphe_music_smart_downloads_recommendations_summary">Sık çaldığınız şarkılara benzer şarkıları öner</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_title">Akıllı indirmeler düğmesini göster</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_summary">Akıllı indirmeleri açan düğme üst çubukta gösterilir</string>
+  <string name="morphe_music_smart_downloads_back">Geri</string>
+  <string name="morphe_music_smart_downloads_more">Daha fazla seçenek</string>
+  <string name="morphe_music_smart_downloads_see_all">Tümünü gör</string>
+  <string name="morphe_music_smart_downloads_refresh">Yenile</string>
+  <string name="morphe_music_smart_downloads_settings">Ayarlar</string>
+  <string name="morphe_music_smart_downloads_recent">Son etkinlik</string>
+  <string name="morphe_music_smart_downloads_sync">YouTube Music indirmeleriyle senkronize et</string>
+  <string name="morphe_music_smart_downloads_toast_synced">İndirmeler senkronize edildi</string>
+  <string name="morphe_music_smart_downloads_action_play">Oynat</string>
+  <string name="morphe_music_smart_downloads_turn_on_title">Akıllı indirmeler açılsın mı?</string>
+  <string name="morphe_music_smart_downloads_turn_on_message">Akıllı indirmeler kapalı. Şarkılar yalnızca açıkken indirilir</string>
+  <string name="morphe_music_smart_downloads_turn_on">Aç ve indir</string>
+  <string name="morphe_music_smart_downloads_toast_turned_on">Akıllı indirmeler açık</string>
+  <string name="morphe_music_smart_downloads_toast_turned_off">Akıllı indirmeler kapalı</string>
+  <string name="morphe_music_smart_downloads_toast_queued_songs">%s şarkı kuyruğa eklendi</string>
+  <!-- Recommendations -->
+  <string name="morphe_music_smart_downloads_recommendations_header">Öneriler</string>
+  <string name="morphe_music_smart_downloads_recommendations_loading">Şarkılar aranıyor…</string>
+  <string name="morphe_music_smart_downloads_recommendations_empty">Öneri almak için birkaç şarkı çalın</string>
+  <string name="morphe_music_smart_downloads_recommendations_refresh">Önerileri yenile</string>
+  <string name="morphe_music_smart_downloads_recommendations_reset">Önerileri sıfırla</string>
+  <string name="morphe_music_smart_downloads_toast_recommendations_reset">Öneriler sıfırlandı</string>
+  <string name="morphe_music_smart_downloads_recommendation_match">%s% eşleşme</string>
+  <string name="morphe_music_smart_downloads_recommendation_similar">%s şarkısına benzer</string>
+  <string name="morphe_music_smart_downloads_recommendation_played">Son çalmalarınızdan</string>
+  <string name="morphe_music_smart_downloads_activity_recommended">Sizin için önerilenler</string>
+  <string name="morphe_music_smart_downloads_action_download">İndir</string>
+  <string name="morphe_music_smart_downloads_action_not_interested">İlgimi çekmiyor</string>
+  <string name="morphe_music_smart_downloads_action_less_like_this">Bunun gibi daha az göster</string>
+  <string name="morphe_music_smart_downloads_toast_hidden">Öneri gizlendi</string>
+  <string name="morphe_music_smart_downloads_toast_less_like_this">Bunun gibi daha az şarkı önerilecek</string>
+  <!-- Library -->
+  <string name="morphe_music_smart_downloads_library">İndirilen şarkılar</string>
+  <string name="morphe_music_smart_downloads_library_count">%1$s/%2$s şarkı</string>
+  <string name="morphe_music_smart_downloads_library_empty">Şarkı bulunamadı</string>
+  <string name="morphe_music_smart_downloads_sort_title">Başlık</string>
+  <string name="morphe_music_smart_downloads_sort_artist">Sanatçı</string>
+  <!-- Storage -->
+  <string name="morphe_music_smart_downloads_storage_limit">Akıllı indirmelerin kullanabileceği %s</string>
+  <string name="morphe_music_smart_downloads_storage_used">Bu cihazda kullanılan</string>
+  <string name="morphe_music_smart_downloads_storage_free">Bu cihazda boş alan</string>
+  <string name="morphe_music_smart_downloads_storage_total">Bu cihazdaki toplam</string>
+  <string name="morphe_music_smart_downloads_storage_songs">Boyuta göre şarkılar</string>
+  <!-- Pinned songs -->
+  <string name="morphe_music_smart_downloads_pinned">Sabitlenmiş şarkılar</string>
+  <string name="morphe_music_smart_downloads_pinned_summary">Sabitlenmiş şarkılar hiçbir zaman temizlenmez</string>
+  <string name="morphe_music_smart_downloads_pinned_empty">Henüz sabitlenmiş şarkı yok</string>
+  <string name="morphe_music_smart_downloads_pin_songs">Şarkıları sabitle</string>
+  <!-- Queue -->
+  <string name="morphe_music_smart_downloads_queue">Sıra</string>
+  <string name="morphe_music_smart_downloads_queue_empty">Kuyruk boş</string>
+  <string name="morphe_music_smart_downloads_queue_none_downloading">Hiçbir şarkı indirilmiyor</string>
+  <string name="morphe_music_smart_downloads_queue_waiting">Bekleniyor</string>
+  <string name="morphe_music_smart_downloads_queue_turned_off">Akıllı indirmeler kapalı</string>
+  <string name="morphe_music_smart_downloads_queue_wifi">Wi-Fi bekleniyor</string>
+  <string name="morphe_music_smart_downloads_queue_battery">Duraklatıldı, pil düşük</string>
+  <string name="morphe_music_smart_downloads_queue_storage">Duraklatıldı, yeterli boş alan yok</string>
+  <string name="morphe_music_smart_downloads_queue_remove">Kuyruktan kaldır</string>
+  <string name="morphe_music_smart_downloads_toast_dequeued">Kuyruktan kaldırıldı</string>
+  <string name="morphe_music_smart_downloads_action_cancel">İndirmeyi iptal et</string>
+  <string name="morphe_music_smart_downloads_toast_canceled">İndirme iptal edildi</string>
+  <string name="morphe_music_smart_downloads_cancel_unavailable">İndirme artık iptal edilemez</string>
+  <string name="morphe_music_smart_downloads_reason_canceled">Siz iptal ettiniz</string>
+  <string name="morphe_music_smart_downloads_not_downloaded">İndirilmedi</string>
+  <string name="morphe_music_smart_downloads_enough_plays">İndirmek için yeterince çalındı</string>
+  <string name="morphe_music_smart_downloads_missing_plays">Daha fazla çalma gerekli: %s</string>
+  <string name="morphe_music_smart_downloads_only_opened">Yalnızca açıldı, bugünden sonra unutulur</string>
+  <string name="morphe_music_smart_downloads_clear_opened">Çalınmayanları temizle</string>
+  <string name="morphe_music_smart_downloads_toast_opened_cleared">%s çalınmayan şarkı temizlendi</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">ör. yükseltme düğmesini gizle, şarkı sözlerini göster, sponsorlu bölümleri atla</string>
   <string name="morphe_settings_assistant_offtopic_note">Sadece YouTube Music uygulamasını özelleştirmek ve modlamak için ayarlar bulabiliyorum. \"Yükseltme düğmesini gizle\" veya \"şarkı sözlerini göster\" gibi bir şeyler deneyin</string>

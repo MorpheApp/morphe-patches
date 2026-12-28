@@ -2317,6 +2317,9 @@ Daftar diunduh dari GitHub dan video difilter di perangkat Anda"</string>
   <string name="morphe_auto_pause_on_screen_lock_off">Nonaktif</string>
   <string name="morphe_auto_pause_on_screen_lock_always">Selalu jeda saat perangkat dikunci</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">Jeda kecuali jika audio nirkabel terhubung</string>
+  <string name="morphe_media_notification_only_in_background_title">Notifikasi media hanya di latar belakang</string>
+  <string name="morphe_media_notification_only_in_background_summary">Tampilkan notifikasi media hanya setelah meninggalkan aplikasi, sehingga kontrol media dari aplikasi musik tetap terlihat saat video diputar</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">Pertahankan Samsung Now Bar atau notifikasi dari pemutar musik lain saat menonton video</string>
   <string name="morphe_remove_background_playback_restrictions_title">Hapus pembatasan pemutaran latar belakang</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Tetap putar audio dengan layar mati, saat ponsel terkunci, atau setelah beralih ke aplikasi lain</string>
   <string name="morphe_shorts_disable_background_playback_title">Nonaktifkan pemutaran di latar belakang</string>
@@ -2951,6 +2954,8 @@ Ketuk di sini untuk membuka OpenRouter.ai"</string>
   <string name="morphe_vot_yandex_failed_source_audio">Tidak dapat mengambil audio video ini untuk Yandex</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex tidak dapat menerjemahkan video yang lebih dari 4 jam</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex tidak dapat menerjemahkan video ini</string>
+  <string name="morphe_vot_yandex_fallback_title">Suara cadangan untuk Yandex</string>
+  <string name="morphe_vot_yandex_fallback_summary">Gunakan suara lain saat Yandex menyiapkan terjemahan, atau jika gagal. Nonaktifkan untuk mendengar audio asli sebagai gantinya</string>
   <string name="morphe_vot_yandex_intro_title">Suara Yandex</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex menerjemahkan sekaligus mengucapkan, jadi penyedia terjemahan hanya digunakan hingga suara Yandex siap.
 
@@ -2978,7 +2983,7 @@ Jangan pernah membagikan token, karena token memberikan akses ke akun Yandex And
   <string name="morphe_vot_yandex_track_downloading">Mengunduh terjemahan: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex sedang menerjemahkan</string>
   <string name="morphe_vot_yandex_uploading">Mengirim audio ke Yandex</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex, langsung</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, suara langsung</string>
   <string name="morphe_vot_yandex_voice_live_summary">Mengkloning suara asli semirip mungkin. Memerlukan akun Yandex</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

@@ -2317,6 +2317,9 @@ Ang listahan ay idinada-download mula sa GitHub at ang mga video ay sinasala sa 
   <string name="morphe_auto_pause_on_screen_lock_off">Naka-off</string>
   <string name="morphe_auto_pause_on_screen_lock_always">Palaging i-pause kapag naka-lock</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">I-pause maliban kung nakakonekta ang wireless audio</string>
+  <string name="morphe_media_notification_only_in_background_title">Notipikasyon ng media sa background lamang</string>
+  <string name="morphe_media_notification_only_in_background_summary">Ipakita ang notipikasyon ng media lamang pagkatapos umalis sa app, para manatiling nakikita ang mga kontrol ng media ng music app habang may video na nagpe-play</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">Panatilihin ang Samsung Now Bar o ang notipikasyon ng ibang music player habang nanonood ng video</string>
   <string name="morphe_remove_background_playback_restrictions_title">Alisin ang mga paghihigpit sa pagtugtog sa likuran</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Panatilihing tumutugtog ang audio kahit nakapatay ang screen, naka-lock ang phone, o pagkatapos lumipat sa ibang app</string>
   <string name="morphe_shorts_disable_background_playback_title">Patayin ang pag-play ng Shorts sa likuran</string>
@@ -2541,9 +2544,9 @@ Kung mapapansin mo ang mga problemang ito, i-off ang setting na ito."</string>
   <string name="morphe_shorts_player_screen_summary">Pumili kung aling mga component ang lalabas sa Shorts player</string>
   <string name="morphe_translation_screen_summary">Wika at serbisyong ginamit para isalin ang live chat, mga komento at mga post</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
-  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Ibalik ang dating pag-uugali ng mga caption</string>
-  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Ibalik ang lumang save sa playlist</string>
-  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - I-disable ang mga bold na icon</string>
+  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Ibalik ang lumang behavior ng mga caption</string>
+  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Ibalik ang lumang save to playlist</string>
+  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - I-disable ang bold na mga icon</string>
   <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Ibalik ang pangalan ng channel sa ibaba ng video player</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">I-spoof ang device dimensions</string>
@@ -2951,6 +2954,8 @@ I-tap dito upang buksan ang OpenRouter.ai"</string>
   <string name="morphe_vot_yandex_failed_source_audio">Hindi nakuha ang audio ng video na ito para sa Yandex</string>
   <string name="morphe_vot_yandex_failed_too_long">Hindi isinasalin ng Yandex ang mga video na mas mahaba sa 4 na oras</string>
   <string name="morphe_vot_yandex_failed_translation">Hindi maisalin ng Yandex ang video na ito</string>
+  <string name="morphe_vot_yandex_fallback_title">Alternatibong boses para sa Yandex</string>
+  <string name="morphe_vot_yandex_fallback_summary">Gumamit ng ibang boses habang inihahanda ng Yandex ang salin, o kung sakaling mabigo ito. I-off para marinig ang orihinal na audio</string>
   <string name="morphe_vot_yandex_intro_title">Mga boses ng Yandex</string>
   <string name="morphe_vot_yandex_intro_message">"Parehong nagsasalin at nagsasalita ang Yandex, kaya ginagamit lang ang translation provider hanggang maging handa ang boses ng Yandex.
 
@@ -2978,7 +2983,7 @@ Huwag kailanman ibahagi ang token, dahil nagbibigay ito ng access sa iyong Yande
   <string name="morphe_vot_yandex_track_downloading">Dina-download ang salin: %s%%</string>
   <string name="morphe_vot_yandex_translating">Isinasalin ng Yandex</string>
   <string name="morphe_vot_yandex_uploading">Ipinapadala ang audio sa Yandex</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex, live</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, live na boses</string>
   <string name="morphe_vot_yandex_voice_live_summary">Ginagaya ang orihinal na boses nang kasing-tumpak hangga\'t maaari. Kailangan ng Yandex account</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

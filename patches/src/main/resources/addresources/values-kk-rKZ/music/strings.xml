@@ -1315,7 +1315,7 @@ SponsorBlock сегментін жазу үшін төменгі жағын ек
   <string name="morphe_music_lyrics_ai_section_apply">Бөлімдерді қолдану</string>
   <string name="morphe_music_lyrics_ai_section_no_text">Бөлімдерді анықтайтын мәтіндер жоқ</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
-  <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - Қалың белгілерді өшіру</string>
+  <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - Қалың белгішелерді өшіру</string>
   <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - Плеердің «Келесі», «Мәтіндер» және «Ұқсас» қойындыларын қалпына келтіру</string>
   <!-- Shared YouTube Music strings -->
   <string name="morphe_music_manage">Басқару</string>
@@ -1496,20 +1496,14 @@ SponsorBlock сегментін жазу үшін төменгі жағын ек
   <string name="morphe_music_smart_downloads_toast_pinned">Ақылды жүктеулерге бекітілді</string>
   <string name="morphe_music_smart_downloads_toast_unpinned">Ақылды жүктеулерден бекітілмей қойды</string>
   <string name="morphe_music_smart_downloads_dashboard_title">Ақылды жүктеулер</string>
-  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s кезекте</string>
   <string name="morphe_music_smart_downloads_search_hint">Атауын немесе орындаушыны іздеу</string>
-  <string name="morphe_music_smart_downloads_sort_prefix">Сұрыптау: %s</string>
-  <string name="morphe_music_smart_downloads_sort_score">Ұпай</string>
   <string name="morphe_music_smart_downloads_sort_plays">Ойнатулар</string>
   <string name="morphe_music_smart_downloads_sort_recent">Соңғылары</string>
   <string name="morphe_music_smart_downloads_sort_size">Көлемі</string>
   <string name="morphe_music_smart_downloads_tab_tracks">Әндер</string>
-  <string name="morphe_music_smart_downloads_tab_overview">Шолма</string>
   <string name="morphe_music_smart_downloads_tab_activity">Белсенділік</string>
-  <string name="morphe_music_smart_downloads_tab_insights">Талдау</string>
   <string name="morphe_music_smart_downloads_btn_backup">Көшірме жасау</string>
   <string name="morphe_music_smart_downloads_btn_restore">Қалпына келтіру</string>
-  <string name="morphe_music_smart_downloads_btn_close">Жабу</string>
   <string name="morphe_music_smart_downloads_backup_saved">Резервтік көшірме %s жеріне сақталды</string>
   <string name="morphe_music_smart_downloads_backup_failed">Резервтік көшірмені сақтау мүмкін болмады</string>
   <string name="morphe_music_smart_downloads_restore_ok">%1$s ән қалпына келтірілді, %2$s кезекте</string>
@@ -1532,28 +1526,7 @@ SponsorBlock сегментін жазу үшін төменгі жағын ек
   <string name="morphe_music_smart_downloads_tag_pinned">Бекітілді</string>
   <string name="morphe_music_smart_downloads_tag_protected">Қорғалды</string>
   <string name="morphe_music_smart_downloads_tag_liked">Ұнады</string>
-  <string name="morphe_music_smart_downloads_overview_text">"Әндер
-- Жүктелді: %1$s / %2$s
-- Жүктелуде: %3$s
-- Бекітілді: %4$s
-- Қорғалды: %5$s
-- Ұнады: %6$s
-- Кезекте: %7$s
-- Қате: %8$s
-
-Жад
-- Қолданылды (болжамды): %9$s МБ
-- Максималды: %10$s МБ (%11$s)
-- Қалды: %12$s МБ
-- Құрылғыда бос: %13$s МБ
-- Тазалау: %14$s
-- Тазаланатын әндер: %15$s"</string>
   <string name="morphe_music_smart_downloads_activity_empty">Әлі белсенділік жоқ</string>
-  <string name="morphe_music_smart_downloads_insights_top">Ең көп ойнатылғандары</string>
-  <string name="morphe_music_smart_downloads_insights_approaching">Жеткілікті ойнатуға аз қалды</string>
-  <string name="morphe_music_smart_downloads_insights_none">Жоқ</string>
-  <string name="morphe_music_smart_downloads_insights_queue">Кезек</string>
-  <string name="morphe_music_smart_downloads_insights_queue_empty">Кезек бос</string>
   <string name="morphe_music_smart_downloads_clear_title">Тазалау</string>
   <string name="morphe_music_smart_downloads_clear_opt_preview">Тазаланатын әндерді көрсету</string>
   <string name="morphe_music_smart_downloads_clear_opt_select">Әндерді жою</string>
@@ -1574,6 +1547,79 @@ SponsorBlock сегментін жазу үшін төменгі жағын ек
   <string name="morphe_music_smart_downloads_confirm_clear_msg">Бекітілген және қорғалған әндер сақталады</string>
   <string name="morphe_music_smart_downloads_clear_btn">Жою</string>
   <string name="morphe_music_smart_downloads_cleared_toast">Әндер жойылды</string>
+  <string name="morphe_music_smart_downloads_recommendations_title">Ән ұсыныстары</string>
+  <string name="morphe_music_smart_downloads_recommendations_summary">Жиі тыңдайтын әндеріңізге ұқсас әндерді ұсыну</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_title">Smart downloads түймесін көрсету</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_summary">Smart downloads ашатын түйме жоғарғы панельде көрсетіледі</string>
+  <string name="morphe_music_smart_downloads_back">Артқа</string>
+  <string name="morphe_music_smart_downloads_more">Қосымша опциялар</string>
+  <string name="morphe_music_smart_downloads_see_all">Барлығын көру</string>
+  <string name="morphe_music_smart_downloads_refresh">Жаңарту</string>
+  <string name="morphe_music_smart_downloads_settings">Параметрлер</string>
+  <string name="morphe_music_smart_downloads_recent">Соңғы әрекеттер</string>
+  <string name="morphe_music_smart_downloads_sync">YouTube Music жүктемелерімен синхрондау</string>
+  <string name="morphe_music_smart_downloads_toast_synced">Жүктемелер синхрондалды</string>
+  <string name="morphe_music_smart_downloads_action_play">Ойнату</string>
+  <string name="morphe_music_smart_downloads_turn_on_title">Smart downloads қосылсын ба?</string>
+  <string name="morphe_music_smart_downloads_turn_on_message">Smart downloads өшірулі. Әндер тек ол қосулы кезде ғана жүктеледі</string>
+  <string name="morphe_music_smart_downloads_turn_on">Қосу және жүктеу</string>
+  <string name="morphe_music_smart_downloads_toast_turned_on">Smart downloads қосулы</string>
+  <string name="morphe_music_smart_downloads_toast_turned_off">Smart downloads өшірулі</string>
+  <string name="morphe_music_smart_downloads_toast_queued_songs">Кезекке %s ән қосылды</string>
+  <!-- Recommendations -->
+  <string name="morphe_music_smart_downloads_recommendations_header">Ұсыныстар</string>
+  <string name="morphe_music_smart_downloads_recommendations_loading">Әндер табылуда…</string>
+  <string name="morphe_music_smart_downloads_recommendations_empty">Ұсыныстар алу үшін бірнеше ән ойнатыңыз</string>
+  <string name="morphe_music_smart_downloads_recommendations_refresh">Ұсыныстарды жаңарту</string>
+  <string name="morphe_music_smart_downloads_recommendations_reset">Ұсыныстарды қалпына келтіру</string>
+  <string name="morphe_music_smart_downloads_toast_recommendations_reset">Ұсыныстар қалпына келтірілді</string>
+  <string name="morphe_music_smart_downloads_recommendation_match">%s%% сәйкестік</string>
+  <string name="morphe_music_smart_downloads_recommendation_similar">%s ұқсас</string>
+  <string name="morphe_music_smart_downloads_recommendation_played">Соңғы ойнатқандарыңыздан</string>
+  <string name="morphe_music_smart_downloads_activity_recommended">Сізге ұсынылады</string>
+  <string name="morphe_music_smart_downloads_action_download">Жүктеу</string>
+  <string name="morphe_music_smart_downloads_action_not_interested">Қызықпайды</string>
+  <string name="morphe_music_smart_downloads_action_less_like_this">Осыған ұқсас аз көрсету</string>
+  <string name="morphe_music_smart_downloads_toast_hidden">Ұсыныс жасырылды</string>
+  <string name="morphe_music_smart_downloads_toast_less_like_this">Осыған ұқсас әндер азырақ ұсынылады</string>
+  <!-- Library -->
+  <string name="morphe_music_smart_downloads_library">Жүктелген әндер</string>
+  <string name="morphe_music_smart_downloads_library_count">%1$s/%2$s ән</string>
+  <string name="morphe_music_smart_downloads_library_empty">Әндер табылмады</string>
+  <string name="morphe_music_smart_downloads_sort_title">Атауы</string>
+  <string name="morphe_music_smart_downloads_sort_artist">Орындаушы</string>
+  <!-- Storage -->
+  <string name="morphe_music_smart_downloads_storage_limit">Smart downloads пайдалана алатын %s ішінен</string>
+  <string name="morphe_music_smart_downloads_storage_used">Осы құрылғыда пайдаланылған</string>
+  <string name="morphe_music_smart_downloads_storage_free">Осы құрылғыда бос</string>
+  <string name="morphe_music_smart_downloads_storage_total">Осы құрылғыдағы жалпы</string>
+  <string name="morphe_music_smart_downloads_storage_songs">Өлшем бойынша әндер</string>
+  <!-- Pinned songs -->
+  <string name="morphe_music_smart_downloads_pinned">Бекітілген әндер</string>
+  <string name="morphe_music_smart_downloads_pinned_summary">Бекітілген әндер ешқашан тазаланбайды</string>
+  <string name="morphe_music_smart_downloads_pinned_empty">Әлі ешбір ән бекітілмеген</string>
+  <string name="morphe_music_smart_downloads_pin_songs">Әндерді бекіту</string>
+  <!-- Queue -->
+  <string name="morphe_music_smart_downloads_queue">Кезек</string>
+  <string name="morphe_music_smart_downloads_queue_empty">Кезек бос</string>
+  <string name="morphe_music_smart_downloads_queue_none_downloading">Ешбір ән жүктelмеуде</string>
+  <string name="morphe_music_smart_downloads_queue_waiting">Күту</string>
+  <string name="morphe_music_smart_downloads_queue_turned_off">Smart downloads өшірулі</string>
+  <string name="morphe_music_smart_downloads_queue_wifi">Wi-Fi күтілуде</string>
+  <string name="morphe_music_smart_downloads_queue_battery">Кідіртілді, батарея заряды аз</string>
+  <string name="morphe_music_smart_downloads_queue_storage">Кідіртілді, бос жад жеткіліксіз</string>
+  <string name="morphe_music_smart_downloads_queue_remove">Кезектен алып тастау</string>
+  <string name="morphe_music_smart_downloads_toast_dequeued">Кезектен алынып тасталды</string>
+  <string name="morphe_music_smart_downloads_action_cancel">Жүктеуді болдырмау</string>
+  <string name="morphe_music_smart_downloads_toast_canceled">Жүктеу болдырылмады</string>
+  <string name="morphe_music_smart_downloads_cancel_unavailable">Жүктеуді енді болдырмау мүмкін емес</string>
+  <string name="morphe_music_smart_downloads_reason_canceled">Сіз болдырмадыңыз</string>
+  <string name="morphe_music_smart_downloads_not_downloaded">Жүктелмеген</string>
+  <string name="morphe_music_smart_downloads_enough_plays">Жүктеу үшін жеткілікті ойнатылған</string>
+  <string name="morphe_music_smart_downloads_missing_plays">Қосымша ойнату қажет: %s</string>
+  <string name="morphe_music_smart_downloads_only_opened">Тек ашылған, бүгеннен кейін ұмытылады</string>
+  <string name="morphe_music_smart_downloads_clear_opened">Ойнатылмағандарды тазалау</string>
+  <string name="morphe_music_smart_downloads_toast_opened_cleared">%s ойнатылмаған ән тазаланды</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">мысалы: жаңарту батырмасын жасыру, мәтіндерді көрсету, жарнамалық сегменттерді өткізу</string>
   <string name="morphe_settings_assistant_offtopic_note">Мен тек YouTube Music қолданбасын теңшеу және модификациялау бойынша параметрлерді табамын. \"жаңарту батырмасын жасыру\" немесе \"мәтіндерді көрсету\" сияқты нәрселерді байқап көріңіз</string>

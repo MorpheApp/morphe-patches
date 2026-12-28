@@ -1668,30 +1668,30 @@ Automotive レイアウト
   <string name="morphe_hide_stats_hidden_all_reset_title">全期間の除外動画数をリセットしますか？</string>
   <string name="morphe_show_full_feed_titles_title">フィードで動画タイトルを全文表示</string>
   <string name="morphe_show_full_feed_titles_summary">フィード、チャンネル動画、プレイリスト、登録チャンネル、視聴履歴内の長い動画タイトルを折り返して表示します</string>
-  <string name="morphe_unwatched_videos_screen_title">未視聴の動画</string>
+  <string name="morphe_unwatched_videos_screen_title">動画の未視聴フィルタ</string>
   <string name="morphe_unwatched_videos_screen_summary">視聴済み動画をフィルタリングし、ツールバーの切り替えスイッチを表示する場所を選択します</string>
   <string name="morphe_hide_watched_videos_title">視聴済み動画を非表示</string>
   <string name="morphe_hide_watched_videos_summary">視聴進捗が選択した割合に達した動画を非表示にします</string>
   <string name="morphe_watched_video_percentage_title">視聴済み割合</string>
   <string name="morphe_watched_video_percentage_ai_hint">ビデオをどれくらい視聴したかを、サムネイル上のバーで表示します</string>
   <string name="morphe_watched_video_percentage_summary">ビデオを視聴済みとしてカウントするための最小視聴進捗率</string>
-  <string name="morphe_unwatched_videos_button_title">ツールバーの切り替えスイッチを表示</string>
-  <string name="morphe_unwatched_videos_button_summary">ツールバーからすべてのビデオと未視聴のビデオを切り替えます</string>
-  <string name="morphe_unwatched_videos_screens_title">切り替えスイッチを表示してフィルターをオンにする</string>
+  <string name="morphe_unwatched_videos_button_title">ツールバーに切り替えボタンを表示</string>
+  <string name="morphe_unwatched_videos_button_summary">未視聴の動画のみを表示するフィルタのオン / オフを切り替えるボタンをツールバーに表示します</string>
+  <string name="morphe_unwatched_videos_screens_title">切り替えボタンを表示 &amp; フィルタを適用</string>
   <string name="morphe_unwatched_videos_home_title">ホーム</string>
   <string name="morphe_unwatched_videos_subscriptions_title">登録チャンネル</string>
   <string name="morphe_unwatched_videos_search_title">検索結果</string>
   <string name="morphe_unwatched_videos_channels_title">チャンネル ページ</string>
   <string name="morphe_unwatched_videos_related_title">関連動画</string>
-  <string name="morphe_unwatched_videos_about_category_title">未視聴のビデオについて</string>
+  <string name="morphe_unwatched_videos_about_category_title">動画の未視聴フィルタについて</string>
   <string name="morphe_unwatched_videos_about_summary">"動画はサムネイルの視聴進捗バーによって非表示になります
 進捗バーのない動画は常に表示されます。Shorts、再生リスト、ミックスは非表示になることはありません
 選択された画面はフィルタリングされ、ツールバーの切り替えが表示されます。関連動画はフィルタリングされますが、切り替えはありません
 ツールバーの切り替えはページを再読み込みします。ここでフィルターを変更した後は、ページを更新するか開き直すと再度フィルタリングされます"</string>
-  <string name="morphe_unwatched_videos_show_all">すべての動画を表示</string>
+  <string name="morphe_unwatched_videos_show_all">すべての動画を表示する</string>
   <string name="morphe_unwatched_videos_chip">未視聴</string>
-  <string name="morphe_unwatched_videos_show_unwatched">未視聴の動画を表示</string>
-  <string name="morphe_unwatched_videos_refresh">動画フィルターを適用するには、このページを更新または再して開いてください</string>
+  <string name="morphe_unwatched_videos_show_unwatched">未視聴の動画のみを表示する</string>
+  <string name="morphe_unwatched_videos_refresh">未視聴フィルタを適用するには、このページを更新するか開き直してください</string>
   <string name="morphe_hide_videos_by_duration_screen_title">再生時間のフィルタ</string>
   <string name="morphe_hide_videos_by_duration_screen_summary">フィードや検索結果で、短すぎる、または長すぎる動画を非表示にします</string>
   <string name="morphe_hide_videos_by_duration_about_summary">"ホーム / 登録チャンネル / 検索において、再生時間に基づいて動画を非表示にするフィルタリングが行われます
@@ -2318,6 +2318,9 @@ AI について扱っているだけのチャンネルや、動画の一部に A
   <string name="morphe_auto_pause_on_screen_lock_off">オフ</string>
   <string name="morphe_auto_pause_on_screen_lock_always">常に一時停止</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">ワイヤレス オーディオ機器の接続時を除き一時停止</string>
+  <string name="morphe_media_notification_only_in_background_title">バックグラウンド時のみメディア通知を表示</string>
+  <string name="morphe_media_notification_only_in_background_summary">アプリを離れた後にのみメディア通知を表示し、動画再生中も音楽アプリのメディアコントロールが表示されたままになるようにします</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">動画の視聴中も Samsung Now Bar や別の音楽プレーヤーの通知を表示したままにします</string>
   <string name="morphe_remove_background_playback_restrictions_title">バックグラウンド再生の制限を解除</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">画面オフ時、端末ロック時、または他のアプリに切り替えた後でもオーディオ再生を継続します</string>
   <string name="morphe_shorts_disable_background_playback_title">ショートのバックグラウンド再生を無効化</string>
@@ -2952,6 +2955,8 @@ MyMemory.translated.netを開くには、ここをタップしてください"</
   <string name="morphe_vot_yandex_failed_source_audio">この動画の音声を Yandex 用に取得できませんでした</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex は 4 時間を超える動画を翻訳しません</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex はこの動画を翻訳できませんでした</string>
+  <string name="morphe_vot_yandex_fallback_title">Yandex の代替音声</string>
+  <string name="morphe_vot_yandex_fallback_summary">Yandex が翻訳を準備している間、または翻訳に失敗した場合は別の音声を使用します。オフにすると元の音声が再生されます</string>
   <string name="morphe_vot_yandex_intro_title">Yandex の音声</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex は翻訳と読み上げの両方を行うため、翻訳プロバイダーは Yandex の音声が準備できるまでのみ使用されます。
 
@@ -2979,7 +2984,7 @@ Yandex には、翻訳する各動画のリンクとタイトル、およびお�
   <string name="morphe_vot_yandex_track_downloading">翻訳をダウンロード中: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex が翻訳中</string>
   <string name="morphe_vot_yandex_uploading">音声を Yandex に送信中</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex、ライブ</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex、ライブ音声</string>
   <string name="morphe_vot_yandex_voice_live_summary">元の音声をできるだけ忠実に再現します。Yandex アカウントが必要です</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

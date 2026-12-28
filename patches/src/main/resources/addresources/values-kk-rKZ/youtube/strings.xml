@@ -2314,6 +2314,9 @@ CC түймесі ағымдағы бейне үшін көрінуді өзге
   <string name="morphe_auto_pause_on_screen_lock_off">Өшіру</string>
   <string name="morphe_auto_pause_on_screen_lock_always">Бұғатталғанда әрқашан кідірту</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">Сымсыз аудио қосылмаған жағдайда кідірту</string>
+  <string name="morphe_media_notification_only_in_background_title">Медиа хабарландыру тек фондық режимде</string>
+  <string name="morphe_media_notification_only_in_background_summary">Медиа хабарландыруын тек қосымшадан шыққаннан кейін көрсетіңіз, сонда бейне ойнатылып жатқанда музыка қосымшасының медиа басқару элементтері көрініп тұрады</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">Бейнені көріп жатқанда Samsung Now Bar немесе басқа музыка ойнатқышының хабарландыруын сақтаңыз</string>
   <string name="morphe_remove_background_playback_restrictions_title">Фонда ойнату шектеулерін алып тастау</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Экран өшіргенде, телефон бұғатталғанда немесе басқа қолданбаға ауысқанда аудионы ойнатуды жалғастыру</string>
   <string name="morphe_shorts_disable_background_playback_title">Фонда ойнатуды өшіру</string>
@@ -2538,10 +2541,10 @@ CC түймесі ағымдағы бейне үшін көрінуді өзге
   <string name="morphe_shorts_player_screen_summary">Shorts плеерінде қай компоненттер пайда болатынын таңдаңыз</string>
   <string name="morphe_translation_screen_summary">Тікелей чатты, пікірлерді және жазбаларды аудару үшін қолданылатын тіл мен сервис</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
-  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Субтитрлердің ескі жұмыс істеу принципін қалпына келтіру</string>
-  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Ескі сақталымды плейлистке қалпына келтіру</string>
+  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Ескі субтитрлер әрекетін қалпына келтіру</string>
+  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Ескі ойнату тізіміне сақтау әрекетін қалпына келтіру</string>
   <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Қалың белгішелерді өшіру</string>
-  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Видео плеерінің астындағы арна атауын қалпына келтіру</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Бейне ойнатқышының астындағы арна атауын қалпына келтіру</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">Құрылғы өлшемдерін имитациялау</string>
   <string name="morphe_spoof_device_dimensions_ai_hint">YouTube 1440p немесе 4K ойнату мүмкіндіктерін ұсынуы үшін экран мүмкіндігінің жоғарырақ екенін көрсету</string>
@@ -2948,6 +2951,8 @@ OpenRouter.ai сайтына өту үшін осы жерді басыңыз"</
   <string name="morphe_vot_yandex_failed_source_audio">Yandex үшін бұл бейненің аудиосын алу мүмкін болмады</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex 4 сағаттан ұзақ бейнелерді аудармайды</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex бұл бейнені аудара алмады</string>
+  <string name="morphe_vot_yandex_fallback_title">Yandex үшін қосалқы дауыс</string>
+  <string name="morphe_vot_yandex_fallback_summary">Yandex аударманы дайындап жатқанда немесе ол сәтсіз аяқталса, басқа дауысты пайдаланыңыз. Өшірсеңіз, оның орнына түпнұсқа аудио естіледі</string>
   <string name="morphe_vot_yandex_intro_title">Yandex дауыстары</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex бірден аударады және дауыстайды, сондықтан аударма провайдері тек Yandex дауысы дайын болғанша қолданылады.\n\nYandex сіз аударатын әр бейненің сілтемесін, атауын және IP мекенжайыңызды алады. Егер бейнені бұрын ешкім аудармаған болса, оның аудиосы жүктеліп, Yandex-ке жіберіледі. Бұл әр минут бейне үшін шамамен 0,7 МБ жұмсайды, мобильді интернетте де"</string>
   <!-- Which part of a file is being sent, such as "Part 1 of 3". -->
@@ -2969,7 +2974,7 @@ OpenRouter.ai сайтына өту үшін осы жерді басыңыз"</
   <string name="morphe_vot_yandex_track_downloading">Аударманы жүктеу: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex аударып жатыр</string>
   <string name="morphe_vot_yandex_uploading">Аудио Yandex-ке жіберілуде</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex, тірі</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, тірі дауыс</string>
   <string name="morphe_vot_yandex_voice_live_summary">Түпнұсқа дауысты мүмкіндігінше дәл көшіреді. Yandex аккаунтын қажет етеді</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

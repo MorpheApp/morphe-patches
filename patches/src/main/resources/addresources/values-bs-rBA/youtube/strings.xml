@@ -2317,6 +2317,9 @@ Lista se preuzima sa GitHub-a, a videozapisi se filtriraju na vašem uređaju"</
   <string name="morphe_auto_pause_on_screen_lock_off">Isključeno</string>
   <string name="morphe_auto_pause_on_screen_lock_always">Uvijek pauziraj kada je zaključano</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">Pauziraj osim ako bežični audio nije povezan</string>
+  <string name="morphe_media_notification_only_in_background_title">Obavijest o medijima samo u pozadini</string>
+  <string name="morphe_media_notification_only_in_background_summary">Prikaži obavijest o medijima tek nakon napuštanja aplikacije, tako da kontrole medija muzičke aplikacije ostanu vidljive dok se reproducira video</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">Zadrži Samsung Now Bar ili obavijest drugog muzičkog plejera dok gledate video</string>
   <string name="morphe_remove_background_playback_restrictions_title">Ukloni ograničenja reprodukcije u pozadini</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Nastavite reprodukciju zvuka uz isključen ekran, dok je telefon zaključan ili nakon prelaska na drugu aplikaciju</string>
   <string name="morphe_shorts_disable_background_playback_title">Onemogući reprodukciju u pozadini</string>
@@ -2542,9 +2545,9 @@ Ako primijetite ove probleme, isključite ovu postavku."</string>
   <string name="morphe_translation_screen_summary">Jezik i usluga koji se koriste za prevođenje chata uživo, komentara i objava</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Vrati staro ponašanje titlova</string>
-  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Vrati staro čuvanje u plejlistu</string>
-  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Onemogući bold ikone</string>
-  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Vratite naziv kanala ispod video plejera</string>
+  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Vrati staro dodavanje na playlistu</string>
+  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Onemogući podebljane ikone</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Vrati naziv kanala ispod video plejera</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">Simuliraj dimenzije uređaja</string>
   <string name="morphe_spoof_device_dimensions_ai_hint">Simulirajte veću rezoluciju ekrana kako bi YouTube ponudio opcije reprodukcije u 1440p ili 4K</string>
@@ -2951,6 +2954,8 @@ Dodirnite ovdje da otvorite OpenRouter.ai"</string>
   <string name="morphe_vot_yandex_failed_source_audio">Nije moguće dobiti zvuk ovog videa za Yandex</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex ne prevodi videe duže od 4 sata</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex nije mogao prevesti ovaj video</string>
+  <string name="morphe_vot_yandex_fallback_title">Rezervni glas za Yandex</string>
+  <string name="morphe_vot_yandex_fallback_summary">Koristi drugi glas dok Yandex priprema prijevod ili ako ne uspije. Isključite da biste umjesto toga čuli originalni zvuk</string>
   <string name="morphe_vot_yandex_intro_title">Yandex glasovi</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex i prevodi i govori, pa se prevodilac koristi samo dok glas Yandexa nije spreman.
 
@@ -2978,7 +2983,7 @@ Nikada ne dijelite token jer on omogućava pristup vašem Yandex nalogu"</string
   <string name="morphe_vot_yandex_track_downloading">Preuzimanje prijevoda: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex prevodi</string>
   <string name="morphe_vot_yandex_uploading">Slanje zvuka Yandexu</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex, uživo</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, glas uživo</string>
   <string name="morphe_vot_yandex_voice_live_summary">Kloniše originalni glas što je vjernije moguće. Zahtijeva Yandex nalog</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

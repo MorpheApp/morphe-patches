@@ -1496,20 +1496,14 @@ Les lletres provenen de serveis de tercers que no estan afiliats, patrocinats ni
   <string name="morphe_music_smart_downloads_toast_pinned">Fixat a descàrregues intel·ligents</string>
   <string name="morphe_music_smart_downloads_toast_unpinned">Desfixat de descàrregues intel·ligents</string>
   <string name="morphe_music_smart_downloads_dashboard_title">Descàrregues intel·ligents</string>
-  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s en cua</string>
   <string name="morphe_music_smart_downloads_search_hint">Cerca el títol o l\'artista</string>
-  <string name="morphe_music_smart_downloads_sort_prefix">Ordre: %s</string>
-  <string name="morphe_music_smart_downloads_sort_score">Puntuació</string>
   <string name="morphe_music_smart_downloads_sort_plays">Reproduccions</string>
   <string name="morphe_music_smart_downloads_sort_recent">Recents</string>
   <string name="morphe_music_smart_downloads_sort_size">Mida</string>
   <string name="morphe_music_smart_downloads_tab_tracks">Cançons</string>
-  <string name="morphe_music_smart_downloads_tab_overview">Visió general</string>
   <string name="morphe_music_smart_downloads_tab_activity">Activitat</string>
-  <string name="morphe_music_smart_downloads_tab_insights">Anàlisis</string>
   <string name="morphe_music_smart_downloads_btn_backup">Còpia de seguretat</string>
   <string name="morphe_music_smart_downloads_btn_restore">Restaurar</string>
-  <string name="morphe_music_smart_downloads_btn_close">Tanca</string>
   <string name="morphe_music_smart_downloads_backup_saved">Còpia de seguretat desada a %s</string>
   <string name="morphe_music_smart_downloads_backup_failed">No s\'ha pogut desar la còpia de seguretat</string>
   <string name="morphe_music_smart_downloads_restore_ok">%1$s cançons restaurades, %2$s a la cua</string>
@@ -1532,28 +1526,7 @@ Les lletres provenen de serveis de tercers que no estan afiliats, patrocinats ni
   <string name="morphe_music_smart_downloads_tag_pinned">Fixat</string>
   <string name="morphe_music_smart_downloads_tag_protected">Protegit</string>
   <string name="morphe_music_smart_downloads_tag_liked">M\'agrada</string>
-  <string name="morphe_music_smart_downloads_overview_text">"Cançons
-- Descarregades: %1$s / %2$s
-- Descarregant: %3$s
-- Fixades: %4$s
-- Protegides: %5$s
-- M'agraden: %6$s
-- En cua: %7$s
-- Fallides: %8$s
-
-Espace d'emmagatzematge
-- Utilitzat (estimat): %9$s MB
-- Màxim: %10$s MB (%11$s)
-- Restant: %12$s MB
-- Lliure al dispositiu: %13$s MB
-- Neteja: %14$s
-- Cançons per netejar: %15$s"</string>
   <string name="morphe_music_smart_downloads_activity_empty">Encara no hi ha activitat</string>
-  <string name="morphe_music_smart_downloads_insights_top">Més reproduïdes</string>
-  <string name="morphe_music_smart_downloads_insights_approaching">Gairebé reproduïda prou</string>
-  <string name="morphe_music_smart_downloads_insights_none">Cap</string>
-  <string name="morphe_music_smart_downloads_insights_queue">Cua</string>
-  <string name="morphe_music_smart_downloads_insights_queue_empty">La cua està buida</string>
   <string name="morphe_music_smart_downloads_clear_title">Netejar</string>
   <string name="morphe_music_smart_downloads_clear_opt_preview">Mostra les cançons per netejar</string>
   <string name="morphe_music_smart_downloads_clear_opt_select">Elimina cançons</string>
@@ -1574,6 +1547,79 @@ Espace d'emmagatzematge
   <string name="morphe_music_smart_downloads_confirm_clear_msg">Les cançons fixades i protegides es mantenen</string>
   <string name="morphe_music_smart_downloads_clear_btn">Eliminar</string>
   <string name="morphe_music_smart_downloads_cleared_toast">Cançons eliminades</string>
+  <string name="morphe_music_smart_downloads_recommendations_title">Recomanacions de cançons</string>
+  <string name="morphe_music_smart_downloads_recommendations_summary">Suggereix cançons semblants a les que reprodueixes sovint</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_title">Mostra el botó de descàrregues intel·ligents</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_summary">El botó que obre les descàrregues intel·ligents es mostra a la barra superior</string>
+  <string name="morphe_music_smart_downloads_back">Enrere</string>
+  <string name="morphe_music_smart_downloads_more">Més opcions</string>
+  <string name="morphe_music_smart_downloads_see_all">Mostra-ho tot</string>
+  <string name="morphe_music_smart_downloads_refresh">Actualitza</string>
+  <string name="morphe_music_smart_downloads_settings">Configuració</string>
+  <string name="morphe_music_smart_downloads_recent">Activitat recent</string>
+  <string name="morphe_music_smart_downloads_sync">Sincronitza amb les descàrregues de YouTube Music</string>
+  <string name="morphe_music_smart_downloads_toast_synced">Descàrregues sincronitzades</string>
+  <string name="morphe_music_smart_downloads_action_play">Reprodueix</string>
+  <string name="morphe_music_smart_downloads_turn_on_title">Vols activar les descàrregues intel·ligents?</string>
+  <string name="morphe_music_smart_downloads_turn_on_message">Les descàrregues intel·ligents estan desactivades. Les cançons només es descarreguen mentre estan activades</string>
+  <string name="morphe_music_smart_downloads_turn_on">Activa i descarrega</string>
+  <string name="morphe_music_smart_downloads_toast_turned_on">Les descàrregues intel·ligents estan activades</string>
+  <string name="morphe_music_smart_downloads_toast_turned_off">Les descàrregues intel·ligents estan desactivades</string>
+  <string name="morphe_music_smart_downloads_toast_queued_songs">%s cançons afegides a la cua</string>
+  <!-- Recommendations -->
+  <string name="morphe_music_smart_downloads_recommendations_header">Recomanacions</string>
+  <string name="morphe_music_smart_downloads_recommendations_loading">S\'estan cercant cançons…</string>
+  <string name="morphe_music_smart_downloads_recommendations_empty">Reprodueix unes quantes cançons per obtenir recomanacions</string>
+  <string name="morphe_music_smart_downloads_recommendations_refresh">Actualitza les recomanacions</string>
+  <string name="morphe_music_smart_downloads_recommendations_reset">Restableix les recomanacions</string>
+  <string name="morphe_music_smart_downloads_toast_recommendations_reset">Recomanacions restablertes</string>
+  <string name="morphe_music_smart_downloads_recommendation_match">%s%% de coincidència</string>
+  <string name="morphe_music_smart_downloads_recommendation_similar">Semblant a %s</string>
+  <string name="morphe_music_smart_downloads_recommendation_played">Des de les teves reproduccions recents</string>
+  <string name="morphe_music_smart_downloads_activity_recommended">Recomanat per a tu</string>
+  <string name="morphe_music_smart_downloads_action_download">Descàrrega</string>
+  <string name="morphe_music_smart_downloads_action_not_interested">No m\'interessa</string>
+  <string name="morphe_music_smart_downloads_action_less_like_this">Mostra\'n menys d\'això</string>
+  <string name="morphe_music_smart_downloads_toast_hidden">Recomanació amagada</string>
+  <string name="morphe_music_smart_downloads_toast_less_like_this">Es recomanaran menys cançons com aquesta</string>
+  <!-- Library -->
+  <string name="morphe_music_smart_downloads_library">Cançons descarregades</string>
+  <string name="morphe_music_smart_downloads_library_count">%1$s/%2$s cançons</string>
+  <string name="morphe_music_smart_downloads_library_empty">No s\'han trobat cançons</string>
+  <string name="morphe_music_smart_downloads_sort_title">Títol</string>
+  <string name="morphe_music_smart_downloads_sort_artist">Artista</string>
+  <!-- Storage -->
+  <string name="morphe_music_smart_downloads_storage_limit">De %s que poden fer servir les descàrregues intel·ligents</string>
+  <string name="morphe_music_smart_downloads_storage_used">Utilitzat en aquest dispositiu</string>
+  <string name="morphe_music_smart_downloads_storage_free">Lliure en aquest dispositiu</string>
+  <string name="morphe_music_smart_downloads_storage_total">Total en aquest dispositiu</string>
+  <string name="morphe_music_smart_downloads_storage_songs">Cançons per mida</string>
+  <!-- Pinned songs -->
+  <string name="morphe_music_smart_downloads_pinned">Cançons fixades</string>
+  <string name="morphe_music_smart_downloads_pinned_summary">Les cançons fixades mai no s\'esborren</string>
+  <string name="morphe_music_smart_downloads_pinned_empty">Encara no hi ha cançons fixades</string>
+  <string name="morphe_music_smart_downloads_pin_songs">Fixa cançons</string>
+  <!-- Queue -->
+  <string name="morphe_music_smart_downloads_queue">Cua</string>
+  <string name="morphe_music_smart_downloads_queue_empty">La cua està buida</string>
+  <string name="morphe_music_smart_downloads_queue_none_downloading">Cap cançó s\'està descarregant</string>
+  <string name="morphe_music_smart_downloads_queue_waiting">En espera</string>
+  <string name="morphe_music_smart_downloads_queue_turned_off">Les descàrregues intel·ligents estan desactivades</string>
+  <string name="morphe_music_smart_downloads_queue_wifi">S\'espera la Wi-Fi</string>
+  <string name="morphe_music_smart_downloads_queue_battery">En pausa, la bateria és baixa</string>
+  <string name="morphe_music_smart_downloads_queue_storage">En pausa, no hi ha prou emmagatzematge lliure</string>
+  <string name="morphe_music_smart_downloads_queue_remove">Elimina de la cua</string>
+  <string name="morphe_music_smart_downloads_toast_dequeued">Eliminada de la cua</string>
+  <string name="morphe_music_smart_downloads_action_cancel">Cancel·la la descàrrega</string>
+  <string name="morphe_music_smart_downloads_toast_canceled">Descàrrega cancel·lada</string>
+  <string name="morphe_music_smart_downloads_cancel_unavailable">La descàrrega ja no es pot cancel·lar</string>
+  <string name="morphe_music_smart_downloads_reason_canceled">Cancel·lada per tu</string>
+  <string name="morphe_music_smart_downloads_not_downloaded">No descarregada</string>
+  <string name="morphe_music_smart_downloads_enough_plays">S\'ha reproduït prou per descarregar</string>
+  <string name="morphe_music_smart_downloads_missing_plays">Calen més reproduccions: %s</string>
+  <string name="morphe_music_smart_downloads_only_opened">Només oberta, oblidada després d\'avui</string>
+  <string name="morphe_music_smart_downloads_clear_opened">Esborra les no reproduïdes</string>
+  <string name="morphe_music_smart_downloads_toast_opened_cleared">S\'han esborrat %s cançons no reproduïdes</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">p. ex. ocultar el botó d\'actualització, mostrar la lletra, saltar els segments patrocinats</string>
   <string name="morphe_settings_assistant_offtopic_note">Només trobo ajustos per personalitzar i modificar l\'aplicació de YouTube Music. Prova alguna cosa com \"ocultar el botó d\'actualització\" o \"mostrar la lletra\"</string>

@@ -2316,6 +2316,9 @@ Lista jest pobierana z GitHuba, a filmy są filtrowane na Twoim urządzeniu"</st
   <string name="morphe_auto_pause_on_screen_lock_off">Wyłączone</string>
   <string name="morphe_auto_pause_on_screen_lock_always">Zawsze wstrzymuj po zablokowaniu</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">Wstrzymuj, chyba że podłączono bezprzewodowe słuchawki lub głośnik</string>
+  <string name="morphe_media_notification_only_in_background_title">Powiadomienie multimedialne tylko w tle</string>
+  <string name="morphe_media_notification_only_in_background_summary">Wyświetla powiadomienie multimedialne dopiero po opuszczeniu aplikacji, dzięki czemu sterowanie aplikacji muzycznej pozostaje widoczne podczas odtwarzania filmu</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">Zachowaj pasek Samsung Now Bar lub powiadomienie innego odtwarzacza muzyki podczas oglądania filmu</string>
   <string name="morphe_remove_background_playback_restrictions_title">Usuń ograniczenia odtwarzania w tle</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Pozwól na odtwarzanie dźwięku przy wyłączonym ekranie, zablokowanym telefonie lub po przełączeniu na inną aplikację</string>
   <string name="morphe_shorts_disable_background_playback_title">Wyłącz odtwarzanie w tle</string>
@@ -2940,44 +2943,46 @@ AVC (H.264)
   <string name="morphe_vot_yandex_and_fallback">Yandex, potem %s</string>
   <string name="morphe_vot_yandex_checking">Wyszukiwanie tłumaczenia</string>
   <string name="morphe_vot_yandex_custom_server_title">Niestandardowy serwer proxy Yandex</string>
-  <string name="morphe_vot_yandex_custom_server_summary">Adres serwera uruchamiającego vot-worker, np. vot.example.com</string>
+  <string name="morphe_vot_yandex_custom_server_summary">Adres serwera z uruchomionym vot-worker, np. vot.przykład.pl</string>
   <string name="morphe_vot_yandex_downloading">Pobieranie dźwięku filmu</string>
-  <string name="morphe_vot_yandex_failed_connection">Yandex jest niedostępny. W sieci może być potrzebny VPN lub serwer proxy w ustawieniach</string>
-  <string name="morphe_vot_yandex_failed_no_speech">Yandex nie znalazł mowy w tym filmie</string>
-  <string name="morphe_vot_yandex_failed_private_video">Filmy prywatne nie są wysyłane do Yandex</string>
+  <string name="morphe_vot_yandex_failed_connection">Yandex jest niedostępny. W Twojej sieci może być wymagany VPN lub serwer proxy w ustawieniach</string>
+  <string name="morphe_vot_yandex_failed_no_speech">Yandex nie wykrył mowy w tym filmie</string>
+  <string name="morphe_vot_yandex_failed_private_video">Prywatne filmy nie są wysyłane do Yandex</string>
   <string name="morphe_vot_yandex_failed_same_language">Ten film jest już w wybranym języku</string>
-  <string name="morphe_vot_yandex_failed_server_address">Adres niestandardowego serwera proxy Yandex jest brakujący lub nieprawidłowy</string>
+  <string name="morphe_vot_yandex_failed_server_address">Brakuje adresu niestandardowego serwera proxy Yandex lub jest on nieprawidłowy</string>
   <string name="morphe_vot_yandex_failed_source_audio">Nie udało się pobrać dźwięku tego filmu dla Yandex</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex nie tłumaczy filmów dłuższych niż 4 godziny</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex nie mógł przetłumaczyć tego filmu</string>
+  <string name="morphe_vot_yandex_fallback_title">Zapasowy głos dla Yandex</string>
+  <string name="morphe_vot_yandex_fallback_summary">Używa innego głosu, gdy Yandex przygotowuje tłumaczenie lub gdy wystąpi błąd. Wyłącz, aby słyszeć oryginalny dźwięk</string>
   <string name="morphe_vot_yandex_intro_title">Głosy Yandex</string>
-  <string name="morphe_vot_yandex_intro_message">"Yandex tłumaczy i mówi, więc dostawca tłumaczeń jest używany tylko do czasu, gdy głos Yandex będzie gotowy.
+  <string name="morphe_vot_yandex_intro_message">"Yandex jednocześnie tłumaczy i czyta, więc dostawca tłumaczeń jest używany tylko do momentu, aż głos Yandex będzie gotowy.
 
-Yandex otrzymuje link i tytuł każdego tłumaczonego filmu oraz Twój adres IP. Jeśli wcześniej nikt nie przetłumaczył filmu, jego dźwięk zostanie pobrany i wysłany do Yandex. Zużywa to około 0,7 MB na każdą minutę filmu, także przy transmisji danych komórkowych"</string>
+Yandex otrzymuje link i tytuł każdego tłumaczonego filmu oraz Twój adres IP. Jeśli nikt wcześniej nie tłumaczył tego filmu, jego dźwięk jest pobierany i wysyłany do Yandex. Zużywa to około 0,7 MB na każdą minutę filmu, również przy transmisji danych komórkowych"</string>
   <!-- Which part of a file is being sent, such as "Part 1 of 3". -->
   <string name="morphe_vot_yandex_part">Część %1$s z %2$s</string>
   <string name="morphe_vot_yandex_partly_ready">Początek jest gotowy, reszta jest tłumaczona</string>
   <string name="morphe_vot_yandex_ready">Tłumaczenie jest gotowe</string>
-  <string name="morphe_vot_yandex_remaining">Pozostało około %s sekund</string>
+  <string name="morphe_vot_yandex_remaining">Pozostało około %s sek.</string>
   <string name="morphe_vot_yandex_server_title">Serwer proxy Yandex</string>
   <string name="morphe_vot_yandex_server_direct">Połączenie bezpośrednie</string>
-  <string name="morphe_vot_yandex_server_user_dialog_message">"Serwer proxy pomaga, jeśli Yandex jest zablokowany w Twojej sieci. Wymienione serwery prowadzą wolontariusze, a nie Yandex ani Morphe, i mogą przestać działać w dowolnym momencie.
+  <string name="morphe_vot_yandex_server_user_dialog_message">"Serwer proxy pomaga, jeśli Yandex jest zablokowany w Twojej sieci. Wymienione serwery są prowadzone przez wolontariuszy, nie przez Yandex ani Morphe, i mogą przestać działać w każdej chwili.
 
-Właściciel serwera może zobaczyć Twój adres IP, filmy, które tłumaczysz, oraz dźwięk wysyłany do Yandex.
+Właściciel serwera może widzieć Twój adres IP, tłumaczone przez Ciebie filmy oraz dźwięk wysyłany do Yandex.
 
-Żywy głos działa tylko bezpośrednio lub z niestandardowym serwerem, który otrzymuje też dostęp do Twojego konta Yandex"</string>
+Głos na żywo działa tylko bezpośrednio lub przez niestandardowy serwer, który otrzymuje również dostęp do Twojego konta Yandex"</string>
   <string name="morphe_vot_yandex_sign_in">Zaloguj się</string>
-  <string name="morphe_vot_yandex_sign_in_again">Zaloguj się ponownie do Yandex, aby używać żywego głosu</string>
+  <string name="morphe_vot_yandex_sign_in_again">Zaloguj się ponownie do Yandex, aby używać głosu na żywo</string>
   <string name="morphe_vot_yandex_sign_in_failed">Nie udało się zalogować do Yandex</string>
-  <string name="morphe_vot_yandex_token_title">Wpisz token</string>
-  <string name="morphe_vot_yandex_token_message">"Użyj tego, jeśli strona logowania nie działa. Wklej token Yandex z Voice Over Translation, np. z jego rozszerzenia do przeglądarki, lub adres strony zawierającej token
+  <string name="morphe_vot_yandex_token_title">Wprowadź token</string>
+  <string name="morphe_vot_yandex_token_message">"Użyj tego, jeśli strona logowania nie działa. Wklej token Yandex z Voice Over Translation, na przykład z jego rozszerzenia do przeglądarki, lub adres strony zawierającej token
 
-Nigdy nie udostępniaj tokenu, ponieważ daje on dostęp do Twojego konta Yandex"</string>
+​Nigdy nie udostępniaj tokenu, daje on dostęp do Twojego konta Yandex"</string>
   <string name="morphe_vot_yandex_token_invalid">Yandex nie akceptuje tego tokenu</string>
   <string name="morphe_vot_yandex_track_downloading">Pobieranie tłumaczenia: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex tłumaczy</string>
   <string name="morphe_vot_yandex_uploading">Wysyłanie dźwięku do Yandex</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex, na żywo</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, głos na żywo</string>
   <string name="morphe_vot_yandex_voice_live_summary">Klonuje oryginalny głos tak wiernie, jak to możliwe. Wymaga konta Yandex</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

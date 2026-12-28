@@ -1315,7 +1315,7 @@ Textar koma frá þjónustum þriðja aðila sem hvorki tengjast, eru styrktar n
   <string name="morphe_music_lyrics_ai_section_apply">Beita hlutum</string>
   <string name="morphe_music_lyrics_ai_section_no_text">Engin texti til að greina hluta úr</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
-  <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - Slökkva á feitletruðum táknum</string>
+  <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - Slökkva á feitum táknum</string>
   <string name="morphe_music_spoof_app_version_target_entry_9_13_51">Endurheimta flipana Up next, Lyrics og Related</string>
   <!-- Shared YouTube Music strings -->
   <string name="morphe_music_manage">Stjórna</string>
@@ -1496,20 +1496,14 @@ Textar koma frá þjónustum þriðja aðila sem hvorki tengjast, eru styrktar n
   <string name="morphe_music_smart_downloads_toast_pinned">Fest við snjallhlekkun</string>
   <string name="morphe_music_smart_downloads_toast_unpinned">Losað frá snjallhlekkun</string>
   <string name="morphe_music_smart_downloads_dashboard_title">Snjallniðurhal</string>
-  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s í rað</string>
   <string name="morphe_music_smart_downloads_search_hint">Leita að titli eða listamanni</string>
-  <string name="morphe_music_smart_downloads_sort_prefix">Röðun: %s</string>
-  <string name="morphe_music_smart_downloads_sort_score">Stig</string>
   <string name="morphe_music_smart_downloads_sort_plays">Spilanir</string>
   <string name="morphe_music_smart_downloads_sort_recent">Nýlegast</string>
   <string name="morphe_music_smart_downloads_sort_size">Stærð</string>
   <string name="morphe_music_smart_downloads_tab_tracks">Lög</string>
-  <string name="morphe_music_smart_downloads_tab_overview">Yfirlit</string>
   <string name="morphe_music_smart_downloads_tab_activity">Virkni</string>
-  <string name="morphe_music_smart_downloads_tab_insights">Innsýn</string>
   <string name="morphe_music_smart_downloads_btn_backup">Öryggisafrit</string>
   <string name="morphe_music_smart_downloads_btn_restore">Endurvinna</string>
-  <string name="morphe_music_smart_downloads_btn_close">Loka</string>
   <string name="morphe_music_smart_downloads_backup_saved">Öryggisafrit vistuð í %s</string>
   <string name="morphe_music_smart_downloads_backup_failed">Gat ekki vistað öryggisafritið</string>
   <string name="morphe_music_smart_downloads_restore_ok">%1$s lög endurknúin, %2$s í raðgátt</string>
@@ -1532,28 +1526,7 @@ Textar koma frá þjónustum þriðja aðila sem hvorki tengjast, eru styrktar n
   <string name="morphe_music_smart_downloads_tag_pinned">Fest</string>
   <string name="morphe_music_smart_downloads_tag_protected">Vernduð</string>
   <string name="morphe_music_smart_downloads_tag_liked">Líkað</string>
-  <string name="morphe_music_smart_downloads_overview_text">"Lög
-- Söfnuð: %1$s / %2$s
-- Sækjana: %3$s
-- Fest: %4$s
-- Vernduð: %5$s
-- Likað: %6$s
-- Í röð: %7$s
-- Mistakist: %8$s
-
-Geymsla
-- Notað (áætlað): %9$s MB
-- Hámark: %10$s MB (%11$s)
-- Eftir: %12$s MB
-- Frjátt á tækinu: %13$s MB
-- Hreinsun: %14$s
-- Lög til hreinsunar: %15$s"</string>
   <string name="morphe_music_smart_downloads_activity_empty">Engin virkni enn</string>
-  <string name="morphe_music_smart_downloads_insights_top">Most spiluð</string>
-  <string name="morphe_music_smart_downloads_insights_approaching">Næstum nóg spiluð</string>
-  <string name="morphe_music_smart_downloads_insights_none">Neitt</string>
-  <string name="morphe_music_smart_downloads_insights_queue">Röð</string>
-  <string name="morphe_music_smart_downloads_insights_queue_empty">Biðröðin er tóm</string>
   <string name="morphe_music_smart_downloads_clear_title">Hreinsa</string>
   <string name="morphe_music_smart_downloads_clear_opt_preview">Sýna lögn sem á að hreinsa</string>
   <string name="morphe_music_smart_downloads_clear_opt_select">Fjarlægja lögn</string>
@@ -1574,6 +1547,79 @@ Geymsla
   <string name="morphe_music_smart_downloads_confirm_clear_msg">Fest og vernduð lög eru haldin</string>
   <string name="morphe_music_smart_downloads_clear_btn">Fjarlægja</string>
   <string name="morphe_music_smart_downloads_cleared_toast">Lög fjarlægð</string>
+  <string name="morphe_music_smart_downloads_recommendations_title">Lagatillögur</string>
+  <string name="morphe_music_smart_downloads_recommendations_summary">Stingur upp á lögum sem eru lík lögunum sem þú spilar oft</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_title">Sýna snjallniðurhalshnapp</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_summary">Hnappurinn sem opnar snjallniðurhal birtist í efstu stikunni</string>
+  <string name="morphe_music_smart_downloads_back">Til baka</string>
+  <string name="morphe_music_smart_downloads_more">Fleiri valkostir</string>
+  <string name="morphe_music_smart_downloads_see_all">Sjá allt</string>
+  <string name="morphe_music_smart_downloads_refresh">Endurhlaða</string>
+  <string name="morphe_music_smart_downloads_settings">Stillingar</string>
+  <string name="morphe_music_smart_downloads_recent">Nýleg virkni</string>
+  <string name="morphe_music_smart_downloads_sync">Samstilla við niðurhöl YouTube Music</string>
+  <string name="morphe_music_smart_downloads_toast_synced">Niðurhöl samstillt</string>
+  <string name="morphe_music_smart_downloads_action_play">Spila</string>
+  <string name="morphe_music_smart_downloads_turn_on_title">Kveikja á snjallniðurhali?</string>
+  <string name="morphe_music_smart_downloads_turn_on_message">Snjallniðurhal er slökkt. Lög eru aðeins sótt á meðan það er kveikt</string>
+  <string name="morphe_music_smart_downloads_turn_on">Kveikja og sækja</string>
+  <string name="morphe_music_smart_downloads_toast_turned_on">Snjallniðurhal er kveikt</string>
+  <string name="morphe_music_smart_downloads_toast_turned_off">Snjallniðurhal er slökkt</string>
+  <string name="morphe_music_smart_downloads_toast_queued_songs">%s lögum bætt í biðröð</string>
+  <!-- Recommendations -->
+  <string name="morphe_music_smart_downloads_recommendations_header">Meðmæli</string>
+  <string name="morphe_music_smart_downloads_recommendations_loading">Finn lög…</string>
+  <string name="morphe_music_smart_downloads_recommendations_empty">Spilaðu nokkur lög til að fá meðmæli</string>
+  <string name="morphe_music_smart_downloads_recommendations_refresh">Endurnýja meðmæli</string>
+  <string name="morphe_music_smart_downloads_recommendations_reset">Endurstilla meðmæli</string>
+  <string name="morphe_music_smart_downloads_toast_recommendations_reset">Meðmæli endurstillt</string>
+  <string name="morphe_music_smart_downloads_recommendation_match">%s%% samsvörun</string>
+  <string name="morphe_music_smart_downloads_recommendation_similar">Svipað og %s</string>
+  <string name="morphe_music_smart_downloads_recommendation_played">Úr nýlegri spilun</string>
+  <string name="morphe_music_smart_downloads_activity_recommended">Meðmæli fyrir þig</string>
+  <string name="morphe_music_smart_downloads_action_download">Sækja</string>
+  <string name="morphe_music_smart_downloads_action_not_interested">Hef ekki áhuga</string>
+  <string name="morphe_music_smart_downloads_action_less_like_this">Sýna minna af þessu</string>
+  <string name="morphe_music_smart_downloads_toast_hidden">Meðmæli falin</string>
+  <string name="morphe_music_smart_downloads_toast_less_like_this">Færri lög eins og þetta verða mælt með</string>
+  <!-- Library -->
+  <string name="morphe_music_smart_downloads_library">Sótt lög</string>
+  <string name="morphe_music_smart_downloads_library_count">%1$s/%2$s lög</string>
+  <string name="morphe_music_smart_downloads_library_empty">Engin lög fundust</string>
+  <string name="morphe_music_smart_downloads_sort_title">Titill</string>
+  <string name="morphe_music_smart_downloads_sort_artist">Flytjandi</string>
+  <!-- Storage -->
+  <string name="morphe_music_smart_downloads_storage_limit">Af %s sem snjallniðurhal getur notað</string>
+  <string name="morphe_music_smart_downloads_storage_used">Notað á þessu tæki</string>
+  <string name="morphe_music_smart_downloads_storage_free">Laust á þessu tæki</string>
+  <string name="morphe_music_smart_downloads_storage_total">Samtals á þessu tæki</string>
+  <string name="morphe_music_smart_downloads_storage_songs">Lög eftir stærð</string>
+  <!-- Pinned songs -->
+  <string name="morphe_music_smart_downloads_pinned">Festar lög</string>
+  <string name="morphe_music_smart_downloads_pinned_summary">Festum lögum er aldrei eytt</string>
+  <string name="morphe_music_smart_downloads_pinned_empty">Engin lög eru fest enn</string>
+  <string name="morphe_music_smart_downloads_pin_songs">Festa lög</string>
+  <!-- Queue -->
+  <string name="morphe_music_smart_downloads_queue">Biðröð</string>
+  <string name="morphe_music_smart_downloads_queue_empty">Biðröðin er tóm</string>
+  <string name="morphe_music_smart_downloads_queue_none_downloading">Ekkert lag er í niðurhali</string>
+  <string name="morphe_music_smart_downloads_queue_waiting">Bíður</string>
+  <string name="morphe_music_smart_downloads_queue_turned_off">Snjallniðurhal er slökkt</string>
+  <string name="morphe_music_smart_downloads_queue_wifi">Bíður eftir Wi-Fi</string>
+  <string name="morphe_music_smart_downloads_queue_battery">Í bið, rafhlaðan er lítil</string>
+  <string name="morphe_music_smart_downloads_queue_storage">Í bið, ekki nóg laust geymslurými</string>
+  <string name="morphe_music_smart_downloads_queue_remove">Fjarlægja úr biðröð</string>
+  <string name="morphe_music_smart_downloads_toast_dequeued">Fjarlægt úr biðröð</string>
+  <string name="morphe_music_smart_downloads_action_cancel">Hætta við niðurhal</string>
+  <string name="morphe_music_smart_downloads_toast_canceled">Niðurhali hætt</string>
+  <string name="morphe_music_smart_downloads_cancel_unavailable">Ekki er lengur hægt að hætta við niðurhalið</string>
+  <string name="morphe_music_smart_downloads_reason_canceled">Hætt við af þér</string>
+  <string name="morphe_music_smart_downloads_not_downloaded">Ekki sótt</string>
+  <string name="morphe_music_smart_downloads_enough_plays">Spilað nógu oft til að sækja</string>
+  <string name="morphe_music_smart_downloads_missing_plays">Fleiri spilanir þarf: %s</string>
+  <string name="morphe_music_smart_downloads_only_opened">Aðeins opnað, gleymist eftir daginn í dag</string>
+  <string name="morphe_music_smart_downloads_clear_opened">Hreinsa óspilað</string>
+  <string name="morphe_music_smart_downloads_toast_opened_cleared">%s óspiluðum lögum eytt</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">t.d. fela uppgraderunhnapp, sýna texta laga, sleppa spónsoraðum hluta</string>
   <string name="morphe_settings_assistant_offtopic_note">Ég finn aðeins stillingar til að sérsniða og breyta YouTube Music appinu. Prófaðu eitthvað eins og \"fela uppgraderunarknappinn\" eða \"sýna texta\"</string>

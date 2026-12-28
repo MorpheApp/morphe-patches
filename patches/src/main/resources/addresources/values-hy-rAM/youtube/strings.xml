@@ -2317,6 +2317,9 @@ CC կոճիռը փոխում է տեսանելիությունը ընթացիկ 
   <string name="morphe_auto_pause_on_screen_lock_off">Անջատված</string>
   <string name="morphe_auto_pause_on_screen_lock_always">Միշտ դադարեցնել կողպված լինելիս</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">Դադարեցնել, եթե անլար աուդիո չի միացված</string>
+  <string name="morphe_media_notification_only_in_background_title">Մեդիա ծանուցում միայն ֆոնային ռեժիմում</string>
+  <string name="morphe_media_notification_only_in_background_summary">Ցույց տալ մեդիա ծանուցումը միայն հավելվածից դուրս գալուց հետո, որպեսզի երաժշտական հավելվածի մեդիա կառավարման կոճակները մնան տեսանելի, երբ վիդեո է նվագում</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">Պահել Samsung Now Bar-ը կամ մեկ այլ երաժշտական նվագարկիչի ծանուցումը, երբ դիտում եք վիդեո</string>
   <string name="morphe_remove_background_playback_restrictions_title">Հեռացնել ֆոնային նվագարկման սահմանափակումները</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Պահպանեք աուդիո-վերարտադրումը էկրանն անջատված լինելիս, հեռախոսը արգելափակված լինելիս կամ այլ հավելվածի անցնելուց հետո</string>
   <string name="morphe_shorts_disable_background_playback_title">Անջատել ֆոնային նվագումը</string>
@@ -2541,10 +2544,10 @@ CC կոճիռը փոխում է տեսանելիությունը ընթացիկ 
   <string name="morphe_shorts_player_screen_summary">Ընտրեք, թե որ բաղադրիչները հայտնվեն Shorts-ի նվագարկիչում</string>
   <string name="morphe_translation_screen_summary">Լեզուն և ծառայությունը, որոնք օգտագործվում են ուղիղ չատի, մեկնաբանությունների և գրառումների թարգմանության համար</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
-  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Վերականգնել ենթագրերի հին վարքագիծը</string>
-  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Վերականգնել հին պահպանումը ցուցակում</string>
+  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Վերականգնել հին սուբտիտրերի վարքագիծը</string>
+  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Վերականգնել հին «Պահել playlist-ում» գործառույթը</string>
   <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Անջատել թավ պատկերակները</string>
-  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Վերականգնել ալիքի անվանումը տեսանյութի նվագարկիչի տակ</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Վերադարձնել ալիքի անունը վիդեո նվագարկիչի տակ</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">Կեղծել սարքի չափսերը</string>
   <string name="morphe_spoof_device_dimensions_ai_hint">Կեղծեք էկրանի ավելի մեծ լուծաչափը, որպեսզի YouTube-ն առաջարկի 1440p կամ 4K վերարտադրման տարբերակներ</string>
@@ -2951,6 +2954,8 @@ AVC (H.264)
   <string name="morphe_vot_yandex_failed_source_audio">Չհաջողվեց ստանալ այս տեսանյութի աուդիոն Yandex-ի համար</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex-ը չի թարգմանում 4 ժամից երկար տեսանյութեր</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex-ը չկարողացավ թարգմանել այս տեսանյութը</string>
+  <string name="morphe_vot_yandex_fallback_title">Հաջորդ ձայնը Yandex-ի համար</string>
+  <string name="morphe_vot_yandex_fallback_summary">Օգտագործել այլ ձայն, մինչ Yandex-ը պատրաստում է թարգմանությունը, կամ եթե այն ձախողվի։ Անջատեք՝ փոխարենը լսելու բնօրինակ աուդիոն</string>
   <string name="morphe_vot_yandex_intro_title">Yandex ձայներ</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex-ը և թարգմանում, և խոսում է, ուստի թարգմանության մատակարարը օգտագործվում է միայն մինչև Yandex ձայնի պատրաստ լինելը։
 
@@ -2978,7 +2983,7 @@ Yandex-ը ստանում է յուրաքանչյուր թարգմանվող տե
   <string name="morphe_vot_yandex_track_downloading">Թարգմանությունը բեռնվում է՝ %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex-ը թարգմանում է</string>
   <string name="morphe_vot_yandex_uploading">Աուդիոն ուղարկվում է Yandex-ին</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex, ուղիղ</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, կենդանի ձայն</string>
   <string name="morphe_vot_yandex_voice_live_summary">Կրկնօրինակում է սկզբնական ձայնը հնարավորինս ճշգրիտ։ Պահանջում է Yandex հաշիվ</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

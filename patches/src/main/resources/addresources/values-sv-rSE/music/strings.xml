@@ -1311,7 +1311,7 @@ Låttexter kommer från tredjeparts tjänster som inte är anslutna till, sponsr
   <string name="morphe_music_lyrics_ai_section_no_text">Inga texter att identifiera sektioner för</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 – Inaktivera ikoner i fet stil</string>
-  <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - Återställ spelarens flikar Upp nästa, Sångtext och Relaterade</string>
+  <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - Återställ flikarna Nästa, Låttexter och Relaterat i spelaren</string>
   <!-- Shared YouTube Music strings -->
   <string name="morphe_music_manage">Hantera</string>
   <string name="morphe_music_opacity_title">Opacitet</string>
@@ -1491,20 +1491,14 @@ Låttexter kommer från tredjeparts tjänster som inte är anslutna till, sponsr
   <string name="morphe_music_smart_downloads_toast_pinned">Fäst vid smarta nedladdningar</string>
   <string name="morphe_music_smart_downloads_toast_unpinned">Lossad från smarta nedladdningar</string>
   <string name="morphe_music_smart_downloads_dashboard_title">Smarta nedladdningar</string>
-  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s i kö</string>
   <string name="morphe_music_smart_downloads_search_hint">Sök på titel eller artist</string>
-  <string name="morphe_music_smart_downloads_sort_prefix">Sortera: %s</string>
-  <string name="morphe_music_smart_downloads_sort_score">Poäng</string>
   <string name="morphe_music_smart_downloads_sort_plays">Spelningar</string>
   <string name="morphe_music_smart_downloads_sort_recent">Senaste</string>
   <string name="morphe_music_smart_downloads_sort_size">Storlek</string>
   <string name="morphe_music_smart_downloads_tab_tracks">Låtar</string>
-  <string name="morphe_music_smart_downloads_tab_overview">Översikt</string>
   <string name="morphe_music_smart_downloads_tab_activity">Aktivitet</string>
-  <string name="morphe_music_smart_downloads_tab_insights">Insikter</string>
   <string name="morphe_music_smart_downloads_btn_backup">Säkerhetskopiera</string>
   <string name="morphe_music_smart_downloads_btn_restore">Återställ</string>
-  <string name="morphe_music_smart_downloads_btn_close">Stäng</string>
   <string name="morphe_music_smart_downloads_backup_saved">Säkerhetskopia sparad till %s</string>
   <string name="morphe_music_smart_downloads_backup_failed">Kunde inte spara säkerhetskopian</string>
   <string name="morphe_music_smart_downloads_restore_ok">%1$s låtar återställda, %2$s i kö</string>
@@ -1527,28 +1521,7 @@ Låttexter kommer från tredjeparts tjänster som inte är anslutna till, sponsr
   <string name="morphe_music_smart_downloads_tag_pinned">Fäst</string>
   <string name="morphe_music_smart_downloads_tag_protected">Skyddad</string>
   <string name="morphe_music_smart_downloads_tag_liked">Gilla-markerad</string>
-  <string name="morphe_music_smart_downloads_overview_text">"Sånger
-- Nedladdade: %1$s / %2$s
-- Laddar ner: %3$s
-- Fastnålade: %4$s
-- Skyddade: %5$s
-- Gillade: %6$s
-- I kö: %7$s
-- Misslyckade: %8$s
-
-Lagring
-- Använt (uppskattat): %9$s MB
-- Maximum: %10$s MB (%11$s)
-- Kvarvarande: %12$s MB
-- Ledigt på enheten: %13$s MB
-- Rensa: %14$s
-- Sånger att rensa: %15$s"</string>
   <string name="morphe_music_smart_downloads_activity_empty">Ingen aktivitet än</string>
-  <string name="morphe_music_smart_downloads_insights_top">Mest spelade</string>
-  <string name="morphe_music_smart_downloads_insights_approaching">Nästan tillräckligt spelad</string>
-  <string name="morphe_music_smart_downloads_insights_none">Ingen</string>
-  <string name="morphe_music_smart_downloads_insights_queue">Kö</string>
-  <string name="morphe_music_smart_downloads_insights_queue_empty">Kön är tom</string>
   <string name="morphe_music_smart_downloads_clear_title">Rensa</string>
   <string name="morphe_music_smart_downloads_clear_opt_preview">Visa låtarna som ska rensas</string>
   <string name="morphe_music_smart_downloads_clear_opt_select">Ta bort låtar</string>
@@ -1569,6 +1542,79 @@ Lagring
   <string name="morphe_music_smart_downloads_confirm_clear_msg">Fästade och skyddade låtar behålls</string>
   <string name="morphe_music_smart_downloads_clear_btn">Ta bort</string>
   <string name="morphe_music_smart_downloads_cleared_toast">Låtar har tagits bort</string>
+  <string name="morphe_music_smart_downloads_recommendations_title">Låtrekommendationer</string>
+  <string name="morphe_music_smart_downloads_recommendations_summary">Föreslå låtar som liknar de låtar du spelar ofta</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_title">Visa knappen Smarta nedladdningar</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_summary">Knappen som öppnar Smarta nedladdningar visas i namnlisten</string>
+  <string name="morphe_music_smart_downloads_back">Tillbaka</string>
+  <string name="morphe_music_smart_downloads_more">Fler alternativ</string>
+  <string name="morphe_music_smart_downloads_see_all">Visa alla</string>
+  <string name="morphe_music_smart_downloads_refresh">Uppdatera</string>
+  <string name="morphe_music_smart_downloads_settings">Inställningar</string>
+  <string name="morphe_music_smart_downloads_recent">Senaste aktivitet</string>
+  <string name="morphe_music_smart_downloads_sync">Synkronisera med nedladdningarna i YouTube Music</string>
+  <string name="morphe_music_smart_downloads_toast_synced">Nedladdningar synkroniserade</string>
+  <string name="morphe_music_smart_downloads_action_play">Spela upp</string>
+  <string name="morphe_music_smart_downloads_turn_on_title">Aktivera Smarta nedladdningar?</string>
+  <string name="morphe_music_smart_downloads_turn_on_message">Smarta nedladdningar är avstängda. Låtar laddas bara ned när de är påslagna</string>
+  <string name="morphe_music_smart_downloads_turn_on">Aktivera och ladda ned</string>
+  <string name="morphe_music_smart_downloads_toast_turned_on">Smarta nedladdningar är på</string>
+  <string name="morphe_music_smart_downloads_toast_turned_off">Smarta nedladdningar är av</string>
+  <string name="morphe_music_smart_downloads_toast_queued_songs">%s låtar har lagts till i kön</string>
+  <!-- Recommendations -->
+  <string name="morphe_music_smart_downloads_recommendations_header">Rekommendationer</string>
+  <string name="morphe_music_smart_downloads_recommendations_loading">Hittar låtar…</string>
+  <string name="morphe_music_smart_downloads_recommendations_empty">Spela upp några låtar för att få rekommendationer</string>
+  <string name="morphe_music_smart_downloads_recommendations_refresh">Uppdatera rekommendationer</string>
+  <string name="morphe_music_smart_downloads_recommendations_reset">Återställ rekommendationer</string>
+  <string name="morphe_music_smart_downloads_toast_recommendations_reset">Rekommendationer återställda</string>
+  <string name="morphe_music_smart_downloads_recommendation_match">%s%% matchning</string>
+  <string name="morphe_music_smart_downloads_recommendation_similar">Liknar %s</string>
+  <string name="morphe_music_smart_downloads_recommendation_played">Från dina senaste uppspelningar</string>
+  <string name="morphe_music_smart_downloads_activity_recommended">Rekommenderas för dig</string>
+  <string name="morphe_music_smart_downloads_action_download">Ladda ned</string>
+  <string name="morphe_music_smart_downloads_action_not_interested">Inte intresserad</string>
+  <string name="morphe_music_smart_downloads_action_less_like_this">Visa mindre som detta</string>
+  <string name="morphe_music_smart_downloads_toast_hidden">Rekommendation dold</string>
+  <string name="morphe_music_smart_downloads_toast_less_like_this">Färre låtar som liknar denna kommer att rekommenderas</string>
+  <!-- Library -->
+  <string name="morphe_music_smart_downloads_library">Nedladdade låtar</string>
+  <string name="morphe_music_smart_downloads_library_count">%1$s/%2$s låtar</string>
+  <string name="morphe_music_smart_downloads_library_empty">Inga låtar hittades</string>
+  <string name="morphe_music_smart_downloads_sort_title">Titel</string>
+  <string name="morphe_music_smart_downloads_sort_artist">Artist</string>
+  <!-- Storage -->
+  <string name="morphe_music_smart_downloads_storage_limit">Av %s som Smarta nedladdningar kan använda</string>
+  <string name="morphe_music_smart_downloads_storage_used">Använt på den här enheten</string>
+  <string name="morphe_music_smart_downloads_storage_free">Ledigt på den här enheten</string>
+  <string name="morphe_music_smart_downloads_storage_total">Totalt på den här enheten</string>
+  <string name="morphe_music_smart_downloads_storage_songs">Låtar efter storlek</string>
+  <!-- Pinned songs -->
+  <string name="morphe_music_smart_downloads_pinned">Fästa låtar</string>
+  <string name="morphe_music_smart_downloads_pinned_summary">Fästa låtar rensas aldrig</string>
+  <string name="morphe_music_smart_downloads_pinned_empty">Inga låtar är fästa ännu</string>
+  <string name="morphe_music_smart_downloads_pin_songs">Fäst låtar</string>
+  <!-- Queue -->
+  <string name="morphe_music_smart_downloads_queue">Kö</string>
+  <string name="morphe_music_smart_downloads_queue_empty">Kön är tom</string>
+  <string name="morphe_music_smart_downloads_queue_none_downloading">Ingen låt laddas ned</string>
+  <string name="morphe_music_smart_downloads_queue_waiting">Väntar</string>
+  <string name="morphe_music_smart_downloads_queue_turned_off">Smarta nedladdningar är av</string>
+  <string name="morphe_music_smart_downloads_queue_wifi">Väntar på Wi-Fi</string>
+  <string name="morphe_music_smart_downloads_queue_battery">Pausad, batteriet är lågt</string>
+  <string name="morphe_music_smart_downloads_queue_storage">Pausad, för lite ledigt lagringsutrymme</string>
+  <string name="morphe_music_smart_downloads_queue_remove">Ta bort från kön</string>
+  <string name="morphe_music_smart_downloads_toast_dequeued">Borttagen från kön</string>
+  <string name="morphe_music_smart_downloads_action_cancel">Avbryt nedladdningen</string>
+  <string name="morphe_music_smart_downloads_toast_canceled">Nedladdningen avbröts</string>
+  <string name="morphe_music_smart_downloads_cancel_unavailable">Nedladdningen kan inte avbrytas längre</string>
+  <string name="morphe_music_smart_downloads_reason_canceled">Avbruten av dig</string>
+  <string name="morphe_music_smart_downloads_not_downloaded">Inte nedladdad</string>
+  <string name="morphe_music_smart_downloads_enough_plays">Spelad tillräckligt för att laddas ned</string>
+  <string name="morphe_music_smart_downloads_missing_plays">Fler uppspelningar behövs: %s</string>
+  <string name="morphe_music_smart_downloads_only_opened">Endast öppnad, glöms bort efter idag</string>
+  <string name="morphe_music_smart_downloads_clear_opened">Rensa ouppspelade</string>
+  <string name="morphe_music_smart_downloads_toast_opened_cleared">%s ouppspelade låtar rensade</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">t.ex. dölj knappen för uppgradering, visa text, hoppa över sponsrade segment</string>
   <string name="morphe_settings_assistant_offtopic_note">Jag hittar bara inställningar för att anpassa och modda YouTube Music-appen. Prova något som \"dölj uppgraderingsknappen\" eller \"visa texter\"</string>

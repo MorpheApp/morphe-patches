@@ -2317,6 +2317,9 @@ Listinn er sóttur af GitHub og myndskeið eru síuð í tækinu þínu"</string
   <string name="morphe_auto_pause_on_screen_lock_off">Slökkt</string>
   <string name="morphe_auto_pause_on_screen_lock_always">Alltaf hlé þegar læst er</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">Hlé nema þráðlaust hljóð sé tengt</string>
+  <string name="morphe_media_notification_only_in_background_title">Tilkynning um margmiðlun aðeins í bakgrunni</string>
+  <string name="morphe_media_notification_only_in_background_summary">Birta tilkynningu um margmiðlun aðeins eftir að forritinu er lokað, svo að stjórntæki tónlistarforrits haldist sýnileg á meðan myndskeið spilast</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">Halda Samsung Now Bar eða tilkynningu frá öðrum tónlistarspilara á meðan myndskeið er horft á</string>
   <string name="morphe_remove_background_playback_restrictions_title">Fjarlægja takmarkanir á spilun í bakgrunni</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Haldtu hljóðinu áfram meðan skjárinn er slökkuð, síminn læstur eða eftir að hafa skipt yfir í annað forrit</string>
   <string name="morphe_shorts_disable_background_playback_title">Slökkva á spilun í bakgrunni</string>
@@ -2951,6 +2954,8 @@ Til að halda áfram að nota þýðingar skaltu skipta yfir í annan þýðinga
   <string name="morphe_vot_yandex_failed_source_audio">Ekki tókst að ná í hljóð þessa myndskeiðs fyrir Yandex</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex þýðir ekki myndskeið sem eru lengri en 4 klukkustundir</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex gat ekki þýtt þetta myndskeið</string>
+  <string name="morphe_vot_yandex_fallback_title">Varaleið til vara fyrir Yandex</string>
+  <string name="morphe_vot_yandex_fallback_summary">Nota aðra rödd á meðan Yandex undirbýr þýðinguna eða ef hún mistekst. Slökktu á þessu til að heyra upprunalega hljóðið í staðinn</string>
   <string name="morphe_vot_yandex_intro_title">Yandex-raddir</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex þýðir og talar bæði, þannig að þýðingarveitan er aðeins notuð þar til rödd Yandex er tilbúin.
 
@@ -2978,7 +2983,7 @@ Deildu aldrei auðkenninu, það veitir aðgang að Yandex-reikningnum þínum"<
   <string name="morphe_vot_yandex_track_downloading">Sæki þýðinguna: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex er að þýða</string>
   <string name="morphe_vot_yandex_uploading">Sendi hljóðið til Yandex</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex, lifandi</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, lifandi rödd</string>
   <string name="morphe_vot_yandex_voice_live_summary">Afritar upprunalegu röddina eins nákvæmlega og hægt er. Krefst Yandex-aðgangs</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

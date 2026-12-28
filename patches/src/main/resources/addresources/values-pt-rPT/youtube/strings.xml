@@ -2317,6 +2317,9 @@ A lista é transferida do GitHub e os vídeos são filtrados no seu dispositivo"
   <string name="morphe_auto_pause_on_screen_lock_off">Desativado</string>
   <string name="morphe_auto_pause_on_screen_lock_always">Sempre pausar quando bloqueado</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">Pausar, a menos que um áudio sem fios esteja ligado</string>
+  <string name="morphe_media_notification_only_in_background_title">Notificação de mídia apenas em segundo plano</string>
+  <string name="morphe_media_notification_only_in_background_summary">Mostrar a notificação de mídia somente após sair do app, para que os controles de mídia de um app de música permaneçam visíveis enquanto um vídeo é reproduzido</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">Mantenha a Samsung Now Bar ou a notificação de outro player de música visível enquanto assiste a um vídeo</string>
   <string name="morphe_remove_background_playback_restrictions_title">Remover restrições de reprodução em segundo plano</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Mantenha o áudio tocando com a tela desligada, enquanto o telefone estiver bloqueado ou após alternar para outro aplicativo</string>
   <string name="morphe_shorts_disable_background_playback_title">Desativar reprodução de fundo de Shorts</string>
@@ -2541,10 +2544,10 @@ Se você notar esses problemas, desative esta configuração."</string>
   <string name="morphe_shorts_player_screen_summary">Escolher quais componentes aparecem no reprodutor de Shorts</string>
   <string name="morphe_translation_screen_summary">Idioma e serviço usados para traduzir chat ao vivo, comentários e postagens</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
-  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Restaurar comportamento antigo de legendas</string>
+  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Restaurar o comportamento antigo das legendas</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Restaurar o antigo Guardar na playlist</string>
   <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Desativar ícones em negrito</string>
-  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Restaurar nome do canal abaixo do reprodutor de vídeo</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Restaurar o nome do canal abaixo do player de vídeo</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">Dimensões do dispositivo Spoof</string>
   <string name="morphe_spoof_device_dimensions_ai_hint">Simule uma resolução de tela maior para que o YouTube ofereça opções de reprodução em 1440p ou 4K</string>
@@ -2951,6 +2954,8 @@ Tocar aqui para abrir OpenRouter.ai"</string>
   <string name="morphe_vot_yandex_failed_source_audio">Não foi possível obter o áudio deste vídeo para o Yandex</string>
   <string name="morphe_vot_yandex_failed_too_long">O Yandex não traduz vídeos com mais de 4 horas</string>
   <string name="morphe_vot_yandex_failed_translation">O Yandex não conseguiu traduzir este vídeo</string>
+  <string name="morphe_vot_yandex_fallback_title">Voz alternativa para o Yandex</string>
+  <string name="morphe_vot_yandex_fallback_summary">Use outra voz enquanto o Yandex prepara a tradução ou se ela falhar. Desative para ouvir o áudio original</string>
   <string name="morphe_vot_yandex_intro_title">Vozes do Yandex</string>
   <string name="morphe_vot_yandex_intro_message">"O Yandex traduz e fala, então o provedor de tradução só é usado até a voz do Yandex estar pronta.
 
@@ -2978,7 +2983,7 @@ Nunca compartilhe o token, pois ele concede acesso à sua conta do Yandex"</stri
   <string name="morphe_vot_yandex_track_downloading">Baixando a tradução: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex está traduzindo</string>
   <string name="morphe_vot_yandex_uploading">Enviando o áudio para o Yandex</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex, ao vivo</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, voz ao vivo</string>
   <string name="morphe_vot_yandex_voice_live_summary">Clona a voz original o mais fielmente possível. Requer uma conta do Yandex</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

@@ -1002,20 +1002,14 @@ SponsorBlock பகுதியை பதிவு செய்ய கீழே 
   <string name="morphe_music_smart_downloads_toast_pinned">ஸ்மார்ட் பதிவிறக்கங்களில் பின் செய்யப்பட்டது</string>
   <string name="morphe_music_smart_downloads_toast_unpinned">ஸ்மார்ட் பதிவிறக்கங்களிலிருந்து நீக்கப்பட்டது</string>
   <string name="morphe_music_smart_downloads_dashboard_title">ஸ்மார்ட் பதிவிறக்கங்கள்</string>
-  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s வரிசைப்படுத்தப்பட்டது</string>
   <string name="morphe_music_smart_downloads_search_hint">தலைப்பு அல்லது கலைஞரைத் தேடுக</string>
-  <string name="morphe_music_smart_downloads_sort_prefix">வரிசைப்படுத்து: %s</string>
-  <string name="morphe_music_smart_downloads_sort_score">மதிப்பெண்</string>
   <string name="morphe_music_smart_downloads_sort_plays">இயக்கங்கள்</string>
   <string name="morphe_music_smart_downloads_sort_recent">சமீபத்தியவை</string>
   <string name="morphe_music_smart_downloads_sort_size">அளவு</string>
   <string name="morphe_music_smart_downloads_tab_tracks">பாடல்கள்</string>
-  <string name="morphe_music_smart_downloads_tab_overview">மேலோட்டம்</string>
   <string name="morphe_music_smart_downloads_tab_activity">செயல்பாடு</string>
-  <string name="morphe_music_smart_downloads_tab_insights">உள்நுழைவுகள்</string>
   <string name="morphe_music_smart_downloads_btn_backup">காப்புப்பிரதி எடு</string>
   <string name="morphe_music_smart_downloads_btn_restore">மீட்டெடு</string>
-  <string name="morphe_music_smart_downloads_btn_close">மூடு</string>
   <string name="morphe_music_smart_downloads_backup_saved">காப்புப்பிரதி %s இல் சேமிக்கப்பட்டது</string>
   <string name="morphe_music_smart_downloads_backup_failed">காப்புப்பிரதியைச் சேமிக்க முடியவில்லை</string>
   <string name="morphe_music_smart_downloads_restore_ok">%1$s பாடல்கள் மீட்டெடுக்கப்பட்டன, %2$s வரிசைப்படுத்தப்பட்டன</string>
@@ -1038,28 +1032,7 @@ SponsorBlock பகுதியை பதிவு செய்ய கீழே 
   <string name="morphe_music_smart_downloads_tag_pinned">பின் செய்யப்பட்டது</string>
   <string name="morphe_music_smart_downloads_tag_protected">பாதுகாக்கப்பட்டது</string>
   <string name="morphe_music_smart_downloads_tag_liked">பிடித்தது</string>
-  <string name="morphe_music_smart_downloads_overview_text">"பாடல்கள்
-- பதிவிறக்கப்பட்டவை: %1$s / %2$s
-- பதிவிறக்கம் ஆகிக்கொண்டிருப்பவை: %3$s
-- பின் செய்யப்பட்டவை: %4$s
-- பாதுகாக்கப்பட்டவை: %5$s
-- விருப்பமானவை: %6$s
-- வரிசையில் உள்ளவை: %7$s
-- தோல்வியுற்றவை: %8$s
-
-சேமிப்பகம்
-- பயன்படுத்தப்பட்டது (மதிப்பீடு): %9$s MB
-- அதிகபட்சம்: %10$s MB (%11$s)
-- மீதமுள்ளது: %12$s MB
-- சாதனத்தில் உள்ள காலியிடம்: %13$s MB
-- சுத்தப்படுத்துதல்: %14$s
-- சுத்தப்படுத்த வேண்டிய பாடல்கள்: %15$s"</string>
   <string name="morphe_music_smart_downloads_activity_empty">இன்னும் செயல்பாடுகள் எதுவுமில்லை</string>
-  <string name="morphe_music_smart_downloads_insights_top">அதிகமாக இயக்கப்பட்டவை</string>
-  <string name="morphe_music_smart_downloads_insights_approaching">ஏறக்குறைய போதுமான அளவு இயக்கப்பட்டது</string>
-  <string name="morphe_music_smart_downloads_insights_none">எதுவுமில்லை</string>
-  <string name="morphe_music_smart_downloads_insights_queue">வரிசை</string>
-  <string name="morphe_music_smart_downloads_insights_queue_empty">வரிசை காலியாக உள்ளது</string>
   <string name="morphe_music_smart_downloads_clear_title">சுத்தம் செய்</string>
   <string name="morphe_music_smart_downloads_clear_opt_preview">சுத்தப்படுத்த வேண்டிய பாடல்களைக் காட்டு</string>
   <string name="morphe_music_smart_downloads_clear_opt_select">பாடல்களை நீக்கு</string>
@@ -1080,6 +1053,12 @@ SponsorBlock பகுதியை பதிவு செய்ய கீழே 
   <string name="morphe_music_smart_downloads_confirm_clear_msg">பின் செய்யப்பட்ட மற்றும் பாதுகாக்கப்பட்ட பாடல்கள் அப்படியே இருக்கும்</string>
   <string name="morphe_music_smart_downloads_clear_btn">நீக்கு</string>
   <string name="morphe_music_smart_downloads_cleared_toast">பாடல்கள் நீக்கப்பட்டன</string>
+  <string name="morphe_music_smart_downloads_settings">அமைப்புகள்</string>
+  <!-- Recommendations -->
+  <!-- Library -->
+  <!-- Storage -->
+  <!-- Pinned songs -->
+  <!-- Queue -->
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">உதாரணமாக, மேம்படுத்தும் பொத்தானை மறைக்கவும், பாடல் வரிகளைக் காட்டவும், ஸ்பான்சர் செய்யப்பட்ட பகுதிகளைத் தவிர்க்கவும்</string>
   <string name="morphe_settings_assistant_offtopic_note">YouTube Music செயலியை தனிப்பயனாக்கவும் மற்றும் மாற்றி அமைக்கவும் தேவையான அமைப்புகளை மட்டுமே என்னால் கண்டறிய முடிகிறது. \"மேம்படுத்தும் பொத்தானை மறை\" அல்லது \"பாடல்கள் வரிகளைக் காட்டு\" போன்றவற்றை முயற்சிக்கவும்</string>

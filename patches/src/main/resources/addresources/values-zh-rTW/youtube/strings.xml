@@ -2315,6 +2315,9 @@ CC 按鈕會變更目前影片的可見度。下一部影片將使用其自動�
   <string name="morphe_auto_pause_on_screen_lock_off">關閉</string>
   <string name="morphe_auto_pause_on_screen_lock_always">鎖定時一律暫停</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">除非連接無線音訊，否則暫停</string>
+  <string name="morphe_media_notification_only_in_background_title">僅在背景顯示媒體通知</string>
+  <string name="morphe_media_notification_only_in_background_summary">僅在離開應用程式後顯示媒體通知，讓音樂應用程式的媒體控制項在播放影片時仍可見</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">觀看影片時保留 Samsung Now Bar 或其他音樂播放器的通知</string>
   <string name="morphe_remove_background_playback_restrictions_title">移除背景播放限制</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">在螢幕關閉、手機鎖定或切換到其他應用程式後，仍保持音訊播放</string>
   <string name="morphe_shorts_disable_background_playback_title">停用背景播放 Shorts</string>
@@ -2539,7 +2542,7 @@ CC 按鈕會變更目前影片的可見度。下一部影片將使用其自動�
   <string name="morphe_shorts_player_screen_summary">選擇要在 Shorts 播放器中顯示哪些元件</string>
   <string name="morphe_translation_screen_summary">用於翻譯即時聊天、評論和貼文的語言與服務</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
-  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - 恢復舊版字幕行為</string>
+  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - 還原舊版字幕行為</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - 復原舊版播放清單</string>
   <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - 停用粗體圖示</string>
   <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - 還原影片播放器下方的頻道名稱</string>
@@ -2949,6 +2952,8 @@ AVC (H.264)
   <string name="morphe_vot_yandex_failed_source_audio">無法取得此影片的音訊以供 Yandex 使用</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex 不翻譯長於 4 小時的影片</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex 無法翻譯此影片</string>
+  <string name="morphe_vot_yandex_fallback_title">Yandex 備用語音</string>
+  <string name="morphe_vot_yandex_fallback_summary">在 Yandex 準備翻譯時或翻譯失敗時使用其他語音。關閉後將改為播放原始音訊</string>
   <string name="morphe_vot_yandex_intro_title">Yandex 語音</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex 同時提供翻譯與語音，因此翻譯服務僅在 Yandex 語音準備就緒前使用。
 
@@ -2976,7 +2981,7 @@ Yandex 會接收您翻譯的每部影片的連結和標題，以及您的 IP 位
   <string name="morphe_vot_yandex_track_downloading">正在下載翻譯：%s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex 翻譯中</string>
   <string name="morphe_vot_yandex_uploading">正在將音訊傳送至 Yandex</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex，即時</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex 即時語音</string>
   <string name="morphe_vot_yandex_voice_live_summary">盡可能複製原始語音。需要 Yandex 帳戶</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

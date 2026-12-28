@@ -1491,20 +1491,14 @@ As letras vêm de serviços de terceiros que não estão afiliados, patrocinados
   <string name="morphe_music_smart_downloads_toast_pinned">Fixado nos downloads inteligentes</string>
   <string name="morphe_music_smart_downloads_toast_unpinned">Desfixado dos downloads inteligentes</string>
   <string name="morphe_music_smart_downloads_dashboard_title">Downloads inteligentes</string>
-  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s na fila</string>
   <string name="morphe_music_smart_downloads_search_hint">Pesquisar título ou artista</string>
-  <string name="morphe_music_smart_downloads_sort_prefix">Ordenar: %s</string>
-  <string name="morphe_music_smart_downloads_sort_score">Pontuação</string>
   <string name="morphe_music_smart_downloads_sort_plays">Reproduções</string>
   <string name="morphe_music_smart_downloads_sort_recent">Recentes</string>
   <string name="morphe_music_smart_downloads_sort_size">Tamanho</string>
   <string name="morphe_music_smart_downloads_tab_tracks">Músicas</string>
-  <string name="morphe_music_smart_downloads_tab_overview">Visão geral</string>
   <string name="morphe_music_smart_downloads_tab_activity">Atividade</string>
-  <string name="morphe_music_smart_downloads_tab_insights">Insights</string>
   <string name="morphe_music_smart_downloads_btn_backup">Fazer backup</string>
   <string name="morphe_music_smart_downloads_btn_restore">Restaurar</string>
-  <string name="morphe_music_smart_downloads_btn_close">Fechar</string>
   <string name="morphe_music_smart_downloads_backup_saved">Backup salvo em %s</string>
   <string name="morphe_music_smart_downloads_backup_failed">Não foi possível salvar o backup</string>
   <string name="morphe_music_smart_downloads_restore_ok">%1$s músicas restauradas, %2$s na fila</string>
@@ -1527,28 +1521,7 @@ As letras vêm de serviços de terceiros que não estão afiliados, patrocinados
   <string name="morphe_music_smart_downloads_tag_pinned">Fixado</string>
   <string name="morphe_music_smart_downloads_tag_protected">Protegido</string>
   <string name="morphe_music_smart_downloads_tag_liked">Curtida</string>
-  <string name="morphe_music_smart_downloads_overview_text">"Músicas
-- Baixadas: %1$s / %2$s
-- Baixando: %3$s
-- Fixadas: %4$s
-- Protegidas: %5$s
-- Curtidas: %6$s
-- Na fila: %7$s
-- Falhas: %8$s
-
-Armazenamento
-- Usado (estimado): %9$s MB
-- Máximo: %10$s MB (%11$s)
-- Restante: %12$s MB
-- Livre no dispositivo: %13$s MB
-- Limpeza: %14$s
-- Músicas para limpar: %15$s"</string>
   <string name="morphe_music_smart_downloads_activity_empty">Nenhuma atividade ainda</string>
-  <string name="morphe_music_smart_downloads_insights_top">Mais reproduzidas</string>
-  <string name="morphe_music_smart_downloads_insights_approaching">Quase reproduzidas o suficiente</string>
-  <string name="morphe_music_smart_downloads_insights_none">Nenhum</string>
-  <string name="morphe_music_smart_downloads_insights_queue">Fila</string>
-  <string name="morphe_music_smart_downloads_insights_queue_empty">A fila está vazia</string>
   <string name="morphe_music_smart_downloads_clear_title">Limpar</string>
   <string name="morphe_music_smart_downloads_clear_opt_preview">Mostrar músicas para limpar</string>
   <string name="morphe_music_smart_downloads_clear_opt_select">Remover músicas</string>
@@ -1569,6 +1542,79 @@ Armazenamento
   <string name="morphe_music_smart_downloads_confirm_clear_msg">Músicas fixadas e protegidas serão mantidas</string>
   <string name="morphe_music_smart_downloads_clear_btn">Remover</string>
   <string name="morphe_music_smart_downloads_cleared_toast">Músicas removidas</string>
+  <string name="morphe_music_smart_downloads_recommendations_title">Recomendações de músicas</string>
+  <string name="morphe_music_smart_downloads_recommendations_summary">Sugerir músicas semelhantes às que você costuma ouvir</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_title">Mostrar botão de downloads inteligentes</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_summary">O botão que abre os downloads inteligentes é exibido na barra superior</string>
+  <string name="morphe_music_smart_downloads_back">Voltar</string>
+  <string name="morphe_music_smart_downloads_more">Mais opções</string>
+  <string name="morphe_music_smart_downloads_see_all">Ver tudo</string>
+  <string name="morphe_music_smart_downloads_refresh">Atualizar</string>
+  <string name="morphe_music_smart_downloads_settings">Configurações</string>
+  <string name="morphe_music_smart_downloads_recent">Atividade recente</string>
+  <string name="morphe_music_smart_downloads_sync">Sincronizar com os downloads do YouTube Music</string>
+  <string name="morphe_music_smart_downloads_toast_synced">Downloads sincronizados</string>
+  <string name="morphe_music_smart_downloads_action_play">Reproduzir</string>
+  <string name="morphe_music_smart_downloads_turn_on_title">Ativar downloads inteligentes?</string>
+  <string name="morphe_music_smart_downloads_turn_on_message">Os downloads inteligentes estão desativados. As músicas só são baixadas enquanto estiverem ativados</string>
+  <string name="morphe_music_smart_downloads_turn_on">Ativar e baixar</string>
+  <string name="morphe_music_smart_downloads_toast_turned_on">Downloads inteligentes ativados</string>
+  <string name="morphe_music_smart_downloads_toast_turned_off">Downloads inteligentes desativados</string>
+  <string name="morphe_music_smart_downloads_toast_queued_songs">%s músicas adicionadas à fila</string>
+  <!-- Recommendations -->
+  <string name="morphe_music_smart_downloads_recommendations_header">Recomendações</string>
+  <string name="morphe_music_smart_downloads_recommendations_loading">Buscando músicas…</string>
+  <string name="morphe_music_smart_downloads_recommendations_empty">Reproduza algumas músicas para receber recomendações</string>
+  <string name="morphe_music_smart_downloads_recommendations_refresh">Atualizar recomendações</string>
+  <string name="morphe_music_smart_downloads_recommendations_reset">Redefinir recomendações</string>
+  <string name="morphe_music_smart_downloads_toast_recommendations_reset">Recomendações redefinidas</string>
+  <string name="morphe_music_smart_downloads_recommendation_match">%s%% compatível</string>
+  <string name="morphe_music_smart_downloads_recommendation_similar">Semelhante a %s</string>
+  <string name="morphe_music_smart_downloads_recommendation_played">Com base nas suas reproduções recentes</string>
+  <string name="morphe_music_smart_downloads_activity_recommended">Recomendado para você</string>
+  <string name="morphe_music_smart_downloads_action_download">Baixar</string>
+  <string name="morphe_music_smart_downloads_action_not_interested">Não tenho interesse</string>
+  <string name="morphe_music_smart_downloads_action_less_like_this">Mostrar menos como esta</string>
+  <string name="morphe_music_smart_downloads_toast_hidden">Recomendação ocultada</string>
+  <string name="morphe_music_smart_downloads_toast_less_like_this">Serão recomendadas menos músicas como esta</string>
+  <!-- Library -->
+  <string name="morphe_music_smart_downloads_library">Músicas baixadas</string>
+  <string name="morphe_music_smart_downloads_library_count">%1$s/%2$s músicas</string>
+  <string name="morphe_music_smart_downloads_library_empty">Nenhuma música encontrada</string>
+  <string name="morphe_music_smart_downloads_sort_title">Título</string>
+  <string name="morphe_music_smart_downloads_sort_artist">Artista</string>
+  <!-- Storage -->
+  <string name="morphe_music_smart_downloads_storage_limit">De %s que os downloads inteligentes podem usar</string>
+  <string name="morphe_music_smart_downloads_storage_used">Usado neste dispositivo</string>
+  <string name="morphe_music_smart_downloads_storage_free">Livre neste dispositivo</string>
+  <string name="morphe_music_smart_downloads_storage_total">Total neste dispositivo</string>
+  <string name="morphe_music_smart_downloads_storage_songs">Músicas por tamanho</string>
+  <!-- Pinned songs -->
+  <string name="morphe_music_smart_downloads_pinned">Músicas fixadas</string>
+  <string name="morphe_music_smart_downloads_pinned_summary">Músicas fixadas nunca são removidas</string>
+  <string name="morphe_music_smart_downloads_pinned_empty">Nenhuma música fixada ainda</string>
+  <string name="morphe_music_smart_downloads_pin_songs">Fixar músicas</string>
+  <!-- Queue -->
+  <string name="morphe_music_smart_downloads_queue">Fila</string>
+  <string name="morphe_music_smart_downloads_queue_empty">A fila está vazia</string>
+  <string name="morphe_music_smart_downloads_queue_none_downloading">Nenhuma música está sendo baixada</string>
+  <string name="morphe_music_smart_downloads_queue_waiting">Aguardando</string>
+  <string name="morphe_music_smart_downloads_queue_turned_off">Downloads inteligentes desativados</string>
+  <string name="morphe_music_smart_downloads_queue_wifi">Aguardando Wi-Fi</string>
+  <string name="morphe_music_smart_downloads_queue_battery">Pausado, a bateria está fraca</string>
+  <string name="morphe_music_smart_downloads_queue_storage">Pausado, não há armazenamento livre suficiente</string>
+  <string name="morphe_music_smart_downloads_queue_remove">Remover da fila</string>
+  <string name="morphe_music_smart_downloads_toast_dequeued">Removida da fila</string>
+  <string name="morphe_music_smart_downloads_action_cancel">Cancelar o download</string>
+  <string name="morphe_music_smart_downloads_toast_canceled">Download cancelado</string>
+  <string name="morphe_music_smart_downloads_cancel_unavailable">O download não pode mais ser cancelado</string>
+  <string name="morphe_music_smart_downloads_reason_canceled">Cancelado por você</string>
+  <string name="morphe_music_smart_downloads_not_downloaded">Não baixada</string>
+  <string name="morphe_music_smart_downloads_enough_plays">Reproduzida o suficiente para baixar</string>
+  <string name="morphe_music_smart_downloads_missing_plays">Mais reproduções necessárias: %s</string>
+  <string name="morphe_music_smart_downloads_only_opened">Apenas aberta, esquecida após hoje</string>
+  <string name="morphe_music_smart_downloads_clear_opened">Limpar não reproduzidas</string>
+  <string name="morphe_music_smart_downloads_toast_opened_cleared">%s músicas não reproduzidas removidas</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">ex.: ocultar o botão de upgrade, mostrar letras, pular segmentos patrocinados</string>
   <string name="morphe_settings_assistant_offtopic_note">Eu só encontro preferências para customizar e modificar o aplicativo do YouTube Music. Tente algo como \"esconder o botão de upgrade\" ou \"mostrar letras\"</string>

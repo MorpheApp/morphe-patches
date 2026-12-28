@@ -2313,6 +2313,9 @@ AI жөнүндө гана талкуулаган же видеолорунун 
   <string name="morphe_auto_pause_on_screen_lock_off">Өчүк</string>
   <string name="morphe_auto_pause_on_screen_lock_always">Кулпуланганда дайыма токтотуу</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">Жигексиз аудио байланышкан эмес болсо токтотуу</string>
+  <string name="morphe_media_notification_only_in_background_title">Медиа билдирүү фонда гана</string>
+  <string name="morphe_media_notification_only_in_background_summary">Медиа билдирүүнү колдонмодон чыккандан кийин гана көрсөтүү, ошондо видео ойнотулганда музыка колдонмосунун медиа башкаруу элементтери көрүнүп турат</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">Видео көрүп жатканда Samsung Now Bar же башка музыка ойнаткычынын билдирүүсүн сактоо</string>
   <string name="morphe_remove_background_playback_restrictions_title">Фондо ойнотуу чектөөлөрүн алып салуу</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Экран өчүрулгөндө, телефон кулктуу болгондо же башка колдонмого өткөндөн кийин аудиону ойното берүү</string>
   <string name="morphe_shorts_disable_background_playback_title">Фондо ойнотууну өчүрүү</string>
@@ -2537,10 +2540,10 @@ AI жөнүндө гана талкуулаган же видеолорунун 
   <string name="morphe_shorts_player_screen_summary">Shorts плееринде кайсы компоненттер көрүнөрүн тандаңыз</string>
   <string name="morphe_translation_screen_summary">Түз чатты, пикирлерди жана постторду которууга колдонулуучу тил жана кызмат</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
-  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Котормолордун эски жүрүм-турумун калыбына келтирүү</string>
-  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Плейлистке сактоонун эски вариантын калыбына келтирүү</string>
-  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Калың белгилерди өчүрүү</string>
-  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Видео ойноткучтун төмөнүндө каналдын атын калыбына келтирүү</string>
+  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Субтитрлердин эски жүрүм-турумун калыбына келтирүү</string>
+  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Тизмеге сактоонун эски жүрүм-турумун калыбына келтирүү</string>
+  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Калың белгичелерди өчүрүү</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Видео ойнаткычтын астындагы канал атын калыбына келтирүү</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">Түзүлүштүн өлчөмдөрүн имитациялоо</string>
   <string name="morphe_spoof_device_dimensions_ai_hint">YouTube 1440p же 4K ойнотуу опцияларын сунушташы үчүн экрандын çözүнө𐰇шүн чоңураак кылып жалгандоо</string>
@@ -2947,6 +2950,8 @@ OpenRouter.ai сайтын ачуу үчүн бул жерди басыңыз"</
   <string name="morphe_vot_yandex_failed_source_audio">Бул видеонун үнүн Yandex үчүн алууга мүмкүн болгон жок</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex 4 сааттан узун видеолорду которбойт</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex бул видеону которо алган жок</string>
+  <string name="morphe_vot_yandex_fallback_title">Yandex үчүн резервдик үн</string>
+  <string name="morphe_vot_yandex_fallback_summary">Yandex которууну даярдап жатканда же ката кетсе, башка үндү колдонуу. Анын ордуна түпнуска аудиону угуу үчүн өчүрүңүз</string>
   <string name="morphe_vot_yandex_intro_title">Yandex үндөрү</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex которуп да, сүйлөйт да, ошондуктан которуу провайдери Yandex үнү даяр болгончо гана колдонулат.
 
@@ -2974,7 +2979,7 @@ Yandex сиз которгон ар бир видеонун шилтемесин
   <string name="morphe_vot_yandex_track_downloading">Которууну жүктөө: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex которуп жатат</string>
   <string name="morphe_vot_yandex_uploading">Үн Yandex\'ке жөнөтүлүүдө</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex, түз</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, жандуу үн</string>
   <string name="morphe_vot_yandex_voice_live_summary">Баштапкы үндү мүмкүн болушунча так көчүрөт. Yandex аккаунту талап кылынат</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

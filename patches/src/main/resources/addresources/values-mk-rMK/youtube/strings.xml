@@ -2314,6 +2314,9 @@ Second \"item\" text"</string>
   <string name="morphe_auto_pause_on_screen_lock_off">Исклучено</string>
   <string name="morphe_auto_pause_on_screen_lock_always">Секогаш паузирај кога е заклучено</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">Паузирај освен ако не е поврзан бежичен аудио уред</string>
+  <string name="morphe_media_notification_only_in_background_title">Известување за медиуми само во позадина</string>
+  <string name="morphe_media_notification_only_in_background_summary">Прикажувај го известувањето за медиуми само откако ќе ја напуштите апликацијата, за контролите за медиуми на апликација за музика да останат видливи додека се пушта видео</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">Задржи го Samsung Now Bar или известувањето на друг плеер за музика додека гледате видео</string>
   <string name="morphe_remove_background_playback_restrictions_title">Отстрани го оганичувањето за пуштање видеа во позадина</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Продолжете со аудиото додека е исклучен екранот, додека телефонот е заклучен или по префрлање на друга апликација</string>
   <string name="morphe_shorts_disable_background_playback_title">Исклучи пуштање видеа во позадина</string>
@@ -2539,9 +2542,9 @@ Second \"item\" text"</string>
   <string name="morphe_translation_screen_summary">Јазик и услуга што се користат за преведување на живај чат, коментари и објави</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Враќање на старото однесување на титловите</string>
-  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Врати ја старата постава за зачувување во листа за репродукција</string>
-  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Исклучи болдирани икони</string>
-  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Враќање на името на каналот под видео плеер</string>
+  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Врати го стариот начин за зачувување во листа за репродукција</string>
+  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Оневозможи подебели икони</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Врати го името на каналот под плеерот за видео</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">Лажирање димензии на уредот</string>
   <string name="morphe_spoof_device_dimensions_ai_hint">Симулирајте поголема резолуција на екранот за YouTube да понуди опции за репродуцирање во 1440p или 4K</string>
@@ -2948,6 +2951,8 @@ AVC (H.264)
   <string name="morphe_vot_yandex_failed_source_audio">Не можеше да се добие аудиото на ова видео за Yandex</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex не преведува видеа подолги од 4 часа</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex не можеше да го преведе ова видео</string>
+  <string name="morphe_vot_yandex_fallback_title">Резервен глас за Yandex</string>
+  <string name="morphe_vot_yandex_fallback_summary">Користи друг глас додека Yandex го подготвува преводот или ако не успее. Исклучете за да го слушнете оригиналниот звук</string>
   <string name="morphe_vot_yandex_intro_title">Yandex гласови</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex и преведува и зборува, затоа давателот на превод се користи само додека гласот од Yandex не е готов.\n\nYandex ја добива врската и насловот на секое видео што го преведувате, како и вашата IP адреса. Ако претходно никој не го превел видеото, неговото аудио се презема и се испраќа до Yandex. Ова користи околу 0,7 MB за секоја минута од видеото, дури и на мобилни податоци"</string>
   <!-- Which part of a file is being sent, such as "Part 1 of 3". -->
@@ -2969,7 +2974,7 @@ AVC (H.264)
   <string name="morphe_vot_yandex_track_downloading">Се презема преводот: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex преведува</string>
   <string name="morphe_vot_yandex_uploading">Аудиото се испраќа до Yandex</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex, во живо</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, глас во живо</string>
   <string name="morphe_vot_yandex_voice_live_summary">Го копира оригиналниот глас што е можно поверно. Бара Yandex сметка</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

@@ -2317,6 +2317,9 @@ Second \"item\" text"</string>
   <string name="morphe_auto_pause_on_screen_lock_off">כבוי</string>
   <string name="morphe_auto_pause_on_screen_lock_always">השהה תמיד כשהמכשיר נעול</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">השהה אלא אם כן אודיו אלחוטי מחובר</string>
+  <string name="morphe_media_notification_only_in_background_title">התראת מדיה רק ברקע</string>
+  <string name="morphe_media_notification_only_in_background_summary">הצג את התראת המדיה רק לאחר יציאה מהאפליקציה, כך שפקדי המדיה של אפליקציית מוזיקה יישארו גלויים בזמן הפעלת סרטון</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">שמור על Samsung Now Bar או על התראת נגן מוזיקה אחר בזמן צפייה בסרטון</string>
   <string name="morphe_remove_background_playback_restrictions_title">הסר הגבלות השמעת רקע</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">השמעת שמע תמשיך כאשר המסך כבוי, כשהטלפון נעול, או לאחר מעבר לאפליקציה אחרת</string>
   <string name="morphe_shorts_disable_background_playback_title">השבת הפעלת רקע</string>
@@ -2544,7 +2547,7 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - שחזור התנהגות הכתוביות הישנה</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - שחזר את התפריט הישן של שמירה לפלייליסט</string>
   <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - השבת סמלים מודגשים</string>
-  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - שחזר את שם הערוץ מתחת לנגן הווידאו</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - שחזור שם הערוץ מתחת לנגן הווידאו</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">זייף ממדי מכשיר</string>
   <string name="morphe_spoof_device_dimensions_ai_hint">זייף רזולוציית מסך גדולה יותר כדי ש-YouTube יציע אפשרויות השמעה של 1440p או 4K</string>
@@ -2951,6 +2954,8 @@ AVC (H.264)
   <string name="morphe_vot_yandex_failed_source_audio">לא ניתן לקבל את האודיו של הסרטון הזה עבור Yandex</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex אינו מתרגם סרטונים ארוכים מ-4 שעות</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex לא הצליח לתרגם את הסרטון הזה</string>
+  <string name="morphe_vot_yandex_fallback_title">קול גיבוי ל-Yandex</string>
+  <string name="morphe_vot_yandex_fallback_summary">השתמש בקול אחר בזמן ש-Yandex מכין את התרגום, או אם הוא נכשל. כבה כדי לשמוע במקום את האודיו המקורי</string>
   <string name="morphe_vot_yandex_intro_title">קולות Yandex</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex גם מתרגם וגם מדבר, ולכן ספק התרגום משמש רק עד שהקול של Yandex מוכן.
 
@@ -2978,7 +2983,7 @@ Yandex מקבל את הקישור והכותרת של כל סרטון שאתה �
   <string name="morphe_vot_yandex_track_downloading">מוריד את התרגום: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex מתרגם</string>
   <string name="morphe_vot_yandex_uploading">שולח את האודיו ל-Yandex</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex, חי</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, קול חי</string>
   <string name="morphe_vot_yandex_voice_live_summary">משכפל את הקול המקורי בדיוק רב ככל האפשר. דורש חשבון Yandex</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

@@ -1315,8 +1315,8 @@ SponsorBlock विभाग रेकॉर्ड करण्यासाठ�
   <string name="morphe_music_lyrics_ai_section_apply">विभाग लागू करा</string>
   <string name="morphe_music_lyrics_ai_section_no_text">विभाग शोधण्यासाठी कोणतेही लिरिक्स नाहीत</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
-  <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - ठळक चिन्ह अक्षम करा</string>
-  <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - प्लेयर अप नेक्स्ट, गीत आणि संबंधित टॅब पुनर्संचयित करा</string>
+  <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - ठळक चिन्हे बंद करा</string>
+  <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - प्लेयरचे पुढील, गीत आणि संबंधित टॅब पुनर्संचयित करा</string>
   <!-- Shared YouTube Music strings -->
   <string name="morphe_music_manage">व्यवस्थापित करा</string>
   <string name="morphe_music_opacity_title">अपारदर्शकता</string>
@@ -1496,20 +1496,14 @@ SponsorBlock विभाग रेकॉर्ड करण्यासाठ�
   <string name="morphe_music_smart_downloads_toast_pinned">स्मार्ट डाउनलोड्समध्ये पिन केले</string>
   <string name="morphe_music_smart_downloads_toast_unpinned">स्मार्ट डाउनलोड्समधून अनपिन केले</string>
   <string name="morphe_music_smart_downloads_dashboard_title">स्मार्ट डाउनलोड्स</string>
-  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s रांगेत आहेत</string>
   <string name="morphe_music_smart_downloads_search_hint">शीर्षक किंवा कलाकारासाठी शोधा</string>
-  <string name="morphe_music_smart_downloads_sort_prefix">क्रमवारी: %s</string>
-  <string name="morphe_music_smart_downloads_sort_score">स्कोअर</string>
   <string name="morphe_music_smart_downloads_sort_plays">प्ले</string>
   <string name="morphe_music_smart_downloads_sort_recent">अलीकडील</string>
   <string name="morphe_music_smart_downloads_sort_size">आकार</string>
   <string name="morphe_music_smart_downloads_tab_tracks">गाणी</string>
-  <string name="morphe_music_smart_downloads_tab_overview">ओव्हरव्ह्यू</string>
   <string name="morphe_music_smart_downloads_tab_activity">ॲक्टिव्हिटी</string>
-  <string name="morphe_music_smart_downloads_tab_insights">इनसाइट्स</string>
   <string name="morphe_music_smart_downloads_btn_backup">बॅकअप घ्या</string>
   <string name="morphe_music_smart_downloads_btn_restore">रिस्टोअर करा</string>
-  <string name="morphe_music_smart_downloads_btn_close">बंद करा</string>
   <string name="morphe_music_smart_downloads_backup_saved">बॅकअप %s मध्ये सेव्ह केला</string>
   <string name="morphe_music_smart_downloads_backup_failed">बॅकअप सेव्ह होऊ शकला नाही</string>
   <string name="morphe_music_smart_downloads_restore_ok">%1$s गाणी रिस्टोअर केली, %2$s रांगेत आहेत</string>
@@ -1532,28 +1526,7 @@ SponsorBlock विभाग रेकॉर्ड करण्यासाठ�
   <string name="morphe_music_smart_downloads_tag_pinned">पिन केलेले</string>
   <string name="morphe_music_smart_downloads_tag_protected">सुरक्षित</string>
   <string name="morphe_music_smart_downloads_tag_liked">लाईक केलेले</string>
-  <string name="morphe_music_smart_downloads_overview_text">"गाणी
-- डाउनलोड केलेली: %1$s / %2$s
-- डाउनलोड होत आहेत: %3$s
-- पिन केलेली: %4$s
-- संरक्षित: %5$s
-- आवडलेली: %6$s
-- क्यूमध्ये असलेली: %7$s
-- अयशस्वी: %8$s
-
-स्टोरेज
-- वापरलेले (अंदाजित): %9$s MB
-- कमाल: %10$s MB (%11$s)
-- उर्वरित: %12$s MB
-- डिव्हाइसवर मोकळी जागा: %13$s MB
-- क्लीनअप: %14$s
-- क्लीनअप करायची गाणी: %15$s"</string>
   <string name="morphe_music_smart_downloads_activity_empty">अजून कोणतीही ॲक्टिव्हिटी नाही</string>
-  <string name="morphe_music_smart_downloads_insights_top">सर्वात जास्त प्ले झालेली</string>
-  <string name="morphe_music_smart_downloads_insights_approaching">जवळजवळ पुरेसे प्ले झाले आहे</string>
-  <string name="morphe_music_smart_downloads_insights_none">काहीही नाही</string>
-  <string name="morphe_music_smart_downloads_insights_queue">रांग</string>
-  <string name="morphe_music_smart_downloads_insights_queue_empty">क्यू रिकामी आहे</string>
   <string name="morphe_music_smart_downloads_clear_title">क्लीन अप करा</string>
   <string name="morphe_music_smart_downloads_clear_opt_preview">स्वच्छ करायची गाणी दाखवा</string>
   <string name="morphe_music_smart_downloads_clear_opt_select">गाणी काढून टाका</string>
@@ -1574,6 +1547,79 @@ SponsorBlock विभाग रेकॉर्ड करण्यासाठ�
   <string name="morphe_music_smart_downloads_confirm_clear_msg">पिन केलेली आणि संरक्षित केलेली गाणी ठेवली जातात</string>
   <string name="morphe_music_smart_downloads_clear_btn">रिमूव्ह</string>
   <string name="morphe_music_smart_downloads_cleared_toast">गाणी काढली</string>
+  <string name="morphe_music_smart_downloads_recommendations_title">गाण्यांच्या शिफारसी</string>
+  <string name="morphe_music_smart_downloads_recommendations_summary">तुम्ही वारंवार वाजवत असलेल्या गाण्यांसारखी गाणी सुचवा</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_title">स्मार्ट डाउनलोड बटण दाखवा</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_summary">स्मार्ट डाउनलोड उघडणारे बटण वरच्या पट्टीत दाखवले जाते</string>
+  <string name="morphe_music_smart_downloads_back">मागे</string>
+  <string name="morphe_music_smart_downloads_more">अधिक पर्याय</string>
+  <string name="morphe_music_smart_downloads_see_all">सर्व पहा</string>
+  <string name="morphe_music_smart_downloads_refresh">रिफ्रेश करा</string>
+  <string name="morphe_music_smart_downloads_settings">सेटिंग्ज</string>
+  <string name="morphe_music_smart_downloads_recent">अलीकडील क्रियाकलाप</string>
+  <string name="morphe_music_smart_downloads_sync">YouTube Music च्या डाउनलोडसह समक्रमित करा</string>
+  <string name="morphe_music_smart_downloads_toast_synced">डाउनलोड समक्रमित झाले</string>
+  <string name="morphe_music_smart_downloads_action_play">प्ले करा</string>
+  <string name="morphe_music_smart_downloads_turn_on_title">स्मार्ट डाउनलोड चालू करायचे?</string>
+  <string name="morphe_music_smart_downloads_turn_on_message">स्मार्ट डाउनलोड बंद आहे. ते चालू असतानाच गाणी डाउनलोड केली जातात</string>
+  <string name="morphe_music_smart_downloads_turn_on">चालू करा आणि डाउनलोड करा</string>
+  <string name="morphe_music_smart_downloads_toast_turned_on">स्मार्ट डाउनलोड चालू आहे</string>
+  <string name="morphe_music_smart_downloads_toast_turned_off">स्मार्ट डाउनलोड बंद आहे</string>
+  <string name="morphe_music_smart_downloads_toast_queued_songs">%s गाणी रांगेत जोडली गेली</string>
+  <!-- Recommendations -->
+  <string name="morphe_music_smart_downloads_recommendations_header">शिफारसी</string>
+  <string name="morphe_music_smart_downloads_recommendations_loading">गाणी शोधत आहे…</string>
+  <string name="morphe_music_smart_downloads_recommendations_empty">शिफारसी मिळवण्यासाठी काही गाणी प्ले करा</string>
+  <string name="morphe_music_smart_downloads_recommendations_refresh">शिफारसी रिफ्रेश करा</string>
+  <string name="morphe_music_smart_downloads_recommendations_reset">शिफारसी रीसेट करा</string>
+  <string name="morphe_music_smart_downloads_toast_recommendations_reset">शिफारसी रीसेट झाल्या</string>
+  <string name="morphe_music_smart_downloads_recommendation_match">%s%% जुळणी</string>
+  <string name="morphe_music_smart_downloads_recommendation_similar">%s सारखे</string>
+  <string name="morphe_music_smart_downloads_recommendation_played">तुमच्या अलीकडील प्लेमधून</string>
+  <string name="morphe_music_smart_downloads_activity_recommended">तुमच्यासाठी शिफारस केलेले</string>
+  <string name="morphe_music_smart_downloads_action_download">डाउनलोड करा</string>
+  <string name="morphe_music_smart_downloads_action_not_interested">स्वारस्य नाही</string>
+  <string name="morphe_music_smart_downloads_action_less_like_this">अशी गाणी कमी दाखवा</string>
+  <string name="morphe_music_smart_downloads_toast_hidden">शिफारस लपवली</string>
+  <string name="morphe_music_smart_downloads_toast_less_like_this">अशी कमी गाणी शिफारस केली जातील</string>
+  <!-- Library -->
+  <string name="morphe_music_smart_downloads_library">डाउनलोड केलेली गाणी</string>
+  <string name="morphe_music_smart_downloads_library_count">%1$s/%2$s गाणी</string>
+  <string name="morphe_music_smart_downloads_library_empty">कोणतीही गाणी सापडली नाहीत</string>
+  <string name="morphe_music_smart_downloads_sort_title">शीर्षक</string>
+  <string name="morphe_music_smart_downloads_sort_artist">कलाकार</string>
+  <!-- Storage -->
+  <string name="morphe_music_smart_downloads_storage_limit">स्मार्ट डाउनलोड वापरू शकणाऱ्या %s पैकी</string>
+  <string name="morphe_music_smart_downloads_storage_used">या डिव्हाइसवर वापरलेले</string>
+  <string name="morphe_music_smart_downloads_storage_free">या डिव्हाइसवर मोकळे</string>
+  <string name="morphe_music_smart_downloads_storage_total">या डिव्हाइसवर एकूण</string>
+  <string name="morphe_music_smart_downloads_storage_songs">आकारानुसार गाणी</string>
+  <!-- Pinned songs -->
+  <string name="morphe_music_smart_downloads_pinned">पिन केलेली गाणी</string>
+  <string name="morphe_music_smart_downloads_pinned_summary">पिन केलेली गाणी कधीही साफ केली जात नाहीत</string>
+  <string name="morphe_music_smart_downloads_pinned_empty">अद्याप कोणतीही गाणी पिन केलेली नाहीत</string>
+  <string name="morphe_music_smart_downloads_pin_songs">गाणी पिन करा</string>
+  <!-- Queue -->
+  <string name="morphe_music_smart_downloads_queue">रांग</string>
+  <string name="morphe_music_smart_downloads_queue_empty">रांग रिकामी आहे</string>
+  <string name="morphe_music_smart_downloads_queue_none_downloading">कोणतेही गाणे डाउनलोड होत नाही</string>
+  <string name="morphe_music_smart_downloads_queue_waiting">प्रतीक्षेत</string>
+  <string name="morphe_music_smart_downloads_queue_turned_off">स्मार्ट डाउनलोड बंद आहे</string>
+  <string name="morphe_music_smart_downloads_queue_wifi">Wi-Fi ची प्रतीक्षा आहे</string>
+  <string name="morphe_music_smart_downloads_queue_battery">थांबवले, बॅटरी कमी आहे</string>
+  <string name="morphe_music_smart_downloads_queue_storage">थांबवले, पुरेशी मोकळी जागा नाही</string>
+  <string name="morphe_music_smart_downloads_queue_remove">रांगेतून काढा</string>
+  <string name="morphe_music_smart_downloads_toast_dequeued">रांगेतून काढले</string>
+  <string name="morphe_music_smart_downloads_action_cancel">डाउनलोड रद्द करा</string>
+  <string name="morphe_music_smart_downloads_toast_canceled">डाउनलोड रद्द झाले</string>
+  <string name="morphe_music_smart_downloads_cancel_unavailable">हे डाउनलोड आता रद्द करता येणार नाही</string>
+  <string name="morphe_music_smart_downloads_reason_canceled">तुम्ही रद्द केले</string>
+  <string name="morphe_music_smart_downloads_not_downloaded">डाउनलोड झालेले नाही</string>
+  <string name="morphe_music_smart_downloads_enough_plays">डाउनलोड करण्याइतके प्ले झाले</string>
+  <string name="morphe_music_smart_downloads_missing_plays">आणखी प्ले आवश्यक: %s</string>
+  <string name="morphe_music_smart_downloads_only_opened">फक्त उघडले, आजनंतर विसरले जाईल</string>
+  <string name="morphe_music_smart_downloads_clear_opened">न वाजवलेली गाणी साफ करा</string>
+  <string name="morphe_music_smart_downloads_toast_opened_cleared">%s न वाजवलेली गाणी साफ झाली</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">उदा. अपग्रेड बटण लपवा, लिरिक्स दाखवा, प्रायोजित विभाग वगळा</string>
   <string name="morphe_settings_assistant_offtopic_note">मला फक्त YouTube Music ॲप कस्टमाइझ आणि मॉड करण्यासाठी सेटिंग्ज आढळतात. \"अपग्रेड बटण लपवा\" किंवा \"गीत दाखवा\" यांसारखे काहीतरी वापरून पहा</string>

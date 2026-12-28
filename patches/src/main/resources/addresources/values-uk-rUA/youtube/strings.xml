@@ -2317,6 +2317,9 @@ Second \"item\" text"</string>
   <string name="morphe_auto_pause_on_screen_lock_off">Вимкнено</string>
   <string name="morphe_auto_pause_on_screen_lock_always">Завжди призупиняти під час блокування</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">Призупиняти, якщо не підключено бездротовий звук</string>
+  <string name="morphe_media_notification_only_in_background_title">Сповіщення медіа лише у фоновому режимі</string>
+  <string name="morphe_media_notification_only_in_background_summary">Показувати сповіщення медіа лише після виходу з застосунку, щоб елементи керування медіа музичного застосунку залишалися видимими під час відтворення відео</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">Зберігати Samsung Now Bar або сповіщення іншого музичного плеєра під час перегляду відео</string>
   <string name="morphe_remove_background_playback_restrictions_title">Зняти обмеження фонового відтворення</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Продовжуйте відтворення аудіо з вимкненим екраном, заблокованим телефоном або після переходу в інший застосунок</string>
   <string name="morphe_shorts_disable_background_playback_title">Вимкнути фонове відтворення</string>
@@ -2951,6 +2954,8 @@ AVC (H.264)
   <string name="morphe_vot_yandex_failed_source_audio">Не вдалося отримати аудіо цього відео для Yandex</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex не перекладає відео, довші за 4 години</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex не зміг перекласти це відео</string>
+  <string name="morphe_vot_yandex_fallback_title">Резервний голос для Yandex</string>
+  <string name="morphe_vot_yandex_fallback_summary">Використовувати інший голос, поки Yandex готує переклад або якщо сталася помилка. Вимкніть, щоб чути оригінальне аудіо</string>
   <string name="morphe_vot_yandex_intro_title">Голоси Yandex</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex одночасно перекладає і озвучує, тому постачальник перекладу використовується лише доти, доки голос Yandex не буде готовий.
 
@@ -2978,7 +2983,7 @@ Yandex отримує посилання та назву кожного віде
   <string name="morphe_vot_yandex_track_downloading">Завантаження перекладу: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex перекладає</string>
   <string name="morphe_vot_yandex_uploading">Надсилання аудіо до Yandex</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex, жива</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, живий голос</string>
   <string name="morphe_vot_yandex_voice_live_summary">Максимально точно копіює оригінальний голос. Потрібен обліковий запис Yandex</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

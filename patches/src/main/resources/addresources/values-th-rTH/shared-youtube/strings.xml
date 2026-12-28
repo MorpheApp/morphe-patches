@@ -389,11 +389,13 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_app_version_title">ปลอมแปลงเวอร์ชันแอป</string>
   <string name="morphe_spoof_app_version_ai_hint">นำรูปลักษณ์และเลย์เอาต์แบบเก่าของแอปกลับมาใช้</string>
   <string name="morphe_spoof_app_version_summary">หลอกให้เซิร์ฟเวอร์คิดว่าคุณกำลังใช้แอปเวอร์ชันเก่าเพื่อเรียกคืนคุณสมบัติ UI แบบเดิม</string>
-  <string name="morphe_spoof_app_version_user_dialog_message">"เวอร์ชันแอปจะถูกปลอมแปลงเป็นเวอร์ชันที่เก่ากว่า
+  <string name="morphe_spoof_app_version_user_dialog_message">"เวอร์ชันแอปจะถูกปลอมแปลงเป็นเวอร์ชันเก่ากว่า
 
-ตัวเลือกนี้จะเปลี่ยนรูปลักษณ์และคุณสมบัติของแอป แต่ผลข้างเคียงที่ไม่คาดคิดอาจเกิดขึ้น
+การดำเนินการนี้จะเปลี่ยนรูปลักษณ์และฟีเจอร์ของแอป แต่คุณอาจพบข้อผิดพลาดและปัญหาอื่น ๆ ของแอป
 
-ถ้าปิดในภายหลัง แนะนําให้ล้างข้อมูลแอปเพื่อป้องกันข้อผิดพลาดของ UI"</string>
+แทนที่จะใช้ฟีเจอร์นี้ ขอแนะนำอย่างยิ่งให้ใช้ Morphe Manager โหมดผู้เชี่ยวชาญ และแพตช์เวอร์ชันเก่าที่รองรับของแอปนี้แทน
+
+หากปิดฟีเจอร์ในภายหลัง ขอแนะนำให้ล้างข้อมูลแอปเพื่อป้องกันไม่ให้เกิดข้อผิดพลาดของ UI"</string>
   <string name="morphe_spoof_app_version_target_title">เป้าหมายการปลอมแปลงเวอร์ชันแอป</string>
   <!-- misc.framerate.baseAppRefreshRatePatch -->
   <string name="morphe_app_refresh_rate_title">อัตราการรีเฟรชแอป</string>

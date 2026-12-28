@@ -2318,6 +2318,9 @@ Discovery تەنها IDی ڤیدیۆکە دەنێرێت، نەک کوکییەک�
   <string name="morphe_auto_pause_on_screen_lock_off">کوژاوە</string>
   <string name="morphe_auto_pause_on_screen_lock_always">هەمیشە ڕاوەستە کاتێک قفڵە</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">ڕاوەستە مەگەر ئۆدیۆی بێسیم بەستراو بێت</string>
+  <string name="morphe_media_notification_only_in_background_title">تەنها ئاگەدارکردنەوەی میدیا لە پاشبنەمادا</string>
+  <string name="morphe_media_notification_only_in_background_summary">ئاگەدارکردنەوەی میدیا تەنها دوای دەرچوون لە بەرنامەکە پیشان بدە، بۆ ئەوەی کۆنتڕۆڵەکانی میدیای بەرنامەی مۆسیقا لە کاتی لێدانی ڤیدیۆدا دیار بمێنن</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">شریتی ئێستای Samsung یان ئاگەدارکردنەوەی لێدەری مۆسیقای تر بهێڵەرەوە کاتێک ڤیدیۆ تەماشا dەکەیت</string>
   <string name="morphe_remove_background_playback_restrictions_title">لابردنی سنووردارکردنی لێدانی پاشخان</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">دەنگی مۆسیقا لێبکەوێت کاتێک شاشەکە کوژاوەتەوە، یان مۆبایلەکە قفڵکراوە، یان دوای گۆڕین بۆ ئەپڵیکەیشنێکی تر</string>
   <string name="morphe_shorts_disable_background_playback_title">ناچالاککردنی لێدانی پاشخان</string>
@@ -2542,7 +2545,7 @@ Discovery تەنها IDی ڤیدیۆکە دەنێرێت، نەک کوکییەک�
   <string name="morphe_shorts_player_screen_summary">دیاری بکە کام پێکهاتەکان لە پلەیەری Shorts دەردەکەون</string>
   <string name="morphe_translation_screen_summary">زمانی و خزمەتگوزاری بەکارهاتوو بۆ وەرگێڕانی چاتێکی ڕاستەوخۆ، کۆمێنت و پۆستەکان</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
-  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - گەڕاندنەوەی ڕەفتاری کۆنی ژێرنووسەکان</string>
+  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - گەڕاندنەوەی ڕەفتاری کۆنی نووسینی ژێرەوە</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - گەڕاندنەوەی پاشکەوتکردن بۆ لیست بە شێوازی کۆن</string>
   <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - ناچالاککردنی ئایکۆنە ئەستوورەکان</string>
   <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - گەڕاندنەوەی ناوی کەناڵەکە لە خوارەوەی پلەیەری ڤیدیۆ</string>
@@ -2952,6 +2955,8 @@ AVC (H.264)
   <string name="morphe_vot_yandex_failed_source_audio">نەتوانرا دەنگی ئەم ڤیدیۆیە بۆ Yandex وەربگیرێت</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex ڤیدیۆ زیاتر لە 4 کاتژمێر وەرناگێڕێت</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex نەیتوانی ئەم ڤیدیۆیە وەربگێڕێت</string>
+  <string name="morphe_vot_yandex_fallback_title">دەنگی جێگرەوە بۆ Yandex</string>
+  <string name="morphe_vot_yandex_fallback_summary">دەنگێکی تر بەکاربهێنە لە کاتێکدا Yandex وەرگێڕانەکە ئامادە dەکات، یان ئەگەر شکست بهێنێت. بیکوژێنەرەوە بۆ ئەوەی دەنگی ڕەسەنی ڤیدیۆکە ببیسیت</string>
   <string name="morphe_vot_yandex_intro_title">دەنگەکانی Yandex</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex هەم وەردەگێڕێت و هەم دەڵێت، بۆیە دابینکەری وەرگێڕان تەنها هەتا کاتێک بەکاردێت کە دەنگی Yandex ئامادە بێت.
 
@@ -2979,7 +2984,7 @@ Yandex بەستەر و ناونیشانی هەر ڤیدیۆیەک کە وەرد�
   <string name="morphe_vot_yandex_track_downloading">داگرتنی وەرگێڕان: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex وەردەگێڕێت</string>
   <string name="morphe_vot_yandex_uploading">ناردنی دەنگ بۆ Yandex</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex، ڕاستەوخۆ</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex، دەنگی ڕاستەوخۆ</string>
   <string name="morphe_vot_yandex_voice_live_summary">دەنگی ڕەسەن بە نزیکترین شێوە کۆپی دەکات. پێویستی بە ئەکاونتی Yandex هەیە</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

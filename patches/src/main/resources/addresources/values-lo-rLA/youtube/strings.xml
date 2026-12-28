@@ -2317,6 +2317,9 @@ Second \"item\" text"</string>
   <string name="morphe_auto_pause_on_screen_lock_off">ປິດ</string>
   <string name="morphe_auto_pause_on_screen_lock_always">ຢຸດຊົ່ວຄາວສະເໝີເມື່ອລັອກ</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">ຢຸດຊົ່ວຄາວ ຍົກເວັ້ນແຕ່ເຊື່ອມຕໍ່ສຽງແບບໄຮ້ສາຍ</string>
+  <string name="morphe_media_notification_only_in_background_title">ແຈ້ງເຕືອນສື່ສະເພາະໃນພື້ນຫຼັງ</string>
+  <string name="morphe_media_notification_only_in_background_summary">ສະແດງການແຈ້ງເຕືອນສື່ພຽງແຕ່ຫຼັງຈາກອອກຈາກແອັບ ເພື່ອໃຫ້ຕົວຄວບຄຸມສື່ຂອງແອັບເພງຍັງສະແດງຢູ່ໃນຂະນະທີ່ວິດີໂອກຳລັງຫຼິ້ນ</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">ຮັກສາ Samsung Now Bar ຫຼື ການແຈ້ງເຕືອນຂອງໂປຣແກຣມຫຼິ້ນເພງອື່ນໄວ້ ໃນຂະນະທີ່ຮັບຊົມວິດີໂອ</string>
   <string name="morphe_remove_background_playback_restrictions_title">ເອົາຂໍ້ຈຳກັດການຫຼິ້ນເບື້ອງຫຼັງອອກ</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">ໃຫ້ສຽງດັງຕໍ່ເນື່ອງໃນຂະນະທີ່ປິດໜ້າຈໍ, ໃນຂະນະທີ່ລັອກໂທລະສັບ, ຫຼື ຫຼັງຈາກສະຫຼັບໄປໃຊ້ແອັບອື່ນ</string>
   <string name="morphe_shorts_disable_background_playback_title">ປິດການຫຼິ້ນເບື້ອງຫຼັງ</string>
@@ -2541,10 +2544,10 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_player_screen_summary">ເລືອກສ່ວນປະກອບທີ່ຈະໃຫ້ສະແດງໃນເຄື່ອງຫຼິ້ນ Shorts</string>
   <string name="morphe_translation_screen_summary">ພາສາ ແລະ ບໍລິການທີ່ໃຊ້ເພື່ອແປການແຊັດສົດ, ຄຳຄິດເຫັນ ແລະ ໂພສ</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
-  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - ກູ້ຄືນພຶດຕິກຳຂອງຄຳບັນຍາກິດແບບເກົ່າ</string>
-  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - ກູ້ຄືນການບັນທຶກເກົ່າໄປຍັງລາຍການຫຼິ້ນ</string>
-  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - ປິດໄອຄອນຕົວໜາ</string>
-  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - ຄືນຄ່າຊື່ຊ່ອງລຸ່ມເຄື່ອງຫຼິ້ນວິດີໂອ</string>
+  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - ຟື້ນຟູພຶດຕິກຳຄຳບັນຍາຍເກົ່າ</string>
+  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - ຟື້ນຟູການບັນທຶກເຂົ້າລາຍການຫຼິ້ນແບບເກົ່າ</string>
+  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - ປິດໃຊ້ໄອຄອນຕົວໜາ</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - ຟື້ນຟູຊື່ຊ່ອງໃຕ້ຕົວຫຼິ້ນວິດີໂອ</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">ປອມແປງຂະໜາດຂອງອຸປະກອນ</string>
   <string name="morphe_spoof_device_dimensions_ai_hint">ປອມຄວາມລະອຽດຂອງໜ້າຈໍໃຫ້ໃຫຍ່ຂຶ້ນ ເພື່ອໃຫ້ YouTube ສະເໜີຕົວເລືອກການຫຼິ້ນແບບ 1440p ຫຼື 4K</string>
@@ -2951,6 +2954,8 @@ AVC (H.264)
   <string name="morphe_vot_yandex_failed_source_audio">ບໍ່ສາມາດດຶງສຽງຂອງວິດີໂອນີ້ສຳລັບ Yandex ໄດ້</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex ບໍ່ແປວິດີໂອທີ່ຍາວກວ່າ 4 ຊົ່ວໂມງ</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex ບໍ່ສາມາດແປວິດີໂອນີ້ໄດ້</string>
+  <string name="morphe_vot_yandex_fallback_title">ສຽງສຳຮອງສຳລັບ Yandex</string>
+  <string name="morphe_vot_yandex_fallback_summary">ໃຊ້ສຽງອື່ນໃນຂະນະທີ່ Yandex ກຳລັງກຽມການແປ ຫຼື ຖ້າການແປລົ້ມເຫຼວ. ປິດເພື່ອຟັງສຽງຕົ້ນສະບັບແທນ</string>
   <string name="morphe_vot_yandex_intro_title">ສຽງ Yandex</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex ທັງແປ ແລະ ອ່ານອອກສຽງ, ດັ່ງນັ້ນຜູ້ໃຫ້ບໍລິການແປຈະຖືກໃຊ້ພຽງຈົນກວ່າສຽງ Yandex ຈະພ້ອມ.
 
@@ -2978,7 +2983,7 @@ Yandex ຈະໄດ້ຮັບລິ້ງ ແລະ ຊື່ຂອງແຕ�
   <string name="morphe_vot_yandex_track_downloading">ກຳລັງດາວໂຫຼດການແປ: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex ກຳລັງແປ</string>
   <string name="morphe_vot_yandex_uploading">ກຳລັງສົ່ງສຽງໄປ Yandex</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex, ສົດ</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, ສຽງສົດ</string>
   <string name="morphe_vot_yandex_voice_live_summary">ໂຄລນສຽງຕົ້ນສະບັບໃຫ້ໃກ້ຄຽງທີ່ສຸດ. ຕ້ອງໃຊ້ບັນຊີ Yandex</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

@@ -64,7 +64,7 @@ Second \"item\" text"</string>
   <string name="morphe_external_downloader_screen_title">Allalaadimised</string>
   <string name="morphe_download_mode_title">Allalaadimise režiim</string>
   <string name="morphe_download_mode_entry_default">Vaikimisi</string>
-  <string name="morphe_download_mode_entry_in_app">Laada alla rakenduses</string>
+  <string name="morphe_download_mode_entry_in_app">Laadi alla rakenduses</string>
   <string name="morphe_download_mode_entry_external">Välise rakendusega allalaadimine</string>
   <string name="morphe_download_mode_entry_export">Ekspordi dokumentidesse</string>
   <string name="morphe_export_video_download_quality">Kvaliteet</string>
@@ -72,21 +72,21 @@ Second \"item\" text"</string>
   <string name="morphe_export_video_download_audio_language">Helikeel</string>
   <string name="morphe_export_video_download_audio_only">Ainult heli</string>
   <string name="morphe_export_video_download_button">Laadi alla</string>
-  <string name="morphe_external_downloader_name_title">Allalaadja paketi nimi</string>
+  <string name="morphe_external_downloader_name_title">Allalaadimisrakenduse paketi nimi</string>
   <string name="morphe_external_downloader_name_summary">Paigaldatud välise allalaadja rakenduse paketi nimi</string>
   <string name="morphe_external_downloader_other_item_hint">Sisestage paketi nimi</string>
   <string name="morphe_external_downloader_other_item">Muud</string>
   <string name="morphe_external_downloader_not_found_title">Rakendust ei ole installitud</string>
   <string name="morphe_external_downloader_not_installed_warning">%s ei ole installitud. Palun installige see</string>
-  <string name="morphe_external_downloader_package_not_found_warning">"Ei leidud installitud rakendust paketinimega: %s
+  <string name="morphe_external_downloader_package_not_found_warning">"Paketinimega %s installitud rakendust ei leitud
 
 Veenduge, et paketinimi on õige ja rakendus on installitud"</string>
   <string name="morphe_external_downloader_empty_warning">Paketi nimi ei saa olla tühi</string>
   <string name="morphe_export_download_folder_dialog_title">Ekspordikaust</string>
-  <string name="morphe_export_download_folder_change">Muuda kaust</string>
+  <string name="morphe_export_download_folder_change">Muuda kausta</string>
   <string name="morphe_export_download_folder_changed">Ekspordikaust on muudetud</string>
   <string name="morphe_export_download_folder_reset">Ekspordikaust lähtestatud</string>
-  <string name="morphe_export_download_folder_missing">Eksportkausta %s ei leitud</string>
+  <string name="morphe_export_download_folder_missing">Ekspordikausta %s ei leitud</string>
   <string name="morphe_export_download_flyout_title">Ekspordi seadmesse</string>
   <string name="morphe_export_download_canceled">Eksportimine tühistati</string>
   <string name="morphe_offline_video_quality_1440p">Quad HD (1440p)</string>
@@ -99,7 +99,7 @@ Veenduge, et paketinimi on õige ja rakendus on installitud"</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
   <string name="morphe_custom_branding_icon_entry_5">Morphe play hele</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
-  <string name="morphe_custom_branding_icon_entry_6">Morphe play black</string>
+  <string name="morphe_custom_branding_icon_entry_6">Morphe play must</string>
   <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
   <string name="morphe_custom_branding_icon_entry_7">Kohandatud</string>
   <string name="morphe_custom_branding_icon_user_dialog_message">"See muudab teie rakenduste käivitajas kuvatavat ikooni.
@@ -112,21 +112,21 @@ See seade ei muuda ikooni järgmistes kohtades:
 
 Ikooni kõikjal muutmiseks rakendage pätš uuesti ja muutke pätsi valikut \"Rakenduse ikoon\""</string>
   <string name="morphe_custom_branding_notification_icon_title">Teavituse ikoon</string>
-  <string name="morphe_custom_branding_notification_icon_ai_hint">Väike ikoon oleku riba ja teavitustes</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">Väike ikoon olekuribal ja teavitustes</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Kasuta rakenduse ikooni</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
   <string name="morphe_check_watch_history_domain_name_dialog_title">Morphe teavitus</string>
-  <string name="morphe_check_watch_history_domain_name_dialog_message">Teie vaatamislugu ei salvestata.&lt;br&gt;&lt;br&gt;See on tõenäoliselt tingitud DNS-i reklaamiblokeerijast või võrguproxyst.&lt;br&gt;&lt;br&gt;Selle parandamiseks lisage &lt;b&gt;s.youtube.com&lt;/b&gt; lubatud loendisse või lülitage välja kõik DNS-i blokeerijad ja proxyd</string>
+  <string name="morphe_check_watch_history_domain_name_dialog_message">Teie vaatamislugu ei salvestata.&lt;br&gt;&lt;br&gt;See on tõenäoliselt tingitud DNS-i reklaamiblokeerijast või võrguproksist.&lt;br&gt;&lt;br&gt;Selle parandamiseks lisage &lt;b&gt;s.youtube.com&lt;/b&gt; lubatud loendisse või lülitage välja kõik DNS-i blokeerijad ja proksid</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
   <string name="morphe_spoof_video_streams_screen_title">Videovoogude imiteerimine</string>
   <string name="morphe_spoof_video_streams_screen_summary">Konfigureeri kliendi imiteerimist, et vältida taasesituse probleeme</string>
-  <string name="morphe_spoof_video_streams_summary">"Parandab esituseprobleeme enamiku kasutajate jaoks, pärides ühilduvat videovooli
+  <string name="morphe_spoof_video_streams_summary">"Parandab enamiku kasutajate taasesitusprobleemid, kasutades ühilduvat videovoogu
 
 Kui olete YouTube Premium kasutaja, ei pruugi seda seadet olla vajalik"</string>
   <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
   <string name="morphe_spoof_video_streams_unavailable_summary">Selle funktsiooni kasutamiseks lülita välja \"Morphe MicroG voogude võltsimine\"</string>
-  <string name="morphe_spoof_video_streams_ai_hint">Parandab videoid, mis ei mängi, jäävad pidevasti laadima või puhverisse või kuvavad taasestusviga või teadet \"sisu pole saadaval\"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Parandab videoid, mis ei esita, jäävad pidevasti laadima või puhverisse või kuvavad taasesitusviga või teadet \"sisu pole saadaval\"</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Kliendivideovoolude hankimine ebaõnnestus</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">Vaikimisi klient ei tööta</string>
@@ -142,7 +142,7 @@ Kas määrata %2$s vaikimisi kliendiks?"</string>
 Video esituseks on vaja Android System WebView­i. Lülitage see sisse ja uuendage uusimale versioonile.
 
 Puudutage OK, et avada Android System WebView."</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView versioon (%s) on aegunud.
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView versiooni (%s) on aegunud.
 
 Video esitus võib ebaõnnestuda, kuni Android System WebView on uuendatud uusimale versioonile.
 
@@ -161,7 +161,7 @@ Mootor desobfusteerib ainult nende klientide videovoolid, kellel seda on vaja"</
   <!-- Translate only the lines that start with //, the other lines are code. -->
   <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">JavaScripti mootori skriptletid ebaõnnestusid: %s</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_title">Veebilehe skriptid</string>
-  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"JavaScripti kood, mida käivitatakse veebilehel, mille Web- ja Mobile Web-kliendid avavad voimingu seansi saamiseks, kui leht hakkab laadima
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"JavaScripti kood, mida käivitatakse veebilehel, mille Web- ja Mobile Web-kliendid avavad voogedastusseansi loomiseks, kui leht hakkab laadima
 
 Viga võib peatada nende klientide videovoolid"</string>
   <!-- Translate only the lines that start with //, the other lines are code. -->
@@ -188,7 +188,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   console.error(document.title);
 });"</string>
   <string name="morphe_spoof_video_streams_website_scriptlets_failed">Veebilehe skriptletid ebaõnnestusid: %s</string>
-  <string name="morphe_spoof_video_streams_website_unusual_traffic">Google blokkeeris veebikliendi lehe ebatavase liikluse tõttu (google.com/sorry). See ei ole YouTube\'i boti kontroll. Kasutatakse teist klienti</string>
+  <string name="morphe_spoof_video_streams_website_unusual_traffic">Google blokeeris veebikliendi ebatavalise liikluse tõttu (google.com/sorry). See ei ole YouTube\'i boti kontroll. Kasutatakse teist klienti</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\"Android VR\" sisselogimine</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' nõuab eraldi sisselogimist. Jätkamiseks puudutage siin</string>
@@ -389,11 +389,13 @@ Taasesituse parandamiseks lülita sisse \"Videovoogude võltsimine\""</string>
   <string name="morphe_spoof_app_version_title">Imiteeri rakenduse versiooni</string>
   <string name="morphe_spoof_app_version_ai_hint">Taasta rakenduse vanem välimus ja paigutus</string>
   <string name="morphe_spoof_app_version_summary">Näitab serverile, et kasutate rakenduse vanemat versiooni, et taastada vana UI funktsioonid</string>
-  <string name="morphe_spoof_app_version_user_dialog_message">"Rakenduse versiooni imiteeritakse vanema versiooniga.
+  <string name="morphe_spoof_app_version_user_dialog_message">"Rakenduse versiooni võltsitakse vanemaks versiooniks.
 
-See muudab rakenduse välimust ja funktsioone, kuid võivad esineda tundmatud kõrvaltoimed.
+See muudab rakenduse välimust ja funktsioone, kuid võib esineda vigu ja muid rakenduse tõrkeid.
 
-Kui see hiljem välja lülitada, on soovitatav puhastada rakenduse andmed, et vältida kasutajaliidese tõrkeid"</string>
+Selle funktsiooni kasutamise asemel on tungivalt soovitatav kasutada Morphe Manageri eksperdirežiimi ja patchida selle rakenduse vanem toetatud versioon.
+
+Kui funktsioon hiljem välja lülitatakse, on soovitatav tühjendada rakenduse andmed, et vältida kasutajaliidese vigu"</string>
   <string name="morphe_spoof_app_version_target_title">Rakenduse versiooni imiteerimise siht</string>
   <!-- misc.framerate.baseAppRefreshRatePatch -->
   <string name="morphe_app_refresh_rate_title">Rakenduse värskendussagedus</string>
@@ -401,8 +403,8 @@ Kui see hiljem välja lülitada, on soovitatav puhastada rakenduse andmed, et v�
   <string name="morphe_app_refresh_rate_fps">%s FPS</string>
   <string name="morphe_app_refresh_rate_type_title">Ülekirjutage värskendussagedus</string>
   <string name="morphe_app_refresh_rate_type_entry_1">Alati</string>
-  <string name="morphe_app_refresh_rate_type_entry_2">Taastoomine portreettrežiimis</string>
-  <string name="morphe_app_refresh_rate_type_entry_3">Taastoomine täisekraanis</string>
+  <string name="morphe_app_refresh_rate_type_entry_2">Taasesitus portreerežiimis</string>
+  <string name="morphe_app_refresh_rate_type_entry_3">Taasesitus täisekraanrežiimis</string>
   <string name="morphe_app_refresh_rate_type_entry_4">Taastoomine portreettrežiimis ja täisekraanil</string>
   <!-- layout.font.baseCustomFontPatch -->
   <string name="morphe_custom_font_type_title">Font</string>
@@ -414,14 +416,14 @@ Kui see hiljem välja lülitada, on soovitatav puhastada rakenduse andmed, et v�
   <string name="morphe_custom_font_failed_to_load">Kohandatud fonti ei õnnestunud laadida ja see on välja lülitatud</string>
   <!-- layout.glassmenus.glassMenusPatch -->
   <string name="morphe_glass_menus_screen_title">Klaasmenüüd</string>
-  <string name="morphe_glass_menus_screen_summary">Menüüd on nagu matte klaas häguse sisu kohal</string>
+  <string name="morphe_glass_menus_screen_summary">Menüüd kuvatakse matistatud klaasina nende taga oleva hägustatud sisu peal</string>
   <string name="morphe_glass_menus_title">Luba klaasmenüüd</string>
-  <string name="morphe_glass_menus_summary">Kuvab menüüd ja alumised paneelid kui matt klaas, kus nende taga olev sisu on hägusetatud</string>
-  <string name="morphe_glass_menus_opacity_summary">Kui palju menüü katab häguse sisu (0 on läbipaistev, 100 on läbivaatamatu)</string>
+  <string name="morphe_glass_menus_summary">Kuvab menüüd ja alumised paneelid matistatud klaasina, hägustades nende taga oleva sisu</string>
+  <string name="morphe_glass_menus_opacity_summary">Kui suurel määral katab menüü hägustatud sisu (0 tähendab läbipaistvat ja 100 läbipaistmatut)</string>
   <string name="morphe_glass_menus_blur_title">Hägu</string>
   <string name="morphe_glass_menus_blur_summary">Kui palju on menüü taga olev sisu hägune</string>
   <string name="morphe_glass_menus_dim_title">Hämarus</string>
-  <string name="morphe_glass_menus_dim_summary">Kui palju on alumse lehe ümber olev ekraan pimestatud</string>
+  <string name="morphe_glass_menus_dim_summary">Kui palju tumendatakse alumise paneeli ümber olevat ekraaniosa</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <!-- Brief notification (toast) shown if network connection times out. Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="morphe_ryd_failure_connection_timeout">Mittemeeldimised ei ole hetkel saadaval (API aeg läks läbi)</string>
@@ -430,12 +432,12 @@ Kui see hiljem välja lülitada, on soovitatav puhastada rakenduse andmed, et v�
   <string name="morphe_ryd_failure_generic">Mittemeeldimised ei ole saadaval (%s)</string>
   <!-- Video likes have been set to hidden by the video uploader. -->
   <string name="morphe_ryd_video_likes_hidden_by_video_owner">Omaniku poolt peidetud</string>
-  <string name="morphe_ryd_accessibility_dislike_count">Sulle ja veel %s teisel inimesel ei meeldi seda videot</string>
+  <string name="morphe_ryd_accessibility_dislike_count">Sulle ja veel %s inimesele ei meeldi see video</string>
   <string name="morphe_ryd_accessibility_dislike_percentage">Ei meeldi seda videot, %s hääletest on negatiivseid</string>
   <string name="morphe_ryd_enabled_title">Lülita Return YouTube Dislike sisse</string>
   <string name="morphe_ryd_dislike_percentage_title">Kuva mittemeeldimised protsendina</string>
-  <string name="morphe_ryd_dislike_percentage_summary">Kuvab mittemeeldimised protsendina meeldimistest asemel arvuna</string>
-  <string name="morphe_ryd_estimated_like_title">Kuva hinnangulikud meeldimised</string>
+  <string name="morphe_ryd_dislike_percentage_summary">Kuvab mittemeeldimiste arvu asemel nende protsendi meeldimiste suhtes</string>
+  <string name="morphe_ryd_estimated_like_title">Kuva hinnangulised meeldimised</string>
   <string name="morphe_ryd_estimated_like_summary">Kuvab hinnanguliku meeldimiste arvu videotel, kus looja on meeldimised keelanud</string>
   <string name="morphe_ryd_toast_on_connection_error_summary">Kuvab teavituse, kui Return YouTube Dislike server ei ole saadaval</string>
   <string name="morphe_ryd_attribution_summary">"Return YouTube Dislike taastab mittemeeldimise arvud, mille YouTube 2021. aastal peitis. Arvud pärinevad enne eemaldamist arhiveeritud andmetest ja uusimate videote puhul on need hinnatud kasutajate hääletuste põhjal, seega on need ligikaudsed ja uuenevad iga mõne päeva tagant
@@ -538,12 +540,12 @@ Vaadatud video ID saadetakse Return YouTube Dislike API-le ning teie meeldimis- 
   <string name="morphe_loading">Laadimine…</string>
   <string name="morphe_name">Nimi</string>
   <string name="morphe_navigation_bar_glass_size_button_spacing">Nuppude vahe</string>
-  <string name="morphe_navigation_bar_glass_size_buttons_shown">Kuvatud nupud: %1$s est %2$s</string>
+  <string name="morphe_navigation_bar_glass_size_buttons_shown">Kuvatud nupud: %1$s / %2$s</string>
   <string name="morphe_navigation_bar_glass_size_height">Kõrgus</string>
   <string name="morphe_navigation_bar_glass_size_width">Maksimaalne laius</string>
   <string name="morphe_navigation_bar_glass_title">Luba klaasist navigeerimisriba</string>
   <string name="morphe_navigation_buttons_order_title">Navigeerimisnuppude järjekord</string>
-  <string name="morphe_navigation_buttons_order_summary">Lohistage nuppe, et muudaksid nende järjekorda navigeerimisribal</string>
+  <string name="morphe_navigation_buttons_order_summary">Lohista nuppe, et muuta nende järjekorda navigeerimisribal</string>
   <string name="morphe_positive_number_invalid">Väärtus peab olema positiivne number</string>
   <string name="morphe_private_user_id_invalid">Kasutaja privaatne ID peab olema vähemalt 30 märki pikkune</string>
   <string name="morphe_private_user_id_title">Teie privaatne kasutaja ID</string>

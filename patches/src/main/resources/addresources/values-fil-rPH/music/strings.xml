@@ -1310,7 +1310,7 @@ Ang mga lyrics ay galing sa mga third-party service na hindi konektado sa, hindi
   <string name="morphe_music_lyrics_ai_section_apply">I-apply ang mga seksyon</string>
   <string name="morphe_music_lyrics_ai_section_no_text">Walang liriko para kilalanin ang mga seksyon</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
-  <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - I-disable ang mga bold na icon</string>
+  <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - I-disable ang bold na icon</string>
   <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - Ibalik ang Player Up next, Lyrics, at Related tabs</string>
   <!-- Shared YouTube Music strings -->
   <string name="morphe_music_manage">Pamahalaan</string>
@@ -1491,20 +1491,14 @@ Ang mga lyrics ay galing sa mga third-party service na hindi konektado sa, hindi
   <string name="morphe_music_smart_downloads_toast_pinned">Naka-pin sa Smart downloads</string>
   <string name="morphe_music_smart_downloads_toast_unpinned">Inalis ang pin mula sa Smart downloads</string>
   <string name="morphe_music_smart_downloads_dashboard_title">Smart downloads</string>
-  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s ang naka-queue</string>
   <string name="morphe_music_smart_downloads_search_hint">Maghanap ng pamagat o artist</string>
-  <string name="morphe_music_smart_downloads_sort_prefix">Pag-uuri: %s</string>
-  <string name="morphe_music_smart_downloads_sort_score">Iskor</string>
   <string name="morphe_music_smart_downloads_sort_plays">Mga pagpapatugtog</string>
   <string name="morphe_music_smart_downloads_sort_recent">Kamakailan</string>
   <string name="morphe_music_smart_downloads_sort_size">Laki</string>
   <string name="morphe_music_smart_downloads_tab_tracks">Mga Kanta</string>
-  <string name="morphe_music_smart_downloads_tab_overview">Pangkalahatang-ideya</string>
   <string name="morphe_music_smart_downloads_tab_activity">Aktibidad</string>
-  <string name="morphe_music_smart_downloads_tab_insights">Mga Insight</string>
   <string name="morphe_music_smart_downloads_btn_backup">I-back up</string>
   <string name="morphe_music_smart_downloads_btn_restore">I-restore</string>
-  <string name="morphe_music_smart_downloads_btn_close">Isara</string>
   <string name="morphe_music_smart_downloads_backup_saved">Na-save ang backup sa %s</string>
   <string name="morphe_music_smart_downloads_backup_failed">Hindi ma-save ang backup</string>
   <string name="morphe_music_smart_downloads_restore_ok">%1$s na kanta ang na-restore, %2$s ang na-queue</string>
@@ -1527,28 +1521,7 @@ Ang mga lyrics ay galing sa mga third-party service na hindi konektado sa, hindi
   <string name="morphe_music_smart_downloads_tag_pinned">Naka-pin</string>
   <string name="morphe_music_smart_downloads_tag_protected">Protektado</string>
   <string name="morphe_music_smart_downloads_tag_liked">Nagustuhan</string>
-  <string name="morphe_music_smart_downloads_overview_text">"Mga kanta
-- Na-download: %1$s / %2$s
-- Dina-download: %3$s
-- Naka-pin: %4$s
-- Protektado: %5$s
-- Nagustuhan: %6$s
-- Nakapila: %7$s
-- Nabigo: %8$s
-
-Imbakan
-- Ginamit (tantiya): %9$s MB
-- Maximum: %10$s MB (%11$s)
-- Natitira: %12$s MB
-- Bakante sa device: %13$s MB
-- Paglilinis: %14$s
-- Mga kanta na lilinisin: %15$s"</string>
   <string name="morphe_music_smart_downloads_activity_empty">Wala pang aktibidad</string>
-  <string name="morphe_music_smart_downloads_insights_top">Pinaka-madalas patugtugin</string>
-  <string name="morphe_music_smart_downloads_insights_approaching">Halos sapat na ang pagpapatugtog</string>
-  <string name="morphe_music_smart_downloads_insights_none">Wala</string>
-  <string name="morphe_music_smart_downloads_insights_queue">Queue</string>
-  <string name="morphe_music_smart_downloads_insights_queue_empty">Walang laman ang queue</string>
   <string name="morphe_music_smart_downloads_clear_title">Linisin</string>
   <string name="morphe_music_smart_downloads_clear_opt_preview">Ipakita ang mga kanta na lilinisin</string>
   <string name="morphe_music_smart_downloads_clear_opt_select">Alisin ang mga kanta</string>
@@ -1569,6 +1542,79 @@ Imbakan
   <string name="morphe_music_smart_downloads_confirm_clear_msg">Mananatili ang mga pinned at protected na kanta</string>
   <string name="morphe_music_smart_downloads_clear_btn">Alisin</string>
   <string name="morphe_music_smart_downloads_cleared_toast">Inalis ang mga kanta</string>
+  <string name="morphe_music_smart_downloads_recommendations_title">Mga rekomendasyon sa kanta</string>
+  <string name="morphe_music_smart_downloads_recommendations_summary">Magmungkahi ng mga kantang katulad ng mga kantang madalas mong pinapatugtog</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_title">Ipakita ang button ng Smart downloads</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_summary">Ipinapakita sa itaas na bar ang button na nagbubukas ng Smart downloads</string>
+  <string name="morphe_music_smart_downloads_back">Bumalik</string>
+  <string name="morphe_music_smart_downloads_more">Higit pang opsyon</string>
+  <string name="morphe_music_smart_downloads_see_all">Ipakita lahat</string>
+  <string name="morphe_music_smart_downloads_refresh">I-refresh</string>
+  <string name="morphe_music_smart_downloads_settings">Mga setting</string>
+  <string name="morphe_music_smart_downloads_recent">Kamakailang aktibidad</string>
+  <string name="morphe_music_smart_downloads_sync">I-sync sa mga download ng YouTube Music</string>
+  <string name="morphe_music_smart_downloads_toast_synced">Na-sync ang mga download</string>
+  <string name="morphe_music_smart_downloads_action_play">I-play</string>
+  <string name="morphe_music_smart_downloads_turn_on_title">I-on ang Smart downloads?</string>
+  <string name="morphe_music_smart_downloads_turn_on_message">Naka-off ang Smart downloads. Mga kanta lang ang dina-download habang naka-on ito</string>
+  <string name="morphe_music_smart_downloads_turn_on">I-on at i-download</string>
+  <string name="morphe_music_smart_downloads_toast_turned_on">Naka-on ang Smart downloads</string>
+  <string name="morphe_music_smart_downloads_toast_turned_off">Naka-off ang Smart downloads</string>
+  <string name="morphe_music_smart_downloads_toast_queued_songs">%s kanta ang idinagdag sa pila</string>
+  <!-- Recommendations -->
+  <string name="morphe_music_smart_downloads_recommendations_header">Mga rekomendasyon</string>
+  <string name="morphe_music_smart_downloads_recommendations_loading">Hinahanap ang mga kanta…</string>
+  <string name="morphe_music_smart_downloads_recommendations_empty">Mag-play ng ilang kanta para makakuha ng rekomendasyon</string>
+  <string name="morphe_music_smart_downloads_recommendations_refresh">I-refresh ang mga rekomendasyon</string>
+  <string name="morphe_music_smart_downloads_recommendations_reset">I-reset ang mga rekomendasyon</string>
+  <string name="morphe_music_smart_downloads_toast_recommendations_reset">Na-reset ang mga rekomendasyon</string>
+  <string name="morphe_music_smart_downloads_recommendation_match">%s%% na tugma</string>
+  <string name="morphe_music_smart_downloads_recommendation_similar">Katulad ng %s</string>
+  <string name="morphe_music_smart_downloads_recommendation_played">Mula sa mga kamakailan mong pinatugtog</string>
+  <string name="morphe_music_smart_downloads_activity_recommended">Inirerekomenda para sa iyo</string>
+  <string name="morphe_music_smart_downloads_action_download">I-download</string>
+  <string name="morphe_music_smart_downloads_action_not_interested">Hindi interesado</string>
+  <string name="morphe_music_smart_downloads_action_less_like_this">Ipakita nang mas kaunti ang ganito</string>
+  <string name="morphe_music_smart_downloads_toast_hidden">Naitago ang rekomendasyon</string>
+  <string name="morphe_music_smart_downloads_toast_less_like_this">Mas kaunting kantang tulad nito ang irerekomenda</string>
+  <!-- Library -->
+  <string name="morphe_music_smart_downloads_library">Mga na-download na kanta</string>
+  <string name="morphe_music_smart_downloads_library_count">%1$s/%2$s na kanta</string>
+  <string name="morphe_music_smart_downloads_library_empty">Walang nahanap na kanta</string>
+  <string name="morphe_music_smart_downloads_sort_title">Pamagat</string>
+  <string name="morphe_music_smart_downloads_sort_artist">Artist</string>
+  <!-- Storage -->
+  <string name="morphe_music_smart_downloads_storage_limit">Mula sa %s na maaaring gamitin ng Smart downloads</string>
+  <string name="morphe_music_smart_downloads_storage_used">Nagamit sa device na ito</string>
+  <string name="morphe_music_smart_downloads_storage_free">Libre sa device na ito</string>
+  <string name="morphe_music_smart_downloads_storage_total">Kabuuan sa device na ito</string>
+  <string name="morphe_music_smart_downloads_storage_songs">Mga kanta ayon sa laki</string>
+  <!-- Pinned songs -->
+  <string name="morphe_music_smart_downloads_pinned">Mga naka-pin na kanta</string>
+  <string name="morphe_music_smart_downloads_pinned_summary">Hindi kailanman nililinis ang mga naka-pin na kanta</string>
+  <string name="morphe_music_smart_downloads_pinned_empty">Wala pang naka-pin na kanta</string>
+  <string name="morphe_music_smart_downloads_pin_songs">I-pin ang mga kanta</string>
+  <!-- Queue -->
+  <string name="morphe_music_smart_downloads_queue">Pila</string>
+  <string name="morphe_music_smart_downloads_queue_empty">Walang laman ang pila</string>
+  <string name="morphe_music_smart_downloads_queue_none_downloading">Walang kantang dina-download</string>
+  <string name="morphe_music_smart_downloads_queue_waiting">Naghihintay</string>
+  <string name="morphe_music_smart_downloads_queue_turned_off">Naka-off ang Smart downloads</string>
+  <string name="morphe_music_smart_downloads_queue_wifi">Naghihintay ng Wi-Fi</string>
+  <string name="morphe_music_smart_downloads_queue_battery">Naka-pause, mahina ang baterya</string>
+  <string name="morphe_music_smart_downloads_queue_storage">Naka-pause, kulang ang libreng storage</string>
+  <string name="morphe_music_smart_downloads_queue_remove">Alisin sa pila</string>
+  <string name="morphe_music_smart_downloads_toast_dequeued">Naalis sa pila</string>
+  <string name="morphe_music_smart_downloads_action_cancel">Kanselahin ang download</string>
+  <string name="morphe_music_smart_downloads_toast_canceled">Nakansela ang download</string>
+  <string name="morphe_music_smart_downloads_cancel_unavailable">Hindi na maaaring kanselahin ang download</string>
+  <string name="morphe_music_smart_downloads_reason_canceled">Kinansela mo</string>
+  <string name="morphe_music_smart_downloads_not_downloaded">Hindi na-download</string>
+  <string name="morphe_music_smart_downloads_enough_plays">Napatugtog nang sapat para ma-download</string>
+  <string name="morphe_music_smart_downloads_missing_plays">Kailangan pa ng mas maraming pag-play: %s</string>
+  <string name="morphe_music_smart_downloads_only_opened">Binuksan lang, makakalimutan pagkatapos ngayong araw</string>
+  <string name="morphe_music_smart_downloads_clear_opened">I-clear ang hindi napatugtog</string>
+  <string name="morphe_music_smart_downloads_toast_opened_cleared">Na-clear ang %s hindi napatugtog na kanta</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">hal. itago ang upgrade button, ipakita ang lyrics, laktawan ang mga sponsored segment</string>
   <string name="morphe_settings_assistant_offtopic_note">Nakakahanap lang ako ng mga setting para i-customize at i-mod ang YouTube Music app. Subukan ang gaya ng \"itago ang upgrade button\" o \"ipakita ang lyrics\"</string>

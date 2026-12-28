@@ -1315,8 +1315,8 @@ Sangtekster kommer fra tredjepartstjenester som ikke er tilknyttet, sponset av e
   <string name="morphe_music_lyrics_ai_section_apply">Bruk seksjoner</string>
   <string name="morphe_music_lyrics_ai_section_no_text">Ingen sangtekster å oppdage seksjoner for</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
-  <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - Deaktiver fet ikoner</string>
-  <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 – Gjenopprett Spiller Neste, Tekster og Relaterte faner</string>
+  <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - Deaktiver fete ikoner</string>
+  <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - Gjenopprett fanene Neste i køen, Tekster og Relaterte i spilleren</string>
   <!-- Shared YouTube Music strings -->
   <string name="morphe_music_manage">Administrer</string>
   <string name="morphe_music_opacity_title">Opasitet</string>
@@ -1496,20 +1496,14 @@ Sangtekster kommer fra tredjepartstjenester som ikke er tilknyttet, sponset av e
   <string name="morphe_music_smart_downloads_toast_pinned">Låst til smarte nedlastinger</string>
   <string name="morphe_music_smart_downloads_toast_unpinned">Låst opp fra smarte nedlastinger</string>
   <string name="morphe_music_smart_downloads_dashboard_title">Smarte nedlastinger</string>
-  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s i kø</string>
   <string name="morphe_music_smart_downloads_search_hint">Søk på tittel eller artist</string>
-  <string name="morphe_music_smart_downloads_sort_prefix">Sorter etter: %s</string>
-  <string name="morphe_music_smart_downloads_sort_score">Poengsum</string>
   <string name="morphe_music_smart_downloads_sort_plays">Avspillinger</string>
   <string name="morphe_music_smart_downloads_sort_recent">Siste</string>
   <string name="morphe_music_smart_downloads_sort_size">Størrelse</string>
   <string name="morphe_music_smart_downloads_tab_tracks">Sanger</string>
-  <string name="morphe_music_smart_downloads_tab_overview">Oversikt</string>
   <string name="morphe_music_smart_downloads_tab_activity">Aktivitet</string>
-  <string name="morphe_music_smart_downloads_tab_insights">Innsikt</string>
   <string name="morphe_music_smart_downloads_btn_backup">Sikkerhetskopier</string>
   <string name="morphe_music_smart_downloads_btn_restore">Gjenopprett</string>
-  <string name="morphe_music_smart_downloads_btn_close">Lukk</string>
   <string name="morphe_music_smart_downloads_backup_saved">Sikkerhetskopi lagret i %s</string>
   <string name="morphe_music_smart_downloads_backup_failed">Kunne ikke lagre sikkerhetskopien</string>
   <string name="morphe_music_smart_downloads_restore_ok">%1$s sanger gjenopprettet, %2$s i kø</string>
@@ -1532,28 +1526,7 @@ Sangtekster kommer fra tredjepartstjenester som ikke er tilknyttet, sponset av e
   <string name="morphe_music_smart_downloads_tag_pinned">Fastlåst</string>
   <string name="morphe_music_smart_downloads_tag_protected">Beskyttet</string>
   <string name="morphe_music_smart_downloads_tag_liked">Likt</string>
-  <string name="morphe_music_smart_downloads_overview_text">"Sanger
-- Nedlastet: %1$s / %2$s
-- Laster ned: %3$s
-- Festet: %4$s
-- Beskyttet: %5$s
-- Likt: %6$s
-- I kø: %7$s
-- Mislyktes: %8$s
-
-Lagring
-- Brukt (estimert): %9$s MB
-- Maksimum: %10$s MB (%11$s)
-- Gjenstående: %12$s MB
-- Ledig på enheten: %13$s MB
-- Opprydding: %14$s
-- Sanger som skal ryddes: %15$s"</string>
   <string name="morphe_music_smart_downloads_activity_empty">Ingen aktivitet ennå</string>
-  <string name="morphe_music_smart_downloads_insights_top">Mest spilte</string>
-  <string name="morphe_music_smart_downloads_insights_approaching">Nesten spilt nok</string>
-  <string name="morphe_music_smart_downloads_insights_none">Ingen</string>
-  <string name="morphe_music_smart_downloads_insights_queue">Kø</string>
-  <string name="morphe_music_smart_downloads_insights_queue_empty">Køen er tom</string>
   <string name="morphe_music_smart_downloads_clear_title">Rydd opp</string>
   <string name="morphe_music_smart_downloads_clear_opt_preview">Vis sangene som skal ryddes opp</string>
   <string name="morphe_music_smart_downloads_clear_opt_select">Fjern sanger</string>
@@ -1574,6 +1547,79 @@ Lagring
   <string name="morphe_music_smart_downloads_confirm_clear_msg">Fastlåste og beskyttede sanger beholdes</string>
   <string name="morphe_music_smart_downloads_clear_btn">Fjern</string>
   <string name="morphe_music_smart_downloads_cleared_toast">Sanger fjernet</string>
+  <string name="morphe_music_smart_downloads_recommendations_title">Sanganbefalinger</string>
+  <string name="morphe_music_smart_downloads_recommendations_summary">Foreslå sanger som ligner på sangene du spiller ofte</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_title">Vis knappen for Smart-nedlastinger</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_summary">Knappen som åpner Smart-nedlastinger vises i den øverste linjen</string>
+  <string name="morphe_music_smart_downloads_back">Tilbake</string>
+  <string name="morphe_music_smart_downloads_more">Flere alternativer</string>
+  <string name="morphe_music_smart_downloads_see_all">Se alle</string>
+  <string name="morphe_music_smart_downloads_refresh">Oppdater</string>
+  <string name="morphe_music_smart_downloads_settings">Innstillinger</string>
+  <string name="morphe_music_smart_downloads_recent">Nylig aktivitet</string>
+  <string name="morphe_music_smart_downloads_sync">Synkroniser med nedlastingene i YouTube Music</string>
+  <string name="morphe_music_smart_downloads_toast_synced">Nedlastinger synkronisert</string>
+  <string name="morphe_music_smart_downloads_action_play">Spill av</string>
+  <string name="morphe_music_smart_downloads_turn_on_title">Slå på Smart-nedlastinger?</string>
+  <string name="morphe_music_smart_downloads_turn_on_message">Smart-nedlastinger er av. Sanger lastes bare ned mens funksjonen er på</string>
+  <string name="morphe_music_smart_downloads_turn_on">Slå på og last ned</string>
+  <string name="morphe_music_smart_downloads_toast_turned_on">Smart-nedlastinger er på</string>
+  <string name="morphe_music_smart_downloads_toast_turned_off">Smart-nedlastinger er av</string>
+  <string name="morphe_music_smart_downloads_toast_queued_songs">%s sanger lagt til i køen</string>
+  <!-- Recommendations -->
+  <string name="morphe_music_smart_downloads_recommendations_header">Anbefalinger</string>
+  <string name="morphe_music_smart_downloads_recommendations_loading">Finner sanger…</string>
+  <string name="morphe_music_smart_downloads_recommendations_empty">Spill av noen sanger for å få anbefalinger</string>
+  <string name="morphe_music_smart_downloads_recommendations_refresh">Oppdater anbefalinger</string>
+  <string name="morphe_music_smart_downloads_recommendations_reset">Tilbakestill anbefalinger</string>
+  <string name="morphe_music_smart_downloads_toast_recommendations_reset">Anbefalinger tilbakestilt</string>
+  <string name="morphe_music_smart_downloads_recommendation_match">%s%% samsvar</string>
+  <string name="morphe_music_smart_downloads_recommendation_similar">Ligner på %s</string>
+  <string name="morphe_music_smart_downloads_recommendation_played">Fra dine nylige avspillinger</string>
+  <string name="morphe_music_smart_downloads_activity_recommended">Anbefalt for deg</string>
+  <string name="morphe_music_smart_downloads_action_download">Last ned</string>
+  <string name="morphe_music_smart_downloads_action_not_interested">Ikke interessert</string>
+  <string name="morphe_music_smart_downloads_action_less_like_this">Vis mindre av dette</string>
+  <string name="morphe_music_smart_downloads_toast_hidden">Anbefaling skjult</string>
+  <string name="morphe_music_smart_downloads_toast_less_like_this">Færre sanger som dette vil bli anbefalt</string>
+  <!-- Library -->
+  <string name="morphe_music_smart_downloads_library">Nedlastede sanger</string>
+  <string name="morphe_music_smart_downloads_library_count">%1$s/%2$s sanger</string>
+  <string name="morphe_music_smart_downloads_library_empty">Fant ingen sanger</string>
+  <string name="morphe_music_smart_downloads_sort_title">Tittel</string>
+  <string name="morphe_music_smart_downloads_sort_artist">Artist</string>
+  <!-- Storage -->
+  <string name="morphe_music_smart_downloads_storage_limit">Av %s som Smart-nedlastinger kan bruke</string>
+  <string name="morphe_music_smart_downloads_storage_used">Brukt på denne enheten</string>
+  <string name="morphe_music_smart_downloads_storage_free">Ledig på denne enheten</string>
+  <string name="morphe_music_smart_downloads_storage_total">Totalt på denne enheten</string>
+  <string name="morphe_music_smart_downloads_storage_songs">Sanger etter størrelse</string>
+  <!-- Pinned songs -->
+  <string name="morphe_music_smart_downloads_pinned">Festede sanger</string>
+  <string name="morphe_music_smart_downloads_pinned_summary">Festede sanger blir aldri ryddet opp</string>
+  <string name="morphe_music_smart_downloads_pinned_empty">Ingen sanger er festet ennå</string>
+  <string name="morphe_music_smart_downloads_pin_songs">Fest sanger</string>
+  <!-- Queue -->
+  <string name="morphe_music_smart_downloads_queue">Kø</string>
+  <string name="morphe_music_smart_downloads_queue_empty">Køen er tom</string>
+  <string name="morphe_music_smart_downloads_queue_none_downloading">Ingen sang lastes ned</string>
+  <string name="morphe_music_smart_downloads_queue_waiting">Venter</string>
+  <string name="morphe_music_smart_downloads_queue_turned_off">Smart-nedlastinger er av</string>
+  <string name="morphe_music_smart_downloads_queue_wifi">Venter på Wi-Fi</string>
+  <string name="morphe_music_smart_downloads_queue_battery">Pauset, batteriet er lavt</string>
+  <string name="morphe_music_smart_downloads_queue_storage">Pauset, for lite ledig lagringsplass</string>
+  <string name="morphe_music_smart_downloads_queue_remove">Fjern fra køen</string>
+  <string name="morphe_music_smart_downloads_toast_dequeued">Fjernet fra køen</string>
+  <string name="morphe_music_smart_downloads_action_cancel">Avbryt nedlastingen</string>
+  <string name="morphe_music_smart_downloads_toast_canceled">Nedlastingen ble avbrutt</string>
+  <string name="morphe_music_smart_downloads_cancel_unavailable">Nedlastingen kan ikke avbrytes lenger</string>
+  <string name="morphe_music_smart_downloads_reason_canceled">Avbrutt av deg</string>
+  <string name="morphe_music_smart_downloads_not_downloaded">Ikke lastet ned</string>
+  <string name="morphe_music_smart_downloads_enough_plays">Spilt nok til å laste ned</string>
+  <string name="morphe_music_smart_downloads_missing_plays">Flere avspillinger kreves: %s</string>
+  <string name="morphe_music_smart_downloads_only_opened">Bare åpnet, glemt etter i dag</string>
+  <string name="morphe_music_smart_downloads_clear_opened">Fjern uspilte</string>
+  <string name="morphe_music_smart_downloads_toast_opened_cleared">%s uspilte sanger fjernet</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">f.eks. skjul oppgraderingsknappen, vis sangtekster, hopp over sponsede segmenter</string>
   <string name="morphe_settings_assistant_offtopic_note">Jeg finner bare innstillinger for å tilpasse og modifisere YouTube Music-appen. Prøv noe som \"skjul oppgraderingsknappen\" eller \"vis sangtekster\"</string>

@@ -1309,7 +1309,7 @@ Besedila prihajajo iz storitev tretjih oseb, ki niso povezane s podjetjem Morphe
   <string name="morphe_music_lyrics_ai_section_no_text">Ni besedil za zaznavanje odločkov</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - Onemogoči krepke ikone</string>
-  <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - Obnovi zavihke predvajalnika: Naslednje, Besedila in Povezano</string>
+  <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - Obnovi zavihke Naslednje v predvajalniku, Besedila in Sorodno</string>
   <!-- Shared YouTube Music strings -->
   <string name="morphe_music_manage">Upravljanje</string>
   <string name="morphe_music_opacity_title">Neprozornost</string>
@@ -1489,20 +1489,14 @@ Besedila prihajajo iz storitev tretjih oseb, ki niso povezane s podjetjem Morphe
   <string name="morphe_music_smart_downloads_toast_pinned">Pripjeto k pametnim prenosom</string>
   <string name="morphe_music_smart_downloads_toast_unpinned">Odpreto od pametnih prenosov</string>
   <string name="morphe_music_smart_downloads_dashboard_title">Pametni prenosi</string>
-  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s v vrsti</string>
   <string name="morphe_music_smart_downloads_search_hint">Išči naslov ali izvajalca</string>
-  <string name="morphe_music_smart_downloads_sort_prefix">Razvrsti: %s</string>
-  <string name="morphe_music_smart_downloads_sort_score">Točke</string>
   <string name="morphe_music_smart_downloads_sort_plays">Predvavajo</string>
   <string name="morphe_music_smart_downloads_sort_recent">Najnovejše</string>
   <string name="morphe_music_smart_downloads_sort_size">Velikost</string>
   <string name="morphe_music_smart_downloads_tab_tracks">Pesmi</string>
-  <string name="morphe_music_smart_downloads_tab_overview">Pregled</string>
   <string name="morphe_music_smart_downloads_tab_activity">Dejavnost</string>
-  <string name="morphe_music_smart_downloads_tab_insights">Vpogledi</string>
   <string name="morphe_music_smart_downloads_btn_backup">Rezervna kopija</string>
   <string name="morphe_music_smart_downloads_btn_restore">Obnovi</string>
-  <string name="morphe_music_smart_downloads_btn_close">Zapri</string>
   <string name="morphe_music_smart_downloads_backup_saved">Rezerva shranjena v %s</string>
   <string name="morphe_music_smart_downloads_backup_failed">Rezerve ni bilo mogoče shraniti</string>
   <string name="morphe_music_smart_downloads_restore_ok">%1$s pesmih obnovljeno, %2$s v vrsti</string>
@@ -1525,28 +1519,7 @@ Besedila prihajajo iz storitev tretjih oseb, ki niso povezane s podjetjem Morphe
   <string name="morphe_music_smart_downloads_tag_pinned">Zafiksirano</string>
   <string name="morphe_music_smart_downloads_tag_protected">Zaščiteno</string>
   <string name="morphe_music_smart_downloads_tag_liked">Všeč mi je</string>
-  <string name="morphe_music_smart_downloads_overview_text">"Pesmi
-- Prenesene: %1$s / %2$s
-- Prenos poteka: %3$s
-- Pritrježene: %4$s
-- Zaščitene: %5$s
-- Vsečene: %6$s
-- V vrsti: %7$s
-- Neuspešne: %8$s
-
-Pomnilnik
-- Uporabljeno (ocena): %9$s MB
-- Maksimalno: %10$s MB (%11$s)
-- Prost prostor: %12$s MB
-- Prost prostor na napravi: %13$s MB
-- Čiščenje: %14$s
-- Pesmi za čiščenje: %15$s"</string>
   <string name="morphe_music_smart_downloads_activity_empty">Še ni aktivnosti</string>
-  <string name="morphe_music_smart_downloads_insights_top">Najbolj predvane</string>
-  <string name="morphe_music_smart_downloads_insights_approaching">Skoraj dovolj predvane</string>
-  <string name="morphe_music_smart_downloads_insights_none">Nobena</string>
-  <string name="morphe_music_smart_downloads_insights_queue">Čakalna vrsta</string>
-  <string name="morphe_music_smart_downloads_insights_queue_empty">Vrsta je prazna</string>
   <string name="morphe_music_smart_downloads_clear_title">Počisti</string>
   <string name="morphe_music_smart_downloads_clear_opt_preview">Prikaži pesmi za čiščenje</string>
   <string name="morphe_music_smart_downloads_clear_opt_select">Odstrani pesmi</string>
@@ -1567,6 +1540,79 @@ Pomnilnik
   <string name="morphe_music_smart_downloads_confirm_clear_msg">Zafiksirane in zaščitene pesmi se ohranijo</string>
   <string name="morphe_music_smart_downloads_clear_btn">Odstrani</string>
   <string name="morphe_music_smart_downloads_cleared_toast">Pesmi odstranjene</string>
+  <string name="morphe_music_smart_downloads_recommendations_title">Priporočila skladb</string>
+  <string name="morphe_music_smart_downloads_recommendations_summary">Predlaga skladbe, podobne tistim, ki jih pogosto predvajate</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_title">Prikaži gumb Pametni prenosi</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_summary">Gumb, ki odpre Pametne prenose, je prikazan v zgornji vrstici</string>
+  <string name="morphe_music_smart_downloads_back">Nazaj</string>
+  <string name="morphe_music_smart_downloads_more">Več možnosti</string>
+  <string name="morphe_music_smart_downloads_see_all">Prikaži vse</string>
+  <string name="morphe_music_smart_downloads_refresh">Osveži</string>
+  <string name="morphe_music_smart_downloads_settings">Nastavitve</string>
+  <string name="morphe_music_smart_downloads_recent">Nedavna dejavnost</string>
+  <string name="morphe_music_smart_downloads_sync">Sinhroniziraj s prenosi YouTube Music</string>
+  <string name="morphe_music_smart_downloads_toast_synced">Prenosi sinhronizirani</string>
+  <string name="morphe_music_smart_downloads_action_play">Predvajalnik</string>
+  <string name="morphe_music_smart_downloads_turn_on_title">Vklopim Pametne prenose?</string>
+  <string name="morphe_music_smart_downloads_turn_on_message">Pametni prenosi so izklopljeni. Skladbe se prenašajo samo, ko so vklopljeni</string>
+  <string name="morphe_music_smart_downloads_turn_on">Vklopi in prenesi</string>
+  <string name="morphe_music_smart_downloads_toast_turned_on">Pametni prenosi so vklopljeni</string>
+  <string name="morphe_music_smart_downloads_toast_turned_off">Pametni prenosi so izklopljeni</string>
+  <string name="morphe_music_smart_downloads_toast_queued_songs">%s skladb je dodanih v čakalno vrsto</string>
+  <!-- Recommendations -->
+  <string name="morphe_music_smart_downloads_recommendations_header">Priporočila</string>
+  <string name="morphe_music_smart_downloads_recommendations_loading">Iščem skladbe…</string>
+  <string name="morphe_music_smart_downloads_recommendations_empty">Predvajajte nekaj skladb, da dobite priporočila</string>
+  <string name="morphe_music_smart_downloads_recommendations_refresh">Osveži priporočila</string>
+  <string name="morphe_music_smart_downloads_recommendations_reset">Ponastavi priporočila</string>
+  <string name="morphe_music_smart_downloads_toast_recommendations_reset">Priporočila so ponastavljena</string>
+  <string name="morphe_music_smart_downloads_recommendation_match">%s%% ujemanja</string>
+  <string name="morphe_music_smart_downloads_recommendation_similar">Podobno kot %s</string>
+  <string name="morphe_music_smart_downloads_recommendation_played">Iz vaših nedavnih predvajanj</string>
+  <string name="morphe_music_smart_downloads_activity_recommended">Priporočeno za vas</string>
+  <string name="morphe_music_smart_downloads_action_download">Prenesi</string>
+  <string name="morphe_music_smart_downloads_action_not_interested">Ni zanimivo</string>
+  <string name="morphe_music_smart_downloads_action_less_like_this">Pokaži manj tega</string>
+  <string name="morphe_music_smart_downloads_toast_hidden">Priporočilo skrito</string>
+  <string name="morphe_music_smart_downloads_toast_less_like_this">Podobnih skladb bo priporočenih manj</string>
+  <!-- Library -->
+  <string name="morphe_music_smart_downloads_library">Prenesene skladbe</string>
+  <string name="morphe_music_smart_downloads_library_count">%1$s/%2$s skladb</string>
+  <string name="morphe_music_smart_downloads_library_empty">Ni najdenih skladb</string>
+  <string name="morphe_music_smart_downloads_sort_title">Naslov</string>
+  <string name="morphe_music_smart_downloads_sort_artist">Izvajalec</string>
+  <!-- Storage -->
+  <string name="morphe_music_smart_downloads_storage_limit">Od %s, ki jih lahko uporabljajo Pametni prenosi</string>
+  <string name="morphe_music_smart_downloads_storage_used">Uporabljeno v tej napravi</string>
+  <string name="morphe_music_smart_downloads_storage_free">Prosto v tej napravi</string>
+  <string name="morphe_music_smart_downloads_storage_total">Skupaj v tej napravi</string>
+  <string name="morphe_music_smart_downloads_storage_songs">Skladbe po velikosti</string>
+  <!-- Pinned songs -->
+  <string name="morphe_music_smart_downloads_pinned">Pripete skladbe</string>
+  <string name="morphe_music_smart_downloads_pinned_summary">Pripete skladbe se nikoli ne počistijo</string>
+  <string name="morphe_music_smart_downloads_pinned_empty">Še nobena skladba ni pripeta</string>
+  <string name="morphe_music_smart_downloads_pin_songs">Pripni skladbe</string>
+  <!-- Queue -->
+  <string name="morphe_music_smart_downloads_queue">Čakalna vrsta</string>
+  <string name="morphe_music_smart_downloads_queue_empty">Čakalna vrsta je prazna</string>
+  <string name="morphe_music_smart_downloads_queue_none_downloading">Nobena skladba se ne prenaša</string>
+  <string name="morphe_music_smart_downloads_queue_waiting">Čaka</string>
+  <string name="morphe_music_smart_downloads_queue_turned_off">Pametni prenosi so izklopljeni</string>
+  <string name="morphe_music_smart_downloads_queue_wifi">Čaka na Wi-Fi</string>
+  <string name="morphe_music_smart_downloads_queue_battery">Zaustavljeno, baterija je prešibka</string>
+  <string name="morphe_music_smart_downloads_queue_storage">Zaustavljeno, premalo prostora za shranjevanje</string>
+  <string name="morphe_music_smart_downloads_queue_remove">Odstrani iz čakalne vrste</string>
+  <string name="morphe_music_smart_downloads_toast_dequeued">Odstranjeno iz čakalne vrste</string>
+  <string name="morphe_music_smart_downloads_action_cancel">Prekliči prenos</string>
+  <string name="morphe_music_smart_downloads_toast_canceled">Prenos preklican</string>
+  <string name="morphe_music_smart_downloads_cancel_unavailable">Prenosa ni več mogoče preklicati</string>
+  <string name="morphe_music_smart_downloads_reason_canceled">Preklicano s strani vas</string>
+  <string name="morphe_music_smart_downloads_not_downloaded">Ni preneseno</string>
+  <string name="morphe_music_smart_downloads_enough_plays">Predvajano dovolj za prenos</string>
+  <string name="morphe_music_smart_downloads_missing_plays">Potrebnih je še več predvajanj: %s</string>
+  <string name="morphe_music_smart_downloads_only_opened">Samo odprto, po danes pozabljeno</string>
+  <string name="morphe_music_smart_downloads_clear_opened">Počisti neizvajane</string>
+  <string name="morphe_music_smart_downloads_toast_opened_cleared">%s neizvajanih skladb počiščenih</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">npr. skrij gumb za nadgradnjo, prikaži besedila, preskoki sponzorirane dele</string>
   <string name="morphe_settings_assistant_offtopic_note">Najdem le nastavitve za prilagajanje in modanje aplikacije YouTube Music. Poskusite z nekaj v smislu \"skrij gumb za nadgradnjo\" ali \"prikaži besedilo\"</string>

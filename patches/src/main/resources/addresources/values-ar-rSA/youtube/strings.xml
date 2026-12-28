@@ -2318,6 +2318,9 @@ Second \"item\" text"</string>
   <string name="morphe_auto_pause_on_screen_lock_off">إيقاف</string>
   <string name="morphe_auto_pause_on_screen_lock_always">إيقاف التشغيل دائمًا عند القفل</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">إيقاف التشغيل إلا إذا كان الصوت اللاسلكي متصلًا</string>
+  <string name="morphe_media_notification_only_in_background_title">إشعار الوسائط في الخلفية فقط</string>
+  <string name="morphe_media_notification_only_in_background_summary">عرض إشعار الوسائط فقط بعد مغادرة التطبيق، حتى تظل عناصر التحكم في الوسائط لتطبيق الموسيقى مرئية أثناء تشغيل الفيديو</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">أبقِ شريط Samsung Now أو إشعار مشغل موسيقى آخر ظاهرًا أثناء مشاهدة الفيديو</string>
   <string name="morphe_remove_background_playback_restrictions_title">إزالة قيود التشغيل في الخلفية</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">استمرار تشغيل الصوت عند إيقاف تشغيل الشاشة، أو أثناء قفل الهاتف، أو بعد الانتقال إلى تطبيق آخر</string>
   <string name="morphe_shorts_disable_background_playback_title">تعطيل التشغيل في الخلفية</string>
@@ -2955,6 +2958,8 @@ Mistral Nemo هو الخيار الأرخص، بينما توفر Gemma 4 أعل
   <string name="morphe_vot_yandex_failed_source_audio">تعذر الحصول على صوت هذا الفيديو لـ Yandex</string>
   <string name="morphe_vot_yandex_failed_too_long">لا يترجم Yandex الفيديوهات التي تزيد مدتها على 4 ساعات</string>
   <string name="morphe_vot_yandex_failed_translation">تعذر على Yandex ترجمة هذا الفيديو</string>
+  <string name="morphe_vot_yandex_fallback_title">صوت احتياطي لـ Yandex</string>
+  <string name="morphe_vot_yandex_fallback_summary">استخدم صوتًا آخر أثناء إعداد Yandex للترجمة، أو في حال فشلها. أوقف التشغيل للاستماع إلى الصوت الأصلي بدلًا من ذلك</string>
   <string name="morphe_vot_yandex_intro_title">أصوات Yandex</string>
   <string name="morphe_vot_yandex_intro_message">"يترجم Yandex ويتحدث في الوقت نفسه، لذا يُستخدم مزود الترجمة فقط حتى يصبح صوت Yandex جاهزًا.
 
@@ -2982,7 +2987,7 @@ Mistral Nemo هو الخيار الأرخص، بينما توفر Gemma 4 أعل
   <string name="morphe_vot_yandex_track_downloading">جارٍ تنزيل الترجمة: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex يُترجم</string>
   <string name="morphe_vot_yandex_uploading">جارٍ إرسال الصوت إلى Yandex</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex، مباشر</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex، صوت مباشر</string>
   <string name="morphe_vot_yandex_voice_live_summary">يستنسخ الصوت الأصلي بأقرب شكل ممكن. يتطلب حساب Yandex</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

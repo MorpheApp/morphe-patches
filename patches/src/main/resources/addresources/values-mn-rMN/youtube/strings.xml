@@ -2317,6 +2317,9 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_auto_pause_on_screen_lock_off">Унтраах</string>
   <string name="morphe_auto_pause_on_screen_lock_always">Түгжигдэх үед үргэлж зогсоох</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">Утасгүй аудио холбогдоогүй бол зогсоох</string>
+  <string name="morphe_media_notification_only_in_background_title">Медиа мэдэгдэл зөвхөн арын горимд</string>
+  <string name="morphe_media_notification_only_in_background_summary">Медиа мэдэгдлийг зөвхөн аппликейшнээс гарсны дараа харуулна, ингэснээр видео тоглох үед хөгжмийн аппын медиа удирдлага харагдсаар байна</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">Видео үзэх үед Samsung Now Bar эсвэл өөр хөгжим тоглуулагчийн мэдэгдлийг харуулсаар байна</string>
   <string name="morphe_remove_background_playback_restrictions_title">Арын горимын тоглуулалтын хязгаарлалтыг авч хаяха</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Дэлгэц унтрах үед, утас түгжигдсэн үед эсвэл өөр апп руу шилжсэн үед аудиог үргэлжлүүлэн тоглуулах</string>
   <string name="morphe_shorts_disable_background_playback_title">Ард талд тоглуулахыг идэвхгүй болгох</string>
@@ -2541,9 +2544,9 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_shorts_player_screen_summary">Shorts тоглуулагчид аль бүрэлдэхүүн хэсгүүдийг харуулахыг сонгох</string>
   <string name="morphe_translation_screen_summary">Шууд чат, сэтгэгдэл болон постуудыг орчуулахад ашигласан хэл болон үйлчилгээ</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
-  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Хуучин хадмал орчуулгын үйлдлийг сэргээх</string>
-  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Хуучин хадгалалтыг тоглолтын жагсаалтад сэргээх</string>
-  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Тод дүрсгүүдийг идэвхгүй болгох</string>
+  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Хуучин хадмал тайлбарын зан үйлийг сэргээх</string>
+  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Хуучин жагсаалтад хадгалах зан үйлийг сэргээх</string>
+  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Бүдүүн дүрсүүдийг идэвхгүй болгох</string>
   <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Видео тоглуулагчийн доор сувгийн нэрийг сэргээх</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">Төхөөрөмжийн хэмжээг хуурах</string>
@@ -2951,6 +2954,8 @@ OpenRouter.ai сайтыг нээхээр энд дарна уу"</string>
   <string name="morphe_vot_yandex_failed_source_audio">Энэ видеоны дууг Yandex-д зориулж авч чадсангүй</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex 4 цагаас урт видеог орчуулахгүй</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex энэ видеог орчуулж чадсангүй</string>
+  <string name="morphe_vot_yandex_fallback_title">Yandex-ийн нөөц дуу</string>
+  <string name="morphe_vot_yandex_fallback_summary">Yandex орчуулгыг бэлтгэж байх үед эсвэл алдаа гарвал өөр дуу ашиглана. Үүнийг унтраавал оронд нь анхны дууг сонсоно</string>
   <string name="morphe_vot_yandex_intro_title">Yandex дуу хоолой</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex хоёулаа орчуулж, ярьдаг тул орчуулгын үйлчилгээ нь Yandex дуу бэлэн болтол л ашиглагдана.
 
@@ -2978,7 +2983,7 @@ Yandex таны орчуулсан видео бүрийн холбоос, га�
   <string name="morphe_vot_yandex_track_downloading">Орчуулгыг татаж байна: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex орчуулж байна</string>
   <string name="morphe_vot_yandex_uploading">Дууг Yandex рүү илгээж байна</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex, шууд</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, шууд дуу</string>
   <string name="morphe_vot_yandex_voice_live_summary">Анхны дууг аль болох ойр хуулбарлана. Yandex бүртгэл шаардлагатай</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

@@ -1316,7 +1316,7 @@ A dalszövegek harmadik fél szolgáltatásaitól származnak, amelyekkel a Morp
   <string name="morphe_music_lyrics_ai_section_no_text">Nincs olyan dalszöveg, amelyhez szakzolatok detektálhatók wären</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - Félkövér ikonok letiltása</string>
-  <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - A Lejátszó „Következő”, „Dalszövegek” és „Kapcsolódó” lapok visszaállítása</string>
+  <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - A lejátszó Következő, Dalszöveg és Kapcsolódó füleinek visszaállítása</string>
   <!-- Shared YouTube Music strings -->
   <string name="morphe_music_manage">Kezelés</string>
   <string name="morphe_music_opacity_title">Áttetszőség</string>
@@ -1496,20 +1496,14 @@ A dalszövegek harmadik fél szolgáltatásaitól származnak, amelyekkel a Morp
   <string name="morphe_music_smart_downloads_toast_pinned">Rögzítve az intelligens letöltésekhez</string>
   <string name="morphe_music_smart_downloads_toast_unpinned">Kihúzva az intelligens letöltések közül</string>
   <string name="morphe_music_smart_downloads_dashboard_title">Intelligens letöltések</string>
-  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s sorban áll</string>
   <string name="morphe_music_smart_downloads_search_hint">Cím vagy előadó keresése</string>
-  <string name="morphe_music_smart_downloads_sort_prefix">Rendezés: %s</string>
-  <string name="morphe_music_smart_downloads_sort_score">Pontszám</string>
   <string name="morphe_music_smart_downloads_sort_plays">Lejátszások</string>
   <string name="morphe_music_smart_downloads_sort_recent">Legutóbbi</string>
   <string name="morphe_music_smart_downloads_sort_size">Méret</string>
   <string name="morphe_music_smart_downloads_tab_tracks">Dalok</string>
-  <string name="morphe_music_smart_downloads_tab_overview">Áttekintés</string>
   <string name="morphe_music_smart_downloads_tab_activity">Aktivitás</string>
-  <string name="morphe_music_smart_downloads_tab_insights">Elemzések</string>
   <string name="morphe_music_smart_downloads_btn_backup">Mentés</string>
   <string name="morphe_music_smart_downloads_btn_restore">Visszaállítás</string>
-  <string name="morphe_music_smart_downloads_btn_close">Bezárás</string>
   <string name="morphe_music_smart_downloads_backup_saved">Mentés elmentve: %s</string>
   <string name="morphe_music_smart_downloads_backup_failed">Nem sikerült elmenteni a mentést</string>
   <string name="morphe_music_smart_downloads_restore_ok">%1$s dal visszaállítva, %2$s sorban áll</string>
@@ -1532,28 +1526,7 @@ A dalszövegek harmadik fél szolgáltatásaitól származnak, amelyekkel a Morp
   <string name="morphe_music_smart_downloads_tag_pinned">Rögzítve</string>
   <string name="morphe_music_smart_downloads_tag_protected">Védett</string>
   <string name="morphe_music_smart_downloads_tag_liked">Kedvelt</string>
-  <string name="morphe_music_smart_downloads_overview_text">"Dalak
-- Letöltve: %1$s / %2$s
-- Letöltés alatt: %3$s
-- Rögzítve: %4$s
-- Védett: %5$s
-- Kedvenc: %6$s
-- Sorban: %7$s
-- Sikertetlen: %8$s
-
-Tárhely
-- Felhasznált (becsült): %9$s MB
-- Maximum: %10$s MB (%11$s)
-- Maradék: %12$s MB
-- Szabad hely a készüléken: %13$s MB
-- Tisztítás: %14$s
-- Törölhető dalok: %15$s"</string>
   <string name="morphe_music_smart_downloads_activity_empty">Még nincs aktivitás</string>
-  <string name="morphe_music_smart_downloads_insights_top">Leggyakrabban lejátszott</string>
-  <string name="morphe_music_smart_downloads_insights_approaching">Majdnem elég lejátszási alkalom</string>
-  <string name="morphe_music_smart_downloads_insights_none">Egyik sem</string>
-  <string name="morphe_music_smart_downloads_insights_queue">Sor</string>
-  <string name="morphe_music_smart_downloads_insights_queue_empty">A sor üres</string>
   <string name="morphe_music_smart_downloads_clear_title">Tisztítás</string>
   <string name="morphe_music_smart_downloads_clear_opt_preview">Mutasd a törlendő dalokat</string>
   <string name="morphe_music_smart_downloads_clear_opt_select">Dalok törlése</string>
@@ -1574,6 +1547,79 @@ Tárhely
   <string name="morphe_music_smart_downloads_confirm_clear_msg">A rögzített és védett számok megmaradnak</string>
   <string name="morphe_music_smart_downloads_clear_btn">Eltávolítás</string>
   <string name="morphe_music_smart_downloads_cleared_toast">Dalok eltávolítva</string>
+  <string name="morphe_music_smart_downloads_recommendations_title">Dalajánlások</string>
+  <string name="morphe_music_smart_downloads_recommendations_summary">Olyan dalok javasolása, amelyek hasonlítanak a gyakran lejátszott dalaidra</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_title">Okos letöltések gomb megjelenítése</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_summary">Az Okos letöltések megnyitására szolgáló gomb a felső sávban látható</string>
+  <string name="morphe_music_smart_downloads_back">Vissza</string>
+  <string name="morphe_music_smart_downloads_more">További lehetőségek</string>
+  <string name="morphe_music_smart_downloads_see_all">Összes megtekintése</string>
+  <string name="morphe_music_smart_downloads_refresh">Frissítés</string>
+  <string name="morphe_music_smart_downloads_settings">Beállítások</string>
+  <string name="morphe_music_smart_downloads_recent">Legutóbbi tevékenység</string>
+  <string name="morphe_music_smart_downloads_sync">Szinkronizálás a YouTube Music letöltéseivel</string>
+  <string name="morphe_music_smart_downloads_toast_synced">Letöltések szinkronizálva</string>
+  <string name="morphe_music_smart_downloads_action_play">Lejátszás</string>
+  <string name="morphe_music_smart_downloads_turn_on_title">Bekapcsolja az Okos letöltéseket?</string>
+  <string name="morphe_music_smart_downloads_turn_on_message">Az Okos letöltések ki vannak kapcsolva. A dalok csak bekapcsolt állapotban töltődnek le</string>
+  <string name="morphe_music_smart_downloads_turn_on">Bekapcsolás és letöltés</string>
+  <string name="morphe_music_smart_downloads_toast_turned_on">Az Okos letöltések be vannak kapcsolva</string>
+  <string name="morphe_music_smart_downloads_toast_turned_off">Az Okos letöltések ki vannak kapcsolva</string>
+  <string name="morphe_music_smart_downloads_toast_queued_songs">%s dal került a várólistára</string>
+  <!-- Recommendations -->
+  <string name="morphe_music_smart_downloads_recommendations_header">Javaslatok</string>
+  <string name="morphe_music_smart_downloads_recommendations_loading">Dalok keresése…</string>
+  <string name="morphe_music_smart_downloads_recommendations_empty">Játssz le néhány dalt, hogy javaslatokat kapj</string>
+  <string name="morphe_music_smart_downloads_recommendations_refresh">Javaslatok frissítése</string>
+  <string name="morphe_music_smart_downloads_recommendations_reset">Javaslatok visszaállítása</string>
+  <string name="morphe_music_smart_downloads_toast_recommendations_reset">A javaslatok visszaálltak</string>
+  <string name="morphe_music_smart_downloads_recommendation_match">%s%% egyezés</string>
+  <string name="morphe_music_smart_downloads_recommendation_similar">Hasonló ehhez: %s</string>
+  <string name="morphe_music_smart_downloads_recommendation_played">A legutóbbi lejátszásaid alapján</string>
+  <string name="morphe_music_smart_downloads_activity_recommended">Neked ajánljuk</string>
+  <string name="morphe_music_smart_downloads_action_download">Letöltés</string>
+  <string name="morphe_music_smart_downloads_action_not_interested">Nem érdekel</string>
+  <string name="morphe_music_smart_downloads_action_less_like_this">Kevesebb ehhez hasonló</string>
+  <string name="morphe_music_smart_downloads_toast_hidden">Javaslat elrejtve</string>
+  <string name="morphe_music_smart_downloads_toast_less_like_this">Ehhez hasonló dalokból kevesebb lesz javasolva</string>
+  <!-- Library -->
+  <string name="morphe_music_smart_downloads_library">Letöltött dalok</string>
+  <string name="morphe_music_smart_downloads_library_count">%1$s/%2$s dal</string>
+  <string name="morphe_music_smart_downloads_library_empty">Nem található dal</string>
+  <string name="morphe_music_smart_downloads_sort_title">Cím</string>
+  <string name="morphe_music_smart_downloads_sort_artist">Előadó</string>
+  <!-- Storage -->
+  <string name="morphe_music_smart_downloads_storage_limit">Az Okos letöltések számára elérhető %s közül</string>
+  <string name="morphe_music_smart_downloads_storage_used">Használatban az eszközön</string>
+  <string name="morphe_music_smart_downloads_storage_free">Szabad hely az eszközön</string>
+  <string name="morphe_music_smart_downloads_storage_total">Összesen az eszközön</string>
+  <string name="morphe_music_smart_downloads_storage_songs">Dalok méret szerint</string>
+  <!-- Pinned songs -->
+  <string name="morphe_music_smart_downloads_pinned">Rögzített dalok</string>
+  <string name="morphe_music_smart_downloads_pinned_summary">A rögzített dalok soha nem törlődnek automatikusan</string>
+  <string name="morphe_music_smart_downloads_pinned_empty">Még nincs rögzített dal</string>
+  <string name="morphe_music_smart_downloads_pin_songs">Dalok rögzítése</string>
+  <!-- Queue -->
+  <string name="morphe_music_smart_downloads_queue">Várólista</string>
+  <string name="morphe_music_smart_downloads_queue_empty">A várólista üres</string>
+  <string name="morphe_music_smart_downloads_queue_none_downloading">Nincs folyamatban letöltés</string>
+  <string name="morphe_music_smart_downloads_queue_waiting">Várakozás</string>
+  <string name="morphe_music_smart_downloads_queue_turned_off">Az Okos letöltések ki vannak kapcsolva</string>
+  <string name="morphe_music_smart_downloads_queue_wifi">Várakozás Wi-Fi-re</string>
+  <string name="morphe_music_smart_downloads_queue_battery">Szüneteltetve, alacsony az akkumulátor töltöttsége</string>
+  <string name="morphe_music_smart_downloads_queue_storage">Szüneteltetve, nincs elég szabad tárhely</string>
+  <string name="morphe_music_smart_downloads_queue_remove">Eltávolítás a várólistáról</string>
+  <string name="morphe_music_smart_downloads_toast_dequeued">Eltávolítva a várólistáról</string>
+  <string name="morphe_music_smart_downloads_action_cancel">Letöltés megszakítása</string>
+  <string name="morphe_music_smart_downloads_toast_canceled">Letöltés megszakítva</string>
+  <string name="morphe_music_smart_downloads_cancel_unavailable">A letöltés már nem szakítható meg</string>
+  <string name="morphe_music_smart_downloads_reason_canceled">Te szakítottad meg</string>
+  <string name="morphe_music_smart_downloads_not_downloaded">Nincs letöltve</string>
+  <string name="morphe_music_smart_downloads_enough_plays">Elég sokszor lejátszva a letöltéshez</string>
+  <string name="morphe_music_smart_downloads_missing_plays">További lejátszások szükségesek: %s</string>
+  <string name="morphe_music_smart_downloads_only_opened">Csak megnyitva, a mai nap után elfelejtve</string>
+  <string name="morphe_music_smart_downloads_clear_opened">Le nem játszottak törlése</string>
+  <string name="morphe_music_smart_downloads_toast_opened_cleared">%s le nem játszott dal törölve</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">pl. rejtsd el a frissítési gombot, jeleníts meg dalszövegeket, ugorj át a szponzorált részeken</string>
   <string name="morphe_settings_assistant_offtopic_note">Csak olyan beállításokat találok, amelyekkel a YouTube Music alkalmazás testreszabható és módosítható. Próbálj ki olyasmit, mint a \"elrejtse a frissítési gombot\" vagy a \"mutassa a dalszöveget\"</string>

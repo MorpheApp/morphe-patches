@@ -1398,7 +1398,7 @@ Seaded → Esitus (või Automaatne esitus) → Järgmise video automaatne esitus
   <string name="morphe_hide_account_menu_liked_videos_title">Peida \"Meeldivad videod\"</string>
   <string name="morphe_hide_account_menu_privacy_tos_footer_title">Peita jalusest \"Privaatsuspoliitika\" ja \"Kasutustingimused\"</string>
   <string name="morphe_hide_account_menu_watch_later_title">Peida \"Hiljem vaatamiseks\"</string>
-  <string name="morphe_hide_account_menu_your_videos_title">Peida „Sinu videod”</string>
+  <string name="morphe_hide_account_menu_your_videos_title">Peida „Teie videod”</string>
   <string name="morphe_hide_album_cards_title">Peida albumikaardid</string>
   <string name="morphe_hide_album_cards_summary">Peidab albumikaardid artisti kirjelduse alt</string>
   <string name="morphe_hide_artist_cards_title">Peida artistikaardid</string>
@@ -1918,7 +1918,7 @@ Menüü \"Audio Track\" kuvamiseks muutke \"Videovoogude imiteerimine\" suvalise
   <string name="morphe_open_channel_of_live_avatar_summary">Hoidab otseütlust avatama, kui puudutatakse kanali avatari</string>
   <!-- layout.miniplayer.miniplayerPatch -->
   <string name="morphe_miniplayer_screen_summary">Kohandage minimeeritud videopleieri välimust ja käitumist</string>
-  <string name="morphe_miniplayer_disable_auto_move_on_scroll_title">Keela minipleieri liigutamine kerkimisel</string>
+  <string name="morphe_miniplayer_disable_auto_move_on_scroll_title">Keela minipleieri liikumine kerimisel</string>
   <string name="morphe_miniplayer_disable_auto_move_on_scroll_summary">Hoiab minipleieri kerkimise ajal praeguses asendis</string>
   <string name="morphe_miniplayer_disable_drag_and_drop_title">Keela lohistamine ja kukutamine</string>
   <string name="morphe_miniplayer_disable_drag_and_drop_summary">Hoiab ära minimeeritud pleieri ekraani erinevatele nurkadele lohimise</string>
@@ -1943,9 +1943,9 @@ Menüü \"Audio Track\" kuvamiseks muutke \"Videovoogude imiteerimine\" suvalise
   <string name="morphe_miniplayer_restore_session_title">Jätka vaatamist käivitamisel</string>
   <string name="morphe_miniplayer_restore_session_summary">Salvestab selle seadme esituse ja järjekorra ning avab selle pausitud, kui YouTube käivitatakse</string>
   <string name="morphe_miniplayer_snap_to_sides_title">Haakumine lähima servaga</string>
-  <string name="morphe_miniplayer_snap_to_sides_summary">Hoiab minipleieri samal kõrgusel, kuhu see atistati, ning haakub ainult vasakule või paremale servale, mitte lähima nurga juurde</string>
+  <string name="morphe_miniplayer_snap_to_sides_summary">Hoiab minipleieri samal kõrgusel, kuhu see asetati, ja kinnitab selle lähima nurga asemel ainult vasaku või parema serva külge</string>
   <string name="morphe_miniplayer_swipe_up_expand_title">Laienda üles tõmbades</string>
-  <string name="morphe_miniplayer_swipe_up_expand_summary">Minipleier üles tõmbamine laiendab pleierit selle asemel, et liigutada minipleierit ekraani ülaosasse</string>
+  <string name="morphe_miniplayer_swipe_up_expand_summary">Minipleieri ülespoole pühkimine laiendab pleierit, selle asemel et liigutada minipleier ekraani ülaossa</string>
   <string name="morphe_miniplayer_type_title">Minipleieri tüüp</string>
   <string name="morphe_miniplayer_type_ai_hint">Väike ujuv videosaaja, mis ilmub, kui jätate video või kerite sellelt ära</string>
   <string name="morphe_miniplayer_type_entry_0">Välja lülitatud</string>
@@ -2144,7 +2144,7 @@ Menüü \"Audio Track\" kuvamiseks muutke \"Videovoogude imiteerimine\" suvalise
   <string name="morphe_shorts_autoplay_flyout_title_on">Shorts\'i automaatne esitus · Sisse</string>
   <!-- layout.shortsicons.shortsIconStylePatch -->
   <string name="morphe_shorts_icon_style_title">Shorts ikooni stiil</string>
-  <string name="morphe_shorts_like_photo_title">Shortsi meeldis-südameikoon</string>
+  <string name="morphe_shorts_like_photo_title">Shortsi meeldimise südameikoon</string>
   <string name="morphe_shorts_like_photo_summary">Valige PNG või foto, et täita Shortsis meeldis-südameikoon</string>
   <string name="morphe_shorts_like_photo_heart_shape_summary">Lõikab foto südameks. Lülita välja, et näidata algset PNG-d</string>
   <string name="morphe_shorts_like_photo_studio_big_heart_summary">Täidab ka suurt südant, mis ilmub Shortsi topeltpuutmisel</string>
@@ -2163,7 +2163,7 @@ Menüü \"Audio Track\" kuvamiseks muutke \"Videovoogude imiteerimine\" suvalise
   <string name="morphe_shorts_like_photo_studio_size_summary">Suurem foto katab punased servad täielikult</string>
   <string name="morphe_shorts_like_photo_studio_size_title">Foto suurus</string>
   <string name="morphe_shorts_like_photo_toast_invalid">Seda pilti ei õnnestunud laadida</string>
-  <string name="morphe_shorts_like_photo_toast_updated">Shorts meeldis-südame ikoon on uuendatud</string>
+  <string name="morphe_shorts_like_photo_toast_updated">Shortsi meeldimise südameikooni on uuendatud</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">Luba kerimine incognito režiimis</string>
   <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Vaata Shorts-videoid ilma nende lisamata ajalugusse</string>
@@ -2317,6 +2317,9 @@ Nimekiri allalaaditakse GitHubist ja videod filtreeritakse teie seadmel"</string
   <string name="morphe_auto_pause_on_screen_lock_off">Väljas</string>
   <string name="morphe_auto_pause_on_screen_lock_always">Peata alati lukustamisel</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">Peata, välja arvatud kui juhtmevaba heli on ühendatud</string>
+  <string name="morphe_media_notification_only_in_background_title">Meediateavitus ainult taustal</string>
+  <string name="morphe_media_notification_only_in_background_summary">Kuva meediumiteavitus alles pärast rakendusest lahkumist, et muusikarakenduse meediumijuhtnupud jääksid video esitamise ajal nähtavaks</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">Jäta video vaatamise ajal nähtavale Samsungi „Now Bar“ või mõne muusikapleieri teavitus</string>
   <string name="morphe_remove_background_playback_restrictions_title">Eemalda taustal esituse piirangud</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Hoidke heli mängimisel ka siis, kui ekraan on väljas, telefon on lukutud või on ownatud teise rakenduse</string>
   <string name="morphe_shorts_disable_background_playback_title">Keela taustal esitamine</string>
@@ -2542,9 +2545,9 @@ Kui märkate neid probleeme, lülitage see seade välja."</string>
   <string name="morphe_translation_screen_summary">Keele ja teenuse live-vestluste, kommentaaride ja postituste tõlgimiseks</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Taastatakse tekstide vana käitumine</string>
-  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Taasta vana salvestus loendisse</string>
+  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Taasta vana salvestus esitusloendisse</string>
   <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 – Lülita välja paksustatud ikoonid</string>
-  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Taastab kanali nime videopleyeri all</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Taasta kanali nimi video esitaja all</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">Seadme mõõtmete imiteerimine</string>
   <string name="morphe_spoof_device_dimensions_ai_hint">Simuleerige suuremat ekraanilähenemist, et YouTube pakuks 1440p või 4K taastoopimise valikuid</string>
@@ -2951,6 +2954,8 @@ Puudutage siia, et avada OpenRouter.ai"</string>
   <string name="morphe_vot_yandex_failed_source_audio">Selle video heli ei õnnestunud Yandexi jaoks hankida</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex ei tõlgi videoid, mis on pikemad kui 4 tundi</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex ei suutnud seda videot tõlkida</string>
+  <string name="morphe_vot_yandex_fallback_title">Yandexi varuhääl</string>
+  <string name="morphe_vot_yandex_fallback_summary">Kasutage teist häält, kuni Yandex tõlget ette valmistab või kui see ebaõnnestub. Algse heli kuulamiseks lülitage see välja.</string>
   <string name="morphe_vot_yandex_intro_title">Yandexi hääled</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex nii tõlgib kui ka räägib, seega tõlketeenust kasutatakse ainult seni, kuni Yandexi hääl on valmis.
 
@@ -2971,14 +2976,14 @@ Elav hääl töötab ainult otse või kohandatud serveriga, mis saab ka juurdep�
   <string name="morphe_vot_yandex_sign_in_again">Elava hääle kasutamiseks logi Yandexi uuesti sisse</string>
   <string name="morphe_vot_yandex_sign_in_failed">Yandexi sisselogimine ebaõnnestus</string>
   <string name="morphe_vot_yandex_token_title">Sisesta token</string>
-  <string name="morphe_vot_yandex_token_message">"Kasuta seda, kui sisselogimise leht ei tööta. Kleebi Voice Over Translationi Yandexi token, näiteks selle brauserilaiendist, või sellel tokenit sisaldava lehe aadress
+  <string name="morphe_vot_yandex_token_message">"Kasuta seda, kui sisselogimise leht ei tööta. Kleebi siia Voice Over Translationi Yandexi token, näiteks selle brauserilaiendusest, või selle lehe aadress, kus token asub.
 
-Ära kunagi jaga tokenit, see annab juurdepääsu sinu Yandexi kontole"</string>
+Ära jaga tokenit kunagi teistega, sest see annab juurdepääsu sinu Yandexi kontole"</string>
   <string name="morphe_vot_yandex_token_invalid">Yandex ei aktsepteeri seda tokenit</string>
   <string name="morphe_vot_yandex_track_downloading">Tõlke allalaadimine: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex tõlgib</string>
   <string name="morphe_vot_yandex_uploading">Heli saatmine Yandexile</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex, elav</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, elav hääl</string>
   <string name="morphe_vot_yandex_voice_live_summary">Kloonib algse hääle võimalikult täpselt. Nõuab Yandexi kontot</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

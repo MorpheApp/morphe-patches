@@ -2317,6 +2317,9 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <string name="morphe_auto_pause_on_screen_lock_off">გამორთულია</string>
   <string name="morphe_auto_pause_on_screen_lock_always">ყოველთვის დააპაუზეთ დაბლოკვისას</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">დააპაუზეთ, თუ უსადენო აუდიო არ არის დაკავშირებული</string>
+  <string name="morphe_media_notification_only_in_background_title">მედიის შეტყობინება მხოლოდ ფონურ რეჟიმში</string>
+  <string name="morphe_media_notification_only_in_background_summary">მედიის შეტყობინება გამოჩნდეს მხოლოდ აპლიკაციიდან გასვლის შემდეგ, რათა მუსიკალური აპლიკაციის მედიის მართვის ელემენტები ვიდეოს დაკვრისას ხილული დარჩეს</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">შეინარჩუნეთ Samsung Now Bar ან სხვა მუსიკალური ფლეერის შეტყობინება ვიდეოს ყურებისას</string>
   <string name="morphe_remove_background_playback_restrictions_title">ფონური დაკვრის შეზღუდვების მოხსნა</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">აუდიოს გაგრძელება ეკრანის გამორთვრისას, ტელეფონის დაბლოკვისას ან სხვა აპლიკაციაზე გადართვის შემდეგも</string>
   <string name="morphe_shorts_disable_background_playback_title">ფონური დაკვრის გათიშვა</string>
@@ -2541,10 +2544,10 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <string name="morphe_shorts_player_screen_summary">აირჩიეთ, რომელი კომპონენტები გამოჩნდეს Shorts-ის პლეერში</string>
   <string name="morphe_translation_screen_summary">ენა და სერვისი, რომლებიც გამოიყენება ცოცხალი ჩატის, კომენტარებისა და პოსტების თარგმნისთვის</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
-  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - სუბტიტრების ძველი ქცევის აღდგენა</string>
-  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - პლეილისტში შენახვის ძველი ვერსიის აღდგენა</string>
+  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - ძველი სუბტიტრების ქცევის აღდგენა</string>
+  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - ძველი „დაკვრის სიაში დამატების“ ფუნქციის აღდგენა</string>
   <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - სქელი ხატულების გამორთვა</string>
-  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - აღადგინეთ არხის სახელი ვიდეო პლეერის ქვემოთ</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - არხის სახელის დაბრუნება ვიდეო დამკვრელის ქვემოთ</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">მოწყობილობის ზომების იმიტაცია</string>
   <string name="morphe_spoof_device_dimensions_ai_hint">ეკრანის რეზოლუციის გაყალბება, რათა YouTube-მა შემოგთავაზოთ 1440p ან 4K გამოსახულების ვარიანტები</string>
@@ -2951,6 +2954,8 @@ AVC (H.264)
   <string name="morphe_vot_yandex_failed_source_audio">ამ ვიდეოს აუდიო Yandex-ისთვის ვერ მოიძებნა</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex 4 საათზე გრძელ ვიდეოებს არ თარგმნის</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex-მა ამ ვიდეოს თარგმნა ვერ შეძლო</string>
+  <string name="morphe_vot_yandex_fallback_title">Yandex-ის სარეზერვო ხმა</string>
+  <string name="morphe_vot_yandex_fallback_summary">გამოიყენეთ სხვა ხმა, სანამ Yandex თარგმანს ამზადებს, ან თუ ის ვერ მოხერხდა. გამორთეთ, რომ ამის ნაცვლად ორიგინალური აუდიო მოისმინოთ</string>
   <string name="morphe_vot_yandex_intro_title">Yandex-ის ხმები</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex ერთდროულად თარგმნის და ილაპარაკებს, ამიტომ თარგმანის პროვაიდერი მხოლოდ მაშინ გამოიყენება, სანამ Yandex-ის ხმა მზად არ იქნება.
 
@@ -2978,7 +2983,7 @@ Yandex იღებს თითოეული თარგმნილი ვ�
   <string name="morphe_vot_yandex_track_downloading">თარგმანის ჩამოტვირთვა: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex თარგმნის</string>
   <string name="morphe_vot_yandex_uploading">აუდიოს Yandex-ში გაგზავნა</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex, ცოცხალი</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, ცოცხალი ხმა</string>
   <string name="morphe_vot_yandex_voice_live_summary">ორიგინალ ხმას რაც შეიძლება ზუსტად იმეორებს. მოითხოვს Yandex-ის ანგარიშს</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

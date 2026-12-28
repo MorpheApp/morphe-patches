@@ -1316,7 +1316,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_ai_section_no_text">ไม่มีเนื้อเพลงที่จะตรวจหาเครื่องหมายส่วนต่างๆ</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - ปิดใช้งานไอคอนตัวหนา</string>
-  <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - กู้คืนแท็บถัดไป เนื้อเพลง และที่เกี่ยวข้องของเครื่องเล่น</string>
+  <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - คืนค่าแท็บถัดไป เนื้อเพลง และที่เกี่ยวข้องของเครื่องเล่น</string>
   <!-- Shared YouTube Music strings -->
   <string name="morphe_music_manage">จัดการ</string>
   <string name="morphe_music_opacity_title">ความทึบ</string>
@@ -1496,20 +1496,14 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_downloads_toast_pinned">ปักหมุดในการดาวน์โหลดอัจฉริยะแล้ว</string>
   <string name="morphe_music_smart_downloads_toast_unpinned">เลิกปักหมุดจากการดาวน์โหลดอัจฉริยะแล้ว</string>
   <string name="morphe_music_smart_downloads_dashboard_title">การดาวน์โหลดอัจฉริยะ</string>
-  <string name="morphe_music_smart_downloads_header_summary">%1$s - รอคิว %2$s</string>
   <string name="morphe_music_smart_downloads_search_hint">ค้นหาชื่อเพลงหรือศิลปิน</string>
-  <string name="morphe_music_smart_downloads_sort_prefix">จัดเรียงตาม: %s</string>
-  <string name="morphe_music_smart_downloads_sort_score">คะแนน</string>
   <string name="morphe_music_smart_downloads_sort_plays">การเล่น</string>
   <string name="morphe_music_smart_downloads_sort_recent">ล่าสุด</string>
   <string name="morphe_music_smart_downloads_sort_size">ขนาด</string>
   <string name="morphe_music_smart_downloads_tab_tracks">เพลง</string>
-  <string name="morphe_music_smart_downloads_tab_overview">ภาพรวม</string>
   <string name="morphe_music_smart_downloads_tab_activity">กิจกรรม</string>
-  <string name="morphe_music_smart_downloads_tab_insights">ข้อมูลเชิงลึก</string>
   <string name="morphe_music_smart_downloads_btn_backup">สำรองข้อมูล</string>
   <string name="morphe_music_smart_downloads_btn_restore">คืนค่า</string>
-  <string name="morphe_music_smart_downloads_btn_close">ปิด</string>
   <string name="morphe_music_smart_downloads_backup_saved">บันทึกการสำรองข้อมูลไปยัง %s แล้ว</string>
   <string name="morphe_music_smart_downloads_backup_failed">ไม่สามารถบันทึกการสำรองข้อมูลได้</string>
   <string name="morphe_music_smart_downloads_restore_ok">คืนค่าเพลง %1$s เพลง, รอคิว %2$s เพลง</string>
@@ -1532,28 +1526,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_downloads_tag_pinned">ปักหมุดแล้ว</string>
   <string name="morphe_music_smart_downloads_tag_protected">ปกป้องแล้ว</string>
   <string name="morphe_music_smart_downloads_tag_liked">ชอบแล้ว</string>
-  <string name="morphe_music_smart_downloads_overview_text">"เพลง
-- ดาวน์โหลดแล้ว: %1$s / %2$s
-- กำลังดาวน์โหลด: %3$s
-- ปักหมุดแล้ว: %4$s
-- ปกป้องแล้ว: %5$s
-- ชอบแล้ว: %6$s
-- รอคิว: %7$s
-- ล้มเหลว: %8$s
-
-พื้นที่จัดเก็บ
-- ที่ใช้ (โดยประมาณ): %9$s MB
-- สูงสุด: %10$s MB (%11$s)
-- คงเหลือ: %12$s MB
-- พื้นที่ว่างในอุปกรณ์: %13$s MB
-- การล้างข้อมูล: %14$s
-- เพลงที่ต้องล้างข้อมูล: %15$s"</string>
   <string name="morphe_music_smart_downloads_activity_empty">ยังไม่มีกิจกรรม</string>
-  <string name="morphe_music_smart_downloads_insights_top">เล่นบ่อยที่สุด</string>
-  <string name="morphe_music_smart_downloads_insights_approaching">เกือบจะเล่นถึงเกณฑ์แล้ว</string>
-  <string name="morphe_music_smart_downloads_insights_none">ไม่มี</string>
-  <string name="morphe_music_smart_downloads_insights_queue">คิว</string>
-  <string name="morphe_music_smart_downloads_insights_queue_empty">คิวว่างเปล่า</string>
   <string name="morphe_music_smart_downloads_clear_title">ล้างข้อมูล</string>
   <string name="morphe_music_smart_downloads_clear_opt_preview">แสดงเพลงที่ต้องล้างข้อมูล</string>
   <string name="morphe_music_smart_downloads_clear_opt_select">นำเพลงออก</string>
@@ -1574,6 +1547,79 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_downloads_confirm_clear_msg">เพลงที่ปักหมุดและได้รับการป้องกันจะยังคงอยู่</string>
   <string name="morphe_music_smart_downloads_clear_btn">นำออก</string>
   <string name="morphe_music_smart_downloads_cleared_toast">นำเพลงออกแล้ว</string>
+  <string name="morphe_music_smart_downloads_recommendations_title">คำแนะนำเพลง</string>
+  <string name="morphe_music_smart_downloads_recommendations_summary">แนะนำเพลงที่คล้ายกับเพลงที่คุณเล่นบ่อย</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_title">แสดงปุ่มดาวน์โหลดอัจฉริยะ</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_summary">ปุ่มที่เปิดดาวน์โหลดอัจฉริยะจะแสดงในแถบด้านบน</string>
+  <string name="morphe_music_smart_downloads_back">กลับ</string>
+  <string name="morphe_music_smart_downloads_more">ตัวเลือกเพิ่มเติม</string>
+  <string name="morphe_music_smart_downloads_see_all">ดูทั้งหมด</string>
+  <string name="morphe_music_smart_downloads_refresh">รีเฟรช</string>
+  <string name="morphe_music_smart_downloads_settings">การตั้งค่า</string>
+  <string name="morphe_music_smart_downloads_recent">กิจกรรมล่าสุด</string>
+  <string name="morphe_music_smart_downloads_sync">ซิงค์กับการดาวน์โหลดของ YouTube Music</string>
+  <string name="morphe_music_smart_downloads_toast_synced">ซิงค์การดาวน์โหลดแล้ว</string>
+  <string name="morphe_music_smart_downloads_action_play">เล่น</string>
+  <string name="morphe_music_smart_downloads_turn_on_title">เปิดดาวน์โหลดอัจฉริยะไหม</string>
+  <string name="morphe_music_smart_downloads_turn_on_message">ดาวน์โหลดอัจฉริยะปิดอยู่ เพลงจะถูกดาวน์โหลดเฉพาะเมื่อเปิดอยู่</string>
+  <string name="morphe_music_smart_downloads_turn_on">เปิดและดาวน์โหลด</string>
+  <string name="morphe_music_smart_downloads_toast_turned_on">เปิดดาวน์โหลดอัจฉริยะแล้ว</string>
+  <string name="morphe_music_smart_downloads_toast_turned_off">ปิดดาวน์โหลดอัจฉริยะแล้ว</string>
+  <string name="morphe_music_smart_downloads_toast_queued_songs">เพิ่ม %s เพลงลงในคิวแล้ว</string>
+  <!-- Recommendations -->
+  <string name="morphe_music_smart_downloads_recommendations_header">คำแนะนำ</string>
+  <string name="morphe_music_smart_downloads_recommendations_loading">กำลังค้นหาเพลง…</string>
+  <string name="morphe_music_smart_downloads_recommendations_empty">เล่นเพลงสักสองสามเพลงเพื่อรับคำแนะนำ</string>
+  <string name="morphe_music_smart_downloads_recommendations_refresh">รีเฟรชคำแนะนำ</string>
+  <string name="morphe_music_smart_downloads_recommendations_reset">รีเซ็ตคำแนะนำ</string>
+  <string name="morphe_music_smart_downloads_toast_recommendations_reset">รีเซ็ตคำแนะนำแล้ว</string>
+  <string name="morphe_music_smart_downloads_recommendation_match">ตรงกัน %s%%</string>
+  <string name="morphe_music_smart_downloads_recommendation_similar">คล้ายกับ %s</string>
+  <string name="morphe_music_smart_downloads_recommendation_played">จากการเล่นล่าสุดของคุณ</string>
+  <string name="morphe_music_smart_downloads_activity_recommended">แนะนำสำหรับคุณ</string>
+  <string name="morphe_music_smart_downloads_action_download">ดาวน์โหลด</string>
+  <string name="morphe_music_smart_downloads_action_not_interested">ไม่สนใจ</string>
+  <string name="morphe_music_smart_downloads_action_less_like_this">แสดงน้อยลงแบบนี้</string>
+  <string name="morphe_music_smart_downloads_toast_hidden">ซ่อนคำแนะนำแล้ว</string>
+  <string name="morphe_music_smart_downloads_toast_less_like_this">จะแนะนำเพลงแบบนี้น้อยลง</string>
+  <!-- Library -->
+  <string name="morphe_music_smart_downloads_library">เพลงที่ดาวน์โหลดแล้ว</string>
+  <string name="morphe_music_smart_downloads_library_count">%1$s/%2$s เพลง</string>
+  <string name="morphe_music_smart_downloads_library_empty">ไม่พบเพลง</string>
+  <string name="morphe_music_smart_downloads_sort_title">ชื่อเพลง</string>
+  <string name="morphe_music_smart_downloads_sort_artist">ศิลปิน</string>
+  <!-- Storage -->
+  <string name="morphe_music_smart_downloads_storage_limit">จาก %s ที่ดาวน์โหลดอัจฉริยะใช้ได้</string>
+  <string name="morphe_music_smart_downloads_storage_used">ใช้ไปในอุปกรณ์นี้</string>
+  <string name="morphe_music_smart_downloads_storage_free">ว่างในอุปกรณ์นี้</string>
+  <string name="morphe_music_smart_downloads_storage_total">ทั้งหมดในอุปกรณ์นี้</string>
+  <string name="morphe_music_smart_downloads_storage_songs">เพลงตามขนาด</string>
+  <!-- Pinned songs -->
+  <string name="morphe_music_smart_downloads_pinned">เพลงที่ปักหมุด</string>
+  <string name="morphe_music_smart_downloads_pinned_summary">เพลงที่ปักหมุดจะไม่ถูกลบออก</string>
+  <string name="morphe_music_smart_downloads_pinned_empty">ยังไม่มีเพลงที่ปักหมุด</string>
+  <string name="morphe_music_smart_downloads_pin_songs">ปักหมุดเพลง</string>
+  <!-- Queue -->
+  <string name="morphe_music_smart_downloads_queue">คิว</string>
+  <string name="morphe_music_smart_downloads_queue_empty">คิวว่างเปล่า</string>
+  <string name="morphe_music_smart_downloads_queue_none_downloading">ไม่มีเพลงที่กำลังดาวน์โหลด</string>
+  <string name="morphe_music_smart_downloads_queue_waiting">กำลังรอ</string>
+  <string name="morphe_music_smart_downloads_queue_turned_off">ปิดดาวน์โหลดอัจฉริยะแล้ว</string>
+  <string name="morphe_music_smart_downloads_queue_wifi">กำลังรอ Wi-Fi</string>
+  <string name="morphe_music_smart_downloads_queue_battery">หยุดชั่วคราว แบตเตอรี่เหลือน้อย</string>
+  <string name="morphe_music_smart_downloads_queue_storage">หยุดชั่วคราว พื้นที่จัดเก็บว่างไม่เพียงพอ</string>
+  <string name="morphe_music_smart_downloads_queue_remove">นำออกจากคิว</string>
+  <string name="morphe_music_smart_downloads_toast_dequeued">นำออกจากคิวแล้ว</string>
+  <string name="morphe_music_smart_downloads_action_cancel">ยกเลิกการดาวน์โหลด</string>
+  <string name="morphe_music_smart_downloads_toast_canceled">ยกเลิกการดาวน์โหลดแล้ว</string>
+  <string name="morphe_music_smart_downloads_cancel_unavailable">ไม่สามารถยกเลิกการดาวน์โหลดได้อีกต่อไป</string>
+  <string name="morphe_music_smart_downloads_reason_canceled">คุณยกเลิกแล้ว</string>
+  <string name="morphe_music_smart_downloads_not_downloaded">ยังไม่ได้ดาวน์โหลด</string>
+  <string name="morphe_music_smart_downloads_enough_plays">เล่นมากพอสำหรับการดาวน์โหลด</string>
+  <string name="morphe_music_smart_downloads_missing_plays">ต้องเล่นเพิ่มอีก: %s</string>
+  <string name="morphe_music_smart_downloads_only_opened">เปิดเท่านั้น จะถูกลืมหลังวันนี้</string>
+  <string name="morphe_music_smart_downloads_clear_opened">ล้างที่ยังไม่ได้เล่น</string>
+  <string name="morphe_music_smart_downloads_toast_opened_cleared">ล้างเพลงที่ยังไม่ได้เล่น %s เพลงแล้ว</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">เช่น ซ่อนปุ่มอัปเกรด, แสดงเนื้อเพลง, ข้ามส่วนที่ได้รับการสนับสนุน</string>
   <string name="morphe_settings_assistant_offtopic_note">ฉันพบเพียงการตั้งค่าเพื่อปรับแต่งและมอดแอป YouTube Music เท่านั้น ลองใช้คำสั่งเช่น \"ซ่อนปุ่มอัปเกรด\" หรือ \"แสดงเนื้อเพลง\"</string>

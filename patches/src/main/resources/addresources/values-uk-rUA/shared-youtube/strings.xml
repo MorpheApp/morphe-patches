@@ -389,11 +389,13 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_app_version_title">Підміна версії застосунку</string>
   <string name="morphe_spoof_app_version_ai_hint">Повернути старіший вигляд і макет застосунку</string>
   <string name="morphe_spoof_app_version_summary">Змушує сервер думати, що ви використовуєте стару версію застосунку, щоб відновити застарілі функції інтерфейсу</string>
-  <string name="morphe_spoof_app_version_user_dialog_message">"Версія застосунку буде підмінено до старішої версії.
+  <string name="morphe_spoof_app_version_user_dialog_message">"Версію застосунку буде підмінено на старішу.
 
-Це змінить вигляд і функції застосунку, але можуть виникнути невідомі побічні ефекти.
+Це змінить вигляд та функції застосунку, але ви можете зіткнутися з помилками та іншими збоями застосунку.
 
-Якщо пізніше вимкнути, рекомендується очистити дані застосунку, щоб запобігти помилкам інтерфейсу"</string>
+Замість використання цієї функції настійно рекомендується скористатися експертним режимом Morphe Manager та пропатчити старішу підтримувану версію цього застосунку.
+
+Якщо згодом вимкнути цю функцію, рекомендується очистити дані застосунку, щоб запобігти помилкам інтерфейсу"</string>
   <string name="morphe_spoof_app_version_target_title">Підмінити версію застосунку на</string>
   <!-- misc.framerate.baseAppRefreshRatePatch -->
   <string name="morphe_app_refresh_rate_title">Частота оновлення застосунку</string>

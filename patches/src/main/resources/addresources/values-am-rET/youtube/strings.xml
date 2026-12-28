@@ -2317,6 +2317,9 @@ Second \"item\" text"</string>
   <string name="morphe_auto_pause_on_screen_lock_off">ጠፍቷል</string>
   <string name="morphe_auto_pause_on_screen_lock_always">ሁልጊዜ ስክሪኑ ሲቆለፍ አቁም</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">የገመድ አልባ ኦዲዮ ካልተገናኘ በስተቀር አቁም</string>
+  <string name="morphe_media_notification_only_in_background_title">ሚዲያ ማሳወቂያ በዳራ ላይ ብቻ</string>
+  <string name="morphe_media_notification_only_in_background_summary">ሚዲያ ማሳወቂያውን መተግበሪያውን ከለቀቁ በኋላ ብቻ ያሳዩ፣ ይህም ቪዲዮ በሚጫወትበት ጊዜ የሙዚቃ መተግበሪያ የሚዲያ መቆጣጠሪያዎች እንዲታዩ ያደርጋል</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">ቪዲዮ በሚመለከቱበት ጊዜ የSamsung Now Bar ወይም የሌላ ሙዚቃ ማጫወቻ ማሳወቂያ እንዲቆይ ያድርጉ</string>
   <string name="morphe_remove_background_playback_restrictions_title">የጀርባ ማጫወቻ ገደቦችን አስወግድ</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">ስክሪኑ ጠፍቶ፣ ስልኩ ተቆልፎ ወይም ወደ ሌላ መተግበሪያ ከተቀየሩ በኋላም ኦዲዮው እንዲጫወት ያድርጉ</string>
   <string name="morphe_shorts_disable_background_playback_title">የጀርባ ማጫወትን አግድ</string>
@@ -2541,10 +2544,10 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_player_screen_summary">በShorts ፕሌየር ውስጥ የትኞቹ ክፍሎች እንደሚታዩ ይምረጡ</string>
   <string name="morphe_translation_screen_summary">ቀጥታ ውይይቶችን፣ አስተያየቶችን እና ልጥፎችን ለመተርጎም ጥቅም ላይ የዋለው ቋንቋ እና አገልግሎት</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
-  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - የድሮውን የግርጌ ጽሁፍ ባህሪ መልስ</string>
-  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - የድሮውን ወደ playlist ማስቀመጫ መልስ</string>
-  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - ደመቅ ያሉ አዶዎችን አጥፋ</string>
-  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - ከቪዲዮ ማጫወቻው በታች የቻናሉን ስም መልሶ ያመጣል</string>
+  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - የድሮውን የግርጌ ጽሁፎች ባህሪ መልስ</string>
+  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - የድሮውን ወደ አጫዋች ዝርዝር ማስቀመጥ መልስ</string>
+  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - ደፋር አዶዎችን አሰናክል</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - የቻናል ስም ከቪዲዮ ማጫወቻ በታች መልስ</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">የመሣሪያ መጠንን አስመስል</string>
   <string name="morphe_spoof_device_dimensions_ai_hint">YouTube 1440p ወይም 4K የማጫወቻ አማራጮችን እንዲያቀርብ ትልቅ የስክሪን resolution እንዳለዎት በማስመሰል ያድርጉ</string>
@@ -2951,6 +2954,8 @@ OpenRouter.aiን ለመክፈት እዚህ ይጫኑ"</string>
   <string name="morphe_vot_yandex_failed_source_audio">ለYandex የዚህን ቪዲዮ ድምፅ ማግኘት አልተቻለም</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex ከ4 ሰዓት በላይ ያሉ ቪዲዮዎችን አይተረጉምም</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex ይህን ቪዲዮ መተርጎም አልቻለም</string>
+  <string name="morphe_vot_yandex_fallback_title">ለYandex ምትክ ድምፅ</string>
+  <string name="morphe_vot_yandex_fallback_summary">Yandex ትርጉሙን እያዘጋጀ በሚሆንበት ጊዜ ወይም ካልተሳካ ሌላ ድምፅ ይጠቀሙ። ይህንን ሲያጠፉ በምትኩ የመጀመሪያውን ድምፅ ይሰማሉ</string>
   <string name="morphe_vot_yandex_intro_title">የYandex ድምጾች</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex ሁለቱንም ይተረጉማል እና ይናገራል፣ ስለዚህ የትርጉም አቅራቢው የYandex ድምፅ እስኪዘጋጅ ድረስ ብቻ ያገለግላል።
 
@@ -2978,7 +2983,7 @@ Yandex የሚተረጉሙትን እያንዳንዱን ቪዲዮ ማገናኛ እ
   <string name="morphe_vot_yandex_track_downloading">ትርጉሙን በማውረድ ላይ፡ %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex በመተርጎም ላይ ነው</string>
   <string name="morphe_vot_yandex_uploading">ድምፁን ወደ Yandex በመላክ ላይ</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex፣ ቀጥታ</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, የቀጥታ ድምፅ</string>
   <string name="morphe_vot_yandex_voice_live_summary">የመጀመሪያውን ድምፅ በተቻለ መጠን በቅርበት ይመስላል። የYandex መለያ ያስፈልጋል</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

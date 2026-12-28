@@ -2317,6 +2317,9 @@ CC बटन मौजूदा वीडियो के लिए विज़
   <string name="morphe_auto_pause_on_screen_lock_off">बंद करें</string>
   <string name="morphe_auto_pause_on_screen_lock_always">लॉक होने पर हमेशा पॉज़ करें</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">वायरलेस ऑडियो कनेक्ट न होने पर ही पॉज़ करें</string>
+  <string name="morphe_media_notification_only_in_background_title">केवल बैकग्राउंड में मीडिया सूचना</string>
+  <string name="morphe_media_notification_only_in_background_summary">मीडिया सूचना केवल ऐप से बाहर जाने के बाद दिखाएँ, ताकि वीडियो चलने के दौरान संगीत ऐप के मीडिया नियंत्रण दिखाई देते रहें</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">वीडियो देखते समय Samsung Now Bar या किसी दूसरे संगीत प्लेयर की सूचना को बनाए रखें</string>
   <string name="morphe_remove_background_playback_restrictions_title">बैकग्राउंड प्ले से पाबंदियाँ हटाएँ</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">स्क्रीन बंद होने पर, फ़ोन लॉक होने पर, या किसी अन्य ऐप पर स्विच करने के बाद भी ऑडियो चलाते रहें</string>
   <string name="morphe_shorts_disable_background_playback_title">बैकग्राउंड प्ले बंद करें</string>
@@ -2541,10 +2544,10 @@ CC बटन मौजूदा वीडियो के लिए विज़
   <string name="morphe_shorts_player_screen_summary">Shorts प्लेयर में कौन‑कौन से घटक दिखाई दें, चुनें</string>
   <string name="morphe_translation_screen_summary">लाइव चैट, कमेंट और पोस्ट का अनुवाद करने के लिए इस्तेमाल की जाने वाली भाषा और सेवा</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
-  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - पुराने कैप्शन व्यवहार को पुनर्स्थापित करें</string>
+  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - पुराना कैप्शन व्यवहार बहाल करें</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - पुराना \'प्लेलिस्ट में सहेजें\' पुनर्स्थापित करें</string>
   <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - बोल्ड आइकॉन बंद करें</string>
-  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - वीडियो प्लेयर के नीचे चैनल का नाम पुनर्स्थापित करें</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - वीडियो प्लेयर के नीचे चैनल का नाम बहाल करें</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">डिवाइस आयामों को स्पूफ करें</string>
   <string name="morphe_spoof_device_dimensions_ai_hint">बड़ी स्क्रीन रिज़ॉल्यूशन का दिखावा करें ताकि YouTube 1440p या 4K प्लेबैक विकल्प दे सके</string>
@@ -2951,6 +2954,8 @@ OpenRouter.ai खोलने के लिए यहां टैप करे�
   <string name="morphe_vot_yandex_failed_source_audio">इस वीडियो का ऑडियो Yandex के लिए प्राप्त नहीं हो सका</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex 4 घंटे से लंबे वीडियो का अनुवाद नहीं करता</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex इस वीडियो का अनुवाद नहीं कर सका</string>
+  <string name="morphe_vot_yandex_fallback_title">Yandex के लिए फ़ॉलबैक आवाज़</string>
+  <string name="morphe_vot_yandex_fallback_summary">जब Yandex अनुवाद तैयार कर रहा हो, या अनुवाद विफल हो जाए, तब कोई दूसरी आवाज़ उपयोग करें। मूल ऑडियो सुनने के लिए बंद करें</string>
   <string name="morphe_vot_yandex_intro_title">Yandex वॉइस</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex अनुवाद और आवाज़ दोनों देता है, इसलिए अनुवाद प्रदाता केवल तब तक इस्तेमाल होता है जब तक Yandex की आवाज़ तैयार नहीं होती।
 
@@ -2978,7 +2983,7 @@ OpenRouter.ai खोलने के लिए यहां टैप करे�
   <string name="morphe_vot_yandex_track_downloading">अनुवाद डाउनलोड हो रहा है: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex अनुवाद कर रहा है</string>
   <string name="morphe_vot_yandex_uploading">ऑडियो Yandex को भेजा जा रहा है</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex, लाइव</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, लाइव आवाज़</string>
   <string name="morphe_vot_yandex_voice_live_summary">मूल आवाज़ को यथासंभव समान रूप से क्लोन करता है। Yandex खाते की ज़रूरत है</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

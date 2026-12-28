@@ -2318,6 +2318,9 @@ DeArrow 썸네일이 없는 동영상에는 원본 썸네일 또는 동영상에
   <string name="morphe_auto_pause_on_screen_lock_off">사용 안함</string>
   <string name="morphe_auto_pause_on_screen_lock_always">화면 잠금 시 항상 일시 정지</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">무선 오디오 미연결 시 일시 정지</string>
+  <string name="morphe_media_notification_only_in_background_title">백그라운드에서만 미디어 알림 표시</string>
+  <string name="morphe_media_notification_only_in_background_summary">앱을 벗어난 후에만 미디어 알림을 표시하여 동영상 재생 중에도 음악 앱의 미디어 컨트롤이 보이도록 합니다</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">동영상을 시청하는 동안 Samsung Now Bar 또는 다른 음악 플레이어의 알림을 유지합니다</string>
   <string name="morphe_remove_background_playback_restrictions_title">백그라운드 재생 제한 제거하기</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">화면이 꺼져 있거나, 휴대폰이 잠겨 있거나, 다른 앱으로 전환한 후에도 오디오를 계속 재생합니다</string>
   <string name="morphe_shorts_disable_background_playback_title">백그라운드 재생 비활성화하기</string>
@@ -2952,6 +2955,8 @@ AVC (H.264)
   <string name="morphe_vot_yandex_failed_source_audio">Yandex용으로 이 동영상의 오디오를 가져올 수 없습니다</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex는 4시간보다 긴 동영상을 번역하지 않습니다</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex가 이 동영상을 번역할 수 없습니다</string>
+  <string name="morphe_vot_yandex_fallback_title">Yandex 대체 음성</string>
+  <string name="morphe_vot_yandex_fallback_summary">Yandex가 번역을 준비하는 동안 또는 번역에 실패한 경우 다른 음성을 사용합니다. 끄면 대신 원본 오디오를 들을 수 있습니다</string>
   <string name="morphe_vot_yandex_intro_title">Yandex 음성</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex는 번역과 음성 재생을 모두 담당하므로, Yandex 음성이 준비될 때까지만 번역 제공자가 사용됩니다.
 
@@ -2979,7 +2984,7 @@ Yandex는 번역하는 각 동영상의 링크와 제목, 그리고 IP 주소를
   <string name="morphe_vot_yandex_track_downloading">번역 다운로드 중: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex가 번역하는 중</string>
   <string name="morphe_vot_yandex_uploading">Yandex로 오디오를 보내는 중</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex, 실시간</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, 실시간 음성</string>
   <string name="morphe_vot_yandex_voice_live_summary">원본 음성을 최대한 비슷하게 복제합니다. Yandex 계정이 필요합니다</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

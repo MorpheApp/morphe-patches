@@ -1315,8 +1315,8 @@ Songteksten komen van derde-dienstverleners die niet gelieerd zijn aan, gesponso
   <string name="morphe_music_lyrics_ai_section_apply">Secties toepassen</string>
   <string name="morphe_music_lyrics_ai_section_no_text">Geen songteksten om secties voor te detecteren</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
-  <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - Vetgedrukte pictogrammen uitschakelen</string>
-  <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - Herstel Player Up next, Lyrics en Related tabbladen</string>
+  <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - Vet pictogrammen uitschakelen</string>
+  <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - Herstel de tabbladen Volgende, Songteksten en Gerelateerd van de speler</string>
   <!-- Shared YouTube Music strings -->
   <string name="morphe_music_manage">Beheren</string>
   <string name="morphe_music_opacity_title">Ondoorzichtigheid</string>
@@ -1496,20 +1496,14 @@ Songteksten komen van derde-dienstverleners die niet gelieerd zijn aan, gesponso
   <string name="morphe_music_smart_downloads_toast_pinned">Vastgezet in Slimme downloads</string>
   <string name="morphe_music_smart_downloads_toast_unpinned">Losgekoppeld van Slimme downloads</string>
   <string name="morphe_music_smart_downloads_dashboard_title">Slimme downloads</string>
-  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s in wachtrij geplaatst</string>
   <string name="morphe_music_smart_downloads_search_hint">Zoek op titel of artiest</string>
-  <string name="morphe_music_smart_downloads_sort_prefix">Sorteren: %s</string>
-  <string name="morphe_music_smart_downloads_sort_score">Score</string>
   <string name="morphe_music_smart_downloads_sort_plays">Afspeelbeurten</string>
   <string name="morphe_music_smart_downloads_sort_recent">Recent</string>
   <string name="morphe_music_smart_downloads_sort_size">Grootte</string>
   <string name="morphe_music_smart_downloads_tab_tracks">Nummers</string>
-  <string name="morphe_music_smart_downloads_tab_overview">Overzicht</string>
   <string name="morphe_music_smart_downloads_tab_activity">Activiteit</string>
-  <string name="morphe_music_smart_downloads_tab_insights">Inzichten</string>
   <string name="morphe_music_smart_downloads_btn_backup">Back-up maken</string>
   <string name="morphe_music_smart_downloads_btn_restore">Herstellen</string>
-  <string name="morphe_music_smart_downloads_btn_close">Sluiten</string>
   <string name="morphe_music_smart_downloads_backup_saved">Back-up opgeslagen in %s</string>
   <string name="morphe_music_smart_downloads_backup_failed">Back-up kon niet worden opgeslagen</string>
   <string name="morphe_music_smart_downloads_restore_ok">%1$s nummers hersteld, %2$s in wachtrij geplaatst</string>
@@ -1532,28 +1526,7 @@ Songteksten komen van derde-dienstverleners die niet gelieerd zijn aan, gesponso
   <string name="morphe_music_smart_downloads_tag_pinned">Vastgezet</string>
   <string name="morphe_music_smart_downloads_tag_protected">Beschermd</string>
   <string name="morphe_music_smart_downloads_tag_liked">Geliked</string>
-  <string name="morphe_music_smart_downloads_overview_text">"Nummers
-- Gedownload: %1$s / %2$s
-- Bezig met downloaden: %3$s
-- Vastgezet: %4$s
-- Beveiligd: %5$s
-- Leuk gevonden: %6$s
-- In wachtrij: %7$s
-- Mislukt: %8$s
-
-Opslag
-- Gebruikt (geschat): %9$s MB
-- Maximum: %10$s MB (%11$s)
-- Resterend: %12$s MB
-- Vrij op het apparaat: %13$s MB
-- Opruimen: %14$s
-- Nummers om op te ruimen: %15$s"</string>
   <string name="morphe_music_smart_downloads_activity_empty">Nog geen activiteit</string>
-  <string name="morphe_music_smart_downloads_insights_top">Meest afgespeeld</string>
-  <string name="morphe_music_smart_downloads_insights_approaching">Bijna genoeg afgespeeld</string>
-  <string name="morphe_music_smart_downloads_insights_none">Geen</string>
-  <string name="morphe_music_smart_downloads_insights_queue">Wachtrij</string>
-  <string name="morphe_music_smart_downloads_insights_queue_empty">De wachtrij is leeg</string>
   <string name="morphe_music_smart_downloads_clear_title">Opruimen</string>
   <string name="morphe_music_smart_downloads_clear_opt_preview">Toon nummers om op te ruimen</string>
   <string name="morphe_music_smart_downloads_clear_opt_select">Nummers verwijderen</string>
@@ -1574,6 +1547,79 @@ Opslag
   <string name="morphe_music_smart_downloads_confirm_clear_msg">Vastgezette en beveiligde nummers worden bewaard</string>
   <string name="morphe_music_smart_downloads_clear_btn">Verwijderen</string>
   <string name="morphe_music_smart_downloads_cleared_toast">Nummers verwijderd</string>
+  <string name="morphe_music_smart_downloads_recommendations_title">Aanbevelingen voor nummers</string>
+  <string name="morphe_music_smart_downloads_recommendations_summary">Stel nummers voor die lijken op de nummers die je vaak afspeelt</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_title">Knop Slimme downloads tonen</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_summary">Knop die Slimme downloads opent, wordt getoond in de bovenste balk</string>
+  <string name="morphe_music_smart_downloads_back">Terug</string>
+  <string name="morphe_music_smart_downloads_more">Meer opties</string>
+  <string name="morphe_music_smart_downloads_see_all">Alles bekijken</string>
+  <string name="morphe_music_smart_downloads_refresh">Vernieuwen</string>
+  <string name="morphe_music_smart_downloads_settings">Instellingen</string>
+  <string name="morphe_music_smart_downloads_recent">Recente activiteit</string>
+  <string name="morphe_music_smart_downloads_sync">Synchroniseren met de downloads van YouTube Music</string>
+  <string name="morphe_music_smart_downloads_toast_synced">Downloads gesynchroniseerd</string>
+  <string name="morphe_music_smart_downloads_action_play">Afspelen</string>
+  <string name="morphe_music_smart_downloads_turn_on_title">Slimme downloads inschakelen?</string>
+  <string name="morphe_music_smart_downloads_turn_on_message">Slimme downloads is uit. Nummers worden alleen gedownload als het aan staat</string>
+  <string name="morphe_music_smart_downloads_turn_on">Inschakelen en downloaden</string>
+  <string name="morphe_music_smart_downloads_toast_turned_on">Slimme downloads is ingeschakeld</string>
+  <string name="morphe_music_smart_downloads_toast_turned_off">Slimme downloads is uitgeschakeld</string>
+  <string name="morphe_music_smart_downloads_toast_queued_songs">%s nummers toegevoegd aan de wachtrij</string>
+  <!-- Recommendations -->
+  <string name="morphe_music_smart_downloads_recommendations_header">Aanbevelingen</string>
+  <string name="morphe_music_smart_downloads_recommendations_loading">Nummers zoeken…</string>
+  <string name="morphe_music_smart_downloads_recommendations_empty">Speel een paar nummers af om aanbevelingen te krijgen</string>
+  <string name="morphe_music_smart_downloads_recommendations_refresh">Aanbevelingen vernieuwen</string>
+  <string name="morphe_music_smart_downloads_recommendations_reset">Aanbevelingen resetten</string>
+  <string name="morphe_music_smart_downloads_toast_recommendations_reset">Aanbevelingen gereset</string>
+  <string name="morphe_music_smart_downloads_recommendation_match">%s%% overeenkomst</string>
+  <string name="morphe_music_smart_downloads_recommendation_similar">Vergelijkbaar met %s</string>
+  <string name="morphe_music_smart_downloads_recommendation_played">Op basis van je recente afspeelgeschiedenis</string>
+  <string name="morphe_music_smart_downloads_activity_recommended">Aanbevolen voor jou</string>
+  <string name="morphe_music_smart_downloads_action_download">Download</string>
+  <string name="morphe_music_smart_downloads_action_not_interested">Niet interessant</string>
+  <string name="morphe_music_smart_downloads_action_less_like_this">Minder van dit soort tonen</string>
+  <string name="morphe_music_smart_downloads_toast_hidden">Aanbeveling verborgen</string>
+  <string name="morphe_music_smart_downloads_toast_less_like_this">Er worden minder nummers zoals dit aanbevolen</string>
+  <!-- Library -->
+  <string name="morphe_music_smart_downloads_library">Gedownloade nummers</string>
+  <string name="morphe_music_smart_downloads_library_count">%1$s/%2$s nummers</string>
+  <string name="morphe_music_smart_downloads_library_empty">Geen nummers gevonden</string>
+  <string name="morphe_music_smart_downloads_sort_title">Titel</string>
+  <string name="morphe_music_smart_downloads_sort_artist">Artiest</string>
+  <!-- Storage -->
+  <string name="morphe_music_smart_downloads_storage_limit">Van %s die Slimme downloads kan gebruiken</string>
+  <string name="morphe_music_smart_downloads_storage_used">Gebruikt op dit apparaat</string>
+  <string name="morphe_music_smart_downloads_storage_free">Vrij op dit apparaat</string>
+  <string name="morphe_music_smart_downloads_storage_total">Totaal op dit apparaat</string>
+  <string name="morphe_music_smart_downloads_storage_songs">Nummers op grootte</string>
+  <!-- Pinned songs -->
+  <string name="morphe_music_smart_downloads_pinned">Vastgezette nummers</string>
+  <string name="morphe_music_smart_downloads_pinned_summary">Vastgezette nummers worden nooit opgeruimd</string>
+  <string name="morphe_music_smart_downloads_pinned_empty">Er zijn nog geen nummers vastgezet</string>
+  <string name="morphe_music_smart_downloads_pin_songs">Nummers vastzetten</string>
+  <!-- Queue -->
+  <string name="morphe_music_smart_downloads_queue">Wachtrij</string>
+  <string name="morphe_music_smart_downloads_queue_empty">De wachtrij is leeg</string>
+  <string name="morphe_music_smart_downloads_queue_none_downloading">Er wordt geen nummer gedownload</string>
+  <string name="morphe_music_smart_downloads_queue_waiting">Wachten</string>
+  <string name="morphe_music_smart_downloads_queue_turned_off">Slimme downloads is uitgeschakeld</string>
+  <string name="morphe_music_smart_downloads_queue_wifi">Wachten op wifi</string>
+  <string name="morphe_music_smart_downloads_queue_battery">Gepauzeerd, de batterij is bijna leeg</string>
+  <string name="morphe_music_smart_downloads_queue_storage">Gepauzeerd, onvoldoende vrije opslag</string>
+  <string name="morphe_music_smart_downloads_queue_remove">Verwijderen uit de wachtrij</string>
+  <string name="morphe_music_smart_downloads_toast_dequeued">Verwijderd uit de wachtrij</string>
+  <string name="morphe_music_smart_downloads_action_cancel">Download annuleren</string>
+  <string name="morphe_music_smart_downloads_toast_canceled">Download geannuleerd</string>
+  <string name="morphe_music_smart_downloads_cancel_unavailable">De download kan niet meer worden geannuleerd</string>
+  <string name="morphe_music_smart_downloads_reason_canceled">Door jou geannuleerd</string>
+  <string name="morphe_music_smart_downloads_not_downloaded">Niet gedownload</string>
+  <string name="morphe_music_smart_downloads_enough_plays">Voldoende afgespeeld om te downloaden</string>
+  <string name="morphe_music_smart_downloads_missing_plays">Meer keren afspelen nodig: %s</string>
+  <string name="morphe_music_smart_downloads_only_opened">Alleen geopend, na vandaag vergeten</string>
+  <string name="morphe_music_smart_downloads_clear_opened">Niet-afgespeelde wissen</string>
+  <string name="morphe_music_smart_downloads_toast_opened_cleared">%s niet-afgespeelde nummers gewist</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">bijv. verberg de upgrade-knop, toon songteksten, sla gesponsorde segmenten over</string>
   <string name="morphe_settings_assistant_offtopic_note">Ik vind alleen instellingen om de YouTube Music-app aan te passen en te modden. Probeer iets als \"verberg de upgrade-knop\" of \"toon songteksten\"</string>

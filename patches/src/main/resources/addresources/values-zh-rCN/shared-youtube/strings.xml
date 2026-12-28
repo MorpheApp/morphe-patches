@@ -389,11 +389,13 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_app_version_title">伪装应用版本</string>
   <string name="morphe_spoof_app_version_ai_hint">恢复应用较旧的外观和布局</string>
   <string name="morphe_spoof_app_version_summary">欺骗服务器，使其认为您使用的是较旧的应用版本，以恢复遗留的 UI 功能</string>
-  <string name="morphe_spoof_app_version_user_dialog_message">"应用版本将被伪装为旧版本。
+  <string name="morphe_spoof_app_version_user_dialog_message">"应用版本将被伪装为较旧的版本。
 
-这会改变应用程序的外观和功能，但可能会出现未知的副作用。
+这将改变应用的外观和功能，但您可能会遇到错误和其他应用故障。
 
-如果稍后关闭，建议清除应用程序数据以防止 UI 错误"</string>
+强烈建议您不要使用此功能，而是使用 Morphe Manager 专家模式修补此应用的较旧受支持版本。
+
+如果稍后关闭此功能，建议清除应用数据以防止界面错误"</string>
   <string name="morphe_spoof_app_version_target_title">伪装应用程序版本为</string>
   <!-- misc.framerate.baseAppRefreshRatePatch -->
   <string name="morphe_app_refresh_rate_title">应用刷新率</string>

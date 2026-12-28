@@ -2319,6 +2319,9 @@ Lista este descărcată de pe GitHub și videoclipurile sunt filtrate pe dispozi
   <string name="morphe_auto_pause_on_screen_lock_off">Oprit</string>
   <string name="morphe_auto_pause_on_screen_lock_always">Pauzează întotdeauna când dispozitivul este blocat</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">Pauzează, cu excepția cazului în care este conectat un dispozitiv audio wireless</string>
+  <string name="morphe_media_notification_only_in_background_title">Notificare media doar în fundal</string>
+  <string name="morphe_media_notification_only_in_background_summary">Afișează notificarea media doar după ieșirea din aplicație, astfel încât comenzile media ale unei aplicații de muzică să rămână vizibile în timp ce rulează un videoclip</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">Păstrează Samsung Now Bar sau notificarea altui player de muzică în timp ce urmărești un videoclip</string>
   <string name="morphe_remove_background_playback_restrictions_title">Elimină restricțiile de redare în fundal</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Menține redarea audio cu ecranul oprit, în timp ce telefonul este blocat sau după comutarea la o altă aplicație</string>
   <string name="morphe_shorts_disable_background_playback_title">Dezactivează redarea în fundal</string>
@@ -2546,7 +2549,7 @@ Dacă observi aceste probleme, dezactivează această setare."</string>
   <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Restabilește comportamentul vechi al subtitrărilor</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Restaurează vechea salvare în lista de redare</string>
   <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Dezactivează pictogramele aldine</string>
-  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Restaurează numele canalului sub playerul video</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Restabilește numele canalului sub playerul video</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">Simularea dimensiunilor dispozitivului</string>
   <string name="morphe_spoof_device_dimensions_ai_hint">Simulează o rezoluție de ecran mai mare pentru ca YouTube să ofere opțiuni de redare 1440p sau 4K</string>
@@ -2953,6 +2956,8 @@ Atingeți aici pentru a deschide OpenRouter.ai"</string>
   <string name="morphe_vot_yandex_failed_source_audio">Nu s-a putut obține audio-ul acestui videoclip pentru Yandex</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex nu traduce videoclipuri mai lungi de 4 ore</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex nu a putut traduce acest videoclip</string>
+  <string name="morphe_vot_yandex_fallback_title">Voce de rezervă pentru Yandex</string>
+  <string name="morphe_vot_yandex_fallback_summary">Folosește altă voce cât timp Yandex pregătește traducerea sau dacă aceasta eșuează. Dezactivează pentru a auzi în schimb audio-ul original</string>
   <string name="morphe_vot_yandex_intro_title">Voci Yandex</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex traduce și vorbește în același timp, astfel încât furnizorul de traduceri este folosit doar până când vocea Yandex este gata.
 
@@ -2980,7 +2985,7 @@ Nu partajați niciodată tokenul, deoarece acesta oferă acces la contul dvs. Ya
   <string name="morphe_vot_yandex_track_downloading">Se descarcă traducerea: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex traduce</string>
   <string name="morphe_vot_yandex_uploading">Se trimite audio-ul către Yandex</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex, live</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, voce live</string>
   <string name="morphe_vot_yandex_voice_live_summary">Clonează vocea originală cât mai fidel. Necesită un cont Yandex</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

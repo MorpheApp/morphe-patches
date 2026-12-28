@@ -1315,8 +1315,8 @@ SponsorBlock хэсгийг бүртгэхийн тулд доорх хэсэг�
   <string name="morphe_music_lyrics_ai_section_apply">Хэсгүүдийг хэрэглэх</string>
   <string name="morphe_music_lyrics_ai_section_no_text">Хэсгүүдийг тодорхойлох дууны үг байхгүй байна</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
-  <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - Тод дүрсүүдийг идэвхгүй болгох</string>
-  <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - Тоглуулагчийн Дараагийн, Дууны үг болон Холбоотой цэсүүдийг сэргээх</string>
+  <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - Тод дүрсийг идэвхгүй болгох</string>
+  <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - Тоглуулагчийн Дараа нь, Дуун үг, Холбогдох таб-уудыг сэргээх</string>
   <!-- Shared YouTube Music strings -->
   <string name="morphe_music_manage">Удирдлага</string>
   <string name="morphe_music_opacity_title">Тунгалаг байдал</string>
@@ -1496,20 +1496,14 @@ SponsorBlock хэсгийг бүртгэхийн тулд доорх хэсэг�
   <string name="morphe_music_smart_downloads_toast_pinned">Ухаалаг татаж авах хэсэгт бэхлэгдлээ</string>
   <string name="morphe_music_smart_downloads_toast_unpinned">Ухаалаг татаж авах хэсгээс салгягдлаа</string>
   <string name="morphe_music_smart_downloads_dashboard_title">Ухаалаг татаж авах</string>
-  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s дараалалд орлоо</string>
   <string name="morphe_music_smart_downloads_search_hint">Гарчиг эсвэл уран бүтээгчээр хайх</string>
-  <string name="morphe_music_smart_downloads_sort_prefix">Эрэмбэ: %s</string>
-  <string name="morphe_music_smart_downloads_sort_score">Оноо</string>
   <string name="morphe_music_smart_downloads_sort_plays">Сонсолт</string>
   <string name="morphe_music_smart_downloads_sort_recent">Сүүлийн үеийн</string>
   <string name="morphe_music_smart_downloads_sort_size">Хэмжээ</string>
   <string name="morphe_music_smart_downloads_tab_tracks">Дуунууд</string>
-  <string name="morphe_music_smart_downloads_tab_overview">Ерөнхий тойм</string>
   <string name="morphe_music_smart_downloads_tab_activity">Үйл ажиллагаа</string>
-  <string name="morphe_music_smart_downloads_tab_insights">Дүн шинжилгээ</string>
   <string name="morphe_music_smart_downloads_btn_backup">Нөөцлөх</string>
   <string name="morphe_music_smart_downloads_btn_restore">Сэргээх</string>
-  <string name="morphe_music_smart_downloads_btn_close">Хаах</string>
   <string name="morphe_music_smart_downloads_backup_saved">Нөөцлөлтийг %s хадгаллаа</string>
   <string name="morphe_music_smart_downloads_backup_failed">Нөөцлөлтийг хадгалах боломжгүй боллоо</string>
   <string name="morphe_music_smart_downloads_restore_ok">%1$s дуу сэргээгдлээ, %2$s дарааллын жагсаалтад орлоо</string>
@@ -1532,28 +1526,7 @@ SponsorBlock хэсгийг бүртгэхийн тулд доорх хэсэг�
   <string name="morphe_music_smart_downloads_tag_pinned">Бэхлэгдсэн</string>
   <string name="morphe_music_smart_downloads_tag_protected">Хамгаалагдсан</string>
   <string name="morphe_music_smart_downloads_tag_liked">Таалагдсан</string>
-  <string name="morphe_music_smart_downloads_overview_text">"Дуунууд
-- Татаж авсан: %1$s / %2$s
-- Татаж байна: %3$s
-- Бэхэлсэн: %4$s
-- Хамгаалагдсан: %5$s
-- Таалагдсан: %6$s
-- Дараалсан: %7$s
-- Алдаа гарсан: %8$s
-
-Хадгалах
-- Ашиглалт (тооцоолол): %9$s МБ
-- Хамгийн их: %10$s МБ (%11$s)
-- Үлдсэн: %12$s МБ
-- Төхөөрөмжийн чөлөөт зай: %13$s МБ
-- Цэвэрлэгээ: %14$s
-- Цэвэрлэх дуунууд: %15$s"</string>
   <string name="morphe_music_smart_downloads_activity_empty">Одоогоор ямар нэгэн үйлдэлгүй байна</string>
-  <string name="morphe_music_smart_downloads_insights_top">Хамгийн их сонссон</string>
-  <string name="morphe_music_smart_downloads_insights_approaching">Хангалттай сонсох дөхлөө</string>
-  <string name="morphe_music_smart_downloads_insights_none">Байхгүй</string>
-  <string name="morphe_music_smart_downloads_insights_queue">Дараалал</string>
-  <string name="morphe_music_smart_downloads_insights_queue_empty">Дараалал хоосон байна</string>
   <string name="morphe_music_smart_downloads_clear_title">Цэвэрлэх</string>
   <string name="morphe_music_smart_downloads_clear_opt_preview">Цэвэрлэх дуунуудыг харуулах</string>
   <string name="morphe_music_smart_downloads_clear_opt_select">Дуунуудаа устгах</string>
@@ -1574,6 +1547,79 @@ SponsorBlock хэсгийг бүртгэхийн тулд доорх хэсэг�
   <string name="morphe_music_smart_downloads_confirm_clear_msg">Бэхлэгдсэн болон хамгаалагдсан дуунууд хадгалагдана</string>
   <string name="morphe_music_smart_downloads_clear_btn">Устгах</string>
   <string name="morphe_music_smart_downloads_cleared_toast">Дуунуудыг устгалаа</string>
+  <string name="morphe_music_smart_downloads_recommendations_title">Дууны санал болголт</string>
+  <string name="morphe_music_smart_downloads_recommendations_summary">Таны байнга тоглуулдаг дуутай төстэй дуунуудыг санал болгох</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_title">Ухаалаг татаж авалтын товчлуурыг харуулах</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_summary">Ухаалаг татаж авалтыг нээх товчлуур дээд талын самбарт харагдана</string>
+  <string name="morphe_music_smart_downloads_back">Буцах</string>
+  <string name="morphe_music_smart_downloads_more">Бусад сонголт</string>
+  <string name="morphe_music_smart_downloads_see_all">Бүгдийг харах</string>
+  <string name="morphe_music_smart_downloads_refresh">Шинэчлэх</string>
+  <string name="morphe_music_smart_downloads_settings">Тохиргоо</string>
+  <string name="morphe_music_smart_downloads_recent">Сүүлийн үйл ажиллагаа</string>
+  <string name="morphe_music_smart_downloads_sync">YouTube Music-ийн татаж авалттай синк хийх</string>
+  <string name="morphe_music_smart_downloads_toast_synced">Татаж авалтууд синк хийгдлээ</string>
+  <string name="morphe_music_smart_downloads_action_play">Тоглуулах</string>
+  <string name="morphe_music_smart_downloads_turn_on_title">Ухаалаг татаж авалтыг асаах уу?</string>
+  <string name="morphe_music_smart_downloads_turn_on_message">Ухаалаг татаж авалт унтраалттай байна. Асаалттай үед л дуунууд татагдана</string>
+  <string name="morphe_music_smart_downloads_turn_on">Асаах ба татах</string>
+  <string name="morphe_music_smart_downloads_toast_turned_on">Ухаалаг татаж авалт асаалттай</string>
+  <string name="morphe_music_smart_downloads_toast_turned_off">Ухаалаг татаж авалт унтраалттай</string>
+  <string name="morphe_music_smart_downloads_toast_queued_songs">%s дуу дараалалд нэмэгдлээ</string>
+  <!-- Recommendations -->
+  <string name="morphe_music_smart_downloads_recommendations_header">Санал болгосон дуунууд</string>
+  <string name="morphe_music_smart_downloads_recommendations_loading">Дуу хайж байна…</string>
+  <string name="morphe_music_smart_downloads_recommendations_empty">Санал авахын тулд хэдэн дуу тоглуулна уу</string>
+  <string name="morphe_music_smart_downloads_recommendations_refresh">Саналыг шинэчлэх</string>
+  <string name="morphe_music_smart_downloads_recommendations_reset">Саналыг дахин тохируулах</string>
+  <string name="morphe_music_smart_downloads_toast_recommendations_reset">Санал дахин тохируулагдлаа</string>
+  <string name="morphe_music_smart_downloads_recommendation_match">%s%% таарч байна</string>
+  <string name="morphe_music_smart_downloads_recommendation_similar">%s-тай төстэй</string>
+  <string name="morphe_music_smart_downloads_recommendation_played">Таны сүүлд тоглуулсан дуунаас</string>
+  <string name="morphe_music_smart_downloads_activity_recommended">Танд санал болгосон</string>
+  <string name="morphe_music_smart_downloads_action_download">Татах</string>
+  <string name="morphe_music_smart_downloads_action_not_interested">Сонирхолгүй</string>
+  <string name="morphe_music_smart_downloads_action_less_like_this">Ийм зүйлийг бага харуулах</string>
+  <string name="morphe_music_smart_downloads_toast_hidden">Санал нуугдсан</string>
+  <string name="morphe_music_smart_downloads_toast_less_like_this">Ийм дуунуудыг цөөн санал болгоно</string>
+  <!-- Library -->
+  <string name="morphe_music_smart_downloads_library">Татаж авсан дуунууд</string>
+  <string name="morphe_music_smart_downloads_library_count">%1$s/%2$s дуу</string>
+  <string name="morphe_music_smart_downloads_library_empty">Дуу олдсонгүй</string>
+  <string name="morphe_music_smart_downloads_sort_title">Гарчиг</string>
+  <string name="morphe_music_smart_downloads_sort_artist">Уран бүтээлч</string>
+  <!-- Storage -->
+  <string name="morphe_music_smart_downloads_storage_limit">Ухаалаг татаж авалтад ашиглах боломжтой %s-аас</string>
+  <string name="morphe_music_smart_downloads_storage_used">Энэ төхөөрөмж дээр ашигласан</string>
+  <string name="morphe_music_smart_downloads_storage_free">Энэ төхөөрөмж дээр чөлөөтэй</string>
+  <string name="morphe_music_smart_downloads_storage_total">Энэ төхөөрөмж дээрх нийт</string>
+  <string name="morphe_music_smart_downloads_storage_songs">Дуунууд хэмжээгээр</string>
+  <!-- Pinned songs -->
+  <string name="morphe_music_smart_downloads_pinned">Бэхлэсэн дуунууд</string>
+  <string name="morphe_music_smart_downloads_pinned_summary">Бэхлэсэн дуунуудыг хэзээ ч цэвэрлэхгүй</string>
+  <string name="morphe_music_smart_downloads_pinned_empty">Одоогоор дуу бэхлээгүй байна</string>
+  <string name="morphe_music_smart_downloads_pin_songs">Дуу бэхлэх</string>
+  <!-- Queue -->
+  <string name="morphe_music_smart_downloads_queue">Дараалал</string>
+  <string name="morphe_music_smart_downloads_queue_empty">Дараалал хоосон байна</string>
+  <string name="morphe_music_smart_downloads_queue_none_downloading">Одоогоор дуу татагдахгүй байна</string>
+  <string name="morphe_music_smart_downloads_queue_waiting">Хүлээж байна</string>
+  <string name="morphe_music_smart_downloads_queue_turned_off">Ухаалаг татаж авалт унтраалттай</string>
+  <string name="morphe_music_smart_downloads_queue_wifi">Wi-Fi-г хүлээж байна</string>
+  <string name="morphe_music_smart_downloads_queue_battery">Түр зогсоосон, батарей бага байна</string>
+  <string name="morphe_music_smart_downloads_queue_storage">Түр зогсоосон, сул хадгalах зай хангалтгүй</string>
+  <string name="morphe_music_smart_downloads_queue_remove">Дараалалаас хасах</string>
+  <string name="morphe_music_smart_downloads_toast_dequeued">Дараалалаас хасагдлаа</string>
+  <string name="morphe_music_smart_downloads_action_cancel">Татахыг цуцлах</string>
+  <string name="morphe_music_smart_downloads_toast_canceled">Татахыг цуцаллаа</string>
+  <string name="morphe_music_smart_downloads_cancel_unavailable">Татахыг цаашид цуцлах боломжгүй</string>
+  <string name="morphe_music_smart_downloads_reason_canceled">Таны цуцалсан</string>
+  <string name="morphe_music_smart_downloads_not_downloaded">Татаагүй</string>
+  <string name="morphe_music_smart_downloads_enough_plays">Татахад хангалттай тоглуулсан</string>
+  <string name="morphe_music_smart_downloads_missing_plays">Нэмэлт тоглуулалт шаардлагатай: %s</string>
+  <string name="morphe_music_smart_downloads_only_opened">Зөвхөн нээсэн, өнөөдрийн дараа мартагдана</string>
+  <string name="morphe_music_smart_downloads_clear_opened">Тоглуулаагүйг цэвэрлэх</string>
+  <string name="morphe_music_smart_downloads_toast_opened_cleared">%s тоглуулаагүй дуу цэвэрлэгдлээ</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">ж.нь шинэчлэх товчийг нуух, дууны үгийг харуулах, ивээн тэтгэгчийн хэсгүүдийг алгасах</string>
   <string name="morphe_settings_assistant_offtopic_note">Би зөвхөн YouTube Music аппликейшнийг тохируулах болон өөрчлөх тохиргоонуудыг олдог. \"Шинэчлэх товчийг нуух\" эсвэл \"Текст харуулах\" гэх мэт зүйлийг туршаад үзээрэй</string>

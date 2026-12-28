@@ -2317,6 +2317,9 @@ Sąrašas atsisiunčiamas iš „GitHub“, o vaizdo įrašai filtruojami jūsų
   <string name="morphe_auto_pause_on_screen_lock_off">Išjungtas</string>
   <string name="morphe_auto_pause_on_screen_lock_always">Visada pristabdyti, kai užrakintas</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">Pristabdyti, nebent prijungtas belaidis garso įrenginys</string>
+  <string name="morphe_media_notification_only_in_background_title">Medijos pranešimas tik fone</string>
+  <string name="morphe_media_notification_only_in_background_summary">Rodyti medijos pranešimą tik išėjus iš programos, kad muzikos programos medijos valdikliai liktų matomi, kol leidžiamas vaizdo įrašas</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">Palikti Samsung Now Bar arba kito muzikos grotuvo pranešimą žiūrint vaizdo įrašą</string>
   <string name="morphe_remove_background_playback_restrictions_title">Šalinti foninio atkūrimo apribojimus</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Tęskite audio groti išjungus ekraną, užrakinus telefoną arba perovskus į kitą programėlę</string>
   <string name="morphe_shorts_disable_background_playback_title">Išjungti foninį atkūrimą</string>
@@ -2541,10 +2544,10 @@ Jei pastebite šias problemas, išjunkite šį nustatymą."</string>
   <string name="morphe_shorts_player_screen_summary">Pasirinkite, kurie komponentai rodomi „Shorts“ grotuve</string>
   <string name="morphe_translation_screen_summary">Kalba ir tarnyba, naudojama gyvことに聊timo, komentarų ir įrašų vertimui</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
-  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 – Atkurti senąją subtitrų elgseną</string>
-  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 – atkurti senąjį išsaugojimą į grojaraštį</string>
-  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 – išjungti paryškintas piktogramas</string>
-  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 – atkurti kanalo pavadinimą po vaizdo grotuvu</string>
+  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Atkurti seną subtitrų elgseną</string>
+  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Atkurti seną įrašymo į grojaraštį veikimą</string>
+  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Išjungti paryškintas piktogramas</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Atkurti kanalo pavadinimą po vaizdo grotuvu</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">Klastoti įrenginio matmenis</string>
   <string name="morphe_spoof_device_dimensions_ai_hint">Sukurkite didesnės ekrano ražios aplinką, kad YouTube pasiūlytų 1440p arba 4K atkūrimo parinktis</string>
@@ -2951,6 +2954,8 @@ Spustelėkite čia, kad atidarytumėte OpenRouter.ai"</string>
   <string name="morphe_vot_yandex_failed_source_audio">Nepavyko gauti šio vaizdo įrašo garso, skirto Yandex</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex neverčia vaizdo įrašų, ilgesnių nei 4 valandos</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex nepavyko išversti šio vaizdo įrašo</string>
+  <string name="morphe_vot_yandex_fallback_title">Atsarginis balsas, skirtas Yandex</string>
+  <string name="morphe_vot_yandex_fallback_summary">Naudoti kitą balsą, kol Yandex ruošia vertimą arba jei jis nepavyksta. Išjunkite, kad vietoj to būtų girdimas originalus garsas</string>
   <string name="morphe_vot_yandex_intro_title">Yandex balsai</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex verčia ir kalba, todėl vertimo teikėjas naudojamas tik tol, kol paruoštas Yandex balsas.
 
@@ -2978,7 +2983,7 @@ Niekada nedalykitės žetonu, nes per jį gaunama prieiga prie jūsų Yandex pas
   <string name="morphe_vot_yandex_track_downloading">Atsisiunčiamas vertimas: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex verčia</string>
   <string name="morphe_vot_yandex_uploading">Garsas siunčiamas Yandex</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex, tiesiogiai</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, tiesioginis balsas</string>
   <string name="morphe_vot_yandex_voice_live_summary">Kuo tiksliau klonuoja originalų balsą. Reikalinga Yandex paskyra</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

@@ -1498,20 +1498,14 @@ LOGIN_INFO"</string>
   <string name="morphe_music_smart_downloads_toast_pinned">스마트 다운로드에 고정됨</string>
   <string name="morphe_music_smart_downloads_toast_unpinned">스마트 다운로드에서 고정 해제됨</string>
   <string name="morphe_music_smart_downloads_dashboard_title">스마트 다운로드</string>
-  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s 대기 중</string>
   <string name="morphe_music_smart_downloads_search_hint">제목 또는 아티스트 검색</string>
-  <string name="morphe_music_smart_downloads_sort_prefix">정렬: %s</string>
-  <string name="morphe_music_smart_downloads_sort_score">점수</string>
   <string name="morphe_music_smart_downloads_sort_plays">재생 횟수</string>
   <string name="morphe_music_smart_downloads_sort_recent">최근</string>
   <string name="morphe_music_smart_downloads_sort_size">크기</string>
   <string name="morphe_music_smart_downloads_tab_tracks">곡</string>
-  <string name="morphe_music_smart_downloads_tab_overview">개요</string>
   <string name="morphe_music_smart_downloads_tab_activity">활동</string>
-  <string name="morphe_music_smart_downloads_tab_insights">인사이트</string>
   <string name="morphe_music_smart_downloads_btn_backup">백업</string>
   <string name="morphe_music_smart_downloads_btn_restore">복원</string>
-  <string name="morphe_music_smart_downloads_btn_close">닫기</string>
   <string name="morphe_music_smart_downloads_backup_saved">백업을 %s에 저장하였습니다</string>
   <string name="morphe_music_smart_downloads_backup_failed">백업을 저장할 수 없습니다</string>
   <string name="morphe_music_smart_downloads_restore_ok">%1$s곡 복구됨, %2$s곡 대기열에 추가됨</string>
@@ -1534,28 +1528,7 @@ LOGIN_INFO"</string>
   <string name="morphe_music_smart_downloads_tag_pinned">고정됨</string>
   <string name="morphe_music_smart_downloads_tag_protected">보호됨</string>
   <string name="morphe_music_smart_downloads_tag_liked">좋아요</string>
-  <string name="morphe_music_smart_downloads_overview_text">"곡
-- 다운로드됨: %1$s / %2$s
-- 다운로드 중: %3$s
-- 고정됨: %4$s
-- 보호됨: %5$s
-- 좋아요: %6$s
-- 대기열에 추가됨: %7$s
-- 실패: %8$s
-
-저장 공간
-- 사용량(추정): %9$s MB
-- 최대: %10$s MB (%11$s)
-- 남은 공간: %12$s MB
-- 기기 여유 공간: %13$s MB
-- 정리: %14$s
-- 정리할 곡: %15$s"</string>
   <string name="morphe_music_smart_downloads_activity_empty">아직 활동 내역이 없습니다</string>
-  <string name="morphe_music_smart_downloads_insights_top">가장 많이 재생됨</string>
-  <string name="morphe_music_smart_downloads_insights_approaching">충분히 재생되기 직전입니다</string>
-  <string name="morphe_music_smart_downloads_insights_none">없음</string>
-  <string name="morphe_music_smart_downloads_insights_queue">현재 재생목록</string>
-  <string name="morphe_music_smart_downloads_insights_queue_empty">현재 재생목록이 비어 있습니다</string>
   <string name="morphe_music_smart_downloads_clear_title">정리</string>
   <string name="morphe_music_smart_downloads_clear_opt_preview">정리할 곡 보기</string>
   <string name="morphe_music_smart_downloads_clear_opt_select">곡 제거</string>
@@ -1576,6 +1549,79 @@ LOGIN_INFO"</string>
   <string name="morphe_music_smart_downloads_confirm_clear_msg">고정 및 보호된 곡은 유지됩니다</string>
   <string name="morphe_music_smart_downloads_clear_btn">제거</string>
   <string name="morphe_music_smart_downloads_cleared_toast">곡이 제거되었습니다</string>
+  <string name="morphe_music_smart_downloads_recommendations_title">노래 추천</string>
+  <string name="morphe_music_smart_downloads_recommendations_summary">자주 재생하는 노래와 비슷한 노래를 추천합니다</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_title">스마트 다운로드 버튼 표시</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_summary">스마트 다운로드를 여는 버튼이 상단 바에 표시됩니다</string>
+  <string name="morphe_music_smart_downloads_back">뒤로</string>
+  <string name="morphe_music_smart_downloads_more">추가 옵션</string>
+  <string name="morphe_music_smart_downloads_see_all">모두 보기</string>
+  <string name="morphe_music_smart_downloads_refresh">새로고침</string>
+  <string name="morphe_music_smart_downloads_settings">설정</string>
+  <string name="morphe_music_smart_downloads_recent">최근 활동</string>
+  <string name="morphe_music_smart_downloads_sync">YouTube Music 다운로드와 동기화</string>
+  <string name="morphe_music_smart_downloads_toast_synced">다운로드 동기화됨</string>
+  <string name="morphe_music_smart_downloads_action_play">재생</string>
+  <string name="morphe_music_smart_downloads_turn_on_title">스마트 다운로드를 켜시겠습니까?</string>
+  <string name="morphe_music_smart_downloads_turn_on_message">스마트 다운로드가 꺼져 있습니다. 켜져 있는 동안에만 노래가 다운로드됩니다</string>
+  <string name="morphe_music_smart_downloads_turn_on">켜고 다운로드</string>
+  <string name="morphe_music_smart_downloads_toast_turned_on">스마트 다운로드가 켜져 있습니다</string>
+  <string name="morphe_music_smart_downloads_toast_turned_off">스마트 다운로드가 꺼져 있습니다</string>
+  <string name="morphe_music_smart_downloads_toast_queued_songs">대기열에 노래 %s곡이 추가됨</string>
+  <!-- Recommendations -->
+  <string name="morphe_music_smart_downloads_recommendations_header">추천</string>
+  <string name="morphe_music_smart_downloads_recommendations_loading">노래를 찾는 중…</string>
+  <string name="morphe_music_smart_downloads_recommendations_empty">추천을 받으려면 노래를 몇 곡 재생하세요</string>
+  <string name="morphe_music_smart_downloads_recommendations_refresh">추천 새로고침</string>
+  <string name="morphe_music_smart_downloads_recommendations_reset">추천 초기화</string>
+  <string name="morphe_music_smart_downloads_toast_recommendations_reset">추천이 초기화됨</string>
+  <string name="morphe_music_smart_downloads_recommendation_match">%s%% 일치</string>
+  <string name="morphe_music_smart_downloads_recommendation_similar">%s와(과) 비슷함</string>
+  <string name="morphe_music_smart_downloads_recommendation_played">최근 재생 기반</string>
+  <string name="morphe_music_smart_downloads_activity_recommended">회원님을 위한 추천</string>
+  <string name="morphe_music_smart_downloads_action_download">오프라인 저장</string>
+  <string name="morphe_music_smart_downloads_action_not_interested">관심 없음</string>
+  <string name="morphe_music_smart_downloads_action_less_like_this">이와 비슷한 항목 줄이기</string>
+  <string name="morphe_music_smart_downloads_toast_hidden">추천이 숨겨짐</string>
+  <string name="morphe_music_smart_downloads_toast_less_like_this">이와 비슷한 노래를 적게 추천합니다</string>
+  <!-- Library -->
+  <string name="morphe_music_smart_downloads_library">다운로드한 노래</string>
+  <string name="morphe_music_smart_downloads_library_count">%1$s/%2$s곡</string>
+  <string name="morphe_music_smart_downloads_library_empty">노래를 찾을 수 없음</string>
+  <string name="morphe_music_smart_downloads_sort_title">제목</string>
+  <string name="morphe_music_smart_downloads_sort_artist">아티스트</string>
+  <!-- Storage -->
+  <string name="morphe_music_smart_downloads_storage_limit">스마트 다운로드에 사용할 수 있는 %s 중</string>
+  <string name="morphe_music_smart_downloads_storage_used">이 기기에서 사용 중</string>
+  <string name="morphe_music_smart_downloads_storage_free">이 기기의 여유 공간</string>
+  <string name="morphe_music_smart_downloads_storage_total">이 기기의 전체 용량</string>
+  <string name="morphe_music_smart_downloads_storage_songs">크기별 노래</string>
+  <!-- Pinned songs -->
+  <string name="morphe_music_smart_downloads_pinned">고정된 노래</string>
+  <string name="morphe_music_smart_downloads_pinned_summary">고정된 노래는 자동으로 정리되지 않습니다</string>
+  <string name="morphe_music_smart_downloads_pinned_empty">고정된 노래가 아직 없음</string>
+  <string name="morphe_music_smart_downloads_pin_songs">노래 고정</string>
+  <!-- Queue -->
+  <string name="morphe_music_smart_downloads_queue">현재 재생목록</string>
+  <string name="morphe_music_smart_downloads_queue_empty">대기열이 비어 있음</string>
+  <string name="morphe_music_smart_downloads_queue_none_downloading">다운로드 중인 노래가 없음</string>
+  <string name="morphe_music_smart_downloads_queue_waiting">대기 중</string>
+  <string name="morphe_music_smart_downloads_queue_turned_off">스마트 다운로드가 꺼져 있습니다</string>
+  <string name="morphe_music_smart_downloads_queue_wifi">Wi-Fi 연결 대기 중</string>
+  <string name="morphe_music_smart_downloads_queue_battery">일시정지됨, 배터리 부족</string>
+  <string name="morphe_music_smart_downloads_queue_storage">일시정지됨, 여유 저장공간 부족</string>
+  <string name="morphe_music_smart_downloads_queue_remove">대기열에서 제거</string>
+  <string name="morphe_music_smart_downloads_toast_dequeued">대기열에서 제거됨</string>
+  <string name="morphe_music_smart_downloads_action_cancel">다운로드 취소</string>
+  <string name="morphe_music_smart_downloads_toast_canceled">다운로드가 취소됨</string>
+  <string name="morphe_music_smart_downloads_cancel_unavailable">이 다운로드는 더 이상 취소할 수 없음</string>
+  <string name="morphe_music_smart_downloads_reason_canceled">사용자가 취소함</string>
+  <string name="morphe_music_smart_downloads_not_downloaded">다운로드되지 않음</string>
+  <string name="morphe_music_smart_downloads_enough_plays">다운로드할 만큼 재생함</string>
+  <string name="morphe_music_smart_downloads_missing_plays">더 재생해야 함: %s</string>
+  <string name="morphe_music_smart_downloads_only_opened">열기만 함, 오늘 이후 삭제됨</string>
+  <string name="morphe_music_smart_downloads_clear_opened">미재생 항목 지우기</string>
+  <string name="morphe_music_smart_downloads_toast_opened_cleared">미재생 노래 %s곡 지워짐</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">예: 업그레이드 버튼 숨기기, 가사 표시, 스폰서 세그먼트 건너뛰기</string>
   <string name="morphe_settings_assistant_offtopic_note">YouTube Music 앱을 맞춤 설정하고 수정하는 설정만 찾을 수 있습니다. \"업그레이드 버튼 숨기기\" 또는 \"가사 표시\"와 같은 내용을 시도해 보세요</string>

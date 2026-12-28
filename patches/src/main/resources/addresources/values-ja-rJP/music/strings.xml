@@ -1497,20 +1497,14 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_smart_downloads_toast_pinned">スマートダウンロードにピン留めしました</string>
   <string name="morphe_music_smart_downloads_toast_unpinned">スマートダウンロードからピン留めを解除しました</string>
   <string name="morphe_music_smart_downloads_dashboard_title">スマートダウンロード</string>
-  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s 件がキューに追加されました</string>
   <string name="morphe_music_smart_downloads_search_hint">曲名またはアーティストを検索</string>
-  <string name="morphe_music_smart_downloads_sort_prefix">並べ替え: %s</string>
-  <string name="morphe_music_smart_downloads_sort_score">スコア</string>
   <string name="morphe_music_smart_downloads_sort_plays">再生回数</string>
   <string name="morphe_music_smart_downloads_sort_recent">最近</string>
   <string name="morphe_music_smart_downloads_sort_size">サイズ</string>
   <string name="morphe_music_smart_downloads_tab_tracks">曲</string>
-  <string name="morphe_music_smart_downloads_tab_overview">概要</string>
   <string name="morphe_music_smart_downloads_tab_activity">アクティビティ</string>
-  <string name="morphe_music_smart_downloads_tab_insights">インサイト</string>
   <string name="morphe_music_smart_downloads_btn_backup">バックアップ</string>
   <string name="morphe_music_smart_downloads_btn_restore">復元</string>
-  <string name="morphe_music_smart_downloads_btn_close">閉じる</string>
   <string name="morphe_music_smart_downloads_backup_saved">バックアップを %s に保存しました</string>
   <string name="morphe_music_smart_downloads_backup_failed">バックアップを保存できませんでした</string>
   <string name="morphe_music_smart_downloads_restore_ok">%1$s曲を復元し、%2$s曲をキューに追加しました</string>
@@ -1533,28 +1527,7 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_smart_downloads_tag_pinned">ピン留め済み</string>
   <string name="morphe_music_smart_downloads_tag_protected">保護済み</string>
   <string name="morphe_music_smart_downloads_tag_liked">お気に入り</string>
-  <string name="morphe_music_smart_downloads_overview_text">"楽曲
-- ダウンロード済み: %1$s / %2$s
-- ダウンロード中: %3$s
-- ピン留め済み: %4$s
-- 保護済み: %5$s
-- お気に入り: %6$s
-- キューに追加済み: %7$s
-- 失敗: %8$s
-
-ストレージ
-- 使用量 (推定): %9$s MB
-- 最大: %10$s MB (%11$s)
-- 残量: %12$s MB
-- デバイスの空き容量: %13$s MB
-- クリーンアップ: %14$s
-- クリーンアップする楽曲: %15$s"</string>
   <string name="morphe_music_smart_downloads_activity_empty">アクティビティはありません</string>
-  <string name="morphe_music_smart_downloads_insights_top">最も再生された曲</string>
-  <string name="morphe_music_smart_downloads_insights_approaching">十分に再生されました</string>
-  <string name="morphe_music_smart_downloads_insights_none">なし</string>
-  <string name="morphe_music_smart_downloads_insights_queue">キュー</string>
-  <string name="morphe_music_smart_downloads_insights_queue_empty">キューが空です</string>
   <string name="morphe_music_smart_downloads_clear_title">クリーンアップ</string>
   <string name="morphe_music_smart_downloads_clear_opt_preview">クリーンアップする曲を表示</string>
   <string name="morphe_music_smart_downloads_clear_opt_select">曲を削除</string>
@@ -1575,6 +1548,79 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_smart_downloads_confirm_clear_msg">固定済みおよび保護された曲は保持されます</string>
   <string name="morphe_music_smart_downloads_clear_btn">削除</string>
   <string name="morphe_music_smart_downloads_cleared_toast">曲を削除しました</string>
+  <string name="morphe_music_smart_downloads_recommendations_title">おすすめの曲</string>
+  <string name="morphe_music_smart_downloads_recommendations_summary">よく再生する曲に似た曲を提案します</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_title">スマートダウンロードボタンを表示</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_summary">スマートダウンロードを開くボタンを上部バーに表示します</string>
+  <string name="morphe_music_smart_downloads_back">戻る</string>
+  <string name="morphe_music_smart_downloads_more">その他のオプション</string>
+  <string name="morphe_music_smart_downloads_see_all">すべて表示</string>
+  <string name="morphe_music_smart_downloads_refresh">更新</string>
+  <string name="morphe_music_smart_downloads_settings">設定</string>
+  <string name="morphe_music_smart_downloads_recent">最近のアクティビティ</string>
+  <string name="morphe_music_smart_downloads_sync">YouTube Musicのダウンロードと同期</string>
+  <string name="morphe_music_smart_downloads_toast_synced">ダウンロードを同期しました</string>
+  <string name="morphe_music_smart_downloads_action_play">再生</string>
+  <string name="morphe_music_smart_downloads_turn_on_title">スマートダウンロードをオンにしますか?</string>
+  <string name="morphe_music_smart_downloads_turn_on_message">スマートダウンロードはオフです。オンの間のみ曲がダウンロードされます</string>
+  <string name="morphe_music_smart_downloads_turn_on">オンにしてダウンロード</string>
+  <string name="morphe_music_smart_downloads_toast_turned_on">スマートダウンロードはオンです</string>
+  <string name="morphe_music_smart_downloads_toast_turned_off">スマートダウンロードはオフです</string>
+  <string name="morphe_music_smart_downloads_toast_queued_songs">%s曲をキューに追加しました</string>
+  <!-- Recommendations -->
+  <string name="morphe_music_smart_downloads_recommendations_header">おすすめ</string>
+  <string name="morphe_music_smart_downloads_recommendations_loading">曲を検索中…</string>
+  <string name="morphe_music_smart_downloads_recommendations_empty">おすすめを表示するには、いくつか曲を再生してください</string>
+  <string name="morphe_music_smart_downloads_recommendations_refresh">おすすめを更新</string>
+  <string name="morphe_music_smart_downloads_recommendations_reset">おすすめをリセット</string>
+  <string name="morphe_music_smart_downloads_toast_recommendations_reset">おすすめをリセットしました</string>
+  <string name="morphe_music_smart_downloads_recommendation_match">%s%% 一致</string>
+  <string name="morphe_music_smart_downloads_recommendation_similar">%sに似ています</string>
+  <string name="morphe_music_smart_downloads_recommendation_played">最近再生した曲から</string>
+  <string name="morphe_music_smart_downloads_activity_recommended">あなたへのおすすめ</string>
+  <string name="morphe_music_smart_downloads_action_download">ダウンロード</string>
+  <string name="morphe_music_smart_downloads_action_not_interested">興味なし</string>
+  <string name="morphe_music_smart_downloads_action_less_like_this">このような曲を減らす</string>
+  <string name="morphe_music_smart_downloads_toast_hidden">おすすめを非表示にしました</string>
+  <string name="morphe_music_smart_downloads_toast_less_like_this">今後、このような曲はあまりおすすめされなくなります</string>
+  <!-- Library -->
+  <string name="morphe_music_smart_downloads_library">ダウンロード済みの曲</string>
+  <string name="morphe_music_smart_downloads_library_count">%1$s/%2$s曲</string>
+  <string name="morphe_music_smart_downloads_library_empty">曲が見つかりません</string>
+  <string name="morphe_music_smart_downloads_sort_title">タイトル</string>
+  <string name="morphe_music_smart_downloads_sort_artist">アーティスト</string>
+  <!-- Storage -->
+  <string name="morphe_music_smart_downloads_storage_limit">スマートダウンロードで使用可能な%s中</string>
+  <string name="morphe_music_smart_downloads_storage_used">この端末で使用中</string>
+  <string name="morphe_music_smart_downloads_storage_free">この端末の空き容量</string>
+  <string name="morphe_music_smart_downloads_storage_total">この端末の合計</string>
+  <string name="morphe_music_smart_downloads_storage_songs">サイズ順の曲</string>
+  <!-- Pinned songs -->
+  <string name="morphe_music_smart_downloads_pinned">固定された曲</string>
+  <string name="morphe_music_smart_downloads_pinned_summary">固定された曲は自動削除されません</string>
+  <string name="morphe_music_smart_downloads_pinned_empty">固定された曲はまだありません</string>
+  <string name="morphe_music_smart_downloads_pin_songs">曲を固定</string>
+  <!-- Queue -->
+  <string name="morphe_music_smart_downloads_queue">キュー</string>
+  <string name="morphe_music_smart_downloads_queue_empty">キューは空です</string>
+  <string name="morphe_music_smart_downloads_queue_none_downloading">ダウンロード中の曲はありません</string>
+  <string name="morphe_music_smart_downloads_queue_waiting">待機中</string>
+  <string name="morphe_music_smart_downloads_queue_turned_off">スマートダウンロードはオフです</string>
+  <string name="morphe_music_smart_downloads_queue_wifi">Wi-Fi接続待ち</string>
+  <string name="morphe_music_smart_downloads_queue_battery">一時停止中、バッテリー残量が少なくなっています</string>
+  <string name="morphe_music_smart_downloads_queue_storage">一時停止中、空き容量が不足しています</string>
+  <string name="morphe_music_smart_downloads_queue_remove">キューから削除</string>
+  <string name="morphe_music_smart_downloads_toast_dequeued">キューから削除しました</string>
+  <string name="morphe_music_smart_downloads_action_cancel">ダウンロードをキャンセル</string>
+  <string name="morphe_music_smart_downloads_toast_canceled">ダウンロードをキャンセルしました</string>
+  <string name="morphe_music_smart_downloads_cancel_unavailable">このダウンロードはもうキャンセルできません</string>
+  <string name="morphe_music_smart_downloads_reason_canceled">ユーザーがキャンセルしました</string>
+  <string name="morphe_music_smart_downloads_not_downloaded">未ダウンロード</string>
+  <string name="morphe_music_smart_downloads_enough_plays">ダウンロードに必要な再生回数に達しました</string>
+  <string name="morphe_music_smart_downloads_missing_plays">あと%s回の再生が必要です</string>
+  <string name="morphe_music_smart_downloads_only_opened">開いただけ、今日以降は忘れられます</string>
+  <string name="morphe_music_smart_downloads_clear_opened">未再生を削除</string>
+  <string name="morphe_music_smart_downloads_toast_opened_cleared">%s曲の未再生の曲を削除しました</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">例：アップグレードボタンを非表示にする、歌詞を表示する、スポンサーセグメントをスキップする</string>
   <string name="morphe_settings_assistant_offtopic_note">YouTube Musicアプリをカスタマイズおよびモッドするための設定のみを見つけることができます。「アップグレードボタンを非表示にする」や「歌詞を表示する」などを試してください</string>

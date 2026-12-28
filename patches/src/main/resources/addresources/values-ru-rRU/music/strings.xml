@@ -1496,20 +1496,14 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_downloads_toast_pinned">Закреплено в умных загрузках</string>
   <string name="morphe_music_smart_downloads_toast_unpinned">Откреплено из умных загрузок</string>
   <string name="morphe_music_smart_downloads_dashboard_title">Умные загрузки</string>
-  <string name="morphe_music_smart_downloads_header_summary">%1$s — %2$s в очереди</string>
   <string name="morphe_music_smart_downloads_search_hint">Поиск по названию или исполнителю</string>
-  <string name="morphe_music_smart_downloads_sort_prefix">Сортировка: %s</string>
-  <string name="morphe_music_smart_downloads_sort_score">Оценка</string>
   <string name="morphe_music_smart_downloads_sort_plays">Прослушивания</string>
   <string name="morphe_music_smart_downloads_sort_recent">Недавние</string>
   <string name="morphe_music_smart_downloads_sort_size">Размер</string>
   <string name="morphe_music_smart_downloads_tab_tracks">Песни</string>
-  <string name="morphe_music_smart_downloads_tab_overview">Обзор</string>
   <string name="morphe_music_smart_downloads_tab_activity">Активность</string>
-  <string name="morphe_music_smart_downloads_tab_insights">Аналитика</string>
   <string name="morphe_music_smart_downloads_btn_backup">Создать копию</string>
   <string name="morphe_music_smart_downloads_btn_restore">Восстановить</string>
-  <string name="morphe_music_smart_downloads_btn_close">Закрыть</string>
   <string name="morphe_music_smart_downloads_backup_saved">Резервная копия сохранена в %s</string>
   <string name="morphe_music_smart_downloads_backup_failed">Не удалось сохранить резервную копию</string>
   <string name="morphe_music_smart_downloads_restore_ok">Восстановлено песен: %1$s, в очереди: %2$s</string>
@@ -1532,28 +1526,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_downloads_tag_pinned">Закреплено</string>
   <string name="morphe_music_smart_downloads_tag_protected">Защищено</string>
   <string name="morphe_music_smart_downloads_tag_liked">Нравится</string>
-  <string name="morphe_music_smart_downloads_overview_text">"Песни
-- Загружено: %1$s / %2$s
-- Загрузка: %3$s
-- Закреплено: %4$s
-- Защищено: %5$s
-- В избранном: %6$s
-- В очереди: %7$s
-- Ошибка: %8$s
-
-Память
-- Использовано (примерно): %9$s МБ
-- Максимум: %10$s МБ (%11$s)
-- Осталось: %12$s МБ
-- Свободно на устройстве: %13$s МБ
-- Очистка: %14$s
-- Песен для очистки: %15$s"</string>
   <string name="morphe_music_smart_downloads_activity_empty">Активности пока нет</string>
-  <string name="morphe_music_smart_downloads_insights_top">Самые прослушиваемые</string>
-  <string name="morphe_music_smart_downloads_insights_approaching">Почти достаточно прослушано</string>
-  <string name="morphe_music_smart_downloads_insights_none">Нет</string>
-  <string name="morphe_music_smart_downloads_insights_queue">Очередь</string>
-  <string name="morphe_music_smart_downloads_insights_queue_empty">Очередь пуста</string>
   <string name="morphe_music_smart_downloads_clear_title">Очистить</string>
   <string name="morphe_music_smart_downloads_clear_opt_preview">Показать песни для очистки</string>
   <string name="morphe_music_smart_downloads_clear_opt_select">Удалить песни</string>
@@ -1574,6 +1547,79 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_downloads_confirm_clear_msg">Закрепленные и защищенные песни будут сохранены</string>
   <string name="morphe_music_smart_downloads_clear_btn">Убрать</string>
   <string name="morphe_music_smart_downloads_cleared_toast">Песни удалены</string>
+  <string name="morphe_music_smart_downloads_recommendations_title">Рекомендации песен</string>
+  <string name="morphe_music_smart_downloads_recommendations_summary">Предлагать песни, похожие на те, которые вы часто слушаете</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_title">Показывать кнопку «Умные загрузки»</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_summary">Кнопка «Умные загрузки» отображается на верхней панели</string>
+  <string name="morphe_music_smart_downloads_back">Назад</string>
+  <string name="morphe_music_smart_downloads_more">Дополнительные параметры</string>
+  <string name="morphe_music_smart_downloads_see_all">Показать все</string>
+  <string name="morphe_music_smart_downloads_refresh">Обновить</string>
+  <string name="morphe_music_smart_downloads_settings">Настройки</string>
+  <string name="morphe_music_smart_downloads_recent">Недавняя активность</string>
+  <string name="morphe_music_smart_downloads_sync">Синхронизировать с загрузками YouTube Music</string>
+  <string name="morphe_music_smart_downloads_toast_synced">Загрузки синхронизированы</string>
+  <string name="morphe_music_smart_downloads_action_play">Воспроизвести</string>
+  <string name="morphe_music_smart_downloads_turn_on_title">Включить умные загрузки?</string>
+  <string name="morphe_music_smart_downloads_turn_on_message">Умные загрузки выключены. Песни загружаются только при включённой функции</string>
+  <string name="morphe_music_smart_downloads_turn_on">Включить и загрузить</string>
+  <string name="morphe_music_smart_downloads_toast_turned_on">Умные загрузки включены</string>
+  <string name="morphe_music_smart_downloads_toast_turned_off">Умные загрузки выключены</string>
+  <string name="morphe_music_smart_downloads_toast_queued_songs">%s песен добавлено в очередь</string>
+  <!-- Recommendations -->
+  <string name="morphe_music_smart_downloads_recommendations_header">Рекомендации</string>
+  <string name="morphe_music_smart_downloads_recommendations_loading">Поиск песен…</string>
+  <string name="morphe_music_smart_downloads_recommendations_empty">Слушайте несколько песен, чтобы получить рекомендации</string>
+  <string name="morphe_music_smart_downloads_recommendations_refresh">Обновить рекомендации</string>
+  <string name="morphe_music_smart_downloads_recommendations_reset">Сбросить рекомендации</string>
+  <string name="morphe_music_smart_downloads_toast_recommendations_reset">Рекомендации сброшены</string>
+  <string name="morphe_music_smart_downloads_recommendation_match">Совпадение: %s%%</string>
+  <string name="morphe_music_smart_downloads_recommendation_similar">Похоже на %s</string>
+  <string name="morphe_music_smart_downloads_recommendation_played">Из ваших недавних прослушиваний</string>
+  <string name="morphe_music_smart_downloads_activity_recommended">Рекомендовано для вас</string>
+  <string name="morphe_music_smart_downloads_action_download">Загрузить</string>
+  <string name="morphe_music_smart_downloads_action_not_interested">Не интересно</string>
+  <string name="morphe_music_smart_downloads_action_less_like_this">Показывать меньше такого</string>
+  <string name="morphe_music_smart_downloads_toast_hidden">Рекомендация скрыта</string>
+  <string name="morphe_music_smart_downloads_toast_less_like_this">Похожих песен будет рекомендоваться меньше</string>
+  <!-- Library -->
+  <string name="morphe_music_smart_downloads_library">Загруженные песни</string>
+  <string name="morphe_music_smart_downloads_library_count">%1$s/%2$s песен</string>
+  <string name="morphe_music_smart_downloads_library_empty">Песни не найдены</string>
+  <string name="morphe_music_smart_downloads_sort_title">Название</string>
+  <string name="morphe_music_smart_downloads_sort_artist">Исполнитель</string>
+  <!-- Storage -->
+  <string name="morphe_music_smart_downloads_storage_limit">Из %s, доступных для умных загрузок</string>
+  <string name="morphe_music_smart_downloads_storage_used">Используется на этом устройстве</string>
+  <string name="morphe_music_smart_downloads_storage_free">Свободно на этом устройстве</string>
+  <string name="morphe_music_smart_downloads_storage_total">Всего на этом устройстве</string>
+  <string name="morphe_music_smart_downloads_storage_songs">Песни по размеру</string>
+  <!-- Pinned songs -->
+  <string name="morphe_music_smart_downloads_pinned">Закреплённые песни</string>
+  <string name="morphe_music_smart_downloads_pinned_summary">Закреплённые песни никогда не удаляются</string>
+  <string name="morphe_music_smart_downloads_pinned_empty">Песни пока не закреплены</string>
+  <string name="morphe_music_smart_downloads_pin_songs">Закрепить песни</string>
+  <!-- Queue -->
+  <string name="morphe_music_smart_downloads_queue">Очередь</string>
+  <string name="morphe_music_smart_downloads_queue_empty">Очередь пуста</string>
+  <string name="morphe_music_smart_downloads_queue_none_downloading">Ни одна песня не загружается</string>
+  <string name="morphe_music_smart_downloads_queue_waiting">Ожидание</string>
+  <string name="morphe_music_smart_downloads_queue_turned_off">Умные загрузки выключены</string>
+  <string name="morphe_music_smart_downloads_queue_wifi">Ожидание Wi-Fi</string>
+  <string name="morphe_music_smart_downloads_queue_battery">Приостановлено, низкий заряд батареи</string>
+  <string name="morphe_music_smart_downloads_queue_storage">Приостановлено, недостаточно свободного места</string>
+  <string name="morphe_music_smart_downloads_queue_remove">Удалить из очереди</string>
+  <string name="morphe_music_smart_downloads_toast_dequeued">Удалено из очереди</string>
+  <string name="morphe_music_smart_downloads_action_cancel">Отменить загрузку</string>
+  <string name="morphe_music_smart_downloads_toast_canceled">Загрузка отменена</string>
+  <string name="morphe_music_smart_downloads_cancel_unavailable">Загрузку больше нельзя отменить</string>
+  <string name="morphe_music_smart_downloads_reason_canceled">Отменено вами</string>
+  <string name="morphe_music_smart_downloads_not_downloaded">Не загружено</string>
+  <string name="morphe_music_smart_downloads_enough_plays">Достаточно прослушиваний для загрузки</string>
+  <string name="morphe_music_smart_downloads_missing_plays">Нужно больше прослушиваний: %s</string>
+  <string name="morphe_music_smart_downloads_only_opened">Только открыто, забывается после сегодняшнего дня</string>
+  <string name="morphe_music_smart_downloads_clear_opened">Очистить непрослушанные</string>
+  <string name="morphe_music_smart_downloads_toast_opened_cleared">Очищено непрослушанных песен: %s</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">напр. скрыть кнопку обновления, показать текст песни, пропустить спонсорские вставки</string>
   <string name="morphe_settings_assistant_offtopic_note">Я нахожу только настройки для персонализации и модификации приложения YouTube Music. Попробуйте что-то вроде \"скрыть кнопку обновления\" или \"показать текст песен\"</string>

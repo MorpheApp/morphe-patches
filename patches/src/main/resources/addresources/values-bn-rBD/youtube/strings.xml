@@ -2317,6 +2317,9 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <string name="morphe_auto_pause_on_screen_lock_off">বন্ধ</string>
   <string name="morphe_auto_pause_on_screen_lock_always">লক থাকলে সর্বদা বিরতি</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">ওয়্যারলেস অডিও সংযুক্ত না থাকলে বিরতি</string>
+  <string name="morphe_media_notification_only_in_background_title">শুধু ব্যাকগ্রাউন্ডে মিডিয়া বিজ্ঞপ্তি</string>
+  <string name="morphe_media_notification_only_in_background_summary">অ্যাপ ছেড়ে যাওয়ার পরেই শুধু মিডিয়া বিজ্ঞপ্তি দেখান, যাতে ভিডিও চলার সময় সংগীত অ্যাপের মিডিয়া নিয়ন্ত্রণ দৃশ্যমান থাকে</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">ভিডিও দেখার সময় Samsung Now Bar বা অন্য সংগীত প্লেয়ারের বিজ্ঞপ্তি চালু রাখুন</string>
   <string name="morphe_remove_background_playback_restrictions_title">পটভূমির প্লেব্যাক সীমাবদ্ধতা সরান</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">স্ক্রিন বন্ধ থাকা অবস্থায়, ফোন লক থাকা অবস্থায়, অথবা অন্য অ্যাপে সুইচ করার পরেও অডিও বাজতে থাকুক</string>
   <string name="morphe_shorts_disable_background_playback_title">ব্যাকগ্রাউন্ড প্লে অক্ষম করুন</string>
@@ -2951,6 +2954,8 @@ OpenRouter.ai ওপেন করতে এখানে ট্যাপ কর�
   <string name="morphe_vot_yandex_failed_source_audio">Yandex-এর জন্য এই ভিডিওর অডিও পাওয়া যায়নি</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex ৪ ঘণ্টার বেশি দীর্ঘ ভিডিও অনুবাদ করে না</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex এই ভিডিও অনুবাদ করতে পারেনি</string>
+  <string name="morphe_vot_yandex_fallback_title">Yandex-এর জন্য বিকল্প ভয়েস</string>
+  <string name="morphe_vot_yandex_fallback_summary">Yandex অনুবাদ প্রস্তুত করার সময় বা ব্যর্থ হলে অন্য একটি ভয়েস ব্যবহার করুন। মূল অডিও শুনতে বন্ধ করুন</string>
   <string name="morphe_vot_yandex_intro_title">Yandex ভয়েস</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex অনুবাদ ও কণ্ঠ উভয়ই দেয়, তাই অনুবাদ প্রদানকারী শুধু Yandex ভয়েস প্রস্তুত না হওয়া পর্যন্ত ব্যবহৃত হয়।
 
@@ -2978,7 +2983,7 @@ OpenRouter.ai ওপেন করতে এখানে ট্যাপ কর�
   <string name="morphe_vot_yandex_track_downloading">অনুবাদ ডাউনলোড করা হচ্ছে: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex অনুবাদ করছে</string>
   <string name="morphe_vot_yandex_uploading">Yandex-এ অডিও পাঠানো হচ্ছে</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex, লাইভ</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, লাইভ ভয়েস</string>
   <string name="morphe_vot_yandex_voice_live_summary">মূল কণ্ঠকে যতটা সম্ভব হুবহু অনুকরণ করে। একটি Yandex অ্যাকাউন্ট প্রয়োজন</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

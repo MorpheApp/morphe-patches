@@ -2316,6 +2316,9 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_auto_pause_on_screen_lock_off">خاموش</string>
   <string name="morphe_auto_pause_on_screen_lock_always">همیشه هنگام قفل مکث شود</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">مکث مگر اینکه صدای بی‌سیم متصل باشد</string>
+  <string name="morphe_media_notification_only_in_background_title">اعلان رسانه فقط در پس‌زمینه</string>
+  <string name="morphe_media_notification_only_in_background_summary">اعلان رسانه را فقط پس از خروج از برنامه نمایش دهید تا کنترل‌های رسانه‌ای یک برنامه موسیقی هنگام پخش ویدیو قابل مشاهده بمانند</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">نوار Now Bar سامسونگ یا اعلان یک پخش‌کننده موسیقی دیگر را هنگام تماشای ویدیو نمایش دهید</string>
   <string name="morphe_remove_background_playback_restrictions_title">حذف محدودیت‌های پخش در پس‌زمینه</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">پخش صدا را در حالت خاموش بودن صفحه، قفل بودن گوشی یا پس از رفتن به برنامه‌ای دیگر حفظ کنید</string>
   <string name="morphe_shorts_disable_background_playback_title">غیرفعال‌کردن پخش در پس‌زمینه</string>
@@ -2950,6 +2953,8 @@ AVC (H.264)
   <string name="morphe_vot_yandex_failed_source_audio">صدای این ویدیو برای Yandex دریافت نشد</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex ویدیوهای طولانی‌تر از ۴ ساعت را ترجمه نمی‌کند</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex نتوانست این ویدیو را ترجمه کند</string>
+  <string name="morphe_vot_yandex_fallback_title">صدای جایگزین برای Yandex</string>
+  <string name="morphe_vot_yandex_fallback_summary">از صدای دیگری استفاده کنید تا زمانی که Yandex ترجمه را آماده می‌کند یا اگر با خطا مواجه شود. برای شنیدن صدای اصلی، این گزینه را خاموش کنید</string>
   <string name="morphe_vot_yandex_intro_title">صداهای Yandex</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex هم ترجمه می‌کند و هم صدا می‌دهد، بنابراین ارائه‌دهنده ترجمه فقط تا آماده شدن صدای Yandex استفاده می‌شود.
 
@@ -2977,7 +2982,7 @@ Yandex پیوند و عنوان هر ویدیویی را که ترجمه می‌
   <string name="morphe_vot_yandex_track_downloading">در حال دانلود ترجمه: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex در حال ترجمه است</string>
   <string name="morphe_vot_yandex_uploading">در حال ارسال صدا به Yandex</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex، زنده</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex، صدای زنده</string>
   <string name="morphe_vot_yandex_voice_live_summary">صدای اصلی را تا حد امکان شبیه‌سازی می‌کند. به حساب Yandex نیاز دارد</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

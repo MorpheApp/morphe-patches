@@ -1315,8 +1315,8 @@ Spotify-ის ანგარიშის ამგვარი გამოყ
   <string name="morphe_music_lyrics_ai_section_apply">სექციების გამოყენება</string>
   <string name="morphe_music_lyrics_ai_section_no_text">ლირიკა სექციების გამოსაჩენად არ მოიპოვება</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
-  <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - სქელი ხაზის ღილაკების გამორთვა</string>
-  <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - აღდგინეთ პლეერის შემდეგი, ტექსტებისა და დაკავშირებული ჩანართები</string>
+  <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - სქელი ხატულების გამორთვა</string>
+  <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - პლეერის „შემდეგი“, „ტექსტი“ და „დაკავშირებული“ ჩანართების აღდგენა</string>
   <!-- Shared YouTube Music strings -->
   <string name="morphe_music_manage">მართვა</string>
   <string name="morphe_music_opacity_title">გაუმჭვირვალობა</string>
@@ -1496,20 +1496,14 @@ Spotify-ის ანგარიშის ამგვარი გამოყ
   <string name="morphe_music_smart_downloads_toast_pinned">დამატებულია „სმარტ ჩამოტვირთვებში“</string>
   <string name="morphe_music_smart_downloads_toast_unpinned">ამოღებულია „სმარტ ჩამოტვირთვებიდან“</string>
   <string name="morphe_music_smart_downloads_dashboard_title">სმარტ ჩამოტვირთვები</string>
-  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s რიგშია</string>
   <string name="morphe_music_smart_downloads_search_hint">მოძებნეთ სათაური ან შემსრულებელი</string>
-  <string name="morphe_music_smart_downloads_sort_prefix">სორტირება: %s</string>
-  <string name="morphe_music_smart_downloads_sort_score">ქულა</string>
   <string name="morphe_music_smart_downloads_sort_plays">გაკვრები</string>
   <string name="morphe_music_smart_downloads_sort_recent">ბოლოდროინდელი</string>
   <string name="morphe_music_smart_downloads_sort_size">ზომა</string>
   <string name="morphe_music_smart_downloads_tab_tracks">სიმღერები</string>
-  <string name="morphe_music_smart_downloads_tab_overview">მიმოხილვა</string>
   <string name="morphe_music_smart_downloads_tab_activity">აქტივობა</string>
-  <string name="morphe_music_smart_downloads_tab_insights">ინსაითები</string>
   <string name="morphe_music_smart_downloads_btn_backup">სარეზერვო ასლი</string>
   <string name="morphe_music_smart_downloads_btn_restore">აღდგენა</string>
-  <string name="morphe_music_smart_downloads_btn_close">დახურვა</string>
   <string name="morphe_music_smart_downloads_backup_saved">სარეზერვო ასლი შეინახა %s-ში</string>
   <string name="morphe_music_smart_downloads_backup_failed">სარეზერვო ასლის შენახვა ვერ მოხერხდა</string>
   <string name="morphe_music_smart_downloads_restore_ok">%1$s სიმღერა აღდგენილია, %2$s რიგშია</string>
@@ -1532,28 +1526,7 @@ Spotify-ის ანგარიშის ამგვარი გამოყ
   <string name="morphe_music_smart_downloads_tag_pinned">დამაგრებული</string>
   <string name="morphe_music_smart_downloads_tag_protected">დაცული</string>
   <string name="morphe_music_smart_downloads_tag_liked">მოწონებული</string>
-  <string name="morphe_music_smart_downloads_overview_text">"სიმღერები
-- ჩამოტვირთული: %1$s / %2$s
-- ჩამოტვირთვა 진행დება: %3$s
-- დაფიქსირებული: %4$s
-- დაცული: %5$s
-- მოწონებული: %6$s
-- რიგში ჩადებული: %7$s
-- შეცდომა: %8$s
-
-მეხსიერება
-- გამოყენებული (სავარაუდოდ): %9$s MB
-- მაქსიმალური: %10$s MB (%11$s)
-- დარჩენილი: %12$s MB
-- თავისუფალი მოწყობილობაზე: %13$s MB
-- გასუფთავება: %14$s
-- სიმღერები გასასუფთავებლად: %15$s"</string>
   <string name="morphe_music_smart_downloads_activity_empty">აქტივობა ჯერ არ არის</string>
-  <string name="morphe_music_smart_downloads_insights_top">ყველაზე ხშირად დაკრული</string>
-  <string name="morphe_music_smart_downloads_insights_approaching">თითქმის საკმარისად დაკრული</string>
-  <string name="morphe_music_smart_downloads_insights_none">არცერთი</string>
-  <string name="morphe_music_smart_downloads_insights_queue">რიგი</string>
-  <string name="morphe_music_smart_downloads_insights_queue_empty">რიგი ცარიელია</string>
   <string name="morphe_music_smart_downloads_clear_title">გასუფთავება</string>
   <string name="morphe_music_smart_downloads_clear_opt_preview">აჩვენე სასურვი სულების სია გასასუფთავებლად</string>
   <string name="morphe_music_smart_downloads_clear_opt_select">სიმღერების წაშლა</string>
@@ -1574,6 +1547,79 @@ Spotify-ის ანგარიშის ამგვარი გამოყ
   <string name="morphe_music_smart_downloads_confirm_clear_msg">pinned და დაცული სიმღერები შენარჩუნებულია</string>
   <string name="morphe_music_smart_downloads_clear_btn">წაშლა</string>
   <string name="morphe_music_smart_downloads_cleared_toast">სიმღერები წაშლილია</string>
+  <string name="morphe_music_smart_downloads_recommendations_title">სიმღერების რეკომენდაციები</string>
+  <string name="morphe_music_smart_downloads_recommendations_summary">ხშირად მოსმენილი სიმღერების მსგავსი სიმღერების შემოთავაზება</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_title">ჭკვიანი ჩამოტვირთვების ღილაკის ჩვენება</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_summary">ზედა პანელში ჩანს ღილაკი, რომელიც ხსნის ჭკვიან ჩამოტვირთვებს</string>
+  <string name="morphe_music_smart_downloads_back">უკან</string>
+  <string name="morphe_music_smart_downloads_more">დამატებითი პარამეტრები</string>
+  <string name="morphe_music_smart_downloads_see_all">ყველას ნახვა</string>
+  <string name="morphe_music_smart_downloads_refresh">განახლება</string>
+  <string name="morphe_music_smart_downloads_settings">პარამეტრები</string>
+  <string name="morphe_music_smart_downloads_recent">ბოლო აქტივობა</string>
+  <string name="morphe_music_smart_downloads_sync">სინქრონიზაცია YouTube Music-ის ჩამოტვირთვებთან</string>
+  <string name="morphe_music_smart_downloads_toast_synced">ჩამოტვირთვები სინქრონიზებულია</string>
+  <string name="morphe_music_smart_downloads_action_play">დაკვრა</string>
+  <string name="morphe_music_smart_downloads_turn_on_title">ჩავრთოთ ჭკვიანი ჩამოტვირთვები?</string>
+  <string name="morphe_music_smart_downloads_turn_on_message">ჭკვიანი ჩამოტვირთვები გამორთულია. სიმღერები მხოლოდ მაშინ ჩამოიტვირთება, როცა ის ჩართულია</string>
+  <string name="morphe_music_smart_downloads_turn_on">ჩართვა და ჩამოტვირთვა</string>
+  <string name="morphe_music_smart_downloads_toast_turned_on">ჭკვიანი ჩამოტვირთვები ჩართულია</string>
+  <string name="morphe_music_smart_downloads_toast_turned_off">ჭკვიანი ჩამოტვირთვები გამორთულია</string>
+  <string name="morphe_music_smart_downloads_toast_queued_songs">%s სიმღერა დაემატა რიგში</string>
+  <!-- Recommendations -->
+  <string name="morphe_music_smart_downloads_recommendations_header">რეკომენდაციები</string>
+  <string name="morphe_music_smart_downloads_recommendations_loading">სიმღერების ძებნა…</string>
+  <string name="morphe_music_smart_downloads_recommendations_empty">მოუსმინეთ რამდენიმე სიმღერას რეკომენდაციების მისაღებად</string>
+  <string name="morphe_music_smart_downloads_recommendations_refresh">რეკომენდაციების განახლება</string>
+  <string name="morphe_music_smart_downloads_recommendations_reset">რეკომენდაციების გადატვირთვა</string>
+  <string name="morphe_music_smart_downloads_toast_recommendations_reset">რეკომენდაციები გადატვირთულია</string>
+  <string name="morphe_music_smart_downloads_recommendation_match">%s%% დამთხვევა</string>
+  <string name="morphe_music_smart_downloads_recommendation_similar">ჰგავს %s-ს</string>
+  <string name="morphe_music_smart_downloads_recommendation_played">თქვენი ბოლო მოსმენებიდან</string>
+  <string name="morphe_music_smart_downloads_activity_recommended">თქვენთვის რეკომენდებული</string>
+  <string name="morphe_music_smart_downloads_action_download">ჩამოტვირთვა</string>
+  <string name="morphe_music_smart_downloads_action_not_interested">არ მაინტერესებს</string>
+  <string name="morphe_music_smart_downloads_action_less_like_this">ამის მსგავსის ნაკლებად ჩვენება</string>
+  <string name="morphe_music_smart_downloads_toast_hidden">რეკომენდაცია დამალულია</string>
+  <string name="morphe_music_smart_downloads_toast_less_like_this">ამის მსგავსი სიმღერები ნაკლებად გაირჩევა რეკომენდაციებში</string>
+  <!-- Library -->
+  <string name="morphe_music_smart_downloads_library">ჩამოტვირთული სიმღერები</string>
+  <string name="morphe_music_smart_downloads_library_count">%1$s/%2$s სიმღერა</string>
+  <string name="morphe_music_smart_downloads_library_empty">სიმღერები ვერ მოიძებნა</string>
+  <string name="morphe_music_smart_downloads_sort_title">სათაური</string>
+  <string name="morphe_music_smart_downloads_sort_artist">შემსრულებელი</string>
+  <!-- Storage -->
+  <string name="morphe_music_smart_downloads_storage_limit">%s-დან, რომელიც შეიძლება გამოიყენოს ჭკვიანმა ჩამოტვირთვებმა</string>
+  <string name="morphe_music_smart_downloads_storage_used">გამოყენებულია ამ მოწყობილობაზე</string>
+  <string name="morphe_music_smart_downloads_storage_free">თავისუფალია ამ მოწყობილობაზე</string>
+  <string name="morphe_music_smart_downloads_storage_total">სულ ამ მოწყობილობაზე</string>
+  <string name="morphe_music_smart_downloads_storage_songs">სიმღერები ზომის მიხედვით</string>
+  <!-- Pinned songs -->
+  <string name="morphe_music_smart_downloads_pinned">ჩამაგრებული სიმღერები</string>
+  <string name="morphe_music_smart_downloads_pinned_summary">ჩამაგრებული სიმღერები არასდროს იშლება</string>
+  <string name="morphe_music_smart_downloads_pinned_empty">ჯერ არცერთი სიმღერა არ არის ჩამაგრებული</string>
+  <string name="morphe_music_smart_downloads_pin_songs">სიმღერების ჩამაგრება</string>
+  <!-- Queue -->
+  <string name="morphe_music_smart_downloads_queue">რიგი</string>
+  <string name="morphe_music_smart_downloads_queue_empty">რიგი ცარიელია</string>
+  <string name="morphe_music_smart_downloads_queue_none_downloading">არცერთი სიმღერა არ ჩამოიტვირთება</string>
+  <string name="morphe_music_smart_downloads_queue_waiting">მოლოდინი</string>
+  <string name="morphe_music_smart_downloads_queue_turned_off">ჭკვიანი ჩამოტვირთვები გამორთულია</string>
+  <string name="morphe_music_smart_downloads_queue_wifi">ველოდებით Wi-Fi-ს</string>
+  <string name="morphe_music_smart_downloads_queue_battery">შეჩერებულია, ბატარეა დაბალია</string>
+  <string name="morphe_music_smart_downloads_queue_storage">შეჩერებულია, თავისუფალი მეხსიერება არასაკმარისია</string>
+  <string name="morphe_music_smart_downloads_queue_remove">რიგიდან ამოშლა</string>
+  <string name="morphe_music_smart_downloads_toast_dequeued">რიგიდან ამოშლილია</string>
+  <string name="morphe_music_smart_downloads_action_cancel">ჩამოტვირთვის გაუქმება</string>
+  <string name="morphe_music_smart_downloads_toast_canceled">ჩამოტვირთვა გაუქმებულია</string>
+  <string name="morphe_music_smart_downloads_cancel_unavailable">ჩამოტვირთვა აღარ შეიძლება გაუქმდეს</string>
+  <string name="morphe_music_smart_downloads_reason_canceled">თქვენ გააუქმეთ</string>
+  <string name="morphe_music_smart_downloads_not_downloaded">არ არის ჩამოტვირთული</string>
+  <string name="morphe_music_smart_downloads_enough_plays">საკმარისად მოისმინეთ ჩამოსატვირთად</string>
+  <string name="morphe_music_smart_downloads_missing_plays">საჭიროა მეტი მოსმენა: %s</string>
+  <string name="morphe_music_smart_downloads_only_opened">მხოლოდ გახსნილი, დღის შემდეგ დავიწყებული</string>
+  <string name="morphe_music_smart_downloads_clear_opened">არმოსმენილის გასუფთავება</string>
+  <string name="morphe_music_smart_downloads_toast_opened_cleared">%s არმოსმენილი სიმღერა გასუფთავდა</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">მაგ. დამალეთ განახლების ღილაკი, აჩვენეთ ტექსტები, გამოტოვეთ სპონსორირებული სეგმენტები</string>
   <string name="morphe_settings_assistant_offtopic_note">მე მხოლოდ YouTube Music-ის აპლიკაციის მორგებისა და მოდების პარამეტრებს ვპოულობ. სცადეთ რამე, როგორიცაა \"განახლების ღილაკის დამალვა\" ან \"ტექსტების ჩვენება\"</string>

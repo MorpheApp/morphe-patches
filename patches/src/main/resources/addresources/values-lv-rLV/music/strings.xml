@@ -1316,7 +1316,7 @@ Dziesmu teksti nāk no trešo pušu pakalpojumiem, kas nav saistīti ar Morphe, 
   <string name="morphe_music_lyrics_ai_section_no_text">Nav teksta, kuram noteikt sadaļas</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - Atslēgt treknās ikonas</string>
-  <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - Atjaunot atskaņotāja cilnes Tālāk, Dziesmu teksti un Saistītie</string>
+  <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - Atjaunot atskaņotāja cilnes Up next, Lyrics un Related</string>
   <!-- Shared YouTube Music strings -->
   <string name="morphe_music_manage">Pārvaldīt</string>
   <string name="morphe_music_opacity_title">Caurspīdīgums</string>
@@ -1496,20 +1496,14 @@ Dziesmu teksti nāk no trešo pušu pakalpojumiem, kas nav saistīti ar Morphe, 
   <string name="morphe_music_smart_downloads_toast_pinned">Fiksēts viedrās lejupielādēs</string>
   <string name="morphe_music_smart_downloads_toast_unpinned">Atfiksēts no viedrās lejupielādes</string>
   <string name="morphe_music_smart_downloads_dashboard_title">Viedrās lejupielādes</string>
-  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s rindā</string>
   <string name="morphe_music_smart_downloads_search_hint">Meklēt nosaukumu vai artistu</string>
-  <string name="morphe_music_smart_downloads_sort_prefix">Kārtot: %s</string>
-  <string name="morphe_music_smart_downloads_sort_score">Skors</string>
   <string name="morphe_music_smart_downloads_sort_plays">Atskaņojumi</string>
   <string name="morphe_music_smart_downloads_sort_recent">Jaunākie</string>
   <string name="morphe_music_smart_downloads_sort_size">Izmērs</string>
   <string name="morphe_music_smart_downloads_tab_tracks">Dziesmas</string>
-  <string name="morphe_music_smart_downloads_tab_overview">Kopsavilkums</string>
   <string name="morphe_music_smart_downloads_tab_activity">Darbība</string>
-  <string name="morphe_music_smart_downloads_tab_insights">Skaidrojumi</string>
   <string name="morphe_music_smart_downloads_btn_backup">Sagatavot kopiju</string>
   <string name="morphe_music_smart_downloads_btn_restore">Atjaunot</string>
-  <string name="morphe_music_smart_downloads_btn_close">Aizvērt</string>
   <string name="morphe_music_smart_downloads_backup_saved">Kopija saglabāta %s</string>
   <string name="morphe_music_smart_downloads_backup_failed">Neizdevās saglabāt kopiju</string>
   <string name="morphe_music_smart_downloads_restore_ok">Atjaunotas %1$s dziesmas, %2$s rindā</string>
@@ -1532,28 +1526,7 @@ Dziesmu teksti nāk no trešo pušu pakalpojumiem, kas nav saistīti ar Morphe, 
   <string name="morphe_music_smart_downloads_tag_pinned">Fiksēts</string>
   <string name="morphe_music_smart_downloads_tag_protected">Pasargāts</string>
   <string name="morphe_music_smart_downloads_tag_liked">Patīk</string>
-  <string name="morphe_music_smart_downloads_overview_text">"Dziesmas
-- Lejupielādētas: %1$s / %2$s
-- Lejupielādē: %3$s
-- Fiksētas: %4$s
-- Pasargātas: %5$s
-- Patīk: %6$s
-- Rindā: %7$s
-- Neizdevās: %8$s
-
-Krātuve
-- Izmantota (aptuveni): %9$s MB
-- Maksimālā: %10$s MB (%11$s)
-- Palikušais: %12$s MB
-- Brīvā ierīcē: %13$s MB
-- Tīrīšana: %14$s
-- Dziesmas, kas jānotīra: %15$s"</string>
   <string name="morphe_music_smart_downloads_activity_empty">Darbības vēl nav</string>
-  <string name="morphe_music_smart_downloads_insights_top">Visbiežāk atskaņotās</string>
-  <string name="morphe_music_smart_downloads_insights_approaching">Gandrīz pietiek atskaņota</string>
-  <string name="morphe_music_smart_downloads_insights_none">Nav</string>
-  <string name="morphe_music_smart_downloads_insights_queue">Rinda</string>
-  <string name="morphe_music_smart_downloads_insights_queue_empty">Rinda ir tukša</string>
   <string name="morphe_music_smart_downloads_clear_title">Tīrīšana</string>
   <string name="morphe_music_smart_downloads_clear_opt_preview">Rādīt dziesmas, kas jānotīra</string>
   <string name="morphe_music_smart_downloads_clear_opt_select">Noņemt dziesmas</string>
@@ -1574,6 +1547,79 @@ Krātuve
   <string name="morphe_music_smart_downloads_confirm_clear_msg">Fiksētas un aizsargātas dziesmas tiek saglabātas</string>
   <string name="morphe_music_smart_downloads_clear_btn">Noņemt</string>
   <string name="morphe_music_smart_downloads_cleared_toast">Dziesmas noņemtas</string>
+  <string name="morphe_music_smart_downloads_recommendations_title">Dziesmu ieteikumi</string>
+  <string name="morphe_music_smart_downloads_recommendations_summary">Ieteikt dziesmas, kas līdzīgas dziesmām, ko bieži atskaņo</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_title">Rādīt Viedo lejupielāžu pogu</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_summary">Poga, kas atver Viedās lejupielādes, ir redzama augšējā joslā</string>
+  <string name="morphe_music_smart_downloads_back">Atpakaļ</string>
+  <string name="morphe_music_smart_downloads_more">Papildu opcijas</string>
+  <string name="morphe_music_smart_downloads_see_all">Skatīt visus</string>
+  <string name="morphe_music_smart_downloads_refresh">Atsvaidzināt</string>
+  <string name="morphe_music_smart_downloads_settings">Iestatījumi</string>
+  <string name="morphe_music_smart_downloads_recent">Nesenās aktivitātes</string>
+  <string name="morphe_music_smart_downloads_sync">Sinhronizēt ar YouTube Music lejupielādēm</string>
+  <string name="morphe_music_smart_downloads_toast_synced">Lejupielādes sinhronizētas</string>
+  <string name="morphe_music_smart_downloads_action_play">Atskaņot</string>
+  <string name="morphe_music_smart_downloads_turn_on_title">Ieslēgt Viedās lejupielādes?</string>
+  <string name="morphe_music_smart_downloads_turn_on_message">Viedās lejupielādes ir izslēgtas. Dziesmas tiek lejupielādētas tikai tad, kad tās ir ieslēgtas</string>
+  <string name="morphe_music_smart_downloads_turn_on">Ieslēgt un lejupielādēt</string>
+  <string name="morphe_music_smart_downloads_toast_turned_on">Viedās lejupielādes ir ieslēgtas</string>
+  <string name="morphe_music_smart_downloads_toast_turned_off">Viedās lejupielādes ir izslēgtas</string>
+  <string name="morphe_music_smart_downloads_toast_queued_songs">%s dziesmas pievienotas rindai</string>
+  <!-- Recommendations -->
+  <string name="morphe_music_smart_downloads_recommendations_header">Ieteikumi</string>
+  <string name="morphe_music_smart_downloads_recommendations_loading">Meklē dziesmas…</string>
+  <string name="morphe_music_smart_downloads_recommendations_empty">Atskaņo dažas dziesmas, lai saņemtu ieteikumus</string>
+  <string name="morphe_music_smart_downloads_recommendations_refresh">Atsvaidzināt ieteikumus</string>
+  <string name="morphe_music_smart_downloads_recommendations_reset">Atiestatīt ieteikumus</string>
+  <string name="morphe_music_smart_downloads_toast_recommendations_reset">Ieteikumi atiestatīti</string>
+  <string name="morphe_music_smart_downloads_recommendation_match">%s%% atbilstība</string>
+  <string name="morphe_music_smart_downloads_recommendation_similar">Līdzīgs: %s</string>
+  <string name="morphe_music_smart_downloads_recommendation_played">No jūsu nesenajiem atskaņojumiem</string>
+  <string name="morphe_music_smart_downloads_activity_recommended">Ieteikts jums</string>
+  <string name="morphe_music_smart_downloads_action_download">Lejupielādēt</string>
+  <string name="morphe_music_smart_downloads_action_not_interested">Nav interesanti</string>
+  <string name="morphe_music_smart_downloads_action_less_like_this">Rādīt mazāk šādu</string>
+  <string name="morphe_music_smart_downloads_toast_hidden">Ieteikums paslēpts</string>
+  <string name="morphe_music_smart_downloads_toast_less_like_this">Šādu dziesmu ieteiks mazāk</string>
+  <!-- Library -->
+  <string name="morphe_music_smart_downloads_library">Lejupielādētās dziesmas</string>
+  <string name="morphe_music_smart_downloads_library_count">%1$s/%2$s dziesmas</string>
+  <string name="morphe_music_smart_downloads_library_empty">Dziesmas nav atrastas</string>
+  <string name="morphe_music_smart_downloads_sort_title">Nosaukums</string>
+  <string name="morphe_music_smart_downloads_sort_artist">Izpildītājs</string>
+  <!-- Storage -->
+  <string name="morphe_music_smart_downloads_storage_limit">No %s, ko Viedās lejupielādes var izmantot</string>
+  <string name="morphe_music_smart_downloads_storage_used">Izmantots šajā ierīcē</string>
+  <string name="morphe_music_smart_downloads_storage_free">Brīvs šajā ierīcē</string>
+  <string name="morphe_music_smart_downloads_storage_total">Kopā šajā ierīcē</string>
+  <string name="morphe_music_smart_downloads_storage_songs">Dziesmas pēc izmēra</string>
+  <!-- Pinned songs -->
+  <string name="morphe_music_smart_downloads_pinned">Piespraustās dziesmas</string>
+  <string name="morphe_music_smart_downloads_pinned_summary">Piespraustās dziesmas nekad netiek notīrītas</string>
+  <string name="morphe_music_smart_downloads_pinned_empty">Piespraustu dziesmu vēl nav</string>
+  <string name="morphe_music_smart_downloads_pin_songs">Piespraust dziesmas</string>
+  <!-- Queue -->
+  <string name="morphe_music_smart_downloads_queue">Rinda</string>
+  <string name="morphe_music_smart_downloads_queue_empty">Rinda ir tukša</string>
+  <string name="morphe_music_smart_downloads_queue_none_downloading">Neviena dziesma netiek lejupielādēta</string>
+  <string name="morphe_music_smart_downloads_queue_waiting">Gaida</string>
+  <string name="morphe_music_smart_downloads_queue_turned_off">Viedās lejupielādes ir izslēgtas</string>
+  <string name="morphe_music_smart_downloads_queue_wifi">Gaida Wi-Fi</string>
+  <string name="morphe_music_smart_downloads_queue_battery">Apturēts, zems akumulatora uzlādes līmenis</string>
+  <string name="morphe_music_smart_downloads_queue_storage">Apturēts, nepietiek brīvas krātuves</string>
+  <string name="morphe_music_smart_downloads_queue_remove">Noņemt no rindas</string>
+  <string name="morphe_music_smart_downloads_toast_dequeued">Noņemts no rindas</string>
+  <string name="morphe_music_smart_downloads_action_cancel">Atcelt lejupielādi</string>
+  <string name="morphe_music_smart_downloads_toast_canceled">Lejupielāde atcelta</string>
+  <string name="morphe_music_smart_downloads_cancel_unavailable">Lejupielādi vairs nevar atcelt</string>
+  <string name="morphe_music_smart_downloads_reason_canceled">Atcēlāt jūs</string>
+  <string name="morphe_music_smart_downloads_not_downloaded">Nav lejupielādēts</string>
+  <string name="morphe_music_smart_downloads_enough_plays">Pietiekami atskaņots lejupielādei</string>
+  <string name="morphe_music_smart_downloads_missing_plays">Nepieciešami vairāk atskaņojumi: %s</string>
+  <string name="morphe_music_smart_downloads_only_opened">Tikai atvērta, pēc šodienas aizmirsta</string>
+  <string name="morphe_music_smart_downloads_clear_opened">Notīrīt neatskaņotās</string>
+  <string name="morphe_music_smart_downloads_toast_opened_cleared">%s neatskaņotas dziesmas notīrītas</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">piem. slēpt iespējas pogu, rādīt dziesmu vārdus, izlaikt sponsorētos segmentus</string>
   <string name="morphe_settings_assistant_offtopic_note">Es atrodu tikai iestatījumus YouTube Music lietotnes pielagošanai un moduļēšanai. Pamēģiniet kaut ko tādu kā \"slēpt atjaunināšanas pogu\" vai \"rādīt vārdus\"</string>

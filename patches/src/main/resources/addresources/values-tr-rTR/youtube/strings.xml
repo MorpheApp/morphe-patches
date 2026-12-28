@@ -2317,6 +2317,9 @@ Liste GitHub'dan indirilir ve videolar cihazınızda filtrelenir"</string>
   <string name="morphe_auto_pause_on_screen_lock_off">Kapalı</string>
   <string name="morphe_auto_pause_on_screen_lock_always">Kilitliyken her zaman duraklat</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">Kablosuz ses bağlı değilse duraklat</string>
+  <string name="morphe_media_notification_only_in_background_title">Medya bildirimi yalnızca arka planda</string>
+  <string name="morphe_media_notification_only_in_background_summary">Medya bildirimini yalnızca uygulamadan çıktıktan sonra gösterin, böylece bir video oynatılırken müzik uygulamasının medya denetimleri görünür kalır</string>
+  <string name="morphe_media_notification_only_in_background_ai_hint">Video izlerken Samsung Now Bar\'ı veya başka bir müzik oynatıcının bildirimini açık tutun</string>
   <string name="morphe_remove_background_playback_restrictions_title">Arka planda oynatma kısıtlamalarını kaldır</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Ekran kapalıyken, telefon kilitliyken veya başka bir uygulamaya geçtikten sonra sesin çalmaya devam etmesini sağlayın</string>
   <string name="morphe_shorts_disable_background_playback_title">Arka planda oynatmayı devre dışı bırak</string>
@@ -2944,6 +2947,8 @@ OpenRouter.ai'yi açmak için buraya dokunun"</string>
   <string name="morphe_vot_yandex_failed_source_audio">Bu videonun sesi Yandex için alınamadı</string>
   <string name="morphe_vot_yandex_failed_too_long">Yandex, 4 saatten uzun videoları çevirmez</string>
   <string name="morphe_vot_yandex_failed_translation">Yandex bu videoyu çeviremedi</string>
+  <string name="morphe_vot_yandex_fallback_title">Yandex için yedek ses</string>
+  <string name="morphe_vot_yandex_fallback_summary">Yandex çeviriyi hazırlarken veya çeviri başarısız olduğunda başka bir ses kullanın. Orijinal sesi duymak için kapatın</string>
   <string name="morphe_vot_yandex_intro_title">Yandex sesleri</string>
   <string name="morphe_vot_yandex_intro_message">"Yandex hem çevirir hem seslendirir, bu nedenle çeviri sağlayıcısı yalnızca Yandex sesi hazır olana kadar kullanılır.
 
@@ -2971,7 +2976,7 @@ Jetonu asla paylaşmayın, çünkü bu jeton Yandex hesabınıza erişim sağlar
   <string name="morphe_vot_yandex_track_downloading">Çeviri indiriliyor: %s%%</string>
   <string name="morphe_vot_yandex_translating">Yandex çeviriyor</string>
   <string name="morphe_vot_yandex_uploading">Ses Yandex\'e gönderiliyor</string>
-  <string name="morphe_vot_yandex_voice_live">Yandex, canlı</string>
+  <string name="morphe_vot_yandex_voice_live">Yandex, canlı ses</string>
   <string name="morphe_vot_yandex_voice_live_summary">Özgün sesi mümkün olduğunca yakından klonlar. Yandex hesabı gerektirir</string>
   <string name="morphe_vot_yandex_voice_regular">Yandex</string>
   <!-- Shared YouTube strings -->

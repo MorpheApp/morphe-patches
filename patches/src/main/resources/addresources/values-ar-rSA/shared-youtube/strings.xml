@@ -389,11 +389,13 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_app_version_title">إصدار تطبيق وهمي</string>
   <string name="morphe_spoof_app_version_ai_hint">إعادة مظهر وتخطيط أقدم للتطبيق</string>
   <string name="morphe_spoof_app_version_summary">يجعل الخادم يعتقد أنك تستخدم إصدارًا أقدم من التطبيق لاستعادة ميزات الواجهة القديمة</string>
-  <string name="morphe_spoof_app_version_user_dialog_message">"سيتم تغيير إصدار التطبيق إلى إصدار أقدم.
+  <string name="morphe_spoof_app_version_user_dialog_message">"سيتم تزييف إصدار التطبيق ليظهر بإصدار أقدم.
 
-سيؤدي هذا إلى تغيير مظهر وميزات التطبيق، ولكن قد تحدث تأثيرات جانبية غير معروفة.
+سيؤدي ذلك إلى تغيير مظهر التطبيق وميزاته، لكن قد تواجه أخطاء وأعطالًا أخرى في التطبيق.
 
-إذا تم تعطيله لاحقًا، فمن المستحسن مسح بيانات التطبيق لمنع حدوث أخطاء في واجهة المستخدم"</string>
+بدلًا من استخدام هذه الميزة، يُنصح بشدة باستخدام وضع الخبير في Morphe Manager وتعديل إصدار أقدم مدعوم من هذا التطبيق.
+
+إذا تم إيقاف هذه الميزة لاحقاً، يُنصح بمسح بيانات التطبيق لمنع أخطاء الواجهة"</string>
   <string name="morphe_spoof_app_version_target_title">الهدف من تغيير إصدار التطبيق</string>
   <!-- misc.framerate.baseAppRefreshRatePatch -->
   <string name="morphe_app_refresh_rate_title">معدل تحديث التطبيق</string>

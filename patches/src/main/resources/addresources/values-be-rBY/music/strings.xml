@@ -1315,7 +1315,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_ai_section_apply">Прымянаць часткі</string>
   <string name="morphe_music_lyrics_ai_section_no_text">Няма тэкстаў для вызначэння частак</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
-  <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - Адключаць тлустыя іконкі</string>
+  <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - Адключыць тлустыя значкі</string>
   <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - Аднавіць укладкі «Далей», «Тэксты песень» і «Падобнае»</string>
   <!-- Shared YouTube Music strings -->
   <string name="morphe_music_manage">Кіраваць</string>
@@ -1496,20 +1496,14 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_downloads_toast_pinned">Закрэплена ў разумных загрузках</string>
   <string name="morphe_music_smart_downloads_toast_unpinned">Адзакрэплена ад разумных загрузкак</string>
   <string name="morphe_music_smart_downloads_dashboard_title">Разумныя загрузкі</string>
-  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s у чарзе</string>
   <string name="morphe_music_smart_downloads_search_hint">Пошук па назве або выканаўцы</string>
-  <string name="morphe_music_smart_downloads_sort_prefix">Сартаванне: %s</string>
-  <string name="morphe_music_smart_downloads_sort_score">Рэйтынг</string>
   <string name="morphe_music_smart_downloads_sort_plays">Прайграванні</string>
   <string name="morphe_music_smart_downloads_sort_recent">Нядаўняе</string>
   <string name="morphe_music_smart_downloads_sort_size">Памер</string>
   <string name="morphe_music_smart_downloads_tab_tracks">Песні</string>
-  <string name="morphe_music_smart_downloads_tab_overview">Агляд</string>
   <string name="morphe_music_smart_downloads_tab_activity">Актыўнасць</string>
-  <string name="morphe_music_smart_downloads_tab_insights">Аналітыка</string>
   <string name="morphe_music_smart_downloads_btn_backup">Рэзервовае капіраванне</string>
   <string name="morphe_music_smart_downloads_btn_restore">Аднаўленне</string>
-  <string name="morphe_music_smart_downloads_btn_close">Закрыць</string>
   <string name="morphe_music_smart_downloads_backup_saved">Рэзервовая копія захавана ў %s</string>
   <string name="morphe_music_smart_downloads_backup_failed">Не ўдалося захаваць рэзервовую копію</string>
   <string name="morphe_music_smart_downloads_restore_ok">%1$s песень аднаўлена, %2$s у чарзе</string>
@@ -1532,28 +1526,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_downloads_tag_pinned">Закрэпленая</string>
   <string name="morphe_music_smart_downloads_tag_protected">Захаваная</string>
   <string name="morphe_music_smart_downloads_tag_liked">Пастаўлена лайк</string>
-  <string name="morphe_music_smart_downloads_overview_text">"Песні
-- Загружаныя: %1$s / %2$s
-- Загружаюцца: %3$s
-- Закрэпленыя: %4$s
-- Захаваныя: %5$s
-- Падбаныя: %6$s
-- У чарзе: %7$s
-- Памылкі: %8$s
-
-Сховішча
-- Выкарыстана (прыкладна): %9$s МБ
-- Максімальнае: %10$s МБ (%11$s)
-- Засталося: %12$s МБ
-- Вольна на прыладзе: %13$s МБ
-- Ачыстка: %14$s
-- Песні для ачысткі: %15$s"</string>
   <string name="morphe_music_smart_downloads_activity_empty">Пакуль няма актыўнасці</string>
-  <string name="morphe_music_smart_downloads_insights_top">Найбольш праслуханыя</string>
-  <string name="morphe_music_smart_downloads_insights_approaching">Засталося праслухаць нямнога</string>
-  <string name="morphe_music_smart_downloads_insights_none">Няма</string>
-  <string name="morphe_music_smart_downloads_insights_queue">Чарга</string>
-  <string name="morphe_music_smart_downloads_insights_queue_empty">Чэрга пустая</string>
   <string name="morphe_music_smart_downloads_clear_title">Ачысціць</string>
   <string name="morphe_music_smart_downloads_clear_opt_preview">Паказаць песні для ачысткі</string>
   <string name="morphe_music_smart_downloads_clear_opt_select">Выдаліць песні</string>
@@ -1574,6 +1547,79 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_downloads_confirm_clear_msg">Закрэпленыя і абароненыя песні застаюцца</string>
   <string name="morphe_music_smart_downloads_clear_btn">Выдаліць</string>
   <string name="morphe_music_smart_downloads_cleared_toast">Песні выдалены</string>
+  <string name="morphe_music_smart_downloads_recommendations_title">Рэкамендацыі песень</string>
+  <string name="morphe_music_smart_downloads_recommendations_summary">Прапаноўваць песні, падобныя да тых, што вы часта слухаеце</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_title">Паказваць кнопку «Разумныя загрузкі»</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_summary">Кнопка для адкрыцця «Разумных загрузак» паказваецца на верхняй панэлі</string>
+  <string name="morphe_music_smart_downloads_back">Назад</string>
+  <string name="morphe_music_smart_downloads_more">Больш параметраў</string>
+  <string name="morphe_music_smart_downloads_see_all">Убачыць усе</string>
+  <string name="morphe_music_smart_downloads_refresh">Абнавіць</string>
+  <string name="morphe_music_smart_downloads_settings">Налады</string>
+  <string name="morphe_music_smart_downloads_recent">Нядаўняя актыўнасць</string>
+  <string name="morphe_music_smart_downloads_sync">Сінхранізаваць з загрузкамі YouTube Music</string>
+  <string name="morphe_music_smart_downloads_toast_synced">Загрузкі сінхранізаваны</string>
+  <string name="morphe_music_smart_downloads_action_play">Прайграць</string>
+  <string name="morphe_music_smart_downloads_turn_on_title">Уключыць «Разумныя загрузкі»?</string>
+  <string name="morphe_music_smart_downloads_turn_on_message">«Разумныя загрузкі» выключаны. Песні загружаюцца толькі пры ўключэнні</string>
+  <string name="morphe_music_smart_downloads_turn_on">Уключыць і загрузіць</string>
+  <string name="morphe_music_smart_downloads_toast_turned_on">«Разумныя загрузкі» ўключаны</string>
+  <string name="morphe_music_smart_downloads_toast_turned_off">«Разумныя загрузкі» выключаны</string>
+  <string name="morphe_music_smart_downloads_toast_queued_songs">Песні дададзены ў чаргу: %s</string>
+  <!-- Recommendations -->
+  <string name="morphe_music_smart_downloads_recommendations_header">Рэкамендацыі</string>
+  <string name="morphe_music_smart_downloads_recommendations_loading">Пошук песень…</string>
+  <string name="morphe_music_smart_downloads_recommendations_empty">Пагуляйце некалькі песень, каб атрымаць рэкамендацыі</string>
+  <string name="morphe_music_smart_downloads_recommendations_refresh">Абнавіць рэкамендацыі</string>
+  <string name="morphe_music_smart_downloads_recommendations_reset">Скінуць рэкамендацыі</string>
+  <string name="morphe_music_smart_downloads_toast_recommendations_reset">Рэкамендацыі скінутыя</string>
+  <string name="morphe_music_smart_downloads_recommendation_match">Супадзенне %s%%</string>
+  <string name="morphe_music_smart_downloads_recommendation_similar">Падобна да %s</string>
+  <string name="morphe_music_smart_downloads_recommendation_played">З вашых нядаўніх праслухоўванняў</string>
+  <string name="morphe_music_smart_downloads_activity_recommended">Рэкамендавана для вас</string>
+  <string name="morphe_music_smart_downloads_action_download">Загрузіць</string>
+  <string name="morphe_music_smart_downloads_action_not_interested">Не цікавіць</string>
+  <string name="morphe_music_smart_downloads_action_less_like_this">Паказваць менш такога</string>
+  <string name="morphe_music_smart_downloads_toast_hidden">Рэкамендацыя схавана</string>
+  <string name="morphe_music_smart_downloads_toast_less_like_this">Падобных песень будзе рэкамендавацца менш</string>
+  <!-- Library -->
+  <string name="morphe_music_smart_downloads_library">Загружаныя песні</string>
+  <string name="morphe_music_smart_downloads_library_count">%1$s/%2$s песень</string>
+  <string name="morphe_music_smart_downloads_library_empty">Песні не знойдзены</string>
+  <string name="morphe_music_smart_downloads_sort_title">Назва</string>
+  <string name="morphe_music_smart_downloads_sort_artist">Выканаўца</string>
+  <!-- Storage -->
+  <string name="morphe_music_smart_downloads_storage_limit">З %s, даступных для «Разумных загрузак»</string>
+  <string name="morphe_music_smart_downloads_storage_used">Выкарыстана на гэтай прыладзе</string>
+  <string name="morphe_music_smart_downloads_storage_free">Вольна на гэтай прыладзе</string>
+  <string name="morphe_music_smart_downloads_storage_total">Усяго на гэтай прыладзе</string>
+  <string name="morphe_music_smart_downloads_storage_songs">Песні па памеры</string>
+  <!-- Pinned songs -->
+  <string name="morphe_music_smart_downloads_pinned">Замацаваныя песні</string>
+  <string name="morphe_music_smart_downloads_pinned_summary">Замацаваныя песні ніколі не выдаляюцца</string>
+  <string name="morphe_music_smart_downloads_pinned_empty">Замацаваных песень пакуль няма</string>
+  <string name="morphe_music_smart_downloads_pin_songs">Замацаваць песні</string>
+  <!-- Queue -->
+  <string name="morphe_music_smart_downloads_queue">Чарга</string>
+  <string name="morphe_music_smart_downloads_queue_empty">Чарга пустая</string>
+  <string name="morphe_music_smart_downloads_queue_none_downloading">Ніякая песня не загружаецца</string>
+  <string name="morphe_music_smart_downloads_queue_waiting">Чаканне</string>
+  <string name="morphe_music_smart_downloads_queue_turned_off">«Разумныя загрузкі» выключаны</string>
+  <string name="morphe_music_smart_downloads_queue_wifi">Чаканне Wi-Fi</string>
+  <string name="morphe_music_smart_downloads_queue_battery">Прыпынена, мала зарада батарэі</string>
+  <string name="morphe_music_smart_downloads_queue_storage">Прыпынена, недастаткова вольнага месца</string>
+  <string name="morphe_music_smart_downloads_queue_remove">Выдаліць з чаргі</string>
+  <string name="morphe_music_smart_downloads_toast_dequeued">Выдалена з чаргі</string>
+  <string name="morphe_music_smart_downloads_action_cancel">Скасаваць загрузку</string>
+  <string name="morphe_music_smart_downloads_toast_canceled">Загрузка скасавана</string>
+  <string name="morphe_music_smart_downloads_cancel_unavailable">Загрузку больш нельга скасаваць</string>
+  <string name="morphe_music_smart_downloads_reason_canceled">Скасавана вамі</string>
+  <string name="morphe_music_smart_downloads_not_downloaded">Не загружана</string>
+  <string name="morphe_music_smart_downloads_enough_plays">Прайграна дастаткова для загрузкі</string>
+  <string name="morphe_music_smart_downloads_missing_plays">Патрэбна яшчэ праслухоўванняў: %s</string>
+  <string name="morphe_music_smart_downloads_only_opened">Толькі адкрыта, забудзецца пасля сёння</string>
+  <string name="morphe_music_smart_downloads_clear_opened">Ачысціць непраслуханыя</string>
+  <string name="morphe_music_smart_downloads_toast_opened_cleared">Ачышчана непраслуханых песень: %s</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">напрыклад, схаваць кнопку абнаўлення, паказаць тэксты песень, прапусціць спонсараваныя сегменты</string>
   <string name="morphe_settings_assistant_offtopic_note">Я знаходжу толькі налады для налады і мадыфікацыі праграмы YouTube Music. Паспрабуйце штосьці накшталт \"хаваць кнопку абнаўлення\" або \"паказваць тэксты песень\"</string>
