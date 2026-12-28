@@ -459,11 +459,23 @@ public final class ShortsActionButtonsPatch {
 
     /**
      * @return Where the icon is drawn in its view, see {@link #findIcon(View)}. The whole view,
-     *         unless it is an animation, or a RenderNext view, which draws the icon in a part of it,
-     *         such as above the label.
+     *         unless it is an animation, or a view that draws the icon in a part of it, such as above the label:
+     *         a RenderNext view, or a text view of the Shorts the app keeps to play offline.
      */
     private static RectF getIconBounds(View icon) {
         RectF bounds = getDrawnIconBounds(icon);
+        if (bounds == null && icon instanceof TextView label) {
+            Drawable drawable = label.getCompoundDrawables()[1];
+            if (drawable != null && !drawable.getBounds().isEmpty()) {
+                // The text view draws it at its top padding, in the center of the room for the text.
+                Rect size = drawable.getBounds();
+                final int left = label.getCompoundPaddingLeft()
+                        + (label.getWidth() - label.getCompoundPaddingLeft() - label.getCompoundPaddingRight()
+                        - size.width()) / 2;
+                bounds = new RectF(left, label.getPaddingTop(),
+                        left + size.width(), label.getPaddingTop() + size.height());
+            }
+        }
         if (bounds == null) {
             bounds = new RectF(0, 0, icon.getWidth(), icon.getHeight());
             if (icon instanceof LottieAnimationView) {
