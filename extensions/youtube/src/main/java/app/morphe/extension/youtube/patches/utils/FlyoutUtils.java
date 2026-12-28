@@ -71,6 +71,7 @@ import app.morphe.extension.youtube.patches.FeedVideoActionsPatch;
 import app.morphe.extension.youtube.patches.LocalQueuePatch;
 import app.morphe.extension.youtube.patches.LoopCountPatch;
 import app.morphe.extension.youtube.patches.MarkAsWatchedPatch;
+import app.morphe.extension.youtube.patches.OpenChannelFromFeedMenuPatch;
 import app.morphe.extension.youtube.patches.PictureinPictureButtonPatch;
 import app.morphe.extension.youtube.patches.PlaylistCleanupPatch;
 import app.morphe.extension.youtube.patches.PostImageDownloadPatch;
@@ -1172,6 +1173,13 @@ public final class FlyoutUtils {
                 );
             }
 
+            // Only feed video menus have a video ID of their own; the player menu is excluded.
+            if (!flyoutVideoId.isEmpty()) {
+                nextButtonIndex = OpenChannelFromFeedMenuPatch.addFlyoutButton(
+                        flyoutPanel, nextButtonIndex, flyoutVideoId,
+                        findFlyoutChannelId(flyoutVideoId));
+            }
+
             nextButtonIndex = ChannelWhitelist.addFlyoutButtons(flyoutPanel, nextButtonIndex, isMyTabHistoryFlyout);
         } else if (PlaylistCleanupPatch.isPatchIncluded()) {
             nextButtonIndex = PlaylistCleanupPatch.addFlyoutButton(flyoutPanel, nextButtonIndex);
@@ -2019,6 +2027,21 @@ public final class FlyoutUtils {
             view = ViewParents.parentOf(view);
         }
         return null;
+    }
+
+    private static String findFlyoutChannelId(String videoId) {
+        if (!OpenChannelFromFeedMenuPatch.isPatchIncluded() || !Settings.FEED_MENU_OPEN_CHANNEL.get()) {
+            return "";
+        }
+        // The flyout endpoint may omit the author. Inspect the sender's own card as well.
+        for (View view = senderViewRef.get(); view != null && !isResultsList(view);
+             view = ViewParents.parentOf(view)) {
+            String channelId = FlyoutVideoParser.findChannelId(RenderNextElementsPatch.getRootViewElement(view), videoId);
+            if (!channelId.isEmpty()) {
+                return channelId;
+            }
+        }
+        return FlyoutVideoParser.findChannelId(flyoutBuffer, videoId);
     }
 
     /**

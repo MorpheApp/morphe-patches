@@ -172,6 +172,29 @@ final class FlyoutVideoParser {
         return new Result(videoId, card.getRendererContext().getAccessibilityContext().getLabel(), isShort, false);
     }
 
+    /** Returns the single channel browse endpoint of the identified video card. */
+    static String findChannelId(@Nullable byte[] bytes, String videoId) {
+        if (bytes == null || videoId.isEmpty()) {
+            return "";
+        }
+        Result card = parse(bytes);
+        if (card.isNotVideo() || !videoId.equals(card.videoId())) {
+            return "";
+        }
+        List<ProtoNode> root = ProtoNode.parse(bytes);
+        if (root == null) {
+            return "";
+        }
+        Set<String> channels = new HashSet<>();
+        for (ProtoNode endpoint : ProtoNode.findMessages(root, 48687626)) { // browseEndpoint
+            ProtoNode id = ProtoNode.field(endpoint.children, 2); // browseId
+            if (id != null && id.isText() && id.getText().matches("UC[A-Za-z0-9_-]{22}")) {
+                channels.add(id.getText());
+            }
+        }
+        return channels.size() == 1 ? channels.iterator().next() : "";
+    }
+
     private static boolean isCollection(WatchProgress.VideoThumbnail thumbnail) {
         return thumbnail.getIsPlaylist() || thumbnail.getIsMix();
     }

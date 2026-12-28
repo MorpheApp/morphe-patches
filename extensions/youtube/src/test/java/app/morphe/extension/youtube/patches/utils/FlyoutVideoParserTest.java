@@ -108,6 +108,17 @@ public class FlyoutVideoParserTest {
         assertFalse(video.isShort());
         assertFalse(video.isNotVideo());
 
+        String channelA = "UCabcdefghijklmnopqrstuv";
+        String channelB = "UCABCDEFGHIJKLMNOPQRSTUV";
+        byte[] cardWithChannel = withChannel(videoCard, channelA);
+        assertEquals(channelA, FlyoutVideoParser.findChannelId(cardWithChannel, VIDEO_A));
+        assertEquals(channelA, FlyoutVideoParser.findChannelId(withChannel(cardWithChannel, channelA), VIDEO_A));
+        assertEquals("", FlyoutVideoParser.findChannelId(withChannel(cardWithChannel, channelB), VIDEO_A));
+        assertEquals("", FlyoutVideoParser.findChannelId(cardWithChannel, VIDEO_B));
+        assertEquals("", FlyoutVideoParser.findChannelId(videoCard, VIDEO_A));
+        assertEquals("", FlyoutVideoParser.findChannelId(withChannel(videoCard, "FEwhat_to_watch"), VIDEO_A));
+        assertEquals("", FlyoutVideoParser.findChannelId(null, VIDEO_A));
+
         byte[] emptyContentIdVideo = withExtraField(buildElement("lockup.eml", ElementModel.newBuilder()
                 .setLockupModel(LockupModel.newBuilder()
                         .setViewModel(LockupViewModelHolder.newBuilder()
@@ -199,6 +210,19 @@ public class FlyoutVideoParserTest {
                                                 .setImage(thumbnailBytes(VIDEO_A, false))
                                                 .setVideoCountText("24 videos"))))).build());
         assertTrue(FlyoutVideoParser.parse(classicPlaylist).isNotVideo());
+    }
+
+    private static byte[] withChannel(byte[] element, String channelId) throws Exception {
+        ByteArrayOutputStream endpoint = new ByteArrayOutputStream();
+        CodedOutputStream coded = CodedOutputStream.newInstance(endpoint);
+        coded.writeString(2, channelId);
+        coded.flush();
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        out.write(element);
+        coded = CodedOutputStream.newInstance(out);
+        coded.writeByteArray(48687626, endpoint.toByteArray());
+        coded.flush();
+        return out.toByteArray();
     }
 
     private static byte[] withExtraField(byte[] element, byte[] fieldBytes) throws Exception {
