@@ -33,10 +33,17 @@ import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPrefer
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.seekBarPreference
 import app.morphe.util.setExtensionIsPatchIncluded
+import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.Instruction
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/music/patches/smartdownloads/SmartDownloadsPatch;"
+private const val SYNC_AUTH_CACHE_CLASS =
+    "Lapp/morphe/extension/music/patches/smartdownloads/sync/InnerTubeAuthCache;"
 private const val MENU_ITEM_CLASS =
     "Lapp/morphe/extension/music/patches/smartdownloads/SmartDownloadsMenuItem;"
 private const val TOOLBAR_BUTTON_CLASS =
@@ -81,6 +88,24 @@ private val smartDownloadsResourcePatch = patch {
                                 selectable = true
                             )
                         )
+                    ),
+                    PreferenceCategory(
+                        key = "morphe_music_smart_downloads_sync_category",
+                        sorting = Sorting.UNSORTED,
+                        preferences = setOf(
+                            SwitchPreference("morphe_music_smart_downloads_cloud_sync", summary = true),
+                            ListPreference("morphe_music_smart_downloads_sync_schedule"),
+                            NonInteractivePreference(
+                                key = "morphe_music_smart_downloads_sync_now",
+                                tag = "app.morphe.extension.music.settings.preference.SmartDownloadsSyncNowPreference",
+                                selectable = true
+                            ),
+                            NonInteractivePreference(
+                                key = "morphe_music_smart_downloads_restore_now",
+                                tag = "app.morphe.extension.music.settings.preference.SmartDownloadsRestoreNowPreference",
+                                selectable = true
+                            )
+                        )
                     )
                 )
             )
@@ -96,8 +121,6 @@ val smartDownloadsPatch = patch(
     dependsOn(
         smartDownloadsResourcePatch,
         downloadsPatch,
-        // The resolver of the offline video endpoint is created with the first offline command,
-        // so the first download is resolved by the command resolver of the app.
         commandResolverHookPatch,
         sharedExtensionPatch,
         settingsPatch,
@@ -149,6 +172,47 @@ val smartDownloadsPatch = patch(
             )
         }
 
+        // Capture live InnerTube auth headers & host URL from Cronet calls for Google account cloud sync.
+        classDefForEach { classDef ->
+            val type = classDef.type
+            if (type.startsWith("Lapp/morphe/") ||
+                type.startsWith("Lorg/chromium/net/") ||
+                type.startsWith("Ljava/") ||
+                type.startsWith("Landroid/")
+            ) {
+                return@classDefForEach
+            }
+
+            val hasCronetCall = classDef.methods.any { method ->
+                method.implementation?.instructions?.any(::isCronetTargetCall) == true
+            }
+            if (!hasCronetCall) return@classDefForEach
+
+            mutableClassDefBy(classDef).methods.forEach { method ->
+                val instructions = method.implementation?.instructions ?: return@forEach
+                for (index in instructions.indices.reversed()) {
+                    val instr = instructions[index]
+                    if (!isCronetTargetCall(instr)) continue
+                    val fiveReg = instr as FiveRegisterInstruction
+                    val ref = (instr as ReferenceInstruction).reference as MethodReference
+
+                    if (ref.name == "addHeader") {
+                        method.addInstructions(
+                            index,
+                            "invoke-static { v${fiveReg.registerD}, v${fiveReg.registerE} }, " +
+                                "$SYNC_AUTH_CACHE_CLASS->captureHeader(Ljava/lang/String;Ljava/lang/String;)V"
+                        )
+                    } else if (ref.name == "newUrlRequestBuilder") {
+                        method.addInstructions(
+                            index,
+                            "invoke-static { v${fiveReg.registerD} }, " +
+                                "$SYNC_AUTH_CACHE_CLASS->captureUrl(Ljava/lang/String;)V"
+                        )
+                    }
+                }
+            }
+        }
+
         // Pin item of the song menus.
         addMenuBottomSheetItems(MENU_ITEM_CLASS, "SmartDownloads")
 
@@ -160,4 +224,15 @@ val smartDownloadsPatch = patch(
             first = true
         )
     }
+}
+
+private fun isCronetTargetCall(instr: Instruction): Boolean {
+    if (instr.opcode != Opcode.INVOKE_VIRTUAL && instr.opcode != Opcode.INVOKE_INTERFACE) return false
+    if (instr !is FiveRegisterInstruction) return false
+    val ref = (instr as? ReferenceInstruction)?.reference as? MethodReference ?: return false
+    if (!ref.definingClass.startsWith("Lorg/chromium/net/")) return false
+    return (ref.name == "addHeader" &&
+            ref.parameterTypes == listOf("Ljava/lang/String;", "Ljava/lang/String;")) ||
+            (ref.name == "newUrlRequestBuilder" &&
+                    ref.parameterTypes.firstOrNull() == "Ljava/lang/String;")
 }
