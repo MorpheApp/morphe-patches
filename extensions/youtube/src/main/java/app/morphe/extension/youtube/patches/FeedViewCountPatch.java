@@ -10,10 +10,8 @@ package app.morphe.extension.youtube.patches;
 
 import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.PixelFormat;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Typeface;
@@ -1832,7 +1830,6 @@ public final class FeedViewCountPatch {
         @Nullable
         private String videoId;
         private boolean added;
-        private int alpha = 255;
         /**
          * What the badge drew the last time the card was drawn, or null if it drew nothing.
          * The card is drawn again only if the badge would draw something else.
@@ -2023,22 +2020,6 @@ public final class FeedViewCountPatch {
             Paint.FontMetrics metrics = textPaint.getFontMetrics();
             final float baseline = centerY - (metrics.ascent + metrics.descent) / 2;
             canvas.drawText(viewCount, textX, baseline, textPaint);
-        }
-
-        @Override
-        public void setAlpha(int alpha) {
-            this.alpha = alpha;
-            invalidateSelf();
-        }
-
-        @Override
-        public void setColorFilter(@Nullable ColorFilter colorFilter) {
-        }
-
-        @Deprecated
-        @Override
-        public int getOpacity() {
-            return PixelFormat.TRANSLUCENT;
         }
     }
 }

@@ -10,7 +10,9 @@ package app.morphe.extension.youtube.patches.utils;
 import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
+import android.graphics.PixelFormat;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
@@ -2214,6 +2216,7 @@ public final class FeedVideoCardsPatch {
                                 cardVideoIds.put(cards.get(i), cardIds.get(i));
                             }
                             FeedEngagementCountsPatch.onCardLaidOut(cards.get(i), cardIds.get(i), frame);
+                            ShortsDurationPatch.onCardLaidOut(cards.get(i), cardIds.get(i), frame);
                         }
                     }
                     FeedVideoActionsPatch.onCardLaidOut(root, null, false);
@@ -2267,6 +2270,7 @@ public final class FeedVideoCardsPatch {
                     FeedViewCountPatch.ThumbnailFrame shortsFrame = i < shortsFrames.size() ? shortsFrames.get(i) : null;
                     if (shortsFrame != null && shortsFrame.estimated()) {
                         FeedEngagementCountsPatch.onCardLaidOut(card, cardId, shortsFrame);
+                        ShortsDurationPatch.onCardLaidOut(card, cardId, shortsFrame);
                         continue;
                     }
                     if (shortsFrame != null) {
@@ -2475,6 +2479,8 @@ public final class FeedVideoCardsPatch {
      * A badge drawn on the thumbnail of a card, which fades in when shown.
      */
     public abstract static class FadeInBadge extends Drawable {
+        /** How opaque the badge is drawn, such as while it fades in. */
+        protected int alpha = 255;
         @Nullable
         private ValueAnimator fadeIn;
 
@@ -2497,6 +2503,22 @@ public final class FeedVideoCardsPatch {
                 fadeIn = null;
                 animator.end();
             }
+        }
+
+        @Override
+        public void setAlpha(int alpha) {
+            this.alpha = alpha;
+            invalidateSelf();
+        }
+
+        @Override
+        public void setColorFilter(@Nullable ColorFilter colorFilter) {
+        }
+
+        @Deprecated
+        @Override
+        public int getOpacity() {
+            return PixelFormat.TRANSLUCENT;
         }
     }
 }

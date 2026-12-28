@@ -60,7 +60,8 @@ final class ElementVideoParser {
     private static final int MAX_DURATION_TEXT_LENGTH = 12;
 
     /** Duration of a Short, which is at most 3 minutes long. */
-    private static final Pattern SHORTS_DURATION_PATTERN = Pattern.compile("[0-3]:[0-5]\\d");
+    private static final Pattern SHORTS_DURATION_PATTERN = Pattern.compile("[0-3]:[0-5][0-9]");
+    private static final int SHORTS_DURATION_LENGTH = 4;
     /** Path of the title of a Short, from the data of the Short. */
     private static final int[] SHORTS_TITLE_PATH = {22, 1, 1};
 
@@ -266,7 +267,8 @@ final class ElementVideoParser {
         String duration = null;
         for (ProtoNode node : textNodes) {
             String text = node.getText().trim();
-            if (!SHORTS_DURATION_PATTERN.matcher(text).matches()) {
+            // Every text of the Short is checked, so the pattern is used only for the texts that can match.
+            if (text.length() != SHORTS_DURATION_LENGTH || !SHORTS_DURATION_PATTERN.matcher(text).matches()) {
                 continue;
             }
             // The title can look like a duration, or the texts have more than one time.

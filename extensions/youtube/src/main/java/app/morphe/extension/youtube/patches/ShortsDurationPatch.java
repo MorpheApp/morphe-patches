@@ -9,10 +9,7 @@ package app.morphe.extension.youtube.patches;
 
 import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PixelFormat;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Typeface;
@@ -67,10 +64,18 @@ public final class ShortsDurationPatch {
     private static final long FETCH_DELAY_MS = 300;
     /** Time before a failed fetch is tried again by a layout of the card. */
     private static final long FAILED_FETCH_RETRY_DELAY_MS = 3 * 60 * 1000;
+    /**
+     * Failed fetches in a row before nothing is fetched for {@link #FAILED_FETCH_RETRY_DELAY_MS},
+     * such as while the server limits the requests. A single Short can fail, such as an age restricted one.
+     */
+    private static final int MAX_FAILED_FETCHES_IN_A_ROW = 5;
 
     private static final int MAX_DURATIONS = 1000;
 
-    /** Video id -> duration, such as "0:45". Oldest videos are removed first. */
+    /**
+     * Video id -> duration, such as "0:45", of the Shorts whose element includes it. Oldest videos are removed first.
+     * The fetched durations are kept by {@link VideoDetailsRequest}.
+     */
     @GuardedBy("itself")
     private static final Map<String, String> durations = Utils.createSizeRestrictedMap(MAX_DURATIONS, true);
 
@@ -79,6 +84,10 @@ public final class ShortsDurationPatch {
 
     /** Video id -> uptime of its last failed fetch. Used only on the main thread. */
     private static final Map<String, Long> failedFetches = Utils.createSizeRestrictedMap(MAX_DURATIONS);
+    /** Used only on the main thread. */
+    private static int failedFetchesInARow;
+    /** Uptime until nothing is fetched, see {@link #MAX_FAILED_FETCHES_IN_A_ROW}. Used only on the main thread. */
+    private static long fetchesPausedUntil;
 
     /**
      * {@link FeedViewCountPatch.ThumbnailFrame#column()} -> hosts of the cards and their badges.
@@ -90,13 +99,11 @@ public final class ShortsDurationPatch {
 
     /** Fetches the durations that could not be fetched while the device was offline. */
     private static final Runnable RETRY_FAILED_FETCHES = () -> {
-        try {
-            failedFetches.clear();
-            for (DurationBadge badge : getAllBadges()) {
-                badge.requestFetch();
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "retryFailedFetches failure", ex);
+        failedFetches.clear();
+        failedFetchesInARow = 0;
+        fetchesPausedUntil = 0;
+        for (DurationBadge badge : getAllBadges()) {
+            badge.requestFetch();
         }
     };
 
@@ -116,17 +123,22 @@ public final class ShortsDurationPatch {
         return badges;
     }
 
+    /**
+     * @return The duration of the Short, or null if it is not known yet.
+     */
     @Nullable
     private static String getDuration(String videoId) {
         synchronized (durations) {
-            return durations.get(videoId);
+            String duration = durations.get(videoId);
+            if (duration != null) {
+                return duration;
+            }
         }
-    }
-
-    private static void putDuration(String videoId, String duration) {
-        synchronized (durations) {
-            durations.put(videoId, duration);
-        }
+        VideoDetailsRequest.VideoDetails details = VideoDetailsRequest.get(videoId);
+        // An upcoming Short has no length.
+        return details == null || details.lengthSeconds <= 0
+                ? null
+                : MediaTime.format(details.lengthSeconds * 1000);
     }
 
     /**
@@ -137,16 +149,17 @@ public final class ShortsDurationPatch {
      */
     public static void onShortsElementLoaded(String videoId, @Nullable String duration) {
         if (duration != null) {
-            putDuration(videoId, duration);
+            synchronized (durations) {
+                durations.put(videoId, duration);
+            }
         }
     }
 
-    private static Paint createTextPaint(View view, int badgeHeight) {
+    private static Paint createTextPaint() {
         Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
         paint.setColor(TEXT_COLOR);
         paint.setTextAlign(Paint.Align.CENTER);
         paint.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        paint.setTextSize(FeedViewCountPatch.getBadgeTextSize(view, badgeHeight));
         return paint;
     }
 
@@ -158,8 +171,9 @@ public final class ShortsDurationPatch {
             return 0;
         }
         final float density = host.getResources().getDisplayMetrics().density;
-        return Math.round(createTextPaint(host, height).measureText(BADGE_WIDTH_TEXT)
-                + 2 * FeedViewCountPatch.PADDING_DP * density);
+        Paint paint = createTextPaint();
+        paint.setTextSize(FeedViewCountPatch.getBadgeTextSize(host, height));
+        return Math.round(paint.measureText(BADGE_WIDTH_TEXT) + 2 * FeedViewCountPatch.PADDING_DP * density);
     }
 
     /**
@@ -168,6 +182,8 @@ public final class ShortsDurationPatch {
      * @param host    The card of a Short, or the root host that draws a row of Shorts.
      * @param videoId The Short of the card, or null if the card does not show a Short.
      * @param frame   Where the badge is on the card, or null if the card does not show a Short.
+     *                If it is estimated, the badge is not placed yet, but the duration of another Short
+     *                that the card showed before is removed.
      */
     public static void onCardLaidOut(ViewGroup host, @Nullable String videoId,
                                      @Nullable FeedViewCountPatch.ThumbnailFrame frame) {
@@ -178,7 +194,13 @@ public final class ShortsDurationPatch {
             Map<View, DurationBadge> badges = columnBadges.computeIfAbsent(
                     frame == null ? 0 : frame.column(), key -> new WeakHashMap<>());
             DurationBadge badge = badges.get(host);
+            if (frame != null && frame.estimated() && (badge == null || badge.videoId.equals(videoId))) {
+                // The badge is placed once the title of the Short is drawn.
+                return;
+            }
             if (videoId == null || frame == null || frame.duration() == null
+                    // Shows the duration of another Short.
+                    || frame.estimated()
                     || FeedVideoCardsPatch.isLiveVideo(videoId)
                     // The card shows the duration itself.
                     || FeedVideoCardsPatch.hasDuration(host)) {
@@ -212,20 +234,22 @@ public final class ShortsDurationPatch {
     }
 
     private static void onFetchCompleted(String videoId) {
-        try {
-            fetching.remove(videoId);
-            VideoDetailsRequest.VideoDetails details = VideoDetailsRequest.get(videoId);
-            if (details == null || details.lengthSeconds <= 0) {
-                failedFetches.put(videoId, SystemClock.uptimeMillis());
-                NetworkReconnect.runWhenOnline(RETRY_FAILED_FETCHES);
-                return;
+        fetching.remove(videoId);
+        String duration = getDuration(videoId);
+        if (duration == null) {
+            final long now = SystemClock.uptimeMillis();
+            failedFetches.put(videoId, now);
+            if (++failedFetchesInARow >= MAX_FAILED_FETCHES_IN_A_ROW) {
+                Logger.printDebug(() -> "Too many failed fetches, pausing");
+                failedFetchesInARow = 0;
+                fetchesPausedUntil = now + FAILED_FETCH_RETRY_DELAY_MS;
             }
-            putDuration(videoId, MediaTime.format(details.lengthSeconds * 1000));
-            for (DurationBadge badge : getAllBadges()) {
-                badge.onDurationFetched(videoId);
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "onFetchCompleted failure", ex);
+            NetworkReconnect.runWhenOnline(RETRY_FAILED_FETCHES);
+            return;
+        }
+        failedFetchesInARow = 0;
+        for (DurationBadge badge : getAllBadges()) {
+            badge.onDurationFetched(videoId, duration);
         }
     }
 
@@ -235,12 +259,11 @@ public final class ShortsDurationPatch {
     private static final class DurationBadge extends FeedVideoCardsPatch.FadeInBadge
             implements View.OnAttachStateChangeListener {
         private final Paint backgroundPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final Path backgroundPath = new Path();
+        private final Paint textPaint = createTextPaint();
         private final float[] radii = new float[8];
         private final RectF rect = new RectF();
         private final GlassThumbnailBadgesPatch.Glass glass = new GlassThumbnailBadgesPatch.Glass();
         private final WeakReference<View> hostRef;
-        private Paint textPaint = new Paint();
         private String videoId = "";
         /** Null until the duration is known. Nothing is drawn until then. */
         @Nullable
@@ -252,7 +275,6 @@ public final class ShortsDurationPatch {
          * Nothing is drawn until the card is checked again.
          */
         private boolean confirmed;
-        private int alpha = 255;
 
         DurationBadge(View host) {
             hostRef = new WeakReference<>(host);
@@ -275,7 +297,7 @@ public final class ShortsDurationPatch {
                 duration = getDuration(newVideoId);
                 changed |= duration != null;
             }
-            textPaint = createTextPaint(host, bounds.height());
+            textPaint.setTextSize(FeedViewCountPatch.getBadgeTextSize(host, bounds.height()));
             setBounds(bounds);
             if (changed) {
                 invalidateSelf();
@@ -287,16 +309,22 @@ public final class ShortsDurationPatch {
          * Fetches the duration if it's not known, once the card is shown for a moment.
          */
         void requestFetch() {
-            if (duration != null || !confirmed || pendingFetch != null) {
+            if (duration != null || !confirmed || pendingFetch != null || fetching.contains(videoId)) {
                 return;
             }
+            final long now = SystemClock.uptimeMillis();
             Long failedTime = failedFetches.get(videoId);
-            if (failedTime != null && SystemClock.uptimeMillis() - failedTime < FAILED_FETCH_RETRY_DELAY_MS) {
+            if (now < fetchesPausedUntil
+                    || (failedTime != null && now - failedTime < FAILED_FETCH_RETRY_DELAY_MS)) {
                 return;
             }
             pendingFetch = () -> {
                 pendingFetch = null;
-                fetch(videoId);
+                View host = hostRef.get();
+                // Not while the app is in the background. The next layout of the card requests it again.
+                if (host != null && host.isShown()) {
+                    fetch(videoId);
+                }
             };
             handler.postDelayed(pendingFetch, FETCH_DELAY_MS);
         }
@@ -311,9 +339,9 @@ public final class ShortsDurationPatch {
             }
         }
 
-        void onDurationFetched(String fetchedVideoId) {
+        void onDurationFetched(String fetchedVideoId, String fetchedDuration) {
             if (confirmed && duration == null && fetchedVideoId.equals(videoId)) {
-                duration = getDuration(fetchedVideoId);
+                duration = fetchedDuration;
                 startFadeIn();
             }
         }
@@ -357,31 +385,12 @@ public final class ShortsDurationPatch {
             rect.set(bounds);
             View host = hostRef.get();
             if (host == null || !glass.draw(canvas, host, rect, radii, 0, 0, alpha)) {
-                GlassThumbnailBadgesPatch.roundWithoutGlass(radii, rect.height());
-                backgroundPath.reset();
-                backgroundPath.addRoundRect(rect, radii, Path.Direction.CW);
-                canvas.drawPath(backgroundPath, backgroundPaint);
+                final float radius = rect.height() / 2;
+                canvas.drawRoundRect(rect, radius, radius, backgroundPaint);
             }
 
-            Paint.FontMetrics metrics = textPaint.getFontMetrics();
-            final float baseline = bounds.exactCenterY() - (metrics.ascent + metrics.descent) / 2;
+            final float baseline = bounds.exactCenterY() - (textPaint.ascent() + textPaint.descent()) / 2;
             canvas.drawText(duration, bounds.exactCenterX(), baseline, textPaint);
-        }
-
-        @Override
-        public void setAlpha(int alpha) {
-            this.alpha = alpha;
-            invalidateSelf();
-        }
-
-        @Override
-        public void setColorFilter(@Nullable ColorFilter colorFilter) {
-        }
-
-        @Deprecated
-        @Override
-        public int getOpacity() {
-            return PixelFormat.TRANSLUCENT;
         }
     }
 }
