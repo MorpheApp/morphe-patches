@@ -138,6 +138,21 @@ internal object FeedListStateFingerprint : Fingerprint(
 )
 
 /**
+ * Coroutine that reads the list state of a community feed, which is not made by the other feeds.
+ */
+internal object CommunityFeedListStateFingerprint : Fingerprint(
+    definingClass = $$"Lcom/reddit/screens/listing/compose/SubredditFeedScreen$Content$3$2$1$1;",
+    name = "invokeSuspend",
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            name = $$"$listState",
+            type = "Landroidx/compose/foundation/lazy/b;"
+        )
+    )
+)
+
+/**
  * A post screen, which also shows its comments in a list from [FeedListStateFingerprint].
  */
 internal object PostDetailListStateFingerprint : Fingerprint(

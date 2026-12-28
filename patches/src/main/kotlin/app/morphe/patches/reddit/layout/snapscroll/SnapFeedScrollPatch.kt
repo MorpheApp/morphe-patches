@@ -150,6 +150,18 @@ val snapFeedScrollPatch = patch(
             )
         }
 
+        // Community feeds have their own list state, which 'Volume key navigation' does not track.
+        CommunityFeedListStateFingerprint.let {
+            val fieldIndex = it.instructionMatches.first().index
+            val stateRegister = it.method.getInstruction<OneRegisterInstruction>(fieldIndex).registerA
+
+            it.method.addInstruction(
+                fieldIndex + 1,
+                "invoke-static { v$stateRegister }, " +
+                    "$EXTENSION_CLASS->onCustomFeedListState(Ljava/lang/Object;)V"
+            )
+        }
+
         // Post screens use a feed list for their comments, which must not snap.
         PostDetailListStateFingerprint.matchAll().forEach {
             val moveResultIndex = it.instructionMatches[1].index
