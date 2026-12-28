@@ -103,6 +103,15 @@ public final class RimeDictionaryStore {
      * be made to fill the disk.
      */
     private static final long MAX_SOURCE_BYTES = 64L << 20;
+    /** Download bytes for one whole list, its imports included. */
+    private static final long MAX_TOTAL_DOWNLOAD_BYTES = 128L << 20;
+    /** Entries one archive may carry before its main list is looked for no further. */
+    private static final int MAX_ZIP_ENTRIES = 1024;
+    /** How long a failed list is left alone before it is fetched again. */
+    private static final long FAILURE_COOLDOWN_NANOS =
+            java.util.concurrent.TimeUnit.MINUTES.toNanos(10);
+    /** When each language last failed to build, so a broken list is not fetched on every load. */
+    private static final java.util.Map<String, Long> LAST_FAILURES = new java.util.HashMap<>();
     /** Forwards progress only: a per-table "ready" would end the batch early. */
     private static final RomanizationDictionary.Listener BATCH_PROGRESS = new RomanizationDictionary.Listener() {
         @Override
@@ -149,7 +158,17 @@ public final class RimeDictionaryStore {
      */
     public static boolean isReady() {
         RimeLang lang = lang();
-        return lang != null && characterTablesReady(lang) && table(lang).open() != null;
+        return lang != null && characterTablesReady(lang) && isCurrentTable(lang);
+    }
+
+    /**
+     * Whether the built table is one this build's reader wrote. Tables from before weights
+     * were kept carry no weights, so their readings lack everything the reader has learned
+     * since (imports, columns, weights); they are rebuilt once instead of trusted forever.
+     */
+    private static boolean isCurrentTable(RimeLang lang) {
+        WordReadingTable table = table(lang).open();
+        return table != null && table.weighted();
     }
 
     /** Whether the chosen language needs a character table at all, and has it. */
@@ -233,7 +252,7 @@ public final class RimeDictionaryStore {
 
     public static boolean isReady(String code) {
         RimeLang lang = langForCode(code);
-        return lang != null && characterTablesReady(lang) && table(lang).open() != null;
+        return lang != null && characterTablesReady(lang) && isCurrentTable(lang);
     }
 
     @Nullable
@@ -325,7 +344,7 @@ public final class RimeDictionaryStore {
                 CHANNEL.attach(listener, false);
                 for (RimeLang target : targets) {
                     try {
-                        if (table(target).open() == null) {
+                        if (!isCurrentTable(target)) {
                             build(target, BATCH_PROGRESS);
                         }
                         WordReadingTable open = table(target).open();
@@ -578,13 +597,34 @@ public final class RimeDictionaryStore {
         // A language taken away while the fetch ran has nothing to write and nothing to say.
         if (!isCurrent(lang)) return;
 
+        synchronized (LAST_FAILURES) {
+            Long failedAt = LAST_FAILURES.get(lang.code);
+            if (failedAt != null && System.nanoTime() - failedAt < FAILURE_COOLDOWN_NANOS) {
+                throw new IOException("word list for " + lang.code + " failed recently");
+            }
+        }
         WordTableFile table = table(lang);
+        WordReadingTable existing = table.open();
+        if (existing != null && !existing.weighted()) {
+            table.delete();
+        }
         // A word list larger than the table it is read into cannot add anything the table
         // would keep, so a list past this size is not fetched at all.
-        table.build(directory, lang.url, lang.archive,
-                (archive, builder, buildListener) -> addWords(lang.url, archive, builder,
-                        buildListener),
-                listener, lang.custom ? MAX_SOURCE_BYTES : Long.MAX_VALUE);
+        try {
+            table.build(directory, lang.url, lang.archive,
+                    (archive, builder, buildListener) -> addWords(lang.url, archive, builder,
+                            buildListener),
+                    listener, MAX_SOURCE_BYTES);
+        } catch (IOException | RuntimeException ex) {
+            synchronized (LAST_FAILURES) {
+                if (LAST_FAILURES.size() > 128) LAST_FAILURES.clear();
+                LAST_FAILURES.put(lang.code, System.nanoTime());
+            }
+            throw ex;
+        }
+        synchronized (LAST_FAILURES) {
+            LAST_FAILURES.remove(lang.code);
+        }
         if (!isCurrent(lang)) {
             // Taken away while it was built, and nothing else would delete the table anymore.
             removeFiles(lang);
@@ -608,6 +648,8 @@ public final class RimeDictionaryStore {
     static void addWords(String url, File archive, WordReadingTable.Builder builder,
                          RomanizationDictionary.Listener listener) throws IOException {
         RimeDictionaryReader reader = new RimeDictionaryReader(builder, MAX_WORDS, listener);
+        DownloadBudget budget = new DownloadBudget(
+                Math.max(0, MAX_TOTAL_DOWNLOAD_BYTES - archive.length()));
         // The address decides the name, but the bytes decide how to read it: an archive served
         // from an address without ".zip" at the end is still an archive, and reading it as text
         // would fill the table with the zip header instead of failing.
@@ -615,14 +657,18 @@ public final class RimeDictionaryStore {
             try (ZipFile zip = new ZipFile(archive)) {
                 ZipEntry list = findWordList(zip);
                 String name = list.getName();
-                String folder = name.substring(0, name.lastIndexOf('/') + 1);
-                reader.read(zip.getInputStream(list), fileName -> {
+                reader.read(zip.getInputStream(list), (context, fileName) -> {
+                    String folder = context.substring(0, context.lastIndexOf('/') + 1);
                     ZipEntry imported = zip.getEntry(folder + fileName);
-                    return imported == null ? null : zip.getInputStream(imported);
-                });
+                    return imported == null || imported.isDirectory()
+                            ? null : zip.getInputStream(imported);
+                }, name);
             }
         } else {
-            reader.read(new FileInputStream(archive), fileName -> openImport(url, fileName));
+            reader.read(new FileInputStream(archive),
+                    (context, fileName) -> openImport(context.isEmpty() ? url : context,
+                            fileName, budget),
+                    url);
         }
 
         // Such as a web page that came instead of the list.
@@ -641,8 +687,12 @@ public final class RimeDictionaryStore {
      * any YAML is only a fallback.
      */
     private static ZipEntry findWordList(ZipFile zip) throws IOException {
+        if (zip.size() > MAX_ZIP_ENTRIES) {
+            throw new IOException("archive has more than " + MAX_ZIP_ENTRIES + " entries");
+        }
         ZipEntry fallback = null;
         for (ZipEntry entry : Collections.list(zip.entries())) {
+            if (entry.isDirectory()) continue;
             if (isDictFile(entry.getName())) return entry;
             if (fallback == null && isWordList(entry.getName())) fallback = entry;
         }
@@ -652,20 +702,106 @@ public final class RimeDictionaryStore {
 
     /** Opens a file beside a list, or gives null if the server does not have it. */
     @Nullable
-    private static InputStream openImport(String listUrl, String fileName) throws IOException {
+    private static InputStream openImport(String listUrl, String fileName,
+                                          DownloadBudget budget) throws IOException {
         String url = importUrl(listUrl, fileName);
         if (url == null) return null;
+        if (budget.remaining <= 0) {
+            throw new IOException("word list imports pass the download limit");
+        }
         try {
-            return RomanizationDictionary.openConnection(url, fileName).getInputStream();
+            InputStream in = RomanizationDictionary.openConnection(url, fileName,
+                    target -> isAllowedImportRedirect(listUrl, target)).getInputStream();
+            return new CountingInputStream(in, budget);
         } catch (FileNotFoundException ex) {
             Logger.printDebug(() -> "No word list at " + url, ex);
             return null;
         }
     }
 
+    /** Whether a redirect target stays inside the directory {@code listUrl} lives in. */
+    static boolean isAllowedImportRedirect(String listUrl, String target) {
+        try {
+            java.net.URI base = new java.net.URI(listUrl);
+            java.net.URI dest = new java.net.URI(target);
+            String basePath = base.getPath();
+            if (basePath == null || base.getHost() == null || dest.getHost() == null) {
+                return false;
+            }
+            if (!"https".equals(dest.getScheme())) return false;
+            if (!base.getHost().equalsIgnoreCase(dest.getHost())) return false;
+            int slash = basePath.lastIndexOf('/');
+            if (slash < 0) return false;
+            String path = dest.normalize().getPath();
+            return path != null && path.startsWith(basePath.substring(0, slash + 1));
+        } catch (Exception ex) {
+            return false;
+        }
+    }
+
+    /** The shared download budget of one list: bytes left, and when fetching must stop. */
+    private static final class DownloadBudget {
+        long remaining;
+        final long deadlineNanos = System.nanoTime()
+                + java.util.concurrent.TimeUnit.SECONDS.toNanos(120);
+
+        DownloadBudget(long remaining) {
+            this.remaining = remaining;
+        }
+    }
+
+    /** Counts downloaded bytes against a budget and stops at its deadline. */
+    private static final class CountingInputStream extends InputStream {
+        private final InputStream delegate;
+        private final DownloadBudget budget;
+
+        CountingInputStream(InputStream delegate, DownloadBudget budget) {
+            this.delegate = delegate;
+            this.budget = budget;
+        }
+
+        @Override
+        public int read() throws IOException {
+            int value = delegate.read();
+            if (value >= 0) count(1);
+            return value;
+        }
+
+        @Override
+        public int read(byte[] buffer, int offset, int length) throws IOException {
+            int read = delegate.read(buffer, offset, length);
+            if (read > 0) count(read);
+            return read;
+        }
+
+        private void count(int bytes) throws IOException {
+            budget.remaining -= bytes;
+            if (budget.remaining < 0) {
+                throw new IOException("word list imports pass the download limit");
+            }
+            if (System.nanoTime() > budget.deadlineNanos) {
+                throw new IOException("word list imports pass the time limit");
+            }
+        }
+
+        @Override
+        public void close() throws IOException {
+            delegate.close();
+        }
+    }
+
     /** Null for a file outside the folder of the list, whose address is all the user agreed to. */
     @Nullable
     static String importUrl(String listUrl, String fileName) throws MalformedURLException {
+        // An import name is a plain relative file name: no encoding, query, fragment or
+        // parent segments for a server to reinterpret past the folder check below.
+        if (fileName.contains("%") || fileName.contains("?") || fileName.contains("#")
+                || fileName.contains("\\")) {
+            return null;
+        }
+        for (String segment : fileName.split("/")) {
+            if (segment.equals("..") || segment.equals(".")) return null;
+        }
         URL folder = new URL(new URL(listUrl), ".");
         // The dot keeps a file name with a colon from being read as an address of its own.
         String url = new URL(folder, "./" + fileName).toString();

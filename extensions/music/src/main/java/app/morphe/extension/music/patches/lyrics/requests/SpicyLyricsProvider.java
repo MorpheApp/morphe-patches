@@ -18,6 +18,7 @@ import java.net.HttpURLConnection;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Callable;
+import java.util.concurrent.atomic.AtomicLong;
 
 import app.morphe.extension.music.patches.lyrics.model.CreditLink;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
@@ -28,6 +29,7 @@ import app.morphe.extension.music.patches.lyrics.parsers.LRCParser;
 import app.morphe.extension.music.patches.lyrics.parsers.TTMLParser;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.utils.JsonUtils;
 
 /**
@@ -51,6 +53,15 @@ public final class SpicyLyricsProvider implements LyricsProvider {
 
     private static final int READ_TIMEOUT_MS = 20_000;
     private static final int HIGH_MATCH_SCORE = 10;
+
+    /** RMM Revival does not say how often it can be asked. */
+    private static final long RMM_THROTTLE_MS = 1000;
+    /**
+     * The wait RMM Revival asks for while it is busy. A lookup is over a few seconds later, so it
+     * is not asked again if it wants a longer one.
+     */
+    private static final int RMM_RETRY_SECONDS = 3;
+    static final AtomicLong lastRmmRequestTime = new AtomicLong();
 
     static String lrcFormat(List<LyricsLine> lines) {
         StringBuilder sb = new StringBuilder();
@@ -96,9 +107,88 @@ public final class SpicyLyricsProvider implements LyricsProvider {
 
     /** The response that needs no key, or null when it has no lyrics. */
     @Nullable
-    private static Lyrics fetchFallback(long trackId) throws IOException, JSONException {
-        JSONObject root = fetchJson(RMM_LYRICS + trackId, null);
-        return root == null ? null : buildFallbackLyrics(root);
+    private static Lyrics fetchFallback(long trackId) throws Exception {
+        HttpURLConnection connection = openRmmWithRetry(trackId);
+        try {
+            final int code = connection.getResponseCode();
+            if (code == Requester.HTTP_STATUS_CODE_NOT_FOUND) {
+                return null;
+            }
+            if (LyricsRequests.hasFailed(RMM_DISPLAY_NAME, connection)) {
+                throw new IOException("RMM Revival request failed: " + code);
+            }
+            JSONObject root = LyricsRequests.parseGzipJsonObject(connection);
+            return root == null ? null : buildFallbackLyrics(root);
+        } finally {
+            connection.disconnect();
+        }
+    }
+
+    private static HttpURLConnection openRmm(long trackId) throws IOException {
+        LyricsRequests.throttle(lastRmmRequestTime, RMM_THROTTLE_MS);
+        HttpURLConnection connection = LyricsRequests.openConnection(RMM_LYRICS + trackId);
+        connection.setRequestProperty("Accept", "application/json");
+        connection.setReadTimeout(READ_TIMEOUT_MS);
+        return connection;
+    }
+
+    /**
+     * Opens an RMM Revival request, asking once more when the service is busy or the first
+     * attempt dies on the way. The wait is the one the service asks for, capped at the few
+     * seconds a lookup has left, and a second connection failure is handed back to the
+     * caller as the failure it is instead of being retold as a missing lyric.
+     */
+    private static HttpURLConnection openRmmWithRetry(long trackId) throws Exception {
+        HttpURLConnection connection;
+        int code;
+        try {
+            connection = openRmm(trackId);
+            code = connection.getResponseCode();
+        } catch (IOException first) {
+            sleepRmm(RMM_RETRY_SECONDS * 1000L);
+            return openRmm(trackId);
+        }
+        if (code == Requester.HTTP_STATUS_CODE_TOO_MANY_REQUESTS || code >= 500) {
+            long waitMs = retryAfterMs(connection);
+            if (waitMs <= RMM_RETRY_SECONDS * 1000L) {
+                LyricsRequests.logFailure(RMM_DISPLAY_NAME, connection);
+                connection.disconnect();
+                sleepRmm(waitMs);
+                return openRmm(trackId);
+            }
+        }
+        return connection;
+    }
+
+    /**
+     * How long RMM Revival asks to wait before asking again. Uncapped on purpose: a wait
+     * longer than a lookup has left means not asking again at all, which the caller
+     * decides by comparing against its cap. A date in the past is no wait.
+     */
+    static long retryAfterMs(HttpURLConnection connection) {
+        String header = connection.getHeaderField("Retry-After");
+        if (header == null || header.isBlank()) {
+            return RMM_RETRY_SECONDS * 1000L;
+        }
+        header = header.trim();
+        try {
+            long seconds = Long.parseLong(header);
+            return Math.max(0, seconds * 1000L);
+        } catch (NumberFormatException ignored) {
+            // HTTP-date form: wait until that moment.
+        }
+        try {
+            java.text.SimpleDateFormat format = new java.text.SimpleDateFormat(
+                    "EEE, dd MMM yyyy HH:mm:ss zzz", java.util.Locale.US);
+            long at = format.parse(header).getTime();
+            return Math.max(0, at - System.currentTimeMillis());
+        } catch (Exception ex) {
+            return RMM_RETRY_SECONDS * 1000L;
+        }
+    }
+
+    private static void sleepRmm(long waitMs) throws InterruptedException {
+        if (waitMs > 0) Thread.sleep(waitMs);
     }
 
     /** SpicyLyrics hands urls over without a scheme, which nothing can open. */

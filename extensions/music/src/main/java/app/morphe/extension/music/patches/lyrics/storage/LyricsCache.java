@@ -300,9 +300,11 @@ public final class LyricsCache {
                 return null;
             }
             if (chosen == null) {
-                // Older files do not say it. Without search terms and other candidates there was
-                // nothing to pick from.
-                chosen = queryTitle != null || !queue.isEmpty();
+                // Older files do not say it, and the queue left in the file is what remained
+                // after the pick, so it cannot say whether there was a choice. Assume the
+                // lyric was picked: losing it to an automatic replacement cannot be undone,
+                // while a wrongly protected lyric can still be refreshed by hand.
+                chosen = true;
             }
             return new LyricsPreference(queryTitle, queryArtist, preferred,
                     List.copyOf(queue), fingerprint, storedTrackKey, videoId, chosen);

@@ -157,4 +157,28 @@ public class ITunesSearchTest {
         assertThrows(IOException.class, ITunesSearchTest::fetchViaLyrically);
         assertTrue(lyrically.isEmpty());
     }
+
+    @Test
+    public void retryAfterIsReadAsSecondsOrDate() throws Exception {
+        assertEquals(60_000L, retryAfterOf("60"));
+        assertEquals(3_000L, retryAfterOf(null));
+        assertEquals(3_000L, retryAfterOf("soon"));
+        assertEquals(0L, retryAfterOf("-5"));
+        String date = new java.text.SimpleDateFormat(
+                "EEE, dd MMM yyyy HH:mm:ss zzz", java.util.Locale.US)
+                .format(new java.util.Date(System.currentTimeMillis() + 2000));
+        long wait = retryAfterOf(date);
+        assertTrue("wait: " + wait, wait >= 0 && wait <= 2000);
+    }
+
+    private static long retryAfterOf(String header) throws Exception {
+        HttpURLConnection connection = new FakeHttpConnection(
+                new URL("https://example.com"), 503, "{}") {
+            @Override
+            public String getHeaderField(String name) {
+                return name.equals("Retry-After") ? header : null;
+            }
+        };
+        return AppleMusicProvider.retryAfterMs(connection);
+    }
 }

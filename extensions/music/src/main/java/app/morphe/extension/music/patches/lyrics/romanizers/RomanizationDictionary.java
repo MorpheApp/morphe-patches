@@ -20,6 +20,7 @@ import java.io.OutputStream;
 import java.io.OutputStreamWriter;
 import java.io.Writer;
 import java.net.HttpURLConnection;
+import java.net.URI;
 import java.nio.charset.StandardCharsets;
 
 import app.morphe.extension.music.patches.lyrics.LyricsDirectories;
@@ -165,22 +166,57 @@ public final class RomanizationDictionary {
      * @throws FileNotFoundException If the server does not have the file.
      */
     static HttpURLConnection openConnection(String url, String reportedName) throws IOException {
-        HttpURLConnection connection = Requester.openConnection(url);
-        connection.setConnectTimeout(CONNECT_TIMEOUT_MS);
-        connection.setReadTimeout(READ_TIMEOUT_MS);
-        connection.setRequestProperty("User-Agent", "MorpheMusic");
-        // Android adds gzip by default: the header then reports the compressed length while the
-        // stream yields decompressed bytes, which breaks the length check of a download.
-        connection.setRequestProperty("Accept-Encoding", "identity");
+        return openConnection(url, reportedName, null);
+    }
 
-        final int status = connection.getResponseCode();
-        if (status == Requester.HTTP_STATUS_CODE_SUCCESS) return connection;
+    /**
+     * As {@link #openConnection(String, String)}, following redirects by hand so that
+     * {@code redirectAllowed}, when set, can refuse a target outside the folder a list
+     * agreed to fetch from. Automatic following would let a same-host address bounce the
+     * fetch anywhere.
+     */
+    static HttpURLConnection openConnection(String url, String reportedName,
+                                            @Nullable java.util.function.Predicate<String> redirectAllowed)
+            throws IOException {
+        String current = url;
+        int redirects = 0;
+        while (true) {
+            HttpURLConnection connection = Requester.openConnection(current);
+            connection.setConnectTimeout(CONNECT_TIMEOUT_MS);
+            connection.setReadTimeout(READ_TIMEOUT_MS);
+            connection.setRequestProperty("User-Agent", "MorpheMusic");
+            // Android adds gzip by default: the header then reports the compressed length while the
+            // stream yields decompressed bytes, which breaks the length check of a download.
+            connection.setRequestProperty("Accept-Encoding", "identity");
+            connection.setInstanceFollowRedirects(false);
 
-        connection.disconnect();
-        String message = "download of " + reportedName + " returned " + status;
-        throw status == Requester.HTTP_STATUS_CODE_NOT_FOUND
-                ? new FileNotFoundException(message)
-                : new IOException(message);
+            final int status = connection.getResponseCode();
+            if (status == Requester.HTTP_STATUS_CODE_SUCCESS) return connection;
+
+            boolean redirect = status == HttpURLConnection.HTTP_MOVED_PERM
+                    || status == HttpURLConnection.HTTP_MOVED_TEMP
+                    || status == HttpURLConnection.HTTP_SEE_OTHER
+                    || status == 307 || status == 308;
+            String location = redirect ? connection.getHeaderField("Location") : null;
+            connection.disconnect();
+            if (!redirect || location == null || ++redirects > 5) {
+                String message = "download of " + reportedName + " returned " + status;
+                throw status == Requester.HTTP_STATUS_CODE_NOT_FOUND
+                        ? new FileNotFoundException(message)
+                        : new IOException(message);
+            }
+            final String next;
+            try {
+                next = new URI(current).resolve(location).toString();
+            } catch (Exception ex) {
+                throw new IOException("download of " + reportedName + " has a bad redirect");
+            }
+            if (redirectAllowed != null && !redirectAllowed.test(next)) {
+                throw new IOException("download of " + reportedName
+                        + " redirected outside its allowed address");
+            }
+            current = next;
+        }
     }
 
     /**

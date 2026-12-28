@@ -44,7 +44,7 @@ public class RimeDictionaryReaderTest {
 
     private static WordReadingTable read(String dictionary, Map<String, String> imports)
             throws Exception {
-        return read(dictionary, fileName -> {
+        return read(dictionary, (context, fileName) -> {
             String imported = imports.get(fileName);
             return imported == null ? null : stream(imported);
         });
@@ -66,7 +66,10 @@ public class RimeDictionaryReaderTest {
     }
 
     @Test
-    public void readingWithoutWeightIsTheMainOne() throws Exception {
+    public void percentReadingOutranksAnUnweightedDuplicate() throws Exception {
+        // A percentage keeps its own number, so the reading the list marks 3% still beats an
+        // unweighted duplicate (the usual weight, 1); an unweighted reading in turn beats a
+        // reading weighted 0.
         WordReadingTable table = read("""
                 ---
                 name: test
@@ -75,23 +78,28 @@ public class RimeDictionaryReaderTest {
                 行\thaang4
                 一\tyi1\t98%
                 一\tyi2\t2%
+                字\tzi6
+                字\tci4\t0
                 """);
-        assertEquals("haang4", table.reading("行"));
+        assertEquals("hong4", table.reading("行"));
         assertEquals("yi1", table.reading("一"));
+        assertEquals("zi6", table.reading("字"));
     }
 
     @Test
     public void weights() {
-        assertEquals(0.05f, RimeDictionaryReader.parseWeight("5%"), 0);
-        assertEquals(1f, RimeDictionaryReader.parseWeight("100%"), 0);
+        // A percentage is its own number; an empty column is the usual weight (the main
+        // reading); a column holding a note is no weight at all.
+        assertEquals(5f, RimeDictionaryReader.parseWeight("5%"), 0);
+        assertEquals(100f, RimeDictionaryReader.parseWeight("100%"), 0);
         assertEquals(1f, RimeDictionaryReader.parseWeight(""), 0);
         assertEquals(249.5f, RimeDictionaryReader.parseWeight("249.5"), 0);
         assertEquals(0f, RimeDictionaryReader.parseWeight("0"), 0);
-        // Notes, and things that are not a weight.
-        assertEquals(1f, RimeDictionaryReader.parseWeight("#note"), 0);
-        assertEquals(1f, RimeDictionaryReader.parseWeight("NaN"), 0);
-        assertEquals(1f, RimeDictionaryReader.parseWeight("1.2.3"), 0);
-        assertEquals(1f, RimeDictionaryReader.parseWeight("-5"), 0);
+        assertEquals(0f, RimeDictionaryReader.parseWeight("#note"), 0);
+        assertEquals(0f, RimeDictionaryReader.parseWeight("NaN"), 0);
+        assertEquals(0f, RimeDictionaryReader.parseWeight("1.2.3"), 0);
+        assertEquals(0f, RimeDictionaryReader.parseWeight("-5"), 0);
+        assertEquals(0f, RimeDictionaryReader.parseWeight("1e999"), 0);
     }
 
     @Test
@@ -201,7 +209,7 @@ public class RimeDictionaryReaderTest {
                 "main.dict.yaml", "import_tables: [first]\n...\n字\tmain\n",
                 "first.dict.yaml", "import_tables: [second, main]\n...\n字\tfirst\n典\tfirst\n",
                 "second.dict.yaml", "import_tables: [first]\n...\n典\tsecond\n書\tsecond\n");
-        WordReadingTable table = read(files.get("main.dict.yaml"), fileName -> {
+        WordReadingTable table = read(files.get("main.dict.yaml"), (context, fileName) -> {
             opened.add(fileName);
             return files.containsKey(fileName) ? stream(files.get(fileName)) : null;
         });
@@ -215,7 +223,7 @@ public class RimeDictionaryReaderTest {
     public void missingImportIsLeftOutAndAFailedOneIsNot() throws Exception {
         String dictionary = "import_tables: [other]\n...\n字\tzi6\n";
         assertEquals(1, read(dictionary).size());
-        assertThrows(IOException.class, () -> read(dictionary, fileName -> {
+        assertThrows(IOException.class, () -> read(dictionary, (context, fileName) -> {
             throw new IOException("Connection reset");
         }));
     }
@@ -231,6 +239,47 @@ public class RimeDictionaryReaderTest {
         assertTrue("size: " + size, size >= MAX_WORDS && size < 1 << 10);
 
         assertEquals("zi6", read("...\n" + "x".repeat(1 << 20) + "\n字\tzi6\n").reading("字"));
+    }
+
+    @Test
+    public void headerlessListMayStartWithAWordWithoutReading() throws Exception {
+        WordReadingTable table = read("""
+                銀行家
+                銀\tngan4
+                行\thong4
+                家\tgaa1
+                """);
+        assertEquals("ngan4 hong4 gaa1", table.reading("銀行家"));
+    }
+
+    @Test
+    public void overlongLineIsDroppedWhole() throws Exception {
+        String longLine = "x".repeat(5000) + "\tzi6\n字\tzi6\n";
+        WordReadingTable table = read(longLine);
+        assertEquals("zi6", table.reading("字"));
+        assertEquals(1, table.size());
+    }
+
+    @Test
+    public void nestedImportsResolveBesideTheirImporter() throws Exception {
+        Map<String, String> files = Map.of(
+                "dir/main.dict.yaml", "import_tables: [sub]\n...\n字\tmain\n",
+                "dir/sub.dict.yaml", "import_tables: [leaf]\n...\n典\tsub\n",
+                "dir/leaf.dict.yaml", "...\n書\tleaf\n");
+        Path path = Files.createTempFile("rime-nested-test", ".bin");
+        path.toFile().deleteOnExit();
+        WordReadingTable.Builder builder = new WordReadingTable.Builder(path, MAGIC, 1 << 10, true);
+        new RimeDictionaryReader(builder, MAX_WORDS, RimeDictionaryStore.SILENT)
+                .read(stream(files.get("dir/main.dict.yaml")), (context, fileName) -> {
+                    String folder = context.substring(0, context.lastIndexOf('/') + 1);
+                    String imported = files.get(folder + fileName);
+                    return imported == null ? null : stream(imported);
+                }, "dir/main.dict.yaml");
+        builder.finish(0);
+        WordReadingTable table = WordReadingTable.open(path, MAGIC);
+        assertEquals("main", table.reading("字"));
+        assertEquals("sub", table.reading("典"));
+        assertEquals("leaf", table.reading("書"));
     }
 
     /** An archive of a few kilobytes can unpack to something like this. */
@@ -250,7 +299,7 @@ public class RimeDictionaryReaderTest {
                 Arrays.fill(bytes, offset, offset + length, (byte) 'x');
                 return length;
             }
-        }, fileName -> null);
+        }, (context, fileName) -> null);
         assertEquals(0, builder.size());
     }
 }

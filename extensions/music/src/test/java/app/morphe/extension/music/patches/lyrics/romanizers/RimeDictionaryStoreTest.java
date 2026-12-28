@@ -266,6 +266,7 @@ public class RimeDictionaryStoreTest {
         WordReadingTable table = read(LIST_URL, textFile(LIST));
 
         assertEquals(List.of("https://example.com/rime/main/names.dict.yaml",
+                "https://example.com/rime/main/names.dict.yml",
                 "https://example.com/rime/main/names.yaml"), requested);
         assertEquals("zi6", table.reading("字"));
         assertEquals("hoeng1 gong2", table.reading("香港"));
@@ -316,6 +317,26 @@ public class RimeDictionaryStoreTest {
         assertNull(RimeDictionaryStore.importUrl(LIST_URL, "../other/base.dict.yaml"));
         assertEquals("https://example.com/rime/main/https://other.com/base.dict.yaml",
                 RimeDictionaryStore.importUrl(LIST_URL, "https://other.com/base.dict.yaml"));
+    }
+
+    @Test
+    public void importUrlRejectsEncodedAndQueryCandidates() throws Exception {
+        assertNull(RimeDictionaryStore.importUrl(LIST_URL, "%2e%2e/secret.yaml"));
+        assertNull(RimeDictionaryStore.importUrl(LIST_URL, "part.yaml?x=1"));
+        assertNull(RimeDictionaryStore.importUrl(LIST_URL, "sub/../../secret.yaml"));
+    }
+
+    @Test
+    public void redirectGuardStaysBesideTheList() {
+        String base = "https://example.com/rime/main/example.dict.yaml";
+        assertTrue(RimeDictionaryStore.isAllowedImportRedirect(base,
+                "https://example.com/rime/main/part.dict.yaml"));
+        assertFalse(RimeDictionaryStore.isAllowedImportRedirect(base,
+                "https://other.example/rime/main/part.dict.yaml"));
+        assertFalse(RimeDictionaryStore.isAllowedImportRedirect(base,
+                "https://example.com/rime/other/part.dict.yaml"));
+        assertFalse(RimeDictionaryStore.isAllowedImportRedirect(base,
+                "http://example.com/rime/main/part.dict.yaml"));
     }
 
     private static WordReadingTable read(String url, File list) throws Exception {

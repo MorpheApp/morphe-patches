@@ -951,8 +951,8 @@ public final class LyricsManager {
         suppressForRequest = -1;
 
         Lyrics current = currentLyrics;
-        // Without lyrics on screen this only looks them up again.
-        chosenByUser = current != null;
+        // What this tap ends up showing is marked as chosen where it is published below,
+        // except when it is merely the fallback after the word-synced candidates ran out.
         // Word timings are not given up while there are other lyrics that have them.
         final boolean wordSyncedFirst = Settings.LYRICS_WORD_SYNC.get()
                 && current != null && LyricsRequests.syncRank(current) == 2;
@@ -967,7 +967,7 @@ public final class LyricsManager {
             if (refreshEmbeddedLyrics(id, searchTrack)) {
                 return;
             }
-            if (pollAndPublishNext(id, track, wordSyncedFirst)) {
+            if (pollAndPublishNext(id, track, wordSyncedFirst, true)) {
                 return;
             }
 
@@ -983,14 +983,14 @@ public final class LyricsManager {
                 collectRemainingCandidates(id, queryTrack != null ? queryTrack : searchTrack,
                         providers, queryTrack != null);
 
-                if (pollAndPublishNext(id, track, wordSyncedFirst)) {
+                if (pollAndPublishNext(id, track, wordSyncedFirst, true)) {
                     return;
                 }
                 if (id == requestId.get()) {
                     phase2Done = true;
                 }
             }
-            if (wordSyncedFirst && pollAndPublishNext(id, track, false)) {
+            if (wordSyncedFirst && pollAndPublishNext(id, track, false, false)) {
                 return;
             }
 
@@ -1040,6 +1040,12 @@ public final class LyricsManager {
         if (!shouldRefreshLocal(current, prepared)) {
             return false;
         }
+        // A changed file that loses word timings does not take them from lyrics on screen
+        // that have them; the provider candidates get their turn first instead.
+        if (LyricsRequests.syncRank(current) == 2 && LyricsRequests.syncRank(prepared) < 2) {
+            return false;
+        }
+        chosenByUser = true;
         publishFromLookup(id, embedded);
         return true;
     }
@@ -1082,6 +1088,7 @@ public final class LyricsManager {
         if (!shouldWrapToLocal(currentLyrics, embedded)) {
             return false;
         }
+        chosenByUser = true;
         publishFromLookup(id, embedded);
         return true;
     }
@@ -1096,7 +1103,8 @@ public final class LyricsManager {
     }
 
     /** @param onlyWordSynced Whether to leave candidates without word timings in the queue. */
-    private boolean pollAndPublishNext(int id, TrackInfo track, boolean onlyWordSynced) {
+    private boolean pollAndPublishNext(int id, TrackInfo track, boolean onlyWordSynced,
+                                       boolean markChosen) {
         while (true) {
             ScoredCandidate next;
             synchronized (candidateQueue) {
@@ -1111,6 +1119,7 @@ public final class LyricsManager {
             if (next.lyrics() != currentLyrics
                     && !shownFingerprints.contains(LyricsMatch.fingerprint(next.lyrics()))
                     && LyricsMatch.isValidLyrics(next.lyrics(), track)) {
+                if (markChosen) chosenByUser = true;
                 publishFromLookup(id, next.lyrics());
                 return true;
             }
@@ -1590,8 +1599,16 @@ public final class LyricsManager {
                 Logger.printDebug(() -> "Skipping stale preference write for videoId=" + videoId);
                 return;
             }
-            LyricsCache.putPreference(videoId, track,
-                    queryTitle, queryArtist, shown, queue, fingerprint, chosen);
+            // A lyric without word timings never overwrites a remembered one that has them
+            // when the shown lyric was picked; the picked one stays the saved choice.
+            LyricsPreference existing = LyricsCache.getPreference(videoId, track);
+            boolean keepExistingWordSynced = chosen && existing != null
+                    && LyricsRequests.syncRank(existing.preferred()) == 2
+                    && LyricsRequests.syncRank(shown) < 2;
+            if (!keepExistingWordSynced) {
+                LyricsCache.putPreference(videoId, track,
+                        queryTitle, queryArtist, shown, queue, fingerprint, chosen);
+            }
             if (writeBackSource != null
                     && writeBackSource != Lyrics.NOT_FOUND
                     && !writeBackSource.isEmpty()

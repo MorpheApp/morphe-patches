@@ -40,13 +40,23 @@ final class RimeDictionaryReader {
     /** Opens the files a dictionary imports. */
     interface Imports {
 
-        /** Null when there is no such file. */
+        /**
+         * Null when there is no such file.
+         *
+         * @param context  The list that imports it: its address for a fetched list, its entry
+         *                 name for one inside an archive. Imports resolve beside the list
+         *                 that names them, not beside the main list.
+         * @param fileName The imported list's name, with one candidate suffix already added.
+         */
         @Nullable
-        InputStream open(String fileName) throws IOException;
+        InputStream open(String context, String fileName) throws IOException;
     }
 
-    private static final String[] IMPORT_SUFFIXES = {".dict.yaml", ".yaml", ""};
+    private static final String[] IMPORT_SUFFIXES = {".dict.yaml", ".dict.yml", ".yaml", ".yml", ""};
     private static final int MAX_IMPORTS = 32;
+    /** How long one whole list, its imports included, may take to read. */
+    private static final long READ_DEADLINE_NANOS =
+            java.util.concurrent.TimeUnit.SECONDS.toNanos(120);
     /**
      * A word list of a few hundred thousand lines is already far past a useful size, and the
      * largest real one seen is about twenty million characters. A tiny archive could otherwise
@@ -56,6 +66,8 @@ final class RimeDictionaryReader {
     /** Words listed without a reading are kept in memory until everything else is read. */
     private static final int MAX_WORDS_WITHOUT_READING = 1 << 18;
     private static final int MAX_LINE_LENGTH = 1 << 12;
+    /** Characters of composed reading a word without one may reach before it is left out. */
+    private static final int MAX_COMPOSED_READING_CHARS = 512;
     private static final char BYTE_ORDER_MARK = 0xFEFF;
     private static final Pattern HEADER_KEY = Pattern.compile("[A-Za-z_][A-Za-z0-9_-]*\\s*:.*");
     private static final Pattern WEIGHT =
@@ -67,12 +79,17 @@ final class RimeDictionaryReader {
     private final WordReadingTable.Builder builder;
     private final int maxWords;
     private final RomanizationDictionary.Listener listener;
-    private final Queue<String> imports = new ArrayDeque<>();
+    private final long deadlineNanos = System.nanoTime() + READ_DEADLINE_NANOS;
+    private final Queue<ImportRef> imports = new ArrayDeque<>();
     private final List<Word> wordsWithoutReading = new ArrayList<>();
     /** What a character is read as inside of words without a reading, where that differs. */
     private final Map<String, String> stems = new HashMap<>();
     private long charsRead;
     private int linesRead;
+
+    /** One imported list and the list that imported it, whose folder it resolves beside. */
+    private record ImportRef(String context, String name) {
+    }
 
     /** @param maxWords When to stop, as a table that is almost full takes very long to add to. */
     RimeDictionaryReader(WordReadingTable.Builder builder, int maxWords,
@@ -83,13 +100,20 @@ final class RimeDictionaryReader {
     }
 
     void read(InputStream dictionary, Imports importedFiles) throws IOException {
-        read(dictionary);
+        read(dictionary, importedFiles, "");
+    }
+
+    void read(InputStream dictionary, Imports importedFiles, String context) throws IOException {
+        readList(dictionary, importedFiles, context);
 
         Set<String> known = new HashSet<>();
-        String name;
-        while ((name = imports.poll()) != null && !isFull()) {
-            if (known.size() < MAX_IMPORTS && known.add(name)) {
-                readImport(name, importedFiles);
+        // The main list itself, so a list importing it by name is not read a second time
+        // under its name in its own folder.
+        if (!context.isEmpty()) known.add(stripSuffix(context));
+        ImportRef ref;
+        while ((ref = imports.poll()) != null && !isFull()) {
+            if (known.size() < MAX_IMPORTS && known.add(importKey(ref))) {
+                readImport(ref, importedFiles);
             }
         }
 
@@ -98,22 +122,63 @@ final class RimeDictionaryReader {
         listener.onBuilding(100);
     }
 
-    private void readImport(String name, Imports importedFiles) throws IOException {
+    /**
+     * The identity an imported file is read once under: where it resolves beside its importer,
+     * without a suffix or leading ./, so {@code foo}, {@code foo.dict.yaml} and {@code ./foo}
+     * imported from two lists in one folder are the same file.
+     */
+    private static String importKey(ImportRef ref) {
+        String name = ref.name().trim();
+        while (name.startsWith("./")) name = name.substring(2);
+        return stripSuffix(childContext(ref.context(), name));
+    }
+
+    private static String stripSuffix(String name) {
+        String lower = name.toLowerCase(java.util.Locale.ROOT);
         for (String suffix : IMPORT_SUFFIXES) {
-            InputStream dictionary = importedFiles.open(name + suffix);
+            if (!suffix.isEmpty() && lower.endsWith(suffix)) {
+                return name.substring(0, name.length() - suffix.length());
+            }
+        }
+        return name;
+    }
+
+    private void readImport(ImportRef ref, Imports importedFiles) throws IOException {
+        IOException failure = null;
+        for (String suffix : IMPORT_SUFFIXES) {
+            String candidate = ref.name() + suffix;
+            InputStream dictionary;
+            try {
+                dictionary = importedFiles.open(ref.context(), candidate);
+            } catch (java.io.FileNotFoundException ex) {
+                continue;
+            } catch (IOException ex) {
+                // Another spelling may still exist; only a list nobody could open fails.
+                if (failure == null) failure = ex;
+                continue;
+            }
             if (dictionary != null) {
-                read(dictionary);
+                readList(dictionary, importedFiles, childContext(ref.context(), candidate));
                 return;
             }
         }
-        Logger.printDebug(() -> "Rime dictionary imports a file that does not exist: " + name);
+        if (failure != null) throw failure;
+        Logger.printDebug(() -> "Rime dictionary imports a file that does not exist: " + ref.name());
+    }
+
+    /** The address or entry name of an imported file, from its importer's and its file name. */
+    private static String childContext(String context, String fileName) {
+        int slash = context.lastIndexOf('/');
+        return slash < 0 ? fileName : context.substring(0, slash + 1) + fileName;
     }
 
     private boolean isFull() {
-        return charsRead > MAX_CHARS || builder.size() >= maxWords;
+        return charsRead > MAX_CHARS || builder.size() >= maxWords
+                || System.nanoTime() > deadlineNanos;
     }
 
-    private void read(InputStream dictionary) throws IOException {
+    private void readList(InputStream dictionary, Imports importedFiles, String context)
+            throws IOException {
         Header header = new Header();
         boolean inHeader = true;
         boolean hasComments = true;
@@ -128,7 +193,7 @@ final class RimeDictionaryReader {
                 if (inHeader) {
                     final boolean isEnd = line.trim().equals("...");
                     // Some lists have no header, or one without an end.
-                    inHeader = !isEnd && !isWord(line);
+                    inHeader = !isEnd && !isWord(line, header);
                     if (inHeader) header.read(line);
                     if (inHeader || isEnd) continue;
                 }
@@ -140,13 +205,19 @@ final class RimeDictionaryReader {
                 readWord(line.split("\t"), header);
             }
         }
-        imports.addAll(header.imports);
+        for (String name : header.imports) imports.add(new ImportRef(context, name));
     }
 
-    private static boolean isWord(String headerLine) {
+    private static boolean isWord(String headerLine, Header header) {
         String text = headerLine.trim();
-        return text.indexOf('\t') > 0 && !text.startsWith("#") && !text.startsWith("-")
-                && !HEADER_KEY.matcher(text).matches();
+        if (text.isEmpty() || text.startsWith("#") || text.startsWith("-")
+                || text.equals("---") || HEADER_KEY.matcher(text).matches()) {
+            return false;
+        }
+        // Inside a block or flow list only a tabbed row opens the data; a continuation line
+        // has no tab. Outside a list any other line opens it, tab or not: a headerless list
+        // may start with a word that carries no reading.
+        return !header.hasOpenList() || text.indexOf('\t') > 0;
     }
 
     private void readWord(String[] fields, Header header) {
@@ -154,6 +225,8 @@ final class RimeDictionaryReader {
         if (text.isEmpty() || text.length() > WordReadingTable.MAX_WORD_LENGTH) return;
 
         String stem = header.field(fields, "stem");
+        final int stemCut = stem.indexOf('[');
+        if (stemCut >= 0) stem = stem.substring(0, stemCut).trim();
         if (!stem.isEmpty() && stems.size() < MAX_WORDS_WITHOUT_READING) stems.put(text, stem);
 
         final float weight = parseWeight(header.field(fields, "weight"));
@@ -169,15 +242,27 @@ final class RimeDictionaryReader {
         }
     }
 
-    /** A share of the usual weight, such as 5%, or an absolute weight. */
+    /**
+     * A share of the usual weight, such as 5%, or an absolute weight. An empty column is the
+     * usual weight itself — the main reading. A percentage keeps its own number (98% weighs
+     * 98), so it outranks an unweighted duplicate the way the list's author meant it to,
+     * instead of losing to the usual weight at 0.98. A column holding something else, such
+     * as a note, is not a weight at all and weighs nothing, so it never becomes the main
+     * reading by default.
+     */
     static float parseWeight(String text) {
-        // Some lists have notes in this column.
-        if (!WEIGHT.matcher(text).matches()) return WordReadingTable.DEFAULT_WEIGHT;
+        String value = text.trim();
+        if (value.isEmpty()) return WordReadingTable.DEFAULT_WEIGHT;
+        if (!WEIGHT.matcher(value).matches()) return 0f;
 
-        return text.endsWith("%")
-                ? Float.parseFloat(text.substring(0, text.length() - 1)) / 100
-                        * WordReadingTable.DEFAULT_WEIGHT
-                : Float.parseFloat(text);
+        final float parsed;
+        try {
+            parsed = Float.parseFloat(
+                    value.endsWith("%") ? value.substring(0, value.length() - 1) : value);
+        } catch (NumberFormatException ex) {
+            return 0f;
+        }
+        return Float.isFinite(parsed) && parsed >= 0 ? parsed : 0f;
     }
 
     /** Reads the words listed without a reading the way the words they consist of are read. */
@@ -207,7 +292,9 @@ final class RimeDictionaryReader {
             if (builder.words.reading(word.text) != null) continue;
 
             String reading = HanRomanizer.romanizeWord(word.text, readings);
-            if (reading != null) builder.put(word.text, reading, word.weight);
+            if (reading != null && reading.length() <= MAX_COMPOSED_READING_CHARS) {
+                builder.put(word.text, reading, word.weight);
+            }
         }
     }
 
@@ -246,6 +333,10 @@ final class RimeDictionaryReader {
             }
         }
 
+        boolean hasOpenList() {
+            return openList != null;
+        }
+
         /** Empty if a line does not have the column. */
         String field(String[] fields, String column) {
             final int index = (columns.isEmpty() ? DEFAULT_COLUMNS : columns).indexOf(column);
@@ -259,26 +350,37 @@ final class RimeDictionaryReader {
         private final char[] buffer = new char[1 << 13];
         private int position;
         private int length;
+        private boolean finished;
 
         LineReader(InputStream in) {
             reader = new InputStreamReader(in, StandardCharsets.UTF_8);
         }
 
-        /** Null at the end. The rest of a line that is too long is left out. */
+        /** Null at the end. A line longer than the limit is dropped whole, never truncated into a word. */
         @Nullable
         String readLine() throws IOException {
+            if (finished) return null;
             StringBuilder line = new StringBuilder();
+            boolean overflow = false;
             while (true) {
                 if (position == length) {
                     position = 0;
                     length = isFull() ? 0 : Math.max(0, reader.read(buffer));
-                    if (length == 0) return Utils.isEmpty(line) ? null : line.toString();
+                    if (length == 0) {
+                        finished = true;
+                        return overflow ? "" : (Utils.isEmpty(line) ? null : line.toString());
+                    }
                     charsRead += length;
                 }
 
                 final char c = buffer[position++];
-                if (c == '\n' || c == '\r') return line.toString();
-                if (c != BYTE_ORDER_MARK && line.length() < MAX_LINE_LENGTH) line.append(c);
+                if (c == '\n' || c == '\r') return overflow ? "" : line.toString();
+                if (c == BYTE_ORDER_MARK) continue;
+                if (line.length() < MAX_LINE_LENGTH && !overflow) {
+                    line.append(c);
+                } else {
+                    overflow = true;
+                }
             }
         }
 

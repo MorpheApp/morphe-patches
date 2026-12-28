@@ -194,6 +194,11 @@ public final class WordReadingTable {
         return entryCount;
     }
 
+    /** Whether every record carries its reading's weight (tables built since weights were kept). */
+    boolean weighted() {
+        return weighted;
+    }
+
     /**
      * Writes a table. Words go in as they are read, so a dictionary of a few hundred
      * megabytes never has to be held anywhere.
