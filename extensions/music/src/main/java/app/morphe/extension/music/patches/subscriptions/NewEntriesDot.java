@@ -8,15 +8,11 @@
 package app.morphe.extension.music.patches.subscriptions;
 
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PixelFormat;
-import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.view.Gravity;
 import android.widget.ImageView;
+
+import androidx.annotation.NonNull;
 
 import java.lang.ref.WeakReference;
 import java.util.Arrays;
@@ -28,6 +24,8 @@ import java.util.stream.Collectors;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.SinglePaintDrawable;
+import app.morphe.extension.shared.ui.ViewDirection;
 
 /**
  * Dot on the Subscriptions button if there are entries that were not there when the page was open last.
@@ -83,7 +81,6 @@ public final class NewEntriesDot {
                 } else {
                     icon.setForeground(hasNewEntries(ids, Settings.SUBSCRIPTIONS_SEEN_ENTRIES.get())
                             ? new DotDrawable(icon) : null);
-                    icon.setForegroundGravity(Gravity.TOP | Gravity.END);
                 }
             });
         });
@@ -101,15 +98,14 @@ public final class NewEntriesDot {
     }
 
     /**
-     * Dot at the top right corner of the icon itself. The image view can be larger than the icon drawn in it.
+     * Dot at the top end corner of the icon. The image view fills the height of the button that the label
+     * does not use, so without the label it is much taller than the icon, which is drawn in the middle of it.
      */
-    private static final class DotDrawable extends Drawable {
-        private static final int SIZE = Dim.dp7;
+    private static final class DotDrawable extends SinglePaintDrawable {
+        private static final float RADIUS = Dim.dp7 / 2f;
 
         private final ImageView icon;
-        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final Rect bounds = new Rect();
-        private final RectF drawn = new RectF();
+        private final RectF iconBounds = new RectF();
 
         DotDrawable(ImageView icon) {
             this.icon = icon;
@@ -117,52 +113,18 @@ public final class NewEntriesDot {
         }
 
         @Override
-        public void draw(Canvas canvas) {
+        public void draw(@NonNull Canvas canvas) {
             Drawable image = icon.getDrawable();
             if (image == null) return;
 
-            Rect iconBounds = image.getBounds();
-            if (iconBounds.isEmpty()) {
-                iconBounds.set(0, 0, image.getIntrinsicWidth(), image.getIntrinsicHeight());
-            }
-            if (iconBounds.isEmpty()) return;
+            iconBounds.set(image.getBounds());
+            icon.getImageMatrix().mapRect(iconBounds);
+            iconBounds.offset(icon.getPaddingLeft(), icon.getPaddingTop());
 
-            drawn.set(iconBounds);
-            Matrix matrix = icon.getImageMatrix();
-            if (!matrix.isIdentity()) {
-                matrix.mapRect(drawn);
-            }
-            drawn.offset(icon.getPaddingLeft(), icon.getPaddingTop());
-
-            final float radius = SIZE / 2f;
-            canvas.drawCircle(drawn.right - radius, drawn.top + radius, radius, paint);
-        }
-
-        @Override
-        public int getIntrinsicWidth() {
-            return SIZE;
-        }
-
-        @Override
-        public int getIntrinsicHeight() {
-            return SIZE;
-        }
-
-        @Override
-        public void setAlpha(int alpha) {
-            paint.setAlpha(alpha);
-            invalidateSelf();
-        }
-
-        @Override
-        public void setColorFilter(ColorFilter colorFilter) {
-            paint.setColorFilter(colorFilter);
-            invalidateSelf();
-        }
-
-        @Override
-        public int getOpacity() {
-            return PixelFormat.TRANSLUCENT;
+            final float x = ViewDirection.isRightToLeft(icon)
+                    ? iconBounds.left + RADIUS
+                    : iconBounds.right - RADIUS;
+            canvas.drawCircle(x, iconBounds.top + RADIUS, RADIUS, paint);
         }
     }
 }
