@@ -226,14 +226,9 @@ public class PreferredCaptionLanguagePatch {
             }
             AutoCaptionsPatch.clearPendingChannelVisibility(manager);
             if (CaptionChannelMemory.isVisibilityMemoryEnabled() && AutoCaptionsPatch.isRegularForeground(manager)) {
-                String regularVideo = VideoInformation.getRegularVideoId();
-                String trackVideoId = trackVideo(enabled ? track : manager.patch_getSelectedCaptionTrack());
-                String channelId = CaptionChannelMemory.resolveChannelIdForVideo(
-                        trackVideoId, regularVideo, VideoInformation.isRegularVideoIdSet(),
-                        VideoInformation.getRegularChannelId());
-                if (channelId != null) {
-                    CaptionChannelMemory.set(Choice.VISIBILITY, channelId, enabled);
-                }
+                String captionVideo = trackVideo(enabled ? track : manager.patch_getSelectedCaptionTrack());
+                CaptionChannelMemory.set(Choice.VISIBILITY,
+                        CaptionChannelMemory.regularChannelId(captionVideo), enabled);
             }
             if (!enabled) {
                 CaptionTracks.onSelectionCleared(manager);

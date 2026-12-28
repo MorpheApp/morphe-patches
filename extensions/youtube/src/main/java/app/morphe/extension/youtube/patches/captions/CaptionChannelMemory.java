@@ -71,8 +71,12 @@ public final class CaptionChannelMemory {
     @Nullable
     private static String cachedStyle;
     private static Map<String, ChannelMemory> cached = Collections.emptyMap();
-    @Nullable private static String pendingBilingualVideoId;
-    @Nullable private static Boolean pendingBilingualChoice;
+    /**
+     * Bilingual choice made before the channel of the video was known.
+     */
+    @Nullable
+    private static String pendingBilingualVideoId;
+    private static boolean pendingBilingualChoice;
 
     private CaptionChannelMemory() {}
 
@@ -85,76 +89,80 @@ public final class CaptionChannelMemory {
     }
 
     /**
-     * Saved choices apply only to the regular video in front, because the channel ID belongs to it.
+     * @return If bilingual captions can be on for some video.
+     */
+    static boolean canEnableBilingual() {
+        return Settings.DUAL_CAPTIONS_ENABLED.get() || isBilingualMemoryEnabled();
+    }
+
+    /**
+     * Saved choices apply only to the video of the regular player while it is in front.
      */
     static boolean isBilingualEnabledForVideo(@Nullable String videoId) {
-        boolean fallback = Settings.DUAL_CAPTIONS_ENABLED.get();
+        final boolean fallback = Settings.DUAL_CAPTIONS_ENABLED.get();
         if (!isBilingualMemoryEnabled() || VideoInformation.isShortsPlayerInFront()
                 || videoId == null || videoId.isEmpty()) {
             return fallback;
         }
-        Boolean pending = pendingBilingualForVideo(videoId);
-        if (pending != null) return pending;
-        String channelId = resolveChannelIdForVideo(
-                videoId, VideoInformation.getVideoId(), VideoInformation.isVideoIdSet(),
-                VideoInformation.getChannelId());
-        Boolean saved = get(Choice.BILINGUAL, channelId);
+        synchronized (CaptionChannelMemory.class) {
+            if (videoId.equals(pendingBilingualVideoId)) return pendingBilingualChoice;
+        }
+        Boolean saved = get(Choice.BILINGUAL, regularChannelId(videoId));
         return saved != null ? saved : fallback;
     }
 
+    /**
+     * @param captionVideoId Video of the captions, or null if it is not known.
+     * @return Channel of the video of the regular player.
+     *         Null if it is not known yet, or if the captions belong to another video.
+     */
     @Nullable
-    static String resolveChannelIdForVideo(@Nullable String trackVideoId, String playerVideoId,
-                                           boolean playerVideoIdSet, @Nullable String playerChannelId) {
-        if (playerChannelId == null || playerChannelId.isEmpty()) return null;
-        if (playerVideoIdSet && trackVideoId != null && !trackVideoId.isEmpty()
-                && !trackVideoId.equals(playerVideoId)) {
-            return null;
-        }
-        return playerChannelId;
+    static String regularChannelId(@Nullable String captionVideoId) {
+        return channelIdForCaptions(captionVideoId, VideoInformation.getRegularPlayerVideoId(),
+                VideoInformation.getRegularChannelId());
     }
 
     /**
-     * Records a manual bilingual switch change. When per-channel memory is enabled,
-     * only the channel choice is updated so unvisited channels keep their default.
+     * @param loadedVideoId Empty if the player did not publish its video yet. The channel is cleared
+     *                      when a video starts, so a channel that is set is already the new one.
      */
-    static synchronized void recordBilingualChoice(@Nullable String videoId, @Nullable String channelId,
-                                                   boolean enabled) {
+    @Nullable
+    static String channelIdForCaptions(@Nullable String captionVideoId, String loadedVideoId, String channelId) {
+        if (channelId.isEmpty()) return null;
+        return captionVideoId == null || loadedVideoId.isEmpty() || captionVideoId.equals(loadedVideoId)
+                ? channelId : null;
+    }
+
+    /**
+     * Saves a change of the Bilingual captions switch. With channel memory it is saved only for the
+     * channel, and the default of other channels does not change. Shorts always change the default.
+     *
+     * @param videoId Regular video the switch was changed for.
+     */
+    static synchronized void saveBilingualChoice(String videoId, boolean enabled) {
         if (!isBilingualMemoryEnabled()) {
-            pendingBilingualVideoId = null;
-            pendingBilingualChoice = null;
             Settings.DUAL_CAPTIONS_ENABLED.save(enabled);
-            return;
-        }
-        if (set(Choice.BILINGUAL, channelId, enabled)) {
+            // Turning on channel memory again must not restore choices older than this one.
+            clear(Choice.BILINGUAL);
+        } else if (VideoInformation.isShortsPlayerInFront() || videoId.isEmpty()) {
+            Settings.DUAL_CAPTIONS_ENABLED.save(enabled);
+        } else if (set(Choice.BILINGUAL, regularChannelId(videoId), enabled)) {
             pendingBilingualVideoId = null;
-            pendingBilingualChoice = null;
-        } else if (videoId != null && !videoId.isEmpty()) {
+        } else {
             pendingBilingualVideoId = videoId;
             pendingBilingualChoice = enabled;
-        } else {
-            Settings.DUAL_CAPTIONS_ENABLED.save(enabled);
         }
     }
 
     /**
-     * Saves a manual bilingual switch that was toggled before the channel ID arrived.
+     * Saves a bilingual choice that was made before the channel of the video was known.
      */
-    static synchronized boolean flushPendingBilingual(@Nullable String videoId, @Nullable String channelId) {
-        if (!isBilingualMemoryEnabled() || pendingBilingualChoice == null || pendingBilingualVideoId == null) {
-            return false;
-        }
-        if (videoId == null || !pendingBilingualVideoId.equals(videoId)) return false;
-        boolean saved = set(Choice.BILINGUAL, channelId, pendingBilingualChoice);
-        if (saved) {
+    static synchronized void savePendingBilingualChoice() {
+        if (pendingBilingualVideoId != null
+                && pendingBilingualVideoId.equals(VideoInformation.getRegularPlayerVideoId())
+                && set(Choice.BILINGUAL, VideoInformation.getRegularChannelId(), pendingBilingualChoice)) {
             pendingBilingualVideoId = null;
-            pendingBilingualChoice = null;
         }
-        return saved;
-    }
-
-    @Nullable
-    private static synchronized Boolean pendingBilingualForVideo(String videoId) {
-        return videoId.equals(pendingBilingualVideoId) ? pendingBilingualChoice : null;
     }
 
     /**
@@ -205,7 +213,6 @@ public final class CaptionChannelMemory {
     public static synchronized void clear(Choice choice) {
         if (choice == Choice.BILINGUAL) {
             pendingBilingualVideoId = null;
-            pendingBilingualChoice = null;
         }
         update(without(channels(), choice));
     }

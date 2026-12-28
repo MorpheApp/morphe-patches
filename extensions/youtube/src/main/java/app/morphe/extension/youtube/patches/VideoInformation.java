@@ -862,38 +862,11 @@ public final class VideoInformation extends BaseVideoInformation {
     }
 
     /**
-     * @return The channel ID of the video of the regular player.
+     * @return The channel ID of the video of the regular player, also while the Shorts player is in front,
+     *         or an empty string if it is not known yet.
      */
     public static String getRegularChannelId() {
         return regularPlayerVideo.channelId;
-    }
-
-    /**
-     * @return The channel name of the video of the regular player.
-     */
-    public static String getRegularChannelName() {
-        return regularPlayerVideo.channelName;
-    }
-
-    /**
-     * @return The video ID of the regular player.
-     */
-    public static String getRegularVideoId() {
-        return regularPlayerVideo.videoId;
-    }
-
-    /**
-     * @return If the video ID of the regular player has been published for the current playback.
-     */
-    public static boolean isRegularVideoIdSet() {
-        return regularPlayerVideo.videoIdSet;
-    }
-
-    /**
-     * @return If the video ID of the foreground player has been published for the current playback.
-     */
-    public static boolean isVideoIdSet() {
-        return getPlayerVideo().videoIdSet;
     }
 
     /**

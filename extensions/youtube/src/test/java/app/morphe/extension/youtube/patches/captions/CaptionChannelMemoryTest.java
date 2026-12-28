@@ -106,28 +106,17 @@ public class CaptionChannelMemoryTest {
     }
 
     @Test
-    public void channelIdResolutionRejectsMismatchedPublishedVideos() {
-        assertEquals("UCb", CaptionChannelMemory.resolveChannelIdForVideo("V2", "V2", true, "UCb"));
-        assertNull(CaptionChannelMemory.resolveChannelIdForVideo("V2", "V1", true, "UCa"));
-        assertEquals("UCb", CaptionChannelMemory.resolveChannelIdForVideo("V2", "V1", false, "UCb"));
-        assertEquals("UCa", CaptionChannelMemory.resolveChannelIdForVideo("V1", "V1", false, "UCa"));
-        assertNull(CaptionChannelMemory.resolveChannelIdForVideo("V2", "V2", true, ""));
-        assertNull(CaptionChannelMemory.resolveChannelIdForVideo("V2", "V2", true, null));
+    public void channelIsUsedOnlyForCaptionsOfItsVideo() {
+        assertEquals("UCb", CaptionChannelMemory.channelIdForCaptions("V2", "V2", "UCb"));
+        assertNull(CaptionChannelMemory.channelIdForCaptions("V2", "V1", "UCa"));
+        // The channel is known before the video is published.
+        assertEquals("UCb", CaptionChannelMemory.channelIdForCaptions("V2", "", "UCb"));
+        assertEquals("UCb", CaptionChannelMemory.channelIdForCaptions(null, "V2", "UCb"));
+        assertNull(CaptionChannelMemory.channelIdForCaptions("V2", "V2", ""));
     }
 
     @Test
-    public void channelVisibilityReappliesOnlyWhenEffectiveChoiceChanges() {
-        assertFalse(AutoCaptionsPatch.shouldReapplyChannelVisibility(null, null));
-        assertFalse(AutoCaptionsPatch.shouldReapplyChannelVisibility(true, true));
-        assertFalse(AutoCaptionsPatch.shouldReapplyChannelVisibility(false, false));
-        assertTrue(AutoCaptionsPatch.shouldReapplyChannelVisibility(null, true));
-        assertTrue(AutoCaptionsPatch.shouldReapplyChannelVisibility(null, false));
-        assertTrue(AutoCaptionsPatch.shouldReapplyChannelVisibility(true, false));
-        assertTrue(AutoCaptionsPatch.shouldReapplyChannelVisibility(false, null));
-    }
-
-    @Test
-    public void forcedCaptionsFollowManualAndChannelVisibility() {
+    public void forcedCaptionsFollowTheChoiceOfTheChannel() {
         assertFalse(AutoCaptionsPatch.showForcedCaptions(AutoCaptionsStyle.DEFAULT, ManualVisibility.OFF));
         assertFalse(AutoCaptionsPatch.showForcedCaptions(AutoCaptionsStyle.BOTH_ENABLED, ManualVisibility.OFF));
         assertTrue(AutoCaptionsPatch.showForcedCaptions(AutoCaptionsStyle.BOTH_DISABLED, ManualVisibility.ON));
