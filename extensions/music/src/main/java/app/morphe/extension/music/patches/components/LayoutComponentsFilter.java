@@ -8,6 +8,7 @@
 package app.morphe.extension.music.patches.components;
 
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
@@ -39,6 +40,11 @@ public final class LayoutComponentsFilter extends Filter {
      * Resource id of the search box, resolved on first use.
      */
     private static int searchEditTextId;
+
+    /**
+     * Resource id of the button that collapses the player, resolved on first use.
+     */
+    private static int collapseButtonId;
 
     private final StringFilterGroup downloadButton;
     private final StringFilterGroup lyricsShareButton;
@@ -235,6 +241,36 @@ public final class LayoutComponentsFilter extends Filter {
      */
     public static void hideFloatingPlayButton(View view) {
         Utils.hideViewByRemovingFromParentUnderCondition(Settings.HIDE_FLOATING_PLAY_BUTTON, view);
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param view The collapse button, or a view that contains it.
+     */
+    public static void hideCollapseArrow(View view) {
+        if (!Settings.HIDE_PLAYER_ARROWS.get()) return;
+
+        try {
+            if (collapseButtonId == 0) {
+                collapseButtonId = ResourceUtils.getIdIdentifier("player_collapse_button");
+            }
+            // Only the image is hidden, so the button still takes taps and keeps its place.
+            if (view.findViewById(collapseButtonId) instanceof ImageView button) {
+                button.setImageAlpha(0);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "hideCollapseArrow failure", ex);
+        }
+    }
+
+    /**
+     * Injection point.
+     *
+     * @return If the arrow next to the song title should not be added.
+     */
+    public static boolean hideTitleArrow() {
+        return Settings.HIDE_PLAYER_ARROWS.get();
     }
 
     /**
