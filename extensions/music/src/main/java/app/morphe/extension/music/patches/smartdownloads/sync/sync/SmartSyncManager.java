@@ -30,6 +30,7 @@ public final class SmartSyncManager {
     private static final String KEY_LAST_MS = "last_sync_ms";
     private static final String KEY_HASH = "last_payload_hash";
     private static final String KEY_CHECKED = "initial_restore_checked";
+    private static final String KEY_WELCOME_PENDING = "welcome_banner_pending";
 
     public interface Bridge {
         SmartSyncPayload exportFullState();
@@ -40,6 +41,14 @@ public final class SmartSyncManager {
     private static volatile boolean syncing;
 
     private SmartSyncManager() {}
+
+    public static boolean hasPendingWelcome(@Nullable Context ctx) {
+        return ctx != null && prefs(ctx).getBoolean(KEY_WELCOME_PENDING, false);
+    }
+
+    public static void clearPendingWelcome(@Nullable Context ctx) {
+        if (ctx != null) prefs(ctx).edit().putBoolean(KEY_WELCOME_PENDING, false).apply();
+    }
 
     public static long getScheduleIntervalMs() {
         return switch (Settings.SMART_DOWNLOADS_SYNC_SCHEDULE.get()) {
@@ -143,6 +152,7 @@ public final class SmartSyncManager {
                 SmartSyncPayload merged = SmartSyncPayload.merge(bridge.exportFullState(), remote);
                 SmartDownloadStore.RestoreResult res = bridge.applyRestoredState(merged);
                 p.edit().putString(KEY_PID, pid).putBoolean(KEY_CHECKED, true)
+                        .putBoolean(KEY_WELCOME_PENDING, true)
                         .putString(KEY_HASH, merged.computeContentHash())
                         .putLong(KEY_LAST_MS, Math.max(p.getLong(KEY_LAST_MS, 0L), remote.lastModifiedSec * 1000L))
                         .apply();
