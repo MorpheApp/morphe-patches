@@ -3271,8 +3271,11 @@ public final class PageAmbientColors {
         if (original == null) return;
         if (original instanceof GlassTopBarDrawable glass) {
             // Over the glass the glow would cover the blurred feed.
+            // The glass also draws views of the feed, which can change the shared location.
+            final int windowX = overlayLocation[0];
+            final int windowY = overlayLocation[1];
             glass.draw(canvas, (glassCanvas, glassBounds) ->
-                    light.drawGlow(glassCanvas, glassBounds, overlayLocation[0], overlayLocation[1], false));
+                    light.drawGlow(glassCanvas, glassBounds, windowX, windowY, false));
             return;
         }
         if (original instanceof ColorDrawable color) {

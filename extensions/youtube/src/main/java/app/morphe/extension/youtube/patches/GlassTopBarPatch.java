@@ -9,10 +9,8 @@ package app.morphe.extension.youtube.patches;
 
 import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.ColorFilter;
 import android.graphics.LinearGradient;
 import android.graphics.Paint;
-import android.graphics.PixelFormat;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffXfermode;
 import android.graphics.RecordingCanvas;
@@ -39,6 +37,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.TranslucentDrawable;
 import app.morphe.extension.shared.ui.WindowListeners;
 import app.morphe.extension.shared.ui.glass.GlassBackdrop;
 import app.morphe.extension.youtube.settings.Settings;
@@ -56,7 +55,7 @@ public final class GlassTopBarPatch {
      * ({@link GlassBackdrop#drawLive(Canvas, View, GlassBackdrop.SurfaceDrawer)}).
      */
     @RequiresApi(Build.VERSION_CODES.S)
-    public static final class GlassTopBarDrawable extends Drawable {
+    public static final class GlassTopBarDrawable extends TranslucentDrawable {
         /**
          * About the radius of the app.
          */
@@ -108,6 +107,8 @@ public final class GlassTopBarPatch {
                     observer -> {
                         observer.removeOnScrollChangedListener(scrollListener);
                         observer.removeOnPreDrawListener(preDrawListener);
+                        // Lets go of the views of the feed.
+                        blur.discardDisplayList();
                     });
         }
 
@@ -134,9 +135,8 @@ public final class GlassTopBarPatch {
             canvas.clipRect(bounds);
 
             try {
-                // Another blurred backdrop that draws this view keeps the last blur.
-                if (canvas.isHardwareAccelerated() && (GlassBackdrop.isRecording() || recordBlur(bounds, pageGlow))
-                        && blur.hasDisplayList()) {
+                if (canvas.isHardwareAccelerated()
+                        && (GlassBackdrop.isRecording() ? hasLastBlur(bounds) : recordBlur(bounds, pageGlow))) {
                     canvas.drawRenderNode(blur);
                 } else {
                     drawPage(canvas, bounds, pageGlow);
@@ -166,6 +166,21 @@ public final class GlassTopBarPatch {
         private static void drawPage(Canvas canvas, Rect bounds, @Nullable BiConsumer<Canvas, Rect> pageGlow) {
             canvas.drawColor(ThemeUtils.getAppBackgroundColor());
             if (pageGlow != null) pageGlow.accept(canvas, bounds);
+        }
+
+        /**
+         * Another blurred backdrop that draws this view keeps the last blur. If that is missing or has another size,
+         * this view is drawn again by itself, as it would otherwise stay as it is drawn now.
+         *
+         * @return If the last blur can be drawn.
+         */
+        private boolean hasLastBlur(Rect bounds) {
+            final boolean hasBlur = blur.hasDisplayList();
+            if (!hasBlur || blur.getWidth() != bounds.right || blur.getHeight() != bounds.bottom + BLUR_MARGIN) {
+                View backdrop = backdropRef.get();
+                if (backdrop != null) backdrop.postInvalidateOnAnimation();
+            }
+            return hasBlur;
         }
 
         /**
@@ -203,7 +218,8 @@ public final class GlassTopBarPatch {
             try {
                 View backdrop = backdropRef.get();
                 View source = sourceRef.get();
-                if (backdrop == null || source == null || backdrop.getBackground() != this || !backdrop.isShown()) return;
+                // The background is null while the top bar is not glass. The glow of the page can wrap this drawable.
+                if (backdrop == null || source == null || backdrop.getBackground() == null || !backdrop.isShown()) return;
 
                 source.getLocationInWindow(sourceLocation);
                 backdrop.getLocationInWindow(backdropLocation);
@@ -216,19 +232,6 @@ public final class GlassTopBarPatch {
             } catch (Exception ex) {
                 Logger.printException(() -> "Glass top bar source failure", ex);
             }
-        }
-
-        @Override
-        public void setAlpha(int alpha) {
-        }
-
-        @Override
-        public void setColorFilter(@Nullable ColorFilter colorFilter) {
-        }
-
-        @Override
-        public int getOpacity() {
-            return PixelFormat.TRANSLUCENT;
         }
     }
 
@@ -244,7 +247,7 @@ public final class GlassTopBarPatch {
     private static final int FADE_HEIGHT = Dim.dp28;
 
     /**
-     * How far the glass goes on below the top bar to fade out.
+     * How far the glass goes on below the top bar to fade out, at most.
      */
     private static final int FADE_BELOW_TOP_BAR = Dim.dp16;
 
@@ -330,7 +333,8 @@ public final class GlassTopBarPatch {
      * @param original Where the top bar ends.
      */
     public static int getGlassBottom(int original) {
-        return FADE ? original + FADE_BELOW_TOP_BAR : original;
+        // Without a status bar above it, the top bar is scrolled away completely, and no glass can stay behind.
+        return FADE ? original + Math.min(original, FADE_BELOW_TOP_BAR) : original;
     }
 
     /**

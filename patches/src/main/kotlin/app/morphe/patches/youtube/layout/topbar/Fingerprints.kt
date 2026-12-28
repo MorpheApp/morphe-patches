@@ -9,6 +9,7 @@ package app.morphe.patches.youtube.layout.topbar
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.anyInstruction
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
@@ -122,11 +123,21 @@ internal object FrostedTopBarShowFingerprint : Fingerprint(
 )
 
 /**
- * Constructor of the frosted backdrop, with the view it is drawn in and the view behind it as parameters.
+ * Constructor of the frosted backdrop. The first view is the one it is drawn in, and the second is the one behind it.
  */
 internal object FrostedTopBarBackdropFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.CONSTRUCTOR),
     returnType = "V",
+    parameters = listOf(
+        "L",
+        "L",
+        "Landroid/view/View;",
+        "Landroid/view/View;",
+        "Lcom/google/android/material/appbar/AppBarLayout;",
+        "I",
+        "I",
+        "L"
+    ),
     filters = listOf(
         literal(SOLID_TOP_BAR_FLAG)
     )
@@ -142,7 +153,7 @@ internal object FrostedTopBarBoundsFingerprint : Fingerprint(
     filters = listOf(
         methodCall(smali = "Lcom/google/android/material/appbar/AppBarLayout;->getBottom()I"),
         opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
-        methodCall(smali = "Ljava/lang/Math;->max(II)I", location = MatchAfterImmediately()),
+        methodCall(smali = "Ljava/lang/Math;->max(II)I", location = MatchAfterWithin(5)),
         opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately())
     )
 )

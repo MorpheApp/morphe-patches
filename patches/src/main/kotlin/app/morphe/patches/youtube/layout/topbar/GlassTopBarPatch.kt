@@ -9,10 +9,8 @@ package app.morphe.patches.youtube.layout.topbar
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
@@ -29,6 +27,7 @@ import app.morphe.util.insertLiteralOverride
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import java.util.logging.Logger
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/youtube/patches/GlassTopBarPatch;"
 
@@ -36,7 +35,7 @@ private const val EXTENSION_CLASS = "Lapp/morphe/extension/youtube/patches/Glass
 val glassTopBarPatch = patch(
     name = "Glass top bar",
     description = "Adds options to show the top bar of the Home feed as glass, with the feed blurred behind it. " +
-            "Requires YouTube 21.49 or later."
+            "This patch works with YouTube 21.49 and newer."
 ) {
     dependsOn(
         sharedExtensionPatch,
@@ -48,7 +47,11 @@ val glassTopBarPatch = patch(
 
     execute {
         // Older targets do not always draw the top bar behind the status bar, which the blur also covers.
-        if (!is_21_49_or_greater) return@execute
+        if (!is_21_49_or_greater) {
+            return@execute Logger.getLogger(this::class.java.name).info(
+                "'Glass top bar' requires YouTube 21.49+"
+            )
+        }
 
         PreferenceScreen.APPEARANCE.addPreferences(
             noTitleUnsortedPreferenceCategory(
@@ -74,7 +77,7 @@ val glassTopBarPatch = patch(
         // The Theme patch also overrides the flag of the frosted top bar, for the pages it breaks. The Home feed
         // asks for the frosted top bar before it is shown, so it is given the answer without that flag.
         val isTranslucentMethod = BrowsePageTranslucentTopBarFingerprint.method
-        BrowsePageFrostedTopBarFingerprint.method.addInstructionsWithLabels(
+        BrowsePageFrostedTopBarFingerprint.method.addInstructions(
             0,
             """
                 invoke-static { }, $EXTENSION_CLASS->isEnabled()Z
@@ -105,7 +108,7 @@ val glassTopBarPatch = patch(
         }
 
         // The blur is drawn in the window of the app and does not need the window blur of Android.
-        TopBarBlurSupportedFingerprint.method.addInstructionsWithLabels(
+        TopBarBlurSupportedFingerprint.method.addInstructions(
             0,
             """
                 invoke-static { }, $EXTENSION_CLASS->isEnabled()Z
@@ -117,20 +120,10 @@ val glassTopBarPatch = patch(
             """
         )
 
-        FrostedTopBarBackdropFingerprint.method.apply {
-            val viewType = "Landroid/view/View;"
-            val backdropIndex = parameterTypes.indexOfFirst { it.toString() == viewType }
-            if (backdropIndex < 0 || parameterTypes[backdropIndex + 1].toString() != viewType) {
-                throw PatchException("Unexpected parameters of the frosted backdrop: $parameterTypes")
-            }
-
-            // p0 is the instance.
-            addInstruction(
-                0,
-                "invoke-static/range { p${backdropIndex + 1} .. p${backdropIndex + 2} }, " +
-                        "$EXTENSION_CLASS->setGlassSource(Landroid/view/View;Landroid/view/View;)V"
-            )
-        }
+        FrostedTopBarBackdropFingerprint.method.addInstruction(
+            0,
+            "invoke-static { p3, p4 }, $EXTENSION_CLASS->setGlassSource(Landroid/view/View;Landroid/view/View;)V"
+        )
 
         FrostedTopBarBoundsFingerprint.let {
             it.method.apply {
