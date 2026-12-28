@@ -2,7 +2,7 @@
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches
  *
- * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
 package app.morphe.extension.music.patches.components;
@@ -208,7 +208,7 @@ public final class LayoutComponentsFilter extends Filter {
         return Settings.HIDE_LIBRARY_ARTISTS.get()
                 || Settings.HIDE_LIBRARY_EPISODES_FOR_LATER.get()
                 || Settings.HIDE_LIBRARY_LIKED_MUSIC.get()
-                || Settings.SMART_DOWNLOADS_CLOUD_SYNC.get();
+                || SmartSyncManager.isHidingPlaylist();
     }
 
     /**
@@ -220,16 +220,12 @@ public final class LayoutComponentsFilter extends Filter {
     public static boolean hideLibraryItem(@Nullable String browseId) {
         if (browseId == null) return false;
 
-        if (SmartSyncManager.isSyncPlaylistBrowseId(browseId)) {
-            Logger.printDebug(() -> "Hiding Smart Downloads backup playlist: " + browseId);
-            return true;
-        }
-
         final boolean hide = switch (browseId) {
             case EPISODES_FOR_LATER_BROWSE_ID -> Settings.HIDE_LIBRARY_EPISODES_FOR_LATER.get();
             case LIKED_MUSIC_BROWSE_ID -> Settings.HIDE_LIBRARY_LIKED_MUSIC.get();
             default -> browseId.startsWith(ARTIST_BROWSE_ID_PREFIX)
-                    && Settings.HIDE_LIBRARY_ARTISTS.get();
+                    ? Settings.HIDE_LIBRARY_ARTISTS.get()
+                    : SmartSyncManager.isHiddenPlaylist(browseId);
         };
         if (hide) {
             Logger.printDebug(() -> "Hiding Library item: " + browseId);

@@ -25,16 +25,23 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 
+import app.morphe.extension.music.patches.smartdownloads.sync.SmartSyncManager;
 import app.morphe.extension.music.patches.smartdownloads.sync.SmartSyncPayload;
+import app.morphe.extension.music.patches.smartdownloads.sync.SmartSyncPayload.SyncTrack;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.utils.AtomicFiles;
 import app.morphe.extension.shared.utils.JsonUtils;
 import app.morphe.extension.shared.utils.StreamUtils;
 
+/**
+ * Saves the tracks of Smart downloads, their covers, and the activity log, in the app files.
+ * The tracks are kept as JSON, which is written on every change.
+ */
 public final class SmartDownloadStore {
 
     private static final int BACKUP_SCHEMA_VERSION = 3;
@@ -104,11 +111,15 @@ public final class SmartDownloadStore {
         AtomicFile file = indexFile();
         if (file == null || !file.getBaseFile().exists()) {
             lastPersonalizationResetMs = System.currentTimeMillis();
+            SmartSyncManager.onSongsLost();
             return;
         }
         try {
             String json = AtomicFiles.readText(file);
-            if (json.isEmpty()) return;
+            if (json.isEmpty()) {
+                SmartSyncManager.onSongsLost();
+                return;
+            }
             JSONObject root = new JSONObject(json);
             lastPersonalizationResetMs = root.optLong("lastPersonalizationResetMs", System.currentTimeMillis());
             JSONArray array = root.optJSONArray("tracks");
@@ -128,9 +139,13 @@ public final class SmartDownloadStore {
             }
         } catch (Exception ex) {
             Logger.printException(() -> "SmartDownloadStore: failed to load index.json", ex);
+            SmartSyncManager.onSongsLost();
         }
     }
 
+    /**
+     * Saves the cover of a track, if the track is known and has no cover yet.
+     */
     public void saveThumbnail(String videoId, Bitmap thumbnail) {
         synchronized (this) {
             ensureLoaded();
@@ -161,6 +176,9 @@ public final class SmartDownloadStore {
         }
     }
 
+    /**
+     * Updates the title and artist of a song that was opened, and adds it once its title is known.
+     */
     synchronized void recordOpened(String videoId, final long nowMs, @Nullable String title, @Nullable String artist) {
         ensureLoaded();
         final boolean added = !tracks.containsKey(videoId);
@@ -172,6 +190,11 @@ public final class SmartDownloadStore {
         if (added || renamed) saveLocked();
     }
 
+    /**
+     * Replaces the names that are known.
+     *
+     * @return If a name changed.
+     */
     private static boolean updateNames(SmartDownloadTrack track, @Nullable String title, @Nullable String artist) {
         boolean changed = false;
         if (title != null && !title.isBlank() && !title.equals(track.title)) {
@@ -227,6 +250,9 @@ public final class SmartDownloadStore {
         saveLocked();
     }
 
+    /**
+     * Adds a song the user asked to download.
+     */
     synchronized SmartDownloadTrack markRequested(String videoId, final int priority, final boolean recommended,
                                                   @Nullable String title, @Nullable String artist) {
         ensureLoaded();
@@ -412,6 +438,10 @@ public final class SmartDownloadStore {
         return lastPersonalizationResetMs;
     }
 
+    /**
+     * Forgets the tracks that were not played since the cutoff and are not downloaded,
+     * so the store does not keep every song that was ever played.
+     */
     public synchronized void removeStaleTracks(long cutoffMs) {
         ensureLoaded();
         boolean changed = false;
@@ -428,6 +458,13 @@ public final class SmartDownloadStore {
         if (changed) saveLocked();
     }
 
+    /**
+     * Forgets the songs that were only opened, and never played long enough to count as a play.
+     *
+     * @param cutoffMs Songs opened since then are kept.
+     * @param queuedIds Songs waiting to be downloaded, which are kept.
+     * @return The number of songs that were forgotten.
+     */
     synchronized int removeOnlyOpened(final long cutoffMs, Set<String> queuedIds) {
         ensureLoaded();
         int removed = 0;
@@ -462,71 +499,6 @@ public final class SmartDownloadStore {
                 nowMs);
         saveLocked();
         return toDelete;
-    }
-
-    public synchronized SmartSyncPayload exportSyncPayload() {
-        ensureLoaded();
-        SmartSyncPayload payload = new SmartSyncPayload();
-        payload.lastModifiedSec = System.currentTimeMillis() / 1000L;
-        for (SmartDownloadTrack t : tracks.values()) {
-            if (t.isOnlyOpened()) continue;
-            int flags = 0;
-            if (t.isCached || t.isDownloading) flags |= SmartSyncPayload.FLAG_CACHED;
-            if (t.isLiked) flags |= SmartSyncPayload.FLAG_LIKED;
-            if (t.isPinned) flags |= SmartSyncPayload.FLAG_PINNED;
-            if (t.isProtected) flags |= SmartSyncPayload.FLAG_PROTECTED;
-            if (t.isExcluded) flags |= SmartSyncPayload.FLAG_EXCLUDED;
-            if (t.isRecommended) flags |= SmartSyncPayload.FLAG_RECOMMENDED;
-            payload.tracks.put(t.videoId, new SmartSyncPayload.SyncTrack(
-                    t.videoId, flags, t.playCount, t.activeDayCount,
-                    t.lastPlayedMs / 1000L, t.title, t.artist));
-        }
-        return payload;
-    }
-
-    public synchronized RestoreResult applySyncPayload(SmartSyncPayload payload) {
-        ensureLoaded();
-        final long now = System.currentTimeMillis();
-        int restored = 0;
-        List<String> requeue = new ArrayList<>();
-
-        for (SmartSyncPayload.SyncTrack s : payload.tracks.values()) {
-            if (s.videoId == null || s.videoId.isEmpty()) continue;
-            SmartDownloadTrack track = tracks.get(s.videoId);
-            if (track == null) {
-                track = new SmartDownloadTrack(s.videoId);
-                track.firstPlayedMs = s.lastPlayedSec > 0 ? s.lastPlayedSec * 1000L : now;
-                tracks.put(s.videoId, track);
-            }
-            if (track.title.isEmpty() && !s.title.isEmpty()) track.title = s.title;
-            if (track.artist.isEmpty() && !s.artist.isEmpty()) track.artist = s.artist;
-            track.playCount = Math.max(track.playCount, s.playCount);
-            track.activeDayCount = Math.max(track.activeDayCount, s.activeDayCount);
-            if (s.lastPlayedSec > 0) track.lastPlayedMs = Math.max(track.lastPlayedMs, s.lastPlayedSec * 1000L);
-            else if (track.lastPlayedMs == 0L) track.lastPlayedMs = now;
-
-            track.isLiked |= s.hasFlag(SmartSyncPayload.FLAG_LIKED);
-            track.isPinned |= s.hasFlag(SmartSyncPayload.FLAG_PINNED);
-            track.isProtected |= s.hasFlag(SmartSyncPayload.FLAG_PROTECTED);
-            track.isExcluded |= s.hasFlag(SmartSyncPayload.FLAG_EXCLUDED);
-            track.isRecommended |= s.hasFlag(SmartSyncPayload.FLAG_RECOMMENDED);
-
-            if ((s.hasFlag(SmartSyncPayload.FLAG_CACHED) || track.isPinned)
-                    && !track.isCached && !track.isDownloading && !track.isExcluded) {
-                requeue.add(track.videoId);
-            }
-            track.recommendationScore = SmartScoringEngine.computeRecommendationScore(track, now);
-            restored++;
-        }
-
-        if (restored > 0) {
-            addActivityLocked("QUALIFIED", "",
-                    str("morphe_music_smart_downloads_activity_restored_title"),
-                    str("morphe_music_smart_downloads_activity_restored_detail", restored, requeue.size()),
-                    now);
-            saveLocked();
-        }
-        return new RestoreResult(restored, requeue);
     }
 
     @Nullable
@@ -594,6 +566,74 @@ public final class SmartDownloadStore {
             Logger.printException(() -> "SmartDownloadStore: importBackup failed", ex);
             return null;
         }
+    }
+
+    /**
+     * @param queuedIds Songs waiting to be downloaded, which are backed up as downloaded songs.
+     * @return The songs for the cloud backup, without the songs that were only opened.
+     */
+    synchronized SmartSyncPayload exportSyncPayload(Set<String> queuedIds) {
+        ensureLoaded();
+        SmartSyncPayload payload = new SmartSyncPayload(
+                TimeUnit.MILLISECONDS.toSeconds(System.currentTimeMillis()));
+        for (SmartDownloadTrack track : tracks.values()) {
+            final boolean queued = queuedIds.contains(track.videoId);
+            if (track.isOnlyOpened() && !queued) continue;
+
+            int flags = 0;
+            if (track.isCached || track.isDownloading || queued) flags |= SmartSyncPayload.FLAG_CACHED;
+            if (track.isLiked) flags |= SmartSyncPayload.FLAG_LIKED;
+            if (track.isPinned) flags |= SmartSyncPayload.FLAG_PINNED;
+            if (track.isProtected) flags |= SmartSyncPayload.FLAG_PROTECTED;
+            if (track.isExcluded) flags |= SmartSyncPayload.FLAG_EXCLUDED;
+            if (track.isRecommended) flags |= SmartSyncPayload.FLAG_RECOMMENDED;
+            payload.add(new SyncTrack(track.videoId, flags, track.playCount, track.activeDayCount,
+                    TimeUnit.MILLISECONDS.toSeconds(track.lastPlayedMs), track.title, track.artist));
+        }
+        return payload;
+    }
+
+    /**
+     * Adds the songs of a cloud backup. Songs that are only on this device are kept.
+     */
+    synchronized RestoreResult restoreSyncPayload(SmartSyncPayload backup, Set<String> queuedIds) {
+        SmartSyncPayload merged = SmartSyncPayload.merge(exportSyncPayload(queuedIds), backup);
+        final long now = System.currentTimeMillis();
+        List<String> requeue = new ArrayList<>();
+        for (String videoId : backup.tracks.keySet()) {
+            SyncTrack synced = Objects.requireNonNull(merged.tracks.get(videoId));
+            // The clock of the device that made the backup can be wrong.
+            final long lastPlayedMs = synced.lastPlayedSec() == 0
+                    ? now
+                    : Math.min(now, TimeUnit.SECONDS.toMillis(synced.lastPlayedSec()));
+
+            SmartDownloadTrack track = getOrCreateLocked(videoId, lastPlayedMs);
+            if (track.title.isEmpty()) track.title = synced.title();
+            if (track.artist.isEmpty()) track.artist = synced.artist();
+            track.playCount = synced.playCount();
+            track.activeDayCount = synced.activeDayCount();
+            track.lastPlayedMs = Math.max(track.lastPlayedMs, lastPlayedMs);
+            track.isLiked = synced.hasFlag(SmartSyncPayload.FLAG_LIKED);
+            track.isPinned = synced.hasFlag(SmartSyncPayload.FLAG_PINNED);
+            track.isProtected = synced.hasFlag(SmartSyncPayload.FLAG_PROTECTED);
+            track.isExcluded = synced.hasFlag(SmartSyncPayload.FLAG_EXCLUDED);
+            track.isRecommended = synced.hasFlag(SmartSyncPayload.FLAG_RECOMMENDED);
+            track.recommendationScore = SmartScoringEngine.computeRecommendationScore(track, now);
+
+            if (synced.hasFlag(SmartSyncPayload.FLAG_CACHED | SmartSyncPayload.FLAG_PINNED)
+                    && !track.isCached && !track.isDownloading && !track.isExcluded
+                    && !queuedIds.contains(videoId)) {
+                requeue.add(videoId);
+            }
+        }
+
+        final int restored = backup.tracks.size();
+        addActivityLocked("QUALIFIED", "",
+                str("morphe_music_smart_downloads_activity_restored_title"),
+                str("morphe_music_smart_downloads_activity_restored_detail", restored, requeue.size()),
+                now);
+        saveLocked();
+        return new RestoreResult(restored, requeue);
     }
 
     @Nullable

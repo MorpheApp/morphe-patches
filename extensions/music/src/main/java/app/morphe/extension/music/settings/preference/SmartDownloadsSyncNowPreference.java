@@ -10,42 +10,30 @@ package app.morphe.extension.music.settings.preference;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
-import android.preference.Preference;
 import android.util.AttributeSet;
 
-import app.morphe.extension.music.patches.smartdownloads.SmartDownloadsManager;
 import app.morphe.extension.music.patches.smartdownloads.sync.SmartSyncManager;
-import app.morphe.extension.shared.Utils;
 
+/**
+ * Makes a cloud backup of Smart downloads, and shows when the last one was made.
+ */
 @SuppressWarnings({"deprecation", "unused"})
-public class SmartDownloadsSyncNowPreference extends Preference {
-
-    public SmartDownloadsSyncNowPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-        setSummary(SmartSyncManager.getLastSyncSummary(context));
-    }
-
-    public SmartDownloadsSyncNowPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-        setSummary(SmartSyncManager.getLastSyncSummary(context));
-    }
+public class SmartDownloadsSyncNowPreference extends SmartDownloadsCloudPreference {
 
     public SmartDownloadsSyncNowPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        setSummary(SmartSyncManager.getLastSyncSummary(context));
     }
 
-    public SmartDownloadsSyncNowPreference(Context context) {
-        super(context);
-        setSummary(SmartSyncManager.getLastSyncSummary(context));
+    @Override
+    protected void updateUI() {
+        super.updateUI();
+        setSummary(str("morphe_music_smart_downloads_sync_now_summary")
+                + "\n" + SmartSyncManager.getLastBackupText());
     }
 
     @Override
     protected void onClick() {
-        Utils.showToastShort(str("morphe_music_smart_downloads_sync_backing_up"));
-        SmartDownloadsManager.getInstance().triggerCloudBackup(true, message -> {
-            setSummary(SmartSyncManager.getLastSyncSummary(getContext()));
-            Utils.showToastLong(message);
-        });
+        super.onClick();
+        SmartSyncManager.backUpNow(getContext());
     }
 }

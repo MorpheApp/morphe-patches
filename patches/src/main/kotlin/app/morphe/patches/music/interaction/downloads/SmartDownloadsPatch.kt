@@ -9,10 +9,9 @@ package app.morphe.patches.music.interaction.downloads
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.classDefForEach
-import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patches.music.layout.playlisttags.libraryItemsHookPatch
 import app.morphe.patches.music.misc.command.commandResolverHookPatch
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
@@ -27,6 +26,8 @@ import app.morphe.patches.shared.layout.returnyoutubedislike.RequestParameterChe
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
 import app.morphe.patches.shared.misc.mediasession.addSetMetadataHook
 import app.morphe.patches.shared.misc.mediasession.mediaSessionHookPatch
+import app.morphe.patches.shared.misc.request.buildRequestPatch
+import app.morphe.patches.shared.misc.request.hookBuildRequest
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
@@ -35,17 +36,12 @@ import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPrefer
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.seekBarPreference
 import app.morphe.util.setExtensionIsPatchIncluded
-import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.Instruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/music/patches/smartdownloads/SmartDownloadsPatch;"
-private const val SYNC_AUTH_CACHE_CLASS =
-    "Lapp/morphe/extension/music/patches/smartdownloads/sync/InnerTubeAuthCache;"
+private const val SYNC_CLASS =
+    "Lapp/morphe/extension/music/patches/smartdownloads/sync/SmartSyncManager;"
 private const val MENU_ITEM_CLASS =
     "Lapp/morphe/extension/music/patches/smartdownloads/SmartDownloadsMenuItem;"
 private const val TOOLBAR_BUTTON_CLASS =
@@ -123,11 +119,15 @@ val smartDownloadsPatch = patch(
     dependsOn(
         smartDownloadsResourcePatch,
         downloadsPatch,
+        // The resolver of the offline video endpoint is created with the first offline command,
+        // so the first download is resolved by the command resolver of the app.
         commandResolverHookPatch,
         sharedExtensionPatch,
         settingsPatch,
         musicVideoInformationPatch,
         mediaSessionHookPatch,
+        buildRequestPatch,
+        libraryItemsHookPatch,
         fixProtoLibraryPatch,
     )
 
@@ -174,46 +174,8 @@ val smartDownloadsPatch = patch(
             )
         }
 
-        // Capture live InnerTube auth headers & host URL from Cronet calls for Google account cloud sync.
-        classDefForEach { classDef ->
-            val type = classDef.type
-            if (type.startsWith("Lapp/morphe/") ||
-                type.startsWith("Lorg/chromium/net/") ||
-                type.startsWith("Ljava/") ||
-                type.startsWith("Landroid/")
-            ) {
-                return@classDefForEach
-            }
-
-            val hasCronetCall = classDef.methods.any { method ->
-                method.implementation?.instructions?.any(::isCronetTargetCall) == true
-            }
-            if (!hasCronetCall) return@classDefForEach
-
-            mutableClassDefBy(classDef).methods.forEach { method ->
-                val instructions = method.implementation?.instructions?.toList() ?: return@forEach
-                for (index in instructions.indices.reversed()) {
-                    val instr = instructions[index]
-                    if (!isCronetTargetCall(instr)) continue
-                    val fiveReg = instr as FiveRegisterInstruction
-                    val ref = (instr as ReferenceInstruction).reference as MethodReference
-
-                    if (ref.name == "addHeader") {
-                        method.addInstructions(
-                            index,
-                            "invoke-static { v${fiveReg.registerD}, v${fiveReg.registerE} }, " +
-                                "$SYNC_AUTH_CACHE_CLASS->captureHeader(Ljava/lang/String;Ljava/lang/String;)V"
-                        )
-                    } else if (ref.name == "newUrlRequestBuilder") {
-                        method.addInstructions(
-                            index,
-                            "invoke-static { v${fiveReg.registerD} }, " +
-                                "$SYNC_AUTH_CACHE_CLASS->captureUrl(Ljava/lang/String;)V"
-                        )
-                    }
-                }
-            }
-        }
+        // The account the cloud backup is made for.
+        hookBuildRequest("$SYNC_CLASS->setRequestHeaders")
 
         // Pin item of the song menus.
         addMenuBottomSheetItems(MENU_ITEM_CLASS, "SmartDownloads")
@@ -226,15 +188,4 @@ val smartDownloadsPatch = patch(
             first = true
         )
     }
-}
-
-private fun isCronetTargetCall(instr: Instruction): Boolean {
-    if (instr.opcode != Opcode.INVOKE_VIRTUAL && instr.opcode != Opcode.INVOKE_INTERFACE) return false
-    if (instr !is FiveRegisterInstruction) return false
-    val ref = (instr as? ReferenceInstruction)?.reference as? MethodReference ?: return false
-    if (!ref.definingClass.startsWith("Lorg/chromium/net/")) return false
-    return (ref.name == "addHeader" &&
-            ref.parameterTypes == listOf("Ljava/lang/String;", "Ljava/lang/String;")) ||
-            (ref.name == "newUrlRequestBuilder" &&
-                    ref.parameterTypes.firstOrNull() == "Ljava/lang/String;")
 }
