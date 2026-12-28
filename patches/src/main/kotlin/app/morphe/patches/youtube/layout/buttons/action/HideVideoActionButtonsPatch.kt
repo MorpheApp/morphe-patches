@@ -117,5 +117,7 @@ val hideVideoActionButtonsPatch = patch(
 
         // The hidden buttons are removed from the element of the action bar, for every layout of the action bar.
         hookElement("$VIDEO_ACTION_FILTER->hideActionButtons")
+        // Before 'Hide view count', which adds a space only if the line below the title has a like count.
+        hookElement("$VIDEO_ACTION_FILTER->hideSubtitleLikeCount", beforeOtherHooks = true)
     }
 }

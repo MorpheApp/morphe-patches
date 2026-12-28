@@ -43,6 +43,10 @@ public final class FixDescriptionCountsPatch {
      */
     private static final int LIKE_FACTOID_FIELD = 2428;
     /**
+     * Factoid of the like count of old app versions, which get it as another message.
+     */
+    private static final int LIKE_FACTOID_LEGACY_FIELD = 327708604;
+    /**
      * Key of the like count of the app for the video, which the factoid shows instead of the value of its factoids.
      */
     private static final int LIKE_FACTOID_LIKE_COUNT_FIELD = 2;
@@ -86,6 +90,13 @@ public final class FixDescriptionCountsPatch {
                 ProtoNode likeCount = ProtoNode.field(likeFactoid.children, LIKE_FACTOID_LIKE_COUNT_FIELD);
                 if (likeCount != null) {
                     likeCount.remove();
+                    changed = true;
+                }
+            }
+
+            if (Settings.HIDE_LIKE_COUNT.get()) {
+                for (ProtoNode likeFactoid : ProtoNode.findMessages(root, LIKE_FACTOID_LEGACY_FIELD)) {
+                    likeFactoid.getParent().remove();
                     changed = true;
                 }
             }
