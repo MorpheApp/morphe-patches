@@ -10,6 +10,7 @@ package app.morphe.extension.reddit.patches;
 import com.reddit.domain.model.Link;
 
 import java.lang.ref.WeakReference;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
@@ -22,8 +23,9 @@ import app.morphe.extension.shared.Logger;
 /**
  * The home feed data has no flairs. After a feed page is shown, Reddit loads the full posts
  * of the page in the background, and creates a {@link Link} with the flair for each post.
+ * That is after the page is shown, so {@link PostDetailsPatch} loads the posts first.
  * Feed posts shown before the flair data is available are kept, and the flair is added
- * when the Link is created. Nothing waits for the data, so loading the feed is not delayed.
+ * when the Link is created. The feed waits for the posts only for a short time.
  */
 @SuppressWarnings("unused")
 public final class ShowFlairsInHomeFeedPatch {
@@ -110,6 +112,19 @@ public final class ShowFlairsInHomeFeedPatch {
     public static List<?> showHomeFlairs(List<?> elements) {
         if (!Settings.SHOW_FLAIRS_IN_HOME_FEED.get() || elements == null) return elements;
         try {
+            // Load the posts with no known flair, so the flair is there when the post is shown.
+            List<String> linkIds = new ArrayList<>();
+            for (Object element : elements) {
+                if (element instanceof CachedPost post) {
+                    String postId = post.patch_getLinkId();
+                    if (postId != null && !postId.isEmpty()
+                            && !FLAIRS.containsKey(PostIds.withPrefix(postId))) {
+                        linkIds.add(postId);
+                    }
+                }
+            }
+            PostDetailsPatch.load(linkIds);
+
             for (Object element : elements) {
                 if (element instanceof CachedPost post) {
                     showFlair(post, "feed processor");
