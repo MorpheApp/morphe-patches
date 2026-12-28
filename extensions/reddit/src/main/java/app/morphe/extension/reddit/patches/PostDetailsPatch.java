@@ -11,16 +11,16 @@ import android.os.Looper;
 
 import androidx.annotation.Nullable;
 
+import com.reddit.domain.model.Link;
+
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
-import java.util.concurrent.TimeoutException;
+import java.util.function.Function;
 import java.util.regex.Pattern;
 
 import app.morphe.extension.reddit.utils.PostIds;
@@ -30,35 +30,55 @@ import kotlin.coroutines.CoroutineContext;
 import kotlin.coroutines.EmptyCoroutineContext;
 
 /**
- * Loads the full posts of a modern feed before the feed is shown, for the filters.
+ * Loads the full posts of a modern feed page before the page is shown.
  * <p>
  * A modern feed only has the texts it shows, and the home feed has no flairs. Reddit loads
  * the full posts after a page is shown, which is too late to hide a post: it stays visible
- * until the feed is processed again. This loads them with Reddit's own request for posts by id.
- * The request creates a {@link com.reddit.domain.model.Link} for each post,
- * and the filters read the text and the flair from there.
+ * until the feed is processed again. This loads them earlier, with the request Reddit itself uses
+ * for the home feed. The request creates a {@link Link} for each post, and the patches that use
+ * the full posts hook the creation of a Link.
+ * <p>
+ * Nothing is loaded before Reddit 2026.24.0.
  */
 @SuppressWarnings("unused")
 public final class PostDetailsPatch {
     /**
-     * Added to Reddit's post data source during patching.
+     * Added to Reddit's repository of feed posts during patching.
      */
-    public interface PostSource {
+    public interface FeedLinkRepository {
         /**
-         * @return If the request suspended, and the completion is resumed when it finishes.
+         * Reddit creates the link repository the first time it is used.
          */
-        boolean patch_fetchPosts(ArrayList<String> ids, PostCompletion completion);
+        LinkRepository patch_getLinkRepository();
+    }
+
+    /**
+     * Added to Reddit's repository of posts during patching.
+     */
+    public interface LinkRepository {
+        /**
+         * @param completion Gets the result if the request suspends.
+         * @return The result, or null if the request suspended and the result goes to the completion.
+         */
+        @Nullable
+        Object patch_fetchPosts(List<String> postIds, PostsCompletion completion);
+    }
+
+    /**
+     * Added to the successful result of a repository call during patching.
+     */
+    public interface SuccessResult {
     }
 
     /**
      * Completion of the coroutine that loads posts.
      * The renamed Kotlin Continuation interface of the app is added during patching.
      */
-    public static final class PostCompletion {
-        private final CompletableFuture<Void> done;
+    public static final class PostsCompletion {
+        private final Request request;
 
-        private PostCompletion(CompletableFuture<Void> done) {
-            this.done = done;
+        private PostsCompletion(Request request) {
+            this.request = request;
         }
 
         public CoroutineContext getContext() {
@@ -66,127 +86,151 @@ public final class PostDetailsPatch {
         }
 
         public void resumeWith(@Nullable Object result) {
-            done.complete(null);
+            request.finish(result);
         }
     }
 
     /**
-     * Longest time the feed waits for the posts. After this the posts are shown.
+     * Longest time a feed page waits for the full posts. After this the page is shown without them.
      */
-    private static final long TIMEOUT_MILLISECONDS = 2000;
-    private static final int MAX_POSTS_PER_REQUEST = 50;
+    private static final long MAX_WAIT_MILLISECONDS = 2000;
+
+    /**
+     * Same as Reddit uses for this request.
+     */
+    private static final int MAX_POSTS_PER_REQUEST = 35;
+
     /**
      * Number of requested posts to remember. The same as the posts the filters keep.
      */
     private static final int MAX_POSTS = 1000;
+
+    /**
+     * Feed elements that are not a post have other ids.
+     */
     private static final Pattern POST_ID = Pattern.compile("t3_[0-9a-z]+");
 
     private static final class Request {
-        final CompletableFuture<Void> done = new CompletableFuture<>();
-        final long deadline = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(TIMEOUT_MILLISECONDS);
+        final List<String> postIds = new ArrayList<>(MAX_POSTS_PER_REQUEST);
+        private final CountDownLatch finished = new CountDownLatch(1);
+        private final long deadline = System.nanoTime()
+                + TimeUnit.MILLISECONDS.toNanos(MAX_WAIT_MILLISECONDS);
+        private volatile boolean failed;
+
+        void start(FeedLinkRepository repository) {
+            try {
+                Object result = repository.patch_getLinkRepository()
+                        .patch_fetchPosts(postIds, new PostsCompletion(this));
+                if (result != null) {
+                    finish(result);
+                }
+            } catch (Exception ex) {
+                Logger.printException(() -> "Failed to request posts", ex);
+                finish(null);
+            }
+        }
+
+        void finish(@Nullable Object result) {
+            if (!(result instanceof SuccessResult)) {
+                Logger.printDebug(() -> "Could not load posts: " + result);
+                failed = true;
+            }
+            finished.countDown();
+        }
+
+        /**
+         * Waits until the request finished or the time is over.
+         * A request that is already out of time does not delay another feed page.
+         */
+        void await() throws InterruptedException {
+            if (!finished.await(deadline - System.nanoTime(), TimeUnit.NANOSECONDS)) {
+                Logger.printDebug(() -> "Timed out loading posts");
+            }
+        }
+
+        /**
+         * A failed request, such as without a network connection, is only tried again after its time
+         * is over. Otherwise each patch that processes the same feed page tries it again.
+         */
+        boolean canRetry() {
+            return failed && deadline - System.nanoTime() < 0;
+        }
     }
 
+    /**
+     * Most recently requested posts, by link id. A post that Reddit does not return is not requested again.
+     */
     private static final Map<String, Request> REQUESTS
             = Utils.createSizeRestrictedMap(MAX_POSTS, true);
 
-    private static final ExecutorService EXECUTOR = Executors.newCachedThreadPool(task -> {
-        Thread thread = new Thread(task, "morphe-reddit-posts");
-        thread.setDaemon(true);
-        return thread;
-    });
-
     @Nullable
-    private static volatile PostSource postSource;
+    private static volatile FeedLinkRepository feedLinkRepository;
 
     private PostDetailsPatch() {
     }
 
     /**
-     * Injection point. Called when Reddit creates the post data source.
+     * Injection point. Called when Reddit creates the repository, before it loads a feed.
      */
-    public static void setPostSource(PostSource source) {
-        postSource = source;
+    public static void setFeedLinkRepository(@Nullable FeedLinkRepository repository) {
+        feedLinkRepository = repository;
     }
 
     /**
-     * Waits until the full posts of the feed elements are loaded, or the time is over.
-     * A post is only requested once.
+     * Loads the full posts of a feed page, and waits a limited time until they are loaded.
+     * Each post is only requested once. Must be called only if a feature that uses the posts is on.
      *
-     * @param linkIds Link ids of the feed elements. Can have duplicates.
+     * @param elements Feed elements of the page.
+     * @param getLinkId Link id of a feed element, or null if its post is not needed.
      */
-    static void load(List<String> linkIds) {
+    static void load(List<?> elements, Function<Object, String> getLinkId) {
         try {
-            PostSource source = postSource;
-            if (source == null || linkIds.isEmpty()) return;
+            FeedLinkRepository repository = feedLinkRepository;
+            if (repository == null) return;
 
-            // Never block the UI.
-            Looper mainLooper = Looper.getMainLooper();
-            if (mainLooper != null && Looper.myLooper() == mainLooper) return;
+            // Reddit processes feed pages on background threads, which have no looper.
+            // Never block the main thread if that changes.
+            if (Looper.myLooper() != null) return;
 
-            Set<Request> waitFor = new LinkedHashSet<>();
-            ArrayList<String> ids = new ArrayList<>();
-            Request request = new Request();
+            Set<Request> requests = new LinkedHashSet<>();
+            List<Request> newRequests = new ArrayList<>();
 
             synchronized (REQUESTS) {
-                for (String linkId : linkIds) {
-                    String id = PostIds.withPrefix(linkId);
-                    // Not all feed elements are a post.
-                    if (!POST_ID.matcher(id).matches()) continue;
+                Request newRequest = null;
+                for (Object element : elements) {
+                    String linkId = getLinkId.apply(element);
+                    if (linkId == null) continue;
 
-                    Request previous = REQUESTS.get(id);
-                    if (previous != null) {
-                        waitFor.add(previous);
-                    } else {
-                        REQUESTS.put(id, request);
-                        ids.add(id);
+                    String postId = PostIds.withPrefix(linkId);
+                    if (!POST_ID.matcher(postId).matches()) continue;
+
+                    Request request = REQUESTS.get(postId);
+                    if (request == null || request.canRetry()) {
+                        if (newRequest == null || newRequest.postIds.size() == MAX_POSTS_PER_REQUEST) {
+                            newRequest = new Request();
+                            newRequests.add(newRequest);
+                        }
+                        request = newRequest;
+                        request.postIds.add(postId);
+                        REQUESTS.put(postId, request);
                     }
+                    requests.add(request);
                 }
             }
 
-            if (!ids.isEmpty()) {
-                waitFor.add(request);
-                EXECUTOR.execute(() -> fetch(source, ids, request));
+            // Not started on this thread, so the time limit also applies if a request blocks.
+            for (Request request : newRequests) {
+                Utils.runOnBackgroundThread(() -> request.start(repository));
             }
 
-            for (Request pending : waitFor) {
-                try {
-                    // A request that already timed out does not delay the feed again.
-                    pending.done.get(Math.max(0, pending.deadline - System.nanoTime()), TimeUnit.NANOSECONDS);
-                } catch (TimeoutException ex) {
-                    Logger.printDebug(() -> "Timed out loading posts");
-                }
+            for (Request request : requests) {
+                request.await();
             }
         } catch (InterruptedException ex) {
+            Logger.printDebug(() -> "Interrupted while loading posts", ex);
             Thread.currentThread().interrupt();
         } catch (Exception ex) {
-            Logger.printException(() -> "load posts failure", ex);
-        }
-    }
-
-    private static void fetch(PostSource source, ArrayList<String> ids, Request request) {
-        try {
-            final int size = ids.size();
-            List<CompletableFuture<Void>> batches = new ArrayList<>();
-            for (int i = 0; i < size; i += MAX_POSTS_PER_REQUEST) {
-                CompletableFuture<Void> batch = new CompletableFuture<>();
-                batches.add(batch);
-
-                final boolean suspended = source.patch_fetchPosts(
-                        new ArrayList<>(ids.subList(i, Math.min(size, i + MAX_POSTS_PER_REQUEST))),
-                        new PostCompletion(batch));
-                if (!suspended) {
-                    batch.complete(null);
-                }
-            }
-            CompletableFuture.allOf(batches.toArray(new CompletableFuture<?>[0]))
-                    .whenComplete((ignored, error) -> request.done.complete(null));
-        } catch (Exception ex) {
-            Logger.printException(() -> "fetch posts failure", ex);
-            // Try again the next time the feed is processed.
-            synchronized (REQUESTS) {
-                ids.forEach(REQUESTS::remove);
-            }
-            request.done.complete(null);
+            Logger.printException(() -> "load failure", ex);
         }
     }
 }

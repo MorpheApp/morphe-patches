@@ -15,7 +15,6 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
@@ -253,13 +252,8 @@ public final class KeywordFiltersPatch {
             if (patterns.isEmpty()) return elements;
 
             // The full posts have the text that the feed does not show.
-            List<String> linkIds = new ArrayList<>();
-            for (Object element : elements) {
-                if (element instanceof FeedElement feedElement && feedElement.getLinkId() != null) {
-                    linkIds.add(feedElement.getLinkId());
-                }
-            }
-            PostDetailsPatch.load(linkIds);
+            PostDetailsPatch.load(elements, element ->
+                    element instanceof FeedElement feedElement ? feedElement.getLinkId() : null);
 
             return ListFilters.removeIf(elements, element -> {
                 if (element instanceof FeedElement feedElement) {

@@ -99,7 +99,7 @@ public final class HidePinnedPostsPatch {
         }
     }
 
-    private static boolean isSubredditFeed(@Nullable Object feedType) {
+    static boolean isSubredditFeed(@Nullable Object feedType) {
         return feedType instanceof Enum<?> type && SUBREDDIT_FEED_TYPE.equals(type.name());
     }
 

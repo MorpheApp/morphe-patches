@@ -44,7 +44,7 @@ val flairFiltersPatch = patch(
         FeedElementProcessorFingerprint.method.addInstructions(
             0,
             """
-                invoke-static { p2 }, $EXTENSION_CLASS->filterFeedElements(Ljava/util/List;)Ljava/util/List;
+                invoke-static { p1, p2 }, $EXTENSION_CLASS->filterFeedElements(Ljava/lang/Object;Ljava/util/List;)Ljava/util/List;
                 move-result-object p2
             """
         )

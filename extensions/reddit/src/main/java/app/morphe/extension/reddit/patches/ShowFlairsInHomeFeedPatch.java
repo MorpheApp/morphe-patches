@@ -7,10 +7,11 @@
 
 package app.morphe.extension.reddit.patches;
 
+import androidx.annotation.Nullable;
+
 import com.reddit.domain.model.Link;
 
 import java.lang.ref.WeakReference;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
@@ -21,11 +22,11 @@ import app.morphe.extension.reddit.utils.PostIds;
 import app.morphe.extension.shared.Logger;
 
 /**
- * The home feed data has no flairs. After a feed page is shown, Reddit loads the full posts
- * of the page in the background, and creates a {@link Link} with the flair for each post.
- * That is after the page is shown, so {@link PostDetailsPatch} loads the posts first.
+ * The home feed data has no flairs. Reddit creates a {@link Link} with the flair for each post
+ * when it loads the full posts of a feed page, which is after the page is shown.
+ * {@link PostDetailsPatch} loads them before the page is shown, and the page waits a limited time.
  * Feed posts shown before the flair data is available are kept, and the flair is added
- * when the Link is created. The feed waits for the posts only for a short time.
+ * when the Link is created.
  */
 @SuppressWarnings("unused")
 public final class ShowFlairsInHomeFeedPatch {
@@ -108,22 +109,22 @@ public final class ShowFlairsInHomeFeedPatch {
 
     /**
      * Injection point for Reddit's common feed-element processor.
+     *
+     * @param feedType Reddit's FeedType enum.
+     * @param elements Feed elements of the page.
      */
-    public static List<?> showHomeFlairs(List<?> elements) {
+    public static List<?> showHomeFlairs(@Nullable Object feedType, List<?> elements) {
         if (!Settings.SHOW_FLAIRS_IN_HOME_FEED.get() || elements == null) return elements;
         try {
-            // Load the posts with no known flair, so the flair is there when the post is shown.
-            List<String> linkIds = new ArrayList<>();
-            for (Object element : elements) {
-                if (element instanceof CachedPost post) {
+            // A subreddit feed has the flairs of its posts.
+            if (!HidePinnedPostsPatch.isSubredditFeed(feedType)) {
+                PostDetailsPatch.load(elements, element -> {
+                    if (!(element instanceof CachedPost post)) return null;
+
                     String postId = post.patch_getLinkId();
-                    if (postId != null && !postId.isEmpty()
-                            && !FLAIRS.containsKey(PostIds.withPrefix(postId))) {
-                        linkIds.add(postId);
-                    }
-                }
+                    return postId == null || FLAIRS.containsKey(PostIds.withPrefix(postId)) ? null : postId;
+                });
             }
-            PostDetailsPatch.load(linkIds);
 
             for (Object element : elements) {
                 if (element instanceof CachedPost post) {
