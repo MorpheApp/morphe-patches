@@ -25,7 +25,6 @@ import app.morphe.patches.shared.layout.returnyoutubedislike.EndpointServiceName
 import app.morphe.patches.shared.layout.returnyoutubedislike.LikeEndpointParserFingerprint
 import app.morphe.patches.shared.layout.returnyoutubedislike.RequestParameterCheckFingerprint
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
-import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
 import app.morphe.patches.shared.misc.mediasession.addSetMetadataHook
 import app.morphe.patches.shared.misc.mediasession.mediaSessionHookPatch
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
@@ -47,8 +46,6 @@ private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/music/patches/smartdownloads/SmartDownloadsPatch;"
 private const val SYNC_AUTH_CACHE_CLASS =
     "Lapp/morphe/extension/music/patches/smartdownloads/sync/InnerTubeAuthCache;"
-private const val SYNC_PLAYLIST_FILTER =
-    "Lapp/morphe/extension/music/patches/components/SmartDownloadsSyncPlaylistFilter;"
 private const val MENU_ITEM_CLASS =
     "Lapp/morphe/extension/music/patches/smartdownloads/SmartDownloadsMenuItem;"
 private const val TOOLBAR_BUTTON_CLASS =
@@ -217,9 +214,6 @@ val smartDownloadsPatch = patch(
                 }
             }
         }
-
-        // Hides the private Smart Downloads cloud backup playlist from the Library UI.
-        addLithoFilter(SYNC_PLAYLIST_FILTER)
 
         // Pin item of the song menus.
         addMenuBottomSheetItems(MENU_ITEM_CLASS, "SmartDownloads")
