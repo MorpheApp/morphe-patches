@@ -1129,7 +1129,8 @@ public final class GlassPlayerControlsPatch {
                 return null;
             }
             if (surface == null || !surface.isAttachedToWindow() || !surface.isShown() || surface.getAlpha() == 0) {
-                surface = player instanceof ImageView ? player
+                // Without a view behind the glass, the player is the button itself, which can be an image view.
+                surface = behind != null && player instanceof ImageView ? player
                         : VideoSurfaces.findVideoSurface(player, MAX_VIDEO_ANCESTORS);
                 surfaceRef = new WeakReference<>(surface);
             }
