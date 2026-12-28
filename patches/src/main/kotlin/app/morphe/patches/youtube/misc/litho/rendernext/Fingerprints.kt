@@ -712,3 +712,22 @@ internal object ProviderPresenterFactoryFingerprint : Fingerprint(
                 CreatePresenterFingerprint.instructionMatches[2].instruction.getReference<TypeReference>()!!.type
     }
 )
+
+/**
+ * Calls the item touch listeners of a list in a loop. Matches two methods: the one that finds
+ * the listener that intercepts a touch, and the one that cancels the touch of the other listeners.
+ */
+internal object RecyclerViewItemTouchListenersFingerprint : Fingerprint(
+    definingClass = "Landroid/support/v7/widget/RecyclerView;",
+    returnType = "Z",
+    parameters = listOf("Landroid/view/MotionEvent;"),
+    filters = listOf(
+        methodCall(smali = "Ljava/util/ArrayList;->size()I"),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+        opcode(Opcode.IF_GE, location = MatchAfterWithin(4)),
+        methodCall(
+            smali = "Ljava/util/ArrayList;->get(I)Ljava/lang/Object;",
+            location = MatchAfterImmediately()
+        )
+    )
+)
