@@ -58,6 +58,7 @@ import app.morphe.patches.youtube.misc.fix.guidecache.fixGuideCachePatch
 import app.morphe.patches.youtube.misc.fix.likebutton.fixLikeButtonPatch
 import app.morphe.patches.youtube.misc.fix.location.fixLocationSettingPatch
 import app.morphe.patches.youtube.misc.fix.mediasession.fixMediaSessionStopPatch
+import app.morphe.patches.youtube.misc.fix.offlinestartup.fixOfflineStartupPatch
 import app.morphe.patches.youtube.misc.fix.padding.fixPagePaddingPatch
 import app.morphe.patches.youtube.misc.fix.pipchatbar.fixPipChatBarPatch
 import app.morphe.patches.youtube.misc.fix.playbackspeed.fixPlaybackSpeedWhilePlayingPatch
@@ -218,6 +219,7 @@ val settingsPatch = patch(
         fixPipChatBarPatch,
         fixPagePaddingPatch,
         fixMediaSessionStopPatch,
+        fixOfflineStartupPatch,
         fixDarkThemeSwitchPatch,
         addLicensePatch,
         removeLinkVerification,
