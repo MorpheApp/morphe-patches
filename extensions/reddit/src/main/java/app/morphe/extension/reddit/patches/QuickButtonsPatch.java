@@ -7,6 +7,8 @@
 
 package app.morphe.extension.reddit.patches;
 
+import static app.morphe.extension.shared.StringRef.str;
+
 import android.os.SystemClock;
 import android.util.LruCache;
 
@@ -130,13 +132,30 @@ public final class QuickButtonsPatch {
         Object patch_newDownloadMedia();
 
         void patch_launchMediaDownload(Object block);
+
+        /**
+         * Launches the actions in the coroutine scope of the user session instead of the scope of
+         * the share sheet, so they continue after the share sheet is closed.
+         */
+        void patch_useSessionScope();
     }
 
     /**
      * Added during patching to the view model of the share sheet.
      */
     public interface ShareSheetViewModel {
+        /**
+         * Starts loading the post. Does nothing if this was already started.
+         */
+        void patch_start();
+
         Object patch_getEventHandler();
+
+        /**
+         * @return The id of the shared post with its prefix, or null if the share sheet is not for a post.
+         */
+        @Nullable
+        String patch_getPostId();
 
         int patch_getCopyLinkId();
 
@@ -145,6 +164,20 @@ public final class QuickButtonsPatch {
         int patch_getAwardId();
 
         void patch_clickItem(int id, String label);
+    }
+
+    /**
+     * Added during patching to the share sheet screen.
+     */
+    public interface ShareSheet {
+        ShareSheetViewModel patch_getViewModel();
+
+        /**
+         * Does nothing if the share sheet is already closed.
+         */
+        void patch_close();
+
+        boolean patch_isClosed();
     }
 
     /**
@@ -237,7 +270,7 @@ public final class QuickButtonsPatch {
      */
     private static final class PendingAction<T> {
         /**
-         * A share sheet or menu that fails to open must not run the action on a later click.
+         * A menu that fails to open must not run the action on a later click.
          */
         private static final long TIMEOUT_MILLISECONDS = 10_000;
 
@@ -248,10 +281,6 @@ public final class QuickButtonsPatch {
         synchronized void set(T action) {
             this.action = action;
             clickTime = SystemClock.elapsedRealtime();
-        }
-
-        synchronized boolean isPending() {
-            return action != null && !isExpired();
         }
 
         @Nullable
@@ -266,7 +295,70 @@ public final class QuickButtonsPatch {
         }
     }
 
-    private static final PendingAction<QuickButton> pendingShareSheetAction = new PendingAction<>();
+    /**
+     * Click of a button with an action of the share sheet. The click opens a share sheet that is
+     * not drawn, and that closes once the action was run.
+     */
+    static final class ShareSheetClick {
+        /**
+         * A share sheet that is not open or not closed by then cannot run the action.
+         */
+        private static final long TIMEOUT_MILLISECONDS = 10_000;
+
+        final QuickButton button;
+
+        /**
+         * Post of the button without the prefix, or null if it is not known.
+         */
+        @Nullable
+        final String postId;
+
+        /**
+         * Share sheet of this click, which is empty until it is opened.
+         */
+        private WeakReference<ShareSheet> sheetRef = new WeakReference<>(null);
+        private boolean actionStarted;
+
+        ShareSheetClick(QuickButton button, @Nullable String postId) {
+            this.button = button;
+            this.postId = postId == null ? null : PostIds.withoutPrefix(postId);
+        }
+
+        /**
+         * Removes the first click that can have opened a share sheet.
+         *
+         * @param sheetPostId Post of the share sheet, or null if it is not for a post.
+         * @return The click, or null if the share sheet was not opened by a quick button.
+         */
+        @Nullable
+        static ShareSheetClick take(List<ShareSheetClick> clicks, @Nullable String sheetPostId) {
+            if (sheetPostId == null) {
+                return null;
+            }
+
+            String postId = PostIds.withoutPrefix(sheetPostId);
+            for (ShareSheetClick click : clicks) {
+                if (click.postId == null || click.postId.equals(postId)) {
+                    clicks.remove(click);
+                    return click;
+                }
+            }
+            return null;
+        }
+    }
+
+    /**
+     * Clicks that did not open their share sheet yet. Only changed on the main thread.
+     */
+    private static final List<ShareSheetClick> pendingShareSheetClicks =
+            Collections.synchronizedList(new ArrayList<>());
+
+    /**
+     * Event handlers of the share sheets that were opened, with the click that opened the share sheet
+     * or null if it was not opened by a quick button. Only used on the main thread.
+     */
+    private static final Map<Object, ShareSheetClick> shareSheetClicks = new WeakHashMap<>();
+
     private static final PendingAction<FeedMenuRequest> pendingFeedMenuAction = new PendingAction<>();
     private static final PendingAction<QuickButton> pendingPostDetailAction = new PendingAction<>();
 
@@ -303,8 +395,6 @@ public final class QuickButtonsPatch {
         };
     }
 
-    private static volatile WeakReference<ShareSheetViewModel> shareSheetViewModelRef = new WeakReference<>(null);
-
     /**
      * Click of a replaced button. A record, as Compose compares the buttons
      * and recompositions must stay equal.
@@ -322,7 +412,7 @@ public final class QuickButtonsPatch {
 
             // Repost and Share moved to the other position only run their own click.
             if (button != QuickButton.REPOST && button != QuickButton.SHARE) {
-                pendingShareSheetAction.set(button);
+                addShareSheetClick(target, button);
             }
             return target.invoke();
         }
@@ -531,21 +621,76 @@ public final class QuickButtonsPatch {
         return target instanceof FeedPostClick feedClick ? feedClick.patch_getLinkId() : null;
     }
 
+    private static void addShareSheetClick(Function0<?> target, QuickButton button) {
+        try {
+            ShareSheetClick click = new ShareSheetClick(button, getPostId(target));
+            pendingShareSheetClicks.add(click);
+
+            Utils.runOnMainThreadDelayed(() -> {
+                ShareSheet sheet = click.sheetRef.get();
+                if (pendingShareSheetClicks.remove(click) || (sheet != null && !sheet.patch_isClosed())) {
+                    Logger.printDebug(() -> "Share sheet did not run: " + button);
+                    failShareSheetClick(click);
+                }
+            }, ShareSheetClick.TIMEOUT_MILLISECONDS);
+        } catch (Exception ex) {
+            Logger.printException(() -> "addShareSheetClick failure", ex);
+        }
+    }
+
+    private static void closeShareSheet(ShareSheetClick click) {
+        ShareSheet sheet = click.sheetRef.get();
+        if (sheet != null) {
+            // Not closed while the app is still loading the post or drawing the share sheet.
+            Utils.runOnMainThread(sheet::patch_close);
+        }
+    }
+
+    private static void failShareSheetClick(ShareSheetClick click) {
+        closeShareSheet(click);
+        Utils.showToastShort(str("morphe_quick_buttons_action_failed"));
+    }
+
     /**
      * Injection point. Called when the app picks the share sheet to open, if it has an older one.
      *
      * @return If the newer share sheet is to be opened, as only it can run the chosen action.
      */
     public static boolean useNewShareSheet(boolean original) {
-        return original || pendingShareSheetAction.isPending();
+        return original || !pendingShareSheetClicks.isEmpty();
     }
 
     /**
-     * Injection point. Called when the view model of a share sheet is created.
+     * Injection point. Called when the content of any bottom sheet is drawn.
+     *
+     * @return If the content is not to be drawn, as a quick button opened the share sheet.
      */
-    public static void onShareSheetViewModel(ShareSheetViewModel viewModel) {
-        if (isEnabled()) {
-            shareSheetViewModelRef = new WeakReference<>(viewModel);
+    public static boolean hideShareSheetContent(Object screen) {
+        if (!(screen instanceof ShareSheet sheet) || !isEnabled()) {
+            return false;
+        }
+
+        try {
+            ShareSheetViewModel viewModel = sheet.patch_getViewModel();
+            Object eventHandler = viewModel.patch_getEventHandler();
+            if (shareSheetClicks.containsKey(eventHandler)) {
+                // Still hidden after it was closed, as it can be drawn again while it leaves.
+                return shareSheetClicks.get(eventHandler) != null;
+            }
+
+            ShareSheetClick click = ShareSheetClick.take(pendingShareSheetClicks, viewModel.patch_getPostId());
+            shareSheetClicks.put(eventHandler, click);
+            if (click == null) {
+                return false;
+            }
+
+            click.sheetRef = new WeakReference<>(sheet);
+            // Otherwise done by the content.
+            viewModel.patch_start();
+            return true;
+        } catch (Exception ex) {
+            Logger.printException(() -> "hideShareSheetContent failure", ex);
+            return false;
         }
     }
 
@@ -553,18 +698,29 @@ public final class QuickButtonsPatch {
      * Injection point. Called when the share sheet has loaded its post.
      */
     public static void onShareSheetLinkLoaded(ShareSheetLinkLoader loader) {
+        // The app can load the post on another thread.
+        Utils.runOnMainThreadNowOrLater(() -> runShareSheetAction(loader));
+    }
+
+    private static void runShareSheetAction(ShareSheetLinkLoader loader) {
+        ShareSheetClick click = null;
         try {
-            QuickButton button = pendingShareSheetAction.take();
-            if (button == null) {
+            click = shareSheetClicks.get(loader.patch_getEventHandler());
+            // The share sheet can load its post more than once.
+            if (click == null || click.actionStarted) {
                 return;
             }
+            click.actionStarted = true;
 
-            if (button == QuickButton.DOWNLOAD) {
-                ShareActionHandler handler = loader.patch_getShareActionHandler();
-                if (handler == null) {
-                    return;
-                }
+            ShareActionHandler handler = loader.patch_getShareActionHandler();
+            ShareSheet sheet = click.sheetRef.get();
+            if (handler == null || sheet == null) {
+                failShareSheetClick(click);
+                return;
+            }
+            handler.patch_useSessionScope();
 
+            if (click.button == QuickButton.DOWNLOAD) {
                 Object block = handler.patch_newDownloadMedia();
                 if (handler instanceof DownloadAllFromGalleryPatch.ShareActionHandler galleryHandler) {
                     // Galleries then get the dialog to download every item.
@@ -572,24 +728,24 @@ public final class QuickButtonsPatch {
                 } else {
                     handler.patch_launchMediaDownload(block);
                 }
+                closeShareSheet(click);
                 return;
             }
 
-            ShareSheetViewModel viewModel = shareSheetViewModelRef.get();
-            if (viewModel == null || viewModel.patch_getEventHandler() != loader.patch_getEventHandler()) {
-                Logger.printDebug(() -> "No view model of the share sheet");
-                return;
-            }
-
-            final int id = switch (button) {
+            // The app closes the share sheet after these actions.
+            ShareSheetViewModel viewModel = sheet.patch_getViewModel();
+            final int id = switch (click.button) {
                 case COPY_LINK -> viewModel.patch_getCopyLinkId();
                 case COPY_TEXT -> viewModel.patch_getCopyTextId();
                 case AWARD -> viewModel.patch_getAwardId();
-                default -> throw new IllegalStateException("Not a share sheet action: " + button);
+                default -> throw new IllegalStateException("Not a share sheet action: " + click.button);
             };
-            viewModel.patch_clickItem(id, ResourceUtils.getString(button.labelName));
+            viewModel.patch_clickItem(id, ResourceUtils.getString(click.button.labelName));
         } catch (Exception ex) {
-            Logger.printException(() -> "onShareSheetLinkLoaded failure", ex);
+            Logger.printException(() -> "runShareSheetAction failure", ex);
+            if (click != null) {
+                failShareSheetClick(click);
+            }
         }
     }
 

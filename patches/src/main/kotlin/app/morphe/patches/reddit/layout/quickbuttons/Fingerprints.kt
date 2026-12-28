@@ -10,6 +10,7 @@ package app.morphe.patches.reddit.layout.quickbuttons
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.InstructionLocation.MatchFirst
 import app.morphe.patcher.checkCast
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
@@ -187,7 +188,7 @@ internal object DownloadMediaConstructorFingerprint : Fingerprint(
 )
 
 /**
- * End of the constructor of the share sheet view model. The first match sets its event handler.
+ * Constructor of the share sheet view model, which sets its event handler.
  */
 internal object ShareSheetViewModelConstructorFingerprint : Fingerprint(
     definingClass = "Lcom/reddit/sharing/actions/ActionsViewModel;",
@@ -197,9 +198,7 @@ internal object ShareSheetViewModelConstructorFingerprint : Fingerprint(
             opcode = Opcode.IPUT_OBJECT,
             definingClass = "this",
             type = { ShareSheetLoadLinkEndFingerprint.instructionMatches.first().fieldReference.type }
-        ),
-        // 2026.49.0 sets more fields after the event handler.
-        opcode(Opcode.RETURN_VOID)
+        )
     )
 )
 
@@ -464,6 +463,146 @@ internal object IconStyleFingerprint : Fingerprint(
         // Composer.consume
         methodCall(returnType = "Ljava/lang/Object;", location = MatchAfterWithin(3)),
         checkCast(ICON_STYLE_CLASS, location = MatchAfterWithin(3))
+    )
+)
+
+/**
+ * Gets the view model of the share sheet screen.
+ */
+internal object ActionSheetViewModelFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/sharing/actions/ActionSheet;",
+    returnType = "Lcom/reddit/sharing/actions/ActionsViewModel;",
+    parameters = emptyList()
+)
+
+/**
+ * Closes a bottom sheet screen. The match checks if it is already closed.
+ */
+internal object CloseBottomSheetFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/screen/ComposeBottomSheetScreen;",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = emptyList(),
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            returnType = "Z",
+            parameters = emptyList(),
+            location = MatchFirst()
+        )
+    )
+)
+
+/**
+ * Draws the content of a bottom sheet screen. Parameters: composer, flags.
+ */
+internal object BottomSheetContentFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/screen/ComposeBottomSheetScreen;",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("L", "I")
+)
+
+/**
+ * Gets the state of a view model. The first call starts the view model.
+ */
+internal object CompositionViewModelStateFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/screen/presentation/CompositionViewModel;",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "L",
+    parameters = emptyList()
+)
+
+/**
+ * The second match gets what is shared by the share sheet.
+ */
+internal object ShareSheetArgsToStringFingerprint : Fingerprint(
+    definingClass = $$"Lcom/reddit/sharing/actions/ActionSheet$Args;",
+    name = "toString",
+    filters = listOf(
+        string("Args(data="),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = "Lcom/reddit/sharing/custom/ShareableData;",
+            location = MatchAfterWithin(5)
+        )
+    )
+)
+
+/**
+ * The last match gets the id of the shared post with its prefix. The id before it is another one for ads.
+ */
+internal object ShareablePostDataToStringFingerprint : Fingerprint(
+    definingClass = $$"Lcom/reddit/sharing/custom/ShareableData$ShareablePostData;",
+    name = "toString",
+    filters = listOf(
+        string(", kindWithId="),
+        string("ShareablePostData(linkId=", location = MatchAfterWithin(5)),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = "Ljava/lang/String;",
+            location = MatchAfterWithin(3)
+        ),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = "Ljava/lang/String;",
+            location = MatchAfterWithin(3)
+        )
+    )
+)
+
+/**
+ * Launches the coroutine of the Copy text action. The second match is the launch call,
+ * and its first parameter is the coroutine scope.
+ */
+internal object ShareActionCopyTextFingerprint : Fingerprint(
+    definingClass = { shareActionHandlerType },
+    filters = listOf(
+        newInstance($$"Lcom/reddit/sharing/actions/handler/ActionsScreenShareActionHandler$copyText$1;"),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf(
+                "L",
+                "Lkotlin/coroutines/CoroutineContext;",
+                "Lkotlinx/coroutines/CoroutineStart;",
+                "Lkotlin/jvm/functions/Function2;",
+                "I"
+            ),
+            location = MatchAfterWithin(5)
+        )
+    )
+)
+
+private val coroutineScopeType
+    get() = ShareActionCopyTextFingerprint.instructionMatches.last()
+        .methodReference.parameterTypes.first().toString()
+
+/**
+ * Constructor of the share sheet action handler. The matches set the arguments of the share sheet,
+ * the coroutine scope of the share sheet and the coroutine scope of the user session.
+ */
+internal object ShareActionHandlerScopeConstructorFingerprint : Fingerprint(
+    definingClass = { shareActionHandlerType },
+    name = "<init>",
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = "this",
+            type = $$"Lcom/reddit/sharing/actions/ActionSheet$Args;"
+        ),
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = "this",
+            type = { coroutineScopeType }
+        ),
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = "this",
+            type = { coroutineScopeType }
+        )
     )
 )
 
