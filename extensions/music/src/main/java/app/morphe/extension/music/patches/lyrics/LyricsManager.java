@@ -41,6 +41,8 @@ import java.util.function.Consumer;
 import java.util.function.Predicate;
 
 import app.morphe.extension.assistant.LyricsEmbeddingBridge;
+import app.morphe.extension.music.patches.lyrics.derive.LyricsOutputDevice;
+import app.morphe.extension.music.patches.lyrics.derive.LyricsOutputDeviceMonitor;
 import app.morphe.extension.music.patches.lyrics.derive.SectionDetector;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsBracketSplitter;
@@ -64,6 +66,7 @@ import app.morphe.extension.music.patches.lyrics.requests.LyricsRequests;
 import app.morphe.extension.music.patches.lyrics.storage.DownloadedLyricsStore;
 import app.morphe.extension.music.patches.lyrics.storage.ImportedLyricsStore;
 import app.morphe.extension.music.patches.lyrics.storage.LyricsCache;
+import app.morphe.extension.music.patches.lyrics.storage.LyricsDeviceOffsetStore;
 import app.morphe.extension.music.patches.lyrics.storage.TrackOffsetStore;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsPanelInstaller;
 import app.morphe.extension.music.patches.lyrics.utils.CharactersConverter;
@@ -177,6 +180,8 @@ public final class LyricsManager {
     private final PlaybackClock clock = new PlaybackClock();
     private int explicitSeekGeneration;
     private int temporaryOffsetMs = 0;
+    /** Saved manual timing offset of the currently active audio output device. */
+    private volatile int deviceOffsetMs = 0;
     private volatile boolean phase2Done;
     /**
      * Set to the id of a lookup whose job is only to fill the queue, because the lyric
@@ -235,6 +240,7 @@ public final class LyricsManager {
     private LyricsManager() {
         VideoInformation.addVideoIdListener(videoId -> reloadCurrentTrack());
         LyricsPanelInstaller.registerSettingsListener();
+        LyricsOutputDeviceMonitor.register(this::onOutputDeviceChanged);
         runOnFetchThread(LunaBeatProvider::preloadIndex);
         runOnFetchThread(() -> {
             MetadataCleaner.resolveSettingBlocking(LyricsFilterDefaults.LYRICS_CUSTOM_REGEX.get());
@@ -395,14 +401,18 @@ public final class LyricsManager {
         clock.reset(now);
     }
 
+    /** Global + per-track + per-device timing correction; excludes the miniplayer display look-ahead. */
+    public long getSyncedOffsetMs() {
+        return (long) Settings.LYRICS_OFFSET_MS.get() + (long) temporaryOffsetMs + (long) deviceOffsetMs;
+    }
+
     /**
      * Current playback position on the released-audio timeline: while the segment switch
      * is on, the time of sponsor block segments already passed is removed first, then the
-     * user-configured offset and any temporary offset are applied.
+     * combined timing offset is applied.
      */
     public long getPositionMs() {
-        return SkipSegments.contentMs(computeExpectedPositionMs(), syncSegs())
-                - Settings.LYRICS_OFFSET_MS.get() - temporaryOffsetMs;
+        return SkipSegments.contentMs(computeExpectedPositionMs(), syncSegs()) - getSyncedOffsetMs();
     }
 
     public long getVideoPositionMs() {
@@ -421,15 +431,41 @@ public final class LyricsManager {
         return temporaryOffsetMs;
     }
 
+    public int getDeviceOffsetMs() {
+        return deviceOffsetMs;
+    }
+
+    @Nullable
+    public LyricsOutputDevice getCurrentOutputDevice() {
+        return LyricsOutputDeviceMonitor.getCurrent();
+    }
+
+    public void onOutputDeviceChanged(@Nullable LyricsOutputDevice device) {
+        deviceOffsetMs = device == null ? 0 : LyricsDeviceOffsetStore.get(device.key());
+        notifyTemporaryOffsetChanged((int) getSyncedOffsetMs());
+    }
+
+    public void setDeviceOffsetMs(int ms) {
+        LyricsOutputDevice device = LyricsOutputDeviceMonitor.getCurrent();
+        if (device == null || device.key().isEmpty()) {
+            return;
+        }
+        final int clamped = LyricsDeviceOffsetStore.clamp(ms);
+        deviceOffsetMs = clamped;
+        runOnLookupThread(() -> LyricsDeviceOffsetStore.put(device.key(), clamped));
+        notifyTemporaryOffsetChanged((int) getSyncedOffsetMs());
+    }
+
     public void setTemporaryOffsetMs(int ms) {
         temporaryOffsetMs = ms;
-        notifyTemporaryOffsetChanged(ms);
+        notifyTemporaryOffsetChanged((int) getSyncedOffsetMs());
     }
 
     /** Called after saved offsets are cleared so the in-session value is not written back. */
     public void clearTemporaryOffsetMs() {
         temporaryOffsetMs = 0;
-        notifyTemporaryOffsetChanged(0);
+        deviceOffsetMs = 0;
+        notifyTemporaryOffsetChanged((int) getSyncedOffsetMs());
     }
 
     private void notifyTemporaryOffsetChanged(int ms) {

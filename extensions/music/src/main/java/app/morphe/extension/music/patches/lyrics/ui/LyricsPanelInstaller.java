@@ -28,6 +28,7 @@ import java.text.Normalizer;
 import app.morphe.extension.assistant.LyricsEmbeddingBridge.Category;
 import app.morphe.extension.music.patches.lyrics.LyricsButtonPatch;
 import app.morphe.extension.music.patches.lyrics.LyricsManager;
+import app.morphe.extension.music.patches.lyrics.derive.LyricsOutputDeviceMonitor;
 import app.morphe.extension.music.patches.lyrics.derive.LyricsTuningConfig;
 import app.morphe.extension.music.patches.lyrics.model.LyricsEmbeddingIndex;
 import app.morphe.extension.music.patches.lyrics.model.LyricsFilterDefaults;
@@ -131,9 +132,12 @@ public final class LyricsPanelInstaller {
                         onLyricsPanelDetected();
                     }
                     LyricsManager.getInstance().reloadAfterSettingsChange();
+                    LyricsOutputDeviceMonitor.register(
+                            LyricsManager.getInstance()::onOutputDeviceChanged);
                 } else {
                     uninstallLyricsPanel();
                     DeviceLyricsTab.removeTabs();
+                    LyricsOutputDeviceMonitor.unregister();
                 }
                 MiniplayerLyrics.onSettingsChanged();
                 PlayerLiveLyricsView.onSettingsChanged(false);

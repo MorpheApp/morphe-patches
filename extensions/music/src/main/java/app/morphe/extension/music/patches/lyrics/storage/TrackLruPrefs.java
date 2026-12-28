@@ -46,6 +46,15 @@ final class TrackLruPrefs {
             SharedPreferences.Editor editor,
             String key,
             boolean present) {
+        updateOrder(prefs, editor, key, present, MAX_ENTRIES);
+    }
+
+    static void updateOrder(
+            SharedPreferences prefs,
+            SharedPreferences.Editor editor,
+            String key,
+            boolean present,
+            int maxEntries) {
         List<String> order = new ArrayList<>();
         String stored = prefs.getString(KEY_ORDER, null);
         if (stored != null) {
@@ -58,7 +67,7 @@ final class TrackLruPrefs {
         if (present) {
             order.add(key);
         }
-        while (order.size() > MAX_ENTRIES) {
+        while (order.size() > maxEntries) {
             editor.remove(order.remove(0));
         }
         editor.putString(KEY_ORDER, String.join(SEPARATOR, order));

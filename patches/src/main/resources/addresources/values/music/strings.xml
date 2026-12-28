@@ -1281,8 +1281,12 @@ Applies to both limits. At 1.75, four full-width characters count as 7."</string
     <string name="morphe_music_lyrics_text_size_summary">Font, size and color of the lyrics text</string>
     <string name="morphe_music_lyrics_text_size_section_label">Text size</string>
     <string name="morphe_music_lyrics_timing_offset_title">Timing offset</string>
-    <string name="morphe_music_lyrics_timing_offset_summary">Global and miniplayer timing offset</string>
+    <string name="morphe_music_lyrics_timing_offset_summary">Global, miniplayer and output device timing offset</string>
     <string name="morphe_music_lyrics_timing_offset_hint">Swipe horizontally in the button area at the bottom of the lyrics panel to set a temporary offset for the current song. That offset is remembered in the cache for the song</string>
+    <string name="morphe_music_lyrics_device_offset_title">Output device timing offset</string>
+    <string name="morphe_music_lyrics_device_offset_summary">Active output: %s</string>
+    <string name="morphe_music_lyrics_device_offset_hint">Saved per audio output device and applied automatically when the output changes. Use a positive value if the lyrics run ahead of the song on this device. New devices default to 0 ms</string>
+    <string name="morphe_music_lyrics_device_offset_none">No output device detected (0 ms)</string>
     <string name="morphe_music_lyrics_offset_ms_title">Global timing offset</string>
     <string name="morphe_music_lyrics_offset_ms_summary">Synced lyrics follow playback. If they drift, adjust the timing offset. Shift synced lyrics forwards or backwards. Use a positive value if the lyrics run ahead of the song</string>
     <string name="morphe_music_lyrics_offset_slider_hint">"Swipe horizontally to set a temporary offset
@@ -1370,7 +1374,7 @@ Lyrics come from third-party services that are not affiliated with, sponsored, o
     <string name="morphe_music_lyrics_mini_track_format_ai_hint">Miniplayer track template and minimum and maximum artist display times in milliseconds</string>
     <string name="morphe_music_lyrics_translation_language_ai_hint">Target language for lyrics translations, including Japanese ruby furigana and local dictionaries Kuromoji, Sudachi, Unidict, Pinyin, Jieba, CLDR</string>
     <string name="morphe_music_lyrics_romanize_language_ai_hint">Language for lyrics romanization and pronunciation guides, including Japanese ruby, Kuromoji, Sudachi and CLDR reading style</string>
-    <string name="morphe_music_lyrics_timing_offset_ai_hint">Global timing offset for synced lyrics and miniplayer and MediaSession next-line timing offset, plus the temporary per-song offset set by swiping on the lyrics</string>
+    <string name="morphe_music_lyrics_timing_offset_ai_hint">Global timing offset for synced lyrics, miniplayer and MediaSession next-line offset, the per-output-device timing offset applied automatically on audio route changes, and the temporary per-song offset set by swiping on the lyrics</string>
     <string name="morphe_music_lyrics_romanization_provider_local">Offline Dictionary</string>
     <string name="morphe_music_lyrics_romanization_provider_rime">Rime Wordlist</string>
     <string name="morphe_music_lyrics_romanization_provider_icu">ICU Transliterator</string>

@@ -26,6 +26,7 @@ import java.util.WeakHashMap;
 import app.morphe.extension.music.patches.SoundFxEngine;
 import app.morphe.extension.music.patches.SpectrogramPatch;
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.music.patches.lyrics.derive.LyricsOutputDeviceMonitor;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 
@@ -158,6 +159,7 @@ public final class CastingPatch {
      * both on the phone and on a speaker, and by the Spectrogram, which shows the changed audio.
      */
     public static int writeAudio(AudioTrack track, ByteBuffer buffer, int sizeInBytes, int writeMode) {
+        LyricsOutputDeviceMonitor.onAudioTrack(track);
         ByteBuffer audio = SoundFxEngine.processAudio(track, buffer, sizeInBytes);
         final int position = audio.position();
         final int written = track.write(audio, audio == buffer ? sizeInBytes : audio.remaining(), writeMode);

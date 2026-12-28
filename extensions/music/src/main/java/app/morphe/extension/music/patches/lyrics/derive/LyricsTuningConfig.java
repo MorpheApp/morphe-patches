@@ -307,7 +307,7 @@ public record LyricsTuningConfig(
             int maxDistanceLines, float nearBlurEm, float farBlurEm, long animationDurationMs
     ) {
         public static Blur defaults() {
-            return new Blur(6, 0.035f, 0.070f, 300L);
+            return new Blur(10, 0.035f, 0.070f, 300L);
         }
 
         JSONObject toJson() throws JSONException {

@@ -1467,7 +1467,10 @@ public final class LyricsPanelView extends FrameLayout
                 return;
             }
             SponsorBlockMusicSubmitDialog.show(context, videoId, startMs, stopMs,
-                    offsetRulerView::setOffsetMs, this::applyOffsetUi);
+                    ms -> {
+                        offsetRulerView.setOffsetMs(LyricsManager.getInstance().getTemporaryOffsetMs());
+                        applyOffsetUi();
+                    }, this::applyOffsetUi);
             return;
         }
         if (!Settings.LYRICS_SB_MATCHING.get()) {
@@ -1737,7 +1740,8 @@ public final class LyricsPanelView extends FrameLayout
         if (offsetState.isOffsetAdjusting()) {
             return;
         }
-        offsetRulerView.setOffsetMs(offsetMs);
+        // The ruler shows the per-track swipe offset only; device latency is calibrated separately.
+        offsetRulerView.setOffsetMs(LyricsManager.getInstance().getTemporaryOffsetMs());
         applyOffsetUi();
     }
 
@@ -5753,9 +5757,7 @@ public final class LyricsPanelView extends FrameLayout
         exitBrowsing();
         final long videoLength = VideoInformation.getVideoLength();
         LyricsManager manager = LyricsManager.getInstance();
-        long target = manager.toVideoTimeMs(lyricsTimeMs
-                + Settings.LYRICS_OFFSET_MS.get()
-                + manager.getTemporaryOffsetMs());
+        long target = manager.toVideoTimeMs(lyricsTimeMs + manager.getSyncedOffsetMs());
         if (target < 0) {
             target = 0;
         } else if (videoLength > 0 && target > videoLength) {

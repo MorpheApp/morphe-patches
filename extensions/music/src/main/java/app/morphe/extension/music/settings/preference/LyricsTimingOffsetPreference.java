@@ -21,6 +21,10 @@ import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
+import app.morphe.extension.music.patches.lyrics.LyricsManager;
+import app.morphe.extension.music.patches.lyrics.derive.LyricsOutputDevice;
+import app.morphe.extension.music.patches.lyrics.derive.LyricsOutputDeviceMonitor;
+import app.morphe.extension.music.patches.lyrics.storage.LyricsDeviceOffsetStore;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
@@ -30,12 +34,12 @@ import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.SliderMoved;
 import app.morphe.extension.shared.utils.ActivityUtils;
 
-/**
- * Timing offset of the lyrics and of the miniplayer and MediaSession, in one dialog with two
- * sliders and a hint about the per-song swipe offset.
- */
+/** Timing offset of lyrics, miniplayer and MediaSession, plus the active output device. */
 @SuppressWarnings({"unused", "deprecation"})
 public final class LyricsTimingOffsetPreference extends Preference {
+
+    private static final SeekBarConfig DEVICE_CONFIG =
+            new SeekBarConfig(Settings.LYRICS_OFFSET_MS, -5000, 5000, 100, "ms");
 
     private boolean dialogOpen;
 
@@ -50,8 +54,12 @@ public final class LyricsTimingOffsetPreference extends Preference {
     }
 
     private void updateSummary() {
+        final LyricsOutputDevice device = LyricsOutputDeviceMonitor.getCurrent();
+        final String deviceSummary = device == null || device.key().isEmpty()
+                ? str("morphe_music_lyrics_device_offset_none")
+                : device.label() + " " + LyricsDeviceOffsetStore.get(device.key()) + "ms";
         setSummary(Settings.LYRICS_OFFSET_MS.get() + "ms · "
-                + Settings.LYRICS_MINI_NEXT_OFFSET_MS.get() + "ms");
+                + Settings.LYRICS_MINI_NEXT_OFFSET_MS.get() + "ms · " + deviceSummary);
     }
 
     @Override
@@ -69,9 +77,14 @@ public final class LyricsTimingOffsetPreference extends Preference {
         if (globalConfig == null || miniConfig == null) {
             return;
         }
+        LyricsOutputDeviceMonitor.refreshFromSystem();
+        final LyricsOutputDevice device = LyricsOutputDeviceMonitor.getCurrent();
+        final boolean hasDevice = device != null && !device.key().isEmpty();
+        final int deviceInitial = hasDevice ? LyricsDeviceOffsetStore.get(device.key()) : 0;
 
         int[] globalOffset = {Settings.LYRICS_OFFSET_MS.get()};
         int[] miniOffset = {Settings.LYRICS_MINI_NEXT_OFFSET_MS.get()};
+        int[] deviceOffset = {deviceInitial};
 
         LinearLayout container = new LinearLayout(context);
         container.setOrientation(LinearLayout.VERTICAL);
@@ -86,10 +99,26 @@ public final class LyricsTimingOffsetPreference extends Preference {
                 str("morphe_music_lyrics_mini_next_offset_ms_summary"),
                 miniConfig, miniOffset[0], value -> miniOffset[0] = value);
 
+        container.addView(CustomDialog.createSectionTitle(context,
+                str("morphe_music_lyrics_device_offset_title")));
+        String deviceLabel = hasDevice ? device.label() : str("morphe_music_lyrics_device_offset_none");
+        TextView deviceSummary = CustomDialog.createSecondaryText(context,
+                str("morphe_music_lyrics_device_offset_summary", deviceLabel), 12f);
+        deviceSummary.setPadding(Dim.dp2, 0, Dim.dp2, Dim.dp6);
+        container.addView(deviceSummary, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+
+        OffsetRow deviceRow = addOffsetSection(context, container,
+                deviceLabel, str("morphe_music_lyrics_device_offset_hint"),
+                DEVICE_CONFIG, deviceOffset[0], value -> deviceOffset[0] = value);
+        deviceRow.label.setEnabled(hasDevice);
+        deviceRow.seekBar.setEnabled(hasDevice);
+
         TextView hint = CustomDialog.createSecondaryText(
                 context, str("morphe_music_lyrics_timing_offset_hint"), 12.5f);
         hint.setPadding(Dim.dp2, Dim.dp12, Dim.dp2, Dim.dp4);
-        container.addView(hint);
+        container.addView(hint, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 
         CustomDialog dialog = new CustomDialog.Builder(context)
                 .setTitle(str("morphe_music_lyrics_timing_offset_title"))
@@ -97,6 +126,9 @@ public final class LyricsTimingOffsetPreference extends Preference {
                 .setOkButton(str("morphe_settings_save"), () -> {
                     Settings.LYRICS_OFFSET_MS.save(globalOffset[0]);
                     Settings.LYRICS_MINI_NEXT_OFFSET_MS.save(miniOffset[0]);
+                    if (hasDevice) {
+                        LyricsManager.getInstance().setDeviceOffsetMs(deviceOffset[0]);
+                    }
                     updateSummary();
                 })
                 .setCancelButton()
@@ -105,8 +137,13 @@ public final class LyricsTimingOffsetPreference extends Preference {
                     Settings.LYRICS_MINI_NEXT_OFFSET_MS.resetToDefault();
                     globalOffset[0] = Settings.LYRICS_OFFSET_MS.get();
                     miniOffset[0] = Settings.LYRICS_MINI_NEXT_OFFSET_MS.get();
+                    deviceOffset[0] = 0;
                     globalRow.sync(globalConfig, globalOffset[0]);
                     miniRow.sync(miniConfig, miniOffset[0]);
+                    deviceRow.sync(DEVICE_CONFIG, deviceOffset[0]);
+                    if (hasDevice) {
+                        LyricsManager.getInstance().setDeviceOffsetMs(0);
+                    }
                     updateSummary();
                 })
                 .build();

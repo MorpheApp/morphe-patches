@@ -1506,6 +1506,7 @@ public final class LyricsCache {
     public static long clear(CacheBucket bucket) {
         if (bucket == CacheBucket.OFFSET || bucket == CacheBucket.ALL) {
             TrackOffsetStore.clear();
+            LyricsDeviceOffsetStore.clear();
         }
         if (bucket == CacheBucket.OFFSET) {
             return 0;
@@ -1643,7 +1644,7 @@ public final class LyricsCache {
                 new BucketStats(aiSectionBytes, aiSectionItems),
                 new BucketStats(cardAiBytes, cardAiItems),
                 // Offsets live in preferences, so they take no space of their own here.
-                new BucketStats(0, TrackOffsetStore.count()));
+                new BucketStats(0, TrackOffsetStore.count() + LyricsDeviceOffsetStore.count()));
     }
 
     /** Whether the line ends the headers of an entry that has no lyrics. */
