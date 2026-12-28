@@ -11,7 +11,6 @@
 
 package app.morphe.extension.youtube.patches.captions;
 
-import static app.morphe.extension.shared.patches.BaseVideoInformation.isVideoId;
 import static app.morphe.extension.youtube.patches.captions.CaptionVisibility.SELECTION_REASON_TRACKS_LOADED;
 
 import android.os.SystemClock;
@@ -19,14 +18,18 @@ import android.view.View;
 
 import androidx.annotation.Nullable;
 
+import java.lang.ref.WeakReference;
+import java.util.Objects;
 import java.util.concurrent.atomic.AtomicLong;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.ui.ViewParents;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.captions.CaptionChannelMemory.Choice;
 import app.morphe.extension.youtube.patches.captions.CaptionVisibility.AutoCaptionsStyle;
 import app.morphe.extension.youtube.patches.captions.CaptionVisibility.ManualVisibility;
+import app.morphe.extension.youtube.patches.captions.PreferredCaptionLanguagePatch.CaptionTrackInterface;
 import app.morphe.extension.youtube.patches.captions.PreferredCaptionLanguagePatch.SubtitleManagerInterface;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PlayerType;
@@ -79,6 +82,30 @@ public class AutoCaptionsPatch {
 
     private static final long STARTUP_GRACE_MS = 150;
     private static final AtomicLong legacyCaptionGuardUntil = new AtomicLong(Long.MAX_VALUE);
+
+    private record PendingChannelVisibility(
+            WeakReference<KnownCaptionLanguages.Dispatcher> dispatcher,
+            WeakReference<Object> catalog,
+            KnownCaptionLanguages.Event event,
+            String nonce,
+            @Nullable String videoId,
+            @Nullable Boolean appliedChoice) {}
+
+    @Nullable
+    private static PendingChannelVisibility pendingChannelVisibility;
+    private static boolean pendingChannelVisibilityQueued;
+
+    // Registered lazily so JVM unit tests that exercise pure helpers do not initialize VideoInformation.
+    private static final class ChannelObservers {
+        static {
+            VideoInformation.onChannelIdChange.addObserver(ignored -> schedulePendingChannelVisibility());
+            VideoInformation.onVideoIdChange.addObserver(ignored -> schedulePendingChannelVisibility());
+        }
+
+        static void ensureRegistered() {
+            // Triggers class initialization once.
+        }
+    }
 
     private static boolean shortsInFront() {
         return VideoInformation.isShortsPlayerInFront()
@@ -134,19 +161,124 @@ public class AutoCaptionsPatch {
      * @return The saved choice of the channel of the regular video in front.
      */
     static ManualVisibility channelVisibility(SubtitleManagerInterface manager) {
+        return channelVisibility(manager, null);
+    }
+
+    static ManualVisibility channelVisibility(SubtitleManagerInterface manager,
+                                              @Nullable CaptionTrackInterface track) {
         if (!CaptionChannelMemory.isVisibilityMemoryEnabled() || !isRegularForeground(manager)) {
             return ManualVisibility.UNSET;
         }
-        // The channel ID belongs to the video in front. During autoplay transitions, and before
-        // 21.30 without a caption scope, the manager can still be loading another video.
-        String video = VideoInformation.getVideoId();
-        String trackVideo = PreferredCaptionLanguagePatch.trackVideo(manager.patch_getSelectedCaptionTrack());
-        if (!isVideoId(video) || (trackVideo != null && !trackVideo.equals(video))) {
-            return ManualVisibility.UNSET;
-        }
-        Boolean saved = CaptionChannelMemory.get(Choice.VISIBILITY, VideoInformation.getChannelId());
+        String channelId = regularChannelIdForManager(manager, track);
+        Boolean saved = CaptionChannelMemory.get(Choice.VISIBILITY, channelId);
         if (saved == null) return ManualVisibility.UNSET;
         return saved ? ManualVisibility.ON : ManualVisibility.OFF;
+    }
+
+    public static boolean channelPrefersCaptionsOn() {
+        return CaptionChannelMemory.isVisibilityMemoryEnabled()
+                && Boolean.TRUE.equals(CaptionChannelMemory.get(Choice.VISIBILITY,
+                        VideoInformation.getRegularChannelId()));
+    }
+
+    @Nullable
+    private static String regularChannelIdForManager(SubtitleManagerInterface manager,
+                                                     @Nullable CaptionTrackInterface track) {
+        String trackVideoId = trackVideoId(manager, track);
+        return CaptionChannelMemory.resolveChannelIdForVideo(
+                trackVideoId, VideoInformation.getRegularVideoId(),
+                VideoInformation.isRegularVideoIdSet(), VideoInformation.getRegularChannelId());
+    }
+
+    @Nullable
+    private static String trackVideoId(SubtitleManagerInterface manager,
+                                       @Nullable CaptionTrackInterface track) {
+        String id = PreferredCaptionLanguagePatch.trackVideo(track);
+        if (id != null) return id;
+        id = PreferredCaptionLanguagePatch.trackVideo(manager.patch_getSelectedCaptionTrack());
+        if (id != null) return id;
+        id = PreferredCaptionLanguagePatch.trackVideo(manager.patch_getCurrentAudioCaptionSource());
+        if (id != null) return id;
+        return PreferredCaptionLanguagePatch.trackVideo(
+                PreferredCaptionLanguagePatch.firstDisplayableTrack(manager.patch_getDirectCaptionTracks()));
+    }
+
+    static void observeAutomaticEvent(SubtitleManagerInterface manager, @Nullable CaptionTrackInterface track,
+                                      KnownCaptionLanguages.Event event) {
+        if (!CaptionChannelMemory.isVisibilityMemoryEnabled()
+                || !(manager instanceof KnownCaptionLanguages.Dispatcher dispatcher)) {
+            return;
+        }
+        final int reason = event.patch_captionSelectionReason();
+        final boolean hasTrack = PreferredCaptionLanguagePatch.canDisplayTrack(track);
+        // Only a track-load event can restore captions from null; reason 0 can still disable a track.
+        if (reason != SELECTION_REASON_TRACKS_LOADED && !(hasTrack && reason == 0)) return;
+        VideoInformation.PlaybackController controller = captionPlayer(manager);
+        if (controller == null || captionScope(controller) != CaptionScope.REGULAR) return;
+        String nonce = KnownCaptionLanguages.selectionNonce(event.patch_captionPlaybackNonce(),
+                dispatcher.patch_captionPlaybackNonce());
+        Object catalog = manager.patch_getCaptionCatalogIdentity();
+        if (nonce == null || catalog == null) return;
+        ChannelObservers.ensureRegistered();
+        String videoId = trackVideoId(manager, track);
+        Boolean appliedChoice = isRegularForeground(manager)
+                ? CaptionChannelMemory.get(Choice.VISIBILITY, regularChannelIdForManager(manager, track))
+                : null;
+        synchronized (AutoCaptionsPatch.class) {
+            pendingChannelVisibility = new PendingChannelVisibility(
+                    new WeakReference<>(dispatcher), new WeakReference<>(catalog),
+                    event, nonce, videoId, appliedChoice);
+        }
+    }
+
+    static synchronized void clearPendingChannelVisibility(SubtitleManagerInterface manager) {
+        if (pendingChannelVisibility != null && pendingChannelVisibility.dispatcher.get() == manager) {
+            pendingChannelVisibility = null;
+        }
+    }
+
+    private static void schedulePendingChannelVisibility() {
+        synchronized (AutoCaptionsPatch.class) {
+            if (pendingChannelVisibility == null || pendingChannelVisibilityQueued) return;
+            pendingChannelVisibilityQueued = true;
+        }
+        Utils.runOnMainThreadNowOrLater(AutoCaptionsPatch::reapplyPendingChannelVisibility);
+    }
+
+    private static void reapplyPendingChannelVisibility() {
+        PendingChannelVisibility pending;
+        synchronized (AutoCaptionsPatch.class) {
+            pendingChannelVisibilityQueued = false;
+            pending = pendingChannelVisibility;
+        }
+        if (pending == null || !CaptionChannelMemory.isVisibilityMemoryEnabled()) return;
+        KnownCaptionLanguages.Dispatcher dispatcher = pending.dispatcher.get();
+        Object catalog = pending.catalog.get();
+        if (!(dispatcher instanceof SubtitleManagerInterface manager) || catalog == null
+                || catalog != manager.patch_getCaptionCatalogIdentity()) return;
+        if (!pending.nonce.equals(dispatcher.patch_captionPlaybackNonce())) return;
+        if (!isRegularForeground(manager) || PreferredCaptionLanguagePatch.hasManualChoice(manager)) return;
+        String channelId = CaptionChannelMemory.resolveChannelIdForVideo(
+                pending.videoId, VideoInformation.getRegularVideoId(),
+                VideoInformation.isRegularVideoIdSet(), VideoInformation.getRegularChannelId());
+        if (channelId == null) return;
+        Boolean currentChoice = CaptionChannelMemory.get(Choice.VISIBILITY, channelId);
+        if (!shouldReapplyChannelVisibility(pending.appliedChoice, currentChoice)) return;
+        synchronized (AutoCaptionsPatch.class) {
+            if (pendingChannelVisibility != pending) return;
+            pendingChannelVisibility = new PendingChannelVisibility(
+                    pending.dispatcher, pending.catalog, pending.event, pending.nonce,
+                    pending.videoId, currentChoice);
+        }
+        try {
+            dispatcher.patch_dispatchCaptionEvent(pending.event);
+        } catch (Exception ex) {
+            Logger.printException(() -> "Could not reapply channel caption visibility", ex);
+        }
+    }
+
+    static boolean shouldReapplyChannelVisibility(@Nullable Boolean appliedChoice, @Nullable Boolean currentChoice) {
+        return !Objects.equals(appliedChoice, currentChoice);
     }
 
     private static CaptionScope captionScope(@Nullable VideoInformation.PlaybackController controller) {
@@ -227,7 +359,7 @@ public class AutoCaptionsPatch {
             CaptionScope scope = captionScope(controller);
             if (!scope.isKnown()) return original;
             final boolean shorts = KnownCaptionLanguages.selectionUsesShorts(dispatcher, event, scope == CaptionScope.SHORTS);
-            ManualVisibility memory = PreferredCaptionLanguagePatch.manualVisibility(manager);
+            ManualVisibility memory = PreferredCaptionLanguagePatch.manualVisibility(manager, track);
             final boolean startup = controller instanceof CaptionStartup player && inStartup(player, SystemClock.uptimeMillis());
             disabled = disableAutoCaptions(original, reason, style(shorts), memory, startup);
             return KnownCaptionLanguages.filter(disabled, dispatcher, event, track, forced,
@@ -254,15 +386,24 @@ public class AutoCaptionsPatch {
             CaptionScope scope = captionScope(manager);
             if (!scope.isKnown()) return true;
             AutoCaptionsStyle style = style(scope == CaptionScope.SHORTS);
-            final boolean shown = style.allowsForcedCaptions();
+            ManualVisibility memory = PreferredCaptionLanguagePatch.manualVisibility(manager);
+            final boolean shown = showForcedCaptions(style, memory);
             if (CaptionPlaybackTrace.enabled()) {
-                CaptionPlaybackTrace.ccDecision("cc-forced", style.name(), true, shown);
+                CaptionPlaybackTrace.ccDecision("cc-forced", style + " memory=" + memory, true, shown);
             }
             return shown;
         } catch (RuntimeException ex) {
             Logger.printException(() -> "showForcedCaptions failure", ex);
             return true;
         }
+    }
+
+    static boolean showForcedCaptions(AutoCaptionsStyle style, ManualVisibility memory) {
+        return switch (memory) {
+            case ON -> true;
+            case OFF -> false;
+            case UNSET -> style.allowsForcedCaptions();
+        };
     }
 
     /** This flag controls the Watch mute listener. Shorts has its own subscription. */

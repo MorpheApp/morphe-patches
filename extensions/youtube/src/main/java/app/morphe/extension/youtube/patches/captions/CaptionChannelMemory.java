@@ -71,6 +71,8 @@ public final class CaptionChannelMemory {
     @Nullable
     private static String cachedStyle;
     private static Map<String, ChannelMemory> cached = Collections.emptyMap();
+    @Nullable private static String pendingBilingualVideoId;
+    @Nullable private static Boolean pendingBilingualChoice;
 
     private CaptionChannelMemory() {}
 
@@ -88,11 +90,71 @@ public final class CaptionChannelMemory {
     static boolean isBilingualEnabledForVideo(@Nullable String videoId) {
         boolean fallback = Settings.DUAL_CAPTIONS_ENABLED.get();
         if (!isBilingualMemoryEnabled() || VideoInformation.isShortsPlayerInFront()
-                || videoId == null || !videoId.equals(VideoInformation.getVideoId())) {
+                || videoId == null || videoId.isEmpty()) {
             return fallback;
         }
-        Boolean saved = get(Choice.BILINGUAL, VideoInformation.getChannelId());
+        Boolean pending = pendingBilingualForVideo(videoId);
+        if (pending != null) return pending;
+        String channelId = resolveChannelIdForVideo(
+                videoId, VideoInformation.getVideoId(), VideoInformation.isVideoIdSet(),
+                VideoInformation.getChannelId());
+        Boolean saved = get(Choice.BILINGUAL, channelId);
         return saved != null ? saved : fallback;
+    }
+
+    @Nullable
+    static String resolveChannelIdForVideo(@Nullable String trackVideoId, String playerVideoId,
+                                           boolean playerVideoIdSet, @Nullable String playerChannelId) {
+        if (playerChannelId == null || playerChannelId.isEmpty()) return null;
+        if (playerVideoIdSet && trackVideoId != null && !trackVideoId.isEmpty()
+                && !trackVideoId.equals(playerVideoId)) {
+            return null;
+        }
+        return playerChannelId;
+    }
+
+    /**
+     * Records a manual bilingual switch change. When per-channel memory is enabled,
+     * only the channel choice is updated so unvisited channels keep their default.
+     */
+    static synchronized void recordBilingualChoice(@Nullable String videoId, @Nullable String channelId,
+                                                   boolean enabled) {
+        if (!isBilingualMemoryEnabled()) {
+            pendingBilingualVideoId = null;
+            pendingBilingualChoice = null;
+            Settings.DUAL_CAPTIONS_ENABLED.save(enabled);
+            return;
+        }
+        if (set(Choice.BILINGUAL, channelId, enabled)) {
+            pendingBilingualVideoId = null;
+            pendingBilingualChoice = null;
+        } else if (videoId != null && !videoId.isEmpty()) {
+            pendingBilingualVideoId = videoId;
+            pendingBilingualChoice = enabled;
+        } else {
+            Settings.DUAL_CAPTIONS_ENABLED.save(enabled);
+        }
+    }
+
+    /**
+     * Saves a manual bilingual switch that was toggled before the channel ID arrived.
+     */
+    static synchronized boolean flushPendingBilingual(@Nullable String videoId, @Nullable String channelId) {
+        if (!isBilingualMemoryEnabled() || pendingBilingualChoice == null || pendingBilingualVideoId == null) {
+            return false;
+        }
+        if (videoId == null || !pendingBilingualVideoId.equals(videoId)) return false;
+        boolean saved = set(Choice.BILINGUAL, channelId, pendingBilingualChoice);
+        if (saved) {
+            pendingBilingualVideoId = null;
+            pendingBilingualChoice = null;
+        }
+        return saved;
+    }
+
+    @Nullable
+    private static synchronized Boolean pendingBilingualForVideo(String videoId) {
+        return videoId.equals(pendingBilingualVideoId) ? pendingBilingualChoice : null;
     }
 
     /**
@@ -141,6 +203,10 @@ public final class CaptionChannelMemory {
      * Forget the choice of all channels.
      */
     public static synchronized void clear(Choice choice) {
+        if (choice == Choice.BILINGUAL) {
+            pendingBilingualVideoId = null;
+            pendingBilingualChoice = null;
+        }
         update(without(channels(), choice));
     }
 

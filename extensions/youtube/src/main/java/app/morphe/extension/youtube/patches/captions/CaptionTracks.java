@@ -570,18 +570,24 @@ public final class CaptionTracks {
      * The native selection is applied again, but a cached original track may not load again.
      */
     static void setDualCaptionsEnabled(boolean enabled) {
+        ChannelObservers.ensureRegistered();
         SelectionOwner owner;
         AcceptedSource previous;
         synchronized (CaptionTracks.class) {
             owner = installedSelection == null ? null : installedSelection.owner;
             if (!enabled) rememberPrimary();
             if (CaptionChannelMemory.isBilingualMemoryEnabled()) {
-                // Save the choice only for the channel of the video in front, and keep the default
-                // of other channels. Shorts and unknown channels have no saved choice, so change
-                // the default for them, otherwise the switch would do nothing.
-                if (VideoInformation.isShortsPlayerInFront()
-                        || !CaptionChannelMemory.set(Choice.BILINGUAL, VideoInformation.getChannelId(), enabled)) {
+                // Save the choice only for the channel of the video in front, so the default
+                // of other channels stays unchanged. Shorts use the default switch.
+                if (VideoInformation.isShortsPlayerInFront()) {
                     Settings.DUAL_CAPTIONS_ENABLED.save(enabled);
+                } else {
+                    String video = installedSelection == null
+                            ? VideoInformation.getVideoId() : installedSelection.descriptor.video;
+                    String channelId = CaptionChannelMemory.resolveChannelIdForVideo(
+                            video, VideoInformation.getVideoId(), VideoInformation.isVideoIdSet(),
+                            VideoInformation.getChannelId());
+                    CaptionChannelMemory.recordBilingualChoice(video, channelId, enabled);
                 }
             } else {
                 Settings.DUAL_CAPTIONS_ENABLED.save(enabled);
@@ -597,6 +603,11 @@ public final class CaptionTracks {
             }
         }
 
+        applyDualCaptionsState(owner, previous, enabled);
+    }
+
+    private static void applyDualCaptionsState(@Nullable SelectionOwner owner, @Nullable AcceptedSource previous,
+                                               boolean enabled) {
         refreshCaptionSelection(owner);
         // Never read a different player's position to resume a cached document.
         var player = owner == null ? null : owner.catalog.player;
@@ -616,6 +627,74 @@ public final class CaptionTracks {
         // A cached styled track may already be selected, including when both outputs are translations.
         if (enabled) reloadUploaded(owner, null);
         controlsChanged();
+    }
+
+    // Registered lazily so JVM unit tests that do not load Android ICU/VideoInformation keep working.
+    private static final class ChannelObservers {
+        static {
+            VideoInformation.onChannelIdChange.addObserver(CaptionTracks::onChannelIdChanged);
+        }
+
+        static void ensureRegistered() {
+            // Triggers class initialization once.
+        }
+    }
+
+    private static void onChannelIdChanged(String channelId) {
+        if (!StableCaptionBlocks.isEnabled()) return;
+        try {
+            CaptionChannelMemory.flushPendingBilingual(
+                    VideoInformation.getVideoId(), channelId);
+            if (!CaptionChannelMemory.isBilingualMemoryEnabled()) return;
+            Utils.runOnMainThreadNowOrLater(CaptionTracks::reapplyChannelBilingual);
+        } catch (Exception ex) {
+            Logger.printException(() -> "onChannelIdChanged failure", ex);
+        }
+    }
+
+    private static void reapplyChannelBilingual() {
+        try {
+            SelectionOwner owner = null;
+            AcceptedSource previous = null;
+            boolean desired = false;
+            boolean needsUpdate = false;
+            synchronized (CaptionTracks.class) {
+                var waiting = waitingForForeground;
+                String currentVideo = VideoInformation.getVideoId();
+                if (waiting != null && !currentVideo.isEmpty()) {
+                    UploadQueue.main.post(() -> resumeForeground(waiting, currentVideo));
+                }
+                if (installedSelection != null
+                        && installedSelection.descriptor.video.equals(currentVideo)
+                        && ownsSelection(installedSelection.owner)) {
+                    desired = dualEnabled(installedSelection.descriptor.video);
+                    boolean active = delivery != null && (delivery.fallback != null || delivery.second != null);
+                    var manager = installedSelection.owner.catalog.manager.get();
+                    boolean desiredPossible = desired
+                            && manager != null
+                            && dualCaptionEnabledForTrack(manager, installedSelection.nativeTrack);
+                    if (active != desiredPossible) {
+                        needsUpdate = true;
+                        owner = installedSelection.owner;
+                        previous = acceptedSource;
+                        if (!desiredPossible) {
+                            rememberPrimary();
+                            latestCapture = null;
+                            invalidateTranslation();
+                            resolveDelivery(installedSelection);
+                        }
+                        desired = desiredPossible;
+                    }
+                }
+            }
+            if (needsUpdate) {
+                applyDualCaptionsState(owner, previous, desired);
+            } else {
+                controlsChanged();
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "reapplyChannelBilingual failure", ex);
+        }
     }
 
     @Nullable
@@ -684,6 +763,7 @@ public final class CaptionTracks {
      */
     public static void onVideoId(@Nullable String id) {
         if (!StableCaptionBlocks.isEnabled()) return;
+        ChannelObservers.ensureRegistered();
         try {
             synchronized (CaptionTracks.class) {
                 var waiting = waitingForForeground;
@@ -737,6 +817,7 @@ public final class CaptionTracks {
      */
     public static void onSelectedTrack(Object owner, @Nullable Object object) {
         if (!StableCaptionBlocks.isEnabled() || !(owner instanceof CaptionTrackHandlerInterface handler)) return;
+        ChannelObservers.ensureRegistered();
         try {
             Delivery selected;
             synchronized (CaptionTracks.class) {

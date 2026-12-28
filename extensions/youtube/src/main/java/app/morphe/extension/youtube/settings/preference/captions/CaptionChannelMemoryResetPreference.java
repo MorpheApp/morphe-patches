@@ -16,6 +16,7 @@ import android.view.WindowManager;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.settings.preference.SettingPreference;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.captions.CaptionChannelMemory;
@@ -27,7 +28,7 @@ import app.morphe.extension.youtube.settings.Settings;
  * The preference key selects the choice, and is the prefix of the strings used.
  */
 @SuppressWarnings({"unused", "deprecation"})
-public final class CaptionChannelMemoryResetPreference extends Preference {
+public final class CaptionChannelMemoryResetPreference extends Preference implements SettingPreference {
     private static final String BILINGUAL_KEY = Settings.BILINGUAL_CAPTION_CHANNEL_MEMORY.key + "_reset";
 
     public CaptionChannelMemoryResetPreference(Context context, AttributeSet attrs) {
@@ -46,6 +47,11 @@ public final class CaptionChannelMemoryResetPreference extends Preference {
         final boolean saved = CaptionChannelMemory.hasChoices(choice());
         setEnabled(saved);
         setSummary(str(getKey() + (saved ? "_summary" : "_empty")));
+    }
+
+    @Override
+    public void updateFromSetting() {
+        updateSummary();
     }
 
     @Override

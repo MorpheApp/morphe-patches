@@ -128,6 +128,8 @@ public final class CaptionVisibilityPreference extends CustomDialogListPreferenc
                 setValue(value);
                 // Forget saved channel choices now, so changing the mode back does not restore them.
                 CaptionChannelMemory.clear(Choice.VISIBILITY);
+                var reset = findPreferenceInHierarchy(Settings.CAPTION_CHANNEL_MEMORY.key + "_reset");
+                if (reset instanceof CaptionChannelMemoryResetPreference pref) pref.updateFromSetting();
             }
             Settings.SHORTS_AUTO_CAPTIONS_STYLE.save(linked.isChecked() ? AutoCaptionsStyle.INHERIT : shorts);
             notifyChanged();

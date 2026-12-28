@@ -176,9 +176,18 @@ public class PreferredCaptionLanguagePatch {
                 ? current : null;
     }
 
+    static boolean hasManualChoice(@Nullable SubtitleManagerInterface manager) {
+        return manualChoice(manager) != null;
+    }
+
     static ManualVisibility manualVisibility(SubtitleManagerInterface manager) {
+        return manualVisibility(manager, null);
+    }
+
+    static ManualVisibility manualVisibility(SubtitleManagerInterface manager,
+                                             @Nullable CaptionTrackInterface track) {
         Selection choice = manualChoice(manager);
-        return choice == null ? AutoCaptionsPatch.channelVisibility(manager) : choice.visibility;
+        return choice == null ? AutoCaptionsPatch.channelVisibility(manager, track) : choice.visibility;
     }
 
     static boolean hasUserSelectedTrack(@Nullable SubtitleManagerInterface manager) {
@@ -215,9 +224,16 @@ public class PreferredCaptionLanguagePatch {
                 selections.put(scope(manager), new Selection(owner, explicit,
                         enabled ? ManualVisibility.ON : ManualVisibility.OFF, isVideoId(video) ? video : null));
             }
-            if (CaptionChannelMemory.isVisibilityMemoryEnabled() && isVideoId(video)
-                    && AutoCaptionsPatch.isRegularForeground(manager)) {
-                CaptionChannelMemory.set(Choice.VISIBILITY, VideoInformation.getChannelId(), enabled);
+            AutoCaptionsPatch.clearPendingChannelVisibility(manager);
+            if (CaptionChannelMemory.isVisibilityMemoryEnabled() && AutoCaptionsPatch.isRegularForeground(manager)) {
+                String regularVideo = VideoInformation.getRegularVideoId();
+                String trackVideoId = trackVideo(enabled ? track : manager.patch_getSelectedCaptionTrack());
+                String channelId = CaptionChannelMemory.resolveChannelIdForVideo(
+                        trackVideoId, regularVideo, VideoInformation.isRegularVideoIdSet(),
+                        VideoInformation.getRegularChannelId());
+                if (channelId != null) {
+                    CaptionChannelMemory.set(Choice.VISIBILITY, channelId, enabled);
+                }
             }
             if (!enabled) {
                 CaptionTracks.onSelectionCleared(manager);
@@ -260,6 +276,7 @@ public class PreferredCaptionLanguagePatch {
             observeSelection(subtitleManager);
             CaptionTracks.controlsChanged();
             if (Boolean.TRUE.equals(replayingSelection.get()) || CaptionVisibility.isManualSelection(reason)) return track;
+            AutoCaptionsPatch.observeAutomaticEvent(subtitleManager, track, event);
             if (canDisplayTrack(track)) return track;
             if (!AutoCaptionsPatch.shouldRestoreCaptionTrack(reason, subtitleManager)) return track;
             CaptionTrackInterface fallback = subtitleManager.patch_getCurrentAudioCaptionSource();

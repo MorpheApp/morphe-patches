@@ -21,6 +21,8 @@ import java.util.Map;
 import app.morphe.extension.youtube.patches.captions.CaptionChannelMemory.ChannelMemory;
 import app.morphe.extension.youtube.patches.captions.CaptionChannelMemory.Choice;
 import app.morphe.extension.youtube.patches.captions.CaptionChannelMemory.Stored;
+import app.morphe.extension.youtube.patches.captions.CaptionVisibility.AutoCaptionsStyle;
+import app.morphe.extension.youtube.patches.captions.CaptionVisibility.ManualVisibility;
 
 public class CaptionChannelMemoryTest {
     @Test
@@ -101,5 +103,35 @@ public class CaptionChannelMemoryTest {
         assertEquals(Map.of("UCvalid", new ChannelMemory(false, true)), CaptionChannelMemory.parse(
                 "{\"channels\":[{\"id\":\"UCvalid\",\"visibility\":false,\"bilingual\":true},{\"id\":\"UCempty\"}]}"
         ).channels());
+    }
+
+    @Test
+    public void channelIdResolutionRejectsMismatchedPublishedVideos() {
+        assertEquals("UCb", CaptionChannelMemory.resolveChannelIdForVideo("V2", "V2", true, "UCb"));
+        assertNull(CaptionChannelMemory.resolveChannelIdForVideo("V2", "V1", true, "UCa"));
+        assertEquals("UCb", CaptionChannelMemory.resolveChannelIdForVideo("V2", "V1", false, "UCb"));
+        assertEquals("UCa", CaptionChannelMemory.resolveChannelIdForVideo("V1", "V1", false, "UCa"));
+        assertNull(CaptionChannelMemory.resolveChannelIdForVideo("V2", "V2", true, ""));
+        assertNull(CaptionChannelMemory.resolveChannelIdForVideo("V2", "V2", true, null));
+    }
+
+    @Test
+    public void channelVisibilityReappliesOnlyWhenEffectiveChoiceChanges() {
+        assertFalse(AutoCaptionsPatch.shouldReapplyChannelVisibility(null, null));
+        assertFalse(AutoCaptionsPatch.shouldReapplyChannelVisibility(true, true));
+        assertFalse(AutoCaptionsPatch.shouldReapplyChannelVisibility(false, false));
+        assertTrue(AutoCaptionsPatch.shouldReapplyChannelVisibility(null, true));
+        assertTrue(AutoCaptionsPatch.shouldReapplyChannelVisibility(null, false));
+        assertTrue(AutoCaptionsPatch.shouldReapplyChannelVisibility(true, false));
+        assertTrue(AutoCaptionsPatch.shouldReapplyChannelVisibility(false, null));
+    }
+
+    @Test
+    public void forcedCaptionsFollowManualAndChannelVisibility() {
+        assertFalse(AutoCaptionsPatch.showForcedCaptions(AutoCaptionsStyle.DEFAULT, ManualVisibility.OFF));
+        assertFalse(AutoCaptionsPatch.showForcedCaptions(AutoCaptionsStyle.BOTH_ENABLED, ManualVisibility.OFF));
+        assertTrue(AutoCaptionsPatch.showForcedCaptions(AutoCaptionsStyle.BOTH_DISABLED, ManualVisibility.ON));
+        assertFalse(AutoCaptionsPatch.showForcedCaptions(AutoCaptionsStyle.BOTH_DISABLED, ManualVisibility.UNSET));
+        assertTrue(AutoCaptionsPatch.showForcedCaptions(AutoCaptionsStyle.DEFAULT, ManualVisibility.UNSET));
     }
 }
