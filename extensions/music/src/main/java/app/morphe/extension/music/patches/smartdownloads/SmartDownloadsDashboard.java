@@ -422,7 +422,6 @@ public final class SmartDownloadsDashboard extends SmartDownloadsPage {
                 path.close();
                 canvas.drawPath(path, paint);
 
-                // Sparkle star at top-right of the circle
                 float sx = cx + r * 0.72f, sy = cy - r * 0.72f, sr = r * 0.36f;
                 paint.setColor(0xFFF3D7DC);
                 path.reset();
@@ -443,18 +442,19 @@ public final class SmartDownloadsDashboard extends SmartDownloadsPage {
         textParams.setMarginStart(Dim.dp12);
         textParams.setMarginEnd(Dim.dp8);
 
-        TextView title = CustomDialog.createBoldText(context, "Hey I'm back with your Favorites!", 15);
+        TextView title = CustomDialog.createBoldText(
+                context, str("morphe_music_smart_downloads_sync_banner_title"), 15);
         title.setTextColor(Color.WHITE);
         texts.addView(title);
 
         TextView subtitle = CustomDialog.createSecondaryText(
-                context, "Missed you too! Your favorite Smart Downloads are right back here.", 12);
+                context, str("morphe_music_smart_downloads_sync_banner_subtitle"), 12);
         subtitle.setTextColor(0xFFC2C2CA);
         subtitle.setPadding(0, Dim.dp2, 0, 0);
         texts.addView(subtitle);
         card.addView(texts, textParams);
 
-        TextView okButton = CustomDialog.createBoldText(context, "OK", 13);
+        TextView okButton = CustomDialog.createBoldText(context, context.getString(android.R.string.ok), 13);
         okButton.setTextColor(Color.WHITE);
         okButton.setGravity(Gravity.CENTER);
         okButton.setPadding(Dim.dp16, Dim.dp6, Dim.dp16, Dim.dp6);
