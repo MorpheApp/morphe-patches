@@ -36,6 +36,9 @@ import app.morphe.extension.reddit.patches.GlassNavigationBarPatch.GlassStyle;
 import app.morphe.extension.reddit.patches.HideNavigationButtonsPatch;
 import app.morphe.extension.reddit.patches.HideViewedPostsPatch.ViewedPosts;
 import app.morphe.extension.reddit.patches.PermanentNsfwPatch;
+import app.morphe.extension.reddit.patches.PostCardStylePatch.ButtonsAvailability;
+import app.morphe.extension.reddit.patches.PostCardStylePatch.PostCardButtons;
+import app.morphe.extension.reddit.patches.PostCardStylePatch.PostCardStyle;
 import app.morphe.extension.reddit.patches.PostSidePanelPatch.FeedDim;
 import app.morphe.extension.reddit.patches.PostSidePanelPatch.PanelWidth;
 import app.morphe.extension.reddit.patches.PrivateBrowsingModePatch.PrivateBrowsingMode;
@@ -119,6 +122,8 @@ public class Settings extends BaseSettings {
     public static final IntegerSetting FEED_CARDS_STACK_COUNT = new IntegerSetting("morphe_feed_cards_stack_count", 3, true, parentsAll(parent(FEED_CARDS), parent(FEED_CARDS_STACKED)));
     public static final IntegerSetting FEED_CARDS_STACK_DIM_AMOUNT = new IntegerSetting("morphe_feed_cards_stack_dim_amount", 40, true, parentsAll(parent(FEED_CARDS), parent(FEED_CARDS_STACKED)));
     public static final IntegerSetting FEED_CARDS_STACK_BLUR_AMOUNT = new IntegerSetting("morphe_feed_cards_stack_blur_amount", 0, true, parentsAll(parent(FEED_CARDS), parent(FEED_CARDS_STACKED)));
+    public static final EnumSetting<PostCardStyle> POST_CARD_STYLE = new EnumSetting<>("morphe_post_card_style", PostCardStyle.REDDIT, true);
+    public static final EnumSetting<PostCardButtons> POST_CARD_BUTTONS = new EnumSetting<>("morphe_post_card_buttons", PostCardButtons.FROSTED, true, new ButtonsAvailability());
     public static final BooleanSetting FEED_FOLLOWS_SWIPE = new BooleanSetting("morphe_feed_follows_swipe", TRUE);
     public static final FloatSetting FEED_MEDIA_MAX_HEIGHT = new FloatSetting("morphe_feed_media_max_height", 1.33f);
     public static final BooleanSetting FINER_TEXT_SIZE = new BooleanSetting("morphe_finer_text_size", FALSE, true);

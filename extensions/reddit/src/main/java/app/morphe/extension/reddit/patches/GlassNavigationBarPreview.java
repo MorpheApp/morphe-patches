@@ -45,6 +45,7 @@ import app.morphe.extension.reddit.patches.GlassNavigationBarPatch.GlassStyle;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.settings.preference.RedditSettingsStyle;
 import app.morphe.extension.reddit.utils.ComposeUtils;
+import app.morphe.extension.reddit.utils.RenderNodeUtils;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
@@ -212,7 +213,7 @@ public final class GlassNavigationBarPreview extends View {
 
                 final int left = (int) Math.floor(rect.left);
                 final int top = (int) Math.floor(rect.top);
-                GlassNavigationBarBlur.recordArea(node, pageNode, left - margin, top - margin,
+                RenderNodeUtils.recordArea(node, pageNode, left - margin, top - margin,
                         (int) Math.ceil(rect.right) - left + 2 * margin,
                         (int) Math.ceil(rect.bottom) - top + 2 * margin,
                         style.pageColor);

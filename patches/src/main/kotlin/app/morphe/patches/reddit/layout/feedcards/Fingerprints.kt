@@ -113,81 +113,6 @@ internal object GraphicsLayerBlockFingerprint : Fingerprint(
 )
 
 /**
- * Calls Modifier.onGloballyPositioned(callback), 2026.44.0+
- */
-internal object OnGloballyPositionedFingerprint : Fingerprint(
-    filters = listOf(
-        newInstance(
-            $$"Lcom/reddit/mediacomponent/composables/extensions/" +
-                $$"PausableUpdatesKt$onGloballyPositionedUnlessPaused$1$1;"
-        ),
-        methodCall(
-            opcode = Opcode.INVOKE_STATIC,
-            parameters = listOf("L", "Lkotlin/jvm/functions/Function1;"),
-            returnType = "L"
-        )
-    )
-)
-
-/**
- * LazyColumn of a feed, which calls Modifier.onGloballyPositioned(callback) on the list modifier.
- */
-internal object LegacyOnGloballyPositionedFingerprint : Fingerprint(
-    filters = listOf(
-        string("feed_lazy_column"),
-        methodCall(
-            opcode = Opcode.INVOKE_STATIC,
-            parameters = listOf("L", "Lkotlin/jvm/functions/Function1;"),
-            returnType = "L"
-        )
-    )
-)
-
-/**
- * Modifier.wrapContentHeight(align, unbounded).
- */
-internal object WrapContentHeightFingerprint : Fingerprint(
-    isStatic = true,
-    returnType = { modifierType },
-    parameters = { listOf(modifierType, "L", "Z") },
-    filters = listOf(
-        fieldAccess(
-            definingClass = "Landroidx/compose/foundation/layout/Direction;",
-            name = "Vertical"
-        ),
-        methodCall(
-            name = "<init>",
-            parameters = listOf(
-                "Landroidx/compose/foundation/layout/Direction;",
-                "Z",
-                "Lkotlin/jvm/functions/Function2;",
-                "Ljava/lang/Object;"
-            )
-        )
-    )
-)
-
-/**
- * Modifier.requiredHeight(height).
- */
-internal object RequiredHeightFingerprint : Fingerprint(
-    classFingerprint = WrapContentHeightFingerprint,
-    isStatic = true,
-    returnType = { modifierType },
-    parameters = { listOf(modifierType, "F") },
-    filters = listOf(
-        literal(5),
-        literal(0),
-        literal(0),
-        literal(0),
-        methodCall(
-            name = "<init>",
-            parameters = listOf("F", "F", "F", "F", "Z", "Lkotlin/jvm/functions/Function1;", "I")
-        )
-    )
-)
-
-/**
  * Modifier.pointerInteropFilter(onTouchEvent, requestDisallowInterceptTouchEvent), 2026.45.0+
  * The unused receiver is removed.
  */
@@ -211,52 +136,6 @@ internal object LegacyPointerInteropFilterFingerprint : Fingerprint(
     filters = listOf(
         newInstance($$"Landroidx/compose/ui/input/pointer/PointerInteropFilter_androidKt$pointerInteropFilter$2;")
     )
-)
-
-/**
- * LayoutCoordinatesKt.positionInParent.
- */
-internal object PositionInParentFingerprint : Fingerprint(
-    isStatic = true,
-    returnType = "J",
-    parameters = listOf("L"),
-    filters = listOf(
-        // LayoutCoordinates.parentLayoutCoordinates
-        methodCall(
-            opcode = Opcode.INVOKE_INTERFACE,
-            parameters = listOf(),
-            returnType = "L"
-        ),
-        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
-        // LayoutCoordinates.localPositionOf
-        methodCall(
-            opcode = Opcode.INVOKE_INTERFACE,
-            parameters = listOf("L", "J"),
-            returnType = "J",
-            location = MatchAfterWithin(5)
-        )
-    )
-)
-
-internal val layoutCoordinatesType
-    get() = PositionInParentFingerprint.originalMethod.parameterTypes[0].toString()
-
-/**
- * LayoutCoordinates.isAttached
- */
-internal object LayoutCoordinatesIsAttachedFingerprint : Fingerprint(
-    definingClass = { layoutCoordinatesType },
-    parameters = listOf(),
-    returnType = "Z"
-)
-
-/**
- * LayoutCoordinates.size
- */
-internal object LayoutCoordinatesSizeFingerprint : Fingerprint(
-    definingClass = { layoutCoordinatesType },
-    parameters = listOf(),
-    returnType = "J"
 )
 
 /**
