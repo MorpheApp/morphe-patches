@@ -7,14 +7,20 @@
 
 package app.morphe.extension.reddit.patches;
 
+import android.view.View;
+
+import com.reddit.postdetail.refactor.events.PostDetailRefreshEvent;
+
+import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
+import app.morphe.extension.shared.ui.ViewParents;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 
 /**
- * Draws a refresh button in the post top bar when a post is shown in a bottom sheet,
+ * Draws a refresh button in the post top bar when the post is shown in a bottom sheet,
  * because pulling down closes the sheet.
  */
 @SuppressWarnings("unused")
@@ -26,10 +32,15 @@ public final class PostRefreshButton {
     /**
      * Injection point.
      * Draws a refresh button directly left of the search button in the post bottom sheet.
+     *
+     * @param composer Compose composer.
+     * @param color    Icon color of the top bar buttons.
+     * @param onEvent  Event handler of the post.
+     * @param view     Compose view that contains the top bar.
      */
-    public static void drawRefreshButton(Object composer, long color, Function1<Object, Object> onEvent) {
+    public static void drawRefreshButton(Object composer, long color, Function1<Object, ?> onEvent, Object view) {
         try {
-            if (!PostSidePanelPatch.isPostSheetShown()) {
+            if (!Settings.POST_BOTTOM_SHEET.get() || !isInBottomSheet((View) view)) {
                 return;
             }
 
@@ -40,7 +51,7 @@ public final class PostRefreshButton {
                 @Override
                 public Object invoke() {
                     try {
-                        onEvent.invoke(getRefreshEvent());
+                        onEvent.invoke(PostDetailRefreshEvent.INSTANCE);
                     } catch (Exception ex) {
                         Logger.printException(() -> "onRefreshClick failure", ex);
                     }
@@ -63,15 +74,27 @@ public final class PostRefreshButton {
         }
     }
 
-    private static void drawRefreshIcon(Object composer, String description, long color) {
+    /**
+     * Checks the parents of the top bar itself, because more than one post can be open. After
+     * rotating a tablet, a post in a side panel can be behind a post in a bottom sheet.
+     */
+    private static boolean isInBottomSheet(View view) {
+        for (View parent = view; parent != null; parent = ViewParents.parentOf(parent)) {
+            if (parent instanceof PostSheetDragLayout) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Not private, so the nested class calls it directly and not through a synthetic accessor.
+     */
+    static void drawRefreshIcon(Object composer, String description, long color) {
         // Modified during patching.
     }
 
-    private static void drawButton(Function0<Object> onClick, Function2<Object, Object, Object> icon, Object composer) {
+    private static void drawButton(Object onClick, Object icon, Object composer) {
         // Modified during patching.
-    }
-
-    private static Object getRefreshEvent() {
-        return null; // Modified during patching.
     }
 }

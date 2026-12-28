@@ -290,13 +290,6 @@ public final class PostSidePanelPatch {
     }
 
     /**
-     * @return If a post is currently shown in a bottom sheet.
-     */
-    static boolean isPostSheetShown() {
-        return Settings.POST_BOTTOM_SHEET.get() && getShownPanelPresentation() == Presentation.SHEET;
-    }
-
-    /**
      * Injection point.
      *
      * @return If the comment editor is shown in a panel or a bottom sheet, because a post or

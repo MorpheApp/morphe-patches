@@ -13,7 +13,7 @@ import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.reddit.misc.settings.settingsPatch
-import app.morphe.patches.reddit.misc.version.is_2026_40_0_or_greater
+import app.morphe.patches.reddit.misc.version.is_2026_24_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_46_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
@@ -155,8 +155,8 @@ val postSidePanelPatch = patch(
             presentationHookSmali("useComposerPanel")
         )
 
-        // The post top bar has this layout with 2026.40.0 and newer.
-        if (is_2026_40_0_or_greater) {
+        // 2026.10.0 has a different post top bar and obfuscated Kotlin function types.
+        if (is_2026_24_0_or_greater) {
             addPostRefreshButton()
         }
 

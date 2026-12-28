@@ -159,7 +159,7 @@ internal object ScreenPushFingerprint : Fingerprint(
 )
 
 /**
- * Search comments icon button in the post top bar.
+ * Search comments icon button in the post top bar. 2026.24.0+
  */
 internal object SearchCommentsButtonFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
@@ -171,7 +171,7 @@ internal object SearchCommentsButtonFingerprint : Fingerprint(
 )
 
 /**
- * Lays out the action buttons in the post top bar.
+ * Lays out the action buttons in the post top bar. 2026.24.0+
  */
 internal object PostTopBarActionsFingerprint : Fingerprint(
     name = "invoke",
@@ -194,7 +194,6 @@ internal object PostTopBarActionsFingerprint : Fingerprint(
             opcode = Opcode.IGET_OBJECT,
             type = "Lkotlin/jvm/functions/Function1;"
         ),
-        opcode(Opcode.IF_NEZ, location = MatchAfterImmediately()),
         methodCall(reference = { SearchCommentsButtonFingerprint.originalMethod }),
         // endReplaceGroup()
         methodCall(
@@ -203,4 +202,48 @@ internal object PostTopBarActionsFingerprint : Fingerprint(
             returnType = "V"
         )
     )
+)
+
+/**
+ * Static initializer of the Android composition locals, which creates LocalView.
+ */
+internal object LocalViewFingerprint : Fingerprint(
+    definingClass = "Landroidx/compose/ui/platform/AndroidCompositionLocals_androidKt;",
+    name = "<clinit>",
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.SGET_OBJECT,
+            definingClass = $$"Landroidx/compose/ui/platform/AndroidCompositionLocals_androidKt$LocalView$1;",
+            name = "INSTANCE"
+        ),
+        // LocalView field.
+        fieldAccess(
+            opcode = Opcode.SPUT_OBJECT,
+            definingClass = "this",
+            location = MatchAfterWithin(5)
+        )
+    )
+)
+
+/**
+ * Composer method that returns the current value of a CompositionLocal. 2026.24.0+
+ */
+internal object ReadCompositionLocalFingerprint : Fingerprint(
+    definingClass = { PostTopBarActionsFingerprint.instructionMatches.first().methodReference.definingClass },
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("L")
+)
+
+internal object DrawRefreshIconFingerprint : Fingerprint(
+    definingClass = REFRESH_EXTENSION_CLASS,
+    name = "drawRefreshIcon",
+    returnType = "V",
+    parameters = listOf("Ljava/lang/Object;", "Ljava/lang/String;", "J")
+)
+
+internal object DrawRefreshButtonFingerprint : Fingerprint(
+    definingClass = REFRESH_EXTENSION_CLASS,
+    name = "drawButton",
+    returnType = "V",
+    parameters = listOf("Ljava/lang/Object;", "Ljava/lang/Object;", "Ljava/lang/Object;")
 )
