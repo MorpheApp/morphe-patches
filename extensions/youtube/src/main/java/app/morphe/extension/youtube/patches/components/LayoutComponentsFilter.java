@@ -2056,15 +2056,7 @@ public final class LayoutComponentsFilter extends Filter {
      * @return If the line below the title of the watch page had a view count, which was removed.
      */
     private static boolean removeSubtitleViewCount(List<ProtoNode> subtitle) {
-        boolean modified = false;
-        for (int field : SUBTITLE_VIEW_COUNT_FIELDS) {
-            ProtoNode viewCount = ProtoNode.field(subtitle, field);
-            if (viewCount != null) {
-                viewCount.remove();
-                modified = true;
-            }
-        }
-        if (!modified) {
+        if (!ProtoNode.removeFields(subtitle, SUBTITLE_VIEW_COUNT_FIELDS)) {
             return false;
         }
 

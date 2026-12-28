@@ -383,13 +383,7 @@ public final class VideoActionButtonsFilter extends Filter {
 
             boolean modified = false;
             for (ProtoNode subtitle : ProtoNode.findMessages(element, LayoutComponentsFilter.VIDEO_METADATA_SUBTITLE_FIELD)) {
-                for (int field : LayoutComponentsFilter.SUBTITLE_LIKE_COUNT_FIELDS) {
-                    ProtoNode likeCount = ProtoNode.field(subtitle.children, field);
-                    if (likeCount != null) {
-                        likeCount.remove();
-                        modified = true;
-                    }
-                }
+                modified |= ProtoNode.removeFields(subtitle.children, LayoutComponentsFilter.SUBTITLE_LIKE_COUNT_FIELDS);
             }
 
             if (modified) {

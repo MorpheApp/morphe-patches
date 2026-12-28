@@ -462,6 +462,23 @@ public final class ProtoNode {
     }
 
     /**
+     * Removes all fields with the field numbers from a message that is not the root message.
+     *
+     * @return If any field was removed.
+     */
+    public static boolean removeFields(List<ProtoNode> message, int... fieldNumbers) {
+        boolean removed = false;
+        for (int fieldNumber : fieldNumbers) {
+            ProtoNode field;
+            while ((field = field(message, fieldNumber)) != null) {
+                field.remove();
+                removed = true;
+            }
+        }
+        return removed;
+    }
+
+    /**
      * @return If a field of the message was modified.
      */
     public static boolean isModified(List<ProtoNode> message) {
