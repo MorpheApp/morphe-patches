@@ -368,8 +368,8 @@ public final class LayoutComponentsFilter extends Filter {
      * Template of the title of the watch page, with the line below it,
      * such as "@channel  1.2M views  30K likes  3d ago  ...more".
      */
-    private static final String VIDEO_METADATA_TEMPLATE = "video_metadata.e";
-    private static final int VIDEO_METADATA_SUBTITLE_FIELD = 1017;
+    static final String VIDEO_METADATA_TEMPLATE = "video_metadata.e";
+    static final int VIDEO_METADATA_SUBTITLE_FIELD = 1017;
     /**
      * View count of the line: the key of the count that the app updates, such as the viewers of a live stream,
      * the text, the length of the text, and the content description.
@@ -378,7 +378,7 @@ public final class LayoutComponentsFilter extends Filter {
     /**
      * Like count of the line for each like state. It is only shown with the text of every state.
      */
-    private static final int[] SUBTITLE_LIKE_COUNT_FIELDS = {32, 33, 34};
+    static final int[] SUBTITLE_LIKE_COUNT_FIELDS = {32, 33, 34};
     /**
      * Date of the line, the length of its text, and the key of the date that the app updates.
      */
@@ -2056,15 +2056,7 @@ public final class LayoutComponentsFilter extends Filter {
      * @return If the line below the title of the watch page had a view count, which was removed.
      */
     private static boolean removeSubtitleViewCount(List<ProtoNode> subtitle) {
-        boolean modified = false;
-        for (int field : SUBTITLE_VIEW_COUNT_FIELDS) {
-            ProtoNode viewCount = ProtoNode.field(subtitle, field);
-            if (viewCount != null) {
-                viewCount.remove();
-                modified = true;
-            }
-        }
-        if (!modified) {
+        if (!ProtoNode.removeFields(subtitle, SUBTITLE_VIEW_COUNT_FIELDS)) {
             return false;
         }
 
