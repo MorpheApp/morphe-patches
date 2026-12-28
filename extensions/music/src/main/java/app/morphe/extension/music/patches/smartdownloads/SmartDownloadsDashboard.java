@@ -2,7 +2,7 @@
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/7079
  *
- * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
  */
 
 package app.morphe.extension.music.patches.smartdownloads;
@@ -11,9 +11,13 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
+import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.RadialGradient;
 import android.graphics.Shader;
+import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.ShapeDrawable;
 import android.graphics.drawable.shapes.RectShape;
 import android.view.Gravity;
@@ -37,6 +41,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
+import app.morphe.extension.music.patches.smartdownloads.sync.SmartSyncManager;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.settings.preference.SmartDownloadsCleanupPreference;
 import app.morphe.extension.shared.Logger;
@@ -59,7 +64,6 @@ public final class SmartDownloadsDashboard extends SmartDownloadsPage {
 
     private static final int COLOR_SWITCH_ON = 0xFFFF6D00;
     private static final int COLOR_SWITCH_OFF = 0xFF3F3F46;
-    /** The glow behind the title and the totals, over the background of the app. */
     private static final int[] GLOW_COLORS = {0x3D683412, 0x183B1E0B, Color.TRANSPARENT};
     private static final int MATCH_BACKGROUND_ALPHA = 0xB8;
 
@@ -69,7 +73,7 @@ public final class SmartDownloadsDashboard extends SmartDownloadsPage {
 
     private final Runnable onClosed;
     private final EditText searchBar;
-    /** The switch and the totals, which make room for the results of a search. */
+    private final View welcomeBanner;
     private final LinearLayout overview;
     private final LinearLayout bottomButtons;
     private final Switch enabledSwitch;
@@ -83,9 +87,6 @@ public final class SmartDownloadsDashboard extends SmartDownloadsPage {
     private String query = "";
     private boolean loadingRecommendations;
 
-    /**
-     * @param onClosed Called on the main thread after the dashboard was closed.
-     */
     public static void show(Context context, Runnable onClosed) {
         SmartDownloadsDashboard dashboard = new SmartDownloadsDashboard(context, onClosed);
         dashboard.open();
@@ -116,6 +117,10 @@ public final class SmartDownloadsDashboard extends SmartDownloadsPage {
 
         LinearLayout body = new LinearLayout(context);
         body.setOrientation(LinearLayout.VERTICAL);
+
+        welcomeBanner = createWelcomeBanner();
+        welcomeBanner.setVisibility(View.GONE);
+        body.addView(welcomeBanner);
 
         overview = new LinearLayout(context);
         overview.setOrientation(LinearLayout.VERTICAL);
@@ -211,6 +216,7 @@ public final class SmartDownloadsDashboard extends SmartDownloadsPage {
     }
 
     private void showState(State state) {
+        updateWelcomeBanner();
         enabledSwitch.setChecked(Settings.SMART_DOWNLOADS.get());
         downloadedCount.setText(String.valueOf(state.downloaded()));
         storageSize.setText(formatSize(state.downloadedBytes()));
@@ -239,11 +245,19 @@ public final class SmartDownloadsDashboard extends SmartDownloadsPage {
         }
     }
 
-    /**
-     * Finds the songs that were downloaded or removed by the app.
-     *
-     * @param message Shown once it's done, or null for none.
-     */
+    private void updateWelcomeBanner() {
+        final boolean shouldShow = searchBar.getVisibility() != View.VISIBLE
+                && SmartSyncManager.hasPendingWelcome(context);
+        if (shouldShow && welcomeBanner.getVisibility() != View.VISIBLE) {
+            welcomeBanner.setAlpha(0f);
+            welcomeBanner.setTranslationY(-Dim.dp12);
+            welcomeBanner.setVisibility(View.VISIBLE);
+            welcomeBanner.animate().alpha(1f).translationY(0f).setDuration(280).start();
+        } else if (!shouldShow && welcomeBanner.getVisibility() == View.VISIBLE) {
+            welcomeBanner.setVisibility(View.GONE);
+        }
+    }
+
     private void sync(@Nullable String message) {
         load(() -> {
             manager.syncWithOfflineStorage();
@@ -255,9 +269,6 @@ public final class SmartDownloadsDashboard extends SmartDownloadsPage {
         });
     }
 
-    /**
-     * @param onLoaded Called on the main thread once the recommendations were loaded.
-     */
     void loadRecommendations(boolean refresh, Runnable onLoaded) {
         loadingRecommendations = true;
         reload();
@@ -280,7 +291,6 @@ public final class SmartDownloadsDashboard extends SmartDownloadsPage {
     // region Actions.
 
     private void setSmartDownloadsEnabled(boolean enabled) {
-        // Also called when the switch shows a change made elsewhere.
         if (Settings.SMART_DOWNLOADS.get() != enabled) manager.setEnabled(enabled);
     }
 
@@ -290,9 +300,11 @@ public final class SmartDownloadsDashboard extends SmartDownloadsPage {
         overview.setVisibility(show ? View.GONE : View.VISIBLE);
         bottomButtons.setVisibility(show ? View.GONE : View.VISIBLE);
         if (show) {
+            welcomeBanner.setVisibility(View.GONE);
             searchBar.requestFocus();
         } else {
             searchBar.setText("");
+            updateWelcomeBanner();
         }
     }
 
@@ -370,9 +382,98 @@ public final class SmartDownloadsDashboard extends SmartDownloadsPage {
 
     // region Views.
 
-    /**
-     * A warm glow at the top of the page.
-     */
+    private View createWelcomeBanner() {
+        LinearLayout card = new LinearLayout(context);
+        card.setOrientation(LinearLayout.HORIZONTAL);
+        card.setGravity(Gravity.CENTER_VERTICAL);
+        card.setPadding(Dim.dp16, Dim.dp12, Dim.dp12, Dim.dp12);
+
+        GradientDrawable bg = new GradientDrawable(
+                GradientDrawable.Orientation.LEFT_RIGHT,
+                new int[]{0xFF141418, 0xFF1B1216, 0xFF42111B});
+        bg.setCornerRadius(Dim.dp16);
+        bg.setStroke(Dim.dp(1), 0xFF33262A);
+        card.setBackground(bg);
+
+        LinearLayout.LayoutParams cardParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        cardParams.setMargins(Dim.dp16, Dim.dp4, Dim.dp16, Dim.dp12);
+        card.setLayoutParams(cardParams);
+
+        // Red circular play icon with subtle sparkle drawn via Canvas (zero external drawable deps).
+        View badge = new View(context) {
+            private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            private final Path path = new Path();
+
+            @Override
+            protected void onDraw(Canvas canvas) {
+                float w = getWidth(), h = getHeight();
+                float cx = w * 0.46f, cy = h * 0.54f;
+                float r = Math.min(w, h) * 0.42f;
+
+                paint.setColor(0xFFE60023);
+                canvas.drawCircle(cx, cy, r, paint);
+
+                paint.setColor(Color.WHITE);
+                path.reset();
+                path.moveTo(cx - r * 0.24f, cy - r * 0.36f);
+                path.lineTo(cx - r * 0.24f, cy + r * 0.36f);
+                path.lineTo(cx + r * 0.42f, cy);
+                path.close();
+                canvas.drawPath(path, paint);
+
+                // Sparkle star at top-right of the circle
+                float sx = cx + r * 0.72f, sy = cy - r * 0.72f, sr = r * 0.36f;
+                paint.setColor(0xFFF3D7DC);
+                path.reset();
+                path.moveTo(sx, sy - sr);
+                path.quadTo(sx, sy, sx + sr, sy);
+                path.quadTo(sx, sy, sx, sy + sr);
+                path.quadTo(sx, sy, sx - sr, sy);
+                path.quadTo(sx, sy, sx, sy - sr);
+                path.close();
+                canvas.drawPath(path, paint);
+            }
+        };
+        card.addView(badge, new LinearLayout.LayoutParams(Dim.dp(44), Dim.dp(44)));
+
+        LinearLayout texts = new LinearLayout(context);
+        texts.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout.LayoutParams textParams = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        textParams.setMarginStart(Dim.dp12);
+        textParams.setMarginEnd(Dim.dp8);
+
+        TextView title = CustomDialog.createBoldText(context, "Hey I'm back with your Favorites!", 15);
+        title.setTextColor(Color.WHITE);
+        texts.addView(title);
+
+        TextView subtitle = CustomDialog.createSecondaryText(
+                context, "Missed you too! Your favorite Smart Downloads are right back here.", 12);
+        subtitle.setTextColor(0xFFC2C2CA);
+        subtitle.setPadding(0, Dim.dp2, 0, 0);
+        texts.addView(subtitle);
+        card.addView(texts, textParams);
+
+        TextView okButton = CustomDialog.createBoldText(context, "OK", 13);
+        okButton.setTextColor(Color.WHITE);
+        okButton.setGravity(Gravity.CENTER);
+        okButton.setPadding(Dim.dp16, Dim.dp6, Dim.dp16, Dim.dp6);
+        GradientDrawable pillBg = new GradientDrawable();
+        pillBg.setColor(0x33FFFFFF);
+        pillBg.setCornerRadius(Dim.dp(18));
+        pillBg.setStroke(Dim.dp(1), 0x44FFFFFF);
+        okButton.setBackground(pillBg);
+        okButton.setOnClickListener(v -> {
+            SmartSyncManager.clearPendingWelcome(context);
+            card.animate().alpha(0f).translationY(-Dim.dp8).setDuration(200)
+                    .withEndAction(() -> card.setVisibility(View.GONE)).start();
+        });
+        card.addView(okButton, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        return card;
+    }
+
     private static ShapeDrawable createGlow() {
         ShapeDrawable glow = new ShapeDrawable(new RectShape());
         glow.setShaderFactory(new ShapeDrawable.ShaderFactory() {
@@ -392,7 +493,6 @@ public final class SmartDownloadsDashboard extends SmartDownloadsPage {
         total.setBackgroundResource(ThemeUtils.getThemeResourceId(context, android.R.attr.selectableItemBackground));
         total.setOnClickListener(v -> onClick.run());
 
-        // Above the label and not beside it, where a longer label would be cut off.
         ImageView iconView = new ImageView(context);
         iconView.setImageResource(ResourceUtils.getDrawableIdentifier(icon));
         iconView.setImageTintList(ColorStateList.valueOf(ThemeUtils.getDialogSecondaryTextColor()));
