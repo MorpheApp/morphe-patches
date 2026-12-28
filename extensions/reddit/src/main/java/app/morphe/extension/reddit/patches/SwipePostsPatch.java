@@ -130,8 +130,6 @@ public final class SwipePostsPatch {
      * Compose Modifier. Interface added during patching.
      */
     public interface SwipeModifier {
-        Object patch_requiredHeight(float heightDp);
-
         /**
          * Horizontal Modifier.draggable().
          */
@@ -282,7 +280,7 @@ public final class SwipePostsPatch {
             Object wrapped = modifier;
             final float heightFraction = card.heightFraction.readState();
             if (heightFraction < 1f && card.height > 0f) {
-                wrapped = ((SwipeModifier) wrapped).patch_requiredHeight(
+                wrapped = ((Modifier) wrapped).patch_requiredHeight(
                         card.height * heightFraction / getDensity());
             }
             wrapped = ((Modifier) wrapped).patch_drawWithContent(card.backdrop);

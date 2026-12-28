@@ -18,7 +18,6 @@ import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.reddit.layout.feedcards.GraphicsLayerScopeResetFingerprint
-import app.morphe.patches.reddit.layout.feedcards.RequiredHeightFingerprint
 import app.morphe.patches.reddit.layout.feedcards.graphicsLayerScopeType
 import app.morphe.patches.reddit.layout.hidepost.hookHideReplacedCheck
 import app.morphe.patches.reddit.layout.quickbuttons.feedPostMenuPatch
@@ -157,15 +156,6 @@ private fun hookSwipeModifier() {
     val onDragStoppedType = draggableMethod.parameterTypes[7].toString()
 
     mutableClassDefBy(modifierType).apply {
-        addPatchInterface(
-            SWIPE_MODIFIER_INTERFACE,
-            "patch_requiredHeight",
-            """
-                invoke-static { p0, p1 }, ${RequiredHeightFingerprint.originalMethod}
-                move-result-object v0
-                return-object v0
-            """
-        )
         // 0x9c mask uses the default enabled, interactionSource, startDragImmediately and reverseDirection.
         addPatchInterface(
             SWIPE_MODIFIER_INTERFACE,

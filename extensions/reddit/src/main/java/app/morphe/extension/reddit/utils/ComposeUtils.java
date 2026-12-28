@@ -80,6 +80,38 @@ public final class ComposeUtils {
          * graphicsLayer(shape = shape, clip = true). Available only with 2026.45.0+
          */
         Object patch_clip(Object shape);
+
+        /**
+         * Available only with 2026.40.0+
+         */
+        Object patch_onGloballyPositioned(Function1<?, ?> callback);
+
+        /**
+         * wrapContentHeight(BiasAlignment.Vertical(alignmentBias), unbounded). Available only with 2026.40.0+
+         */
+        Object patch_wrapContentHeight(float alignmentBias, boolean unbounded);
+
+        /**
+         * Available only with 2026.40.0+
+         */
+        Object patch_requiredHeight(float heightDp);
+    }
+
+    /**
+     * Compose LayoutCoordinates. Interface added during patching.
+     * Offsets and sizes are two packed values. Available only with 2026.40.0+
+     */
+    public interface LayoutCoordinates {
+        @Nullable
+        LayoutCoordinates patch_getParent();
+
+        long patch_localPositionOf(LayoutCoordinates child, long relativeToChild);
+
+        long patch_positionInParent();
+
+        boolean patch_isAttached();
+
+        long patch_getSize();
     }
 
     /**

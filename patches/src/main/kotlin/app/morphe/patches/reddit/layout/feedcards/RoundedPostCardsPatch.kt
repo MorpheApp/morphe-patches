@@ -17,13 +17,11 @@ import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.reddit.layout.autoscroll.MainActivityOnResumeFingerprint
 import app.morphe.patches.reddit.misc.compose.OffsetFingerprint
-import app.morphe.patches.reddit.misc.compose.VerticalAlignmentConstructorFingerprint
 import app.morphe.patches.reddit.misc.compose.composePatch
 import app.morphe.patches.reddit.misc.compose.modifierType
 import app.morphe.patches.reddit.misc.feed.feedHookPatch
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_40_0_or_greater
-import app.morphe.patches.reddit.misc.version.is_2026_44_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_45_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
@@ -34,8 +32,6 @@ import java.util.logging.Logger
 
 private const val CARD_MODIFIER_INTERFACE =
     $$"Lapp/morphe/extension/reddit/patches/RoundedPostCardsPatch$CardModifier;"
-private const val LAYOUT_COORDINATES_INTERFACE =
-    $$"Lapp/morphe/extension/reddit/patches/RoundedPostCardsPatch$LayoutCoordinates;"
 private const val GRAPHICS_LAYER_SCOPE_INTERFACE =
     $$"Lapp/morphe/extension/reddit/patches/RoundedPostCardsPatch$GraphicsLayerScope;"
 
@@ -138,39 +134,7 @@ val roundedPostCardsPatch = patch(
 
         // region Compose access for the stacked cards.
 
-        val alignmentConstructor = VerticalAlignmentConstructorFingerprint.originalMethod
-        val onGloballyPositionedMethod = if (is_2026_44_0_or_greater) {
-            OnGloballyPositionedFingerprint
-        } else {
-            LegacyOnGloballyPositionedFingerprint
-        }.instructionMatches[1].methodReference
-
         mutableClassDefBy(modifierType).apply {
-            addPatchInterface(
-                CARD_MODIFIER_INTERFACE,
-                "patch_onGloballyPositioned",
-                """
-                    invoke-static { p0, p1 }, $onGloballyPositionedMethod
-                    move-result-object v0
-                    return-object v0
-                """
-            )
-            // wrapContentHeight(Alignment.Top, unbounded = true).requiredHeight(height)
-            addPatchInterface(
-                CARD_MODIFIER_INTERFACE,
-                "patch_unboundedHeight",
-                """
-                    new-instance v0, ${alignmentConstructor.definingClass}
-                    const/high16 v1, -0x40800000    # -1.0f
-                    invoke-direct { v0, v1 }, $alignmentConstructor
-                    const/4 v1, 0x1
-                    invoke-static { p0, v0, v1 }, ${WrapContentHeightFingerprint.originalMethod}
-                    move-result-object v0
-                    invoke-static { v0, p1 }, ${RequiredHeightFingerprint.originalMethod}
-                    move-result-object v0
-                    return-object v0
-                """
-            )
             // then(pointerInteropFilter(onTouchEvent, requestDisallowInterceptTouchEvent = null))
             // Before 2026.45.0 the method has a receiver and does the then() itself.
             addPatchInterface(
@@ -194,31 +158,6 @@ val roundedPostCardsPatch = patch(
                     """
                 }
             )
-        }
-
-        PositionInParentFingerprint.let {
-            mutableClassDefBy(layoutCoordinatesType).apply {
-                addPatchInterface(
-                    LAYOUT_COORDINATES_INTERFACE,
-                    "patch_getParent",
-                    it.instructionMatches[0].methodReference
-                )
-                addPatchInterface(
-                    LAYOUT_COORDINATES_INTERFACE,
-                    "patch_localPositionOf",
-                    it.instructionMatches[2].methodReference
-                )
-                addPatchInterface(
-                    LAYOUT_COORDINATES_INTERFACE,
-                    "patch_isAttached",
-                    LayoutCoordinatesIsAttachedFingerprint.originalMethod
-                )
-                addPatchInterface(
-                    LAYOUT_COORDINATES_INTERFACE,
-                    "patch_getSize",
-                    LayoutCoordinatesSizeFingerprint.originalMethod
-                )
-            }
         }
 
         GraphicsLayerScopeResetFingerprint.instructionMatches.let { matches ->

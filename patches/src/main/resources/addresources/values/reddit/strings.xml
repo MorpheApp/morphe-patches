@@ -93,6 +93,20 @@ Second \"item\" text"</string>
     <string name="morphe_feed_cards_stack_blur_amount_title">Stack blur</string>
     <string name="morphe_feed_cards_stack_blur_amount_summary">How much cards in the stack are blurred. 0 turns it off</string>
 
+    <!-- layout.postcardstyle.postCardStylePatch -->
+    <string name="morphe_post_card_style_preview">Preview of a post card</string>
+    <string name="morphe_post_card_style_title">Post card style</string>
+    <string name="morphe_post_card_style_summary">How posts with a picture, gallery or video look in feeds</string>
+    <string name="morphe_post_card_style_entry_reddit">Reddit default</string>
+    <string name="morphe_post_card_style_entry_fade">Soft fade</string>
+    <string name="morphe_post_card_style_entry_match">Color match</string>
+    <string name="morphe_post_card_style_entry_full">Full picture</string>
+    <string name="morphe_post_card_buttons_title">Card buttons</string>
+    <string name="morphe_post_card_buttons_summary">Glass for the buttons floating over the picture. Frosted and Color blur what is behind them on Android 14 and newer</string>
+    <string name="morphe_post_card_buttons_entry_frosted">Frosted</string>
+    <string name="morphe_post_card_buttons_entry_clear">Clear</string>
+    <string name="morphe_post_card_buttons_entry_color">Color</string>
+
     <!-- layout.avatars.highQualityAvatarsPatch -->
     <string name="morphe_high_quality_avatars_title">High quality avatars</string>
     <string name="morphe_high_quality_avatars_summary">Shows user avatars in full resolution</string>
@@ -927,6 +941,7 @@ To use an older version, you must &lt;b>uninstall&lt;/b> Reddit and then install
     <string name="morphe_feed_screen_title">Feed</string>
     <string name="morphe_feed_screen_summary">Home tabs, refresh, layout, post cards, shelves and search</string>
     <string name="morphe_feed_section_layout_title">Layout</string>
+    <string name="morphe_feed_section_post_card_style_title">Post card style</string>
     <string name="morphe_feed_section_post_card_title">Post card</string>
     <string name="morphe_feed_section_refresh_title">Refresh and scrolling</string>
     <string name="morphe_feed_section_search_title">Search</string>
