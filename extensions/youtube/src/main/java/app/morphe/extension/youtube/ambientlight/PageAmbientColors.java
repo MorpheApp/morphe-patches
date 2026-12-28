@@ -2139,6 +2139,11 @@ public final class PageAmbientColors {
 
         private void wrapBackground(View view, int pageColor, int minWidth) {
             Drawable background = view.getBackground();
+            if (background == null && hasId(view, COLLAPSING_HEADER_CONTAINER_ID)) {
+                // The app fills it with the page color once the playlist is left with back, which is then drawn
+                // with the glow before the frame is drawn, see rewrapOverlayViews.
+                overlayViews.put(view, Boolean.TRUE);
+            }
             if (background == null || background instanceof Overlay || background instanceof PageLight) return;
             final boolean overlayId = isOverlay(view);
             if (!overlayId && view.getWidth() < minWidth) return;
