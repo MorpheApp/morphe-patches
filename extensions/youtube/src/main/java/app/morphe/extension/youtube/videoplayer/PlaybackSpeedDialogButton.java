@@ -17,9 +17,11 @@ import android.widget.TextView;
 
 import java.lang.ref.WeakReference;
 import java.text.DecimalFormat;
+import java.util.List;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.playback.speed.CustomPlaybackSpeedPatch;
@@ -27,6 +29,27 @@ import app.morphe.extension.youtube.settings.Settings;
 
 @SuppressWarnings("unused")
 public class PlaybackSpeedDialogButton {
+
+    /**
+     * If the button is shown, and what a tap on it does.
+     */
+    public enum SpeedButtonMode {
+        OFF,
+        MENU,
+        CYCLE
+    }
+
+    public static final class CycleSpeedsAvailability implements Setting.Availability {
+        @Override
+        public boolean isAvailable() {
+            return Settings.PLAYBACK_SPEED_BUTTON.get() == SpeedButtonMode.CYCLE;
+        }
+
+        @Override
+        public List<Setting<?>> getParentSettings() {
+            return List.of(Settings.PLAYBACK_SPEED_BUTTON);
+        }
+    }
 
     /**
      * Two speeds closer than this are the same speed in the cycle list.
@@ -46,7 +69,7 @@ public class PlaybackSpeedDialogButton {
      */
     public static void initializeButton(View controlsView) {
         try {
-            if (!Settings.PLAYBACK_SPEED_DIALOG_BUTTON.get()) {
+            if (Settings.PLAYBACK_SPEED_BUTTON.get() == SpeedButtonMode.OFF) {
                 return;
             }
 
@@ -66,7 +89,7 @@ public class PlaybackSpeedDialogButton {
 
     private static View.OnLongClickListener getOnLongClickListener() {
         return view -> {
-            if (Settings.PLAYBACK_SPEED_BUTTON_CYCLE.get()) {
+            if (Settings.PLAYBACK_SPEED_BUTTON.get() == SpeedButtonMode.CYCLE) {
                 // Tap cycles, so tap and hold opens the speed menu.
                 showSpeedDialog(view);
                 return true;
@@ -90,7 +113,7 @@ public class PlaybackSpeedDialogButton {
 
     private static View.OnClickListener getOnClickListener() {
         return view -> {
-            if (Settings.PLAYBACK_SPEED_BUTTON_CYCLE.get()) {
+            if (Settings.PLAYBACK_SPEED_BUTTON.get() == SpeedButtonMode.CYCLE) {
                 cycleSpeed();
             } else {
                 showSpeedDialog(view);

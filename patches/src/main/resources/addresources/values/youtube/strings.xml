@@ -551,10 +551,10 @@ Info: May not work on live streams"</string>
     <string name="morphe_open_post_images_fullscreen_title">Open post images in fullscreen</string>
     <string name="morphe_open_post_images_fullscreen_summary">Tapping an image of a post opens it in fullscreen, instead of the posts feed or the community</string>
     <string name="morphe_open_post_images_fullscreen_failed">Could not load the image</string>
-    <string name="morphe_show_full_feed_post_text_title">Show full text of community shelf posts</string>
-    <string name="morphe_show_full_feed_post_text_summary">The text of the posts in community shelves of the feed is not cut off</string>
-    <string name="morphe_expand_feed_post_text_title">Expand text of community shelf posts</string>
-    <string name="morphe_expand_feed_post_text_summary">Tapping a cut off text of a post in a community shelf expands or collapses it, instead of opening the community</string>
+    <string name="morphe_feed_post_text_title">Text of community shelf posts</string>
+    <string name="morphe_feed_post_text_entry_default">Default</string>
+    <string name="morphe_feed_post_text_entry_expand">Tap expands or collapses the text, instead of opening the community</string>
+    <string name="morphe_feed_post_text_entry_full">Show the full text</string>
     <string name="morphe_disable_post_card_community_navigation_title">Disable tapping community shelf posts</string>
     <string name="morphe_disable_post_card_community_navigation_summary">Tapping a post in a community shelf does not open the community. Tap the title of the shelf to open it</string>
 
@@ -631,9 +631,9 @@ Info: May not work on live streams"</string>
 
     <!-- interaction.seekbar.feedThumbnailScrubPatch -->
     <string name="morphe_feed_thumbnail_scrub_title">Scrub thumbnails to preview</string>
-    <string name="morphe_feed_thumbnail_scrub_summary">Hold briefly on a feed video thumbnail and drag sideways to preview the video and open it at the selected time. Slide up or down outside the thumbnail to cancel</string>
-    <string name="morphe_feed_thumbnail_scrub_open_on_release_title">Scrubbing opens video</string>
-    <string name="morphe_feed_thumbnail_scrub_open_on_release_summary">Open the video at the selected time when releasing a thumbnail scrub. Turn off to preview only</string>
+    <string name="morphe_feed_thumbnail_scrub_mode_summary">Hold briefly on a feed video thumbnail and drag sideways to preview the video. If releasing opens the video, slide up or down outside the thumbnail to cancel</string>
+    <string name="morphe_feed_thumbnail_scrub_mode_entry_preview">Preview only</string>
+    <string name="morphe_feed_thumbnail_scrub_mode_entry_open">Preview, and open the video at the selected time</string>
     <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Release to cancel</string>
 
     <!-- interaction.seekbar.enableSlideToSeekPatch -->
@@ -1432,9 +1432,8 @@ Changes include:
     <string name="morphe_native_queue_fetch_on_scroll_title">Load queue pages on scroll</string>
     <string name="morphe_native_queue_fetch_on_scroll_summary">Loads more playlist videos when scrolling near the end of the queue</string>
     <string name="morphe_native_queue_thumbnail_button_title">Show queue button on thumbnails</string>
-    <string name="morphe_native_queue_thumbnail_button_summary">A queue button is shown on the thumbnails of feed videos. Tapping it adds the video to the end of the queue, and tapping and holding it plays the video next</string>
-    <string name="morphe_native_queue_thumbnail_swap_actions_title">Swap thumbnail queue actions</string>
-    <string name="morphe_native_queue_thumbnail_swap_actions_summary">Tapping the queue button plays the video next, and tapping and holding it adds the video to the end of the queue</string>
+    <string name="morphe_native_queue_thumbnail_entry_play_last">Tap adds the video to the end of the queue, tap and hold plays it next</string>
+    <string name="morphe_native_queue_thumbnail_entry_play_next">Tap plays the video next, tap and hold adds it to the end of the queue</string>
     <string name="morphe_queue_flyout_title">Add to Morphe queue</string>
     <!-- 'Play next in queue' should be translated using the same localized wording YouTube displays the feed flyout item. -->
     <string name="morphe_queue_type_title">Play next in queue type</string>
@@ -2166,9 +2165,9 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <string name="morphe_niconico_comments_separate_portrait_title">Separate settings for portrait</string>
     <string name="morphe_niconico_comments_separate_portrait_summary">Use a different font size, travel duration and display area in portrait. When turned on, they start from the current values</string>
     <string name="morphe_niconico_comments_timed_comments_title">Show timed comments</string>
-    <string name="morphe_niconico_comments_timed_comments_summary">On videos without a chat, top comments that contain a time such as 1:23 are shown at that time</string>
-    <string name="morphe_niconico_comments_timed_comments_with_replay_title">Show timed comments with chat replay</string>
-    <string name="morphe_niconico_comments_timed_comments_with_replay_summary">On replays of live streams and Premieres, timed comments are also shown with the chat</string>
+    <string name="morphe_niconico_comments_timed_summary">Top comments that contain a time such as 1:23 are shown at that time</string>
+    <string name="morphe_niconico_comments_timed_entry_without_chat">On videos without a chat</string>
+    <string name="morphe_niconico_comments_timed_entry_replay">Also with the chat replay of live streams and Premieres</string>
     <string name="morphe_niconico_comments_translate_title">Translate comments</string>
     <string name="morphe_niconico_comments_translate_summary">Translates foreign language comments before showing them on screen</string>
     <string name="morphe_niconico_comments_translate_color_title">Translated text color</string>
@@ -2235,9 +2234,7 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <string name="morphe_fullscreen_video_scale_entry_stretch">Stretch (fill screen)</string>
     <string name="morphe_fullscreen_video_scale_entry_zoom">Zoom (crop to fill)</string>
     <string name="morphe_fullscreen_video_scale_button_title">Show video scale button</string>
-    <string name="morphe_fullscreen_video_scale_button_summary">Tap to cycle Default, Stretch, and Zoom</string>
-    <string name="morphe_fullscreen_video_scale_button_fullscreen_only_title">Show only in fullscreen</string>
-    <string name="morphe_fullscreen_video_scale_button_fullscreen_only_summary">Hide the video scale button in the portrait player</string>
+    <string name="morphe_fullscreen_video_scale_button_mode_summary">Tap to cycle Default, Stretch, and Zoom</string>
 
     <!-- layout.player.fullscreen.openVideosFullscreenPatch -->
     <string name="morphe_open_videos_fullscreen_title">Open videos in fullscreen mode</string>
@@ -2905,9 +2902,9 @@ AVC (H.264)
 
     <!-- video.quality.videoQualityDialogButtonPatch -->
     <string name="morphe_video_quality_dialog_button_title">Show Quality button</string>
-    <string name="morphe_video_quality_dialog_button_summary">Tap and hold to reset quality to default</string>
-    <string name="morphe_video_quality_dialog_button_resolution_title">Show resolution on Quality button</string>
-    <string name="morphe_video_quality_dialog_button_resolution_summary">Show the resolution, such as 1080, instead of a label such as FHD</string>
+    <string name="morphe_video_quality_button_summary">Tap and hold to reset quality to default</string>
+    <string name="morphe_video_quality_button_entry_label">Label, such as FHD</string>
+    <string name="morphe_video_quality_button_entry_resolution">Resolution, such as 1080</string>
 
     <!-- video.series.seriesTrackerPatch -->
     <string name="morphe_series_tracker_screen_title">Series Tracker</string>
@@ -3058,8 +3055,6 @@ Automatic recording stops in incognito, when account identity is unavailable, or
     <string name="morphe_series_tracker_youtube_progress_summary">Pick up followed series after watching on another device</string>
 
     <!-- video.speed.button.playbackSpeedButtonPatch -->
-    <string name="morphe_playback_speed_button_cycle_title">Tap Playback speed button to cycle speeds</string>
-    <string name="morphe_playback_speed_button_cycle_summary">Tap goes to the next speed in the list. Tap and hold opens the speed menu</string>
     <string name="morphe_playback_speed_button_cycle_speeds_title">Playback speed button speeds</string>
     <string name="morphe_playback_speed_button_cycle_speeds_summary">Speeds a tap cycles through. After the last speed, a tap goes back to the first</string>
     <string name="morphe_playback_speed_button_cycle_speeds_picked">Speeds of the button</string>
@@ -3067,7 +3062,8 @@ Automatic recording stops in incognito, when account identity is unavailable, or
     <string name="morphe_playback_speed_button_cycle_speeds_empty">Pick the speeds a tap cycles through</string>
     <string name="morphe_playback_speed_button_cycle_speeds_invalid">Invalid speed cycle list, reset to default</string>
     <string name="morphe_playback_speed_dialog_button_title">Show Playback speed button</string>
-    <string name="morphe_playback_speed_dialog_button_summary">Tap and hold to reset speed to default</string>
+    <string name="morphe_playback_speed_button_entry_menu">Tap opens the speed menu, tap and hold resets the speed</string>
+    <string name="morphe_playback_speed_button_entry_cycle">Tap goes to the next speed in the list, tap and hold opens the speed menu</string>
 
     <!-- video.speed.custom.customPlaybackSpeedPatch -->
     <string name="morphe_custom_playback_speeds_title">Custom playback speeds</string>

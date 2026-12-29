@@ -19,7 +19,8 @@ import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 import app.morphe.patches.shared.misc.mediasession.mediaSessionHookPatch
-import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.shared.misc.settings.preference.EXPLAINED_LIST_PREFERENCE
+import app.morphe.patches.shared.misc.settings.preference.ListPreference
 
 private const val MENU_EXTENSION_CLASS =
     "Lapp/morphe/extension/music/patches/SpectrogramMenuPatch;"
@@ -55,8 +56,11 @@ val spectrogramPatch = patch(
 
     execute {
         PreferenceScreen.PLAYER.addPreferences(
-            SwitchPreference("morphe_music_spectrogram", summary = true),
-            SwitchPreference("morphe_music_spectrogram_top_bar_button", summary = true)
+            ListPreference(
+                key = "morphe_music_spectrogram_button",
+                titleKey = "morphe_music_spectrogram_title",
+                tag = EXPLAINED_LIST_PREFERENCE
+            )
         )
 
         addPlayerMenuItem(MENU_EXTENSION_CLASS, "Spectrogram")

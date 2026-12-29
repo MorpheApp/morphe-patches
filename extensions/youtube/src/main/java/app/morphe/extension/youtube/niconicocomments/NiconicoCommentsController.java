@@ -51,6 +51,15 @@ public final class NiconicoCommentsController {
         EMOJI_ONLY,
     }
 
+    /**
+     * The videos that comments with a time are shown on.
+     */
+    public enum TimedCommentsMode {
+        OFF,
+        WITHOUT_CHAT,
+        WITHOUT_CHAT_AND_REPLAY
+    }
+
     private static final long SEEK_THRESHOLD_MS = 12_000;
     private static final Object SOURCE_LOCK = new Object();
     private static final Object VIDEO_CLOCK_LOCK = new Object();

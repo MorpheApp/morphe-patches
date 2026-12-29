@@ -46,7 +46,7 @@ public final class SaveStartTimePatch {
     private static volatile long pendingStartTimeMs;
 
     private static final PlayerMenuItem MENU_ITEM = new PlayerMenuItem(
-            Settings.SAVE_START_TIME,
+            Settings.SAVE_START_TIME::get,
             "morphe_music_set_start_time_title",
             BOOKMARK_VALUE,
             item -> item.setMorpheStartTime(true),

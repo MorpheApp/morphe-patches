@@ -65,6 +65,7 @@ import app.morphe.extension.youtube.holdgesture.HoldGestureController.Sensitivit
 import app.morphe.extension.youtube.holdgesture.HoldGestureController.SpeedStep;
 import app.morphe.extension.youtube.holdgesture.LauncherAction;
 import app.morphe.extension.youtube.niconicocomments.NiconicoCommentsController.CommentFilter;
+import app.morphe.extension.youtube.niconicocomments.NiconicoCommentsController.TimedCommentsMode;
 import app.morphe.extension.youtube.patches.AddToQueuePatch.NativeQueueAvailability;
 import app.morphe.extension.youtube.patches.AddToQueuePatch.NotLocalQueueAvailability;
 import app.morphe.extension.youtube.patches.AddToQueuePatch.QueueType;
@@ -76,6 +77,7 @@ import app.morphe.extension.youtube.patches.ChangeHeaderPatch.HeaderLogo;
 import app.morphe.extension.youtube.patches.ChangePipActionsPatch.PipAction;
 import app.morphe.extension.youtube.patches.ChangeStartPagePatch.StartPage;
 import app.morphe.extension.youtube.patches.ClassicSubscriptionsLayoutPatch;
+import app.morphe.extension.youtube.patches.CommunityShelfPostsPatch.PostTextMode;
 import app.morphe.extension.youtube.patches.CustomSeekbarThumbPatch.ThumbScaleType;
 import app.morphe.extension.youtube.patches.DisableContinueWatchingPromptPatch.ContinueWatchingPromptMode;
 import app.morphe.extension.youtube.patches.DisableVideoCodecsPatch.HdrVideo;
@@ -85,6 +87,8 @@ import app.morphe.extension.youtube.patches.ExitFullscreenPatch.FullscreenMode;
 import app.morphe.extension.youtube.patches.FeedCardLayoutPatch.FeedCardLayout;
 import app.morphe.extension.youtube.patches.FeedEngagementCountsPatch.FeedCountsPosition;
 import app.morphe.extension.youtube.patches.FeedEngagementCountsPatch.FeedLikes;
+import app.morphe.extension.youtube.patches.FeedThumbnailScrubPatch.ScrubMode;
+import app.morphe.extension.youtube.patches.FeedVideoActionsPatch.QueueButtonMode;
 import app.morphe.extension.youtube.patches.ForceAnimationsPatch.AnimateSearchCursorAvailability;
 import app.morphe.extension.youtube.patches.ForceAnimationsPatch.AnimationsMode;
 import app.morphe.extension.youtube.patches.ForceFullscreenLandscapePatch.LargeScreenAvailability;
@@ -164,8 +168,12 @@ import app.morphe.extension.youtube.swipecontrols.SwipeControlsConfigurationProv
 import app.morphe.extension.youtube.swipecontrols.SwipeControlsConfigurationProvider.SwipeVolumeSteps;
 import app.morphe.extension.youtube.swipecontrols.SwipeControlsConfigurationProvider.SwipeZoneAction;
 import app.morphe.extension.youtube.swipecontrols.SwipeControlsConfigurationProvider.TopSwipeZoneAvailability;
+import app.morphe.extension.youtube.videoplayer.FullscreenVideoScaleButton.ScaleButtonMode;
 import app.morphe.extension.youtube.videoplayer.PlayAllButton.PlaylistIDPrefix;
+import app.morphe.extension.youtube.videoplayer.PlaybackSpeedDialogButton.CycleSpeedsAvailability;
+import app.morphe.extension.youtube.videoplayer.PlaybackSpeedDialogButton.SpeedButtonMode;
 import app.morphe.extension.youtube.videoplayer.PlayerIcons;
+import app.morphe.extension.youtube.videoplayer.VideoQualityDialogButton.QualityButtonMode;
 import app.morphe.extension.youtube.yandex.YandexServer;
 import app.morphe.extension.youtube.yandex.YandexSettingsImport;
 import app.morphe.extension.youtube.yandex.YandexTranslationJob;
@@ -284,23 +292,20 @@ public class Settings extends SharedYouTubeSettings {
     public static final StringSetting LOCAL_QUEUE_ITEMS = new StringSetting("morphe_local_queue_items", "", false, ImportExport.EXCLUDE);
     public static final StringSetting LOCAL_QUEUE_PLAYED_ITEMS = new StringSetting("morphe_local_queue_played_items", "", false, ImportExport.EXCLUDE);
     public static final BooleanSetting NATIVE_QUEUE_FETCH_ON_SCROLL = new BooleanSetting("morphe_native_queue_fetch_on_scroll", FALSE, new NativeQueueAvailability());
-    public static final BooleanSetting NATIVE_QUEUE_THUMBNAIL_BUTTON = new BooleanSetting("morphe_native_queue_thumbnail_button", FALSE, true, new NativeQueueAvailability());
-    public static final BooleanSetting NATIVE_QUEUE_THUMBNAIL_SWAP_ACTIONS = new BooleanSetting("morphe_native_queue_thumbnail_swap_actions", FALSE, parentsAll(parent(NATIVE_QUEUE_THUMBNAIL_BUTTON), new NativeQueueAvailability()));
+    public static final EnumSetting<QueueButtonMode> NATIVE_QUEUE_THUMBNAIL = new EnumSetting<>("morphe_native_queue_thumbnail", QueueButtonMode.OFF, true, new NativeQueueAvailability());
     public static final StringSetting QUEUE_PLAYLIST_ID = new StringSetting("morphe_queue_playlist_id", "");
     public static final BooleanSetting OPEN_CHANNEL_OF_LIVE_AVATAR = new BooleanSetting("morphe_open_channel_of_live_avatar", FALSE);
     public static final BooleanSetting FEED_MENU_OPEN_CHANNEL = new BooleanSetting("morphe_feed_menu_open_channel", FALSE);
     public static final BooleanSetting FEED_LONG_PRESS_MENU = new BooleanSetting("morphe_feed_long_press_menu", FALSE, true);
     public static final BooleanSetting FEED_WATCH_LATER_BUTTON = new BooleanSetting("morphe_feed_watch_later_button", FALSE, true);
-    public static final BooleanSetting FEED_THUMBNAIL_SCRUB = new BooleanSetting("morphe_feed_thumbnail_scrub", FALSE, true);
-    public static final BooleanSetting FEED_THUMBNAIL_SCRUB_OPEN_ON_RELEASE = new BooleanSetting("morphe_feed_thumbnail_scrub_open_on_release", TRUE, parent(FEED_THUMBNAIL_SCRUB));
+    public static final EnumSetting<ScrubMode> FEED_THUMBNAIL_SCRUB = new EnumSetting<>("morphe_feed_thumbnail_scrub_mode", ScrubMode.OFF, true);
     public static final StringSetting FEED_MENU_BUTTON_DESCRIPTION = new StringSetting("morphe_feed_menu_button_description", "", false, ImportExport.EXCLUDE);
     public static final BooleanSetting PLAYLIST_WIDE_DRAG_HANDLES = new BooleanSetting("morphe_playlist_wide_drag_handles", TRUE);
     public static final BooleanSetting PLAYLIST_HIDE_REMOVAL_SNACKBAR = new BooleanSetting("morphe_playlist_hide_removal_snackbar", FALSE);
     public static final BooleanSetting PLAYLIST_LONG_PRESS_DRAG = new BooleanSetting("morphe_playlist_long_press_drag", FALSE);
     public static final BooleanSetting POST_IMAGE_DOWNLOAD = new BooleanSetting("morphe_post_image_download", TRUE, true);
     public static final BooleanSetting OPEN_POST_IMAGES_FULLSCREEN = new BooleanSetting("morphe_open_post_images_fullscreen", FALSE, true);
-    public static final BooleanSetting SHOW_FULL_FEED_POST_TEXT = new BooleanSetting("morphe_show_full_feed_post_text", FALSE, true);
-    public static final BooleanSetting EXPAND_FEED_POST_TEXT = new BooleanSetting("morphe_expand_feed_post_text", TRUE, true, parentNot(SHOW_FULL_FEED_POST_TEXT));
+    public static final EnumSetting<PostTextMode> FEED_POST_TEXT = new EnumSetting<>("morphe_feed_post_text", PostTextMode.EXPAND, true);
     public static final BooleanSetting DISABLE_POST_CARD_COMMUNITY_NAVIGATION = new BooleanSetting("morphe_disable_post_card_community_navigation", FALSE, true);
     public static final BooleanSetting POST_TRANSLATE = new BooleanSetting("morphe_post_translate", TRUE, true);
     public static final BooleanSetting FEED_VIEW_COUNT = new BooleanSetting("morphe_feed_view_count", FALSE, true);
@@ -966,12 +971,10 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting NICONICO_COMMENTS_LIVE_STREAMS = new BooleanSetting("morphe_niconico_comments_live_streams", TRUE, parent(NICONICO_COMMENTS));
     public static final BooleanSetting NICONICO_COMMENTS_LIVE_PREMIERES = new BooleanSetting("morphe_niconico_comments_live_premieres", TRUE, parent(NICONICO_COMMENTS));
     public static final BooleanSetting NICONICO_COMMENTS_ENDED_PREMIERES = new BooleanSetting("morphe_niconico_comments_ended_premieres", TRUE, parent(NICONICO_COMMENTS));
-    public static final BooleanSetting NICONICO_COMMENTS_TIMED_COMMENTS = new BooleanSetting("morphe_niconico_comments_timed_comments", TRUE, parent(NICONICO_COMMENTS));
-    public static final BooleanSetting NICONICO_COMMENTS_TIMED_COMMENTS_WITH_REPLAY = new BooleanSetting("morphe_niconico_comments_timed_comments_with_replay", FALSE, parentsAll(NICONICO_COMMENTS, NICONICO_COMMENTS_TIMED_COMMENTS));
+    public static final EnumSetting<TimedCommentsMode> NICONICO_COMMENTS_TIMED = new EnumSetting<>("morphe_niconico_comments_timed", TimedCommentsMode.WITHOUT_CHAT, parent(NICONICO_COMMENTS));
 
     // Overlay buttons (Player)
-    public static final BooleanSetting FULLSCREEN_VIDEO_SCALE_BUTTON = new BooleanSetting("morphe_fullscreen_video_scale_button", FALSE, true);
-    public static final BooleanSetting FULLSCREEN_VIDEO_SCALE_BUTTON_FULLSCREEN_ONLY = new BooleanSetting("morphe_fullscreen_video_scale_button_fullscreen_only", FALSE, parent(FULLSCREEN_VIDEO_SCALE_BUTTON));
+    public static final EnumSetting<ScaleButtonMode> FULLSCREEN_VIDEO_SCALE_BUTTON = new EnumSetting<>("morphe_fullscreen_video_scale_button_mode", ScaleButtonMode.OFF, true);
     public static final BooleanSetting FULLSCREEN_VIDEO_ALIGNMENT_BUTTON = new BooleanSetting("morphe_fullscreen_video_alignment_button", FALSE, true);
     public static final BooleanSetting COPY_VIDEO_LINK_BUTTON = new BooleanSetting("morphe_copy_video_link_button", FALSE, true);
     public static final BooleanSetting SHORTS_COPY_LINK_FLYOUT_BUTTON = new BooleanSetting("morphe_shorts_copy_link_flyout_button", TRUE);
@@ -1013,9 +1016,8 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting PLAY_ALL_BUTTON = new BooleanSetting("morphe_play_all_button", FALSE, true);
     public static final EnumSetting<PlaylistIDPrefix> PLAY_ALL_BUTTON_TYPE = new EnumSetting<>("morphe_play_all_button_type", PlaylistIDPrefix.ALL_CONTENTS_WITH_TIME_DESCENDING,  parent(PLAY_ALL_BUTTON));
     public static final BooleanSetting PLAY_ALL_BUTTON_REVERSE = new BooleanSetting("morphe_play_all_button_reverse", FALSE, parentsAll(parent(PLAY_ALL_BUTTON), parentNot(REVERSE_PLAYLIST_AUTOPLAY)));
-    public static final BooleanSetting PLAYBACK_SPEED_DIALOG_BUTTON = new BooleanSetting("morphe_playback_speed_dialog_button", FALSE, true);
-    public static final BooleanSetting PLAYBACK_SPEED_BUTTON_CYCLE = new BooleanSetting("morphe_playback_speed_button_cycle", FALSE, parent(PLAYBACK_SPEED_DIALOG_BUTTON));
-    public static final StringSetting PLAYBACK_SPEED_BUTTON_CYCLE_SPEEDS = new StringSetting("morphe_playback_speed_button_cycle_speeds", "1.0\n1.5\n2.0", parent(PLAYBACK_SPEED_BUTTON_CYCLE));
+    public static final EnumSetting<SpeedButtonMode> PLAYBACK_SPEED_BUTTON = new EnumSetting<>("morphe_playback_speed_button", SpeedButtonMode.OFF, true);
+    public static final StringSetting PLAYBACK_SPEED_BUTTON_CYCLE_SPEEDS = new StringSetting("morphe_playback_speed_button_cycle_speeds", "1.0\n1.5\n2.0", new CycleSpeedsAvailability());
     public static final IntegerSetting PLAYER_OVERLAY_OPACITY = new IntegerSetting("morphe_player_overlay_opacity", 100, true);
     public static final BooleanSetting PLAYLIST_PANEL_BUTTON = new BooleanSetting("morphe_playlist_panel_button", FALSE, true);
     public static final BooleanSetting RELOAD_VIDEO_BUTTON = new BooleanSetting("morphe_reload_video_button", FALSE, true);
@@ -1023,8 +1025,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting VIDEO_BOOKMARKS_BUTTON = new BooleanSetting("morphe_video_bookmarks_button", FALSE, true);
     public static final BooleanSetting VIDEO_BOOKMARKS_LIBRARY_BUTTON = new BooleanSetting("morphe_video_bookmarks_library_button", FALSE, true);
     public static final BooleanSetting VIDEO_DELAY_OVERLAY_BUTTON = new BooleanSetting("morphe_video_delay_button_overlay", FALSE, true);
-    public static final BooleanSetting VIDEO_QUALITY_DIALOG_BUTTON = new BooleanSetting("morphe_video_quality_dialog_button", FALSE, true);
-    public static final BooleanSetting VIDEO_QUALITY_DIALOG_BUTTON_RESOLUTION = new BooleanSetting("morphe_video_quality_dialog_button_resolution", FALSE, parent(VIDEO_QUALITY_DIALOG_BUTTON));
+    public static final EnumSetting<QualityButtonMode> VIDEO_QUALITY_BUTTON = new EnumSetting<>("morphe_video_quality_button", QualityButtonMode.OFF, true);
     public static final BooleanSetting SAVE_TO_WATCH_LATER_OVERLAY_BUTTON = new BooleanSetting("morphe_save_to_watch_later_button", FALSE, true);
     public static final BooleanSetting QUEUE_RESTORE = new BooleanSetting("morphe_queue_restore", FALSE, parentsAll(parent(SAVE_TO_WATCH_LATER_OVERLAY_BUTTON), new NotLocalQueueAvailability()));
     public static final BooleanSetting SWAP_SAVE_AND_QUEUE_ACTIONS = new BooleanSetting("morphe_swap_save_and_queue_actions", TRUE, true, parent(SAVE_TO_WATCH_LATER_OVERLAY_BUTTON));
@@ -1379,6 +1380,20 @@ public class Settings extends SharedYouTubeSettings {
     private static final BooleanSetting DEPRECATED_SHOW_SETTINGS_BUTTON_TYPE = new BooleanSetting("morphe_show_settings_button_type", FALSE);
     private static final BooleanSetting DEPRECATED_SHOW_TOOLBAR_SETTINGS_BUTTON = new BooleanSetting("morphe_show_toolbar_settings_button", FALSE);
     private static final BooleanSetting DEPRECATED_SHOW_TOOLBAR_SETTINGS_BUTTON_TYPE = new BooleanSetting("morphe_show_toolbar_settings_button_type", FALSE);
+    private static final BooleanSetting DEPRECATED_PLAYBACK_SPEED_DIALOG_BUTTON = new BooleanSetting("morphe_playback_speed_dialog_button", FALSE);
+    private static final BooleanSetting DEPRECATED_PLAYBACK_SPEED_BUTTON_CYCLE = new BooleanSetting("morphe_playback_speed_button_cycle", FALSE);
+    private static final BooleanSetting DEPRECATED_VIDEO_QUALITY_DIALOG_BUTTON = new BooleanSetting("morphe_video_quality_dialog_button", FALSE);
+    private static final BooleanSetting DEPRECATED_VIDEO_QUALITY_DIALOG_BUTTON_RESOLUTION = new BooleanSetting("morphe_video_quality_dialog_button_resolution", FALSE);
+    private static final BooleanSetting DEPRECATED_NATIVE_QUEUE_THUMBNAIL_BUTTON = new BooleanSetting("morphe_native_queue_thumbnail_button", FALSE);
+    private static final BooleanSetting DEPRECATED_NATIVE_QUEUE_THUMBNAIL_SWAP_ACTIONS = new BooleanSetting("morphe_native_queue_thumbnail_swap_actions", FALSE);
+    private static final BooleanSetting DEPRECATED_FEED_THUMBNAIL_SCRUB = new BooleanSetting("morphe_feed_thumbnail_scrub", FALSE);
+    private static final BooleanSetting DEPRECATED_FEED_THUMBNAIL_SCRUB_OPEN_ON_RELEASE = new BooleanSetting("morphe_feed_thumbnail_scrub_open_on_release", TRUE);
+    private static final BooleanSetting DEPRECATED_FULLSCREEN_VIDEO_SCALE_BUTTON = new BooleanSetting("morphe_fullscreen_video_scale_button", FALSE);
+    private static final BooleanSetting DEPRECATED_FULLSCREEN_VIDEO_SCALE_BUTTON_FULLSCREEN_ONLY = new BooleanSetting("morphe_fullscreen_video_scale_button_fullscreen_only", FALSE);
+    private static final BooleanSetting DEPRECATED_SHOW_FULL_FEED_POST_TEXT = new BooleanSetting("morphe_show_full_feed_post_text", FALSE);
+    private static final BooleanSetting DEPRECATED_EXPAND_FEED_POST_TEXT = new BooleanSetting("morphe_expand_feed_post_text", TRUE);
+    private static final BooleanSetting DEPRECATED_NICONICO_COMMENTS_TIMED_COMMENTS = new BooleanSetting("morphe_niconico_comments_timed_comments", TRUE);
+    private static final BooleanSetting DEPRECATED_NICONICO_COMMENTS_TIMED_COMMENTS_WITH_REPLAY = new BooleanSetting("morphe_niconico_comments_timed_comments_with_replay", FALSE);
     private static final EnumSetting<ThumbnailOption> DEPRECATED_ALT_THUMBNAIL_HOME = new EnumSetting<>("morphe_alt_thumbnail_home", ThumbnailOption.ORIGINAL);
     private static final EnumSetting<ThumbnailOption> DEPRECATED_ALT_THUMBNAIL_SUBSCRIPTIONS = new EnumSetting<>("morphe_alt_thumbnail_subscription", ThumbnailOption.ORIGINAL);
     private static final EnumSetting<ThumbnailOption> DEPRECATED_ALT_THUMBNAIL_LIBRARY = new EnumSetting<>("morphe_alt_thumbnail_library", ThumbnailOption.ORIGINAL);
@@ -1764,6 +1779,34 @@ public class Settings extends SharedYouTubeSettings {
                 SETTINGS_BUTTON, SettingsButtonMode.APP_SETTINGS, null, SettingsButtonMode.MORPHE_SETTINGS);
         migrateSwitchesToList(DEPRECATED_SHOW_TOOLBAR_SETTINGS_BUTTON, DEPRECATED_SHOW_TOOLBAR_SETTINGS_BUTTON_TYPE,
                 TOOLBAR_SETTINGS_BUTTON, SettingsButtonMode.APP_SETTINGS, null, SettingsButtonMode.MORPHE_SETTINGS);
+        migrateSwitchesToList(DEPRECATED_PLAYBACK_SPEED_DIALOG_BUTTON, DEPRECATED_PLAYBACK_SPEED_BUTTON_CYCLE,
+                PLAYBACK_SPEED_BUTTON, SpeedButtonMode.MENU, null, SpeedButtonMode.CYCLE);
+        migrateSwitchesToList(DEPRECATED_VIDEO_QUALITY_DIALOG_BUTTON, DEPRECATED_VIDEO_QUALITY_DIALOG_BUTTON_RESOLUTION,
+                VIDEO_QUALITY_BUTTON, QualityButtonMode.LABEL, null, QualityButtonMode.RESOLUTION);
+        migrateSwitchesToList(DEPRECATED_NATIVE_QUEUE_THUMBNAIL_BUTTON, DEPRECATED_NATIVE_QUEUE_THUMBNAIL_SWAP_ACTIONS,
+                NATIVE_QUEUE_THUMBNAIL, QueueButtonMode.PLAY_LAST, null, QueueButtonMode.PLAY_NEXT);
+        migrateSwitchesToList(DEPRECATED_FEED_THUMBNAIL_SCRUB, DEPRECATED_FEED_THUMBNAIL_SCRUB_OPEN_ON_RELEASE,
+                FEED_THUMBNAIL_SCRUB, ScrubMode.PREVIEW, null, ScrubMode.PREVIEW_AND_OPEN);
+        migrateSwitchesToList(DEPRECATED_FULLSCREEN_VIDEO_SCALE_BUTTON, DEPRECATED_FULLSCREEN_VIDEO_SCALE_BUTTON_FULLSCREEN_ONLY,
+                FULLSCREEN_VIDEO_SCALE_BUTTON, ScaleButtonMode.ALWAYS, null, ScaleButtonMode.FULLSCREEN);
+
+        // Expanding the text was on by default.
+        if (DEPRECATED_SHOW_FULL_FEED_POST_TEXT.get()) {
+            FEED_POST_TEXT.save(PostTextMode.FULL);
+        } else if (!DEPRECATED_EXPAND_FEED_POST_TEXT.get()) {
+            FEED_POST_TEXT.save(PostTextMode.DEFAULT);
+        }
+        DEPRECATED_SHOW_FULL_FEED_POST_TEXT.resetToDefault();
+        DEPRECATED_EXPAND_FEED_POST_TEXT.resetToDefault();
+
+        // Timed comments were on by default.
+        if (!DEPRECATED_NICONICO_COMMENTS_TIMED_COMMENTS.get()) {
+            NICONICO_COMMENTS_TIMED.save(TimedCommentsMode.OFF);
+        } else if (DEPRECATED_NICONICO_COMMENTS_TIMED_COMMENTS_WITH_REPLAY.get()) {
+            NICONICO_COMMENTS_TIMED.save(TimedCommentsMode.WITHOUT_CHAT_AND_REPLAY);
+        }
+        DEPRECATED_NICONICO_COMMENTS_TIMED_COMMENTS.resetToDefault();
+        DEPRECATED_NICONICO_COMMENTS_TIMED_COMMENTS_WITH_REPLAY.resetToDefault();
     }
 
     private static void migrateForceCodecToVideoCodec() {

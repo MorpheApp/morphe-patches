@@ -54,7 +54,7 @@ public final class SmartLoudnessMenuPatch {
     private static final float LARGE_FONT_SCALE = 1.5f;
 
     private static final PlayerMenuItem MENU_ITEM = new PlayerMenuItem(
-            Settings.SMART_LOUDNESS,
+            Settings.SMART_LOUDNESS::get,
             "morphe_music_smart_loudness_title",
             ICON_TYPE_SETTINGS_MATERIAL,
             item -> item.setMorpheSmartLoudness(true),
