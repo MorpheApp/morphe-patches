@@ -75,6 +75,7 @@ import app.morphe.extension.shared.ui.ColorMix;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.TranslucentDrawable;
 import app.morphe.extension.shared.ui.ViewParents;
+import app.morphe.extension.shared.ui.glass.GlassStyle;
 
 /**
  * Draws the menus of YouTube and YT Music as frosted glass: the bottom sheets (the menu of a video or a song,
@@ -232,14 +233,19 @@ public final class GlassMenusPatch {
         @Override
         @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.S)
         public boolean isAvailable() {
-            return Build.VERSION.SDK_INT >= Build.VERSION_CODES.S;
+            return Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !GlassStyle.isOff();
+        }
+
+        @Override
+        public List<Setting<?>> getParentSettings() {
+            return List.of(SharedYouTubeSettings.GLASS_STYLE);
         }
     }
 
     @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.S)
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     private static boolean isEnabled() {
-        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && SharedYouTubeSettings.GLASS_MENUS.get();
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && GlassStyle.isShown(SharedYouTubeSettings.GLASS_MENUS);
     }
 
     private static int opacityPercent() {

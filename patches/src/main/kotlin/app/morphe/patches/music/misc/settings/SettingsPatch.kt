@@ -349,10 +349,35 @@ object PreferenceScreen : BasePreferenceScreen(rootScreenLayout = "@layout/morph
         sorting = Sorting.UNSORTED,
         parent = PLAYER
     )
-
-    val MINIPLAYER_GLASS = MINIPLAYER.Category(
-        key = "morphe_music_miniplayer_glass_category",
-        titleKey = "morphe_glass_category_title"
+    val GLASS = Screen(
+        key = "morphe_glass_screen",
+        titleKey = "morphe_glass_category_title",
+        sorting = Sorting.UNSORTED,
+        parent = APPEARANCE
+    )
+    val GLASS_PLACES = GLASS.Category(
+        key = "morphe_glass_places_category",
+        categorySorting = Sorting.UNSORTED
+    )
+    val GLASS_NAVIGATION_BAR = Screen(
+        key = "morphe_glass_navigation_bar_screen",
+        titleKey = "morphe_navigation_bar_screen_title",
+        summaryKey = null,
+        sorting = Sorting.UNSORTED,
+        parentCategory = GLASS_PLACES
+    )
+    val GLASS_MINIPLAYER = Screen(
+        key = "morphe_glass_miniplayer_screen",
+        titleKey = "morphe_miniplayer_screen_title",
+        summaryKey = null,
+        sorting = Sorting.UNSORTED,
+        parentCategory = GLASS_PLACES
+    )
+    val GLASS_MENUS = Screen(
+        key = "morphe_glass_menus_screen",
+        summaryKey = null,
+        sorting = Sorting.UNSORTED,
+        parentCategory = GLASS_PLACES
     )
 
     val PLAYER_BUTTONS = PLAYER.Category(

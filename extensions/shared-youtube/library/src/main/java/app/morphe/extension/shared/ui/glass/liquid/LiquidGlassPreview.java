@@ -1,13 +1,12 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/6768
+ * https://github.com/MorpheApp/morphe-patches/pull/7304
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.youtube.patches.liquidglass;
-
-import static app.morphe.extension.shared.StringRef.str;
+package app.morphe.extension.shared.ui.glass.liquid;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -27,35 +26,26 @@ import android.view.View;
 import android.view.ViewConfiguration;
 
 import androidx.annotation.NonNull;
-
-import java.util.Arrays;
+import androidx.annotation.Nullable;
 
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable;
-import app.morphe.extension.youtube.patches.YouTubeGlassNavigationBar;
-import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Params;
-import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Style;
-import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Surface;
-import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.shared.ui.glass.GlassStyle;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlassEngine.Params;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlassEngine.Surface;
 
 /**
- * The preview of the liquid glass settings: a navigation bar and a thumbnail badge over a picture that moves.
+ * The preview of the liquid glass settings: a navigation bar, and what the app adds to it, over a picture that moves.
  * The buttons of the bar can be used.
  */
 @SuppressLint("ViewConstructor")
-public final class LiquidGlassPreview extends View {
+public abstract class LiquidGlassPreview extends View {
 
-    private static final int BUTTONS = 4;
-    private static final String BADGE_TEXT = "12:34";
-
-    private static final float MARGIN_DP = 14;
+    protected static final float MARGIN_DP = 14;
     private static final float BAR_HEIGHT_DP = 60;
     private static final float BAR_BOTTOM_DP = 20;
     private static final float SEARCH_GAP_DP = 8;
-    private static final float BADGE_WIDTH_DP = 52;
-    private static final float BADGE_HEIGHT_DP = 24;
-    private static final float BADGE_CORNERS = 0.35f;
-    private static final float LENS_WIDTH_DP = 86;
 
     /**
      * How far and how fast the picture moves.
@@ -67,7 +57,6 @@ public final class LiquidGlassPreview extends View {
     private static final float LENS_SPEED = 7.5f;
     private static final float MAX_STEP_SECONDS = 0.05f;
 
-    private static final int PLAIN_BADGE_COLOR = 0x99000000;
     private static final int PLAIN_BAR_COLOR_DARK = 0xCC181C24;
     private static final int PLAIN_BAR_COLOR_LIGHT = 0xDDF4F6FB;
     private static final int PLAIN_BUBBLE_COLOR_DARK = 0x33FFFFFF;
@@ -77,14 +66,10 @@ public final class LiquidGlassPreview extends View {
     private static final int DIMMED_TEXT_COLOR_DARK = 0xCCEEF2FF;
     private static final int DIMMED_TEXT_COLOR_LIGHT = 0xB81E293B;
 
-    private final String[] labels = {
-            str("morphe_unwatched_videos_home_title"),
-            str("morphe_shorts_title"),
-            str("morphe_liquid_glass_studio_preview_tab_subscriptions"),
-            str("morphe_you_button")
-    };
+    private final LiquidGlassPlace navigationBar;
+    private final String[] labels;
 
-    private final float density = getResources().getDisplayMetrics().density;
+    protected final float density = getResources().getDisplayMetrics().density;
     private final Surface barSurface = new Surface();
     private final Surface searchSurface = new Surface();
     private final Surface lensSurface = new Surface();
@@ -96,11 +81,8 @@ public final class LiquidGlassPreview extends View {
     private final Paint textPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path iconPath = new Path();
     private final Rect area = new Rect();
-    private final Rect sceneBounds = new Rect();
-    private final RectF bar = new RectF();
+    protected final RectF bar = new RectF();
     private final RectF search = new RectF();
-    private final RectF badge = new RectF();
-    private final float[] badgeRadii = new float[8];
     private final RectF bubbleBounds = new RectF();
     private final RectF lens = new RectF();
 
@@ -124,12 +106,50 @@ public final class LiquidGlassPreview extends View {
     private float lensX;
     private float lensLift;
 
-    public LiquidGlassPreview(Context context) {
+    /**
+     * @param navigationBar Where the app draws the glass of its navigation bar.
+     * @param labels        The labels of up to four buttons, which show a house, a play arrow, a stack of boxes
+     *                      and a person.
+     */
+    protected LiquidGlassPreview(Context context, LiquidGlassPlace navigationBar, String... labels) {
         super(context);
+        this.navigationBar = navigationBar;
+        this.labels = labels;
         textPaint.setTextAlign(Paint.Align.CENTER);
         textPaint.setTypeface(Typeface.DEFAULT_BOLD);
         iconPaint.setStrokeCap(Paint.Cap.ROUND);
         iconPaint.setStrokeJoin(Paint.Join.ROUND);
+    }
+
+    /**
+     * Draws what the app shows as glass besides the navigation bar.
+     */
+    protected abstract void drawContent(Canvas canvas);
+
+    protected abstract float getCornerRadiusFraction();
+
+    /**
+     * @return How opaque the glass of the navigation bar is, where 1 is the default of its frosted glass.
+     */
+    protected abstract float getOpacityScale();
+
+    /**
+     * @return How bright the edge of the navigation bar is, or 0 if it has none.
+     */
+    protected abstract float getRimScale();
+
+    /**
+     * @return The color of the navigation bar, or 0 for the color of the theme.
+     */
+    protected int getTintColor() {
+        return 0;
+    }
+
+    /**
+     * @return If the selected button has a bubble behind it.
+     */
+    protected boolean isBubbleShown() {
+        return true;
     }
 
     @Override
@@ -143,15 +163,21 @@ public final class LiquidGlassPreview extends View {
         final float bottom = getHeight() - BAR_BOTTOM_DP * density;
         bar.set(margin, bottom - height, getWidth() - margin, bottom);
         search.setEmpty();
-        if (Settings.LIQUID_GLASS_DETACHED_SEARCH.get()) {
+        if (GlassStyle.isOff()) {
+            // The bar of the app is as wide as the screen and has no room below it.
+            bar.set(0, getHeight() - height, getWidth(), getHeight());
+            return;
+        }
+        LiquidGlassPlace.TabActions tabActions = getTabActions();
+        if (tabActions != null && tabActions.isSearchShown()) {
             search.set(bar.right - height, bar.top, bar.right, bar.bottom);
             bar.right = search.left - SEARCH_GAP_DP * density;
         }
     }
 
     private int buttonAt(float x) {
-        final int index = (int) ((x - bar.left) / (bar.width() / BUTTONS));
-        return Math.max(0, Math.min(BUTTONS - 1, index));
+        final int index = (int) ((x - bar.left) / (bar.width() / labels.length));
+        return Math.max(0, Math.min(labels.length - 1, index));
     }
 
     @SuppressLint("ClickableViewAccessibility")
@@ -188,8 +214,17 @@ public final class LiquidGlassPreview extends View {
         return true;
     }
 
+    /**
+     * @return What only the liquid glass adds to the navigation bar, or null if nothing.
+     */
+    @Nullable
+    private LiquidGlassPlace.TabActions getTabActions() {
+        return LiquidGlass.isActive() ? navigationBar.tabActions() : null;
+    }
+
     private boolean isLensLifted() {
-        return touched && Settings.LIQUID_GLASS_HOLD_DRAG_TABS.get();
+        LiquidGlassPlace.TabActions tabActions = getTabActions();
+        return touched && tabActions != null && tabActions.isTabDragEnabled();
     }
 
     @Override
@@ -205,21 +240,14 @@ public final class LiquidGlassPreview extends View {
 
         layoutBar();
         drawScene(canvas);
-        drawBadge(canvas);
+        drawContent(canvas);
 
-        final float radius = bar.height() * YouTubeGlassNavigationBar.getCornerRadiusFraction();
-        params.setLook(Style.BAR, bar.height(), density);
-        params.lensMode = true;
-        final float readabilityTint = LiquidGlassSettings.getReadabilityTint();
-        params.contrastTint = LiquidGlassCapsule.CONTRAST_TINT * readabilityTint;
-        params.vibrance = Math.min(params.vibrance, 1.24f);
-        params.isDark = isDark;
-        params.tintColor = isDark ? LiquidGlassCapsule.TINT_DARK : LiquidGlassCapsule.TINT_LIGHT;
-        params.tintAlpha = LiquidGlassEngine.clamp(LiquidGlassSettings.getTint(),
-                LiquidGlassCapsule.MIN_TINT_ALPHA * readabilityTint, LiquidGlassCapsule.MAX_TINT_ALPHA);
-        params.rimScale = YouTubeGlassNavigationBar.getRimScale();
-        LiquidGlassCapsule.setNavigationBarShadow(params, density);
-        final boolean bubbleMoves = placeBubble(radius);
+        final float radius = bar.height() * getCornerRadiusFraction();
+        setLook(navigationBar, bar, getOpacityScale(), getRimScale(), getTintColor());
+        // The lens takes the place of the bubble while it is lifted.
+        final boolean lifted = isLensLifted();
+        final boolean bubbleMoves = !lifted && isBubbleShown() && !GlassStyle.isOff()
+                && placeBubble(radius);
         drawGlass(canvas, barSurface, bar, radius);
         drawButtons(canvas);
 
@@ -231,7 +259,6 @@ public final class LiquidGlassPreview extends View {
                     2.1f * density, isDark);
         }
 
-        final boolean lifted = isLensLifted();
         lensLift = LiquidGlassEngine.clamp(lensLift + (lifted ? seconds : -seconds) * LENS_SPEED, 0, 1);
         if (lensLift > 0) drawLens(canvas);
 
@@ -240,30 +267,31 @@ public final class LiquidGlassPreview extends View {
         }
     }
 
-    private void drawBadge(Canvas canvas) {
-        final float margin = MARGIN_DP * density;
-        badge.set(margin, margin, margin + BADGE_WIDTH_DP * density, margin + BADGE_HEIGHT_DP * density);
-        final float radius = badge.height() * BADGE_CORNERS;
-        Arrays.fill(badgeRadii, radius);
-        sceneBounds.set(0, 0, getWidth(), getHeight());
-        if (!LiquidGlassBadges.isActive(canvas) || !LiquidGlassBadges.drawBadge(this, canvas, badge, badgeRadii,
-                badge, sceneBounds, 0, 0, 255, density, this::drawScene)) {
-            paint.setColor(PLAIN_BADGE_COLOR);
-            canvas.drawRoundRect(badge, radius, radius, paint);
-        }
-        textPaint.setColor(Color.WHITE);
-        textPaint.setTextSize(11 * density);
-        canvas.drawText(BADGE_TEXT, badge.centerX(), badge.centerY() + 4 * density, textPaint);
+    /**
+     * Sets how the next glass looks.
+     *
+     * @param opacityScale See {@link #getOpacityScale()}.
+     * @param rimScale     See {@link #getRimScale()}.
+     * @param tintColor    See {@link #getTintColor()}.
+     */
+    protected final void setLook(LiquidGlassPlace place, RectF shape, float opacityScale, float rimScale,
+                                 int tintColor) {
+        LiquidGlassCapsule.setLook(params, place.kind(), shape.height(), tintColor, opacityScale, rimScale, isDark,
+                density);
     }
 
     /**
-     * Draws a glass with the set params, or a plain shape if the liquid glass is not used for the navigation bar.
+     * Draws a glass with the set look, or a plain shape if the glass is not liquid.
      */
-    private void drawGlass(Canvas canvas, Surface surface, RectF shape, float radius) {
+    protected final void drawGlass(Canvas canvas, Surface surface, RectF shape, float radius) {
+        if (GlassStyle.isOff()) {
+            paint.setColor(ThemeUtils.getAppBackgroundColor());
+            canvas.drawRect(shape, paint);
+            return;
+        }
         params.setRadius(radius);
         params.getArea(shape, density, area);
-        if (LiquidGlassSettings.isNavbarActive()
-                && surface.render(canvas, shape, area, density, params, this::drawScene)) {
+        if (LiquidGlass.isActive() && surface.render(canvas, shape, area, density, params, this::drawScene)) {
             return;
         }
         paint.setColor(isDark ? PLAIN_BAR_COLOR_DARK : PLAIN_BAR_COLOR_LIGHT);
@@ -278,7 +306,7 @@ public final class LiquidGlassPreview extends View {
      * @return If the bubble still moves.
      */
     private boolean placeBubble(float barRadius) {
-        final float width = bar.width() / BUTTONS;
+        final float width = bar.width() / labels.length;
         GlassCapsuleDrawable.getIndicatorBounds(bar.left + selected * width, width, bar, bar.top, bubbleBounds);
         final boolean moves = bubble.move(bubbleBounds, bar.left, bar.right, density);
         params.indicator = bubbleBounds;
@@ -289,31 +317,27 @@ public final class LiquidGlassPreview extends View {
     }
 
     private void drawLens(Canvas canvas) {
-        final float inset = 3.5f * density;
-        final float maxH = Math.max(1f, bar.height() - inset * 2f);
-        final float maxW = Math.max(1f, bar.width() - inset * 2f);
-        final float width = Math.min(maxW, LENS_WIDTH_DP * density * (0.94f + 0.06f * lensLift));
-        final float height = Math.min(maxH, maxH * (0.94f + 0.06f * lensLift));
-        final float minCx = bar.left + inset + width / 2f;
-        final float maxCx = bar.right - inset - width / 2f;
-        final float centerX = minCx <= maxCx ? LiquidGlassEngine.clamp(lensX, minCx, maxCx) : bar.centerX();
-        lens.set(centerX - width / 2, bar.centerY() - height / 2, centerX + width / 2, bar.centerY() + height / 2);
+        final float width = LiquidGlassTabLens.getWidth(bar.width(), labels.length, density);
+        final float height = LiquidGlassTabLens.getHeight(bar.height(), lensLift);
+        final float left = LiquidGlassEngine.clamp(lensX - width / 2, bar.left, bar.right - width);
+        final float top = bar.centerY() - height / 2;
+        lens.set(left, top, left + width, top + height);
 
-        LiquidGlassTabLens.setLook(params, height, isDark, YouTubeGlassNavigationBar.getRimScale() > 0, density);
-        final float barR = bar.height() * YouTubeGlassNavigationBar.getCornerRadiusFraction();
-        params.setRadius(Math.min(height / 2f, Math.max(0f, barR - inset)));
+        LiquidGlassTabLens.setLook(params, height, isDark, getRimScale() > 0, density);
+        params.setRadius(Math.min(width, height) / 2);
         params.alphaMul = lensLift;
         params.getArea(lens, density, area);
         lensSurface.render(canvas, lens, area, density, params, backdrop -> {
             drawScene(backdrop);
-            backdrop.drawColor(LiquidGlassEngine.withAlpha(
-                    isDark ? LiquidGlassCapsule.TINT_DARK : LiquidGlassCapsule.TINT_LIGHT,
-                    (isDark ? 0.48f : 0.68f) * LiquidGlassSettings.getReadabilityTint()));
+            LiquidGlassTabLens.drawBarTint(backdrop, isDark);
             drawButtons(backdrop);
         });
     }
 
-    private void drawScene(Canvas canvas) {
+    /**
+     * Draws the picture that is behind the glass.
+     */
+    protected final void drawScene(Canvas canvas) {
         canvas.drawRect(0, 0, getWidth(), getHeight(), skyPaint);
         final int saveCount = canvas.save();
         canvas.translate(panX, panY);
@@ -376,8 +400,8 @@ public final class LiquidGlassPreview extends View {
     }
 
     private void drawButtons(Canvas canvas) {
-        final float width = bar.width() / BUTTONS;
-        for (int i = 0; i < BUTTONS; i++) {
+        final float width = bar.width() / labels.length;
+        for (int i = 0; i < labels.length; i++) {
             final float centerX = bar.left + width * (i + 0.5f);
             final boolean isSelected = i == selected;
             final int color = isDark

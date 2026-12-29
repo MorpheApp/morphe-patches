@@ -30,9 +30,10 @@ import java.nio.ByteBuffer;
 import java.util.Arrays;
 
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Backdrop;
-import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Params;
-import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Style;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlassEngine;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlassEngine.Backdrop;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlassEngine.Params;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlassEngine.Style;
 
 /**
  * Draws a shape of the heatmap of the player as liquid glass. The glass of {@link LiquidGlassEngine} is a rounded box,
@@ -238,6 +239,7 @@ public final class LiquidGlassHeatmap {
         Bitmap curve = Bitmap.createBitmap(CURVE_POINTS, 1, Bitmap.Config.ALPHA_8);
         curve.copyPixelsFromBuffer(pixels);
         BitmapShader curveShader = new BitmapShader(curve, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
+        // noinspection WrongConstant // Suppress bogus IDE warning.
         curveShader.setFilterMode(BitmapShader.FILTER_MODE_LINEAR);
         return curveShader;
     }

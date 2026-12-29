@@ -633,6 +633,41 @@ object PreferenceScreen : BasePreferenceScreen(
         sorting = Sorting.UNSORTED,
         parent = GENERAL
     )
+    val GLASS = Screen(
+        key = "morphe_glass_screen",
+        titleKey = "morphe_glass_category_title",
+        sorting = Sorting.UNSORTED,
+        parent = APPEARANCE
+    )
+    val GLASS_PLACES = GLASS.Category(
+        key = "morphe_glass_places_category",
+        categorySorting = Sorting.UNSORTED
+    )
+    val GLASS_NAVIGATION_BAR = Screen(
+        key = "morphe_glass_navigation_bar_screen",
+        titleKey = "morphe_navigation_bar_screen_title",
+        summaryKey = null,
+        sorting = Sorting.UNSORTED,
+        parentCategory = GLASS_PLACES
+    )
+    val GLASS_TOP_BAR = Screen(
+        key = "morphe_glass_top_bar_screen",
+        summaryKey = null,
+        sorting = Sorting.UNSORTED,
+        parentCategory = GLASS_PLACES
+    )
+    val GLASS_MENUS = Screen(
+        key = "morphe_glass_menus_screen",
+        summaryKey = null,
+        sorting = Sorting.UNSORTED,
+        parentCategory = GLASS_PLACES
+    )
+    val GLASS_PLAYER_CONTROLS = Screen(
+        key = "morphe_glass_player_controls_screen",
+        summaryKey = null,
+        sorting = Sorting.UNSORTED,
+        parentCategory = GLASS_PLACES
+    )
 
     val VIDEO_QUALITY = VIDEO.Category(
         key = "morphe_video_quality_category",

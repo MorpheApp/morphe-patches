@@ -68,7 +68,9 @@ import app.morphe.extension.shared.ui.ViewDirection;
 import app.morphe.extension.shared.ui.ViewParents;
 import app.morphe.extension.shared.ui.glass.GlassBackdrop;
 import app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable;
-import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassNavBar;
+import app.morphe.extension.shared.ui.glass.GlassStyle;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlassNavBar;
+import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassSettings;
 import app.morphe.extension.youtube.patches.originaltitles.RestoreOriginalTitlesPatch;
 import app.morphe.extension.youtube.patches.playback.PlaybackSessionPatch;
 import app.morphe.extension.youtube.patches.playback.RestoredMiniplayerLabel;
@@ -117,7 +119,7 @@ public final class MinimalMiniplayerPatch {
     /**
      * Drawn as translucent glass with rounded corners, like the glass navigation bar.
      */
-    private static final boolean GLASS = ENABLED && Settings.MINIPLAYER_GLASS.get()
+    private static final boolean GLASS = ENABLED && GlassStyle.isShown(Settings.MINIPLAYER_GLASS)
             && YouTubeGlassNavigationBar.isEnabled();
 
     /**
@@ -1923,7 +1925,7 @@ public final class MinimalMiniplayerPatch {
     private static final GlassCapsuleDrawable.Host GLASS_HOST = new GlassCapsuleDrawable.Host() {
         @Override
         public boolean drawCapsule(GlassCapsuleDrawable drawable, Canvas canvas, RectF capsule) {
-            return LiquidGlassNavBar.drawMiniplayer(drawable, this, canvas, capsule);
+            return LiquidGlassNavBar.draw(LiquidGlassSettings.MINIPLAYER, drawable, this, canvas, capsule);
         }
 
         @Override

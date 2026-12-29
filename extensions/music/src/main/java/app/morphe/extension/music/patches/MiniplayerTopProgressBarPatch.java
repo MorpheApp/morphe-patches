@@ -11,6 +11,7 @@ import java.util.List;
 
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.settings.Setting;
+import app.morphe.extension.shared.ui.glass.GlassStyle;
 
 /**
  * Shows the miniplayer progress bar while the miniplayer is at the top of the screen,
@@ -25,12 +26,12 @@ public final class MiniplayerTopProgressBarPatch {
     public static final class TopProgressBarAvailability implements Setting.Availability {
         @Override
         public boolean isAvailable() {
-            return !Settings.MINIPLAYER_GLASS.get() || !Settings.MINIPLAYER_GLASS_HIDE_PROGRESS_BAR.get();
+            return !GlassStyle.isShown(Settings.MINIPLAYER_GLASS) || !Settings.MINIPLAYER_GLASS_HIDE_PROGRESS_BAR.get();
         }
 
         @Override
         public List<Setting<?>> getParentSettings() {
-            return List.of(Settings.MINIPLAYER_GLASS_HIDE_PROGRESS_BAR, Settings.MINIPLAYER_GLASS);
+            return List.of(Settings.MINIPLAYER_GLASS_HIDE_PROGRESS_BAR, Settings.MINIPLAYER_GLASS, Settings.GLASS_STYLE);
         }
     }
 

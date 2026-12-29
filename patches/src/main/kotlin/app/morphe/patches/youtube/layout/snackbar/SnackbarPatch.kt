@@ -55,7 +55,6 @@ val snackbarPatch = patch(
                 sorting = PreferenceScreenPreference.Sorting.UNSORTED,
                 preferences = setOf(
                     SwitchPreference("morphe_hide_snackbar"),
-                    SwitchPreference("morphe_snackbar_glass", summary = true),
                     SwitchPreference("morphe_custom_snackbar_theme", summary = true),
                     TextPreference(
                         "morphe_custom_snackbar_color_dark",
@@ -79,6 +78,9 @@ val snackbarPatch = patch(
                     )
                 )
             )
+        )
+        PreferenceScreen.GLASS_PLACES.addPreferences(
+            SwitchPreference("morphe_snackbar_glass", titleKey = "morphe_snackbar_screen_title", summary = true)
         )
 
         // region hide snackbar

@@ -58,19 +58,20 @@ import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.patches.glassmenus.BlurRegion;
 import app.morphe.extension.shared.ui.TranslucentDrawable;
 import app.morphe.extension.shared.ui.ViewParents;
+import app.morphe.extension.shared.ui.glass.GlassStyle;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlassEngine;
 import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassBadges;
-import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
+import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.GlassFinish;
 import app.morphe.extension.youtube.shared.LithoMountedDrawables;
-import app.morphe.extension.youtube.settings.Settings;
 
 /**
  * Draws the badges on the thumbnails of feed videos as frosted glass, like the glass navigation bar and menus:
  * the duration of the app, and the view count, the like count and the Watch later button of the patches.
  * <p>
  * A badge is drawn on the overlay of its card, over the thumbnail. The part of the thumbnail behind the badge is
- * drawn again into a blurred render node, which only refers to the drawing of the thumbnail, and is clipped to
+ * drawn again into a blurred render node, which only refers to the drawing of the thumbnail. It is clipped to
  * the shape of the badge, with a light tint and a rim. When the thumbnail is drawn again, such as when its
  * image is loaded, the card is drawn again too, see {@link RedrawWatcher}.
  * <p>
@@ -85,7 +86,7 @@ public final class GlassThumbnailBadgesPatch {
 
     @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.S)
     public static final boolean ENABLED = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-            && isPatchIncluded() && Settings.FEED_GLASS_BADGES.get();
+            && isPatchIncluded() && GlassStyle.isShown(Settings.FEED_GLASS_BADGES);
 
     /** Corner radius of the badges, relative to their height. */
     private static final float CORNER_RADIUS_OF_HEIGHT = 0.3f;
@@ -1013,11 +1014,11 @@ public final class GlassThumbnailBadgesPatch {
         private boolean isSource(View owner, View view, Object unit, RectF badge) {
             if (!RenderNextElementsPatch.isDrawnBy(view, unit)
                     || !(unit instanceof RenderNextElementsPatch.ImagePaintUnitInterface image)
-                    || !isSourceShown(owner, view)) {
+                    || isSourceHidden(owner, view)) {
                 return false;
             }
             getSourceRect(owner, view, unit, candidateRect);
-            if (!isSourceRect(badge)) {
+            if (isOtherRect(badge)) {
                 return false;
             }
             if (image.patch_getDrawable() == null) {
@@ -1028,11 +1029,11 @@ public final class GlassThumbnailBadgesPatch {
         }
 
         private boolean isSource(View owner, ImageView image, RectF badge) {
-            if (!isSourceShown(owner, image)) {
+            if (isSourceHidden(owner, image)) {
                 return false;
             }
             getRectIn(owner, image, candidateRect);
-            if (!isSourceRect(badge)) {
+            if (isOtherRect(badge)) {
                 return false;
             }
             if (image.getDrawable() == null) {
@@ -1043,19 +1044,23 @@ public final class GlassThumbnailBadgesPatch {
         }
 
         /**
-         * @return If the view is shown, or if the video over it is not copied: the app fades the thumbnail out while
-         *         the video plays, and nothing else is known of what is behind the badge.
+         * @return If the view is not shown. A view under a video that is not copied yet still counts as shown:
+         *         the app fades the thumbnail out while the video plays, and nothing else is known of what is
+         *         behind the badge.
          */
-        private boolean isSourceShown(View owner, View view) {
-            return waitsForVideoCopy || (view.getAlpha() > 0 && isShownIn(view, owner));
+        private boolean isSourceHidden(View owner, View view) {
+            return !waitsForVideoCopy && (view.getAlpha() <= 0 || !isShownIn(view, owner));
         }
 
-        private boolean isSourceRect(RectF badge) {
+        /**
+         * @return If the candidate is not the image behind the badge.
+         */
+        private boolean isOtherRect(RectF badge) {
             // Only as wide as the badge, as a badge with a long text can be wider than half of a small
             // thumbnail, such as of the rows of a playlist. The images of a badge are only as tall as it.
-            return candidateRect.contains(Math.round(badge.centerX()), Math.round(badge.centerY()))
-                    && candidateRect.width() >= badge.width()
-                    && candidateRect.height() >= badge.height() * MIN_IMAGE_SIZE_OF_BADGE;
+            return !candidateRect.contains(Math.round(badge.centerX()), Math.round(badge.centerY()))
+                    || candidateRect.width() < badge.width()
+                    || candidateRect.height() < badge.height() * MIN_IMAGE_SIZE_OF_BADGE;
         }
     }
 
@@ -1076,8 +1081,9 @@ public final class GlassThumbnailBadgesPatch {
                 FeedVideoCardsPatch.awaitElementAnalyses();
                 badge = findDurationBadge(root, root, 0, true);
             }
-            // The parts of a card that is partly shown are drawn, and no longer drawn, one by one while it scrolls,
-            // such as the music note and the text of a badge in a horizontal list, so a found badge is searched again.
+            // The parts of a card that is partly shown are drawn, and no longer drawn, one by one while it scrolls.
+            // In a horizontal list these can be the music note and the text of a badge, so a found badge is
+            // searched again.
             FeedVideoCardsPatch.scheduleScrollCheck(root);
             if (badge != null) {
                 List<BadgePart> backgrounds = findBadgeBackgrounds(root, badge);
