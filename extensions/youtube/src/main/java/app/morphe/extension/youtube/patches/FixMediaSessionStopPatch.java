@@ -20,7 +20,6 @@ import java.util.List;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PlayerType;
-import app.morphe.extension.youtube.shared.ShortsPlayerState;
 
 /**
  * All players share one media session and one background playback. The player that starts the session
@@ -305,7 +304,8 @@ public final class FixMediaSessionStopPatch {
             // also then, because the background playback of Shorts is not prepared when the Short starts playing.
             if (!Settings.MEDIA_NOTIFICATION_ONLY_IN_BACKGROUND.get()
                     && (Build.VERSION.SDK_INT <= Build.VERSION_CODES.BAKLAVA
-                    || (activity.isInPictureInPictureMode() && !ShortsPlayerState.isOpen()))) {
+                    || (activity.isInPictureInPictureMode()
+                    && !BackgroundPlaybackPatch.isShortAllowedInBackground()))) {
                 return;
             }
 
@@ -415,11 +415,7 @@ public final class FixMediaSessionStopPatch {
 
         try {
             // Another activity of the app is visible.
-            ActivityManager.RunningAppProcessInfo process = new ActivityManager.RunningAppProcessInfo();
-            ActivityManager.getMyMemoryState(process);
-            if (process.importance <= ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND) {
-                return;
-            }
+            if (isAppVisible()) return;
 
             List<BackgroundPlayback> playbacks = new ArrayList<>(preparedWhilePaused);
             preparedWhilePaused.clear();
@@ -440,5 +436,14 @@ public final class FixMediaSessionStopPatch {
         } catch (Exception ex) {
             Logger.printException(() -> "onMainActivityStopped failure", ex);
         }
+    }
+
+    /**
+     * @return If an activity of the app is visible. Use only after the main activity stopped.
+     */
+    static boolean isAppVisible() {
+        ActivityManager.RunningAppProcessInfo process = new ActivityManager.RunningAppProcessInfo();
+        ActivityManager.getMyMemoryState(process);
+        return process.importance <= ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND;
     }
 }

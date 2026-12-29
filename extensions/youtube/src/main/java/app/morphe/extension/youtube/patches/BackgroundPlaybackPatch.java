@@ -11,7 +11,6 @@
 package app.morphe.extension.youtube.patches;
 
 import android.app.Activity;
-import android.app.ActivityManager;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
@@ -33,7 +32,6 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.MediaSessionPatch;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PlayerType;
-import app.morphe.extension.youtube.shared.ShortsPlayerState;
 import app.morphe.extension.youtube.shared.VideoState;
 
 @SuppressWarnings("unused")
@@ -51,8 +49,13 @@ public class BackgroundPlaybackPatch {
     private static final boolean REMOVE_BACKGROUND_PLAYBACK_RESTRICTIONS_SHORTS
             = !Settings.DISABLE_SHORTS_BACKGROUND_PLAYBACK.get();
 
+    /**
+     * If Shorts keep playing when the app goes to the background. Older versions do not have the hooks for it.
+     */
     private static final boolean KEEP_PLAYING_SHORTS
-            = REMOVE_BACKGROUND_PLAYBACK_RESTRICTIONS && REMOVE_BACKGROUND_PLAYBACK_RESTRICTIONS_SHORTS;
+            = VersionCheckPatch.IS_21_51_OR_GREATER
+            && REMOVE_BACKGROUND_PLAYBACK_RESTRICTIONS
+            && REMOVE_BACKGROUND_PLAYBACK_RESTRICTIONS_SHORTS;
 
     public interface BackgroundPlaybackSetting {
         /**
@@ -208,8 +211,9 @@ public class BackgroundPlaybackPatch {
             return;
         }
 
+        // The video state is only of the watch player. The app does not pause a Short that keeps playing.
         VideoState currentState = VideoState.getCurrent();
-        if (currentState == VideoState.PLAYING) {
+        if (currentState == VideoState.PLAYING || isShortAllowedInBackground()) {
             MediaSessionPatch.pause();
         } else {
             pendingAutoPause = true;
@@ -300,9 +304,11 @@ public class BackgroundPlaybackPatch {
         //
         // A Short can play in the background only after the app went to the background. While the Short is visible,
         // also in the PiP window, the app would replace the previous Short button of PiP with the background button.
-        if (ShortsPlayerState.isOpen()) {
+        //
+        // A regular video opened from a Short is above the Shorts player, that stays open.
+        if (VideoInformation.isShortsPlayerInFront()) {
             return shortsInBackground
-                    || (KEEP_PLAYING_SHORTS && FixMediaSessionStopPatch.isPreparingBackgroundPlayback());
+                    || (shortsBackgroundServiceUsed && FixMediaSessionStopPatch.isPreparingBackgroundPlayback());
         }
 
         // Check if the video player is opened and it's not playing in the feed.
@@ -339,6 +345,12 @@ public class BackgroundPlaybackPatch {
         mainActivityPaused = false;
         shortsInBackground = false;
         stopShortsBackgroundPlayback();
+
+        try {
+            bindShortsBackgroundService();
+        } catch (Exception ex) {
+            Logger.printException(() -> "onMainActivityResumed failure", ex);
+        }
     }
 
     /**
@@ -349,7 +361,7 @@ public class BackgroundPlaybackPatch {
         if (!KEEP_PLAYING_SHORTS) return;
 
         try {
-            shortsInBackground = ShortsPlayerState.isOpen()
+            shortsInBackground = isShortAllowedInBackground()
                     && !activity.isFinishing()
                     && !activity.isChangingConfigurations()
                     && isAppInBackground(activity);
@@ -359,15 +371,24 @@ public class BackgroundPlaybackPatch {
     }
 
     /**
+     * @return If a Short is open and in front, and it can keep playing when the app goes to the background.
+     */
+    static boolean isShortAllowedInBackground() {
+        if (!KEEP_PLAYING_SHORTS || !VideoInformation.isShortsPlayerInFront()) return false;
+
+        // As with the watch player, the setting of YouTube can turn off background playback
+        // or allow it only with headphones.
+        BackgroundPlaybackSetting setting = backgroundPlaybackSetting;
+        return setting == null || setting.patch_isBackgroundPlaybackAllowed();
+    }
+
+    /**
      * @return False if another activity of the app is visible.
      */
     private static boolean isAppInBackground(Context context) {
         PowerManager powerManager = context.getSystemService(PowerManager.class);
-        if (powerManager != null && !powerManager.isInteractive()) return true;
-
-        ActivityManager.RunningAppProcessInfo process = new ActivityManager.RunningAppProcessInfo();
-        ActivityManager.getMyMemoryState(process);
-        return process.importance > ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND;
+        return (powerManager != null && !powerManager.isInteractive())
+                || !FixMediaSessionStopPatch.isAppVisible();
     }
 
     /**
@@ -437,9 +458,31 @@ public class BackgroundPlaybackPatch {
      */
     static void prepareShortsBackgroundPlayback() {
         ReelWatchFragment fragment = shortsFragment.get();
-        if (KEEP_PLAYING_SHORTS && ShortsPlayerState.isOpen() && fragment != null
+        if (isShortAllowedInBackground() && fragment != null
                 && fragment.patch_getBackgroundPlayback().patch_isPlaying()) {
             shortsBackgroundServiceUsed = true;
+        }
+    }
+
+    /**
+     * Binds the background player service for a visible Short, without the media notification.
+     * The app does the same for a regular video. The service connects later, and it can be moved to the foreground
+     * while the main activity pauses only if it is connected. Android 17 mutes the audio in the background
+     * if the service is moved after that, such as when the screen is turned off.
+     */
+    private static void bindShortsBackgroundService() {
+        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.BAKLAVA || mainActivityPaused) return;
+
+        ReelWatchFragment fragment = shortsFragment.get();
+        if (fragment != null && isShortAllowedInBackground()) {
+            // The app binds the service only if it is used for Shorts. It is not moved to the foreground,
+            // because the visible Short is not allowed to play in the background.
+            shortsBackgroundServiceUsed = true;
+            try {
+                fragment.patch_getBackgroundPlayback().patch_moveToForeground();
+            } finally {
+                shortsBackgroundServiceUsed = false;
+            }
         }
     }
 
@@ -480,15 +523,15 @@ public class BackgroundPlaybackPatch {
         return KEEP_PLAYING_SHORTS && VideoInformation.isShortsPlayerInFront();
     }
 
-    /**
-     * The next Short can start in the background.
-     */
     private static void onVideoIdChanged() {
-        if (!shortsInBackground) return;
-
         try {
-            ReelWatchFragment fragment = shortsFragment.get();
-            if (fragment != null) setShortsMediaSessionTitle(fragment);
+            if (shortsInBackground) {
+                // The next Short started in the background.
+                ReelWatchFragment fragment = shortsFragment.get();
+                if (fragment != null) setShortsMediaSessionTitle(fragment);
+            } else {
+                bindShortsBackgroundService();
+            }
         } catch (Exception ex) {
             Logger.printException(() -> "onVideoIdChanged failure", ex);
         }
@@ -550,6 +593,17 @@ public class BackgroundPlaybackPatch {
      */
     public static boolean isMediaSessionUpdaterUsingPlayerEvents(boolean original) {
         return original || creatingShortsMediaSessionUpdater;
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param original If the updates of the media session information are collected and then sent together.
+     *                 The media session then only gets the updates of the watch player, and the title and the
+     *                 playback state of a Short are never shown. Some accounts have it turned on.
+     */
+    public static boolean isMediaSessionUpdateBatchingAllowed(boolean original) {
+        return original && !KEEP_PLAYING_SHORTS;
     }
 
     /**

@@ -34,6 +34,7 @@ import app.morphe.patches.youtube.misc.fix.mediasession.MainActivityOnPauseFinge
 import app.morphe.patches.youtube.misc.fix.mediasession.MainActivityOnResumeFingerprint
 import app.morphe.patches.youtube.misc.fix.mediasession.MainActivityOnStartFingerprint
 import app.morphe.patches.youtube.misc.fix.mediasession.MainActivityOnStopFingerprint
+import app.morphe.patches.youtube.misc.fix.mediasession.fixMediaSessionStopPatch
 import app.morphe.patches.youtube.misc.playercontrols.disableNewPlayerControlsFeatureFlag
 import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_29_or_greater
@@ -88,6 +89,7 @@ val backgroundPlaybackPatch = patch(
         videoInformationPatch,
         settingsPatch,
         versionCheckPatch,
+        fixMediaSessionStopPatch,
         fixRecycledBitmapPatch,
         mediaSessionHookPatch,
     )
@@ -572,6 +574,13 @@ val backgroundPlaybackPatch = patch(
             ShortsMediaSessionControlsFeatureFlagFingerprint.addFeatureFlagOverride(
                 "isShortsMediaSessionControlsAllowed"
             )
+            // Both flags must be off, otherwise the media session does not get any update.
+            arrayOf(
+                MediaSessionUpdateBatchingFeatureFlagFingerprint,
+                MediaSessionUpdateBatchingListenerFeatureFlagFingerprint
+            ).forEach {
+                it.addFeatureFlagOverride("isMediaSessionUpdateBatchingAllowed")
+            }
 
             // The Shorts player has its own transition to the background, which the app rejects
             // if the background player service is turned off for Shorts, as it is for some accounts.

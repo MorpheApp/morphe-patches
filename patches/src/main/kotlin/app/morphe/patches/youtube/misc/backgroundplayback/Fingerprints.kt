@@ -512,6 +512,26 @@ internal object MediaSessionUpdaterPlayerEventsFeatureFlagFingerprint : Fingerpr
 )
 
 /**
+ * If the changes of the media session information are collected, and then sent together to the media session
+ * and to the media notification. If the flag is off they get each change from the information itself.
+ */
+internal object MediaSessionUpdateBatchingFeatureFlagFingerprint : Fingerprint(
+    filters = listOf(
+        literal(45737166L)
+    )
+)
+
+/**
+ * If the media session gets the collected changes of [MediaSessionUpdateBatchingFeatureFlagFingerprint].
+ * It only gets them from the watch player, also if another player is the owner of the session.
+ */
+internal object MediaSessionUpdateBatchingListenerFeatureFlagFingerprint : Fingerprint(
+    filters = listOf(
+        literal(45740757L)
+    )
+)
+
+/**
  * Called with the image of the media session and of the media notification, or null while they are loaded.
  * Sets them for the watch player.
  */
