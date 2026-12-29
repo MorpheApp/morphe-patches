@@ -8,6 +8,7 @@
 package app.morphe.extension.youtube.patches.liquidglass;
 
 import android.graphics.Canvas;
+import android.graphics.Rect;
 import android.graphics.RectF;
 import android.view.MotionEvent;
 import android.view.View;
@@ -18,13 +19,19 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.SettingsChangeListener;
+import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable;
 import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassCapsule.Kind;
+import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Backdrop;
+import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Params;
+import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Style;
+import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Surface;
 
 /**
- * Draws the glass navigation bar, the glass miniplayer and the glass snackbar ({@link GlassCapsuleDrawable}) as
- * liquid glass.
+ * Draws the glass navigation bar, the glass miniplayer and the glass snackbar ({@link GlassCapsuleDrawable}), and the
+ * glass top bar, as liquid glass.
  */
 public final class LiquidGlassNavBar {
 
@@ -33,7 +40,19 @@ public final class LiquidGlassNavBar {
      */
     private static final Map<View, LiquidGlassCapsule> CAPSULES = new WeakHashMap<>();
 
-    // The bar and the miniplayer are behind the settings while a setting changes.
+    /**
+     * The views the glass of the top bar is or was drawn in.
+     */
+    private static final Map<View, Surface> TOP_BARS = new WeakHashMap<>();
+    /**
+     * The blur of the top bar, which has small text over the texts of the feed.
+     */
+    private static final float TOP_BAR_BLUR_DP = 5;
+    private static final Params TOP_BAR_PARAMS = new Params();
+    private static final RectF TOP_BAR_SHAPE = new RectF();
+    private static final Rect TOP_BAR_AREA = new Rect();
+
+    // The bars and the miniplayer are behind the settings while a setting changes.
     private static final SettingsChangeListener SETTINGS_LISTENER =
             new SettingsChangeListener(LiquidGlassNavBar::invalidateActive);
 
@@ -70,6 +89,36 @@ public final class LiquidGlassNavBar {
         return draw(drawable, host, canvas, capsule, Kind.SNACKBAR);
     }
 
+    /**
+     * Draws the glass of the top bar, from the top of the screen to its bottom edge, where the feed is bent.
+     *
+     * @param view       The view the glass is drawn in, over its full width.
+     * @param bottom     The bottom edge of the glass.
+     * @param feedBounds The part of the view that the feed is drawn in, which goes on below the glass.
+     * @return If the glass was drawn. If not, the glass is drawn as usual.
+     */
+    public static boolean drawTopBar(View view, Canvas canvas, int bottom, Rect feedBounds, Backdrop feed) {
+        final float density = view.getResources().getDisplayMetrics().density;
+        TOP_BAR_PARAMS.setLook(Style.BAR, bottom, density);
+        TOP_BAR_PARAMS.setRadius(0);
+        TOP_BAR_PARAMS.frostPx = TOP_BAR_BLUR_DP * density;
+        TOP_BAR_PARAMS.isDark = Utils.isDarkModeEnabled();
+        TOP_BAR_PARAMS.tintColor = ThemeUtils.getAppBackgroundColor();
+        final float readabilityTint = LiquidGlassSettings.getReadabilityTint();
+        TOP_BAR_PARAMS.contrastTint = LiquidGlassCapsule.CONTRAST_TINT * readabilityTint;
+        TOP_BAR_PARAMS.tintAlpha = LiquidGlassEngine.clamp(LiquidGlassSettings.getTint(),
+                LiquidGlassCapsule.MIN_TINT_ALPHA * readabilityTint, LiquidGlassCapsule.MAX_TINT_ALPHA);
+
+        // Only the bottom edge is bent and lit. The other edges and the highlight at the top are outside the screen.
+        final float band = TOP_BAR_PARAMS.bandPx;
+        TOP_BAR_SHAPE.set(feedBounds.left - band, -bottom, feedBounds.right + band, bottom);
+        TOP_BAR_PARAMS.getArea(TOP_BAR_SHAPE, density, TOP_BAR_AREA);
+        if (!TOP_BAR_AREA.intersect(feedBounds)) return false;
+
+        return TOP_BARS.computeIfAbsent(view, key -> new Surface())
+                .render(canvas, TOP_BAR_SHAPE, TOP_BAR_AREA, density, TOP_BAR_PARAMS, feed);
+    }
+
     private static boolean draw(GlassCapsuleDrawable drawable, GlassCapsuleDrawable.Host host, Canvas canvas,
                                 RectF capsule, Kind kind) {
         if (!kind.isActive()) return false;
@@ -94,6 +143,9 @@ public final class LiquidGlassNavBar {
 
     private static void invalidateActive() {
         for (View view : CAPSULES.keySet()) {
+            view.invalidate();
+        }
+        for (View view : TOP_BARS.keySet()) {
             view.invalidate();
         }
     }

@@ -60,6 +60,14 @@ public final class LiquidGlassSettings {
     }
 
     /**
+     * @return If the top bar is liquid glass, which takes the place of its other glass. There is no simpler liquid
+     * glass for it, so before Android 13 it keeps the other glass.
+     */
+    public static boolean isTopBarActive() {
+        return LiquidGlassEngine.SUPPORTED && isActive(Settings.LIQUID_GLASS_TOP_BAR);
+    }
+
+    /**
      * @return If the detached search button is shown.
      */
     public static boolean isDetachedSearchActive() {
