@@ -942,10 +942,19 @@ This cannot be turned off in the app. Only clearing the app data undoes it."</st
 
     <!-- misc.settings.settingsPatch -->
     <string name="morphe_screen_sidebar_title">Sidebar</string>
+    <string name="morphe_navigation_sidebar_screen_summary">Morphe settings, Custom Feeds and hidden shelves</string>
     <string name="morphe_screen_filters_title">Filters</string>
     <string name="morphe_about_summary">Patch version and official links</string>
     <string name="morphe_ads_and_filters_screen_title">Ads and filters</string>
-    <string name="morphe_ads_screen_summary">Ads, content filters, viewed posts and keyword filters</string>
+    <string name="morphe_ads_screen_summary">Ads, content filters, viewed posts and mature content</string>
+    <string name="morphe_ads_section_mature_title">Mature content</string>
+    <string name="morphe_appearance_screen_title">Appearance</string>
+    <string name="morphe_appearance_section_fonts_title">Fonts and text</string>
+    <string name="morphe_appearance_section_icons_title">Icons and avatars</string>
+    <string name="morphe_appearance_section_post_cards_title">Feed and post cards</string>
+    <string name="morphe_appearance_post_cards_screen_summary">Card style, rounded cards, media size and tablet grid</string>
+    <string name="morphe_appearance_section_theme_title">Theme</string>
+    <string name="morphe_appearance_theme_screen_summary">Themes, preview and colors</string>
     <string name="morphe_app_downgrade_dialog_message">"This Reddit installation was downgraded from &lt;b>%1$s&lt;/b> to &lt;b>%2$s&lt;/b>
 &lt;br/>&lt;br/>
 App data from a newer version does not work with an older versions and the app may not work correctly.
@@ -959,25 +968,21 @@ To use an older version, you must &lt;b>uninstall&lt;/b> Reddit and then install
     <string name="morphe_comments_section_display_title">Display</string>
     <string name="morphe_comments_section_replying_title">Replying</string>
     <string name="morphe_feed_screen_title">Feed</string>
-    <string name="morphe_feed_screen_summary">Home tabs, refresh, layout, post cards, shelves and search</string>
-    <string name="morphe_feed_section_layout_title">Layout</string>
-    <string name="morphe_feed_section_post_card_style_title">Post card style</string>
-    <string name="morphe_feed_section_post_card_title">Post card</string>
+    <string name="morphe_feed_screen_summary">Home tabs, refresh, scrolling, shelves and search</string>
     <string name="morphe_feed_section_refresh_title">Refresh and scrolling</string>
     <string name="morphe_feed_section_search_title">Search</string>
     <string name="morphe_feed_section_shelves_title">Shelves and highlights</string>
     <string name="morphe_feed_section_tabs_title">Home tabs</string>
-    <string name="morphe_general_screen_summary">Theme, fonts, app icon, screen and popups</string>
-    <string name="morphe_general_title">General</string>
+    <string name="morphe_general_screen_summary">Theme, post cards, fonts, app icon, screen and popups</string>
     <string name="morphe_general_section_screen_title">Screen</string>
     <string name="morphe_general_section_popups_banners_title">Popups and banners</string>
-    <string name="morphe_general_section_theme_fonts_title">Theme and fonts</string>
     <string name="morphe_google_signin_not_available_toast">Google login not available. Use email to login</string>
     <string name="morphe_layout_media_viewer_title">Media viewer</string>
     <string name="morphe_media_screen_title">Media</string>
     <string name="morphe_media_screen_summary">Media viewer, video and downloads</string>
     <string name="morphe_media_section_downloads_title">Downloads</string>
     <string name="morphe_media_section_video_title">Video</string>
+    <string name="morphe_media_video_screen_summary">Speed, quality, picture-in-picture and captions</string>
     <string name="morphe_misc_screen_summary">Settings, inbox, chat, links, sharing, privacy and debugging</string>
     <string name="morphe_misc_section_inbox_chat_title">Inbox and chat</string>
     <string name="morphe_misc_section_links_title">Links</string>
@@ -990,10 +995,13 @@ To use an older version, you must &lt;b>uninstall&lt;/b> Reddit and then install
     <string name="morphe_navigation_bar_style_screen_title">Bar style</string>
     <string name="morphe_navigation_section_top_bar_title">Top bar</string>
     <string name="morphe_posts_screen_title">Posts</string>
-    <string name="morphe_posts_screen_summary">Buttons, gestures, controls and reading</string>
+    <string name="morphe_posts_screen_summary">Buttons, post details, gestures and reading</string>
     <string name="morphe_posts_section_buttons_title">Buttons</string>
+    <string name="morphe_posts_buttons_screen_summary">Hide, replace and move the buttons of posts</string>
+    <string name="morphe_posts_section_details_title">Post details</string>
+    <string name="morphe_posts_details_screen_summary">Usernames, avatars, flairs, view count and post text</string>
     <string name="morphe_posts_section_gestures_title">Gestures and controls</string>
-    <string name="morphe_posts_section_reading_title">Reading</string>
+    <string name="morphe_posts_section_reading_title">Opening and reading</string>
     <string name="reddit_privacy_policy">Reddit privacy policy</string>
 
     <!-- misc.sharecontent.sharePostContentPatch -->

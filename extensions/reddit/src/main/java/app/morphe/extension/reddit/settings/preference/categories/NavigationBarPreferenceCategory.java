@@ -91,7 +91,8 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
         addSection(context, "morphe_navigation_bar_category_behavior",
                 group -> addBehaviorPreferences(context, group));
         addSection(context, "morphe_navigation_section_top_bar_title", this::addTopBarPreferences);
-        addSection(context, "morphe_screen_sidebar_title",
+        addSubPage(context, "morphe_navigation_sidebar_screen",
+                "morphe_screen_sidebar_title", "morphe_navigation_sidebar_screen_summary",
                 group -> addSidebarPreferences(context, group));
     }
 
