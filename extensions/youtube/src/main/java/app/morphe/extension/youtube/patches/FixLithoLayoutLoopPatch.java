@@ -7,8 +7,12 @@
 
 package app.morphe.extension.youtube.patches;
 
+import android.annotation.SuppressLint;
 import android.os.SystemClock;
 import android.support.v7.widget.RecyclerView;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.WindowManager;
 
 import androidx.annotation.Nullable;
 
@@ -31,6 +35,14 @@ public final class FixLithoLayoutLoopPatch {
         @Nullable
         RecyclerView patch_getView();
         void patch_releaseItems();
+    }
+
+    /**
+     * Light that is shown over a pressed button.
+     */
+    public interface PressLight {
+        // Method is added during patching.
+        void patch_turnOff(View view);
     }
 
     /**
@@ -145,5 +157,30 @@ public final class FixLithoLayoutLoopPatch {
         if (duration >= SLOW_LAYOUT_WAIT_MILLISECONDS) {
             Logger.printDebug(() -> "Main thread was frozen by a layout of another thread for: " + duration + "ms");
         }
+    }
+
+    /**
+     * Injection point.
+     * The app turns off the light when the window of the activity gets the touch of the lifted finger.
+     * The window of a dialog gets its own touches, so there the light is turned off right after it's turned on.
+     * The app still shows it for a minimum time and fades it out, the same as after a tap.
+     *
+     * @param listener Listener of the app that turns on the light.
+     */
+    @SuppressLint("ClickableViewAccessibility")
+    public static View.OnTouchListener getPressLightListener(View.OnTouchListener listener, PressLight light) {
+        return (view, event) -> {
+            final boolean handled = listener.onTouch(view, event);
+
+            final int action = event.getActionMasked();
+            if ((action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_POINTER_DOWN)
+                    && view.getRootView().getLayoutParams() instanceof WindowManager.LayoutParams window
+                    && window.type != WindowManager.LayoutParams.TYPE_BASE_APPLICATION) {
+                Logger.printDebug(() -> "Turning off the press light of a dialog");
+                light.patch_turnOff(view);
+            }
+
+            return handled;
+        };
     }
 }

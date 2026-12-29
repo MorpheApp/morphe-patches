@@ -7,12 +7,15 @@
 
 package app.morphe.patches.youtube.misc.fix.litholayout
 
+import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.misc.litho.context.EXTENSION_CONTEXT_INTERFACE
 import app.morphe.patches.shared.misc.litho.context.conversionContextPatch
@@ -21,19 +24,25 @@ import app.morphe.patches.youtube.misc.playservice.is_20_51_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_15_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_23_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_28_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_34_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.util.findInstructionIndicesReversedOrThrow
+import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import app.morphe.util.insertLiteralOverride
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction21t
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/youtube/patches/FixLithoLayoutLoopPatch;"
 
 private const val EXTENSION_LIST_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/FixLithoLayoutLoopPatch$LithoList;"
+private const val EXTENSION_PRESS_LIGHT_INTERFACE =
+    $$"Lapp/morphe/extension/youtube/patches/FixLithoLayoutLoopPatch$PressLight;"
 
 /**
  * Some A/B tests of the Litho configuration make the layouts run on the wrong thread, move between threads,
@@ -225,6 +234,51 @@ val fixLithoLayoutLoopPatch = patch(
                     it.instructionMatches.first().index,
                     "invoke-static { }, $EXTENSION_CLASS->onLayoutWaitStarted()V"
                 )
+            }
+        }
+
+        // The light over a pressed button is turned off when the finger is lifted, which the app detects with
+        // the window of the activity. A dialog, such as the playback speed menu, has its own window, so there
+        // the light is never turned off and the button stays white.
+        if (is_21_34_or_greater) {
+            PressLightMountFingerprint.let {
+                it.method.apply {
+                    val listenerIndex = it.instructionMatches.last().index
+                    val listenerRegister = getInstruction<FiveRegisterInstruction>(listenerIndex).registerD
+                    val lightRegister = getInstruction<FiveRegisterInstruction>(
+                        it.instructionMatches.first().index
+                    ).registerD
+                    val lightType = getInstruction<ReferenceInstruction>(
+                        indexOfFirstInstructionReversedOrThrow(listenerIndex) {
+                            opcode == Opcode.IGET_OBJECT &&
+                                    (this as TwoRegisterInstruction).registerA == lightRegister
+                        }
+                    ).getReference<FieldReference>()!!.type
+
+                    // Turns off the light after it was shown for a minimum time.
+                    val turnOffMethod = Fingerprint(
+                        definingClass = lightType,
+                        returnType = "V",
+                        parameters = listOf("Landroid/view/View;")
+                    ).method
+
+                    mutableClassDefBy(lightType).addPatchInterface(
+                        EXTENSION_PRESS_LIGHT_INTERFACE,
+                        "patch_turnOff",
+                        """
+                            invoke-virtual { p0, p1 }, $turnOffMethod
+                            return-void
+                        """
+                    )
+
+                    addInstructions(
+                        listenerIndex,
+                        """
+                            invoke-static { v$listenerRegister, v$lightRegister }, $EXTENSION_CLASS->getPressLightListener(${$$"Landroid/view/View$OnTouchListener;"}$EXTENSION_PRESS_LIGHT_INTERFACE)${$$"Landroid/view/View$OnTouchListener;"}
+                            move-result-object v$listenerRegister
+                        """
+                    )
+                }
             }
         }
     }

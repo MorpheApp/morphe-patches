@@ -224,3 +224,35 @@ internal object LithoConfigurationFeatureFlagsFingerprint : Fingerprint(
         literal(INTERRUPTIBLE_LAYOUTS_FLAG)
     )
 )
+
+/**
+ * Component of the light that is shown over a pressed button, such as the buttons of the playback speed menu.
+ * YouTube 21.34+ on Android 13+, for the users of an A/B test.
+ */
+private object PressLightComponentFingerprint : Fingerprint(
+    name = "<init>",
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        string("Neon")
+    )
+)
+
+/**
+ * Called when the view of the light is mounted. Sets the touch listener that turns on the light.
+ */
+internal object PressLightMountFingerprint : Fingerprint(
+    classFingerprint = PressLightComponentFingerprint,
+    returnType = "V",
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_DIRECT,
+            name = "<init>",
+            parameters = listOf("Ljava/lang/Object;", "I")
+        ),
+        methodCall(
+            smali = $$"Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V",
+            location = MatchAfterImmediately()
+        )
+    )
+)
