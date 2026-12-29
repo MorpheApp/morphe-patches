@@ -56,6 +56,7 @@ import app.morphe.extension.youtube.patches.components.ShortsFilter;
 import app.morphe.extension.youtube.patches.shortslikephoto.ShortsCustomLikePatch;
 import app.morphe.extension.youtube.patches.utils.requests.VideoDetailsRequest;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.videoplayer.PlayerOverlayButton;
 import app.morphe.extension.youtube.videoplayer.ShortsDownloadButton;
 
 /**
@@ -664,7 +665,8 @@ public final class ShortsActionButtonsPatch {
             if (drawable != null) {
                 drawable = drawable.mutate();
                 drawable.setTint(Color.WHITE);
-                icon.setImageDrawable(drawable);
+                // Without a shadow the white icon is not visible on a white video.
+                icon.setImageDrawable(PlayerOverlayButton.addIconShadow(drawable));
             }
             icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
             return icon;
