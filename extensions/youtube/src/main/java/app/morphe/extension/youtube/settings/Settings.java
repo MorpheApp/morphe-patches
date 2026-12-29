@@ -164,6 +164,7 @@ import app.morphe.extension.youtube.videoplayer.PlayAllButton.PlaylistIDPrefix;
 import app.morphe.extension.youtube.videoplayer.PlayerIcons;
 import app.morphe.extension.youtube.yandex.YandexServer;
 import app.morphe.extension.youtube.yandex.YandexSettingsImport;
+import app.morphe.extension.youtube.yandex.YandexTranslationJob;
 import app.morphe.extension.youtube.yandex.YandexVoice;
 
 @SuppressWarnings("unused")
@@ -1349,6 +1350,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting VOT_USE_NATIVE_TTS = new BooleanSetting("morphe_vot_use_native_tts", FALSE, parent(VOT_ENABLED));
     public static final EnumSetting<YandexVoice> VOT_YANDEX_VOICE = new EnumSetting<>("morphe_vot_yandex_voice", YandexVoice.OFF, parent(VOT_ENABLED));
     public static final BooleanSetting VOT_YANDEX_FALLBACK = new BooleanSetting("morphe_vot_yandex_fallback", TRUE, parentsAll(parent(VOT_ENABLED), parentNot(VOT_YANDEX_VOICE, YandexVoice.OFF)));
+    public static final StringSetting VOT_YANDEX_SOURCE_LANGUAGE = new StringSetting("morphe_vot_yandex_source_language", YandexTranslationJob.LANGUAGE_AUTO, parentsAll(parent(VOT_ENABLED), parentNot(VOT_YANDEX_VOICE, YandexVoice.OFF)));
     public static final EnumSetting<YandexServer> VOT_YANDEX_SERVER = new EnumSetting<>("morphe_vot_yandex_server", YandexServer.DIRECT, false, "morphe_vot_yandex_server_user_dialog_message", parent(VOT_ENABLED));
     public static final StringSetting VOT_YANDEX_CUSTOM_SERVER = new StringSetting("morphe_vot_yandex_custom_server", "", parentsAll(parent(VOT_ENABLED), VOT_YANDEX_SERVER.availability(YandexServer.CUSTOM)));
     public static final StringSetting VOT_YANDEX_TOKEN = new StringSetting("morphe_vot_yandex_token", "", false, ImportExport.INCLUDE_SENSITIVE);

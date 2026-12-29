@@ -54,7 +54,7 @@ public final class YandexTranslationJob {
     private static final long TRACK_URL_LIFETIME_NANOS = TimeUnit.MINUTES.toNanos(110);
     private static final int MAX_REMEMBERED_TRANSLATIONS = 50;
 
-    private static final String LANGUAGE_AUTO = "auto";
+    public static final String LANGUAGE_AUTO = "auto";
     /**
      * Yandex has to recognize any other language.
      */
@@ -93,6 +93,11 @@ public final class YandexTranslationJob {
          * @param total Size of the step, or 0 if it is not known.
          */
         void onStep(Step step, long done, long total);
+
+        /**
+         * The video does not have the selected source language, so the recognized one is used instead.
+         */
+        void onSourceLanguageMissing(String language);
 
         /**
          * A request failed, and is sent again after some seconds.
@@ -141,6 +146,7 @@ public final class YandexTranslationJob {
             Utils.createSizeRestrictedMap(MAX_REMEMBERED_TRANSLATIONS));
 
     private final Video video;
+    private final String selectedSourceLanguage;
     private final String targetLanguage;
     private final YandexVoice voice;
     private final Listener listener;
@@ -152,9 +158,14 @@ public final class YandexTranslationJob {
     @Nullable
     private File sourceAudio;
 
+    /**
+     * @param selectedSourceLanguage Language of the speech to translate, or {@link #LANGUAGE_AUTO}.
+     */
     public YandexTranslationJob(String videoId, long videoDurationMs, String videoTitle,
-                                String targetLanguage, YandexVoice voice, Listener listener) {
+                                String selectedSourceLanguage, String targetLanguage,
+                                YandexVoice voice, Listener listener) {
         this.video = new Video(videoId, videoDurationMs, videoTitle);
+        this.selectedSourceLanguage = selectedSourceLanguage;
         this.targetLanguage = targetLanguage;
         this.voice = voice;
         this.listener = listener;
@@ -225,11 +236,14 @@ public final class YandexTranslationJob {
             if (video.durationMs() > MAX_VIDEO_MILLISECONDS) {
                 throw new FailedException(Failure.TOO_LONG, "Video is too long");
             }
-            String spokenLanguage = findSpokenLanguage();
-            if (spokenLanguage.equals(targetLanguage)) {
+            String videoLanguage = findSourceLanguage();
+            if (videoLanguage.equals(targetLanguage)) {
                 throw new FailedException(Failure.SAME_LANGUAGE, "Video already is in: " + targetLanguage);
             }
-            String sourceLanguage = SOURCE_LANGUAGES.contains(spokenLanguage) ? spokenLanguage : LANGUAGE_AUTO;
+            String sourceLanguage = SOURCE_LANGUAGES.contains(videoLanguage) ? videoLanguage : LANGUAGE_AUTO;
+            if (!selectedSourceLanguage.equals(LANGUAGE_AUTO) && !selectedSourceLanguage.equals(videoLanguage)) {
+                report(() -> listener.onSourceLanguageMissing(selectedSourceLanguage));
+            }
 
             if (voice == YandexVoice.LIVE) {
                 try {
@@ -263,27 +277,38 @@ public final class YandexTranslationJob {
         }
     }
 
-    /**
-     * YouTube recognizes the language of the speech for the auto-generated captions.
-     */
-    private String findSpokenLanguage() throws CanceledException {
-        String language = LANGUAGE_AUTO;
+    private String findSourceLanguage() throws CanceledException {
+        List<CaptionTrackRequest.Track> tracks = List.of();
         try {
-            language = spokenLanguage(CaptionTrackRequest.fetchCaptions(video.id()).tracks());
+            tracks = CaptionTrackRequest.fetchCaptions(video.id()).tracks();
         } catch (Exception ex) {
             Logger.printDebug(() -> "Captions are not available, the language is not known", ex);
         }
         checkCanceled();
-        return language;
+        return sourceLanguage(selectedSourceLanguage, tracks);
     }
 
+    /**
+     * The server translates from any language it is told, even if nobody speaks it in the video,
+     * so a selected language is only used if the video has captions in it.
+     */
+    static String sourceLanguage(String selected, List<CaptionTrackRequest.Track> tracks) {
+        // YouTube recognizes one language of a video, others can only have uploaded captions.
+        return tracks.stream().anyMatch(track -> track.language().equals(selected))
+                ? selected
+                : spokenLanguage(tracks);
+    }
+
+    /**
+     * YouTube recognizes the language of the speech for the auto-generated captions.
+     */
     static String spokenLanguage(List<CaptionTrackRequest.Track> tracks) {
         String spoken = null;
         for (CaptionTrackRequest.Track track : tracks) {
             if (!track.automatic()) {
                 continue;
             }
-            String language = track.languageCode().split("-")[0];
+            String language = track.language();
             if (spoken != null && !spoken.equals(language)) {
                 // Each automatic dub has its own captions.
                 return LANGUAGE_AUTO;
@@ -294,7 +319,7 @@ public final class YandexTranslationJob {
     }
 
     private void translate(String sourceLanguage, YandexVoice voice) throws IOException, FailedException {
-        String key = translationKey(voice);
+        String key = translationKey(sourceLanguage, voice);
         final boolean live = voice == YandexVoice.LIVE;
         String token = live ? YandexAccount.getToken() : null;
         if (live && token == null) {
@@ -375,7 +400,8 @@ public final class YandexTranslationJob {
     private void prepare(String sourceLanguage, YandexVoice voice, String key) throws IOException, FailedException {
         Availability availability = YandexTranslationClient.getAvailability(
                 video, sourceLanguage, targetLanguage, voice == YandexVoice.LIVE);
-        Logger.printDebug(() -> "Yandex " + voice + " translation of " + video.id() + ": " + availability);
+        Logger.printDebug(() -> "Yandex " + voice + " translation of " + video.id()
+                + " from " + sourceLanguage + ": " + availability);
         checkCanceled();
         if (availability == Availability.FAILED) {
             throw new FailedException(Failure.TRANSLATION, "The server failed to translate the video before");
@@ -398,7 +424,8 @@ public final class YandexTranslationJob {
     private void openTrack(Translation translation, boolean complete, YandexVoice voice) throws IOException {
         openTrack(translation.audioUrl(), complete, voice);
         if (complete) {
-            finishedTracks.put(translationKey(voice), new FinishedTrack(translation.audioUrl(), System.nanoTime()));
+            finishedTracks.put(translationKey(selectedSourceLanguage, voice),
+                    new FinishedTrack(translation.audioUrl(), System.nanoTime()));
         }
     }
 
@@ -411,12 +438,12 @@ public final class YandexTranslationJob {
         report(() -> listener.onTrack(track, voice));
     }
 
-    private String translationKey(YandexVoice voice) {
-        return video.id() + " " + targetLanguage + " " + voice;
+    private String translationKey(String sourceLanguage, YandexVoice voice) {
+        return video.id() + " " + sourceLanguage + " " + targetLanguage + " " + voice;
     }
 
     private boolean openFinishedTrack() {
-        String key = translationKey(voice);
+        String key = translationKey(selectedSourceLanguage, voice);
         FinishedTrack finished = finishedTracks.get(key);
         if (finished == null) {
             return false;

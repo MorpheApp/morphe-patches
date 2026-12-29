@@ -9,6 +9,7 @@ package app.morphe.patches.youtube.video.voiceovertranslation
 
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
+import app.morphe.patches.shared.misc.settings.preference.EXPLAINED_LIST_PREFERENCE
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
@@ -88,6 +89,7 @@ val voiceOverTranslationPatch = patch(
                         titleKey = "morphe_vot_yandex_voice_regular",
                         sorting = PreferenceScreenPreference.Sorting.UNSORTED,
                         preferences = setOf(
+                            ListPreference("morphe_vot_yandex_source_language", tag = EXPLAINED_LIST_PREFERENCE),
                             SwitchPreference("morphe_vot_yandex_fallback", summary = true),
                             ListPreference("morphe_vot_yandex_server"),
                             TextPreference("morphe_vot_yandex_custom_server"),

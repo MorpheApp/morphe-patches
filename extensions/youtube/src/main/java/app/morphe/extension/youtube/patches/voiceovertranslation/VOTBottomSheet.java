@@ -44,6 +44,7 @@ import java.util.Set;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
@@ -77,29 +78,7 @@ public final class VOTBottomSheet {
     public static void show(Context context) {
         VoiceOverTranslationPatch.ensureTts();
 
-        String[] langEntries = ResourceUtils.getStringArray(ResourceUtils
-                .getIdentifierOrThrow(ResourceType.ARRAY, "morphe_vot_caption_language_entries"));
-        String[] langValues = ResourceUtils.getStringArray(ResourceUtils
-                .getIdentifierOrThrow(ResourceType.ARRAY, "morphe_vot_caption_language_entry_values"));
-
-        if (langEntries.length > 1) {
-            List<Pair<String, String>> list = new ArrayList<>();
-            for (int i = 1; i < langEntries.length; i++) {
-                list.add(new Pair<>(langEntries[i], langValues[i]));
-            }
-            list.sort((p1, p2) -> p1.first.compareToIgnoreCase(p2.first));
-            for (int i = 1; i < langEntries.length; i++) {
-                langEntries[i] = list.get(i - 1).first;
-                langValues[i] = list.get(i - 1).second;
-            }
-        }
-
         SheetBottomDialog.SlideDialog[] mainRef = {null};
-
-        LinearLayout languageRow = makeValueRow(context, str("morphe_vot_caption_language_title"));
-        ((TextView) languageRow.getTag()).setText(
-                getLangDisplayName(Settings.VOT_CAPTION_LANGUAGE.get(), langEntries, langValues));
-        languageRow.setOnClickListener(v -> showLanguagePicker(context, langEntries, langValues, mainRef[0]));
 
         LinearLayout engineRow = makeValueRow(context, str("morphe_vot_tts_voice_type"));
         engineRow.setOnClickListener(v -> showEnginePicker(context, mainRef[0]));
@@ -110,9 +89,7 @@ public final class VOTBottomSheet {
         String service = str("morphe_vot_service_" + Settings.VOT_TRANSLATION_SERVICE.get());
         final boolean yandex = YandexVoiceOver.isSelected();
         if (yandex) {
-            service = Settings.VOT_YANDEX_FALLBACK.get()
-                    ? str("morphe_vot_yandex_and_fallback", service)
-                    : str("morphe_vot_yandex_voice_regular");
+            service = str("morphe_vot_yandex_and_fallback", service);
         }
         ((TextView) translationRow.getTag()).setText(service);
         translationRow.setOnClickListener(v -> showTranslationServicePicker(context, mainRef[0]));
@@ -123,9 +100,17 @@ public final class VOTBottomSheet {
             content.addView(createYandexStatus(context));
             content.addView(SheetBottomDialog.createDivider(context));
         }
-        content.addView(languageRow);
-        content.addView(translationRow);
+        if (yandex) {
+            content.addView(createLanguageRow(context, "morphe_vot_source_language",
+                    Settings.VOT_YANDEX_SOURCE_LANGUAGE, mainRef));
+        }
+        content.addView(createLanguageRow(context, "morphe_translation_language_title",
+                Settings.VOT_CAPTION_LANGUAGE, mainRef));
         content.addView(engineRow);
+        // Without a fallback voice Yandex is the only provider.
+        if (!yandex || Settings.VOT_YANDEX_FALLBACK.get()) {
+            content.addView(translationRow);
+        }
         content.addView(SheetBottomDialog.createDivider(context));
         content.addView(SheetBottomDialog.createSliderRow(context,
                 str("morphe_vot_original_audio_volume_title"),
@@ -154,6 +139,35 @@ public final class VOTBottomSheet {
         mainRef[0] = dialog;
         PipDismissHelper.dismissOnPip(dialog);
         dialog.show();
+    }
+
+    /**
+     * @param setting Has the entries of its preference. The first entry is the default.
+     */
+    private static View createLanguageRow(Context context, String titleKey, StringSetting setting,
+                                          SheetBottomDialog.SlideDialog[] mainRef) {
+        String[] langEntries = ResourceUtils.getStringArray(ResourceUtils
+                .getIdentifierOrThrow(ResourceType.ARRAY, setting.key + "_entries"));
+        String[] langValues = ResourceUtils.getStringArray(ResourceUtils
+                .getIdentifierOrThrow(ResourceType.ARRAY, setting.key + "_entry_values"));
+
+        if (langEntries.length > 1) {
+            List<Pair<String, String>> list = new ArrayList<>();
+            for (int i = 1; i < langEntries.length; i++) {
+                list.add(new Pair<>(langEntries[i], langValues[i]));
+            }
+            list.sort((p1, p2) -> p1.first.compareToIgnoreCase(p2.first));
+            for (int i = 1; i < langEntries.length; i++) {
+                langEntries[i] = list.get(i - 1).first;
+                langValues[i] = list.get(i - 1).second;
+            }
+        }
+
+        LinearLayout row = makeValueRow(context, str(titleKey));
+        ((TextView) row.getTag()).setText(getLangDisplayName(setting.get(), langEntries, langValues));
+        row.setOnClickListener(v -> showLanguagePicker(
+                context, titleKey, setting, langEntries, langValues, mainRef[0]));
+        return row;
     }
 
     private static View createYandexStatus(Context context) {
@@ -534,10 +548,10 @@ public final class VOTBottomSheet {
         listLayout.addView(row);
     }
 
-    private static void showLanguagePicker(Context context, String[] langEntries, String[] langValues,
+    private static void showLanguagePicker(Context context, String titleKey, StringSetting setting,
+                                           String[] langEntries, String[] langValues,
                                            SheetBottomDialog.SlideDialog mainDialog) {
-        LinearLayout pickerRoot = SheetBottomDialog.createMainLayout(
-                context, str("morphe_vot_caption_language_title"));
+        LinearLayout pickerRoot = SheetBottomDialog.createMainLayout(context, str(titleKey));
 
         ListView listView = new ListView(context);
         listView.setDivider(null);
@@ -545,14 +559,14 @@ public final class VOTBottomSheet {
         CustomDialogListPreference.ListPreferenceArrayAdapter adapter =
                 new CustomDialogListPreference.ListPreferenceArrayAdapter(
                         context,
-                        langEntries, langValues, Settings.VOT_CAPTION_LANGUAGE.get());
+                        langEntries, langValues, setting.get());
         listView.setAdapter(adapter);
 
         SheetBottomDialog.SlideDialog pickerDialog =
                 SheetBottomDialog.createSlideDialog(context, pickerRoot);
 
         listView.setOnItemClickListener((parent, view, position, id) -> {
-            Settings.VOT_CAPTION_LANGUAGE.save(langValues[position]);
+            setting.save(langValues[position]);
             VoiceOverTranslationPatch.reloadTranscript();
             pickerDialog.cancel();
         });

@@ -13,11 +13,13 @@ import android.os.SystemClock;
 
 import androidx.annotation.Nullable;
 
+import java.util.Locale;
 import java.util.function.Consumer;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.OfflineVideoExporter;
+import app.morphe.extension.shared.settings.BaseSettings;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.VideoState;
@@ -81,6 +83,7 @@ final class YandexVoiceOver {
     private static long openTime;
     @Nullable
     private static YandexTranslationJob job;
+    private static String sourceLanguage = YandexTranslationJob.LANGUAGE_AUTO;
 
     @Nullable
     private static TrackPlayer currentPlayer;
@@ -193,10 +196,14 @@ final class YandexVoiceOver {
     }
 
     /**
-     * @return If a translation of the video was kept by {@link #suspend()}.
+     * @return If a translation of the video was kept by {@link #suspend()}, and is of the selected source language.
      */
     static boolean resume(String currentVideoId) {
         if (!suspended || !videoId.equals(currentVideoId)) {
+            return false;
+        }
+        if (!sourceLanguage.equals(Settings.VOT_YANDEX_SOURCE_LANGUAGE.get())) {
+            close();
             return false;
         }
         suspended = false;
@@ -291,8 +298,9 @@ final class YandexVoiceOver {
         setStep(Step.CHECKING, 0, 0);
         setPhase(Phase.WORKING);
 
+        sourceLanguage = Settings.VOT_YANDEX_SOURCE_LANGUAGE.get();
         job = new YandexTranslationJob(videoId, VideoInformation.getVideoLength(), VideoInformation.getVideoTitle(),
-                VoiceCatalog.getIso639(VoiceOverTranslationPatch.resolveTargetLang()), resolveVoice(),
+                sourceLanguage, VoiceCatalog.getIso639(VoiceOverTranslationPatch.resolveTargetLang()), resolveVoice(),
                 new YandexTranslationJob.Listener() {
                     @Override
                     public void onStep(Step newStep, long done, long total) {
@@ -300,6 +308,13 @@ final class YandexVoiceOver {
                             startFallback();
                         }
                         setStep(newStep, done, total);
+                    }
+
+                    @Override
+                    public void onSourceLanguageMissing(String language) {
+                        Utils.showSnackbarLong(str("morphe_vot_yandex_source_language_missing",
+                                Locale.forLanguageTag(language).getDisplayLanguage(
+                                        BaseSettings.MORPHE_LANGUAGE.get().getLocale())));
                     }
 
                     @Override

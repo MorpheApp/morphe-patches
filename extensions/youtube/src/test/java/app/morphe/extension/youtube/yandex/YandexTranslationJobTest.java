@@ -37,6 +37,23 @@ public class YandexTranslationJobTest {
     }
 
     @Test
+    public void selectedSourceLanguageIsUsedIfTheVideoHasCaptionsInIt() {
+        List<Track> mixed = List.of(track("ru", true), track("en-US", false));
+        assertEquals("en", YandexTranslationJob.sourceLanguage("en", mixed));
+        assertEquals("ru", YandexTranslationJob.sourceLanguage("ru", mixed));
+        assertEquals("en", YandexTranslationJob.sourceLanguage("en", List.of(track("en", true), track("ru", true))));
+    }
+
+    @Test
+    public void spokenLanguageReplacesMissingSourceLanguage() {
+        assertEquals("ko", YandexTranslationJob.sourceLanguage("en", List.of(track("ko", true))));
+        assertEquals("auto", YandexTranslationJob.sourceLanguage("en", List.of(track("ko", false))));
+        assertEquals("auto", YandexTranslationJob.sourceLanguage("en", List.of()));
+        assertEquals("auto", YandexTranslationJob.sourceLanguage("auto", List.of()));
+        assertEquals("ko", YandexTranslationJob.sourceLanguage("auto", List.of(track("en", false), track("ko", true))));
+    }
+
+    @Test
     public void pollsBeforeTheEstimateEnds() {
         assertEquals(15, YandexTranslationJob.pollSeconds(0));
         assertEquals(5, YandexTranslationJob.pollSeconds(2));

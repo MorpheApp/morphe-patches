@@ -60,6 +60,14 @@ public final class CaptionTrackRequest {
         public Track(String url, String languageCode, boolean automatic) {
             this(url, languageCode, automatic, false);
         }
+
+        /**
+         * @return Language code without the region or script.
+         */
+        public String language() {
+            return languageCode.split("-")[0];
+        }
+
         /**
          * @return If the track is an AI enhanced variant of an auto-generated track.
          */
