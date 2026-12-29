@@ -10,6 +10,7 @@ package app.morphe.patches.youtube.misc.fix.videoactionbar
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.fieldAccess
+import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patches.youtube.shared.CLIENT_INFO_CLASS
 import com.android.tools.smali.dexlib2.Opcode
@@ -110,5 +111,27 @@ internal object RenderNextTextLineCountFingerprint : Fingerprint(
     filters = listOf(
         methodCall(smali = "Landroid/text/Layout;->getLineForVertical(I)I"),
         methodCall(smali = "Ljava/lang/Math;->min(II)I")
+    )
+)
+
+/**
+ * Shows a comment at the start of the fullscreen quick actions, in portrait fullscreen, 21.49+.
+ */
+internal object PortraitFullscreenPivotFeatureFlagFingerprint : Fingerprint(
+    returnType = "Z",
+    parameters = listOf(),
+    filters = listOf(
+        literal(45901975L)
+    )
+)
+
+/**
+ * [PortraitFullscreenPivotFeatureFlagFingerprint] in landscape fullscreen, 21.49+.
+ */
+internal object LandscapeFullscreenPivotFeatureFlagFingerprint : Fingerprint(
+    returnType = "Z",
+    parameters = listOf(),
+    filters = listOf(
+        literal(45901976L)
     )
 )
