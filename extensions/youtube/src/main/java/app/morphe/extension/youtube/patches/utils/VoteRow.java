@@ -47,10 +47,12 @@ public final class VoteRow {
      * @param image       Image shown at the start of the row, or null for none.
      * @param details     Shown under the text.
      * @param canDownvote If the row has a downvote button, which only submissions of users have.
+     * @param upvoted     If the user already upvoted, which fills the icon.
+     * @param downvoted   If the user already downvoted, which fills the icon.
      */
     public static LinearLayout create(Context context, @Nullable View image, CharSequence text,
                                       List<? extends CharSequence> details, boolean canDownvote,
-                                      VoteAction voteAction) {
+                                      boolean upvoted, boolean downvoted, VoteAction voteAction) {
         LinearLayout row = new LinearLayout(context);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
@@ -77,9 +79,9 @@ public final class VoteRow {
             textLayout.addView(CustomDialog.createSecondaryText(context, joined, 13));
         }
 
-        addButton(row, "thumb_up", str("morphe_vote_upvote"), () -> voteAction.vote(false));
+        addButton(row, "thumb_up", str("morphe_vote_upvote"), upvoted, () -> voteAction.vote(false));
         if (canDownvote) {
-            addButton(row, "thumb_down", str("morphe_vote_downvote"), () -> voteAction.vote(true));
+            addButton(row, "thumb_down", str("morphe_vote_downvote"), downvoted, () -> voteAction.vote(true));
         }
         return row;
     }
@@ -88,15 +90,19 @@ public final class VoteRow {
      * Adds a button to the end of a row.
      *
      * @param iconName Name of an icon of the app, such as "thumb_up".
+     * @param selected If the filled icon is used, which the app must have.
      */
-    public static void addButton(LinearLayout row, String iconName, String label, Runnable onClick) {
+    public static void addButton(LinearLayout row, String iconName, String label, boolean selected,
+                                 Runnable onClick) {
         Context context = row.getContext();
         ImageView button = new ImageView(context);
-        button.setImageResource(getIcon(iconName));
+        button.setImageResource(getIcon(iconName, selected));
         Drawable drawable = button.getDrawable();
         if (drawable != null) {
             drawable.mutate().setTint(ThemeUtils.getDialogTextColor());
         }
+        // Screen readers announce the state, which is otherwise only visible in the icon.
+        button.setSelected(selected);
         button.setContentDescription(label);
         button.setTooltipText(label);
         button.setScaleType(ImageView.ScaleType.CENTER);
@@ -109,16 +115,17 @@ public final class VoteRow {
     /**
      * @return The bold icon if the app uses bold icons and has it, otherwise the regular icon.
      */
-    private static int getIcon(String name) {
+    private static int getIcon(String name, boolean filled) {
+        String prefix = filled ? "yt_fill_" : "yt_outline_";
         if (Utils.appIsUsingBoldIcons()) {
             // The app has some icons only with one of the endings.
             for (String ending : new String[]{"_black_24", "_vd_theme_24"}) {
-                final int boldIcon = ResourceUtils.getDrawableIdentifier("yt_outline_experimental_" + name + ending);
+                final int boldIcon = ResourceUtils.getDrawableIdentifier(prefix + "experimental_" + name + ending);
                 if (boldIcon != 0) {
                     return boldIcon;
                 }
             }
         }
-        return ResourceUtils.getDrawableIdentifier("yt_outline_" + name + "_black_24");
+        return ResourceUtils.getDrawableIdentifier(prefix + name + "_black_24");
     }
 }

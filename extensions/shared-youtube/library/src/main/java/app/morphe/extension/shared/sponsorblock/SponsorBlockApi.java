@@ -147,7 +147,11 @@ public final class SponsorBlockApi {
         @Nullable BooleanSetting userIsVip();
         @Nullable StringSetting  privateUserId();
         /**
-         * UUIDs of the segments and chapters hidden by a downvote, see {@link DownvotedSegments}.
+         * UUIDs of the segments and chapters the user upvoted, see {@link VotedSegments}.
+         */
+        @Nullable StringSetting  upvotedSegments();
+        /**
+         * UUIDs of the segments and chapters hidden by a downvote, see {@link VotedSegments}.
          */
         @Nullable StringSetting  downvotedSegments();
         @Nullable FloatSetting   segmentMinDurationSeconds();

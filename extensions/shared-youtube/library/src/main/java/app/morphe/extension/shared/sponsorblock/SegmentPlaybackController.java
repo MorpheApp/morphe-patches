@@ -55,6 +55,7 @@ import app.morphe.extension.shared.sponsorblock.objects.CategoryBehaviour;
 import app.morphe.extension.shared.sponsorblock.objects.SegmentCategory;
 import app.morphe.extension.shared.sponsorblock.objects.SponsorChapter;
 import app.morphe.extension.shared.sponsorblock.objects.SponsorSegment;
+import app.morphe.extension.shared.sponsorblock.objects.SponsorSegment.SegmentVote;
 import app.morphe.extension.shared.sponsorblock.requests.SBRequester;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
@@ -292,7 +293,7 @@ public class SegmentPlaybackController {
     private static void setSegments(SponsorSegment[] videoSegments) {
         Arrays.sort(videoSegments);
         allSegments = videoSegments;
-        Set<String> downvoted = DownvotedSegments.load();
+        Set<String> downvoted = VotedSegments.load(SegmentVote.DOWNVOTE);
         segments = Arrays.stream(videoSegments)
                 .filter(segment -> !downvoted.contains(segment.UUID))
                 .toArray(SponsorSegment[]::new);
@@ -360,21 +361,22 @@ public class SegmentPlaybackController {
     }
 
     private static void showChapters(SponsorChapter[] videoChapters) {
-        Set<String> downvoted = DownvotedSegments.load();
+        Set<String> downvoted = VotedSegments.load(SegmentVote.DOWNVOTE);
         ui().setChapters(Arrays.stream(videoChapters)
                 .filter(chapter -> !downvoted.contains(chapter.UUID))
                 .collect(Collectors.toList()));
     }
 
     /**
-     * Hides a segment or chapter after the user downvoted it, or restores it after an upvote.
+     * Saves the vote. Hides a segment or chapter after the user downvoted it,
+     * or restores it after an upvote or if the downvote is undone.
      */
-    public static void onVoted(String uuid, boolean downvoted) {
+    public static void onVoted(String uuid, SegmentVote vote) {
         Utils.verifyOnMainThread();
-        if (!DownvotedSegments.save(uuid, downvoted)) {
+        if (!VotedSegments.save(uuid, vote)) {
             return;
         }
-        Logger.printDebug(() -> (downvoted ? "Hiding" : "Restoring") + " voted segment: " + uuid);
+        Logger.printDebug(() -> (vote == SegmentVote.DOWNVOTE ? "Hiding" : "Restoring") + " voted segment: " + uuid);
 
         if (chapters != null && Arrays.stream(chapters).anyMatch(chapter -> uuid.equals(chapter.UUID))) {
             showChapters(chapters);

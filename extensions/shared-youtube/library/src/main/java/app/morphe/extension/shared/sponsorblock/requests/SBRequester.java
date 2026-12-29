@@ -301,21 +301,27 @@ public class SBRequester {
      * @param uuid UUID of a segment or a chapter.
      */
     public static void voteOnBackgroundThread(String uuid, SegmentVote voteOption) {
+        String successMessage = str(switch (voteOption) {
+            case UPVOTE   -> "morphe_sb_vote_submitted";
+            case DOWNVOTE -> "morphe_sb_vote_downvote_submitted";
+            case UNDO     -> "morphe_sb_vote_undo_submitted";
+        });
         sendVoteOnBackgroundThread(uuid, SBRoutes.VOTE_ON_SEGMENT_QUALITY,
-                String.valueOf(voteOption.apiVoteType),
-                () -> SegmentPlaybackController.onVoted(uuid, voteOption == SegmentVote.DOWNVOTE));
+                String.valueOf(voteOption.apiVoteType), successMessage,
+                () -> SegmentPlaybackController.onVoted(uuid, voteOption));
     }
 
     public static void voteToChangeCategoryOnBackgroundThread(SponsorSegment segment, SegmentCategory categoryToVoteFor) {
         sendVoteOnBackgroundThread(segment.UUID, SBRoutes.VOTE_ON_SEGMENT_CATEGORY,
-                categoryToVoteFor.keyValue, null);
+                categoryToVoteFor.keyValue, str("morphe_sb_vote_submitted"), null);
     }
 
     /**
-     * @param onSuccess Called on the main thread if the vote succeeds.
+     * @param successMessage Shown if the vote succeeds.
+     * @param onSuccess      Called on the main thread if the vote succeeds.
      */
     private static void sendVoteOnBackgroundThread(String segmentUuid, Route route, String voteParam,
-                                                   @Nullable Runnable onSuccess) {
+                                                   String successMessage, @Nullable Runnable onSuccess) {
         Utils.runOnBackgroundThread(() -> {
             try {
                 String uuid = SponsorBlockHelpers.getOrGenerateSBPrivateUserID();
@@ -326,6 +332,7 @@ public class SBRequester {
                 switch (responseCode) {
                     case HTTP_STATUS_CODE_SUCCESS:
                         Logger.printDebug(() -> "Vote success for: " + segmentUuid);
+                        Utils.showSnackbarShort(successMessage);
                         if (onSuccess != null) {
                             Utils.runOnMainThread(onSuccess);
                         }
