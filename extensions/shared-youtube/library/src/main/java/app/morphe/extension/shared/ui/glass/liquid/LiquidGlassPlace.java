@@ -37,6 +37,7 @@ public record LiquidGlassPlace(Kind kind, int playerId, int scrimId, boolean ins
         MINIPLAYER(false, true, false),
         SNACKBAR(false, true, false),
         REFRESH_INDICATOR(false, false, true),
+        MINIPLAYER_TAB(false, false, true),
         /**
          * One card that holds a miniplayer and the navigation bar below it.
          */

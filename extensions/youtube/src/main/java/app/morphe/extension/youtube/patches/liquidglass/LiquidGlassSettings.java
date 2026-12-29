@@ -63,6 +63,9 @@ public final class LiquidGlassSettings {
     public static final LiquidGlassPlace REFRESH_INDICATOR = new LiquidGlassPlace(Kind.REFRESH_INDICATOR,
             WATCH_PLAYER, 0, true, null);
 
+    public static final LiquidGlassPlace MINIPLAYER_TAB = new LiquidGlassPlace(Kind.MINIPLAYER_TAB,
+            WATCH_PLAYER, 0, false, null);
+
     private LiquidGlassSettings() {
     }
 
