@@ -32,7 +32,7 @@ val disableAudioDuckingPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
 
     execute {
-        PreferenceScreen.PLAYER.addPreferences(
+        PreferenceScreen.AUDIO.addPreferences(
             SwitchPreference("morphe_music_disable_audio_ducking", summary = true)
         )
 

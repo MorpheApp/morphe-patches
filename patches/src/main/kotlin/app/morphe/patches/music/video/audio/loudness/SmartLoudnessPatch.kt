@@ -25,6 +25,7 @@ import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
@@ -92,9 +93,11 @@ val smartLoudnessPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
 
     execute {
-        PreferenceScreen.PLAYER.addPreferences(
-            SwitchPreference("morphe_music_smart_loudness", summary = true),
-            SwitchPreference("morphe_music_show_sound_studio_player_button", summary = true)
+        PreferenceScreen.AUDIO.addPreferences(
+            noTitleUnsortedPreferenceCategory(
+                SwitchPreference("morphe_music_smart_loudness", summary = true),
+                SwitchPreference("morphe_music_show_sound_studio_player_button", summary = true)
+            )
         )
 
         addPlayerMenuItem(MENU_EXTENSION_CLASS, "SmartLoudness")

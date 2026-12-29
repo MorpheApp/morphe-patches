@@ -242,6 +242,12 @@ object PreferenceScreen : YouTubePreferenceScreen(rootScreenLayout = "@layout/mo
         group = PLAYBACK,
         legacyKey = "morphe_settings_music_screen_06_player"
     )
+    val AUDIO = rootScreen(
+        key = "morphe_audio_screen",
+        icon = "audio",
+        titleKey = "morphe_video_audio_category_title",
+        group = PLAYBACK
+    )
     val VIDEO = rootScreen(
         key = "morphe_video_screen",
         icon = "video",
@@ -322,10 +328,6 @@ object PreferenceScreen : YouTubePreferenceScreen(rootScreenLayout = "@layout/mo
     )
 
     val VIDEO_QUALITY = videoQualityCategory(VIDEO)
-    val VIDEO_AUDIO = VIDEO.Category(
-        key = "morphe_video_audio_category",
-        categorySorting = Sorting.BY_TITLE
-    )
     val VIDEO_PICTURE = videoPictureCategory(VIDEO)
 
     override fun commit(preference: BasePreference) {
