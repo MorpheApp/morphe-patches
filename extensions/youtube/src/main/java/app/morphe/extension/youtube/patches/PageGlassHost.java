@@ -150,6 +150,10 @@ abstract class PageGlassHost implements GlassCapsuleDrawable.Host {
          */
         private final RectF bounds = new RectF();
         private final RectF newBounds = new RectF();
+        /**
+         * The part of the glass that is in the window, relative to the glass.
+         */
+        private final RectF shown = new RectF();
         private WeakReference<View> videoRef = new WeakReference<>(null);
         private int copies;
 
@@ -163,6 +167,7 @@ abstract class PageGlassHost implements GlassCapsuleDrawable.Host {
         void update() {
             try {
                 View video = glass.isShown() && GlassPlayerControlsPatch.getShownAlpha(255, glass, null) > 0
+                        && updateShownPart()
                         ? VideoSurfaces.findLargestSurface(glass.getRootView(), this::getAreaBehind)
                         : null;
                 if (video == null) {
@@ -183,11 +188,22 @@ abstract class PageGlassHost implements GlassCapsuleDrawable.Host {
         }
 
         /**
-         * @return How much of the view is over the video.
+         * @return If any of the glass is in the window.
+         */
+        private boolean updateShownPart() {
+            VideoCopy.getVideoRect(glass, glass.getRootView(), matrix, shown);
+            return shown.intersect(0, 0, glass.getWidth(), glass.getHeight());
+        }
+
+        /**
+         * A video beside the window is not seen through the glass, such as the video of a hidden miniplayer behind
+         * its tab. Copying it would draw the glass again and again for nothing.
+         *
+         * @return How much of the glass that is in the window is over the video.
          */
         private long getAreaBehind(View video) {
             VideoCopy.getVideoRect(glass, video, matrix, newBounds);
-            return newBounds.intersect(0, 0, glass.getWidth(), glass.getHeight())
+            return newBounds.intersect(shown)
                     ? (long) Math.ceil(newBounds.width() * newBounds.height()) : 0;
         }
 
