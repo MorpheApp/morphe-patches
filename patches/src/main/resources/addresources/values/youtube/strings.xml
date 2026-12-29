@@ -39,7 +39,7 @@ Second \"item\" text"</string>
     <string name="morphe_ask_summarize_failed">Could not open Ask for this video</string>
     <string name="morphe_ask_summarize_flyout_menu_title">Add Ask item to flyout menu</string>
     <string name="morphe_ask_summarize_flyout_menu_summary">Adds a video summarize item to the feed flyout menu</string>
-    <string name="morphe_ask_summarize_loading">Summarizing the video...</string>
+    <string name="morphe_ask_summarize_loading">Summarizing the video…</string>
     <!-- 'Ask' should be translated using the same localized wording YouTube displays for the Ask button under a video. -->
     <string name="morphe_ask_summarize_unavailable">Ask is not available for your account or current country</string>
 
@@ -967,7 +967,7 @@ To access Settings, enable the Settings button via:
     <string name="morphe_caption_known_audio_languages_title">Known languages</string>
     <string name="morphe_caption_known_audio_languages_summary">Hide automatic captions for languages you understand</string>
     <string name="morphe_caption_channel_memory_title">Remember captions by channel</string>
-    <string name="morphe_caption_channel_memory_summary">Remembers your manual captions on or off choice for each channel in regular videos. Channels without a saved choice use their automatic setting.</string>
+    <string name="morphe_caption_channel_memory_summary">Remembers your manual captions on or off choice for each channel in regular videos. Channels without a saved choice use their automatic setting</string>
     <string name="morphe_caption_channel_memory_reset_title">Reset channel caption choices</string>
     <string name="morphe_caption_channel_memory_reset_summary">Forget saved caption choices for the current channel or all channels</string>
     <string name="morphe_caption_channel_memory_reset_message">Forget the saved caption choice for the current channel so it follows automatic settings again, or forget choices for all channels?</string>
@@ -1027,13 +1027,13 @@ To access Settings, enable the Settings button via:
     <string name="morphe_captions_about_automatic_visibility_title">Automatic visibility</string>
     <string name="morphe_captions_about_automatic_visibility_summary">"Default follows YouTube. To choose a different mode for Shorts, open Automatic captions and turn off \"Use the same setting for Shorts\". Choose a mode on each tab, then tap Save.
 
-The CC button changes visibility for the current video. With Remember captions by channel on, regular video choices are saved for that channel and override its automatic setting. Channels without a saved choice use their automatic setting. Changing the regular video mode or using Reset channel caption choices clears saved channel choices."</string>
+The CC button changes visibility for the current video. With Remember captions by channel on, regular video choices are saved for that channel and override its automatic setting. Channels without a saved choice use their automatic setting. Changing the regular video mode or using Reset channel caption choices clears saved channel choices"</string>
     <string name="morphe_captions_about_languages_title">Language preferences</string>
     <string name="morphe_captions_about_languages_summary">"Arrange Preferred languages in priority order. The first available choice is used. App language follows your current app language; Original video language follows the video rather than a fixed language.
 
 Known languages hides automatically enabled captions when the current audio language is confirmed as one you understand. This includes supported dubbed audio.
 
-Use Auto-translate menu to arrange favorites and choose whether recent or additional languages appear. Save your language changes before leaving."</string>
+Use Auto-translate menu to arrange favorites and choose whether recent or additional languages appear. Save your language changes before leaving"</string>
     <string name="morphe_captions_about_bilingual_title">Bilingual captions</string>
     <string name="morphe_captions_about_bilingual_summary">"Choose a Secondary language. If Bilingual captions is already on in the player menu, this can activate translation after restart.
 
@@ -1045,17 +1045,17 @@ Status messages let you know when the second language is being prepared or is un
     <string name="morphe_captions_about_stable_title">Stable caption blocks</string>
     <string name="morphe_captions_about_stable_summary">"Enable Stable caption blocks to read supported automatic captions in complete blocks instead of frequently changing fragments. Blocks follow the original caption timing, including after a seek.
 
-Where timing allows, blocks fit within two lines without removing text or reducing your chosen font size. Uploaded captions keep their original layout."</string>
+Where timing allows, blocks fit within two lines without removing text or reducing your chosen font size. Uploaded captions keep their original layout"</string>
     <string name="morphe_captions_about_appearance_title">Appearance and layout</string>
     <string name="morphe_captions_about_appearance_summary">"Open Customize captions, or Size and style in the player menu. Changes save automatically. Single and Bilingual profiles are independent. In Bilingual, use a shared style or customize Primary and Secondary separately; spacing and display order remain shared.
 
-Adjust size, font, colors, opacity, text edges and backgrounds. Automatic width chooses a readable width for supported Stable blocks; manual width sets a maximum. Automatic position keeps the player’s placement. Manual position moves ordinary captions within the safe player area, including fullscreen black bars. Turning an automatic control off restores its last manual value.
+Adjust size, font, colors, opacity, text edges and backgrounds. Automatic width chooses a readable width for supported Stable blocks; manual width sets a maximum. Automatic position keeps the player's placement. Manual position moves ordinary captions within the safe player area, including fullscreen black bars. Turning an automatic control off restores its last manual value.
 
 You can use the Android caption style for both languages instead. Your Morphe profiles stay saved. Publisher placement may take priority. Reset lets you choose the appropriate scope for your profile"</string>
     <string name="morphe_captions_about_publisher_title">Publisher formatting</string>
     <string name="morphe_captions_about_publisher_summary">"Supported uploaded captions keep their fonts, relative text sizes, colors, transparency, backgrounds, text edges and placement, including differences within a line. Ruby readings, vertical text, rotated characters and packed text are preserved for supported combinations.
 
-Karaoke and animation changes follow the timing supplied with the captions. Unsupported combinations use the player’s original rendering or a readable fallback."</string>
+Karaoke and animation changes follow the timing supplied with the captions. Unsupported combinations use the player's original rendering or a readable fallback"</string>
     <string name="morphe_captions_about_playback_title">Playback modes</string>
     <string name="morphe_captions_about_playback_summary">"Captions follow the player when you seek or switch to fullscreen. Use Captions in picture-in-picture and Captions in miniplayer to keep captions visible in each compact player. The minimal bars hide captions until you expand the player.
 
@@ -1063,19 +1063,19 @@ A compact player may show only the primary language if both languages do not fit
     <string name="morphe_captions_about_limitations_title">Limitations</string>
     <string name="morphe_captions_about_limitations_summary">"Caption and translation availability depends on the video and the selected service. The second language may take time to appear or may be unavailable.
 
-Stable blocks may exceed two lines or return to the player’s original captions when timing, space or track capacity prevents safe grouping.
+Stable blocks may exceed two lines or return to the player's original captions when timing, space or track capacity prevents safe grouping.
 
-Some overlapping layers, edge effects, window borders and advanced typography are only partly supported. Available features also depend on the YouTube version and playback mode."</string>
+Some overlapping layers, edge effects, window borders and advanced typography are only partly supported. Available features also depend on the YouTube version and playback mode"</string>
     <string name="morphe_captions_about_community_title">Community captions</string>
-    <string name="morphe_captions_about_community_summary">"Enable community captions to find public tracks on NekoCap using the current video ID. When tracks are found, NekoCap appears in the video’s Captions menu. Check the language and translator, then select a track to download and play it.
+    <string name="morphe_captions_about_community_summary">"Enable community captions to find public tracks on NekoCap using the current video ID. When tracks are found, NekoCap appears in the video's Captions menu. Check the language and translator, then select a track to download and play it.
 
 Community captions play in time with the video even when YouTube CC is off or no YouTube caption track is available. Use Off or Turn off NekoCap to stop them.
 
-Discovery sends the video ID, not YouTube cookies or account credentials. Caption content is downloaded only after you select a track. This experimental feature is intended for the Watch player and depends on NekoCap availability."</string>
+Discovery sends the video ID, not YouTube cookies or account credentials. Caption content is downloaded only after you select a track. This experimental feature is intended for the Watch player and depends on NekoCap availability"</string>
 
     <!-- layout.captions.captionViewportPatch -->
     <string name="morphe_caption_appearance_use_android_style">Use Android caption style</string>
-    <string name="morphe_caption_appearance_android_summary">Both languages use your device’s caption style</string>
+    <string name="morphe_caption_appearance_android_summary">Both languages use your device\'s caption style</string>
     <string name="morphe_caption_appearance_android_settings">Android caption settings</string>
     <string name="morphe_caption_appearance_android_unavailable">Could not open Android caption settings</string>
     <string name="morphe_caption_appearance_editor_title">Customize captions</string>
@@ -1095,7 +1095,7 @@ Discovery sends the video ID, not YouTube cookies or account credentials. Captio
     <string name="morphe_caption_appearance_independent">Customize each language</string>
     <string name="morphe_caption_appearance_match_primary">Match primary captions</string>
     <string name="morphe_caption_appearance_override_publisher_styles">Override publisher styles</string>
-    <string name="morphe_caption_appearance_override_publisher_styles_summary">Use your size and style choices for single and bilingual captions. Keep the creator’s placement and any styles left at Default</string>
+    <string name="morphe_caption_appearance_override_publisher_styles_summary">Use your size and style choices for single and bilingual captions. Keep the creator\'s placement and any styles left at Default</string>
     <string name="morphe_caption_appearance_automatic_width">Automatic width</string>
     <string name="morphe_caption_appearance_automatic_position">Automatic position</string>
     <string name="morphe_caption_appearance_gap">Space between languages (dp)</string>
@@ -1167,9 +1167,9 @@ Discovery sends the video ID, not YouTube cookies or account credentials. Captio
     <string name="morphe_hide_captions_on_fullscreen_drag_title">Hide captions on fullscreen drag</string>
     <string name="morphe_hide_captions_on_fullscreen_drag_summary">Pull down slightly in fullscreen to hide captions until you release</string>
     <string name="morphe_captions_about_export_title">Transcript export</string>
-    <string name="morphe_captions_about_export_summary">"Enable Copy transcript under Advanced, then open the video’s transcript panel. Copy puts text on the clipboard; Export saves TXT, SRT or WebVTT using the Android document picker.
+    <string name="morphe_captions_about_export_summary">"Enable Copy transcript under Advanced, then open the video's transcript panel. Copy puts text on the clipboard; Export saves TXT, SRT or WebVTT using the Android document picker.
 
-A transcript must be available. SRT and WebVTT use its available timestamps; exported files do not reproduce all visual publisher effects."</string>
+A transcript must be available. SRT and WebVTT use its available timestamps; exported files do not reproduce all visual publisher effects"</string>
     <string name="morphe_copy_transcript_title">Copy transcript</string>
     <string name="morphe_copy_transcript_ai_hint">Copy the full text of everything said in the video</string>
     <string name="morphe_copy_transcript_summary">Adds a button to the transcript panel that copies the transcript in the language the panel opens with. Long press the button to change the options and language of one copy</string>
@@ -1242,7 +1242,7 @@ A transcript must be available. SRT and WebVTT use its available timestamps; exp
     <string name="morphe_secondary_caption_language_title">Secondary language</string>
     <string name="morphe_secondary_caption_language_summary">Choosing a language can activate translation if Bilingual captions is on. Uploaded tracks keep their timing and styles. For provider translation, caption text is sent to Google or Microsoft</string>
     <string name="morphe_bilingual_caption_channel_memory_title">Remember bilingual captions by channel</string>
-    <string name="morphe_bilingual_caption_channel_memory_summary">Remembers the Bilingual captions switch for each channel in regular videos. Channels without a saved choice, and Shorts, use the default switch.</string>
+    <string name="morphe_bilingual_caption_channel_memory_summary">Remembers the Bilingual captions switch for each channel in regular videos. Channels without a saved choice, and Shorts, use the default switch</string>
     <string name="morphe_bilingual_caption_channel_memory_reset_title">Reset channel bilingual choices</string>
     <string name="morphe_bilingual_caption_channel_memory_reset_summary">Forget saved bilingual caption choices for the current channel or all channels</string>
     <string name="morphe_bilingual_caption_channel_memory_reset_message">Forget the saved bilingual caption choice for the current channel so it follows the default switch again, or forget choices for all channels?</string>
@@ -1294,7 +1294,7 @@ If a video has no DeArrow thumbnail, the original or a still capture is shown"</
 
 With this setting on, each request also asks for many other videos, so the request itself does not reveal which video you are viewing.
 
-Each response then holds more data, so titles and thumbnails may load slower."</string>
+Each response then holds more data, so titles and thumbnails may load slower"</string>
     <string name="morphe_dearrow_api_url_title">API endpoint</string>
     <string name="morphe_dearrow_api_url_summary">The URL of the DeArrow thumbnail cache endpoint</string>
     <string name="morphe_dearrow_casual_mode_title">Casual mode</string>
@@ -2591,7 +2591,7 @@ Disabling the limit can cause:
 • Shelves of the You tab, such as History and Playlists, sometimes disappear
 • Components hidden only in some tabs are sometimes shown, or are hidden in the wrong tab
 
-If you notice these issues, turn this setting off."</string>
+If you notice these issues, turn this setting off"</string>
 
     <!-- misc.litho.rendernext.forceRenderNextPatch -->
     <string name="morphe_force_rendernext_title">Force RenderNext</string>
@@ -2981,7 +2981,7 @@ Automatic recording is optional. It stops in incognito or when the account chang
     <string name="morphe_series_tracker_playlist_order">Playlist order</string>
     <string name="morphe_series_tracker_record_consent">"Record progress only for your saved series and bookmarked videos.
 
-This library is stored on this device and shared across YouTube accounts. YouTube’s pause and clear history controls do not change it. Use Series → More → Clear local progress to erase it.
+This library is stored on this device and shared across YouTube accounts. YouTube's pause and clear history controls do not change it. Use Series → More → Clear local progress to erase it.
 
 Automatic recording stops in incognito, when account identity is unavailable, or when you switch to a different account. Enable tracking again to use it with that account"</string>
     <string name="morphe_series_tracker_record_followed_progress_title">Record followed-series progress</string>
