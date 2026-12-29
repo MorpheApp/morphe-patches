@@ -24,6 +24,7 @@ import app.morphe.extension.reddit.patches.PrivateBrowsingModePatch;
 import app.morphe.extension.reddit.patches.SanitizeSharingLinksPatch;
 import app.morphe.extension.reddit.patches.SearchHiddenProfilesPatch;
 import app.morphe.extension.reddit.patches.SharePostContentPatch;
+import app.morphe.extension.reddit.patches.ShowHiddenProfileActivityPatch;
 import app.morphe.extension.reddit.settings.RedditActivityHook;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.settings.assistant.RedditSettingsAssistantHost;
@@ -141,6 +142,10 @@ public class MiscellaneousPreferenceCategory extends ConditionalPreferenceCatego
 
         if (SearchHiddenProfilesPatch.isPatchIncluded()) {
             addSwitches(group, Settings.SEARCH_HIDDEN_PROFILES);
+        }
+
+        if (ShowHiddenProfileActivityPatch.isPatchIncluded()) {
+            addSwitches(group, Settings.SHOW_HIDDEN_PROFILE_ACTIVITY, Settings.SHOW_HIDDEN_PROFILE_NOTICE);
         }
 
         // Include original privacy policy link that was changed to open Morphe settings.
