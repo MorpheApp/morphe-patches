@@ -171,7 +171,7 @@ public final class LyricsBackgroundStyle {
             try {
                 listener.run();
             } catch (Exception ex) {
-                Logger.printDebug(() -> "Lyrics preview listener failed", ex);
+                Logger.printException(() -> "notifyPreviews failure", ex);
             }
         }
     }
@@ -181,7 +181,7 @@ public final class LyricsBackgroundStyle {
             try {
                 styleChangedListener.run();
             } catch (Exception ex) {
-                Logger.printDebug(() -> "Lyrics style listener failed", ex);
+                Logger.printException(() -> "notifyStyleChanged failure", ex);
             }
         }
     }

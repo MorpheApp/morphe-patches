@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/7173
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -24,10 +24,11 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.Iterator;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
+import java.util.Objects;
 
+import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
@@ -35,30 +36,27 @@ import app.morphe.extension.shared.ui.Dim;
 /** Dialog that edits a two-level JSON setting as collapsible key-value sections. */
 public final class JsonDictDialog {
 
-    private static final class Field {
-        @Nullable
-        final String section;
-        final String key;
-        final Object original;
-        @Nullable
-        final EditText input;
-        @Nullable
-        final Switch toggle;
+    /** @param view A switch for a boolean value, otherwise a text field. */
+    private record Field(@Nullable String section, String key, Object defaultValue, TextView view) {
 
-        Field(@Nullable String section, String key, Object original,
-              @Nullable EditText input, @Nullable Switch toggle) {
-            this.section = section;
-            this.key = key;
-            this.original = original;
-            this.input = input;
-            this.toggle = toggle;
+        void show(Object value) {
+            if (view instanceof Switch toggle) {
+                toggle.setChecked((Boolean) value);
+            } else {
+                view.setText(JsonDictModel.format(value));
+            }
         }
 
+        /** @throws NumberFormatException If the text is not a number, but has to be one. */
         Object value() {
-            if (toggle != null) return toggle.isChecked();
-            String text = input.getText().toString();
-            if (text.trim().equals(JsonDictModel.format(original).trim())) return original;
-            return JsonDictModel.parseEdited(original, text);
+            if (view instanceof Switch toggle) {
+                return toggle.isChecked();
+            }
+            return JsonDictModel.parseEdited(defaultValue, view.getText().toString());
+        }
+
+        String name() {
+            return section == null ? key : section + "." + key;
         }
     }
 
@@ -66,52 +64,59 @@ public final class JsonDictDialog {
     }
 
     public static void show(Context context, StringSetting setting) {
-        JSONObject root = JsonDictModel.parse(setting.get(), setting.defaultValue);
-        LinearLayout content = new LinearLayout(context);
-        content.setOrientation(LinearLayout.VERTICAL);
-        Map<String, Field> fields = new LinkedHashMap<>();
+        try {
+            JSONObject defaults = new JSONObject(setting.defaultValue);
+            JSONObject values = JsonDictModel.parse(setting.get(), defaults);
+            LinearLayout content = new LinearLayout(context);
+            content.setOrientation(LinearLayout.VERTICAL);
+            List<Field> fields = new ArrayList<>();
 
-        List<String> topKeys = keys(root);
-        LinearLayout flatRows = rows(context);
-        content.addView(flatRows);
-        boolean firstSection = true;
-        for (String key : topKeys) {
-            Object value = root.opt(key);
-            if (value instanceof JSONObject section) {
-                LinearLayout body = rows(context);
-                for (String fieldKey : keys(section)) {
-                    addField(context, body, key, fieldKey, section.opt(fieldKey), fields);
+            LinearLayout flatRows = rows(context);
+            content.addView(flatRows);
+            boolean firstSection = true;
+            for (Iterator<String> it = defaults.keys(); it.hasNext(); ) {
+                String key = it.next();
+                Object defaultValue = defaults.get(key);
+                if (defaultValue instanceof JSONObject section) {
+                    LinearLayout body = rows(context);
+                    JSONObject sectionValues = values.getJSONObject(key);
+                    for (Iterator<String> fieldKeys = section.keys(); fieldKeys.hasNext(); ) {
+                        String fieldKey = fieldKeys.next();
+                        fields.add(addField(context, body, key, fieldKey,
+                                section.get(fieldKey), sectionValues.get(fieldKey)));
+                    }
+                    TextView header = CustomDialog.createSectionTitle(context, key);
+                    body.setVisibility(firstSection ? View.VISIBLE : View.GONE);
+                    firstSection = false;
+                    header.setOnClickListener(v -> body.setVisibility(
+                            body.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE));
+                    content.addView(header);
+                    content.addView(body);
+                } else {
+                    fields.add(addField(context, flatRows, null, key, defaultValue, values.get(key)));
                 }
-                TextView header = CustomDialog.createSectionTitle(context, key);
-                boolean expanded = firstSection;
-                firstSection = false;
-                body.setVisibility(expanded ? View.VISIBLE : View.GONE);
-                header.setOnClickListener(v -> body.setVisibility(
-                        body.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE));
-                content.addView(header);
-                content.addView(body);
-            } else {
-                addField(context, flatRows, null, key, value, fields);
             }
-        }
-        if (flatRows.getChildCount() == 0) content.removeView(flatRows);
+            if (flatRows.getChildCount() == 0) content.removeView(flatRows);
 
-        new CustomDialog.Builder(context)
-                .setTitle(str(setting.key + "_title"))
-                .addScrollableContent(content)
-                .setOkButton(str("morphe_settings_save"),
-                        () -> setting.save(rebuild(root, topKeys, fields).toString()))
-                .setCancelButton()
-                .setNeutralButton(str("morphe_settings_reset"), setting::resetToDefault)
-                .show();
-    }
-
-    private static List<String> keys(JSONObject object) {
-        List<String> keys = new ArrayList<>();
-        for (Iterator<String> it = object.keys(); it.hasNext(); ) {
-            keys.add(it.next());
+            CustomDialog dialog = new CustomDialog.Builder(context)
+                    .setTitle(str(setting.key + "_title"))
+                    .addScrollableContent(content)
+                    .setOkButton(str("morphe_settings_save"))
+                    .setCancelButton()
+                    .setNeutralButton(str("morphe_settings_reset"),
+                            () -> fields.forEach(field -> field.show(field.defaultValue())))
+                    .keepOpenOnNeutralClick()
+                    .build();
+            // Stays open if a value is not usable.
+            Objects.requireNonNull(dialog.getOkButton()).setOnClickListener(v -> {
+                if (save(setting, fields)) {
+                    dialog.dismiss();
+                }
+            });
+            dialog.show();
+        } catch (JSONException ex) {
+            Logger.printException(() -> "Could not show " + setting.key, ex);
         }
-        return keys;
     }
 
     private static LinearLayout rows(Context context) {
@@ -121,14 +126,13 @@ public final class JsonDictDialog {
         return rows;
     }
 
-    private static void addField(Context context, LinearLayout parent, @Nullable String section,
-                                 String key, @Nullable Object original, Map<String, Field> fields) {
-        if (original instanceof Boolean) {
-            Switch toggle = CustomDialog.createSwitch(context, key, (Boolean) original);
+    private static Field addField(Context context, LinearLayout parent, @Nullable String section,
+                                  String key, Object defaultValue, Object value) {
+        if (defaultValue instanceof Boolean) {
+            Switch toggle = CustomDialog.createSwitch(context, key, (Boolean) value);
             toggle.setPadding(Dim.dp2, 0, Dim.dp2, 0);
             parent.addView(toggle);
-            fields.put(fieldId(section, key), new Field(section, key, original, null, toggle));
-            return;
+            return new Field(section, key, defaultValue, toggle);
         }
 
         TextView label = CustomDialog.createText(context, key, 13f);
@@ -137,41 +141,44 @@ public final class JsonDictDialog {
 
         EditText input = CustomDialog.createEditText(context);
         input.setSingleLine(true);
-        if (original instanceof Number) {
+        if (defaultValue instanceof Number) {
             input.setInputType(InputType.TYPE_CLASS_NUMBER
                     | InputType.TYPE_NUMBER_FLAG_DECIMAL | InputType.TYPE_NUMBER_FLAG_SIGNED);
         }
-        input.setText(JsonDictModel.format(original));
         parent.addView(input);
-        fields.put(fieldId(section, key), new Field(section, key, original, input, null));
+        Field field = new Field(section, key, defaultValue, input);
+        field.show(value);
+        return field;
     }
 
-    private static String fieldId(@Nullable String section, String key) {
-        return section == null ? key : section + "\u0000" + key;
-    }
-
-    private static JSONObject rebuild(JSONObject root, List<String> topKeys,
-                                      Map<String, Field> fields) {
+    /** @return If the values were saved. Tells the user which value is not a number if they were not. */
+    private static boolean save(StringSetting setting, List<Field> fields) {
         try {
-            JSONObject out = new JSONObject();
-            for (String key : topKeys) {
-                Object original = root.opt(key);
-                if (original instanceof JSONObject section) {
-                    JSONObject copy = new JSONObject();
-                    for (String fieldKey : keys(section)) {
-                        Field field = fields.get(fieldId(key, fieldKey));
-                        copy.put(fieldKey, field != null
-                                ? field.value() : section.opt(fieldKey));
-                    }
-                    out.put(key, copy);
-                } else {
-                    Field field = fields.get(fieldId(null, key));
-                    out.put(key, field != null ? field.value() : original);
+            JSONObject root = new JSONObject();
+            for (Field field : fields) {
+                Object value;
+                try {
+                    value = field.value();
+                } catch (NumberFormatException ex) {
+                    Logger.printDebug(() -> "Not a number: " + field.name(), ex);
+                    Utils.showToastShort(str("morphe_settings_number_invalid", field.name()));
+                    return false;
                 }
+                JSONObject target = root;
+                if (field.section() != null) {
+                    target = root.optJSONObject(field.section());
+                    if (target == null) {
+                        target = new JSONObject();
+                        root.put(field.section(), target);
+                    }
+                }
+                target.put(field.key(), value);
             }
-            return out;
+            setting.save(root.toString());
+            return true;
         } catch (JSONException ex) {
-            return root;
+            Logger.printException(() -> "Could not save " + setting.key, ex);
+            return false;
         }
     }
 }

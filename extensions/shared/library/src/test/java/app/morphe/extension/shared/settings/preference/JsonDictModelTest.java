@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/7173
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -8,65 +8,76 @@
 package app.morphe.extension.shared.settings.preference;
 
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.assertThrows;
 
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 import org.junit.Test;
 
 public class JsonDictModelTest {
 
+    private static JSONObject defaults() throws JSONException {
+        // The same calls as the configs, where 1f becomes 1 and 0.78f becomes 0.7799999713897705.
+        return new JSONObject(new JSONObject()
+                .put("scale", new JSONObject().put("activeLine", 1f).put("inactiveLine", 0.78f)
+                        .put("stops", new JSONArray().put(0).put(0.35f)))
+                .put("cover", new JSONObject().put("style", "vinyl").put("shadow", true))
+                .toString());
+    }
+
     @Test
-    public void unusableJsonFallsBackToDefault() throws Exception {
-        String fallback = "{\"blur\": {\"maxDistanceLines\": 10}}";
-        for (String raw : new String[]{null, "", "{", "[]", "null", "{\"blur\": 5}"}) {
-            JSONObject parsed = JsonDictModel.parse(raw, fallback);
-            assertEquals(10, parsed.getJSONObject("blur").getInt("maxDistanceLines"));
+    public void unusableJsonIsTheDefault() throws JSONException {
+        String expected = defaults().toString();
+        for (String raw : new String[]{"", "{", "[]", "null", "{\"scale\": 5}"}) {
+            assertEquals(raw, expected, JsonDictModel.parse(raw, defaults()).toString());
         }
     }
 
     @Test
-    public void formatRoundTripsScalarsAndArrays() throws Exception {
-        assertEquals("0.035", JsonDictModel.format(0.035));
-        assertEquals("-2", JsonDictModel.format(-2));
-        assertEquals("true", JsonDictModel.format(true));
-        assertEquals("charcoal", JsonDictModel.format("charcoal"));
-        assertEquals("0.1, 0.9", JsonDictModel.format(new JSONArray("[0.1, 0.9]")));
-        assertEquals("", JsonDictModel.format(new JSONArray()));
-
-        assertEquals(0.035, (Double) JsonDictModel.parseEdited(0.035, "0.035"), 0);
-        assertEquals(-2, JsonDictModel.parseEdited(-2, "-2"));
-        assertEquals(10L, JsonDictModel.parseEdited(10L, "10"));
-        assertEquals(true, JsonDictModel.parseEdited(true, "true"));
-        assertEquals("ivory", JsonDictModel.parseEdited("charcoal", "ivory"));
-        assertTrue(JsonDictModel.parseEdited(false, "true") instanceof Boolean);
-        assertEquals("0.1, 0.9", JsonDictModel.format(
-                (JSONArray) JsonDictModel.parseEdited(new JSONArray("[0.1, 0.9]"), "0.1,0.9")));
+    public void storedValuesAreKeptIfOthersAreMissing() throws JSONException {
+        JSONObject parsed = JsonDictModel.parse(
+                "{\"scale\": {\"inactiveLine\": 0.5, \"activeLine\": \"big\", \"stops\": 1}}", defaults());
+        assertEquals(0.5, parsed.getJSONObject("scale").getDouble("inactiveLine"), 0);
+        assertEquals(1, parsed.getJSONObject("scale").getInt("activeLine"));
+        assertEquals(2, parsed.getJSONObject("scale").getJSONArray("stops").length());
+        assertEquals("vinyl", parsed.getJSONObject("cover").getString("style"));
     }
 
     @Test
-    public void typoKeepsTheOriginalValue() throws Exception {
-        JSONArray array = new JSONArray("[0.1, 0.9]");
-        JSONObject object = new JSONObject("{\"a\": 1}");
-        assertEquals(0.035, (Double) JsonDictModel.parseEdited(0.035, "nope"), 0);
-        assertEquals(10, JsonDictModel.parseEdited(10, "1.5"));
-        assertEquals(array.toString(),
-                ((JSONArray) JsonDictModel.parseEdited(array, "bad, text")).toString());
-        assertEquals(object.toString(),
-                ((JSONObject) JsonDictModel.parseEdited(object, "{")).toString());
+    public void numbersAreShownAsWritten() throws JSONException {
+        JSONObject scale = defaults().getJSONObject("scale");
+        assertEquals("1", JsonDictModel.format(scale.get("activeLine")));
+        assertEquals("0.78", JsonDictModel.format(scale.get("inactiveLine")));
+        assertEquals("0, 0.35", JsonDictModel.format(scale.get("stops")));
+        assertEquals("0.0005", JsonDictModel.format((double) 0.0005f));
+        assertEquals("0.123456789", JsonDictModel.format(0.123456789));
+        assertEquals("16777217", JsonDictModel.format(16777217));
+        assertEquals("2500", JsonDictModel.format(2500));
     }
 
     @Test
-    public void arrayItemsFollowTheOriginalElementType() throws Exception {
-        JSONArray numbers = new JSONArray("[1, 2]");
-        JSONArray parsedNumbers = (JSONArray) JsonDictModel.parseEdited(numbers, "3, 4.5");
-        assertEquals(2, parsedNumbers.length());
-        assertEquals(3.0, parsedNumbers.getDouble(0), 0);
-        assertEquals(4.5, parsedNumbers.getDouble(1), 0);
+    public void uneditedDefaultsStayTheDefault() throws JSONException {
+        JSONObject scale = defaults().getJSONObject("scale");
+        for (String key : new String[]{"activeLine", "inactiveLine", "stops"}) {
+            Object value = scale.get(key);
+            assertEquals(value, JsonDictModel.parseEdited(value, JsonDictModel.format(value)));
+        }
+    }
 
-        JSONArray words = new JSONArray("[\"a\", \"b\"]");
-        JSONArray parsedWords = (JSONArray) JsonDictModel.parseEdited(words, "x, y");
-        assertEquals("x", parsedWords.getString(0));
-        assertEquals("y", parsedWords.getString(1));
+    @Test
+    public void defaultThatIsAWholeNumberCanBeEditedToAFraction() throws JSONException {
+        assertEquals(0.95, JsonDictModel.parseEdited(defaults().getJSONObject("scale").get("activeLine"), "0.95"));
+        assertEquals("[0,4.5]", JsonDictModel.parseEdited(new JSONArray("[1, 2]"), "0, 4.5").toString());
+        assertEquals("[\"x\",\"2\"]", JsonDictModel.parseEdited(new JSONArray("[\"a\"]"), "x, 2").toString());
+    }
+
+    @Test
+    public void textThatIsNotANumberIsRefused() throws JSONException {
+        JSONArray numbers = new JSONArray("[0.1, 0.9]");
+        for (String text : new String[]{"", "-", "1.2.3", "NaN", "Infinity"}) {
+            assertThrows(text, NumberFormatException.class, () -> JsonDictModel.parseEdited(10, text));
+        }
+        assertThrows(NumberFormatException.class, () -> JsonDictModel.parseEdited(numbers, "0.1, bad"));
     }
 }

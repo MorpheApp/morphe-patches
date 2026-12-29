@@ -16,6 +16,7 @@ import org.json.JSONObject;
 import java.io.IOException;
 import java.net.HttpURLConnection;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.concurrent.Callable;
 import java.util.concurrent.atomic.AtomicLong;
@@ -59,8 +60,8 @@ public final class SpicyLyricsProvider implements LyricsProvider {
     private static final long RMM_THROTTLE_MS = 1000;
     private static final AtomicLong lastRmmRequestTime = new AtomicLong();
 
-    /** Keeps every branch in the documented raw format so the cache can reread word timings. */
-    static Lyrics asTtml(Lyrics parsed) {
+    /** Gives lyrics that were not served as a text of their own a raw format the cache can reread. */
+    private static Lyrics asTtml(Lyrics parsed) {
         String ttml = TTMLGenerator.generate(parsed, null, null, null, null, null, null,
                 LyricsFileFormat.UNCHANGED);
         if (ttml == null) return parsed;
@@ -270,11 +271,12 @@ public final class SpicyLyricsProvider implements LyricsProvider {
 
     /** Parses the official {@code Body.Content} array into lines with word timing. */
     static List<LyricsLine> parseContent(@Nullable JSONArray content) {
-        List<LyricsLine> lines = new ArrayList<>();
         if (content == null) {
-            return lines;
+            return new ArrayList<>();
         }
+        List<List<LyricsLine>> vocals = new ArrayList<>();
         for (JSONObject entry : JsonUtils.objects(content)) {
+            List<LyricsLine> lines = new ArrayList<>();
             LyricsLine lead = parseVocal(entry.optJSONObject("Lead"), false);
             if (lead != null && !lead.text().trim().isEmpty()) {
                 lines.add(lead);
@@ -288,9 +290,15 @@ public final class SpicyLyricsProvider implements LyricsProvider {
                     }
                 }
             }
+            if (!lines.isEmpty()) {
+                vocals.add(lines);
+            }
         }
-        lines.sort((a, b) -> Long.compare(a.startTimeMs(), b.startTimeMs()));
-        return lines;
+        // A background vocal belongs to the lead before it, even if it is sung ahead of that lead.
+        vocals.sort(Comparator.comparingLong(lines -> lines.get(0).startTimeMs()));
+        List<LyricsLine> sorted = new ArrayList<>();
+        vocals.forEach(sorted::addAll);
+        return sorted;
     }
 
     @Nullable
@@ -375,6 +383,7 @@ public final class SpicyLyricsProvider implements LyricsProvider {
             lines.add(new LyricsLine(Math.round(seconds * 1000), text, List.of(),
                     agent, false, false));
         }
+        LRCParser.fillEstimatedEnds(lines);
         return lines.isEmpty() ? null : lines;
     }
 
@@ -427,8 +436,8 @@ public final class SpicyLyricsProvider implements LyricsProvider {
         if (!syncedLyrics.isEmpty()) {
             List<LyricsLine> lines = LRCParser.parseSynced(syncedLyrics);
             if (!lines.isEmpty()) {
-                return asTtml(new Lyrics(lines, providerName, true, null, null, null,
-                        jsonSongwriters, credits, null, null, sourceUrl, null, null));
+                return new Lyrics(lines, providerName, true, null, null, null,
+                        jsonSongwriters, credits, syncedLyrics, "lrc", sourceUrl, null, null);
             }
         }
 
@@ -436,8 +445,8 @@ public final class SpicyLyricsProvider implements LyricsProvider {
         if (!plainLyrics.isEmpty()) {
             List<LyricsLine> lines = LRCParser.parsePlain(plainLyrics);
             if (!lines.isEmpty()) {
-                return asTtml(new Lyrics(lines, providerName, false, null, null, null,
-                        jsonSongwriters, credits, null, null, sourceUrl, null, null));
+                return new Lyrics(lines, providerName, false, null, null, null,
+                        jsonSongwriters, credits, plainLyrics, "txt", sourceUrl, null, null);
             }
         }
 
@@ -446,10 +455,29 @@ public final class SpicyLyricsProvider implements LyricsProvider {
 
     @Nullable
     private static Lyrics fetchLyrics(long trackId, @Nullable String key) throws Exception {
-        List<Callable<Lyrics>> sources = List.of(
+        return firstSynced(
                 () -> fetchOfficial(trackId, key),
                 () -> fetchFallback(trackId));
-        return LyricsRequests.firstResult("SpicyLyrics", sources, Callable::call);
+    }
+
+    /** The first synced lyrics, or the first unsynced ones if no source has synced lyrics. */
+    @Nullable
+    static Lyrics firstSynced(Callable<Lyrics> official, Callable<Lyrics> fallback) throws Exception {
+        List<Lyrics> unsynced = new ArrayList<>();
+        List<Callable<Lyrics>> sources = List.of(
+                () -> syncedOnly(official.call(), unsynced),
+                () -> syncedOnly(fallback.call(), unsynced),
+                () -> unsynced.isEmpty() ? null : unsynced.get(0));
+        return LyricsRequests.firstResult(PROVIDER_ID, sources, Callable::call);
+    }
+
+    @Nullable
+    private static Lyrics syncedOnly(@Nullable Lyrics lyrics, List<Lyrics> unsynced) {
+        if (lyrics == null || lyrics.synced()) {
+            return lyrics;
+        }
+        unsynced.add(lyrics);
+        return null;
     }
 
     @Override

@@ -21,12 +21,10 @@ import java.io.OutputStream;
 import java.io.OutputStreamWriter;
 import java.io.Writer;
 import java.net.HttpURLConnection;
-import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 import java.util.Set;
 import java.util.function.BooleanSupplier;
-import java.util.function.Predicate;
 
 import app.morphe.extension.music.patches.lyrics.LyricsDirectories;
 import app.morphe.extension.shared.Logger;
@@ -229,53 +227,23 @@ public final class RomanizationDictionary {
      * @throws FileNotFoundException If the server does not have the file.
      */
     static HttpURLConnection openConnection(String url, String reportedName) throws IOException {
-        return openConnection(url, reportedName, null);
-    }
+        HttpURLConnection connection = Requester.openConnection(url);
+        connection.setConnectTimeout(CONNECT_TIMEOUT_MS);
+        connection.setReadTimeout(READ_TIMEOUT_MS);
+        connection.setRequestProperty("User-Agent", "MorpheMusic");
+        // Android adds gzip by default: the header then reports the compressed length while the
+        // stream yields decompressed bytes, which breaks the length check of a download.
+        connection.setRequestProperty("Accept-Encoding", "identity");
 
-    /** Follows redirects by hand so {@code redirectAllowed} can refuse an unwanted target. */
-    static HttpURLConnection openConnection(String url, String reportedName,
-                                            @Nullable Predicate<String> redirectAllowed)
-            throws IOException {
-        String current = url;
-        int redirects = 0;
-        while (true) {
-            HttpURLConnection connection = Requester.openConnection(current);
-            connection.setConnectTimeout(CONNECT_TIMEOUT_MS);
-            connection.setReadTimeout(READ_TIMEOUT_MS);
-            connection.setRequestProperty("User-Agent", "MorpheMusic");
-            connection.setRequestProperty("Accept-Encoding", "identity");
-            connection.setInstanceFollowRedirects(false);
+        final int status = connection.getResponseCode();
+        if (status == Requester.HTTP_STATUS_CODE_SUCCESS) return connection;
 
-            final int status = connection.getResponseCode();
-            if (status == Requester.HTTP_STATUS_CODE_SUCCESS) return connection;
-
-            boolean redirect = status == HttpURLConnection.HTTP_MOVED_PERM
-                    || status == HttpURLConnection.HTTP_MOVED_TEMP
-                    || status == HttpURLConnection.HTTP_SEE_OTHER
-                    || status == 307 || status == 308;
-            String location = redirect ? connection.getHeaderField("Location") : null;
-            connection.disconnect();
-            if (!redirect || location == null || ++redirects > 5) {
-                String message = "download of " + reportedName + " returned " + status;
-                if (status == Requester.HTTP_STATUS_CODE_NOT_FOUND) {
-                    throw new FileNotFoundException(message);
-                }
-                throw status >= 500 || PASSING_CLIENT_ERRORS.contains(status)
-                        ? new IOException(message)
-                        : new LastingFailure(message);
-            }
-            final String next;
-            try {
-                next = new URI(current).resolve(location).toString();
-            } catch (Exception ex) {
-                throw new LastingFailure("download of " + reportedName + " has a bad redirect");
-            }
-            if (redirectAllowed != null && !redirectAllowed.test(next)) {
-                throw new LastingFailure("download of " + reportedName
-                        + " redirected outside its allowed address");
-            }
-            current = next;
-        }
+        connection.disconnect();
+        String message = "download of " + reportedName + " returned " + status;
+        if (status == Requester.HTTP_STATUS_CODE_NOT_FOUND) throw new FileNotFoundException(message);
+        throw status >= 500 || PASSING_CLIENT_ERRORS.contains(status)
+                ? new IOException(message)
+                : new LastingFailure(message);
     }
 
     /**

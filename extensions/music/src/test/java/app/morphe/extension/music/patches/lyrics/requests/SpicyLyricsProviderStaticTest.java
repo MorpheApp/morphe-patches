@@ -11,6 +11,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
 import org.json.JSONArray;
@@ -19,6 +20,7 @@ import org.json.JSONObject;
 import org.junit.BeforeClass;
 import org.junit.Test;
 
+import java.io.IOException;
 import java.util.List;
 
 import app.morphe.extension.music.patches.lyrics.LyricsTestEnv;
@@ -46,6 +48,51 @@ public class SpicyLyricsProviderStaticTest {
         assertNotNull(reread);
         assertEquals(expectedLines, reread.lines().size());
         assertEquals(expectedSynced, reread.synced());
+        for (int i = 0; i < expectedLines; i++) {
+            LyricsLine line = lyrics.lines().get(i);
+            LyricsLine rereadLine = reread.lines().get(i);
+            assertEquals(line.text(), rereadLine.text());
+            assertEquals(line.isBG(), rereadLine.isBG());
+            assertEquals(line.startTimeMs(), rereadLine.startTimeMs());
+            assertEquals(line.endTimeMs(), rereadLine.endTimeMs());
+        }
+    }
+
+    private static JSONObject vocal(String text, double start, double end) throws JSONException {
+        return new JSONObject().put("StartTime", start).put("EndTime", end)
+                .put("Syllables", new JSONArray().put(new JSONObject().put("Text", text)
+                        .put("StartTime", start).put("EndTime", end)));
+    }
+
+    @Test
+    public void backgroundSungAheadOfItsLeadStaysWithIt() throws JSONException {
+        JSONObject body = new JSONObject().put("Type", "Syllable").put("Content", new JSONArray()
+                .put(new JSONObject().put("Lead", vocal("first", 5, 7))
+                        .put("Background", new JSONArray().put(vocal("ooh", 4, 5))))
+                .put(new JSONObject().put("Lead", vocal("second", 10, 12))
+                        .put("Background", new JSONArray().put(vocal("aah", 9, 10)))));
+        Lyrics lyrics = SpicyLyricsProvider.buildOfficialLyrics(body);
+        assertNotNull(lyrics);
+        assertEquals(List.of("first", "ooh", "second", "aah"), LyricsLine.texts(lyrics.lines()));
+        assertTtmlRoundTrip(lyrics, 4, true);
+    }
+
+    // -- Unsynced official lyrics --
+
+    private static Lyrics lyrics(String text, boolean synced) {
+        return new Lyrics(List.of(new LyricsLine(synced ? 1000 : LyricsLine.NO_TIME, text)),
+                "SpicyLyrics", synced, null, null, null, null, null, null, null, null, null, null);
+    }
+
+    @Test
+    public void unsyncedOfficialLyricsDoNotHideSyncedFallback() throws Exception {
+        Lyrics unsynced = lyrics("official", false);
+        Lyrics synced = lyrics("fallback", true);
+        assertSame(synced, SpicyLyricsProvider.firstSynced(() -> unsynced, () -> synced));
+        assertSame(unsynced, SpicyLyricsProvider.firstSynced(() -> unsynced, () -> null));
+        assertSame(unsynced, SpicyLyricsProvider.firstSynced(() -> unsynced, () -> {
+            throw new IOException("offline");
+        }));
     }
 
     @Test
@@ -86,23 +133,6 @@ public class SpicyLyricsProviderStaticTest {
         Lyrics lyrics = SpicyLyricsProvider.buildFallbackLyrics(root);
         assertNotNull(lyrics);
         assertTtmlRoundTrip(lyrics, 2, true);
-    }
-
-    @Test
-    public void fallbackSyncedLyricsUseTtml() throws JSONException {
-        JSONObject root = new JSONObject().put("hasLyrics", true)
-                .put("syncedLyrics", "[00:01.00]Hello\n[00:02.00]World");
-        Lyrics lyrics = SpicyLyricsProvider.buildFallbackLyrics(root);
-        assertNotNull(lyrics);
-        assertTtmlRoundTrip(lyrics, 2, true);
-    }
-
-    @Test
-    public void fallbackPlainLyricsUseUnsyncedTtml() throws JSONException {
-        JSONObject root = new JSONObject().put("hasLyrics", true).put("lyrics", "Hello\nWorld");
-        Lyrics lyrics = SpicyLyricsProvider.buildFallbackLyrics(root);
-        assertNotNull(lyrics);
-        assertTtmlRoundTrip(lyrics, 2, false);
     }
 
     // -- usableUrl --
