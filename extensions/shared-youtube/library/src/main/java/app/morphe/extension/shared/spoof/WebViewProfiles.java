@@ -7,29 +7,22 @@
 
 package app.morphe.extension.shared.spoof;
 
-import android.os.Build;
 import android.webkit.CookieManager;
 import android.webkit.WebStorage;
 import android.webkit.WebView;
 
 import androidx.annotation.Nullable;
 
-import java.lang.reflect.InvocationHandler;
-import java.lang.reflect.Method;
-import java.util.Arrays;
 import java.util.concurrent.FutureTask;
 import java.util.concurrent.TimeUnit;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.utils.WebViewProfile;
 
 /**
  * Profiles of the WebView, each with its own cookies and storage, so each web client has its own web sign in:
  * Mobile Web uses the default profile, and Web uses a profile of its own.
- * <p>
- * Android has no API for profiles. The androidx library of the app calls them through the interfaces
- * of the support library of the WebView, and the same calls are made here: the WebView gives each interface
- * as an InvocationHandler, which runs the method of the WebView with the same name.
  * If the WebView has no profiles, Web uses the default profile, and the web clients share the web sign in.
  * <p>
  * The profiles are used on the main thread only, as the androidx library uses them.
@@ -40,29 +33,16 @@ public final class WebViewProfiles {
      */
     private static final String WEB_PROFILE_NAME = "MorpheWeb";
 
-    private static final String MULTI_PROFILE_FEATURE = "MULTI_PROFILE";
-
-    private static final String SUPPORT_LIBRARY_GLUE_CLASS = "org.chromium.support_lib_glue.SupportLibReflectionUtil";
-
-    private static final String BOUNDARY_INTERFACE_PACKAGE = "org.chromium.support_lib_boundary.";
-
     /**
      * How long a call off the main thread waits for the main thread to find the profile.
      */
     private static final long MAIN_THREAD_TIMEOUT_MILLISECONDS = 5000;
 
     /**
-     * The support library of the WebView, or null if the profile of Web was not found yet,
-     * or the WebView has no profiles. Main thread only.
-     */
-    @Nullable
-    private static InvocationHandler webViewFactory;
-
-    /**
      * The profile of Web, or null if it was not found yet, or the WebView has no profiles. Main thread only.
      */
     @Nullable
-    private static InvocationHandler webProfile;
+    private static WebViewProfile webProfile;
 
     /**
      * The cookies of Web: of its profile, or the default cookies if the WebView has no profiles.
@@ -72,23 +52,6 @@ public final class WebViewProfiles {
     private static volatile CookieManager webCookieManager;
 
     private WebViewProfiles() {
-    }
-
-    /**
-     * Calls a method of an interface of the support library of the WebView.
-     */
-    @Nullable
-    private static Object call(InvocationHandler handler, String interfaceName, String methodName,
-                               Class<?>[] parameterTypes, Object... arguments) throws Exception {
-        Method method = Class.forName(BOUNDARY_INTERFACE_PACKAGE + interfaceName)
-                .getMethod(methodName, parameterTypes);
-        try {
-            return handler.invoke(null, method, arguments);
-        } catch (Exception ex) {
-            throw ex;
-        } catch (Throwable throwable) {
-            throw new IllegalStateException(throwable);
-        }
     }
 
     /**
@@ -102,38 +65,9 @@ public final class WebViewProfiles {
         if (cookieManager != null) {
             return cookieManager;
         }
-        try {
-            // The class loader of the WebView is available since Android 9. Before it, the WebView has no profiles.
-            InvocationHandler factory = null;
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                Class<?> glue = Class.forName(SUPPORT_LIBRARY_GLUE_CLASS, false, WebView.getWebViewClassLoader());
-                factory = (InvocationHandler) glue.getDeclaredMethod("createWebViewProviderFactory").invoke(null);
-            }
-            String[] features = factory == null ? null : (String[]) call(factory,
-                    "WebViewProviderFactoryBoundaryInterface", "getSupportedFeatures", new Class<?>[0]);
-            if (features != null && Arrays.asList(features).contains(MULTI_PROFILE_FEATURE)) {
-                InvocationHandler store = (InvocationHandler) call(factory,
-                        "WebViewProviderFactoryBoundaryInterface", "getProfileStore", new Class<?>[0]);
-                InvocationHandler profile = store == null ? null : (InvocationHandler) call(store,
-                        "ProfileStoreBoundaryInterface", "getOrCreateProfile",
-                        new Class<?>[]{String.class}, WEB_PROFILE_NAME);
-                cookieManager = profile == null ? null : (CookieManager) call(profile,
-                        "ProfileBoundaryInterface", "getCookieManager", new Class<?>[0]);
-                if (cookieManager != null) {
-                    webViewFactory = factory;
-                    webProfile = profile;
-                }
-            } else {
-                Logger.printDebug(() -> "The WebView has no profiles, the web clients share the web sign in");
-            }
-        } catch (Exception ex) {
-            Logger.printInfo(() -> "Could not use the profiles of the WebView", ex);
-        }
-        if (cookieManager == null) {
-            webViewFactory = null;
-            webProfile = null;
-            cookieManager = CookieManager.getInstance();
-        }
+        WebViewProfile profile = WebViewProfile.getOrCreate(WEB_PROFILE_NAME);
+        webProfile = profile;
+        cookieManager = profile == null ? CookieManager.getInstance() : profile.getCookieManager();
         webCookieManager = cookieManager;
         return cookieManager;
     }
@@ -174,17 +108,10 @@ public final class WebViewProfiles {
     public static WebStorage getWebStorage(ClientType client) {
         if (client == ClientType.WEB) {
             findWebProfile();
-            InvocationHandler profile = webProfile;
-            if (profile != null) {
-                try {
-                    WebStorage storage = (WebStorage) call(profile, "ProfileBoundaryInterface",
-                            "getWebStorage", new Class<?>[0]);
-                    if (storage != null) {
-                        return storage;
-                    }
-                } catch (Exception ex) {
-                    Logger.printInfo(() -> "Could not read the storage of the profile of Web", ex);
-                }
+            WebViewProfile profile = webProfile;
+            WebStorage storage = profile == null ? null : profile.getWebStorage();
+            if (storage != null) {
+                return storage;
             }
         }
         return WebStorage.getInstance();
@@ -199,20 +126,9 @@ public final class WebViewProfiles {
             return;
         }
         findWebProfile();
-        InvocationHandler factory = webViewFactory;
-        if (factory == null) {
-            return;
-        }
-        try {
-            InvocationHandler provider = (InvocationHandler) call(factory,
-                    "WebViewProviderFactoryBoundaryInterface", "createWebView",
-                    new Class<?>[]{WebView.class}, webView);
-            if (provider != null) {
-                call(provider, "WebViewProviderBoundaryInterface", "setProfile",
-                        new Class<?>[]{String.class}, WEB_PROFILE_NAME);
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "Could not set the profile of Web", ex);
+        WebViewProfile profile = webProfile;
+        if (profile != null) {
+            profile.setProfileOf(webView);
         }
     }
 }
