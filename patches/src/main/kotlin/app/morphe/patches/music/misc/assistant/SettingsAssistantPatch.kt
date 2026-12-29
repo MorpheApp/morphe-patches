@@ -7,51 +7,20 @@
 
 package app.morphe.patches.music.misc.assistant
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.patch.patch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 import app.morphe.patches.music.shared.MusicActivityOnCreateFingerprint
-import app.morphe.patches.shared.misc.assistant.SETTINGS_ASSISTANT_EXTENSION_CLASS
-import app.morphe.patches.shared.misc.assistant.settingsAssistantManifestPatch
-import app.morphe.patches.shared.misc.settings.preference.ListPreference
-import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
-import app.morphe.util.setExtensionIsPatchIncluded
-
-private const val EXTENSION_CLASS = "Lapp/morphe/extension/music/settings/assistant/MusicSettingsAssistantHost;"
+import app.morphe.patches.shared.misc.assistant.settingsAssistantPatch
 
 @Suppress("unused")
-val settingsAssistantPatch = patch(
-    name = "Settings assistant",
-    description = "Adds AI search to the settings search: describe what you want to do, " +
-            "and on-device Gemini Nano or a downloaded AI model finds the settings."
-) {
-    compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
+val settingsAssistantPatch = settingsAssistantPatch(
+    block = {
+        dependsOn(settingsPatch)
 
-    dependsOn(
-        settingsPatch,
-        settingsAssistantManifestPatch()
-    )
-
-    extendWith("extensions/assistant.mpe")
-
-    execute {
-        setExtensionIsPatchIncluded(SETTINGS_ASSISTANT_EXTENSION_CLASS)
-
-        PreferenceScreen.MORPHE_SETTINGS.addPreferences(
-            noTitleUnsortedPreferenceCategory(
-                ListPreference(
-                    key = "morphe_settings_ai_search_type",
-                    tag = "app.morphe.extension.assistant.AiSearchTypePreference"
-                )
-            )
-        )
-
-        MusicActivityOnCreateFingerprint.method.addInstruction(
-            0,
-            "invoke-static { p0 }, $EXTENSION_CLASS->" +
-                    "onMainActivityCreated(Landroid/app/Activity;)V"
-        )
-    }
-}
+        compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
+    },
+    hostExtensionClass = "Lapp/morphe/extension/music/settings/assistant/MusicSettingsAssistantHost;",
+    mainActivityOnCreateFingerprint = MusicActivityOnCreateFingerprint,
+    preferenceScreen = PreferenceScreen.MORPHE_SETTINGS,
+)

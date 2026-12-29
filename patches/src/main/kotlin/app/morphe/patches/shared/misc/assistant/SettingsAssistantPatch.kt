@@ -7,13 +7,20 @@
 
 package app.morphe.patches.shared.misc.assistant
 
+import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
+import app.morphe.patcher.patch.PatchDefinition
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
+import app.morphe.patches.shared.misc.settings.preference.BasePreferenceScreen
+import app.morphe.patches.shared.misc.settings.preference.ListPreference
+import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
+import app.morphe.util.setExtensionIsPatchIncluded
 
 /**
  * Its isPatchIncluded() tells the extension of each app that the settings search has AI search.
  */
-internal const val SETTINGS_ASSISTANT_EXTENSION_CLASS =
+private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/shared/patches/SettingsAssistantPatch;"
 
 /**
@@ -41,5 +48,47 @@ fun settingsAssistantManifestPatch() = patch {
                 }
             }
         }
+    }
+}
+
+/**
+ * Patch shared with YouTube, YT Music and Reddit.
+ *
+ * @param hostExtensionClass Extension class that connects the settings of the app to the assistant.
+ * @param preferenceScreen Screen of the AI search setting, or null if the extension adds it.
+ */
+internal fun settingsAssistantPatch(
+    block: PatchDefinition.() -> Unit,
+    hostExtensionClass: String,
+    mainActivityOnCreateFingerprint: Fingerprint,
+    preferenceScreen: BasePreferenceScreen.PreferenceContainer? = null,
+) = patch(
+    name = "Settings assistant",
+    description = "Adds AI search to the settings search: describe what you want to do, " +
+            "and on-device Gemini Nano or a downloaded AI model finds the settings."
+) {
+    block()
+
+    dependsOn(settingsAssistantManifestPatch())
+
+    extendWith("extensions/assistant.mpe")
+
+    execute {
+        setExtensionIsPatchIncluded(EXTENSION_CLASS)
+
+        preferenceScreen?.addPreferences(
+            noTitleUnsortedPreferenceCategory(
+                ListPreference(
+                    key = "morphe_settings_ai_search_type",
+                    tag = "app.morphe.extension.assistant.AiSearchTypePreference"
+                )
+            )
+        )
+
+        mainActivityOnCreateFingerprint.method.addInstruction(
+            0,
+            "invoke-static { p0 }, $hostExtensionClass->" +
+                    "onMainActivityCreated(Landroid/app/Activity;)V"
+        )
     }
 }
