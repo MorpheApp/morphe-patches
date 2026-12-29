@@ -12,6 +12,7 @@ package app.morphe.extension.youtube.sponsorblock.ui;
 
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.RectF;
 import android.graphics.drawable.GradientDrawable;
@@ -33,6 +34,7 @@ import app.morphe.extension.shared.sponsorblock.SegmentPlaybackController;
 import app.morphe.extension.shared.sponsorblock.objects.SponsorSegment;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.youtube.patches.GlassPlayerControlsPatch;
+import app.morphe.extension.youtube.patches.HidePlayerOverlayButtonsPatch;
 import app.morphe.extension.youtube.patches.LegacyPlayerControlsPatch;
 import app.morphe.extension.youtube.settings.Settings;
 
@@ -88,7 +90,9 @@ public class SkipSponsorButton extends FrameLayout {
 
         if (GlassPlayerControlsPatch.Surface.SKIP_BUTTONS.isGlass()) {
             glassBackground = new GradientDrawable();
-            glassBackground.setColor(background.getColor());
+            // As dark as the player buttons, as the background of the app would hide the glass.
+            glassBackground.setColor(Color.argb(
+                    HidePlayerOverlayButtonsPatch.CONTROL_BUTTONS_BACKGROUND_OPACITY * 255 / 100, 0, 0, 0));
             skipSponsorBtnContainer.setBackground(GlassPlayerControlsPatch.toGlass(
                     glassBackground, GlassPlayerControlsPatch.Surface.SKIP_BUTTONS));
         } else {
