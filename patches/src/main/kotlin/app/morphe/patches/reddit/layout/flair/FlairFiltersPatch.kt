@@ -13,6 +13,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patches.reddit.ad.ListingFingerprint
 import app.morphe.patches.reddit.ad.filterListingChildren
+import app.morphe.patches.reddit.misc.postdetails.postDetailsPatch
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_24_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
@@ -33,7 +34,7 @@ val flairFiltersPatch = patch(
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 
-    dependsOn(settingsPatch, versionCheckPatch)
+    dependsOn(settingsPatch, versionCheckPatch, postDetailsPatch)
 
     execute {
         // Old feeds.
@@ -43,7 +44,7 @@ val flairFiltersPatch = patch(
         FeedElementProcessorFingerprint.method.addInstructions(
             0,
             """
-                invoke-static { p2 }, $EXTENSION_CLASS->filterFeedElements(Ljava/util/List;)Ljava/util/List;
+                invoke-static { p1, p2 }, $EXTENSION_CLASS->filterFeedElements(Ljava/lang/Object;Ljava/util/List;)Ljava/util/List;
                 move-result-object p2
             """
         )

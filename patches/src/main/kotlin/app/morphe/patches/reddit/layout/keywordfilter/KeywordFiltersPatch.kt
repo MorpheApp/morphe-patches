@@ -14,6 +14,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.reddit.ad.ListingFingerprint
 import app.morphe.patches.reddit.ad.filterListingChildren
 import app.morphe.patches.reddit.layout.flair.FeedElementProcessorFingerprint
+import app.morphe.patches.reddit.misc.postdetails.postDetailsPatch
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.patches.reddit.shared.LinkConstructorFingerprint
@@ -32,7 +33,7 @@ val keywordFiltersPatch = patch(
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 
-    dependsOn(settingsPatch)
+    dependsOn(settingsPatch, postDetailsPatch)
 
     execute {
         // Old feeds.

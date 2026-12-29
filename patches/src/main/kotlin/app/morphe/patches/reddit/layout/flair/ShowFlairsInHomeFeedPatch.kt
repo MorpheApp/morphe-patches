@@ -12,8 +12,8 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
+import app.morphe.patches.reddit.misc.postdetails.postDetailsPatch
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_24_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_45_0_or_greater
@@ -43,7 +43,7 @@ val showFlairsInHomeFeedPatch = patch(
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 
-    dependsOn(settingsPatch, versionCheckPatch)
+    dependsOn(settingsPatch, versionCheckPatch, postDetailsPatch)
 
     execute {
         if (!is_2026_24_0_or_greater) {
@@ -392,17 +392,13 @@ val showFlairsInHomeFeedPatch = patch(
             )
         }
 
-        FeedElementProcessorFingerprint.method.apply {
-            val elementsRegister = p0Register + 2
-
-            addInstructions(
-                0,
-                """
-                    invoke-static { v$elementsRegister }, $EXTENSION_CLASS->showHomeFlairs(Ljava/util/List;)Ljava/util/List;
-                    move-result-object v$elementsRegister
-                """
-            )
-        }
+        FeedElementProcessorFingerprint.method.addInstructions(
+            0,
+            """
+                invoke-static { p1, p2 }, $EXTENSION_CLASS->showHomeFlairs(Ljava/lang/Object;Ljava/util/List;)Ljava/util/List;
+                move-result-object p2
+            """
+        )
 
         // After a feed page is shown, Reddit loads the full posts of the page in the background,
         // and the full posts include the flairs. This secondary fetch is removed for post previews,
