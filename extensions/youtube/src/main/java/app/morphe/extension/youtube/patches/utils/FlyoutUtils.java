@@ -71,6 +71,7 @@ import app.morphe.extension.youtube.patches.FeedVideoActionsPatch;
 import app.morphe.extension.youtube.patches.LocalQueuePatch;
 import app.morphe.extension.youtube.patches.LoopCountPatch;
 import app.morphe.extension.youtube.patches.MarkAsWatchedPatch;
+import app.morphe.extension.youtube.patches.OpenChannelFromFeedMenuPatch;
 import app.morphe.extension.youtube.patches.PictureinPictureButtonPatch;
 import app.morphe.extension.youtube.patches.PlaylistCleanupPatch;
 import app.morphe.extension.youtube.patches.PostImageDownloadPatch;
@@ -1172,6 +1173,11 @@ public final class FlyoutUtils {
                 );
             }
 
+            // Not in the menu of the video player, which shows the channel below the video.
+            if (OpenChannelFromFeedMenuPatch.isPatchIncluded() && !flyoutVideoId.isEmpty()) {
+                nextButtonIndex = OpenChannelFromFeedMenuPatch.addFlyoutButton(flyoutPanel, nextButtonIndex);
+            }
+
             nextButtonIndex = ChannelWhitelist.addFlyoutButtons(flyoutPanel, nextButtonIndex, isMyTabHistoryFlyout);
         } else if (PlaylistCleanupPatch.isPatchIncluded()) {
             nextButtonIndex = PlaylistCleanupPatch.addFlyoutButton(flyoutPanel, nextButtonIndex);
@@ -1958,6 +1964,7 @@ public final class FlyoutUtils {
                 // An empty typed ID must clear the previous menu's video as well.
                 flyoutVideoId = videoId;
                 flyoutPlaylistId = "";
+                flyoutChannelIdRequest = null;
             }
             return;
         }

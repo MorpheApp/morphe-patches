@@ -31,6 +31,7 @@ import app.morphe.extension.shared.innertube.queue.PlaylistQueueRenderer.Navigat
 import app.morphe.extension.shared.innertube.queue.PlaylistQueueRenderer.WatchEndpoint;
 import app.morphe.extension.youtube.patches.playback.speed.RememberPlaybackSpeedPatch;
 import app.morphe.extension.youtube.patches.queue.NativePlaylistQueuePatch;
+import app.morphe.extension.youtube.shared.ChannelIds;
 import app.morphe.extension.youtube.shared.PlayerType;
 
 @SuppressWarnings("unused")
@@ -72,6 +73,8 @@ public final class LoadVideoPatch {
      * How long to wait before checking again if the player is still being dismissed.
      */
     private static final long DISMISS_CHECK_DELAY_MILLISECONDS = 100;
+
+    private static final String CHANNEL_PATH_PREFIX = "/channel/";
 
     private static WeakReference<PlayerInterface> playerInterfaceRef = new WeakReference<>(null);
 
@@ -214,7 +217,7 @@ public final class LoadVideoPatch {
 
     /**
      * Opens a link of YouTube the same as a tap in the app does: the link is turned into the command
-     * of the app, such as a video with its playlist and start time, or a playlist page.
+     * of the app, such as a video with its playlist and start time, or the page of a playlist or a channel.
      * Other links open the same as a link tapped outside the app.
      * Must be called from the main thread.
      *
@@ -328,6 +331,10 @@ public final class LoadVideoPatch {
                 command.setWatchEndpoint(watch);
             } else if ("/playlist".equals(path) && playlistId != null) {
                 command.setBrowseEndpoint(BrowseEndpoint.newBuilder().setBrowseId("VL" + playlistId));
+            } else if (path != null && path.startsWith(CHANNEL_PATH_PREFIX)
+                    && ChannelIds.isChannelId(path.substring(CHANNEL_PATH_PREFIX.length()))) {
+                command.setBrowseEndpoint(BrowseEndpoint.newBuilder()
+                        .setBrowseId(path.substring(CHANNEL_PATH_PREFIX.length())));
             } else {
                 command = null;
             }
