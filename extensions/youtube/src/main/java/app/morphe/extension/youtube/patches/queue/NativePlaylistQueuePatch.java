@@ -2928,24 +2928,7 @@ public final class NativePlaylistQueuePatch {
                 selectionNeedsPublishing = true;
                 pendingSelection = null;
 
-                // Let the original navigation/response callback finish first.
-                Utils.runOnMainThread(() -> {
-                    try {
-                        refreshNotificationControls();
-                        PlaylistController controller = readyController();
-                        if (controller == null) {
-                            return;
-                        }
-                        if (controller.patch_getModel() == publishedModel) {
-                            refreshOwnedPanel(videoId);
-                        } else {
-                            updateController(controller);
-                        }
-                    } catch (Exception ex) {
-                        Logger.printException(() -> "Selection refresh failure", ex);
-                    }
-                });
-
+                refreshSelection(videoId);
                 return;
             }
         }
@@ -2956,6 +2939,10 @@ public final class NativePlaylistQueuePatch {
             if (returningController != null) {
                 updateController(returningController);
             }
+        } else if (selectionNeedsPublishing) {
+            // The Next and Previous buttons, and the end of a video, change the selection
+            // without a tapped row, so there is no pending selection.
+            refreshSelection(videoId);
         }
         loadPlaylistWindow();
     }
@@ -3375,6 +3362,26 @@ public final class NativePlaylistQueuePatch {
                 });
             });
         }
+    }
+
+    private static void refreshSelection(String videoId) {
+        // Let the original navigation/response callback finish first.
+        Utils.runOnMainThread(() -> {
+            try {
+                refreshNotificationControls();
+                PlaylistController controller = readyController();
+                if (controller == null) {
+                    return;
+                }
+                if (controller.patch_getModel() == publishedModel) {
+                    refreshOwnedPanel(videoId);
+                } else {
+                    updateController(controller);
+                }
+            } catch (Exception ex) {
+                Logger.printException(() -> "refreshSelection failure", ex);
+            }
+        });
     }
 
     private static void refreshOwnedPanel(String videoId) {
