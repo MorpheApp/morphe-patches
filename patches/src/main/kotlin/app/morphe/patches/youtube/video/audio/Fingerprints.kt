@@ -68,36 +68,3 @@ internal object VideoFormatsMaxFrameRateGetterFingerprint : Fingerprint(
         )
     )
 )
-
-/**
- * Listener of audio focus changes. If playback is casting, it gives up audio focus and ignores the change.
- * The first match reads if playback is casting.
- */
-internal object PlaybackAudioFocusChangeFingerprint : Fingerprint(
-    name = "onAudioFocusChange",
-    returnType = "V",
-    parameters = listOf("I"),
-    filters = listOf(
-        fieldAccess(opcode = Opcode.IGET_BOOLEAN),
-        string("onAudioFocusChange: %d, since we are casting, abandon audio focus anyways.")
-    )
-)
-
-/**
- * Requests audio focus, unless playback is casting. The first match reads if playback is casting.
- *
- * 21.51+ has a second method that also accepts a delayed audio focus gain, and a server flag
- * selects which one is used. Use only with matchAll().
- */
-internal object PlaybackAudioFocusRequestFingerprint : Fingerprint(
-    name = "run",
-    returnType = "V",
-    parameters = listOf(),
-    filters = listOf(
-        fieldAccess(
-            reference = { PlaybackAudioFocusChangeFingerprint.instructionMatches.first().fieldReference },
-            opcode = Opcode.IGET_BOOLEAN
-        ),
-        string("AudioFocus Requested")
-    )
-)

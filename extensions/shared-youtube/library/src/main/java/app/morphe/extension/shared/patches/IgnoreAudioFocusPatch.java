@@ -5,11 +5,11 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.youtube.patches;
+package app.morphe.extension.shared.patches;
 
 import android.media.AudioManager;
 
-import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 
 @SuppressWarnings("unused")
 public final class IgnoreAudioFocusPatch {
@@ -20,7 +20,7 @@ public final class IgnoreAudioFocusPatch {
      * @param casting If playback is casting, where the app does not request audio focus.
      */
     public static boolean skipAudioFocusRequest(boolean casting) {
-        return casting || Settings.IGNORE_AUDIO_FOCUS.get();
+        return casting || SharedYouTubeSettings.IGNORE_AUDIO_FOCUS.get();
     }
 
     /**
@@ -32,6 +32,6 @@ public final class IgnoreAudioFocusPatch {
      * @param casting If playback is casting, where the app gives up audio focus and ignores the change.
      */
     public static boolean ignoreAudioFocusChange(boolean casting, int focusChange) {
-        return casting || (focusChange <= AudioManager.AUDIOFOCUS_LOSS && Settings.IGNORE_AUDIO_FOCUS.get());
+        return casting || (focusChange <= AudioManager.AUDIOFOCUS_LOSS && SharedYouTubeSettings.IGNORE_AUDIO_FOCUS.get());
     }
 }
