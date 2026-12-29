@@ -1,3 +1,9 @@
+## [2.9.0-dev.6](https://github.com/MorpheApp/morphe-patches/compare/v2.9.0-dev.5...v2.9.0-dev.6) (2026-12-29)
+
+### ✨ New Features
+
+* **YouTube - SponsorBlock:** Show and undo your segment votes ([6c3deb0](https://github.com/MorpheApp/morphe-patches/commit/6c3deb08a9b666847a9cce6c6c79c18e1ba3df59))
+
 ## [2.9.0-dev.5](https://github.com/MorpheApp/morphe-patches/compare/v2.9.0-dev.4...v2.9.0-dev.5) (2026-12-29)
 
 ### ✨ New Features
