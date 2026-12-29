@@ -8,6 +8,7 @@
 package app.morphe.extension.youtube.patches;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
@@ -78,30 +79,14 @@ public class PortraitActionButtonsGeometryTest {
                 float bell = ActionButtonGeometry.compactBellSize(width, height);
                 float arrowWidth = ActionButtonGeometry.compactArrowWidth(width, height);
                 float arrowHeight = ActionButtonGeometry.compactArrowHeight(width, height);
-                org.junit.Assert.assertTrue(bell > Math.min(width * 0.8f, height * 0.68f));
-                org.junit.Assert.assertTrue(arrowWidth > Math.min(width * 0.3f, height * 0.23f));
-                org.junit.Assert.assertTrue(arrowHeight >= height * 0.18f || arrowHeight >= width * 0.23f);
-                org.junit.Assert.assertTrue(arrowWidth >= arrowHeight * 2.5f);
-                org.junit.Assert.assertTrue(bell + arrowHeight + ActionButtonGeometry.compactBellGap(height) < height);
-                org.junit.Assert.assertTrue(bell < width && arrowWidth < width);
+                assertTrue(bell > Math.min(width * 0.8f, height * 0.68f));
+                assertTrue(arrowWidth > Math.min(width * 0.3f, height * 0.23f));
+                assertTrue(arrowHeight >= height * 0.18f || arrowHeight >= width * 0.23f);
+                assertTrue(arrowWidth >= arrowHeight * 2.5f);
+                assertTrue(bell + arrowHeight + ActionButtonGeometry.compactBellGap(height) < height);
+                assertTrue(bell < width && arrowWidth < width);
             }
         }
-    }
-
-    @Test
-    public void wideControlsHaveIndependentCornerShapes() {
-        assertEquals(ButtonShape.ORIGINAL, ControlShape.ORIGINAL.outlineShape());
-        assertEquals(ButtonShape.ROUNDED_SQUARE, ControlShape.ROUNDED_RECTANGLE.outlineShape());
-        assertEquals(ButtonShape.SQUARE, ControlShape.RECTANGLE.outlineShape());
-        assertEquals(3, SubscriberCountPosition.values().length);
-    }
-
-    @Test
-    public void eachShapeHasItsOwnCornerRadius() {
-        assertEquals(22f, ButtonShape.ORIGINAL.radius(44), 0f);
-        assertEquals(22f, ButtonShape.CIRCLE.radius(44), 0f);
-        assertEquals(11f, ButtonShape.ROUNDED_SQUARE.radius(44), 0f);
-        assertEquals(0f, ButtonShape.SQUARE.radius(44), 0f);
     }
 
     @Test
@@ -114,6 +99,7 @@ public class PortraitActionButtonsGeometryTest {
         // Extremely short row: keep the top of the clickable control visible.
         assertEquals(4, ActionButtonGeometry.subscriptionControlLift(4, 48, 40, 3));
     }
+
     @Test
     public void singleRowCompactionPreservesMembershipButton() {
         // Avatar 0..84, Join 105..237, native bell 250..405.

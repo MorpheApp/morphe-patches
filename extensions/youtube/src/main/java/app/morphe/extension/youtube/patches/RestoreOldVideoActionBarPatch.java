@@ -1313,4 +1313,3 @@ public class RestoreOldVideoActionBarPatch {
         return original && !FIX_VIDEO_ACTION_BAR;
     }
 }
-

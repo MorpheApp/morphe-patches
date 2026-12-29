@@ -17,8 +17,10 @@ import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
@@ -26,12 +28,24 @@ import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
+import app.morphe.extension.shared.ui.AfterAttached;
 import app.morphe.extension.shared.ui.ViewDirection;
 
 /** Restack the native notification artwork without replacing its button or click handler. */
 final class CompactBellIcons extends Drawable implements View.OnAttachStateChangeListener {
     private static final Map<View, CompactBellIcons> active = new WeakHashMap<>();
+
+    /** A row that is shown again, such as by scrolling back to it, is not always laid out again. */
+    private static final AfterAttached shownAgain = new AfterAttached() {
+        @Override
+        public void onViewAttachedToWindow(@NonNull View control) {
+            control.removeOnAttachStateChangeListener(this);
+            PortraitActionButtonsPatch.onLayout((ViewGroup) control);
+        }
+    };
+
     private final WeakReference<ImageView> bell;
     private final WeakReference<ImageView> arrow;
     private final float bellAlpha;
@@ -75,6 +89,7 @@ final class CompactBellIcons extends Drawable implements View.OnAttachStateChang
 
     private record IconPair(ImageView bell, ImageView arrow) {}
 
+    @Nullable
     private static IconPair findPair(View control) {
         if (!(control instanceof ViewGroup group)) return null;
         List<ImageView> icons = new ArrayList<>(2);
@@ -114,7 +129,7 @@ final class CompactBellIcons extends Drawable implements View.OnAttachStateChang
         IconPair pair = findPair(control);
         if (pair == null) {
             // Native artwork may be mounted after the channel header's first layout.
-            control.postDelayed(() -> {
+            Utils.runOnMainThreadDelayed(() -> {
                 if (control.isAttachedToWindow() && !active.containsKey(control) && findPair(control) != null) {
                     applyStandalone(control);
                 }
@@ -147,7 +162,7 @@ final class CompactBellIcons extends Drawable implements View.OnAttachStateChang
     private static boolean collect(View view, List<ImageView> icons, int depth, boolean nativeNotification) {
         if (depth > 6 || view.getVisibility() != View.VISIBLE) return true;
         if ((!nativeNotification && ElementHostsPatch.getTexts(view).stream().anyMatch(text -> text != null && !text.toString().isBlank()))
-                || view instanceof android.widget.TextView text && text.length() != 0) return false;
+                || view instanceof TextView text && text.length() != 0) return false;
         if (view instanceof ImageView image) {
             if (image.getWidth() > 0 && image.getHeight() > 0) {
                 icons.add(image);
@@ -177,7 +192,10 @@ final class CompactBellIcons extends Drawable implements View.OnAttachStateChang
     }
 
     @Override public void onViewAttachedToWindow(View view) {}
-    @Override public void onViewDetachedFromWindow(View view) { restore(view); }
+    @Override public void onViewDetachedFromWindow(View view) {
+        restore(view);
+        view.addOnAttachStateChangeListener(shownAgain);
+    }
 
     @Override public void draw(@NonNull Canvas canvas) {
         drawIcon(canvas, bell.get(), bellBounds, bellInk, true);
@@ -223,7 +241,7 @@ final class CompactBellIcons extends Drawable implements View.OnAttachStateChang
         }
     }
 
-    private static void drawIcon(Canvas canvas, ImageView image, RectF target, Rect ink, boolean preserveAspect) {
+    private static void drawIcon(Canvas canvas, @Nullable ImageView image, RectF target, Rect ink, boolean preserveAspect) {
         if (image == null || image.getWidth() <= 0 || image.getHeight() <= 0) return;
         Drawable drawable = image.getDrawable();
         if (drawable == null) {

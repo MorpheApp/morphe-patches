@@ -12,30 +12,41 @@ import android.view.ViewGroup;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.components.ContextInterface;
+import app.morphe.extension.shared.settings.BooleanSetting;
+import app.morphe.extension.shared.settings.EnumSetting;
 import app.morphe.extension.youtube.settings.Settings;
 
 /** The watch page action bar. Fullscreen quick actions and Shorts have separate templates. */
 @SuppressWarnings("unused")
 public final class PortraitActionButtonsPatch {
-    private static final boolean ENABLED = isPatchIncluded() && Settings.CUSTOMIZE_PORTRAIT_BUTTONS.get()
-            && !Settings.HIDE_ACTION_BAR.get();
-    static final boolean SHOW_SUBSCRIBERS = ENABLED && Settings.SHOW_ACTION_BAR_SUBSCRIBERS.get()
-            && !Settings.HIDE_CHANNEL_PROFILE_BUTTON.get() && !Settings.HIDE_CHANNEL_PROFILE_SUBSCRIBE_BUTTON.get()
-            && !Settings.HIDE_CHANNEL_BAR.get();
+    private static final boolean ENABLED = isPatchIncluded()
+            && Settings.CUSTOMIZE_PORTRAIT_BUTTONS.isAvailable() && Settings.CUSTOMIZE_PORTRAIT_BUTTONS.get();
+    static final boolean SHOW_SUBSCRIBERS = isEnabled(Settings.SHOW_ACTION_BAR_SUBSCRIBERS);
     static final boolean SUBSCRIBERS_SUFFIX = SHOW_SUBSCRIBERS && Settings.PORTRAIT_SUBSCRIBERS_SUFFIX.get();
-    static final boolean SINGLE_ROW = ENABLED && Settings.PORTRAIT_SINGLE_ROW.get()
+    static final boolean SINGLE_ROW = isEnabled(Settings.PORTRAIT_SINGLE_ROW)
             && !Utils.isTablet() && !Settings.DISABLE_LAYOUT_UPDATES.get();
     static final boolean SINGLE_ROW_COMPACT = SINGLE_ROW && Settings.COMPACT_PORTRAIT_SINGLE_ROW.get();
     static final SubscriberCountPosition COUNT_POSITION = Settings.PORTRAIT_SUBSCRIBER_COUNT_POSITION.get();
-    static final ControlShape RATING_SHAPE = ENABLED ? Settings.PORTRAIT_RATING_SHAPE.get() : ControlShape.ORIGINAL;
-    static final ControlShape SUBSCRIBE_SHAPE = ENABLED ? Settings.PORTRAIT_SUBSCRIBE_SHAPE.get() : ControlShape.ORIGINAL;
-    static final boolean COMPACT_BELL = ENABLED && Settings.COMPACT_PORTRAIT_BELL.get()
-            && !Settings.HIDE_CHANNEL_PROFILE_BUTTON.get() && !Settings.HIDE_CHANNEL_PROFILE_SUBSCRIBE_BUTTON.get()
-            && !Settings.HIDE_CHANNEL_BAR.get();
-    static final boolean COMPACT = ENABLED && Settings.COMPACT_ACTION_BUTTON_SPACING.get();
-    static final boolean ICONS_ONLY = ENABLED && Settings.HIDE_ACTION_BUTTON_LABELS.get();
-
+    static final ControlShape RATING_SHAPE = shapeOf(Settings.PORTRAIT_RATING_SHAPE);
+    static final ControlShape SUBSCRIBE_SHAPE = shapeOf(Settings.PORTRAIT_SUBSCRIBE_SHAPE);
+    static final boolean COMPACT_BELL = isEnabled(Settings.COMPACT_PORTRAIT_BELL);
+    static final boolean COMPACT = isEnabled(Settings.COMPACT_ACTION_BUTTON_SPACING);
+    static final boolean ICONS_ONLY = isEnabled(Settings.HIDE_ACTION_BUTTON_LABELS);
     static final ButtonShape SHAPE = ICONS_ONLY ? Settings.PORTRAIT_BUTTON_SHAPE.get() : ButtonShape.ORIGINAL;
+
+    /** If the Subscribe button or the bell changes, not only the subscriber count. */
+    static final boolean STYLE_SUBSCRIBE = COMPACT_BELL || SUBSCRIBE_SHAPE != ControlShape.ORIGINAL;
+    private static final boolean CHANGE_CHANNEL_ROW = !SINGLE_ROW && (SHOW_SUBSCRIBERS || STYLE_SUBSCRIBE);
+    private static final boolean CHANGE_BUTTONS = COMPACT || ICONS_ONLY || SINGLE_ROW || STYLE_SUBSCRIBE
+            || RATING_SHAPE != ControlShape.ORIGINAL;
+
+    private static boolean isEnabled(BooleanSetting setting) {
+        return ENABLED && setting.isAvailable() && setting.get();
+    }
+
+    private static ControlShape shapeOf(EnumSetting<ControlShape> setting) {
+        return ENABLED && setting.isAvailable() ? setting.get() : ControlShape.ORIGINAL;
+    }
 
     @SuppressWarnings("SameReturnValue")
     public static boolean isPatchIncluded() {
@@ -74,14 +85,12 @@ public final class PortraitActionButtonsPatch {
 
     /** Injection point. */
     public static void onLayout(ViewGroup host) {
-        if (!COMPACT && !COMPACT_BELL && !SINGLE_ROW && !SHOW_SUBSCRIBERS && !ICONS_ONLY
-                && RATING_SHAPE == ControlShape.ORIGINAL && SUBSCRIBE_SHAPE == ControlShape.ORIGINAL) return;
+        if (!CHANGE_CHANNEL_ROW && !CHANGE_BUTTONS) return;
         try {
-            if (!SINGLE_ROW && (SHOW_SUBSCRIBERS || COMPACT_BELL || SUBSCRIBE_SHAPE != ControlShape.ORIGINAL)) ChannelSubscriberCount.onLayout(host);
-            if (COMPACT || COMPACT_BELL || ICONS_ONLY || SINGLE_ROW || RATING_SHAPE != ControlShape.ORIGINAL
-                    || SUBSCRIBE_SHAPE != ControlShape.ORIGINAL) ActionButtonSpacing.onLayout(host, COMPACT, ICONS_ONLY);
+            if (CHANGE_CHANNEL_ROW) ChannelSubscriberCount.onLayout(host);
+            if (CHANGE_BUTTONS) ActionButtonSpacing.onLayout(host);
         } catch (Exception ex) {
-            Logger.printException(() -> "Portrait action button layout failure", ex);
+            Logger.printException(() -> "onLayout failure", ex);
         }
     }
 }

@@ -65,15 +65,14 @@ import app.morphe.extension.youtube.patches.AddToQueuePatch.NotLocalQueueAvailab
 import app.morphe.extension.youtube.patches.AddToQueuePatch.QueueType;
 import app.morphe.extension.youtube.patches.AmbientModePatch.DisableAmbientMode;
 import app.morphe.extension.youtube.patches.AutoplayRule;
-import app.morphe.extension.youtube.patches.ButtonShape;
-import app.morphe.extension.youtube.patches.ControlShape;
-import app.morphe.extension.youtube.patches.SubscriberCountPosition;
 import app.morphe.extension.youtube.patches.BackgroundPlaybackPatch.AutoPauseOnLockMode;
+import app.morphe.extension.youtube.patches.ButtonShape;
 import app.morphe.extension.youtube.patches.ChangeFormFactorPatch.FormFactor;
 import app.morphe.extension.youtube.patches.ChangeHeaderPatch.HeaderLogo;
 import app.morphe.extension.youtube.patches.ChangePipActionsPatch.PipAction;
 import app.morphe.extension.youtube.patches.ChangeStartPagePatch.StartPage;
 import app.morphe.extension.youtube.patches.ClassicSubscriptionsLayoutPatch;
+import app.morphe.extension.youtube.patches.ControlShape;
 import app.morphe.extension.youtube.patches.CustomSeekbarThumbPatch.ThumbScaleType;
 import app.morphe.extension.youtube.patches.DisableContinueWatchingPromptPatch.ContinueWatchingPromptMode;
 import app.morphe.extension.youtube.patches.DisableVideoCodecsPatch.HdrVideo;
@@ -119,6 +118,7 @@ import app.morphe.extension.youtube.patches.PlaybackBufferPatch.PlaybackBufferSi
 import app.morphe.extension.youtube.patches.PlaybackInFeedsPatch;
 import app.morphe.extension.youtube.patches.RestoreOldVideoActionBarPatch.VideoActionBarLayout;
 import app.morphe.extension.youtube.patches.ShortsActionButtonsPatch.DownloadActionButtonAvailability;
+import app.morphe.extension.youtube.patches.SubscriberCountPosition;
 import app.morphe.extension.youtube.patches.VersionCheckPatch;
 import app.morphe.extension.youtube.patches.WideSearchBarPatch.SearchbarType;
 import app.morphe.extension.youtube.patches.YouTubeGlassNavigationBar.GlassAvailability;
@@ -676,7 +676,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting COMPACT_PORTRAIT_BELL = new BooleanSetting("morphe_compact_portrait_bell", FALSE, true,
             parentsAll(parent(CUSTOMIZE_PORTRAIT_BUTTONS), parentNot(HIDE_CHANNEL_PROFILE_BUTTON), parentNot(HIDE_CHANNEL_PROFILE_SUBSCRIBE_BUTTON), parentNot(HIDE_CHANNEL_BAR)));
     public static final EnumSetting<ControlShape> PORTRAIT_SUBSCRIBE_SHAPE = new EnumSetting<>("morphe_portrait_subscribe_shape",
-            ControlShape.ORIGINAL, true, parentsAll(parent(CUSTOMIZE_PORTRAIT_BUTTONS), parentNot(HIDE_CHANNEL_PROFILE_BUTTON), parentNot(HIDE_CHANNEL_PROFILE_SUBSCRIBE_BUTTON)));
+            ControlShape.ORIGINAL, true, parentsAll(parent(CUSTOMIZE_PORTRAIT_BUTTONS), parentNot(HIDE_CHANNEL_PROFILE_BUTTON), parentNot(HIDE_CHANNEL_PROFILE_SUBSCRIBE_BUTTON), parentNot(HIDE_CHANNEL_BAR)));
     public static final BooleanSetting COMPACT_ACTION_BUTTON_SPACING = new BooleanSetting("morphe_compact_action_button_spacing", FALSE, true, parent(CUSTOMIZE_PORTRAIT_BUTTONS));
     public static final BooleanSetting HIDE_ACTION_BUTTON_LABELS = new BooleanSetting("morphe_hide_action_button_labels", FALSE, true, parent(CUSTOMIZE_PORTRAIT_BUTTONS));
     public static final EnumSetting<ButtonShape> PORTRAIT_BUTTON_SHAPE = new EnumSetting<>("morphe_portrait_button_shape", ButtonShape.ORIGINAL, true,
@@ -2140,4 +2140,3 @@ public class Settings extends SharedYouTubeSettings {
                 StringRef.sf("morphe_no_limit")));
     }
 }
-
