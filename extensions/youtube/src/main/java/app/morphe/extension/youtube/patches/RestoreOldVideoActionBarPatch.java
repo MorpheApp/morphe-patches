@@ -128,6 +128,12 @@ public class RestoreOldVideoActionBarPatch {
             || Settings.DISABLE_LAYOUT_UPDATES.get()
             ? VideoActionBarLayout.DEFAULT
             : Settings.VIDEO_ACTION_BAR_LAYOUT.get();
+    // A separate row keeps the native channel name and subscription controls together.
+    // Do not opt into the classic layout's request header overrides just to show the count.
+    private static final VideoActionBarLayout DISPLAY_LAYOUT = !Utils.isTablet() && !Settings.DISABLE_LAYOUT_UPDATES.get()
+            ? PortraitActionButtonsPatch.SINGLE_ROW ? VideoActionBarLayout.CLASSIC
+            : PortraitActionButtonsPatch.SHOW_SUBSCRIBERS ? VideoActionBarLayout.CLASSIC_TWO_ROWS : LAYOUT
+            : LAYOUT;
     private static final boolean FIX_VIDEO_ACTION_BAR = LAYOUT == VideoActionBarLayout.CLASSIC
             || LAYOUT == VideoActionBarLayout.CLASSIC_TWO_ROWS;
 
@@ -599,7 +605,7 @@ public class RestoreOldVideoActionBarPatch {
                 VideoActionBarViewModel actionBar = VideoActionBarViewModel.newBuilder()
                         .addAllActions(data.getActionsList())
                         .build();
-                VideoActionBarViewModel newActionBar = withButtonIcons(actionBar);
+                VideoActionBarViewModel newActionBar = styleActionBar(actionBar);
                 if (newActionBar == actionBar) {
                     return bytes;
                 }
@@ -620,23 +626,23 @@ public class RestoreOldVideoActionBarPatch {
 
             LockupModel lockupModel = model.getLockupModel();
             VideoActionBarViewModel actionBar = lockupModel.getViewModel().getVideoActionBarViewModel();
-            if (LAYOUT == VideoActionBarLayout.DEFAULT) {
+            if (DISPLAY_LAYOUT == VideoActionBarLayout.DEFAULT) {
                 // The layout of the server is kept, but the buttons that the server sends without an icon,
                 // such as the Save item of the More menu, get the icon of the button.
-                VideoActionBarViewModel newActionBar = withButtonIcons(actionBar);
+                VideoActionBarViewModel newActionBar = styleActionBar(actionBar);
                 return newActionBar == actionBar
                         ? bytes
                         : withActionBar(element, lockupModel, newActionBar).toByteArray();
             }
 
-            final boolean minimal = LAYOUT == VideoActionBarLayout.MINIMAL;
+            final boolean minimal = DISPLAY_LAYOUT == VideoActionBarLayout.MINIMAL;
             if (actionBar.getLayoutStyle() != (minimal ? LAYOUT_STYLE_CLASSIC : LAYOUT_STYLE_MINIMAL)) {
                 // The server sends the chosen layout, or a layout that is not changed.
                 if (actionBar.getLayoutStyle() != (minimal ? LAYOUT_STYLE_MINIMAL : LAYOUT_STYLE_CLASSIC)) {
                     return bytes;
                 }
 
-                VideoActionBarViewModel newActionBar = withButtonIcons(actionBar);
+                VideoActionBarViewModel newActionBar = styleActionBar(actionBar);
                 return newActionBar == actionBar
                         ? bytes
                         : withActionBar(element, lockupModel, newActionBar).toByteArray();
@@ -801,7 +807,7 @@ public class RestoreOldVideoActionBarPatch {
                 newActionBar.clearSubscribeButton().clearSize();
             }
 
-            return withActionBar(element, lockupModel, withButtonIcons(newActionBar
+            return withActionBar(element, lockupModel, styleActionBar(newActionBar
                     .setLayoutStyle(minimal ? LAYOUT_STYLE_MINIMAL : LAYOUT_STYLE_CLASSIC)
                     .setLayoutConfig(actionBar.getLayoutConfig().toBuilder().setIconButtons(minimal))
                     .build()))
@@ -822,7 +828,7 @@ public class RestoreOldVideoActionBarPatch {
      * @return The section with the two rows, or null if the section does not change.
      */
     public static byte[] getTwoRowsSection(MessageLite section) {
-        if (LAYOUT != VideoActionBarLayout.CLASSIC_TWO_ROWS) {
+        if (DISPLAY_LAYOUT != VideoActionBarLayout.CLASSIC_TWO_ROWS) {
             return null;
         }
 
@@ -906,7 +912,8 @@ public class RestoreOldVideoActionBarPatch {
                     VideoActionBarItem action = actionBar.getActions(i);
                     VideoActionBarItemContent content = action.getContent();
                     // The share button has its text, as there is enough room without the channel.
-                    buttons.addActions(SHARE_BUTTON_ID.equals(content.getButton().getTargetId())
+                    buttons.addActions(!PortraitActionButtonsPatch.ICONS_ONLY
+                            && SHARE_BUTTON_ID.equals(content.getButton().getTargetId())
                             ? action.toBuilder().setContent(content.toBuilder().setButton(content.getButton().toBuilder()
                                     .setTitle(content.getButton().getAccessibilityText()))).build()
                             : action);
@@ -1000,6 +1007,13 @@ public class RestoreOldVideoActionBarPatch {
                 .setElementRenderer(row.getElementRenderer().toBuilder()
                         .setNewElement(NewElement.parseFrom(element.toByteArray())))
                 .build();
+    }
+
+    private static VideoActionBarViewModel styleActionBar(VideoActionBarViewModel bar) {
+        bar = withButtonIcons(bar);
+        if (!PortraitActionButtonsPatch.COMPACT && !PortraitActionButtonsPatch.ICONS_ONLY) return bar;
+        return PortraitButtonLayout.customize(bar, PortraitActionButtonsPatch.COMPACT,
+                PortraitActionButtonsPatch.ICONS_ONLY);
     }
 
     private interface ButtonMapper {
@@ -1299,3 +1313,4 @@ public class RestoreOldVideoActionBarPatch {
         return original && !FIX_VIDEO_ACTION_BAR;
     }
 }
+
