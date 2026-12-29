@@ -22,6 +22,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.concurrent.Callable;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.atomic.AtomicLong;
@@ -100,7 +101,7 @@ public final class LRCRedProvider implements LyricsProvider {
      * summary calls it "sync"), so a song with line level timing is remembered here for a re-time.
      */
     @Nullable
-    private static Lyrics load(String isrc) {
+    private static Lyrics load(String isrc) throws IOException, JSONException {
         JSONObject json = readJson(songApi(isrc) + ".song.json");
         if (json == null) {
             return null;
@@ -233,7 +234,7 @@ public final class LRCRedProvider implements LyricsProvider {
         });
     }
 
-    private static void runSync(String isrc, Lyrics before) {
+    private static void runSync(String isrc, Lyrics before) throws IOException, JSONException {
         String error = postSync(isrc);
         if (error != null && error.contains(SYNC_RETRYABLE_ERROR)) {
             sleep(SYNC_RETRY_DELAY_MS);
@@ -483,37 +484,14 @@ public final class LRCRedProvider implements LyricsProvider {
         return result;
     }
 
-    /** The body of a successful response, or null with a debug log. */
+    /** The response, or null if lrc.red has nothing for the request. */
     @Nullable
-    private static String readText(String url) {
-        HttpURLConnection connection = null;
+    private static JSONObject readJson(String url) throws IOException, JSONException {
+        HttpURLConnection connection = LyricsRequests.openConnection(url);
         try {
-            connection = LyricsRequests.openConnection(url);
-            if (LyricsRequests.hasFailed(NAME, connection)) {
-                return null;
-            }
-            return Requester.parseString(connection);
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "lrc.red request failed: " + url, ex);
-            return null;
+            return LyricsRequests.hasFailed(NAME, connection) ? null : Requester.parseJSONObject(connection);
         } finally {
-            if (connection != null) {
-                connection.disconnect();
-            }
-        }
-    }
-
-    @Nullable
-    private static JSONObject readJson(String url) {
-        String body = readText(url);
-        if (body == null) {
-            return null;
-        }
-        try {
-            return new JSONObject(body);
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "lrc.red returned invalid JSON: " + url, ex);
-            return null;
+            connection.disconnect();
         }
     }
 
@@ -539,94 +517,69 @@ public final class LRCRedProvider implements LyricsProvider {
             return null;
         }
 
-        for (SearchHit hit : queryCandidates(track)) {
-            Lyrics lyrics = load(hit.isrc());
-            if (lyrics != null) {
-                return FetchResult.of(
-                        lyrics,
-                        hit.title(),
-                        hit.artist(),
-                        Math.round(hit.durationSeconds()),
-                        track
-                );
-            }
-        }
-
-        return null;
+        return LyricsRequests.firstResult(NAME, queryCandidates(track), hit -> FetchResult.of(
+                load(hit.isrc()),
+                hit.title(),
+                hit.artist(),
+                Math.round(hit.durationSeconds()),
+                track));
     }
 
     @Override
     public List<Lyrics.ScoredLyrics> fetchCandidates(TrackInfo track) throws Exception {
-        List<SearchHit> hits = queryCandidates(track);
-        if (hits.isEmpty()) {
-            return Collections.emptyList();
-        }
-
-        List<Lyrics.ScoredLyrics> scored = new ArrayList<>();
         // Ranked already, and each download costs a song document.
-        for (SearchHit hit : hits) {
-            if (scored.size() >= LyricsRequests.MAX_CANDIDATES
-                    || Thread.currentThread().isInterrupted()) {
-                break;
-            }
-
+        return Lyrics.sortScoredByScore(LyricsRequests.fetchCandidates(NAME, queryCandidates(track), hit -> {
             Lyrics lyrics = load(hit.isrc());
-            if (lyrics != null) {
-                int score = LyricsRequests.scoreLyricsCandidate(
-                        hit.title(),
-                        hit.artist(),
-                        (int) Math.round(hit.durationSeconds()),
-                        lyrics,
-                        track
-                );
-                scored.add(new Lyrics.ScoredLyrics(score, lyrics));
+            if (lyrics == null) {
+                return null;
             }
-        }
-
-        return Lyrics.sortScoredByScore(scored);
+            int score = LyricsRequests.scoreLyricsCandidate(
+                    hit.title(),
+                    hit.artist(),
+                    (int) Math.round(hit.durationSeconds()),
+                    lyrics,
+                    track
+            );
+            return new Lyrics.ScoredLyrics(score, lyrics);
+        }));
     }
 
-    private List<SearchHit> queryCandidates(TrackInfo track) {
-        // match.json ranks by the whole track, which keeps covers out; the name goes under its own
-        // parameter, not q.
-        List<SearchHit> hits = requestHits("/match.json", "track", track);
-        if (!hits.isEmpty()) {
-            return hits;
-        }
-
+    private List<SearchHit> queryCandidates(TrackInfo track) throws Exception {
         String cleanTitle = cleanBaseTitle(track.title());
         final boolean hasCleanTitle = !cleanTitle.isEmpty()
                 && !cleanTitle.equalsIgnoreCase(normalize(track.title()));
         TrackInfo cleanTrack = new TrackInfo(cleanTitle, track.artist(),
                 track.album(), track.durationSeconds());
+
+        List<Callable<List<SearchHit>>> searches = new ArrayList<>();
+        // match.json ranks by the whole track, which keeps covers out; the name goes under its own
+        // parameter, not q.
+        searches.add(() -> requestHits("/match.json", "track", track));
         if (hasCleanTitle) {
-            hits = requestHits("/match.json", "track", cleanTrack);
-            if (!hits.isEmpty()) {
-                return hits;
-            }
+            searches.add(() -> requestHits("/match.json", "track", cleanTrack));
         }
-
         if (!track.title().isEmpty() && !track.artist().isEmpty()) {
-            hits = requestHits("/match.json", "track",
-                    new TrackInfo(track.title(), "", track.album(), track.durationSeconds()));
-            if (!hits.isEmpty()) {
-                return hits;
-            }
+            searches.add(() -> requestHits("/match.json", "track",
+                    new TrackInfo(track.title(), "", track.album(), track.durationSeconds())));
         }
-
         // search.json searches the whole catalogue, so its order says nothing and hits are scored here.
-        hits = requestHits("/search.json", "q", track);
-        if (!hits.isEmpty()) {
-            return hits;
+        searches.add(() -> requestHits("/search.json", "q", track));
+        if (hasCleanTitle) {
+            searches.add(() -> requestHits("/search.json", "q", cleanTrack));
         }
 
-        return hasCleanTitle ? requestHits("/search.json", "q", cleanTrack) : Collections.emptyList();
+        List<SearchHit> found = LyricsRequests.firstResult(NAME, searches, search -> {
+            List<SearchHit> hits = search.call();
+            return hits.isEmpty() ? null : hits;
+        });
+        return found == null ? Collections.emptyList() : found;
     }
 
     /**
      * @param titleParameter The query parameter of the title.
      */
-    private List<SearchHit> requestHits(String path, String titleParameter, TrackInfo track) {
+    private List<SearchHit> requestHits(String path, String titleParameter, TrackInfo track)
+            throws IOException, JSONException {
         if (track.title().isEmpty()) {
             return Collections.emptyList();
         }

@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">위로 이동</string>
   <string name="morphe_settings_move_down">아래로 이동</string>
   <string name="morphe_settings_color_invalid">잘못된 색상입니다</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">숫자가 아닙니다: %s</string>
   <string name="morphe_settings_restart_title">다시 시작 필요</string>
   <string name="morphe_settings_restart_dialog_message">이 변경 사항을 적용하려면 앱을 다시 시작하세요</string>
   <string name="morphe_settings_restart">다시 시작</string>
@@ -255,7 +257,7 @@ MicroG를 최신 %2$s 버전으로 업데이트하세요"</string>
 
 %s
 
-탭하여 제거한 다음 이 앱을 다시 열고 MicroG RE를 설치하세요"</string>
+탭하여 제거한 다음 이 앱을 다시 열고 Morphe MicroG를 설치하세요"</string>
   <string name="microg_dialog_uninstall_text">설치 제거</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG에는 백그라운드에서 실행할 수 있는 권한이 없습니다.

@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Déplacer vers le haut</string>
   <string name="morphe_settings_move_down">Déplacer vers le bas</string>
   <string name="morphe_settings_color_invalid">Couleur invalide</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">Ce n\'est pas un nombre : %s</string>
   <string name="morphe_settings_restart_title">Redémarrage nécessaire</string>
   <string name="morphe_settings_restart_dialog_message">Redémarrez l\'application pour que cette modification prenne effet</string>
   <string name="morphe_settings_restart">Redémarrer</string>
@@ -256,7 +258,7 @@ Veuillez mettre à jour MicroG vers la dernière version v%2$s"</string>
 
 %s
 
-Appuyez pour le désinstaller, puis rouvrez cette application et installez MicroG RE"</string>
+Appuyez pour le désinstaller, puis rouvrez cette application et installez Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">Désinstaller</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG n'a pas l'autorisation de fonctionner en arrière-plan.

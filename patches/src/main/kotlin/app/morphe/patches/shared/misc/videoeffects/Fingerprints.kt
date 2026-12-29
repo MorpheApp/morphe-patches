@@ -217,3 +217,36 @@ internal object VideoFrameListenerFingerprint : Fingerprint(
     // Presentation time, release time, format and decoder output format.
     parameters = listOf("J", "J", "L", "Landroid/media/MediaFormat;")
 )
+
+/**
+ * Gives the size of the video to the view that it is drawn on, and to the OpenGL renderer.
+ */
+internal object VideoSizeFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        opcode(Opcode.IGET_OBJECT),
+        methodCall(
+            opcode = Opcode.INVOKE_INTERFACE,
+            parameters = listOf("I", "I"),
+            returnType = "V"
+        ),
+        fieldAccess(
+            opcode = Opcode.IGET_BOOLEAN,
+            definingClass = "this",
+            location = MatchAfterImmediately()
+        ),
+        opcode(Opcode.IF_EQZ, MatchAfterImmediately()),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            location = MatchAfterImmediately()
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_INTERFACE,
+            parameters = listOf("I", "I"),
+            returnType = "V",
+            location = MatchAfterWithin(5)
+        )
+    )
+)

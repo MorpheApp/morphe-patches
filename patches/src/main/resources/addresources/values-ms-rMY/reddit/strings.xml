@@ -84,6 +84,19 @@ Second \"item\" text"</string>
   <string name="morphe_feed_cards_stack_dim_amount_summary">Sejauh mana kad dalam tumpukan pudar ke latar belakang. 0 untuk menutupnya</string>
   <string name="morphe_feed_cards_stack_blur_amount_title">Kabur timbunan</string>
   <string name="morphe_feed_cards_stack_blur_amount_summary">Berapa banyak kad dalam timbunan yang dikaburkan. 0 untuk mematikannya</string>
+  <!-- layout.postcardstyle.postCardStylePatch -->
+  <string name="morphe_post_card_style_preview">Pratonton pos kad</string>
+  <string name="morphe_post_card_style_title">Gaya pos kad</string>
+  <string name="morphe_post_card_style_summary">Cara hantaran dengan gambar, galeri atau video kelihatan dalam feed</string>
+  <string name="morphe_post_card_style_entry_reddit">Lalai Reddit</string>
+  <string name="morphe_post_card_style_entry_fade">Pudar lembut</string>
+  <string name="morphe_post_card_style_entry_match">Padanan warna</string>
+  <string name="morphe_post_card_style_entry_full">Gambar penuh</string>
+  <string name="morphe_post_card_buttons_title">Butang kad</string>
+  <string name="morphe_post_card_buttons_summary">Kaca untuk butang yang terapung di atas gambar. Kabur fros dan Warna apa yang ada di belakangnya pada Android 14 dan versi yang lebih baharu</string>
+  <string name="morphe_post_card_buttons_entry_frosted">Fros</string>
+  <string name="morphe_post_card_buttons_entry_clear">Jelas</string>
+  <string name="morphe_post_card_buttons_entry_color">Warna</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatar berkualiti tinggi</string>
   <string name="morphe_high_quality_avatars_summary">Menunjukkan avatar pengguna dalam resolusi penuh</string>
@@ -97,6 +110,18 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_title">Laman mula</string>
   <string name="morphe_change_start_page_entry_default">Utama (lalai)</string>
   <string name="morphe_change_start_page_custom_feed">Feed tersuai…</string>
+  <!-- layout.blockedcomments.showBlockedCommentsPatch -->
+  <string name="morphe_show_blocked_comments_title">Tunjukkan komen daripada pengguna yang menyekat anda</string>
+  <string name="morphe_show_blocked_comments_summary">Komen yang kelihatan seperti dipadam dicari di reddit.com tanpa log masuk anda. Anda masih tidak boleh membalas pengguna yang menyekat anda</string>
+  <string name="morphe_show_blocked_comments_on_tap_title">Muat komen tersorok hanya apabila diketik</string>
+  <string name="morphe_show_blocked_comments_on_tap_summary">Hantaran dibuka lebih pantas. Butang dipaparkan bagi menggantikan setiap komen yang mungkin merupakan komen tersorok</string>
+  <string name="morphe_show_blocked_comments_label">u/%s - Menyekat anda</string>
+  <string name="morphe_show_blocked_comments_button">Tunjukkan komen tersorok</string>
+  <string name="morphe_show_blocked_comments_loading">Memuatkan komen tersorok</string>
+  <string name="morphe_show_blocked_comments_dialog_title">Komen tersorok</string>
+  <string name="morphe_show_blocked_comments_refresh">Segarkan hantaran untuk melihatnya di tempat asal</string>
+  <string name="morphe_show_blocked_comments_not_found">Tidak dijumpai walaupun tanpa log masuk anda. Komen tersebut telah dipadamkan, atau tidak dapat dipadankan</string>
+  <string name="morphe_show_blocked_comments_failed">Komen tidak dapat dimuatkan. Cuba lagi kemudian</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Kekalkan bar kelihatan semasa skrol</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Kekalkan bar navigasi bawah kelihatan semasa menatal</string>
@@ -167,6 +192,9 @@ Second \"item\" text"</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">Kekalkan kedudukan suapan</string>
   <string name="morphe_keep_feed_position_summary">Mengekalkan suapan pada kedudukan yang sama selepas menutup hantaran, imej atau video, berbanding mengalihkan hantaran yang dibuka ke bahagian atas</string>
+  <!-- layout.feedscroll.feedFollowSwipePatch -->
+  <string name="morphe_feed_follows_swipe_title">Feed mengikut hantaran yang dileret</string>
+  <string name="morphe_feed_follows_swipe_summary">Selepas meleret antara hantaran, feed berada pada hantaran terakhir yang dilihat dan bukannya hantaran yang dibuka dahulu</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">Penapis flair</string>
   <string name="morphe_flair_filters_ai_hint">Sekat atau senyapkan hantaran dengan tag topik tertentu dalam subreddit</string>
@@ -435,6 +463,11 @@ Second \"item\" text"</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Cari profil tersembunyi</string>
   <string name="morphe_search_hidden_profiles_summary">Menjadikan carian profil mencari hantaran daripada profil yang menyembunyikan hantaran atau komen mereka</string>
+  <!-- layout.profile.hidden.showHiddenProfileActivityPatch -->
+  <string name="morphe_show_hidden_profile_activity_title">Tunjukkan aktiviti profil tersembunyi</string>
+  <string name="morphe_show_hidden_profile_activity_summary">Menunjukkan hantaran dan komen daripada profil yang menyembunyikannya, menggunakan carian Reddit. Sesetengah mungkin tiada</string>
+  <string name="morphe_show_hidden_profile_notice_title">Tunjukkan notis profil tersembunyi</string>
+  <string name="morphe_show_hidden_profile_notice_summary">Mengekalkan notis Reddit di atas hantaran dan komen profil tersembunyi</string>
   <!-- layout.relatedposts.hideRelatedPostsSectionPatch -->
   <string name="morphe_hide_related_posts_section_title">Sembunyikan bahagian \'Hantaran Berkaitan\'</string>
   <string name="morphe_hide_related_posts_section_summary">Menyembunyikan bahagian \'Hantaran Berkaitan\' di bawah komen hantaran</string>
@@ -456,6 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Simpan</string>
   <string name="morphe_quick_button_entry_follow">Ikuti hantaran</string>
   <string name="morphe_quick_button_entry_hide">Sembunyi</string>
+  <string name="morphe_quick_buttons_action_failed">Tidak dapat menjalankan tindakan ini. Cuba butang Kongsi.</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Nyahaktifkan popup tangkapan skrin</string>
   <string name="morphe_disable_screenshot_popup_summary">Nyahaktifkan popup yang muncul apabila mengambil tangkapan skrin</string>
@@ -807,10 +841,19 @@ Ini tidak boleh dimatikan dalam apl. Hanya pembersihan data apl yang boleh memba
   <string name="morphe_redgifs_hd_summary">Memainkan video Redgifs HD. Video HD lebih besar dan mungkin terhenti seketika untuk dimuatkan</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_screen_sidebar_title">Bar sisi</string>
+  <string name="morphe_navigation_sidebar_screen_summary">Tetapan Morphe, Suapan Tersuai dan rak tersembunyi</string>
   <string name="morphe_screen_filters_title">Penapis</string>
   <string name="morphe_about_summary">Versi tampalan dan pautan rasmi</string>
   <string name="morphe_ads_and_filters_screen_title">Iklan dan penapis</string>
-  <string name="morphe_ads_screen_summary">Iklan, penapis kandungan, hantaran yang dilihat dan penapis kata kunci</string>
+  <string name="morphe_ads_screen_summary">Iklan, penapis kandungan, siaran yang dilihat dan kandungan dewasa</string>
+  <string name="morphe_ads_section_mature_title">Kandungan dewasa</string>
+  <string name="morphe_appearance_screen_title">Penampilan</string>
+  <string name="morphe_appearance_section_fonts_title">Fon dan teks</string>
+  <string name="morphe_appearance_section_icons_title">Ikon dan avatar</string>
+  <string name="morphe_appearance_section_post_cards_title">Suapan dan kad siaran</string>
+  <string name="morphe_appearance_post_cards_screen_summary">Gaya kad, kad bulat, saiz media dan grid tablet</string>
+  <string name="morphe_appearance_section_theme_title">Tema</string>
+  <string name="morphe_appearance_theme_screen_summary">Tema, pratonton dan warna</string>
   <string name="morphe_app_downgrade_dialog_message">"Pemasangan Reddit ini telah diturunkan versinya daripada &lt;b&gt;%1$s&lt;/b&gt; kepada &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Data apl daripada versi yang lebih baharu tidak berfungsi dengan versi yang lebih lama dan apl mungkin tidak berfungsi dengan betul.
@@ -824,24 +867,21 @@ Untuk menggunakan versi yang lebih lama, anda mesti &lt;b&gt;nyahpasang&lt;/b&gt
   <string name="morphe_comments_section_display_title">Paparan</string>
   <string name="morphe_comments_section_replying_title">Membalas</string>
   <string name="morphe_feed_screen_title">Suapan</string>
-  <string name="morphe_feed_screen_summary">Tab Utama, segar semula, tata letak, kad hantaran, rak dan carian</string>
-  <string name="morphe_feed_section_layout_title">Tata letak</string>
-  <string name="morphe_feed_section_post_card_title">Kad hantaran</string>
+  <string name="morphe_feed_screen_summary">Tab utama, muat semula, skrol, rak dan carian</string>
   <string name="morphe_feed_section_refresh_title">Segar semula dan skrol</string>
   <string name="morphe_feed_section_search_title">Carian</string>
   <string name="morphe_feed_section_shelves_title">Rak dan sorotan</string>
   <string name="morphe_feed_section_tabs_title">Tab Utama</string>
-  <string name="morphe_general_screen_summary">Tema, fon, ikon apl, skrin dan pop-up</string>
-  <string name="morphe_general_title">Umum</string>
+  <string name="morphe_general_screen_summary">Tema, kad siaran, fon, ikon apl, skrin dan pop timbul</string>
   <string name="morphe_general_section_screen_title">Skrin</string>
   <string name="morphe_general_section_popups_banners_title">Pop-up dan sepanduk</string>
-  <string name="morphe_general_section_theme_fonts_title">Tema dan fon</string>
   <string name="morphe_google_signin_not_available_toast">Log masuk Google tidak tersedia. Gunakan e-mel untuk log masuk</string>
   <string name="morphe_layout_media_viewer_title">Paparan media</string>
   <string name="morphe_media_screen_title">Media</string>
   <string name="morphe_media_screen_summary">Paparan media, video dan muat turun</string>
   <string name="morphe_media_section_downloads_title">Muat turun</string>
   <string name="morphe_media_section_video_title">Video</string>
+  <string name="morphe_media_video_screen_summary">Kelajuan, kualiti, gambar-dalam-gambar dan sari kata</string>
   <string name="morphe_misc_screen_summary">Tetapan, peti masuk, sembang, pautan, perkongsian, privasi dan penyahpepijatan</string>
   <string name="morphe_misc_section_inbox_chat_title">Peti masuk dan sembang</string>
   <string name="morphe_misc_section_links_title">Pautan</string>
@@ -854,10 +894,13 @@ Untuk menggunakan versi yang lebih lama, anda mesti &lt;b&gt;nyahpasang&lt;/b&gt
   <string name="morphe_navigation_bar_style_screen_title">Gaya bar</string>
   <string name="morphe_navigation_section_top_bar_title">Bar atas</string>
   <string name="morphe_posts_screen_title">Hantaran</string>
-  <string name="morphe_posts_screen_summary">Butang, gerak isyarat, kawalan dan pembacaan</string>
+  <string name="morphe_posts_screen_summary">Butang, butiran siaran, gerak isyarat dan pembacaan</string>
   <string name="morphe_posts_section_buttons_title">Butang</string>
+  <string name="morphe_posts_buttons_screen_summary">Sembunyi, gantikan dan alihkan butang siaran</string>
+  <string name="morphe_posts_section_details_title">Butiran siaran</string>
+  <string name="morphe_posts_details_screen_summary">Nama pengguna, avatar, flair, kiraan tontonan dan teks siaran</string>
   <string name="morphe_posts_section_gestures_title">Gerak isyarat dan kawalan</string>
-  <string name="morphe_posts_section_reading_title">Pembacaan</string>
+  <string name="morphe_posts_section_reading_title">Membuka dan membaca</string>
   <string name="reddit_privacy_policy">Dasar privasi Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
   <string name="morphe_share_post_content_title">Kongsi kandungan hantaran</string>

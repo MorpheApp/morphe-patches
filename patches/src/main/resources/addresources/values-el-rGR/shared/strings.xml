@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Μετακίνηση πάνω</string>
   <string name="morphe_settings_move_down">Μετακίνηση κάτω</string>
   <string name="morphe_settings_color_invalid">Μη έγκυρο χρώμα</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">Δεν είναι αριθμός: %s</string>
   <string name="morphe_settings_restart_title">Απαιτείται επανεκκίνηση</string>
   <string name="morphe_settings_restart_dialog_message">Επανεκκινήστε την εφαρμογή για να εφαρμοστεί αυτή η αλλαγή</string>
   <string name="morphe_settings_restart">Επανεκκίνηση</string>
@@ -255,7 +257,7 @@ Second \"item\" text"</string>
 
 %s
 
-Πατήστε για να το απεγκαταστήσετε, στη συνέχεια ανοίξτε ξανά αυτή την εφαρμογή και εγκαταστήστε το MicroG RE"</string>
+Πατήστε για να το απεγκαταστήσετε, στη συνέχεια ανοίξτε ξανά αυτή την εφαρμογή και εγκαταστήστε το Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">Απεγκατάσταση</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"Το MicroG δεν έχει άδεια να εκτελείται στο παρασκήνιο.

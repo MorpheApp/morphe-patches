@@ -681,10 +681,11 @@ final class AboutStylesheet {
                 align-items: center;
                 justify-content: center;
                 gap: 10px;
-                height: 50px;
+                height: 52px;
                 border-radius: 999px;
-                background: {accent};
-                color: {on-accent};
+                border: 1px solid {accent}80;
+                background: linear-gradient({accent}4D, {accent}4D), {bg};
+                color: inherit;
                 font-size: 15px;
                 font-weight: 600;
                 text-decoration: none;
@@ -692,7 +693,44 @@ final class AboutStylesheet {
             .cta svg {
                 width: 20px;
                 height: 20px;
-                fill: {on-accent};
+                fill: currentColor;
+            }
+            /* The buttons under a list of people float over it, down to the edge of the screen. */
+            .footer.floating {
+                padding-bottom: calc(16px + var(--navigation-bar-height, 0px));
+                background: none;
+                /* A tap beside the buttons is meant for the list. */
+                pointer-events: none;
+            }
+            .footer.floating a {
+                pointer-events: auto;
+            }
+            .footer.floating .close {
+                background: {bg};
+            }
+            /* Over the fill rather than in place of it, which would bare the list under the button. */
+            .footer.floating a:active {
+                box-shadow: inset 0 0 0 26px rgba(128, 128, 128, 0.12);
+            }
+            /* What floats over the list is tinted lightly enough to hint at what passes under it. A
+               WebView that cannot blur keeps the solid fills, or the list would show through sharp. */
+            @supports (backdrop-filter: blur(20px)) {
+                .list-header::before, .period-menu, .footer.floating a {
+                    backdrop-filter: blur(20px);
+                }
+                .list-header::before {
+                    background: linear-gradient({accent}11, {accent}11), {bg}84;
+                }
+                /* Tinted more than the rest, as its small text opens right over the pictures. */
+                .period-menu {
+                    background: linear-gradient({accent}0E, {accent}0E), {bg}AE;
+                }
+                .cta {
+                    background: linear-gradient({accent}2A, {accent}2A), {bg}76;
+                }
+                .footer.floating .close {
+                    background: {bg}8C;
+                }
             }
             /* What someone committed in the period picked, in a card that opens from their picture
                when it is tapped. The rest of the list fades back while it is open. */

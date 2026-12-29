@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Жогору көтөрүү</string>
   <string name="morphe_settings_move_down">Төмөн түшүрүү</string>
   <string name="morphe_settings_color_invalid">Туура эмес түс</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">Сан эмес: %s</string>
   <string name="morphe_settings_restart_title">Кайра жүктөө талап кылынат</string>
   <string name="morphe_settings_restart_dialog_message">Бул өзгөртүүлөр күчүнө кириши үчүн колдонмону кайра иштетиңиз</string>
   <string name="morphe_settings_restart">Кайра жүктөө</string>
@@ -255,7 +257,7 @@ Second \"item\" text"</string>
 
 %s
 
-Аны өчүрүү үчүн басыңыз, андан кийин бул колдонмону кайра ачып, MicroG RE орнотуңуз"</string>
+Аны өчүрүү үчүн басыңыз, андан кийин бул тиркемени кайра ачып, Morphe MicroG орнатыңыз"</string>
   <string name="microg_dialog_uninstall_text">Өчүрүү</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG тиркемесинин фондо иштөөгө уруксаты жок.

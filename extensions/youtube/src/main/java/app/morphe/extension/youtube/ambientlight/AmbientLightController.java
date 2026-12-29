@@ -1472,7 +1472,7 @@ public final class AmbientLightController {
                 onCaptureFailed();
                 return;
             }
-            PixelCopy.request(video, bitmap, result -> {
+            VideoSurfaces.requestCopy(video.getHolder().getSurface(), bitmap, result -> {
                 if (result == PixelCopy.SUCCESS) {
                     // The next capture is a second away after failed ones, as while a video loads.
                     if (captureFailures.getAndSet(0) >= CAPTURE_FAILURES_BEFORE_BACKOFF) {

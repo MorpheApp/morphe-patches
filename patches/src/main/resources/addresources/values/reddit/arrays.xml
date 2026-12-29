@@ -255,6 +255,30 @@
         <item>SOLID</item>
     </string-array>
 
+    <!-- layout.postcardstyle.postCardStylePatch -->
+    <string-array name="morphe_post_card_style_entries">
+        <item>@string/morphe_post_card_style_entry_reddit</item>
+        <item>@string/morphe_post_card_style_entry_fade</item>
+        <item>@string/morphe_post_card_style_entry_match</item>
+        <item>@string/morphe_post_card_style_entry_full</item>
+    </string-array>
+    <string-array name="morphe_post_card_style_entry_values" translatable="false">
+        <item>REDDIT</item>
+        <item>FADE</item>
+        <item>MATCH</item>
+        <item>FULL</item>
+    </string-array>
+    <string-array name="morphe_post_card_buttons_entries">
+        <item>@string/morphe_post_card_buttons_entry_frosted</item>
+        <item>@string/morphe_post_card_buttons_entry_clear</item>
+        <item>@string/morphe_post_card_buttons_entry_color</item>
+    </string-array>
+    <string-array name="morphe_post_card_buttons_entry_values" translatable="false">
+        <item>FROSTED</item>
+        <item>CLEAR</item>
+        <item>COLOR</item>
+    </string-array>
+
     <!-- layout.theme.themePatch -->
     <string-array name="morphe_theme_material_you_strength_entries">
         <item>@string/morphe_theme_material_you_strength_entry_light</item>

@@ -32,8 +32,8 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/music/patches/casting/CastingPatch;"
 
 /**
- * Replaces the AudioTrack write of the ExoPlayer audio sink, for Casting and the Sound Studio
- * effects of Smart loudness control.
+ * Replaces the AudioTrack write of the ExoPlayer audio sink, for Casting, the Sound Studio
+ * effects of Smart loudness control, the Spectrogram and Third-party lyrics.
  */
 internal val audioSinkWriteHookPatch = patch {
     dependsOn(sharedExtensionPatch)

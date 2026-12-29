@@ -122,9 +122,7 @@ final class CrossfadeTestEnv {
         @Override public float patch_getVolume() { return appVolume; }
     }
 
-    static final class FakeSession implements CrossfadePatch.SessionAccess {
-        final FakePlayerFactory factory;
-        FakeSession(FakePlayerFactory factory) { this.factory = factory; }
+    record FakeSession(FakePlayerFactory factory) implements CrossfadePatch.SessionAccess {
         @Override public Object patch_getFactory() { return factory; }
     }
 
@@ -241,7 +239,7 @@ final class CrossfadeTestEnv {
 
     /**
      * Puts the pause fade state back to how it is at app start, minus the first-load startup
-     * resume, which tests turn on themselves. Also the settings that decide on a crossfade.
+     * resume, which tests turn on themselves. Resets the settings that decide on a crossfade too.
      */
     static void resetState() {
         Settings.CROSSFADE_ON_SKIP.resetToDefault();
@@ -302,9 +300,11 @@ final class CrossfadeTestEnv {
         set("pendingLoadIssued", false);
         set("currentFadeInVolume", 0.0f);
         set("autoAdvanceMonitorRunnable", null);
-        set("sabrStreamCheck", (java.util.function.BooleanSupplier) () -> false);
+        set("heldPlaybackClosing", null);
+        ((java.util.Map<?, ?>) get("heldPlaybacks")).clear();
         set("streamFetchCheck", (java.util.function.BooleanSupplier) () -> false);
         set("pollIdleStreakStartMs", 0L);
+        set("nextSongRequested", false);
         ((java.util.Collection<?>) get("fadingOutPlayers")).clear();
     }
 

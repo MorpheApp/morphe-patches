@@ -7,8 +7,11 @@
 
 package app.morphe.extension.music.patches.jam;
 
+import androidx.annotation.Nullable;
+
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
+import java.util.regex.Pattern;
 
 import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.shared.innertube.utils.ProtoWriter;
@@ -37,21 +40,29 @@ public final class QueueCommand {
      * </pre>
      */
     private static final int QUEUE_EDIT_ENDPOINT_FIELD = 163_162_354;
+
+    /** NavigationEndpoint.watchPlaylistEndpoint extension field. */
+    private static final int WATCH_PLAYLIST_ENDPOINT_FIELD = 52_666_186;
     private static final int VIDEO_ID_FIELD = 1;
+    private static final int WATCH_PLAYLIST_ID_FIELD = 2;
+    private static final int PLAYLIST_ID_FIELD = 1;
     private static final int QUEUE_EDIT_TARGET_FIELD = 1;
     private static final int QUEUE_EDIT_MODE_FIELD = 2;
     private static final int MODE_PLAY_NEXT = 1;
     private static final int MODE_ADD = 2;
+    private static final int MAX_COMMAND_BYTES = 65536;
+    private static final Pattern PLAYLIST_ID = Pattern.compile("[A-Za-z0-9_-]{1,128}");
 
     private QueueCommand() {}
 
-    public static String watchVideo(byte[] data) {
+    @Nullable
+    public static String watchVideo(@Nullable byte[] data) {
         try {
-            if (data == null || data.length > 65536) return null;
+            if (data == null || data.length > MAX_COMMAND_BYTES) return null;
             byte[] watch = field(data, WATCH_ENDPOINT_FIELD);
             // A selected song can carry radio/playlist context (Home and Speed Dial).
             // Validate that field, but require an explicit video ID below.
-            field(watch, 2);
+            field(watch, WATCH_PLAYLIST_ID_FIELD);
             byte[] video = field(watch, VIDEO_ID_FIELD);
             String id = new String(video, StandardCharsets.US_ASCII);
             return VideoInformation.isVideoId(id) ? id : null;
@@ -60,12 +71,43 @@ public final class QueueCommand {
         }
     }
 
-    public static boolean isPlayback(byte[] data) {
+    /**
+     * @return The playlist of an album or playlist Play button. Null if the command selects a song,
+     *         even if the song carries its playlist as context.
+     * @throws IllegalArgumentException if the command is malformed.
+     */
+    @Nullable
+    static String watchPlaylist(@Nullable byte[] data) {
+        if (data == null || data.length > MAX_COMMAND_BYTES) return null;
+        byte[] watch = field(data, WATCH_ENDPOINT_FIELD);
+        byte[] playlist;
+        if (watch != null) {
+            if (field(watch, VIDEO_ID_FIELD) != null) return null;
+            playlist = field(watch, WATCH_PLAYLIST_ID_FIELD);
+        } else {
+            byte[] collection = field(data, WATCH_PLAYLIST_ENDPOINT_FIELD);
+            playlist = collection == null ? null : field(collection, PLAYLIST_ID_FIELD);
+        }
+        if (playlist == null) return null;
+        String id = new String(playlist, StandardCharsets.US_ASCII);
+        return PLAYLIST_ID.matcher(id).matches() ? id : null;
+    }
+
+    static byte[] playPlaylist(String id) {
+        if (!PLAYLIST_ID.matcher(id).matches()) throw new IllegalArgumentException(
+            "Invalid playlist ID"
+        );
+        return endpoint(WATCH_PLAYLIST_ENDPOINT_FIELD, PLAYLIST_ID_FIELD, id);
+    }
+
+    /** @return If the command plays a song or a collection. */
+    public static boolean isPlayback(@Nullable byte[] data) {
         try {
             return (
                 data != null &&
-                data.length <= 65536 &&
-                field(data, WATCH_ENDPOINT_FIELD) != null
+                data.length <= MAX_COMMAND_BYTES &&
+                (field(data, WATCH_ENDPOINT_FIELD) != null ||
+                    field(data, WATCH_PLAYLIST_ENDPOINT_FIELD) != null)
             );
         } catch (RuntimeException malformed) {
             return false;
@@ -76,8 +118,12 @@ public final class QueueCommand {
         if (
             !VideoInformation.isVideoId(video)
         ) throw new IllegalArgumentException("Invalid video ID");
+        return endpoint(WATCH_ENDPOINT_FIELD, VIDEO_ID_FIELD, video);
+    }
+
+    private static byte[] endpoint(int endpointField, int idField, String id) {
         return new ProtoWriter()
-            .writeMessage(WATCH_ENDPOINT_FIELD, new ProtoWriter().writeString(VIDEO_ID_FIELD, video))
+            .writeMessage(endpointField, new ProtoWriter().writeString(idField, id))
             .toByteArray();
     }
 
@@ -92,9 +138,10 @@ public final class QueueCommand {
     }
 
     /** Read only a single online track; callers reject other enqueue forms during Jam. */
-    public static String[] decode(byte[] data) {
+    @Nullable
+    public static String[] decode(@Nullable byte[] data) {
         try {
-            if (data == null || data.length > 65536) return null;
+            if (data == null || data.length > MAX_COMMAND_BYTES) return null;
             byte[] operation = field(data, QUEUE_EDIT_ENDPOINT_FIELD);
             byte[] target = field(operation, QUEUE_EDIT_TARGET_FIELD);
             // Playlist targets and the downloaded/local-media route are unsupported.
@@ -128,7 +175,8 @@ public final class QueueCommand {
         throw new IllegalArgumentException();
     }
 
-    private static Object find(byte[] data, int wanted, int wire) {
+    @Nullable
+    private static Object find(@Nullable byte[] data, int wanted, int wire) {
         if (data == null) throw new IllegalArgumentException();
         int[] at = { 0 };
         Object found = null;
@@ -164,11 +212,12 @@ public final class QueueCommand {
         return found;
     }
 
-    private static byte[] field(byte[] data, int field) {
+    @Nullable
+    private static byte[] field(@Nullable byte[] data, int field) {
         return (byte[]) find(data, field, 2);
     }
 
-    private static int integer(byte[] data, int field) {
+    private static int integer(@Nullable byte[] data, int field) {
         Object value = find(data, field, 0);
         return value == null ? 0 : ((Long) value).intValue();
     }

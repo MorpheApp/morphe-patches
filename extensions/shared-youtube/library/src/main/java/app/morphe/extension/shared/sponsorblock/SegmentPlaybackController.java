@@ -2,6 +2,7 @@
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/6374
  * https://github.com/MorpheApp/morphe-patches/pull/6377
+ * https://github.com/MorpheApp/morphe-patches/pull/7186
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
  */
@@ -34,6 +35,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
@@ -52,6 +55,7 @@ import app.morphe.extension.shared.sponsorblock.objects.CategoryBehaviour;
 import app.morphe.extension.shared.sponsorblock.objects.SegmentCategory;
 import app.morphe.extension.shared.sponsorblock.objects.SponsorChapter;
 import app.morphe.extension.shared.sponsorblock.objects.SponsorSegment;
+import app.morphe.extension.shared.sponsorblock.objects.SponsorSegment.SegmentVote;
 import app.morphe.extension.shared.sponsorblock.requests.SBRequester;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
@@ -98,10 +102,19 @@ public class SegmentPlaybackController {
 
     @Nullable
     private static String currentVideoId;
+    /**
+     * Segments of the current video without the segments the user downvoted, sorted by start time.
+     */
     @Nullable
     private static SponsorSegment[] segments;
     /**
+     * Same as {@link #segments} but with the downvoted segments, so the user can vote on them again.
+     */
+    @Nullable
+    private static SponsorSegment[] allSegments;
+    /**
      * Chapters of the current video, sorted by start time. Null if the video has no chapters.
+     * Includes the chapters the user downvoted.
      */
     @Nullable
     private static SponsorChapter[] chapters;
@@ -264,6 +277,14 @@ public class SegmentPlaybackController {
         return segments;
     }
 
+    /**
+     * @return The segments including those hidden by a downvote.
+     */
+    @Nullable
+    public static SponsorSegment[] getAllSegments() {
+        return allSegments;
+    }
+
     @Nullable
     public static String getCurrentVideoId() {
         return currentVideoId;
@@ -271,13 +292,17 @@ public class SegmentPlaybackController {
 
     private static void setSegments(SponsorSegment[] videoSegments) {
         Arrays.sort(videoSegments);
-        segments = videoSegments;
+        allSegments = videoSegments;
+        Set<String> downvoted = VotedSegments.load(SegmentVote.DOWNVOTE);
+        segments = Arrays.stream(videoSegments)
+                .filter(segment -> !downvoted.contains(segment.UUID))
+                .toArray(SponsorSegment[]::new);
         timeWithoutSegmentsVideoLength = -1;
 
         if (config().includesHighlight()
                 && (SegmentCategory.HIGHLIGHT.behaviour == CategoryBehaviour.SKIP_AUTOMATICALLY
                 || SegmentCategory.HIGHLIGHT.behaviour == CategoryBehaviour.MANUAL_SKIP)) {
-            for (SponsorSegment segment : videoSegments) {
+            for (SponsorSegment segment : segments) {
                 if (segment.category == SegmentCategory.HIGHLIGHT) {
                     highlightSegment = segment;
                     return;
@@ -289,31 +314,32 @@ public class SegmentPlaybackController {
 
     public static void addUnsubmittedSegment(SponsorSegment segment) {
         Objects.requireNonNull(segment);
-        if (segments == null) {
-            segments = new SponsorSegment[1];
-        } else {
-            segments = Arrays.copyOf(segments, segments.length + 1);
-        }
-        segments[segments.length - 1] = segment;
-        setSegments(segments);
+        SponsorSegment[] replacement = allSegments == null
+                ? new SponsorSegment[1]
+                : Arrays.copyOf(allSegments, allSegments.length + 1);
+        replacement[replacement.length - 1] = segment;
+        setSegments(replacement);
     }
 
     public static void removeUnsubmittedSegments() {
-        if (segments == null || segments.length == 0) {
+        if (allSegments == null || allSegments.length == 0) {
             return;
         }
 
         List<SponsorSegment> replacement = new ArrayList<>();
-        for (SponsorSegment segment : segments) {
+        for (SponsorSegment segment : allSegments) {
             if (segment.category != SegmentCategory.UNSUBMITTED) {
                 replacement.add(segment);
             }
         }
-        if (replacement.size() != segments.length) {
+        if (replacement.size() != allSegments.length) {
             setSegments(replacement.toArray(new SponsorSegment[0]));
         }
     }
 
+    /**
+     * @return The chapters including those hidden by a downvote.
+     */
     @Nullable
     public static SponsorChapter[] getChapters() {
         return chapters;
@@ -331,33 +357,56 @@ public class SegmentPlaybackController {
                 ? Long.compare(b.length(), a.length())
                 : Long.compare(a.start, b.start));
         chapters = sorted;
-        ui().setChapters(videoChapters);
+        showChapters(sorted);
+    }
+
+    private static void showChapters(SponsorChapter[] videoChapters) {
+        Set<String> downvoted = VotedSegments.load(SegmentVote.DOWNVOTE);
+        ui().setChapters(Arrays.stream(videoChapters)
+                .filter(chapter -> !downvoted.contains(chapter.UUID))
+                .collect(Collectors.toList()));
     }
 
     /**
-     * Removes a chapter of the current video, such as after it was downvoted.
+     * Saves the vote. Hides a segment or chapter after the user downvoted it,
+     * or restores it after an upvote or if the downvote is undone.
      */
-    public static void removeChapter(SponsorChapter chapter) {
+    public static void onVoted(String uuid, SegmentVote vote) {
         Utils.verifyOnMainThread();
-        SponsorChapter[] currentChapters = chapters;
-        if (currentChapters == null) {
+        if (!VotedSegments.save(uuid, vote)) {
             return;
         }
+        Logger.printDebug(() -> (vote == SegmentVote.DOWNVOTE ? "Hiding" : "Restoring") + " voted segment: " + uuid);
 
-        List<SponsorChapter> remaining = new ArrayList<>(currentChapters.length);
-        for (SponsorChapter currentChapter : currentChapters) {
-            if (currentChapter != chapter) {
-                remaining.add(currentChapter);
-            }
-        }
-        if (remaining.size() == currentChapters.length) {
-            // The video changed since the vote.
+        if (chapters != null && Arrays.stream(chapters).anyMatch(chapter -> uuid.equals(chapter.UUID))) {
+            showChapters(chapters);
             return;
         }
+        if (allSegments == null) {
+            return;
+        }
+        setSegments(allSegments);
+        ui().redrawSeekbar();
 
-        Logger.printDebug(() -> "Removing chapter: " + chapter);
-        chapters = remaining.isEmpty() ? null : remaining.toArray(new SponsorChapter[0]);
-        ui().setChapters(remaining);
+        // Anything still shown or scheduled for a hidden segment must be cleared here,
+        // as the video time updates do nothing if no other segments are left.
+        if (hasUUID(scheduledHideSegment, uuid)) {
+            scheduledHideSegment = null;
+        }
+        if (hasUUID(scheduledUpcomingSegment, uuid)) {
+            scheduledUpcomingSegment = null;
+        }
+        if (hasUUID(segmentCurrentlyPlaying, uuid)) {
+            setSegmentCurrentlyPlaying(null);
+        }
+        hiddenSkipSegmentsForCurrentVideoTime.removeIf(segment -> hasUUID(segment, uuid));
+        if (highlightSegment == null) {
+            ui().hideSkipHighlightButton();
+        }
+    }
+
+    private static boolean hasUUID(@Nullable SponsorSegment segment, String uuid) {
+        return segment != null && uuid.equals(segment.UUID);
     }
 
     /**
@@ -366,6 +415,7 @@ public class SegmentPlaybackController {
     private static void clearData() {
         currentVideoId = null;
         segments = null;
+        allSegments = null;
         chapters = null;
         highlightSegment = null;
         highlightSegmentInitialShowEndTime = 0;

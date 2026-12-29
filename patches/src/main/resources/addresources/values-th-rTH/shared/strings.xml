@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">ย้ายขึ้น</string>
   <string name="morphe_settings_move_down">ย้ายลง</string>
   <string name="morphe_settings_color_invalid">สีไม่ถูกต้อง</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">ไม่ใช่ตัวเลข: %s</string>
   <string name="morphe_settings_restart_title">ต้องรีสตาร์ท</string>
   <string name="morphe_settings_restart_dialog_message">รีสตาร์ทแอปเพื่อให้การเปลี่ยนแปลงนี้มีผล</string>
   <string name="morphe_settings_restart">เริ่มต้นใหม่</string>
@@ -251,11 +253,11 @@ MicroG เวอร์ชันเก่าไม่สามารถอัป�
 
 โปรดอัปเดต MicroG เป็นเวอร์ชันล่าสุด v%2$s"</string>
   <string name="microg_dialog_ignore_text">ไม่สนใจ</string>
-  <string name="microg_dialog_conflict_message">"MicroG ที่ติดตั้งไว้ไม่ได้รับคำแนะนำจาก Morphe:
+  <string name="microg_dialog_conflict_message">"MicroG ที่ติดตั้งอยู่ไม่แนะนำโดย Morphe:
 
 %s
 
-แตะเพื่อถอนการติดตั้ง จากนั้นให้เปิดแอปนี้อีกครั้งและติดตั้ง MicroG RE"</string>
+แตะเพื่อถอนการติดตั้ง จากนั้นเปิดแอปนี้อีกครั้งและติดตั้ง Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">ถอนการติดตั้ง</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG ไม่มีสิทธิ์รันในพื้นหลัง

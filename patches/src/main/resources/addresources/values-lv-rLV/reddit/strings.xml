@@ -84,6 +84,19 @@ Second \"item\" text"</string>
   <string name="morphe_feed_cards_stack_dim_amount_summary">Cik stipri kartītes sakraujumā izblēnē fonā. 0 izslēdz šo funkciju</string>
   <string name="morphe_feed_cards_stack_blur_amount_title">Kaudējuma izplūme</string>
   <string name="morphe_feed_cards_stack_blur_amount_summary">Cik stipri ir izplūmētas kartes kaudējumā. 0 izslēdz šo funkciju</string>
+  <!-- layout.postcardstyle.postCardStylePatch -->
+  <string name="morphe_post_card_style_preview">Paziņojuma kartes priekšskatījums</string>
+  <string name="morphe_post_card_style_title">Paziņojuma kartes stils</string>
+  <string name="morphe_post_card_style_summary">Kā izskatās paziņojumi ar attēlu, galeriju vai video plūdumos</string>
+  <string name="morphe_post_card_style_entry_reddit">Reddit noklusējums</string>
+  <string name="morphe_post_card_style_entry_fade">Mīksta izbalenāšana</string>
+  <string name="morphe_post_card_style_entry_match">Krāsu saskaņošana</string>
+  <string name="morphe_post_card_style_entry_full">Pilns attēls</string>
+  <string name="morphe_post_card_buttons_title">Kārtes pogas</string>
+  <string name="morphe_post_card_buttons_summary">Stikls pogām, kas pelē uz attēla. Android 14 un jaunākās versijās pieejams matēts efekts un krāsu izplūrums tam, kas atrodas aiz tām</string>
+  <string name="morphe_post_card_buttons_entry_frosted">Matēts</string>
+  <string name="morphe_post_card_buttons_entry_clear">Tīrs</string>
+  <string name="morphe_post_card_buttons_entry_color">Krāsa</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Augstas kvalitātes avatari</string>
   <string name="morphe_high_quality_avatars_summary">Rāda lietotāju avatarus pilnā izšķirtspējā</string>
@@ -97,6 +110,18 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_title">Sākuma lapa</string>
   <string name="morphe_change_start_page_entry_default">Sākums (noklusējums)</string>
   <string name="morphe_change_start_page_custom_feed">Pielāgota plūsma…</string>
+  <!-- layout.blockedcomments.showBlockedCommentsPatch -->
+  <string name="morphe_show_blocked_comments_title">Rādīt komentārus no lietotājiem, kuri jūs ir bloķējuši</string>
+  <string name="morphe_show_blocked_comments_summary">Komentāri, kas izskatās pēc dzēstiem, tiek meklēti reddit.com vietnē bez jūsu pieteikšanās. Jūs joprojām nevarat atbildēt lietotājiem, kuri jūs ir bloķējuši</string>
+  <string name="morphe_show_blocked_comments_on_tap_title">Ielādēt slēptos komentārus tikai, kad tie ir nospiesti</string>
+  <string name="morphe_show_blocked_comments_on_tap_summary">Iepisraksti atveras ātrāk. Katra iespējamā slēpta komentāra vietā tiek rādīta poga</string>
+  <string name="morphe_show_blocked_comments_label">u/%s - Bloķējis jūs</string>
+  <string name="morphe_show_blocked_comments_button">Rādīt slēptu komentāru</string>
+  <string name="morphe_show_blocked_comments_loading">Ielādē slēptu komentāru</string>
+  <string name="morphe_show_blocked_comments_dialog_title">Slēpts komentārs</string>
+  <string name="morphe_show_blocked_comments_refresh">Atjaunojiet ierakstu, lai redzētu to vietā</string>
+  <string name="morphe_show_blocked_comments_not_found">Atrodām arī bez jūsu pieteikšanās. Komentārs tika dzēsts vai nav iespējams sasaistīt</string>
+  <string name="morphe_show_blocked_comments_failed">Neizdevās ielādēt komentāru. Mēģiniet vēlreiz vēlāk</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Turēt slāni redzamu ritinot</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Skrullēšanas laikā apakšējā navigācijas josla paliek redzama</string>
@@ -167,6 +192,9 @@ Second \"item\" text"</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">Saglabāt plūsmas pozīciju</string>
   <string name="morphe_keep_feed_position_summary">Saglabā plūsmu tajā pašā pozīcijā pēc ieraksta, attēla vai video aizvēršanas, tā vietā lai atvērtais ieraksts tiktu pārvietots uz augšu</string>
+  <!-- layout.feedscroll.feedFollowSwipePatch -->
+  <string name="morphe_feed_follows_swipe_title">Plūme seko līdz alongētajiem ierakstiem</string>
+  <string name="morphe_feed_follows_swipe_summary">Pēc ierakstu alongēšanas plūme atrodas pie pēdējā skatītā ieraksta, nevis pie tā ieraksta, kas tika atvērts pirms tam</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">Flairu filtri</string>
   <string name="morphe_flair_filters_ai_hint">Bloķēt vai izslēgt ierakstus ar konkrētām tēmas tagiem subredditā</string>
@@ -435,6 +463,11 @@ Second \"item\" text"</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Meklēt slēptos profilus</string>
   <string name="morphe_search_hidden_profiles_summary">Ļauj profila meklēšanai atrast ierakstus tiem profiliem, kas slēpj savus ierakstus vai komentārus</string>
+  <!-- layout.profile.hidden.showHiddenProfileActivityPatch -->
+  <string name="morphe_show_hidden_profile_activity_title">Rādīt slēptās profila aktivitātes</string>
+  <string name="morphe_show_hidden_profile_activity_summary">Izmantojot Reddit meklēšanu, rāda ierakstus un komentārus profiliem, kas tos slēpj. Daži varētu būt nepieejami</string>
+  <string name="morphe_show_hidden_profile_notice_title">Rādīt slēpta profila paziņojumu</string>
+  <string name="morphe_show_hidden_profile_notice_summary">Sagatā Reddit paziņojumu virs slēpta profila ierakstiem un komentāriem</string>
   <!-- layout.relatedposts.hideRelatedPostsSectionPatch -->
   <string name="morphe_hide_related_posts_section_title">Slēpt sadaļu \'Saistītie raksti\'</string>
   <string name="morphe_hide_related_posts_section_summary">Slēpj sadaļu \'Saistītie raksti\' zem raksta komentāriem</string>
@@ -456,6 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Saglabāt</string>
   <string name="morphe_quick_button_entry_follow">Sekot ierakstam</string>
   <string name="morphe_quick_button_entry_hide">Slēpt</string>
+  <string name="morphe_quick_buttons_action_failed">Šo darbību neizdevās izveikt. Mēģiniet izmantot pogu \"Kopīgot\".</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Atslēgt ekrānuzņēmuma uznirstošo logu</string>
   <string name="morphe_disable_screenshot_popup_summary">Atslēgt uznirstošo logu, kas parādās, veicot ekrānuzņēmumu</string>
@@ -807,10 +841,19 @@ Second \"item\" text"</string>
   <string name="morphe_redgifs_hd_summary">Atskaņo HD Redgifs video. HD video ir lielāki un var apturēties ielādes laikā</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_screen_sidebar_title">Sānu josla</string>
+  <string name="morphe_navigation_sidebar_screen_summary">Morphe iestatījumi, pielāgotās plūsmas un paslēptās sadaļas</string>
   <string name="morphe_screen_filters_title">Filtri</string>
   <string name="morphe_about_summary">Patcha versija un oficiālās saites</string>
   <string name="morphe_ads_and_filters_screen_title">Reklāmas un filtri</string>
-  <string name="morphe_ads_screen_summary">Reklāmas, satura filtri, skatītie ieraksti un atslēgvārdu filtri</string>
+  <string name="morphe_ads_screen_summary">Reklāma, satura filtri, skatītie ieraksti un pieaugušajiem paredzēts saturs</string>
+  <string name="morphe_ads_section_mature_title">Saturs pieaugušajiem</string>
+  <string name="morphe_appearance_screen_title">Izskats</string>
+  <string name="morphe_appearance_section_fonts_title">Fonti un teksts</string>
+  <string name="morphe_appearance_section_icons_title">Ikonas un avatāri</string>
+  <string name="morphe_appearance_section_post_cards_title">Plūsmas un ierakstu kartītes</string>
+  <string name="morphe_appearance_post_cards_screen_summary">Kartītes stils, noapaļotas kartītes, multivides izmērs un planšetdatora režģis</string>
+  <string name="morphe_appearance_section_theme_title">Motīvs</string>
+  <string name="morphe_appearance_theme_screen_summary">Motīvi, priekšskatījums un krāsas</string>
   <string name="morphe_app_downgrade_dialog_message">"Šī Reddit instalācija tika pazemināta no &lt;b&gt;%1$s&lt;/b&gt; uz &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Jaunākas versijas lietotnes dati nedarbojas ar vecākām versijām, un lietotne var nedarboties pareizi.
@@ -824,24 +867,21 @@ Lai izmantotu vecāku versiju, jums jāveic &lt;b&gt;atinstalēšana&lt;/b&gt; R
   <string name="morphe_comments_section_display_title">Rādīšana</string>
   <string name="morphe_comments_section_replying_title">Atbildēšana</string>
   <string name="morphe_feed_screen_title">Plūsma</string>
-  <string name="morphe_feed_screen_summary">Sākuma cilnes, atjaunināšana, izkārtojums, ierakstu kartes, plauktu un meklēšana</string>
-  <string name="morphe_feed_section_layout_title">Izkārtojums</string>
-  <string name="morphe_feed_section_post_card_title">Ieraksta karte</string>
+  <string name="morphe_feed_screen_summary">Sākuma cilnes, atsvaidzināšana, ritināšana, sadaļas un meklēšana</string>
   <string name="morphe_feed_section_refresh_title">Atsvaidzināšana un skrolling</string>
   <string name="morphe_feed_section_search_title">Meklēt</string>
   <string name="morphe_feed_section_shelves_title">Plaukti un izceltie elementi</string>
   <string name="morphe_feed_section_tabs_title">Sākuma cilnes</string>
-  <string name="morphe_general_screen_summary">Tēma, fonti, lietotnes ikona, ekrāns un uznirstošie logi</string>
-  <string name="morphe_general_title">Vispārīgi</string>
+  <string name="morphe_general_screen_summary">Motīvs, ierakstu kartītes, fonti, lietotnes ikona, ekrāns un uznirstošie logi</string>
   <string name="morphe_general_section_screen_title">Ekrāns</string>
   <string name="morphe_general_section_popups_banners_title">Uznirstošie logi un banneri</string>
-  <string name="morphe_general_section_theme_fonts_title">Tēma un fonti</string>
   <string name="morphe_google_signin_not_available_toast">Google pieslēgšanās nav pieejama. Pieslēdzieties, izmantojot e-pastu</string>
   <string name="morphe_layout_media_viewer_title">Mediju skatītājs</string>
   <string name="morphe_media_screen_title">Multimediji</string>
   <string name="morphe_media_screen_summary">Multimediju skatītājs, video un lejupielādes</string>
   <string name="morphe_media_section_downloads_title">Lejupielādes</string>
   <string name="morphe_media_section_video_title">Video</string>
+  <string name="morphe_media_video_screen_summary">Ātrums, kvalitāte, attēls attēlā un subtitri</string>
   <string name="morphe_misc_screen_summary">Iestatījumi, iepasts, tērzēšana, saites, kopīgošana, privātums un atklaide</string>
   <string name="morphe_misc_section_inbox_chat_title">Ienākšmes un tērzēšana</string>
   <string name="morphe_misc_section_links_title">Saites</string>
@@ -854,10 +894,13 @@ Lai izmantotu vecāku versiju, jums jāveic &lt;b&gt;atinstalēšana&lt;/b&gt; R
   <string name="morphe_navigation_bar_style_screen_title">Slāņa stils</string>
   <string name="morphe_navigation_section_top_bar_title">Augšējā josla</string>
   <string name="morphe_posts_screen_title">Ieraksti</string>
-  <string name="morphe_posts_screen_summary">Pogas, žesti, vadības elementi un lasīšana</string>
+  <string name="morphe_posts_screen_summary">Pogas, ierakstu informācija, žesti un lasīšana</string>
   <string name="morphe_posts_section_buttons_title">Pogas</string>
+  <string name="morphe_posts_buttons_screen_summary">Paslēpt, aizstāt un pārvietot ierakstu pogas</string>
+  <string name="morphe_posts_section_details_title">Ierakstu informācija</string>
+  <string name="morphe_posts_details_screen_summary">Lietotājvārdi, avatāri, zīmes, skatījumu skaits un ieraksta teksts</string>
   <string name="morphe_posts_section_gestures_title">Žesti un vadības elementi</string>
-  <string name="morphe_posts_section_reading_title">Lasīšana</string>
+  <string name="morphe_posts_section_reading_title">Atvēršana un lasīšana</string>
   <string name="reddit_privacy_policy">Reddit privātuma politika</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
   <string name="morphe_share_post_content_title">Dalīties ar ieraksta saturu</string>

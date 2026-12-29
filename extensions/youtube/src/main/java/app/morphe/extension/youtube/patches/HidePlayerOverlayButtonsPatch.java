@@ -47,7 +47,7 @@ public final class HidePlayerOverlayButtonsPatch {
     private static final int INLINE_CAPTIONS_BUTTON_CONTAINER_ID =
             ResourceUtils.getIdentifier(ResourceType.ID, "caption_toggle_container");
 
-    private static final int CONTROL_BUTTONS_BACKGROUND_OPACITY =
+    static final int CONTROL_BUTTONS_BACKGROUND_OPACITY =
             SeekBarPreference.clampToRange(Settings.PLAYER_CONTROL_BUTTONS_BACKGROUND_OPACITY);
 
     /** At the app default the drawables are left untouched, so the stock look stays exact. */
@@ -197,7 +197,7 @@ public final class HidePlayerOverlayButtonsPatch {
             if (Settings.HIDE_PLAYER_CONTROL_BUTTONS_BACKGROUND.get()) {
                 forEachImageView(rootView, imageView -> imageView.setBackground(null));
                 stylePillBackgrounds(rootView);
-            } else if (CONTROL_BUTTONS_BACKGROUND_OPACITY_CHANGED || GlassPlayerControlsPatch.ENABLED) {
+            } else if (CONTROL_BUTTONS_BACKGROUND_OPACITY_CHANGED || GlassPlayerControlsPatch.Surface.PLAYER_BUTTONS.isGlass()) {
                 forEachImageView(rootView, imageView -> {
                     Drawable background = imageView.getBackground();
                     if (background != null) {
@@ -307,7 +307,7 @@ public final class HidePlayerOverlayButtonsPatch {
         for (String name : PILL_BACKGROUND_RESOURCE_NAMES) {
             pills.add(new PillBackground(name));
         }
-        if (GlassPlayerControlsPatch.ENABLED) {
+        if (GlassPlayerControlsPatch.Surface.PLAYER_BUTTONS.isGlass()) {
             pills.add(new PillBackground(GLASS_FULLSCREEN_BUTTON_RESOURCE_NAME));
         }
 
@@ -338,7 +338,7 @@ public final class HidePlayerOverlayButtonsPatch {
             setSolidColorOpacityRecursive(background);
         }
 
-        return GlassPlayerControlsPatch.toGlass(background);
+        return GlassPlayerControlsPatch.toGlass(background, GlassPlayerControlsPatch.Surface.PLAYER_BUTTONS);
     }
 
     /**

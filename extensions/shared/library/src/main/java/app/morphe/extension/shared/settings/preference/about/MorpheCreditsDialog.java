@@ -253,7 +253,7 @@ class MorpheCreditsDialog extends AboutWebViewDialog {
                     var height = card.offsetHeight;
                     var viewWidth = document.documentElement.clientWidth;
                     var top = document.querySelector('.list-header').getBoundingClientRect().bottom;
-                    // The footer fades in over the list, so the card can stand over it down to its button.
+                    // Only the button floats over the list, so the card can come down to it.
                     var bottom = document.querySelector('.footer .close').getBoundingClientRect().top - GAP;
                     var spaceBelow = bottom - target.bottom - GAP;
                     var spaceAbove = picture.top - GAP - top;
@@ -403,7 +403,7 @@ class MorpheCreditsDialog extends AboutWebViewDialog {
                 .append("</a>")
                 .append("</div></div>");
 
-        html.append(AboutDialogStyle.pageEnd(str("morphe_settings_close"), null))
+        html.append(AboutDialogStyle.peopleEnd(str("morphe_settings_close"), null))
                 .append(AboutDialogStyle.DOCUMENT_END);
 
         return html.toString();

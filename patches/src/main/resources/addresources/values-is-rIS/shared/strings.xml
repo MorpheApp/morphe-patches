@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Flytja upp</string>
   <string name="morphe_settings_move_down">Flytja niður</string>
   <string name="morphe_settings_color_invalid">Ógildur litur</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">Ekki tölva: %s</string>
   <string name="morphe_settings_restart_title">Endurræsing krafist</string>
   <string name="morphe_settings_restart_dialog_message">Endurræstu forritið til að breytingin taki gildi</string>
   <string name="morphe_settings_restart">Endurræsa</string>
@@ -255,7 +257,7 @@ Uppfærðu MicroG í nýjustu útgáfuna v%2$s"</string>
 
 %s
 
-Pikkaðu til að fjarlægja hana, opnaðu síðan þetta forrit aftur og settu upp MicroG RE"</string>
+Pikkaðu til að fjarlægja hana, opnaðu síðan þetta forrit aftur og settu upp Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">Fjarlægja</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG hefur ekki heimildir til að keyra á bakgrunni.

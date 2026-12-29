@@ -16,8 +16,11 @@ import android.net.Uri;
 
 import androidx.annotation.Nullable;
 
+import com.google.protobuf.MessageLite;
+
 import java.lang.ref.WeakReference;
 import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
 import java.util.function.Consumer;
 
@@ -64,6 +67,11 @@ public final class LoadVideoPatch {
      * Time the player needs to close before the video playing can be opened again.
      */
     private static final long RELOAD_VIDEO_DELAY_MILLISECONDS = 500;
+
+    /**
+     * How long to wait before checking again if the player is still being dismissed.
+     */
+    private static final long DISMISS_CHECK_DELAY_MILLISECONDS = 100;
 
     private static WeakReference<PlayerInterface> playerInterfaceRef = new WeakReference<>(null);
 
@@ -234,22 +242,55 @@ public final class LoadVideoPatch {
             }
         }
 
-        // A video opened while the miniplayer is being dismissed starts behind the dismissed player,
-        // and the screen stays covered by the scrim of the player. Open it once the dismiss ends.
-        if (PlayerType.getCurrent() == PlayerType.WATCH_WHILE_SLIDING_MINIMIZED_DISMISSED) {
-            Logger.printDebug(() -> "Opening once the player is dismissed: " + url);
-            PlayerType.getOnChange().addObserver(new Consumer<>() {
-                @Override
-                public void accept(PlayerType type) {
-                    PlayerType.getOnChange().removeObserver(this);
-                    // Not while the player changes its state.
-                    Utils.runOnMainThreadDelayed(() -> openUrlNow(url, onDispatch), 0);
-                }
-            });
-            return true;
+        return runAfterDismiss(() -> openUrlNow(url, onDispatch)) || openUrlNow(url, onDispatch);
+    }
+
+    /**
+     * A video opened while the player is being dismissed starts behind the dismissed player, and the screen
+     * stays covered by the scrim of the player, which takes all the touches. Opens it once the dismiss ends.
+     * Must be called from the main thread.
+     *
+     * @return If the player is being dismissed, and the video is opened later.
+     */
+    private static boolean runAfterDismiss(Runnable openVideo) {
+        PlayerType type = PlayerType.getCurrent();
+        if (type != PlayerType.WATCH_WHILE_SLIDING_MINIMIZED_DISMISSED
+                && type != PlayerType.WATCH_WHILE_SLIDING_FULLSCREEN_DISMISSED
+                && !MinimalMiniplayerPatch.isBarClosing()) {
+            return false;
         }
 
-        return openUrlNow(url, onDispatch);
+        Utils.runOnMainThreadDelayed(() -> {
+            if (!runAfterDismiss(openVideo)) {
+                // The dismissed player is minimized again for a few frames before it is closed.
+                Utils.runOnMainThreadDelayed(openVideo, DISMISS_CHECK_DELAY_MILLISECONDS);
+            }
+        }, DISMISS_CHECK_DELAY_MILLISECONDS);
+        return true;
+    }
+
+    /**
+     * Injection point.
+     * Called when the app opens a regular video, such as a video of the feed that was tapped.
+     *
+     * @return If the video is opened later, as the player is being dismissed.
+     */
+    public static boolean openVideoAfterDismiss(@Nullable MessageLite command, @Nullable Map<String, Object> context) {
+        try {
+            if (command == null || !Utils.isCurrentlyOnMainThread()) return false;
+
+            if (runAfterDismiss(() -> {
+                Logger.printDebug(() -> "Opening the video tapped during the dismiss, player: " + PlayerType.getCurrent());
+                CommandRouterPatch.executeCommand(command.toByteArray(),
+                        context == null ? new HashMap<>() : new HashMap<>(context));
+            })) {
+                Logger.printDebug(() -> "Video is opened once the player is dismissed");
+                return true;
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "openVideoAfterDismiss failure", ex);
+        }
+        return false;
     }
 
     /**

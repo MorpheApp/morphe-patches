@@ -44,6 +44,7 @@ import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.utils.ComposeUtils.Callback;
 import app.morphe.extension.reddit.utils.ComposeUtils;
 import app.morphe.extension.reddit.utils.ComposeUtils.ContentDrawScope;
+import app.morphe.extension.reddit.utils.ComposeUtils.LayoutCoordinates;
 import app.morphe.extension.reddit.utils.ComposeUtils.Modifier;
 import app.morphe.extension.reddit.utils.ComposeUtils.MutableState;
 import app.morphe.extension.shared.Logger;
@@ -65,32 +66,10 @@ public final class RoundedPostCardsPatch {
      * Compose Modifier. Interface added during patching.
      */
     public interface CardModifier {
-        Object patch_onGloballyPositioned(Function1<?, ?> callback);
-
-        /**
-         * Lets the content be taller than the space it gets, and aligns it to the top.
-         */
-        Object patch_unboundedHeight(float heightDp);
-
         /**
          * @param onTouchEvent Gets the MotionEvent and returns if it is consumed.
          */
         Object patch_pointerInteropFilter(Function1<?, ?> onTouchEvent);
-    }
-
-    /**
-     * Compose LayoutCoordinates. Interface added during patching.
-     * Offsets and sizes are two packed values.
-     */
-    public interface LayoutCoordinates {
-        @Nullable
-        LayoutCoordinates patch_getParent();
-
-        long patch_localPositionOf(LayoutCoordinates child, long relativeToChild);
-
-        boolean patch_isAttached();
-
-        long patch_getSize();
     }
 
     /**
@@ -243,6 +222,10 @@ public final class RoundedPostCardsPatch {
         return STACKED;
     }
 
+    static int getSpacingDp() {
+        return SPACING_DP;
+    }
+
     /**
      * Compose blur effects need Android 12.
      */
@@ -289,7 +272,7 @@ public final class RoundedPostCardsPatch {
 
             StackedCard card = new StackedCard();
             // The position is measured outside the graphics layer, so the layer transform does not change it.
-            outer = ((CardModifier) outer).patch_onGloballyPositioned(card);
+            outer = ((Modifier) outer).patch_onGloballyPositioned(card);
             outer = ((Modifier) outer).patch_graphicsLayer(
                     new Callback<GraphicsLayerScope>("setStackLayer", scope -> setStackLayer(scope, card)));
             outer = ((Modifier) outer).patch_drawWithContent(new StackCardDraw(card));
@@ -413,8 +396,9 @@ public final class RoundedPostCardsPatch {
 
         try {
             final float screenHeightDp = Resources.getSystem().getDisplayMetrics().heightPixels / DENSITY;
-            Object list = ((CardModifier) modifier).patch_unboundedHeight(screenHeightDp + EXTRA_LIST_HEIGHT_DP);
-            return ((CardModifier) list).patch_onGloballyPositioned(new FeedList());
+            Object list = ((Modifier) modifier).patch_wrapContentHeight(-1f, true);
+            list = ((Modifier) list).patch_requiredHeight(screenHeightDp + EXTRA_LIST_HEIGHT_DP);
+            return ((Modifier) list).patch_onGloballyPositioned(new FeedList());
         } catch (Exception ex) {
             Logger.printException(() -> "getFeedListModifier failure", ex);
             return modifier;

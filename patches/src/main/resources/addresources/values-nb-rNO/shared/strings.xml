@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Flytt opp</string>
   <string name="morphe_settings_move_down">Flytt ned</string>
   <string name="morphe_settings_color_invalid">Ugyldig farge</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">Ikke et tall: %s</string>
   <string name="morphe_settings_restart_title">Omstart kreves</string>
   <string name="morphe_settings_restart_dialog_message">Start appen på nytt for at denne endringen skal tre i kraft</string>
   <string name="morphe_settings_restart">Start på nytt</string>
@@ -251,11 +253,11 @@ Ikke avinstaller den gamle MicroG først, slik at kontoene dine kan kopieres til
 
  Vennligst oppdater MicroG til nyeste versjon v%2$s"</string>
   <string name="microg_dialog_ignore_text">Ignorer</string>
-  <string name="microg_dialog_conflict_message">"Den installerte MicroG er ikke anbefalt av Morphe:
+  <string name="microg_dialog_conflict_message">"Den installerte MicroG-versjonen anbefales ikke av Morphe:
 
 %s
 
-Trykk for å avinstallere den, åpne deretter denne appen på nytt og installer MicroG RE"</string>
+Trykk for å avinstallere den, åpne deretter denne appen på nytt og installer Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">Avinstaller</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG har ikke tillatelse til å kjøre i bakgrunnen.

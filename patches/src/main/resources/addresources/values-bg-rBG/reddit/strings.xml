@@ -84,6 +84,19 @@ Second \"item\" text"</string>
   <string name="morphe_feed_cards_stack_dim_amount_summary">Доколко картите в тестето да избледняват в фона. 0 ги изключва</string>
   <string name="morphe_feed_cards_stack_blur_amount_title">Размазване на стека</string>
   <string name="morphe_feed_cards_stack_blur_amount_summary">Колко карти в стека са размазани. 0 го изключва</string>
+  <!-- layout.postcardstyle.postCardStylePatch -->
+  <string name="morphe_post_card_style_preview">Предварителбен преглед на публикацията</string>
+  <string name="morphe_post_card_style_title">Стил на публикацията</string>
+  <string name="morphe_post_card_style_summary">Как изглеждат публикациите със снимка, галерия или видео в фидовете</string>
+  <string name="morphe_post_card_style_entry_reddit">Стандартен за Reddit</string>
+  <string name="morphe_post_card_style_entry_fade">Меко избледняване</string>
+  <string name="morphe_post_card_style_entry_match">Съответствие на цветовете</string>
+  <string name="morphe_post_card_style_entry_full">Цяла снимка</string>
+  <string name="morphe_post_card_buttons_title">Бутони на картата</string>
+  <string name="morphe_post_card_buttons_summary">Стъкло за бутоните, които „плават“ над снимката. Матово и цветно размиване на това, което е зад тях в Android 14 и по-нови версии</string>
+  <string name="morphe_post_card_buttons_entry_frosted">Матово</string>
+  <string name="morphe_post_card_buttons_entry_clear">Прозрачно</string>
+  <string name="morphe_post_card_buttons_entry_color">Цвят</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Аватари с високо качество</string>
   <string name="morphe_high_quality_avatars_summary">Показва потребителските аватари в пълна резолюция</string>
@@ -97,6 +110,18 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_title">Начална страница</string>
   <string name="morphe_change_start_page_entry_default">Начало (по подразбиране)</string>
   <string name="morphe_change_start_page_custom_feed">Персонализиран фийд…</string>
+  <!-- layout.blockedcomments.showBlockedCommentsPatch -->
+  <string name="morphe_show_blocked_comments_title">Показване на коментари от потребители, които са ви блокирали</string>
+  <string name="morphe_show_blocked_comments_summary">Коментарите, които изглеждат изтрити, се издирват в reddit.com без вашия вход. Все още не можете да отговаряте на потребители, които са ви блокирали</string>
+  <string name="morphe_show_blocked_comments_on_tap_title">Зареждане на скрити коментари само при докосване</string>
+  <string name="morphe_show_blocked_comments_on_tap_summary">Публикациите се отварят по-бързо. Бутон се показва на мястото на всеки коментар, който може да бъде скрит коментар</string>
+  <string name="morphe_show_blocked_comments_label">u/%s - Блокирал ви е</string>
+  <string name="morphe_show_blocked_comments_button">Показване на скрит коментар</string>
+  <string name="morphe_show_blocked_comments_loading">Зареждане на скрит коментар</string>
+  <string name="morphe_show_blocked_comments_dialog_title">Скрит коментар</string>
+  <string name="morphe_show_blocked_comments_refresh">Опреснете публикацията, за да го видите на мястото му</string>
+  <string name="morphe_show_blocked_comments_not_found">Не беше намерен и без вашия вход. Коментарът е изтрит или не може да бъде съответстван</string>
+  <string name="morphe_show_blocked_comments_failed">Коментарът не можа да бъде зареден. Опитайте отново по-късно</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Поддържане на лентата видима при скролиране</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Поддържа долната навигационна лента видима при скролване</string>
@@ -167,6 +192,9 @@ Second \"item\" text"</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">Запазване на позицията в потока</string>
   <string name="morphe_keep_feed_position_summary">Запазва позицията на потока след затваряне на публикация, изображение или видео, вместо да премества отворената публикация в началото</string>
+  <!-- layout.feedscroll.feedFollowSwipePatch -->
+  <string name="morphe_feed_follows_swipe_title">Фийдът следва плъзнатите publicaciones</string>
+  <string name="morphe_feed_follows_swipe_summary">След плъзгане между публикациите, фийдът остава на последно viewing публикация вместо на първоначално отворената</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">Филтри за етикети</string>
   <string name="morphe_flair_filters_ai_hint">Блокирайте или заглушавайте публикации със специфични тагове на теми в subreddit</string>
@@ -435,6 +463,11 @@ Second \"item\" text"</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Търсене на скрити профили</string>
   <string name="morphe_search_hidden_profiles_summary">Позволява търсенето на профили да намира публикации на профили, които крият своите публикации или коментари</string>
+  <!-- layout.profile.hidden.showHiddenProfileActivityPatch -->
+  <string name="morphe_show_hidden_profile_activity_title">Показване на скрита активност на профил</string>
+  <string name="morphe_show_hidden_profile_activity_summary">Показва публикациите и коментарите на профили, които ги крият, чрез търсенето на Reddit. Някои може да липсват</string>
+  <string name="morphe_show_hidden_profile_notice_title">Показване на известие за скрит профил</string>
+  <string name="morphe_show_hidden_profile_notice_summary">Запазва известието на Reddit над публикациите и коментарите на скрит профил</string>
   <!-- layout.relatedposts.hideRelatedPostsSectionPatch -->
   <string name="morphe_hide_related_posts_section_title">Скрий секцията \"Свързани публикации\"</string>
   <string name="morphe_hide_related_posts_section_summary">Скрива секцията \"Свързани публикации\" под коментарите на публикацията</string>
@@ -456,6 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Запази</string>
   <string name="morphe_quick_button_entry_follow">Следи публикацията</string>
   <string name="morphe_quick_button_entry_hide">Скрий</string>
+  <string name="morphe_quick_buttons_action_failed">Това действие не можа да бъде изпълнено. Опитайте с бутона „Споделяне“.</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Изключване на изскачащия прозорец за екранна снимка</string>
   <string name="morphe_disable_screenshot_popup_summary">Изключва изскачащия прозорец, който се появява при правене на екранна снимка</string>
@@ -807,10 +841,19 @@ Second \"item\" text"</string>
   <string name="morphe_redgifs_hd_summary">Възпроизвежда HD видеа от Redgifs. HD видеата са по-големи и могат да паузират за зареждане</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_screen_sidebar_title">Странична лента</string>
+  <string name="morphe_navigation_sidebar_screen_summary">Настройки на Morphe, персонализирани емисии и скрити секции</string>
   <string name="morphe_screen_filters_title">Филтри</string>
   <string name="morphe_about_summary">Версия на поправката и официални връзки</string>
   <string name="morphe_ads_and_filters_screen_title">Реклами и филтри</string>
-  <string name="morphe_ads_screen_summary">Реклами, филтри за съдържание, прегледани publicaciones и филтри за ключови думи</string>
+  <string name="morphe_ads_screen_summary">Реклами, филтри за съдържание, прегледани публикации и съдържание за възрастни</string>
+  <string name="morphe_ads_section_mature_title">Съдържание за възрастни</string>
+  <string name="morphe_appearance_screen_title">Външен вид</string>
+  <string name="morphe_appearance_section_fonts_title">Шрифтове и текст</string>
+  <string name="morphe_appearance_section_icons_title">Икони и аватари</string>
+  <string name="morphe_appearance_section_post_cards_title">Емисия и карти с публикации</string>
+  <string name="morphe_appearance_post_cards_screen_summary">Стил на картите, закръглени карти, размер на медията и мрежа за таблети</string>
+  <string name="morphe_appearance_section_theme_title">Тема</string>
+  <string name="morphe_appearance_theme_screen_summary">Теми, преглед и цветове</string>
   <string name="morphe_app_downgrade_dialog_message">"Тази инсталация на Reddit беше понижена от &lt;b&gt;%1$s&lt;/b&gt; до &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Данните на приложението от по-нова версия не работят с по-стари версии и приложението може да не работи правилно.
@@ -824,24 +867,21 @@ Second \"item\" text"</string>
   <string name="morphe_comments_section_display_title">Изглед</string>
   <string name="morphe_comments_section_replying_title">Отговаряне</string>
   <string name="morphe_feed_screen_title">Емисия </string>
-  <string name="morphe_feed_screen_summary">Начални раздели, опресняване, оформление, карти на публикации, рафтове и търсене</string>
-  <string name="morphe_feed_section_layout_title">Оформление</string>
-  <string name="morphe_feed_section_post_card_title">Карта на публикация</string>
+  <string name="morphe_feed_screen_summary">Начални раздели, опресняване, превъртане, секции и търсене</string>
   <string name="morphe_feed_section_refresh_title">Опресняване и скролиране</string>
   <string name="morphe_feed_section_search_title">Търсене</string>
   <string name="morphe_feed_section_shelves_title">Рафтове и акценти</string>
   <string name="morphe_feed_section_tabs_title">Раздели за Начало</string>
-  <string name="morphe_general_screen_summary">Тема, шрифтове, икона на приложението, екран и изскачащи прозорци</string>
-  <string name="morphe_general_title">Основни</string>
+  <string name="morphe_general_screen_summary">Тема, карти с публикации, шрифтове, икона на приложението, екран и изскачащи прозорци</string>
   <string name="morphe_general_section_screen_title">Екран</string>
   <string name="morphe_general_section_popups_banners_title">Изскачащи прозорци и банери</string>
-  <string name="morphe_general_section_theme_fonts_title">Тема и шрифтове</string>
   <string name="morphe_google_signin_not_available_toast">Входът с Google не е наличен. Използвайте имейл, за да влезете</string>
   <string name="morphe_layout_media_viewer_title">Преглед на медия</string>
   <string name="morphe_media_screen_title">Медия</string>
   <string name="morphe_media_screen_summary">Преглед на медия, видео и изтегляния</string>
   <string name="morphe_media_section_downloads_title">Изтегляния</string>
   <string name="morphe_media_section_video_title">Видео</string>
+  <string name="morphe_media_video_screen_summary">Скорост, качество, картина в картината и субтитри</string>
   <string name="morphe_misc_screen_summary">Настройки, входящи, чат, връзки, споделяне, поверителност и дебъгване</string>
   <string name="morphe_misc_section_inbox_chat_title">Входящи и чат</string>
   <string name="morphe_misc_section_links_title">Връзки</string>
@@ -854,10 +894,13 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_style_screen_title">Стил на лентата</string>
   <string name="morphe_navigation_section_top_bar_title">Горна лента</string>
   <string name="morphe_posts_screen_title">Публикации</string>
-  <string name="morphe_posts_screen_summary">Бутони, жестове, контроли и четене</string>
+  <string name="morphe_posts_screen_summary">Бутони, подробности за публикациите, жестове и четене</string>
   <string name="morphe_posts_section_buttons_title">Бутони</string>
+  <string name="morphe_posts_buttons_screen_summary">Скриване, замяна и преместване на бутоните на публикациите</string>
+  <string name="morphe_posts_section_details_title">Подробности за публикацията</string>
+  <string name="morphe_posts_details_screen_summary">Потребителски имена, аватари, етикети, брой прегледи и текст на публикацията</string>
   <string name="morphe_posts_section_gestures_title">Жестове и контроли</string>
-  <string name="morphe_posts_section_reading_title">Четене</string>
+  <string name="morphe_posts_section_reading_title">Отваряне и четене</string>
   <string name="reddit_privacy_policy">Политика за поверителност на Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
   <string name="morphe_share_post_content_title">Споделяне на съдържанието на публикацията</string>

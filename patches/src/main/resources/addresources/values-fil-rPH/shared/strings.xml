@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Itaas</string>
   <string name="morphe_settings_move_down">Ibaba</string>
   <string name="morphe_settings_color_invalid">Imbalido na kulay</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">Hindi numero: %s</string>
   <string name="morphe_settings_restart_title">Kailangan ng restart</string>
   <string name="morphe_settings_restart_dialog_message">I-restart ang aplikasyon upang magkabisa ang pagbabagong ito</string>
   <string name="morphe_settings_restart">I-restart</string>
@@ -251,11 +253,11 @@ Huwag munang i-uninstall ang lumang MicroG, upang ang iyong mga account ay maaar
 
 Mangyaring i-update ang MicroG sa pinakabagong bersyon v%2$s"</string>
   <string name="microg_dialog_ignore_text">Huwag pansinin</string>
-  <string name="microg_dialog_conflict_message">"Ang naka-install na MicroG ay hindi inirerekomenda ng Morphe:
+  <string name="microg_dialog_conflict_message">"Ang nakainstall na MicroG ay hindi inirerekomenda ng Morphe:
 
 %s
 
-I-tap para i-uninstall ito, pagkatapos ay muling buksan ang app na ito at i-install ang MicroG RE"</string>
+I-tap para i-uninstall ito, pagkatapos ay muling buksan ang app na ito at i-install ang Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">Burahin</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"Walang pahintulot ang MicroG na tumakbo sa likuran.

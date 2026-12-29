@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Skuif op</string>
   <string name="morphe_settings_move_down">Skuif af</string>
   <string name="morphe_settings_color_invalid">Ongeldige kleur</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">Nie \'n nommer nie: %s</string>
   <string name="morphe_settings_restart_title">Herbegin benodig</string>
   <string name="morphe_settings_restart_dialog_message">Herstart die program sodat hierdie verandering in werking kan tree</string>
   <string name="morphe_settings_restart">Herbegin</string>
@@ -255,7 +257,7 @@ Dateer asseblief MicroG op na die nuutste weergawe v%2$s"</string>
 
 %s
 
-Tik om dit te verwyder, maak dan hierdie toepassing weer oop en installeer MicroG RE"</string>
+Tik om dit te ontinstalleer, maak dan hierdie toepassing weer oop en installeer Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">Deïnstalleer</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG het nie toestemming om op die agtergrond te loop nie.

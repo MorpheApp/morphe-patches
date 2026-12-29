@@ -28,6 +28,7 @@ message Buttons {
 }
 
 message ButtonRenderer {
+    optional FormattedString text = 5;
     optional Icon icon = 8;
     NavigationEndpoint navigationEndpoint = 9;
     optional ButtonRendererAccessibilityData buttonRendererAccessibilityData = 10;
@@ -191,7 +192,15 @@ message ButtonSheetRenderer {
     repeated Buttons buttons = 1;
 }
 
+// Opens the camera of Shorts or the video picker. The app handles it only in the creation modes.
 message ShortsCreationEndpoint {
+    ShortsCreationEntry entry = 4;
+}
+
+enum ShortsCreationEntry {
+    SHORTS_CREATION_ENTRY_UNKNOWN = 0;
+    SHORTS_CREATION_ENTRY_CAMERA = 1;
+    SHORTS_CREATION_ENTRY_UPLOADS = 2;
 }
 
 // Opens the creation modes, such as the upload mode, as the create button of the phone layout.

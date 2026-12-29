@@ -660,7 +660,7 @@ public final class ShortsAmbientColors {
                         captureInFlight = false;
                         return;
                     }
-                    PixelCopy.request(surface, bitmap, result -> {
+                    VideoSurfaces.requestCopy(surface.getHolder().getSurface(), bitmap, result -> {
                         if (result == PixelCopy.SUCCESS) analyze(bitmap);
                         captureInFlight = false;
                     }, worker.get());

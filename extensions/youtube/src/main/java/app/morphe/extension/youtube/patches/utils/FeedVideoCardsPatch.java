@@ -10,7 +10,9 @@ package app.morphe.extension.youtube.patches.utils;
 import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
+import android.graphics.PixelFormat;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
@@ -57,6 +59,7 @@ import app.morphe.extension.youtube.patches.FeedViewCountPatch;
 import app.morphe.extension.youtube.patches.GlassThumbnailBadgesPatch;
 import app.morphe.extension.youtube.patches.PostImageDownloadPatch;
 import app.morphe.extension.youtube.patches.PostTranslatePatch;
+import app.morphe.extension.youtube.patches.ShortsDurationPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.dearrow.DeArrowTitleIcon;
 import app.morphe.extension.youtube.settings.Settings;
@@ -83,6 +86,7 @@ public final class FeedVideoCardsPatch {
     private static final boolean ENABLED = FeedEngagementCountsPatch.ENABLED
             || FeedViewCountPatch.ENABLED
             || FeedThumbnailScrubPatch.ENABLED
+            || ShortsDurationPatch.ENABLED
             || Settings.FEED_WATCH_LATER_BUTTON.get()
             // FeedVideoActionsPatch is given every card, so its long press also works
             // when its own features are the only ones on.
@@ -102,6 +106,7 @@ public final class FeedVideoCardsPatch {
             && (FeedEngagementCountsPatch.ENABLED
             || FeedViewCountPatch.ENABLED
             || FeedThumbnailScrubPatch.ENABLED
+            || ShortsDurationPatch.ENABLED
             || Settings.FEED_WATCH_LATER_BUTTON.get()
             || Settings.FEED_LONG_PRESS_MENU.get()
             || FeedVideoActionsPatch.QUEUE_BUTTON_ENABLED
@@ -236,6 +241,17 @@ public final class FeedVideoCardsPatch {
     @GuardedBy("itself")
     private static final Map<String, Boolean> shortsVideoIds = Utils
             .createSizeRestrictedMap(MAX_SHORTS, true);
+
+    /** Badge labels that are kept. */
+    private static final int MAX_BADGE_LABELS = 500;
+
+    /**
+     * Texts of the badges that thumbnails show in place of the duration, such as of a Short or a mix,
+     * found by their elements, and if they are the red badge of a live video.
+     */
+    @GuardedBy("itself")
+    private static final Map<String, Boolean> badgeLabels = Utils
+            .createSizeRestrictedMap(MAX_BADGE_LABELS, true);
 
     /**
      * Text of a Short in its element, followed by its video id, such as 'shorts-shelf-item-abcdefghijk'.
@@ -738,6 +754,13 @@ public final class FeedVideoCardsPatch {
             }
             List<ProtoNode> textNodes = ProtoNode.textNodes(root);
 
+            if (GlassThumbnailBadgesPatch.ENABLED) {
+                Map<String, Boolean> labels = ElementVideoParser.findBadgeLabels(textNodes);
+                synchronized (badgeLabels) {
+                    badgeLabels.putAll(labels);
+                }
+            }
+
             ElementVideoParser.Thumbnails thumbnails = ElementVideoParser.findThumbnails(textNodes);
             if (thumbnails.videoIdCounts().isEmpty()) {
                 return;
@@ -807,8 +830,8 @@ public final class FeedVideoCardsPatch {
                 synchronized (liveVideoIds) {
                     if (live) {
                         liveVideoIds.put(videoId, Boolean.TRUE);
-                    } else {
-                        // The live stream ended.
+                    } else if (ElementVideoParser.hasDuration(videoNodes)) {
+                        // The live stream ended. A mix of the live stream has its video id too, but no live icon.
                         liveVideoIds.remove(videoId);
                     }
                 }
@@ -834,6 +857,10 @@ public final class FeedVideoCardsPatch {
                 if (isShort) {
                     synchronized (shortsVideoIds) {
                         shortsVideoIds.put(videoId, Boolean.TRUE);
+                    }
+                    if (ShortsDurationPatch.ENABLED) {
+                        ShortsDurationPatch.onShortsElementLoaded(videoId,
+                                ElementVideoParser.findShortsDuration(videoNodes));
                     }
                 }
                 if (!live) {
@@ -974,6 +1001,18 @@ public final class FeedVideoCardsPatch {
     }
 
     /**
+     * @return Null if the text is not a badge that a thumbnail shows in place of the duration, such as of a Short,
+     *         otherwise if it is the red badge of a live video.
+     *         Other views can show the same text, such as the title of the Shorts shelf.
+     */
+    @Nullable
+    public static Boolean getBadgeLabel(String text) {
+        synchronized (badgeLabels) {
+            return badgeLabels.get(text);
+        }
+    }
+
+    /**
      * Classify the actual tapped card without the optional text-to-video cache.
      * Music-video cards have a duration even when their watch command starts a Mix.
      * An intentional Mix/playlist card has no duration. Unknown layouts are left alone.
@@ -1008,7 +1047,10 @@ public final class FeedVideoCardsPatch {
         return parent instanceof ViewGroup host && ElementHostsPatch.isElementHost(host) ? findRootHost(host) : null;
     }
 
-    private static boolean hasDuration(View view) {
+    /**
+     * @return If the view, or a view inside it, shows a duration, not including the badges drawn by the patches.
+     */
+    public static boolean hasDuration(View view) {
         if (view instanceof TextView textView) {
             CharSequence text = textView.getText();
             if (text != null && isDurationText(text.toString().trim())) {
@@ -1058,6 +1100,27 @@ public final class FeedVideoCardsPatch {
         return image != null && (FeedViewCountPatch.isRtl(root)
                 ? rect.centerX() < image.centerX()
                 : rect.centerX() > image.centerX());
+    }
+
+    /**
+     * The bounds of a text of Litho are the whole host, which can also hold the thumbnail, such as if a Short draws
+     * its title with the same host.
+     *
+     * @return Where a text of a card is drawn, relative to the view.
+     */
+    public static Rect getTextBounds(View view, ElementHostsPatch.DrawnText text) {
+        if (view instanceof LithoTextDrawables.ComponentHostInterface host
+                && view instanceof ViewGroup group && group.getChildCount() != 0) {
+            String shown = text.text().toString();
+            for (Object content : host.patch_getMountedContents()) {
+                if (content instanceof LithoTextDrawables.TextDrawableInterface textDrawable
+                        && content instanceof Drawable drawable && textDrawable.patch_getText() != null
+                        && shown.contentEquals(textDrawable.patch_getText())) {
+                    return new Rect(drawable.getBounds());
+                }
+            }
+        }
+        return new Rect(text.bounds());
     }
 
     /** An image that a badge of its video is drawn on, such as the thumbnail, is at least this many times as large. */
@@ -1781,10 +1844,10 @@ public final class FeedVideoCardsPatch {
 
     /**
      * The badges of a Short are drawn above its title on the thumbnail, in the row of the duration on the thumbnails
-     * of videos: the view count at the start, and the like count at the end, above the row. The title is the highest
-     * text in the bottom half of the thumbnail. While the title is not drawn yet, such as while only the top of a Short
-     * that enters the list is shown, the row is placed as high as the title can be, and only the like count, which is
-     * at the top of the Short, is drawn until the title is drawn.
+     * of videos: the view count at the start, the duration at the end, and the like count above the row.
+     * The title is the highest text in the bottom half of the thumbnail. While the title is not drawn yet, such as
+     * while only the top of a Short that enters the list is shown, the row is placed as high as the title can be,
+     * and only the like count, which is at the top of the Short, is drawn until the title is drawn.
      *
      * @param thumbnailFound If the thumbnail is drawn, or the card is used until it is.
      * @param column         See {@link FeedViewCountPatch.ThumbnailFrame#column()}.
@@ -1808,8 +1871,12 @@ public final class FeedVideoCardsPatch {
         final int rowBottom = titleTop - Math.round(SHORTS_TITLE_GAP_DP * density);
         final int rowTop = rowBottom - Math.round(SHORTS_ROW_HEIGHT_DP * density);
         final int margin = Math.round(SHORTS_ROW_MARGIN_DP * density);
-        final int edge = FeedViewCountPatch.isRtl(card) ? thumbnail.left + margin : thumbnail.right - margin;
-        return new FeedViewCountPatch.ThumbnailFrame(new Rect(edge, rowTop, edge, rowBottom), thumbnail,
+        final int durationWidth = ShortsDurationPatch.getBadgeWidth(card, rowBottom - rowTop);
+        final int durationLeft = FeedViewCountPatch.isRtl(card)
+                ? thumbnail.left + margin
+                : thumbnail.right - margin - durationWidth;
+        return new FeedViewCountPatch.ThumbnailFrame(
+                new Rect(durationLeft, rowTop, durationLeft + durationWidth, rowBottom), thumbnail,
                 !titleShown || !thumbnailFound, column);
     }
 
@@ -1861,10 +1928,11 @@ public final class FeedVideoCardsPatch {
                 // and its duration, and then only some of its texts, so it's not known by them yet. The like count
                 // and the view count of the thumbnail are shown at once if the description of the card is a text
                 // of only a video with a duration. A card shown up to its bottom without a duration is a mix or
-                // a playlist.
+                // a playlist. A card with a badge that is not known by its texts, such as if its title is cut off,
+                // is known by its description also while its top is above the list.
                 String enteringVideoId = null;
                 if (fullWidthCard && isUnknownVideo(videoId)
-                        && root.getLocalVisibleRect(visibleRect) && visibleRect.top == 0
+                        && root.getLocalVisibleRect(visibleRect) && (videoId == null || visibleRect.top == 0)
                         && (!PLAYLIST.equals(videoId) || visibleRect.bottom < root.getHeight())) {
                     enteringVideoId = findVideoIdByDescription(root, true);
                     // A row of a grid of Shorts is shaped like a card too, and its Shorts have their own badges.
@@ -2013,7 +2081,7 @@ public final class FeedVideoCardsPatch {
                         View host;
                         while ((host = cardHosts.poll()) != null) {
                             for (ElementHostsPatch.DrawnText text : ElementHostsPatch.getDrawnTexts(host)) {
-                                Rect textRect = new Rect(text.bounds());
+                                Rect textRect = getTextBounds(host, text);
                                 card.offsetDescendantRectToMyCoords(host, textRect);
                                 textRects.add(textRect);
                             }
@@ -2119,6 +2187,7 @@ public final class FeedVideoCardsPatch {
                             new FeedViewCountPatch.ThumbnailFrame(null, null, false, column);
                     FeedEngagementCountsPatch.onCardLaidOut(root, null, removed);
                     FeedViewCountPatch.onCardLaidOut(root, null, removed);
+                    ShortsDurationPatch.onCardLaidOut(root, null, removed);
                 }
                 boolean contentPending = NOT_READY.equals(videoId);
                 for (FeedViewCountPatch.ThumbnailFrame frame : shortsFrames) {
@@ -2137,6 +2206,7 @@ public final class FeedVideoCardsPatch {
                     if (enteringVideoId != null && cards.isEmpty()) {
                         FeedEngagementCountsPatch.onCardLaidOut(root, enteringVideoId, null);
                         FeedViewCountPatch.onCardLaidOut(root, enteringVideoId, null);
+                        ShortsDurationPatch.onCardLaidOut(root, null, null);
                     }
                     // The like count of the Shorts whose title is not drawn yet.
                     for (int i = 0; i < shortsFrames.size(); i++) {
@@ -2146,6 +2216,7 @@ public final class FeedVideoCardsPatch {
                                 cardVideoIds.put(cards.get(i), cardIds.get(i));
                             }
                             FeedEngagementCountsPatch.onCardLaidOut(cards.get(i), cardIds.get(i), frame);
+                            ShortsDurationPatch.onCardLaidOut(cards.get(i), cardIds.get(i), frame);
                         }
                     }
                     FeedVideoActionsPatch.onCardLaidOut(root, null, false);
@@ -2178,6 +2249,7 @@ public final class FeedVideoCardsPatch {
                             FeedEngagementCountsPatch.onCardLaidOut(previous, null, null);
                             if (shortsCards.remove(previous)) {
                                 FeedViewCountPatch.onCardLaidOut(previous, null, null);
+                                ShortsDurationPatch.onCardLaidOut(previous, null, null);
                             }
                             FeedViewCountPatch.onRowThumbnailLaidOut(previous, null, null);
                         }
@@ -2198,16 +2270,19 @@ public final class FeedVideoCardsPatch {
                     FeedViewCountPatch.ThumbnailFrame shortsFrame = i < shortsFrames.size() ? shortsFrames.get(i) : null;
                     if (shortsFrame != null && shortsFrame.estimated()) {
                         FeedEngagementCountsPatch.onCardLaidOut(card, cardId, shortsFrame);
+                        ShortsDurationPatch.onCardLaidOut(card, cardId, shortsFrame);
                         continue;
                     }
                     if (shortsFrame != null) {
                         shortsCards.add(card);
                         FeedEngagementCountsPatch.onCardLaidOut(card, cardId, shortsFrame);
                         FeedViewCountPatch.onCardLaidOut(card, cardId, shortsFrame);
+                        ShortsDurationPatch.onCardLaidOut(card, cardId, shortsFrame);
                         continue;
                     }
                     if (shortsCards.remove(card)) {
                         FeedViewCountPatch.onCardLaidOut(card, null, null);
+                        ShortsDurationPatch.onCardLaidOut(card, null, null);
                     }
                     FeedEngagementCountsPatch.onCardLaidOut(card, PLAYLIST.equals(cardId) ? null : cardId, sideFrame);
                     if (card == sideThumbnail || sideFrame != null) {
@@ -2223,6 +2298,7 @@ public final class FeedVideoCardsPatch {
                             : fullWidthCardVideoId;
                     FeedEngagementCountsPatch.onCardLaidOut(root, rootVideoId, null);
                     FeedViewCountPatch.onCardLaidOut(root, rootVideoId, null);
+                    ShortsDurationPatch.onCardLaidOut(root, null, null);
                 }
                 FeedVideoActionsPatch.onCardLaidOut(root, fullWidthCardVideoId, true);
                 PostImageDownloadPatch.onRootLaidOut(root);
@@ -2403,6 +2479,8 @@ public final class FeedVideoCardsPatch {
      * A badge drawn on the thumbnail of a card, which fades in when shown.
      */
     public abstract static class FadeInBadge extends Drawable {
+        /** How opaque the badge is drawn, such as while it fades in. */
+        protected int alpha = 255;
         @Nullable
         private ValueAnimator fadeIn;
 
@@ -2425,6 +2503,22 @@ public final class FeedVideoCardsPatch {
                 fadeIn = null;
                 animator.end();
             }
+        }
+
+        @Override
+        public void setAlpha(int alpha) {
+            this.alpha = alpha;
+            invalidateSelf();
+        }
+
+        @Override
+        public void setColorFilter(@Nullable ColorFilter colorFilter) {
+        }
+
+        @Deprecated
+        @Override
+        public int getOpacity() {
+            return PixelFormat.TRANSLUCENT;
         }
     }
 }

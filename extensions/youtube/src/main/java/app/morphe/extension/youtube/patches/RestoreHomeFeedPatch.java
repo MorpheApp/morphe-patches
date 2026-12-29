@@ -132,8 +132,10 @@ public final class RestoreHomeFeedPatch {
     /**
      * After returning to Home the list is not on screen until its layout is done.
      */
-    private static final ViewTreeObserver.OnGlobalLayoutListener LAYOUT_LISTENER =
-            RestoreHomeFeedPatch::onHomeListMoved;
+    private static final ViewTreeObserver.OnGlobalLayoutListener LAYOUT_LISTENER = () -> {
+        addButtonWithoutIcons();
+        onHomeListMoved();
+    };
 
     private static final View.OnAttachStateChangeListener ATTACH_LISTENER = new View.OnAttachStateChangeListener() {
         @Override
@@ -399,7 +401,26 @@ public final class RestoreHomeFeedPatch {
     }
 
     private static void refreshButton() {
-        Utils.runOnMainThread(BUTTON::update);
+        Utils.runOnMainThread(() -> {
+            addButtonWithoutIcons();
+            BUTTON.update();
+        });
+    }
+
+    /**
+     * The button is usually added when the app sets an icon of the toolbar, and with all icons hidden
+     * the app sets none. The app also removes the button if it creates the menu of the toolbar again.
+     */
+    private static void addButtonWithoutIcons() {
+        try {
+            FeedList list = homeListRef.get();
+            if (olderFeed != null && list != null && !BUTTON.isInToolbar() && isHomeListVisible()) {
+                BUTTON.registerPageListener(RestoreHomeFeedPatch::refreshButton);
+                BUTTON.addToPageWithoutIcons(list.patch_getListView());
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "addButtonWithoutIcons failure", ex);
+        }
     }
 
     private static void updateButton(View button) {

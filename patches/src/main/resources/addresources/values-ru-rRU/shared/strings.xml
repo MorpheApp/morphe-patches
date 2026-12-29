@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Переместить вверх</string>
   <string name="morphe_settings_move_down">Переместить вниз</string>
   <string name="morphe_settings_color_invalid">Неверный цвет</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">Не число: %s</string>
   <string name="morphe_settings_restart_title">Требуется перезапуск</string>
   <string name="morphe_settings_restart_dialog_message">Перезапустите приложение, чтобы изменения вступили в силу</string>
   <string name="morphe_settings_restart">Перезапустить</string>
@@ -132,7 +134,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_about_links_donate">Пожертвовать</string>
   <string name="morphe_settings_about_links_translations">Переводы</string>
   <string name="morphe_settings_about_links_dev_header_up_to_date">В актуальном состоянии</string>
-  <string name="morphe_settings_about_contributors">Контрибьюторы</string>
+  <string name="morphe_settings_about_contributors">Участники</string>
   <!-- Periods the contributors are listed for, picked from a menu in the header -->
   <string name="morphe_settings_about_contributors_all_time">За все время</string>
   <string name="morphe_settings_about_contributors_6_months">6 месяцев</string>
@@ -247,15 +249,15 @@ Second \"item\" text"</string>
 Старый MicroG не может быть обновлен до нового. Нажмите, чтобы открыть веб-сайт, затем скачайте и установите новый MicroG.
 
 Не удаляйте старый MicroG заранее, чтобы ваши аккаунты могли быть скопированы в новый MicroG"</string>
-  <string name="microg_dialog_outdated_message">"Ваша версия MicroG v%1$s устарела и может вызвать проблемы.
+  <string name="microg_dialog_outdated_message">"Ваша версия MicroG %1$s устарела и может вызвать проблемы.
 
-Пожалуйста, обновите MicroG до последней версии v%2$s"</string>
+Пожалуйста, обновите MicroG до последней версии %2$s"</string>
   <string name="microg_dialog_ignore_text">Игнорировать</string>
-  <string name="microg_dialog_conflict_message">"Установленная версия MicroG не рекомендована Morphe:
+  <string name="microg_dialog_conflict_message">"Установленный MicroG не рекомендуется Morphe:
 
 %s
 
-Нажмите, чтобы удалить её, затем снова откройте это приложение и установите MicroG RE"</string>
+Нажмите, чтобы удалить его, затем снова откройте это приложение и установите Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">Удалить</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"У MicroG нет разрешения на работу в фоновом режиме.

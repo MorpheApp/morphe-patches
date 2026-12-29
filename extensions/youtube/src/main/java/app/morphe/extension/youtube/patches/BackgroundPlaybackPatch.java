@@ -18,8 +18,6 @@ import android.media.AudioDeviceInfo;
 import android.media.AudioManager;
 import android.os.Build;
 import android.os.PowerManager;
-import android.os.SystemClock;
-import android.view.KeyEvent;
 
 import androidx.annotation.Nullable;
 
@@ -30,6 +28,7 @@ import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.MediaSessionPatch;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PlayerType;
 import app.morphe.extension.youtube.shared.ShortsPlayerState;
@@ -132,18 +131,9 @@ public class BackgroundPlaybackPatch {
 
         VideoState currentState = VideoState.getCurrent();
         if (currentState == VideoState.PLAYING) {
-            sendPause(context);
+            MediaSessionPatch.pause();
         } else {
             pendingAutoPause = true;
-        }
-    }
-
-    private static void sendPause(Context context) {
-        AudioManager am = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
-        if (am != null) {
-            final long now = SystemClock.uptimeMillis();
-            am.dispatchMediaKeyEvent(new KeyEvent(now, now, KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_MEDIA_PAUSE, 0));
-            am.dispatchMediaKeyEvent(new KeyEvent(now, now, KeyEvent.ACTION_UP, KeyEvent.KEYCODE_MEDIA_PAUSE, 0));
         }
     }
 
@@ -154,7 +144,7 @@ public class BackgroundPlaybackPatch {
         if (pendingAutoPause) {
             if (state == VideoState.PLAYING) {
                 pendingAutoPause = false;
-                sendPause(Utils.getContext());
+                MediaSessionPatch.pause();
             } else if (state != VideoState.NEW) {
                 pendingAutoPause = false;
             }

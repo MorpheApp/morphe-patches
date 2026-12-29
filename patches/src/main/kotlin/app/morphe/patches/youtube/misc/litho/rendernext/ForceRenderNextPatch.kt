@@ -239,6 +239,26 @@ val forceRenderNextPatch = patch(
             }
         }
 
+        // A touch can remove a touch listener of a list, but the lists read the number of listeners only
+        // once before the loop that calls them, and the app crashes. Read the number again each time.
+        RecyclerViewItemTouchListenersFingerprint.matchAll().forEach { match ->
+            match.method.apply {
+                val listRegister = getInstruction<FiveRegisterInstruction>(
+                    match.instructionMatches.first().index
+                ).registerC
+                val loopIndex = match.instructionMatches[2].index
+                val sizeRegister = getInstruction<TwoRegisterInstruction>(loopIndex).registerB
+
+                addInstructionsAtControlFlowLabel(
+                    loopIndex,
+                    """
+                        invoke-virtual { v$listRegister }, Ljava/util/ArrayList;->size()I
+                        move-result v$sizeRegister
+                    """
+                )
+            }
+        }
+
         // The elements outside of the lists, such as the overlay of the Shorts player.
         RenderNextUiPresenterFingerprint.let {
             it.method.apply {

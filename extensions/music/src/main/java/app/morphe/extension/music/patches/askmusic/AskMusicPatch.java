@@ -13,6 +13,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.view.Menu;
 import android.view.View;
+import android.graphics.Color;
 import android.widget.ImageView;
 
 import app.morphe.extension.music.settings.Settings;
@@ -45,6 +46,7 @@ public final class AskMusicPatch {
     private static View createToolbarButton(Activity activity) {
         ImageView button = ToolbarButton.create(activity, MENU_ITEM_ID, str("morphe_music_ask_music_screen_title"));
         button.setImageDrawable(new AskMusicGlowViews.SparkleDrawable(activity));
+        button.setColorFilter(ResourceUtils.getColor("ytm_color_white", Color.WHITE));
         button.setOnClickListener(v -> openStudio(v.getContext()));
         button.setOnLongClickListener(v -> {
             AskMusicPanelDialogs.showSavedPlaylists(v.getContext());

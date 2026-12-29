@@ -15,7 +15,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * An animated image uploaded to Discord. Discord deletes it after a day.
+ * An image uploaded to Discord. Discord deletes it after a day.
  */
 final class UploadedImage {
 
@@ -47,7 +47,7 @@ final class UploadedImage {
         if (!expiry.find()) throw new JSONException("Link has no expiry time");
 
         expiresAtMs = Long.parseLong(expiry.group(1), 16) * 1000;
-        // Without the parameter only the first frame is shown.
+        // Without the parameter only the first frame of an animated image is shown.
         assetKey = "mp:" + link.getRawPath().substring(1) + "?" + query
                 + (query.endsWith("&") ? "" : "&") + "animated=true";
     }

@@ -253,16 +253,16 @@ Pour vous connecter, appuyez sur continuer ci-dessous"</string>
   <string name="morphe_oauth2_toast_reset">Déconnexion de \'Android VR\'</string>
   <string name="morphe_oauth2_toast_invalid">Jeton de connexion à VR invalide, veuillez réessayer la connexion à VR</string>
   <!-- misc.medianotification.mediaNotificationControlsPatch -->
-  <string name="morphe_notification_media_screen_title">Contrôles des notifications multimédias</string>
+  <string name="morphe_notification_media_screen_title">Contrôles des notifications médias</string>
   <string name="morphe_notification_media_screen_summary">Personnalisez les contrôles de lecture affichés sur votre écran de verrouillage et dans le panneau de notifications</string>
   <string name="morphe_hide_notification_media_prev_next_summary">Masque les boutons \'Précédent\' et \'Suivant\' dans la notification multimédia, sur l\'écran de verrouillage et les contrôles du casque</string>
   <string name="morphe_disable_notification_media_seekbar_title">Désactiver la barre de progression</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Empêche le déplacement de la barre de progression sur l\'écran de verrouillage et le panneau de notifications</string>
-  <string name="morphe_notification_media_prev_next_title">Boutons Précédent &amp; Suivant</string>
+  <string name="morphe_notification_media_prev_next_title">Boutons \'Précédent\' &amp; \'Suivant\'</string>
   <string name="morphe_notification_media_prev_next_ai_hint">Faire en sorte que les boutons des notifications et de l\'écran de verrouillage avancent ou reculent au lieu de changer de morceaux</string>
-  <string name="morphe_notification_media_prev_next_summary">Pour la notification multimédia, l\'écran de verrouillage et les commandes du casque</string>
+  <string name="morphe_notification_media_prev_next_summary">Pour la notification média, l\'écran de verrouillage et les contrôles du casque</string>
   <string name="morphe_notification_media_prev_next_entry_change_video">Changer de vidéo</string>
-  <string name="morphe_notification_media_prev_next_entry_seek">Retour rapide et avance rapide</string>
+  <string name="morphe_notification_media_prev_next_entry_seek">Revenir en arrière et avancer rapidement</string>
   <string name="morphe_notification_media_prev_next_entry_hide">Masquer</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Durée du retour en arrière</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Secondes de retour en arrière avec le bouton \'Précédent\'</string>
@@ -389,11 +389,13 @@ Activez 'Falsifier les flux vidéo' pour résoudre les problèmes de lecture"</s
   <string name="morphe_spoof_app_version_title">Falsifier la version de l\'application</string>
   <string name="morphe_spoof_app_version_ai_hint">Rétablir une ancienne apparence et une ancienne mise en page de l\'application</string>
   <string name="morphe_spoof_app_version_summary">Fait croire au serveur que vous utilisez une ancienne version de l\'application afin de restaurer des fonctionnalités d\'interface héritées</string>
-  <string name="morphe_spoof_app_version_user_dialog_message">"La version de l'application sera falsifiée pour apparaître comme une version plus ancienne.
+  <string name="morphe_spoof_app_version_user_dialog_message">"La version de l'application sera falsifiée comme étant une version plus ancienne.
 
-Cela modifiera l'apparence et les fonctionnalités de l'application, mais des effets secondaires inconnus peuvent survenir.
+Cela modifiera l'apparence et les fonctionnalités de l'application, mais vous risquez de rencontrer des bugs et d'autres dysfonctionnements.
 
-Si cette option est désactivée ultérieurement, il est recommandé d'effacer les données de l'application afin d'éviter les bugs d'interface"</string>
+Plutôt que d'utiliser cette fonctionnalité, il est fortement recommandé d'utiliser le mode expert de Morphe Manager et de patcher une version plus ancienne prise en charge de cette application.
+
+Si vous la désactivez plus tard, il est recommandé de vider les données de l'application afin d'éviter les bugs d'affichage"</string>
   <string name="morphe_spoof_app_version_target_title">Falsifier la version cible de l\'application</string>
   <!-- misc.framerate.baseAppRefreshRatePatch -->
   <string name="morphe_app_refresh_rate_title">Taux de rafraîchissement de l\'application</string>

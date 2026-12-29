@@ -17,6 +17,7 @@ import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
+import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.shared.misc.litho.context.EXTENSION_CONTEXT_INTERFACE
 import app.morphe.patches.shared.misc.litho.hosts.lithoHostsPatch
 import app.morphe.patches.shared.misc.proto.ParsedMessageEncodeFingerprint
@@ -395,14 +396,30 @@ val renderNextHookPatch = patch(
         if (is_21_13_or_greater) {
             // The lists pass the element with the width of the list, and 21.28+ also without it.
             // 21.17 - 21.26 have two methods that pass the element with the width.
+            val setElementMethod = if (is_21_28_or_greater) NodeTreeProcessorSetElementFingerprint.methodOrNull else null
             val setElementMethods = NodeTreeProcessorSetMeasuredElementFingerprint.matchAll().map { it.method } +
-                    if (is_21_28_or_greater) listOf(NodeTreeProcessorSetElementFingerprint.method) else emptyList()
+                    listOfNotNull(setElementMethod)
             setElementMethods.forEach {
                 it.addInstruction(
                     0,
                     "invoke-static/range { p0 .. p1 }, " +
                             "$EXTENSION_CLASS->setProcessorElement(Ljava/lang/Object;[B)V"
                 )
+            }
+
+            // Whether the method without the width is inlined differs by build, and not by version.
+            if (is_21_28_or_greater && setElementMethod == null) {
+                NodeTreeProcessorInlinedSetElementFingerprint.let {
+                    val elementRegister = it.instructionMatches[1].instruction.registersUsed[1]
+                    val castMatch = it.instructionMatches.last()
+                    val processorRegister = castMatch.getInstruction<OneRegisterInstruction>().registerA
+
+                    it.method.addInstruction(
+                        castMatch.index + 1,
+                        "invoke-static { v$processorRegister, v$elementRegister }, " +
+                                "$EXTENSION_CLASS->setProcessorElement(Ljava/lang/Object;[B)V"
+                    )
+                }
             }
 
             // 21.17+ passes the items of some lists already parsed, such as the items of a horizontal shelf.

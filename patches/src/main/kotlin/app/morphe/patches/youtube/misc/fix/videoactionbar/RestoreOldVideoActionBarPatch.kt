@@ -42,6 +42,7 @@ import app.morphe.patches.youtube.misc.litho.rendernext.renderNextHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_39_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_02_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_25_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_49_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
@@ -50,6 +51,7 @@ import app.morphe.patches.youtube.shared.WatchNextResponseParserFingerprint
 import app.morphe.patches.youtube.shared.overrideRelatedVideoOverlay
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.indexOfFirstInstructionReversedOrThrow
+import app.morphe.util.insertLiteralOverride
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
@@ -305,5 +307,19 @@ internal val restoreOldVideoActionBarPatch = patch(
 
         // fix: related video overlay is broken due to patch.
         overrideRelatedVideoOverlay("$EXTENSION_CLASS->fixRelatedVideoOverlay(Z)Z")
+
+        // fix: The comment of the fullscreen quick actions is only in the response for the current config.
+        // Without it, a loading spinner is shown in its place until the video is closed.
+        if (is_21_49_or_greater) {
+            listOf(
+                PortraitFullscreenPivotFeatureFlagFingerprint,
+                LandscapeFullscreenPivotFeatureFlagFingerprint
+            ).forEach {
+                it.method.insertLiteralOverride(
+                    it.instructionMatches.first().index,
+                    "$EXTENSION_CLASS->useFullscreenPivot(Z)Z"
+                )
+            }
+        }
     }
 }

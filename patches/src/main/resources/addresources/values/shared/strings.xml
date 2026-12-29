@@ -30,6 +30,8 @@ Second \"item\" text"</string>
     <string name="morphe_settings_move_up">Move up</string>
     <string name="morphe_settings_move_down">Move down</string>
     <string name="morphe_settings_color_invalid">Invalid color</string>
+    <!-- %s is the name of the value -->
+    <string name="morphe_settings_number_invalid">Not a number: %s</string>
     <string name="morphe_settings_restart_title">Restart required</string>
     <string name="morphe_settings_restart_dialog_message">Restart the app for this change to take effect</string>
     <string name="morphe_settings_restart">Restart</string>
@@ -262,7 +264,7 @@ Please update MicroG to the latest version v%2$s"</string>
 
 %s
 
-Tap to uninstall it, then reopen this app and install MicroG RE"</string>
+Tap to uninstall it, then reopen this app and install Morphe MicroG"</string>
     <string name="microg_dialog_conflict_entry" translatable="false">• %s</string>
     <string name="microg_dialog_uninstall_text">Uninstall</string>
     <!-- "Don't kill my app" should be kept in English and not translated -->

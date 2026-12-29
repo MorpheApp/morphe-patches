@@ -127,13 +127,13 @@ public final class UnisonProvider implements LyricsProvider {
 
     @Nullable
     @Override
-    public FetchResult fetch(TrackInfo track) {
+    public FetchResult fetch(TrackInfo track) throws IOException, JSONException {
         return fetch(track, RequestContext.none());
     }
 
     @Nullable
     @Override
-    public FetchResult fetch(TrackInfo track, RequestContext context) {
+    public FetchResult fetch(TrackInfo track, RequestContext context) throws IOException, JSONException {
         String videoId = context.videoId();
         if (videoId == null || videoId.isEmpty()) {
             return null;
@@ -150,13 +150,13 @@ public final class UnisonProvider implements LyricsProvider {
     }
 
     @Override
-    public List<Lyrics.ScoredLyrics> fetchCandidates(TrackInfo track) throws IOException {
+    public List<Lyrics.ScoredLyrics> fetchCandidates(TrackInfo track) throws IOException, JSONException {
         return fetchCandidates(track, RequestContext.none());
     }
 
     @Override
     public List<Lyrics.ScoredLyrics> fetchCandidates(TrackInfo track, RequestContext context)
-            throws IOException {
+            throws IOException, JSONException {
         String videoId = context.videoId();
         JSONObject root = videoId == null || videoId.isEmpty() ? null
                 : request(baseUrl() + "/variants/" + LyricsRequests.encode(videoId));
@@ -173,19 +173,19 @@ public final class UnisonProvider implements LyricsProvider {
      */
     @Nullable
     @Override
-    public FetchResult fetchBySearch(TrackInfo track) {
-        return LyricsRequests.firstSearchHitLyrics(searchHits(track),
+    public FetchResult fetchBySearch(TrackInfo track) throws Exception {
+        return LyricsRequests.firstSearchHitLyrics(name(), searchHits(track),
                 hit -> parseVariant(hit.variant(), hit.videoId()), track);
     }
 
     @Override
-    public List<Lyrics.ScoredLyrics> fetchCandidatesBySearch(TrackInfo track) {
-        return LyricsRequests.scoreSearchHitLyrics(searchHits(track),
+    public List<Lyrics.ScoredLyrics> fetchCandidatesBySearch(TrackInfo track) throws IOException, JSONException {
+        return LyricsRequests.scoreSearchHitLyrics(name(), searchHits(track),
                 hit -> parseVariant(hit.variant(), hit.videoId()), track);
     }
 
     /** The song+artist matches worth parsing, the best first. */
-    private List<SearchHit> searchHits(TrackInfo track) {
+    private List<SearchHit> searchHits(TrackInfo track) throws IOException, JSONException {
         if (!track.hasTitleAndArtist()) {
             return Collections.emptyList();
         }
@@ -217,7 +217,7 @@ public final class UnisonProvider implements LyricsProvider {
 
     @Nullable
     private Lyrics fetchByVideoId(String videoId, String title, String artist,
-                                  int duration, String album) {
+                                  int duration, String album) throws IOException, JSONException {
         StringBuilder url = new StringBuilder(baseUrl())
                 .append("?v=").append(LyricsRequests.encode(videoId));
         if (!title.isEmpty()) {
@@ -239,26 +239,16 @@ public final class UnisonProvider implements LyricsProvider {
 
     /** The response of the API, or null when it has nothing for the video. */
     @Nullable
-    private JSONObject request(String url) {
-        HttpURLConnection connection = null;
+    private JSONObject request(String url) throws IOException, JSONException {
+        HttpURLConnection connection = LyricsRequests.openConnection(url);
         try {
-            connection = LyricsRequests.openConnection(url);
             connection.setRequestProperty("X-Key-ID", getKeyId());
-            final int code = connection.getResponseCode();
-            if (code == 404) {
-                return null;
-            }
             if (LyricsRequests.hasFailed(name(), connection)) {
                 return null;
             }
             return Requester.parseJSONObject(connection);
-        } catch (IOException | JSONException ex) {
-            Logger.printDebug(() -> "Could not fetch Unison lyrics", ex);
-            return null;
         } finally {
-            if (connection != null) {
-                connection.disconnect();
-            }
+            connection.disconnect();
         }
     }
 

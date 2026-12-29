@@ -256,9 +256,10 @@ internal fun localDirectorLoadFingerprint(playerResponseModelType: String, descr
     classFingerprint = ChannelInformationFingerprint,
     returnType = "V",
     parameters = listOf(playerResponseModelType, descriptorType),
+    // Not a filter, as the exception is before the call in some versions, such as 21.40.
+    strings = listOf("loadVideo() called on LocalDirector in wrong state"),
     filters = listOf(
-        methodCall(definingClass = "this", parameters = listOf("L", descriptorType), returnType = "V"),
-        string("loadVideo() called on LocalDirector in wrong state")
+        methodCall(definingClass = "this", parameters = listOf("L", descriptorType), returnType = "V")
     )
 )
 

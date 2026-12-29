@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Flytta uppåt</string>
   <string name="morphe_settings_move_down">Flytta nedåt</string>
   <string name="morphe_settings_color_invalid">Ogiltig färg</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">Inte ett nummer: %s</string>
   <string name="morphe_settings_restart_title">Omstart krävs</string>
   <string name="morphe_settings_restart_dialog_message">Starta om appen för att denna ändring ska träda i kraft</string>
   <string name="morphe_settings_restart">Starta om</string>
@@ -255,7 +257,7 @@ Uppdatera MicroG till den senaste versionen v%2$s"</string>
 
 %s
 
-Tryck för att avinstallera den, öppna sedan den här appen igen och installera MicroG RE"</string>
+Tryck för att avinstallera den, öppna sedan den här appen igen och installera Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">Avinstallera</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG har inte behörighet att köras i bakgrunden.

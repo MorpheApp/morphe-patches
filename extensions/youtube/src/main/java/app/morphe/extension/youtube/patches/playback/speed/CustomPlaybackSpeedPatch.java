@@ -16,11 +16,7 @@ import static app.morphe.extension.shared.StringRef.str;
 import android.annotation.SuppressLint;
 import android.app.Dialog;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
 import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
 import android.graphics.drawable.ShapeDrawable;
 import android.support.v7.widget.RecyclerView;
 import android.text.TextUtils;
@@ -55,7 +51,6 @@ import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
-import app.morphe.extension.shared.ui.SinglePaintDrawable;
 import app.morphe.extension.shared.ui.SliderMoved;
 import app.morphe.extension.shared.ui.ViewAnimations;
 import app.morphe.extension.youtube.patches.VideoInformation;
@@ -563,7 +558,7 @@ public class CustomPlaybackSpeedPatch {
                 linkLayout.setGravity(Gravity.CENTER);
 
                 boolean isTimeStretching = Settings.PLAYBACK_AUDIO_TIME_STRETCHING.get();
-                Button linkButton = createRoundButton(context,
+                Button linkButton = SheetBottomDialog.createRoundButton(context,
                         context.getDrawable(isTimeStretching ? LINK_OFF_ICON : LINK_ICON));
                 linkButton.setPadding(Dim.dp4, Dim.dp4, Dim.dp4, Dim.dp4);
                 linkButton.setOnClickListener(v -> {
@@ -649,32 +644,6 @@ public class CustomPlaybackSpeedPatch {
         }
     }
 
-    /**
-     * Creates a styled button with a plus or minus symbol.
-     *
-     * @param context The Android context used to create the button.
-     * @param isPlus  True to display a plus symbol, false to display a minus symbol.
-     * @return A configured {@link Button} with the specified styling and layout parameters.
-     */
-    public static Button createStyledButton(Context context, boolean isPlus) {
-        return createRoundButton(context, new OutlineSymbolDrawable(isPlus)); // Plus or minus symbol.
-    }
-
-    /**
-     * Creates a square rounded button that shows only the given foreground drawable.
-     */
-    private static Button createRoundButton(Context context, Drawable foreground) {
-        Button button = new Button(context, null, 0); // Disable default theme style.
-        button.setBackground(createButtonBackground());
-        button.setForeground(foreground);
-        ViewAnimations.applyPressEffect(button);
-        final int size = Utils.appIsUsingBoldIcons() ? Dim.dp40 : Dim.dp36;
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(size, size);
-        params.setMargins(Dim.dp8, 0, Dim.dp8, 0); // Set margins.
-        button.setLayoutParams(params);
-        return button;
-    }
-
     private static ShapeDrawable createButtonBackground() {
         return CustomDialog.createRoundedBackground(20, ThemeUtils.getCancelOrNeutralButtonBackgroundColor());
     }
@@ -722,21 +691,14 @@ public class CustomPlaybackSpeedPatch {
     private static LinearLayout createSliderRow(Context context, SeekBar slider, double step,
                                                 UnaryOperator<Float> round, Supplier<Float> currentValue,
                                                 Consumer<Float> onUserValue) {
-        LinearLayout row = new LinearLayout(context);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-
-        Button minusButton = createStyledButton(context, false);
-        Button plusButton = createStyledButton(context, true);
+        Button minusButton = SheetBottomDialog.createStepButton(context, false);
+        Button plusButton = SheetBottomDialog.createStepButton(context, true);
         minusButton.setOnClickListener(v -> onUserValue.accept(
                 round.apply((float) (currentValue.get() - step))));
         plusButton.setOnClickListener(v -> onUserValue.accept(
                 round.apply((float) (currentValue.get() + step))));
 
-        row.addView(minusButton);
-        row.addView(slider);
-        row.addView(plusButton);
-        return row;
+        return SheetBottomDialog.createStepSliderRow(context, minusButton, slider, plusButton);
     }
 
     /**
@@ -861,38 +823,5 @@ public class CustomPlaybackSpeedPatch {
      */
     private static float clampPitch(float pitch) {
         return Utils.clamp(pitch, (float) PITCH_ADJUSTMENT_CHANGE, VideoInformation.PLAYBACK_AUDIO_PITCH_MAXIMUM);
-    }
-
-}
-
-/**
- * Custom Drawable for rendering outlined plus and minus symbols on buttons.
- */
-class OutlineSymbolDrawable extends SinglePaintDrawable {
-    private final boolean isPlus; // Determines if the symbol is a plus or minus.
-
-    OutlineSymbolDrawable(boolean isPlus) {
-        this.isPlus = isPlus;
-        paint.setColor(ThemeUtils.getAppForegroundColor());
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(Utils.appIsUsingBoldIcons() ? Dim.dp2 : Dim.dp1);
-    }
-
-    @Override
-    public void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        final int width = bounds.width();
-        final int height = bounds.height();
-        final float centerX = width / 2f; // Center X coordinate.
-        final float centerY = height / 2f; // Center Y coordinate.
-        final float size = Math.min(width, height) * 0.25f; // Symbol size is 25% of button dimensions.
-
-        // Draw horizontal line for both plus and minus symbols.
-        canvas.drawLine(centerX - size, centerY, centerX + size, centerY, paint);
-        if (isPlus) {
-            // Draw vertical line for plus symbol.
-            canvas.drawLine(centerX, centerY - size, centerX, centerY + size, paint);
-        }
     }
 }

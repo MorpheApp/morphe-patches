@@ -88,6 +88,10 @@ public final class LiquidGlassMenus implements GlassMenusPatch.BackdropRenderer 
      */
     private static final float ADDED_TINT_DARK = 0.10f;
     private static final float ADDED_TINT_LIGHT = 0.12f;
+    /**
+     * The dark text of the light theme cannot be read over a dark video with less tint.
+     */
+    private static final float MIN_TINT_LIGHT_OVER_VIDEO = 0.68f;
     private static final float BLUR_DP = 2.5f;
     private static final float MAX_DIM = 0.65f;
     private static final float MAX_DIM_OVER_VIDEO = 0.18f;
@@ -156,7 +160,7 @@ public final class LiquidGlassMenus implements GlassMenusPatch.BackdropRenderer 
 
     @Override
     public boolean drawBackdrop(Canvas canvas, Rect bounds, View menu, View app, Matrix appToMenu,
-                                boolean systemBlurred, float dimAmount,
+                                boolean systemBlurred, boolean overlayMenu, float dimAmount,
                                 float cornerRadius, boolean roundTop, boolean roundBottom) {
         if (bounds.isEmpty() || !menu.isAttachedToWindow() || app.getWidth() <= 0 || app.getHeight() <= 0) {
             return false;
@@ -169,7 +173,8 @@ public final class LiquidGlassMenus implements GlassMenusPatch.BackdropRenderer 
                 OPEN_MENUS.put(menu, glass);
             }
             final boolean overVideo = isOverVideoPlayer();
-            final boolean isDark = overVideo || Utils.isDarkModeEnabled();
+            // The text of the menu has the color of the theme, also over a video.
+            final boolean isDark = overlayMenu || Utils.isDarkModeEnabled();
             final float density = menu.getResources().getDisplayMetrics().density;
             final float tint = LiquidGlassSettings.getTint();
 
@@ -184,12 +189,12 @@ public final class LiquidGlassMenus implements GlassMenusPatch.BackdropRenderer 
             if (showsApp) {
                 PARAMS.tintColor = isDark ? TINT_DARK : TINT_LIGHT;
                 PARAMS.tintAlpha = LiquidGlassEngine.clamp(tint + (isDark ? ADDED_TINT_DARK : ADDED_TINT_LIGHT),
-                        0.16f, 0.72f);
+                        !isDark && overVideo ? MIN_TINT_LIGHT_OVER_VIDEO : 0.16f, 0.72f);
                 PARAMS.dimAmount = LiquidGlassEngine.clamp(dimAmount, 0, overVideo ? MAX_DIM_OVER_VIDEO : MAX_DIM);
             } else {
                 // Until the video is copied, or if it cannot be.
-                PARAMS.tintColor = TINT_WITHOUT_COPY;
-                PARAMS.tintAlpha = systemBlurred
+                PARAMS.tintColor = isDark ? TINT_WITHOUT_COPY : TINT_LIGHT;
+                PARAMS.tintAlpha = systemBlurred && isDark
                         ? LiquidGlassEngine.clamp(0.24f + tint * 0.22f, 0.22f, 0.42f)
                         : LiquidGlassEngine.clamp(0.72f + tint * 0.16f, 0.68f, 0.86f);
                 PARAMS.glossScale = Math.max(PARAMS.glossScale, 0.82f);
@@ -591,7 +596,8 @@ public final class LiquidGlassMenus implements GlassMenusPatch.BackdropRenderer 
             copying = true;
             lastCopyTime = SystemClock.uptimeMillis();
             Bitmap target = bitmap;
-            VideoSurfaces.copy(video, target, WORKER.get(), copied -> onCopied(video, target, copied));
+            VideoSurfaces.copy(video, target, null, WORKER.get(),
+                    (copied, same) -> onCopied(video, target, copied));
         }
 
         private void onCopied(View video, Bitmap bitmap, boolean copied) {

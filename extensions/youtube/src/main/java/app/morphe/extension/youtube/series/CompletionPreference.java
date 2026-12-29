@@ -16,6 +16,7 @@ import android.text.InputType;
 import android.util.AttributeSet;
 import android.widget.EditText;
 
+import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.youtube.settings.Settings;
 
 @SuppressWarnings({"unused", "deprecation"})
@@ -67,10 +68,9 @@ public final class CompletionPreference extends Preference {
     @SuppressLint("SetTextI18n")
     private EditText number(NativeSheet sheet, String label, int value) {
         sheet.message(label);
-        EditText input = new EditText(getContext());
+        EditText input = CustomDialog.createEditText(getContext());
         input.setInputType(InputType.TYPE_CLASS_NUMBER);
         input.setSingleLine(true);
-        input.setTextColor(HistoryUi.foreground());
         input.setContentDescription(label);
         input.setText(Integer.toString(value));
         sheet.body.addView(input);

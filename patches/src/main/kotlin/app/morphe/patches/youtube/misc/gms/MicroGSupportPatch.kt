@@ -13,6 +13,7 @@ package app.morphe.patches.youtube.misc.gms
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.patch.resourceXml
 import app.morphe.patches.shared.PrimeMethodFingerprint
 import app.morphe.patches.shared.misc.gms.EXTENSION_CLASS
 import app.morphe.patches.shared.misc.gms.microGSupportPatch
@@ -32,6 +33,16 @@ import app.morphe.patches.youtube.misc.spoof.spoofVideoStreamsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.shared.YouTubeActivityOnCreateFingerprint
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+
+/**
+ * Hosts of links YouTube declares that are not YouTube links. The user cannot turn these on in the
+ * "Open by default" settings of the patched app.
+ */
+private val GOOGLE_ACCOUNT_LINK_HOSTS = setOf(
+    // Added after YouTube 21.30.
+    "myaccount.google.com",
+    "oauth-redirect.googleusercontent.com",
+)
 
 @Suppress("unused")
 val microGSupportPatch = microGSupportPatch(
@@ -99,6 +110,16 @@ private fun microGSupportResourcePatch() = microGSupportResourcePatch(
     spoofedPackageSignature = YOUTUBE_PACKAGE_SIGNATURE,
     screen = PreferenceScreen.MISC,
     linkHandlingScreen = PreferenceScreen.PRIVACY,
+    executeBlock = {
+        // Remove the links that are always off, because users think something is wrong with the app.
+        resourceXml("AndroidManifest.xml").use { manifest ->
+            manifest.elements("intent-filter").filter { filter ->
+                val hosts = filter.children("data").mapNotNull { it.attribute("android:host") }
+                // Keep a filter that also has other hosts, otherwise YouTube links could stop working.
+                hosts.isNotEmpty() && GOOGLE_ACCOUNT_LINK_HOSTS.containsAll(hosts)
+            }.toList().forEach { it.remove() }
+        }
+    },
     block = {
         dependsOn(
             settingsPatch,

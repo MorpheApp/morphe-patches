@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">উপরে সরান</string>
   <string name="morphe_settings_move_down">নিচে সরান</string>
   <string name="morphe_settings_color_invalid">অবৈধ রঙ</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">সংখ্যা নয়: %s</string>
   <string name="morphe_settings_restart_title">পুনরায় আরম্ভ করা আবশ্যক</string>
   <string name="morphe_settings_restart_dialog_message">এই পরিবর্তন কার্যকর করতে অ্যাপটি পুনরায় চালু করুন</string>
   <string name="morphe_settings_restart">আবার চালু করুন</string>
@@ -255,7 +257,7 @@ Second \"item\" text"</string>
 
 %s
 
-এটি আনইনস্টল করতে ট্যাপ করুন, তারপর এই অ্যাপটি পুনরায় খুলুন এবং MicroG RE ইনস্টল করুন"</string>
+এটি আনইনস্টল করতে ট্যাপ করুন, তারপর এই অ্যাপটি পুনরায় খুলুন এবং Morphe MicroG ইনস্টল করুন"</string>
   <string name="microg_dialog_uninstall_text">আনইনস্টল করুন</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"পটভূমিতে চলার জন্য MicroG-এর অনুমতি নেই।

@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">حرّك لأعلى</string>
   <string name="morphe_settings_move_down">حرّك لأسفل</string>
   <string name="morphe_settings_color_invalid">لون غير صالح</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">ليس رقماً: %s</string>
   <string name="morphe_settings_restart_title">إعادة التشغيل مطلوبة</string>
   <string name="morphe_settings_restart_dialog_message">أعد تشغيل التطبيق لكي يسري هذا التغيير</string>
   <string name="morphe_settings_restart">إعادة التشغيل</string>
@@ -255,7 +257,7 @@ Second \"item\" text"</string>
 
 %s
 
-انقر لإزالته، ثم أعد فتح هذا التطبيق وقم بتثبيت MicroG RE"</string>
+انقر لإزالته، ثم أعد فتح هذا التطبيق وقم بتثبيت Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">إلغاء التثبيت</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"لا يملك MicroG صلاحية التشغيل في الخلفية.

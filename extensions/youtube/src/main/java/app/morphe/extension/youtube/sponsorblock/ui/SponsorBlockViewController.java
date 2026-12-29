@@ -312,7 +312,7 @@ public class SponsorBlockViewController {
     /**
      * The seekbar does not redraw on its own while the video is paused.
      */
-    private static void redrawSeekbar() {
+    public static void redrawSeekbar() {
         View seekbar = seekbarRef.get();
         if (seekbar != null) {
             seekbar.invalidate();

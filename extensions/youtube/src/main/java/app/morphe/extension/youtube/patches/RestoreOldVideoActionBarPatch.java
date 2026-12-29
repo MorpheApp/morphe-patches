@@ -404,7 +404,7 @@ public class RestoreOldVideoActionBarPatch {
 
             List<ProtoNode> metadataModel = ProtoNode.message(element, VIDEO_METADATA_MODEL_PATH);
             List<ProtoNode> viewModel = ProtoNode.message(metadataModel, VIDEO_METADATA_VIEW_MODEL_PATH);
-            removeFields(ProtoNode.message(viewModel, SUBTITLE_CHANNEL_NAME_PATH), TEXT_COMMAND_RUNS_FIELD);
+            ProtoNode.removeFields(ProtoNode.message(viewModel, SUBTITLE_CHANNEL_NAME_PATH), TEXT_COMMAND_RUNS_FIELD);
             if (Settings.SHOW_FULL_VIDEO_TITLE.get()) {
                 showFullTitle(metadataModel, viewModel);
             }
@@ -503,7 +503,7 @@ public class RestoreOldVideoActionBarPatch {
             child = ProtoNode.field(message.children, CONTEXT_EXPERIMENTS_PATH[depth]);
             if (child == null || child.children == null) {
                 // An empty message is replaced.
-                removeFields(message.children, CONTEXT_EXPERIMENTS_PATH[depth]);
+                ProtoNode.removeFields(message.children, CONTEXT_EXPERIMENTS_PATH[depth]);
                 break;
             }
         }
@@ -515,9 +515,9 @@ public class RestoreOldVideoActionBarPatch {
     }
 
     private static void showFullTitle(List<ProtoNode> metadataModel, List<ProtoNode> viewModel) {
-        removeFields(ProtoNode.message(metadataModel, COMPACT_TITLE_EXPERIMENTS_PATH),
+        ProtoNode.removeFields(ProtoNode.message(metadataModel, COMPACT_TITLE_EXPERIMENTS_PATH),
                 COMPACT_TITLE_EXPERIMENT_FIELDS);
-        removeFields(ProtoNode.message(metadataModel, COMPACT_TITLE_FLAGS_PATH),
+        ProtoNode.removeFields(ProtoNode.message(metadataModel, COMPACT_TITLE_FLAGS_PATH),
                 COMPACT_TITLE_FLAG_FIELDS);
 
         ProtoNode titleStyle = ProtoNode.field(viewModel, TITLE_STYLE_FIELD);
@@ -571,18 +571,6 @@ public class RestoreOldVideoActionBarPatch {
                 && spanned.getSpans(0, spanned.length(), VideoMetadataTextMarker.class).length > 0
                 ? Integer.MAX_VALUE
                 : maxLines;
-    }
-
-    /**
-     * Removes all fields with the field numbers from a message that is not the root message.
-     */
-    private static void removeFields(List<ProtoNode> message, int... fieldNumbers) {
-        for (int fieldNumber : fieldNumbers) {
-            ProtoNode field;
-            while ((field = ProtoNode.field(message, fieldNumber)) != null) {
-                field.remove();
-            }
-        }
     }
 
     /**
@@ -1300,5 +1288,14 @@ public class RestoreOldVideoActionBarPatch {
         }
 
         return original;
+    }
+
+    /**
+     * Injection point.
+     * Called with the flags that show a comment at the start of the fullscreen quick actions.
+     * The responses for the overridden config do not have the comment, and have the comments button instead.
+     */
+    public static boolean useFullscreenPivot(boolean original) {
+        return original && !FIX_VIDEO_ACTION_BAR;
     }
 }

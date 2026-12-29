@@ -73,6 +73,7 @@ import app.morphe.extension.shared.ui.TranslucentDrawable;
 import app.morphe.extension.shared.ui.ViewParents;
 import app.morphe.extension.youtube.patches.AmbientModePatch;
 import app.morphe.extension.youtube.patches.FeedCardLayoutPatch;
+import app.morphe.extension.youtube.patches.GlassTopBarPatch.GlassTopBarDrawable;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.ChannelIds;
@@ -218,7 +219,7 @@ public final class PageAmbientColors {
 
     /**
      * The blur behind the bar at the top of a page, shown once the page is scrolled. It blurs
-     * the list, but not the glow behind it.
+     * the list, but not the glow behind it, which {@link GlassTopBarDrawable} draws below the blur.
      */
     private static final int FROSTED_TOP_BAR_BACKDROP_ID = ResourceUtils.getIdentifier(ResourceType.ID, "frosted_top_bar_backdrop");
     /** The bar of the filter chips below the toolbar, which is part of the top bar whatever its color is. */
@@ -2138,6 +2139,11 @@ public final class PageAmbientColors {
 
         private void wrapBackground(View view, int pageColor, int minWidth) {
             Drawable background = view.getBackground();
+            if (background == null && hasId(view, COLLAPSING_HEADER_CONTAINER_ID)) {
+                // The app fills it with the page color once the playlist is left with back, which is then drawn
+                // with the glow before the frame is drawn, see rewrapOverlayViews.
+                overlayViews.put(view, Boolean.TRUE);
+            }
             if (background == null || background instanceof Overlay || background instanceof PageLight) return;
             final boolean overlayId = isOverlay(view);
             if (!overlayId && view.getWidth() < minWidth) return;
@@ -3268,6 +3274,15 @@ public final class PageAmbientColors {
         // fills, as the bar that is filled when the page is scrolled, and not twice. Also
         // outside the page, where a background without a fill would show a cut glow.
         if (original == null) return;
+        if (original instanceof GlassTopBarDrawable glass) {
+            // Over the glass the glow would cover the blurred feed.
+            // The glass also draws views of the feed, which can change the shared location.
+            final int windowX = overlayLocation[0];
+            final int windowY = overlayLocation[1];
+            glass.draw(canvas, (glassCanvas, glassBounds) ->
+                    light.drawGlow(glassCanvas, glassBounds, windowX, windowY, false));
+            return;
+        }
         if (original instanceof ColorDrawable color) {
             final int alpha = Color.alpha(color.getColor()) * color.getAlpha() / 255;
             if (alpha == 0) return;

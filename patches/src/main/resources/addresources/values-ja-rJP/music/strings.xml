@@ -212,6 +212,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">「おすすめ」セクションを非表示</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">「ダウンロード済み」欄を非表示</string>
   <string name="morphe_music_hide_audio_video_toggle_title">音声と動画の切り替えスイッチを非表示</string>
+  <string name="morphe_music_hide_player_arrows_title">プレーヤーの矢印を非表示</string>
+  <string name="morphe_music_hide_player_arrows_summary">折りたたみボタンの矢印、曲名、およびライブ歌詞を非表示にします。タップして操作することは可能です</string>
   <string name="morphe_music_hide_repeat_button_title">リピートボタンを非表示</string>
   <string name="morphe_music_hide_shuffle_button_title">シャッフル ボタンを非表示</string>
   <string name="morphe_music_hide_comments_context_title">コメントの表示方法のヒントを非表示</string>
@@ -219,8 +221,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_screen_title">クロスフェード</string>
   <string name="morphe_music_crossfade_screen_summary">前後のトラックを重ね合わせてなめらかにつなぎます</string>
   <string name="morphe_music_crossfade_enabled_title">クロスフェードを有効化</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">クロスフェードを使用するには、[動画ストリームを偽装] で [デフォルト クライアント] を「TV Simply」または「visionOS」に変更してください</string>
   <string name="morphe_music_crossfade_curve_title">フェードカーブ</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">等電力（全体音量一定）</string>
   <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">ゆるやかなホールド（持続）</string>
@@ -243,9 +243,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_paused_toast">このセッションでのクロスフェードを一時停止します</string>
   <string name="morphe_music_crossfade_resumed_toast">クロスフェードを再開しました</string>
   <string name="morphe_music_crossfade_video_mode_disabled_toast">クロスフェードが有効になっている間は、動画モードは利用できません</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_visionos_toast">クロスフェードは「visionOS」では動作しません。[動画ストリームを偽装] で [デフォルト クライアント] を「TV Simply」に変更してください</string>
-  <string name="morphe_music_crossfade_spoof_client_toast">この偽装ストリーム クライアントではクロスフェードが動作しません</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">キャスト中はクロスフェードがオフになります</string>
   <string name="morphe_music_crossfade_about_how_title">仕組み</string>
   <string name="morphe_music_crossfade_about_how_summary">"クロスフェードは、設定した時間とカーブを使用して、1曲の終わりと次の曲の始まりを重ね合わせます
@@ -276,7 +273,7 @@ Second \"item\" text"</string>
   <!-- interaction.casting.castingPatch -->
   <string name="morphe_music_casting_title">キャスト</string>
   <string name="morphe_music_casting_summary">「キャスト」ボタンを使用すると、広告なしでキャストデバイスにキャストしたり、Wi-Fi ネットワーク上の Sonos やその他の UPnP スピーカーにストリーミングしたりすることもできます</string>
-  <string name="morphe_music_casting_upnp_track_change_title">UPnPスピーカーでの曲切り替え</string>
+  <string name="morphe_music_casting_upnp_track_change_title">UPnP スピーカーでの曲切り替え</string>
   <string name="morphe_music_casting_cast_track_change_title">広告なしのキャストデバイスでの曲切り替え</string>
   <string name="morphe_music_casting_track_change_entry_queue">次の曲をプリロード</string>
   <string name="morphe_music_casting_track_change_entry_load">前の曲の後に次の曲を読み込み</string>
@@ -284,9 +281,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_casting_cast_track_change_entry_continuous">一つのストリームを再生し、最初の曲のみ表示</string>
   <string name="morphe_music_casting_track_start_correction_title">キャスト中は曲ごとに分割</string>
   <string name="morphe_music_casting_track_start_correction_entry_0">自動</string>
-  <string name="morphe_music_casting_track_start_correction_entry_250">0.25秒早める</string>
-  <string name="morphe_music_casting_track_start_correction_entry_500">0.5秒早める</string>
-  <string name="morphe_music_casting_track_start_correction_entry_1000">1秒早める</string>
+  <string name="morphe_music_casting_track_start_correction_entry_250">0.25 秒早める</string>
+  <string name="morphe_music_casting_track_start_correction_entry_500">0.5秒 早める</string>
+  <string name="morphe_music_casting_track_start_correction_entry_1000">1 秒早める</string>
   <string name="morphe_music_casting_sheet_title">デバイスに接続</string>
   <string name="morphe_music_casting_searching">Wi-Fi ネットワーク上のスピーカーを検索中…</string>
   <string name="morphe_music_casting_choose_speaker">Wi-Fi ネットワーク上のスピーカーを選択してください</string>
@@ -639,13 +636,15 @@ Second \"item\" text"</string>
 バックグラウンドで再生した楽曲を Scrobble するには、デバイスの設定で YouTube Music を「バックグラウンド実行時に電池を使用可能」にしてください"</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_enabled_ai_hint">Discord のユーザー プロフィールのステータスに、再生中の曲を表示します</string>
-  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presenceは、Discordのプロファイルに再生中のトラックを表示します
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence は、Discord プロフィールに再生中の曲を表示します
 
-このデバイスにDiscordアプリがインストールされている場合は、ログインしているアカウントにトラックを表示します。そうでない場合は、Discordアカウントでログインしてください
+このデバイスに Discord アプリがインストールされている場合は、ログインしているアカウントに曲を表示します。インストールされていない場合は、Discord アカウントでログインしてください
 
-トラックが表示されない場合は、Discordの「アクティビティのプライバシー」設定で「検出したアクティビティを他のユーザーと共有する」をオンにしてください
+デバイス内のファイルのカバーアートは、Discord アカウントでログインしている場合にのみ表示されます
 
-バックグラウンド再生中も動作させるには、YouTube Musicのバッテリー使用量を「制限なし」に設定してください"</string>
+曲が表示されない場合は、Discord の「アクティビティのプライバシー」設定で「検出されたアクティビティを他のユーザーと共有する」をオンにしてください
+
+バックグラウンド再生中も動作させるには、YouTube Music のバッテリー使用量を「制限なし」に設定してください"</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">アーティスト</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">曲名</string>
   <string name="morphe_discord_rpc_button_label_summary">トラックを開くボタンのテキスト</string>
@@ -761,17 +760,17 @@ Discord アカウントでのログインが必要です"</string>
   <string name="morphe_music_lyrics_source_all_disabled">すべてのプロバイダーが無効 - 内蔵歌詞と埋め込み歌詞</string>
   <string name="morphe_music_lyrics_source_reset_title">プロバイダーの順序をリセットしますか？</string>
   <string name="morphe_music_lyrics_source_reset_message">プロバイダーを既定の優先順位に戻します</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"Rime 単語リストを使用するには、UniDict も必要になります。事前に [オフライン辞書] で「中国語・広東語文字 (UniDict)」にチェックを入れ、ダウンロードを完了させてください。この辞書がない場合、リスト内に合致する単語がない文字の読みを取得できません。
+  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist には UniDict も必要です: オフライン辞書プロバイダで「中国語と広東語の文字 (UniDict)」にチェックを入れ、先にダウンロードを完了させてください。UniDict がないと、文字を読み取るリストで読みが得られません。
 
-単語の読みを取得するために使用する Rime 単語リストにチェックを入れ、[適用] をタップしてダウンロードしてください。ダウンロードしたリストは、チェックを外すと削除されます。
+Rime Wordlist で読み込むリストにチェックを入れ、保存をタップしてダウンロードします。追加したリストは、チェックを外すと削除されます。
 
-各リストは、単語と読みの対応表であり、次のような行で構成される .dict.yaml ファイルです:
+各リストは独自の単語と読みの対応表で、次のような行を含む .dict.yaml です:
 字 ham
 典 din2
-1 列目が単語、2 列目がその読みです。3 列目以降の列や、区切り文字であるタブ文字を含まない行 (1 列しかない行) は無視されます。"</string>
+タブで列を区切ります: 単語、その読み、そして必要に応じてその読みの重み。# で始まる行は無視されます。ヘッダーでインポートされるリストもダウンロードされます。"</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">上記の言語には、チェックが入っている Rime 単語リストがありません。言語名をタップしてリストにチェックを入れるか、チェックを入れたリストを持つ言語を選択してください。</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">Rime 単語リストを追加</string>
-  <string name="morphe_music_lyrics_rime_dict_add_hint">「字 ham」や「典 din2」のような行で構成された .dict.yaml ファイル、またはそれを格納した zip ファイルです。チェックを入れて [保存] をタップするとリストが取得されます。ライセンスについてはご自身でご確認ください</string>
+  <string name="morphe_music_lyrics_rime_dict_add_hint">字 ham や 典 din2 のような行を含む .dict.yaml ファイル、またはそれを含む zip ファイル。タブで単語、その読み、必要に応じてその読みの重みを区切ります。ヘッダーでインポートされるリストもダウンロードされます。リストは、チェックを入れて保存をタップした時に取得され、そのライセンスはユーザー自身で確認してください</string>
   <string name="morphe_music_lyrics_rime_dict_field_code">言語コード</string>
   <string name="morphe_music_lyrics_rime_dict_field_code_hint">「hak」や「wuu」のような 2 文字または 3 文字のコード</string>
   <string name="morphe_music_lyrics_rime_dict_field_label_hint">「Hakka (Meixian)」のような形で読み表記の下に表示されます</string>
@@ -794,6 +793,7 @@ Discord アカウントでのログインが必要です"</string>
   <string name="morphe_music_lyrics_rime_dict_ready_toast">単語リストの準備完了 (%s エントリ)</string>
   <string name="morphe_music_lyrics_rime_dict_building">単語リストを読み込み中: %s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">単語リストのダウンロードに失敗しました。再試行するには [適用] をもう一度タップしてください</string>
+  <string name="morphe_music_lyrics_rime_dict_partial">単語リストの準備完了 (%1$s 件)、%2$s 件失敗 - 再試行するには再度保存をタップしてください</string>
   <string name="morphe_music_lyrics_clear_cache_title">保存された歌詞を消去</string>
   <string name="morphe_music_lyrics_clear_cache_done">%s MB を消去しました</string>
   <string name="morphe_music_lyrics_cache_loading_summary">キャッシュサイズを計算中…</string>
@@ -926,7 +926,7 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_show_fullscreen_button_title">全画面表示ボタンを表示</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">手動で歌詞をスクロールしている間、歌詞を全画面に展開するボタンを表示します</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">全画面表示（横向き）でカバーを表示</string>
-  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">横向きの際に歌詞の横にアルバムカバーを表示します。オフにすると歌詞が全幅で表示されます</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">横向きの際、歌詞の横にアルバムカバーを表示します。オフにすると、歌詞が全幅を使用します。カバーは簡単な再生コントロールとしても機能します: 左右にスワイプして曲をスキップし、上下にスワイプしてタイトルとアーティストを切り替え、タップで再生または一時停止、長押しでカバーのスタイルを切り替えます</string>
   <string name="morphe_music_lyrics_fullscreen_enter">歌詞を全画面表示</string>
   <string name="morphe_music_lyrics_fullscreen_exit">全画面表示を終了</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">非ラテン文字による発音表示を有効化</string>
@@ -948,7 +948,6 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_custom_font_title">カスタム歌詞フォント</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">デフォルトのシステムフォント (.ttfまたは.otfフォントファイルをアップロードするにはタップしてください)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">使用中のフォント: %s</string>
-  <string name="morphe_music_lyrics_custom_font_dialog_message">デバイスのストレージから.ttfまたは.otfフォントファイル（SF Pro Bold、Inter Bold、Inter ExtraBoldなど）をアップロードして、歌詞ビュー全体で使用してください</string>
   <string name="morphe_music_lyrics_custom_font_choose">フォントをアップロード</string>
   <string name="morphe_music_lyrics_custom_font_reset">デフォルトにリセット</string>
   <string name="morphe_music_lyrics_custom_font_applied">カスタム歌詞フォントが適用されました: %s</string>
@@ -1008,9 +1007,10 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">ワードクラウドの固有名詞</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">ローカルのワードクラウドから除外される名前です。タップして編集します</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">固有名詞（カンマ、スペース、または改行で区切ってください）</string>
+  <string name="morphe_music_lyrics_tuning_params_title">ビジュアル調整パラメータ</string>
+  <string name="morphe_music_lyrics_tuning_params_summary">歌詞のアニメーション、サイズ、間隔を微調整</string>
   <string name="morphe_music_lyrics_cover_style_params_title">カバースタイルのパラメータ</string>
-  <string name="morphe_music_lyrics_cover_style_params_summary">すべてのカバープリセットパラメータが1つのJSONにまとまっています。タップして編集してください</string>
-  <string name="morphe_music_lyrics_cover_style_params_label">パラメータJSON</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">各カバースタイルの見た目を微調整</string>
   <string name="morphe_music_lyrics_share_story_loading">ストーリーを作成中…</string>
   <string name="morphe_music_lyrics_share_story_failed">ストーリーを作成できませんでした</string>
   <string name="morphe_music_lyrics_share_source_line">%s から生成されました</string>
@@ -1051,7 +1051,6 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_word_sync_title">同期中の単語や音節をハイライト表示</string>
   <string name="morphe_music_lyrics_word_sync_summary">利用可能な場合は単語ごとのタイミング情報を含む歌詞を優先します。単語ごとのタイミング情報を含む歌詞を使用する場合は、楽曲に合わせて各単語または音節をハイライト表示します</string>
   <string name="morphe_music_lyrics_word_animation_mode_title">単語のハイライトスタイル</string>
-  <string name="morphe_music_lyrics_word_anim_style_label">ハイライトスタイル</string>
   <string name="morphe_music_lyrics_word_anim_smooth">スムーズな遷移とグロー</string>
   <string name="morphe_music_lyrics_word_anim_smooth_desc">保持された単語に、わずかなリフト、スケール、グローを伴うソフトなグラデーションスイープを適用します</string>
   <string name="morphe_music_lyrics_word_anim_sharp">シャープな遷移</string>
@@ -1060,13 +1059,18 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_word_anim_character_desc">タイムスタンプの開始に合わせて、各単語またはユニットを一度に点灯させます</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">カラオケ</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">アクティブな単語のみをハイライトし、それ以前の単語を再び暗くします</string>
+  <string name="morphe_music_lyrics_animation_style_title">アニメーションスタイル</string>
+  <string name="morphe_music_lyrics_animation_style_summary">単語のハイライトとスクロールのアニメーション</string>
+  <string name="morphe_music_lyrics_animation_word_sync_off_hint">単語単位の歌詞をオンにすると、ハイライトスタイルを選択できます</string>
   <string name="morphe_music_lyrics_scroll_animation_title">スクロールアニメーション</string>
-  <string name="morphe_music_lyrics_scroll_animation_summary">Springでは各行が上の行の少し後に移動します。Relaxedはよりゆっくりで、非アクティブな行も全サイズのまま表示されます。Simpleは低速なデバイスでバッテリーを節約します</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">シンプル</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">スプリング</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">リラックス</string>
+  <string name="morphe_music_lyrics_scroll_animation_simple_desc">直接スクロールですべての行をまとめて移動し、低速なデバイスではバッテリーを節約します</string>
+  <string name="morphe_music_lyrics_scroll_animation_spring_desc">各行が上の行の少し後に続いて移動し、滑らかなスプリングカーブを描きます</string>
+  <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">ゆるやかな波のような動きでよりゆっくりスクロールし、非アクティブな行は元のサイズのまま表示します</string>
   <string name="morphe_music_lyrics_blur_inactive_title">非アクティブな行をぼかす</string>
-  <string name="morphe_music_lyrics_blur_inactive_summary">現在歌われていないすべての行を柔らかくぼかします。離れている行ほどぼかしが強くなります（Android 12以降）。Android 12より前のバージョンでは、非アクティブな行は鮮明なまま表示されます</string>
+  <string name="morphe_music_lyrics_blur_inactive_summary">現在歌われていない行をすべて、歌唱位置から離れるほど強くぼかします (Android 12 以降)。範囲と強度は「ビジュアル調整パラメータ」で変更できます。Android 12 より前では、非アクティブな行はぼかされません</string>
   <string name="morphe_music_lyrics_gap_dots_title">間奏中のドットを表示</string>
   <string name="morphe_music_lyrics_gap_dots_summary">長い間奏の間に3つのドットを表示し、間奏の終了に合わせてドットが埋まっていきます</string>
   <string name="morphe_music_lyrics_focus_spotlight_title">離れた行をより暗くする</string>
@@ -1075,6 +1079,8 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_line_scale_summary">歌唱中ではない行 (薄く表示される) を小さめに表示します</string>
   <string name="morphe_music_lyrics_split_background_title">バックコーラスを分離して表示</string>
   <string name="morphe_music_lyrics_split_background_summary">バックコーラスとメインボーカルを分離して表示します。「(Oh) I want you」のように括弧で囲まれたバックコーラスの歌詞を、メインの歌詞の行から分離し、専用の独立した行に薄く表示します</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_title">バックグラウンドボーカルの括弧を残す</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_summary">翻訳やローマ字表記を含め、バックグラウンドボーカルを\"(Oh)\"のような括弧で囲んだまま表示します</string>
   <string name="morphe_music_lyrics_hidden_lines_title">歌詞の行を非表示</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_none">オフ</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_played">再生済みの行</string>
@@ -1099,15 +1105,13 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_panel_bg_photo_applied">カスタム歌詞背景写真が保存されました</string>
   <string name="morphe_music_lyrics_appearance_separate_title">パネルとフルスクリーンを分ける</string>
   <string name="morphe_music_lyrics_bg_separate_summary">歌詞パネルとフルスクリーンで異なる背景スタイルを使用します</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">歌詞パネルとフルスクリーンで異なるテキストサイズと色を使用します</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">歌詞パネルと全画面歌詞で異なるテキストスタイルを使用する</string>
   <string name="morphe_music_lyrics_surface_panel">パネル</string>
   <string name="morphe_music_lyrics_surface_fullscreen">全画面表示</string>
-  <string name="morphe_music_lyrics_surface_pair_summary">パネル: %1$s · 全画面表示: %2$s</string>
+  <string name="morphe_music_lyrics_surface_pair_summary">パネル: %1$s · 全画面: %2$s</string>
   <string name="morphe_music_lyrics_panel_bg_scope_both_short">縦画面 &amp; 横画面</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic_animated">ダイナミック (アニメーション)</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_static">ダイナミック (静的)</string>
-  <string name="morphe_music_lyrics_panel_bg_off">オフ (アプリのデフォルト)</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both">全画面表示 &amp; パネル</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_static">ダイナミック (静止)</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">テキストの色</string>
   <string name="morphe_music_lyrics_text_color_auto">アルバムの色</string>
   <string name="morphe_music_lyrics_text_color_preset_1">アンバー</string>
@@ -1117,6 +1121,10 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_text_color_preset_5">ラベンダー</string>
   <string name="morphe_music_lyrics_text_color_preset_6">ウォームホワイト</string>
   <string name="morphe_music_lyrics_text_color_preset_7">ブラック</string>
+  <string name="morphe_music_lyrics_bg_color_preset_1">濃い紫</string>
+  <string name="morphe_music_lyrics_bg_color_preset_2">バーガンディ</string>
+  <string name="morphe_music_lyrics_bg_color_preset_3">濃いティール</string>
+  <string name="morphe_music_lyrics_bg_color_preset_6">ホワイト</string>
   <string name="morphe_music_lyrics_duet_palette">デュエット色の編集</string>
   <string name="morphe_music_lyrics_duet_palette_flash">ボーカルの色を区別する</string>
   <string name="morphe_music_lyrics_duet_colors_title">デュエットボーカルの色</string>
@@ -1154,7 +1162,7 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_mini_encapsulation_title">歌詞行のフォーマット</string>
   <string name="morphe_music_lyrics_mini_encapsulation_summary">ミニプレーヤーとメディア コントロールに、歌詞を一行ずつ表示する機能で使用するフォーマット。{lrc} が一行の歌詞、{n} がその歌詞が連続して繰り返し歌われる回数を表す変数です。2 つのコロンで囲まれたテキストは、\{n\} が 1 より大きい場合にのみ表示されます。通常のコロンを表示するには、\\: のように記述してください</string>
   <string name="morphe_music_lyrics_mini_encapsulation_invalid">このフォーマットには {lrc} が必須です</string>
-  <string name="morphe_music_lyrics_mini_track_format_menu_summary">曲 / アーティスト行のテンプレートと複数行の巡回表示を設定します</string>
+  <string name="morphe_music_lyrics_mini_track_format_menu_summary">ミニプレーヤーと MediaSession でのトラックタイトルとアーティスト行の形式、およびアニメーションのタイミング</string>
   <string name="morphe_music_lyrics_mini_artist_min_label">最小表示時間 (ミリ秒)</string>
   <string name="morphe_music_lyrics_mini_artist_max_label">表示時間の上限 (ミリ秒)</string>
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">複数の行を一行ずつ巡回しながら表示する場合にのみ適用されます。表示時間が下限値に達するまでの間は、歌詞行の歌詞が更新された場合でも、次の行に切り替えることなく同じ行を表示し続けます。表示時間が上限値に達した場合は、歌詞行の歌詞が更新されるのを待たずに、即座に次の行に切り替えます</string>
@@ -1187,9 +1195,18 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">歌詞の行末のピリオド、カンマ、セミコロン、コロンなどの句読点を削除して表示します。疑問符 (?)、感嘆符 (!)、3 点リーダー、引用符、括弧などの記号は、そのまま表示されます</string>
   <string name="morphe_music_lyrics_han_form_title">中国語の形式変換</string>
   <string name="morphe_music_lyrics_han_form_summary">オンにすると、翻訳先の言語に従って歌詞を簡体字と繁体字の間で変換します</string>
-  <string name="morphe_music_lyrics_text_size_title">テキストサイズと色</string>
-  <string name="morphe_music_lyrics_text_size_summary">歌詞テキストのサイズと色</string>
+  <string name="morphe_music_lyrics_text_size_title">テキストスタイル</string>
+  <string name="morphe_music_lyrics_text_size_summary">歌詞テキストのフォント、サイズ、色</string>
   <string name="morphe_music_lyrics_text_size_section_label">文字サイズ</string>
+  <string name="morphe_music_lyrics_timing_offset_title">歌詞の遅延</string>
+  <string name="morphe_music_lyrics_timing_offset_summary">全体、ミニプレーヤー、出力デバイスのタイミングオフセット</string>
+  <string name="morphe_music_lyrics_timing_offset_hint">現在の曲だけにオフセットを設定するには、歌詞パネル下部のボタン上を横にスワイプします</string>
+  <string name="morphe_music_lyrics_device_offset_title">出力デバイスのタイミングオフセット</string>
+  <string name="morphe_music_lyrics_device_offset_summary">現在の出力: %s</string>
+  <string name="morphe_music_lyrics_device_offset_hint">オーディオ出力ごとに保存され、接続時に再利用されます。この出力で歌詞が曲より先に進む場合は正の値を使用してください</string>
+  <string name="morphe_music_lyrics_device_offset_none">現在の出力: 不明またはネットワークスピーカー</string>
+  <string name="morphe_music_lyrics_device_offset_speaker">スマートフォンのスピーカー</string>
+  <string name="morphe_music_lyrics_device_offset_wired">有線ヘッドフォン</string>
   <string name="morphe_music_lyrics_offset_ms_title">全体のタイミングオフセット</string>
   <string name="morphe_music_lyrics_offset_ms_summary">同期歌詞は楽曲の再生に追従します。ズレが生じる場合はタイミングオフセットを調整してください。歌詞の表示タイミングを前後に変更できます。歌詞が曲より先に進んでしまう場合は、正の値を入力してください</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"水平にスワイプして一時的なオフセットを設定
@@ -1238,7 +1255,12 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_transcribe_apply_align">整列を適用</string>
   <string name="morphe_music_lyrics_transcribe_prompt">QuickLRCの変換をリクエスト</string>
   <string name="morphe_music_lyrics_none_available">利用可能な歌詞はありません</string>
+  <string name="morphe_music_lyrics_none_available_subtitle">下の更新ボタンを長押しして歌詞を検索またはインポート</string>
   <string name="morphe_music_lyrics_instrumental">インストゥルメンタル</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_1">流れに身を任せて音楽をお楽しみください</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_2">ボーカルはなく、音楽だけです</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_3">楽にしてメロディーをお楽しみください</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_4">言葉のいらない純粋な音楽</string>
   <string name="morphe_music_lyrics_show_instrumental_title">インストゥルメンタルを表示</string>
   <string name="morphe_music_lyrics_show_instrumental_summary">インストゥルメンタル曲の歌詞ページに、歌詞の代わりに\"Instrumental\"と表示します</string>
   <string name="morphe_music_lyrics_transcribe_working">変換中</string>
@@ -1265,6 +1287,15 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_translation_provider_title">翻訳</string>
   <string name="morphe_music_lyrics_romanization_provider_title">ローマ字 / 発音表示</string>
   <string name="morphe_music_lyrics_romanization_provider_ai_hint">文字の上にふりがなや発音ガイドを表示する言語を選択します</string>
+  <string name="morphe_music_lyrics_text_size_ai_hint">歌詞のテキストスタイル: フォントサイズ (sp)、テキストの色 (デフォルトの白、アルバムの色、Amber、Coral、Mint、Sky、Lavender、Warm white、Black、カスタムカラー)、アップロードしたカスタム ttf または otf フォント。パネルと全画面で個別に、または両方まとめて設定できます</string>
+  <string name="morphe_music_lyrics_panel_bg_mode_ai_hint">歌詞の背景スタイル: デフォルト、ダイナミックブラー (アニメーションまたは静止)、アルバムカバー、単色、カスタム写真、またはアニメーションアートワーク。ダイナミックな背景のアニメーション化、背景色のプリセットとカスタムカラー、パネルと全画面の背景を個別に設定</string>
+  <string name="morphe_music_lyrics_animation_style_ai_hint">単語のハイライトスタイル (Smooth、Sharp、Character、Karaoke) とスクロールアニメーション (Simple、Spring、Relaxed)</string>
+  <string name="morphe_music_lyrics_save_format_ai_hint">歌詞を保存する際に書き込まれるファイル: 元のソースファイルのみ、TTML、LRC、またはすべての形式</string>
+  <string name="morphe_music_lyrics_mini_char_limit_ai_hint">ミニプレーヤーの歌詞の制限: 歌詞1行あたりの最大文字数、アーティスト名の長さ、行幅の重み</string>
+  <string name="morphe_music_lyrics_mini_track_format_ai_hint">ミニプレーヤーのトラックテンプレートと、アーティスト名の最小および最大表示時間 (ミリ秒)</string>
+  <string name="morphe_music_lyrics_translation_language_ai_hint">歌詞翻訳のターゲット言語。日本語のルビ(ふりがな)と、ローカル辞書 Kuromoji、Sudachi、Unidict、Pinyin、Jieba、CLDR を含みます</string>
+  <string name="morphe_music_lyrics_romanize_language_ai_hint">歌詞のローマ字化と読み方ガイドの言語。日本語のルビ、Kuromoji、Sudachi、CLDR の読み方スタイルを含みます</string>
+  <string name="morphe_music_lyrics_timing_offset_ai_hint">同期歌詞の全体タイミングオフセット、ミニプレーヤーと MediaSession の次の行のオフセット、オーディオルートの変更時に自動的に適用される出力デバイスごとのタイミングオフセット、および歌詞をスワイプして設定する一時的な曲ごとのオフセット</string>
   <string name="morphe_music_lyrics_romanization_provider_local">オフライン辞書</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">Rime 単語リスト</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">ICU 音訳機能</string>
@@ -1333,14 +1364,6 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_crossfade_pause_fade_duration_title">一時停止および再開時のフェード時間</string>
   <string name="morphe_music_crossfade_resume_fade_title">再開時にフェードイン</string>
   <string name="morphe_music_crossfade_seek_duration_title">シーク時のクロスフェード時間</string>
-  <string name="morphe_music_crossfade_setup_dialog_message">"クロスフェードでは2曲を同時に再生しますが、現在のストリーミングでは不可能です。そのため、「TV Simply」クライアントで「ビデオストリームを偽装」をオンにする必要があります。
-
-クロスフェードをオンにすると、これらの設定が自動的に変更されます。設定画面を閉じるとアプリが再起動します。"</string>
-  <string name="morphe_music_crossfade_setup_dialog_confirm">オンにする</string>
-  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG ストリームスプーフィング\"がオフになります</string>
-  <string name="morphe_music_crossfade_setup_dialog_title">クロスフェードの設定</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">クロスフェードには「Spoof video streams」パッチが必要です。このパッチを含めた上で、再度アプリにパッチを適用してください</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">YouTube Music で再生</string>
@@ -1501,20 +1524,14 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_smart_downloads_toast_pinned">スマートダウンロードにピン留めしました</string>
   <string name="morphe_music_smart_downloads_toast_unpinned">スマートダウンロードからピン留めを解除しました</string>
   <string name="morphe_music_smart_downloads_dashboard_title">スマートダウンロード</string>
-  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s 件がキューに追加されました</string>
   <string name="morphe_music_smart_downloads_search_hint">曲名またはアーティストを検索</string>
-  <string name="morphe_music_smart_downloads_sort_prefix">並べ替え: %s</string>
-  <string name="morphe_music_smart_downloads_sort_score">スコア</string>
   <string name="morphe_music_smart_downloads_sort_plays">再生回数</string>
   <string name="morphe_music_smart_downloads_sort_recent">最近</string>
   <string name="morphe_music_smart_downloads_sort_size">サイズ</string>
   <string name="morphe_music_smart_downloads_tab_tracks">曲</string>
-  <string name="morphe_music_smart_downloads_tab_overview">概要</string>
   <string name="morphe_music_smart_downloads_tab_activity">アクティビティ</string>
-  <string name="morphe_music_smart_downloads_tab_insights">インサイト</string>
   <string name="morphe_music_smart_downloads_btn_backup">バックアップ</string>
   <string name="morphe_music_smart_downloads_btn_restore">復元</string>
-  <string name="morphe_music_smart_downloads_btn_close">閉じる</string>
   <string name="morphe_music_smart_downloads_backup_saved">バックアップを %s に保存しました</string>
   <string name="morphe_music_smart_downloads_backup_failed">バックアップを保存できませんでした</string>
   <string name="morphe_music_smart_downloads_restore_ok">%1$s曲を復元し、%2$s曲をキューに追加しました</string>
@@ -1537,28 +1554,7 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_smart_downloads_tag_pinned">ピン留め済み</string>
   <string name="morphe_music_smart_downloads_tag_protected">保護済み</string>
   <string name="morphe_music_smart_downloads_tag_liked">お気に入り</string>
-  <string name="morphe_music_smart_downloads_overview_text">"楽曲
-- ダウンロード済み: %1$s / %2$s
-- ダウンロード中: %3$s
-- ピン留め済み: %4$s
-- 保護済み: %5$s
-- お気に入り: %6$s
-- キューに追加済み: %7$s
-- 失敗: %8$s
-
-ストレージ
-- 使用量 (推定): %9$s MB
-- 最大: %10$s MB (%11$s)
-- 残量: %12$s MB
-- デバイスの空き容量: %13$s MB
-- クリーンアップ: %14$s
-- クリーンアップする楽曲: %15$s"</string>
   <string name="morphe_music_smart_downloads_activity_empty">アクティビティはありません</string>
-  <string name="morphe_music_smart_downloads_insights_top">最も再生された曲</string>
-  <string name="morphe_music_smart_downloads_insights_approaching">十分に再生されました</string>
-  <string name="morphe_music_smart_downloads_insights_none">なし</string>
-  <string name="morphe_music_smart_downloads_insights_queue">キュー</string>
-  <string name="morphe_music_smart_downloads_insights_queue_empty">キューが空です</string>
   <string name="morphe_music_smart_downloads_clear_title">クリーンアップ</string>
   <string name="morphe_music_smart_downloads_clear_opt_preview">クリーンアップする曲を表示</string>
   <string name="morphe_music_smart_downloads_clear_opt_select">曲を削除</string>
@@ -1579,6 +1575,108 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_smart_downloads_confirm_clear_msg">固定済みおよび保護された曲は保持されます</string>
   <string name="morphe_music_smart_downloads_clear_btn">削除</string>
   <string name="morphe_music_smart_downloads_cleared_toast">曲を削除しました</string>
+  <string name="morphe_music_smart_downloads_recommendations_title">おすすめの曲</string>
+  <string name="morphe_music_smart_downloads_recommendations_summary">よく再生する曲に似た曲を提案します</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_title">スマートダウンロードボタンを表示</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_summary">スマートダウンロードを開くボタンを上部バーに表示します</string>
+  <string name="morphe_music_smart_downloads_back">戻る</string>
+  <string name="morphe_music_smart_downloads_more">その他のオプション</string>
+  <string name="morphe_music_smart_downloads_see_all">すべて表示</string>
+  <string name="morphe_music_smart_downloads_refresh">更新</string>
+  <string name="morphe_music_smart_downloads_settings">設定</string>
+  <string name="morphe_music_smart_downloads_recent">最近のアクティビティ</string>
+  <string name="morphe_music_smart_downloads_sync">YouTube Musicのダウンロードと同期</string>
+  <string name="morphe_music_smart_downloads_toast_synced">ダウンロードを同期しました</string>
+  <string name="morphe_music_smart_downloads_action_play">再生</string>
+  <string name="morphe_music_smart_downloads_turn_on_title">スマートダウンロードをオンにしますか?</string>
+  <string name="morphe_music_smart_downloads_turn_on_message">スマートダウンロードはオフです。オンの間のみ曲がダウンロードされます</string>
+  <string name="morphe_music_smart_downloads_turn_on">オンにしてダウンロード</string>
+  <string name="morphe_music_smart_downloads_toast_turned_on">スマートダウンロードはオンです</string>
+  <string name="morphe_music_smart_downloads_toast_turned_off">スマートダウンロードはオフです</string>
+  <string name="morphe_music_smart_downloads_toast_queued_songs">%s曲をキューに追加しました</string>
+  <!-- Recommendations -->
+  <string name="morphe_music_smart_downloads_recommendations_header">おすすめ</string>
+  <string name="morphe_music_smart_downloads_recommendations_loading">曲を検索中…</string>
+  <string name="morphe_music_smart_downloads_recommendations_empty">おすすめを表示するには、いくつか曲を再生してください</string>
+  <string name="morphe_music_smart_downloads_recommendations_refresh">おすすめを更新</string>
+  <string name="morphe_music_smart_downloads_recommendations_reset">おすすめをリセット</string>
+  <string name="morphe_music_smart_downloads_toast_recommendations_reset">おすすめをリセットしました</string>
+  <string name="morphe_music_smart_downloads_recommendation_match">%s%% 一致</string>
+  <string name="morphe_music_smart_downloads_recommendation_similar">%sに似ています</string>
+  <string name="morphe_music_smart_downloads_recommendation_played">最近再生した曲から</string>
+  <string name="morphe_music_smart_downloads_activity_recommended">あなたへのおすすめ</string>
+  <string name="morphe_music_smart_downloads_action_download">ダウンロード</string>
+  <string name="morphe_music_smart_downloads_action_not_interested">興味なし</string>
+  <string name="morphe_music_smart_downloads_action_less_like_this">このような曲を減らす</string>
+  <string name="morphe_music_smart_downloads_toast_hidden">おすすめを非表示にしました</string>
+  <string name="morphe_music_smart_downloads_toast_less_like_this">今後、このような曲はあまりおすすめされなくなります</string>
+  <!-- Library -->
+  <string name="morphe_music_smart_downloads_library">ダウンロード済みの曲</string>
+  <string name="morphe_music_smart_downloads_library_count">%1$s/%2$s曲</string>
+  <string name="morphe_music_smart_downloads_library_empty">曲が見つかりません</string>
+  <string name="morphe_music_smart_downloads_sort_title">タイトル</string>
+  <string name="morphe_music_smart_downloads_sort_artist">アーティスト</string>
+  <!-- Storage -->
+  <string name="morphe_music_smart_downloads_storage_limit">スマートダウンロードで使用可能な%s中</string>
+  <string name="morphe_music_smart_downloads_storage_used">この端末で使用中</string>
+  <string name="morphe_music_smart_downloads_storage_free">この端末の空き容量</string>
+  <string name="morphe_music_smart_downloads_storage_total">この端末の合計</string>
+  <string name="morphe_music_smart_downloads_storage_songs">サイズ順の曲</string>
+  <!-- Pinned songs -->
+  <string name="morphe_music_smart_downloads_pinned">固定された曲</string>
+  <string name="morphe_music_smart_downloads_pinned_summary">固定された曲は自動削除されません</string>
+  <string name="morphe_music_smart_downloads_pinned_empty">固定された曲はまだありません</string>
+  <string name="morphe_music_smart_downloads_pin_songs">曲を固定</string>
+  <!-- Queue -->
+  <string name="morphe_music_smart_downloads_queue">キュー</string>
+  <string name="morphe_music_smart_downloads_queue_empty">キューは空です</string>
+  <string name="morphe_music_smart_downloads_queue_none_downloading">ダウンロード中の曲はありません</string>
+  <string name="morphe_music_smart_downloads_queue_waiting">待機中</string>
+  <string name="morphe_music_smart_downloads_queue_turned_off">スマートダウンロードはオフです</string>
+  <string name="morphe_music_smart_downloads_queue_wifi">Wi-Fi接続待ち</string>
+  <string name="morphe_music_smart_downloads_queue_battery">一時停止中、バッテリー残量が少なくなっています</string>
+  <string name="morphe_music_smart_downloads_queue_storage">一時停止中、空き容量が不足しています</string>
+  <string name="morphe_music_smart_downloads_queue_remove">キューから削除</string>
+  <string name="morphe_music_smart_downloads_toast_dequeued">キューから削除しました</string>
+  <string name="morphe_music_smart_downloads_action_cancel">ダウンロードをキャンセル</string>
+  <string name="morphe_music_smart_downloads_toast_canceled">ダウンロードをキャンセルしました</string>
+  <string name="morphe_music_smart_downloads_cancel_unavailable">このダウンロードはもうキャンセルできません</string>
+  <string name="morphe_music_smart_downloads_reason_canceled">ユーザーがキャンセルしました</string>
+  <string name="morphe_music_smart_downloads_not_downloaded">未ダウンロード</string>
+  <string name="morphe_music_smart_downloads_enough_plays">ダウンロードに必要な再生回数に達しました</string>
+  <string name="morphe_music_smart_downloads_missing_plays">あと%s回の再生が必要です</string>
+  <string name="morphe_music_smart_downloads_only_opened">開いただけ、今日以降は忘れられます</string>
+  <string name="morphe_music_smart_downloads_clear_opened">未再生を削除</string>
+  <string name="morphe_music_smart_downloads_toast_opened_cleared">%s曲の未再生の曲を削除しました</string>
+  <string name="morphe_music_smart_downloads_sync_category_title">クラウドバックアップと同期</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_title">Google アカウント同期</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_summary">スマートダウンロードの曲を、曲名、高評価、再生履歴とともに、YouTube アカウントの非公開プレイリストの説明欄に自動的にバックアップおよび復元します</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_title">自動バックアップ</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_daily">毎日</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_weekly">毎週</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_monthly">毎月</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_manual">手動のみ</string>
+  <string name="morphe_music_smart_downloads_sync_now_title">今すぐバックアップ</string>
+  <string name="morphe_music_smart_downloads_sync_now_summary">スマートダウンロードの曲をアカウントに保存</string>
+  <string name="morphe_music_smart_downloads_sync_never">前回のバックアップ: なし</string>
+  <string name="morphe_music_smart_downloads_sync_last_format">前回のバックアップ: %s</string>
+  <string name="morphe_music_smart_downloads_restore_now_title">Googleアカウントから復元</string>
+  <string name="morphe_music_smart_downloads_restore_now_summary">バックアップの曲をこのデバイスの曲に追加</string>
+  <string name="morphe_music_smart_downloads_sync_backing_up">スマートダウンロードをバックアップしています…</string>
+  <string name="morphe_music_smart_downloads_sync_restoring">アカウントでバックアップを確認しています…</string>
+  <string name="morphe_music_smart_downloads_sync_session_not_ready">サインインしてホームを開くか曲を再生してから、もう一度お試しください</string>
+  <string name="morphe_music_smart_downloads_sync_backup_success">スマートダウンロードの%s曲をアカウントにバックアップしました</string>
+  <string name="morphe_music_smart_downloads_sync_backup_failed">バックアップに失敗しました。接続を確認して、もう一度お試しください</string>
+  <string name="morphe_music_smart_downloads_sync_restore_failed">復元に失敗しました。接続を確認して、もう一度お試しください</string>
+  <string name="morphe_music_smart_downloads_sync_no_songs">スマートダウンロードにバックアップする曲がありません</string>
+  <string name="morphe_music_smart_downloads_sync_no_backup_found">このアカウントにバックアップが見つかりません</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_title">バックアップが見つかりません</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_message">"このデバイスのバックアップ用プレイリストは、このアカウントで見つかりませんでした。変更または削除されたか、別のアカウントでサインインしています。
+
+今後、このアカウントをバックアップに使用しますか？"</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">お気に入りが戻ってきました！%1$s曲を復元しました（%2$s曲がダウンロード待ちです）。</string>
+  <string name="morphe_music_smart_downloads_sync_banner_title">お気に入りが戻ってきました！</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">私も会えて嬉しいです！お気に入りのスマートダウンロードがすぐここに戻ってきました。</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">例：アップグレードボタンを非表示にする、歌詞を表示する、スポンサーセグメントをスキップする</string>
   <string name="morphe_settings_assistant_offtopic_note">YouTube Musicアプリをカスタマイズおよびモッドするための設定のみを見つけることができます。「アップグレードボタンを非表示にする」や「歌詞を表示する」などを試してください</string>
@@ -1747,7 +1845,9 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_ask_music_replace_message">%sを別の曲で置き換えます</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">スペクトログラム</string>
-  <string name="morphe_music_spectrogram_summary">プレーヤーの上部バーに、曲のライブスペクトログラムを表示するボタンを追加します</string>
+  <string name="morphe_music_spectrogram_summary">プレーヤーメニューにスペクトログラムを追加します。曲のライブスペクトログラムを表示します</string>
+  <string name="morphe_music_spectrogram_top_bar_button_title">上部バーのスペクトログラムボタン</string>
+  <string name="morphe_music_spectrogram_top_bar_button_summary">スペクトログラムをプレーヤーメニューからプレーヤーの上部バーに移動します</string>
   <string name="morphe_music_spectrogram_settings">設定</string>
   <string name="morphe_music_spectrogram_now">現在の再生位置</string>
   <string name="morphe_music_spectrogram_waiting">曲を再生するとここに表示されます</string>

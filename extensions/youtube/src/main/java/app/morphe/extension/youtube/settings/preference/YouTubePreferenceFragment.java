@@ -20,7 +20,6 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.preference.ToolbarPreferenceFragment;
 import app.morphe.extension.youtube.patches.HideStatusBarPatch;
 import app.morphe.extension.youtube.patches.captions.CaptionSettingsMigration;
-import app.morphe.extension.youtube.patches.shortslikephoto.ShortsLikePhotoSettings;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.settings.YouTubeActivityHook;
 
@@ -86,14 +85,8 @@ public class YouTubePreferenceFragment extends ToolbarPreferenceFragment {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == CustomSeekbarThumbPreference.PICK_THUMB_REQUEST_CODE) {
             CustomSeekbarThumbPreference.handleActivityResult(getContext(), resultCode, data);
-        } else if (requestCode == ShortsLikePhotoSettings.PICK_PHOTO_REQUEST_CODE) {
-            ShortsLikePhotoSettings.handleActivityResult(getContext(), resultCode, data);
+        } else if (requestCode == ShortsLikePhotoPreference.PICK_PHOTO_REQUEST_CODE) {
+            ShortsLikePhotoPreference.handleActivityResult(getContext(), resultCode, data);
         }
-    }
-
-    @Override
-    public void onDestroy() {
-        ShortsLikePhotoSettings.clearPendingPickCallback();
-        super.onDestroy();
     }
 }

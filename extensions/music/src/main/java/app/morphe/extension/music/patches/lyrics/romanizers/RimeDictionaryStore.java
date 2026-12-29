@@ -9,17 +9,13 @@ package app.morphe.extension.music.patches.lyrics.romanizers;
 
 import androidx.annotation.Nullable;
 
-import java.io.BufferedInputStream;
-import java.io.Closeable;
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.io.Reader;
 import java.net.MalformedURLException;
 import java.net.URL;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -31,8 +27,9 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.BooleanSupplier;
 import java.util.zip.ZipEntry;
-import java.util.zip.ZipInputStream;
+import java.util.zip.ZipFile;
 
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
@@ -58,7 +55,6 @@ import app.morphe.extension.shared.utils.DaemonThreads;
 public final class RimeDictionaryStore {
 
     /** The character table a word table falls back to for the characters a word does not cover. */
-    public static final int CHAR_SOURCE_AUTO = 0;
     public static final int CHAR_SOURCE_CANTONESE = 1;
     public static final int CHAR_SOURCE_PINYIN = 2;
     public static final int CHAR_SOURCE_NONE = 3;
@@ -80,6 +76,9 @@ public final class RimeDictionaryStore {
         public void onFailed() {
         }
     };
+    private static final int SLOT_COUNT = 1 << 20;
+    /** Three quarters of the slots, as finding a free one takes long in a table that is fuller. */
+    private static final int MAX_WORDS = SLOT_COUNT / 4 * 3;
     /** The Rime dictionaries read by this store, each the word list of one language. */
     private static final List<RimeLang> BUILTIN = List.of(
             // The commit is what names the version: the file is updated in place, and the table
@@ -91,7 +90,7 @@ public final class RimeDictionaryStore {
                     "cantonese_words_259f0e48bba840c3a2e0d117539e96937f3d89bc.bin",
                     "粤语",
                     new byte[]{'M', 'C', 'Y', 'W', '0', '0', '0', '1'},
-                    1 << 20, CHAR_SOURCE_CANTONESE, false));
+                    SLOT_COUNT, CHAR_SOURCE_CANTONESE, false));
     /** The word table files, one per language, opened on first use. */
     private static final Map<String, WordTableFile> TABLES = new HashMap<>();
     private static final ExecutorService WORKER = DaemonThreads.newSingleThreadExecutor("lyrics-rime-dict");
@@ -99,20 +98,13 @@ public final class RimeDictionaryStore {
     /** Set while a saved choice is fetching its tables one after another. */
     private static final AtomicBoolean BATCHING = new AtomicBoolean();
     private static final RomanizationDictionary.Channel CHANNEL = new RomanizationDictionary.Channel();
-    /** A word table of a few hundred thousand lines is already far past a useful size. */
-    private static final int MAX_LINES = 4_000_000;
-    /**
-     * The characters read from one source. {@link #MAX_LINES} alone still lets a tiny archive
-     * that unpacks to the same four million long lines cost minutes of reading, so the total
-     * read is bounded as well. The largest real list seen is about twenty million characters.
-     */
-    private static final long MAX_SOURCE_CHARS = 64L << 20;
     /**
      * What a user-supplied word list may download as. The largest Rime list seen is twenty
      * megabytes of text; anything far past that is not a word list, and a zip could otherwise
      * be made to fill the disk.
      */
     private static final long MAX_SOURCE_BYTES = 64L << 20;
+    private static final int MAX_ZIP_ENTRIES = 1024;
     /** Forwards progress only: a per-table "ready" would end the batch early. */
     private static final RomanizationDictionary.Listener BATCH_PROGRESS = new RomanizationDictionary.Listener() {
         @Override
@@ -135,11 +127,6 @@ public final class RimeDictionaryStore {
     };
     /** The size the built-in table is known to download at, shown before it is fetched. */
     private static final String FALLBACK_BUILTIN_MB = "3 MB";
-    /**
-     * A single line longer than this is not a word list, and reading it would cost the heap
-     * far more than the entry could ever be worth.
-     */
-    private static final int MAX_LINE_LENGTH = 1 << 16;
     /**
      * The languages whose Han characters are read by a romanizer this build already has. These
      * are reserved even when the language list cannot be read: a word table under one of them
@@ -209,7 +196,9 @@ public final class RimeDictionaryStore {
         if (directory == null) {
             return;
         }
-        Utils.deleteQuietly(new File(directory, lang.tableName));
+        File table = new File(directory, lang.tableName);
+        Utils.deleteQuietly(table);
+        Utils.deleteQuietly(RomanizationDictionary.buildingFile(table));
         RomanizationDictionary.deleteArchive(directory, lang.archive);
     }
 
@@ -331,7 +320,7 @@ public final class RimeDictionaryStore {
         BATCHING.set(true);
         CHANNEL.attach(listener, false);
         WORKER.execute(() -> {
-            boolean failed = false;
+            int failedCount = 0;
             int entries = 0;
             try {
                 // A one-off fetch may have run in between and let go of the channel.
@@ -342,16 +331,19 @@ public final class RimeDictionaryStore {
                             build(target, BATCH_PROGRESS);
                         }
                         WordReadingTable open = table(target).open();
-                        if (open != null) entries = open.size();
+                        if (open != null) entries += open.size();
                     } catch (Exception ex) {
                         Logger.printDebug(() -> "Rime dictionary build failed: " + target.code, ex);
-                        failed = true;
+                        // Not if the list was taken away in the meantime.
+                        if (isCurrent(target)) failedCount++;
                     }
                 }
-                if (failed) {
-                    CHANNEL.onFailed();
-                } else {
+                if (failedCount == 0) {
                     CHANNEL.onReady(entries);
+                } else if (failedCount < targets.size()) {
+                    CHANNEL.onPartial(entries, failedCount);
+                } else {
+                    CHANNEL.onFailed();
                 }
             } finally {
                 BATCHING.set(false);
@@ -589,43 +581,63 @@ public final class RimeDictionaryStore {
         File directory = RomanizationDictionary.requireDirectory();
 
         // A language taken away while the fetch ran has nothing to write and nothing to say.
-        if (!langs().containsKey(lang.code)) return;
+        if (!isCurrent(lang)) return;
 
         WordTableFile table = table(lang);
+        BooleanSupplier isWanted = () -> isCurrent(lang);
         // A word list larger than the table it is read into cannot add anything the table
         // would keep, so a list past this size is not fetched at all.
-        table.build(directory, lang.url, lang.archive, RimeDictionaryStore::addWords, listener,
-                lang.custom ? MAX_SOURCE_BYTES : Long.MAX_VALUE);
+        table.build(directory, lang.url, lang.archive,
+                (archive, builder, buildListener) -> addWords(lang.url, archive, builder,
+                        buildListener, isWanted),
+                listener, MAX_SOURCE_BYTES, isWanted);
+        if (!isCurrent(lang)) {
+            // Taken away while it was built, and nothing else would delete the table anymore.
+            removeFiles(lang);
+            return;
+        }
         WordReadingTable built = table.open();
         listener.onReady(built == null ? 0 : built.size());
     }
 
+    /** Whether a language is still read with the list it was read with before. */
+    private static boolean isCurrent(RimeLang lang) {
+        RimeLang current = langs().get(lang.code);
+        return current != null && current.tableName.equals(lang.tableName);
+    }
+
     /**
      * Reads a word list into the table. A list may arrive as the YAML itself or as a zip holding
-     * it; the zip is read from its entry rather than unpacked, so nothing it names can be written
-     * outside the dictionary directory.
+     * it; the zip is read from its entries rather than unpacked, so nothing it names can be written
+     * outside the dictionary directory. The lists it imports are the files beside it.
      *
-     * <p>A word may list the readings it shares with others in brackets; the first is the one
-     * wanted. The table itself keeps the first reading of a surface form, which is the one a list
-     * sorted by frequency puts first.
+     * @param isWanted Whether a failed download of an imported list is still worth another try.
      */
-    private static void addWords(File archive, WordReadingTable.Builder builder,
-                                 RomanizationDictionary.Listener listener) throws IOException {
+    static void addWords(String url, File archive, WordReadingTable.Builder builder,
+                         RomanizationDictionary.Listener listener, BooleanSupplier isWanted)
+            throws IOException {
+        RimeDictionaryReader reader = new RimeDictionaryReader(builder, MAX_WORDS, listener);
         // The address decides the name, but the bytes decide how to read it: an archive served
         // from an address without ".zip" at the end is still an archive, and reading it as text
         // would fill the table with the zip header instead of failing.
-        if (!isArchive(archive)) {
-            try (InputStream in = new BufferedInputStream(new FileInputStream(archive), 1 << 16)) {
-                readWords(in, builder, listener);
+        if (isArchive(archive)) {
+            try (ZipFile zip = new ZipFile(archive)) {
+                ZipEntry list = findWordList(zip);
+                String name = list.getName();
+                reader.read(zip.getInputStream(list), (context, fileName) -> {
+                    String folder = context.substring(0, context.lastIndexOf('/') + 1);
+                    ZipEntry imported = zip.getEntry(folder + fileName);
+                    return imported == null || imported.isDirectory()
+                            ? null : zip.getInputStream(imported);
+                }, name);
             }
-            return;
+        } else {
+            reader.read(new FileInputStream(archive),
+                    (listUrl, fileName) -> openImport(listUrl, fileName, isWanted), url);
         }
 
-        // A Rime archive holds other YAML beside the list, so the list proper is looked for
-        // first and any YAML is only a fallback.
-        if (readArchive(archive, builder, listener, true)) return;
-        if (readArchive(archive, builder, listener, false)) return;
-        throw new IOException("no .dict.yaml inside " + archive.getName());
+        // Such as a web page that came instead of the list.
+        if (builder.size() == 0) throw new IOException("no words in " + archive.getName());
     }
 
     /** Whether the file starts with the bytes a zip starts with. */
@@ -635,21 +647,51 @@ public final class RimeDictionaryStore {
         }
     }
 
-    /** Reads the first word list in the archive whose name passes {@link #isWordList}. */
-    private static boolean readArchive(File archive, WordReadingTable.Builder builder,
-                                       RomanizationDictionary.Listener listener, boolean dictOnly) throws IOException {
-        try (ZipInputStream zip = new ZipInputStream(new BufferedInputStream(
-                new FileInputStream(archive), 1 << 16))) {
-            ZipEntry entry;
-            while ((entry = zip.getNextEntry()) != null) {
-                if (entry.isDirectory()) continue;
-                String name = entry.getName();
-                if (dictOnly ? !isDictFile(name) : !isWordList(name)) continue;
-                readWords(zip, builder, listener);
-                return true;
-            }
+    /**
+     * A Rime archive holds other YAML beside the list, so the list proper is looked for first and
+     * any YAML is only a fallback.
+     */
+    private static ZipEntry findWordList(ZipFile zip) throws IOException {
+        if (zip.size() > MAX_ZIP_ENTRIES) {
+            throw new IOException("archive has more than " + MAX_ZIP_ENTRIES + " entries");
         }
-        return false;
+        ZipEntry fallback = null;
+        for (ZipEntry entry : Collections.list(zip.entries())) {
+            if (entry.isDirectory()) continue;
+            if (isDictFile(entry.getName())) return entry;
+            if (fallback == null && isWordList(entry.getName())) fallback = entry;
+        }
+        if (fallback == null) throw new IOException("no .dict.yaml inside " + zip.getName());
+        return fallback;
+    }
+
+    /** Opens a file beside a list, or gives null if the server does not have it. */
+    @Nullable
+    private static InputStream openImport(String listUrl, String fileName, BooleanSupplier isWanted)
+            throws IOException {
+        String url = importUrl(listUrl, fileName);
+        if (url == null) return null;
+        try {
+            return RomanizationDictionary.withRetries(fileName, isWanted,
+                    () -> RomanizationDictionary.openConnection(url, fileName).getInputStream());
+        } catch (FileNotFoundException ex) {
+            Logger.printDebug(() -> "No word list at " + url, ex);
+            return null;
+        }
+    }
+
+    /** Null for a file outside the folder of the list, whose address is all the user agreed to. */
+    @Nullable
+    static String importUrl(String listUrl, String fileName) throws MalformedURLException {
+        // A server could read these as another folder, or as something other than a file name.
+        if (fileName.contains("%") || fileName.contains("?") || fileName.contains("#")
+                || fileName.contains("\\")) {
+            return null;
+        }
+        URL folder = new URL(new URL(listUrl), ".");
+        // The dot keeps a file name with a colon from being read as an address of its own.
+        String url = new URL(folder, "./" + fileName).toString();
+        return url.startsWith(folder.toString()) ? url : null;
     }
 
     /** A file named as a Rime dictionary, rather than some other YAML beside it. */
@@ -664,40 +706,11 @@ public final class RimeDictionaryStore {
         return isDictFile(lower) || lower.endsWith(".yaml") || lower.endsWith(".yml");
     }
 
-    private static void readWords(InputStream in, WordReadingTable.Builder builder,
-                                  RomanizationDictionary.Listener listener) throws IOException {
-        int seen = 0;
-        try (LineReader reader = new LineReader(in)) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                if (++seen > MAX_LINES || reader.consumed() > MAX_SOURCE_CHARS) break;
-
-                int tab = line.indexOf('\t');
-                if (tab <= 0) continue;
-
-                String reading = line.substring(tab + 1);
-                // A list may add a frequency or code column after the reading; the reading is
-                // the first column only, so a word is never read as "tam\t50%".
-                int next = reading.indexOf('\t');
-                if (next >= 0) reading = reading.substring(0, next);
-                int cut = reading.indexOf('[');
-                if (cut >= 0) reading = reading.substring(0, cut);
-                reading = reading.trim();
-                if (reading.isEmpty()) continue;
-
-                builder.put(line.substring(0, tab), reading);
-                if (seen % WordTableFile.PROGRESS_EVERY == 0) {
-                    listener.onBuilding(Math.min(99, seen / WordTableFile.PROGRESS_EVERY));
-                }
-            }
-        }
-        listener.onBuilding(100);
-    }
-
     /** The table of the language, or a new one named by the row. */
     private static WordTableFile table(RimeLang lang) {
         synchronized (TABLES) {
-            return TABLES.computeIfAbsent(lang.code, k -> new WordTableFile(lang.tableName, lang.magic, lang.slotCount));
+            return TABLES.computeIfAbsent(lang.code,
+                    k -> new WordTableFile(lang.tableName, lang.magic, lang.slotCount, true));
         }
     }
 
@@ -782,7 +795,7 @@ public final class RimeDictionaryStore {
 
             parsed.add(new RimeLang(code, url, archiveName(code, url),
                     tableName(code, url), label, magicFor(code),
-                    1 << 20, parseCharSource(parts[3]), true));
+                    SLOT_COUNT, parseCharSource(parts[3], code), true));
         }
         return parsed;
     }
@@ -871,12 +884,18 @@ public final class RimeDictionaryStore {
         return magic;
     }
 
-    static int parseCharSource(String value) {
+    /** Automatic takes the characters that are closest to the language. */
+    static int parseCharSource(String value, String code) {
         return switch (value.trim().toUpperCase(Locale.ROOT)) {
             case "CANTONESE" -> CHAR_SOURCE_CANTONESE;
             case "PINYIN" -> CHAR_SOURCE_PINYIN;
             case "NONE" -> CHAR_SOURCE_NONE;
-            default -> CHAR_SOURCE_AUTO;
+            default -> switch (code) {
+                case "yue", "hak" -> CHAR_SOURCE_CANTONESE;
+                // Lists of the Min languages read every character themselves.
+                case "nan", "cdo" -> CHAR_SOURCE_NONE;
+                default -> CHAR_SOURCE_PINYIN;
+            };
         };
     }
 
@@ -901,76 +920,4 @@ public final class RimeDictionaryStore {
     private record Snapshot(String raw, String builtinRaw, List<RimeLang> stored,
                             Set<String> builtinOn, Map<String, RimeLang> langs) {
     }
-
-    /**
-     * A line reader whose memory is bounded by the line length, not by the stream:
-     * {@link java.io.BufferedReader#readLine()} would grow a line as long as a decompression
-     * bomb says.
-     */
-    private static final class LineReader implements Closeable {
-        private final Reader reader;
-        private final char[] buffer = new char[1 << 13];
-        private int at;
-        private int end;
-        /** Characters read from the stream, which is what bounds the work a source can ask for. */
-        private long consumed;
-        /** Set after a '\r', so the '\n' of a CRLF pair does not end a second, empty line. */
-        private boolean afterCarriageReturn;
-
-        LineReader(InputStream in) {
-            reader = new InputStreamReader(in, StandardCharsets.UTF_8);
-        }
-
-        /** Characters read so far, whatever became of them. */
-        long consumed() {
-            return consumed;
-        }
-
-        /**
-         * Null at the end of the stream. A line longer than {@link #MAX_LINE_LENGTH} is
-         * consumed and comes back empty, which the caller skips like any other blank line.
-         */
-        @Nullable
-        String readLine() throws IOException {
-            StringBuilder line = new StringBuilder(64);
-            boolean tooLong = false;
-
-            while (true) {
-                if (at >= end) {
-                    end = reader.read(buffer);
-                    at = 0;
-                    if (end <= 0) {
-                        return tooLong ? null : line.toString();
-                    }
-                }
-                final char c = buffer[at++];
-                consumed++;
-
-                if (afterCarriageReturn) {
-                    afterCarriageReturn = false;
-                    if (c == '\n') continue;
-                }
-                if (c == '\r') {
-                    afterCarriageReturn = true;
-                    return tooLong ? "" : line.toString();
-                }
-                if (c == '\n') {
-                    return tooLong ? "" : line.toString();
-                }
-                if (tooLong) continue;
-                if (line.length() >= MAX_LINE_LENGTH) {
-                    line.setLength(0);
-                    tooLong = true;
-                    continue;
-                }
-                line.append(c);
-            }
-        }
-
-        @Override
-        public void close() throws IOException {
-            reader.close();
-        }
-    }
-
 }

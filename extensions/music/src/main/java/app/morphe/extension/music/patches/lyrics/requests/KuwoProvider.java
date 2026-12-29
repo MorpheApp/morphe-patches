@@ -26,6 +26,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.Callable;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.zip.InflaterInputStream;
@@ -83,27 +84,19 @@ public final class KuwoProvider implements LyricsProvider {
         }
         ScoredCandidate best = candidates.get(0);
         Lyrics lyrics = fetchLyrics(best.musicId);
-        if (lyrics != null && !lyrics.isEmpty()) {
-            return FetchResult.of(lyrics, best.title, best.artist, best.duration, track);
-        }
-        return null;
+        return FetchResult.of(lyrics, best.title, best.artist, best.duration, track);
     }
 
     @Override
     public List<Lyrics.ScoredLyrics> fetchCandidates(TrackInfo track) throws Exception {
-        List<Lyrics.ScoredLyrics> scored = new ArrayList<>();
         if (!track.hasTitleAndArtist()) {
-            return scored;
+            return List.of();
         }
-        List<ScoredCandidate> candidates = search(track);
-        for (ScoredCandidate c : candidates) {
+        return LyricsRequests.syncedFirst(LyricsRequests.fetchCandidates(name(), search(track), c -> {
             Lyrics lyrics = fetchLyrics(c.musicId);
-            if (lyrics != null && !lyrics.isEmpty()) {
-                int score = LyricsRequests.scoreLyricsCandidate(c.title, c.artist, c.duration, lyrics, track);
-                scored.add(new Lyrics.ScoredLyrics(score, lyrics));
-            }
-        }
-        return LyricsRequests.firstCandidates(LyricsRequests.syncedFirst(scored));
+            return lyrics == null ? null : new Lyrics.ScoredLyrics(LyricsRequests.scoreLyricsCandidate(
+                    c.title, c.artist, c.duration, lyrics, track), lyrics);
+        }));
     }
 
     private static HttpURLConnection openConnection(String url, String accept) throws IOException {
@@ -164,31 +157,21 @@ public final class KuwoProvider implements LyricsProvider {
     }
 
     @Nullable
-    private static Lyrics fetchLyrics(String musicId) {
+    private static Lyrics fetchLyrics(String musicId) throws Exception {
         String sourceUrl = "https://www.kuwo.cn/play_detail/" + musicId;
-        try {
-            String encrypted = fetchEncryptedLyrics(musicId);
-            if (encrypted != null && !encrypted.isEmpty()) {
-                Lyrics lyrics = parseKuwoLrc(encrypted, sourceUrl);
-                if (lyrics != null && !lyrics.isEmpty()) {
-                    return lyrics;
-                }
-            }
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "Kuwo encrypted lyrics failed for " + musicId, ex);
-        }
-        try {
-            JSONArray lrclist = fetchMobileLyrics(musicId);
-            if (lrclist != null && lrclist.length() > 0) {
-                Lyrics lyrics = parseMobileLrc(lrclist, sourceUrl);
-                if (lyrics != null && !lyrics.isEmpty()) {
-                    return lyrics;
-                }
-            }
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "Kuwo mobile lyrics failed for " + musicId, ex);
-        }
-        return null;
+        List<Callable<Lyrics>> sources = List.of(
+                () -> {
+                    String encrypted = fetchEncryptedLyrics(musicId);
+                    return encrypted == null || encrypted.isEmpty() ? null : parseKuwoLrc(encrypted, sourceUrl);
+                },
+                () -> {
+                    JSONArray lrclist = fetchMobileLyrics(musicId);
+                    return lrclist == null || lrclist.length() == 0 ? null : parseMobileLrc(lrclist, sourceUrl);
+                });
+        return LyricsRequests.firstResult("Kuwo", sources, source -> {
+            Lyrics lyrics = source.call();
+            return lyrics == null || lyrics.isEmpty() ? null : lyrics;
+        });
     }
 
     @Nullable

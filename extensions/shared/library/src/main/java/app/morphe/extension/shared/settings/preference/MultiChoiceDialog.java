@@ -272,10 +272,13 @@ public final class MultiChoiceDialog {
         view.setOverScrollMode(View.OVER_SCROLL_NEVER);
         view.setBackground(CustomDialog.createCardBackground());
         view.setAdapter(adapter);
+        var duplicateFilter = new AbstractPreferenceFragment.DuplicateClickFilter();
         view.setOnItemClickListener((parent, item, position, id) -> {
+            if (duplicateFilter.isDuplicate(position)) return;
             if (rows.get(position) instanceof Row row) toggle(row);
         });
         view.setOnTouchListener((list, event) -> {
+            duplicateFilter.onTouch(event);
             if (event.getAction() == MotionEvent.ACTION_DOWN) hideKeyboard();
             return false;
         });

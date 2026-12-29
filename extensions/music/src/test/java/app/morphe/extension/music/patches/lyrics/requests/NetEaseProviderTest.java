@@ -48,6 +48,8 @@ public class NetEaseProviderTest {
             SEARCH, "{\"code\":200,\"result\":{\"songs\":[{\"id\":1,\"name\":\"Blue Sky\","
                     + "\"ar\":[{\"name\":\"Some Artist\"}],\"dt\":200000}]}}",
             LYRICS, "{\"code\":200,\"lrc\":{\"lyric\":\"[00:01.00]Look up\"}}"));
+    /** The HTTP status of the paths that do not answer with a success. */
+    private final Map<String, Integer> errorCodes = new HashMap<>();
     private final List<String> requests = new ArrayList<>();
 
     @Before
@@ -67,6 +69,23 @@ public class NetEaseProviderTest {
     public void refusedLoginIsNotRepeated() throws Exception {
         assertLyricsAreFoundBy(LOGIN, SEARCH, LYRICS);
         assertLyricsAreFoundBy(SEARCH, LYRICS);
+    }
+
+    @Test
+    public void loginIsNotRepeatedAfterAnHttpError() throws Exception {
+        errorCodes.put(LOGIN, 503);
+        assertLyricsAreFoundBy(LOGIN, SEARCH, LYRICS);
+        assertLyricsAreFoundBy(SEARCH, LYRICS);
+    }
+
+    @Test
+    public void failedLoggedInSearchFallsBackToTheOtherSearch() throws Exception {
+        answers.put(LOGIN, "{\"code\":200}");
+        errorCodes.put(LOGGED_IN_SEARCH, 503);
+        assertLyricsAreFoundBy(LOGIN, LOGGED_IN_SEARCH, SEARCH, LYRICS);
+
+        errorCodes.put(SEARCH, 503);
+        assertThrows(IOException.class, () -> new NetEaseProvider().fetch(TRACK));
     }
 
     @Test
@@ -123,6 +142,10 @@ public class NetEaseProviderTest {
         String answer = answers.get(path);
         if (answer == null) {
             throw new IOException("offline");
+        }
+        Integer errorCode = errorCodes.get(path);
+        if (errorCode != null) {
+            return new FakeHttpConnection(url, errorCode, "");
         }
         return new FakeHttpConnection(url, Requester.HTTP_STATUS_CODE_SUCCESS, path.startsWith("/eapi/")
                 ? LyricsCrypto.hexToBytes(LyricsCrypto.aesEcbPkcs5EncryptHex(answer, EAPI_KEY))

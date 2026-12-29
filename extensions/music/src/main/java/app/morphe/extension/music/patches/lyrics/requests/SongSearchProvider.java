@@ -42,14 +42,14 @@ abstract class SongSearchProvider implements LyricsProvider {
     }
 
     /**
-     * @return The songs found, in any order. Empty if none is found or the request failed.
+     * @return The songs found, in any order. Empty if none is found.
      */
-    protected abstract List<Song> searchSongs(String keyword);
+    protected abstract List<Song> searchSongs(String keyword) throws Exception;
 
     @Nullable
     protected abstract Lyrics fetchLyrics(JSONObject song) throws Exception;
 
-    private List<Song> searchSongs(TrackInfo track) {
+    private List<Song> searchSongs(TrackInfo track) throws Exception {
         return LyricsRequests.rankCandidates(searchSongs(track.title() + " " + track.artist()),
                 song -> song.score(track));
     }
@@ -76,7 +76,7 @@ abstract class SongSearchProvider implements LyricsProvider {
     }
 
     @Override
-    public List<Lyrics.ScoredLyrics> fetchCandidates(TrackInfo track) {
+    public List<Lyrics.ScoredLyrics> fetchCandidates(TrackInfo track) throws Exception {
         return Lyrics.sortScoredByScore(LyricsRequests.fetchCandidates(name(), searchSongs(track), song -> {
             Lyrics lyrics = song.json.has("id") ? fetchLyrics(song.json) : null;
             if (lyrics == null) {

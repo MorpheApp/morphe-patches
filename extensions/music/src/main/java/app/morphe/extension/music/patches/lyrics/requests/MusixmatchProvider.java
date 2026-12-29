@@ -169,6 +169,26 @@ public final class MusixmatchProvider extends ScoredSongProvider {
         return header == null ? 200 : header.optInt("status_code", 200);
     }
 
+    /**
+     * Musixmatch answers most errors with HTTP 200, and puts the actual status in the response.
+     *
+     * @return If Musixmatch has nothing for the request.
+     * @throws IOException For any other error.
+     */
+    private static boolean hasFailed(JSONObject root) throws IOException {
+        final int status = headerStatus(root);
+        if (status == Requester.HTTP_STATUS_CODE_SUCCESS) {
+            return false;
+        }
+        if (status == Requester.HTTP_STATUS_CODE_NOT_FOUND) {
+            return true;
+        }
+        if (status == 401) {
+            rejectToken(headerHint(root));
+        }
+        throw new IOException("Musixmatch status " + status);
+    }
+
     @Nullable
     private static String headerHint(JSONObject root) {
         return JsonUtils.findString(root, "message", "header", "hint");
@@ -210,23 +230,14 @@ public final class MusixmatchProvider extends ScoredSongProvider {
     @Override
     protected List<ScoredSong> fetchScoredSongs(TrackInfo track) throws Exception {
         String token = ensureToken();
-        if (token == null) {
-            return Collections.emptyList();
-        }
-
-        List<JSONObject> trackObjs;
-        try {
-            trackObjs = searchTracks(track, token);
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "Could not search Musixmatch tracks", ex);
-            return Collections.emptyList();
-        }
+        List<JSONObject> trackObjs = searchTracks(track, token);
         if (trackObjs.isEmpty()) {
             return Collections.emptyList();
         }
 
         List<ScoredSong> scored = new ArrayList<>();
         ScoredSong firstAccepted = null;
+        Exception failure = null;
         for (JSONObject trackObj : trackObjs) {
             final int trackId = trackObj.optInt("track_id", -1);
             if (trackId <= 0) continue;
@@ -235,6 +246,7 @@ public final class MusixmatchProvider extends ScoredSongProvider {
                 lyrics = fetchLyricsByTrackId(trackId, token);
             } catch (Exception ex) {
                 Logger.printDebug(() -> "Could not fetch Musixmatch lyrics by track ID", ex);
+                failure = ex;
                 continue;
             }
             if (lyrics != null) {
@@ -256,11 +268,13 @@ public final class MusixmatchProvider extends ScoredSongProvider {
         if (scored.isEmpty() && firstAccepted != null) {
             scored.add(firstAccepted);
         }
+        if (scored.isEmpty() && failure != null) {
+            throw failure;
+        }
 
         return scored;
     }
 
-    @Nullable
     private String ensureToken() throws IOException, JSONException {
         synchronized (TOKEN_LOCK) {
             String userToken = Settings.MUSIXMATCH_TOKEN.get();
@@ -281,25 +295,14 @@ public final class MusixmatchProvider extends ScoredSongProvider {
 
             HttpURLConnection connection = openApi(url);
             try {
-                final int httpCode = connection.getResponseCode();
-                if (httpCode != 200) {
-                    return null;
-                }
-
+                LyricsRequests.requireSuccess(name(), connection);
                 JSONObject root = Requester.parseJSONObject(connection);
-                final int status = headerStatus(root);
-                if (status != 200) {
-                    return null;
+                String t = JsonUtils.findString(root, "message", "body", "user_token");
+                if (!isUsableToken(t)) {
+                    throw new IOException("Musixmatch sent no token, status " + headerStatus(root));
                 }
-
-                JSONObject body = JsonUtils.findObject(root, "message", "body");
-                if (body != null) {
-                    String t = JsonUtils.findString(body, "user_token");
-                    if (isUsableToken(t)) {
-                        cachedToken = t;
-                    }
-                }
-                return cachedToken;
+                cachedToken = t;
+                return t;
             } finally {
                 connection.disconnect();
             }
@@ -326,19 +329,12 @@ public final class MusixmatchProvider extends ScoredSongProvider {
         LyricsRequests.throttle(lastRequestTime, REQUEST_THROTTLE_MS);
         HttpURLConnection connection = openApi(url.toString());
         try {
-            final int httpCode = connection.getResponseCode();
-            if (httpCode != 200) {
+            if (LyricsRequests.hasFailed(name(), connection)) {
                 return Collections.emptyList();
             }
 
             JSONObject root = Requester.parseJSONObject(connection);
-            final int status = headerStatus(root);
-            String hint = headerHint(root);
-            if (status == 401) {
-                rejectToken(hint);
-                return Collections.emptyList();
-            }
-            if (status != 200) {
+            if (hasFailed(root)) {
                 return Collections.emptyList();
             }
 
@@ -381,19 +377,12 @@ public final class MusixmatchProvider extends ScoredSongProvider {
         LyricsRequests.throttle(lastRequestTime, REQUEST_THROTTLE_MS);
         HttpURLConnection connection = openApi(url);
         try {
-            final int httpCode = connection.getResponseCode();
-            if (httpCode != 200) {
+            if (LyricsRequests.hasFailed(name(), connection)) {
                 return null;
             }
 
             JSONObject root = Requester.parseJSONObject(connection);
-            final int status = headerStatus(root);
-            String hint = headerHint(root);
-            if (status == 401) {
-                rejectToken(hint);
-                return null;
-            }
-            if (status != 200) {
+            if (hasFailed(root)) {
                 return null;
             }
 

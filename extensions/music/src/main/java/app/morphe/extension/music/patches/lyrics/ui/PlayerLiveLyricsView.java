@@ -229,7 +229,6 @@ public final class PlayerLiveLyricsView extends View
     private long activeLineStartMs;
     private long activeLineEndMs;
 
-    @Nullable
     private StaticLayout[] wordLayouts = new StaticLayout[0];
     private float[] wordStartX = new float[0];
     private float[] wordEndX = new float[0];
@@ -301,7 +300,11 @@ public final class PlayerLiveLyricsView extends View
     }
 
     private int activeViewportWidth() {
-        return Math.max(0, getWidth() - (launchAvailable ? chevronReservePx : 0));
+        return Math.max(0, getWidth() - (isChevronShown() ? chevronReservePx : 0));
+    }
+
+    private boolean isChevronShown() {
+        return launchAvailable && !Settings.HIDE_PLAYER_ARROWS.get();
     }
 
     private static int chevronTotalDp() {
@@ -342,7 +345,7 @@ public final class PlayerLiveLyricsView extends View
                 return;
             }
             if (launchAvailable && !LyricsPanelInstaller.openLyricsTab()) {
-                // Only give up for this track if there was something to open. Otherwise the
+                // Only give up for this track if there was something to open. Otherwise, the
                 // Lyrics button can still show up, such as once the action bar is populated.
                 launchFailedForTrack = LyricsPanelInstaller.canOpenLyricsTab();
                 updateLaunchAvailability();
@@ -536,9 +539,9 @@ public final class PlayerLiveLyricsView extends View
     }
 
     @Override
-    protected void onSizeChanged(int w, int h, int oldw, int oldh) {
-        super.onSizeChanged(w, h, oldw, oldh);
-        if (w != oldw) {
+    protected void onSizeChanged(int width, int height, int oldWidth, int oldHeight) {
+        super.onSizeChanged(width, height, oldWidth, oldHeight);
+        if (width != oldWidth) {
             outgoingTransition.release();
         }
     }
@@ -669,7 +672,7 @@ public final class PlayerLiveLyricsView extends View
     }
 
     @Override
-    public void onTemporaryOffsetChanged(int offsetMs) {
+    public void onOffsetChanged() {
         resetLineSweepGuard();
         invalidate();
     }
@@ -821,7 +824,7 @@ public final class PlayerLiveLyricsView extends View
                             || !currentTextPlan().uses(LiveTextSource.TRANSLATED)) {
                         return;
                     }
-                    if (!skipped && translatedLines != null && hasAnyNonEmptyLine(translatedLines)) {
+                    if (!skipped && hasAnyNonEmptyLine(translatedLines)) {
                         applyDerivedResult(translatedLines, liveRomanizedLines);
                         if (isShownInPanel(lyrics)) {
                             LyricsManager.displayState().setTranslation(translatedLines, fromGoogle,
@@ -1282,13 +1285,12 @@ public final class PlayerLiveLyricsView extends View
             final boolean realBackwardSeek = positionMs < lastLineClockPos - 600L;
             if (!sameLine || !playing || realBackwardSeek) {
                 lastLineSweepIndex = lineIndex;
-                lastLineSweepX = sweepX;
             } else {
                 sweepX = lineIsRtl
                         ? Math.min(lastLineSweepX, sweepX)
                         : Math.max(lastLineSweepX, sweepX);
-                lastLineSweepX = sweepX;
             }
+            lastLineSweepX = sweepX;
             lastLineClockPos = positionMs;
         }
 
@@ -1534,20 +1536,8 @@ public final class PlayerLiveLyricsView extends View
             return;
         }
 
-        final int textLen = renderedText.length();
-        List<WordTiming> mappedTimings = new ArrayList<>(timings.size());
-        for (int i = 0; i < timings.size(); i++) {
-            WordTiming w = timings.get(i);
-            final int startOff = Math.max(0, Math.min(textLen, formatted.offset(w.start())));
-            final int endOff = Math.max(startOff, Math.min(textLen, formatted.offset(w.end())));
-            if (endOff > startOff) {
-                mappedTimings.add(new WordTiming(
-                        startOff, endOff, w.startMs(), w.endMs(), w.romaji(),
-                        w.hasTrailingSpace(), w.ruby(), w.averaged(), w.wordGroup()));
-            }
-        }
         List<WordTiming> resolvedTimings = PlayerLiveLyricsSupport.fillUncoveredTextSpans(
-                renderedText, mappedTimings);
+                renderedText, mapToRenderedText(formatted, timings));
         if (resolvedTimings.isEmpty()) {
             wordCount = 0;
             hasWordSweep = false;
@@ -1598,6 +1588,26 @@ public final class PlayerLiveLyricsView extends View
             }
         }
         hasWordSweep = true;
+    }
+
+    /**
+     * @return The timings with offsets into the rendered text, without the words it does not show.
+     */
+    private List<WordTiming> mapToRenderedText(LyricsTextFormatter.Result formatted,
+                                               List<WordTiming> timings) {
+        final int textLen = renderedText.length();
+        List<WordTiming> mappedTimings = new ArrayList<>(timings.size());
+        for (int i = 0; i < timings.size(); i++) {
+            WordTiming w = timings.get(i);
+            final int startOff = Math.max(0, Math.min(textLen, formatted.offset(w.start())));
+            final int endOff = Math.max(startOff, Math.min(textLen, formatted.offset(w.end())));
+            if (endOff > startOff) {
+                mappedTimings.add(new WordTiming(
+                        startOff, endOff, w.startMs(), w.endMs(), w.romaji(),
+                        w.hasTrailingSpace(), w.ruby(), w.averaged(), w.wordGroup()));
+            }
+        }
+        return mappedTimings;
     }
 
     private void populateHeavyWord(int idx, String wordText, WordTiming w) {
@@ -2180,7 +2190,7 @@ public final class PlayerLiveLyricsView extends View
     }
 
     private void drawChevron(Canvas canvas, float alphaScale) {
-        if (!launchAvailable) {
+        if (!isChevronShown()) {
             return;
         }
         final int alpha = Math.round(CHEVRON_BASE_ALPHA * PlayerLiveLyricsSupport.clamp01(alphaScale));

@@ -124,7 +124,7 @@ Simgeyi her yerde değiştirmek için uygulamayı tekrar yamalayın ve 'Uygulama
 
 YouTube Premium kullanıcısıysanız, bu ayar gerekli olmayabilir"</string>
   <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_spoof_video_streams_unavailable_summary">Bu özelliği kullanmak için \'Morphe MicroG akış sahteciliğini\' kapatın</string>
+  <string name="morphe_spoof_video_streams_unavailable_summary">Bu özelliği kullanmak için \'Morphe MicroG akış takliti\'ni kapatın</string>
   <string name="morphe_spoof_video_streams_ai_hint">Oynatılamayan, yüklenmeye devam eden veya tamponlanan ya da oynatma hatası veya \"içerik mevcut değil\" uyarısı veren videoları düzeltir</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Hiçbir istemci akışı alınamadı</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
@@ -373,26 +373,28 @@ Ancak bu işlem, IP adresiniz gibi bazı kullanıcı verilerini de günlüğe ka
   <string name="morphe_remove_viewer_discretion_dialog_title">İzleyici uyarısı iletişim kutusunu kaldır</string>
   <string name="morphe_remove_viewer_discretion_dialog_summary">Bu, yaş kısıtlamasını kaldırmaz. Sadece otomatik olarak kabul eder</string>
   <!-- misc.spoof.microGStreamSpoofingPatch -->
-  <string name="morphe_microg_stream_spoofing_title">Morphe MicroG akış sahteciliği</string>
+  <string name="morphe_microg_stream_spoofing_title">Morphe MicroG akış taklidi</string>
   <string name="morphe_microg_stream_spoofing_entry_1">Devre dışı</string>
-  <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG yerel yanıltma (önerilen)</string>
-  <string name="morphe_microg_stream_spoofing_entry_3">Morphe MicroG API yanıltma</string>
-  <string name="morphe_microg_stream_spoofing_unsupported_toast">MicroG\'yi güncelleyin. Yüklü sürüm akış sahteciliğini desteklemiyor</string>
-  <string name="morphe_microg_stream_spoofing_dialog_title">Morphe MicroG akış sahteciliği çalışmıyor</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG yerel taklit (önerilen)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Morphe MicroG API taklidi</string>
+  <string name="morphe_microg_stream_spoofing_unsupported_toast">MicroG\'yi güncelleyin. Yüklü sürüm akış taklidini desteklemiyor</string>
+  <string name="morphe_microg_stream_spoofing_dialog_title">Morphe MicroG akış taklidi çalışmıyor</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
   <string name="morphe_microg_stream_spoofing_dialog_message">"Morphe MicroG videoları oynatmak için gerekli olanı alamadı
 
-Oynatmayı düzeltmek için 'Video akışlarını sahtele' seçeneğini açın"</string>
+Oynatmayı düzeltmek için 'Video akışlarını taklit et' seçeneğini açın"</string>
   <string name="morphe_microg_stream_spoofing_dialog_turn_on">Aç</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Uygulama sürümünü taklit et</string>
   <string name="morphe_spoof_app_version_ai_hint">Uygulamanın eski bir görünümünü ve düzenini geri getirir</string>
   <string name="morphe_spoof_app_version_summary">Sunucuya daha eski bir uygulama sürümü kullandığınızı düşündürerek eski arayüz özelliklerini geri yükler</string>
-  <string name="morphe_spoof_app_version_user_dialog_message">"Uygulama sürümü, daha eski bir sürüm gibi gösterilecektir.
+  <string name="morphe_spoof_app_version_user_dialog_message">"Uygulama sürümü eski bir sürüme taklit edilecek.
 
-Bu işlem uygulamanın görünümünü ve özelliklerini değiştirecektir; ancak öngörülemeyen yan etkiler ortaya çıkabilir.
+Bu işlem uygulamanın görünümünü ve özelliklerini değiştirecek, ancak hatalar ve diğer uygulama aksaklıklarıyla karşılaşabilirsiniz.
 
-Daha sonra bu özellik kapatılırsa, arayüz hatalarını önlemek için uygulama verilerinin temizlenmesi önerilir."</string>
+Bu özelliği kullanmak yerine, Morphe Manager uzman modunu kullanarak bu uygulamanın eski, desteklenen bir sürümünü yamalamanız şiddetle önerilir.
+
+Daha sonra kapatılırsa, arayüz hatalarını önlemek için uygulama verilerinin temizlenmesi önerilir"</string>
   <string name="morphe_spoof_app_version_target_title">Hedef uygulama sürümü taklidi</string>
   <!-- misc.framerate.baseAppRefreshRatePatch -->
   <string name="morphe_app_refresh_rate_title">Uygulama yenileme hızı</string>

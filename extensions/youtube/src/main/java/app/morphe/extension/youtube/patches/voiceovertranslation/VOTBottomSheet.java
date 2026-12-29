@@ -19,15 +19,21 @@ import static app.morphe.extension.youtube.patches.voiceovertranslation.VoiceOve
 
 import android.content.Context;
 import android.content.res.ColorStateList;
+import android.graphics.Canvas;
 import android.graphics.drawable.RippleDrawable;
 import android.util.Pair;
 import android.view.Gravity;
+import android.view.View;
+import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.ScrollView;
 import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -45,6 +51,9 @@ import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PipDismissHelper;
+import app.morphe.extension.youtube.yandex.YandexAccount;
+import app.morphe.extension.youtube.yandex.YandexSignIn;
+import app.morphe.extension.youtube.yandex.YandexVoice;
 
 /**
  * Builds the VOT bottom-sheet UI shown from the player overlay button: caption language,
@@ -53,6 +62,8 @@ import app.morphe.extension.youtube.shared.PipDismissHelper;
  */
 @SuppressWarnings("unused")
 public final class VOTBottomSheet {
+
+    private static final long YANDEX_STATUS_UPDATE_MILLISECONDS = 500;
 
     private static final int DRAWABLE_CHEVRON_RIGHT = ResourceUtils.getIdentifier(
             ResourceType.DRAWABLE, "yt_outline_chevron_right_black_18");
@@ -96,12 +107,22 @@ public final class VOTBottomSheet {
         refreshEngineRow(engineRow);
 
         LinearLayout translationRow = makeValueRow(context, str("morphe_vot_translation_service_title"));
-        ((TextView) translationRow.getTag())
-                .setText(str("morphe_vot_service_" + Settings.VOT_TRANSLATION_SERVICE.get()));
+        String service = str("morphe_vot_service_" + Settings.VOT_TRANSLATION_SERVICE.get());
+        final boolean yandex = YandexVoiceOver.isSelected();
+        if (yandex) {
+            service = Settings.VOT_YANDEX_FALLBACK.get()
+                    ? str("morphe_vot_yandex_and_fallback", service)
+                    : str("morphe_vot_yandex_voice_regular");
+        }
+        ((TextView) translationRow.getTag()).setText(service);
         translationRow.setOnClickListener(v -> showTranslationServicePicker(context, mainRef[0]));
 
         LinearLayout content = new LinearLayout(context);
         content.setOrientation(LinearLayout.VERTICAL);
+        if (yandex && YandexVoiceOver.getPhase() != YandexVoiceOver.Phase.OFF) {
+            content.addView(createYandexStatus(context));
+            content.addView(SheetBottomDialog.createDivider(context));
+        }
         content.addView(languageRow);
         content.addView(translationRow);
         content.addView(engineRow);
@@ -120,10 +141,12 @@ public final class VOTBottomSheet {
                     Settings.VOT_TRANSLATION_VOLUME.save(value);
                     VoiceOverTranslationPatch.updatePlaybackVolume();
                 }));
-        content.addView(SheetBottomDialog.createSliderRow(context,
-                str("morphe_vot_max_speech_rate_title"),
-                Settings.VOT_MAX_SPEECH_RATE,
-                Settings.VOT_MAX_SPEECH_RATE::save));
+        if (!yandex) {
+            content.addView(SheetBottomDialog.createSliderRow(context,
+                    str("morphe_vot_max_speech_rate_title"),
+                    Settings.VOT_MAX_SPEECH_RATE,
+                    Settings.VOT_MAX_SPEECH_RATE::save));
+        }
 
         LinearLayout root = SheetBottomDialog.createMainLayout(context, str("morphe_vot_screen_title"));
         SheetBottomDialog.addScrollableContent(root, content);
@@ -131,6 +154,71 @@ public final class VOTBottomSheet {
         mainRef[0] = dialog;
         PipDismissHelper.dismissOnPip(dialog);
         dialog.show();
+    }
+
+    private static View createYandexStatus(Context context) {
+        LinearLayout row = new LinearLayout(context);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setMinimumHeight(Dim.dp48);
+        row.addView(createYandexIcon(context));
+
+        LinearLayout texts = new LinearLayout(context);
+        texts.setOrientation(LinearLayout.VERTICAL);
+        TextView title = CustomDialog.createBoldText(context, "", 14);
+        TextView details = CustomDialog.createSecondaryText(context, "", 12);
+        texts.addView(title);
+        texts.addView(details);
+        row.addView(texts, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
+
+        Button retry = CustomDialog.createButton(context, str("morphe_export_transcript_retry"), YandexVoiceOver::retry);
+        row.addView(retry, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+
+        Button download = CustomDialog.createButton(context, str("morphe_download"), YandexVoiceOver::download);
+        row.addView(download, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+
+        Runnable update = new Runnable() {
+            @Override
+            public void run() {
+                title.setText(YandexVoiceOver.getTitle());
+                String text = YandexVoiceOver.getDetails();
+                details.setText(text);
+                details.setVisibility(text.isEmpty() ? View.GONE : View.VISIBLE);
+                retry.setVisibility(YandexVoiceOver.getPhase() == YandexVoiceOver.Phase.FAILED
+                        ? View.VISIBLE : View.GONE);
+                download.setVisibility(YandexVoiceOver.canDownload() ? View.VISIBLE : View.GONE);
+                row.removeCallbacks(this);
+                row.postDelayed(this, YANDEX_STATUS_UPDATE_MILLISECONDS);
+            }
+        };
+        update.run();
+        row.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+            @Override
+            public void onViewAttachedToWindow(@NonNull View view) {
+                update.run();
+            }
+
+            @Override
+            public void onViewDetachedFromWindow(@NonNull View view) {
+                view.removeCallbacks(update);
+            }
+        });
+        return row;
+    }
+
+    private static View createYandexIcon(Context context) {
+        View icon = new View(context) {
+            @Override
+            protected void onDraw(@NonNull Canvas canvas) {
+                YandexStatusDrawable.drawBadge(canvas, getWidth() / 2f, getHeight() / 2f, getWidth() / 2f);
+            }
+        };
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(Dim.dp24, Dim.dp24);
+        params.setMarginEnd(Dim.dp12);
+        icon.setLayoutParams(params);
+        return icon;
     }
 
     // Value TextView is stored in the row tag so callers can refresh it without rebuilding the row.
@@ -144,12 +232,16 @@ public final class VOTBottomSheet {
 
         TextView labelView = CustomDialog.createBoldText(context, label, 16);
         labelView.setLayoutParams(new LinearLayout.LayoutParams(
-                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
         row.addView(labelView);
 
+        // A long value wraps, and does not squeeze the label.
         TextView valueView = CustomDialog.createText(context, "", 14);
-        valueView.setLayoutParams(new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        valueView.setGravity(Gravity.END);
+        LinearLayout.LayoutParams valueParams = new LinearLayout.LayoutParams(
+                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+        valueParams.setMarginStart(Dim.dp12);
+        valueView.setLayoutParams(valueParams);
         row.addView(valueView);
 
         ImageView chevron = new ImageView(context);
@@ -164,28 +256,47 @@ public final class VOTBottomSheet {
     }
 
     private static void refreshEngineRow(LinearLayout row) {
-        TextView valueView = (TextView) row.getTag();
+        ((TextView) row.getTag()).setText(getSelectedVoiceName());
+    }
+
+    /**
+     * @return The name of the voice that speaks the selected language.
+     */
+    public static String getSelectedVoiceName() {
         String lang = VoiceOverTranslationPatch.resolveTargetLang();
 
         String voiceId = Settings.VOT_TTS_VOICE_TYPE.get();
         VoiceCatalog.Voice voice = VoiceCatalog.getVoice(voiceId);
 
-        if (Settings.VOT_USE_NATIVE_TTS.get()) {
-            valueView.setText(str("morphe_vot_tts_system"));
-        } else if (voice != null && (voice.languageTag.equalsIgnoreCase(VoiceCatalog.getIso639(lang)) || voice.isMultilingual)) {
-            valueView.setText(voice.dialogDisplayName);
-        } else {
-            valueView.setText(VoiceCatalog.getDisplayName(VoiceCatalog.resolve(lang, null)));
+        YandexVoice yandexVoice = YandexVoiceOver.resolveVoice();
+        if (yandexVoice != YandexVoice.OFF) {
+            return getYandexVoiceName(yandexVoice);
         }
+        if (Settings.VOT_USE_NATIVE_TTS.get()) {
+            return str("morphe_vot_tts_system");
+        }
+        if (voice != null && (voice.languageTag.equalsIgnoreCase(VoiceCatalog.getIso639(lang)) || voice.isMultilingual)) {
+            return voice.dialogDisplayName;
+        }
+        return VoiceCatalog.getDisplayName(VoiceCatalog.resolve(lang, null));
+    }
+
+    private static String getYandexVoiceName(YandexVoice voice) {
+        return str(voice == YandexVoice.LIVE ? "morphe_vot_yandex_voice_live" : "morphe_vot_yandex_voice_regular");
     }
 
     /**
-     * Shows a picker in place of the main sheet, which is shown again if nothing is picked.
+     * Shows a picker in place of the main sheet, which is shown again when the picker is canceled.
+     * The picker also cancels itself after a pick.
+     *
+     * @param mainDialog The main sheet, or null if the picker is not opened from it.
      */
-    private static void showPicker(Context context, SheetBottomDialog.SlideDialog mainDialog,
+    private static void showPicker(Context context, @Nullable SheetBottomDialog.SlideDialog mainDialog,
                                    SheetBottomDialog.SlideDialog pickerDialog) {
-        mainDialog.dismiss();
-        pickerDialog.setOnCancelListener(d -> VOTBottomSheet.show(context));
+        if (mainDialog != null) {
+            mainDialog.dismiss();
+            pickerDialog.setOnCancelListener(d -> VOTBottomSheet.show(context));
+        }
         PipDismissHelper.dismissOnPip(pickerDialog);
         pickerDialog.show();
     }
@@ -234,8 +345,7 @@ public final class VOTBottomSheet {
                 }
                 Settings.VOT_TRANSLATION_SERVICE.save(value);
                 VoiceOverTranslationPatch.reloadTranscript();
-                VOTBottomSheet.show(context);
-                pickerDialog.dismiss();
+                pickerDialog.cancel();
             });
 
             pickerRoot.addView(row);
@@ -244,7 +354,15 @@ public final class VOTBottomSheet {
         showPicker(context, mainDialog, pickerDialog);
     }
 
-    private static void showEnginePicker(Context context, SheetBottomDialog.SlideDialog mainDialog) {
+    /**
+     * Shows only the voices, for the settings screen.
+     */
+    public static void showVoicePicker(Context context) {
+        VoiceOverTranslationPatch.ensureTts();
+        showEnginePicker(context, null);
+    }
+
+    private static void showEnginePicker(Context context, @Nullable SheetBottomDialog.SlideDialog mainDialog) {
         String lang = VoiceCatalog.getIso639(VoiceOverTranslationPatch.resolveTargetLang());
         LinearLayout pickerRoot = SheetBottomDialog.createMainLayout(context, str("morphe_vot_tts_voice_type"));
         SheetBottomDialog.SlideDialog pickerDialog =
@@ -295,6 +413,14 @@ public final class VOTBottomSheet {
         // With no cached/online voices, System TTS remains a usable option.
         if (selectedValue == null) selectedValue = TTS_ENGINE_SYSTEM;
 
+        for (YandexVoice voice : YandexVoice.values()) {
+            if (YandexVoiceOver.isAvailable(voice, lang)) addYandexVoiceRow(context, listLayout, voice, pickerDialog);
+        }
+        if (YandexVoiceOver.isSelected()) {
+            // The text-to-speech voice is only the fallback.
+            selectedValue = "";
+        }
+
         addVoiceRow(context, listLayout, TTS_ENGINE_SYSTEM, str("morphe_vot_tts_system"),
                 selectedValue, pickerDialog);
         // A single voice of a gender needs no title.
@@ -322,6 +448,46 @@ public final class VOTBottomSheet {
             }
             addVoiceRow(context, listLayout, voice.id, voice.dialogDisplayName, selectedValue, pickerDialog);
         }
+    }
+
+    private static void addYandexVoiceRow(Context context, LinearLayout listLayout, YandexVoice voice,
+                                          SheetBottomDialog.SlideDialog pickerDialog) {
+        LinearLayout row = createCheckedListItem(context, ThemeUtils.getDialogTextColor());
+        setItemChecked(row, YandexVoiceOver.resolveVoice() == voice);
+        TextView itemText = row.findViewById(ID_MORPHE_ITEM_TEXT);
+        itemText.setText(getYandexVoiceName(voice));
+        if (voice == YandexVoice.LIVE) {
+            addItemSummary(row).setText(str("morphe_vot_yandex_voice_live_summary"));
+        }
+        // After the checkmark and its placeholder.
+        row.addView(createYandexIcon(context), 2);
+
+        row.setOnClickListener(v -> {
+            if (Settings.VOT_YANDEX_VOICE.get() != YandexVoice.OFF) {
+                selectYandexVoice(context, voice, pickerDialog);
+                return;
+            }
+            new CustomDialog.Builder(context)
+                    .setTitle(str("morphe_vot_yandex_intro_title"))
+                    .setMessage(str("morphe_vot_yandex_intro_message"))
+                    .setOkButton(() -> selectYandexVoice(context, voice, pickerDialog))
+                    .setCancelButton()
+                    .show();
+        });
+        listLayout.addView(row);
+    }
+
+    private static void selectYandexVoice(Context context, YandexVoice voice,
+                                          SheetBottomDialog.SlideDialog pickerDialog) {
+        if (voice == YandexVoice.LIVE && !YandexAccount.isSignedIn()) {
+            YandexSignIn.show(context, signedIn -> {
+                if (signedIn) selectYandexVoice(context, voice, pickerDialog);
+            });
+            return;
+        }
+        Settings.VOT_YANDEX_VOICE.save(voice);
+        VoiceOverTranslationPatch.reloadTranscript();
+        pickerDialog.cancel();
     }
 
     private static void addVoiceRow(Context context, LinearLayout listLayout, String value, String label,
@@ -356,10 +522,13 @@ public final class VOTBottomSheet {
                 Settings.VOT_USE_NATIVE_TTS.save(false);
                 Settings.VOT_TTS_VOICE_TYPE.save(value);
             }
+            if (Settings.VOT_YANDEX_VOICE.get() != YandexVoice.OFF) {
+                Settings.VOT_YANDEX_VOICE.save(YandexVoice.OFF);
+                VoiceOverTranslationPatch.reloadTranscript();
+            }
             VoiceOverTranslationPatch.resetPlaybackState();
             VoiceOverTranslationPatch.interruptSpeech();
-            VOTBottomSheet.show(context);
-            pickerDialog.dismiss();
+            pickerDialog.cancel();
         });
 
         listLayout.addView(row);
@@ -385,8 +554,7 @@ public final class VOTBottomSheet {
         listView.setOnItemClickListener((parent, view, position, id) -> {
             Settings.VOT_CAPTION_LANGUAGE.save(langValues[position]);
             VoiceOverTranslationPatch.reloadTranscript();
-            VOTBottomSheet.show(context);
-            pickerDialog.dismiss();
+            pickerDialog.cancel();
         });
 
         pickerRoot.addView(listView);

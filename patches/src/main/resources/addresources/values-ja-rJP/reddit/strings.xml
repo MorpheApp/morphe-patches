@@ -84,6 +84,19 @@ Second \"item\" text"</string>
   <string name="morphe_feed_cards_stack_dim_amount_summary">スタック内のカードがどの程度背景に溶け込むか。0でオフになります</string>
   <string name="morphe_feed_cards_stack_blur_amount_title">スタックのぼかし</string>
   <string name="morphe_feed_cards_stack_blur_amount_summary">スタック内のカードをどの程度ぼかすかを設定します。0にするとオフになります</string>
+  <!-- layout.postcardstyle.postCardStylePatch -->
+  <string name="morphe_post_card_style_preview">ポストカードのプレビュー</string>
+  <string name="morphe_post_card_style_title">ポストカードスタイル</string>
+  <string name="morphe_post_card_style_summary">写真、ギャラリー、または動画付きの投稿がフィードでどのように表示されるか</string>
+  <string name="morphe_post_card_style_entry_reddit">Redditのデフォルト</string>
+  <string name="morphe_post_card_style_entry_fade">ソフトフェード</string>
+  <string name="morphe_post_card_style_entry_match">カラーマッチ</string>
+  <string name="morphe_post_card_style_entry_full">フルピクチャ</string>
+  <string name="morphe_post_card_buttons_title">カードボタン</string>
+  <string name="morphe_post_card_buttons_summary">画像の上にフローティング表示されるボタン用のガラス効果。Android 14以降では、背後にあるものがフロスト加工およびカラーブラーで表示されます</string>
+  <string name="morphe_post_card_buttons_entry_frosted">フロスト</string>
+  <string name="morphe_post_card_buttons_entry_clear">解除</string>
+  <string name="morphe_post_card_buttons_entry_color">カラー</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">高品質なアバター</string>
   <string name="morphe_high_quality_avatars_summary">ユーザーのアバターをフル解像度で表示します</string>
@@ -97,6 +110,18 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_title">スタート画面</string>
   <string name="morphe_change_start_page_entry_default">ホーム (デフォルト)</string>
   <string name="morphe_change_start_page_custom_feed">カスタムフィード…</string>
+  <!-- layout.blockedcomments.showBlockedCommentsPatch -->
+  <string name="morphe_show_blocked_comments_title">あなたをブロックしたユーザーのコメントを表示する</string>
+  <string name="morphe_show_blocked_comments_summary">削除されたように見えるコメントは、ログインせずにreddit.comで検索されます。あなたをブロックしたユーザーに返信することは引き続きできません</string>
+  <string name="morphe_show_blocked_comments_on_tap_title">タップしたときのみ非表示のコメントを読み込む</string>
+  <string name="morphe_show_blocked_comments_on_tap_summary">投稿の読み込みが速くなります。非表示のコメントである可能性がある各コメントの場所にボタンが表示されます</string>
+  <string name="morphe_show_blocked_comments_label">u/%s - あなたをブロックしました</string>
+  <string name="morphe_show_blocked_comments_button">非表示のコメントを表示する</string>
+  <string name="morphe_show_blocked_comments_loading">非表示のコメントを読み込み中</string>
+  <string name="morphe_show_blocked_comments_dialog_title">非表示のコメント</string>
+  <string name="morphe_show_blocked_comments_refresh">投稿を更新して、元の場所で確認してください</string>
+  <string name="morphe_show_blocked_comments_not_found">ログインしていても見つかりませんでした。コメントが削除されたか、一致しませんでした</string>
+  <string name="morphe_show_blocked_comments_failed">コメントを読み込めませんでした。後でもう一度お試しください</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">スクロール中もバーを表示し続ける</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">スクロール中もボトムナビゲーションバーを表示したままにします</string>
@@ -167,6 +192,9 @@ Second \"item\" text"</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">フィードのスクロール位置を維持</string>
   <string name="morphe_keep_feed_position_summary">投稿、画像、または動画を閉じた後、開いた投稿を上部に移動する代わりに、フィードを同じ位置に維持します</string>
+  <!-- layout.feedscroll.feedFollowSwipePatch -->
+  <string name="morphe_feed_follows_swipe_title">フィードがスワイプした投稿に従う</string>
+  <string name="morphe_feed_follows_swipe_summary">投稿間でスワイプした後、フィードが最初に開いた投稿ではなく、最後に表示した投稿に留まる</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">フレアフィルタ</string>
   <string name="morphe_flair_filters_ai_hint">subreddit内の特定のトピックタグが付いた投稿をブロックまたはミュートします</string>
@@ -435,6 +463,11 @@ Second \"item\" text"</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">非公開プロフィールの検索</string>
   <string name="morphe_search_hidden_profiles_summary">投稿やコメントを非表示にしているプロフィールの投稿を、プロフィール検索で見つけられるようにします</string>
+  <!-- layout.profile.hidden.showHiddenProfileActivityPatch -->
+  <string name="morphe_show_hidden_profile_activity_title">非表示のプロフィールアクティビティを表示</string>
+  <string name="morphe_show_hidden_profile_activity_summary">Reddit検索を使用して、非表示設定にしているプロフィールの投稿やコメントを表示します。一部が表示されない場合があります</string>
+  <string name="morphe_show_hidden_profile_notice_title">非表示プロフィールの通知を表示</string>
+  <string name="morphe_show_hidden_profile_notice_summary">非表示プロフィールの投稿やコメントの上に、Redditの通知を保持します</string>
   <!-- layout.relatedposts.hideRelatedPostsSectionPatch -->
   <string name="morphe_hide_related_posts_section_title">「関連記事」セクションを非表示</string>
   <string name="morphe_hide_related_posts_section_summary">投稿のコメント下にある「関連記事」セクションを非表示にします</string>
@@ -456,6 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">保存</string>
   <string name="morphe_quick_button_entry_follow">投稿をフォロー</string>
   <string name="morphe_quick_button_entry_hide">非表示</string>
+  <string name="morphe_quick_buttons_action_failed">このアクションを実行できませんでした。共有ボタンをお試しください。</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">スクリーンショットポップアップを無効化</string>
   <string name="morphe_disable_screenshot_popup_summary">スクリーンショットを撮影したときに表示されるポップアップを無効にします</string>
@@ -807,10 +841,19 @@ Second \"item\" text"</string>
   <string name="morphe_redgifs_hd_summary">RedGIFs 動画を HD 画質で再生します。HD 動画はデータサイズが大きいため、読み込みのために再生が一時停止してしまう場合があります</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_screen_sidebar_title">サイドバー</string>
+  <string name="morphe_navigation_sidebar_screen_summary">Morphe の設定、カスタムフィードと非表示の棚</string>
   <string name="morphe_screen_filters_title">フィルタ</string>
   <string name="morphe_about_summary">バージョンと公式リンク</string>
   <string name="morphe_ads_and_filters_screen_title">広告とフィルター</string>
-  <string name="morphe_ads_screen_summary">広告、コンテンツフィルター、閲覧済み投稿、キーワードフィルター</string>
+  <string name="morphe_ads_screen_summary">広告、コンテンツフィルター、閲覧済みの投稿、センシティブなコンテンツ</string>
+  <string name="morphe_ads_section_mature_title">センシティブなコンテンツ</string>
+  <string name="morphe_appearance_screen_title">外観</string>
+  <string name="morphe_appearance_section_fonts_title">フォントとテキスト</string>
+  <string name="morphe_appearance_section_icons_title">アイコンとアバター</string>
+  <string name="morphe_appearance_section_post_cards_title">フィードと投稿カード</string>
+  <string name="morphe_appearance_post_cards_screen_summary">カードのスタイル、角丸のカード、メディアのサイズ、タブレットのグリッド</string>
+  <string name="morphe_appearance_section_theme_title">テーマ</string>
+  <string name="morphe_appearance_theme_screen_summary">テーマ、プレビュー、色</string>
   <string name="morphe_app_downgrade_dialog_message">"この Reddit のインストールは、&lt;b&gt;%1$s&lt;/b&gt; から &lt;b&gt;%2$s&lt;/b&gt; にダウングレードされました
 &lt;br/&gt;&lt;br/&gt;
 新しいバージョンのアプリデータは古いバージョンでは動作せず、アプリが正しく動作しない可能性があります。
@@ -824,24 +867,21 @@ Second \"item\" text"</string>
   <string name="morphe_comments_section_display_title">表示</string>
   <string name="morphe_comments_section_replying_title">返信</string>
   <string name="morphe_feed_screen_title">フィード</string>
-  <string name="morphe_feed_screen_summary">ホームタブ、更新、レイアウト、投稿カード、シェルフ、検索</string>
-  <string name="morphe_feed_section_layout_title">レイアウト</string>
-  <string name="morphe_feed_section_post_card_title">投稿カード</string>
+  <string name="morphe_feed_screen_summary">ホームタブ、更新、スクロール、棚、検索</string>
   <string name="morphe_feed_section_refresh_title">更新とスクロール</string>
   <string name="morphe_feed_section_search_title">検索</string>
   <string name="morphe_feed_section_shelves_title">シェルフとハイライト</string>
   <string name="morphe_feed_section_tabs_title">ホームタブ</string>
-  <string name="morphe_general_screen_summary">テーマ、フォント、アプリアイコン、画面、ポップアップ</string>
-  <string name="morphe_general_title">一般</string>
+  <string name="morphe_general_screen_summary">テーマ、投稿カード、フォント、アプリアイコン、画面、ポップアップ</string>
   <string name="morphe_general_section_screen_title">画面</string>
   <string name="morphe_general_section_popups_banners_title">ポップアップとバナー</string>
-  <string name="morphe_general_section_theme_fonts_title">テーマとフォント</string>
   <string name="morphe_google_signin_not_available_toast">Google ログインが利用できません。メールアドレスでログインしてください</string>
   <string name="morphe_layout_media_viewer_title">メディアビューア</string>
   <string name="morphe_media_screen_title">メディア</string>
   <string name="morphe_media_screen_summary">メディアビューア、ビデオ、ダウンロード</string>
   <string name="morphe_media_section_downloads_title">ダウンロード一覧</string>
   <string name="morphe_media_section_video_title">動画</string>
+  <string name="morphe_media_video_screen_summary">再生速度、画質、ピクチャーインピクチャー、字幕</string>
   <string name="morphe_misc_screen_summary">設定、受信トレイ、チャット、リンク、共有、プライバシーおよびデバッグ</string>
   <string name="morphe_misc_section_inbox_chat_title">受信トレイとチャット</string>
   <string name="morphe_misc_section_links_title">リンク</string>
@@ -854,10 +894,13 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_style_screen_title">バースタイル</string>
   <string name="morphe_navigation_section_top_bar_title">トップバー</string>
   <string name="morphe_posts_screen_title">投稿</string>
-  <string name="morphe_posts_screen_summary">ボタン、ジェスチャー、コントロールおよび閲覧</string>
+  <string name="morphe_posts_screen_summary">ボタン、投稿の詳細、ジェスチャー、閲覧</string>
   <string name="morphe_posts_section_buttons_title">ボタン</string>
+  <string name="morphe_posts_buttons_screen_summary">投稿のボタンを非表示、置換、移動</string>
+  <string name="morphe_posts_section_details_title">投稿の詳細</string>
+  <string name="morphe_posts_details_screen_summary">ユーザー名、アバター、フレア、閲覧数、投稿テキスト</string>
   <string name="morphe_posts_section_gestures_title">ジェスチャーとコントロール</string>
-  <string name="morphe_posts_section_reading_title">閲覧</string>
+  <string name="morphe_posts_section_reading_title">開く・閲覧</string>
   <string name="reddit_privacy_policy">Redditプライバシーポリシー</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
   <string name="morphe_share_post_content_title">投稿内容を共有</string>

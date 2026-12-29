@@ -334,7 +334,7 @@ final class DeArrowVoteDialog {
             addVoteDetails(details, title.submitted(), title.score(), title.locked());
         }
 
-        return VoteRow.create(context, null, title.shownTitle(), details, title.submitted(),
+        return VoteRow.create(context, null, title.shownTitle(), details, title.submitted(), false, false,
                 downvote -> vote(context, dialog, videoId, downvote, () -> DeArrowVoteRequest.voteTitle(
                         videoId, title.title(), title.original(), downvote, videoLength)));
     }
@@ -366,7 +366,7 @@ final class DeArrowVoteDialog {
         List<String> details = new ArrayList<>(2);
         addVoteDetails(details, thumbnail.submitted(), thumbnail.score(), thumbnail.locked());
 
-        return VoteRow.create(context, imageView, text, details, thumbnail.submitted(),
+        return VoteRow.create(context, imageView, text, details, thumbnail.submitted(), false, false,
                 downvote -> vote(context, dialog, videoId, downvote, () -> DeArrowVoteRequest.voteThumbnail(
                         videoId, thumbnail.original(), thumbnail.timestamp(), downvote, videoLength)));
     }
@@ -626,7 +626,7 @@ final class DeArrowVoteDialog {
         // Before Android 14 the request blocks until the copy is finished.
         Utils.runOnBackgroundThread(() -> {
             try {
-                PixelCopy.request(surfaceView, bitmap, result -> {
+                VideoSurfaces.requestCopy(surfaceView.getHolder().getSurface(), bitmap, result -> {
                     if (result == PixelCopy.SUCCESS) {
                         onCaptured.accept(bitmap);
                     } else {

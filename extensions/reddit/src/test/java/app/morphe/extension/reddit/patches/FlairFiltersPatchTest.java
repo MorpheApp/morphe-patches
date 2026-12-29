@@ -78,7 +78,7 @@ public class FlairFiltersPatchTest {
         FlairFiltersPatch.setLinkFlair(new FakeLink("flair2", "Gaming", null, null, "Discussion"));
         FlairFiltersPatch.setFlairs(otherCommunity, List.of(flair("r/movies", "Discussion")));
 
-        assertEquals(List.of(otherCommunity, noFlair), FlairFiltersPatch.filterFeedElements(
+        assertEquals(List.of(otherCommunity, noFlair), FlairFiltersPatch.filterFeedElements(null,
                 List.of(elementFlair, linkFlair, otherCommunity, noFlair)));
     }
 
@@ -94,7 +94,7 @@ public class FlairFiltersPatchTest {
     public void feedIsNotChangedWithoutFilters() {
         List<?> feed = List.of(new FakeLink("flair7", "gaming", null, null, "Discussion"));
         assertSame(feed, FlairFiltersPatch.filterLinks(feed));
-        assertSame(feed, FlairFiltersPatch.filterFeedElements(feed));
+        assertSame(feed, FlairFiltersPatch.filterFeedElements(null, feed));
     }
 
     @Test

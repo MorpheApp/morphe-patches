@@ -88,6 +88,16 @@ internal object ExoPlayerImplFingerprint : Fingerprint(
     strings = listOf("ExoPlayerImpl", "seekTo ignored because an ad is playing")
 )
 
+/**
+ * Closes the playback of a SABR stream, which also empties the audio it has buffered.
+ */
+internal object CloseSabrPlaybackFingerprint : Fingerprint(
+    superclass = "Lcom/google/android/libraries/youtube/media/interfaces/PlaybackControllerCallbacks;",
+    name = "close",
+    returnType = "V",
+    parameters = listOf()
+)
+
 internal object LoadVideoFingerprint : Fingerprint(
     classFingerprint = StopVideoFingerprint,
     returnType = "V",

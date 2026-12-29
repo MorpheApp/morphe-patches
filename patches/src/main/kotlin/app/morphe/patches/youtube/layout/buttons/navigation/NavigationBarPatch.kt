@@ -54,6 +54,8 @@ import app.morphe.patches.shared.misc.settings.preference.settingsButtonPreferen
 import app.morphe.patches.youtube.layout.hide.general.MoreCommentsIconFingerprint
 import app.morphe.patches.youtube.layout.hide.shorts.ShortsPlayerViewCreatedFingerprint
 import app.morphe.patches.youtube.misc.auth.authHookPatch
+import app.morphe.patches.youtube.misc.commandrouter.CommandRouterExecuteCommandFingerprint
+import app.morphe.patches.youtube.misc.commandrouter.EXTENSION_COMMAND_ROUTER_INTERFACE
 import app.morphe.patches.youtube.misc.commandrouter.commandRouterHookPatch
 import app.morphe.patches.youtube.misc.contexthook.Endpoint
 import app.morphe.patches.youtube.misc.contexthook.addOSNameHook
@@ -1113,6 +1115,19 @@ val navigationBarPatch = patch(
                 )
             }
         }
+
+        // The create buttons of the Android Automotive layout, which is used to swap the buttons.
+        CommandRouterExecuteCommandFingerprint.method.addInstructions(
+            0,
+            """
+                invoke-static { p0, p1, p2 }, $EXTENSION_CLASS->onCommand(${EXTENSION_COMMAND_ROUTER_INTERFACE}Lcom/google/protobuf/MessageLite;Ljava/util/Map;)Z
+                move-result t0
+                if-eqz t0, :run_command
+                return-void
+                :run_command
+                nop
+            """
+        )
 
         hookToolBar("$EXTENSION_CLASS->hideChatButton")
         hookElement("$EXTENSION_CLASS->hideShortsChatButton")

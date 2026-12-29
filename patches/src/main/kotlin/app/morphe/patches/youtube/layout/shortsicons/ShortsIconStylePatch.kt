@@ -11,6 +11,10 @@ package app.morphe.patches.youtube.layout.shortsicons
 import app.morphe.patcher.patch.filePathOption
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
+import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
+import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
+import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.shared.misc.settings.preference.seekBarPreference
 import app.morphe.patches.youtube.layout.player.icons.AppIconWrapper
 import app.morphe.patches.youtube.layout.player.icons.CustomIcons
 import app.morphe.patches.youtube.layout.player.icons.copyIconStyles
@@ -90,10 +94,51 @@ val shortsIconStylePatch = patch(
 
         PreferenceScreen.SHORTS.addPreferences(
             iconStylePreference("morphe_shorts_icon_style", hasCustomIcons = custom != null),
-            NonInteractivePreference(
-                key = "morphe_shorts_like_photo",
-                tag = "app.morphe.extension.youtube.settings.preference.ShortsLikePhotoPreference",
-                selectable = true
+            PreferenceScreenPreference(
+                key = "morphe_shorts_like_photo_screen",
+                titleKey = "morphe_shorts_like_photo_title",
+                summaryKey = "morphe_shorts_like_photo_summary",
+                sorting = Sorting.UNSORTED,
+                preferences = setOf(
+                    NonInteractivePreference(
+                        key = "morphe_shorts_like_photo_preview",
+                        titleKey = null,
+                        summaryKey = null,
+                        tag = "app.morphe.extension.youtube.settings.preference.ShortsLikePhotoPreviewPreference"
+                    ),
+                    NonInteractivePreference(
+                        key = "morphe_shorts_like_photo_file",
+                        titleKey = "morphe_shorts_like_photo_studio_pick",
+                        summaryKey = null,
+                        tag = "app.morphe.extension.youtube.settings.preference.ShortsLikePhotoPreference",
+                        selectable = true
+                    ),
+                    SwitchPreference(
+                        key = "morphe_shorts_like_photo_enabled",
+                        titleKey = "morphe_shorts_like_photo_studio_enabled_title",
+                        summaryKey = "morphe_shorts_like_photo_studio_enabled_summary"
+                    ),
+                    SwitchPreference(
+                        key = "morphe_shorts_like_photo_big_heart",
+                        titleKey = "morphe_shorts_like_photo_studio_big_heart_title",
+                        summaryKey = "morphe_shorts_like_photo_studio_big_heart_summary"
+                    ),
+                    seekBarPreference(
+                        key = "morphe_shorts_like_photo_size",
+                        titleKey = "morphe_shorts_like_photo_studio_size_title",
+                        summaryKey = "morphe_shorts_like_photo_studio_size_summary"
+                    ),
+                    SwitchPreference(
+                        key = "morphe_shorts_like_photo_heart_shape",
+                        titleKey = "morphe_shorts_like_photo_studio_heart_fill",
+                        summaryKey = "morphe_shorts_like_photo_heart_shape_summary"
+                    ),
+                    SwitchPreference(
+                        key = "morphe_shorts_like_photo_rim",
+                        titleKey = "morphe_shorts_like_photo_studio_rim_title",
+                        summaryKey = "morphe_shorts_like_photo_studio_rim_summary"
+                    )
+                )
             )
         )
 

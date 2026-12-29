@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.WeakHashMap;
 
+import app.morphe.extension.music.patches.lyrics.derive.LyricsTuningConfig;
 import app.morphe.extension.music.patches.lyrics.model.LyricsRetiming;
 import app.morphe.extension.music.patches.lyrics.ui.SpringEasing.LyricsScrollStagger;
 import app.morphe.extension.music.patches.lyrics.ui.SpringEasing.LyricsSpring;
@@ -47,15 +48,25 @@ final class LyricsScrollEngine {
         int computeReflowScrollTarget(@Nullable View targetRow);
     }
 
-    private static final int FORCED_SCROLL_MS = 500;
+    private static int FORCED_SCROLL_MS = 500;
     /** A scroll further than this many screens jumps instead of cascading every row. */
-    private static final float FAR_JUMP_VIEWPORTS = 2.0f;
-    private static final int PLAIN_SCROLL_MIN_MS = 250;
-    private static final int PLAIN_SCROLL_MAX_MS = 400;
+    private static float FAR_JUMP_VIEWPORTS = 2.0f;
+    private static int PLAIN_SCROLL_MIN_MS = 250;
+    private static int PLAIN_SCROLL_MAX_MS = 400;
 
-    private static final long SUPPRESS_TAIL_MS = 250L;
-    private static final long DEFAULT_FLIP_DURATION_MS = 400L;
+    private static long SUPPRESS_TAIL_MS = 250L;
+    private static long DEFAULT_FLIP_DURATION_MS = 400L;
     private static final float MIN_FLIP_DISTANCE_PX = 0.5f;
+
+    static void onTuningChanged() {
+        LyricsTuningConfig.Scroll s = LyricsTuningConfig.get().scroll();
+        FORCED_SCROLL_MS = (int) s.forcedScrollMs();
+        FAR_JUMP_VIEWPORTS = s.farJumpViewports();
+        PLAIN_SCROLL_MIN_MS = (int) s.plainScrollMinMs();
+        PLAIN_SCROLL_MAX_MS = (int) s.plainScrollMaxMs();
+        SUPPRESS_TAIL_MS = s.suppressTailMs();
+        DEFAULT_FLIP_DURATION_MS = s.flipDurationMs();
+    }
 
     private record FlipLayer(float offset, float startMs, float waitMs, float remainingMs,
                              float skipMs, LyricsSpring spring) {

@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Perkelti aukštyn</string>
   <string name="morphe_settings_move_down">Perkelti žemyn</string>
   <string name="morphe_settings_color_invalid">Neteisinga spalva</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">Tai nėra skaičiaus: %s</string>
   <string name="morphe_settings_restart_title">Reikia iš naujo paleisti</string>
   <string name="morphe_settings_restart_dialog_message">Kad pokytis įsigaliotų, paleiskite programą iš naujo</string>
   <string name="morphe_settings_restart">Paleisti iš naujo</string>
@@ -249,11 +251,11 @@ Pirmiausia neištrinkite senojo MicroG, kad jūsų paskyros būtų perkeltos į 
 
 Atnaujinkite MicroG iki naujausios v%2$s versijos"</string>
   <string name="microg_dialog_ignore_text">Ignoruoti</string>
-  <string name="microg_dialog_conflict_message">"Įdiegtos MicroG versijos „Morphe“ nerekomenduoja:
+  <string name="microg_dialog_conflict_message">"Įdiegtą MicroG nerekomenduoja „Morphe“:
 
 %s
 
-Bakstelėkite, kad pašalintumėte ją, tada vėl atidarykite šią programėlę ir įdiegkite MicroG RE"</string>
+Bakstelėkite, kad pašalintumėte jį, tada vėl atidarykite šią programėlę ir įdiegkite „Morphe MicroG“"</string>
   <string name="microg_dialog_uninstall_text">Išdiegti</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"„MicroG“ neturi leidimo veikti fone.

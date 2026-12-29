@@ -17,6 +17,7 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
+import app.morphe.patches.music.layout.miniplayer.WATCH_WHILE_LAYOUT_CLASS
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -107,6 +108,43 @@ internal object OverlayQueueShuffleButtonFingerprint : Fingerprint(
         resourceLiteral(ResourceType.ID, "overlay_queue_shuffle_button_view"),
         methodCall(opcode = Opcode.INVOKE_VIRTUAL, name = "findViewById"),
         opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately())
+    )
+)
+
+/**
+ * Binds the views of the player page, the collapse button among them.
+ */
+internal object WatchWhileLayoutBindViewsFingerprint : Fingerprint(
+    definingClass = WATCH_WHILE_LAYOUT_CLASS,
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IPUT_OBJECT, type = "Landroid/widget/ImageView;")
+    )
+)
+
+/**
+ * Binds the collapse button of the controls that are shown over a video.
+ */
+internal object OverlayCollapseButtonFingerprint : Fingerprint(
+    filters = listOf(
+        resourceLiteral(ResourceType.ID, "player_collapse_button"),
+        methodCall(opcode = Opcode.INVOKE_VIRTUAL, name = "findViewById"),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately())
+    )
+)
+
+/**
+ * Adds the arrow to the end of the song title, or removes it if the title opens nothing.
+ */
+internal object PlayerTitleArrowFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        methodCall(
+            definingClass = "Lcom/google/android/libraries/youtube/common/ui/YouTubeTextView;",
+            name = "getCompoundDrawablesRelative"
+        )
     )
 )
 

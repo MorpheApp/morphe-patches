@@ -26,6 +26,7 @@ import app.morphe.extension.reddit.patches.KeepMediaViewerInSubredditPatch;
 import app.morphe.extension.reddit.patches.MediaViewerBlackBackgroundPatch;
 import app.morphe.extension.reddit.patches.MediaViewerFadePatch;
 import app.morphe.extension.reddit.patches.RedgifsAudioPatch;
+import app.morphe.extension.reddit.patches.SwipeUpForCommentsPatch;
 import app.morphe.extension.reddit.patches.VideoPipPatch;
 import app.morphe.extension.reddit.patches.VideoPlaybackSpeedPatch;
 import app.morphe.extension.reddit.patches.VideoPlaybackSpeedPatch.PlaybackSpeedControls;
@@ -49,6 +50,7 @@ public class MediaPreferenceCategory extends ConditionalPreferenceCategory {
                 HideMediaViewerComponentsPatch.isPatchIncluded() ||
                 MediaViewerBlackBackgroundPatch.isPatchIncluded() ||
                 KeepMediaViewerInSubredditPatch.isPatchIncluded() ||
+                SwipeUpForCommentsPatch.isPatchIncluded() ||
                 VideoPlaybackSpeedPatch.isPatchIncluded() ||
                 DefaultVideoQualityPatch.isPatchIncluded() ||
                 RedgifsAudioPatch.isPatchIncluded() ||
@@ -63,7 +65,8 @@ public class MediaPreferenceCategory extends ConditionalPreferenceCategory {
     public void addPreferences(Context context) {
         addSection(context, "morphe_layout_media_viewer_title",
                 group -> addMediaViewerPreferences(context, group));
-        addSection(context, "morphe_media_section_video_title",
+        addSubPage(context, "morphe_media_video_screen",
+                "morphe_media_section_video_title", "morphe_media_video_screen_summary",
                 group -> addVideoPreferences(context, group));
         addSection(context, "morphe_media_section_downloads_title",
                 group -> addDownloadsPreferences(context, group));
@@ -95,6 +98,10 @@ public class MediaPreferenceCategory extends ConditionalPreferenceCategory {
 
         if (KeepMediaViewerInSubredditPatch.isPatchIncluded()) {
             addSwitches(group, Settings.KEEP_MEDIA_VIEWER_IN_SUBREDDIT);
+        }
+
+        if (SwipeUpForCommentsPatch.isPatchIncluded()) {
+            addSwitches(group, Settings.SWIPE_UP_FOR_COMMENTS);
         }
     }
 

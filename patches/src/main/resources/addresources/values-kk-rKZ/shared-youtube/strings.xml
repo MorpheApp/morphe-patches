@@ -389,11 +389,13 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_app_version_title">Қосымша нұсқасын жалғандау</string>
   <string name="morphe_spoof_app_version_ai_hint">Қосымшаның ескірген түрін және интерфейсін қайтару</string>
   <string name="morphe_spoof_app_version_summary">Ескі UI мүмкіндіктерін қалпына келтіру үшін серверді сіздің қосымшаның ескі нұсқасын қолданып жатқаныңызға сендіреді</string>
-  <string name="morphe_spoof_app_version_user_dialog_message">"Қосымша нұсқасы ескі нұсқаға имитацияланады.
+  <string name="morphe_spoof_app_version_user_dialog_message">"Қолданба нұсқасы ескі нұсқа ретінде көрсетіледі.
 
-Бұл қосымшаның сыртқы түрін және мүмкіндіктерін өзгертеді, бірақ белгісіз жанама әсерлер болуы мүмкін.
+Бұл қолданбаның сыртқы түрі мен функцияларын өзгертеді, бірақ қателер мен басқа да ақаулар туындауы мүмкін.
 
-Кейінірек өшірілген жағдайда, интерфейс қателерін болдырмау үшін қосымша деректерін тазалау ұсынылады"</string>
+Бұл функцияны пайдаланудың orнына Morphe Manager-дің сарапшы режимін пайдаланып, осы қолданбаның ескі, қолдау көрсетілетін нұсқасын патчтау ұсынылады.
+
+Кейінірек өшірілсе, UI қателерінің алдын алу үшін қолданба деректерін тазалау ұсынылады"</string>
   <string name="morphe_spoof_app_version_target_title">Имитацияланатын қосымша нұсқасы</string>
   <!-- misc.framerate.baseAppRefreshRatePatch -->
   <string name="morphe_app_refresh_rate_title">Қосымшаның жаңарту жиілігі</string>

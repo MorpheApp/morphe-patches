@@ -40,8 +40,7 @@ public final class ManualSongReplacementPatch {
     public interface Row {
         Object patch_playlistPayload();
 
-        default boolean patch_setPlaylistPayload(byte[] bytes) {
-            return false;
+        default void patch_setPlaylistPayload(byte[] bytes) {
         }
     }
 
@@ -118,15 +117,13 @@ public final class ManualSongReplacementPatch {
 
     /**
      * A tap in the queue starts a session only for exactly one item of the queue.
-     *
-     * @return If a session started.
      */
-    static boolean beginQueueTap(String playlist, String occurrence, String video) {
-        if (!enabled() || occurrence.isEmpty() || !PlaylistTagsProto.isPlaylistId(playlist)) return false;
+    static void beginQueueTap(String playlist, String occurrence, String video) {
+        if (!enabled() || occurrence.isEmpty() || !PlaylistTagsProto.isPlaylistId(playlist)) return;
         QueueAccess queue = capturedQueue();
-        if (queue == null || !queue.patch_atvLocal()) return false;
+        if (queue == null || !queue.patch_atvLocal()) return;
         Object[] rows = queue.patch_atvItems();
-        if (rows == null) return false;
+        if (rows == null) return;
 
         Entry tapped = new Entry(playlist, occurrence, video);
         int matches = 0;
@@ -135,9 +132,7 @@ public final class ManualSongReplacementPatch {
             if (payload != null && tapped.equals(QueueOrigin.entry(payload))
                     && video.equals(queue.patch_atvVideoId(row))) matches++;
         }
-        if (matches != 1) return false;
-        begin(playlist, occurrence, video);
-        return true;
+        if (matches == 1) begin(playlist, occurrence, video);
     }
 
     private static boolean active(@Nullable Session selected) {
@@ -256,7 +251,7 @@ public final class ManualSongReplacementPatch {
             if (selected.attempted.size() >= MAX_ATTEMPTED_ROWS) selected.attempted.clear();
             selected.attempted.put(row, id);
 
-            boolean replaced = ManualSongReplacement.replace(Utils.getContext(), queue, row, id,
+            boolean replaced = ManualSongReplacement.replace(queue, row, id,
                     () -> active(selected) && Objects.equals(choice,
                             enabled() ? ReplacementMappings.target(entry.video()) : null));
             Logger.printDebug(() -> "Manual song replacement: " + entry.video() + " -> " + id + " replaced: " + replaced);

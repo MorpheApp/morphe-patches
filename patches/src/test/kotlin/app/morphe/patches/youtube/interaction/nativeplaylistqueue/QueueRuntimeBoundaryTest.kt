@@ -652,6 +652,9 @@ class QueueRuntimeBoundaryTest {
                     public static int additions;
                     public static boolean next;
                     public static boolean isEnabled() { return app.morphe.extension.youtube.settings.Settings.QUEUE_TYPE.get() == AddToQueuePatch.QueueType.LOCAL; }
+                    public static boolean canNavigate(boolean next) { return false; }
+                    public static boolean onPlayerControlPressed(boolean next) { return false; }
+                    public static boolean hasPendingNotificationNext() { return false; }
                     public static void add(String video, boolean playNext) { additions++; next = playNext; }
                     public static int size() { return 0; }
                 }

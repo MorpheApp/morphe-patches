@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Omhoog verplaatsen</string>
   <string name="morphe_settings_move_down">Omlaag verplaatsen</string>
   <string name="morphe_settings_color_invalid">Ongeldige kleur</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">Geen getal: %s</string>
   <string name="morphe_settings_restart_title">Opnieuw opstarten vereist</string>
   <string name="morphe_settings_restart_dialog_message">Start de app opnieuw op om deze wijziging door te voeren</string>
   <string name="morphe_settings_restart">Opnieuw starten</string>
@@ -255,7 +257,7 @@ Update MicroG naar de nieuwste versie v%2$s"</string>
 
 %s
 
-Tik om deze te verwijderen, open dan deze app opnieuw en installeer MicroG RE"</string>
+Tik om het te verwijderen, open dan deze app opnieuw en installeer Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">Verwijderen</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG heeft geen toestemming om op de achtergrond te draaien.

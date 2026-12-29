@@ -389,11 +389,13 @@ A lejátszás javításához kapcsold be a „Videófolyamok hamisítása” opc
   <string name="morphe_spoof_app_version_title">Alkalmazásverzió hamisítása</string>
   <string name="morphe_spoof_app_version_ai_hint">Hozza vissza az alkalmazás korábbi megjelenését és elrendezését</string>
   <string name="morphe_spoof_app_version_summary">A szervert tévedésbe vezeti, hogy egy régebbi alkalmazásverziót használ, ezzel helyreállítva a korábbi felhasználói felület funkcióit.</string>
-  <string name="morphe_spoof_app_version_user_dialog_message">"Az alkalmazás verzióját régebbi verzióra hamisítjuk.
+  <string name="morphe_spoof_app_version_user_dialog_message">"Az alkalmazás verziója egy régebbi verzióra lesz álcázva.
 
-Ez megváltoztatja az alkalmazás megjelenését és funkcióit, de ismeretlen mellékhatások léphetnek fel.
+Ez megváltoztatja az alkalmazás megjelenését és funkcióit, de előfordulhatnak hibák és egyéb alkalmazáshibák.
 
-Ha később kikapcsolja, ajánlott törölni az alkalmazás adatait a felhasználói felület hibáinak megelőzése érdekében"</string>
+Ehelyett, hogy ezt a funkciót használnád, erősen ajánlott a Morphe Manager expert módját használni, és az alkalmazás egy régebbi, támogatott verzióját foltozni.
+
+Ha később kikapcsolod, ajánlott törölni az alkalmazás adatait, hogy elkerüld a felhasználói felület hibáit"</string>
   <string name="morphe_spoof_app_version_target_title">Hamisított alkalmazásverzió célja</string>
   <!-- misc.framerate.baseAppRefreshRatePatch -->
   <string name="morphe_app_refresh_rate_title">Alkalmazás frissítési gyakorisága</string>

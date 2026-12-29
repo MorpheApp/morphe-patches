@@ -212,6 +212,8 @@ Uitvoergids: %s"</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Versteek \'Jy hou dalk ook van\'-afdeling</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Steek \'Jou aflaaiings\'-rak weg</string>
   <string name="morphe_music_hide_audio_video_toggle_title">Verberg Klank/Video-wisselknoppie</string>
+  <string name="morphe_music_hide_player_arrows_title">Versteek speler-pyle</string>
+  <string name="morphe_music_hide_player_arrows_summary">Versteek die pyle van die incollapse-knoppie, die songtitel en die regstreekse lirieke. Tik daarop werk steeds</string>
   <string name="morphe_music_hide_repeat_button_title">Verberg Herhaal-knoppie</string>
   <string name="morphe_music_hide_shuffle_button_title">Verberg Skommel-knoppie</string>
   <string name="morphe_music_hide_comments_context_title">Versteek konteksboodskap</string>
@@ -219,8 +221,6 @@ Uitvoergids: %s"</string>
   <string name="morphe_music_crossfade_screen_title">Kruisverdof</string>
   <string name="morphe_music_crossfade_screen_summary">Meng snitte glad in mekaar</string>
   <string name="morphe_music_crossfade_enabled_title">Aktiveer kruisverdof</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">Om crossfade te gebruik, verander die \'Spoof video streams\' \'Default client\' na \'TV Simply\' of \'visionOS\'</string>
   <string name="morphe_music_crossfade_curve_title">Vervaagkurwe</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">Gelyke krag</string>
   <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">Subtiele vas</string>
@@ -243,9 +243,6 @@ Uitvoergids: %s"</string>
   <string name="morphe_music_crossfade_paused_toast">Die oorgangsvervaging is vir hierdie sessie gestop</string>
   <string name="morphe_music_crossfade_resumed_toast">Die oorgangsvervaging hervat</string>
   <string name="morphe_music_crossfade_video_mode_disabled_toast">Videoweergave is nie beskikbaar terwyl oorgangsvervaging geaktiveer is nie</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_visionos_toast">Crossfade werk nie met \'visionOS\' nie. Verander die \'Spoof video streams\' \'Default client\' na \'TV Simply\'</string>
-  <string name="morphe_music_crossfade_spoof_client_toast">Crossfade werk nie met hierdie spoof-stroomkliënt nie</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">Oorgangsvervaging is af terwyl jy cast</string>
   <string name="morphe_music_crossfade_about_how_title">Hoe dit werk</string>
   <string name="morphe_music_crossfade_about_how_summary">"Oorgangsvervaging laat die einde van een liedjie oorvleuel met die begin van die volgende, deur jou duur en kromme te gebruik
@@ -641,11 +638,13 @@ Om te verseker dat scrobbling tydens agtergrondweergawe gesinkroniseer word, ver
   <string name="morphe_discord_rpc_enabled_ai_hint">Wys die liedjie na যার jy luister op jou Discord-gebruikersprofielstatus</string>
   <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence wys die snit wat speel op jou Discord-profiel
 
-As die Discord-toepassing op hierdie toestel geïnstalleer is, wys dit die snit op die rekening waarmee dit aangemeld is. Teken andersins in met jou Discord-rekening
+As die Discord-app op hierdie toestel geïnstalleer is, wys dit die snit op die rekening waarin dit aangemeld is. Anders, meld aan met jou Discord-rekening
 
-As die snit nie wys nie, skakel \"Deel jou opgemerkte aktiwiteite met ander\" in die Aktiwiteitsprivaatheidsinstellings van Discord aan
+Die omslag van 'n toestellêer wys slegs as jy met jou Discord-rekening aanmeld
 
-Om dit tydens agtergrondterugspeeling te laat werk, stel die batterygebruik van YouTube Music op \"Onbeperk\""</string>
+As die snit nie wys nie, skakel \"Deel jou opgespoorde aktiwiteite met ander\" aan in die Aktiwiteitprivaatheidinstellings van Discord
+
+Om dit aan die gang te hou tydens agtergrondspeel, stel die batterygebruik van YouTube Music op \"Onbeperk\""</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">Kunstenaar</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Liedjie-titel</string>
   <string name="morphe_discord_rpc_button_label_summary">Teks van die knoppie wat die snit oopmaak</string>
@@ -761,17 +760,17 @@ Die databasis is gelisensieer onder die ODC Open Database License (ODbL). Inskry
   <string name="morphe_music_lyrics_source_all_disabled">Alle verskaffers gedeaktiveer - ingeboude lirieke en ingeslote lirieke</string>
   <string name="morphe_music_lyrics_source_reset_title">Verskaffervolgorde terugstel?</string>
   <string name="morphe_music_lyrics_source_reset_message">Herstel verskaffers na die standaardprioriteitsorde</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Woordlys benodig ook UniDict: in die Vanlyn-woordeboekverskaffer, merk \"Chinees en Kantonees karakters (UniDict)\" en laat dit eers klaar aflaai. Sonder dit gee 'n lys wat karakters lees, geen lesing terug nie.
+  <string name="morphe_music_lyrics_rime_dict_empty">"Rime-woordlys benodig ook UniDict: merk in die Aflyn-woordeboekverskaffer \"Chinese and Cantonese characters (UniDict)\" aan en laat dit eers klaar aflaai. Sonder dit lewer 'n lys wat karakters lees geen lesing nie.
 
-Merk die lyste wat Rime Woordlys moet lees, tik dan Stoor om hulle af te laai. 'n Lys wat jy bygevoeg het, word verwyder wanneer jy dit onvink.
+Merk die lyste wat Rime-woordlys moet lees, en tik dan op Stoor om hulle af te laai. 'n Lys wat jy bygevoeg het, word verwyder wanneer jy dit ontmerk.
 
-Elke lys is jou eie woord-na-lesing-tabel, 'n .dict.yaml met lyne soos:
+Elke lys is jou eie woord-na-lesing-tabel, 'n .dict.yaml-lêer met lyne soos:
 字 ham
 典 din2
-Die eerste kolom is die woord, die tweede sy lesing; ekstra kolomme en lyne sonder 'n tab word geïgnoreer."</string>
+Tabs skei die kolomme: die woord, sy lesing, en opsioneel die gewig van daardie lesing. Lyne wat met # begin, word geignoreer. Lyste wat die opskrif invoer, word ook afgelaai."</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">Geen Rime-woordlys is vir die taal hierbo aangevink nie. Tik hierdie naam om een aan te vink, of kies \'n taal wat \'n lys het</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">Voeg \'n Rime-woordlys by</string>
-  <string name="morphe_music_lyrics_rime_dict_add_hint">\'n .dict.yaml-lêer, of \'n zip wat een bevat, met lyne soos 字 ham en 典 din2. Die lys word afgelaai wanneer jy dit merk en op Stoor tik, en dit is aan jou om die lisensie na te gaan</string>
+  <string name="morphe_music_lyrics_rime_dict_add_hint">\'n .dict.yaml-lêer, of \'n zip-lêer wat een bevat, met lyne soos 字 ham en 典 din2. Tabs skei die woord, sy lesing, en opsioneel die gewig van daardie lesing. Lyste wat die opskrif invoer, word ook afgelaai. Die lys word afgehaal wanneer jy dit merk en op Stoor tik, en die lisensie daarvan is jou verantwoordelikheid om na te gaan</string>
   <string name="morphe_music_lyrics_rime_dict_field_code">Taalkode</string>
   <string name="morphe_music_lyrics_rime_dict_field_code_hint">Twee of drie letters, soos hak of wuu</string>
   <string name="morphe_music_lyrics_rime_dict_field_label_hint">Word onder die lesing vertoon, soos Hakka (Meixian)</string>
@@ -794,6 +793,7 @@ Die eerste kolom is die woord, die tweede sy lesing; ekstra kolomme en lyne sond
   <string name="morphe_music_lyrics_rime_dict_ready_toast">Woordlyste gereed (%s inskrywings)</string>
   <string name="morphe_music_lyrics_rime_dict_building">Lees woordlys: %s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">Aflaai van woordlys misluk - tik Stoor weer om te probeer</string>
+  <string name="morphe_music_lyrics_rime_dict_partial">Woordlyste gereed (%1$s inskrywings), %2$s misluk - tik weer op Stoor om opnuut te probeer</string>
   <string name="morphe_music_lyrics_clear_cache_title">Maak gestoorde lirieke skoon</string>
   <string name="morphe_music_lyrics_clear_cache_done">%s MB skoongemaak</string>
   <string name="morphe_music_lyrics_cache_loading_summary">Bereken kasgrootte…</string>
@@ -926,7 +926,7 @@ Vereiste koekies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Wys volskermknoppie</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Terwyl die lirieke handmatig geskrol word, wys \'n knoppie wat die lirieke na volskerm uitbrei</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Omslag in landskap-volle skerm</string>
-  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Wys die albumomslag langs die lirieke in landskap; skakel af om die lirieke die volle breedte te laat gebruik</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Wys die albumomslag langs die lirieke in landskapmodus; skakel af om die lirieke die volle breedte te laat gebruik. Die omslag dien as eenvoudige afspeelkontroles: swiep links of regs om snitte oor te slaan, swiep op of af om die titel en kunstenaar te wissel, tik om te speel of te pouseer, en druk lank om omslagstyle te wissel</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Volskerm lirieke</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Verlaat volskerm</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Aktiveer transliterasie</string>
@@ -948,7 +948,6 @@ Vereiste koekies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_custom_font_title">Pasgemaakte lirieke-lettertipe</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">Standaard stelsellettertipe (tik om \'n .ttf- of .otf-lettertiplê op te laai)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Aktiewe lettertipe: %s</string>
-  <string name="morphe_music_lyrics_custom_font_dialog_message">Laai \'n .ttf- of .otf-fontlêer (soos SF Pro Bold, Inter Bold, of Inter ExtraBold) vanaf jou toestelstooropslag op om dit regdeur die liriekansig te gebruik</string>
   <string name="morphe_music_lyrics_custom_font_choose">Laai lettertipe op</string>
   <string name="morphe_music_lyrics_custom_font_reset">Stel terug na standaard</string>
   <string name="morphe_music_lyrics_custom_font_applied">Pasgemaakte lirieke-lettertipe toegepas: %s</string>
@@ -1008,9 +1007,10 @@ Vereiste koekies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">Woordwolk Eiename</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">Name wat uit die plaaslike woordwolk weggelaat is. Tik om te redigeer</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">Eiename (geskei deur komma, spasie of lynbreuk)</string>
+  <string name="morphe_music_lyrics_tuning_params_title">Visuele afstemparameters</string>
+  <string name="morphe_music_lyrics_tuning_params_summary">Stel die animasie, grootte en spasiëring van die lirieke fyn af</string>
   <string name="morphe_music_lyrics_cover_style_params_title">Omslagstyl-parameters</string>
-  <string name="morphe_music_lyrics_cover_style_params_summary">Alle omslag-voelinstelparameters in een JSON. Tik om te redigeer</string>
-  <string name="morphe_music_lyrics_cover_style_params_label">Parameters JSON</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">Stel die voorkoms van elke omslagstyl fyn af</string>
   <string name="morphe_music_lyrics_share_story_loading">Bou storie…</string>
   <string name="morphe_music_lyrics_share_story_failed">Kon nie die storie bou nie</string>
   <string name="morphe_music_lyrics_share_source_line">Gegenereer vanaf %s</string>
@@ -1051,7 +1051,6 @@ Vereiste koekies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_word_sync_title">Beklemtoon gesinchroniseerde woorde of lettergrepe</string>
   <string name="morphe_music_lyrics_word_sync_summary">Gee voorkeur aan woord-vir-woord-lirieke wanneer beskikbaar. Wanneer lirieke woordtydsberekening bevat, beklemtoon elke woord of lettergreep in tyd met die musiek</string>
   <string name="morphe_music_lyrics_word_animation_mode_title">Woord-highlight-styl</string>
-  <string name="morphe_music_lyrics_word_anim_style_label">Hoogpuntstyl</string>
   <string name="morphe_music_lyrics_word_anim_smooth">Gladde oorgang en gloed</string>
   <string name="morphe_music_lyrics_word_anim_smooth_desc">Sagte gradiënt-sweep met subtiele ligging, skaal en gloed op gehoue woorde</string>
   <string name="morphe_music_lyrics_word_anim_sharp">Skerp oorgang</string>
@@ -1060,13 +1059,18 @@ Vereiste koekies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_word_anim_character_desc">Lig elke woord of eenheid gelyktydig sodra die tydstempel begin</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Hoogpunt slegs die aktiewe woord en dim vroeëre woorde weer</string>
+  <string name="morphe_music_lyrics_animation_style_title">Animasiestyl</string>
+  <string name="morphe_music_lyrics_animation_style_summary">Woorduitlig- en rolanimasie</string>
+  <string name="morphe_music_lyrics_animation_word_sync_off_hint">Skakel woord-vir-woord-lirieke aan om \'n uitligstyl te kies</string>
   <string name="morphe_music_lyrics_scroll_animation_title">Rolanimasie</string>
-  <string name="morphe_music_lyrics_scroll_animation_summary">Veer beweeg elke reël ietwat ná die een daarbo. Ontspanne is stadiger en hou onaktiewe reëls op volle grootte. Eenvoudig spaar batterykrag op stadiger toestelle</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">Eenvoudig</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Veer</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Ontspanne</string>
+  <string name="morphe_music_lyrics_scroll_animation_simple_desc">Beweeg alle lyne saam met \'n direkte rol, wat battery op stadiger toestelle spaar</string>
+  <string name="morphe_music_lyrics_scroll_animation_spring_desc">Beweeg elke lyn \'n bietjie na die een bo dit met \'n gladde veerkromme</string>
+  <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Rol stadiger met \'n sagte golfbeweging en hou onaktiewe lyne op volle grootte</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Vervaag onaktiewe reëls</string>
-  <string name="morphe_music_lyrics_blur_inactive_summary">Vervaag elke reël wat nie tans gesing word nie saggies, meer so hoe verder weg dit is (Android 12 en later). Voor Android 12 bly onaktiewe reëls skerp</string>
+  <string name="morphe_music_lyrics_blur_inactive_summary">Vervaag sag elke reël wat nie tans gesing word nie, meer so hoe verder weg (Android 12 en later). Omvang en sterkte kan verander word in Visuele afstemparameters. Voor Android 12 bly onaktiewe reëls skerp</string>
   <string name="morphe_music_lyrics_gap_dots_title">Wys instrumentele onderbreking-stippels</string>
   <string name="morphe_music_lyrics_gap_dots_summary">Wys drie stippels tussen die lyne tydens \'n lang instrumentele onderbreking, wat opvul namate die onderbreking klaarmaak</string>
   <string name="morphe_music_lyrics_focus_spotlight_title">Dim verre lyne meer</string>
@@ -1075,6 +1079,8 @@ Vereiste koekies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_line_scale_summary">Trek elke lyn wat tans nie gesing word nie effens kleiner, bo-op die vervaging daarvan</string>
   <string name="morphe_music_lyrics_split_background_title">Vertoon agtergrondvokale afsonderlik</string>
   <string name="morphe_music_lyrics_split_background_summary">Skei agtergrondvokale en harmonie van die hooflyn. Verplaas \'n agtergrondvokaal wat in hakies geskryf is, soos \"(Oh) ek wil hê dat jy\", uit die gesong lyn na \'n eie doflyn</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_title">Behou hakies by agtergrondvokale</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_summary">Behou hakies soos \"(Oh)\" om agtergrondvokale, insluitend hul vertalings en romanisering</string>
   <string name="morphe_music_lyrics_hidden_lines_title">Versteek liedteksreëls</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_none">Af</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_played">Gespeelde reëls</string>
@@ -1099,15 +1105,13 @@ Vereiste koekies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_panel_bg_photo_applied">Pasgemaakte lirieke-agtergrondfoto is gestoor</string>
   <string name="morphe_music_lyrics_appearance_separate_title">Skif en volle skerm apart</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Gebruik verskillende agtergrondstyle vir die lirieke-skif en volle skerm</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">Gebruik verskillende teksgrootte en kleur vir die lirieke-paneel en volle skerm</string>
-  <string name="morphe_music_lyrics_surface_panel">Skif</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Gebruik \'n ander teksstyl vir die liriekpaneel en volskermlirieke</string>
+  <string name="morphe_music_lyrics_surface_panel">Paneel</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Volle skerm</string>
   <string name="morphe_music_lyrics_surface_pair_summary">Paneel: %1$s · Volskerm: %2$s</string>
   <string name="morphe_music_lyrics_panel_bg_scope_both_short">Albei</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Dinemies (Geanimeer)</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dinemies (Staties)</string>
-  <string name="morphe_music_lyrics_panel_bg_off">Af (Toepassing-standaard)</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both">Volskerm &amp; paneel</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Dinamies (geanimeer)</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dinamies (staties)</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Tekskleur</string>
   <string name="morphe_music_lyrics_text_color_auto">Albumkleur</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Amber</string>
@@ -1117,6 +1121,10 @@ Vereiste koekies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_text_color_preset_5">Laventel</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Warm wit</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Swart</string>
+  <string name="morphe_music_lyrics_bg_color_preset_1">Donkerpers</string>
+  <string name="morphe_music_lyrics_bg_color_preset_2">Bourgonje</string>
+  <string name="morphe_music_lyrics_bg_color_preset_3">Donkerteal</string>
+  <string name="morphe_music_lyrics_bg_color_preset_6">Wit</string>
   <string name="morphe_music_lyrics_duet_palette">Wysig duetkleure</string>
   <string name="morphe_music_lyrics_duet_palette_flash">Onderskei vokale kleure</string>
   <string name="morphe_music_lyrics_duet_colors_title">Duet-vokaalkleure</string>
@@ -1154,7 +1162,7 @@ Vereiste koekies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_mini_encapsulation_title">Lirieke-lynformaat</string>
   <string name="morphe_music_lyrics_mini_encapsulation_summary">Formaat van die lirieke-lyn in die geminimaliseerde speler en MediaSession. {lrc} is die lyn en {n} is hoeveel keer agtereenvolgens dit gesing word. Teks tussen dubbelpunte word slegs getoon wanneer die lyn herhaal. Gebruik \\: vir \'n dubbelpunt</string>
   <string name="morphe_music_lyrics_mini_encapsulation_invalid">Die formaat moet {lrc} bevat</string>
-  <string name="morphe_music_lyrics_mini_track_format_menu_summary">Kunstenaar-lyn sjabloon en animasie-tydsberekening</string>
+  <string name="morphe_music_lyrics_mini_track_format_menu_summary">Snititel- en kunstenaarreëlformaat in die Minispeler en MediaSession, asook animasietydsberekening</string>
   <string name="morphe_music_lyrics_mini_artist_min_label">Minimum skermtyd (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_max_label">Maksimum skermtyd (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Slegs vir multireël-animasies. Hou elke raam vir ten minste die minimum tyd. By die maksimum, skuif die kunstenaarreël selfs wanneer die lirieke dieselfde bly</string>
@@ -1187,9 +1195,18 @@ Word op beide limiete toegepas. By 1.75 tel vier volbreedte-karakters as 7."</st
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Verwyder punte, kommas, dubbelpunte en puntkommas aan die einde van liriekreëls. Vraagtekens, uitroeptekens, ellipses, aanhalingstekens en hakies word behou</string>
   <string name="morphe_music_lyrics_han_form_title">Chinese vorm-omskakeling</string>
   <string name="morphe_music_lyrics_han_form_summary">Wanneer dit aan is, volg dit jou vertalingsdoeltaal om lirieke tussen Vereenvoudigde en Tradisionele skrif om te skakel</string>
-  <string name="morphe_music_lyrics_text_size_title">Teksgrootte en kleur</string>
-  <string name="morphe_music_lyrics_text_size_summary">Grootte en kleur van die lirieke-teks</string>
+  <string name="morphe_music_lyrics_text_size_title">Teksstyl</string>
+  <string name="morphe_music_lyrics_text_size_summary">Lettertipe, grootte en kleur van die lirieketeks</string>
   <string name="morphe_music_lyrics_text_size_section_label">Teksgrootte</string>
+  <string name="morphe_music_lyrics_timing_offset_title">Tydverskuiwing</string>
+  <string name="morphe_music_lyrics_timing_offset_summary">Globale tydverskuiwing, minispeler- en uitsetoestel-tydverskuiwing</string>
+  <string name="morphe_music_lyrics_timing_offset_hint">Om \'n verskuiwing net vir die huidige liedjie in te stel, swiep horisontaal oor die knoppies onderaan die liriekpaneel</string>
+  <string name="morphe_music_lyrics_device_offset_title">Uitsetoestel-tydverskuiwing</string>
+  <string name="morphe_music_lyrics_device_offset_summary">Huidige uitset: %s</string>
+  <string name="morphe_music_lyrics_device_offset_hint">Word vir elke oudio-uitset gestoor en weer gebruik wanneer die uitset gekoppel word. Gebruik \'n positiewe waarde as die lirieke op hierdie uitset voor die liedjie loop</string>
+  <string name="morphe_music_lyrics_device_offset_none">Huidige uitset: Onbekend of \'n netwerkluidspreker</string>
+  <string name="morphe_music_lyrics_device_offset_speaker">Foonluidspreker</string>
+  <string name="morphe_music_lyrics_device_offset_wired">Bedrade koptelefoon</string>
   <string name="morphe_music_lyrics_offset_ms_title">Globale tydverskuiwing</string>
   <string name="morphe_music_lyrics_offset_ms_summary">Gesinchroniseerde lirieke volg die terugspeel. As hulle wegdryf, pas die tydsverskuiwing aan. Skuif gesinchroniseerde lirieke vorentoe of agtertoe. Gebruik \'n positiewe waarde as die lirieke voor die lied loop</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"Veeg horisontaal om 'n tydelike verskuiwing stel
@@ -1238,7 +1255,12 @@ Tik twee keer hieronder om 'n SponsorBlock-segment op te teken"</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Pas belyning toe</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Vra QuickLRC-transkripsie aan</string>
   <string name="morphe_music_lyrics_none_available">Geen lirieke beskikbaar nie</string>
+  <string name="morphe_music_lyrics_none_available_subtitle">Druk lank op verfris hieronder om lirieke te soek of in te voer</string>
   <string name="morphe_music_lyrics_instrumental">Instrumenteel</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_1">Laat dit vloei en geniet die musiek</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_2">Geen vokale hier nie, net die musiek</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_3">Sit terug en laat die melodie speel</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_4">Suiwer musiek, geen woorde nodig nie</string>
   <string name="morphe_music_lyrics_show_instrumental_title">Wys Instrumentele</string>
   <string name="morphe_music_lyrics_show_instrumental_summary">Wys \"Instrumentele\" op die lirieke-blad vir instrumentele snitte in plaas van lirieke</string>
   <string name="morphe_music_lyrics_transcribe_working">Transkribeer tans</string>
@@ -1264,6 +1286,15 @@ Liriek kom van derdeparty diensverskaffers wat nie aan Morphe gelink, gesponsord
   <string name="morphe_music_lyrics_translation_provider_title">Vertaling</string>
   <string name="morphe_music_lyrics_romanization_provider_title">Romanisering of transliterasie</string>
   <string name="morphe_music_lyrics_romanization_provider_ai_hint">Kies watter taal furigana of uitspreekgidse bo karakters kry</string>
+  <string name="morphe_music_lyrics_text_size_ai_hint">Teksstyl van die lirieke: lettergrootte in sp, teksskleur (standaard wit, albumkleur, Amber, Coral, Mint, Sky, Lavender, Warm white, Black, pasgemaakte kleur), en pasgemaakte opgelaaide ttf- of otf-lettertipe, vir die paneel en volskerm afsonderlik of albei saam</string>
+  <string name="morphe_music_lyrics_panel_bg_mode_ai_hint">Liriekagtergrondstyl: standaard, dinamiese vervaging (geanimeer of staties), albumomslag, eenkleur, pasgemaakte foto, of geanimeerde kunswerk; animeer dinamiese agtergrond; agtergrondkleurvoorinstellings en pasgemaakte kleur; afsonderlike paneel- en volskermagtergrond</string>
+  <string name="morphe_music_lyrics_animation_style_ai_hint">Woorduitligstyl (Glad, Skerp, Karakter, Karaoke) en rolanimasie (Eenvoudig, Veer, Ontspanne)</string>
+  <string name="morphe_music_lyrics_save_format_ai_hint">Watter lêers die stoor van lirieke skryf: slegs die oorspronklike bronlêer, TTML, LRC, of alle formate</string>
+  <string name="morphe_music_lyrics_mini_char_limit_ai_hint">Minispeler-liriekbeperkings: maksimum karakters per liriekreël, lengte van kunstenaarsnaam, en reëlwydtegewig</string>
+  <string name="morphe_music_lyrics_mini_track_format_ai_hint">Minispeler-snitsjabloon en minimum- en maksimum-kunstenaarvertoontye in millisekondes</string>
+  <string name="morphe_music_lyrics_translation_language_ai_hint">Teikentaal vir liriekvertalings, insluitend Japannese ruby-furigana en plaaslike woordeboeke Kuromoji, Sudachi, Unidict, Pinyin, Jieba, CLDR</string>
+  <string name="morphe_music_lyrics_romanize_language_ai_hint">Taal vir liriekromanisering en uitspraakgidse, insluitend Japannese ruby, Kuromoji, Sudachi en CLDR-leesstyl</string>
+  <string name="morphe_music_lyrics_timing_offset_ai_hint">Globale tydverskuiwing vir gesinkroniseerde lirieke, minispeler- en MediaSession volgende-reël-verskuiwing, die per-uitsetoestel-tydverskuiwing wat outomaties by oudioroeteveranderings toegepas word, en die tydelike per-liedjie-verskuiwing wat deur te swiep op die lirieke ingestel word</string>
   <string name="morphe_music_lyrics_romanization_provider_local">Vanlyn-woordeboek</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">Rime-Woordlys</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">ICU-transliterator</string>
@@ -1311,8 +1342,8 @@ Liriek kom van derdeparty diensverskaffers wat nie aan Morphe gelink, gesponsord
   <string name="morphe_music_lyrics_ai_section_apply">Pas sleutels toe</string>
   <string name="morphe_music_lyrics_ai_section_no_text">Geen lirieke om sleutels vir te bespeur nie</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
-  <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - Deaktiveer vet ikone</string>
-  <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - Herstel Speler Volgende, Lirieke en Verwante oortjies</string>
+  <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - Skakel vetikone af</string>
+  <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - Herstel Speler se Volgende, Liedjieteks en Verwante oortjies</string>
   <!-- Shared YouTube Music strings -->
   <string name="morphe_music_manage">Bestuur</string>
   <string name="morphe_music_opacity_title">Dekking</string>
@@ -1332,14 +1363,6 @@ Liriek kom van derdeparty diensverskaffers wat nie aan Morphe gelink, gesponsord
   <string name="morphe_music_crossfade_pause_fade_duration_title">Pouse- en hervattingvervaagduur</string>
   <string name="morphe_music_crossfade_resume_fade_title">Vervaag in by hervatting</string>
   <string name="morphe_music_crossfade_seek_duration_title">Soek-kruisverdof duur</string>
-  <string name="morphe_music_crossfade_setup_dialog_message">"Kruisverdof speel twee liedjies gelyktydig, wat die huidige streaming nie kan doen nie. Dit benodig 'Spoof video streams' aan met die 'TV Simply'-kliënt.
-
-Deur kruisverdof aan te skakel, word hierdie instellings vir jou verander. Die toepassing herbegin wanneer jy die instellings verlaat."</string>
-  <string name="morphe_music_crossfade_setup_dialog_confirm">Skakel aan</string>
-  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_music_crossfade_setup_dialog_microg">\'Morphe MicroG-stroomvervalsing\' sal afgeskakel word</string>
-  <string name="morphe_music_crossfade_setup_dialog_title">Stel kruisverdof op</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade benodig die \'Spoof video streams\'-kolk. Patch die toepassing weer met dit ingesluit</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Speel op YouTube Music</string>
@@ -1500,20 +1523,14 @@ Deur kruisverdof aan te skakel, word hierdie instellings vir jou verander. Die t
   <string name="morphe_music_smart_downloads_toast_pinned">Vasgemaak aan Slim aflaai-opsies</string>
   <string name="morphe_music_smart_downloads_toast_unpinned">Ontheg van Slim aflaai-opsies</string>
   <string name="morphe_music_smart_downloads_dashboard_title">Slim aflaai-opsies</string>
-  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s in tou</string>
   <string name="morphe_music_smart_downloads_search_hint">Soek titel of kunstenaar</string>
-  <string name="morphe_music_smart_downloads_sort_prefix">Sorteer: %s</string>
-  <string name="morphe_music_smart_downloads_sort_score">Telpunt</string>
   <string name="morphe_music_smart_downloads_sort_plays">Afspeelbeurte</string>
   <string name="morphe_music_smart_downloads_sort_recent">Onlangse</string>
   <string name="morphe_music_smart_downloads_sort_size">Grootte</string>
   <string name="morphe_music_smart_downloads_tab_tracks">Liedjies</string>
-  <string name="morphe_music_smart_downloads_tab_overview">Oorsig</string>
   <string name="morphe_music_smart_downloads_tab_activity">Aktiwiteit</string>
-  <string name="morphe_music_smart_downloads_tab_insights">Insigte</string>
   <string name="morphe_music_smart_downloads_btn_backup">Kopieer</string>
   <string name="morphe_music_smart_downloads_btn_restore">Herstel</string>
-  <string name="morphe_music_smart_downloads_btn_close">Sluit</string>
   <string name="morphe_music_smart_downloads_backup_saved">Rugsteun gestoor na %s</string>
   <string name="morphe_music_smart_downloads_backup_failed">Kon nie die rugsteun stoor nie</string>
   <string name="morphe_music_smart_downloads_restore_ok">%1$s liedjies herstel, %2$s in tou</string>
@@ -1536,28 +1553,7 @@ Deur kruisverdof aan te skakel, word hierdie instellings vir jou verander. Die t
   <string name="morphe_music_smart_downloads_tag_pinned">Vastgesit</string>
   <string name="morphe_music_smart_downloads_tag_protected">Beskermd</string>
   <string name="morphe_music_smart_downloads_tag_liked">Hou van</string>
-  <string name="morphe_music_smart_downloads_overview_text">"Lieders
-- Afgelaai: %1$s / %2$s
-- Laai af: %3$s
-- Vasgespen: %4$s
-- Beskermd: %5$s
-- Houd van: %6$s
-- In tou: %7$s
-- Misluk: %8$s
-
-Stoorplek
-- Gebruik (geskat): %9$s MB
-- Maksimum: %10$s MB (%11$s)
-- Oorblywend: %12$s MB
-- Vry op die toestel: %13$s MB
-- Skoonmaak: %14$s
-- Lieders om skoon te maak: %15$s"</string>
   <string name="morphe_music_smart_downloads_activity_empty">Geen aktiwiteit nog nie</string>
-  <string name="morphe_music_smart_downloads_insights_top">Meeste gespeel</string>
-  <string name="morphe_music_smart_downloads_insights_approaching">Byna genoeg gespeel</string>
-  <string name="morphe_music_smart_downloads_insights_none">Geen</string>
-  <string name="morphe_music_smart_downloads_insights_queue">Waglys</string>
-  <string name="morphe_music_smart_downloads_insights_queue_empty">Die waglys is leeg</string>
   <string name="morphe_music_smart_downloads_clear_title">Maak skoon</string>
   <string name="morphe_music_smart_downloads_clear_opt_preview">Wys liedjies om skoon te maak</string>
   <string name="morphe_music_smart_downloads_clear_opt_select">Verwyder liedjies</string>
@@ -1578,6 +1574,108 @@ Stoorplek
   <string name="morphe_music_smart_downloads_confirm_clear_msg">Vasgesteekde en beskermde liedjies word behou</string>
   <string name="morphe_music_smart_downloads_clear_btn">Verwyder</string>
   <string name="morphe_music_smart_downloads_cleared_toast">Liedjies verwyder</string>
+  <string name="morphe_music_smart_downloads_recommendations_title">Liedjie-aanbevelings</string>
+  <string name="morphe_music_smart_downloads_recommendations_summary">Stel liedjies voor wat soortgelyk is aan die liedjies wat jy gereeld speel</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_title">Wys Slim aflaaie-knoppie</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_summary">Die knoppie wat Slim aflaaie oopmaak, word in die boonste balk gewys</string>
+  <string name="morphe_music_smart_downloads_back">Terug</string>
+  <string name="morphe_music_smart_downloads_more">Meer opsies</string>
+  <string name="morphe_music_smart_downloads_see_all">Sien alles</string>
+  <string name="morphe_music_smart_downloads_refresh">Verfris</string>
+  <string name="morphe_music_smart_downloads_settings">Instellings</string>
+  <string name="morphe_music_smart_downloads_recent">Onlangse aktiwiteit</string>
+  <string name="morphe_music_smart_downloads_sync">Sinkroniseer met die aflaaie van YouTube Music</string>
+  <string name="morphe_music_smart_downloads_toast_synced">Aflaaie gesinkroniseer</string>
+  <string name="morphe_music_smart_downloads_action_play">Speel</string>
+  <string name="morphe_music_smart_downloads_turn_on_title">Skakel Slim aflaaie aan?</string>
+  <string name="morphe_music_smart_downloads_turn_on_message">Slim aflaaie is af. Liedjies word slegs afgelaai terwyl dit aan is</string>
+  <string name="morphe_music_smart_downloads_turn_on">Skakel aan en laai af</string>
+  <string name="morphe_music_smart_downloads_toast_turned_on">Slim aflaaie is aan</string>
+  <string name="morphe_music_smart_downloads_toast_turned_off">Slim aflaaie is af</string>
+  <string name="morphe_music_smart_downloads_toast_queued_songs">%s liedjies by die wagrij gevoeg</string>
+  <!-- Recommendations -->
+  <string name="morphe_music_smart_downloads_recommendations_header">Aanbevelings</string>
+  <string name="morphe_music_smart_downloads_recommendations_loading">Soek tans na liedjies…</string>
+  <string name="morphe_music_smart_downloads_recommendations_empty">Speel \'n paar liedjies om aanbevelings te kry</string>
+  <string name="morphe_music_smart_downloads_recommendations_refresh">Verfris aanbevelings</string>
+  <string name="morphe_music_smart_downloads_recommendations_reset">Stel aanbevelings terug</string>
+  <string name="morphe_music_smart_downloads_toast_recommendations_reset">Aanbevelings teruggestel</string>
+  <string name="morphe_music_smart_downloads_recommendation_match">%s%% passing</string>
+  <string name="morphe_music_smart_downloads_recommendation_similar">Soortgelyk aan %s</string>
+  <string name="morphe_music_smart_downloads_recommendation_played">Uit jou onlangse speelbeurte</string>
+  <string name="morphe_music_smart_downloads_activity_recommended">Aanbeveel vir jou</string>
+  <string name="morphe_music_smart_downloads_action_download">Aflaai</string>
+  <string name="morphe_music_smart_downloads_action_not_interested">Nie belangstel nie</string>
+  <string name="morphe_music_smart_downloads_action_less_like_this">Wys minder soos hierdie</string>
+  <string name="morphe_music_smart_downloads_toast_hidden">Aanbeveling verborge</string>
+  <string name="morphe_music_smart_downloads_toast_less_like_this">Minder liedjies soos hierdie sal aanbeveel word</string>
+  <!-- Library -->
+  <string name="morphe_music_smart_downloads_library">Afgelaaide liedjies</string>
+  <string name="morphe_music_smart_downloads_library_count">%1$s/%2$s liedjies</string>
+  <string name="morphe_music_smart_downloads_library_empty">Geen liedjies gevind nie</string>
+  <string name="morphe_music_smart_downloads_sort_title">Titel</string>
+  <string name="morphe_music_smart_downloads_sort_artist">Kunstenaar</string>
+  <!-- Storage -->
+  <string name="morphe_music_smart_downloads_storage_limit">Van %s wat Slim aflaaie kan gebruik</string>
+  <string name="morphe_music_smart_downloads_storage_used">Op hierdie toestel gebruik</string>
+  <string name="morphe_music_smart_downloads_storage_free">Vry op hierdie toestel</string>
+  <string name="morphe_music_smart_downloads_storage_total">Totaal op hierdie toestel</string>
+  <string name="morphe_music_smart_downloads_storage_songs">Liedjies volgens grootte</string>
+  <!-- Pinned songs -->
+  <string name="morphe_music_smart_downloads_pinned">Vasgepinde liedjies</string>
+  <string name="morphe_music_smart_downloads_pinned_summary">Vasgepinde liedjies word nooit opgeruim nie</string>
+  <string name="morphe_music_smart_downloads_pinned_empty">Geen liedjies is nog vasgepin nie</string>
+  <string name="morphe_music_smart_downloads_pin_songs">Pin liedjies vas</string>
+  <!-- Queue -->
+  <string name="morphe_music_smart_downloads_queue">Wagrij</string>
+  <string name="morphe_music_smart_downloads_queue_empty">Die wagrij is leeg</string>
+  <string name="morphe_music_smart_downloads_queue_none_downloading">Geen liedjie word tans afgelaai nie</string>
+  <string name="morphe_music_smart_downloads_queue_waiting">Wag</string>
+  <string name="morphe_music_smart_downloads_queue_turned_off">Slim aflaaie is af</string>
+  <string name="morphe_music_smart_downloads_queue_wifi">Wag vir Wi-Fi</string>
+  <string name="morphe_music_smart_downloads_queue_battery">Gepouseer, die battery is laag</string>
+  <string name="morphe_music_smart_downloads_queue_storage">Gepouseer, nie genoeg vrye stoorspasie nie</string>
+  <string name="morphe_music_smart_downloads_queue_remove">Verwyder uit die wagrij</string>
+  <string name="morphe_music_smart_downloads_toast_dequeued">Uit die wagrij verwyder</string>
+  <string name="morphe_music_smart_downloads_action_cancel">Kanselleer die aflaai</string>
+  <string name="morphe_music_smart_downloads_toast_canceled">Aflaai gekanselleer</string>
+  <string name="morphe_music_smart_downloads_cancel_unavailable">Die aflaai kan nie meer gekanselleer word nie</string>
+  <string name="morphe_music_smart_downloads_reason_canceled">Deur jou gekanselleer</string>
+  <string name="morphe_music_smart_downloads_not_downloaded">Nie afgelaai nie</string>
+  <string name="morphe_music_smart_downloads_enough_plays">Genoeg gespeel om af te laai</string>
+  <string name="morphe_music_smart_downloads_missing_plays">Meer speelbeurte benodig: %s</string>
+  <string name="morphe_music_smart_downloads_only_opened">Slegs oopgemaak, vergeet na vandag</string>
+  <string name="morphe_music_smart_downloads_clear_opened">Vee ongespeelde uit</string>
+  <string name="morphe_music_smart_downloads_toast_opened_cleared">%s ongespeelde liedjies uitgevee</string>
+  <string name="morphe_music_smart_downloads_sync_category_title">Wolkreugsteun &amp; sinkronisasie</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_title">Google-rekening sinkronisasie</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_summary">Ruggup en herstel outomaties die liedjies van Slim aflaaiings, saam met hul name, houters en speelgeskiedenis, in die beskrywing van \'n privaat spelys van jou YouTube-rekening</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_title">Outomatiese rugsteun</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_daily">Daaglik</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_weekly">Weekliks</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_monthly">Maandeliks</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_manual">Slegs handmatig</string>
+  <string name="morphe_music_smart_downloads_sync_now_title">Rugsteun nou</string>
+  <string name="morphe_music_smart_downloads_sync_now_summary">Stoor die liedjies van Slim aflaaie na jou rekening</string>
+  <string name="morphe_music_smart_downloads_sync_never">Laaste rugsteun: Nooit</string>
+  <string name="morphe_music_smart_downloads_sync_last_format">Laaste rugsteun: %s</string>
+  <string name="morphe_music_smart_downloads_restore_now_title">Herstel vanaf Google-rekening</string>
+  <string name="morphe_music_smart_downloads_restore_now_summary">Voeg die liedjies van die rugsteun by die liedjies op hierdie toestel</string>
+  <string name="morphe_music_smart_downloads_sync_backing_up">Rugsteun Slim aflaaie…</string>
+  <string name="morphe_music_smart_downloads_sync_restoring">Gaan jou rekening na vir \'n rugsteun…</string>
+  <string name="morphe_music_smart_downloads_sync_session_not_ready">Meld aan en maak eers Tuis oop of speel \'n liedjie, probeer dan weer</string>
+  <string name="morphe_music_smart_downloads_sync_backup_success">%s liedjies van Slim aflaaie is na jou rekening gerugsteun</string>
+  <string name="morphe_music_smart_downloads_sync_backup_failed">Rugsteun misluk. Gaan die verbinding na en probeer weer</string>
+  <string name="morphe_music_smart_downloads_sync_restore_failed">Herstel misluk. Gaan die verbinding na en probeer weer</string>
+  <string name="morphe_music_smart_downloads_sync_no_songs">Slim aflaaie het geen liedjies om te rugsteun nie</string>
+  <string name="morphe_music_smart_downloads_sync_no_backup_found">Geen rugsteun gevind in hierdie rekening nie</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_title">Rugsteun nie gevind nie</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_message">"Die rugsteun-snitlys van hierdie toestel is nie in hierdie rekening gevind nie. Dit is verander of uitgevee, of 'n ander rekening is aangemeld.
+
+Gebruik hierdie rekening vanaf nou vir die rugsteun?"</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">Hallo, ek is terug met jou Gunstelinge! %1$s liedjies herstel (%2$s in die wagry om af te laai).</string>
+  <string name="morphe_music_smart_downloads_sync_banner_title">Hallo, ek is terug met jou Gunstelinge!</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">Ek het jou ook gemis! Jou gunsteling Slim aflaaie is hier weer.</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">bv. steek die opgradeerknoppie weg, wys lirieke, slaan geborgde segmente oor</string>
   <string name="morphe_settings_assistant_offtopic_note">Ek vind slegs instellings om die YouTube Music-toepassing aan te pas en te mod. Probeer iets soos \"steek die opgraderingsknoppie weg\" of \"wys lirieke\"</string>
@@ -1746,7 +1844,9 @@ Stoorplek
   <string name="morphe_music_ask_music_replace_message">Vervang %s met \'n ander liedjie</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">Spektrogram</string>
-  <string name="morphe_music_spectrogram_summary">Voeg \'n knoppie by die boonste balk van die speler wat \'n lewendige spektrogram van die liedjie wys</string>
+  <string name="morphe_music_spectrogram_summary">Voeg Spektrogram by die speler-kieslys, wat \'n lewendige spektrogram van die liedjie wys</string>
+  <string name="morphe_music_spectrogram_top_bar_button_title">Spektrogramknoppie in die boonste balk</string>
+  <string name="morphe_music_spectrogram_top_bar_button_summary">Skuif Spektrogram van die speler-kieslys na die boonste balk van die speler</string>
   <string name="morphe_music_spectrogram_settings">Instellings</string>
   <string name="morphe_music_spectrogram_now">nou</string>
   <string name="morphe_music_spectrogram_waiting">Speel \'n liedjie om dit hier te sien</string>

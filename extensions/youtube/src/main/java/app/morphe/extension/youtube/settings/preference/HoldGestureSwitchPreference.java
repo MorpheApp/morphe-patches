@@ -69,6 +69,9 @@ public class HoldGestureSwitchPreference extends BooleanSettingPreference {
         if (Settings.HOLD_GESTURE.get() && HoldGestureController.isPressToSwipeOn()) {
             return str("morphe_hold_gesture_press_to_swipe_summary");
         }
+        if (Settings.HOLD_GESTURE.get() && Settings.SLIDE_TO_SEEK.get()) {
+            return str("morphe_hold_gesture_slide_to_seek_summary");
+        }
         return super.getSummary();
     }
 

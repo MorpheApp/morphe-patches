@@ -84,6 +84,19 @@ Second \"item\" text"</string>
   <string name="morphe_feed_cards_stack_dim_amount_summary">Hversu mikið kortin í staplanum dofna út í bakgrunni. 0 slökkvir á þessu</string>
   <string name="morphe_feed_cards_stack_blur_amount_title">Súfslóð</string>
   <string name="morphe_feed_cards_stack_blur_amount_summary">Hversu mikið kortin í súfunni eru slóðuð. 0 slökkvir á þessu</string>
+  <!-- layout.postcardstyle.postCardStylePatch -->
+  <string name="morphe_post_card_style_preview">Forskoðun á póstkortu</string>
+  <string name="morphe_post_card_style_title">Stíll póstkortu</string>
+  <string name="morphe_post_card_style_summary">Hvernig póstur með mynd, galleríi eða myndbandi lítur út í feed-um</string>
+  <string name="morphe_post_card_style_entry_reddit">Sjálfgefið hjá Reddit</string>
+  <string name="morphe_post_card_style_entry_fade">Mjúk hverfing</string>
+  <string name="morphe_post_card_style_entry_match">Litasamræmi</string>
+  <string name="morphe_post_card_style_entry_full">Fullmynd</string>
+  <string name="morphe_post_card_buttons_title">Hnappar á kortum</string>
+  <string name="morphe_post_card_buttons_summary">Gler fyrir hnappa sem svífa yfir myndinni. Frosted og Color blur óskýra það sem er fyrir þeim á Android 14 og nýrri</string>
+  <string name="morphe_post_card_buttons_entry_frosted">Frostað</string>
+  <string name="morphe_post_card_buttons_entry_clear">Gagnsætt</string>
+  <string name="morphe_post_card_buttons_entry_color">Litur</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Hágæða myndavatör</string>
   <string name="morphe_high_quality_avatars_summary">Sýnir myndavatör notenda í fullri upplausn</string>
@@ -97,6 +110,18 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_title">Upphafssíða</string>
   <string name="morphe_change_start_page_entry_default">Heima (sjálfgefið)</string>
   <string name="morphe_change_start_page_custom_feed">Sérsniðinn straumur…</string>
+  <!-- layout.blockedcomments.showBlockedCommentsPatch -->
+  <string name="morphe_show_blocked_comments_title">Sýna athugasemdir frá notendum sem blokkuðu þig</string>
+  <string name="morphe_show_blocked_comments_summary">Athugasemdir sem líta út fyrir að vera eyttar eru leitaðar á reddit.com án þess að þú sért skráður inn. Þú getur samt ekki svarað notendum sem blokkuðu þig</string>
+  <string name="morphe_show_blocked_comments_on_tap_title">Hlaða falnum athugasemdum aðeins þegar smellið er á þær</string>
+  <string name="morphe_show_blocked_comments_on_tap_summary">Innlegg opnast hraðar. hnappur birtist í stað hverrar athugasemdar sem gæti verið falin athugasemd</string>
+  <string name="morphe_show_blocked_comments_label">u/%s - Blokkaði þig</string>
+  <string name="morphe_show_blocked_comments_button">Sýna falna athugasemnd</string>
+  <string name="morphe_show_blocked_comments_loading">Hlaðun falinnar athugasemdar</string>
+  <string name="morphe_show_blocked_comments_dialog_title">Falin athugasemd</string>
+  <string name="morphe_show_blocked_comments_refresh">Uppfærið færsluna til að sjá hana á réttum stað</string>
+  <string name="morphe_show_blocked_comments_not_found">Fannst ekki án innskráningar heldur. Athugasemdin var eyðing eða fannst ekki</string>
+  <string name="morphe_show_blocked_comments_failed">Get ekki hlaðið athugasemd. Reyndu aftur síðar</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Halda sláttnum sýnilegum meðan skrunað er</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Heldur leiðsöguslánni neðst sýnilegri meðan skrunað er</string>
@@ -167,6 +192,9 @@ Second \"item\" text"</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">Halda stöðu straumsins</string>
   <string name="morphe_keep_feed_position_summary">Heldur straumnum í sömu stöðu eftir að færslu, mynd eða myndbandi er lokað, í stað þess að færa opnu færsluna efst</string>
+  <!-- layout.feedscroll.feedFollowSwipePatch -->
+  <string name="morphe_feed_follows_swipe_title">Feed fylgir færslum sem renndar eru</string>
+  <string name="morphe_feed_follows_swipe_summary">Eftir að rennda er á milli færslna er feed-ið við síðustu skoðuðu færsluna í stað þess að vera við færsluna sem var opnuð fyrst</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">Merki-síur</string>
   <string name="morphe_flair_filters_ai_hint">Banna eða hljóðlausa innlegg með tilteknum efnismerkjum í subreddit</string>
@@ -435,6 +463,11 @@ Second \"item\" text"</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Leita falnastra prófíla</string>
   <string name="morphe_search_hidden_profiles_summary">Gerir leit að prófílum ableika að finna færslur hjá prófílum sem fela færslur eða athugasemdir sínar</string>
+  <!-- layout.profile.hidden.showHiddenProfileActivityPatch -->
+  <string name="morphe_show_hidden_profile_activity_title">Sýna falna starfsemi prófíls</string>
+  <string name="morphe_show_hidden_profile_activity_summary">Sýnir færslur og athugasemdir frá prófílum sem falla þeim, með því að nota leit Reddit. Sumar gætu vantað</string>
+  <string name="morphe_show_hidden_profile_notice_title">Sýna tilkynningu um falnan prófíl</string>
+  <string name="morphe_show_hidden_profile_notice_summary">Heldur tilkynningu Reddit yfir færslum og athugasemdum falins prófíls</string>
   <!-- layout.relatedposts.hideRelatedPostsSectionPatch -->
   <string name="morphe_hide_related_posts_section_title">Fela hlutann \'Tengdar færslur\'</string>
   <string name="morphe_hide_related_posts_section_summary">Felur hlutann \'Tengdar færslur\' neðan comments á færslu</string>
@@ -456,6 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Vista</string>
   <string name="morphe_quick_button_entry_follow">Fylgja færslu</string>
   <string name="morphe_quick_button_entry_hide">Fela</string>
+  <string name="morphe_quick_buttons_action_failed">Gat ekki framkvæmt þessa aðgerð. Prófaðu deiluhnappinn.</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Slökkva á sprettiglugga við skjámynd</string>
   <string name="morphe_disable_screenshot_popup_summary">Slekkur á sprettiglugganum sem birtist þegar skjámynd er tekin</string>
@@ -807,10 +841,19 @@ Second \"item\" text"</string>
   <string name="morphe_redgifs_hd_summary">Spilar HD Redgifs myndbandið. HD myndbönd eru stærri og geta stoppað til að hlaðast</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_screen_sidebar_title">Hliðarspjald</string>
+  <string name="morphe_navigation_sidebar_screen_summary">Stillingar Morphe, sérsniðnir straumar og faldar hillur</string>
   <string name="morphe_screen_filters_title">Síur</string>
   <string name="morphe_about_summary">Útgáfunúmer plástra og opinberir tenglar</string>
   <string name="morphe_ads_and_filters_screen_title">Auglýsingar og síur</string>
-  <string name="morphe_ads_screen_summary">Auglýsingar, efnis-síur, skoðuð færslur og leitarorðasíur</string>
+  <string name="morphe_ads_screen_summary">Auglýsingar, efnissíur, skoðaðar færslur og efni fyrir fullorðna</string>
+  <string name="morphe_ads_section_mature_title">Efni fyrir fullorðna</string>
+  <string name="morphe_appearance_screen_title">Útlit</string>
+  <string name="morphe_appearance_section_fonts_title">Leturgerðir og texti</string>
+  <string name="morphe_appearance_section_icons_title">Tákn og notandamyndir</string>
+  <string name="morphe_appearance_section_post_cards_title">Straumur og færslukort</string>
+  <string name="morphe_appearance_post_cards_screen_summary">Stíll korta, ávöl kort, stærð miðla og rist í spjaldtölvu</string>
+  <string name="morphe_appearance_section_theme_title">Þema</string>
+  <string name="morphe_appearance_theme_screen_summary">Þemu, forskoðun og litir</string>
   <string name="morphe_app_downgrade_dialog_message">"Þessi uppsetning á Reddit var færð niður úr &lt;b&gt;%1$s&lt;/b&gt; í &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Forritagögn úr nýrri útgáfu virka ekki með eldri útgáfum og forritið gæti ekki virkað rétt.
@@ -824,24 +867,21 @@ Til að nota eldri útgáfu þarftu að &lt;b&gt;fjarlægja&lt;/b&gt; Reddit og 
   <string name="morphe_comments_section_display_title">Sýning</string>
   <string name="morphe_comments_section_replying_title">Svörun</string>
   <string name="morphe_feed_screen_title">Straumur</string>
-  <string name="morphe_feed_screen_summary">Heima-rekkjur, endurnýjun, uppsetning, færslukort, hillur og leit</string>
-  <string name="morphe_feed_section_layout_title">Útlit</string>
-  <string name="morphe_feed_section_post_card_title">Færslukort</string>
+  <string name="morphe_feed_screen_summary">Heimaflipar, endurnýjun, skrun, hillur og leit</string>
   <string name="morphe_feed_section_refresh_title">Uppfrjörun og skrolling</string>
   <string name="morphe_feed_section_search_title">Leit</string>
   <string name="morphe_feed_section_shelves_title">Hillur og hlutverk</string>
   <string name="morphe_feed_section_tabs_title">Heimaflipar</string>
-  <string name="morphe_general_screen_summary">Þema, letursýni, app-tákn, skjár og popup-gluggar</string>
-  <string name="morphe_general_title">Almennt</string>
+  <string name="morphe_general_screen_summary">Þema, færslukort, leturgerðir, forritstákn, skjár og sprettigluggar</string>
   <string name="morphe_general_section_screen_title">Skjár</string>
   <string name="morphe_general_section_popups_banners_title">Uppsprettugluggar og banner</string>
-  <string name="morphe_general_section_theme_fonts_title">Þema og letursýni</string>
   <string name="morphe_google_signin_not_available_toast">Innskráning með Google er ekki tiltæk. Skráðu þig inn með tölvupósti</string>
   <string name="morphe_layout_media_viewer_title">Miðlasýnir</string>
   <string name="morphe_media_screen_title">Miðlar</string>
   <string name="morphe_media_screen_summary">Miðlavákn, myndband og hlaðningar</string>
   <string name="morphe_media_section_downloads_title">Niðurhal</string>
   <string name="morphe_media_section_video_title">Myndband</string>
+  <string name="morphe_media_video_screen_summary">Hraði, gæði, mynd-í-mynd og skjátextar</string>
   <string name="morphe_misc_screen_summary">Stillingar, pósthólf, spjall, tenglar, deiling, persónuvernd og villuleit</string>
   <string name="morphe_misc_section_inbox_chat_title">Pósthólf og spjall</string>
   <string name="morphe_misc_section_links_title">Tenglar</string>
@@ -854,10 +894,13 @@ Til að nota eldri útgáfu þarftu að &lt;b&gt;fjarlægja&lt;/b&gt; Reddit og 
   <string name="morphe_navigation_bar_style_screen_title">Stíll sláttarins</string>
   <string name="morphe_navigation_section_top_bar_title">Efri slasa</string>
   <string name="morphe_posts_screen_title">Póstur</string>
-  <string name="morphe_posts_screen_summary">Hnappar, hendingar, stýringar og lestur</string>
+  <string name="morphe_posts_screen_summary">Hnappar, upplýsingar um færslur, bendingar og lestur</string>
   <string name="morphe_posts_section_buttons_title">Hnappar</string>
+  <string name="morphe_posts_buttons_screen_summary">Fela, skipta út og færa hnappa færslna</string>
+  <string name="morphe_posts_section_details_title">Upplýsingar um færslu</string>
+  <string name="morphe_posts_details_screen_summary">Notendanöfn, notandamyndir, merki, fjöldi skoðana og texti færslu</string>
   <string name="morphe_posts_section_gestures_title">Hendingar og stýringar</string>
-  <string name="morphe_posts_section_reading_title">Leiðslæsning</string>
+  <string name="morphe_posts_section_reading_title">Opnun og lestur</string>
   <string name="reddit_privacy_policy">Persónuverndarstefna Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
   <string name="morphe_share_post_content_title">Deila efni færslu</string>

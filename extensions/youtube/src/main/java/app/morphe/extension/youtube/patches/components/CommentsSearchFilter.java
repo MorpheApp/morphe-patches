@@ -101,9 +101,9 @@ public final class CommentsSearchFilter extends Filter {
 
     // Publish terms and their scope together. Litho reads them off the UI thread.
     private record Search(String text, List<String> terms, String videoId,
-                          @Nullable String threadId, WeakReference<View> owner) {
+                          @Nullable EngagementPanel.Panel threadPanel, WeakReference<View> owner) {
         boolean searchesReplies() {
-            return threadId != null || owner.get() != null;
+            return threadPanel != null || owner.get() != null;
         }
     }
 
@@ -525,16 +525,19 @@ public final class CommentsSearchFilter extends Filter {
         Search main = mainSearch;
         Search thread = threadSearch;
         if (page == EMPTY && main == EMPTY && thread == EMPTY) return EMPTY;
+        if (!Settings.COMMENT_SEARCH.get()) return EMPTY;
 
-        String panel = EngagementPanel.getLastOpenedPanelId();
-        if (isThreadPanel(panel)) {
-            return panel.equals(thread.threadId) && thread.owner.get() != null
+        EngagementPanel.Panel panel = EngagementPanel.getLastOpenedPanel();
+        if (panel == null) {
+            // A video search stays saved for reopening its comments, but must not
+            // filter other surfaces while its panel is closed.
+            return page.owner.get() != null ? page : EMPTY;
+        }
+        if (isThreadPanel(panel.id())) {
+            return panel == thread.threadPanel && thread.owner.get() != null
                     && thread.videoId.equals(VideoInformation.getVideoId()) ? thread : EMPTY;
         }
-        if (page.owner.get() != null && panel == null) {
-            return page;
-        }
-        if (panel != null && !Utils.startsWithAny(panel, COMMENTS_PANEL_ID_PREFIXES)) return EMPTY;
+        if (!Utils.startsWithAny(panel.id(), COMMENTS_PANEL_ID_PREFIXES)) return EMPTY;
         return main != EMPTY && main.videoId.equals(VideoInformation.getVideoId()) ? main : EMPTY;
     }
 
@@ -550,16 +553,18 @@ public final class CommentsSearchFilter extends Filter {
     private static void setSearch(String text, View source) {
         text = text.trim();
         List<String> terms = Collections.unmodifiableList(parseSearch(text));
-        String panel = EngagementPanel.getLastOpenedPanelId();
+        EngagementPanel.Panel panel = EngagementPanel.getLastOpenedPanel();
         String video = VideoInformation.getVideoId();
         if (PAGE_BUTTON_TAG.equals(source.getTag())) {
             pageSearch = new Search(text, terms, video, null, new WeakReference<>(source));
-        } else if (isThreadPanel(panel)) {
+        } else if (panel != null && isThreadPanel(panel.id())) {
             threadSearch = terms.isEmpty() ? EMPTY
                     : new Search(text, terms, video, panel, new WeakReference<>(source));
-        } else {
+        } else if (panel != null && Utils.startsWithAny(panel.id(), COMMENTS_PANEL_ID_PREFIXES)) {
             mainSearch = terms.isEmpty() ? EMPTY
                     : new Search(text, terms, video, null, EMPTY.owner);
+        } else {
+            return;
         }
         commentIds.clear();
         commentDecisions.clear();
@@ -777,14 +782,15 @@ public final class CommentsSearchFilter extends Filter {
             }
         }
 
-        String panelId = EngagementPanel.getLastOpenedPanelId();
+        EngagementPanel.Panel panelOccurrence = EngagementPanel.getLastOpenedPanel();
+        String panelId = panelOccurrence == null ? null : panelOccurrence.id();
         Search thread = threadSearch;
         if (thread != EMPTY && (thread.owner.get() == searchButton
-                ? !Objects.equals(thread.threadId, panelId) : isThreadPanel(panelId))) {
+                ? thread.threadPanel != panelOccurrence : isThreadPanel(panelId))) {
             threadSearch = EMPTY;
         }
-        final boolean isCommentsPanel = Utils.startsWithAny(panelId, COMMENTS_PANEL_ID_PREFIXES)
-                || isThreadPanel(panelId);
+        final boolean isCommentsPanel = panelId != null
+                && (Utils.startsWithAny(panelId, COMMENTS_PANEL_ID_PREFIXES) || isThreadPanel(panelId));
         searchButton.setVisibility(isCommentsPanel ? View.VISIBLE : View.GONE);
         if (isCommentsPanel) {
             updateSearchButtonIcon(searchButton);
@@ -877,7 +883,7 @@ public final class CommentsSearchFilter extends Filter {
                 }
             }
             View button = toolbar.findViewWithTag(PAGE_BUTTON_TAG);
-            if (!comments) {
+            if (!comments || !Settings.COMMENT_SEARCH.get()) {
                 if (button != null) toolbar.removeView(button);
                 return;
             }
@@ -929,14 +935,34 @@ public final class CommentsSearchFilter extends Filter {
         }
     }
 
+    @Nullable
+    private static CommentSearchTarget dialogTarget(View button) {
+        if (!button.isAttachedToWindow() || !button.isShown() || !Settings.COMMENT_SEARCH.get()) {
+            return null;
+        }
+        if (PAGE_BUTTON_TAG.equals(button.getTag())) {
+            Search page = pageSearch;
+            return page.owner.get() == button && EngagementPanel.getLastOpenedPanel() == null
+                    ? new CommentSearchTarget(page, null) : null;
+        }
+        EngagementPanel.Panel panel = EngagementPanel.getLastOpenedPanel();
+        if (panel == null || (!isThreadPanel(panel.id())
+                && !Utils.startsWithAny(panel.id(), COMMENTS_PANEL_ID_PREFIXES))) {
+            return null;
+        }
+        return new CommentSearchTarget(panel, VideoInformation.getVideoId());
+    }
+
     private static void showSearchDialog(Context context, View searchButton) {
+        CommentSearchTarget target = dialogTarget(searchButton);
+        if (target == null) return;
         SearchDialog.show(
                 context,
                 str("morphe_comment_search_title"),
                 str("morphe_comment_search_hint"),
                 searchForButton(searchButton).text,
                 newText -> {
-                    if (!searchButton.isAttachedToWindow()) return;
+                    if (!target.matches(dialogTarget(searchButton))) return;
                     setSearch(newText, searchButton);
                     updateSearchButtonIcon(searchButton);
                     if (!reloadComments(searchButton)) {
@@ -948,7 +974,7 @@ public final class CommentsSearchFilter extends Filter {
                 },
                 str("morphe_settings_clear"),
                 () -> {
-                    if (!searchButton.isAttachedToWindow()) return;
+                    if (!target.matches(dialogTarget(searchButton))) return;
                     setSearch("", searchButton);
                     updateSearchButtonIcon(searchButton);
                     if (!reloadComments(searchButton)) {

@@ -33,6 +33,7 @@ internal object NeutralPaletteToStringFingerprint : Fingerprint(
     strings = listOf(
         "Neutral(background=",
         ", backgroundCanvas=",
+        ", backgroundContainer=",
         ", backgroundContainerStrong=",
         ", backgroundHovered=",
         ", backgroundStrong=",
@@ -146,15 +147,95 @@ internal object ModToolHighlightBackgroundFingerprint : Fingerprint(
 )
 
 /**
- * The community drawer has an XML background, outside the Compose palette.
+ * The community drawer and other legacy screens use XML backgrounds outside the Compose palette.
  */
-internal object CommunityDrawerOnCreateViewFingerprint : Fingerprint(
-    definingClass = "Lcom/reddit/screens/drawer/community/CommunityDrawerScreen;",
+internal class LegacyScreenOnCreateViewFingerprint(screenClass: String) : Fingerprint(
+    definingClass = screenClass,
     returnType = "Landroid/view/View;",
     parameters = listOf("Landroid/view/LayoutInflater;", "Landroid/view/ViewGroup;"),
     filters = listOf(
         methodCall(definingClass = "Lcom/reddit/screen/BaseScreen;", returnType = "Landroid/view/View;"),
         opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately())
+    )
+)
+
+/**
+ * Community info reads the root from BaseScreen instead of using the returned view.
+ */
+internal object CommunityInfoOnCreateViewFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/screens/info/SubredditInfoScreen;",
+    returnType = "Landroid/view/View;",
+    parameters = listOf("Landroid/view/LayoutInflater;", "Landroid/view/ViewGroup;"),
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "Lcom/reddit/screen/BaseScreen;",
+            type = "Landroid/view/View;"
+        ),
+        resourceLiteral(ResourceType.ID, "quarantine_info")
+    )
+)
+
+internal class LegacyListItemInflateFingerprint(layout: String) : Fingerprint(
+    filters = listOf(
+        resourceLiteral(ResourceType.LAYOUT, layout),
+        methodCall(
+            parameters = listOf("Landroid/view/ViewGroup;", "I", "Landroid/view/ViewGroup;", "Z"),
+            returnType = "Landroid/view/View;"
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately())
+    )
+)
+
+internal object AlertDialogOnCreateFingerprint : Fingerprint(
+    name = "onCreate",
+    parameters = listOf("Landroid/os/Bundle;"),
+    returnType = "V",
+    filters = listOf(
+        resourceLiteral(ResourceType.ID, "parentPanel"),
+        methodCall(smali = "Landroid/view/Window;->findViewById(I)Landroid/view/View;"),
+        opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately()),
+        resourceLiteral(ResourceType.ID, "buttonPanel")
+    )
+)
+
+/**
+ * After showing the dialog, Reddit applies the tertiary background to the neutral button
+ * and then to the negative button.
+ */
+internal object AlertDialogButtonsFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("L", "Z"),
+    filters = listOf(
+        resourceLiteral(ResourceType.ID, "title_template"),
+        resourceLiteral(ResourceType.ATTR, "tertiaryButtonBackground"),
+        methodCall(
+            parameters = listOf("Landroid/content/Context;", "I"),
+            returnType = "Landroid/graphics/drawable/Drawable;"
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately()),
+        methodCall(smali = "Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V"),
+        methodCall(
+            parameters = listOf("Landroid/content/Context;", "I"),
+            returnType = "Landroid/graphics/drawable/Drawable;"
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately()),
+        methodCall(smali = "Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V")
+    )
+)
+
+/**
+ * The custom feeds list paints the space above its first row with an item decoration.
+ */
+internal object CustomFeedListDecorationConstructorFingerprint : Fingerprint(
+    name = "<init>",
+    parameters = listOf("Landroid/content/Context;", "Z", "Z"),
+    filters = listOf(
+        resourceLiteral(ResourceType.DIMEN, "single_pad"),
+        resourceLiteral(ResourceType.ATTR, "rdt_body_color"),
+        methodCall(smali = "Landroid/content/Context;->getColor(I)I"),
+        opcode(Opcode.MOVE_RESULT, MatchAfterImmediately()),
+        methodCall(smali = "Landroid/graphics/Paint;->setColor(I)V")
     )
 )
 

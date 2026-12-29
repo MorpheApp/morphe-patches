@@ -45,6 +45,7 @@ import android.text.style.ForegroundColorSpan;
 import android.util.Pair;
 import android.view.HapticFeedbackConstants;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
@@ -128,8 +129,47 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
         }
     }
 
+    /**
+     * Some custom ROMs click a list item twice for one tap: as the finger is lifted, and again
+     * after the item was shown as pressed. The second click turns a switch back.
+     * <p>
+     * Fast taps on the same switch are all used, because the finger is lifted for each of them.
+     */
+    static class DuplicateClickFilter {
+        private boolean fingerLifted;
+        private int lastTapPosition = AdapterView.INVALID_POSITION;
+        private long lastTapTimeMs;
+
+        /**
+         * Must be called before the list handles the event.
+         */
+        void onTouch(MotionEvent event) {
+            if (event.getActionMasked() == MotionEvent.ACTION_UP) fingerLifted = true;
+        }
+
+        /**
+         * @return If the click is the second one of the same tap. Clicks of a keyboard or a screen reader never are.
+         */
+        boolean isDuplicate(int position) {
+            final long now = SystemClock.elapsedRealtime();
+            if (fingerLifted) {
+                fingerLifted = false;
+                lastTapPosition = position;
+                lastTapTimeMs = now;
+                return false;
+            }
+            final long elapsed = now - lastTapTimeMs;
+            if (position != lastTapPosition || elapsed >= ClickDebouncer.FAST_CLICK_MS) return false;
+
+            Logger.printDebug(() -> "Ignoring second click of the same tap, position: " + position
+                    + " after: " + elapsed + "ms");
+            return true;
+        }
+    }
+
     private class DebouncedListView extends ListView {
         private final ClickDebouncer debouncer = new ClickDebouncer();
+        private final DuplicateClickFilter duplicateFilter = new DuplicateClickFilter();
 
         public DebouncedListView(Context context) {
             super(context);
@@ -148,8 +188,17 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
             super.setAdapter(DependencyHint.wrap(adapter));
         }
 
+        @SuppressLint("ClickableViewAccessibility")
+        @Override
+        public boolean onTouchEvent(MotionEvent event) {
+            duplicateFilter.onTouch(event);
+            return super.onTouchEvent(event);
+        }
+
         @Override
         public boolean performItemClick(View view, int position, long id) {
+            if (duplicateFilter.isDuplicate(position)) return true;
+
             Object item = getAdapter().getItem(position);
             if (openDependency(item)) return true;
 
@@ -167,13 +216,21 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
     private class DebouncedItemClickListener implements AdapterView.OnItemClickListener {
         private final AdapterView.OnItemClickListener originalListener;
         private final ClickDebouncer debouncer = new ClickDebouncer();
+        private final DuplicateClickFilter duplicateFilter = new DuplicateClickFilter();
 
-        DebouncedItemClickListener(AdapterView.OnItemClickListener originalListener) {
+        @SuppressLint("ClickableViewAccessibility")
+        DebouncedItemClickListener(ListView listView, AdapterView.OnItemClickListener originalListener) {
             this.originalListener = originalListener;
+            listView.setOnTouchListener((view, event) -> {
+                duplicateFilter.onTouch(event);
+                return false;
+            });
         }
 
         @Override
         public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+            if (duplicateFilter.isDuplicate(position)) return;
+
             Object item = parent.getAdapter().getItem(position);
             if (openDependency(item)) return;
 
@@ -199,7 +256,7 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
                 if (listView != null) {
                     AdapterView.OnItemClickListener originalListener = listView.getOnItemClickListener();
                     if (originalListener != null && !(originalListener instanceof DebouncedItemClickListener)) {
-                        listView.setOnItemClickListener(new DebouncedItemClickListener(originalListener));
+                        listView.setOnItemClickListener(new DebouncedItemClickListener(listView, originalListener));
                     }
                     ListAdapter adapter = listView.getAdapter();
                     ListAdapter hintAdapter = DependencyHint.wrap(adapter);

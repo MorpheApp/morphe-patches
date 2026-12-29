@@ -125,7 +125,7 @@ Simvolu hər yerdə dəyişdirmək üçün təkrar yamaqlayın və 'Tətbiq simv
 
 YouTube Premium istifadəçisisinizsə, bu tənzimləmə tələb olunmaya bilər"</string>
   <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_spoof_video_streams_unavailable_summary">Bu funksiyadan istifadə etmək üçün \'Morphe MicroG axın spoofinqi\'ni söndürün</string>
+  <string name="morphe_spoof_video_streams_unavailable_summary">Bu xüsusiyyəti istifadə etmək üçün \'Morphe MicroG yayım saxtalaşdırmanı\" bağla</string>
   <string name="morphe_spoof_video_streams_ai_hint">Oxunmayan, daim yüklənən və ya buferlənməyən, yaxud oxutma xətası və ya \"məzmun əlçatan deyil\" mesajı göstərən videoları düzəldir</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Hər hansı qəbuledici yayımları əldə etmək olmadı</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
@@ -374,10 +374,10 @@ Daxil olmaq üçün aşağıda davam et-i vurun"</string>
   <string name="morphe_remove_viewer_discretion_dialog_title">İzləyici ehtiyat pəncərəsin çıxart</string>
   <string name="morphe_remove_viewer_discretion_dialog_summary">Bu, yaş məhdudiyyətini ötürmür. Sadəcə bunu birbaşa qəbul edir</string>
   <!-- misc.spoof.microGStreamSpoofingPatch -->
-  <string name="morphe_microg_stream_spoofing_title">Morphe MicroG axın spoofinqi</string>
+  <string name="morphe_microg_stream_spoofing_title">Morphe MicroG yayım saxtalaşdırma</string>
   <string name="morphe_microg_stream_spoofing_entry_1">Qapalıdı</string>
-  <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG lokal spoofinq (tövsiyə olunur)</string>
-  <string name="morphe_microg_stream_spoofing_entry_3">Morphe MicroG API spoofinq</string>
+  <string name="morphe_microg_stream_spoofing_entry_2">Morphe MicroG yerli saxtalaşdırma (tövsiyə olunur)</string>
+  <string name="morphe_microg_stream_spoofing_entry_3">Morphe MicroG API saxtalaşdırma</string>
   <string name="morphe_microg_stream_spoofing_unsupported_toast">MicroG-ni yeniləyin. Quraşdırılmış versiya stream spoofing-i dəstəkləmir</string>
   <string name="morphe_microg_stream_spoofing_dialog_title">Morphe MicroG stream spoofing işləmir</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
@@ -389,11 +389,13 @@ Oxutmanı düzəltmək üçün \"Video axınlarını saxtələşdir\" funksiyas�
   <string name="morphe_spoof_app_version_title">Tətbiq versiyasını saxtalaşdır</string>
   <string name="morphe_spoof_app_version_ai_hint">Tətbiqin köhnə görünüşünü və tərtibatını geri qaytar</string>
   <string name="morphe_spoof_app_version_summary">Köhnə UI xüsusiyyətlərini qaytarmaq üçün serveri daha köhnə tətbiq versiyasını istifadə etdiyinizi düşünməyə inandırır</string>
-  <string name="morphe_spoof_app_version_user_dialog_message">"Tətbiq versiyası köhnə versiyaya saxtalaşdırılacaq.
+  <string name="morphe_spoof_app_version_user_dialog_message">"Tətbiqin versiyası köhnə versiyaya saxta göstəriləcək.
 
-Bu tətbiqin görünüşün və xüsusiyyətlərin dəyişdirəcək, lakin bilinməyən yan təsirlər ola bilər.
+Bu, tətbiqin görünüşünü və funksiyalarını dəyişəcək, lakin tətbiqdə xətalar və digər nasazlıqlar yarana bilər.
 
-Sonradan qapadılarsa, UI səhvlərin önləmək üçün tətbiq məlumatların silmək tövsiyə olunur"</string>
+Bu funksiyadan istifadə etmək əvəzinə, Morphe Manager-in ekspert rejimindən istifadə edərək tətbiqin dəstəklənən köhnə versiyasını yamaqlamaq tövsiyə olunur.
+
+Sonradan söndürülərsə, interfeys xətalarının qarşısını almaq üçün tətbiq məlumatlarını təmizləmək tövsiyə olunur"</string>
   <string name="morphe_spoof_app_version_target_title">Saxta tətbiq versiyası hədəfi</string>
   <!-- misc.framerate.baseAppRefreshRatePatch -->
   <string name="morphe_app_refresh_rate_title">Tətbiq yeniləmə sürəti</string>

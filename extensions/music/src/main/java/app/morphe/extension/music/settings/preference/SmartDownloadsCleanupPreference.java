@@ -46,7 +46,7 @@ public class SmartDownloadsCleanupPreference extends SmartDownloadsPreference {
         CustomDialogListPreference.createActionListDialog(context, str("morphe_music_smart_downloads_clear_title"),
                 options, which -> {
                     switch (which) {
-                        case 0 -> showCleanupPreview(context);
+                        case 0 -> showCleanupPreview(context, () -> {});
                         case 1 -> showSongBySongDelete(context);
                         case 2 -> showProtectToggleDialog(context);
                         case 3 -> confirmClearAll(context);
@@ -54,7 +54,10 @@ public class SmartDownloadsCleanupPreference extends SmartDownloadsPreference {
                 }).show();
     }
 
-    private void showCleanupPreview(Context context) {
+    /**
+     * @param onCleaned Called after songs were removed.
+     */
+    public static void showCleanupPreview(Context context, Runnable onCleaned) {
         SmartDownloadsManager manager = SmartDownloadsManager.getInstance();
         List<SmartDownloadTrack> candidates = manager.getCleanupCandidates();
         if (candidates.isEmpty()) {
@@ -80,6 +83,7 @@ public class SmartDownloadsCleanupPreference extends SmartDownloadsPreference {
                     Utils.showToastShort(removed < 0
                             ? str("morphe_music_smart_downloads_remove_unavailable")
                             : str("morphe_music_smart_downloads_preview_cleaned", removed));
+                    onCleaned.run();
                 })
                 .setCancelButton()
                 .show();

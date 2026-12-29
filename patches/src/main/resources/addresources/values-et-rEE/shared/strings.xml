@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Liiguta üles</string>
   <string name="morphe_settings_move_down">Liiguta alla</string>
   <string name="morphe_settings_color_invalid">Vigane värv</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">Ei ole number: %s</string>
   <string name="morphe_settings_restart_title">Vajalik taaskäivitus</string>
   <string name="morphe_settings_restart_dialog_message">Selle muudatuse jõustumiseks taaskäivitage rakendus</string>
   <string name="morphe_settings_restart">Taaskäivita</string>
@@ -251,11 +253,11 @@ Vana MicroG-d ei saa uueks versiooniks uuendada. Puuduta veebilehe avamiseks, se
 
 Palun uuenda MicroG uusimale versioonile v%2$s"</string>
   <string name="microg_dialog_ignore_text">Eira</string>
-  <string name="microg_dialog_conflict_message">"Installitud MicroG versioon ei ole Morphe poolt soovitata:
+  <string name="microg_dialog_conflict_message">"Installitud MicroG versioon ei ole Morphe poolt soovitatud:
 
 %s
 
-Puudutage, et see eemaldada, avage seejärel see rakendus uuesti ja installige MicroG RE"</string>
+Puudutage, et see eemaldada, avage seejärel see rakendus uuesti ja installige Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">Eemalda</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG-il ei ole luba taustal töötada.

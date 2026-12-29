@@ -30,6 +30,7 @@ import app.morphe.extension.shared.innertube.Menu.MenuNavigationItemRenderer;
 import app.morphe.extension.shared.ui.ChoiceGroup;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.SheetBottomDialog;
 import app.morphe.extension.shared.ui.SliderMoved;
 
 /**
@@ -113,26 +114,17 @@ public final class SmartLoudnessMenuPatch {
     }
 
     private static void addTargetViews(Context context, LinearLayout content) {
-        LinearLayout targetRow = new LinearLayout(context);
-        TextView targetLabel = CustomDialog.createBoldText(context,
-                str("morphe_music_smart_loudness_target_title"), TEXT_SIZE_TITLE);
-        targetRow.addView(targetLabel, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
-        TextView targetValue = CustomDialog.createText(context,
-                targetText(SmartLoudnessPatch.target()), TEXT_SIZE_TITLE);
-        targetRow.addView(targetValue);
-        content.addView(targetRow);
-
-        SeekBar slider = new SeekBar(context);
-        slider.setContentDescription(str("morphe_music_smart_loudness_target_title"));
-        slider.setMax(SmartLoudnessPatch.MAX_TARGET - SmartLoudnessPatch.MIN_TARGET);
-        slider.setProgress(SmartLoudnessPatch.target() - SmartLoudnessPatch.MIN_TARGET);
+        String title = str("morphe_music_smart_loudness_target_title");
+        TextView targetValue = addTitleRow(context, content, title, targetText(SmartLoudnessPatch.target()), 0);
+        SeekBar slider = addSlider(context, content, title,
+                SmartLoudnessPatch.MAX_TARGET - SmartLoudnessPatch.MIN_TARGET,
+                SmartLoudnessPatch.target() - SmartLoudnessPatch.MIN_TARGET);
         slider.setOnSeekBarChangeListener((SliderMoved) (bar, progress, fromUser) -> {
             if (!fromUser) return;
             final int target = SmartLoudnessPatch.MIN_TARGET + progress;
             Settings.SMART_LOUDNESS_TARGET.save(target);
             targetValue.setText(targetText(target));
         });
-        content.addView(slider);
 
         LinearLayout limits = new LinearLayout(context);
         limits.addView(CustomDialog.createText(context, targetText(SmartLoudnessPatch.MIN_TARGET), TEXT_SIZE_CAPTION),
@@ -207,20 +199,10 @@ public final class SmartLoudnessMenuPatch {
     }
 
     private static void addSongBoostViews(Context context, LinearLayout content) {
-        LinearLayout boostRow = new LinearLayout(context);
-        boostRow.setPadding(0, Dim.dp16, 0, 0);
-        TextView boostLabel = CustomDialog.createBoldText(context,
-                str("morphe_music_smart_loudness_song_boost"), TEXT_SIZE_TITLE);
-        boostRow.addView(boostLabel, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
-        TextView boostValue = CustomDialog.createText(context,
-                songBoostText(SmartLoudnessPatch.songBoostPercent()), TEXT_SIZE_TITLE);
-        boostRow.addView(boostValue);
-        content.addView(boostRow);
-
-        SeekBar slider = new SeekBar(context);
-        slider.setContentDescription(str("morphe_music_smart_loudness_song_boost"));
-        slider.setMax(SmartLoudnessPatch.MAX_SONG_BOOST_PERCENT);
-        slider.setProgress(SmartLoudnessPatch.songBoostPercent());
+        String title = str("morphe_music_smart_loudness_song_boost");
+        final int percent = SmartLoudnessPatch.songBoostPercent();
+        TextView boostValue = addTitleRow(context, content, title, songBoostText(percent), Dim.dp16);
+        SeekBar slider = addSlider(context, content, title, SmartLoudnessPatch.MAX_SONG_BOOST_PERCENT, percent);
         slider.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             private boolean tracking;
 
@@ -242,9 +224,32 @@ public final class SmartLoudnessMenuPatch {
                 saveSongBoost(bar);
             }
         });
-        content.addView(slider);
         content.addView(CustomDialog.createText(context,
                 str("morphe_music_smart_loudness_song_boost_summary"), TEXT_SIZE_BODY));
+    }
+
+    /**
+     * @return The view of the value, at the end of the row.
+     */
+    private static TextView addTitleRow(Context context, LinearLayout content, String title, String value,
+                                        int topPadding) {
+        LinearLayout row = new LinearLayout(context);
+        row.setPadding(0, topPadding, 0, 0);
+        row.addView(CustomDialog.createBoldText(context, title, TEXT_SIZE_TITLE),
+                new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
+        TextView valueView = CustomDialog.createText(context, value, TEXT_SIZE_TITLE);
+        row.addView(valueView);
+        content.addView(row);
+        return valueView;
+    }
+
+    private static SeekBar addSlider(Context context, LinearLayout content, String title, int max, int progress) {
+        SeekBar slider = SheetBottomDialog.createSlider(context);
+        slider.setContentDescription(title);
+        slider.setMax(max);
+        slider.setProgress(progress);
+        content.addView(slider, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        return slider;
     }
 
     private static void saveSongBoost(SeekBar slider) {

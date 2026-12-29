@@ -43,6 +43,8 @@ public class LRCLIBProviderTest {
             new Answer(Requester.HTTP_STATUS_CODE_TOO_MANY_REQUESTS, "{\"statusCode\":429}");
     private static final Answer NOT_FOUND =
             new Answer(Requester.HTTP_STATUS_CODE_NOT_FOUND, "{\"statusCode\":404}");
+    private static final Answer SERVER_ERROR = new Answer(500, "");
+    private static final Answer NO_RESULTS = new Answer(Requester.HTTP_STATUS_CODE_SUCCESS, "[]");
     private static final String ENTRY = "{\"id\":1,\"trackName\":\"Blue Sky\","
             + "\"artistName\":\"Some Artist\",\"duration\":200,";
     private static final Answer PLAIN_ENTRY =
@@ -105,6 +107,24 @@ public class LRCLIBProviderTest {
         answers.put(SEARCH, RATE_LIMITED);
         List<Lyrics.ScoredLyrics> candidates = new LRCLIBProvider().fetchCandidates(TRACK);
         assertEquals(1, candidates.size());
+    }
+
+    @Test
+    public void failedExactLookupIsSearched() throws Exception {
+        answers.put(EXACT, SERVER_ERROR);
+        answers.put(SEARCH, SYNCED_RESULTS);
+        assertLookUp(new LRCLIBProvider().fetch(TRACK));
+
+        answers.put(SEARCH, NO_RESULTS);
+        assertThrows(IOException.class, () -> new LRCLIBProvider().fetch(TRACK));
+    }
+
+    @Test
+    public void plainExactMatchIsKeptIfTheSearchFails() throws Exception {
+        answers.put(EXACT, PLAIN_ENTRY);
+        answers.put(SEARCH, SERVER_ERROR);
+        assertLookUp(new LRCLIBProvider().fetch(TRACK));
+        assertEquals(1, new LRCLIBProvider().fetchCandidates(TRACK).size());
     }
 
     @Test

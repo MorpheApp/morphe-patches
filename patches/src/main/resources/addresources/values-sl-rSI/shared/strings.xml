@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Premakni navzgor</string>
   <string name="morphe_settings_move_down">Premakni navzdol</string>
   <string name="morphe_settings_color_invalid">Neveljavna barva</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">Ni številka: %s</string>
   <string name="morphe_settings_restart_title">Potreben je ponovni zagon</string>
   <string name="morphe_settings_restart_dialog_message">Ponovno zaženite aplikacijo, da bo ta sprememba začela veljati</string>
   <string name="morphe_settings_restart">Ponovni zagon</string>
@@ -251,11 +253,11 @@ Najprej ne odstranite starega MicroG, da bodo lahko vaši računi kopirani v nov
 
 Prosimo, posodobite MicroG na najnovejšo različico v%2$s"</string>
   <string name="microg_dialog_ignore_text">Prezri</string>
-  <string name="microg_dialog_conflict_message">"Nameščeni MicroG ni priporočen s strani Morphe:
+  <string name="microg_dialog_conflict_message">"Namiščeni MicroG ni priporočen s strani Morphe:
 
 %s
 
-Kliknite za raznameščanje, nato ponovno odprite to aplikacijo in namestite MicroG RE"</string>
+Tapnite za raznamestitev, nato ponovno odprite to aplikacijo in namestite Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">Odstrani</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG nima dovoljenja za delovanje v ozadju.

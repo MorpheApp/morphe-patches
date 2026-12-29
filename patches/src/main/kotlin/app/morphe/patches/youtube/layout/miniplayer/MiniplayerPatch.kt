@@ -35,6 +35,7 @@ import app.morphe.patches.shared.misc.settings.preference.seekBarPreference
 import app.morphe.patches.shared.misc.videoformat.hookAdaptiveFormat
 import app.morphe.patches.youtube.layout.player.buttons.addPlayerBottomButton
 import app.morphe.patches.youtube.layout.player.buttons.playerOverlayButtonsHookPatch
+import app.morphe.patches.youtube.misc.commandrouter.commandRouterHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_31_or_greater
@@ -55,6 +56,7 @@ import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.shared.SeekbarOnDrawFingerprint
+import app.morphe.patches.youtube.shared.hookVideoIntentInterceptor
 import app.morphe.patches.youtube.shared.openVideoIntentPatch
 import app.morphe.patches.youtube.shared.startVideoInformerPatch
 import app.morphe.patches.youtube.video.format.videoFormatPatch
@@ -96,6 +98,7 @@ val miniplayerPatch = patch(
         playerOverlayButtonsHookPatch,
         videoFormatPatch,
         openVideoIntentPatch,
+        commandRouterHookPatch,
         videoInformationPatch,
         fixProtoLibraryPatch,
     )
@@ -199,6 +202,13 @@ val miniplayerPatch = patch(
             literal,
             "$EXTENSION_CLASS->$extensionMethod(Z)Z"
         )
+
+        // region Open videos after the player is dismissed.
+
+        // Without this the screen stays covered by the scrim of the dismissed player, which takes all the touches.
+        hookVideoIntentInterceptor("Lapp/morphe/extension/youtube/patches/LoadVideoPatch;", "openVideoAfterDismiss")
+
+        // endregion
 
         // region Disable resuming miniplayer (Continue watching)
 

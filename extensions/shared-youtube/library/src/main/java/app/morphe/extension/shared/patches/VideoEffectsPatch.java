@@ -9,6 +9,7 @@ package app.morphe.extension.shared.patches;
 
 import static app.morphe.extension.shared.StringRef.str;
 
+import android.graphics.Point;
 import android.graphics.SurfaceTexture;
 import android.hardware.DataSpace;
 import android.media.Image;
@@ -23,6 +24,7 @@ import android.os.Build;
 import android.os.SystemClock;
 import android.util.Base64;
 import android.view.Surface;
+import android.view.WindowManager;
 
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
@@ -114,6 +116,8 @@ public final class VideoEffectsPatch {
             varying vec2 vTexOrigin;
             varying vec2 vTexAxisX;
             varying vec2 vTexAxisY;
+            // Position in pixels of the video, as the video can be drawn larger than it is.
+            #define videoFragCoord vec4(floor(vUv * uResolution) + 0.5, gl_FragCoord.zw)
 
             // Effects are made for SDR colors. HDR colors up to the brightness of SDR white use the
             // values up to HDR_WHITE, and brighter colors are compressed into the values above it.
@@ -362,7 +366,6 @@ public final class VideoEffectsPatch {
     private static int videoTransferLocation = -1;
     private static int hdrOutputLocation = -1;
     private static int textureTransformLocation = -1;
-    private static final int[] viewport = new int[4];
 
     /**
      * Values of the uVideoTransfer uniform.
@@ -455,6 +458,26 @@ public final class VideoEffectsPatch {
      */
     @Nullable
     private static volatile String lastEffectVideoId;
+
+    /**
+     * Low qualities of a video can have a slightly different aspect ratio, because their size is rounded.
+     * A larger value distorts the picture.
+     */
+    private static final float SURFACE_ASPECT_RATIO_TOLERANCE = 0.02f;
+
+    /**
+     * Size of the video, and of the surface that it is drawn on.
+     */
+    private static volatile int videoWidth;
+    private static volatile int videoHeight;
+    private static int surfaceWidth;
+    private static int surfaceHeight;
+
+    /**
+     * The video that the surface size is used for.
+     */
+    @Nullable
+    private static String surfaceVideoId;
 
     /**
      * If the app was last told to draw with the OpenGL renderer.
@@ -653,7 +676,7 @@ public final class VideoEffectsPatch {
      * the app keeps the program.
      */
     private static String createFragmentShader(String customEffectCode) {
-        return FRAGMENT_SHADER_FUNCTIONS + customEffectCode + "\n" + """
+        return FRAGMENT_SHADER_FUNCTIONS + customEffectCode.replace("gl_FragCoord", "videoFragCoord") + "\n" + """
                 void main() {
                     vec3 c = uEffect == 1 ? customEffect(vUv) : pick(vUv);
                     if (uVideoTransfer != 0) c = hdrEffectToOutput(c);
@@ -894,6 +917,71 @@ public final class VideoEffectsPatch {
 
     /**
      * Injection point.
+     * Called on the main thread before the app gives the surface the size of the video.
+     * <p>
+     * If the size of a surface changes, Android scales the frame that is still shown as if it already had
+     * the new size. Frames of the decoder are scaled to the surface, but frames drawn with OpenGL are not,
+     * so the video is zoomed until the next frame is drawn. To prevent that, the surface is as large as
+     * the screen and keeps its size if the quality changes, also to a quality larger than the screen.
+     */
+    public static void setVideoSize(int width, int height) {
+        videoWidth = width;
+        videoHeight = height;
+        try {
+            if (width > 0 && height > 0 && isEnabled() && glVideoRendererUsed) {
+                Point screen = new Point();
+                Utils.getContext().getSystemService(WindowManager.class).getDefaultDisplay().getRealSize(screen);
+                final int screenLong = Math.max(screen.x, screen.y);
+                final int screenShort = Math.min(screen.x, screen.y);
+                final float screenScale = Math.min(
+                        (float) screenLong / Math.max(width, height),
+                        (float) screenShort / Math.min(width, height));
+
+                String videoId = currentVideoId;
+                // The screen of a foldable can become larger while the video plays.
+                // The app also uses this size for the aspect ratio of the player.
+                // Qualities with another aspect ratio, such as with black bars, need another surface size.
+                if (videoId != null && videoId.equals(surfaceVideoId)
+                        && surfaceWidth >= width * screenScale * (1 - SURFACE_ASPECT_RATIO_TOLERANCE)
+                        && Math.abs((float) width * surfaceHeight / (height * (float) surfaceWidth) - 1)
+                        < SURFACE_ASPECT_RATIO_TOLERANCE) {
+                    Logger.printDebug(() -> "Video size changed to: " + width + "x" + height
+                            + ", keeping surface size: " + surfaceWidth + "x" + surfaceHeight);
+                    return;
+                }
+
+                final float scale = Math.max(1, screenScale);
+                surfaceVideoId = videoId;
+                surfaceWidth = Math.round(width * scale);
+                surfaceHeight = Math.round(height * scale);
+                Logger.printDebug(() -> "Video size changed to: " + width + "x" + height
+                        + ", new surface size: " + surfaceWidth + "x" + surfaceHeight);
+                return;
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "setVideoSize failure", ex);
+        }
+        surfaceVideoId = null;
+        surfaceWidth = width;
+        surfaceHeight = height;
+    }
+
+    /**
+     * Injection point.
+     */
+    public static int getSurfaceWidth() {
+        return surfaceWidth;
+    }
+
+    /**
+     * Injection point.
+     */
+    public static int getSurfaceHeight() {
+        return surfaceHeight;
+    }
+
+    /**
+     * Injection point.
      * Server configs can draw videos without DRM on a secure surface view.
      * Videos with DRM still get a secure surface view, as the app picks it before this check.
      */
@@ -1011,8 +1099,7 @@ public final class VideoEffectsPatch {
 
         GLES20.glUniform1i(effectLocation, isEnabled() ? 1 : 0);
         GLES20.glUniform1f(timeLocation, (SystemClock.elapsedRealtime() % TIME_WRAP_MILLISECONDS) / 1000f);
-        GLES20.glGetIntegerv(GLES20.GL_VIEWPORT, viewport, 0);
-        GLES20.glUniform2f(resolutionLocation, viewport[2], viewport[3]);
+        GLES20.glUniform2f(resolutionLocation, videoWidth, videoHeight);
         GLES20.glUniform1i(videoTransferLocation, videoTransfer);
         GLES20.glUniform1i(hdrOutputLocation, hdrOutput ? 1 : 0);
     }

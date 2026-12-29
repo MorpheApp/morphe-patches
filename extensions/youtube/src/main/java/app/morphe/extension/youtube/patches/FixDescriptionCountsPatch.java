@@ -14,14 +14,19 @@ import java.util.List;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
+import app.morphe.extension.youtube.settings.Settings;
 
 /**
  * The like and view counts of the description header roll from an older count to the current count,
  * but the app shows the older count without rolling. The header then shows the counts as its other
  * factoids, such as the upload date, which show only their current value.
+ * <p>
+ * The like count is removed instead if it is hidden.
  */
 @SuppressWarnings("unused")
 public final class FixDescriptionCountsPatch {
+
+    private static final boolean HIDE_LIKE_COUNT = Settings.HIDE_LIKE_COUNT.get();
 
     private static final String DESCRIPTION_HEADER_TEMPLATE = "video_description_header.e";
 
@@ -39,6 +44,10 @@ public final class FixDescriptionCountsPatch {
      * Factoid of the like count, with a factoid for each like state.
      */
     private static final int LIKE_FACTOID_FIELD = 2428;
+    /**
+     * Factoids of the like count. Old app versions get it as another message.
+     */
+    private static final int[] LIKE_FACTOID_FIELDS = {LIKE_FACTOID_FIELD, 327708604};
     /**
      * Key of the like count of the app for the video, which the factoid shows instead of the value of its factoids.
      */
@@ -71,13 +80,19 @@ public final class FixDescriptionCountsPatch {
                 }
             }
 
-            // The factoid of the like count shows the like count of the app, which is as old as the older value,
-            // so it shows the current value of its factoid of the like state instead.
-            for (ProtoNode likeFactoid : ProtoNode.findMessages(root, LIKE_FACTOID_FIELD)) {
-                ProtoNode likeCount = ProtoNode.field(likeFactoid.children, LIKE_FACTOID_LIKE_COUNT_FIELD);
-                if (likeCount != null) {
-                    likeCount.remove();
-                    changed = true;
+            if (HIDE_LIKE_COUNT) {
+                for (int field : LIKE_FACTOID_FIELDS) {
+                    for (ProtoNode likeFactoid : ProtoNode.findMessages(root, field)) {
+                        // The item of the list of counts, as an item without its count is laid out as an empty column.
+                        likeFactoid.getParent().remove();
+                        changed = true;
+                    }
+                }
+            } else {
+                // The factoid of the like count shows the like count of the app, which is as old as the older value,
+                // so it shows the current value of its factoid of the like state instead.
+                for (ProtoNode likeFactoid : ProtoNode.findMessages(root, LIKE_FACTOID_FIELD)) {
+                    changed |= ProtoNode.removeFields(likeFactoid.children, LIKE_FACTOID_LIKE_COUNT_FIELD);
                 }
             }
 

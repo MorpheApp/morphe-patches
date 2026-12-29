@@ -32,7 +32,10 @@ public final class LiquidGlassSettings {
         return false; // Modified during patching.
     }
 
-    private static boolean isActive(BooleanSetting surface) {
+    /**
+     * @param surface The setting of where the liquid glass is drawn.
+     */
+    public static boolean isActive(BooleanSetting surface) {
         return isPatchIncluded() && Settings.LIQUID_GLASS.get() && surface.get();
     }
 
@@ -52,8 +55,16 @@ public final class LiquidGlassSettings {
         return isActive(Settings.LIQUID_GLASS_BADGES);
     }
 
-    public static boolean isPlayerButtonsActive() {
-        return isActive(Settings.LIQUID_GLASS_PLAYER_BUTTONS);
+    public static boolean isSnackbarActive() {
+        return isActive(Settings.LIQUID_GLASS_SNACKBAR);
+    }
+
+    /**
+     * @return If the top bar is liquid glass, which takes the place of its other glass. There is no simpler liquid
+     * glass for it, so before Android 13 it keeps the other glass.
+     */
+    public static boolean isTopBarActive() {
+        return LiquidGlassEngine.SUPPORTED && isActive(Settings.LIQUID_GLASS_TOP_BAR);
     }
 
     /**

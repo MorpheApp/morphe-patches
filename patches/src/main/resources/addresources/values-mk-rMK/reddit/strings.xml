@@ -84,6 +84,19 @@ Second \"item\" text"</string>
   <string name="morphe_feed_cards_stack_dim_amount_summary">Колку картичките во слојот се blending во позадината. 0 го исклучува ова</string>
   <string name="morphe_feed_cards_stack_blur_amount_title">Заматување на стопката</string>
   <string name="morphe_feed_cards_stack_blur_amount_summary">Колку картички во стопката се заматени. 0 го исклучува заматувањето</string>
+  <!-- layout.postcardstyle.postCardStylePatch -->
+  <string name="morphe_post_card_style_preview">Преглед на разгледница</string>
+  <string name="morphe_post_card_style_title">Стил на разгледница</string>
+  <string name="morphe_post_card_style_summary">Како изгледаат објавите со слика, галерија или видео во фидовите</string>
+  <string name="morphe_post_card_style_entry_reddit">Reddit стандардно</string>
+  <string name="morphe_post_card_style_entry_fade">Нежно заbleduvanje</string>
+  <string name="morphe_post_card_style_entry_match">Усогласување на бојата</string>
+  <string name="morphe_post_card_style_entry_full">Цела слика</string>
+  <string name="morphe_post_card_buttons_title">Копчиња на картичката</string>
+  <string name="morphe_post_card_buttons_summary">Стакло за копчињата што лебдат над сликата. Матирано и заматнување на бојата на она што е зад нив на Android 14 и понови верзии</string>
+  <string name="morphe_post_card_buttons_entry_frosted">Матирано</string>
+  <string name="morphe_post_card_buttons_entry_clear">Прозирно</string>
+  <string name="morphe_post_card_buttons_entry_color">Боја</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Аватари со висок квалитет</string>
   <string name="morphe_high_quality_avatars_summary">Прикажува кориснички аватари во полна резолуција</string>
@@ -97,6 +110,18 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_title">Почетна страница</string>
   <string name="morphe_change_start_page_entry_default">Почетна (стандардна)</string>
   <string name="morphe_change_start_page_custom_feed">Персонализиран фид…</string>
+  <!-- layout.blockedcomments.showBlockedCommentsPatch -->
+  <string name="morphe_show_blocked_comments_title">Прикажи коментари од корисници кои те блокирале</string>
+  <string name="morphe_show_blocked_comments_summary">Коментарите што изгледаат како избришани се пребаруваат на reddit.com без вашата најава. Сè уште не можете да им одговорите на корисниците кои ве блокирале</string>
+  <string name="morphe_show_blocked_comments_on_tap_title">Вчитај ги скриените коментари само при допир</string>
+  <string name="morphe_show_blocked_comments_on_tap_summary">Објавите се отвораат побрзо. На местото на секој коментар што може да биде скриен, се прикажува копче</string>
+  <string name="morphe_show_blocked_comments_label">u/%s - Ве блокира</string>
+  <string name="morphe_show_blocked_comments_button">Прикажи скриен коментар</string>
+  <string name="morphe_show_blocked_comments_loading">Вчитање на скриен коментар</string>
+  <string name="morphe_show_blocked_comments_dialog_title">Скриен коментар</string>
+  <string name="morphe_show_blocked_comments_refresh">Освежете ја објавата за да го видите на неговото место</string>
+  <string name="morphe_show_blocked_comments_not_found">Не е пронајден ниту со вашата најава. Коментарот беше избришан или не може да се совпаднале</string>
+  <string name="morphe_show_blocked_comments_failed">Не може да се вчита коментарот. Обидете се повторно подоцна</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Одржувај ја лентата видлива при скролање</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Ја одржува долната导航 лента видлива додека скролате</string>
@@ -167,6 +192,9 @@ Second \"item\" text"</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">Задржи ја позицијата на фидот</string>
   <string name="morphe_keep_feed_position_summary">Го држи фидот на истата позиција по затворање на објава, слика или видео, наместо да ја помести отворената објава на врвот</string>
+  <!-- layout.feedscroll.feedFollowSwipePatch -->
+  <string name="morphe_feed_follows_swipe_title">Фидото ги следи прелистаните објави</string>
+  <string name="morphe_feed_follows_swipe_summary">По прелистување меѓу објавите, фидото е на последно прегледаната објава наместо на објавата што била прво отворена</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">Филтри за Flair</string>
   <string name="morphe_flair_filters_ai_hint">Блокирај или исклучи објави со специфични ознаки за теми во subreddit</string>
@@ -435,6 +463,11 @@ Second \"item\" text"</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Пребарај скриени профили</string>
   <string name="morphe_search_hidden_profiles_summary">Овозможува пребарувањето на профили да ги најде објавите на профили кои ги кријат своите објави или коментари</string>
+  <!-- layout.profile.hidden.showHiddenProfileActivityPatch -->
+  <string name="morphe_show_hidden_profile_activity_title">Прикажи skjени активности на профилот</string>
+  <string name="morphe_show_hidden_profile_activity_summary">Ги прикажува објавите и коментарите на профилите што ги кријат, користејќи го пребарувањето на Reddit. Некои може да недостасуваат</string>
+  <string name="morphe_show_hidden_profile_notice_title">Прикажи известување за скриен профил</string>
+  <string name="morphe_show_hidden_profile_notice_summary">Го задржува известувањето на Reddit над објавите и коментарите на скриен профил</string>
   <!-- layout.relatedposts.hideRelatedPostsSectionPatch -->
   <string name="morphe_hide_related_posts_section_title">Скриј ја секцијата \"Поврзани објави\"</string>
   <string name="morphe_hide_related_posts_section_summary">Ја крие секцијата \"Поврзани објави\" под коментарите на објавата</string>
@@ -456,6 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Зачувај</string>
   <string name="morphe_quick_button_entry_follow">Следи објава</string>
   <string name="morphe_quick_button_entry_hide">Скриј</string>
+  <string name="morphe_quick_buttons_action_failed">Не можевме да ја извршиме оваа акција. Обидете се со копчето Сподели.</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Исклучи искачувачки прозорец за screenshots</string>
   <string name="morphe_disable_screenshot_popup_summary">Го исклучува искачувачкиот прозорец што се појавува кога се прави screenshot</string>
@@ -807,10 +841,19 @@ Second \"item\" text"</string>
   <string name="morphe_redgifs_hd_summary">Пушта HD Redgifs видео. HD видеата се поголеми и можат да застанат за да се вчитаат</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_screen_sidebar_title">Странично мени</string>
+  <string name="morphe_navigation_sidebar_screen_summary">Поставки на Morphe, прилагодени фидови и скриени полици</string>
   <string name="morphe_screen_filters_title">Филтри</string>
   <string name="morphe_about_summary">Верзија на patch и официјални линкови</string>
   <string name="morphe_ads_and_filters_screen_title">Реклами и филтри</string>
-  <string name="morphe_ads_screen_summary">Реклами, филтри за содржина, прегледани објави и филтри за клучни зборови</string>
+  <string name="morphe_ads_screen_summary">Реклами, филтри за содржина, прегледани објави и содржина за возрасни</string>
+  <string name="morphe_ads_section_mature_title">Содржина за возрасни</string>
+  <string name="morphe_appearance_screen_title">Изглед</string>
+  <string name="morphe_appearance_section_fonts_title">Фонтови и текст</string>
+  <string name="morphe_appearance_section_icons_title">Икони и аватари</string>
+  <string name="morphe_appearance_section_post_cards_title">Фид и картички за објави</string>
+  <string name="morphe_appearance_post_cards_screen_summary">Стил на картички, заоблени картички, големина на медиуми и мрежа за таблет</string>
+  <string name="morphe_appearance_section_theme_title">Тема</string>
+  <string name="morphe_appearance_theme_screen_summary">Теми, преглед и бои</string>
   <string name="morphe_app_downgrade_dialog_message">"Оваа инсталација на Reddit беше надоградена надолу од &lt;b&gt;%1$s&lt;/b&gt; на &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Податоците на апликацијата од понова верзија не работат со постари верзии и апликацијата можеби нема да работи правилно.
@@ -824,24 +867,21 @@ Second \"item\" text"</string>
   <string name="morphe_comments_section_display_title">Приказ</string>
   <string name="morphe_comments_section_replying_title">Одговарање</string>
   <string name="morphe_feed_screen_title">Содржини</string>
-  <string name="morphe_feed_screen_summary">Почетни табови, освежување, распоред, картички за објави, полици и пребарување</string>
-  <string name="morphe_feed_section_layout_title">Распоред</string>
-  <string name="morphe_feed_section_post_card_title">Картичка за објава</string>
+  <string name="morphe_feed_screen_summary">Почетни јазичиња, освежување, скролање, полици и пребарување</string>
   <string name="morphe_feed_section_refresh_title">Освежување и скролање</string>
   <string name="morphe_feed_section_search_title">Пребарување</string>
   <string name="morphe_feed_section_shelves_title">Полици и истакнути содржини</string>
   <string name="morphe_feed_section_tabs_title">Почетни табови</string>
-  <string name="morphe_general_screen_summary">Тема, фонтови, икона на апликацијата, екран и прозорци</string>
-  <string name="morphe_general_title">Општо</string>
+  <string name="morphe_general_screen_summary">Тема, картички за објави, фонтови, икона на апликацијата, екран и скокачки прозорци</string>
   <string name="morphe_general_section_screen_title">Екран</string>
   <string name="morphe_general_section_popups_banners_title">Прозорци и банери</string>
-  <string name="morphe_general_section_theme_fonts_title">Тема и фонтови</string>
   <string name="morphe_google_signin_not_available_toast">Најавувањето преку Google не е достапно. Користете е-пошта за најавување</string>
   <string name="morphe_layout_media_viewer_title">Преглед на медиуми</string>
   <string name="morphe_media_screen_title">Медиуми</string>
   <string name="morphe_media_screen_summary">Преглед на медиуми, видео и преземања</string>
   <string name="morphe_media_section_downloads_title">Преземања</string>
   <string name="morphe_media_section_video_title">Видео</string>
+  <string name="morphe_media_video_screen_summary">Брзина, квалитет, слика во слика и титлови</string>
   <string name="morphe_misc_screen_summary">Подесувања, влезна пошта, чет, врски, споделување, приватност и дебагирање</string>
   <string name="morphe_misc_section_inbox_chat_title">Влезна пошта и чет</string>
   <string name="morphe_misc_section_links_title">Линкови</string>
@@ -854,10 +894,13 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_style_screen_title">Стил на лента</string>
   <string name="morphe_navigation_section_top_bar_title">Горна лента</string>
   <string name="morphe_posts_screen_title">Објави</string>
-  <string name="morphe_posts_screen_summary">Копчиња, гестови, контроли и читање</string>
+  <string name="morphe_posts_screen_summary">Копчиња, детали за објави, гести и читање</string>
   <string name="morphe_posts_section_buttons_title">Копчиња</string>
+  <string name="morphe_posts_buttons_screen_summary">Скриј, замени и премести ги копчињата на објавите</string>
+  <string name="morphe_posts_section_details_title">Детали за објава</string>
+  <string name="morphe_posts_details_screen_summary">Корисничка имиња, аватари, ознаки, број на прегледи и текст на објава</string>
   <string name="morphe_posts_section_gestures_title">Гестови и контроли</string>
-  <string name="morphe_posts_section_reading_title">Читање</string>
+  <string name="morphe_posts_section_reading_title">Отворање и читање</string>
   <string name="reddit_privacy_policy">Политика за приватност на Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
   <string name="morphe_share_post_content_title">Сподели ја содржината на објавата</string>

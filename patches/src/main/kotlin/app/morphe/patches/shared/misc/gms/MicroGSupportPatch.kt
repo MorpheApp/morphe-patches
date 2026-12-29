@@ -67,18 +67,77 @@ private const val OLD_MICROG_ACTIVITY_CLASS_NAME =
 internal const val GMS_CORE_VENDOR_GROUP_ID = "app.morphe"
 
 /**
- * Package name prefix Morphe MicroG requires, unless an app has its original package name.
+ * Package name prefix Morphe MicroG requires, unless an app has its original package name
+ * or one of [ROM_PACKAGE_NAMES].
  */
 private const val MORPHE_PACKAGE_NAME_PREFIX = "$GMS_CORE_VENDOR_GROUP_ID."
 
 /**
- * Adds [MORPHE_PACKAGE_NAME_PREFIX] if [packageName] does not have it and is not [originalPackageName].
+ * Package names of other apps that some ROMs turn on features for. Morphe MicroG allows them as well,
+ * and must have the same list.
+ */
+private val ROM_PACKAGE_NAMES = setOf(
+    "app.podcast.cosmos",
+    "bubei.tingshu",
+    "cmccwm.mobilemusic",
+    "cn.kuwo.player",
+    "cn.missevan",
+    "cn.wenyu.bodian",
+    "com.amazon.avod.thirdpartyclient",
+    "com.android.bbkmusic",
+    "com.apple.android.music",
+    "com.audio.tingting",
+    "com.baidu.netdisk",
+    "com.crunchyroll.crunchyroid",
+    "com.dragon.read",
+    "com.google.android.apps.youtube.kids",
+    "com.google.android.videos",
+    "com.hiby.music",
+    "com.hulu.plus",
+    "com.imdb.mobile",
+    "com.kmxs.reader",
+    "com.kugou.android",
+    "com.kugou.android.elder",
+    "com.kugou.android.lite",
+    "com.kugou.viper",
+    "com.luna.music",
+    "com.mxtech.videoplayer.ad",
+    "com.mxtech.videoplayer.pro",
+    "com.netease.cloudmusic",
+    "com.netflix.mediaclient",
+    "com.salt.music",
+    "com.shinyv.cnr",
+    "com.shuqi.controller",
+    "com.spotify.music",
+    "com.tencent.blackkey",
+    "com.tencent.qqmusic",
+    "com.tencent.qqmusiclite",
+    "com.tencent.qqmusicpad",
+    "com.ting.mp3.android",
+    "com.vimeo.android.videoapp",
+    "com.ximalaya.ting.android",
+    "com.ximalaya.ting.lite",
+    "com.xs.fm",
+    "com.xs.fm.lite",
+    "com.yibasan.lizhifm",
+    "com.zhiliaoapp.musically",
+    "fm.qingting.qtradio",
+    "org.videolan.vlc",
+    "tv.twitch.android.app",
+)
+
+/**
+ * Adds [MORPHE_PACKAGE_NAME_PREFIX] if [packageName] does not have it, and is not [originalPackageName]
+ * or one of [ROM_PACKAGE_NAMES].
  *
  * @param packageName A valid package name.
  * @param originalPackageName The package name of the app before patching.
  */
 internal fun fixMicroGPackageName(packageName: String, originalPackageName: String) =
-    if (packageName == originalPackageName || packageName.startsWith(MORPHE_PACKAGE_NAME_PREFIX)) {
+    if (packageName == originalPackageName
+        || packageName in ROM_PACKAGE_NAMES
+        || packageName.startsWith(MORPHE_PACKAGE_NAME_PREFIX)
+    ) {
         packageName
     } else {
         MORPHE_PACKAGE_NAME_PREFIX + packageName
@@ -218,6 +277,7 @@ fun microGSupportPatch(
 
         // Set original and patched package names for extension to use.
         OriginalPackageNameExtensionFingerprint.method.returnEarly(fromPackageName)
+        RomPackageNamesExtensionFingerprint.method.returnEarly(ROM_PACKAGE_NAMES.joinToString(","))
 
         // Verify GmsCore is installed and whitelisted for power optimizations and background usage.
         mainActivityOnCreateFingerprint.method.addInstruction(

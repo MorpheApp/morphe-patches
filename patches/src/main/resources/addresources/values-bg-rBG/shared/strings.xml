@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Премести нагоре</string>
   <string name="morphe_settings_move_down">Премести надолу</string>
   <string name="morphe_settings_color_invalid">Невалиден цвят</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">Не е число: %s</string>
   <string name="morphe_settings_restart_title">Нужен е рестарт</string>
   <string name="morphe_settings_restart_dialog_message">Рестартирайте приложението, за да влязат в сила тези промени</string>
   <string name="morphe_settings_restart">Рестарт</string>
@@ -255,7 +257,7 @@ Second \"item\" text"</string>
 
 %s
 
-Докоснете, за да го деинсталирате, след което отворете отново това приложение и инсталирайте MicroG RE"</string>
+Докоснете, за да го деинсталирате, след което отворете отново това приложение и инсталирайте Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">Деинсталиране</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG няма разрешение да се изпълнява в фонов режим.

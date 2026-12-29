@@ -387,7 +387,8 @@ val hideLayoutComponentsPatch = patch(
                             SwitchPreference("morphe_unwatched_videos_home"),
                             SwitchPreference("morphe_unwatched_videos_subscriptions"),
                             SwitchPreference("morphe_unwatched_videos_search"),
-                            SwitchPreference("morphe_unwatched_videos_channels")
+                            SwitchPreference("morphe_unwatched_videos_channels"),
+                            SwitchPreference("morphe_unwatched_videos_related")
                         )
                     ),
                     screenInfoPreferenceCategory(
@@ -529,6 +530,7 @@ val hideLayoutComponentsPatch = patch(
                         SwitchPreference("morphe_hide_account_menu_downloads"),
                         SwitchPreference("morphe_hide_account_menu_liked_videos"),
                         SwitchPreference("morphe_hide_account_menu_watch_later"),
+                        SwitchPreference("morphe_hide_account_menu_your_videos"),
                         SwitchPreference("morphe_hide_account_menu_privacy_tos_footer")
                     )
                 )

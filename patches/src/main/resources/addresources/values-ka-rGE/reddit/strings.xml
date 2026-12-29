@@ -84,6 +84,19 @@ Second \"item\" text"</string>
   <string name="morphe_feed_cards_stack_dim_amount_summary">რამდენად გაფერმკრთალდეს დასტაში არსებული ბარათები ფონზე. 0 რთავს ამ ფუნქციას</string>
   <string name="morphe_feed_cards_stack_blur_amount_title">სტეკის გაბლურება</string>
   <string name="morphe_feed_cards_stack_blur_amount_summary">რამდენ ბარათია გაბლურებული სტეკში. 0 რთავს მას</string>
+  <!-- layout.postcardstyle.postCardStylePatch -->
+  <string name="morphe_post_card_style_preview">საბრძოლო ბარათის წინასწარი просмоტვას</string>
+  <string name="morphe_post_card_style_title">საბრძოლო ბარათის სტილი</string>
+  <string name="morphe_post_card_style_summary">როგორ ჩანს სურათის, გალერეის ან ვიდეოს მქონე პოსტები ფიდებში</string>
+  <string name="morphe_post_card_style_entry_reddit">Reddit-ის ნაგულისხმევი</string>
+  <string name="morphe_post_card_style_entry_fade">რბილი გაქრობა</string>
+  <string name="morphe_post_card_style_entry_match">ფერის შესაბამისობა</string>
+  <string name="morphe_post_card_style_entry_full">სრული სურათი</string>
+  <string name="morphe_post_card_buttons_title">ბარათის ღილაკები</string>
+  <string name="morphe_post_card_buttons_summary">შუშის ეფექტი სურათზე მოტივტივე ღილაკებისთვის. Android 14-სა და უფრო ახალ ვერსიებზე მათ უკან არსებული ფონი იქნება მქრალი ან ფერადად გაბუნდოვანი</string>
+  <string name="morphe_post_card_buttons_entry_frosted">მქრალი</string>
+  <string name="morphe_post_card_buttons_entry_clear">გამჭვირვალე</string>
+  <string name="morphe_post_card_buttons_entry_color">ფერი</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">მაღალი ხარისხის ავატარები</string>
   <string name="morphe_high_quality_avatars_summary">აჩვენებს მომხმარებლის ავატარებს სრული რეზოლუციით</string>
@@ -97,6 +110,18 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_title">საწყისი გვერდი</string>
   <string name="morphe_change_start_page_entry_default">მთავარი (ნაგულისხმევი)</string>
   <string name="morphe_change_start_page_custom_feed">საკუთარი ფიდი…</string>
+  <!-- layout.blockedcomments.showBlockedCommentsPatch -->
+  <string name="morphe_show_blocked_comments_title">აჩვენეთ იმ მომხმარებლების კომენტარები, ვინც თქვენ დაბლოკათ</string>
+  <string name="morphe_show_blocked_comments_summary">კომენტარები, რომლებიც წაშლილად ჩანს, მოძებნილ იქნება reddit.com-ზე თქვენი ავტორიზაციის გარეშე. თქვენ მაინც ვერ უპასუხებთ მომხმარებლებს, ვინც თქვენ დაბლოკათ</string>
+  <string name="morphe_show_blocked_comments_on_tap_title">დატვირთეთ დამალული კომენტარები მხოლოდ შეხებისას</string>
+  <string name="morphe_show_blocked_comments_on_tap_summary">პოსტები უფრო სწრაფად იხსნება. თითოეული პოტენციური დამალული კომენტარის ნაცვლად გამოჩნდება ღილაკი</string>
+  <string name="morphe_show_blocked_comments_label">u/%s - თქვენ დაბლოკათ</string>
+  <string name="morphe_show_blocked_comments_button">აჩვენეთ დამალული კომენტარი</string>
+  <string name="morphe_show_blocked_comments_loading">დამალული კომენტარის ჩატვირთვა</string>
+  <string name="morphe_show_blocked_comments_dialog_title">დამალული კომენტარი</string>
+  <string name="morphe_show_blocked_comments_refresh">განაახლეთ პოსტი მის სანახავად</string>
+  <string name="morphe_show_blocked_comments_not_found">თქვენი ავტორიზაციის გარეშეც ვერ მოიძებნა. კომენტარი წაშლილია ან ვერ მოხერხდა მისი and eşგება</string>
+  <string name="morphe_show_blocked_comments_failed">კომენტარის ჩატვირთვა ვერ მოხერხდა. სცადეთ მოგვიანებით</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">ინარჩუნეთ პანელის ხილვადობა სქროლვისას</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">ინარჩუნებს ქვედა ნავიგაციის პანელის ხილვადობას სქროლვისას</string>
@@ -167,6 +192,9 @@ Second \"item\" text"</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">შეინარჩუნეთ ფიდის პოზიცია</string>
   <string name="morphe_keep_feed_position_summary">ინარჩუნებს ფიდს იმავე პოზიციაზე პოსტის, სურათის ან ვიდეოს დახურვის შემდეგ, ნაცვლად იმისა, რომ გახსნილი პოსტი გადაიტანოს ზედა ნაწილში</string>
+  <!-- layout.feedscroll.feedFollowSwipePatch -->
+  <string name="morphe_feed_follows_swipe_title">ფიდი მიჰყვება გადასვრეულ პოსტებს</string>
+  <string name="morphe_feed_follows_swipe_summary">პოსტებს შორის გადასვლის შემდეგ, ფიდი იმყოფება ბოლოს ნახულ პოსტზე და არა იმ პოსტზე, რომელიც პირველად გაიხსნა</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">ფლეირის ფილტრები</string>
   <string name="morphe_flair_filters_ai_hint">დააბლოკეთ ან გათიშეთ პოსტები კონკრეტული თემის თეგებით სუბრედიტში</string>
@@ -435,6 +463,11 @@ Second \"item\" text"</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">დამალული პროფილების ძებნა</string>
   <string name="morphe_search_hidden_profiles_summary">პროფილის ძიებისას პოულობს იმ პროფილების პოსტებს, რომლებიც მალავენ თავიანთ პოსტებს ან კომენტარებს</string>
+  <!-- layout.profile.hidden.showHiddenProfileActivityPatch -->
+  <string name="morphe_show_hidden_profile_activity_title">დამალული პროფილის აქტივობის ჩვენება</string>
+  <string name="morphe_show_hidden_profile_activity_summary">აჩვენებს იმ პროფილების პოსტებსა და კომენტარებს, რომლებიც მათ მალავენ, Reddit-ის ძებნის გამოყენებით. ზოგიერთი მათგანი შესაძლოა გამოტოვებული იყოს</string>
+  <string name="morphe_show_hidden_profile_notice_title">დამალული პროფილის შეტყობინების ჩვენება</string>
+  <string name="morphe_show_hidden_profile_notice_summary">ინარჩუნებს Reddit-ის შეტყობინებას დამალული პროფილის პოსტებისა და კომენტარების ზემოთ</string>
   <!-- layout.relatedposts.hideRelatedPostsSectionPatch -->
   <string name="morphe_hide_related_posts_section_title">\'დაკავშირებული პოსტების\' სექციის დამალვა</string>
   <string name="morphe_hide_related_posts_section_summary">მალავს \'დაკავშირებული პოსტების\' სექციას პოსტის კომენტარების ქვემოთ</string>
@@ -456,6 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">შენახვა</string>
   <string name="morphe_quick_button_entry_follow">პოსტის თვალყურის დევნება</string>
   <string name="morphe_quick_button_entry_hide">დამალვა</string>
+  <string name="morphe_quick_buttons_action_failed">ამ მოქმედების შესრულება ვერ მოხერხდა. სცადეთ გაზიარების ღილაკი.</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">სქრინშოთის ფანჯრის გამორთვა</string>
   <string name="morphe_disable_screenshot_popup_summary">გამორთავს ფანჯარას, რომელიც ჩნდება სქრინშოთის გადაღებისას</string>
@@ -807,10 +841,19 @@ Second \"item\" text"</string>
   <string name="morphe_redgifs_hd_summary">უკრავს HD Redgifs ვიდეოს. HD ვიდეოები უფრო დიდია და შესაძლოა შეჩერდეს ჩატვირთვისას</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_screen_sidebar_title">გვერდითი პანელი</string>
+  <string name="morphe_navigation_sidebar_screen_summary">Morphe-ის პარამეტრები, მორგებული ლენტები და დამალული თაროები</string>
   <string name="morphe_screen_filters_title">ფილტრები</string>
   <string name="morphe_about_summary">პატჩის ვერსია და ოფიციალური ბმულები</string>
   <string name="morphe_ads_and_filters_screen_title">რეკლამები და ფილტრები</string>
-  <string name="morphe_ads_screen_summary">რეკლამები, კონტენტის ფილტრები, ნახული პოსტები და საკვანძო სიტყვების ფილტრები</string>
+  <string name="morphe_ads_screen_summary">რეკლამები, კონტენტის ფილტრები, ნანახი პოსტები და მოზრდილთა კონტენტი</string>
+  <string name="morphe_ads_section_mature_title">მოზრდილთა კონტენტი</string>
+  <string name="morphe_appearance_screen_title">გარეგნობა</string>
+  <string name="morphe_appearance_section_fonts_title">შრიფტები და ტექსტი</string>
+  <string name="morphe_appearance_section_icons_title">ხატულები და ავატარები</string>
+  <string name="morphe_appearance_section_post_cards_title">ლენტა და პოსტის ბარათები</string>
+  <string name="morphe_appearance_post_cards_screen_summary">ბარათის სტილი, მომრგვალებული ბარათები, მედიის ზომა და ტაბლეტის ბადე</string>
+  <string name="morphe_appearance_section_theme_title">თემა</string>
+  <string name="morphe_appearance_theme_screen_summary">თემები, გადახედვა და ფერები</string>
   <string name="morphe_app_downgrade_dialog_message">"Reddit-ის ეს ინსტალაცია დაქვეითებულია ვერსიიდან &lt;b&gt;%1$s&lt;/b&gt; ვერსიამდე &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 აპლიკაციის მონაცემები ახალი ვერსიიდან არ მუშაობს ძველ ვერსიებთან და შესაძლოა აპლიკაციამ არასწორად იმუშაოს.
@@ -824,24 +867,21 @@ Second \"item\" text"</string>
   <string name="morphe_comments_section_display_title">ჩვენება</string>
   <string name="morphe_comments_section_replying_title">პასუხის გაცემა</string>
   <string name="morphe_feed_screen_title">ფიდი</string>
-  <string name="morphe_feed_screen_summary">მთავარი ჩანართები, განახლება, განლაგება, პოსტის ბარათები, თვლები და ძებნა</string>
-  <string name="morphe_feed_section_layout_title">განლაგება</string>
-  <string name="morphe_feed_section_post_card_title">პოსტის ბარათი</string>
+  <string name="morphe_feed_screen_summary">მთავარი ჩანართები, განახლება, გადახვევა, თაროები და ძებნა</string>
   <string name="morphe_feed_section_refresh_title">განახლება და სქროლვა</string>
   <string name="morphe_feed_section_search_title">ძებნა</string>
   <string name="morphe_feed_section_shelves_title">თაროები და გამოკვეთილი ელემენტები</string>
   <string name="morphe_feed_section_tabs_title">მთავარი გვერდის ჩანართები</string>
-  <string name="morphe_general_screen_summary">თემა, ფონტები, აპლიკაციისაიქონი, ეკრანი და პოპ-აპები</string>
-  <string name="morphe_general_title">ზოგადი</string>
+  <string name="morphe_general_screen_summary">თემა, პოსტის ბარათები, შრიფტები, აპის ხატულა, ეკრანი და ამომხტარი ფანჯრები</string>
   <string name="morphe_general_section_screen_title">ეკრანი</string>
   <string name="morphe_general_section_popups_banners_title">ფანჯრები და ბანერები</string>
-  <string name="morphe_general_section_theme_fonts_title">თემა და ფონტები</string>
   <string name="morphe_google_signin_not_available_toast">Google-ით ავტორიზაცია მიუწვდომელია. შესასვლელად გამოიყენეთ ელ-ფოსტა</string>
   <string name="morphe_layout_media_viewer_title">მედია ფაილების ამ पाहვება</string>
   <string name="morphe_media_screen_title">მედია</string>
   <string name="morphe_media_screen_summary">მედია ფაილების ჩამტვირთავი, ვიდეო და ჩამოტვირთვები</string>
   <string name="morphe_media_section_downloads_title">ჩამოტვირთვები</string>
   <string name="morphe_media_section_video_title">ვიდეო</string>
+  <string name="morphe_media_video_screen_summary">სიჩქარე, ხარისხი, სურათი სურათში და სუბტიტრები</string>
   <string name="morphe_misc_screen_summary">პარამეტრები, შემოსულები, ჩატირება, ბმულები, გაზიარება, კონფიდენციალურობა და დებაგინგი</string>
   <string name="morphe_misc_section_inbox_chat_title">შეტყობინებები და ჩატი</string>
   <string name="morphe_misc_section_links_title">ბმულები</string>
@@ -854,10 +894,13 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_style_screen_title">პანელის სტილი</string>
   <string name="morphe_navigation_section_top_bar_title">ზედა პანელი</string>
   <string name="morphe_posts_screen_title">პოსტები</string>
-  <string name="morphe_posts_screen_summary">ღილაკები, ჟესტები, კონტროლი და კითხვა</string>
+  <string name="morphe_posts_screen_summary">ღილაკები, პოსტის დეტალები, ჟესტები და კითხვა</string>
   <string name="morphe_posts_section_buttons_title">ღილაკები</string>
+  <string name="morphe_posts_buttons_screen_summary">პოსტების ღილაკების დამალვა, შეცვლა და გადატანა</string>
+  <string name="morphe_posts_section_details_title">პოსტის დეტალები</string>
+  <string name="morphe_posts_details_screen_summary">მომხმარებლის სახელები, ავატარები, ეტიკეტები, ნახვების რაოდენობა და პოსტის ტექსტი</string>
   <string name="morphe_posts_section_gestures_title">ჟესტები და კონტროლი</string>
-  <string name="morphe_posts_section_reading_title">კითხვა</string>
+  <string name="morphe_posts_section_reading_title">გახსნა და კითხვა</string>
   <string name="reddit_privacy_policy">Reddit-ის კონფიდენციალობის პოლიტიკა</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
   <string name="morphe_share_post_content_title">პოსტის შინაარსის გაზიარება</string>

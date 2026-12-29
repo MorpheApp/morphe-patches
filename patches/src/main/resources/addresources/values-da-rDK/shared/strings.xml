@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Flyt op</string>
   <string name="morphe_settings_move_down">Flyt ned</string>
   <string name="morphe_settings_color_invalid">Ugyldig farve</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">Ikke et tal: %s</string>
   <string name="morphe_settings_restart_title">Genstart kræves</string>
   <string name="morphe_settings_restart_dialog_message">Genstart appen, for at ændringen træder i kraft</string>
   <string name="morphe_settings_restart">Genstart</string>
@@ -255,7 +257,7 @@ Opdater venligst MicroG til den nyeste version v%2$s"</string>
 
 %s
 
-Tryk for at afinstallere den, genåbn derefter denne app og installer MicroG RE"</string>
+Tryk for at afinstallere den, genåbn derefter denne app og installer Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">Afinstaller</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG har ikke tilladelse til at køre i baggrunden.

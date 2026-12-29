@@ -84,6 +84,19 @@ Second \"item\" text"</string>
   <string name="morphe_feed_cards_stack_dim_amount_summary">Багц дахь картууд арын дэвсгэрт хэр их бүдгэрэхийг заана. 0 нь унтраана</string>
   <string name="morphe_feed_cards_stack_blur_amount_title">Давхарлалын бүдгэрүүлэлт</string>
   <string name="morphe_feed_cards_stack_blur_amount_summary">Давхарлал дахь хэдэн карт бүдгэрүүлэхийг заана. 0 бол унтраана</string>
+  <!-- layout.postcardstyle.postCardStylePatch -->
+  <string name="morphe_post_card_style_preview">Пост картын урьдчилсан тойм</string>
+  <string name="morphe_post_card_style_title">Пост картын загвар</string>
+  <string name="morphe_post_card_style_summary">Зураг, галерей эсвэл видео бүхий постууд фийд дээр хэрхэн харагдах тухай</string>
+  <string name="morphe_post_card_style_entry_reddit">Reddit-ийн үндсэн тохиргоо</string>
+  <string name="morphe_post_card_style_entry_fade">Зөөлөн бүдгэрэлт</string>
+  <string name="morphe_post_card_style_entry_match">Өнгөний тохируулга</string>
+  <string name="morphe_post_card_style_entry_full">Бүрэн зураг</string>
+  <string name="morphe_post_card_buttons_title">Картын товчнууд</string>
+  <string name="morphe_post_card_buttons_summary">Зургийн дээр хөвж байх товчнуудын шилэн эффект. Android 14 болон түүнээс дээш хувилбарт тэдгээрийн ард байгаа зүйлийг бүдгэрүүлж харуулна</string>
+  <string name="morphe_post_card_buttons_entry_frosted">Бүдгэрсэн</string>
+  <string name="morphe_post_card_buttons_entry_clear">Тунгалаг</string>
+  <string name="morphe_post_card_buttons_entry_color">Өнгөт</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Өндөр чанартай аватарууд</string>
   <string name="morphe_high_quality_avatars_summary">Хэрэглэгчийн аватаруудыг бүтэн нягтралтайгаар харуулна</string>
@@ -97,6 +110,18 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_title">Эхлэл хуудас</string>
   <string name="morphe_change_start_page_entry_default">Нүүр хуудас (эрхэм)</string>
   <string name="morphe_change_start_page_custom_feed">Тусгайлсан фийд…</string>
+  <!-- layout.blockedcomments.showBlockedCommentsPatch -->
+  <string name="morphe_show_blocked_comments_title">Таныг блоклосон хэрэглэгчдийн сэтгэгдлийг харуулах</string>
+  <string name="morphe_show_blocked_comments_summary">Устгагдсан мэт харагдаж буй сэтгэгдлүүдийг reddit.com дээр нэвтрээгүй төлөвөөр хайж олдог. Таныг блоклосон хэрэглэгчид рүү хариу бичих боломжгүй хэвээр байх болно</string>
+  <string name="morphe_show_blocked_comments_on_tap_title">Нуугдмал сэтгэгдлийг зөвхөн дарсан үед ачаалах</string>
+  <string name="morphe_show_blocked_comments_on_tap_summary">Постууд хурдан нээгдэнэ. Нуугдмал байх магадлалтай сэтгэгдэл бүрийн оронд товчлуур харагдана</string>
+  <string name="morphe_show_blocked_comments_label">u/%s - Таныг блоклосон</string>
+  <string name="morphe_show_blocked_comments_button">Нуугдмал сэтгэгдлийг харуулах</string>
+  <string name="morphe_show_blocked_comments_loading">Нуугдмал сэтгэгдлийг ачаалж байна</string>
+  <string name="morphe_show_blocked_comments_dialog_title">Нуугдмал сэтгэгдэл</string>
+  <string name="morphe_show_blocked_comments_refresh">Түүнийг байрлалд нь харахын тулд постыг шинэчилнэ үү</string>
+  <string name="morphe_show_blocked_comments_not_found">Таны нэвтрэлтгүйгээр ч олдсонгүй. Сэтгэгдэл устгагдсан эсвэл таарсан зүйл алга болсон байна</string>
+  <string name="morphe_show_blocked_comments_failed">Сэтгэгдлийг ачаалж чадсангүй. Дараа дахин оролдоно уу</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Гүйлгэх үед мөрийг харагдахуйц байлгах</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Гүйлгэх үед доод навигацийн мөрийг харагдахуйц байлгана</string>
@@ -167,6 +192,9 @@ Second \"item\" text"</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">Фийдийн байрлалыг хадгалах</string>
   <string name="morphe_keep_feed_position_summary">Пост, зураг эсвэл видеог хаах үед нээгдсэн постыг дээш нь зөөхийн оронд фийдийг өмнөх байрлалдаа хэвээр хадгална</string>
+  <!-- layout.feedscroll.feedFollowSwipePatch -->
+  <string name="morphe_feed_follows_swipe_title">Фийд нь гүйлгэсэн постудыг дагаж байна</string>
+  <string name="morphe_feed_follows_swipe_summary">Постуудын хооронд гүйлгэсний дараа фийд нь хамгийн түрүүнд нээгдсэн пост дээрではなく, хамгийн сүүлчийн үзсэн пост дээр байна</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">Flair шүүлтүүрүүд</string>
   <string name="morphe_flair_filters_ai_hint">Subreddit-ийн тодорхой сэдвийн таг бүхий постуудыг блоклох эсвэл хаалттай болгох</string>
@@ -435,6 +463,11 @@ Second \"item\" text"</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Нууцлагдсан профайлуудыг хайх</string>
   <string name="morphe_search_hidden_profiles_summary">Профайл хайлт хийхэд пост болон сэтгэгдлээ нуусан профайлуудын постуудыг олох боломжийг олгоно</string>
+  <!-- layout.profile.hidden.showHiddenProfileActivityPatch -->
+  <string name="morphe_show_hidden_profile_activity_title">Профайл дээрх нууцлагдсан үйл ажиллагааг харуулах</string>
+  <string name="morphe_show_hidden_profile_activity_summary">Reddit хайлт ашиглан, мэдээлэл нууцласан профайлнуудын нийтлэл болон сэтгэгдлүүдийг харуулна. Зарим нь дутуу байж болно</string>
+  <string name="morphe_show_hidden_profile_notice_title">Нууцлагдсан профайлын мэдэгдлийг харуулах</string>
+  <string name="morphe_show_hidden_profile_notice_summary">Нууцлагдсан профайлын нийтлэл болон сэтгэгдлийн дээр Reddit-ийн мэдэгдлийг хэвээр үлдээх</string>
   <!-- layout.relatedposts.hideRelatedPostsSectionPatch -->
   <string name="morphe_hide_related_posts_section_title">\'Холбоотой нийтлэлүүд\' хэсгийг нуух</string>
   <string name="morphe_hide_related_posts_section_summary">Нийтлэлийн сэтгэгдэл доорх \'Холбоотой нийтлэлүүд\' хэсгийг нууна</string>
@@ -456,6 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Хадгалах</string>
   <string name="morphe_quick_button_entry_follow">Постыг дагах</string>
   <string name="morphe_quick_button_entry_hide">Нуух</string>
+  <string name="morphe_quick_buttons_action_failed">Энэ үйлдлийг гүйцэтгэж чадсангүй. Хуваалцах товчийг ашиглаж үзнэ үү.</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Скриншотны цонхыг идэвхгүй болгох</string>
   <string name="morphe_disable_screenshot_popup_summary">Скриншот авөх үед гарч ирэх цонхыг идэвхгүй болгоно</string>
@@ -807,10 +841,19 @@ Second \"item\" text"</string>
   <string name="morphe_redgifs_hd_summary">Redgifs-ийн HD бичлэгийг тоглуулна. HD бичлэгүүд нь хэмжээ нь том тул ачаалах явцад түр зогсож болно</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_screen_sidebar_title">Хажуугийн цэс</string>
+  <string name="morphe_navigation_sidebar_screen_summary">Morphe тохиргоо, Захиалгат урсгал ба нуугдсан тавиурууд</string>
   <string name="morphe_screen_filters_title">Шүүлтүүрүүд</string>
   <string name="morphe_about_summary">Засварын хувилбар болон албан ёсны холбоосууд</string>
   <string name="morphe_ads_and_filters_screen_title">Зар болон шүүлтүүрүүд</string>
-  <string name="morphe_ads_screen_summary">Зар, контентын шүүлтүүр, үзсэн постууд болон түлхүүр үгийн шүүлтүүрүүд</string>
+  <string name="morphe_ads_screen_summary">Реклам, контентын шүүлтүүр, үзсэн постууд ба насанд хүрэгчдийн контент</string>
+  <string name="morphe_ads_section_mature_title">Насанд хүрэгчдийн контент</string>
+  <string name="morphe_appearance_screen_title">Гадаад төрх</string>
+  <string name="morphe_appearance_section_fonts_title">Фонт ба текст</string>
+  <string name="morphe_appearance_section_icons_title">Дүрс тэмдэг ба аватар</string>
+  <string name="morphe_appearance_section_post_cards_title">Урсгал ба постын карт</string>
+  <string name="morphe_appearance_post_cards_screen_summary">Картын загвар, дугуй булан, медиа хэмжээ ба таблет сүлжээ</string>
+  <string name="morphe_appearance_section_theme_title">Загвар</string>
+  <string name="morphe_appearance_theme_screen_summary">Загварууд, урьдчилан харах ба өнгөнүүд</string>
   <string name="morphe_app_downgrade_dialog_message">"Энэхүү Reddit-ийн суулгалт &lt;b&gt;%1$s&lt;/b&gt;-оос &lt;b&gt;%2$s&lt;/b&gt; хувилбар руу буурууллаа
 &lt;br/&gt;&lt;br/&gt;
 Шинэ хувилбарын апп-ын өгөгдөл хуучин хувилбартай нийцэхгүй тул апп зөв ажиллахгүй байж болзошгүй.
@@ -824,24 +867,21 @@ Second \"item\" text"</string>
   <string name="morphe_comments_section_display_title">Харуулах</string>
   <string name="morphe_comments_section_replying_title">Хариулах</string>
   <string name="morphe_feed_screen_title">Мэдээ</string>
-  <string name="morphe_feed_screen_summary">Нүүр хуудасны таб, шинэчлэх, бүтэц, постын карт, талбай болон хайлт</string>
-  <string name="morphe_feed_section_layout_title">Бүтэц</string>
-  <string name="morphe_feed_section_post_card_title">Постын карт</string>
+  <string name="morphe_feed_screen_summary">Нүүр таб, шинэчлэх, гүйлгэх, тавиурууд ба хайлт</string>
   <string name="morphe_feed_section_refresh_title">Шинэчлэх болон гүйлгэх</string>
   <string name="morphe_feed_section_search_title">Хайлт</string>
   <string name="morphe_feed_section_shelves_title">Талбайн жагсаалт болон онцлох</string>
   <string name="morphe_feed_section_tabs_title">Нүүр хуудасны таб</string>
-  <string name="morphe_general_screen_summary">Сэдэв, фонт, аппликейшны дүрс, дэлгэц болон цонхнууд</string>
-  <string name="morphe_general_title">Ерөнхий</string>
+  <string name="morphe_general_screen_summary">Загвар, постын карт, фонт, аппын дүрс тэмдэг, дэлгэц ба гарч ирэх цонхнууд</string>
   <string name="morphe_general_section_screen_title">Дэлгэц</string>
   <string name="morphe_general_section_popups_banners_title">Поп-ап ба баннер</string>
-  <string name="morphe_general_section_theme_fonts_title">Өнгө төрх ба фонт</string>
   <string name="morphe_google_signin_not_available_toast">Google-ээр нэвтрэх боломжгүй байна. Имэйл ашиглан нэвтэрнэ үү</string>
   <string name="morphe_layout_media_viewer_title">Медиа үзүүлэгч</string>
   <string name="morphe_media_screen_title">Медиа</string>
   <string name="morphe_media_screen_summary">Медиа үзүүлэгч, видео болон татаж авах</string>
   <string name="morphe_media_section_downloads_title">Татаж авсан файлууд</string>
   <string name="morphe_media_section_video_title">Видео</string>
+  <string name="morphe_media_video_screen_summary">Хурд, чанар, дэлгэц дотор дэлгэц ба хадмал орчуулга</string>
   <string name="morphe_misc_screen_summary">Тохиргоо, хүлээн авсан зурвас, чат, холбоосууд, хуваалцах, нууцлал болон алдаа засах</string>
   <string name="morphe_misc_section_inbox_chat_title">Хүлээн авсан зурвас болон чат</string>
   <string name="morphe_misc_section_links_title">Холбоосууд</string>
@@ -854,10 +894,13 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_style_screen_title">Мөрийн загвар</string>
   <string name="morphe_navigation_section_top_bar_title">Дээд хэсэг</string>
   <string name="morphe_posts_screen_title">Постууд</string>
-  <string name="morphe_posts_screen_summary">Товчлуур, дохио, удирдлага болон унших</string>
+  <string name="morphe_posts_screen_summary">Товчлуурууд, постын дэлгэрэнгүй, тоглолт ба унших</string>
   <string name="morphe_posts_section_buttons_title">Товчлуур</string>
+  <string name="morphe_posts_buttons_screen_summary">Постын товчлуурыг нуух, солих ба зөөх</string>
+  <string name="morphe_posts_section_details_title">Постын дэлгэрэнгүй</string>
+  <string name="morphe_posts_details_screen_summary">Хэрэглэгчийн нэр, аватар, флэйр, үзсэн тоо ба постын текст</string>
   <string name="morphe_posts_section_gestures_title">Дохио болон удирдлага</string>
-  <string name="morphe_posts_section_reading_title">Унших</string>
+  <string name="morphe_posts_section_reading_title">Нээх ба унших</string>
   <string name="reddit_privacy_policy">Reddit-ийн нууцлалын бодлого</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
   <string name="morphe_share_post_content_title">Постын агуулгыг хуваалцах</string>

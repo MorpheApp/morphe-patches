@@ -84,6 +84,19 @@ Second \"item\" text"</string>
   <string name="morphe_feed_cards_stack_dim_amount_summary">ระดับที่การ์ดในชุดซ้อนจะจางลงไปในพื้นหลัง กำหนดเป็น 0 เพื่อปิดการใช้งาน</string>
   <string name="morphe_feed_cards_stack_blur_amount_title">เบลอแบบ Stack</string>
   <string name="morphe_feed_cards_stack_blur_amount_summary">จำนวนการ์ดใน Stack ที่จะถูกทำให้เบลอ หากตั้งค่าเป็น 0 จะเป็นการปิดการใช้งาน</string>
+  <!-- layout.postcardstyle.postCardStylePatch -->
+  <string name="morphe_post_card_style_preview">ตัวอย่างการแสดงผลของโพสต์การ์ด</string>
+  <string name="morphe_post_card_style_title">สไตล์โพสต์การ์ด</string>
+  <string name="morphe_post_card_style_summary">ลักษณะของโพสต์ที่มีรูปภาพ แกลเลอรี หรือวิดีโอในฟีด</string>
+  <string name="morphe_post_card_style_entry_reddit">ค่าเริ่มต้นของ Reddit</string>
+  <string name="morphe_post_card_style_entry_fade">ค่อยๆ จางเข้า</string>
+  <string name="morphe_post_card_style_entry_match">จับคู่สี</string>
+  <string name="morphe_post_card_style_entry_full">รูปภาพเต็ม</string>
+  <string name="morphe_post_card_buttons_title">ปุ่มบนการ์ด</string>
+  <string name="morphe_post_card_buttons_summary">เอฟเฟกต์กระจกสำหรับปุ่มที่ลอยอยู่เหนือรูปภาพ แบบฝ้าและเบลอสีของสิ่งที่อยู่ด้านหลังใน Android 14 หรือใหม่กว่า</string>
+  <string name="morphe_post_card_buttons_entry_frosted">แบบฝ้า</string>
+  <string name="morphe_post_card_buttons_entry_clear">โปร่งใส</string>
+  <string name="morphe_post_card_buttons_entry_color">สี</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">อวตารคุณภาพสูง</string>
   <string name="morphe_high_quality_avatars_summary">แสดงอวตารของผู้ใช้ด้วยความละเอียดเต็ม</string>
@@ -97,6 +110,18 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_title">หน้าเริ่มต้น</string>
   <string name="morphe_change_start_page_entry_default">หน้าแรก (ค่าเริ่มต้น)</string>
   <string name="morphe_change_start_page_custom_feed">ฟีดกำหนดเอง…</string>
+  <!-- layout.blockedcomments.showBlockedCommentsPatch -->
+  <string name="morphe_show_blocked_comments_title">แสดงความคิดเห็นจากผู้ใช้ที่บล็อกคุณ</string>
+  <string name="morphe_show_blocked_comments_summary">ความคิดเห็นที่ดูเหมือนถูกลบจะถูกค้นหาจาก reddit.com โดยไม่ต้องเข้าสู่ระบบ คุณยังคงไม่สามารถตอบกลับผู้ใช้ที่บล็อกคุณได้</string>
+  <string name="morphe_show_blocked_comments_on_tap_title">โหลดความคิดเห็นที่ถูกซ่อนเมื่อแตะเท่านั้น</string>
+  <string name="morphe_show_blocked_comments_on_tap_summary">โพสต์จะเปิดเร็วขึ้น โดยจะมีปุ่มแสดงแทนที่แต่ละความคิดเห็นที่อาจเป็นความคิดเห็นที่ถูกซ่อน</string>
+  <string name="morphe_show_blocked_comments_label">u/%s - บล็อกคุณแล้ว</string>
+  <string name="morphe_show_blocked_comments_button">แสดงความคิดเห็นที่ถูกซ่อน</string>
+  <string name="morphe_show_blocked_comments_loading">กำลังโหลดความคิดเห็นที่ถูกซ่อน</string>
+  <string name="morphe_show_blocked_comments_dialog_title">ความคิดเห็นที่ถูกซ่อน</string>
+  <string name="morphe_show_blocked_comments_refresh">รีเฟรชโพสต์เพื่อดูข้อความในตำแหน่งเดิม</string>
+  <string name="morphe_show_blocked_comments_not_found">ไม่พบข้อมูลแม้จะไม่ได้เข้าสู่ระบบด้วยเช่นกัน ความคิดเห็นอาจถูกลบหรือไม่มีข้อมูลที่ตรงกัน</string>
+  <string name="morphe_show_blocked_comments_failed">ไม่สามารถโหลดความคิดเห็นได้ โปรดลองอีกครั้งในภายหลัง</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">แสดงแถบไว้ตลอดเวลาขณะเลื่อน</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">ทำให้แถบนำทางด้านล่างมองเห็นได้ในขณะที่เลื่อน</string>
@@ -167,6 +192,9 @@ Second \"item\" text"</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">คงตำแหน่งฟีด</string>
   <string name="morphe_keep_feed_position_summary">คงฟีดไว้ที่ตำแหน่งเดิมหลังจากปิดโพสต์ รูปภาพ หรือวิดีโอ แทนที่จะเลื่อนโพสต์ที่เปิดไปไว้ด้านบน</string>
+  <!-- layout.feedscroll.feedFollowSwipePatch -->
+  <string name="morphe_feed_follows_swipe_title">ฟีดติดตามโพสต์ที่ถูกปัด</string>
+  <string name="morphe_feed_follows_swipe_summary">หลังจากปัดระหว่างโพสต์ ฟีดจะอยู่ที่โพสต์ล่าสุดที่ดู แทนที่จะเป็นโพสต์ที่เปิดขึ้นเป็นอันดับแรก</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">ตัวกรองแฟลร์</string>
   <string name="morphe_flair_filters_ai_hint">บล็อกหรือปิดการแจ้งเตือนโพสต์ที่มีแท็กหัวข้อเฉพาะใน subreddit</string>
@@ -435,6 +463,11 @@ Second \"item\" text"</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">ค้นหาโปรไฟล์ที่ซ่อนอยู่</string>
   <string name="morphe_search_hidden_profiles_summary">ทำให้การค้นหาโปรไฟล์ค้นหาโพสต์ของโปรไฟล์ที่ซ่อนโพสต์หรือความคิดเห็นของตนเองได้</string>
+  <!-- layout.profile.hidden.showHiddenProfileActivityPatch -->
+  <string name="morphe_show_hidden_profile_activity_title">แสดงกิจกรรมโปรไฟล์ที่ถูกซ่อน</string>
+  <string name="morphe_show_hidden_profile_activity_summary">แสดงโพสต์และความคิดเห็นของโปรไฟล์ที่ซ่อนข้อมูลเหล่านี้ โดยใช้การค้นหาของ Reddit ข้อมูลบางส่วนอาจไม่ปรากฏ</string>
+  <string name="morphe_show_hidden_profile_notice_title">แสดงการแจ้งเตือนโปรไฟล์ที่ถูกซ่อน</string>
+  <string name="morphe_show_hidden_profile_notice_summary">คงไว้ซึ่งการแจ้งเตือนของ Reddit เหนือโพสต์และความคิดเห็นของโปรไฟล์ที่ถูกซ่อน</string>
   <!-- layout.relatedposts.hideRelatedPostsSectionPatch -->
   <string name="morphe_hide_related_posts_section_title">ซ่อนส่วน \'โพสต์ที่เกี่ยวข้อง\'</string>
   <string name="morphe_hide_related_posts_section_summary">ซ่อนส่วน \'โพสต์ที่เกี่ยวข้อง\' ด้านล่างความคิดเห็นของโพสต์</string>
@@ -456,6 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">บันทึก</string>
   <string name="morphe_quick_button_entry_follow">ติดตามโพสต์</string>
   <string name="morphe_quick_button_entry_hide">ซ่อน</string>
+  <string name="morphe_quick_buttons_action_failed">ไม่สามารถดำเนินการนี้ได้ โปรดลองใช้ปุ่มแชร์</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">ปิดใช้งานหน้าต่างป๊อปอัพการจับภาพหน้าจอ</string>
   <string name="morphe_disable_screenshot_popup_summary">ปิดใช้งานหน้าต่างป๊อปอัพที่ปรากฏเมื่อถ่ายภาพหน้าจอ</string>
@@ -807,10 +841,19 @@ Second \"item\" text"</string>
   <string name="morphe_redgifs_hd_summary">เล่นวิดีโอ Redgifs ความละเอียดสูง HD วิดีโอขนาดใหญ่กว่าอาจหยุดชั่วคราวเพื่อโหลด</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_screen_sidebar_title">แถบด้านข้าง</string>
+  <string name="morphe_navigation_sidebar_screen_summary">การตั้งค่า Morphe, ฟีดที่กำหนดเอง และชั้นที่ซ่อนอยู่</string>
   <string name="morphe_screen_filters_title">ตัวกรอง</string>
   <string name="morphe_about_summary">เวอร์ชันแพตช์และลิงก์อย่างเป็นทางการ</string>
   <string name="morphe_ads_and_filters_screen_title">โฆษณาและตัวกรอง</string>
-  <string name="morphe_ads_screen_summary">โฆษณา, ตัวกรองเนื้อหา, โพสต์ที่ดูแล้ว และตัวกรองคำสำคัญ</string>
+  <string name="morphe_ads_screen_summary">โฆษณา, ตัวกรองเนื้อหา, โพสต์ที่เคยดู และเนื้อหาสำหรับผู้ใหญ่</string>
+  <string name="morphe_ads_section_mature_title">เนื้อหาสำหรับผู้ใหญ่</string>
+  <string name="morphe_appearance_screen_title">หน้าตา</string>
+  <string name="morphe_appearance_section_fonts_title">แบบอักษรและข้อความ</string>
+  <string name="morphe_appearance_section_icons_title">ไอคอนและอวาตาร์</string>
+  <string name="morphe_appearance_section_post_cards_title">ฟีดและการ์ดโพสต์</string>
+  <string name="morphe_appearance_post_cards_screen_summary">รูปแบบการ์ด, การ์ดมุมโค้ง, ขนาดสื่อ และตารางบนแท็บเล็ต</string>
+  <string name="morphe_appearance_section_theme_title">ธีม</string>
+  <string name="morphe_appearance_theme_screen_summary">ธีม, การแสดงตัวอย่าง และสี</string>
   <string name="morphe_app_downgrade_dialog_message">"แอป Reddit ที่ติดตั้งอยู่ถูกลดเวอร์ชันจาก &lt;b&gt;%1$s&lt;/b&gt; เป็น &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 ข้อมูลแอปจากเวอร์ชันที่ใหม่กว่าไม่สามารถใช้งานกับเวอร์ชันที่เก่ากว่าได้ และอาจทำให้แอปทำงานไม่ถูกต้อง
@@ -824,24 +867,21 @@ Second \"item\" text"</string>
   <string name="morphe_comments_section_display_title">การแสดงผล</string>
   <string name="morphe_comments_section_replying_title">การตอบกลับ</string>
   <string name="morphe_feed_screen_title">ฟีด</string>
-  <string name="morphe_feed_screen_summary">แท็บหน้าแรก, การรีเฟรช, เลย์เอาต์, การ์ดโพสต์, ชั้นวาง และการค้นหา</string>
-  <string name="morphe_feed_section_layout_title">เลย์เอาต์</string>
-  <string name="morphe_feed_section_post_card_title">การ์ดโพสต์</string>
+  <string name="morphe_feed_screen_summary">แท็บหน้าแรก, การรีเฟรช, การเลื่อน, ชั้น และการค้นหา</string>
   <string name="morphe_feed_section_refresh_title">การรีเฟรชและการเลื่อน</string>
   <string name="morphe_feed_section_search_title">ค้นหา</string>
   <string name="morphe_feed_section_shelves_title">ชั้นวางและไฮไลต์</string>
   <string name="morphe_feed_section_tabs_title">แท็บหน้าแรก</string>
-  <string name="morphe_general_screen_summary">ธีม, แบบอักษร, ไอคอนแอป, หน้าจอ และป๊อปอัป</string>
-  <string name="morphe_general_title">ทั่วไป</string>
+  <string name="morphe_general_screen_summary">ธีม, การ์ดโพสต์, แบบอักษร, ไอคอนแอป, หน้าจอ และป๊อปอัป</string>
   <string name="morphe_general_section_screen_title">หน้าจอ</string>
   <string name="morphe_general_section_popups_banners_title">ป๊อปอัปและแบนเนอร์</string>
-  <string name="morphe_general_section_theme_fonts_title">ธีมและแบบอักษร</string>
   <string name="morphe_google_signin_not_available_toast">ไม่สามารถเข้าสู่ระบบด้วย Google ได้ โปรดใช้อีเมลเพื่อเข้าสู่ระบบ</string>
   <string name="morphe_layout_media_viewer_title">ตัวดูสื่อ</string>
   <string name="morphe_media_screen_title">สื่อ</string>
   <string name="morphe_media_screen_summary">ตัวดูสื่อ, วิดีโอ และการดาวน์โหลด</string>
   <string name="morphe_media_section_downloads_title">ดาวน์โหลด</string>
   <string name="morphe_media_section_video_title">วิดีโอ</string>
+  <string name="morphe_media_video_screen_summary">ความเร็ว, คุณภาพ, ภาพซ้อนภาพ และคำบรรยาย</string>
   <string name="morphe_misc_screen_summary">การตั้งค่า, กล่องขาเข้า, แชท, ลิงก์, การแชร์, ความเป็นส่วนตัว และการแก้ไขจุดบกพร่อง</string>
   <string name="morphe_misc_section_inbox_chat_title">กล่องข้อความและการแชท</string>
   <string name="morphe_misc_section_links_title">ลิงก์</string>
@@ -854,10 +894,13 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_style_screen_title">สไตล์แถบ</string>
   <string name="morphe_navigation_section_top_bar_title">แถบด้านบน</string>
   <string name="morphe_posts_screen_title">โพสต์</string>
-  <string name="morphe_posts_screen_summary">ปุ่ม, การสั่งการด้วยท่าทาง, การควบคุม และการอ่าน</string>
+  <string name="morphe_posts_screen_summary">ปุ่ม, รายละเอียดโพสต์, ท่าทางสัมผัส และการอ่าน</string>
   <string name="morphe_posts_section_buttons_title">ปุ่ม</string>
+  <string name="morphe_posts_buttons_screen_summary">ซ่อน, แทนที่ และย้ายปุ่มของโพสต์</string>
+  <string name="morphe_posts_section_details_title">รายละเอียดโพสต์</string>
+  <string name="morphe_posts_details_screen_summary">ชื่อผู้ใช้, อวาตาร์, แฟลร์, จำนวนการดู และข้อความโพสต์</string>
   <string name="morphe_posts_section_gestures_title">การสั่งการด้วยท่าทางและการควบคุม</string>
-  <string name="morphe_posts_section_reading_title">การอ่าน</string>
+  <string name="morphe_posts_section_reading_title">การเปิดและการอ่าน</string>
   <string name="reddit_privacy_policy">นโยบายความเป็นส่วนตัวของ Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
   <string name="morphe_share_post_content_title">แชร์เนื้อหาโพสต์</string>

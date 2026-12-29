@@ -354,7 +354,8 @@ public final class SwipeControlsOverlayLayout extends RelativeLayout implements 
 
             GradientDrawable background = new GradientDrawable();
             background.setColor(config.getOverlayBackgroundOpacity());
-            setBackground(GlassPlayerControlsPatch.toGlass(shapeBackground(background)));
+            setBackground(GlassPlayerControlsPatch.toGlass(
+                    shapeBackground(background), GlassPlayerControlsPatch.Surface.SWIPE_OVERLAY));
 
             progressPaint = createPaint(progressColor, Paint.Style.STROKE, Paint.Cap.ROUND, toDisplayPixels(6f));
             fillBackgroundPaint = createPaint(SwipeControlsConfigurationProvider.OVERLAY_FILL_BACKGROUND_COLOR,

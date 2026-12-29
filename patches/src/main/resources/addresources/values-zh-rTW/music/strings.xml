@@ -212,6 +212,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">隱藏「你可能也喜歡」區塊</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">隱藏「您的下載」區塊</string>
   <string name="morphe_music_hide_audio_video_toggle_title">隱藏音訊/影片切換按鈕</string>
+  <string name="morphe_music_hide_player_arrows_title">隱藏播放器箭頭</string>
+  <string name="morphe_music_hide_player_arrows_summary">隱藏折疊按鈕的箭頭、歌曲標題和即時歌詞。點擊它們仍然有效</string>
   <string name="morphe_music_hide_repeat_button_title">隱藏重複按鈕</string>
   <string name="morphe_music_hide_shuffle_button_title">隱藏隨機播放按鈕</string>
   <string name="morphe_music_hide_comments_context_title">隱藏內容訊息</string>
@@ -219,8 +221,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_screen_title">淡入淡出</string>
   <string name="morphe_music_crossfade_screen_summary">將音軌平滑地混合在一起</string>
   <string name="morphe_music_crossfade_enabled_title">啟用淡入淡出</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">若要使用交叉淡入淡出，請將「偽裝視訊串流」的「預設客戶端」更改為 \"TV Simply\" 或 \"visionOS\"</string>
   <string name="morphe_music_crossfade_curve_title">淡出曲線</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">等功率</string>
   <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">微妙延遲</string>
@@ -243,9 +243,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_paused_toast">已暫停此工作階段的淡入淡出效果</string>
   <string name="morphe_music_crossfade_resumed_toast">已復原淡入淡出效果</string>
   <string name="morphe_music_crossfade_video_mode_disabled_toast">啟用淡入淡出時，影片模式不可用</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_visionos_toast">交叉淡出不支援 \"visionOS\"。請將「偽裝視訊串流」的「預設用戶端」更改為 \"TV Simply\"</string>
-  <string name="morphe_music_crossfade_spoof_client_toast">淡入淡出不支援此模擬串流用戶端</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">投放時交叉淡化已關閉</string>
   <string name="morphe_music_crossfade_about_how_title">運作方式</string>
   <string name="morphe_music_crossfade_about_how_summary">"淡入淡出會根據您設定的持續時間和曲線，將一首歌的結尾與下一首歌的開頭重疊
@@ -639,13 +636,15 @@ Second \"item\" text"</string>
 為了確保在背景播放期間同步聆聽記錄，請確保 YouTube Music 的應用程式電池使用量設定為「無限制」。"</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_enabled_ai_hint">在您的 Discord 用戶個人資料狀態中顯示您正在聆聽的歌曲</string>
-  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence 會在您的 Discord 設定檔上顯示正在播放的曲目
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence 會在你的 Discord 個人資料上顯示正在播放的曲目
 
-如果此裝置已安裝 Discord 應用程式，它將在已登入的帳戶上顯示曲目。否則，請登入您的 Discord 帳戶
+如果此裝置已安裝 Discord 應用程式，則會在其登入的帳戶上顯示曲目。否則，請使用你的 Discord 帳戶登入
 
-如果未顯示曲目，請在 Discord 的「活動隱私」設定中開啟「與他人分享您偵測到的活動」
+只有在你使用 Discord 帳戶登入時，才會顯示裝置檔案的封面
 
-若要使其在背景播放期間持續運作，請將 YouTube Music 的電池使用量設定為「不受限制」"</string>
+如果未顯示曲目，請在 Discord 的「活動隱私權」設定中開啟「與他人分享我偵測到的活動」
+
+若要在背景播放時保持運作，請將 YouTube Music 的電池用量設為「不受限制」"</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">藝人</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">歌曲標題</string>
   <string name="morphe_discord_rpc_button_label_summary">開啟曲目的按鈕文字</string>
@@ -761,17 +760,17 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_source_all_disabled">所有提供者已停用 - 內建歌詞和嵌入式歌詞</string>
   <string name="morphe_music_lyrics_source_reset_title">重設提供者順序？</string>
   <string name="morphe_music_lyrics_source_reset_message">將提供者還原為預設優先順序</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"Rime 詞典也需要 UniDict：在離線字典提供者中，勾選「中文及粵語字元（UniDict）」並讓它先完成下載。沒有它，讀取字元的列表將無法提供發音。
+  <string name="morphe_music_lyrics_rime_dict_empty">"Rime 詞表還需要 UniDict：在離線字典提供者中勾選「中文和粵語字元 (UniDict)」並先等它下載完成。沒有它，讀取字元的清單就不會產生讀音。
 
-勾選 Rime 詞典應該讀取的列表，然後點擊「儲存」以下載它們。當你取消勾選已添加的列表時，它會被移除。
+勾選 Rime 詞表要讀取的清單，然後點選「儲存」以下載。取消勾選你新增的清單會將其移除。
 
-每個列表都是你自己的詞到發音的表格，是一個 .dict.yaml 文件，行格式如：
+每個清單都是你自己的詞到讀音對照表，為 .dict.yaml 檔案，內容類似：
 字 ham
 典 din2
-第一列是詞，第二列是其發音；忽略額外的列和沒有製表符的行。"</string>
+以 Tab 鍵分隔欄位：詞、讀音，以及（可選）該讀音的權重。以 # 開頭的行會被忽略。標頭匯入的清單也會一併下載。"</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">以上語言尚未勾選任何 Rime 詞表。點擊此名稱以勾選一個詞表，或選擇擁有詞表的語言</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">新增 Rime 詞表</string>
-  <string name="morphe_music_lyrics_rime_dict_add_hint">.dict.yaml 檔案或包含該檔案的 zip 包，行格式如 字 ham 和 典 din2。當你勾選該列表並點擊「儲存」時會取得列表，其許可證由你自行檢查</string>
+  <string name="morphe_music_lyrics_rime_dict_add_hint">一個 .dict.yaml 檔案，或包含一個此類檔案的 zip 壓縮檔，內容類似 字 ham 和 典 din2。以 Tab 鍵分隔詞、讀音，以及（可選）該讀音的權重。標頭匯入的清單也會一併下載。清單會在你勾選並點選「儲存」時擷取，其授權須由你自行確認</string>
   <string name="morphe_music_lyrics_rime_dict_field_code">語言代碼</string>
   <string name="morphe_music_lyrics_rime_dict_field_code_hint">兩到三個字母，例如 hak 或 wuu</string>
   <string name="morphe_music_lyrics_rime_dict_field_label_hint">顯示在發音下方，例如 Hakka (Meixian)</string>
@@ -794,6 +793,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_rime_dict_ready_toast">詞表已準備就緒（%s 個項目）</string>
   <string name="morphe_music_lyrics_rime_dict_building">正在讀取詞表：%s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">詞表下載失敗 - 再次點擊儲存以重試</string>
+  <string name="morphe_music_lyrics_rime_dict_partial">詞表已就緒（%1$s 項），%2$s 失敗，請再次點選「儲存」以重試</string>
   <string name="morphe_music_lyrics_clear_cache_title">清除儲存的歌詞</string>
   <string name="morphe_music_lyrics_clear_cache_done">已清除 %s MB</string>
   <string name="morphe_music_lyrics_cache_loading_summary">正在計算快取大小……</string>
@@ -926,7 +926,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">顯示全螢幕按鈕</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">手動捲動歌詞時，顯示可將歌詞擴展至全螢幕的按鈕</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">全螢幕橫向顯示封面</string>
-  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">在橫向模式下將專輯封面顯示在歌詞旁；關閉此選項可讓歌詞使用全寬</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">在橫向模式下於歌詞旁顯示專輯封面；關閉後歌詞可使用整個寬度。封面兼作簡易播放控制：左右滑動可切換曲目，上下滑動可切換顯示標題和歌手，點選可播放或暫停，長按可循環切換封面樣式</string>
   <string name="morphe_music_lyrics_fullscreen_enter">全螢幕歌詞</string>
   <string name="morphe_music_lyrics_fullscreen_exit">退出全螢幕</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">啟用轉寫</string>
@@ -948,7 +948,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_custom_font_title">自訂歌詞字型</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">預設系統字型 (點擊以上傳 .ttf 或 .otf 字型檔案)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">目前字型：%s</string>
-  <string name="morphe_music_lyrics_custom_font_dialog_message">從您的裝置儲存空間上傳 .ttf 或 .otf 字體檔案（例如 SF Pro Bold、Inter Bold 或 Inter ExtraBold），以在整個歌詞視圖中使用</string>
   <string name="morphe_music_lyrics_custom_font_choose">上傳字型</string>
   <string name="morphe_music_lyrics_custom_font_reset">重設為預設值</string>
   <string name="morphe_music_lyrics_custom_font_applied">已套用自訂歌詞字體：%s</string>
@@ -1008,9 +1007,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">詞雲專有名詞</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">本地詞雲將排除這些名稱。點擊以編輯</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">專有名詞（以逗號、空格或換行分隔）</string>
+  <string name="morphe_music_lyrics_tuning_params_title">視覺微調參數</string>
+  <string name="morphe_music_lyrics_tuning_params_summary">微調歌詞的動畫、大小和間距</string>
   <string name="morphe_music_lyrics_cover_style_params_title">封面樣式參數</string>
-  <string name="morphe_music_lyrics_cover_style_params_summary">所有封面預設參數皆在一個 JSON 中。點擊以編輯</string>
-  <string name="morphe_music_lyrics_cover_style_params_label">參數 JSON</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">微調每種封面樣式的外觀</string>
   <string name="morphe_music_lyrics_share_story_loading">正在建立限時動態……</string>
   <string name="morphe_music_lyrics_share_story_failed">無法建立限時動態</string>
   <string name="morphe_music_lyrics_share_source_line">由 %s 生成</string>
@@ -1051,7 +1051,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_word_sync_title">強調已同步的歌詞</string>
   <string name="morphe_music_lyrics_word_sync_summary">歌詞含有逐字時間時，會與音樂同步逐字或逐音節強調</string>
   <string name="morphe_music_lyrics_word_animation_mode_title">單詞高亮樣式</string>
-  <string name="morphe_music_lyrics_word_anim_style_label">高亮樣式</string>
   <string name="morphe_music_lyrics_word_anim_smooth">平滑過渡與發光</string>
   <string name="morphe_music_lyrics_word_anim_smooth_desc">持住單詞時，具有細微提升、縮放和光暈的柔和漸層掃描</string>
   <string name="morphe_music_lyrics_word_anim_sharp">銳利過渡</string>
@@ -1060,13 +1059,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_word_anim_character_desc">在時間戳開始時，立即點亮每個單詞或單元</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">僅高亮目前活動的單詞，並再次將之前的單詞變暗</string>
+  <string name="morphe_music_lyrics_animation_style_title">動畫樣式</string>
+  <string name="morphe_music_lyrics_animation_style_summary">逐字醒目提示與捲動動畫</string>
+  <string name="morphe_music_lyrics_animation_word_sync_off_hint">開啟逐字歌詞以選擇醒目提示樣式</string>
   <string name="morphe_music_lyrics_scroll_animation_title">捲動動畫</string>
-  <string name="morphe_music_lyrics_scroll_animation_summary">彈簧會讓每行歌詞在上一行之後稍微移動。舒緩較慢，並讓非作用中的歌詞行保持完整大小。簡單可在較慢的裝置上節省電量</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">簡單</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">彈簧</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">舒緩</string>
+  <string name="morphe_music_lyrics_scroll_animation_simple_desc">以直接捲動方式同時移動所有歌詞行，在較慢的裝置上可節省電量</string>
+  <string name="morphe_music_lyrics_scroll_animation_spring_desc">每行歌詞以平滑的彈簧曲線依序稍微延遲移動</string>
+  <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">以輕柔的波浪效果較慢捲動，並讓非作用中的歌詞行維持原始大小</string>
   <string name="morphe_music_lyrics_blur_inactive_title">模糊非活動行</string>
-  <string name="morphe_music_lyrics_blur_inactive_summary">輕微模糊所有目前未在演唱的行，距離越遠模糊程度越高（Android 12 及更高版本）。在 Android 12 之前，非活動行將保持清晰</string>
+  <string name="morphe_music_lyrics_blur_inactive_summary">輕柔地模糊目前未演唱的每一行，距離越遠模糊越明顯（Android 12 及更新版本）。範圍與強度可在「視覺微調參數」中調整。Android 12 之前，非作用中的行保持清晰</string>
   <string name="morphe_music_lyrics_gap_dots_title">顯示純音樂間奏斷點</string>
   <string name="morphe_music_lyrics_gap_dots_summary">在樂段長時間的間奏斷奏中，會顯示三點作完整填充，直到斷奏結束。</string>
   <string name="morphe_music_lyrics_focus_spotlight_title">調暗更遠的歌詞列</string>
@@ -1075,6 +1079,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_line_scale_summary">讓目前未演唱的每一行稍微縮小，並同時變暗</string>
   <string name="morphe_music_lyrics_split_background_title">單獨顯示背景人聲</string>
   <string name="morphe_music_lyrics_split_background_summary">將背景人聲和諧聲從主唱線上分離。將用括號書寫的背景人聲（如「(Oh) I want you」）移出演唱線，進入獨立的一行並變暗</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_title">保留背景人聲的括號</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_summary">保留背景人聲周圍的括號，例如 \"(Oh)\"，包括其翻譯和羅馬拼音</string>
   <string name="morphe_music_lyrics_hidden_lines_title">隱藏歌詞行</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_none">關閉</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_played">已播放的行</string>
@@ -1099,15 +1105,13 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_panel_bg_photo_applied">自訂歌詞背景照片已儲存</string>
   <string name="morphe_music_lyrics_appearance_separate_title">分開設定面板與全螢幕</string>
   <string name="morphe_music_lyrics_bg_separate_summary">為歌詞面板與全螢幕使用不同的背景樣式</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">為歌詞面板與全螢幕使用不同的文字大小和色彩</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">為歌詞面板和全螢幕歌詞使用不同的文字樣式</string>
   <string name="morphe_music_lyrics_surface_panel">面板</string>
   <string name="morphe_music_lyrics_surface_fullscreen">全螢幕</string>
   <string name="morphe_music_lyrics_surface_pair_summary">面板：%1$s · 全螢幕：%2$s</string>
   <string name="morphe_music_lyrics_panel_bg_scope_both_short">兩者</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">動態 (動畫)</string>
-  <string name="morphe_music_lyrics_panel_bg_dynamic_static">動態 (靜態)</string>
-  <string name="morphe_music_lyrics_panel_bg_off">關閉 (應用程式預設)</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both">全螢幕 &amp; 面板</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">動態（動畫）</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_static">動態（靜態）</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">文字顏色</string>
   <string name="morphe_music_lyrics_text_color_auto">專輯顏色</string>
   <string name="morphe_music_lyrics_text_color_preset_1">琥珀色</string>
@@ -1117,6 +1121,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_text_color_preset_5">薰衣草紫</string>
   <string name="morphe_music_lyrics_text_color_preset_6">暖白色</string>
   <string name="morphe_music_lyrics_text_color_preset_7">黑色</string>
+  <string name="morphe_music_lyrics_bg_color_preset_1">深紫色</string>
+  <string name="morphe_music_lyrics_bg_color_preset_2">酒紅色</string>
+  <string name="morphe_music_lyrics_bg_color_preset_3">深藍綠色</string>
+  <string name="morphe_music_lyrics_bg_color_preset_6">白色</string>
   <string name="morphe_music_lyrics_duet_palette">編輯二重唱色彩</string>
   <string name="morphe_music_lyrics_duet_palette_flash">區分人聲色彩</string>
   <string name="morphe_music_lyrics_duet_colors_title">合唱人聲顏色</string>
@@ -1154,7 +1162,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">歌詞行格式</string>
   <string name="morphe_music_lyrics_mini_encapsulation_summary">在迷你播放器和 MediaSession 中歌詞行的格式。{lrc} 為該行歌詞，{n} 為連續演唱的次數。冒號之間的文字僅在歌詞重複時顯示。使用 \\: 表示冒號</string>
   <string name="morphe_music_lyrics_mini_encapsulation_invalid">格式必須包含 {lrc}</string>
-  <string name="morphe_music_lyrics_mini_track_format_menu_summary">藝人行模板與動畫時間</string>
+  <string name="morphe_music_lyrics_mini_track_format_menu_summary">應用程式內迷你播放器與 MediaSession 中的曲目標題和歌手行格式，以及動畫時間</string>
   <string name="morphe_music_lyrics_mini_artist_min_label">最小螢幕顯示時間 (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_max_label">最大螢幕顯示時間 (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">僅適用於多行動畫。每幀至少保留最小時間。在最大值時，即使歌詞保持不變，也會推進藝人行</string>
@@ -1187,9 +1195,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">移除歌詞行末的句號、逗號、冒號和分號。問號、感嘆號、省略號、引號和括號將被保留</string>
   <string name="morphe_music_lyrics_han_form_title">中文形式轉換</string>
   <string name="morphe_music_lyrics_han_form_summary">開啟時，將根據您的翻譯目標語言，在簡體和繁體之間轉換歌詞</string>
-  <string name="morphe_music_lyrics_text_size_title">文字大小和色彩</string>
-  <string name="morphe_music_lyrics_text_size_summary">歌詞文字的大小和色彩</string>
+  <string name="morphe_music_lyrics_text_size_title">文字樣式</string>
+  <string name="morphe_music_lyrics_text_size_summary">歌詞文字的字型、大小和顏色</string>
   <string name="morphe_music_lyrics_text_size_section_label">文字大小</string>
+  <string name="morphe_music_lyrics_timing_offset_title">時間位移</string>
+  <string name="morphe_music_lyrics_timing_offset_summary">全域、迷你播放器和輸出裝置的時間位移</string>
+  <string name="morphe_music_lyrics_timing_offset_hint">若要僅為目前歌曲設定位移，請在歌詞面板底部的按鈕上水平滑動</string>
+  <string name="morphe_music_lyrics_device_offset_title">輸出裝置時間位移</string>
+  <string name="morphe_music_lyrics_device_offset_summary">目前輸出：%s</string>
+  <string name="morphe_music_lyrics_device_offset_hint">為每個音訊輸出分別儲存，並在連接該輸出時再次使用。若歌詞在此輸出上比歌曲提前，請使用正值</string>
+  <string name="morphe_music_lyrics_device_offset_none">目前輸出：未知或網路喇叭</string>
+  <string name="morphe_music_lyrics_device_offset_speaker">手機喇叭</string>
+  <string name="morphe_music_lyrics_device_offset_wired">有線耳機</string>
   <string name="morphe_music_lyrics_offset_ms_title">全域時間偏移</string>
   <string name="morphe_music_lyrics_offset_ms_summary">同步歌詞跟隨播放。如果它們漂移，請調整定時偏移。向前或向後移動同步歌詞。如果歌詞在歌曲前面，則使用正值</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"水平滑動以設定臨時偏移量
@@ -1238,7 +1255,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">套用對齊</string>
   <string name="morphe_music_lyrics_transcribe_prompt">請求 QuickLRC 轉錄</string>
   <string name="morphe_music_lyrics_none_available">沒有可用的歌詞</string>
+  <string name="morphe_music_lyrics_none_available_subtitle">長按下方的重新整理以搜尋或匯入歌詞</string>
   <string name="morphe_music_lyrics_instrumental">純音樂</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_1">盡情享受音樂吧</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_2">這裡沒有人聲，只有音樂</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_3">靜靜坐著，讓旋律流淌</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_4">純音樂，無需歌詞</string>
   <string name="morphe_music_lyrics_show_instrumental_title">顯示純音樂</string>
   <string name="morphe_music_lyrics_show_instrumental_summary">對於純音樂曲目，在歌詞頁面顯示 \"純音樂\" 而非歌詞</string>
   <string name="morphe_music_lyrics_transcribe_working">正在轉錄</string>
@@ -1264,6 +1286,15 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_translation_provider_title">翻譯</string>
   <string name="morphe_music_lyrics_romanization_provider_title">羅馬拼音或轉寫</string>
   <string name="morphe_music_lyrics_romanization_provider_ai_hint">選擇要在字元上方顯示振假名或發音指南的語言</string>
+  <string name="morphe_music_lyrics_text_size_ai_hint">歌詞的文字樣式：字型大小（sp）、文字顏色（預設白色、專輯色、琥珀色、珊瑚色、薄荷色、天空色、薰衣草色、暖白色、黑色、自訂顏色），以及自訂上傳的 ttf 或 otf 字型，可分別為面板和全螢幕設定，或兩者一併設定</string>
+  <string name="morphe_music_lyrics_panel_bg_mode_ai_hint">歌詞背景樣式：預設、動態模糊（動畫或靜態）、專輯封面、單色、自訂相片或動態封面；動態背景動畫；背景顏色預設與自訂顏色；面板與全螢幕背景可分別設定</string>
+  <string name="morphe_music_lyrics_animation_style_ai_hint">逐字醒目提示樣式（平滑、銳利、字元、卡拉OK）與捲動動畫（簡單、彈簧、舒緩）</string>
+  <string name="morphe_music_lyrics_save_format_ai_hint">儲存歌詞時寫入的檔案：僅原始來源檔案、TTML、LRC，或所有格式</string>
+  <string name="morphe_music_lyrics_mini_char_limit_ai_hint">迷你播放器歌詞限制：每行歌詞的最大字元數、歌手名稱長度以及行寬權重</string>
+  <string name="morphe_music_lyrics_mini_track_format_ai_hint">迷你播放器曲目範本，以及歌手顯示的最短和最長時間（毫秒）</string>
+  <string name="morphe_music_lyrics_translation_language_ai_hint">歌詞翻譯的目標語言，包括日文振假名與本地字典 Kuromoji、Sudachi、Unidict、拼音、Jieba、CLDR</string>
+  <string name="morphe_music_lyrics_romanize_language_ai_hint">歌詞羅馬化與發音指南的語言，包括日文振假名、Kuromoji、Sudachi 及 CLDR 讀音樣式</string>
+  <string name="morphe_music_lyrics_timing_offset_ai_hint">同步歌詞、迷你播放器與 MediaSession 下一行位移的全域時間位移、音訊路由變更時自動套用的各輸出裝置時間位移，以及透過在歌詞上滑動設定的暫時性單曲位移</string>
   <string name="morphe_music_lyrics_romanization_provider_local">離線字典</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">Rime 詞表</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">ICU 轉寫器</string>
@@ -1312,7 +1343,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_ai_section_no_text">沒有可偵測段落的歌詞</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - 停用粗體圖示</string>
-  <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - 恢復播放器「接下來播放」、「歌詞」和「相關」標籤</string>
+  <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - 還原播放器的「接下來播放」、「歌詞」和「相關」分頁</string>
   <!-- Shared YouTube Music strings -->
   <string name="morphe_music_manage">管理</string>
   <string name="morphe_music_opacity_title">不透明度</string>
@@ -1332,14 +1363,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_pause_fade_duration_title">暫停與恢復淡入淡出時長</string>
   <string name="morphe_music_crossfade_resume_fade_title">恢復播放時淡入</string>
   <string name="morphe_music_crossfade_seek_duration_title">尋道交叉淡入淡出持續時間</string>
-  <string name="morphe_music_crossfade_setup_dialog_message">"淡入淡出會同時播放兩首歌曲，而目前的串流無法做到這一點。它需要開啟「模擬影片串流」並使用「TV Simply」用戶端。
-
-開啟淡入淡出會為您更改這些設定。當您離開設定頁面時，應用程式將重新啟動。"</string>
-  <string name="morphe_music_crossfade_setup_dialog_confirm">開啟</string>
-  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG 串流欺騙\" 將被關閉</string>
-  <string name="morphe_music_crossfade_setup_dialog_title">設定淡入淡出</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">交叉淡入淡出需要 \"偽裝影片串流\" 修補。請重新為應用程式安裝包含該修補的修補檔</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">在 YouTube Music 上播放</string>
@@ -1500,20 +1523,14 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_downloads_toast_pinned">已釘選至智慧下載</string>
   <string name="morphe_music_smart_downloads_toast_unpinned">已取消釘選智慧下載</string>
   <string name="morphe_music_smart_downloads_dashboard_title">智慧下載</string>
-  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s 已加入佇列</string>
   <string name="morphe_music_smart_downloads_search_hint">搜尋歌曲標題或藝人</string>
-  <string name="morphe_music_smart_downloads_sort_prefix">排序：%s</string>
-  <string name="morphe_music_smart_downloads_sort_score">評分</string>
   <string name="morphe_music_smart_downloads_sort_plays">播放次數</string>
   <string name="morphe_music_smart_downloads_sort_recent">最近</string>
   <string name="morphe_music_smart_downloads_sort_size">大小</string>
   <string name="morphe_music_smart_downloads_tab_tracks">歌曲</string>
-  <string name="morphe_music_smart_downloads_tab_overview">概覽</string>
   <string name="morphe_music_smart_downloads_tab_activity">活動</string>
-  <string name="morphe_music_smart_downloads_tab_insights">洞察</string>
   <string name="morphe_music_smart_downloads_btn_backup">備份</string>
   <string name="morphe_music_smart_downloads_btn_restore">還原</string>
-  <string name="morphe_music_smart_downloads_btn_close">關閉</string>
   <string name="morphe_music_smart_downloads_backup_saved">備份已儲存至 %s</string>
   <string name="morphe_music_smart_downloads_backup_failed">無法儲存備份</string>
   <string name="morphe_music_smart_downloads_restore_ok">已還原 %1$s 首歌曲，%2$s 首已加入佇列</string>
@@ -1536,28 +1553,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_downloads_tag_pinned">已釘選</string>
   <string name="morphe_music_smart_downloads_tag_protected">已保護</string>
   <string name="morphe_music_smart_downloads_tag_liked">已喜歡</string>
-  <string name="morphe_music_smart_downloads_overview_text">"歌曲
-- 已下載：%1$s / %2$s
-- 下載中：%3$s
-- 已釘選：%4$s
-- 已保護：%5$s
-- 已喜歡：%6$s
-- 已排隊：%7$s
-- 失敗：%8$s
-
-儲存空間
-- 已使用（估計）：%9$s MB
-- 最大值：%10$s MB (%11$s)
-- 剩餘：%12$s MB
-- 裝置可用空間：%13$s MB
-- 清理：%14$s
-- 待清理歌曲：%15$s"</string>
   <string name="morphe_music_smart_downloads_activity_empty">尚無活動</string>
-  <string name="morphe_music_smart_downloads_insights_top">播放最多</string>
-  <string name="morphe_music_smart_downloads_insights_approaching">播放次數已接近足夠</string>
-  <string name="morphe_music_smart_downloads_insights_none">無</string>
-  <string name="morphe_music_smart_downloads_insights_queue">佇列</string>
-  <string name="morphe_music_smart_downloads_insights_queue_empty">隊列為空</string>
   <string name="morphe_music_smart_downloads_clear_title">清理</string>
   <string name="morphe_music_smart_downloads_clear_opt_preview">顯示要清理的歌曲</string>
   <string name="morphe_music_smart_downloads_clear_opt_select">移除歌曲</string>
@@ -1578,6 +1574,108 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_downloads_confirm_clear_msg">已固定和保護的歌曲將被保留</string>
   <string name="morphe_music_smart_downloads_clear_btn">移除</string>
   <string name="morphe_music_smart_downloads_cleared_toast">歌曲已移除</string>
+  <string name="morphe_music_smart_downloads_recommendations_title">歌曲推薦</string>
+  <string name="morphe_music_smart_downloads_recommendations_summary">推薦與你經常播放的歌曲相似的歌曲</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_title">顯示智慧下載按鈕</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_summary">開啟智慧下載的按鈕會顯示在頂部列中</string>
+  <string name="morphe_music_smart_downloads_back">返回</string>
+  <string name="morphe_music_smart_downloads_more">更多選項</string>
+  <string name="morphe_music_smart_downloads_see_all">查看全部</string>
+  <string name="morphe_music_smart_downloads_refresh">重新整理</string>
+  <string name="morphe_music_smart_downloads_settings">設定</string>
+  <string name="morphe_music_smart_downloads_recent">最近活動</string>
+  <string name="morphe_music_smart_downloads_sync">與 YouTube Music 的下載內容同步</string>
+  <string name="morphe_music_smart_downloads_toast_synced">下載內容已同步</string>
+  <string name="morphe_music_smart_downloads_action_play">播放</string>
+  <string name="morphe_music_smart_downloads_turn_on_title">要開啟智慧下載嗎？</string>
+  <string name="morphe_music_smart_downloads_turn_on_message">智慧下載已關閉。只有在開啟時才會下載歌曲</string>
+  <string name="morphe_music_smart_downloads_turn_on">開啟並下載</string>
+  <string name="morphe_music_smart_downloads_toast_turned_on">智慧下載已開啟</string>
+  <string name="morphe_music_smart_downloads_toast_turned_off">智慧下載已關閉</string>
+  <string name="morphe_music_smart_downloads_toast_queued_songs">已將 %s 首歌曲加入佇列</string>
+  <!-- Recommendations -->
+  <string name="morphe_music_smart_downloads_recommendations_header">推薦</string>
+  <string name="morphe_music_smart_downloads_recommendations_loading">正在尋找歌曲…</string>
+  <string name="morphe_music_smart_downloads_recommendations_empty">播放幾首歌曲以獲得推薦</string>
+  <string name="morphe_music_smart_downloads_recommendations_refresh">重新整理推薦</string>
+  <string name="morphe_music_smart_downloads_recommendations_reset">重設推薦</string>
+  <string name="morphe_music_smart_downloads_toast_recommendations_reset">推薦已重設</string>
+  <string name="morphe_music_smart_downloads_recommendation_match">%s%% 相符</string>
+  <string name="morphe_music_smart_downloads_recommendation_similar">與 %s 相似</string>
+  <string name="morphe_music_smart_downloads_recommendation_played">來自你最近的播放</string>
+  <string name="morphe_music_smart_downloads_activity_recommended">為你推薦</string>
+  <string name="morphe_music_smart_downloads_action_download">下載</string>
+  <string name="morphe_music_smart_downloads_action_not_interested">不感興趣</string>
+  <string name="morphe_music_smart_downloads_action_less_like_this">減少顯示類似內容</string>
+  <string name="morphe_music_smart_downloads_toast_hidden">推薦已隱藏</string>
+  <string name="morphe_music_smart_downloads_toast_less_like_this">將減少推薦類似的歌曲</string>
+  <!-- Library -->
+  <string name="morphe_music_smart_downloads_library">已下載歌曲</string>
+  <string name="morphe_music_smart_downloads_library_count">%1$s/%2$s 首歌曲</string>
+  <string name="morphe_music_smart_downloads_library_empty">找不到歌曲</string>
+  <string name="morphe_music_smart_downloads_sort_title">標題</string>
+  <string name="morphe_music_smart_downloads_sort_artist">藝人</string>
+  <!-- Storage -->
+  <string name="morphe_music_smart_downloads_storage_limit">智慧下載可使用的 %s</string>
+  <string name="morphe_music_smart_downloads_storage_used">此裝置已使用</string>
+  <string name="morphe_music_smart_downloads_storage_free">此裝置的可用空間</string>
+  <string name="morphe_music_smart_downloads_storage_total">此裝置的總容量</string>
+  <string name="morphe_music_smart_downloads_storage_songs">依大小排列的歌曲</string>
+  <!-- Pinned songs -->
+  <string name="morphe_music_smart_downloads_pinned">已釘選歌曲</string>
+  <string name="morphe_music_smart_downloads_pinned_summary">已釘選的歌曲永遠不會被清除</string>
+  <string name="morphe_music_smart_downloads_pinned_empty">尚未釘選任何歌曲</string>
+  <string name="morphe_music_smart_downloads_pin_songs">釘選歌曲</string>
+  <!-- Queue -->
+  <string name="morphe_music_smart_downloads_queue">佇列</string>
+  <string name="morphe_music_smart_downloads_queue_empty">佇列是空的</string>
+  <string name="morphe_music_smart_downloads_queue_none_downloading">沒有歌曲正在下載</string>
+  <string name="morphe_music_smart_downloads_queue_waiting">正在等待</string>
+  <string name="morphe_music_smart_downloads_queue_turned_off">智慧下載已關閉</string>
+  <string name="morphe_music_smart_downloads_queue_wifi">等待 Wi-Fi</string>
+  <string name="morphe_music_smart_downloads_queue_battery">已暫停，電量不足</string>
+  <string name="morphe_music_smart_downloads_queue_storage">已暫停，可用儲存空間不足</string>
+  <string name="morphe_music_smart_downloads_queue_remove">從佇列中移除</string>
+  <string name="morphe_music_smart_downloads_toast_dequeued">已從佇列中移除</string>
+  <string name="morphe_music_smart_downloads_action_cancel">取消下載</string>
+  <string name="morphe_music_smart_downloads_toast_canceled">下載已取消</string>
+  <string name="morphe_music_smart_downloads_cancel_unavailable">無法再取消此下載</string>
+  <string name="morphe_music_smart_downloads_reason_canceled">已由你取消</string>
+  <string name="morphe_music_smart_downloads_not_downloaded">未下載</string>
+  <string name="morphe_music_smart_downloads_enough_plays">已播放足夠次數可下載</string>
+  <string name="morphe_music_smart_downloads_missing_plays">還需播放次數：%s</string>
+  <string name="morphe_music_smart_downloads_only_opened">僅開啟，今天後將被遺忘</string>
+  <string name="morphe_music_smart_downloads_clear_opened">清除未播放項目</string>
+  <string name="morphe_music_smart_downloads_toast_opened_cleared">已清除 %s 首未播放歌曲</string>
+  <string name="morphe_music_smart_downloads_sync_category_title">雲端備份 &amp; 同步</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_title">Google 帳戶同步</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_summary">將智慧下載的歌曲及其名稱、喜歡紀錄和播放紀錄，自動備份並還原至您 YouTube 帳戶中私人播放清單的描述中</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_title">自動備份</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_daily">每天</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_weekly">每週</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_monthly">每月</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_manual">僅手動</string>
+  <string name="morphe_music_smart_downloads_sync_now_title">立即備份</string>
+  <string name="morphe_music_smart_downloads_sync_now_summary">將 Smart 下載的歌曲儲存到你的帳戶</string>
+  <string name="morphe_music_smart_downloads_sync_never">上次備份：從未</string>
+  <string name="morphe_music_smart_downloads_sync_last_format">上次備份︰%s</string>
+  <string name="morphe_music_smart_downloads_restore_now_title">從 Google 帳戶恢復</string>
+  <string name="morphe_music_smart_downloads_restore_now_summary">將備份歌曲加入此裝置的歌曲列表</string>
+  <string name="morphe_music_smart_downloads_sync_backing_up">正在備份 Smart 下載…</string>
+  <string name="morphe_music_smart_downloads_sync_restoring">正在檢查你的帳戶備份…</string>
+  <string name="morphe_music_smart_downloads_sync_session_not_ready">請先登入並開啟首頁或播放歌曲，然後再試一次</string>
+  <string name="morphe_music_smart_downloads_sync_backup_success">已將 %s 首智慧下載歌曲備份至您的帳戶</string>
+  <string name="morphe_music_smart_downloads_sync_backup_failed">備份失敗，請檢查連線後再試一次</string>
+  <string name="morphe_music_smart_downloads_sync_restore_failed">還原失敗，請檢查連線後再試一次</string>
+  <string name="morphe_music_smart_downloads_sync_no_songs">智慧下載沒有可備份的歌曲</string>
+  <string name="morphe_music_smart_downloads_sync_no_backup_found">此帳戶中找不到備份</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_title">找不到備份</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_message">"在此帳戶中找不到此裝置的備份播放清單。該清單已被變更或刪除，或是另一個帳戶已登入。
+
+是否要從現在起使用此帳戶進行備份？"</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">嗨，我帶著您的最愛回來了！已還原 %1$s 首歌曲（%2$s 首已加入下載佇列）。</string>
+  <string name="morphe_music_smart_downloads_sync_banner_title">嗨，我帶著您的最愛回來了！</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">我也想你！你喜愛的 Smart 下載歌曲都回來了。</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">例如：隱藏升級按鈕、顯示歌詞、跳過贊助片段</string>
   <string name="morphe_settings_assistant_offtopic_note">我只能找到自訂和修改 YouTube Music 應用程式的設定。請嘗試輸入例如 \"隱藏更新按鈕\" 或 \"顯示歌詞\"</string>
@@ -1746,7 +1844,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_ask_music_replace_message">將 %s 替換為另一首歌曲</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">頻譜圖</string>
-  <string name="morphe_music_spectrogram_summary">在播放器頂部列新增一個按鈕，可顯示歌曲的即時頻譜圖</string>
+  <string name="morphe_music_spectrogram_summary">在播放器選單中新增頻譜圖，可即時顯示歌曲的頻譜圖</string>
+  <string name="morphe_music_spectrogram_top_bar_button_title">頂部列中的頻譜圖按鈕</string>
+  <string name="morphe_music_spectrogram_top_bar_button_summary">將頻譜圖從播放器選單移至播放器頂部列</string>
   <string name="morphe_music_spectrogram_settings">設定</string>
   <string name="morphe_music_spectrogram_now">現在</string>
   <string name="morphe_music_spectrogram_waiting">播放歌曲即可在此查看</string>

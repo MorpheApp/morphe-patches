@@ -93,6 +93,20 @@ Second \"item\" text"</string>
     <string name="morphe_feed_cards_stack_blur_amount_title">Stack blur</string>
     <string name="morphe_feed_cards_stack_blur_amount_summary">How much cards in the stack are blurred. 0 turns it off</string>
 
+    <!-- layout.postcardstyle.postCardStylePatch -->
+    <string name="morphe_post_card_style_preview">Preview of a post card</string>
+    <string name="morphe_post_card_style_title">Post card style</string>
+    <string name="morphe_post_card_style_summary">How posts with a picture, gallery or video look in feeds</string>
+    <string name="morphe_post_card_style_entry_reddit">Reddit default</string>
+    <string name="morphe_post_card_style_entry_fade">Soft fade</string>
+    <string name="morphe_post_card_style_entry_match">Color match</string>
+    <string name="morphe_post_card_style_entry_full">Full picture</string>
+    <string name="morphe_post_card_buttons_title">Card buttons</string>
+    <string name="morphe_post_card_buttons_summary">Glass for the buttons floating over the picture. Frosted and Color blur what is behind them on Android 14 and newer</string>
+    <string name="morphe_post_card_buttons_entry_frosted">Frosted</string>
+    <string name="morphe_post_card_buttons_entry_clear">Clear</string>
+    <string name="morphe_post_card_buttons_entry_color">Color</string>
+
     <!-- layout.avatars.highQualityAvatarsPatch -->
     <string name="morphe_high_quality_avatars_title">High quality avatars</string>
     <string name="morphe_high_quality_avatars_summary">Shows user avatars in full resolution</string>
@@ -109,6 +123,19 @@ Second \"item\" text"</string>
     <string name="morphe_change_start_page_title">Start page</string>
     <string name="morphe_change_start_page_entry_default">Home (default)</string>
     <string name="morphe_change_start_page_custom_feed">Custom feed…</string>
+
+    <!-- layout.blockedcomments.showBlockedCommentsPatch -->
+    <string name="morphe_show_blocked_comments_title">Show comments from users who blocked you</string>
+    <string name="morphe_show_blocked_comments_summary">Comments that look deleted are looked up on reddit.com without your login. You still cannot reply to users who blocked you</string>
+    <string name="morphe_show_blocked_comments_on_tap_title">Load hidden comments only when tapped</string>
+    <string name="morphe_show_blocked_comments_on_tap_summary">Posts open faster. A button is shown in place of each comment that can be a hidden comment</string>
+    <string name="morphe_show_blocked_comments_label">u/%s - Blocked you</string>
+    <string name="morphe_show_blocked_comments_button">Show hidden comment</string>
+    <string name="morphe_show_blocked_comments_loading">Loading hidden comment</string>
+    <string name="morphe_show_blocked_comments_dialog_title">Hidden comment</string>
+    <string name="morphe_show_blocked_comments_refresh">Refresh the post to see it in place</string>
+    <string name="morphe_show_blocked_comments_not_found">Not found without your login either. The comment was deleted, or could not be matched</string>
+    <string name="morphe_show_blocked_comments_failed">Could not load the comment. Try again later</string>
 
     <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
     <string name="morphe_disable_bottom_bar_auto_hide_title">Keep bar visible while scrolling</string>
@@ -194,6 +221,10 @@ Second \"item\" text"</string>
     <!-- layout.feedscroll.keepFeedPositionPatch -->
     <string name="morphe_keep_feed_position_title">Keep feed position</string>
     <string name="morphe_keep_feed_position_summary">Keeps the feed at the same position after closing a post, image or video, instead of moving the opened post to the top</string>
+
+    <!-- layout.feedscroll.feedFollowSwipePatch -->
+    <string name="morphe_feed_follows_swipe_title">Feed follows swiped posts</string>
+    <string name="morphe_feed_follows_swipe_summary">After swiping between posts, the feed is at the last viewed post instead of the post that was opened first</string>
 
     <!-- layout.flair.flairFiltersPatch -->
     <string name="morphe_flair_filters_title">Flair filters</string>
@@ -492,6 +523,12 @@ Second \"item\" text"</string>
     <string name="morphe_search_hidden_profiles_title">Search hidden profiles</string>
     <string name="morphe_search_hidden_profiles_summary">Makes the profile search find the posts of profiles that hide their posts or comments</string>
 
+    <!-- layout.profile.hidden.showHiddenProfileActivityPatch -->
+    <string name="morphe_show_hidden_profile_activity_title">Show hidden profile activity</string>
+    <string name="morphe_show_hidden_profile_activity_summary">Shows the posts and comments of profiles that hide them, using Reddit search. Some may be missing</string>
+    <string name="morphe_show_hidden_profile_notice_title">Show hidden profile notice</string>
+    <string name="morphe_show_hidden_profile_notice_summary">Keeps Reddit\'s notice above the posts and comments of a hidden profile</string>
+
     <!-- layout.relatedposts.hideRelatedPostsSectionPatch -->
     <string name="morphe_hide_related_posts_section_title">Hide \'Related Posts\' section</string>
     <string name="morphe_hide_related_posts_section_summary">Hides the \'Related Posts\' section below the comments of a post</string>
@@ -515,6 +552,7 @@ Second \"item\" text"</string>
     <string name="morphe_quick_button_entry_save">Save</string>
     <string name="morphe_quick_button_entry_follow">Follow post</string>
     <string name="morphe_quick_button_entry_hide">Hide</string>
+    <string name="morphe_quick_buttons_action_failed">Could not run this action. Try the Share button.</string>
 
     <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
     <string name="morphe_disable_screenshot_popup_title">Disable screenshot popup</string>
@@ -904,10 +942,19 @@ This cannot be turned off in the app. Only clearing the app data undoes it."</st
 
     <!-- misc.settings.settingsPatch -->
     <string name="morphe_screen_sidebar_title">Sidebar</string>
+    <string name="morphe_navigation_sidebar_screen_summary">Morphe settings, Custom Feeds and hidden shelves</string>
     <string name="morphe_screen_filters_title">Filters</string>
     <string name="morphe_about_summary">Patch version and official links</string>
     <string name="morphe_ads_and_filters_screen_title">Ads and filters</string>
-    <string name="morphe_ads_screen_summary">Ads, content filters, viewed posts and keyword filters</string>
+    <string name="morphe_ads_screen_summary">Ads, content filters, viewed posts and mature content</string>
+    <string name="morphe_ads_section_mature_title">Mature content</string>
+    <string name="morphe_appearance_screen_title">Appearance</string>
+    <string name="morphe_appearance_section_fonts_title">Fonts and text</string>
+    <string name="morphe_appearance_section_icons_title">Icons and avatars</string>
+    <string name="morphe_appearance_section_post_cards_title">Feed and post cards</string>
+    <string name="morphe_appearance_post_cards_screen_summary">Card style, rounded cards, media size and tablet grid</string>
+    <string name="morphe_appearance_section_theme_title">Theme</string>
+    <string name="morphe_appearance_theme_screen_summary">Themes, preview and colors</string>
     <string name="morphe_app_downgrade_dialog_message">"This Reddit installation was downgraded from &lt;b>%1$s&lt;/b> to &lt;b>%2$s&lt;/b>
 &lt;br/>&lt;br/>
 App data from a newer version does not work with an older versions and the app may not work correctly.
@@ -921,24 +968,21 @@ To use an older version, you must &lt;b>uninstall&lt;/b> Reddit and then install
     <string name="morphe_comments_section_display_title">Display</string>
     <string name="morphe_comments_section_replying_title">Replying</string>
     <string name="morphe_feed_screen_title">Feed</string>
-    <string name="morphe_feed_screen_summary">Home tabs, refresh, layout, post cards, shelves and search</string>
-    <string name="morphe_feed_section_layout_title">Layout</string>
-    <string name="morphe_feed_section_post_card_title">Post card</string>
+    <string name="morphe_feed_screen_summary">Home tabs, refresh, scrolling, shelves and search</string>
     <string name="morphe_feed_section_refresh_title">Refresh and scrolling</string>
     <string name="morphe_feed_section_search_title">Search</string>
     <string name="morphe_feed_section_shelves_title">Shelves and highlights</string>
     <string name="morphe_feed_section_tabs_title">Home tabs</string>
-    <string name="morphe_general_screen_summary">Theme, fonts, app icon, screen and popups</string>
-    <string name="morphe_general_title">General</string>
+    <string name="morphe_general_screen_summary">Theme, post cards, fonts, app icon, screen and popups</string>
     <string name="morphe_general_section_screen_title">Screen</string>
     <string name="morphe_general_section_popups_banners_title">Popups and banners</string>
-    <string name="morphe_general_section_theme_fonts_title">Theme and fonts</string>
     <string name="morphe_google_signin_not_available_toast">Google login not available. Use email to login</string>
     <string name="morphe_layout_media_viewer_title">Media viewer</string>
     <string name="morphe_media_screen_title">Media</string>
     <string name="morphe_media_screen_summary">Media viewer, video and downloads</string>
     <string name="morphe_media_section_downloads_title">Downloads</string>
     <string name="morphe_media_section_video_title">Video</string>
+    <string name="morphe_media_video_screen_summary">Speed, quality, picture-in-picture and captions</string>
     <string name="morphe_misc_screen_summary">Settings, inbox, chat, links, sharing, privacy and debugging</string>
     <string name="morphe_misc_section_inbox_chat_title">Inbox and chat</string>
     <string name="morphe_misc_section_links_title">Links</string>
@@ -951,10 +995,13 @@ To use an older version, you must &lt;b>uninstall&lt;/b> Reddit and then install
     <string name="morphe_navigation_bar_style_screen_title">Bar style</string>
     <string name="morphe_navigation_section_top_bar_title">Top bar</string>
     <string name="morphe_posts_screen_title">Posts</string>
-    <string name="morphe_posts_screen_summary">Buttons, gestures, controls and reading</string>
+    <string name="morphe_posts_screen_summary">Buttons, post details, gestures and reading</string>
     <string name="morphe_posts_section_buttons_title">Buttons</string>
+    <string name="morphe_posts_buttons_screen_summary">Hide, replace and move the buttons of posts</string>
+    <string name="morphe_posts_section_details_title">Post details</string>
+    <string name="morphe_posts_details_screen_summary">Usernames, avatars, flairs, view count and post text</string>
     <string name="morphe_posts_section_gestures_title">Gestures and controls</string>
-    <string name="morphe_posts_section_reading_title">Reading</string>
+    <string name="morphe_posts_section_reading_title">Opening and reading</string>
     <string name="reddit_privacy_policy">Reddit privacy policy</string>
 
     <!-- misc.sharecontent.sharePostContentPatch -->

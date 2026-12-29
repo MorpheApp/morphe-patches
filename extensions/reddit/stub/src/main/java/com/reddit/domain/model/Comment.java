@@ -1,8 +1,34 @@
 package com.reddit.domain.model;
 
+import com.reddit.domain.model.mod.CommentRemovalCategory;
+
 @SuppressWarnings("unused")
 public final class Comment extends IComment {
     public String getKindWithId() {
+        throw new UnsupportedOperationException("Stub");
+    }
+
+    public String getLinkKindWithId() {
+        throw new UnsupportedOperationException("Stub");
+    }
+
+    public String getParentKindWithId() {
+        throw new UnsupportedOperationException("Stub");
+    }
+
+    public long getCreatedUtc() {
+        throw new UnsupportedOperationException("Stub");
+    }
+
+    public String getBody() {
+        throw new UnsupportedOperationException("Stub");
+    }
+
+    public boolean isRemoved() {
+        throw new UnsupportedOperationException("Stub");
+    }
+
+    public CommentRemovalCategory getRemovedByCategory() {
         throw new UnsupportedOperationException("Stub");
     }
 

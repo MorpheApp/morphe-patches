@@ -66,7 +66,7 @@ public class CrossfadeAudioEffectSessionTest {
 
         rig = new Rig();
         rig.coordinator.withPlayerFactory();
-        created = rig.coordinator.session.factory.created;
+        created = rig.coordinator.session.factory().created;
         rig.exo.audioSession = OUTGOING_SESSION;
         set("lastLoadDescriptor", new Object());
         set("lastAtadRef", new java.lang.ref.WeakReference<Object>(rig.medialib));

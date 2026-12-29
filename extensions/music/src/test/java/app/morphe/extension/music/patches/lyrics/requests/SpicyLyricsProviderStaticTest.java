@@ -9,56 +9,130 @@ package app.morphe.extension.music.patches.lyrics.requests;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
+import org.junit.BeforeClass;
 import org.junit.Test;
 
+import java.io.IOException;
 import java.util.List;
 
+import app.morphe.extension.music.patches.lyrics.LyricsTestEnv;
 import app.morphe.extension.music.patches.lyrics.model.CreditLink;
+import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
+import app.morphe.extension.music.patches.lyrics.parsers.TTMLParser;
 
 /** Unit tests for the static helpers of {@link SpicyLyricsProvider}. */
 public class SpicyLyricsProviderStaticTest {
 
-    // -- lrcFormat --
-
-    @Test
-    public void lrcFormatSingleLine() {
-        List<LyricsLine> lines = List.of(new LyricsLine(1000, 2000, "Hello", List.of()));
-        String result = SpicyLyricsProvider.lrcFormat(lines);
-        assertTrue(result.contains("Hello"));
-        assertTrue(result.endsWith("\n"));
+    @BeforeClass
+    public static void bootstrap() {
+        LyricsTestEnv.bootstrap();
     }
 
-    @Test
-    public void lrcFormatMultipleLines() {
-        List<LyricsLine> lines = List.of(
-                new LyricsLine(1000, 2000, "First", List.of()),
-                new LyricsLine(2000, 3000, "Second", List.of()));
-        String result = SpicyLyricsProvider.lrcFormat(lines);
-        assertTrue(result.contains("First"));
-        assertTrue(result.contains("Second"));
-        // Each line ends with a newline, so 2 lines = 2 newlines
-        assertEquals(2, countChar(result));
-    }
+    // -- TTML output --
 
-    private static int countChar(String s) {
-        int count = 0;
-        for (int i = 0; i < s.length(); i++) {
-            if (s.charAt(i) == '\n') count++;
+    private static void assertTtmlRoundTrip(Lyrics lyrics, int expectedLines, boolean expectedSynced) {
+        assertEquals("ttml", lyrics.formatType());
+        assertNotNull(lyrics.rawFormat());
+        assertTrue(lyrics.rawFormat().contains("<tt "));
+        Lyrics reread = TTMLParser.ttmlToLyrics(lyrics.rawFormat(), lyrics.providerName(),
+                lyrics.sourceUrl());
+        assertNotNull(reread);
+        assertEquals(expectedLines, reread.lines().size());
+        assertEquals(expectedSynced, reread.synced());
+        for (int i = 0; i < expectedLines; i++) {
+            LyricsLine line = lyrics.lines().get(i);
+            LyricsLine rereadLine = reread.lines().get(i);
+            assertEquals(line.text(), rereadLine.text());
+            assertEquals(line.isBG(), rereadLine.isBG());
+            assertEquals(line.startTimeMs(), rereadLine.startTimeMs());
+            assertEquals(line.endTimeMs(), rereadLine.endTimeMs());
         }
-        return count;
+    }
+
+    private static JSONObject vocal(String text, double start, double end) throws JSONException {
+        return new JSONObject().put("StartTime", start).put("EndTime", end)
+                .put("Syllables", new JSONArray().put(new JSONObject().put("Text", text)
+                        .put("StartTime", start).put("EndTime", end)));
     }
 
     @Test
-    public void lrcFormatEmptyList() {
-        String result = SpicyLyricsProvider.lrcFormat(List.of());
-        assertEquals("", result);
+    public void backgroundSungAheadOfItsLeadStaysWithIt() throws JSONException {
+        JSONObject body = new JSONObject().put("Type", "Syllable").put("Content", new JSONArray()
+                .put(new JSONObject().put("Lead", vocal("first", 5, 7))
+                        .put("Background", new JSONArray().put(vocal("ooh", 4, 5))))
+                .put(new JSONObject().put("Lead", vocal("second", 10, 12))
+                        .put("Background", new JSONArray().put(vocal("aah", 9, 10)))));
+        Lyrics lyrics = SpicyLyricsProvider.buildOfficialLyrics(body);
+        assertNotNull(lyrics);
+        assertEquals(List.of("first", "ooh", "second", "aah"), LyricsLine.texts(lyrics.lines()));
+        assertTtmlRoundTrip(lyrics, 4, true);
+    }
+
+    // -- Unsynced official lyrics --
+
+    private static Lyrics lyrics(String text, boolean synced) {
+        return new Lyrics(List.of(new LyricsLine(synced ? 1000 : LyricsLine.NO_TIME, text)),
+                "SpicyLyrics", synced, null, null, null, null, null, null, null, null, null, null);
+    }
+
+    @Test
+    public void unsyncedOfficialLyricsDoNotHideSyncedFallback() throws Exception {
+        Lyrics unsynced = lyrics("official", false);
+        Lyrics synced = lyrics("fallback", true);
+        assertSame(synced, SpicyLyricsProvider.firstSynced(() -> unsynced, () -> synced));
+        assertSame(unsynced, SpicyLyricsProvider.firstSynced(() -> unsynced, () -> null));
+        assertSame(unsynced, SpicyLyricsProvider.firstSynced(() -> unsynced, () -> {
+            throw new IOException("offline");
+        }));
+    }
+
+    @Test
+    public void officialSyllableUsesTtml() throws JSONException {
+        JSONObject lead = new JSONObject()
+                .put("StartTime", 1.0).put("EndTime", 2.0)
+                .put("Syllables", new JSONArray()
+                        .put(new JSONObject().put("Text", "Hello").put("StartTime", 1.0)
+                                .put("EndTime", 2.0).put("IsPartOfWord", false)));
+        JSONObject body = new JSONObject()
+                .put("Type", "Syllable").put("source", "spicy_lyrics")
+                .put("Content", new JSONArray().put(new JSONObject().put("Type", "Vocal")
+                        .put("Lead", lead)));
+        Lyrics lyrics = SpicyLyricsProvider.buildOfficialLyrics(body);
+        assertNotNull(lyrics);
+        assertTtmlRoundTrip(lyrics, 1, true);
+        assertEquals(1, lyrics.lines().get(0).words().size());
+    }
+
+    @Test
+    public void officialStaticUsesUnsyncedTtml() throws JSONException {
+        JSONObject body = new JSONObject().put("Type", "Static")
+                .put("Lines", new JSONArray()
+                        .put(new JSONObject().put("Text", "Line one"))
+                        .put(new JSONObject().put("Text", ""))
+                        .put(new JSONObject().put("Text", "Line two")));
+        Lyrics lyrics = SpicyLyricsProvider.buildOfficialLyrics(body);
+        assertNotNull(lyrics);
+        assertTtmlRoundTrip(lyrics, 2, false);
+    }
+
+    @Test
+    public void fallbackLineLyricsUseTtml() throws JSONException {
+        JSONObject root = new JSONObject().put("hasLyrics", true)
+                .put("lineLyrics", new JSONArray()
+                        .put(new JSONObject().put("text", "First").put("time", 1.0))
+                        .put(new JSONObject().put("text", "Second").put("time", 2.0)));
+        Lyrics lyrics = SpicyLyricsProvider.buildFallbackLyrics(root);
+        assertNotNull(lyrics);
+        assertTtmlRoundTrip(lyrics, 2, true);
     }
 
     // -- usableUrl --

@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">वर हलवा</string>
   <string name="morphe_settings_move_down">खाली हलवा</string>
   <string name="morphe_settings_color_invalid">अवैध रंग</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">संख्या नाही: %s</string>
   <string name="morphe_settings_restart_title">पुनरारंभ आवश्यक</string>
   <string name="morphe_settings_restart_dialog_message">हा बदल लागू करण्यासाठी अॅप रीस्टार्ट करा</string>
   <string name="morphe_settings_restart">पुनरारंभ करा</string>
@@ -251,11 +253,11 @@ Second \"item\" text"</string>
 
 कृपया MicroG नवीनतम आवृत्ती v%2$s वर अपडेट करा"</string>
   <string name="microg_dialog_ignore_text">दुर्लक्ष करा</string>
-  <string name="microg_dialog_conflict_message">"इन्स्टॉल केलेले MicroG हे Morphe द्वारे शिफारसित नाही:
+  <string name="microg_dialog_conflict_message">"इन्स्टॉल केलेले MicroG हे Morphe द्वारे शिफारसीय नाही:
 
 %s
 
-ते अनइन्स्टॉल करण्यासाठी टॅप करा, त्यानंतर हे ॲप पुन्हा उघडा आणि MicroG RE इन्स्टॉल करा"</string>
+ते अनइन्स्टॉल करण्यासाठी टॅप करा, त्यानंतर हे ॲप पुन्हा उघडा आणि Morphe MicroG इन्स्टॉल करा"</string>
   <string name="microg_dialog_uninstall_text">अनइन्स्टॉल करा</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG ला बॅकग्राउंडमध्ये चालण्याची परवानगी नाही.

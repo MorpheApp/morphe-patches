@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Pārvietot uz augšu</string>
   <string name="morphe_settings_move_down">Pārvietot uz leju</string>
   <string name="morphe_settings_color_invalid">Negaidīta krāsa</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">Nav skaitlis: %s</string>
   <string name="morphe_settings_restart_title">Nepieciešams restartēt</string>
   <string name="morphe_settings_restart_dialog_message">Restartējiet lietotni, lai šī izmaiņa stātos spēkā</string>
   <string name="morphe_settings_restart">Restartēt</string>
@@ -255,7 +257,7 @@ Lūdzu, atjauniniet MicroG līdz jaunākajai v%2$s versijai"</string>
 
 %s
 
-Pieskarieties, lai to atinstalētu, pēc tam atkal atveriet šo lietotni un instalējiet MicroG RE"</string>
+Pieskarieties, lai to atinstalētu, pēc tam atkal atveriet šo lietotni un instalējiet Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">Atinstalēt</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG nav atļauts darboties fonā.

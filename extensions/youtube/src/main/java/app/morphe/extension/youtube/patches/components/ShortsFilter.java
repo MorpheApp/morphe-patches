@@ -129,10 +129,6 @@ public final class ShortsFilter extends Filter {
      */
     private static final String REEL_PLAYER_OVERLAY_PATH = "reel_player_overlay.e";
     /**
-     * Field of an element that is set if RenderNext draws it.
-     */
-    private static final int ELEMENT_RENDERNEXT_FIELD = 15;
-    /**
      * Path from an element to the model of the Shorts player overlay.
      */
     private static final int[] PLAYER_OVERLAY_PATH = {1, 168777401, 5, 413471385, 1, 2041};
@@ -1462,9 +1458,10 @@ public final class ShortsFilter extends Filter {
     /**
      * Injection point.
      * <p>
-     * Removes the hidden components from the element of the Shorts player overlay, if RenderNext draws it.
+     * Removes the hidden components from the element of the Shorts player overlay.
      * RenderNext keeps the components of an element in its native code, so the filter does not see them.
-     * With Litho the filter hides them.
+     * With Litho the filter also hides them. The element does not always tell what draws it:
+     * the server can turn on RenderNext in the renderer that has the element, which is not hooked.
      */
     public static byte[] hidePlayerOverlayComponents(byte[] bytes) {
         try {
@@ -1473,11 +1470,6 @@ public final class ShortsFilter extends Filter {
                 return bytes;
             }
             List<ProtoNode> element = ProtoNode.parseShallow(bytes);
-            ProtoNode renderNext = ProtoNode.field(element, ELEMENT_RENDERNEXT_FIELD);
-            if ((renderNext == null || !Long.valueOf(1).equals(renderNext.getVarint()))
-                    && !Settings.FORCE_RENDERNEXT.get()) {
-                return bytes;
-            }
             List<ProtoNode> overlay = getFields(element, PLAYER_OVERLAY_PATH);
             ProtoNode infoPanel = ProtoNode.field(overlay, OVERLAY_INFO_PANEL_FIELD);
             if (infoPanel != null && Settings.HIDE_SHORTS_INFO_PANEL.get()

@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Mută sus</string>
   <string name="morphe_settings_move_down">Mută jos</string>
   <string name="morphe_settings_color_invalid">Culoare nevalidă</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">Nu este un număr: %s</string>
   <string name="morphe_settings_restart_title">Repornire necesară</string>
   <string name="morphe_settings_restart_dialog_message">Reporniți aplicația pentru ca această modificare să aibă efect</string>
   <string name="morphe_settings_restart">Repornire</string>
@@ -255,7 +257,7 @@ Vă rugăm să actualizați MicroG la cea mai recentă versiune v%2$s"</string>
 
 %s
 
-Apasă pentru a o dezinstala, apoi redeschide această aplicație și instalează MicroG RE"</string>
+Apasă pentru a o dezinstala, apoi redeschide această aplicație și instalează Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">Dezinstalează</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG nu are permisiunea de a rula în fundal.

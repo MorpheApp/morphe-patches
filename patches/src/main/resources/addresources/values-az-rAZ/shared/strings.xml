@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Yuxarı daşı</string>
   <string name="morphe_settings_move_down">Aşağı daşı</string>
   <string name="morphe_settings_color_invalid">Yanlış rəng</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">Rəqəm deyil: %s</string>
   <string name="morphe_settings_restart_title">Yenidən başlatma tələb olundu</string>
   <string name="morphe_settings_restart_dialog_message">Bu dəyişikliyin təsir etməsi üçün tətbiqi yenidən başlat</string>
   <string name="morphe_settings_restart">Yenidən başlat</string>
@@ -255,7 +257,7 @@ Xahiş olunur, MicroG-ni ən son v%2$s versiyasına yeniləyin"</string>
 
 %s
 
-Onu silmək üçün toxun, sonra bu tətbiqi yenidən aç və MicroG RE-ni quraşdır"</string>
+Onu silmək üçün toxun, sonra bu tətbiqi yenidən aç və Morphe MicroG-ni quraşdır"</string>
   <string name="microg_dialog_uninstall_text">Quraşdırmanı sil</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG-nin fonda işləmək icazəsi yoxdur.

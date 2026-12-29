@@ -10,8 +10,10 @@ package app.morphe.patches.reddit.layout.feedscroll
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.fieldAccess
+import app.morphe.patcher.methodCall
 import app.morphe.patcher.newInstance
 import app.morphe.patcher.string
+import app.morphe.patches.reddit.layout.volumekeys.PostDetailPagerPageSelectedFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -48,6 +50,65 @@ internal object RememberOpenedPostFingerprint : Fingerprint(
             opcode = Opcode.IPUT_OBJECT,
             definingClass = "this",
             type = { FeedStateToStringFingerprint.instructionMatches.last().fieldReference.type }
+        )
+    )
+)
+
+/**
+ * Copies the last visited post id from the provider into the feed state flow.
+ */
+internal object FeedStateCommitFingerprint : Fingerprint(
+    definingClass = $$"Lcom/reddit/feeds/impl/ui/RedditFeedViewModel$createFeedViewState$1$3$1;",
+    name = "invokeSuspend",
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = { RememberOpenedPostFingerprint.originalClassDef.type }
+        ),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = { RememberOpenedPostFingerprint.originalClassDef.type },
+            type = { FeedStateToStringFingerprint.instructionMatches.last().fieldReference.type }
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            returnType = "V",
+            parameters = listOf("Ljava/lang/Object;")
+        )
+    )
+)
+
+/**
+ * toString of the post detail pager page model, used to read its base post id.
+ */
+internal object PostDetailPageToStringFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    filters = listOf(
+        string("PostDetailPage(linkId="),
+        string(", basePostId="),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = "Ljava/lang/String;",
+            location = MatchAfterWithin(5)
+        )
+    )
+)
+
+/**
+ * Primary constructor of the post detail pager screen.
+ */
+internal object PostDetailPagerConstructorFingerprint : Fingerprint(
+    classFingerprint = PostDetailPagerPageSelectedFingerprint,
+    name = "<init>",
+    parameters = listOf("Landroid/os/Bundle;"),
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_DIRECT,
+            name = "<init>",
+            parameters = listOf("Landroid/os/Bundle;"),
+            returnType = "V"
         )
     )
 )

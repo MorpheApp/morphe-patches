@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Nach oben verschieben</string>
   <string name="morphe_settings_move_down">Nach unten verschieben</string>
   <string name="morphe_settings_color_invalid">Ungültige Farbe</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">Keine Zahl: %s</string>
   <string name="morphe_settings_restart_title">Neustart erforderlich</string>
   <string name="morphe_settings_restart_dialog_message">Starte die App neu, damit diese Änderung wirksam wird</string>
   <string name="morphe_settings_restart">Neustart</string>
@@ -251,11 +253,11 @@ Deinstallieren Sie das alte MicroG nicht vorab, damit Ihre Konten in das neue Mi
 
 Bitte aktualisiere MicroG auf die neueste Version v%2$s"</string>
   <string name="microg_dialog_ignore_text">Ignorieren</string>
-  <string name="microg_dialog_conflict_message">"Das installierte MicroG wird nicht von Morphe empfohlen:
+  <string name="microg_dialog_conflict_message">"Das installierte MicroG wird von Morphe nicht empfohlen:
 
 %s
 
-Tippe zum Deinstallieren, öffne dann diese App erneut und installiere MicroG RE"</string>
+Zum Deinstallieren tippen, dann diese App erneut öffnen und Morphe MicroG installieren"</string>
   <string name="microg_dialog_uninstall_text">Deinstallieren</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG hat keine Berechtigung, im Hintergrund zu laufen.

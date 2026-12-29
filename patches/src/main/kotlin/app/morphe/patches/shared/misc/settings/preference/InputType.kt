@@ -6,5 +6,6 @@ enum class InputType(val type: String) {
     TEXT_MULTI_LINE("textMultiLine"),
     TEXT_PASSWORD("textPassword"),
     NUMBER("number"),
+    NUMBER_SIGNED("numberSigned"),
     NUMBER_DECIMAL("numberDecimal"),
 }

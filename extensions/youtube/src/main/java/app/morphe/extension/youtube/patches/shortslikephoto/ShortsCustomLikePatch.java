@@ -18,6 +18,7 @@ import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import android.widget.ImageView;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
@@ -29,8 +30,10 @@ import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
+import app.morphe.extension.shared.settings.preference.SettingsChangeListener;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.ViewParents;
+import app.morphe.extension.youtube.settings.Settings;
 
 /**
  * Fills the liked heart of the Shorts player with a picked photo.
@@ -102,6 +105,14 @@ public final class ShortsCustomLikePatch {
     private static final Canvas SAMPLE_CANVAS = new Canvas(SAMPLE_BITMAP);
     private static final int[] SAMPLE_PIXELS = new int[SAMPLE_SIZE * SAMPLE_SIZE];
 
+    // The Shorts player is behind the settings while a setting changes.
+    private static final SettingsChangeListener SETTINGS_LISTENER =
+            new SettingsChangeListener(ShortsCustomLikePatch::invalidateAll);
+
+    static {
+        SETTINGS_LISTENER.register();
+    }
+
     private ShortsCustomLikePatch() {
     }
 
@@ -110,7 +121,7 @@ public final class ShortsCustomLikePatch {
     }
 
     private static boolean isBigHeartActive() {
-        return isPatchIncluded() && ShortsLikePhotoSettings.bigHeartEnabled && ShortsLikePhotoSettings.isActive()
+        return isPatchIncluded() && Settings.SHORTS_LIKE_PHOTO_BIG_HEART.get() && ShortsLikePhotoSettings.isActive()
                 && (bigHeartIds.length > 0 || bigHeartContainerIds.length > 0);
     }
 
@@ -121,7 +132,7 @@ public final class ShortsCustomLikePatch {
      */
     public static boolean drawLikedHeart(Canvas canvas, Rect bounds) {
         try {
-            if (!isPatchIncluded() || !ShortsLikePhotoSettings.enabled || bounds.isEmpty()) {
+            if (!isPatchIncluded() || !Settings.SHORTS_LIKE_PHOTO_ENABLED.get() || bounds.isEmpty()) {
                 return false;
             }
             Bitmap photo = ShortsLikePhotoSettings.getRenderBitmap();
@@ -130,7 +141,7 @@ public final class ShortsCustomLikePatch {
             }
 
             final float size = Math.min(bounds.width(), bounds.height()) * ShortsLikePhotoSettings.HEART_ICON_FRACTION
-                    * (ShortsLikePhotoSettings.sizePercent / 100f);
+                    * ShortsLikePhotoSettings.getScale();
             final float half = size / 2;
             HEART_RECT.set(bounds.exactCenterX() - half, bounds.exactCenterY() - half,
                     bounds.exactCenterX() + half, bounds.exactCenterY() + half);
@@ -215,12 +226,12 @@ public final class ShortsCustomLikePatch {
         }
 
         @Override
-        public void onViewAttachedToWindow(View v) {
+        public void onViewAttachedToWindow(@NonNull View v) {
             updateObservers();
         }
 
         @Override
-        public void onViewDetachedFromWindow(View v) {
+        public void onViewDetachedFromWindow(@NonNull View v) {
             removeObservers();
         }
 
@@ -304,7 +315,7 @@ public final class ShortsCustomLikePatch {
             final int width = heart.getWidth();
             final int height = heart.getHeight();
             final float scale = Math.min(MAX_BIG_HEART_SCALE,
-                    Math.max(MIN_BIG_HEART_SCALE, ShortsLikePhotoSettings.sizePercent / 100f));
+                    Math.max(MIN_BIG_HEART_SCALE, ShortsLikePhotoSettings.getScale()));
             final int size = Math.max(BIG_HEART_MIN_SIZE, Math.round(Math.max(width, height) * lockedSize * scale));
             ViewGroup.LayoutParams params = overlay.getLayoutParams();
             if (params.width != size || params.height != size) {

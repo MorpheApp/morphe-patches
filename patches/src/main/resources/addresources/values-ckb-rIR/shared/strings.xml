@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">بڕۆ بۆ سەرەوە</string>
   <string name="morphe_settings_move_down">بڕۆ بۆ خوارەوە</string>
   <string name="morphe_settings_color_invalid">ڕەنگی نادروست</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">ژمارە نییە: %s</string>
   <string name="morphe_settings_restart_title">پێویستە ئەپەکە دووبارە دەستپێبکرێتەوە</string>
   <string name="morphe_settings_restart_dialog_message">بۆ ئەوەی ئەم گۆڕانکارییە کار بکات، ئەپەکە دووبارە دەستپێبکەرەوە</string>
   <string name="morphe_settings_restart">دووبارە دەستپێکردنەوە</string>
@@ -252,11 +254,11 @@ MicroG کەونی ناکارە ببێت بە نوکە.
 
 تکایە MicroG نوێ بکەرەوە بۆ نوێترین وەشان v%2$s"</string>
   <string name="microg_dialog_ignore_text">پشتگوێخستن</string>
-  <string name="microg_dialog_conflict_message">"ئەو MicroGـەی دامەزراوە لەلایەن Morphe پێشنیار نەکراوە:
+  <string name="microg_dialog_conflict_message">"ئەو MicroGـەی دامەزراوە لەلایەن Morphe پێشنیارなکرایە:
 
 %s
 
-کلیک بکە بۆ سڕینەوەی، پاشان ئەم ئەپە دووبارە بکەرەوە و MicroG RE دامەزێنە"</string>
+کلیک بکە بۆ لابردنی، پاشان ئەم ئەپە دووبارە بکەرەوە و Morphe MicroG دامەزرێنە"</string>
   <string name="microg_dialog_uninstall_text">سڕینەوە</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG مۆڵەتی ئەوەی نییە لە پاشبنەمادا کار بکات.

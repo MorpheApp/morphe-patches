@@ -36,7 +36,6 @@ import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
 import app.morphe.extension.shared.ui.SliderMoved;
-import app.morphe.extension.youtube.patches.playback.speed.CustomPlaybackSpeedPatch;
 import app.morphe.extension.youtube.patches.utils.FlyoutUtils;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PipDismissHelper;
@@ -138,10 +137,15 @@ public class VideoDelayDialogButton {
             slider.setProgress(SeekBarPreference.valueToProgress(config, Settings.VIDEO_DELAY.get()));
 
             // The slider has too many steps to select each one by touch, so -/+ adjust by a single step.
-            Button minusButton = CustomPlaybackSpeedPatch.createStyledButton(context, false);
-            Button plusButton = CustomPlaybackSpeedPatch.createStyledButton(context, true);
+            Button minusButton = SheetBottomDialog.createStepButton(context, false);
+            Button plusButton = SheetBottomDialog.createStepButton(context, true);
 
-            LinearLayout sliderLayout = createSliderLayout(context, minusButton, slider, plusButton);
+            LinearLayout sliderLayout = SheetBottomDialog.createStepSliderRow(
+                    context, minusButton, slider, plusButton);
+            LinearLayout.LayoutParams sliderLayoutParams = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            sliderLayoutParams.setMargins(0, Dim.dp8, 0, Dim.dp16);
+            sliderLayout.setLayoutParams(sliderLayoutParams);
 
             EditText inputField = new EditText(context);
             inputField.setHint(str("morphe_video_delay_dialog_input_hint"));
@@ -216,20 +220,5 @@ public class VideoDelayDialogButton {
         } catch (Exception ex) {
             Logger.printException(() -> "showDialog failure", ex);
         }
-    }
-
-    private static LinearLayout createSliderLayout(Context context, Button minusButton,
-                                                   SeekBar slider, Button plusButton) {
-        LinearLayout sliderLayout = new LinearLayout(context);
-        sliderLayout.setOrientation(LinearLayout.HORIZONTAL);
-        sliderLayout.setGravity(Gravity.CENTER_VERTICAL);
-        LinearLayout.LayoutParams sliderLayoutParams = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        sliderLayoutParams.setMargins(0, Dim.dp8, 0, Dim.dp16);
-        sliderLayout.setLayoutParams(sliderLayoutParams);
-        sliderLayout.addView(minusButton);
-        sliderLayout.addView(slider);
-        sliderLayout.addView(plusButton);
-        return sliderLayout;
     }
 }

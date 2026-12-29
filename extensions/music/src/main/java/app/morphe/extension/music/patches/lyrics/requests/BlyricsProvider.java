@@ -11,6 +11,7 @@ import androidx.annotation.Nullable;
 
 import org.json.JSONObject;
 
+import java.io.IOException;
 import java.net.HttpURLConnection;
 
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
@@ -52,8 +53,14 @@ public final class BlyricsProvider implements LyricsProvider {
         HttpURLConnection connection = null;
         try {
             connection = LyricsRequests.openConnection(url.toString());
-            if (LyricsRequests.hasFailed(name(), connection)) {
+            final int code = connection.getResponseCode();
+            if (code == Requester.HTTP_STATUS_CODE_NOT_FOUND) {
                 return null;
+            }
+            if (code != Requester.HTTP_STATUS_CODE_SUCCESS) {
+                // Such as 401 for a song that is not in the cache of the server yet. Returning
+                // nothing instead would save the track as one that has no lyrics.
+                throw new IOException("bLyrics HTTP " + code);
             }
             JSONObject root = Requester.parseJSONObject(connection);
             String ttml = JsonUtils.findString(root, "ttml");

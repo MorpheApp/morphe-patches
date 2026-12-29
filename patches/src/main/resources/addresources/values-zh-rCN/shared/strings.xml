@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">上移</string>
   <string name="morphe_settings_move_down">下移</string>
   <string name="morphe_settings_color_invalid">无效的颜色</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">不是数字：%s</string>
   <string name="morphe_settings_restart_title">需要重启</string>
   <string name="morphe_settings_restart_dialog_message">重启应用使更改生效</string>
   <string name="morphe_settings_restart">重启</string>
@@ -251,11 +253,11 @@ Second \"item\" text"</string>
 
 请将 MicroG 更新至最新版本 v%2$s"</string>
   <string name="microg_dialog_ignore_text">忽略</string>
-  <string name="microg_dialog_conflict_message">"已安装的 MicroG 不被 Morphe 推荐：
+  <string name="microg_dialog_conflict_message">"安装的 MicroG 不是 Morphe 推荐的版本：
 
 %s
 
-点击卸载它，然后重新打开此应用并安装 MicroG RE"</string>
+点击卸载，然后重新打开此应用并安装 Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">卸载</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG 没有权限在后台运行。

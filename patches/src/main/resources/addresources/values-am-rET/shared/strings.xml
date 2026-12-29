@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">ወደ ላይ አንቀሳቅስ</string>
   <string name="morphe_settings_move_down">ወደ ታች አንቀሳቅስ</string>
   <string name="morphe_settings_color_invalid">ልክ ያልሆነ ቀለም</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">ቁጥር አይደለም: %s</string>
   <string name="morphe_settings_restart_title">እንደገና ማስጀመር ያስፈልጋል</string>
   <string name="morphe_settings_restart_dialog_message">ይህ ለውጥ ተፈጻሚ እንዲሆን መተግበሪያውን እንደገና ያስጀምሩ</string>
   <string name="morphe_settings_restart">እንደገና አስጀምር</string>
@@ -251,11 +253,11 @@ Second \"item\" text"</string>
 
 እባክዎ MicroGን ወደ አዲሱ ስሪት v%2$s ያዘምኑ"</string>
   <string name="microg_dialog_ignore_text">ችላ በል</string>
-  <string name="microg_dialog_conflict_message">"የተጫነው MicroG በ Morphe አይመከርም፦
+  <string name="microg_dialog_conflict_message">"የተጫነው MicroG በ Morphe የማይመከር ነው፦
 
 %s
 
-ለማጥፋት ይጫኑት፣ ከዚያ ይህንን መተግበሪያ እንደገና ይክፈቱ እና MicroG REን ይጫኑ"</string>
+ለማስወገድ ይጫኑት፣ ከዚያ ይህን መተግበሪያ እንደገና ከፍተው Morphe MicroGን ይጫኑ"</string>
   <string name="microg_dialog_uninstall_text">ያራግፉ</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG በጀርባ እንዲሰራ ፈቃድ የለውም።

@@ -30,12 +30,13 @@ import app.morphe.extension.youtube.shared.ShortsPlayerState;
  * <p>
  * Each row of the section is a list item with a title, an icon and a value. The dislikes row
  * is a copy of the likes row with the dislike icon, and with the dislikes as text instead of
- * the like count element.
+ * the like count element. The likes row is removed if the like count is hidden.
  */
 @SuppressWarnings("unused")
 public final class ReturnYouTubeDislikeVideoDetailsPatch {
 
     private static final boolean RYD_ENABLED = Settings.RYD_ENABLED.get();
+    private static final boolean HIDE_LIKE_COUNT = Settings.HIDE_LIKE_COUNT.get();
 
     /**
      * Template of the like count element of the likes row.
@@ -112,7 +113,7 @@ public final class ReturnYouTubeDislikeVideoDetailsPatch {
     @Nullable
     public static byte[] addDislikesRow(@Nullable byte[] bytes) {
         // Shorts cannot be disliked, and RYD is not fetched for them.
-        if (!RYD_ENABLED || bytes == null || ShortsPlayerState.isOpen()
+        if ((!RYD_ENABLED && !HIDE_LIKE_COUNT) || bytes == null || ShortsPlayerState.isOpen()
                 || !FeedVideoCardsPatch.getElementText(bytes).contains(LIKE_COUNT_TEMPLATE)) {
             return bytes;
         }
@@ -128,18 +129,22 @@ public final class ReturnYouTubeDislikeVideoDetailsPatch {
                     continue;
                 }
 
-                byte[] dislikesRow = createDislikesRow(likesRow.getPayload());
+                byte[] dislikesRow = RYD_ENABLED ? createDislikesRow(likesRow.getPayload()) : null;
                 if (dislikesRow == null) {
-                    return bytes;
+                    if (!HIDE_LIKE_COUNT) {
+                        return bytes;
+                    }
+                    likesRow.remove();
+                    return ProtoNode.write(root);
                 }
 
                 ProtoNode layout = Objects.requireNonNull(likesRow.getParent());
                 List<ProtoNode> rows = Objects.requireNonNull(layout.children);
-                final int dislikesRowIndex = rows.indexOf(likesRow) + 1;
+                final int likesRowIndex = rows.indexOf(likesRow);
                 layout.setPayload(ProtoNode.concat(
-                        ProtoNode.write(rows.subList(0, dislikesRowIndex)),
+                        ProtoNode.write(rows.subList(0, HIDE_LIKE_COUNT ? likesRowIndex : likesRowIndex + 1)),
                         ProtoNode.encodeMessage(LINEAR_LAYOUT_ROW_FIELD, dislikesRow),
-                        ProtoNode.write(rows.subList(dislikesRowIndex, rows.size()))
+                        ProtoNode.write(rows.subList(likesRowIndex + 1, rows.size()))
                 ));
 
                 return ProtoNode.write(root);

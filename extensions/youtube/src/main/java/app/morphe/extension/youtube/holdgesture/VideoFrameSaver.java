@@ -93,7 +93,7 @@ final class VideoFrameSaver {
         // Before Android 14 the request blocks until the copy is finished.
         Utils.runOnBackgroundThread(() -> {
             try {
-                PixelCopy.request(surfaceView, bitmap, result -> {
+                VideoSurfaces.requestCopy(surfaceView.getHolder().getSurface(), bitmap, result -> {
                     if (result == PixelCopy.SUCCESS) {
                         onCopied.run();
                         Utils.runOnBackgroundThread(() -> write(bitmap, name));

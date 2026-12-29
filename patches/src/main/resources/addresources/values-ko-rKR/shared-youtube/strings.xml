@@ -389,11 +389,13 @@ AI에게 더 짧은 코드를 요청하거나, 코드를 나누어 붙여넣으�
   <string name="morphe_spoof_app_version_title">앱 버전 속이기</string>
   <string name="morphe_spoof_app_version_ai_hint">앱의 이전 모습과 레이아웃으로 되돌립니다</string>
   <string name="morphe_spoof_app_version_summary">서버가 사용 중인 앱 버전을 더 오래된 버전으로 인식하도록 속여, 이전 레이아웃 기능을 다시 복원합니다</string>
-  <string name="morphe_spoof_app_version_user_dialog_message">"앱 버전이 이전 앱 버전으로 속여집니다
+  <string name="morphe_spoof_app_version_user_dialog_message">"앱 버전이 이전 버전으로 위장됩니다.
 
-이 경우 앱 레이아웃과 기능이 변경되지만 알려지지 않은 부작용이 발생할 수 있습니다
+이 기능은 앱의 모양과 기능을 변경하지만, 버그 및 기타 앱 오류가 발생할 수 있습니다.
 
-나중에 이 기능을 비활성화하면 앱 UI 버그를 방지하기 위해 앱 데이터를 지우는 것이 좋습니다"</string>
+이 기능을 사용하는 대신, Morphe Manager의 전문가 모드를 사용하여 이 앱의 지원되는 이전 버전을 패치하는 것을 강력히 권장합니다.
+
+나중에 이 기능을 끄는 경우, UI 버그를 방지하기 위해 앱 데이터를 지우는 것을 권장합니다"</string>
   <string name="morphe_spoof_app_version_target_title">속이기에 사용될 앱 버전</string>
   <!-- misc.framerate.baseAppRefreshRatePatch -->
   <string name="morphe_app_refresh_rate_title">앱 주사율</string>

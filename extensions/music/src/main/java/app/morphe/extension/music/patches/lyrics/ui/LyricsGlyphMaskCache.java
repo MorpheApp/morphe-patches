@@ -35,20 +35,13 @@ final class LyricsGlyphMaskCache {
     private LyricsGlyphMaskCache() {
     }
 
-    static float MASK_RASTER_SCALE = 1.25f;
-    static float GLOW_RASTER_SCALE = 0.75f;
+    private static final float MASK_RASTER_SCALE = 1.25f;
+    private static final float GLOW_RASTER_SCALE = 0.75f;
     /** Masks are kept within the texture size every device can draw. */
-    static int MAX_MASK_SIDE_PX = 2048;
+    static final int MAX_MASK_SIDE_PX = 2048;
     /** Time each frame may spend rasterizing masks ahead of the words reaching them. */
-    static long PREWARM_BUDGET_NS = 1_500_000L;
+    static final long PREWARM_BUDGET_NS = 1_500_000L;
 
-    static void onTuningChanged() {
-        LyricsTuningConfig.Glow g = LyricsTuningConfig.get().glow();
-        MASK_RASTER_SCALE = g.maskRasterScale();
-        GLOW_RASTER_SCALE = g.glowRasterScale();
-        MAX_MASK_SIDE_PX = (int) g.maxMaskSidePx();
-        PREWARM_BUDGET_NS = g.prewarmBudgetNs();
-    }
     private static final PorterDuffXfermode SCREEN_MODE = new PorterDuffXfermode(PorterDuff.Mode.SCREEN);
 
     static final class ClusterMaskCache {

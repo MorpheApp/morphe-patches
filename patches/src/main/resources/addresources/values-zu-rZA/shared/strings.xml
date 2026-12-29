@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Yisa phezulu</string>
   <string name="morphe_settings_move_down">Yisa phansi</string>
   <string name="morphe_settings_color_invalid">Umbala ongalungile</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">Akusona isibalo: %s</string>
   <string name="morphe_settings_restart_title">Kudingeka ukuqalisa kabusha</string>
   <string name="morphe_settings_restart_dialog_message">Qala futhi uhlelo lwe-app ukuze lolu shintsho lusebenze</string>
   <string name="morphe_settings_restart">Qalisa kabusha</string>
@@ -251,11 +253,11 @@ Ungayisusi iMicroG endala kuqala, ukuze ama-akhawunti akho akopishwe eMicroG ent
 
 Ngicela uthuthukise iMicroG ibe ngu-version yakamuva v%2$s"</string>
   <string name="microg_dialog_ignore_text">Yigunde</string>
-  <string name="microg_dialog_conflict_message">"IMicroG efakwe ayikhuthazwa yiMorphe:
+  <string name="microg_dialog_conflict_message">"I-MicroG elifakele akugqugquzelwa nguMorphe:
 
 %s
 
-Chofoza ukuze uyisuse, bese uvula futhi lolu hlelo ufake iMicroG RE"</string>
+Thinta ukuze ukukhiphe, bese uvula futhi lolu hlelo ufake i-Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">Susa ukufaka</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"uMicroG akanalo imvume yokusebenza ngemuva.

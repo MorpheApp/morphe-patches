@@ -47,7 +47,9 @@ import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.FutureTask;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Consumer;
 import java.util.function.IntConsumer;
@@ -81,6 +83,10 @@ public final class JamUI {
                         "Participant".equals(role) ||
                         JamMirror.active()
         );
+    }
+
+    static boolean connected() {
+        return companion != null;
     }
 
     static void unsupported() {
@@ -480,6 +486,19 @@ public final class JamUI {
                     });
                 }
         );
+    }
+
+    /** Runs a player command of a Binder thread on the main thread, and waits until it is sent. */
+    static void runOnMainThreadAndWait(Runnable command) throws Exception {
+        FutureTask<Void> task = new FutureTask<>(command, null);
+        Utils.runOnMainThread(task);
+        try {
+            task.get(5, TimeUnit.SECONDS);
+        } catch (TimeoutException e) {
+            throw new IllegalStateException("Player command timed out; try again");
+        } finally {
+            task.cancel(false);
+        }
     }
 
     static void edit(Context c, JSONObject request) {

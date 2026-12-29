@@ -7,39 +7,19 @@
 
 package app.morphe.extension.music.patches;
 
-import android.media.MediaMetadata;
-import android.media.session.MediaController;
-import android.media.session.MediaSession;
 import android.view.View;
-
-import java.lang.ref.WeakReference;
 
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.patches.jam.JamPlayback;
-import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.MediaSessionPatch;
 
 @SuppressWarnings("unused")
 public class MiniplayerPreviousNextButtonsPatch {
     private static int previousButtonId = 0;
     private static int nextButtonId = 0;
-
-    /**
-     * YouTube Music's own media session. A media key sent through AudioManager goes to
-     * whichever app last played audio, which can be another music app.
-     */
-    private static volatile WeakReference<MediaSession> sessionRef = new WeakReference<>(null);
-
-    /**
-     * Injection point. Called right before YouTube Music runs {@code MediaSession.setMetadata}.
-     */
-    public static void onSetMetadata(MediaSession session, MediaMetadata metadata) {
-        if (sessionRef.get() != session) {
-            sessionRef = new WeakReference<>(session);
-        }
-    }
 
     /**
      * Injection point.
@@ -51,7 +31,7 @@ public class MiniplayerPreviousNextButtonsPatch {
             Utils.hideViewUnderCondition(!Settings.MINIPLAYER_PREVIOUS_BUTTON.get(), previousButtonView);
             previousButtonView.setOnClickListener(v -> {
                 if (!JamPlayback.playButton(v)) {
-                    skip(false);
+                    MediaSessionPatch.skipToPrevious();
                 }
             });
         }
@@ -61,7 +41,7 @@ public class MiniplayerPreviousNextButtonsPatch {
             Utils.hideViewUnderCondition(!Settings.MINIPLAYER_NEXT_BUTTON.get(), nextButtonView);
             nextButtonView.setOnClickListener(v -> {
                 if (!JamPlayback.playButton(v)) {
-                    skip(true);
+                    MediaSessionPatch.skipToNext();
                 }
             });
         }
@@ -94,28 +74,6 @@ public class MiniplayerPreviousNextButtonsPatch {
         if (nextButtonView != null) newArray[i] = nextButtonView;
 
         return newArray;
-    }
-
-    /**
-     * Skips through YouTube Music's own media session, so the command never reaches another app.
-     */
-    private static void skip(boolean next) {
-        try {
-            MediaSession session = sessionRef.get();
-            if (session == null) {
-                Logger.printDebug(() -> "No media session to skip with");
-                return;
-            }
-
-            MediaController.TransportControls controls = session.getController().getTransportControls();
-            if (next) {
-                controls.skipToNext();
-            } else {
-                controls.skipToPrevious();
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "skip failure", ex);
-        }
     }
 
     private static int getPreviousButtonId() {

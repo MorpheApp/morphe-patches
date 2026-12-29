@@ -85,6 +85,9 @@ private const val EXTENSION_ENHANCED_AMBIENT_MODE_CLASS =
 private const val EXTENSION_PAGE_AMBIENT_COLORS_CLASS =
     "Lapp/morphe/extension/youtube/ambientlight/PageAmbientColors;"
 
+private const val EXTENSION_VIDEO_SURFACES_CLASS =
+    "Lapp/morphe/extension/youtube/shared/VideoSurfaces;"
+
 /**
  * Enhanced Ambient mode and Watch page ambient colors both light the watch page,
  * so turning one on turns the other off.
@@ -227,6 +230,18 @@ val ambientModePatch = patch(
                     "invoke-static { v$register }, $EXTENSION_ENHANCED_AMBIENT_MODE_CLASS->initialize(Landroid/view/ViewGroup;)V"
                 )
             }
+        }
+
+        //
+        // Copies of the video crash the app on some devices.
+        //
+        CopySurfaceFingerprint.let {
+            it.method.replaceInstruction(
+                it.instructionMatches.first().index,
+                "invoke-static { p0, p1, p2, p3 }, $EXTENSION_VIDEO_SURFACES_CLASS->requestCopy(" +
+                        "Landroid/view/Surface;Landroid/graphics/Bitmap;" +
+                        "Landroid/view/PixelCopy\$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+            )
         }
 
         //

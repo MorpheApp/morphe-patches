@@ -50,7 +50,9 @@ public interface LyricsProvider {
     /**
      * Fetches lyrics. Always called off the main thread.
      *
-     * @return result, or {@code null} if this provider has none for the track.
+     * @return result, or {@code null} if this provider has none for the track. This is saved, so the
+     *         provider is not asked for the track again for a long time.
+     * @throws Exception If the lookup failed, so it is not known whether the provider has lyrics.
      */
     @Nullable
     FetchResult fetch(TrackInfo track) throws Exception;

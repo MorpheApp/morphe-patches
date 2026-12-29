@@ -227,7 +227,7 @@ public final class OfflineVideoExporter {
     /**
      * Thrown to stop an export that is canceled with the notification.
      */
-    static final class ExportCanceledException extends IOException {
+    static final class ExportCanceledException extends StreamDownloader.CanceledException {
     }
 
     /**
@@ -277,6 +277,42 @@ public final class OfflineVideoExporter {
                 Utils.showToastLong(text);
             }
         });
+    }
+
+    /**
+     * Saves a complete audio file to the export folder. Its notification shows the progress and the result.
+     * Blocks the calling thread.
+     *
+     * @param progressKey The text of the progress, with the percentage as its argument.
+     * @param savedKey    The text of the result, with the folder as its argument.
+     */
+    public static void exportAudio(MediaDataSource audio, long length, String title, String extension,
+                                   String mimeType, String progressKey, String savedKey) {
+        ExportNotification notification = new ExportNotification(title.hashCode(), title, length, progressKey);
+        try {
+            OutputFile output = OutputFile.create(null, getFileName(title), extension, mimeType);
+            String location;
+            try {
+                notification.setProgress(output.descriptor::getStatSize);
+                copy(audio, output.descriptor, notification);
+                location = output.finish();
+            } catch (Exception ex) {
+                output.delete();
+                throw ex;
+            }
+            String text = str(savedKey, location);
+            notification.showResult(text, output.uri, mimeType);
+            Utils.showToastLong(text);
+        } catch (ExportCanceledException ex) {
+            Logger.printDebug(() -> "Audio export canceled: " + title);
+            notification.dismiss();
+            Utils.showToastShort(str("morphe_export_video_download_canceled"));
+        } catch (Exception ex) {
+            Logger.printInfo(() -> "exportAudio failure: " + title, ex);
+            String text = str("morphe_settings_assistant_model_download_failed");
+            notification.showResult(text, null, null);
+            Utils.showToastLong(text);
+        }
     }
 
     /**

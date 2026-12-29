@@ -74,6 +74,8 @@ public final class LyricsRequests {
     private static final int READ_TIMEOUT_MILLISECONDS = 5 * 1000;
     private static final int LONG_CONNECT_TIMEOUT_MILLISECONDS = 10 * 1000;
     private static final int LONG_READ_TIMEOUT_MILLISECONDS = 15 * 1000;
+    /** A lookup is over a few seconds later, so a request is not sent again after a longer wait. */
+    private static final long MAX_RETRY_WAIT_MS = 3 * 1000;
     private static volatile boolean customMatchMode;
     private static volatile String decorationRegexSource;
     private static volatile Pattern decorationPattern;
@@ -384,14 +386,32 @@ public final class LyricsRequests {
     }
 
     /**
-     * @return If the request has no successful response, which is logged. The connection is then closed.
+     * Checks the response to a request for a song or its lyrics. The connection is closed if the
+     * request was not successful.
+     *
+     * @return If the provider has nothing for the request, which it answers with a 404.
+     * @throws IOException For any other error, such as a rate limit. Returning no result instead
+     *                     would save the track as one that has no lyrics.
      */
     static boolean hasFailed(String provider, HttpURLConnection connection) throws IOException {
-        if (connection.getResponseCode() == Requester.HTTP_STATUS_CODE_SUCCESS) {
-            return false;
+        if (connection.getResponseCode() == Requester.HTTP_STATUS_CODE_NOT_FOUND) {
+            connection.disconnect();
+            return true;
         }
-        logFailure(provider, connection);
-        return true;
+        requireSuccess(provider, connection);
+        return false;
+    }
+
+    /**
+     * Checks the response to a request that is not for a song, such as one for a token, where a 404
+     * is an error like any other.
+     */
+    static void requireSuccess(String provider, HttpURLConnection connection) throws IOException {
+        final int code = connection.getResponseCode();
+        if (code != Requester.HTTP_STATUS_CODE_SUCCESS) {
+            connection.disconnect();
+            throw new IOException(provider + " HTTP " + code);
+        }
     }
 
     static void logFailure(String provider, HttpURLConnection connection) {
@@ -442,6 +462,63 @@ public final class LyricsRequests {
             }
         }
         return lines;
+    }
+
+    interface ConnectionOpener {
+        HttpURLConnection open() throws IOException;
+    }
+
+    /**
+     * Sends a request, and sends it once more if the server is busy or the connection breaks.
+     *
+     * @return The connection of the last request. The server can still be busy.
+     */
+    static HttpURLConnection openWithRetry(String provider, ConnectionOpener opener)
+            throws IOException, InterruptedException {
+        long waitMs = MAX_RETRY_WAIT_MS;
+        HttpURLConnection connection = opener.open();
+        try {
+            final int code = connection.getResponseCode();
+            if (code != Requester.HTTP_STATUS_CODE_TOO_MANY_REQUESTS && code < 500) {
+                return connection;
+            }
+            waitMs = retryAfterMs(connection);
+            if (waitMs > MAX_RETRY_WAIT_MS) {
+                return connection;
+            }
+            logFailure(provider, connection);
+        } catch (InterruptedIOException ex) {
+            // Canceled, or a timeout that left no time to ask again.
+            connection.disconnect();
+            throw ex;
+        } catch (IOException ex) {
+            Logger.printDebug(() -> provider + " request failed", ex);
+            connection.disconnect();
+        }
+
+        Thread.sleep(waitMs);
+        return opener.open();
+    }
+
+    /**
+     * @return How long a busy server asks to wait, or the default if it does not say.
+     */
+    static long retryAfterMs(HttpURLConnection connection) {
+        String header = connection.getHeaderField("Retry-After");
+        if (header != null) {
+            try {
+                double seconds = Double.parseDouble(header.trim());
+                if (Double.isFinite(seconds)) {
+                    if (seconds <= 0) return 0L;
+                    return seconds > Long.MAX_VALUE / 1000.0
+                            ? Long.MAX_VALUE : (long) (seconds * 1000);
+                }
+            } catch (NumberFormatException ignored) {
+                // The header can also be a date.
+            }
+        }
+        final long date = connection.getHeaderFieldDate("Retry-After", 0);
+        return date == 0 ? MAX_RETRY_WAIT_MS : Math.max(0, date - System.currentTimeMillis());
     }
 
     static void throttle(AtomicLong lastRequestTime, long minIntervalMs) {
@@ -704,9 +781,75 @@ public final class LyricsRequests {
      */
     static <T, R> List<R> fetchCandidates(String providerName, List<T> candidates,
                                           CandidateFetcher<T, R> fetcher) {
+        return fetchCandidates(providerName, candidates, fetcher, MAX_CANDIDATES, new ArrayList<>());
+    }
+
+    /**
+     * Same as {@link #fetchCandidates}, but for a lookup where no result means that the provider has
+     * no lyrics.
+     *
+     * @throws Exception If no candidate has a result and at least one of them failed.
+     */
+    static <T, R> List<R> fetchCandidatesOrThrow(String providerName, List<T> candidates,
+                                                 CandidateFetcher<T, R> fetcher) throws Exception {
+        return fetchCandidatesOrThrow(providerName, candidates, fetcher, MAX_CANDIDATES);
+    }
+
+    private static <T, R> List<R> fetchCandidatesOrThrow(String providerName, List<T> candidates,
+                                                         CandidateFetcher<T, R> fetcher,
+                                                         int maxResults) throws Exception {
+        List<Exception> failures = new ArrayList<>();
+        List<R> results = fetchCandidates(providerName, candidates, fetcher, maxResults, failures);
+        if (results.isEmpty() && !failures.isEmpty()) {
+            throw failures.get(0);
+        }
+        return results;
+    }
+
+    /**
+     * Asks different sources, such as two searches with other terms, until one has a result.
+     *
+     * @return The first result, or null if no source has one.
+     * @throws Exception If no source has a result and at least one of them failed.
+     */
+    @Nullable
+    static <T, R> R firstResult(String providerName, List<T> sources,
+                                CandidateFetcher<T, R> fetcher) throws Exception {
+        List<R> results = fetchCandidatesOrThrow(providerName, sources, fetcher, 1);
+        return results.isEmpty() ? null : results.get(0);
+    }
+
+    /**
+     * Asks mirrors, which all know the same songs, until one has a result. If any of them has
+     * nothing then that is the answer, even if others are down.
+     *
+     * @return The first result, or null if no mirror has one.
+     * @throws Exception If all mirrors failed.
+     */
+    @Nullable
+    static <T, R> R firstMirrorResult(String providerName, List<T> mirrors,
+                                      CandidateFetcher<T, R> fetcher) throws Exception {
+        List<Exception> failures = new ArrayList<>();
+        List<R> results = fetchCandidates(providerName, mirrors, fetcher, 1, failures);
+        if (!results.isEmpty()) {
+            return results.get(0);
+        }
+        if (!failures.isEmpty() && failures.size() == mirrors.size()) {
+            throw failures.get(0);
+        }
+        return null;
+    }
+
+    /**
+     * @param failures Receives the exception of each candidate that failed.
+     */
+    private static <T, R> List<R> fetchCandidates(String providerName, List<T> candidates,
+                                                  CandidateFetcher<T, R> fetcher, int maxResults,
+                                                  List<Exception> failures) {
         List<R> results = new ArrayList<>();
         for (T candidate : candidates) {
-            if (results.size() >= MAX_CANDIDATES) {
+            // A lookup is cancelled by interrupting its thread.
+            if (results.size() >= maxResults || Thread.currentThread().isInterrupted()) {
                 break;
             }
             try {
@@ -716,6 +859,7 @@ public final class LyricsRequests {
                 }
             } catch (Exception ex) {
                 Logger.printDebug(() -> "Could not fetch " + providerName + " lyrics for a candidate", ex);
+                failures.add(ex);
             }
         }
         return results;
@@ -734,30 +878,29 @@ public final class LyricsRequests {
 
     /**
      * @return The lyrics of the first search hit that has any, or null if none has.
+     * @throws Exception If no search hit has lyrics and at least one of them failed.
      */
     @Nullable
     static <T extends ScoredSearchHit> LyricsProvider.FetchResult firstSearchHitLyrics(
-            List<T> hits, Function<T, Lyrics> fetch, TrackInfo track) {
-        for (T hit : hits) {
-            Lyrics lyrics = fetch.apply(hit);
-            if (lyrics != null && !lyrics.isEmpty()) {
-                return LyricsProvider.FetchResult.of(lyrics, hit.title(), hit.artist(),
-                        hit.durationSec(), track);
-            }
-        }
-        return null;
+            String providerName, List<T> hits, CandidateFetcher<T, Lyrics> fetcher,
+            TrackInfo track) throws Exception {
+        return firstResult(providerName, hits, hit -> {
+            Lyrics lyrics = fetcher.fetch(hit);
+            return lyrics == null || lyrics.isEmpty() ? null
+                    : LyricsProvider.FetchResult.of(lyrics, hit.title(), hit.artist(),
+                    hit.durationSec(), track);
+        });
     }
 
     /**
      * @return The lyrics of the search hits, scored against the track, the best first.
      */
     static <T extends ScoredSearchHit> List<Lyrics.ScoredLyrics> scoreSearchHitLyrics(
-            List<T> hits, Function<T, Lyrics> fetch, TrackInfo track) {
-        List<Lyrics.ScoredLyrics> scored = new ArrayList<>();
-        for (T hit : hits) {
-            Lyrics lyrics = fetch.apply(hit);
+            String providerName, List<T> hits, CandidateFetcher<T, Lyrics> fetcher, TrackInfo track) {
+        return Lyrics.sortScoredByScore(fetchCandidates(providerName, hits, hit -> {
+            Lyrics lyrics = fetcher.fetch(hit);
             if (lyrics == null || lyrics.isEmpty()) {
-                continue;
+                return null;
             }
             int score = scoreLyricsCandidate(
                     hit.title(), hit.artist(), hit.durationSec(), lyrics, track);
@@ -765,9 +908,8 @@ public final class LyricsRequests {
                 // A search hit kept only as a fallback has no passing metadata score.
                 score = hit.score() + syncRank(lyrics);
             }
-            scored.add(new Lyrics.ScoredLyrics(score, lyrics));
-        }
-        return Lyrics.sortScoredByScore(scored);
+            return new Lyrics.ScoredLyrics(score, lyrics);
+        }));
     }
 
     interface SearchHitFactory<T> {

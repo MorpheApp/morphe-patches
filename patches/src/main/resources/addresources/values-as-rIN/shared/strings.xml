@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">ওপৰলৈ সৰক</string>
   <string name="morphe_settings_move_down">তললৈ সৰক</string>
   <string name="morphe_settings_color_invalid">অবৈধ ৰং</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">সংখ্যা নহয়: %s</string>
   <string name="morphe_settings_restart_title">পুনৰ আৰম্ভ কৰা প্ৰয়োজনীয়</string>
   <string name="morphe_settings_restart_dialog_message">এই পৰিৱৰ্তনটো কাৰ্যকৰী কৰিবলৈ এপটো পুনৰ আৰম্ভ কৰক</string>
   <string name="morphe_settings_restart">পুনৰ আৰম্ভ কৰক</string>
@@ -249,11 +251,11 @@ Second \"item\" text"</string>
 
 অনুগ্ৰহ কৰি MicroG-ক শেহতীয়া সংস্কৰণ v%2$s-লৈ আপডেট কৰক"</string>
   <string name="microg_dialog_ignore_text">অৱহেলা কৰক</string>
-  <string name="microg_dialog_conflict_message">"ইনষ্টল কৰা MicroG-টো Morphe-ৰ দ্বাৰা পৰামৰ্শ দিয়া হোৱা নাই:
+  <string name="microg_dialog_conflict_message">"ইনষ্টল কৰা MicroG টো Morphe ৰ দ্বাৰা পৰামৰ্শ দিয়া হোৱা নাই:
 
 %s
 
-ইয়াক আন-ইনষ্টল কৰিবলৈ টেপ কৰক, তাৰ পিছত এই এপটো পুনৰ খোলক আৰু MicroG RE ইনষ্টল কৰক"</string>
+ইট আনইনষ্টল কৰিবলৈ ট্যাপ কৰক, তাৰ পিছত এই এপটো পুনৰ খোলক আৰু Morphe MicroG ইনষ্টল কৰক"</string>
   <string name="microg_dialog_uninstall_text">আন-ইনষ্টল কৰক</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG-ৰ পটভূমিত চলিবলৈ অনুমতি নাই।

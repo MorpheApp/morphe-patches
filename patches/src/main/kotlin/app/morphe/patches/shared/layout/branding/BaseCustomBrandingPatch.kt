@@ -27,7 +27,7 @@ import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.patch.stringOption
 import app.morphe.patcher.util.returnEarly
-import app.morphe.patches.all.misc.clone.setOrGetFallbackPackageName
+import app.morphe.patches.all.misc.clone.isMountedInstall
 import app.morphe.patches.shared.misc.settings.preference.BasePreference
 import app.morphe.patches.shared.misc.settings.preference.BasePreferenceScreen
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
@@ -651,16 +651,6 @@ private fun applyMountedBranding(
  */
 private fun bundledBrandingResource(resourceFile: String): ByteArray? =
     inputStreamFromBundledResource("custom-branding", resourceFile)?.use { it.readBytes() }
-
-/**
- * If the app is installed by mounting (root).
- *
- * The installer type is not reported to patches, so it is inferred from the package name, which
- * only a regular installation changes. Other patches change it while executing, so this is accurate
- * only after all patches have executed.
- */
-private fun isMountedInstall(originalAppPackageName: String) =
-    setOrGetFallbackPackageName(originalAppPackageName) == originalAppPackageName
 
 /**
  * If the notification icon of the app is replaced by the icon style.

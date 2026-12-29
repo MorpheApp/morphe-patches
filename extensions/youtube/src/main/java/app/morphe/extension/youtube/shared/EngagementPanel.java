@@ -15,7 +15,7 @@ public final class EngagementPanel {
     /**
      * @param inShorts If the panel was opened in the Shorts player.
      */
-    private record Panel(String id, boolean inShorts) {
+    public record Panel(String id, boolean inShorts) {
     }
 
     private static final ConcurrentLinkedDeque<Panel> engagementPanels = new ConcurrentLinkedDeque<>();
@@ -112,8 +112,17 @@ public final class EngagementPanel {
      */
     @Nullable
     public static String getLastOpenedPanelId() {
-        Panel panel = engagementPanels.peekLast();
+        Panel panel = getLastOpenedPanel();
         return panel == null ? null : panel.id();
+    }
+
+    /**
+     * The current panel occurrence. Compare by identity, not by record equality:
+     * a closed panel can be reopened with the same id.
+     */
+    @Nullable
+    public static Panel getLastOpenedPanel() {
+        return engagementPanels.peekLast();
     }
 
     /**

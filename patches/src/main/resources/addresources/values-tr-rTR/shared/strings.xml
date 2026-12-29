@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Yukarı taşı</string>
   <string name="morphe_settings_move_down">Aşağı taşı</string>
   <string name="morphe_settings_color_invalid">Geçersiz renk</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">Sayı değil: %s</string>
   <string name="morphe_settings_restart_title">Yeniden başlatma gerekli</string>
   <string name="morphe_settings_restart_dialog_message">Bu değişikliğin etkili olması için uygulamayı yeniden başlatın</string>
   <string name="morphe_settings_restart">Yeniden başlat</string>
@@ -251,11 +253,11 @@ Hesaplarınızın yeni MicroG'ye kopyalanabilmesi için eski MicroG'yi önce kal
 
 Lütfen MicroG'yi en son sürüm olan v%2$s sürümüne güncelleyin"</string>
   <string name="microg_dialog_ignore_text">Yoksay</string>
-  <string name="microg_dialog_conflict_message">"Yüklü olan MicroG, Morphe tarafından önerilmemektedir:
+  <string name="microg_dialog_conflict_message">"Yüklü olan MicroG, Morphe tarafından önerilmiyor:
 
 %s
 
-Kaldırmak için dokunun, ardından bu uygulamayı yeniden açın ve MicroG RE'yi yükleyin"</string>
+Kaldırmak için dokunun, ardından bu uygulamayı yeniden açıp Morphe MicroG'yi yükleyin"</string>
   <string name="microg_dialog_uninstall_text">Kaldır</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG'nin arka planda çalışma izni yok.

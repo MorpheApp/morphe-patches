@@ -84,6 +84,19 @@ Second \"item\" text"</string>
   <string name="morphe_feed_cards_stack_dim_amount_summary">In hoeverre kaarten in de stapel in de achtergrond vervagen. 0 schakelt dit uit</string>
   <string name="morphe_feed_cards_stack_blur_amount_title">Stack blur</string>
   <string name="morphe_feed_cards_stack_blur_amount_summary">Hoeveel kaarten in de stapel vervaagd zijn. 0 schakelt het uit</string>
+  <!-- layout.postcardstyle.postCardStylePatch -->
+  <string name="morphe_post_card_style_preview">Voorbeeld van een postkaart</string>
+  <string name="morphe_post_card_style_title">Postkaartstijl</string>
+  <string name="morphe_post_card_style_summary">Hoe posts met een afbeelding, galerij of video eruitzien in feeds</string>
+  <string name="morphe_post_card_style_entry_reddit">Reddit-standaard</string>
+  <string name="morphe_post_card_style_entry_fade">Zachte vervaging</string>
+  <string name="morphe_post_card_style_entry_match">Kleurmatch</string>
+  <string name="morphe_post_card_style_entry_full">Volledige afbeelding</string>
+  <string name="morphe_post_card_buttons_title">Kaartknoppen</string>
+  <string name="morphe_post_card_buttons_summary">Glas voor de knoppen die over de afbeelding zweven. Mat en Kleurvervaging van wat erachter ligt op Android 14 en nieuwer</string>
+  <string name="morphe_post_card_buttons_entry_frosted">Mat</string>
+  <string name="morphe_post_card_buttons_entry_clear">Helder</string>
+  <string name="morphe_post_card_buttons_entry_color">Kleur</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Hoogwaardige avatars</string>
   <string name="morphe_high_quality_avatars_summary">Toont gebruikersavatars in volledige resolutie</string>
@@ -97,6 +110,18 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_title">Startpagina</string>
   <string name="morphe_change_start_page_entry_default">Home (standaard)</string>
   <string name="morphe_change_start_page_custom_feed">Aangepaste feed…</string>
+  <!-- layout.blockedcomments.showBlockedCommentsPatch -->
+  <string name="morphe_show_blocked_comments_title">Toon reacties van gebruikers die je hebben geblokkeerd</string>
+  <string name="morphe_show_blocked_comments_summary">Reacties die verwijderd lijken, worden opgezocht op reddit.com zonder dat je bent ingelogd. Je kunt nog steeds niet reageren op gebruikers die je hebben geblokkeerd</string>
+  <string name="morphe_show_blocked_comments_on_tap_title">Verbergde reacties alleen laden bij tikken</string>
+  <string name="morphe_show_blocked_comments_on_tap_summary">Berichten openen sneller. Er wordt een knop getoond op de plaats van elke reactie die een verborgen reactie kan zijn</string>
+  <string name="morphe_show_blocked_comments_label">u/%s - Heeft je geblokkeerd</string>
+  <string name="morphe_show_blocked_comments_button">Toon verborgen reactie</string>
+  <string name="morphe_show_blocked_comments_loading">Verborgen reactie laden</string>
+  <string name="morphe_show_blocked_comments_dialog_title">Verborgen reactie</string>
+  <string name="morphe_show_blocked_comments_refresh">Vernieuw het bericht om deze op de juiste plek te zien</string>
+  <string name="morphe_show_blocked_comments_not_found">Ook zonder jouw login niet gevonden. De reactie is verwijderd of kon niet worden gekoppeld</string>
+  <string name="morphe_show_blocked_comments_failed">De reactie kon niet worden geladen. Probeer het later opnieuw</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Houd balk zichtbaar tijdens het scrollen</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Houdt de onderste navigatiebalk zichtbaar tijdens het scrollen</string>
@@ -167,6 +192,9 @@ Second \"item\" text"</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">Feedpositie behouden</string>
   <string name="morphe_keep_feed_position_summary">Houdt de feed op dezelfde positie na het sluiten van een bericht, afbeelding of video, in plaats van het geopende bericht naar boven te verplaatsen</string>
+  <!-- layout.feedscroll.feedFollowSwipePatch -->
+  <string name="morphe_feed_follows_swipe_title">Feed volgt geswipe posts</string>
+  <string name="morphe_feed_follows_swipe_summary">Na het swipen tussen posts bevindt de feed zich bij de laatst bekeken post in plaats van bij de post die als eerste werd geopend</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">Flair-filters</string>
   <string name="morphe_flair_filters_ai_hint">Blokkeer of demp berichten met specifieke onderwerp-tags in een subreddit</string>
@@ -435,6 +463,11 @@ Second \"item\" text"</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Verborgen profielen zoeken</string>
   <string name="morphe_search_hidden_profiles_summary">Zorgt ervoor dat de profielzoekfunctie berichten vindt van profielen die hun berichten of reacties verbergen</string>
+  <!-- layout.profile.hidden.showHiddenProfileActivityPatch -->
+  <string name="morphe_show_hidden_profile_activity_title">Verborgen profielactiviteit tonen</string>
+  <string name="morphe_show_hidden_profile_activity_summary">Toont de berichten en reacties van profielen die deze verbergen, via de Reddit-zoekfunctie. Sommige kunnen ontbreken</string>
+  <string name="morphe_show_hidden_profile_notice_title">Melding verborgen profiel tonen</string>
+  <string name="morphe_show_hidden_profile_notice_summary">Behoudt de melding van Reddit boven de berichten en reacties van een verborgen profiel</string>
   <!-- layout.relatedposts.hideRelatedPostsSectionPatch -->
   <string name="morphe_hide_related_posts_section_title">Verberg sectie \'Gerelateerde berichten\'</string>
   <string name="morphe_hide_related_posts_section_summary">Verbergt de sectie \'Gerelateerde berichten\' onder de reacties van een bericht</string>
@@ -456,6 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Opslaan</string>
   <string name="morphe_quick_button_entry_follow">Post volgen</string>
   <string name="morphe_quick_button_entry_hide">Verbergen</string>
+  <string name="morphe_quick_buttons_action_failed">Deze actie kon niet worden uitgevoerd. Probeer de knop Delen.</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Screenshot-popup uitschakelen</string>
   <string name="morphe_disable_screenshot_popup_summary">Schakelt het popup-venster uit dat verschijnt bij het maken van een screenshot</string>
@@ -807,10 +841,19 @@ Dit kan niet in de app worden uitgeschakeld. Alleen het wissen van de appgegeven
   <string name="morphe_redgifs_hd_summary">HD-Redgifs-video\'s afspelen. HD-video\'s zijn groter en kunnen onderbroken worden om te laden</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_screen_sidebar_title">Zijbalk</string>
+  <string name="morphe_navigation_sidebar_screen_summary">Morphe-instellingen, aangepaste feeds en verborgen shelves</string>
   <string name="morphe_screen_filters_title">Filters</string>
   <string name="morphe_about_summary">Patch versie en officiële links</string>
   <string name="morphe_ads_and_filters_screen_title">Advertenties en filters</string>
-  <string name="morphe_ads_screen_summary">Advertenties, inhoudsfilters, bekeken berichten en trefwoordfilters</string>
+  <string name="morphe_ads_screen_summary">Advertenties, inhoudsfilters, bekeken berichten en gevoelige inhoud</string>
+  <string name="morphe_ads_section_mature_title">Gevoelige inhoud</string>
+  <string name="morphe_appearance_screen_title">Uiterlijk</string>
+  <string name="morphe_appearance_section_fonts_title">Lettertypen en tekst</string>
+  <string name="morphe_appearance_section_icons_title">Pictogrammen en avatars</string>
+  <string name="morphe_appearance_section_post_cards_title">Feed en postkaarten</string>
+  <string name="morphe_appearance_post_cards_screen_summary">Kaartstijl, afgeronde kaarten, mediaformaat en tabletraster</string>
+  <string name="morphe_appearance_section_theme_title">Thema</string>
+  <string name="morphe_appearance_theme_screen_summary">Thema\'s, voorbeeld en kleuren</string>
   <string name="morphe_app_downgrade_dialog_message">"Deze Reddit-installatie is gedowngraded van &lt;b&gt;%1$s&lt;/b&gt; naar &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Appgegevens van een nieuwere versie werken niet met oudere versies en de app werkt mogelijk niet correct.
@@ -824,24 +867,21 @@ Om een oudere versie te gebruiken, moet je Reddit &lt;b&gt;deïnstalleren&lt;/b&
   <string name="morphe_comments_section_display_title">Weergave</string>
   <string name="morphe_comments_section_replying_title">Antwoorden</string>
   <string name="morphe_feed_screen_title">Feed</string>
-  <string name="morphe_feed_screen_summary">Starttabbladen, vernieuwen, lay-out, berichtkaarten, planken en zoeken</string>
-  <string name="morphe_feed_section_layout_title">Lay-out</string>
-  <string name="morphe_feed_section_post_card_title">Berichtkaart</string>
+  <string name="morphe_feed_screen_summary">Starttabbladen, vernieuwen, scrollen, shelves en zoeken</string>
   <string name="morphe_feed_section_refresh_title">Vernieuwen en scrollen</string>
   <string name="morphe_feed_section_search_title">Zoeken</string>
   <string name="morphe_feed_section_shelves_title">Planken en highlights</string>
   <string name="morphe_feed_section_tabs_title">\"Home\"-tabbladen</string>
-  <string name="morphe_general_screen_summary">Thema, lettertypen, app-pictogram, scherm en pop-ups</string>
-  <string name="morphe_general_title">Algemeen</string>
+  <string name="morphe_general_screen_summary">Thema, postkaarten, lettertypen, app-pictogram, scherm en pop-ups</string>
   <string name="morphe_general_section_screen_title">Scherm</string>
   <string name="morphe_general_section_popups_banners_title">Pop-ups en banners</string>
-  <string name="morphe_general_section_theme_fonts_title">Thema en lettertypen</string>
   <string name="morphe_google_signin_not_available_toast">Google-login niet beschikbaar. Gebruik e-mail om in te loggen</string>
   <string name="morphe_layout_media_viewer_title">Mediaviewer</string>
   <string name="morphe_media_screen_title">Media</string>
   <string name="morphe_media_screen_summary">Mediaviewer, video en downloads</string>
   <string name="morphe_media_section_downloads_title">Downloads</string>
   <string name="morphe_media_section_video_title">Video</string>
+  <string name="morphe_media_video_screen_summary">Snelheid, kwaliteit, beeld-in-beeld en ondertitels</string>
   <string name="morphe_misc_screen_summary">Instellingen, inbox, chat, links, delen, privacy en debuggen</string>
   <string name="morphe_misc_section_inbox_chat_title">Inbox en chat</string>
   <string name="morphe_misc_section_links_title">Links</string>
@@ -854,10 +894,13 @@ Om een oudere versie te gebruiken, moet je Reddit &lt;b&gt;deïnstalleren&lt;/b&
   <string name="morphe_navigation_bar_style_screen_title">Balkstijl</string>
   <string name="morphe_navigation_section_top_bar_title">Bovenbalk</string>
   <string name="morphe_posts_screen_title">Berichten</string>
-  <string name="morphe_posts_screen_summary">Knoppen, gebaren, bediening en lezen</string>
+  <string name="morphe_posts_screen_summary">Knoppen, postdetails, gebaren en lezen</string>
   <string name="morphe_posts_section_buttons_title">Knoppen</string>
+  <string name="morphe_posts_buttons_screen_summary">Knoppen van berichten verbergen, vervangen en verplaatsen</string>
+  <string name="morphe_posts_section_details_title">Postdetails</string>
+  <string name="morphe_posts_details_screen_summary">Gebruikersnamen, avatars, flairs, weergavenummer en berichttekst</string>
   <string name="morphe_posts_section_gestures_title">Gebaren en bediening</string>
-  <string name="morphe_posts_section_reading_title">Lezen</string>
+  <string name="morphe_posts_section_reading_title">Openen en lezen</string>
   <string name="reddit_privacy_policy">Reddit-privacybeleid</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
   <string name="morphe_share_post_content_title">Postinhoud delen</string>

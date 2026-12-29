@@ -162,6 +162,8 @@ Mã định danh người dùng giống như mật khẩu, và nó không bao gi
   <string name="morphe_sb_vote_segment_votes">Phiếu bầu %s</string>
   <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
   <string name="morphe_sb_vote_segment_locked">Đã khóa</string>
+  <!-- Shown after the score of a segment that is hidden because the user downvoted it. -->
+  <string name="morphe_sb_vote_segment_hidden">Đã ẩn</string>
   <!-- Title of a SponsorBlock chapter in the voting dialog. %s is the chapter name. -->
   <string name="morphe_sb_vote_chapter_title">Chương: %s</string>
   <string name="morphe_sb_new_segment_choose_category">Chọn danh mục phân đoạn</string>

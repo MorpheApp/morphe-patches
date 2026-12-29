@@ -25,6 +25,8 @@ Second \"item\" text"</string>
   <!-- misc.settings.settingsResourcePatch -->
   <string name="morphe_settings_move_up">மேலே நகர்த்தவும்</string>
   <string name="morphe_settings_move_down">கீழே நகர்த்தவும்</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">எண் அல்ல: %s</string>
   <!-- How many switches of a group are on, such as '2 of 5 on' -->
   <string name="morphe_switches_dialog_summary">%2$s-இல் %1$s ஆன் செய்யப்பட்டுள்ளது</string>
   <!-- Below a setting that cannot be changed. %s is the names of the settings that turn it on or off -->
@@ -115,11 +117,11 @@ Second \"item\" text"</string>
   <string name="microg_dialog_outdated_message">"உங்கள் MicroG v%1$s பழையதாகிவிட்டது, இது சிக்கல்களை ஏற்படுத்தக்கூடும்.
 
 தயவுசெய்து MicroG-ஐ சமீபத்திய பதிப்பு v%2$s-க்கு மேம்படுத்துங்கள்"</string>
-  <string name="microg_dialog_conflict_message">"நிறுவப்பட்ட MicroG, Morphe-ஆல் பரிந்துரைக்கப்படவில்லை:
+  <string name="microg_dialog_conflict_message">"நிறுவப்பட்டுள்ள MicroG, Morphe-ஆல் பரிந்துரைக்கப்படவில்லை:
 
 %s
 
-இதை அகற்றத் தட்டவும், பின்னர் இந்த செயலியை மீண்டும் திறந்து MicroG RE-ஐ நிறுவவும்"</string>
+அதை நீக்கத் தட்டவும், பின்னர் இந்த செயலியை மீண்டும் திறந்து Morphe MicroG-ஐ நிறுவவும்"</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="morphe_microg_remote_auth_title">Google செயலிகளில் உள்நுழையவும்</string>
   <string name="morphe_microg_remote_auth_summary">MicroG வழியாக பிற Google செயலிகளில் உள்நுழைய அனுமதிக்கிறது</string>

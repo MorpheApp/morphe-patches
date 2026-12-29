@@ -7,6 +7,8 @@
 
 package app.morphe.extension.music.patches.lyrics.romanizers;
 
+import androidx.annotation.Nullable;
+
 import java.io.IOException;
 import java.io.RandomAccessFile;
 import java.nio.ByteBuffer;
@@ -34,8 +36,9 @@ import app.morphe.extension.shared.Logger;
  *   16  entry count
  *   20  the offset the records start at
  *   24  how many bytes of records there are
+ *   28  one when every record ends with the weight of its reading, else zero
  *   32  slots: one int per slot, the offset of a record plus one, or zero when the slot is empty
- *       records: surface length, surface bytes, reading length, reading bytes
+ *       records: surface length, surface bytes, reading length, reading bytes, weight as a float
  * </pre>
  */
 public final class WordReadingTable {
@@ -47,21 +50,26 @@ public final class WordReadingTable {
     static final int ENTRY_COUNT_OFFSET = 16;
     static final int RECORDS_OFFSET_FIELD = 20;
     static final int RECORDS_LENGTH_FIELD = 24;
+    static final int WEIGHTED_OFFSET = 28;
     static final int HEADER_BYTES = 32;
     // Clearing what the largest table asks for, since passing either ceiling drops the entries
     // that no longer fit rather than failing, and they would only be missed later.
     static final int MAX_FILE_BYTES = 128 << 20;
     private static final int MAX_SLOT_COUNT = 1 << 23;
-    private final MappedByteBuffer buffer;
+    /** What a reading weighs when its dictionary gives no weight. */
+    static final float DEFAULT_WEIGHT = 1;
+    private final ByteBuffer buffer;
     private final int recordsOffset;
     private final int entryCount;
     private final int slotMask;
+    private final boolean weighted;
 
-    private WordReadingTable(MappedByteBuffer buffer, int slotCount) {
+    private WordReadingTable(ByteBuffer buffer, int slotCount) {
         this.buffer = buffer;
         this.recordsOffset = buffer.getInt(RECORDS_OFFSET_FIELD);
         this.entryCount = buffer.getInt(ENTRY_COUNT_OFFSET);
         this.slotMask = slotCount - 1;
+        this.weighted = buffer.getInt(WEIGHTED_OFFSET) != 0;
     }
 
     /** Null when the file is missing, oversized, or is not a table this build can read. */
@@ -108,24 +116,54 @@ public final class WordReadingTable {
         return value & 0x7FFFFFFF;
     }
 
-    /** The reading in katakana, empty for a word listed in kana, or null when absent. */
-    public String reading(String surface) {
-        byte[] query = surface.getBytes(StandardCharsets.UTF_8);
-        int slot = hash(query) & slotMask;
+    /** The slot of a word, the empty one it can be put in, or -1 when absent from a full table. */
+    private int findSlot(byte[] word) {
+        int slot = hash(word) & slotMask;
 
         for (int probe = 0; probe <= slotMask; probe++) {
-            int offset = buffer.getInt(HEADER_BYTES + (slot << 2));
-            if (offset == 0) return null;
+            int record = recordAt(slot);
+            if (record < 0) return slot;
 
-            int record = recordsOffset + offset - 1;
             int surfaceLength = buffer.get(record) & 0xFF;
-            if (surfaceLength == query.length && matches(record + 1, query, query.length)) {
-                int readingLength = buffer.get(record + 1 + surfaceLength) & 0xFF;
-                return decode(record + 2 + surfaceLength, readingLength);
+            if (surfaceLength == word.length && matches(record + 1, word, word.length)) {
+                return slot;
             }
             slot = (slot + 1) & slotMask;
         }
-        return null;
+        return -1;
+    }
+
+    /** Where the record of a slot starts, or -1 for an empty slot. */
+    private int recordAt(int slot) {
+        int offset = buffer.getInt(HEADER_BYTES + (slot << 2));
+        return offset == 0 ? -1 : recordsOffset + offset - 1;
+    }
+
+    /** Where the record of a word starts, or -1 when absent. */
+    private int findRecord(String surface) {
+        int slot = findSlot(surface.getBytes(StandardCharsets.UTF_8));
+        return slot < 0 ? -1 : recordAt(slot);
+    }
+
+    /** The reading in katakana, empty for a word listed in kana, or null when absent. */
+    @Nullable
+    public String reading(String surface) {
+        int record = findRecord(surface);
+        if (record < 0) return null;
+
+        int lengthAt = record + 1 + (buffer.get(record) & 0xFF);
+        return decode(lengthAt + 1, buffer.get(lengthAt) & 0xFF);
+    }
+
+    /** How common the reading of a word is. */
+    float weight(String surface) {
+        int record = weighted ? findRecord(surface) : -1;
+        return record < 0 ? DEFAULT_WEIGHT : weightAt(record);
+    }
+
+    private float weightAt(int record) {
+        int lengthAt = record + 1 + (buffer.get(record) & 0xFF);
+        return buffer.getFloat(lengthAt + 1 + (buffer.get(lengthAt) & 0xFF));
     }
 
     private boolean matches(int start, byte[] query, int length) {
@@ -166,24 +204,33 @@ public final class WordReadingTable {
         private final ByteBuffer buffer;
         private final int recordsOffset;
         private final int maxFileBytes;
-        private final int slotMask;
+        private final boolean weighted;
+        /** The words added so far. */
+        final WordReadingTable words;
         private int recordsLength;
         private int entryCount;
 
         public Builder(Path file, byte[] magic, int slotCount) throws IOException {
+            this(file, magic, slotCount, false);
+        }
+
+        /** @param weighted Whether to keep the heaviest reading of a word, instead of the first. */
+        Builder(Path file, byte[] magic, int slotCount, boolean weighted) throws IOException {
             this.file = file;
+            this.weighted = weighted;
             // Room to spare, since streaming the source does not say how many entries there will be.
             this.maxFileBytes = Math.min(MAX_FILE_BYTES,
                     WordReadingTable.HEADER_BYTES + (slotCount << 2) + (96 << 20));
             buffer = ByteBuffer.allocateDirect(maxFileBytes);
             buffer.order(ByteOrder.LITTLE_ENDIAN);
-            slotMask = slotCount - 1;
             recordsOffset = HEADER_BYTES + (slotCount << 2);
             for (int i = 0; i < magic.length; i++) {
                 buffer.put(MAGIC_OFFSET + i, magic[i]);
             }
             buffer.putInt(SLOT_COUNT_OFFSET, slotCount);
             buffer.putInt(RECORDS_OFFSET_FIELD, recordsOffset);
+            buffer.putInt(WEIGHTED_OFFSET, weighted ? 1 : 0);
+            words = new WordReadingTable(buffer, slotCount);
         }
 
         private static byte[] pack(String reading) {
@@ -208,6 +255,11 @@ public final class WordReadingTable {
 
         /** The first reading of a surface form wins: the one a listener is likelier to mean. */
         public void put(String surface, String reading) {
+            put(surface, reading, DEFAULT_WEIGHT);
+        }
+
+        /** The heaviest reading of a surface form wins, and the first of equally heavy ones. */
+        void put(String surface, String reading, float weight) {
             if (surface.isEmpty()) return;
             if (surface.length() > MAX_WORD_LENGTH) return;
 
@@ -215,24 +267,19 @@ public final class WordReadingTable {
             if (key.length == 0 || key.length > 0xFF) return;
             byte[] value = pack(reading);
             if (value.length > 0xFF) return;
-            if (recordsOffset + recordsLength + 2 + key.length + value.length > maxFileBytes) {
+            int start = recordsOffset + recordsLength;
+            int end = start + 2 + key.length + value.length + (weighted ? Float.BYTES : 0);
+            if (end > maxFileBytes) return;
+
+            int slot = words.findSlot(key);
+            if (slot < 0) return;
+            int record = words.recordAt(slot);
+            if (record < 0) {
+                entryCount++;
+            } else if (!weighted || weight <= words.weightAt(record)) {
                 return;
             }
 
-            int slot = hash(key) & slotMask;
-            for (int probe = 0; probe <= slotMask; probe++) {
-                int offset = buffer.getInt(HEADER_BYTES + (slot << 2));
-                if (offset == 0) break;
-                int record = recordsOffset + offset - 1;
-                int surfaceLength = buffer.get(record) & 0xFF;
-                if (surfaceLength == key.length && matches(record + 1, key, key.length)) {
-                    return;
-                }
-                slot = (slot + 1) & slotMask;
-            }
-
-            int start = recordsOffset + recordsLength;
-            int end = start + 2 + key.length + value.length;
             int at = start;
             buffer.put(at++, (byte) key.length);
             for (byte b : key) {
@@ -242,16 +289,9 @@ public final class WordReadingTable {
             for (byte b : value) {
                 buffer.put(at++, b);
             }
+            if (weighted) buffer.putFloat(at, weight);
             recordsLength = end - recordsOffset;
             buffer.putInt(HEADER_BYTES + (slot << 2), start - recordsOffset + 1);
-            entryCount++;
-        }
-
-        private boolean matches(int start, byte[] query, int length) {
-            for (int i = 0; i < length; i++) {
-                if (buffer.get(start + i) != query[i]) return false;
-            }
-            return true;
         }
 
         public int size() {

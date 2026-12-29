@@ -360,6 +360,26 @@ internal object NodeTreeProcessorSetElementFingerprint : Fingerprint(
 )
 
 /**
+ * The presenter that is the only caller of [NodeTreeProcessorSetElementFingerprint] in some builds,
+ * such as 21.32, 21.40 and 21.41, which inline the method here and don't have it.
+ * Matches the call that passes the element with the width of the list, and the cast of the processor
+ * that the inlined code of the other branch starts with.
+ */
+internal object NodeTreeProcessorInlinedSetElementFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("L", "Ljava/lang/Object;"),
+    filters = listOf(
+        string("RenderNextPresenter.ELEMENTS_SERVICES_KEY"),
+        methodCall(
+            opcode = Opcode.INVOKE_INTERFACE,
+            definingClass = NODE_TREE_PROCESSOR_INTERFACE,
+            parameters = listOf("[B", "I", "I", ELEMENTS_RETAINED_STATE_CLASS)
+        ),
+        checkCast(NODE_TREE_PROCESSOR_CLASS, location = MatchAfterWithin(5))
+    )
+)
+
+/**
  * Passes an element and the width of the list to a RenderNext node tree processor.
  */
 internal object NodeTreeProcessorSetMeasuredElementFingerprint : Fingerprint(
@@ -691,4 +711,23 @@ internal object ProviderPresenterFactoryFingerprint : Fingerprint(
                     ?.getReference<FieldReference>()?.type ==
                 CreatePresenterFingerprint.instructionMatches[2].instruction.getReference<TypeReference>()!!.type
     }
+)
+
+/**
+ * Calls the item touch listeners of a list in a loop. Matches two methods: the one that finds
+ * the listener that intercepts a touch, and the one that cancels the touch of the other listeners.
+ */
+internal object RecyclerViewItemTouchListenersFingerprint : Fingerprint(
+    definingClass = "Landroid/support/v7/widget/RecyclerView;",
+    returnType = "Z",
+    parameters = listOf("Landroid/view/MotionEvent;"),
+    filters = listOf(
+        methodCall(smali = "Ljava/util/ArrayList;->size()I"),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+        opcode(Opcode.IF_GE, location = MatchAfterWithin(4)),
+        methodCall(
+            smali = "Ljava/util/ArrayList;->get(I)Ljava/lang/Object;",
+            location = MatchAfterImmediately()
+        )
+    )
 )

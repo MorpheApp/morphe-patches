@@ -212,6 +212,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Схаваць раздзел \"Вам таксама можа спадабацца\"</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Схаваць паліцу \"Вашы загрузкі\"</string>
   <string name="morphe_music_hide_audio_video_toggle_title">Схаваць пераключальнік \"Аудыё / Відэа\"</string>
+  <string name="morphe_music_hide_player_arrows_title">Схаваць стрэлкі плэера</string>
+  <string name="morphe_music_hide_player_arrows_summary">Схаваць стрэлкі кнопкі згортвання, назву песні і тэкст у рэальным часе. Націсканне па ним працягвае працаваць</string>
   <string name="morphe_music_hide_repeat_button_title">Схаваць кнопку \"Паўтор\"</string>
   <string name="morphe_music_hide_shuffle_button_title">Схаваць кнопку \"Перамешаць\"</string>
   <string name="morphe_music_hide_comments_context_title">Схаваць кантэкстнае паведамленне</string>
@@ -219,8 +221,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_screen_title">Кросфейд</string>
   <string name="morphe_music_crossfade_screen_summary">Плаўна змешвайце трэкі адзін з адным</string>
   <string name="morphe_music_crossfade_enabled_title">Уключаць кросфейд</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">Каб выкарыстаць кросфейд, змяніце \"Default client\" у раздзеле \"Spoof video streams\" на \"TV Simply\" або \"visionOS\"</string>
   <string name="morphe_music_crossfade_curve_title">Крывая затухання</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">Роўнамерная магутнасць</string>
   <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">Мяккая затрымка</string>
@@ -243,9 +243,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_paused_toast">Кросфейд прыпынены для гэтай сесіі</string>
   <string name="morphe_music_crossfade_resumed_toast">Кросфейд узноўлены</string>
   <string name="morphe_music_crossfade_video_mode_disabled_toast">Відэорэжым недаступны, пакуль уключаны кросфейд</string>
-  <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_visionos_toast">Кросфейд не працуе з \"visionOS\". Змяніце \"Кліент па памілчанні\" ў раздзеле \"Падмена відэапатокаў\" на \"TV Simply\"</string>
-  <string name="morphe_music_crossfade_spoof_client_toast">Пераход не працуе з гэтым spoof-кліентам патока</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">Кросфейд выключаны падчас трансляцыі</string>
   <string name="morphe_music_crossfade_about_how_title">Як гэта працуе</string>
   <string name="morphe_music_crossfade_about_how_summary">"Кросфейд накладае канец адной песні на пачатак наступнай, выкарыстоўваючы вашу працягласць і крывую
@@ -639,13 +636,15 @@ Second \"item\" text"</string>
 Каб scrobbling сінхранізаваўся падчас фонавага прайгравання, пераканайцеся, што выкарыстанне батарэі праграмай YouTube Music усталявана ў значэнне \"Без абмежаванняў\""</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_enabled_ai_hint">Паказвае песню, якую вы слухаеце, у статусе вашага профілю Discord</string>
-  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence паказвае трэк, які праграваецца, у вашым профілі Discord
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence паказвае кампазіцыю, якая прайграецца, у вашым профілі Discord
 
-Калі праграма Discord усталявана на гэтай прыладнасці, яна паказвае трэк у той рахунак, у які ўвайшли. У іншым выпадку ўвайдзіце ў свой рахунак Discord
+Калі праграма Discord усталявана на гэтай прыладзе, яна паказвае кампазіцыю на акаўнце, у які вы ўвайшлі. Інакш увайдзіце ў свой акаўнт Discord
 
-Калі трэк не паказваецца, уключыце \"Дзяліцца выяўленай актыўнасцю з іншымі\" ў наладах прыватнасці актыўнасці Discord
+Вокладка файла на прыладзе паказваецца толькі пры ўваходзе ў ваш акаўнт Discord
 
-Каб функцыя працавала падчас прагравання ў фоне, усталюйце выкарыстанне батарэі для YouTube Music як \"Без абмежаванняў\""</string>
+Калі кампазіцыя не паказваецца, уключыце \"Share your detected activities with others\" у наладах Activity Privacy Discord
+
+Каб гэта працавала падчас фонавага прайгравання, усталюйце для YouTube Music значэнне \"Unrestricted\" у налādах выкарыстання батарэі"</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">Выканаўца</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">Назва песні</string>
   <string name="morphe_discord_rpc_button_label_summary">Тэкст кнопкі, якая адкрывае трэк</string>
@@ -761,17 +760,17 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_source_all_disabled">Усе пастаўшчыкі адключаны — убудаваныя тэксты і тэксты, убудаваныя ў файл</string>
   <string name="morphe_music_lyrics_source_reset_title">Скінуць парадак правайдэраў?</string>
   <string name="morphe_music_lyrics_source_reset_message">Аднавіць правайдэраў да пачатковага парадка прыярытэтаў</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"Для спіса слоў Rime таксама патрабуецца UniDict: у пастаўшчыку \"Афлайн-слоўнік\" пастаўце адметку \"Кітайскія і кантонскія іерогліфы (UniDict)\" і дайце яму спачатку скончыць загрузку. Без яго спіс, які чытае іерогліфы, не дасць транскрыпцыі.
+  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist таксама патрабуе UniDict: у правайдары Offline Dictionary пастаўце галачку \"Chinese and Cantonese characters (UniDict)\" і спачатку дачакайцеся загрузкі. Без яго спіс, які счытвае іерогліфы, не дасць чытанняў.
 
-Пастаўце адметкі каля спісаў, якія павінен чытаць Rime Wordlist, затым націсніце \"Захаваць\", каб загрузіць іх. Даданы вамі спіс выдаляецца, калі вы здымаеце адметку.
+Пастаўце галачкі спісаў, якія Rime Wordlist павінен счытваць, затым націсніце Save, каб іх загрузіць. Дададзены вамі спіс выдаляецца, калі зняць галачку.
 
-Кожны спіс — гэта ваша ўласная табліца сувязі слова з транскрыпцыяй, файл .dict.yaml з радкамі, напрыклад:
+Кожны спіс — гэта ваша ўласная табліца «слова — чытанне» у фармаце .dict.yaml, са радкамі тыпу:
 字 ham
 典 din2
-Першы слупок — гэта слова, другі — яго чытанне; дадатковыя слупкі і радкі без табуляцыі ігнаруюцца."</string>
+Калонкі аддзяляюцца табуляцыяй: слова, яго чытанне і, неабавязкова, вага гэтага чытання. Радкі, што пачынаюцца з #, ігнаруюцца. Спісы, якія імпартуюцца ў загалоўку, таксама загружаюцца."</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">Для пазначанай вышэй мовы не выбраны спісы слоў Rime. Націсніце на гэтую назву, каб выбраць спіс, або выберыце мову, якая мае спіс</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">Дадаць спіс слоў Rime</string>
-  <string name="morphe_music_lyrics_rime_dict_add_hint">Файл .dict.yaml або zip-архіў з ім, які змяшчае радкі накшталт 字 ham і 典 din2. Спіс загружаецца пры адзначанні пункту і націсканні \"Захаваць\", а ліцэнзію вы можаце праверыць самастойна</string>
+  <string name="morphe_music_lyrics_rime_dict_add_hint">Файл .dict.yaml або zip-архіў з ім, са радкамі тыпу 字 ham і 典 din2. Табуляцыі аддзяляюць слова, яго чытанне і, неабавязкова, вагу гэтага чытання. Спісы, якія імпартуюцца ў загалоўку, таксама загружаюцца. Спіс загружаецца пры пастаноўцы галачкі і націсканні Save, а ліцэнзію трэба правяраць самастойна</string>
   <string name="morphe_music_lyrics_rime_dict_field_code">Код мовы</string>
   <string name="morphe_music_lyrics_rime_dict_field_code_hint">Дзве ці тры літары, як у hak або wuu</string>
   <string name="morphe_music_lyrics_rime_dict_field_label_hint">Паказваецца пад чытаннем, напрыклад, Hakka (Meixian)</string>
@@ -794,6 +793,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_rime_dict_ready_toast">Спісы слоў гатовыя (%s запісаў)</string>
   <string name="morphe_music_lyrics_rime_dict_building">Чытанне спіса слоў: %s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">Спампоўванне спісу слоў не ўдалося — націсніце \"Захаваць\" яшчэ раз, каб паўтарыць спробу</string>
+  <string name="morphe_music_lyrics_rime_dict_partial">Спісы слоў гатовыя (запісаў: %1$s), %2$s не ўдалося — націсніце Save яшчэ раз для паўтору</string>
   <string name="morphe_music_lyrics_clear_cache_title">Ачысціць захаваныя тэксты</string>
   <string name="morphe_music_lyrics_clear_cache_done">Ачышчана %s МБ</string>
   <string name="morphe_music_lyrics_cache_loading_summary">Разлік памераў кэша…</string>
@@ -926,7 +926,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Паказваць кнопку \"Паўнаэкранны рэжым\"</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Пры пракручцы тэксту песні ўручную паказваецца кнопка, якая разгортвае тэкст на ўвесь экран</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Обложка ў альбомнай арыентацыі на ўвесь экран</string>
-  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Паказвае вобразку альбома побач з тэкстам у альбоме; выключайце, каб тэкст займаў усю шырыню экрана</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Паказвае вокладку альбома побач з тэкстам песні ў альбомнай арыентацыі; выключыце, каб тэкст выкарыстоўваў усю шырыню. Вокладка таксама служыць простым кіраваннем прайграваннем: правядзіце ўлева ці ўправа, каб пераключыць трэкі, уверх ці ўніз, каб пераключыць назву і выканаўцу, націсніце, каб прайграць або прыпыніць, і доўга націсніце, каб перайсці па стылях вокладкі</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Тэкст на ўвесь экран</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Выйсці з паўнаэкраннага рэжыму</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Уключаць транслітарацыю</string>
@@ -948,7 +948,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_custom_font_title">Уласны шрыфт тэкстаў</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">Шрыфт сістэмы па змаўчанні (націсніце, каб загрузіць файл шрыфту .ttf або .otf)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Актыўны шрыфт: %s</string>
-  <string name="morphe_music_lyrics_custom_font_dialog_message">Загрузіце файл шрыфта .ttf або .otf (напрыклад, SF Pro Bold, Inter Bold або Inter ExtraBold) з памяці вашай прылады, каб выкарыстоўваць яго ў праглядзе тэкстаў песень</string>
   <string name="morphe_music_lyrics_custom_font_choose">Загрузіць шрыфт</string>
   <string name="morphe_music_lyrics_custom_font_reset">Скінуць да стандартнага</string>
   <string name="morphe_music_lyrics_custom_font_applied">Уласны шрыфт тэкстаў прыменены: %s</string>
@@ -1008,9 +1007,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">Уласныя назвы воблака слоў</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">Імёны, якія выключаны з лакальнага воблака слоў. Націсніце, каб рэдагаваць</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">Уласныя назвы (раздзеленыя коскай, прабелам або новым радком)</string>
+  <string name="morphe_music_lyrics_tuning_params_title">Параметры візуальнай настройкі</string>
+  <string name="morphe_music_lyrics_tuning_params_summary">Тонкая настройка анімацыі, памеру і інтэрвалаў тэксту песні</string>
   <string name="morphe_music_lyrics_cover_style_params_title">Параметры стылю абложки</string>
-  <string name="morphe_music_lyrics_cover_style_params_summary">Усе параметры прэсета абложки ў адным JSON. Націсніце, каб рэдагаваць</string>
-  <string name="morphe_music_lyrics_cover_style_params_label">JSON параметраў</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">Тонкая настройка выгляду кожнага стылю вокладкі</string>
   <string name="morphe_music_lyrics_share_story_loading">Стварэнне гісторыі…</string>
   <string name="morphe_music_lyrics_share_story_failed">Не удалося стварыць гісторыю</string>
   <string name="morphe_music_lyrics_share_source_line">Сгенеравана з %s</string>
@@ -1051,7 +1051,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_word_sync_title">Выдзяляць сінхранізаваныя словы або склады</string>
   <string name="morphe_music_lyrics_word_sync_summary">Аддаваць прыярытэт тэксту па словах, калі ён даступны. Калі тэкст мае часовыя меткі для слоў, кожнае слова або склад будзе выдзяляцца ў такт з музыкай</string>
   <string name="morphe_music_lyrics_word_animation_mode_title">Стыль падсветкі слова</string>
-  <string name="morphe_music_lyrics_word_anim_style_label">Стыль выдзялення</string>
   <string name="morphe_music_lyrics_word_anim_smooth">Плаўны пераход і святленне</string>
   <string name="morphe_music_lyrics_word_anim_smooth_desc">Мяккі градыянтны пераход з нязначным падымам, маштабаваннем і святленнем утрымліваных слоў</string>
   <string name="morphe_music_lyrics_word_anim_sharp">Рэзкі пераход</string>
@@ -1060,13 +1059,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_word_anim_character_desc">Пасвятляе кожнае слова або адзінку адразу па пачатку яго часавай меткі</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">Караоке</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Выдзяляе толькі актыўнае слова і зноў прыглушае папярэднія словы</string>
+  <string name="morphe_music_lyrics_animation_style_title">Стыль анімацыі</string>
+  <string name="morphe_music_lyrics_animation_style_summary">Анімацыя падсвятлення слоў і прагортвання</string>
+  <string name="morphe_music_lyrics_animation_word_sync_off_hint">Уключыце пасловы тэкст песні, каб абраць стыль падсвятлення</string>
   <string name="morphe_music_lyrics_scroll_animation_title">Анімацыя прагортвання</string>
-  <string name="morphe_music_lyrics_scroll_animation_summary">Spring рухае кожны радок trochi пасля радка вышэй. Relaxed - павольней, і неактыўныя радкі застаюцца поўнага памеру. Simple эканоміць батарэю на павольных прыладах</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">Simple</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Spring</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Relaxed</string>
+  <string name="morphe_music_lyrics_scroll_animation_simple_desc">Перамяшчае ўсе радкі разам пры прамым прагортванні, эканомячы заряд батарэі на больш павольных прыладах</string>
+  <string name="morphe_music_lyrics_scroll_animation_spring_desc">Перамяшчае кожны радок трохі пасля папярэдняга па плыўнай пружыністай крывой</string>
+  <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Прагортвае больш павольна з мяккай хваляй і захоўвае неактыўныя радкі поўнага памеру</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Размыццё неактыўных радкоў</string>
-  <string name="morphe_music_lyrics_blur_inactive_summary">Мякка размывае кожны радок, які ў дадзены момант не спяваецца, чым далей радок, тым больш размыццё (Android 12 і пазнейшыя). Да Android 12 неактыўныя радкі застаюцца выразнамі</string>
+  <string name="morphe_music_lyrics_blur_inactive_summary">Мякка размывае кожны радок, які зараз не выконваецца, тым мацней, чым далей ад бягучага (Android 12 і вышэй). Дыяпазон і сілу можна змяніць у параметрах візуальнай настройкі. Да Android 12 неактыўныя радкі застаюцца выразнымі</string>
   <string name="morphe_music_lyrics_gap_dots_title">Паказваць кропкі інструментальных перабіваў</string>
   <string name="morphe_music_lyrics_gap_dots_summary">Паказвае тры кропкі паміж радкамі падчас доўгага інструментальнага перабіву, якія заўпоўніваюцца па меры яго завяршэння</string>
   <string name="morphe_music_lyrics_focus_spotlight_title">Больш прыглушаць далёкія радкі</string>
@@ -1075,6 +1079,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_line_scale_summary">Малюе кожную лінію, якая ў дадзены момант не спявається, трохі меншай, а таксама прыглушае яе</string>
   <string name="morphe_music_lyrics_split_background_title">Паказваць бэк-вакал асобна</string>
   <string name="morphe_music_lyrics_split_background_summary">Аддзяляе бэк-вакал і гармонію ад галоўнай лініі. Пераносіць бэк-вакал, запісаны ў дужках, напрыклад, \"(Oh) I want you\", са спяванай лініі ў асобную прыглушаную лінію</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_title">Захоўваць дужкі ў фонавым вакале</string>
+  <string name="morphe_music_lyrics_preserve_background_brackets_summary">Захоўвае круглыя дужкі тыпу \"(Oh)\" вакол фонавага вакалу, уключаючы іх пераклады і транслітарацыю</string>
   <string name="morphe_music_lyrics_hidden_lines_title">Схаваць радкі тэксту песні</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_none">Выкл.</string>
   <string name="morphe_music_lyrics_hidden_lines_entry_played">Прайгranыя радкі</string>
@@ -1099,15 +1105,13 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_panel_bg_photo_applied">Власнае фота для фона тэкстаў захавана</string>
   <string name="morphe_music_lyrics_appearance_separate_title">Асобна для панэлі і паўнаэкраннага рэжыму</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Выкарыстоўваць розныя стылі фона для панэлі тэкстаў і паўнаэкраннага рэжыму</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">Выкарыстоўваць розны памер і колер тэксту для панэлі тэкстаў і паўнаэкраннага рэжыму</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Выкарыстоўваць іншы стыль тэксту для панэлі тэксту песні і поўнаэкраннага тэксту</string>
   <string name="morphe_music_lyrics_surface_panel">Панэль</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Паўнаэкранны рэжым</string>
-  <string name="morphe_music_lyrics_surface_pair_summary">Панэль: %1$s · Паўнаэкранны рэжым: %2$s</string>
+  <string name="morphe_music_lyrics_surface_pair_summary">Панэль: %1$s · Поўнаэкранны: %2$s</string>
   <string name="morphe_music_lyrics_panel_bg_scope_both_short">Абодва</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Дынамічны (анімаваны)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic_static">Дынамічны (статычны)</string>
-  <string name="morphe_music_lyrics_panel_bg_off">Выключана (Па змаўчанні ў праграме)</string>
-  <string name="morphe_music_lyrics_panel_bg_scope_both">Поўны экран &amp; панэль</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Колер тэксту</string>
   <string name="morphe_music_lyrics_text_color_auto">Колер альбома</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Янтарны</string>
@@ -1117,6 +1121,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_text_color_preset_5">Лаванда</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Ціплы белы</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Чорны</string>
+  <string name="morphe_music_lyrics_bg_color_preset_1">Цёмна-фіялетавы</string>
+  <string name="morphe_music_lyrics_bg_color_preset_2">Бардовы</string>
+  <string name="morphe_music_lyrics_bg_color_preset_3">Цёмна-бірузавы</string>
+  <string name="morphe_music_lyrics_bg_color_preset_6">Белы</string>
   <string name="morphe_music_lyrics_duet_palette">Рэдагаваць колеры дуэту</string>
   <string name="morphe_music_lyrics_duet_palette_flash">Адрозніць вакальныя колеры</string>
   <string name="morphe_music_lyrics_duet_colors_title">Колеры вакалу ў дуэце</string>
@@ -1154,7 +1162,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">Фармат радка тэксту</string>
   <string name="morphe_music_lyrics_mini_encapsulation_summary">Фармат радка тэксту песні ў мініплэеры і MediaSession. {lrc} — гэта радок, а {n} — колькі разоў запар яго спяваюць. Тэкст паміж двукроп\'ямі паказваецца толькі пры паўторы радка. Выкарыстоўвайце \\: для двукроп\'я</string>
   <string name="morphe_music_lyrics_mini_encapsulation_invalid">Фармат павінен утрымліваць {lrc}</string>
-  <string name="morphe_music_lyrics_mini_track_format_menu_summary">Шаблон радка выканаўцы і таймінг анімацыі</string>
+  <string name="morphe_music_lyrics_mini_track_format_menu_summary">Фармат радка назвы трэка і выканаўцы ў мінімізаваным плэеры і MediaSession, а таксама час анімацыі</string>
   <string name="morphe_music_lyrics_mini_artist_min_label">Мінімальны час паказу на экране (мс)</string>
   <string name="morphe_music_lyrics_mini_artist_max_label">Максимальны час паказу на экране (мс)</string>
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Толькі для шматрадковых анімацый. Захоўвайце кожны кадр не менш за мінімальны час. Пры дасягненні максімуму радок выканаўцы прасоўваецца, нават калі тэкст песні застаецца нязменным</string>
@@ -1187,9 +1195,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Выдаляе кропкі, коскі, двукропкі і паўкропкі ў канцы радкоў тэксту. Знакі пытання, клічнікі, троекрап\'я, цытаты і дужкі застаюцца</string>
   <string name="morphe_music_lyrics_han_form_title">Канвертацыя кітайскіх формаў</string>
   <string name="morphe_music_lyrics_han_form_summary">Калі ўключана, выкарыстоўваецца ваша мэтавая мова перакладу для канвертацыі тэкстаў паміж спрошчаным і традыцыйным пісьмом</string>
-  <string name="morphe_music_lyrics_text_size_title">Памер і колер тэксту</string>
-  <string name="morphe_music_lyrics_text_size_summary">Памер і колер тэксту песень</string>
+  <string name="morphe_music_lyrics_text_size_title">Стыль тэксту</string>
+  <string name="morphe_music_lyrics_text_size_summary">Шрыфт, памер і колер тэксту песні</string>
   <string name="morphe_music_lyrics_text_size_section_label">Памер тэксту</string>
+  <string name="morphe_music_lyrics_timing_offset_title">Зрушэнне часу</string>
+  <string name="morphe_music_lyrics_timing_offset_summary">Глабальнае зрушэнне часу, для мінімізаванага плэера і для прылады вываду</string>
+  <string name="morphe_music_lyrics_timing_offset_hint">Каб задаць зрушэнне толькі для бягучай песні, правядзіце гарызантальна па кнопках унізе панэлі тэксту песні</string>
+  <string name="morphe_music_lyrics_device_offset_title">Зрушэнне часу для прылады вываду</string>
+  <string name="morphe_music_lyrics_device_offset_summary">Бягучы вывад: %s</string>
+  <string name="morphe_music_lyrics_device_offset_hint">Захоўваецца для кожнага аўдыявываду і выкарыстоўваецца зноў пры падключэнні гэтага вываду. Выкарыстоўвайце дадатнае значэнне, калі тэкст песні апярэджвае песню на гэтым вывадзе</string>
+  <string name="morphe_music_lyrics_device_offset_none">Бягучы вывад: невядомы або сеткавы дынамік</string>
+  <string name="morphe_music_lyrics_device_offset_speaker">Дынамік тэлефона</string>
+  <string name="morphe_music_lyrics_device_offset_wired">Провадныя навушнікі</string>
   <string name="morphe_music_lyrics_offset_ms_title">Глабальны зсуў часу</string>
   <string name="morphe_music_lyrics_offset_ms_summary">Сінхранізаваныя тэксты ідуць за прайграваннем. Калі яны расінхранізуюцца, скарыгуйце часовы зсуў. Перамясціце сінхранізаваныя тэксты наперад або назад. Выкарыстоўвайце станоўчае значэнне, калі тэксты ідуць выпераджваючы песню</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"Прагніце па гарызналі, каб усталяваць часовы зсуў
@@ -1238,7 +1255,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Прымяніць выраўнянне</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Запытаць транскрыпцыю QuickLRC</string>
   <string name="morphe_music_lyrics_none_available">Тэксты недаступныя</string>
+  <string name="morphe_music_lyrics_none_available_subtitle">Націсніце і ўтрымлівайце абнаўленне ніжэй, каб знайсці або імпартаваць тэксты песень</string>
   <string name="morphe_music_lyrics_instrumental">Інструментальная</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_1">Дайце музыцы плыць і насалоджвайцеся ёй</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_2">Тут няма вакалу, толькі музыка</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_3">Расслабцеся і слухайце мелодыю</string>
+  <string name="morphe_music_lyrics_instrumental_subtitle_4">Чыстая музыка, словы не патрэбныя</string>
   <string name="morphe_music_lyrics_show_instrumental_title">Паказваць \"Інструментал\"</string>
   <string name="morphe_music_lyrics_show_instrumental_summary">Паказвае \"Інструментал\" на старонцы з тэкстам для інструментальных трэкаў замест тэксту песні</string>
   <string name="morphe_music_lyrics_transcribe_working">Транскрыбацыя</string>
@@ -1264,6 +1286,15 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_translation_provider_title">Пераклад</string>
   <string name="morphe_music_lyrics_romanization_provider_title">Раманізацыя або транслітарацыя</string>
   <string name="morphe_music_lyrics_romanization_provider_ai_hint">Выбірайце мову, для якой будзе выкарыстоўвацца фурыгана або пазнакі вымаўлення над сімваламі</string>
+  <string name="morphe_music_lyrics_text_size_ai_hint">Стыль тэксту песні: памер шрыфту ў sp, колер тэксту (стандартны белы, колер альбома, Amber, Coral, Mint, Sky, Lavender, Warm white, Black, карыстальніцкі колер) і карыстальніцкі загружаны шрыфт ttf або otf, для панэлі і поўнаэкраннага рэжыму асобна або разам</string>
+  <string name="morphe_music_lyrics_panel_bg_mode_ai_hint">Стыль фону тэксту песні: стандартны, дынамічнае размыццё (анімаванае або статычнае), вокладка альбома, суцэльны колер, карыстальніцкае фота або анімаваны арт; анімацыя дынамічнага фону; колеры фону і карыстальніцкі колер; асобны фон для панэлі і поўнаэкраннага рэжыму</string>
+  <string name="morphe_music_lyrics_animation_style_ai_hint">Стыль падсвятлення слоў (Smooth, Sharp, Character, Karaoke) і анімацыя прагортвання (Simple, Spring, Relaxed)</string>
+  <string name="morphe_music_lyrics_save_format_ai_hint">Якія файлы запісвае захаванне тэксту песні: толькі зыходны файл, TTML, LRC або ўсе фарматы</string>
+  <string name="morphe_music_lyrics_mini_char_limit_ai_hint">Абмежаванні тэксту песні ў мінімізаваным плэеры: максімум знакаў на радок тэксту песні, даўжыня імя выканаўцы і вага шырыні радка</string>
+  <string name="morphe_music_lyrics_mini_track_format_ai_hint">Шаблон трэка ў мінімізаваным плэеры і мінімальны і максімальны час адлюстравання выканаўцы ў мілісекундах</string>
+  <string name="morphe_music_lyrics_translation_language_ai_hint">Мова перакладу тэксту песні, уключаючы японскі руби-фурыгану і лакальныя слоўнікі Kuromoji, Sudachi, Unidict, Pinyin, Jieba, CLDR</string>
+  <string name="morphe_music_lyrics_romanize_language_ai_hint">Мова транслітарацыі і даведак па вымаўленні тэксту песні, уключаючы японскі руби, Kuromoji, Sudachi і стыль чытання CLDR</string>
+  <string name="morphe_music_lyrics_timing_offset_ai_hint">Глабальнае зрушэнне часу для сінхранізаванага тэксту песні, наступнае зрушэнне радка для мінімізаванага плэера і MediaSession, зрушэнне часу для прылады вываду, якое прымяняецца аўтаматычна пры змене аўдыямаршрутаў, і часовае зрушэнне для асобнай песні, якое задаецца праводзеннем па тэксце песні</string>
   <string name="morphe_music_lyrics_romanization_provider_local">Афлайн-слоўнік</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">Спіс слоў Rime</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">Транслітаратар ICU</string>
@@ -1311,7 +1342,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_ai_section_apply">Прымянаць часткі</string>
   <string name="morphe_music_lyrics_ai_section_no_text">Няма тэкстаў для вызначэння частак</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
-  <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - Адключаць тлустыя іконкі</string>
+  <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - Адключыць тлустыя значкі</string>
   <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - Аднавіць укладкі «Далей», «Тэксты песень» і «Падобнае»</string>
   <!-- Shared YouTube Music strings -->
   <string name="morphe_music_manage">Кіраваць</string>
@@ -1332,14 +1363,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_pause_fade_duration_title">Працягласць заціхання пры паўзе і ўзнаўленні</string>
   <string name="morphe_music_crossfade_resume_fade_title">Паступовае павялічэнне гучнасці пры ўзнаўленні</string>
   <string name="morphe_music_crossfade_seek_duration_title">Хуткасць кросфейду пры пераматыванні logarithms</string>
-  <string name="morphe_music_crossfade_setup_dialog_message">"Кросфейд прайгравае дзве песні адначасова, чаго бягучы стрымінг зрабіць не можа. Для гэтага павінна быць уключана \"Імітацыя відэапатокаў\" з кліентам \"TV Simply\".
-
-Уключэнне кросфейду змяніць гэтыя налады за вас. Праграма перазапусціцца пасля выхаду з налад."</string>
-  <string name="morphe_music_crossfade_setup_dialog_confirm">Уключыць</string>
-  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
-  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\" будзе выключана</string>
-  <string name="morphe_music_crossfade_setup_dialog_title">Налада кросфейду</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">Для кросфейду патчы \'Spoof video streams\'. Патчы праграму паўторна, уключыўшы яго</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Слухаць у YouTube Music</string>
@@ -1500,20 +1523,14 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_downloads_toast_pinned">Закрэплена ў разумных загрузках</string>
   <string name="morphe_music_smart_downloads_toast_unpinned">Адзакрэплена ад разумных загрузкак</string>
   <string name="morphe_music_smart_downloads_dashboard_title">Разумныя загрузкі</string>
-  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s у чарзе</string>
   <string name="morphe_music_smart_downloads_search_hint">Пошук па назве або выканаўцы</string>
-  <string name="morphe_music_smart_downloads_sort_prefix">Сартаванне: %s</string>
-  <string name="morphe_music_smart_downloads_sort_score">Рэйтынг</string>
   <string name="morphe_music_smart_downloads_sort_plays">Прайграванні</string>
   <string name="morphe_music_smart_downloads_sort_recent">Нядаўняе</string>
   <string name="morphe_music_smart_downloads_sort_size">Памер</string>
   <string name="morphe_music_smart_downloads_tab_tracks">Песні</string>
-  <string name="morphe_music_smart_downloads_tab_overview">Агляд</string>
   <string name="morphe_music_smart_downloads_tab_activity">Актыўнасць</string>
-  <string name="morphe_music_smart_downloads_tab_insights">Аналітыка</string>
   <string name="morphe_music_smart_downloads_btn_backup">Рэзервовае капіраванне</string>
   <string name="morphe_music_smart_downloads_btn_restore">Аднаўленне</string>
-  <string name="morphe_music_smart_downloads_btn_close">Закрыць</string>
   <string name="morphe_music_smart_downloads_backup_saved">Рэзервовая копія захавана ў %s</string>
   <string name="morphe_music_smart_downloads_backup_failed">Не ўдалося захаваць рэзервовую копію</string>
   <string name="morphe_music_smart_downloads_restore_ok">%1$s песень аднаўлена, %2$s у чарзе</string>
@@ -1536,28 +1553,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_downloads_tag_pinned">Закрэпленая</string>
   <string name="morphe_music_smart_downloads_tag_protected">Захаваная</string>
   <string name="morphe_music_smart_downloads_tag_liked">Пастаўлена лайк</string>
-  <string name="morphe_music_smart_downloads_overview_text">"Песні
-- Загружаныя: %1$s / %2$s
-- Загружаюцца: %3$s
-- Закрэпленыя: %4$s
-- Захаваныя: %5$s
-- Падбаныя: %6$s
-- У чарзе: %7$s
-- Памылкі: %8$s
-
-Сховішча
-- Выкарыстана (прыкладна): %9$s МБ
-- Максімальнае: %10$s МБ (%11$s)
-- Засталося: %12$s МБ
-- Вольна на прыладзе: %13$s МБ
-- Ачыстка: %14$s
-- Песні для ачысткі: %15$s"</string>
   <string name="morphe_music_smart_downloads_activity_empty">Пакуль няма актыўнасці</string>
-  <string name="morphe_music_smart_downloads_insights_top">Найбольш праслуханыя</string>
-  <string name="morphe_music_smart_downloads_insights_approaching">Засталося праслухаць нямнога</string>
-  <string name="morphe_music_smart_downloads_insights_none">Няма</string>
-  <string name="morphe_music_smart_downloads_insights_queue">Чарга</string>
-  <string name="morphe_music_smart_downloads_insights_queue_empty">Чэрга пустая</string>
   <string name="morphe_music_smart_downloads_clear_title">Ачысціць</string>
   <string name="morphe_music_smart_downloads_clear_opt_preview">Паказаць песні для ачысткі</string>
   <string name="morphe_music_smart_downloads_clear_opt_select">Выдаліць песні</string>
@@ -1578,6 +1574,108 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_downloads_confirm_clear_msg">Закрэпленыя і абароненыя песні застаюцца</string>
   <string name="morphe_music_smart_downloads_clear_btn">Выдаліць</string>
   <string name="morphe_music_smart_downloads_cleared_toast">Песні выдалены</string>
+  <string name="morphe_music_smart_downloads_recommendations_title">Рэкамендацыі песень</string>
+  <string name="morphe_music_smart_downloads_recommendations_summary">Прапаноўваць песні, падобныя да тых, што вы часта слухаеце</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_title">Паказваць кнопку «Разумныя загрузкі»</string>
+  <string name="morphe_music_smart_downloads_toolbar_button_summary">Кнопка для адкрыцця «Разумных загрузак» паказваецца на верхняй панэлі</string>
+  <string name="morphe_music_smart_downloads_back">Назад</string>
+  <string name="morphe_music_smart_downloads_more">Больш параметраў</string>
+  <string name="morphe_music_smart_downloads_see_all">Убачыць усе</string>
+  <string name="morphe_music_smart_downloads_refresh">Абнавіць</string>
+  <string name="morphe_music_smart_downloads_settings">Налады</string>
+  <string name="morphe_music_smart_downloads_recent">Нядаўняя актыўнасць</string>
+  <string name="morphe_music_smart_downloads_sync">Сінхранізаваць з загрузкамі YouTube Music</string>
+  <string name="morphe_music_smart_downloads_toast_synced">Загрузкі сінхранізаваны</string>
+  <string name="morphe_music_smart_downloads_action_play">Прайграць</string>
+  <string name="morphe_music_smart_downloads_turn_on_title">Уключыць «Разумныя загрузкі»?</string>
+  <string name="morphe_music_smart_downloads_turn_on_message">«Разумныя загрузкі» выключаны. Песні загружаюцца толькі пры ўключэнні</string>
+  <string name="morphe_music_smart_downloads_turn_on">Уключыць і загрузіць</string>
+  <string name="morphe_music_smart_downloads_toast_turned_on">«Разумныя загрузкі» ўключаны</string>
+  <string name="morphe_music_smart_downloads_toast_turned_off">«Разумныя загрузкі» выключаны</string>
+  <string name="morphe_music_smart_downloads_toast_queued_songs">Песні дададзены ў чаргу: %s</string>
+  <!-- Recommendations -->
+  <string name="morphe_music_smart_downloads_recommendations_header">Рэкамендацыі</string>
+  <string name="morphe_music_smart_downloads_recommendations_loading">Пошук песень…</string>
+  <string name="morphe_music_smart_downloads_recommendations_empty">Пагуляйце некалькі песень, каб атрымаць рэкамендацыі</string>
+  <string name="morphe_music_smart_downloads_recommendations_refresh">Абнавіць рэкамендацыі</string>
+  <string name="morphe_music_smart_downloads_recommendations_reset">Скінуць рэкамендацыі</string>
+  <string name="morphe_music_smart_downloads_toast_recommendations_reset">Рэкамендацыі скінутыя</string>
+  <string name="morphe_music_smart_downloads_recommendation_match">Супадзенне %s%%</string>
+  <string name="morphe_music_smart_downloads_recommendation_similar">Падобна да %s</string>
+  <string name="morphe_music_smart_downloads_recommendation_played">З вашых нядаўніх праслухоўванняў</string>
+  <string name="morphe_music_smart_downloads_activity_recommended">Рэкамендавана для вас</string>
+  <string name="morphe_music_smart_downloads_action_download">Загрузіць</string>
+  <string name="morphe_music_smart_downloads_action_not_interested">Не цікавіць</string>
+  <string name="morphe_music_smart_downloads_action_less_like_this">Паказваць менш такога</string>
+  <string name="morphe_music_smart_downloads_toast_hidden">Рэкамендацыя схавана</string>
+  <string name="morphe_music_smart_downloads_toast_less_like_this">Падобных песень будзе рэкамендавацца менш</string>
+  <!-- Library -->
+  <string name="morphe_music_smart_downloads_library">Загружаныя песні</string>
+  <string name="morphe_music_smart_downloads_library_count">%1$s/%2$s песень</string>
+  <string name="morphe_music_smart_downloads_library_empty">Песні не знойдзены</string>
+  <string name="morphe_music_smart_downloads_sort_title">Назва</string>
+  <string name="morphe_music_smart_downloads_sort_artist">Выканаўца</string>
+  <!-- Storage -->
+  <string name="morphe_music_smart_downloads_storage_limit">З %s, даступных для «Разумных загрузак»</string>
+  <string name="morphe_music_smart_downloads_storage_used">Выкарыстана на гэтай прыладзе</string>
+  <string name="morphe_music_smart_downloads_storage_free">Вольна на гэтай прыладзе</string>
+  <string name="morphe_music_smart_downloads_storage_total">Усяго на гэтай прыладзе</string>
+  <string name="morphe_music_smart_downloads_storage_songs">Песні па памеры</string>
+  <!-- Pinned songs -->
+  <string name="morphe_music_smart_downloads_pinned">Замацаваныя песні</string>
+  <string name="morphe_music_smart_downloads_pinned_summary">Замацаваныя песні ніколі не выдаляюцца</string>
+  <string name="morphe_music_smart_downloads_pinned_empty">Замацаваных песень пакуль няма</string>
+  <string name="morphe_music_smart_downloads_pin_songs">Замацаваць песні</string>
+  <!-- Queue -->
+  <string name="morphe_music_smart_downloads_queue">Чарга</string>
+  <string name="morphe_music_smart_downloads_queue_empty">Чарга пустая</string>
+  <string name="morphe_music_smart_downloads_queue_none_downloading">Ніякая песня не загружаецца</string>
+  <string name="morphe_music_smart_downloads_queue_waiting">Чаканне</string>
+  <string name="morphe_music_smart_downloads_queue_turned_off">«Разумныя загрузкі» выключаны</string>
+  <string name="morphe_music_smart_downloads_queue_wifi">Чаканне Wi-Fi</string>
+  <string name="morphe_music_smart_downloads_queue_battery">Прыпынена, мала зарада батарэі</string>
+  <string name="morphe_music_smart_downloads_queue_storage">Прыпынена, недастаткова вольнага месца</string>
+  <string name="morphe_music_smart_downloads_queue_remove">Выдаліць з чаргі</string>
+  <string name="morphe_music_smart_downloads_toast_dequeued">Выдалена з чаргі</string>
+  <string name="morphe_music_smart_downloads_action_cancel">Скасаваць загрузку</string>
+  <string name="morphe_music_smart_downloads_toast_canceled">Загрузка скасавана</string>
+  <string name="morphe_music_smart_downloads_cancel_unavailable">Загрузку больш нельга скасаваць</string>
+  <string name="morphe_music_smart_downloads_reason_canceled">Скасавана вамі</string>
+  <string name="morphe_music_smart_downloads_not_downloaded">Не загружана</string>
+  <string name="morphe_music_smart_downloads_enough_plays">Прайграна дастаткова для загрузкі</string>
+  <string name="morphe_music_smart_downloads_missing_plays">Патрэбна яшчэ праслухоўванняў: %s</string>
+  <string name="morphe_music_smart_downloads_only_opened">Толькі адкрыта, забудзецца пасля сёння</string>
+  <string name="morphe_music_smart_downloads_clear_opened">Ачысціць непраслуханыя</string>
+  <string name="morphe_music_smart_downloads_toast_opened_cleared">Ачышчана непраслуханых песень: %s</string>
+  <string name="morphe_music_smart_downloads_sync_category_title">Хмарна рэзэрвовая копія &amp; сінхранізацыя</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_title">Сінхранізацыя з уліковым запісам Google</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_summary">Аўтаматычна стварайце рэзэрвовую копію і аднаўляйце песні «Разумных загрузках» разам з іх назвамі, лайкамі і гісторыяй праслухоўвання ў апісанні прыватнага плэйліста вашага ўліковага запісу YouTube</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_title">Аўтаматычнае рэзэрвовае капіяванне</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_daily">Штодзённа</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_weekly">Штотыдню</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_monthly">Штомесяц</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_manual">Толькі ў ручным рэжыме</string>
+  <string name="morphe_music_smart_downloads_sync_now_title">Рэзарвоваць зараз</string>
+  <string name="morphe_music_smart_downloads_sync_now_summary">Захавайце песні разумных загрузак у сваім уліковым запісе</string>
+  <string name="morphe_music_smart_downloads_sync_never">Апошні рэзэрвовы копія: ніколі</string>
+  <string name="morphe_music_smart_downloads_sync_last_format">Апошняя рэзэрвовая копія: %s</string>
+  <string name="morphe_music_smart_downloads_restore_now_title">Аднавіць з уліковага запісу Google</string>
+  <string name="morphe_music_smart_downloads_restore_now_summary">Дадайце песні з рэзэрвовай копіі да песень на гэтай прыладнасці</string>
+  <string name="morphe_music_smart_downloads_sync_backing_up">Рэзарвоўнае капіяванне разумных загрузкі…</string>
+  <string name="morphe_music_smart_downloads_sync_restoring">Праверка вашага ўліковага запісу на наяўнасць рэзарвовай копіі…</string>
+  <string name="morphe_music_smart_downloads_sync_session_not_ready">Увайдзіце ў сістэму і адкрыйце галоўную старонку або спачатку ўключыце песню, а затым паспрабуйце зноў</string>
+  <string name="morphe_music_smart_downloads_sync_backup_success">%s песень з разумных загрузкаў зарэзаўвана ў ваш уліковы запіс</string>
+  <string name="morphe_music_smart_downloads_sync_backup_failed">Рэзарвоўнае капіяванне не атрымалася. Праверце падключэнне і паспрабуйце зноў</string>
+  <string name="morphe_music_smart_downloads_sync_restore_failed">Аднаўленне не атрымалася. Праверце падключэнне і паспрабуйце зноў</string>
+  <string name="morphe_music_smart_downloads_sync_no_songs">У разумных загрузках няма песень для рэзерўнага капіявання</string>
+  <string name="morphe_music_smart_downloads_sync_no_backup_found">У гэтым уліку рэзерўнай копіі не знойдзена</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_title">Рэзерўная копія не знойдзена</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_message">"Рэзервовы плэйліст гэтай прылады не знойдзены ў гэтым акаўнце. Ён быў зменены або выдалены, або ўваходзіць іншы акаўнт.
+
+Выкарыстоўваць гэты акаўнт для рэзервовага капіявання з гэтага часу?"</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">Прывітанне! Я вернуўся з вашымі \"Улюбленымі\"! Відновлена %1$s песень (%2$s у чарзе на загрузку).</string>
+  <string name="morphe_music_smart_downloads_sync_banner_title">Прывітанне! Я вернуўся з вашымі \"Улюбленымі\"!</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">Я таксама сумаваў па вам! Вашы любімыя разумныя загрузкі зноў тут.</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">напрыклад, схаваць кнопку абнаўлення, паказаць тэксты песень, прапусціць спонсараваныя сегменты</string>
   <string name="morphe_settings_assistant_offtopic_note">Я знаходжу толькі налады для налады і мадыфікацыі праграмы YouTube Music. Паспрабуйце штосьці накшталт \"хаваць кнопку абнаўлення\" або \"паказваць тэксты песень\"</string>
@@ -1746,7 +1844,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_ask_music_replace_message">Замяніць %s іншай песняй</string>
   <!-- interaction.spectrogram.spectrogramPatch -->
   <string name="morphe_music_spectrogram_title">Спектраграма</string>
-  <string name="morphe_music_spectrogram_summary">Дадае кнопку ў верхнюю панэль плэера, якая паказвае жывую спектраграму песні</string>
+  <string name="morphe_music_spectrogram_summary">Дадае спектраграму ў меню плэера, якая паказвае спектраграму песні ў рэжыме рэальнага часу</string>
+  <string name="morphe_music_spectrogram_top_bar_button_title">Кнопка спектраграмы ў верхняй панэлі</string>
+  <string name="morphe_music_spectrogram_top_bar_button_summary">Перамяшчае спектраграму з меню плэера ў верхнюю панэль плэера</string>
   <string name="morphe_music_spectrogram_settings">Налады</string>
   <string name="morphe_music_spectrogram_now">зараз</string>
   <string name="morphe_music_spectrogram_waiting">Прайграйце песню, каб убачыць яе тут</string>

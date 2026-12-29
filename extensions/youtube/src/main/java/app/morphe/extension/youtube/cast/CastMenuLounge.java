@@ -372,10 +372,7 @@ public final class CastMenuLounge {
             Logger.printDebug(() -> "App disconnected from " + channelDeviceId);
             channel = null;
             channelDeviceId = "";
-            Context context = Utils.getContext();
-            if (CastAdFreeService.isRunning()) {
-                Utils.runOnMainThread(() -> CastAdFreeService.stop(context));
-            }
+            Utils.runOnMainThread(CastAdFreeService::stop);
         } catch (Exception ex) {
             Logger.printException(() -> "disconnect failure", ex);
         }
@@ -600,27 +597,24 @@ public final class CastMenuLounge {
                     }
                     sendToApp("NOW_PLAYING", nowPlaying(time, STATE_BUFFERING));
                 }
-                case "PLAY" -> CastAdFreeService.command(CastConnection::play);
-                case "PAUSE" -> CastAdFreeService.command(CastConnection::pause);
+                case "PLAY" -> CastPlayback.command(CastConnection::play);
+                case "PAUSE" -> CastPlayback.command(CastConnection::pause);
                 case "SEEK_TO" -> {
                     final double time = parseDouble(params == null ? null : params.get("newTime"));
-                    CastAdFreeService.command(connection -> connection.seek(time));
+                    CastPlayback.command(connection -> connection.seek(time));
                 }
                 case "SET_VOLUME" -> {
                     String volume = params == null ? null : params.get("volume");
                     final double level = parseDouble(volume) / 100;
-                    CastAdFreeService.command(connection -> connection.setVolume(level));
+                    CastPlayback.command(connection -> connection.setVolume(level));
                     sendToApp("ON_VOLUME_CHANGED", new JSONObject()
                             .put("volume", volume == null ? "100" : volume).put("muted", "false"));
                 }
-                case "STOP_VIDEO", "STOP" -> {
-                    Context context = Utils.getContext();
-                    Utils.runOnMainThread(() -> CastAdFreeService.stop(context));
-                }
+                case "STOP_VIDEO", "STOP" -> Utils.runOnMainThread(CastAdFreeService::stop);
                 case "SET_SUBTITLES_TRACK" -> {
                     // Without a track, the app turned captions off.
                     @Nullable String vssId = params == null ? null : params.get("vss_id");
-                    CastAdFreeService.setCaptions(vssId == null ? "" : vssId);
+                    CastPlayback.setCaptions(vssId == null ? "" : vssId);
                     sendToApp("ON_SUBTITLES_TRACK_CHANGED", params == null ? new JSONObject() : new JSONObject(params));
                 }
                 case "GET_NOW_PLAYING" -> sendToApp("NOW_PLAYING", nowPlaying(startSeconds, STATE_BUFFERING));

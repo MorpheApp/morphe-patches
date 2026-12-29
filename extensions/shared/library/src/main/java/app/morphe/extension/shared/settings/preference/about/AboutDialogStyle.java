@@ -197,12 +197,24 @@ final class AboutDialogStyle {
     }
 
     /**
-     * @param closeLabel  Label of the button closing the dialog.
-     * @param footerExtra What stands over that button, or null for the button alone.
+     * @param closeLabel Label of the button closing the dialog.
      * @return The closing of a page, with the footer that stays in place under its content.
      */
-    static String pageEnd(String closeLabel, @Nullable String footerExtra) {
-        return "</div><div class=\"footer\">" + (footerExtra == null ? "" : footerExtra)
+    static String pageEnd(String closeLabel) {
+        return pageEnd("footer", "", closeLabel);
+    }
+
+    /**
+     * @param closeLabel Label of the button closing the dialog.
+     * @param action     Button standing over that one, or null for that one alone.
+     * @return The closing of a page listing people, its buttons floating over the list.
+     */
+    static String peopleEnd(String closeLabel, @Nullable String action) {
+        return pageEnd("footer floating", action == null ? "" : action, closeLabel);
+    }
+
+    private static String pageEnd(String footerClass, String action, String closeLabel) {
+        return "</div><div class=\"" + footerClass + "\">" + action
                 + "<a href=\"" + CLOSE_LINK_PLACEHOLDER_URL + "\" class=\"close\">" + closeLabel + "</a></div></div>"
                 + PAGE_REVEAL_SCRIPT;
     }
@@ -330,8 +342,6 @@ final class AboutDialogStyle {
                 .replace("{bg}", Utils.getColorHexString(ThemeUtils.getAppBackgroundColor()))
                 .replace("{fg}", Utils.getColorHexString(ThemeUtils.getAppForegroundColor()))
                 .replace("{accent}", String.format(Locale.US, "#%06X", accent & 0xFFFFFF))
-                // Whichever of black and white stands out of the accent.
-                .replace("{on-accent}", ColorLuma.of(accent) >= 128 ? "#101010" : "#FFFFFF")
                 .replace("{mega}", Utils.isDarkModeEnabled() ? MEGA_DARK : MEGA_LIGHT);
     }
 

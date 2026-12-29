@@ -84,6 +84,19 @@ Second \"item\" text"</string>
   <string name="morphe_feed_cards_stack_dim_amount_summary">میزان محو شدن کارت‌های دسته در پس‌زمینه. مقدار ۰ آن را غیرفعال می‌کند</string>
   <string name="morphe_feed_cards_stack_blur_amount_title">تاری پشته</string>
   <string name="morphe_feed_cards_stack_blur_amount_summary">میزان تاری کارت‌های موجود در پشته. عدد ۰ آن را غیرفعال می‌کند</string>
+  <!-- layout.postcardstyle.postCardStylePatch -->
+  <string name="morphe_post_card_style_preview">پیش‌نمایش یک پست کارت</string>
+  <string name="morphe_post_card_style_title">استایل پست کارت</string>
+  <string name="morphe_post_card_style_summary">نحوه نمایش پست‌های دارای تصویر، گالری یا ویدیو در فیدها</string>
+  <string name="morphe_post_card_style_entry_reddit">پیش‌فرض رددیت</string>
+  <string name="morphe_post_card_style_entry_fade">محوشدگی نرم</string>
+  <string name="morphe_post_card_style_entry_match">تطبیق رنگ</string>
+  <string name="morphe_post_card_style_entry_full">تصویر کامل</string>
+  <string name="morphe_post_card_buttons_title">دکمه‌های کارت</string>
+  <string name="morphe_post_card_buttons_summary">حالت شیشه‌ای برای دکمه‌هایی که روی تصویر شناور هستند. در اندروید ۱۴ و نسخه‌های جدیدتر، پس‌زمینه آن‌ها مات و رنگی می‌شود</string>
+  <string name="morphe_post_card_buttons_entry_frosted">مات</string>
+  <string name="morphe_post_card_buttons_entry_clear">پاک‌کردن</string>
+  <string name="morphe_post_card_buttons_entry_color">رنگی</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">آواتارهای با کیفیت بالا</string>
   <string name="morphe_high_quality_avatars_summary">آواتارهای کاربران را با رزولوشن کامل نمایش می‌دهد</string>
@@ -97,6 +110,18 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_title">صفحهٔ شروع</string>
   <string name="morphe_change_start_page_entry_default">خانه (پیش‌فرض)</string>
   <string name="morphe_change_start_page_custom_feed">فید سفارشی…</string>
+  <!-- layout.blockedcomments.showBlockedCommentsPatch -->
+  <string name="morphe_show_blocked_comments_title">نمایش دیدگاه‌های کاربرانی که شما را مسدود کرده‌اند</string>
+  <string name="morphe_show_blocked_comments_summary">دیدگاه‌هایی که حذف‌شده به نظر می‌رسند، بدون ورود به حساب کاربری شما در reddit.com جستجو می‌شوند. شما همچنان نمی‌توانید به کاربرانی که شما را مسدود کرده‌اند پاسخ دهید</string>
+  <string name="morphe_show_blocked_comments_on_tap_title">بارگذاری دیدگاه‌های مخفی فقط هنگام ضربه زدن</string>
+  <string name="morphe_show_blocked_comments_on_tap_summary">پست‌ها سریع‌تر باز می‌شوند. در جای هر دیدگاهی که احتمالاً مخفی است، یک دکمه نمایش داده می‌شود</string>
+  <string name="morphe_show_blocked_comments_label">u/%s - شما را مسدود کرده است</string>
+  <string name="morphe_show_blocked_comments_button">نمایش دیدگاه مخفی</string>
+  <string name="morphe_show_blocked_comments_loading">در حال بارگذاری دیدگاه مخفی</string>
+  <string name="morphe_show_blocked_comments_dialog_title">دیدگاه مخفی</string>
+  <string name="morphe_show_blocked_comments_refresh">برای مشاهده پست در جای خود، آن را رفرش کنید</string>
+  <string name="morphe_show_blocked_comments_not_found">بدون ورود شما نیز یافت نشد. کامنت حذف شده است یا قابل تطبیق نبود</string>
+  <string name="morphe_show_blocked_comments_failed">بارگذاری کامنت ممکن نشد. بعداً دوباره تلاش کنید</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">نمایان نگه داشتن نوار هنگام پیمایش</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">هنگام پیمایش، نوار پیمایش پایین را قابل مشاهده نگه می‌دارد</string>
@@ -167,6 +192,9 @@ Second \"item\" text"</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">حفظ موقعیت خوراک</string>
   <string name="morphe_keep_feed_position_summary">خوراک را پس از بستن یک پست، تصویر یا ویدیو در همان موقعیت نگه می‌دارد، به‌جای انتقال پست بازشده به بالا</string>
+  <!-- layout.feedscroll.feedFollowSwipePatch -->
+  <string name="morphe_feed_follows_swipe_title">فید پست‌های swipe شده را دنبال می‌کند</string>
+  <string name="morphe_feed_follows_swipe_summary">پس از swipe کردن بین پست‌ها، فید به جای پستی که ابتدا باز شده بود، روی آخرین پست مشاهده شده قرار می‌گیرد</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">فیلترهای فلیر</string>
   <string name="morphe_flair_filters_ai_hint">مسدود کردن یا بی‌صدا کردن پست‌های با تگ‌های موضوعی خاص در یک subreddit</string>
@@ -435,6 +463,11 @@ Second \"item\" text"</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">جستجوی پروفایل‌های مخفی</string>
   <string name="morphe_search_hidden_profiles_summary">باعث می‌شود جستجوی پروفایل، پست‌های پروفایل‌هایی که پست‌ها یا نظرات خود را مخفی کرده‌اند نیز پیدا کند</string>
+  <!-- layout.profile.hidden.showHiddenProfileActivityPatch -->
+  <string name="morphe_show_hidden_profile_activity_title">نمایش فعالیت‌های مخفی نمایه</string>
+  <string name="morphe_show_hidden_profile_activity_summary">پست‌ها و کامنت‌های نمایه‌هایی که آن‌ها را مخفی کرده‌اند، با استفاده از جستجوی Reddit نمایش می‌دهد. ممکن است برخی از آن‌ها موجود نباشند</string>
+  <string name="morphe_show_hidden_profile_notice_title">نمایش اعلان نمایه مخفی</string>
+  <string name="morphe_show_hidden_profile_notice_summary">اعلان Reddit را بالای پست‌ها و کامنت‌های یک نمایه مخفی نگه می‌دارد</string>
   <!-- layout.relatedposts.hideRelatedPostsSectionPatch -->
   <string name="morphe_hide_related_posts_section_title">پنهان‌کردن بخش «نوشته‌های مرتبط»</string>
   <string name="morphe_hide_related_posts_section_summary">بخش «نوشته‌های مرتبط» را در زیر نظرات یک نوشته پنهان می‌کند</string>
@@ -456,6 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">ذخیره</string>
   <string name="morphe_quick_button_entry_follow">دنبال کردن پست</string>
   <string name="morphe_quick_button_entry_hide">پنهان‌کردن</string>
+  <string name="morphe_quick_buttons_action_failed">امکان اجرای این عملیات وجود نداشت. دکمه اشتراک‌گذاری را امتحان کنید.</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">غیرفعال‌کردن پنجرهٔ بازشوی عکس صفحه</string>
   <string name="morphe_disable_screenshot_popup_summary">پنجرهٔ بازشویی را که هنگام گرفتن عکس صفحه ظاهر می‌شود غیرفعال می‌کند</string>
@@ -807,10 +841,19 @@ Second \"item\" text"</string>
   <string name="morphe_redgifs_hd_summary">ویدیوی HD Redgifs را پخش می‌کند. ویدیوهای HD بزرگ‌تر هستند و ممکن است برای بارگذاری مکث کنند</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_screen_sidebar_title">نوار کناری</string>
+  <string name="morphe_navigation_sidebar_screen_summary">تنظیمات Morphe، فیدهای سفارشی و قفسه‌های پنهان</string>
   <string name="morphe_screen_filters_title">فیلترها</string>
   <string name="morphe_about_summary">نسخهٔ پچ و پیوندهای رسمی</string>
   <string name="morphe_ads_and_filters_screen_title">تبلیغات و فیلترها</string>
-  <string name="morphe_ads_screen_summary">تبلیغات، فیلترهای محتوا، پست‌های مشاهده‌شده و فیلترهای کلمات کلیدی</string>
+  <string name="morphe_ads_screen_summary">تبلیغات، فیلترهای محتوا، پست‌های دیده‌شده و محتوای بزرگسالان</string>
+  <string name="morphe_ads_section_mature_title">محتوای بزرگسالان</string>
+  <string name="morphe_appearance_screen_title">ظاهر</string>
+  <string name="morphe_appearance_section_fonts_title">قلم‌ها و متن</string>
+  <string name="morphe_appearance_section_icons_title">آیکون‌ها و آواتارها</string>
+  <string name="morphe_appearance_section_post_cards_title">فید و کارت‌های پست</string>
+  <string name="morphe_appearance_post_cards_screen_summary">سبک کارت، کارت‌های گرد، اندازه رسانه و شبکه تبلت</string>
+  <string name="morphe_appearance_section_theme_title">پوسته</string>
+  <string name="morphe_appearance_theme_screen_summary">پوسته‌ها، پیش‌نمایش و رنگ‌ها</string>
   <string name="morphe_app_downgrade_dialog_message">"این نصب Reddit از نسخه &lt;b&gt;%1$s&lt;/b&gt; به &lt;b&gt;%2$s&lt;/b&gt; کاهش یافته است
 &lt;br/&gt;&lt;br/&gt;
 داده‌های برنامه از یک نسخه جدیدتر با نسخه‌های قدیمی‌تر سازگار نیست و ممکن است برنامه به درستی کار نکند.
@@ -824,24 +867,21 @@ Second \"item\" text"</string>
   <string name="morphe_comments_section_display_title">نمایش</string>
   <string name="morphe_comments_section_replying_title">پاسخ دادن</string>
   <string name="morphe_feed_screen_title">خوراک</string>
-  <string name="morphe_feed_screen_summary">تب‌های صفحه اصلی، به‌روزرسانی، چیدمان، کارت‌های پست، قفسه‌ها و جستجو</string>
-  <string name="morphe_feed_section_layout_title">طرح‌بندی</string>
-  <string name="morphe_feed_section_post_card_title">کارت پست</string>
+  <string name="morphe_feed_screen_summary">زبانه‌های خانه، تازه‌سازی، پیمایش، قفسه‌ها و جستجو</string>
   <string name="morphe_feed_section_refresh_title">تازه‌سازی و پیمایش</string>
   <string name="morphe_feed_section_search_title">جست‌وجو</string>
   <string name="morphe_feed_section_shelves_title">قفسه‌ها و هایلایت‌ها</string>
   <string name="morphe_feed_section_tabs_title">تب‌های خانه</string>
-  <string name="morphe_general_screen_summary">تم، فونت‌ها، آیکون برنامه، صفحه و پاپ‌آپ‌ها</string>
-  <string name="morphe_general_title">عمومی</string>
+  <string name="morphe_general_screen_summary">پوسته، کارت‌های پست، قلم‌ها، آیکون برنامه، صفحه و پنجره‌های بازشو</string>
   <string name="morphe_general_section_screen_title">صفحه</string>
   <string name="morphe_general_section_popups_banners_title">پاپ‌آپ‌ها و بنرها</string>
-  <string name="morphe_general_section_theme_fonts_title">تم و فونت‌ها</string>
   <string name="morphe_google_signin_not_available_toast">ورود با Google در دسترس نیست. برای ورود از ایمیل استفاده کنید</string>
   <string name="morphe_layout_media_viewer_title">نمایشگر رسانه</string>
   <string name="morphe_media_screen_title">رسانه</string>
   <string name="morphe_media_screen_summary">نمایشگر رسانه، ویدیو و دانلودها</string>
   <string name="morphe_media_section_downloads_title">دانلودها</string>
   <string name="morphe_media_section_video_title">ویدئو</string>
+  <string name="morphe_media_video_screen_summary">سرعت، کیفیت، تصویر در تصویر و زیرنویس‌ها</string>
   <string name="morphe_misc_screen_summary">تنظیمات، اینباکس، چت، لینک‌ها، اشتراک‌گذاری، حریم خصوصی و عیب‌یابی</string>
   <string name="morphe_misc_section_inbox_chat_title">صندوق ورودی و گفتگو</string>
   <string name="morphe_misc_section_links_title">لینک‌ها</string>
@@ -854,10 +894,13 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_style_screen_title">سبک نوار</string>
   <string name="morphe_navigation_section_top_bar_title">نوار بالا</string>
   <string name="morphe_posts_screen_title">پست‌ها</string>
-  <string name="morphe_posts_screen_summary">دکمه‌ها، ژست‌ها، کنترل‌ها و مطالعه</string>
+  <string name="morphe_posts_screen_summary">دکمه‌ها، جزئیات پست، حرکات و مطالعه</string>
   <string name="morphe_posts_section_buttons_title">دکمه‌ها</string>
+  <string name="morphe_posts_buttons_screen_summary">پنهان، جایگزین و جابه‌جایی دکمه‌های پست‌ها</string>
+  <string name="morphe_posts_section_details_title">جزئیات پست</string>
+  <string name="morphe_posts_details_screen_summary">نام‌های کاربری، آواتارها، برچسب‌ها، تعداد بازدید و متن پست</string>
   <string name="morphe_posts_section_gestures_title">ژست‌ها و کنترل‌ها</string>
-  <string name="morphe_posts_section_reading_title">خواندن</string>
+  <string name="morphe_posts_section_reading_title">باز کردن و مطالعه</string>
   <string name="reddit_privacy_policy">سیاست حفظ حریم خصوصی Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
   <string name="morphe_share_post_content_title">اشتراک‌گذاری محتوای پست</string>

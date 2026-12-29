@@ -146,7 +146,7 @@ public final class NetEaseProvider extends SongSearchProvider {
     }
 
     @Override
-    protected List<Song> searchSongs(String keyword) {
+    protected List<Song> searchSongs(String keyword) throws IOException, JSONException {
         List<JSONObject> candidates = searchCandidates(keyword);
         List<Song> songs = new ArrayList<>(candidates.size());
         for (JSONObject song : candidates) {
@@ -156,7 +156,7 @@ public final class NetEaseProvider extends SongSearchProvider {
         return songs;
     }
 
-    private static List<JSONObject> searchCandidates(String keyword) {
+    private static List<JSONObject> searchCandidates(String keyword) throws IOException, JSONException {
         // NetEase refuses the EAPI search without a login.
         if (ensureInit()) {
             try {
@@ -165,12 +165,7 @@ public final class NetEaseProvider extends SongSearchProvider {
                 Logger.printDebug(() -> "Could not search NetEase by EAPI", ex);
             }
         }
-        try {
-            return searchByCloudSearch(keyword);
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "Could not search NetEase by CloudSearch", ex);
-            return List.of();
-        }
+        return searchByCloudSearch(keyword);
     }
 
     private static List<JSONObject> searchByEapi(String keyword) throws IOException, JSONException {
@@ -308,7 +303,12 @@ public final class NetEaseProvider extends SongSearchProvider {
     private static JSONObject eapiRequest(String path, JSONObject params) throws IOException, JSONException {
         ensureInit();
 
-        String decrypted = postEapi(path, params);
+        HttpURLConnection connection = postEapi(path, params);
+        if (LyricsRequests.hasFailed("NetEase", connection)) {
+            return new JSONObject();
+        }
+
+        String decrypted = readEapi(connection);
         if (decrypted.isEmpty()) {
             return new JSONObject();
         }
@@ -323,14 +323,17 @@ public final class NetEaseProvider extends SongSearchProvider {
     }
 
     private static JSONObject registerAnonimous(JSONObject params) throws IOException, JSONException {
-        String decrypted = postEapi(REGISTER_PATH, params);
+        HttpURLConnection connection = postEapi(REGISTER_PATH, params);
+        if (connection.getResponseCode() != Requester.HTTP_STATUS_CODE_SUCCESS) {
+            // Counts as a refused login, which is not repeated right away.
+            LyricsRequests.logFailure("NetEase", connection);
+            return new JSONObject();
+        }
+        String decrypted = readEapi(connection);
         return decrypted.isEmpty() ? new JSONObject() : new JSONObject(decrypted);
     }
 
-    /**
-     * @return The decrypted response, or an empty text if the request failed.
-     */
-    private static String postEapi(String path, JSONObject params) throws IOException, JSONException {
+    private static HttpURLConnection postEapi(String path, JSONObject params) throws IOException, JSONException {
         String body = "params=" + buildEapiParams(path, params);
         Map<String, String> headers = new HashMap<>();
         headers.put("Referer", "https://music.163.com/");
@@ -341,11 +344,13 @@ public final class NetEaseProvider extends SongSearchProvider {
         if (!cookie.isEmpty()) {
             headers.put("Cookie", cookie);
         }
-        HttpURLConnection connection = LyricsRequests.postForm(EAPI_HOST + path, body, headers);
-        if (LyricsRequests.hasFailed("NetEase", connection)) {
-            return "";
-        }
+        return LyricsRequests.postForm(EAPI_HOST + path, body, headers);
+    }
 
+    /**
+     * @return The decrypted response.
+     */
+    private static String readEapi(HttpURLConnection connection) throws IOException {
         captureCookies(connection);
 
         return decryptEapiResponse(connection);

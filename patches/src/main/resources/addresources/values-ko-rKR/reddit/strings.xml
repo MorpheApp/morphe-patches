@@ -84,6 +84,19 @@ Second \"item\" text"</string>
   <string name="morphe_feed_cards_stack_dim_amount_summary">스택의 카드가 배경으로 얼마나 사라지는지 설정합니다. 0으로 설정하면 비활성화됩니다</string>
   <string name="morphe_feed_cards_stack_blur_amount_title">스택 블러</string>
   <string name="morphe_feed_cards_stack_blur_amount_summary">스택 내 카드의 블러 처리 정도를 설정합니다. 0으로 설정하면 기능이 꺼집니다</string>
+  <!-- layout.postcardstyle.postCardStylePatch -->
+  <string name="morphe_post_card_style_preview">포스트 카드 미리보기</string>
+  <string name="morphe_post_card_style_title">포스트 카드 스타일</string>
+  <string name="morphe_post_card_style_summary">피드에서 사진, 갤러리 또는 동영상이 포함된 포스트가 표시되는 방식</string>
+  <string name="morphe_post_card_style_entry_reddit">Reddit 기본값</string>
+  <string name="morphe_post_card_style_entry_fade">부드러운 페이드</string>
+  <string name="morphe_post_card_style_entry_match">색상 맞춤</string>
+  <string name="morphe_post_card_style_entry_full">전체 사진</string>
+  <string name="morphe_post_card_buttons_title">카드 버튼</string>
+  <string name="morphe_post_card_buttons_summary">사진 위에 떠 있는 버튼용 유리 효과입니다. Android 14 이상에서는 뒤 배경이 프로스티드 및 색상 블러 처리됩니다</string>
+  <string name="morphe_post_card_buttons_entry_frosted">프로스티드</string>
+  <string name="morphe_post_card_buttons_entry_clear">지우기</string>
+  <string name="morphe_post_card_buttons_entry_color">컬러</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">고화질 아바타</string>
   <string name="morphe_high_quality_avatars_summary">사용자 아바타를 전체 해상도로 표시합니다</string>
@@ -97,6 +110,18 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_title">시작 페이지</string>
   <string name="morphe_change_start_page_entry_default">홈 (기본값)</string>
   <string name="morphe_change_start_page_custom_feed">사용자 정의 피드…</string>
+  <!-- layout.blockedcomments.showBlockedCommentsPatch -->
+  <string name="morphe_show_blocked_comments_title">나를 차단한 사용자의 댓글 표시</string>
+  <string name="morphe_show_blocked_comments_summary">삭제된 것처럼 보이는 댓글은 로그인하지 않은 상태로 reddit.com에서 조회됩니다. 나를 차단한 사용자에게는 여전히 답글을 달 수 없습니다</string>
+  <string name="morphe_show_blocked_comments_on_tap_title">탭했을 때만 숨겨진 댓글 로드</string>
+  <string name="morphe_show_blocked_comments_on_tap_summary">게시물이 더 빠르게 열립니다. 숨겨진 댓글일 수 있는 각 댓글 위치에 버튼이 표시됩니다</string>
+  <string name="morphe_show_blocked_comments_label">u/%s - 나를 차단함</string>
+  <string name="morphe_show_blocked_comments_button">숨겨진 댓글 표시하기</string>
+  <string name="morphe_show_blocked_comments_loading">숨겨진 댓글 로드 중</string>
+  <string name="morphe_show_blocked_comments_dialog_title">숨겨진 댓글</string>
+  <string name="morphe_show_blocked_comments_refresh">게시물을 새로고침하여 해당 위치에서 확인하세요</string>
+  <string name="morphe_show_blocked_comments_not_found">로그인하지 않은 상태에서도 찾을 수 없습니다. 댓글이 삭제되었거나 일치하는 항목이 없습니다</string>
+  <string name="morphe_show_blocked_comments_failed">댓글을 불러올 수 없습니다. 나중에 다시 시도하세요</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">스크롤 중에도 바를 계속 표시</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">스크롤하는 동안 하단 탐색바를 계속 표시합니다</string>
@@ -167,6 +192,9 @@ Second \"item\" text"</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">피드 위치 유지하기</string>
   <string name="morphe_keep_feed_position_summary">게시물, 이미지 또는 동영상을 열었다가 닫아도 피드가 원래 위치에 그대로 유지됩니다. 열린 게시물이 피드 맨 위로 이동하지 않습니다</string>
+  <!-- layout.feedscroll.feedFollowSwipePatch -->
+  <string name="morphe_feed_follows_swipe_title">피드가 스와이프한 게시물을 따라감</string>
+  <string name="morphe_feed_follows_swipe_summary">게시물 간에 스와이프한 후, 피드가 처음 열었던 게시물이 아닌 마지막으로 본 게시물에 위치함</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">플레어 필터</string>
   <string name="morphe_flair_filters_ai_hint">서브레딧에서 특정 주제 태그가 포함된 게시물을 차단하거나 숨기기</string>
@@ -435,6 +463,11 @@ Second \"item\" text"</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">숨겨진 프로필 검색</string>
   <string name="morphe_search_hidden_profiles_summary">게시물이나 댓글을 숨긴 프로필의 게시물도 프로필 검색에서 찾을 수 있게 합니다</string>
+  <!-- layout.profile.hidden.showHiddenProfileActivityPatch -->
+  <string name="morphe_show_hidden_profile_activity_title">숨겨진 프로필 활동 표시</string>
+  <string name="morphe_show_hidden_profile_activity_summary">Reddit 검색을 사용하여 활동을 숨긴 프로필의 게시물과 댓글을 표시합니다. 일부 항목이 누락될 수 있습니다</string>
+  <string name="morphe_show_hidden_profile_notice_title">숨겨진 프로필 알림 표시</string>
+  <string name="morphe_show_hidden_profile_notice_summary">숨겨진 프로필의 게시물과 댓글 위에 Reddit의 알림을 유지합니다</string>
   <!-- layout.relatedposts.hideRelatedPostsSectionPatch -->
   <string name="morphe_hide_related_posts_section_title">\'관련 게시물\' 섹션 숨기기</string>
   <string name="morphe_hide_related_posts_section_summary">게시물 댓글 아래의 \'관련 게시물\' 섹션을 숨깁니다</string>
@@ -456,6 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">저장하기</string>
   <string name="morphe_quick_button_entry_follow">게시물 팔로우</string>
   <string name="morphe_quick_button_entry_hide">숨기기</string>
+  <string name="morphe_quick_buttons_action_failed">이 작업을 실행할 수 없습니다. 공유 버튼을 이용해 보세요.</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">스크린샷 팝업 비활성화하기</string>
   <string name="morphe_disable_screenshot_popup_summary">스크린샷 촬영 시 나타나는 팝업을 비활성화합니다</string>
@@ -807,10 +841,19 @@ Second \"item\" text"</string>
   <string name="morphe_redgifs_hd_summary">HD Redgifs 동영상을 재생합니다. HD 동영상은 크기가 더 크며 로딩하는 동안 일시 정지될 수 있습니다</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_screen_sidebar_title">사이드바</string>
+  <string name="morphe_navigation_sidebar_screen_summary">Morphe 설정, 사용자 지정 피드 및 숨겨진 선반</string>
   <string name="morphe_screen_filters_title">필터</string>
   <string name="morphe_about_summary">패치 버전 및 공식 링크</string>
   <string name="morphe_ads_and_filters_screen_title">광고 및 필터</string>
-  <string name="morphe_ads_screen_summary">광고, 콘텐츠 필터, 본 게시물 및 키워드 필터</string>
+  <string name="morphe_ads_screen_summary">광고, 콘텐츠 필터, 조회한 게시물 및 성인 콘텐츠</string>
+  <string name="morphe_ads_section_mature_title">성인 콘텐츠</string>
+  <string name="morphe_appearance_screen_title">디자인</string>
+  <string name="morphe_appearance_section_fonts_title">글꼴 및 텍스트</string>
+  <string name="morphe_appearance_section_icons_title">아이콘 및 아바타</string>
+  <string name="morphe_appearance_section_post_cards_title">피드 및 게시물 카드</string>
+  <string name="morphe_appearance_post_cards_screen_summary">카드 스타일, 둥근 카드, 미디어 크기 및 태블릿 그리드</string>
+  <string name="morphe_appearance_section_theme_title">테마</string>
+  <string name="morphe_appearance_theme_screen_summary">테마, 미리보기 및 색상</string>
   <string name="morphe_app_downgrade_dialog_message">"이 Reddit 앱은 &lt;b&gt;%1$s&lt;/b&gt;에서 &lt;b&gt;%2$s&lt;/b&gt; 버전으로 다운그레이드되었습니다&lt;br/&gt;&lt;br/&gt;최신 버전의 앱 데이터는 이전 버전과 호환되지 않으며, 앱이 정상적으로 작동하지 않을 수 있습니다&lt;br/&gt;&lt;br/&gt;이전 버전을 사용하려면 Reddit 앱을 &lt;b&gt;제거&lt;/b&gt;한 후 이전 버전을 다시 설치해야 합니다"</string>
   <string name="morphe_app_downgrade_dialog_open_app_info">앱 정보 열기</string>
   <string name="morphe_app_downgrade_dialog_title">다운그레이드는 지원되지 않음</string>
@@ -820,24 +863,21 @@ Second \"item\" text"</string>
   <string name="morphe_comments_section_display_title">디스플레이</string>
   <string name="morphe_comments_section_replying_title">답글</string>
   <string name="morphe_feed_screen_title">피드</string>
-  <string name="morphe_feed_screen_summary">홈 탭, 새로고침, 레이아웃, 게시물 카드, 선반 및 검색</string>
-  <string name="morphe_feed_section_layout_title">레이아웃</string>
-  <string name="morphe_feed_section_post_card_title">게시물 카드</string>
+  <string name="morphe_feed_screen_summary">홈 탭, 새로고침, 스크롤, 선반 및 검색</string>
   <string name="morphe_feed_section_refresh_title">새로고침 및 스크롤</string>
   <string name="morphe_feed_section_search_title">검색</string>
   <string name="morphe_feed_section_shelves_title">셸프 및 하이라이트</string>
   <string name="morphe_feed_section_tabs_title">홈 탭</string>
-  <string name="morphe_general_screen_summary">테마, 글꼴, 앱 아이콘, 화면 및 팝업</string>
-  <string name="morphe_general_title">일반</string>
+  <string name="morphe_general_screen_summary">테마, 게시물 카드, 글꼴, 앱 아이콘, 화면 및 팝업</string>
   <string name="morphe_general_section_screen_title">화면</string>
   <string name="morphe_general_section_popups_banners_title">팝업 및 배너</string>
-  <string name="morphe_general_section_theme_fonts_title">테마 및 글꼴</string>
   <string name="morphe_google_signin_not_available_toast">Google 로그인을 사용할 수 없습니다. 이메일로 로그인하세요</string>
   <string name="morphe_layout_media_viewer_title">미디어 뷰어</string>
   <string name="morphe_media_screen_title">미디어</string>
   <string name="morphe_media_screen_summary">미디어 뷰어, 비디오 및 다운로드</string>
   <string name="morphe_media_section_downloads_title">다운로드</string>
   <string name="morphe_media_section_video_title">동영상</string>
+  <string name="morphe_media_video_screen_summary">재생 속도, 화질, PIP(화면 속 화면) 및 자막</string>
   <string name="morphe_misc_screen_summary">설정, 받은 편지함, 채팅, 링크, 공유, 개인정보 보호 및 디버깅</string>
   <string name="morphe_misc_section_inbox_chat_title">받은 편지함 및 채팅</string>
   <string name="morphe_misc_section_links_title">링크</string>
@@ -850,10 +890,13 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_style_screen_title">바 스타일</string>
   <string name="morphe_navigation_section_top_bar_title">상단 바</string>
   <string name="morphe_posts_screen_title">게시물</string>
-  <string name="morphe_posts_screen_summary">버튼, 제스처, 컨트롤 및 읽기</string>
+  <string name="morphe_posts_screen_summary">버튼, 게시물 세부정보, 제스처 및 읽기</string>
   <string name="morphe_posts_section_buttons_title">버튼</string>
+  <string name="morphe_posts_buttons_screen_summary">게시물 버튼 숨기기, 교체 및 이동</string>
+  <string name="morphe_posts_section_details_title">게시물 세부정보</string>
+  <string name="morphe_posts_details_screen_summary">사용자 이름, 아바타, 플레어, 조회수 및 게시물 텍스트</string>
   <string name="morphe_posts_section_gestures_title">제스처 및 컨트롤</string>
-  <string name="morphe_posts_section_reading_title">읽기</string>
+  <string name="morphe_posts_section_reading_title">열기 및 읽기</string>
   <string name="reddit_privacy_policy">Reddit 개인정보 처리방침</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
   <string name="morphe_share_post_content_title">게시물 콘텐츠 공유</string>

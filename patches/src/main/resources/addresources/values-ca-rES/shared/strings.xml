@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Moure amunt</string>
   <string name="morphe_settings_move_down">Moure avall</string>
   <string name="morphe_settings_color_invalid">Color invàlid</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">No és un número: %s</string>
   <string name="morphe_settings_restart_title">Cal reiniciar</string>
   <string name="morphe_settings_restart_dialog_message">Reinicia l\'aplicació perquè aquest canvi tingui efecte</string>
   <string name="morphe_settings_restart">Reiniciar</string>
@@ -251,11 +253,11 @@ No desinstal·leu el MicroG antic primer, perquè així els vostres comptes es p
 
 Si us plau, actualitza MicroG a l'última versió v%2$s"</string>
   <string name="microg_dialog_ignore_text">Ignorar</string>
-  <string name="microg_dialog_conflict_message">"El MicroG instal·lat no és recomanat per Morphe:
+  <string name="microg_dialog_conflict_message">"El MicroG instal·lat no està recomanat per Morphe:
 
 %s
 
-Toca per desinstal·lar-lo, després torna a obrir aquesta aplicació i instal·la MicroG RE"</string>
+Toca per desinstal·lar-lo, després torna a obrir aquesta aplicació i instal·la Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">Desinstal·lar</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG no té permís per executar-se en segon pla.

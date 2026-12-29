@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Mugitu gora</string>
   <string name="morphe_settings_move_down">Mugitu behera</string>
   <string name="morphe_settings_color_invalid">Kolore baliogabea</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">Ez da zenbaki bat: %s</string>
   <string name="morphe_settings_restart_title">Berrabiarazia beharrezkoa da</string>
   <string name="morphe_settings_restart_dialog_message">Aldaketa hau indarrean jartzeko, berrabiarazi aplikazioa</string>
   <string name="morphe_settings_restart">Berrabiarazi</string>
@@ -255,7 +257,7 @@ Mesedez, eguneratu MicroG azken bertsiora: v%2$s"</string>
 
 %s
 
-Sakatu desinstalatzeko, eta ondoren berrireki aplikazio hau eta instalatu MicroG RE"</string>
+Sakatu desinstalatzeko, eta ondoren berrireki aplikazio hau eta instalatu Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">Desinstalatu</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG-k ez du atzealdeanra egiteko baimenik.

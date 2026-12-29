@@ -240,6 +240,23 @@ internal val fixMediaSessionStopPatch = patch {
             "invoke-static { p0 }, $EXTENSION_CLASS->onMainActivityPaused(Landroid/app/Activity;)V"
         )
 
+        MainActivityOnResumeFingerprint.method.addInstruction(
+            0,
+            "invoke-static { }, $EXTENSION_CLASS->onMainActivityResumed()V"
+        )
+
+        BackgroundPlaybackPrepareFingerprint.method.addInstructions(
+            0,
+            """
+                invoke-static { }, $EXTENSION_CLASS->isBackgroundPlaybackPrepareAllowed()Z
+                move-result v0
+                if-nez v0, :prepare
+                return-void
+                :prepare
+                nop
+            """
+        )
+
         MainActivityOnStopFingerprint.method.apply {
             findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
                 addInstructionsAtControlFlowLabel(

@@ -11,11 +11,12 @@ import android.content.Context;
 import android.util.AttributeSet;
 
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.shared.settings.preference.JsonDictPreference;
 
 @SuppressWarnings("unused")
-public class LyricsCoverStyleParamsPreference extends LyricsTextPreference {
+public class LyricsCoverStyleParamsPreference extends JsonDictPreference {
 
     public LyricsCoverStyleParamsPreference(Context context, AttributeSet attrs) {
-        super(context, attrs, Settings.LYRICS_COVER_STYLE_PARAMS, 10, 24);
+        super(context, attrs, Settings.LYRICS_COVER_STYLE_PARAMS);
     }
 }

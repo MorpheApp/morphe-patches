@@ -31,6 +31,7 @@ import app.morphe.patches.shared.misc.settings.preference.TextPreference
 import app.morphe.patches.youtube.ad.injectHideViewCall
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private const val COMMENTS_FILTER =
     "Lapp/morphe/extension/music/patches/components/CommentsFilter;"
@@ -132,6 +133,7 @@ val hideLayoutComponentsPatch = patch(
                     SwitchPreference("morphe_music_hide_lyrics_translate_button", titleKey = "morphe_hide_translate_button_title")
                 )
             ),
+            SwitchPreference("morphe_music_hide_player_arrows", summary = true)
         )
 
         PreferenceScreen.PLAYER_BUTTONS.addPreferences(
@@ -178,6 +180,40 @@ val hideLayoutComponentsPatch = patch(
         // region hide comments info button
         hookCommentsInfoButton("$COMMENTS_FILTER->hideCommentsInfoButton(Landroid/view/View;)V")
         //endregion
+
+        // region hide player arrows
+        WatchWhileLayoutBindViewsFingerprint.let {
+            val saveButton = it.instructionMatches.last()
+            val layoutRegister = saveButton.getInstruction<TwoRegisterInstruction>().registerB
+
+            it.method.addInstruction(
+                saveButton.index + 1,
+                "invoke-static { v$layoutRegister }, $LAYOUT_COMPONENTS_FILTER->hideCollapseArrow(Landroid/view/View;)V"
+            )
+        }
+
+        OverlayCollapseButtonFingerprint.let {
+            val moveResult = it.instructionMatches.last()
+            val register = moveResult.getInstruction<OneRegisterInstruction>().registerA
+
+            it.method.addInstruction(
+                moveResult.index + 1,
+                "invoke-static { v$register }, $LAYOUT_COMPONENTS_FILTER->hideCollapseArrow(Landroid/view/View;)V"
+            )
+        }
+
+        PlayerTitleArrowFingerprint.method.addInstructions(
+            0,
+            """
+                invoke-static { }, $LAYOUT_COMPONENTS_FILTER->hideTitleArrow()Z
+                move-result t0
+                if-eqz t0, :show_title_arrow
+                return-void
+                :show_title_arrow
+                nop
+            """
+        )
+        // endregion
 
         // region hide repeat button
         val repeatFingerprints = listOf(

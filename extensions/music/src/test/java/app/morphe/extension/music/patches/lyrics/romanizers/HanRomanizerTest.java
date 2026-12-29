@@ -8,6 +8,7 @@
 package app.morphe.extension.music.patches.lyrics.romanizers;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNull;
 
 import org.junit.Test;
 
@@ -130,5 +131,74 @@ public class HanRomanizerTest {
         // "你" is a word, "好" falls back to per-character.
         HanRomanizer.Readings r = readings(words("你", "ni"), chars('好', "hao"));
         assertEquals("ni hao", HanRomanizer.romanize("你好", r));
+    }
+
+    // -- lines that can be split in more than one way --
+
+    @Test
+    public void romanizeCoversMostCharactersWithWords() {
+        // The longest word first would leave the last character on its own.
+        HanRomanizer.Readings r = readings(
+                words("你好世", "longest", "你好", "ni hao", "世界", "shi jie"),
+                chars('界', "jie"));
+        assertEquals("ni hao shi jie", HanRomanizer.romanize("你好世界", r));
+    }
+
+    @Test
+    public void romanizePrefersAWordOverCommonCharacters() {
+        HanRomanizer.Readings r = weighted(Map.of("銀行", 1f, "銀", 5000f, "行", 5000f),
+                words("銀行", "ngan4 hong4", "銀", "ngan4", "行", "haang4"));
+        assertEquals("ngan4 hong4", HanRomanizer.romanize("銀行", r));
+    }
+
+    @Test
+    public void romanizePrefersCommonWordsBetweenSplitsOfTheSameLength() {
+        Map<String, String> words = words("研究生", "yan jiu sheng", "命", "ming",
+                "研究", "yan jiu", "生命", "sheng MING");
+        assertEquals("yan jiu sheng MING", HanRomanizer.romanize("研究生命",
+                weighted(Map.of("研究生", 2f, "命", 3f, "研究", 50f, "生命", 40f), words)));
+        // The longest word is first when nothing else decides.
+        assertEquals("yan jiu sheng ming", HanRomanizer.romanize("研究生命", readings(words, chars())));
+    }
+
+    @Test
+    public void romanizeReadsWordsAfterCharactersWithoutReading() {
+        HanRomanizer.Readings r = readings(words("世界", "shi jie"), chars());
+        assertEquals("嘿，你 shi jie", HanRomanizer.romanize("嘿，你世界", r));
+    }
+
+    @Test
+    public void romanizeKeepsEnglish() {
+        // Cantonese word lists have readings for letters and English words.
+        HanRomanizer.Readings r = readings(
+                words("我", "ngo5", "do", "du1", "e", "e1", "T恤", "ti1 seot1"), chars());
+        assertEquals("ngo5 do love ti1 seot1", HanRomanizer.romanize("我do love T恤", r));
+    }
+
+    @Test
+    public void romanizeWordNeedsAReadingForAllOfIt() {
+        HanRomanizer.Readings r = readings(words("銀行", "ngan4 hong4", "家", "gaa1"), chars());
+        assertEquals("ngan4 hong4 gaa1", HanRomanizer.romanizeWord("銀行家", r));
+        assertNull(HanRomanizer.romanizeWord("銀行員", r));
+    }
+
+    private static HanRomanizer.Readings weighted(Map<String, Float> weights,
+                                                  Map<String, String> words) {
+        return new HanRomanizer.Readings() {
+            @Override
+            public String word(String word) {
+                return words.get(word);
+            }
+
+            @Override
+            public float weight(String word) {
+                return weights.get(word);
+            }
+
+            @Override
+            public String character(char c) {
+                return null;
+            }
+        };
     }
 }

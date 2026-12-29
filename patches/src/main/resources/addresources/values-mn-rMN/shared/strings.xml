@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Дээшлүүлэх</string>
   <string name="morphe_settings_move_down">Доошлуулах</string>
   <string name="morphe_settings_color_invalid">Буруу өнгө</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">Тоо биш байна: %s</string>
   <string name="morphe_settings_restart_title">Дахин ачаалах шаардлагатай</string>
   <string name="morphe_settings_restart_dialog_message">Энэхүү өөрчлөлтийг хэрэгжүүлэхийн тулд аппликейшныг дахин ачааллана уу</string>
   <string name="morphe_settings_restart">Дахин ачаалах</string>
@@ -251,11 +253,11 @@ Second \"item\" text"</string>
 
 MicroG-г хамгийн сүүлийн v%2$s хувилбар руу шинэчлэнэ үү"</string>
   <string name="microg_dialog_ignore_text">Үл тоомсорлох</string>
-  <string name="microg_dialog_conflict_message">"Суусан MicroG нь Morphe-ийн зөвлөсөн хувилбар биш байна:
+  <string name="microg_dialog_conflict_message">"Суурилуулсан MicroG-г Morphe зөвлөдөггүй:
 
 %s
 
-Үүнийг устгахын тулд дарна уу, дараа нь энэ аппликейшнийг дахин нээж MicroG RE-г суулгана уу"</string>
+Үүнийг устгахын тулд тов시лно уу, дараа нь энэ аппликейшнийг дахин нээж Morphe MicroG-г суурилуулна уу"</string>
   <string name="microg_dialog_uninstall_text">Устгах</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG-д арын горимд ажиллах зөвшөөрөл байхгүй байна.

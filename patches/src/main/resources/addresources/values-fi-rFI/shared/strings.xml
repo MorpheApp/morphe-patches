@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Siirrä ylöspäin</string>
   <string name="morphe_settings_move_down">Siirrä alaspäin</string>
   <string name="morphe_settings_color_invalid">Virheellinen väri</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">Ei numero: %s</string>
   <string name="morphe_settings_restart_title">Uudelleenkäynnistys vaaditaan</string>
   <string name="morphe_settings_restart_dialog_message">Käynnistä sovellus uudelleen, jotta muutos tulee voimaan</string>
   <string name="morphe_settings_restart">Käynnistä uudelleen</string>
@@ -251,11 +253,11 @@ Vanhaa MicroG:tä ei voi päivittää uuteen. Napauta avataksesi verkkosivuston,
 
 Päivitä MicroG uusimpaan versioon v%2$s"</string>
   <string name="microg_dialog_ignore_text">Ohita</string>
-  <string name="microg_dialog_conflict_message">"Asennettua MicroG-versiota ei suositella Morphen toimesta:
+  <string name="microg_dialog_conflict_message">"Asennettua MicroG-versiota ei Morphe suosittele:
 
 %s
 
-Napauta poistaaksesi sen, avaa sitten tämä sovellus uudelleen ja asenna MicroG RE"</string>
+Napauta poistaaksesi sen, avaa sitten tämä sovellus uudelleen ja asenna Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">Poista</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG:llä ei ole lupaa toimia taustalla.

@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Sogeza juu</string>
   <string name="morphe_settings_move_down">Sogeza chini</string>
   <string name="morphe_settings_color_invalid">Rangi batili</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">Sio namba: %s</string>
   <string name="morphe_settings_restart_title">Kuanzisha upya kunahitajika</string>
   <string name="morphe_settings_restart_dialog_message">Anzisha upya programu ili mabadiliko haya yaweze kufanya kazi</string>
   <string name="morphe_settings_restart">Anzisha upya</string>
@@ -255,7 +257,7 @@ Tafadhali sasisha MicroG hadi toleo jipya zaidi v%2$s"</string>
 
 %s
 
-Gusa ili kuiondoa, kisha fungua tena programu hii na usakinishe MicroG RE"</string>
+Gusa ili kuiondoa, kisha fungua tena programu hii na usakinishe Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">Ondoa programu</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG haina ruhusa ya kufanya kazi nyuma ya pazia.

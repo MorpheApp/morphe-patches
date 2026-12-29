@@ -11,7 +11,6 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
 import android.app.Dialog;
-import android.os.Build;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -47,17 +46,10 @@ public class InitializationPatch {
                 return;
             }
 
-            // Allow canceling if device is Android 9 or less to allow forcing
-            // in-app dark mode before restarting (stock YouTube bug).
-            Runnable cancel = Build.VERSION.SDK_INT <= Build.VERSION_CODES.P
-                    ? () -> {}
-                    : null;
-
             CustomDialog customDialog = new CustomDialog.Builder(activity)
                     .setTitle(str("morphe_settings_restart_title"))
                     .setMessage(str("morphe_restart_first_run"))
                     .setOkButton(str("morphe_settings_restart"), () -> Utils.restartApp(activity))
-                    .setCancelButton(cancel)
                     .build();
 
             Dialog dialog = customDialog.getDialog();

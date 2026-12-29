@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">ზემოთ გადატანა</string>
   <string name="morphe_settings_move_down">ჩამოწევა ქვემოთ</string>
   <string name="morphe_settings_color_invalid">არასწორი ფერი</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">არ არის რიცხვი: %s</string>
   <string name="morphe_settings_restart_title">საჭიროა გადატვირთვა</string>
   <string name="morphe_settings_restart_dialog_message">გადატვირთეთ აპლიკაცია, რათა ეს ცვლილება ძალაში შევიდეს</string>
   <string name="morphe_settings_restart">გადატვირთვა</string>
@@ -251,11 +253,11 @@ Second \"item\" text"</string>
 
 გთხოვთ, განაახლოთ MicroG უახლეს ვერსიაზე v%2$s"</string>
   <string name="microg_dialog_ignore_text">იგნორირება</string>
-  <string name="microg_dialog_conflict_message">"ინსტალირებული MicroG არ არის რეკომენდებული Morphe-ს მიერ:
+  <string name="microg_dialog_conflict_message">"ინსტალირებული MicroG არ არის რეკომენდებული Morphe-ის მიერ:
 
 %s
 
-დააჭირეთ მის წასაშლელად, შემდეგ ხელახლა გახსენით ეს აპლიკაცია და დააინსტალირეთ MicroG RE"</string>
+დააჭირეთ მის წასაშლელად, შემდეგ ხელახლა გახსენით ეს აპლიკაცია და დააინსტალირეთ Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">წაშლა</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG-ს არ აქვს ფონურ რეჟიმში მუშაობის უფლება.

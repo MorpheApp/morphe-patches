@@ -84,6 +84,19 @@ Second \"item\" text"</string>
   <string name="morphe_feed_cards_stack_dim_amount_summary">To\'plamdagi kartalar fonda qanchalik xiralashishi. 0 qiymati uni o\'chiradi</string>
   <string name="morphe_feed_cards_stack_blur_amount_title">Stack xiraligi</string>
   <string name="morphe_feed_cards_stack_blur_amount_summary">Stekdagi qancha kartalar xiralashgan bo\'lishi. 0 uni o\'chiradi</string>
+  <!-- layout.postcardstyle.postCardStylePatch -->
+  <string name="morphe_post_card_style_preview">Postkartaning oldindan ko\'rinishi</string>
+  <string name="morphe_post_card_style_title">Postkarta uslubi</string>
+  <string name="morphe_post_card_style_summary">Rasm, galereya yoki video bo\'lgan postlar lentada qanday ko\'rinishi</string>
+  <string name="morphe_post_card_style_entry_reddit">Reddit standart</string>
+  <string name="morphe_post_card_style_entry_fade">Yumshoq o\'chish</string>
+  <string name="morphe_post_card_style_entry_match">Rang mosligi</string>
+  <string name="morphe_post_card_style_entry_full">To\'liq rasm</string>
+  <string name="morphe_post_card_buttons_title">Karta tugmalari</string>
+  <string name="morphe_post_card_buttons_summary">Rasm ustida suzib yuruvchi tugmalar uchun shisha. Android 14 va undan yangi versiyalarda xira va rangli blur effektiga ega</string>
+  <string name="morphe_post_card_buttons_entry_frosted">Xira</string>
+  <string name="morphe_post_card_buttons_entry_clear">Tozalash</string>
+  <string name="morphe_post_card_buttons_entry_color">Rang</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Yuqori sifatli avatarlar</string>
   <string name="morphe_high_quality_avatars_summary">Foydalanuvchi avatarlarini to\'liq ruxsatda ko\'rsatadi</string>
@@ -97,6 +110,18 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_title">Boshlang\'ich sahifa</string>
   <string name="morphe_change_start_page_entry_default">Bosh sahifa (standart)</string>
   <string name="morphe_change_start_page_custom_feed">Maxsus lenta…</string>
+  <!-- layout.blockedcomments.showBlockedCommentsPatch -->
+  <string name="morphe_show_blocked_comments_title">Sizni bloklagan foydalanuvchilarning izohlarini ko\'rsatish</string>
+  <string name="morphe_show_blocked_comments_summary">O\'chirilgan ko\'ringan izohlar reddit.com saytidan tizimga kirmasdan qidiriladi. Siz baribir sizni bloklagan foydalanuvchilarga javob yoza olmaysiz</string>
+  <string name="morphe_show_blocked_comments_on_tap_title">Yashirin izohlarni faqat bosilganda yuklash</string>
+  <string name="morphe_show_blocked_comments_on_tap_summary">Postlar tezroq ochiladi. Yashirin izoh bo\'lishi mumkin bo\'lgan har bir izoh o\'rnida tugma ko\'rsatiladi</string>
+  <string name="morphe_show_blocked_comments_label">u/%s - Sizni bloklagan</string>
+  <string name="morphe_show_blocked_comments_button">Yashirin izohni ko\'rsatish</string>
+  <string name="morphe_show_blocked_comments_loading">Yashirin izoh yuklanmoqda</string>
+  <string name="morphe_show_blocked_comments_dialog_title">Yashirin izoh</string>
+  <string name="morphe_show_blocked_comments_refresh">Uni o\'z joyida ko\'rish uchun postni yangilang</string>
+  <string name="morphe_show_blocked_comments_not_found">Sizning profilingizsiz ham topilmadi. Izoh o\"chirildi yoki mos kelmadi</string>
+  <string name="morphe_show_blocked_comments_failed">Izohni yuklab bo\"lmadi. Keyinroq qayta urinib ko\"ring</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Sayohat paytida panelni ko\'rinadigan holda saqlash</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Sahifani aylantirish paytida pastki navigatsiya paneli ko\'rinib turadi</string>
@@ -167,6 +192,9 @@ Second \"item\" text"</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <string name="morphe_keep_feed_position_title">Lenta pozitsiyasini saqlash</string>
   <string name="morphe_keep_feed_position_summary">Post, rasm yoki videoni yopgandan so\'ng, ochilgan postni yuqoriga ko\'tarmasdan, lentani avvalgi holatida saqlaydi</string>
+  <!-- layout.feedscroll.feedFollowSwipePatch -->
+  <string name="morphe_feed_follows_swipe_title">Lenta surilgan postlar ortidan ergashadi</string>
+  <string name="morphe_feed_follows_swipe_summary">Postlar orasida surilgandan so\'ng, lenta birinchi ochilgan post o\'rniga oxirgi ko\'rilgan postda qoladi</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">Flair filtrlari</string>
   <string name="morphe_flair_filters_ai_hint">Subredditdagi maxsus mavzu teglari bo\"lgan postlarni bloklash yoki ovozsiz qilish</string>
@@ -435,6 +463,11 @@ Second \"item\" text"</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Yashirin profillarni qidirish</string>
   <string name="morphe_search_hidden_profiles_summary">Profil qidiruvi orqali postlari yoki izohlari yashirilgan profillarning postlarini topish imkonini beradi</string>
+  <!-- layout.profile.hidden.showHiddenProfileActivityPatch -->
+  <string name="morphe_show_hidden_profile_activity_title">Yashirin profil faoliyatini ko\"rsatish</string>
+  <string name="morphe_show_hidden_profile_activity_summary">Reddit qidiruvi yordamida ularni yashirgan profillarning postlari va izohlarini ko\"rsatadi. Ba\'zilari yetishmayotgan bo\"lishi mumkin</string>
+  <string name="morphe_show_hidden_profile_notice_title">Yashirin profil haqida bildirishnomani ko\"rsatish</string>
+  <string name="morphe_show_hidden_profile_notice_summary">Yashirin profilning postlari va izohlaridan yuqorida Reddit bildirishnomasini saqlab qoladi</string>
   <!-- layout.relatedposts.hideRelatedPostsSectionPatch -->
   <string name="morphe_hide_related_posts_section_title">“Tegishli postlar” bo\"limini yashirish</string>
   <string name="morphe_hide_related_posts_section_summary">Post izohlari ostidagi “Tegishli postlar” bo\"limini yashiradi</string>
@@ -456,6 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Saqlash</string>
   <string name="morphe_quick_button_entry_follow">Postni kuzatish</string>
   <string name="morphe_quick_button_entry_hide">Yashirish</string>
+  <string name="morphe_quick_buttons_action_failed">Ushbu amalni bajarib bo\'lmadi. \"Ulashish\" tugmasini sinab ko\'ring.</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Skrinshot olinganda paydo bo\'ladigan oynani o\'chirish</string>
   <string name="morphe_disable_screenshot_popup_summary">Skrinshot qilinganda paydo bo\'ladigan oynani o\'chirib qo\'yish</string>
@@ -807,10 +841,19 @@ Buni ilova ichida qayta yoqib bo\"lmaydi. Faqat ilova ma\"lumotlarini tozalash o
   <string name="morphe_redgifs_hd_summary">HD Redgifs videosini ijro etadi. HD videolar hajmi kattaroq bo\'lib, yuklanish uchun to\'xtab qolishi mumkin</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_screen_sidebar_title">Yon menyu</string>
+  <string name="morphe_navigation_sidebar_screen_summary">Morphe sozlamalari, Maxsus lentalar va yashirin bo’limlar</string>
   <string name="morphe_screen_filters_title">Filtrlar</string>
   <string name="morphe_about_summary">Versiya va rasmiy havolalar</string>
   <string name="morphe_ads_and_filters_screen_title">Reklamalar va filtrlar</string>
-  <string name="morphe_ads_screen_summary">Reklamalar, kontent filtrlar, ko‘rilgan postlar va kalit so‘z filtrlar</string>
+  <string name="morphe_ads_screen_summary">Reklamalar, kontent filtrlari, ko’rilgan postlar va kattalar uchun kontent</string>
+  <string name="morphe_ads_section_mature_title">Kattalar uchun kontent</string>
+  <string name="morphe_appearance_screen_title">Ko’rinish</string>
+  <string name="morphe_appearance_section_fonts_title">Shriftlar va matn</string>
+  <string name="morphe_appearance_section_icons_title">Piktogrammalar va avatarlar</string>
+  <string name="morphe_appearance_section_post_cards_title">Lenta va post kartochkalari</string>
+  <string name="morphe_appearance_post_cards_screen_summary">Karta uslubi, dumaloq kartochkalar, media o’lchami va planshet to’ri</string>
+  <string name="morphe_appearance_section_theme_title">Mavzu</string>
+  <string name="morphe_appearance_theme_screen_summary">Mavzular, ko’rinish va ranglar</string>
   <string name="morphe_app_downgrade_dialog_message">"Ushbu Reddit ilovasi &lt;b&gt;%1$s&lt;/b&gt; versiyasidan &lt;b&gt;%2$s&lt;/b&gt; versiyasigacha pasaytirildi
 &lt;br/&gt;&lt;br/&gt;
 Yangi versiyadagi ilova ma'lumotlari eski versiyalar bilan ishlamaydi va ilova noto'g'ri ishlashi mumkin.
@@ -824,24 +867,21 @@ Eski versiyadan foydalanish uchun, Reddit ilovasini &lt;b&gt;o'chirishingiz&lt;/
   <string name="morphe_comments_section_display_title">Ko‘rinish</string>
   <string name="morphe_comments_section_replying_title">Javob berish</string>
   <string name="morphe_feed_screen_title">Lenta</string>
-  <string name="morphe_feed_screen_summary">Bosh sahifa vkladkalari, yangilash, maket, post kartalari, javonlar va qidiruv</string>
-  <string name="morphe_feed_section_layout_title">Maket</string>
-  <string name="morphe_feed_section_post_card_title">Post kartasi</string>
+  <string name="morphe_feed_screen_summary">Bosh sahifa yorliqlari, yangilash, aylantirish, bo’limlar va qidiruv</string>
   <string name="morphe_feed_section_refresh_title">Yangilash va skroll qilish</string>
   <string name="morphe_feed_section_search_title">Qidiruv</string>
   <string name="morphe_feed_section_shelves_title">Javonlar va muhim elementlar</string>
   <string name="morphe_feed_section_tabs_title">Bosh sahifa vkladkalari</string>
-  <string name="morphe_general_screen_summary">Mavzu, shriftlar, ilova belgisi, ekran va pop-aplar</string>
-  <string name="morphe_general_title">Umumiy</string>
+  <string name="morphe_general_screen_summary">Mavzu, post kartochkalari, shriftlar, ilova belgisi, ekran va oynalar</string>
   <string name="morphe_general_section_screen_title">Ekran</string>
   <string name="morphe_general_section_popups_banners_title">Pop-aplar va bannerlar</string>
-  <string name="morphe_general_section_theme_fonts_title">Mavzu va shriftlar</string>
   <string name="morphe_google_signin_not_available_toast">Google orqali kirish mavjud emas. Elektron pochtadan foydalanib kiring.</string>
   <string name="morphe_layout_media_viewer_title">Media ko\'ruvchi</string>
   <string name="morphe_media_screen_title">Media</string>
   <string name="morphe_media_screen_summary">Media ko\'rishchi, video va yuklab olishlar</string>
   <string name="morphe_media_section_downloads_title">Yuklab olishlar</string>
   <string name="morphe_media_section_video_title">Video</string>
+  <string name="morphe_media_video_screen_summary">Tezlik, sifat, rasm ichida rasm va subtitrlar</string>
   <string name="morphe_misc_screen_summary">Sozlamalar, kirish qutisi, chat, havolalar, ulashish, maxfiylik va debugging</string>
   <string name="morphe_misc_section_inbox_chat_title">Kirish qutisi va chat</string>
   <string name="morphe_misc_section_links_title">Havolalar</string>
@@ -854,10 +894,13 @@ Eski versiyadan foydalanish uchun, Reddit ilovasini &lt;b&gt;o'chirishingiz&lt;/
   <string name="morphe_navigation_bar_style_screen_title">Panel uslubi</string>
   <string name="morphe_navigation_section_top_bar_title">Yuqori panel</string>
   <string name="morphe_posts_screen_title">Postlar</string>
-  <string name="morphe_posts_screen_summary">Tugmalar, imo-ishoralar, boshqaruvlar va o\'qish</string>
+  <string name="morphe_posts_screen_summary">Tugmalar, post tafsilotlari, imo-ishoralar va o’qish</string>
   <string name="morphe_posts_section_buttons_title">Tugmalar</string>
+  <string name="morphe_posts_buttons_screen_summary">Postlarning tugmalarini yashirish, almashtirish va ko’chirish</string>
+  <string name="morphe_posts_section_details_title">Post tafsilotlari</string>
+  <string name="morphe_posts_details_screen_summary">Foydalanuvchi nomlari, avatarlar, belgilar, ko’rishlar soni va post matni</string>
   <string name="morphe_posts_section_gestures_title">Imo-ishoralar va boshqaruvlar</string>
-  <string name="morphe_posts_section_reading_title">O\'qish</string>
+  <string name="morphe_posts_section_reading_title">Ochish va o’qish</string>
   <string name="reddit_privacy_policy">Reddit maxfiylik siyosati</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
   <string name="morphe_share_post_content_title">Post mazmunini ulashish</string>

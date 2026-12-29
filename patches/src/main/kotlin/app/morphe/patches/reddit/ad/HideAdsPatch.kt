@@ -25,9 +25,11 @@ private const val EXTENSION_CLASS =
 
 /**
  * Passes the posts of the listing to [extensionMethod], which returns the posts to keep.
- * Uses the matched instruction, since other patches can insert at the same index.
  */
 internal fun Fingerprint.filterListingChildren(extensionMethod: String) {
+    // Other patches, including patches of other bundles, can have added code before the matched instruction.
+    clearMatch()
+
     val childrenMatch = instructionMatches.first()
     val register = childrenMatch.getInstruction<TwoRegisterInstruction>().registerA
 

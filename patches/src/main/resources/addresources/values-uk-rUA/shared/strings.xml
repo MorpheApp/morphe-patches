@@ -30,6 +30,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_move_up">Перемістити вгору</string>
   <string name="morphe_settings_move_down">Перемістити вниз</string>
   <string name="morphe_settings_color_invalid">Недійсний колір</string>
+  <!-- %s is the name of the value -->
+  <string name="morphe_settings_number_invalid">Не є числом: %s</string>
   <string name="morphe_settings_restart_title">Потрібен перезапуск</string>
   <string name="morphe_settings_restart_dialog_message">Перезапустіть застосунок, щоб зміни набули чинності</string>
   <string name="morphe_settings_restart">Перезавантажити</string>
@@ -255,7 +257,7 @@ Second \"item\" text"</string>
 
 %s
 
-Натисніть, щоб видалити його, потім знову відкрийте цей застосунок і встановіть MicroG RE"</string>
+Натисніть, щоб видалити його, потім знову відкрийте цей застосунок і встановіть Morphe MicroG"</string>
   <string name="microg_dialog_uninstall_text">Видалити</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="microg_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG не має дозволу на роботу у фоновому режимі.
