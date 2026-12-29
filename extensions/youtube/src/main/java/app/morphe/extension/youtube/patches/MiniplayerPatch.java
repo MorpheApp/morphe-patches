@@ -11,6 +11,7 @@ import static app.morphe.extension.shared.StringRef.str;
 import static app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerType.DEFAULT;
 import static app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerType.DISABLED;
 import static app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerType.MINIMAL;
+import static app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerType.CLASSIC;
 import static app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerType.MINIMAL_BAR;
 import static app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerType.MINIMAL_BAR_2;
 import static app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerType.MODERN_1;
@@ -83,7 +84,9 @@ public final class MiniplayerPatch {
          *
          * @see MinimalMiniplayerPatch
          */
-        MINIMAL_BAR_2(null, 4);
+        MINIMAL_BAR_2(null, 4),
+        /** Footer and configurable overlay buttons on the Modern 4 controller. */
+        CLASSIC(null, 4);
 
         /**
          * Legacy tablet hook value.
@@ -203,7 +206,7 @@ public final class MiniplayerPatch {
      * the miniplayer is left at its untouched value no matter what the settings still hold.
      */
     private static final boolean MINIMAL_BAR_SELECTED =
-            CURRENT_TYPE == MINIMAL_BAR || CURRENT_TYPE == MINIMAL_BAR_2;
+            CURRENT_TYPE == MINIMAL_BAR || CURRENT_TYPE == MINIMAL_BAR_2 || CURRENT_TYPE == CLASSIC;
 
     private static final boolean DRAG_AND_DROP_ENABLED = CURRENT_TYPE.isModern()
             && (MINIMAL_BAR_SELECTED || !Settings.MINIPLAYER_DISABLE_DRAG_AND_DROP.get());
@@ -259,7 +262,7 @@ public final class MiniplayerPatch {
     private static boolean isDraggableMiniplayer() {
         MiniplayerType type = Settings.MINIPLAYER_TYPE.get();
 
-        return type.isModern() && type != MINIMAL_BAR && type != MINIMAL_BAR_2;
+        return type.isModern() && type != MINIMAL_BAR && type != MINIMAL_BAR_2 && type != CLASSIC;
     }
 
     /**
@@ -554,7 +557,7 @@ public final class MiniplayerPatch {
 
     public static final class MiniplayerMinimalBarAvailability extends MiniplayerTypeAvailability {
         public MiniplayerMinimalBarAvailability() {
-            super(MINIMAL_BAR, MINIMAL_BAR_2);
+            super(MINIMAL_BAR, MINIMAL_BAR_2, CLASSIC);
         }
     }
 
@@ -574,6 +577,25 @@ public final class MiniplayerPatch {
         @Override
         public List<Setting<?>> getParentSettings() {
             return List.of(Settings.GLASS_STYLE, Settings.MINIPLAYER_TYPE, Settings.NAVIGATION_BAR_GLASS);
+        }
+    }
+
+    public static final class ClassicMiniplayerAvailability extends MiniplayerTypeAvailability {
+        public ClassicMiniplayerAvailability() {
+            super(CLASSIC);
+        }
+    }
+
+    public static final class MiniplayerFooterAvailability implements Setting.Availability {
+        @Override
+        public boolean isAvailable() {
+            MiniplayerType type = Settings.MINIPLAYER_TYPE.get();
+            return type == CLASSIC || (type == MINIMAL_BAR_2 && Settings.MINIPLAYER_FOOTER.get());
+        }
+
+        @Override
+        public List<Setting<?>> getParentSettings() {
+            return List.of(Settings.MINIPLAYER_TYPE, Settings.MINIPLAYER_FOOTER);
         }
     }
 

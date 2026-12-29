@@ -174,7 +174,8 @@ public final class RestoredMiniplayerLabel implements ViewTreeObserver.OnPreDraw
 
             var type = MiniplayerPatch.getCurrentMiniplayerType();
             if (type == MiniplayerPatch.MiniplayerType.MINIMAL_BAR
-                    || type == MiniplayerPatch.MiniplayerType.MINIMAL_BAR_2) return;
+                    || type == MiniplayerPatch.MiniplayerType.MINIMAL_BAR_2
+                    || type == MiniplayerPatch.MiniplayerType.CLASSIC) return;
 
             var presenter = new RestoredMiniplayerLabel(root);
             currentRef = new WeakReference<>(presenter);

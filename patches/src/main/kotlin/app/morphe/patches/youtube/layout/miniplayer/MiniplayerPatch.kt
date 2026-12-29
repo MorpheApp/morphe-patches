@@ -23,6 +23,7 @@ import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutab
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
+import app.morphe.patches.shared.misc.mediasession.mediaSessionHookPatch
 import app.morphe.patches.shared.misc.settings.preference.BasePreference
 import app.morphe.patches.shared.misc.settings.preference.InputType
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
@@ -101,6 +102,7 @@ val miniplayerPatch = patch(
         commandRouterHookPatch,
         videoInformationPatch,
         fixProtoLibraryPatch,
+        mediaSessionHookPatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
@@ -118,6 +120,25 @@ val miniplayerPatch = patch(
                     key = "morphe_miniplayer_type",
                     entriesKey = "morphe_miniplayer_type_21_29_entries",
                     entryValuesKey = "morphe_miniplayer_type_21_29_entry_values"
+                )
+                preferences += SwitchPreference("morphe_miniplayer_footer", summary = true)
+                preferences += TextPreference(
+                    "morphe_miniplayer_footer_width",
+                    tag = "app.morphe.extension.youtube.patches.MiniplayerFooterWidthPreference",
+                    inputType = InputType.NUMBER
+                )
+                preferences += SwitchPreference("morphe_miniplayer_drag_corners", summary = true)
+                preferences += SwitchPreference("morphe_miniplayer_classic_next")
+                preferences += SwitchPreference("morphe_miniplayer_classic_close")
+                preferences += SwitchPreference("morphe_miniplayer_classic_play_corner")
+                preferences += SwitchPreference("morphe_miniplayer_classic_close_corner")
+                preferences += SwitchPreference("morphe_miniplayer_classic_next_corner")
+                preferences += SwitchPreference("morphe_miniplayer_classic_previous")
+                preferences += SwitchPreference("morphe_miniplayer_classic_progress")
+                preferences += NonInteractivePreference(
+                    key = "morphe_miniplayer_classic_opacity",
+                    summaryKey = "morphe_opacity_summary",
+                    tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference"
                 )
                 // TODO: Eventually remove this.
                 //       Tell stable users upgrading from 21.23 where the other miniplayers went.
