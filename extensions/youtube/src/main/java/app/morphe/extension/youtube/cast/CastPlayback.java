@@ -285,11 +285,8 @@ final class CastPlayback {
                                               CastStreams streams, Video video, String pathPrefix)
             throws IOException, JSONException {
         final int maxHeight = Settings.CAST_AD_FREE_QUALITY.get().maxHeight;
-        streamServer.clear();
-        for (CastStreams.Stream stream : streams.streams) {
-            streamServer.put(pathPrefix + CastStreamServer.streamPath(stream.itag),
-                    CastStreamServer.stream(stream, streams.userAgent));
-        }
+        final int minHeight = Settings.CAST_AD_FREE_MIN_QUALITY.get().minHeight;
+        streamServer.putStreams(pathPrefix, streams, Settings.CAST_AD_FREE_READ_AHEAD.get());
         List<CastConnection.TextTrack> textTracks = new ArrayList<>();
         for (int i = 0; i < streams.captions.size(); i++) {
             CastStreams.Captions captions = streams.captions.get(i);
@@ -300,7 +297,8 @@ final class CastPlayback {
         }
         // The manifest names the streams by paths relative to itself.
         streamServer.put(pathPrefix + CastStreamServer.MANIFEST_PATH, CastStreamServer.bytes(
-                streams.dashManifest(maxHeight, Settings.CAST_AD_FREE_CODECS.get()).getBytes(StandardCharsets.UTF_8),
+                streams.dashManifest(maxHeight, Settings.CAST_AD_FREE_CODECS.get(), minHeight)
+                        .getBytes(StandardCharsets.UTF_8),
                 DASH_CONTENT_TYPE));
 
         CastMediaSession session = new CastMediaSession(service, streams.title, createControls());
@@ -328,6 +326,10 @@ final class CastPlayback {
         // Receivers without a DASH player get one file instead.
         boolean playing = castConnection.loadAndWait(streamServer.getUrl(pathPrefix + CastStreamServer.MANIFEST_PATH),
                 DASH_CONTENT_TYPE, media, listener);
+        if (!playing) {
+            // Only the DASH streams are buffered.
+            streamServer.stopReadAhead();
+        }
         @Nullable CastStreams.Stream videoStream = streams.progressiveVideo(maxHeight);
         @Nullable CastStreams.Stream audio = streams.progressiveAudio();
         if (!playing && nextVideo.get() != null) {

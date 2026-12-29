@@ -66,7 +66,7 @@ final class CastStreams {
         final long indexEnd;
         final int audioSampleRate;
 
-        private Stream(Format format) {
+        Stream(Format format) {
             itag = format.getItag();
             url = format.getUrl();
             String mime = format.getMimeType();
@@ -158,8 +158,8 @@ final class CastStreams {
     record Captions(String vssId, String languageCode, String url) {
     }
 
-    private CastStreams(String videoId, String title, double durationSeconds, String userAgent, List<Stream> streams,
-                        List<Captions> captions) {
+    CastStreams(String videoId, String title, double durationSeconds, String userAgent, List<Stream> streams,
+                List<Captions> captions) {
         this.videoId = videoId;
         this.title = title;
         this.durationSeconds = durationSeconds;
@@ -300,27 +300,26 @@ final class CastStreams {
     }
 
     /**
-     * MPEG-DASH manifest of the streams up to the height and with the codecs. The receiver switches between
-     * qualities by bandwidth. Stream urls are relative to the manifest.
-     * <p>
-     * The video streams are of a single codec family (see {@link #videoGroup}): with both H.264 and VP9 in the
-     * manifest, the LG webOS receiver plays the lowest H.264 quality and never switches up.
+     * MPEG-DASH manifest with the selected video qualities and all audio streams. The receiver switches
+     * between qualities by bandwidth. Stream urls are relative to the manifest.
      */
-    String dashManifest(int maxHeight, CastCodecs codecs) {
+    String dashManifest(int maxHeight, CastCodecs codecs, int minHeight) {
         StringBuilder mpd = new StringBuilder()
                 .append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n")
                 .append("<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" profiles=\"urn:mpeg:dash:profile:isoff-on-demand:2011\"")
                 .append(" type=\"static\" minBufferTime=\"PT2S\" mediaPresentationDuration=\"")
                 .append(String.format(Locale.US, "PT%.3fS", durationSeconds)).append("\">\n<Period>\n");
         int adaptationSet = 0;
-        @Nullable String videoGroup = videoGroup(maxHeight, codecs);
+        List<Stream> videos = dashVideos(maxHeight, codecs, minHeight);
+        Logger.printDebug(() -> "Cast DASH video streams: " + videos);
         // One adaptation set per media type, container and codec family, as players do not switch between them.
         for (String type : new String[]{"video", "audio"}) {
+            List<Stream> candidates = type.equals("video") ? videos : streams;
             List<String> groups = new ArrayList<>();
-            for (Stream stream : streams) {
-                if (stream.mimeType.startsWith(type) && included(stream, maxHeight, codecs)) {
+            for (Stream stream : candidates) {
+                if (stream.mimeType.startsWith(type)) {
                     String group = group(stream);
-                    if (!groups.contains(group) && (!stream.isVideo() || group.equals(videoGroup))) {
+                    if (!groups.contains(group)) {
                         groups.add(group);
                     }
                 }
@@ -329,8 +328,8 @@ final class CastStreams {
                 String mimeType = group.substring(0, group.indexOf(' '));
                 mpd.append("<AdaptationSet id=\"").append(adaptationSet++).append("\" contentType=\"").append(type)
                         .append("\" mimeType=\"").append(mimeType).append("\" subsegmentAlignment=\"true\">\n");
-                for (Stream stream : streams) {
-                    if (!group.equals(group(stream)) || !included(stream, maxHeight, codecs)) {
+                for (Stream stream : candidates) {
+                    if (!group.equals(group(stream))) {
                         continue;
                     }
                     mpd.append(" <Representation id=\"").append(stream.itag).append("\" codecs=\"").append(stream.codecs)
@@ -355,20 +354,29 @@ final class CastStreams {
     }
 
     /**
-     * The video container and codec family of the manifest: the one with the highest quality up to the height,
-     * and on equal height the codec most devices decode (H.264, then VP9, then AV1).
+     * Use the container and codec family with the highest allowed quality. On a tie prefer H.264,
+     * then VP9, then AV1. With both H.264 and VP9, LG webOS stays at the lowest H.264 quality.
      */
-    @Nullable
-    private String videoGroup(int maxHeight, CastCodecs codecs) {
-        Stream best = null;
+    private List<Stream> dashVideos(int maxHeight, CastCodecs codecs, int minHeight) {
+        List<Stream> videos = new ArrayList<>();
+        @Nullable Stream best = null;
         for (Stream stream : streams) {
-            if (stream.isVideo() && included(stream, maxHeight, codecs) && (best == null
-                    || stream.quality > best.quality
-                    || (stream.quality == best.quality && codecRank(stream.codecs) < codecRank(best.codecs)))) {
+            if (!stream.isVideo() || stream.quality > maxHeight || stream.hdr || !codecs.allows(stream.codecs)) {
+                continue;
+            }
+            videos.add(stream);
+            if (best == null || stream.quality > best.quality
+                    || (stream.quality == best.quality && codecRank(stream.codecs) < codecRank(best.codecs))) {
                 best = stream;
             }
         }
-        return best == null ? null : group(best);
+        if (best != null) {
+            // Keep the best stream under the cap even if none reach the requested minimum.
+            final int minimum = Math.min(minHeight, best.quality);
+            String videoGroup = group(best);
+            videos.removeIf(stream -> stream.quality < minimum || !group(stream).equals(videoGroup));
+        }
+        return videos;
     }
 
     private static int codecRank(String codecs) {
@@ -383,10 +391,6 @@ final class CastStreams {
 
     private static String group(Stream stream) {
         return stream.mimeType + " " + codecFamily(stream.codecs);
-    }
-
-    private static boolean included(Stream stream, int maxHeight, CastCodecs codecs) {
-        return !stream.isVideo() || (stream.quality <= maxHeight && !stream.hdr && codecs.allows(stream.codecs));
     }
 
     private static String codecFamily(String codecs) {
