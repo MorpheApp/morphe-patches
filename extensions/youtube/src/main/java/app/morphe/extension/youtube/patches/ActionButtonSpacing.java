@@ -243,7 +243,13 @@ final class ActionButtonSpacing {
                 branches++;
             }
         }
-        if (branches >= 2 && view.getHeight() >= MIN_WIDTH && view.getHeight() <= Dim.dp(48)) return view;
+        if (branches >= 2 && view.getHeight() >= MIN_WIDTH && view.getHeight() <= Dim.dp(48)) {
+            // The pill of older app versions is drawn by a parent that is slightly wider than the targets.
+            View parent = ViewParents.parentOf(view);
+            return parent != null && parent.getHeight() == view.getHeight()
+                    && parent.getWidth() > view.getWidth()
+                    && parent.getWidth() <= view.getWidth() + Dim.dp(4) ? parent : view;
+        }
         return branches == 1 ? ratingContainer(sole, depth + 1) : null;
     }
 

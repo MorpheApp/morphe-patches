@@ -115,4 +115,14 @@ public class PortraitActionButtonsGeometryTest {
         assertEquals(104, ActionButtonGeometry.subscriptionCenter(78, 100, 120, 0, end, true));
         assertEquals(82, ActionButtonGeometry.subscriptionCenter(78, 100, 164, 0, end, true));
     }
+
+    @Test
+    public void cornerRadiusMatchesTheCircle() {
+        for (float radius : new float[]{8, 40, 42}) {
+            final float top = 7.5f;
+            final float empty = radius - (float) Math.sqrt(radius * radius - (radius - top) * (radius - top));
+            assertEquals(radius, ActionButtonGeometry.cornerRadius(empty, top), 0.01f);
+        }
+        assertEquals(7.5f, ActionButtonGeometry.cornerRadius(0, 7.5f), 0f);
+    }
 }

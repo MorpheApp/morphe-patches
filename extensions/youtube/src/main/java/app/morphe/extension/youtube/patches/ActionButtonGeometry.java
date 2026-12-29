@@ -34,6 +34,11 @@ final class ActionButtonGeometry {
         return (width - iconWidth) / 2f - iconLeft;
     }
 
+    /** The radius of a round corner that is empty for a width at a distance from the top edge. */
+    static float cornerRadius(float empty, float top) {
+        return empty + top + (float) Math.sqrt(2 * empty * top);
+    }
+
     /** Fit the upper control above the avatar midline without clipping its top. */
     static float singleRowScale(int height, int avatarMidline, int gap) {
         return height <= 0 ? 1f : Math.min(0.8f, Math.max(0.1f, (avatarMidline - gap) / (float) height));

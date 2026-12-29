@@ -7,7 +7,6 @@
 
 package app.morphe.extension.youtube.patches;
 
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
 import android.graphics.PixelFormat;
@@ -16,6 +15,7 @@ import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -28,13 +28,16 @@ import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.ui.AfterAttached;
 import app.morphe.extension.shared.ui.ViewDirection;
+import app.morphe.extension.shared.ui.ViewParents;
 
 /** Restack the native notification artwork without replacing its button or click handler. */
-final class CompactBellIcons extends Drawable implements View.OnAttachStateChangeListener {
+final class CompactBellIcons extends Drawable
+        implements View.OnAttachStateChangeListener, ViewTreeObserver.OnPreDrawListener {
     private static final Map<View, CompactBellIcons> active = new WeakHashMap<>();
 
     /** A row that is shown again, such as by scrolling back to it, is not always laid out again. */
@@ -46,29 +49,17 @@ final class CompactBellIcons extends Drawable implements View.OnAttachStateChang
         }
     };
 
-    private final WeakReference<ImageView> bell;
-    private final WeakReference<ImageView> arrow;
-    private final float bellAlpha;
-    private final float arrowAlpha;
-    private final RectF bellBounds;
-    private final RectF arrowBounds;
-    private final Rect bellInk;
-    private final Rect arrowInk;
+    private final Icon bell;
+    private final Icon arrow;
     // Standalone layout owns its horizontal scale; the single-row layout manages its own.
     private final float originalScaleX;
     private final float appliedScaleX;
     private final boolean ownsScale;
 
     private CompactBellIcons(ImageView bell, ImageView arrow, View control, float scaleX, float scaleY, boolean ownsScale) {
-        this.bell = new WeakReference<>(bell);
-        this.arrow = new WeakReference<>(arrow);
         this.ownsScale = ownsScale;
         originalScaleX = control.getScaleX();
         appliedScaleX = scaleX;
-        bellAlpha = bell.getAlpha();
-        arrowAlpha = arrow.getAlpha();
-        bellInk = artworkBounds(bell);
-        arrowInk = artworkBounds(arrow);
         float height = control.getHeight() * scaleY;
         float width = control.getWidth() * scaleX;
         float bellSize = ActionButtonGeometry.compactBellSize(width, height);
@@ -76,8 +67,9 @@ final class CompactBellIcons extends Drawable implements View.OnAttachStateChang
         float arrowHeight = ActionButtonGeometry.compactArrowHeight(width, height);
         float gap = ActionButtonGeometry.compactBellGap(height);
         float top = (height - bellSize - arrowHeight - gap) / 2;
-        bellBounds = iconBounds(width, top, bellSize, bellSize, scaleX, scaleY);
-        arrowBounds = iconBounds(width, top + bellSize + gap, arrowWidth, arrowHeight, scaleX, scaleY);
+        this.bell = new Icon(control, bell, iconBounds(width, top, bellSize, bellSize, scaleX, scaleY), true);
+        this.arrow = new Icon(control, arrow, iconBounds(width, top + bellSize + gap, arrowWidth, arrowHeight,
+                scaleX, scaleY), false);
         setBounds(0, 0, control.getWidth(), control.getHeight());
     }
 
@@ -152,11 +144,12 @@ final class CompactBellIcons extends Drawable implements View.OnAttachStateChang
         if (scaleX <= 0 || scaleY <= 0) return;
         CompactBellIcons overlay = new CompactBellIcons(pair.bell(), pair.arrow(), control, scaleX, scaleY, ownsScale);
         if (ownsScale) control.setScaleX(scaleX);
-        pair.bell().setAlpha(0f);
-        pair.arrow().setAlpha(0f);
+        overlay.bell.hide();
+        overlay.arrow.hide();
         active.put(control, overlay);
         control.getOverlay().add(overlay);
         control.addOnAttachStateChangeListener(overlay);
+        control.getViewTreeObserver().addOnPreDrawListener(overlay);
     }
 
     private static boolean collect(View view, List<ImageView> icons, int depth, boolean nativeNotification) {
@@ -182,13 +175,12 @@ final class CompactBellIcons extends Drawable implements View.OnAttachStateChang
         if (overlay == null) return;
         control.getOverlay().remove(overlay);
         control.removeOnAttachStateChangeListener(overlay);
+        control.getViewTreeObserver().removeOnPreDrawListener(overlay);
         if (overlay.ownsScale && control.getScaleX() == overlay.appliedScaleX) {
             control.setScaleX(overlay.originalScaleX);
         }
-        ImageView bell = overlay.bell.get();
-        ImageView arrow = overlay.arrow.get();
-        if (bell != null && bell.getAlpha() == 0f) bell.setAlpha(overlay.bellAlpha);
-        if (arrow != null && arrow.getAlpha() == 0f) arrow.setAlpha(overlay.arrowAlpha);
+        overlay.bell.restore();
+        overlay.arrow.restore();
     }
 
     @Override public void onViewAttachedToWindow(View view) {}
@@ -197,18 +189,89 @@ final class CompactBellIcons extends Drawable implements View.OnAttachStateChang
         view.addOnAttachStateChangeListener(shownAgain);
     }
 
+    /** The native icons are often loaded after they are laid out, and only redraw themselves then. */
+    @Override public boolean onPreDraw() {
+        try {
+            // The app can show an icon again, such as after it is loaded.
+            bell.hide();
+            arrow.hide();
+            final boolean bellChanged = bell.measure();
+            final boolean arrowChanged = arrow.measure();
+            if (bellChanged || arrowChanged) invalidateSelf();
+        } catch (Exception ex) {
+            Logger.printException(() -> "onPreDraw failure", ex);
+        }
+        return true;
+    }
+
     @Override public void draw(@NonNull Canvas canvas) {
-        drawIcon(canvas, bell.get(), bellBounds, bellInk, true);
-        drawIcon(canvas, arrow.get(), arrowBounds, arrowInk, false);
+        bell.draw(canvas);
+        arrow.draw(canvas);
+    }
+
+    private static final class Icon {
+        private final WeakReference<View> control;
+        private final WeakReference<ImageView> image;
+        private final float alpha;
+        private final RectF target;
+        private final boolean preserveAspect;
+        private WeakReference<Drawable> measured = new WeakReference<>(null);
+        /** Null until the native icon draws something. */
+        @Nullable
+        private Rect ink;
+
+        Icon(View control, ImageView image, RectF target, boolean preserveAspect) {
+            this.control = new WeakReference<>(control);
+            this.image = new WeakReference<>(image);
+            this.target = target;
+            this.preserveAspect = preserveAspect;
+            alpha = image.getAlpha();
+            measure();
+        }
+
+        /** @return If the native icon has changed. */
+        boolean measure() {
+            ImageView view = image.get();
+            Drawable drawable = view == null ? null : view.getDrawable();
+            if (drawable == null || (ink != null && drawable == measured.get())) return false;
+            measured = new WeakReference<>(drawable);
+            // Kept if the icon cannot be measured, so it is not tried again for each frame.
+            ink = new Rect(drawable.getBounds());
+            ink = artworkBounds(view, drawable);
+            return ink != null;
+        }
+
+        void hide() {
+            ImageView view = image.get();
+            View container = control.get();
+            if (view == null || container == null) return;
+            if (!ViewParents.isInside(view, container)) {
+                // The app took the view away, and can use it for another image.
+                restore();
+                image.clear();
+            } else if (view.getAlpha() != 0f) {
+                view.setAlpha(0f);
+            }
+        }
+
+        void draw(Canvas canvas) {
+            drawIcon(canvas, image.get(), target, ink, preserveAspect);
+        }
+
+        void restore() {
+            ImageView view = image.get();
+            if (view != null && view.getAlpha() == 0f) view.setAlpha(alpha);
+        }
     }
 
     /**
      * The native icon drawable can include transparent insets (notably the chevron).
      * Measure the ink once so the compact geometry sizes the artwork, not its padding.
+     *
+     * @return Null if the drawable draws nothing, such as an icon that is not loaded yet.
      */
-    private static Rect artworkBounds(ImageView image) {
-        Drawable drawable = image.getDrawable();
-        if (drawable == null) return new Rect(0, 0, image.getWidth(), image.getHeight());
+    @Nullable
+    private static Rect artworkBounds(ImageView image, Drawable drawable) {
         Rect original = new Rect(drawable.getBounds());
         if (original.isEmpty()) drawable.setBounds(0, 0, image.getWidth(), image.getHeight());
         Rect bounds = new Rect(drawable.getBounds());
@@ -216,13 +279,11 @@ final class CompactBellIcons extends Drawable implements View.OnAttachStateChang
             drawable.setBounds(original);
             return bounds;
         }
-        Bitmap bitmap = Bitmap.createBitmap(bounds.width(), bounds.height(), Bitmap.Config.ARGB_8888);
         try {
-            Canvas canvas = new Canvas(bitmap);
-            canvas.translate(-bounds.left, -bounds.top);
-            drawable.draw(canvas);
-            int[] pixels = new int[bounds.width() * bounds.height()];
-            bitmap.getPixels(pixels, 0, bounds.width(), 0, 0, bounds.width(), bounds.height());
+            int[] pixels = ActionButtonOutline.pixelsOf(bounds.width(), bounds.height(), canvas -> {
+                canvas.translate(-bounds.left, -bounds.top);
+                drawable.draw(canvas);
+            });
             int left = bounds.width(), top = bounds.height(), right = 0, bottom = 0;
             for (int y = 0; y < bounds.height(); y++) {
                 for (int x = 0; x < bounds.width(); x++) {
@@ -234,14 +295,14 @@ final class CompactBellIcons extends Drawable implements View.OnAttachStateChang
                 }
             }
             return right > left && bottom > top ? new Rect(bounds.left + left, bounds.top + top,
-                    bounds.left + right, bounds.top + bottom) : bounds;
+                    bounds.left + right, bounds.top + bottom) : null;
         } finally {
-            bitmap.recycle();
             if (original.isEmpty()) drawable.setBounds(original);
         }
     }
 
-    private static void drawIcon(Canvas canvas, @Nullable ImageView image, RectF target, Rect ink, boolean preserveAspect) {
+    private static void drawIcon(Canvas canvas, @Nullable ImageView image, RectF target,
+                                 @Nullable Rect ink, boolean preserveAspect) {
         if (image == null || image.getWidth() <= 0 || image.getHeight() <= 0) return;
         Drawable drawable = image.getDrawable();
         if (drawable == null) {
@@ -253,6 +314,7 @@ final class CompactBellIcons extends Drawable implements View.OnAttachStateChang
             canvas.restoreToCount(save);
             return;
         }
+        if (ink == null) return;
         Rect nativeBounds = new Rect(drawable.getBounds());
         boolean restoreBounds = nativeBounds.isEmpty();
         if (restoreBounds) {

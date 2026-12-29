@@ -782,9 +782,10 @@ public class RestoreOldVideoActionBarPatch {
                         ToggleButtonViewModelHolder saveToggleButton = shownSaveButton.hasSaveButton()
                                 ? shownSaveButton.getSaveButton().getToggleButtonViewModel()
                                 : content.getSaveButton().getToggleButtonViewModel();
-                        newActionBar.addActions(action.toBuilder().setContent(content.toBuilder()
-                                .setSaveButton(content.getSaveButton().toBuilder()
-                                        .setToggleButtonViewModel(layoutToggleButton(saveToggleButton, false)))));
+                        newActionBar.addActions(action.toBuilder()
+                                .setContent(classicSaveButton(content, saveToggleButton)));
+                    } else if (content.hasDownloadButton()) {
+                        newActionBar.addActions(action.toBuilder().setContent(classicDownloadButton(content)));
                     } else if (SHARE_BUTTON_ID.equals(content.getButton().getTargetId())) {
                         newActionBar.addActions(action.toBuilder().setContent(content.toBuilder()
                                 .setButton(layoutButton(content.getButton(), false))));
@@ -792,12 +793,14 @@ public class RestoreOldVideoActionBarPatch {
                 }
 
                 // The items of the menu of the minimal layout are in the row of the classic layout.
+                // The server chooses per video if the Download or the Save button is in the menu.
                 for (VideoActionBarItemContent content : overflow.getMenuItemsList()) {
                     if (content.hasDownloadButton()) {
-                        newActionBar.addActions(VideoActionBarItem.newBuilder().setContent(content.toBuilder()
-                                .setDownloadButton(content.getDownloadButton().toBuilder()
-                                        .setStyle(CLASSIC_DOWNLOAD_BUTTON_STYLE)
-                                        .clearPremiumOfferText())));
+                        newActionBar.addActions(VideoActionBarItem.newBuilder()
+                                .setContent(classicDownloadButton(content)));
+                    } else if (content.hasSaveButton()) {
+                        newActionBar.addActions(VideoActionBarItem.newBuilder().setContent(
+                                classicSaveButton(content, content.getSaveButton().getToggleButtonViewModel())));
                     } else if (content.hasButton()) {
                         newActionBar.addActions(VideoActionBarItem.newBuilder().setContent(content.toBuilder()
                                 .setButton(layoutButton(content.getButton(), false))));
@@ -1172,6 +1175,23 @@ public class RestoreOldVideoActionBarPatch {
                     .setButtonSize(CLASSIC_BUTTON_SIZE);
         }
         return builder.build();
+    }
+
+    private static VideoActionBarItemContent classicDownloadButton(VideoActionBarItemContent content) {
+        return content.toBuilder()
+                .setDownloadButton(content.getDownloadButton().toBuilder()
+                        .setStyle(CLASSIC_DOWNLOAD_BUTTON_STYLE)
+                        .clearPremiumOfferText())
+                .build();
+    }
+
+    private static VideoActionBarItemContent classicSaveButton(VideoActionBarItemContent content,
+                                                               ToggleButtonViewModelHolder toggleButton) {
+        return content.toBuilder()
+                .setSaveButton(content.getSaveButton().toBuilder()
+                        .clearStyle()
+                        .setToggleButtonViewModel(layoutToggleButton(toggleButton, false)))
+                .build();
     }
 
     private static ToggleButtonViewModelHolder layoutToggleButton(ToggleButtonViewModelHolder holder, boolean minimal) {

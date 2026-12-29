@@ -21,6 +21,7 @@ import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.icu.text.CompactDecimalFormat;
+import android.os.Build;
 import android.os.SystemClock;
 import android.support.v7.widget.RecyclerView;
 import android.text.Layout;
@@ -281,14 +282,21 @@ final class ChannelSubscriberCount implements LineHeightSpan {
         }
         if (candidate == null) return null;
         if (candidate.getWidth() < Dim.dp(24) || candidate.getWidth() > Dim.dp(56)) return null;
-        if (candidate instanceof ImageView) return candidate;
-        if (candidate instanceof ViewGroup group && group.getChildCount() >= 1 && group.getChildCount() <= 2) {
-            for (int i = 0; i < group.getChildCount(); i++) {
-                if (!(group.getChildAt(i) instanceof ImageView)) return null;
-            }
-            return candidate;
+        return isImage(candidate, 0) ? candidate : null;
+    }
+
+    /**
+     * If the view only shows images. A live channel has a ring around the avatar, and in some languages
+     * an icon on it, and the images can be in wrappers.
+     */
+    private static boolean isImage(View view, int depth) {
+        if (view instanceof ImageView) return true;
+        if (depth > 2 || !(view instanceof ViewGroup group)
+                || group.getChildCount() < 1 || group.getChildCount() > 3) return false;
+        for (int i = 0; i < group.getChildCount(); i++) {
+            if (!isImage(group.getChildAt(i), depth + 1)) return false;
         }
-        return null;
+        return true;
     }
 
     // The end control can be wrapped by an extra host when playback is unavailable
@@ -321,7 +329,18 @@ final class ChannelSubscriberCount implements LineHeightSpan {
         // templates; never accept a generic clickable button such as Edit channel.
         String name = VideoInformation.getMiniplayerChannelName();
         return !name.isEmpty() && desc.contains(name) && (CompactBellIcons.isSupported(control)
-                || ElementHostsPatch.getTexts(control).stream().anyMatch(text -> text != null && !text.toString().isBlank()));
+                || hasLabel(control));
+    }
+
+    /** If the control shows a text, which is drawn by the control or by its only child view. */
+    private static boolean hasLabel(View control) {
+        return hasText(control) || (control instanceof ViewGroup group && group.getChildCount() == 1
+                && hasText(group.getChildAt(0)));
+    }
+
+    private static boolean hasText(View view) {
+        return ElementHostsPatch.getTexts(view).stream()
+                .anyMatch(text -> text != null && !text.toString().isBlank());
     }
 
     private static boolean moveLithoCount(ViewGroup row) {
@@ -547,8 +566,13 @@ final class ChannelSubscriberCount implements LineHeightSpan {
     private static String localizedCount(@Nullable String englishCount) {
         Long count = englishCount == null ? null : CompactNumbers.parse(englishCount, Locale.ENGLISH);
         if (count == null) return englishCount;
+        Locale locale = Requester.getAppLocale();
+        if (locale.getLanguage().equals("ar")) {
+            // The app shows the digits 0-9 in Arabic, but the formatter does not in every region.
+            locale = new Locale.Builder().setLocale(locale).setUnicodeLocaleKeyword("nu", "latn").build();
+        }
         CompactDecimalFormat formatter = CompactDecimalFormat.getInstance(
-                Requester.getAppLocale(), CompactDecimalFormat.CompactStyle.SHORT);
+                locale, CompactDecimalFormat.CompactStyle.SHORT);
         formatter.setMaximumSignificantDigits(3);
         return formatter.format(count);
     }
@@ -573,6 +597,8 @@ final class ChannelSubscriberCount implements LineHeightSpan {
         label.setTextColor(ThemeUtils.getAppForegroundColor());
         label.setSingleLine();
         label.setIncludeFontPadding(false);
+        // The taller lines of other scripts, such as Arabic, do not fit the label and would be cut off.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) label.setFallbackLineSpacing(false);
         label.setGravity(Gravity.CENTER);
         maxWidth = Math.max(1, maxWidth);
         if (SUBSCRIBERS_SUFFIX) {
@@ -611,13 +637,7 @@ final class ChannelSubscriberCount implements LineHeightSpan {
 
     private static void styleSubscription(View control) {
         // The subscribed bell uses a subdued fill; Subscribe uses the contrasting foreground.
-        boolean filled = ElementHostsPatch.getTexts(control).stream()
-                .anyMatch(text -> text != null && !text.toString().isBlank());
-        if (!filled && control instanceof ViewGroup group && group.getChildCount() == 1) {
-            filled = ElementHostsPatch.getTexts(group.getChildAt(0)).stream()
-                    .anyMatch(text -> text != null && !text.toString().isBlank());
-        }
-        ActionButtonOutline.applyWide(control, SUBSCRIBE_SHAPE, filled);
+        ActionButtonOutline.applyWide(control, SUBSCRIBE_SHAPE, hasLabel(control));
     }
 
     private record ChannelCell(ViewGroup header, View avatar, View control) {}
