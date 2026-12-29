@@ -1465,6 +1465,11 @@ public final class ShortsFilter extends Filter {
     }
 
     /**
+     * Label of the last action button while the labels are hidden. It is as high as the label it replaces.
+     */
+    private static final String BLANK_LABEL = " ";
+
+    /**
      * Injection point.
      * <p>
      * Removes the hidden components from the element of the Shorts player overlay.
@@ -1502,8 +1507,17 @@ public final class ShortsFilter extends Filter {
             for (ProtoNode item : getItems(metapanel)) {
                 filter.hideMetapanelComponents(item);
             }
+            ProtoNode lastLabel = null;
             for (ProtoNode item : getItems(actionBar)) {
-                hideActionBarComponents(item);
+                if (hideActionBarComponents(item)) {
+                    continue;
+                }
+                lastLabel = HIDE_SHORTS_ACTION_BUTTON_LABELS ? hideActionButtonLabel(item) : null;
+            }
+            // The buttons are placed from the bottom of the player up. Without the line of its label,
+            // the last button would be lower than with it, and all buttons above it too.
+            if (lastLabel != null) {
+                lastLabel.setText(BLANK_LABEL);
             }
             return element != null && ProtoNode.isModified(element) ? ProtoNode.write(element) : bytes;
         } catch (Exception ex) {
@@ -1595,7 +1609,10 @@ public final class ShortsFilter extends Filter {
         }
     }
 
-    private static void hideActionBarComponents(ProtoNode item) {
+    /**
+     * @return If the action button is hidden.
+     */
+    private static boolean hideActionBarComponents(ProtoNode item) {
         List<ProtoNode> model = item.parseChildren();
         final boolean hide;
         if (ProtoNode.field(model, LIKE_BUTTON_MODEL) != null) {
@@ -1609,7 +1626,7 @@ public final class ShortsFilter extends Filter {
             ProtoNode id = ProtoNode.field(button, BUTTON_ID_FIELD);
             String buttonId = id == null ? null : id.decodeText();
             if (buttonId == null) {
-                return;
+                return false;
             }
             hide = switch (buttonId) {
                 case "id.reel_comment_button" -> Settings.HIDE_SHORTS_COMMENTS_BUTTON.get();
@@ -1617,14 +1634,26 @@ public final class ShortsFilter extends Filter {
                 case "id.reel_share_button" -> Settings.HIDE_SHORTS_SHARE_BUTTON.get();
                 default -> false;
             };
-            ProtoNode label = ProtoNode.field(button, BUTTON_LABEL_FIELD);
-            if (!hide && HIDE_SHORTS_ACTION_BUTTON_LABELS && label != null && isLabel(label.decodeUtf8())) {
-                label.setText("");
-            }
         }
         if (hide) {
             item.remove();
         }
+        return hide;
+    }
+
+    /**
+     * Removes the text of the label of an action button.
+     *
+     * @return The label, or null if the button has none or it is a count, which is kept.
+     */
+    @Nullable
+    private static ProtoNode hideActionButtonLabel(ProtoNode item) {
+        ProtoNode label = ProtoNode.field(getFields(item.parseChildren(), BUTTON_MODEL), BUTTON_LABEL_FIELD);
+        if (label == null || !isLabel(label.decodeUtf8())) {
+            return null;
+        }
+        label.setText("");
+        return label;
     }
 
     /**
@@ -1647,7 +1676,8 @@ public final class ShortsFilter extends Filter {
      */
     public static CharSequence onLithoTextLoaded(ContextInterface contextInterface, CharSequence text) {
         try {
-            if (!HIDE_SHORTS_ACTION_BUTTON_LABELS || Utils.isEmpty(text)) {
+            // The blank label keeps the place of the last button.
+            if (!HIDE_SHORTS_ACTION_BUTTON_LABELS || Utils.isEmpty(text) || BLANK_LABEL.contentEquals(text)) {
                 return text;
             }
             StringBuilder path = contextInterface.patch_getPathBuilder();
