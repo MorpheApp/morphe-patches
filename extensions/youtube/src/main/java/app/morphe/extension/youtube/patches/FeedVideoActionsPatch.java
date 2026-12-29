@@ -464,15 +464,22 @@ public final class FeedVideoActionsPatch {
                 owner.removeOnAttachStateChangeListener(this);
             }
             added = false;
+            removeGlass();
             ownerRef.clear();
             watchLater.setPressed(false);
             queueButton.setPressed(false);
+        }
+
+        private void removeGlass() {
+            watchLater.glass.onBadgeRemoved();
+            queueButton.glass.onBadgeRemoved();
         }
 
         @Override
         public void onViewDetachedFromWindow(@NonNull View view) {
             view.getOverlay().remove(this);
             added = false;
+            removeGlass();
             watchLater.setPressed(false);
             queueButton.setPressed(false);
             if (gestureHostRef.get() == hostRef.get()) {
@@ -530,6 +537,7 @@ public final class FeedVideoActionsPatch {
             ViewGroup host = hostRef.get();
             if (host != null && FeedVideoCardsPatch.isPlaylistCard(host)) {
                 // The card is a playlist or a mix.
+                removeGlass();
                 return;
             }
             Rect bounds = getBounds();

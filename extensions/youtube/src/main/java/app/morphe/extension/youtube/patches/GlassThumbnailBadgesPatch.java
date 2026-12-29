@@ -488,7 +488,8 @@ public final class GlassThumbnailBadgesPatch {
                         // Drawn again once the video is copied.
                         return true;
                     }
-                    final int shownAlpha = GlassPlayerControlsPatch.getShownAlpha(blurAlpha, owner, null);
+                    final int shownAlpha = owner.isShown()
+                            ? GlassPlayerControlsPatch.getShownAlpha(blurAlpha, owner, null) : 0;
                     if (shownAlpha != shownBlurAlpha) {
                         shownBlurAlpha = shownAlpha;
                         if (blur != null) {
@@ -499,7 +500,8 @@ public final class GlassThumbnailBadgesPatch {
                     }
                 } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
                         && owner != null && owner.isAttachedToWindow() && blur != null) {
-                    final int shownAlpha = GlassPlayerControlsPatch.getShownAlpha(blurAlpha, owner, null);
+                    final int shownAlpha = owner.isShown()
+                            ? GlassPlayerControlsPatch.getShownAlpha(blurAlpha, owner, null) : 0;
                     if (shownAlpha != shownBlurAlpha) {
                         shownBlurAlpha = shownAlpha;
                         blur.setAlpha(shownAlpha);
@@ -571,6 +573,18 @@ public final class GlassThumbnailBadgesPatch {
                 windowBlur = null;
             }
             shownBlurAlpha = 0;
+        }
+
+        /**
+         * Must be called when the badge is no longer drawn, such as when it is removed from the overlay of the card.
+         * Nothing else removes the window blur while the card is shown, and it would stay without its badge.
+         */
+        void onBadgeRemoved() {
+            drewOverVideo = false;
+            drewVideoCopy = false;
+            waitsForVideo = false;
+            waitsForVideoCopy = false;
+            clearBlur();
         }
 
         private boolean drawGlass(Canvas canvas, View owner, RectF bounds, float[] radii,
@@ -1139,6 +1153,8 @@ public final class GlassThumbnailBadgesPatch {
             if (glass != null) {
                 owner.getOverlay().remove(glass);
                 durationGlasses.remove(owner);
+                glass.glass.onBadgeRemoved();
+                showPlayerBadge(owner);
             }
             return;
         }

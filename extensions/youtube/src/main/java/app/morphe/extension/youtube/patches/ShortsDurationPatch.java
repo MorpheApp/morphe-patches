@@ -351,6 +351,7 @@ public final class ShortsDurationPatch {
             cancelPendingFetch();
             endFadeIn();
             host.getOverlay().remove(this);
+            glass.onBadgeRemoved();
         }
 
         @Override
@@ -374,7 +375,11 @@ public final class ShortsDurationPatch {
 
         @Override
         public void draw(@NonNull Canvas canvas) {
-            if (duration == null || !confirmed || GlassThumbnailBadgesPatch.isDrawingCopy()) {
+            if (GlassThumbnailBadgesPatch.isDrawingCopy()) {
+                return;
+            }
+            if (duration == null || !confirmed) {
+                glass.onBadgeRemoved();
                 return;
             }
             Rect bounds = getBounds();
