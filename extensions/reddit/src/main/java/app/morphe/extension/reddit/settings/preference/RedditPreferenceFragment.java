@@ -81,12 +81,12 @@ public class RedditPreferenceFragment extends AbstractPreferenceFragment
 
         // Custom categories reference app specific Settings class.
         new AdsPreferenceCategory(context, preferenceScreen);
+        new GeneralPreferenceCategory(context, preferenceScreen);
         new FeedPreferenceCategory(context, preferenceScreen);
         new PostsPreferenceCategory(context, preferenceScreen);
         new CommentsPreferenceCategory(context, preferenceScreen);
         new MediaPreferenceCategory(context, preferenceScreen);
         new NavigationBarPreferenceCategory(context, preferenceScreen);
-        new GeneralPreferenceCategory(context, preferenceScreen);
         new MiscellaneousPreferenceCategory(context, preferenceScreen);
 
         if (RedditSettingsStyle.isModernStyle()) {

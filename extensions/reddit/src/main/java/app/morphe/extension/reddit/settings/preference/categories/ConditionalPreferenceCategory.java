@@ -108,6 +108,32 @@ public abstract class ConditionalPreferenceCategory extends PreferenceCategory {
         }
     }
 
+    /**
+     * Adds the settings of a section on its own sub-page with the modern style,
+     * otherwise to the flat list of the legacy settings.
+     */
+    protected void addSubPage(Context context, String pageKey, String titleKey, String summaryKey,
+                              Consumer<PreferenceGroup> populate) {
+        if (page == null) {
+            populate.accept(this);
+            return;
+        }
+
+        PreferenceScreen subPage = RedditSettingsStyle.createSubPage(
+                getPreferenceManager(),
+                context,
+                pageKey,
+                str(titleKey),
+                str(summaryKey)
+        );
+        // Add to this category so the sub-page row appears above all sections.
+        addPreference(subPage);
+        populate.accept(subPage);
+        if (subPage.getPreferenceCount() == 0) {
+            removePreference(subPage);
+        }
+    }
+
     protected void addSwitches(PreferenceGroup group, BooleanSetting... settings) {
         for (BooleanSetting setting : settings) {
             group.addPreference(new BooleanSettingPreference(getContext(), setting));

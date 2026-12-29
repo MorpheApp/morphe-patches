@@ -11,19 +11,25 @@ import android.content.Context;
 import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
 
+import app.morphe.extension.reddit.patches.AlwaysShowHidePatch;
 import app.morphe.extension.reddit.patches.CopyTextPatch;
 import app.morphe.extension.reddit.patches.DisablePostDetailSwipePatch;
 import app.morphe.extension.reddit.patches.DoubleTapUpvotePatch;
 import app.morphe.extension.reddit.patches.FlipPostActionBarPatch;
 import app.morphe.extension.reddit.patches.HidePostButtonsPatch;
+import app.morphe.extension.reddit.patches.HidePostHeaderElementsPatch;
+import app.morphe.extension.reddit.patches.HidePostMenuButtonPatch;
 import app.morphe.extension.reddit.patches.HideRelatedPostsSectionPatch;
 import app.morphe.extension.reddit.patches.PostSidePanelPatch;
 import app.morphe.extension.reddit.patches.QuickButtonsPatch;
+import app.morphe.extension.reddit.patches.ShowFlairsInHomeFeedPatch;
+import app.morphe.extension.reddit.patches.ShowPostTextInFeedPatch;
+import app.morphe.extension.reddit.patches.ShowViewCountPatch;
 import app.morphe.extension.reddit.patches.SwipePostsPatch;
-import app.morphe.extension.reddit.patches.SwipeUpForCommentsPatch;
 import app.morphe.extension.reddit.patches.VolumeKeyNavigationPatch;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.settings.preference.PostSidePanelWidthPreference;
+import app.morphe.extension.reddit.settings.preference.SeekBarSettingPreference;
 
 @SuppressWarnings("deprecation")
 public class PostsPreferenceCategory extends ConditionalPreferenceCategory {
@@ -37,8 +43,13 @@ public class PostsPreferenceCategory extends ConditionalPreferenceCategory {
         return HidePostButtonsPatch.isPatchIncluded() ||
                 QuickButtonsPatch.isPatchIncluded() ||
                 FlipPostActionBarPatch.isPatchIncluded() ||
+                HidePostMenuButtonPatch.isPatchIncluded() ||
+                AlwaysShowHidePatch.isPatchIncluded() ||
+                ShowViewCountPatch.isPatchIncluded() ||
+                HidePostHeaderElementsPatch.isPatchIncluded() ||
+                ShowFlairsInHomeFeedPatch.isPatchIncluded() ||
+                ShowPostTextInFeedPatch.isPatchIncluded() ||
                 DisablePostDetailSwipePatch.isPatchIncluded() ||
-                SwipeUpForCommentsPatch.isPatchIncluded() ||
                 DoubleTapUpvotePatch.isPatchIncluded() ||
                 PostSidePanelPatch.isPatchIncluded() ||
                 CopyTextPatch.isPatchIncluded() ||
@@ -49,7 +60,12 @@ public class PostsPreferenceCategory extends ConditionalPreferenceCategory {
 
     @Override
     public void addPreferences(Context context) {
-        addSection(context, "morphe_posts_section_buttons_title", this::addButtonsPreferences);
+        addSubPage(context, "morphe_posts_buttons_screen",
+                "morphe_posts_section_buttons_title", "morphe_posts_buttons_screen_summary",
+                this::addButtonsPreferences);
+        addSubPage(context, "morphe_posts_details_screen",
+                "morphe_posts_section_details_title", "morphe_posts_details_screen_summary",
+                group -> addDetailsPreferences(context, group));
         addSection(context, "morphe_posts_section_gestures_title", this::addGesturesPreferences);
         addSection(context, "morphe_posts_section_reading_title",
                 group -> addReadingPreferences(context, group));
@@ -82,15 +98,46 @@ public class PostsPreferenceCategory extends ConditionalPreferenceCategory {
                     Settings.FLIP_POST_ACTION_BAR,
                     Settings.SWAP_POST_VOTE_COMMENT_BUTTONS);
         }
+
+        if (HidePostMenuButtonPatch.isPatchIncluded()) {
+            addSwitches(group, Settings.HIDE_FEED_POST_MENU_BUTTON);
+        }
+
+        if (AlwaysShowHidePatch.isPatchIncluded()) {
+            addSwitches(group, Settings.ALWAYS_SHOW_HIDE);
+        }
+    }
+
+    private void addDetailsPreferences(Context context, PreferenceGroup group) {
+        if (ShowViewCountPatch.isPatchIncluded()) {
+            addList(group, Settings.VIEW_COUNT);
+        }
+
+        if (HidePostHeaderElementsPatch.isPatchIncluded()) {
+            addSwitches(group,
+                    Settings.HIDE_FEED_POST_USERNAME,
+                    Settings.HIDE_FEED_POST_USER_AVATAR,
+                    Settings.HIDE_FEED_POST_SUBREDDIT_ICON,
+                    Settings.HIDE_FEED_POST_MOD_BADGE,
+                    Settings.HIDE_FEED_POST_HEADER);
+        }
+
+        if (ShowFlairsInHomeFeedPatch.isPatchIncluded()) {
+            addSwitches(group, Settings.SHOW_FLAIRS_IN_HOME_FEED);
+        }
+
+        if (ShowPostTextInFeedPatch.isPatchIncluded()) {
+            addSwitches(group, Settings.SHOW_POST_TEXT_IN_FEED);
+            addIndentedPreference(group, new SeekBarSettingPreference(
+                    context,
+                    Settings.POST_TEXT_IN_FEED_MAX_LINES
+            ));
+        }
     }
 
     private void addGesturesPreferences(PreferenceGroup group) {
         if (DisablePostDetailSwipePatch.isPatchIncluded()) {
             addSwitches(group, Settings.DISABLE_POST_DETAIL_SWIPE);
-        }
-
-        if (SwipeUpForCommentsPatch.isPatchIncluded()) {
-            addSwitches(group, Settings.SWIPE_UP_FOR_COMMENTS);
         }
 
         if (DoubleTapUpvotePatch.isPatchIncluded()) {
