@@ -238,7 +238,13 @@ val lyricsPatch = patch(
                     SwitchPreference("morphe_music_lyrics_focus_spotlight", summary = true),
                     SwitchPreference("morphe_music_lyrics_blur_inactive", summary = true),
                     SwitchPreference("morphe_music_lyrics_line_scale", summary = true),
-                    SwitchPreference("morphe_music_lyrics_split_background", summary = true)
+                    SwitchPreference("morphe_music_lyrics_split_background", summary = true),
+                    NonInteractivePreference(
+                        key = "morphe_music_lyrics_tuning_params",
+                        tag = "app.morphe.extension.music.settings.preference.LyricsTuningParamsPreference",
+                        selectable = true,
+                        dependency = "morphe_music_lyrics_enabled"
+                    )
                 )
             ),
             PreferenceCategory(
@@ -351,6 +357,12 @@ val lyricsPatch = patch(
                     ),
                     SwitchPreference("morphe_music_lyrics_fullscreen_landscape_cover", summary = true),
                     NonInteractivePreference(
+                        key = "morphe_music_lyrics_cover_style_params",
+                        tag = "app.morphe.extension.music.settings.preference.LyricsCoverStyleParamsPreference",
+                        selectable = true,
+                        dependency = "morphe_music_lyrics_enabled"
+                    ),
+                    NonInteractivePreference(
                         key = "morphe_music_lyrics_word_cloud_stopwords",
                         tag = "app.morphe.extension.music.settings.preference.LyricsWordCloudStopwordsPreference",
                         selectable = true,
@@ -385,24 +397,6 @@ val lyricsPatch = patch(
                     TextPreference(
                         key = "morphe_music_lyrics_credit_line_regex",
                         inputType = InputType.TEXT_MULTI_LINE
-                    )
-                )
-            ),
-            PreferenceCategory(
-                key = "morphe_music_lyrics_section_advanced_tuning",
-                sorting = Sorting.UNSORTED,
-                preferences = setOf(
-                    NonInteractivePreference(
-                        key = "morphe_music_lyrics_tuning_params",
-                        tag = "app.morphe.extension.music.settings.preference.LyricsTuningParamsPreference",
-                        selectable = true,
-                        dependency = "morphe_music_lyrics_enabled"
-                    ),
-                    NonInteractivePreference(
-                        key = "morphe_music_lyrics_cover_style_params",
-                        tag = "app.morphe.extension.music.settings.preference.LyricsCoverStyleParamsPreference",
-                        selectable = true,
-                        dependency = "morphe_music_lyrics_enabled"
                     )
                 )
             ),

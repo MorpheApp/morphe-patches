@@ -26,6 +26,8 @@ import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.model.Word;
 import app.morphe.extension.music.patches.lyrics.parsers.LRCParser;
+import app.morphe.extension.music.patches.lyrics.parsers.LyricsFileFormat;
+import app.morphe.extension.music.patches.lyrics.parsers.TTMLGenerator;
 import app.morphe.extension.music.patches.lyrics.parsers.TTMLParser;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
@@ -57,12 +59,29 @@ public final class SpicyLyricsProvider implements LyricsProvider {
     private static final long RMM_THROTTLE_MS = 1000;
     private static final AtomicLong lastRmmRequestTime = new AtomicLong();
 
-    static String lrcFormat(List<LyricsLine> lines) {
-        StringBuilder sb = new StringBuilder();
-        for (LyricsLine line : lines) {
-            sb.append(LRCParser.formatLine(line)).append('\n');
+    /** Keeps every branch in the documented raw format so the cache can reread word timings. */
+    static Lyrics asTtml(Lyrics parsed) {
+        String ttml = TTMLGenerator.generate(parsed, null, null, null, null, null, null,
+                LyricsFileFormat.UNCHANGED);
+        if (ttml == null) return parsed;
+        return new Lyrics(parsed.lines(), parsed.providerName(), parsed.synced(),
+                parsed.romanization(), parsed.translations(), parsed.romanizations(),
+                parsed.songwriters(), parsed.credits(), ttml, "ttml", parsed.sourceUrl(),
+                parsed.about(), parsed.agentNames());
+    }
+
+    /** Static payloads ship untimed lines in {@code Lines[].Text}. */
+    static List<LyricsLine> parseStaticLines(@Nullable JSONArray lines) {
+        List<LyricsLine> out = new ArrayList<>();
+        if (lines == null) return out;
+        for (JSONObject entry : JsonUtils.objects(lines)) {
+            String text = entry.optString("Text", "").trim();
+            if (!text.isEmpty()) {
+                out.add(new LyricsLine(LyricsLine.NO_TIME, LyricsLine.NO_TIME, text, List.of(),
+                        null, false, false, null));
+            }
         }
-        return sb.toString();
+        return out;
     }
 
     /** A publishable key is the only key type a client may ship. */
@@ -275,8 +294,11 @@ public final class SpicyLyricsProvider implements LyricsProvider {
     }
 
     @Nullable
-    private static Lyrics buildOfficialLyrics(JSONObject body) {
-        List<LyricsLine> lines = parseContent(body.optJSONArray("Content"));
+    static Lyrics buildOfficialLyrics(JSONObject body) {
+        boolean isStatic = "Static".equals(body.optString("Type"));
+        List<LyricsLine> lines = isStatic
+                ? parseStaticLines(body.optJSONArray("Lines"))
+                : parseContent(body.optJSONArray("Content"));
         if (lines.isEmpty()) {
             return null;
         }
@@ -301,10 +323,10 @@ public final class SpicyLyricsProvider implements LyricsProvider {
             }
         }
 
-        return new Lyrics(lines, providerName, true, null, null, null,
+        return asTtml(new Lyrics(lines, providerName, !isStatic, null, null, null,
                 songwriters(body.optJSONArray("SongWriters")),
                 credits.isEmpty() ? null : credits,
-                lrcFormat(lines), "lrc", sourceUrl, null, null);
+                null, null, sourceUrl, null, null));
     }
 
     @Nullable
@@ -358,7 +380,7 @@ public final class SpicyLyricsProvider implements LyricsProvider {
 
     /** The keyless RMM Revival response, used when the official API cannot answer. */
     @Nullable
-    private static Lyrics buildFallbackLyrics(JSONObject root) {
+    static Lyrics buildFallbackLyrics(JSONObject root) {
         if (!root.optBoolean("hasLyrics", false)) {
             return null;
         }
@@ -397,17 +419,16 @@ public final class SpicyLyricsProvider implements LyricsProvider {
 
         List<LyricsLine> lineLevel = parseLineLyrics(root);
         if (lineLevel != null) {
-            String raw = lrcFormat(lineLevel);
-            return new Lyrics(lineLevel, providerName, true, null, null, null,
-                    jsonSongwriters, credits, raw, "lrc", sourceUrl, null, null);
+            return asTtml(new Lyrics(lineLevel, providerName, true, null, null, null,
+                    jsonSongwriters, credits, null, null, sourceUrl, null, null));
         }
 
         String syncedLyrics = root.optString("syncedLyrics", "");
         if (!syncedLyrics.isEmpty()) {
             List<LyricsLine> lines = LRCParser.parseSynced(syncedLyrics);
             if (!lines.isEmpty()) {
-                return new Lyrics(lines, providerName, true, null, null, null,
-                        jsonSongwriters, credits, syncedLyrics, "lrc", sourceUrl, null, null);
+                return asTtml(new Lyrics(lines, providerName, true, null, null, null,
+                        jsonSongwriters, credits, null, null, sourceUrl, null, null));
             }
         }
 
@@ -415,8 +436,8 @@ public final class SpicyLyricsProvider implements LyricsProvider {
         if (!plainLyrics.isEmpty()) {
             List<LyricsLine> lines = LRCParser.parsePlain(plainLyrics);
             if (!lines.isEmpty()) {
-                return new Lyrics(lines, providerName, false, null, null, null,
-                        jsonSongwriters, credits, plainLyrics, "txt", sourceUrl, null, null);
+                return asTtml(new Lyrics(lines, providerName, false, null, null, null,
+                        jsonSongwriters, credits, null, null, sourceUrl, null, null));
             }
         }
 

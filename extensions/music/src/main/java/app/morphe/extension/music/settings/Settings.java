@@ -193,7 +193,7 @@ public class Settings extends SharedYouTubeSettings {
     /** Fullscreen landscape cover preset; its parameters are kept per style in LYRICS_COVER_STYLE_PARAMS. */
     public static final StringSetting LYRICS_COVER_STYLE = new StringSetting("morphe_music_lyrics_cover_style", CoverStyleConfig.DEFAULT_STYLE, false, parent(LYRICS_ENABLED));
     /** Per-style cover parameters as a JSON map; editable from the cards/fullscreen settings entry. */
-    public static final StringSetting LYRICS_COVER_STYLE_PARAMS = new StringSetting("morphe_music_lyrics_cover_style_params", CoverStyleConfig.DEFAULT_PARAMS_JSON, false, parent(LYRICS_ENABLED));
+    public static final StringSetting LYRICS_COVER_STYLE_PARAMS = new StringSetting("morphe_music_lyrics_cover_style_params", CoverStyleConfig.DEFAULT_PARAMS_JSON, false, parentsAll(parent(LYRICS_ENABLED), parent(LYRICS_FULLSCREEN_LANDSCAPE_COVER)));
     /** Tuning variables for lyric visuals (spring, glow, gradient stops, scale) as one JSON map. */
     public static final StringSetting LYRICS_TUNING_PARAMS = new StringSetting("morphe_music_lyrics_tuning_params", LyricsTuningConfig.DEFAULT_PARAMS_JSON, false, parent(LYRICS_ENABLED));
     public static final BooleanSetting LYRICS_SHOW_SECTION = new BooleanSetting("morphe_music_lyrics_show_section", FALSE, false, parent(LYRICS_ENABLED));
