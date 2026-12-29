@@ -258,6 +258,12 @@ public final class PageAmbientColors {
     private static final int WATCH_PLAYER_ID = ResourceUtils.getIdentifier(ResourceType.ID, "watch_player");
     /** Darkens the content of the watch page while a panel is open over it, and keeps its color. */
     private static final int WATCH_PANEL_SCRIM_ID = ResourceUtils.getIdentifier(ResourceType.ID, "watch_panel_scrim");
+    /** The status bar above the player, which YouTube's own Ambient mode lights. */
+    private static final int WATCH_STATUS_BAR_ID = ResourceUtils.getIdentifier(ResourceType.ID, "watch_status_bar_view");
+    /** The content of the watch page below the player. */
+    private static final int WATCH_PANEL_ID = ResourceUtils.getIdentifier(ResourceType.ID, "watch_panel");
+    private static WeakReference<View> watchStatusBarRef = new WeakReference<>(null);
+    private static WeakReference<View> watchPanelRef = new WeakReference<>(null);
     /** The page the watch page was opened over, which is shown again once the player leaves the watch page. */
     private static WeakReference<Object> pageBehindWatchRef = new WeakReference<>(null);
     /** The content of the watch page is made after the player is maximized, so it is looked for again a few times. */
@@ -591,6 +597,10 @@ public final class PageAmbientColors {
                 }
                 invalidateToolbar();
             }));
+            PlayerType.getOnChange().addObserver(type -> Utils.runOnMainThreadNowOrLater(() -> {
+                View statusBar = watchStatusBarRef.get();
+                if (statusBar != null && isPlayerOnWatchPage()) statusBar.setAlpha(1);
+            }));
         }
         if (WATCH_ENABLED) {
             PlayerType.getOnChange().addObserver(type -> Utils.runOnMainThreadNowOrLater(PageAmbientColors::updateWatchPage));
@@ -735,6 +745,30 @@ public final class PageAmbientColors {
         PlayerType type = PlayerType.getCurrent();
         return type == PlayerType.WATCH_WHILE_MAXIMIZED || type == PlayerType.WATCH_WHILE_FULLSCREEN
                 || type == PlayerType.WATCH_WHILE_SLIDING_MAXIMIZED_FULLSCREEN;
+    }
+
+    /**
+     * The content of the watch page fades out as soon as the player leaves for the miniplayer, but the app fades
+     * the light above the player only with the position of the player, so it would cover the glow of the page
+     * below it until the player is minimized. The app does not change the alpha of the view that holds the light.
+     */
+    private static void fadeWatchStatusBar(View root) {
+        if (isPlayerOnWatchPage() || WATCH_STATUS_BAR_ID == 0 || WATCH_PANEL_ID == 0) return;
+        View statusBar = watchStatusBarRef.get();
+        View panel = watchPanelRef.get();
+        if (statusBar == null || panel == null || !statusBar.isAttachedToWindow() || !panel.isAttachedToWindow()) {
+            View window = root.getRootView();
+            statusBar = window.findViewById(WATCH_STATUS_BAR_ID);
+            panel = window.findViewById(WATCH_PANEL_ID);
+            if (statusBar == null || panel == null) return;
+            watchStatusBarRef = new WeakReference<>(statusBar);
+            watchPanelRef = new WeakReference<>(panel);
+        }
+        float alpha = panel.isShown() ? 1 : 0;
+        for (View view = panel; alpha > 0 && view != null; view = view.getParent() instanceof View parent ? parent : null) {
+            alpha *= view.getAlpha();
+        }
+        if (statusBar.getAlpha() != alpha) statusBar.setAlpha(alpha);
     }
 
     /**
@@ -1972,7 +2006,10 @@ public final class PageAmbientColors {
                     return;
                 }
                 // The status bar of the watch page is above the player.
-                if (page != Page.WATCH) updateStatusBar(true);
+                if (page != Page.WATCH) {
+                    updateStatusBar(true);
+                    fadeWatchStatusBar(root);
+                }
                 rewrapAroundViews(root);
                 View paneBackground = paneBackgroundRef.get();
                 if (paneBackground != null && paneBackground.getVisibility() == View.VISIBLE
