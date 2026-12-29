@@ -181,7 +181,7 @@ public final class LyricsManager {
     private int explicitSeekGeneration;
     private int temporaryOffsetMs = 0;
     /** Saved timing offset of the audio output that is playing. */
-    private int deviceOffsetMs;
+    private volatile int deviceOffsetMs;
     private volatile boolean phase2Done;
     /**
      * Set to the id of a lookup whose job is only to fill the queue, because the lyric

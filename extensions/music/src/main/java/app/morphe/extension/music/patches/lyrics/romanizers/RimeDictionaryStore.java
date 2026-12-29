@@ -104,6 +104,7 @@ public final class RimeDictionaryStore {
      * be made to fill the disk.
      */
     private static final long MAX_SOURCE_BYTES = 64L << 20;
+    private static final int MAX_ZIP_ENTRIES = 1024;
     /** Forwards progress only: a per-table "ready" would end the batch early. */
     private static final RomanizationDictionary.Listener BATCH_PROGRESS = new RomanizationDictionary.Listener() {
         @Override
@@ -589,7 +590,7 @@ public final class RimeDictionaryStore {
         table.build(directory, lang.url, lang.archive,
                 (archive, builder, buildListener) -> addWords(lang.url, archive, builder,
                         buildListener, isWanted),
-                listener, lang.custom ? MAX_SOURCE_BYTES : Long.MAX_VALUE, isWanted);
+                listener, MAX_SOURCE_BYTES, isWanted);
         if (!isCurrent(lang)) {
             // Taken away while it was built, and nothing else would delete the table anymore.
             removeFiles(lang);
@@ -651,6 +652,9 @@ public final class RimeDictionaryStore {
      * any YAML is only a fallback.
      */
     private static ZipEntry findWordList(ZipFile zip) throws IOException {
+        if (zip.size() > MAX_ZIP_ENTRIES) {
+            throw new IOException("archive has more than " + MAX_ZIP_ENTRIES + " entries");
+        }
         ZipEntry fallback = null;
         for (ZipEntry entry : Collections.list(zip.entries())) {
             if (entry.isDirectory()) continue;
@@ -669,10 +673,31 @@ public final class RimeDictionaryStore {
         if (url == null) return null;
         try {
             return RomanizationDictionary.withRetries(fileName, isWanted,
-                    () -> RomanizationDictionary.openConnection(url, fileName).getInputStream());
+                    () -> RomanizationDictionary.openConnection(url, fileName,
+                            target -> isAllowedImportRedirect(listUrl, target)).getInputStream());
         } catch (FileNotFoundException ex) {
             Logger.printDebug(() -> "No word list at " + url, ex);
             return null;
+        }
+    }
+
+    /** Allows same-folder redirects and HTTPS mirrors of the exact list, never an http downgrade. */
+    static boolean isAllowedImportRedirect(String listUrl, String target) {
+        try {
+            java.net.URI base = new java.net.URI(listUrl);
+            java.net.URI dest = new java.net.URI(target);
+            String basePath = base.getPath();
+            if (basePath == null || base.getHost() == null || dest.getHost() == null) return false;
+            if (!"https".equals(dest.getScheme())) return false;
+            String destPath = dest.normalize().getPath();
+            if (destPath == null) return false;
+            if (base.getHost().equalsIgnoreCase(dest.getHost())) {
+                int slash = basePath.lastIndexOf('/');
+                return slash >= 0 && destPath.startsWith(basePath.substring(0, slash + 1));
+            }
+            return destPath.equals(base.normalize().getPath());
+        } catch (Exception ex) {
+            return false;
         }
     }
 

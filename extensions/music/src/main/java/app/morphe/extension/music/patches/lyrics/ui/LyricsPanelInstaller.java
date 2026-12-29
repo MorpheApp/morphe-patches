@@ -151,6 +151,7 @@ public final class LyricsPanelInstaller {
                 return;
             }
             if (Settings.LYRICS_ENABLED.key.equals(key)) {
+                LyricsOutputDeviceMonitor.setEnabled(Settings.LYRICS_ENABLED.get());
                 if (Settings.LYRICS_ENABLED.get()) {
                     if (isLyricsPanelOpen()) {
                         onLyricsPanelDetected();
@@ -160,7 +161,6 @@ public final class LyricsPanelInstaller {
                     uninstallLyricsPanel();
                     DeviceLyricsTab.removeTabs();
                 }
-                LyricsOutputDeviceMonitor.setEnabled(Settings.LYRICS_ENABLED.get());
                 MiniplayerLyrics.onSettingsChanged();
                 PlayerLiveLyricsView.onSettingsChanged(false);
                 return;

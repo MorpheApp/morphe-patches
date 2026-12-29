@@ -376,11 +376,11 @@ public class LyricsBackgroundPreference extends Preference {
             final boolean fullscreenSaved = fullscreen == null || fullscreen.savePhoto(appContext);
 
             Utils.runOnMainThread(() -> {
+                Settings.LYRICS_PANEL_BG_SEPARATE.save(separate);
                 panel.saveSettings();
                 if (fullscreen != null) {
                     fullscreen.saveSettings();
                 }
-                Settings.LYRICS_PANEL_BG_SEPARATE.save(separate);
                 LyricsBackgroundStyle.notifyPhotoChanged();
                 notifyChanged();
                 if (!panelSaved || !fullscreenSaved) {

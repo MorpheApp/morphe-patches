@@ -65,9 +65,10 @@ public record LyricsOutputDevice(String key, String label) {
     /** {@return the device, or null if it does not play music} */
     @Nullable
     static LyricsOutputDevice from(AudioDeviceInfo info) {
+        CharSequence product = info.getProductName();
         return from(info.getType(),
                 Build.VERSION.SDK_INT >= Build.VERSION_CODES.P ? info.getAddress() : "",
-                info.getProductName().toString());
+                product == null ? "" : product.toString());
     }
 
     @Nullable

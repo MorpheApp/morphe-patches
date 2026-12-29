@@ -534,6 +534,9 @@ public final class LyricsAppearanceUi {
         } catch (WindowManager.BadTokenException ex) {
             onCleanup.run();
             Logger.printDebug(() -> "Could not show dialog: " + title, ex);
+        } catch (RuntimeException ex) {
+            onCleanup.run();
+            throw ex;
         }
     }
 

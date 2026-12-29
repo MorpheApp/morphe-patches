@@ -331,6 +331,21 @@ public class RimeDictionaryStoreTest {
     }
 
     @Test
+    public void redirectGuardStaysBesideTheList() {
+        String base = "https://example.com/rime/main/example.dict.yaml";
+        assertTrue(RimeDictionaryStore.isAllowedImportRedirect(base,
+                "https://example.com/rime/main/part.dict.yaml"));
+        assertTrue(RimeDictionaryStore.isAllowedImportRedirect(base,
+                "https://cdn.example.net/rime/main/example.dict.yaml"));
+        assertFalse(RimeDictionaryStore.isAllowedImportRedirect(base,
+                "https://other.example/rime/main/part.dict.yaml"));
+        assertFalse(RimeDictionaryStore.isAllowedImportRedirect(base,
+                "https://example.com/rime/other/part.dict.yaml"));
+        assertFalse(RimeDictionaryStore.isAllowedImportRedirect(base,
+                "http://example.com/rime/main/part.dict.yaml"));
+    }
+
+    @Test
     public void batchReportsPartialSuccess() throws Exception {
         String dict = "---\nname: a\n...\n字\tzi6\n";
         Requester.setConnectionProvider(url -> url.getPath().endsWith("/a.dict.yaml")

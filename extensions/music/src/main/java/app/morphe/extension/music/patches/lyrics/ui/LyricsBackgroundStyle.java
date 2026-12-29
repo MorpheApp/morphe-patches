@@ -168,13 +168,21 @@ public final class LyricsBackgroundStyle {
     /** Call when a photo or font the settings previews draw with was loaded, which no setting tells. */
     static void notifyPreviews() {
         for (Runnable listener : previewListeners) {
-            listener.run();
+            try {
+                listener.run();
+            } catch (Exception ex) {
+                Logger.printDebug(() -> "Lyrics preview listener failed", ex);
+            }
         }
     }
 
     public static void notifyStyleChanged() {
         if (styleChangedListener != null) {
-            styleChangedListener.run();
+            try {
+                styleChangedListener.run();
+            } catch (Exception ex) {
+                Logger.printDebug(() -> "Lyrics style listener failed", ex);
+            }
         }
     }
 
