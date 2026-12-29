@@ -1709,6 +1709,33 @@ Lyrics come from third-party services that are not affiliated with, sponsored, o
     <string name="morphe_music_smart_downloads_only_opened">Only opened, forgotten after today</string>
     <string name="morphe_music_smart_downloads_clear_opened">Clear unplayed</string>
     <string name="morphe_music_smart_downloads_toast_opened_cleared">%s unplayed songs cleared</string>
+    <string name="morphe_music_smart_downloads_sync_category_title">Cloud backup &amp; sync</string>
+    <string name="morphe_music_smart_downloads_cloud_sync_title">Google account sync</string>
+    <string name="morphe_music_smart_downloads_cloud_sync_summary">Automatically back up and restore the songs of Smart downloads, with their names, likes and play history, in the description of a private playlist of your YouTube account</string>
+    <string name="morphe_music_smart_downloads_sync_schedule_title">Automatic backup</string>
+    <string name="morphe_music_smart_downloads_sync_schedule_entry_daily">Daily</string>
+    <string name="morphe_music_smart_downloads_sync_schedule_entry_weekly">Weekly</string>
+    <string name="morphe_music_smart_downloads_sync_schedule_entry_monthly">Monthly</string>
+    <string name="morphe_music_smart_downloads_sync_schedule_entry_manual">Manual only</string>
+    <string name="morphe_music_smart_downloads_sync_now_title">Back up now</string>
+    <string name="morphe_music_smart_downloads_sync_now_summary">Save the songs of Smart downloads to your account</string>
+    <string name="morphe_music_smart_downloads_sync_never">Last backup: Never</string>
+    <string name="morphe_music_smart_downloads_sync_last_format">Last backup: %s</string>
+    <string name="morphe_music_smart_downloads_restore_now_title">Restore from Google account</string>
+    <string name="morphe_music_smart_downloads_restore_now_summary">Add the songs of the backup to the songs on this device</string>
+    <string name="morphe_music_smart_downloads_sync_backing_up">Backing up Smart downloads…</string>
+    <string name="morphe_music_smart_downloads_sync_restoring">Checking your account for a backup…</string>
+    <string name="morphe_music_smart_downloads_sync_session_not_ready">Sign in and open Home or play a song first, then try again</string>
+    <string name="morphe_music_smart_downloads_sync_backup_success">%s songs of Smart downloads backed up to your account</string>
+    <string name="morphe_music_smart_downloads_sync_backup_failed">Backup failed. Check the connection and try again</string>
+    <string name="morphe_music_smart_downloads_sync_restore_failed">Restore failed. Check the connection and try again</string>
+    <string name="morphe_music_smart_downloads_sync_no_songs">Smart downloads has no songs to back up</string>
+    <string name="morphe_music_smart_downloads_sync_no_backup_found">No backup found in this account</string>
+    <string name="morphe_music_smart_downloads_sync_other_account_title">Backup not found</string>
+    <string name="morphe_music_smart_downloads_sync_other_account_message">The backup playlist of this device was not found in this account. It was changed or deleted, or another account is signed in.\n\nUse this account for the backup from now on?</string>
+    <string name="morphe_music_smart_downloads_sync_welcome_message">Hey I\'m back with your Favorites! Restored %1$s songs (%2$s queued to download).</string>
+    <string name="morphe_music_smart_downloads_sync_banner_title">Hey I\'m back with your Favorites!</string>
+    <string name="morphe_music_smart_downloads_sync_banner_subtitle">Missed you too! Your favorite Smart downloads are right back here.</string>
 
     <!-- misc.assistant.settingsAssistantPatch -->
     <string name="morphe_settings_assistant_hint">e.g. hide the upgrade button, show lyrics, skip sponsored segments</string>

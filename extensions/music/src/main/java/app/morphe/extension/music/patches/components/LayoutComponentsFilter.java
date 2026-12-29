@@ -13,6 +13,7 @@ import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
+import app.morphe.extension.music.patches.smartdownloads.sync.SmartSyncManager;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
@@ -212,7 +213,8 @@ public final class LayoutComponentsFilter extends Filter {
     public static boolean isHideLibraryItemsEnabled() {
         return Settings.HIDE_LIBRARY_ARTISTS.get()
                 || Settings.HIDE_LIBRARY_EPISODES_FOR_LATER.get()
-                || Settings.HIDE_LIBRARY_LIKED_MUSIC.get();
+                || Settings.HIDE_LIBRARY_LIKED_MUSIC.get()
+                || SmartSyncManager.isHidingPlaylist();
     }
 
     /**
@@ -228,7 +230,8 @@ public final class LayoutComponentsFilter extends Filter {
             case EPISODES_FOR_LATER_BROWSE_ID -> Settings.HIDE_LIBRARY_EPISODES_FOR_LATER.get();
             case LIKED_MUSIC_BROWSE_ID -> Settings.HIDE_LIBRARY_LIKED_MUSIC.get();
             default -> browseId.startsWith(ARTIST_BROWSE_ID_PREFIX)
-                    && Settings.HIDE_LIBRARY_ARTISTS.get();
+                    ? Settings.HIDE_LIBRARY_ARTISTS.get()
+                    : SmartSyncManager.isHiddenPlaylist(browseId);
         };
         if (hide) {
             Logger.printDebug(() -> "Hiding Library item: " + browseId);

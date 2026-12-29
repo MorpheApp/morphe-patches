@@ -29,6 +29,8 @@ import java.util.concurrent.TimeUnit;
 import app.morphe.extension.music.patches.lyrics.DownloadLyricsSync;
 import app.morphe.extension.music.patches.smartdownloads.SmartCleanupEngine.CleanupMode;
 import app.morphe.extension.music.patches.smartdownloads.SmartCleanupEngine.StorageMode;
+import app.morphe.extension.music.patches.smartdownloads.sync.SmartSyncManager;
+import app.morphe.extension.music.patches.smartdownloads.sync.SmartSyncPayload;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.shared.Logger;
@@ -331,7 +333,10 @@ public final class SmartDownloadsManager {
         final long now = System.currentTimeMillis();
         if (now - lastMaintenanceMs >= MAINTENANCE_INTERVAL_MS) {
             lastMaintenanceMs = now;
-            executor.execute(this::runMaintenance);
+            executor.execute(() -> {
+                runMaintenance();
+                SmartSyncManager.runIfDue();
+            });
         }
     }
 
@@ -436,7 +441,10 @@ public final class SmartDownloadsManager {
      */
     public void setEnabled(boolean enabled) {
         Settings.SMART_DOWNLOADS.save(enabled);
-        if (enabled) worker.resume();
+        if (enabled) {
+            worker.resume();
+            SmartSyncManager.runIfDue();
+        }
         SmartDownloadsToolbarButton.update();
     }
 
@@ -749,6 +757,24 @@ public final class SmartDownloadsManager {
     public SmartDownloadStore.RestoreResult importBackup() {
         SmartDownloadStore.RestoreResult result = store.importBackup();
         if (result == null) return null;
+        requeueRestoredTracks(result);
+        return result;
+    }
+
+    public SmartSyncPayload exportSyncPayload() {
+        return store.exportSyncPayload(getQueuedIds());
+    }
+
+    /**
+     * Adds the songs of a cloud backup, and downloads the songs that were downloaded or pinned.
+     */
+    public SmartDownloadStore.RestoreResult restoreSyncPayload(SmartSyncPayload backup) {
+        SmartDownloadStore.RestoreResult result = store.restoreSyncPayload(backup, getQueuedIds());
+        requeueRestoredTracks(result);
+        return result;
+    }
+
+    private void requeueRestoredTracks(SmartDownloadStore.RestoreResult result) {
         final int threshold = getPlayThreshold();
         for (String videoId : result.requeueVideoIds) {
             SmartDownloadTrack track = store.getTrack(videoId);
@@ -757,7 +783,6 @@ public final class SmartDownloadsManager {
                         track.recommendationScore);
             }
         }
-        return result;
     }
 
     public String getStatusSummary() {

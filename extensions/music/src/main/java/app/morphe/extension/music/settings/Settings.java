@@ -43,6 +43,7 @@ import app.morphe.extension.music.patches.lyrics.ui.LyricsBackgroundStyle.StyleA
 import app.morphe.extension.music.patches.smartdownloads.SmartCleanupEngine.CleanupMode;
 import app.morphe.extension.music.patches.smartdownloads.SmartCleanupEngine.StorageMode;
 import app.morphe.extension.music.patches.smartdownloads.SmartDownloadsManager;
+import app.morphe.extension.music.patches.smartdownloads.sync.SmartSyncManager;
 import app.morphe.extension.music.patches.soundproof.domain.AiDetectionPolicy;
 import app.morphe.extension.music.patches.uploaddate.ShowUploadDatePatch.UploadDateFormat;
 import app.morphe.extension.music.sponsorblock.MusicSponsorBlockConfig;
@@ -53,6 +54,7 @@ import app.morphe.extension.shared.settings.BooleanSetting;
 import app.morphe.extension.shared.settings.EnumSetting;
 import app.morphe.extension.shared.settings.FloatSetting;
 import app.morphe.extension.shared.settings.IntegerSetting;
+import app.morphe.extension.shared.settings.LongSetting;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.settings.preference.ColorListPreference;
@@ -689,6 +691,19 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting SMART_DOWNLOADS_BATTERY_GUARD = new BooleanSetting("morphe_music_smart_downloads_battery_guard", TRUE, parent(SMART_DOWNLOADS));
     public static final BooleanSetting SMART_DOWNLOADS_TOOLBAR_BUTTON = new BooleanSetting("morphe_music_smart_downloads_toolbar_button", TRUE, parent(SMART_DOWNLOADS));
     public static final BooleanSetting SMART_DOWNLOADS_RECOMMENDATIONS = new BooleanSetting("morphe_music_smart_downloads_recommendations", TRUE, parent(SMART_DOWNLOADS));
+    public static final BooleanSetting SMART_DOWNLOADS_CLOUD_SYNC = new BooleanSetting("morphe_music_smart_downloads_cloud_sync", FALSE, parent(SMART_DOWNLOADS));
+    public static final EnumSetting<SmartSyncManager.Schedule> SMART_DOWNLOADS_SYNC_SCHEDULE = new EnumSetting<>("morphe_music_smart_downloads_sync_schedule", SmartSyncManager.Schedule.DAILY, parentsAll(SMART_DOWNLOADS, SMART_DOWNLOADS_CLOUD_SYNC));
+    /** Id of the playlist that has the backup of this device, or empty if there is none yet. */
+    public static final StringSetting SMART_DOWNLOADS_SYNC_PLAYLIST_ID = new StringSetting("morphe_music_smart_downloads_sync_playlist_id", "", false, ImportExport.EXCLUDE);
+    public static final LongSetting SMART_DOWNLOADS_SYNC_LAST_BACKUP_MS = new LongSetting("morphe_music_smart_downloads_sync_last_backup_ms", 0L, false, ImportExport.EXCLUDE);
+    /** When the backup was made that has no songs this device does not know. */
+    public static final LongSetting SMART_DOWNLOADS_SYNC_KNOWN_BACKUP_SEC = new LongSetting("morphe_music_smart_downloads_sync_known_backup_sec", 0L, false, ImportExport.EXCLUDE);
+    /** Hash of the songs on this device when they were backed up. */
+    public static final StringSetting SMART_DOWNLOADS_SYNC_CONTENT_HASH = new StringSetting("morphe_music_smart_downloads_sync_content_hash", "", false, ImportExport.EXCLUDE);
+    /** If the backup was restored on this device, or there was none. */
+    public static final BooleanSetting SMART_DOWNLOADS_SYNC_RESTORE_CHECKED = new BooleanSetting("morphe_music_smart_downloads_sync_restore_checked", FALSE, false, ImportExport.EXCLUDE);
+    /** If the dashboard has to tell that songs were restored. */
+    public static final BooleanSetting SMART_DOWNLOADS_SYNC_WELCOME_PENDING = new BooleanSetting("morphe_music_smart_downloads_sync_welcome_pending", FALSE, false, ImportExport.EXCLUDE);
 
     // Ask Music
     public static final BooleanSetting ASK_MUSIC_ENABLED = new BooleanSetting("morphe_music_ask_music_enabled", FALSE, true);

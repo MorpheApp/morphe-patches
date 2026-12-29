@@ -25,9 +25,13 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 
+import app.morphe.extension.music.patches.smartdownloads.sync.SmartSyncManager;
+import app.morphe.extension.music.patches.smartdownloads.sync.SmartSyncPayload;
+import app.morphe.extension.music.patches.smartdownloads.sync.SmartSyncPayload.SyncTrack;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.utils.AtomicFiles;
@@ -107,11 +111,15 @@ public final class SmartDownloadStore {
         AtomicFile file = indexFile();
         if (file == null || !file.getBaseFile().exists()) {
             lastPersonalizationResetMs = System.currentTimeMillis();
+            SmartSyncManager.onSongsLost();
             return;
         }
         try {
             String json = AtomicFiles.readText(file);
-            if (json.isEmpty()) return;
+            if (json.isEmpty()) {
+                SmartSyncManager.onSongsLost();
+                return;
+            }
             JSONObject root = new JSONObject(json);
             lastPersonalizationResetMs = root.optLong("lastPersonalizationResetMs", System.currentTimeMillis());
             JSONArray array = root.optJSONArray("tracks");
@@ -131,6 +139,7 @@ public final class SmartDownloadStore {
             }
         } catch (Exception ex) {
             Logger.printException(() -> "SmartDownloadStore: failed to load index.json", ex);
+            SmartSyncManager.onSongsLost();
         }
     }
 
@@ -557,6 +566,74 @@ public final class SmartDownloadStore {
             Logger.printException(() -> "SmartDownloadStore: importBackup failed", ex);
             return null;
         }
+    }
+
+    /**
+     * @param queuedIds Songs waiting to be downloaded, which are backed up as downloaded songs.
+     * @return The songs for the cloud backup, without the songs that were only opened.
+     */
+    synchronized SmartSyncPayload exportSyncPayload(Set<String> queuedIds) {
+        ensureLoaded();
+        SmartSyncPayload payload = new SmartSyncPayload(
+                TimeUnit.MILLISECONDS.toSeconds(System.currentTimeMillis()));
+        for (SmartDownloadTrack track : tracks.values()) {
+            final boolean queued = queuedIds.contains(track.videoId);
+            if (track.isOnlyOpened() && !queued) continue;
+
+            int flags = 0;
+            if (track.isCached || track.isDownloading || queued) flags |= SmartSyncPayload.FLAG_CACHED;
+            if (track.isLiked) flags |= SmartSyncPayload.FLAG_LIKED;
+            if (track.isPinned) flags |= SmartSyncPayload.FLAG_PINNED;
+            if (track.isProtected) flags |= SmartSyncPayload.FLAG_PROTECTED;
+            if (track.isExcluded) flags |= SmartSyncPayload.FLAG_EXCLUDED;
+            if (track.isRecommended) flags |= SmartSyncPayload.FLAG_RECOMMENDED;
+            payload.add(new SyncTrack(track.videoId, flags, track.playCount, track.activeDayCount,
+                    TimeUnit.MILLISECONDS.toSeconds(track.lastPlayedMs), track.title, track.artist));
+        }
+        return payload;
+    }
+
+    /**
+     * Adds the songs of a cloud backup. Songs that are only on this device are kept.
+     */
+    synchronized RestoreResult restoreSyncPayload(SmartSyncPayload backup, Set<String> queuedIds) {
+        SmartSyncPayload merged = SmartSyncPayload.merge(exportSyncPayload(queuedIds), backup);
+        final long now = System.currentTimeMillis();
+        List<String> requeue = new ArrayList<>();
+        for (String videoId : backup.tracks.keySet()) {
+            SyncTrack synced = Objects.requireNonNull(merged.tracks.get(videoId));
+            // The clock of the device that made the backup can be wrong.
+            final long lastPlayedMs = synced.lastPlayedSec() == 0
+                    ? now
+                    : Math.min(now, TimeUnit.SECONDS.toMillis(synced.lastPlayedSec()));
+
+            SmartDownloadTrack track = getOrCreateLocked(videoId, lastPlayedMs);
+            if (track.title.isEmpty()) track.title = synced.title();
+            if (track.artist.isEmpty()) track.artist = synced.artist();
+            track.playCount = synced.playCount();
+            track.activeDayCount = synced.activeDayCount();
+            track.lastPlayedMs = Math.max(track.lastPlayedMs, lastPlayedMs);
+            track.isLiked = synced.hasFlag(SmartSyncPayload.FLAG_LIKED);
+            track.isPinned = synced.hasFlag(SmartSyncPayload.FLAG_PINNED);
+            track.isProtected = synced.hasFlag(SmartSyncPayload.FLAG_PROTECTED);
+            track.isExcluded = synced.hasFlag(SmartSyncPayload.FLAG_EXCLUDED);
+            track.isRecommended = synced.hasFlag(SmartSyncPayload.FLAG_RECOMMENDED);
+            track.recommendationScore = SmartScoringEngine.computeRecommendationScore(track, now);
+
+            if (synced.hasFlag(SmartSyncPayload.FLAG_CACHED | SmartSyncPayload.FLAG_PINNED)
+                    && !track.isCached && !track.isDownloading && !track.isExcluded
+                    && !queuedIds.contains(videoId)) {
+                requeue.add(videoId);
+            }
+        }
+
+        final int restored = backup.tracks.size();
+        addActivityLocked("QUALIFIED", "",
+                str("morphe_music_smart_downloads_activity_restored_title"),
+                str("morphe_music_smart_downloads_activity_restored_detail", restored, requeue.size()),
+                now);
+        saveLocked();
+        return new RestoreResult(restored, requeue);
     }
 
     @Nullable

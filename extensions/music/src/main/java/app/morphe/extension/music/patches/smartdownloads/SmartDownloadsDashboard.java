@@ -11,9 +11,13 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
+import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.RadialGradient;
 import android.graphics.Shader;
+import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.ShapeDrawable;
 import android.graphics.drawable.shapes.RectShape;
 import android.view.Gravity;
@@ -69,6 +73,7 @@ public final class SmartDownloadsDashboard extends SmartDownloadsPage {
 
     private final Runnable onClosed;
     private final EditText searchBar;
+    private final View welcomeBanner;
     /** The switch and the totals, which make room for the results of a search. */
     private final LinearLayout overview;
     private final LinearLayout bottomButtons;
@@ -116,6 +121,10 @@ public final class SmartDownloadsDashboard extends SmartDownloadsPage {
 
         LinearLayout body = new LinearLayout(context);
         body.setOrientation(LinearLayout.VERTICAL);
+
+        welcomeBanner = createWelcomeBanner();
+        welcomeBanner.setVisibility(View.GONE);
+        body.addView(welcomeBanner);
 
         overview = new LinearLayout(context);
         overview.setOrientation(LinearLayout.VERTICAL);
@@ -211,6 +220,7 @@ public final class SmartDownloadsDashboard extends SmartDownloadsPage {
     }
 
     private void showState(State state) {
+        updateWelcomeBanner();
         enabledSwitch.setChecked(Settings.SMART_DOWNLOADS.get());
         downloadedCount.setText(String.valueOf(state.downloaded()));
         storageSize.setText(formatSize(state.downloadedBytes()));
@@ -236,6 +246,19 @@ public final class SmartDownloadsDashboard extends SmartDownloadsPage {
         }
         if (state.recentTracks().isEmpty()) {
             recentTracks.addView(createEmptyRow(str("morphe_music_smart_downloads_no_tracks")));
+        }
+    }
+
+    private void updateWelcomeBanner() {
+        final boolean show = searchBar.getVisibility() != View.VISIBLE
+                && Settings.SMART_DOWNLOADS_SYNC_WELCOME_PENDING.get();
+        if (show == (welcomeBanner.getVisibility() == View.VISIBLE)) return;
+
+        welcomeBanner.setVisibility(show ? View.VISIBLE : View.GONE);
+        if (show) {
+            welcomeBanner.setAlpha(0f);
+            welcomeBanner.setTranslationY(-Dim.dp12);
+            welcomeBanner.animate().alpha(1f).translationY(0f).setDuration(280).start();
         }
     }
 
@@ -289,6 +312,7 @@ public final class SmartDownloadsDashboard extends SmartDownloadsPage {
         searchBar.setVisibility(show ? View.VISIBLE : View.GONE);
         overview.setVisibility(show ? View.GONE : View.VISIBLE);
         bottomButtons.setVisibility(show ? View.GONE : View.VISIBLE);
+        updateWelcomeBanner();
         if (show) {
             searchBar.requestFocus();
         } else {
@@ -369,6 +393,103 @@ public final class SmartDownloadsDashboard extends SmartDownloadsPage {
     // endregion
 
     // region Views.
+
+    /**
+     * Shown after a cloud backup was restored, until it's closed.
+     */
+    private View createWelcomeBanner() {
+        LinearLayout card = new LinearLayout(context);
+        card.setOrientation(LinearLayout.HORIZONTAL);
+        card.setGravity(Gravity.CENTER_VERTICAL);
+        card.setPadding(Dim.dp16, Dim.dp12, Dim.dp12, Dim.dp12);
+
+        GradientDrawable bg = new GradientDrawable(
+                GradientDrawable.Orientation.LEFT_RIGHT,
+                new int[]{0xFF141418, 0xFF1B1216, 0xFF42111B});
+        bg.setCornerRadius(Dim.dp16);
+        bg.setStroke(Dim.dp(1), 0xFF33262A);
+        card.setBackground(bg);
+
+        LinearLayout.LayoutParams cardParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        cardParams.setMargins(Dim.dp16, Dim.dp4, Dim.dp16, Dim.dp12);
+        card.setLayoutParams(cardParams);
+
+        // A red play icon with a sparkle.
+        View badge = new View(context) {
+            private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            private final Path path = new Path();
+
+            @Override
+            protected void onDraw(Canvas canvas) {
+                final float cx = getWidth() * 0.46f;
+                final float cy = getHeight() * 0.54f;
+                final float r = Math.min(getWidth(), getHeight()) * 0.42f;
+
+                paint.setColor(0xFFE60023);
+                canvas.drawCircle(cx, cy, r, paint);
+
+                paint.setColor(Color.WHITE);
+                path.reset();
+                path.moveTo(cx - r * 0.24f, cy - r * 0.36f);
+                path.lineTo(cx - r * 0.24f, cy + r * 0.36f);
+                path.lineTo(cx + r * 0.42f, cy);
+                path.close();
+                canvas.drawPath(path, paint);
+
+                final float sx = cx + r * 0.72f;
+                final float sy = cy - r * 0.72f;
+                final float sr = r * 0.36f;
+                paint.setColor(0xFFF3D7DC);
+                path.reset();
+                path.moveTo(sx, sy - sr);
+                path.quadTo(sx, sy, sx + sr, sy);
+                path.quadTo(sx, sy, sx, sy + sr);
+                path.quadTo(sx, sy, sx - sr, sy);
+                path.quadTo(sx, sy, sx, sy - sr);
+                path.close();
+                canvas.drawPath(path, paint);
+            }
+        };
+        card.addView(badge, new LinearLayout.LayoutParams(Dim.dp(44), Dim.dp(44)));
+
+        LinearLayout texts = new LinearLayout(context);
+        texts.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout.LayoutParams textParams = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        textParams.setMarginStart(Dim.dp12);
+        textParams.setMarginEnd(Dim.dp8);
+
+        TextView title = CustomDialog.createBoldText(
+                context, str("morphe_music_smart_downloads_sync_banner_title"), 15);
+        title.setTextColor(Color.WHITE);
+        texts.addView(title);
+
+        TextView subtitle = CustomDialog.createSecondaryText(
+                context, str("morphe_music_smart_downloads_sync_banner_subtitle"), 12);
+        subtitle.setTextColor(0xFFC2C2CA);
+        subtitle.setPadding(0, Dim.dp2, 0, 0);
+        texts.addView(subtitle);
+        card.addView(texts, textParams);
+
+        TextView okButton = CustomDialog.createBoldText(context, context.getString(android.R.string.ok), 13);
+        okButton.setTextColor(Color.WHITE);
+        okButton.setGravity(Gravity.CENTER);
+        okButton.setPadding(Dim.dp16, Dim.dp6, Dim.dp16, Dim.dp6);
+        GradientDrawable pillBg = new GradientDrawable();
+        pillBg.setColor(0x33FFFFFF);
+        pillBg.setCornerRadius(Dim.dp(18));
+        pillBg.setStroke(Dim.dp(1), 0x44FFFFFF);
+        okButton.setBackground(pillBg);
+        okButton.setOnClickListener(v -> {
+            Settings.SMART_DOWNLOADS_SYNC_WELCOME_PENDING.save(false);
+            card.animate().alpha(0f).translationY(-Dim.dp8).setDuration(200)
+                    .withEndAction(() -> card.setVisibility(View.GONE)).start();
+        });
+        card.addView(okButton, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        return card;
+    }
 
     /**
      * A warm glow at the top of the page.

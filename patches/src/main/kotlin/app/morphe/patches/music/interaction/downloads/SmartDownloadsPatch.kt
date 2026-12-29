@@ -11,6 +11,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patches.music.layout.playlisttags.libraryItemsHookPatch
 import app.morphe.patches.music.misc.command.commandResolverHookPatch
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
@@ -25,6 +26,8 @@ import app.morphe.patches.shared.layout.returnyoutubedislike.RequestParameterChe
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
 import app.morphe.patches.shared.misc.mediasession.addSetMetadataHook
 import app.morphe.patches.shared.misc.mediasession.mediaSessionHookPatch
+import app.morphe.patches.shared.misc.request.buildRequestPatch
+import app.morphe.patches.shared.misc.request.hookBuildRequest
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
@@ -37,6 +40,8 @@ import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/music/patches/smartdownloads/SmartDownloadsPatch;"
+private const val SYNC_CLASS =
+    "Lapp/morphe/extension/music/patches/smartdownloads/sync/SmartSyncManager;"
 private const val MENU_ITEM_CLASS =
     "Lapp/morphe/extension/music/patches/smartdownloads/SmartDownloadsMenuItem;"
 private const val TOOLBAR_BUTTON_CLASS =
@@ -81,6 +86,24 @@ private val smartDownloadsResourcePatch = patch {
                                 selectable = true
                             )
                         )
+                    ),
+                    PreferenceCategory(
+                        key = "morphe_music_smart_downloads_sync_category",
+                        sorting = Sorting.UNSORTED,
+                        preferences = setOf(
+                            SwitchPreference("morphe_music_smart_downloads_cloud_sync", summary = true),
+                            ListPreference("morphe_music_smart_downloads_sync_schedule"),
+                            NonInteractivePreference(
+                                key = "morphe_music_smart_downloads_sync_now",
+                                tag = "app.morphe.extension.music.settings.preference.SmartDownloadsSyncNowPreference",
+                                selectable = true
+                            ),
+                            NonInteractivePreference(
+                                key = "morphe_music_smart_downloads_restore_now",
+                                tag = "app.morphe.extension.music.settings.preference.SmartDownloadsRestoreNowPreference",
+                                selectable = true
+                            )
+                        )
                     )
                 )
             )
@@ -103,6 +126,8 @@ val smartDownloadsPatch = patch(
         settingsPatch,
         musicVideoInformationPatch,
         mediaSessionHookPatch,
+        buildRequestPatch,
+        libraryItemsHookPatch,
         fixProtoLibraryPatch,
     )
 
@@ -148,6 +173,9 @@ val smartDownloadsPatch = patch(
                 "invoke-static { p0 }, $EXTENSION_CLASS->setTrackRemover($TRACK_REMOVER)V"
             )
         }
+
+        // The account the cloud backup is made for.
+        hookBuildRequest("$SYNC_CLASS->setRequestHeaders")
 
         // Pin item of the song menus.
         addMenuBottomSheetItems(MENU_ITEM_CLASS, "SmartDownloads")
