@@ -39,6 +39,22 @@ final class ActionButtonGeometry {
         return height <= 0 ? 1f : Math.min(0.8f, Math.max(0.1f, (avatarMidline - gap) / (float) height));
     }
 
+    // Only a sibling wholly on the avatar side can constrain the leading boundary.
+    static int subscriptionBoundary(int boundary, int left, int right, int siblingLeft,
+                                    int siblingRight, boolean rtl, int gap) {
+        if (rtl && siblingLeft >= right) return Math.min(boundary, siblingLeft - gap);
+        if (!rtl && siblingRight <= left) return Math.max(boundary, siblingRight + gap);
+        return boundary;
+    }
+
+    // Clamp the center of the widest visible element, not just the count.
+    static int subscriptionCenter(int nativeCenter, int move, int width, int start, int end, boolean rtl) {
+        int min = start + (width + 1) / 2;
+        int max = end - width / 2;
+        if (min > max) return nativeCenter;
+        return Math.max(min, Math.min(max, nativeCenter + (rtl ? move : -move)));
+    }
+
     /** Never widen an already narrow bell; make wider controls roughly square. */
     static float compactBellScaleX(int width, int height, float scaleX, float scaleY) {
         if (width <= 0 || height <= 0 || scaleX <= 0 || scaleY <= 0) return scaleX;

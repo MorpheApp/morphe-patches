@@ -114,4 +114,19 @@ public class PortraitActionButtonsGeometryTest {
         // Extremely short row: keep the top of the clickable control visible.
         assertEquals(4, ActionButtonGeometry.subscriptionControlLift(4, 48, 40, 3));
     }
+    @Test
+    public void singleRowCompactionPreservesMembershipButton() {
+        // Avatar 0..84, Join 105..237, native bell 250..405.
+        int start = ActionButtonGeometry.subscriptionBoundary(88, 250, 405, 105, 237, false, 4);
+        assertEquals(241, start);
+        assertEquals(301, ActionButtonGeometry.subscriptionCenter(327, 100, 120, start, 405, false));
+        // A wide suffix and an already-narrow native button cannot overlap Join.
+        assertEquals(323, ActionButtonGeometry.subscriptionCenter(327, 100, 164, start, 405, false));
+        assertEquals(241, ActionButtonGeometry.subscriptionBoundary(start, 250, 405, 0, 405, false, 4));
+        // Mirrored geometry must protect Join in RTL, too.
+        int end = ActionButtonGeometry.subscriptionBoundary(317, 0, 155, 168, 300, true, 4);
+        assertEquals(164, end);
+        assertEquals(104, ActionButtonGeometry.subscriptionCenter(78, 100, 120, 0, end, true));
+        assertEquals(82, ActionButtonGeometry.subscriptionCenter(78, 100, 164, 0, end, true));
+    }
 }

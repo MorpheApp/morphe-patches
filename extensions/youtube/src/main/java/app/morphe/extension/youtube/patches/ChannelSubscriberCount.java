@@ -541,6 +541,30 @@ final class ChannelSubscriberCount implements LineHeightSpan {
         return desc;
     }
 
+    /**
+     * Find the nearest native sibling on the avatar side of the subscription control.
+     * Membership (Join) and other channel controls must keep their own space.
+     */
+    private static int subscriptionBoundary(ViewGroup cell, View control, Rect avatar,
+                                            Rect bounds, boolean rtl, int gap) {
+        int boundary = rtl ? avatar.left - gap : avatar.right + gap;
+        View branch = control;
+        while (branch != cell && branch.getParent() instanceof ViewGroup parent) {
+            for (int i = 0; i < parent.getChildCount(); i++) {
+                View sibling = parent.getChildAt(i);
+                if (sibling == branch || sibling.getVisibility() != View.VISIBLE
+                        || sibling.getWidth() == 0 || sibling.getHeight() == 0) continue;
+                Rect other = new Rect(0, 0, sibling.getWidth(), sibling.getHeight());
+                cell.offsetDescendantRectToMyCoords(sibling, other);
+                if (other.bottom <= bounds.top || other.top >= bounds.bottom) continue;
+                boundary = ActionButtonGeometry.subscriptionBoundary(boundary,
+                        bounds.left, bounds.right, other.left, other.right, rtl, gap);
+            }
+            branch = parent;
+        }
+        return boundary;
+    }
+
     /** Return the extra horizontal space saved inside the channel cell, or -1 for other cells. */
     static int styleSingleCell(ViewGroup cell, boolean compact) {
         SingleControl old = singleControls.remove(cell);
@@ -595,8 +619,9 @@ final class ChannelSubscriberCount implements LineHeightSpan {
 
         int gap = Dim.dp(2);
         int midline = avatar.centerY();
-        int labelStart = rtl ? 0 : avatar.right + gap;
-        int labelEnd = rtl ? avatar.left - gap : cell.getWidth();
+        int boundary = subscriptionBoundary(cell, control, avatar, bounds, rtl, gap);
+        int labelStart = rtl ? 0 : boundary;
+        int labelEnd = rtl ? boundary : cell.getWidth();
         TextView label = value.isEmpty() || labelEnd <= labelStart ? null
                 : makeLabel(cell, value, labelEnd - labelStart);
         // Gap between the button and count crosses the avatar's horizontal center.
@@ -612,15 +637,19 @@ final class ChannelSubscriberCount implements LineHeightSpan {
         }
         int visibleWidth = Math.round(bounds.width() * scaleX);
         if (label != null) visibleWidth = Math.max(visibleWidth, label.getMeasuredWidth());
-        int nativeGap = rtl ? avatar.left - bounds.right : bounds.left - avatar.right;
-        int reduction = compact ? Math.max(0, nativeGap - gap) : 0;
+        int nativeGap = rtl ? boundary - bounds.right : bounds.left - boundary;
+        int reduction = compact ? Math.max(0, nativeGap) : 0;
         int inward = compact ? Math.max(0, (bounds.width() - visibleWidth) / 2) : 0;
-        // Preserve the suffix's clearance from the avatar when it is wider than the button.
         int labelWidth = label == null ? 0 : label.getMeasuredWidth();
-        int maxMove = rtl ? labelEnd - bounds.centerX() - labelWidth / 2
-                : bounds.centerX() - labelWidth / 2 - labelStart;
-        int move = label == null ? reduction + inward : Math.min(reduction + inward, Math.max(0, maxMove));
-        float dx = (rtl ? 1 : -1) * move;
+        // Keep both the control and the entire count clear of native sibling controls.
+        // If native bounds cannot accommodate the requested layout, leave them intact.
+        if (visibleWidth > labelEnd - labelStart) {
+            if (compactBell) CompactBellIcons.applyStandalone(control);
+            return 0;
+        }
+        int center = ActionButtonGeometry.subscriptionCenter(bounds.centerX(),
+                reduction + inward, visibleWidth, labelStart, labelEnd, rtl);
+        float dx = center - bounds.centerX();
         float dy = label == null ? 0 : midline - gap / 2f - bounds.height() * scale / 2f - bounds.centerY();
         float ox = control.getTranslationX(), oy = control.getTranslationY();
         float sx = control.getScaleX(), sy = control.getScaleY();
