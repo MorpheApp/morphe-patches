@@ -129,14 +129,23 @@ public final class ShortsFilter extends Filter {
      */
     private static final String REEL_PLAYER_OVERLAY_PATH = "reel_player_overlay.e";
     /**
-     * Path from an element to the model of the Shorts player overlay.
+     * Templates of the Shorts player overlay, and of its parts if the server sends them as elements of their own.
      */
-    private static final int[] PLAYER_OVERLAY_PATH = {1, 168777401, 5, 413471385, 1, 2041};
+    private static final String[] PLAYER_OVERLAY_TEMPLATES = {
+            REEL_PLAYER_OVERLAY_PATH, REEL_METAPANEL_PATH, REEL_CHANNEL_BAR_PATH, "reel_action_bar.e"
+    };
     /**
-     * Paths from the overlay to the lists with the channel, title and labels, and with the action buttons.
+     * Path from an element to its view model, which has the model of the Shorts player overlay or of a part of it.
      */
-    private static final int[] OVERLAY_METAPANEL_PATH = {1, 1198};
-    private static final int[] OVERLAY_ACTION_BAR_PATH = {3, 1092};
+    private static final int[] VIEW_MODEL_PATH = {1, 168777401, 5, 413471385, 1};
+    private static final int PLAYER_OVERLAY_MODEL = 2041;
+    /**
+     * Lists with the channel, title and labels, and with the action buttons, and their fields in the overlay.
+     */
+    private static final int METAPANEL_MODEL = 1198;
+    private static final int ACTION_BAR_MODEL = 1092;
+    private static final int OVERLAY_METAPANEL_FIELD = 1;
+    private static final int OVERLAY_ACTION_BAR_FIELD = 3;
     private static final int OVERLAY_INFO_PANEL_FIELD = 2;
     private static final int OVERLAY_ITEM_FIELD = 1;
     private static final int INFO_PANEL_MODEL = 457100856;
@@ -1466,20 +1475,34 @@ public final class ShortsFilter extends Filter {
     public static byte[] hidePlayerOverlayComponents(byte[] bytes) {
         try {
             ShortsFilter filter = instance;
-            if (filter == null || !FeedVideoCardsPatch.getElementText(bytes).contains(REEL_PLAYER_OVERLAY_PATH)) {
+            if (filter == null || FeedVideoCardsPatch.lacksAll(
+                    FeedVideoCardsPatch.getElementText(bytes), PLAYER_OVERLAY_TEMPLATES)) {
                 return bytes;
             }
             List<ProtoNode> element = ProtoNode.parseShallow(bytes);
-            List<ProtoNode> overlay = getFields(element, PLAYER_OVERLAY_PATH);
+            List<ProtoNode> viewModel = getFields(element, VIEW_MODEL_PATH);
+            ProtoNode channelBar = ProtoNode.field(viewModel, CHANNEL_BAR_MODEL);
+            if (channelBar != null) {
+                hideChannelBarButtons(channelBar.parseChildren());
+            }
+            // The parts of the overlay have the same models when each of them is an element.
+            ProtoNode playerOverlay = ProtoNode.field(viewModel, PLAYER_OVERLAY_MODEL);
+            List<ProtoNode> overlay = playerOverlay == null ? null : playerOverlay.parseChildren();
+            List<ProtoNode> metapanel = playerOverlay == null
+                    ? getFields(viewModel, METAPANEL_MODEL)
+                    : getFields(overlay, OVERLAY_METAPANEL_FIELD, METAPANEL_MODEL);
+            List<ProtoNode> actionBar = playerOverlay == null
+                    ? getFields(viewModel, ACTION_BAR_MODEL)
+                    : getFields(overlay, OVERLAY_ACTION_BAR_FIELD, ACTION_BAR_MODEL);
             ProtoNode infoPanel = ProtoNode.field(overlay, OVERLAY_INFO_PANEL_FIELD);
             if (infoPanel != null && Settings.HIDE_SHORTS_INFO_PANEL.get()
                     && ProtoNode.field(infoPanel.parseChildren(), INFO_PANEL_MODEL) != null) {
                 infoPanel.remove();
             }
-            for (ProtoNode item : getItems(getFields(overlay, OVERLAY_METAPANEL_PATH))) {
+            for (ProtoNode item : getItems(metapanel)) {
                 filter.hideMetapanelComponents(item);
             }
-            for (ProtoNode item : getItems(getFields(overlay, OVERLAY_ACTION_BAR_PATH))) {
+            for (ProtoNode item : getItems(actionBar)) {
                 hideActionBarComponents(item);
             }
             return element != null && ProtoNode.isModified(element) ? ProtoNode.write(element) : bytes;
@@ -1523,14 +1546,8 @@ public final class ShortsFilter extends Filter {
         final boolean hide;
         if (ProtoNode.field(model, CHANNEL_BAR_MODEL) != null) {
             hide = Settings.HIDE_SHORTS_CHANNEL_BAR.get();
-            List<ProtoNode> channelBar = getFields(model, CHANNEL_BAR_MODEL);
-            ProtoNode subscribe = ProtoNode.field(channelBar, CHANNEL_BAR_SUBSCRIBE_FIELD);
-            if (!hide && subscribe != null && Settings.HIDE_SHORTS_SUBSCRIBE_BUTTON.get()) {
-                subscribe.remove();
-            }
-            ProtoNode join = ProtoNode.field(channelBar, CHANNEL_BAR_JOIN_FIELD);
-            if (!hide && join != null && Settings.HIDE_SHORTS_JOIN_BUTTON.get()) {
-                join.remove();
+            if (!hide) {
+                hideChannelBarButtons(getFields(model, CHANNEL_BAR_MODEL));
             }
         } else if (ProtoNode.field(model, PRODUCT_STICKER_MODEL) != null) {
             hide = AdsFilter.isPatchIncluded() && Settings.HIDE_PLAYER_POPUP_ADS.get();
@@ -1564,6 +1581,17 @@ public final class ShortsFilter extends Filter {
         }
         if (hide) {
             item.remove();
+        }
+    }
+
+    private static void hideChannelBarButtons(@Nullable List<ProtoNode> channelBar) {
+        ProtoNode subscribe = ProtoNode.field(channelBar, CHANNEL_BAR_SUBSCRIBE_FIELD);
+        if (subscribe != null && Settings.HIDE_SHORTS_SUBSCRIBE_BUTTON.get()) {
+            subscribe.remove();
+        }
+        ProtoNode join = ProtoNode.field(channelBar, CHANNEL_BAR_JOIN_FIELD);
+        if (join != null && Settings.HIDE_SHORTS_JOIN_BUTTON.get()) {
+            join.remove();
         }
     }
 
