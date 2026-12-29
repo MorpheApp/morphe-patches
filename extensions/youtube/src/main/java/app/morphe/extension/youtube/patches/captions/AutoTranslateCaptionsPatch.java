@@ -35,6 +35,7 @@ import app.morphe.extension.shared.innertube.Offline.OfflineCaptionTrack;
 import app.morphe.extension.shared.innertube.Offline.OfflineCaptionTracklist;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.requests.UrlEncoding;
+import app.morphe.extension.shared.translation.TranslationLanguages;
 import app.morphe.extension.youtube.settings.Settings;
 
 @SuppressWarnings("unused")
@@ -105,7 +106,7 @@ public final class AutoTranslateCaptionsPatch {
         String sourceKey = CaptionLanguage.getLanguageKey(first.sourceLanguage);
 
         List<CaptionTrackInterface> result = new ArrayList<>(tracks);
-        for (String code : CaptionLanguage.TRANSLATION_LANGUAGES) {
+        for (String code : TranslationLanguages.CODES) {
             // Never ask YouTube to auto-translate a source into itself.
             String key = CaptionLanguage.getLanguageKey(code);
             if (key.equals(sourceKey)) continue;
@@ -202,8 +203,8 @@ public final class AutoTranslateCaptionsPatch {
         String tail = url.substring(fragment);
         String vss = "t" + source.patch_getVssId() + ".";
         String key = CaptionLanguage.getLanguageKey(source.patch_getLanguageCode());
-        List<CaptionTrackInterface> result = new ArrayList<>(CaptionLanguage.TRANSLATION_LANGUAGES.size());
-        for (String language : CaptionLanguage.TRANSLATION_LANGUAGES) {
+        List<CaptionTrackInterface> result = new ArrayList<>(TranslationLanguages.CODES.size());
+        for (String language : TranslationLanguages.CODES) {
             if (key.equals(CaptionLanguage.getLanguageKey(language))) continue;
             String name = CaptionLanguage.translationLanguageName(language, locale);
             result.add(source.patch_copyTranslation(language, prefix + language + tail, vss + language,

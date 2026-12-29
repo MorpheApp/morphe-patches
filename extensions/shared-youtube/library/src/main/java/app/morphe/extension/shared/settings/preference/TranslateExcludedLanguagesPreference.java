@@ -5,7 +5,7 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.youtube.settings.preference;
+package app.morphe.extension.shared.settings.preference;
 
 import static app.morphe.extension.shared.StringRef.str;
 
@@ -19,11 +19,10 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
-import app.morphe.extension.shared.settings.preference.MultiChoiceDialog;
+import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.settings.preference.MultiChoiceDialog.Choice;
+import app.morphe.extension.shared.translation.TranslationLanguages;
 import app.morphe.extension.shared.utils.StringLists;
-import app.morphe.extension.youtube.patches.captions.CaptionLanguage;
-import app.morphe.extension.youtube.settings.Settings;
 
 /**
  * Picks the languages that are not translated. The languages are saved as comma separated codes
@@ -37,7 +36,7 @@ public class TranslateExcludedLanguagesPreference extends Preference {
     }
 
     private static List<String> savedLanguages() {
-        return StringLists.splitDistinct(Settings.TRANSLATE_EXCLUDE.get(), ",");
+        return StringLists.splitDistinct(SharedYouTubeSettings.TRANSLATE_EXCLUDE.get(), ",");
     }
 
     private Locale getLocale() {
@@ -68,7 +67,7 @@ public class TranslateExcludedLanguagesPreference extends Preference {
         List<String> saved = savedLanguages();
         // Codes typed before the list keep their own entry, such as one with a region.
         Set<String> codes = new LinkedHashSet<>(saved);
-        for (String code : CaptionLanguage.pickerValues(List.of())) {
+        for (String code : TranslationLanguages.CODES) {
             codes.add(code.split("-")[0].toLowerCase(Locale.ROOT));
         }
 
@@ -82,7 +81,7 @@ public class TranslateExcludedLanguagesPreference extends Preference {
         new MultiChoiceDialog.Builder(getContext(), getTitle(), choices, saved)
                 .setSearch(str("morphe_caption_language_search"), str("morphe_caption_language_no_matches"))
                 .setOnSave(picked -> {
-                    Settings.TRANSLATE_EXCLUDE.save(String.join(",", picked));
+                    SharedYouTubeSettings.TRANSLATE_EXCLUDE.save(String.join(",", picked));
                     notifyChanged();
                 })
                 .show();
