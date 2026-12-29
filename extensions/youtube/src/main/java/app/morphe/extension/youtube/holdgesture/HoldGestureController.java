@@ -33,6 +33,7 @@ import app.morphe.extension.shared.ui.WindowTouchInterceptor;
 import app.morphe.extension.youtube.holdgesture.HoldGesture.Adjust;
 import app.morphe.extension.youtube.holdgesture.HoldGesture.Outcome;
 import app.morphe.extension.youtube.holdgesture.HoldGesture.State;
+import app.morphe.extension.youtube.patches.SlideToSeekPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.playback.speed.CustomPlaybackSpeedPatch;
 import app.morphe.extension.youtube.settings.Settings;
@@ -110,7 +111,7 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
     @Nullable
     private HoldGesture gesture;
     private boolean lockArmed;
-    private boolean toldAboutPressToSwipe;
+    private boolean toldNotUsed;
 
     /** Where the long press was, in the window, in dp. */
     private float pressX;
@@ -165,6 +166,12 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
     public static boolean onTapAndHold() {
         try {
             if (!Settings.HOLD_GESTURE.get()) return false;
+
+            // The app seeks with a drag after this long press, so the press is left to the app.
+            if (SlideToSeekPatch.isSlideToSeekEnabled()) {
+                instance.tellNotUsed("morphe_hold_gesture_slide_to_seek_toast");
+                return false;
+            }
 
             Logger.printDebug(() -> "Long press with tap and hold of the app");
             return instance.begin();
@@ -349,7 +356,7 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
     private boolean begin() {
         HoldGestureOverlayView overlay = overlayRef.get();
         if (pressToSwipeUsesLongPress()) {
-            tellAboutPressToSwipe();
+            tellNotUsed("morphe_hold_gesture_press_to_swipe_toast");
             return false;
         }
         if (overlay == null || !overlay.isAttachedToWindow() || !fingerDown || badgePressed
@@ -420,11 +427,11 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
      * Without a word, the hold gesture would look broken to someone who turned it on.
      * Once for each start of the app is enough.
      */
-    private void tellAboutPressToSwipe() {
-        if (toldAboutPressToSwipe) return;
+    private void tellNotUsed(String toastKey) {
+        if (toldNotUsed) return;
 
-        toldAboutPressToSwipe = true;
-        Utils.showToastLong(str("morphe_hold_gesture_press_to_swipe_toast"));
+        toldNotUsed = true;
+        Utils.showToastLong(str(toastKey));
     }
 
     /**
