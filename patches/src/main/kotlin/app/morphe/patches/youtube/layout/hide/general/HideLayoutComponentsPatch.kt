@@ -947,6 +947,12 @@ val hideLayoutComponentsPatch = patch(
 
         // endregion
 
+        // region add Reply to the menu of the comments
+
+        hookEntityPayload("$COMMENTS_FILTER->addReplyToMenu")
+
+        // endregion
+
         // region hide crowdfunding box
 
         // 21.49+ does not have the layout.
