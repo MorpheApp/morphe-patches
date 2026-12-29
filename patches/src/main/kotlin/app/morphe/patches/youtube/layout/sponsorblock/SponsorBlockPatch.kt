@@ -19,7 +19,9 @@ import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patches.all.misc.resources.addAppResources
 import app.morphe.patches.all.misc.resources.addResourcesPatch
-import app.morphe.patches.shared.misc.settings.preference.BasePreference
+import app.morphe.patches.shared.layout.sponsorblock.sponsorBlockAboutPreferenceCategory
+import app.morphe.patches.shared.layout.sponsorblock.sponsorBlockGeneralPreferenceCategory
+import app.morphe.patches.shared.layout.sponsorblock.sponsorBlockSegmentsPreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.InputType
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
@@ -27,7 +29,6 @@ import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
-import app.morphe.patches.shared.misc.settings.preference.screenInfoPreferenceCategory
 import app.morphe.patches.youtube.interaction.downloads.YouTubeOfflineVideoEndpointFingerprint
 import app.morphe.patches.youtube.layout.player.icons.copyPlayerButtonIcons
 import app.morphe.patches.youtube.misc.chapters.TimelineMarkerFingerprint
@@ -58,11 +59,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private const val SB_PREFERENCES_PACKAGE = "app.morphe.extension.youtube.sponsorblock.preferences"
 private const val YOUTUBE_PREFERENCES_PACKAGE = "app.morphe.extension.youtube.settings.preference"
-private const val SEGMENT_CATEGORY_PREFERENCE_TAG =
-    "app.morphe.extension.shared.sponsorblock.objects.SegmentCategoryPreference"
-
-fun categoryPreference(settingKey: String): BasePreference =
-    object : BasePreference(settingKey, null, null, null, null, null, SEGMENT_CATEGORY_PREFERENCE_TAG) {}
 
 private val sponsorBlockResourcePatch = patch {
     dependsOn(
@@ -95,22 +91,7 @@ private val sponsorBlockResourcePatch = patch {
                     SwitchPreference("morphe_sb_square_layout", summary = true)
                 )
             ),
-            PreferenceCategory(
-                key = "morphe_sb_diff_segments",
-                sorting = PreferenceScreenPreference.Sorting.UNSORTED,
-                preferences = setOf(
-                    categoryPreference("morphe_sb_sponsor_color"),
-                    categoryPreference("morphe_sb_selfpromo_color"),
-                    categoryPreference("morphe_sb_interaction_color"),
-                    categoryPreference("morphe_sb_highlight_color"),
-                    categoryPreference("morphe_sb_intro_color"),
-                    categoryPreference("morphe_sb_outro_color"),
-                    categoryPreference("morphe_sb_preview_color"),
-                    categoryPreference("morphe_sb_hook_color"),
-                    categoryPreference("morphe_sb_filler_color"),
-                    categoryPreference("morphe_sb_music_offtopic_color")
-                )
-            ),
+            sponsorBlockSegmentsPreferenceCategory(includeHighlight = true),
             PreferenceCategory(
                 key = "morphe_sb_create_segment_category",
                 sorting = PreferenceScreenPreference.Sorting.UNSORTED,
@@ -128,40 +109,33 @@ private val sponsorBlockResourcePatch = patch {
                     )
                 )
             ),
-            PreferenceCategory(
-                key = "morphe_sb_general",
-                titleKey = "morphe_general_title",
-                sorting = PreferenceScreenPreference.Sorting.UNSORTED,
-                preferences = setOf(
-                    SwitchPreference("morphe_sb_offline_segments", summary = true),
-                    SwitchPreference("morphe_sb_toast_on_connection_error", titleKey = "morphe_toast_on_connection_error_title", summary = true),
-                    SwitchPreference("morphe_sb_track_skip_count", summary = true),
-                    TextPreference(
-                        key = "morphe_sb_min_segment_duration",
-                        inputType = InputType.NUMBER_DECIMAL
-                    ),
-                    TextPreference(
-                        key = "morphe_sb_private_user_id_Do_Not_Share",
-                        titleKey = "morphe_private_user_id_title",
-                        tag = "$SB_PREFERENCES_PACKAGE.SponsorBlockPrivateUserIdPreference"
-                    ),
-                    NonInteractivePreference(
-                        key = "morphe_sb_api_url",
-                        tag = "$SB_PREFERENCES_PACKAGE.SponsorBlockApiUrlPreference",
-                        selectable = true
-                    ),
-                    NonInteractivePreference(
-                        key = "morphe_sb_channel_whitelist",
-                        tag = "$YOUTUBE_PREFERENCES_PACKAGE.ChannelWhitelistPreference",
-                        selectable = true
-                    ),
-                    SwitchPreference("morphe_sb_toast_on_whitelisted_channel", summary = true),
-                    TextPreference(
-                        key = null,
-                        titleKey = "morphe_sb_settings_ie_title",
-                        summaryKey = "morphe_sb_settings_ie_summary",
-                        tag = "$SB_PREFERENCES_PACKAGE.SponsorBlockImportExportPreference"
-                    )
+            sponsorBlockGeneralPreferenceCategory(
+                SwitchPreference("morphe_sb_track_skip_count", summary = true),
+                TextPreference(
+                    key = "morphe_sb_min_segment_duration",
+                    inputType = InputType.NUMBER_DECIMAL
+                ),
+                TextPreference(
+                    key = "morphe_sb_private_user_id_Do_Not_Share",
+                    titleKey = "morphe_private_user_id_title",
+                    tag = "$SB_PREFERENCES_PACKAGE.SponsorBlockPrivateUserIdPreference"
+                ),
+                NonInteractivePreference(
+                    key = "morphe_sb_api_url",
+                    tag = "$SB_PREFERENCES_PACKAGE.SponsorBlockApiUrlPreference",
+                    selectable = true
+                ),
+                NonInteractivePreference(
+                    key = "morphe_sb_channel_whitelist",
+                    tag = "$YOUTUBE_PREFERENCES_PACKAGE.ChannelWhitelistPreference",
+                    selectable = true
+                ),
+                SwitchPreference("morphe_sb_toast_on_whitelisted_channel", summary = true),
+                TextPreference(
+                    key = null,
+                    titleKey = "morphe_sb_settings_ie_title",
+                    summaryKey = "morphe_sb_settings_ie_summary",
+                    tag = "$SB_PREFERENCES_PACKAGE.SponsorBlockImportExportPreference"
                 )
             ),
             PreferenceCategory(
@@ -170,17 +144,7 @@ private val sponsorBlockResourcePatch = patch {
                 preferences = emptySet(), // Preferences are added by custom class at runtime.
                 tag = "app.morphe.extension.youtube.sponsorblock.ui.SponsorBlockStatsPreferenceCategory"
             ),
-            screenInfoPreferenceCategory(
-                key = "morphe_sb_about",
-                preferences = setOf(
-                    NonInteractivePreference(
-                        key = "morphe_sb_about_api",
-                        titleKey = null,
-                        tag = "app.morphe.extension.shared.sponsorblock.ui.SponsorBlockAboutPreference",
-                        selectable = true
-                    )
-                )
-            )
+            sponsorBlockAboutPreferenceCategory()
         )
 
         copyResources(

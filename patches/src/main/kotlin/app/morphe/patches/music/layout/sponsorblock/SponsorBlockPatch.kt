@@ -25,14 +25,12 @@ import app.morphe.patches.music.video.information.musicVideoIdHook
 import app.morphe.patches.music.video.information.musicVideoInformationPatch
 import app.morphe.patches.music.video.information.musicVideoTimeHook
 import app.morphe.patches.music.video.information.onMusicCreateHook
+import app.morphe.patches.shared.layout.sponsorblock.sponsorBlockAboutPreferenceCategory
+import app.morphe.patches.shared.layout.sponsorblock.sponsorBlockGeneralPreferenceCategory
+import app.morphe.patches.shared.layout.sponsorblock.sponsorBlockSegmentsPreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
-import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
-import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
-import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
-import app.morphe.patches.shared.misc.settings.preference.screenInfoPreferenceCategory
-import app.morphe.patches.youtube.layout.sponsorblock.categoryPreference
 
 private const val EXTENSION_SEGMENT_PLAYBACK_CONTROLLER_CLASS =
     "Lapp/morphe/extension/music/sponsorblock/MusicSponsorBlockConfig;"
@@ -120,44 +118,13 @@ val musicSponsorBlockPatch = patch(
             SwitchPreference("morphe_sb_toast_on_skip", titleKey = "morphe_toast_on_skip_title", summary = true),
             ListPreference(key = "morphe_sb_toast_on_skip_duration"),
 
-            PreferenceCategory(
-                key = "morphe_sb_diff_segments",
-                sorting = PreferenceScreenPreference.Sorting.UNSORTED,
-                preferences = setOf(
-                    categoryPreference("morphe_sb_sponsor_color"),
-                    categoryPreference("morphe_sb_selfpromo_color"),
-                    categoryPreference("morphe_sb_interaction_color"),
-                    categoryPreference("morphe_sb_intro_color"),
-                    categoryPreference("morphe_sb_outro_color"),
-                    categoryPreference("morphe_sb_preview_color"),
-                    categoryPreference("morphe_sb_hook_color"),
-                    categoryPreference("morphe_sb_filler_color"),
-                    categoryPreference("morphe_sb_music_offtopic_color")
-                )
+            sponsorBlockSegmentsPreferenceCategory(includeHighlight = false),
+
+            sponsorBlockGeneralPreferenceCategory(
+                TextPreference("morphe_sb_api_url")
             ),
 
-            PreferenceCategory(
-                key = "morphe_sb_general",
-                titleKey = "morphe_general_title",
-                sorting = PreferenceScreenPreference.Sorting.UNSORTED,
-                preferences = setOf(
-                    SwitchPreference("morphe_sb_offline_segments", summary = true),
-                    SwitchPreference("morphe_sb_toast_on_connection_error", titleKey = "morphe_toast_on_connection_error_title", summary = true),
-                    TextPreference("morphe_sb_api_url")
-                )
-            ),
-
-            screenInfoPreferenceCategory(
-                key = "morphe_sb_about",
-                preferences = setOf(
-                    NonInteractivePreference(
-                        key = "morphe_sb_about_api",
-                        titleKey = null,
-                        tag = "app.morphe.extension.shared.sponsorblock.ui.SponsorBlockAboutPreference",
-                        selectable = true
-                    )
-                )
-            )
+            sponsorBlockAboutPreferenceCategory()
         )
     }
 }
