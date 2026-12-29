@@ -76,6 +76,11 @@ public final class MiniplayerTabGlassPatch {
                         }
 
                         @Override
+                        public boolean hasShadow() {
+                            return false;
+                        }
+
+                        @Override
                         public boolean drawCapsule(GlassCapsuleDrawable drawable, Canvas canvas, RectF capsule) {
                             return LiquidGlassNavBar.draw(LiquidGlassSettings.MINIPLAYER_TAB, drawable, this, canvas, capsule);
                         }

@@ -40,6 +40,11 @@ public final class GlassRefreshIndicatorPatch {
             // The glass has no outline, so the shadow of the app is not drawn through it.
             circle.setBackground(new GlassCapsuleDrawable(circle, new PageGlassHost(circle, true) {
                 @Override
+                public boolean hasShadow() {
+                    return false;
+                }
+
+                @Override
                 public boolean drawCapsule(GlassCapsuleDrawable drawable, Canvas canvas, RectF capsule) {
                     return LiquidGlassNavBar.draw(LiquidGlassSettings.REFRESH_INDICATOR, drawable, this, canvas, capsule);
                 }

@@ -24,9 +24,10 @@ private const val EXTENSION_MENUS_CLASS =
 
 @Suppress("unused")
 val liquidGlassPatch = baseLiquidGlassPatch(
-    description = "Adds an option to draw the glass navigation bar, glass miniplayer, glass menus, " +
-            "glass thumbnail badges, glass snackbar, glass refresh indicator, glass top bar and " +
-            "glass player controls as liquid glass, or to turn off the glass everywhere.",
+    description = "Adds an option to draw the glass navigation bar, glass miniplayer, " +
+            "glass hidden miniplayer tab, glass menus, glass thumbnail badges, glass snackbar, " +
+            "glass refresh indicator, glass top bar and glass player controls as liquid glass, " +
+            "or to turn off the glass everywhere.",
     glassScreen = PreferenceScreen.GLASS,
     previewTag = "app.morphe.extension.youtube.settings.preference.YouTubeLiquidGlassPreviewPreference",
     tintTitleKey = "morphe_liquid_glass_studio_tint_title",
