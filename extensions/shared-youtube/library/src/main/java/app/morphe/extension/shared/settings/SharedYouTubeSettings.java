@@ -211,10 +211,7 @@ public class SharedYouTubeSettings extends BaseSettings {
     public static final EnumSetting<TranslationStyle> COMMENT_TRANSLATE_STYLE = new EnumSetting<>("morphe_comment_translate_style", TranslationStyle.ORIGINAL_AND_TRANSLATED, parent(COMMENT_TRANSLATE));
 
     // Translation
-    // YouTube uses the language for posts and chats too, and YouTube Music only for comments.
-    public static final StringSetting TRANSLATE_LANGUAGE = new StringSetting("morphe_translate_language", "default",
-            IS_YOUTUBE_MUSIC ? parent(COMMENT_TRANSLATE) : null);
-    // YouTube only.
+    public static final StringSetting TRANSLATE_LANGUAGE = new StringSetting("morphe_translate_language", "default");
     public static final StringSetting TRANSLATE_EXCLUDE = new StringSetting("morphe_translate_exclude", "");
     public static final EnumSetting<TranslationProvider> TRANSLATE_PROVIDER = new EnumSetting<>("morphe_translate_provider", TranslationProvider.GOOGLE);
     public static final StringSetting TRANSLATE_DEEPL_API_KEY = new StringSetting("morphe_translate_deepl_api_key", "", ImportExport.INCLUDE_SENSITIVE, parentNot(TRANSLATE_PROVIDER, TranslationProvider.GOOGLE));
@@ -345,7 +342,7 @@ public class SharedYouTubeSettings extends BaseSettings {
     }
 
     /**
-     * Migrates two switches, both off by default, that were merged into one list.
+     * Migrates two switches that were merged into one list. The list must be off by default, like the first switch.
      *
      * @param onlySecond Null if the second switch did nothing without the first one.
      */

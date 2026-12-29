@@ -20,12 +20,12 @@ import java.util.List;
 
 import app.morphe.extension.shared.settings.BooleanSetting;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
+import app.morphe.extension.shared.settings.preference.SummaryLabels;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.youtube.patches.captions.CaptionDialogs;
 import app.morphe.extension.youtube.patches.captions.CaptionLanguage;
 import app.morphe.extension.youtube.patches.captions.CaptionLanguageChoices;
 import app.morphe.extension.youtube.settings.Settings;
-import app.morphe.extension.youtube.settings.preference.SummaryLabels;
 
 /** A single editor for automatic language priority or shortcuts in Auto-translate. */
 @SuppressWarnings({"unused", "deprecation"})

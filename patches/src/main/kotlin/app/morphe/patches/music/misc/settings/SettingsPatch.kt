@@ -349,6 +349,12 @@ object PreferenceScreen : BasePreferenceScreen(rootScreenLayout = "@layout/morph
         sorting = Sorting.UNSORTED,
         parent = PLAYER
     )
+    val TRANSLATION = Screen(
+        key = "morphe_translation_screen",
+        titleKey = "morphe_music_lyrics_translation_provider_title",
+        sorting = Sorting.UNSORTED,
+        parent = GENERAL
+    )
     val GLASS = Screen(
         key = "morphe_glass_screen",
         titleKey = "morphe_glass_category_title",

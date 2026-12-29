@@ -19,6 +19,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.regex.Pattern;
 
+import app.morphe.extension.shared.translation.TranslationLanguages;
 
 public final class CaptionLanguage {
     public static final String VIDEO_LANGUAGE = "video";
@@ -31,33 +32,13 @@ public final class CaptionLanguage {
     static final int MAX_TAG_LENGTH = 64;
     static final int MAX_ORDER_LENGTH = ORDER_LIMIT * (MAX_TAG_LENGTH + 1);
     private static final Pattern LANGUAGE_CODE_PATTERN = Pattern.compile("[a-z]{2,8}(-[A-Za-z0-9]{2,8})*");
-    /**
-     * Translation languages added if YouTube does not offer them.
-     * Language codes are the codes YouTube uses for translations
-     * (player translation languages of video FlcePQVkmM4, 2026-10-16).
-     * Not all languages may be available for all videos.
-     */
-    static final List<String> TRANSLATION_LANGUAGES = List.of(
-            "aa", "ab", "af", "ak", "am", "ar", "as", "ay", "az", "ba", "be", "bg", "bho", "bn",
-            "bo", "br", "bs", "ca", "ceb", "co", "crs", "cs", "cy", "da", "de", "dv", "dz", "ee",
-            "el", "en", "eo", "es", "et", "eu", "fa", "fi", "fil", "fj", "fo", "fr", "fy", "ga",
-            "gaa", "gd", "gl", "gn", "gu", "gv", "ha", "haw", "hi", "hmn", "hr", "ht", "hu", "hy",
-            "id", "ig", "is", "it", "iu", "iw", "ja", "jv", "ka", "kha", "kk", "kl", "km", "kn",
-            "ko", "kri", "ku", "ky", "la", "lb", "lg", "ln", "lo", "lt", "lua", "luo", "lv", "mfe",
-            "mg", "mi", "mk", "ml", "mn", "mr", "ms", "mt", "my", "ne", "new", "nl", "no", "nso",
-            "ny", "oc", "om", "or", "os", "pa", "pam", "pl", "ps", "pt", "pt-PT", "qu", "rn", "ro",
-            "ru", "rw", "sa", "sd", "sg", "si", "sk", "sl", "sm", "sn", "so", "sq", "sr", "ss",
-            "st", "su", "sv", "sw", "ta", "te", "tg", "th", "ti", "tk", "tn", "to", "tr", "ts",
-            "tt", "tum", "ug", "uk", "ur", "uz", "ve", "vi", "war", "wo", "xh", "yi", "yo",
-            "zh-Hans", "zh-Hant", "zu"
-    );
 
     // A fixed index of the advertised codes. Exact provider codes outrank canonical aliases.
     private static final Map<String, String> TRANSLATION_CODES;
     static {
         Map<String, String> codes = new HashMap<>();
-        for (String code : TRANSLATION_LANGUAGES) codes.put(code.toLowerCase(Locale.ROOT), code);
-        for (String code : TRANSLATION_LANGUAGES) codes.putIfAbsent(getLanguageKey(code), code);
+        for (String code : TranslationLanguages.CODES) codes.put(code.toLowerCase(Locale.ROOT), code);
+        for (String code : TranslationLanguages.CODES) codes.putIfAbsent(getLanguageKey(code), code);
         TRANSLATION_CODES = Map.copyOf(codes);
     }
 
@@ -68,7 +49,7 @@ public final class CaptionLanguage {
     /** One row per language identity. Preserve the stored spelling for exact dialog selection. */
     public static List<String> pickerValues(List<String> selected) {
         var values = new LinkedHashMap<String, String>();
-        for (String code : TRANSLATION_LANGUAGES) {
+        for (String code : TranslationLanguages.CODES) {
             values.put(normalizeLanguageCode(code), code);
         }
         for (String code : selected) {
@@ -181,7 +162,7 @@ public final class CaptionLanguage {
      *         then the alias is used instead, so the selection is kept.
      */
     public static String[] translationLanguages(String selected) {
-        String[] codes = TRANSLATION_LANGUAGES.toArray(new String[0]);
+        String[] codes = TranslationLanguages.CODES.toArray(new String[0]);
         String canonical = translationLanguage(selected);
         for (int i = 0; i < codes.length; i++) {
             if (codes[i].equals(canonical)) {

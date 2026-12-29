@@ -17,10 +17,10 @@ import android.util.AttributeSet;
 import java.util.ArrayList;
 import java.util.List;
 
+import app.morphe.extension.shared.settings.preference.SummaryLabels;
 import app.morphe.extension.shared.utils.StringLists;
 import app.morphe.extension.youtube.patches.captions.CaptionDialogs;
 import app.morphe.extension.youtube.settings.Settings;
-import app.morphe.extension.youtube.settings.preference.SummaryLabels;
 
 @SuppressWarnings({"unused", "deprecation"})
 public final class KnownCaptionLanguagesPreference extends Preference {

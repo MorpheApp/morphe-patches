@@ -1765,6 +1765,17 @@ Use this account for the backup from now on?"</string>
     <string name="morphe_music_smart_downloads_sync_banner_title">Hey I\'m back with your Favorites!</string>
     <string name="morphe_music_smart_downloads_sync_banner_subtitle">Missed you too! Your favorite Smart downloads are right back here.</string>
 
+    <!-- misc.translation.translationProviderSettingsPatch -->
+    <string name="morphe_translation_screen_summary">Language and service used to translate comments</string>
+    <string name="morphe_live_chat_translate_exclude_title">Excluded languages</string>
+    <string name="morphe_live_chat_translate_exclude_summary">Comments in these languages are not translated</string>
+    <string name="morphe_caption_language_search">Search languages</string>
+    <string name="morphe_caption_language_no_matches">No matching languages</string>
+    <string name="morphe_caption_language_separator">", "</string>
+    <string name="morphe_vot_translation_service_title">Translation provider</string>
+    <string name="morphe_live_chat_translate_deepl_api_key_title">DeepL API key</string>
+    <string name="morphe_live_chat_translate_deepl_api_key_summary">Your DeepL API key. Google Translate is used if DeepL fails, such as when the monthly limit of the key is reached</string>
+
     <!-- misc.assistant.settingsAssistantPatch -->
     <string name="morphe_settings_assistant_hint">e.g. hide the upgrade button, show lyrics, skip sponsored segments</string>
     <string name="morphe_settings_assistant_offtopic_note">I only find settings to customize and mod the YouTube Music app. Try something like \"hide the upgrade button\" or \"show lyrics\"</string>
