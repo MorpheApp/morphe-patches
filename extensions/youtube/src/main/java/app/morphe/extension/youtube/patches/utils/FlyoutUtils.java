@@ -1173,11 +1173,9 @@ public final class FlyoutUtils {
                 );
             }
 
-            // Only feed video menus have a video ID of their own; the player menu is excluded.
-            if (!flyoutVideoId.isEmpty()) {
-                nextButtonIndex = OpenChannelFromFeedMenuPatch.addFlyoutButton(
-                        flyoutPanel, nextButtonIndex, flyoutVideoId,
-                        findFlyoutChannelId(flyoutVideoId));
+            // Not in the menu of the video player, which shows the channel below the video.
+            if (OpenChannelFromFeedMenuPatch.isPatchIncluded() && !flyoutVideoId.isEmpty()) {
+                nextButtonIndex = OpenChannelFromFeedMenuPatch.addFlyoutButton(flyoutPanel, nextButtonIndex);
             }
 
             nextButtonIndex = ChannelWhitelist.addFlyoutButtons(flyoutPanel, nextButtonIndex, isMyTabHistoryFlyout);
@@ -1966,6 +1964,7 @@ public final class FlyoutUtils {
                 // An empty typed ID must clear the previous menu's video as well.
                 flyoutVideoId = videoId;
                 flyoutPlaylistId = "";
+                flyoutChannelIdRequest = null;
             }
             return;
         }
@@ -2027,21 +2026,6 @@ public final class FlyoutUtils {
             view = ViewParents.parentOf(view);
         }
         return null;
-    }
-
-    private static String findFlyoutChannelId(String videoId) {
-        if (!OpenChannelFromFeedMenuPatch.isPatchIncluded() || !Settings.FEED_MENU_OPEN_CHANNEL.get()) {
-            return "";
-        }
-        // The flyout endpoint may omit the author. Inspect the sender's own card as well.
-        for (View view = senderViewRef.get(); view != null && !isResultsList(view);
-             view = ViewParents.parentOf(view)) {
-            String channelId = FlyoutVideoParser.findChannelId(RenderNextElementsPatch.getRootViewElement(view), videoId);
-            if (!channelId.isEmpty()) {
-                return channelId;
-            }
-        }
-        return FlyoutVideoParser.findChannelId(flyoutBuffer, videoId);
     }
 
     /**

@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/7262
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -9,23 +9,21 @@ package app.morphe.extension.youtube.patches;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.app.Activity;
-import android.content.Intent;
-import android.net.Uri;
 import android.util.Pair;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.youtube.patches.utils.FlyoutUtils;
 import app.morphe.extension.youtube.patches.utils.requests.ChannelIdRequest;
 import app.morphe.extension.youtube.settings.Settings;
 
 /**
- * Adds a channel shortcut to the flyout menu of a feed video.
- * Uses the flyout's video-specific channel request instead of the video playing in the player.
+ * Adds an item to the menus of videos in the feeds that opens the channel of the video.
  */
 @SuppressWarnings("unused")
 public final class OpenChannelFromFeedMenuPatch {
+
     private OpenChannelFromFeedMenuPatch() {
     }
 
@@ -34,58 +32,42 @@ public final class OpenChannelFromFeedMenuPatch {
         return false; // Modified during patching.
     }
 
-    public static int addFlyoutButton(Object flyoutPanel, int index, String videoId, String cardChannelId) {
-        if (!isPatchIncluded() || !Settings.FEED_MENU_OPEN_CHANNEL.get()
-                || videoId == null || videoId.isEmpty()) {
-            return index;
-        }
-
-        if (!cardChannelId.isEmpty()) {
-            return FlyoutUtils.addFlyoutButton(flyoutPanel, null,
-                    str("morphe_feed_menu_open_channel_item"), v -> {
-                        FlyoutUtils.dismissFlyout();
-                        openChannel(cardChannelId);
-                    }, index);
-        }
-
-        ChannelIdRequest request = ChannelIdRequest.fetchRequestIfNeeded(videoId);
-        return FlyoutUtils.addFlyoutButton(
-                flyoutPanel,
-                null,
-                str("morphe_feed_menu_open_channel_item"),
-                v -> {
-                    // The flyout button is enabled only when this video's channel is resolved.
-                    Pair<String, String> channelInfo = request.getChannelInfo();
-                    String channelId = channelInfo == null ? "" : channelInfo.second;
-                    if (channelId.isEmpty()) {
-                        return;
-                    }
-
-                    FlyoutUtils.dismissFlyout();
-                    openChannel(channelId);
-                },
-                index,
-                new FlyoutUtils.FlyoutButtonResource(request.getFuture(), text -> {
-                    Pair<String, String> channelInfo = request.getChannelInfo();
-                    return channelInfo != null && !channelInfo.second.isEmpty();
-                })
-        );
-    }
-
-    private static void openChannel(String channelId) {
+    /**
+     * Called by {@link FlyoutUtils} for the menus of videos in the feeds.
+     */
+    public static int addFlyoutButton(Object flyoutPanel, int nextButtonIndex) {
         try {
-            Activity activity = Utils.getActivity();
-            if (activity == null) {
-                return;
+            if (!Settings.FEED_MENU_OPEN_CHANNEL.get()) {
+                return nextButtonIndex;
+            }
+            ChannelIdRequest request = FlyoutUtils.getFlyoutChannelIdRequest();
+            if (request == null) {
+                return nextButtonIndex;
             }
 
-            Intent intent = new Intent(Intent.ACTION_VIEW,
-                    Uri.parse("https://www.youtube.com/channel/" + channelId));
-            // Keep navigation in the patched YouTube app, rather than launching a browser.
-            intent.setPackage(activity.getPackageName());
-            activity.startActivity(intent);
+            return FlyoutUtils.addFlyoutButton(
+                    flyoutPanel,
+                    ResourceUtils.getDrawable(Utils.appIsUsingBoldIcons()
+                            ? "yt_outline_experimental_person_circle_vd_theme_24"
+                            : "yt_outline_person_circle_black_24"),
+                    str("morphe_feed_menu_open_channel_item"),
+                    v -> {
+                        FlyoutUtils.dismissFlyout();
+                        // The item is only enabled once the request is done, so this does not wait.
+                        Pair<String, String> channelInfo = request.getChannelInfo();
+                        if (channelInfo != null) {
+                            LoadVideoPatch.openUrl(
+                                    "https://www.youtube.com/channel/" + channelInfo.second, false);
+                        }
+                    },
+                    nextButtonIndex,
+                    // The item stays disabled if the channel cannot be loaded.
+                    new FlyoutUtils.FlyoutButtonResource(request.getFuture(),
+                            text -> request.getChannelInfo() != null)
+            );
         } catch (Exception ex) {
-            Logger.printException(() -> "Could not open channel from feed menu", ex);
+            Logger.printException(() -> "addFlyoutButton failure", ex);
+            return nextButtonIndex;
         }
     }
 }

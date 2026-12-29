@@ -219,11 +219,6 @@ Export folder: %s"</string>
     <string name="morphe_shorts_download_flyout_button_title">Show download in Shorts menu</string>
     <string name="morphe_shorts_download_flyout_button_summary">Adds a download item to the menu of the Shorts player</string>
 
-    <!-- interaction.openchannel.openChannelFromFeedMenuPatch -->
-    <string name="morphe_feed_menu_open_channel_title">Show Open channel in feed video menu</string>
-    <string name="morphe_feed_menu_open_channel_summary">Adds an Open channel item to the video flyout menu in feeds</string>
-    <string name="morphe_feed_menu_open_channel_item">Open channel</string>
-
     <!-- interaction.feedactions.feedVideoActionsPatch -->
     <string name="morphe_feed_long_press_menu_title">Tap and hold to open video menu</string>
     <string name="morphe_feed_long_press_menu_summary">Tapping and holding anywhere on a feed video opens its menu</string>
@@ -438,6 +433,11 @@ Export folder: %s"</string>
     <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
     <string name="morphe_on_the_go_panel_title">On-the-go</string>
     <string name="morphe_on_the_go_video_mode">Switch to video mode</string>
+
+    <!-- interaction.openchannel.openChannelFromFeedMenuPatch -->
+    <string name="morphe_feed_menu_open_channel_title">Show Open channel in feed video menu</string>
+    <string name="morphe_feed_menu_open_channel_summary">Adds an Open channel item to the video flyout menu in feeds</string>
+    <string name="morphe_feed_menu_open_channel_item">Open channel</string>
 
     <!-- interaction.pictureinpicture.changePipActionsPatch -->
     <string name="morphe_pip_actions_screen_title">Picture-in-picture actions</string>
