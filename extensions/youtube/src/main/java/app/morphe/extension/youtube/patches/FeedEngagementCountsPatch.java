@@ -1040,6 +1040,7 @@ public final class FeedEngagementCountsPatch {
             if (added) {
                 host.getOverlay().remove(this);
                 added = false;
+                glass.onBadgeRemoved();
             }
         }
 
@@ -1051,6 +1052,7 @@ public final class FeedEngagementCountsPatch {
             final boolean loading = isLoading();
             if (!confirmed || (!hasContent() && !loading)) {
                 drawn = null;
+                glass.onBadgeRemoved();
                 return;
             }
             drawn = getDrawn(loading);

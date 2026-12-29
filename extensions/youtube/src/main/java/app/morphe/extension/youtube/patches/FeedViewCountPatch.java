@@ -1947,6 +1947,7 @@ public final class FeedViewCountPatch {
             if (added) {
                 host.getOverlay().remove(this);
                 added = false;
+                glass.onBadgeRemoved();
             }
         }
 
@@ -1976,6 +1977,7 @@ public final class FeedViewCountPatch {
             }
             if (!confirmed) {
                 drawn = null;
+                glass.onBadgeRemoved();
                 return;
             }
             View host = hostRef.get();
