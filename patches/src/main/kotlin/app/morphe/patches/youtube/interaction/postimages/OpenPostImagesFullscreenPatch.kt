@@ -13,6 +13,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.misc.litho.relayout.lithoRelayoutPatch
 import app.morphe.patches.shared.misc.proto.hookElement
+import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.textcomponent.hookLithoSpannableString
 import app.morphe.patches.shared.misc.textcomponent.lithoSpannableStringPatch
@@ -58,8 +59,7 @@ val openPostImagesFullscreenPatch = patch(
     execute {
         PreferenceScreen.FEED_POSTS.addPreferences(
             SwitchPreference("morphe_open_post_images_fullscreen", summary = true),
-            SwitchPreference("morphe_show_full_feed_post_text", summary = true),
-            SwitchPreference("morphe_expand_feed_post_text", summary = true),
+            ListPreference("morphe_feed_post_text"),
             SwitchPreference("morphe_disable_post_card_community_navigation", summary = true),
         )
 

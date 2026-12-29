@@ -11,11 +11,16 @@ package app.morphe.extension.youtube.videoplayer;
 import androidx.annotation.Nullable;
 
 import java.util.Objects;
+import java.util.function.BooleanSupplier;
 
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.settings.BooleanSetting;
+import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.videoplayer.FullscreenVideoScaleButton.ScaleButtonMode;
+import app.morphe.extension.youtube.videoplayer.PlaybackSpeedDialogButton.SpeedButtonMode;
+import app.morphe.extension.youtube.videoplayer.VideoQualityDialogButton.QualityButtonMode;
 
 /**
  * Buttons that can be moved between the top and the bottom of the player.
@@ -41,19 +46,22 @@ public enum PlayerButton {
 
     AUTOPLAY(false, Settings.AUTOPLAY_CONTROL, null),
     COPY_VIDEO_LINK(false, Settings.COPY_VIDEO_LINK_BUTTON, "morphe_yt_copy"),
-    FULLSCREEN_VIDEO_SCALE(false, Settings.FULLSCREEN_VIDEO_SCALE_BUTTON, "morphe_fullscreen_video_scale_fit"),
+    FULLSCREEN_VIDEO_SCALE(false, Settings.FULLSCREEN_VIDEO_SCALE_BUTTON,
+            () -> Settings.FULLSCREEN_VIDEO_SCALE_BUTTON.get() != ScaleButtonMode.OFF, "morphe_fullscreen_video_scale_fit"),
     FULLSCREEN_VIDEO_ALIGNMENT(false, Settings.FULLSCREEN_VIDEO_ALIGNMENT_BUTTON,
             "morphe_fullscreen_video_alignment_center"),
     GHOST_PLAY(false, Settings.GHOST_PLAY_PLAYER_BUTTON, "morphe_ghost_play_button_off"),
     MUTE_VIDEO(false, Settings.MUTE_VIDEO_BUTTON, "morphe_mute_video_button_off",
             "yt_outline_volume_on_black_24", "yt_outline_experimental_volume_max_vd_theme_24"),
     NICONICO_COMMENTS(false, Settings.NICONICO_COMMENTS, "morphe_niconico_comments_button_on"),
-    PLAYBACK_SPEED(false, Settings.PLAYBACK_SPEED_DIALOG_BUTTON, null),
+    PLAYBACK_SPEED(false, Settings.PLAYBACK_SPEED_BUTTON,
+            () -> Settings.PLAYBACK_SPEED_BUTTON.get() != SpeedButtonMode.OFF, null),
     REPLAY_VIDEO(false, Settings.REPLAY_VIDEO_BUTTON, "morphe_replay_video_button"),
     VIDEO_BOOKMARKS_LIBRARY(false, Settings.VIDEO_BOOKMARKS_LIBRARY_BUTTON, "morphe_video_bookmark_library"),
     VIDEO_BOOKMARK(false, Settings.VIDEO_BOOKMARKS_BUTTON, "morphe_video_bookmark"),
     VIDEO_DELAY(false, Settings.VIDEO_DELAY_OVERLAY_BUTTON, null),
-    VIDEO_QUALITY(false, Settings.VIDEO_QUALITY_DIALOG_BUTTON, null),
+    VIDEO_QUALITY(false, Settings.VIDEO_QUALITY_BUTTON,
+            () -> Settings.VIDEO_QUALITY_BUTTON.get() != QualityButtonMode.OFF, null),
     VOICE_OVER_TRANSLATION(false, Settings.VOT_ENABLED, "morphe_yt_vot");
 
     final boolean topByDefault;
@@ -61,7 +69,9 @@ public enum PlayerButton {
     /**
      * Setting that turns the button on.
      */
-    public final BooleanSetting setting;
+    public final Setting<?> setting;
+
+    private final BooleanSupplier isSettingOn;
 
     /**
      * Base name of the icon, or null if the button shows text.
@@ -81,10 +91,20 @@ public enum PlayerButton {
         this(topByDefault, setting, iconBaseName, null, null);
     }
 
+    PlayerButton(boolean topByDefault, Setting<?> setting, BooleanSupplier isSettingOn, @Nullable String iconBaseName) {
+        this(topByDefault, setting, isSettingOn, iconBaseName, null, null);
+    }
+
     PlayerButton(boolean topByDefault, BooleanSetting setting, @Nullable String iconBaseName,
+                 @Nullable String appRegularIcon, @Nullable String appBoldIcon) {
+        this(topByDefault, setting, setting::get, iconBaseName, appRegularIcon, appBoldIcon);
+    }
+
+    PlayerButton(boolean topByDefault, Setting<?> setting, BooleanSupplier isSettingOn, @Nullable String iconBaseName,
                  @Nullable String appRegularIcon, @Nullable String appBoldIcon) {
         this.topByDefault = topByDefault;
         this.setting = setting;
+        this.isSettingOn = isSettingOn;
         this.iconBaseName = iconBaseName;
         this.appRegularIcon = appRegularIcon;
         this.appBoldIcon = appBoldIcon;
@@ -119,7 +139,7 @@ public enum PlayerButton {
      */
     public boolean isTurnedOn() {
         // The setting stays on if the app is patched again without the patch that adds the icon.
-        return setting.isAvailable() && setting.get()
+        return setting.isAvailable() && isSettingOn.getAsBoolean()
                 && (iconBaseName == null
                 || ResourceUtils.getIdentifier(ResourceType.DRAWABLE, getIconName()) != 0);
     }

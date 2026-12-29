@@ -15,6 +15,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
+import static app.morphe.extension.youtube.niconicocomments.NiconicoCommentsController.TimedCommentsMode.*;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -51,14 +52,15 @@ public class YouTubeChatSourceTest {
     @Test
     public void showsTimedCommentsWithoutAChatOrWithAChatReplayWhenTurnedOn() {
         // No chat.
-        assertTrue(YouTubeChatSource.showsTimedComments(false, false, true, false));
-        assertFalse(YouTubeChatSource.showsTimedComments(false, false, false, true));
+        assertTrue(YouTubeChatSource.showsTimedComments(false, false, WITHOUT_CHAT));
+        assertTrue(YouTubeChatSource.showsTimedComments(false, false, WITHOUT_CHAT_AND_REPLAY));
+        assertFalse(YouTubeChatSource.showsTimedComments(false, false, OFF));
         // Chat replay.
-        assertFalse(YouTubeChatSource.showsTimedComments(true, true, true, false));
-        assertTrue(YouTubeChatSource.showsTimedComments(true, true, true, true));
-        assertFalse(YouTubeChatSource.showsTimedComments(true, true, false, true));
+        assertFalse(YouTubeChatSource.showsTimedComments(true, true, WITHOUT_CHAT));
+        assertTrue(YouTubeChatSource.showsTimedComments(true, true, WITHOUT_CHAT_AND_REPLAY));
+        assertFalse(YouTubeChatSource.showsTimedComments(true, true, OFF));
         // Live chat.
-        assertFalse(YouTubeChatSource.showsTimedComments(true, false, true, true));
+        assertFalse(YouTubeChatSource.showsTimedComments(true, false, WITHOUT_CHAT_AND_REPLAY));
     }
 
     @Test

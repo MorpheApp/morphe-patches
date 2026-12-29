@@ -45,6 +45,15 @@ import app.morphe.extension.youtube.shared.PipDismissHelper;
 @SuppressWarnings("unused")
 public class VideoQualityDialogButton {
 
+    /**
+     * If the button is shown, and the text on it.
+     */
+    public enum QualityButtonMode {
+        OFF,
+        LABEL,
+        RESOLUTION
+    }
+
     private static WeakReference<TextView> overlayTextRef = new WeakReference<>(null);
 
     @Nullable
@@ -60,7 +69,7 @@ public class VideoQualityDialogButton {
      */
     public static void initializeButton(View controlsView) {
         try {
-            if (!Settings.VIDEO_QUALITY_DIALOG_BUTTON.get()) {
+            if (Settings.VIDEO_QUALITY_BUTTON.get() == QualityButtonMode.OFF) {
                 return;
             }
 
@@ -158,7 +167,7 @@ public class VideoQualityDialogButton {
 
     private static String qualityText(int resolution) {
         if (resolution == VideoInformation.AUTOMATIC_VIDEO_QUALITY_VALUE) return "";
-        if (Settings.VIDEO_QUALITY_DIALOG_BUTTON_RESOLUTION.get()) return String.valueOf(resolution);
+        if (Settings.VIDEO_QUALITY_BUTTON.get() == QualityButtonMode.RESOLUTION) return String.valueOf(resolution);
 
         return switch (resolution) {
             case 144, 240, 360 -> "LD";

@@ -1467,9 +1467,9 @@ Lyrics come from third-party services that are not affiliated with, sponsored, o
     <string name="morphe_music_share_music_service_link_not_found">No %s link found for this song</string>
 
     <string name="morphe_music_background_audio_video_search_title">Search in the background</string>
-    <string name="morphe_music_background_audio_video_search_summary">Looks for the other version of each track while it plays, so switching is faster and a dot on the switch shows a music video was found. Uses more data and battery</string>
-    <string name="morphe_music_background_audio_video_wifi_only_title">Search on Wi-Fi only</string>
-    <string name="morphe_music_background_audio_video_wifi_only_summary">Searching in the background is paused on mobile data. Tapping the switch still searches</string>
+    <string name="morphe_music_audio_video_search_summary">Looks for the other version of each track while it plays, so switching is faster and a dot on the switch shows a music video was found. Uses more data and battery</string>
+    <string name="morphe_music_audio_video_search_entry_wifi">On Wi-Fi only</string>
+    <string name="morphe_music_audio_video_search_entry_always">Always</string>
     <string name="morphe_music_audio_video_switch_versions">Choose a version</string>
     <string name="morphe_music_audio_video_switch_search_again">Search again</string>
     <string name="morphe_music_audio_video_switch_current_picture">Show current video</string>
@@ -1946,9 +1946,9 @@ Use this account for the backup from now on?"</string>
 
     <!-- interaction.spectrogram.spectrogramPatch -->
     <string name="morphe_music_spectrogram_title">Spectrogram</string>
-    <string name="morphe_music_spectrogram_summary">Adds Spectrogram to the player menu, which shows a live spectrogram of the song</string>
-    <string name="morphe_music_spectrogram_top_bar_button_title">Spectrogram button in the top bar</string>
-    <string name="morphe_music_spectrogram_top_bar_button_summary">Moves Spectrogram from the player menu to the top bar of the player</string>
+    <string name="morphe_music_spectrogram_button_summary">Shows a live spectrogram of the song</string>
+    <string name="morphe_music_spectrogram_button_entry_player_menu">In the player menu</string>
+    <string name="morphe_music_spectrogram_button_entry_top_bar">In the top bar of the player</string>
     <string name="morphe_music_spectrogram_settings">Settings</string>
     <string name="morphe_music_spectrogram_now">now</string>
     <string name="morphe_music_spectrogram_waiting">Play a song to see it here</string>

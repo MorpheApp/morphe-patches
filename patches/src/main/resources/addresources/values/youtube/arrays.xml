@@ -676,6 +676,16 @@
         <item>MORPHE</item>
         <item>LOCAL</item>
     </string-array>
+    <string-array name="morphe_native_queue_thumbnail_entries">
+        <item>@string/morphe_settings_button_entry_off</item>
+        <item>@string/morphe_native_queue_thumbnail_entry_play_last</item>
+        <item>@string/morphe_native_queue_thumbnail_entry_play_next</item>
+    </string-array>
+    <string-array name="morphe_native_queue_thumbnail_entry_values">
+        <item>OFF</item>
+        <item>PLAY_LAST</item>
+        <item>PLAY_NEXT</item>
+    </string-array>
 
     <!-- layout.captions.autoCaptionsPatch -->
     <string-array name="morphe_auto_captions_style_entries">
@@ -1393,6 +1403,16 @@
         <item>TEXT_ONLY</item>
         <item>EMOJI_ONLY</item>
     </string-array>
+    <string-array name="morphe_niconico_comments_timed_entries">
+        <item>@string/morphe_settings_button_entry_off</item>
+        <item>@string/morphe_niconico_comments_timed_entry_without_chat</item>
+        <item>@string/morphe_niconico_comments_timed_entry_replay</item>
+    </string-array>
+    <string-array name="morphe_niconico_comments_timed_entry_values">
+        <item>OFF</item>
+        <item>WITHOUT_CHAT</item>
+        <item>WITHOUT_CHAT_AND_REPLAY</item>
+    </string-array>
 
     <!-- interaction.pictureinpicture.changePipActionsPatch -->
     <string-array name="morphe_pip_action_entries">
@@ -1548,5 +1568,65 @@
         <item>NEVER</item>
         <item>TABLETOP</item>
         <item>ALWAYS</item>
+    </string-array>
+
+    <!-- video.speed.button.playbackSpeedButtonPatch -->
+    <string-array name="morphe_playback_speed_button_entries">
+        <item>@string/morphe_settings_button_entry_off</item>
+        <item>@string/morphe_playback_speed_button_entry_menu</item>
+        <item>@string/morphe_playback_speed_button_entry_cycle</item>
+    </string-array>
+    <string-array name="morphe_playback_speed_button_entry_values">
+        <item>OFF</item>
+        <item>MENU</item>
+        <item>CYCLE</item>
+    </string-array>
+
+    <!-- video.quality.videoQualityDialogButtonPatch -->
+    <string-array name="morphe_video_quality_button_entries">
+        <item>@string/morphe_settings_button_entry_off</item>
+        <item>@string/morphe_video_quality_button_entry_label</item>
+        <item>@string/morphe_video_quality_button_entry_resolution</item>
+    </string-array>
+    <string-array name="morphe_video_quality_button_entry_values">
+        <item>OFF</item>
+        <item>LABEL</item>
+        <item>RESOLUTION</item>
+    </string-array>
+
+    <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+    <string-array name="morphe_feed_thumbnail_scrub_mode_entries">
+        <item>@string/morphe_settings_button_entry_off</item>
+        <item>@string/morphe_feed_thumbnail_scrub_mode_entry_preview</item>
+        <item>@string/morphe_feed_thumbnail_scrub_mode_entry_open</item>
+    </string-array>
+    <string-array name="morphe_feed_thumbnail_scrub_mode_entry_values">
+        <item>OFF</item>
+        <item>PREVIEW</item>
+        <item>PREVIEW_AND_OPEN</item>
+    </string-array>
+
+    <!-- layout.player.fullscreen.fullscreenVideoScalePatch -->
+    <string-array name="morphe_fullscreen_video_scale_button_mode_entries">
+        <item>@string/morphe_settings_button_entry_off</item>
+        <item>@string/morphe_disable_ambient_mode_where_entry_fullscreen</item>
+        <item>@string/morphe_disable_ambient_mode_where_entry_always</item>
+    </string-array>
+    <string-array name="morphe_fullscreen_video_scale_button_mode_entry_values">
+        <item>OFF</item>
+        <item>FULLSCREEN</item>
+        <item>ALWAYS</item>
+    </string-array>
+
+    <!-- interaction.postimages.openPostImagesFullscreenPatch -->
+    <string-array name="morphe_feed_post_text_entries">
+        <item>@string/morphe_feed_post_text_entry_default</item>
+        <item>@string/morphe_feed_post_text_entry_expand</item>
+        <item>@string/morphe_feed_post_text_entry_full</item>
+    </string-array>
+    <string-array name="morphe_feed_post_text_entry_values">
+        <item>DEFAULT</item>
+        <item>EXPAND</item>
+        <item>FULL</item>
     </string-array>
 </resources>

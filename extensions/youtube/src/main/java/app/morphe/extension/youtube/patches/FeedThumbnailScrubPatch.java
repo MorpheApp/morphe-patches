@@ -70,7 +70,16 @@ import app.morphe.extension.youtube.shared.PlayerType;
 @SuppressWarnings("unused")
 public final class FeedThumbnailScrubPatch {
 
-    public static final boolean ENABLED = isPatchIncluded() && Settings.FEED_THUMBNAIL_SCRUB.get();
+    /**
+     * If thumbnails can be scrubbed, and if releasing the finger opens the video.
+     */
+    public enum ScrubMode {
+        OFF,
+        PREVIEW,
+        PREVIEW_AND_OPEN
+    }
+
+    public static final boolean ENABLED = isPatchIncluded() && Settings.FEED_THUMBNAIL_SCRUB.get() != ScrubMode.OFF;
 
     private static final int MIN_THUMBNAIL_WIDTH_DP = 120;
     private static final int MIN_THUMBNAIL_HEIGHT_DP = 68;
@@ -269,7 +278,7 @@ public final class FeedThumbnailScrubPatch {
         displayedBitmap = null;
 
         ScrubOverlayDrawable overlay = new ScrubOverlayDrawable(rootHost, activeThumbnailRect,
-                activeCornerRadiusPx, Settings.FEED_THUMBNAIL_SCRUB_OPEN_ON_RELEASE.get());
+                activeCornerRadiusPx, opensOnRelease());
         activeOverlay = overlay;
         rootHost.getOverlay().add(overlay);
         rootHost.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
@@ -286,6 +295,10 @@ public final class FeedThumbnailScrubPatch {
         }
     }
 
+    private static boolean opensOnRelease() {
+        return Settings.FEED_THUMBNAIL_SCRUB.get() == ScrubMode.PREVIEW_AND_OPEN;
+    }
+
     static void updateScrubbing(float touchX, float touchY) {
         ViewGroup rootHost = rootHostRef.get();
         if (!activeScrubbing || rootHost == null || activeOverlay == null) {
@@ -299,7 +312,7 @@ public final class FeedThumbnailScrubPatch {
         if (activeScrubbing && rootHost != null) {
             applyTouchPosition(rootHost, activeSessionId.get(), touchX, touchY);
         }
-        final boolean open = Settings.FEED_THUMBNAIL_SCRUB_OPEN_ON_RELEASE.get()
+        final boolean open = opensOnRelease()
                 && activeScrubbing && !activeInCancelZone;
         String videoId = activeVideoId;
         final int selectedSec = activeSelectedSeconds;
@@ -375,7 +388,7 @@ public final class FeedThumbnailScrubPatch {
         final int minDownwardTravelPx = dp(rootHost, FeedThumbnailStoryboard.CANCEL_MIN_DOWNWARD_TRAVEL_DP);
         final int hysteresisPx = dp(rootHost, FeedThumbnailStoryboard.CANCEL_HYSTERESIS_DP);
         // If releasing does not open the video, then there is nothing to cancel.
-        final boolean cancelNow = Settings.FEED_THUMBNAIL_SCRUB_OPEN_ON_RELEASE.get()
+        final boolean cancelNow = opensOnRelease()
                 && FeedThumbnailStoryboard.isInVerticalCancelZone(
                         touchY,
                         activeDownY,

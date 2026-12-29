@@ -22,9 +22,11 @@ import app.morphe.extension.music.patches.CrossfadePatch.CrossFadeDuration;
 import app.morphe.extension.music.patches.CrossfadePatch.FadeCurve;
 import app.morphe.extension.music.patches.CrossfadePatch.PauseFadeDuration;
 import app.morphe.extension.music.patches.CrossfadePatch.SeekCrossfadeDuration;
+import app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.BackgroundSearchMode;
 import app.morphe.extension.music.patches.MiniplayerTopProgressBarPatch.TopProgressBarAvailability;
 import app.morphe.extension.music.patches.PlaylistTrackTapPatch.TapAction;
 import app.morphe.extension.music.patches.SpectrogramColors;
+import app.morphe.extension.music.patches.SpectrogramPatch.SpectrogramButton;
 import app.morphe.extension.music.patches.SpectrogramQuality;
 import app.morphe.extension.music.patches.animatedartwork.AnimatedArtworkPatch.ArtworkSource;
 import app.morphe.extension.music.patches.casting.TrackChange;
@@ -499,8 +501,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting DISABLE_PLAYER_SWIPE_TO_CHANGE_TRACK = new BooleanSetting("morphe_music_disable_player_swipe_to_change_track", FALSE, true);
     public static final BooleanSetting HIDE_AUDIO_VIDEO_TOGGLE = new BooleanSetting("morphe_music_hide_audio_video_toggle", FALSE, true);
     public static final BooleanSetting ENABLE_AUDIO_VIDEO_SWITCH = new BooleanSetting("morphe_music_enable_audio_video_switch", FALSE, true, parentNot(Settings.HIDE_AUDIO_VIDEO_TOGGLE));
-    public static final BooleanSetting AUDIO_VIDEO_BACKGROUND_SEARCH = new BooleanSetting("morphe_music_background_audio_video_search", FALSE, true, parent(ENABLE_AUDIO_VIDEO_SWITCH));
-    public static final BooleanSetting AUDIO_VIDEO_BACKGROUND_SEARCH_WIFI_ONLY = new BooleanSetting("morphe_music_background_audio_video_wifi_only", FALSE, parent(AUDIO_VIDEO_BACKGROUND_SEARCH));
+    public static final EnumSetting<BackgroundSearchMode> AUDIO_VIDEO_BACKGROUND_SEARCH = new EnumSetting<>("morphe_music_audio_video_search", BackgroundSearchMode.OFF, true, parent(ENABLE_AUDIO_VIDEO_SWITCH));
     public static final BooleanSetting HIDE_LYRICS_SHARE_BUTTON = new BooleanSetting("morphe_music_hide_lyrics_share_button", FALSE, true);
     public static final BooleanSetting HIDE_LYRICS_TRANSLATE_BUTTON = new BooleanSetting("morphe_music_hide_lyrics_translate_button", FALSE, true);
     public static final BooleanSetting HIDE_PLAYER_ARROWS = new BooleanSetting("morphe_music_hide_player_arrows", FALSE, true);
@@ -635,8 +636,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final IntegerSetting SOUNDPROOF_MINIMUM_VOTES = new IntegerSetting("morphe_music_soundproof_minimum_votes", AiDetectionPolicy.DEFAULT_MINIMUM_VOTES, false, parentsAny(SOUNDPROOF_SHOW_BUTTON, SOUNDPROOF_SKIP_AI_ARTISTS));
 
     // Spectrogram
-    public static final BooleanSetting SPECTROGRAM = new BooleanSetting("morphe_music_spectrogram", FALSE, true);
-    public static final BooleanSetting SPECTROGRAM_TOP_BAR_BUTTON = new BooleanSetting("morphe_music_spectrogram_top_bar_button", FALSE, true, parent(SPECTROGRAM));
+    public static final EnumSetting<SpectrogramButton> SPECTROGRAM = new EnumSetting<>("morphe_music_spectrogram_button", SpectrogramButton.OFF, true);
     public static final FloatSetting SPECTROGRAM_MIN_HZ = new FloatSetting("morphe_music_spectrogram_min_hz", 20f);
     public static final FloatSetting SPECTROGRAM_MAX_HZ = new FloatSetting("morphe_music_spectrogram_max_hz", 24000f);
     public static final FloatSetting SPECTROGRAM_SECONDS = new FloatSetting("morphe_music_spectrogram_seconds", 8f);
@@ -744,6 +744,10 @@ public class Settings extends SharedYouTubeSettings {
     private static final BooleanSetting DEPRECATED_LYRICS_RELAX_SCROLL = new BooleanSetting("morphe_music_lyrics_relax_scroll", FALSE);
     private static final BooleanSetting DEPRECATED_LYRICS_HIDE_PLAYED = new BooleanSetting("morphe_music_lyrics_hide_played", FALSE);
     private static final BooleanSetting DEPRECATED_LYRICS_HIDE_UNPLAYED = new BooleanSetting("morphe_music_lyrics_hide_unplayed", FALSE);
+    private static final BooleanSetting DEPRECATED_AUDIO_VIDEO_BACKGROUND_SEARCH = new BooleanSetting("morphe_music_background_audio_video_search", FALSE);
+    private static final BooleanSetting DEPRECATED_AUDIO_VIDEO_BACKGROUND_SEARCH_WIFI_ONLY = new BooleanSetting("morphe_music_background_audio_video_wifi_only", FALSE);
+    private static final BooleanSetting DEPRECATED_SPECTROGRAM = new BooleanSetting("morphe_music_spectrogram", FALSE);
+    private static final BooleanSetting DEPRECATED_SPECTROGRAM_TOP_BAR_BUTTON = new BooleanSetting("morphe_music_spectrogram_top_bar_button", FALSE);
     private static final BooleanSetting DEPRECATED_EXTERNAL_DOWNLOADER_ACTION_BUTTON = new BooleanSetting("morphe_external_downloader_action_button", FALSE);
     private static final BooleanSetting DEPRECATED_EXTERNAL_DOWNLOADER_FLYOUT_MENU = new BooleanSetting("morphe_external_downloader_flyout_menu", FALSE);
     private static final BooleanSetting DEPRECATED_HIDE_LIBRARY_NEW_BUTTON = new BooleanSetting("morphe_music_hide_library_new_button", FALSE, true);
@@ -884,6 +888,10 @@ public class Settings extends SharedYouTubeSettings {
                 NAVIGATION_BAR_SETTINGS_BUTTON, SettingsButtonMode.APP_SETTINGS, null, SettingsButtonMode.MORPHE_SETTINGS);
         migrateSwitchesToList(DEPRECATED_SHOW_TOOLBAR_SETTINGS_BUTTON, DEPRECATED_SHOW_TOOLBAR_SETTINGS_BUTTON_TYPE,
                 TOOLBAR_SETTINGS_BUTTON, SettingsButtonMode.APP_SETTINGS, null, SettingsButtonMode.MORPHE_SETTINGS);
+        migrateSwitchesToList(DEPRECATED_AUDIO_VIDEO_BACKGROUND_SEARCH, DEPRECATED_AUDIO_VIDEO_BACKGROUND_SEARCH_WIFI_ONLY,
+                AUDIO_VIDEO_BACKGROUND_SEARCH, BackgroundSearchMode.ALWAYS, null, BackgroundSearchMode.WIFI);
+        migrateSwitchesToList(DEPRECATED_SPECTROGRAM, DEPRECATED_SPECTROGRAM_TOP_BAR_BUTTON,
+                SPECTROGRAM, SpectrogramButton.PLAYER_MENU, null, SpectrogramButton.TOP_BAR);
 
         // Spring scrolling was on by default.
         if (!DEPRECATED_LYRICS_SPRING_SCROLL.get()) {

@@ -22,6 +22,15 @@ import app.morphe.extension.music.settings.Settings;
 @SuppressWarnings("unused")
 public final class SpectrogramPatch {
 
+    /**
+     * Where the button that opens the spectrogram is.
+     */
+    public enum SpectrogramButton {
+        OFF,
+        PLAYER_MENU,
+        TOP_BAR
+    }
+
     /** Tracks of the player, from oldest to newest. Added by the thread that writes the audio. */
     private static final List<SpectrogramTrack> tracks = new CopyOnWriteArrayList<>();
 
@@ -32,7 +41,7 @@ public final class SpectrogramPatch {
     }
 
     public static boolean isEnabled() {
-        return Settings.SPECTROGRAM.get();
+        return Settings.SPECTROGRAM.get() != SpectrogramButton.OFF;
     }
 
     /**

@@ -55,6 +55,15 @@ import app.morphe.extension.youtube.settings.Settings;
 public final class CommunityShelfPostsPatch {
 
     /**
+     * What happens to a text that is cut off.
+     */
+    public enum PostTextMode {
+        DEFAULT,
+        EXPAND,
+        FULL
+    }
+
+    /**
      * Added to the commands of a post, and not used by the app. All parts of a post can run the same command,
      * so what is tapped is known only when the command is run.
      */
@@ -84,8 +93,8 @@ public final class CommunityShelfPostsPatch {
     private static final int MAX_COMMAND_DELAY_MILLISECONDS = 500;
 
     private static final boolean OPEN_IMAGES = Settings.OPEN_POST_IMAGES_FULLSCREEN.get();
-    private static final boolean SHOW_FULL_TEXT = Settings.SHOW_FULL_FEED_POST_TEXT.get();
-    private static final boolean EXPAND_TEXT = !SHOW_FULL_TEXT && Settings.EXPAND_FEED_POST_TEXT.get();
+    private static final boolean SHOW_FULL_TEXT = Settings.FEED_POST_TEXT.get() == PostTextMode.FULL;
+    private static final boolean EXPAND_TEXT = Settings.FEED_POST_TEXT.get() == PostTextMode.EXPAND;
     private static final boolean DISABLE_NAVIGATION = Settings.DISABLE_POST_CARD_COMMUNITY_NAVIGATION.get();
     private static final boolean ENABLED = OPEN_IMAGES || SHOW_FULL_TEXT || EXPAND_TEXT || DISABLE_NAVIGATION;
 

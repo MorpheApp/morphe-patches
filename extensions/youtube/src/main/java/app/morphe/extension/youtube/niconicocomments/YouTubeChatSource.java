@@ -35,6 +35,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.requests.UrlEncoding;
 import app.morphe.extension.shared.utils.JsonUtils;
+import app.morphe.extension.youtube.niconicocomments.NiconicoCommentsController.TimedCommentsMode;
 import app.morphe.extension.youtube.settings.Settings;
 
 /**
@@ -547,8 +548,7 @@ final class YouTubeChatSource implements Runnable {
         String commentsContinuation = showsTimedComments(
                 continuation != null,
                 replay,
-                Settings.NICONICO_COMMENTS_TIMED_COMMENTS.get(),
-                Settings.NICONICO_COMMENTS_TIMED_COMMENTS_WITH_REPLAY.get()
+                Settings.NICONICO_COMMENTS_TIMED.get()
         )
                 ? TimedComments.findCommentsContinuation(initialData)
                 : null;
@@ -571,9 +571,12 @@ final class YouTubeChatSource implements Runnable {
      * A video without a chat shows its timed comments instead, and a chat replay can show them too.
      * A live chat does not, because its video time is not the time of the comments.
      */
-    static boolean showsTimedComments(boolean hasChat, boolean replay,
-                                      boolean timedComments, boolean timedCommentsWithReplay) {
-        return timedComments && (!hasChat || (replay && timedCommentsWithReplay));
+    static boolean showsTimedComments(boolean hasChat, boolean replay, TimedCommentsMode mode) {
+        return switch (mode) {
+            case OFF -> false;
+            case WITHOUT_CHAT -> !hasChat;
+            case WITHOUT_CHAT_AND_REPLAY -> !hasChat || replay;
+        };
     }
 
     private Continuation fetchAllMessagesReplayContinuation(String continuation)
