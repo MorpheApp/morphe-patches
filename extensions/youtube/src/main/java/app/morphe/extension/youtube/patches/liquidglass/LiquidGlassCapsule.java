@@ -64,6 +64,7 @@ final class LiquidGlassCapsule {
      * The blur of the miniplayer and of the snackbar, as they have small text over the texts of the page.
      */
     private static final float MINIPLAYER_BLUR_DP = 5;
+    static final float MAX_VIBRANCE = 1.24f;
     static final float CONTRAST_TINT = 0.55f;
     private static final int ICON_COLOR_DARK = Color.WHITE;
     private static final int ICON_COLOR_LIGHT = 0xFF0F172A;
@@ -272,7 +273,7 @@ final class LiquidGlassCapsule {
         }
         final float readabilityTint = LiquidGlassSettings.getReadabilityTint();
         PARAMS.contrastTint = CONTRAST_TINT * readabilityTint;
-        PARAMS.vibrance = Math.min(PARAMS.vibrance, 1.24f);
+        PARAMS.vibrance = Math.min(PARAMS.vibrance, MAX_VIBRANCE);
         PARAMS.isDark = isDark;
         PARAMS.rimScale = rimScale;
         PARAMS.tintColor = drawable.getTintColor() != 0 ? drawable.getTintColor()

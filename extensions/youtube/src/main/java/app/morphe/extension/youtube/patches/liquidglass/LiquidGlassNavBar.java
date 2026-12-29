@@ -21,7 +21,6 @@ import java.util.WeakHashMap;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.SettingsChangeListener;
-import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable;
 import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassCapsule.Kind;
 import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Backdrop;
@@ -44,10 +43,6 @@ public final class LiquidGlassNavBar {
      * The views the glass of the top bar is or was drawn in.
      */
     private static final Map<View, Surface> TOP_BARS = new WeakHashMap<>();
-    /**
-     * The blur of the top bar, which has small text over the texts of the feed.
-     */
-    private static final float TOP_BAR_BLUR_DP = 5;
     private static final Params TOP_BAR_PARAMS = new Params();
     private static final RectF TOP_BAR_SHAPE = new RectF();
     private static final Rect TOP_BAR_AREA = new Rect();
@@ -101,9 +96,11 @@ public final class LiquidGlassNavBar {
         final float density = view.getResources().getDisplayMetrics().density;
         TOP_BAR_PARAMS.setLook(Style.BAR, bottom, density);
         TOP_BAR_PARAMS.setRadius(0);
-        TOP_BAR_PARAMS.frostPx = TOP_BAR_BLUR_DP * density;
+        // The same clear glass as the navigation bar, without a blur of the feed.
+        TOP_BAR_PARAMS.lensMode = true;
+        TOP_BAR_PARAMS.vibrance = Math.min(TOP_BAR_PARAMS.vibrance, LiquidGlassCapsule.MAX_VIBRANCE);
         TOP_BAR_PARAMS.isDark = Utils.isDarkModeEnabled();
-        TOP_BAR_PARAMS.tintColor = ThemeUtils.getAppBackgroundColor();
+        TOP_BAR_PARAMS.tintColor = TOP_BAR_PARAMS.isDark ? LiquidGlassCapsule.TINT_DARK : LiquidGlassCapsule.TINT_LIGHT;
         final float readabilityTint = LiquidGlassSettings.getReadabilityTint();
         TOP_BAR_PARAMS.contrastTint = LiquidGlassCapsule.CONTRAST_TINT * readabilityTint;
         TOP_BAR_PARAMS.tintAlpha = LiquidGlassEngine.clamp(LiquidGlassSettings.getTint(),
