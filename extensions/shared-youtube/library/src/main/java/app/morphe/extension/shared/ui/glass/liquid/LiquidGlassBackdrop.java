@@ -43,6 +43,7 @@ final class LiquidGlassBackdrop {
 
     private final int playerId;
     private final int scrimId;
+    private final boolean insidePage;
     private final RenderNode node = new RenderNode("LiquidGlassBackdrop");
     private final List<View> views = new ArrayList<>();
     private final int[] targetLocation = new int[2];
@@ -51,12 +52,14 @@ final class LiquidGlassBackdrop {
     private int recordedHash;
 
     /**
-     * @param playerId See {@link LiquidGlassPlace#playerId()}.
-     * @param scrimId  See {@link LiquidGlassPlace#scrimId()}.
+     * @param playerId   See {@link LiquidGlassPlace#playerId()}.
+     * @param scrimId    See {@link LiquidGlassPlace#scrimId()}.
+     * @param insidePage See {@link LiquidGlassPlace#insidePage()}.
      */
-    LiquidGlassBackdrop(int playerId, int scrimId) {
+    LiquidGlassBackdrop(int playerId, int scrimId, boolean insidePage) {
         this.playerId = playerId;
         this.scrimId = scrimId;
+        this.insidePage = insidePage;
     }
 
     /**
@@ -67,7 +70,7 @@ final class LiquidGlassBackdrop {
      */
     private int collectViews(View target, @Nullable SurfaceDrawer surfaces) {
         views.clear();
-        GlassBackdrop.collectViewsBehind(target, findPlayer(target), views);
+        GlassBackdrop.collectViewsBehind(target, findPlayer(target), insidePage, views);
         if (scrimId != 0) {
             views.removeIf(view -> view.getId() == scrimId);
         }
@@ -81,7 +84,9 @@ final class LiquidGlassBackdrop {
             hash = 31 * hash + System.identityHashCode(view);
             hash = 31 * hash + parentLocation[0];
             hash = 31 * hash + parentLocation[1];
-            hash = 31 * hash + GlassBackdrop.liveStateHash(view);
+            hash = 31 * hash + (insidePage && ViewParents.isInside(target, view)
+                    ? System.identityHashCode(view.getBackground())
+                    : GlassBackdrop.liveStateHash(view));
         }
         if (surfaces != null) hash = 31 * hash + surfaces.stateHash();
         return hash;
@@ -133,7 +138,12 @@ final class LiquidGlassBackdrop {
                     getParentOffset(view);
                     final int saveCount = canvas.save();
                     canvas.translate(parentLocation[0], parentLocation[1]);
-                    GlassBackdrop.drawLive(canvas, view, surfaces);
+                    if (insidePage && ViewParents.isInside(target, view)) {
+                        canvas.translate(view.getLeft(), view.getTop());
+                        GlassBackdrop.drawBackgroundIfHolder(canvas, target, view);
+                    } else {
+                        GlassBackdrop.drawLive(canvas, view, surfaces);
+                    }
                     canvas.restoreToCount(saveCount);
                 }
                 // The page has no background of its own everywhere, and the glass is never see-through.

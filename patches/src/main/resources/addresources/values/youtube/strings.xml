@@ -2421,6 +2421,10 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <string name="morphe_hide_status_bar_avoid_cutout_title">Keep player below display cutout</string>
     <string name="morphe_hide_status_bar_avoid_cutout_summary">Moves the portrait video player below the display cutout when the status bar is hidden, leaving an empty bar at the top. Turn this off to let the video fill the screen behind the cutout</string>
 
+    <!-- layout.refresh.glassRefreshIndicatorPatch -->
+    <string name="morphe_refresh_indicator_glass_title">Refresh indicator</string>
+    <string name="morphe_refresh_indicator_glass_summary">The circle shown when a feed is pulled down to refresh it is drawn as glass over the feed. Requires Android 12 or later</string>
+
     <!-- layout.topbar.glassTopBarPatch -->
     <string name="morphe_glass_top_bar_screen_title">Top bar</string>
     <string name="morphe_top_bar_glass_title">Glass top bar</string>
