@@ -37,6 +37,7 @@ import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.ElementHostsPatch.DrawnText;
 import app.morphe.extension.shared.patches.components.ContextInterface;
 
@@ -299,6 +300,12 @@ public final class RenderNextElementsPatch {
      * such as YTICON_OUTLINE_OVERFLOW_VERTICAL_S24.
      */
     private static final Map<Object, String> imageSourceIcons = Collections.synchronizedMap(new WeakHashMap<>());
+
+    /**
+     * The drawable resource of each RenderNext image source that shows a resource of the app by its name,
+     * such as yt_outline_experimental_overflow_horizontal_black_24, and not by the type of an icon.
+     */
+    private static final Map<Object, Integer> imageSourceResources = Collections.synchronizedMap(new WeakHashMap<>());
 
     /**
      * The image source whose icon is being loaded on the thread.
@@ -594,7 +601,8 @@ public final class RenderNextElementsPatch {
 
     /**
      * Injection point.
-     * Called when the icon of an image source is loaded, before {@link #setLoadingIcon(Object)}.
+     * Called when the icon of an image source is loaded, before {@link #setLoadingIcon(Object)}
+     * or {@link #setLoadingResource(int)}.
      */
     public static void setLoadingImageSource(Object source) {
         loadingImageSource.set(source);
@@ -611,6 +619,39 @@ public final class RenderNextElementsPatch {
         if (source != null && iconType != null) {
             imageSourceIcons.put(source, iconType.toString());
         }
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param resourceId The drawable resource that the image source that is loaded names, or 0 if it names none.
+     */
+    public static void setLoadingResource(int resourceId) {
+        Object source = loadingImageSource.get();
+        loadingImageSource.remove();
+        if (source != null && resourceId != 0) {
+            imageSourceResources.put(source, resourceId);
+        }
+    }
+
+    /**
+     * @return The names of the drawable resources of an image paint unit, such as
+     *         yt_outline_experimental_overflow_horizontal_black_24. Some elements name the resource of an icon
+     *         instead of its type, see {@link #getImageIcons(Object)}. Empty if the image is not a resource
+     *         of the app, or not loaded yet.
+     */
+    public static List<String> getImageResourceNames(Object unit) {
+        if (!(unit instanceof ImagePaintUnitInterface imageUnit)) {
+            return Collections.emptyList();
+        }
+        List<String> names = new ArrayList<>();
+        for (Object source : imageUnit.patch_getImageSources()) {
+            Integer resourceId = source != null ? imageSourceResources.get(source) : null;
+            if (resourceId != null) {
+                names.add(Utils.getContext().getResources().getResourceEntryName(resourceId));
+            }
+        }
+        return names;
     }
 
     /**

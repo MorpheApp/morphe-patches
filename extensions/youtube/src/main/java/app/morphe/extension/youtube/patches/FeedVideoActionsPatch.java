@@ -142,6 +142,11 @@ public final class FeedVideoActionsPatch {
      */
     private static final String MENU_ICON_TYPE = "_OVERFLOW_";
     /**
+     * Part of the names of the drawables of the same icon, which some cards of RenderNext use instead of the type,
+     * such as yt_outline_experimental_overflow_horizontal_black_24.
+     */
+    private static final String MENU_ICON_RESOURCE = "_overflow_";
+    /**
      * The menu button is in the end part of the video: the right part, or the left part
      * in right to left languages, where the channel avatar is in the right part.
      */
@@ -1073,6 +1078,11 @@ public final class FeedVideoActionsPatch {
     private static boolean isMenuIcon(Object imageUnit) {
         for (String icon : RenderNextElementsPatch.getImageIcons(imageUnit)) {
             if (icon.contains(MENU_ICON_TYPE)) {
+                return true;
+            }
+        }
+        for (String name : RenderNextElementsPatch.getImageResourceNames(imageUnit)) {
+            if (name.contains(MENU_ICON_RESOURCE)) {
                 return true;
             }
         }

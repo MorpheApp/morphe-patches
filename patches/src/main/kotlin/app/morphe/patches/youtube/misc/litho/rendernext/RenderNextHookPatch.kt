@@ -12,6 +12,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.classDefByOrNull
+import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
@@ -242,6 +243,26 @@ val renderNextHookPatch = patch(
         // The name of the icon of an image source, as the icon has no resource name or description.
         // Before 21.42 the loading of the icon is not passed the image source.
         val imageSourceType = if (is_21_42_or_greater) {
+            // An image source with the name of a resource, such as the icons of some feed cards, is also loaded
+            // without the method of the fingerprint, but every load gets the id of the resource.
+            val getResource = ImageSourceIconFingerprint.instructionMatches.last().methodReference
+            mutableClassDefBy(getResource.definingClass).methods.single {
+                it.name == getResource.name && it.parameterTypes == getResource.parameterTypes
+            }.apply {
+                findInstructionIndicesReversedOrThrow(Opcode.RETURN).forEach { index ->
+                    val register = getInstruction<OneRegisterInstruction>(index).registerA
+                    addInstructionsAtControlFlowLabel(
+                        index,
+                        "invoke-static { v$register }, $EXTENSION_CLASS->setLoadingResource(I)V"
+                    )
+                }
+                // The method overwrites the register of the image source.
+                addInstruction(
+                    0,
+                    "invoke-static { p1 }, $EXTENSION_CLASS->setLoadingImageSource(Ljava/lang/Object;)V"
+                )
+            }
+
             ImageSourceIconFingerprint.let {
                 val iconTypeIndex = it.instructionMatches[1].index
                 val iconTypeRegister = it.method.getInstruction<OneRegisterInstruction>(iconTypeIndex).registerA
