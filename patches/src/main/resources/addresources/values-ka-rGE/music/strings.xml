@@ -212,6 +212,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">დამალეთ სექცია \"შესაძლოა ასევე მოგეწონოთ\"</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">დამალეთ თარო \"თქვენი ჩამოტვირთვები\"</string>
   <string name="morphe_music_hide_audio_video_toggle_title">დამალეთ აუდიოს / ვიდეოს გადამრთველი</string>
+  <string name="morphe_music_hide_player_arrows_title">მოთამაშის ისრების დამალვა</string>
+  <string name="morphe_music_hide_player_arrows_summary">მალავს ჩაკვრის ღილაკის ისრებს, სიმღერის სათაურსა და ცოცხალ ტექსტს. მათზე დაჭერა კვლავ მუშაობს</string>
   <string name="morphe_music_hide_repeat_button_title">გამეორების ღილაკის დამალვა</string>
   <string name="morphe_music_hide_shuffle_button_title">შემთხვევითი დაკვრის ღილაკის დამალვა</string>
   <string name="morphe_music_hide_comments_context_title">კონტექსტური შეტყობინების დამალვა</string>
@@ -758,17 +760,17 @@ crossfade-ის შეჩერებამ მუსიკალური ვ�
   <string name="morphe_music_lyrics_source_all_disabled">ყველა პროვაიდერი გათიშულია - ჩაშენებული და ინტეგრირებული ტექსტები</string>
   <string name="morphe_music_lyrics_source_reset_title">გადავაყენოთ პროვაიდერების თანმიმდევრობა?</string>
   <string name="morphe_music_lyrics_source_reset_message">პროვაიდერების პრიორიტეტების დაბრუნება ნაგულისხმევ მდგომარეობაში</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist-ს ასევე სჭირდება UniDict: Offline Dictionary პროვაიდერში მონიშნეთ \"Chinese and Cantonese characters (UniDict)\" და დაელოდეთ ჩამოტვირთვის დასრულებას. მის გარეშე, სიმბოლოების სია არ მოგცემთ წაკითხვის ვარიანტს.
+  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist-ს ასევე სჭირდება UniDict: ოფლაინ ლექსიკონის პროვაიდერში მონიშნეთ \"Chinese and Cantonese characters (UniDict)\" და ჯერ დაასრულეთ მისი ჩამოტვირთვა. მის გარეშე სიმბოლოების წამკითხავი სია წაკითხვას ვერ მიიღებს.
 
-მონიშნეთ სიები, რომლებიც Rime Wordlist-მა უნდა წაიკითხოს, შემდეგ დააჭირეთ Save-ს მათ ჩამოსატვირთად. თქვენ მიერ დამატებული სია იშლება მისი მონიშვნის მოხსნისას.
+მონიშნეთ სიები, რომლებიც Rime Wordlist-მა უნდა წაიკითხოს, შემდეგ შეეხეთ შენახვას მათ ჩასატვირთად. დამატებული სია წაიშლება, თუ მონიშვნას მოხსნით.
 
-თითოეული სია არის სიტყვებისა და მათი წაკითხვის საკუთარი ცხრილი, .dict.yaml ფაილი შემდეგი სახის ხაზებით:
+თითოეული სია თქვენი საკუთარი სიტყვა-წაკითხვის ცხრილია, .dict.yaml ფაილი შემდეგი ტიპის სტრიქონებით:
 字 ham
 典 din2
-პირველი სვეტია სიტყვა, მეორე კი მისი წაკითხვა; დამატებითი სვეტები და ტაბულაციის გარეშე ხაზები იგნორირებულია."</string>
+ტაბულაციით გამოყოფილია სვეტები: სიტყვა, მისი წაკითხვა და სურვილისამებრ ამ წაკითხვის წონა. სტრიქონები, რომლებიც # სიმბოლოთი იწყება, უგულებელყოფილია. ჩამოიტვირთება ასევე ის სიებიც, რომლებსაც სათაური იმპორტს უკეთებს."</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">ზემოთ მითითებული ენისთვის არცერთი Rime-ის სიტყვების სია არ არის მონიშნული. დააჭირეთ ამ სახელს ერთ-ერთის მოსანიშნად, ან აირჩიეთ ენა, რომელსაც აქვს სია</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">დაამატეთ Rime-ის სიტყვების სია</string>
-  <string name="morphe_music_lyrics_rime_dict_add_hint">.dict.yaml ფაილი, ან zip არქივი, რომელიც შეიცავს მას, ისეთი ხაზებით როგორც 字 ham და 典 din2. სია ჩაიტვირთება მონიშვნისა და შენახვის ღილაკზე დაჭერისას; ლიცენზიის შემოწმება თქვენს პასუხისმგებლობად რჩება</string>
+  <string name="morphe_music_lyrics_rime_dict_add_hint">A .dict.yaml ფაილი ან ამ ფაილის შემცველი zip არქივი შემდეგი ტიპის სტრიქონებით: 字 ham და 典 din2. ტაბულაციით გამოყოფილია სიტყვა, მისი წაკითხვა და სურვილისამებრ ამ წაკითხვის წონა. ჩამოიტვირთება ასევე ის სიებიც, რომლებსაც სათაური იმპორტს უკეთებს. სია მიიღება მაშინ, როცა მონიშნავთ მას და შეეხებით შენახვას, ხოლო მისი ლიცენზიის შემოწმება თქვენი პასუხისმგებლობაა</string>
   <string name="morphe_music_lyrics_rime_dict_field_code">ენის კოდი</string>
   <string name="morphe_music_lyrics_rime_dict_field_code_hint">ორი ან სამი ასო, მაგალითად hak ან wuu</string>
   <string name="morphe_music_lyrics_rime_dict_field_label_hint">ჩანს კითხვის ქვემოთ, მაგალითად Hakka (Meixian)</string>
@@ -791,6 +793,7 @@ crossfade-ის შეჩერებამ მუსიკალური ვ�
   <string name="morphe_music_lyrics_rime_dict_ready_toast">სიტყვების სიები მზადაა (%s ჩანაწერი)</string>
   <string name="morphe_music_lyrics_rime_dict_building">სიტყვების სიის კითხვა: %s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">სიტყვების სიის ჩამოტვირთვა ვერ მოხერხდა - ხელახლა სცადეთ შენახვის ღილაკზე დაჭერით</string>
+  <string name="morphe_music_lyrics_rime_dict_partial">სიტყვების სიები მზადაა (%1$s ჩანაწერი), %2$s ვერ ჩაიტვირთა - ხელახლა სცადეთ შენახვაზე შეხებით</string>
   <string name="morphe_music_lyrics_clear_cache_title">შენახული ტექსტების გასუფთავება</string>
   <string name="morphe_music_lyrics_clear_cache_done">გასუფთავდა %s მბ</string>
   <string name="morphe_music_lyrics_cache_loading_summary">ქეშის ზომის გამოთვლა…</string>
@@ -923,7 +926,7 @@ Spotify-ის ანგარიშის ამგვარი გამოყ
   <string name="morphe_music_lyrics_show_fullscreen_button_title">სრულეკრანის ღილაკის ჩვენება</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">ტექსტის ხელით სქროლვისას აჩვენებს ღილაკს, რომელიც ტექსტს სრულ ეკრანზე განათავსებს</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">გلافის ჩვენება სრულ ეკრანზე ჰორიზონტალურ რეჟიმში</string>
-  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">ჰორიზონტალურ რეჟიმში აჩვენებს ალბომის გلافს ტექსტის გვერდით; გამორთეთ, რათა ტექსტმა სრული სიგანე დაიკავოს</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">ალბომის ყდას ჰორიზონტალურ რეჟიმში ლირიკის გვერდით აჩვენებს; გამორთეთ, რომ ლირიკამ მთელი სიგანე გამოიყენოს. ყდა ასევე მარტივ სამართავ ელემენტად მუშაობს: მარცხნივ ან მარჯვნივ გადაფურცვლით გადახვალთ ტრეკებს შორის, ზემოთ ან ქვემოთ გადაფურცვლით ირთვება სათაურისა და შემსრულებლის გადართვა, შეხებით ირთვება დაკვრა ან პაუზა, ხოლო ხანგრძლივი შეხებით ყდის სტილები ციკლურად იცვლება</string>
   <string name="morphe_music_lyrics_fullscreen_enter">სრულეკრანიანი ტექსტი</string>
   <string name="morphe_music_lyrics_fullscreen_exit">გასვლა სრულეკრანიანი რეჟიმიდან</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">ტრანსლიტერაციის ჩართვა</string>
@@ -945,7 +948,6 @@ Spotify-ის ანგარიშის ამგვარი გამოყ
   <string name="morphe_music_lyrics_custom_font_title">ტექსტის ინდივიდუალური ფონტი</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">სისტემის სტანდარტული ფონტი (დააჭირეთ .ttf ან .otf ფონტის ფაილის ასატვირთად)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">აქტიური ფონტი: %s</string>
-  <string name="morphe_music_lyrics_custom_font_dialog_message">ატვირთეთ .ttf ან .otf შრიფტის ფაილი (მაგალითად, SF Pro Bold, Inter Bold ან Inter ExtraBold) თქვენი მოწყობილობის მეხსოვესიდან, რათა გამოიყენოთ იგი ტექსტის ჩვენებისას</string>
   <string name="morphe_music_lyrics_custom_font_choose">ფონტის ატვირთვა</string>
   <string name="morphe_music_lyrics_custom_font_reset">ნაგულისხმევ მდგომარეობაში დაბრუნება</string>
   <string name="morphe_music_lyrics_custom_font_applied">ტექსტების პერსონალური ფონტი გამოყენებულია: %s</string>
@@ -1005,9 +1007,10 @@ Spotify-ის ანგარიშის ამგვარი გამოყ
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">სიტყვების ღრუბლის საკუთარი სახელები</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">სახელები, რომლებიც გამოტოვებულია ადგილობრივი სიტყვების ღრუბლიდან. რედაქტირებისთვის დააჭირეთ</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">საკუთარი სახელები (გამოყოფილი მძიმით, სფეისით ან ახალი ხაზით)</string>
+  <string name="morphe_music_lyrics_tuning_params_title">ვიზუალური მორგების პარამეტრები</string>
+  <string name="morphe_music_lyrics_tuning_params_summary">ლირიკის ანიმაციის, ზომისა და დაშორიშორების დაზუსტებული მორგება</string>
   <string name="morphe_music_lyrics_cover_style_params_title">გარეკანის სტილის პარამეტრები</string>
-  <string name="morphe_music_lyrics_cover_style_params_summary">ყველა გარეკანის პრესეტის პარამეტრი ერთ JSON-ში. რედაქტირებისთვის დააჭირეთ</string>
-  <string name="morphe_music_lyrics_cover_style_params_label">პარამეტრების JSON</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">თითოეული ყდის სტილის გარეგნობის დაზუსტებული მორგება</string>
   <string name="morphe_music_lyrics_share_story_loading">სთორის შექმნა...</string>
   <string name="morphe_music_lyrics_share_story_failed">სთორის შექმნა ვერ მოხერხდა</string>
   <string name="morphe_music_lyrics_share_source_line">გენერირებულია %s-დან</string>
@@ -1048,7 +1051,6 @@ Spotify-ის ანგარიშის ამგვარი გამოყ
   <string name="morphe_music_lyrics_word_sync_title">სინქრონიზებული სიტყვების ან მარცვლების გამოკვეთა</string>
   <string name="morphe_music_lyrics_word_sync_summary">უპირატესობა მიენიჭება სიტყვა-სიტყვა ტექსტს, როდესაც ის ხელმისაწვდომია. როდესაც ტექსტს აქვს სიტყვების ტაიმინგი, მუსიკის ტემპთან სინქრონულად გამოიკვეთება თითოეული სიტყვა ან მარცვალი</string>
   <string name="morphe_music_lyrics_word_animation_mode_title">სიტყვის გამოკვეთვის სტილი</string>
-  <string name="morphe_music_lyrics_word_anim_style_label">გამოკვეთილობის სტილი</string>
   <string name="morphe_music_lyrics_word_anim_smooth">გლუვი გადასვლა და ნათება</string>
   <string name="morphe_music_lyrics_word_anim_smooth_desc">რბილი გრადიენტული გადასვლა მსუბუქი ამაღლებით, მასშტაბირებითა და განათებით დაჭერილ სიტყვებზე</string>
   <string name="morphe_music_lyrics_word_anim_sharp">მკვეთრი გადასვლა</string>
@@ -1057,16 +1059,18 @@ Spotify-ის ანგარიშის ამგვარი გამოყ
   <string name="morphe_music_lyrics_word_anim_character_desc">ანათებს თითოეულ სიტყვას ან ერთეულს მომენტალურად, როგორც კი მისი დროის ნიშნული იწყება</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">კარაოკე</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">კვეთს მხოლოდ აქტიურ სიტყვას და კვლავ ამაღრუბებს წინა სიტყვებს</string>
+  <string name="morphe_music_lyrics_animation_style_title">ანიმაციის სტილი</string>
+  <string name="morphe_music_lyrics_animation_style_summary">სიტყვის გამოკვეთისა და გადახვევის ანიმაცია</string>
+  <string name="morphe_music_lyrics_animation_word_sync_off_hint">ჩართეთ სიტყვა-სიტყვით ლირიკა, რომ აირჩიოთ გამოკვეთის სტილი</string>
   <string name="morphe_music_lyrics_scroll_animation_title">გადაადგილების ანიმაცია</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">მარტივი</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">ზამბარა</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">მშვიდი</string>
-  <string name="morphe_music_lyrics_scroll_animation_style_label">ანიმაციის სტილი</string>
   <string name="morphe_music_lyrics_scroll_animation_simple_desc">ყველა ხაზს ერთად გადააადგილებს პირდაპირი გადახვევით, რაც ნელ მოწყობილობებზე ბატარეას ზოგავს</string>
   <string name="morphe_music_lyrics_scroll_animation_spring_desc">თითოეულ ხაზს ზემოთ მდებარე ხაზის შემდეგ ოდნავ გადააადგილებს რბილი ზამბარისებრი მრუდით</string>
   <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">უფრო ნელა გადაადგილდება რბილი ტალღით და არააქტიურ ხაზებს სრულ ზომას შეუნარჩუნებს</string>
   <string name="morphe_music_lyrics_blur_inactive_title">არააქტიური ხაზების გაბუნდოვნება</string>
-  <string name="morphe_music_lyrics_blur_inactive_summary">მსუბუქად ბუნდოვნის ყველა ხაზს, რომელიც ამჟამად არ ისმის, რაც უფრო შორს არის, მით უფრო მეტად (Android 12 და უფრო ახალ ვერსიებზე). Android 12-მდე არააქტიური ხაზები რჩება მკვეთრი</string>
+  <string name="morphe_music_lyrics_blur_inactive_summary">ნაზად ბუნდოვანს ხდის ყველა იმ ხაზს, რომელიც ამჟამად არ იმღერება, რაც უფრო შორსაა, მით მეტად (Android 12 და უფრო ახალი ვერსიებისთვის). დიაპაზონი და ინტენსივობა შეიძლება შეიცვალოს ვიზუალური მორგების პარამეტრებში. Android 12-მდე არააქტიური ხაზები მკვეთრი რჩება</string>
   <string name="morphe_music_lyrics_gap_dots_title">ინსტრუმენტალური პაუზის წერტილების ჩვენება</string>
   <string name="morphe_music_lyrics_gap_dots_summary">გვიჩვენებს სამ წერტილს სტრიქონებს შორის გრძელი ინსტრუმენტალური პაუზის დროს, რომლებიც ივსება პაუზის დასრულებამდე</string>
   <string name="morphe_music_lyrics_focus_spotlight_title">შორს მდებარე სტრიქონების მეტად გაფერმკრთალება</string>
@@ -1101,8 +1105,13 @@ Spotify-ის ანგარიშის ამგვარი გამოყ
   <string name="morphe_music_lyrics_panel_bg_photo_applied">ტექსტის ფონის მორგებული ფოტო შენახულია</string>
   <string name="morphe_music_lyrics_appearance_separate_title">ცალკე პანელი და სრული ეკრანი</string>
   <string name="morphe_music_lyrics_bg_separate_summary">გამოიყენეთ ფონის განსხვავებული სტილები ტექსტის პანელისა და სრული ეკრანისთვის</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">გამოიყენეთ ტექსტის განსხვავებული ზომა და ფერი ლირიკის პანელისა და სრული ეკრანისთვის</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">ლირიკების პანელისა და სრულეკრანიანი ლირიკისთვის განსხვავებული ტექსტის სტილის გამოყენება</string>
+  <string name="morphe_music_lyrics_surface_panel">პანელი</string>
   <string name="morphe_music_lyrics_surface_fullscreen">სრული ეკრანი</string>
+  <string name="morphe_music_lyrics_surface_pair_summary">პანელი: %1$s · სრულეკრანიანი: %2$s</string>
+  <string name="morphe_music_lyrics_panel_bg_scope_both_short">ორივე</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">დინამიური (ანიმირებული)</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_static">დინამიური (სტატიკური)</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">ტექსტის ფერი</string>
   <string name="morphe_music_lyrics_text_color_auto">ალბომის ფერი</string>
   <string name="morphe_music_lyrics_text_color_preset_1">ქარვისფერი</string>
@@ -1153,7 +1162,7 @@ Spotify-ის ანგარიშის ამგვარი გამოყ
   <string name="morphe_music_lyrics_mini_encapsulation_title">ტექსტის ხაზის ფორმატი</string>
   <string name="morphe_music_lyrics_mini_encapsulation_summary">სიმღერის ტექსტის ხაზის ფორმატი მინიპლეერში და MediaSession-ში. {lrc} არის ხაზი და {n} არის ის, თუ რამდენჯერ მიმდევრობით იმღერა ის. ორწერტილებს შორის მოქცეული ტექსტი ჩნდება მხოლოდ ხაზის განმეორებისას. ორწერტილისთვის გამოიყენეთ \\:</string>
   <string name="morphe_music_lyrics_mini_encapsulation_invalid">ფორმატი უნდა შეიცავდეს {lrc}</string>
-  <string name="morphe_music_lyrics_mini_track_format_menu_summary">არტისტის ხაზის შაბლონი და ანიმაციის დრო</string>
+  <string name="morphe_music_lyrics_mini_track_format_menu_summary">ტრეკის სათაურისა და შემსრულებლის ხაზის ფორმატი მინიმიზებულ პლეერსა და MediaSession-ში, ასევე ანიმაციის დროის პარამეტრები</string>
   <string name="morphe_music_lyrics_mini_artist_min_label">ეკრანზე ჩვენების მინიმალური დრო (მს)</string>
   <string name="morphe_music_lyrics_mini_artist_max_label">ეკრანზე ჩვენების მაქსიმალური დრო (მს)</string>
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">მხოლოდ მრავალხაზიანი ანიმაციებისთვის. შეინარჩუნეთ თითოეული კადრი მინიმალური დროის განმავლობაში. მაქსიმალურის შემთხვევაში, გადაიტანეთ შემსრულებლის ხაზი მაშინაც კი, როდესაც ტექსტი უცვლელია</string>
@@ -1186,9 +1195,18 @@ Spotify-ის ანგარიშის ამგვარი გამოყ
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">შლის წერტილებს, მძიმეებს, ორწერტილებსა და წერტილ-მძიმეებს ტექსტის ხაზების ბოლოს. კითხვის ნიშნები, ძახილის ნიშნები, მრავალწერტილები, ბრჭყალები და ფრჩხილები რჩება</string>
   <string name="morphe_music_lyrics_han_form_title">ჩინური ფორმის კონვერტაცია</string>
   <string name="morphe_music_lyrics_han_form_summary">ჩართვის შემთხვევაში, მიჰყვება თქვენს სამიზნე თარგმანის ენას, რათა ლირიკა გაკონვერტირდეს გამარტივებულ და ტრადიციულ ჩ写法-ს შორის</string>
-  <string name="morphe_music_lyrics_text_size_title">ტექსტის ზომა და ფერი</string>
-  <string name="morphe_music_lyrics_text_size_summary">ლირიკის ტექსტის ზომა და ფერი</string>
+  <string name="morphe_music_lyrics_text_size_title">ტექსტის სტილი</string>
+  <string name="morphe_music_lyrics_text_size_summary">ლირიკის ტექსტის შრიფტი, ზომა და ფერი</string>
   <string name="morphe_music_lyrics_text_size_section_label">ტექსტის ზომა</string>
+  <string name="morphe_music_lyrics_timing_offset_title">დროის წანაცვლება</string>
+  <string name="morphe_music_lyrics_timing_offset_summary">გლობალური დროის წანაცვლება, მინიმიზებული პლეერისა და გამოსასვლელი მოწყობილობის დროის წანაცვლება</string>
+  <string name="morphe_music_lyrics_timing_offset_hint">იმ მიმდინარე სიმღერისთვის წანაცვლების დასაყენებლად, გადაფურცლეთ ჰორიზონტალურად ლირიკების პანელის ქვედა ღილაკებზე</string>
+  <string name="morphe_music_lyrics_device_offset_title">გამოსასვლელი მოწყობილობის დროის წანაცვლება</string>
+  <string name="morphe_music_lyrics_device_offset_summary">მიმდინარე გამოსასვლელი: %s</string>
+  <string name="morphe_music_lyrics_device_offset_hint">ინახება თითოეული აუდიო გამოსასვლელისთვის და ხელახლა გამოიყენება, როცა გამოსასვლელი დაკავშირებულია. დადებითი მნიშვნელობა გამოიყენეთ, თუ ამ გამოსასვლელზე ლირიკა სიმღერას უსწრებს</string>
+  <string name="morphe_music_lyrics_device_offset_none">მიმდინარე გამოსასვლელი: უცნობი ან ქსელური დინამიკი</string>
+  <string name="morphe_music_lyrics_device_offset_speaker">ტელეფონის დინამიკი</string>
+  <string name="morphe_music_lyrics_device_offset_wired">სადენიანი ყურსასმენები</string>
   <string name="morphe_music_lyrics_offset_ms_title">გლობალური დროის წანაცვლება</string>
   <string name="morphe_music_lyrics_offset_ms_summary">სინქრონიზებული ტექსტი მიყვება დაკვრას. თუ ისინი გადახრის, შეცვალეთ დროის წანაცვლება. გადაწიეთ სინქრონიზებული ტექსტი წინ ან უკან. გამოიყენეთ დადებითი მნიშვნელობა, თუ ტექსტი წინ უსწრებს სიმღერას</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"გადაასრიალეთ ჰორიზონტალურად დროებითი зміწევის დასაყენებლად
@@ -1268,6 +1286,15 @@ Spotify-ის ანგარიშის ამგვარი გამოყ
   <string name="morphe_music_lyrics_translation_provider_title">თარგმანი</string>
   <string name="morphe_music_lyrics_romanization_provider_title">რომანიზაცია ან ტრანსლიტერაცია</string>
   <string name="morphe_music_lyrics_romanization_provider_ai_hint">აირჩიეთ ენა, რომლის სიმბოლოებსაც ექნება ფურიგანა ან გამოთქმის სახელმძღვანელო</string>
+  <string name="morphe_music_lyrics_text_size_ai_hint">ლირიკის ტექსტის სტილი: შრიფტის ზომა sp-ში, ტექსტის ფერი (ნაგულისხმევად white, album color, Amber, Coral, Mint, Sky, Lavender, Warm white, Black, მორგებული ფერი) და მორგებული ატვირთული ttf ან otf შრიფტი, პანელისა და სრულეკრანიანი რეჟიმისთვის ცალ-ცალკე ან ერთად</string>
+  <string name="morphe_music_lyrics_panel_bg_mode_ai_hint">ლირიკის ფონის სტილი: ნაგულისხმევი, დინამიური ბუნდოვანება (ანიმირებული ან სტატიკური), ალბომის ყდა, მყარი ფერი, მორგებული ფოტო ან ანიმირებული არტვორკი; დინამიური ფონის ანიმაცია; ფონის ფერის წინასწარი პარამეტრები და მორგებული ფერი; პანელისა და სრულეკრანიანი ფონის ცალკე მორგება</string>
+  <string name="morphe_music_lyrics_animation_style_ai_hint">სიტყვის გამოკვეთის სტილი (Smooth, Sharp, Character, Karaoke) და გადახვევის ანიმაცია (Simple, Spring, Relaxed)</string>
+  <string name="morphe_music_lyrics_save_format_ai_hint">რომელი ფაილები ინახება ლირიკის შენახვისას: მხოლოდ ორიგინალური წყაროს ფაილი, TTML, LRC ან ყველა ფორმატი</string>
+  <string name="morphe_music_lyrics_mini_char_limit_ai_hint">მინიმიზებული პლეერის ლირიკის ზღვრები: ლირიკის ერთ ხაზში სიმბოლოების მაქსიმალური რაოდენობა, შემსრულებლის სახელის სიგრძე და ხაზის სიგანის წონა</string>
+  <string name="morphe_music_lyrics_mini_track_format_ai_hint">მინიმიზებული პლეერის ტრეკის შაბლონი და შემსრულებლის მინიმალური და მაქსიმალური ჩვენების დრო მილიწამებში</string>
+  <string name="morphe_music_lyrics_translation_language_ai_hint">ლირიკის თარგმანის სამიზნე ენა, მათ შორის იაპონური რუბი ფურიგანა და ლოკალური ლექსიკონები Kuromoji, Sudachi, Unidict, Pinyin, Jieba, CLDR</string>
+  <string name="morphe_music_lyrics_romanize_language_ai_hint">ლირიკის რომანიზაციისა და გამოთქმის სახელმძღვანელოს ენა, მათ შორის იაპონური ruby, Kuromoji, Sudachi და CLDR წაკითხვის სტილი</string>
+  <string name="morphe_music_lyrics_timing_offset_ai_hint">სინქრონიზებული ლირიკის, მინიმიზებული პლეერისა და MediaSession-ის შემდეგი ხაზის გლობალური დროის წანაცვლება, გამოსასვლელი მოწყობილობის დროის წანაცვლება, რომელიც ავტომატურად გამოიყენება აუდიო მარშრუტის შეცვლისას, და დროებითი ამ სიმღერის წანაცვლება, რომელიც ლირიკაზე გადაფურცვლით იყენება</string>
   <string name="morphe_music_lyrics_romanization_provider_local">ოფლაინ ლექსიკონი</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">Rime-ის სიტყვების სია</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">ICU ტრანსლიტერატორი</string>
@@ -1620,6 +1647,35 @@ Spotify-ის ანგარიშის ამგვარი გამოყ
   <string name="morphe_music_smart_downloads_only_opened">მხოლოდ გახსნილი, დღის შემდეგ დავიწყებული</string>
   <string name="morphe_music_smart_downloads_clear_opened">არმოსმენილის გასუფთავება</string>
   <string name="morphe_music_smart_downloads_toast_opened_cleared">%s არმოსმენილი სიმღერა გასუფთავდა</string>
+  <string name="morphe_music_smart_downloads_sync_category_title">ღრუბლოვანი სარეზერვო ასლი &amp; სინქრონიზაცია</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_title">Google-ის ანგარიშის სინქრონიზაცია</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_summary">ავტომატურად შეინახეთ და აღადგინეთ „ჭკვიანი ჩამოტვირთვების“ სიმღერები, მათი სახელები, მოწონებები და მოსმენის ისტორია თქვენი YouTube ანგარიშის პირადი ფლეილისტის აღწერაში</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_title">ავტომატური სარეზერვო ასლი</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_daily">ყოველდღიური</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_weekly">ყოველკვირიულად</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_monthly">ყოველთვიური</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_manual">მხოლოდ ხელით</string>
+  <string name="morphe_music_smart_downloads_sync_now_title">სარეზერვო ასლის შექმნა ახლა</string>
+  <string name="morphe_music_smart_downloads_sync_now_summary">შეინახეთ Smart downloads-ის სიმღერები თქვენს ანგარიშში</string>
+  <string name="morphe_music_smart_downloads_sync_never">ბოლო სარეზერვო ასლი: არასდროს</string>
+  <string name="morphe_music_smart_downloads_sync_last_format">ბოლო სარეზერვო ასლი: %s</string>
+  <string name="morphe_music_smart_downloads_restore_now_title">აღდგენა Google ანგარიშიდან</string>
+  <string name="morphe_music_smart_downloads_restore_now_summary">დაამატეთ სარეზერვო ასლის სიმღერები ამ მოწყობილობაზე არსებულ სიმღერებს</string>
+  <string name="morphe_music_smart_downloads_sync_backing_up">Smart downloads-ის სარეზერვო ასლის შექმნა…</string>
+  <string name="morphe_music_smart_downloads_sync_restoring">ანგარიშზე სარეზერვო ასლის შემოწმება…</string>
+  <string name="morphe_music_smart_downloads_sync_session_not_ready">ჯერ შედით სისტემაში და გახსენით მთავარი ან დაუკარით სიმღერა, შემდეგ კვლავ სცადეთ</string>
+  <string name="morphe_music_smart_downloads_sync_backup_success">Smart downloads-ის %s სიმღერა შეინახა თქვენს ანგარიშში</string>
+  <string name="morphe_music_smart_downloads_sync_backup_failed">სარეზერვო ასლის შექმნა ვერ მოხერხდა. შეამოწმეთ კავშირი და სცადეთ თავიდან</string>
+  <string name="morphe_music_smart_downloads_sync_restore_failed">აღდგენა ვერ მოხერხდა. შეამოწმეთ კავშირი და სცადეთ თავიდან</string>
+  <string name="morphe_music_smart_downloads_sync_no_songs">Smart downloads-ში სარეზერვო ასლისთვის სიმღერები არ არის</string>
+  <string name="morphe_music_smart_downloads_sync_no_backup_found">ამ ანგარიშში სარეზერვო ასლი ვერ მოიძებნა</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_title">სარეზერვო ასლი ვერ მოიძებნა</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_message">"ამ მოწყობილობის სარეზერვო დაკვრის სია ამ ანგარიშში ვერ მოიძებნა. ის შეიცვალა ან წაიშალა, ან სხვა ანგარიშია შესული.
+
+გსურთ ამ ანგარიშის გამოყენება სარეზერვო ასლისთვის ამიერიდან?"</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">გამარჯობა, დავბრუნდი თქვენი რჩეულებით! აღდგენილია %1$s სიმღერა (%2$s დაემატა ჩამოსატვირთ რიგში).</string>
+  <string name="morphe_music_smart_downloads_sync_banner_title">გამარჯობა, დავბრუნდი თქვენი რჩეულებით!</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">მეც მომენატრეთ! თქვენი რჩეული Smart downloads სიმღერები აქვეა.</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">მაგ. დამალეთ განახლების ღილაკი, აჩვენეთ ტექსტები, გამოტოვეთ სპონსორირებული სეგმენტები</string>
   <string name="morphe_settings_assistant_offtopic_note">მე მხოლოდ YouTube Music-ის აპლიკაციის მორგებისა და მოდების პარამეტრებს ვპოულობ. სცადეთ რამე, როგორიცაა \"განახლების ღილაკის დამალვა\" ან \"ტექსტების ჩვენება\"</string>

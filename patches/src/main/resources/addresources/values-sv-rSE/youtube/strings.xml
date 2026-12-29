@@ -66,6 +66,9 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 och VP9</string>
   <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 och AV1</string>
   <string name="morphe_cast_ad_free_failed">Kunde inte casta till %s</string>
+  <string name="morphe_cast_ad_free_min_quality_title">Minsta cast-kvalitet</string>
+  <string name="morphe_cast_ad_free_min_quality_summary">Använder denna kvalitet eller högre när det är tillgängligt. Högre inställningar kan orsaka buffring</string>
+  <string name="morphe_cast_ad_free_min_quality_entry_none">Inget minimum</string>
   <string name="morphe_cast_ad_free_no_streams">Den här videon kan inte castas utan annonser. Liveströmmar stöds inte</string>
   <string name="morphe_cast_ad_free_notification_channel">Sänd utan annonser</string>
   <string name="morphe_cast_ad_free_pause">Pausa</string>
@@ -73,6 +76,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_preparing">Förbereder video för %s</string>
   <string name="morphe_cast_ad_free_quality_title">Videokvalitet</string>
   <string name="morphe_cast_ad_free_quality_summary">Högsta kvalitet skickas till Cast-enheten. Lägre kvaliteter spelas upp när nätverket är långsamt</string>
+  <string name="morphe_cast_ad_free_read_ahead_title">Förbuffra under castning</string>
+  <string name="morphe_cast_ad_free_read_ahead_summary">Laddar upp till 20 sekunder i förväg för att minska kvalitetsförluster vid anslutningar med hög fördröjning. Sökning kan förbruka extra data</string>
   <string name="morphe_cast_ad_free_stop">Sluta casta</string>
   <string name="morphe_disable_tv_autoconnect_title">Inaktivera automatisk TV-anslutning</string>
   <string name="morphe_disable_tv_autoconnect_summary">Appen ansluter inte automatiskt till en TV som spelar en video med samma konto, och öppnar inte TV:ns fjärrkontroll</string>
@@ -241,6 +246,8 @@ Exportmapp: %s"</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_title">Tryck för att svepa är aktiverat</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">Stäng av tryck för att svepa</string>
   <string name="morphe_hold_gesture_screen_unlock">Tryck för att låsa upp</string>
+  <string name="morphe_hold_gesture_slide_to_seek_summary">Används inte när slide to seek är aktiverat</string>
+  <string name="morphe_hold_gesture_slide_to_seek_toast">Håll-gesten används inte när slide to seek är aktiverat</string>
   <string name="morphe_hold_gesture_speed_max_title">Högsta hastighet</string>
   <string name="morphe_hold_gesture_speed_max_summary">Den högsta hastighet som ett drag kan nå (upp till 8)</string>
   <string name="morphe_hold_gesture_speed_min_title">Lägsta hastighet</string>
@@ -848,7 +855,7 @@ För att komma åt inställningarna, aktivera inställningsknappen via:
   <string name="morphe_glass_player_control_buttons_title">Bakgrund för uppspelningens glaskontroller</string>
   <string name="morphe_glass_player_control_buttons_summary">Ritar bakgrunden för spelarkontrollerna som frostat glas. Välj nedan var det ska användas. Kräver Android 12 eller senare</string>
   <string name="morphe_glass_player_controls_player_buttons_title">Spelarknappar</string>
-  <string name="morphe_glass_player_controls_player_buttons_summary">Ritar spelarknapparna och videotiden som glas</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Ritar spelarknapparna, videotiden och texterna i sökfältets miniatyrbilder som glas</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_title">Knappar för minispelare</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Ritar knapparna för den minimalistiska minispelaren som glas, och möjliggör flytande glas för knapparna på alla minispelare</string>
   <string name="morphe_glass_player_controls_quick_actions_title">Snabbåtgärder i helskärmsläge</string>
@@ -883,6 +890,16 @@ För att komma åt inställningarna, aktivera inställningsknappen via:
   <string name="morphe_auto_captions_style_entry_4">Visa när ljudet är avstängt</string>
   <string name="morphe_caption_known_audio_languages_title">Kända språk</string>
   <string name="morphe_caption_known_audio_languages_summary">Dölj automatiska undertexter för språk som du förstår</string>
+  <string name="morphe_caption_channel_memory_title">Kom ihåg undertexter per kanal</string>
+  <string name="morphe_caption_channel_memory_summary">Kommer ihåg om du valt att ha undertexter på eller av för varje kanal i vanliga videor. Kanaler utan ett sparat val använder sin automatiska inställning.</string>
+  <string name="morphe_caption_channel_memory_reset_title">Återställ val för kanalundertexter</string>
+  <string name="morphe_caption_channel_memory_reset_summary">Glöm sparade val för undertexter för den aktuella kanalen eller alla kanaler</string>
+  <string name="morphe_caption_channel_memory_reset_message">Glöm det sparade valet för undertexter för den aktuella kanalen så att den följer automatiska inställningar igen, eller glöm val för alla kanaler?</string>
+  <string name="morphe_caption_channel_memory_current_channel">Aktuell kanal</string>
+  <string name="morphe_caption_channel_memory_all_channels">Alla kanaler</string>
+  <string name="morphe_caption_channel_memory_reset_current_done">Val av bildtext för aktuell kanal har rensats</string>
+  <string name="morphe_caption_channel_memory_reset_empty">Inga val av bildtext för kanaler har sparats</string>
+  <string name="morphe_caption_channel_memory_reset_done">Val av bildtext för kanaler har rensats</string>
   <string name="morphe_caption_regular_videos">Vanliga videor</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">Samma som för vanliga videor</string>
   <string name="morphe_caption_link_shorts">Använd samma inställning för Shorts</string>
@@ -930,9 +947,9 @@ För att komma åt inställningarna, aktivera inställningsknappen via:
   <string name="morphe_community_captions_error">Kunde inte ladda community-undertexter. De aktuella undertexterna behålls</string>
   <string name="morphe_community_captions_ready">Community-undertexter har ställts in för den här videon</string>
   <string name="morphe_captions_about_automatic_visibility_title">Synlighet för automatisk textning</string>
-  <string name="morphe_captions_about_automatic_visibility_summary">"Som standard följer inställningarna YouTube. För att välja ett annat läge för Shorts, öppna Automatisk textning och stäng av \"Använd samma inställning för Shorts\". Välj ett läge på varje flik och tryck sedan på Spara.
+  <string name="morphe_captions_about_automatic_visibility_summary">"Standardinställningen följer YouTube. För att välja ett annat läge för Shorts, öppna Automatiska undertexter och stäng av \"Använd samma inställning för Shorts\". Välj ett läge på varje flik och tryck sedan på Spara.
 
-CC-knappen ändrar synligheten för den aktuella videon. Nästa video använder sin automatiska inställning."</string>
+CC-knappen ändrar synligheten för den aktuella videon. Om Kom ihåg undertexter per kanal är aktiverat, sparas valen för vanliga videor för den kanalen och åsidosätter dess automatiska inställning. Kanaler utan ett sparat val använder sin automatiska inställning. Om du ändrar läget för vanliga videor eller använder Återställ kanalens undertextval rensas sparade kanalval."</string>
   <string name="morphe_captions_about_languages_title">Språkinställningar</string>
   <string name="morphe_captions_about_languages_summary">"Ordna föredragna språk i prioritetsordning. Det första tillgängliga valet används. Appspråket följer ditt nuvarande appspråk; originalvideospråket följer videon snarare än ett fast språk.
 
@@ -940,11 +957,13 @@ Kända språk döljer automatiskt aktiverade undertexter när det aktuella ljuds
 
 Använd menyn för automatisk översättning för att ordna favoriter och välja om senaste eller ytterligare språk ska visas. Spara dina språkändringar innan du lämnar."</string>
   <string name="morphe_captions_about_bilingual_title">Tvåspråkiga undertexter</string>
-  <string name="morphe_captions_about_bilingual_summary">"Välj ett sekundärt språk. Om tvåspråkiga undertexter redan är aktiverade i spelarens meny kan detta aktivera översättning efter omstart.
+  <string name="morphe_captions_about_bilingual_summary">"Välj ett sekundärt språk. Om tvåspråkiga undertexter redan är aktiverat i spelarmenyn kan detta aktivera översättning efter omstart.
 
-Uppladdade spår behåller sin timing och sina stilar. Om ett spår är otillgängligt eller laddas långsamt kan något av språken översättas av Google eller Microsoft. Detta skickar undertextstexten till tjänsten.
+Uppladdade spår behåller sin tajming och sina stilar. Om ett spår inte är tillgängligt eller laddas långsamt kan något av språken översättas av Google eller Microsoft. Detta skickar undertextstexten till tjänsten.
 
-Statusmeddelanden meddelar dig när det andra språket förbereds eller är otillgängligt"</string>
+Om Kom ihåg tvåspråkiga undertexter per kanal är aktiverat, sparas omkopplaren för tvåspråkiga undertexter i spelarmenyn endast för den kanalen utan att ändra standardinställningen för andra kanaler. Kanaler utan ett sparat val behåller standardinställningen.
+
+Statusmeddelanden informerar dig när det andra språket förbereds eller är otillgängligt"</string>
   <string name="morphe_captions_about_stable_title">Stabila undertextblock</string>
   <string name="morphe_captions_about_stable_summary">"Aktivera stabila textblock för att läsa stödda automatiska undertexter i kompletta block istället för fragment som ändras ofta. Blocken följer den ursprungliga timingen för undertexterna, även efter sökning.
 
@@ -1137,6 +1156,14 @@ En transkription måste finnas tillgänglig. SRT och WebVTT använder tillgängl
   <string name="morphe_dual_captions_enabled_title">Tvåspråkig textning</string>
   <string name="morphe_secondary_caption_language_title">Sekundärt språk</string>
   <string name="morphe_secondary_caption_language_summary">Val av språk kan aktivera översättning om tvåspråkiga undertexter är påslaget. Uppladdade spår behåller sin timing och sina stilar. För leverantörsöversättning skickas textningen till Google eller Microsoft</string>
+  <string name="morphe_bilingual_caption_channel_memory_title">Kom ihåg tvåspråkiga undertexter per kanal</string>
+  <string name="morphe_bilingual_caption_channel_memory_summary">Kommer ihåg inställningen för tvåspråkiga undertexter för varje kanal i vanliga videor. Kanaler utan ett sparat val, samt Shorts, använder standardinställningen.</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_title">Återställ tvåspråkiga val för kanaler</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_summary">Glöm sparade tvåspråkiga val för undertexter för den aktuella kanalen eller alla kanaler</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_message">Glöm det sparade tvåspråkiga valet för undertexter för den aktuella kanalen så att den följer standardinställningen igen, eller glöm val för alla kanaler?</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_current_done">Tvåspråkigt val för aktuell kanal har rensats</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_empty">Inga tvåspråkiga val för kanaler är sparade</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_done">Tvåspråkiga val för kanaler har rensats</string>
   <string name="morphe_stable_caption_blocks_title">Stabila bildtextblock</string>
   <string name="morphe_stable_caption_blocks_ai_hint">Gruppera automatiskt genererade undertexter i block för att minska ord-för-ord-ändringar</string>
   <string name="morphe_stable_caption_blocks_summary">Visa automatiska undertexter i block när timing och utrymme tillåter</string>
@@ -1295,6 +1322,9 @@ Vissa serverbaserade layouts kanske inte återgår.
   <!-- layout.feedviews.glassThumbnailBadgesPatch -->
   <string name="morphe_feed_glass_badges_title">Glasbrickor för miniatyrbilder</string>
   <string name="morphe_feed_glass_badges_summary">Brickorna på miniatyrbilderna för videor i flödet, som varaktighet, antal visningar, antal gilla-markeringar och knappen Se senare, ritas som frostat glas. Kräver Android 12 eller senare</string>
+  <!-- layout.feedviews.shortsDurationPatch -->
+  <string name="morphe_feed_shorts_duration_title">Visa längd på Shorts-miniatyrbilder</string>
+  <string name="morphe_feed_shorts_duration_summary">Längden på Shorts visas på deras miniatyrbilder i flödena. Om YouTube inte inkluderar det i flödet hämtas det för varje Short som visas på skärmen</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Inget i kön</string>
   <string name="morphe_local_queue_empty_hint">Använd Spela nästa i kön på valfri video</string>
@@ -1883,20 +1913,21 @@ För att visa menyn 'Ljudspår', ändra 'Förfalska videostreamar' till valfri k
   <string name="morphe_hide_timestamp_title">Dölj videotidsstämpel</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">Flytande glas</string>
-  <string name="morphe_liquid_glass_settings_summary">Ritar det glasliknande navigeringsfältet, minispelaren, menyer, miniatyrmärken, snackbar samt spelar- och minispelarknappar som flytande glas</string>
+  <string name="morphe_liquid_glass_settings_summary">Ritar det glasartade navigeringsfältet, minispelaren, menyer, miniatyrbrickor, snackbar, översta fältet samt spelarens och minispelarens knappar som flytande glas</string>
   <string name="morphe_liquid_glass_badges_summary">Använder flytande glas på miniatyrbildsmärken i glas</string>
   <string name="morphe_liquid_glass_badges_title">Miniatyrbildsmärken</string>
   <string name="morphe_liquid_glass_menus_summary">Använder flytande glas på glasark, menyer och popup-fönster</string>
   <string name="morphe_liquid_glass_menus_title">Menyer och popup-fönster</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Applicerar liquid glass på den minimalistiska miniplayern i glas</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Applicerar liquid glass på navigationsfältet i glas</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Applicerar flytande glas på spelarknapparna och videotiden</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Applicerar flytande glas på spelarknapparna, videotiden och texterna i sökfältets miniatyrbilder</string>
   <string name="morphe_liquid_glass_miniplayer_buttons_summary">Applicerar flytande glas på minispelarens knappar</string>
   <string name="morphe_liquid_glass_quick_actions_summary">Applicerar flytande glas på snabbåtgärderna i helskärmsläge</string>
   <string name="morphe_liquid_glass_skip_buttons_summary">Applicerar flytande glas på SponsorBlocks hoppöver-knappar</string>
   <string name="morphe_liquid_glass_swipe_overlay_summary">Applicerar flytande glas på överlägget för svepkontroller</string>
   <string name="morphe_liquid_glass_heatmap_summary">Applicerar flytande glas på värmekartan som visas vid sökning</string>
   <string name="morphe_liquid_glass_snackbar_summary">Tillämpar flytande glas på glas-snackbaren</string>
+  <string name="morphe_liquid_glass_top_bar_summary">Tillämpar flytande glas på det glasartade översta fältet i startflödet. Det avslutas med en böjd kant i stället för att tona ut</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Visar en sökknapp i sin egen glascirkel</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Frilagd sökknapp</string>
   <string name="morphe_liquid_glass_studio_enabled_summary">Aktiverar eller inaktiverar effekten flytande glas överallt</string>
@@ -2074,8 +2105,12 @@ För att visa menyn 'Ljudspår', ändra 'Förfalska videostreamar' till valfri k
   <string name="morphe_fullscreen_video_alignment_entry_top">Överst</string>
   <string name="morphe_fullscreen_video_alignment_entry_center">Mitten</string>
   <string name="morphe_fullscreen_video_alignment_entry_bottom">Nederst</string>
+  <string name="morphe_fullscreen_video_alignment_entry_automatic">Automatisk (undvik kamera)</string>
+  <string name="morphe_fullscreen_video_alignment_offset_title">Valfri 16:9-förskjutning</string>
+  <string name="morphe_fullscreen_video_alignment_offset_summary">Lämna på 0 om inte kameran fortfarande täcker videon. Flyttar 16:9-videor med detta antal pixlar i liggande läge, och videor med andra bildförhållanden därefter. Använd ett negativt tal för att flytta dem åt andra hållet. Har ingen effekt på skärmar där Android rapporterar kamerautskärning</string>
+  <string name="morphe_fullscreen_video_alignment_offset_hint">Om kameran täcker videon, ändra \"Valfri 16:9-förskjutning\" under Video → Bild</string>
   <string name="morphe_fullscreen_video_alignment_button_title">Visa knapp för videojustering</string>
-  <string name="morphe_fullscreen_video_alignment_button_summary">Tryck för att växla mellan Överst, Mitten och Nederst i helskärmsläge</string>
+  <string name="morphe_fullscreen_video_alignment_button_summary">Tryck för att växla mellan Överst, Centrerat, Nederst och Automatiskt i helskärm</string>
   <string name="morphe_fullscreen_video_scale_title">Fullskärmsvideoskala</string>
   <string name="morphe_fullscreen_video_scale_ai_hint">Zooma eller beskär för att ta bort de svarta kanterna och fylla hela skärmen</string>
   <string name="morphe_fullscreen_video_scale_entry_default">Standard</string>
@@ -2244,6 +2279,12 @@ För att visa menyn 'Ljudspår', ändra 'Förfalska videostreamar' till valfri k
   <string name="morphe_hide_status_bar_mode_entry_always">Alltid</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">Håll spelaren under skärmutskärningen</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">Flyttar videospelaren i porträttläge under skärmutskärningen när statusfältet är dolt, vilket lämnar ett tomt fält högst upp. Stäng av detta för att låta videon fylla skärmen bakom utskärningen</string>
+  <!-- layout.topbar.glassTopBarPatch -->
+  <string name="morphe_top_bar_glass_title">Glasöversta fältet</string>
+  <string name="morphe_top_bar_glass_summary">På Hem rullar videorna bakom det översta fältet och statusfältet, och suddas ut genom dem som glas. Kräver Android 12 eller senare</string>
+  <string name="morphe_top_bar_glass_opacity_summary">Justera genomskinlighetsnivån för det översta glasfältet (0 är genomskinligt, 100 är ogenomskinligt)</string>
+  <string name="morphe_top_bar_glass_fade_title">Tona ut översta glasfältet</string>
+  <string name="morphe_top_bar_glass_fade_summary">Glaset placeras lite under den översta listen och tonas ut där, istället för att avslutas med en kant</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Aktivera tonad inläsningsskärm</string>
   <string name="morphe_gradient_loading_screen_summary">Visar en tonad bakgrund på inläsningsskärmen istället för en enfärgad</string>

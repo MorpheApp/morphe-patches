@@ -66,6 +66,9 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 a VP9</string>
   <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 a AV1</string>
   <string name="morphe_cast_ad_free_failed">Nepodařilo se vysílat na %s</string>
+  <string name="morphe_cast_ad_free_min_quality_title">Minimální kvalita přenosu</string>
+  <string name="morphe_cast_ad_free_min_quality_summary">Použije tuto kvalitu nebo vyšší, pokud je k dispozici. Vyšší nastavení může způsobovat pufrování</string>
+  <string name="morphe_cast_ad_free_min_quality_entry_none">Bez minima</string>
   <string name="morphe_cast_ad_free_no_streams">Toto video nelze vysílat bez reklam. Živé streamy nejsou podporovány</string>
   <string name="morphe_cast_ad_free_notification_channel">Vysílat bez reklam</string>
   <string name="morphe_cast_ad_free_pause">Pozastavit</string>
@@ -73,6 +76,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_preparing">Příprava videa pro %s</string>
   <string name="morphe_cast_ad_free_quality_title">Kvalita videa</string>
   <string name="morphe_cast_ad_free_quality_summary">Do zařízení Cast je odeslána nejvyšší kvalita. Při pomalém připojení k síti se přehrávají nižší kvality</string>
+  <string name="morphe_cast_ad_free_read_ahead_title">Předběžné pufrování při přenosu</string>
+  <string name="morphe_cast_ad_free_read_ahead_summary">Načte až 20 sekund dopředu, aby se snížily poklesy kvality u připojení s vysokou latencí. Vyhledávání může spotřebovat více dat</string>
   <string name="morphe_cast_ad_free_stop">Zastavit vysílání</string>
   <string name="morphe_disable_tv_autoconnect_title">Zakázat automatické připojení k TV</string>
   <string name="morphe_disable_tv_autoconnect_summary">Aplikace se sama nepřipojí k TV, která přehrává video se stejným účtem, a neotevře dálkový ovladač TV</string>
@@ -241,6 +246,8 @@ Exportní složka: %s"</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_title">Stisknutím pro přejetí je zapnuto</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">Vypnout stisknutím pro přejetí</string>
   <string name="morphe_hold_gesture_screen_unlock">Klepněte pro odemčení</string>
+  <string name="morphe_hold_gesture_slide_to_seek_summary">Nepoužívá se při zapnutém posuvném vyhledávání</string>
+  <string name="morphe_hold_gesture_slide_to_seek_toast">Gesto stisknutím se nepoužívá při zapnutém posuvném vyhledávání</string>
   <string name="morphe_hold_gesture_speed_max_title">Nejrychlejší rychlost</string>
   <string name="morphe_hold_gesture_speed_max_summary">Nejvyšší rychlost, které může přetažení dosáhnout (až 8)</string>
   <string name="morphe_hold_gesture_speed_min_title">Nejpomalejší rychlost</string>
@@ -848,7 +855,7 @@ Chcete-li přistupovat do Nastavení, povolte tlačítko Nastavení pomocí:
   <string name="morphe_glass_player_control_buttons_title">Pozadí ovládacích prvků přehrávače z mléčného skla</string>
   <string name="morphe_glass_player_control_buttons_summary">Vykreslí pozadí ovládacích prvků přehrávače jako mléčné sklo. Vyberte si níže, kde jej použít. Vyžaduje Android 12 nebo novější</string>
   <string name="morphe_glass_player_controls_player_buttons_title">Tlačítka přehrávače</string>
-  <string name="morphe_glass_player_controls_player_buttons_summary">Vykreslí tlačítka přehrávače a čas videa jako sklo</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Vykreslí tlačítka přehrávače, čas videa a texty náhledů posouvacího ukazatele jako sklo</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_title">Tlačítka mini přehrávače</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Vykreslí tlačítka minimalistického mini přehrávače jako sklo a umožňuje tekuté sklo pro tlačítka všech mini přehrávačů</string>
   <string name="morphe_glass_player_controls_quick_actions_title">Rychlé akce v celledispleji</string>
@@ -883,6 +890,16 @@ Chcete-li přistupovat do Nastavení, povolte tlačítko Nastavení pomocí:
   <string name="morphe_auto_captions_style_entry_4">Zobrazit při vypnutém zvuku</string>
   <string name="morphe_caption_known_audio_languages_title">Známé jazyky</string>
   <string name="morphe_caption_known_audio_languages_summary">Skrýt automatické titulky pro jazyky, kterým rozumíte</string>
+  <string name="morphe_caption_channel_memory_title">Zapamatovat titulky podle kanálu</string>
+  <string name="morphe_caption_channel_memory_summary">Zapamatuje si vaši volbu zapnutí nebo vypnutí ručních titulků pro každý kanál v běžných videích. Kanály bez uložené volby používají své automatické nastavení.</string>
+  <string name="morphe_caption_channel_memory_reset_title">Resetovat volby titulků kanálů</string>
+  <string name="morphe_caption_channel_memory_reset_summary">Zapomenout uložené volby titulků pro aktuální kanál nebo pro všechny kanály</string>
+  <string name="morphe_caption_channel_memory_reset_message">Zapomenout uloženou volbu titulků pro aktuální kanál, aby opět platilo automatické nastavení, nebo zapomenout volby pro všechny kanály?</string>
+  <string name="morphe_caption_channel_memory_current_channel">Aktuální kanál</string>
+  <string name="morphe_caption_channel_memory_all_channels">Všechny kanály</string>
+  <string name="morphe_caption_channel_memory_reset_current_done">Volba titulků pro aktuální kanál byla vymazána</string>
+  <string name="morphe_caption_channel_memory_reset_empty">Nejsou uloženy žádné volby titulků pro kanály</string>
+  <string name="morphe_caption_channel_memory_reset_done">Volby titulků pro kanály byly vymazány</string>
   <string name="morphe_caption_regular_videos">Běžná videa</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">Stejně jako u běžných videí</string>
   <string name="morphe_caption_link_shorts">Použít stejné nastavení pro Shorts</string>
@@ -930,9 +947,9 @@ Chcete-li přistupovat do Nastavení, povolte tlačítko Nastavení pomocí:
   <string name="morphe_community_captions_error">Nepodařilo se načíst titulky z komunity. Aktuální titulky budou zachovány</string>
   <string name="morphe_community_captions_ready">Titulky komunity jsou pro toto video nastaveny</string>
   <string name="morphe_captions_about_automatic_visibility_title">Automatická viditelnost</string>
-  <string name="morphe_captions_about_automatic_visibility_summary">"Výchozí nastavení odpovídá službě YouTube. Pokud si chcete pro Shorts vybrat jiný režim, otevřete Automatické titulky a vypněte možnost \"Použít stejné nastavení pro Shorts\". Vyberte režim na každém panelu a poté klepněte na Uložit.
+  <string name="morphe_captions_about_automatic_visibility_summary">"Výchozí nastavení odpovídá YouTube. Chcete-li pro Shorts zvolit jiný režim, otevřete Automatické titulky a vypněte možnost \"Použít stejné nastavení pro Shorts\". Zvolte režim na každé kartě a poté klepněte na Uložit.
 
-Tlačítko CC změní viditelnost pro aktuální video. Další video bude používat své automatické nastavení."</string>
+Tlačítko CC mění viditelnost pro aktuální video. Pokud je zapnuto Pamatovat si titulky podle kanálu, volby pro běžná videa jsou pro daný kanál uloženy a přebijí jeho automatické nastavení. Kanály bez uložené volby používají své automatické nastavení. Změna režimu běžných videí nebo použití Resetovat volby titulků kanálu vymaže uložené volby kanálů."</string>
   <string name="morphe_captions_about_languages_title">Jazykové preference</string>
   <string name="morphe_captions_about_languages_summary">"Seřaďte preferované jazyky podle priority. Použije se první dostupná volba. Jazyk aplikace odpovídá aktuálnímu jazyku aplikace; původní jazyk videa odpovídá videu, nikoliv fixnímu jazyku.
 
@@ -940,11 +957,13 @@ Známé jazyky automaticky skryjí zapnuté titulky, pokud je aktuální zvukov�
 
 K uspořádání oblíbených položek a výběru toho, zda se mají zobrazovat nedávné nebo další jazyky, použijte menu Automatický překlad. Před odchodem uložte změny jazyka."</string>
   <string name="morphe_captions_about_bilingual_title">Bilingvní titulky</string>
-  <string name="morphe_captions_about_bilingual_summary">"Vyberte sekundární jazyk. Pokud jsou v menu přehrávače již zapnuty bilingvní titulky, může toto po restartu aktivovat překlad.
+  <string name="morphe_captions_about_bilingual_summary">"Vyberte sekundární jazyk. Pokud jsou v menu přehrávače již zapnuty Dvujazyčné titulky, může to po restartu aktivovat překlad
 
-Nahrané stopy si zachovávají své časování a styly. Pokud je stopa nedostupná nebo se pomalu načítá, může být kterýkoliv z jazyků přeložen společností Google nebo Microsoft. To znamená odeslání textu titulků do dané služby.
+Nahrané stopy si zachovávají své načasování a styly. Pokud je stopa nedostupná nebo se pomalu načítá, může být kterýkoli z jazyků přeložen společností Google nebo Microsoft. Tím je text titulků odeslán do dané služby
 
-Stavy vám informují o tom, zda se druhý jazyk připravuje, nebo zda není dostupný"</string>
+Pokud je zapnuto Pamatovat si dvujazyčné titulky podle kanálu, přepínač Dvujazyčné titulky v menu přehrávače je uložen pouze pro daný kanál, aniž by došlo ke změně výchozího nastavení pro ostatní kanály. Kanály bez uložené volby si ponechají výchozí nastavení
+
+Stavové zprávy vás informují, když se druhý jazyk připravuje nebo není dostupný"</string>
   <string name="morphe_captions_about_stable_title">Stabilní bloky titulků</string>
   <string name="morphe_captions_about_stable_summary">"Povolte stabilní bloky titulků, abyste podporované automatické titulky četli v ucelených blocích namísto často se měnících fragmentů. Bloky sledují původní načasování titulků, i po přesunutí v časové ose.
 
@@ -1137,6 +1156,14 @@ Vyhledávání odesílá ID videa, nikoli soubory cookie YouTube ani přihlašov
   <string name="morphe_dual_captions_enabled_title">Dvojjazyčné titulky</string>
   <string name="morphe_secondary_caption_language_title">Sekundární jazyk</string>
   <string name="morphe_secondary_caption_language_summary">Výběr jazyka může aktivovat překlad, pokud jsou zapnuté Dvujazyčné titulky. Nahrané stopy si zachovávají načasování a styly. Pro překlad poskytovatelem je text titulků odeslán společnosti Google nebo Microsoft</string>
+  <string name="morphe_bilingual_caption_channel_memory_title">Pamatovat si dvujazyčné titulky podle kanálu</string>
+  <string name="morphe_bilingual_caption_channel_memory_summary">Zapamatovává si přepínač bilingvních titulků pro každý kanál v běžných videích. Kanály bez uložené volby a Shorts používají výchozí přepínač.</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_title">Resetovat bilingvní volby kanálů</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_summary">Zapomeňte uložené volby bilingvních titulků pro aktuální kanál nebo všechny kanály</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_message">Zapomenout uloženou volbu bilingvních titulků pro aktuální kanál, aby znovu sledovala výchozí přepínač, nebo zapomenout volby pro všechny kanály?</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_current_done">Bilingvní volba aktuálního kanálu byla vymazána</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_empty">Žádné bilingvní volby kanálů nejsou uloženy</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_done">Bilingvní volby kanálů byly vymazány</string>
   <string name="morphe_stable_caption_blocks_title">Stabilní bloky titulků</string>
   <string name="morphe_stable_caption_blocks_ai_hint">Seskupujte automaticky generované titulky do bloků, aby se snížil počet změn slovo po slově</string>
   <string name="morphe_stable_caption_blocks_summary">Zobrazovat automatické titulky v blocích, pokud to umožní načasování a prostor</string>
@@ -1295,6 +1322,9 @@ Změny zahrnují:
   <!-- layout.feedviews.glassThumbnailBadgesPatch -->
   <string name="morphe_feed_glass_badges_title">Skleněné odznaky náhledů</string>
   <string name="morphe_feed_glass_badges_summary">Odznaky na náhledech videí ve feedu, jako je délka, počet zhlédnutí, počet laiků a tlačítko Později, jsou zobrazeny jako mléčné sklo. Vyžaduje Android 12 nebo novější</string>
+  <!-- layout.feedviews.shortsDurationPatch -->
+  <string name="morphe_feed_shorts_duration_title">Zobrazovat délku u náhledů Shorts</string>
+  <string name="morphe_feed_shorts_duration_summary">Délka Shorts se zobrazuje u jejich náhledů v feedech. Pokud ji YouTube do feedu nezahrne, je načtena pro každý Short zobrazený na obrazovce</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Ve frontě nic není</string>
   <string name="morphe_local_queue_empty_hint">U libovolného videa použijte možnost Přehrát jako další ve frontě</string>
@@ -1880,20 +1910,21 @@ Chcete-li zobrazit nabídku „Audio Track“, změňte možnost „Spoof video 
   <string name="morphe_hide_timestamp_title">Skrýt časovou značku videa</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">Tekuté sklo</string>
-  <string name="morphe_liquid_glass_settings_summary">Vykreslí skleněný navigační panel, minipřehrávač, nabídky, odznaky náhledů, snackbar a tlačítka přehrávače i minipřehrávače jako tekuté sklo</string>
+  <string name="morphe_liquid_glass_settings_summary">Vykreslí navigační lištu, miniplayer, nabídky, odznaky náhledů, snackbar, horní lištu a tlačítka přehrávače a miniplayeru jako tekuté sklo</string>
   <string name="morphe_liquid_glass_badges_summary">Aplikuje tekuté sklo na skleněné značky náhledů</string>
   <string name="morphe_liquid_glass_badges_title">Značky náhledů</string>
   <string name="morphe_liquid_glass_menus_summary">Aplikuje tekuté sklo na skleněné panely, menu a vyskakovací okna</string>
   <string name="morphe_liquid_glass_menus_title">Menu a vyskakovací okna</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Aplikuje efekt tekutého skla na minimalistický mini přehrávač</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Aplikuje efekt tekutého skla na skleněný navigační panel</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Aplikuje tekuté sklo na tlačítka přehrávače a čas videa</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Aplikuje tekuté sklo na tlačítka přehrávače, čas videa a texty náhledů posouvacího ukazatele</string>
   <string name="morphe_liquid_glass_miniplayer_buttons_summary">Aplikuje tekuté sklo na tlačítka minimalizovaného přehrávače</string>
   <string name="morphe_liquid_glass_quick_actions_summary">Aplikuje tekuté sklo na rychlé akce v celém obrazu</string>
   <string name="morphe_liquid_glass_skip_buttons_summary">Aplikuje tekuté sklo na tlačítka přeskočení SponsorBlock</string>
   <string name="morphe_liquid_glass_swipe_overlay_summary">Aplikuje tekuté sklo na překryv ovládacích prvků posouváním</string>
   <string name="morphe_liquid_glass_heatmap_summary">Aplikuje tekuté sklo na heatmapu zobrazenou při hledání</string>
   <string name="morphe_liquid_glass_snackbar_summary">Použije tekuté sklo na skleněný snackbar</string>
+  <string name="morphe_liquid_glass_top_bar_summary">Použije tekuté sklo na horní lištu domovského kanálu. Končí ohnutým okrajem namísto postupného vyblednutí</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Zobrazuje tlačítko vyhledávání ve vlastním skleněném kruhu</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Oddělené tlačítko vyhledávání</string>
   <string name="morphe_liquid_glass_studio_enabled_summary">Všude zapne nebo vypne efekt tekutého skla</string>
@@ -2071,8 +2102,12 @@ Chcete-li zobrazit nabídku „Audio Track“, změňte možnost „Spoof video 
   <string name="morphe_fullscreen_video_alignment_entry_top">Nahoru</string>
   <string name="morphe_fullscreen_video_alignment_entry_center">Střed</string>
   <string name="morphe_fullscreen_video_alignment_entry_bottom">Dolů</string>
+  <string name="morphe_fullscreen_video_alignment_entry_automatic">Automaticky (vyhnout se kameře)</string>
+  <string name="morphe_fullscreen_video_alignment_offset_title">Volbystyczný posun 16:9</string>
+  <string name="morphe_fullscreen_video_alignment_offset_summary">Leave at 0 unless the camera still covers the video. Moves 16:9 videos by this many pixels in landscape, and videos with other aspect ratios to match. Use a negative number to move them the other way. Has no effect on screens where Android reports the camera cutout</string>
+  <string name="morphe_fullscreen_video_alignment_offset_hint">Pokud kamera zakrývá video, změňte \"Volbystyczný posun 16:9\" v sekci Video $\rightarrow$ Obraz</string>
   <string name="morphe_fullscreen_video_alignment_button_title">Zobrazit tlačítko zarovnání videa</string>
-  <string name="morphe_fullscreen_video_alignment_button_summary">Klepnutím přepínáte mezi horním, středovým a spodním zarovnáním v režimu plné obrazovky</string>
+  <string name="morphe_fullscreen_video_alignment_button_summary">Klepnutím přepínáte mezi hodnotami Horní, Střed, Spodní a Automaticky v režimu plné obrazovky</string>
   <string name="morphe_fullscreen_video_scale_title">Měřítko videa na celou obrazovku</string>
   <string name="morphe_fullscreen_video_scale_ai_hint">Přiblížit nebo oříznout, aby zmizely černé pruhy a video vyplnilo celou obrazovku</string>
   <string name="morphe_fullscreen_video_scale_entry_default">Výchozí</string>
@@ -2241,6 +2276,12 @@ Chcete-li zobrazit nabídku „Audio Track“, změňte možnost „Spoof video 
   <string name="morphe_hide_status_bar_mode_entry_always">Vždy</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">Udržet přehrávač pod výřezem displeje</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">Přesune přehrávač portrétního videa pod výřez displeje, když je stavový řádek skrytý, a ponechá nahoře prázdný pruh. Vypněte tuto možnost, aby video vyplnilo obrazovku i za výřezem</string>
+  <!-- layout.topbar.glassTopBarPatch -->
+  <string name="morphe_top_bar_glass_title">Skleněná horní lišta</string>
+  <string name="morphe_top_bar_glass_summary">Na Domovské obrazovce se videa posouvají za horní lištu a lištu stavu a jsou skrze ně rozostřena jako sklo. Vyžaduje Android 12 nebo novější</string>
+  <string name="morphe_top_bar_glass_opacity_summary">Upravte úroveň průhlednosti skleněné horní lišty (0 je průhledné, 100 je neprůhledné)</string>
+  <string name="morphe_top_bar_glass_fade_title">Postupné zmizení skleněné horní lišty</string>
+  <string name="morphe_top_bar_glass_fade_summary">Sklo začíná kousek pod horní lištou a tam postupně mizí, namísto toho, aby končilo ostrou hranou</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Povolit přechodovou obrazovku načítání</string>
   <string name="morphe_gradient_loading_screen_summary">Zobrazí gradientní pozadí na úvodní obrazovce místo jednobarevného</string>

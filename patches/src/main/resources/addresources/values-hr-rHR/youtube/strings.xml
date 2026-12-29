@@ -66,6 +66,9 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 i VP9</string>
   <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 i AV1</string>
   <string name="morphe_cast_ad_free_failed">Nije bilo moguće castati na %s</string>
+  <string name="morphe_cast_ad_free_min_quality_title">Minimalna kvaliteta pri slikanju</string>
+  <string name="morphe_cast_ad_free_min_quality_summary">Koristi ovu kvalitetu ili veću kada je dostupna. Više postavke mogu uzrokovati buffering</string>
+  <string name="morphe_cast_ad_free_min_quality_entry_none">Bez minimalne</string>
   <string name="morphe_cast_ad_free_no_streams">Ovaj videozapis nije moguće castati bez oglasa. Priježivi prijenosi nisu podržani</string>
   <string name="morphe_cast_ad_free_notification_channel">Cast bez oglasa</string>
   <string name="morphe_cast_ad_free_pause">Pauziraj</string>
@@ -73,6 +76,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_preparing">Priprema videozapisa za %s</string>
   <string name="morphe_cast_ad_free_quality_title">Kvaliteta videozapisa</string>
   <string name="morphe_cast_ad_free_quality_summary">Najviša kvaliteta šalje se na Cast uređaj. Reproducira se niža kvaliteta kada je mreža spora</string>
+  <string name="morphe_cast_ad_free_read_ahead_title">Predbuffer tijekom slikanja</string>
+  <string name="morphe_cast_ad_free_read_ahead_summary">Učitava do 20 sekundi unaprijed kako bi se smanjio pad kvalitete na vezama s visokom latencijom. Pretraživanje može trošiti dodatne podatke</string>
   <string name="morphe_cast_ad_free_stop">Zaustavi castanje</string>
   <string name="morphe_disable_tv_autoconnect_title">Onemogući automatsko povezivanje na TV</string>
   <string name="morphe_disable_tv_autoconnect_summary">Aplikacija se neće automatski povezati na TV koji reproducira video s istim računom i neće otvoriti daljinski upravljač za TV</string>
@@ -241,6 +246,8 @@ Mapa za izvoz: %s"</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_title">Pritisni za prevlačenje je uključeno</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">Isključi pritisni za prevlačenje</string>
   <string name="morphe_hold_gesture_screen_unlock">Dodirnite za otključavanje</string>
+  <string name="morphe_hold_gesture_slide_to_seek_summary">Ne koristi se dok je uključeno klizanje za traženje</string>
+  <string name="morphe_hold_gesture_slide_to_seek_toast">Gesta držanja se ne koristi dok je uključeno klizanje za traženje</string>
   <string name="morphe_hold_gesture_speed_max_title">Najbrža brzina</string>
   <string name="morphe_hold_gesture_speed_max_summary">Najbrža brzina koju povlačenje može dosegnuti (do 8)</string>
   <string name="morphe_hold_gesture_speed_min_title">Najsporija brzina</string>
@@ -848,7 +855,7 @@ Za pristup Postavkama, omogućite gumb Postavke putem:
   <string name="morphe_glass_player_control_buttons_title">Pozadina staklenih kontrola playera</string>
   <string name="morphe_glass_player_control_buttons_summary">Crtaj pozadinu upravljača reproduktorom kao matirano staklo. Odaberite u nastavku gdje je koristiti. Zahtijeva Android 12 ili noviji</string>
   <string name="morphe_glass_player_controls_player_buttons_title">Gumbi reproduktora</string>
-  <string name="morphe_glass_player_controls_player_buttons_summary">Crtaj gumbe reproduktora i vrijeme videa kao staklo</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Crtaj gumbe igrača, vrijeme videa i tekstove sličica trake za pomicanje kao staklo</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_title">Gumbi mini reproduktora</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Crtaj gumbe minimalnog mini reproduktora kao staklo i omogući tekuće staklo za gumbe svih mini reproduktora</string>
   <string name="morphe_glass_player_controls_quick_actions_title">Brze radnje u cijelom zaslonu</string>
@@ -883,6 +890,16 @@ Za pristup Postavkama, omogućite gumb Postavke putem:
   <string name="morphe_auto_captions_style_entry_4">Prikaži kada je isključen zvuk</string>
   <string name="morphe_caption_known_audio_languages_title">Poznati jezici</string>
   <string name="morphe_caption_known_audio_languages_summary">Sakrij automatske titlove za jezike koje razumijete</string>
+  <string name="morphe_caption_channel_memory_title">Zapamti titlove po kanalu</string>
+  <string name="morphe_caption_channel_memory_summary">Pamti vaš ručni izbor uključivanja ili isključivanja titlova za svaki kanal u običnim videozapisima. Kanali bez spremljenog izbora koriste svoje automatske postavke.</string>
+  <string name="morphe_caption_channel_memory_reset_title">Ponovno postavi izbore titlova kanala</string>
+  <string name="morphe_caption_channel_memory_reset_summary">Zaboravi spremljene izbore titlova za trenutni kanal ili sve kanale</string>
+  <string name="morphe_caption_channel_memory_reset_message">Zaboraviti spremljeni izbor titlova za trenutni kanal kako bi ponovno pratio automatske postavke, ili zaboraviti izbore za sve kanale?</string>
+  <string name="morphe_caption_channel_memory_current_channel">Trenutni kanal</string>
+  <string name="morphe_caption_channel_memory_all_channels">Svi kanali</string>
+  <string name="morphe_caption_channel_memory_reset_current_done">Izbor natpisa za trenutni kanal je izbrisan</string>
+  <string name="morphe_caption_channel_memory_reset_empty">Nisu spremljeni nikakvi izbori natpisa za kanale</string>
+  <string name="morphe_caption_channel_memory_reset_done">Izbori natpisa za kanale su izbrisani</string>
   <string name="morphe_caption_regular_videos">Obični videozapisi</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">Isto kao za obične videozapise</string>
   <string name="morphe_caption_link_shorts">Koristite istu postavku za Shorts</string>
@@ -930,9 +947,9 @@ Za pristup Postavkama, omogućite gumb Postavke putem:
   <string name="morphe_community_captions_error">Nije moguće učitati titlove zajednice. Trenutni titlovi će biti zadržani</string>
   <string name="morphe_community_captions_ready">Titlovi zajednice su postavljeni za ovaj videozapis</string>
   <string name="morphe_captions_about_automatic_visibility_title">Automatska vidljivost</string>
-  <string name="morphe_captions_about_automatic_visibility_summary">"Zadana postavka prati YouTube. Da biste odabrali drugi način rada za Shorts, otvorite Automatski titlovi i isključite opciju \"Koristite istu postavku za Shorts\". Odaberite način rada na svakoj kartici, a zatim dodirnite Spremi.
+  <string name="morphe_captions_about_automatic_visibility_summary">"Zadane postavke prate YouTube. Da biste odabrali drugi način rada za Shorts, otvorite Automatske titlove i isključite opciju \"Koristi istu postavku za Shorts\". Odaberite način rada na svakoj kartici, a zatim dodirnite Spremi.
 
-Gumb CC mijenja vidljivost za trenutni videozapis. Sljedeći videozapis koristi svoju automatsku postavku."</string>
+Gumb CC mijenja vidljivost za trenutni video. Kada je opcija Zapamti titlove po kanalu uključena, odabiri za obične videozapise spremaju se za taj kanal i nadjačavaju njegovu automatsku postavku. Kanali bez spremljenog odabira koriste svoju automatsku postavku. Promjena načina rada za obične videozapise ili korištenje opcije Ponovi postavke titlova kanala briše spremljene odabire kanala."</string>
   <string name="morphe_captions_about_languages_title">Postavke jezika</string>
   <string name="morphe_captions_about_languages_summary">"Odredite preferirane jezike prema redoslijedu prioriteta. Koristi se prvi dostupni izbor. Jezik aplikacije prati vaš trenutni jezik aplikacije; izvorni jezik videa prati video, a ne fiksni jezik.
 
@@ -942,9 +959,11 @@ Koristite izbornik Automatski prijevod kako biste odredili favorite i odabrali p
   <string name="morphe_captions_about_bilingual_title">Dvojezični titlovi</string>
   <string name="morphe_captions_about_bilingual_summary">"Odaberite sekundarni jezik. Ako su dvojezični titlovi već uključeni u izborniku playera, ovo može aktivirati prijevod nakon ponovnog pokretanja.
 
-Učitani zapisi zadržavaju svoje vrijeme i stilove. Ako je zapis nedostupan ili se sporo učitava, Google ili Microsoft mogu prevesti bilo koji jezik. Time se tekst titlova šalje usluzi.
+Učitani zapisi zadržavaju svoje vrijeme i stilove. Ako zapis nije dostupan ili se sporo učitava, Google ili Microsoft mogu prevesti bilo koji jezik. Time se tekst titlova šalje usluzi.
 
-Poruke o statusu obavještavaju vas kada se drugi jezik priprema ili je nedostupan"</string>
+Kada je opcija Zapamti dvojezične titlove po kanalu uključena, prekidač za dvojezične titlove u izborniku playera sprema se samo za taj kanal bez promjene zadanih postavki za ostale kanale. Kanali bez spremljenog odabira zadržavaju zadane postavke.
+
+Poruke o statusu obavještavaju vas kada se drugi jezik priprema ili nije dostupan"</string>
   <string name="morphe_captions_about_stable_title">Stabilni blokovi titlova</string>
   <string name="morphe_captions_about_stable_summary">"Omogućite stabilne blokove titlova kako biste podržane automatske titlove čitali u potpunim blokovima umjesto u fragmentima koji se često mijenjaju. Blokovi prate izvorno vrijeme titlova, uključujući i vrijeme nakon premještanja.
 
@@ -1137,6 +1156,14 @@ Transkript mora biti dostupan. SRT i WebVTT koriste dostupne vremenske oznake; i
   <string name="morphe_dual_captions_enabled_title">Dvojezični titlovi</string>
   <string name="morphe_secondary_caption_language_title">Sekundarni jezik</string>
   <string name="morphe_secondary_caption_language_summary">Odabir jezika može aktivirati prijevod ako su uključeni dvojezični titlovi. Preneseni trakovi zadržavaju svoje vrijeme i stilove. Za prijevod putem pružatelja usluge, tekst titlova šalje se Googleu ili Microsoftu</string>
+  <string name="morphe_bilingual_caption_channel_memory_title">Zapamti dvojezične titlove po kanalu</string>
+  <string name="morphe_bilingual_caption_channel_memory_summary">Pamti prekidač za dvojezične titlove za svaki kanal u običnim videozapisima. Kanali bez spremljenog izbora i Shorts koriste zadani prekidač.</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_title">Ponovno postavi dvojezične izbore kanala</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_summary">Zaboravi spremljene izbore dvojezičnih titlova za trenutni kanal ili sve kanale</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_message">Zaboraviti spremljeni izbor dvojezičnih titlova za trenutni kanal kako bi ponovno pratio zadani prekidač, ili zaboraviti izbore za sve kanale?</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_current_done">Dvojezični izbor trenutnog kanala je izbrisan</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_empty">Nisu spremljeni dvojezični izbori kanala</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_done">Dvojezični izbori kanala su izbrisani</string>
   <string name="morphe_stable_caption_blocks_title">Stabilni blokovi titlova</string>
   <string name="morphe_stable_caption_blocks_ai_hint">Grupirajte automatski generirane titlove u blokove kako biste smanjili promjene riječ po riječ</string>
   <string name="morphe_stable_caption_blocks_summary">Prikaži automatske titlove u blokovima kada vrijeme i prostor to dopuštaju</string>
@@ -1295,6 +1322,9 @@ Promjene uključuju:
   <!-- layout.feedviews.glassThumbnailBadgesPatch -->
   <string name="morphe_feed_glass_badges_title">Stakleni znački na sličicama</string>
   <string name="morphe_feed_glass_badges_summary">Znački na sličicama videa u feedu, kao što su trajanje, broj pregleda, broj sviđanja i gumb Gledaj kasnije, prikazuju se kao matirano staklo. Zahtijeva Android 12 ili noviji</string>
+  <!-- layout.feedviews.shortsDurationPatch -->
+  <string name="morphe_feed_shorts_duration_title">Prikaži trajanje na sličicama Shorts videa</string>
+  <string name="morphe_feed_shorts_duration_summary">Trajanje Shorts videa prikazuje se na njihovim sličicama u feedovima. Ako ih YouTube ne uključi u feed, oni se dohvaćaju za svaki Short prikazan na zaslonu</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Red čekanja je prazan</string>
   <string name="morphe_local_queue_empty_hint">Koristi opciju \"Reproduciraj sljedeće u redu čekanja\" na bilo kojem videozapisu</string>
@@ -1883,20 +1913,21 @@ Da biste prikazali izbornik audio zapisa, promijenite 'Parodija video streamova'
   <string name="morphe_hide_timestamp_title">Sakrij oznaku za trajanje videoa</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">Tekutno staklo</string>
-  <string name="morphe_liquid_glass_settings_summary">Iscrtava staklenu navigacijsku traku, mini-player, izbornike, oznake sličica, snackbar te gumbe playera i mini-playera kao tekuće staklo</string>
+  <string name="morphe_liquid_glass_settings_summary">Iscrtava staklenu navigacijsku traku, minipreglednik, izbornike, oznake sličica, snackbar, gornju traku te gumbe playera i minipreglednika kao tekuće staklo</string>
   <string name="morphe_liquid_glass_badges_summary">Primjenjuje tekutno staklo na staklene oznake sličica</string>
   <string name="morphe_liquid_glass_badges_title">Oznake sličica</string>
   <string name="morphe_liquid_glass_menus_summary">Primjenjuje tekutno staklo na staklene ploče, izbornike i skočnice</string>
   <string name="morphe_liquid_glass_menus_title">Izbornici i skočni prozori</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Primjenjuje tekuće staklo na minimalistički stakleni miniplayer</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Primjenjuje tekuće staklo na staklenu navigacijsku traku</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Primjenjuje tekuće staklo na gumbe playera i vrijeme videa</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Primjenjuje tekuće staklo na gumbe igrača, vrijeme videa i tekstove sličica trake za pomicanje</string>
   <string name="morphe_liquid_glass_miniplayer_buttons_summary">Primjenjuje tekuće staklo na gumbe minimiziranog playera</string>
   <string name="morphe_liquid_glass_quick_actions_summary">Primjenjuje tekuće staklo na brze radnje u punom zaslonu</string>
   <string name="morphe_liquid_glass_skip_buttons_summary">Primjenjuje tekuće staklo na SponsorBlock gumbe za preskakanje</string>
   <string name="morphe_liquid_glass_swipe_overlay_summary">Primjenjuje tekuće staklo na overlay upravljača za povlačenje</string>
   <string name="morphe_liquid_glass_heatmap_summary">Primjenjuje tekuće staklo na toplinsku mapu prikazanu tijekom pretraživanja</string>
   <string name="morphe_liquid_glass_snackbar_summary">Primjenjuje tekuće staklo na stakleni snackbar</string>
+  <string name="morphe_liquid_glass_top_bar_summary">Primjenjuje tekuće staklo na staklenu gornju traku početnog feeda. Završava savijenim rubom umjesto postupnog nestajanja</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Prikazuje tipku za pretraživanje u vlastitom staklenom krugu</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Odvojena tipka za pretraživanje</string>
   <string name="morphe_liquid_glass_studio_enabled_summary">Uključuje ili isključuje efekt tekućeg stakla svuda</string>
@@ -2074,8 +2105,12 @@ Da biste prikazali izbornik audio zapisa, promijenite 'Parodija video streamova'
   <string name="morphe_fullscreen_video_alignment_entry_top">Vrh</string>
   <string name="morphe_fullscreen_video_alignment_entry_center">Centar</string>
   <string name="morphe_fullscreen_video_alignment_entry_bottom">Dno</string>
+  <string name="morphe_fullscreen_video_alignment_entry_automatic">Automatski (izbjegavaj kameru)</string>
+  <string name="morphe_fullscreen_video_alignment_offset_title">Opcionalni pomak 16:9</string>
+  <string name="morphe_fullscreen_video_alignment_offset_summary">Ostavite na 0 osim ako kamera i dalje prekriva video. Pomiče videozapise omjera 16:9 za ovaj broj piksela u pejzažnom načinu, a videozapise drugih omjera kako bi odgovarali. Koristite negativan broj za pomicanje u drugom smjeru. Nema učinka na zaslonima gdje Android prijavljuje izrez kamere</string>
+  <string name="morphe_fullscreen_video_alignment_offset_hint">Ako kamera prekriva video, promijenite \"Opcionalni pomak 16:9\" u Video $\rightarrow$ Slika</string>
   <string name="morphe_fullscreen_video_alignment_button_title">Prikaži gumb za poravnanje videozapisa</string>
-  <string name="morphe_fullscreen_video_alignment_button_summary">Dodirnite za izmjenu položaja: Gore, Centrirano i Dolje u zaslonu preko cijelog ekrana</string>
+  <string name="morphe_fullscreen_video_alignment_button_summary">Dodirnite za cikličnu promjenu postavki Gore, Centrirano, Dolje i Automatski u punom zaslonu</string>
   <string name="morphe_fullscreen_video_scale_title">Skaliranje videa u punom zaslonu</string>
   <string name="morphe_fullscreen_video_scale_ai_hint">Zumirajte ili izrežite kako biste uklonili crne trake i popunili cijeli zaslon</string>
   <string name="morphe_fullscreen_video_scale_entry_default">Zadano</string>
@@ -2244,6 +2279,12 @@ Da biste prikazali izbornik audio zapisa, promijenite 'Parodija video streamova'
   <string name="morphe_hide_status_bar_mode_entry_always">Uvijek</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">Zadrži player ispod izreza zaslona</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">Pomiče video player u portretnom načinu ispod izreza zaslona kada je traka statusa skrivena, ostavljajući praznu traku na vrhu. Isključite ovo kako bi video ispunio zaslon iza izreza</string>
+  <!-- layout.topbar.glassTopBarPatch -->
+  <string name="morphe_top_bar_glass_title">Staklena gornja traka</string>
+  <string name="morphe_top_bar_glass_summary">Na Početnom zaslonu videozapisi se pomiču iza gornje trake i trake stanja te su kroz njih zamućeni kao kroz staklo. Zahtijeva Android 12 ili noviji</string>
+  <string name="morphe_top_bar_glass_opacity_summary">Prilagodite razinu prozirnosti staklene gornje trake (0 je prozirno, 100 je neprozirno)</string>
+  <string name="morphe_top_bar_glass_fade_title">Postupno iščeznuće staklene gornje trake</string>
+  <string name="morphe_top_bar_glass_fade_summary">Staklo ide malo ispod gornje trake i tamo postupno nestaje, umjesto da završava rubom</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Omogući gradijentni zaslon učitavanja</string>
   <string name="morphe_gradient_loading_screen_summary">Prikazuje gradijentnu pozadinu na zaslonu za učitavanje umjesto jednobojne boje</string>

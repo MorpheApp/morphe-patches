@@ -66,6 +66,9 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 ir VP9</string>
   <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 ir AV1</string>
   <string name="morphe_cast_ad_free_failed">Nepavyko transliuoti į %s</string>
+  <string name="morphe_cast_ad_free_min_quality_title">Minimalio transliacijos kokybės</string>
+  <string name="morphe_cast_ad_free_min_quality_summary">Naudojama ši kokybė arba aukštesnė, jei ji prieinama. Dėl aukštesnių nustatymų gali pasireikšti buferizavimas</string>
+  <string name="morphe_cast_ad_free_min_quality_entry_none">Be minimalios</string>
   <string name="morphe_cast_ad_free_no_streams">Šio vaizdo įrašo transliukcija be reklamų neįgalima. Tiesiogios transliukcijos nepalaikomos</string>
   <string name="morphe_cast_ad_free_notification_channel">Transliuoti be reklamų</string>
   <string name="morphe_cast_ad_free_pause">Pristabdyti</string>
@@ -73,6 +76,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_preparing">Ruošiamas vaizdo įrašas %s</string>
   <string name="morphe_cast_ad_free_quality_title">Vaizdo kokybė</string>
   <string name="morphe_cast_ad_free_quality_summary">Į „Cast“ įrenginį siunčiama aukščiausia kokybė. Jei tinklo greitis mažas, vaizdas girthamas mažesne kokybe</string>
+  <string name="morphe_cast_ad_free_read_ahead_title">Išankstinis buferizavimas transliacijos metu</string>
+  <string name="morphe_cast_ad_free_read_ahead_summary">Iškraunama iki 20 sekundžių į priedį, kad būtų sumažintas kokybės kritimas ryšiais su dideliu vėlavimu. Vietos keitimas gali vartoti papildomų duomenų</string>
   <string name="morphe_cast_ad_free_stop">Stop transliukciją</string>
   <string name="morphe_disable_tv_autoconnect_title">Išjungti automatinį TV ryšį</string>
   <string name="morphe_disable_tv_autoconnect_summary">Programėlė pati nesijungia prie TV, kuriame naudojant tą pačią paskyrą grojamas vaizdo įrašas, ir neatidaro TV nuotolinio valdymo</string>
@@ -241,6 +246,8 @@ Eksporto aplankas: %s"</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_title">Funkcija „paspauskite ir perbraukite“ įjungta</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">Išjungti funkciją „paspauskite ir perbraukite“</string>
   <string name="morphe_hold_gesture_screen_unlock">Palieskite, kad atrakintumėte</string>
+  <string name="morphe_hold_gesture_slide_to_seek_summary">Nenaudojama, kai įjungta funkcija „stumti, kad būtų galima ieškoti“</string>
+  <string name="morphe_hold_gesture_slide_to_seek_toast">Laikymo gestas nenaudojamas, kai įjungta funkcija „stumti, kad būtų galima ieškoti“</string>
   <string name="morphe_hold_gesture_speed_max_title">Greičiausias greitis</string>
   <string name="morphe_hold_gesture_speed_max_summary">Greičiausias greitis, kurį galima pasiekti vilkiant (iki 8)</string>
   <string name="morphe_hold_gesture_speed_min_title">Mažiausias greitis</string>
@@ -848,7 +855,7 @@ Norėdami pasiekti nustatymus, įjunkite nustatymų mygtuką per:
   <string name="morphe_glass_player_control_buttons_title">Stiklo grotuvo valdymo fono</string>
   <string name="morphe_glass_player_control_buttons_summary">Žaidtuvo valdymo elementų fonas vaizduojamas kaip matuminis stiklas. Pasirinkite žemiau, kur jį naudoti. Reikalinga „Android“ 12 arba naujesnė versija</string>
   <string name="morphe_glass_player_controls_player_buttons_title">Žaidtuvo mygtukai</string>
-  <string name="morphe_glass_player_controls_player_buttons_summary">Žaidtuvo mygtukai ir vaizdo įrašo laikas vaizduojami kaip stiklas</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Žaidėjo mygtukus, vaizdo įrašymo laiką ir ieškimo juostos miniaturų tekstus vaizduoja kaip stiklą</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_title">Minižaidtuvo mygtukai</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Minimalistinio minižaidtuvo mygtukai vaizduojami kaip stiklas, taip pat leidžiama naudoti skystą stiklą visiems minižaidtuvo mygtukams</string>
   <string name="morphe_glass_player_controls_quick_actions_title">Pilno ekrano greitieji veiksmai</string>
@@ -883,6 +890,16 @@ Norėdami pasiekti nustatymus, įjunkite nustatymų mygtuką per:
   <string name="morphe_auto_captions_style_entry_4">Rodyti, kai garsas išjungtas</string>
   <string name="morphe_caption_known_audio_languages_title">Žinomos kalbos</string>
   <string name="morphe_caption_known_audio_languages_summary">Slėpti automatinę pavizinius kalboms, kurias suprantate</string>
+  <string name="morphe_caption_channel_memory_title">Prisiminti subtitrų nustatymus pagal kanalą</string>
+  <string name="morphe_caption_channel_memory_summary">Prisimena jūsų pasirinkimą įjungti arba išjungti subtitrus kiekvienam kanalui įprastuose vaizdo įrašuose. Kanalams, kuriems pasirinkimas nėra išsaugotas, taikomi automatiniai nustatymai.</string>
+  <string name="morphe_caption_channel_memory_reset_title">Atkurti kanalų subtitrų pasirinkimus</string>
+  <string name="morphe_caption_channel_memory_reset_summary">Pamiršti išsaugotus subtitrų pasirinkimus dabartiniam kanalui arba visiems kanalams</string>
+  <string name="morphe_caption_channel_memory_reset_message">Pamiršti išsaugotą subtitrų pasirinkimą dabartiniam kanalui, kad vėl būtų taikomi automatiniai nustatymai, ar pamiršti pasirinkimus visiems kanalams?</string>
+  <string name="morphe_caption_channel_memory_current_channel">Dabartinis kanalas</string>
+  <string name="morphe_caption_channel_memory_all_channels">Visi kanalai</string>
+  <string name="morphe_caption_channel_memory_reset_current_done">Dabartinio kanalo subtitrų pasirinkimas išvalytas</string>
+  <string name="morphe_caption_channel_memory_reset_empty">Išsaugotų kanalų subtitrų pasirinkimų nėra</string>
+  <string name="morphe_caption_channel_memory_reset_done">Kanalų subtitrų pasirinkimai išvalyti</string>
   <string name="morphe_caption_regular_videos">Įprasti vaizdo įrašai</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">Taip pat kaip ir įprastuose vaizdo įrašuose</string>
   <string name="morphe_caption_link_shorts">Naudoti tą patį nustatymą Shorts</string>
@@ -930,9 +947,9 @@ Turi būti pateikti „Subtitrų slapukai“"</string>
   <string name="morphe_community_captions_error">Nepavyko įkrauti bendruomenės subtitrų. Dabartiniai subtitrai bus išsaugoti</string>
   <string name="morphe_community_captions_ready">Šiam vaizdo įrašui nustatyti bendruomenės subtitrai</string>
   <string name="morphe_captions_about_automatic_visibility_title">Automatinis matomumas</string>
-  <string name="morphe_captions_about_automatic_visibility_summary">"Paprastai taikomi \"YouTube\" nustatymai. Norėdami pasirinkti kitą režimą Shorts, atsidarykite „Automatiniai subtitrai“ ir išjunkite pasirinkimą „Naudoti tą patį nustatymą Shorts“. Pasirinkite režimą kiekvienoje skirtyvėje ir bakstelėkite „Išsaugoti“.
+  <string name="morphe_captions_about_automatic_visibility_summary">"Pvzydys atitinka „YouTube“. Norėdami pasirinkti kitą režimą Shorts, atidarykite „Automatiniai subtitrai“ ir išjunkite „Naudoti tą patį nustatymą Shorts“. Pasirinkite režimą kiekvienoje skirtyvėje ir spustelėkite „Išsaugoti“.
 
-CC mygtukas keičia matomumą dabartiniam vaizdo įrašui. Kitas vaizdo įrašas naudos savo automatinius nustatymus."</string>
+CC mygtukas keičia matomumą dabartiniam vaizdo įrašui. Kai įjungta funkcija „Prisiminti subtitrus pagal kanalą“, įprastų vaizdo įrašų pasirinkimai išsaugomi tam kanalui ir perraša jo automatinius nustatymus. Kanalams, kuriems pasirinkimas nėra išsaugotas, naudojami jų automatiniai nustatymai. Keičiant įprasto vaizdo įrašo režimą arba naudojant funkciją „Išvalyti kanalų subtitrų pasirinkimus“, išsaugoti kanalų pasirinkimai išvalomi."</string>
   <string name="morphe_captions_about_languages_title">Kalbos nuostatypos</string>
   <string name="morphe_captions_about_languages_summary">"Susitvarkykite pageidėmas kalbų prioritetus. Bus naudojamas pirmasis prieinamas pasirinkimas. Programėlės kalbos nustatymams taikoma jūsų dabartinė programėlės kalba; originali vaizdo įrašo kalba priklauso nuo paties vaizdo įrašo, o ne nuo fiksuotos kalbos.
 
@@ -940,11 +957,13 @@ CC mygtukas keičia matomumą dabartiniam vaizdo įrašui. Kitas vaizdo įrašas
 
 Naudokite „Automatinio vertimo“ meniu, kad sutvarkytumėte mėgstamas kalbas ir pasirinktumėte, ar rodyti naujausias arba papildomas kalbas. Išeidami išsaugokite kalbos pakeitimus."</string>
   <string name="morphe_captions_about_bilingual_title">Dviaukščių subtitrų</string>
-  <string name="morphe_captions_about_bilingual_summary">"Pasirinkite antrąją kalbą. Jei grotuvo menuo jau įjungti dvikalbių subtitrų nustatymai, perkrovus programą gali būti aktyvuotas vertimas.
+  <string name="morphe_captions_about_bilingual_summary">"Pasirinkite antrąją kalbą. Jei leidėjo meniu jau įjungti dvikalbių subtitrai, perkrovus programą gali būti aktyvuotas vertimas
 
-Įkelti takeliai išsaugo savo laiko intervalus ir stilius. Jei takelio nepateikta arba jis kringiai įkraunasi, bet kuri kalba gali būti išversta per „Google“ arba „Microsoft“. Tokiu atveju subtitrų tekstas siunčiamas į tarnybą.
+Įkelti takeliai išsaugo savo laiką ir stilius. Jei takelis nepasiekiamas arba veikia lėtai, viena iš kalbų gali būti išversta „Google“ arba „Microsoft“. Tokiu atveju subtitrų tekstas išsiunčiam į paslaugos teikėją
 
-Būsenos pranešimai informuoja, kai antroji kalba ruošiamasi arba kai ji neprieinama"</string>
+Įjungus parinktį „Atminti dvikalbių subtitrų nustatymus pagal kanalą“, leidėjo meniu dvikalbių subtitrų perjungiklis bus išsaugotas tik tam kanalui, nekeičiant standartinių nustatymų kitiems kanalams. Kanalams, kuriems pasirinkimas nėra išsaugotas, bus taikomi standartiniai nustatymai
+
+Būs rodomos būsenos žinutės, informuojančios, kada antroji kalba ruošiamasi arba yra nepasiekama"</string>
   <string name="morphe_captions_about_stable_title">Stabilių subtitrų blokai</string>
   <string name="morphe_captions_about_stable_summary">"Įjunkite stabiliustekstų blokus, kad palaikomi automatiniai subtitrai būtų skaitomi pilnais blokais, o ne dažnai besikeičiančiais fragmentais. Blokai atitinka originalų subtitrų laiką, įskaitant perkėlę laiką.
 
@@ -1137,6 +1156,14 @@ Transkriptas turi būti prieinamas. SRT ir WebVTT naudojami esami laiko žymenys
   <string name="morphe_dual_captions_enabled_title">Dvilaugiu subtitrai</string>
   <string name="morphe_secondary_caption_language_title">Antrinė kalba</string>
   <string name="morphe_secondary_caption_language_summary">Pasirinkus kalbą, gali būti aktyvuojavertimas, jei įjungti dvikalbių subtitrų nustatymai. Įkelti takeliai išsaugo savo laiką ir stilius. Norint gauti paslaugos teikėjo vertimą, subtitrų tekstas siunčiamas „Google“ arba „Microsoft“</string>
+  <string name="morphe_bilingual_caption_channel_memory_title">Atminti dvikalbių subtitrų nustatymus pagal kanalą</string>
+  <string name="morphe_bilingual_caption_channel_memory_summary">Atminta dvikalbių subtitrų perjungiklio padėtis kiekvienam kanalui įprastuose vaizdo įrašuose. Kanalams, kuriems pasirinkimas nėra išsaugotas, bei Shorts, naudojamas standartinis perjungiklis.</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_title">Atstatyti kanalų dvikalbių subtitrų pasirinkimus</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_summary">Ištrinti išsaugotus dvikalbių subtitrų pasirinkimus dabartiniam kanalui arba visiems kanalams</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_message">Pamiršti išsaugotą dvikalbių subtitrų pasirinkimą dabartiniam kanalui, kad vėl būtų taikomas standartinis perjungimas, ar pamiršti pasirinkimus visiems kanalams?</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_current_done">Dabartinio kanalo dvikalbių pasirinkimas išvalytas</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_empty">Išsaugotų kanalų dvikalbių pasirinkimų nėra</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_done">Kanalų dvikalbiai pasirinkimai išvalyti</string>
   <string name="morphe_stable_caption_blocks_title">Stabilių aprašymų blokai</string>
   <string name="morphe_stable_caption_blocks_ai_hint">Grupuokite automatiškai sugeneruotus subtitrus į blokus, kad sumažintumėte žodžio po žodžio keitimus</string>
   <string name="morphe_stable_caption_blocks_summary">Rodyti automatinius subtitrus blokais, kai leidžia laikas ir erdvė</string>
@@ -1295,6 +1322,9 @@ Pakeitimai apima:
   <!-- layout.feedviews.glassThumbnailBadgesPatch -->
   <string name="morphe_feed_glass_badges_title">Stikliniai miniaturų ženkliukai</string>
   <string name="morphe_feed_glass_badges_summary">Ženkliukai įrašų tëraštėse, pavyzdžiui, trukmė, peržiūrų skaičius, patinkimų skaičius ir mygtukas „Žiūrėti vėliau“, yra vaizduojami kaip matuotas stiklas. Reikia „Android“ 12 arba naujesnės versijos</string>
+  <!-- layout.feedviews.shortsDurationPatch -->
+  <string name="morphe_feed_shorts_duration_title">Rodyti trukmę Shorts miniaturėlėse</string>
+  <string name="morphe_feed_shorts_duration_summary">Shorts trukmė rodoma jų miniaturėlėse srautuose. Jei „YouTube“ jos neįtraukia į srautą, ji gaunama kiekvienam ekrane rodomam Short</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Eilėje nieko nėra</string>
   <string name="morphe_local_queue_empty_hint">Bet kuriame vaizdo įraše naudokite parinktį „Leisti toliau eilėje“</string>
@@ -1883,20 +1913,21 @@ Kad būtų rodomas meniu „Garso takelis“, parinktyje „Maskuoti vaizdo įra
   <string name="morphe_hide_timestamp_title">Slėpti vaizdo įrašo laiko žymę</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">Skystas stiklas</string>
-  <string name="morphe_liquid_glass_settings_summary">Piešia stiklinę navigacijos juostą, mini grotuvą, meniu, miniatiūrų ženklelius, pranešimus ir grotuvo bei mini grotuvo mygtukus kaip skystą stiklą</string>
+  <string name="morphe_liquid_glass_settings_summary">Piešia stiklinę naršymo juostą, mini grotuvą, meniu, miniatiūrų ženkliukus, trumpus pranešimus, viršutinę juostą, bei grotuvo ir mini grotuvo mygtukus kaip skystą stiklą</string>
   <string name="morphe_liquid_glass_badges_summary">Taikyti skystą stiklą stiklinėms miniaturų žymėms</string>
   <string name="morphe_liquid_glass_badges_title">Miniaturų žymės</string>
   <string name="morphe_liquid_glass_menus_summary">Taikyti skystą stiklą stiklinėms lapams, meniu ir iššokančiams langams</string>
   <string name="morphe_liquid_glass_menus_title">Meniu ir išskleidžiamieji langai</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Taikyti skystą stiklą stikliniam minimalistiniam miniplayeriui</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Taikyti skystą stiklą stikliniam navigacijos juostai</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Taiko skystą stiklą grotuvo mygtukams ir vaizdo įrašo laikui</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Taiko skystą stiklą žaidėjo mygtukams, vaizdo įrašymo laikui ir ieškimo juostos miniaturų tekstams</string>
   <string name="morphe_liquid_glass_miniplayer_buttons_summary">Taiko skystą stiklą mažo grotuvo mygtukams</string>
   <string name="morphe_liquid_glass_quick_actions_summary">Taiko skystą stiklą visam ekranui skirtoms greitoms veiksmams</string>
   <string name="morphe_liquid_glass_skip_buttons_summary">Taiko skystą stiklą \"SponsorBlock\" praleidimo mygtukams</string>
   <string name="morphe_liquid_glass_swipe_overlay_summary">Taiko skystą stiklą braukimo valdymo sluoksniui</string>
   <string name="morphe_liquid_glass_heatmap_summary">Taiko skystą stiklą ieškant rodomam šilumos žemėlapui</string>
   <string name="morphe_liquid_glass_snackbar_summary">Taiko skystą stiklą stikliniam pranešimui</string>
+  <string name="morphe_liquid_glass_top_bar_summary">Pagrindinio srauto stiklinei viršutinei juostai taikomas skystas stiklas. Ji baigiasi išlenktu kraštu, o ne išblunka</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Rodyti paieškos mygtuką atskirame stiklo apskritime</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Atskirta paieškos mygtuko funkcija</string>
   <string name="morphe_liquid_glass_studio_enabled_summary">Išjungia arba įjungia skysto stiklo efektą visur</string>
@@ -2074,8 +2105,12 @@ Kad būtų rodomas meniu „Garso takelis“, parinktyje „Maskuoti vaizdo įra
   <string name="morphe_fullscreen_video_alignment_entry_top">Viršuje</string>
   <string name="morphe_fullscreen_video_alignment_entry_center">Centras</string>
   <string name="morphe_fullscreen_video_alignment_entry_bottom">Apačioje</string>
+  <string name="morphe_fullscreen_video_alignment_entry_automatic">Automatinis (vengti kameros)</string>
+  <string name="morphe_fullscreen_video_alignment_offset_title">Pasirinktinis 16:9 poslinkis</string>
+  <string name="morphe_fullscreen_video_alignment_offset_summary">Palikite 0, nebent kamera vis tiek uždengia vaizdo įrašą. Horizontalioje orientacijoje 16:9 vaizdo įrašus perkelia nurodytu pikselių skaičiumi, o kitų proporcijų vaizdo įrašus – proporcingai. Norėdami perkelti kita puse, naudokite neigiamą skaičių. Neturi poveikio ekranuose, kuriuose „Android“ praneša apie iškirptą kameros vietą</string>
+  <string name="morphe_fullscreen_video_alignment_offset_hint">Jei kamera uždengia vaizdo įrašą, pakeiskite „Pasirinktinį 16:9 poslinkį“ skiltyje Vaizdo įrašas $\rightarrow$ Vaizdas</string>
   <string name="morphe_fullscreen_video_alignment_button_title">Rodyti vaizdo išdėstymo mygtuką</string>
-  <string name="morphe_fullscreen_video_alignment_button_summary">Bakstelėkite, kad pilno ekrano režime perjungtumėte tarp viršutinio, vidurinio ir apatinio išdėstymo</string>
+  <string name="morphe_fullscreen_video_alignment_button_summary">Bakstelėkite, kad visą ekraną užpildančiame režime perjungtumėte tarp viršutinės, vidurinės, apatinės ir automatinės padėčių</string>
   <string name="morphe_fullscreen_video_scale_title">Viso ekrano vaizdo įrašo mastelis</string>
   <string name="morphe_fullscreen_video_scale_ai_hint">Priartinkite arba apkirpkite, kad pašalintumėte juostas ir užpildytumėte visą ekraną</string>
   <string name="morphe_fullscreen_video_scale_entry_default">Numatytasis</string>
@@ -2244,6 +2279,12 @@ Kad būtų rodomas meniu „Garso takelis“, parinktyje „Maskuoti vaizdo įra
   <string name="morphe_hide_status_bar_mode_entry_always">Visada</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">Laikyti grotuvą žemiau ekrano iškirpimo</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">Paslėpus būsenos juostai, portretinio vaizdo grotuvas nukeliamas žemiau ekrano iškirpimo, paliekant tuščią juostą viršuje. Išjunkite šią funkciją, kad vaizdas užpildytų ekraną už iškirpimo</string>
+  <!-- layout.topbar.glassTopBarPatch -->
+  <string name="morphe_top_bar_glass_title">Stiklinė viršutinė juosta</string>
+  <string name="morphe_top_bar_glass_summary">Pradžioje vaizdo įrašai slysta po viršutine juosta ir būsenos juosta bei per jas matomi kaip per stiklą. Reikalingas „Android“ 12 arba naujesnė versija</string>
+  <string name="morphe_top_bar_glass_opacity_summary">Nustatykite stiklinės viršutinės juostos skaidrumo lygį (0 yra skaidrus, 100 yra nepermatomas)</string>
+  <string name="morphe_top_bar_glass_fade_title">Išblažinti stiklinę viršutinę juostą</string>
+  <string name="morphe_top_bar_glass_fade_summary">Stiklas prasideda šiek tiek žemiau viršutinės juostos ir ten išblunka, užuot pasibaigęs kraštu</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Įjungti gradiento įkėlimo ekraną</string>
   <string name="morphe_gradient_loading_screen_summary">Įkėlimo ekrane rodo gradiento foną vietoj vientisos spalvos</string>

@@ -66,6 +66,9 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 və VP9</string>
   <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 və AV1</string>
   <string name="morphe_cast_ad_free_failed">%s \'ə yayımlamaq olmadı</string>
+  <string name="morphe_cast_ad_free_min_quality_title">Minimum yayım keyfiyyəti</string>
+  <string name="morphe_cast_ad_free_min_quality_summary">Mövcud olduqda bu və ya daha yüksək keyfiyyətdən istifadə olunur. Daha yüksək parametrlər buferizasiyaya səbəb ola bilər</string>
+  <string name="morphe_cast_ad_free_min_quality_entry_none">Minimum yoxdur</string>
   <string name="morphe_cast_ad_free_no_streams">Bu video reklamsız yayımlana bilməz. Canlı yayımlar dəstəklənmir</string>
   <string name="morphe_cast_ad_free_notification_channel">Reklamsız yayımla</string>
   <string name="morphe_cast_ad_free_pause">Fasilə ver</string>
@@ -73,6 +76,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_preparing">%s üçün video hazırlanır</string>
   <string name="morphe_cast_ad_free_quality_title">Video keyfiyyəti</string>
   <string name="morphe_cast_ad_free_quality_summary">Yayım cihazına ən yüksək keyfiyyət göndərilir. Şəbəkə zəif olduqda daha aşağı keyfiyyətlərdə oynadılır</string>
+  <string name="morphe_cast_ad_free_read_ahead_title">Yayımlanarkən önbuferizasiya</string>
+  <string name="morphe_cast_ad_free_read_ahead_summary">Yüksək gecikməli bağlantılarda keyfiyyət azalmasını azaltmaq üçün 20 saniyəyə qədər öncədən yükləyir. Keçidlərin edilməsi əlavə məlumat istifadə edə bilər</string>
   <string name="morphe_cast_ad_free_stop">Yayımı dayandır</string>
   <string name="morphe_disable_tv_autoconnect_title">TV-yə avtomatik qoşulmanı söndür</string>
   <string name="morphe_disable_tv_autoconnect_summary">Tətbiq, eyni hesabla video oxadan TV-yə avtomatik qoşulmur və TV-nin məsafədən idarəetmə pultunu açmır</string>
@@ -241,6 +246,8 @@ Discord hesabınıza daxil olmağınızı tələb edir"</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_title">Sürüşdürmək üçün basma açıqdır</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">Sürüşdürmək üçün basmanı bağla</string>
   <string name="morphe_hold_gesture_screen_unlock">Kilidi açmaq üçün toxun</string>
+  <string name="morphe_hold_gesture_slide_to_seek_summary">Axtarış üçün sürüşdürmə aktiv olduqda istifadə edilmir</string>
+  <string name="morphe_hold_gesture_slide_to_seek_toast">Axtarış üçün sürüşdürmə aktiv olduqda saxlama jesti istifadə edilmir</string>
   <string name="morphe_hold_gesture_speed_max_title">Ən yüksək sürət</string>
   <string name="morphe_hold_gesture_speed_max_summary">Sürükləmənin çata biləcəyi ən yüksək sürət (8-ə qədər)</string>
   <string name="morphe_hold_gesture_speed_min_title">Ən yavaş sürət</string>
@@ -848,7 +855,7 @@ Ayarlara daxil olmaq üçün Ayarlar düyməsini aşağıdakı vasitələrlə ak
   <string name="morphe_glass_player_control_buttons_title">Şüşə oynadıcı idarəetmələri fonu</string>
   <string name="morphe_glass_player_control_buttons_summary">Oynadıcı idarəetmə vasitələrinin fonunu buzlu şüşə kimi təsvir edir. Onu harada istifadə edəcəyinizi aşağıdan seçin. Android 12 və ya daha yeni versiya tələb olunur</string>
   <string name="morphe_glass_player_controls_player_buttons_title">Oynadıcı düymələri</string>
-  <string name="morphe_glass_player_controls_player_buttons_summary">Oynadıcı düymələrini və video vaxtını şüşə kimi təsvir edir</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Oyunçu düymələrini, video vaxtını və axtarış panelinin kiçik şəkillərinin mətnlərini şüşə kimi çəkir</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_title">Kiçik oynadıcı düymələri</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Minimal kiçik oynadıcının düymələrini şüşə kimi təsvir edir və bütün kiçik oynadıcıların düymələri üçün maye şüşəyə icazə verir</string>
   <string name="morphe_glass_player_controls_quick_actions_title">Tam ekran cəld fəaliyyətləri</string>
@@ -883,6 +890,16 @@ Ayarlara daxil olmaq üçün Ayarlar düyməsini aşağıdakı vasitələrlə ak
   <string name="morphe_auto_captions_style_entry_4">Səssiz olduqda göstər</string>
   <string name="morphe_caption_known_audio_languages_title">Məlum dillər</string>
   <string name="morphe_caption_known_audio_languages_summary">Başa düşdüyünüz dillər üçün avtomatik altyazıları gizlədin</string>
+  <string name="morphe_caption_channel_memory_title">Titrləri kanala görə yadda saxla</string>
+  <string name="morphe_caption_channel_memory_summary">Adi videolarda hər bir kanal üçün titrlərin əllə aktiv və ya deaktiv edilməsi seçimini yadda saxlayır. Yadda saxlanmış seçimi olmayan kanallar avtomatik parametrlərdən istifadə edir.</string>
+  <string name="morphe_caption_channel_memory_reset_title">Kanal titrlərinin seçimlərini sıfırla</string>
+  <string name="morphe_caption_channel_memory_reset_summary">Cari kanal və ya bütün kanallar üçün yadda saxlanmış titrlərin seçimlərini unut</string>
+  <string name="morphe_caption_channel_memory_reset_message">Cari kanal üçün yadda saxlanmış titrlərin seçimini unut ki, yenidən avtomatik parametrlərə uyğunlaşsın, yoxsa bütün kanallar üçün seçimləri unut?</string>
+  <string name="morphe_caption_channel_memory_current_channel">Hazırkı kanal</string>
+  <string name="morphe_caption_channel_memory_all_channels">Bütün kanallar</string>
+  <string name="morphe_caption_channel_memory_reset_current_done">Cari kanal üçün alt yazı seçimi təmizləndi</string>
+  <string name="morphe_caption_channel_memory_reset_empty">Heç bir kanal üçün alt yazı seçimi yadda saxlanılmayıb</string>
+  <string name="morphe_caption_channel_memory_reset_done">Kanal alt yazı seçimləri təmizləndi</string>
   <string name="morphe_caption_regular_videos">Adi videolar</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">Adi videolarla eynidir</string>
   <string name="morphe_caption_link_shorts">Shorts üçün eyni parametrdən istifadə et</string>
@@ -930,9 +947,9 @@ Ayarlara daxil olmaq üçün Ayarlar düyməsini aşağıdakı vasitələrlə ak
   <string name="morphe_community_captions_error">İctimai subtitrlər yüklənilmədi. Mövcud subtitrlər saxlanılacaq</string>
   <string name="morphe_community_captions_ready">Bu video üçün icma titrləri təyin edildi</string>
   <string name="morphe_captions_about_automatic_visibility_title">Avtomatik görünmə</string>
-  <string name="morphe_captions_about_automatic_visibility_summary">"Varsayılan parametr YouTube-u izləyir. Shorts üçün fərqli rejim seçmək üçün \"Avtomatik titrlər\" bölməsini açın və \"Shorts üçün eyni parametrdən istifadə et\" seçimini söndürün. Hər tabda rejim seçin, sonra Yadda saxla düyməsinə toxunun.
+  <string name="morphe_captions_about_automatic_visibility_summary">"Varsayılan seçim YouTube-a uyğundur. Shorts üçün fərqli rejim seçmək üçün \"Avtomatik alt yazılar\" bölməsini açın və \"Shorts üçün eyni tənzimləmələrdən istifadə et\" seçimini söndürün. Hər tabda bir rejim seçin, sonra Yadda saxla düyməsini sıxın.
 
-CC düyməsi cari videonun görünməsini dəyişir. Növbəti video öz avtomatik parametrindən istifadə edir."</string>
+CC düyməsi cari video üçün görünürlüyü dəyişir. \"Alt yazıları kanal üzrə yadda saxla\" seçimi aktiv olduqda, adi videolar üçün seçimlər həmin kanal üçün yadda saxlanılır və onun avtomatik tənzimləməsini əvəz edir. Yadda saxlanmış seçimi olmayan kanallar öz avtomatik tənzimləmələrindən istifadə edir. Adi video rejimini dəyişmək və ya \"Kanal alt yazı seçimlərini sıfırla\" funksiyasından istifadə etmək yadda saxlanmış kanal seçimlərini təmizləyir."</string>
   <string name="morphe_captions_about_languages_title">Dil üstünlükləri</string>
   <string name="morphe_captions_about_languages_summary">"Üstünlük verilən dilləri prioritet sırasına görə düzün. Mövcud olan ilk seçim istifadə olunur. Tətbiq dili cari tətbiq dilinizə uyğun gəlir; Orijinal video dili isə sabit dildən çox videonu izləyir.
 
@@ -943,6 +960,8 @@ Sevimliləri düzmək və son və ya əlavə dillərin görünüb-görünməyəc
   <string name="morphe_captions_about_bilingual_summary">"Köməkçi dili seçin. Əgər pleyer menyusunda İkidilli altyazılar artıq aktivdirsə, bu, yenidən başlatdıqdan sonra tərcüməni aktivləşdirə bilər.
 
 Yüklənmiş trekler öz zamanlamalarını və stillərini saxlayırlar. Əgər trek mövcud deyilsə və ya yüklənməsi ləngdirsə, hər iki dil Google və ya Microsoft tərəfindən tərcümə edilə bilər. Bu, altyazı mətnini xidmətə göndərir.
+
+\"Kanal üzrə ikidilli altyazıları xatırla\" funksiyası aktiv olduqda, pleyer menyusundakı İkidilli altyazılar keçidini yalnız həmin kanal üçün saxlayır və digər kanallar üçün standart seçimi dəyişmir. Saxlanılmış seçimi olmayan kanallar standart seçimi saxlayır.
 
 Status mesajları ikinci dilin hazırlandığı və ya mövcud olmadığı barədə sizə məlumat verir"</string>
   <string name="morphe_captions_about_stable_title">Stabil titr blokları</string>
@@ -1137,6 +1156,14 @@ Transkript mövcud olmalıdır. SRT və WebVTT mövcud vaxt möhürlərindən is
   <string name="morphe_dual_captions_enabled_title">İkidilli titrlər</string>
   <string name="morphe_secondary_caption_language_title">İkinci dərəcəli titr dili</string>
   <string name="morphe_secondary_caption_language_summary">Dil seçmək, \"İkidillili alt yazılar\" aktiv olduqda tərcüməni aktivləşdirə bilər. Yüklənmiş izlər öz vaxtlamalarını və stillərini saxlayır. Təminatçı tərcüməsi üçün alt yazı mətni Google-a və ya Microsoft-a göndərilir</string>
+  <string name="morphe_bilingual_caption_channel_memory_title">İkitillü altyazıları kanala görə yadda saxla</string>
+  <string name="morphe_bilingual_caption_channel_memory_summary">Adi videolarda hər kanal üçün ikitillü altyazı keçidini yadda saxlayır. Seçimi yadda saxlanılmayan kanallar və Shorts default keçiddən istifadə edir.</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_title">Kanalın ikitillü seçimlərini sıfırla</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_summary">Cari kanal və ya bütün kanallar üçün yadda saxlanılmış ikitillü altyazı seçimlərini unut</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_message">Cari kanal üçün yadda saxlanılmış ikitillü altyazı seçimini unut ki, yenidən default keçidə uyğun gəlsin, yoxsa bütün kanallar üçün seçimləri unut?</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_current_done">Cari kanalın ikitillü seçimi təmizləndi</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_empty">Heç bir kanal ikitillü seçimi yadda saxlanılmayıb</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_done">Kanalın ikitillü seçimləri təmizləndi</string>
   <string name="morphe_stable_caption_blocks_title">Stabil titr blokları</string>
   <string name="morphe_stable_caption_blocks_ai_hint">Sözbəsöz dəyişiklikləri azaltmaq üçün avtomatik yaradılmış alt yazıları bloklara qruplaşdırın</string>
   <string name="morphe_stable_caption_blocks_summary">Vaxt və yer imkan verdikdə avtomatik altyazıları bloklar şəklində göstər</string>
@@ -1295,6 +1322,9 @@ Dəyişikliklərə aşağıdakılar daxildir:
   <!-- layout.feedviews.glassThumbnailBadgesPatch -->
   <string name="morphe_feed_glass_badges_title">Şüşə kiçik şəkil nişanları</string>
   <string name="morphe_feed_glass_badges_summary">Lenti videolarının kiçik şəkillərindəki müddət, baxış sayı, bəyənmə sayı və \"Sonra izlə\" düyməsi kimi nişanlar dumanlı şüşə kimi təsvir olunur. Android 12 və ya daha yeni versiya tələb olunur</string>
+  <!-- layout.feedviews.shortsDurationPatch -->
+  <string name="morphe_feed_shorts_duration_title">Shorts kiçik şəkillərində müddəti göstər</string>
+  <string name="morphe_feed_shorts_duration_summary">Shorts videolarının müddəti lentdəki kiçik şəkillərində göstərilir. Əgər YouTube bunu lentə daxil etməyibsə, ekranda göstərilən hər bir Short üçün müddət ayrıca əldə edilir</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Heç nə növbələnmədi</string>
   <string name="morphe_local_queue_empty_hint">İstənilən videoda növbədə Növbətidə oynatma istifadə et</string>
@@ -1883,20 +1913,21 @@ Alətlər panelindəki keçid səhifəni yenidən yükləyir. Burada filtri dəy
   <string name="morphe_hide_timestamp_title">Video vaxt möhürünü gizlət</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">Maye şüşə</string>
-  <string name="morphe_liquid_glass_settings_summary">Şüşə naviqasiya panelini, mini pleyeri, menyuları, miniatür nişanlarını, snackbar-ı, pleyer və mini pleyer düymələrini maye şüşə effekti ilə çəkir</string>
+  <string name="morphe_liquid_glass_settings_summary">Şüşə naviqasiya paneli, miniplayer, menyular, miniatür nişanları, snackbar, yuxarı panel, həmçinin pleyer və miniplayer düymələrini maye şüşə kimi əks etdirir</string>
   <string name="morphe_liquid_glass_badges_summary">Şüşə miniatür nişanlarına maye şüşə tətbiq edir</string>
   <string name="morphe_liquid_glass_badges_title">Miniatür nişanları</string>
   <string name="morphe_liquid_glass_menus_summary">Şüşə vərəqlərinə, menyulara və popaplara maye şüşə tətbiq edir</string>
   <string name="morphe_liquid_glass_menus_title">Menyular və açılan pəncərələr</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Minimal şüşə miniplayer-ə maye şüşə effekti tətbiq edir</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Şüşə naviqasiya panelinə maye şüşə effekti tətbiq edir</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Pleyer düymələrinə və video vaxtına maye şüşə effekti tətbiq edir</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Oyunçu düymələrinə, video vaxtına və axtarış panelinin kiçik şəkillərinin mətnlərinə maye şüşə effekti tətbiq edir</string>
   <string name="morphe_liquid_glass_miniplayer_buttons_summary">Mini pleyer düymələrinə maye şüşə effekti tətbiq edir</string>
   <string name="morphe_liquid_glass_quick_actions_summary">Tam ekran sürətli hərəkətlərə maye şüşə effekti tətbiq edir</string>
   <string name="morphe_liquid_glass_skip_buttons_summary">SponsorBlock keçid düymələrinə maye şüşə effekti tətbiq edir</string>
   <string name="morphe_liquid_glass_swipe_overlay_summary">Sürüşdürmə idarəetməsi örtüyünə maye şüşə effekti tətbiq edir</string>
   <string name="morphe_liquid_glass_heatmap_summary">Axtarış zamanı göstərilən istilik xəritəsinə maye şüşə tətbiq edir</string>
   <string name="morphe_liquid_glass_snackbar_summary">Şüşə snackbar-a maye şüşə effekti tətbiq edir</string>
+  <string name="morphe_liquid_glass_top_bar_summary">Əsas lent səhifəsinin şüşə yuxarı panelinə maye şüşə effekti tətbiq edir. Yox olmaq əvəzinə kənarı əyilmiş şəkildə bitir</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Axtarış düyməsini öz şüşə dairəsində göstərir</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Ayrı axtarış düyməsi</string>
   <string name="morphe_liquid_glass_studio_enabled_summary">Maye şüşə effektini hər yerdə aktiv və ya deaktiv edir</string>
@@ -2074,8 +2105,12 @@ Alətlər panelindəki keçid səhifəni yenidən yükləyir. Burada filtri dəy
   <string name="morphe_fullscreen_video_alignment_entry_top">Yuxarı</string>
   <string name="morphe_fullscreen_video_alignment_entry_center">Mərkəz</string>
   <string name="morphe_fullscreen_video_alignment_entry_bottom">Aşağı</string>
+  <string name="morphe_fullscreen_video_alignment_entry_automatic">Avtomatik (kameradan yayın)</string>
+  <string name="morphe_fullscreen_video_alignment_offset_title">Könüllü 16:9 sürüşməsi</string>
+  <string name="morphe_fullscreen_video_alignment_offset_summary">Kamera hələ də videonu örtmürsə, 0-da saxlayın. 16:9 videolarını landşaft rejimində bu qədər piksel sürüşdürür, digər aspekt nisbətli videoları isə uyğunlaşdırır. Onları əks istiqamətə sürüşdürmək üçün mənfi ədəd istifadə edin. Android-in kamera kəsiyini bildirdiyi ekranlarda heç bir təsiri yoxdur</string>
+  <string name="morphe_fullscreen_video_alignment_offset_hint">Əgər kamera videonu örtürsə, Video → Şəkil bölməsində \'Könüllü 16:9 sürüşməsi\'ni dəyişin</string>
   <string name="morphe_fullscreen_video_alignment_button_title">Video uyğunlaşdırma düyməsini göstər</string>
-  <string name="morphe_fullscreen_video_alignment_button_summary">Tam ekranda Yuxarı, Mərkəz və Aşağı arası keçid etmək üçün toxun</string>
+  <string name="morphe_fullscreen_video_alignment_button_summary">Tam ekranda Yuxarı, Mərkəz, Aşağı və Avtomatik arası keçid etmək üçün toxunun</string>
   <string name="morphe_fullscreen_video_scale_title">Tam ekran video miqyası</string>
   <string name="morphe_fullscreen_video_scale_ai_hint">Qara zolaqları silmək və bütün ekranı doldurmaq üçün yaxınlaşdırın və ya kəsin</string>
   <string name="morphe_fullscreen_video_scale_entry_default">İlkin</string>
@@ -2244,6 +2279,12 @@ Alətlər panelindəki keçid səhifəni yenidən yükləyir. Burada filtri dəy
   <string name="morphe_hide_status_bar_mode_entry_always">Həmişə</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">Oynadıcını ekran kəsiyinin altında saxla</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">Status zolağı gizlədildikdə portret video oynadıcısını ekran kəsiyinin altına keçirir, yuxarıda boş zolaq qoyur. Videonun kəsiyin arxasında ekranı doldurmasına icazə vermək üçün bunu bağla</string>
+  <!-- layout.topbar.glassTopBarPatch -->
+  <string name="morphe_top_bar_glass_title">Şüşə üst cərgə</string>
+  <string name="morphe_top_bar_glass_summary">Ana səhifədə videolar üst cərgənin və status cərgəsinin arxasında sürüşür və onlar vasitəsilə şüşə kimi bulanıq görünür. Android 12 və ya daha yeni versiya tələb olunur</string>
+  <string name="morphe_top_bar_glass_opacity_summary">Şüşə üst cərgəsinin şəffaflıq dərəcəsini tənzimlə (0 şəffaf, 100 qeyri-şəffaf)</string>
+  <string name="morphe_top_bar_glass_fade_title">Şüşə üst cərgəsini yavaş-yavaş itir</string>
+  <string name="morphe_top_bar_glass_fade_summary">Şüşə üst panelin bir qədər aşağısına yerləşir və kəskin kənarla bitmək əvəzinə orada tədricən yox olur</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Axarlı yükləmə ekranını aktivləşdir</string>
   <string name="morphe_gradient_loading_screen_summary">Yüklənilmə ekranında bütöv rəng əvəzinə axarlı fonu göstərir</string>

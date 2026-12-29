@@ -84,6 +84,19 @@ Second \"item\" text"</string>
   <string name="morphe_feed_cards_stack_dim_amount_summary">Πόσο θα σβήνουν οι κάρτες στη στοίβα προς το φόντο. Το 0 το απενεργοποιεί</string>
   <string name="morphe_feed_cards_stack_blur_amount_title">Θόλωμα στοίβας</string>
   <string name="morphe_feed_cards_stack_blur_amount_summary">Πόσες κάρτες στη στοίβα θα θολώσουν. Το 0 το απενεργοποιεί</string>
+  <!-- layout.postcardstyle.postCardStylePatch -->
+  <string name="morphe_post_card_style_preview">Προεπισκόπηση καρτοπόσταξης</string>
+  <string name="morphe_post_card_style_title">Στυλ καρτοπόσταξης</string>
+  <string name="morphe_post_card_style_summary">Πώς εμφανίζονται οι αναρτήσεις με εικόνα, γκαλερί ή βίντεο στα feeds</string>
+  <string name="morphe_post_card_style_entry_reddit">Προεπιλογή Reddit</string>
+  <string name="morphe_post_card_style_entry_fade">Ήπια σβήσιμο</string>
+  <string name="morphe_post_card_style_entry_match">Απόδοση χρώματος</string>
+  <string name="morphe_post_card_style_entry_full">Πλήρης εικόνα</string>
+  <string name="morphe_post_card_buttons_title">Κουμπιά κάρτας</string>
+  <string name="morphe_post_card_buttons_summary">Γυαλί για τα κουμπιά που επιπλέουν πάνω από την εικόνα. Θολό και θόλωση χρώματος για όσα βρίσκονται πίσω τους στο Android 14 και νεότερες εκδόσεις</string>
+  <string name="morphe_post_card_buttons_entry_frosted">Θολό</string>
+  <string name="morphe_post_card_buttons_entry_clear">Διαφανές</string>
+  <string name="morphe_post_card_buttons_entry_color">Χρωματιστή</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatar υψηλής ποιότητας</string>
   <string name="morphe_high_quality_avatars_summary">Εμφανίζει τα avatar των χρηστών σε πλήρη ανάλυση</string>
@@ -97,6 +110,18 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_title">Αρχική σελίδα</string>
   <string name="morphe_change_start_page_entry_default">Αρχική (προεπιλογή)</string>
   <string name="morphe_change_start_page_custom_feed">Προσαρμοσμένο feed…</string>
+  <!-- layout.blockedcomments.showBlockedCommentsPatch -->
+  <string name="morphe_show_blocked_comments_title">Εμφάνιση σχολίων από χρήστες που σας μπλόκαραν</string>
+  <string name="morphe_show_blocked_comments_summary">Τα σχόλια που φαίνονται διαγραμμένα αναζητούνται στο reddit.com χωρίς τη σύνδεσή σας. Παρ\' όλα αυτά, δεν μπορείτε να απαντήσετε σε χρήστες που σας μπλόκαραν</string>
+  <string name="morphe_show_blocked_comments_on_tap_title">Φόρτωση κρυμμένων σχολίων μόνο κατά την ήδη</string>
+  <string name="morphe_show_blocked_comments_on_tap_summary">Οι αναρτήσεις ανοίγουν πιο γρήγορα. Ένα κουμπί εμφανίζεται στη θέση κάθε σχολίου που μπορεί να είναι κρυμμένο σχόλιο</string>
+  <string name="morphe_show_blocked_comments_label">u/%s - Σας μπλόκαρε</string>
+  <string name="morphe_show_blocked_comments_button">Εμφάνιση κρυμμένου σχολίου</string>
+  <string name="morphe_show_blocked_comments_loading">Φόρτωση κρυμμένου σχολίου</string>
+  <string name="morphe_show_blocked_comments_dialog_title">Κρυμμένο σχόλιο</string>
+  <string name="morphe_show_blocked_comments_refresh">Ανανεώστε την ανάρτηση για να το δείτε στη θέση του</string>
+  <string name="morphe_show_blocked_comments_not_found">Δεν βρέθηκε ούτε χωρίς τη σύνδεσή σας. Το σχόλιο διαγράφηκε ή δεν ήταν δυνατή η αντιστοίχισή του</string>
+  <string name="morphe_show_blocked_comments_failed">Δεν ήταν δυνατή η φόρτωση του σχολίου. Προσπαθήστε ξανά αργότερα</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Διατήρηση της γραμμής ορατής κατά την κύλιση</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Διατηρεί τη κάτω γραμμή πλοήγησης ορατή κατά την κύλιση</string>
@@ -438,6 +463,11 @@ Second \"item\" text"</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Αναζήτηση κρυφών προφίλ</string>
   <string name="morphe_search_hidden_profiles_summary">Επιτρέπει στην αναζήτηση προφίλ να βρίσκει αναρτήσεις από προφίλ που κρύβουν τις αναρτήσεις ή τα σχόλιά τους</string>
+  <!-- layout.profile.hidden.showHiddenProfileActivityPatch -->
+  <string name="morphe_show_hidden_profile_activity_title">Εμφάνιση κρυφής δραστηριότητας προφίλ</string>
+  <string name="morphe_show_hidden_profile_activity_summary">Εμφανίζει τις αναρτήσεις και τα σχόλια προφίλ που τα κρύβουν, χρησιμοποιώντας την αναζήτηση του Reddit. Ορισμένα ενδέχεται να λείπουν</string>
+  <string name="morphe_show_hidden_profile_notice_title">Εμφάνιση ειδοποίησης κρυφού προφίλ</string>
+  <string name="morphe_show_hidden_profile_notice_summary">Διατηρεί την ειδοποίηση του Reddit πάνω από τις αναρτήσεις και τα σχόλια ενός κρυφού προφίλ</string>
   <!-- layout.relatedposts.hideRelatedPostsSectionPatch -->
   <string name="morphe_hide_related_posts_section_title">Απόκρυψη ενότητας \"Σχετικά Συγγραφικά\"</string>
   <string name="morphe_hide_related_posts_section_summary">Απόκρυψη της ενότητας \"Σχετικά Συγγραφικά\" κάτω από τα σχόλια μιας ανάρτησης</string>
@@ -459,6 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Αποθήκευση</string>
   <string name="morphe_quick_button_entry_follow">Ακολουθήστε τη δημοσίευση</string>
   <string name="morphe_quick_button_entry_hide">Απόκρυψη</string>
+  <string name="morphe_quick_buttons_action_failed">Δεν ήταν δυνατή η εκτέλεση αυτής της ενέργειας. Δοκιμάστε το κουμπί Κοινοποίηση.</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Απενεργοποίηση αναδυόμενου παραθύρου στη λήψη στιγμιότυπου οθόνης</string>
   <string name="morphe_disable_screenshot_popup_summary">Απενεργοποιεί το αναδυόμενο παράθυρο που εμφανίζεται κατά τη λήψη στιγμιότυπου της οθόνης</string>
@@ -810,10 +841,19 @@ Second \"item\" text"</string>
   <string name="morphe_redgifs_hd_summary">Αναπαράγει τα βίντεο HD του Redgifs. Τα βίντεο HD έχουν μεγαλύτερο μέγεθος και μπορούν να σταματούν για φόρτωση</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_screen_sidebar_title">Πλαϊνή γραμμή</string>
+  <string name="morphe_navigation_sidebar_screen_summary">Ρυθμίσεις Morphe, προσαρμοσμένες ροές και κρυφές ενότητες</string>
   <string name="morphe_screen_filters_title">Φίλτρα</string>
   <string name="morphe_about_summary">Έκδοση τροποποιήσεων και επίσημοι σύνδεσμοι</string>
   <string name="morphe_ads_and_filters_screen_title">Διαφημίσεις και φίλτρα</string>
-  <string name="morphe_ads_screen_summary">Διαφημίσεις, φίλτρα περιεχομένου, προсмотренные αναρτήσεις και φίλτρα λέξεων-κλειδιών</string>
+  <string name="morphe_ads_screen_summary">Διαφημίσεις, φίλτρα περιεχομένου, αναρτήσεις που έχουν προβληθεί και ακατάλληλο περιεχόμενο</string>
+  <string name="morphe_ads_section_mature_title">Ακατάλληλο περιεχόμενο</string>
+  <string name="morphe_appearance_screen_title">Εμφάνιση</string>
+  <string name="morphe_appearance_section_fonts_title">Γραμματοσειρές και κείμενο</string>
+  <string name="morphe_appearance_section_icons_title">Εικονίδια και αβατάρ</string>
+  <string name="morphe_appearance_section_post_cards_title">Ροή και κάρτες αναρτήσεων</string>
+  <string name="morphe_appearance_post_cards_screen_summary">Στυλ καρτών, στρογγυλεμένες κάρτες, μέγεθος πολυμέσων και πλέγμα tablet</string>
+  <string name="morphe_appearance_section_theme_title">Θέμα</string>
+  <string name="morphe_appearance_theme_screen_summary">Θέματα, προεπισκόπηση και χρώματα</string>
   <string name="morphe_app_downgrade_dialog_message">"Αυτή η εγκατάσταση του Reddit υποβαθμίστηκε από την έκδοση &lt;b&gt;%1$s&lt;/b&gt; στην έκδοση &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Τα δεδομένα της εφαρμογής από μια νεότερη έκδοση δεν λειτουργούν με παλαιότερες εκδόσεις και η εφαρμογή ενδέχεται να μην λειτουργεί σωστά.
@@ -827,24 +867,21 @@ Second \"item\" text"</string>
   <string name="morphe_comments_section_display_title">Προβολή</string>
   <string name="morphe_comments_section_replying_title">Απάντηση</string>
   <string name="morphe_feed_screen_title">Ροή</string>
-  <string name="morphe_feed_screen_summary">Tabs αρχικής σελίδας, ανανέωση, διάταξη, κάρτες αναρτήσεων, ράφια και αναζήτηση</string>
-  <string name="morphe_feed_section_layout_title">Διάταξη</string>
-  <string name="morphe_feed_section_post_card_title">Κάρτα αναρτήσης</string>
+  <string name="morphe_feed_screen_summary">Καρτέλες αρχικής, ανανέωση, κύλιση, ενότητες και αναζήτηση</string>
   <string name="morphe_feed_section_refresh_title">Ανανέωση και κύλιση</string>
   <string name="morphe_feed_section_search_title">Αναζήτηση</string>
   <string name="morphe_feed_section_shelves_title">Ράφια και σημαντικά</string>
   <string name="morphe_feed_section_tabs_title">Καρτέλες «Αρχική»</string>
-  <string name="morphe_general_screen_summary">Θέμα, γραμματοσειρές, εικονίδιο εφαρμογής, οθόνη και αναδυόμενα παράθυρα</string>
-  <string name="morphe_general_title">Γενικά</string>
+  <string name="morphe_general_screen_summary">Θέμα, κάρτες αναρτήσεων, γραμματοσειρές, εικονίδιο εφαρμογής, οθόνη και αναδυόμενα παράθυρα</string>
   <string name="morphe_general_section_screen_title">Οθόνη</string>
   <string name="morphe_general_section_popups_banners_title">Αναδυόμενα παράθυρα και banner</string>
-  <string name="morphe_general_section_theme_fonts_title">Θέμα και γραμματοσειρές</string>
   <string name="morphe_google_signin_not_available_toast">Η σύνδεση μέσω Google δεν είναι διαθέσιμη. Χρησιμοποιήστε email για να συνδεθείτε</string>
   <string name="morphe_layout_media_viewer_title">Προβολής πολυμέσων</string>
   <string name="morphe_media_screen_title">Μέσα</string>
   <string name="morphe_media_screen_summary">Προβολή μέσων, βίντεο και λήψεις</string>
   <string name="morphe_media_section_downloads_title">Λήψεις</string>
   <string name="morphe_media_section_video_title">Βίντεο</string>
+  <string name="morphe_media_video_screen_summary">Ταχύτητα, ποιότητα, εικόνα-σε-εικόνα και υπότιτλοι</string>
   <string name="morphe_misc_screen_summary">Ρυθμίσεις, εισερχόμενα, συνομιλία, σύνδεσμοι, κοινοποίηση, ιδιωτικότητα και αποσφαλμάτωση</string>
   <string name="morphe_misc_section_inbox_chat_title">Εισερχόμενα και συνομιλία</string>
   <string name="morphe_misc_section_links_title">Σύνδεσμοι</string>
@@ -857,10 +894,13 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_style_screen_title">Στυλ γραμμής</string>
   <string name="morphe_navigation_section_top_bar_title">Πάνω μπάρα</string>
   <string name="morphe_posts_screen_title">Αναρτήσεις</string>
-  <string name="morphe_posts_screen_summary">Κουμπιά, χειρονομίες, χειριστήρια και ανάγνωση</string>
+  <string name="morphe_posts_screen_summary">Κουμπιά, λεπτομέρειες αναρτήσεων, χειρονομίες και ανάγνωση</string>
   <string name="morphe_posts_section_buttons_title">Κουμπιά</string>
+  <string name="morphe_posts_buttons_screen_summary">Απόκρυψη, αντικατάσταση και μετακίνηση των κουμπιών αναρτήσεων</string>
+  <string name="morphe_posts_section_details_title">Λεπτομέρειες αναρτήσεων</string>
+  <string name="morphe_posts_details_screen_summary">Ονόματα χρηστών, αβατάρ, ετικέτες, αριθμός προβολών και κείμενο αναρτήσεων</string>
   <string name="morphe_posts_section_gestures_title">Χειρονομίες και χειριστήρια</string>
-  <string name="morphe_posts_section_reading_title">Ανάγνωση</string>
+  <string name="morphe_posts_section_reading_title">Άνοιγμα και ανάγνωση</string>
   <string name="reddit_privacy_policy">Πολιτική απορρήτου Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
   <string name="morphe_share_post_content_title">Κοινοποίηση περιεχομένου ανάρτησης</string>

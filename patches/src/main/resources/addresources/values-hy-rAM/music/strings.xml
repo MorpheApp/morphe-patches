@@ -212,6 +212,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Թաքցնել «Ձեզ դուր կարող է գալ նաև» բաժինը</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Թաքցնել \"Ձեր ներբեռնումները\" դիպակը</string>
   <string name="morphe_music_hide_audio_video_toggle_title">Թաքցնել Աուդիո / Վիդեո փոխանցիչը</string>
+  <string name="morphe_music_hide_player_arrows_title">Թաքցնել նվագարկիչի սլաքները</string>
+  <string name="morphe_music_hide_player_arrows_summary">Թաքցնում է փոքրացման կոճակի սլաքները, երգի վերնագիրը և ուղիղ եթերային տեքստերը: Դրանց վրա սեղմելը դեռևս աշխատում է</string>
   <string name="morphe_music_hide_repeat_button_title">Թաքցնել \"Կրկնել\" կոճակը</string>
   <string name="morphe_music_hide_shuffle_button_title">Թաքցնել \"Խառնել\" կոճակը</string>
   <string name="morphe_music_hide_comments_context_title">Թաքցնել համատեքստի հաղորդագրությունը</string>
@@ -758,17 +760,17 @@ Crossfade-ի դադարեցումը տեսահոլովակը դիտելու հա
   <string name="morphe_music_lyrics_source_all_disabled">Բոլոր մատակարարները անջատված են՝ ներկառուցված տեքստերը և ամրացված տեքստերը</string>
   <string name="morphe_music_lyrics_source_reset_title">Վերականգնե՞լ տրամադրողների հերթականությունը։</string>
   <string name="morphe_music_lyrics_source_reset_message">Վերականգնել տրամադրողները լռելյայն առաջնահերթության հերթականությամբ</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist-ին անհրաժեշտ է նաև UniDict. Offline Dictionary պրովայդերում նշեք \"Chinese and Cantonese characters (UniDict)\" և սպասեք, մինչև ներբեռնումն ավարտվի: Առանց դրա, նիշերը կարդացող ցուցակը կտա դատարկ արդյունք:
+  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist-ին նաև անհրաժեշտ է UniDict: Offline Dictionary մատակարարում նշեք \"Չինական և կանտոնյան նիշեր (UniDict)\" և թույլ տվեք, որ նախ ավարտվի ներբեռնումը։ Առանց դրա, նիշեր կարդացող ցանկը ընթերցում չի տալիս։
 
-Նշեք այն ցուցակները, որոնք Rime Wordlist-ը պետք է կարդա, ապա սեղմեք «Պահպանել»՝ դրանք ներբեռնելու համար: Ձեր կողմից ավելացված ցուցակը հեռացվում է, երբ դուք հանում եք նշումը:
+Նշեք այն ցանկերը, որոնք Rime Wordlist-ը պետք է կարդա, ապա հպեք Save՝ դրանք ներբեռնելու համար։ Ձեր ավելացրած ցանկը հեռացվում է, երբ նշումը հանեք։
 
-Յուրաքանչյուր ցուցակ ձեր սեփական բառ-ընթերցման աղյուսակն է՝ .dict.yaml ֆայլ հետևյալ տողերով.
+Յուրաքանչյուր ցանկ ձեր սեփական բառ-ընթերցում աղյուսակն է՝ .dict.yaml ֆայլ, որի տողերը նման են.
 字 ham
 典 din2
-Առաջին սյունակը բառն է, երկրորդը՝ դրա ընթերցումը. լրացուցիչ սյունակները և առանց tab-ի տողերը անտեսվում են:"</string>
+Սյունակները բաժանվում են թաբուլյացիայով՝ բառ, դրա ընթերցում և ըստ ցանկության այդ ընթերցման կշիռ։ # սկսվող տողերը անտեսվում են։ Վերնագրի կողմից ներմուծված ցանկերը նույնպես ներբեռնվում են։"</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">Վերոհիշյալ լեզվի համար Rime-ի բառերի ոչ մի ցուցակ նշված չէ: Հպեք այս անվան վրա՝ մեկը նշելու համար, կամ ընտրեք լեզու, որն ունի ցուցակ</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">Ավելացնել Rime-ի բառերի ցուցակ</string>
-  <string name="morphe_music_lyrics_rime_dict_add_hint">.dict.yaml ֆայլ կամ դրա պարունակող zip արխիվ՝ այնպիսի տողերով, ինչպիսիք են՝ 字 ham և 典 din2: Ցուցակը վերցվում է, երբ նշում եք այն և սեղմում «Պահպանել», իսկ լիցենզիան դուք պետք է ստուգեք</string>
+  <string name="morphe_music_lyrics_rime_dict_add_hint">dict.yaml ֆայլ կամ դրա պարունակող zip արխիվ՝ \"字 ham\" և \"典 din2\" նման տողերով։ Թաբուլյացիաները բաժանում են բառը, դրա ընթերցումը և ըստ ցանկության այդ ընթերցման կշիռը։ Վերնագրի կողմից ներմուծված ցանկերը նույնպես ներբեռնվում են։ Ցանկը ներբեռնվում է, երբ նշում եք այն և հպում Save, և դրա լիցենզիան պետք է ստուգեք դուք։</string>
   <string name="morphe_music_lyrics_rime_dict_field_code">Լեզվի կոդը</string>
   <string name="morphe_music_lyrics_rime_dict_field_code_hint">Երկու կամ երեք տառ, օրինակ՝ hak կամ wuu</string>
   <string name="morphe_music_lyrics_rime_dict_field_label_hint">Ցուցադրվում է ընթերցման տակ, օրինակ՝ Hakka (Meixian)</string>
@@ -791,6 +793,7 @@ Crossfade-ի դադարեցումը տեսահոլովակը դիտելու հա
   <string name="morphe_music_lyrics_rime_dict_ready_toast">Բառերի ցուցակները պատրաստ են (%s գրառում)</string>
   <string name="morphe_music_lyrics_rime_dict_building">Բառերի ցուցակի ընթերցում՝ %s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">Բառերի ցուցակի ներբեռնումը ձախողվեց. կրկին սեղմեք «Պահպանել»՝ փորձելու համար</string>
+  <string name="morphe_music_lyrics_rime_dict_partial">Բառացանկերը պատրաստ են (%1$s գրառում), %2$s ձախողվել են. կրկին հպեք Save՝ նորից փորձելու համար</string>
   <string name="morphe_music_lyrics_clear_cache_title">Մաքրել պահպանված տեքստերը</string>
   <string name="morphe_music_lyrics_clear_cache_done">Մաքրվեց %s ՄԲ</string>
   <string name="morphe_music_lyrics_cache_loading_summary">Հաշվարկվում է քեշի չափը…</string>
@@ -923,7 +926,7 @@ Spotify-ի հաշիվն այս կերպ օգտագործելը չի համապա
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Ցուցադրել լիաէկրան կոճակը</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Երգի տեքստը ձեռքով թերթելիս ցույց է տալիս կոճակ, որն ընդլայնում է տեքստը լրիվ էկրանի չափով</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Շապիկը լանդշաֆտ լիաէկրանի մեջ</string>
-  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Լանդշաֆտ ռեժիմում ցույց է տալիս ալբոմի շապիկը տեքստի կողքին. անջատեք, որպեսզի տեքստը զբաղեցնի ամբողջ լայնությունը</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Ցուցադրում է ալբոմի շապիկը տողերի կողքին լանդշաֆտ ռեժիմում. անջատեք, որպեսզի տողերն օգտագործեն ամբողջ լայնությունը։ Շապիկը գործում է որպես պարզ նվագարկման կառավարում. ձախ կամ աջ սահեցրեք՝ երգերը փոխելու համար, վերև կամ ներքև սահեցրեք՝ վերնագիրը և կատարողը փոխելու համար, հպեք՝ նվագարկելու կամ դադարեցնելու համար, իսկ երկար սեղմեք՝ շապիկի ոճերը փոխելու համար</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Տեքստը լրիվ էկրանով</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Դուրս գալ լրիվ էկրանից</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Միացնել տառադարձումը</string>
@@ -945,7 +948,6 @@ Spotify-ի հաշիվն այս կերպ օգտագործելը չի համապա
   <string name="morphe_music_lyrics_custom_font_title">Երգերի տեքստերի հատուկ տառատեսակ</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">Համակարգի լռելյայն տառատեսակը (հպրեք .ttf կամ .otf տառատեսակի ֆայլ վերբեռնելու համար)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Ակտիվ տառատեսակ՝ %s</string>
-  <string name="morphe_music_lyrics_custom_font_dialog_message">Վերբեռնեք .ttf կամ .otf տառատեսակի ֆայլ (օրինակ՝ SF Pro Bold, Inter Bold կամ Inter ExtraBold) ձեր սարքի հիշողությունից՝ տեքստի տեսարանում օգտագործելու համար</string>
   <string name="morphe_music_lyrics_custom_font_choose">Վերբեռնել տառատեսակը</string>
   <string name="morphe_music_lyrics_custom_font_reset">Վերադարձնել լռելյայն արժեքին</string>
   <string name="morphe_music_lyrics_custom_font_applied">Կիրառվել է տեքստի հատուկ տառատեսակ՝ %s</string>
@@ -1005,9 +1007,10 @@ Spotify-ի հաշիվն այս կերպ օգտագործելը չի համապա
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">Բառերի ամպի հատուկ գոյականներ</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">Անուններ, որոնք բաց են թողնվել տեղային բառերի ամպից: Հպրեք խմբագրելու համար</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">Սեփական անուններ (բաժանված ստորակետով, բացատով կամ տողով)</string>
+  <string name="morphe_music_lyrics_tuning_params_title">Տեսողական կարգավորման պարամետրներ</string>
+  <string name="morphe_music_lyrics_tuning_params_summary">Նուրբ կարգավորեք տողերի անիմացիան, չափը և միջակայքը</string>
   <string name="morphe_music_lyrics_cover_style_params_title">Շապիկի ոճի պարամետրեր</string>
-  <string name="morphe_music_lyrics_cover_style_params_summary">Շապիկի նախապահված բոլոր պարամետրերը մեկ JSON-ում: Հպրեք՝ խմբագրելու համար</string>
-  <string name="morphe_music_lyrics_cover_style_params_label">Պարամետրերի JSON</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">Նուրբ կարգավորեք յուրաքանչյուր շապիկի ոճի տեսքը</string>
   <string name="morphe_music_lyrics_share_story_loading">Պատմությունը ստեղծվում է…</string>
   <string name="morphe_music_lyrics_share_story_failed">Չհաջողվեց ստեղծել պատմությունը</string>
   <string name="morphe_music_lyrics_share_source_line">Ստեղծված է %s-ից</string>
@@ -1048,7 +1051,6 @@ Spotify-ի հաշիվն այս կերպ օգտագործելը չի համապա
   <string name="morphe_music_lyrics_word_sync_title">Ընդգծել սինխրոնացված բառերը կամ վանկերը</string>
   <string name="morphe_music_lyrics_word_sync_summary">Առաջնահերթություն տալ բառ առ բառ տեքստերին, երբ դրանք հասանելի են: Երբ տեքստերը ունեն բառերի ժամանակային տվյալներ, ընդգծվում է յուրաքանչյուր բառ կամ վանկ՝ համահունչ երաժշտությանը</string>
   <string name="morphe_music_lyrics_word_animation_mode_title">Բառերի ընդգծման ոճը</string>
-  <string name="morphe_music_lyrics_word_anim_style_label">Ընդգծման ոճը</string>
   <string name="morphe_music_lyrics_word_anim_smooth">Հարթ անցում և փայլ</string>
   <string name="morphe_music_lyrics_word_anim_smooth_desc">Փափուկ գրադիենտային անցում՝ թեթև բարձրացմամբ, մասշտաբավորմամբ և փայլով պահած բառերի համար</string>
   <string name="morphe_music_lyrics_word_anim_sharp">Կտրուկ անցում</string>
@@ -1057,16 +1059,18 @@ Spotify-ի հաշիվն այս կերպ օգտագործելը չի համապա
   <string name="morphe_music_lyrics_word_anim_character_desc">Լուսավորում է յուրաքանչյուր բառը կամ միավորը միանգամից, երբ սկսվում է դրա ժամանակային նշումը</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">Կարաոկե</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Ընդգծում է միայն ակտիվ բառը և նորից մթնեցնում է նախորդ բառերը</string>
+  <string name="morphe_music_lyrics_animation_style_title">Անիմացիայի ոճ</string>
+  <string name="morphe_music_lyrics_animation_style_summary">Բառի ընդգծում և ոլորման անիմացիա</string>
+  <string name="morphe_music_lyrics_animation_word_sync_off_hint">Միացրեք բառ առ բառ տողերը՝ ընդգծման ոճ ընտրելու համար</string>
   <string name="morphe_music_lyrics_scroll_animation_title">Ոլորման անիմացիա</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">Simple</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Spring</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Relaxed</string>
-  <string name="morphe_music_lyrics_scroll_animation_style_label">Անիմացիայի ոճ</string>
   <string name="morphe_music_lyrics_scroll_animation_simple_desc">Բոլոր տողերը միասին են շարժվում ուղղակի ոլորմամբ՝ խնայելով մարտկոցը ավելի դանդաղ սարքերում</string>
   <string name="morphe_music_lyrics_scroll_animation_spring_desc">Յուրաքանչյուր տող մի փոքր հետո է շարժվում նախորդից՝ սահուն զսպանակային կորով</string>
   <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Ոլորվում է ավելի դանդաղ՝ նուրբ ալիքով և պահում ոչ ակտիվ տողերը լրիվ չափսով</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Շատել ոչ ակտիվ տողերը</string>
-  <string name="morphe_music_lyrics_blur_inactive_summary">Մեղմորեն շատում է յուրաքանչյուր տող, որը տվյալ պահին չի երգվում, իսկ որքան հեռու է, այնքան ավելի ուժեղ (Android 12 և ավելի ուշ): Android 12-ից առաջ ոչ ակտիվ տողերը մնում են հստակ</string>
+  <string name="morphe_music_lyrics_blur_inactive_summary">Թեթևակի մշուշում է բոլոր այն տողերը, որոնք ներկայումս չեն երգվում, որքան հեռու լինեն, այնքան ավելի (Android 12 և ավելի նոր)։ Միջակայքը և ուժգնությունը կարելի է փոխել Տեսողական կարգավորման պարամետրներում։ Android 12-ից առաջ ոչ ակտիվ տողերը մնում են սուր</string>
   <string name="morphe_music_lyrics_gap_dots_title">Ցույց տալ ինստրումենտալ դադարի կետերը</string>
   <string name="morphe_music_lyrics_gap_dots_summary">Ցույց է տալիս երեք կետեր տողերի միջև երկար ինստրումենտալ դադարի ժամանակ, որոնք լցվում են դադարի ավարտի հետ մեկ ساتھ</string>
   <string name="morphe_music_lyrics_focus_spotlight_title">Ավելի մոռացնել հեռավոր տողերը</string>
@@ -1101,8 +1105,13 @@ Spotify-ի հաշիվն այս կերպ օգտագործելը չի համապա
   <string name="morphe_music_lyrics_panel_bg_photo_applied">Բառերի հատուկ ֆոնային լուսանկարը պահպանված է</string>
   <string name="morphe_music_lyrics_appearance_separate_title">Առանձնացնել վահանակը և ամբողջ էկրանը</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Օգտագործել ֆոնի տարբեր ոճեր բառերի վահանակի և ամբողջ էկրանի համար</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">Օգտագործեք տեքստի տարբեր չափսեր և գույներ երգերի վահանակի և լրիվ էկրանի համար</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Օգտագործել տարբեր տեքստային ոճ տողերի վահանակի և լրիվ էկրանի տողերի համար</string>
+  <string name="morphe_music_lyrics_surface_panel">Վահանակ</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Լրամասն էկրան</string>
+  <string name="morphe_music_lyrics_surface_pair_summary">Վահանակ՝ %1$s · Լրիվ էկրան՝ %2$s</string>
+  <string name="morphe_music_lyrics_panel_bg_scope_both_short">Երկուսը</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Դինամիկ (անիմացված)</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Դինամիկ (ստատիկ)</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Տեքստի գույնը</string>
   <string name="morphe_music_lyrics_text_color_auto">Ալբոմի գույնը</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Հնարյուն</string>
@@ -1153,7 +1162,7 @@ Spotify-ի հաշիվն այս կերպ օգտագործելը չի համապա
   <string name="morphe_music_lyrics_mini_encapsulation_title">Լիրիկայի տողի ձևաչափ</string>
   <string name="morphe_music_lyrics_mini_encapsulation_summary">Լիրիկայի տողի ձևաչափը մինի-նվագարկիչում և MediaSession-ում: {lrc}-ն տողն է, իսկ {n}-ը՝ թե քանի անգամ է այն երգվում հաջորդաբար: Վերջակետների միջև գտնվող տեքստը ցուցադրվում է միայն, երբ տողը կրկնվում է: Վերջակետի համար օգտագործեք \\:</string>
   <string name="morphe_music_lyrics_mini_encapsulation_invalid">Ձևաչափը պետք է պարունակի {lrc}</string>
-  <string name="morphe_music_lyrics_mini_track_format_menu_summary">Արտիստ-տողի կաղապար և անիմացիայի ժամանակացույց</string>
+  <string name="morphe_music_lyrics_mini_track_format_menu_summary">Երգի վերնագրի և կատարողի տողի ձևաչափը փոքրացված նվագարկչում և MediaSession-ում, ինչպես նաև անիմացիայի ժամանակացույցը</string>
   <string name="morphe_music_lyrics_mini_artist_min_label">Էկրանի նվազագույն ժամանակը (մվ)</string>
   <string name="morphe_music_lyrics_mini_artist_max_label">Էկրանի առավելագույն ժամանակը (մվ)</string>
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Միայն բազմատող անիմացիաների համար: Պահպանեք յուրաքանչյուր կադրը առնվազն նվազագույն ժամանակով: Առավելագույնի դեպքում, առաջ շարժեք կատարողի տողը, նույնիսկ երբ տեքստը մնում է նույնը</string>
@@ -1186,9 +1195,18 @@ Spotify-ի հաշիվն այս կերպ օգտագործելը չի համապա
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Հեռացնում է վերջակետները, ստորակետները, երկչնակները և կիսավերջակետները երգի տողերի վերջից: Հարցականները, բացականչական նշանները, ellipsis-ները, չակերտները և փակագծերը պահպանվում են:</string>
   <string name="morphe_music_lyrics_han_form_title">Չինարենի ձևի փոխակերպում</string>
   <string name="morphe_music_lyrics_han_form_summary">Միացված լինելիս հետևում է թարգմանության թիրախ լեզվին՝ լիրիկան պարզեցված և ավանդական գրության միջև փոխակերպելու համար</string>
-  <string name="morphe_music_lyrics_text_size_title">Տեքստի չափսը և գույնը</string>
-  <string name="morphe_music_lyrics_text_size_summary">Երգերի տեքստի չափսը և գույնը</string>
+  <string name="morphe_music_lyrics_text_size_title">Տեքստի ոճ</string>
+  <string name="morphe_music_lyrics_text_size_summary">Տողերի տեքստի տառատեսակը, չափը և գույնը</string>
   <string name="morphe_music_lyrics_text_size_section_label">Տեքստի չափսը</string>
+  <string name="morphe_music_lyrics_timing_offset_title">Ժամանակային օֆսեթ</string>
+  <string name="morphe_music_lyrics_timing_offset_summary">Ընդհանուր, փոքրացված նվագարկչի և ելքային սարքի ժամանակային օֆսեթ</string>
+  <string name="morphe_music_lyrics_timing_offset_hint">Միայն ընթացիկ երգի համար օֆսեթ սահմանելու համար հորիզոնական սահեցրեք տողերի վահանակի ներքևի կոճակների վրայով</string>
+  <string name="morphe_music_lyrics_device_offset_title">Ելքային սարքի ժամանակային օֆսեթ</string>
+  <string name="morphe_music_lyrics_device_offset_summary">Ընթացիկ ելք՝ %s</string>
+  <string name="morphe_music_lyrics_device_offset_hint">Պահվում է յուրաքանչյուր աուդիո ելքի համար և նորից օգտագործվում, երբ ելքը միացված է։ Օգտագործեք դրական արժեք, եթե տողերը այս ելքում նախորդում են երգին</string>
+  <string name="morphe_music_lyrics_device_offset_none">Ընթացիկ ելք՝ անհայտ կամ ցանցային բարձրախոս</string>
+  <string name="morphe_music_lyrics_device_offset_speaker">Հեռախոսի բարձրախոս</string>
+  <string name="morphe_music_lyrics_device_offset_wired">Լարային ականջակալներ</string>
   <string name="morphe_music_lyrics_offset_ms_title">Ժամանակային գլոբալ շեղում</string>
   <string name="morphe_music_lyrics_offset_ms_summary">Սինխրոնացված տեքստերը հետևում են վերարտադրմանը: Եթե դրանք շեղվում են, կարգավորեք ժամանակային շեղումը: Տեղափոխեք սինխրոնացված տեքստերը առաջ կամ հետ: Օգտագործեք դրական արժեք, եթե տեքստերը գնում են երգից առաջ</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"Սլիդ하세요 հորիզոնականորեն՝ ժամանակավոր շեղում սահմանելու համար
@@ -1268,6 +1286,15 @@ Lyrics-ները տրամադրվում են երրորդ կողմի ծառայո
   <string name="morphe_music_lyrics_translation_provider_title">Թարգմանություն</string>
   <string name="morphe_music_lyrics_romanization_provider_title">Ռոմանիզացիա կամ տրանսլիտերացիա</string>
   <string name="morphe_music_lyrics_romanization_provider_ai_hint">Ընտրեք, թե որ լեզվի համար կիրառվեն ֆուրիգանան կամ արտասանության ուղեցույցները նիշերի վերևում</string>
+  <string name="morphe_music_lyrics_text_size_ai_hint">Տողերի տեքստի ոճ՝ տառատեսակի չափը sp-ով, տեքստի գույնը (լռելյայն սպիտակ, ալբոմի գույն, Amber, Coral, Mint, Sky, Lavender, Warm white, Black, սեփական գույն) և սեփական վերբեռնված ttf կամ otf տառատեսակ, վահանակի և լրիվ էկրանի համար առանձին կամ միասին</string>
+  <string name="morphe_music_lyrics_panel_bg_mode_ai_hint">Տողերի ֆոնի ոճ՝ լռելյայն, դինամիկ մշուշ (անիմացված կամ ստատիկ), ալբոմի շապիկ, մեկ գույն, սեփական նկար կամ անիմացված արվեստի գործ. դինամիկ ֆոնի անիմացիա. ֆոնի գունային նախադրումներ և սեփական գույն. առանձին վահանակի և լրիվ էկրանի ֆոն</string>
+  <string name="morphe_music_lyrics_animation_style_ai_hint">Բառի ընդգծման ոճ (Smooth, Sharp, Character, Karaoke) և ոլորման անիմացիա (Simple, Spring, Relaxed)</string>
+  <string name="morphe_music_lyrics_save_format_ai_hint">Ո՞ր ֆայլերն են գրվում տողերը պահելիս՝ միայն սկզբնական աղբյուրի ֆայլը, TTML, LRC, թե բոլոր ձևաչափերը</string>
+  <string name="morphe_music_lyrics_mini_char_limit_ai_hint">Փոքրացված նվագարկչի տողերի սահմանափակումներ՝ առավելագույն նիշեր մեկ տողում, կատարողի անվան երկարություն և տողի լայնության կշիռ</string>
+  <string name="morphe_music_lyrics_mini_track_format_ai_hint">Փոքրացված նվագարկչի երգի ձևանմուշ և կատարողի ցուցադրման նվազագույն և առավելագույն ժամանակը միլիվայրկյաններով</string>
+  <string name="morphe_music_lyrics_translation_language_ai_hint">Տողերի թարգմանության թիրախ լեզու, ներառյալ ճապոնական ruby furigana և տեղական բառարանները՝ Kuromoji, Sudachi, Unidict, Pinyin, Jieba, CLDR</string>
+  <string name="morphe_music_lyrics_romanize_language_ai_hint">Տողերի ռոմանացման և արտասանության ուղեցույցների լեզու, ներառյալ ճապոնական ruby, Kuromoji, Sudachi և CLDR ընթերցման ոճը</string>
+  <string name="morphe_music_lyrics_timing_offset_ai_hint">Համաժամեցված տողերի և փոքրացված նվագարկչի ընդհանուր ժամանակային օֆսեթ, MediaSession-ի հաջորդ տողի օֆսեթ, ելքային սարքի ժամանակային օֆսեթ, որը ավտոմատ կիրառվում է աուդիո ուղու փոփոխության ժամանակ, և տողերին սահեցնելով սահմանված ժամանակավոր երգի օֆսեթը</string>
   <string name="morphe_music_lyrics_romanization_provider_local">Անցանցային բառարան</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">Rime բառերի ցուցակ</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">ICU տրանսլիտերատոր</string>
@@ -1620,6 +1647,35 @@ Lyrics-ները տրամադրվում են երրորդ կողմի ծառայո
   <string name="morphe_music_smart_downloads_only_opened">Միայն բացված, այսօրից հետո մոռացվում է</string>
   <string name="morphe_music_smart_downloads_clear_opened">Մաքրել չնվագարկվածները</string>
   <string name="morphe_music_smart_downloads_toast_opened_cleared">%s չնվագարկված երգ մաքրվել է</string>
+  <string name="morphe_music_smart_downloads_sync_category_title">Ամպային պահուստային պատճենում և սինխրոնացում</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_title">Google հաշվի սինխրոնացում</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_summary">Ավտոմատ կերպով պահպանեք և վերականգնեք Smart downloads-ի երգերը, դրանց անվանuniformly, հավանածները և լսելու պատմությունը՝ ձեր YouTube հաշվի մասնավոր плейլիստի նկարագրության մեջ</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_title">Ավտոմատ պահպանում</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_daily">Օրական</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_weekly">Շաբաթական</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_monthly">Ամսական</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_manual">Միայն ձեռքով</string>
+  <string name="morphe_music_smart_downloads_sync_now_title">Պահուստավորել հիմա</string>
+  <string name="morphe_music_smart_downloads_sync_now_summary">Պահպանել «Smart downloads»-ի երգերը ձեր հաշվում</string>
+  <string name="morphe_music_smart_downloads_sync_never">Վերջին պահուստավորումը. Երբեք</string>
+  <string name="morphe_music_smart_downloads_sync_last_format">Վերջին պահուստավորումը. %s</string>
+  <string name="morphe_music_smart_downloads_restore_now_title">Վերականգնել Google հաշվից</string>
+  <string name="morphe_music_smart_downloads_restore_now_summary">Ավելացնել պահուստի երգերը այս սարքի երգերին</string>
+  <string name="morphe_music_smart_downloads_sync_backing_up">Պահուստավորվում են Smart downloads-ը…</string>
+  <string name="morphe_music_smart_downloads_sync_restoring">Ստուգվում է ձեր հաշիվը պահուստի համար…</string>
+  <string name="morphe_music_smart_downloads_sync_session_not_ready">Նախ մուտք գործեք և բացեք Home-ը կամ նվագարկեք երգ, ապա նորից փորձեք</string>
+  <string name="morphe_music_smart_downloads_sync_backup_success">«Smart downloads»-ի %s երգ պահուստավորվել է ձեր հաշվում</string>
+  <string name="morphe_music_smart_downloads_sync_backup_failed">Պահուստավորումը ձախողվեց։ Ստուգեք կապը և նորից փորձեք</string>
+  <string name="morphe_music_smart_downloads_sync_restore_failed">Վերականգնումը ձախողվեց։ Ստուգեք կապը և նորից փորձեք</string>
+  <string name="morphe_music_smart_downloads_sync_no_songs">«Smart downloads»-ում պահուստավորելու երգեր չկան</string>
+  <string name="morphe_music_smart_downloads_sync_no_backup_found">Այս հաշվում պահուստ չի գտնվել</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_title">Պահուստը չի գտնվել</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_message">"Այս սարքի պահուստային նվագացանկը այս հաշվում չի գտնվել: Այն փոխվել կամ ջնջվել է, կամ մուտք է գործել այլ հաշիվ:
+
+Օգտագործե՞լ այս հաշիվը պահուստավորման համար այսուհետ:"</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">Ողջույն, ես վերադարձա ձեր Favorites-ով։ Վերականգնվել է %1$s երգ (%2$s-ը հերթագրված է ներբեռնման)։</string>
+  <string name="morphe_music_smart_downloads_sync_banner_title">Ողջույն, ես վերադարձա ձեր Favorites-ով։</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">Ես էլ եմ կարոտել ձեզ։ Ձեր սիրելի Smart downloads-ը արդեն այստեղ է։</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">օր.՝ թաքցնել թարմացման կոճակը, ցուցադրել տեքստերը, բաց թողնել հովարտվող հատվածները</string>
   <string name="morphe_settings_assistant_offtopic_note">Ես գտնում եմ միայն կարգավորումներ՝ YouTube Music հավելվածը հարմարեցնելու և մոդիֆիկացնելու համար: Փորձեք օրինակ՝ \"թաքցնել թարմացման կոճակը\" կամ \"ցուցադրել երգի տեքստերը\"</string>

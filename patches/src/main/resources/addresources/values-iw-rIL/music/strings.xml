@@ -212,6 +212,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">הסתר את סעיף \'אולי תאהב גם\'</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">הסתר מדף \'ההורדות שלך\'</string>
   <string name="morphe_music_hide_audio_video_toggle_title">הסתר החלפת שמע/וידאו</string>
+  <string name="morphe_music_hide_player_arrows_title">הסתר חצי של הנגן</string>
+  <string name="morphe_music_hide_player_arrows_summary">מסתיר את החיצים של כפתור הצמצום, את שם השיר ואת המילים החיות. לחיצה עליהם עדיין תעבוד</string>
   <string name="morphe_music_hide_repeat_button_title">הסתר לחצן חזרה</string>
   <string name="morphe_music_hide_shuffle_button_title">הסתר לחצן ערבוב</string>
   <string name="morphe_music_hide_comments_context_title">הסתר הודעת הקשר</string>
@@ -758,17 +760,17 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_source_all_disabled">כל הספקים מבוטלים - שירים מובנים ושירים מוטבעים</string>
   <string name="morphe_music_lyrics_source_reset_title">לאפס את סדר הספקים?</string>
   <string name="morphe_music_lyrics_source_reset_message">שחזר את הספקים לסדר העדיפות המוגדר כברירת מחדל</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"רשימת מילים של Rime דורשת גם את UniDict: בספק המילון המקומי, סמן \"תווים סיניים וקנטונזיים (UniDict)\" והמתן לסיום ההורדה. בלעדיו, רשימה הקוראת תווים לא תספק הגייה.
+  <string name="morphe_music_lyrics_rime_dict_empty">"גם Rime Wordlist דורש את UniDict: בספק המילונים הלא מקוון, סמנו את \"סינית וקנטונזית (UniDict)\" והמתינו לסיום ההורדה תחילה. ללא זה, רשימה שקוראת תווים לא תניב קריאה.
 
-סמן את הרשימות ש-Rime Wordlist צריך לקרוא, ואז הקש על שמור להורדתן. רשימה שהוספת תוסר כאשר תבטל את הסימון שלה.
+סמנו את הרשימות ש-Rime Wordlist אמור לקרוא, ואז הקישו על שמירה כדי להוריד אותן. רשימה שהוספתם נמחקת כשתבטלו את סימונה.
 
-כל רשימה היא טבלה משלך למילת-הגייה, קובץ .dict.yaml עם שורות כמו:
+כל רשימה היא טבלת מילה-לקריאה משלכם, קובץ .dict.yaml עם שורות כגון:
 字 ham
 典 din2
-העמודה הראשונה היא המילה, השנייה ההגייה שלה; עמודות נוספות ושורות ללא טאב מתעלמים."</string>
+תווי טאב מפרידים בין העמודות: המילה, הקריאה שלה, ואופציונלית המשקל של אותה קריאה. שורות שמתחילות ב-# מתעלמות. רשימות שהכותרת מייבאת מורדות גם הן."</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">לא מסומנת אף רשימת מילים של Rime לשפה למעלה. הקש על השם כדי לסמן אחת, או בחר שפה שיש לה רשימה</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">הוסף רשימת מילים של Rime</string>
-  <string name="morphe_music_lyrics_rime_dict_add_hint">קובץ .dict.yaml, או קובץ zip המכיל אחד כזה, עם שורות כגון 字 ham ו-典 din2. הרשימה נשלפת כאשר מסמנים אותה ולוחצים על שמירה, והרישיונות שלה הם לבדיקתך</string>
+  <string name="morphe_music_lyrics_rime_dict_add_hint">קובץ .dict.yaml, או קובץ zip שמכיל אחד, עם שורות כגון 字 ham ו-典 din2. תווי טאב מפרידים בין המילה, הקריאה שלה, ואופציונלית המשקל של אותה קריאה. רשימות שהכותרת מייבאת מורדות גם הן. הרשימה נמשכת כשמסמנים אותה ומקישים על שמירה, ואת הרישיון שלה עליכם לבדוק</string>
   <string name="morphe_music_lyrics_rime_dict_field_code">קוד שפה</string>
   <string name="morphe_music_lyrics_rime_dict_field_code_hint">שתי או שלוש אותיות, כמו ב-hak או wuu</string>
   <string name="morphe_music_lyrics_rime_dict_field_label_hint">מוצג מתחת להגייה, כמו ב-Hakka (Meixian)</string>
@@ -791,6 +793,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_rime_dict_ready_toast">רשימות מילים מוכנות (%s רשומות)</string>
   <string name="morphe_music_lyrics_rime_dict_building">קריאת רשימת מילים: %s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">הורדת רשימת המילים נכשלה - לחץ על שמור שוב כדי לנסות שוב</string>
+  <string name="morphe_music_lyrics_rime_dict_partial">רשימות המילים מוכנות (%1$s ערכים), %2$s נכשלו - הקישו על שמירה שוב כדי לנסות שנית</string>
   <string name="morphe_music_lyrics_clear_cache_title">נקה מילים שמורות</string>
   <string name="morphe_music_lyrics_clear_cache_done">נוקה %s MB</string>
   <string name="morphe_music_lyrics_cache_loading_summary">מחשב גודל מטמון...</string>
@@ -923,7 +926,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">הצג כפתור מסך מלא</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">בעת גלילה ידנית של המילים, מופיע כפתור המרחיב את המילים למסך מלא</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">עטיפה במסך מלא לרוחב</string>
-  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">מציג את עטיפת האלבום לצד המילים במצב רוחב; כבה כדי לאפשר למילים לתפוס את מלוא הרוחב</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">מציג את עטיפת האלבום לצד המילים במצב רוחב; כבו כדי לאפשר למילים להשתמש ברוחב המלא. העטיפה משמשת גם כבקרות ניגון פשוטות: החליקו ימינה או שמאלה כדי לדלג בין רצועות, החליקו למעלה או למטה כדי להחליף בין הכותרת לאמן, הקישו כדי לנגן או להשהות, והקישו ארוכות כדי לעבור בין סגנונות עטיפה</string>
   <string name="morphe_music_lyrics_fullscreen_enter">מילים במסך מלא</string>
   <string name="morphe_music_lyrics_fullscreen_exit">יציאה ממסך מלא</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">הפעל האברה</string>
@@ -945,7 +948,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_custom_font_title">גופן מילים מותאם אישית</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">גופן מערכת ברירת מחדל (הקש להעלאת קובץ גופן בפורמט .ttf או .otf)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">גופן פעיל: %s</string>
-  <string name="morphe_music_lyrics_custom_font_dialog_message">העלה קובץ גופן .ttf או .otf (כגון SF Pro Bold, Inter Bold או Inter ExtraBold) מאחסון המכשיר שלך כדי להשתמש בו בתצוגת המילים</string>
   <string name="morphe_music_lyrics_custom_font_choose">העלאת גופן</string>
   <string name="morphe_music_lyrics_custom_font_reset">איפוס לברירת מחדל</string>
   <string name="morphe_music_lyrics_custom_font_applied">גופן מילים מותאם אישית הוחל: %s</string>
@@ -1005,9 +1007,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">שמות עצם פרטיים לענן מילים</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">שמות שהושמטו מענן המילים המקומי. הקשה לעריכה</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">שמות עצם פרטיים (מופרדים בפסיק, רווח או שורה)</string>
+  <string name="morphe_music_lyrics_tuning_params_title">פרמטרים לכוונון חזותי</string>
+  <string name="morphe_music_lyrics_tuning_params_summary">כוונון עדין של האנימציה, הגודל והמרווח של המילים</string>
   <string name="morphe_music_lyrics_cover_style_params_title">פרמטרים לסגנון עטיפה</string>
-  <string name="morphe_music_lyrics_cover_style_params_summary">כל פרמטרי הגדרת המבט ב-JSON אחד. הקש לעריכה</string>
-  <string name="morphe_music_lyrics_cover_style_params_label">פרמטרי JSON</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">כוונון עדין של המראה של כל סגנון עטיפה</string>
   <string name="morphe_music_lyrics_share_story_loading">בניית סטורי...</string>
   <string name="morphe_music_lyrics_share_story_failed">לא ניתן היה לבנות את הסטורי</string>
   <string name="morphe_music_lyrics_share_source_line">נוצר מ-%s</string>
@@ -1048,7 +1051,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_word_sync_title">הדגש מילים או הברות מסונכרנות</string>
   <string name="morphe_music_lyrics_word_sync_summary">תעדף מילים מילה-מילה כשהן זמינות. כשמילות השיר כוללות תזמון מילים, הדגש כל מילה או הברה בקצב המוזיקה</string>
   <string name="morphe_music_lyrics_word_animation_mode_title">סגנון הדגשת מילים</string>
-  <string name="morphe_music_lyrics_word_anim_style_label">סגנון הדגשה</string>
   <string name="morphe_music_lyrics_word_anim_smooth">מעבר חלק וזוהר</string>
   <string name="morphe_music_lyrics_word_anim_smooth_desc">מעבר גרדיאנט רך עם הרמה, קנה מידה וזוהר עדינים במילים מוחזקות</string>
   <string name="morphe_music_lyrics_word_anim_sharp">מעבר חד</string>
@@ -1057,16 +1059,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_word_anim_character_desc">מאיר כל מילה או יחידה בבת אחת עם תחילת חותמת הזמן שלה</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">קריוקי</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">מדגיש רק את המילה הפעילה ומעמעם שוב מילים קודמות</string>
+  <string name="morphe_music_lyrics_animation_style_title">סגנון אנימציה</string>
+  <string name="morphe_music_lyrics_animation_style_summary">אנימציית הדגשת מילים וגלילה</string>
+  <string name="morphe_music_lyrics_animation_word_sync_off_hint">הפעילו מילים מסונכרנות מילה-מילה כדי לבחור סגנון הדגשה</string>
   <string name="morphe_music_lyrics_scroll_animation_title">אנימציית גלילה</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">פשוט</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">קפיץ</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">רגוע</string>
-  <string name="morphe_music_lyrics_scroll_animation_style_label">סגנון אנימציה</string>
   <string name="morphe_music_lyrics_scroll_animation_simple_desc">מזיז את כל השורות יחד בגלילה ישירה, וחוסך בסוללה במכשירים איטיים יותר</string>
   <string name="morphe_music_lyrics_scroll_animation_spring_desc">מזיז כל שורה מעט אחרי השורה שמעליה, בעקומת קפיץ חלקה</string>
   <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">גוללת לאט יותר עם גל עדין ומשאירה שורות לא פעילות בגודל מלא</string>
   <string name="morphe_music_lyrics_blur_inactive_title">טשטוש שורות לא פעילות</string>
-  <string name="morphe_music_lyrics_blur_inactive_summary">מטשטש בעדינות כל שורה שאינה מושרת כעת, יותר ככל שהיא רחוקה יותר (אנדרואיד 12 ומעלה). לפני אנדרואיד 12, שורות לא פעילות נשארות חדות</string>
+  <string name="morphe_music_lyrics_blur_inactive_summary">מטשטש בעדינות כל שורה שאינה נשמעת כרגע, וככל שהיא רחוקה יותר כך הטשטוש גדול יותר (Android 12 ומעלה). ניתן לשנות את הטווח והעוצמה בפרמטרים לכוונון חזותי. לפני Android 12, שורות לא פעילות נשארות חדות</string>
   <string name="morphe_music_lyrics_gap_dots_title">הצג נקודות הפסקה אינסטרומנטלית.</string>
   <string name="morphe_music_lyrics_gap_dots_summary">מציג שלוש נקודות בין השורות במהלך הפסקה אינסטרומנטלית ארוכה, אשר מתמלאות ככל שההפסקה מסתיימת.</string>
   <string name="morphe_music_lyrics_focus_spotlight_title">החשך שורות רחוקות יותר.</string>
@@ -1101,8 +1105,13 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_panel_bg_photo_applied">תמונת רקע מותאמת אישית למילות השיר נשמרה</string>
   <string name="morphe_music_lyrics_appearance_separate_title">הפרדה בין פאנל למסך מלא</string>
   <string name="morphe_music_lyrics_bg_separate_summary">השתמש בסגנונות רקע שונים עבור פאנל מילות השיר ועבור מסך מלא</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">השתמש בגודל טקסט ובצבע שונים עבור פאנל המילים ומסך מלא</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">השתמש בסגנון טקסט שונה ללוח המילים ולמילים במסך מלא</string>
+  <string name="morphe_music_lyrics_surface_panel">לוח</string>
   <string name="morphe_music_lyrics_surface_fullscreen">מסך מלא</string>
+  <string name="morphe_music_lyrics_surface_pair_summary">לוח: %1$s · מסך מלא: %2$s</string>
+  <string name="morphe_music_lyrics_panel_bg_scope_both_short">שניהם</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">דינמי (מונפש)</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_static">דינמי (סטטי)</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">צבע טקסט</string>
   <string name="morphe_music_lyrics_text_color_auto">צבע אלבום</string>
   <string name="morphe_music_lyrics_text_color_preset_1">ענבר</string>
@@ -1153,7 +1162,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">פורמט שורת מילים</string>
   <string name="morphe_music_lyrics_mini_encapsulation_summary">פורמט שורת המילים בנגן הממוזער וב-MediaSession. {lrc} היא השורה ו-{n} הוא מספר הפעמים שהיא מושרת ברצף. טקסט בין נקודתיים מוצג רק כאשר השורה חוזרת על עצמה. השתמש ב-\\: עבור נקודתיים</string>
   <string name="morphe_music_lyrics_mini_encapsulation_invalid">הפורמט חייב להכיל {lrc}</string>
-  <string name="morphe_music_lyrics_mini_track_format_menu_summary">תבנית שורת אמן ותזמון אנימציה</string>
+  <string name="morphe_music_lyrics_mini_track_format_menu_summary">פורמט שורת הכותרת והאמן בנגן המוקטן וב-MediaSession, וכן תזמון האנימציה</string>
   <string name="morphe_music_lyrics_mini_artist_min_label">זמן מסך מינימלי (מילישניות)</string>
   <string name="morphe_music_lyrics_mini_artist_max_label">זמן מסך מקסימלי (מילישניות)</string>
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">לאנימציות רב-שוריות בלבד. שמור כל פריים למשך זמן המינימום לפחות. במקסימום, קדם את שורת האמן גם כאשר המילים נשארות זהות</string>
@@ -1186,9 +1195,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">מסיר נקודות, פסיקים, נקודתיים ונקודות-פסיק בסוף שורות המילים. סימני שאלה, סימני קריאה, שלוש נקודות, מרכאות וסוגריים נשמרים</string>
   <string name="morphe_music_lyrics_han_form_title">המרה של צורה סינית</string>
   <string name="morphe_music_lyrics_han_form_summary">כאשר מופעל, עוקב אחר שפת היעד של התרגום כדי להמיר מילים בין כתיבה מפושטת למסורתית</string>
-  <string name="morphe_music_lyrics_text_size_title">גודל טקסט וצבע</string>
-  <string name="morphe_music_lyrics_text_size_summary">גודל וצבע של טקסט המילים</string>
+  <string name="morphe_music_lyrics_text_size_title">סגנון טקסט</string>
+  <string name="morphe_music_lyrics_text_size_summary">גופן, גודל וצבע של טקסט המילים</string>
   <string name="morphe_music_lyrics_text_size_section_label">גודל טקסט</string>
+  <string name="morphe_music_lyrics_timing_offset_title">היסט תזמון</string>
+  <string name="morphe_music_lyrics_timing_offset_summary">היסט תזמון גלובלי, של הנגן המוקטן ושל התקן הפלט</string>
+  <string name="morphe_music_lyrics_timing_offset_hint">כדי להגדיר היסט לשיר הנוכחי בלבד, החליקו אופקית על הכפתורים שבתחתית לוח המילים</string>
+  <string name="morphe_music_lyrics_device_offset_title">היסט תזמון של התקן פלט</string>
+  <string name="morphe_music_lyrics_device_offset_summary">פלט נוכחי: %s</string>
+  <string name="morphe_music_lyrics_device_offset_hint">נשמר עבור כל פלט שמע ונטען שוב כשהפלט מחובר. השתמשו בערך חיובי אם המילים מקדימות את השיר בפלט זה</string>
+  <string name="morphe_music_lyrics_device_offset_none">פלט נוכחי: לא ידוע או רמקול רשת</string>
+  <string name="morphe_music_lyrics_device_offset_speaker">רמקול הטלפון</string>
+  <string name="morphe_music_lyrics_device_offset_wired">אוזניות חוטיות</string>
   <string name="morphe_music_lyrics_offset_ms_title">היסט תזמון גלובלי</string>
   <string name="morphe_music_lyrics_offset_ms_summary">מילות שיר מסונכרנות עוקבות אחרי ההשמעה. אם הן נסחפות, כוונן את היסט התזמון. הזז מילים מסונכרנות קדימה או אחורה. השתמש בערך חיובי אם המילים מקדימות את השיר</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"החלק אופקית כדי להגדיר היסט זמני
@@ -1268,6 +1286,15 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_translation_provider_title">תרגום</string>
   <string name="morphe_music_lyrics_romanization_provider_title">רומניזציה או האברה</string>
   <string name="morphe_music_lyrics_romanization_provider_ai_hint">בחר איזו שפה תקבל פוריגנה או מדריכי הגייה מעל התווים</string>
+  <string name="morphe_music_lyrics_text_size_ai_hint">סגנון טקסט של המילים: גודל גופן ב-sp, צבע טקסט (לבן כברירת מחדל, צבע האלבום, Amber, Coral, Mint, Sky, Lavender, Warm white, Black, צבע מותאם), וגופן ttf או otf מותאם שהועלה, עבור הלוח והמסך המלא בנפרד או יחד</string>
+  <string name="morphe_music_lyrics_panel_bg_mode_ai_hint">סגנון רקע המילים: ברירת מחדל, טשטוש דינמי (מונפש או סטטי), עטיפת אלבום, צבע אחיד, תמונה מותאמת, או יצירת אמנות מונפשת; הנפשת רקע דינמי; הגדרות קבועות של צבע רקע וצבע מותאם; רקע נפרד ללוח ולמסך המלא</string>
+  <string name="morphe_music_lyrics_animation_style_ai_hint">סגנון הדגשת מילים (Smooth, Sharp, Character, Karaoke) ואנימציית גלילה (Simple, Spring, Relaxed)</string>
+  <string name="morphe_music_lyrics_save_format_ai_hint">אילו קבצים שומרת שמירת מילים: קובץ המקור המקורי בלבד, TTML, LRC, או כל הפורמטים</string>
+  <string name="morphe_music_lyrics_mini_char_limit_ai_hint">מגבלות מילים בנגן המוקטן: מספר התווים המרבי לשורת מילים, אורך שם האמן ומשקל רוחב השורה</string>
+  <string name="morphe_music_lyrics_mini_track_format_ai_hint">תבנית רצועה בנגן המוקטן וזמני תצוגה מינימלי ומקסימלי של האמן באלפיות שנייה</string>
+  <string name="morphe_music_lyrics_translation_language_ai_hint">שפת יעד לתרגומי מילים, כולל furigana יפנית ומילונים מקומיים Kuromoji, Sudachi, Unidict, Pinyin, Jieba, CLDR</string>
+  <string name="morphe_music_lyrics_romanize_language_ai_hint">שפה להמרה לאותיות לועזיות ולמדריכי הגייה למילים, כולל ruby יפני, Kuromoji, Sudachi וסגנון קריאה של CLDR</string>
+  <string name="morphe_music_lyrics_timing_offset_ai_hint">היסט תזמון גלובלי למילים מסונכרנות, להיסט השורה הבאה של הנגן המוקטן וב-MediaSession, להיסט תזמון לכל התקן פלט שמופעל אוטומטית בשינוי ניתוב שמע, וההיסט הזמני לשיר הנוכחי שנקבע בהחלקה על המילים</string>
   <string name="morphe_music_lyrics_romanization_provider_local">מילון לא מקוון</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">רשימת מילים של Rime</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">ICU Transliterator</string>
@@ -1620,6 +1647,35 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_downloads_only_opened">רק נפתח, נשכח אחרי היום</string>
   <string name="morphe_music_smart_downloads_clear_opened">נקה שלא הושמעו</string>
   <string name="morphe_music_smart_downloads_toast_opened_cleared">%s שירים שלא הושמעו נוקו</string>
+  <string name="morphe_music_smart_downloads_sync_category_title">גיבוי וסנכרון לענן &amp; sync</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_title">סנכרון חשבון Google</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_summary">גבה ושחזר באופן אוטומטי את השירים של הורדות חכמות, כולל השמות שלהם, הלייקים והיסטוריית ההשמעה, בתיאור של פלייליסט פרטי בחשבון ה-YouTube שלך</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_title">גיבוי אוטומטי</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_daily">יומי</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_weekly">שבועי</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_monthly">חודשי</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_manual">ידני בלבד</string>
+  <string name="morphe_music_smart_downloads_sync_now_title">גבה עכשיו</string>
+  <string name="morphe_music_smart_downloads_sync_now_summary">שמור את השירים של הורדות חכמות בחשבון שלך</string>
+  <string name="morphe_music_smart_downloads_sync_never">גיבוי אחרון: מעולם לא</string>
+  <string name="morphe_music_smart_downloads_sync_last_format">גיבוי אחרון: %s</string>
+  <string name="morphe_music_smart_downloads_restore_now_title">שחזר מחשבון Google</string>
+  <string name="morphe_music_smart_downloads_restore_now_summary">הוסף את השירים מהגיבוי לשירים במכשיר זה</string>
+  <string name="morphe_music_smart_downloads_sync_backing_up">מגבה הורדות חכמות…</string>
+  <string name="morphe_music_smart_downloads_sync_restoring">בודק בחשבון שלך אם יש גיבוי…</string>
+  <string name="morphe_music_smart_downloads_sync_session_not_ready">היכנס ופתח את הבית או נגן שיר קודם, ואז נסה שוב</string>
+  <string name="morphe_music_smart_downloads_sync_backup_success">%s שירים מהורדות חכמות גובו לחשבון שלך</string>
+  <string name="morphe_music_smart_downloads_sync_backup_failed">הגיבוי נכשל. בדוק את החיבור ונסה שוב</string>
+  <string name="morphe_music_smart_downloads_sync_restore_failed">השחזור נכשל. בדוק את החיבור ונסה שוב</string>
+  <string name="morphe_music_smart_downloads_sync_no_songs">להורדות חכמות אין שירים לגיבוי</string>
+  <string name="morphe_music_smart_downloads_sync_no_backup_found">לא נמצא גיבוי בחשבון זה</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_title">הגיבוי לא נמצא</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_message">"לא נמצאה רשימת הגיבוי של מכשיר זה בחשבון זה. היא שונתה או נמחקה, או שחשבון אחר מחובר.
+
+להשתמש בחשבון זה לגיבוי מעתה ואילך?"</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">היי, חזרתי עם המועדפים שלך! שוחזרו %1$s שירים (%2$s בתור להורדה).</string>
+  <string name="morphe_music_smart_downloads_sync_banner_title">היי, חזרתי עם המועדפים שלך!</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">גם אני התגעגעתי! ההורדות החכמות האהובות עליך חזרו לכאן.</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">לדוגמה: הסתר את כפתור השדרוג, הצג מילים, דלג על קטעים ממומנים</string>
   <string name="morphe_settings_assistant_offtopic_note">אני מוצא רק הגדרות להתאמה אישית ומודים לאפליקציית YouTube Music. נסה משהו כמו \"הסתר את כפתור השדרוג\" או \"הצג מילים\"</string>

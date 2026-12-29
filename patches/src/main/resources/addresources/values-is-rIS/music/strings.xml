@@ -212,6 +212,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Fela hlutann „Þér gæti líkað“</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Fela „Þínar niðurhalingar“-hilluna</string>
   <string name="morphe_music_hide_audio_video_toggle_title">Fela Audio / Video rofann</string>
+  <string name="morphe_music_hide_player_arrows_title">Fela örvar spilarans</string>
+  <string name="morphe_music_hide_player_arrows_summary">Felur örvar samanbrotunarhnappins, lagatitilinn og beina texta laga. Smellið á þau virkar samt</string>
   <string name="morphe_music_hide_repeat_button_title">Fela endurtaka-hnappinn</string>
   <string name="morphe_music_hide_shuffle_button_title">Fela handahófshnappinn</string>
   <string name="morphe_music_hide_comments_context_title">Fela samhengis skilaboð</string>
@@ -758,17 +760,17 @@ Gagnagrunnurinn er gefinn út undir ODC Open Database License (ODbL). Færslur f
   <string name="morphe_music_lyrics_source_all_disabled">Allir veitendur óvirkir - innbyggðar lagatextar og innfelldir lagatextar</string>
   <string name="morphe_music_lyrics_source_reset_title">Endurstilla forgangsröð?</string>
   <string name="morphe_music_lyrics_source_reset_message">Endurheimta veitur í sjálfgefna forgangsröð</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"Rime orðalisti þarf einnig UniDict: í offline orðabókarveitunni, merktu „Kínverskir og kantónskir stafir (UniDict)“ og láttu hana klárast að sækjast fyrst. Án þess skilar listi sem les stafi engum lestri.
+  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist þarf einnig UniDict: Veldu í Offline Dictionary-veitunni \"Chinese and Cantonese characters (UniDict)\" og láttu það klárast að sækjast fyrst. Án þess gefur listi sem les stafi enga lestur.
 
-Merktu við þá lista sem Rime orðalisti á að lesa, smelltu síðan á Vista til að sækja þá. Lista sem þú bættir við er eytt þegar þú afmerkir hann.
+Veldu listana sem Rime Wordlist á að lesa og ýttu síðan á Vista til að sækja þá. Listi sem þú bættir við er fjarlægður þegar þú afvelur hann.
 
-Hver listi er þín eigin orð-í-lestur tafla, .dict.yaml með línum eins og:
+Hver listi er þín eigin orðalestrartafla, .dict.yaml skrá með línum eins og:
 字 ham
 典 din2
-Fyrsti dálkurinn er orðið, annar er lesturinn; aukadálkar og línur án tab eru hunsaðar."</string>
+Tabs aðskilja dálkana: orðið, lestur þess og, ef vill, vægi þess lesturs. Línur sem byrja á # eru hunsaðar. Listar sem hausinn flytur inn eru einnig sóttir."</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">Enginn Rime orðalisti er valinn fyrir tungumálið hér að ofan. Smelltu á þetta nafn til að velja einn, eða veldu tungumál sem hefur lista</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">Bæta við Rime Orðalista</string>
-  <string name="morphe_music_lyrics_rime_dict_add_hint">Skrá .dict.yaml, eða zip sem geymir hana, með línum eins og 字 ham og 典 din2. Listinn er sóttur þegar þú merkir hann og ýtir á Vista, og þú þarft sjálf/ur að athuga leyfið</string>
+  <string name="morphe_music_lyrics_rime_dict_add_hint">Skrá með .dict.yaml endingu, eða zip-skrá sem inniheldur hana, með línum eins og 字 ham og 典 din2. Tabs aðskilja orðið, lestur þess og, ef vill, vægi þess lesturs. Listar sem hausinn flytur inn eru einnig sóttir. Listinn er sóttur þegar þú velur hann og ýtir á Vista, og það er þitt að athuga leyfi hans</string>
   <string name="morphe_music_lyrics_rime_dict_field_code">Tungumálskóði</string>
   <string name="morphe_music_lyrics_rime_dict_field_code_hint">Tvær eða þrír stafir, eins og hak eða wuu</string>
   <string name="morphe_music_lyrics_rime_dict_field_label_hint">Sýnd undir útskrift, eins og Hakka (Meixian)</string>
@@ -791,6 +793,7 @@ Fyrsti dálkurinn er orðið, annar er lesturinn; aukadálkar og línur án tab 
   <string name="morphe_music_lyrics_rime_dict_ready_toast">Orðalistar tilbúnir (%s færslur)</string>
   <string name="morphe_music_lyrics_rime_dict_building">Les orðalista: %s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">Niðurhal orðalistans mistókst - smelltu á Vista aftur til að reyna aftur</string>
+  <string name="morphe_music_lyrics_rime_dict_partial">Orðalistar tilbúnir (%1$s færslur), %2$s mistókst - ýttu aftur á Vista til að reyna aftur</string>
   <string name="morphe_music_lyrics_clear_cache_title">Hreinsa vistaðar lagatexta</string>
   <string name="morphe_music_lyrics_clear_cache_done">Hreinsað %s MB</string>
   <string name="morphe_music_lyrics_cache_loading_summary">Reikni á stærð skyndiminnis…</string>
@@ -923,7 +926,7 @@ Nauðsynlegar vafrakökur: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Sýna fullskjá-hnapp</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Sýnir hnapp sem víkka lágmarkstextann í fullskjá þegar skrollað er í gegnum textann með handmæli</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Mynd í víðsýnum</string>
-  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Sýnir albúmmyndina við hliðin á textanum í víðsýnum; slökkvið til að leyfa textanum að nota fullan breidd</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Sýnir plötuumslagið við hlið textans í láréttri stöðu; slökktu á til að textinn noti alla breiddina. Umslagið virkar líka sem einfaldar spilunarstýringar: strjúktu til vinstri eða hægri til að sleppa lögum, strjúktu upp eða niður til að skipta á milli titils og flytjanda, pikkaðu til að spila eða gera hlé og haltu inni til að skipta á milli útlitsstíla umslags</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Fullskjá-texti</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Yfirfæra úr fullskjá</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Virkja translitereringu</string>
@@ -945,7 +948,6 @@ Nauðsynlegar vafrakökur: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_custom_font_title">Sérsniðinn leturstíll fyrir lagatexta</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">By default kerfisletur (snertu til að hlaða upp .ttf eða .otf leturskrá)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Virkur leturstíll: %s</string>
-  <string name="morphe_music_lyrics_custom_font_dialog_message">Hlaðu upp .ttf eða .otf letrskrá (svo sem SF Pro Bold, Inter Bold eða Inter ExtraBold) úr geymslu tækis þíns til að nota hana í útsýni texta</string>
   <string name="morphe_music_lyrics_custom_font_choose">Hlaða upp letri</string>
   <string name="morphe_music_lyrics_custom_font_reset">Endurstilla í sjálfgefið</string>
   <string name="morphe_music_lyrics_custom_font_applied">Sérsniðin letursýni fyrir texta beint: %s</string>
@@ -1005,9 +1007,10 @@ Nauðsynlegar vafrakökur: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">Einkenniorð orðskýjar</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">Nöfn sem eru slekt úr stofnum orðskýjar. Ýttu til að breyta</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">Einkenniorð (aðskilin með komma, bili eða nýrri línu)</string>
+  <string name="morphe_music_lyrics_tuning_params_title">Sjónrænar stillingarbreytur</string>
+  <string name="morphe_music_lyrics_tuning_params_summary">Fínstilltu hreyfingu, stærð og bil textans</string>
   <string name="morphe_music_lyrics_cover_style_params_title">Stillingar á stíl omslags</string>
-  <string name="morphe_music_lyrics_cover_style_params_summary">Allir forstillingarstillingar coversins í einum JSON. Ýttu til að breyta</string>
-  <string name="morphe_music_lyrics_cover_style_params_label">Stillingar JSON</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">Fínstilltu útlit hvers útlitsstíls umslags</string>
   <string name="morphe_music_lyrics_share_story_loading">að búa til sögu…</string>
   <string name="morphe_music_lyrics_share_story_failed">Tókst ekki að búa til söguna</string>
   <string name="morphe_music_lyrics_share_source_line"> búið til frá %s</string>
@@ -1048,7 +1051,6 @@ Nauðsynlegar vafrakökur: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_word_sync_title">Auðkenna samstillt orð eða atkvæði</string>
   <string name="morphe_music_lyrics_word_sync_summary">Forgangsraðar orð-fyrir-orð texta þegar þeir eru til staðar. Þegar textinn hefur tímasetningu fyrir hvert orð er hvert orð eða atkvæði auðkennt í takt við tónlistina.</string>
   <string name="morphe_music_lyrics_word_animation_mode_title">Stíll fyrir hápunktur orða</string>
-  <string name="morphe_music_lyrics_word_anim_style_label">Stíll hápunkts</string>
   <string name="morphe_music_lyrics_word_anim_smooth">Mjúk umskipti og gló</string>
   <string name="morphe_music_lyrics_word_anim_smooth_desc">Mjúkur litabreytilegur sveiflubar með hljóðlátri lyftingu, stærð og glampi á orðum sem haldin eru</string>
   <string name="morphe_music_lyrics_word_anim_sharp">Skarp umskipti</string>
@@ -1057,16 +1059,18 @@ Nauðsynlegar vafrakökur: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_word_anim_character_desc">Lýsir upp hvert orð eða eininguu í einu þegar tímasetning hefst</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Hápunktur aðeins á virku orði og dimmar fyrri orð aftur</string>
+  <string name="morphe_music_lyrics_animation_style_title">Hreyfistíll</string>
+  <string name="morphe_music_lyrics_animation_style_summary">Hreyfing við áherslu orða og skrun</string>
+  <string name="morphe_music_lyrics_animation_word_sync_off_hint">Kveiktu á orð-fyrir-orð texta til að velja áherslustíl</string>
   <string name="morphe_music_lyrics_scroll_animation_title">Hreyfing flettingar</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">Einfalt</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Spring</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Slakað</string>
-  <string name="morphe_music_lyrics_scroll_animation_style_label">Hreyfistíll</string>
   <string name="morphe_music_lyrics_scroll_animation_simple_desc">Færir allar línur saman í einni beinni skrun, sem sparar rafhlöðu í hægvirkari tækjum</string>
   <string name="morphe_music_lyrics_scroll_animation_spring_desc">Færir hverja línu aðeins á eftir þeirri fyrir ofan með mjúkri gormakúrfu</string>
   <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Skrunar hægar með mjúkri bylgju og heldur óvirkum línum í fullri stærð</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Óskýrð óvirkar línur</string>
-  <string name="morphe_music_lyrics_blur_inactive_summary">Óskýrir létt hverja línu sem er ekki sungin í augnablikinu, og meira því fjarlegri (Android 12 og seinna). Fyrir Android 12 halda óvirkar línur sér skýrar</string>
+  <string name="morphe_music_lyrics_blur_inactive_summary">Þokar mjúklega allar línur sem ekki er verið að syngja núna, því meira sem þær eru fjær (Android 12 og nýrra). Svið og styrkur er hægt að breyta í Sjónrænum stillingarbreytum. Fyrir Android 12 haldast óvirkar línur skarpar</string>
   <string name="morphe_music_lyrics_gap_dots_title">Sýna punktana fyrir tækjahluta</string>
   <string name="morphe_music_lyrics_gap_dots_summary">Sýnir þría punktanna á milli línna á meðan langur tækjahluti stendur yfir, sem fyllast eftir því sem hlutanum lýkur</string>
   <string name="morphe_music_lyrics_focus_spotlight_title">Dökkva fjarlægar línur frekar</string>
@@ -1101,8 +1105,13 @@ Nauðsynlegar vafrakökur: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_panel_bg_photo_applied">Sérsniðin bakgrunnsmynd fyrir lagatexta vistað</string>
   <string name="morphe_music_lyrics_appearance_separate_title">Aðskildur pallur og fullskjár</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Nota mismunandi bakgrunnsstíla fyrir lagatextapall og fullskjá</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">Notaðu mismunandi textastærð og lit fyrir lagatextapanninn og fullskjá</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Nota annan textastíl fyrir textaspjaldið og textann á öllum skjánum</string>
+  <string name="morphe_music_lyrics_surface_panel">Spjald</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Fullskjár</string>
+  <string name="morphe_music_lyrics_surface_pair_summary">Spjald: %1$s · Allur skjár: %2$s</string>
+  <string name="morphe_music_lyrics_panel_bg_scope_both_short">Bæði</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Kvik (hreyfð)</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Kvik (kyrr)</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Textalit</string>
   <string name="morphe_music_lyrics_text_color_auto">Albumlitun</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Rabarberugul</string>
@@ -1153,7 +1162,7 @@ Nauðsynlegar vafrakökur: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_mini_encapsulation_title">Snið á textalínu</string>
   <string name="morphe_music_lyrics_mini_encapsulation_summary">Snið á textalínu í smáspilaranum og MediaSession. {lrc} er línan og {n} er hversu oft hún er sungin í röð. Texti á milli tvípunkta er aðeins sýndur þegar línan endurtekur sig. Notaðu \\: fyrir tvípunkt</string>
   <string name="morphe_music_lyrics_mini_encapsulation_invalid">Sniðið verður að innihalda {lrc}</string>
-  <string name="morphe_music_lyrics_mini_track_format_menu_summary">Snið fyrir listamannalínu og tímasetningu hreyfingar</string>
+  <string name="morphe_music_lyrics_mini_track_format_menu_summary">Snið titils lags og flytjanda í smáspilaranum og MediaSession, ásamt tímasetningu hreyfinga</string>
   <string name="morphe_music_lyrics_mini_artist_min_label">Lágmarkstimi á skjá (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_max_label">Hámarkstimi á skjá (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Aðeins fyrir hreyfingar með margar línur. Halda hverjum ramma í að minnsta kosti lágmarkstíma. Við hámarkstíma er listamannalínan færð áfram jafnvel þótt textinn sé sá sami</string>
@@ -1186,9 +1195,18 @@ Gildir fyrir bæði mörk. Við 1,75 teljast fjórar fullbreiddarteiknir sem 7."
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Fjarlægir punkta, kommur, tvípunkta og semíkommur í lok textalína. Spurningarmerki, upphrópunarmerki, þrípunktar, gæsalappir og sviga eru varðveitt</string>
   <string name="morphe_music_lyrics_han_form_title">Umbreyting á kínnesku formi</string>
   <string name="morphe_music_lyrics_han_form_summary">Þegar þetta er virkt fylgir þessu markmál þýðingarinnar til að breyta lögum á milli einfaldaðs og hefðbundins ritmáls</string>
-  <string name="morphe_music_lyrics_text_size_title">Textastærð og litur</string>
-  <string name="morphe_music_lyrics_text_size_summary">Stærð og litur lagatexta</string>
+  <string name="morphe_music_lyrics_text_size_title">Textastíll</string>
+  <string name="morphe_music_lyrics_text_size_summary">Leturgerð, stærð og litur textans</string>
   <string name="morphe_music_lyrics_text_size_section_label">Stærð texta</string>
+  <string name="morphe_music_lyrics_timing_offset_title">Tímaseinkun</string>
+  <string name="morphe_music_lyrics_timing_offset_summary">Almenn tímaseinkun, fyrir smáspilara og fyrir úttakstæki</string>
+  <string name="morphe_music_lyrics_timing_offset_hint">Til að stilla seinkun fyrir aðeins núverandi lag, strjúktu lárétt yfir hnappana neðst á textaspjaldinu</string>
+  <string name="morphe_music_lyrics_device_offset_title">Tímaseinkun úttakstækis</string>
+  <string name="morphe_music_lyrics_device_offset_summary">Núverandi úttak: %s</string>
+  <string name="morphe_music_lyrics_device_offset_hint">Vistað fyrir hvert hljóðúttak og notað aftur þegar úttakið er tengt. Notaðu jákvætt gildi ef textinn er á undan laginu á þessu úttaki</string>
+  <string name="morphe_music_lyrics_device_offset_none">Núverandi úttak: Óþekkt eða net:hátalari</string>
+  <string name="morphe_music_lyrics_device_offset_speaker">Símahátalari</string>
+  <string name="morphe_music_lyrics_device_offset_wired">Snúrutengd heyrnartól</string>
   <string name="morphe_music_lyrics_offset_ms_title">Altæk tímafærsla</string>
   <string name="morphe_music_lyrics_offset_ms_summary">Samstilltir textar fylgja spilun. Ef þeir fara úr takti, stilltu tímahliðrunina. Færðu samstilta texta fram eða aftur. Notaðu jákvætt gildi ef textinn er á undan laginu.</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"Stríktu lóðrétt til að setja tímabundið offset
@@ -1268,6 +1286,15 @@ Textar koma frá þjónustum þriðja aðila sem hvorki tengjast, eru styrktar n
   <string name="morphe_music_lyrics_translation_provider_title">Þýðing</string>
   <string name="morphe_music_lyrics_romanization_provider_title">Rómverjun eða transliterering</string>
   <string name="morphe_music_lyrics_romanization_provider_ai_hint">Veldu hvilket tungumál skal fá furigana eða framslit yfir stundum</string>
+  <string name="morphe_music_lyrics_text_size_ai_hint">Textastíll textans: leturstærð í sp, textalitur (sjálfgefið hvítt, litur plötu, Amber, Coral, Mint, Sky, Lavender, Warm white, Black, sérsniðinn litur) og sérsniðið ttf eða otf letur sem notandi hleður upp, fyrir spjaldið og allan skjáinn sitt í hvoru lagi eða saman</string>
+  <string name="morphe_music_lyrics_panel_bg_mode_ai_hint">Bakgrunnsstíll textans: sjálfgefinn, kvik þoka (hreyfð eða kyrr), plötuumslag, einlitur, sérsniðin mynd eða hreyfð listaverk; hreyfa kvikan bakgrunn; forstillingar bakgrunnslita og sérsniðinn litur; sér bakgrunnur fyrir spjald og allan skjáinn</string>
+  <string name="morphe_music_lyrics_animation_style_ai_hint">Áherslustíll orða (Smooth, Sharp, Character, Karaoke) og skrunhreyfing (Simple, Spring, Relaxed)</string>
+  <string name="morphe_music_lyrics_save_format_ai_hint">Hvaða skrár eru vistaðar þegar texti er vistaður: aðeins upprunaskráin, TTML, LRC eða öll snið</string>
+  <string name="morphe_music_lyrics_mini_char_limit_ai_hint">Takmarkanir texta í smáspilara: hámarksfjöldi stafa í hverri textalínu, lengd flytjandanafns og vægi línubreiddar</string>
+  <string name="morphe_music_lyrics_mini_track_format_ai_hint">Sniðmát titils lags í smáspilara og lágmarks- og hámarkstími sýningar flytjanda í millisekúndum</string>
+  <string name="morphe_music_lyrics_translation_language_ai_hint">Markmálið fyrir þýðingar á texta, þar á meðal japanska ruby furigana og staðbundnar orðabækur Kuromoji, Sudachi, Unidict, Pinyin, Jieba, CLDR</string>
+  <string name="morphe_music_lyrics_romanize_language_ai_hint">Mál fyrir rómönskun texta og framburðarleiðbeiningar, þar á meðal japanskt ruby, Kuromoji, Sudachi og CLDR lestrarstíl</string>
+  <string name="morphe_music_lyrics_timing_offset_ai_hint">Almenn tímaseinkun fyrir samstilltan texta, smáspilara og næstu línu seinkun í MediaSession, tímaseinkun fyrir hvert úttakstæki sem er sjálfkrafa beitt þegar hljóðleið breytist, og tímabundin seinkun fyrir hvert lag sem stillt er með því að strjúka á textanum</string>
   <string name="morphe_music_lyrics_romanization_provider_local">Ótengd orðabók</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">Rime Orðalisti</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">ICU-umsettarinn</string>
@@ -1620,6 +1647,35 @@ Textar koma frá þjónustum þriðja aðila sem hvorki tengjast, eru styrktar n
   <string name="morphe_music_smart_downloads_only_opened">Aðeins opnað, gleymist eftir daginn í dag</string>
   <string name="morphe_music_smart_downloads_clear_opened">Hreinsa óspilað</string>
   <string name="morphe_music_smart_downloads_toast_opened_cleared">%s óspiluðum lögum eytt</string>
+  <string name="morphe_music_smart_downloads_sync_category_title">Öframótun í ský og samstilling</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_title">Samstilling Google-reiknings</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_summary">Vinna sjálfvirka öframótun og endurheimt á lögum í Snjallum niðursetningum, ásamt nöfnum þeirra, líkanum og spilunarsögu, í lýsingu á einkalista í YouTube-reikningnum þínum</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_title">Sjálfvirk öframótun</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_daily">Daglega</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_weekly">Vikulega</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_monthly">Mánaðarlega</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_manual">Aðeins handvirkt</string>
+  <string name="morphe_music_smart_downloads_sync_now_title">Taka öryggisafrit núna</string>
+  <string name="morphe_music_smart_downloads_sync_now_summary">Vista lögin úr Snjallniðurhali á aðganginn þinn</string>
+  <string name="morphe_music_smart_downloads_sync_never">Síðasta öryggisafrit: Aldrei</string>
+  <string name="morphe_music_smart_downloads_sync_last_format">Síðasta öryggisafrit: %s</string>
+  <string name="morphe_music_smart_downloads_restore_now_title">Endurheimta af Google aðgangi</string>
+  <string name="morphe_music_smart_downloads_restore_now_summary">Bæta lögum úr öryggisafritinu við lögin á þessu tæki</string>
+  <string name="morphe_music_smart_downloads_sync_backing_up">Tek öryggisafrit af Snjallniðurhali…</string>
+  <string name="morphe_music_smart_downloads_sync_restoring">Athuga öryggisafrit á aðganginum þínum…</string>
+  <string name="morphe_music_smart_downloads_sync_session_not_ready">Skráðu þig inn og opnaðu Heim eða spilaðu lag fyrst, reyndu síðan aftur</string>
+  <string name="morphe_music_smart_downloads_sync_backup_success">%s lög úr Snjallniðurhali vistuð á aðganginn þinn</string>
+  <string name="morphe_music_smart_downloads_sync_backup_failed">Öryggisafrit mistókst. Athugaðu tenginguna og reyndu aftur</string>
+  <string name="morphe_music_smart_downloads_sync_restore_failed">Endurheimt mistókst. Athugaðu tenginguna og reyndu aftur</string>
+  <string name="morphe_music_smart_downloads_sync_no_songs">Snjallniðurhal hefur engin lög til að taka öryggisafrit af</string>
+  <string name="morphe_music_smart_downloads_sync_no_backup_found">Ekkert öryggisafrit fannst á þessum aðgangi</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_title">Öryggisafrit fannst ekki</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_message">"Afritunarspilunarlisti þessa tækis fannst ekki á þessum aðgangi. Hann hefur verið breyttur eða eytt, eða annar aðgangur er skráður inn.
+
+Nota þennan aðgang fyrir afritun héðan í frá?"</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">Hæ, ég er komin aftur með uppáhaldslögin þín! Endurheimti %1$s lög (%2$s í biðröð fyrir niðurhal).</string>
+  <string name="morphe_music_smart_downloads_sync_banner_title">Hæ, ég er komin aftur með uppáhaldslögin þín!</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">Saknaði þín líka! Uppáhalds lögin þín úr Snjallniðurhali eru komin aftur hingað.</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">t.d. fela uppgraderunhnapp, sýna texta laga, sleppa spónsoraðum hluta</string>
   <string name="morphe_settings_assistant_offtopic_note">Ég finn aðeins stillingar til að sérsniða og breyta YouTube Music appinu. Prófaðu eitthvað eins og \"fela uppgraderunarknappinn\" eða \"sýna texta\"</string>

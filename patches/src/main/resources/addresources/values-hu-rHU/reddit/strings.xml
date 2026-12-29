@@ -84,6 +84,19 @@ Second \"item\" text"</string>
   <string name="morphe_feed_cards_stack_dim_amount_summary">Mennyire halványulnak el a pakliban lévő kártyák a háttérben. A 0 érték kikapcsolja</string>
   <string name="morphe_feed_cards_stack_blur_amount_title">Pakett elmosítása</string>
   <string name="morphe_feed_cards_stack_blur_amount_summary">Hány kártya legyen elmosódva a pakettben. A 0 érték kikapcsolja</string>
+  <!-- layout.postcardstyle.postCardStylePatch -->
+  <string name="morphe_post_card_style_preview">Egy bejegyzési kártya előnézete</string>
+  <string name="morphe_post_card_style_title">Bejegyzési kártya stílusa</string>
+  <string name="morphe_post_card_style_summary">Hogyan néznek ki a képes, galériás vagy videós bejegyzések a feedekben</string>
+  <string name="morphe_post_card_style_entry_reddit">Reddit alapértelmezett</string>
+  <string name="morphe_post_card_style_entry_fade">Lágy elhalványítás</string>
+  <string name="morphe_post_card_style_entry_match">Színillesztés</string>
+  <string name="morphe_post_card_style_entry_full">Teljes kép</string>
+  <string name="morphe_post_card_buttons_title">Kártyagombok</string>
+  <string name="morphe_post_card_buttons_summary">Üveg hatás a képen lebegő gombokhoz. Matt és színes elmosódás az Android 14 és újabb verziókban</string>
+  <string name="morphe_post_card_buttons_entry_frosted">Matt</string>
+  <string name="morphe_post_card_buttons_entry_clear">Törlés</string>
+  <string name="morphe_post_card_buttons_entry_color">Színes</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Kiváló minőségű avatarok</string>
   <string name="morphe_high_quality_avatars_summary">A felhasználói avatarokat teljes felbontásban jeleníti meg</string>
@@ -97,6 +110,18 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_title">Kezdőlap</string>
   <string name="morphe_change_start_page_entry_default">Kezdőlap (alapértelmezett)</string>
   <string name="morphe_change_start_page_custom_feed">Egyedi hírfolyam…</string>
+  <!-- layout.blockedcomments.showBlockedCommentsPatch -->
+  <string name="morphe_show_blocked_comments_title">Mutasd azokat a kommenteket, akiket blokkoltak</string>
+  <string name="morphe_show_blocked_comments_summary">A töröltnek tűnő kommenteket a reddit.com lekéri bejelentkezés nélkül. Még mindig nem tudsz válaszolni azoknak a felhasználóknak, akik blokkoltak</string>
+  <string name="morphe_show_blocked_comments_on_tap_title">Csak érintés után töltse be a rejtett kommenteket</string>
+  <string name="morphe_show_blocked_comments_on_tap_summary">A bejegyzések gyorsabban nyílnak meg. Minden olyan komment helyén, amely rejtett lehet, egy gomb jelenik meg</string>
+  <string name="morphe_show_blocked_comments_label">u/%s - Blokkolt</string>
+  <string name="morphe_show_blocked_comments_button">Rejtett komment megjelenítése</string>
+  <string name="morphe_show_blocked_comments_loading">Rejtett komment betöltése</string>
+  <string name="morphe_show_blocked_comments_dialog_title">Rejtett komment</string>
+  <string name="morphe_show_blocked_comments_refresh">Frissítse a bejegyzést, hogy az eredeti helyén láthassa</string>
+  <string name="morphe_show_blocked_comments_not_found">Bejelentkezés nélkül sem található. A hozzászólást törölték, vagy nem sikerült egyeztetni</string>
+  <string name="morphe_show_blocked_comments_failed">Nem sikerült betölteni a hozzászólást. Próbálja újra később</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Tartsa látható a sávot görgetés közben</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Görgetés közben is láthatóvá teszi az alsó navigációs sávot</string>
@@ -438,6 +463,11 @@ Second \"item\" text"</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Rejtett profilok keresése</string>
   <string name="morphe_search_hidden_profiles_summary">Lehetővé teszi, hogy a profilkeresés megtalálja azon profilok bejegyzéseit, amelyek elrejtik a bejegyzéseiket vagy kommentjeiket</string>
+  <!-- layout.profile.hidden.showHiddenProfileActivityPatch -->
+  <string name="morphe_show_hidden_profile_activity_title">Rejtett profilaktivitás megjelenítése</string>
+  <string name="morphe_show_hidden_profile_activity_summary">Megjeleníti a profilok bejegyzéseit és hozzászólásait, amelyek ezeket elrejtik, a Reddit keresése segítségével. Egyesek hiányozhatnak</string>
+  <string name="morphe_show_hidden_profile_notice_title">Rejtett profilre vonatkozó értesítés megjelenítése</string>
+  <string name="morphe_show_hidden_profile_notice_summary">Megtartja a Reddit értesítését a rejtett profil bejegyzései és hozzászólásai felett</string>
   <!-- layout.relatedposts.hideRelatedPostsSectionPatch -->
   <string name="morphe_hide_related_posts_section_title">\'Kapcsolódó bejegyzések\' szekció elrejtése</string>
   <string name="morphe_hide_related_posts_section_summary">Elrejti a \'Kapcsolódó bejegyzések\' szekciót a bejegyzés kommentjei alatt</string>
@@ -459,6 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Mentés</string>
   <string name="morphe_quick_button_entry_follow">Bejegyzés követése</string>
   <string name="morphe_quick_button_entry_hide">Elrejtés</string>
+  <string name="morphe_quick_buttons_action_failed">Személyes beállítások miatt ez a művelet nem futtatható. Próbálja meg a Megosztás gombbal.</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Képernyőfotó-felugró párbeszéd letiltása</string>
   <string name="morphe_disable_screenshot_popup_summary">Letiltja a képernyőfotó készítésekor megjelenő felugró párbeszédet</string>
@@ -810,10 +841,19 @@ Ez az alkalmazásban nem kapcsolható ki. Csak az alkalmazás adatainak törlés
   <string name="morphe_redgifs_hd_summary">HD RedGif-videót játszik le. A HD videók nagyobbak, és betöltésükhöz szünetelhetnek</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_screen_sidebar_title">Oldalsáv</string>
+  <string name="morphe_navigation_sidebar_screen_summary">Morphe-beállítások, egyéni hírfolyamok és rejtett sávok</string>
   <string name="morphe_screen_filters_title">Szűrők</string>
   <string name="morphe_about_summary">Módosítás verziója és hivatalos linkek</string>
   <string name="morphe_ads_and_filters_screen_title">Hirdetések és szűrők</string>
-  <string name="morphe_ads_screen_summary">Hirdetések, tartalomszűrők, megtekintett bejegyzések és kulcsszószűrők</string>
+  <string name="morphe_ads_screen_summary">Hirdetések, tartalomszűrők, megtekintett bejegyzések és érzékeny tartalom</string>
+  <string name="morphe_ads_section_mature_title">Érzékeny tartalom</string>
+  <string name="morphe_appearance_screen_title">Megjelenés</string>
+  <string name="morphe_appearance_section_fonts_title">Betűtípusok és szöveg</string>
+  <string name="morphe_appearance_section_icons_title">Ikonok és profilképek</string>
+  <string name="morphe_appearance_section_post_cards_title">Hírfolyam és bejegyzéskártyák</string>
+  <string name="morphe_appearance_post_cards_screen_summary">Kártyastílus, lekerekített kártyák, médiaméret és táblagép-rács</string>
+  <string name="morphe_appearance_section_theme_title">Téma</string>
+  <string name="morphe_appearance_theme_screen_summary">Témák, előnézet és színek</string>
   <string name="morphe_app_downgrade_dialog_message">"Ez a Reddit-telepítés a(z) &lt;b&gt;%1$s&lt;/b&gt; verzióról a(z) &lt;b&gt;%2$s&lt;/b&gt; verzióra lett visszaállítva
 &lt;br/&gt;&lt;br/&gt;
 Az újabb verzióból származó alkalmazásadatok nem működnek a régebbi verziókkal, és az alkalmazás nem működhet megfelelően.
@@ -827,24 +867,21 @@ A régebbi verzió használatához &lt;b&gt;törölnie&lt;/b&gt; kell a Redditet
   <string name="morphe_comments_section_display_title">Megjelenítés</string>
   <string name="morphe_comments_section_replying_title">Válaszadás</string>
   <string name="morphe_feed_screen_title">Feed</string>
-  <string name="morphe_feed_screen_summary">Kezdőlap füle certeza, frissítés, elrendezés, bejegyzéskártyák, polcok és keresés</string>
-  <string name="morphe_feed_section_layout_title">Elrendezés</string>
-  <string name="morphe_feed_section_post_card_title">Bejegyzéskártya</string>
+  <string name="morphe_feed_screen_summary">Főoldali lapok, frissítés, görgetés, sávok és keresés</string>
   <string name="morphe_feed_section_refresh_title">Frissítés és görgetés</string>
   <string name="morphe_feed_section_search_title">Keresés</string>
   <string name="morphe_feed_section_shelves_title">Polcok és kiemelések</string>
   <string name="morphe_feed_section_tabs_title">Kezdőlap fülei</string>
-  <string name="morphe_general_screen_summary">Téma, betűktípusok, alkalmazas ikon, képernyő és felugró ablakok</string>
-  <string name="morphe_general_title">Általános</string>
+  <string name="morphe_general_screen_summary">Téma, bejegyzéskártyák, betűtípusok, alkalmazásikon, képernyő és felugró ablakok</string>
   <string name="morphe_general_section_screen_title">Képernyő</string>
   <string name="morphe_general_section_popups_banners_title">Felugró ablakok és bannerek</string>
-  <string name="morphe_general_section_theme_fonts_title">Téma és betűktípusok</string>
   <string name="morphe_google_signin_not_available_toast">A Google-bejelentkezés nem érhető el. Jelentkezzen be e-maillel</string>
   <string name="morphe_layout_media_viewer_title">Médianézegető</string>
   <string name="morphe_media_screen_title">Média</string>
   <string name="morphe_media_screen_summary">Médiaböngésző, videók és letöltések</string>
   <string name="morphe_media_section_downloads_title">Letöltések</string>
   <string name="morphe_media_section_video_title">Videó</string>
+  <string name="morphe_media_video_screen_summary">Sebesség, minőség, kép a képben és feliratok</string>
   <string name="morphe_misc_screen_summary">Beállítások, beérkező üzenetek, csevegés, linkek, megosztás, adatvédelem és hibakeresés</string>
   <string name="morphe_misc_section_inbox_chat_title">Beérkező üzenetek és csevegés</string>
   <string name="morphe_misc_section_links_title">Linkek</string>
@@ -857,10 +894,13 @@ A régebbi verzió használatához &lt;b&gt;törölnie&lt;/b&gt; kell a Redditet
   <string name="morphe_navigation_bar_style_screen_title">Sávstílus</string>
   <string name="morphe_navigation_section_top_bar_title">Felső sáv</string>
   <string name="morphe_posts_screen_title">Bejegyzések</string>
-  <string name="morphe_posts_screen_summary">Gombok, gesztusok, vezérlők és olvasás</string>
+  <string name="morphe_posts_screen_summary">Gombok, bejegyzés részletei, gesztusok és olvasás</string>
   <string name="morphe_posts_section_buttons_title">Gombok</string>
+  <string name="morphe_posts_buttons_screen_summary">Bejegyzések gombjainak elrejtése, cseréje és áthelyezése</string>
+  <string name="morphe_posts_section_details_title">Bejegyzés részletei</string>
+  <string name="morphe_posts_details_screen_summary">Felhasználónevek, profilképek, jelvények, megtekintésszám és bejegyzésszöveg</string>
   <string name="morphe_posts_section_gestures_title">Gesztusok és vezérlők</string>
-  <string name="morphe_posts_section_reading_title">Olvasás</string>
+  <string name="morphe_posts_section_reading_title">Megnyitás és olvasás</string>
   <string name="reddit_privacy_policy">Reddit adatvédelmi szabályzata</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
   <string name="morphe_share_post_content_title">Bejegyzés tartalmának megosztása</string>

@@ -212,6 +212,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Απόκρυψη της ενότητας «Μπορεί να σας αρέσει επίσης»</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Απόκρυψη της ενότητας «Τα λήψιμά σας»</string>
   <string name="morphe_music_hide_audio_video_toggle_title">Απόκρυψη εναλλαγής ήχου / βίντεο</string>
+  <string name="morphe_music_hide_player_arrows_title">Απόκρυψη βέλων παίκτη</string>
+  <string name="morphe_music_hide_player_arrows_summary">Αποκρύπτει τα βέλη του κουμπιού κατάρρευσης, τον τίτλο του τραγουδιού και τους στίχους σε πραγματικό χρόνο. Η הפάτινγ τους συνεχίζει να λειτουργεί</string>
   <string name="morphe_music_hide_repeat_button_title">Απόκρυψη κουμπιού \"Επανάληψη\"</string>
   <string name="morphe_music_hide_shuffle_button_title">Απόκρυψη κουμπιού \"Ανακάτεμα\"</string>
   <string name="morphe_music_hide_comments_context_title">Απόκρυψη μηνύματος περιβάλλοντος</string>
@@ -758,17 +760,17 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_source_all_disabled">Όλοι οι πάροχοι είναι απενεργοποιημένοι - μόνο ενσωματωμένοι στίχοι και στίχοι στο αρχείο</string>
   <string name="morphe_music_lyrics_source_reset_title">Επαναφορά σειράς παρόχων;</string>
   <string name="morphe_music_lyrics_source_reset_message">Επαναφορά των παρόχων στην προεπιλεγμένη σειρά προτεραιότητας</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"Η λίστα λέξεων Rime απαιτεί επίσης το UniDict: στον πάροχο «Λεξικό Εκτός Γραμμής», επιλέξτε \"Χαρακτήρες Κινέζικα και Καντονέζικα (UniDict)\" και αφήστε τον να ολοκληρώσει πρώτα τη λήψη. Χωρίς αυτό, μια λίστα που διαβάζει χαρακτήρες δεν παράγει ανάγνωση.
+  <string name="morphe_music_lyrics_rime_dict_empty">"Το Rime Wordlist χρειάζεται επίσης το UniDict: στον πάροχο Offline Dictionary, επιλέξτε \"Κινεζικοί και Καντονέζικοι χαρακτήρες (UniDict)\" και αφήστε τη λήψη να ολοκληρωθεί πρώτα. Χωρίς αυτό, μια λίστα που διαβάζει χαρακτήρες δεν δίνει ανάγνωση.
 
-Επιλέξτε τις λίστες που η λίστα λέξεων Rime πρέπει να διαβάσει, και στη συνέχεια πατήστε Αποθήκευση για να τις κατεβάσετε. Μια λίστα που προσθέσατε αφαιρείται όταν την αποεπιλέξετε.
+Επιλέξτε τις λίστες που πρέπει να διαβάζει το Rime Wordlist και πατήστε Αποθήκευση για να τις κατεβάσετε. Μια λίστα που προσθέσατε αφαιρείται όταν την απο-επιλέξετε.
 
-Κάθε λίστα είναι ο δικός σας πίνακας λέξης-ανάγνωσης, ένα .dict.yaml με γραμμές όπως:
+Κάθε λίστα είναι δικός σας πίνακας λέξης-ανάγνωσης, ένα αρχείο .dict.yaml με γραμμές όπως:
 字 ham
 典 din2
-Η πρώτη στήλη είναι η λέξη, η δεύτερη η ανάγνωσή της· επιπλέον στήλες και γραμμές χωρίς tab αγνοούνται."</string>
+Οι στήλες χωρίζονται με tab: η λέξη, η ανάγνωσή της και προαιρετικά το βάρος αυτής της ανάγνωσης. Οι γραμμές που ξεκινούν με # αγνοούνται. Κατεβάζονται επίσης και οι λίστες που εισάγει η κεφαλίδα."</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">Καμία λίστα λεξιλογίου Rime δεν έχει επιλεγεί για τη γλώσσα παραπάνω. Πιέστε αυτό το όνομα για να επιλέξετε μια, ή επιλέξτε μια γλώσσα που έχει λίστα</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">Προσθήκη Λεξιλογίου Rime</string>
-  <string name="morphe_music_lyrics_rime_dict_add_hint">Ένα αρχείο .dict.yaml, ή ένα αρχείο zip που περιέχει ένα τέτοιο, με γραμμές όπως 字 ham και 典 din2. Η λίστα ανακτάται όταν το επιλέγετε και πατάτε Αποθήκευση, και η άδεια χρήσης του είναι υπό την ευθύνη σας να την ελέγξετε</string>
+  <string name="morphe_music_lyrics_rime_dict_add_hint">Ένα αρχείο .dict.yaml ή ένα zip που περιέχει ένα, με γραμμές όπως 字 ham και 典 din2. Τα tab χωρίζουν τη λέξη, την ανάγνωσή της και προαιρετικά το βάρος αυτής της ανάγνωσης. Κατεβάζονται επίσης οι λίστες που εισάγει η κεφαλίδα. Η λίστα ανακτάται όταν την επιλέξετε και πατήσετε Αποθήκευση, και η άδειά της είναι δική σας για έλεγχο</string>
   <string name="morphe_music_lyrics_rime_dict_field_code">Κωδικός γλώσσας</string>
   <string name="morphe_music_lyrics_rime_dict_field_code_hint">Δύο ή τρία γράμματα, όπως στα hak ή wuu</string>
   <string name="morphe_music_lyrics_rime_dict_field_label_hint">Εμφανίζεται κάτω από την ανάγνωση, όπως στα Hakka (Meixian)</string>
@@ -791,6 +793,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_rime_dict_ready_toast">Οι λίστες λέξεων είναι έτοιμες (%s εγγραφές)</string>
   <string name="morphe_music_lyrics_rime_dict_building">Ανάγνωση λίστας λέξεων: %s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">Η λήψη της λίστας λεξιλογίου απέτυχε - πιέστε ξανά την Αποθήκευση για επανάληψη</string>
+  <string name="morphe_music_lyrics_rime_dict_partial">Οι λίστες λέξεων είναι έτοιμες (%1$s καταχωρίσεις), απέτυχαν %2$s - πατήστε ξανά Αποθήκευση για νέα προσπάθεια</string>
   <string name="morphe_music_lyrics_clear_cache_title">Καθαρισμός αποθηκευμένων στίχων</string>
   <string name="morphe_music_lyrics_clear_cache_done">Καθαρίστηκαν %s MB</string>
   <string name="morphe_music_lyrics_cache_loading_summary">Υπολογισμός μεγέθους προσωρινής μνήμης…</string>
@@ -923,7 +926,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Εμφάνιση κουμπιού πλήρους οθόνης</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Κατά τη χειροκίνητη κύλιση των στίχων, εμφανίζει ένα κουμπί που επεκτείνει τους στίχους σε πλήρη οθόνη</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Εξώφυλλο σε οριζόντια πλήρη οθόνη</string>
-  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Εμφανίζει το εξώφυλλο του άλμπουμ δίπλα στους στίχους σε οριζόντια προβολή· απενεργοποιήστε το για να χρησιμοποιήσουν οι στίχοι όλο το πλάτος</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Εμφανίζει το εξώφυλλο του άλμπουμ δίπλα στους στίχους σε οριζόντια προβολή· απενεργοποιήστε για να χρησιμοποιούν οι στίχοι όλο το πλάτος. Το εξώφυλλο λειτουργεί και ως απλά στοιχεία ελέγχου αναπαραγωγής: σύρετε αριστερά ή δεξιά για παράλειψη κομματιών, σύρετε πάνω ή κάτω για εναλλαγή τίτλου και καλλιτέχνη, πατήστε για αναπαραγωγή ή παύση και πατήστε παρατεταμένα για εναλλαγή στυλ εξωφύλλου</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Στίχοι σε πλήρη οθόνη</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Έξοδος από πλήρη οθόνη</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Ενεργοποίηση μεταγραφής</string>
@@ -945,7 +948,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_custom_font_title">Προσαρμοσμένη γραμματοσειρά στίχων</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">Προεπιλεγμένη γραμματοσειρά συστήματος (πατήστε για να μεταгруτώσετε ένα αρχείο γραμματοσειράς .ttf ή .otf)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Ενεργή γραμματοσειρά: %s</string>
-  <string name="morphe_music_lyrics_custom_font_dialog_message">Ανεβάστε ένα αρχείο γραμματοσειράς .ttf ή .otf (όπως SF Pro Bold, Inter Bold ή Inter ExtraBold) από την αποθήκη της συσκευής σας για να το χρησιμοποιήσετε σε όλη την προβολή στίχων</string>
   <string name="morphe_music_lyrics_custom_font_choose">Μεταφόρτωση γραμματοσειράς</string>
   <string name="morphe_music_lyrics_custom_font_reset">Επαναφορά στις προεπιλογές</string>
   <string name="morphe_music_lyrics_custom_font_applied">Εφαρμόστηκε η προσαρμοσμένη γραμματοσειρά στίχων: %s</string>
@@ -1005,9 +1007,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">Ονόματα Νέφους Λέξεων</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">Ονόματα που εξαιρούνται από το τοπικό νέφος λέξεων. Πατήστε για επεξεργασία</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">Ονόματα (διαχωρισμένα με κόμμα, κενό ή νέα γραμμή)</string>
+  <string name="morphe_music_lyrics_tuning_params_title">Παράμετροι οπτικής ρύθμισης</string>
+  <string name="morphe_music_lyrics_tuning_params_summary">Λεπτομερής ρύθμιση της κίνησης, του μεγέθους και των διαστημάτων των στίχων</string>
   <string name="morphe_music_lyrics_cover_style_params_title">Παράμετροι Στυλ Εξώφυλλου</string>
-  <string name="morphe_music_lyrics_cover_style_params_summary">Όλες οι παράμετροι προεπιλογής εξώφυλλου σε ένα JSON. Πατήστε για επεξεργασία</string>
-  <string name="morphe_music_lyrics_cover_style_params_label">JSON Παραμέτρων</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">Λεπτομερής ρύθμιση της εμφάνισης κάθε στυλ εξωφύλλου</string>
   <string name="morphe_music_lyrics_share_story_loading">Δημιουργία ιστορίας…</string>
   <string name="morphe_music_lyrics_share_story_failed">Δεν ήταν δυνατή η δημιουργία της ιστορίας</string>
   <string name="morphe_music_lyrics_share_source_line">Δημιουργήθηκε από %s</string>
@@ -1048,7 +1051,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_word_sync_title">Επισήμανση συγχρονισμένων λέξεων ή συλλαβών</string>
   <string name="morphe_music_lyrics_word_sync_summary">Δώστε προτεραιότητα στους στίχους λέξη-λέξη όταν είναι διαθέσιμοι. Όταν οι στίχοι έχουν χρονισμό λέξεων, επισημαίνεται κάθε λέξη ή συλλαβή σε συγχρονισμό με τη μουσική.</string>
   <string name="morphe_music_lyrics_word_animation_mode_title">Στυλ ανάδειξης λέξεων</string>
-  <string name="morphe_music_lyrics_word_anim_style_label">Στυλ ανάδειξης</string>
   <string name="morphe_music_lyrics_word_anim_smooth">Ομαλή μετάβαση και λάμψη</string>
   <string name="morphe_music_lyrics_word_anim_smooth_desc">Απαλή σάρωση διαβαθμίσεως με διακριτική ανύψωση, κλιμάκωση και λάμψη σε λέξεις που διατηρούνται</string>
   <string name="morphe_music_lyrics_word_anim_sharp">Απότομη μετάβαση</string>
@@ -1057,16 +1059,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_word_anim_character_desc">Φωτίζει κάθε λέξη ή μονάδα ταυτόχρονα τη στιγμή που ξεκινά η χρονική της σήμανση</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">Καραόκε</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Ανάδειξη μόνο της ενεργής λέξης και επαναδιαθαμισμός των προηγούμενων λέξεων</string>
+  <string name="morphe_music_lyrics_animation_style_title">Στυλ κίνησης</string>
+  <string name="morphe_music_lyrics_animation_style_summary">Κίνηση επισήμανσης και κύλισης λέξεων</string>
+  <string name="morphe_music_lyrics_animation_word_sync_off_hint">Ενεργοποιήστε τους στίχους λέξη προς λέξη για να επιλέξετε στυλ επισήμανσης</string>
   <string name="morphe_music_lyrics_scroll_animation_title">Κινούμενο εφέ κύλισης</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">Απλό</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Spring</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Relaxed</string>
-  <string name="morphe_music_lyrics_scroll_animation_style_label">Στυλ κίνησης</string>
   <string name="morphe_music_lyrics_scroll_animation_simple_desc">Μετακινεί όλες τις γραμμές μαζί με απευθείας κύλιση, εξοικονομώντας μπαταρία σε πιο αργές συσκευές</string>
   <string name="morphe_music_lyrics_scroll_animation_spring_desc">Μετακινεί κάθε γραμμή λίγο μετά την αμέσως πάνω της, με ομαλή καμπύλη ελατηρίου</string>
   <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Κυλίεται πιο αργά με απαλό κύμα και διατηρεί τις ανενεργές γραμμές σε πλήρες μέγεθος</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Θολώστε τις ανενεργές γραμμές</string>
-  <string name="morphe_music_lyrics_blur_inactive_summary">Θολώνει ελαφρά κάθε γραμμή που δεν τραγουδιέται αυτή τη στιγμή, περισσότερο όσο απομακρύνεται (Android 12 και μεταγενέστερα). Πριν από το Android 12, οι ανενεργές γραμμές παραμένουν καθαρές</string>
+  <string name="morphe_music_lyrics_blur_inactive_summary">Θολώνει απαλά κάθε γραμμή που δεν τραγουδιέται αυτή τη στιγμή, περισσότερο όσο πιο μακριά βρίσκεται (Android 12 και νεότερο). Το εύρος και η ένταση μπορούν να αλλάξουν στις Παράμετροι οπτικής ρύθμισης. Πριν από το Android 12, οι μη ενεργές γραμμές παραμένουν καθαρές</string>
   <string name="morphe_music_lyrics_gap_dots_title">Εμφάνιση τελειών διαλείμματος οργάνων</string>
   <string name="morphe_music_lyrics_gap_dots_summary">Εμφανίζει τρεις τελείες ανάμεσα στις γραμμές κατά τη διάρκεια ενός μεγάλου διαλείμματος οργάνων, οι οποίες γεμίζουν καθώς τελειώνει το διάλειμμα</string>
   <string name="morphe_music_lyrics_focus_spotlight_title">Περισσότερο σκίασμα απομακρυνμένων γραμμών</string>
@@ -1101,8 +1105,13 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_panel_bg_photo_applied">Η προσαρμοσμένη φωτογραφία φόντου των στίχων αποθηκεύτηκε</string>
   <string name="morphe_music_lyrics_appearance_separate_title">Διαχωρισμός πίνακα και πλήρους οθόνης</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Χρήση διαφορετικών στυλ φόντου για τον πίνακα στίχων και την πλήρη οθόνη</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">Χρήση διαφορετικού μεγέθους και χρώματος κειμένου για το πάνελ στίχων και την πλήρη οθόνη</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Χρήση διαφορετικού στυλ κειμένου για το πάνελ στίχων και τους στίχους πλήρους οθόνης</string>
+  <string name="morphe_music_lyrics_surface_panel">Πάνελ</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Πλήρης οθόνη</string>
+  <string name="morphe_music_lyrics_surface_pair_summary">Πάνελ: %1$s · Πλήρης οθόνη: %2$s</string>
+  <string name="morphe_music_lyrics_panel_bg_scope_both_short">Και τα δύο</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Δυναμικό (Κινούμενο)</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Δυναμικό (Στατικό)</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Χρώμα κειμένου</string>
   <string name="morphe_music_lyrics_text_color_auto">Χρώμα άλμπου</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Κεχριμπαρένιο</string>
@@ -1153,7 +1162,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">Μορφή γραμμής στίχου</string>
   <string name="morphe_music_lyrics_mini_encapsulation_summary">Μορφή της γραμμής στίχων στο Miniplayer και στο MediaSession. Το {lrc} είναι η γραμμή και το {n} είναι το πόσες φορές τραγουδιέται συνεχόμενα. Το κείμενο ανάμεσα σε άνω και κάτω τελείες εμφανίζεται μόνο όταν η γραμμή επαναλαμβάνεται. Χρησιμοποιήστε \\: για μια άνω και κάτω τελεία</string>
   <string name="morphe_music_lyrics_mini_encapsulation_invalid">Η μορφή πρέπει να περιλαμβάνει το {lrc}</string>
-  <string name="morphe_music_lyrics_mini_track_format_menu_summary">Πρότυπο γραμμής καλλιτέχνη και χρονισμός animation</string>
+  <string name="morphe_music_lyrics_mini_track_format_menu_summary">Μορφή τίτλου κομματιού και γραμμής καλλιτέχνη στο μίνι αναπαραγωγέα και στο MediaSession, καθώς και χρονισμός κίνησης</string>
   <string name="morphe_music_lyrics_mini_artist_min_label">Ελάχιστος χρόνος οθόνης (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_max_label">Μέγιστος χρόνος οθόνης (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Μόνο για animations πολλαπλών γραμμών. Διατηρήστε κάθε frame για τουλάχιστον τον ελάχιστο χρόνο. Στο μέγιστο, προχωρήστε τη γραμμή του καλλιτέχνη ακόμα και όταν ο στίχος παραμένει ο ίδιος</string>
@@ -1186,9 +1195,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Αφαιρεί τελείες, κόμματα, άνω και κάτω τελείες και άνω τελείες (·) στο τέλος των γραμμών των στίχων. Τα ερωτηματικά, τα θαυμαστικά, τα αποσιωπητικά, τα εισαγωγικά και οι παρενθέσεις διατηρούνται</string>
   <string name="morphe_music_lyrics_han_form_title">Μετατροπή κινεζικής μορφής</string>
   <string name="morphe_music_lyrics_han_form_summary">Όταν είναι ενεργό, ακολουθεί τη γλώσσα-στόχο της μετάφρασής σας για να μετατρέψει τους στίχους μεταξύ Απλοποιημένης και Παραδοσιακής γραφής</string>
-  <string name="morphe_music_lyrics_text_size_title">Μέγεθος και χρώμα κειμένου</string>
-  <string name="morphe_music_lyrics_text_size_summary">Μέγεθος και χρώμα του κειμένου των στίχων</string>
+  <string name="morphe_music_lyrics_text_size_title">Στυλ κειμένου</string>
+  <string name="morphe_music_lyrics_text_size_summary">Γραμματοσειρά, μέγεθος και χρώμα του κειμένου των στίχων</string>
   <string name="morphe_music_lyrics_text_size_section_label">Μέγεθος κειμένου</string>
+  <string name="morphe_music_lyrics_timing_offset_title">Χρονική μετατόπιση</string>
+  <string name="morphe_music_lyrics_timing_offset_summary">Καθολική χρονική μετατόπιση, για μίνι αναπαραγωγέα και για συσκευή εξόδου</string>
+  <string name="morphe_music_lyrics_timing_offset_hint">Για να ορίσετε μετατόπιση μόνο για το τρέχον τραγούδι, σύρετε οριζόντια πάνω από τα κουμπιά στο κάτω μέρος του πάνελ στίχων</string>
+  <string name="morphe_music_lyrics_device_offset_title">Χρονική μετατόπιση συσκευής εξόδου</string>
+  <string name="morphe_music_lyrics_device_offset_summary">Τρέχουσα έξοδος: %s</string>
+  <string name="morphe_music_lyrics_device_offset_hint">Αποθηκεύεται για κάθε έξοδο ήχου και χρησιμοποιείται ξανά όταν η έξοδος συνδέεται. Χρησιμοποιήστε θετική τιμή αν οι στίχοι προηγούνται του τραγουδιού σε αυτή την έξοδο</string>
+  <string name="morphe_music_lyrics_device_offset_none">Τρέχουσα έξοδος: Άγνωστη ή ηχείο δικτύου</string>
+  <string name="morphe_music_lyrics_device_offset_speaker">Ηχείο τηλεφώνου</string>
+  <string name="morphe_music_lyrics_device_offset_wired">Ενσύρματα ακουστικά</string>
   <string name="morphe_music_lyrics_offset_ms_title">Καθολική χρονική μετατόπιση</string>
   <string name="morphe_music_lyrics_offset_ms_summary">Οι συγχρονισμένοι στίχοι ακολουθούν την αναπαραγωγή. Αν αποκλίνουν, προσαρμόστε τη μετατόπιση χρονισμού. Μετακινήστε τους συγχρονισμένους στίχους μπροστά ή πίσω. Χρησιμοποιήστε θετική τιμή αν οι στίχοι προηγούνται του τραγουδιού.</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"Σύρετε οριζόντια για να ορίσετε μια προσωρινή απόκλιση
@@ -1268,6 +1286,15 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_translation_provider_title">Μετάφραση</string>
   <string name="morphe_music_lyrics_romanization_provider_title">Ρωμαϊσμός ή μεταγραφή</string>
   <string name="morphe_music_lyrics_romanization_provider_ai_hint">Επιλέξτε ποια γλώσσα θα έχει furigana ή οδηγούς προφοράς πάνω από τους χαρακτήρες</string>
+  <string name="morphe_music_lyrics_text_size_ai_hint">Στυλ κειμένου των στίχων: μέγεθος γραμματοσειράς σε sp, χρώμα κειμένου (προεπιλογή λευκό, χρώμα άλμπουμ, Amber, Coral, Mint, Sky, Lavender, Warm white, Black, προσαρμοσμένο χρώμα) και προσαρμοσμένη μεταφορτωμένη γραμματοσειρά ttf ή otf, για το πάνελ και την πλήρη οθόνη ξεχωριστά ή και τα δύο μαζί</string>
+  <string name="morphe_music_lyrics_panel_bg_mode_ai_hint">Στυλ φόντου στίχων: προεπιλογή, δυναμικό θολό (κινούμενο ή στατικό), εξώφυλλο άλμπουμ, συμπαγές χρώμα, προσαρμοσμένη φωτογραφία ή κινούμενο έργο τέχνης· κίνηση δυναμικού φόντου· προεπιλεγμένα χρώματα φόντου και προσαρμοσμένο χρώμα· ξεχωριστό φόντο για πάνελ και πλήρη οθόνη</string>
+  <string name="morphe_music_lyrics_animation_style_ai_hint">Στυλ επισήμανσης λέξεων (Smooth, Sharp, Character, Karaoke) και κίνηση κύλισης (Simple, Spring, Relaxed)</string>
+  <string name="morphe_music_lyrics_save_format_ai_hint">Ποια αρχεία γράφει η αποθήκευση στίχων: μόνο το αρχικό αρχείο, TTML, LRC ή όλες οι μορφές</string>
+  <string name="morphe_music_lyrics_mini_char_limit_ai_hint">Όρια στίχων μίνι αναπαραγωγέα: μέγιστος αριθμός χαρακτήρων ανά γραμμή στίχων, μήκος ονόματος καλλιτέχνη και βάρος πλάτους γραμμής</string>
+  <string name="morphe_music_lyrics_mini_track_format_ai_hint">Πρότυπο τίτλου κομματιού του μίνι αναπαραγωγέα και ελάχιστοι και μέγιστοι χρόνοι εμφάνισης καλλιτέχνη σε χιλιοστά του δευτερολέπτου</string>
+  <string name="morphe_music_lyrics_translation_language_ai_hint">Γλώσσα-στόχος για μεταφράσεις στίχων, συμπεριλαμβανομένων του furigana ruby για τα ιαπωνικά και των τοπικών λεξικών Kuromoji, Sudachi, Unidict, Pinyin, Jieba, CLDR</string>
+  <string name="morphe_music_lyrics_romanize_language_ai_hint">Γλώσσα για ρωμανοποίηση και οδηγούς προφοράς των στίχων, συμπεριλαμβανομένων των ruby για τα ιαπωνικά, Kuromoji, Sudachi και του στυλ ανάγνωσης CLDR</string>
+  <string name="morphe_music_lyrics_timing_offset_ai_hint">Καθολική χρονική μετατόπιση για συγχρονισμένους στίχους, μετατόπιση επόμενης γραμμής για μίνι αναπαραγωγέα και MediaSession, η χρονική μετατόπιση ανά συσκευή εξόδου που εφαρμόζεται αυτόματα κατά την αλλαγή διαδρομής ήχου, και η προσωρινή μετατόπιση ανά τραγούδι που ορίζεται με σάρωση στους στίχους</string>
   <string name="morphe_music_lyrics_romanization_provider_local">Λεξικό Εκτός Γραμμής</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">Λεξιλόγιο Rime</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">ICU Transliterator</string>
@@ -1620,6 +1647,35 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_downloads_only_opened">Μόνο ανοίχτηκε, ξεχνιέται μετά σήμερα</string>
   <string name="morphe_music_smart_downloads_clear_opened">Εκκαθάριση μη αναπαραχθέντων</string>
   <string name="morphe_music_smart_downloads_toast_opened_cleared">Εκκαθαρίστηκαν %s μη αναπαραχθέντα τραγούδια</string>
+  <string name="morphe_music_smart_downloads_sync_category_title">Αντίγραφο ασφαλείας στο σύννεφο &amp; συγχρονισμός</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_title">Συγχρονισμός λογαριασμού Google</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_summary">Δημιουργήστε αυτόματα αντίγραφο ασφαλείας και επαναφέρετε τα τραγούδια των Έξυπνων ληψίμων, μαζί με τα ονόματά τους, τα like και το ιστορικό αναπαραγωγής, στην περιγραφή μιας ιδιωτικής λίστας αναπαραγωγής του λογαριασμού σας στο YouTube</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_title">Αυτόματο αντίγραφο ασφαλείας</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_daily">Καθημερινά</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_weekly">Εβδομαδιαία</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_monthly">Μηνιαία</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_manual">Μόνο χειροκίνητα</string>
+  <string name="morphe_music_smart_downloads_sync_now_title">Δημιουργία αντιγράφου τώρα</string>
+  <string name="morphe_music_smart_downloads_sync_now_summary">Αποθήκευση των τραγουδιών των Έξυπνων λήψεων στον λογαριασμό σας</string>
+  <string name="morphe_music_smart_downloads_sync_never">Τελευταίο αντίγραφο: Ποτέ</string>
+  <string name="morphe_music_smart_downloads_sync_last_format">Τελευταίο αντίγραφο: %s</string>
+  <string name="morphe_music_smart_downloads_restore_now_title">Επαναφορά από λογαριασμό Google</string>
+  <string name="morphe_music_smart_downloads_restore_now_summary">Προσθήκη των τραγουδιών του αντιγράφου στα τραγούδια αυτής της συσκευής</string>
+  <string name="morphe_music_smart_downloads_sync_backing_up">Δημιουργία αντιγράφου των Έξυπνων λήψεων…</string>
+  <string name="morphe_music_smart_downloads_sync_restoring">Έλεγχος του λογαριασμού σας για αντίγραφο…</string>
+  <string name="morphe_music_smart_downloads_sync_session_not_ready">Συνδεθείτε και ανοίξτε την Αρχική ή αναπαραγάγετε πρώτα ένα τραγούδι, και δοκιμάστε ξανά</string>
+  <string name="morphe_music_smart_downloads_sync_backup_success">%s τραγούδια των Έξυπνων λήψεων αποθηκεύτηκαν στον λογαριασμό σας</string>
+  <string name="morphe_music_smart_downloads_sync_backup_failed">Η δημιουργία αντιγράφου απέτυχε. Ελέγξτε τη σύνδεση και δοκιμάστε ξανά</string>
+  <string name="morphe_music_smart_downloads_sync_restore_failed">Η επαναφορά απέτυχε. Ελέγξτε τη σύνδεση και δοκιμάστε ξανά</string>
+  <string name="morphe_music_smart_downloads_sync_no_songs">Οι Έξυπνες λήψεις δεν έχουν τραγούδια για δημιουργία αντιγράφου</string>
+  <string name="morphe_music_smart_downloads_sync_no_backup_found">Δεν βρέθηκε αντίγραφο σε αυτόν τον λογαριασμό</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_title">Το αντίγραφο δεν βρέθηκε</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_message">"Η εφεδρική λίστα αναπαραγωγής αυτής της συσκευής δεν βρέθηκε σε αυτόν τον λογαριασμό. Άλλαξε ή διαγράφηκε, ή έχει συνδεθεί άλλος λογαριασμός.
+
+Να χρησιμοποιηθεί αυτός ο λογαριασμός για τη δημιουργία αντιγράφου ασφαλείας από εδώ και στο εξής;"</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">Γεια, επέστρεψα με τα Αγαπημένα σας! Επαναφέρθηκαν %1$s τραγούδια (%2$s στην ουρά λήψης).</string>
+  <string name="morphe_music_smart_downloads_sync_banner_title">Γεια, επέστρεψα με τα Αγαπημένα σας!</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">Κι εγώ σας έλειψα! Οι αγαπημένες σας Έξυπνες λήψεις είναι ξανά εδώ.</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">π.χ. κρύψτε το κουμπί αναβάθμισης, εμφάνιση στίχων, παράλειψη χορηγούμενων τμημάτων</string>
   <string name="morphe_settings_assistant_offtopic_note">Βρίσκω μόνο ρυθμίσεις για προσαρμογή και mod της εφαρμογής YouTube Music. Δοκιμάστε κάτι όπως \"απόκρυψη του κουμπιού αναβάθμισης\" ή \"εμφάνιση στίχων\"</string>

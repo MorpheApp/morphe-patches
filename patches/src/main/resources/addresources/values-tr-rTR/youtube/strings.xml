@@ -66,6 +66,9 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 ve VP9</string>
   <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 ve AV1</string>
   <string name="morphe_cast_ad_free_failed">%s cihazına yansıtılamadı</string>
+  <string name="morphe_cast_ad_free_min_quality_title">Minimum yayın kalitesi</string>
+  <string name="morphe_cast_ad_free_min_quality_summary">Mevcut olduğunda bu kaliteyi veya daha yükseğini kullanır. Daha yüksek ayarlar tamponlamaya neden olabilir</string>
+  <string name="morphe_cast_ad_free_min_quality_entry_none">Minimum yok</string>
   <string name="morphe_cast_ad_free_no_streams">Bu video reklamsız olarak yansıtılamaz. Canlı yayınlar desteklenmemektedir</string>
   <string name="morphe_cast_ad_free_notification_channel">Reklamsız yansıt</string>
   <string name="morphe_cast_ad_free_pause">Duraklat</string>
@@ -73,6 +76,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_preparing">%s için video hazırlanıyor</string>
   <string name="morphe_cast_ad_free_quality_title">Video kalitesi</string>
   <string name="morphe_cast_ad_free_quality_summary">Yansıtılan cihaza gönderilen en yüksek kalite. Bağlantı yavaş olduğunda düşük kaliteler oynatılır</string>
+  <string name="morphe_cast_ad_free_read_ahead_title">Yayın sırasında ön tamponlama</string>
+  <string name="morphe_cast_ad_free_read_ahead_summary">Yüksek gecikmeli bağlantılarda kalite düşüşlerini azaltmak için 20 saniyeye kadar önceden yükler. Arama işlemi ek veri kullanabilir</string>
   <string name="morphe_cast_ad_free_stop">Yansıtmayı durdur</string>
   <string name="morphe_disable_tv_autoconnect_title">Otomatik TV bağlantısını devre dışı bırak</string>
   <string name="morphe_disable_tv_autoconnect_summary">Uygulama, aynı hesapla video oynatan bir TV\'ye kendiliğinden bağlanmaz ve TV\'nin uzaktan kumandasını açmaz</string>
@@ -241,6 +246,8 @@ Dışa aktarma klasörü: %s"</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_title">Basılı tutup kaydırma hareketi etkin</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">Basılı tutup kaydırma hareketini kapat</string>
   <string name="morphe_hold_gesture_screen_unlock">Kilidi açmak için dokunun</string>
+  <string name="morphe_hold_gesture_slide_to_seek_summary">Kaydırmak için sürükleme açıkken kullanılmaz</string>
+  <string name="morphe_hold_gesture_slide_to_seek_toast">Kaydırmak için sürükleme açıkken basılı tutma hareketi kullanılmaz</string>
   <string name="morphe_hold_gesture_speed_max_title">En yüksek hız</string>
   <string name="morphe_hold_gesture_speed_max_summary">Sürüklemenin ulaşabileceği en yüksek hız (8\'e kadar)</string>
   <string name="morphe_hold_gesture_speed_min_title">En düşük hız</string>
@@ -848,7 +855,7 @@ Ayarlara erişmek için, Ayarlar düğmesini şuradan etkinleştirin:
   <string name="morphe_glass_player_control_buttons_title">Cam oynatıcı kontrolleri arka planı</string>
   <string name="morphe_glass_player_control_buttons_summary">Oynatıcı kontrollerinin arka planını buzlu cam olarak çizer. Nerede kullanılacağını aşağıdan seçin. Android 12 veya sonrası gereklidir</string>
   <string name="morphe_glass_player_controls_player_buttons_title">Oynatıcı düğmeleri</string>
-  <string name="morphe_glass_player_controls_player_buttons_summary">Oynatıcı düğmelerini ve video süresini cam olarak çizer</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Oynatıcı düğmelerini, video süresini ve arama çubuğu küçük resimlerinin metinlerini cam efektiyle çizer</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_title">Mini oynatıcı düğmeleri</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Minimal mini oynatıcının düğmelerini cam olarak çizer ve tüm mini oynatıcıların düğmeleri için sıvı cam kullanımına izin verir</string>
   <string name="morphe_glass_player_controls_quick_actions_title">Tam ekran hızlı eylemler</string>
@@ -883,6 +890,16 @@ Ayarlara erişmek için, Ayarlar düğmesini şuradan etkinleştirin:
   <string name="morphe_auto_captions_style_entry_4">Ses kapatıldığında göster</string>
   <string name="morphe_caption_known_audio_languages_title">Bilinen diller</string>
   <string name="morphe_caption_known_audio_languages_summary">Anladığınız diller için otomatik altyazıları gizle</string>
+  <string name="morphe_caption_channel_memory_title">Altyazıları kanala göre hatırla</string>
+  <string name="morphe_caption_channel_memory_summary">Normal videolardaki her kanal için manuel altyazı açık veya kapalı seçimlerinizi hatırlar. Kayıtlı seçimi olmayan kanallar otomatik ayarlarını kullanır.</string>
+  <string name="morphe_caption_channel_memory_reset_title">Kanal altyazı seçimlerini sıfırla</string>
+  <string name="morphe_caption_channel_memory_reset_summary">Geçerli kanal veya tüm kanallar için kayıtlı altyazı seçimlerini unut</string>
+  <string name="morphe_caption_channel_memory_reset_message">Geçerli kanal için kayıtlı altyazı seçimini unutup tekrar otomatik ayarları takip etmesini mi istersiniz, yoksa tüm kanallar için seçimleri unutmak mı istersiniz?</string>
+  <string name="morphe_caption_channel_memory_current_channel">Şu anki kanal</string>
+  <string name="morphe_caption_channel_memory_all_channels">Tüm kanallar</string>
+  <string name="morphe_caption_channel_memory_reset_current_done">Geçerli kanal için altyazı seçimi temizlendi</string>
+  <string name="morphe_caption_channel_memory_reset_empty">Kaydedilmiş kanal altyazı seçimi yok</string>
+  <string name="morphe_caption_channel_memory_reset_done">Kanal altyazı seçimleri temizlendi</string>
   <string name="morphe_caption_regular_videos">Normal videolar</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">Normal videolarla aynı</string>
   <string name="morphe_caption_link_shorts">Shorts için aynı ayarı kullan</string>
@@ -930,9 +947,9 @@ Ayarlara erişmek için, Ayarlar düğmesini şuradan etkinleştirin:
   <string name="morphe_community_captions_error">Topluluk altyazıları yüklenemedi. Mevcut altyazılar korunacaktır</string>
   <string name="morphe_community_captions_ready">Bu video için topluluk altyazıları ayarlandı</string>
   <string name="morphe_captions_about_automatic_visibility_title">Otomatik görünürlük</string>
-  <string name="morphe_captions_about_automatic_visibility_summary">"Varsayılan olarak YouTube takip edilir. Shorts için farklı bir mod seçmek için Otomatik altyazılar'ı açın ve \"Shorts için aynı ayarı kullan\" seçeneğini kapatın. Her sekmede bir mod seçin ve ardından Kaydet'e dokunun.
+  <string name="morphe_captions_about_automatic_visibility_summary">"Varsayılan ayar YouTube'u takip eder. Shorts için farklı bir mod seçmek üzere Otomatik altyazılar'ı açın ve \"Shorts için aynı ayarı kullan\" seçeneğini kapatın. Her sekmede bir mod seçin ve ardından Kaydet'e dokunun.
 
-CC düğmesi, mevcut video için görünürlüğü değiştirir. Bir sonraki video kendi otomatik ayarını kullanır."</string>
+CC düğmesi, geçerli video için görünürlüğü değiştirir. Kanal başına altyazıları hatırla seçeneği açıkken, normal video seçimleri o kanal için kaydedilir ve otomatik ayarının üzerine yazılır. Kaydedilmiş bir seçimi olmayan kanallar otomatik ayarlarını kullanır. Normal video modunu değiştirmek veya Kanal altyazı seçimlerini sıfırla özelliğini kullanmak, kaydedilmiş kanal seçimlerini temizler."</string>
   <string name="morphe_captions_about_languages_title">Dil tercihleri</string>
   <string name="morphe_captions_about_languages_summary">"Tercih edilen dilleri öncelik sırasına göre düzenleyin. Mevcut olan ilk seçenek kullanılır. Uygulama dili, mevcut uygulama dilinizi takip eder; orijinal video dili ise sabit bir dil yerine videoyu takip eder.
 
@@ -940,9 +957,11 @@ Bilinen diller, mevcut ses dilinin anladığınız bir dil olduğu onaylandığ�
 
 Favorileri düzenlemek ve son kullanılan veya ek dillerin görünüp görünmeyeceğini seçmek için Otomatik çeviri menüsünü kullanın. Ayrılmadan önce dil değişikliklerinizi kaydedin."</string>
   <string name="morphe_captions_about_bilingual_title">İki dilli altyazılar</string>
-  <string name="morphe_captions_about_bilingual_summary">"İkincil bir dil seçin. Oynatıcı menüsünde Çift Dilli altyazılar zaten açıksa, bu işlem yeniden başlatmadan sonra çeviriyi etkinleştirebilir.
+  <string name="morphe_captions_about_bilingual_summary">"İkincil bir dil seçin. Oynatıcı menüsünde Çift dilli altyazılar zaten açıksa, bu işlem yeniden başlatmadan sonra çeviriyi etkinleştirebilir.
 
-Yüklenen izler zamanlamalarını ve stillerini korur. Bir iz mevcut değilse veya yüklenmesi yavaşsa, her iki dil de Google veya Microsoft tarafından çevrilebilir. Bu işlem altyazı metnini servise gönderir.
+Yüklenen izler zamanlamalarını ve stillerini korur. Bir iz mevcut değilse veya yüklenmesi yavaşsa, her iki dil de Google veya Microsoft tarafından çevrilebilir. Bu, altyazı metnini servise gönderir.
+
+Kanala göre çift dilli altyazıları hatırla seçeneği açıkken, oynatıcı menüsündeki Çift dilli altyazılar anahtarı, diğer kanallar için varsayılanı değiştirmeden yalnızca o kanal için kaydedilir. Kayıtlı seçimi olmayan kanallar varsayılanı korur.
 
 Durum mesajları, ikinci dilin hazırlandığını veya mevcut olmadığını bildirir"</string>
   <string name="morphe_captions_about_stable_title">Sabit altyazı blokları</string>
@@ -1137,6 +1156,14 @@ Bir transkript mevcut olmalıdır. SRT ve WebVTT mevcut zaman damgalarını kull
   <string name="morphe_dual_captions_enabled_title">İki dilli altyazılar</string>
   <string name="morphe_secondary_caption_language_title">İkincil dil</string>
   <string name="morphe_secondary_caption_language_summary">Çift Dilli altyazılar açıksa, bir dil seçmek çeviriyi etkinleştirebilir. Yüklenen kanallar zamanlamalarını ve stillerini korur. Sağlayıcı çevirisi için altyazı metni Google veya Microsoft\'a gönderilir</string>
+  <string name="morphe_bilingual_caption_channel_memory_title">Çift dilli altyazıları kanala göre hatırla</string>
+  <string name="morphe_bilingual_caption_channel_memory_summary">Normal videolardaki her kanal için Çift dilli altyazılar anahtarını hatırlar. Kayıtlı seçimi olmayan kanallar ve Shorts, varsayılan anahtarı kullanır.</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_title">Kanal çift dilli seçimlerini sıfırla</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_summary">Geçerli kanal veya tüm kanallar için kaydedilen çift dilli altyazı seçimlerini unut</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_message">Geçerli kanal için kaydedilen iki dilli altyazı seçimini unutup tekrar varsayılan anahtarı takip etmesini mi istersiniz, yoksa tüm kanalların seçimlerini mi unutmak istersiniz?</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_current_done">Geçerli kanalın iki dilli seçimi temizlendi</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_empty">Kaydedilmiş kanal iki dilli seçimi yok</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_done">Kanal iki dilli seçimleri temizlendi</string>
   <string name="morphe_stable_caption_blocks_title">Sabit altyazı blokları</string>
   <string name="morphe_stable_caption_blocks_ai_hint">Kelime kelime değişimleri azaltmak için otomatik oluşturulan altyazıları bloklar halinde gruplandır</string>
   <string name="morphe_stable_caption_blocks_summary">Zamanlama ve alan uygun olduğunda otomatik altyazıları bloklar halinde göster</string>
@@ -1295,6 +1322,9 @@ Değişiklikler şunları içerir:
   <!-- layout.feedviews.glassThumbnailBadgesPatch -->
   <string name="morphe_feed_glass_badges_title">Cam küçük resim rozetleri</string>
   <string name="morphe_feed_glass_badges_summary">Akış videolarının küçük resimlerindeki süre, izlenme sayısı, beğeni sayısı ve Daha sonra izle düğmesi gibi rozetler, buzlu cam şeklinde çizilir. Android 12 veya sonrası gereklidir</string>
+  <!-- layout.feedviews.shortsDurationPatch -->
+  <string name="morphe_feed_shorts_duration_title">Shorts küçük resimlerinde süreyi göster</string>
+  <string name="morphe_feed_shorts_duration_summary">Shorts süreleri, akışlardaki küçük resimlerinde gösterilir. Eğer YouTube bunu akışa dahil etmezse, ekranda gösterilen her Short için süre ayrıca getirilir</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Sırada hiçbir şey yok</string>
   <string name="morphe_local_queue_empty_hint">Herhangi bir videoda Sıradakini Oynat\'ı kullanın</string>
@@ -1883,20 +1913,21 @@ Sınırlamalar:
   <string name="morphe_hide_timestamp_title">Video zaman damgasını gizle</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">Sıvı cam</string>
-  <string name="morphe_liquid_glass_settings_summary">Cam gezinme çubuğunu, mini oynatıcıyı, menüleri, küçük resim rozetlerini, snackbar\'ı ve oynatıcı ile mini oynatıcı düğmelerini sıvı cam olarak çizer</string>
+  <string name="morphe_liquid_glass_settings_summary">Cam gibi navigasyon çubuğunu, mini oynatıcıyı, menüleri, küçük resim rozetlerini, snackbar\'ı, üst çubuğu ve oynatıcı ile mini oynatıcı düğmelerini sıvı cam olarak çizer</string>
   <string name="morphe_liquid_glass_badges_summary">Cam küçük resim rozetlerine sıvı cam uygular</string>
   <string name="morphe_liquid_glass_badges_title">Küçük resim rozetleri</string>
   <string name="morphe_liquid_glass_menus_summary">Cam sayfalara, menülere ve açılır pencerelere sıvı cam uygular</string>
   <string name="morphe_liquid_glass_menus_title">Menüler ve açılır pencereler</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Minimal mini oynatıcıya sıvı cam uygular</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Cam navigasyon çubuğuna sıvı cam uygular</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Oynatıcı düğmelerine ve video süresine sıvı cam uygular</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Oynatıcı düğmelerine, video süresine ve arama çubuğu küçük resimlerinin metinlerine sıvı cam efekti uygular</string>
   <string name="morphe_liquid_glass_miniplayer_buttons_summary">Küçültülmüş oynatıcı düğmelerine sıvı cam uygular</string>
   <string name="morphe_liquid_glass_quick_actions_summary">Tam ekran hızlı eylemlere sıvı cam uygular</string>
   <string name="morphe_liquid_glass_skip_buttons_summary">SponsorBlock atlama düğmelerine sıvı cam uygular</string>
   <string name="morphe_liquid_glass_swipe_overlay_summary">Kaydırma kontrolleri katmanına sıvı cam uygular</string>
   <string name="morphe_liquid_glass_heatmap_summary">Arama yapılırken gösterilen ısı haritasına sıvı cam uygular</string>
   <string name="morphe_liquid_glass_snackbar_summary">Cam snackbar\'a sıvı cam uygular</string>
+  <string name="morphe_liquid_glass_top_bar_summary">Ana sayfa akışının cam üst çubuğuna sıvı cam efekti uygular. Kenarda solmak yerine kıvrımlı bir kenarla biter</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Arama tuşunu ayrı şekilde kendi cam halkası içinde gösterir</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Ayrılmış arama tuşu</string>
   <string name="morphe_liquid_glass_studio_enabled_summary">Sıvı cam efektini her yerde açık veya kapalı yapar</string>
@@ -2074,8 +2105,12 @@ Sınırlamalar:
   <string name="morphe_fullscreen_video_alignment_entry_top">Üst</string>
   <string name="morphe_fullscreen_video_alignment_entry_center">Orta</string>
   <string name="morphe_fullscreen_video_alignment_entry_bottom">Alt</string>
+  <string name="morphe_fullscreen_video_alignment_entry_automatic">Otomatik (kameradan kaçın)</string>
+  <string name="morphe_fullscreen_video_alignment_offset_title">İsteğe bağlı 16:9 kaydırma</string>
+  <string name="morphe_fullscreen_video_alignment_offset_summary">Kamera hâlâ videoyu kapatmadıkça 0\'da bırakın. 16:9 videoları yatay modda bu kadar piksel kaydırır ve diğer en boy oranındaki videoları da buna uydurur. Ters yöne kaydırmak için negatif bir sayı kullanın. Android\'in kamera oyuntusunu bildirdiği ekranlarda etkisi yoktur</string>
+  <string name="morphe_fullscreen_video_alignment_offset_hint">Kamera videoyu kapatıyorsa, Video → Resim bölümündeki \'İsteğe bağlı 16:9 kaydırma\' ayarını değiştirin</string>
   <string name="morphe_fullscreen_video_alignment_button_title">Video hizalama düğmesini göster</string>
-  <string name="morphe_fullscreen_video_alignment_button_summary">Tam ekranda Üst, Orta ve Alt arasında geçiş yapmak için dokunun</string>
+  <string name="morphe_fullscreen_video_alignment_button_summary">Tam ekranda Üst, Orta, Alt ve Otomatik arasında geçiş yapmak için dokunun</string>
   <string name="morphe_fullscreen_video_scale_title">Tam ekran video ölçeği</string>
   <string name="morphe_fullscreen_video_scale_ai_hint">Siyah çubukları kaldırmak ve tüm ekranı doldurmak için yakınlaştırın veya kırpın</string>
   <string name="morphe_fullscreen_video_scale_entry_default">Varsayılan</string>
@@ -2244,6 +2279,12 @@ Sınırlamalar:
   <string name="morphe_hide_status_bar_mode_entry_always">Her zaman</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">Oynatıcıyı ekran çentiğinin altında tut</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">Durum çubuğu gizlendiğinde, dikey video oynatıcıyı ekran çentiğinin altına taşır ve üstte boş bir çubuk bırakır. Videonun çentiğin arkasında ekranı doldurması için bu ayarı kapatın</string>
+  <!-- layout.topbar.glassTopBarPatch -->
+  <string name="morphe_top_bar_glass_title">Cam üst çubuk</string>
+  <string name="morphe_top_bar_glass_summary">Ana Sayfa\'da videolar, üst çubuğun ve durum çubuğunun arkasında kayar ve bunlar üzerinden cam gibi bulanık görünür. Android 12 veya sonrası gereklidir</string>
+  <string name="morphe_top_bar_glass_opacity_summary">Cam üst çubuğun şeffaflık düzeyini ayarlayın (0 şeffaf, 100 opak)</string>
+  <string name="morphe_top_bar_glass_fade_title">Cam üst çubuğu yavaşça yok et</string>
+  <string name="morphe_top_bar_glass_fade_summary">Cam, üst çubuğun biraz altına yerleşir ve bir kenarla bitmek yerine orada yavaşça kaybolur</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Gradyan yükleme ekranını etkinleştir</string>
   <string name="morphe_gradient_loading_screen_summary">Yükleme ekranında düz bir renk yerine degrade arka plan gösterir</string>

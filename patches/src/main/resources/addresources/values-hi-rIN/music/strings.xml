@@ -212,6 +212,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">\'आपको पसंद हो सकता है\' अनुभाग छुपाएं</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">छुपाएं \'आपके डाउनलोड\' शेल्फ</string>
   <string name="morphe_music_hide_audio_video_toggle_title">ऑडियो / वीडियो टॉगल छुपाएं</string>
+  <string name="morphe_music_hide_player_arrows_title">प्लेयर तीरों को छिपाएं</string>
+  <string name="morphe_music_hide_player_arrows_summary">कोलैप्स बटन, गाने के शीर्षक और लाइव लिरिक्स के तीरों को छिपाता है। उन पर टैप करना अभी भी काम करता है</string>
   <string name="morphe_music_hide_repeat_button_title">दोहराव बटन छुपाएं</string>
   <string name="morphe_music_hide_shuffle_button_title">शफल बटन छुपाएं</string>
   <string name="morphe_music_hide_comments_context_title">संदेश छुपाएं</string>
@@ -758,17 +760,17 @@ Discord अकाउंट से लॉग इन करना ज़रूर�
   <string name="morphe_music_lyrics_source_all_disabled">सभी प्रदाता अक्षम हैं - अंतर्निहित बोल और एम्बेडेड बोल</string>
   <string name="morphe_music_lyrics_source_reset_title">प्रदाता क्रम रीसेट करें?</string>
   <string name="morphe_music_lyrics_source_reset_message">प्रदाताओं को डिफ़ॉल्ट प्राथमिकता क्रम पर पुनर्स्थापित करें।</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist को UniDict की भी आवश्यकता है: Offline Dictionary provider में, \"Chinese and Cantonese characters (UniDict)\" को टिक करें और पहले यह डाउनलोड होना पूरा होने दें। इसके बिना, वर्ण पढ़ने वाली सूची कोई उच्चारण नहीं देती।
+  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist को UniDict की भी ज़रूरत है: Offline Dictionary provider में \"Chinese and Cantonese characters (UniDict)\" को चुनें और पहले उसकी डाउनलोडिंग पूरी होने दें। इसके बिना, जो सूची अक्षरों को पढ़ती है वह कोई उच्चारण नहीं देगी।
 
-उन सूचियों को टिक करें जिन्हें Rime Wordlist को पढ़ना चाहिए, फिर उन्हें डाउनलोड करने के लिए Save पर टैप करें। आपने जो सूची जोड़ी है वह उसे अनटिक करने पर हटा दी जाती है।
+Rime Wordlist जिन सूचियों को पढ़े उन्हें चुनें, फिर उन्हें डाउनलोड करने के लिए Save पर टैप करें। जो सूची आपने जोड़ी है, उसे अनचुनने पर हटा दिया जाता है।
 
-प्रत्येक सूची आपकी शब्द-से-उच्चारण तालिका होती है, एक .dict.yaml जिसमें लाइन्स ऐसी होती हैं:
+हर सूची आपकी अपनी शब्द-से-उच्चारण तालिका है, एक .dict.yaml फ़ाइल जिसकी लाइनें इस तरह दिखती हैं:
 字 ham
 典 din2
-पहला कॉलम शब्द है, दूसरा उसका उच्चारण; अतिरिक्त कॉलम और टैब के बिना लाइनें नजरअंदाज कर दी जाती हैं।"</string>
+कॉलम टैब से अलग होते हैं: शब्द, उसका उच्चारण, और वैकल्पिक रूप से उस उच्चारण का वेट। # से शुरू होने वाली लाइनें अनदेखी की जाती हैं। जो सूचियाँ header आयात करता है, वे भी डाउनलोड की जाती हैं।"</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">ऊपर दी गई भाषा के लिए कोई राइम शब्द सूची टिक नहीं की गई है। एक को टिक करने के लिए इस नाम पर टैप करें, या ऐसी भाषा चुनें जिसके पास सूची हो</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">राइम शब्द सूची जोड़ें</string>
-  <string name="morphe_music_lyrics_rime_dict_add_hint">एक .dict.yaml फाइल, या उसे धारण करने वाली एक zip फाइल, जिसमें 字 ham और 典 din2 जैसी लाइनें हों। सूची को उस समय प्राप्त किया जाता है जब आप उसे टिक करते हैं और Save पर टैप करते हैं, और इसके लाइसेंस की जाँच आपको स्वयं करनी होगी</string>
+  <string name="morphe_music_lyrics_rime_dict_add_hint">एक .dict.yaml फ़ाइल, या उसे रखने वाली zip फ़ाइल, जिसकी लाइनें 字 ham और 典 din2 जैसी हों। टैब शब्द, उसके उच्चारण, और वैकल्पिक रूप से उस उच्चारण के वेट को अलग करते हैं। जो सूचियाँ header आयात करता है, वे भी डाउनलोड की जाती हैं। सूची तब लाई जाती है जब आप उसे चुनते हैं और Save पर टैप करते हैं, और उसके लाइसेंस की जाँच करना आपकी ज़िम्मेदारी है</string>
   <string name="morphe_music_lyrics_rime_dict_field_code">भाषा कोड</string>
   <string name="morphe_music_lyrics_rime_dict_field_code_hint">दो या तीन अक्षर, जैसे hak या wuu</string>
   <string name="morphe_music_lyrics_rime_dict_field_label_hint">उच्चारण के नीचे दिखाया जाता है, जैसे Hakka (Meixian)</string>
@@ -791,6 +793,7 @@ Discord अकाउंट से लॉग इन करना ज़रूर�
   <string name="morphe_music_lyrics_rime_dict_ready_toast">शब्द सूचियाँ तैयार हैं (%s प्रविष्टियाँ)</string>
   <string name="morphe_music_lyrics_rime_dict_building">शब्द सूची पढ़ी जा रही है: %s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">शब्द सूची डाउनलोड विफल - पुनः प्रयास करने के लिए \'सहेजें\' पर दोबारा टैप करें</string>
+  <string name="morphe_music_lyrics_rime_dict_partial">शब्द सूचियाँ तैयार हैं (%1$s प्रविष्टियाँ), %2$s विफल रहीं - फिर से कोशिश करने के लिए Save दोबारा दबाएँ</string>
   <string name="morphe_music_lyrics_clear_cache_title">स्टोर की गई लिरिक्स हटाएं</string>
   <string name="morphe_music_lyrics_clear_cache_done">%s MB साफ़ किया गया</string>
   <string name="morphe_music_lyrics_cache_loading_summary">कैश आकार की गणना की जा रही है…</string>
@@ -918,7 +921,7 @@ Discord अकाउंट से लॉग इन करना ज़रूर�
   <string name="morphe_music_lyrics_show_fullscreen_button_title">फुलस्क्रीन बटन दिखाएं</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">हाथ से लिरिक्स को स्क्रॉल करते समय, एक बटन दिखाता है जो लिरिक्स को फुल स्क्रीन पर विस्तृत करता है</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">लैंडस्केप फुलस्क्रीन में कवर</string>
-  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">लैंडस्केप में लिरिक्स के बगल में एल्बम कवर दिखाता है; लिरिक्स को पूरी चौड़ाई का उपयोग करने देने के लिए इसे बंद करें</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">लैंडस्केप में गीत के बगल में एल्बम कवर दिखाता है; गीत को पूरी चौड़ाई देने के लिए बंद करें। कवर सरल प्लेबैक नियंत्रण का भी काम करता है: ट्रैक छोड़ने के लिए बाएँ या दाएँ स्वाइप करें, शीर्षक और कलाकार को टॉगल करने के लिए ऊपर या नीचे स्वाइप करें, चलाने या रोकने के लिए टैप करें, और कवर शैलियाँ बदलने के लिए लंबा दबाएँ</string>
   <string name="morphe_music_lyrics_fullscreen_enter">फुलस्क्रीन लिरिक्स</string>
   <string name="morphe_music_lyrics_fullscreen_exit">फुलस्क्रीन से बाहर निकलें</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">ट्रान्सलिटरेशन सक्षम करें</string>
@@ -940,7 +943,6 @@ Discord अकाउंट से लॉग इन करना ज़रूर�
   <string name="morphe_music_lyrics_custom_font_title">कस्टम लिरिक्स फ़ॉन्ट</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">डिफ़ॉल्ट सिस्टम फ़ॉन्ट (.ttf या .otf फ़ॉन्ट फ़ाइल अपलोड करने के लिए टैप करें)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">सक्रिय फ़ॉन्ट: %s</string>
-  <string name="morphe_music_lyrics_custom_font_dialog_message">गीत दृश्य में उपयोग करने के लिए अपने डिवाइस स्टोरेज से एक .ttf या .otf फ़ॉन्ट फ़ाइल (जैसे SF Pro Bold, Inter Bold, या Inter ExtraBold) अपलोड करें</string>
   <string name="morphe_music_lyrics_custom_font_choose">फ़ॉन्ट अपलोड करें</string>
   <string name="morphe_music_lyrics_custom_font_reset">डिफ़ॉल्ट पर रीसेट करें</string>
   <string name="morphe_music_lyrics_custom_font_applied">कस्टम लिरिक्स फ़ॉन्ट लागू किया गया: %s</string>
@@ -1000,9 +1002,10 @@ Discord अकाउंट से लॉग इन करना ज़रूर�
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">वर्ड क्लाउड संज्ञाएँ</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">स्थानीय शब्द क्लाउड से बाहर रखे गए नाम। संपादित करने के लिए टैप करें</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">संज्ञाएँ (अल्पविराम, स्पेस या लाइन से अलग)</string>
+  <string name="morphe_music_lyrics_tuning_params_title">दृश्य ट्यूनिंग पैरामीटर</string>
+  <string name="morphe_music_lyrics_tuning_params_summary">गीत के एनिमेशन, आकार और स्पेसिंग को बारीकी से ट्यून करें</string>
   <string name="morphe_music_lyrics_cover_style_params_title">कवर स्टाइल पैरामीटर</string>
-  <string name="morphe_music_lyrics_cover_style_params_summary">एक ही JSON में सभी कवर प्रीसेट पैरामीटर्स। एडिट करने के लिए टैप करें</string>
-  <string name="morphe_music_lyrics_cover_style_params_label">पैरामीटर JSON</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">हर कवर शैली का रूप बारीकी से ट्यून करें</string>
   <string name="morphe_music_lyrics_share_story_loading">स्टोरी बनाई जा रही है…</string>
   <string name="morphe_music_lyrics_share_story_failed">स्टोरी नहीं बनाई जा सकी</string>
   <string name="morphe_music_lyrics_share_source_line">%s से जनरेट किया गया</string>
@@ -1043,7 +1046,6 @@ Discord अकाउंट से लॉग इन करना ज़रूर�
   <string name="morphe_music_lyrics_word_sync_title">सिंक किए गए शब्दों या अक्षरों को हाइलाइट करें</string>
   <string name="morphe_music_lyrics_word_sync_summary">जब उपलब्ध हों तो शब्द-दर-शब्द गीतों को प्राथमिकता दें। जब गीतों में शब्द टाइमिंग होती है, तो संगीत के साथ समय पर प्रत्येक शब्द या अक्षर को हाइलाइट करता है</string>
   <string name="morphe_music_lyrics_word_animation_mode_title">शब्द हाईलाइट स्टाइल</string>
-  <string name="morphe_music_lyrics_word_anim_style_label">हाइलाइट स्टाइल</string>
   <string name="morphe_music_lyrics_word_anim_smooth">स्मूथ ट्रांज़िशन और ग्लो</string>
   <string name="morphe_music_lyrics_word_anim_smooth_desc">रखे गए शब्दों पर सूक्ष्म लिफ्ट, स्केल और चमक के साथ सॉफ्ट ग्रेडिएंट स्वीप</string>
   <string name="morphe_music_lyrics_word_anim_sharp">तेज़ ट्रांज़िशन</string>
@@ -1052,16 +1054,18 @@ Discord अकाउंट से लॉग इन करना ज़रूर�
   <string name="morphe_music_lyrics_word_anim_character_desc">जैसे ही इसका टाइमस्टैम्प शुरू होता है, यह प्रत्येक शब्द या यूनिट को एक साथ लाइट करता है</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">कैरओके</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">केवल सक्रिय शब्द को हाइलाइट करता है और पिछले शब्दों को फिर से धुंधला कर देता है</string>
+  <string name="morphe_music_lyrics_animation_style_title">एनिमेशन शैली</string>
+  <string name="morphe_music_lyrics_animation_style_summary">शब्द हाइलाइट और स्क्रॉल एनिमेशन</string>
+  <string name="morphe_music_lyrics_animation_word_sync_off_hint">हाइलाइट शैली चुनने के लिए शब्द-दर-शब्द गीत चालू करें</string>
   <string name="morphe_music_lyrics_scroll_animation_title">स्क्रॉल एनिमेशन</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">सरल</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">स्प्रिंग</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">आरामदायक</string>
-  <string name="morphe_music_lyrics_scroll_animation_style_label">एनिमेशन शैली</string>
   <string name="morphe_music_lyrics_scroll_animation_simple_desc">सीधे स्क्रॉल के साथ सभी पंक्तियाँ एक साथ चलती हैं, जिससे धीमे डिवाइस पर बैटरी बचती है</string>
   <string name="morphe_music_lyrics_scroll_animation_spring_desc">हर पंक्ति ऊपर वाली पंक्ति के थोड़ी देर बाद एक सहज स्प्रिंग वक्र के साथ चलती है</string>
   <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">नरम लहर के साथ धीरे स्क्रॉल होता है और निष्क्रिय पंक्तियों को पूरा आकार देता है</string>
   <string name="morphe_music_lyrics_blur_inactive_title">निष्क्रिय लाइनों को धुंधला करें</string>
-  <string name="morphe_music_lyrics_blur_inactive_summary">हर उस लाइन को हल्का धुंधला करता है जिसे वर्तमान में नहीं गाया जा रहा है, और दूरी बढ़ने पर यह और अधिक धुंधला हो जाता है (Android 12 और उसके बाद)। Android 12 से पहले, निष्क्रिय लाइनें साफ़ रहती हैं</string>
+  <string name="morphe_music_lyrics_blur_inactive_summary">जो पंक्ति अभी नहीं गाई जा रही, उसे हल्का धुंधला करता है, जितनी दूर उतना ज़्यादा (Android 12 और उसके बाद)। रेंज और तीव्रता दृश्य ट्यूनिंग पैरामीटर में बदली जा सकती है। Android 12 से पहले, निष्क्रिय पंक्तियाँ तीखी रहती हैं</string>
   <string name="morphe_music_lyrics_gap_dots_title">इंस्ट्रुमेंटल ब्रेक डॉट्स दिखाएं</string>
   <string name="morphe_music_lyrics_gap_dots_summary">लंबे इंस्ट्रुमेंटल ब्रेक के दौरान लाइनों के बीच तीन डॉट्स दिखाता है, जो ब्रेक खत्म होने के साथ भर जाते हैं</string>
   <string name="morphe_music_lyrics_focus_spotlight_title">दूर की लाइनों को और धुंधला करें</string>
@@ -1096,8 +1100,13 @@ Discord अकाउंट से लॉग इन करना ज़रूर�
   <string name="morphe_music_lyrics_panel_bg_photo_applied">कस्टम लिरिक्स बैकग्राउंड फोटो सहेज ली गई</string>
   <string name="morphe_music_lyrics_appearance_separate_title">पैनल और फुलस्क्रीन अलग करें</string>
   <string name="morphe_music_lyrics_bg_separate_summary">लिरिक्स पैनल और फुलस्क्रीन के लिए अलग-अलग बैकग्राउंड स्टाइल का उपयोग करें</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">लिरिक्स पैनल और फुलस्क्रीन के लिए अलग टेक्स्ट आकार और रंग का उपयोग करें</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">गीत पैनल और फ़ुलस्क्रीन गीत के लिए अलग टेक्स्ट स्टाइल उपयोग करें</string>
+  <string name="morphe_music_lyrics_surface_panel">पैनल</string>
   <string name="morphe_music_lyrics_surface_fullscreen">फुलस्क्रीन</string>
+  <string name="morphe_music_lyrics_surface_pair_summary">पैनल: %1$s · फ़ुलस्क्रीन: %2$s</string>
+  <string name="morphe_music_lyrics_panel_bg_scope_both_short">दोनों</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">डायनामिक (एनिमेटेड)</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_static">डायनामिक (स्थिर)</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">टेक्स्ट का रंग</string>
   <string name="morphe_music_lyrics_text_color_auto">एल्बम का रंग</string>
   <string name="morphe_music_lyrics_text_color_preset_1">एम्बर</string>
@@ -1148,7 +1157,7 @@ Discord अकाउंट से लॉग इन करना ज़रूर�
   <string name="morphe_music_lyrics_mini_encapsulation_title">लिरिक्स लाइन प्रारूप</string>
   <string name="morphe_music_lyrics_mini_encapsulation_summary">Miniplayer और MediaSession में लिरिक्स लाइन का प्रारूप। {lrc} लाइन है और {n} यह है कि इसे लगातार कितनी बार गाया गया है। कोलन के बीच का टेक्स्ट केवल तभी दिखाया जाता है जब लाइन दोहराई जाती है। कोलन के लिए \\: का उपयोग करें</string>
   <string name="morphe_music_lyrics_mini_encapsulation_invalid">प्रारूप में {lrc} होना चाहिए</string>
-  <string name="morphe_music_lyrics_mini_track_format_menu_summary">कलाकार-लाइन टेम्पलेट और एनिमेशन टाइमिंग</string>
+  <string name="morphe_music_lyrics_mini_track_format_menu_summary">मिनीप्लेयर और MediaSession में ट्रैक शीर्षक और कलाकार पंक्ति का प्रारूप, साथ ही एनिमेशन टाइमिंग</string>
   <string name="morphe_music_lyrics_mini_artist_min_label">न्यूनतम स्क्रीन समय (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_max_label">अधिकतम स्क्रीन समय (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">केवल बहु-पंक्ति एनिमेशन के लिए। प्रत्येक फ्रेम को कम से कम न्यूनतम समय तक रखें। अधिकतम पर, कलाकार की पंक्ति को तब भी आगे बढ़ाएं जब गीत वही रहे</string>
@@ -1181,9 +1190,18 @@ Discord अकाउंट से लॉग इन करना ज़रूर�
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">गीत की पंक्तियों के अंत में पूर्ण विराम, अल्पविराम, कोलन और सेमीकोलन को हटाता है। प्रश्न चिह्न, विस्मयादिबोधक चिह्न, तीन बिंदु, उद्धरण चिह्न और ब्रैकेट रखे जाते हैं</string>
   <string name="morphe_music_lyrics_han_form_title">चीनी रूप रूपांतरण</string>
   <string name="morphe_music_lyrics_han_form_summary">चालू होने पर, सरलीकृत और पारंपरिक लेखन के बीच लिरिक्स को बदलने के लिए आपकी अनुवाद लक्ष्य भाषा का पालन करता है</string>
-  <string name="morphe_music_lyrics_text_size_title">टेक्स्ट आकार और रंग</string>
-  <string name="morphe_music_lyrics_text_size_summary">लिरिक्स टेक्स्ट का आकार और रंग</string>
+  <string name="morphe_music_lyrics_text_size_title">टेक्स्ट स्टाइल</string>
+  <string name="morphe_music_lyrics_text_size_summary">गीत टेक्स्ट का फ़ॉन्ट, आकार और रंग</string>
   <string name="morphe_music_lyrics_text_size_section_label">टेक्स्ट आकार</string>
+  <string name="morphe_music_lyrics_timing_offset_title">टाइमिंग ऑफ़सेट</string>
+  <string name="morphe_music_lyrics_timing_offset_summary">सामान्य, मिनीप्लेयर और आउटपुट डिवाइस का टाइमिंग ऑफ़सेट</string>
+  <string name="morphe_music_lyrics_timing_offset_hint">केवल मौजूदा गीत के लिए ऑफ़सेट सेट करने के लिए, गीत पैनल के नीचे के बटनों पर क्षैतिज रूप से स्वाइप करें</string>
+  <string name="morphe_music_lyrics_device_offset_title">आउटपुट डिवाइस टाइमिंग ऑफ़सेट</string>
+  <string name="morphe_music_lyrics_device_offset_summary">मौजूदा आउटपुट: %s</string>
+  <string name="morphe_music_lyrics_device_offset_hint">हर ऑडियो आउटपुट के लिए सहेजा जाता है और आउटपुट कनेक्ट होने पर फिर से उपयोग होता है। अगर इस आउटपुट पर गीत गीत से आगे चल रहे हों तो धनात्मक मान उपयोग करें</string>
+  <string name="morphe_music_lyrics_device_offset_none">मौजूदा आउटपुट: अज्ञात या नेटवर्क स्पीकर</string>
+  <string name="morphe_music_lyrics_device_offset_speaker">फ़ोन स्पीकर</string>
+  <string name="morphe_music_lyrics_device_offset_wired">वायर्ड हेडफ़ोन</string>
   <string name="morphe_music_lyrics_offset_ms_title">वैश्विक समय ऑफ़सेट</string>
   <string name="morphe_music_lyrics_offset_ms_summary">सिंक किए गए गीत प्लेबैक का अनुसरण करते हैं। यदि वे विचलित होते हैं, तो टाइमिंग ऑफ़सेट समायोजित करें। सिंक किए गए गीतों को आगे या पीछे स्थानांतरित करें। यदि गीत गाने से आगे चलते हैं तो सकारात्मक मान का उपयोग करें</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"अस्थायी ऑफसेट सेट करने के लिए क्षैतिज रूप से स्वाइप करें
@@ -1263,6 +1281,15 @@ SponsorBlock सेगमेंट रिकॉर्ड करने के ल
   <string name="morphe_music_lyrics_translation_provider_title">अनुवाद</string>
   <string name="morphe_music_lyrics_romanization_provider_title">रोमाइज़ेशन या ट्रान्सलिटरेशन</string>
   <string name="morphe_music_lyrics_romanization_provider_ai_hint">चुनें कि किस भाषा के अक्षरों के ऊपर फुरिगाना या उच्चारण गाइड दिए जाएं</string>
+  <string name="morphe_music_lyrics_text_size_ai_hint">गीत का टेक्स्ट स्टाइल: sp में फ़ॉन्ट आकार, टेक्स्ट रंग (डिफ़ॉल्ट सफ़ेद, एल्बम रंग, Amber, Coral, Mint, Sky, Lavender, Warm white, Black, कस्टम रंग), और कस्टम अपलोड किया गया ttf या otf फ़ॉन्ट, पैनल और फ़ुलस्क्रीन के लिए अलग या दोनों एक साथ</string>
+  <string name="morphe_music_lyrics_panel_bg_mode_ai_hint">गीत पृष्ठभूमि शैली: डिफ़ॉल्ट, डायनामिक ब्लर (एनिमेटेड या स्थिर), एल्बम कवर, ठोस रंग, कस्टम फ़ोटो, या एनिमेटेड आर्टवर्क; डायनामिक पृष्ठभूमि को एनिमेट करें; पृष्ठभूमि रंग प्रीसेट और कस्टम रंग; पैनल और फ़ुलस्क्रीन की पृष्ठभूमि अलग</string>
+  <string name="morphe_music_lyrics_animation_style_ai_hint">शब्द हाइलाइट शैली (Smooth, Sharp, Character, Karaoke) और स्क्रॉल एनिमेशन (Simple, Spring, Relaxed)</string>
+  <string name="morphe_music_lyrics_save_format_ai_hint">गीत सहेजने पर कौन सी फ़ाइलें लिखी जाती हैं: केवल मूल स्रोत फ़ाइल, TTML, LRC, या सभी फ़ॉर्मैट</string>
+  <string name="morphe_music_lyrics_mini_char_limit_ai_hint">मिनीप्लेयर गीत सीमाएँ: प्रति गीत पंक्ति के अधिकतम अक्षर, कलाकार नाम की लंबाई, और पंक्ति चौड़ाई का वज़न</string>
+  <string name="morphe_music_lyrics_mini_track_format_ai_hint">मिनीप्लेयर ट्रैक टेम्पलेट और कलाकार प्रदर्शन के न्यूनतम व अधिकतम समय मिलीसेकंड में</string>
+  <string name="morphe_music_lyrics_translation_language_ai_hint">गीत अनुवाद की लक्ष्य भाषा, जिसमें जापानी ruby furigana और स्थानीय डिक्शनरी Kuromoji, Sudachi, Unidict, Pinyin, Jieba, CLDR शामिल हैं</string>
+  <string name="morphe_music_lyrics_romanize_language_ai_hint">गीत रोमनीकरण और उच्चारण मार्गदर्शिकाओं की भाषा, जिसमें जापानी ruby, Kuromoji, Sudachi और CLDR पठन शैली शामिल हैं</string>
+  <string name="morphe_music_lyrics_timing_offset_ai_hint">सिंक्ड गीत, मिनीप्लेयर और MediaSession के अगली पंक्ति ऑफ़सेट के लिए वैश्विक टाइमिंग ऑफ़सेट, ऑडियो रूट बदलने पर स्वचालित रूप से लागू होने वाला प्रति-आउटपुट-डिवाइस टाइमिंग ऑफ़सेट, और गीत पर स्वाइप करके सेट किया गया अस्थायी प्रति-गीत ऑफ़सेट</string>
   <string name="morphe_music_lyrics_romanization_provider_local">ऑफ़लाइन शब्दकोष</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">राइम शब्द सूची</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">ICU ट्रांसलिटरेटर</string>
@@ -1615,6 +1642,35 @@ SponsorBlock सेगमेंट रिकॉर्ड करने के ल
   <string name="morphe_music_smart_downloads_only_opened">केवल खोला गया, आज के बाद भूल जाया जाएगा</string>
   <string name="morphe_music_smart_downloads_clear_opened">बिना चलाए गए साफ़ करें</string>
   <string name="morphe_music_smart_downloads_toast_opened_cleared">%s बिना चलाए गए गाने साफ़ किए गए</string>
+  <string name="morphe_music_smart_downloads_sync_category_title">क्लाउड बैकअप &amp; सिंक</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_title">Google अकाउंट सिंक</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_summary">Smart downloads के गानों का, उनके नाम, लाइक और प्ले हिस्ट्री के साथ, आपके YouTube अकाउंट की एक प्राइवेट प्लेलिस्ट के विवरण में स्वचालित रूप से बैकअप लें और रिस्टोर करें</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_title">स्वचालित बैकअप</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_daily">दैनिक</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_weekly">साप्ताहिक</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_monthly">मासिक</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_manual">केवल मैन्युअल</string>
+  <string name="morphe_music_smart_downloads_sync_now_title">अभी बैकअप लें</string>
+  <string name="morphe_music_smart_downloads_sync_now_summary">स्मार्ट डाउनलोड के गाने अपने खाते में सहेजें</string>
+  <string name="morphe_music_smart_downloads_sync_never">अंतिम बैकअप: कभी नहीं</string>
+  <string name="morphe_music_smart_downloads_sync_last_format">अंतिम बैकअप: %s</string>
+  <string name="morphe_music_smart_downloads_restore_now_title">Google खाते से पुनर्स्थापित करें</string>
+  <string name="morphe_music_smart_downloads_restore_now_summary">बैकअप के गाने इस डिवाइस के गानों में जोड़ें</string>
+  <string name="morphe_music_smart_downloads_sync_backing_up">स्मार्ट डाउनलोड का बैकअप लिया जा रहा है…</string>
+  <string name="morphe_music_smart_downloads_sync_restoring">बैकअप के लिए आपका खाता जाँचा जा रहा है…</string>
+  <string name="morphe_music_smart_downloads_sync_session_not_ready">पहले साइन इन करें और होम खोलें या कोई गाना चलाएँ, फिर दोबारा कोशिश करें</string>
+  <string name="morphe_music_smart_downloads_sync_backup_success">स्मार्ट डाउनलोड के %s गाने आपके खाते में बैकअप हो गए</string>
+  <string name="morphe_music_smart_downloads_sync_backup_failed">बैकअप विफल रहा। कनेक्शन जाँचें और दोबारा कोशिश करें</string>
+  <string name="morphe_music_smart_downloads_sync_restore_failed">पुनर्स्थापना विफल रही। कनेक्शन जाँचें और दोबारा कोशिश करें</string>
+  <string name="morphe_music_smart_downloads_sync_no_songs">स्मार्ट डाउनलोड में बैकअप के लिए कोई गाना नहीं है</string>
+  <string name="morphe_music_smart_downloads_sync_no_backup_found">इस खाते में कोई बैकअप नहीं मिला</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_title">बैकअप नहीं मिला</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_message">"इस खाते में इस डिवाइस की बैकअप प्लेलिस्ट नहीं मिली। यह बदली या हटाई गई है, या कोई दूसरा खाता साइन इन है।
+
+क्या अब से बैकअप के लिए यह खाता उपयोग करें?"</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">आपके पसंदीदा के साथ वापस आ गया हूँ! %1$s गाने पुनर्स्थापित किए गए (%2$s डाउनलोड के लिए कतार में)।</string>
+  <string name="morphe_music_smart_downloads_sync_banner_title">आपके पसंदीदा के साथ वापस आ गया हूँ!</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">आपको भी याद किया! आपके पसंदीदा स्मार्ट डाउनलोड यहीं वापस आ गए हैं।</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">जैसे कि अपग्रेड बटन छिपाएं, लिरिक्स दिखाएं, प्रायोजित सेगमेंट छोड़ें</string>
   <string name="morphe_settings_assistant_offtopic_note">मुझे केवल YouTube Music ऐप को कस्टमाइज़ और मोड करने के लिए सेटिंग्स मिलती हैं। \"अपग्रेड बटन छिपाएं\" या \"लिरिक्स दिखाएं\" जैसा कुछ आज़माएं</string>

@@ -84,6 +84,19 @@ Second \"item\" text"</string>
   <string name="morphe_feed_cards_stack_dim_amount_summary">Колико картице у слоју бледе у позадину. 0 их искључује</string>
   <string name="morphe_feed_cards_stack_blur_amount_title">Замућење стога</string>
   <string name="morphe_feed_cards_stack_blur_amount_summary">Колико картица у стогу је замућено. 0 га искључује</string>
+  <!-- layout.postcardstyle.postCardStylePatch -->
+  <string name="morphe_post_card_style_preview">Преглед разгледнице</string>
+  <string name="morphe_post_card_style_title">Стил разгледнице</string>
+  <string name="morphe_post_card_style_summary">Како објаве са сликом, галеријом или видеозаписом изгледају у фидовима</string>
+  <string name="morphe_post_card_style_entry_reddit">Reddit подразмевано</string>
+  <string name="morphe_post_card_style_entry_fade">Меки прелаз</string>
+  <string name="morphe_post_card_style_entry_match">Усклађивање боја</string>
+  <string name="morphe_post_card_style_entry_full">Цела слика</string>
+  <string name="morphe_post_card_buttons_title">Дугмад на картици</string>
+  <string name="morphe_post_card_buttons_summary">Стакло за дугмад које левитирају изнад слике. Матно и замућење боје онога што је иза њих на Android 14 и новијим верзијама</string>
+  <string name="morphe_post_card_buttons_entry_frosted">Матно</string>
+  <string name="morphe_post_card_buttons_entry_clear">Јасно</string>
+  <string name="morphe_post_card_buttons_entry_color">Боја</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Аватари високог квалитета</string>
   <string name="morphe_high_quality_avatars_summary">Приказује аватаре корисника у пуној резолуцији</string>
@@ -97,6 +110,18 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_title">Почетна страница</string>
   <string name="morphe_change_start_page_entry_default">Почетна (подразумевано)</string>
   <string name="morphe_change_start_page_custom_feed">Прилагођени фид…</string>
+  <!-- layout.blockedcomments.showBlockedCommentsPatch -->
+  <string name="morphe_show_blocked_comments_title">Прикажи коментаре корисника који су те блокирали</string>
+  <string name="morphe_show_blocked_comments_summary">Коментари који изгледају као обрисани претраживају се на reddit.com без ваше пријаве. И даље не можете одговорити корисницима који су вас блокирали</string>
+  <string name="morphe_show_blocked_comments_on_tap_title">Учитај скривене коментаре само на додир</string>
+  <string name="morphe_show_blocked_comments_on_tap_summary">Објаве се брже отварају. Дугме се приказује на месту сваког коментара који може бити скривен коментар</string>
+  <string name="morphe_show_blocked_comments_label">u/%s - Блокирао/ла вас је</string>
+  <string name="morphe_show_blocked_comments_button">Прикажи скривен коментар</string>
+  <string name="morphe_show_blocked_comments_loading">Учитавање скривеног коментара</string>
+  <string name="morphe_show_blocked_comments_dialog_title">Скривен коментар</string>
+  <string name="morphe_show_blocked_comments_refresh">Освежите објаву да бисте га видели на месту</string>
+  <string name="morphe_show_blocked_comments_not_found">Није пронађено ни са вашем пријавом. Коментар је обрисан или није могао бити усклађен</string>
+  <string name="morphe_show_blocked_comments_failed">Није било могућности за учитавање коментара. Покушајте поново касније</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Задржи траку видљивом током скроловања</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Задржава доњу导航траку видљивом током скроловања</string>
@@ -438,6 +463,11 @@ Second \"item\" text"</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Претрага скривених профила</string>
   <string name="morphe_search_hidden_profiles_summary">Омогућава претрагу профила да пронађе објаве профила који крију своје објаве или коментаре</string>
+  <!-- layout.profile.hidden.showHiddenProfileActivityPatch -->
+  <string name="morphe_show_hidden_profile_activity_title">Прикажи скривену активност профила</string>
+  <string name="morphe_show_hidden_profile_activity_summary">Приказује објаве и коментаре профила који их скривају, користећи Reddit претрагу. Неки могу недостајати</string>
+  <string name="morphe_show_hidden_profile_notice_title">Прикажи обавештење о скривеном профилу</string>
+  <string name="morphe_show_hidden_profile_notice_summary">Задржава Reddit-ово обавештење изнад објава и коментара скривеног профила</string>
   <!-- layout.relatedposts.hideRelatedPostsSectionPatch -->
   <string name="morphe_hide_related_posts_section_title">Сакриј одељак „Сродне објаве”</string>
   <string name="morphe_hide_related_posts_section_summary">Сакрива одељак „Сродне објаве” испод коментара објаве</string>
@@ -459,6 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Сачувај</string>
   <string name="morphe_quick_button_entry_follow">Прати објаву</string>
   <string name="morphe_quick_button_entry_hide">Сакриј</string>
+  <string name="morphe_quick_buttons_action_failed">Ова акција није могла да се изврши. Пробајте дугме „Дели“.</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Онемогући искачући прозор за снимак екрана</string>
   <string name="morphe_disable_screenshot_popup_summary">Онемогућава искачући прозор који се појављује при снимању екрана</string>
@@ -810,10 +841,19 @@ Second \"item\" text"</string>
   <string name="morphe_redgifs_hd_summary">Пушта ХД Редгифс видео. ХД видеи су већи и могу да паузирају за учитавање</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_screen_sidebar_title">Бочни мени</string>
+  <string name="morphe_navigation_sidebar_screen_summary">Морф подешавања, прилагођени феедови и скривене полице</string>
   <string name="morphe_screen_filters_title">Филтери</string>
   <string name="morphe_about_summary">Верзија пача и званични линкови</string>
   <string name="morphe_ads_and_filters_screen_title">Огласи и филтери</string>
-  <string name="morphe_ads_screen_summary">Огласи, филтери садржаја, прегледане објаве и филтери кључних речи</string>
+  <string name="morphe_ads_screen_summary">Огласи, филтери садржаја, прегледани постови и садржај за одрасле</string>
+  <string name="morphe_ads_section_mature_title">Садржај за одрасле</string>
+  <string name="morphe_appearance_screen_title">Изглед</string>
+  <string name="morphe_appearance_section_fonts_title">Фонтови и текст</string>
+  <string name="morphe_appearance_section_icons_title">Иконе и аватари</string>
+  <string name="morphe_appearance_section_post_cards_title">Феед и картице постова</string>
+  <string name="morphe_appearance_post_cards_screen_summary">Стил картица, заобљене картице, величина медија и табletска мрежа</string>
+  <string name="morphe_appearance_section_theme_title">Тема</string>
+  <string name="morphe_appearance_theme_screen_summary">Теме, преглед и боје</string>
   <string name="morphe_app_downgrade_dialog_message">"Ова инсталација Reddit-а је враћена са &lt;b&gt;%1$s&lt;/b&gt; на &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Подаци апликације из новије верзије не раде са старијим верзијама и апликација можда неће радити исправно.
@@ -827,24 +867,21 @@ Second \"item\" text"</string>
   <string name="morphe_comments_section_display_title">Приказ</string>
   <string name="morphe_comments_section_replying_title">Одговарање</string>
   <string name="morphe_feed_screen_title">Фид</string>
-  <string name="morphe_feed_screen_summary">Почетне картице, освежавање, изглед, картице објава, полице и претрага</string>
-  <string name="morphe_feed_section_layout_title">Изглед</string>
-  <string name="morphe_feed_section_post_card_title">Картица објаве</string>
+  <string name="morphe_feed_screen_summary">Језичци почетне, освежавање, скроловање, полице и претрага</string>
   <string name="morphe_feed_section_refresh_title">Освежавање и скроловање</string>
   <string name="morphe_feed_section_search_title">Претрага</string>
   <string name="morphe_feed_section_shelves_title">Полице и истакнуто</string>
   <string name="morphe_feed_section_tabs_title">Картице „Почетна”</string>
-  <string name="morphe_general_screen_summary">Тема, фонтови, икона апликације, екран и искакући прозори</string>
-  <string name="morphe_general_title">Опште</string>
+  <string name="morphe_general_screen_summary">Тема, картице постова, фонтови, икона апликације, екран и искачући прозори</string>
   <string name="morphe_general_section_screen_title">Екран</string>
   <string name="morphe_general_section_popups_banners_title">Искакући прозори и банери</string>
-  <string name="morphe_general_section_theme_fonts_title">Тема и фонтови</string>
   <string name="morphe_google_signin_not_available_toast">Гугл пријава није доступна. Користите имејл за пријаву</string>
   <string name="morphe_layout_media_viewer_title">Прегледач медија</string>
   <string name="morphe_media_screen_title">Медији</string>
   <string name="morphe_media_screen_summary">Прегледач медија, видео и преузимања</string>
   <string name="morphe_media_section_downloads_title">Преузимања</string>
   <string name="morphe_media_section_video_title">Видео</string>
+  <string name="morphe_media_video_screen_summary">Брзина, квалитет, слика у слици и титлови</string>
   <string name="morphe_misc_screen_summary">Подешавања, имејлови, ћаскање, линкови, делење, приватност и дебаговање</string>
   <string name="morphe_misc_section_inbox_chat_title">Имејлови и ћаскање</string>
   <string name="morphe_misc_section_links_title">Линкови</string>
@@ -857,10 +894,13 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_style_screen_title">Стил траке</string>
   <string name="morphe_navigation_section_top_bar_title">Горња трака</string>
   <string name="morphe_posts_screen_title">Објаве</string>
-  <string name="morphe_posts_screen_summary">Дугмад, гестови, контроле и читање</string>
+  <string name="morphe_posts_screen_summary">Дугмад, детаљи поста, геste и читање</string>
   <string name="morphe_posts_section_buttons_title">Дугмад</string>
+  <string name="morphe_posts_buttons_screen_summary">Сакриј, замени и помери дугмад постова</string>
+  <string name="morphe_posts_section_details_title">Детаљи поста</string>
+  <string name="morphe_posts_details_screen_summary">Корисничка имена, аватари, ознаке, број прегледа и текст поста</string>
   <string name="morphe_posts_section_gestures_title">Гестови и контроле</string>
-  <string name="morphe_posts_section_reading_title">Читање</string>
+  <string name="morphe_posts_section_reading_title">Отварање и читање</string>
   <string name="reddit_privacy_policy">Политика приватности Редита</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
   <string name="morphe_share_post_content_title">Дели садржај објаве</string>

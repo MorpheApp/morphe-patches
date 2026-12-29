@@ -84,6 +84,19 @@ Second \"item\" text"</string>
   <string name="morphe_feed_cards_stack_dim_amount_summary">באיזו מידה כרטיסים בערימה דוהים אל הרקע. 0 מבטל זאת</string>
   <string name="morphe_feed_cards_stack_blur_amount_title">טשטוש ערימה</string>
   <string name="morphe_feed_cards_stack_blur_amount_summary">כמה כרטיסים בערימה יהיו מטושטשים. 0 מבטל את הטשטוש</string>
+  <!-- layout.postcardstyle.postCardStylePatch -->
+  <string name="morphe_post_card_style_preview">תצוגה מקדימה של כרטיס פוסט</string>
+  <string name="morphe_post_card_style_title">סגנון כרטיס פוסט</string>
+  <string name="morphe_post_card_style_summary">איך פוסטים עם תמונה, גלריה או וידאו נראים בפידים</string>
+  <string name="morphe_post_card_style_entry_reddit">ברירת המחדל של Reddit</string>
+  <string name="morphe_post_card_style_entry_fade">דהייה רכה</string>
+  <string name="morphe_post_card_style_entry_match">התאמת צבע</string>
+  <string name="morphe_post_card_style_entry_full">תמונה מלאה</string>
+  <string name="morphe_post_card_buttons_title">כפתורי כרטיס</string>
+  <string name="morphe_post_card_buttons_summary">זכוכית עבור הכפתורים הצפים מעל התמונה. אפקט זכוכית חלבית וטשטוש צבע של מה שנמצא מאחוריהם ב-Android 14 ומעלה</string>
+  <string name="morphe_post_card_buttons_entry_frosted">זכוכית חלבית</string>
+  <string name="morphe_post_card_buttons_entry_clear">שקוף</string>
+  <string name="morphe_post_card_buttons_entry_color">צבע</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">אוואטרים באיכות גבוהה</string>
   <string name="morphe_high_quality_avatars_summary">מציג אוואטרים של משתמשים ברזולוציה מלאה</string>
@@ -97,6 +110,18 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_title">דף התחלה</string>
   <string name="morphe_change_start_page_entry_default">בית (ברירת מחדל)</string>
   <string name="morphe_change_start_page_custom_feed">פיד מותאם אישית...</string>
+  <!-- layout.blockedcomments.showBlockedCommentsPatch -->
+  <string name="morphe_show_blocked_comments_title">הצג תגובות ממשתמשים שחסמו אותך</string>
+  <string name="morphe_show_blocked_comments_summary">תגובות שנראות כנמחקות נשלפות מ-reddit.com ללא התחברות. עדיין לא תוכל להשיב למשתמשים שחסמו אותך</string>
+  <string name="morphe_show_blocked_comments_on_tap_title">טען תגובות מוסתרות רק בעת לחיצה</string>
+  <string name="morphe_show_blocked_comments_on_tap_summary">פוסטים נפתחים מהר יותר. כפתור יוצג במקום כל תגובה שעשויה להיות תגובה מוסתרת</string>
+  <string name="morphe_show_blocked_comments_label">u/%s - חסם אותך</string>
+  <string name="morphe_show_blocked_comments_button">הצג תגובה מוסתרת</string>
+  <string name="morphe_show_blocked_comments_loading">טוען תגובה מוסתרת</string>
+  <string name="morphe_show_blocked_comments_dialog_title">תגובה מוסתרת</string>
+  <string name="morphe_show_blocked_comments_refresh">רענן את הפוסט כדי לראות אותה במקומה</string>
+  <string name="morphe_show_blocked_comments_not_found">לא נמצא גם ללא ההתחברות שלך. התגובה נמחקה, או שלא ניתן היה להתאימה</string>
+  <string name="morphe_show_blocked_comments_failed">לא ניתן היה לטעון את התגובה. נסה שוב מאוחר יותר</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">שמור על הסרגל גלוי בזמן גלילה</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">שומר על סרגל הניווט התחתון גלוי בזמן גלילה</string>
@@ -438,6 +463,11 @@ Second \"item\" text"</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">חיפוש פרופילים נסתרים</string>
   <string name="morphe_search_hidden_profiles_summary">גורם לחיפוש פרופילים למצוא פוסטים של פרופילים שמסתירים את הפוסטים או התגובות שלהם</string>
+  <!-- layout.profile.hidden.showHiddenProfileActivityPatch -->
+  <string name="morphe_show_hidden_profile_activity_title">הצג פעילות פרופיל נסתרת</string>
+  <string name="morphe_show_hidden_profile_activity_summary">מציג פוסטים ותגובות של פרופילים שמסתירים אותם, באמצעות חיפוש של Reddit. ייתכן שחלקם חסרים</string>
+  <string name="morphe_show_hidden_profile_notice_title">הצג הודעה על פרופיל נסתר</string>
+  <string name="morphe_show_hidden_profile_notice_summary">שומר על ההודעה של Reddit מעל הפוסטים והתגובות של פרופיל נסתר</string>
   <!-- layout.relatedposts.hideRelatedPostsSectionPatch -->
   <string name="morphe_hide_related_posts_section_title">הסתר את סעיף \'פוסטים קשורים\'</string>
   <string name="morphe_hide_related_posts_section_summary">מסתיר את סעיף \'פוסטים קשורים\' מתחת לתגובות של פוסט</string>
@@ -459,6 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">שמור</string>
   <string name="morphe_quick_button_entry_follow">מעקב אחרי פוסט</string>
   <string name="morphe_quick_button_entry_hide">הסתר</string>
+  <string name="morphe_quick_buttons_action_failed">לא ניתן היה לבצע פעולה זו. נסה את כפתור השיתוף.</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">השבת את חלון הקופץ של צילום המסך</string>
   <string name="morphe_disable_screenshot_popup_summary">מבטל את החלון הקופץ שמופיע בעת צילום מסך</string>
@@ -810,10 +841,19 @@ Second \"item\" text"</string>
   <string name="morphe_redgifs_hd_summary">מנגן בסרטוני Redgifs באיכות HD. סרטוני HD גדולים יותר ועשויים להיעצר לטעינה</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_screen_sidebar_title">סרגל צד</string>
+  <string name="morphe_navigation_sidebar_screen_summary">הגדרות Morphe, הזנות מותאמות אישית ומדפים מוסתרים</string>
   <string name="morphe_screen_filters_title">מסננים</string>
   <string name="morphe_about_summary">גרסת תיקון וקישורים רשמיים</string>
   <string name="morphe_ads_and_filters_screen_title">מודעות ומסננים</string>
-  <string name="morphe_ads_screen_summary">מודעות, מסנני תוכן, פוסטים שנצפו ומסנני מילות מפתח</string>
+  <string name="morphe_ads_screen_summary">מודעות, מסנני תוכן, פוסטים שנצפו ותוכן למבוגרים</string>
+  <string name="morphe_ads_section_mature_title">תוכן למבוגרים</string>
+  <string name="morphe_appearance_screen_title">מראה</string>
+  <string name="morphe_appearance_section_fonts_title">גופנים וטקסט</string>
+  <string name="morphe_appearance_section_icons_title">סמלים ואווטארים</string>
+  <string name="morphe_appearance_section_post_cards_title">פיד וכרטיסי פוסטים</string>
+  <string name="morphe_appearance_post_cards_screen_summary">סגנון כרטיסים, כרטיסים מעוגלים, גודל מדיה וטבלת רשת לטאבלט</string>
+  <string name="morphe_appearance_section_theme_title">ערכת נושא</string>
+  <string name="morphe_appearance_theme_screen_summary">ערכות נושא, תצוגה מקדימה וצבעים</string>
   <string name="morphe_app_downgrade_dialog_message">"התקנה זו של Reddit הורדה מגרסה &lt;b&gt;%1$s&lt;/b&gt; לגרסה &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 נתוני אפליקציה מגרסה חדשה יותר אינם עובדים עם גרסאות ישנות יותר, והאפליקציה עשויה שלא לעבוד כראוי.
@@ -827,24 +867,21 @@ Second \"item\" text"</string>
   <string name="morphe_comments_section_display_title">תצוגה</string>
   <string name="morphe_comments_section_replying_title">מענה</string>
   <string name="morphe_feed_screen_title">פיד</string>
-  <string name="morphe_feed_screen_summary">לשוניות בית, רענון, פריסה, כרטיסי פוסט, מדפים וחיפוש</string>
-  <string name="morphe_feed_section_layout_title">פריסה</string>
-  <string name="morphe_feed_section_post_card_title">כרטיס פוסט</string>
+  <string name="morphe_feed_screen_summary">לשוניות בית, רענון, גלילה, מדפים וחיפוש</string>
   <string name="morphe_feed_section_refresh_title">רענון וגלילה</string>
   <string name="morphe_feed_section_search_title">חיפוש</string>
   <string name="morphe_feed_section_shelves_title">מדפים ודגשים</string>
   <string name="morphe_feed_section_tabs_title">כרטיסיות דף הבית</string>
-  <string name="morphe_general_screen_summary">ערכת נושא, גופנים, אייקון אפליקציה, מסך וחלונות קופצים</string>
-  <string name="morphe_general_title">כללי</string>
+  <string name="morphe_general_screen_summary">ערכת נושא, כרטיסי פוסטים, גופנים, סמל אפליקציה, מסך וחלונות קופצים</string>
   <string name="morphe_general_section_screen_title">מסך</string>
   <string name="morphe_general_section_popups_banners_title">חלונות קופצים ובאנרים</string>
-  <string name="morphe_general_section_theme_fonts_title">ערכת נושא וגופנים</string>
   <string name="morphe_google_signin_not_available_toast">התחברות עם Google אינה זמינה. התחבר באמצעות דוא\"ל</string>
   <string name="morphe_layout_media_viewer_title">צופה מדיה</string>
   <string name="morphe_media_screen_title">מדיה</string>
   <string name="morphe_media_screen_summary">צפייה במדיה, וידאו והורדות</string>
   <string name="morphe_media_section_downloads_title">הורדות</string>
   <string name="morphe_media_section_video_title">סרטון</string>
+  <string name="morphe_media_video_screen_summary">מהירות, איכות, תמונה בתוך תמונה וכתוביות</string>
   <string name="morphe_misc_screen_summary">הגדרות, תיבת דואר נכנס, צ\'אט, קישורים, שיתוף, פרטיות וניפוי שגיאות</string>
   <string name="morphe_misc_section_inbox_chat_title">תיבת דואר וצ\'אט</string>
   <string name="morphe_misc_section_links_title">קישורים</string>
@@ -857,10 +894,13 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_style_screen_title">סגנון סרגל</string>
   <string name="morphe_navigation_section_top_bar_title">סרגל עליון</string>
   <string name="morphe_posts_screen_title">פוסטים</string>
-  <string name="morphe_posts_screen_summary">כפתורים, מחוות, בקרים וקריאה</string>
+  <string name="morphe_posts_screen_summary">כפתורים, פרטי פוסט, מחוות וקריאה</string>
   <string name="morphe_posts_section_buttons_title">כפתורים</string>
+  <string name="morphe_posts_buttons_screen_summary">הסתרה, החלפה והזזה של כפתורי הפוסטים</string>
+  <string name="morphe_posts_section_details_title">פרטי פוסט</string>
+  <string name="morphe_posts_details_screen_summary">שמות משתמש, אווטארים, תגיות, ספירת צפיות וטקסט הפוסט</string>
   <string name="morphe_posts_section_gestures_title">מחוות ובקרים</string>
-  <string name="morphe_posts_section_reading_title">קריאה</string>
+  <string name="morphe_posts_section_reading_title">פתיחה וקריאה</string>
   <string name="reddit_privacy_policy">מדיניות הפרטיות של Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
   <string name="morphe_share_post_content_title">שתף את תוכן הפוסט</string>

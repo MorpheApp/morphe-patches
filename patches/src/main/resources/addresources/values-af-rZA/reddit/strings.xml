@@ -84,6 +84,19 @@ Second \"item\" text"</string>
   <string name="morphe_feed_cards_stack_dim_amount_summary">Hoeveel kaarte in die stapel in die agtergrond vervaag. 0 skakel dit af</string>
   <string name="morphe_feed_cards_stack_blur_amount_title">Stapel vervaag</string>
   <string name="morphe_feed_cards_stack_blur_amount_summary">Hoeveel kaarte in die stapel vervaag is. 0 skakel dit af</string>
+  <!-- layout.postcardstyle.postCardStylePatch -->
+  <string name="morphe_post_card_style_preview">Voorskou van \'n poskaart</string>
+  <string name="morphe_post_card_style_title">Poskaartstyl</string>
+  <string name="morphe_post_card_style_summary">Hoe plasings met \'n foto, gallery of video in feeds lyk</string>
+  <string name="morphe_post_card_style_entry_reddit">Reddit-standaard</string>
+  <string name="morphe_post_card_style_entry_fade">Sagte vervaag</string>
+  <string name="morphe_post_card_style_entry_match">Kleurpas</string>
+  <string name="morphe_post_card_style_entry_full">Volle prent</string>
+  <string name="morphe_post_card_buttons_title">Kaartknoppies</string>
+  <string name="morphe_post_card_buttons_summary">Glas vir die knoppies wat oor die prent sweef. Gematteerd en Kleurvervaag wat agter hulle is op Android 14 en nuwer</string>
+  <string name="morphe_post_card_buttons_entry_frosted">Gematteerd</string>
+  <string name="morphe_post_card_buttons_entry_clear">Wis</string>
+  <string name="morphe_post_card_buttons_entry_color">Kleur</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Hoëgehalte-avatars</string>
   <string name="morphe_high_quality_avatars_summary">Wys gebruiker-avatars in volle resolusie</string>
@@ -97,6 +110,18 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_title">Beginbladsy</string>
   <string name="morphe_change_start_page_entry_default">Tuisblad (standaard)</string>
   <string name="morphe_change_start_page_custom_feed">Pasgemaakte voer…</string>
+  <!-- layout.blockedcomments.showBlockedCommentsPatch -->
+  <string name="morphe_show_blocked_comments_title">Wys kommentaar van gebruikers wat jou geblokkeer het</string>
+  <string name="morphe_show_blocked_comments_summary">Kommentaar wat geverwyder lyk, word op reddit.com opgekyk sonder jou aanmelding. Jy kan steeds nie antwoord aan gebruikers wat jou geblokkeer het nie</string>
+  <string name="morphe_show_blocked_comments_on_tap_title">Laai verborge kommentaar slegs wanneer getik word</string>
+  <string name="morphe_show_blocked_comments_on_tap_summary">Plase open vinniger. \'n Knoppie word vertoon in die plek van elke kommentaar wat \'n verborge kommentaar kan wees</string>
+  <string name="morphe_show_blocked_comments_label">u/%s - Het jou geblokkeer</string>
+  <string name="morphe_show_blocked_comments_button">Wys verborge kommentaar</string>
+  <string name="morphe_show_blocked_comments_loading">Laai verborge kommentaar</string>
+  <string name="morphe_show_blocked_comments_dialog_title">Verborge kommentaar</string>
+  <string name="morphe_show_blocked_comments_refresh">Verfris die plasing om dit op sy plek te sien</string>
+  <string name="morphe_show_blocked_comments_not_found">Nie gevind sonder jou aanmelding ook nie. Die kommentaar is verwyder, of kon nie ooreengestem word nie</string>
+  <string name="morphe_show_blocked_comments_failed">Kon nie die kommentaar laai nie. Probeer later weer</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Hou balk sigbaar terwyl jy rollees</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Hou die onderste navigasiebalk sigbaar terwyl jy rollees</string>
@@ -438,6 +463,11 @@ Second \"item\" text"</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Soek versteekte profiele</string>
   <string name="morphe_search_hidden_profiles_summary">Maak dit moontlik dat die profielsoektog die plasinge van profiele vind wat hul plasinge of kommentare verberg</string>
+  <!-- layout.profile.hidden.showHiddenProfileActivityPatch -->
+  <string name="morphe_show_hidden_profile_activity_title">Wys versteekte profielaktiwiteit</string>
+  <string name="morphe_show_hidden_profile_activity_summary">Wys die plasings en kommentaar van profiele wat dit versteek, deur Reddit-soektog te gebruik. Sommige mag dalk ontbreek</string>
+  <string name="morphe_show_hidden_profile_notice_title">Wys kennisgewing van versteekte profiel</string>
+  <string name="morphe_show_hidden_profile_notice_summary">Hou Reddit se kennisgewing bokant die plasings en kommentaar van \'n versteekte profiel</string>
   <!-- layout.relatedposts.hideRelatedPostsSectionPatch -->
   <string name="morphe_hide_related_posts_section_title">Verberg \'Verwante Plasinge\'-afdeling</string>
   <string name="morphe_hide_related_posts_section_summary">Verberg die \'Verwante Plasinge\'-afdeling onder die kommentare van \'n plasing</string>
@@ -459,6 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Stoor</string>
   <string name="morphe_quick_button_entry_follow">Volg plasing</string>
   <string name="morphe_quick_button_entry_hide">Steek weg</string>
+  <string name="morphe_quick_buttons_action_failed">Kon nie hierdie aksie uitvoer nie. Probeer die Deel-knoppie.</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Skakel kiekie-opspringkassie af</string>
   <string name="morphe_disable_screenshot_popup_summary">Deaktiveer die opspringkassie wat verskyn wanneer \'n skermkiekie geneem word</string>
@@ -810,10 +841,19 @@ Dit kan nie in die toepassing afgeskakel word nie. Slegs die skoonmaak van toepa
   <string name="morphe_redgifs_hd_summary">Speel die HD Redgifs-video af. HD-video\'s is groter en kan pouseer om te laai</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_screen_sidebar_title">Sidebalk</string>
+  <string name="morphe_navigation_sidebar_screen_summary">Morphe-instellings, pasgemaakte strome en versteekte rakke</string>
   <string name="morphe_screen_filters_title">Filters</string>
   <string name="morphe_about_summary">Verandering weergawe en amptelike skakels</string>
   <string name="morphe_ads_and_filters_screen_title">Advertensies en filters</string>
-  <string name="morphe_ads_screen_summary">Advertensies, inhoudfilters, bekyke plasings en sleutelwoordfilters</string>
+  <string name="morphe_ads_screen_summary">Advertensies, inhoudfilters, besigte plasings en volwassene-inhoud</string>
+  <string name="morphe_ads_section_mature_title">Volwassene-inhoud</string>
+  <string name="morphe_appearance_screen_title">Voorkoms</string>
+  <string name="morphe_appearance_section_fonts_title">Lettertipes en teks</string>
+  <string name="morphe_appearance_section_icons_title">Ikone en avatars</string>
+  <string name="morphe_appearance_section_post_cards_title">Stroom- en plasingkaarte</string>
+  <string name="morphe_appearance_post_cards_screen_summary">Kaartstyl, afgeronde kaarte, mediagrootte en tablet-rooster</string>
+  <string name="morphe_appearance_section_theme_title">Tema</string>
+  <string name="morphe_appearance_theme_screen_summary">Temas, voorskou en kleure</string>
   <string name="morphe_app_downgrade_dialog_message">"Hierdie Reddit-installasie is afgradeer vanaf &lt;b&gt;%1$s&lt;/b&gt; na &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Toepassingsdata vanaf 'n nuwer weergawe werk nie met ouer weergawes nie en die toepassing mag nie korrek werk nie.
@@ -827,24 +867,21 @@ Om 'n ouer weergawe te gebruik, moet jy Reddit &lt;b&gt;deïnstalleer&lt;/b&gt; 
   <string name="morphe_comments_section_display_title">Vertoon</string>
   <string name="morphe_comments_section_replying_title">Antwoord</string>
   <string name="morphe_feed_screen_title">Feed</string>
-  <string name="morphe_feed_screen_summary">Tuistabblaaie, verfris, uitleg, plasingkaarte, rakke en soek</string>
-  <string name="morphe_feed_section_layout_title">Uitleg</string>
-  <string name="morphe_feed_section_post_card_title">Plasingkaart</string>
+  <string name="morphe_feed_screen_summary">Tuis-oortjies, verfris, rol, rakke en soek</string>
   <string name="morphe_feed_section_refresh_title">Verfris en blaai</string>
   <string name="morphe_feed_section_search_title">Soek</string>
   <string name="morphe_feed_section_shelves_title">Rakke en hoogtepunte</string>
   <string name="morphe_feed_section_tabs_title">Tuis-oortjies</string>
-  <string name="morphe_general_screen_summary">Tema, lettertipes, toepassing-ikoon, skerm en pop-ups</string>
-  <string name="morphe_general_title">Algemeen</string>
+  <string name="morphe_general_screen_summary">Tema, plasingkaarte, lettertipes, programikoon, skerm en opspringvensters</string>
   <string name="morphe_general_section_screen_title">Skerm</string>
   <string name="morphe_general_section_popups_banners_title">Pop-ups en baniere</string>
-  <string name="morphe_general_section_theme_fonts_title">Tema en lettertipes</string>
   <string name="morphe_google_signin_not_available_toast">Google-aanmelding is nie beskikbaar nie. Gebruik e-pos om aan te meld</string>
   <string name="morphe_layout_media_viewer_title">Media-bekykers</string>
   <string name="morphe_media_screen_title">Media</string>
   <string name="morphe_media_screen_summary">Media-kyker, video en aflaai-items</string>
   <string name="morphe_media_section_downloads_title">Aflaai-items</string>
   <string name="morphe_media_section_video_title">Video</string>
+  <string name="morphe_media_video_screen_summary">Spoed, gehalte, prent-in-prent en onderskrifte</string>
   <string name="morphe_misc_screen_summary">Instellings, inkassie, kletsinstansies, skakels, deel, privaatheid en fouteopsporing</string>
   <string name="morphe_misc_section_inbox_chat_title">Inkassie en klets</string>
   <string name="morphe_misc_section_links_title">Skakels</string>
@@ -857,10 +894,13 @@ Om 'n ouer weergawe te gebruik, moet jy Reddit &lt;b&gt;deïnstalleer&lt;/b&gt; 
   <string name="morphe_navigation_bar_style_screen_title">Balkstyl</string>
   <string name="morphe_navigation_section_top_bar_title">Bo-balk</string>
   <string name="morphe_posts_screen_title">Plasinge</string>
-  <string name="morphe_posts_screen_summary">Knoppies, gebare, kontroles en lees</string>
+  <string name="morphe_posts_screen_summary">Knoppies, plasingbesonderhede, gebare en lees</string>
   <string name="morphe_posts_section_buttons_title">Knoppies</string>
+  <string name="morphe_posts_buttons_screen_summary">Versteek, vervang en skuif die knoppies van plasings</string>
+  <string name="morphe_posts_section_details_title">Plasingbesonderhede</string>
+  <string name="morphe_posts_details_screen_summary">Gebruikersname, avatars, merkers, kyktelling en plasingteks</string>
   <string name="morphe_posts_section_gestures_title">Gebare en kontroles</string>
-  <string name="morphe_posts_section_reading_title">Lees</string>
+  <string name="morphe_posts_section_reading_title">Oopmaak en lees</string>
   <string name="reddit_privacy_policy">Reddit privaatheidsbeleid</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
   <string name="morphe_share_post_content_title">Deel plasinhoud</string>

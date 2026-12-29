@@ -66,6 +66,9 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 和 VP9</string>
   <string name="morphe_cast_ad_free_codecs_entry_av1">H.264、VP9 和 AV1</string>
   <string name="morphe_cast_ad_free_failed">无法投屏到 %s</string>
+  <string name="morphe_cast_ad_free_min_quality_title">最低投屏质量</string>
+  <string name="morphe_cast_ad_free_min_quality_summary">可用时使用此质量或更高质量。较高设置可能会导致缓冲</string>
+  <string name="morphe_cast_ad_free_min_quality_entry_none">无最低限制</string>
   <string name="morphe_cast_ad_free_no_streams">此视频无法进行无广告投屏。不支持直播流</string>
   <string name="morphe_cast_ad_free_notification_channel">无广告投屏</string>
   <string name="morphe_cast_ad_free_pause">暂停</string>
@@ -73,6 +76,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_preparing">正在为 %s 准备视频</string>
   <string name="morphe_cast_ad_free_quality_title">视频质量</string>
   <string name="morphe_cast_ad_free_quality_summary">向投屏设备发送的最高画质。在网络缓慢时将播放较低画质</string>
+  <string name="morphe_cast_ad_free_read_ahead_title">投屏时预缓冲</string>
+  <string name="morphe_cast_ad_free_read_ahead_summary">提前加载最多 20 秒，以减少高延迟连接时的质量下降。快进/快退可能会使用额外数据</string>
   <string name="morphe_cast_ad_free_stop">停止投屏</string>
   <string name="morphe_disable_tv_autoconnect_title">禁用电视自动连接</string>
   <string name="morphe_disable_tv_autoconnect_summary">应用不会自动连接到使用同一账号播放视频的电视，且不会打开电视遥控器</string>
@@ -241,6 +246,8 @@ Second \"item\" text"</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_title">按压以滑动已启用</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">关闭按压以滑动</string>
   <string name="morphe_hold_gesture_screen_unlock">点一下以解锁</string>
+  <string name="morphe_hold_gesture_slide_to_seek_summary">在开启“滑动定位”时不可用</string>
+  <string name="morphe_hold_gesture_slide_to_seek_toast">在开启“滑动定位”时，长按手势不可用</string>
   <string name="morphe_hold_gesture_speed_max_title">最高速度</string>
   <string name="morphe_hold_gesture_speed_max_summary">拖动可达的最高速度（最高 8 倍）</string>
   <string name="morphe_hold_gesture_speed_min_title">最低速度</string>
@@ -848,7 +855,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_player_control_buttons_title">玻璃质感播放器控件背景</string>
   <string name="morphe_glass_player_control_buttons_summary">将播放控件的背景绘制为磨砂玻璃。在下方选择使用位置。需要 Android 12 或更高版本</string>
   <string name="morphe_glass_player_controls_player_buttons_title">播放器按钮</string>
-  <string name="morphe_glass_player_controls_player_buttons_summary">将播放器按钮和视频时间绘制为玻璃效果</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">将播放按钮、视频时间以及进度条缩略图的文本绘制为玻璃效果</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_title">小型播放器按钮</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_summary">将极简小型播放器的按钮绘制为玻璃效果，并允许所有小型播放器的按钮使用流体玻璃效果</string>
   <string name="morphe_glass_player_controls_quick_actions_title">全屏快捷操作</string>
@@ -883,6 +890,16 @@ Second \"item\" text"</string>
   <string name="morphe_auto_captions_style_entry_4">显示静音时的字幕</string>
   <string name="morphe_caption_known_audio_languages_title">已知语言</string>
   <string name="morphe_caption_known_audio_languages_summary">隐藏您所了解语言的自动字幕</string>
+  <string name="morphe_caption_channel_memory_title">按频道记住字幕设置</string>
+  <string name="morphe_caption_channel_memory_summary">记住您在常规视频中为每个频道选择的字幕开启或关闭状态。未保存选择的频道将使用其自动设置。</string>
+  <string name="morphe_caption_channel_memory_reset_title">重置频道字幕选择</string>
+  <string name="morphe_caption_channel_memory_reset_summary">忘记当前频道或所有频道的已保存字幕选择</string>
+  <string name="morphe_caption_channel_memory_reset_message">忘记当前频道保存的字幕选择，使其再次遵循自动设置，还是忘记所有频道的选择？</string>
+  <string name="morphe_caption_channel_memory_current_channel">当前频道</string>
+  <string name="morphe_caption_channel_memory_all_channels">所有频道</string>
+  <string name="morphe_caption_channel_memory_reset_current_done">当前频道的字幕选择已清除</string>
+  <string name="morphe_caption_channel_memory_reset_empty">未保存频道字幕选择</string>
+  <string name="morphe_caption_channel_memory_reset_done">频道字幕选择已清除</string>
   <string name="morphe_caption_regular_videos">常规视频</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">与常规视频相同</string>
   <string name="morphe_caption_link_shorts">对 Shorts 使用相同设置</string>
@@ -930,9 +947,9 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_error">无法加载社区字幕。将保留当前字幕</string>
   <string name="morphe_community_captions_ready">已为此视频设置社区字幕</string>
   <string name="morphe_captions_about_automatic_visibility_title">自动可见性</string>
-  <string name="morphe_captions_about_automatic_visibility_summary">"默认遵循 YouTube。如需为 Shorts 选择不同模式，请打开“自动字幕”并关闭“对 Shorts 使用相同设置”。在每个标签页中选择一种模式，然后点击保存。
+  <string name="morphe_captions_about_automatic_visibility_summary">"默认设置遵循 YouTube。若要为 Shorts 选择不同模式，请打开“自动字幕”并关闭“对 Shorts 使用相同设置”。在每个标签页上选择一种模式，然后点击保存。
 
-CC 按钮可更改当前视频的可见性。下一个视频将使用其自动设置。"</string>
+CC 按钮可更改当前视频的可见性。开启“按频道记住字幕”后，常规视频的选择将针对该频道保存，并覆盖其自动设置。没有保存选择的频道将使用其自动设置。更改常规视频模式或使用“重置频道字幕选择”将清除已保存的频道选择。"</string>
   <string name="morphe_captions_about_languages_title">语言偏好</string>
   <string name="morphe_captions_about_languages_summary">"按优先级顺序排列首选语言。将使用第一个可用选项。应用语言遵循您当前的应用语言；原始视频语言遵循视频而非固定语言。
 
@@ -940,11 +957,13 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
 
 使用“自动翻译”菜单来排列收藏项，并选择是否显示最近或其他语言。离开前请保存您的语言更改。"</string>
   <string name="morphe_captions_about_bilingual_title">双语字幕</string>
-  <string name="morphe_captions_about_bilingual_summary">"选择一种辅助语言。如果播放器菜单中已开启双语字幕，重启后可激活翻译。
+  <string name="morphe_captions_about_bilingual_summary">"选择第二语言。如果在播放器菜单中已开启“双语字幕”，则此操作可在重启后激活翻译
 
-上传的轨道将保留其时间轴和样式。如果某个轨道不可用或加载缓慢，则两种语言都可能由 Google 或 Microsoft 翻译。这将把字幕文本发送到相应的服务。
+上传的轨道将保留其时间轴和样式。如果某个轨道不可用或加载缓慢，任何一种语言都可能由 Google 或 Microsoft 翻译。这将把字幕文本发送至相应服务
 
-状态消息会告知您第二种语言正在准备中或不可用"</string>
+开启“按频道记住双语字幕”后，播放器菜单中的“双语字幕”开关仅针对该频道保存，而不会更改其他频道的默认设置。没有保存选择的频道将保持默认设置
+
+状态消息会告知您第二语言是否正在准备中或不可用"</string>
   <string name="morphe_captions_about_stable_title">稳定字幕块</string>
   <string name="morphe_captions_about_stable_summary">"启用“稳定字幕块”以完整块的形式阅读支持的自动字幕，而不是频繁更改的片段。字幕块遵循原始字幕时间轴，包括在跳转后。
 
@@ -1137,6 +1156,14 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_dual_captions_enabled_title">双语字幕</string>
   <string name="morphe_secondary_caption_language_title">第二语言</string>
   <string name="morphe_secondary_caption_language_summary">如果开启了双语字幕，选择语言可能会激活翻译。上传的轨道将保留其时间轴和样式。对于提供商翻译，字幕文本将被发送至 Google 或 Microsoft</string>
+  <string name="morphe_bilingual_caption_channel_memory_title">按频道记住双语字幕</string>
+  <string name="morphe_bilingual_caption_channel_memory_summary">记住常规视频中每个频道的双语字幕开关。尚未保存选择的频道以及 Shorts 将使用默认开关。</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_title">重置频道双语选择</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_summary">忘记当前频道或所有频道的已保存双语字幕选择</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_message">忘记当前频道保存的双语字幕选择，使其再次遵循默认开关，还是忘记所有频道的选择？</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_current_done">当前频道双语选择已清除</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_empty">未保存频道双语选择</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_done">频道双语选择已清除</string>
   <string name="morphe_stable_caption_blocks_title">稳定字幕块</string>
   <string name="morphe_stable_caption_blocks_ai_hint">将自动生成的字幕分组为区块，以减少逐词更改</string>
   <string name="morphe_stable_caption_blocks_summary">在时间和空间允许时，以区块形式显示自动字幕</string>
@@ -1295,6 +1322,9 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <!-- layout.feedviews.glassThumbnailBadgesPatch -->
   <string name="morphe_feed_glass_badges_title">玻璃质感缩略图徽章</string>
   <string name="morphe_feed_glass_badges_summary">信息流视频缩略图上的徽章，例如时长、观看次数、点赞数和“稍后观看”按钮，将以磨砂玻璃效果显示。需要 Android 12 或更高版本</string>
+  <!-- layout.feedviews.shortsDurationPatch -->
+  <string name="morphe_feed_shorts_duration_title">在 Shorts 缩略图上显示时长</string>
+  <string name="morphe_feed_shorts_duration_summary">Shorts 的时长会显示在 feed 中的缩略图上。如果 YouTube 未在 feed 中包含此信息，则会为屏幕上显示的每个 Short 获取时长</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">队列中无内容</string>
   <string name="morphe_local_queue_empty_hint">在任何视频上使用“在队列中播放下一项”</string>
@@ -1880,20 +1910,21 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_hide_timestamp_title">隐藏视频时间戳</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">液态玻璃</string>
-  <string name="morphe_liquid_glass_settings_summary">将玻璃导航栏、迷你播放器、菜单、缩略图角标、Snackbar 以及播放器和迷你播放器按钮绘制为液态玻璃效果</string>
+  <string name="morphe_liquid_glass_settings_summary">在导航栏、迷你播放器、菜单、缩略图标记、Snackbar、顶部栏以及播放器和迷你播放器按钮上绘制液态玻璃效果</string>
   <string name="morphe_liquid_glass_badges_summary">将液态玻璃应用于玻璃缩略图徽章</string>
   <string name="morphe_liquid_glass_badges_title">缩略图徽章</string>
   <string name="morphe_liquid_glass_menus_summary">将液态玻璃应用于玻璃面板、菜单和弹出窗口</string>
   <string name="morphe_liquid_glass_menus_title">菜单和弹出窗口</string>
   <string name="morphe_liquid_glass_miniplayer_summary">将液态玻璃效果应用于极简迷你播放器</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">将液态玻璃效果应用于玻璃导航栏</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">为播放器按钮和视频时间应用液态玻璃效果</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">将液态玻璃效果应用于播放按钮、视频时间以及进度条缩略图的文本</string>
   <string name="morphe_liquid_glass_miniplayer_buttons_summary">为迷你播放器按钮应用液态玻璃效果</string>
   <string name="morphe_liquid_glass_quick_actions_summary">为全屏快速操作应用液态玻璃效果</string>
   <string name="morphe_liquid_glass_skip_buttons_summary">为 SponsorBlock 跳过按钮应用液态玻璃效果</string>
   <string name="morphe_liquid_glass_swipe_overlay_summary">为滑动控制覆盖层应用液态玻璃效果</string>
   <string name="morphe_liquid_glass_heatmap_summary">为进度条跳转时显示的热力图应用液态玻璃效果</string>
   <string name="morphe_liquid_glass_snackbar_summary">将液态玻璃效果应用于玻璃 Snackbar</string>
+  <string name="morphe_liquid_glass_top_bar_summary">将液态玻璃效果应用于主页信息流的玻璃顶部栏。边缘以弯曲的方式收尾，而不是逐渐淡出</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">在独立的玻璃圆圈中显示搜索按钮</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">分离式搜索按钮</string>
   <string name="morphe_liquid_glass_studio_enabled_summary">在所有地方开启或关闭液态玻璃效果</string>
@@ -2071,8 +2102,12 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_fullscreen_video_alignment_entry_top">顶部</string>
   <string name="morphe_fullscreen_video_alignment_entry_center">居中</string>
   <string name="morphe_fullscreen_video_alignment_entry_bottom">底部</string>
+  <string name="morphe_fullscreen_video_alignment_entry_automatic">自动 (避开摄像头)</string>
+  <string name="morphe_fullscreen_video_alignment_offset_title">可选 16:9 偏移量</string>
+  <string name="morphe_fullscreen_video_alignment_offset_summary">除非摄像头仍然遮挡视频，否则请保持为 0。在横屏模式下，将 16:9 视频以及其他比例的视频移动此像素量。使用负数向相反方向移动。对于 Android 报告有摄像头挖孔的屏幕，此设置无效</string>
+  <string name="morphe_fullscreen_video_alignment_offset_hint">如果摄像头遮挡了视频，请在“视频 → 画面”中更改“可选 16:9 偏移量”</string>
   <string name="morphe_fullscreen_video_alignment_button_title">显示视频对齐按钮</string>
-  <string name="morphe_fullscreen_video_alignment_button_summary">点击可在全屏模式下循环切换顶部、中间和底部</string>
+  <string name="morphe_fullscreen_video_alignment_button_summary">点击以在全屏模式下循环切换顶部、居中、底部和自动</string>
   <string name="morphe_fullscreen_video_scale_title">全屏视频缩放</string>
   <string name="morphe_fullscreen_video_scale_ai_hint">缩放或裁剪以移除黑边并填充整个屏幕</string>
   <string name="morphe_fullscreen_video_scale_entry_default">默认</string>
@@ -2241,6 +2276,12 @@ CC 按钮可更改当前视频的可见性。下一个视频将使用其自动�
   <string name="morphe_hide_status_bar_mode_entry_always">始终</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">将播放器保持在显示屏挖孔下方</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">当状态栏隐藏时，将竖屏视频播放器移至显示屏挖孔下方，顶部将留出空白栏。关闭此选项可让视频在挖孔后方填满屏幕</string>
+  <!-- layout.topbar.glassTopBarPatch -->
+  <string name="morphe_top_bar_glass_title">玻璃质感顶部栏</string>
+  <string name="morphe_top_bar_glass_summary">在主页上，视频在顶部栏和状态栏下方滚动，并像玻璃一样通过它们产生模糊效果。需要 Android 12 或更高版本</string>
+  <string name="morphe_top_bar_glass_opacity_summary">调整玻璃质感顶部栏的透明度（0 为透明，100 为不透明）</string>
+  <string name="morphe_top_bar_glass_fade_title">玻璃质感顶部栏渐隐</string>
+  <string name="morphe_top_bar_glass_fade_summary">玻璃效果延伸至顶部栏下方一点并在此处渐隐，而非以边缘结束</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">启用渐变的加载屏幕</string>
   <string name="morphe_gradient_loading_screen_summary">在加载屏幕上显示渐变背景，而不是纯色</string>

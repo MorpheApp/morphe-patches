@@ -66,6 +66,9 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 և VP9</string>
   <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 և AV1</string>
   <string name="morphe_cast_ad_free_failed">Չհաջողվեց հեռարձակել %s-ի վրա</string>
+  <string name="morphe_cast_ad_free_min_quality_title">Տրանսլյացիայի նվազագույն որակ</string>
+  <string name="morphe_cast_ad_free_min_quality_summary">Օգտագործում է այս որակը կամ ավելի բարձրը, եթե հասանելի է: Բարձր կարգավորումները կարող ենបերել բուֆերացման</string>
+  <string name="morphe_cast_ad_free_min_quality_entry_none">Առանց նվազագույնի</string>
   <string name="morphe_cast_ad_free_no_streams">Այս տեսանյութը հնարավոր չէ հեռարձակել առանց գովազդների: Ուղի հեռարձակումները չեն աջակցվի</string>
   <string name="morphe_cast_ad_free_notification_channel">Հեռարձակում առանց գովազդների</string>
   <string name="morphe_cast_ad_free_pause">Դադարեցնել</string>
@@ -73,6 +76,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_preparing">Տեսանյութի պատրաստում %s-ի համար</string>
   <string name="morphe_cast_ad_free_quality_title">Տեսանյութի որակը</string>
   <string name="morphe_cast_ad_free_quality_summary">Cast սարքին ուղարկվում է ամենաբարձր որակը: Երբ ցանցը դանդաղ է, նվագարկվում են ավելի ցածր որակներ</string>
+  <string name="morphe_cast_ad_free_read_ahead_title">Նախնական բուֆերացում տրանսլյացիայի ժամանակ</string>
+  <string name="morphe_cast_ad_free_read_ahead_summary">Նախապես բեռնում է մինչև 20 վայրկյան՝ նվազեցնելու որակի անկումները բարձր լատենցիայով կապերի դեպքում: Տեղափոխումը կարող է օգտագործել լրացուցիչ տվյալներ</string>
   <string name="morphe_cast_ad_free_stop">Դադարեցնել հեռարձակումը</string>
   <string name="morphe_disable_tv_autoconnect_title">Անջատել հեռուստացույցի ավտոմատ միացումը</string>
   <string name="morphe_disable_tv_autoconnect_summary">Հավելվածն ինքնուրույն չի միացնում նույն հաշվով տեսանյութ նվագող հեռուստացույցին և չի բացում հեռուստացույցի հեռկառավարման վահանակը</string>
@@ -241,6 +246,8 @@ Second \"item\" text"</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_title">Սեղմելով սլայդելը միացված է</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">Անջատել սեղմելով սլայդելը</string>
   <string name="morphe_hold_gesture_screen_unlock">Հպեք՝ կողպողելու համար</string>
+  <string name="morphe_hold_gesture_slide_to_seek_summary">Չի օգտագործվում, երբ միացված է \"սահեցնել հայտնաբերելու համար\" ֆունկցիան</string>
+  <string name="morphe_hold_gesture_slide_to_seek_toast">Սեղմելու ժեստը չի օգտագործվում, երբ միացված է \"սահեցնել հայտնաբերելու համար\" ֆունկցիան</string>
   <string name="morphe_hold_gesture_speed_max_title">Ամենաարագ արագությունը</string>
   <string name="morphe_hold_gesture_speed_max_summary">Ամենաարագ արագությունը, որին կարող է հասնել քաշումը (մինչև 8)</string>
   <string name="morphe_hold_gesture_speed_min_title">Ամենադանդաղ արագություն</string>
@@ -848,7 +855,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_player_control_buttons_title">Ապակյա նվագարկիչի կառավարման կոճակների ֆոն</string>
   <string name="morphe_glass_player_control_buttons_summary">Նվագիչի կառավարման կոճակների ֆոնը պատկերում է որպես մատե ապակի: Ստորև ընտրեք, թե որտեղ օգտագործել այն: Պահանջվում է Android 12 կամ ավելի նոր տարբերակ</string>
   <string name="morphe_glass_player_controls_player_buttons_title">Նվագիչի կոճակները</string>
-  <string name="morphe_glass_player_controls_player_buttons_summary">Նվագիչի կոճակները և տեսանյութի ժամանակը պատկերում է որպես ապակի</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Նկարում է խաղացուցիչի կոճակները, տեսանյութի ժամանակը և փնտրողի նկարակների տեքստերը որպես ապակիոճ</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_title">Մինի-նվագիչի կոճակները</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Մինիմալիստական մինի-նվագիչի կոճակները պատկերում է որպես ապակի, և թույլ է տալիս օգտագործել հեղուկ ապակի բոլոր մինի-նվագիչների կոճակների համար</string>
   <string name="morphe_glass_player_controls_quick_actions_title">Լիահողմ արագ գործողություններ</string>
@@ -883,6 +890,16 @@ Second \"item\" text"</string>
   <string name="morphe_auto_captions_style_entry_4">Ցուցադրել, երբ ձայնը անջատված է</string>
   <string name="morphe_caption_known_audio_languages_title">Հայտնի լեզուներ</string>
   <string name="morphe_caption_known_audio_languages_summary">Թաքցնել ավտոմատ ենթագրերը այն լեզուների համար, որոնք դուք հասկանում եք</string>
+  <string name="morphe_caption_channel_memory_title">Հիշել ենթագրերը ըստ ալիքի</string>
+  <string name="morphe_caption_channel_memory_summary">Հիշում է ենթագրերի միացման կամ անջատման ձեր ընտրությունը յուրաքանչյուր ալիքի համար սովորական տեսանյութերում: Այն ալիքների համար, որոնք չունեն պահպանված ընտրություն, կիրառվում է ավտոմատ կարգավորումը:</string>
+  <string name="morphe_caption_channel_memory_reset_title">Վերակարգավորել ալիքի ենթագրերի ընտրությունները</string>
+  <string name="morphe_caption_channel_memory_reset_summary">Ջնջել պահպանված ենթագրերի ընտրությունները ընթացիկ ալիքի կամ բոլոր ալիքների համար</string>
+  <string name="morphe_caption_channel_memory_reset_message">Ջնջե՞լ ընթացիկ ալիքի համար պահպանված ենթագրերի ընտրությունը, որպեսզի այն նորից հետևի ավտոմատ կարգավորումներին, թե՞ ջնջել ընտրությունները բոլոր ալիքների համար:</string>
+  <string name="morphe_caption_channel_memory_current_channel">Ընթացիկ ալիք</string>
+  <string name="morphe_caption_channel_memory_all_channels">Բոլոր ալիքները</string>
+  <string name="morphe_caption_channel_memory_reset_current_done">Ընթացիկ ալիքի ենթագրերի ընտրությունը մաքրվեց</string>
+  <string name="morphe_caption_channel_memory_reset_empty">Ալիքի ենթագրերի պահպանված ընտրություններ չկան</string>
+  <string name="morphe_caption_channel_memory_reset_done">Ալիքների ենթագրերի ընտրությունները մաքրվեցին</string>
   <string name="morphe_caption_regular_videos">Սովորական տեսանյութեր</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">Նույնը, ինչ սովորական տեսանյութերի դեպքում</string>
   <string name="morphe_caption_link_shorts">Օգտագործել նույն կարգավորումը Shorts-երի համար</string>
@@ -930,9 +947,9 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_error">Չհաջողվեց բեռնել համայնքային ենթագրերը: Ընթացիկ ենթագրերը կպահպանվեն</string>
   <string name="morphe_community_captions_ready">Այս տեսանյութի համար սահմանվել են համայնքային սուբտիտրներ</string>
   <string name="morphe_captions_about_automatic_visibility_title">Ավտոմատ տեսանելիություն</string>
-  <string name="morphe_captions_about_automatic_visibility_summary">"Լռելյայն կարգավորումը հետևում է YouTube-ին: Shorts-երի համար այլ ռեժիմ ընտրելու համար բացեք «Ավտոմատ ենթագրերը» և անջատեք «Օգտագործել նույն կարգավորումը Shorts-երի համար» տարբերակը: Յուրաքանչյուր ներդիրում ընտրեք ռեժիմը, ապա սեղմեք «Պահպանել»:
+  <string name="morphe_captions_about_automatic_visibility_summary">"Կանխադրվածը հետևում է YouTube-ին։ Shorts-ի համար այլ ռեժիմ ընտրելու համար բացեք «Ավտոմատ ենթագրեր»-ը և անջատեք «Օգտագործել նույն կարգավորումը Shorts-ի համար» տարբերակը։ Յուրաքանչյուր ներդիրում ընտրեք ռեժիմ, ապա հպեք «Պահել»-ին։
 
-CC կոճիռը փոխում է տեսանելիությունը ընթացիկ տեսանյութի համար: Հաջորդ տեսանյութն օգտագործում է իր ավտոմատ կարգավորումը:"</string>
+CC կոճակը փոխում է ընթացիկ տեսանյութի ենթագրերի տեսանելիությունը։ Երբ միացված է «Հիշել ենթագրերը ըստ ալիքի», սովորական տեսանյութերի ընտրությունները պահվում են այդ ալիքի համար և փոխարինում են նրա ավտոմատ կարգավորմանը։ Առանց պահված ընտրության ալիքները օգտագործում են իրենց ավտոմատ կարգավորումը։ Սովորական տեսանյութի ռեժիմը փոխելը կամ «Վերականգնել ալիքի ենթագրերի ընտրությունները»-ն օգտագործելը մաքրում է պահված ալիքի ընտրությունները։"</string>
   <string name="morphe_captions_about_languages_title">Լեզվական նախընտրություններ</string>
   <string name="morphe_captions_about_languages_summary">"Դասավորեք նախընտրելի լեզուները առաջնահերթության կարգով: Օգտագործվում է առաջին հասանելի ընտրությունը: Հավելվածի լեզուն հետևում է ձեր հավելվածի ընթացիկ լեզվին. տեսանյութի բնօրինակ լեզուն հետևում է տեսանյութին, այլ ոչ թե ֆիքսված լեզվին:
 
@@ -940,11 +957,13 @@ CC կոճիռը փոխում է տեսանելիությունը ընթացիկ 
 
 Օգտագործեք «Ավտոմատ թարգմանություն» մենյուն՝ նախընտրածները դասավորելու և ընտրելու համար, թե արդյոք ցուցադրվեն վերջին կամ լրացուցիչ լեզուները: Պահպանեք լեզվական փոփոխությունները նախքան դուրս գալը:"</string>
   <string name="morphe_captions_about_bilingual_title">Երկլեզու սուբտիտրեր</string>
-  <string name="morphe_captions_about_bilingual_summary">"Ընտրեք երկրորդական լեզու: Եթե նվագարկիչի մենյուում արդեն միացված է «Երկլեզու ենթագրեր» ֆունկցիան, սա կարող է ակտիվացնել թարգմանությունը վերագործարկումից հետո
+  <string name="morphe_captions_about_bilingual_summary">"Ընտրեք երկրորդ լեզուն։ Եթե Երկլեզու ենթագրերը արդեն միացված են նվագարկիչի ընտրացանկում, սա կարող է թարգմանությունն ակտիվացնել վերամեկնարկից հետո։
 
-Վերբեռնված տրեկները պահպանում են իրենց ժամանակային համակարգը և ոճերը: Եթե տրեկը անհասանելի է կամ դանդաղ է բեռնվում, ցանկացած լեզու կարող է թարգմանվել Google-ի կամ Microsoft-ի կողմից: Սա ենթագրերի տեքստն ուղարկում է ծառայությանը
+Վերբեռնված տրեկները պահպանում են իրենց ժամանակացույցը և ոճերը։ Եթե տրեկը հասանելի չէ կամ դանդաղ է բեռնվում, երկու լեզուներից որևէ մեկը կարող է թարգմանվել Google-ի կամ Microsoft-ի կողմից։ Սա ենթագրերի տեքստը ուղարկում է այդ ծառայությանը։
 
-Կարգավիճակի հաղորդագրությունները տեղեկացնում են, թե երբ է երկրորդ լեզուն պատրաստվում կամ երբ այն անհասանելի է"</string>
+Երբ միացված է «Հիշել երկլեզու ենթագրերը ըստ ալիքի», նվագարկիչի ընտրացանկում «Երկլեզու ենթագրեր» անջատիչը պահվում է միայն այդ ալիքի համար՝ առանց մյուս ալիքների կանխադրվածը փոխելու։ Առանց պահված ընտրության ալիքները պահպանում են կանխադրվածը։
+
+Կարգավիճակի հաղորդագրությունները տեղեկացնում են, երբ երկրորդ լեզուն պատրաստվում է կամ հասանելի չէ"</string>
   <string name="morphe_captions_about_stable_title">Կայուն սուբտիտրերի բլոկներ</string>
   <string name="morphe_captions_about_stable_summary">"Միացրեք «Կայուն սուբտիտրերի բլոկները», որպեսզի աջակցվող ավտոմատ սուբտիտրերը կարդաք ամբողջական բլոկներով՝ հաճախ փոփոխվող հատվածների փոխարեն: Բլոկերը հետևում են սուբտիտրերի բնօրինակ ժամանակացույցին, ներառյալ փնտրումից (seek) հետո:
 
@@ -1137,6 +1156,14 @@ CC կոճիռը փոխում է տեսանելիությունը ընթացիկ 
   <string name="morphe_dual_captions_enabled_title">Երկլեզու տառագրություն</string>
   <string name="morphe_secondary_caption_language_title">Երկրորդական լեզու</string>
   <string name="morphe_secondary_caption_language_summary">Լեզվի ընտրությունը կարող է ակտիվացնել թարգմանությունը, եթե «Երկլեզու ենթագրեր» տարբերակն միացված է: Վերբեռնված գիծերը պահպանում են իրենց ժամանակացույցն ու ոճերը: Ծառայողի թարգմանության դեպքում ենթագրերի տեքստը ուղարկվում է Google-ին կամ Microsoft-ին</string>
+  <string name="morphe_bilingual_caption_channel_memory_title">Հիշել երկլեզու ենթագրերը ըստ ալիքի</string>
+  <string name="morphe_bilingual_caption_channel_memory_summary">Հիշում է «Երկլեզու ենթագրեր» անջատիչի վիճակը յուրաքանչյուր ալիքի համար սովորական տեսանյութերում։ Առանց պահված ընտրության ալիքները և Shorts-ը օգտագործում են կանխադրված անջատիչը։</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_title">Վերականգնել ալիքի երկլեզու ընտրությունները</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_summary">Մոռանալ պահված երկլեզու ենթագրերի ընտրությունները ընթացիկ ալիքի կամ բոլոր ալիքների համար</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_message">Մոռանալ ընթացիկ ալիքի պահված երկլեզու ենթագրերի ընտրությունը, որպեսզի այն նորից հետևի կանխադրված անջատիչին, կամ մոռանալ բոլոր ալիքների ընտրությունները՞</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_current_done">Ընթացիկ ալիքի երկլեզու ընտրությունը մաքրվեց</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_empty">Ալիքի երկլեզու ընտրություններ պահված չկան</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_done">Ալիքի երկլեզու ընտրությունները մաքրվեցին</string>
   <string name="morphe_stable_caption_blocks_title">Կայուն ենթագրերի բլոկներ</string>
   <string name="morphe_stable_caption_blocks_ai_hint">Խմբավորեք ավտոմատ գեներացված ենթագրերը բլոկների մեջ՝ բառ առ բառ փոփոխությունները նվազեցնելու համար</string>
   <string name="morphe_stable_caption_blocks_summary">Ցուցադրել ավտոմատ ենթագրերը բլոկներով, երբ ժամանակացույցը և տարածությունը թույլ են տալիս</string>
@@ -1295,6 +1322,9 @@ CC կոճիռը փոխում է տեսանելիությունը ընթացիկ 
   <!-- layout.feedviews.glassThumbnailBadgesPatch -->
   <string name="morphe_feed_glass_badges_title">Մինիատյուրների ապակե կնիքներ</string>
   <string name="morphe_feed_glass_badges_summary">Ֆիդի տեսանյութերի մինիատյուրների կնիքները, ինչպիսիք են տևողությունը, դիտումների քանակը, հավանումների քանակը և «Դիտել ավելի ուշ» կոճակը, պատկերվում են որպես մգեցված ապակի: Պահանջվում է Android 12 կամ ավելի նոր տարբերակ</string>
+  <!-- layout.feedviews.shortsDurationPatch -->
+  <string name="morphe_feed_shorts_duration_title">Ցույց տալ տևողությունը Shorts-երի նախնական պատկերների վրա</string>
+  <string name="morphe_feed_shorts_duration_summary">Shorts-երի տևողությունը ցույց է տրվում նրանց նախնական պատկերների վրա թեյլերում: Եթե YouTube-ը այն չի ներառում թեյլի մեջ, այն ստացվում է էկրանին ցուցադրվող յուրաքանչյուր Short-ի համար</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Հերթում ոչինչ չկա</string>
   <string name="morphe_local_queue_empty_hint">Ցանկացած տեսանյութի համար օգտագործեք \"Նվագարկել հաջորդը հերթում\" տարբերակը</string>
@@ -1883,20 +1913,21 @@ CC կոճիռը փոխում է տեսանելիությունը ընթացիկ 
   <string name="morphe_hide_timestamp_title">Թաքցնել տեսանյութի ժամանակային նշումը</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">Հեղուկ ապակի</string>
-  <string name="morphe_liquid_glass_settings_summary">Նավիգացիոն գոտին, մինինվագարկիչը, ընտրացանկերը, կափարիչների նշանները, snackbar-ը և նվագարկչի ու մինինվագարկչի կոճակները կնկարվեն հեղուկ ապակիով</string>
+  <string name="morphe_liquid_glass_settings_summary">Գլխավոր նավիգացիոն զուգնիշը, մինիպլեյերը, մենյուները, նախնական դիտման պատկերների նշանները, snackbar-ը, վերին զուգնիշը, ինչպես նաև պլեյերի և մինիպլեյերի կոճակները նկարում է որպես հեղուկ ապակի</string>
   <string name="morphe_liquid_glass_badges_summary">Կիրառում է հեղուկ ապակին նախադիտման ապակյա նշանների համար</string>
   <string name="morphe_liquid_glass_badges_title">Նախադիտման նշաններ</string>
   <string name="morphe_liquid_glass_menus_summary">Կիրառում է հեղուկ ապակին ապակյա թերթիկների, մենյուների և փոփ-ափ պատուհանների համար</string>
   <string name="morphe_liquid_glass_menus_title">Մենյուներ և փոփ-ափ պատուհաններ</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Կիրառում է հեղուկ ապակու էֆեկտը ապակյա մինիմալիստական մինիպլեյերի համար</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Կիրառում է հեղուկ ապակու էֆեկտը ապակյա նավիգացիայի շերտի համար</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Կիրառում է հեղուկ ապակու էֆեկտը նվագարկիչի կոճակներին և տեսանյութի ժամանակին</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Կիրառում է հեղուկ ապակին խաղացուցիչի կոճակների, տեսանյութի ժամանակի և փնտրողի նկարակների տեքստերի համար</string>
   <string name="morphe_liquid_glass_miniplayer_buttons_summary">Կիրառում է հեղուկ ապակու էֆեկտը մինի-նվագարկիչի կոճակներին</string>
   <string name="morphe_liquid_glass_quick_actions_summary">Կիրառում է հեղուկ ապակու էֆեկտը լիքն էկրանի արագ գործողություններին</string>
   <string name="morphe_liquid_glass_skip_buttons_summary">Կիրառում է հեղուկ ապակու էֆեկտը SponsorBlock-ի բաց թողման կոճակներին</string>
   <string name="morphe_liquid_glass_swipe_overlay_summary">Կիրառում է հեղուկ ապակու էֆեկտը սահեցման կառավարման շերտին</string>
   <string name="morphe_liquid_glass_heatmap_summary">Կիրառում է հեղուկ ապակի փնտրելու ժամանակ ցուցադրվող ջերմային քարտեզի վրա</string>
   <string name="morphe_liquid_glass_snackbar_summary">Հեղուկ ապակի կկիրառվի ապակե snackbar-ի վրա</string>
+  <string name="morphe_liquid_glass_top_bar_summary">Հեղուկ ապակին կիրառում է Գլխավոր լրահոսի ապակյա վերին զուգնիշի համար։ Այն ավարտվում է ծալված եզրով՝ փոխարենը մարելու</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Ցուցադրում է որոնման կոճակը իր սեփական ապակյա շրջանի մեջ</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Առանձնացված որոնման կոճակ</string>
   <string name="morphe_liquid_glass_studio_enabled_summary">Միացնում կամ անջատում է հեղուկ ապակյա էֆեկտը բոլոր տեղերում</string>
@@ -2074,8 +2105,12 @@ CC կոճիռը փոխում է տեսանելիությունը ընթացիկ 
   <string name="morphe_fullscreen_video_alignment_entry_top">Վերև</string>
   <string name="morphe_fullscreen_video_alignment_entry_center">Կենտրոն</string>
   <string name="morphe_fullscreen_video_alignment_entry_bottom">Ներքև</string>
+  <string name="morphe_fullscreen_video_alignment_entry_automatic">Ավտոմատ (խուսափել տեսախցիկից)</string>
+  <string name="morphe_fullscreen_video_alignment_offset_title">Կամընտիր 16:9 շեղում</string>
+  <string name="morphe_fullscreen_video_alignment_offset_summary">Թողեք 0-ի վրա, եթե տեսախցիկը դեռ ծածկում է տեսանյութը: Հորիզոնական դիրքում 16:9 տեսանյութերը տեղափոխում է այսքան պիքսելով, իսկ այլ կողមն hérացության տեսանյութերը՝ համապատասխանաբար: Օգտագործեք բացասական թիվ՝ դրանք հակառակ ուղղությամբ տեղափոխելու համար: Ոչ մի ազդեցություն չունի այն էկրաններին, որտեղ Android-ը հայտնում է տեսախցիկի вырезի մասին</string>
+  <string name="morphe_fullscreen_video_alignment_offset_hint">Եթե տեսախցիկը ծածկում է տեսանյութը, փոխեք \"Կամընտիր 16:9 շեղումը\" Տեսանյութ → Պատկեր բաժնում</string>
   <string name="morphe_fullscreen_video_alignment_button_title">Ցուցադրել տեսանյութի հավասարեցման կոճակը</string>
-  <string name="morphe_fullscreen_video_alignment_button_summary">Հպեք լրիվ էկրանի ռեժիմում Վերև, Կենտրոն և Ներքև տարբերակների միջև անցում կատարելու համար</string>
+  <string name="morphe_fullscreen_video_alignment_button_summary">Հպեք՝ լիաէկրանային ռեժիմում փոխելու Վերև, Կենտրոն, Ներքև և Ավտոմատ դիրքերը</string>
   <string name="morphe_fullscreen_video_scale_title">Լրամասն էկրանի տեսանյութի մասշտաբ</string>
   <string name="morphe_fullscreen_video_scale_ai_hint">Մեծացրեք կամ կտրեք՝ հեռացնելու սև զրಳುները և լրացնելու ամբողջ էկրանը</string>
   <string name="morphe_fullscreen_video_scale_entry_default">Լռելյայն</string>
@@ -2244,6 +2279,12 @@ CC կոճիռը փոխում է տեսանելիությունը ընթացիկ 
   <string name="morphe_hide_status_bar_mode_entry_always">Միշտ</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">Պահել նվագարկիչը էկրանի recorte-ից ներքև</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">Տեղափոխում է դիվերտիզացված տեսանվագարկիչը էկրանի recorte-ից ներքև, երբ կարգավիճակի տողը թաքցված է՝ վերևում թողնելով դատարկ տող: Անջատեք սա, որպեսզի տեսանյութը լրացնի էկրանը՝ recorte-ի հետևից</string>
+  <!-- layout.topbar.glassTopBarPatch -->
+  <string name="morphe_top_bar_glass_title">Ապակե վերին տող</string>
+  <string name="morphe_top_bar_glass_summary">Գլխավոր էջում տեսանյութերը թողնում են վերին տողի և կարգավիճակի տողի հետևում և ապակու նման լղոզվում են դրանց միջով: Պահանջվում է Android 12 կամ ավելի նոր տարբերակ</string>
+  <string name="morphe_top_bar_glass_opacity_summary">Կարգավորեք ապակե վերին տողի թափանցիկության մակարդակը (0-ն թափանցիկ է, 100-ը՝ անթափանցիկ)</string>
+  <string name="morphe_top_bar_glass_fade_title">Անհետացրեք ապակե վերին տողը</string>
+  <string name="morphe_top_bar_glass_fade_summary">Ապակին տեղադրվում է վերևի զողիից մի փոքր ցածր և այնտեղ աստիճանաբար անհետանում է, փոխանակ ավարտվի եզրով</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Միացնել գրադիենտային բեռնման էկրանը</string>
   <string name="morphe_gradient_loading_screen_summary">Բեռնման էկրանին ցուցադրում է գրադիենտային ֆոն՝ միագույնի փոխարեն</string>

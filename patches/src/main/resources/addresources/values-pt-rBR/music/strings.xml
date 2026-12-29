@@ -212,6 +212,8 @@ Pasta de exportação: %s"</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Ocultar a seção \'Você também pode gostar\"\'</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Ocultar a estante \"Seus downloads\"</string>
   <string name="morphe_music_hide_audio_video_toggle_title">Ocultar alternância de áudio/vídeo</string>
+  <string name="morphe_music_hide_player_arrows_title">Ocultar setas do player</string>
+  <string name="morphe_music_hide_player_arrows_summary">Oculta as setas do botão de recolher, do título da música e das letras ao vivo. Tocar nelas continua funcionando</string>
   <string name="morphe_music_hide_repeat_button_title">Ocultar botão Repetir</string>
   <string name="morphe_music_hide_shuffle_button_title">Ocultar botão Aleatório</string>
   <string name="morphe_music_hide_comments_context_title">Ocultar mensagem de contexto</string>
@@ -758,17 +760,17 @@ O banco de dados é licenciado sob a Licença de Banco de Dados Aberto ODC (ODbL
   <string name="morphe_music_lyrics_source_all_disabled">Todos os provedores desativados — letras integradas e letras incorporadas</string>
   <string name="morphe_music_lyrics_source_reset_title">Redefinir ordem dos provedores?</string>
   <string name="morphe_music_lyrics_source_reset_message">Restaurar a ordem de prioridade padrão dos provedores.</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"A lista de palavras do Rime também precisa do UniDict: no provedor de dicionário offline, marque \"Chinese and Cantonese characters (UniDict)\" e espere o download terminar. Sem ele, uma lista que lê caracteres não fornece leitura.
+  <string name="morphe_music_lyrics_rime_dict_empty">"O Rime Wordlist também precisa do UniDict: no provedor de Dicionário Offline, marque \"Caracteres chineses e cantonês (UniDict)\" e aguarde o download terminar primeiro. Sem ele, uma lista que lê caracteres não produz nenhuma leitura.
 
-Marque as listas que a lista de palavras do Rime deve ler, toque em Salvar para baixá-las. Uma lista adicionada é removida quando você desmarca.
+Marque as listas que o Rime Wordlist deve ler e toque em Salvar para baixá-las. Uma lista que você adicionou é removida quando você desmarca a opção.
 
-Cada lista é sua própria tabela de palavra-para-leitura, um .dict.yaml com linhas como:
+Cada lista é sua própria tabela de palavra para leitura, um .dict.yaml com linhas como:
 字 ham
 典 din2
-A primeira coluna é a palavra, a segunda sua leitura; colunas extras e linhas sem tabulação são ignoradas."</string>
+Tabulações separam as colunas: a palavra, sua leitura e, opcionalmente, o peso dessa leitura. Linhas que começam com # são ignoradas. As listas importadas pelo cabeçalho também são baixadas."</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">Nenhuma lista de palavras Rime está marcada para o idioma acima. Toque neste nome para marcar uma, ou escolha um idioma que tenha uma lista</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">Adicionar uma Lista de Palavras Rime</string>
-  <string name="morphe_music_lyrics_rime_dict_add_hint">Um arquivo .dict.yaml ou um .zip contendo um deste tipo, com linhas como 字 ham e 典 din2. A lista é obtida quando você a seleciona e toca em Salvar, e a sua licença é de sua checagem</string>
+  <string name="morphe_music_lyrics_rime_dict_add_hint">Um arquivo .dict.yaml, ou um zip contendo um, com linhas como 字 ham e 典 din2. Tabulações separam a palavra, sua leitura e, opcionalmente, o peso dessa leitura. As listas importadas pelo cabeçalho também são baixadas. A lista é obtida quando você a marca e toca em Salvar, e verificar a licença dela é sua responsabilidade</string>
   <string name="morphe_music_lyrics_rime_dict_field_code">Código do idioma</string>
   <string name="morphe_music_lyrics_rime_dict_field_code_hint">Duas ou três letras, como em hak ou wuu</string>
   <string name="morphe_music_lyrics_rime_dict_field_label_hint">Mostrado sob a leitura, como em Hakka (Meixian)</string>
@@ -791,6 +793,7 @@ A primeira coluna é a palavra, a segunda sua leitura; colunas extras e linhas s
   <string name="morphe_music_lyrics_rime_dict_ready_toast">Listas de palavras prontas (%s entradas)</string>
   <string name="morphe_music_lyrics_rime_dict_building">Lendo lista de palavras: %s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">Falha no download da lista de palavras - toque em Salvar novamente para tentar novamente</string>
+  <string name="morphe_music_lyrics_rime_dict_partial">Listas de palavras prontas (%1$s entradas), %2$s falharam - toque em Salvar novamente para tentar de novo</string>
   <string name="morphe_music_lyrics_clear_cache_title">Limpar letras armazenadas</string>
   <string name="morphe_music_lyrics_clear_cache_done">Limpos %s MB</string>
   <string name="morphe_music_lyrics_cache_loading_summary">Calculando tamanho do cache…</string>
@@ -918,7 +921,7 @@ Cookies necessários: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Exibir botão de tela cheia</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Ao rolar as letras manualmente, mostra um botão que expande as letras para tela cheia</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Capa em tela cheia horizontal</string>
-  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Exibe a capa do álbum ao lado das letras no modo horizontal; desative para que as letras usem a largura total</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Mostra a capa do álbum ao lado da letra na orientação paisagem; desative para que a letra use toda a largura. A capa funciona também como controles de reprodução simples: deslize para a esquerda ou direita para pular faixas, deslize para cima ou para baixo para alternar o título e o artista, toque para reproduzir ou pausar e pressione por mais tempo para alternar entre estilos de capa</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Letras em tela cheia</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Sair da tela cheia</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Habilitar transliteração</string>
@@ -940,7 +943,6 @@ Cookies necessários: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_custom_font_title">Fonte personalizada para letras</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">Fonte padrão do sistema (toque para fazer upload de um arquivo de fonte .ttf ou .otf)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Fonte ativa: %s</string>
-  <string name="morphe_music_lyrics_custom_font_dialog_message">Faça o upload de um arquivo de fonte .ttf ou .otf (como SF Pro Bold, Inter Bold, ou Inter ExtraBold) do armazenamento do seu dispositivo para usar em todas as telas de letras</string>
   <string name="morphe_music_lyrics_custom_font_choose">Fazer upload de fonte</string>
   <string name="morphe_music_lyrics_custom_font_reset">Redefinir para o padrão</string>
   <string name="morphe_music_lyrics_custom_font_applied">Fonte personalizada de letras aplicada: %s</string>
@@ -1000,9 +1002,10 @@ Cookies necessários: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">Substantivos Próprios da Nuvem de Palavras</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">Nomes excluídos da nuvem de palavras local. Toque para editar</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">Substantivos próprios (separados por vírgula, espaço ou linha)</string>
+  <string name="morphe_music_lyrics_tuning_params_title">Parâmetros de ajuste visual</string>
+  <string name="morphe_music_lyrics_tuning_params_summary">Ajuste fino da animação, do tamanho e do espaçamento da letra</string>
   <string name="morphe_music_lyrics_cover_style_params_title">Parâmetros do Estilo da Capa</string>
-  <string name="morphe_music_lyrics_cover_style_params_summary">Todos os parâmetros de predefinição de capa em um único JSON. Toque para editar</string>
-  <string name="morphe_music_lyrics_cover_style_params_label">JSON de Parâmetros</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">Ajuste fino da aparência de cada estilo de capa</string>
   <string name="morphe_music_lyrics_share_story_loading">Criando story…</string>
   <string name="morphe_music_lyrics_share_story_failed">Não foi possível criar a story</string>
   <string name="morphe_music_lyrics_share_source_line">Gerado de %s</string>
@@ -1043,7 +1046,6 @@ Cookies necessários: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_word_sync_title">Realçar palavras ou sílabas sincronizadas.</string>
   <string name="morphe_music_lyrics_word_sync_summary">Priorizar letras palavra por palavra quando disponíveis. Quando as letras têm sincronização por palavra, destaca cada palavra ou sílaba no tempo da música.</string>
   <string name="morphe_music_lyrics_word_animation_mode_title">Estilo de destaque da palavra</string>
-  <string name="morphe_music_lyrics_word_anim_style_label">Estilo de destaque</string>
   <string name="morphe_music_lyrics_word_anim_smooth">Transição suave e brilho</string>
   <string name="morphe_music_lyrics_word_anim_smooth_desc">Varredura suave de gradiente com elevação, escala e brilho sutis em palavras mantidas</string>
   <string name="morphe_music_lyrics_word_anim_sharp">Transição brusca</string>
@@ -1052,16 +1054,18 @@ Cookies necessários: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_word_anim_character_desc">Ilumina cada palavra ou unidade de uma vez quando seu carimbo de data/hora começa</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaokê</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Destaca apenas a palavra ativa e escurece as palavras anteriores novamente</string>
+  <string name="morphe_music_lyrics_animation_style_title">Estilo de animação</string>
+  <string name="morphe_music_lyrics_animation_style_summary">Animação de destaque e rolagem por palavra</string>
+  <string name="morphe_music_lyrics_animation_word_sync_off_hint">Ative a letra palavra por palavra para escolher um estilo de destaque</string>
   <string name="morphe_music_lyrics_scroll_animation_title">Animação de rolagem</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">Simples</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Spring</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Relaxada</string>
-  <string name="morphe_music_lyrics_scroll_animation_style_label">Estilo de animação</string>
   <string name="morphe_music_lyrics_scroll_animation_simple_desc">Move todas as linhas juntas com uma rolagem direta, economizando bateria em dispositivos mais lentos</string>
   <string name="morphe_music_lyrics_scroll_animation_spring_desc">Move cada linha um pouco depois da linha acima dela com uma curva de mola suave</string>
   <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Rola mais devagar com uma onda suave e mantém as linhas inativas em tamanho normal</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Desfocar linhas inativas</string>
-  <string name="morphe_music_lyrics_blur_inactive_summary">Desfoca suavemente cada linha que não está sendo cantada no momento, intensificando o efeito quanto mais distante (Android 12 e posterior). Antes do Android 12, as linhas inativas permanecem nítidas</string>
+  <string name="morphe_music_lyrics_blur_inactive_summary">Desfoca suavemente cada linha que não está sendo cantada no momento, mais ao longe (Android 12 e versões posteriores). O alcance e a intensidade podem ser alterados em Parâmetros de ajuste visual. Antes do Android 12, as linhas inativas permanecem nítidas</string>
   <string name="morphe_music_lyrics_gap_dots_title">Mostrar pontos de intervalo instrumental</string>
   <string name="morphe_music_lyrics_gap_dots_summary">Exibe três pontos entre as linhas durante um intervalo instrumental longo, que são preenchidos conforme o intervalo termina</string>
   <string name="morphe_music_lyrics_focus_spotlight_title">Escurecer mais as linhas distantes</string>
@@ -1096,8 +1100,13 @@ Cookies necessários: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_panel_bg_photo_applied">Foto de fundo personalizada das letras salva</string>
   <string name="morphe_music_lyrics_appearance_separate_title">Painel e tela cheia separados</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Use estilos de fundo diferentes para o painel de letras e para a tela cheia</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">Use tamanho e cor de texto diferentes para o painel de letras e tela cheia</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Usa um estilo de texto diferente para o painel de letra e a letra em tela cheia</string>
+  <string name="morphe_music_lyrics_surface_panel">Painel</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Tela cheia</string>
+  <string name="morphe_music_lyrics_surface_pair_summary">Painel: %1$s · Tela cheia: %2$s</string>
+  <string name="morphe_music_lyrics_panel_bg_scope_both_short">Ambos</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Dinâmico (animado)</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dinâmico (estático)</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Cor do texto</string>
   <string name="morphe_music_lyrics_text_color_auto">Cor do álbum</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Âmbar</string>
@@ -1148,7 +1157,7 @@ Cookies necessários: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_mini_encapsulation_title">Formato da linha da letra</string>
   <string name="morphe_music_lyrics_mini_encapsulation_summary">Formato da linha da letra no miniplayer e na MediaSession. {lrc} é a linha e {n} é quantas vezes seguidas ela é cantada. O texto entre dois-pontos só é exibido quando a linha se repete. Use \\: para um dois-pontos</string>
   <string name="morphe_music_lyrics_mini_encapsulation_invalid">O formato deve conter {lrc}</string>
-  <string name="morphe_music_lyrics_mini_track_format_menu_summary">Modelo de linha do artista e tempo de animação</string>
+  <string name="morphe_music_lyrics_mini_track_format_menu_summary">Formato da linha de título da faixa e do artista no miniplayer e na MediaSession, além do tempo de animação</string>
   <string name="morphe_music_lyrics_mini_artist_min_label">Tempo mínimo de tela (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_max_label">Tempo máximo de tela (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Apenas para animações multi-linhas. Mantenha cada quadro por um tempo mínimo. No máximo, avance a linha do artista mesmo quando as letras se mantêm</string>
@@ -1181,9 +1190,18 @@ Aplica-se a ambos os limites. Em 1,75, quatro caracteres de largura total contam
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Remove pontos finais, vírgulas, dois-pontos e pontos e vírgulas ao final das linhas da letra. Pontos de interrogação, pontos de exclamação, reticências, aspas e colchetes são mantidos</string>
   <string name="morphe_music_lyrics_han_form_title">Conversão chinesa</string>
   <string name="morphe_music_lyrics_han_form_summary">Quando ligado, segue seu idioma escolhido para escolher letras entre Simplificado ou Tradicional</string>
-  <string name="morphe_music_lyrics_text_size_title">Tamanho e cor do texto</string>
-  <string name="morphe_music_lyrics_text_size_summary">Tamanho e cor do texto das letras</string>
+  <string name="morphe_music_lyrics_text_size_title">Estilo do texto</string>
+  <string name="morphe_music_lyrics_text_size_summary">Fonte, tamanho e cor do texto da letra</string>
   <string name="morphe_music_lyrics_text_size_section_label">Tamanho do texto</string>
+  <string name="morphe_music_lyrics_timing_offset_title">Deslocamento de tempo</string>
+  <string name="morphe_music_lyrics_timing_offset_summary">Deslocamento de tempo global, do miniplayer e do dispositivo de saída</string>
+  <string name="morphe_music_lyrics_timing_offset_hint">Para definir um deslocamento apenas para a música atual, deslize horizontalmente sobre os botões na parte inferior do painel de letra</string>
+  <string name="morphe_music_lyrics_device_offset_title">Deslocamento de tempo do dispositivo de saída</string>
+  <string name="morphe_music_lyrics_device_offset_summary">Saída atual: %s</string>
+  <string name="morphe_music_lyrics_device_offset_hint">Salvo para cada saída de áudio e usado novamente quando a saída é conectada. Use um valor positivo se a letra estiver adiantada em relação à música nesta saída</string>
+  <string name="morphe_music_lyrics_device_offset_none">Saída atual: desconhecida ou um alto-falante de rede</string>
+  <string name="morphe_music_lyrics_device_offset_speaker">Alto-falante do celular</string>
+  <string name="morphe_music_lyrics_device_offset_wired">Fones de ouvido com fio</string>
   <string name="morphe_music_lyrics_offset_ms_title">Deslocamento global de tempo</string>
   <string name="morphe_music_lyrics_offset_ms_summary">As letras sincronizadas acompanham a reprodução. Se elas saírem da sincronia, ajuste a compensação de tempo. Desloque as letras sincronizadas para frente ou para trás. Use um valor positivo se as letras estiverem adiantadas em relação à música</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"Deslize horizontalmente para definir um deslocamento temporário
@@ -1263,6 +1281,15 @@ As letras vêm de serviços de terceiros que não estão afiliados, patrocinados
   <string name="morphe_music_lyrics_translation_provider_title">Tradução</string>
   <string name="morphe_music_lyrics_romanization_provider_title">Romanização ou transliteração</string>
   <string name="morphe_music_lyrics_romanization_provider_ai_hint">Escolha qual idioma terá furigana ou guias de pronúncia acima dos caracteres</string>
+  <string name="morphe_music_lyrics_text_size_ai_hint">Estilo do texto da letra: tamanho da fonte em sp, cor do texto (padrão branco, cor do álbum, Âmbar, Coral, Menta, Céu, Lavanda, Branco quente, Preto, cor personalizada) e fonte ttf ou otf enviada personalizada, para o painel e a tela cheia separadamente ou ambos juntos</string>
+  <string name="morphe_music_lyrics_panel_bg_mode_ai_hint">Estilo do fundo da letra: padrão, desfoque dinâmico (animado ou estático), capa do álbum, cor sólida, foto personalizada ou arte animada; animar fundo dinâmico; predefinições de cor de fundo e cor personalizada; fundo do painel e da tela cheia separados</string>
+  <string name="morphe_music_lyrics_animation_style_ai_hint">Estilo de destaque de palavra (Suave, Nítido, Caractere, Karaokê) e animação de rolagem (Simples, Mola, Relaxada)</string>
+  <string name="morphe_music_lyrics_save_format_ai_hint">Quais arquivos a ação de salvar a letra grava: somente o arquivo de origem original, TTML, LRC ou todos os formatos</string>
+  <string name="morphe_music_lyrics_mini_char_limit_ai_hint">Limites da letra no miniplayer: máximo de caracteres por linha de letra, tamanho do nome do artista e peso da largura da linha</string>
+  <string name="morphe_music_lyrics_mini_track_format_ai_hint">Modelo de faixa do miniplayer e tempos mínimo e máximo de exibição do artista em milissegundos</string>
+  <string name="morphe_music_lyrics_translation_language_ai_hint">Idioma de destino para traduções da letra, incluindo furigana ruby japonês e dicionários locais Kuromoji, Sudachi, Unidict, Pinyin, Jieba, CLDR</string>
+  <string name="morphe_music_lyrics_romanize_language_ai_hint">Idioma para romanização e guias de pronúncia da letra, incluindo ruby japonês, Kuromoji, Sudachi e estilo de leitura CLDR</string>
+  <string name="morphe_music_lyrics_timing_offset_ai_hint">Deslocamento de tempo global para letras sincronizadas, miniplayer e deslocamento da próxima linha no MediaSession, o deslocamento de tempo por dispositivo de saída aplicado automaticamente nas mudanças de rota de áudio, e o deslocamento temporário por música definido ao deslizar sobre a letra</string>
   <string name="morphe_music_lyrics_romanization_provider_local">Dicionário Offline</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">Lista de Palavras Rime</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">Sistema de transliteração ICU</string>
@@ -1615,6 +1642,35 @@ As letras vêm de serviços de terceiros que não estão afiliados, patrocinados
   <string name="morphe_music_smart_downloads_only_opened">Apenas aberta, esquecida após hoje</string>
   <string name="morphe_music_smart_downloads_clear_opened">Limpar não reproduzidas</string>
   <string name="morphe_music_smart_downloads_toast_opened_cleared">%s músicas não reproduzidas removidas</string>
+  <string name="morphe_music_smart_downloads_sync_category_title">Backup e sincronização na nuvem</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_title">Sincronização da conta do Google</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_summary">Faça backup e restaure automaticamente as músicas dos downloads inteligentes, com seus nomes, curtidas e histórico de reprodução, na descrição de uma playlist privada da sua conta do YouTube</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_title">Backup automático</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_daily">Diário</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_weekly">Semanal</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_monthly">Mensal</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_manual">Somente manual</string>
+  <string name="morphe_music_smart_downloads_sync_now_title">Fazer backup agora</string>
+  <string name="morphe_music_smart_downloads_sync_now_summary">Salvar as músicas de Downloads inteligentes na sua conta</string>
+  <string name="morphe_music_smart_downloads_sync_never">Último backup: nunca</string>
+  <string name="morphe_music_smart_downloads_sync_last_format">Último backup: %s</string>
+  <string name="morphe_music_smart_downloads_restore_now_title">Restaurar da conta do Google</string>
+  <string name="morphe_music_smart_downloads_restore_now_summary">Adicionar as músicas do backup às músicas deste dispositivo</string>
+  <string name="morphe_music_smart_downloads_sync_backing_up">Fazendo backup dos Downloads inteligentes…</string>
+  <string name="morphe_music_smart_downloads_sync_restoring">Verificando sua conta em busca de um backup…</string>
+  <string name="morphe_music_smart_downloads_sync_session_not_ready">Faça login e abra a Página inicial ou reproduza uma música primeiro e tente novamente</string>
+  <string name="morphe_music_smart_downloads_sync_backup_success">%s músicas dos Downloads inteligentes foram copiadas para sua conta</string>
+  <string name="morphe_music_smart_downloads_sync_backup_failed">Falha no backup. Verifique a conexão e tente novamente</string>
+  <string name="morphe_music_smart_downloads_sync_restore_failed">Falha na restauração. Verifique a conexão e tente novamente</string>
+  <string name="morphe_music_smart_downloads_sync_no_songs">Os Downloads inteligentes não têm músicas para fazer backup</string>
+  <string name="morphe_music_smart_downloads_sync_no_backup_found">Nenhum backup encontrado nesta conta</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_title">Backup não encontrado</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_message">"A playlist de backup deste dispositivo não foi encontrada nesta conta. Ela foi alterada ou excluída, ou outra conta está conectada.
+
+Usar esta conta para o backup a partir de agora?"</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">Oi, voltei com seus Favoritos! %1$s músicas restauradas (%2$s na fila de download).</string>
+  <string name="morphe_music_smart_downloads_sync_banner_title">Oi, voltei com seus Favoritos!</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">Também senti sua falta! Seus Downloads inteligentes favoritos estão de volta aqui.</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">ex.: ocultar o botão de upgrade, mostrar letras, pular segmentos patrocinados</string>
   <string name="morphe_settings_assistant_offtopic_note">Eu só encontro preferências para customizar e modificar o aplicativo do YouTube Music. Tente algo como \"esconder o botão de upgrade\" ou \"mostrar letras\"</string>

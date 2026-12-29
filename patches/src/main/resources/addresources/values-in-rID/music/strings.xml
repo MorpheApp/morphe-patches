@@ -212,6 +212,8 @@ Folder ekspor: %s"</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Sembunyikan bagian \'Anda mungkin juga suka\'</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Sembunyikan rak \'Unduhan Anda\'</string>
   <string name="morphe_music_hide_audio_video_toggle_title">Sembunyikan tombol pengalih Audio / Video</string>
+  <string name="morphe_music_hide_player_arrows_title">Sembunyikan panah pemutar</string>
+  <string name="morphe_music_hide_player_arrows_summary">Menyembunyikan panah tombol ciut, judul lagu, dan lirik langsung. Mengetuknya tetap berfungsi</string>
   <string name="morphe_music_hide_repeat_button_title">Sembunyikan tombol Ulangi</string>
   <string name="morphe_music_hide_shuffle_button_title">Sembunyikan tombol Acak</string>
   <string name="morphe_music_hide_comments_context_title">Sembunyikan pesan konteks</string>
@@ -758,17 +760,17 @@ Basis data ini dilisensikan di bawah ODC Open Database License (ODbL). Entri dar
   <string name="morphe_music_lyrics_source_all_disabled">Semua penyedia dinonaktifkan - lirik bawaan dan lirik tertanam</string>
   <string name="morphe_music_lyrics_source_reset_title">Setel ulang urutan penyedia?</string>
   <string name="morphe_music_lyrics_source_reset_message">Kembalikan penyedia ke urutan prioritas bawaan</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"Daftar Kata Rime juga membutuhkan UniDict: di Penyedia Kamus Offline, centang \"Karakter Tionghoa dan Kantonis (UniDict)\" dan biarkan selesai mengunduh terlebih dahulu. Tanpanya, daftar yang membaca karakter tidak menghasilkan pembacaan.
+  <string name="morphe_music_lyrics_rime_dict_empty">"Daftar Kata Rime juga memerlukan UniDict: di penyedia Kamus Luring, centang \"Karakter Mandarin dan Kanton (UniDict)\" dan biarkan selesai diunduh terlebih dahulu. Tanpa itu, daftar yang membaca karakter tidak menghasilkan pelafalan.
 
-Centang daftar yang harus dibaca oleh Daftar Kata Rime, lalu ketuk Simpan untuk mengunduhnya. Daftar yang Anda tambahkan akan dihapus saat Anda menghapusnya.
+Centang daftar yang harus dibaca Daftar Kata Rime, lalu ketuk Simpan untuk mengunduhnya. Daftar yang Anda tambahkan akan dihapus saat centangnya dilepas.
 
-Setiap daftar adalah tabel kata-ke-pembacaan Anda sendiri, file .dict.yaml dengan baris seperti:
+Setiap daftar adalah tabel kata-ke-pelafalan Anda sendiri, berupa .dict.yaml dengan baris seperti:
 字 ham
 典 din2
-Kolom pertama adalah kata, kolom kedua adalah bacanya; kolom ekstra dan baris tanpa tab diabaikan."</string>
+Tab memisahkan kolom: kata, pelafalannya, dan opsional bobot pelafalan itu. Baris yang diawali # diabaikan. Daftar yang diimpor header juga akan diunduh."</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">Tidak ada daftar kata Rime yang dicentang untuk bahasa di atas. Ketuk nama ini untuk mencentangnya, atau pilih bahasa yang memiliki daftar</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">Tambah Daftar Kata Rime</string>
-  <string name="morphe_music_lyrics_rime_dict_add_hint">File .dict.yaml, atau zip yang berisi file tersebut, dengan baris seperti 字 ham dan 典 din2. Daftar tersebut diambil saat Anda mencentangnya dan mengetuk Simpan, dan lisensinya dapat Anda periksa sendiri</string>
+  <string name="morphe_music_lyrics_rime_dict_add_hint">Berkas .dict.yaml, atau zip yang berisi satu, dengan baris seperti 字 ham dan 典 din2. Tab memisahkan kata, pelafalannya, dan opsional bobot pelafalan itu. Daftar yang diimpor header juga akan diunduh. Daftar diambil saat Anda mencentangnya dan mengetuk Simpan, dan lisensinya menjadi tanggung jawab Anda untuk diperiksa</string>
   <string name="morphe_music_lyrics_rime_dict_field_code">Kode Bahasa</string>
   <string name="morphe_music_lyrics_rime_dict_field_code_hint">Dua atau tiga huruf, seperti hak atau wuu</string>
   <string name="morphe_music_lyrics_rime_dict_field_label_hint">Ditampilkan di bawah bacaan, seperti Hakka (Meixian)</string>
@@ -791,6 +793,7 @@ Kolom pertama adalah kata, kolom kedua adalah bacanya; kolom ekstra dan baris ta
   <string name="morphe_music_lyrics_rime_dict_ready_toast">Daftar kata siap (%s entri)</string>
   <string name="morphe_music_lyrics_rime_dict_building">Membaca daftar kata: %s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">Pengunduhan daftar kata gagal - ketuk Simpan lagi untuk mencoba lagi</string>
+  <string name="morphe_music_lyrics_rime_dict_partial">Daftar kata siap (%1$s entri), %2$s gagal - ketuk Simpan lagi untuk mencoba ulang</string>
   <string name="morphe_music_lyrics_clear_cache_title">Hapus lirik tersimpan</string>
   <string name="morphe_music_lyrics_clear_cache_done">Dibersihkan %s MB</string>
   <string name="morphe_music_lyrics_cache_loading_summary">Menghitung ukuran cache…</string>
@@ -923,7 +926,7 @@ Cookie yang diperlukan: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1P
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Tampilkan tombol layar penuh</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Saat menggulir lirik secara manual, menampilkan tombol yang memperluas lirik ke layar penuh</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Sampul dalam layar penuh lanskap</string>
-  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Menampilkan sampul album di samping lirik dalam mode lanskap; matikan agar lirik menggunakan lebar penuh</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Menampilkan sampul album di samping lirik dalam mode lanskap; matikan agar lirik menggunakan lebar penuh. Sampul juga berfungsi sebagai kontrol pemutaran sederhana: geser ke kiri atau kanan untuk melewati lagu, geser ke atas atau bawah untuk mengganti tampilan judul dan artis, ketuk untuk memutar atau menjeda, dan tekan lama untuk beralih gaya sampul</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Lirik layar penuh</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Keluar dari layar penuh</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Aktifkan transliterasi</string>
@@ -945,7 +948,6 @@ Cookie yang diperlukan: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1P
   <string name="morphe_music_lyrics_custom_font_title">Font lirik kustom</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">Font sistem default (ketuk untuk mengunggah file font .ttf atau .otf)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Font aktif: %s</string>
-  <string name="morphe_music_lyrics_custom_font_dialog_message">Unggah file font .ttf atau .otf (seperti SF Pro Bold, Inter Bold, atau Inter ExtraBold) dari penyimpanan perangkat Anda untuk digunakan di seluruh tampilan lirik</string>
   <string name="morphe_music_lyrics_custom_font_choose">Unggah font</string>
   <string name="morphe_music_lyrics_custom_font_reset">Atur ulang ke bawaan</string>
   <string name="morphe_music_lyrics_custom_font_applied">Font lirik kustom diterapkan: %s</string>
@@ -1005,9 +1007,10 @@ Cookie yang diperlukan: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1P
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">Nama Diri Word Cloud</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">Nama yang tidak disertakan dalam word cloud lokal. Ketuk untuk mengedit</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">Nama diri (dipisahkan koma, spasi, atau baris)</string>
+  <string name="morphe_music_lyrics_tuning_params_title">Parameter penyetelan visual</string>
+  <string name="morphe_music_lyrics_tuning_params_summary">Sesuaikan halus animasi, ukuran, dan spasi lirik</string>
   <string name="morphe_music_lyrics_cover_style_params_title">Parameter Gaya Sampul</string>
-  <string name="morphe_music_lyrics_cover_style_params_summary">Semua parameter prasetel sampul dalam satu JSON. Ketuk untuk mengedit</string>
-  <string name="morphe_music_lyrics_cover_style_params_label">JSON Parameter</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">Sesuaikan halus tampilan setiap gaya sampul</string>
   <string name="morphe_music_lyrics_share_story_loading">Membangun cerita…</string>
   <string name="morphe_music_lyrics_share_story_failed">Tidak dapat membuat cerita</string>
   <string name="morphe_music_lyrics_share_source_line">Dihasilkan dari %s</string>
@@ -1048,7 +1051,6 @@ Cookie yang diperlukan: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1P
   <string name="morphe_music_lyrics_word_sync_title">Sorot kata atau suku kata yang disinkronkan</string>
   <string name="morphe_music_lyrics_word_sync_summary">Utamakan lirik kata per kata jika tersedia. Setiap kata atau suku kata akan disorot sesuai irama musik.</string>
   <string name="morphe_music_lyrics_word_animation_mode_title">Gaya sorotan kata</string>
-  <string name="morphe_music_lyrics_word_anim_style_label">Gaya sorotan</string>
   <string name="morphe_music_lyrics_word_anim_smooth">Transisi halus dan kilau</string>
   <string name="morphe_music_lyrics_word_anim_smooth_desc">Sapuan gradien lembut dengan pengangkatan, skala, dan cahaya halus pada kata yang ditahan</string>
   <string name="morphe_music_lyrics_word_anim_sharp">Transisi tajam</string>
@@ -1057,16 +1059,18 @@ Cookie yang diperlukan: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1P
   <string name="morphe_music_lyrics_word_anim_character_desc">Menerangi setiap kata atau unit sekaligus saat stempel waktunya dimulai</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Hanya menyoroti kata yang aktif dan meredupkan kembali kata-kata sebelumnya</string>
+  <string name="morphe_music_lyrics_animation_style_title">Gaya animasi</string>
+  <string name="morphe_music_lyrics_animation_style_summary">Sorotan kata dan animasi gulir</string>
+  <string name="morphe_music_lyrics_animation_word_sync_off_hint">Aktifkan lirik kata demi kata untuk memilih gaya sorotan</string>
   <string name="morphe_music_lyrics_scroll_animation_title">Animasi gulir</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">Sederhana</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Pegas</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Santai</string>
-  <string name="morphe_music_lyrics_scroll_animation_style_label">Gaya animasi</string>
   <string name="morphe_music_lyrics_scroll_animation_simple_desc">Menggerakkan semua baris bersamaan dengan gulir langsung, menghemat baterai di perangkat yang lebih lambat</string>
   <string name="morphe_music_lyrics_scroll_animation_spring_desc">Menggerakkan setiap baris sedikit setelah baris di atasnya dengan kurva pegas yang halus</string>
   <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Menggulir lebih lambat dengan gelombang lembut dan membiarkan baris yang tidak aktif tetap berukuran penuh</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Buramkan baris tidak aktif</string>
-  <string name="morphe_music_lyrics_blur_inactive_summary">Memburamkan setiap baris yang tidak sedang dinyanyikan secara halus, semakin jauh semakin buram (Android 12 dan yang lebih baru). Sebelum Android 12, baris tidak aktif tetap tajam</string>
+  <string name="morphe_music_lyrics_blur_inactive_summary">Secara lembut mengaburkan setiap baris yang tidak sedang dinyanyikan, makin kabur makin jauh (Android 12 ke atas). Rentang dan kekuatan dapat diubah di Parameter penyetelan visual. Sebelum Android 12, baris yang tidak aktif tetap tajam</string>
   <string name="morphe_music_lyrics_gap_dots_title">Tampilkan titik jeda instrumental</string>
   <string name="morphe_music_lyrics_gap_dots_summary">Menampilkan tiga titik di antara baris selama jeda instrumental yang lama, yang akan terisi saat jeda berakhir</string>
   <string name="morphe_music_lyrics_focus_spotlight_title">Redupkan baris yang jauh lebih banyak</string>
@@ -1101,8 +1105,13 @@ Cookie yang diperlukan: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1P
   <string name="morphe_music_lyrics_panel_bg_photo_applied">Foto latar belakang lirik kustom disimpan</string>
   <string name="morphe_music_lyrics_appearance_separate_title">Panel dan layar penuh terpisah</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Gunakan gaya latar belakang yang berbeda untuk panel lirik dan layar penuh</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">Gunakan ukuran dan warna teks yang berbeda untuk panel lirik dan layar penuh</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Gunakan gaya teks yang berbeda untuk panel lirik dan lirik layar penuh</string>
+  <string name="morphe_music_lyrics_surface_panel">Panel</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Layar penuh</string>
+  <string name="morphe_music_lyrics_surface_pair_summary">Panel: %1$s · Layar penuh: %2$s</string>
+  <string name="morphe_music_lyrics_panel_bg_scope_both_short">Keduanya</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Dinamis (Animasi)</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dinamis (Statis)</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Warna teks</string>
   <string name="morphe_music_lyrics_text_color_auto">Warna album</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Amber</string>
@@ -1153,7 +1162,7 @@ Cookie yang diperlukan: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1P
   <string name="morphe_music_lyrics_mini_encapsulation_title">Format baris lirik</string>
   <string name="morphe_music_lyrics_mini_encapsulation_summary">Format baris lirik di miniplayer dan MediaSession. {lrc} adalah barisnya dan {n} adalah berapa kali baris tersebut dinyanyikan secara berurutan. Teks di antara titik dua hanya ditampilkan saat baris berulang. Gunakan \\: untuk titik dua</string>
   <string name="morphe_music_lyrics_mini_encapsulation_invalid">Format harus mengandung {lrc}</string>
-  <string name="morphe_music_lyrics_mini_track_format_menu_summary">Templat baris artis dan waktu animasi</string>
+  <string name="morphe_music_lyrics_mini_track_format_menu_summary">Format baris judul lagu dan artis di Pemutar mini dan MediaSession, serta waktu animasi</string>
   <string name="morphe_music_lyrics_mini_artist_min_label">Waktu layar minimum (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_max_label">Waktu layar maksimum (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Hanya untuk animasi multibaris. Pertahankan setiap frame setidaknya selama waktu minimum. Pada waktu maksimum, majukan baris artis meskipun lirik tetap sama</string>
@@ -1186,9 +1195,18 @@ Berlaku untuk kedua batas. Pada 1,75, empat karakter lebar penuh dihitung sebaga
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Menghapus tanda titik, koma, titik dua, dan titik koma di akhir baris lirik. Tanda tanya, tanda seru, elipsis, tanda kutip, dan kurung tetap dipertahankan</string>
   <string name="morphe_music_lyrics_han_form_title">Konversi bentuk bahasa Mandarin</string>
   <string name="morphe_music_lyrics_han_form_summary">Jika diaktifkan, mengikuti bahasa target terjemahan Anda untuk mengonversi lirik antara penulisan Sederhana dan Tradisional</string>
-  <string name="morphe_music_lyrics_text_size_title">Ukuran dan warna teks</string>
-  <string name="morphe_music_lyrics_text_size_summary">Ukuran dan warna teks lirik</string>
+  <string name="morphe_music_lyrics_text_size_title">Gaya teks</string>
+  <string name="morphe_music_lyrics_text_size_summary">Font, ukuran, dan warna teks lirik</string>
   <string name="morphe_music_lyrics_text_size_section_label">Ukuran teks</string>
+  <string name="morphe_music_lyrics_timing_offset_title">Offset waktu</string>
+  <string name="morphe_music_lyrics_timing_offset_summary">Offset waktu global, pemutar mini, dan perangkat output</string>
+  <string name="morphe_music_lyrics_timing_offset_hint">Untuk mengatur offset hanya untuk lagu saat ini, geser horizontal di atas tombol di bagian bawah panel lirik</string>
+  <string name="morphe_music_lyrics_device_offset_title">Offset waktu perangkat output</string>
+  <string name="morphe_music_lyrics_device_offset_summary">Output saat ini: %s</string>
+  <string name="morphe_music_lyrics_device_offset_hint">Disimpan untuk setiap output audio dan digunakan kembali saat output tersambung. Gunakan nilai positif jika lirik mendahului lagu pada output ini</string>
+  <string name="morphe_music_lyrics_device_offset_none">Output saat ini: Tidak diketahui atau speaker jaringan</string>
+  <string name="morphe_music_lyrics_device_offset_speaker">Speaker ponsel</string>
+  <string name="morphe_music_lyrics_device_offset_wired">Headphone kabel</string>
   <string name="morphe_music_lyrics_offset_ms_title">Offset waktu global</string>
   <string name="morphe_music_lyrics_offset_ms_summary">Lirik yang disinkronkan mengikuti pemutaran. Jika tidak selaras, sesuaikan pergeseran waktu. Geser lirik yang disinkronkan ke depan atau ke belakang. Gunakan nilai positif jika lirik mendahului lagu</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"Geser secara horizontal untuk mengatur offset sementara
@@ -1268,6 +1286,15 @@ Lirik berasal dari layanan pihak ketiga yang tidak berafiliasi, disponsori, atau
   <string name="morphe_music_lyrics_translation_provider_title">Terjemahan</string>
   <string name="morphe_music_lyrics_romanization_provider_title">Romanisasi atau transliterasi</string>
   <string name="morphe_music_lyrics_romanization_provider_ai_hint">Pilih bahasa mana yang mendapatkan furigana atau panduan pengucapan di atas karakter</string>
+  <string name="morphe_music_lyrics_text_size_ai_hint">Gaya teks lirik: ukuran font dalam sp, warna teks (default putih, warna album, Amber, Coral, Mint, Sky, Lavender, Warm white, Black, warna kustom), dan font ttf atau otf kustom yang diunggah, untuk panel dan layar penuh secara terpisah atau keduanya sekaligus</string>
+  <string name="morphe_music_lyrics_panel_bg_mode_ai_hint">Gaya latar belakang lirik: default, blur dinamis (animasi atau statis), sampul album, warna solid, foto kustom, atau karya seni animasi; animasikan latar belakang dinamis; preset warna latar belakang dan warna kustom; latar belakang panel dan layar penuh terpisah</string>
+  <string name="morphe_music_lyrics_animation_style_ai_hint">Gaya sorotan kata (Halus, Tajam, Karakter, Karaoke) dan animasi gulir (Sederhana, Spring, Santai)</string>
+  <string name="morphe_music_lyrics_save_format_ai_hint">File mana yang ditulis saat menyimpan lirik: hanya file sumber asli, TTML, LRC, atau semua format</string>
+  <string name="morphe_music_lyrics_mini_char_limit_ai_hint">Batas lirik pemutar mini: jumlah karakter maksimum per baris lirik, panjang nama artis, dan bobot lebar baris</string>
+  <string name="morphe_music_lyrics_mini_track_format_ai_hint">Templat trek pemutar mini serta waktu tampil nama artis minimum dan maksimum dalam milidetik</string>
+  <string name="morphe_music_lyrics_translation_language_ai_hint">Bahasa target untuk terjemahan lirik, termasuk furigana ruby Jepang dan kamus lokal Kuromoji, Sudachi, Unidict, Pinyin, Jieba, CLDR</string>
+  <string name="morphe_music_lyrics_romanize_language_ai_hint">Bahasa untuk romanisasi lirik dan panduan pelafalan, termasuk ruby Jepang, Kuromoji, Sudachi, dan gaya pembacaan CLDR</string>
+  <string name="morphe_music_lyrics_timing_offset_ai_hint">Offset waktu global untuk lirik tersinkronisasi, pemutar mini dan offset baris berikutnya MediaSession, offset waktu per perangkat output yang diterapkan otomatis saat rute audio berubah, serta offset per lagu sementara yang diatur dengan menggeser di lirik</string>
   <string name="morphe_music_lyrics_romanization_provider_local">Kamus Luring</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">Daftar Kata Rime</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">Transliterator ICU</string>
@@ -1620,6 +1647,35 @@ Lirik berasal dari layanan pihak ketiga yang tidak berafiliasi, disponsori, atau
   <string name="morphe_music_smart_downloads_only_opened">Hanya dibuka, dilupakan setelah hari ini</string>
   <string name="morphe_music_smart_downloads_clear_opened">Hapus yang belum diputar</string>
   <string name="morphe_music_smart_downloads_toast_opened_cleared">%s lagu yang belum diputar telah dihapus</string>
+  <string name="morphe_music_smart_downloads_sync_category_title">Pencadangan &amp; sinkronisasi cloud</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_title">Sinkronisasi akun Google</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_summary">Cadangkan dan pulihkan lagu dari Unduhan pintar secara otomatis, beserta nama, suka, dan riwayat putarnya, dalam deskripsi daftar putar pribadi akun YouTube Anda</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_title">Pencadangan otomatis</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_daily">Harian</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_weekly">Mingguan</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_monthly">Bulanan</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_manual">Manual saja</string>
+  <string name="morphe_music_smart_downloads_sync_now_title">Cadangkan sekarang</string>
+  <string name="morphe_music_smart_downloads_sync_now_summary">Simpan lagu dari Smart downloads ke akun Anda</string>
+  <string name="morphe_music_smart_downloads_sync_never">Cadangan terakhir: Tidak pernah</string>
+  <string name="morphe_music_smart_downloads_sync_last_format">Cadangan terakhir: %s</string>
+  <string name="morphe_music_smart_downloads_restore_now_title">Pulihkan dari akun Google</string>
+  <string name="morphe_music_smart_downloads_restore_now_summary">Tambahkan lagu dari cadangan ke lagu di perangkat ini</string>
+  <string name="morphe_music_smart_downloads_sync_backing_up">Mencadangkan Smart downloads…</string>
+  <string name="morphe_music_smart_downloads_sync_restoring">Memeriksa akun Anda untuk mencari cadangan…</string>
+  <string name="morphe_music_smart_downloads_sync_session_not_ready">Masuk dan buka Beranda atau putar lagu terlebih dahulu, lalu coba lagi</string>
+  <string name="morphe_music_smart_downloads_sync_backup_success">%s lagu dari Smart downloads telah dicadangkan ke akun Anda</string>
+  <string name="morphe_music_smart_downloads_sync_backup_failed">Pencadangan gagal. Periksa koneksi dan coba lagi</string>
+  <string name="morphe_music_smart_downloads_sync_restore_failed">Pemulihan gagal. Periksa koneksi dan coba lagi</string>
+  <string name="morphe_music_smart_downloads_sync_no_songs">Smart downloads tidak memiliki lagu untuk dicadangkan</string>
+  <string name="morphe_music_smart_downloads_sync_no_backup_found">Tidak ada cadangan yang ditemukan di akun ini</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_title">Cadangan tidak ditemukan</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_message">"Daftar putar cadangan perangkat ini tidak ditemukan di akun ini. Daftar tersebut telah diubah atau dihapus, atau akun lain sedang masuk.
+
+Gunakan akun ini untuk pencadangan mulai sekarang?"</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">Hai, saya kembali dengan Favorit Anda! Memulihkan %1$s lagu (%2$s dimasukkan ke antrean unduhan).</string>
+  <string name="morphe_music_smart_downloads_sync_banner_title">Hai, saya kembali dengan Favorit Anda!</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">Saya juga merindukan Anda! Smart downloads favorit Anda sudah kembali di sini.</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">misalnya sembunyikan tombol upgrade, tampilkan lirik, lewati segmen sponsor</string>
   <string name="morphe_settings_assistant_offtopic_note">Saya hanya menemukan setelan untuk menyesuaikan dan memodifikasi aplikasi YouTube Music. Coba sesuatu seperti \"sembunyikan tombol upgrade\" atau \"tampilkan lirik\"</string>

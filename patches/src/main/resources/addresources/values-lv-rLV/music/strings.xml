@@ -212,6 +212,8 @@ Eksporta mapi: %s"</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Slēpt sadaļu \"Jums var patikt arī\"</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Slēpt plauktu \"Tavas lejupielādētās datnes\"</string>
   <string name="morphe_music_hide_audio_video_toggle_title">Slēpt Audio / Video pārslēgumu</string>
+  <string name="morphe_music_hide_player_arrows_title">Slēpt spēlētāja bēles</string>
+  <string name="morphe_music_hide_player_arrows_summary">Slēpj salūkšanas pogas bēles, dziesmas nosaukumu un tiešraides vārdus. Pieskaršanās tiem joprojām darbojas</string>
   <string name="morphe_music_hide_repeat_button_title">Slēpt atkārtošanas pogu</string>
   <string name="morphe_music_hide_shuffle_button_title">Slēpt nejaušas secības pogu</string>
   <string name="morphe_music_hide_comments_context_title">Slēpt konteksta ziņojumu</string>
@@ -758,17 +760,17 @@ Datubāze ir licencēta saskaņā ar ODC Open Database License (ODbL). Soul Over
   <string name="morphe_music_lyrics_source_all_disabled">Visi pakalpojumu sniedzēji ir deaktivēti - iebūvētie teksti un iekļautie teksti</string>
   <string name="morphe_music_lyrics_source_reset_title">Atiestatīt nodrošinātāju secību?</string>
   <string name="morphe_music_lyrics_source_reset_message">Atjaunot nodrošinātājus noklusējuma prioritātes secībā</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"Rime vārdu sarakstam ir nepieciešams arī UniDict: bezsaistes vārdnīcas nodrošinātājā atzīmējiet \"Ķīnas un kantonešu rakstzīmes (UniDict)\" un ļaujiet lejupielādei pabeigties. Bez tā saraksts, kas nolasa rakstzīmes, nedos izrunu.
+  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist arī prasa UniDict: sadaļā Offline Dictionary provider atzīmējiet \"Chinese and Cantonese characters (UniDict)\" un vispirms ļaujiet tam pabeigt lejupielādi. Bez tā saraksts, kas nolasa rakstzīmes, nedod lasījumu.
 
-Atzīmējiet sarakstus, kurus Rime vārdu sarakstam jānolasa, pēc tam nospiediet Saglabāt, lai tos lejupielādētu. Pievienotais saraksts tiek dzēsts, ja tā atzīme tiek noņemta.
+Atzīmējiet sarakstus, ko Rime Wordlist jānolasa, un pēc tam pieskarieties Saglabāt, lai tos lejupielādētu. Pievienotu sarakstu noņem, ja to noņemat no atzīmes.
 
-Katrs saraksts ir jūsu vārdu un izrunas tabula, .dict.yaml fails ar rindām kā:
+Katrs saraksts ir jūsu pašu vārda-lasījuma tabula, .dict.yaml fails ar rindām, piemēram:
 字 ham
 典 din2
-Pirmā kolonna ir vārds, otrā - tā izruna; papildu kolonnas un rindas bez tabulācijas zīmes tiek ignorētas."</string>
+Cilnes atdala kolonnas: vārds, tā lasījums un pēc izvēles šī lasījuma svars. Rindas, kas sākas ar #, tiek ignorētas. Arī saraksti, ko importē galvene, tiek lejupielādēti."</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">Augstāk minētajai valodai nav atlasīta Rime vārdu saraksta. Pieskarieties šim nosaukumam, lai atlasītu vienu, vai izvēlieties valodu, kurai ir saraksts</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">Pievienot Rime vārdu sarakstu</string>
-  <string name="morphe_music_lyrics_rime_dict_add_hint">.dict.yaml fails vai zip arhīvs, kas to satur, ar rindām kā 字 ham un 典 din2. Saraksts tiek augūts, kad jūs to atzīmējat un nospiežat Saglabāt, un tā licence ir jūsu pārbaudei</string>
+  <string name="morphe_music_lyrics_rime_dict_add_hint">A .dict.yaml fails vai zip arhīvs, kurā ir šāds fails, ar rindām, piemēram, 字 ham un 典 din2. Cilnes atdala vārdu, tā lasījumu un pēc izvēles šī lasījuma svaru. Arī saraksti, ko importē galvene, tiek lejupielādēti. Saraksts tiek ielādēts, kad to atzīmējat un pieskaraties Saglabāt, un par tā licenci jāpārliecinās pašam</string>
   <string name="morphe_music_lyrics_rime_dict_field_code">Valodas kods</string>
   <string name="morphe_music_lyrics_rime_dict_field_code_hint">Divas vai trīs burts, piemēram, hak vai wuu</string>
   <string name="morphe_music_lyrics_rime_dict_field_label_hint">Rādīts zem lasīšanas, kā piemēram, Hakka (Meixian) valodā</string>
@@ -791,6 +793,7 @@ Pirmā kolonna ir vārds, otrā - tā izruna; papildu kolonnas un rindas bez tab
   <string name="morphe_music_lyrics_rime_dict_ready_toast">Vārdu saraksti gatavi (%s ieraksti)</string>
   <string name="morphe_music_lyrics_rime_dict_building">Vārdu saraksta lasīšana: %s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">Vārdu saraksta lejupielāde neizdevās - nospiediet Saglabāt, lai mēģinātu vēlreiz</string>
+  <string name="morphe_music_lyrics_rime_dict_partial">Vārdu saraksti gatavi (%1$s ierakstu), %2$s neizdevās - lai mēģinātu vēlreiz, pieskarieties Saglabāt</string>
   <string name="morphe_music_lyrics_clear_cache_title">Notīrīt saglabātos dziesmu tekstus</string>
   <string name="morphe_music_lyrics_clear_cache_done">Notīrīts %s MB</string>
   <string name="morphe_music_lyrics_cache_loading_summary">Aprēķina kešatmiņas izmēru…</string>
@@ -923,7 +926,7 @@ Obligātie sīkfaili: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Rādīt pilnekrāna pogu</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Rokas skrollinga laikā rāda pogu, kas paplašina dziesmu vārdus pilnā ekrānā</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Vāks ainavas režīma pilnekrānā</string>
-  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Albi tēlavārklis tiek rādīts blakus dziesmu tekstam ainavas režīmā; izslēdziet, lai teksts aizņemtu visu platumu</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Ainavas režīmā blakus dziesmu tekstam rāda albuma vāku; izslēdziet, lai dziesmu teksts izmantotu visu platumu. Vāks darbojas arī kā vienkārša atskaņošanas vadība: velciet pa kreisi vai pa labi, lai pārslēgtu celiņus, velciet uz augšu vai uz leju, lai pārslēgtu nosaukumu un izpildītāju, pieskarieties, lai atskaņotu vai pauzētu, un ilgi turiet, lai pārslēgtu vāka stilus</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Dziesmu vārdi pilnā ekrānā</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Iziet no pilnā ekrāna</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Iespējot transliterāciju</string>
@@ -945,7 +948,6 @@ Obligātie sīkfaili: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_custom_font_title">Pielāgots dziesmu teksta fonts</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">Noklusējuma sistēmas fonts (pieskarieties, lai augšupielādētu .ttf vai .otf fonta failu)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Aktīvais fonts: %s</string>
-  <string name="morphe_music_lyrics_custom_font_dialog_message">Augšupielādējiet .ttf vai .otf fonta failu (piemēram, SF Pro Bold, Inter Bold vai Inter ExtraBold) no ierīces atmiņas, lai izmantotu to dziesmas vārdu skatījumā</string>
   <string name="morphe_music_lyrics_custom_font_choose">Augšupielādēt fontu</string>
   <string name="morphe_music_lyrics_custom_font_reset">Atiestatīt uz noklusējumu</string>
   <string name="morphe_music_lyrics_custom_font_applied">Pielāgotais dziesmu teksta fonts piemērs: %s</string>
@@ -1005,9 +1007,10 @@ Obligātie sīkfaili: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">Vārdu mākoņa īpašvārdi</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">Vārdi, kas izlaisti no vietējā vārdu mākoņa. Pieskarieties, lai rediģētu</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">Īpašvārdi (atdalīti ar komatu, iztelci vai jaunu rindu)</string>
+  <string name="morphe_music_lyrics_tuning_params_title">Vizuālie pielāgošanas parametri</string>
+  <string name="morphe_music_lyrics_tuning_params_summary">Precīzi noregulējiet dziesmu teksta animāciju, izmēru un atstarpes</string>
   <string name="morphe_music_lyrics_cover_style_params_title">Vāka stila parametri</string>
-  <string name="morphe_music_lyrics_cover_style_params_summary">Visi vāka priekšiestatīšanās parametri vienā JSON. Pieskarieties, lai rediģētu</string>
-  <string name="morphe_music_lyrics_cover_style_params_label">Parametru JSON</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">Precīzi noregulējiet katra vāka stila izskatu</string>
   <string name="morphe_music_lyrics_share_story_loading">Veido stāstu…</string>
   <string name="morphe_music_lyrics_share_story_failed">Neizdevās izveidot stāstu</string>
   <string name="morphe_music_lyrics_share_source_line">Ģenerēts no %s</string>
@@ -1048,7 +1051,6 @@ Obligātie sīkfaili: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_word_sync_title">Izcelt sinhronizētos vārdus vai zilbes</string>
   <string name="morphe_music_lyrics_word_sync_summary">Priekšroka tiek dota tekstiem vārds pa vārdam, ja tie ir pieejami. Ja tekstam ir vārdu laiki, katrs vārds vai zilbe tiek izcelta atbilstoši mūzikai</string>
   <string name="morphe_music_lyrics_word_animation_mode_title">Vārdu izcelšanas stils</string>
-  <string name="morphe_music_lyrics_word_anim_style_label">Izcelšanas stils</string>
   <string name="morphe_music_lyrics_word_anim_smooth">Gluda pāreja un mirdzēšana</string>
   <string name="morphe_music_lyrics_word_anim_smooth_desc">Mīksts gradienta pāreja ar subtīlu pacelšanu, mērogu un spīdumu pie turētiem vārdiem</string>
   <string name="morphe_music_lyrics_word_anim_sharp">Asa pāreja</string>
@@ -1057,16 +1059,18 @@ Obligātie sīkfaili: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_word_anim_character_desc">Izgaismo katru vārdu vai vienību uzreiz, kad sākas tā laika zīmīte</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Izceļ tikai aktīvo vārdu un atkal aptumšo iepriekšējos vārdus</string>
+  <string name="morphe_music_lyrics_animation_style_title">Animācijas stils</string>
+  <string name="morphe_music_lyrics_animation_style_summary">Vārdu izcelšanas un ritināšanas animācija</string>
+  <string name="morphe_music_lyrics_animation_word_sync_off_hint">Ieslēdziet vārdu pa vārdam dziesmu tekstus, lai izvēlētos izcelšanas stilu</string>
   <string name="morphe_music_lyrics_scroll_animation_title">Ritināšanas animācija</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">Simple</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Spring</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Relaxed</string>
-  <string name="morphe_music_lyrics_scroll_animation_style_label">Animācijas stils</string>
   <string name="morphe_music_lyrics_scroll_animation_simple_desc">Pārvieto visas rindas kopā ar tiešu ritināšanu, taupot akumulatoru lēnākās ierīcēs</string>
   <string name="morphe_music_lyrics_scroll_animation_spring_desc">Pārvieto katru rindu nedaudz pēc rindas virs tās, izmantojot vienmērīgu atsperes līkni</string>
   <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Ritina lēnāk ar maigu viļņojumu un neaktīvās rindas saglabā pilnā izmērā</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Izplūrināt neaktīvas rindas</string>
-  <string name="morphe_music_lyrics_blur_inactive_summary">Maigi izplūrina katru rindu, kas pašlaik netiek dzīdzāta, jo tālāk tā ir, jo vairāk (Android 12 un jaunākās versijas). Pirms Android 12 neaktīvas rindas paliek skaidras</string>
+  <string name="morphe_music_lyrics_blur_inactive_summary">Viegli aizmiglo katru rindu, kuru šobrīd nedzied, jo tālāk, jo vairāk (Android 12 un jaunākām versijām). Diapazonu un intensitāti var mainīt sadaļā Vizuālie pielāgošanas parametri. Pirms Android 12 neaktīvās rindas paliek asas</string>
   <string name="morphe_music_lyrics_gap_dots_title">Rādīt instrumentālo pauzes punktus</string>
   <string name="morphe_music_lyrics_gap_dots_summary">Rāda trīs punktus starp rindām garas instrumentālas pauzes laikā, kas piepilda, kad pauze beidzas</string>
   <string name="morphe_music_lyrics_focus_spotlight_title">Vairāk aptumšināt tālākās rindas</string>
@@ -1101,8 +1105,13 @@ Obligātie sīkfaili: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_panel_bg_photo_applied">Pielagots dziesmu teksta fona fotoattēls saglabāts</string>
   <string name="morphe_music_lyrics_appearance_separate_title">Atsevišķi panele un piln ekrāna režīms</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Izmantot dažādus fona stilus dziesmu teksta panelei un piln ekrāna režīmam</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">Izmantot dažādu teksta izmēru un krāsu dziesmu vārdu panelei un piln ekrāna režīmam</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Izmantot citu teksta stilu dziesmu teksta panelim un pilnekrāna dziesmu tekstam</string>
+  <string name="morphe_music_lyrics_surface_panel">Panelis</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Piln ekrāna režīms</string>
+  <string name="morphe_music_lyrics_surface_pair_summary">Panelis: %1$s · Pilnekrāns: %2$s</string>
+  <string name="morphe_music_lyrics_panel_bg_scope_both_short">Abi</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Dinamisks (animēts)</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dinamisks (statisks)</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Teksta krāsa</string>
   <string name="morphe_music_lyrics_text_color_auto">Albūma krāsa</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Dzintara</string>
@@ -1153,7 +1162,7 @@ Obligātie sīkfaili: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_mini_encapsulation_title">Teksta rindas formāts</string>
   <string name="morphe_music_lyrics_mini_encapsulation_summary">Dziesmas teksta rindas formāts miniaturizētā spēlētājā un MediaSession. {lrc} ir rinda un {n} ir skaits, cik reizes pēc kārtas tā tiek dziedāta. Teksts starp divpunktiem tiek rādīts tikai tad, ja rinda atkārtojas. Divpunktiem izmantojiet \\:</string>
   <string name="morphe_music_lyrics_mini_encapsulation_invalid">Formātam jāsatur {lrc}</string>
-  <string name="morphe_music_lyrics_mini_track_format_menu_summary">Mākslinieka rindas šablons un animācijas laiks</string>
+  <string name="morphe_music_lyrics_mini_track_format_menu_summary">Dziesmas nosaukuma un izpildītāja rindas formāts mini atskaņotājā un MediaSession, kā arī animācijas laiks</string>
   <string name="morphe_music_lyrics_mini_artist_min_label">Minimālais ekrāna laiks (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_max_label">Maksimālais ekrāna laiks (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Tikai daudzrindu animācijām. Saglabājiet katru kadru vismaz minimālo laiku. Pie maksimālā laika virziet mākslinieka rindu tālāk pat tad, ja dziesmas teksts paliek nemainīgs</string>
@@ -1186,9 +1195,18 @@ Sadalīt aizpildīto trekā formātu cikliski mainīgajos kadros. 0 izslēdz sad
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Noņem punktus, komatus, divpunktus un semikolus dziesmas vārdu rindas beigās. Jautājuma zīmes, izsaukuma zīmes, daudzpunktes, pēdiņas un iekavas paliek</string>
   <string name="morphe_music_lyrics_han_form_title">Ķīniešu rakstzīmju konversija</string>
   <string name="morphe_music_lyrics_han_form_summary">Ja šī opcija ir iespējota, tekstu konvertē starp vienkāršotu un tradicionālo rakstību atkarībā no jūsu izvēlētās tulkošanas mērķvalodas</string>
-  <string name="morphe_music_lyrics_text_size_title">Teksta izmērs un krāsa</string>
-  <string name="morphe_music_lyrics_text_size_summary">Dziesmu vārdu teksta izmērs un krāsa</string>
+  <string name="morphe_music_lyrics_text_size_title">Teksta stils</string>
+  <string name="morphe_music_lyrics_text_size_summary">Dziesmu teksta fonts, izmērs un krāsa</string>
   <string name="morphe_music_lyrics_text_size_section_label">Teksta izmērs</string>
+  <string name="morphe_music_lyrics_timing_offset_title">Laika nobīde</string>
+  <string name="morphe_music_lyrics_timing_offset_summary">Globālā, mini atskaņotāja un izvades ierīces laika nobīde</string>
+  <string name="morphe_music_lyrics_timing_offset_hint">Lai iestatītu nobīdi tikai pašreizējai dziesmai, pavelciet horizontāli pa pogām dziesmu teksta paneļa apakšā</string>
+  <string name="morphe_music_lyrics_device_offset_title">Izvades ierīces laika nobīde</string>
+  <string name="morphe_music_lyrics_device_offset_summary">Pašreizējā izvade: %s</string>
+  <string name="morphe_music_lyrics_device_offset_hint">Saglabāts katrai audio izvadei un tiek atkārtoti izmantots, kad izvade ir pievienota. Izmantojiet pozitīvu vērtību, ja dziesmas teksts šajā izvadē notiek ātrāk par dziesmu</string>
+  <string name="morphe_music_lyrics_device_offset_none">Pašreizējā izvade: nezināma vai tīkla skaļrunis</string>
+  <string name="morphe_music_lyrics_device_offset_speaker">Tālruņa skaļrunis</string>
+  <string name="morphe_music_lyrics_device_offset_wired">Vadu austiņas</string>
   <string name="morphe_music_lyrics_offset_ms_title">Globāls laika novīkums</string>
   <string name="morphe_music_lyrics_offset_ms_summary">Sinhronizētie teksti seko atskaņošanai. Ja tie novirzās, pielāgojiet laika nobīdes vērtību. Pārvietojiet sinhronizētos tekstus uz priekšu vai atpakaļ. Izmantojiet pozitīvu vērtību, ja teksti skrien priekšā dziesmai</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"Slīdzējat horizontāli, lai iestatītu īslaicīgu novēkšanās
@@ -1268,6 +1286,15 @@ Dziesmu teksti nāk no trešo pušu pakalpojumiem, kas nav saistīti ar Morphe, 
   <string name="morphe_music_lyrics_translation_provider_title">Tulkojums</string>
   <string name="morphe_music_lyrics_romanization_provider_title">Romanizācija vai transliterācija</string>
   <string name="morphe_music_lyrics_romanization_provider_ai_hint">Izvēlieties, kurai valodai pievienot furiganu vai izrunas palīdzību virs rakstzīmēm</string>
+  <string name="morphe_music_lyrics_text_size_ai_hint">Dziesmu teksta teksta stils: fonta izmērs sp, teksta krāsa (noklusējuma balta, albuma krāsa, Amber, Coral, Mint, Sky, Lavender, Silti balta, Melna, pielāgota krāsa) un pielāgots augšupielādēts ttf vai otf fonts, atsevišķi panelim un pilnekrānam vai abiem kopā</string>
+  <string name="morphe_music_lyrics_panel_bg_mode_ai_hint">Dziesmu teksta fona stils: noklusējuma, dinamiska izplūšana (animēta vai statiska), albuma vāks, vienmērīga krāsa, pielāgots foto vai animēts mākslas darbs; dinamiska fona animēšana; fona krāsu iestatījumi un pielāgota krāsa; atsevišķs panelis un pilnekrāna fons</string>
+  <string name="morphe_music_lyrics_animation_style_ai_hint">Vārdu izcelšanas stils (Smooth, Sharp, Character, Karaoke) un ritināšanas animācija (Simple, Spring, Relaxed)</string>
+  <string name="morphe_music_lyrics_save_format_ai_hint">Kādi faili tiek saglabāti, saglabājot dziesmu tekstu: tikai oriģinālais avota fails, TTML, LRC vai visi formāti</string>
+  <string name="morphe_music_lyrics_mini_char_limit_ai_hint">Mini atskaņotāja dziesmu teksta ierobežojumi: maksimālais rakstzīmju skaits vienā dziesmu teksta rindā, izpildītāja vārda garums un rindas platuma svars</string>
+  <string name="morphe_music_lyrics_mini_track_format_ai_hint">Mini atskaņotāja celiņa šablons un izpildītāja rādīšanas minimālais un maksimālais laiks milisekundēs</string>
+  <string name="morphe_music_lyrics_translation_language_ai_hint">Mērķa valoda dziesmu tekstu tulkojumiem, tostarp japāņu ruby furigana un vietējām vārdnīcām Kuromoji, Sudachi, Unidict, Pinyin, Jieba, CLDR</string>
+  <string name="morphe_music_lyrics_romanize_language_ai_hint">Valoda dziesmu tekstu romanizācijai un izrunas norādēm, tostarp japāņu ruby, Kuromoji, Sudachi un CLDR lasījuma stilam</string>
+  <string name="morphe_music_lyrics_timing_offset_ai_hint">Globālā laika nobīde sinhronizētiem dziesmu tekstiem, mini atskaņotājam un MediaSession nākamās rindas nobīde, katrai izvades ierīcei automātiski piemērotā laika nobīde, mainot audio maršrutu, un pagaidu dziesmas nobīde, ko iestata, velkot pa dziesmu tekstu</string>
   <string name="morphe_music_lyrics_romanization_provider_local">Bezsaistes vārdnīca</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">Rime vārdu saraksts</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">ICU transliterators</string>
@@ -1620,6 +1647,35 @@ Dziesmu teksti nāk no trešo pušu pakalpojumiem, kas nav saistīti ar Morphe, 
   <string name="morphe_music_smart_downloads_only_opened">Tikai atvērta, pēc šodienas aizmirsta</string>
   <string name="morphe_music_smart_downloads_clear_opened">Notīrīt neatskaņotās</string>
   <string name="morphe_music_smart_downloads_toast_opened_cleared">%s neatskaņotas dziesmas notīrītas</string>
+  <string name="morphe_music_smart_downloads_sync_category_title">Mākoņa rezervēšana &amp; sinhronizēšana</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_title">Google konta sinhronizēšana</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_summary">Automātiski rezervējiet un atjaunojiet viedās lejupielādes dziesmas, to nosērumus, patīkumus un atskaņošanas vēsturi jūsu YouTube konta privātā saraksta aprakstā</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_title">Automātiskā rezervēšana</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_daily">Katru dienu</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_weekly">Ik nedēļu</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_monthly">Ik mēnesi</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_manual">Tikai manuāli</string>
+  <string name="morphe_music_smart_downloads_sync_now_title">Dublēt tagad</string>
+  <string name="morphe_music_smart_downloads_sync_now_summary">Saglabāt Smart downloads dziesmas savā kontā</string>
+  <string name="morphe_music_smart_downloads_sync_never">Pēdējā dublēšana: nekad</string>
+  <string name="morphe_music_smart_downloads_sync_last_format">Pēdējā dublēšana: %s</string>
+  <string name="morphe_music_smart_downloads_restore_now_title">Atjaunot no Google konta</string>
+  <string name="morphe_music_smart_downloads_restore_now_summary">Pievienot dublējuma dziesmas šajā ierīcē esošajām dziesmām</string>
+  <string name="morphe_music_smart_downloads_sync_backing_up">Smart downloads dublēšana…</string>
+  <string name="morphe_music_smart_downloads_sync_restoring">Notiek dublējuma meklēšana jūsu kontā…</string>
+  <string name="morphe_music_smart_downloads_sync_session_not_ready">Vispirms pierakstieties un atveriet sākumlapu vai atskaņojiet dziesmu, pēc tam mēģiniet vēlreiz</string>
+  <string name="morphe_music_smart_downloads_sync_backup_success">%s Smart downloads dziesmas dublētas jūsu kontā</string>
+  <string name="morphe_music_smart_downloads_sync_backup_failed">Dublēšana neizdevās. Pārbaudiet savienojumu un mēģiniet vēlreiz</string>
+  <string name="morphe_music_smart_downloads_sync_restore_failed">Atjaunošana neizdevās. Pārbaudiet savienojumu un mēģiniet vēlreiz</string>
+  <string name="morphe_music_smart_downloads_sync_no_songs">Smart downloads nav dziesmu, ko dublēt</string>
+  <string name="morphe_music_smart_downloads_sync_no_backup_found">Šajā kontā dublējums nav atrasts</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_title">Dublējums nav atrasts</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_message">"Šim ierīcei paredzētais dublējuma atskaņošanas saraksts šajā kontā nav atrasts. Tas ir mainīts vai dzēsts, vai arī ir pierakstīts cits konts.
+
+Vai no šī brīža izmantot šo kontu dublēšanai?"</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">Sveiki, esmu atpakaļ ar jūsu izlasi! Atjaunotas %1$s dziesmas (%2$s pievienotas lejupielādes rindai).</string>
+  <string name="morphe_music_smart_downloads_sync_banner_title">Sveiki, esmu atpakaļ ar jūsu izlasi!</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">Arī es ilgojos pēc jums! Jūsu iecienītākās Smart downloads dziesmas ir atkal šeit.</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">piem. slēpt iespējas pogu, rādīt dziesmu vārdus, izlaikt sponsorētos segmentus</string>
   <string name="morphe_settings_assistant_offtopic_note">Es atrodu tikai iestatījumus YouTube Music lietotnes pielagošanai un moduļēšanai. Pamēģiniet kaut ko tādu kā \"slēpt atjaunināšanas pogu\" vai \"rādīt vārdus\"</string>

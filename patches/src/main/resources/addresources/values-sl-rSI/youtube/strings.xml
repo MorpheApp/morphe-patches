@@ -66,6 +66,9 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 in VP9</string>
   <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 in AV1</string>
   <string name="morphe_cast_ad_free_failed">Ni bilo mogoče predvajati na %s</string>
+  <string name="morphe_cast_ad_free_min_quality_title">Minimalna kakovost predvajanja</string>
+  <string name="morphe_cast_ad_free_min_quality_summary">Uporabi to kakovost ali višjo, če je na voljo. Višje nastavitve lahko povzročijo prednalaganje</string>
+  <string name="morphe_cast_ad_free_min_quality_entry_none">Brez minimalne</string>
   <string name="morphe_cast_ad_free_no_streams">Tega videa ni mogoče predvajati brez oglasov. V živo prenose niso podprti</string>
   <string name="morphe_cast_ad_free_notification_channel">Predvajanje brez oglasov</string>
   <string name="morphe_cast_ad_free_pause">Zaknap</string>
@@ -73,6 +76,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_preparing">Priprava videa za %s</string>
   <string name="morphe_cast_ad_free_quality_title">Kvaliteta videa</string>
   <string name="morphe_cast_ad_free_quality_summary">Na napravo Cast je poslana najvišja kvaliteta. Ko je omrežje počasno, se predvaja nižja kvaliteta</string>
+  <string name="morphe_cast_ad_free_read_ahead_title">Prednalaganje med predvajanjem</string>
+  <string name="morphe_cast_ad_free_read_ahead_summary">Naloži do 20 sekund vnaprej, da zmanjša padec kakovosti pri povezavah z visoko zakasnitvijo. Iskanje lahko porabi dodatne podatke</string>
   <string name="morphe_cast_ad_free_stop">Ustavi predvajanje</string>
   <string name="morphe_disable_tv_autoconnect_title">Onemogoči samodejno povezovanje s TV-jem</string>
   <string name="morphe_disable_tv_autoconnect_summary">Aplikacija se ne poveže samodejno s TV-jem, ki predvaja video z istim računom, in ne odpre daljinskega upravljalnika za TV</string>
@@ -241,6 +246,8 @@ Izvozna mapa: %s"</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_title">Možnost pritisni za povleko je vklopljena</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">Izklopi možnost pritisni za povleko</string>
   <string name="morphe_hold_gesture_screen_unlock">Klikni za odklenitev</string>
+  <string name="morphe_hold_gesture_slide_to_seek_summary">Ni v uporabi, ko je vklopljena možnost povleko za iskanje</string>
+  <string name="morphe_hold_gesture_slide_to_seek_toast">Gesta držanja ni v uporabi, ko je vklopljena možnost povleko za iskanje</string>
   <string name="morphe_hold_gesture_speed_max_title">Najvišja hitrost</string>
   <string name="morphe_hold_gesture_speed_max_summary">Najvišja hitrost, ki jo lahko doseže vlečenje (do 8)</string>
   <string name="morphe_hold_gesture_speed_min_title">Najpočasnejša hitrost</string>
@@ -848,7 +855,7 @@ Za dostop do nastavitev omogočite gumb za nastavitve preko:
   <string name="morphe_glass_player_control_buttons_title">Ozadje steklenih kontrolnikov predvajalnika</string>
   <string name="morphe_glass_player_control_buttons_summary">Označi ozadje kontrolnikov predvajalnika kot zmrlto steklo. Spodaj izberite, kje ga želite uporabiti. Zahteva Android 12 ali novejši</string>
   <string name="morphe_glass_player_controls_player_buttons_title">Gumbi predvajalnika</string>
-  <string name="morphe_glass_player_controls_player_buttons_summary">Označi gumbe predvajalnika in čas videoposnetka kot steklo</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Izriše gumbe predvajalnika, čas videa in besedila sličic v vrici iskanja kot steklo</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_title">Gumbi mini-predvajalnika</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Označi gumbe minimalističnega mini-predvajalnika kot steklo in omogoči tekoče steklo za gumbe vseh mini-predvajalnikov</string>
   <string name="morphe_glass_player_controls_quick_actions_title">Hitre akcije v polnem zaslonu</string>
@@ -883,6 +890,16 @@ Za dostop do nastavitev omogočite gumb za nastavitve preko:
   <string name="morphe_auto_captions_style_entry_4">Pokaži, ko je izklopljen zvok</string>
   <string name="morphe_caption_known_audio_languages_title">Znani jeziki</string>
   <string name="morphe_caption_known_audio_languages_summary">Skrij samodejne podpise za jezike, ki jih razumete</string>
+  <string name="morphe_caption_channel_memory_title">Zapomni podpise po kanalih</string>
+  <string name="morphe_caption_channel_memory_summary">Zapomni si vašo ročno izbiro vklopa ali izklopa podpisov za vsak kanal v običajnih videih. Kanali brez shranjene izbire uporabljajo svoje samodejne nastavitve.</string>
+  <string name="morphe_caption_channel_memory_reset_title">Ponastavi izbire podpisov kanalov</string>
+  <string name="morphe_caption_channel_memory_reset_summary">Pozabi shranjene izbire podpisov za trenutni kanal ali vse kanale</string>
+  <string name="morphe_caption_channel_memory_reset_message">Pozabi shranjeno izbiro podpisov za trenutni kanal, da ponovno sledi samodejnim nastavitvama, ali pozabi izbire za vse kanale?</string>
+  <string name="morphe_caption_channel_memory_current_channel">Trenutni kanal</string>
+  <string name="morphe_caption_channel_memory_all_channels">Vsi kanali</string>
+  <string name="morphe_caption_channel_memory_reset_current_done">Izbira podnapisov za trenutni kanal je ponuljena</string>
+  <string name="morphe_caption_channel_memory_reset_empty">Shranjenih ni izbir podnapisov za kanale</string>
+  <string name="morphe_caption_channel_memory_reset_done">Izbire podnapisov za kanale so ponuljene</string>
   <string name="morphe_caption_regular_videos">Redni videi</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">Enako kot pri običajnih videoposnetkih</string>
   <string name="morphe_caption_link_shorts">Uporabi isto nastavitev za Shorts</string>
@@ -930,9 +947,9 @@ Za dostop do nastavitev omogočite gumb za nastavitve preko:
   <string name="morphe_community_captions_error">Skupnostnih podnapisov ni bilo mogoče naložiti. Trenutni podnapisi bodo ohranjeni</string>
   <string name="morphe_community_captions_ready">Za ta videoposnetek so nastavljeni skupnostni podnapisov</string>
   <string name="morphe_captions_about_automatic_visibility_title">Samodejna vidnost</string>
-  <string name="morphe_captions_about_automatic_visibility_summary">"Privzeto sledi YouTube. Če želite za Shorts izbrati drug način, odprite Samodejne podnapise in izklopite \"Uporabi isto nastavitev za Shorts\". Izberite način na vsakem zavihku in nato tapnite Shrani.
+  <string name="morphe_captions_about_automatic_visibility_summary">"Privzeto sledi YouTube. Če želite za Shorts izbrati drug način, odprite Samodejni podnapisy in izklopite \"Uporabi isto nastavitev za Shorts\". Na vsakem zavihku izberite način in nato tapnite Shrani.
 
-Gumb CC spremeni vidnost za trenutni video. Naslednji video uporabi svojo samodejno nastavitev."</string>
+Gumb CC spremeni vidnost za trenutni videoposnetek. Če je možnost Pomni podnapise po kanalih vklopljena, se izbire za običajne videoposnetke shranijo za tisti kanal in nadomestijo njegovo samodejno nastavitev. Kanali brez shranjene izbire uporabljajo svojo samodejno nastavitev. Sprememba načina za običajne videoposnetke ali uporaba možnosti Ponulji izbire podnapisov za kanale ponulji shranjene izbire kanalov."</string>
   <string name="morphe_captions_about_languages_title">Nastavitve jezika</string>
   <string name="morphe_captions_about_languages_summary">"Uredite zaporedje prednostnih jezikov. Uporabljena bo prva razpoložljiva izbira. Jezik aplikacije sledi trenutnemu jeziku aplikacije; izvirni jezik videoposnetka pa sledi videoposnetku namesto fiksnemu jeziku.
 
@@ -940,11 +957,13 @@ Znani jeziki samodejno skrijejo omogočene podnapise, ko je trenutni jezik zvoka
 
 Uporabite meni Samodejno prevajanje za urejanje priljubljenih in izbiro, ali naj se prikažejo nedavni ali dodatni jeziki. Pred odhodom shranite spremembe jezika."</string>
   <string name="morphe_captions_about_bilingual_title">Dvojezična podpisanja</string>
-  <string name="morphe_captions_about_bilingual_summary">"Izberite sekundarni jezik. Če je v meniju predvajalnika že vklopljena možnost dvojezikovnih podnapisov, lahko to po ponovnem zagonsku aktivira prevod.
+  <string name="morphe_captions_about_bilingual_summary">"Izberite sekundarno jezik. Če so dvojezični podnapisi v meniju predvajalnika že vklopljeni, lahko to po ponovnem zaglabu aktivira prevod.
 
-napredeni zapisi ohranijo svoje časovni razmaki in sloge. Če zapisa ni na voljo ali se počasi nalaga, lahko Google ali Microsoft prevede katerikoli jezik. S tem se besedilo podnapisov pošlje v ta storitev.
+Naložene sledi ohranijo svoje časovne oznake in sloge. Če neka sled ni na voljo ali se počasi nalaga, lahko Google ali Microsoft prevede kateri koli jezik. S tem se besedilo podnapisov pošlje storitvi.
 
-Statusna sporočila vas obvestijo, ko se drugi jezik pripravlja ali pa ni na voljo"</string>
+Z vklopljeno možnostjo Zapomni si dvojezične podnapise po kanalih se stikalo za dvojezične podnapise v meniju predvajalnika shrani samo za tisti kanal, ne da bi spremenilo privzeto nastavitev za druge kanale. Kanali brez shranjene izbire ohranijo privzeto nastavitev.
+
+Statusna sporočila vas obvestijo, ko se drugi jezik pripravlja ali ni na voljo"</string>
   <string name="morphe_captions_about_stable_title">Stabilni bloki podpisov</string>
   <string name="morphe_captions_about_stable_summary">"Omogočite Stabilne bloke podpisov, da lahko podprte samodejne podpise berete v celotnih blokih namesto v pogosto spreminjajočih se fragmentih. Bloki sledijo originalnemu časovnemu razredu podpisov, tudi po iskanju.
 
@@ -1137,6 +1156,14 @@ Prepis mora biti na voljo. SRT in WebVTT uporabljata razpoložljive časovne ži
   <string name="morphe_dual_captions_enabled_title">Dvojazikodni podnapisi</string>
   <string name="morphe_secondary_caption_language_title">Sekundarni jezik</string>
   <string name="morphe_secondary_caption_language_summary">Izbira jezika lahko aktivira prevod, če je vklopljena možnost Dvojezični podnapisy. Prenesene sledi ohranijo svoj časovni razred in sloge. Pri prevodu ponudnika se besedilo podnapisov pošlje podjetjema Google ali Microsoft</string>
+  <string name="morphe_bilingual_caption_channel_memory_title">Zapomni si dvojezične podnapise po kanalih</string>
+  <string name="morphe_bilingual_caption_channel_memory_summary">Zapomni si stikalo za dvojezične podnapise za vsak kanal pri običajnih videoposnetkih. Kanali brez shranjene izbire ter Shorts uporabljajo privzeto stikalo.</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_title">Ponastavi dvojezične izbire kanalov</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_summary">Pozabi shranjene izbire dvojezičnih podnapisov za trenutni kanal ali vse kanale</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_message">Pozabite shranjeno izbiro dvojazičnih podnaslovov za trenutni kanal, da bo ponovno sledila privzetemu preklopu, ali pozabite izbire za vse kanale?</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_current_done">Izbira dvojazičnosti za trenutni kanal je ponizena</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_empty">Ni shranjenih izbir dvojazičnosti za kanale</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_done">Izbire dvojazičnosti za kanale so ponizjene</string>
   <string name="morphe_stable_caption_blocks_title">Stabilni bloki podnapisov</string>
   <string name="morphe_stable_caption_blocks_ai_hint">Samodejno generirane podnapise združite v bloke, da zmanjšate spremembe besed po besedah</string>
   <string name="morphe_stable_caption_blocks_summary">Prikaži samodejne podnapise v blokih, ko to časovno in prostorsko dovoljuje</string>
@@ -1295,6 +1322,9 @@ Spremembe vključujejo:
   <!-- layout.feedviews.glassThumbnailBadgesPatch -->
   <string name="morphe_feed_glass_badges_title">Steklena znamenja na sličicah</string>
   <string name="morphe_feed_glass_badges_summary">Znamenja na sličicah videov v feedu, kot so trajanje, število ogledov, število všečkov in gumb Glej pozneje, so prikazana kot matirano steklo. Zahteva Android 12 ali novejši</string>
+  <!-- layout.feedviews.shortsDurationPatch -->
+  <string name="morphe_feed_shorts_duration_title">Prikaži trajanje na sličicah Shorts</string>
+  <string name="morphe_feed_shorts_duration_summary">Trajanje Shorts se prikazuje na njihovih sličicah v feedih. Če ga YouTube v feed ne vključi, se ta pridobi za vsak Short, ki je prikazan na zaslonu</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Nič ni v čakalni vrsti</string>
   <string name="morphe_local_queue_empty_hint">Na katerem koli videoposnetku uporabi možnost »Predvajaj naslednje v čakalni vrsti«</string>
@@ -1883,20 +1913,21 @@ Za prikaz menija 'Audio Track' spremenite 'Spoofanje video tokov' v katerega kol
   <string name="morphe_hide_timestamp_title">Skrij časovni žig videa</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">Tekutno steklo</string>
-  <string name="morphe_liquid_glass_settings_summary">Riše steklasto navigacijsko vrstico, mini predvajalnik, menije, značke sličic, obvestila ter gumbe predvajalnika in mini predvajalnika kot tekoče steklo</string>
+  <string name="morphe_liquid_glass_settings_summary">Riše steklasto navigacijsko vrstico, minipredvajalnik, menije, značke sličic, kratka obvestila, zgornjo vrstico ter gumbe predvajalnika in minipredvajalnika kot tekoče steklo</string>
   <string name="morphe_liquid_glass_badges_summary">Uporabi tekutno steklo za steklene oznake sličic</string>
   <string name="morphe_liquid_glass_badges_title">Oznake sličic</string>
   <string name="morphe_liquid_glass_menus_summary">Uporabi tekutno steklo za steklene plaste, menije in pojavna okna</string>
   <string name="morphe_liquid_glass_menus_title">Meni in pojavna okna</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Uporabi tekoče steklo za minimalistični mini predvajalnik</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Uporabi tekoče steklo za navigacijsko vrstico</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Uporabi tekoče steklo za gumbe predvajalnika in čas videa</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Uporabi tekoče steklo za gumbe predvajalnika, čas videa in besedila sličic v vrici iskanja</string>
   <string name="morphe_liquid_glass_miniplayer_buttons_summary">Uporabi tekoče steklo za gumbe minimiziranega predvajalnika</string>
   <string name="morphe_liquid_glass_quick_actions_summary">Uporabi tekoče steklo za hitre ukrepe v polnem zaslonu</string>
   <string name="morphe_liquid_glass_skip_buttons_summary">Uporabi tekoče steklo za gumbe za preskok SponsorBlock</string>
   <string name="morphe_liquid_glass_swipe_overlay_summary">Uporabi tekoče steklo za prevrtni sloj s kontrolami</string>
   <string name="morphe_liquid_glass_heatmap_summary">Uporabi tekoče steklo za toplotni zemljevid, ki se prikaže pri iskanju</string>
   <string name="morphe_liquid_glass_snackbar_summary">Uporabi tekoče steklo na steklenem obvestilu</string>
+  <string name="morphe_liquid_glass_top_bar_summary">Na steklasto zgornjo vrstico domačega vira uporabi učinek tekočega stekla. Konča se z upognjenim robom namesto z postopnim izginjanjem</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Prikaže gumb za iskanje v lastnem steklenem krogu</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Ločen gumb za iskanje</string>
   <string name="morphe_liquid_glass_studio_enabled_summary">Vklopi ali izklopi učinek tekočega stekla povsod</string>
@@ -2074,8 +2105,12 @@ Za prikaz menija 'Audio Track' spremenite 'Spoofanje video tokov' v katerega kol
   <string name="morphe_fullscreen_video_alignment_entry_top">Zgorej</string>
   <string name="morphe_fullscreen_video_alignment_entry_center">Na sredino</string>
   <string name="morphe_fullscreen_video_alignment_entry_bottom">Spodaj</string>
+  <string name="morphe_fullscreen_video_alignment_entry_automatic">Avtomatsko (izogibanje kameri)</string>
+  <string name="morphe_fullscreen_video_alignment_offset_title">Opcijski pomik 16:9</string>
+  <string name="morphe_fullscreen_video_alignment_offset_summary">Pustite na 0, razen če kamera še vedno prekriva video. V landscape orientaciji premakne videoposnetke s razmerjem 16:9 za toliko pikslov, videoposnetke z drugimi razmerji pa ustrezno. Za premik v nasprotno smer uporabite negativno število. Nima učinka na zaslonih, kjer Android prijavi izrez kamere</string>
+  <string name="morphe_fullscreen_video_alignment_offset_hint">Če kamera prekriva video, spremenite \"Opcijski pomik 16:9\" v Video → Slika</string>
   <string name="morphe_fullscreen_video_alignment_button_title">Prikaži gumb za poravnavo videa</string>
-  <string name="morphe_fullscreen_video_alignment_button_summary">Tapnite za preklapljanje med zgornjim, srednjim in spodnjim položajem v polnem zaslonu</string>
+  <string name="morphe_fullscreen_video_alignment_button_summary">Tapnite za preklapljanje med možnostmi Zgoraj, Center, Spodaj in Avtomatsko v polnem zaslonu</string>
   <string name="morphe_fullscreen_video_scale_title">Merilo videa za cel zaslon</string>
   <string name="morphe_fullscreen_video_scale_ai_hint">Povečaj ali odreži, da odstraniš črne robove in zapolniš celoten zaslon</string>
   <string name="morphe_fullscreen_video_scale_entry_default">Privzeto</string>
@@ -2244,6 +2279,12 @@ Za prikaz menija 'Audio Track' spremenite 'Spoofanje video tokov' v katerega kol
   <string name="morphe_hide_status_bar_mode_entry_always">Vedno</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">Ohrani predvajalnik pod izrezom zaslona</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">Premakne predvajalnik za portretne videoposnetke pod izrez zaslona, ko je vrstica s statusom skrita, s čimer na vrhu ostane prazna vrstica. Izklopite to, da bo videoposnetek zapolnil zaslon za izrezom</string>
+  <!-- layout.topbar.glassTopBarPatch -->
+  <string name="morphe_top_bar_glass_title">Steklena zgornja vrstica</string>
+  <string name="morphe_top_bar_glass_summary">Na Domovih se videi pomikajo za zgornjo vrstico in vrstico stanja ter sta skozi njiju zamegljena kot skozi steklo. Zahteva Android 12 ali novejši</string>
+  <string name="morphe_top_bar_glass_opacity_summary">Prilagodite stopnjo prozornosti steklene zgornje vrstice (0 je prozorno, 100 je neprozorno)</string>
+  <string name="morphe_top_bar_glass_fade_title">Izbledite stekleno zgornjo vrstico</string>
+  <string name="morphe_top_bar_glass_fade_summary">Steklo se nahaja malo pod zgornjo vrstico in tam izbleda, namesto da se konča z robom</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Omogočite privzetno zaslonsko ozadje z gradientom</string>
   <string name="morphe_gradient_loading_screen_summary">Prikaže gradientno ozadje na zaslonu za nalaganje namesto polne barve</string>

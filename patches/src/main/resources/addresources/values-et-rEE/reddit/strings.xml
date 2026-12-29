@@ -84,6 +84,19 @@ Second \"item\" text"</string>
   <string name="morphe_feed_cards_stack_dim_amount_summary">Kui palju kaarte virnast taustasse hajub. Väärtus 0 lülitab selle välja</string>
   <string name="morphe_feed_cards_stack_blur_amount_title">Virna hägustamine</string>
   <string name="morphe_feed_cards_stack_blur_amount_summary">Kui palju kaarte virnas on hägustatud. 0 lülitab selle välja</string>
+  <!-- layout.postcardstyle.postCardStylePatch -->
+  <string name="morphe_post_card_style_preview">Postkaardi eelvaade</string>
+  <string name="morphe_post_card_style_title">Postkaardi stiil</string>
+  <string name="morphe_post_card_style_summary">Kuidas postitused pildiga, galeriiga või videoga vogus näevad</string>
+  <string name="morphe_post_card_style_entry_reddit">Reddit vaikeväärtus</string>
+  <string name="morphe_post_card_style_entry_fade">Pehme hajumine</string>
+  <string name="morphe_post_card_style_entry_match">Värvi sobitamine</string>
+  <string name="morphe_post_card_style_entry_full">Täisulatus pilt</string>
+  <string name="morphe_post_card_buttons_title">Kaardi nupud</string>
+  <string name="morphe_post_card_buttons_summary">Klaas pildil hõlluvatele nuppudele. Android 14 ja uuema versioonide puhul on taustas olev sisu matt või värviga hägus</string>
+  <string name="morphe_post_card_buttons_entry_frosted">Matt</string>
+  <string name="morphe_post_card_buttons_entry_clear">Tühjenda</string>
+  <string name="morphe_post_card_buttons_entry_color">Värv</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Kvaliteetsed avatarid</string>
   <string name="morphe_high_quality_avatars_summary">Kuvab kasutajate avatarid täislahendusega</string>
@@ -97,6 +110,18 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_title">Avaleht</string>
   <string name="morphe_change_start_page_entry_default">Avaleht (vaikeseade)</string>
   <string name="morphe_change_start_page_custom_feed">Kohandatud voog…</string>
+  <!-- layout.blockedcomments.showBlockedCommentsPatch -->
+  <string name="morphe_show_blocked_comments_title">Kuva kasutajate kommentaarid, kes on sind blokeerinud</string>
+  <string name="morphe_show_blocked_comments_summary">Kommentaarid, mis näivad olevat kustutatud, otsitakse üles reddit.comíst ilma sisselogimine</string>
+  <string name="morphe_show_blocked_comments_on_tap_title">Laadi peidetud kommentaarid ainult puudutamisel</string>
+  <string name="morphe_show_blocked_comments_on_tap_summary">Postitused avanevad kiiremini. Iga peidetud kommentaari asemel kuvatakse nupp</string>
+  <string name="morphe_show_blocked_comments_label">u/%s - Blokeeris sind</string>
+  <string name="morphe_show_blocked_comments_button">Kuva peidetud kommentaar</string>
+  <string name="morphe_show_blocked_comments_loading">Laaditakse peidetud kommentaari</string>
+  <string name="morphe_show_blocked_comments_dialog_title">Peidetud kommentaar</string>
+  <string name="morphe_show_blocked_comments_refresh">Värskenda postitus, et näha seda kohal</string>
+  <string name="morphe_show_blocked_comments_not_found">Seda ei leitud ka ilma sisselogimiseta. Kommentaar on kustutatud või seda ei õnnestunud sobitada</string>
+  <string name="morphe_show_blocked_comments_failed">Kommentaari ei õnnestunud laadida. Proovi hiljem uuesti</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Hoiab riba kerkimise ajal nähtavana</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Hoiab navigatsiooniriba kerkimise ajal nähtavana</string>
@@ -168,8 +193,8 @@ Second \"item\" text"</string>
   <string name="morphe_keep_feed_position_title">Säilita feedi positsioon</string>
   <string name="morphe_keep_feed_position_summary">Hoiab voo pärast postituse, pildi või video sulgemist samas kohas, selle asemel et liigutada avatud postitus üles</string>
   <!-- layout.feedscroll.feedFollowSwipePatch -->
-  <string name="morphe_feed_follows_swipe_title">Uuenduste voog järgib pühitud postitusi</string>
-  <string name="morphe_feed_follows_swipe_summary">Pärast postituste vahel pühimist jääb voog viimase vaadatud postituse juurde asemel postitusele, mis avati esimesena</string>
+  <string name="morphe_feed_follows_swipe_title">Uuenduste voog järgib liigutatud postitusi</string>
+  <string name="morphe_feed_follows_swipe_summary">Pärast postituste vahel liigutamist jääb voog viimase vaadatud postituse juurde, mitte postitusele, mis avati esimesena</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">Sildi filtrid</string>
   <string name="morphe_flair_filters_ai_hint">Blokeeri või vaigista postitused konkreetsete teema-siltidega subredditis</string>
@@ -438,6 +463,11 @@ Second \"item\" text"</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Otsi peidetud profiile</string>
   <string name="morphe_search_hidden_profiles_summary">Võimaldab profiiliotsingul leida postitused neilt profiilidelt, kes peidavad oma postitusi või kommentaare</string>
+  <!-- layout.profile.hidden.showHiddenProfileActivityPatch -->
+  <string name="morphe_show_hidden_profile_activity_title">Kuva peidetud profiili tegevus</string>
+  <string name="morphe_show_hidden_profile_activity_summary">Kuvab profiilide postitused ja kommentaarid, kes neid peidavad, kasutades Reddit\'i otsingut. Mõned võivad puududa</string>
+  <string name="morphe_show_hidden_profile_notice_title">Kuva peidetud profiili teavitus</string>
+  <string name="morphe_show_hidden_profile_notice_summary">Hoiab Reddit\'i teavituse peidetud profiili postituste ja kommentaaride kohal</string>
   <!-- layout.relatedposts.hideRelatedPostsSectionPatch -->
   <string name="morphe_hide_related_posts_section_title">Peita jaotis \"Seotud postitused\"</string>
   <string name="morphe_hide_related_posts_section_summary">Peitab jaotise \"Seotud postitused\" postituse kommentaaride alt</string>
@@ -459,6 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Salvesta</string>
   <string name="morphe_quick_button_entry_follow">Jälgi postitust</string>
   <string name="morphe_quick_button_entry_hide">Peida</string>
+  <string name="morphe_quick_buttons_action_failed">Selle toimingut ei õnnestunud käivitada. Proovige nuppu Jagada.</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Keela ekranipildi hüpikaken</string>
   <string name="morphe_disable_screenshot_popup_summary">Keelab hüpikaken, mis ilmub ekranipildi tegemisel</string>
@@ -810,10 +841,19 @@ Seda ei saa rakenduses välja lülitada. See on tühistatav ainult rakenduse and
   <string name="morphe_redgifs_hd_summary">Esitab HD Redgifi videot. HD videod on suuremad ja võivad laadimiseks peatuda</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_screen_sidebar_title">Külgriba</string>
+  <string name="morphe_navigation_sidebar_screen_summary">Morphe seaded, kohandatud voogud ja peidetud riiulid</string>
   <string name="morphe_screen_filters_title">Filtrid</string>
   <string name="morphe_about_summary">Paiga versioon ja ametlikud lingid</string>
   <string name="morphe_ads_and_filters_screen_title">Reklaamid ja filtrid</string>
-  <string name="morphe_ads_screen_summary">Reklaamid, sisufiltrid, vaadatud postitused ja märksõnafiltrid</string>
+  <string name="morphe_ads_screen_summary">Reklaamid, sisufiltrid, vaadatud postitused ja täiskasvanutele mõeldud sisu</string>
+  <string name="morphe_ads_section_mature_title">Täiskasvanutele mõeldud sisu</string>
+  <string name="morphe_appearance_screen_title">Välimus</string>
+  <string name="morphe_appearance_section_fonts_title">Fondid ja tekst</string>
+  <string name="morphe_appearance_section_icons_title">Ikoonid ja avatarid</string>
+  <string name="morphe_appearance_section_post_cards_title">Voog ja postituste kaardid</string>
+  <string name="morphe_appearance_post_cards_screen_summary">Kaardi stiil, ümarad kaardid, meediumi suurus ja tahvli ruudustik</string>
+  <string name="morphe_appearance_section_theme_title">Teema</string>
+  <string name="morphe_appearance_theme_screen_summary">Teemad, eelvaade ja värvid</string>
   <string name="morphe_app_downgrade_dialog_message">"Selle Reddit'i installatsiooni versioon on alandatud versioonist &lt;b&gt;%1$s&lt;/b&gt; versioonile &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Uuemast versioonist pärit rakenduse andmed ei tööta vanema versiooniga ja rakendus ei pruugi õigesti toimida.
@@ -827,24 +867,21 @@ Vanema versiooni kasutamiseks peate Reddit'i &lt;b&gt;desinstalleerima&lt;/b&gt;
   <string name="morphe_comments_section_display_title">Kuva</string>
   <string name="morphe_comments_section_replying_title">Vastamine</string>
   <string name="morphe_feed_screen_title">Voog</string>
-  <string name="morphe_feed_screen_summary">Avalehe vahelehed, värskendamine, paigutus, postikaardid, riiulid ja otsing</string>
-  <string name="morphe_feed_section_layout_title">Paigutus</string>
-  <string name="morphe_feed_section_post_card_title">Postikaart</string>
+  <string name="morphe_feed_screen_summary">Avalehe vahelehed, värskendamine, kerimine, riiulid ja otsing</string>
   <string name="morphe_feed_section_refresh_title">Värskendamine ja kerimine</string>
   <string name="morphe_feed_section_search_title">Otsing</string>
   <string name="morphe_feed_section_shelves_title">Riiulid ja esiletõstetud</string>
   <string name="morphe_feed_section_tabs_title">Avalehe vahekaadud</string>
-  <string name="morphe_general_screen_summary">Teema, shrifid, rakenduse ikoon, ekraan ja hüpikaknad</string>
-  <string name="morphe_general_title">Üldine</string>
+  <string name="morphe_general_screen_summary">Teema, postituste kaardid, fondid, rakenduse ikoon, ekraan ja hüpikaknad</string>
   <string name="morphe_general_section_screen_title">Ekraan</string>
   <string name="morphe_general_section_popups_banners_title">Hüpikaknad ja bännerid</string>
-  <string name="morphe_general_section_theme_fonts_title">Teema ja shrifid</string>
   <string name="morphe_google_signin_not_available_toast">Google\'i sisselogimine ei ole saadaval. Kasutage sisselogimiseks e-posti</string>
   <string name="morphe_layout_media_viewer_title">Meediavaatlus</string>
   <string name="morphe_media_screen_title">Meedia</string>
   <string name="morphe_media_screen_summary">Meediavaatja, video ja allalaadimised</string>
   <string name="morphe_media_section_downloads_title">Allalaadimised</string>
   <string name="morphe_media_section_video_title">Video</string>
+  <string name="morphe_media_video_screen_summary">Kiirus, kvaliteet, pilt-pildis ja subtiitrid</string>
   <string name="morphe_misc_screen_summary">Seaded, postkast, vestlus, lingid, jagamine, privaatsus ja veaotsing</string>
   <string name="morphe_misc_section_inbox_chat_title">Postkast ja vestlus</string>
   <string name="morphe_misc_section_links_title">Lingid</string>
@@ -857,10 +894,13 @@ Vanema versiooni kasutamiseks peate Reddit'i &lt;b&gt;desinstalleerima&lt;/b&gt;
   <string name="morphe_navigation_bar_style_screen_title">Ribastiil</string>
   <string name="morphe_navigation_section_top_bar_title">Ülariba</string>
   <string name="morphe_posts_screen_title">Postitused</string>
-  <string name="morphe_posts_screen_summary">Nupud, žestid, juhtimised ja lugemine</string>
+  <string name="morphe_posts_screen_summary">Nupud, postituse üksikasjad, žestid ja lugemine</string>
   <string name="morphe_posts_section_buttons_title">Nupud</string>
+  <string name="morphe_posts_buttons_screen_summary">Postituste nuppude peitmine, asendamine ja teisaldamine</string>
+  <string name="morphe_posts_section_details_title">Postituse üksikasjad</string>
+  <string name="morphe_posts_details_screen_summary">Kasutajanimed, avatarid, sildid, vaatamiste arv ja postituse tekst</string>
   <string name="morphe_posts_section_gestures_title">Žestid ja juhtimised</string>
-  <string name="morphe_posts_section_reading_title">Lugemine</string>
+  <string name="morphe_posts_section_reading_title">Avamine ja lugemine</string>
   <string name="reddit_privacy_policy">Redditi privaatsuspoliitika</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
   <string name="morphe_share_post_content_title">Jaga postituse sisu</string>

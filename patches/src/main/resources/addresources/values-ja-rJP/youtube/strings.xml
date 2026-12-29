@@ -66,6 +66,9 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 および VP9</string>
   <string name="morphe_cast_ad_free_codecs_entry_av1">H.264、VP9 および AV1</string>
   <string name="morphe_cast_ad_free_failed">%s にキャストできませんでした</string>
+  <string name="morphe_cast_ad_free_min_quality_title">最小キャスト画質</string>
+  <string name="morphe_cast_ad_free_min_quality_summary">利用可能な場合は、この画質またはそれ以上の画質を使用します。設定を高くすると、バッファリングが発生することがあります</string>
+  <string name="morphe_cast_ad_free_min_quality_entry_none">制限なし</string>
   <string name="morphe_cast_ad_free_no_streams">この動画は広告なしでキャストできません。ライブ配信には対応していません</string>
   <string name="morphe_cast_ad_free_notification_channel">広告なしでキャスト</string>
   <string name="morphe_cast_ad_free_pause">一時停止</string>
@@ -73,6 +76,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_preparing">%s 用にビデオを準備しています</string>
   <string name="morphe_cast_ad_free_quality_title">動画画質</string>
   <string name="morphe_cast_ad_free_quality_summary">最高画質でキャスト デバイスに送信されます。ネットワーク速度が遅い場合は、低画質で再生されます</string>
+  <string name="morphe_cast_ad_free_read_ahead_title">キャスト中のプリバッファ</string>
+  <string name="morphe_cast_ad_free_read_ahead_summary">遅延の大きい接続での画質低下を抑えるため、最大20秒先まで読み込みます。シーク時に追加データを使用する場合があります</string>
   <string name="morphe_cast_ad_free_stop">キャストを停止</string>
   <string name="morphe_disable_tv_autoconnect_title">テレビの自動接続を無効化</string>
   <string name="morphe_disable_tv_autoconnect_summary">このアプリは、同じアカウントで動画を再生しているテレビには自動的に接続せず、テレビのリモコンも起動しなくなります</string>
@@ -146,9 +151,9 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_placeholders_summary">プレースホルダー: {video.name}, {channel.name}</string>
   <string name="morphe_discord_rpc_hide_when_paused_summary">再生を一時停止している間、プロフィールから動画を非表示にします</string>
   <string name="morphe_discord_rpc_animated_artwork_title">アニメーションプレビューを表示</string>
-  <string name="morphe_discord_rpc_animated_artwork_summary">"動画が対応している場合、サムネイルの代わりに動画の短いアニメーションプレビューを表示します
+  <string name="morphe_discord_rpc_animated_artwork_summary">"動画にサムネイルがある場合は、サムネイルの代わりに短いアニメーション プレビューを表示します
 
-Discordアカウントでのログインが必要です"</string>
+Discord アカウントでのログインが必要です"</string>
   <string name="morphe_discord_rpc_show_buttons_summary">「YouTube で動画を開く」ボタンを表示します</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">動画の経過時間と残り時間を表示します</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
@@ -241,6 +246,8 @@ Discordアカウントでのログインが必要です"</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_title">長押しスワイプは有効です</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">長押しスワイプをオフにする</string>
   <string name="morphe_hold_gesture_screen_unlock">タップしてロックを解除</string>
+  <string name="morphe_hold_gesture_slide_to_seek_summary">「スライドしてシーク」が有効な間は使用できません</string>
+  <string name="morphe_hold_gesture_slide_to_seek_toast">「スライドしてシーク」が有効な間は、「ホールド ジェスチャー」は使用できません</string>
   <string name="morphe_hold_gesture_speed_max_title">最高速度</string>
   <string name="morphe_hold_gesture_speed_max_summary">ドラッグで到達できる最高速度（最大 8 倍）</string>
   <string name="morphe_hold_gesture_speed_min_title">最低速度</string>
@@ -819,7 +826,7 @@ Discordアカウントでのログインが必要です"</string>
   <string name="morphe_you_button_account_switcher_title">アカウント切り替えショートカット</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
   <string name="morphe_you_button_account_switcher_summary">「マイページ」ボタンを長押しすると、アカウント切り替え画面が開きます</string>
-  <string name="morphe_you_tab_icon_title">「You」タブアイコン</string>
+  <string name="morphe_you_tab_icon_title">「マイページ」タブのアイコン</string>
   <string name="morphe_you_tab_icon_entry_account_picture">アカウント写真</string>
   <string name="morphe_you_tab_icon_entry_generic">汎用アカウントアイコン</string>
   <string name="morphe_you_tab_icon_entry_library">動画ライブラリアイコン（タブ名は「ライブラリ」）</string>
@@ -846,9 +853,9 @@ Discordアカウントでのログインが必要です"</string>
   <string name="morphe_player_top_buttons_background_summary">プレイヤー上部のボタン背後にもコントロールボタンの背景を表示し、明るいビデオ上でも視認性を維持します</string>
   <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
   <string name="morphe_glass_player_control_buttons_title">プレーヤーコントロールのグラス背景</string>
-  <string name="morphe_glass_player_control_buttons_summary">プレーヤーコントロールの背景をすりガラス状に描画します。以下で適用場所を選択してください。Android 12以降が必要です</string>
+  <string name="morphe_glass_player_control_buttons_summary">プレーヤー コントロールの背景をすりガラス風に描画します。以下の選択肢から、適用する場所を選んでください。Android 12 以降が必要です</string>
   <string name="morphe_glass_player_controls_player_buttons_title">プレーヤーボタン</string>
-  <string name="morphe_glass_player_controls_player_buttons_summary">プレーヤーボタンとビデオ時間をガラス状に描画します</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">プレイヤーボタン、ビデオ時間、シークバーサムネイルのテキストをガラス風に描画します</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_title">ミニプレーヤーボタン</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_summary">ミニマリストなミニプレーヤーのボタンをガラス状に描画し、すべてのミニプレーヤーのボタンにリキッドガラスを適用できます</string>
   <string name="morphe_glass_player_controls_quick_actions_title">フルスクリーンのクイック アクション</string>
@@ -883,6 +890,16 @@ Discordアカウントでのログインが必要です"</string>
   <string name="morphe_auto_captions_style_entry_4">ミュート中に表示</string>
   <string name="morphe_caption_known_audio_languages_title">既知の言語</string>
   <string name="morphe_caption_known_audio_languages_summary">理解している言語の自動字幕を非表示にします</string>
+  <string name="morphe_caption_channel_memory_title">チャンネルごとに字幕設定を記憶する</string>
+  <string name="morphe_caption_channel_memory_summary">通常の動画において、チャンネルごとの字幕のオン/オフの手動設定を記憶します。設定が保存されていないチャンネルでは、自動設定が適用されます。</string>
+  <string name="morphe_caption_channel_memory_reset_title">チャンネルの字幕設定をリセット</string>
+  <string name="morphe_caption_channel_memory_reset_summary">現在のチャンネルまたはすべてのチャンネルで保存された字幕設定を解除します</string>
+  <string name="morphe_caption_channel_memory_reset_message">現在のチャンネルの保存済み字幕設定を解除して再び自動設定に従うようにしますか？それとも、すべてのチャンネルの設定を解除しますか？</string>
+  <string name="morphe_caption_channel_memory_current_channel">現在のチャンネル</string>
+  <string name="morphe_caption_channel_memory_all_channels">すべてのチャンネル</string>
+  <string name="morphe_caption_channel_memory_reset_current_done">現在のチャンネルのキャプション設定をクリアしました</string>
+  <string name="morphe_caption_channel_memory_reset_empty">保存されたチャンネルのキャプション設定はありません</string>
+  <string name="morphe_caption_channel_memory_reset_done">チャンネルのキャプション設定をクリアしました</string>
   <string name="morphe_caption_regular_videos">通常の動画</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">通常の動画と同じ</string>
   <string name="morphe_caption_link_shorts">ショート動画でも同じ設定を使用</string>
@@ -930,9 +947,9 @@ Discordアカウントでのログインが必要です"</string>
   <string name="morphe_community_captions_error">コミュニティ字幕を読み込めませんでした。現在の字幕が維持されます</string>
   <string name="morphe_community_captions_ready">この動画にコミュニティ字幕が設定されました</string>
   <string name="morphe_captions_about_automatic_visibility_title">自動表示</string>
-  <string name="morphe_captions_about_automatic_visibility_summary">"デフォルトでは YouTube の設定に従います。ショート動画で別のモードを選択するには、「自動字幕」を開き、「ショート動画でも同じ設定を使用」をオフにしてください。各タブでモードを選択し、「保存」をタップしてください。
+  <string name="morphe_captions_about_automatic_visibility_summary">"デフォルトではYouTubeの設定に従います。ショートに別のモードを選択するには、「自動キャプション」を開き、「ショートに同じ設定を適用する」をオフにします。各タブでモードを選択し、「保存」をタップしてください。
 
-CC ボタンで、現在の動画の表示・非表示を切り替えられます。次の動画では自動設定が適用されます。"</string>
+CCボタンは、現在のビデオの表示/非表示を切り替えます。「チャンネルごとにキャプションを記憶」がオンの場合、通常のビデオの設定がそのチャンネルに保存され、自動設定より優先されます。保存された設定がないチャンネルは、自動設定が適用されます。通常のビデオモードを変更するか、「チャンネルのキャプション設定をリセット」を使用すると、保存されたチャンネル設定はクリアされます。"</string>
   <string name="morphe_captions_about_languages_title">言語設定</string>
   <string name="morphe_captions_about_languages_summary">"優先する言語を優先順位に従って配置してください。利用可能な最初の選択肢が使用されます。「アプリの言語」は現在のアプリの言語に従い、「元の動画の言語」は固定の言語ではなく動画に従います。
 
@@ -940,21 +957,23 @@ CC ボタンで、現在の動画の表示・非表示を切り替えられま�
 
 「自動翻訳」メニューを使用して、お気に入りを配置し、最近使用した言語や追加の言語を表示するかどうかを選択してください。設定を変更した後は、離れる前に保存してください。"</string>
   <string name="morphe_captions_about_bilingual_title">バイリンガル字幕</string>
-  <string name="morphe_captions_about_bilingual_summary">"補助言語を選択してください。プレイヤーメニューでバイリンガル字幕がすでにオンになっている場合、再起動後に翻訳が有効になります。
+  <string name="morphe_captions_about_bilingual_summary">"2番目の言語を選択してください。プレーヤーメニューでバイリンガル字幕がすでにオンになっている場合、再起動後に翻訳が有効になります
 
-アップロードされたトラックは、タイミングとスタイルが維持されます。トラックが利用できないか読み込みが遅い場合は、GoogleまたはMicrosoftによっていずれかの言語が翻訳されることがあります。これにより、字幕テキストがサービスに送信されます。
+アップロードされたトラックは、タイミングとスタイルが維持されます。トラックが利用できないか、読み込みが遅い場合は、GoogleまたはMicrosoftによっていずれかの言語が翻訳されることがあります。これにより、字幕テキストがサービスに送信されます
 
-ステータスメッセージで、2つ目の言語が準備中であるか、利用できないかが通知されます"</string>
+「チャンネルごとにバイリンガル字幕を記憶」をオンにすると、プレーヤーメニューのバイリンガル字幕スイッチは、他のチャンネルのデフォルトを変更せずに、そのチャンネルに対してのみ保存されます。選択内容が保存されていないチャンネルはデフォルトを維持します
+
+ステータスメッセージにより、2番目の言語が準備中であるか、または利用不可であるかが通知されます"</string>
   <string name="morphe_captions_about_stable_title">安定した字幕ブロック</string>
   <string name="morphe_captions_about_stable_summary">"安定した字幕ブロックを有効にすると、サポートされている自動字幕を、頻繁に変更される断片ではなく、完全なブロックとして読むことができます。ブロックは、シーク後を含め、元の字幕タイミングに従います。
 
 タイミングが許す限り、テキストを削除したり選択したフォントサイズを小さくしたりすることなく、ブロックは2行以内に収まります。アップロードされた字幕は元のレイアウトが保持されます。"</string>
   <string name="morphe_captions_about_appearance_title">外観とレイアウト</string>
-  <string name="morphe_captions_about_appearance_summary">"プレーヤーメニューで「キャプションのカスタマイズ」または「サイズとスタイル」を開いてください。変更は自動的に保存されます。シングルおよびバイリンガルプロファイルは独立しています。バイリンガルの場合は、共有スタイルを使用するか、「メイン」と「サブ」を個別にカスタマイズしてください。間隔と表示順序は共有されたままになります
+  <string name="morphe_captions_about_appearance_summary">"プレーヤー メニューの「字幕のカスタマイズ」または「サイズとスタイル」を開いてください。変更内容は自動的に保存されます。シングル プロファイルとバイリンガル プロファイルは独立しています。バイリンガルの場合は、共通のスタイルを使用するか、「メイン」と「サブ」を個別にカスタマイズしてください。間隔と表示順は共通のままとなります。
 
-サイズ、フォント、色、不透明度、テキストの縁取り、背景を調整できます。「幅を自動調整」を選択すると、サポートされているStableブロックに読みやすい幅が選択されます。「幅を手動設定」すると最大幅が設定されます。「位置を自動調整」すると、プレーヤーの配置が維持されます。「位置を手動設定」すると、フルスクリーンの黒い帯を含む、プレーヤーのセーフエリア内で通常のキャプションを移動できます。自動コントロールをオフにすると、前回の手動設定値に復元されます
+サイズ、フォント、色、不透明度、テキストの縁取り、背景を調整できます。「幅を自動調整」を選択すると、サポートされている Stable ブロックに読みやすい幅が選択されます。「幅を手動設定」を選択すると、最大幅が設定されます。「位置を自動調整」を選択すると、プレーヤーの配置が維持されます。「位置を手動設定」を選択すると、フルスクリーンの黒い帯を含む、プレーヤーのセーフエリア内で通常のキャプションを移動できます。自動設定をオフにすると、前回の手動設定値に復元されます
 
-代わりに、両方の言語にAndroidのキャプションスタイルを使用することもできます。Morpheのプロファイルは保存されたままになります。配信者の配置が優先される場合があります。「リセット」では、プロファイルに適した範囲を選択できます"</string>
+代わりに、両方の言語に Android の字幕スタイルを使用することもできます。Morphe のプロファイルは保存されたままになります。パブリッシャーの配置が優先される場合があります。「リセット」では、プロファイルに適したスコープを選択できます。"</string>
   <string name="morphe_captions_about_publisher_title">配信者のフォーマット</string>
   <string name="morphe_captions_about_publisher_summary">"サポートされているアップロード済み字幕は、フォント、相対的なテキストサイズ、色、透明度、背景、テキストのエッジ、および配置（1行内の差異を含む）が保持されます。ルビ、縦書き、回転文字、および詰め込みテキストは、サポートされている組み合わせについて保持されます。
 
@@ -976,9 +995,9 @@ CC ボタンで、現在の動画の表示・非表示を切り替えられま�
 
 検索ではビデオIDのみが送信され、YouTubeのクッキーやアカウント資格情報は送信されません。字幕の内容は、トラックを選択した後にのみダウンロードされます。この実験的な機能は「視聴」プレイヤー向けに設計されており、NekoCapの可用性に依存します。"</string>
   <!-- layout.captions.captionViewportPatch -->
-  <string name="morphe_caption_appearance_use_android_style">Androidのキャプションスタイルを使用する</string>
-  <string name="morphe_caption_appearance_android_summary">両方の言語にデバイスのキャプションスタイルが適用されます</string>
-  <string name="morphe_caption_appearance_android_settings">Androidの字幕設定</string>
+  <string name="morphe_caption_appearance_use_android_style">Android の字幕スタイルを使用</string>
+  <string name="morphe_caption_appearance_android_summary">両方の言語にデバイスの字幕スタイルが適用されます</string>
+  <string name="morphe_caption_appearance_android_settings">Android の字幕設定</string>
   <string name="morphe_caption_appearance_android_unavailable">Android の字幕設定を開けませんでした</string>
   <string name="morphe_caption_appearance_editor_title">字幕のカスタマイズ</string>
   <string name="morphe_caption_width_title">幅</string>
@@ -1066,9 +1085,9 @@ CC ボタンで、現在の動画の表示・非表示を切り替えられま�
   <string name="morphe_hide_captions_on_fullscreen_drag_title">全画面表示中に下にスワイプして字幕を非表示</string>
   <string name="morphe_hide_captions_on_fullscreen_drag_summary">全画面表示中に軽く下にスワイプすると、指を離すまで字幕が非表示になります</string>
   <string name="morphe_captions_about_export_title">文字起こしのエクスポート</string>
-  <string name="morphe_captions_about_export_summary">"[詳細設定]で[文字起こしのコピー]を有効にし、ビデオの文字起こしパネルを開いてください。[コピー]を選択するとテキストがクリップボードに保存され、[エクスポート]を選択するとAndroidのドキュメントピッカーを使用してTXT、SRT、またはWebVTT形式で保存されます。
+  <string name="morphe_captions_about_export_summary">"「詳細設定」で「文字起こしをコピー」を有効にし、動画の文字起こしパネルを開きます。「コピー」を選択するとテキストがクリップボードに保存され、「エクスポート」を選択すると Android のドキュメント ピッカーを使用して TXT、SRT、または WebVTT 形式で保存されます。
 
-文字起こしが利用可能である必要があります。SRTとWebVTTでは利用可能なタイムスタンプが使用されます。エクスポートされたファイルでは、パブリッシャーによるすべての視覚効果は再現されません。"</string>
+文字起こしが利用可能である必要があります。SRT および WebVTT では利用可能なタイムスタンプが使用されます。エクスポートされたファイルでは、パブリッシャーによるすべての視覚的エフェクトが再現されるわけではありません。"</string>
   <string name="morphe_copy_transcript_title">文字起こしをコピー</string>
   <string name="morphe_copy_transcript_ai_hint">動画内で話されたすべての内容の全文をコピーします</string>
   <string name="morphe_copy_transcript_summary">書き起こしパネルに、パネルが開いた時の言語で書き起こしをコピーするボタンを追加します。ボタンを長押しすると、コピーのオプションと言語を変更できます</string>
@@ -1137,6 +1156,14 @@ CC ボタンで、現在の動画の表示・非表示を切り替えられま�
   <string name="morphe_dual_captions_enabled_title">二ヶ国語字幕</string>
   <string name="morphe_secondary_caption_language_title">補助言語</string>
   <string name="morphe_secondary_caption_language_summary">「2か国語字幕」がオンの場合、言語を選択すると翻訳が有効になることがあります。アップロードされたトラックはタイミングとスタイルが保持されます。プロバイダーによる翻訳の場合、字幕テキストはGoogleまたはMicrosoftに送信されます</string>
+  <string name="morphe_bilingual_caption_channel_memory_title">チャンネルごとにバイリンガル字幕を記憶</string>
+  <string name="morphe_bilingual_caption_channel_memory_summary">通常の動画において、チャンネルごとにバイリンガル字幕スイッチを記憶します。選択内容が保存されていないチャンネルおよびショートは、デフォルトのスイッチを使用します。</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_title">チャンネルのバイリンガル選択をリセット</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_summary">現在のチャンネルまたはすべてのチャンネルで保存されたバイリンガル字幕の選択内容を削除します</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_message">現在のチャンネルに保存されたバイリンガル字幕の選択を解除して再びデフォルトの切り替えに従うようにしますか？それとも、すべてのチャンネルの選択を解除しますか？</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_current_done">現在のチャンネルのバイリンガル選択をクリアしました</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_empty">保存されたチャンネルのバイリンガル選択はありません</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_done">チャンネルのバイリンガル選択をクリアしました</string>
   <string name="morphe_stable_caption_blocks_title">安定した字幕ブロック</string>
   <string name="morphe_stable_caption_blocks_ai_hint">自動生成された字幕をブロック単位でグループ化し、単語ごとの変更を減らします</string>
   <string name="morphe_stable_caption_blocks_summary">タイミングとスペースに余裕がある場合、自動字幕をブロック単位で表示します</string>
@@ -1294,7 +1321,10 @@ CC ボタンで、現在の動画の表示・非表示を切り替えられま�
   <string name="morphe_feed_view_count_summary">フィード動画の再生回数は、タイトルの下ではなく、サムネイルの左下に表示されます。シェルフ内の動画など、一部の動画は再生回数が表示されない場合があります</string>
   <!-- layout.feedviews.glassThumbnailBadgesPatch -->
   <string name="morphe_feed_glass_badges_title">グラスサムネイルバッジ</string>
-  <string name="morphe_feed_glass_badges_summary">再生時間、視聴回数、高評価数、「後で見る」ボタンなど、フィード動画のサムネイル上のバッジをすりガラス状に表示します。Android 12以降が必要です</string>
+  <string name="morphe_feed_glass_badges_summary">再生時間、視聴回数、高評価数、「後で見る」ボタンなど、フィード動画のサムネイル上のバッジをすりガラス風のデザインで描画します。Android 12 以降が必要です</string>
+  <!-- layout.feedviews.shortsDurationPatch -->
+  <string name="morphe_feed_shorts_duration_title">ショートのサムネイルに再生時間を表示</string>
+  <string name="morphe_feed_shorts_duration_summary">フィード内のショートのサムネイルに再生時間が表示されます。YouTube側でフィードに再生時間が含まれていない場合は、画面に表示される各ショートごとに取得されます</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">キューが空です</string>
   <string name="morphe_local_queue_empty_hint">動画のメニューの「キューの最初に追加」をタップして動画を追加してください</string>
@@ -1847,7 +1877,7 @@ Automotive レイアウト
   <string name="morphe_hide_shorts_effect_button_title">効果ボタンを非表示</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">関連動画へのリンクを非表示</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">ショートのタイトルの上にある、関連するフルレングス動画のチップを削除します</string>
-  <string name="morphe_hide_shorts_gemini_button_title">Geminiボタンを非表示</string>
+  <string name="morphe_hide_shorts_gemini_button_title">Gemini ボタンを非表示</string>
   <string name="morphe_hide_shorts_gesture_hints_title">ジェスチャーヒントを非表示</string>
   <string name="morphe_hide_shorts_green_screen_button_title">「グリーン スクリーン」ボタンを非表示</string>
   <string name="morphe_hide_shorts_hashtag_button_title">ハッシュタグ ボタンを非表示</string>
@@ -1882,24 +1912,25 @@ Automotive レイアウト
   <!-- layout.hide.time.hideTimestampPatch -->
   <string name="morphe_hide_timestamp_title">動画の再生位置 (時間) を非表示</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
-  <string name="morphe_liquid_glass_settings_title">リキッドガラス</string>
-  <string name="morphe_liquid_glass_settings_summary">ガラス状のナビゲーションバー、ミニプレーヤー、メニュー、サムネイルのバッジ、スナックバー、プレーヤーとミニプレーヤーのボタンをリキッドグラスとして描画します</string>
-  <string name="morphe_liquid_glass_badges_summary">ガラス製サムネイルバッジにリキッドガラスを適用します</string>
-  <string name="morphe_liquid_glass_badges_title">サムネイルバッジ</string>
-  <string name="morphe_liquid_glass_menus_summary">ガラス製シート、メニュー、ポップアップにリキッドガラスを適用します</string>
+  <string name="morphe_liquid_glass_settings_title">Liquid Glass</string>
+  <string name="morphe_liquid_glass_settings_summary">ガラス状のナビゲーションバー、ミニプレーヤー、メニュー、サムネイルバッジ、スナックバー、上部バー、プレーヤーとミニプレーヤーのボタンをリキッドガラスとして描画します</string>
+  <string name="morphe_liquid_glass_badges_summary">ガラス製のサムネイル バッジに Liquid Glass を適用します</string>
+  <string name="morphe_liquid_glass_badges_title">サムネイル バッジ</string>
+  <string name="morphe_liquid_glass_menus_summary">ガラス製シート、メニュー、ポップアップに Liquid Glass を適用します</string>
   <string name="morphe_liquid_glass_menus_title">メニューとポップアップ</string>
-  <string name="morphe_liquid_glass_miniplayer_summary">ミニマリスティックなガラス製ミニプレーヤーにリキッドガラスを適用します</string>
-  <string name="morphe_liquid_glass_navigation_bar_summary">ガラス製ナビゲーションバーにリキッドガラスを適用します</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">プレイヤーボタンとビデオ時間にリキッドガラスを適用します</string>
-  <string name="morphe_liquid_glass_miniplayer_buttons_summary">ミニプレイヤーのボタンにリキッドガラスを適用します</string>
-  <string name="morphe_liquid_glass_quick_actions_summary">フルスクリーンクイックアクションにリキッドガラスを適用します</string>
-  <string name="morphe_liquid_glass_skip_buttons_summary">SponsorBlockのスキップボタンにリキッドガラスを適用します</string>
-  <string name="morphe_liquid_glass_swipe_overlay_summary">スワイプコントロールのオーバーレイにリキッドガラスを適用します</string>
-  <string name="morphe_liquid_glass_heatmap_summary">シーク中に表示されるヒートマップにリキッドグラスを適用します</string>
-  <string name="morphe_liquid_glass_snackbar_summary">ガラス状のスナックバーにリキッドグラスを適用します</string>
+  <string name="morphe_liquid_glass_miniplayer_summary">最小サイズのガラス製ミニプレーヤーに Liquid Glass を適用します</string>
+  <string name="morphe_liquid_glass_navigation_bar_summary">ガラス製ナビゲーション バーに Liquid Glass を適用します</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">プレーヤー ボタン、動画時間、およびシークバーのサムネイル内のテキストに Liquid Glass を適用します</string>
+  <string name="morphe_liquid_glass_miniplayer_buttons_summary">ミニプレーヤーのボタンに Liquid Glass を適用します</string>
+  <string name="morphe_liquid_glass_quick_actions_summary">フルスクリーン クイック アクションに Liquid Glass を適用します</string>
+  <string name="morphe_liquid_glass_skip_buttons_summary">SponsorBlock のスキップボタンに Liquid Glass を適用します</string>
+  <string name="morphe_liquid_glass_swipe_overlay_summary">スワイプ コントロールのオーバーレイに Liquid Glass を適用します</string>
+  <string name="morphe_liquid_glass_heatmap_summary">シーク中に表示されるヒートマップに Liquid Glass を適用します</string>
+  <string name="morphe_liquid_glass_snackbar_summary">ガラス製スナックバーに Liquid Glass を適用します</string>
+  <string name="morphe_liquid_glass_top_bar_summary">ホームフィードのガラス状の上部バーにリキッドガラスを適用します。フェードアウトではなく、湾曲したエッジで終わります</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">独立したガラスの円の中に検索ボタンを表示します</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">独立した検索ボタン</string>
-  <string name="morphe_liquid_glass_studio_enabled_summary">あらゆる場所でリキッドガラスエフェクトをオンまたはオフにします</string>
+  <string name="morphe_liquid_glass_studio_enabled_summary">あらゆる場所で Liquid Glass 効果のオン・オフを切り替えます</string>
   <string name="morphe_liquid_glass_studio_hold_drag_summary">ガラスレンズを持ち上げた状態で、タブを長押ししてドラッグします</string>
   <string name="morphe_liquid_glass_studio_hold_drag_title">タブを長押ししてスライド</string>
   <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">登録チャンネル</string>
@@ -2074,8 +2105,12 @@ Automotive レイアウト
   <string name="morphe_fullscreen_video_alignment_entry_top">上</string>
   <string name="morphe_fullscreen_video_alignment_entry_center">中央</string>
   <string name="morphe_fullscreen_video_alignment_entry_bottom">下</string>
+  <string name="morphe_fullscreen_video_alignment_entry_automatic">自動 (カメラを回避)</string>
+  <string name="morphe_fullscreen_video_alignment_offset_title">オプションの 16:9 オフセット</string>
+  <string name="morphe_fullscreen_video_alignment_offset_summary">カメラが引き続き動画を覆っている場合を除き、0 のままにしてください。16:9 の動画は横方向にこのピクセル数分移動させ、その他のアスペクト比の動画もそれに合わせて移動させます。逆方向に移動させる場合は、負の数値を指定してください。Android がカメラのカットアウトを検出している画面では、効果はありません</string>
+  <string name="morphe_fullscreen_video_alignment_offset_hint">カメラがビデオを覆っている場合は、「ビデオ」→「写真」にある「オプションの 16:9 オフセット」を変更してください</string>
   <string name="morphe_fullscreen_video_alignment_button_title">「ビデオの配置」ボタンを表示</string>
-  <string name="morphe_fullscreen_video_alignment_button_summary">タップして全画面表示での上、中央、下を切り替えます</string>
+  <string name="morphe_fullscreen_video_alignment_button_summary">タップして、フルスクリーン時の「上」、「中央」、「下」、「自動」を切り替えます</string>
   <string name="morphe_fullscreen_video_scale_title">全画面ビデオのスケール</string>
   <string name="morphe_fullscreen_video_scale_ai_hint">ズームまたはクロップして黒い帯を消し、画面全体に表示します</string>
   <string name="morphe_fullscreen_video_scale_entry_default">デフォルト</string>
@@ -2244,6 +2279,12 @@ Automotive レイアウト
   <string name="morphe_hide_status_bar_mode_entry_always">常に適用</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">プレイヤーをディスプレイカットアウトの下に配置</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">ステータスバーを非表示にした際、ポートレートビデオプレイヤーをディスプレイカットアウトの下に移動させ、上部に空白のバーを残します。これをオフにすると、ビデオがカットアウトの背後まで画面いっぱいに表示されます</string>
+  <!-- layout.topbar.glassTopBarPatch -->
+  <string name="morphe_top_bar_glass_title">ガラス風トップバー</string>
+  <string name="morphe_top_bar_glass_summary">ホーム画面では、動画がトップバーとステータスバーの後ろをスクロールし、まるでガラス越しのようにぼやけて表示されます。Android 12 以降が必要です</string>
+  <string name="morphe_top_bar_glass_opacity_summary">ガラス風トップバーの透明度を設定します (0が透明、100が不透明)</string>
+  <string name="morphe_top_bar_glass_fade_title">ガラス風トップバーをフェードアウトさせる</string>
+  <string name="morphe_top_bar_glass_fade_summary">ガラス部分がトップバーの少し下まで配置され、端で終わるのではなく、そこでフェードアウトします</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">グラデーションの読み込み画面を有効化</string>
   <string name="morphe_gradient_loading_screen_summary">読み込み画面の背景を、「単色の背景」から「グラデーションの背景」に変更します</string>
@@ -2384,13 +2425,13 @@ AI について扱っているだけのチャンネルや、動画の一部に A
   <!-- misc.links.openSharedLinksPatch -->
   <string name="morphe_open_shared_links_no_link">共有テキストに YouTube リンクが含まれていません</string>
   <!-- misc.litho.filter.lithoThreadLimitPatch -->
-  <string name="morphe_disable_litho_thread_limit_title">Litho のスレッド制限を無効にする</string>
-  <string name="morphe_disable_litho_thread_limit_summary">1 つずつではなく複数のレイアウトコンポーネントを同時に準備できるようにし、ページの読み込みを高速化できます</string>
-  <string name="morphe_disable_litho_thread_limit_user_dialog_message">"Morphe は、アプリのレイアウトレンダラーである Litho を 1 スレッドに制限し、レイアウトの問題を防ぎます。
+  <string name="morphe_disable_litho_thread_limit_title">Litho のスレッド制限を無効化</string>
+  <string name="morphe_disable_litho_thread_limit_summary">アプリがレイアウト コンポーネントを 1 つずつではなく、複数同時に準備できるようにすることで、ページの読み込みを高速化できます</string>
+  <string name="morphe_disable_litho_thread_limit_user_dialog_message">"Morphe は、アプリのレイアウト レンダラーである Litho を 1 スレッドに制限し、レイアウトの問題を防ぎます。
 
 制限を無効にすると、次の問題が発生する場合があります:
-• 履歴や再生リストなど、「あなた」タブのシェルフが表示されなくなることがある
-• 一部のタブでのみ非表示にすべきコンポーネントが表示されたり、誤ったタブに表示されたりすることがある
+• 履歴や再生リストなど、「マイページ」タブのシェルフが表示されなくなることがある
+• 一部のタブでのみ非表示になっているコンポーネントが表示されたり、誤ったタブで非表示になったりすることがある
 
 これらの問題に気付いた場合は、この設定をオフにしてください。"</string>
   <!-- misc.litho.rendernext.forceRenderNextPatch -->
@@ -2624,20 +2665,20 @@ AV1 での動画再生は、カクつきやコマ落ちが発生する可能性�
   <string name="morphe_playback_buffer_size_entry_medium">中</string>
   <string name="morphe_playback_buffer_size_entry_maximum">最大</string>
   <!-- video.codecs.disableVideoCodecsPatch -->
-  <string name="morphe_hdr_video_title">HDR動画</string>
+  <string name="morphe_hdr_video_title">HDR 動画</string>
   <string name="morphe_hdr_video_ai_hint">HDR 動画が明るすぎたり、白飛びしていたり、あるいは色が不自然に見えたりする場合に利用します</string>
   <string name="morphe_hdr_video_entry_default">デフォルト</string>
   <string name="morphe_hdr_video_entry_disable">無効化</string>
   <string name="morphe_hdr_video_entry_force">強制</string>
   <string name="morphe_hdr_video_user_dialog_message">"無効
-• HDRなしで動画を再生
+• 動画が HDR なしで再生される
 
 強制
-• アプリはこの端末をHDR対応として扱います
-• HDRデコードは動作するがYouTubeがHDRを提供しない場合に使用します。例：HLGを非表示にする一部のHyperOS端末
-• 端末が実際にHDRを表示できない場合、色が正しく表示されないことがあります
-• デコーダーがHDRを処理できない場合、再生に失敗することがあります
-• HDRは引き続き偽装動画ストリームクライアントに依存します"</string>
+• アプリはこのデバイスを HDR 対応として扱う
+• HDR デコードは動作するものの、YouTube が HDR に対応していない場合（HLG を非表示にする一部の HyperOS デバイスなど）に使用する
+• ディスプレイが実際に HDR を表示できない場合、色が正しく見えないことがある
+• デコーダーが HDR に対応していない場合、動画の再生に失敗する場合がある
+• HDR は、依然として [動画ストリームを偽装] で設定したクライアントに依存する"</string>
   <string name="morphe_video_codec_title">動画コーデック</string>
   <string name="morphe_video_codec_ai_hint">バッテリー消費を抑え、発熱を軽減するために、より軽量なビデオフォーマットを選択します</string>
   <string name="morphe_video_codec_entry_default">デフォルト</string>
@@ -2653,7 +2694,7 @@ AVC (H.264)
 • HDR 動画では AVC が使用されない場合がある
 • 一部のデバイスでは AVC が使用されない場合がある"</string>
   <!-- 'Spoof video streams' should be the same translation used for 'morphe_spoof_video_streams_screen_title'. -->
-  <string name="morphe_video_codec_avc_not_available">AVCを強制するには、「動画ストリームの偽装」を「Android Studio」「Android VR」または「visionOS」に変更してください</string>
+  <string name="morphe_video_codec_avc_not_available">AVC を強制するには、「動画ストリームの偽装」を「Android Studio」「Android VR」または「visionOS」に変更してください</string>
   <!-- video.delay.videoDelayPatch -->
   <string name="morphe_video_delay_title">ビデオ遅延</string>
   <string name="morphe_video_delay_summary">Bluetooth ヘッドホンなどを接続した際に、音声の遅延がある場合に、映像を遅らせて音声と同期させます（0〜5000 ms）</string>
@@ -2771,7 +2812,7 @@ AVC (H.264)
   <string name="morphe_series_tracker_recovery_duplicate">このエピソードが複数回表示されています。継続するものを選択してください</string>
   <string name="morphe_series_tracker_recovery_missing">保存されたエピソードは現在このプレイリストにありません。保存された位置は保持されます</string>
   <string name="morphe_series_tracker_removed">シリーズが削除されました</string>
-  <string name="morphe_series_tracker_restore_all_episodes">全ての非表示にされたエピソードを再表示</string>
+  <string name="morphe_series_tracker_restore_all_episodes">すべての非表示にされたエピソードを再表示</string>
   <string name="morphe_series_tracker_restore_episode">非表示にされたエピソードを再表示</string>
   <string name="morphe_series_tracker_resume_at">%s から再開</string>
   <string name="morphe_series_tracker_reverse_order">プレイリスト順序を逆にする</string>

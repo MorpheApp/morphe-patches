@@ -84,6 +84,19 @@ Second \"item\" text"</string>
   <string name="morphe_feed_cards_stack_dim_amount_summary">Топтомдогу карточкалар фонго канчалык деңгээлде сиңери. 0 баскычы аны өчүрөт</string>
   <string name="morphe_feed_cards_stack_blur_amount_title">Стек бүлөңдүрүү</string>
   <string name="morphe_feed_cards_stack_blur_amount_summary">Стектеги карталардын канчалыгы бүлөңдүрүлөт. 0 аны өчүрөт</string>
+  <!-- layout.postcardstyle.postCardStylePatch -->
+  <string name="morphe_post_card_style_preview">Пост картасынын алдын ала көрүнүшү</string>
+  <string name="morphe_post_card_style_title">Пост картасынын стили</string>
+  <string name="morphe_post_card_style_summary">Сүрөтү, галереясы же видеосу бар посттор лентада кандай көрүнөрү</string>
+  <string name="morphe_post_card_style_entry_reddit">Reddit демейкиси</string>
+  <string name="morphe_post_card_style_entry_fade">Жумшак өтүү</string>
+  <string name="morphe_post_card_style_entry_match">Түстү далдоо</string>
+  <string name="morphe_post_card_style_entry_full">Толук сүрөт</string>
+  <string name="morphe_post_card_buttons_title">Карточка баскычтары</string>
+  <string name="morphe_post_card_buttons_summary">Сүрөттүн үстүндө калкыган баскычтар үчүн айнек. Android 14 жана андан жаңы версияларында алардын артындагы нерселерди бүлөңкү жана түстүү бүдөмүктөйт</string>
+  <string name="morphe_post_card_buttons_entry_frosted">Бүлөңкү</string>
+  <string name="morphe_post_card_buttons_entry_clear">Тунук</string>
+  <string name="morphe_post_card_buttons_entry_color">Түстүү</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Жогорку сапаттагы аватарлар</string>
   <string name="morphe_high_quality_avatars_summary">Колдонуучунун аватарларын толук резолюцияда көрсөтөт</string>
@@ -97,6 +110,18 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_title">Баштапкы бет</string>
   <string name="morphe_change_start_page_entry_default">Башкы бет (стандарттуу)</string>
   <string name="morphe_change_start_page_custom_feed">Ыйыкталган лента…</string>
+  <!-- layout.blockedcomments.showBlockedCommentsPatch -->
+  <string name="morphe_show_blocked_comments_title">Сизди бөгөттөгөн колдонуучулардын комментарийлерин көрсөтүү</string>
+  <string name="morphe_show_blocked_comments_summary">Өчүрүлгөн сыяктуу көрүнгөн комментарийлер reddit.com сайтынан сиз кирбеген учурда изделип табылат. Сизди бөгөттөгөн колдонуучуларга дагы деле жооп бере албайсыз</string>
+  <string name="morphe_show_blocked_comments_on_tap_title">Жашыруун комментарийлерди басканда гана жүктөө</string>
+  <string name="morphe_show_blocked_comments_on_tap_summary">Посттор тезирээк ачылат. Жашыруун болушу мүмкүн болгон ар бир комментарийдин ордуна баскыч көрсөтүлөт</string>
+  <string name="morphe_show_blocked_comments_label">u/%s - Сизди бөгөттөдү</string>
+  <string name="morphe_show_blocked_comments_button">Жашыруун комментарийди көрсөтүү</string>
+  <string name="morphe_show_blocked_comments_loading">Жашыруун комментарий жүктөлүүдө</string>
+  <string name="morphe_show_blocked_comments_dialog_title">Жашыруун комментарий</string>
+  <string name="morphe_show_blocked_comments_refresh">Аны өз ордунда көрүү үчүн постту жаңылаңыз</string>
+  <string name="morphe_show_blocked_comments_not_found">Сиздин логиниңизсиз да табылган жок. Комментарий өчүрүлгөн же аны таптыруу мүмкүн болбоду</string>
+  <string name="morphe_show_blocked_comments_failed">Комментарий жүктөлгөн жок. Кийинчерээк кайра аракет кылыңыз</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Скроллинг учурунда барды көрүнүштө калтыруу</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Баракчаны жылдырганда төмөнкү навигациялык панелди көрүнүштө сактайт</string>
@@ -438,6 +463,11 @@ Second \"item\" text"</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Жашыруу профилдерди издөө</string>
   <string name="morphe_search_hidden_profiles_summary">Профильди издөө учурунда өз پوسтторун же комментарийлерин жашырган профилдердин жазууларын табууга мүмкүндүк берет</string>
+  <!-- layout.profile.hidden.showHiddenProfileActivityPatch -->
+  <string name="morphe_show_hidden_profile_activity_title">Профильдин жашыруун активдүүлүгүн көрсөтүү</string>
+  <string name="morphe_show_hidden_profile_activity_summary">Reddit издөөсүн колдонуп, аларды жашырган профилдердин постторун жана комментарийлерин көрсөтөт. Кээ бирлери жок болушу мүмкүн</string>
+  <string name="morphe_show_hidden_profile_notice_title">Жашыруун профил жөнүндө билдирүүнү көрсөтүү</string>
+  <string name="morphe_show_hidden_profile_notice_summary">Жашыруун профилдин постторунун жана комментарийлеринин үстүндө Redditтин билдирүүсүн сактайт</string>
   <!-- layout.relatedposts.hideRelatedPostsSectionPatch -->
   <string name="morphe_hide_related_posts_section_title">\'Жакын байланышкан жазуулар\' бөлүмүн жашыруу</string>
   <string name="morphe_hide_related_posts_section_summary">Жазуунун комментарийлеринин астындагы \'Жакын байланышкан жазуулар\' бөлүмүн жашырат</string>
@@ -459,6 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Сактоо</string>
   <string name="morphe_quick_button_entry_follow">Постту көзөмөлдөө</string>
   <string name="morphe_quick_button_entry_hide">Жашыруу</string>
+  <string name="morphe_quick_buttons_action_failed">Бул аракетти аткаруу мүмкүн болбоду. «Бөлүшүү» баскычын колдонуп көрүңүз.</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Скриншоттун терезесин өчүрүү</string>
   <string name="morphe_disable_screenshot_popup_summary">Скриншот жасоодо пайда болгон терезени өчүрөт</string>
@@ -810,10 +841,19 @@ Second \"item\" text"</string>
   <string name="morphe_redgifs_hd_summary">HD Redgifs видеосун ойнотот. HD видеолор көлөмдүүрөөк жана жүктөө үчүн токтоп калышы мүмкүн</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_screen_sidebar_title">Каптал панель</string>
+  <string name="morphe_navigation_sidebar_screen_summary">Morphe жөндөөлөрү, Ыңгайлаштырылган лентлер жана жашырылган текчелер</string>
   <string name="morphe_screen_filters_title">Фильтрлер</string>
   <string name="morphe_about_summary">Патчтин версиясы жана расмий шилтемелер</string>
   <string name="morphe_ads_and_filters_screen_title">Жарнамалар жана чыпкалар</string>
-  <string name="morphe_ads_screen_summary">Жарнамалар, мазмун чыпкалары, көрүлгөн посттор жана ачкыч сөз чыпкалары</string>
+  <string name="morphe_ads_screen_summary">Жарнамалар, мазмун чыпкалары, көрүлгөн посттор жана чоңдор үчүн мазмун</string>
+  <string name="morphe_ads_section_mature_title">Чоңдор үчүн мазмун</string>
+  <string name="morphe_appearance_screen_title">Көрүнүш</string>
+  <string name="morphe_appearance_section_fonts_title">Шрифттер жана текст</string>
+  <string name="morphe_appearance_section_icons_title">Белгичелер жана аватарлар</string>
+  <string name="morphe_appearance_section_post_cards_title">Лента жана посттордун карточкалары</string>
+  <string name="morphe_appearance_post_cards_screen_summary">Карточканын стили, тегерек карточкалар, медианын өлчөмү жана планшеттик тор</string>
+  <string name="morphe_appearance_section_theme_title">Тема</string>
+  <string name="morphe_appearance_theme_screen_summary">Темалар, алдын ала көрүү жана түстөр</string>
   <string name="morphe_app_downgrade_dialog_message">"Бул Reddit орнотуусу &lt;b&gt;%1$s&lt;/b&gt; версиясынан &lt;b&gt;%2$s&lt;/b&gt; версиясына чейин төмөндөтүлдү
 &lt;br/&gt;&lt;br/&gt;
 Жаңыраак версиянын тиркеме маалыматтары эски версиялар менен иштебейт жана тиркеме туура эмес иштеши мүмкүн.
@@ -827,24 +867,21 @@ Second \"item\" text"</string>
   <string name="morphe_comments_section_display_title">Көрсөтүү</string>
   <string name="morphe_comments_section_replying_title">Жооп берүү</string>
   <string name="morphe_feed_screen_title">Лента</string>
-  <string name="morphe_feed_screen_summary">Башкы беттин вкладкалары, жаңыртуу, макет, пост карталары, текчелер жана издөө</string>
-  <string name="morphe_feed_section_layout_title">Макет</string>
-  <string name="morphe_feed_section_post_card_title">Пост картасы</string>
+  <string name="morphe_feed_screen_summary">Үй өтмөктөрү, жаңыртуу, айлантуу, текчелер жана издөө</string>
   <string name="morphe_feed_section_refresh_title">Жаңылоо жана барактоо</string>
   <string name="morphe_feed_section_search_title">Издөө</string>
   <string name="morphe_feed_section_shelves_title">Текчелер жана белгилүү жерлер</string>
   <string name="morphe_feed_section_tabs_title">Башкы беттин вкладкалары</string>
-  <string name="morphe_general_screen_summary">Тема, шрифттер, колдонмонун иконкасы, экран жана всплывашкалар</string>
-  <string name="morphe_general_title">Жалпы</string>
+  <string name="morphe_general_screen_summary">Тема, посттордун карточкалары, шрифттер, колдонмонун белгичеси, экран жана калкыма терезелер</string>
   <string name="morphe_general_section_screen_title">Экран</string>
   <string name="morphe_general_section_popups_banners_title">Поп-аптар жана баннерлер</string>
-  <string name="morphe_general_section_theme_fonts_title">Тема жана шрифттер</string>
   <string name="morphe_google_signin_not_available_toast">Google аркылуу кирүү мүмкүн эмес. Кирүү үчүн электрондук почтаны колдонуңуз</string>
   <string name="morphe_layout_media_viewer_title">Медиа көрүүчү</string>
   <string name="morphe_media_screen_title">Медиа</string>
   <string name="morphe_media_screen_summary">Медиа көрүүчү, видео жана жүктөөлөр</string>
   <string name="morphe_media_section_downloads_title">Жүктөөлөр</string>
   <string name="morphe_media_section_video_title">Видео</string>
+  <string name="morphe_media_video_screen_summary">Ылдамдык, сапат, сүрөт ичинде сүрөт жана субтитрлер</string>
   <string name="morphe_misc_screen_summary">Жөндөөлөр, кириш почта, чат, шилтемелер, бөлүшүү, купуялуулук жана каталарды издөө</string>
   <string name="morphe_misc_section_inbox_chat_title">Кириш почта жана чат</string>
   <string name="morphe_misc_section_links_title">Шилтемелер</string>
@@ -857,10 +894,13 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_style_screen_title">Бар стили</string>
   <string name="morphe_navigation_section_top_bar_title">Жогорку панель</string>
   <string name="morphe_posts_screen_title">Посттор</string>
-  <string name="morphe_posts_screen_summary">Кнопкалар, жесттер, башкаруу каражаттары жана окуу</string>
+  <string name="morphe_posts_screen_summary">Баскычтар, посттун чоо-жайы, жаңсоолор жана окуу</string>
   <string name="morphe_posts_section_buttons_title">Баскычтар</string>
+  <string name="morphe_posts_buttons_screen_summary">Посттордун баскычтарын жашыруу, алмаштыруу жана жылдыруу</string>
+  <string name="morphe_posts_section_details_title">Посттун чоо-жайы</string>
+  <string name="morphe_posts_details_screen_summary">Колдонуучу аттары, аватарлар, белгилер, көрүүлөрдүн саны жана посттун тексти</string>
   <string name="morphe_posts_section_gestures_title">Жесттер жана башкаруу каражаттары</string>
-  <string name="morphe_posts_section_reading_title">Окуу</string>
+  <string name="morphe_posts_section_reading_title">Ачуу жана окуу</string>
   <string name="reddit_privacy_policy">Reddit\'тин купуялуулук саясаты</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
   <string name="morphe_share_post_content_title">Посттун мазмунун бөлүшүү</string>

@@ -84,6 +84,19 @@ Second \"item\" text"</string>
   <string name="morphe_feed_cards_stack_dim_amount_summary">Kartên di desteyê de heta çi derejeyê di paseyê de winda dibin. 0 wê ragire</string>
   <string name="morphe_feed_cards_stack_blur_amount_title">Blurkirên stack</string>
   <string name="morphe_feed_cards_stack_blur_amount_summary">Çend kart di stack de tên blurkirin. 0 wê ragire</string>
+  <!-- layout.postcardstyle.postCardStylePatch -->
+  <string name="morphe_post_card_style_preview">Pêşnavîya karta postekê</string>
+  <string name="morphe_post_card_style_title">Stîlê karta postê</string>
+  <string name="morphe_post_card_style_summary">Postên bi wêneyekî, galeryê an vîdyoyê di feedan de çawa xuya dikin</string>
+  <string name="morphe_post_card_style_entry_reddit">Defaultê Reddit</string>
+  <string name="morphe_post_card_style_entry_fade">Fadeya nerm</string>
+  <string name="morphe_post_card_style_entry_match">Li gorî reng</string>
+  <string name="morphe_post_card_style_entry_full">Wêneya tam</string>
+  <string name="morphe_post_card_buttons_title">Bişkojên kartê</string>
+  <string name="morphe_post_card_buttons_summary">Şûşeyek ji bo bişkojên ku li ser wêneyî dimeşin. Li ser Android 14 û nûกว่า, şewitî û blurkirina reng a tiştên li pişt wan</string>
+  <string name="morphe_post_card_buttons_entry_frosted">Şewitî</string>
+  <string name="morphe_post_card_buttons_entry_clear">Paqij</string>
+  <string name="morphe_post_card_buttons_entry_color">Reng</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatarên bi kalîteya bilind</string>
   <string name="morphe_high_quality_avatars_summary">Avatarên bikaraneran bi rezolûsyona tam nîşan dide</string>
@@ -97,6 +110,18 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_title">Rûpela destpêkê</string>
   <string name="morphe_change_start_page_entry_default">Mal (default)</string>
   <string name="morphe_change_start_page_custom_feed">Fîda taybet…</string>
+  <!-- layout.blockedcomments.showBlockedCommentsPatch -->
+  <string name="morphe_show_blocked_comments_title">Şîroveyên bikaranên ku te bloka kirine nîşan bide</string>
+  <string name="morphe_show_blocked_comments_summary">Şîroveyên ku wekî jêbirî xuya dikin, li ser reddit.com bêyî têkiliya te têne lêgerîn. Tu hîn jî nikari tu bersivê bide bikaranên ku te bloka kirine</string>
+  <string name="morphe_show_blocked_comments_on_tap_title">Şîroveyên veşartî tenê gava were lêkirin barkirîne</string>
+  <string name="morphe_show_blocked_comments_on_tap_summary">Post velekinê zûtir vediberin. Li şûna her şîroveyeke ku dibe şîroveya veşartî be, biştekek tê nîşandan</string>
+  <string name="morphe_show_blocked_comments_label">u/%s - Te bloka kiriye</string>
+  <string name="morphe_show_blocked_comments_button">Şîroveya veşartî nîşan bide</string>
+  <string name="morphe_show_blocked_comments_loading">Barkirina şîroveya veşartî</string>
+  <string name="morphe_show_blocked_comments_dialog_title">Şîroveya veşartî</string>
+  <string name="morphe_show_blocked_comments_refresh">Postê nû bike da ku tu wê li şûna wê bibînî</string>
+  <string name="morphe_show_blocked_comments_not_found">Bêyî têkçûna te jî nehat dîtin. Koment hat jêbirin, an nehatiye dîtin</string>
+  <string name="morphe_show_blocked_comments_failed">Koment nehat barkirin. Paşê dîsa biceribîne</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Dema scroll dikî, barê navîgasyonê xuya bimîne</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Dema scroll dikî, barê navîgasyonê yê jêrîn xuya dimîne</string>
@@ -438,6 +463,11 @@ Second \"item\" text"</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Lêgerîna profîlên veşartî</string>
   <string name="morphe_search_hidden_profiles_summary">Dikele li lêgerîna profîlan, postên wan yên veşartî an komentên wan jî bibîne</string>
+  <!-- layout.profile.hidden.showHiddenProfileActivityPatch -->
+  <string name="morphe_show_hidden_profile_activity_title">Çalakiyên profîla veşartî nîşan bide</string>
+  <string name="morphe_show_hidden_profile_activity_summary">Post û komentên profîlên ku wan veşartine, bi karanîna Reddit nîşan dide. Hinek dibe ku kêm bin</string>
+  <string name="morphe_show_hidden_profile_notice_title">Agahdariya profîla veşartî nîşan bide</string>
+  <string name="morphe_show_hidden_profile_notice_summary">Agahdariya Redditê li ser post û komentên profîlek veşartî diparêze</string>
   <!-- layout.relatedposts.hideRelatedPostsSectionPatch -->
   <string name="morphe_hide_related_posts_section_title">Beşa \'Postên Pekîdar\' veşêre</string>
   <string name="morphe_hide_related_posts_section_summary">Beşa \'Postên Pekîdar\' a li jêrê komentên postekê veşêre</string>
@@ -459,6 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Tomar bike</string>
   <string name="morphe_quick_button_entry_follow">Post şop bike</string>
   <string name="morphe_quick_button_entry_hide">Veşêre</string>
+  <string name="morphe_quick_buttons_action_failed">Ev çalaki nehatlekirin. Bişkoja Parvekirinê biceribîne.</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Dema çêkirina ekranê, ragihîner azad bike</string>
   <string name="morphe_disable_screenshot_popup_summary">Dema çêkirina ekranê, ragihîner azad bike</string>
@@ -810,10 +841,19 @@ Ev di hundirê sepanê de nayê vekirin. Tenê paqijkirina daneyên sepanê wê 
   <string name="morphe_redgifs_hd_summary">Vîdyoya HD ya Redgifs lî dike. Vîdyoyên HD mezin hơn in û dibe ku ji bo barkirinan rawestin</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_screen_sidebar_title">Bêla navî</string>
+  <string name="morphe_navigation_sidebar_screen_summary">Mîhengên Morphe, xwarinên taybet û refên veşartî</string>
   <string name="morphe_screen_filters_title">Filter</string>
   <string name="morphe_about_summary">Versîona dirêjînê, lînkên fermî veşêrin</string>
   <string name="morphe_ads_and_filters_screen_title">Reklam û fîltre</string>
-  <string name="morphe_ads_screen_summary">Reklam, fîltreyên naverokê, postên hatine dîtin û fîltreyên peyvên veyî</string>
+  <string name="morphe_ads_screen_summary">Reklam, fîltreyên naverokê, posta hatine dîtin û naveroka hesas</string>
+  <string name="morphe_ads_section_mature_title">Naveroka hesas</string>
+  <string name="morphe_appearance_screen_title">Xuyanî</string>
+  <string name="morphe_appearance_section_fonts_title">Font û nivîs</string>
+  <string name="morphe_appearance_section_icons_title">Îkon û avatar</string>
+  <string name="morphe_appearance_section_post_cards_title">Xwarin û kartên postê</string>
+  <string name="morphe_appearance_post_cards_screen_summary">Şêweya kartan, kartên gerokî, mezinahiya medyayê û tora tabletê</string>
+  <string name="morphe_appearance_section_theme_title">Mijar</string>
+  <string name="morphe_appearance_theme_screen_summary">Mijar, pêşdîtin û reng</string>
   <string name="morphe_app_downgrade_dialog_message">"Ev sazkirina Reddit ji &lt;b&gt;%1$s&lt;/b&gt; ber bi &lt;b&gt;%2$s&lt;/b&gt; hat kêşanve
 &lt;br/&gt;&lt;br/&gt;
 Daneyên aplikasyona ji versiyoneke nûtir bi versiyonên kevin re naxebitin û dibe ku aplikasyon rast nexebite.
@@ -827,24 +867,21 @@ Ji bo bikaranîna versiyoneke kevin, divê hûn Reddit &lt;b&gt;jêderkeşin&lt;
   <string name="morphe_comments_section_display_title">Nîşandan</string>
   <string name="morphe_comments_section_replying_title">Bersivdan</string>
   <string name="morphe_feed_screen_title">Fîd</string>
-  <string name="morphe_feed_screen_summary">Tabên malê, nûkirin, layout, kartên postan, raf û lêgerîn</string>
-  <string name="morphe_feed_section_layout_title">Sêwiran</string>
-  <string name="morphe_feed_section_post_card_title">Karta post</string>
+  <string name="morphe_feed_screen_summary">Tabên malê, nûkirin, gerandin, refan û lêgerîn</string>
   <string name="morphe_feed_section_refresh_title">Nûkirin û xwendina jêrve</string>
   <string name="morphe_feed_section_search_title">Lêgerîn</string>
   <string name="morphe_feed_section_shelves_title">Raf û xalên girîng</string>
   <string name="morphe_feed_section_tabs_title">Tabên Home</string>
-  <string name="morphe_general_screen_summary">Temayî, font, îkona appê, ekran û pop-up</string>
-  <string name="morphe_general_title">Genel</string>
+  <string name="morphe_general_screen_summary">Mijar, kartên postê, font, îkona sepanê, dîmen û popup</string>
   <string name="morphe_general_section_screen_title">Ekran</string>
   <string name="morphe_general_section_popups_banners_title">Pop-up û banner</string>
-  <string name="morphe_general_section_theme_fonts_title">Temayî û font</string>
   <string name="morphe_google_signin_not_available_toast">Têketina Google ne berdest e. Ji bo têketinê bi e-nameyê bikar bînin</string>
   <string name="morphe_layout_media_viewer_title">Binêra medyayê</string>
   <string name="morphe_media_screen_title">Medya</string>
   <string name="morphe_media_screen_summary">Dînerê medya, vîdyo û daxistin</string>
   <string name="morphe_media_section_downloads_title">Daxistin</string>
   <string name="morphe_media_section_video_title">Vîdyo</string>
+  <string name="morphe_media_video_screen_summary">Lez, kalîte, wêne-di-wêneyê û binnivîs</string>
   <string name="morphe_misc_screen_summary">Mîheng, sandiqa peyaman, chat, girêdan, parvekirin, dîtin û debugging</string>
   <string name="morphe_misc_section_inbox_chat_title">Hînbox û sohbet</string>
   <string name="morphe_misc_section_links_title">Girêdan</string>
@@ -857,10 +894,13 @@ Ji bo bikaranîna versiyoneke kevin, divê hûn Reddit &lt;b&gt;jêderkeşin&lt;
   <string name="morphe_navigation_bar_style_screen_title">Stîla barê</string>
   <string name="morphe_navigation_section_top_bar_title">Şirîta jor</string>
   <string name="morphe_posts_screen_title">Post</string>
-  <string name="morphe_posts_screen_summary">Bişkok, îşaret, kontrol û xwendin</string>
+  <string name="morphe_posts_screen_summary">Bişkok, hûrguliyên postê, tevgerî û xwendin</string>
   <string name="morphe_posts_section_buttons_title">Bişkok</string>
+  <string name="morphe_posts_buttons_screen_summary">Veşartin, guhertin û cihguhertina bişkokên postan</string>
+  <string name="morphe_posts_section_details_title">Hûrguliyên postê</string>
+  <string name="morphe_posts_details_screen_summary">Navên bikarhêner, avatar, flair, hejmara dîtinê û nivîsa postê</string>
   <string name="morphe_posts_section_gestures_title">Îşaret û kontrol</string>
-  <string name="morphe_posts_section_reading_title">Xwendin</string>
+  <string name="morphe_posts_section_reading_title">Vekirin û xwendin</string>
   <string name="reddit_privacy_policy">Siyaseta taybetiyê ya Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
   <string name="morphe_share_post_content_title">Naveroka naveroka postê parve bike</string>

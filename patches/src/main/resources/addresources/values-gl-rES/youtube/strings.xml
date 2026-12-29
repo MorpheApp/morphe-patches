@@ -66,6 +66,9 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 e VP9</string>
   <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 e AV1</string>
   <string name="morphe_cast_ad_free_failed">Non foi posible emitir a %s</string>
+  <string name="morphe_cast_ad_free_min_quality_title">Calidade mínima de cast</string>
+  <string name="morphe_cast_ad_free_min_quality_summary">Usa esta calidade ou unha superior cando estea dispoñible. Os axustes máis altos poden causar buffering</string>
+  <string name="morphe_cast_ad_free_min_quality_entry_none">Sen mínimo</string>
   <string name="morphe_cast_ad_free_no_streams">Este vídeo non se pode emitir sen anuncios. As transmisións en directo non están compatibles</string>
   <string name="morphe_cast_ad_free_notification_channel">Emitir sen anuncios</string>
   <string name="morphe_cast_ad_free_pause">Pausa</string>
@@ -73,6 +76,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_preparing">Preparando o vídeo para %s</string>
   <string name="morphe_cast_ad_free_quality_title">Calidade do vídeo</string>
   <string name="morphe_cast_ad_free_quality_summary">Envíase a calidade máis alta ao dispositivo Cast. Reprodúcese en calidades máis baixas cando a rede é lenta</string>
+  <string name="morphe_cast_ad_free_read_ahead_title">Prebuffer durante o cast</string>
+  <string name="morphe_cast_ad_free_read_ahead_summary">Carga ata 20 segundos adiante para reducir as caídas de calidade en conexións con alta latencia. O salto de posición pode consumir datos extra</string>
   <string name="morphe_cast_ad_free_stop">Deter emisión</string>
   <string name="morphe_disable_tv_autoconnect_title">Desactivar a conexión automática á TV</string>
   <string name="morphe_disable_tv_autoconnect_summary">A aplicación non se conecta automaticamente a unha TV que reproduza un vídeo coa mesma conta, e non abre o mando da TV</string>
@@ -241,6 +246,8 @@ Carpeta de exportación: %s"</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_title">Premer para deslizar está activo</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">Desactivar premer para deslizar</string>
   <string name="morphe_hold_gesture_screen_unlock">Toca para desbloquear</string>
+  <string name="morphe_hold_gesture_slide_to_seek_summary">Non se usa mentres o deslizaemento para buscar está activo</string>
+  <string name="morphe_hold_gesture_slide_to_seek_toast">O xesto de manter premido non se usa mentres o deslizaemento para buscar está activo</string>
   <string name="morphe_hold_gesture_speed_max_title">Velocidade máis rápida</string>
   <string name="morphe_hold_gesture_speed_max_summary">A velocidade máis rápida que pode alcanzar un arrastre (ata 8)</string>
   <string name="morphe_hold_gesture_speed_min_title">Velocidade mínima</string>
@@ -848,7 +855,7 @@ Para acceder aos Axustes, activa o botón de Axustes a través de:
   <string name="morphe_glass_player_control_buttons_title">Fondo de contros do reproductor de vidro</string>
   <string name="morphe_glass_player_control_buttons_summary">Debuxa o fondo dos controlos do reprodutor como vidro esmerilado. Elixe a continuación onde usalo. Require Android 12 ou posterior</string>
   <string name="morphe_glass_player_controls_player_buttons_title">Botóns do reprodutor</string>
-  <string name="morphe_glass_player_controls_player_buttons_summary">Debuxa os botóns do reprodutor e o tempo do vídeo como vidro</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Debuxa os botóns do reprodutor, o tempo do vídeo e os textos das miniaturas da barra de busca como vidro</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_title">Botóns do mini-reprodutor</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Debuxa os botóns do mini-reprodutor minimalista como vidro, e permite vidro líquido para os botóns de todos os mini-reprodutores</string>
   <string name="morphe_glass_player_controls_quick_actions_title">Acciones rápidas de pantalla completa</string>
@@ -883,6 +890,16 @@ Para acceder aos Axustes, activa o botón de Axustes a través de:
   <string name="morphe_auto_captions_style_entry_4">Amosar cando estea silenciado</string>
   <string name="morphe_caption_known_audio_languages_title">Linguas coñecidas</string>
   <string name="morphe_caption_known_audio_languages_summary">Ocultar subtítulos automáticos para os idiomas que entendes</string>
+  <string name="morphe_caption_channel_memory_title">Lembrar subtítulos por canle</string>
+  <string name="morphe_caption_channel_memory_summary">Lambra a túa elección manual de activar ou desactivar os subtítulos para cada canle en vídeos normais. As canles sen unha elección gardada usan a súa configuración automática.</string>
+  <string name="morphe_caption_channel_memory_reset_title">Restablecer eleccións de subtítulos de canle</string>
+  <string name="morphe_caption_channel_memory_reset_summary">Esquecer as eleccións de subtítulos gardadas para a canle actual ou para todas as canles</string>
+  <string name="morphe_caption_channel_memory_reset_message">Esquecer a elección de subtítulos gardada para a canle actual para que volva a seguir as configuracións automáticas, ou esquecer as eleccións de todas as canles?</string>
+  <string name="morphe_caption_channel_memory_current_channel">Canle actual</string>
+  <string name="morphe_caption_channel_memory_all_channels">Todas as canles</string>
+  <string name="morphe_caption_channel_memory_reset_current_done">Limpeza da elección de subtítulos da canle actual realizada</string>
+  <string name="morphe_caption_channel_memory_reset_empty">Non hai eleccións de subtítulos de canle gardadas</string>
+  <string name="morphe_caption_channel_memory_reset_done">Limpeza das eleccións de subtítulos da canle realizada</string>
   <string name="morphe_caption_regular_videos">Vídeos regulares</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">Igual que nos vídeos normais</string>
   <string name="morphe_caption_link_shorts">Usar a mesma configuración para Shorts</string>
@@ -930,9 +947,9 @@ Deben proporcionarse as 'cookies de subtitulacións'"</string>
   <string name="morphe_community_captions_error">Non foi posible cargar os subtítulos da comunidade. Mantérense os subtítulos actuais</string>
   <string name="morphe_community_captions_ready">Subtítulos da comunidade configurados para este vídeo</string>
   <string name="morphe_captions_about_automatic_visibility_title">Visibilidade automática</string>
-  <string name="morphe_captions_about_automatic_visibility_summary">"Por defecto, segue a YouTube. Para elixir un modo diferente para Shorts, abre Subtítulos automáticos e desactiva \"Usar a mesma configuración para Shorts\". Elixe un modo en cada pestana e, a continuación, toca Garda.
+  <string name="morphe_captions_about_automatic_visibility_summary">"O predefinido segue a de YouTube. Para elixir un modo diferente para os Shorts, abre Subtítulos automáticos e desactiva \"Usar a mesma configuración para os Shorts\". Elixe un modo en cada pestana e, a continuación, toca Garda.
 
-O botón CC cambia a visibilidade do vídeo actual. O seguinte vídeo usa a súa configuración automática."</string>
+O botón CC cambia a visibilidade do vídeo actual. Coa opción Recordar subtítulos por canle activada, as eleccións do vídeo normal gardanse para ese canle e anulan a súa configuración automática. Os canles sen unha elección gardada usan a súa configuración automática. Cambiar o modo do vídeo normal ou usar Restablecer eleccións de subtítulos do canle borra as eleccións de canle gardadas."</string>
   <string name="morphe_captions_about_languages_title">Preferencias de idioma</string>
   <string name="morphe_captions_about_languages_summary">"Organiza os idiomas preferidos por orde de prioridade. Utilízase a primeira opción dispoñible. O idioma da aplicación segue o teu idioma actual da aplicación; o idioma orixinal do vídeo segue o vídeo en lugar dun idioma fixo.
 
@@ -940,11 +957,13 @@ Idiomas coñecidos oculta os subtítulos activados automaticamente cando se conf
 
 Usa o menú de Auto-traducir para organizar os favoritos e elixir se deben aparecer os idiomas recentes ou adicionais. Garda os cambios de idioma antes de saír."</string>
   <string name="morphe_captions_about_bilingual_title">Subtítulos bilingües</string>
-  <string name="morphe_captions_about_bilingual_summary">"Escolla un idioma secundario. Se os subtítulos bilingües xa están activados no menú do reproductor, isto pode activar a tradución tras reiniciar.
+  <string name="morphe_captions_about_bilingual_summary">"Elixe unha lingua secundaria. Se os subtítulos bilingües xa están activados no menú do reprodutor, isto pode activar a tradución despois do reinicio
 
-As pistas subidas manteñen a súa sincronización e estilos. Se unha pista non está dispoñible ou tarda en cargar, calquera dos idiomas pode ser traducido por Google ou Microsoft. Isto envía o texto dos subtítulos ao servizo.
+As pistas subidas manteñen a súa sincronización e estilos. Se unha pista non está dispoñible ou tarda en cargar, calquera das dúas linguas pode ser traducida por Google ou Microsoft. Isto envía o texto dos subtítulos ao servizo
 
-As mensaxes de estado infórmanlle cando o segundo idioma se está preparando ou non está dispoñible"</string>
+Coa opción Recordar subtítulos bilingües por canle activada, o interruptor de subtítulos bilingües no menú do reprodutor gardasenurma para ese canle sen cambiar o predefinido para outros canles. Os canles sen unha elección gardada manteñen o predefinido
+
+As mensaxes de estado infórmannos cando a segunda lingua se está preparando ou non está dispoñible"</string>
   <string name="morphe_captions_about_stable_title">Blocks de subtítulos estables</string>
   <string name="morphe_captions_about_stable_summary">"Activa os Blocks de subtítulos estables para ler os subtítulos automáticos compatibles en blocks completos en lugar de fragmentos que cambian frecuentemente. Os blocks seguen a sincronización orixinal dos subtítulos, inclusive despois dun salto.
 
@@ -1137,6 +1156,14 @@ Debe haber unha transcrición dispoñible. SRT e WebVTT usan as súas marcas tem
   <string name="morphe_dual_captions_enabled_title">Subtítulos bilingües</string>
   <string name="morphe_secondary_caption_language_title">Lingua secundaria</string>
   <string name="morphe_secondary_caption_language_summary">Escoller unha lingua pode activar a tradución se os subtítulos bilingües están activados. As pistas subidas manteñen a súa sincronización e estilos. Para a tradución do provedor, o texto dos subtítulos envíase a Google ou Microsoft</string>
+  <string name="morphe_bilingual_caption_channel_memory_title">Recordar subtítulos bilingües por canle</string>
+  <string name="morphe_bilingual_caption_channel_memory_summary">Lembra o interruptor de subtítulos bilingües para cada canle nos vídeos normais. As canles sen unha elección gardada, e os Shorts, usan o interruptor predefinido.</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_title">Restablecer eleccións bilingües da canle</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_summary">Olvidar as eleccións de subtítulos bilingües gardadas para a canle actual ou para todas as canles</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_message">Olvidar a elección de subtítulos bilingües gardada para a canle actual para que siga novamente o interruptor predefinido, ou olvidar as eleccións de todas as canles?</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_current_done">Limpeza da elección bilingüe da canle actual</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_empty">Non hai eleccións bilingües de canle gardadas</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_done">Limpeza das eleccións bilingües da canle</string>
   <string name="morphe_stable_caption_blocks_title">Bloques de subtítulos estables</string>
   <string name="morphe_stable_caption_blocks_ai_hint">Agrupa os subtítulos xerados automaticamente en bloques para reducir os cambios palabra por palabra</string>
   <string name="morphe_stable_caption_blocks_summary">Mostra os subtítulos automáticos en bloques cando o tempo e o espazo o permitan</string>
@@ -1295,6 +1322,9 @@ Os cambios inclúen:
   <!-- layout.feedviews.glassThumbnailBadgesPatch -->
   <string name="morphe_feed_glass_badges_title">Insxñas de miniaturas de vidro</string>
   <string name="morphe_feed_glass_badges_summary">As insxñas nas miniaturas dos vídeos do feed, como a duración, a contaxe de visualizacións, a contaxe de likes e o botón de Ver máis tarde, debuxanse como vidro esmerilado. Require Android 12 ou posterior</string>
+  <!-- layout.feedviews.shortsDurationPatch -->
+  <string name="morphe_feed_shorts_duration_title">Amosar a duración nas miniaturas de Shorts</string>
+  <string name="morphe_feed_shorts_duration_summary">A duración dos Shorts ámostrase nas súas miniaturas nos feeds. Se YouTube non a inclúe no feed, búscase para cada Short que apareza na pantalla</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Non hai nada na cola</string>
   <string name="morphe_local_queue_empty_hint">Usa \'Reproducir a continuación na cola\' en calquera vídeo</string>
@@ -1883,20 +1913,21 @@ Para amosar o menú 'Audio Track', cambie 'Spoof video streams' por calquera cli
   <string name="morphe_hide_timestamp_title">Agochar a marca temporal do vídeo</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">Vidro líquido</string>
-  <string name="morphe_liquid_glass_settings_summary">Debuxa a barra de navegación de vidro, o minirreprodutor, os menús, as insignias das miniaturas, a snackbar e os botóns do reprodutor e do minirreprodutor como vidro líquido</string>
+  <string name="morphe_liquid_glass_settings_summary">Debuxa a barra de navegación de vidro, o minirreprodutor, os menús, as insignias das miniaturas, o snackbar, a barra superior e os botóns do reprodutor e do minirreprodutor como vidro líquido</string>
   <string name="morphe_liquid_glass_badges_summary">Aplica vidro líquido ás insignias de miniaturas de vidro</string>
   <string name="morphe_liquid_glass_badges_title">Insignias de miniaturas</string>
   <string name="morphe_liquid_glass_menus_summary">Aplica vidro líquido ás follas de vidro, menus e ventás emerxentes</string>
   <string name="morphe_liquid_glass_menus_title">Menús e popups</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Aplica vidro líquido ao miniplayer minimalista de vidro</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Aplica vidro líquido á barra de navegación de vidro</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Aplica vidro líquido aos botóns do reprodutor e ao tempo do vídeo</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Aplica vidro líquido aos botóns do reprodutor, ao tempo do vídeo e aos textos das miniaturas da barra de busca</string>
   <string name="morphe_liquid_glass_miniplayer_buttons_summary">Aplica vidro líquido aos botóns do reprodutor minimizado</string>
   <string name="morphe_liquid_glass_quick_actions_summary">Aplica vidro líquido ás accións rápidas de pantalla completa</string>
   <string name="morphe_liquid_glass_skip_buttons_summary">Aplica vidro líquido aos botóns de salto de SponsorBlock</string>
   <string name="morphe_liquid_glass_swipe_overlay_summary">Aplica vidro líquido á superposición de controls de deslizamento</string>
   <string name="morphe_liquid_glass_heatmap_summary">Aplica vidro líquido ao mapa de calor mostrado ao buscar</string>
   <string name="morphe_liquid_glass_snackbar_summary">Aplica vidro líquido á snackbar de vidro</string>
+  <string name="morphe_liquid_glass_top_bar_summary">Aplica o vidro líquido á barra superior de vidro da fonte de contidos da páxina de inicio. Remata cunha beira curvada en lugar de esvaecerse</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Mostra un botón de busca no seu propio círculo de vidro</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Botón de busca despregado</string>
   <string name="morphe_liquid_glass_studio_enabled_summary">Activa ou desactiva o efecto de vidro líquido en todas partes</string>
@@ -2074,8 +2105,12 @@ Para amosar o menú 'Audio Track', cambie 'Spoof video streams' por calquera cli
   <string name="morphe_fullscreen_video_alignment_entry_top">Superior</string>
   <string name="morphe_fullscreen_video_alignment_entry_center">Centro</string>
   <string name="morphe_fullscreen_video_alignment_entry_bottom">Inferior</string>
+  <string name="morphe_fullscreen_video_alignment_entry_automatic">Automático (evitar cámara)</string>
+  <string name="morphe_fullscreen_video_alignment_offset_title">Deslocamento opcional 16:9</string>
+  <string name="morphe_fullscreen_video_alignment_offset_summary">Déixao en 0 a menos que a cámara aínda cubra o vídeo. Desplaza os vídeos 16:9 este número de píxels en modo horizontal, e os vídeos con outras relacións de aspecto para que coincidan. Usa un número negativo para movelos na dirección contraria. Non ten efecto nas pantallas onde Android informa do recorte da cámara</string>
+  <string name="morphe_fullscreen_video_alignment_offset_hint">Se a cámara cobre o vídeo, cambia o \'Deslocamento opcional 16:9\' en Vídeo → Imaxe</string>
   <string name="morphe_fullscreen_video_alignment_button_title">Amosar botón de alineación de vídeo</string>
-  <string name="morphe_fullscreen_video_alignment_button_summary">Toca para alternar entre Superior, Centro e Inferior en pantalla completa</string>
+  <string name="morphe_fullscreen_video_alignment_button_summary">Toca para alternar entre Superior, Centro, Inferior e Automático en pantalla completa</string>
   <string name="morphe_fullscreen_video_scale_title">Escala de vídeo a pantalla completa</string>
   <string name="morphe_fullscreen_video_scale_ai_hint">Zoom ou recorta para eliminar as barras negras e encher toda a pantalla</string>
   <string name="morphe_fullscreen_video_scale_entry_default">Predefinido</string>
@@ -2244,6 +2279,12 @@ Para amosar o menú 'Audio Track', cambie 'Spoof video streams' por calquera cli
   <string name="morphe_hide_status_bar_mode_entry_always">Sempre</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">Manter o reproductor baixo o recorte da pantalla</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">Move o reproductor de vídeo en vertical baixo o recorte da pantalla cando a barra de estado está oculta, deixando unha barra vacía na parte superior. Desactiva isto para que o vídeo prena toda a pantalla detrás do recorte</string>
+  <!-- layout.topbar.glassTopBarPatch -->
+  <string name="morphe_top_bar_glass_title">Barra superior de vidro</string>
+  <string name="morphe_top_bar_glass_summary">Na páxina de Inicio, os vídeos deslízanse detrás da barra superior e da barra de estado, e aparecen desenfocados a través delas como se fose vidro. Require Android 12 ou posterior</string>
+  <string name="morphe_top_bar_glass_opacity_summary">Axusta o nivel de transparencia da barra superior de vidro (0 é transparente, 100 é opaco)</string>
+  <string name="morphe_top_bar_glass_fade_title">Desvanecer a barra superior de vidro</string>
+  <string name="morphe_top_bar_glass_fade_summary">O vidro colócase un pouco abaixo da barra superior e desvanéceise alí, en lugar de rematar cun bordo</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Activar a pantalla de carga con degradado</string>
   <string name="morphe_gradient_loading_screen_summary">Amosa un fondo degradado na pantalla de carga en lugar dunha cor sólida</string>

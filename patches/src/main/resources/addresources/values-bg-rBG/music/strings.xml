@@ -212,6 +212,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Скриване на секцията „Може също да харесате“</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Скрий рафта \"Вашите изтегляния\"</string>
   <string name="morphe_music_hide_audio_video_toggle_title">Скрий превключвател за аудио/видео</string>
+  <string name="morphe_music_hide_player_arrows_title">Скриване на стрелките в плейъра</string>
+  <string name="morphe_music_hide_player_arrows_summary">Скрива стрелките на бутона за свиване, заглавието на песента и текстовете на живо. Докосването им все още работи</string>
   <string name="morphe_music_hide_repeat_button_title">Скрий бутон \'Повтори\'</string>
   <string name="morphe_music_hide_shuffle_button_title">Скрий бутон \'Разбъркване\'</string>
   <string name="morphe_music_hide_comments_context_title">Скрий съобщението за контекст</string>
@@ -758,17 +760,17 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_source_all_disabled">Всички доставчици са деактивирани - вградени текстове и текстове, вградени във файла</string>
   <string name="morphe_music_lyrics_source_reset_title">Да се нулира редът на доставчиците?</string>
   <string name="morphe_music_lyrics_source_reset_message">Възстановяване на реда по подразбиране на доставчиците.</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"За Rime Wordlist е необходим и UniDict: в доставчика Offline Dictionary отбележете „Китайски и кантонски знаци (UniDict)“ и изчакайте изтеглянето да приключи. Без него списъкът, който чете знаци, няма да даде прочит.
+  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist изисква и UniDict: в доставчика Offline Dictionary маркирайте „Chinese and Cantonese characters (UniDict)“ и първо изчакайте изтеглянето да приключи. Без него списък, който чете знаци, не дава четене.
 
-Отбележете списъците, които Rime Wordlist трябва да чете, след което натиснете „Запази“, за да ги изтеглите. Списък, който сте добавили, се премахва, когато го отметнете.
+Маркирайте списъците, които Rime Wordlist трябва да чете, след което натиснете „Запази“, за да ги изтеглите. Добавен от вас списък се премахва, когато го размаркирате.
 
-Всеки списък е ваша собствена таблица дума-прочит, .dict.yaml файл с редове като:
+Всеки списък е вашата таблица дума-към-четене, файл .dict.yaml с редове като:
 字 ham
 典 din2
-Първата колона е думата, втората е нейният прочит; допълнителните колони и редовете без табулация се игнорират."</string>
+Табулациите разделят колоните: думата, нейното четене и по желание теглото на това четене. Редовете, започващи с #, се игнорират. Списъците, които заглавката импортира, също се изтеглят."</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">Няма отметнат списък с думи за Rime за езика по-горе. Докоснете това име, за да отметнете такъв, или изберете език, който има списъкNo Rime word list is ticked for the language above. Tap this name to tick one, or pick a language that has a list</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">Добавете списък с думи Rime</string>
-  <string name="morphe_music_lyrics_rime_dict_add_hint">.dict.yaml файл или архив zip, съдържащ такъв, с редове като 字 ham и 典 din2. Списъкът се изтегля, когато го отметнете и натиснете „Запази“. Лицензът му е ваша отговорност</string>
+  <string name="morphe_music_lyrics_rime_dict_add_hint">Файл .dict.yaml или zip архив, който съдържа такъв файл, с редове като 字 ham и 典 din2. Табулациите разделят думата, нейното четене и по желание теглото на това четене. Списъците, които заглавката импортира, също се изтеглят. Списъкът се извлича, когато го маркирате и натиснете „Запази“, а лицензът му е ваша отговорност да проверите</string>
   <string name="morphe_music_lyrics_rime_dict_field_code">Езиков код</string>
   <string name="morphe_music_lyrics_rime_dict_field_code_hint">Две или три букви, например hak или wuu</string>
   <string name="morphe_music_lyrics_rime_dict_field_label_hint">Показва се под прочитането, например Хакка (Meixian)</string>
@@ -791,6 +793,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_rime_dict_ready_toast">Списъците с думи са готови (%s записи)</string>
   <string name="morphe_music_lyrics_rime_dict_building">Четене на списък с думи: %s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">Изтеглянето на списъка с думи беше неуспешно – натиснете Запазване отново, за да опитате пак</string>
+  <string name="morphe_music_lyrics_rime_dict_partial">Списъците с думи са готови (%1$s записа), %2$s неуспешни – натиснете отново „Запази“, за да опитате пак</string>
   <string name="morphe_music_lyrics_clear_cache_title">Изчистване на съхраняваните текстове</string>
   <string name="morphe_music_lyrics_clear_cache_done">Изчистени %s MB</string>
   <string name="morphe_music_lyrics_cache_loading_summary">Изчисляване на размера на кеша…</string>
@@ -923,7 +926,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Показване на бутон за цял екран</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Докато прелиствате текста ръчно, се показва бутон, който разширява текста до цял екран</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Обложка в хоризонтален цял екран</string>
-  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Показва обложката на албума до текста в хоризонтален режим; изключете, за да позволите на текста да заеме цялата ширина</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Показва обложката на албума до текстовете в хоризонтален режим; изключете, за да могат текстовете да използват цялата ширина. Обложката служи и като прости контроли за възпроизвеждане: плъзнете наляво или надясно, за да пропуснете песни, плъзнете нагоре или надолу, за да превключите заглавието и изпълнителя, докоснете, за да пуснете или паузирате, и натиснете и задръжте, за да смените стиловете на обложката</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Текст на цял екран</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Изход от цял екран</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Активиране на транслитерация</string>
@@ -945,7 +948,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_custom_font_title">Персонализиран шрифт за текстове</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">Системен шрифт по подразбиране (докоснете, за да качите .ttf или .otf файл с шрифт)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Активен шрифт: %s</string>
-  <string name="morphe_music_lyrics_custom_font_dialog_message">Качете .ttf или .otf шрифтен файл (например SF Pro Bold, Inter Bold или Inter ExtraBold) от паметта на устройството, за да го използвате в изгледа на текста</string>
   <string name="morphe_music_lyrics_custom_font_choose">Качване на шрифт</string>
   <string name="morphe_music_lyrics_custom_font_reset">Възстановяване по подразбиране</string>
   <string name="morphe_music_lyrics_custom_font_applied">Приложен персонализиран шрифт за текстове: %s</string>
@@ -1005,9 +1007,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">Собствени имена в облака от думи</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">Имена, изключени от локалния облак от думи. Докоснете, за да редактирате</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">Собствени имена (разделени със запетая, интервал или нов ред)</string>
+  <string name="morphe_music_lyrics_tuning_params_title">Параметри за визуално настройване</string>
+  <string name="morphe_music_lyrics_tuning_params_summary">Фина настройка на анимацията, размера и разстоянието на текстовете</string>
   <string name="morphe_music_lyrics_cover_style_params_title">Параметри на стила на обложката</string>
-  <string name="morphe_music_lyrics_cover_style_params_summary">Всички параметри на предварителната настройка на обложката в един JSON. Докоснете, за да редактирате</string>
-  <string name="morphe_music_lyrics_cover_style_params_label">JSON с параметри</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">Фина настройка на външния вид на всеки стил на обложката</string>
   <string name="morphe_music_lyrics_share_story_loading">Създаване на история…</string>
   <string name="morphe_music_lyrics_share_story_failed">Не успяхме да създадем историята</string>
   <string name="morphe_music_lyrics_share_source_line">Генерирано от %s</string>
@@ -1048,7 +1051,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_word_sync_title">Открояване на синхронизираните думи или срички</string>
   <string name="morphe_music_lyrics_word_sync_summary">Дава приоритет на текст по думи, когато е наличен. Когато текстът има тайминг на думите, откроява всяка дума или сричка в синхрон с музиката.</string>
   <string name="morphe_music_lyrics_word_animation_mode_title">Стил на подчертаване на думите</string>
-  <string name="morphe_music_lyrics_word_anim_style_label">Стил на акцентиране</string>
   <string name="morphe_music_lyrics_word_anim_smooth">Плавен преход и сияние</string>
   <string name="morphe_music_lyrics_word_anim_smooth_desc">Меко градиентно плъзгане с леко повдигане, мащабиране и сияние при задържани думи</string>
   <string name="morphe_music_lyrics_word_anim_sharp">Рязък преход</string>
@@ -1057,16 +1059,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_word_anim_character_desc">Осветява всяка дума или единица едновременно в началото на нейния времеви отпечатък</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">Караоке</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Акцентира само върху активната дума и отново затъмнява предходните думи</string>
+  <string name="morphe_music_lyrics_animation_style_title">Стил на анимация</string>
+  <string name="morphe_music_lyrics_animation_style_summary">Анимация за подчертаване на думи и превъртане</string>
+  <string name="morphe_music_lyrics_animation_word_sync_off_hint">Включете текстовете дума по дума, за да изберете стил на подчертаване</string>
   <string name="morphe_music_lyrics_scroll_animation_title">Анимация при превъртане</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">Опростена</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Пружинна</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Спокойна</string>
-  <string name="morphe_music_lyrics_scroll_animation_style_label">Стил на анимацията</string>
   <string name="morphe_music_lyrics_scroll_animation_simple_desc">Премества всички редове заедно с директно превъртане, като пести батерията на по-бавните устройства</string>
   <string name="morphe_music_lyrics_scroll_animation_spring_desc">Премества всеки ред малко след този над него с плавна пружинна крива</string>
   <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Превърта по-бавно с леко вълнообразно движение и запазва неактивните редове в пълен размер</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Замъгляване на неактивните редове</string>
-  <string name="morphe_music_lyrics_blur_inactive_summary">Леко замъглява всеки ред, който не се пее в момента, като ефектът се засилва при по-отдалечените редове (Android 12 и по-нови). Преди Android 12 неактивните редове остават ясни</string>
+  <string name="morphe_music_lyrics_blur_inactive_summary">Леко размазва всеки ред, който в момента не се пее, като по-далечните са по-силно размазани (Android 12 и по-нови). Обхватът и силата могат да се променят в „Параметри за визуално настройване“. Преди Android 12 неактивните редове остават ясни</string>
   <string name="morphe_music_lyrics_gap_dots_title">Показване на точки при инструментални паузи</string>
   <string name="morphe_music_lyrics_gap_dots_summary">Показва три точки между редовете по време на дълга инструментална пауза, които се запълват с изтичането на паузата</string>
   <string name="morphe_music_lyrics_focus_spotlight_title">По-силно затъмняване на отдалечените редове</string>
@@ -1101,8 +1105,13 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_panel_bg_photo_applied">Персонализираната фонова снимка на текстовете е запазена</string>
   <string name="morphe_music_lyrics_appearance_separate_title">Разделни панел и цял екран</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Използвайте различни стилове на фона за панела с текстове и за целия екран</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">Използвайте различен размер и цвят на текста за панела с текст на песента и за целия екран</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Използване на различен текстов стил за панела с текстове и текстовете на цял екран</string>
+  <string name="morphe_music_lyrics_surface_panel">Панел</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Цял екран</string>
+  <string name="morphe_music_lyrics_surface_pair_summary">Панел: %1$s · На цял екран: %2$s</string>
+  <string name="morphe_music_lyrics_panel_bg_scope_both_short">И двете</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Динамичен (анимиран)</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Динамичен (статичен)</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Цвят на текста</string>
   <string name="morphe_music_lyrics_text_color_auto">Цвят на албума</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Кехлибарен</string>
@@ -1153,7 +1162,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">Формат на реда с текст</string>
   <string name="morphe_music_lyrics_mini_encapsulation_summary">Формат на реда с текст в миниплейъра и MediaSession. {lrc} е редът, а {n} е колко пъти подред се пее той. Текстът между двоеточките се показва само когато редът се повтаря. Използвайте \\: за двоеточие</string>
   <string name="morphe_music_lyrics_mini_encapsulation_invalid">Форматът трябва да съдържа {lrc}</string>
-  <string name="morphe_music_lyrics_mini_track_format_menu_summary">Шаблон на реда с изпълнителя и времеви интервали на анимацията</string>
+  <string name="morphe_music_lyrics_mini_track_format_menu_summary">Формат на заглавието на песента и реда с изпълнителя в миниплейъра и MediaSession, както и времето на анимацията</string>
   <string name="morphe_music_lyrics_mini_artist_min_label">Минимално време на екрана (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_max_label">Максимално време на екрана (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Само за многоредни анимации. Запазете всеки кадър за поне минималното време. При максималното, превъртете реда с изпълнителя дори когато текстът остава същият</string>
@@ -1186,9 +1195,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Премахва точки, запетаи, двоеточия и точки със запетая в края на редовете от текста на песента. Въпросителните знаци, удивителните знаци, многоточията, кавичките и скобите се запазват</string>
   <string name="morphe_music_lyrics_han_form_title">Конвертиране на китайски форми</string>
   <string name="morphe_music_lyrics_han_form_summary">Когато е включено, следва целевия език за превод, за да конвертира текстовете между опростено и традиционно писмо</string>
-  <string name="morphe_music_lyrics_text_size_title">Размер и цвят на текста</string>
-  <string name="morphe_music_lyrics_text_size_summary">Размер и цвят на текста на песента</string>
+  <string name="morphe_music_lyrics_text_size_title">Стил на текста</string>
+  <string name="morphe_music_lyrics_text_size_summary">Шрифт, размер и цвят на текста на песента</string>
   <string name="morphe_music_lyrics_text_size_section_label">Размер на текста</string>
+  <string name="morphe_music_lyrics_timing_offset_title">Отместване на времето</string>
+  <string name="morphe_music_lyrics_timing_offset_summary">Общо отместване на времето за миниплейъра и за изходното устройство</string>
+  <string name="morphe_music_lyrics_timing_offset_hint">За да зададете отместване само за текущата песен, плъзнете хоризонтално по бутоните в долната част на панела с текстове</string>
+  <string name="morphe_music_lyrics_device_offset_title">Отместване на времето за изходното устройство</string>
+  <string name="morphe_music_lyrics_device_offset_summary">Текущ изход: %s</string>
+  <string name="morphe_music_lyrics_device_offset_hint">Запазва се за всеки аудио изход и се използва отново, когато изходът се свърже. Използвайте положителна стойност, ако текстовете изпреварват песента на този изход</string>
+  <string name="morphe_music_lyrics_device_offset_none">Текущ изход: Неизвестен или мрежов високоговорител</string>
+  <string name="morphe_music_lyrics_device_offset_speaker">Високоговорител на телефона</string>
+  <string name="morphe_music_lyrics_device_offset_wired">Слушалки с кабел</string>
   <string name="morphe_music_lyrics_offset_ms_title">Глобално отместване на времето</string>
   <string name="morphe_music_lyrics_offset_ms_summary">Синхронизираните текстове следват възпроизвеждането. Ако се разминават, коригирайте отместването на времето. Преместете синхронизираните текстове напред или назад. Използвайте положителна стойност, ако текстът изпреварва песента.</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"Плъзнете хоризонтално, за да зададете временно отместване
@@ -1268,6 +1286,15 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_translation_provider_title">Превод</string>
   <string name="morphe_music_lyrics_romanization_provider_title">Романизация или транслитерация</string>
   <string name="morphe_music_lyrics_romanization_provider_ai_hint">Изберете кой език да има фуригана или ръководства за произношение над знаците</string>
+  <string name="morphe_music_lyrics_text_size_ai_hint">Стил на текста: размер на шрифта в sp, цвят на текста (по подразбиране white, цвят на албума, Amber, Coral, Mint, Sky, Lavender, Warm white, Black, персонален цвят) и персонален качен шрифт ttf или otf, отделно за панела и за цял екран или заедно за двете</string>
+  <string name="morphe_music_lyrics_panel_bg_mode_ai_hint">Стил на фона на текстовете: по подразбиране, динамично размазване (анимирано или статично), обложка на албума, плътен цвят, персонална снимка или анимирано изображение; анимиране на динамичния фон; предварително зададени фонови цветове и персонален цвят; отделен фон за панела и за цял екран</string>
+  <string name="morphe_music_lyrics_animation_style_ai_hint">Стил на подчертаване на думите (Smooth, Sharp, Character, Karaoke) и анимация на превъртане (Simple, Spring, Relaxed)</string>
+  <string name="morphe_music_lyrics_save_format_ai_hint">Кои файлове се записват при запазване на текстовете: само оригиналният файл, TTML, LRC или всички формати</string>
+  <string name="morphe_music_lyrics_mini_char_limit_ai_hint">Ограничения за текстовете в миниплейъра: максимален брой знаци на ред, дължина на името на изпълнителя и тегло на ширината на реда</string>
+  <string name="morphe_music_lyrics_mini_track_format_ai_hint">Шаблон за заглавието на песента в миниплейъра и минимално и максимално време за показване на изпълнителя в милисекунди</string>
+  <string name="morphe_music_lyrics_translation_language_ai_hint">Целеви език за преводи на текстовете, включително японски фуригана с руби и местни речници Kuromoji, Sudachi, Unidict, Pinyin, Jieba, CLDR</string>
+  <string name="morphe_music_lyrics_romanize_language_ai_hint">Език за романизация и указания за произношение на текстовете, включително японски руби, Kuromoji, Sudachi и стил на четене CLDR</string>
+  <string name="morphe_music_lyrics_timing_offset_ai_hint">Общо отместване на времето за синхронизирани текстове, миниплейър и отместване на следващия ред в MediaSession, отместването на времето за всяко изходно устройство, прилагано автоматично при смяна на аудио маршрута, и временното отместване за песента, зададено с плъзгане по текстовете</string>
   <string name="morphe_music_lyrics_romanization_provider_local">Офлайн речник</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">Списък с думи Rime</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">ICU транслитератор</string>
@@ -1620,6 +1647,35 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_downloads_only_opened">Само отворено, забравено след днес</string>
   <string name="morphe_music_smart_downloads_clear_opened">Изчистване на невъзпроизведените</string>
   <string name="morphe_music_smart_downloads_toast_opened_cleared">Изчистени са %s невъзпроизведени песни</string>
+  <string name="morphe_music_smart_downloads_sync_category_title">Облачно архивиране &amp; синхронизиране</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_title">Синхронизиране с Google акаунт</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_summary">Автоматично архивирайте и възстановявайте песните от „Интелигентни изтегляния“, заедно с имената им, харесванията и историята на възпроизвеждане, в описанието на частен плейлист във вашия YouTube акаунт</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_title">Автоматично архивиране</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_daily">Ежедневно</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_weekly">Ежеседмично</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_monthly">Ежемесечно</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_manual">Само ръчно</string>
+  <string name="morphe_music_smart_downloads_sync_now_title">Архивиране сега</string>
+  <string name="morphe_music_smart_downloads_sync_now_summary">Запазете песните от „Интелигентни изтегляния“ във вашия профил</string>
+  <string name="morphe_music_smart_downloads_sync_never">Последно архивиране: Никога</string>
+  <string name="morphe_music_smart_downloads_sync_last_format">Последно архивиране: %s</string>
+  <string name="morphe_music_smart_downloads_restore_now_title">Възстановяване от профил в Google</string>
+  <string name="morphe_music_smart_downloads_restore_now_summary">Добавете песните от архива към песните в това устройство</string>
+  <string name="morphe_music_smart_downloads_sync_backing_up">Архивиране на интелигентни изтегляния…</string>
+  <string name="morphe_music_smart_downloads_sync_restoring">Проверка на вашия акаунт за архив…</string>
+  <string name="morphe_music_smart_downloads_sync_session_not_ready">Влезте и отворете Начало или първо възпроизведете песен, след което опитайте отново</string>
+  <string name="morphe_music_smart_downloads_sync_backup_success">%s песни от интелигентните изтегляния са архивирани във вашия акаунт</string>
+  <string name="morphe_music_smart_downloads_sync_backup_failed">Архивирането е неуспешно. Проверете връзката и опитайте отново</string>
+  <string name="morphe_music_smart_downloads_sync_restore_failed">Възстановяването е неуспешно. Проверете връзката и опитайте отново</string>
+  <string name="morphe_music_smart_downloads_sync_no_songs">Интелигентните изтегляния нямат песни за архивиране</string>
+  <string name="morphe_music_smart_downloads_sync_no_backup_found">В този акаунт не е намерен архив</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_title">Архив не е намерен</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_message">"Резервното копие на плейлистата на това устройство не е намерено в този акаунт. Тя е била променена или изтрита, или е влязъл друг акаунт.
+
+Да се използва ли този акаунт за резервно копиране от сега нататък?"</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">Хей, върнах се с твоите „Любими“! Възстановени са %1$s песни (%2$s са в опашка за изтегляне).</string>
+  <string name="morphe_music_smart_downloads_sync_banner_title">Хей, върнах се с твоите „Любими“!</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">И аз ти липсвах! Твоите любими интелигентни изтегляния са отново тук.</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">напр. скриване на бутона за надграждане, показване на текстове, прескачане на спонсорирани сегменти</string>
   <string name="morphe_settings_assistant_offtopic_note">Намирам само настройки за персонализиране и модифициране на приложението YouTube Music. Опитайте нещо като \"скрий бутона за надграждане\" или \"покажи текст на песните\"</string>

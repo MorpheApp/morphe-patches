@@ -66,6 +66,9 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 এবং VP9</string>
   <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 এবং AV1</string>
   <string name="morphe_cast_ad_free_failed">%s-এ কাস্ট করা যায়নি</string>
+  <string name="morphe_cast_ad_free_min_quality_title">কাস্টের সর্বনিম্ন গুণমান</string>
+  <string name="morphe_cast_ad_free_min_quality_summary">উপলব্ধ থাকলে এই গুণমান বা তার বেশি ব্যবহার করে। উচ্চতর সেটিংসে বাফারিং হতে পারে</string>
+  <string name="morphe_cast_ad_free_min_quality_entry_none">কোনো সর্বনিম্ন নেই</string>
   <string name="morphe_cast_ad_free_no_streams">বিজ্ঞাপন ছাড়া এই ভিডিওটি কাস্ট করা সম্ভব নয়। লাইভ স্ট্রিম সমর্থিত নয়</string>
   <string name="morphe_cast_ad_free_notification_channel">বিজ্ঞাপন ছাড়া কাস্ট করুন</string>
   <string name="morphe_cast_ad_free_pause">স্থগিত করুন</string>
@@ -73,6 +76,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_preparing">%s-এর জন্য ভিডিও প্রস্তুত করা হচ্ছে</string>
   <string name="morphe_cast_ad_free_quality_title">ভিডিওর মান</string>
   <string name="morphe_cast_ad_free_quality_summary">কাস্ট ডিভাইসে সর্বোচ্চ মানের ভিডিও পাঠানো হয়েছে। নেটওয়ার্ক ধীর হলে এটি নিম্ন মানের ভিডিও চালায়</string>
+  <string name="morphe_cast_ad_free_read_ahead_title">কাস্টিং করার সময় প্রিবাফার করুন</string>
+  <string name="morphe_cast_ad_free_read_ahead_summary">উচ্চ ল্যাটেন্সি সংযোগে গুণমানের পতন কমাতে ২০ সেকেন্ড পর্যন্ত আগে লোড করে। সিকিং-এর জন্য অতিরিক্ত ডেটা ব্যবহৃত হতে পারে</string>
   <string name="morphe_cast_ad_free_stop">কাস্টিং বন্ধ করুন</string>
   <string name="morphe_disable_tv_autoconnect_title">স্বয়ংক্রিয় টিভি সংযোগ নিষ্ক্রিয় করুন</string>
   <string name="morphe_disable_tv_autoconnect_summary">অ্যাপটি একই অ্যাকাউন্ট দিয়ে ভিডিও চালানোর কোনো টিভির সাথে নিজে থেকে সংযোগ স্থাপন করবে না এবং টিভির রিমোট খুলবে না</string>
@@ -241,6 +246,8 @@ Second \"item\" text"</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_title">সোয়াইপ করার জন্য প্রেস করা সক্রিয় করা হয়েছে</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">সোয়াইপ করার জন্য প্রেস করা বন্ধ করুন</string>
   <string name="morphe_hold_gesture_screen_unlock">আনলক করতে ট্যাপ করুন</string>
+  <string name="morphe_hold_gesture_slide_to_seek_summary">স্লাইড টু সিক চালু থাকাকালীন ব্যবহৃত হয় না</string>
+  <string name="morphe_hold_gesture_slide_to_seek_toast">স্লাইড টু সিক চালু থাকাকালীন হোল্ড জেসচার ব্যবহৃত হয় না</string>
   <string name="morphe_hold_gesture_speed_max_title">দ্রুততম গতি</string>
   <string name="morphe_hold_gesture_speed_max_summary">একটি ড্র্যাগ যে দ্রুততম গতিতে পৌঁছাতে পারে (৮ পর্যন্ত)</string>
   <string name="morphe_hold_gesture_speed_min_title">সবচেয়ে ধীর গতি</string>
@@ -848,7 +855,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_player_control_buttons_title">গ্লাস প্লেয়ার কন্ট্রোল ব্যাকগ্রাউন্ড</string>
   <string name="morphe_glass_player_control_buttons_summary">প্লেয়ার কন্ট্রোলগুলোর ব্যাকগ্রাউন্ডকে ফ্রস্টেড গ্লাস হিসেবে ড্র করে। নিচে বেছে নিন কোথায় এটি ব্যবহার করবেন। এর জন্য অ্যান্ড্রয়েড ১২ বা তার পরবর্তী সংস্করণ প্রয়োজন</string>
   <string name="morphe_glass_player_controls_player_buttons_title">প্লেয়ার বোতামগুলো</string>
-  <string name="morphe_glass_player_controls_player_buttons_summary">প্লেয়ার বোতাম এবং ভিডিওর সময়কে গ্লাস হিসেবে ড্র করে</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">প্লেয়ার বাটন, ভিডিওর সময় এবং সিকবার থাম্বনেইলের লেখাগুলোকে গ্লাস হিসেবে ড্র করে</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_title">মিনিপ্লেয়ারের বোতামগুলো</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_summary">মিনিমাল মিনিপ্লেয়ারের বোতামগুলোকে গ্লাস হিসেবে ড্র করে এবং সমস্ত মিনিপ্লেয়ারের বোতামের জন্য লিকুইড গ্লাসের অনুমতি দেয়</string>
   <string name="morphe_glass_player_controls_quick_actions_title">ফুলস্ক্রিন কুইক অ্যাকশনস</string>
@@ -883,6 +890,16 @@ Second \"item\" text"</string>
   <string name="morphe_auto_captions_style_entry_4">মিউট অবস্থায় দেখান</string>
   <string name="morphe_caption_known_audio_languages_title">পরিচিত ভাষাগুলো</string>
   <string name="morphe_caption_known_audio_languages_summary">আপনার জানা ভাষাগুলোর জন্য স্বয়ংক্রিয় ক্যাপশন হাইড করুন</string>
+  <string name="morphe_caption_channel_memory_title">চ্যানেল অনুযায়ী ক্যাপশন মনে রাখুন</string>
+  <string name="morphe_caption_channel_memory_summary">সাধারণ ভিডিওর ক্ষেত্রে প্রতিটি চ্যানেলের জন্য আপনার ম্যানুয়াল ক্যাপশন চালু বা বন্ধ করার পছন্দ মনে রাখে। যে চ্যানেলগুলোর জন্য কোনো পছন্দ সংরক্ষিত নেই, সেগুলোতে স্বয়ংক্রিয় সেটিং ব্যবহার করা হয়।</string>
+  <string name="morphe_caption_channel_memory_reset_title">চ্যানেল ক্যাপশন পছন্দ রিসেট করুন</string>
+  <string name="morphe_caption_channel_memory_reset_summary">বর্তমান চ্যানেল অথবা সমস্ত চ্যানেলের জন্য সংরক্ষিত ক্যাপশন পছন্দ মুছে ফেলুন</string>
+  <string name="morphe_caption_channel_memory_reset_message">বর্তমান চ্যানেলের জন্য সংরক্ষিত ক্যাপশন পছন্দটি মুছে ফেলুন যাতে এটি পুনরায় স্বয়ংক্রিয় সেটিংস অনুসরণ করে, নাকি সমস্ত চ্যানেলের পছন্দ মুছে ফেলবেন?</string>
+  <string name="morphe_caption_channel_memory_current_channel">বর্তমান চ্যানেল</string>
+  <string name="morphe_caption_channel_memory_all_channels">সব চ্যানেল</string>
+  <string name="morphe_caption_channel_memory_reset_current_done">বর্তমান চ্যানেলের ক্যাপশন পছন্দ মুছে ফেলা হয়েছে</string>
+  <string name="morphe_caption_channel_memory_reset_empty">কোনো চ্যানেলের ক্যাপশন পছন্দ সংরক্ষিত নেই</string>
+  <string name="morphe_caption_channel_memory_reset_done">চ্যানেলের ক্যাপশন পছন্দ মুছে ফেলা হয়েছে</string>
   <string name="morphe_caption_regular_videos">সাধারণ ভিডিও</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">সাধারণ ভিডিওর মতোই</string>
   <string name="morphe_caption_link_shorts">Shorts-এর জন্য একই সেটিংস ব্যবহার করুন</string>
@@ -930,9 +947,9 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_error">কমিউনিটি সাবটাইটেল লোড করা যায়নি। বর্তমান সাবটাইটেলগুলো রাখা হবে</string>
   <string name="morphe_community_captions_ready">এই ভিডিওর জন্য কমিউনিটি সাবটাইটেল সেট করা হয়েছে</string>
   <string name="morphe_captions_about_automatic_visibility_title">স্বয়ংক্রিয় দৃশ্যমানতা</string>
-  <string name="morphe_captions_about_automatic_visibility_summary">"ডিফল্ট সেটিংস YouTube-এর সাথে সামঞ্জস্যপূর্ণ। Shorts-এর জন্য আলাদা মোড বেছে নিতে, \"Automatic captions\" খুলুন এবং \"Use the same setting for Shorts\" অপশনটি বন্ধ করুন। প্রতিটি ট্যাবে একটি মোড বেছে নিন, তারপর Save ট্যাপ করুন।
+  <string name="morphe_captions_about_automatic_visibility_summary">"ডিফল্ট YouTube-কে অনুসরণ করে। Shorts-এর জন্য ভিন্ন মোড বেছে নিতে, স্বয়ংক্রিয় ক্যাপশন খুলুন এবং \"Use the same setting for Shorts\" বন্ধ করুন। প্রতিটি ট্যাবে একটি মোড বেছে নিন, তারপর Save-এ ট্যাপ করুন।
 
-CC বোতামটি বর্তমান ভিডিওর দৃশ্যমানতা পরিবর্তন করে। পরবর্তী ভিডিওটি তার স্বয়ংক্রিয় সেটিংস ব্যবহার করে।"</string>
+CC বোতাম বর্তমান ভিডিওর জন্য দৃশ্যমানতা পরিবর্তন করে। \"Remember captions by channel\" চালু থাকলে, নিয়মিত ভিডিওর পছন্দগুলো সেই চ্যানেলের জন্য সংরক্ষিত হয় এবং এর স্বয়ংক্রিয় সেটিংকে ওভাররাইড করে। সংরক্ষিত পছন্দ নেই এমন চ্যানেলগুলো তাদের স্বয়ংক্রিয় সেটিং ব্যবহার করে। নিয়মিত ভিডিওর মোড পরিবর্তন করলে বা \"Reset channel caption choices\" ব্যবহার করলে সংরক্ষিত চ্যানেলের পছন্দ মুছে যায়।"</string>
   <string name="morphe_captions_about_languages_title">ভাষার পছন্দসমূহ</string>
   <string name="morphe_captions_about_languages_summary">"পছন্দের ভাষাগুলিকে অগ্রাধিকার অনুযায়ী সাজান। প্রথম উপলব্ধ পছন্দটি ব্যবহার করা হয়। অ্যাপের ভাষা আপনার বর্তমান অ্যাপের ভাষাকে অনুসরণ করে; মূল ভিডিওর ভাষা কোনো নির্দিষ্ট ভাষার পরিবর্তে ভিডিওর ভাষাকে অনুসরণ করে।
 
@@ -940,11 +957,13 @@ CC বোতামটি বর্তমান ভিডিওর দৃশ্�
 
 প্রিয় ভাষাগুলি সাজাতে এবং সাম্প্রতিক বা অতিরিক্ত ভাষাগুলি প্রদর্শিত হবে কি না তা নির্বাচন করতে Auto-translate মেনু ব্যবহার করুন। চলে যাওয়ার আগে আপনার ভাষার পরিবর্তনগুলি সংরক্ষণ করুন।"</string>
   <string name="morphe_captions_about_bilingual_title">দ্বিভাষিক ক্যাপশন</string>
-  <string name="morphe_captions_about_bilingual_summary">"একটি সেকেন্ডারি ভাষা বেছে নিন। প্লেয়ার মেনুতে Bilingual ক্যাপশন ইতিমধ্যেই চালু থাকলে, এটি রিস্টার্টের পরে অনুবাদ সক্রিয় করতে পারে
+  <string name="morphe_captions_about_bilingual_summary">"দ্বিতীয় ভাষা বেছে নিন। প্লেয়ার মেনুতে Bilingual captions ইতিমধ্যে চালু থাকলে, পুনরায় চালু করার পর এটি অনুবাদ সক্রিয় করতে পারে।
 
-আপলোড করা ট্র্যাকগুলো তাদের টাইমিং এবং স্টাইল বজায় রাখে। যদি কোনো ট্র্যাক অনুপলব্ধ হয় বা লোড হতে দেরি হয়, তবে Google বা Microsoft দ্বারা যেকোনো একটি ভাষা অনুবাদ করা হতে পারে। এটি সার্ভিসে ক্যাপশন টেক্সট পাঠায়
+আপলোড করা ট্র্যাকগুলো তাদের টাইমিং ও স্টাইল বজায় রাখে। কোনো ট্র্যাক অনুপলব্ধ হলে বা লোড হতে ধীর হলে, যেকোনো ভাষা Google বা Microsoft দ্বারা অনুবাদ হতে পারে। এটি পরিষেবায় ক্যাপশনের লেখা পাঠায়।
 
-স্ট্যাটাস মেসেজগুলোর মাধ্যমে আপনি জানতে পারবেন কখন দ্বিতীয় ভাষাটি প্রস্তুত করা হচ্ছে বা অনুপলব্ধ রয়েছে"</string>
+\"Remember bilingual captions by channel\" চালু থাকলে, প্লেয়ার মেনুর Bilingual captions সুইচটি শুধুমাত্র সেই চ্যানেলের জন্য সংরক্ষিত হয়, অন্য চ্যানেলের ডিফল্ট পরিবর্তন না করে। সংরক্ষিত পছন্দ নেই এমন চ্যানেলগুলো ডিফল্ট ধরে রাখে।
+
+দ্বিতীয় ভাষা প্রস্তুত হচ্ছে বা অনুপলব্ধ হলে স্ট্যাটাস বার্তা আপনাকে জানিয়ে দেয়"</string>
   <string name="morphe_captions_about_stable_title">স্থিতিশীল ক্যাপশন ব্লক</string>
   <string name="morphe_captions_about_stable_summary">"ঘন ঘন পরিবর্তনশীল খণ্ডের পরিবর্তে সম্পূর্ণ ব্লকে সমর্থিত স্বয়ংক্রিয় ক্যাপশনগুলি পড়তে Stable caption blocks সক্ষম করুন। ব্লকগুলি মূল ক্যাপশন টাইমিং অনুসরণ করে, এমনকি সীক করার পরেও।
 
@@ -1137,6 +1156,14 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <string name="morphe_dual_captions_enabled_title">দ্বিভাষিক ক্যাপশন</string>
   <string name="morphe_secondary_caption_language_title">মাধ্যমিক ভাষা</string>
   <string name="morphe_secondary_caption_language_summary">Bilingual captions চালু থাকলে ভাষা নির্বাচন করলে অনুবাদ সক্রিয় হতে পারে। আপলোড করা ট্র্যাকগুলোর টাইমিং এবং স্টাইল অপরিবর্তিত থাকে। প্রোভাইডার অনুবাদের জন্য, ক্যাপশন টেক্সট Google বা Microsoft-এর কাছে পাঠানো হয়</string>
+  <string name="morphe_bilingual_caption_channel_memory_title">চ্যানেল অনুযায়ী দ্বিভাষিক ক্যাপশন মনে রাখুন</string>
+  <string name="morphe_bilingual_caption_channel_memory_summary">নিয়মিত ভিডিওতে প্রতিটি চ্যানেলের জন্য Bilingual captions সুইচ মনে রাখে। সংরক্ষিত পছন্দ নেই এমন চ্যানেল এবং Shorts ডিফল্ট সুইচ ব্যবহার করে।</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_title">চ্যানেলের দ্বিভাষিক পছন্দ রিসেট করুন</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_summary">বর্তমান চ্যানেল বা সব চ্যানেলের জন্য সংরক্ষিত দ্বিভাষিক ক্যাপশন পছন্দ ভুলে যান</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_message">বর্তমান চ্যানেলের জন্য সংরক্ষিত দ্বিভাষিক ক্যাপশন পছন্দ ভুলে যাবেন যাতে এটি আবার ডিফল্ট সুইচ অনুসরণ করে, নাকি সব চ্যানেলের পছন্দ ভুলে যাবেন?</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_current_done">বর্তমান চ্যানেলের দ্বিভাষিক পছন্দ মুছে ফেলা হয়েছে</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_empty">কোনো চ্যানেলের দ্বিভাষিক পছন্দ সংরক্ষিত নেই</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_done">চ্যানেলের দ্বিভাষিক পছন্দ মুছে ফেলা হয়েছে</string>
   <string name="morphe_stable_caption_blocks_title">স্থিতিশীল ক্যাপশন ব্লক</string>
   <string name="morphe_stable_caption_blocks_ai_hint">শব্দ-বাই-শব্দ পরিবর্তন কমাতে স্বয়ংক্রিয়ভাবে তৈরি সাবটাইটেলগুলোকে ব্লকে গ্রুপ করুন</string>
   <string name="morphe_stable_caption_blocks_summary">টাইমিং এবং জায়গার সুযোগ থাকলে স্বয়ংক্রিয় ক্যাপশনগুলো ব্লকে দেখান</string>
@@ -1295,6 +1322,9 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <!-- layout.feedviews.glassThumbnailBadgesPatch -->
   <string name="morphe_feed_glass_badges_title">গ্লাস থাম্বনেইল ব্যাজ</string>
   <string name="morphe_feed_glass_badges_summary">ফিড ভিডিওর থাম্বনেইলে থাকা ব্যাজগুলো, যেমন সময়কাল, ভিউ সংখ্যা, লাইক সংখ্যা এবং \'পরে দেখুন\' বোতামটি ফ্রস্টেড গ্লাসের মতো দেখাবে। এর জন্য অ্যান্ড্রয়েড ১২ বা তার পরবর্তী সংস্করণ প্রয়োজন</string>
+  <!-- layout.feedviews.shortsDurationPatch -->
+  <string name="morphe_feed_shorts_duration_title">Shorts থাম্বনেইলে ডিউরেশন দেখান</string>
+  <string name="morphe_feed_shorts_duration_summary">ফিডগুলোতে Shorts-এর ডিউরেশন তাদের থাম্বনেইলে দেখানো হয়। যদি YouTube ফিডে এটি অন্তর্ভুক্ত না করে, তবে স্ক্রিনে দেখানো প্রতিটি Short-এর জন্য এটি ফেচ করা হয়</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">কিউতে কিছু নেই</string>
   <string name="morphe_local_queue_empty_hint">যেকোনো ভিডিওতে \'কিউতে পরবর্তী চালান\' ব্যবহার করুন</string>
@@ -1883,20 +1913,21 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <string name="morphe_hide_timestamp_title">ভিডিওর সময়স্ট্যাম্প লুকান</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">লিকুইড গ্লাস</string>
-  <string name="morphe_liquid_glass_settings_summary">গ্লাস নেভিগেশন বার, মিনিপ্লেয়ার, মেনু, থাম্বনেইল ব্যাজ, স্ন্যাকবার এবং প্লেয়ার ও মিনিপ্লেয়ারের বোতামগুলো তরল কাচ হিসেবে আঁকে</string>
+  <string name="morphe_liquid_glass_settings_summary">গ্লাস নেভিগেশন বার, মিনিপ্লেয়ার, মেনু, থাম্বনেইল ব্যাজ, স্ন্যাকবার, টপ বার এবং প্লেয়ার ও মিনিপ্লেয়ার বোতামগুলোকে লিকুইড গ্লাস হিসেবে আঁকে</string>
   <string name="morphe_liquid_glass_badges_summary">গ্লাস থাম্বনেইল ব্যাজগুলিতে লিকুইড গ্লাস প্রয়োগ করে</string>
   <string name="morphe_liquid_glass_badges_title">থাম্বনেইল ব্যাজ</string>
   <string name="morphe_liquid_glass_menus_summary">গ্লাস শিট, মেনু এবং পপআপগুলিতে লিকুইড গ্লাস প্রয়োগ করে</string>
   <string name="morphe_liquid_glass_menus_title">মেনু এবং পপআপ</string>
   <string name="morphe_liquid_glass_miniplayer_summary">গ্লাস মিনিমাল মিনিপ্লেয়ারে লিকুইড গ্লাস প্রয়োগ করে</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">গ্লাস নেভিগেশন বারে লিকুইড গ্লাস প্রয়োগ করে</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">প্লেয়ার বাটন এবং ভিডিওর সময়ের উপর লিকুইড গ্লাস প্রয়োগ করে</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">প্লেয়ার বাটন, ভিডিওর সময় এবং সিকবার থাম্বনেইলের লেখাগুলোতে লিকুইড গ্লাস প্রয়োগ করে</string>
   <string name="morphe_liquid_glass_miniplayer_buttons_summary">মিনিপ্লেয়ার বাটনগুলোর উপর লিকুইড গ্লাস প্রয়োগ করে</string>
   <string name="morphe_liquid_glass_quick_actions_summary">ফুলস্ক্রিন কুইক অ্যাকশনগুলোর উপর লিকুইড গ্লাস প্রয়োগ করে</string>
   <string name="morphe_liquid_glass_skip_buttons_summary">SponsorBlock স্কিপ বাটনগুলোর উপর লিকুইড গ্লাস প্রয়োগ করে</string>
   <string name="morphe_liquid_glass_swipe_overlay_summary">সুইপ কন্ট্রোল ওভারলে-এর উপর লিকুইড গ্লাস প্রয়োগ করে</string>
   <string name="morphe_liquid_glass_heatmap_summary">সিকিং করার সময় প্রদর্শিত হিটম্যাপে লিকুইড গ্লাস প্রয়োগ করে</string>
   <string name="morphe_liquid_glass_snackbar_summary">গ্লাস স্ন্যাকবারে তরল কাচ প্রয়োগ করে</string>
+  <string name="morphe_liquid_glass_top_bar_summary">হোম ফিডের গ্লাস টপ বারে লিকুইড গ্লাস প্রয়োগ করে। এটি ফেড আউট না হয়ে একটি বাঁকানো প্রান্ত দিয়ে শেষ হয়</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">একটি পৃথক গ্লাস সার্কেলের মধ্যে একটি অনুসন্ধান বাটন দেখায়</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">পৃথক অনুসন্ধান বাটন</string>
   <string name="morphe_liquid_glass_studio_enabled_summary">সব জায়গায় লিকুইড গ্লাস ইফেক্ট চালু বা বন্ধ করে</string>
@@ -2074,8 +2105,12 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <string name="morphe_fullscreen_video_alignment_entry_top">উপর</string>
   <string name="morphe_fullscreen_video_alignment_entry_center">কেন্দ্র</string>
   <string name="morphe_fullscreen_video_alignment_entry_bottom">নিচ</string>
+  <string name="morphe_fullscreen_video_alignment_entry_automatic">স্বয়ংক্রিয় (ক্যামেরা এড়িয়ে চলুন)</string>
+  <string name="morphe_fullscreen_video_alignment_offset_title">ঐচ্ছিক ১৬:৯ অফসেট</string>
+  <string name="morphe_fullscreen_video_alignment_offset_summary">ক্যামেরা ভিডিওটি ঢেকে রাখলে তবেই এটি পরিবর্তন করুন, অন্যথায় ০-তে রাখুন। এটি ল্যান্ডস্কেপে ১৬:৯ ভিডিওগুলোকে এই নির্দিষ্ট পিক্সেল পরিমাণ সরায় এবং অন্যান্য অ্যাসপেক্ট রেশিওর ভিডিওগুলোকে সেই অনুযায়ী সামঞ্জস্য করে। অন্য দিকে সরাতে নেতিবাচক সংখ্যা ব্যবহার করুন। অ্যান্ড্রয়েড যেখানে ক্যামেরা কাটআউট রিপোর্ট করে সেই স্ক্রিনগুলোতে এর কোনো প্রভাব নেই</string>
+  <string name="morphe_fullscreen_video_alignment_offset_hint">যদি ক্যামেরা ভিডিওটি ঢেকে রাখে, তবে Video $&#13;ightarrow$ Picture-এ গিয়ে \'ঐচ্ছিক ১৬:৯ অফসেট\' পরিবর্তন করুন</string>
   <string name="morphe_fullscreen_video_alignment_button_title">ভিডিও অ্যালাইনমেন্ট বোতাম দেখান</string>
-  <string name="morphe_fullscreen_video_alignment_button_summary">ফুলস্ক্রিনে টপ, সেন্টার এবং বটম পরিবর্তন করতে ট্যাপ করুন</string>
+  <string name="morphe_fullscreen_video_alignment_button_summary">ফুলস্ক্রিনে Top, Center, Bottom এবং Automatic-এর মধ্যে পরিবর্তন করতে ট্যাপ করুন</string>
   <string name="morphe_fullscreen_video_scale_title">ফুলস্ক্রিন ভিডিও স্কেল</string>
   <string name="morphe_fullscreen_video_scale_ai_hint">কালো বারগুলো সরিয়ে পুরো স্ক্রিন পূর্ণ করতে জুম বা ক্রপ করুন</string>
   <string name="morphe_fullscreen_video_scale_entry_default">ডিফল্ট</string>
@@ -2244,6 +2279,12 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <string name="morphe_hide_status_bar_mode_entry_always">সব সময়</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">ডিসপ্লে কাটআউটের নিচে প্লেয়ার রাখুন</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">স্ট্যাটাস বার হাইড করা থাকলে এটি পোট্রেট ভিডিও প্লেয়ারটিকে ডিসপ্লে কাটআউটের নিচে সরিয়ে দেয়, যার ফলে উপরে একটি খালি বার থাকে। ভিডিওটি কাটআউটের পেছনে পুরো স্ক্রিন জুড়ে দেখানোর জন্য এটি বন্ধ করুন</string>
+  <!-- layout.topbar.glassTopBarPatch -->
+  <string name="morphe_top_bar_glass_title">গ্লাস টপ বার</string>
+  <string name="morphe_top_bar_glass_summary">হোমে, ভিডিওগুলি টপ বার এবং স্ট্যাটাস বারের পিছনে স্ক্রল করে এবং কাঁচের মতো তাদের মাধ্যমে ঝাপসা দেখায়। এর জন্য অ্যান্ড্রয়েড ১২ বা তার পরবর্তী সংস্করণ প্রয়োজন</string>
+  <string name="morphe_top_bar_glass_opacity_summary">গ্লাস টপ বারের স্বচ্ছতার স্তর সামঞ্জস্য করুন (0 স্বচ্ছ, 100 অস্বচ্ছ)</string>
+  <string name="morphe_top_bar_glass_fade_title">গ্লাস টপ বার ফেড আউট করুন</string>
+  <string name="morphe_top_bar_glass_fade_summary">গ্লাসটি টপ বারের ঠিক নিচে থাকে এবং সেখানে ধীরে ধীরে মিলিয়ে যায়, পরিবর্তে কোনো কিনারা দিয়ে শেষ হয় না</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">গ্রেডিয়েন্ট লোডিং স্ক্রিন সক্রিয় করুন</string>
   <string name="morphe_gradient_loading_screen_summary">লোডিং স্ক্রিনে সলিড রঙের পরিবর্তে গ্রেডিয়েন্ট ব্যাকগ্রাউন্ড দেখায়</string>

@@ -66,6 +66,9 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 และ VP9</string>
   <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 และ AV1</string>
   <string name="morphe_cast_ad_free_failed">ไม่สามารถแคสต์ไปยัง %s ได้</string>
+  <string name="morphe_cast_ad_free_min_quality_title">คุณภาพการแคสต์ขั้นต่ำ</string>
+  <string name="morphe_cast_ad_free_min_quality_summary">ใช้คุณภาพนี้หรือสูงกว่าเมื่อมีให้ใช้งาน การตั้งค่าที่สูงขึ้นอาจทำให้เกิดการบัฟเฟอร์</string>
+  <string name="morphe_cast_ad_free_min_quality_entry_none">ไม่มีขั้นต่ำ</string>
   <string name="morphe_cast_ad_free_no_streams">ไม่สามารถแคสต์วิดีโอนี้ได้โดยไม่มีโฆษณา และไม่รองรับการสตรีมสด</string>
   <string name="morphe_cast_ad_free_notification_channel">แคสต์แบบไม่มีโฆษณา</string>
   <string name="morphe_cast_ad_free_pause">หยุดชั่วคราว</string>
@@ -73,6 +76,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_preparing">กำลังเตรียมวิดีโอสำหรับ %s</string>
   <string name="morphe_cast_ad_free_quality_title">คุณภาพวิดีโอ</string>
   <string name="morphe_cast_ad_free_quality_summary">ส่งคุณภาพสูงสุดไปยังอุปกรณ์แคสต์โดยจะเล่นคุณภาพที่ต่ำลงเมื่อเครือข่ายช้า</string>
+  <string name="morphe_cast_ad_free_read_ahead_title">บัฟเฟอร์ล่วงหน้าขณะแคสต์</string>
+  <string name="morphe_cast_ad_free_read_ahead_summary">โหลดล่วงหน้าสูงสุด 20 วินาที เพื่อลดคุณภาพที่ลดลงในการเชื่อมต่อที่มีความหน่วงสูง การเลื่อนหาตำแหน่งอาจใช้ข้อมูลเพิ่มเติม</string>
   <string name="morphe_cast_ad_free_stop">หยุดการแคสต์</string>
   <string name="morphe_disable_tv_autoconnect_title">ปิดการเชื่อมต่อทีวีอัตโนมัติ</string>
   <string name="morphe_disable_tv_autoconnect_summary">แอปจะไม่เชื่อมต่อกับทีวีที่เล่นวิดีโอด้วยบัญชีเดียวกันโดยอัตโนมัติ และจะไม่เปิดรีโมทของทีวี</string>
@@ -241,6 +246,8 @@ Second \"item\" text"</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_title">เปิดใช้งานกดเพื่อปัด</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">ปิดกดเพื่อปัด</string>
   <string name="morphe_hold_gesture_screen_unlock">แตะเพื่อปลดล็อก</string>
+  <string name="morphe_hold_gesture_slide_to_seek_summary">ไม่ใช้งานในขณะที่เปิดใช้งานการเลื่อนเพื่อค้นหา</string>
+  <string name="morphe_hold_gesture_slide_to_seek_toast">ไม่ใช้งานท่าทางกดค้างในขณะที่เปิดใช้งานการเลื่อนเพื่อค้นหา</string>
   <string name="morphe_hold_gesture_speed_max_title">ความเร็วสูงสุด</string>
   <string name="morphe_hold_gesture_speed_max_summary">ความเร็วสูงสุดที่การลากสามารถเข้าถึงได้ (สูงสุด 8)</string>
   <string name="morphe_hold_gesture_speed_min_title">ความเร็วต่ำสุด</string>
@@ -848,7 +855,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_player_control_buttons_title">พื้นหลังส่วนควบคุมเครื่องเล่นแบบกระจก</string>
   <string name="morphe_glass_player_control_buttons_summary">วาดพื้นหลังของส่วนควบคุมเครื่องเล่นให้เป็นแบบกระจกฝ้า เลือกตำแหน่งที่ต้องการใช้งานได้ที่ด้านล่าง ต้องใช้ Android 12 หรือเวอร์ชันที่ใหม่กว่า</string>
   <string name="morphe_glass_player_controls_player_buttons_title">ปุ่มเครื่องเล่น</string>
-  <string name="morphe_glass_player_controls_player_buttons_summary">วาดปุ่มเครื่องเล่นและเวลาของวิดีโอให้เป็นแบบกระจก</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">วาดปุ่มผู้เล่น เวลาของวิดีโอ และข้อความของภาพตัวอย่างในแถบเลื่อนเป็นแบบกระจก</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_title">ปุ่มมินิเพลเยอร์</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_summary">วาดปุ่มของมินิเพลเยอร์แบบมินิมัลให้เป็นแบบกระจก และอนุญาตให้ใช้กระจกแบบลิควิดสำหรับปุ่มของมินิเพลเยอร์ทั้งหมด</string>
   <string name="morphe_glass_player_controls_quick_actions_title">การดำเนินการด่วนแบบเต็มหน้าจอ</string>
@@ -883,6 +890,16 @@ Second \"item\" text"</string>
   <string name="morphe_auto_captions_style_entry_4">แสดงเมื่อเงียบเสียง</string>
   <string name="morphe_caption_known_audio_languages_title">ภาษาที่รู้จัก</string>
   <string name="morphe_caption_known_audio_languages_summary">ซ่อนคำบรรยายอัตโนมัติสำหรับภาษาที่คุณเข้าใจ</string>
+  <string name="morphe_caption_channel_memory_title">จดจำคำบรรยายแยกตามช่อง</string>
+  <string name="morphe_caption_channel_memory_summary">จดจำตัวเลือกการเปิดหรือปิดคำบรรยายที่คุณตั้งค่าเองสำหรับแต่ละช่องในวิดีโอทั่วไป ช่องที่ไม่มีตัวเลือกที่บันทึกไว้จะใช้การตั้งค่าอัตโนมัติ</string>
+  <string name="morphe_caption_channel_memory_reset_title">รีเซ็ตตัวเลือกคำบรรยายของช่อง</string>
+  <string name="morphe_caption_channel_memory_reset_summary">ลืมตัวเลือกคำบรรยายที่บันทึกไว้สำหรับช่องปัจจุบันหรือทุกช่อง</string>
+  <string name="morphe_caption_channel_memory_reset_message">ลืมตัวเลือกคำบรรยายที่บันทึกไว้สำหรับช่องปัจจุบันเพื่อให้กลับไปใช้การตั้งค่าอัตโนมัติอีกครั้ง หรือลืมตัวเลือกสำหรับทุกช่อง?</string>
+  <string name="morphe_caption_channel_memory_current_channel">ช่องปัจจุบัน</string>
+  <string name="morphe_caption_channel_memory_all_channels">ทุกช่อง</string>
+  <string name="morphe_caption_channel_memory_reset_current_done">ล้างตัวเลือกคำบรรยายของช่องปัจจุบันแล้ว</string>
+  <string name="morphe_caption_channel_memory_reset_empty">ไม่มีตัวเลือกคำบรรยายของช่องที่บันทึกไว้</string>
+  <string name="morphe_caption_channel_memory_reset_done">ล้างตัวเลือกคำบรรยายของช่องแล้ว</string>
   <string name="morphe_caption_regular_videos">วิดีโอทั่วไป</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">แบบเดียวกับวิดีโอปกติ</string>
   <string name="morphe_caption_link_shorts">ใช้การตั้งค่าเดียวกันสำหรับ Shorts</string>
@@ -930,9 +947,9 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_error">ไม่สามารถโหลดคำบรรยายชุมชนได้ จะยังคงใช้คำบรรยายปัจจุบันต่อไป</string>
   <string name="morphe_community_captions_ready">ตั้งค่าคำบรรยายจากชุมชนสำหรับวิดีโอนี้แล้ว</string>
   <string name="morphe_captions_about_automatic_visibility_title">การแสดงผลอัตโนมัติ</string>
-  <string name="morphe_captions_about_automatic_visibility_summary">"ค่าเริ่มต้นจะเป็นไปตาม YouTube หากต้องการเลือกโหมดอื่นสำหรับ Shorts ให้เปิดคำบรรยายอัตโนมัติและปิด \"ใช้การตั้งค่าเดียวกันสำหรับ Shorts\" เลือกโหมดในแต่ละแท็บ จากนั้นแตะบันทึก
+  <string name="morphe_captions_about_automatic_visibility_summary">"ค่าเริ่มต้นจะเป็นไปตาม YouTube หากต้องการเลือกโหมดที่แตกต่างกันสำหรับ Shorts ให้เปิดคำบรรยายอัตโนมัติและปิด \"ใช้การตั้งค่าเดียวกันสำหรับ Shorts\" เลือกโหมดในแต่ละแท็บ จากนั้นแตะบันทึก
 
-ปุ่ม CC จะเปลี่ยนการแสดงผลสำหรับวิดีโอปัจจุบัน ส่วนวิดีโอถัดไปจะใช้การตั้งค่าอัตโนมัติของวิดีโอนั้น"</string>
+ปุ่ม CC จะเปลี่ยนการมองเห็นสำหรับวิดีโอปัจจุบัน เมื่อเปิด จำคำบรรยายแยกตามช่อง ตัวเลือกวิดีโอปกติจะถูกบันทึกไว้สำหรับช่องนั้นและจะเขียนทับการตั้งค่าอัตโนมัติ ช่องที่ไม่มีตัวเลือกที่บันทึกไว้จะใช้การตั้งค่าอัตโนมัติ การเปลี่ยนโหมดวิดีโอปกติหรือการใช้ รีเซ็ตตัวเลือกคำบรรยายของช่อง จะเป็นการล้างตัวเลือกของช่องที่บันทึกไว้"</string>
   <string name="morphe_captions_about_languages_title">การตั้งค่าภาษาที่ต้องการ</string>
   <string name="morphe_captions_about_languages_summary">"จัดเรียงภาษาที่ต้องการตามลำดับความสำคัญ โดยจะใช้ตัวเลือกแรกที่มีให้ ภาษาของแอปจะใช้ตามภาษาของแอปในปัจจุบันของคุณ ส่วนภาษาของวิดีโอต้นฉบับจะใช้ตามวิดีโอแทนที่จะเป็นภาษาที่กำหนดไว้
 
@@ -940,11 +957,13 @@ Second \"item\" text"</string>
 
 ใช้เมนูแปลอัตโนมัติเพื่อจัดเรียงรายการโปรด และเลือกว่าจะให้ภาษาล่าสุดหรือภาษาเพิ่มเติมปรากฏขึ้นหรือไม่ บันทึกการเปลี่ยนแปลงภาษาของคุณก่อนออกจากเมนู"</string>
   <string name="morphe_captions_about_bilingual_title">คำบรรยายสองภาษา</string>
-  <string name="morphe_captions_about_bilingual_summary">"เลือกภาษารอง หากเปิดใช้งานคำบรรยายสองภาษาในเมนูเครื่องเล่นแล้ว สิ่งนี้จะสามารถเปิดใช้งานการแปลหลังจากเริ่มการทำงานใหม่
+  <string name="morphe_captions_about_bilingual_summary">"เลือกภาษารอง หากเปิดคำบรรยายสองภาษาในเมนูเครื่องเล่นอยู่แล้ว สิ่งนี้จะสามารถเปิดใช้งานการแปลหลังจากรีสตาร์ท
 
-แทร็กที่อัปโหลดจะยังคงรักษาเวลาและรูปแบบไว้ หากแทร็กไม่พร้อมใช้งานหรือโหลดช้า ภาษาใดภาษาหนึ่งอาจถูกแปลโดย Google หรือ Microsoft ซึ่งจะส่งข้อความคำบรรยายไปยังบริการดังกล่าว
+แทร็กที่อัปโหลดจะยังคงรักษาเวลาและรูปแบบเดิมไว้ หากแทร็กไม่พร้อมใช้งานหรือโหลดช้า ภาษาใดภาษาหนึ่งอาจถูกแปลโดย Google หรือ Microsoft ซึ่งจะส่งข้อความคำบรรยายไปยังบริการดังกล่าว
 
-ข้อความแจ้งสถานะจะแจ้งให้คุณทราบเมื่อภาษารองกำลังถูกเตรียมการหรือไม่อยู่ในสถานะพร้อมใช้งาน"</string>
+เมื่อเปิด จำคำบรรยายสองภาษาตามช่องไว้ สวิตช์คำบรรยายสองภาษาในเมนูเครื่องเล่นจะถูกบันทึกไว้สำหรับช่องนั้นเท่านั้น โดยไม่มีการเปลี่ยนค่าเริ่มต้นสำหรับช่องอื่นๆ ช่องที่ไม่มีการบันทึกตัวเลือกจะใช้ค่าเริ่มต้น
+
+ข้อความสถานะจะแจ้งให้คุณทราบเมื่อภาษารองกำลังถูกจัดเตรียมหรือไม่มีให้บริการ"</string>
   <string name="morphe_captions_about_stable_title">บล็อกคำบรรยายแบบเสถียร</string>
   <string name="morphe_captions_about_stable_summary">"เปิดใช้งานบล็อกคำบรรยายแบบเสถียรเพื่ออ่านคำบรรยายอัตโนมัติที่รองรับในรูปแบบบล็อกที่สมบูรณ์ แทนที่จะเป็นส่วนที่เปลี่ยนแปลงบ่อย บล็อกจะดำเนินตามการกำหนดเวลาของคำบรรยายต้นฉบับ รวมถึงหลังจากที่มีการเลื่อนตำแหน่งวิดีโอ
 
@@ -1137,6 +1156,14 @@ Second \"item\" text"</string>
   <string name="morphe_dual_captions_enabled_title">คำบรรยายสองภาษา</string>
   <string name="morphe_secondary_caption_language_title">ภาษาสำรอง</string>
   <string name="morphe_secondary_caption_language_summary">การเลือกภาษาอาจเปิดใช้งานการแปลหากเปิดคำบรรยายสองภาษา แทร็กที่อัปโหลดจะยังคงเวลาและรูปแบบเดิม สำหรับการแปลโดยผู้ให้บริการ ข้อความคำบรรยายจะถูกส่งไปยัง Google หรือ Microsoft</string>
+  <string name="morphe_bilingual_caption_channel_memory_title">จดจำคำบรรยายสองภาษาตามช่อง</string>
+  <string name="morphe_bilingual_caption_channel_memory_summary">จดจำสวิตช์คำบรรยายสองภาษาสำหรับแต่ละช่องในวิดีโอปกติ ช่องที่ไม่มีตัวเลือกที่บันทึกไว้ และ Shorts จะใช้สวิตช์เริ่มต้น</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_title">รีเซ็ตตัวเลือกสองภาษาของช่อง</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_summary">ลืมตัวเลือกคำบรรยายสองภาษาที่บันทึกไว้สำหรับช่องปัจจุบันหรือทุกช่อง</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_message">ล้างตัวเลือกคำบรรยายสองภาษาที่บันทึกไว้สำหรับช่องปัจจุบันเพื่อให้กลับไปใช้การสลับค่าเริ่มต้นอีกครั้ง หรือล้างตัวเลือกสำหรับทุกช่อง?</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_current_done">ล้างตัวเลือกสองภาษาของช่องปัจจุบันแล้ว</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_empty">ไม่มีการบันทึกตัวเลือกสองภาษาของช่องใดๆ</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_done">ล้างตัวเลือกสองภาษาของช่องแล้ว</string>
   <string name="morphe_stable_caption_blocks_title">บล็อกคำบรรยายแบบเสถียร</string>
   <string name="morphe_stable_caption_blocks_ai_hint">จัดกลุ่มคำบรรยายที่สร้างขึ้นอัตโนมัติให้เป็นบล็อกเพื่อลดการเปลี่ยนแปลงแบบคำต่อคำ</string>
   <string name="morphe_stable_caption_blocks_summary">แสดงคำบรรยายอัตโนมัติเป็นบล็อกเมื่อเวลาและพื้นที่เอื้ออำนวย</string>
@@ -1295,6 +1322,9 @@ Second \"item\" text"</string>
   <!-- layout.feedviews.glassThumbnailBadgesPatch -->
   <string name="morphe_feed_glass_badges_title">ป้ายกำกับภาพตัวอย่างแบบกระจก</string>
   <string name="morphe_feed_glass_badges_summary">ป้ายกำกับบนภาพตัวอย่างของวิดีโอในฟีด เช่น ระยะเวลา จำนวนการดู จำนวนการไลก์ และปุ่มดูภายหลัง จะถูกวาดเป็นแบบกระจกฝ้า ต้องใช้ Android 12 หรือเวอร์ชันที่ใหม่กว่า</string>
+  <!-- layout.feedviews.shortsDurationPatch -->
+  <string name="morphe_feed_shorts_duration_title">แสดงระยะเวลาบนภาพตัวอย่างของ Shorts</string>
+  <string name="morphe_feed_shorts_duration_summary">ระยะเวลาของ Shorts จะแสดงบนภาพตัวอย่างในฟีด หาก YouTube ไม่ได้ระบุไว้ในฟีด ระบบจะดึงข้อมูลสำหรับแต่ละ Short ที่แสดงบนหน้าจอ</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">ไม่มีรายการในคิว</string>
   <string name="morphe_local_queue_empty_hint">ใช้เล่นถัดไปในคิวบนวิดีโอใดก็ได้</string>
@@ -1883,20 +1913,21 @@ Second \"item\" text"</string>
   <string name="morphe_hide_timestamp_title">ซ่อนเวลาของวิดีโอ</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">กระจกเหลว</string>
-  <string name="morphe_liquid_glass_settings_summary">วาดแถบนำทางแบบกระจก มินิเพลเยอร์ เมนู ป้ายรูปขนาดย่อ สแนคบาร์ และปุ่มของเครื่องเล่นและมินิเพลเยอร์ ให้เป็นกระจกเหลว</string>
+  <string name="morphe_liquid_glass_settings_summary">แสดงแถบนำทางแบบกระจก มินิเพลเยอร์ เมนู ป้ายรูปขนาดย่อ สแน็คบาร์ แถบด้านบน และปุ่มของเครื่องเล่นและมินิเพลเยอร์เป็นกระจกเหลว</string>
   <string name="morphe_liquid_glass_badges_summary">ใช้เอฟเฟกต์กระจกเหลวกับป้ายกำกับภาพตัวอย่างแบบกระจก</string>
   <string name="morphe_liquid_glass_badges_title">ป้ายกำกับภาพตัวอย่าง</string>
   <string name="morphe_liquid_glass_menus_summary">ใช้เอฟเฟกต์กระจกเหลวกับแผ่นกระจก, เมนู และหน้าต่างป๊อปอัป</string>
   <string name="morphe_liquid_glass_menus_title">เมนูและป๊อปอัป</string>
   <string name="morphe_liquid_glass_miniplayer_summary">ใช้ liquid glass กับมินิเพลเยอร์แบบมินิมอลที่เป็นกระจก</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">ใช้ liquid glass กับแถบนำทางที่เป็นกระจก</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">ใช้เอฟเฟกต์ Liquid Glass กับปุ่มควบคุมเครื่องเล่นและเวลาของวิดีโอ</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">ใช้เอฟเฟกต์กระจกเหลวกับปุ่มผู้เล่น เวลาของวิดีโอ และข้อความของภาพตัวอย่างในแถบเลื่อน</string>
   <string name="morphe_liquid_glass_miniplayer_buttons_summary">ใช้เอฟเฟกต์ Liquid Glass กับปุ่มในเครื่องเล่นขนาดเล็ก</string>
   <string name="morphe_liquid_glass_quick_actions_summary">ใช้เอฟเฟกต์ Liquid Glass กับการดำเนินการด่วนในโหมดเต็มหน้าจอ</string>
   <string name="morphe_liquid_glass_skip_buttons_summary">ใช้เอฟเฟกต์ Liquid Glass กับปุ่มข้ามของ SponsorBlock</string>
   <string name="morphe_liquid_glass_swipe_overlay_summary">ใช้เอฟเฟกต์ Liquid Glass กับเลเยอร์ควบคุมการปัด</string>
   <string name="morphe_liquid_glass_heatmap_summary">ใช้ liquid glass กับ heatmap ที่แสดงขณะเลื่อนหา</string>
   <string name="morphe_liquid_glass_snackbar_summary">ใช้กระจกเหลวกับสแนคบาร์แบบกระจก</string>
+  <string name="morphe_liquid_glass_top_bar_summary">ใช้เอฟเฟกต์กระจกเหลวกับแถบด้านบนแบบกระจกของฟีดหน้าแรก โดยจบด้วยขอบโค้งแทนการค่อย ๆ จางหาย</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">แสดงปุ่มค้นหาในวงกลมกระจกของตัวเอง</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">ปุ่มค้นหาแบบแยกส่วน</string>
   <string name="morphe_liquid_glass_studio_enabled_summary">เปิดหรือปิดเอฟเฟกต์กระจกเหลวในทุกที่</string>
@@ -2074,8 +2105,12 @@ Second \"item\" text"</string>
   <string name="morphe_fullscreen_video_alignment_entry_top">บน</string>
   <string name="morphe_fullscreen_video_alignment_entry_center">กลาง</string>
   <string name="morphe_fullscreen_video_alignment_entry_bottom">ล่าง</string>
+  <string name="morphe_fullscreen_video_alignment_entry_automatic">อัตโนมัติ (หลีกเลี่ยงกล้อง)</string>
+  <string name="morphe_fullscreen_video_alignment_offset_title">การชดเชย 16:9 (ไม่บังคับ)</string>
+  <string name="morphe_fullscreen_video_alignment_offset_summary">ปล่อยไว้ที่ 0 เว้นแต่กล้องยังคงบดบังวิดีโอ จะเป็นการเลื่อนวิดีโอ 16:9 ตามจำนวนพิกเซลนี้ในแนวนอน และเลื่อนวิดีโอที่มีอัตราส่วนอื่นให้สอดคล้องกัน ใช้ตัวเลขติดลบเพื่อเลื่อนไปในทิศทางตรงกันข้าม ไม่มีผลกับหน้าจอที่ Android รายงานว่ามีการเว้นช่องสำหรับกล้อง</string>
+  <string name="morphe_fullscreen_video_alignment_offset_hint">หากกล้องบดบังวิดีโอ ให้เปลี่ยน \'การชดเชย 16:9 (ไม่บังคับ)\' ใน วิดีโอ → รูปภาพ</string>
   <string name="morphe_fullscreen_video_alignment_button_title">แสดงปุ่มการจัดวางวิดีโอ</string>
-  <string name="morphe_fullscreen_video_alignment_button_summary">แตะเพื่อสลับระหว่าง ด้านบน, ตรงกลาง และด้านล่าง ในโหมดเต็มจอ</string>
+  <string name="morphe_fullscreen_video_alignment_button_summary">แตะเพื่อสลับระหว่าง ด้านบน, กึ่งกลาง, ด้านล่าง และอัตโนมัติ ในโหมดเต็มหน้าจอ</string>
   <string name="morphe_fullscreen_video_scale_title">มาตราส่วนวิดีโอเต็มหน้าจอ</string>
   <string name="morphe_fullscreen_video_scale_ai_hint">ซูมหรือครอบตัดเพื่อนำแถบสีดำออกและเติมให้เต็มหน้าจอ</string>
   <string name="morphe_fullscreen_video_scale_entry_default">ค่าเริ่มต้น</string>
@@ -2244,6 +2279,12 @@ Second \"item\" text"</string>
   <string name="morphe_hide_status_bar_mode_entry_always">เสมอ</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">ให้ผู้เล่นอยู่ต่ำกว่าส่วนเว้าของหน้าจอ</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">ย้ายเครื่องเล่นวิดีโอแนวตั้งให้อยู่ต่ำกว่าส่วนเว้าของหน้าจอเมื่อซ่อนแถบสถานะ ซึ่งจะทำให้เหลือแถบว่างที่ด้านบน ปิดใช้งานส่วนนี้เพื่อให้วิดีโอแสดงเต็มหน้าจอหลังส่วนเว้า</string>
+  <!-- layout.topbar.glassTopBarPatch -->
+  <string name="morphe_top_bar_glass_title">แถบด้านบนแบบกระจก</string>
+  <string name="morphe_top_bar_glass_summary">ในหน้าแรก วิดีโอจะเลื่อนอยู่ด้านหลังแถบด้านบนและแถบสถานะ และจะแสดงผลแบบเบลอเหมือนกระจก จำเป็นต้องใช้ Android 12 หรือเวอร์ชันที่ใหม่กว่า</string>
+  <string name="morphe_top_bar_glass_opacity_summary">ปรับระดับความโปร่งใสของแถบด้านบนแบบกระจก (0 คือโปร่งใส, 100 คือทึบแสง)</string>
+  <string name="morphe_top_bar_glass_fade_title">ทำให้แถบด้านบนแบบกระจกค่อยๆ จางหายไป</string>
+  <string name="morphe_top_bar_glass_fade_summary">กระจกจะวางอยู่ต่ำกว่าแถบด้านบนเล็กน้อยและค่อยๆ จางหายไปตรงนั้น แทนที่จะสิ้นสุดด้วยขอบ</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">เปิดใช้งานหน้าจอโหลดแบบไล่ระดับสี</string>
   <string name="morphe_gradient_loading_screen_summary">แสดงพื้นหลังไล่ระดับสีบนหน้าจอการโหลดแทนที่จะเป็นสีทึบ</string>

@@ -84,6 +84,19 @@ Second \"item\" text"</string>
   <string name="morphe_feed_cards_stack_dim_amount_summary">Wie stark die Karten im Stapel in den Hintergrund treten. 0 schaltet dies aus</string>
   <string name="morphe_feed_cards_stack_blur_amount_title">Stack-Blur</string>
   <string name="morphe_feed_cards_stack_blur_amount_summary">Wie viele Karten im Stapel weichgezeichnet werden. 0 schaltet dies aus</string>
+  <!-- layout.postcardstyle.postCardStylePatch -->
+  <string name="morphe_post_card_style_preview">Vorschau einer Postkarte</string>
+  <string name="morphe_post_card_style_title">Postkartenstil</string>
+  <string name="morphe_post_card_style_summary">Wie Beiträge mit einem Bild, einer Galerie oder einem Video in Feeds aussehen</string>
+  <string name="morphe_post_card_style_entry_reddit">Reddit-Standard</string>
+  <string name="morphe_post_card_style_entry_fade">Weicher Übergang</string>
+  <string name="morphe_post_card_style_entry_match">Farbanpassung</string>
+  <string name="morphe_post_card_style_entry_full">Vollbild</string>
+  <string name="morphe_post_card_buttons_title">Karten-Schaltflächen</string>
+  <string name="morphe_post_card_buttons_summary">Glasoptik für die über dem Bild schwebenden Schaltflächen. Mit Mattglas-Effekt und Farbunschärfe des Hintergrunds unter Android 14 und neuer</string>
+  <string name="morphe_post_card_buttons_entry_frosted">Mattglas</string>
+  <string name="morphe_post_card_buttons_entry_clear">Löschen</string>
+  <string name="morphe_post_card_buttons_entry_color">Farbe</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Hochwertige Avatare</string>
   <string name="morphe_high_quality_avatars_summary">Zeigt Benutzer-Avatare in voller Auflösung</string>
@@ -97,6 +110,18 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_title">Startseite</string>
   <string name="morphe_change_start_page_entry_default">Startseite (Standard)</string>
   <string name="morphe_change_start_page_custom_feed">Benutzerdefinierter Feed…</string>
+  <!-- layout.blockedcomments.showBlockedCommentsPatch -->
+  <string name="morphe_show_blocked_comments_title">Kommentare von Benutzern anzeigen, die dich blockiert haben</string>
+  <string name="morphe_show_blocked_comments_summary">Kommentare, die gelöscht aussehen, werden ohne deinen Login auf reddit.com abgerufen. Du kannst Benutzern, die dich blockiert haben, weiterhin nicht antworten</string>
+  <string name="morphe_show_blocked_comments_on_tap_title">Ausgeblendete Kommentare nur beim Tippen laden</string>
+  <string name="morphe_show_blocked_comments_on_tap_summary">Beiträge öffnen sich schneller. Anstelle jedes Kommentars, der ein ausgeblendeter Kommentar sein kann, wird eine Schaltfläche angezeigt</string>
+  <string name="morphe_show_blocked_comments_label">u/%s - Hat dich blockiert</string>
+  <string name="morphe_show_blocked_comments_button">Ausgeblendeten Kommentar anzeigen</string>
+  <string name="morphe_show_blocked_comments_loading">Ausgeblendeter Kommentar wird geladen</string>
+  <string name="morphe_show_blocked_comments_dialog_title">Ausgeblendeter Kommentar</string>
+  <string name="morphe_show_blocked_comments_refresh">Aktualisiere den Beitrag, um ihn an der richtigen Stelle zu sehen</string>
+  <string name="morphe_show_blocked_comments_not_found">Auch ohne deinen Login nicht gefunden. Der Kommentar wurde gelöscht oder konnte nicht zugeordnet werden</string>
+  <string name="morphe_show_blocked_comments_failed">Kommentar konnte nicht geladen werden. Versuche es später erneut</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Leiste beim Scrollen sichtbar halten</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Hält die untere Navigationsleiste beim Scrollen sichtbar</string>
@@ -438,6 +463,11 @@ Second \"item\" text"</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Versteckte Profile suchen</string>
   <string name="morphe_search_hidden_profiles_summary">Bewirkt, dass die Profilsuche Beiträge von Profilen findet, die ihre Beiträge oder Kommentare ausblenden</string>
+  <!-- layout.profile.hidden.showHiddenProfileActivityPatch -->
+  <string name="morphe_show_hidden_profile_activity_title">Versteckte Profilaktivität anzeigen</string>
+  <string name="morphe_show_hidden_profile_activity_summary">Zeigt die Posts und Kommentare von Profilen an, die diese verstecken, mittels der Reddit-Suche. Einige könnten fehlen</string>
+  <string name="morphe_show_hidden_profile_notice_title">Hinweis für versteckte Profile anzeigen</string>
+  <string name="morphe_show_hidden_profile_notice_summary">Behält den Hinweis von Reddit über den Posts und Kommentaren eines versteckten Profils bei</string>
   <!-- layout.relatedposts.hideRelatedPostsSectionPatch -->
   <string name="morphe_hide_related_posts_section_title">Bereich \"Ähnliche Beiträge\" ausblenden</string>
   <string name="morphe_hide_related_posts_section_summary">Blendet den Bereich \"Ähnliche Beiträge\" unter den Kommentaren eines Beitrags aus</string>
@@ -459,6 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Speichern</string>
   <string name="morphe_quick_button_entry_follow">Beitrag folgen</string>
   <string name="morphe_quick_button_entry_hide">Ausblenden</string>
+  <string name="morphe_quick_buttons_action_failed">Diese Aktion konnte nicht ausgeführt werden. Versuche es über die Teilen-Schaltfläche.</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Screenshot-Pop-up deaktivieren</string>
   <string name="morphe_disable_screenshot_popup_summary">Deaktiviert das Pop-up bei einem Screenshot</string>
@@ -810,10 +841,19 @@ Dies kann nicht in der App deaktiviert werden. Nur das Löschen der App-Daten ma
   <string name="morphe_redgifs_hd_summary">Spielt das Redgifs-Video in HD-Qualität ab. HD-Videos sind größer und können zum Laden pausieren</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_screen_sidebar_title">Seitenleiste</string>
+  <string name="morphe_navigation_sidebar_screen_summary">Morphe-Einstellungen, benutzerdefinierte Feeds und ausgeblendete Bereiche</string>
   <string name="morphe_screen_filters_title">Filter</string>
   <string name="morphe_about_summary">Patch-Version und offizielle Links</string>
   <string name="morphe_ads_and_filters_screen_title">Anzeigen und Filter</string>
-  <string name="morphe_ads_screen_summary">Anzeigen, Inhaltsfilter, aufgerufene Beiträge und Keyword-Filter</string>
+  <string name="morphe_ads_screen_summary">Werbung, Inhaltsfilter, angesehene Beiträge und Inhalte für Erwachsene</string>
+  <string name="morphe_ads_section_mature_title">Inhalte für Erwachsene</string>
+  <string name="morphe_appearance_screen_title">Darstellung</string>
+  <string name="morphe_appearance_section_fonts_title">Schriftarten und Text</string>
+  <string name="morphe_appearance_section_icons_title">Symbole und Avatare</string>
+  <string name="morphe_appearance_section_post_cards_title">Feed- und Beitragskarten</string>
+  <string name="morphe_appearance_post_cards_screen_summary">Kartenstil, abgerundete Karten, Medien­größe und Tablet-Raster</string>
+  <string name="morphe_appearance_section_theme_title">Design</string>
+  <string name="morphe_appearance_theme_screen_summary">Designs, Vorschau und Farben</string>
   <string name="morphe_app_downgrade_dialog_message">"Diese Reddit-Installation wurde von &lt;b&gt;%1$s&lt;/b&gt; auf &lt;b&gt;%2$s&lt;/b&gt; downgradet
 &lt;br/&gt;&lt;br/&gt;
 App-Daten einer neueren Version funktionieren nicht mit älteren Versionen, und die App funktioniert möglicherweise nicht korrekt.
@@ -827,24 +867,21 @@ Um eine ältere Version zu verwenden, musst du Reddit &lt;b&gt;deinstallieren&lt
   <string name="morphe_comments_section_display_title">Anzeige</string>
   <string name="morphe_comments_section_replying_title">Antworten</string>
   <string name="morphe_feed_screen_title">Feed</string>
-  <string name="morphe_feed_screen_summary">Startseite-Tabs, Aktualisieren, Layout, Beitrags-Karten, Regale und Suche</string>
-  <string name="morphe_feed_section_layout_title">Layout</string>
-  <string name="morphe_feed_section_post_card_title">Beitrags-Karte</string>
+  <string name="morphe_feed_screen_summary">Start-Tabs, Aktualisierung, Scrollen, Bereiche und Suche</string>
   <string name="morphe_feed_section_refresh_title">Aktualisierung und Scrollen</string>
   <string name="morphe_feed_section_search_title">Suche</string>
   <string name="morphe_feed_section_shelves_title">Regale und Highlights</string>
   <string name="morphe_feed_section_tabs_title">Home-Tabs</string>
-  <string name="morphe_general_screen_summary">Theme, Schriftarten, App-Icon, Bildschirm und Pop-ups</string>
-  <string name="morphe_general_title">Allgemein</string>
+  <string name="morphe_general_screen_summary">Design, Beitragskarten, Schriftarten, App-Symbol, Bildschirm und Pop-ups</string>
   <string name="morphe_general_section_screen_title">Bildschirm</string>
   <string name="morphe_general_section_popups_banners_title">Popups und Banner</string>
-  <string name="morphe_general_section_theme_fonts_title">Theme und Schriftarten</string>
   <string name="morphe_google_signin_not_available_toast">Google Login nicht verfügbar. Verwende die E-Mail-Adresse für die Anmeldung.</string>
   <string name="morphe_layout_media_viewer_title">Medienbetrachter</string>
   <string name="morphe_media_screen_title">Medien</string>
   <string name="morphe_media_screen_summary">Medienbetrachter, Videos und Downloads</string>
   <string name="morphe_media_section_downloads_title">Downloads</string>
   <string name="morphe_media_section_video_title">Video</string>
+  <string name="morphe_media_video_screen_summary">Geschwindigkeit, Qualität, Bild-in-Bild und Untertitel</string>
   <string name="morphe_misc_screen_summary">Einstellungen, Posteingang, Chat, Links, Teilen, Datenschutz und Debugging</string>
   <string name="morphe_misc_section_inbox_chat_title">Posteingang und Chat</string>
   <string name="morphe_misc_section_links_title">Links</string>
@@ -857,10 +894,13 @@ Um eine ältere Version zu verwenden, musst du Reddit &lt;b&gt;deinstallieren&lt
   <string name="morphe_navigation_bar_style_screen_title">Leistendesign</string>
   <string name="morphe_navigation_section_top_bar_title">Obere Leiste</string>
   <string name="morphe_posts_screen_title">Beiträge</string>
-  <string name="morphe_posts_screen_summary">Schaltflächen, Gesten, Steuerelemente und Lesen</string>
+  <string name="morphe_posts_screen_summary">Schaltflächen, Beitragsdetails, Gesten und Lesen</string>
   <string name="morphe_posts_section_buttons_title">Buttons</string>
+  <string name="morphe_posts_buttons_screen_summary">Schaltflächen von Beiträgen ausblenden, ersetzen und verschieben</string>
+  <string name="morphe_posts_section_details_title">Beitragsdetails</string>
+  <string name="morphe_posts_details_screen_summary">Benutzernamen, Avatare, Flairs, Aufrufzahl und Beitragstext</string>
   <string name="morphe_posts_section_gestures_title">Gesten und Steuerelemente</string>
-  <string name="morphe_posts_section_reading_title">Lesen</string>
+  <string name="morphe_posts_section_reading_title">Öffnen und Lesen</string>
   <string name="reddit_privacy_policy">Datenschutzerklärung von Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
   <string name="morphe_share_post_content_title">Beitragsinhalt teilen</string>

@@ -212,6 +212,8 @@ Eksportavimo aplankas: %s"</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Slėpti skyrių „Jums taip pat gali patikti“</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Slėpti „Jūsų atsisiuntinimai“ sekciją</string>
   <string name="morphe_music_hide_audio_video_toggle_title">Slėpti garso / vaizdo perjungiklį</string>
+  <string name="morphe_music_hide_player_arrows_title">Slėpti grotuvo rodykles</string>
+  <string name="morphe_music_hide_player_arrows_summary">Slėpia sutraukimo mygtuko rodykles, dainos pavadinimą ir tiesioginius lyrics. Paspaudimas jų vis tiek veikia</string>
   <string name="morphe_music_hide_repeat_button_title">Slėpti kartojimo mygtuką</string>
   <string name="morphe_music_hide_shuffle_button_title">Slėpti maišymo mygtuką</string>
   <string name="morphe_music_hide_comments_context_title">Slėpti kontekstinį pranešimą</string>
@@ -758,17 +760,17 @@ Duomenų bazė licencijuota pagal ODC Open Database License (ODbL). Įrašai iš
   <string name="morphe_music_lyrics_source_all_disabled">Visi teikėjai išjungti – integruoti žodžiai ir įterpti žodžiai</string>
   <string name="morphe_music_lyrics_source_reset_title">Atstatyti tiekėjų eilę?</string>
   <string name="morphe_music_lyrics_source_reset_message">Grąžinti tiekėjus į numatytąją prioriteto eilę</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"Žodžių sąrašui „Rime“ taip pat reikia UniDict: teikėjo „Neprisijungus veikiantis žodynas“ skiltyje pažymėkite „Kinų ir kantonų kalbų simboliai (UniDict)“ ir leiskite jam pirmiausia baigti atsisiuntimą. Be jo sąrašas, skaitantis simbolius, negrąžins jokio tarimo.
+  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist taip pat reikalauja UniDict: Offline Dictionary teikėjo nustatymuose pažymėkite „Kinų ir kantonų kalbos simboliai (UniDict)“ ir pirmiausia leiskite jam baigti atsisiuntimą. Be jo sąrašas, kuriame nurodomi simboliai, neduos skaitymo.
 
-Pažymėkite sąrašus, kuriuos „Rime Wordlist“ turėtų skaityti, tada bakstelėkite Išsaugoti, kad juos atsisiųstumėte. Jūsų pridėtas sąrašas pašalinamas, kai jį atžymite.
+Pažymėkite sąrašus, kuriuos Rime Wordlist turi nuskaityti, tada bakstelėkite Išsaugoti, kad juos atsisiųstumėte. Pridėtas sąrašas pašalinamas, kai jo žymėjimą panaikinate.
 
-Kiekvienas sąrašas yra jūsų pačių žodžio-tarimo lentelė, .dict.yaml su eilutėmis, pvz.:
+Kiekvienas sąrašas yra jūsų žodžio ir skaitymo lentelė – .dict.yaml failas su eilutėmis, pavyzdžiui:
 字 ham
 典 din2
-Pirmas stulpelis yra žodis, antras – jo tarimas; papildomi stulpeliai ir eilutės be tabuliavimo ženklo ignoruojamos."</string>
+Skirtukai atskiria stulpelius: žodį, jo skaitymą ir, pasirinktinai, to skaitymo svorį. Eilutės, prasidedančios #, ignoruojamos. Sąrašai, kuriuos importuoja antraštė, taip pat atsisiunčiami."</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">Viršutinei kalbai nepažymėtas joks Rime žodžių sąrašas. Bakstelėkite šį pavadinimą, kad pažymėtumėte vieną, arba pasirinkite kalbą, turinčią sąrašą</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">Pridėti Rime žodžių sąrašą</string>
-  <string name="morphe_music_lyrics_rime_dict_add_hint">.dict.yaml failas arba zip archyvas su juo, kuriame yra eiles kaip 字 ham ir 典 din2. Sąrašas gaunamas pažymėjus jį ir paspaudus „Išsaugoti“, o jo licenciją turite patikrinti patys</string>
+  <string name="morphe_music_lyrics_rime_dict_add_hint">Failas .dict.yaml arba zip archyvas su eilutėmis, pavyzdžiui: 字 ham ir 典 din2. Skirtukai atskiria žodį, jo skaitymą ir, pasirinktinai, to skaitymo svorį. Sąrašai, kuriuos importuoja antraštė, taip pat atsisiunčiami. Sąrašas gaunamas, kai jį pažymite ir bakstelite Išsaugoti, o jo licencijos patikrinimas tenka jums</string>
   <string name="morphe_music_lyrics_rime_dict_field_code">Kalbos kodas</string>
   <string name="morphe_music_lyrics_rime_dict_field_code_hint">Du ar trys raidės, pvz., hak arba wuu</string>
   <string name="morphe_music_lyrics_rime_dict_field_label_hint">Rodoma po tarimu, pvz., Hakka (Meixian)</string>
@@ -791,6 +793,7 @@ Pirmas stulpelis yra žodis, antras – jo tarimas; papildomi stulpeliai ir eilu
   <string name="morphe_music_lyrics_rime_dict_ready_toast">Žodžių sąrašai pasiruošę (%s įrašų)</string>
   <string name="morphe_music_lyrics_rime_dict_building">Skaitomas žodžių sąrašas: %s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">Žodžių sąrašo atsisiuntimas nepavyko – bakstelėkite Išsaugoti dar kartą</string>
+  <string name="morphe_music_lyrics_rime_dict_partial">Žodynai paruošti (%1$s įrašų), %2$s nepavyko – bakstelėkite Išsaugoti dar kartą, kad bandytumėte iš naujo</string>
   <string name="morphe_music_lyrics_clear_cache_title">Išvalyti išsaugotus tekstus</string>
   <string name="morphe_music_lyrics_clear_cache_done">Išvalyta %s MB</string>
   <string name="morphe_music_lyrics_cache_loading_summary">Skaičiuojamas talpyklos dydis…</string>
@@ -923,7 +926,7 @@ Reikalingi slapukai: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Rodyti visos ekrano mygtuką</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Rodyti mygtuką, kuris išplečia dainos žodžius į visą ekraną, judinant žodžius rankiniu būdu</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Viršelis horizontaliame pilno ekrano režime</string>
-  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Rodo albumo viršelį šalia dainos žodžių horizontaliame režime; išjunkite, jei norite, kad dainos žodžiai užimtų visą plotį</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Rodo albumo viršelį šalia dainų žodžių horizontaliai; išjunkite, kad dainų žodžiai užimtų visą plotį. Viršelis veikia kaip paprasti atkūrimo valdikliai: perbraukite kairėn arba dešinėn, kad praleistumėte takelius, perbraukite aukštyn arba žemyn, kad perjungtumėte pavadinimą ir atlikėją, bakstelėkite, kad paleistumėte arba sustabdytumėte, o ilgai spauskite, kad keistumėte viršelio stilius</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Žodžiai visame ekrane</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Išeiti iš visos ekrano režimo</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Įjungti transliteravimą</string>
@@ -945,7 +948,6 @@ Reikalingi slapukai: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_custom_font_title">Individualizuotas dainų teksto šriftas</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">Paprastasis sistemos šriftas (bakstelėkite, kad įkeltumėte .ttf arba .otf šrifto failą)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Aktyvus šriftas: %s</string>
-  <string name="morphe_music_lyrics_custom_font_dialog_message">Įkelkite .ttf arba .otf šrifto failą (pavyzdžiui, SF Pro Bold, Inter Bold arba Inter ExtraBold) iš savo įrenginio atminties, kad naudotumėte jį dainų teksto peržiūroje</string>
   <string name="morphe_music_lyrics_custom_font_choose">Įkelti šriftą</string>
   <string name="morphe_music_lyrics_custom_font_reset">Atstatyti į standartinį</string>
   <string name="morphe_music_lyrics_custom_font_applied">Taikomas individualizuotas dainų teksto šriftas: %s</string>
@@ -1005,9 +1007,10 @@ Reikalingi slapukai: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">Žodžių debesio savaringi daiktanumėnai</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">Vardai, išlaikyti iš vietinio žodžių debeso. Bakstelėkite, kad redaguotumėte</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">Savaringi daiktanumėnai (atskirti kableliu, tarpų arba nauja eilute)</string>
+  <string name="morphe_music_lyrics_tuning_params_title">Vaizdiniai derinimo parametrai</string>
+  <string name="morphe_music_lyrics_tuning_params_summary">Smulkiai sureguliuokite dainų žodžių animaciją, dydį ir tarpus</string>
   <string name="morphe_music_lyrics_cover_style_params_title">Apvalko stiliaus parametrai</string>
-  <string name="morphe_music_lyrics_cover_style_params_summary">Visi viršutinio sluoksnio išankstinio nustatymo parametrai viename JSON faile. Bakstelėkite, kad redaguotumėte</string>
-  <string name="morphe_music_lyrics_cover_style_params_label">Parametrų JSON</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">Smulkiai sureguliuokite kiekvieno viršelio stiliaus išvaizdą</string>
   <string name="morphe_music_lyrics_share_story_loading">Kuriamas istorija...</string>
   <string name="morphe_music_lyrics_share_story_failed">Nepavyko sukurti istorijos</string>
   <string name="morphe_music_lyrics_share_source_line">Sugeneruota iš %s</string>
@@ -1048,7 +1051,6 @@ Reikalingi slapukai: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_word_sync_title">Paryškinti sinchronizuotus žodžius ar skiemenis</string>
   <string name="morphe_music_lyrics_word_sync_summary">Teikti pirmenybę žodis po žodžio sinchronizuotiems dainų tekstams, kai jie prieinami. Kai dainų tekstai turi žodžių laiką, kiekvienas žodis ar skiemuo paryškinamas pagal muziką</string>
   <string name="morphe_music_lyrics_word_animation_mode_title">Žodžių išryškinimo stilius</string>
-  <string name="morphe_music_lyrics_word_anim_style_label">Pabrėžimo stilius</string>
   <string name="morphe_music_lyrics_word_anim_smooth">Sklandus perėjimas ir švytėjimas</string>
   <string name="morphe_music_lyrics_word_anim_smooth_desc">Švelnus gradiento perėjimas su subtiliu pakilimu, padidinimu ir švytėjimu laikant žodžius</string>
   <string name="morphe_music_lyrics_word_anim_sharp">Stačy perėjimas</string>
@@ -1057,16 +1059,18 @@ Reikalingi slapukai: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_word_anim_character_desc">Apšviečia kiekvieną žodį arba vienetą iškart, kai prasideda jo laiko žyma</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaokė</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Pabrėžia tik aktyvų žodį ir vėl prigasina ankstesnius žodžius</string>
+  <string name="morphe_music_lyrics_animation_style_title">Animacijos stilius</string>
+  <string name="morphe_music_lyrics_animation_style_summary">Žodžio paryškinimo ir slinkimo animacija</string>
+  <string name="morphe_music_lyrics_animation_word_sync_off_hint">Įjunkite žodis po žodžio dainų žodžius, kad pasirinktumėte paryškinimo stilių</string>
   <string name="morphe_music_lyrics_scroll_animation_title">Slinkimo animacija</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">Paprastoji</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Spyruoklinė</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Ramioji</string>
-  <string name="morphe_music_lyrics_scroll_animation_style_label">Animacijos stilius</string>
   <string name="morphe_music_lyrics_scroll_animation_simple_desc">Visas eilutes slenka kartu tiesioginiu slinkimu, taupant bateriją lėtesniuose įrenginiuose</string>
   <string name="morphe_music_lyrics_scroll_animation_spring_desc">Kiekviena eilutė juda šiek tiek po eilutės virš jos, sklandžia spyruoklės kreive</string>
   <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Slenka lėčiau su švelnia banga ir palieka neaktyvias eilutes pilno dydžio</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Sumaistyti neaktyvias eilutes</string>
-  <string name="morphe_music_lyrics_blur_inactive_summary">Švelniai sumaistoma kiekviena eilutė, kuri šiuo metu nėra dainuojama, o kuo toliau eilutė, tuo sumaistymas stipresnis („Android 12“ ir vėlesnėse versijose). Ankstesnėse nei „Android 12“ versijose neaktyvios eilutės lieka ryškios</string>
+  <string name="morphe_music_lyrics_blur_inactive_summary">Švelniai suliejama kiekviena eilutė, kuri šiuo metu nedainuojama, kuo toliau, tuo labiau (Android 12 ir naujesnėse versijose). Diapazoną ir stiprumą galima keisti skiltyje Vaizdiniai derinimo parametrai. Iki Android 12 neaktyvios eilutės lieka ryškios</string>
   <string name="morphe_music_lyrics_gap_dots_title">Rodyti instrumentalios pertraukos taškus</string>
   <string name="morphe_music_lyrics_gap_dots_summary">Rodo tris taškus tarp eilučių ilgos instrumentalios pertraukos metu, kurie užsipildoma pertraukai baigiantis</string>
   <string name="morphe_music_lyrics_focus_spotlight_title">Labiau priglaistyti tolesnes eilutes</string>
@@ -1101,8 +1105,13 @@ Reikalingi slapukai: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_panel_bg_photo_applied">Pasirinkta dainų žodžių fono nuotrauka išsaugota</string>
   <string name="morphe_music_lyrics_appearance_separate_title">Atskirai paneliui ir visam ekranui</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Naudokite skirtingus fono stilius dainų žodžių paneliui ir visam ekranui</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">Naudokite skirtingą teksto dydį ir spalvą dainos žodžių skydeliui ir visam ekranui</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Naudoti kitokį teksto stilių dainų žodžių skydeliui ir pilnaekrančiams dainų žodžiams</string>
+  <string name="morphe_music_lyrics_surface_panel">Skydelis</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Visas ekranas</string>
+  <string name="morphe_music_lyrics_surface_pair_summary">Skydelis: %1$s · Pilnas ekranas: %2$s</string>
+  <string name="morphe_music_lyrics_panel_bg_scope_both_short">Abu</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Dinamiškas (animuotas)</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dinamiškas (statinis)</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Teksto spalva</string>
   <string name="morphe_music_lyrics_text_color_auto">Albumo spalva</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Gintarinė</string>
@@ -1153,7 +1162,7 @@ Reikalingi slapukai: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_mini_encapsulation_title">Dainos žodžių eilutės formatas</string>
   <string name="morphe_music_lyrics_mini_encapsulation_summary">Dainos žodžių eilutės formatas mini grotuve ir „MediaSession“. {lrc} yra eilutė, o {n} – kiek kartų iš eilės ji dainuojama. Tekstas tarp dvitaškių rodomas tik tada, kai eilutė kartojasi. Dvitaškiui naudokite \\:</string>
   <string name="morphe_music_lyrics_mini_encapsulation_invalid">Formatas privalo turėti {lrc}</string>
-  <string name="morphe_music_lyrics_mini_track_format_menu_summary">Atlikėjo eilutės šablonas ir animacijos trukmė</string>
+  <string name="morphe_music_lyrics_mini_track_format_menu_summary">Takelio pavadinimo ir atlikėjo eilutės formatas mini grotuve ir MediaSession, taip pat animacijos laikas</string>
   <string name="morphe_music_lyrics_mini_artist_min_label">Minimalus ekrano rodymo laikas (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_max_label">Maksimalus ekrano rodymo laikas (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Tik daugiaeilėms animacijoms. Kiekvieną kadrą palikite bent minimalų laiką. Pasiekus maksimalų laiką, atnaujinkite atlikėjo eilutę net ir tada, kai dainos tekstas lieka tas pats</string>
@@ -1186,9 +1195,18 @@ Taikoma abiems riboms. Nustatant 1,75, keturi pilno pločio simboliai skaičiuoj
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Pašalina taškus, kvertes, dvitaškius ir pusetaškius dainos žodžių eilučių pabaigoje. Klausmės ženklai, šaukeliai, daugtaškiai, citatos ir skliaustai išlieka</string>
   <string name="morphe_music_lyrics_han_form_title">Kinų kalbos formos konversija</string>
   <string name="morphe_music_lyrics_han_form_summary">Įjungus, vadovaujasi pasirinkta vertimo tikslinė kalba, kad lyrics būtų konvertuojami iš supaprastinto į tradicinį rašymą ir viceversum</string>
-  <string name="morphe_music_lyrics_text_size_title">Teksto dydis ir spalva</string>
-  <string name="morphe_music_lyrics_text_size_summary">Dainos žodžių teksto dydis ir spalva</string>
+  <string name="morphe_music_lyrics_text_size_title">Teksto stilius</string>
+  <string name="morphe_music_lyrics_text_size_summary">Dainų žodžių teksto šriftas, dydis ir spalva</string>
   <string name="morphe_music_lyrics_text_size_section_label">Teksto dydis</string>
+  <string name="morphe_music_lyrics_timing_offset_title">Laiko poslinkis</string>
+  <string name="morphe_music_lyrics_timing_offset_summary">Bendras, mini grotuvo ir išvesties įrenginio laiko poslinkis</string>
+  <string name="morphe_music_lyrics_timing_offset_hint">Norėdami nustatyti poslinkį tik dabartinei dainai, horizontaliai perbraukite per mygtukus dainų žodžių skydelio apačioje</string>
+  <string name="morphe_music_lyrics_device_offset_title">Išvesties įrenginio laiko poslinkis</string>
+  <string name="morphe_music_lyrics_device_offset_summary">Dabartinė išvestis: %s</string>
+  <string name="morphe_music_lyrics_device_offset_hint">Išsaugoma kiekvienam garso išvesties įrenginiui ir naudojama iš naujo, kai išvestis prijungiama. Naudokite teigiamą reikšmę, jei šioje išvestyje dainų žodžiai lenkia dainą</string>
+  <string name="morphe_music_lyrics_device_offset_none">Dabartinė išvestis: nežinoma arba tinklo garsiakalbis</string>
+  <string name="morphe_music_lyrics_device_offset_speaker">Telefono garsiakalbis</string>
+  <string name="morphe_music_lyrics_device_offset_wired">Laidinės ausinės</string>
   <string name="morphe_music_lyrics_offset_ms_title">Bendras laiko poslinkis</string>
   <string name="morphe_music_lyrics_offset_ms_summary">Sinchronizuoti dainų tekstai seka atkūrimą. Jei jie nukrypsta, pakoreguokite laiko poslinkį. Perkelkite sinchronizuotus dainų tekstus pirmyn ar atgal. Naudokite teigiamą reikšmę, jei dainų tekstai lenkia dainą</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"Braukite horizontaliai, kad nustatytumėte laikino poslinkio
@@ -1268,6 +1286,15 @@ Dainų tekstai ateina iš trečiųjų paslaugų, kurios nėra susijusios su Morp
   <string name="morphe_music_lyrics_translation_provider_title">Vertimas</string>
   <string name="morphe_music_lyrics_romanization_provider_title">Transliteracija arba transliteravimas</string>
   <string name="morphe_music_lyrics_romanization_provider_ai_hint">Pasirinkite kalbą, kuriai virš simbolių bus rodomi furigana arba tarimo gidai</string>
+  <string name="morphe_music_lyrics_text_size_ai_hint">Dainų žodžių teksto stilius: šrifto dydis sp, teksto spalva (numatytoji balta, albumo spalva, Amber, Coral, Mint, Sky, Lavender, Warm white, Black, pasirinktinė spalva) ir įkeltas pasirinktinis ttf arba otf šriftas, skydeliui ir pilnam ekranui atskirai arba kartu</string>
+  <string name="morphe_music_lyrics_panel_bg_mode_ai_hint">Dainų žodžių fono stilius: numatytasis, dinaminis suliejimas (animuotas arba statinis), albumo viršelis, vientisa spalva, pasirinkta nuotrauka arba animuotas meno kūrinys; dinaminio fono animavimas; fono spalvų išankstiniai nustatymai ir pasirinktinė spalva; atskiras skydelio ir pilno ekrano fonas</string>
+  <string name="morphe_music_lyrics_animation_style_ai_hint">Žodžio paryškinimo stilius (Smooth, Sharp, Character, Karaoke) ir slinkimo animacija (Simple, Spring, Relaxed)</string>
+  <string name="morphe_music_lyrics_save_format_ai_hint">Kokius failus įrašo dainų žodžių išsaugojimas: tik originalų šaltinio failą, TTML, LRC arba visus formatus</string>
+  <string name="morphe_music_lyrics_mini_char_limit_ai_hint">Mini grotuvo dainų žodžių ribos: didžiausias simbolių skaičius vienoje dainų žodžių eilutėje, atlikėjo vardo ilgis ir eilutės pločio svoris</string>
+  <string name="morphe_music_lyrics_mini_track_format_ai_hint">Mini grotuvo takelio šablonas ir mažiausias bei didžiausias atlikėjo rodymo laikas milisekundėmis</string>
+  <string name="morphe_music_lyrics_translation_language_ai_hint">Dainų žodžių vertimų tikslinė kalba, įskaitant japonų ruby furigana ir vietinius žodynus Kuromoji, Sudachi, Unidict, Pinyin, Jieba, CLDR</string>
+  <string name="morphe_music_lyrics_romanize_language_ai_hint">Dainų žodžių romanizacijos ir tarimo žymių kalba, įskaitant japonų ruby, Kuromoji, Sudachi ir CLDR skaitymo stilių</string>
+  <string name="morphe_music_lyrics_timing_offset_ai_hint">Bendras sinchronizuotų dainų žodžių, mini grotuvo ir MediaSession kitos eilutės poslinkis, kiekvienam išvesties įrenginiui automatiškai taikomas laiko poslinkis keičiant garso maršrutą ir laikinas kiekvienai dainai nustatytas poslinkis perbraukiant dainų žodžiuose</string>
   <string name="morphe_music_lyrics_romanization_provider_local">Neprisijungus veikiantis žodynas</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">Rime žodynas</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">ICU transliteratorius</string>
@@ -1620,6 +1647,35 @@ Dainų tekstai ateina iš trečiųjų paslaugų, kurios nėra susijusios su Morp
   <string name="morphe_music_smart_downloads_only_opened">Tik atidaryta, po šiandienos pamirštama</string>
   <string name="morphe_music_smart_downloads_clear_opened">Išvalyti negrotas</string>
   <string name="morphe_music_smart_downloads_toast_opened_cleared">Išvalyta negrotų dainų: %s</string>
+  <string name="morphe_music_smart_downloads_sync_category_title">Debesinė atsarga &amp; sinchronizavimas</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_title">\"Google\" paskyros sinchronizavimas</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_summary">Automatiškai kurkite atsargas ir atkūrkite „Smart downloads“ dainas kartu su jų pavadinimais, patinkimais ir grojimo istorija savo „YouTube\" paskyros privačios 재생 paskyros aprašyme</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_title">Automatinė atsarga</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_daily">Kasdien</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_weekly">Kas savaitę</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_monthly">Kas mėnesį</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_manual">Tik rankiniu būdu</string>
+  <string name="morphe_music_smart_downloads_sync_now_title">Sukurti atsarginę kopiją dabar</string>
+  <string name="morphe_music_smart_downloads_sync_now_summary">Įrašyti Išmaniųjų atsisiuntimų dainas į savo paskyrą</string>
+  <string name="morphe_music_smart_downloads_sync_never">Paskutinė atsarginė kopija: niekada</string>
+  <string name="morphe_music_smart_downloads_sync_last_format">Paskutinė atsarginė kopija: %s</string>
+  <string name="morphe_music_smart_downloads_restore_now_title">Atkurti iš Google paskyros</string>
+  <string name="morphe_music_smart_downloads_restore_now_summary">Pridėti atsarginės kopijos dainas prie šiame įrenginyje esančių dainų</string>
+  <string name="morphe_music_smart_downloads_sync_backing_up">Kuriama Išmaniųjų atsisiuntimų atsarginė kopija…</string>
+  <string name="morphe_music_smart_downloads_sync_restoring">Tikrinama, ar paskyroje yra atsarginė kopija…</string>
+  <string name="morphe_music_smart_downloads_sync_session_not_ready">Pirmiausia prisijunkite ir atidarykite pradžios ekraną arba paleiskite dainą, tada bandykite dar kartą</string>
+  <string name="morphe_music_smart_downloads_sync_backup_success">%s Išmaniųjų atsisiuntimų dainos(-ų) atsarginė kopija įrašyta į jūsų paskyrą</string>
+  <string name="morphe_music_smart_downloads_sync_backup_failed">Atsarginės kopijos kurti nepavyko. Patikrinkite ryšį ir bandykite dar kartą</string>
+  <string name="morphe_music_smart_downloads_sync_restore_failed">Atkurti nepavyko. Patikrinkite ryšį ir bandykite dar kartą</string>
+  <string name="morphe_music_smart_downloads_sync_no_songs">Išmaniesiems atsisiuntimams nėra dainų, kurias būtų galima įrašyti į atsarginę kopiją</string>
+  <string name="morphe_music_smart_downloads_sync_no_backup_found">Šioje paskyroje atsarginė kopija nerasta</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_title">Atsarginė kopija nerasta</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_message">"Šios įrenginio atsarginės grojaraščių kopijos nerasta šioje paskyroje. Ji buvo pakeista arba ištrinta, arba prisijungta kita paskyra.
+
+Ar nuo dabar naudoti šią paskyrą atsarginėms kopijoms?"</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">Sveiki, vėl čia su jūsų mėgstamiausiais! Atkurta dainų: %1$s (%2$s įtrauktos į atsisiuntimo eilę).</string>
+  <string name="morphe_music_smart_downloads_sync_banner_title">Sveiki, vėl čia su jūsų mėgstamiausiais!</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">Taip pat pasiilgau! Jūsų mėgstamos Išmaniųjų atsisiuntimų dainos vėl čia.</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">pvz., paslėpti atnaujinimo mygtuką, rodyti dainų tekstus, praleisti reklamos segmentus</string>
   <string name="morphe_settings_assistant_offtopic_note">Randa tik nustatymus, leidžiančius pritaikyti ir modifikuoti „YouTube Music“ programėlę. Pabandykite įvesti, pavyzdžiui, „slėpti atnaujinimo mygtuką“ arba „rodyti dainų tekstus“</string>

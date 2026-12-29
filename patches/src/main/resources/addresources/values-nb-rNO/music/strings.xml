@@ -212,6 +212,8 @@ Eksportmappe: %s"</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Skjul \"Du vil kanskje også like\"-delen</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Skjul hyllen \"Dine nedlastinger\"</string>
   <string name="morphe_music_hide_audio_video_toggle_title">Skjul Lyd-/Video-bryter</string>
+  <string name="morphe_music_hide_player_arrows_title">Skjul spillerpiler</string>
+  <string name="morphe_music_hide_player_arrows_summary">Skjuler pilene til kollapsknappen, sangtittelen og live-tekstene. Det fungerer fortsatt å trykke på dem</string>
   <string name="morphe_music_hide_repeat_button_title">Skjul gjenta-knappen</string>
   <string name="morphe_music_hide_shuffle_button_title">Skjul bland-knappen</string>
   <string name="morphe_music_hide_comments_context_title">Skjul kontekstmelding</string>
@@ -758,17 +760,17 @@ Databasen er lisensiert under ODC Open Database License (ODbL). Oppføringer fra
   <string name="morphe_music_lyrics_source_all_disabled">Alle leverandører deaktivert - innebygde tekster og innebygde tekster</string>
   <string name="morphe_music_lyrics_source_reset_title">Tilbakestill leverandørrekkefølgen?</string>
   <string name="morphe_music_lyrics_source_reset_message">Tilbakestill leverandørene til standard prioritetsrekkefølge</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"Rime-ordlisten trenger også UniDict: merk av «Kinesiske og kantonesiske tegn (UniDict)» under Offline Dictionary-leverandøren, og la nedlastingen bli ferdig først. Uten den gir en liste som leser tegn ingen uttale.
+  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist trenger også UniDict: I leverandøren Offline Dictionary, kryss av for \"Chinese and Cantonese characters (UniDict)\" og la den fullføre nedlastingen først. Uten den gir en liste som leser tegn ingen lesing.
 
-Merk av listene Rime-ordlisten skal lese, og trykk deretter Lagre for å laste dem ned. En liste du har lagt til, fjernes når du fjerner merket fra den.
+Kryss av for listene Rime Wordlist skal lese, og trykk deretter på Lagre for å laste dem ned. En liste du har lagt til, fjernes når du fjerner haken for den.
 
-Hver liste er din egen ord-til-uttale-tabell, en .dict.yaml-fil med linjer slik som:
+Hver liste er din egen ord-til-lesing-tabell, en .dict.yaml med linjer som:
 字 ham
 典 din2
-Første kolonne er ordet, andre kolonne er uttalen; ekstra kolonner og linjer uten tabulator blir ignorert."</string>
+Tabulatorer skiller kolonnene: ordet, lesingen og eventuelt vekten for den lesingen. Linjer som starter med # ignoreres. Lister som overskriften importerer, lastes også ned."</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">Ingen Rime-ordliste er merket for språket ovenfor. Trykk på navnet for å merke én, eller velg et språk som har en liste</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">Legg til en Rime-ordliste</string>
-  <string name="morphe_music_lyrics_rime_dict_add_hint">En .dict.yaml-fil, eller en zip-fil som inneholder en, med linjer som 字 ham og 典 din2. Listen hentes når du merker av for den og trykker Lagre, og lisensen er det ditt ansvar å sjekke</string>
+  <string name="morphe_music_lyrics_rime_dict_add_hint">En .dict.yaml-fil, eller en zip-fil som inneholder en, med linjer som 字 ham og 典 din2. Tabulatorer skiller ordet, lesingen og eventuelt vekten for den lesingen. Lister som overskriften importerer, lastes også ned. Listen hentes når du krysser av for den og trykker på Lagre, og du må selv sjekke lisensen</string>
   <string name="morphe_music_lyrics_rime_dict_field_code">Språkkode</string>
   <string name="morphe_music_lyrics_rime_dict_field_code_hint">To eller tre bokstaver, som hak eller wuu</string>
   <string name="morphe_music_lyrics_rime_dict_field_label_hint">Vises under uttalen, som Hakka (Meixian)</string>
@@ -791,6 +793,7 @@ Første kolonne er ordet, andre kolonne er uttalen; ekstra kolonner og linjer ut
   <string name="morphe_music_lyrics_rime_dict_ready_toast">Ordlister klare (%s oppføringer)</string>
   <string name="morphe_music_lyrics_rime_dict_building">Leser ordliste: %s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">Nedlasting av ordliste feilet – trykk Lagre igjen for å prøve på nytt</string>
+  <string name="morphe_music_lyrics_rime_dict_partial">Ordlister klare (%1$s oppføringer), %2$s mislyktes – trykk på Lagre igjen for å prøve på nytt</string>
   <string name="morphe_music_lyrics_clear_cache_title">Tøm lagrede tekster</string>
   <string name="morphe_music_lyrics_clear_cache_done">Tømt %s MB</string>
   <string name="morphe_music_lyrics_cache_loading_summary">Beregner hurtigbufferstørrelse…</string>
@@ -923,7 +926,7 @@ Nødvendige informasjonskapsler: SID, HSID, SSID, SAPISID, __Secure-1PAPISID, __
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Vis fullskjermknapp</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Viser en knapp som utvider sangteksten til fullskjerm mens du ruller manuelt gjennom teksten</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Omslag i fullskjerm liggende</string>
-  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Viser albumomslaget ved siden av teksten i liggende modus; slå av for at teksten skal bruke hele bredden</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Viser albumomslaget ved siden av teksten i liggende modus; slå av for at teksten skal bruke hele bredden. Omslaget fungerer også som enkle avspillingskontroller: sveip til venstre eller høyre for å hoppe mellom spor, sveip opp eller ned for å veksle mellom tittel og artist, trykk for å spille av eller pause, og trykk lenge for å bla gjennom omslagsstiler</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Sangtekst i fullskjerm</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Avslutt fullskjerm</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Aktiver translitterasjon</string>
@@ -945,7 +948,6 @@ Nødvendige informasjonskapsler: SID, HSID, SSID, SAPISID, __Secure-1PAPISID, __
   <string name="morphe_music_lyrics_custom_font_title">Egendefinert font for sangtekster</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">Standard systemfont (trykk for å laste opp en .ttf- eller .otf-fontfil)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Aktiv font: %s</string>
-  <string name="morphe_music_lyrics_custom_font_dialog_message">Last opp en .ttf- eller .otf-skrifttypefil (som SF Pro Bold, Inter Bold eller Inter ExtraBold) fra enhetens lagring for å bruke den i tekstvisningen</string>
   <string name="morphe_music_lyrics_custom_font_choose">Last opp font</string>
   <string name="morphe_music_lyrics_custom_font_reset">Tilbakestill til standard</string>
   <string name="morphe_music_lyrics_custom_font_applied">Egendefinert font for sangtekster er brukt: %s</string>
@@ -1005,9 +1007,10 @@ Nødvendige informasjonskapsler: SID, HSID, SSID, SAPISID, __Secure-1PAPISID, __
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">Egennavn i ordsky</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">Navn som er utelatt fra den lokale ordskyen. Trykk for å redigere</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">Egennavn (separert med komma, mellomrom eller linjeskift)</string>
+  <string name="morphe_music_lyrics_tuning_params_title">Visuelle justeringsparametere</string>
+  <string name="morphe_music_lyrics_tuning_params_summary">Finjuster animasjonen, størrelsen og avstanden til teksten</string>
   <string name="morphe_music_lyrics_cover_style_params_title">Parametere for omslagsstil</string>
-  <string name="morphe_music_lyrics_cover_style_params_summary">Alle forhåndsinnstillinger for omslag i én JSON. Trykk for å redigere</string>
-  <string name="morphe_music_lyrics_cover_style_params_label">Parametere JSON</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">Finjuster utseendet til hver omslagsstil</string>
   <string name="morphe_music_lyrics_share_story_loading">Bygger historie...</string>
   <string name="morphe_music_lyrics_share_story_failed">Kunne ikke opprette historien</string>
   <string name="morphe_music_lyrics_share_source_line">Generert fra %s</string>
@@ -1048,7 +1051,6 @@ Nødvendige informasjonskapsler: SID, HSID, SSID, SAPISID, __Secure-1PAPISID, __
   <string name="morphe_music_lyrics_word_sync_title">Marker synkroniserte ord eller stavelser</string>
   <string name="morphe_music_lyrics_word_sync_summary">Prioriter ord-for-ord-tekster når de er tilgjengelige. Når teksten har tidsstempling for ord, vises hvert ord eller hver stavelse synkronisert med musikken</string>
   <string name="morphe_music_lyrics_word_animation_mode_title">Stil for ordutheving</string>
-  <string name="morphe_music_lyrics_word_anim_style_label">Stil for utheving</string>
   <string name="morphe_music_lyrics_word_anim_smooth">Myk overgang og glød</string>
   <string name="morphe_music_lyrics_word_anim_smooth_desc">Myk gradient-sveip med subtilt løft, skalering og glød på ord som holdes</string>
   <string name="morphe_music_lyrics_word_anim_sharp">Skarpt overgang</string>
@@ -1057,16 +1059,18 @@ Nødvendige informasjonskapsler: SID, HSID, SSID, SAPISID, __Secure-1PAPISID, __
   <string name="morphe_music_lyrics_word_anim_character_desc">Lyser opp hvert ord eller enhet samtidig som tidsstempelet starter</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Uthever kun det aktive ordet og demper tidligere ord igjen</string>
+  <string name="morphe_music_lyrics_animation_style_title">Animasjonsstil</string>
+  <string name="morphe_music_lyrics_animation_style_summary">Ordmarkering og rulleanimasjon</string>
+  <string name="morphe_music_lyrics_animation_word_sync_off_hint">Slå på ord-for-ord-tekst for å velge en markeringsstil</string>
   <string name="morphe_music_lyrics_scroll_animation_title">Rulleanimasjon</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">Enkel</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Spring</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Avslappet</string>
-  <string name="morphe_music_lyrics_scroll_animation_style_label">Animasjonsstil</string>
   <string name="morphe_music_lyrics_scroll_animation_simple_desc">Flytter alle linjene samtidig med en direkte rulling, og sparer batteri på tregere enheter</string>
   <string name="morphe_music_lyrics_scroll_animation_spring_desc">Flytter hver linje litt etter linjen over den, med en jevn fjærkurve</string>
   <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Ruller saktere med en mild bølge og beholder inaktive linjer i full størrelse</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Slør inaktive linjer</string>
-  <string name="morphe_music_lyrics_blur_inactive_summary">Slører forsiktig hver linje som ikke blir sunget for øyeblikket, mer jo lenger unna (Android 12 og nyere). Før Android 12 forblir inaktive linjer skarpe</string>
+  <string name="morphe_music_lyrics_blur_inactive_summary">Gjør svakt uskarp alle linjer som ikke synges akkurat nå, jo lenger unna, desto mer (Android 12 og nyere). Omfang og styrke kan endres under Visuelle justeringsparametere. Før Android 12 forblir inaktive linjer skarpe</string>
   <string name="morphe_music_lyrics_gap_dots_title">Vis prikker ved instrumentalt mellomspill</string>
   <string name="morphe_music_lyrics_gap_dots_summary">Viser tre prikker mellom linjene under et langt instrumentalt mellomspill, som fylles opp etter hvert som mellomspillet avsluttes</string>
   <string name="morphe_music_lyrics_focus_spotlight_title">Demp fjerne linjer mer</string>
@@ -1101,8 +1105,13 @@ Nødvendige informasjonskapsler: SID, HSID, SSID, SAPISID, __Secure-1PAPISID, __
   <string name="morphe_music_lyrics_panel_bg_photo_applied">Egendefinert bakgrunnsbilde for sangtekster er lagret</string>
   <string name="morphe_music_lyrics_appearance_separate_title">Separat panel og fullskjerm</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Bruk ulike bakgrunnsstiler for tekstpanelet og fullskjerm</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">Bruk ulik tekststørrelse og farge for sangtekstpanelet og fullskjerm</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Bruk en annen tekststil for tekstpanelet og tekst i fullskjermmodus</string>
+  <string name="morphe_music_lyrics_surface_panel">Panel</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Fullskjerm</string>
+  <string name="morphe_music_lyrics_surface_pair_summary">Panel: %1$s · Fullskjerm: %2$s</string>
+  <string name="morphe_music_lyrics_panel_bg_scope_both_short">Begge</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Dynamisk (animert)</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dynamisk (statisk)</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Tekstfarge</string>
   <string name="morphe_music_lyrics_text_color_auto">Albumfarge</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Rav</string>
@@ -1153,7 +1162,7 @@ Nødvendige informasjonskapsler: SID, HSID, SSID, SAPISID, __Secure-1PAPISID, __
   <string name="morphe_music_lyrics_mini_encapsulation_title">Format for sangtekstlinje</string>
   <string name="morphe_music_lyrics_mini_encapsulation_summary">Formatet på sangtekstlinjen i minispilleren og MediaSession. {lrc} er linjen og {n} er hvor mange ganger på rad den synges. Tekst mellom kolon vises bare når linjen gjentas. Bruk \\: for et kolon</string>
   <string name="morphe_music_lyrics_mini_encapsulation_invalid">Formatet må inneholde {lrc}</string>
-  <string name="morphe_music_lyrics_mini_track_format_menu_summary">Mal for artistlinje og animasjonstidspunkt</string>
+  <string name="morphe_music_lyrics_mini_track_format_menu_summary">Format for tittel- og artistlinje i minispilleren og MediaSession, samt tidsinnstillinger for animasjon</string>
   <string name="morphe_music_lyrics_mini_artist_min_label">Minimum skjermtid (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_max_label">Maksimum skjermtid (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Kun for flertallslinje-animasjoner. Behold hver ramme i minst minimumstiden. Ved maksimum, avanser artistlinjen selv om teksten forblir den samme</string>
@@ -1186,9 +1195,18 @@ Gjelder for begge grenser. Ved 1,75 teller fire tegn med full bredde som 7."</st
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Fjerner punktum, komma, kolon og semikolon på slutten av sangtekstlinjer. Spørsmålstegn, utropstegn, ellipse, sitattegn og parenteser beholdes</string>
   <string name="morphe_music_lyrics_han_form_title">Konvertering av kinesisk form</string>
   <string name="morphe_music_lyrics_han_form_summary">Når denne er på, følger den målspråket for oversettelse for å konvertere sangtekster mellom forenklet og tradisjonell skrift</string>
-  <string name="morphe_music_lyrics_text_size_title">Tekststørrelse og farge</string>
-  <string name="morphe_music_lyrics_text_size_summary">Størrelse og farge på sangteksten</string>
+  <string name="morphe_music_lyrics_text_size_title">Tekststil</string>
+  <string name="morphe_music_lyrics_text_size_summary">Skrift, størrelse og farge på teksten</string>
   <string name="morphe_music_lyrics_text_size_section_label">Tekststørrelse</string>
+  <string name="morphe_music_lyrics_timing_offset_title">Tidsforskyvning</string>
+  <string name="morphe_music_lyrics_timing_offset_summary">Global tidsforskyvning, for minispilleren og for utgangsenhet</string>
+  <string name="morphe_music_lyrics_timing_offset_hint">For å angi en forskyvning for kun den nåværende sangen, sveip horisontalt over knappene nederst i tekstpanelet</string>
+  <string name="morphe_music_lyrics_device_offset_title">Tidsforskyvning for utgangsenhet</string>
+  <string name="morphe_music_lyrics_device_offset_summary">Gjeldende utgang: %s</string>
+  <string name="morphe_music_lyrics_device_offset_hint">Lagres for hver lydutgang og brukes igjen når utgangen kobles til. Bruk en positiv verdi hvis teksten går foran sangen på denne utgangen</string>
+  <string name="morphe_music_lyrics_device_offset_none">Gjeldende utgang: Ukjent eller en nettverkshøyttaler</string>
+  <string name="morphe_music_lyrics_device_offset_speaker">Telefonens høyttaler</string>
+  <string name="morphe_music_lyrics_device_offset_wired">Kablede hodetelefoner</string>
   <string name="morphe_music_lyrics_offset_ms_title">Global tidsforskyvning</string>
   <string name="morphe_music_lyrics_offset_ms_summary">Synkroniserte tekster følger avspillingen. Hvis de sklider, juster tidsforskyvningen. Flytt synkroniserte tekster forover eller bakover. Bruk en positiv verdi hvis teksten ligger foran sangen</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"Sveip horisontalt for å angi et midlertidig avvik
@@ -1268,6 +1286,15 @@ Sangtekster kommer fra tredjepartstjenester som ikke er tilknyttet, sponset av e
   <string name="morphe_music_lyrics_translation_provider_title">Oversettelse</string>
   <string name="morphe_music_lyrics_romanization_provider_title">Romanisering eller translitterasjon</string>
   <string name="morphe_music_lyrics_romanization_provider_ai_hint">Velg hvilket språk som skal ha furigana eller uttaleveiledninger over tegnene</string>
+  <string name="morphe_music_lyrics_text_size_ai_hint">Tekststil for teksten: skriftstørrelse i sp, tekstfarge (standard hvit, albumfarge, Amber, Coral, Mint, Sky, Lavender, Varm hvit, Svart, egendefinert farge) og egen opplastet ttf- eller otf-skrift, for panelet og fullskjerm hver for seg eller begge sammen</string>
+  <string name="morphe_music_lyrics_panel_bg_mode_ai_hint">Bakgrunnsstil for tekst: standard, dynamisk uskarphet (animert eller statisk), albumomslag, ensfarget, eget bilde eller animert kunstverk; animer dynamisk bakgrunn; forhåndsvalgte bakgrunnsfarger og egendefinert farge; separat bakgrunn for panel og fullskjerm</string>
+  <string name="morphe_music_lyrics_animation_style_ai_hint">Ordmarkeringsstil (Smooth, Sharp, Character, Karaoke) og rulleanimasjon (Simple, Spring, Relaxed)</string>
+  <string name="morphe_music_lyrics_save_format_ai_hint">Hvilke filer som lagres når tekst lagres: kun opprinnelig kildefil, TTML, LRC eller alle formater</string>
+  <string name="morphe_music_lyrics_mini_char_limit_ai_hint">Grenser for tekst i minispilleren: maksimalt antall tegn per tekstlinje, lengde på artistnavn og vekt for linjebredde</string>
+  <string name="morphe_music_lyrics_mini_track_format_ai_hint">Malen for spor i minispilleren og minimums- og maksimumsvisningstid for artist i millisekunder</string>
+  <string name="morphe_music_lyrics_translation_language_ai_hint">Målspråk for oversettelser av tekst, inkludert japansk ruby-furigana og lokale ordbøker Kuromoji, Sudachi, Unidict, Pinyin, Jieba, CLDR</string>
+  <string name="morphe_music_lyrics_romanize_language_ai_hint">Språk for romanisering og uttaleveiledning av tekst, inkludert japansk ruby, Kuromoji, Sudachi og CLDR-lesestil</string>
+  <string name="morphe_music_lyrics_timing_offset_ai_hint">Global tidsforskyvning for synkronisert tekst, minispilleren og MediaSession sin forskyvning til neste linje, tidsforskyvning per utgangsenhet som brukes automatisk ved endring av lydrute, og den midlertidige forskyvningen per sang som settes ved å sveipe på teksten</string>
   <string name="morphe_music_lyrics_romanization_provider_local">Frakoblet ordbok</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">Rime-ordliste</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">ICU-transliterator</string>
@@ -1620,6 +1647,35 @@ Sangtekster kommer fra tredjepartstjenester som ikke er tilknyttet, sponset av e
   <string name="morphe_music_smart_downloads_only_opened">Bare åpnet, glemt etter i dag</string>
   <string name="morphe_music_smart_downloads_clear_opened">Fjern uspilte</string>
   <string name="morphe_music_smart_downloads_toast_opened_cleared">%s uspilte sanger fjernet</string>
+  <string name="morphe_music_smart_downloads_sync_category_title">Skybackup &amp; synkronisering</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_title">Synkronisering av Google-konto</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_summary">Ta automatisk sikkerhetskopi av og gjenopprett sangene fra Smarte nedlastinger, med navn, likerklikk og spillehistorikk, i beskrivelsen av en privat spilleliste på din YouTube-konto</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_title">Automatisk sikkerhetskopiering</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_daily">Daglig</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_weekly">Ukentlig</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_monthly">Månedlig</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_manual">Kun manuelt</string>
+  <string name="morphe_music_smart_downloads_sync_now_title">Sikkerhetskopier nå</string>
+  <string name="morphe_music_smart_downloads_sync_now_summary">Lagre sangene fra Smart-nedlastinger til kontoen din</string>
+  <string name="morphe_music_smart_downloads_sync_never">Siste sikkerhetskopi: Aldri</string>
+  <string name="morphe_music_smart_downloads_sync_last_format">Siste sikkerhetskopi: %s</string>
+  <string name="morphe_music_smart_downloads_restore_now_title">Gjenopprett fra Google-konto</string>
+  <string name="morphe_music_smart_downloads_restore_now_summary">Legg til sangene fra sikkerhetskopien til sangene på denne enheten</string>
+  <string name="morphe_music_smart_downloads_sync_backing_up">Sikkerhetskopierer Smart-nedlastinger…</string>
+  <string name="morphe_music_smart_downloads_sync_restoring">Ser etter en sikkerhetskopi på kontoen din…</string>
+  <string name="morphe_music_smart_downloads_sync_session_not_ready">Logg inn og åpne Hjem eller spill av en sang først, og prøv deretter igjen</string>
+  <string name="morphe_music_smart_downloads_sync_backup_success">%s sanger fra Smart-nedlastinger er sikkerhetskopiert til kontoen din</string>
+  <string name="morphe_music_smart_downloads_sync_backup_failed">Sikkerhetskopieringen mislyktes. Sjekk tilkoblingen og prøv igjen</string>
+  <string name="morphe_music_smart_downloads_sync_restore_failed">Gjenopprettingen mislyktes. Sjekk tilkoblingen og prøv igjen</string>
+  <string name="morphe_music_smart_downloads_sync_no_songs">Smart-nedlastinger har ingen sanger å sikkerhetskopiere</string>
+  <string name="morphe_music_smart_downloads_sync_no_backup_found">Ingen sikkerhetskopi ble funnet på denne kontoen</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_title">Sikkerhetskopi ikke funnet</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_message">"Den interne spillelisten for denne enheten ble ikke funnet på denne kontoen. Den er endret eller slettet, eller så er en annen konto logget inn.
+
+Vil du bruke denne kontoen for sikkerhetskopiering fra nå av?"</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">Hei, jeg er tilbake med favorittene dine! Gjenopprettet %1$s sanger (%2$s satt i kø for nedlasting).</string>
+  <string name="morphe_music_smart_downloads_sync_banner_title">Hei, jeg er tilbake med favorittene dine!</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">Savnet deg også! Dine favoritt-Smart-nedlastinger er tilbake her.</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">f.eks. skjul oppgraderingsknappen, vis sangtekster, hopp over sponsede segmenter</string>
   <string name="morphe_settings_assistant_offtopic_note">Jeg finner bare innstillinger for å tilpasse og modifisere YouTube Music-appen. Prøv noe som \"skjul oppgraderingsknappen\" eller \"vis sangtekster\"</string>

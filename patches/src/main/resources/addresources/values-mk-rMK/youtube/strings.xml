@@ -66,6 +66,9 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 и VP9</string>
   <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 и AV1</string>
   <string name="morphe_cast_ad_free_failed">Неуспешно пренесување на %s</string>
+  <string name="morphe_cast_ad_free_min_quality_title">Минимален квалитет на пренесувањето</string>
+  <string name="morphe_cast_ad_free_min_quality_summary">Користи го овој квалитет или повисок кога е достапен. Повисоките поставки може да предизвикаат баферирање</string>
+  <string name="morphe_cast_ad_free_min_quality_entry_none">Без минимум</string>
   <string name="morphe_cast_ad_free_no_streams">Ова видео не може да се пренесе без реклами. Стримовите во живо не се поддржани</string>
   <string name="morphe_cast_ad_free_notification_channel">Пренесувај без реклами</string>
   <string name="morphe_cast_ad_free_pause">Пауза</string>
@@ -73,6 +76,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_preparing">Подготовка на видеото за %s</string>
   <string name="morphe_cast_ad_free_quality_title">Квалитет на видеото</string>
   <string name="morphe_cast_ad_free_quality_summary">Највисок квалитет испратен до Cast уредот. Пушта понизок квалитет кога мрежата е бавна</string>
+  <string name="morphe_cast_ad_free_read_ahead_title">Предбаферирање при пренесување</string>
+  <string name="morphe_cast_ad_free_read_ahead_summary">Вчитува до 20 секунди однапред, за да се намалат падовит на квалитетот при конекции со голечка латенција. Премотањето може да троши дополнителни податоци</string>
   <string name="morphe_cast_ad_free_stop">Прекини го пренесувањето</string>
   <string name="morphe_disable_tv_autoconnect_title">Оневозможи автоматско поврзување со ТВ</string>
   <string name="morphe_disable_tv_autoconnect_summary">Апликацијата не се поврзува сама со ТВ што репродуцира видео со истиот профил и не го отвора далечинското за ТВ</string>
@@ -241,6 +246,8 @@ Second \"item\" text"</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_title">Притисни за прелистување е вклучено</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">Исклучи го притисни за прелистување</string>
   <string name="morphe_hold_gesture_screen_unlock">Допрете за отклучување</string>
+  <string name="morphe_hold_gesture_slide_to_seek_summary">Не се користи додека е вклучено лизгање за пребарување</string>
+  <string name="morphe_hold_gesture_slide_to_seek_toast">Гестот држење не се користи додека е вклучено лизгање за пребарување</string>
   <string name="morphe_hold_gesture_speed_max_title">Најбрза брзина</string>
   <string name="morphe_hold_gesture_speed_max_summary">Најбрзата брзина што може да ја достигне влечењето (до 8)</string>
   <string name="morphe_hold_gesture_speed_min_title">Најбавна брзина</string>
@@ -848,7 +855,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_player_control_buttons_title">За backgrounds на стаклени контроли на плеерот</string>
   <string name="morphe_glass_player_control_buttons_summary">Ја црта позадината на контролите на плеерот како матирано стакло. Изберете подолу каде да се користи. Потребен е Android 12 или понова верзија</string>
   <string name="morphe_glass_player_controls_player_buttons_title">Копчиња на плеерот</string>
-  <string name="morphe_glass_player_controls_player_buttons_summary">Ги црта копчињата на плеерот и времето на видеото како стакло</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Ги црта копчињата на плеерот, времето на видеото и текстовите на сликите во пребарувачот како стакло</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_title">Копчиња на мини-плеерот</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Ги црта копчињата на минималистичкиот мини-плеер како стакло и овозможува течно стакло за копчињата на сите мини-плеери</string>
   <string name="morphe_glass_player_controls_quick_actions_title">Брзи акции во цел екран</string>
@@ -883,6 +890,16 @@ Second \"item\" text"</string>
   <string name="morphe_auto_captions_style_entry_4">Покажи кога е исклучен звукот</string>
   <string name="morphe_caption_known_audio_languages_title">Познати јазици</string>
   <string name="morphe_caption_known_audio_languages_summary">Криење на автоматските титлови за јазиците што ги разбирате</string>
+  <string name="morphe_caption_channel_memory_title">Запомни гитовите титлови по канали</string>
+  <string name="morphe_caption_channel_memory_summary">Ги запомнува вашите рачни избори за вклучување или исклучување на титловите за секој канал во редовните видеа. Каналите без зачуван избор ги користат нивните автоматски поставки.</string>
+  <string name="morphe_caption_channel_memory_reset_title">Ресетирај ги изборите за титлови на каналите</string>
+  <string name="morphe_caption_channel_memory_reset_summary">Заборави ги зачуваните избори за титлови за тековниот канал или за сите канали</string>
+  <string name="morphe_caption_channel_memory_reset_message">Заборави го зачуваниот избор за титлови за тековниот канал за повторно да ги следи автоматските поставки, или заборави ги изборите за сите канали?</string>
+  <string name="morphe_caption_channel_memory_current_channel">Тековен канал</string>
+  <string name="morphe_caption_channel_memory_all_channels">Сите канали</string>
+  <string name="morphe_caption_channel_memory_reset_current_done">Изборот за титлови на тековниот канал е избришан</string>
+  <string name="morphe_caption_channel_memory_reset_empty">Нема зачувани избори за титлови на каналите</string>
+  <string name="morphe_caption_channel_memory_reset_done">Изборите за титлови на каналите се избришани</string>
   <string name="morphe_caption_regular_videos">Регулярни видеа</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">Исто како кај обичните видеа</string>
   <string name="morphe_caption_link_shorts">Користете ја истата поставка за Shorts</string>
@@ -930,9 +947,9 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_error">Не успеа да се вчитаат заедничките титови. Тековните титови ќе се задржат</string>
   <string name="morphe_community_captions_ready">Титлови од заедницата поставени за ова видео</string>
   <string name="morphe_captions_about_automatic_visibility_title">Автоматска видливост</string>
-  <string name="morphe_captions_about_automatic_visibility_summary">"Стандардната поставка го следи YouTube. За да изберете различен режим за Shorts, отворете Автоматски титлови и исклучете ја опцијата \"Користете ја истата поставка за Shorts\". Изберете режим на секој јазик, па допрете Зачувај.
+  <string name="morphe_captions_about_automatic_visibility_summary">"Стандардното следи YouTube. За да изберете различен режим за Shorts, отворете Автоматски титлови и исклучете \"Користи ја истата поставка за Shorts\". Изберете режим на секој јазик, па допрете Зачувај.
 
-Копчето CC ја менува видливоста за моменталното видео. Следното видео ја користи својата автоматска поставка."</string>
+Копчето CC ја менува видливоста за тековното видео. Кога опцијата Запомни титлови по канал е вклучена, изборите за обични видеа се зачувуваат за тој канал и ги заменуваат неговите автоматски поставки. Каналите без зачуван избор ги користат своите автоматски поставки. Промената на режимот за обични видеа или користењето на Ресетирај избори за титлови на канали ги брише зачуваните избори за каналите."</string>
   <string name="morphe_captions_about_languages_title">Преференции за јазик</string>
   <string name="morphe_captions_about_languages_summary">"Подредете ги претпочитаните јазици според приоритетот. Се користи првиот достапен избор. Јазикот на апликацијата го следи вашиот моментален јазик на апликацијата; оригиналниот јазик на видеото го следи видеото наместо фиксиран јазик.
 
@@ -940,11 +957,13 @@ Second \"item\" text"</string>
 
 Користете го менито за автоматски превод за да ги подредите омилените и да одберете дали да се појават неодамнешните или дополнителните јазици. Зачувајте ги промените на јазикот пред да излезете."</string>
   <string name="morphe_captions_about_bilingual_title">Двојазични титлови</string>
-  <string name="morphe_captions_about_bilingual_summary">"Изберете секундарен јазик. Ако двојазичните титлови се веќе вклучени во менито на плеерот, ова може да активира превод по рестартирање.
+  <string name="morphe_captions_about_bilingual_summary">"Изберете секундарен јазик. Ако „Двојазични титлови“ веќе е вклучено во менито на плеерот, ова може да активира превод по рестартирање.
 
-Прикачините стримови ги задржуваат нивните времиња и стилови. Ако стримот е недостапен или се вчитува бавно, било кој јазик може да биде преведен од Google или Microsoft. Ова го испраќа текстот на титловите до сервисот.
+Прикачините траки ги задржуваат своите времиња и стилови. Ако некоја трака не е достапна или се вчитува бавно, било кој јазик може да биде преведен од Google или Microsoft. Ова го испраќа текстот на титловите до услугата.
 
-Пораките за статус ве известуваат кога вториот јазик се подготвува или е недостапен"</string>
+Со вклучено „Запомни двојазични титлови по канал“, прекинувачот за „Двојазични титлови“ во менито на плеерот се зачувува само за тој канал без да се менува стандардното поставување за другите канали. Каналите без зачуван избор го користат стандардното поставување.
+
+Пораките за статус ве известуваат кога вториот јазик се подготвува или не е достапен"</string>
   <string name="morphe_captions_about_stable_title">Стабилни блокови на титлови</string>
   <string name="morphe_captions_about_stable_summary">"Овозможете ги стабилните блокови на титлови за да ги читате поддржаните автоматски титлови во целосни блокови наместо во фрагменти што често се менуваат. Блоковите го следат оригиналното време на титловите, вклучувајќи го и времето по премотувањето.
 
@@ -1137,6 +1156,14 @@ Second \"item\" text"</string>
   <string name="morphe_dual_captions_enabled_title">Двојазични титлови</string>
   <string name="morphe_secondary_caption_language_title">Секундарен јазик</string>
   <string name="morphe_secondary_caption_language_summary">Изборот на јазик може да го активира преводот ако е вклучена опцијата Двојазични титлови. Прикачените патеки ги задржуваат своите времиња и стилови. За превод од провајдер, текстот на титловите се испраќа до Google или Microsoft</string>
+  <string name="morphe_bilingual_caption_channel_memory_title">Запомни двојазични титлови по канал</string>
+  <string name="morphe_bilingual_caption_channel_memory_summary">Го запомнува прекинувачот за „Двојазични титлови“ за секој канал во редовните видеа. Каналите без зачуван избор и Shorts ги користат стандардните поставувања.</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_title">Ресетирај двојазични избори за канали</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_summary">Заборавете ги зачуваните избори за двојазични титлови за тековниот канал или за сите канали</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_message">Заборавете го зачуваниот избор на двојазични титлови за моменталниот канал за повторно да се следи стандардниот прекинувач, или заборавете ги изборите за сите канали?</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_current_done">Двојазичниот избор за моменталниот канал е избришан</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_empty">Нема зачувани двојазични избори за канали</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_done">Двојазичните избори за канали се избришани</string>
   <string name="morphe_stable_caption_blocks_title">Стабилни блокови на титлови</string>
   <string name="morphe_stable_caption_blocks_ai_hint">Групирајте ги автоматски генерираните титлови во блокови за да се намалат промените збор по збор</string>
   <string name="morphe_stable_caption_blocks_summary">Прикажи ги автоматските титлови во блокови кога времето и просторот дозволуваат</string>
@@ -1295,6 +1322,9 @@ Second \"item\" text"</string>
   <!-- layout.feedviews.glassThumbnailBadgesPatch -->
   <string name="morphe_feed_glass_badges_title">Значки на слики со стакло</string>
   <string name="morphe_feed_glass_badges_summary">Значките на сликите на видеата во фидот, како што се времетраењето, бројот на прегледи, бројот на лајкови и копчето „Гледај подоцна“, се прикажани како матирано стакло. Потребен е Android 12 или понова верзија</string>
+  <!-- layout.feedviews.shortsDurationPatch -->
+  <string name="morphe_feed_shorts_duration_title">Прикажи времетраење на сликите-минијатури на Shorts</string>
+  <string name="morphe_feed_shorts_duration_summary">Времетраењето на Shorts се прикажува на нивните слики-минијатури во фидовите. Ако YouTube не го вклучи во фидот, тоа се презема за секој Short прикажан на екранот</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Ништо нема во редот за чекање</string>
   <string name="morphe_local_queue_empty_hint">Користете „Пушти следно во редот“ на кое било видео</string>
@@ -1880,20 +1910,21 @@ Second \"item\" text"</string>
   <string name="morphe_hide_timestamp_title">Скриј временска ознака на видео</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">Течно стакло</string>
-  <string name="morphe_liquid_glass_settings_summary">Ја црта стаклената навигациона лента, мини плеерот, менијата, значките на минијатурите, snackbar и копчињата на плеерот и мини плеерот како течно стакло</string>
+  <string name="morphe_liquid_glass_settings_summary">Ја исцртува стаклената навигациона лента, мини плеерот, менијата, значките на сликичките, snackbar, горната лента и копчињата на плеерот и мини плеерот како течно стакло</string>
   <string name="morphe_liquid_glass_badges_summary">Применува течно стакло на стаклените ознаки на сликите</string>
   <string name="morphe_liquid_glass_badges_title">Ознаки на сликите</string>
   <string name="morphe_liquid_glass_menus_summary">Применува течно стакло на стаклените листови, менијата и прозорците</string>
   <string name="morphe_liquid_glass_menus_title">Менија и искокачки прозорци</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Применува течно стакло на минималистичкиот стаклен миниплеер</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Применува течно стакло на стаклената лента за навигација</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Применува течно стакло на копчињата на плејерот и времето на видеото</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Применува течно стакло на копчињата на плеерот, времето на видеото и текстовите на сликите во пребарувачот</string>
   <string name="morphe_liquid_glass_miniplayer_buttons_summary">Применува течно стакло на копчињата на мини-плејерот</string>
   <string name="morphe_liquid_glass_quick_actions_summary">Применува течно стакло на брзите акции во целосен екран</string>
   <string name="morphe_liquid_glass_skip_buttons_summary">Применува течно стакло на копчињата за прескокнување на SponsorBlock</string>
   <string name="morphe_liquid_glass_swipe_overlay_summary">Применува течно стакло на преклопот за контроли со повлекување</string>
   <string name="morphe_liquid_glass_heatmap_summary">Применува течно стакло на топлинската мапа што се прикажува при пребарување</string>
   <string name="morphe_liquid_glass_snackbar_summary">Применува течно стакло на стаклениот snackbar</string>
+  <string name="morphe_liquid_glass_top_bar_summary">Применува течно стакло на стаклената горна лента на почетниот фид. Завршува со свиткан раб наместо со постепено исчезнување</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Прикажува копче за пребарување во сопствен стаклен круг</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Одвоено копче за пребарување</string>
   <string name="morphe_liquid_glass_studio_enabled_summary">Го вклучува или исклучува ефектот на течно стакло насекаде</string>
@@ -2071,8 +2102,12 @@ Second \"item\" text"</string>
   <string name="morphe_fullscreen_video_alignment_entry_top">Горе</string>
   <string name="morphe_fullscreen_video_alignment_entry_center">Центар</string>
   <string name="morphe_fullscreen_video_alignment_entry_bottom">Долу</string>
+  <string name="morphe_fullscreen_video_alignment_entry_automatic">Автоматски (избегнувај ја камерата)</string>
+  <string name="morphe_fullscreen_video_alignment_offset_title">Опционално поместување 16:9</string>
+  <string name="morphe_fullscreen_video_alignment_offset_summary">Оставете на 0 освен ако камерата сè уште го покрива видеото. Го поместува 16:9 видеата за толку пиксели во пејзажен режим, а видеата со други односи на страни за да се совпаднат. Користете негативен број за да ги поместите во спротивен правец. Нема ефект на екрани каде што Android ја пријавува исечката за камерата</string>
+  <string name="morphe_fullscreen_video_alignment_offset_hint">Ако камерата го покрива видеото, променете го \"Опционално поместување 16:9\" во Видео $\rightarrow$ Слика</string>
   <string name="morphe_fullscreen_video_alignment_button_title">Прикажи копче за порамнување на видеото</string>
-  <string name="morphe_fullscreen_video_alignment_button_summary">Допрете за да менувате помеѓу Горе, Центар и Долу во цел екран</string>
+  <string name="morphe_fullscreen_video_alignment_button_summary">Допрете за да се менуваат опциите Горе, Центар, Доле и Автоматски во цел екран</string>
   <string name="morphe_fullscreen_video_scale_title">Скалирање на видео во цел екран</string>
   <string name="morphe_fullscreen_video_scale_ai_hint">Зумирајте или исечете ги црните ленти за да го пополните целиот екран</string>
   <string name="morphe_fullscreen_video_scale_entry_default">Стандардно</string>
@@ -2241,6 +2276,12 @@ Second \"item\" text"</string>
   <string name="morphe_hide_status_bar_mode_entry_always">Секогаш</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">Задржи го плеерот под исечкото на екранот</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">Го поместува видео плеерот во портрет под исечкото на екранот кога лентата за статус е skjapена, оставајќи празна лента на врвот. Исклучете го ова за да дозволите видеото да го пополни екранот зад исечкото</string>
+  <!-- layout.topbar.glassTopBarPatch -->
+  <string name="morphe_top_bar_glass_title">Стаклена горна лента</string>
+  <string name="morphe_top_bar_glass_summary">На почетната страница, видеата се движат зад горната лента и лентата за статус и се заматуваат низ нив како стакло. Потребен е Android 12 или понова верзија</string>
+  <string name="morphe_top_bar_glass_opacity_summary">Прилагодете го нивото на проѕирност на стаклената горна лента (0 е проѕирно, 100 е непроѕирно)</string>
+  <string name="morphe_top_bar_glass_fade_title">Постепено избледување на стаклената горна лента</string>
+  <string name="morphe_top_bar_glass_fade_summary">Стаклото се поставува малку под горната лента и таму постепено исчезнува, наместо да заврши со работ</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Вклучи анимиран екран за вчитување</string>
   <string name="morphe_gradient_loading_screen_summary">Прикажува градиентна позадина на екранот за вчитување наместо еднобојна</string>

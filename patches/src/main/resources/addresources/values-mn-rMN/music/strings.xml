@@ -212,6 +212,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">\'Танд бас таалагдаж магадгүй\' хэсгийг нуух</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">\'Таны татаж авсан файлууд\' хэсгийг нуух</string>
   <string name="morphe_music_hide_audio_video_toggle_title">Аудио / Видео шилжүүлэгчийг нуух</string>
+  <string name="morphe_music_hide_player_arrows_title">Тоглуулагчийн сумнуудыг нуух</string>
+  <string name="morphe_music_hide_player_arrows_summary">Хумигддаг товчлуур, дууны нэр болон шууд үгсийн сумнуудыг нууна. Тэдгээрт дарах үйлдэл хэвээрээ ажиллах болно</string>
   <string name="morphe_music_hide_repeat_button_title">Давтах товчийг нуух</string>
   <string name="morphe_music_hide_shuffle_button_title">Холих товчийг нуух</string>
   <string name="morphe_music_hide_comments_context_title">Контекст зурвасыг нуух</string>
@@ -758,17 +760,17 @@ Discord бүртгэлээрээ нэвтрэх шаардлагатай"</strin
   <string name="morphe_music_lyrics_source_all_disabled">Бүх үйлчилгээ үзүүлэгчид идэвхгүй болсон - суурилуулсан болон суулгагдсан дууны үгс</string>
   <string name="morphe_music_lyrics_source_reset_title">Нийлүүлэгчийн дарааллыг шинэчлэх үү?</string>
   <string name="morphe_music_lyrics_source_reset_message">Нийлүүлэгчдийг анхны тэргүүлэх дарааллаар нь сэргээх</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"Rime-ийн үгсийн жагсаалтад UniDict шаардлагатай: Офлайн толь бичгийн провайдер хэсэгт \"Хятад болон Кантон хэлний тэмдэгтүүд (UniDict)\"-ийг чагталж, татаж дуустал хүлээгээрэй. Үүнгүйгээр тэмдэгт уншдаг жагсаалт нь уншлага гаргахгүй.
+  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist-д мөн UniDict хэрэгтэй: Offline Dictionary үйлчилгээ үзүүлэгчид \"Chinese and Cantonese characters (UniDict)\"-ийг сонгоод, эхлээд татаж дуусгана уу. Үүнгүйгээр үсэгт суурилсан жагсаалт ямар ч уншлага өгөхгүй.
 
-Rime-ийн үгсийн жагсаалтад уншуулах жагсаалтуудыг чагталж, татаж авахын тулд Хадгалах товчийг дарна уу. Таны нэмсэн жагсаалтыг чагтлалтаас хассан тохиолдолд устгана.
+Rime Wordlist-ийн уншах жагсаалтуудыг сонгоод, татахын тулд Save дээр дарна уу. Нэмсэн жагсаалтыг сонголтоос хасвал устгагдана.
 
-Жагсаалт бүр нь таны өөрийн үг-уншлага хүснэгт бөгөөд дараах мөрүүд бүхий .dict.yaml файл байна:
+Жагсаалт бүр таны үг-уншлагын хүснэгт, мөр бүр ийм хэлбэртэй .dict.yaml файл байна:
 字 ham
 典 din2
-Эхний багана нь үг, хоёр дахь нь уншлага юм; нэмэлт багана болон табгүй мөрүүдийг үл тоомсорлоно."</string>
+Табууд багануудыг тусгаарлана: үг, түүний уншлага, сонголтоор тэр уншлагын жин. # эхэлсэн мөрүүдийг үл тооно. Толгойд импортолсон жагсаалтуудыг мөн татна."</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">Дээрх хэлний хувьд Rime үгийн сан сонгогдоогүй байна. Сонгохын тулд энэ нэр дээр дарна уу, эсвэл жагсаалттай хэлийг сонгоно уу</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">Rime-ийн үгийн сан нэмэх</string>
-  <string name="morphe_music_lyrics_rime_dict_add_hint">字 ham болон 典 din2 гэх мэт мөр бүхий .dict.yaml файл, эсвэл тийм файлыг агуулсан zip файл. Жагсаалтыг чагталж, \"Хадгалах\" дээр дарахад татаж авна бөгөөд лицензийг нь та өөрөө шалгана уу</string>
+  <string name="morphe_music_lyrics_rime_dict_add_hint">字 ham, 典 din2 гэх мэт мөртэй .dict.yaml файл, эсвэл түүнийг агуулсан zip файл. Табууд үг, түүний уншлага, сонголтоор тэр уншлагын жинг тусгаарлана. Толгойд импортолсон жагсаалтуудыг мөн татна. Жагсаалтыг сонгоод Save дарахад татагдана. Лицензийг шалгах нь таны үүрэг</string>
   <string name="morphe_music_lyrics_rime_dict_field_code">Хэлний код</string>
   <string name="morphe_music_lyrics_rime_dict_field_code_hint">Hak эсвэл wuu гэх мэт хоёр эсвэл гурван үсэг</string>
   <string name="morphe_music_lyrics_rime_dict_field_label_hint">Уншилтын доор харагдана, жишээ нь Hakka (Meixian)</string>
@@ -791,6 +793,7 @@ Rime-ийн үгсийн жагсаалтад уншуулах жагсаалт�
   <string name="morphe_music_lyrics_rime_dict_ready_toast">Үгийн жагсаалтууд бэлэн боллоо (%s бичлэг)</string>
   <string name="morphe_music_lyrics_rime_dict_building">Үгийн жагсаалт уншиж байна: %s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">Үгийн жагсаалт татаж авахад алдаа гарлаа - дахин оролдохын тулд Хадгалах товчийг дарана уу</string>
+  <string name="morphe_music_lyrics_rime_dict_partial">Үгсийн жагсаалт бэлэн (%1$s оруулга), %2$s амжилтгүй - дахин оролдохын тулд Save дээр дахин дарна уу</string>
   <string name="morphe_music_lyrics_clear_cache_title">Хадгалагдсан дууны үгсийг устгах</string>
   <string name="morphe_music_lyrics_clear_cache_done">%s МБ цэвэрлэгдлээ</string>
   <string name="morphe_music_lyrics_cache_loading_summary">Кэшийн хэмжээг тооцоолж байна…</string>
@@ -923,7 +926,7 @@ Spotify-ийн бүртгэлийг ингэж ашиглах нь Spotify-ий�
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Бүрэн дэлгэцийн товчийг харуулах</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Дууны үгийг гараар гүйлгэх үед дууны үгийг бүрэн дэлгэцээр харуулах товчлуур гарч ирнэ</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Хэвтээ дэлгэц бүрэн дүүрэн харуулах зургийн нүүр</string>
-  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Хэвтээ дэлгэц дээр дууны үгний хажууд цомгийн зургийг харуулна; дууны үгэнд дэлгэцийн бүх өргөнийг ашиглахын тулд үүнийг унтраана уу</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Хэвтээ горимд дууны үгийн хажууд цомгийн зургийг харуулна; бүтэн өргөнийг ашиглуулахын тулд унтраана уу. Зураг нь энгийн тоглуулах удирдлага болдог: зүүн эсвэл баруун тийш шударвал дууг солино, дээш эсвэл доош шударвал гарчиг ба уран бүтээлчийг сольж харуулна, дарвал тоглуулах эсвэл түр зогсооно, удаан дарвал зургийн хэв маягийг эргүүлнэ</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Дууны үгийг бүрэн дэлгэцээр харах</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Бүрэн дэлгэцээс гарах</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Галигчлалыг идэвхжүүлэх</string>
@@ -945,7 +948,6 @@ Spotify-ийн бүртгэлийг ингэж ашиглах нь Spotify-ий�
   <string name="morphe_music_lyrics_custom_font_title">Дууны үгний тусгай фонт</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">Системийн үндсэн фонт (.ttf эсвэл .otf фонт файл байршуулахын тулд товшоорой)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Идэвхтэй фонт: %s</string>
-  <string name="morphe_music_lyrics_custom_font_dialog_message">Дууны үгний харагдац дээр ашиглахын тулд төхөөрөмжийнхээ сангаас .ttf эсвэл .otf фонт файл (жишээ нь SF Pro Bold, Inter Bold, эсвэл Inter ExtraBold) хуулж оруулна уу</string>
   <string name="morphe_music_lyrics_custom_font_choose">Фонт байршуулах</string>
   <string name="morphe_music_lyrics_custom_font_reset">Үндсэн тохиргоо руу буцаах</string>
   <string name="morphe_music_lyrics_custom_font_applied">Дууны үгний тусгай фонт хэрэглэгдлээ: %s</string>
@@ -1005,9 +1007,10 @@ Spotify-ийн бүртгэлийг ингэж ашиглах нь Spotify-ий�
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">Үгэн үүлний га셔서 нэр</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">Дотоод үгэн үүлнээс хассан нэрс. Засварлахын тулд дарна уу</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">Га셔서 нэрс (таслал, зай эсвэл шинэ мөрөөр тусгаарласан)</string>
+  <string name="morphe_music_lyrics_tuning_params_title">Дүрслэлийн тохируулгын параметрүүд</string>
+  <string name="morphe_music_lyrics_tuning_params_summary">Дууны үгийн анимаци, хэмжээ, зайг нарийн тохируулах</string>
   <string name="morphe_music_lyrics_cover_style_params_title">Нүүр хуудасны загварын параметрүүд</string>
-  <string name="morphe_music_lyrics_cover_style_params_summary">Нүүх зургийн урьдчилан тохируулсан бүх параметрууд нэг JSON файлд байна. Засахын тулд тов시лоорой</string>
-  <string name="morphe_music_lyrics_cover_style_params_label">Параметрт JSON</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">Зургийн хэв маяг бүрийн харагдах байдлыг нарийн тохируулах</string>
   <string name="morphe_music_lyrics_share_story_loading">Story бүтээж байна…</string>
   <string name="morphe_music_lyrics_share_story_failed">Story-г бүтээж чадсангүй</string>
   <string name="morphe_music_lyrics_share_source_line">%s-оос үүсгэв</string>
@@ -1048,7 +1051,6 @@ Spotify-ийн бүртгэлийг ингэж ашиглах нь Spotify-ий�
   <string name="morphe_music_lyrics_word_sync_title">Цаг хугацааны синхрончлолтой үг эсвэл үеийг тодруулах</string>
   <string name="morphe_music_lyrics_word_sync_summary">Боломжтой үед үг бүрээрх дууны үгийг давуу эрхээр харуулна. Дууны үг нь үг бүрийн хугацааг агуулсан тохиолдолд хөгжимтэй зэрэгцэн үг эсвэл үе бүрийг тодруулна</string>
   <string name="morphe_music_lyrics_word_animation_mode_title">Үг тодруулгах хэв маяг</string>
-  <string name="morphe_music_lyrics_word_anim_style_label">Онцлох загвар</string>
   <string name="morphe_music_lyrics_word_anim_smooth">Зөөлөн шилжилт ба гэрэлтүүлэг</string>
   <string name="morphe_music_lyrics_word_anim_smooth_desc">Тэвэглэсэн үгс дээр зөөлөн градиент шилжилт, бага зэргийн өргөлт, томролт болон гэрэлтэл нэмэгдэнэ</string>
   <string name="morphe_music_lyrics_word_anim_sharp">Хурдан шилжилт</string>
@@ -1057,16 +1059,18 @@ Spotify-ийн бүртгэлийг ингэж ашиглах нь Spotify-ий�
   <string name="morphe_music_lyrics_word_anim_character_desc">Цаг хугацаа нь эхлэх үед үг эсвэл нэгжийг шууд гэрэлтүүлнэ</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">Караоке</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Зөвхөн идэвхтэй үгийг онцолж, өмнөх үгсийг дахин бүдгэрүүлнэ</string>
+  <string name="morphe_music_lyrics_animation_style_title">Анимацийн хэв маяг</string>
+  <string name="morphe_music_lyrics_animation_style_summary">Үг тодруулах ба гүйлгэх анимаци</string>
+  <string name="morphe_music_lyrics_animation_word_sync_off_hint">Үг бүрээр дууны үгийг асаавал тодруулах хэв маягийг сонгож болно</string>
   <string name="morphe_music_lyrics_scroll_animation_title">Гүйлгэх анимаци</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">Энгийн</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Spring</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Relaxed</string>
-  <string name="morphe_music_lyrics_scroll_animation_style_label">Хөдөлгөөний хэв маяг</string>
   <string name="morphe_music_lyrics_scroll_animation_simple_desc">Бүх мөрийг нэг дор шууд гүйлгэнэ, удаан төхөөрөмж дээр батарей хэмнэнэ</string>
   <string name="morphe_music_lyrics_scroll_animation_spring_desc">Мөр бүрийг дээрх мөрнөөс бага зэрэг хойш, жигд пружин муруйтай хөдөлгөнө</string>
   <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Зөөлөн долгионтой, илүү удаан гүйлгэж, идэвхгүй мөрүүдийг бүтэн хэмжээнд байлгана</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Идэвхгүй мөрүүдийг бүдгэрүүлэх</string>
-  <string name="morphe_music_lyrics_blur_inactive_summary">Одоогоор дуулж байгаагүй мөр бүрийг зөөлөн бүдгэрүүлнэ, холдох тусам илүү бүдгэрнэ (Android 12 ба түүнээс хойш). Android 12-оос өмнөх хувилбаруудад идэвхгүй мөрүүд тодорхой хэвээр байна</string>
+  <string name="morphe_music_lyrics_blur_inactive_summary">Одоогоор дуулагдаагүй мөр бүрийг зөөлнөөр бүдгэрүүлнэ, холын мөр илүү бүдэгрэнэ (Android 12 ба түүнээс дээш). Хүрээ ба хүчийг Дүрслэлийн тохируулгын параметрт өөрчилж болно. Android 12-оос өмнө идэвхгүй мөрүүд хурц хэвээр байна</string>
   <string name="morphe_music_lyrics_gap_dots_title">Хөгжмийн зогсолт үеийн цэгүүдийг näyttэх</string>
   <string name="morphe_music_lyrics_gap_dots_summary">Урт хөгжмийн зогсолтын үеэр мөрүүдийн хооронд гурав цэг харуулах бөгөөд зогсолт дуусах тусам эдгээр цэгүүд дүүрнэ</string>
   <string name="morphe_music_lyrics_focus_spotlight_title">Алс хол мөрүүдийг илүү бүдгэрүүлэх</string>
@@ -1101,8 +1105,13 @@ Spotify-ийн бүртгэлийг ингэж ашиглах нь Spotify-ий�
   <string name="morphe_music_lyrics_panel_bg_photo_applied">Дууны үгийн ард фонс зураг хадгалагдлаа</string>
   <string name="morphe_music_lyrics_appearance_separate_title">Панел болон бүтэн дэлгэцийг тусад нь</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Дууны үгийн панел болон бүтэн дэлгэцэнд өөр өөр ард фонсны загвар ашиглах</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">Дууны үгний хэсэг болон бүтэн дэлгэцэд өөр өөр текстийн хэмжээ, өнгө ашиглах</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Дууны үгийн самбар ба бүтэн дэлгэцийн дууны үгэнд өөр текстийн хэв маяг ашиглана</string>
+  <string name="morphe_music_lyrics_surface_panel">Самбар</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Бүтэн дэлгэц</string>
+  <string name="morphe_music_lyrics_surface_pair_summary">Самбар: %1$s · Бүтэн дэлгэц: %2$s</string>
+  <string name="morphe_music_lyrics_panel_bg_scope_both_short">Хоёулаа</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Динамик (Анимэйтэд)</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Динамик (Статик)</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Текстийн өнгө</string>
   <string name="morphe_music_lyrics_text_color_auto">Альбомын өнгө</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Шар бор</string>
@@ -1153,7 +1162,7 @@ Spotify-ийн бүртгэлийг ингэж ашиглах нь Spotify-ий�
   <string name="morphe_music_lyrics_mini_encapsulation_title">Дууны үгийн мөрийн формат</string>
   <string name="morphe_music_lyrics_mini_encapsulation_summary">Мини-тоглуулагч болон MediaSession-д харуулах дууны үгний мөрийн формат. {lrc} нь мөр, {n} нь тухайн мөрийг хэдэн удаа дараалан дуулсныг заана. Колонны хоорондох текст нь зөвхөн мөр давтагдах үед харагдана. Колон ашиглах бол \\: гэж бичнэ</string>
   <string name="morphe_music_lyrics_mini_encapsulation_invalid">Формат нь {lrc}-ийг заавал агуулсан байх ёстой</string>
-  <string name="morphe_music_lyrics_mini_track_format_menu_summary">Уран бүтээгчийн мөрийн загвар болон хөдөлгөөний хугацаа</string>
+  <string name="morphe_music_lyrics_mini_track_format_menu_summary">Багасгасан тоглуулагч болон MediaSession-д дуу ба уран бүтээлчийн мөрийн загвар, мөн анимацийн хугацаа</string>
   <string name="morphe_music_lyrics_mini_artist_min_label">Дэлгэц дээр харуулах хамгийн бага хугацаа (мс)</string>
   <string name="morphe_music_lyrics_mini_artist_max_label">Дэлгэц дээр харуулах хамгийн их хугацаа (мс)</string>
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Зөвхөн олон мөр бүхий хөдөлгөөнд зориулагдсан. Фрэйм бүрийг хамгийн бага хугацаагаар хадгаална уу. Хамгийн дээд хэмжээнд, дууны үг хэвээр байсан ч уран бүтээлчийн мөрийг ургдаг</string>
@@ -1186,9 +1195,18 @@ Spotify-ийн бүртгэлийг ингэж ашиглах нь Spotify-ий�
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Дууны үг бүрийн мөрийн төгсгөлийн цэг, таслал, хоёр цэг болон цэгтэй таслалыг устгана. Асуух тэмдэг, анхааруулга тэмдэг, нуршуу цэг, хашилт болон хаалтыг хэвээр үлдээнэ</string>
   <string name="morphe_music_lyrics_han_form_title">Хятад хэлний хэлбэрийг хувиргах</string>
   <string name="morphe_music_lyrics_han_form_summary">Идэвхтэй үед, дууны үгийг Хялбаршуулсан болон Уламжлалт бичгийн хооронд хувиргахын тулд таны орчуулга хийх зорилтот хэлийг дагана</string>
-  <string name="morphe_music_lyrics_text_size_title">Текстийн хэмжээ ба өнгө</string>
-  <string name="morphe_music_lyrics_text_size_summary">Дууны үгний текстийн хэмжээ ба өнгө</string>
+  <string name="morphe_music_lyrics_text_size_title">Текстийн хэв маяг</string>
+  <string name="morphe_music_lyrics_text_size_summary">Дууны үгийн фонт, хэмжээ ба өнгө</string>
   <string name="morphe_music_lyrics_text_size_section_label">Текстийн хэмжээ</string>
+  <string name="morphe_music_lyrics_timing_offset_title">Цаг хугацааны офсет</string>
+  <string name="morphe_music_lyrics_timing_offset_summary">Ерөнхий, багасгасан тоглуулагч ба гаралтын төхөөрөмжийн цаг хугацааны офсет</string>
+  <string name="morphe_music_lyrics_timing_offset_hint">Зөвхөн одоогийн дуунд офсет тохируулахын тулд дууны үгийн самбарын доод товчлууруудыг хэвтээ чиглэлд шударна уу</string>
+  <string name="morphe_music_lyrics_device_offset_title">Гаралтын төхөөрөмжийн цаг хугацааны офсет</string>
+  <string name="morphe_music_lyrics_device_offset_summary">Одоогийн гаралт: %s</string>
+  <string name="morphe_music_lyrics_device_offset_hint">Аудио гаралт бүрт хадгалагдаж, гаралт холбогдох үед дахин ашиглагдана. Дууны үг энэ гаралтад дуунаас өмнө гүйвэл эерэг утга ашиглана уу</string>
+  <string name="morphe_music_lyrics_device_offset_none">Одоогийн гаралт: Тодорхойгүй эсвэл сүлжээний чанга яригч</string>
+  <string name="morphe_music_lyrics_device_offset_speaker">Утасны чанга яригч</string>
+  <string name="morphe_music_lyrics_device_offset_wired">Утастай чихэвч</string>
   <string name="morphe_music_lyrics_offset_ms_title">Цаг хугацааны ерөнхий зөрүү</string>
   <string name="morphe_music_lyrics_offset_ms_summary">Синхрончлосон дууны үг тоглуулалтыг дагана. Хэрэв зөрүү гарвал хугацааны зөрүүг тохируулна уу. Синхрончлосон үгийг урагш эсвэл ухрааж шилжүүлнэ. Хэрэв дууны үг нь дууны урсгалаас түрүүлж байвал эерэг утга ашиглана уу</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"Түр зуурын зөрүүг тохируулахын тулд хэвтээ тэнхлэгээр гүйлгэ
@@ -1268,6 +1286,15 @@ SponsorBlock хэсгийг бүртгэхийн тулд доорх хэсэг�
   <string name="morphe_music_lyrics_translation_provider_title">Орчуулга</string>
   <string name="morphe_music_lyrics_romanization_provider_title">Романизаци эсвэл галиглал</string>
   <string name="morphe_music_lyrics_romanization_provider_ai_hint">Тэмдэгтийн дээр фуригана эсвэл дуудлагын заавар харуулах хэлийг сонгох</string>
+  <string name="morphe_music_lyrics_text_size_ai_hint">Дууны үгийн текстийн хэв маяг: sp-ээр фонтын хэмжээ, текстийн өнгө (анхдагч цагаан, цомгийн өнгө, Amber, Coral, Mint, Sky, Lavender, Warm white, Black, захиалгат өнгө), мөн байршуулсан ttf эсвэл otf фонт; самбар ба бүтэн дэлгэцэд тус тусад нь эсвэл хамтад нь</string>
+  <string name="morphe_music_lyrics_panel_bg_mode_ai_hint">Дууны үгийн дэвсгэрийн хэв маяг: анхдагч, динамик бүдэглэлт (анимэйтэд эсвэл статик), цомгийн зураг, тогтмол өнгө, захиалгат зураг эсвэл анимэйтэд уран бүтээл; динамик дэвсгэрийг анимэйтлэх; дэвсгэрийн өнгөний бэлэн тохиргоо ба захиалгат өнгө; самбар ба бүтэн дэлгэцийн дэвсгэрийг тус тусад нь</string>
+  <string name="morphe_music_lyrics_animation_style_ai_hint">Үг тодруулах хэв маяг (Smooth, Sharp, Character, Karaoke) ба гүйлгэх анимаци (Simple, Spring, Relaxed)</string>
+  <string name="morphe_music_lyrics_save_format_ai_hint">Дууны үг хадгалахад аль файлуудыг бичих: зөвхөн эх файл, TTML, LRC эсвэл бүх форматууд</string>
+  <string name="morphe_music_lyrics_mini_char_limit_ai_hint">Багасгасан тоглуулагчийн дууны үгийн хязгаарлалт: дууны мөр бүрийн дээд тэмдэгтийн тоо, уран бүтээлчийн нэрний урт, мөрийн өргөний жин</string>
+  <string name="morphe_music_lyrics_mini_track_format_ai_hint">Багасгасан тоглуулагчийн трек загвар, уран бүтээлчийг харуулах хамгийн бага ба дээд хугацаа миллисекундээр</string>
+  <string name="morphe_music_lyrics_translation_language_ai_hint">Дууны үгийн орчуулгын зорилтот хэл, түүний дотор Японы руби фуригана ба орон нутгийн толь бичгүүд Kuromoji, Sudachi, Unidict, Pinyin, Jieba, CLDR</string>
+  <string name="morphe_music_lyrics_romanize_language_ai_hint">Дууны үгийн романчлал ба дуудлагын тайлбарын хэл, түүний дотор Японы руби, Kuromoji, Sudachi ба CLDR унших хэв маяг</string>
+  <string name="morphe_music_lyrics_timing_offset_ai_hint">Синк хийсэн дууны үгийн ерөнхий цаг хугацааны офсет, багасгасан тоглуулагч ба MediaSession-ийн дараагийн мөрийн офсет, аудио маршрут солигдоход автоматаар хэрэглэгдэх гаралт бүрийн офсет, мөн дууны үгийг шударснаар тохируулах түр зуурын дуу бүрийн офсет</string>
   <string name="morphe_music_lyrics_romanization_provider_local">Офлайн толь</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">Rime үгсийн жагсаалт</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">ICU Транслитератор</string>
@@ -1620,6 +1647,35 @@ SponsorBlock хэсгийг бүртгэхийн тулд доорх хэсэг�
   <string name="morphe_music_smart_downloads_only_opened">Зөвхөн нээсэн, өнөөдрийн дараа мартагдана</string>
   <string name="morphe_music_smart_downloads_clear_opened">Тоглуулаагүйг цэвэрлэх</string>
   <string name="morphe_music_smart_downloads_toast_opened_cleared">%s тоглуулаагүй дуу цэвэрлэгдлээ</string>
+  <string name="morphe_music_smart_downloads_sync_category_title">Үүлэн нөөцлөлт &amp; синхрончлол</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_title">Google бүртгэлийн синхрончлол</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_summary">Ухаалаг татаж авалтын дуунуудыг нэр, таалагдсан байдал, сонссон түүхтэй хамт таны YouTube бүртгэлийн хувийн тоглолтын жагсаалтын тайлбарт автоматаар нөөцлөх болон сэргээх болно</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_title">Автомат нөөцлөлт</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_daily">Өдөр бүр</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_weekly">Долоо хоног бүр</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_monthly">Сар бүр</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_manual">Зөвхөн гараар</string>
+  <string name="morphe_music_smart_downloads_sync_now_title">Одоо нөөцлөх</string>
+  <string name="morphe_music_smart_downloads_sync_now_summary">Ухаалаг татсан дуунуудаа бүртгэлдээ хадгалах</string>
+  <string name="morphe_music_smart_downloads_sync_never">Сүүлд нөөцөлсөн: Хэзээ ч үгүй</string>
+  <string name="morphe_music_smart_downloads_sync_last_format">Сүүлд нөөцөлсөн: %s</string>
+  <string name="morphe_music_smart_downloads_restore_now_title">Google бүртгэлээс сэргээх</string>
+  <string name="morphe_music_smart_downloads_restore_now_summary">Нөөцлөлтийн дуунуудыг энэ төхөөрөмжийн дуунуудад нэмэх</string>
+  <string name="morphe_music_smart_downloads_sync_backing_up">Ухаалаг татсаныг нөөцлөж байна…</string>
+  <string name="morphe_music_smart_downloads_sync_restoring">Бүртгэлээ нөөцлөлт байгаа эсэхийг шалгаж байна…</string>
+  <string name="morphe_music_smart_downloads_sync_session_not_ready">Эхлээд нэвтэрч, Нүүр хуудсыг нээх эсвэл дуу тоглуулаад дахин оролдоно уу</string>
+  <string name="morphe_music_smart_downloads_sync_backup_success">Ухаалаг татсан %s дууг бүртгэлдээ нөөцлөв</string>
+  <string name="morphe_music_smart_downloads_sync_backup_failed">Нөөцлөх амжилтгүй боллоо. Холболтоо шалгаад дахин оролдоно уу</string>
+  <string name="morphe_music_smart_downloads_sync_restore_failed">Сэргээх амжилтгүй боллоо. Холболтоо шалгаад дахин оролдоно уу</string>
+  <string name="morphe_music_smart_downloads_sync_no_songs">Ухаалаг татсан дуу нөөцлөх дуу алга</string>
+  <string name="morphe_music_smart_downloads_sync_no_backup_found">Энэ бүртгэлд нөөцлөлт олдсонгүй</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_title">Нөөцлөлт олдсонгүй</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_message">"Энэ төхөөрөмжийн нөөцлөлтийн дуун жагсаалтыг энэ данснаас олж чадсангүй. Үүнийг өөрчилсөн эсвэл устгасан, эсвэл өөр данс нэвтэрсэн байна.
+
+Яг одоо энэ дансыг нөөцлөлтөд ашиглах уу?"</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">Сайн байна уу, таны дуртай дуунуудтай буцаж ирлээ! %1$s дууг сэргээлээ (%2$s татахаар дараалалд орсон).</string>
+  <string name="morphe_music_smart_downloads_sync_banner_title">Сайн байна уу, таны дуртай дуунуудтай буцаж ирлээ!</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">Би ч бас санаж байсан! Таны дуртай ухаалаг татсан дуунууд яг энд байна.</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">ж.нь шинэчлэх товчийг нуух, дууны үгийг харуулах, ивээн тэтгэгчийн хэсгүүдийг алгасах</string>
   <string name="morphe_settings_assistant_offtopic_note">Би зөвхөн YouTube Music аппликейшнийг тохируулах болон өөрчлөх тохиргоонуудыг олдог. \"Шинэчлэх товчийг нуух\" эсвэл \"Текст харуулах\" гэх мэт зүйлийг туршаад үзээрэй</string>

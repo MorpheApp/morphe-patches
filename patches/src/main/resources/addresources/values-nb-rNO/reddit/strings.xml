@@ -84,6 +84,19 @@ Second \"item\" text"</string>
   <string name="morphe_feed_cards_stack_dim_amount_summary">Hvor mye kortene i stabelen skal tones ut i bakgrunnen. 0 slår det av</string>
   <string name="morphe_feed_cards_stack_blur_amount_title">Stabel-uskarphet</string>
   <string name="morphe_feed_cards_stack_blur_amount_summary">Hvor mange kort i stabelen som er uskarpe. 0 slår det av</string>
+  <!-- layout.postcardstyle.postCardStylePatch -->
+  <string name="morphe_post_card_style_preview">Forhåndsvisning av et innleggskort</string>
+  <string name="morphe_post_card_style_title">Stil for innleggskort</string>
+  <string name="morphe_post_card_style_summary">Hvordan innlegg med bilde, galleri eller video ser ut i feeder</string>
+  <string name="morphe_post_card_style_entry_reddit">Reddit-standard</string>
+  <string name="morphe_post_card_style_entry_fade">Myk toning</string>
+  <string name="morphe_post_card_style_entry_match">Fargematching</string>
+  <string name="morphe_post_card_style_entry_full">Fullt bilde</string>
+  <string name="morphe_post_card_buttons_title">Kortknapper</string>
+  <string name="morphe_post_card_buttons_summary">Glass for knappene som flyter over bildet. Frostet og fargeuskarphet på det som er bak dem på Android 14 og nyere</string>
+  <string name="morphe_post_card_buttons_entry_frosted">Frostet</string>
+  <string name="morphe_post_card_buttons_entry_clear">Klar</string>
+  <string name="morphe_post_card_buttons_entry_color">Farge</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Høykvalitetsavatarer</string>
   <string name="morphe_high_quality_avatars_summary">Viser brukeravatarer i full oppløsning</string>
@@ -97,6 +110,18 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_title">Startside</string>
   <string name="morphe_change_start_page_entry_default">Hjem (standard)</string>
   <string name="morphe_change_start_page_custom_feed">Egendefinert feed…</string>
+  <!-- layout.blockedcomments.showBlockedCommentsPatch -->
+  <string name="morphe_show_blocked_comments_title">Vis kommentarer fra brukere som har blokkert deg</string>
+  <string name="morphe_show_blocked_comments_summary">Kommentarer som ser ut til å være slettet, hentes fra reddit.com uten at du er logget inn. Du kan fortsatt ikke svare brukere som har blokkert deg</string>
+  <string name="morphe_show_blocked_comments_on_tap_title">Last kun skjulte kommentarer ved trykk</string>
+  <string name="morphe_show_blocked_comments_on_tap_summary">Innlegg åpnes raskere. En knapp vises i stedet for hver kommentar som kan være en skjult kommentar</string>
+  <string name="morphe_show_blocked_comments_label">u/%s - Har blokkert deg</string>
+  <string name="morphe_show_blocked_comments_button">Vis skjult kommentar</string>
+  <string name="morphe_show_blocked_comments_loading">Laster skjult kommentar</string>
+  <string name="morphe_show_blocked_comments_dialog_title">Skjult kommentar</string>
+  <string name="morphe_show_blocked_comments_refresh">Oppdater innlegget for å se den på plass</string>
+  <string name="morphe_show_blocked_comments_not_found">Fant den ikke uten påloggingen din heller. Kommentaren ble slettet, eller kunne ikke samsvare</string>
+  <string name="morphe_show_blocked_comments_failed">Kunne ikke laste kommentaren. Prøv igjen senere</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Hold linjen synlig under rulling</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Beholder den nederste navigasjonslinjen synlig under rulling</string>
@@ -438,6 +463,11 @@ Second \"item\" text"</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Søk etter skjulte profiler</string>
   <string name="morphe_search_hidden_profiles_summary">Gjør at profilsøket finner innleggene til profiler som skjuler sine innlegg eller kommentarer</string>
+  <!-- layout.profile.hidden.showHiddenProfileActivityPatch -->
+  <string name="morphe_show_hidden_profile_activity_title">Vis skjult profilaktivitet</string>
+  <string name="morphe_show_hidden_profile_activity_summary">Viser innlegg og kommentarer fra profiler som skjuler dem, ved bruk av Reddit-søk. Noen kan mangle</string>
+  <string name="morphe_show_hidden_profile_notice_title">Vis varsel om skjult profil</string>
+  <string name="morphe_show_hidden_profile_notice_summary">Beholder Reddits varsel over innleggene og kommentarene til en skjult profil</string>
   <!-- layout.relatedposts.hideRelatedPostsSectionPatch -->
   <string name="morphe_hide_related_posts_section_title">Skjul seksjonen \"Relaterte innlegg\"</string>
   <string name="morphe_hide_related_posts_section_summary">Skjuler seksjonen \"Relaterte innlegg\" under kommentarene til et innlegg</string>
@@ -459,6 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Lagre</string>
   <string name="morphe_quick_button_entry_follow">Følg innlegg</string>
   <string name="morphe_quick_button_entry_hide">Skjul</string>
+  <string name="morphe_quick_buttons_action_failed">Kunne ikke utføre denne handlingen. Prøv Del-knappen.</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Deaktiver skjermbilde-popup</string>
   <string name="morphe_disable_screenshot_popup_summary">Deaktiverer popup-vinduet som vises når du tar et skjermbilde</string>
@@ -810,10 +841,19 @@ Dette kan ikke slås av i appen. Kun sletting av appdata angår dette."</string>
   <string name="morphe_redgifs_hd_summary">Spiller Redgifs-videoer i HD. HD-videoer er større og kan stoppe midlertidig mens de lastes</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_screen_sidebar_title">Sidebar</string>
+  <string name="morphe_navigation_sidebar_screen_summary">Morphe-innstillinger, egendefinerte feeder og skjulte seksjoner</string>
   <string name="morphe_screen_filters_title">Filtre</string>
   <string name="morphe_about_summary">Patch-versjon og offisielle lenker</string>
   <string name="morphe_ads_and_filters_screen_title">Annonser og filtre</string>
-  <string name="morphe_ads_screen_summary">Annonser, innholdsfiltre, viste innlegg og nøkkelordfiltre</string>
+  <string name="morphe_ads_screen_summary">Annonser, innholdsfiltre, viste innlegg og innhold for voksne</string>
+  <string name="morphe_ads_section_mature_title">Innhold for voksne</string>
+  <string name="morphe_appearance_screen_title">Utseende</string>
+  <string name="morphe_appearance_section_fonts_title">Skrifter og tekst</string>
+  <string name="morphe_appearance_section_icons_title">Ikoner og avatarer</string>
+  <string name="morphe_appearance_section_post_cards_title">Feed og innleggskort</string>
+  <string name="morphe_appearance_post_cards_screen_summary">Kortstil, avrundede kort, mediestørrelse og nettbrettrutenett</string>
+  <string name="morphe_appearance_section_theme_title">Tema</string>
+  <string name="morphe_appearance_theme_screen_summary">Temaer, forhåndsvisning og farger</string>
   <string name="morphe_app_downgrade_dialog_message">"Denne Reddit-installasjonen ble nedgradert fra &lt;b&gt;%1$s&lt;/b&gt; til &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 App-data fra en nyere versjon fungerer ikke med eldre versjoner, og appen fungerer kanskje ikke som den skal.
@@ -827,24 +867,21 @@ For å bruke en eldre versjon må du &lt;b&gt;avinstallere&lt;/b&gt; Reddit og d
   <string name="morphe_comments_section_display_title">Visning</string>
   <string name="morphe_comments_section_replying_title">Svar</string>
   <string name="morphe_feed_screen_title">Feed</string>
-  <string name="morphe_feed_screen_summary">Hjem-faner, oppdatering, oppsett, innleggskort, hyller og søk</string>
-  <string name="morphe_feed_section_layout_title">Oppsett</string>
-  <string name="morphe_feed_section_post_card_title">Innleggskort</string>
+  <string name="morphe_feed_screen_summary">Hjemmefaner, oppdatering, rulling, seksjoner og søk</string>
   <string name="morphe_feed_section_refresh_title">Oppdatering og rulling</string>
   <string name="morphe_feed_section_search_title">Søk</string>
   <string name="morphe_feed_section_shelves_title">Hyller og uthevede elementer</string>
   <string name="morphe_feed_section_tabs_title">Hjem-faner</string>
-  <string name="morphe_general_screen_summary">Tema, fonter, app-ikon, skjerm og popup-vinduer</string>
-  <string name="morphe_general_title">Generelt</string>
+  <string name="morphe_general_screen_summary">Tema, innleggskort, skrifter, appikon, skjerm og popup-vinduer</string>
   <string name="morphe_general_section_screen_title">Skjerm</string>
   <string name="morphe_general_section_popups_banners_title">Popup-vinduer og bannere</string>
-  <string name="morphe_general_section_theme_fonts_title">Tema og fonter</string>
   <string name="morphe_google_signin_not_available_toast">Google-innlogging er ikke tilgjengelig. Bruk e-post for å logge inn</string>
   <string name="morphe_layout_media_viewer_title">Medietilviser</string>
   <string name="morphe_media_screen_title">Medier</string>
   <string name="morphe_media_screen_summary">Mediatilviser, video og nedlastinger</string>
   <string name="morphe_media_section_downloads_title">Nedlastinger</string>
   <string name="morphe_media_section_video_title">Video</string>
+  <string name="morphe_media_video_screen_summary">Hastighet, kvalitet, bilde-i-bilde og undertekster</string>
   <string name="morphe_misc_screen_summary">Innstillinger, innboks, chat, lenker, deling, personvern og feilsøking</string>
   <string name="morphe_misc_section_inbox_chat_title">Innboks og chat</string>
   <string name="morphe_misc_section_links_title">Lenker</string>
@@ -857,10 +894,13 @@ For å bruke en eldre versjon må du &lt;b&gt;avinstallere&lt;/b&gt; Reddit og d
   <string name="morphe_navigation_bar_style_screen_title">Linjestil</string>
   <string name="morphe_navigation_section_top_bar_title">Topplinje</string>
   <string name="morphe_posts_screen_title">Innlegg</string>
-  <string name="morphe_posts_screen_summary">Knapper, gester, kontroller og lesing</string>
+  <string name="morphe_posts_screen_summary">Knapper, innleggsdetaljer, bevegelser og lesing</string>
   <string name="morphe_posts_section_buttons_title">Knapper</string>
+  <string name="morphe_posts_buttons_screen_summary">Skjul, erstatt og flytt knappene på innlegg</string>
+  <string name="morphe_posts_section_details_title">Innleggsdetaljer</string>
+  <string name="morphe_posts_details_screen_summary">Brukernavn, avatarer, flairs, visningsantall og innleggstekst</string>
   <string name="morphe_posts_section_gestures_title">Gester og kontroller</string>
-  <string name="morphe_posts_section_reading_title">Lesing</string>
+  <string name="morphe_posts_section_reading_title">Åpning og lesing</string>
   <string name="reddit_privacy_policy">Reddit personvernerklæring</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
   <string name="morphe_share_post_content_title">Del innhold i innlegg</string>

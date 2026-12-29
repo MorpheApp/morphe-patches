@@ -66,6 +66,9 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 dan VP9</string>
   <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 dan AV1</string>
   <string name="morphe_cast_ad_free_failed">Tidak dapat melakukan casting ke %s</string>
+  <string name="morphe_cast_ad_free_min_quality_title">Kualitas cast minimum</string>
+  <string name="morphe_cast_ad_free_min_quality_summary">Menggunakan kualitas ini atau yang lebih tinggi jika tersedia. Pengaturan yang lebih tinggi dapat menyebabkan buffering</string>
+  <string name="morphe_cast_ad_free_min_quality_entry_none">Tidak ada minimum</string>
   <string name="morphe_cast_ad_free_no_streams">Video ini tidak dapat di-cast tanpa iklan. Streaming langsung tidak didukung</string>
   <string name="morphe_cast_ad_free_notification_channel">Cast tanpa iklan</string>
   <string name="morphe_cast_ad_free_pause">Jeda</string>
@@ -73,6 +76,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_preparing">Menyiapkan video untuk %s</string>
   <string name="morphe_cast_ad_free_quality_title">Kualitas video</string>
   <string name="morphe_cast_ad_free_quality_summary">Kualitas tertinggi dikirim ke perangkat Cast. Kualitas yang lebih rendah akan diputar saat jaringan lambat</string>
+  <string name="morphe_cast_ad_free_read_ahead_title">Prebuffer saat casting</string>
+  <string name="morphe_cast_ad_free_read_ahead_summary">Memuat hingga 20 detik ke depan, untuk mengurangi penurunan kualitas pada koneksi dengan latensi tinggi. Pencarian mungkin menggunakan data tambahan</string>
   <string name="morphe_cast_ad_free_stop">Hentikan casting</string>
   <string name="morphe_disable_tv_autoconnect_title">Nonaktifkan koneksi TV otomatis</string>
   <string name="morphe_disable_tv_autoconnect_summary">Aplikasi tidak akan terhubung secara otomatis ke TV yang memutar video dengan akun yang sama, dan tidak akan membuka remote TV</string>
@@ -241,6 +246,8 @@ Folder ekspor: %s"</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_title">Tekan untuk menggeser diaktifkan</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">Matikan tekan untuk menggeser</string>
   <string name="morphe_hold_gesture_screen_unlock">Ketuk untuk membuka kunci</string>
+  <string name="morphe_hold_gesture_slide_to_seek_summary">Tidak digunakan saat geser untuk mencari aktif</string>
+  <string name="morphe_hold_gesture_slide_to_seek_toast">Gestur tahan tidak digunakan saat geser untuk mencari aktif</string>
   <string name="morphe_hold_gesture_speed_max_title">Kecepatan tercepat</string>
   <string name="morphe_hold_gesture_speed_max_summary">Kecepatan tercepat yang dapat dicapai dengan menggeser (hingga 8)</string>
   <string name="morphe_hold_gesture_speed_min_title">Kecepatan terlambat</string>
@@ -848,7 +855,7 @@ Untuk mengakses Setelan, aktifkan tombol Setelan melalui:
   <string name="morphe_glass_player_control_buttons_title">Latar belakang kontrol pemutar kaca</string>
   <string name="morphe_glass_player_control_buttons_summary">Menggambar latar belakang kontrol pemutar sebagai kaca buram. Pilih di bawah ini tempat untuk menggunakannya. Memerlukan Android 12 atau yang lebih baru</string>
   <string name="morphe_glass_player_controls_player_buttons_title">Tombol pemutar</string>
-  <string name="morphe_glass_player_controls_player_buttons_summary">Menggambar tombol pemutar dan waktu video sebagai kaca</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Menggambar tombol pemutar, waktu video, dan teks thumbnail seekbar sebagai kaca</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_title">Tombol pemutar mini</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Menggambar tombol pemutar mini minimalis sebagai kaca, dan memungkinkan kaca cair untuk tombol semua pemutar mini</string>
   <string name="morphe_glass_player_controls_quick_actions_title">Tindakan cepat layar penuh</string>
@@ -883,6 +890,16 @@ Untuk mengakses Setelan, aktifkan tombol Setelan melalui:
   <string name="morphe_auto_captions_style_entry_4">Tampilkan saat audio dibisukan</string>
   <string name="morphe_caption_known_audio_languages_title">Bahasa yang dikenal</string>
   <string name="morphe_caption_known_audio_languages_summary">Sembunyikan takarir otomatis untuk bahasa yang Anda pahami</string>
+  <string name="morphe_caption_channel_memory_title">Ingat teks terjemahan berdasarkan saluran</string>
+  <string name="morphe_caption_channel_memory_summary">Mengingat pilihan manual Anda untuk mengaktifkan atau menonaktifkan teks terjemahan untuk setiap saluran di video biasa. Saluran tanpa pilihan yang tersimpan menggunakan pengaturan otomatisnya.</string>
+  <string name="morphe_caption_channel_memory_reset_title">Atur ulang pilihan teks terjemahan saluran</string>
+  <string name="morphe_caption_channel_memory_reset_summary">Lupakan pilihan teks terjemahan yang tersimpan untuk saluran saat ini atau semua saluran</string>
+  <string name="morphe_caption_channel_memory_reset_message">Lupakan pilihan teks terjemahan yang tersimpan untuk saluran saat ini agar mengikuti pengaturan otomatis lagi, atau lupakan pilihan untuk semua saluran?</string>
+  <string name="morphe_caption_channel_memory_current_channel">Saluran saat ini</string>
+  <string name="morphe_caption_channel_memory_all_channels">Semua saluran</string>
+  <string name="morphe_caption_channel_memory_reset_current_done">Pilihan teks terjemahan saluran saat ini telah dihapus</string>
+  <string name="morphe_caption_channel_memory_reset_empty">Tidak ada pilihan teks terjemahan saluran yang tersimpan</string>
+  <string name="morphe_caption_channel_memory_reset_done">Pilihan teks terjemahan saluran telah dihapus</string>
   <string name="morphe_caption_regular_videos">Video reguler</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">Sama dengan video biasa</string>
   <string name="morphe_caption_link_shorts">Gunakan setelan yang sama untuk Shorts</string>
@@ -930,9 +947,9 @@ Untuk mengakses Setelan, aktifkan tombol Setelan melalui:
   <string name="morphe_community_captions_error">Tidak dapat memuat subtitle komunitas. Subtitle saat ini akan tetap dipertahankan</string>
   <string name="morphe_community_captions_ready">Teks terjemahan komunitas telah diatur untuk video ini</string>
   <string name="morphe_captions_about_automatic_visibility_title">Visibilitas otomatis</string>
-  <string name="morphe_captions_about_automatic_visibility_summary">"Default mengikuti YouTube. Untuk memilih mode yang berbeda untuk Shorts, buka Teks otomatis dan nonaktifkan \"Gunakan setelan yang sama untuk Shorts\". Pilih mode di setiap tab, lalu ketuk Simpan.
+  <string name="morphe_captions_about_automatic_visibility_summary">"Default mengikuti YouTube. Untuk memilih mode yang berbeda untuk Shorts, buka Teks terjemahan otomatis dan nonaktifkan \"Gunakan setelan yang sama untuk Shorts\". Pilih mode di setiap tab, lalu ketuk Simpan.
 
-Tombol CC mengubah visibilitas untuk video saat ini. Video berikutnya menggunakan setelan otomatisnya."</string>
+Tombol CC mengubah visibilitas untuk video saat ini. Dengan opsi Ingat teks terjemahan berdasarkan saluran aktif, pilihan video reguler akan tersimpan untuk saluran tersebut dan menggantikan setelan otomatisnya. Saluran tanpa pilihan yang tersimpan akan menggunakan setelan otomatis mereka. Mengubah mode video reguler atau menggunakan Atur ulang pilihan teks terjemahan saluran akan menghapus pilihan saluran yang tersimpan."</string>
   <string name="morphe_captions_about_languages_title">Preferensi bahasa</string>
   <string name="morphe_captions_about_languages_summary">"Atur bahasa Pilihan berdasarkan urutan prioritas. Pilihan pertama yang tersedia akan digunakan. Bahasa aplikasi mengikuti bahasa aplikasi Anda saat ini; bahasa video asli mengikuti video dan bukan bahasa tetap.
 
@@ -940,11 +957,13 @@ Bahasa yang dikenal secara otomatis menyembunyikan teks otomatis ketika bahasa a
 
 Gunakan menu Terjemahkan otomatis untuk mengatur favorit dan memilih apakah bahasa terbaru atau tambahan akan muncul. Simpan perubahan bahasa Anda sebelum keluar."</string>
   <string name="morphe_captions_about_bilingual_title">Teks Dwibahasa</string>
-  <string name="morphe_captions_about_bilingual_summary">"Pilih bahasa Sekunder. Jika takarir Bilingual sudah aktif di menu pemutar, ini dapat mengaktifkan terjemahan setelah memulai ulang.
+  <string name="morphe_captions_about_bilingual_summary">"Pilih bahasa Sekunder. Jika takarir Bilingual sudah aktif di menu pemutar, ini dapat mengaktifkan terjemahan setelah mulai ulang.
 
-Trek yang diunggah tetap mempertahankan waktu dan gayanya. Jika trek tidak tersedia atau lambat dimuat, salah satu bahasa dapat diterjemahkan oleh Google atau Microsoft. Ini mengirimkan teks takarir ke layanan tersebut.
+Trak yang diunggah tetap mempertahankan waktu dan gayanya. Jika trak tidak tersedia atau lambat dimuat, salah satu bahasa mungkin diterjemahkan oleh Google atau Microsoft. Ini akan mengirimkan teks takarir ke layanan tersebut.
 
-Pesan status memberi tahu Anda kapan bahasa kedua sedang disiapkan atau tidak tersedia"</string>
+Dengan opsi Ingat takarir bilingual berdasarkan saluran aktif, sakelar Takarir bilingual di menu pemutar hanya disimpan untuk saluran tersebut tanpa mengubah default untuk saluran lain. Saluran tanpa pilihan yang disimpan akan menggunakan default.
+
+Pesan status memberi tahu Anda saat bahasa kedua sedang disiapkan atau tidak tersedia"</string>
   <string name="morphe_captions_about_stable_title">Blok teks stabil</string>
   <string name="morphe_captions_about_stable_summary">"Aktifkan blok teks Stabil untuk membaca teks otomatis yang didukung dalam blok lengkap, bukan fragmen yang sering berubah. Blok mengikuti waktu teks asli, termasuk setelah pencarian.
 
@@ -1137,6 +1156,14 @@ Transkrip harus tersedia. SRT dan WebVTT menggunakan stempel waktu yang tersedia
   <string name="morphe_dual_captions_enabled_title">Teks Dwibahasa</string>
   <string name="morphe_secondary_caption_language_title">Bahasa teks sekunder</string>
   <string name="morphe_secondary_caption_language_summary">Memilih bahasa dapat mengaktifkan terjemahan jika Takarir Bilingual aktif. Trek yang diunggah tetap mempertahankan waktu dan gayanya. Untuk terjemahan penyedia, teks takarir dikirim ke Google atau Microsoft</string>
+  <string name="morphe_bilingual_caption_channel_memory_title">Ingat takarir bilingual berdasarkan saluran</string>
+  <string name="morphe_bilingual_caption_channel_memory_summary">Mengingat sakelar Takarir bilingual untuk setiap saluran di video reguler. Saluran tanpa pilihan yang disimpan, dan Shorts, menggunakan sakelar default.</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_title">Atur ulang pilihan bilingual saluran</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_summary">Lupakan pilihan takarir bilingual yang disimpan untuk saluran saat ini atau semua saluran</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_message">Lupakan pilihan takarir dwibahasa yang tersimpan untuk saluran saat ini sehingga mengikuti sakelar default lagi, atau lupakan pilihan untuk semua saluran?</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_current_done">Pilihan dwibahasa saluran saat ini telah dihapus</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_empty">Tidak ada pilihan dwibahasa saluran yang tersimpan</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_done">Pilihan dwibahasa saluran telah dihapus</string>
   <string name="morphe_stable_caption_blocks_title">Blok teks tetap</string>
   <string name="morphe_stable_caption_blocks_ai_hint">Kelompokkan subtitle buatan otomatis menjadi blok untuk mengurangi perubahan kata demi kata</string>
   <string name="morphe_stable_caption_blocks_summary">Tampilkan keterangan otomatis dalam blok jika waktu dan ruang memungkinkan</string>
@@ -1295,6 +1322,9 @@ Perubahan mencakup:
   <!-- layout.feedviews.glassThumbnailBadgesPatch -->
   <string name="morphe_feed_glass_badges_title">Lencana thumbnail kaca</string>
   <string name="morphe_feed_glass_badges_summary">Lencana pada thumbnail video feed, seperti durasi, jumlah tayangan, jumlah suka, dan tombol Tonton nanti, digambar sebagai kaca buram. Memerlukan Android 12 atau yang lebih baru</string>
+  <!-- layout.feedviews.shortsDurationPatch -->
+  <string name="morphe_feed_shorts_duration_title">Tampilkan durasi pada thumbnail Shorts</string>
+  <string name="morphe_feed_shorts_duration_summary">Durasi Shorts ditampilkan pada thumbnail di feed. Jika YouTube tidak menyertakannya dalam feed, durasi akan diambil untuk setiap Short yang ditampilkan di layar</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Tidak ada yang diantrekan</string>
   <string name="morphe_local_queue_empty_hint">Gunakan Putar berikutnya dalam antrean pada video apa pun</string>
@@ -1883,20 +1913,21 @@ Untuk menampilkan menu 'Trek Audio', ubah 'Palsukan aliran video' ke klien apa p
   <string name="morphe_hide_timestamp_title">Sembunyikan stempel waktu video</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">Kaca cair</string>
-  <string name="morphe_liquid_glass_settings_summary">Menampilkan bilah navigasi kaca, miniplayer, menu, badge thumbnail, snackbar, serta tombol pemutar dan pemutar mini dengan efek liquid glass</string>
+  <string name="morphe_liquid_glass_settings_summary">Menggambar bilah navigasi kaca, pemutar mini, menu, lencana thumbnail, snackbar, bilah atas, serta tombol pemutar dan pemutar mini sebagai kaca cair</string>
   <string name="morphe_liquid_glass_badges_summary">Menerapkan kaca cair pada lencana thumbnail kaca</string>
   <string name="morphe_liquid_glass_badges_title">Lencana thumbnail</string>
   <string name="morphe_liquid_glass_menus_summary">Menerapkan kaca cair pada lembar kaca, menu, dan popup</string>
   <string name="morphe_liquid_glass_menus_title">Menu dan popup</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Menerapkan liquid glass ke miniplayer minimal glass</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Menerapkan liquid glass ke bilah navigasi glass</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Menerapkan liquid glass pada tombol pemutar dan waktu video</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Menerapkan liquid glass pada tombol pemutar, waktu video, dan teks thumbnail seekbar</string>
   <string name="morphe_liquid_glass_miniplayer_buttons_summary">Menerapkan liquid glass pada tombol miniplayer</string>
   <string name="morphe_liquid_glass_quick_actions_summary">Menerapkan liquid glass pada tindakan cepat layar penuh</string>
   <string name="morphe_liquid_glass_skip_buttons_summary">Menerapkan liquid glass pada tombol lewati SponsorBlock</string>
   <string name="morphe_liquid_glass_swipe_overlay_summary">Menerapkan liquid glass pada overlay kontrol geser</string>
   <string name="morphe_liquid_glass_heatmap_summary">Menerapkan liquid glass pada heatmap yang ditampilkan saat mencari</string>
   <string name="morphe_liquid_glass_snackbar_summary">Menerapkan liquid glass pada snackbar kaca</string>
+  <string name="morphe_liquid_glass_top_bar_summary">Menerapkan kaca cair ke bilah atas kaca pada feed Beranda. Bilah ini berakhir dengan tepi melengkung, bukan memudar</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Menampilkan tombol pencarian dalam lingkaran glass tersendiri</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Tombol pencarian terpisah</string>
   <string name="morphe_liquid_glass_studio_enabled_summary">Mengaktifkan atau menonaktifkan efek liquid glass di mana saja</string>
@@ -2074,8 +2105,12 @@ Untuk menampilkan menu 'Trek Audio', ubah 'Palsukan aliran video' ke klien apa p
   <string name="morphe_fullscreen_video_alignment_entry_top">Atas</string>
   <string name="morphe_fullscreen_video_alignment_entry_center">Tengah</string>
   <string name="morphe_fullscreen_video_alignment_entry_bottom">Bawah</string>
+  <string name="morphe_fullscreen_video_alignment_entry_automatic">Otomatis (hindari kamera)</string>
+  <string name="morphe_fullscreen_video_alignment_offset_title">Offset 16:9 opsional</string>
+  <string name="morphe_fullscreen_video_alignment_offset_summary">Biarkan pada 0 kecuali kamera masih menutupi video. Menggeser video 16:9 sebanyak piksel ini dalam mode lanskap, dan video dengan rasio aspek lain agar sesuai. Gunakan angka negatif untuk menggesernya ke arah sebaliknya. Tidak berpengaruh pada layar di mana Android melaporkan cutout kamera</string>
+  <string name="morphe_fullscreen_video_alignment_offset_hint">Jika kamera menutupi video, ubah \'Offset 16:9 opsional\' di Video $\rightarrow$ Gambar</string>
   <string name="morphe_fullscreen_video_alignment_button_title">Tampilkan tombol perataan video</string>
-  <string name="morphe_fullscreen_video_alignment_button_summary">Ketuk untuk mengganti Atas, Tengah, dan Bawah dalam layar penuh</string>
+  <string name="morphe_fullscreen_video_alignment_button_summary">Ketuk untuk menggilir Atas, Tengah, Bawah, dan Otomatis dalam layar penuh</string>
   <string name="morphe_fullscreen_video_scale_title">Skala video layar penuh</string>
   <string name="morphe_fullscreen_video_scale_ai_hint">Perbesar atau potong untuk menghapus bilah hitam dan mengisi seluruh layar</string>
   <string name="morphe_fullscreen_video_scale_entry_default">Bawaan</string>
@@ -2244,6 +2279,12 @@ Untuk menampilkan menu 'Trek Audio', ubah 'Palsukan aliran video' ke klien apa p
   <string name="morphe_hide_status_bar_mode_entry_always">Selalu</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">Jaga pemutar tetap di bawah potongan layar</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">Memindahkan pemutar video potret ke bawah potongan layar saat bilah status tersembunyi, meninggalkan bilah kosong di bagian atas. Matikan ini agar video mengisi layar di belakang potongan</string>
+  <!-- layout.topbar.glassTopBarPatch -->
+  <string name="morphe_top_bar_glass_title">Bilah atas kaca</string>
+  <string name="morphe_top_bar_glass_summary">Di Beranda, video digulir di belakang bilah atas dan bilah status, dan menjadi buram melaluinya seperti kaca. Memerlukan Android 12 atau versi yang lebih baru</string>
+  <string name="morphe_top_bar_glass_opacity_summary">Sesuaikan level transparansi bilah atas kaca (0 adalah transparan, 100 adalah solid)</string>
+  <string name="morphe_top_bar_glass_fade_title">Hapus gradasi bilah atas kaca</string>
+  <string name="morphe_top_bar_glass_fade_summary">Kaca berada sedikit di bawah bar atas dan memudar di sana, alih-alih berakhir dengan tepi</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Aktifkan layar pemuatan gradien</string>
   <string name="morphe_gradient_loading_screen_summary">Menampilkan latar belakang gradien pada layar pemuatan daripada warna solid</string>

@@ -66,6 +66,9 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 en VP9</string>
   <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 en AV1</string>
   <string name="morphe_cast_ad_free_failed">Kon nie na %s cast nie</string>
+  <string name="morphe_cast_ad_free_min_quality_title">Minimum cast-gehalte</string>
+  <string name="morphe_cast_ad_free_min_quality_summary">Gebruik hierdie gehalte of hoër wanneer beskikbaar. Hoër instellings kan buffering veroorsaak</string>
+  <string name="morphe_cast_ad_free_min_quality_entry_none">Geen minimum</string>
   <string name="morphe_cast_ad_free_no_streams">Hierdie video kan nie sonder advertensies gecast word nie. Regstreekse strome word nie ondersteun nie</string>
   <string name="morphe_cast_ad_free_notification_channel">Cast sonder advertensies</string>
   <string name="morphe_cast_ad_free_pause">Pouse</string>
@@ -73,6 +76,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_preparing">Berei video voor vir %s</string>
   <string name="morphe_cast_ad_free_quality_title">Video-gehalte</string>
   <string name="morphe_cast_ad_free_quality_summary">Hoogste gehalte word na die Cast-toestel gestuur. Dit speel laer gehaltes wanneer die netwerk stadig is</string>
+  <string name="morphe_cast_ad_free_read_ahead_title">Pre-buffer tydens cast</string>
+  <string name="morphe_cast_ad_free_read_ahead_summary">Laai tot 20 sekondes vooruit om gehalte-afname op konneksies met hoë latentie te verminder. Soek mag ekstra data gebruik</string>
   <string name="morphe_cast_ad_free_stop">Stop cast</string>
   <string name="morphe_disable_tv_autoconnect_title">Deaktiveer outomatiese TV-konneksie</string>
   <string name="morphe_disable_tv_autoconnect_summary">Die toepassing koppel nie vanself aan \'n TV wat \'n video met dieselfde rekening speel nie, en maak nie die TV se afstandbeheer oop nie</string>
@@ -241,6 +246,8 @@ Uitvoergids: %s"</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_title">Druk om te vee is aan</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">Skakel druk om te vee af</string>
   <string name="morphe_hold_gesture_screen_unlock">Tik om te ontsluit</string>
+  <string name="morphe_hold_gesture_slide_to_seek_summary">Nie gebruik terwyl \'skyf om te soek\' aan is nie</string>
+  <string name="morphe_hold_gesture_slide_to_seek_toast">Hou-gebaar word nie gebruik terwyl \'skyf om te soek\' aan is nie</string>
   <string name="morphe_hold_gesture_speed_max_title">Vinnigste spoed</string>
   <string name="morphe_hold_gesture_speed_max_summary">Die vinnigste spoed wat \'n sleepbeweging kan bereik (tot 8)</string>
   <string name="morphe_hold_gesture_speed_min_title">Stadigste spoed</string>
@@ -848,7 +855,7 @@ Om Instellings te open, aktiveer die Instellings-knoppie via:
   <string name="morphe_glass_player_control_buttons_title">Glas-spelerbeheer agtergrond</string>
   <string name="morphe_glass_player_control_buttons_summary">Teken die agtergrond van die spelerbeheer as gerookte glas. Kies hieronder waar om dit te gebruik. Vereis Android 12 of later</string>
   <string name="morphe_glass_player_controls_player_buttons_title">Spelerknoppies</string>
-  <string name="morphe_glass_player_controls_player_buttons_summary">Teken die spelerknoppies en die videotyd as glas</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Teken die spelerknoppies, die videotyd en die tekste van die soekbalk-miniature as glas</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_title">Mini-spelerknoppies</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Teken die knoppies van die minimalistiese mini-speler as glas, en laat vloeibare glas toe vir die knoppies van alle mini-spelers</string>
   <string name="morphe_glass_player_controls_quick_actions_title">Volskerm velsnelaksies</string>
@@ -883,6 +890,16 @@ Om Instellings te open, aktiveer die Instellings-knoppie via:
   <string name="morphe_auto_captions_style_entry_4">Wys wanneer gedemp</string>
   <string name="morphe_caption_known_audio_languages_title">Bekende tale</string>
   <string name="morphe_caption_known_audio_languages_summary">Steek outomatiese onderskrifte weg vir tale wat jy verstaan</string>
+  <string name="morphe_caption_channel_memory_title">Onthou onderskrifte per kanaal</string>
+  <string name="morphe_caption_channel_memory_summary">Onthou jou handmatige keuse om onderskrifte aan of af te skakel vir elke kanaal in gewone video\'s. Kanale sonder \'n gestoorde keuse gebruik hul outomatiese instelling.</string>
+  <string name="morphe_caption_channel_memory_reset_title">Stel kanaal-onderskrifkeuses terug</string>
+  <string name="morphe_caption_channel_memory_reset_summary">Vergeet gestoorde onderskrifkeuses vir die huidige kanaal of alle kanale</string>
+  <string name="morphe_caption_channel_memory_reset_message">Vergeet die gestoorde onderskrifkeuse vir die huidige kanaal sodat dit weer outomatiese instellings volg, of vergeet keuses vir alle kanale?</string>
+  <string name="morphe_caption_channel_memory_current_channel">Huidige kanaal</string>
+  <string name="morphe_caption_channel_memory_all_channels">Alle kanale</string>
+  <string name="morphe_caption_channel_memory_reset_current_done">Huidige kanaal-onderskrifkeuse is geklaar</string>
+  <string name="morphe_caption_channel_memory_reset_empty">Geen kanaal-onderskrifkeuses is gestoor nie</string>
+  <string name="morphe_caption_channel_memory_reset_done">Kanaal-onderskrifkeuses is geklaar</string>
   <string name="morphe_caption_regular_videos">Gewone video\'s</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">Dieselfde as gewone video\'s</string>
   <string name="morphe_caption_link_shorts">Gebruik dieselfde instelling vir Shorts</string>
@@ -930,9 +947,9 @@ Om Instellings te open, aktiveer die Instellings-knoppie via:
   <string name="morphe_community_captions_error">Kon nie gemeenskaponderskrifte laai nie. Die huidige onderskrifte sal behou word</string>
   <string name="morphe_community_captions_ready">Gemeenskapsonderskrifte is gestel vir hierdie video</string>
   <string name="morphe_captions_about_automatic_visibility_title">Outomatiese sigbaarheid</string>
-  <string name="morphe_captions_about_automatic_visibility_summary">"Standaard volg YouTube. Om 'n ander modus vir Shorts te kies, maak Outomatiese onderskrifte oop en skakel \"Gebruik dieselfde instelling vir Shorts\" af. Kies 'n modus op elke tab en tik dan Stoor.
+  <string name="morphe_captions_about_automatic_visibility_summary">"Standaard volg YouTube. Om 'n ander modus vir Shorts te kies, maak Outomatiese onderskrifte oop en skakel \"Gebruik dieselfde instelling vir Shorts\" af. Kies 'n modus op elke tab, en tik dan Stoor.
 
-Die CC-knoppie verander die sigbaarheid vir die huidige video. Die volgende video gebruik sy outomatiese instelling."</string>
+Die CC-knoppie verander sigbaarheid vir die huidige video. Met Onthou onderskrifte per kanaal aan, word gewone video-keuses vir daardie kanaal gestoor en skryf dit sy outomatiese instelling oor. Kanale sonder 'n gestoorde keuse gebruik hul outomatiese instelling. Die verandering van die gewone videomodus of die gebruik van Stel kanaal-onderskrifkeuses terug, klaar gestoorde kanaalkeuses."</string>
   <string name="morphe_captions_about_languages_title">Taalvoorkeure</string>
   <string name="morphe_captions_about_languages_summary">"Rangskik voorkeurtale in prioriteitsvolgorde. Die eerste beskikbare keuse word gebruik. Toepassingstaal volg jou huidige toepassingstaal; oorspronklike videotale volg die video eerder as 'n vaste taal.
 
@@ -940,11 +957,13 @@ Bekende tale versteek outomaties geaktiveerde onderskrifte wanneer die huidige o
 
 Gebruik die Auto-vertaal-kieslys om gunstelinge te rangskik en kies of onlangse of addisionele tale verskyn. Stoor jou taalveranderings voordat jy vertrek."</string>
   <string name="morphe_captions_about_bilingual_title">Tweetalige onderskrifte</string>
-  <string name="morphe_captions_about_bilingual_summary">"Kies 'n sekondêre taal. As tweetalige onderskrifte reeds in die speler-kieslys aan is, kan dit vertaling na herstart aktiveer.
+  <string name="morphe_captions_about_bilingual_summary">"Kies 'n sekondêre taal. As tweetalige onderskrifte reeds in die speler-kieslys aan is, kan dit vertaling na herbegin aktiveer.
 
-Opgelaaide spore behou hul tydsberekening en style. Indien 'n spoor onbeskikbaar is of stadig laai, kan enige van die tale deur Google of Microsoft vertaal word. Dit stuur onderskrifteks na die diens.
+Opgelaaide spore behou hul tydsberekening en style. As 'n spoor nie beskikbaar is nie of stadig laai, kan enige van die tale deur Google of Microsoft vertaal word. Dit stuur onderskrifteks na die diens.
 
-Statusboodskappe laat jou weet wanneer die tweede taal voorberei word of onbeskikbaar is"</string>
+Met Onthou tweetalige onderskrifte per kanaal aan, word die tweetalige onderskrifte-skakelaar in die speler-kieslys slegs vir daardie kanaal gestoor sonder om die standaard vir ander kanale te verander. Kanale sonder 'n gestoorde keuse behou die standaard.
+
+Statusboodskappe laat jou weet wanneer die tweede taal voorberei word of nie beskikbaar is nie"</string>
   <string name="morphe_captions_about_stable_title">Stabiele ondertitelblokke</string>
   <string name="morphe_captions_about_stable_summary">"Aktiveer Stabiele onderskrifblokke om ondersteunde outomatiese onderskrifte in volledige blokke te lees in plaas van fragmente wat gereeld verander. Blokke volg die oorspronklike onderskriftydberekening, insluitend na 'n soek.
 
@@ -1137,6 +1156,14 @@ Ontdekking stuur die video-ID, nie YouTube-koekies of rekeningbesonderhede nie. 
   <string name="morphe_dual_captions_enabled_title">Bilinguale ondertitels</string>
   <string name="morphe_secondary_caption_language_title">Sekondêre taal</string>
   <string name="morphe_secondary_caption_language_summary">Die kies van \'n taal kan vertaling aktiveer as Tweetalige onderskrifte aan is. Opgelaaide snare behou hul tydsberekening en style. Vir verskaffersvertaling word onderskrifteks na Google of Microsoft gestuur</string>
+  <string name="morphe_bilingual_caption_channel_memory_title">Onthou tweetalige onderskrifte per kanaal</string>
+  <string name="morphe_bilingual_caption_channel_memory_summary">Onthou die tweetalige onderskrifte-skakelaar vir elke kanaal in gewone video\'s. Kanale sonder \'n gestoorde keuse, en Shorts, gebruik die standaardskakelaar.</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_title">Stel kanaal-tweetalige keuses terug</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_summary">Vergeet gestoorde tweetalige onderskrifkeuses vir die huidige kanaal of alle kanale</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_message">Vergeet die gestoorde tweetalige onderskrifkeuse vir die huidige kanaal sodat dit weer die verstekskakelaar volg, of vergeet keuses vir alle kanale?</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_current_done">Huidige kanaal se tweetalige keuse is skoongemaak</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_empty">Geen tweetalige kanaalkeuses is gestoor nie</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_done">Kanaal se tweetalige keuses is skoongemaak</string>
   <string name="morphe_stable_caption_blocks_title">Stabiele ondertitelblokke</string>
   <string name="morphe_stable_caption_blocks_ai_hint">Groepeer outomaties gegenereerde onderskrifte in blokke om woord-vir-woord veranderings te verminder</string>
   <string name="morphe_stable_caption_blocks_summary">Wys outomatiese onderskrifte in blokke wanneer tydsberekening en spasie dit toelaat</string>
@@ -1295,6 +1322,9 @@ Veranderinge sluit in:
   <!-- layout.feedviews.glassThumbnailBadgesPatch -->
   <string name="morphe_feed_glass_badges_title">Glas-miniatuurbadges</string>
   <string name="morphe_feed_glass_badges_summary">Die badges op die miniature van feed-video\'s, soos die duur, die kykersaantal, die houtersaantal en die \"Kyk later\"-knoppie, word as gerookte glas geteken. Vereis Android 12 of later</string>
+  <!-- layout.feedviews.shortsDurationPatch -->
+  <string name="morphe_feed_shorts_duration_title">Wys duur op Shorts-miniature</string>
+  <string name="morphe_feed_shorts_duration_summary">Die duur van Shorts word op hul miniature in die feeds gewys. As YouTube dit nie in die feed insluit nie, word dit vir elke Short wat op die skerm verskyn, opgevra</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Niks in tou nie</string>
   <string name="morphe_local_queue_empty_hint">Gebruik \'Speel volgende in tou\' op enige video</string>
@@ -1883,20 +1913,21 @@ Om die 'Audio Track'-kieslys te wys, verander 'Vervals videostrome' na enige kli
   <string name="morphe_hide_timestamp_title">Verberg videotydstempel</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">Vloeibare glas</string>
-  <string name="morphe_liquid_glass_settings_summary">Teken die glasnavigasiebalk, minispeler, spyskaarte, prentjiemerkers, snackbar, en speler- en minispeler-knoppies as vloeibare glas</string>
+  <string name="morphe_liquid_glass_settings_summary">Teken die glasnavigasiebalk, minispeler, kieslyste, duimnaelskyfies, snackbar, boonste balk, en speler- en minispeler-knoppies as vloeibare glas</string>
   <string name="morphe_liquid_glass_badges_summary">Pas vloeibare glas toe op die glas thumbnail-kentekens</string>
   <string name="morphe_liquid_glass_badges_title">Thumbnail-kentekens</string>
   <string name="morphe_liquid_glass_menus_summary">Pas vloeibare glas toe op die glasblaaie, spyskaarte en pop-ups</string>
   <string name="morphe_liquid_glass_menus_title">Kieslyste en pop-ups</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Pas vloeibare glas toe op die minimalistiese glas mini-speler</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Pas vloeibare glas toe op die glas navigasiebalk</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Pas vloeibare glas toe op die speler-knoppies en die videotyd</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Pas vloeibare glas toe op die spelerknoppies, die videotyd en die tekste van die soekbalk-miniature</string>
   <string name="morphe_liquid_glass_miniplayer_buttons_summary">Pas vloeibare glas toe op die geminimeerde speler-knoppies</string>
   <string name="morphe_liquid_glass_quick_actions_summary">Pas vloeibare glas toe op die volle skerm vinnige aksies</string>
   <string name="morphe_liquid_glass_skip_buttons_summary">Pas vloeibare glas toe op die SponsorBlock-slaan-oor-knoppies</string>
   <string name="morphe_liquid_glass_swipe_overlay_summary">Pas vloeibare glas toe op die vee-beheer-oorlegs</string>
   <string name="morphe_liquid_glass_heatmap_summary">Pas vloeibare glas toe op die hittekaart wat vertoon word terwyl daar gesoek word</string>
   <string name="morphe_liquid_glass_snackbar_summary">Pas vloeibare glas toe op die glas-snackbar</string>
+  <string name="morphe_liquid_glass_top_bar_summary">Pas vloeibare glas toe op die glas-boonste balk van die Tuis-stroom. Dit eindig met \'n geboë rand in plaas van om weg te vervaag</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Wys \'n soekknoppie in sy eie glasirkel</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Losstaande soekknoppie</string>
   <string name="morphe_liquid_glass_studio_enabled_summary">Skakel die vloeibare glaseffek oral aan of af</string>
@@ -2074,8 +2105,12 @@ Om die 'Audio Track'-kieslys te wys, verander 'Vervals videostrome' na enige kli
   <string name="morphe_fullscreen_video_alignment_entry_top">Bo</string>
   <string name="morphe_fullscreen_video_alignment_entry_center">Middel</string>
   <string name="morphe_fullscreen_video_alignment_entry_bottom">Onder</string>
+  <string name="morphe_fullscreen_video_alignment_entry_automatic">Outomaties (vermy kamera)</string>
+  <string name="morphe_fullscreen_video_alignment_offset_title">Opsionele 16:9-verskywing</string>
+  <string name="morphe_fullscreen_video_alignment_offset_summary">Laat by 0 tensy die kamera steeds die video bedek. Verskuif 16:9-video\'s met hierdie aantal piksels in landskap, en video\'s met ander beeldverhoudings om by te pas. Gebruik \'n negatiewe getal om hulle in die ander rigting te skuif. Het geen effek op skerms waar Android die kamera-uitsnyting rapporteer</string>
+  <string name="morphe_fullscreen_video_alignment_offset_hint">As die kamera die video bedek, verander \'Opsionele 16:9-verskywing\' in Video $\rightarrow$ Prent</string>
   <string name="morphe_fullscreen_video_alignment_button_title">Wys video-belyningsknoppie</string>
-  <string name="morphe_fullscreen_video_alignment_button_summary">Tik om tussen Bo, Middel en Onder in volle skerm te wissel</string>
+  <string name="morphe_fullscreen_video_alignment_button_summary">Tik om tussen Bo, Middel, Onder en Outomaties in volle skerm te wissel</string>
   <string name="morphe_fullscreen_video_scale_title">Volskerm-videoskaal</string>
   <string name="morphe_fullscreen_video_scale_ai_hint">Zoom of sny om die swart stroke te verwyder en die hele skerm te vul</string>
   <string name="morphe_fullscreen_video_scale_entry_default">Verstek</string>
@@ -2244,6 +2279,12 @@ Om die 'Audio Track'-kieslys te wys, verander 'Vervals videostrome' na enige kli
   <string name="morphe_hide_status_bar_mode_entry_always">Altyd</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">Hou speler onder skermuitsnyding</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">Skuif die portret-videospeler onder die skermuitsnyding wanneer die statusbalk versteek is, wat \'n leë balk bo aan laat. Skakel dit af om die video toe te laat om die skerm agter die uitsnyding te vul</string>
+  <!-- layout.topbar.glassTopBarPatch -->
+  <string name="morphe_top_bar_glass_title">Glas boonste balk</string>
+  <string name="morphe_top_bar_glass_summary">Op Tuis skuif die video\'s agter die boonste balk en die statusbalk, en is deur hulle vervaag soos glas. Vereis Android 12 of later</string>
+  <string name="morphe_top_bar_glass_opacity_summary">Pas die deursigtigheidsvlak van die glas boonste balk aan (0 is deursigtig, 100 is ondeursigtig)</string>
+  <string name="morphe_top_bar_glass_fade_title">Vervaag glas boonste balk</string>
+  <string name="morphe_top_bar_glass_fade_summary">Die glas gaan \'n bietjie onder die boonste balk en vervaag daar uit, in plaas daarvan om met \'n rand te eindig</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Aktiveer gradiënt-laaiskerm</string>
   <string name="morphe_gradient_loading_screen_summary">Wys \'n gradiënt agtergrond op die laaiskerm in plaas van \'n soliede kleur</string>

@@ -66,6 +66,9 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 და VP9</string>
   <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 და AV1</string>
   <string name="morphe_cast_ad_free_failed">ტრანსლაცია %s-ზე ვერ მოხერხდა</string>
+  <string name="morphe_cast_ad_free_min_quality_title">Cast-ის მინიმალური ხარისხი</string>
+  <string name="morphe_cast_ad_free_min_quality_summary">გამოიყენებს ამ ხარისხს ან უფრო მაღალს, როდესაც ხელმისაწვდომია. მაღალმა პარამეტრებმა შესაძლოა გამოიწვიოს ბუფერიზაცია</string>
+  <string name="morphe_cast_ad_free_min_quality_entry_none">მინიმუმის გარეშე</string>
   <string name="morphe_cast_ad_free_no_streams">ამ ვიდეოს ტრანსლაცია რეკლამების გარეშე შეუძლებელია. პირდაპირი ჩანართები არ არის მხარდაჭერილი</string>
   <string name="morphe_cast_ad_free_notification_channel">ტრანსლაცია რეკლამების გარეშე</string>
   <string name="morphe_cast_ad_free_pause">პაუზა</string>
@@ -73,6 +76,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_preparing">ვიდეოს მომზადება %s-ისთვის</string>
   <string name="morphe_cast_ad_free_quality_title">ვიდეოს ხარისხი</string>
   <string name="morphe_cast_ad_free_quality_summary">Cast მოწყობილობაზე იგზავნება უმაღლესი ხარისხის ვიდეო. ქსელის დაბალი სიჩქარის შემთხვევაში, ის უფრო დაბალი ხარისხითაა გამართული</string>
+  <string name="morphe_cast_ad_free_read_ahead_title">წინასწარი ბუფერიზაცია Cast-ის დროს</string>
+  <string name="morphe_cast_ad_free_read_ahead_summary">ტვირთავს 20 წამამდე წინ, რათა შემცირდეს ხარისხის ვარდნა მაღალი დაყოვნების მქონე კავშირებისას. გადახვევამ შესაძლოა დამატებითი მონაცემები გამოიყენოს</string>
   <string name="morphe_cast_ad_free_stop">ტრანსლაციის შეწყვეტა</string>
   <string name="morphe_disable_tv_autoconnect_title">გათიშეთ ტელევიზორთან ავტომატური კავშირი</string>
   <string name="morphe_disable_tv_autoconnect_summary">აპლიკაცია თავისით არ დაუკავშირდება ტელევიზორს, რომელიც იმავე ანგარიშით გამართავს ვიდეოს და არ გახსნის ტელევიზორის დისტანციურ მართვას</string>
@@ -241,6 +246,8 @@ Second \"item\" text"</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_title">ჩართულია \"დააჭირეთ გადასაწევად\"</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">გამორთეთ \"დააჭირეთ გადასაწევად\"</string>
   <string name="morphe_hold_gesture_screen_unlock">დააჭირეთ განსაკეტად</string>
+  <string name="morphe_hold_gesture_slide_to_seek_summary">არ გამოიყენება, როდესაც ჩართულია მოძრაობა ძებნაში გადასასვლელად</string>
+  <string name="morphe_hold_gesture_slide_to_seek_toast">დაჭერის ჟესტი არ გამოიყენება, როდესაც ჩართულია მოძრაობა ძებნაში გადასასვლელად</string>
   <string name="morphe_hold_gesture_speed_max_title">მაქსიმალური სიჩქარე</string>
   <string name="morphe_hold_gesture_speed_max_summary">მაქსიმალური სიჩქარე, რომელსაც გადატანა აღწევს (8-მდე)</string>
   <string name="morphe_hold_gesture_speed_min_title">სულ მცირესი სიჩქარე</string>
@@ -848,7 +855,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_player_control_buttons_title">მოთამაშის მართვის ღილაკების შუშისფერი ფონი</string>
   <string name="morphe_glass_player_control_buttons_summary">მოთამაშის მართვის პანელის ფონი გამოსახავდება როგორც მქრუდი მინი. აირჩიეთ ქვემოთ, სად გამოიყენოთ იგი. საჭიროებს Android 12-ს ან უფრო ახალ ვერსიას</string>
   <string name="morphe_glass_player_controls_player_buttons_title">მოთამაშის ღილაკები</string>
-  <string name="morphe_glass_player_controls_player_buttons_summary">მოთამაშის ღილაკები და ვიდეოს დრო გამოსახავდება როგორც მინი</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">ხატავს მოთამაშის ღილაკებს, ვიდეოს დროს და სექბარის მინიატურების ტექსტებს, როგორც შუშა</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_title">მინიპლეიერის ღილაკები</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_summary">მინიმალისტური მინიპლეიერის ღილაკები გამოსახავდება როგორც მინი და ამის საშუალებით შესაძლებელი იქნება თხევადი მინის ეფექტი ყველა მინიპლეიერის ღილაკისთვის</string>
   <string name="morphe_glass_player_controls_quick_actions_title">მთლიანი ეკრანის სწრაფი მოქმედებები</string>
@@ -883,6 +890,16 @@ Second \"item\" text"</string>
   <string name="morphe_auto_captions_style_entry_4">აჩვენოს ხმის გათიშვისას</string>
   <string name="morphe_caption_known_audio_languages_title">ცნობილი ენები</string>
   <string name="morphe_caption_known_audio_languages_summary">დამალეთ ავტომატური სუბტიტრები იმ ენებისთვის, რომლებიც გესმით</string>
+  <string name="morphe_caption_channel_memory_title">სუბტიტრების запоმინება არხების მიხედვით</string>
+  <string name="morphe_caption_channel_memory_summary">იმახსოვრებს თქვენს არჩევანს სუბტიტრების ჩართვის ან გამორთვის შესახებ თითოეული არხისთვის ჩვეულებრივ ვიდეოებში. არხები შენახული არჩევანის გარეშე იყენებენ ავტომატურ პარამეტრებს.</string>
+  <string name="morphe_caption_channel_memory_reset_title">არხების სუბტიტრების არჩევანის განახლება</string>
+  <string name="morphe_caption_channel_memory_reset_summary">წაშალეთ სუბტიტრების შენახული არჩევანი მიმდინარე არხისთვის ან ყველა არხისთვის</string>
+  <string name="morphe_caption_channel_memory_reset_message">წაშალოთ სუბტიტრების შენახული არჩევანი მიმდინარე არხისთვის, რათა ის კვლავ ავტომატური პარამეტრებით იმართებოდეს, თუ წაშალოთ არჩევანი ყველა არხისთვის?</string>
+  <string name="morphe_caption_channel_memory_current_channel">მიმდინარე არხი</string>
+  <string name="morphe_caption_channel_memory_all_channels">ყველა არხი</string>
+  <string name="morphe_caption_channel_memory_reset_current_done">მიმდინარე არხის სუბტიტრების არჩევანი გასუფთავდა</string>
+  <string name="morphe_caption_channel_memory_reset_empty">არხის სუბტიტრების შენახული არჩევანი არ არის</string>
+  <string name="morphe_caption_channel_memory_reset_done">არხის სუბტიტრების არჩევანი გასუფთავდა</string>
   <string name="morphe_caption_regular_videos">ჩვეულებრივი ვიდეოები</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">ისეთივე, როგორც ჩვეულებრივი ვიდეოებისთვის</string>
   <string name="morphe_caption_link_shorts">გამოიყენეთ იგივე პარამეტრები Shorts-ისთვის</string>
@@ -930,9 +947,9 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_error">საზოგადოების სუბტიტრების ჩატვირთვა ვერ მოხერხდა. მიმდინარე სუბტიტრები შენარჩუნდება</string>
   <string name="morphe_community_captions_ready">ამ ვიდეოსთვის დაყენებულია საზოგადოების სუბტიტრები</string>
   <string name="morphe_captions_about_automatic_visibility_title">ავტომატური ხილვადობა</string>
-  <string name="morphe_captions_about_automatic_visibility_summary">"ნაგულისხმევი პარამეტრები YouTube-ს მიყვება. Shorts-ისთვის განსხვავებული რეჟიმის ასარჩევად, გახსენით \"ავტომატური სუბტიტრები\" და გამორთეთ ოფცია \"გამოიყენეთ იგივე პარამეტრები Shorts-ისთვის\". შეარჩიეთ რეჟიმი თითოეულ ჩანართზე და დააჭირეთ შენახვას.
+  <string name="morphe_captions_about_automatic_visibility_summary">"ნაგულისხმევად YouTube-ს მიჰყვება. Shorts-ისთვის სხვა რეჟიმის არჩევისთვის გახსენით ავტომატური სუბტიტრები და გამორთეთ \"გამოიყენე იგივე პარამეტრი Shorts-ისთვის\". აირჩიეთ რეჟიმი თითოეულ ჩანართზე, შემდეგ შეეხეთ შენახვას.
 
-CC ღილაკი ცვლის ხილვადობას მიმდინარე ვიდეოსთვის. შემდეგი ვიდეო გამოიყენებს თავის ავტომატურ პარამეტრს."</string>
+CC ღილაკი ცვლის მიმდინარე ვიდეოს სუბტიტრების ხილვადობას. თუ ჩართულია \"არხის მიხედვით სუბტიტრების დამახსოვრება\", ჩვეულებრივი ვიდეოს არჩევანი ინახება ამ არხისთვის და გადაფარავს მის ავტომატურ პარამეტრს. არხები, რომლებსაც შენახული არჩევანი არ აქვთ, იყენებენ თავიანთ ავტომატურ პარამეტრს. ჩვეულებრივი ვიდეოს რეჟიმის შეცვლა ან „არხის სუბტიტრების არჩევანის გადატვირთვა“ შენახულ არხის არჩევანს ასუფთავებს."</string>
   <string name="morphe_captions_about_languages_title">ენის პარამეტრები</string>
   <string name="morphe_captions_about_languages_summary">"მოაწყვეტინეთ სასურველი ენები პრიორიტეტულობის მიხედვით. გამოიყენება პირველი ხელმისაწვდომი არჩევანი. აპლიკაციის ენა მიყვება თქვენი აპლიკაციის მიმდინარე ენას; ვიდეოს ორიგინალი ენა მიყვება ვიდეოს და არა ფიქსირებულ ენას.
 
@@ -940,11 +957,13 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
 
 გამოიყენეთ ავტო-თარგმანის მენიუ ფავორიტების მოსაწყობად და იმის ასარჩევად, გამოჩნდეს თუ არა ბოლოდროინდელი ან დამატებითი ენები. შეინახეთ ენის ცვლილებები გასვლამდე."</string>
   <string name="morphe_captions_about_bilingual_title">ორენოვანი სუბტიტრები</string>
-  <string name="morphe_captions_about_bilingual_summary">"აირჩიეთ მეორადი ენა. თუ მოთამაშის მენიუში ორენოვანი სუბტიტრები უკვე ჩართულია, ამან შეიძლება გააქტიუროს თარგმანი რესტარტის შემდეგ.
+  <string name="morphe_captions_about_bilingual_summary">"აირჩიეთ მეორადი ენა. თუ პლეერის მენიუში ორენოვანი სუბტიტრები უკვე ჩართულია, თარგმანი გადატვირთვის შემდეგ შეიძლება გააქტიურდეს.
 
-ატვირთული ტრეკები ინარჩუნებენ თავიანთ ტაიმინგებსა და სტილებს. თუ ტრეკი nedostუფლებელია ან ნელა იტვირთება, ნებისმიერი ენა შეიძლება được თარგმნილ იქნას Google-ის ან Microsoft-ის მიერ. ეს სუბტიტრების ტექსტს გადასცემს სერვისს.
+ატვირთული ტრეკები ინარჩუნებენ თავიანთ დროსა და სტილებს. თუ ტრეკი მიუწვდომელია ან ნელა იტვირთება, ნებისმიერი ენა შეიძლება თარგმნოს Google-მა ან Microsoft-მა. ამ დროს სუბტიტრების ტექსტი სერვისს გადაეცემა.
 
-სტატუსის შეტყობინებები გატყობინებთ, როდესაც მეორე ენა მზადდება ან nedostუფლებელია"</string>
+როდესაც ჩართულია „ორენოვანი სუბტიტრების დამახსოვრება არხის მიხედვით“, პლეერის მენიუში ორენოვანი სუბტიტრების გადამრთველი ინახება მხოლოდ ამ არხისთვის და სხვა არხების ნაგულისხმევ პარამეტრს არ ცვლის. არხები, რომლებსაც შენახული არჩევანი არ აქვთ, ნაგულისხმევ პარამეტრს ინარჩუნებენ.
+
+სტატუსის შეტყობინებები გაცნობებთ, როდესაც მეორე ენა მზადდება ან მიუწვდომელია"</string>
   <string name="morphe_captions_about_stable_title">სუბტიტრების სტაბილური ბლოკები</string>
   <string name="morphe_captions_about_stable_summary">"ჩართეთ სუბტიტრების სტაბილური ბლოკები, რათა მხარდაჭერილ ავტომატურ სუბტიტრებს სრულ ბლოკებად చაიკითხოთ და არა ხშირად ცვალებად ფრაგმენტებად. ბლოკები მიყვება ორიგინალი სუბტიტრების ტაიმინგს, მათ შორის გადახვევის შემდეგაც.
 
@@ -1137,6 +1156,14 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <string name="morphe_dual_captions_enabled_title">ორენოვანი სუბტიტრები</string>
   <string name="morphe_secondary_caption_language_title">მეორადი ენა</string>
   <string name="morphe_secondary_caption_language_summary">ენის არჩევამ შესაძლოა გაააქტიუროს თარგმნა, თუ ჩართულია ორენოვანი სუბტიტრები. ატვირთული ტრეკები ინარჩუნებენ თავიანთ დროსა და სტილებს. პროვაიდერის თარგმანისთვის სუბტიტრების ტექსტი იგზავნება Google-ზე ან Microsoft-ზე</string>
+  <string name="morphe_bilingual_caption_channel_memory_title">არხის მიხედვით ორენოვანი სუბტიტრების დამახსოვრება</string>
+  <string name="morphe_bilingual_caption_channel_memory_summary">ახსოვს ორენოვანი სუბტიტრების გადამრთველი თითოეული არხისთვის ჩვეულებრივ ვიდეოებში. არხები, რომლებსაც შენახული არჩევანი არ აქვთ, და Shorts იყენებენ ნაგულისხმევ გადამრთველს.</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_title">არხის ორენოვანი არჩევანის გადატვირთვა</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_summary">ივიწყებს შენახულ ორენოვანი სუბტიტრების არჩევანს მიმდინარე არხისთვის ან ყველა არხისთვის</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_message">წაიშალოს შენახული ორენოვანი სუბტიტრების არჩევანი მიმდინარე არხისთვის, რათა ის ისევ ნაგულისხმევ გადამრთველს მიჰყვეს, თუ წაიშალოს არჩევანი ყველა არხისთვის?</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_current_done">მიმდინარე არხის ორენოვანი არჩევანი გასუფთავდა</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_empty">ორენოვანი არხის შენახული არჩევანი არ არის</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_done">არხის ორენოვანი არჩევანი გასუფთავდა</string>
   <string name="morphe_stable_caption_blocks_title">სუბტიტრების სტაბილური ბლოკები</string>
   <string name="morphe_stable_caption_blocks_ai_hint">დააჯგუფეთ ავტომატურად გენერირებული სუბტიტრები ბლოკებად, რათა შემცირდეს სიტყვა-სიტყვით ცვლილებები</string>
   <string name="morphe_stable_caption_blocks_summary">აჩვენეთ ავტომატური სუბტიტრები ბლოკებად, როდესაც დრო და სივრცე ამის საშუალებას იძლევა</string>
@@ -1295,6 +1322,9 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <!-- layout.feedviews.glassThumbnailBadgesPatch -->
   <string name="morphe_feed_glass_badges_title">მინაბამბის პატარა სურათების ნიშნები</string>
   <string name="morphe_feed_glass_badges_summary">ფიდის ვიდეოების პატარა სურათებზე არსებული ნიშნები, როგორიცაა ხანგრძლივობა, ნახვების რაოდენობა, მოწონებების რაოდენობა და ღილაკი \"უფრო გვიან ნახვა\", გამოსახულია როგორც მქრქალი მინა. საჭიროებს Android 12-ს ან უფრო ახალ ვერსიას</string>
+  <!-- layout.feedviews.shortsDurationPatch -->
+  <string name="morphe_feed_shorts_duration_title">ხანგრძლივობის ჩვენება Shorts-ის მინიატურებზე</string>
+  <string name="morphe_feed_shorts_duration_summary">Shorts-ის ხანგრძლივობა ჩანს მათ მინიატურებზე ფიდებში. თუ YouTube მას არ ამატებს ფიდში, ის მოიძებნება ეკრანზე გამოჩენილი თითოეული Short-ისთვის</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">რიგში არაფერია</string>
   <string name="morphe_local_queue_empty_hint">გამოიყენეთ \'Play next in queue\' ნებისმიერ ვიდეოზე</string>
@@ -1883,20 +1913,21 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <string name="morphe_hide_timestamp_title">ვიდეოს დროის აღნიშვნის დამალვა</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">სითხისებრი შუშა</string>
-  <string name="morphe_liquid_glass_settings_summary">ნავიგაციის პანელს, მინიფლეერს, მენიუებს, მინიატურების ნიშნებს, snackbar-ს და ფლეერისა და მინიფლეერის ღილაკებს სითხისებრი მინის ეფექტით ხატავს</string>
+  <string name="morphe_liquid_glass_settings_summary">იყენებს თხევადი მინის ეფექტს მინისებრ ნავიგაციის ზოლზე, მინიმიზებულ პლეერზე, მენიუებზე, ესკიზების ნიშნებზე, სნეკბარზე, ზედა ზოლზე და პლეერისა და მინიმიზებული პლეერის ღილაკებზე</string>
   <string name="morphe_liquid_glass_badges_summary">ას applies სითხისებრ შუშას მინიატურების შუშის ნიშნებზე</string>
   <string name="morphe_liquid_glass_badges_title">მინიატურების ნიშნები</string>
   <string name="morphe_liquid_glass_menus_summary">ას applies სითხისებრ შუშას შუშის ფურცლებს, მენიებსა და ფანჯრებს</string>
   <string name="morphe_liquid_glass_menus_title">მენიები და პოპაპები</string>
   <string name="morphe_liquid_glass_miniplayer_summary">გამოიყენებს თხევად შუშას მინიმალისტური მინიმალ-პლეიერისათვის</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">გამოიყენებს თხევად შუშას ნავიგაციის პანელისთვის</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">ას applying სითხისებრ შუშას პლეერის ღილაკებსა და ვიდეოს დროს</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">ას applying თხევად შუშას მოთამაშის ღილაკებს, ვიდეოს დროს და სექბარის მინიატურების ტექსტებს</string>
   <string name="morphe_liquid_glass_miniplayer_buttons_summary">ას applying სითხისებრ შუშას მინიპლეერის ღილაკებს</string>
   <string name="morphe_liquid_glass_quick_actions_summary">ას applying სითხისებრ შუშას სრულეკრანიან სწრაფ მოქმედებებს</string>
   <string name="morphe_liquid_glass_skip_buttons_summary">ას applying სითხისებრ შუშას SponsorBlock-ის გამოტოვების ღილაკებს</string>
   <string name="morphe_liquid_glass_swipe_overlay_summary">ას applying სითხისებრ შუშას სვაიპის კონტროლის ფენას</string>
   <string name="morphe_liquid_glass_heatmap_summary">ას applying სითხისებრ შუშას თერმულ რუკას, რომელიც ჩანს გადახვევისას</string>
   <string name="morphe_liquid_glass_snackbar_summary">სითხისებრ მინის ეფექტს ანიჭებს მინის snackbar-ს</string>
+  <string name="morphe_liquid_glass_top_bar_summary">იყენებს თხევადი მინის ეფექტს მთავარი ლენტის მინისებრ ზედა ზოლზე. ის მოხრილი კიდით მთავრდება და არ ქრება თანდათან</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">აჩვენებს ძებნის ღილაკს ცალკეულ შუშის წრეში</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">ცალკეული ძებნის ღილაკი</string>
   <string name="morphe_liquid_glass_studio_enabled_summary">რთავს ან გამორთავს სითხისებრი შუშის ეფექტს ყველგან</string>
@@ -2074,8 +2105,12 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <string name="morphe_fullscreen_video_alignment_entry_top">ზემოთ</string>
   <string name="morphe_fullscreen_video_alignment_entry_center">ცენტრში</string>
   <string name="morphe_fullscreen_video_alignment_entry_bottom">ქვემოთ</string>
+  <string name="morphe_fullscreen_video_alignment_entry_automatic">ავტომატური (კამერის თავიდანმახ avoiding)</string>
+  <string name="morphe_fullscreen_video_alignment_offset_title">არასავალდებულო 16:9 зміщення</string>
+  <string name="morphe_fullscreen_video_alignment_offset_summary">დატოვეთ 0-ზე, თუ კამერა კვლავ ფარავს ვიდეოს. ანაცვლებს 16:9 ვიდეოებს მითითებული პიქსელებით ჰორიზონტალურ რეჟიმში, ხოლო სხვა პროპორციების ვიდეოებს შესაბამისად. გამოიყენეთ უარყოფითი რიცხვი მათ საპირისპირო მიმართულებით გადასაადგილებლად. არ ახდენს გავლენას იმ ეკრანებზე, სადაც Android აღიქვამს კამერის виріღვეულს</string>
+  <string name="morphe_fullscreen_video_alignment_offset_hint">თუ კამერა ფარავს ვიდეოს, შეცვალეთ \"არასავალდებულო 16:9 зміщення\" სექციაში ვიდეო → სურათი</string>
   <string name="morphe_fullscreen_video_alignment_button_title">ვიდეოს გასწორების ღილაკის ჩვენება</string>
-  <string name="morphe_fullscreen_video_alignment_button_summary">დააჭირეთ ზედა, ცენტრალური და ქვედა მდებარეობების შესაცვლელად სრული ეკრანის რეჟიმში</string>
+  <string name="morphe_fullscreen_video_alignment_button_summary">დააჭირეთ სრულეკრანიან რეჟიმში ზედა, ცენტრალური, ქვედა და ავტომატური მდებარეობების შესაცვლებლად</string>
   <string name="morphe_fullscreen_video_scale_title">სრულეკრანიანი ვიდეოს მასშტაბი</string>
   <string name="morphe_fullscreen_video_scale_ai_hint">გამოიყენეთ მასშტაბირება ან ჩამოჭრა შავი ზოლების მოსაშორებლად და მთელი ეკრანის შესავსებად</string>
   <string name="morphe_fullscreen_video_scale_entry_default">ნაგულისხმები</string>
@@ -2244,6 +2279,12 @@ CC ღილაკი ცვლის ხილვადობას მიმ�
   <string name="morphe_hide_status_bar_mode_entry_always">ყოველთვის</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">დატოვეთ პლეერი ეკრანის ღრუეთის ქვემოთ</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">სტატუსის პანელის დამალვისას, პორტრეტული ვიდეო პლეერი გადაინაცვლებს ეკრანის ღრუეთის ქვემოთ, რის შედეგንም ზედა ნაწილში ცარიელი ზოლი დარჩება. გამორთეთ ეს ფუნქცია, რათა ვიდეომ შეავსოს ეკრანი ღრუეთის უკისკენ</string>
+  <!-- layout.topbar.glassTopBarPatch -->
+  <string name="morphe_top_bar_glass_title">მინისებრი ზედა პანელი</string>
+  <string name="morphe_top_bar_glass_summary">მთავარ გვერდზე ვიდეოები სქროლავს ზედა და სტატუსის პანელების უკან და მათ მეშვეობით ჩანს, როგორც მინის მიღმა. საჭიროა Android 12 ან უფრო ახალი ვერსია</string>
+  <string name="morphe_top_bar_glass_opacity_summary">დაარეგულირეთ მინისებრი ზედა პანელის გამჭვირვალობის დონე (0 არის გამჭვირვალე, 100 არის გაუმჭვირვალე)</string>
+  <string name="morphe_top_bar_glass_fade_title">მინისებრი ზედა პანელის თანდათან გაქრობა</string>
+  <string name="morphe_top_bar_glass_fade_summary">მინის ეფექტი თავსართის ბარის nieco ქვემოთ ვრცელდება და იქ თანდათან ქრება, ნაცვლად იმისა, რომ მკვეთრად დასრულდეს</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">ჩატვირთვის ეკრანის გრადიენტის ჩართვა</string>
   <string name="morphe_gradient_loading_screen_summary">ჩატვირთვის ეკრანზე ერთფეროვანი ფერის ნაცვლად გრადიენტული ფონი გამოჩნდება</string>

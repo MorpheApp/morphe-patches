@@ -212,6 +212,8 @@ Ekspordikaust: %s"</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Peida jaotis „Võite pidada huvitavaks ka“</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Peita riiul \"Sinu allalaaditud failid\"</string>
   <string name="morphe_music_hide_audio_video_toggle_title">Peida heli/video lüliti</string>
+  <string name="morphe_music_hide_player_arrows_title">Peida mängija nooled</string>
+  <string name="morphe_music_hide_player_arrows_summary">Peidab kokkupressimise nupu nooled, laulu pealkirja ja live-lyriikat. Nende puudutamine toimib ikka veel</string>
   <string name="morphe_music_hide_repeat_button_title">Peida kordusnupp</string>
   <string name="morphe_music_hide_shuffle_button_title">Peida juhuesituse nuppu</string>
   <string name="morphe_music_hide_comments_context_title">Peida kontekstisõnum</string>
@@ -650,8 +652,8 @@ Taustal esitamise ajal töötamise tagamiseks sea YouTube Musicu akukasutus vali
   <string name="morphe_discord_rpc_hide_when_paused_summary">Eemalda lug profiilist, kui esitus on peatatud</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_title">Korrasta metaandmed</string>
   <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Eemalda üleliigne info nagu \"Official Video\", \"Remastered\" ja \"- Topic\"</string>
-  <string name="morphe_discord_rpc_animated_artwork_title">Kuva animeeritud kunstiteost</string>
-  <string name="morphe_discord_rpc_animated_artwork_summary">"Kuva laulu animeeritud kunstiteost, kui animeeritud kunstiteos on sisse lülitatud, või lühikest animeeritud eelvaadet, kui esitatakse videot
+  <string name="morphe_discord_rpc_animated_artwork_title">Kuva animeeritud kunstiteos</string>
+  <string name="morphe_discord_rpc_animated_artwork_summary">"Kuva laulu animeeritud kunstiteos, kui animeeritud kunstiteos on sisse lülitatud, või lühikest animeeritud eelvaadet, kui esitatakse videot
 
 Nõuab sisselogimist oma Discordi kontoga"</string>
   <string name="morphe_discord_rpc_show_album_title">Kuva albumi nimi</string>
@@ -758,18 +760,17 @@ Andmebaas on litsentseeritud ODC Open Database License (ODbL) järgi. xoundbyte'
   <string name="morphe_music_lyrics_source_all_disabled">Kõik pakkujad keelatud – sisseehitatud laulusõnad ja sissemoodustatud laulusõnad</string>
   <string name="morphe_music_lyrics_source_reset_title">Lähtestada teenusepakkujate järjekord?</string>
   <string name="morphe_music_lyrics_source_reset_message">Taasta pakkujate vaikejärjestus</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist vajab ka UniDicti. Märgi teenuse \"Chinese and Cantonese characters (UniDict)\" all jaotises \"Offline Dictionary\" olev ruut ning oota, kuni allalaadimine on lõpule jõudnud. Ilma selleta ei saa märkide hääldust määrata.
+  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist vajab ka UniDicti: pakkujas Offline Dictionary märgi \"Hiina ja kantoni tähemärgid (UniDict)\" ja lase sellel enne lõpuni allalaadimisega valmis saada. Ilma selleta ei anna loend, mis loeb tähemärke, ühtegi hääldust.
 
-Märgi loendid, mida Rime Wordlist peaks kasutama, ja puuduta seejärel nuppu \"Salvesta\", et need alla laadida. Lisatud loend eemaldatakse, kui tühjendad selle kõrval oleva märkeruudu.
+Märgi need loendid, mida Rime Wordlist peaks lugema, ja vajuta seejärel Salvesta, et need alla laadida. Lisatud loend eemaldatakse, kui selle märke eemaldad.
 
-Iga loend on sinu enda sõnade häälduste tabel ehk .dict.yaml-fail, mis sisaldab näiteks järgmisi ridu:
+Iga loend on sinu enda sõna-hääldus tabel, .dict.yaml fail, mille read on näiteks:
 字 ham
 典 din2
-
-Esimeses veerus on sõna ja teises selle hääldus. Täiendavaid veerge ja ridu, milles puudub tabulaator, eiratakse."</string>
+Veerud on eraldatud tabulaatoriga: sõna, selle hääldus ja soovi korral selle hääldus kaal. Read, mis algavad märgiga #, ignoreeritakse. Ka päises imporditavad loendid laaditakse alla."</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">Ülaltoodud keele jaoks pole ühtegi Rime\'i sõnaloendit valitud. Koputage keele nimele, et valida loend, või valige keel, mille jaoks on loend saadaval</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">Lisa Rime sõnalist</string>
-  <string name="morphe_music_lyrics_rime_dict_add_hint">.dict.yaml-fail või Zip-arhiiv, mis sisaldab sellist faili ja järgmisi näidisridu: 字 ham ja 典 din2. Loend laaditakse alla, kui märgite selle ja puudutate nuppu „Salvesta“. Litsentsitingimuste kontrollimise eest vastutate ise</string>
+  <string name="morphe_music_lyrics_rime_dict_add_hint">Fail .dict.yaml või selle sisaldav zip-fail, mille read on näiteks 字 ham ja 典 din2. Tabulaatorid eraldavad sõna, selle hääldust ja soovi korral selle hääldus kaalu. Ka päises imporditavad loendid laaditakse alla. Loend laaditakse alla, kui selle märked ja vajutad Salvesta, ning selle litsentsi kontrollimine jääb sinu ülesandeks</string>
   <string name="morphe_music_lyrics_rime_dict_field_code">Keelekood</string>
   <string name="morphe_music_lyrics_rime_dict_field_code_hint">Kaks või kolm tähte, näiteks hak või wuu</string>
   <string name="morphe_music_lyrics_rime_dict_field_label_hint">Kuvatakse häälduse all, näiteks Hakka (Meixian)</string>
@@ -792,6 +793,7 @@ Esimeses veerus on sõna ja teises selle hääldus. Täiendavaid veerge ja ridu,
   <string name="morphe_music_lyrics_rime_dict_ready_toast">Sõnalistid on valmis (%s kirjet)</string>
   <string name="morphe_music_lyrics_rime_dict_building">Loetakse sõnalisti: %s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">Sõnalista allalaadimine ebaõnnestus – puudutage uuesti nuppu Salvesta, et proovida uuesti</string>
+  <string name="morphe_music_lyrics_rime_dict_partial">Sõnaloendid valmis (%1$s kirjet), %2$s ebaõnnestus – proovi uuesti, vajutades uuesti Salvesta</string>
   <string name="morphe_music_lyrics_clear_cache_title">Kustuta salvestatud laulusõnad</string>
   <string name="morphe_music_lyrics_clear_cache_done">Tühjendatud %s MB</string>
   <string name="morphe_music_lyrics_cache_loading_summary">Arvutatakse vahemälu suurust…</string>
@@ -924,7 +926,7 @@ Nõutavad küpsised: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Kuva täisekraani nupp</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Käesoleva lauluteksti käsitsi kerimisel kuvatakse nupp, mis laiendab teksti täisekraanile</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Kaanepilt horisontaalse režiimi täisekraanil</string>
-  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Kuvab horisontaalses režiimis albumi kaanepildi lüürikate kõrval; lülitage välja, et lüürikad kasutaksid kogu laiaust</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Näitab albumi kaant sõnade kõrval maastikurežiimis; väljalülitamisel kasutavad sõnad kogu laiust. Kaas toimib lihtsate esitusjuhtimistena: pühkimine vasakule või paremale jätab loo vahele, pühkimine üles või alla lülitab pealkirja ja esitaja, puudutus mängib või peatab ning pikk vajutus vahetab kaanestiile</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Täisekraani laulutekst</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Lahku täisekraanilt</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Luba transliteratsioon</string>
@@ -946,7 +948,6 @@ Nõutavad küpsised: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_custom_font_title">Laulusõnade kohandatud font</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">Vaikimisi süsteemifont (puudutage, et laadida üles .ttf või .otf fontifail)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Aktiivne font: %s</string>
-  <string name="morphe_music_lyrics_custom_font_dialog_message">Laadige oma seadme mälust üles .ttf või .otf fontifail (näiteks SF Pro Bold, Inter Bold või Inter ExtraBold), et seda laulusõnade vaates kasutada</string>
   <string name="morphe_music_lyrics_custom_font_choose">Laadi font üles</string>
   <string name="morphe_music_lyrics_custom_font_reset">Lähtesta vaikeväärtusele</string>
   <string name="morphe_music_lyrics_custom_font_applied">Kohandatud laulusõnade font rakendatud: %s</string>
@@ -1006,9 +1007,10 @@ Nõutavad küpsised: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">Sõnmapilve erinimed</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">Nimed, mis on kohalikust sõnmapilvest välja jäetud. Puudutage, et redigeerida</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">Erinimed (eraldatud komaga, tühiku või rea vahega)</string>
+  <string name="morphe_music_lyrics_tuning_params_title">Visuaalsed häälestusparameetrid</string>
+  <string name="morphe_music_lyrics_tuning_params_summary">Peenhäälesta sõnade animatsiooni, suurust ja vahesid</string>
   <string name="morphe_music_lyrics_cover_style_params_title">Kaanestuse stiili parameetrid</string>
-  <string name="morphe_music_lyrics_cover_style_params_summary">Kõik coveri eelseadistuse parameetrid ühes JSON-is. Muutmiseks puudutage</string>
-  <string name="morphe_music_lyrics_cover_style_params_label">Parameetride JSON</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">Peenhäälesta iga kaanestiili välimust</string>
   <string name="morphe_music_lyrics_share_story_loading">Luuakse lugu…</string>
   <string name="morphe_music_lyrics_share_story_failed">Lugu ei õnnestunud luua</string>
   <string name="morphe_music_lyrics_share_source_line">Loodud %s abil</string>
@@ -1049,7 +1051,6 @@ Nõutavad küpsised: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_word_sync_title">Tõsta esile sünkroonitud sõnad või silbid</string>
   <string name="morphe_music_lyrics_word_sync_summary">Eelista sõna-sõnalt esitatud laulusõnu, kui need on saadaval. Kui laulusõnad sisaldavad ajastust, tõstetakse iga sõna või silp esile muusikaga samas taktis</string>
   <string name="morphe_music_lyrics_word_animation_mode_title">Sõna esiletõstmise stiil</string>
-  <string name="morphe_music_lyrics_word_anim_style_label">Esiletõstuse stiil</string>
   <string name="morphe_music_lyrics_word_anim_smooth">Sile üleminek ja sära</string>
   <string name="morphe_music_lyrics_word_anim_smooth_desc">Pehme gradientne liheglus koos õrna tõstmis-, suurendamis- ja säramisefektiiga püsivate sõnade puhul</string>
   <string name="morphe_music_lyrics_word_anim_sharp">Terav üleminek</string>
@@ -1058,16 +1059,18 @@ Nõutavad küpsised: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_word_anim_character_desc">Valgustab iga sõna või üksuse korraga, kui selle aegamärk algab</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Esiletõstab ainult aktiivset sõna ja hämardab varem olnud sõnad uuesti</string>
+  <string name="morphe_music_lyrics_animation_style_title">Animatsioonistiil</string>
+  <string name="morphe_music_lyrics_animation_style_summary">Sõna esiletõstmise ja kerimise animatsioon</string>
+  <string name="morphe_music_lyrics_animation_word_sync_off_hint">Sõna-haaval sõnade sisselülitamine, et valida esiletõstmise stiil</string>
   <string name="morphe_music_lyrics_scroll_animation_title">Kerimise animatsioon</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">Lihtne</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Spring</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Relaxed</string>
-  <string name="morphe_music_lyrics_scroll_animation_style_label">Animatsiooni stiil</string>
   <string name="morphe_music_lyrics_scroll_animation_simple_desc">Liigutab kõiki ridu koos otsese kerimisega, säästes aeglasemate seadmete akut</string>
   <string name="morphe_music_lyrics_scroll_animation_spring_desc">Liigutab iga rida veidi pärast seda, mis asub selle kohal, sujuva vedrukõveraga</string>
   <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Kerib aeglasemalt, pehme lainega, ja hoiab mitteaktiivsed read täissuuruses</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Hägusta passiivseid ride</string>
-  <string name="morphe_music_lyrics_blur_inactive_summary">Hägustab pehmetilt kõiki read, mida parasjagu ei laulda, ning mida kaugemal on, hägustus tugevam (Android 12 ja uuem). Enne Androidit 12 jäävad mitteaktiivsed read teravaks</string>
+  <string name="morphe_music_lyrics_blur_inactive_summary">Pehmelt hägustab iga rea, mida praegu ei laulda, ja seda rohkem, mida kaugemal see on (Android 12 ja uuemad). Ulatust ja tugevust saab muuta menüüs Visuaalsed häälestusparameetrid. Enne Android 12 jäävad mitteaktiivsed read teravaks</string>
   <string name="morphe_music_lyrics_gap_dots_title">Näita instrumentaalset vaheosa punkte</string>
   <string name="morphe_music_lyrics_gap_dots_summary">Näitab pika instrumentaalpausi ajal ridade vahel kolme punkti, mis pausi lõppedes täituvad</string>
   <string name="morphe_music_lyrics_focus_spotlight_title">Tuhmista kaugemad jooned veelgi</string>
@@ -1102,8 +1105,13 @@ Nõutavad küpsised: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_panel_bg_photo_applied">Lauluteksti kohandatud taustafoto on salvestatud</string>
   <string name="morphe_music_lyrics_appearance_separate_title">Paneel ja täisekraan eraldi</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Kasuta lauluteksti paneeli ja täisekraani jaoks erinevaid taustastiile</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">Kasuta laulusõnade paneeli ja täisekraani jaoks erinevat tekstisuurust ja värvi</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Kasuta sõnade paneeli ja täisekraani sõnade jaoks erinevat tekstistiili</string>
+  <string name="morphe_music_lyrics_surface_panel">Paneel</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Täisekraan</string>
+  <string name="morphe_music_lyrics_surface_pair_summary">Paneel: %1$s · Täisekraan: %2$s</string>
+  <string name="morphe_music_lyrics_panel_bg_scope_both_short">Mõlemad</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Dünaamiline (animeeritud)</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dünaamiline (staatiline)</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Teksti värv</string>
   <string name="morphe_music_lyrics_text_color_auto">Albumi värv</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Merevaik</string>
@@ -1154,7 +1162,7 @@ Nõutavad küpsised: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_mini_encapsulation_title">Laulusõnade rea vorming</string>
   <string name="morphe_music_lyrics_mini_encapsulation_summary">Laulusõnade rea vorming Miniplayeris ja MediaSessionis. {lrc} tähistab rida ja {n} seda, mitu korda järjest seda lauldakse. Koolonite vahel olev tekst kuvatakse ainult siis, kui rida kordub. Kooloni märkimiseks kasuta \\:</string>
   <string name="morphe_music_lyrics_mini_encapsulation_invalid">Vorming peab sisaldama {lrc}</string>
-  <string name="morphe_music_lyrics_mini_track_format_menu_summary">Esitaja-rea mall ja animatsiooni ajastus</string>
+  <string name="morphe_music_lyrics_mini_track_format_menu_summary">Pealkirja ja esitaja rea vorming minimeeritud esitajas ja MediaSessionis ning animatsiooni ajastus</string>
   <string name="morphe_music_lyrics_mini_artist_min_label">Minimaalne ekraaniaeg (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_max_label">Maksimaalne ekraaniaeg (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Ainult mitmerealiste animatsioonide puhul. Hoia iga kaadrit vähemalt minimaalse kestuse vältel. Maksimaalse kestuse korral liigu edasi järgmisele reale, isegi kui laulusõnad jäävad samaks</string>
@@ -1187,9 +1195,18 @@ Kehtib mõlema piirmäära puhul. Väärtuse 1,75 korral arvestatakse nelja täi
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Eemaldab laulusõnade ridade lõpust punktid, komad, koolonid ja semikoolonid. Küsimärgid, hüüumärgid, mitmikpunktid, jutumärgid ja sulud jäetakse alles</string>
   <string name="morphe_music_lyrics_han_form_title">Hiina vormi konverteerimine</string>
   <string name="morphe_music_lyrics_han_form_summary">Kui see on sisse lülitatud, järgib see teie tõlke sihtkeelt, et konverteerida lüüblikud lihtsustatud ja traditsioonilise kirjutamise vahel</string>
-  <string name="morphe_music_lyrics_text_size_title">Teksti suurus ja värv</string>
-  <string name="morphe_music_lyrics_text_size_summary">Laulusõnade teksti suurus ja värv</string>
+  <string name="morphe_music_lyrics_text_size_title">Tekstistiil</string>
+  <string name="morphe_music_lyrics_text_size_summary">Sõnade teksti kirjatüüp, suurus ja värv</string>
   <string name="morphe_music_lyrics_text_size_section_label">Teksti suurus</string>
+  <string name="morphe_music_lyrics_timing_offset_title">Ajastuse nihe</string>
+  <string name="morphe_music_lyrics_timing_offset_summary">Üldine, minimeeritud esitaja ja väljundseadme ajastuse nihe</string>
+  <string name="morphe_music_lyrics_timing_offset_hint">Ainult praeguse loo ajastuse nihke määramiseks pühi sõnade paneeli all olevatel nuppudel horisontaalselt</string>
+  <string name="morphe_music_lyrics_device_offset_title">Väljundseadme ajastuse nihe</string>
+  <string name="morphe_music_lyrics_device_offset_summary">Praegune väljund: %s</string>
+  <string name="morphe_music_lyrics_device_offset_hint">Salvestatakse iga heliväljundi jaoks ja kasutatakse uuesti, kui väljund ühendatakse. Kasuta positiivset väärtust, kui sõnad käivad selles väljundis laulust ette</string>
+  <string name="morphe_music_lyrics_device_offset_none">Praegune väljund: teadmata või võrgukõlar</string>
+  <string name="morphe_music_lyrics_device_offset_speaker">Telefoni kõlar</string>
+  <string name="morphe_music_lyrics_device_offset_wired">Juhtmega kõrvaklapid</string>
   <string name="morphe_music_lyrics_offset_ms_title">Globaalne ajaline nihe</string>
   <string name="morphe_music_lyrics_offset_ms_summary">Sünkroonitud laulusõnad järgivad taasesitust. Kui need lähevad paigast, korrigeeri ajalist nihet. Nihuta sünkroonitud laulusõnu edasi või tagasi. Kasuta positiivset väärtust, kui laulusõnad jõuavad laulust ette</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"Liiguta horisontaalselt, et määrata ajutine nihke
@@ -1269,6 +1286,15 @@ Laulutekstid pärinevad kolmandate osapoolte teenustest, mis ei ole Morphega seo
   <string name="morphe_music_lyrics_translation_provider_title">Tõlge</string>
   <string name="morphe_music_lyrics_romanization_provider_title">Romaniseerimine või transliteratsioon</string>
   <string name="morphe_music_lyrics_romanization_provider_ai_hint">Vali keel, mille puhul kuvatakse märkide kohal furigana või hääldusjuhendid</string>
+  <string name="morphe_music_lyrics_text_size_ai_hint">Sõnade teksti stiil: fondi suurus sp-des, teksti värv (vaikimisi valge, albumi värv, Amber, Coral, Mint, Sky, Lavender, Warm white, Black, kohandatud värv) ja kohandatud üleslaaditud ttf- või otf-font, paneeli ja täisekraani jaoks eraldi või koos</string>
+  <string name="morphe_music_lyrics_panel_bg_mode_ai_hint">Sõnade taustastiil: vaikimisi, dünaamiline hägustus (animeeritud või staatiline), albumi kaas, ühtlane värv, kohandatud foto või animeeritud pilt; dünaamilise tausta animeerimine; taustavärvi eelseaded ja kohandatud värv; paneeli ja täisekraani taust eraldi</string>
+  <string name="morphe_music_lyrics_animation_style_ai_hint">Sõna esiletõstmise stiil (Sujuv, Terav, Tähemärk, Karaoke) ja kerimise animatsioon (Lihtne, Vedru, Rahulik)</string>
+  <string name="morphe_music_lyrics_save_format_ai_hint">Mis failid sõnade salvestamisel kirjutatakse: ainult algne allikafail, TTML, LRC või kõik vormingud</string>
+  <string name="morphe_music_lyrics_mini_char_limit_ai_hint">Minimeeritud esitaja sõnapiirangud: maksimaalne tähemärkide arv sõnarea kohta, esitaja nime pikkus ja rea laiuse kaal</string>
+  <string name="morphe_music_lyrics_mini_track_format_ai_hint">Minimeeritud esitaja loo mall ning esitaja kuvamise minimaalne ja maksimaalne aeg millisekundites</string>
+  <string name="morphe_music_lyrics_translation_language_ai_hint">Sõnade tõlgete sihtkeel, sh jaapani ruby furigana ja kohalikud sõnaraamatud Kuromoji, Sudachi, Unidict, Pinyin, Jieba, CLDR</string>
+  <string name="morphe_music_lyrics_romanize_language_ai_hint">Keel sõnade romaniseerimiseks ja hääldusjuhenditeks, sh jaapani ruby, Kuromoji, Sudachi ja CLDR lugemisstiil</string>
+  <string name="morphe_music_lyrics_timing_offset_ai_hint">Sünkroonitud sõnade, minimeeritud esitaja ja MediaSessioni järgmise rea üldine ajastuse nihe, automaatselt helimarsruudi muutumisel rakendatav väljundseadme ajastuse nihe ning sõnade pühkimisega seatud ajutine lauluspetsiifiline nihe</string>
   <string name="morphe_music_lyrics_romanization_provider_local">Võrguväline sõnastik</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">Rime Wordlist</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">ICU transliteraator</string>
@@ -1621,6 +1647,35 @@ Laulutekstid pärinevad kolmandate osapoolte teenustest, mis ei ole Morphega seo
   <string name="morphe_music_smart_downloads_only_opened">Ainult avatud, unustatakse pärast tänast päeva</string>
   <string name="morphe_music_smart_downloads_clear_opened">Tühjenda esitamata</string>
   <string name="morphe_music_smart_downloads_toast_opened_cleared">%s esitamata laulu tühjendatud</string>
+  <string name="morphe_music_smart_downloads_sync_category_title">Pilvevarundamine &amp; sünkroniseerimine</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_title">Google konto sünkroniseerimine</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_summary">Varunda ja taasta automaatselt Nutikate allalaadimiste laulud koos nende nimede, meeldivate märgistuste ja esitusajal teie YouTube konto privaatse playliste kirjelduse</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_title">Automaatne varundamine</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_daily">Kord päevas</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_weekly">Iganädalane</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_monthly">Kord kuus</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_manual">Ainult käsitsi</string>
+  <string name="morphe_music_smart_downloads_sync_now_title">Varunda kohe</string>
+  <string name="morphe_music_smart_downloads_sync_now_summary">Salvesta Smart downloads\'i laulud oma kontole</string>
+  <string name="morphe_music_smart_downloads_sync_never">Viimane varundus: puudub</string>
+  <string name="morphe_music_smart_downloads_sync_last_format">Viimane varundus: %s</string>
+  <string name="morphe_music_smart_downloads_restore_now_title">Taasta Google\'i kontolt</string>
+  <string name="morphe_music_smart_downloads_restore_now_summary">Lisa varunduse laulud selle seadme lauludele</string>
+  <string name="morphe_music_smart_downloads_sync_backing_up">Smart downloads\'i varundamine…</string>
+  <string name="morphe_music_smart_downloads_sync_restoring">Kontol otsitakse varundust…</string>
+  <string name="morphe_music_smart_downloads_sync_session_not_ready">Logi sisse ja ava avaleht või esita enne laul, seejärel proovi uuesti</string>
+  <string name="morphe_music_smart_downloads_sync_backup_success">%s Smart downloads\'i laulu on varundatud sinu kontole</string>
+  <string name="morphe_music_smart_downloads_sync_backup_failed">Varundamine ebaõnnestus. Kontrolli ühendust ja proovi uuesti</string>
+  <string name="morphe_music_smart_downloads_sync_restore_failed">Taastamine ebaõnnestus. Kontrolli ühendust ja proovi uuesti</string>
+  <string name="morphe_music_smart_downloads_sync_no_songs">Smart downloads\'il pole varundamiseks laule</string>
+  <string name="morphe_music_smart_downloads_sync_no_backup_found">Sellelt kontolt ei leitud varundust</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_title">Varundust ei leitud</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_message">"Selle seadme varundusesitusloendit ei leitud sellelt kontolt. See on muudetud või kustutatud või on sisse logitud mõnele teisele kontole.
+
+Kas kasutada edaspidi varundamiseks seda kontot?"</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">Hei, olen tagasi sinu lemmikutega! Taastati %1$s laulu (%2$s järjekorras allalaadimiseks).</string>
+  <string name="morphe_music_smart_downloads_sync_banner_title">Hei, olen tagasi sinu lemmikutega!</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">Mul oli ka sinust puudu! Sinu lemmikud Smart downloads\'i laulud on taas siin.</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">näiteks peida uuendamise nuppu, näita lüürikuid, äära hüppa reklaamsegmente</string>
   <string name="morphe_settings_assistant_offtopic_note">Leian ainult seadeid YouTube Musici rakenduse kohandamiseks ja modifitsemiseks. Proovige midagi nagu \"peida uuendamise nuppu\" või \"näita lüürikuid\"</string>

@@ -66,6 +66,9 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 болон VP9</string>
   <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 болон AV1</string>
   <string name="morphe_cast_ad_free_failed">%s рүү Cast хийж чадсангүй</string>
+  <string name="morphe_cast_ad_free_min_quality_title">Cast-ийн доод чанар</string>
+  <string name="morphe_cast_ad_free_min_quality_summary">Боломжтой тохиолдолд энэ эсвэл түүнээс дээш чанарыг ашиглана. Өндөр тохиргоо нь буферинг үүсгэж болзошгүй</string>
+  <string name="morphe_cast_ad_free_min_quality_entry_none">Доод хязгааргүй</string>
   <string name="morphe_cast_ad_free_no_streams">Энэхүү видеог заргүйгээр Cast хийх боломжгүй. Шууд дамжуулалтыг дэмжихгүй</string>
   <string name="morphe_cast_ad_free_notification_channel">Заргүйгээр Cast хийх</string>
   <string name="morphe_cast_ad_free_pause">Түр зогсоох</string>
@@ -73,6 +76,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_preparing">Видеог %s-д зориулж бэлдэж байна</string>
   <string name="morphe_cast_ad_free_quality_title">Видеоны чанар</string>
   <string name="morphe_cast_ad_free_quality_summary">Cast төхөөрөмж рүү хамгийн өндөр чанараар илгээнэ. Сүлжээ удаашрах үед чанар буурч тоглогдоно</string>
+  <string name="morphe_cast_ad_free_read_ahead_title">Cast хийх үед урьдчилан буферинг хийх</string>
+  <string name="morphe_cast_ad_free_read_ahead_summary">Холболтын хоцрогдол ихтэй үед чанар буурахыг багасгахын тулд 20 секунд хүртэлх хэсгийг урьдчилан ачаална. Урагшлах үед нэмэлт дата зарцуулагдаж болзошгүй</string>
   <string name="morphe_cast_ad_free_stop">Cast-ийг зогсоох</string>
   <string name="morphe_disable_tv_autoconnect_title">ЗҮГээр ТВ холболтыг идэвхгүй болгох</string>
   <string name="morphe_disable_tv_autoconnect_summary">Аппликейшн нь ижил бүртгэлтэй, видео тоглуулж буй ТВ-д автоматаар холбогдохгүй бөгөөд ТВ-ийн алсаа удирдлагыг нээхгүй</string>
@@ -241,6 +246,8 @@ Discord бүртгэлээрээ нэвтрэх шаардлагатай"</strin
   <string name="morphe_hold_gesture_press_to_swipe_dialog_title">\"Дарлаад гүйлгэх\" идэвхтэй байна</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">\"Дарлаад гүйлгэх\"-ийг унтраах</string>
   <string name="morphe_hold_gesture_screen_unlock">Түгжээг тайлахын тулд товшино уу</string>
+  <string name="morphe_hold_gesture_slide_to_seek_summary">Гүйлгэж хайх тохиргоо асаалттай үед ашиглагддаггүй</string>
+  <string name="morphe_hold_gesture_slide_to_seek_toast">Гүйлгэж хайх тохиргоо асаалттай үед дарах дохиог ашиглах боломжгүй</string>
   <string name="morphe_hold_gesture_speed_max_title">Хамгийн их хурд</string>
   <string name="morphe_hold_gesture_speed_max_summary">Чирэх үед хүрч болох хамгийн их хурд (8 хүртэл)</string>
   <string name="morphe_hold_gesture_speed_min_title">Хамгийн удаан хурд</string>
@@ -848,7 +855,7 @@ Discord бүртгэлээрээ нэвтрэх шаардлагатай"</strin
   <string name="morphe_glass_player_control_buttons_title">Тоглуулах хяналтын шилэн дэвсгэр</string>
   <string name="morphe_glass_player_control_buttons_summary">Тоглуулагчийн удирдлагын арын дэвсгэрийг бүрсийгээр зурна. Хаана ашиглахыг доороос сонгоно уу. Android 12 эсвэл түүнээс хойшхий хувилбар шаардлагатай</string>
   <string name="morphe_glass_player_controls_player_buttons_title">Тоглуулагчийн товчнууд</string>
-  <string name="morphe_glass_player_controls_player_buttons_summary">Тоглуулагчийн товчнууд болон видеоны хугацааг шилэн мэтээр зурна</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Тоглогчийн товчлуур, видеоны хугацаа болон хайх хэсгийн миниатүрүүдийн текстийг шилэн эффекттэйгээр зурна</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_title">Багасагдсан тоглуулагчийн товчнууд</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Минималист багасагдсан тоглуулагчийн товчнуудыг шилэн мэтээр зурж, бүх багасагдсан тоглуулагчийн товчнуудад шилэн эффект ашиглах боломжийг олгоно</string>
   <string name="morphe_glass_player_controls_quick_actions_title">Дэлгэц дүүрэн хурдан үйлдлүүд</string>
@@ -883,6 +890,16 @@ Discord бүртгэлээрээ нэвтрэх шаардлагатай"</strin
   <string name="morphe_auto_captions_style_entry_4">Дууг хаасан үед харуулах</string>
   <string name="morphe_caption_known_audio_languages_title">Мэдэх хэлнүүд</string>
   <string name="morphe_caption_known_audio_languages_summary">Таны мэддэг хэлнүүдийн автоматаар үүсгэсэн хадмал хуудсыг нуух</string>
+  <string name="morphe_caption_channel_memory_title">Суультыг суваг тус бүрээр санах</string>
+  <string name="morphe_caption_channel_memory_summary">Энгийн видеонуудын суваг бүрт суультыг асаах эсвэл унтраах гэсэн таны сонголтыг санана. Сонголт хадгалаагүй сувгууд автоматаар тохируулгааг ашиглана.</string>
+  <string name="morphe_caption_channel_memory_reset_title">Сувгийн суультын сонголтыг шинэчлэх</string>
+  <string name="morphe_caption_channel_memory_reset_summary">Одоогийн суваг эсвэл бүх сувгийн хадгалагдсан суультын сонголтыг устгах</string>
+  <string name="morphe_caption_channel_memory_reset_message">Одоогийн сувгийн хадгалагдсан суультын сонголтыг устгаж, дахин автомат тохиргоог дагах уу, эсвэл бүх сувгийн сонголтыг устгах уу?</string>
+  <string name="morphe_caption_channel_memory_current_channel">Одоогийн суваг</string>
+  <string name="morphe_caption_channel_memory_all_channels">Бүх сувгууд</string>
+  <string name="morphe_caption_channel_memory_reset_current_done">Одоогийн сувгийн хадмал орчуулгын сонголт цуцлагдлаа</string>
+  <string name="morphe_caption_channel_memory_reset_empty">Сувгийн хадмал орчуулгын сонголт хадгалаагүй байна</string>
+  <string name="morphe_caption_channel_memory_reset_done">Сувгийн хадмал орчуулгын сонголтууд цуцлагдлаа</string>
   <string name="morphe_caption_regular_videos">Энгийн видеонууд</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">Энгийн видеотой адил</string>
   <string name="morphe_caption_link_shorts">Shorts-т ижил тохиргоог ашиглах</string>
@@ -930,9 +947,9 @@ Discord бүртгэлээрээ нэвтрэх шаардлагатай"</strin
   <string name="morphe_community_captions_error">Нитийн хартулгааг ачаалж чадсангүй. Одоогийн хартулгаа хэвээр үлдэнэ</string>
   <string name="morphe_community_captions_ready">Энэхүү видеод олон нийтийн хадмал орчуулга тохируулав</string>
   <string name="morphe_captions_about_automatic_visibility_title">Автомат харагдах байдал</string>
-  <string name="morphe_captions_about_automatic_visibility_summary">"Анхны тохиргоо нь YouTube-ийг дагана. Shorts-т өөр горил choose хийхийн тулд Автомат хадмал гарчгийг нээж \"Shorts-т ижил тохиргоог ашиглах\" гэдгийг унтраагаарай. Таб тус бүрээр горил сонгоод Хадгалах товчийг дарна уу.
+  <string name="morphe_captions_about_automatic_visibility_summary">"Анхны тохиргоо нь YouTube-ийг дагана. Shorts-д өөр горим сонгохын тулд Автомат хадмал орчуулгыг нээж \"Shorts-д ижил тохиргоог ашиглах\" гэснийг унтраана уу. Таб бүрээс горимыг сонгоод, Хадгалах товчийг дарна уу.
 
-CC товчлуур нь тухайн видеоны харагдах байдлыг өөрчилнө. Дараагийн видео нь өөрийн автомат тохиргоог ашиглана."</string>
+CC товчлуур нь одоогийн видеоны харагдах байдлыг өөрчилнө. \"Суваг бүрээр хадмал орчуулгыг санаж байх\" тохиргоог идэвхжүүлснээр ердийн видеоны сонголтууд тухайн сувагт хадгалагдаж, автоматаар тохируулагдсан тохиргоог дагатална. Хадгалагдсан сонголтгүй сувгууд нь өөрийн автомат тохиргоогоо ашиглана. Ердийн видеоны горимыг өөрчлөх эсвэл \"Сувгийн хадмал орчуулгын сонголтыг шинэчлэх\" функцийг ашигласнаар хадгалагдсан сувгийн сонголтууд цуцлагдана."</string>
   <string name="morphe_captions_about_languages_title">Хэлний сонголт</string>
   <string name="morphe_captions_about_languages_summary">"Гол хэлнүүдийг тэргүүлэх дарааллаар нь эрэмбэлнэ. Боломжтой эхний сонголтыг ашиглана. Аппликейшний хэл нь таны одоогийн аппликейшний хэлийг дагана; Видеоны эх хэл нь тогтмол хэлээс илүү видеог дагаж тохируулагддаг.
 
@@ -940,11 +957,13 @@ CC товчлуур нь тухайн видеоны харагдах байдл
 
 Дуртай хэлнүүдээ эрэмбэлэхийн тулд болон сүүлийн үеийн эсвэл нэмэлт хэлнүүдийг харуулах эсэхээ сонгохын тулд \"Автоматаар орчуулах\" цэсийг ашиглана. Гарахын өмнө хэлний өөрчлөлтөө хадгалаарай."</string>
   <string name="morphe_captions_about_bilingual_title">Хоёр хэлтэй хадмал орчуулга</string>
-  <string name="morphe_captions_about_bilingual_summary">"Туслах хэлийг сонгоно уу. Хэрэв тоглуулагчийн цэсэнд хоёр хэлтэй хадмал орчуулга аль хэдийн идэвхжсэн бол энэ нь дахин ачааллах үед орчуулгыг идэвхжүүлж болно.
+  <string name="morphe_captions_about_bilingual_summary">"Туслах хэл сонгоно уу. Хэрэв тоглуулагчийн цэсэнд Хоёр хэлтэй хадмал орчуулга аль хэдийн идэвхжсэн бол, дахин ачаалсны дараа орчуулгыг идэвхжүүлж болно.
 
-Ачаалсан трейсүүд нь хугацаа болон хэв маягаа хадгална. Хэрэв трейс олдохгүй эсвэл удаан ачаалагдвал аль нэг хэлийг Google эсвэл Microsoft-оор орчуулж болно. Энэ нь хадмал орчуулгын текстийг тухайн үйлчилгээ рүү илгээнэ.
+Угじた трекүүд нь хугацаа болон хэв маягаа хадгална. Хэрэв трек олдохгүй эсвэл удаан ачаалбал, аль нэг хэлийг Google эсвэл Microsoft-оор орчуулж болно. Энэ нь хадмал орчуулгын текстийг тухайн үйлчилгээ рүү илгээнэ.
 
-Төлөв байдлын мэдээллүүд нь хоёр дахь хэлийг бэлдэж байгаа эсвэл олдохгүй байгааг мэдэгдэнэ"</string>
+Сувгийн бүрээр хоёр хэлтэй хадмал орчуулгыг санахаар тохируулбал, тоглуулагчийн цэсний Хоёр хэлтэй хадмал орчуулга шилжүүлэгч нь бусад сувгуудын үндсэн тохиргоог өөрчлөхгүйгээр зөвхөн тухайн сувагт хадгалагдана. Сонголт хадгалаагүй сувгууд үндсэн тохиргоог хэвээр үлдээнэ.
+
+Төлөв байдлын мэдээллүүд нь хоёр дахь хэлийг бэлдэж байгаа эсвэл боломжгүй байгааг мэдэгдэнэ"</string>
   <string name="morphe_captions_about_stable_title">Тогтвортой хадмал орчуулгын блокууд</string>
   <string name="morphe_captions_about_stable_summary">"Дэмжигдсэн автомат хадмал орчуулгыг байнга өөрчлөгддөг хэсгүүдийн оронд бүрэн блокуудаар уншихын тулд Тогтвортой хадмал орчуулгын блокуудыг идэвхжүүлнэ. Блокууд нь хайлт хийсний дараа ч эх хадмал орчуулгын цаг хугацааг дагана.
 
@@ -1137,6 +1156,14 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_dual_captions_enabled_title">Хоёр хэлтэй хадмал орчуулга</string>
   <string name="morphe_secondary_caption_language_title">Туслах хэл</string>
   <string name="morphe_secondary_caption_language_summary">Хоёр хэлтэй хадмал орчуулга асаалттай бол хэл сонгох нь орчуулгыг идэвхжүүлж болно. Хуулагдсан замууд нь хугацаа болон хэв маягаа хадгална. Үйлчилгээ үзүүлэгчийн орчуулгын хувьд хадмал орчуулгын текст Google эсвэл Microsoft руу илгээгдэнэ</string>
+  <string name="morphe_bilingual_caption_channel_memory_title">Сувгийн бүрээр хоёр хэлтэй хадмал орчуулгыг санахаар тохируулах</string>
+  <string name="morphe_bilingual_caption_channel_memory_summary">Энгийн видеонуудын суваг бүрийн Хоёр хэлтэй хадмал орчуулга шилжүүлэгчийг санана. Сонголт хадгалаагүй сувгууд болон Shorts-т үндсэн шилжүүлэгч ашиглагдана.</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_title">Сувгийн хоёр хэлтэй сонголтуудыг шинэчлэх</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_summary">Одоогийн суваг эсвэл бүх сувгуудын хадгалагдсан хоёр хэлтэй хадмал орчуулгын сонголтыг устгах</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_message">Одоогийн сувгийн хадгалсан хоёр хэлний хадмал сонголтыг устгаж, үндсэн тохиргоог дагах уу, эсвэл бүх сувгийн сонголтыг устгах уу?</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_current_done">Одоогийн сувгийн хоёр хэлний сонголтыг устгалаа</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_empty">Сувгийн хоёр хэлний сонголт хадгалагдаагүй байна</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_done">Сувгийн хоёр хэлний сонголтуудыг устгалаа</string>
   <string name="morphe_stable_caption_blocks_title">Тогтвортой хадмал текстийн блокууд</string>
   <string name="morphe_stable_caption_blocks_ai_hint">Үг бүрээр өөрчлөгдөх тохиолдлыг багасгахын тулд автоматаар үүсгэсэн хадмал орчуулгануудыг блок болгон бүлэглэх</string>
   <string name="morphe_stable_caption_blocks_summary">Хугацаа болон зай зөвшөөрөх үед автомат хадмал орчуулгануудыг блокоор харуулах</string>
@@ -1295,6 +1322,9 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <!-- layout.feedviews.glassThumbnailBadgesPatch -->
   <string name="morphe_feed_glass_badges_title">Шилэн жижиг зурагт тэмдгүүд</string>
   <string name="morphe_feed_glass_badges_summary">Фүүдийн видеонуудын жижиг зураг дээрх үргэлжлэх хугацаа, хандалтын тоо, лайкны тоо болон \"Дараа үзэх\" товчлуур зэрэг тэмдгүүдийг бүрсийгээр зурна. Android 12 эсвэл түүнээс хойшхи хувилбар шаардлагатай</string>
+  <!-- layout.feedviews.shortsDurationPatch -->
+  <string name="morphe_feed_shorts_duration_title">Shorts-ын thumbnails дээр үргэлжлэх хугацааг харуулах</string>
+  <string name="morphe_feed_shorts_duration_summary">Shorts-ын үргэлжлэх хугацааг feed-ийн thumbnails дээр харуулна. Хэрэв YouTube үүнийг feed-д багтаагаагүй бол дэлгэцэн дээр гарч ирэх Short бүрийн хугацааг тус бүрээр нь татаж авна</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Дарааллалд юу ч байхгүй байна</string>
   <string name="morphe_local_queue_empty_hint">Дурын видео дээр \'Дарааллын дараа тоглуулах\'-ыг ашиглана уу</string>
@@ -1883,20 +1913,21 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_hide_timestamp_title">Видеоны цаг хугацааг нуух</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">Шилэн шингэн</string>
-  <string name="morphe_liquid_glass_settings_summary">Шилэн навигацийн мөр, жижиг тоглуулагч, цэсүүд, тумбнейлийн тэмдгүүд, snackbar болон тоглуулагч ба жижиг тоглуулагчийн товчлуурыг шингэн шилээр зурна</string>
+  <string name="morphe_liquid_glass_settings_summary">Шилэн навигацийн самбар, миниплеер, цэсүүд, жижиг зургийн тэмдэгүүд, snackbar, дээд самбар, плеер болон миниплеерийн товчлууруудыг шингэн шил хэлбэрээр зурна</string>
   <string name="morphe_liquid_glass_badges_summary">Шилэн miniature-ын тэмдэглэгээнд шилэн шингэн эффект оруулна</string>
   <string name="morphe_liquid_glass_badges_title">Miniature-ын тэмдэглэгээ</string>
   <string name="morphe_liquid_glass_menus_summary">Шилэн хуудас, цэс болон гарч ирэх цонхнуудад шилэн шингэн эффект оруулна</string>
   <string name="morphe_liquid_glass_menus_title">Цэс болон поп-ап цонхнууд</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Минималист шилэн мини-тоглуулагчид liquid glass эффект хэрэглэнэ</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Шилэн навигацийн мөрийнд liquid glass эффект хэрэглэнэ</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Тоглуулагчийн товчлуурууд болон видеоны хугацаанд шилэн эффект нэмнэ</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Тоглогчийн товчлуур, видеоны хугацаа болон хайх хэсгийн миниатүрүүдэд шилэн эффект оруулна</string>
   <string name="morphe_liquid_glass_miniplayer_buttons_summary">Жижиг тоглуулагчийн товчлууруудад шилэн эффект нэмнэ</string>
   <string name="morphe_liquid_glass_quick_actions_summary">Дүүрэн дэлгэцийн хурдан үйлдлүүдэд шилэн эффект нэмнэ</string>
   <string name="morphe_liquid_glass_skip_buttons_summary">SponsorBlock-ийн алгасах товчлууруудад шилэн эффект нэмнэ</string>
   <string name="morphe_liquid_glass_swipe_overlay_summary">Гүйлгэх удирдлагын давхаргад шилэн эффект нэмнэ</string>
   <string name="morphe_liquid_glass_heatmap_summary">Хайх үед харагддаг халууны зураглалд шилэн эффект нэмнэ</string>
   <string name="morphe_liquid_glass_snackbar_summary">Шилэн snackbar-д шингэн шил хэрэглэнэ</string>
+  <string name="morphe_liquid_glass_top_bar_summary">Нүүр хуудасны урсгалын шилэн дээд самбарт шингэн шил хэрэглэнэ. Энэ нь алга болохын оронд нугалсан ирмэгээр төгсдөг</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Хайлтын товчийг тусдаа шилэн тойрогт харуулах</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Тусдаа хайлтын товч</string>
   <string name="morphe_liquid_glass_studio_enabled_summary">Liquid glass эффектийг бүх газарт асаах эсвэл унтраах</string>
@@ -2074,8 +2105,12 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_fullscreen_video_alignment_entry_top">Дээгүүр</string>
   <string name="morphe_fullscreen_video_alignment_entry_center">Төв</string>
   <string name="morphe_fullscreen_video_alignment_entry_bottom">Доогуур</string>
+  <string name="morphe_fullscreen_video_alignment_entry_automatic">Автомат (камераас зайлсхийх)</string>
+  <string name="morphe_fullscreen_video_alignment_offset_title">Нэмэлт 16:9 офсет</string>
+  <string name="morphe_fullscreen_video_alignment_offset_summary">Камер видеог халхалсаар байвал 0 дээр үлдээгээрэй. Хэвтээ горимд 16:9 харьцаатай видеог заасан пикселээр шилжүүлж, бусад харьцаатай видеог үүнд тохируулна. Эсрэг зүгт шилжүүлэхийн тулд сөрөг тоо ашиглана. Android систем камерын зүсэлтийг мэдээлсэн дэлгэц дээр нөлөөлөхгүй</string>
+  <string name="morphe_fullscreen_video_alignment_offset_hint">Хэрэв камер видеог халхалж байвал Видео → Зураг хэсэгт \"Нэмэлт 16:9 офсет\"-ыг өөрчилнө үү</string>
   <string name="morphe_fullscreen_video_alignment_button_title">Видеоны байрлалын товчийг харуулах</string>
-  <string name="morphe_fullscreen_video_alignment_button_summary">Бүрэн дэлгэц дээр Дээд, Төв, Доод байрлалыг солихын тулд товчлоорой</string>
+  <string name="morphe_fullscreen_video_alignment_button_summary">Дэлгэц дүүрэн горимд Дээд, Төв, Доод болон Автомат тохиргоонуудын хооронд шилжихэд дарна уу</string>
   <string name="morphe_fullscreen_video_scale_title">Видеог бүтэн дэлгэцээр томруулах хэмжээ</string>
   <string name="morphe_fullscreen_video_scale_ai_hint">Хар хэсгийг устгаж, дэлгэцийг бүхэлд нь дүүргэхийн тулд томруулах эсвэл таслах</string>
   <string name="morphe_fullscreen_video_scale_entry_default">Үндсэн</string>
@@ -2244,6 +2279,12 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_hide_status_bar_mode_entry_always">Үргэлж</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">Тоглуулагчийг дэлгэцийн заагны доор байлгах</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">Төлөвийн мэдэгдэх баарыг нуусан үед босоо видео тоглуулагчийг дэлгэцийн заагны доор шилжүүлж, дээр нь хоосон зай үлдээнэ. Видеог заагны ард дэлгэцийг бүхэлд нь дүүргэхийн тулд үүнийг унтраагаарай</string>
+  <!-- layout.topbar.glassTopBarPatch -->
+  <string name="morphe_top_bar_glass_title">Шилэн дээд талбар</string>
+  <string name="morphe_top_bar_glass_summary">Нүүр хуудсан дээр видеонууд дээд талбар болон төлөв байдлын муг бүсний ард гүйлжиж, шилэн мэт бүдгэрч харагдана. Android 12 эсвэл түүнээс хойшхи хувилбар шаардлагатай</string>
+  <string name="morphe_top_bar_glass_opacity_summary">Шилэн дээд талбарын тунгалаг байдлыг тохируулна (0 нь тунгалаг, 100 нь бүрэн хаалттай)</string>
+  <string name="morphe_top_bar_glass_fade_title">Шилэн дээд талбарыг аажмаар алга болгох</string>
+  <string name="morphe_top_bar_glass_fade_summary">Шилэн хэсэг нь дээд талын хэсгээс бага зэрэг доошоо байрлаж, ирмэгээр төгсөхийн оронд тэндээ бүдгэрч алга болно</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Градиент ачааллын дэлгэцийг идэвхжүүлэх</string>
   <string name="morphe_gradient_loading_screen_summary">Ачаалах дэлгэц дээр нэг өнгөний оронд градиент фон харуулна</string>

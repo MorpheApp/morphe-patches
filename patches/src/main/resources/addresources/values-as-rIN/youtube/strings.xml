@@ -66,6 +66,9 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 আৰু VP9</string>
   <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 আৰু AV1</string>
   <string name="morphe_cast_ad_free_failed">%s লৈ Cast কৰিব পৰা নগ’ল</string>
+  <string name="morphe_cast_ad_free_min_quality_title">নূন্যতম কাস্ট কোৱালিটি</string>
+  <string name="morphe_cast_ad_free_min_quality_summary">উপলব্ধ থাকিলে এই কোৱালিটি বা তাতকৈ অধিক ব্যৱহাৰ কৰে। উচ্চ ছেটিংসে বাফৰিং হ\'ব পাৰে</string>
+  <string name="morphe_cast_ad_free_min_quality_entry_none">কোনো নূন্যতম নাই</string>
   <string name="morphe_cast_ad_free_no_streams">বিজ্ঞাপন অবিহনে এই ভিডিঅ’টো Cast কৰিব নোৱাৰি। লাইভ ষ্ট্ৰিমৰ বাবে সমৰ্থন কৰা হোৱা নাই</string>
   <string name="morphe_cast_ad_free_notification_channel">বিজ্ঞাপন অবিহনে Cast কৰক</string>
   <string name="morphe_cast_ad_free_pause">পজ কৰক</string>
@@ -73,6 +76,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_preparing">%s ৰ বাবে ভিডিঅ’ প্ৰস্তুত কৰা হৈছে</string>
   <string name="morphe_cast_ad_free_quality_title">ভিডিঅ’ৰ মান</string>
   <string name="morphe_cast_ad_free_quality_summary">Cast ডিভাইচলৈ সৰ্বোচ্চ মানত পঠিয়াই দিয়া হয়। নেটৱৰ্ক লেহৰীয়া হ’লে ই কম মানত চলে</string>
+  <string name="morphe_cast_ad_free_read_ahead_title">কাস্টিং কৰাৰ সময়ত প্ৰিবাফৰ কৰক</string>
+  <string name="morphe_cast_ad_free_read_ahead_summary">উচ্চ লেটেন্সী থকা সংযোগত কোৱালিটি হ্ৰাস কৰিবলৈ ২০ ছেকেণ্ড পৰ্যন্ত আগতীয়াকৈ লোড কৰে। চিকিং কৰিলে অধিক ডাটা ব্যৱহাৰ হ\'ব পাৰে</string>
   <string name="morphe_cast_ad_free_stop">Cast কৰা বন্ধ কৰক</string>
   <string name="morphe_disable_tv_autoconnect_title">স্বয়ংক্ৰিয় TV সংযোগ নিষ্ক্ৰিয় কৰক</string>
   <string name="morphe_disable_tv_autoconnect_summary">একেটা একাউণ্টৰে ভিডিঅ\' প্লে কৰা TV-ৰ সৈতে এই এপটোৱে নিজে সংযোগ নকৰে আৰু TV-ৰ ৰিমোটটো খোল নকৰে</string>
@@ -235,6 +240,8 @@ Second \"item\" text"</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_title">প্ৰেছ টু সোৱাইপ অন আছে</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">প্ৰেছ টু সোৱাইপ অফ কৰক</string>
   <string name="morphe_hold_gesture_screen_unlock">আনলক কৰিবলৈ ট্যাপ কৰক</string>
+  <string name="morphe_hold_gesture_slide_to_seek_summary">Slide to seek অন থাকাৰ সময়ত ব্যৱহাৰ নহয়</string>
+  <string name="morphe_hold_gesture_slide_to_seek_toast">Slide to seek অন থাকাৰ সময়ত Hold gesture ব্যৱহাৰ নহয়</string>
   <string name="morphe_hold_gesture_speed_max_title">আটাইতকৈ বেছি গতি</string>
   <string name="morphe_hold_gesture_speed_max_summary">এটা ড্রাগে লাভ কৰিব পৰা আটাইতকৈ বেছি গতি (৮ লৈকে)</string>
   <string name="morphe_hold_gesture_speed_min_title">আটাইতকৈ কম গতি</string>
@@ -794,7 +801,7 @@ Settingsত প্ৰৱেশ কৰিবলৈ, তলত দিয়াৰ 
   <string name="morphe_glass_player_control_buttons_title">গ্লাছ প্লেয়াৰ কন্ট্ৰোলছ বেকগ্ৰাউণ্ড</string>
   <string name="morphe_glass_player_control_buttons_summary">প্লেয়াৰ কন্ট্ৰলবোৰৰ বেকগ্ৰাউণ্ডক ফ্ৰোষ্টেড গ্লাছ হিচাপে আঁকে। ইয়াৰ ব্যৱহাৰ ক’ত কৰিব সেইটো তলত বাছনি কৰক। ইয়াৰ বাবে Android 12 বা তাৰ পিছৰ সংস্কৰণৰ প্ৰয়োজন</string>
   <string name="morphe_glass_player_controls_player_buttons_title">প্লেয়াৰ বুটামবোৰ</string>
-  <string name="morphe_glass_player_controls_player_buttons_summary">প্লেয়াৰ বুটামবোৰ আৰু ভিডিঅ’ৰ সময়ক গ্লাছ হিচাপে আঁকে</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">প্লেয়াৰ বুটামসমূহ, ভিডিঅ\'ৰ সময় আৰু ছিকবাৰ থাম্বনেইলৰ পাঠসমূহক গ্লাছ হিচাপে অংকন কৰে</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_title">মিনিপ্লেয়াৰ বুটামবোৰ</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Minimal miniplayer-ৰ বুটൺবোৰক কাঁচৰ দৰে আঁকে, আৰু সকলো miniplayer-ৰ বুটൺৰ বাবে liquid glass-ৰ অনুমতি দিয়ে</string>
   <string name="morphe_glass_player_controls_quick_actions_title">ফুলস্ক্ৰীন কুইক এক্সনবোৰ</string>
@@ -829,6 +836,11 @@ Settingsত প্ৰৱেশ কৰিবলৈ, তলত দিয়াৰ 
   <string name="morphe_auto_captions_style_entry_4">মিউট কৰিলে দেখুৱাওক</string>
   <string name="morphe_caption_known_audio_languages_title">পৰিচিত ভাষাসমূহ</string>
   <string name="morphe_caption_known_audio_languages_summary">আপুনি বুজি পোৱা ভাষাবোৰৰ বাবে স্বয়ংক্ৰিয় কেপচনসমূহ লুকুৱাই থওক</string>
+  <string name="morphe_caption_channel_memory_title">চেনেল অনুসৰি কেপশ্বন মনত ৰাখক</string>
+  <string name="morphe_caption_channel_memory_summary">সাধাৰণ ভিডিঅ’ৰ প্ৰতিটো চেনেলৰ বাবে আপোনাৰ মینوৱেল কেপশ্বন অন বা অফ কৰাৰ পছন্দটো মনত ৰাখে। যিবোৰ চেনেলৰ পছন্দ সংৰক্ষিত নহয়, সেইবোৰে তেওঁলোকৰ স্বয়ংক্ৰিয় ছেটিংচ ব্যৱহাৰ কৰিব।</string>
+  <string name="morphe_caption_channel_memory_reset_title">চেনেল কেপশ্বন পছন্দবোৰ ৰিছেট কৰক</string>
+  <string name="morphe_caption_channel_memory_reset_summary">বৰ্তমানৰ চেনেল বা সকলো চেনেলৰ বাবে সংৰক্ষিত কেপশ্বন পছন্দবোৰ পাহৰি যাওক</string>
+  <string name="morphe_caption_channel_memory_reset_message">বৰ্তমানৰ চেনেলৰ বাবে সংৰক্ষিত কেপশ্বন পছন্দটো পাহৰি যাওক যাতে ই পুনৰ স্বয়ংক্ৰিয় ছেটিংচ অনুসৰণ কৰে, নে সকলো চেনেলৰ পছন্দবোৰ পাহৰি যাব বিচাৰে?</string>
   <string name="morphe_caption_regular_videos">নিয়মিত ভিডিঅ\'সমূহ</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">সাধাৰণ ভিডিঅ\'ৰ দৰেই</string>
   <string name="morphe_caption_link_shorts">Shorts-ৰ বাবে একেই ছেটিং ব্যৱহাৰ কৰক</string>
@@ -876,9 +888,6 @@ Settingsত প্ৰৱেশ কৰিবলৈ, তলত দিয়াৰ 
   <string name="morphe_community_captions_error">কমিউনিটি উপশিৰোনামবোৰ লোড কৰিব পৰা নগ\'ল। বৰ্তমানৰ উপশিৰোনামবোৰ ৰখা হ\'ব</string>
   <string name="morphe_community_captions_ready">এই ভিডিঅ\'টোৰ বাবে কমিউনিটি চাবটাইটেল ছেট কৰা হৈছে</string>
   <string name="morphe_captions_about_automatic_visibility_title">স্বয়ংক্ৰিয় দৃশ্যমানতা</string>
-  <string name="morphe_captions_about_automatic_visibility_summary">"ডিফল্টসমূহ YouTube-ক অনুসৰণ কৰে। Shorts-ৰ বাবে বেলেগ মোড বাছনি কৰিবলৈ, Automatic captions খোলক আৰু \"Shorts-ৰ বাবে একেই ছেটিং ব্যৱহাৰ কৰক\" বিকল্পটো বন্ধ কৰক। প্ৰতিটো টেবত এটা মোড বাছনি কৰক, তাৰপিছত Save-ত টেপ কৰক।
-
-CC বুটনে বৰ্তমানৰ ভিডিঅ'টোৰ দৃশ্যমানতা সলায়। পৰৱৰ্তী ভিডিঅ'টোৱে ইয়াৰ স্বয়ংক্ৰিয় ছেটিং ব্যৱহাৰ কৰিব।"</string>
   <string name="morphe_captions_about_languages_title">ভাষাৰ পছন্দসমূহ</string>
   <string name="morphe_captions_about_languages_summary">"পছন্দৰ ভাষাসমূহ অগ্ৰাধিকাৰ ক্ৰমত সজাই লওক। উপলব্ধ প্ৰথম পছন্দটো ব্যৱহাৰ কৰা হয়। এপৰ ভাষা আপোনাৰ বৰ্তমানৰ এপৰ ভাষাক অনুসৰণ কৰে; মূল ভিডিঅ'ৰ ভাষাই কোনো নিৰ্দিষ্ট ভাষাৰ পৰিবৰ্তে ভিডিঅ'টোক অনুসৰণ কৰে।
 
@@ -886,11 +895,6 @@ CC বুটনে বৰ্তমানৰ ভিডিঅ'টোৰ দৃশ�
 
 প্ৰিয় ভাষাসমূহ সজাবলৈ আৰু শেহতীয়া বা অতিৰিক্ত ভাষাসমূহ প্ৰদৰ্শন কৰিব নেকি তাৰ বাবে Auto-translate মেনু ব্যৱহাৰ কৰক। গুচি যোৱাৰ আগতে আপোনাৰ ভাষাৰ পৰিৱৰ্তনসমূহ সংৰক্ষণ কৰক।"</string>
   <string name="morphe_captions_about_bilingual_title">দ্বিভাষিক কেপচন</string>
-  <string name="morphe_captions_about_bilingual_summary">"এটা গৌণ ভাষা বাছনি কৰক। যদি প্লেয়াৰ মেনুত দ্ব ভাষিক কেপচন ইতিমধ্যে অন হৈ আছে, তেন্তে ৰিস্টাৰ্ট কৰাৰ পিছত ই অনুবাদ সক্ৰিয় কৰিব পাৰে।
-
-আপলোড কৰা ট্ৰেকবোৰে তেওঁলোকৰ টাইমিং আৰু ষ্টাইল বজাই ৰাখে। যদি কোনো ট্ৰেক অনুপলব্ধ হয় বা লোড হ’বলৈ পলম হয়, তেন্তে যিকোনো এটা ভাষাই Google বা Microsoft দ্বাৰা অনুবাদ হ’ব পাৰে। ই কেপচনৰ পাঠটো সেৱালৈ পঠিয়াই দিয়ে।
-
-ষ্টেটাস মেছেজবোৰে আপোনাক জনাবে যে যেতিয়া দ্বিতীয়টো ভাষা প্ৰস্তুত কৰা হৈছে বা অনুপলব্ধ হৈছে"</string>
   <string name="morphe_captions_about_stable_title">ষ্টেবল কেপচন ব্লকস</string>
   <string name="morphe_captions_about_stable_summary">"বাৰে বাৰে সলনি হোৱা খণ্ডিত অংশৰ পৰিবৰ্তে সমৰ্থিত স্বয়ংক্ৰিয় কেপচনবোৰ সম্পূৰ্ণ ব্লকত পঢ়িবলৈ Stable caption blocks সক্ৰিয় কৰক। ব্লকেই মূল কেপচন টাইমিংক অনুসৰণ কৰে, যাৰ ভিতৰত seek কৰাৰ পিছৰ সময়খিনিও অন্তৰ্ভুক্ত থাকে।
 
@@ -1232,6 +1236,9 @@ Discovery-এ কেৱল ভিডিঅ' ID পঠিয়ায়, YouTube
   <!-- layout.feedviews.glassThumbnailBadgesPatch -->
   <string name="morphe_feed_glass_badges_title">গ্লাছ থাম্বনেইল বেজ</string>
   <string name="morphe_feed_glass_badges_summary">ফিড ভিডিঅ\'ৰ থাম্বনেইলত থকা বেজবোৰ, যেনে সময়সীমা, ভিউৰ সংখ্যা, লাইকৰ সংখ্যা আৰু Watch later বুটামটো, ফ্ৰষ্টেড গ্লাছৰ দৰে দেখুৱাব। ইয়াৰ বাবে Android 12 বা তাৰ পিছৰ সংস্কৰণৰ প্ৰয়োজন</string>
+  <!-- layout.feedviews.shortsDurationPatch -->
+  <string name="morphe_feed_shorts_duration_title">Shorts থাম্বনেইলত সময়সীমা দেখুৱাওক</string>
+  <string name="morphe_feed_shorts_duration_summary">ফিডত Shorts ৰ সময়সীমা সিহঁতৰ থাম্বনেইলত দেখুওৱা হয়। যদি YouTube এ ইয়াক ফিডত অন্তৰ্ভুক্ত নকৰে, তেন্তে স্ক্ৰীনত দেখুওৱা প্ৰতিটো Short ৰ বাবে এই তথ্য সংগ্ৰহ কৰা হয়</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">কিউত একো নাই</string>
   <string name="morphe_local_queue_empty_hint">যিকোনো ভিডিঅ\'ত কিউৰ পৰা \'Play next in queue\' ব্যৱহাৰ কৰক</string>
@@ -1796,18 +1803,20 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_timestamp_title">ভিডিঅ’ টাইমষ্টেম্প লুকুৱাওক</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">লিকুইড গ্লাছ</string>
+  <string name="morphe_liquid_glass_settings_summary">গ্লাছ নেভিগেচন বাৰ, মিনিপ্লেয়াৰ, মেনু, থাম্বনেইল বেজ, স্নাকবাৰ, টপ বাৰ আৰু প্লেয়াৰ তথা মিনিপ্লেয়াৰ বুটমবোৰক লিকুইড গ্লাছ হিচাপে আঁকে</string>
   <string name="morphe_liquid_glass_badges_summary">গ্লাছ থাম্বনেইল বেজবোৰত লিকুইড গ্লাছ প্ৰয়োগ কৰে</string>
   <string name="morphe_liquid_glass_badges_title">থাম্বনেইল বেজ</string>
   <string name="morphe_liquid_glass_menus_summary">গ্লাছ শ্বীট, মেনু আৰু পপআপবোৰত লিকুইড গ্লাছ প্ৰয়োগ কৰে</string>
   <string name="morphe_liquid_glass_menus_title">মেনু আৰু পপ-আপসমূহ</string>
   <string name="morphe_liquid_glass_miniplayer_summary">গ্লাছ মিনিমাল মিনিপ্লেয়াৰত লিকুইড গ্লাছ প্ৰয়োগ কৰে</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">গ্লাছ নেভিগেচন বাৰত লিকুইড গ্লাছ প্ৰয়োগ কৰে</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">প্লেয়াৰ বুটাম আৰু ভিডিঅ\'ৰ সময়ত liquid glass প্ৰয়োগ কৰে</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">প্লেয়াৰ বুটামসমূহ, ভিডিঅ\'ৰ সময় আৰু ছিকবাৰ থাম্বনেইলৰ পাঠসমূহলৈ লিকুইড গ্লাছ প্ৰয়োগ কৰে</string>
   <string name="morphe_liquid_glass_miniplayer_buttons_summary">Miniplayer বুটামবোৰত liquid glass প্ৰয়োগ কৰে</string>
   <string name="morphe_liquid_glass_quick_actions_summary">Fullscreen quick actions-ত liquid glass প্ৰয়োগ কৰে</string>
   <string name="morphe_liquid_glass_skip_buttons_summary">SponsorBlock skip বুটামবোৰত liquid glass প্ৰয়োগ কৰে</string>
   <string name="morphe_liquid_glass_swipe_overlay_summary">Swipe controls overlay-ত liquid glass প্ৰয়োগ কৰে</string>
   <string name="morphe_liquid_glass_heatmap_summary">ছন্দ অন্বেষণ কৰাৰ সময়ত দেখুওৱা হিটমেপটোত লিকুইড গ্লাছ প্ৰয়োগ কৰে</string>
+  <string name="morphe_liquid_glass_top_bar_summary">হোম ফিডৰ গ্লাছ টপ বাৰত লিকুইড গ্লাছ প্ৰয়োগ কৰে। ই ফিড-আউট হোৱাৰ পৰিৱৰ্তে এটা ভাঁজ হোৱা কাৰণেৰে শেষ হয়</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">নিজাক কাঁচৰ বৃত্তত এটা চাৰ্চ বুটাম দেখুৱায়</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">পৃথক কৰা চাৰ্চ বুটাম</string>
   <string name="morphe_liquid_glass_studio_enabled_summary">সকলো ঠাইতে লিকুইড গ্লাছ এফেক্টটো অন বা অফ কৰে</string>
@@ -1984,8 +1993,12 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_fullscreen_video_alignment_entry_top">ওপৰ</string>
   <string name="morphe_fullscreen_video_alignment_entry_center">কেন্দ্ৰ</string>
   <string name="morphe_fullscreen_video_alignment_entry_bottom">তল}]}</string>
+  <string name="morphe_fullscreen_video_alignment_entry_automatic">স্বয়ংক্ৰিয় (কেমেৰা পৰিহাৰ কৰক)</string>
+  <string name="morphe_fullscreen_video_alignment_offset_title">ঐচ্ছিক ১৬:৯ অফছেট</string>
+  <string name="morphe_fullscreen_video_alignment_offset_summary">কেমেৰাই এতিয়াও ভিডিঅ’টো ঢাকি ৰাখিলেহে ইয়াক ০ ৰ পৰা সলনি কৰক। ল্যান্ডস্কেপত ১৬:৯ ভিডিঅ’সমূহক ইমান পিক্সেল সৰকায়, আৰু অন্যান্য অ্যাসপেক্ট ৰেচিওৰ ভিডিঅ’সমূহক সেইমতে মিলাই লয়। আন দিশত সৰকাবলৈ ঋণাত্মক সংখ্যা ব্যৱহাৰ কৰক। যিবোৰ স্ক্ৰীনত এণ্ড্ৰইডে কেমেৰা কাটআউটৰ কথা জনায়, তাত ইয়াৰ কোনো প্ৰভাৱ নপৰে</string>
+  <string name="morphe_fullscreen_video_alignment_offset_hint">যদি কেমেৰাই ভিডিঅ’টো ঢাকি ৰাখে, তেন্তে ভিডিঅ’ → পিকচাৰত \'ঐচ্ছিক ১৬:৯ অফছেট\' সলনি কৰক</string>
   <string name="morphe_fullscreen_video_alignment_button_title">ভিডিঅ\'ৰ এললাইনমেণ্ট বুটামটো দেখুৱাওক</string>
-  <string name="morphe_fullscreen_video_alignment_button_summary">ফুলস্ক্ৰীনত Top, Center আৰু Bottom-ৰ মাজত পৰিৱৰ্তন কৰিবলৈ ট্যাপ কৰক</string>
+  <string name="morphe_fullscreen_video_alignment_button_summary">ফুলস্ক্ৰীনত Top, Center, Bottom আৰু Automatic ৰ মাজত পৰিৱৰ্তন কৰিবলৈ টেপ কৰক</string>
   <string name="morphe_fullscreen_video_scale_title">ফুলস্ক্ৰীন ভিডিঅ\'ৰ স্কেল</string>
   <string name="morphe_fullscreen_video_scale_ai_hint">ক\'লা বাৰবোৰ আঁতৰ কৰি সম্পূৰ্ণ স্ক্ৰীণ ভৰাই তুলিবলৈ জুম বা ক্ৰপ কৰক</string>
   <string name="morphe_fullscreen_video_scale_entry_default">ডিফল্ট</string>
@@ -2138,6 +2151,12 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_status_bar_title">ষ্টেটাচ বাৰ লুকুৱাই ৰাখক</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">প্লেয়াৰক ডিছপ্লে কাটআউটৰ তলত ৰাখক</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">ষ্টেটাছ বাৰটো লুকাই থকাৰ সময়ত পৰ্ট্ৰেট ভিডিঅ\' প্লেয়াৰটোক ডিছপ্লে কাটআউটৰ তললৈ স্থানান্তৰ কৰে, যাৰ ফলত ওপৰত এটা খালী বাৰ ৰৈ যায়। ভিডিঅ\'টোৱে কাটআউটৰ পিছত স্ক্ৰীণটো সম্পূৰ্ণকৈ ভৰাই তোলাৰ বাবে ইয়াক বন্ধ কৰক</string>
+  <!-- layout.topbar.glassTopBarPatch -->
+  <string name="morphe_top_bar_glass_title">গ্লাছ টপ বাৰ</string>
+  <string name="morphe_top_bar_glass_summary">হোমত, ভিডিঅ\'সমূহ টপ বাৰ আৰু ষ্টেটাছ বাৰৰ পিছফালে স্ক্ৰোল কৰে, আৰু গ্লাছৰ দৰে তাৰ মাজেৰে ধুঁৱলীয়া হৈ দেখা যায়। ইয়াৰ বাবে Android 12 বা তাৰ পিছৰ সংস্কৰণৰ প্ৰয়োজন</string>
+  <string name="morphe_top_bar_glass_opacity_summary">গ্লাছ টপ বাৰৰ স্বচ্ছতাৰ স্তৰটো সামঞ্জস্য কৰক (০ মানে স্বচ্ছ, ১০০ মানে অস্বচ্ছ)</string>
+  <string name="morphe_top_bar_glass_fade_title">গ্লাছ টপ বাৰ ফেড আউট কৰক</string>
+  <string name="morphe_top_bar_glass_fade_summary">কাঁচখন টপ বাৰৰ অলপ তলত থাকে আৰু তাৰ পৰা ম্লান হৈ যায়, এটা কাৰণৰ সৈতে শেষ হোৱাৰ পৰিৱৰ্তে</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">গ্ৰেডিয়েন্ট লোডিং স্ক্ৰীণ সক্ৰিয় কৰক</string>
   <string name="morphe_gradient_loading_screen_summary">একেকটা নিৰ্দিষ্ট ৰঙৰ পৰিৱৰ্তে লোডিং স্ক্ৰীনত এটা গ্ৰেডিয়েণ্ট বেকগ্ৰাউণ্ড দেখুৱায়</string>

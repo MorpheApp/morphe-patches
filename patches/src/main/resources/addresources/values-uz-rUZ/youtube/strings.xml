@@ -66,6 +66,9 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 va VP9</string>
   <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 va AV1</string>
   <string name="morphe_cast_ad_free_failed">%s qurilmasiga uzatib bo\'lmadi</string>
+  <string name="morphe_cast_ad_free_min_quality_title">Minimal transmissiya sifati</string>
+  <string name="morphe_cast_ad_free_min_quality_summary">Mavjud bo\'lganda ushbu sifat yoki undan yuqorisi ishlatiladi. Yuqori sozlamalar buferizatsiyaga olib kelishi mumkin</string>
+  <string name="morphe_cast_ad_free_min_quality_entry_none">Minimal cheklov yo\'q</string>
   <string name="morphe_cast_ad_free_no_streams">Ushbu videoni reklamasiz uzatib bo\'lmaydi. Jonli efirlar qo\'llab-quvvatlanmaydi</string>
   <string name="morphe_cast_ad_free_notification_channel">Reklamasiz uzatish</string>
   <string name="morphe_cast_ad_free_pause">To\'xtatish</string>
@@ -73,6 +76,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_preparing">Video %s uchun tayyorlanmoqda</string>
   <string name="morphe_cast_ad_free_quality_title">Video sifati</string>
   <string name="morphe_cast_ad_free_quality_summary">Cast qurilmasiga eng yuqori sifat yuboriladi. Tarmoq sekin bo\'lganda pastroq sifatlarda ijro etiladi</string>
+  <string name="morphe_cast_ad_free_read_ahead_title">Transmissiya paytida oldindan buferizatsiya qilish</string>
+  <string name="morphe_cast_ad_free_read_ahead_summary">Yuqori kechikishli ulanishlarda sifat pasayishini kamaytirish uchun 20 soniyagacha oldindan yuklaydi. Pergish qo\'shimcha ma\'lumotlarni sarflashi mumkin</string>
   <string name="morphe_cast_ad_free_stop">Uzatishni to\'xtatish</string>
   <string name="morphe_disable_tv_autoconnect_title">TVga avtomatik ulanishni o\"chirish</string>
   <string name="morphe_disable_tv_autoconnect_summary">Ilova bir xil hisobdan video ijro etayotgan TVga mustaqil ravishda ulanmaydi va TV masofaviy boshqaruvini ochmaydi</string>
@@ -241,6 +246,8 @@ Eksport papkasi: %s"</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_title">\"Bosib surish\" yoqilgan</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">\"Bosib surish\"ni o\'chirish</string>
   <string name="morphe_hold_gesture_screen_unlock">Blokdan chiqarish uchun bosing</string>
+  <string name="morphe_hold_gesture_slide_to_seek_summary">\"Surgizib qidirish\" yoqilganda ishlatilmaydi</string>
+  <string name="morphe_hold_gesture_slide_to_seek_toast">\"Surgizib qidirish\" yoqilganda bosib turish imo-siyosti ishlatilmaydi</string>
   <string name="morphe_hold_gesture_speed_max_title">Eng yuqori tezlik</string>
   <string name="morphe_hold_gesture_speed_max_summary">Surgish orqali erishish mumkin bo\'lgan eng yuqori tezlik (8 gacha)</string>
   <string name="morphe_hold_gesture_speed_min_title">Eng past tezlik</string>
@@ -848,7 +855,7 @@ Sozlamalarga kirish uchun Sozlamalar tugmasini quyidagilar orqali yoqing:
   <string name="morphe_glass_player_control_buttons_title">Glass pleyer boshqaruvi foni</string>
   <string name="morphe_glass_player_control_buttons_summary">Pleyer boshqaruvlari fonini xira shisha kabi chizadi. Uni qayerda ishlatishni quyida tanlang. Android 12 yoki undan yangiroq versiya talab qilinadi</string>
   <string name="morphe_glass_player_controls_player_buttons_title">Pleyer tugmalari</string>
-  <string name="morphe_glass_player_controls_player_buttons_summary">Pleyer tugmalari va video vaqtini shisha kabi chizadi</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Pleer tugmalari, video vaqti va seekbar kichik rasmlari matnlarini shisha ko\'rinishida chizadi</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_title">Mini-pleyer tugmalari</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Minimalistik mini-pleyer tugmalarini shisha kabi chizadi va barcha mini-pleyerlar tugmalari uchun suyuq shishaga ruxsat beradi</string>
   <string name="morphe_glass_player_controls_quick_actions_title">To\'liq ekran tezkor harakatlari</string>
@@ -883,6 +890,16 @@ Sozlamalarga kirish uchun Sozlamalar tugmasini quyidagilar orqali yoqing:
   <string name="morphe_auto_captions_style_entry_4">Ovozsiz paytda ko\'rsatish</string>
   <string name="morphe_caption_known_audio_languages_title">Ma\'lum tillar</string>
   <string name="morphe_caption_known_audio_languages_summary">Tushunadigan tillaringiz uchun avtomatik subtitrlarni yashirish</string>
+  <string name="morphe_caption_channel_memory_title">Subtitrlarni kanal bo\"yicha eslab qolish</string>
+  <string name="morphe_caption_channel_memory_summary">Oddiy videolarda har bir kanal uchun subtitrlarni yoqish yoki o\'chirish bo\'yicha qo\'lda kiritilgan tanlovingizni eslab qoladi. Saqlangan tanlov yo\'q kanallar avtomatik sozlamalardan foydalanadi.</string>
+  <string name="morphe_caption_channel_memory_reset_title">Kanal subtitrlari tanlovini qayta tiklash</string>
+  <string name="morphe_caption_channel_memory_reset_summary">Joriy kanal yoki barcha kanallar uchun saqlangan subtitrlari tanlovlarini unutish</string>
+  <string name="morphe_caption_channel_memory_reset_message">Joriy kanal uchun saqlangan subtitrlar tanlovini unutish, shunda u yana avtomatik sozlamalarga amal qiladi, yoki barcha kanallar uchun tanlovlarni unutish?</string>
+  <string name="morphe_caption_channel_memory_current_channel">Joriy kanal</string>
+  <string name="morphe_caption_channel_memory_all_channels">Barcha kanallar</string>
+  <string name="morphe_caption_channel_memory_reset_current_done">Joriy kanal subtitrlari tanlovi tozalandi</string>
+  <string name="morphe_caption_channel_memory_reset_empty">Kanal subtitrlari uchun saqlangan tanlovlar yo\"q</string>
+  <string name="morphe_caption_channel_memory_reset_done">Kanal subtitrlari tanlovlari tozalandi</string>
   <string name="morphe_caption_regular_videos">Oddiy videolar</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">Oddiy videolar bilan bir xil</string>
   <string name="morphe_caption_link_shorts">Shorts uchun ham xuddi shu sozlamadan foydalanish</string>
@@ -930,9 +947,9 @@ Sozlamalarga kirish uchun Sozlamalar tugmasini quyidagilar orqali yoqing:
   <string name="morphe_community_captions_error">Hamjamiyat subtitrlari yuklanmadi. Joriy subtitrlar saqlanadi</string>
   <string name="morphe_community_captions_ready">Ushbu video uchun hamjamiyat subtitrlari o\'rnatildi</string>
   <string name="morphe_captions_about_automatic_visibility_title">Avtomatik ko\'rinish</string>
-  <string name="morphe_captions_about_automatic_visibility_summary">"Standart sozlama YouTube sozlamalariga muvofiq ishlaydi. Shorts uchun boshqa rejimni tanlash uchun \"Avtomatik yozuvlar\" bo'limini oching va \"Shorts uchun ham xuddi shu sozlamadan foydalanish\" funksiyasini o'chiring. Har bir vkladkada rejimni tanlang va \"Saqlash\" tugmasini bosing.
+  <string name="morphe_captions_about_automatic_visibility_summary">"Standart sozlamalar YouTubeí kuzatadi. Shorts uchun boshqa rejimni tanlash uchun \"Avtomatik subtitrlar\" bo­masini oching va \"Shorts uchun bir xil sozlamadan foydalanish\" funksiyasini o¶chiring. Har bir vkladkada rejimni tanlang va Saqlash tugmasini bosing.
 
-CC tugmasi joriy video uchun ko'rinishni o'zgartiradi. Keyingi video esa o'zining avtomatik sozlamasidan foydalanadi."</string>
+CC tugmasi joriy video uchun ko¶rinishni o¶zgartiradi. \"Subtitrlarni kanal boºday eslab qolish\" yoqilgan bo¶lsa, oddiy video uchun tanlovlar o¶sha kanal uchun saqlanadi va uning avtomatik sozlamasini bekor qiladi. Saqlangan tanlovi bo¶lgan kanallar o¶z avtomatik sozlamalaridan foydalanadi. Oddiy video rejimini o¶zgartirish yoki \"Kanal subtitrlar tanlovlarini qayta tiklash\" funksiyasidan foydalanish saqlangan kanal tanlovlarini o¶chiradi."</string>
   <string name="morphe_captions_about_languages_title">Til sozlamalari</string>
   <string name="morphe_captions_about_languages_summary">"Afzal tillarni ustuvorlik tartibida joylashtiring. Birinchi mavjud tanlovdan foydalaniladi. Ilova tili sizning joriy ilova tilingizga muvofiq bo'ladi; Original video tili esa qat'iy tilga emas, balki videoga muvofiq bo'ladi.
 
@@ -940,11 +957,13 @@ Ma'lum tillar joriy audio tili siz tushunadigan til ekanligi tasdiqlanganda, avt
 
 Sevimlilarni joylashtirish va yaqinda foydalanilgan yoki qo'shimcha tillar ko'rinishi kerakligini tanlash uchun \"Avto-tarjima\" menyusidan foydalaning. Chiqishdan oldin til o'zgarishlarini saqlang."</string>
   <string name="morphe_captions_about_bilingual_title">Ikki tilli subtitrlari</string>
-  <string name="morphe_captions_about_bilingual_summary">"Ikkinchi tilni tanlang. Agar pleyer menyusida Ikki tilli subtitrlar allaqachon yoqilgan bo'lsa, bu qayta ishga tushirishdan keyin tarjimani faollashtirishi mumkin.
+  <string name="morphe_captions_about_bilingual_summary">"Yordamchi tilni tanlang. Agar pleyer menyusida \"Ikki tilli subtitrlar\" allaqachon yoqilgan bo'lsa, bu qayta ishga tushirishdan so'ng tarjimani faollashtirishi mumkin.
 
-Yuklangan treklar o'z vaqti va uslublarini saqlab qoladi. Agar trek mavjud bo'lmasa yoki yuklanishi sekin bo'lsa, har qanday til Google yoki Microsoft tomonidan tarjima qilinishi mumkin. Bu subtitr matnini xizmatga yuboradi.
+Yuklangan treklar o'z vaqti va uslublarini saqlab qoladi. Agar trek mavjud bo'lmasa yoki yuklanishi sekin bo'lsa, istalgan til Google yoki Microsoft tomonidan tarjima qilinishi mumkin. Bu subtitr matnini xizmatga yuboradi.
 
-Holat xabarlari ikkinchi til tayyorlanayotganini yoki mavjud emasligini bildiradi"</string>
+\"Ikki tilli subtitrlarni kanal bo'yicha eslab qolish\" yoqilgan bo'lsa, pleyer menyusidagi \"Ikki tilli subtitrlar\" kaliti boshqa kanallar uchun standart sozlamalarni o'zgartirmasdan, faqat o'sha kanal uchun saqlanadi. Saqlangan tanlovi bo'lmagan kanallar standart sozlamani saqlab qoladi.
+
+Holat xabarlari ikkinchi til tayyorlanayotgani yoki u mavjud emasligi haqida xabar beradi"</string>
   <string name="morphe_captions_about_stable_title">Barqaror subtitr bloklari</string>
   <string name="morphe_captions_about_stable_summary">"Qo'llab-quvvatlanadigan avtomatik subtitrlarni tez-tez o'zgarib turadigan fragmentlar o'rniga to'liq bloklarda o'qish uchun Barqaror subtitr bloklarini yoqing. Bloklar, jumladan, qidiruvdan keyin ham, original subtitr vaqtiga muvofiq bo'ladi.
 
@@ -1137,6 +1156,14 @@ Transkript mavjud bo'lishi kerak. SRT va WebVTT mavjud vaqt belgilaridan foydala
   <string name="morphe_dual_captions_enabled_title">Ikki tilli subtitrlar</string>
   <string name="morphe_secondary_caption_language_title">Ikkinchi til</string>
   <string name="morphe_secondary_caption_language_summary">Tilni tanlash \"Ikki tilli subtitrlar\" yoqilgan boñlsa, tarjimani faollashtirishi mumkin. Yuklangan treklar oñz vaqti va uslublarini saqlab qoladi. Provayder tarjimasi uchun subtitr matni Google yoki Microsoftòga yuboriladi</string>
+  <string name="morphe_bilingual_caption_channel_memory_title">Ikki tilli subtitrlarni kanal boºday eslab qolish</string>
+  <string name="morphe_bilingual_caption_channel_memory_summary">Oddiy videolarda har bir kanal uchun ikki tilli subtitrlar kalitini eslab qoladi. Tanlov saqlanmagan kanallar va Shorts standart kalitdan foydalanadi.</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_title">Kanalning ikki tilli tanlovlarini qayta tiklash</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_summary">Joriy kanal yoki barcha kanallar uchun saqlangan ikki tilli subtitr tanlovlarini o\'chirish</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_message">Joriy kanal uchun saqlangan ikki tilli subtitr tanlovini o\'chirib, uni yana standart kalitga moslashni xohlaysizmi yoki barcha kanallar uchun tanlovlarni o\'chirmoqchimisiz?</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_current_done">Joriy kanalning ikki tilli tanlovi tozalandi</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_empty">Hech qanday kanalning ikki tilli tanlovlari saqlanmagan</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_done">Kanalning ikki tilli tanlovlari tozalandi</string>
   <string name="morphe_stable_caption_blocks_title">Barqaror subtitr bloklari</string>
   <string name="morphe_stable_caption_blocks_ai_hint">Soüzma-soüz oözgarishlarni kamaytirish uchun avtomatik yaratilgan subtitrlarni bloklarga guruhlang</string>
   <string name="morphe_stable_caption_blocks_summary">Vaqt va joy imkon berganda avtomatik subtitrlarni bloklarda koûrsatish</string>
@@ -1295,6 +1322,9 @@ O'zgarishlar quyidagilarni o'z ichiga oladi:
   <!-- layout.feedviews.glassThumbnailBadgesPatch -->
   <string name="morphe_feed_glass_badges_title">Miniatura belgilarining shaffofligi</string>
   <string name="morphe_feed_glass_badges_summary">Lenta videolarining miniaturalaridagi davomiylik, ko\'rishlar soni, yoqtirishlar soni va \"Keyinroq ko\'rish\" tugmasi kabi belgilar xira shisha ko\'rinishida chiziladi. Android 12 yoki undan yuqori versiya talab qilinadi</string>
+  <!-- layout.feedviews.shortsDurationPatch -->
+  <string name="morphe_feed_shorts_duration_title">Shorts muqovalarida davomiylikni ko\'rsatish</string>
+  <string name="morphe_feed_shorts_duration_summary">Shorts davomiyligi lentadagi muqovalarda ko\'rsatiladi. Agar YouTube uni lentaga qo\'shmagan bo\'lsa, u ekranda ko\'rsatilgan har bir Short uchun alohida yuklanadi</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Navbatda hech narsa yo\'q</string>
   <string name="morphe_local_queue_empty_hint">Istalgan videoda \'Navbatda keyingisini ijro etish\' funksiyasidan foydalaning</string>
@@ -1883,20 +1913,21 @@ Cheklovlar:
   <string name="morphe_hide_timestamp_title">Vaqt shkalasini yashirish</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">Suyuq shisha</string>
-  <string name="morphe_liquid_glass_settings_summary">Shisha navigatsiya paneli, mini-pleyer, menyular, miniatyura belgilari, snackbar, pleyer va mini-pleyer tugmalarini suyuq shisha sifatida chizadi</string>
+  <string name="morphe_liquid_glass_settings_summary">Pastki navigatsiya paneli, miniplayer, menyu, miniatyura belgilari, snackbar, yuqori panel hamda pleyer va miniplayer tugmalarini suyuq shisha ko‘rinishida chizadi</string>
   <string name="morphe_liquid_glass_badges_summary">Shisha kichik rasm belgilariga suyuq shisha effektini qo\'llaydi</string>
   <string name="morphe_liquid_glass_badges_title">Kichik rasm belgilar</string>
   <string name="morphe_liquid_glass_menus_summary">Shisha varaqlariga, menyularga va oynalarga suyuq shisha effektini qo\'llaydi</string>
   <string name="morphe_liquid_glass_menus_title">Menyular va pop-aplar</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Minimal shishali mini-pleyerga suyuq shisha effektini qo\'llaydi</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Shishali navigatsiya paneliga suyuq shisha effektini qo\'llaydi</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Pleer tugmalari va video vaqtiga suyuq shisha effektini qo\'llaydi</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Pleer tugmalari, video vaqti va seekbar kichik rasmlari matnlariga suyuq shisha effektini qo\'llaydi</string>
   <string name="morphe_liquid_glass_miniplayer_buttons_summary">Miniplayer tugmalariga suyuq shisha effektini qo\'llaydi</string>
   <string name="morphe_liquid_glass_quick_actions_summary">To\'liq ekrandagi tezkor harakatlarga suyuq shisha effektini qo\'llaydi</string>
   <string name="morphe_liquid_glass_skip_buttons_summary">SponsorBlock tashlab o\'tish tugmalariga suyuq shisha effektini qo\'llaydi</string>
   <string name="morphe_liquid_glass_swipe_overlay_summary">Surish boshqaruvi qatlamiga suyuq shisha effektini qo\'llaydi</string>
   <string name="morphe_liquid_glass_heatmap_summary">Qidiruv paytida ko\'rsatiladigan issiqlik xaritasiga suyuq shisha effektini qo\'llaydi</string>
   <string name="morphe_liquid_glass_snackbar_summary">Shisha snackbar\'ga suyuq shisha effektini qo\'llaydi</string>
+  <string name="morphe_liquid_glass_top_bar_summary">Bosh sahifa lentasining shisha yuqori paneliga suyuq shisha effektini qo‘llaydi. U xiralashib yo‘qolish o‘rniga egilgan chekka bilan tugaydi</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Qidiruv tugmasini alohida shisha doirasida ko\'rsatadi</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Alohida qidiruv tugmasi</string>
   <string name="morphe_liquid_glass_studio_enabled_summary">Suyuq shisha effektini hamma joyda yoqadi yoki o\'chiradi</string>
@@ -2074,8 +2105,12 @@ Cheklovlar:
   <string name="morphe_fullscreen_video_alignment_entry_top">Yuqori</string>
   <string name="morphe_fullscreen_video_alignment_entry_center">Markaz</string>
   <string name="morphe_fullscreen_video_alignment_entry_bottom">Past</string>
+  <string name="morphe_fullscreen_video_alignment_entry_automatic">Avtomatik (kameradan qochish)</string>
+  <string name="morphe_fullscreen_video_alignment_offset_title">Ixtiyoriy 16:9 siljish</string>
+  <string name="morphe_fullscreen_video_alignment_offset_summary">Kamera videoni yopib turmasa, 0 holatida qoldiring. Gorizontal holatda 16:9 videolarni ushbu piksellar miqdoriga siljitadi va boshqa nisbatdagi videolarni ham moslashtiradi. Teskari tomonga siljitish uchun manfiy sondan foydalaning. Android kamera kesimi haqida ma\'lumot beradigan ekranlarda ta\'sir qilmaydi</string>
+  <string name="morphe_fullscreen_video_alignment_offset_hint">Agar kamera videoni yopsa, Video → Rasm bo\"limidagi \'Ixtiyoriy 16:9 siljish\'ni o\"zgartiring</string>
   <string name="morphe_fullscreen_video_alignment_button_title">Video tekislash tugmasini ko\'rsatish</string>
-  <string name="morphe_fullscreen_video_alignment_button_summary">To\'liq ekranda Tepaga, Markazga va Pastga almashish uchun bosing</string>
+  <string name="morphe_fullscreen_video_alignment_button_summary">To\"la ekranda Yuqori, Markaz, Past va Avtomatik rejimlarini almashtirish uchun bosing</string>
   <string name="morphe_fullscreen_video_scale_title">To‘liq ekran video o‘lchami</string>
   <string name="morphe_fullscreen_video_scale_ai_hint">Qora chiziqlarni olib tashlash va butun ekranni to\'ldirish uchun yaqinlashtiring yoki qirqing</string>
   <string name="morphe_fullscreen_video_scale_entry_default">Standart</string>
@@ -2244,6 +2279,12 @@ Cheklovlar:
   <string name="morphe_hide_status_bar_mode_entry_always">Doim</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">Pleerni displey kesimidan pastda saqlash</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">Holat paneli yashirilganda, portret video pleyerni displey kesimidan pastga suradi va tepada bo\'sh joy qoldiradi. Videoni kesim orqasida butun ekranni egallashi uchun ushbu funksiyani o\'chiring</string>
+  <!-- layout.topbar.glassTopBarPatch -->
+  <string name="morphe_top_bar_glass_title">Shishasimon yuqori panel</string>
+  <string name="morphe_top_bar_glass_summary">Bosh sahifada videolar yuqori panel va holat paneli orqasida harakatlanadi va ular orqali shisha kabi xiralashgan holda ko\'rinadi. Android 12 yoki undan yuqori versiya talab qilinadi</string>
+  <string name="morphe_top_bar_glass_opacity_summary">Shishasimon yuqori panelning shaffoflik darajasini sozlang (0 shaffof, 100 to\'liq ko\'rinadigan)</string>
+  <string name="morphe_top_bar_glass_fade_title">Shishasimon yuqori panelni asta-sekin yo\'qotish</string>
+  <string name="morphe_top_bar_glass_fade_summary">Shisha yuqori panelning biroz pastrog\'iga joylashadi va u yerda chekka bilan tugash o\'rniga asta-sekin g\'oyib bo\'ladi</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Rangli gradientni yoqish</string>
   <string name="morphe_gradient_loading_screen_summary">Yuklanish ekranida to\'liq rang o\'rniga gradient fonini ko\'rsatish</string>

@@ -84,6 +84,19 @@ Second \"item\" text"</string>
   <string name="morphe_feed_cards_stack_dim_amount_summary">Наскільки картки в стопці зникають на фоні. 0 вимикає цю функцію</string>
   <string name="morphe_feed_cards_stack_blur_amount_title">Розмиття стопки</string>
   <string name="morphe_feed_cards_stack_blur_amount_summary">Наскільки картки в стопці розмиті. 0 вимикає цю функцію</string>
+  <!-- layout.postcardstyle.postCardStylePatch -->
+  <string name="morphe_post_card_style_preview">Попередній перегляд картки допису</string>
+  <string name="morphe_post_card_style_title">Стиль картки допису</string>
+  <string name="morphe_post_card_style_summary">Як виглядають дописи із зображенням, галереєю або відео у стрічках</string>
+  <string name="morphe_post_card_style_entry_reddit">Типовий для Reddit</string>
+  <string name="morphe_post_card_style_entry_fade">М\'яке згасання</string>
+  <string name="morphe_post_card_style_entry_match">Підбір кольору</string>
+  <string name="morphe_post_card_style_entry_full">Повне зображення</string>
+  <string name="morphe_post_card_buttons_title">Кнопки картки</string>
+  <string name="morphe_post_card_buttons_summary">Ефект скла для кнопок, що плавають над зображенням. Матове та кольорове розмиття того, що знаходиться за ними, в Android 14 і новіших версіях</string>
+  <string name="morphe_post_card_buttons_entry_frosted">Матове скло</string>
+  <string name="morphe_post_card_buttons_entry_clear">Прозорий</string>
+  <string name="morphe_post_card_buttons_entry_color">Кольоровий</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Аватари високої якості</string>
   <string name="morphe_high_quality_avatars_summary">Показує аватари користувачів у повній роздільній здатності</string>
@@ -97,6 +110,18 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_title">Початкова сторінка</string>
   <string name="morphe_change_start_page_entry_default">Головна (типова)</string>
   <string name="morphe_change_start_page_custom_feed">Власна стрічка…</string>
+  <!-- layout.blockedcomments.showBlockedCommentsPatch -->
+  <string name="morphe_show_blocked_comments_title">Показувати коментарі від користувачів, які вас заблокували</string>
+  <string name="morphe_show_blocked_comments_summary">Коментарі, що виглядають видаленими, завантажуються з reddit.com без вашого входу в систему. Ви все одно не можете відповідати користувачам, які вас заблокували</string>
+  <string name="morphe_show_blocked_comments_on_tap_title">Завантажувати приховані коментарі лише після натискання</string>
+  <string name="morphe_show_blocked_comments_on_tap_summary">Дописи відкриваються швидше. Замість кожного коментаря, який може бути прихованим, відображається кнопка</string>
+  <string name="morphe_show_blocked_comments_label">u/%s - заблокував вас</string>
+  <string name="morphe_show_blocked_comments_button">Показати прихований коментар</string>
+  <string name="morphe_show_blocked_comments_loading">Завантаження прихованого коментаря</string>
+  <string name="morphe_show_blocked_comments_dialog_title">Прихований коментар</string>
+  <string name="morphe_show_blocked_comments_refresh">Оновіть допис, щоб побачити його на місці</string>
+  <string name="morphe_show_blocked_comments_not_found">Без вашого логіна також не знайдено. Коментар було видалено або його не вдалося знайти</string>
+  <string name="morphe_show_blocked_comments_failed">Не вдалося завантажити коментар. Спробуйте пізніше</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Залишати панель видимою під час прокручування</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Залишає нижню панель навігації видимою під час прокручування</string>
@@ -438,6 +463,11 @@ Second \"item\" text"</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Пошук прихованих профілів</string>
   <string name="morphe_search_hidden_profiles_summary">Змушує пошук профілів знаходити дописи профілів, які приховують свої дописи або коментарі</string>
+  <!-- layout.profile.hidden.showHiddenProfileActivityPatch -->
+  <string name="morphe_show_hidden_profile_activity_title">Показувати приховану активність профілю</string>
+  <string name="morphe_show_hidden_profile_activity_summary">Показує дописи та коментарі профілів, які їх приховують, за допомогою пошуку Reddit. Деякі можуть бути відсутні</string>
+  <string name="morphe_show_hidden_profile_notice_title">Показувати повідомлення про прихований профіль</string>
+  <string name="morphe_show_hidden_profile_notice_summary">Залишає повідомлення Reddit над дописами та коментарями прихованого профілю</string>
   <!-- layout.relatedposts.hideRelatedPostsSectionPatch -->
   <string name="morphe_hide_related_posts_section_title">Приховати розділ \"Схожі дописи\"</string>
   <string name="morphe_hide_related_posts_section_summary">Приховує розділ \"Схожі дописи\" під коментарями до допису</string>
@@ -459,6 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">Зберегти</string>
   <string name="morphe_quick_button_entry_follow">Стежити за дописом</string>
   <string name="morphe_quick_button_entry_hide">Приховати</string>
+  <string name="morphe_quick_buttons_action_failed">Не вдалося виконати цю дію. Спробуйте кнопку «Поділитися».</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">Вимкнути спливаюче вікно знімка екрана</string>
   <string name="morphe_disable_screenshot_popup_summary">Вимикає спливаюче вікно, яке з\'являється під час створення знімка екрана</string>
@@ -810,10 +841,19 @@ Second \"item\" text"</string>
   <string name="morphe_redgifs_hd_summary">Відтворює відео з Redgifs у форматі HD. Відео у форматі HD мають більший розмір, тому відтворення може призупинятися для завантаження</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_screen_sidebar_title">Бічна панель</string>
+  <string name="morphe_navigation_sidebar_screen_summary">Налаштування Morphe, власні стрічки та приховані секції</string>
   <string name="morphe_screen_filters_title">Фільтри</string>
   <string name="morphe_about_summary">Версія патчів та офіційні посилання</string>
   <string name="morphe_ads_and_filters_screen_title">Реклама та фільтри</string>
-  <string name="morphe_ads_screen_summary">Реклама, фільтри контенту, переглянуті дописи та фільтри за ключовими словами</string>
+  <string name="morphe_ads_screen_summary">Реклама, фільтри контенту, переглянуті дописи та контент для дорослих</string>
+  <string name="morphe_ads_section_mature_title">Контент для дорослих</string>
+  <string name="morphe_appearance_screen_title">Вигляд</string>
+  <string name="morphe_appearance_section_fonts_title">Шрифти та текст</string>
+  <string name="morphe_appearance_section_icons_title">Значки та аватари</string>
+  <string name="morphe_appearance_section_post_cards_title">Стрічка та картки дописів</string>
+  <string name="morphe_appearance_post_cards_screen_summary">Стиль карток, заокруглені картки, розмір медіа та сітка для планшетів</string>
+  <string name="morphe_appearance_section_theme_title">Тема</string>
+  <string name="morphe_appearance_theme_screen_summary">Теми, перегляд і кольори</string>
   <string name="morphe_app_downgrade_dialog_message">"Цей застосунок Reddit було понижено з версії &lt;b&gt;%1$s&lt;/b&gt; до &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
 Дані застосунку з новішої версії не працюють зі старішими версіями, тому застосунок може працювати неправильно.
@@ -827,24 +867,21 @@ Second \"item\" text"</string>
   <string name="morphe_comments_section_display_title">Відображення</string>
   <string name="morphe_comments_section_replying_title">Відповіді</string>
   <string name="morphe_feed_screen_title">Стрічка</string>
-  <string name="morphe_feed_screen_summary">Вкладки Головної, оновлення, макет, картки дописів, полиці та пошук</string>
-  <string name="morphe_feed_section_layout_title">Макет</string>
-  <string name="morphe_feed_section_post_card_title">Картка допису</string>
+  <string name="morphe_feed_screen_summary">Вкладки головної, оновлення, прокрутка, секції та пошук</string>
   <string name="morphe_feed_section_refresh_title">Оновлення та прокрутка</string>
   <string name="morphe_feed_section_search_title">Пошук</string>
   <string name="morphe_feed_section_shelves_title">Полиці та виділене</string>
   <string name="morphe_feed_section_tabs_title">Вкладки Головної</string>
-  <string name="morphe_general_screen_summary">Тема, шрифти, значок застосунку, екран та спливаючі вікна</string>
-  <string name="morphe_general_title">Загальні</string>
+  <string name="morphe_general_screen_summary">Тема, картки дописів, шрифти, значок застосунку, екран і спливаючі вікна</string>
   <string name="morphe_general_section_screen_title">Екран</string>
   <string name="morphe_general_section_popups_banners_title">Спливаючі вікна та банери</string>
-  <string name="morphe_general_section_theme_fonts_title">Тема та шрифти</string>
   <string name="morphe_google_signin_not_available_toast">Вхід через Google недоступний. Використайте електронну пошту для входу</string>
   <string name="morphe_layout_media_viewer_title">Переглядач медіа</string>
   <string name="morphe_media_screen_title">Медіа</string>
   <string name="morphe_media_screen_summary">Перегляд медіа, відео та завантаження</string>
   <string name="morphe_media_section_downloads_title">Завантаження</string>
   <string name="morphe_media_section_video_title">Відео</string>
+  <string name="morphe_media_video_screen_summary">Швидкість, якість, картинка в картинці та субтитри</string>
   <string name="morphe_misc_screen_summary">Налаштування, вхідні, чат, посилання, поширення, конфіденційність та налагодження</string>
   <string name="morphe_misc_section_inbox_chat_title">Вхідні та чат</string>
   <string name="morphe_misc_section_links_title">Посилання</string>
@@ -857,10 +894,13 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_style_screen_title">Стиль панелі</string>
   <string name="morphe_navigation_section_top_bar_title">Верхня панель</string>
   <string name="morphe_posts_screen_title">Дописи</string>
-  <string name="morphe_posts_screen_summary">Кнопки, жести, елементи керування та читання</string>
+  <string name="morphe_posts_screen_summary">Кнопки, деталі дописів, жести та читання</string>
   <string name="morphe_posts_section_buttons_title">Кнопки</string>
+  <string name="morphe_posts_buttons_screen_summary">Приховування, заміна та переміщення кнопок дописів</string>
+  <string name="morphe_posts_section_details_title">Деталі дописів</string>
+  <string name="morphe_posts_details_screen_summary">Імена користувачів, аватари, мітки, кількість переглядів і текст дописів</string>
   <string name="morphe_posts_section_gestures_title">Жести та елементи керування</string>
-  <string name="morphe_posts_section_reading_title">Читання</string>
+  <string name="morphe_posts_section_reading_title">Відкриття та читання</string>
   <string name="reddit_privacy_policy">Політика конфіденційності Reddit</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
   <string name="morphe_share_post_content_title">Ділитися вмістом допису</string>

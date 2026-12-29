@@ -212,6 +212,8 @@ Foldera exportê: %s"</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Beşa \'You may also like\' veşêre</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Rafê \'Downloadên we\' veşêre</string>
   <string name="morphe_music_hide_audio_video_toggle_title">Veşartina Guhestina Deng/Vîdyoyê</string>
+  <string name="morphe_music_hide_player_arrows_title">Tîrên lîstikvanê veşêre</string>
+  <string name="morphe_music_hide_player_arrows_summary">Tîrên bişkokeya kollapskirinê, navê stranê û gotinên zindî veşêre. Lîstik kirina wan hîn jî dixebite</string>
   <string name="morphe_music_hide_repeat_button_title">Veşartina Butona Dubarekirinê</string>
   <string name="morphe_music_hide_shuffle_button_title">Veşartina Butona Karîşkirinê</string>
   <string name="morphe_music_hide_comments_context_title">Pêveka peyama agahiyê veşêrin</string>
@@ -758,17 +760,17 @@ Database bi lisansa ODC Open Database License (ODbL) ye. Tomarên ji Soul Over A
   <string name="morphe_music_lyrics_source_all_disabled">Hemû dabinkaran hatin betalkirin - lyricên avakirî û lyricên entegre</string>
   <string name="morphe_music_lyrics_source_reset_title">Rêza dabinkeran vegerîne?</string>
   <string name="morphe_music_lyrics_source_reset_message">Dabinkeran vegerîne rêza pêşîn a default</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist jî UniDict hewce dike: di Ferhenga Offline de, \"Karakterên Çînî û Kantonî (UniDict)\" nîşan bike û bihêle daxistin biqedîne. Bêyî wê, lîsteyek ku karakteran dixwîne tu xwendinan nade.
+  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist jî hewceyê UniDict e: di peydakerê Ferhenga Offline de, \"Tîpên Çînî û Kantonî (UniDict)\" hilbijêre û pêşî bihêle ku daxistin biqede. Bêyî wê, navnîşek ku tîpan dixwîne, xwendinê nade.
 
-Lîsteyên ku Rime Wordlist divê bixwîne nîşan bike, paşê li ser Save bitikîne da ku wan daxistin. Lîsteyek ku te zêde kiriye, dema ku tu nîşanê jê rakî, tê jêbirin.
+Navnîşên ku Rime Wordlist divê bixwîne hilbijêre, paşê Tomar bike da ku wan daxe. Navnîşek ku te zêde kiriye dema hilbijartina wê rakî, jê tê derxistin.
 
-Her lîsteyek tabloyeke peyv-xwendinê ya we ye, .dict.yaml bi xetên wekî:
+Her navnîş tabloya te ya peyv-bo-xwendinê ye, fayleke .dict.yaml bi rêzên wekî:
 字 ham
 典 din2
-Stûna yekem peyv e, ya duyem xwendina wê ye; stûnên zêde û xetên bê tab tên paşguhkirin."</string>
+Tab stûnan jê vedike: peyv, xwendina wê, û bi vebijarkî giraniya wê xwendinê. Rêzên ku bi # dest pê dikin tên paşguhkirin. Navnîşên ku sernav import dike jî tên daxistin."</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">Ji bo zimanê jorî tu lîsteya peyvên Rime nehatî nîşankirin. Ji bo nîşankirina yekê li vê navî bitikîne, an zimanekî hilbijêre ku lîsteyek lê hebe</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">Lîsteyek Peyvên Rime Zêde Bike</string>
-  <string name="morphe_music_lyrics_rime_dict_add_hint">Dosyaya .dict.yaml, an jî zipek ku yekê tê de ye, bi xetên wekî 字 ham û 典 din2. Lîste dema ku tu nîşan bikî û li ser Save bitikînî tê daxistin; lisansa wê jî divê tu bixwe kontrol bikî</string>
+  <string name="morphe_music_lyrics_rime_dict_add_hint">Pelek .dict.yaml, an zip ku yek tê de ye, bi rêzên wekî 字 ham û 典 din2. Tab peyv, xwendina wê, û bi vebijarkî giraniya wê xwendinê ji hev vediqetînin. Navnîşên ku sernav import dike jî tên daxistin. Navnîş dema tu wê hilbijêrî û Tomar bikî tê anîn, û lîsansa wê divê tu bixwe kontrol bikî</string>
   <string name="morphe_music_lyrics_rime_dict_field_code">Koda ziman</string>
   <string name="morphe_music_lyrics_rime_dict_field_code_hint">Du an sê tîp, mîna hak an wuu</string>
   <string name="morphe_music_lyrics_rime_dict_field_label_hint">Di bin xwendinê de tê nîşandan, mîna Hakka (Meixian)</string>
@@ -791,6 +793,7 @@ Stûna yekem peyv e, ya duyem xwendina wê ye; stûnên zêde û xetên bê tab 
   <string name="morphe_music_lyrics_rime_dict_ready_toast">Lîsteyên peyvan amade ne (%s qeyd)</string>
   <string name="morphe_music_lyrics_rime_dict_building">Xwendina lîsteya peyvan: %s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">Daxîna lîsteya peyvan bi ser neket - ji bo dubarekirinê dîsa li Save bitikîne</string>
+  <string name="morphe_music_lyrics_rime_dict_partial">Navnîşên peyvan amade ne (%1$s daxil), %2$s têk çûn - ji nû ve hewl bide Tomar bike</string>
   <string name="morphe_music_lyrics_clear_cache_title">Gotinên hatine hilanîn paqij bike</string>
   <string name="morphe_music_lyrics_clear_cache_done">%s MB hat paqijkirin</string>
   <string name="morphe_music_lyrics_cache_loading_summary">Hesîna cache tê hesabkirin…</string>
@@ -923,7 +926,7 @@ Kukiyên pêwîst: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Bişkoja tam-ekranê nîşan bide</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Gava tu gotinan bi destê xwe dixeve, bişkojekê nîşan dide ku gotinan fireh dikeye tam-ekranê</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Divoka di tam-ekranê ya horizontal</string>
-  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Divoka albûmê li kêleka gotinên stranê di modê horizontal de nîşan dide; ji bo ku gotinên stranê tevahiyaleberiyê bi kar bînin, vê veguherîne</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Wêneyê albûmê li kêleka stranan di moda berfireh de nîşan dide; bikve bike da ku stran bi tevahî firehiyê bikar bînin. Ev wêne wekî kontrolên lîstinê yên sade jî xizmet dike: ji çepê an rastê bikişîne da ku berhemên din derbas bike, bi jor an jêr bikişîne da ku sernav û hunermend biguherî, bitikîne da ku bilîze an rawestîne, û bi dirêj bitikîne da ku şêwazên wêneyê bigerînî</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Gotinên tam-ekran</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Ji tam-ekranê derkeve</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Translîterasyonê çalak bike</string>
@@ -945,7 +948,6 @@ Kukiyên pêwîst: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_custom_font_title">Fontê lyrics ê taybet</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">Fontê pêkhate yê sîstemê (li vir bitikîne da ku fîla fontê .ttf an .otf upload bikî)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Fontê çalak: %s</string>
-  <string name="morphe_music_lyrics_custom_font_dialog_message">Dosyaya fontekî .ttf an .otf (wek SF Pro Bold, Inter Bold, an Inter ExtraBold) ji storage-a amûrê xwe upload bike da ku di dîtina stranê de bikar bî</string>
   <string name="morphe_music_lyrics_custom_font_choose">Font upload bike</string>
   <string name="morphe_music_lyrics_custom_font_reset">Vegerîne default</string>
   <string name="morphe_music_lyrics_custom_font_applied">Fontê lyrics ê taybet hat sepandin: %s</string>
@@ -1005,9 +1007,10 @@ Kukiyên pêwîst: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">Navên Taybet ên Word Cloud</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">Navên ku ji word clouda lokal hatine derxistin. Ji bo edîtkirinê lê bitikîne</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">Navên taybet (bi virg, spasiyê an jî xeta nû veqetandî)</string>
+  <string name="morphe_music_lyrics_tuning_params_title">Parametreyên tevgera dîtbarî</string>
+  <string name="morphe_music_lyrics_tuning_params_summary">Anîmasyon, mezinahî û valahiya stranan baş bisazîne</string>
   <string name="morphe_music_lyrics_cover_style_params_title">Parametrên Şêwaza Berga</string>
-  <string name="morphe_music_lyrics_cover_style_params_summary">Hemû parametreyên presetên pûşdan di yek JSON&amp;da. Ji bo edîtkirinê lê bitikîne</string>
-  <string name="morphe_music_lyrics_cover_style_params_label">JSON­ê Parametran</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">Dîmena her şêwaza wêneyê baş bisazîne</string>
   <string name="morphe_music_lyrics_share_story_loading">Çîrok tê avakirin…</string>
   <string name="morphe_music_lyrics_share_story_failed">Çîrok nehat avakirin</string>
   <string name="morphe_music_lyrics_share_source_line">Ji %s hat çêkirin</string>
@@ -1048,7 +1051,6 @@ Kukiyên pêwîst: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_word_sync_title">Peyv an heceyên senkronize kirî nîşan bide</string>
   <string name="morphe_music_lyrics_word_sync_summary">Dema ku hebin, pêşînî bide gotinên peyv bi peyv. Dema ku gotin demên peyvan hildigirin, her peyv an heceyê li gorî muzîkê nîşan dide</string>
   <string name="morphe_music_lyrics_word_animation_mode_title">Şêwazê ronîkirina peyvan</string>
-  <string name="morphe_music_lyrics_word_anim_style_label">Stîla ronahîkirinê</string>
   <string name="morphe_music_lyrics_word_anim_smooth">Veguhertina nerm û ronahî</string>
   <string name="morphe_music_lyrics_word_anim_smooth_desc">Sûpîna gradient a nerm bi bilindbûn, mezinbûn û ronahiyeke hênik li ser peyvên ku hatine girtin</string>
   <string name="morphe_music_lyrics_word_anim_sharp">Veguhertina tûnd</string>
@@ -1057,16 +1059,18 @@ Kukiyên pêwîst: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_word_anim_character_desc">Her peyv an yekeyê yekcar ronî dike gava wextê wê dest pê dike</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Tenê peyva çalak ronî dike û peyvên berê dîsa tarî dike</string>
+  <string name="morphe_music_lyrics_animation_style_title">Şêwaza anîmasyonê</string>
+  <string name="morphe_music_lyrics_animation_style_summary">Ronahîkirina peyv û anîmasyona gerandinê</string>
+  <string name="morphe_music_lyrics_animation_word_sync_off_hint">Ji bo hilbijartina şêwaza ronahîkirinê, stranên peyv-bi-peyv çalak bike</string>
   <string name="morphe_music_lyrics_scroll_animation_title">Anîmasyona gerandinê</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">Sade</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Bahar</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Rehet</string>
-  <string name="morphe_music_lyrics_scroll_animation_style_label">Şêwaza anîmasyonê</string>
   <string name="morphe_music_lyrics_scroll_animation_simple_desc">Hemû rêzan bi rêça rasterast bi hev re diçin, batarya li ser amûrên hêditir xilas dike</string>
   <string name="morphe_music_lyrics_scroll_animation_spring_desc">Her rêzek piçekê piştî ya li jor diçe, bi kurvekî nerm ê spring</string>
   <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Bi pêlekî nerm hêditir dihejîne û rêzên neçalak bi mezinahiya tam dihêle</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Xetên neçalak blur bike</string>
-  <string name="morphe_music_lyrics_blur_inactive_summary">Her xetê ku niha nayê stran kirin bi nermî blur dike, her ku dûr be zêdetir (Android 12 û piştr). Berî Android 12, xetên neçalak zelal dimînin</string>
+  <string name="morphe_music_lyrics_blur_inactive_summary">Hemû rêzên ku niha tê gotin nerm dihelîne, her çiqas dûr bin bêtir (Android 12 û pêve). Rêjе û hêz dikare di Parametreyên tevgera dîtbarî de were guhartin. Berî Android 12, rêzên neçalak tûj dimînin</string>
   <string name="morphe_music_lyrics_gap_dots_title">Xalên bêdengiya amûran nîşan bide</string>
   <string name="morphe_music_lyrics_gap_dots_summary">Di navbera rêzan de sê xalan nîşan didele di demên bêdengiya amûran a dirêj de, ku her ew qedînin her ku bêdengî bi dawî dibe</string>
   <string name="morphe_music_lyrics_focus_spotlight_title">Rêzên dûr bêtir tarî bike</string>
@@ -1101,8 +1105,13 @@ Kukiyên pêwîst: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_panel_bg_photo_applied">Wêneya paşbingehê lyricsan a taybet hatne savekirin</string>
   <string name="morphe_music_lyrics_appearance_separate_title">Panela taybet û ekrana tam</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Ji bo panela lyricsan û ekrana tam şêwazên paşbingehê yên cuda bikar bîne</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">Ji bo panela stranan û ekrana tamê mezinahî û rengê nivîsê yê cuda bikar bîne</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Ji bo panela stranan û stranên tevahî ekranê şêwazeke nivîsê ya cuda bikar bîne</string>
+  <string name="morphe_music_lyrics_surface_panel">Panel</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Ekran tam</string>
+  <string name="morphe_music_lyrics_surface_pair_summary">Panel: %1$s · Tevahî ekran: %2$s</string>
+  <string name="morphe_music_lyrics_panel_bg_scope_both_short">Hersê</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Dînamîk (Anîmasyonî)</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dînamîk (Statîk)</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Rengê nivîsê</string>
   <string name="morphe_music_lyrics_text_color_auto">Rengê albûmê</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Amber</string>
@@ -1153,7 +1162,7 @@ Kukiyên pêwîst: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_mini_encapsulation_title">Formata satira gotinên stranê</string>
   <string name="morphe_music_lyrics_mini_encapsulation_summary">Formatê rêya gotinên stranê di Miniplayer û MediaSession de. {lrc} rêya gotinê ye û {n} nîşan dide ka çend caran bi rêz hatî strana wê. Teksta navbera du-nuqteyan tenê gava rêyê dubare dibe tê nîşandan. Ji bo du-nuqteyek \\: bikar bîne</string>
   <string name="morphe_music_lyrics_mini_encapsulation_invalid">Format divê {lrc} dihewîne</string>
-  <string name="morphe_music_lyrics_mini_track_format_menu_summary">Templateyê rêya hunermend û wextê animasyonê</string>
+  <string name="morphe_music_lyrics_mini_track_format_menu_summary">Formata rêza sernav û hunermend di lîstikvanê biçûk û MediaSession de, û her weha dema anîmasyonê</string>
   <string name="morphe_music_lyrics_mini_artist_min_label">Demê herî kêm ê ekranê (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_max_label">Demê herî zêde ê ekranê (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Tenê ji bo anemasyonên pir-xetan. Her frame ji bo herî kêm wextê herî kêm bihêle. Di asta maksimûm de, xeta hunermend bi pêş ve bibe her çend xeta stranê wekî be</string>
@@ -1186,9 +1195,18 @@ Li her du sînoran tê sepandin. Li ser 1.75, çar karakterên tam-berz wekî 7 
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Xalan, komayan, kolonan û nîşanên nîv-xutmekirinê yên li dawiya xetên gotinên stranê jêdide. Nîşanên pirsê, nîşanên bangsaziyê, xalên sê, quotation mark û bracket tên parastin</string>
   <string name="morphe_music_lyrics_han_form_title">Veguhastina formê ya Çînî</string>
   <string name="morphe_music_lyrics_han_form_summary">Dema ku vekirî be, li gorî zimanê hedefa wergera we, gotinên stranê di navbera nivîsê ya Sadekar û ya Kevnî de diguhere</string>
-  <string name="morphe_music_lyrics_text_size_title">Mezinahî û rengê nivîsê</string>
-  <string name="morphe_music_lyrics_text_size_summary">Mezinahî û rengê nivîsa stranan</string>
+  <string name="morphe_music_lyrics_text_size_title">Şêwaza nivîsê</string>
+  <string name="morphe_music_lyrics_text_size_summary">Font, mezinahî û rengê nivîsa stranan</string>
   <string name="morphe_music_lyrics_text_size_section_label">Mezinahiya nivîsê</string>
+  <string name="morphe_music_lyrics_timing_offset_title">Veguheztina demê</string>
+  <string name="morphe_music_lyrics_timing_offset_summary">Veguheztina demê ya gerdûnî, ya lîstikvanê biçûk û ya amûrê derketinê</string>
+  <string name="morphe_music_lyrics_timing_offset_hint">Ji bo danîna veguheztinê tenê ji bo strana niha, li ser bişkojkên jêrîn ên panela stranan li ser xêzê bikişîne</string>
+  <string name="morphe_music_lyrics_device_offset_title">Veguheztina demê ya amûrê derketinê</string>
+  <string name="morphe_music_lyrics_device_offset_summary">Derketina niha: %s</string>
+  <string name="morphe_music_lyrics_device_offset_hint">Ji bo her amûrê deng tê tomarkirin û dema ku amûr girêdayî be dîsa tê bikaranîn. Heke stran li ser vê derketinê pêşî ji stranê diçin, nirxeke erênî bikar bîne</string>
+  <string name="morphe_music_lyrics_device_offset_none">Derketina niha: Nenas an dengbêjê torê</string>
+  <string name="morphe_music_lyrics_device_offset_speaker">Dengbêjê telefonê</string>
+  <string name="morphe_music_lyrics_device_offset_wired">Guhêrkên bi kabloyê</string>
   <string name="morphe_music_lyrics_offset_ms_title">Offset-a demê ya global</string>
   <string name="morphe_music_lyrics_offset_ms_summary">Gotinên senkronize li pey lîstina stranê tên. Heke wan li şaşî bikevin, offseta demê rast bike. Gotinên senkronize ber bi pêş an paş ve biguherîne. Heke gotin ji stranê pêş ketibin, nirxekê pozîtîf bikar bîne</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"Ji bo diyarkirina offsetekê ya demkî bi horizontal bikişîne
@@ -1268,6 +1286,15 @@ Gotinên stranê ji xizmetên third-party tên ku bi Morphe ve girêdayî nîn i
   <string name="morphe_music_lyrics_translation_provider_title">Werger</string>
   <string name="morphe_music_lyrics_romanization_provider_title">Romanîzakî yan translîterasyon</string>
   <string name="morphe_music_lyrics_romanization_provider_ai_hint">Hilbijêre kîjan ziman li ser karakteran furigana an rêberên pronunciation bide</string>
+  <string name="morphe_music_lyrics_text_size_ai_hint">Şêwaza nivîsa stranan: mezinahiya fontê bi sp, rengê nivîsê (spî ya bingehîn, rengê albûmê, Amber, Coral, Mint, Sky, Lavender, spî ya germ, Reş, rengê taybet), û fontê ttf an otf ya bi xwe barkirî, ji bo panel û tevahî ekranê cuda an hevdu bi hev re</string>
+  <string name="morphe_music_lyrics_panel_bg_mode_ai_hint">Şêwaza paşnavê stranan: bingehîn, tarîbûna dînamîk (anîmasyonî an statîk), wêneya albûmê, rengê yekreng, wêneya taybet, an hunera anîmasyonî; anîmasyona paşnavê dînamîk; pêşdaraziyên rengê paşnavê û rengê taybet; paşnavê panel û tevahî ekranê cuda</string>
+  <string name="morphe_music_lyrics_animation_style_ai_hint">Şêwaza ronahîkirina peyvan (Nerm, Tûj, Karakter, Karaoke) û anîmasyona gerandinê (Sade, Bahar, Rihet)</string>
+  <string name="morphe_music_lyrics_save_format_ai_hint">Kîjan pelan tomarkirina stranan dinivîsîne: tenê pela çavkaniya orîjînal, TTML, LRC, an hemû forman</string>
+  <string name="morphe_music_lyrics_mini_char_limit_ai_hint">Sînorên stranên lîstikvanê biçûk: herî zêde hejmara tîpan ji bo her rêzê, dirêjahiya navê hunermend, û giraniya firehiya rêzê</string>
+  <string name="morphe_music_lyrics_mini_track_format_ai_hint">Şablona sernav û hunermend a lîstikvanê biçûk û demên nîşandana hunermend ên herî kêm û herî zêde bi milîçirkeyan</string>
+  <string name="morphe_music_lyrics_translation_language_ai_hint">Zimanê armanc ji bo wergerên stranan, di nav de ruby furigana ya Japonî û ferhengên herêmî Kuromoji, Sudachi, Unidict, Pinyin, Jieba, CLDR</string>
+  <string name="morphe_music_lyrics_romanize_language_ai_hint">Zimanê romanîzasyon û rêberên bilêvkirinê ji bo stranan, di nav de ruby ya Japonî, Kuromoji, Sudachi û şêwaza xwendina CLDR</string>
+  <string name="morphe_music_lyrics_timing_offset_ai_hint">Veguheztina demê ya gerdûnî ji bo stranên hevdem, lîstikvanê biçûk û veguheztina rêza pêş a MediaSession, veguheztina demê ya amûra derketinê ya ku bi otomatîk li ser guhertina riya dengê tê sepandin, û veguheztina demê ya demkî ya her stranekê ku bi xêzkirina li ser stranan tê danîn</string>
   <string name="morphe_music_lyrics_romanization_provider_local">Ferhenga Oflaîn</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">Lîsteya Peyvên Rime</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">Transliteratorê ICU</string>
@@ -1620,6 +1647,35 @@ Gotinên stranê ji xizmetên third-party tên ku bi Morphe ve girêdayî nîn i
   <string name="morphe_music_smart_downloads_only_opened">Tenê vekirî, piştî îro jibîr dibe</string>
   <string name="morphe_music_smart_downloads_clear_opened">Yên nehatine lêdan paqij bike</string>
   <string name="morphe_music_smart_downloads_toast_opened_cleared">%s stranên nehatine lêdan hatin paqijkirin</string>
+  <string name="morphe_music_smart_downloads_sync_category_title">Backup û synckirina cloud &amp; sync</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_title">Synckirina hesabê Google</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_summary">Bi awayekî otomatîk stranên daxistinên jîr, bi navên wan, hezkirin û dîroka guleyê, di şiroveya lîsteya stranên taybet ên hesabê YouTube yê we de backup bike û vegere</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_title">Backupa otomatîk</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_daily">Rojane</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_weekly">Hefteyî</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_monthly">Mehane</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_manual">Tenê bi destan</string>
+  <string name="morphe_music_smart_downloads_sync_now_title">Niha kopî bike</string>
+  <string name="morphe_music_smart_downloads_sync_now_summary">Stranên Daxistinên Jîr li hesabê xwe tomar bike</string>
+  <string name="morphe_music_smart_downloads_sync_never">Kopiya dawî: Tu carî</string>
+  <string name="morphe_music_smart_downloads_sync_last_format">Kopiya dawî: %s</string>
+  <string name="morphe_music_smart_downloads_restore_now_title">Ji hesaba Google vegerîne</string>
+  <string name="morphe_music_smart_downloads_restore_now_summary">Stranên kopiyê bi stranên li ser vê amûrê re zêde bike</string>
+  <string name="morphe_music_smart_downloads_sync_backing_up">Daxistinên Jîr tên kopîkirin…</string>
+  <string name="morphe_music_smart_downloads_sync_restoring">Hesabê we ji bo kopiyekê tê kontrolkirin…</string>
+  <string name="morphe_music_smart_downloads_sync_session_not_ready">Pêşî têkevin û Serrûpelê vekin an stranekê bilîzin, paşê dîsa hewl bidin</string>
+  <string name="morphe_music_smart_downloads_sync_backup_success">%s stranên Daxistinên Jîr li hesabê we hatin kopîkirin</string>
+  <string name="morphe_music_smart_downloads_sync_backup_failed">Kopî nehat kirin. Girêdanê kontrol bikin û dîsa hewl bidin</string>
+  <string name="morphe_music_smart_downloads_sync_restore_failed">Vegerandin nehat kirin. Girêdanê kontrol bikin û dîsa hewl bidin</string>
+  <string name="morphe_music_smart_downloads_sync_no_songs">Daxistinên Jîr stranên ji bo kopîkirinê nin</string>
+  <string name="morphe_music_smart_downloads_sync_no_backup_found">Di vê hesabê de kopî nehat dîtin</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_title">Kopî nehat dîtin</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_message">"Lîsteya lêdanên paşverû ya vî amûrî di vî hesabî de nehat dîtin. Ew hatiye guhartin an jêbirin, an jî hesabeke din vekiriye.
+
+Ma ji niha ve ev hesab ji bo paşvekêşanê were bikar anîn?"</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">Silav, ez bi Bijaredên we vegeriyam! %1$s stran vegerandin (%2$s ji bo daxistinê rêzkirin).</string>
+  <string name="morphe_music_smart_downloads_sync_banner_title">Silav, ez bi Bijaredên we vegeriyam!</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">Min jî we kêm kir! Daxistinên Jîrê yên bijare niha li vir in.</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">mînak: bişkoja nûkirinê veşêre, gotinên stranê nîşan bide, beşên sponsorî derbas bike</string>
   <string name="morphe_settings_assistant_offtopic_note">Ez tenê mînasên ji bo customization û modkirina appa YouTube Music dibînim. Tiştekî wekî \"bişkina bişkoja nûkirinê\" an \"nîşandana gotinên stranê\" biceribîne</string>

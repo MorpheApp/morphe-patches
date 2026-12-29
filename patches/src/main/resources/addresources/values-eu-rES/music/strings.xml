@@ -212,6 +212,8 @@ Esportazio karpeta: %s"</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Ezkutatu \'Agian gustatuko zaizu\' atala</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Ezagutu \'Zure deskargak\' estantea</string>
   <string name="morphe_music_hide_audio_video_toggle_title">Ezkutatu Audio / Bideo aldatzailea</string>
+  <string name="morphe_music_hide_player_arrows_title">Ezkutatu erreproduzitzailearen geziak</string>
+  <string name="morphe_music_hide_player_arrows_summary">Itxi-botoiaren geziak, abestuaren izenburua eta zuzeneko letrak ezkutatzen ditu. Hauek sakatzea oraindik funtzionatzen du</string>
   <string name="morphe_music_hide_repeat_button_title">Ezkutatu Errepikatu botoia</string>
   <string name="morphe_music_hide_shuffle_button_title">Ezkutatu nahasteko botoia</string>
   <string name="morphe_music_hide_comments_context_title">Ezkutatu testuinguru-mezua</string>
@@ -758,17 +760,17 @@ Datu-basea ODC Open Database License (ODbL) lizentziapean dago. xoundbyte-ren So
   <string name="morphe_music_lyrics_source_all_disabled">Hornitzaile guztiak desaktibatuta - barneko letrak eta txertatutako letrak</string>
   <string name="morphe_music_lyrics_source_reset_title">Hornitzaileen ordena berreskuratu?</string>
   <string name="morphe_music_lyrics_source_reset_message">Hornitzaileak lehenetsitako lehentasun-ordenara berrezarri</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist-ek UniDict behar du: Offline Dictionary hornitzailean, markatu \"Chinese and Cantonese characters (UniDict)\" eta utzi deskarga guztia amaitu arte. Horrek gabe, karakterrak irakurtzen dituen zerrendak ez du irakurketarik emango
+  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist-ek ere UniDict behar du: Offline Dictionary hornitzailean, markatu \"Txinatar eta kantonera karaktereak (UniDict)\" eta utzi lehenbizi deskarga amaitzen. Hura gabe, karaktereak irakurtzen dituen zerrenda batek ez du irakurketarik emango.
 
-Markatu Rime Wordlist-ek irakurri behar dituen zerrendak, eta gero sakatu Gorde deskargatzeko. Gehitu duzun zerrenda bat ezabatu egiten da markatzea kentzen duzunean
+Markatu Rime Wordlist-ek irakurri behar dituen zerrendak, eta sakatu Gorde haiek deskargatzeko. Gehitutako zerrenda bat kentzen da desmarkatzen duzunean.
 
-Zerrenda bakoitza zure hitz-irakurketa taula propioa da, .dict.yaml fitxategi bat, honako lerroekin:
+Zerrenda bakoitza zure hitz-irakurketa taula propioa da, .dict.yaml formatuan, honelako lerroekin:
 字 ham
 典 din2
-Lehen zutabea hitza da, bigarrena irakurketa; zutabe gehigarriak eta tabulaziorik gabeko lerroak ez dira kontuan hartzen"</string>
+Tabulazioek zutabeak bereizten dituzte: hitza, irakurketa, eta aukeran irakurketa horren pisua. # hasten diren lerroak alde batera uzten dira. Goiburuak inportatzen dituen zerrendak ere deskargatzen dira."</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">Goiko hizkuntzarako ez dago Rime hitz-zerrendarik markatuta. Sakatu izen hau bat markatzeko, edo aukeratu zerrenda duen hizkuntza bat</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">Gehitu Rime hitz-zerrenda bat</string>
-  <string name="morphe_music_lyrics_rime_dict_add_hint">Fitxategi .dict.yaml bat, edo horren zip bat, 字 ham eta 典 din2 bezalako lerroekin. Zerrenda markatzean eta Gorde sakatzean eskuratzen da, eta bere lizentzia zuk egiaztatu behar duzu</string>
+  <string name="morphe_music_lyrics_rime_dict_add_hint">.dict.yaml fitxategi bat, edo horrelakoa duen zip bat, honelako lerroekin: 字 ham eta 典 din2. Tabulazioek hitza, irakurketa eta aukeran irakurketa horren pisua bereizten dituzte. Goiburuak inportatzen dituen zerrendak ere deskargatzen dira. Zerrenda markatzen duzunean eta Gorde sakatzen duzunean deskargatzen da, eta lizentziaren egiaztapena zure ardura da</string>
   <string name="morphe_music_lyrics_rime_dict_field_code">Hizkuntza-kodea</string>
   <string name="morphe_music_lyrics_rime_dict_field_code_hint">Bi edo hiru letra, hak edo wuu bezalakoak</string>
   <string name="morphe_music_lyrics_rime_dict_field_label_hint">Irakurketaren azpian agertzen da, adibidez Hakka (Meixian)</string>
@@ -791,6 +793,7 @@ Lehen zutabea hitza da, bigarrena irakurketa; zutabe gehigarriak eta tabulaziori
   <string name="morphe_music_lyrics_rime_dict_ready_toast">Hitz-zerrendak prest (%s entrada)</string>
   <string name="morphe_music_lyrics_rime_dict_building">Hitz-zerrenda irakurtzen: %s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">Hitz-zerrendaren deskarga huts egin du - sakatu Gorde berriro saiatzeko</string>
+  <string name="morphe_music_lyrics_rime_dict_partial">Hitz-zerrendak prest (%1$s sarrera), %2$s huts egin du - saiatu berriro Gorde sakatuz</string>
   <string name="morphe_music_lyrics_clear_cache_title">Garbitu gorde diren letrak</string>
   <string name="morphe_music_lyrics_clear_cache_done">%s MB garbituta</string>
   <string name="morphe_music_lyrics_cache_loading_summary">Cache-aren tamaina kalkulatzen ari zahia…</string>
@@ -923,7 +926,7 @@ Beharrezko cookie-ak: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Erakutsi pantaila osoko botoia</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Letrak eskuz irakurtzean, letrak pantaila osora zabaltzen dituen botoi bat erakutsi</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Azala pantaila oso horizontalan</string>
-  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Albumaren portadaa erakutsi letak guztien ondoan landscape moduan; desaktifatu letak zabalera osoa erabil dezaten</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Azala albumaren azala erakusten du letren ondoan paisaian; itzali letrek zabalera osoa erabil dezaten. Azalak erreprodukzio kontrol sinple gisa ere balio du: ezkerrera edo eskuinera irristatuz pistak aldatu, gora edo behera irristatuz izenburua eta artista txandakatu, sakatuz erreproduzitu edo pausatu, eta luze sakatuz azal estiloak txandakatu</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Letrak pantaila osoko</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Atera pantaila osoko modutik</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Aktibatu transliterazioa</string>
@@ -945,7 +948,6 @@ Beharrezko cookie-ak: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_custom_font_title">Letra-tipo pertsonalizatua</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">Sistemaren letra-tipo lehenagoa (sakatu .ttf edo .otf letra-tipo fitxategi bat igotzeko)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Letra-tipo aktiboa: %s</string>
-  <string name="morphe_music_lyrics_custom_font_dialog_message">Igoi .ttf edo .otf letra-fitxamen bat (SF Pro Bold, Inter Bold edo Inter ExtraBold bezalakoak) zure gailuaren biltegianetik letra-ikusgadian erabiltzeko</string>
   <string name="morphe_music_lyrics_custom_font_choose">Igoko fonta tacklesen</string>
   <string name="morphe_music_lyrics_custom_font_reset">Lehenetsira berrezarri</string>
   <string name="morphe_music_lyrics_custom_font_applied">Letren fontza pertsonalizatua aplikatu da: %s</string>
@@ -1005,9 +1007,10 @@ Beharrezko cookie-ak: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">Hitz-Hodeiaren Izen Properoak</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">Hiztegi lokalko hitz-hodeiari kanpo utzita utzitako izenak. Tokatu editatzeko</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">Izen properoak (koma, espazio edo lerroka)</string>
+  <string name="morphe_music_lyrics_tuning_params_title">Parametro bisual doitzeak</string>
+  <string name="morphe_music_lyrics_tuning_params_summary">Doitu letren animazioa, tamaina eta tartea</string>
   <string name="morphe_music_lyrics_cover_style_params_title">Azal-estilo Parametroak</string>
-  <string name="morphe_music_lyrics_cover_style_params_summary">Azalaren prekonfigurazio parametro guztiak JSON bakar batean. Toka egin editatzeko</string>
-  <string name="morphe_music_lyrics_cover_style_params_label">Parametroen JSONa</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">Doitu azal estilo bakoitzaren itxura</string>
   <string name="morphe_music_lyrics_share_story_loading">Istorioa eraikitzen ari zara...</string>
   <string name="morphe_music_lyrics_share_story_failed">Ezin izan da istorioa sortu</string>
   <string name="morphe_music_lyrics_share_source_line">%s-tik sortua została</string>
@@ -1048,7 +1051,6 @@ Beharrezko cookie-ak: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_word_sync_title">Markatu sinkronizatutako hitzak edo silabak</string>
   <string name="morphe_music_lyrics_word_sync_summary">Lehenetsi hitzez hitzeko letrak eskuragarri daudenean. Letrek denbora-markak dituztenean, hitz edo silaba bakoitza musikarekin batera nabarmentzen du</string>
   <string name="morphe_music_lyrics_word_animation_mode_title">Hitz nabarmendu estiloa</string>
-  <string name="morphe_music_lyrics_word_anim_style_label">Argiztapen estiloa</string>
   <string name="morphe_music_lyrics_word_anim_smooth">Transizio leuna eta distira</string>
   <string name="morphe_music_lyrics_word_anim_smooth_desc">Gradiente leuneko irraspena, altzairapen, eskalarizatze eta distira sutilekin mantentzen diren hitzetan</string>
   <string name="morphe_music_lyrics_word_anim_sharp">Trantsizio zorrotza</string>
@@ -1057,16 +1059,18 @@ Beharrezko cookie-ak: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_word_anim_character_desc">Hitz bakoitza edo unitatea argitzen du bere denbora-zigiluak hasten denean</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaokea</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Hitz aktiboa soilik nabarmen duten eta aurreko hitzak berriz itzaltzen dituen</string>
+  <string name="morphe_music_lyrics_animation_style_title">Animazio estiloa</string>
+  <string name="morphe_music_lyrics_animation_style_summary">Hitza nabarmentzeko eta korritze animazioa</string>
+  <string name="morphe_music_lyrics_animation_word_sync_off_hint">Aktibatu hitzez hitzeko letrak nabarmentze estilo bat aukeratzeko</string>
   <string name="morphe_music_lyrics_scroll_animation_title">Korritze animazioa</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">Sinplea</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Spring</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Lasai</string>
-  <string name="morphe_music_lyrics_scroll_animation_style_label">Animazio estiloa</string>
   <string name="morphe_music_lyrics_scroll_animation_simple_desc">Lerro guztiak batera mugitzen ditu zuzeneko korritze batekin, bateria aurrezten gailu motelagoetan</string>
   <string name="morphe_music_lyrics_scroll_animation_spring_desc">Lerro bakoitza goikoaren ondoren apur bat mugitzen du, kurba leun eta elastikoarekin</string>
   <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Motelago korritzen du uhin leun batekin, eta lerro inaktiboak tamaina osoan mantentzen ditu</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Lineak ezagunak difuminatu</string>
-  <string name="morphe_music_lyrics_blur_inactive_summary">Unean abestu ez den guztin lineak difuminaatzen ditu modu leun batean, urrunagoeak gehiago (Android 12 eta berriagoak). Android 12 baino lehenago, lineak ezagunak zuzen jarraitzen dira</string>
+  <string name="morphe_music_lyrics_blur_inactive_summary">Une horretan kantatzen ez diren lerro guztiak leunki lausotzen ditu, zenbat eta urrutiago orduan eta gehiago (Android 12 edo berriagoa). Barrutia eta indarra Parametro bisual doitzeetan alda daitezke. Android 12 baino lehen, inaktibo dauden lerroak zorrotz geratzen dira</string>
   <string name="morphe_music_lyrics_gap_dots_title">Erakutsi instrumentalaren atsedeneko puntuak</string>
   <string name="morphe_music_lyrics_gap_dots_summary">Instrumentalaren atseden luze batean, lerroken artean hiru puntuak erakusten ditu, eta atsedena amaitzeurrenean betetzen dira</string>
   <string name="morphe_music_lyrics_focus_spotlight_title">Iluntasi gehiago urruneko lerroak</string>
@@ -1101,8 +1105,13 @@ Beharrezko cookie-ak: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_panel_bg_photo_applied">Letren atzeko planoko argazki pertsonalizatua gorde da</string>
   <string name="morphe_music_lyrics_appearance_separate_title">Panela eta pantaila osoa bereiztu</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Erabili atzeko plano estiloi desberdinak letren panela eta pantaila osoa</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">Erabili testu-taman eta kolore ezberdinak letra-panelarako eta pantaila osorako</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Erabili testu estilo desberdina letren panelerako eta pantaila osoko letrentzat</string>
+  <string name="morphe_music_lyrics_surface_panel">Panela</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Pantaila osoa</string>
+  <string name="morphe_music_lyrics_surface_pair_summary">Panela: %1$s · Pantaila osoa: %2$s</string>
+  <string name="morphe_music_lyrics_panel_bg_scope_both_short">Biak</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Dinamikoa (animatua)</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dinamikoa (estatikoa)</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Testu kolorea</string>
   <string name="morphe_music_lyrics_text_color_auto">Album kolorea</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Ambra</string>
@@ -1153,7 +1162,7 @@ Beharrezko cookie-ak: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_mini_encapsulation_title">Letra-lerroaren formatua</string>
   <string name="morphe_music_lyrics_mini_encapsulation_summary">Miniplayer-ean eta MediaSession-ean letra-lerroaren formatua. {lrc} lerroa da eta {n} zenbatetan kantatzen den jarraian. Bi puntuen arteko testua lerroa errepikatzen denean soilik erakusten da. Erabili \\: puntu bat idazteko</string>
   <string name="morphe_music_lyrics_mini_encapsulation_invalid">Formatuak {lrc} izan behar du</string>
-  <string name="morphe_music_lyrics_mini_track_format_menu_summary">Artistaren-lerra txamplea eta animazio-denbora</string>
+  <string name="morphe_music_lyrics_mini_track_format_menu_summary">Pistaren izenburuaren eta artistaren lerroaren formatua miniplayer-ean eta MediaSession-ean, eta animazioaren denbora-doiketa</string>
   <string name="morphe_music_lyrics_mini_artist_min_label">Pantaila-denbora minimoa (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_max_label">Pantailako denbora maximoa (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Animazio anitzetarako soilik. Mantendu frame bakoitza gutxienez denbora minimoan. Gehienezkoan, aurreratu artista-lerroa letra berdin geratzen denean ere</string>
@@ -1186,9 +1195,18 @@ Bi mugei aplikatzen zaie. 1,75ean, lau zabalera osoko karaktere 7 gisa zenbatzen
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Letra lerroen amaierako puntu, koma, kolon eta puntu-koma kentzen ditu. Galdera-, harridura-markak, elipsiak, aipu-markak eta parentesiak mantentzen dira</string>
   <string name="morphe_music_lyrics_han_form_title">Txinerazko formaren konbertsioa</string>
   <string name="morphe_music_lyrics_han_form_summary">Aktibatuta dagoenean, itzulpen-helburu hizkuntzari jarraitzen dio letra sinplifikatu eta tradizional idazketaen artean konbertsatzeko</string>
-  <string name="morphe_music_lyrics_text_size_title">Testuaren tamaina eta kolorea</string>
-  <string name="morphe_music_lyrics_text_size_summary">Letra-testuaren tamaina eta kolorea</string>
+  <string name="morphe_music_lyrics_text_size_title">Testu estiloa</string>
+  <string name="morphe_music_lyrics_text_size_summary">Letren testuaren tipografia, tamaina eta kolorea</string>
   <string name="morphe_music_lyrics_text_size_section_label">Testu-tamaina</string>
+  <string name="morphe_music_lyrics_timing_offset_title">Denbora-desfasea</string>
+  <string name="morphe_music_lyrics_timing_offset_summary">Denbora-desfase orokorra, miniplayer-ekoa eta irteera-gailukoa</string>
+  <string name="morphe_music_lyrics_timing_offset_hint">Kantu bakarrerako desfasea ezartzeko, irristatu horizontalki letren panelaren behealdeko botoien gainean</string>
+  <string name="morphe_music_lyrics_device_offset_title">Irteera-gailuaren denbora-desfasea</string>
+  <string name="morphe_music_lyrics_device_offset_summary">Oraingo irteera: %s</string>
+  <string name="morphe_music_lyrics_device_offset_hint">Irteera audio bakoitzeko gordetzen da, eta irteera konektatzen denean berriro erabiltzen da. Erabili balio positiboa letrak irteera honetan kantuaren aurretik badoaz</string>
+  <string name="morphe_music_lyrics_device_offset_none">Oraingo irteera: ezezaguna edo sare bidezko bozgorailua</string>
+  <string name="morphe_music_lyrics_device_offset_speaker">Telefonoaren bozgorailua</string>
+  <string name="morphe_music_lyrics_device_offset_wired">Kable bidezko entzungailuak</string>
   <string name="morphe_music_lyrics_offset_ms_title">Denbora-desfase globala</string>
   <string name="morphe_music_lyrics_offset_ms_summary">Sinkronizatutako letrak erreprodukzioari jarraitzen diote. Desfasea badago, egokitu denbora-desfasea. Sinkronizatutako letrak aurreratu edo atzeratu. Erabili balio positiboa letrak kantuaren aurretik badoaz</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"Irrasatu horizontalki offseti bat ezartzeko
@@ -1268,6 +1286,15 @@ Letrak Morphe-rekin afiliatuta, babestuta edo onartuta ez dauden hirugarren zerb
   <string name="morphe_music_lyrics_translation_provider_title">Itzulpena</string>
   <string name="morphe_music_lyrics_romanization_provider_title">Romanizazioa edo transliterazioa</string>
   <string name="morphe_music_lyrics_romanization_provider_ai_hint">Aukeratu zein hizkuntzik izan behar duen furigana edo pronunziazio-gidak karakterren gainean</string>
+  <string name="morphe_music_lyrics_text_size_ai_hint">Letren testu estiloa: letra-tamaina sp-tan, testu-kolorea (lehenetsia zuria, albumaren kolorea, Amber, Coral, Mint, Sky, Lavender, Warm white, Black, kolore pertsonalizatua), eta igotako ttf edo otf letra-tipo pertsonalizatua, panelerako eta pantaila osorako bereiz edo biak batera</string>
+  <string name="morphe_music_lyrics_panel_bg_mode_ai_hint">Letren atzeko planoaren estiloa: lehenetsia, atzeko plano lausotu dinamikoa (animatua edo estatikoa), albumaren azala, kolore solidoa, argazki pertsonalizatua edo animatutako artelana; atzeko plano dinamikoa animatu; atzeko kolorearen aurrezarpenak eta kolore pertsonalizatua; panela eta pantaila osoa bereiz</string>
+  <string name="morphe_music_lyrics_animation_style_ai_hint">Hitza nabarmentzeko estiloa (Smooth, Sharp, Character, Karaoke) eta korritze animazioa (Simple, Spring, Relaxed)</string>
+  <string name="morphe_music_lyrics_save_format_ai_hint">Letrak gordetzean zein fitxategi idazten diren: jatorrizko iturburu fitxategia soilik, TTML, LRC, edo formatu guztiak</string>
+  <string name="morphe_music_lyrics_mini_char_limit_ai_hint">Miniplayer letren mugak: lerro bakoitzeko karaktere-kopuru gehienezkoa, artistaren izenaren luzera eta lerro-zabalera pisua</string>
+  <string name="morphe_music_lyrics_mini_track_format_ai_hint">Miniplayer pistaren txantiloia eta artistaren bistaratze-denbora minimoa eta maximoa milisegundotan</string>
+  <string name="morphe_music_lyrics_translation_language_ai_hint">Letren itzulpenen helburu-hizkuntza, japoniar furigana ruby barne, eta tokiko hiztegiak: Kuromoji, Sudachi, Unidict, Pinyin, Jieba, CLDR</string>
+  <string name="morphe_music_lyrics_romanize_language_ai_hint">Letren romanizazio eta ahoskera-gidaren hizkuntza, japoniar ruby, Kuromoji, Sudachi eta CLDR irakurketa estiloa barne</string>
+  <string name="morphe_music_lyrics_timing_offset_ai_hint">Sinkronizatutako letren denbora-desfase orokorra, miniplayer-eko eta MediaSession-eko hurrengo lerroaren desfasea, audio-bideak aldatzean automatikoki aplikatzen den irteera-gailuaren denbora-desfasea, eta letretan irristatuz ezarritako kantu bakoitzeko aldi baterako desfasea</string>
   <string name="morphe_music_lyrics_romanization_provider_local">Hiztegi offline</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">Rime hitz-zerrenda</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">ICU Transliteratora</string>
@@ -1620,6 +1647,35 @@ Letrak Morphe-rekin afiliatuta, babestuta edo onartuta ez dauden hirugarren zerb
   <string name="morphe_music_smart_downloads_only_opened">Irekita bakarrik, gaur ondoren ahaztuta</string>
   <string name="morphe_music_smart_downloads_clear_opened">Garbitu erreproduzitu gabeak</string>
   <string name="morphe_music_smart_downloads_toast_opened_cleared">%s erreproduzitu gabeko abesti garbitu dira</string>
+  <string name="morphe_music_smart_downloads_sync_category_title">Hodeiko kopia &amp; sinkronizazioa</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_title">Google kontuaren sinkronizazioa</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_summary">Deskarga smarten abestuak, haien izenak, gustukoak eta playback historiarekin batera, zure YouTube kontuko playlist pribatu baten deskribapenean automatikoki backup egin eta berakutatu</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_title">Backup automatikoa</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_daily">Egunero</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_weekly">Astero</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_monthly">Hilabeteko</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_manual">Eskuzkoa soilik</string>
+  <string name="morphe_music_smart_downloads_sync_now_title">Egin kopia orain</string>
+  <string name="morphe_music_smart_downloads_sync_now_summary">Gorde Deskarga pintarrak zure kontuan</string>
+  <string name="morphe_music_smart_downloads_sync_never">Azken kopia: Inork</string>
+  <string name="morphe_music_smart_downloads_sync_last_format">Azken kopia: %s</string>
+  <string name="morphe_music_smart_downloads_restore_now_title">Berakutututututututututu Google kontutututututu kontutututututu kontutututututu kontu batetik</string>
+  <string name="morphe_music_smart_downloads_restore_now_summary">Gehitu kopia seguru egindako abestuak gailu honetako abestuei</string>
+  <string name="morphe_music_smart_downloads_sync_backing_up">Deskarga pintaroak kopia seguru egiten daen...</string>
+  <string name="morphe_music_smart_downloads_sync_restoring">Zure kontuan kopia seguru bat dagoen egiaztatzen...</string>
+  <string name="morphe_music_smart_downloads_sync_session_not_ready">Hasi saioa eta ireki Home edo playedu abestu bat lehenik, eta saiatu berriro</string>
+  <string name="morphe_music_smart_downloads_sync_backup_success">Deskarga pintaroen %s abestuak kopia seguru egin dira zure kontuan</string>
+  <string name="morphe_music_smart_downloads_sync_backup_failed">Kopia segurua huts egin du. Egiaztatu konexioa eta saiatu berriro</string>
+  <string name="morphe_music_smart_downloads_sync_restore_failed">Berakutzeak huts egin du. Egiaztatu konexioa eta saiatu berriro</string>
+  <string name="morphe_music_smart_downloads_sync_no_songs">Deskarga pintartek ez du kopia segurtu beharko duenik irabazi</string>
+  <string name="morphe_music_smart_downloads_sync_no_backup_found">Ez da kopia segurturik aurkitu kontu honetan</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_title">Kopia segurtua ez da aurkitu</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_message">"Gailu honen babeskopiako erreprodukzio-zerrenda ez da kontu honetan aurkitu. Aldatu edo ezabatu egin da, edo beste kontu batean hasi da saioa.
+
+Kontu hau erabili babeskopiarako, orain arte?"</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">Kaixo, zure Favoritoekin itzuli naiz! %1$s abestu berreskuratu dira (%2$s deskargatzen).</string>
+  <string name="morphe_music_smart_downloads_sync_banner_title">Kaixo, zure Favoritoekin itzuli naiz!</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">Ni ere zu faltatu dizkizut! Zure deskarga pintartek gogokoenak hemen daude berriz.</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">adib. ezkutatu eguneratze botoia, erakutsi letrak, saltzaile segmentuak saltzaileak</string>
   <string name="morphe_settings_assistant_offtopic_note">YouTube Music aplikazioa pertsonalizatzeko eta modifikatzeko arau Soilik aurkitzen ditut. Probatu \"ezeztu eguneratze botoia\" edo \"erakutsi letra\" bezalako zerbait</string>

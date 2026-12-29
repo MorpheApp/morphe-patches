@@ -84,6 +84,19 @@ Second \"item\" text"</string>
   <string name="morphe_feed_cards_stack_dim_amount_summary">堆疊中的卡片淡入背景的程度。設定為 0 即關閉</string>
   <string name="morphe_feed_cards_stack_blur_amount_title">堆疊模糊</string>
   <string name="morphe_feed_cards_stack_blur_amount_summary">堆疊中模糊卡片的數量。0 為關閉</string>
+  <!-- layout.postcardstyle.postCardStylePatch -->
+  <string name="morphe_post_card_style_preview">貼文卡片預覽</string>
+  <string name="morphe_post_card_style_title">貼文卡片樣式</string>
+  <string name="morphe_post_card_style_summary">包含圖片、相簿或影片的貼文在動態消息中的顯示方式</string>
+  <string name="morphe_post_card_style_entry_reddit">Reddit 預設</string>
+  <string name="morphe_post_card_style_entry_fade">柔和淡出</string>
+  <string name="morphe_post_card_style_entry_match">色彩匹配</string>
+  <string name="morphe_post_card_style_entry_full">全圖</string>
+  <string name="morphe_post_card_buttons_title">卡片按鈕</string>
+  <string name="morphe_post_card_buttons_summary">用於懸浮在圖片上的按鈕玻璃效果。在 Android 14 及更新版本上，會對其後方的內容進行磨砂和色彩模糊處理</string>
+  <string name="morphe_post_card_buttons_entry_frosted">磨砂</string>
+  <string name="morphe_post_card_buttons_entry_clear">清除</string>
+  <string name="morphe_post_card_buttons_entry_color">色彩</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">高品質頭像</string>
   <string name="morphe_high_quality_avatars_summary">以全解析度顯示使用者頭像</string>
@@ -97,6 +110,18 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_title">起始頁</string>
   <string name="morphe_change_start_page_entry_default">首頁 (預設)</string>
   <string name="morphe_change_start_page_custom_feed">自訂動態消息……</string>
+  <!-- layout.blockedcomments.showBlockedCommentsPatch -->
+  <string name="morphe_show_blocked_comments_title">顯示封鎖你的使用者的評論</string>
+  <string name="morphe_show_blocked_comments_summary">看起來像被刪除的評論是在未登入的情況下從 reddit.com 查詢的。你仍然無法回覆封鎖你的使用者</string>
+  <string name="morphe_show_blocked_comments_on_tap_title">僅在點擊時載入隱藏評論</string>
+  <string name="morphe_show_blocked_comments_on_tap_summary">貼文開啟速度更快。在每個可能是隱藏評論的位置將顯示一個按鈕</string>
+  <string name="morphe_show_blocked_comments_label">u/%s - 已封鎖你</string>
+  <string name="morphe_show_blocked_comments_button">顯示隱藏評論</string>
+  <string name="morphe_show_blocked_comments_loading">正在載入隱藏評論</string>
+  <string name="morphe_show_blocked_comments_dialog_title">隱藏評論</string>
+  <string name="morphe_show_blocked_comments_refresh">重新整理貼文以在原處查看</string>
+  <string name="morphe_show_blocked_comments_not_found">即使登入後也找不到。該評論已被刪除，或無法匹配</string>
+  <string name="morphe_show_blocked_comments_failed">無法載入評論。請稍後再試</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">捲動時保持工具列可見</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">在滾動時保持底部導覽列可見</string>
@@ -438,6 +463,11 @@ Second \"item\" text"</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">搜尋隱藏設定檔</string>
   <string name="morphe_search_hidden_profiles_summary">讓個人檔案搜尋能找到隱藏其貼文或留言之個人檔案的貼文</string>
+  <!-- layout.profile.hidden.showHiddenProfileActivityPatch -->
+  <string name="morphe_show_hidden_profile_activity_title">顯示隱藏的個人檔案活動</string>
+  <string name="morphe_show_hidden_profile_activity_summary">使用 Reddit 搜尋來顯示隱藏個人檔案的貼文和評論。部分內容可能會遺失</string>
+  <string name="morphe_show_hidden_profile_notice_title">顯示隱藏個人檔案通知</string>
+  <string name="morphe_show_hidden_profile_notice_summary">在隱藏個人檔案的貼文和評論上方保留 Reddit 的通知</string>
   <!-- layout.relatedposts.hideRelatedPostsSectionPatch -->
   <string name="morphe_hide_related_posts_section_title">隱藏「相關文章」區塊</string>
   <string name="morphe_hide_related_posts_section_summary">隱藏文章評論下方的「相關文章」區塊</string>
@@ -459,6 +489,7 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_save">儲存</string>
   <string name="morphe_quick_button_entry_follow">追蹤貼文</string>
   <string name="morphe_quick_button_entry_hide">隱藏</string>
+  <string name="morphe_quick_buttons_action_failed">無法執行此操作。請嘗試使用「分享」按鈕。</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
   <string name="morphe_disable_screenshot_popup_title">停用截圖彈出視窗</string>
   <string name="morphe_disable_screenshot_popup_summary">停用截圖彈出視窗</string>
@@ -810,10 +841,19 @@ Second \"item\" text"</string>
   <string name="morphe_redgifs_hd_summary">播放 HD Redgifs 影片。HD 影片體積較大，可能會暫停以載入</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_screen_sidebar_title">側邊欄</string>
+  <string name="morphe_navigation_sidebar_screen_summary">Morphe 設定、自訂動態和隱藏的橫列</string>
   <string name="morphe_screen_filters_title">篩選</string>
   <string name="morphe_about_summary">版本資訊和官方連結</string>
   <string name="morphe_ads_and_filters_screen_title">廣告與篩選器</string>
-  <string name="morphe_ads_screen_summary">廣告、內容篩選器、已閱貼文和關鍵字篩選器</string>
+  <string name="morphe_ads_screen_summary">廣告、內容篩選器、已瀏覽的貼文和成人內容</string>
+  <string name="morphe_ads_section_mature_title">成人內容</string>
+  <string name="morphe_appearance_screen_title">外觀</string>
+  <string name="morphe_appearance_section_fonts_title">字型和文字</string>
+  <string name="morphe_appearance_section_icons_title">圖示和頭像</string>
+  <string name="morphe_appearance_section_post_cards_title">動態和貼文卡片</string>
+  <string name="morphe_appearance_post_cards_screen_summary">卡片樣式、圓角卡片、媒體大小和平板網格</string>
+  <string name="morphe_appearance_section_theme_title">主題</string>
+  <string name="morphe_appearance_theme_screen_summary">佈景主題、預覽和顏色</string>
   <string name="morphe_app_downgrade_dialog_message">"此 Reddit 安裝已從 &lt;b&gt;%1$s&lt;/b&gt; 降級到 &lt;b&gt;%2$s&lt;/b&gt;；
 &lt;br/&gt;&lt;br/&gt;
 新版本 App 的資料無法與舊版本共用，而且 App 可能無法正常運作。
@@ -827,24 +867,21 @@ Second \"item\" text"</string>
   <string name="morphe_comments_section_display_title">顯示</string>
   <string name="morphe_comments_section_replying_title">回覆</string>
   <string name="morphe_feed_screen_title">推薦內容</string>
-  <string name="morphe_feed_screen_summary">首頁分頁、重新整理、版面配置、貼文卡片、層架和搜尋</string>
-  <string name="morphe_feed_section_layout_title">版面配置</string>
-  <string name="morphe_feed_section_post_card_title">貼文卡片</string>
+  <string name="morphe_feed_screen_summary">首頁分頁、重新整理、捲動、橫列和搜尋</string>
   <string name="morphe_feed_section_refresh_title">重新整理與捲動</string>
   <string name="morphe_feed_section_search_title">搜尋</string>
   <string name="morphe_feed_section_shelves_title">層架與精選</string>
   <string name="morphe_feed_section_tabs_title">首頁分頁</string>
-  <string name="morphe_general_screen_summary">主題、字體、應用程式圖示、螢幕與彈出視窗</string>
-  <string name="morphe_general_title">一般</string>
+  <string name="morphe_general_screen_summary">佈景主題、貼文卡片、字型、應用程式圖示、畫面和彈出視窗</string>
   <string name="morphe_general_section_screen_title">螢幕</string>
   <string name="morphe_general_section_popups_banners_title">彈出視窗與橫幅</string>
-  <string name="morphe_general_section_theme_fonts_title">主題與字體</string>
   <string name="morphe_google_signin_not_available_toast">Google 登入不可用。請使用電子郵件登入</string>
   <string name="morphe_layout_media_viewer_title">媒體檢視器</string>
   <string name="morphe_media_screen_title">媒體</string>
   <string name="morphe_media_screen_summary">媒體檢視器、影片與下載</string>
   <string name="morphe_media_section_downloads_title">下載</string>
   <string name="morphe_media_section_video_title">影片</string>
+  <string name="morphe_media_video_screen_summary">速度、畫質、子母畫面和字幕</string>
   <string name="morphe_misc_screen_summary">設定、收件匣、聊天、連結、分享、隱私和偵錯</string>
   <string name="morphe_misc_section_inbox_chat_title">收件匣與聊天</string>
   <string name="morphe_misc_section_links_title">連結</string>
@@ -857,10 +894,13 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_style_screen_title">工具列樣式</string>
   <string name="morphe_navigation_section_top_bar_title">頂端工具列</string>
   <string name="morphe_posts_screen_title">貼文</string>
-  <string name="morphe_posts_screen_summary">按鈕、手勢、控制項與閱讀</string>
+  <string name="morphe_posts_screen_summary">按鈕、貼文詳細資訊、手勢和閱讀</string>
   <string name="morphe_posts_section_buttons_title">按鈕</string>
+  <string name="morphe_posts_buttons_screen_summary">隱藏、替換和移動貼文的按鈕</string>
+  <string name="morphe_posts_section_details_title">貼文詳細資訊</string>
+  <string name="morphe_posts_details_screen_summary">使用者名稱、頭像、標籤、瀏覽次數和貼文文字</string>
   <string name="morphe_posts_section_gestures_title">手勢與控制項</string>
-  <string name="morphe_posts_section_reading_title">閱讀</string>
+  <string name="morphe_posts_section_reading_title">開啟和閱讀</string>
   <string name="reddit_privacy_policy">Reddit 隱私權政策</string>
   <!-- misc.sharecontent.sharePostContentPatch -->
   <string name="morphe_share_post_content_title">分享貼文內容</string>

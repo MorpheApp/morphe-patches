@@ -212,6 +212,8 @@ Vientikansio: %s"</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Piilota \"Saattaisit pitää myös\" -osio</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Piilota \"Latauksesi\"-hylly</string>
   <string name="morphe_music_hide_audio_video_toggle_title">Piilota äänen/videon vaihtokytkin</string>
+  <string name="morphe_music_hide_player_arrows_title">Piilota soittimen nuolet</string>
+  <string name="morphe_music_hide_player_arrows_summary">Piilottaa supistuspainikkeen nuolet, kappaleen nimen ja reaaliaikaiset sanoitukset. Niiden napauttaminen toimii silti</string>
   <string name="morphe_music_hide_repeat_button_title">Piilota toistopainike</string>
   <string name="morphe_music_hide_shuffle_button_title">Piilota sekoituspainike</string>
   <string name="morphe_music_hide_comments_context_title">Piilota kontekstiviesti</string>
@@ -758,17 +760,17 @@ Tietokanta on lisensoitu ODC Open Database License (ODbL) -lisenssillä. xoundby
   <string name="morphe_music_lyrics_source_all_disabled">Kaikki tarjoajat poistettu käytöstä - sisäänrakennetut sanoitukset ja upotetut sanoitukset</string>
   <string name="morphe_music_lyrics_source_reset_title">Palautetaanko palveluntarjoajien järjestys?</string>
   <string name="morphe_music_lyrics_source_reset_message">Palauta palveluntarjoajat oletusarvoiseen prioriteettijärjestykseen.</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"Rime-sanaluettelo tarvitsee myös UniDictin: valitse Offline-sanakirjapalvelusta \"Kiinan ja kantonesin merkit (UniDict)\" ja odota latauksen valmistumista. Ilman sitä lista, joka näyttää merkkejä, ei tuota ääntämistä.
+  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist tarvitsee myös UniDictin: valitse Offline-sanakirjan palveluntarjoajasta \"Kiina- ja kantonilaiset merkit (UniDict)\" ja anna sen ensin latautua loppuun. Ilman sitä lista, joka lukee merkkejä, ei tuota lukutapaa.
 
-Valitse ne Rime-sanaluetelot, joita haluat lukea, ja napauta Tallenna ladataksesi ne. Lista, jonka lisäsit, poistetaan kun sen ruksi poistetaan.
+Valitse listat, jotka Rime Wordlistin pitää lukea, ja napauta sitten Tallenna ladataksesi ne. Lisäämäsi lista poistetaan, kun poistat sen valinnan.
 
-Jokainen lista on oma sana-ääntämistaulukkosi, .dict.yaml-tiedosto kuten:
+Jokainen lista on oma sana-lukutapa-taulukkosi, .dict.yaml-tiedosto, jonka rivit ovat muotoa:
 字 ham
 典 din2
-Ensimmäinen sarake on sana, toinen sen ääntäminen; ylimääräiset sarakkeet ja rivit ilman välilyöntiä jätetään huomiotta."</string>
+Sarakkeet erotetaan sarkainmerkeillä: sana, sen lukutapa ja valinnaisesti lukutavan painotus. Rivit, jotka alkavat #-merkillä, ohitetaan. Myös otsikon tuomat listat ladataan."</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">Yllä olevaa kieltä varten ei ole valittu yhtään Rime-sanaluetteloa. Napauta tätä nimeä valitaksesi luettelon tai valitse kieli, jolla on luettelo</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">Lisää Rime-sanaluettelo</string>
-  <string name="morphe_music_lyrics_rime_dict_add_hint">.dict.yaml-tiedosto tai zip-paketti, joka sisältää sellaisen, ja jossa on rivejä kuten 字 ham ja 典 din2. Lista haetaan, kun valitset sen ja napautat Tallenna, ja lisenssin tarkistaminen on vastuullasi</string>
+  <string name="morphe_music_lyrics_rime_dict_add_hint">.dict.yaml-tiedosto tai sen sisältävä zip-tiedosto, jonka rivit ovat muotoa 字 ham ja 典 din2. Sarakkeet erotetaan sarkainmerkeillä: sana, sen lukutapa ja valinnaisesti lukutavan painotus. Myös otsikon tuomat listat ladataan. Lista haetaan, kun valitset sen ja napautat Tallenna, ja sen lisenssin tarkistus on sinun vastuullasi</string>
   <string name="morphe_music_lyrics_rime_dict_field_code">Kielikoodi</string>
   <string name="morphe_music_lyrics_rime_dict_field_code_hint">Kaksi tai kolme kirjainta, kuten hak tai wuu</string>
   <string name="morphe_music_lyrics_rime_dict_field_label_hint">Näytetään lukeman alla, kuten Hakka (Meixian)</string>
@@ -791,6 +793,7 @@ Ensimmäinen sarake on sana, toinen sen ääntäminen; ylimääräiset sarakkeet
   <string name="morphe_music_lyrics_rime_dict_ready_toast">Sanalistat valmiit (%s merkintää)</string>
   <string name="morphe_music_lyrics_rime_dict_building">Luetaan sanalistaa: %s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">Sanaluettelon lataus epäonnistui – yritä uudelleen napauttamalla Tallenna</string>
+  <string name="morphe_music_lyrics_rime_dict_partial">Sanalistat valmiit (%1$s merkintää), %2$s epäonnistui – napauta Tallenna uudelleen yrittääksesi uudelleen</string>
   <string name="morphe_music_lyrics_clear_cache_title">Tyhjennä tallennetut sanoitukset</string>
   <string name="morphe_music_lyrics_clear_cache_done">Tyhjennetty %s MB</string>
   <string name="morphe_music_lyrics_cache_loading_summary">Lasketaan välimuistin kokoa…</string>
@@ -923,7 +926,7 @@ Vaaditut evästeet: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Näytä koko näytön painike</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Näyttää painikkeen, joka laajentaa sanoitukset koko näytölle, kun sanoituksia vieritetään käsin</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Kansi koko näytön vaakatasossa</string>
-  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Näyttää albumin kannen sanoitusten vieressä vaakatasossa; kytke pois päältä, jotta sanoitukset täyttävät koko leveyden</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Näyttää albumin kannen sanoitusten vieressä vaakasuunnassa; poista käytöstä, jotta sanoitukset käyttävät koko leveyden. Kansi toimii yksinkertaisina toistimen ohjaimina: pyyhkäise vasemmalle tai oikealle vaihtaaksesi raitaa, pyyhkäise ylös tai alas vaihtaaksesi otsikon ja esittäjän näkyvyyttä, napauta toistaaksesi tai keskeyttääksesi ja pitkä painallus kiertää kansityylejä</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Sanoitukset koko näytöllä</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Poistu koko näytöltä</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Salli transkriptio</string>
@@ -945,7 +948,6 @@ Vaaditut evästeet: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_custom_font_title">Mukautettu sanoitusten fontti</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">Oletusjärjestelmäfontti (napauta ladataksesi .ttf- tai .otf-fonttitiedoston)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Aktiivinen fontti: %s</string>
-  <string name="morphe_music_lyrics_custom_font_dialog_message">Lataa .ttf- tai .otf-fonttitiedosto (kuten SF Pro Bold, Inter Bold tai Inter ExtraBold) laitteesi tallennustilasta käyttääksesi sitä lyriikkanäkymässä</string>
   <string name="morphe_music_lyrics_custom_font_choose">Lataa fontti</string>
   <string name="morphe_music_lyrics_custom_font_reset">Palauta oletus</string>
   <string name="morphe_music_lyrics_custom_font_applied">Mukautettu sanoitusten fontti käytössä: %s</string>
@@ -1005,9 +1007,10 @@ Vaaditut evästeet: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">Sanapilven erisnimet</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">Paikallisen sanapilven ulkopuolelle jätetyt nimet. Napauta muokataksesi</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">Erisnimet (erotettuna pilkulla, välilyönnillä tai rivinvaihdolla)</string>
+  <string name="morphe_music_lyrics_tuning_params_title">Visuaalisen säädön parametrit</string>
+  <string name="morphe_music_lyrics_tuning_params_summary">Hienosäädä sanoitusten animaatiota, kokoa ja väliä</string>
   <string name="morphe_music_lyrics_cover_style_params_title">Kansityylin parametrit</string>
-  <string name="morphe_music_lyrics_cover_style_params_summary">Kaikki kansiesetysten parametrit yhdessä JSON-tiedostossa. Napauta muokataksesi</string>
-  <string name="morphe_music_lyrics_cover_style_params_label">Parametrien JSON</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">Hienosäädä kunkin kansityylin ulkoasua</string>
   <string name="morphe_music_lyrics_share_story_loading">Luodaan tarinaa…</string>
   <string name="morphe_music_lyrics_share_story_failed">Tarinan luominen epäonnistui</string>
   <string name="morphe_music_lyrics_share_source_line">Luotu kohteesta %s</string>
@@ -1048,7 +1051,6 @@ Vaaditut evästeet: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_word_sync_title">Korosta synkronoidut sanat tai tavut</string>
   <string name="morphe_music_lyrics_word_sync_summary">Priorisoi sana sanalta -lyriikat, kun ne ovat saatavilla. Kun lyriikoissa on sanan ajoitus, korostaa jokaisen sanan tai tavun musiikin tahdissa</string>
   <string name="morphe_music_lyrics_word_animation_mode_title">Sanan korostustyyli</string>
-  <string name="morphe_music_lyrics_word_anim_style_label">Korostustyyli</string>
   <string name="morphe_music_lyrics_word_anim_smooth">Sulava siirtymä ja hohde</string>
   <string name="morphe_music_lyrics_word_anim_smooth_desc">Pehmeä liukuväripyyhkäisy, jossa on hienovarainen nousu, skaalaus ja hohde pidetyissä sanoissa</string>
   <string name="morphe_music_lyrics_word_anim_sharp">Terävä siirtymä</string>
@@ -1057,16 +1059,18 @@ Vaaditut evästeet: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_word_anim_character_desc">Valaisee jokaisen sanan tai yksikön kerrallaan sen aikaleiman alkaessa</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Korostaa vain aktiivisen sanan ja himmentää aikaisemmat sanat uudelleen</string>
+  <string name="morphe_music_lyrics_animation_style_title">Animaatiotyyli</string>
+  <string name="morphe_music_lyrics_animation_style_summary">Sanan korostus ja vierityksen animaatio</string>
+  <string name="morphe_music_lyrics_animation_word_sync_off_hint">Ota käyttöön sanakohtaiset sanoitukset valitaksesi korostustyylin</string>
   <string name="morphe_music_lyrics_scroll_animation_title">Vierityksen animaatio</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">Yksinkertainen</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Jousi</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Rento</string>
-  <string name="morphe_music_lyrics_scroll_animation_style_label">Animaatiotyyli</string>
   <string name="morphe_music_lyrics_scroll_animation_simple_desc">Siirtää kaikkia rivejä yhdessä suoralla vierityksellä, säästäen akkua hitaammilla laitteilla</string>
   <string name="morphe_music_lyrics_scroll_animation_spring_desc">Siirtää jokaista riviä hieman edellisen jälkeen pehmeällä jousikäyrällä</string>
   <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Vierittää hitaammin pehmeällä aaltoliikkeellä ja pitää passiiviset rivit täyskokoisina</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Sumeuta ei-aktiiviset rivit</string>
-  <string name="morphe_music_lyrics_blur_inactive_summary">Sumeuttaa pehmeästi jokaisen rivin, jota ei parhaillaan lauleta, ja sumennus voimistuu etäisyyden kasvaessa (Android 12 ja uudemmat). Ennen Android 12 -versiota ei-aktiiviset rivit pysyvät terävinä</string>
+  <string name="morphe_music_lyrics_blur_inactive_summary">Hämärtää pehmeästi jokaisen rivin, jota ei parhaillaan lauleta, sitä enemmän mitä kauempana se on (Android 12 ja uudemmat). Aluetta ja voimakkuutta voi muuttaa kohdassa Visuaalisen säädön parametrit. Ennen Androidia 12 passiiviset rivit pysyvät terävinä</string>
   <string name="morphe_music_lyrics_gap_dots_title">Näytä instrumentaalivälitunnisteet</string>
   <string name="morphe_music_lyrics_gap_dots_summary">Näyttää kolme pistettä rivien välissä pitkän instrumentaalivälin aikana, ja pisteet täyttyvät välin keston edetessä</string>
   <string name="morphe_music_lyrics_focus_spotlight_title">Himmennä kaukaiset rivit enemmän</string>
@@ -1101,8 +1105,13 @@ Vaaditut evästeet: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_panel_bg_photo_applied">Sanoitusten mukautettu taustakuva tallennettu</string>
   <string name="morphe_music_lyrics_appearance_separate_title">Erillinen paneeli ja koko näyttö</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Käytä eri taustatyylejä sanoituspaneelissa ja koko näytöllä</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">Käytä eri tekstikokoa ja -väriä sanoituspaneelissa ja koko näytön tilassa</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Käytä eri tekstityyliä sanoituspaneelille ja koko näytön sanoituksille</string>
+  <string name="morphe_music_lyrics_surface_panel">Paneeli</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Koko näyttö</string>
+  <string name="morphe_music_lyrics_surface_pair_summary">Paneeli: %1$s · Koko näyttö: %2$s</string>
+  <string name="morphe_music_lyrics_panel_bg_scope_both_short">Molemmat</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Dynaaminen (animoitu)</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dynaaminen (staattinen)</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Tekstin väri</string>
   <string name="morphe_music_lyrics_text_color_auto">Albumin väri</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Meripihka</string>
@@ -1153,7 +1162,7 @@ Vaaditut evästeet: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_mini_encapsulation_title">Sanoitusrivin muoto</string>
   <string name="morphe_music_lyrics_mini_encapsulation_summary">Sanoitusrivin muoto pienessä soittimessa ja MediaSessionissa. {lrc} on rivi ja {n} on määrä, kuinka monta kertaa se lauletaan peräkkäin. Kaksoispisteiden välinen teksti näytetään vain, kun rivi toistuu. Käytä \\: kaksoispistettä varten</string>
   <string name="morphe_music_lyrics_mini_encapsulation_invalid">Muodon on sisällettävä {lrc}</string>
-  <string name="morphe_music_lyrics_mini_track_format_menu_summary">Artistirivimalli ja animaation ajoitus</string>
+  <string name="morphe_music_lyrics_mini_track_format_menu_summary">Raidan nimen ja esittäjän rivin muoto minisoittimessa ja MediaSessionissa sekä animaation ajoitus</string>
   <string name="morphe_music_lyrics_mini_artist_min_label">Miniminäyttöaika (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_max_label">Maksiminäyttöaika (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Vain monirivianimaatioille. Pidä jokainen kehys vähintään minimiajan. Maksimiajalla artistirivi etenee, vaikka lyriikka pysyisi samana</string>
@@ -1186,9 +1195,18 @@ Koskee molempia rajoja. Arvolla 1,75 neljä täyslevyistä merkkiä lasketaan se
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Poistaa pisteet, pilkut, kaksoispisteet ja puolipisteet lyriikkarivien lopusta. Kysymysmerkit, huutomerkit, kolme pistettä, lainausmerkit ja sulkeet säilytetään</string>
   <string name="morphe_music_lyrics_han_form_title">Kiinalaisen kirjoitusmuodon muunnos</string>
   <string name="morphe_music_lyrics_han_form_summary">Kun käytössä, seuraa käännöksen kohdekieltä muuntaakseen sanoitukset yksinkertaistetun ja perinteisen kirjoitusasun välillä</string>
-  <string name="morphe_music_lyrics_text_size_title">Tekstin koko ja väri</string>
-  <string name="morphe_music_lyrics_text_size_summary">Sanoitustekstin koko ja väri</string>
+  <string name="morphe_music_lyrics_text_size_title">Tekstityyli</string>
+  <string name="morphe_music_lyrics_text_size_summary">Sanoitustekstin fontti, koko ja väri</string>
   <string name="morphe_music_lyrics_text_size_section_label">Tekstin koko</string>
+  <string name="morphe_music_lyrics_timing_offset_title">Ajoituksen siirto</string>
+  <string name="morphe_music_lyrics_timing_offset_summary">Yleinen ajoituksen siirto, minisoittimen ja tulostuslaitteen ajoituksen siirto</string>
+  <string name="morphe_music_lyrics_timing_offset_hint">Asettaaksesi siirron vain nykyiselle kappaleelle, pyyhkäise vaakasuunnassa sanoitusten paneelin alareunan painikkeiden päällä</string>
+  <string name="morphe_music_lyrics_device_offset_title">Tulostuslaitteen ajoituksen siirto</string>
+  <string name="morphe_music_lyrics_device_offset_summary">Nykyinen tulostus: %s</string>
+  <string name="morphe_music_lyrics_device_offset_hint">Tallennetaan jokaiselle äänilähdölle ja käytetään uudelleen, kun lähtö yhdistetään. Käytä positiivista arvoa, jos sanoitukset ovat edellä kappaletta tässä lähdössä</string>
+  <string name="morphe_music_lyrics_device_offset_none">Nykyinen tulostus: tuntematon tai verkkokaiutin</string>
+  <string name="morphe_music_lyrics_device_offset_speaker">Puhelimen kaiutin</string>
+  <string name="morphe_music_lyrics_device_offset_wired">Langalliset kuulokkeet</string>
   <string name="morphe_music_lyrics_offset_ms_title">Globaali ajoitussiirtymä</string>
   <string name="morphe_music_lyrics_offset_ms_summary">Synkronoidut lyriikat seuraavat toistoa. Jos ne erkanevat, säädä ajoituksen siirtymää. Siirrä synkronoituja lyriikoita eteen- tai taaksepäin. Käytä positiivista arvoa, jos lyriikat ovat kappaletta edellä</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"Pyyhkäise vaakasuoraan asettaaksesi tilapäisen siirtymän
@@ -1268,6 +1286,15 @@ Laulutekstit tulevat kolmannen osapuolen palveluista, jotka eivät ole Morphen a
   <string name="morphe_music_lyrics_translation_provider_title">Käännös</string>
   <string name="morphe_music_lyrics_romanization_provider_title">Romanisointi tai transkriptio</string>
   <string name="morphe_music_lyrics_romanization_provider_ai_hint">Valitse kieli, jolle näytetään furigana tai ääntämisohjeet merkkien yläpuolella</string>
+  <string name="morphe_music_lyrics_text_size_ai_hint">Sanoitusten tekstityyli: fontin koko spissä, tekstin väri (oletus valkoinen, albumin väri, Amber, Coral, Mint, Sky, Lavender, Lämmin valkoinen, Musta, mukautettu väri) sekä omat ladatut ttf- tai otf-fontit, erikseen paneelille ja koko näytölle tai yhdessä</string>
+  <string name="morphe_music_lyrics_panel_bg_mode_ai_hint">Sanoitusten taustatyyli: oletus, dynaaminen hämärrys (animoitu tai staattinen), albumin kansi, yksivärinen, oma kuva tai animoitu kuvitus; dynaamisen taustan animointi; taustavärien esiasetukset ja mukautettu väri; paneelin ja koko näytön tausta erikseen</string>
+  <string name="morphe_music_lyrics_animation_style_ai_hint">Sanan korostustyyli (Smooth, Sharp, Character, Karaoke) ja vierityksen animaatio (Simple, Spring, Relaxed)</string>
+  <string name="morphe_music_lyrics_save_format_ai_hint">Mitkä tiedostot sanoitusten tallennus kirjoittaa: vain alkuperäinen lähdetiedosto, TTML, LRC tai kaikki muodot</string>
+  <string name="morphe_music_lyrics_mini_char_limit_ai_hint">Minisoittimen sanoitusrajat: enimmäismerkkimäärä sanoitusriviä kohden, esittäjän nimen pituus ja rivin leveyden painotus</string>
+  <string name="morphe_music_lyrics_mini_track_format_ai_hint">Minisoittimen raidan malli sekä esittäjän näyttöajan vähimmäis- ja enimmäisaika millisekunteina</string>
+  <string name="morphe_music_lyrics_translation_language_ai_hint">Sanoitusten käännöksen kohdekieli, mukaan lukien japanilainen ruby-furigana ja paikalliset sanakirjat Kuromoji, Sudachi, Unidict, Pinyin, Jieba, CLDR</string>
+  <string name="morphe_music_lyrics_romanize_language_ai_hint">Kieli sanoitusten romanisointiin ja ääntämisohjeisiin, mukaan lukien japanilainen ruby, Kuromoji, Sudachi ja CLDR-lukutyyli</string>
+  <string name="morphe_music_lyrics_timing_offset_ai_hint">Synkronoitujen sanoitusten yleinen ajoituksen siirto, minisoittimen ja MediaSessionin seuraavan rivin siirto, laitekohtainen ajoituksen siirto, joka sovelletaan automaattisesti äänireitin vaihtuessa, sekä sanoituksilla pyyhkäisemällä asetettu väliaikainen kappalekohtainen siirto</string>
   <string name="morphe_music_lyrics_romanization_provider_local">Offline-sanasto</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">Rime-sanaluettelo</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">ICU-translitteraattori</string>
@@ -1620,6 +1647,35 @@ Laulutekstit tulevat kolmannen osapuolen palveluista, jotka eivät ole Morphen a
   <string name="morphe_music_smart_downloads_only_opened">Vain avattu, unohtuu tämän päivän jälkeen</string>
   <string name="morphe_music_smart_downloads_clear_opened">Tyhjennä toistamattomat</string>
   <string name="morphe_music_smart_downloads_toast_opened_cleared">%s toistamatonta kappaletta tyhjennetty</string>
+  <string name="morphe_music_smart_downloads_sync_category_title">Pilvivarmuutus &amp; synkronointi</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_title">Google-tilin synkronointi</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_summary">Varmuuskopioi ja palauta automaattisesti Älykkäät lataukset-kappaleet nimineen, tykkäyksineen ja toistohistorioineen YouTube-tilisi yksityisen soittolistan kuvaukseen</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_title">Automaattinen varmuuskopiointi</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_daily">Päivittäin</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_weekly">Viikoittain</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_monthly">Kuukausittain</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_manual">Vain manuaalisesti</string>
+  <string name="morphe_music_smart_downloads_sync_now_title">Varmuuskopioi nyt</string>
+  <string name="morphe_music_smart_downloads_sync_now_summary">Tallenna Älykkäiden latausten kappaleet tilillesi</string>
+  <string name="morphe_music_smart_downloads_sync_never">Viimeisin varmuuskopiointi: Ei koskaan</string>
+  <string name="morphe_music_smart_downloads_sync_last_format">Viimeisin varmuuskopiointi: %s</string>
+  <string name="morphe_music_smart_downloads_restore_now_title">Palauta Google-tilistä</string>
+  <string name="morphe_music_smart_downloads_restore_now_summary">Lisää varmuuskopion kappaleet tämän laitteen kappaleisiin</string>
+  <string name="morphe_music_smart_downloads_sync_backing_up">Varmuuskopioidaan Älykkäitä latauksia…</string>
+  <string name="morphe_music_smart_downloads_sync_restoring">Tarkistetaan tilisi varmuuskopiota…</string>
+  <string name="morphe_music_smart_downloads_sync_session_not_ready">Kirjaudu sisään ja avaa Etusivu tai toista ensin kappale, yritä sitten uudelleen</string>
+  <string name="morphe_music_smart_downloads_sync_backup_success">%s Älykkäiden latausten kappaletta varmuuskopioitu tilillesi</string>
+  <string name="morphe_music_smart_downloads_sync_backup_failed">Varmuuskopiointi epäonnistui. Tarkista yhteys ja yritä uudelleen</string>
+  <string name="morphe_music_smart_downloads_sync_restore_failed">Palautus epäonnistui. Tarkista yhteys ja yritä uudelleen</string>
+  <string name="morphe_music_smart_downloads_sync_no_songs">Älykkäissä latauksissa ei ole kappaleita varmuuskopioitavaksi</string>
+  <string name="morphe_music_smart_downloads_sync_no_backup_found">Tästä tilistä ei löytynyt varmuuskopiota</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_title">Varmuuskopiota ei löytynyt</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_message">"Tämän laitteen varmuuskopioitua soittolistaa ei löytynyt tältä tililtä. Se on muutettu tai poistettu, tai toinen tili on kirjautuneena sisään.
+
+Käytetäänkö tätä tiliä varmuuskopiointiin tästä lähtien?"</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">Hei, olen takaisin suosikkiesi kanssa! Palautettiin %1$s kappaletta (%2$s jonossa ladattavaksi).</string>
+  <string name="morphe_music_smart_downloads_sync_banner_title">Hei, olen takaisin suosikkiesi kanssa!</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">Minäkin kaipasin sinua! Suosikkisi Älykkäistä latauksista ovat heti täällä.</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">esim. piilota päivityspainike, näytä sanoitukset, ohita sponsoroidut osiot</string>
   <string name="morphe_settings_assistant_offtopic_note">Löydän vain asetuksia YouTube Music -sovelluksen mukauttamiseen ja modifiointiin. Kokeile esimerkiksi \"piilota päivityspainike\" tai \"näytä sanoitukset\"</string>

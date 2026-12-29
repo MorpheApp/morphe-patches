@@ -212,6 +212,8 @@ Priečinok na export: %s"</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Skryť sekciu „Môže sa vám páčiť“</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Skryť poličku \"Vaše sťahovanie\"</string>
   <string name="morphe_music_hide_audio_video_toggle_title">Skryť prepínač zvuku/videa</string>
+  <string name="morphe_music_hide_player_arrows_title">Skryť šípky prehrávača</string>
+  <string name="morphe_music_hide_player_arrows_summary">Skryje šípky tlačidla z minimized view, názov skladby a live text. Klepnutie na ne zostáva funkčné</string>
   <string name="morphe_music_hide_repeat_button_title">Skryť tlačidlo Opakovať</string>
   <string name="morphe_music_hide_shuffle_button_title">Skryť tlačidlo Náhodné prehrávanie</string>
   <string name="morphe_music_hide_comments_context_title">Skryť kontextovú správu</string>
@@ -758,17 +760,17 @@ Databáza je licencovaná podľa ODC Open Database License (ODbL). Zápisy zo So
   <string name="morphe_music_lyrics_source_all_disabled">Všetky poskytovatelia vypnutí - zabudované texty a vložené texty</string>
   <string name="morphe_music_lyrics_source_reset_title">Obnoviť poradie poskytovateľov?</string>
   <string name="morphe_music_lyrics_source_reset_message">Obnoviť poskytovateľov do predvoleného poradia priority.</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"Zoznam slov Rime vyžaduje aj UniDict: v poskytovateľovi offline slovníkov začiarknite \"Čínske a kantonské znaky (UniDict)\" a nechajte ho najprv dokončiť sťahovanie. Bez neho zoznam, ktorý načíta znaky, neposkytne žiadnu výslovnosť.
+  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist tiež potrebuje UniDict: v poskytovateľovi Offline slovníka zaškrtnite \"Čínske a kantonské znaky (UniDict)\" a najprv nechajte dokončiť sťahovanie. Bez neho zoznam, ktorý číta znaky, nevráti žiadnu výslovnosť.
 
-Začiarknite zoznamy, ktoré by mal Rime Wordlist čítať, potom kliknite na Uložiť a stiahnite ich. Zoznam, ktorý ste pridali, sa odstráni, keď ho odčiarknete.
+Zaškrtnite zoznamy, ktoré má Rime Wordlist čítať, a potom klepnite na Uložiť, aby sa stiahli. Zoznam, ktorý ste pridali, sa odstráni, keď ho odškrtnete.
 
-Každý zoznam je vaša vlastná tabuľka slovo-výslovnosť, .dict.yaml s riadkami ako:
+Každý zoznam je vaša vlastná tabuľka slovo–výslovnosť, súbor .dict.yaml s riadkami ako:
 字 ham
 典 din2
-Prvý stĺpec je slovo, druhý jeho výslovnosť; extra stĺpce a riadky bez tabulátora sú ignorované."</string>
+Stĺpce oddeľujú tabulátory: slovo, jeho výslovnosť a voliteľne váha tejto výslovnosti. Riadky začínajúce # sa ignorujú. Zoznamy, ktoré importuje hlavička, sa stiahnu tiež."</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">Pre uvedený jazyk nie je začiarknutý žiadny zoznam slov Rime. Klepnutím na tento názov začiarknite jeden alebo vyberte jazyk, ktorý má zoznam</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">Pridať zoznam slov Rime</string>
-  <string name="morphe_music_lyrics_rime_dict_add_hint">Súbor .dict.yaml alebo zip s takýmto súborom, s riadkami ako 字 ham a 典 din2. Zoznam sa načíta, keď ho zaškrtnete a klepnete na Uložiť, a jeho licenciu si môžete overiť</string>
+  <string name="morphe_music_lyrics_rime_dict_add_hint">Súbor .dict.yaml alebo zip archív obsahujúci tento súbor, s riadkami ako 字 ham a 典 din2. Tabulátory oddeľujú slovo, jeho výslovnosť a voliteľne váhu tejto výslovnosti. Zoznamy, ktoré importuje hlavička, sa stiahnu tiež. Zoznam sa načíta, keď ho zaškrtnete a klepnete na Uložiť; jeho licenciu si musíte overiť sami</string>
   <string name="morphe_music_lyrics_rime_dict_field_code">Kód jazyka</string>
   <string name="morphe_music_lyrics_rime_dict_field_code_hint">Dve až tri písmená, napríklad hak alebo wuu</string>
   <string name="morphe_music_lyrics_rime_dict_field_label_hint">Zobrazené pod čítaním, napríklad Hakka (Meixian)</string>
@@ -791,6 +793,7 @@ Prvý stĺpec je slovo, druhý jeho výslovnosť; extra stĺpce a riadky bez tab
   <string name="morphe_music_lyrics_rime_dict_ready_toast">Zoznamy slov sú pripravené (%s záznamov)</string>
   <string name="morphe_music_lyrics_rime_dict_building">Čítanie zoznamu slov: %s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">Stiahnutie zoznamu slov zlyhalo – klepnutím na Uložiť znova skúste obnoviť</string>
+  <string name="morphe_music_lyrics_rime_dict_partial">Zoznamy slov pripravené (%1$s záznamov), %2$s zlyhalo – klepnutím na Uložiť to skúste znova</string>
   <string name="morphe_music_lyrics_clear_cache_title">Vymazať uložené texty</string>
   <string name="morphe_music_lyrics_clear_cache_done">Vymazaných %s MB</string>
   <string name="morphe_music_lyrics_cache_loading_summary">Vypočítava sa veľkosť vyrovnávacej pamäte…</string>
@@ -923,7 +926,7 @@ Vyžadované cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Zobraziť tlačidlo celoblastnej obrazovky</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Pri ručnom posúvaní textu piesne zobrazí tlačidlo, ktoré rozširí text na celú obrazovku</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Obal v plnej obrazovke v landscape</string>
-  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">V landscape zobrazuje obal albumu vedľa textu piesne; vypnite, aby text piesne využíval celú šírku</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Zobrazuje obal albumu vedľa textov piesní na šírku; vypnutím nechajte texty využiť celú šírku. Obal slúži aj ako jednoduché ovládanie prehrávania: potiahnutím doľava alebo doprava preskočíte skladby, potiahnutím nahor alebo nadol prepnete názov a interpreta, klepnutím spustíte alebo pozastavíte prehrávanie a dlhým stlačením prepínate štýly obalu</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Text piesne na celú obrazovku</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Koniec celoblastnej obrazovky</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Povoliť transliteráciu</string>
@@ -945,7 +948,6 @@ Vyžadované cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_custom_font_title">Vlastné písmo textov piesní</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">Predvolené systémové písmo (kliknutím nahrajte súbor písma .ttf alebo .otf)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Aktívne písmo: %s</string>
-  <string name="morphe_music_lyrics_custom_font_dialog_message">Nahrajte súbor písma .ttf alebo .otf (napr. SF Pro Bold, Inter Bold alebo Inter ExtraBold) z úložiska vášho zariadenia, aby ste ho mohli používaš v zobrazení textov piesní</string>
   <string name="morphe_music_lyrics_custom_font_choose">Nahrať písmo</string>
   <string name="morphe_music_lyrics_custom_font_reset">Resetovať na predvolené</string>
   <string name="morphe_music_lyrics_custom_font_applied">V aplikácii je nastavený vlastný font textu piesní: %s</string>
@@ -1005,9 +1007,10 @@ Vyžadované cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">Vlastné mená v oblaku slov</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">Mená vynechané z lokálneho oblaka slov. Klepnutím upravte</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">Vlastné mená (oddelené čiarkou, medzerou alebo novým riadkom)</string>
+  <string name="morphe_music_lyrics_tuning_params_title">Parametre vizuálneho ladenia</string>
+  <string name="morphe_music_lyrics_tuning_params_summary">Jemne doladiť animáciu, veľkosť a medzery textov piesní</string>
   <string name="morphe_music_lyrics_cover_style_params_title">Parametre štýlu obalu</string>
-  <string name="morphe_music_lyrics_cover_style_params_summary">Všetky parametre prednastavenia obalu v jednom JSON. Klepnutím upravíte</string>
-  <string name="morphe_music_lyrics_cover_style_params_label">JSON parametrov</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">Jemne doladiť vzhľad každého štýlu obalu</string>
   <string name="morphe_music_lyrics_share_story_loading">Vytváranie príbehu…</string>
   <string name="morphe_music_lyrics_share_story_failed">Nepodarilo sa vytvoriť príbeh</string>
   <string name="morphe_music_lyrics_share_source_line">Vygenerované z %s</string>
@@ -1048,7 +1051,6 @@ Vyžadované cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_word_sync_title">Zvýrazniť synchronizované slová alebo slabiky</string>
   <string name="morphe_music_lyrics_word_sync_summary">Uprednostniť text po slovách, ak je k dispozícii. Ak text obsahuje časovanie slov, zvýrazňuje každé slovo alebo slabiku v rytme hudby</string>
   <string name="morphe_music_lyrics_word_animation_mode_title">Štýl zvýraznenia slov</string>
-  <string name="morphe_music_lyrics_word_anim_style_label">Štýl zvýraznenia</string>
   <string name="morphe_music_lyrics_word_anim_smooth">Hladký prechod a žiarenie</string>
   <string name="morphe_music_lyrics_word_anim_smooth_desc">Jemný prechodový efekt s decentným zväčšením, zmenou mierky a žiarou pri slovách, ktoré zostávajú zobrazené</string>
   <string name="morphe_music_lyrics_word_anim_sharp">Ostry prechod</string>
@@ -1057,16 +1059,18 @@ Vyžadované cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_word_anim_character_desc">Podsvetí každé slovo alebo jednotku naraz v momente začiatka jeho časovej značky</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">Zvýrazní len aktívne slovo a predchádzajúce slová znova stmaví</string>
+  <string name="morphe_music_lyrics_animation_style_title">Štýl animácie</string>
+  <string name="morphe_music_lyrics_animation_style_summary">Zvýraznenie slov a animácia posunu</string>
+  <string name="morphe_music_lyrics_animation_word_sync_off_hint">Zapnite texty po slovách a vyberte štýl zvýraznenia</string>
   <string name="morphe_music_lyrics_scroll_animation_title">Animácia posunu</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">Jednoduchá</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">Pružina</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Uvoľnená</string>
-  <string name="morphe_music_lyrics_scroll_animation_style_label">Štýl animácie</string>
   <string name="morphe_music_lyrics_scroll_animation_simple_desc">Posúva všetky riadky naraz priamym posunom, čím šetrí batériu na pomalších zariadeniach</string>
   <string name="morphe_music_lyrics_scroll_animation_spring_desc">Posúva každý riadok o niečo neskôr než riadok nad ním, plynulou pružinovou krivkou</string>
   <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Posúva sa pomalšie s jemnou vlnou a neaktívne riadky ponecháva v plnej veľkosti</string>
   <string name="morphe_music_lyrics_blur_inactive_title">Rozmazať neaktívne riadky</string>
-  <string name="morphe_music_lyrics_blur_inactive_summary">Jemne rozmazáva každý riadok, ktorý sa momentálne nespieva, pričom čím je riadok ďalej, tým je rozmazanie silnejšie (Android 12 a novšie). Pred Androidom 12 zostávajú neaktívne riadky ostré</string>
+  <string name="morphe_music_lyrics_blur_inactive_summary">Jemne rozmazáva každý riadok, ktorý sa práve nespieva, a čím ďalej je, tým viac (Android 12 a novší). Rozsah a silu možno zmeniť v Parametroch vizuálneho ladenia. Pred Androidom 12 zostávajú neaktívne riadky ostré</string>
   <string name="morphe_music_lyrics_gap_dots_title">Zobraziť bodky pri instrumentálnom prestave</string>
   <string name="morphe_music_lyrics_gap_dots_summary">Zobrazuje tri bodky medzi riadkami počas dlhej instrumentálnej prestavy, ktoré sa zaplnia, keď prestava končí</string>
   <string name="morphe_music_lyrics_focus_spotlight_title">Krajšie stmievať vzdialené riadky</string>
@@ -1101,8 +1105,13 @@ Vyžadované cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_panel_bg_photo_applied">Fotka na pozadie vlastného textu piesne bola uložená</string>
   <string name="morphe_music_lyrics_appearance_separate_title">Oddelený panel a celá obrazovka</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Používať rôzne štýly pozadia pre panel s textom piesne a celú obrazovku</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">Použiť inú veľkosť a farbu textu pre panel s textom piesne a celobildovkový režim</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Použiť iný štýl textu pre panel textov piesní a celoobrazovkové texty</string>
+  <string name="morphe_music_lyrics_surface_panel">Panel</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Celá obrazovka</string>
+  <string name="morphe_music_lyrics_surface_pair_summary">Panel: %1$s · Celá obrazovka: %2$s</string>
+  <string name="morphe_music_lyrics_panel_bg_scope_both_short">Obe</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Dynamické (animované)</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dynamické (statické)</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Farba textu</string>
   <string name="morphe_music_lyrics_text_color_auto">Farba albumu</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Jantarová</string>
@@ -1153,7 +1162,7 @@ Vyžadované cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_mini_encapsulation_title">Formát riadku textu piesne</string>
   <string name="morphe_music_lyrics_mini_encapsulation_summary">Formát riadka textu piesne v Miniplayeri a MediaSession. {lrc} je riadok a {n} je počet opakovaní za sebou. Text medzi dvojbodkami sa zobrazí len vtedy, keď sa riadok opakuje. Pre dvojbodku použite \\:</string>
   <string name="morphe_music_lyrics_mini_encapsulation_invalid">Formát musí obsahovať {lrc}</string>
-  <string name="morphe_music_lyrics_mini_track_format_menu_summary">Šablona riadku s umelcom a časovanie animácie</string>
+  <string name="morphe_music_lyrics_mini_track_format_menu_summary">Formát riadku názvu skladby a interpreta v mini prehrávači a MediaSession, plus časovanie animácie</string>
   <string name="morphe_music_lyrics_mini_artist_min_label">Minimálny čas zobrazenia (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_max_label">Maximálny čas zobrazenia (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">Len pre viacriadkové animácie. Každý snímok ponechajte aspoń na minimálny čas. Pri maximálnom nastavení posúvajte riadok s umelcom aj v prípade, ž text piesne ostáva rovnaký</string>
@@ -1186,9 +1195,18 @@ Platí pre oba limity. Pri hodnote 1,75 sa štyri znaky plnej šírky započíta
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Odstraňuje bodky, čiarky, dvojbodky a polobodky na konci riadkov textu piesne. Otazníky, výkričníky, trojbodkovia, úvodzovky a zátvorky zostávajú</string>
   <string name="morphe_music_lyrics_han_form_title">Konverzia čínskych znakov</string>
   <string name="morphe_music_lyrics_han_form_summary">Ak je zapnuté, sleduje váš cieľový jazyk prekladov pri konverzii textov snov medzi zjednodušeným a tradičným písmom</string>
-  <string name="morphe_music_lyrics_text_size_title">Veľkosť a farba textu</string>
-  <string name="morphe_music_lyrics_text_size_summary">Veľkosť a farba textu piesne</string>
+  <string name="morphe_music_lyrics_text_size_title">Štýl textu</string>
+  <string name="morphe_music_lyrics_text_size_summary">Písmo, veľkosť a farba textu piesní</string>
   <string name="morphe_music_lyrics_text_size_section_label">Veľkosť textu</string>
+  <string name="morphe_music_lyrics_timing_offset_title">Časový posun</string>
+  <string name="morphe_music_lyrics_timing_offset_summary">Celkový časový posun pre mini prehrávač a výstupné zariadenie</string>
+  <string name="morphe_music_lyrics_timing_offset_hint">Ak chcete nastaviť posun len pre aktuálnu skladbu, potiahnite vodorovne po tlačidlách v dolnej časti panela textov piesní</string>
+  <string name="morphe_music_lyrics_device_offset_title">Časový posun výstupného zariadenia</string>
+  <string name="morphe_music_lyrics_device_offset_summary">Aktuálny výstup: %s</string>
+  <string name="morphe_music_lyrics_device_offset_hint">Ukladá sa pre každý zvukový výstup a znovu sa použije, keď je výstup pripojený. Použite kladnú hodnotu, ak texty na tomto výstupe predbiehajú pieseň</string>
+  <string name="morphe_music_lyrics_device_offset_none">Aktuálny výstup: Neznámy alebo sieťový reproduktor</string>
+  <string name="morphe_music_lyrics_device_offset_speaker">Reproduktor telefónu</string>
+  <string name="morphe_music_lyrics_device_offset_wired">Káblové slúchadlá</string>
   <string name="morphe_music_lyrics_offset_ms_title">Globálny časový posun</string>
   <string name="morphe_music_lyrics_offset_ms_summary">Synchronizovaný text piesne sleduje prehrávanie. Ak sa rozchádza, upravte časový posun. Posuňte synchronizovaný text dopredu alebo dozadu. Ak text predbieha pieseň, použite kladnú hodnotu</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"Potiahajte horizontálne pre nastavenie dočasného posunu
@@ -1268,6 +1286,15 @@ Texty piesní pochádzajú zo služieb tretích strán, ktoré nie sú spojené,
   <string name="morphe_music_lyrics_translation_provider_title">Preklad</string>
   <string name="morphe_music_lyrics_romanization_provider_title">Transkripcia alebo transliterácia</string>
   <string name="morphe_music_lyrics_romanization_provider_ai_hint">Vyberte, pre ktorý jazyk sa budú zobrazovať furigana alebo výslovnostné pomôcky nad znakmi</string>
+  <string name="morphe_music_lyrics_text_size_ai_hint">Štýl textu piesní: veľkosť písma v sp, farba textu (predvolená biela, farba albumu, jantárová, korálová, mätová, nebeská, levanduľová, teplá biela, čierna, vlastná farba) a vlastné nahrané písmo ttf alebo otf, pre panel a celú obrazovku osobitne alebo spoločne</string>
+  <string name="morphe_music_lyrics_panel_bg_mode_ai_hint">Štýl pozadia textov piesní: predvolené, dynamické rozmazanie (animované alebo statické), obal albumu, jednofarebné, vlastná fotografia alebo animované umelecké dielo; animovanie dynamického pozadia; predvoľby farby pozadia a vlastná farba; osobitné pozadie pre panel a celú obrazovku</string>
+  <string name="morphe_music_lyrics_animation_style_ai_hint">Štýl zvýraznenia slov (Plynulý, Ostrý, Znak, Karaoke) a animácia posunu (Jednoduchá, Pružinová, Uvoľnená)</string>
+  <string name="morphe_music_lyrics_save_format_ai_hint">Ktoré súbory sa zapisujú pri ukladaní textov piesní: iba pôvodný zdrojový súbor, TTML, LRC alebo všetky formáty</string>
+  <string name="morphe_music_lyrics_mini_char_limit_ai_hint">Limity textov piesní v mini prehrávači: maximálny počet znakov na riadok textu, dĺžka mena interpreta a váha šírky riadku</string>
+  <string name="morphe_music_lyrics_mini_track_format_ai_hint">Šablóna skladby v mini prehrávači a minimálny a maximálny čas zobrazenia interpreta v milisekundách</string>
+  <string name="morphe_music_lyrics_translation_language_ai_hint">Cieľový jazyk prekladov textov piesní vrátane japonských furigan ruby a lokálnych slovníkov Kuromoji, Sudachi, Unidict, Pinyin, Jieba, CLDR</string>
+  <string name="morphe_music_lyrics_romanize_language_ai_hint">Jazyk romanizácie a výslovnostných sprievodcov textov piesní vrátane japonského ruby, Kuromoji, Sudachi a štýlu čítania CLDR</string>
+  <string name="morphe_music_lyrics_timing_offset_ai_hint">Celkový časový posun pre synchronizované texty, mini prehrávač a posun ďalšieho riadku v MediaSession, automaticky uplatňovaný časový posun pre každé výstupné zariadenie pri zmene zvukovej trasy a dočasný posun pre jednotlivé skladby nastavený potiahnutím po textoch</string>
   <string name="morphe_music_lyrics_romanization_provider_local">Offline slovník</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">Zoznam slov Rime</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">ICU transliterator</string>
@@ -1620,6 +1647,35 @@ Texty piesní pochádzajú zo služieb tretích strán, ktoré nie sú spojené,
   <string name="morphe_music_smart_downloads_only_opened">Iba otvorené, po dnešku zabudnuté</string>
   <string name="morphe_music_smart_downloads_clear_opened">Vymazať neprehrané</string>
   <string name="morphe_music_smart_downloads_toast_opened_cleared">Vymazaných neprehraných skladieb: %s</string>
+  <string name="morphe_music_smart_downloads_sync_category_title">Cloudová záloha &amp; synchronizácia</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_title">Synchronizácia s účtom Google</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_summary">Automaticky zálohujte a obnovujte skladby inteligentných sťahovaní spolu s ich názvmi, hodnoteniami „páči sa mi to“ a históriou prehrávania v popise súkromného zoznamu skladieb vášho účtu YouTube</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_title">Automatická záloha</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_daily">Denne</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_weekly">Týždenne</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_monthly">Mesačne</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_manual">Iba manuálne</string>
+  <string name="morphe_music_smart_downloads_sync_now_title">Zálohovať teraz</string>
+  <string name="morphe_music_smart_downloads_sync_now_summary">Uložiť skladby zo Smart sťahovania do svojho účtu</string>
+  <string name="morphe_music_smart_downloads_sync_never">Posledná záloha: Nikdy</string>
+  <string name="morphe_music_smart_downloads_sync_last_format">Posledná záloha: %s</string>
+  <string name="morphe_music_smart_downloads_restore_now_title">Obnoviť z konta Google</string>
+  <string name="morphe_music_smart_downloads_restore_now_summary">Pridať skladby zo zálohy k skladbám v tomto zariadení</string>
+  <string name="morphe_music_smart_downloads_sync_backing_up">Zálohuje sa Smart sťahovanie…</string>
+  <string name="morphe_music_smart_downloads_sync_restoring">Kontroluje sa účet, či obsahuje zálohu…</string>
+  <string name="morphe_music_smart_downloads_sync_session_not_ready">Prihláste sa a najprv otvorte Domov alebo prehrajte skladbu, potom to skúste znova</string>
+  <string name="morphe_music_smart_downloads_sync_backup_success">%s skladieb zo Smart sťahovania bolo zálohovaných do vášho účtu</string>
+  <string name="morphe_music_smart_downloads_sync_backup_failed">Zálohovanie zlyhalo. Skontrolujte pripojenie a skúste to znova</string>
+  <string name="morphe_music_smart_downloads_sync_restore_failed">Obnovenie zlyhalo. Skontrolujte pripojenie a skúste to znova</string>
+  <string name="morphe_music_smart_downloads_sync_no_songs">Smart sťahovanie nemá žiadne skladby na zálohovanie</string>
+  <string name="morphe_music_smart_downloads_sync_no_backup_found">V tomto účte sa nenašla žiadna záloha</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_title">Záloha sa nenašla</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_message">"Záložný zoznam skladieb tohto zariadenia sa v tomto účte nenašiel. Bol zmenený alebo odstránený, alebo je prihlásený iný účet.
+
+Chcete od teraz použiť tento účet na zálohovanie?"</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">Ahoj, som späť s tvojimi obľúbenými! Obnovených %1$s skladieb (%2$s zaradených do sťahovania).</string>
+  <string name="morphe_music_smart_downloads_sync_banner_title">Ahoj, som späť s tvojimi obľúbenými!</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">Aj ja som ti chýbal! Tvoje obľúbené skladby zo Smart sťahovania sú tu znova.</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">napr. skryť tlačidlo aktualizácie, zobraziť texty piesní, preskočiť sponzorované segmenty</string>
   <string name="morphe_settings_assistant_offtopic_note">Nájdem len nastavenia na prispôsobenie a modovanie aplikácie YouTube Music. Skúste niečo ako „skryť tlačidlo aktualizácie“ alebo „zobraziť texty skladieb“</string>

@@ -212,6 +212,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">\'ሊወዱ ይችላሉ\' የሚለውን ክፍል ደብቅ</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">\'የእርስዎ አወርደቶች\' የመደርደሪያውን ክፍል ደብቅ</string>
   <string name="morphe_music_hide_audio_video_toggle_title">የድምጽ / ቪዲዮ መቀያየሪያውን ደብቅ</string>
+  <string name="morphe_music_hide_player_arrows_title">የተጫዋቹን ቀስቶች ደብቅ</string>
+  <string name="morphe_music_hide_player_arrows_summary">የመዝጋጊያውን ቁልፍ ቀስቶች፣ የዘፈኑን ርዕስ እና የቀጥታ ግጥሞችን ይደብቃል። እነሱን መንካት አሁንም ይሰራል</string>
   <string name="morphe_music_hide_repeat_button_title">የድጋሚ ማጫወቻ ቁልፍን ደብቅ</string>
   <string name="morphe_music_hide_shuffle_button_title">የመቀላቀያ ቁልፍን ደብቅ</string>
   <string name="morphe_music_hide_comments_context_title">የዐውዳዊ መልእክቱን ደብቅ</string>
@@ -758,17 +760,17 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_source_all_disabled">ሁሉም አቅራቢዎች ተዘግተዋል - የተገነቡ ግጥሞች እና የተያያዙ ግጥሞች</string>
   <string name="morphe_music_lyrics_source_reset_title">የአቅራቢዎችን ቅደም ተከተል እንደገና ላስተካክል?</string>
   <string name="morphe_music_lyrics_source_reset_message">አቅራቢዎችን ወደነበሩበት መደበኛ የቅድሚያ ቅደም ተከተል መልስ</string>
-  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist በተጨማሪ UniDict ያስፈልገዋል፡ በOffline Dictionary አቅራቢው ውስጥ \"Chinese and Cantonese characters (UniDict)\" የሚለውን ምልክት ያድርጉ እና መጀመሪያ ማውረዱን እንዲጨርስ ይጠብቁ። ያለ እሱ፣ ቁምፊዎችን የሚያነብ ዝርዝር ምንም ንባብ አይሰጥም።
+  <string name="morphe_music_lyrics_rime_dict_empty">"Rime Wordlist ዝርዝርም UniDict ያስፈልገዋል፡ በ\"Offline Dictionary\" አቅራቢ ውስጥ \"Chinese and Cantonese characters (UniDict)\" የሚለውን ምልክት ያድርጉ እና መጀመሪያ ማውረዱ እስኪጠናቀቅ ይጠብቁ። ያለ እሱ ቁምፊዎችን የሚያነብ ዝርዝር ምንም አጠራር አይሰጥም።
 
-Rime Wordlist ሊያነባቸው የሚገቡትን ዝርዝሮች ምልክት ያድርጉ፣ ከዚያ ለማውረድ Save የሚለውን ይጫኑ። ምልክቱን ሲያነሱ ያካተቱት ዝርዝር ይወገዳል።
+Rime Wordlist እንዲያነባቸው የሚፈልጓቸውን ዝርዝሮች ምልክት ያድርጉ፣ ከዚያም ለማውረድ አስቀምጥ የሚለውን ይንኩ። የጨመሩት ዝርዝር ምልክቱን ሲያነሱ ይወገዳል።
 
-እያንዳንዱ ዝርዝር የእርስዎ የቃል-ወደ-ንባብ ሰንጠረዥ ነው፣ የሚከተሉት መስመሮች ያሉት .dict.yaml ነው፦
+እያንዳንዱ ዝርዝር የእርስዎ የራስ የቃል-ወደ-አጠራር ሰንጠረዥ ነው፤ እንደሚከተለው ያሉ መስመሮች ያሉት .dict.yaml ፋይል ነው፡
 字 ham
 典 din2
-የመጀመሪያው አምድ ቃሉ ነው፣ ሁለተኛው ደግሞ ንባቡ ነው፤ ተጨማሪ አምዶች እና ታብ የሌላቸው መስመሮች ችላ ይባላሉ።"</string>
+አምዶች በታብ ይለያያሉ፡ ቃሉ፣ አጠራሩ፣ እና ከተፈለገ የዚያ አጠራር ክብደት። # በሚጀምሩ መስመሮች ይዘለላሉ። ራስጌው የሚያስመጣቸው ዝርዝሮችም ይወርዳሉ።"</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">ከላይ ላለው ቋንቋ የተመረጠ የRime የቃላት ዝርዝር የለም። አንዱን ለመምረጥ ይህንን ስም ይጫኑ፣ ወይም ዝርዝር ያለው ቋንቋ ይምረጡ</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">የRime የቃላት ዝርዝር አክል</string>
-  <string name="morphe_music_lyrics_rime_dict_add_hint">እንደ 字 ham እና 典 din2 ያሉ መስመሮች ያሉት የ .dict.yaml ፋይል፣ ወይም አንድ ፋይል የያዘ zip ፋይል። ዝርዝሩን የሚያገኙት ምልክት አድርገው Save የሚለውን ሲጫኑ ነው፣ ፈቃዱን ደግሞ እርስዎ ራስዎ ማረጋገጥ አለብዎት</string>
+  <string name="morphe_music_lyrics_rime_dict_add_hint">የ.dict.yaml ፋይል ወይም አንድ ያለበት ዚፕ ፋይል፣ እንደ 字 ham እና 典 din2 ያሉ መስመሮች ያሉት። ቃሉን፣ አጠራሩን እና ከተፈለገ የዚያ አጠራር ክብደትን ታብ ይለያል። ራስጌው የሚያስመጣቸው ዝርዝሮችም ይወርዳሉ። ዝርዝሩ ምልክት ሲያደርጉበት እና አስቀምጥ ሲነኩ ይወርዳል፤ ፈቃዱን ማረጋገጥ የእርስዎ ኃላፊነት ነው</string>
   <string name="morphe_music_lyrics_rime_dict_field_code">የቋንቋ ኮድ</string>
   <string name="morphe_music_lyrics_rime_dict_field_code_hint">ሁለት ወይም ሶስት ፊደላት፣ ለምሳሌ hak ወይም wuu</string>
   <string name="morphe_music_lyrics_rime_dict_field_label_hint">በንባብ ስር ይታያል፣ ለምሳሌ Hakka (Meixian)</string>
@@ -791,6 +793,7 @@ Rime Wordlist ሊያነባቸው የሚገቡትን ዝርዝሮች ምልክት
   <string name="morphe_music_lyrics_rime_dict_ready_toast">የቃላት ዝርዝሮች ዝግጁ ናቸው (%s መዝገቦች)</string>
   <string name="morphe_music_lyrics_rime_dict_building">የቃላት ዝርዝርን በማንበብ ላይ: %s%%</string>
   <string name="morphe_music_lyrics_rime_dict_failed">የቃላት ዝርዝር ማውረድ አልተሳካም - እንደገና ለመሞከር Save የሚለውን ይጫኑ</string>
+  <string name="morphe_music_lyrics_rime_dict_partial">የቃላት ዝርዝሮች ዝግጁ ናቸው (%1$s ግቤቶች)፣ %2$s አልተሳካም - እንደገና ለመሞከር እንደገና አስቀምጥ የሚለውን ይንኩ</string>
   <string name="morphe_music_lyrics_clear_cache_title">የተቀመጡ ግጥሞችን አጥፋ</string>
   <string name="morphe_music_lyrics_clear_cache_done">%s MB ተጠርጓል</string>
   <string name="morphe_music_lyrics_cache_loading_summary">የካሽ መጠን እየተሰላ ነው…</string>
@@ -923,7 +926,7 @@ Rime Wordlist ሊያነባቸው የሚገቡትን ዝርዝሮች ምልክት
   <string name="morphe_music_lyrics_show_fullscreen_button_title">የሙሉ ስክሪን ቁልፍን አሳይ</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">ግጥሞቹን በእጅ ሲያሸብል፣ ግጥሞቹን ወደ ሙሉ ስክሪን የሚያሰፋ ቁልፍ ያሳያል</string>
   <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">በአግድም ሙሉ ስክሪን ላይ ሽፋን</string>
-  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">በአግድም ስክሪን ስርአት ውስጥ የሶሎዎን ሽፋን ከግጥሞቹ ጎን ያሳያል፤ ግጥሞቹ ሙሉ ስፋቱን እንዲጠቀሙ ለማድረግ ያጥፉት</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">በወርድ እይታ የአልበም ሽፋኑን ከግጥሞቹ ጎን ያሳያል፤ ግጥሞቹ ሙሉውን ስፋት እንዲጠቀሙ ለማድረግ ያጥፉት። ሽፋኑ ቀላል የመልሶ ማጫወቻ መቆጣጠሪያ ሆኖም ያገለግላል፦ ትራኮችን ለመዝለል ወደ ግራ ወይም ቀኝ ያንሸራትቱ፣ ርዕስና አርቲስቱን ለመቀያየር ወደ ላይ ወይም ታች ያንሸራትቱ፣ ለማጫወት ወይም ለማቆም ይንኩ፣ የሽፋን ዘይቤዎችን ለመቀያየር ረጅም ተጭነው ይያዙ</string>
   <string name="morphe_music_lyrics_fullscreen_enter">ሙሉ ስክሪን ግጥሞች</string>
   <string name="morphe_music_lyrics_fullscreen_exit">ከሙሉ ስክሪን ውጣ</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">ትራንስሊተሬሽንን ያብሩ</string>
@@ -945,7 +948,6 @@ Rime Wordlist ሊያነባቸው የሚገቡትን ዝርዝሮች ምልክት
   <string name="morphe_music_lyrics_custom_font_title">የግጥም የፊደል ቅርጽ ማስተካከያ</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">መደበኛ የሲስተም ፊደል (የ .ttf ወይም .otf ፎንት ፋይል ለመጫን ይጫኑ)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">ንቁ ፎንት: %s</string>
-  <string name="morphe_music_lyrics_custom_font_dialog_message">በግጥሞች እይታ ውስጥ ለመጠቀም ከመሳሪያዎ ማከማቻ .ttf ወይም .otf የፎንት ፋይል (እንደ SF Pro Bold፣ Inter Bold ወይም Inter ExtraBold ያሉ) ያัปሎድ ያድርጉ</string>
   <string name="morphe_music_lyrics_custom_font_choose">ፎንት ጫን</string>
   <string name="morphe_music_lyrics_custom_font_reset">ወደ መደበኛው ይመልሱ</string>
   <string name="morphe_music_lyrics_custom_font_applied">የተስተካከለው የግጥም ፊደል ቅርጽ ተተግብሯል: %s</string>
@@ -1005,9 +1007,10 @@ Rime Wordlist ሊያነባቸው የሚገቡትን ዝርዝሮች ምልክት
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">የዎርድ ክላውድ የproper nouns ስሞች</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">ከአካባቢያዊው የዎርድ ክላውድ ውጭ የቀሩ ስሞች። ለማረም ይጫኑ</string>
   <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">Proper nouns (በነጥብ፣ በክፍት ቦታ ወይም በመስመር የተለዩ)</string>
+  <string name="morphe_music_lyrics_tuning_params_title">የእይታ ማስተካከያ መለኪያዎች</string>
+  <string name="morphe_music_lyrics_tuning_params_summary">የግጥሞቹን እንቅስቃሴ፣ መጠንና ክፍተት ያስተካክሉ</string>
   <string name="morphe_music_lyrics_cover_style_params_title">የሽፋን ስታይል መለኪያዎች</string>
-  <string name="morphe_music_lyrics_cover_style_params_summary">ሁሉም የሽፋን ቅድመ-ቅንብ ፓራሜትሮች በአንድ JSON ውስጥ። ለማስተካከል ይጫኑ</string>
-  <string name="morphe_music_lyrics_cover_style_params_label">የፓራሜትሮች JSON</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">የእያንዳንዱን የሽፋን ዘይቤ ገጽታ ያስተካክሉ</string>
   <string name="morphe_music_lyrics_share_story_loading">ታሪክ እየተገነባ ነው…</string>
   <string name="morphe_music_lyrics_share_story_failed">ታሪኩን መገንባት አልተቻለም</string>
   <string name="morphe_music_lyrics_share_source_line">ከ %s የተገኘ</string>
@@ -1048,7 +1051,6 @@ Rime Wordlist ሊያነባቸው የሚገቡትን ዝርዝሮች ምልክት
   <string name="morphe_music_lyrics_word_sync_title">የተቀናጁ ቃላትን ወይም የድምፅ ክፍሎችን አድምቀው ያሳዩ</string>
   <string name="morphe_music_lyrics_word_sync_summary">ቃላት በቃላት የሚገለጹ ግጥሞች በሚኖሩበት ጊዜ ቅድሚያ ይስጡ። ግጥሞቹ የቃላት ጊዜያትን የሚይዙ ከሆነ፣ እያንዳንዱን ቃል ወይም የድምፅ ክፍል ከሙዚቃው ጋር በተናበበ ጊዜ ያደምቃሉ</string>
   <string name="morphe_music_lyrics_word_animation_mode_title">የቃላት ጎላ ያለ ስታይል</string>
-  <string name="morphe_music_lyrics_word_anim_style_label">የማድመቂያ ስልት</string>
   <string name="morphe_music_lyrics_word_anim_smooth">ለስላሳ ሽግግር እና ብርሃን</string>
   <string name="morphe_music_lyrics_word_anim_smooth_desc">በተያዙ ቃላት ላይ መጠነኛ ከፍታ፣ መጠን እና ብርሃን ያለው ለስላሳ የግራዲየን ስዊፕ</string>
   <string name="morphe_music_lyrics_word_anim_sharp">ፈጣን ሽግግር</string>
@@ -1057,16 +1059,18 @@ Rime Wordlist ሊያነባቸው የሚገቡትን ዝርዝሮች ምልክት
   <string name="morphe_music_lyrics_word_anim_character_desc">የጊዜ ማህተሙ ሲጀምር እያንዳንዱን ቃል ወይም ክፍል በአንድ ጊዜ ያበራል</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">ካራኦኬ</string>
   <string name="morphe_music_lyrics_word_anim_karaoke_desc">ንቁ የሆነውን ቃል ብቻ ያድምቃል እና ቀድሞ የነበሩ ቃላትን እንደገና ያደበዝዛል</string>
+  <string name="morphe_music_lyrics_animation_style_title">የእንቅስቃሴ ዘይቤ</string>
+  <string name="morphe_music_lyrics_animation_style_summary">የቃል ማድመቅና የማሸብለል እንቅስቃሴ</string>
+  <string name="morphe_music_lyrics_animation_word_sync_off_hint">የቃል በቃል ግጥሞችን ያብሩ የማድመቂያ ዘይቤ ለመምረጥ</string>
   <string name="morphe_music_lyrics_scroll_animation_title">የማሸብለል እነማ</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_simple">ቀላል</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_spring">ስፕሪንግ</string>
   <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">ዘና ያለ</string>
-  <string name="morphe_music_lyrics_scroll_animation_style_label">የአኒሜሽን ዘይቤ</string>
   <string name="morphe_music_lyrics_scroll_animation_simple_desc">ሁሉንም መስመሮች በቀጥታ ማሸብለል አንድ ላይ ያንቀሳቅሳል፤ በዝግታ በሚሰሩ መሳሪያዎች ላይ ባትሪን ይቆጥባል</string>
   <string name="morphe_music_lyrics_scroll_animation_spring_desc">እያንዳንዱን መስመር ከላይኛው መስመር ትንሽ ቆይቶ ያንቀሳቅሳል፤ ለስላሳ የስፕሪንግ ኩርባ ይጠቀማል</string>
   <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">በለስላሳ ማዕበል ይበልጥ በዝግታ ይሸብልላል፤ ንቁ ያልሆኑ መስመሮችን ሙሉ መጠናቸው ይጠብቃል</string>
   <string name="morphe_music_lyrics_blur_inactive_title">ንቁ ያልሆኑ መስመሮችን አድብዝዝ</string>
-  <string name="morphe_music_lyrics_blur_inactive_summary">በአሁኑ ጊዜ እየተዘፈነ ያለውን መስመር ሳይጨምር ሌሎቹን መስመሮች በለሰለሰ ሁኔታ ያድበዝዛል፣ ርቀታቸው በጨመረ ቁጥር ደግሞ የድብዝዙ ሁኔታው ይጨምራል (Android 12 እና ከዚያ በላይ)። ከ Android 12 በፊት ንቁ ያልሆኑ መስመሮች ጥርያቸው እንደነበረ ይቀጥላሉ</string>
+  <string name="morphe_music_lyrics_blur_inactive_summary">አሁን ላይ የማይዘመሩ እያንዳንዱን መስመሮች በቀስታ ያደበዝዛል፣ ከእይታ ርቀው ባሉት ይበልጥ (Android 12 እና በኋላ)። ክልሉና ጥንካሬው በእይታ ማስተካከያ መለኪያዎች ውስጥ ሊቀየሩ ይችላሉ። ከ Android 12 በፊት ንቁ ያልሆኑ መስመሮች ግልጽ ሆነው ይቆያሉ</string>
   <string name="morphe_music_lyrics_gap_dots_title">የመሳሪያዎች የሙዚቃ እረፍት ነጥቦችን አሳይ дописавши ይመልከቱ</string>
   <string name="morphe_music_lyrics_gap_dots_summary">ረጅም የሙዚቃ እረፍት በሚኖርበት ጊዜ በመስመሮቹ መካከል ሶስት ነጥቦችን ያሳያል፣ እረፍቱ ሲያልቅም ነጥቦቹ ይሞላሉ</string>
   <string name="morphe_music_lyrics_focus_spotlight_title">ርቀው የሚገኙ መስመሮችን የበለጠ አደበዝዝ</string>
@@ -1101,8 +1105,13 @@ Rime Wordlist ሊያነባቸው የሚገቡትን ዝርዝሮች ምልክት
   <string name="morphe_music_lyrics_panel_bg_photo_applied">የግል የግጥም የጀርባ ፎቶ ተቀምጧል</string>
   <string name="morphe_music_lyrics_appearance_separate_title">ፓነል እና ሙሉ ስክሪን ለይ</string>
   <string name="morphe_music_lyrics_bg_separate_summary">ለግጥም ፓነል እና ለሙሉ ስክሪን የተለያዩ የጀርባ ስታይሎችን ይጠቀሙ</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">ለግጥም ፓነል እና ለሙሉ ስክሪን የተለያዩ የጽሑፍ መጠኖችን እና ቀለሞችን ይጠቀሙ</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">ለግጥም ፓነሉና ለሙሉ ማያ ግጥሞች የተለየ የጽሑፍ ዘይቤ ይጠቀሙ</string>
+  <string name="morphe_music_lyrics_surface_panel">ፓነል</string>
   <string name="morphe_music_lyrics_surface_fullscreen">ሙሉ ስክሪን</string>
+  <string name="morphe_music_lyrics_surface_pair_summary">ፓነል፡ %1$s · ሙሉ ማያ፡ %2$s</string>
+  <string name="morphe_music_lyrics_panel_bg_scope_both_short">ሁለቱም</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">ተለዋዋጭ (እነማ)</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_static">ተለዋዋጭ (የማይንቀሳቀስ)</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">የጽሁፍ ቀለም</string>
   <string name="morphe_music_lyrics_text_color_auto">የአልበም ቀለም</string>
   <string name="morphe_music_lyrics_text_color_preset_1">አምበር</string>
@@ -1153,7 +1162,7 @@ Rime Wordlist ሊያነባቸው የሚገቡትን ዝርዝሮች ምልክት
   <string name="morphe_music_lyrics_mini_encapsulation_title">የግጥም መስመር ቅርፅ</string>
   <string name="morphe_music_lyrics_mini_encapsulation_summary">በትንሹ ተጫዋች እና በሚዲያ ክፍለ-ጊዜ ውስጥ የግጥም መስመር ቅርፅ። {lrc} መስመሩ ነው እና {n} ደግሞ ስንት ጊዜ በተከታታይ እንደሚዘፈን ነው። በነጥብ ሁለት ነጥቦች መካከል ያለው ጽሑፍ የሚታየው መስመሩ ሲደጋገም ብቻ ነው። ለነጥብ ሁለት ነጥብ \\: ይጠቀሙ</string>
   <string name="morphe_music_lyrics_mini_encapsulation_invalid">ቅርፁ {lrc} ማካተት አለበት</string>
-  <string name="morphe_music_lyrics_mini_track_format_menu_summary">የአርቲስት መስመር ቴምፕሌት እና የአኒሜሽን ጊዜ</string>
+  <string name="morphe_music_lyrics_mini_track_format_menu_summary">የትራክ ርዕስና የአርቲስት መስመር ቅርጸት በየተቀነሰ ማጫወቻና MediaSession ውስጥ፣ እንዲሁም የእንቅስቃሴ ጊዜ</string>
   <string name="morphe_music_lyrics_mini_artist_min_label">ዝቅተኛ የስክሪን ጊዜ (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_max_label">ከፍተኛ የስክሪን ጊዜ (ms)</string>
   <string name="morphe_music_lyrics_mini_artist_timing_explanation">ለብዙ መስመር አኒሜሽኖች ብቻ። እያንዳንዱን ፍሬም ቢያንስ ለዝቅተኛው ጊዜ ያቆዩት። በከፍተኛው ደረጃ፣ ግጥሙ ተመሳሳይ ሆኖ ቢቆይም የአርቲስት መስመሩን ይቀይሩት</string>
@@ -1186,9 +1195,18 @@ Rime Wordlist ሊያነባቸው የሚገቡትን ዝርዝሮች ምልክት
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">በዘፈን ግጥም መስመሮች መጨረሻ ላይ ያሉትን ሙሉ ነጥቦች፣ ኮማዎች፣ ኮሎኖች እና ሴሚኮሎኖች ያስወግዳል። የጥያቄ ምልክቶች፣ የቃለ አጋኖ ምልክቶች፣ የሶስት ነጥብ ምልክቶች፣ ጥቅሶች እና ቅንፎች ይቀራሉ</string>
   <string name="morphe_music_lyrics_han_form_title">የቻይንኛ ቅጽ መለወጫ</string>
   <string name="morphe_music_lyrics_han_form_summary">ሲበራ፣ ግጥሞችን በቀላል እና በባህላዊ አጻጻፍ መካከል ለመለወጥ የእርስዎን የትርጉም ኢላማ ቋንቋ ይከተላል</string>
-  <string name="morphe_music_lyrics_text_size_title">የጽሑፍ መጠን እና ቀለም</string>
-  <string name="morphe_music_lyrics_text_size_summary">የግጥም ጽሑፍ መጠን እና ቀለም</string>
+  <string name="morphe_music_lyrics_text_size_title">የጽሑፍ ዘይቤ</string>
+  <string name="morphe_music_lyrics_text_size_summary">የግጥም ጽሑፍ ቅርጸ-ቁምፊ፣ መጠንና ቀለም</string>
   <string name="morphe_music_lyrics_text_size_section_label">የጽሑፍ መጠን</string>
+  <string name="morphe_music_lyrics_timing_offset_title">የጊዜ ማካካሻ</string>
+  <string name="morphe_music_lyrics_timing_offset_summary">ዓለማዊ፣ የተቀነሰ ማጫወቻና የውጤት መሣሪያ የጊዜ ማካካሻ</string>
+  <string name="morphe_music_lyrics_timing_offset_hint">ለአሁኑ ዘፈን ብቻ ማካካሻ ለማዘጋጀት፣ ከግጥም ፓነሉ ታች ባሉት ቁልፎች ላይ በአግድም ያንሸራትቱ</string>
+  <string name="morphe_music_lyrics_device_offset_title">የውጤት መሣሪያ የጊዜ ማካካሻ</string>
+  <string name="morphe_music_lyrics_device_offset_summary">የአሁኑ ውጤት፡ %s</string>
+  <string name="morphe_music_lyrics_device_offset_hint">ለእያንዳንዱ የድምፅ ውጤት ተቀምጦ ውጤቱ ሲገናኝ እንደገና ጥቅም ላይ ይውላል። ግጥሞቹ በዚህ ውጤት ላይ ከዘፈኑ ቀድመው የሚሄዱ ከሆነ አዎንታዊ እሴት ይጠቀሙ</string>
+  <string name="morphe_music_lyrics_device_offset_none">የአሁኑ ውጤት፡ የማይታወቅ ወይም የኔትወርክ ድምጽ ማጉያ</string>
+  <string name="morphe_music_lyrics_device_offset_speaker">የስልክ ድምጽ ማጉያ</string>
+  <string name="morphe_music_lyrics_device_offset_wired">ባለገመድ ጆሮ ማዳመጫዎች</string>
   <string name="morphe_music_lyrics_offset_ms_title">አጠቃላይ የጊዜ ልዩነት</string>
   <string name="morphe_music_lyrics_offset_ms_summary">የተቀናጁ ግጥሞች የሙዚቃውን ማጫወት ይከተላሉ። ካልተጣጣሙ፣ የጊዜ ልዩነቱን ያስተካክሉ። የተቀናጁ ግጥሞችን ወደ ፊት ወይም ወደ ኋላ ያንሸራሽሩ። ግጥሞቹ ከዘፈኑ ቀድመው የሚመጡ ከሆነ አዎንታዊ ዋጋ ይጠቀሙ</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"ጊዜያዊ መሸጋገሪያን ለማስተካከል አግድም ይሳቡ
@@ -1268,6 +1286,15 @@ Rime Wordlist ሊያነባቸው የሚገቡትን ዝርዝሮች ምልክት
   <string name="morphe_music_lyrics_translation_provider_title">ትርጉም</string>
   <string name="morphe_music_lyrics_romanization_provider_title">ሮማናይዜሽን ወይም ትራንስሊተሬሽን</string>
   <string name="morphe_music_lyrics_romanization_provider_ai_hint">ከፊደላቱ በላይ የፉሪጋና ወይም የአጠራር መመሪያ የሚሰጠውን ቋንቋ ይምረጡ</string>
+  <string name="morphe_music_lyrics_text_size_ai_hint">የግጥሞቹ ጽሑፍ ዘይቤ፡ የቅርጸ-ቁምፊ መጠን በsp፣ የጽሑፍ ቀለም (ነባሪ ነጭ፣ የአልበም ቀለም፣ Amber፣ Coral፣ Mint፣ Sky፣ Lavender፣ Warm white፣ Black፣ ብጁ ቀለም)፣ እና የራስዎ የሰቀሉት ttf ወይም otf ቅርጸ-ቁምፊ፣ ለፓነሉና ለሙሉ ማያው ለየብቻ ወይም አንድ ላይ</string>
+  <string name="morphe_music_lyrics_panel_bg_mode_ai_hint">የግጥም ዳራ ዘይቤ፡ ነባሪ፣ ተለዋዋጭ ብዥታ (እነማ ወይም የማይንቀሳቀስ)፣ የአልበም ሽፋን፣ ጠንካራ ቀለም፣ ብጁ ፎቶ ወይም እነማ ያለው ስነ-ጥበብ፤ ተለዋዋጭ ዳራን ማንቀሳቀስ፤ የዳራ ቀለም ቅድመ-ዝግጅቶችና ብጁ ቀለም፤ ፓነልና ሙሉ ማያ የተለየ ዳራ</string>
+  <string name="morphe_music_lyrics_animation_style_ai_hint">የቃል ማድመቂያ ዘይቤ (ለስላሳ፣ ሹል፣ ቁምፊ፣ ካራኦኬ) እና የማሸብለል እንቅስቃሴ (ቀላል፣ ስፕሪንግ፣ ዘና ያለ)</string>
+  <string name="morphe_music_lyrics_save_format_ai_hint">ግጥሞችን ሲያስቀምጡ የትኞቹ ፋይሎች እንደሚጻፉ፡ የመጀመሪያው ምንጭ ፋይል ብቻ፣ TTML፣ LRC ወይም ሁሉም ቅርጸቶች</string>
+  <string name="morphe_music_lyrics_mini_char_limit_ai_hint">የሚኒ ማጫወቻ የግጥም ገደቦች፡ በአንድ የግጥም መስመር ከፍተኛ ቁምፊዎች፣ የአርቲስት ስም ርዝመት እና የመስመር ስፋት ክብደት</string>
+  <string name="morphe_music_lyrics_mini_track_format_ai_hint">የሚኒ ማጫወቻ የትራክ አብነት እና ዝቅተኛና ከፍተኛ የአርቲስት ማሳያ ጊዜ በሚሊሰከንዶች</string>
+  <string name="morphe_music_lyrics_translation_language_ai_hint">ለግጥም ትርጉሞች ዒላማ ቋንቋ፣ የጃፓን ruby furigana እና የአካባቢ መዝገበ ቃላትን ጨምሮ Kuromoji፣ Sudachi፣ Unidict፣ Pinyin፣ Jieba፣ CLDR</string>
+  <string name="morphe_music_lyrics_romanize_language_ai_hint">ለግጥም ሮማናይዜሽንና የአጠራር መመሪያዎች ቋንቋ፣ የጃፓን ruby፣ Kuromoji፣ Sudachi እና CLDR የንባብ ዘይቤን ጨምሮ</string>
+  <string name="morphe_music_lyrics_timing_offset_ai_hint">ለተመሳሰሉ ግጥሞች ዓለማዊ የጊዜ ማካካሻ፣ የሚኒ ማጫወቻና MediaSession ቀጣይ-መስመር ማካካሻ፣ በድምፅ መስመር ለውጦች ላይ በራስ-ሰር የሚተገበረው በውጤት መሣሪያ ላይ የተመሠረተ የጊዜ ማካካሻ፣ እና በግጥሞቹ ላይ በማንሸራተት የሚዘጋጀው ጊዜያዊ በዘፈን ማካካሻ</string>
   <string name="morphe_music_lyrics_romanization_provider_local">የመስመር ውጭ መዝገበ ቃላት</string>
   <string name="morphe_music_lyrics_romanization_provider_rime">የRime የቃላት ዝርዝር</string>
   <string name="morphe_music_lyrics_romanization_provider_icu">ICU ትራንስሊተሬተር</string>
@@ -1620,6 +1647,35 @@ Rime Wordlist ሊያነባቸው የሚገቡትን ዝርዝሮች ምልክት
   <string name="morphe_music_smart_downloads_only_opened">ተከፍቷል ብቻ፣ ከዛሬ በኋላ ይረሳል</string>
   <string name="morphe_music_smart_downloads_clear_opened">ያልተጫወቱትን ያጽዱ</string>
   <string name="morphe_music_smart_downloads_toast_opened_cleared">%s ያልተጫወቱ ዘፈኖች ጸድተዋል</string>
+  <string name="morphe_music_smart_downloads_sync_category_title">የክላውድ መጠባበቂያ እና ማመሳሰል</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_title">የGoogle አካውንት ማመሳሰል</string>
+  <string name="morphe_music_smart_downloads_cloud_sync_summary">የስማርት ዳውንሎድ መዝሙሮችን ከስሞቻቸው፣ ከወደዱት ምልክት እና ከተጫወቱበት ታሪክ ጋር በYouTube አካውንትዎ የግል የሙዚቃ ዝርዝር መግለጫ ውስጥ በራስ-ሰር ይጠብቁ እና ይመልሱ</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_title">ራስ-ሰር መጠባበቂያ</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_daily">በየቀኑ</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_weekly">በየሳምንቱ</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_monthly">በየወሩ</string>
+  <string name="morphe_music_smart_downloads_sync_schedule_entry_manual">በእጅ ብቻ</string>
+  <string name="morphe_music_smart_downloads_sync_now_title">አሁን ባክ አፕ አድርግ</string>
+  <string name="morphe_music_smart_downloads_sync_now_summary">የስማርት ዳውንሎድ መዝሙሮችን ወደ አካውንትህ አስቀምጥ</string>
+  <string name="morphe_music_smart_downloads_sync_never">የመጨረሻው ባክ አፕ፡ ምንም</string>
+  <string name="morphe_music_smart_downloads_sync_last_format">የመጨረሻው ባክ አፕ፡ %s</string>
+  <string name="morphe_music_smart_downloads_restore_now_title">ከጉግል አካውንት መልስ</string>
+  <string name="morphe_music_smart_downloads_restore_now_summary">የመጠባበቂያ ስီራዘዎቹን በዚህ መሳሪያ ላይ ካሉት ስီራዘዎች ጋር አክል</string>
+  <string name="morphe_music_smart_downloads_sync_backing_up">ስማርት ዳውንሎድስ በመጠባበቂያ እየተቀመጠ ነው…</string>
+  <string name="morphe_music_smart_downloads_sync_restoring">በመለያዎ ውስጥ መጠባበቂያ መኖሩ እየተረጋገጠ ነው…</string>
+  <string name="morphe_music_smart_downloads_sync_session_not_ready">መጀመሪያ ይግቡ እና መነሻን ይክፈቱ ወይም አንድ ስီራዘ ያጫውቱ፣ ከዚያ እንደገና ይሞክሩ</string>
+  <string name="morphe_music_smart_downloads_sync_backup_success">የስማርት ዳውንሎድስ %s ስီራዘዎች በመለያዎ ላይ ተጠብቀዋል</string>
+  <string name="morphe_music_smart_downloads_sync_backup_failed">መጠባበቂያ አልተሳካም። ግንኙነቱን ያረጋግጡ እና እንደገና ይሞክሩ</string>
+  <string name="morphe_music_smart_downloads_sync_restore_failed">መመለስ አልተሳካም። ግንኙነቱን ያረጋግጡ እና እንደገና ይሞክሩ</string>
+  <string name="morphe_music_smart_downloads_sync_no_songs">ስማርት ዳውንሎድስ የሚጠባበቅ ስီራዘ የለውም</string>
+  <string name="morphe_music_smart_downloads_sync_no_backup_found">በዚህ መለያ ውስጥ ምንም መጠባበቂያ አልተገኘም</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_title">የመጠባበቂያ ኮፒ አልተገኘም</string>
+  <string name="morphe_music_smart_downloads_sync_other_account_message">"በዚህ መሣሪያ የመጠባበቂያ አጫዋች ዝርዝር በዚህ መለያ ውስጥ አልተገኘም። ተቀይሯል ወይም ተሰርዟል፣ ወይም ሌላ መለያ ገብቷል።
+
+ከአሁን ጀምሮ ለመጠባበቂያ ይህንን መለያ ይጠቀሙ?"</string>
+  <string name="morphe_music_smart_downloads_sync_welcome_message">ሄይ፣ ከሚወዱት ዝርዝር ጋር ተመልሻለሁ! %1$s ዘፈኖች ተመልሰዋል (%2$s ለውርርድ ተሰልፈዋል)።</string>
+  <string name="morphe_music_smart_downloads_sync_banner_title">ሄይ፣ ከሚወዱት ዝርዝር ጋር ተመልሻለሁ!</string>
+  <string name="morphe_music_smart_downloads_sync_banner_subtitle">እኔም ናፍቃችሁ ነበር! የሚወዱት ስማርት ዳውንሎዶች እዚህ ተመልሰዋል።</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">ለምሳሌ የደረጃ ዕድገት ቁልፉን መደበቅ፣ ግጥሞችን ማሳየት፣ ስፖንሰር የተደረጉ ክፍሎችን ማለፍ</string>
   <string name="morphe_settings_assistant_offtopic_note">የ YouTube Music መተግበሪያን ለማስተካከል እና ለማሻሻል የሚያስችሉ ቅንብሮች ብቻ ነው የማገኘው። ለምሳሌ \"የማሻሻያ ቁልፉን ደብቅ\" ወይም \"ግጥሞችን አሳይ\" የሚሉትን ይሞክሩ</string>

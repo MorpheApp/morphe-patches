@@ -66,6 +66,9 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_codecs_entry_vp9">H.264 und VP9</string>
   <string name="morphe_cast_ad_free_codecs_entry_av1">H.264, VP9 und AV1</string>
   <string name="morphe_cast_ad_free_failed">Konnte nicht an %s übertragen</string>
+  <string name="morphe_cast_ad_free_min_quality_title">Minimale Cast-Qualität</string>
+  <string name="morphe_cast_ad_free_min_quality_summary">Verwendet diese Qualität oder eine höhere, sofern verfügbar. Höhere Einstellungen können zu Pufferungen führen</string>
+  <string name="morphe_cast_ad_free_min_quality_entry_none">Kein Minimum</string>
   <string name="morphe_cast_ad_free_no_streams">Dieses Video kann nicht ohne Werbung übertragen werden. Live-Streams werden nicht unterstützt</string>
   <string name="morphe_cast_ad_free_notification_channel">Werbefreies Casting</string>
   <string name="morphe_cast_ad_free_pause">Pause</string>
@@ -73,6 +76,8 @@ Second \"item\" text"</string>
   <string name="morphe_cast_ad_free_preparing">Video wird für %s vorbereitet</string>
   <string name="morphe_cast_ad_free_quality_title">Videoqualität</string>
   <string name="morphe_cast_ad_free_quality_summary">Höchste Qualität wird an das Cast-Gerät gesendet. Bei langsamer Netzwerkverbindung werden niedrigere Qualitäten abgespielt</string>
+  <string name="morphe_cast_ad_free_read_ahead_title">Vorabpuffern während des Castens</string>
+  <string name="morphe_cast_ad_free_read_ahead_summary">Lädt bis zu 20 Sekunden im Voraus, um Qualitätsabfälle bei Verbindungen mit hoher Latenz zu reduzieren. Das Springen in Videos kann zusätzliche Daten verbrauchen</string>
   <string name="morphe_cast_ad_free_stop">Übertragung stoppen</string>
   <string name="morphe_disable_tv_autoconnect_title">Automatische TV-Verbindung deaktivieren</string>
   <string name="morphe_disable_tv_autoconnect_summary">Die App verbindet sich nicht automatisch mit einem Fernseher, auf dem ein Video mit demselben Konto abgespielt wird, und öffnet nicht die Fernbedienung des Fernsehers</string>
@@ -241,6 +246,8 @@ Exportordner: %s"</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_title">Wischen durch Drücken ist aktiviert</string>
   <string name="morphe_hold_gesture_press_to_swipe_dialog_turn_off">Wischen durch Drücken deaktivieren</string>
   <string name="morphe_hold_gesture_screen_unlock">Zum Entsperren tippen</string>
+  <string name="morphe_hold_gesture_slide_to_seek_summary">Wird nicht verwendet, wenn \"Zum Suchen wischen\" aktiviert ist</string>
+  <string name="morphe_hold_gesture_slide_to_seek_toast">Die Haltegeste wird nicht verwendet, wenn \"Zum Suchen wischen\" aktiviert ist</string>
   <string name="morphe_hold_gesture_speed_max_title">Höchste Geschwindigkeit</string>
   <string name="morphe_hold_gesture_speed_max_summary">Die höchste Geschwindigkeit, die durch Ziehen erreicht werden kann (bis zu 8)</string>
   <string name="morphe_hold_gesture_speed_min_title">Niedrigste Geschwindigkeit</string>
@@ -848,7 +855,7 @@ Um auf die Einstellungen zuzugreifen, aktivieren Sie den Einstellungen-Button ü
   <string name="morphe_glass_player_control_buttons_title">Glas-Hintergrund der Player-Steuerelemente</string>
   <string name="morphe_glass_player_control_buttons_summary">Zeichnet den Hintergrund der Player-Steuerungen als Milchglas. Wählen Sie unten aus, wo dies verwendet werden soll. Erfordert Android 12 oder neuer</string>
   <string name="morphe_glass_player_controls_player_buttons_title">Player-Schaltflächen</string>
-  <string name="morphe_glass_player_controls_player_buttons_summary">Zeichnet die Player-Schaltflächen und die Videozeit als Glas</string>
+  <string name="morphe_glass_player_controls_player_buttons_summary">Zeichnet die Player-Buttons, die Videozeit und die Texte der Seekbar-Thumbnails als Glas</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_title">Miniplayer-Schaltflächen</string>
   <string name="morphe_glass_player_controls_miniplayer_buttons_summary">Zeichnet die Schaltflächen des minimalistischen Miniplayers als Glas und ermöglicht Flüssigglas für die Schaltflächen aller Miniplayer</string>
   <string name="morphe_glass_player_controls_quick_actions_title">Vollbild-Schnellzugriff</string>
@@ -883,6 +890,16 @@ Um auf die Einstellungen zuzugreifen, aktivieren Sie den Einstellungen-Button ü
   <string name="morphe_auto_captions_style_entry_4">Bei Stummschaltung anzeigen</string>
   <string name="morphe_caption_known_audio_languages_title">Bekannte Sprachen</string>
   <string name="morphe_caption_known_audio_languages_summary">Automatische Untertitel für Sprachen, die Sie verstehen, ausblenden</string>
+  <string name="morphe_caption_channel_memory_title">Untertitel nach Kanal speichern</string>
+  <string name="morphe_caption_channel_memory_summary">Speichert deine manuelle Auswahl für Untertitel Ein oder Aus für jeden Kanal in regulären Videos. Kanäle ohne gespeicherte Auswahl verwenden ihre automatischen Einstellungen.</string>
+  <string name="morphe_caption_channel_memory_reset_title">Untertitel-Auswahl der Kanäle zurücksetzen</string>
+  <string name="morphe_caption_channel_memory_reset_summary">Gespeicherte Untertitel-Auswahl für den aktuellen Kanal oder alle Kanäle löschen</string>
+  <string name="morphe_caption_channel_memory_reset_message">Die gespeicherte Untertitel-Auswahl für den aktuellen Kanal löschen, sodass wieder die automatischen Einstellungen gelten, oder die Auswahl für alle Kanäle löschen?</string>
+  <string name="morphe_caption_channel_memory_current_channel">Aktueller Kanal</string>
+  <string name="morphe_caption_channel_memory_all_channels">Alle Kanäle</string>
+  <string name="morphe_caption_channel_memory_reset_current_done">Untertitel-Auswahl für den aktuellen Kanal wurde gelöscht</string>
+  <string name="morphe_caption_channel_memory_reset_empty">Keine Untertitel-Auswahl für Kanäle gespeichert</string>
+  <string name="morphe_caption_channel_memory_reset_done">Untertitel-Auswahl für Kanäle wurde gelöscht</string>
   <string name="morphe_caption_regular_videos">Reguläre Videos</string>
   <string name="morphe_shorts_auto_captions_style_entry_inherit">Wie bei normalen Videos</string>
   <string name="morphe_caption_link_shorts">Gleiche Einstellung für Shorts verwenden</string>
@@ -930,9 +947,9 @@ Um auf die Einstellungen zuzugreifen, aktivieren Sie den Einstellungen-Button ü
   <string name="morphe_community_captions_error">Community-Untertitel konnten nicht geladen werden. Die aktuellen Untertitel bleiben erhalten</string>
   <string name="morphe_community_captions_ready">Community-Untertitel für dieses Video festgelegt</string>
   <string name="morphe_captions_about_automatic_visibility_title">Sichtbarkeit automatischer Untertitel</string>
-  <string name="morphe_captions_about_automatic_visibility_summary">"Standard folgt YouTube. Um einen anderen Modus für Shorts zu wählen, öffnen Sie „Automatische Untertitel“ und deaktivieren Sie „Gleiche Einstellung für Shorts verwenden“. Wählen Sie in jedem Tab einen Modus aus und tippen Sie dann auf Speichern.
+  <string name="morphe_captions_about_automatic_visibility_summary">"Standard folgt YouTube. Um einen anderen Modus für Shorts zu wählen, öffnen Sie Automatische Untertitel und deaktivieren Sie \"Gleiche Einstellung für Shorts verwenden\". Wählen Sie in jedem Tab einen Modus und tippen Sie dann auf Speichern.
 
-Die CC-Schaltfläche ändert die Sichtbarkeit für das aktuelle Video. Das nächste Video verwendet seine automatische Einstellung."</string>
+Die CC-Schaltfläche ändert die Sichtbarkeit für das aktuelle Video. Wenn \"Untertitel nach Kanal merken\" aktiviert ist, werden die Auswahlmöglichkeiten für reguläre Videos für diesen Kanal gespeichert und überschreiben dessen automatische Einstellung. Kanäle ohne gespeicherte Auswahl verwenden ihre automatische Einstellung. Das Ändern des Modus für reguläre Videos oder das Verwenden von \"Untertitel-Auswahl für Kanäle zurücksetzen\" löscht die gespeicherten Kanalauswahlen."</string>
   <string name="morphe_captions_about_languages_title">Spracheinstellungen</string>
   <string name="morphe_captions_about_languages_summary">"Ordnen Sie die bevorzugten Sprachen nach Priorität. Die erste verfügbare Option wird verwendet. Die App-Sprache folgt Ihrer aktuellen App-Sprache; die Originalvideosprache folgt dem Video und nicht einer festgelegten Sprache.
 
@@ -940,9 +957,11 @@ Bekannte Sprachen blenden automatisch aktivierte Untertitel aus, wenn bestätigt
 
 Verwenden Sie das Menü „Auto-Übersetzung“, um Favoriten zu ordnen und auszuwählen, ob kürzlich verwendete oder zusätzliche Sprachen angezeigt werden. Speichern Sie Ihre Sprachänderungen, bevor Sie die Seite verlassen."</string>
   <string name="morphe_captions_about_bilingual_title">Zweisprachige Untertitel</string>
-  <string name="morphe_captions_about_bilingual_summary">"Wählen Sie eine sekundäre Sprache. Wenn zweisprachige Untertitel im Player-Menü bereits aktiviert sind, kann dies nach einem Neustart die Übersetzung aktivieren
+  <string name="morphe_captions_about_bilingual_summary">"Wählen Sie eine sekundäre Sprache. Wenn zweisprachige Untertitel im Player-Menü bereits aktiviert sind, kann dies nach einem Neustart die Übersetzung aktivieren.
 
-Hochgeladene Spuren behalten ihr Timing und ihre Formatierungen. Wenn eine Spur nicht verfügbar ist oder langsam lädt, kann jede der Sprachen durch Google oder Microsoft übersetzt werden. Dabei wird der Untertiteltext an den Dienst gesendet
+Hochgeladene Spuren behalten ihr Timing und ihre Styles. Wenn eine Spur nicht verfügbar ist oder langsam lädt, kann jede der Sprachen von Google oder Microsoft übersetzt werden. Dabei wird der Untertiteltext an den Dienst gesendet.
+
+Wenn \"Zweisprachige Untertitel pro Kanal merken\" aktiviert ist, wird die Einstellung für zweisprachige Untertitel im Player-Menü nur für diesen Kanal gespeichert, ohne die Standardeinstellung für andere Kanäle zu ändern. Kanäle ohne gespeicherte Auswahl behalten den Standardwert.
 
 Statusmeldungen informieren Sie darüber, wenn die zweite Sprache vorbereitet wird oder nicht verfügbar ist"</string>
   <string name="morphe_captions_about_stable_title">Stabile Untertitelblöcke</string>
@@ -1137,6 +1156,14 @@ Ein Transkript muss verfügbar sein. SRT und WebVTT verwenden die verfügbaren Z
   <string name="morphe_dual_captions_enabled_title">Zweisprachige Untertitel</string>
   <string name="morphe_secondary_caption_language_title">Sekundärsprache</string>
   <string name="morphe_secondary_caption_language_summary">Die Auswahl einer Sprache kann die Übersetzung aktivieren, wenn zweisprachige Untertitel aktiviert sind. Hochgeladene Spuren behalten ihr Timing und ihren Stil bei. Für Anbieter-Übersetzungen wird der Untertiteltext an Google oder Microsoft gesendet</string>
+  <string name="morphe_bilingual_caption_channel_memory_title">Zweisprachige Untertitel pro Kanal merken</string>
+  <string name="morphe_bilingual_caption_channel_memory_summary">Merkt sich die Einstellung für zweisprachige Untertitel für jeden Kanal in regulären Videos. Kanäle ohne gespeicherte Auswahl sowie Shorts verwenden die Standardeinstellung.</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_title">Zweisprachige Kanaleinstellungen zurücksetzen</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_summary">Gespeicherte Auswahlmöglichkeiten für zweisprachige Untertitel für den aktuellen Kanal oder alle Kanäle löschen</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_message">Die gespeicherte Auswahl für zweisprachige Untertitel für den aktuellen Kanal vergessen, sodass wieder dem Standardschalter gefolgt wird, oder die Auswahl für alle Kanäle vergessen?</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_current_done">Zweisprachige Auswahl für den aktuellen Kanal gelöscht</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_empty">Keine zweisprachigen Kanalauswahlen gespeichert</string>
+  <string name="morphe_bilingual_caption_channel_memory_reset_done">Zweisprachige Kanalauswahlen gelöscht</string>
   <string name="morphe_stable_caption_blocks_title">Stabile Untertitelblöcke</string>
   <string name="morphe_stable_caption_blocks_ai_hint">Automatisch generierte Untertitel in Blöcken gruppieren, um wortweise Änderungen zu reduzieren</string>
   <string name="morphe_stable_caption_blocks_summary">Automatische Untertitel in Blöcken anzeigen, sofern Timing und Platz es zulassen</string>
@@ -1295,6 +1322,9 @@ Folgende Änderungen werden vorgenommen:
   <!-- layout.feedviews.glassThumbnailBadgesPatch -->
   <string name="morphe_feed_glass_badges_title">Glas-Vorschaubilder-Badges</string>
   <string name="morphe_feed_glass_badges_summary">Die Badges auf den Vorschaubildern von Feed-Videos, wie z. B. die Dauer, die Anzahl der Aufrufe, die Anzahl der Likes und die Schaltfläche \"Später ansehen\", werden als mattiertes Glas dargestellt. Erfordert Android 12 oder neuer</string>
+  <!-- layout.feedviews.shortsDurationPatch -->
+  <string name="morphe_feed_shorts_duration_title">Dauer auf Shorts-Thumbnails anzeigen</string>
+  <string name="morphe_feed_shorts_duration_summary">Die Dauer von Shorts wird auf deren Thumbnails in den Feeds angezeigt. Wenn YouTube diese nicht im Feed enthält, wird sie für jedes auf dem Bildschirm angezeigte Short abgerufen</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Nichts in der Warteschlange</string>
   <string name="morphe_local_queue_empty_hint">Verwende bei einem beliebigen Video „Als Nächstes in der Warteschlange abspielen“</string>
@@ -1883,20 +1913,21 @@ Um das Menü anzuzeigen, ändere \"Video-Streams vortäuschen\" in einen beliebi
   <string name="morphe_hide_timestamp_title">Video-Zeitstempel ausblenden</string>
   <!-- layout.liquidglass.liquidGlassPatch -->
   <string name="morphe_liquid_glass_settings_title">Flüssigglas</string>
-  <string name="morphe_liquid_glass_settings_summary">Zeichnet die Glas-Navigationsleiste, den Miniplayer, Menüs, Vorschaubild-Abzeichen, Snackbar sowie Player- und Miniplayer-Schaltflächen als Flüssigglas</string>
+  <string name="morphe_liquid_glass_settings_summary">Zeichnet die Glas-Navigationsleiste, den Miniplayer, Menüs, Miniaturansicht-Abzeichen, Snackbar, obere Leiste sowie die Schaltflächen des Players und des Miniplayers als Liquid Glass</string>
   <string name="morphe_liquid_glass_badges_summary">Wendet Flüssigglas auf die Glas-Thumbnail-Badges an</string>
   <string name="morphe_liquid_glass_badges_title">Thumbnail-Badges</string>
   <string name="morphe_liquid_glass_menus_summary">Wendet Flüssigglas auf die Glas-Sheets, Menüs und Pop-ups an</string>
   <string name="morphe_liquid_glass_menus_title">Menüs und Popups</string>
   <string name="morphe_liquid_glass_miniplayer_summary">Wendet Liquid Glass auf den minimalistischen Glass-Miniplayer an</string>
   <string name="morphe_liquid_glass_navigation_bar_summary">Wendet Liquid Glass auf die Glass-Navigationsleiste an</string>
-  <string name="morphe_liquid_glass_player_buttons_summary">Wendet Flüssigglas auf die Player-Schaltflächen und die Videozeit an</string>
+  <string name="morphe_liquid_glass_player_buttons_summary">Wendet Flüssigglas auf die Player-Buttons, die Videozeit und die Texte der Seekbar-Thumbnails an</string>
   <string name="morphe_liquid_glass_miniplayer_buttons_summary">Wendet Flüssigglas auf die Schaltflächen des Miniplayers an</string>
   <string name="morphe_liquid_glass_quick_actions_summary">Wendet Flüssigglas auf die Schnellaktionen im Vollbildmodus an</string>
   <string name="morphe_liquid_glass_skip_buttons_summary">Wendet Flüssigglas auf die SponsorBlock-Überspringen-Schaltflächen an</string>
   <string name="morphe_liquid_glass_swipe_overlay_summary">Wendet Flüssigglas auf das Overlay der Swipe-Steuerung an</string>
   <string name="morphe_liquid_glass_heatmap_summary">Wendet Flüssigglas auf die während des Suchens angezeigte Heatmap an</string>
   <string name="morphe_liquid_glass_snackbar_summary">Wendet Flüssigglas auf die Glas-Snackbar an</string>
+  <string name="morphe_liquid_glass_top_bar_summary">Wendet Liquid Glass auf die Glas-Kopfleiste des Startseiten-Feeds an. Sie endet mit einer gebogenen Kante, statt auszublenden</string>
   <string name="morphe_liquid_glass_studio_detached_search_summary">Zeigt eine Suchschaltfläche in einem eigenen Glaskreis an</string>
   <string name="morphe_liquid_glass_studio_detached_search_title">Abgetrennte Suchschaltfläche</string>
   <string name="morphe_liquid_glass_studio_enabled_summary">Schaltet den Liquid-Glass-Effekt überall ein oder aus</string>
@@ -2074,8 +2105,12 @@ Um das Menü anzuzeigen, ändere \"Video-Streams vortäuschen\" in einen beliebi
   <string name="morphe_fullscreen_video_alignment_entry_top">Oben</string>
   <string name="morphe_fullscreen_video_alignment_entry_center">Zentriert</string>
   <string name="morphe_fullscreen_video_alignment_entry_bottom">Unten</string>
+  <string name="morphe_fullscreen_video_alignment_entry_automatic">Automatisch (Kamera vermeiden)</string>
+  <string name="morphe_fullscreen_video_alignment_offset_title">Optionaler 16:9-Offset</string>
+  <string name="morphe_fullscreen_video_alignment_offset_summary">Auf 0 lassen, außer die Kamera verdeckt das Video immer noch. Verschiebt 16:9-Videos im Querformat um diese Anzahl an Pixeln sowie Videos mit anderen Seitenverhältnissen entsprechend. Verwenden Sie eine negative Zahl, um sie in die andere Richtung zu verschieben. Hat keine Auswirkungen auf Bildschirme, auf denen Android den Kamera-Ausschnitt meldet</string>
+  <string name="morphe_fullscreen_video_alignment_offset_hint">Wenn die Kamera das Video verdeckt, ändern Sie den \"Optionalen 16:9-Offset\" unter Video $\rightarrow$ Bild</string>
   <string name="morphe_fullscreen_video_alignment_button_title">Videoausrichtung-Schaltfläche anzeigen</string>
-  <string name="morphe_fullscreen_video_alignment_button_summary">Tippen, um im Vollbildmodus zwischen Oben, Mitte und Unten zu wechseln</string>
+  <string name="morphe_fullscreen_video_alignment_button_summary">Tippen, um im Vollbildmodus zwischen Oben, Mitte, Unten und Automatisch zu wechseln</string>
   <string name="morphe_fullscreen_video_scale_title">Vollbild-Videoskalierung</string>
   <string name="morphe_fullscreen_video_scale_ai_hint">Zoomen oder Zuschneiden, um die schwarzen Balken zu entfernen und den gesamten Bildschirm auszufüllen</string>
   <string name="morphe_fullscreen_video_scale_entry_default">Standard</string>
@@ -2244,6 +2279,12 @@ Um das Menü anzuzeigen, ändere \"Video-Streams vortäuschen\" in einen beliebi
   <string name="morphe_hide_status_bar_mode_entry_always">Immer</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">Player unter Display-Ausschnitt halten</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">Verschiebt den Portrait-Videoplayer unter den Display-Ausschnitt, wenn die Statusleiste ausgeblendet ist, wodurch oben eine leere Leiste bleibt. Deaktivieren Sie dies, damit das Video den Bildschirm hinter dem Ausschnitt ausfüllt</string>
+  <!-- layout.topbar.glassTopBarPatch -->
+  <string name="morphe_top_bar_glass_title">Glas-Top-Bar</string>
+  <string name="morphe_top_bar_glass_summary">Auf Home scrollen die Videos hinter der Top-Bar und der Statusleiste und werden durch diese wie durch Glas weichgezeichnet. Erfordert Android 12 oder neuer</string>
+  <string name="morphe_top_bar_glass_opacity_summary">Passe die Transparenz der Glas-Top-Bar an (0 ist transparent, 100 ist opak)</string>
+  <string name="morphe_top_bar_glass_fade_title">Glas-Top-Bar ausblenden</string>
+  <string name="morphe_top_bar_glass_fade_summary">Das Glas befindet sich etwas unterhalb der oberen Leiste und blendet dort aus, anstatt mit einer Kante zu enden</string>
   <!-- layout.theme.themePatch -->
   <string name="morphe_gradient_loading_screen_title">Ladebildschirm mit Farbverlauf aktivieren</string>
   <string name="morphe_gradient_loading_screen_summary">Zeigt einen Farbverlauf im Hintergrund des Ladebildschirms anstelle einer einheitlichen Farbe an</string>
