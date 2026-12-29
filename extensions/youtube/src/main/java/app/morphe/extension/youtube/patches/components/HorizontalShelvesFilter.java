@@ -97,7 +97,11 @@ public final class HorizontalShelvesFilter extends Filter {
         descriptionBuffers.addAll(
                 new ByteArrayFilterGroup(
                         Settings.HIDE_ATTRIBUTES_SECTION,
-                        "cell_video_attribute"
+                        new String[]{"cell_video_attribute"},
+                        // A shelf with a single item, such as the only song of a video, does not have
+                        // the template name of the item. It has the item as a field of the shelf,
+                        // so the key of the field (482513220) is used.
+                        new byte[]{(byte) 0xA2, (byte) 0x94, (byte) 0xD2, (byte) 0xB0, 0x0E}
                 ),
                 new ByteArrayFilterGroup(
                         Settings.HIDE_QUIZZES_SECTION,
