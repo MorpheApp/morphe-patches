@@ -114,11 +114,12 @@ final class FullscreenCutouts implements DisplayManager.DisplayListener {
         if (lastInsets != insets) {
             lastInsets = insets;
             lastReportedCutouts = new ArrayList<>();
-            DisplayCutout cutout = insets == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.P
-                    ? null : insets.getDisplayCutout();
-            if (cutout != null) {
-                for (Rect rect : cutout.getBoundingRects()) {
-                    lastReportedCutouts.add(new Bounds(rect.left, rect.top, rect.right, rect.bottom));
+            if (insets != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                DisplayCutout cutout = insets.getDisplayCutout();
+                if (cutout != null) {
+                    for (Rect rect : cutout.getBoundingRects()) {
+                        lastReportedCutouts.add(new Bounds(rect.left, rect.top, rect.right, rect.bottom));
+                    }
                 }
             }
         }

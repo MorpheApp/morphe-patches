@@ -32,6 +32,7 @@ import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.RippleDrawable;
+import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
@@ -3274,7 +3275,7 @@ public final class PageAmbientColors {
         // fills, as the bar that is filled when the page is scrolled, and not twice. Also
         // outside the page, where a background without a fill would show a cut glow.
         if (original == null) return;
-        if (original instanceof GlassTopBarDrawable glass) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && original instanceof GlassTopBarDrawable glass) {
             // Over the glass the glow would cover the blurred feed.
             // The glass also draws views of the feed, which can change the shared location.
             final int windowX = overlayLocation[0];
