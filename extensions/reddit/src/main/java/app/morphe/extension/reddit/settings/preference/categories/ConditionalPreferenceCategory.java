@@ -111,11 +111,23 @@ public abstract class ConditionalPreferenceCategory extends PreferenceCategory {
     /**
      * Adds the settings of a section on its own sub-page with the modern style,
      * otherwise to the flat list of the legacy settings.
+     * The row of the sub-page is above all sections, so the call order only matters for the flat list
+     * and between sub-pages.
      */
     protected void addSubPage(Context context, String pageKey, String titleKey, String summaryKey,
                               Consumer<PreferenceGroup> populate) {
+        // This category is above all sections of the page.
+        addSubPage(context, this, pageKey, titleKey, summaryKey, populate);
+    }
+
+    /**
+     * Adds the settings of a section on a sub-page of {@code parent} with the modern style,
+     * otherwise to the flat list of the legacy settings.
+     */
+    protected void addSubPage(Context context, PreferenceGroup parent, String pageKey,
+                              String titleKey, String summaryKey, Consumer<PreferenceGroup> populate) {
         if (page == null) {
-            populate.accept(this);
+            populate.accept(parent);
             return;
         }
 
@@ -126,11 +138,11 @@ public abstract class ConditionalPreferenceCategory extends PreferenceCategory {
                 str(titleKey),
                 str(summaryKey)
         );
-        // Add to this category so the sub-page row appears above all sections.
-        addPreference(subPage);
+        // Add to the parent first so PreferenceManager is attached while child preferences are added.
+        parent.addPreference(subPage);
         populate.accept(subPage);
         if (subPage.getPreferenceCount() == 0) {
-            removePreference(subPage);
+            parent.removePreference(subPage);
         }
     }
 

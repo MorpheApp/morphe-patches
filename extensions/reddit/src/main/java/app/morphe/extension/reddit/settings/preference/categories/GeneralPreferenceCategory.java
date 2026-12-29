@@ -7,8 +7,6 @@
 
 package app.morphe.extension.reddit.settings.preference.categories;
 
-import static app.morphe.extension.shared.StringRef.str;
-
 import android.content.Context;
 import android.os.Build;
 import android.preference.PreferenceGroup;
@@ -40,7 +38,6 @@ import app.morphe.extension.reddit.settings.preference.CustomFontTogglePreferenc
 import app.morphe.extension.reddit.settings.preference.ForceSystemFontPreference;
 import app.morphe.extension.reddit.settings.preference.NumberSettingPreference;
 import app.morphe.extension.reddit.settings.preference.PostCardStylePreviewPreference;
-import app.morphe.extension.reddit.settings.preference.RedditSettingsStyle;
 import app.morphe.extension.reddit.settings.preference.SeekBarSettingPreference;
 import app.morphe.extension.reddit.settings.preference.ThemeAccentPreference;
 import app.morphe.extension.reddit.settings.preference.ThemeCardsPreference;
@@ -133,19 +130,9 @@ public class GeneralPreferenceCategory extends ConditionalPreferenceCategory {
             group.addPreference(cards);
             group.addPreference(preview);
 
-            PreferenceGroup advancedTarget = group;
-            if (page != null) {
-                PreferenceScreen advancedPage = RedditSettingsStyle.createSubPage(
-                        getPreferenceManager(),
-                        context,
-                        "morphe_theme_advanced_colors_screen",
-                        str("morphe_theme_advanced_colors_title"),
-                        str("morphe_theme_advanced_colors_summary")
-                );
-                group.addPreference(advancedPage);
-                advancedTarget = advancedPage;
-            }
-            addAdvancedThemeColorPreferences(context, advancedTarget);
+            addSubPage(context, group, "morphe_theme_advanced_colors_screen",
+                    "morphe_theme_advanced_colors_title", "morphe_theme_advanced_colors_summary",
+                    advancedPage -> addAdvancedThemeColorPreferences(context, advancedPage));
 
             // The accent color of the logo is a Material You color.
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {

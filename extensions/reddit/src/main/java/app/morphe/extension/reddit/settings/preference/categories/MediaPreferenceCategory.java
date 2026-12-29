@@ -63,11 +63,11 @@ public class MediaPreferenceCategory extends ConditionalPreferenceCategory {
 
     @Override
     public void addPreferences(Context context) {
+        addSection(context, "morphe_layout_media_viewer_title",
+                group -> addMediaViewerPreferences(context, group));
         addSubPage(context, "morphe_media_video_screen",
                 "morphe_media_section_video_title", "morphe_media_video_screen_summary",
                 group -> addVideoPreferences(context, group));
-        addSection(context, "morphe_layout_media_viewer_title",
-                group -> addMediaViewerPreferences(context, group));
         addSection(context, "morphe_media_section_downloads_title",
                 group -> addDownloadsPreferences(context, group));
     }
