@@ -8,10 +8,8 @@
 package app.morphe.extension.youtube.patches;
 
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.PixelFormat;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
@@ -392,7 +390,6 @@ public final class FeedEngagementCountsPatch {
         @Nullable
         private Runnable failedFetchRetry;
         private int failedFetchRetries;
-        private int alpha = 255;
         /**
          * False after the card was detached, such as when the feed reuses it for another video.
          * Nothing is drawn until the card is checked again, so the counts of the previous video
@@ -1283,22 +1280,6 @@ public final class FeedEngagementCountsPatch {
 
                 canvas.drawText(ratioText, x, baseline, rowPaint);
             }
-        }
-
-        @Override
-        public void setAlpha(int alpha) {
-            this.alpha = alpha;
-            invalidateSelf();
-        }
-
-        @Override
-        public void setColorFilter(@Nullable ColorFilter colorFilter) {
-        }
-
-        @Deprecated
-        @Override
-        public int getOpacity() {
-            return PixelFormat.TRANSLUCENT;
         }
     }
 }

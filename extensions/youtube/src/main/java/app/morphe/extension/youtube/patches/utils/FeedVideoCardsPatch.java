@@ -10,7 +10,9 @@ package app.morphe.extension.youtube.patches.utils;
 import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
+import android.graphics.PixelFormat;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
@@ -57,6 +59,7 @@ import app.morphe.extension.youtube.patches.FeedViewCountPatch;
 import app.morphe.extension.youtube.patches.GlassThumbnailBadgesPatch;
 import app.morphe.extension.youtube.patches.PostImageDownloadPatch;
 import app.morphe.extension.youtube.patches.PostTranslatePatch;
+import app.morphe.extension.youtube.patches.ShortsDurationPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.dearrow.DeArrowTitleIcon;
 import app.morphe.extension.youtube.settings.Settings;
@@ -83,6 +86,7 @@ public final class FeedVideoCardsPatch {
     private static final boolean ENABLED = FeedEngagementCountsPatch.ENABLED
             || FeedViewCountPatch.ENABLED
             || FeedThumbnailScrubPatch.ENABLED
+            || ShortsDurationPatch.ENABLED
             || Settings.FEED_WATCH_LATER_BUTTON.get()
             // FeedVideoActionsPatch is given every card, so its long press also works
             // when its own features are the only ones on.
@@ -102,6 +106,7 @@ public final class FeedVideoCardsPatch {
             && (FeedEngagementCountsPatch.ENABLED
             || FeedViewCountPatch.ENABLED
             || FeedThumbnailScrubPatch.ENABLED
+            || ShortsDurationPatch.ENABLED
             || Settings.FEED_WATCH_LATER_BUTTON.get()
             || Settings.FEED_LONG_PRESS_MENU.get()
             || FeedVideoActionsPatch.QUEUE_BUTTON_ENABLED
@@ -853,6 +858,10 @@ public final class FeedVideoCardsPatch {
                     synchronized (shortsVideoIds) {
                         shortsVideoIds.put(videoId, Boolean.TRUE);
                     }
+                    if (ShortsDurationPatch.ENABLED) {
+                        ShortsDurationPatch.onShortsElementLoaded(videoId,
+                                ElementVideoParser.findShortsDuration(videoNodes));
+                    }
                 }
                 if (!live) {
                     FeedViewCountPatch.onVideoElementLoaded(videoId, videoNodes, isShort);
@@ -1038,7 +1047,10 @@ public final class FeedVideoCardsPatch {
         return parent instanceof ViewGroup host && ElementHostsPatch.isElementHost(host) ? findRootHost(host) : null;
     }
 
-    private static boolean hasDuration(View view) {
+    /**
+     * @return If the view, or a view inside it, shows a duration, not including the badges drawn by the patches.
+     */
+    public static boolean hasDuration(View view) {
         if (view instanceof TextView textView) {
             CharSequence text = textView.getText();
             if (text != null && isDurationText(text.toString().trim())) {
@@ -1832,10 +1844,10 @@ public final class FeedVideoCardsPatch {
 
     /**
      * The badges of a Short are drawn above its title on the thumbnail, in the row of the duration on the thumbnails
-     * of videos: the view count at the start, and the like count at the end, above the row. The title is the highest
-     * text in the bottom half of the thumbnail. While the title is not drawn yet, such as while only the top of a Short
-     * that enters the list is shown, the row is placed as high as the title can be, and only the like count, which is
-     * at the top of the Short, is drawn until the title is drawn.
+     * of videos: the view count at the start, the duration at the end, and the like count above the row.
+     * The title is the highest text in the bottom half of the thumbnail. While the title is not drawn yet, such as
+     * while only the top of a Short that enters the list is shown, the row is placed as high as the title can be,
+     * and only the like count, which is at the top of the Short, is drawn until the title is drawn.
      *
      * @param thumbnailFound If the thumbnail is drawn, or the card is used until it is.
      * @param column         See {@link FeedViewCountPatch.ThumbnailFrame#column()}.
@@ -1859,8 +1871,12 @@ public final class FeedVideoCardsPatch {
         final int rowBottom = titleTop - Math.round(SHORTS_TITLE_GAP_DP * density);
         final int rowTop = rowBottom - Math.round(SHORTS_ROW_HEIGHT_DP * density);
         final int margin = Math.round(SHORTS_ROW_MARGIN_DP * density);
-        final int edge = FeedViewCountPatch.isRtl(card) ? thumbnail.left + margin : thumbnail.right - margin;
-        return new FeedViewCountPatch.ThumbnailFrame(new Rect(edge, rowTop, edge, rowBottom), thumbnail,
+        final int durationWidth = ShortsDurationPatch.getBadgeWidth(card, rowBottom - rowTop);
+        final int durationLeft = FeedViewCountPatch.isRtl(card)
+                ? thumbnail.left + margin
+                : thumbnail.right - margin - durationWidth;
+        return new FeedViewCountPatch.ThumbnailFrame(
+                new Rect(durationLeft, rowTop, durationLeft + durationWidth, rowBottom), thumbnail,
                 !titleShown || !thumbnailFound, column);
     }
 
@@ -2171,6 +2187,7 @@ public final class FeedVideoCardsPatch {
                             new FeedViewCountPatch.ThumbnailFrame(null, null, false, column);
                     FeedEngagementCountsPatch.onCardLaidOut(root, null, removed);
                     FeedViewCountPatch.onCardLaidOut(root, null, removed);
+                    ShortsDurationPatch.onCardLaidOut(root, null, removed);
                 }
                 boolean contentPending = NOT_READY.equals(videoId);
                 for (FeedViewCountPatch.ThumbnailFrame frame : shortsFrames) {
@@ -2189,6 +2206,7 @@ public final class FeedVideoCardsPatch {
                     if (enteringVideoId != null && cards.isEmpty()) {
                         FeedEngagementCountsPatch.onCardLaidOut(root, enteringVideoId, null);
                         FeedViewCountPatch.onCardLaidOut(root, enteringVideoId, null);
+                        ShortsDurationPatch.onCardLaidOut(root, null, null);
                     }
                     // The like count of the Shorts whose title is not drawn yet.
                     for (int i = 0; i < shortsFrames.size(); i++) {
@@ -2198,6 +2216,7 @@ public final class FeedVideoCardsPatch {
                                 cardVideoIds.put(cards.get(i), cardIds.get(i));
                             }
                             FeedEngagementCountsPatch.onCardLaidOut(cards.get(i), cardIds.get(i), frame);
+                            ShortsDurationPatch.onCardLaidOut(cards.get(i), cardIds.get(i), frame);
                         }
                     }
                     FeedVideoActionsPatch.onCardLaidOut(root, null, false);
@@ -2230,6 +2249,7 @@ public final class FeedVideoCardsPatch {
                             FeedEngagementCountsPatch.onCardLaidOut(previous, null, null);
                             if (shortsCards.remove(previous)) {
                                 FeedViewCountPatch.onCardLaidOut(previous, null, null);
+                                ShortsDurationPatch.onCardLaidOut(previous, null, null);
                             }
                             FeedViewCountPatch.onRowThumbnailLaidOut(previous, null, null);
                         }
@@ -2250,16 +2270,19 @@ public final class FeedVideoCardsPatch {
                     FeedViewCountPatch.ThumbnailFrame shortsFrame = i < shortsFrames.size() ? shortsFrames.get(i) : null;
                     if (shortsFrame != null && shortsFrame.estimated()) {
                         FeedEngagementCountsPatch.onCardLaidOut(card, cardId, shortsFrame);
+                        ShortsDurationPatch.onCardLaidOut(card, cardId, shortsFrame);
                         continue;
                     }
                     if (shortsFrame != null) {
                         shortsCards.add(card);
                         FeedEngagementCountsPatch.onCardLaidOut(card, cardId, shortsFrame);
                         FeedViewCountPatch.onCardLaidOut(card, cardId, shortsFrame);
+                        ShortsDurationPatch.onCardLaidOut(card, cardId, shortsFrame);
                         continue;
                     }
                     if (shortsCards.remove(card)) {
                         FeedViewCountPatch.onCardLaidOut(card, null, null);
+                        ShortsDurationPatch.onCardLaidOut(card, null, null);
                     }
                     FeedEngagementCountsPatch.onCardLaidOut(card, PLAYLIST.equals(cardId) ? null : cardId, sideFrame);
                     if (card == sideThumbnail || sideFrame != null) {
@@ -2275,6 +2298,7 @@ public final class FeedVideoCardsPatch {
                             : fullWidthCardVideoId;
                     FeedEngagementCountsPatch.onCardLaidOut(root, rootVideoId, null);
                     FeedViewCountPatch.onCardLaidOut(root, rootVideoId, null);
+                    ShortsDurationPatch.onCardLaidOut(root, null, null);
                 }
                 FeedVideoActionsPatch.onCardLaidOut(root, fullWidthCardVideoId, true);
                 PostImageDownloadPatch.onRootLaidOut(root);
@@ -2455,6 +2479,8 @@ public final class FeedVideoCardsPatch {
      * A badge drawn on the thumbnail of a card, which fades in when shown.
      */
     public abstract static class FadeInBadge extends Drawable {
+        /** How opaque the badge is drawn, such as while it fades in. */
+        protected int alpha = 255;
         @Nullable
         private ValueAnimator fadeIn;
 
@@ -2477,6 +2503,22 @@ public final class FeedVideoCardsPatch {
                 fadeIn = null;
                 animator.end();
             }
+        }
+
+        @Override
+        public void setAlpha(int alpha) {
+            this.alpha = alpha;
+            invalidateSelf();
+        }
+
+        @Override
+        public void setColorFilter(@Nullable ColorFilter colorFilter) {
+        }
+
+        @Deprecated
+        @Override
+        public int getOpacity() {
+            return PixelFormat.TRANSLUCENT;
         }
     }
 }

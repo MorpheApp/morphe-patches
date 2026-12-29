@@ -19,6 +19,7 @@ import org.junit.Test;
 import java.util.List;
 import java.util.Map;
 
+import app.morphe.extension.shared.innertube.utils.ProtoWriter;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ClientResource;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.CollectionThumbnailViewModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ComponentType;
@@ -174,6 +175,23 @@ public class ElementVideoParserTest {
             assertTrue(prefix, ElementVideoParser.hasShortsItem(textNodes, VIDEO_ID));
             assertFalse(prefix, ElementVideoParser.hasShortsItem(textNodes, OTHER_VIDEO_ID));
         }
+    }
+
+    private static String shortsDuration(ProtoWriter element) {
+        return ElementVideoParser.findShortsDuration(ProtoNode.textNodes(ProtoNode.parse(element.toByteArray())));
+    }
+
+    @Test
+    public void findsDurationOfShort() {
+        assertEquals("0:45", shortsDuration(new ProtoWriter().writeString(1, "Title 12:30").writeString(2, "0:45")));
+        assertEquals("3:00", shortsDuration(new ProtoWriter().writeString(1, "3:00").writeString(2, "3:00")));
+        assertNull(shortsDuration(new ProtoWriter().writeString(1, "Title").writeString(2, "1.2M views")));
+        // Longer than a Short, and more than one time.
+        assertNull(shortsDuration(new ProtoWriter().writeString(1, "12:30")));
+        assertNull(shortsDuration(new ProtoWriter().writeString(1, "0:45").writeString(2, "0:46")));
+        // The title of the Short.
+        assertNull(shortsDuration(new ProtoWriter().writeMessage(22, new ProtoWriter()
+                .writeMessage(1, new ProtoWriter().writeString(1, "3:16")))));
     }
 
     @Test

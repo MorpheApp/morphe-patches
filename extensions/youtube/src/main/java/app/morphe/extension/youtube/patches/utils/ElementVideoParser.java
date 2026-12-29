@@ -59,6 +59,12 @@ final class ElementVideoParser {
             Pattern.compile("(?:^|[^\\p{L}\\p{N}])\\d{1,2}(?:[:.]\\d{2}){1,2}$");
     private static final int MAX_DURATION_TEXT_LENGTH = 12;
 
+    /** Duration of a Short, which is at most 3 minutes long. */
+    private static final Pattern SHORTS_DURATION_PATTERN = Pattern.compile("[0-3]:[0-5][0-9]");
+    private static final int SHORTS_DURATION_LENGTH = 4;
+    /** Path of the title of a Short, from the data of the Short. */
+    private static final int[] SHORTS_TITLE_PATH = {22, 1, 1};
+
     /** Field of the badges in the overlays of a thumbnail. */
     private static final int THUMBNAIL_BADGE_FIELD = 1128;
     private static final int LIVE_BADGE_STYLE = 2;
@@ -250,6 +256,28 @@ final class ElementVideoParser {
             }
         }
         return false;
+    }
+
+    /**
+     * @param textNodes The texts of a Short.
+     * @return The duration of the Short, or null if its element does not include it.
+     */
+    @Nullable
+    static String findShortsDuration(List<ProtoNode> textNodes) {
+        String duration = null;
+        for (ProtoNode node : textNodes) {
+            String text = node.getText().trim();
+            // Every text of the Short is checked, so the pattern is used only for the texts that can match.
+            if (text.length() != SHORTS_DURATION_LENGTH || !SHORTS_DURATION_PATTERN.matcher(text).matches()) {
+                continue;
+            }
+            // The title can look like a duration, or the texts have more than one time.
+            if (node.pathEndsWith(SHORTS_TITLE_PATH) || (duration != null && !duration.equals(text))) {
+                return null;
+            }
+            duration = text;
+        }
+        return duration;
     }
 
     /**
