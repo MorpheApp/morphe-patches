@@ -140,14 +140,14 @@ final class SponsorBlockMusicSubmitDialog {
         offsetRow.setOrientation(LinearLayout.HORIZONTAL);
         offsetRow.setGravity(Gravity.CENTER_VERTICAL);
         offsetRow.addView(offsetButtonA, new LinearLayout.LayoutParams(
-                Dim.dp(48), Dim.dp(48)));
+                Dim.dp(36), Dim.dp(36)));
         LinearLayout.LayoutParams sliderParams = new LinearLayout.LayoutParams(
-                0, Dim.dp(48), 1f);
+                0, Dim.dp(36), 1f);
         sliderParams.leftMargin = Dim.dp8;
         sliderParams.rightMargin = Dim.dp8;
         offsetRow.addView(offsetSlider, sliderParams);
         offsetRow.addView(offsetButtonB, new LinearLayout.LayoutParams(
-                Dim.dp(48), Dim.dp(48)));
+                Dim.dp(36), Dim.dp(36)));
 
         LinearLayout content = new LinearLayout(context);
         content.setOrientation(LinearLayout.VERTICAL);
@@ -278,7 +278,7 @@ final class SponsorBlockMusicSubmitDialog {
 
     private static LinearLayout.LayoutParams blockParams(int topMargin) {
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, Dim.dp(48));
+                LinearLayout.LayoutParams.MATCH_PARENT, Dim.dp(36));
         params.topMargin = topMargin;
         return params;
     }
@@ -329,7 +329,7 @@ final class SponsorBlockMusicSubmitDialog {
 
     private static Button createCircleButton(Context context, String text) {
         Button button = CustomDialog.createButton(context, text, null);
-        button.setMinHeight(Dim.dp(48));
+        button.setMinHeight(Dim.dp(36));
         button.setPadding(0, 0, 0, 0);
         button.setBackground(CustomDialog.createCircleBackground(
                 ThemeUtils.getCancelOrNeutralButtonBackgroundColor()));
@@ -415,7 +415,7 @@ final class SponsorBlockMusicSubmitDialog {
 
         @Override
         protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
-            setMeasuredDimension(MeasureSpec.getSize(widthMeasureSpec), Dim.dp(48));
+            setMeasuredDimension(MeasureSpec.getSize(widthMeasureSpec), Dim.dp(36));
         }
 
         @SuppressLint("ClickableViewAccessibility")

@@ -169,31 +169,6 @@ public class LyricsBackgroundStyleTest {
     }
 
     @Test
-    public void fullscreenStartsWithTheStyleOfThePanel() {
-        resetStyle();
-        Settings.LYRICS_TEXT_SIZE.save(32);
-        Settings.LYRICS_TEXT_COLOR_SLOT.save(4);
-        Settings.LYRICS_PANEL_BG_MODE.save(Settings.LYRICS_BG_DEFAULT);
-
-        LyricsBackgroundStyle.copyPanelTextToFullscreen();
-        LyricsBackgroundStyle.copyPanelBackgroundToFullscreen(Utils.getContext());
-        assertEquals(Integer.valueOf(32), Settings.LYRICS_FULLSCREEN_TEXT_SIZE.get());
-        assertEquals(Integer.valueOf(4), Settings.LYRICS_FULLSCREEN_TEXT_COLOR_SLOT.get());
-        assertEquals(Settings.LYRICS_BG_DEFAULT, Settings.LYRICS_FULLSCREEN_BG_MODE.get());
-
-        // Settings that fullscreen already has are kept.
-        Settings.LYRICS_TEXT_SIZE.save(20);
-        Settings.LYRICS_TEXT_COLOR_SLOT.save(5);
-        Settings.LYRICS_PANEL_BG_MODE.save(Settings.SHARE_BG_COVER);
-        LyricsBackgroundStyle.copyPanelTextToFullscreen();
-        LyricsBackgroundStyle.copyPanelBackgroundToFullscreen(Utils.getContext());
-        assertEquals(Integer.valueOf(32), Settings.LYRICS_FULLSCREEN_TEXT_SIZE.get());
-        assertEquals(Integer.valueOf(4), Settings.LYRICS_FULLSCREEN_TEXT_COLOR_SLOT.get());
-        assertEquals(Settings.LYRICS_BG_DEFAULT, Settings.LYRICS_FULLSCREEN_BG_MODE.get());
-        resetStyle();
-    }
-
-    @Test
     public void animatedArtworkSurfaceModeRoundTripsWithoutChangingShareCardMode() {
         Settings.LYRICS_PANEL_BG_SEPARATE.save(false);
         LyricsBackgroundStyle.saveMode(BackgroundMode.BLUR_MESH);

@@ -24,6 +24,7 @@ import java.util.Collections;
 import java.util.List;
 
 import app.morphe.extension.music.patches.lyrics.LyricsPresentation;
+import app.morphe.extension.music.patches.lyrics.derive.LyricsTuningConfig;
 import app.morphe.extension.music.patches.lyrics.model.LyricsBracketSplitter;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.LyricsTextFormatter;
@@ -33,9 +34,6 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.ui.Dim;
 
 public final class LyricsSpanBuilder {
-    public static final float TRANSLATION_RELATIVE_SIZE = 0.7f;
-    static final float MAIN_LINE_SPACING = 1.22f;
-
     /**
      * @param showSyllableRomanization The reading is drawn under each syllable by the view, and
      *                                 {@code readingSpans} carry it.
@@ -201,8 +199,9 @@ public final class LyricsSpanBuilder {
         final boolean centered = !Settings.isAlignmentSameSide() && line.isCentered();
 
         final int lineHeight = baseFm.descent - baseFm.ascent;
-        final int mainClear = Math.max(0, (int) (lineHeight * MAIN_LINE_SPACING + 0.5f) - lineHeight);
-        final int smallClear = Math.max(0, (int) (lineHeight * TRANSLATION_RELATIVE_SIZE * 0.18f + 0.5f));
+        final LyricsTuningConfig.Typography typo = LyricsTuningConfig.get().typography();
+        final int mainClear = Math.max(0, (int) (lineHeight * typo.mainLineSpacing() + 0.5f) - lineHeight);
+        final int smallClear = Math.max(0, (int) (lineHeight * typo.translationRelativeSize() * 0.18f + 0.5f));
         final int boundaryClear = Math.max(Dim.dp(6), Math.round(lineHeight * 0.16f));
         Spacing spacing = new Spacing(mainClear, smallClear, boundaryClear);
 
@@ -490,7 +489,7 @@ public final class LyricsSpanBuilder {
         if (translation.isEmpty() || translation.equalsIgnoreCase(original)) {
             return null;
         }
-        return secondary && Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.get()
+        return secondary && Settings.preserveBackgroundBrackets()
                 ? LyricsBracketSplitter.withBracketsOf(line.text(), translation)
                 : translation;
     }
@@ -502,15 +501,16 @@ public final class LyricsSpanBuilder {
                                                   boolean isRightAligned, boolean centered, boolean applyKaraoke,
                                                   int baseColorOverride) {
         final int lineRgb = (baseColorOverride != 0 ? baseColorOverride : LyricsColors.lineTextColor()) | 0xFF000000;
+        final float smallSize = LyricsTuningConfig.get().typography().translationRelativeSize();
         ForegroundColorSpan unsungSpan = null;
         if (romaStart >= 0 && romaEnd > romaStart) {
-            text.setSpan(new RelativeSizeSpan(TRANSLATION_RELATIVE_SIZE), romaStart, romaEnd,
+            text.setSpan(new RelativeSizeSpan(smallSize), romaStart, romaEnd,
                     Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             text.setSpan(new ForegroundColorSpan(lineRgb),
                     romaStart, romaEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
         if (transStart >= 0 && transEnd > transStart) {
-            text.setSpan(new RelativeSizeSpan(TRANSLATION_RELATIVE_SIZE), transStart, transEnd,
+            text.setSpan(new RelativeSizeSpan(smallSize), transStart, transEnd,
                     Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             text.setSpan(new ForegroundColorSpan(lineRgb),
                     transStart, transEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);

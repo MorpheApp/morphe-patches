@@ -74,6 +74,8 @@ public final class LyricsRequests {
     private static final int READ_TIMEOUT_MILLISECONDS = 5 * 1000;
     private static final int LONG_CONNECT_TIMEOUT_MILLISECONDS = 10 * 1000;
     private static final int LONG_READ_TIMEOUT_MILLISECONDS = 15 * 1000;
+    /** A lookup is over a few seconds later, so a request is not sent again after a longer wait. */
+    private static final long MAX_RETRY_WAIT_MS = 3 * 1000;
     private static volatile boolean customMatchMode;
     private static volatile String decorationRegexSource;
     private static volatile Pattern decorationPattern;
@@ -460,6 +462,63 @@ public final class LyricsRequests {
             }
         }
         return lines;
+    }
+
+    interface ConnectionOpener {
+        HttpURLConnection open() throws IOException;
+    }
+
+    /**
+     * Sends a request, and sends it once more if the server is busy or the connection breaks.
+     *
+     * @return The connection of the last request. The server can still be busy.
+     */
+    static HttpURLConnection openWithRetry(String provider, ConnectionOpener opener)
+            throws IOException, InterruptedException {
+        long waitMs = MAX_RETRY_WAIT_MS;
+        HttpURLConnection connection = opener.open();
+        try {
+            final int code = connection.getResponseCode();
+            if (code != Requester.HTTP_STATUS_CODE_TOO_MANY_REQUESTS && code < 500) {
+                return connection;
+            }
+            waitMs = retryAfterMs(connection);
+            if (waitMs > MAX_RETRY_WAIT_MS) {
+                return connection;
+            }
+            logFailure(provider, connection);
+        } catch (InterruptedIOException ex) {
+            // Canceled, or a timeout that left no time to ask again.
+            connection.disconnect();
+            throw ex;
+        } catch (IOException ex) {
+            Logger.printDebug(() -> provider + " request failed", ex);
+            connection.disconnect();
+        }
+
+        Thread.sleep(waitMs);
+        return opener.open();
+    }
+
+    /**
+     * @return How long a busy server asks to wait, or the default if it does not say.
+     */
+    static long retryAfterMs(HttpURLConnection connection) {
+        String header = connection.getHeaderField("Retry-After");
+        if (header != null) {
+            try {
+                double seconds = Double.parseDouble(header.trim());
+                if (Double.isFinite(seconds)) {
+                    if (seconds <= 0) return 0L;
+                    return seconds > Long.MAX_VALUE / 1000.0
+                            ? Long.MAX_VALUE : (long) (seconds * 1000);
+                }
+            } catch (NumberFormatException ignored) {
+                // The header can also be a date.
+            }
+        }
+        final long date = connection.getHeaderFieldDate("Retry-After", 0);
+        return date == 0 ? MAX_RETRY_WAIT_MS : Math.max(0, date - System.currentTimeMillis());
     }
 
     static void throttle(AtomicLong lastRequestTime, long minIntervalMs) {

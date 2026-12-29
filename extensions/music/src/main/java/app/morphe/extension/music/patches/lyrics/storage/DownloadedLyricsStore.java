@@ -29,7 +29,6 @@ import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.LyricsMerge;
 import app.morphe.extension.music.patches.lyrics.model.Word;
 import app.morphe.extension.music.patches.lyrics.parsers.LRCParser;
-import app.morphe.extension.music.patches.lyrics.parsers.TTMLParser;
 import app.morphe.extension.music.patches.lyrics.storage.LyricsCache.BucketStats;
 import app.morphe.extension.music.patches.lyrics.storage.LyricsCache.Header;
 import app.morphe.extension.shared.Logger;
@@ -56,7 +55,6 @@ public final class DownloadedLyricsStore {
     private static final String MISSING_SUFFIX = ".missing";
     /** How long the lyrics of a download are not looked up again after none were found. */
     static final long MISSING_RETRY_MS = 7L * 24 * 60 * 60 * 1000;
-    private static final String TTML_FORMAT_TYPE = "ttml";
     private static final Object DERIVED_LOCK = new Object();
 
     /** Where a saved translation came from. Its lines are in the translation file of its language. */
@@ -133,13 +131,10 @@ public final class DownloadedLyricsStore {
             String content = String.join("\n",
                     lines.subList(header.contentStart(), lines.size()));
             String rawFormat = LyricsCache.readRaw(file);
-            if (TTML_FORMAT_TYPE.equals(header.formatType())
-                    && rawFormat != null && !rawFormat.isEmpty()) {
-                Lyrics reread = TTMLParser.ttmlToLyrics(rawFormat, header.provider(),
-                        header.sourceUrl());
-                if (reread != null && !reread.isEmpty()) {
-                    return attachSidecars(file, reread, header.credits(), header.about());
-                }
+            Lyrics reread = LyricsCache.parseRawFormat(rawFormat, header.formatType(),
+                    header.provider(), header.sourceUrl());
+            if (reread != null) {
+                return attachSidecars(file, reread, header.credits(), header.about());
             }
 
             List<LyricsLine> parsed = header.synced()

@@ -50,6 +50,24 @@ public class LyricsPresentationTest {
     }
 
     @Test
+    public void stripTrailingPunctuationKeepsPreservedBackgroundBrackets() {
+        assertEquals("(oh yeah)", clean("(oh yeah)."));
+        assertEquals("（oh yeah）", clean("（oh yeah）。"));
+        assertEquals("(oh yeah)", clean("(oh yeah)"));
+    }
+
+    @Test
+    public void capitalizeAndHanConversionReachInsideBrackets() {
+        assertEquals("(Oh yeah)", LyricsTextFormatter.format("(oh yeah)", true, false).text());
+        assertEquals("（Oh yeah）", LyricsTextFormatter.format("（oh yeah）", true, false).text());
+        // Transliterator is a no-op under the mockable jar, so only bracket preservation is checked.
+        assertEquals("(东京)", LyricsTextFormatter.format("(东京)", false, false,
+                LyricsTextFormatter.HAN_TRADITIONAL).text());
+        assertEquals("（东京）", LyricsTextFormatter.format("（东京）", false, false,
+                LyricsTextFormatter.HAN_TRADITIONAL).text());
+    }
+
+    @Test
     public void expressivePunctuationIsNeverDiscarded() {
         for (String line : List.of("hello!", "really?!", "wait...", "wait…", "wait..",
                 "حقاً؟", "שלום!", "本当？", "αλήθεια;", "wow‼", "wait—")) {

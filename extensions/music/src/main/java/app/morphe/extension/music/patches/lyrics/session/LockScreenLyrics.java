@@ -106,7 +106,7 @@ public final class LockScreenLyrics {
         }
 
         @Override
-        public void onTemporaryOffsetChanged(int offsetMs) {
+        public void onOffsetChanged() {
             ticker.schedule();
         }
     };
@@ -382,8 +382,7 @@ public final class LockScreenLyrics {
         String lineLrc = null;
         String translationLyric = null;
         if (hasSynced) {
-            final long effectiveOffsetMs = Settings.LYRICS_OFFSET_MS.get()
-                    + (long) manager.getTemporaryOffsetMs();
+            final long effectiveOffsetMs = manager.getSyncedOffsetMs();
             List<SkipSegments.Seg> segs = manager.exportSegs();
             LongUnaryOperator timeMapper = lyricTimeMs -> {
                 final long shifted = Math.max(0L, lyricTimeMs + effectiveOffsetMs);

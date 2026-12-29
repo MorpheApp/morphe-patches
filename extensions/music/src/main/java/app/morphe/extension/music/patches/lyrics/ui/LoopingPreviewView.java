@@ -23,11 +23,14 @@ public abstract class LoopingPreviewView<T> extends View implements Choreographe
 
     private T style;
     private long loopStartUptimeMs;
+    private long pausedElapsedMs;
+    private boolean loopPaused;
     private boolean frameLoopActive;
 
     LoopingPreviewView(Context context, T initialStyle) {
         super(context);
         style = initialStyle;
+        loopStartUptimeMs = SystemClock.uptimeMillis();
     }
 
     final T getStyle() {
@@ -48,11 +51,13 @@ public abstract class LoopingPreviewView<T> extends View implements Choreographe
     /** Plays the animation from its start. */
     protected void restartLoop() {
         loopStartUptimeMs = SystemClock.uptimeMillis();
+        pausedElapsedMs = 0;
+        loopPaused = false;
         invalidate();
     }
 
     final long getLoopElapsedMs() {
-        return SystemClock.uptimeMillis() - loopStartUptimeMs;
+        return loopPaused ? pausedElapsedMs : SystemClock.uptimeMillis() - loopStartUptimeMs;
     }
 
     @Override
@@ -84,12 +89,21 @@ public abstract class LoopingPreviewView<T> extends View implements Choreographe
         if (!isAttachedToWindow() || getWindowVisibility() != VISIBLE || !isShown()) {
             stopFrameLoop();
         } else if (!frameLoopActive) {
+            if (loopPaused) {
+                // Continue where it stopped.
+                loopStartUptimeMs = SystemClock.uptimeMillis() - pausedElapsedMs;
+                loopPaused = false;
+            }
             frameLoopActive = true;
             Choreographer.getInstance().postFrameCallback(this);
         }
     }
 
     private void stopFrameLoop() {
+        if (!loopPaused) {
+            pausedElapsedMs = SystemClock.uptimeMillis() - loopStartUptimeMs;
+            loopPaused = true;
+        }
         frameLoopActive = false;
         Choreographer.getInstance().removeFrameCallback(this);
     }

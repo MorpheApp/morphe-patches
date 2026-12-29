@@ -168,13 +168,21 @@ public final class LyricsBackgroundStyle {
     /** Call when a photo or font the settings previews draw with was loaded, which no setting tells. */
     static void notifyPreviews() {
         for (Runnable listener : previewListeners) {
-            listener.run();
+            try {
+                listener.run();
+            } catch (Exception ex) {
+                Logger.printException(() -> "notifyPreviews failure", ex);
+            }
         }
     }
 
     public static void notifyStyleChanged() {
         if (styleChangedListener != null) {
-            styleChangedListener.run();
+            try {
+                styleChangedListener.run();
+            } catch (Exception ex) {
+                Logger.printException(() -> "notifyStyleChanged failure", ex);
+            }
         }
     }
 
@@ -294,7 +302,7 @@ public final class LyricsBackgroundStyle {
                 ? Settings.LYRICS_FULLSCREEN_BG_COLOR : Settings.LYRICS_PANEL_BG_COLOR;
     }
 
-    static boolean hasSavedFullscreenBackground(@Nullable Context context) {
+    public static boolean hasSavedFullscreenBackground(@Nullable Context context) {
         return !Settings.LYRICS_FULLSCREEN_BG_MODE.isSetToDefault()
                 || !Settings.LYRICS_FULLSCREEN_DYNAMIC_BACKGROUND_ANIMATED.isSetToDefault()
                 || !Settings.LYRICS_FULLSCREEN_BG_COLOR_SLOT.isSetToDefault()
@@ -302,42 +310,9 @@ public final class LyricsBackgroundStyle {
                 || hasSavedSurfacePhoto(context, true);
     }
 
-    static boolean hasSavedFullscreenTextColor() {
+    public static boolean hasSavedFullscreenTextColor() {
         return !Settings.LYRICS_FULLSCREEN_TEXT_COLOR_SLOT.isSetToDefault()
                 || !Settings.LYRICS_FULLSCREEN_CUSTOM_TEXT_COLOR.isSetToDefault();
-    }
-
-    /**
-     * Fullscreen lyrics start with the text of the panel when they get settings of their own,
-     * unless they had some before.
-     */
-    public static void copyPanelTextToFullscreen() {
-        if (Settings.LYRICS_FULLSCREEN_TEXT_SIZE.isSetToDefault()) {
-            Settings.LYRICS_FULLSCREEN_TEXT_SIZE.save(Settings.LYRICS_TEXT_SIZE.get());
-        }
-        if (!hasSavedFullscreenTextColor()) {
-            Settings.LYRICS_FULLSCREEN_TEXT_COLOR_SLOT.save(Settings.LYRICS_TEXT_COLOR_SLOT.get());
-            Settings.LYRICS_FULLSCREEN_CUSTOM_TEXT_COLOR.save(Settings.LYRICS_FULLSCREEN_TEXT_COLOR.get());
-        }
-    }
-
-    /**
-     * Same as {@link #copyPanelTextToFullscreen()} for the background.
-     */
-    public static void copyPanelBackgroundToFullscreen(Context context) {
-        if (hasSavedFullscreenBackground(context)) {
-            return;
-        }
-        Settings.LYRICS_FULLSCREEN_BG_MODE.save(Settings.LYRICS_PANEL_BG_MODE.get());
-        Settings.LYRICS_FULLSCREEN_DYNAMIC_BACKGROUND_ANIMATED.save(Settings.LYRICS_DYNAMIC_BACKGROUND_ANIMATED.get());
-        Settings.LYRICS_FULLSCREEN_BG_COLOR_SLOT.save(Settings.LYRICS_PANEL_BG_COLOR_SLOT.get());
-        Settings.LYRICS_FULLSCREEN_BG_COLOR.save(Settings.LYRICS_PANEL_BG_COLOR.get());
-        Context appContext = context.getApplicationContext();
-        Utils.runOnBackgroundThread(() -> {
-            if (copyPanelPhotoToFullscreen(appContext)) {
-                Utils.runOnMainThread(LyricsBackgroundStyle::notifyPhotoChanged);
-            }
-        });
     }
 
     public static BackgroundMode savedSurfaceMode(boolean fullscreen) {
@@ -423,19 +398,29 @@ public final class LyricsBackgroundStyle {
     }
 
     public static PreviewBackground resolvePreviewBackground(Context appContext, boolean fullscreen) {
-        BackgroundMode mode = savedSurfaceMode(fullscreen);
-        boolean dynamicBlur = isDynamicBlurEnabled(fullscreen);
-        boolean animateBlur = isDynamicBlurAnimated(fullscreen);
+        return resolvePreviewBackground(
+                modeSettingFor(fullscreen).get(),
+                isDynamicBlurAnimated(fullscreen),
+                surfaceSolidColor(fullscreen, albumBackgroundColor()),
+                savedSurfaceMode(fullscreen) == BackgroundMode.CUSTOM_IMAGE
+                        ? getCachedSurfacePhoto(appContext, fullscreen) : null);
+    }
+
+    /**
+     * @param modeValue A value of the background style settings.
+     */
+    public static PreviewBackground resolvePreviewBackground(
+            String modeValue, boolean animateBlur, int solidArgb, @Nullable Bitmap photo) {
+        BackgroundMode mode = parseMode(modeValue);
+        boolean dynamicBlur = !Settings.LYRICS_BG_DEFAULT.equals(modeValue);
         // Animated artwork previews as the dynamic background, which it falls back to.
         boolean useDynamic = mode == BackgroundMode.ANIMATED_ARTWORK
                 || (dynamicBlur && (mode == BackgroundMode.BLUR_MESH
                         || (mode == BackgroundMode.ALBUM_COVER && isArtworkUnavailable())));
-        int solidArgb = surfaceSolidColor(fullscreen, albumBackgroundColor());
         boolean lightSolid = mode == BackgroundMode.SOLID_COLOR && isLightColor(solidArgb);
         Drawable drawable = useDynamic
                 ? null
-                : createPanelPreviewDrawable(
-                        mode, dynamicBlur, solidArgb, getCachedSurfacePhoto(appContext, fullscreen));
+                : createPanelPreviewDrawable(mode, dynamicBlur, solidArgb, photo);
         return new PreviewBackground(useDynamic, animateBlur, drawable, lightSolid);
     }
 
@@ -595,7 +580,16 @@ public final class LyricsBackgroundStyle {
 
     @Nullable
     static Bitmap getCachedSurfacePhoto(@Nullable Context context, boolean fullscreen) {
-        return getCachedPhoto(context, useSeparateBg(fullscreen) ? FULLSCREEN_PHOTO : PANEL_PHOTO);
+        return getOwnSurfacePhoto(context, useSeparateBg(fullscreen));
+    }
+
+    /**
+     * {@return the photo of the surface, even if it uses the one of the panel} Null while it loads,
+     * which calls the preview listeners when done.
+     */
+    @Nullable
+    public static Bitmap getOwnSurfacePhoto(@Nullable Context context, boolean fullscreen) {
+        return getCachedPhoto(context, fullscreen ? FULLSCREEN_PHOTO : PANEL_PHOTO);
     }
 
     @Nullable

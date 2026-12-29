@@ -62,13 +62,20 @@ final class LyricsLineView extends TextView {
      * A background vocal opens over about this long when its lead line comes up, unless the
      * scroll sets its own time.
      */
-    private static final long SECONDARY_EXPAND_MILLISECONDS = 400;
+    static long SECONDARY_EXPAND_MILLISECONDS = 400;
     /** A closed background vocal is drawn this much smaller, so it grows out of its lead line. */
     private static final float SECONDARY_CLOSED_SCALE = 0.80f;
     /** Room between a background vocal and its lead line. */
-    private static final int SECONDARY_SPACING_PX = Dim.dp(8);
+    static int SECONDARY_SPACING_PX = Dim.dp(8);
     /** A line look change runs at least this long. */
-    public static final int LINE_VISIBILITY_MS = 250;
+    public static int LINE_VISIBILITY_MS = 250;
+
+    static void onTuningChanged() {
+        LyricsTuningConfig.Typography typo = LyricsTuningConfig.get().typography();
+        SECONDARY_EXPAND_MILLISECONDS = typo.secondaryExpandMs();
+        SECONDARY_SPACING_PX = Dim.dp(typo.secondarySpacingDp());
+        LINE_VISIBILITY_MS = (int) typo.lineVisibilityMs();
+    }
 
     private List<WordTiming> wordTimings = Collections.emptyList();
     private List<WordTiming> readingTimings = Collections.emptyList();
@@ -1828,7 +1835,8 @@ final class LyricsLineView extends TextView {
                     Math.max(layout.getPrimaryHorizontal(snappedStart), lineLeft), lineRight);
             final boolean isSmallRegion = (romaStart >= 0 && s >= romaStart && s < romaEnd)
                     || (transStart >= 0 && s >= transStart && s < transEnd);
-            final float sizeScale = isSmallRegion ? LyricsSpanBuilder.TRANSLATION_RELATIVE_SIZE : 1.0f;
+            final float sizeScale = isSmallRegion
+                    ? LyricsTuningConfig.get().typography().translationRelativeSize() : 1.0f;
             final boolean containsRtl = ScriptDetector.containsRtl(text.subSequence(s, e));
             final boolean isRtl = (!isSmallRegion || containsRtl) && (isRightToLeftLine(layout, line) || containsRtl);
             final int lineVisibleEnd = layout.getLineVisibleEnd(line);
@@ -3043,7 +3051,6 @@ final class LyricsLineView extends TextView {
     private TextPaint createMainSweepPaint(float fontSizePx, float textSizeSp, String rawMainText) {
         TextPaint mainPaint = new TextPaint(getPaint());
         mainPaint.setTextSize(fontSizePx);
-        LyricsViewSupport.applyLyricsBoldPaint(mainPaint);
         mainPaint.setLetterSpacing(LyricsViewSupport.lineLetterSpacing(rawMainText, textSizeSp));
         mainPaint.setTextScaleX(1f);
         WordAnimationUtils.applyClusterFontFeatures(mainPaint, LyricsTextUtils.containsJoiningScript(rawMainText));
@@ -3081,8 +3088,7 @@ final class LyricsLineView extends TextView {
             boolean isRight,
             boolean isCentered) {
         TextPaint subPaint = new TextPaint(getPaint());
-        subPaint.setTextSize(baseFontSizePx * LyricsSpanBuilder.TRANSLATION_RELATIVE_SIZE);
-        LyricsViewSupport.applyLyricsBoldPaint(subPaint);
+        subPaint.setTextSize(baseFontSizePx * LyricsTuningConfig.get().typography().translationRelativeSize());
         subPaint.setLetterSpacing(0f);
         subPaint.setTextScaleX(1f);
         boolean isRtl = isTrans && LyricsSpanBuilder.isRtlText(text);

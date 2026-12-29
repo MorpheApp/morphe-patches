@@ -58,7 +58,7 @@ final class LyricsReadingCalc {
         /** {@return null if the line is drawn without any brackets} */
         @Nullable
         static Unbracketed of(LyricsLine line, String drawnText, @Nullable List<WordTiming> drawnTimings) {
-            if (!Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.get() || !LyricsTextUtils.isSecondaryLine(line)) {
+            if (!Settings.preserveBackgroundBrackets() || !LyricsTextUtils.isSecondaryLine(line)) {
                 return null;
             }
             String text = LyricsBracketSplitter.stripAllBrackets(drawnText);
@@ -220,7 +220,8 @@ final class LyricsReadingCalc {
         int next = 0;
         for (WordTiming drawn : drawnTimings) {
             if (holdsOnlyBrackets(drawn, drawnText)) {
-                out.add(drawn);
+                // The brackets are added to the readings below.
+                out.add(withRomaji(drawn, null));
                 continue;
             }
             WordTiming reading = readings.get(next++);
@@ -235,9 +236,15 @@ final class LyricsReadingCalc {
         if (first >= 0) {
             String brackets = LyricsBracketSplitter.withBracketsOf(line.text(), "");
             if (!brackets.isEmpty()) {
-                out.set(first, withRomaji(out.get(first), brackets.charAt(0) + out.get(first).romaji()));
+                // The provider can have put a bracket into the reading itself.
+                WordTiming opening = out.get(first);
+                out.set(first, withRomaji(opening, brackets.charAt(0)
+                        + LyricsBracketSplitter.stripAllBrackets(opening.romaji())));
                 WordTiming closing = out.get(last);
-                out.set(last, withRomaji(closing, TextTrim.stripTrailing(closing.romaji())
+                String reading = first == last
+                        ? closing.romaji()
+                        : LyricsBracketSplitter.stripAllBrackets(closing.romaji());
+                out.set(last, withRomaji(closing, TextTrim.stripTrailing(reading)
                         + brackets.charAt(1) + (closing.hasTrailingSpace() ? " " : "")));
             }
         }

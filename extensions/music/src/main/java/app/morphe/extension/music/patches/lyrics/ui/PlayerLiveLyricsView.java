@@ -672,7 +672,7 @@ public final class PlayerLiveLyricsView extends View
     }
 
     @Override
-    public void onTemporaryOffsetChanged(int offsetMs) {
+    public void onOffsetChanged() {
         resetLineSweepGuard();
         invalidate();
     }

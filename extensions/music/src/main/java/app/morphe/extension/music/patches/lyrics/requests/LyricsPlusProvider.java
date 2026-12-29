@@ -34,6 +34,9 @@ import app.morphe.extension.shared.utils.JsonUtils;
 
 public final class LyricsPlusProvider implements LyricsProvider {
 
+    /** The JSON of older mirrors, which is saved and read again as it holds more than an LRC file. */
+    public static final String FORMAT_TYPE = "lyricsplus-json";
+
     /** The official server first, then the mirrors the official client lists. */
     static final String[] API_HOSTS = {
             "https://lyricsplus.prjktla.my.id",
@@ -65,7 +68,7 @@ public final class LyricsPlusProvider implements LyricsProvider {
             return null;
         }
 
-        final boolean preserveBrackets = Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.get();
+        final boolean preserveBrackets = Settings.preserveBackgroundBrackets();
         final boolean stripBrackets = isBackground && !preserveBrackets;
         List<Word> words = new ArrayList<>(candidates.size());
         StringBuilder textBuf = new StringBuilder();
@@ -94,9 +97,10 @@ public final class LyricsPlusProvider implements LyricsProvider {
 
         String fullText = textBuf.toString().trim();
 
-        // Words with no spaces between them in a spaced script are joined with spaces.
-        if (fullText.indexOf(' ') < 0 && words.size() > 1
-                && !TTMLParser.isContinuousCjk(firstWordText(words, preserveBrackets))) {
+        // Join unspaced words in spaced scripts, except when the only spaces are before a
+        // closing bracket, where words inside the brackets still need joining.
+        if (words.size() > 1 && !TTMLParser.isContinuousCjk(firstWordText(words, preserveBrackets))
+                && (fullText.indexOf(' ') < 0 || spacesOnlyBeforeClosingBracket(words, preserveBrackets))) {
             StringBuilder reconstructed = new StringBuilder();
             for (int i = 0; i < words.size(); i++) {
                 Word word = words.get(i);
@@ -139,6 +143,35 @@ public final class LyricsPlusProvider implements LyricsProvider {
         }
 
         return new LyricsLine(start, end, fullText, words, agentId, isDuet, isBackground, songPart);
+    }
+
+    /** Whether trailing spaces occur only before closing brackets, so bracketed words still need joining. */
+    private static boolean spacesOnlyBeforeClosingBracket(List<Word> words, boolean preserveBrackets) {
+        if (!preserveBrackets) {
+            return false;
+        }
+        boolean sawSpacedWord = false;
+        boolean sawUnspacedContentGap = false;
+        for (int i = 0; i < words.size() - 1; i++) {
+            Word word = words.get(i);
+            Word next = words.get(i + 1);
+            if (word.endsWithSpace()) {
+                sawSpacedWord = true;
+                if (!isBracketToken(next) || !LyricsBracketSplitter.isClose(next.text().charAt(0))) {
+                    return false;
+                }
+            } else if (!isBracketToken(word) && !isBracketToken(next)) {
+                sawUnspacedContentGap = true;
+            }
+        }
+        return sawSpacedWord && sawUnspacedContentGap;
+    }
+
+    private static boolean isBracketToken(Word word) {
+        String text = word.text();
+        return text.length() == 1
+                && (LyricsBracketSplitter.isOpen(text.charAt(0))
+                || LyricsBracketSplitter.isClose(text.charAt(0)));
     }
 
     /** The text that tells the script of the line, which a bracket does not. */
@@ -359,7 +392,7 @@ public final class LyricsPlusProvider implements LyricsProvider {
     }
 
     @Nullable
-    Lyrics parseLyricsJson(@Nullable JSONObject root) {
+    public Lyrics parseLyricsJson(@Nullable JSONObject root) {
         if (root == null) {
             return null;
         }
@@ -392,7 +425,6 @@ public final class LyricsPlusProvider implements LyricsProvider {
         List<LyricsLine> lines = new ArrayList<>();
         List<LyricsLine> romanization = new ArrayList<>();
         Map<String, List<LyricsLine>> translations = new HashMap<>();
-        boolean hasAnyWordSync = false;
         boolean hasAnyRomanization = false;
 
         for (JSONObject item : JsonUtils.objects(lyricsArray)) {
@@ -461,7 +493,6 @@ public final class LyricsPlusProvider implements LyricsProvider {
                 if (mainLine != null) {
                     lines.add(mainLine);
                     addedLines++;
-                    if (!mainLine.words().isEmpty()) hasAnyWordSync = true;
                     String romaLine = transliterationText != null ? transliterationText.trim() : "";
                     if (!romaLine.isEmpty()) hasAnyRomanization = true;
                     romanization.add(new LyricsLine(LyricsLine.NO_TIME, romaLine));
@@ -472,7 +503,6 @@ public final class LyricsPlusProvider implements LyricsProvider {
                 if (bgLine != null) {
                     lines.add(bgLine);
                     addedLines++;
-                    if (!bgLine.words().isEmpty()) hasAnyWordSync = true;
                     romanization.add(new LyricsLine(LyricsLine.NO_TIME, ""));
                 }
             } else {
@@ -482,7 +512,7 @@ public final class LyricsPlusProvider implements LyricsProvider {
                 if ((text.startsWith("(") && text.endsWith(")")) || (text.startsWith("（") && text.endsWith("）"))) {
                     isBg = true;
                     String inner = text.substring(1, text.length() - 1).trim();
-                    if (inner.isEmpty() || !Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.get()) {
+                    if (inner.isEmpty() || !Settings.preserveBackgroundBrackets()) {
                         text = inner;
                     }
                 }
@@ -531,8 +561,8 @@ public final class LyricsPlusProvider implements LyricsProvider {
                 translations.isEmpty() ? null : translations,
                 null,
                 songwriters,
-                null,
-                hasAnyWordSync ? "syllable" : "line",
+                root.toString(),
+                FORMAT_TYPE,
                 null);
     }
 

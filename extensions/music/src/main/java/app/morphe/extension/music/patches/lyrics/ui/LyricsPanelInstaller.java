@@ -28,6 +28,7 @@ import java.text.Normalizer;
 import app.morphe.extension.assistant.LyricsEmbeddingBridge.Category;
 import app.morphe.extension.music.patches.lyrics.LyricsButtonPatch;
 import app.morphe.extension.music.patches.lyrics.LyricsManager;
+import app.morphe.extension.music.patches.lyrics.derive.LyricsOutputDeviceMonitor;
 import app.morphe.extension.music.patches.lyrics.derive.LyricsTuningConfig;
 import app.morphe.extension.music.patches.lyrics.model.LyricsEmbeddingIndex;
 import app.morphe.extension.music.patches.lyrics.model.LyricsFilterDefaults;
@@ -117,15 +118,40 @@ public final class LyricsPanelInstaller {
         if (settingsListenerRegistered) {
             return;
         }
-        LyricsTuningConfig.reload(Settings.LYRICS_TUNING_PARAMS.get());
+        if (!Settings.LYRICS_TUNING_PARAMS.isSetToDefault()) {
+            Utils.runOnMainThread(LyricsPanelInstaller::reloadTuning);
+        }
         Setting.preferences.preferences.registerOnSharedPreferenceChangeListener(
                 SETTINGS_LISTENER);
         settingsListenerRegistered = true;
     }
 
+    /** Main thread. */
+    private static void reloadTuning() {
+        LyricsTuningConfig.reload(Settings.LYRICS_TUNING_PARAMS.get());
+        SpringEasing.onTuningChanged();
+        LyricsViewSupport.onTuningChanged();
+        WordAnimationUtils.onTuningChanged();
+        LyricsScrollEngine.onTuningChanged();
+        LyricsFit.onTuningChanged();
+        GapLineView.onTuningChanged();
+        LyricsLineView.onTuningChanged();
+        DynamicBackgroundView.onTuningChanged();
+    }
+
     private static void onLyricsSettingChanged(String key) {
         try {
+            if (Settings.LYRICS_TUNING_PARAMS.key.equals(key)) {
+                reloadTuning();
+                PlayerLiveLyricsView.onSettingsChanged(false);
+                LyricsPanelView panelView = panelReference.get();
+                if (panelView != null) {
+                    panelView.applyTuningSettings();
+                }
+                return;
+            }
             if (Settings.LYRICS_ENABLED.key.equals(key)) {
+                LyricsOutputDeviceMonitor.setEnabled(Settings.LYRICS_ENABLED.get());
                 if (Settings.LYRICS_ENABLED.get()) {
                     if (isLyricsPanelOpen()) {
                         onLyricsPanelDetected();
@@ -144,11 +170,13 @@ public final class LyricsPanelInstaller {
             } else if (affectsPlayerLiveLyricsDisplay(key)) {
                 PlayerLiveLyricsView.onSettingsChanged(false);
             }
-            if (Settings.LYRICS_CUSTOM_FONT.key.equals(key)) {
+            if (Settings.LYRICS_CUSTOM_FONT.key.equals(key)
+                    || Settings.LYRICS_FULLSCREEN_CUSTOM_FONT.key.equals(key)) {
+                final boolean fullscreenSlot = Settings.LYRICS_FULLSCREEN_CUSTOM_FONT.key.equals(key);
                 Context appContext = Utils.getContext();
                 if (appContext != null) {
                     Utils.runOnBackgroundThread(() -> {
-                        if (LyricsFontManager.reloadIfChanged(appContext)) {
+                        if (LyricsFontManager.reloadIfChanged(appContext, fullscreenSlot)) {
                             Utils.runOnMainThread(LyricsPanelInstaller::onCustomFontLoaded);
                         }
                     });
@@ -167,8 +195,14 @@ public final class LyricsPanelInstaller {
                 LyricsManager.getInstance().reloadAfterSettingsChange();
                 return;
             }
+            if (Settings.LYRICS_SPLIT_BACKGROUND.key.equals(key)) {
+                // Keeping brackets needs the split, and they are cut while parsing.
+                LyricsCache.clearMemory();
+                LyricsManager.getInstance().reloadAfterSettingsChange();
+                return;
+            }
             if (isAny(key,
-                    Settings.LYRICS_SOURCE, Settings.LYRICS_SPLIT_BACKGROUND,
+                    Settings.LYRICS_SOURCE,
                     LyricsFilterDefaults.LYRICS_SHOW_INSTRUMENTAL,
                     LyricsFilterDefaults.LYRICS_EMBEDDING_REMOVE_THRESHOLD,
                     LyricsFilterDefaults.LYRICS_EMBEDDING_MARGIN,
@@ -281,9 +315,6 @@ public final class LyricsPanelInstaller {
                 panelView.applyLandscapeCoverSetting();
             } else if (isAny(key, Settings.LYRICS_COVER_STYLE, Settings.LYRICS_COVER_STYLE_PARAMS)) {
                 panelView.applyCoverStyleSetting();
-            } else if (Settings.LYRICS_TUNING_PARAMS.key.equals(key)) {
-                LyricsTuningConfig.reload(Settings.LYRICS_TUNING_PARAMS.get());
-                panelView.applyTuningSettings();
             } else if (textColorChanged) {
                 panelView.applyFullscreenTextColorSetting();
             } else if (isAny(key,

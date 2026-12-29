@@ -7,9 +7,6 @@
 
 package app.morphe.extension.music.patches.lyrics.storage;
 
-import android.content.SharedPreferences;
-
-
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 
 /**
@@ -23,57 +20,26 @@ import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 public final class TrackOffsetStore {
 
     private static final String PREFERENCES_NAME = "morphe_lyrics_offsets";
+    private static final int MAX_ENTRIES = 1000;
 
     private TrackOffsetStore() {
     }
 
     /** {@return how many tracks have an offset saved} */
     public static int count() {
-        SharedPreferences preferences = TrackLruPrefs.open(PREFERENCES_NAME);
-        if (preferences == null) {
-            return 0;
-        }
-        int items = 0;
-        for (String key : preferences.getAll().keySet()) {
-            if (!TrackLruPrefs.KEY_ORDER.equals(key)) {
-                items++;
-            }
-        }
-        return items;
+        return TrackLruPrefs.count(PREFERENCES_NAME);
     }
 
     public static void clear() {
-        SharedPreferences preferences = TrackLruPrefs.open(PREFERENCES_NAME);
-        if (preferences != null) {
-            preferences.edit().clear().apply();
-        }
+        TrackLruPrefs.clear(PREFERENCES_NAME);
     }
 
-    /** Safe on the main thread: only the first read of the file touches disk. */
     public static int get(TrackInfo track) {
-        SharedPreferences preferences = TrackLruPrefs.open(PREFERENCES_NAME);
-        if (preferences == null) {
-            return 0;
-        }
-        return preferences.getInt(key(track), 0);
+        return TrackLruPrefs.getOffset(PREFERENCES_NAME, key(track));
     }
 
-    /** A 0 drops the entry, so a track dragged back to square stops holding a slot. */
     public static void put(TrackInfo track, int ms) {
-        SharedPreferences preferences = TrackLruPrefs.open(PREFERENCES_NAME);
-        if (preferences == null) {
-            return;
-        }
-        String key = key(track);
-        SharedPreferences.Editor editor = preferences.edit();
-        if (ms == 0) {
-            editor.remove(key);
-        } else {
-            editor.putInt(key, ms);
-        }
-        // Eviction shares the editor, so it cannot outlive the entry it belongs to.
-        TrackLruPrefs.updateOrder(preferences, editor, key, ms != 0);
-        editor.apply();
+        TrackLruPrefs.putOffset(PREFERENCES_NAME, key(track), ms, MAX_ENTRIES);
     }
 
     private static String key(TrackInfo track) {

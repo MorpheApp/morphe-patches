@@ -834,10 +834,10 @@ Tick the lists Rime Wordlist should read, then tap Save to download them. A list
 Each list is your own word-to-reading table, a .dict.yaml with lines like:
 字 ham
 典 din2
-The first column is the word, the second its reading; extra columns and lines without a tab are ignored."</string>
+Tabs separate the columns: the word, its reading, and optionally the weight of that reading. Lines starting with # are ignored. Lists that the header imports are downloaded too."</string>
     <string name="morphe_music_lyrics_rime_dict_no_table">No Rime word list is ticked for the language above. Tap this name to tick one, or pick a language that has a list</string>
     <string name="morphe_music_lyrics_rime_dict_add_title">Add a Rime Wordlist</string>
-    <string name="morphe_music_lyrics_rime_dict_add_hint">A .dict.yaml file, or a zip holding one, with lines like 字 ham and 典 din2. The list is fetched when you tick it and tap Save, and its license is yours to check</string>
+    <string name="morphe_music_lyrics_rime_dict_add_hint">A .dict.yaml file, or a zip holding one, with lines like 字 ham and 典 din2. Tabs separate the word, its reading, and optionally the weight of that reading. Lists that the header imports are downloaded too. The list is fetched when you tick it and tap Save, and its license is yours to check</string>
     <string name="morphe_music_lyrics_rime_dict_field_code">Language code</string>
     <string name="morphe_music_lyrics_rime_dict_field_code_hint">Two or three letters, as in hak or wuu</string>
     <string name="morphe_music_lyrics_rime_dict_field_label_hint">Shown under the reading, as in Hakka (Meixian)</string>
@@ -860,6 +860,7 @@ The first column is the word, the second its reading; extra columns and lines wi
     <string name="morphe_music_lyrics_rime_dict_ready_toast">Word lists ready (%s entries)</string>
     <string name="morphe_music_lyrics_rime_dict_building">Reading word list: %s%%</string>
     <string name="morphe_music_lyrics_rime_dict_failed">Word list download failed - tap Save again to retry</string>
+    <string name="morphe_music_lyrics_rime_dict_partial">Word lists ready (%1$s entries), %2$s failed - tap Save again to retry</string>
     <string name="morphe_music_lyrics_clear_cache_title">Clear stored lyrics</string>
     <string name="morphe_music_lyrics_clear_cache_done">Cleared %s MB</string>
     <string name="morphe_music_lyrics_cache_loading_summary">Calculating cache size…</string>
@@ -997,7 +998,7 @@ Required cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
     <string name="morphe_music_lyrics_show_fullscreen_button_title">Show fullscreen button</string>
     <string name="morphe_music_lyrics_show_fullscreen_button_summary">While scrolling the lyrics by hand, shows a button that expands the lyrics to full screen</string>
     <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Cover in landscape fullscreen</string>
-    <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Shows the album cover beside the lyrics in landscape; turn off to let the lyrics use the full width</string>
+    <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Shows the album cover beside the lyrics in landscape; turn off to let the lyrics use the full width. The cover doubles as simple playback controls: swipe left or right to skip tracks, swipe up or down to toggle the title and artist, tap to play or pause, and long-press to cycle cover styles</string>
     <string name="morphe_music_lyrics_fullscreen_enter">Fullscreen lyrics</string>
     <string name="morphe_music_lyrics_fullscreen_exit">Exit fullscreen</string>
     <string name="morphe_music_lyrics_allow_transliteration_title">Enable transliteration</string>
@@ -1019,7 +1020,6 @@ Required cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
     <string name="morphe_music_lyrics_custom_font_title">Custom lyrics font</string>
     <string name="morphe_music_lyrics_custom_font_summary_default">Default system font (tap to upload a .ttf or .otf font file)</string>
     <string name="morphe_music_lyrics_custom_font_summary_active">Active font: %s</string>
-    <string name="morphe_music_lyrics_custom_font_dialog_message">Upload a .ttf or .otf font file (such as SF Pro Bold, Inter Bold, or Inter ExtraBold) from your device storage to use across the lyrics view</string>
     <string name="morphe_music_lyrics_custom_font_choose">Upload font</string>
     <string name="morphe_music_lyrics_custom_font_reset">Reset to default</string>
     <string name="morphe_music_lyrics_custom_font_applied">Custom lyrics font applied: %s</string>
@@ -1080,9 +1080,10 @@ Required cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
     <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">Word Cloud Proper Nouns</string>
     <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">Names left out of the local word cloud. Tap to edit</string>
     <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">Proper nouns (comma, space or line separated)</string>
+    <string name="morphe_music_lyrics_tuning_params_title">Visual tuning parameters</string>
+    <string name="morphe_music_lyrics_tuning_params_summary">Fine-tune the animation, size and spacing of the lyrics</string>
     <string name="morphe_music_lyrics_cover_style_params_title">Cover Style Parameters</string>
-    <string name="morphe_music_lyrics_cover_style_params_summary">All cover preset parameters in one JSON. Tap to edit</string>
-    <string name="morphe_music_lyrics_cover_style_params_label">Parameters JSON</string>
+    <string name="morphe_music_lyrics_cover_style_params_summary">Fine-tune the look of each cover style</string>
     <string name="morphe_music_lyrics_share_story_loading">Building story…</string>
     <string name="morphe_music_lyrics_share_story_failed">Could not build the story</string>
     <string name="morphe_music_lyrics_share_source_line">Generated from %s</string>
@@ -1124,7 +1125,6 @@ Required cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
     <string name="morphe_music_lyrics_word_sync_title">Highlight synced words or syllables</string>
     <string name="morphe_music_lyrics_word_sync_summary">Prioritize word-by-word lyrics when available. When lyrics carry word timing, highlights each word or syllable in time with the music</string>
     <string name="morphe_music_lyrics_word_animation_mode_title">Word highlight style</string>
-    <string name="morphe_music_lyrics_word_anim_style_label">Highlight style</string>
     <string name="morphe_music_lyrics_word_anim_smooth">Smooth transition and glow</string>
     <string name="morphe_music_lyrics_word_anim_smooth_desc">Soft gradient sweep with subtle lift, scale, and glow on held words</string>
     <string name="morphe_music_lyrics_word_anim_sharp">Sharp transition</string>
@@ -1133,16 +1133,18 @@ Required cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
     <string name="morphe_music_lyrics_word_anim_character_desc">Lights each word or unit at once as its timestamp begins</string>
     <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
     <string name="morphe_music_lyrics_word_anim_karaoke_desc">Highlights only the active word and dims earlier words again</string>
+    <string name="morphe_music_lyrics_animation_style_title">Animation style</string>
+    <string name="morphe_music_lyrics_animation_style_summary">Word highlight and scroll animation</string>
+    <string name="morphe_music_lyrics_animation_word_sync_off_hint">Turn on word-by-word lyrics to choose a highlight style</string>
     <string name="morphe_music_lyrics_scroll_animation_title">Scroll animation</string>
     <string name="morphe_music_lyrics_scroll_animation_entry_simple">Simple</string>
     <string name="morphe_music_lyrics_scroll_animation_entry_spring">Spring</string>
     <string name="morphe_music_lyrics_scroll_animation_entry_relaxed">Relaxed</string>
-    <string name="morphe_music_lyrics_scroll_animation_style_label">Animation style</string>
     <string name="morphe_music_lyrics_scroll_animation_simple_desc">Moves all lines together with a direct scroll, saving battery on slower devices</string>
     <string name="morphe_music_lyrics_scroll_animation_spring_desc">Moves each line a little after the one above it with a smooth spring curve</string>
     <string name="morphe_music_lyrics_scroll_animation_relaxed_desc">Scrolls more slowly with a gentle wave and keeps inactive lines full size</string>
     <string name="morphe_music_lyrics_blur_inactive_title">Blur inactive lines</string>
-    <string name="morphe_music_lyrics_blur_inactive_summary">Softly blurs every line that is not currently being sung, more so further away (Android 12 and later). Before Android 12, inactive lines stay sharp</string>
+    <string name="morphe_music_lyrics_blur_inactive_summary">Softly blurs every line that is not currently being sung, more so further away (Android 12 and later). Range and strength can be changed in Visual tuning parameters. Before Android 12, inactive lines stay sharp</string>
     <string name="morphe_music_lyrics_gap_dots_title">Show instrumental break dots</string>
     <string name="morphe_music_lyrics_gap_dots_summary">Shows three dots between the lines during a long instrumental break, which fill up as the break runs out</string>
     <string name="morphe_music_lyrics_focus_spotlight_title">Dim distant lines more</string>
@@ -1177,8 +1179,13 @@ Required cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
     <string name="morphe_music_lyrics_panel_bg_photo_applied">Custom lyrics background photo saved</string>
     <string name="morphe_music_lyrics_appearance_separate_title">Separate panel and fullscreen</string>
     <string name="morphe_music_lyrics_bg_separate_summary">Use different background styles for the lyrics panel and fullscreen</string>
-    <string name="morphe_music_lyrics_text_color_separate_summary">Use different text size and color for the lyrics panel and fullscreen</string>
+    <string name="morphe_music_lyrics_text_color_separate_summary">Use a different text style for the lyrics panel and fullscreen lyrics</string>
+    <string name="morphe_music_lyrics_surface_panel">Panel</string>
     <string name="morphe_music_lyrics_surface_fullscreen">Fullscreen</string>
+    <string name="morphe_music_lyrics_surface_pair_summary">Panel: %1$s · Fullscreen: %2$s</string>
+    <string name="morphe_music_lyrics_panel_bg_scope_both_short">Both</string>
+    <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Dynamic (Animated)</string>
+    <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dynamic (Static)</string>
     <string name="morphe_music_lyrics_text_color_swatch_label">Text color</string>
     <string name="morphe_music_lyrics_text_color_auto">Album color</string>
     <string name="morphe_music_lyrics_text_color_preset_1">Amber</string>
@@ -1229,7 +1236,7 @@ Required cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
     <string name="morphe_music_lyrics_mini_encapsulation_title">Lyric line format</string>
     <string name="morphe_music_lyrics_mini_encapsulation_summary">Format of the lyrics line in the Miniplayer and MediaSession. {lrc} is the line and {n} is how many times in a row it is sung. Text between colons is only shown when the line repeats. Use \\: for a colon</string>
     <string name="morphe_music_lyrics_mini_encapsulation_invalid">The format must contain {lrc}</string>
-    <string name="morphe_music_lyrics_mini_track_format_menu_summary">Artist-line template and animation timing</string>
+    <string name="morphe_music_lyrics_mini_track_format_menu_summary">Track title and artist line format in the Miniplayer and MediaSession, plus animation timing</string>
     <string name="morphe_music_lyrics_mini_artist_min_label">Minimum screen time (ms)</string>
     <string name="morphe_music_lyrics_mini_artist_max_label">Maximum screen time (ms)</string>
     <string name="morphe_music_lyrics_mini_artist_timing_explanation">For multiline animations only. Keep each frame for at least the minimum time. At the maximum, advance the artist line even when the lyric stays the same</string>
@@ -1262,9 +1269,18 @@ Applies to both limits. At 1.75, four full-width characters count as 7."</string
     <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Removes full stops, commas, colons and semicolons at the end of lyrics lines. Question marks, exclamation marks, ellipses, quotes and brackets are kept</string>
     <string name="morphe_music_lyrics_han_form_title">Chinese form conversion</string>
     <string name="morphe_music_lyrics_han_form_summary">When on, follows your translation target language to convert lyrics between Simplified and Traditional writing</string>
-    <string name="morphe_music_lyrics_text_size_title">Text size and color</string>
-    <string name="morphe_music_lyrics_text_size_summary">Size and color of the lyrics text</string>
+    <string name="morphe_music_lyrics_text_size_title">Text style</string>
+    <string name="morphe_music_lyrics_text_size_summary">Font, size and color of the lyrics text</string>
     <string name="morphe_music_lyrics_text_size_section_label">Text size</string>
+    <string name="morphe_music_lyrics_timing_offset_title">Timing offset</string>
+    <string name="morphe_music_lyrics_timing_offset_summary">Global, miniplayer and output device timing offset</string>
+    <string name="morphe_music_lyrics_timing_offset_hint">To set an offset for only the current song, swipe horizontally over the buttons at the bottom of the lyrics panel</string>
+    <string name="morphe_music_lyrics_device_offset_title">Output device timing offset</string>
+    <string name="morphe_music_lyrics_device_offset_summary">Current output: %s</string>
+    <string name="morphe_music_lyrics_device_offset_hint">Saved for each audio output and used again when the output is connected. Use a positive value if the lyrics run ahead of the song on this output</string>
+    <string name="morphe_music_lyrics_device_offset_none">Current output: Unknown or a network speaker</string>
+    <string name="morphe_music_lyrics_device_offset_speaker">Phone speaker</string>
+    <string name="morphe_music_lyrics_device_offset_wired">Wired headphones</string>
     <string name="morphe_music_lyrics_offset_ms_title">Global timing offset</string>
     <string name="morphe_music_lyrics_offset_ms_summary">Synced lyrics follow playback. If they drift, adjust the timing offset. Shift synced lyrics forwards or backwards. Use a positive value if the lyrics run ahead of the song</string>
     <string name="morphe_music_lyrics_offset_slider_hint">"Swipe horizontally to set a temporary offset
@@ -1344,6 +1360,15 @@ Lyrics come from third-party services that are not affiliated with, sponsored, o
     <string name="morphe_music_lyrics_translation_provider_title">Translation</string>
     <string name="morphe_music_lyrics_romanization_provider_title">Romanization or transliteration</string>
     <string name="morphe_music_lyrics_romanization_provider_ai_hint">Choose which language gets furigana or pronunciation guides above characters</string>
+    <string name="morphe_music_lyrics_text_size_ai_hint">Text style of the lyrics: font size in sp, text color (default white, album color, Amber, Coral, Mint, Sky, Lavender, Warm white, Black, custom color), and custom uploaded ttf or otf font, for the panel and fullscreen separately or both together</string>
+    <string name="morphe_music_lyrics_panel_bg_mode_ai_hint">Lyrics background style: default, dynamic blur (animated or static), album cover, solid color, custom photo, or animated artwork; animate dynamic background; background color presets and custom color; separate panel and fullscreen background</string>
+    <string name="morphe_music_lyrics_animation_style_ai_hint">Word highlight style (Smooth, Sharp, Character, Karaoke) and scroll animation (Simple, Spring, Relaxed)</string>
+    <string name="morphe_music_lyrics_save_format_ai_hint">Which files saving lyrics writes: original source file only, TTML, LRC, or all formats</string>
+    <string name="morphe_music_lyrics_mini_char_limit_ai_hint">Miniplayer lyrics limits: maximum characters per lyric line, artist name length, and line width weight</string>
+    <string name="morphe_music_lyrics_mini_track_format_ai_hint">Miniplayer track template and minimum and maximum artist display times in milliseconds</string>
+    <string name="morphe_music_lyrics_translation_language_ai_hint">Target language for lyrics translations, including Japanese ruby furigana and local dictionaries Kuromoji, Sudachi, Unidict, Pinyin, Jieba, CLDR</string>
+    <string name="morphe_music_lyrics_romanize_language_ai_hint">Language for lyrics romanization and pronunciation guides, including Japanese ruby, Kuromoji, Sudachi and CLDR reading style</string>
+    <string name="morphe_music_lyrics_timing_offset_ai_hint">Global timing offset for synced lyrics, miniplayer and MediaSession next-line offset, the per-output-device timing offset applied automatically on audio route changes, and the temporary per-song offset set by swiping on the lyrics</string>
     <string name="morphe_music_lyrics_romanization_provider_local">Offline Dictionary</string>
     <string name="morphe_music_lyrics_romanization_provider_rime">Rime Wordlist</string>
     <string name="morphe_music_lyrics_romanization_provider_icu">ICU Transliterator</string>

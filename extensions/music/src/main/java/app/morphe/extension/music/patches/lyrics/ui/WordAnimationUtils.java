@@ -827,7 +827,6 @@ public final class WordAnimationUtils {
             int width,
             Layout.Alignment alignment,
             boolean isRtl) {
-        LyricsViewSupport.applyLyricsBoldPaint(paint);
         int safeW = Math.max(1, width);
         StaticLayout.Builder builder = StaticLayout.Builder
                 .obtain(text, 0, text.length(), paint, safeW)
@@ -874,7 +873,6 @@ public final class WordAnimationUtils {
             int color,
             boolean hasJoiningScript) {
         TextPaint runPaint = new TextPaint(basePaint);
-        LyricsViewSupport.applyLyricsBoldPaint(runPaint);
         runPaint.setColor(color);
         applyClusterFontFeatures(runPaint, hasJoiningScript);
         return runPaint;
@@ -931,7 +929,6 @@ public final class WordAnimationUtils {
     private static TextPaint createScaledLyricsPaint(TextPaint lyricPaint, float scale, int color) {
         TextPaint paint = new TextPaint(lyricPaint);
         paint.setTextSize(lyricPaint.getTextSize() * scale);
-        LyricsViewSupport.applyLyricsBoldPaint(paint);
         paint.setLetterSpacing(0f);
         paint.setTextScaleX(1f);
         paint.setColor(color);
@@ -1205,7 +1202,6 @@ public final class WordAnimationUtils {
         // The same paint feeds both the budget clusters and the line widths, so a paint feature
         // (bold/joining) cannot make measurement disagree with the later StaticLayout.
         TextPaint layoutPaint = new TextPaint(lyricPaint);
-        LyricsViewSupport.applyLyricsBoldPaint(layoutPaint);
         final boolean useRunAdvance = mainText.indexOf('\n') < 0
                 && !LyricsSpanBuilder.isRtlText(mainText)
                 && !LyricsTextUtils.containsJoiningScript(mainText);

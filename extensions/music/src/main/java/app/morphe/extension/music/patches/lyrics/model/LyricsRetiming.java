@@ -35,13 +35,10 @@ public final class LyricsRetiming {
     private static final long MIN_VOCAL_HOLD_MS = 5000L;
     private static final long VOCAL_HOLD_PER_CHAR_MS = 180L;
 
-    public static final long SCROLL_LOOK_AHEAD_MIN_MS = 350L;
-    public static final long SCROLL_LOOK_AHEAD_MAX_MS = 500L;
     private static final long SCROLL_ANIMATION_MAX_DURATION_MS = 450L;
     private static final float SCROLL_DELAY_INCREMENT_RATIO = 0.1f;
     private static final float SCROLL_DELAY_INCREMENT_RELAX_RATIO = 0.05f;
     private static final float RELAX_SCROLL_DURATION_MULTIPLIER = 1.5f;
-    public static final long HIGHLIGHT_LOOK_AHEAD_MS = 190L;
     /** The primary line stays primary this long after it ends, then hands over to the next one. */
     private static final long PRIMARY_LINE_HOLD_MS = 100L;
 

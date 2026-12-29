@@ -193,7 +193,7 @@ public class Settings extends SharedYouTubeSettings {
     /** Fullscreen landscape cover preset; its parameters are kept per style in LYRICS_COVER_STYLE_PARAMS. */
     public static final StringSetting LYRICS_COVER_STYLE = new StringSetting("morphe_music_lyrics_cover_style", CoverStyleConfig.DEFAULT_STYLE, false, parent(LYRICS_ENABLED));
     /** Per-style cover parameters as a JSON map; editable from the cards/fullscreen settings entry. */
-    public static final StringSetting LYRICS_COVER_STYLE_PARAMS = new StringSetting("morphe_music_lyrics_cover_style_params", CoverStyleConfig.DEFAULT_PARAMS_JSON, false, parent(LYRICS_ENABLED));
+    public static final StringSetting LYRICS_COVER_STYLE_PARAMS = new StringSetting("morphe_music_lyrics_cover_style_params", CoverStyleConfig.DEFAULT_PARAMS_JSON, false, parentsAll(parent(LYRICS_ENABLED), parent(LYRICS_FULLSCREEN_LANDSCAPE_COVER)));
     /** Tuning variables for lyric visuals (spring, glow, gradient stops, scale) as one JSON map. */
     public static final StringSetting LYRICS_TUNING_PARAMS = new StringSetting("morphe_music_lyrics_tuning_params", LyricsTuningConfig.DEFAULT_PARAMS_JSON, false, parent(LYRICS_ENABLED));
     public static final BooleanSetting LYRICS_SHOW_SECTION = new BooleanSetting("morphe_music_lyrics_show_section", FALSE, false, parent(LYRICS_ENABLED));
@@ -321,7 +321,10 @@ public class Settings extends SharedYouTubeSettings {
     }
 
     public static WordHighlightMode wordHighlightMode() {
-        String mode = wordAnimationMode();
+        return wordHighlightMode(wordAnimationMode());
+    }
+
+    public static WordHighlightMode wordHighlightMode(String mode) {
         return switch (mode) {
             case WORD_ANIM_SMOOTH -> WordHighlightMode.SMOOTH;
             case WORD_ANIM_CHARACTER -> WordHighlightMode.CHARACTER;
@@ -341,7 +344,13 @@ public class Settings extends SharedYouTubeSettings {
     public static final EnumSetting<LyricsHiddenLines> LYRICS_HIDDEN_LINES = new EnumSetting<>("morphe_music_lyrics_hidden_lines", LyricsHiddenLines.NONE, false, parent(LYRICS_ENABLED));
     /** Master switch for separating background vocals and harmony from the lead line. */
     public static final BooleanSetting LYRICS_SPLIT_BACKGROUND = new BooleanSetting("morphe_music_lyrics_split_background", TRUE, false, parent(LYRICS_ENABLED));
-    public static final BooleanSetting LYRICS_PRESERVE_BACKGROUND_BRACKETS = new BooleanSetting("morphe_music_lyrics_preserve_background_brackets", FALSE, false, parent(LYRICS_ENABLED));
+    public static final BooleanSetting LYRICS_PRESERVE_BACKGROUND_BRACKETS = new BooleanSetting("morphe_music_lyrics_preserve_background_brackets", FALSE, false, parentsAll(parent(LYRICS_ENABLED), parent(LYRICS_SPLIT_BACKGROUND)));
+
+    /** Whether background vocals keep their brackets, which needs them split out first. */
+    public static boolean preserveBackgroundBrackets() {
+        return LYRICS_SPLIT_BACKGROUND.get() && LYRICS_PRESERVE_BACKGROUND_BRACKETS.get();
+    }
+
     public static final IntegerSetting LYRICS_TEXT_SIZE = new IntegerSetting("morphe_music_lyrics_text_size", 28, false, parent(LYRICS_ENABLED));
     public static final IntegerSetting LYRICS_OFFSET_MS = new IntegerSetting("morphe_music_lyrics_offset_ms", 0, false, parent(LYRICS_ENABLED));
     public static final BooleanSetting LYRICS_SB_MATCHING = new BooleanSetting("morphe_music_lyrics_sb_matching", TRUE, false, parent(LYRICS_ENABLED));
@@ -446,6 +455,8 @@ public class Settings extends SharedYouTubeSettings {
     public static final IntegerSetting LYRICS_FULLSCREEN_TEXT_COLOR_SLOT = new IntegerSetting("morphe_music_lyrics_fullscreen_text_color_slot", 0, false, parentsAll(LYRICS_ENABLED, LYRICS_TEXT_COLOR_SEPARATE));
     /** Dedicated fullscreen custom text color when LYRICS_FULLSCREEN_TEXT_COLOR_SLOT is -1. */
     public static final StringSetting LYRICS_FULLSCREEN_CUSTOM_TEXT_COLOR = new StringSetting("morphe_music_lyrics_fullscreen_custom_text_color", "#FFFFFF", false, parent(LYRICS_ENABLED));
+    /** Dedicated fullscreen custom lyrics font when LYRICS_TEXT_COLOR_SEPARATE is enabled. */
+    public static final StringSetting LYRICS_FULLSCREEN_CUSTOM_FONT = new StringSetting("morphe_music_lyrics_fullscreen_custom_font", "", false, parentsAll(LYRICS_ENABLED, LYRICS_TEXT_COLOR_SEPARATE));
 
     // Lyrics metadata and line filtering live with the filter itself. Touching that class
     // is what puts the three settings into the framework's registry.

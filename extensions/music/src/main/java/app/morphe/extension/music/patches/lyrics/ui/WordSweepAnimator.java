@@ -76,17 +76,25 @@ public final class WordSweepAnimator {
         return Math.max(1f, holdMs + emphasisResponseSec(wordStartMs, wordEndMs) * 2000f);
     }
 
+    private static final float GLOW_TAIL_OPACITY = 0.2f;
+    private static final float GLOW_RELEASE_OPACITY = 0.7f;
+    private static final float GLOW_FINAL_OPACITY = 0.3f;
+    private static final float FINISH_X_MS = 180f;
+    private static final float FINISH_ALPHA_MS = 240f;
+    private static final float OMEGA_COLOR = 14.0f;
+    private static final float OMEGA_SIMPLE = 11.5f;
+
     public static float emphasisGlowOpacity(float fraction) {
-        LyricsTuningConfig.Glow g = LyricsTuningConfig.get().glow();
+        float peak = LyricsTuningConfig.get().glow().glowPeakOpacity();
         if (fraction <= 0f || fraction >= 1f) return 0f;
         if (fraction < 0.15f) {
-            return g.glowPeakOpacity() * (fraction / 0.15f);
+            return peak * (fraction / 0.15f);
         } else if (fraction < 0.30f) {
-            return g.glowPeakOpacity() + g.glowTailOpacity() * ((fraction - 0.15f) / 0.15f);
+            return peak + GLOW_TAIL_OPACITY * ((fraction - 0.15f) / 0.15f);
         } else if (fraction < 0.60f) {
-            return 1f - g.glowReleaseOpacity() * ((fraction - 0.30f) / 0.30f);
+            return 1f - GLOW_RELEASE_OPACITY * ((fraction - 0.30f) / 0.30f);
         } else {
-            return g.glowFinalOpacity() * ((1f - fraction) / 0.40f);
+            return GLOW_FINAL_OPACITY * ((1f - fraction) / 0.40f);
         }
     }
 
@@ -1399,10 +1407,10 @@ public final class WordSweepAnimator {
                     finishStartGX = lastActiveGX;
                 }
                 long elapsed = Math.max(0L, nowUptimeMs - finishStartUptimeMs);
-                float tX = Math.max(0f, Math.min(1f, elapsed / LyricsTuningConfig.get().glow().finishXMs()));
+                float tX = Math.max(0f, Math.min(1f, elapsed / FINISH_X_MS));
                 float easedX = LINEAR_OUT_SLOW_IN.getInterpolation(tX);
                 float gx = finishStartGX + (lineEndX - finishStartGX) * easedX;
-                float tA = Math.max(0f, Math.min(1f, elapsed / LyricsTuningConfig.get().glow().finishAlphaMs()));
+                float tA = Math.max(0f, Math.min(1f, elapsed / FINISH_ALPHA_MS));
                 finishAlpha = FAST_OUT_SLOW_IN.getInterpolation(tA);
                 if (tX >= 1f && tA >= 1f) {
                     lastActiveGX = lineEndX;
@@ -1432,7 +1440,7 @@ public final class WordSweepAnimator {
         }
         float dt = Math.max(0.001f, Math.min(0.1f, (nowUptimeMs - lastDrawUptimeMs) / 1000f));
 
-        float omegaCS = LyricsTuningConfig.get().glow().omegaColor();
+        float omegaCS = OMEGA_COLOR;
         float errCS = curColorState - targetCS;
         if (Math.abs(errCS) > 0.0005f || Math.abs(curColorVel) > 0.005f) {
             float expCS = (float) Math.exp(-omegaCS * dt);
@@ -1444,7 +1452,7 @@ public final class WordSweepAnimator {
             curColorVel = 0f;
         }
 
-        float omegaSS = LyricsTuningConfig.get().glow().omegaSimple();
+        float omegaSS = OMEGA_SIMPLE;
         float errSS = curSimpleState - targetSS;
         if (Math.abs(errSS) > 0.0005f || Math.abs(curSimpleVel) > 0.005f) {
             float expSS = (float) Math.exp(-omegaSS * dt);

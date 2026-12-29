@@ -9,6 +9,7 @@ package app.morphe.extension.music.patches.lyrics.model;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
@@ -22,7 +23,7 @@ public class LyricsPreferenceTest {
                 null, null, null, null, null, null, null);
         LyricsPreference preference = new LyricsPreference(
                 "custom title", "custom artist", pref, List.of("fp1", "fp2"),
-                "fingerprint123", "trackKey", "videoId123");
+                "fingerprint123", "trackKey", "videoId123", true);
         assertEquals("custom title", preference.queryTitle());
         assertEquals("custom artist", preference.queryArtist());
         assertEquals(pref, preference.preferred());
@@ -30,6 +31,7 @@ public class LyricsPreferenceTest {
         assertEquals("fingerprint123", preference.fingerprint());
         assertEquals("trackKey", preference.trackKey());
         assertEquals("videoId123", preference.videoId());
+        assertTrue(preference.chosenByUser());
     }
 
     @Test
@@ -37,7 +39,7 @@ public class LyricsPreferenceTest {
         Lyrics pref = new Lyrics(List.of(), "p", false,
                 null, null, null, null, null, null, null);
         LyricsPreference preference = new LyricsPreference(
-                null, null, pref, List.of(), null, null, null);
+                null, null, pref, List.of(), null, null, null, false);
         assertNull(preference.queryTitle());
         assertNull(preference.queryArtist());
         assertNull(preference.fingerprint());
@@ -47,8 +49,8 @@ public class LyricsPreferenceTest {
     @Test
     public void recordEquality() {
         Lyrics pref = Lyrics.NOT_FOUND;
-        LyricsPreference a = new LyricsPreference(null, null, pref, List.of(), null, null, null);
-        LyricsPreference b = new LyricsPreference(null, null, pref, List.of(), null, null, null);
+        LyricsPreference a = new LyricsPreference(null, null, pref, List.of(), null, null, null, false);
+        LyricsPreference b = new LyricsPreference(null, null, pref, List.of(), null, null, null, false);
         assertEquals(a, b);
     }
 }

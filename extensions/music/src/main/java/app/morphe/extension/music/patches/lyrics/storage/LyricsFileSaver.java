@@ -33,6 +33,7 @@ import app.morphe.extension.music.patches.lyrics.parsers.LRCGenerator;
 import app.morphe.extension.music.patches.lyrics.parsers.LRCParser;
 import app.morphe.extension.music.patches.lyrics.parsers.LyricsFileFormat;
 import app.morphe.extension.music.patches.lyrics.parsers.TTMLGenerator;
+import app.morphe.extension.music.patches.lyrics.requests.LyricsPlusProvider;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
@@ -83,6 +84,10 @@ public final class LyricsFileSaver {
     private static String saveSource(Context context, TrackInfo track, Lyrics lyrics) {
         String content = lyrics.rawFormat();
         String formatType = lyrics.formatType();
+        if (LyricsPlusProvider.FORMAT_TYPE.equals(formatType)) {
+            // Only this app can read the JSON.
+            content = null;
+        }
 
         if (content == null || content.isEmpty()) {
             if (lyrics.lines() == null || lyrics.lines().isEmpty()) {

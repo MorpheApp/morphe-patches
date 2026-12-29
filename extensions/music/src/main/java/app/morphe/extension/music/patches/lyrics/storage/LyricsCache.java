@@ -9,6 +9,9 @@ package app.morphe.extension.music.patches.lyrics.storage;
 
 import androidx.annotation.Nullable;
 
+import org.json.JSONException;
+import org.json.JSONObject;
+
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.IOException;
@@ -41,6 +44,7 @@ import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.model.Word;
 import app.morphe.extension.music.patches.lyrics.parsers.LRCParser;
 import app.morphe.extension.music.patches.lyrics.parsers.TTMLParser;
+import app.morphe.extension.music.patches.lyrics.requests.LyricsPlusProvider;
 import app.morphe.extension.music.patches.lyrics.requests.LyricsRequests;
 import app.morphe.extension.music.patches.lyrics.romanizers.ScriptDetector;
 import app.morphe.extension.music.settings.Settings;
@@ -81,6 +85,7 @@ public final class LyricsCache {
     private static final String HEADER_FINGERPRINT = "#fp=";
     private static final String HEADER_VIDEO_ID = "#videoId=";
     private static final String HEADER_TRACK = "#track=";
+    private static final String HEADER_CHOSEN = "#chosen=";
     private static final String NOT_FOUND_MARKER = "#notfound";
     private static final String INSTRUMENTAL_MARKER = "#instrumental";
     private static final String RAW_SUFFIX = ".raw";
@@ -262,6 +267,7 @@ public final class LyricsCache {
             String fingerprint = null;
             String storedTrackKey = null;
             String videoId = null;
+            Boolean chosen = null;
             List<String> queue = new ArrayList<>();
             int contentStart = 0;
 
@@ -284,6 +290,8 @@ public final class LyricsCache {
                     videoId = emptyToNull(line.substring(HEADER_VIDEO_ID.length()));
                 } else if (line.startsWith(HEADER_TRACK)) {
                     storedTrackKey = emptyToNull(line.substring(HEADER_TRACK.length()));
+                } else if (line.startsWith(HEADER_CHOSEN)) {
+                    chosen = Boolean.valueOf(line.substring(HEADER_CHOSEN.length()));
                 } else {
                     // The lyric's own headers and its content start here.
                     break;
@@ -295,8 +303,12 @@ public final class LyricsCache {
             if (preferred == null || preferred == Lyrics.NOT_FOUND) {
                 return null;
             }
+            if (chosen == null) {
+                // Older files cannot tell: protect the pick from automatic replacement.
+                chosen = true;
+            }
             return new LyricsPreference(queryTitle, queryArtist, preferred,
-                    List.copyOf(queue), fingerprint, storedTrackKey, videoId);
+                    List.copyOf(queue), fingerprint, storedTrackKey, videoId, chosen);
         } catch (Exception ex) {
             Logger.printDebug(() -> "Could not read the lyrics preference", ex);
             return null;
@@ -312,7 +324,8 @@ public final class LyricsCache {
     public static void putPreference(@Nullable String videoId, TrackInfo track,
                                      @Nullable String queryTitle,
                                      @Nullable String queryArtist, Lyrics preferred,
-                                     List<String> queue, @Nullable String fingerprint) {
+                                     List<String> queue, @Nullable String fingerprint,
+                                     boolean chosenByUser) {
         File file = preferenceFile(videoId, track);
         File fileByTrack = preferenceFile(null, track);
         if ((file == null && fileByTrack == null) || preferred == null
@@ -335,6 +348,7 @@ public final class LyricsCache {
             if (fingerprint != null && !fingerprint.isEmpty()) {
                 fileLines.add(HEADER_FINGERPRINT + fingerprint);
             }
+            fileLines.add(HEADER_CHOSEN + chosenByUser);
             appendLyrics(fileLines, preferred, videoId);
 
             writePreference(videoId, track, file, fileLines, preferred);
@@ -1194,6 +1208,34 @@ public final class LyricsCache {
                 .replace(HEADER_LIST_SEPARATOR, " ").replace("=", " ").trim();
     }
 
+    /** Whether {@link #parseRawFormat} reads the format, which holds the translations as well. */
+    private static boolean isRawFormatParsed(@Nullable String formatType) {
+        return TTML_FORMAT_TYPE.equals(formatType) || LyricsPlusProvider.FORMAT_TYPE.equals(formatType);
+    }
+
+    /**
+     * An LRC line cannot hold a reading on the word or the reading keyed by language, and both are
+     * gone for good once written as one. Reading what the provider sent brings them back.
+     *
+     * @return Null if the lyrics have to be read from the LRC lines.
+     */
+    @Nullable
+    static Lyrics parseRawFormat(@Nullable String rawFormat, @Nullable String formatType,
+                                 String provider, @Nullable String sourceUrl) {
+        if (rawFormat == null || rawFormat.isEmpty() || !isRawFormatParsed(formatType)) {
+            return null;
+        }
+        try {
+            Lyrics lyrics = TTML_FORMAT_TYPE.equals(formatType)
+                    ? TTMLParser.ttmlToLyrics(rawFormat, provider, sourceUrl)
+                    : new LyricsPlusProvider().parseLyricsJson(new JSONObject(rawFormat));
+            return lyrics == null || lyrics.isEmpty() ? null : lyrics;
+        } catch (JSONException ex) {
+            Logger.printDebug(() -> "Could not read the saved response of " + provider, ex);
+            return null;
+        }
+    }
+
     @Nullable
     private static Lyrics parseContentLines(String content, boolean synced, String provider,
                                             @Nullable List<String> songwriters,
@@ -1203,13 +1245,9 @@ public final class LyricsCache {
                                             @Nullable String rawFormat, String key,
                                             @Nullable String about,
                                             @Nullable Map<String, String> agentNames) {
-        // An LRC line cannot hold a reading on the word or the reading keyed by language, and
-        // both are gone for good once written as one. Reading the file back brings them.
-        if (TTML_FORMAT_TYPE.equals(formatType) && rawFormat != null && !rawFormat.isEmpty()) {
-            Lyrics reread = TTMLParser.ttmlToLyrics(rawFormat, provider, sourceUrl);
-            if (reread != null && !reread.isEmpty()) {
-                return withStoredInfo(reread, credits, about);
-            }
+        Lyrics reread = parseRawFormat(rawFormat, formatType, provider, sourceUrl);
+        if (reread != null) {
+            return withStoredInfo(reread, credits, about);
         }
 
         List<LyricsLine> parsed = synced
@@ -1480,6 +1518,7 @@ public final class LyricsCache {
     public static long clear(CacheBucket bucket) {
         if (bucket == CacheBucket.OFFSET || bucket == CacheBucket.ALL) {
             TrackOffsetStore.clear();
+            LyricsDeviceOffsetStore.clear();
         }
         if (bucket == CacheBucket.OFFSET) {
             return 0;
@@ -1515,12 +1554,12 @@ public final class LyricsCache {
                     || name.endsWith(RAW_SUFFIX);
         }
         if (bucket == CacheBucket.TRANSLATION) {
-            return isTtmlOrOrphanRaw(file);
+            return isParsedOrOrphanRaw(file);
         }
         return false;
     }
 
-    private static boolean isTtmlOrOrphanRaw(File rawFile) {
+    private static boolean isParsedOrOrphanRaw(File rawFile) {
         String name = rawFile.getName();
         if (!name.endsWith(RAW_SUFFIX)) {
             return false;
@@ -1537,7 +1576,7 @@ public final class LyricsCache {
             String line;
             while ((line = reader.readLine()) != null) {
                 if (line.startsWith(HEADER_FORMAT_TYPE)) {
-                    return TTML_FORMAT_TYPE.equals(line.substring(HEADER_FORMAT_TYPE.length()));
+                    return isRawFormatParsed(line.substring(HEADER_FORMAT_TYPE.length()));
                 }
                 if (!line.startsWith("#")) {
                     return false;
@@ -1617,7 +1656,7 @@ public final class LyricsCache {
                 new BucketStats(aiSectionBytes, aiSectionItems),
                 new BucketStats(cardAiBytes, cardAiItems),
                 // Offsets live in preferences, so they take no space of their own here.
-                new BucketStats(0, TrackOffsetStore.count()));
+                new BucketStats(0, TrackOffsetStore.count() + LyricsDeviceOffsetStore.count()));
     }
 
     /** Whether the line ends the headers of an entry that has no lyrics. */

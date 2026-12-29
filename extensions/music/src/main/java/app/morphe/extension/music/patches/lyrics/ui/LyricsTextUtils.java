@@ -85,7 +85,7 @@ public final class LyricsTextUtils {
 
     /** Whether the line is a background vocal drawn without its brackets. */
     static boolean losesBrackets(LyricsLine line) {
-        return !Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.get() && isSecondaryLine(line);
+        return !Settings.preserveBackgroundBrackets() && isSecondaryLine(line);
     }
 
     /**

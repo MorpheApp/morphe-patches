@@ -24,6 +24,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.PriorityQueue;
+import java.util.Queue;
 import java.util.Set;
 import java.util.concurrent.Callable;
 import java.util.concurrent.CancellationException;
@@ -40,6 +41,8 @@ import java.util.function.Consumer;
 import java.util.function.Predicate;
 
 import app.morphe.extension.assistant.LyricsEmbeddingBridge;
+import app.morphe.extension.music.patches.lyrics.derive.LyricsOutputDevice;
+import app.morphe.extension.music.patches.lyrics.derive.LyricsOutputDeviceMonitor;
 import app.morphe.extension.music.patches.lyrics.derive.SectionDetector;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsBracketSplitter;
@@ -63,6 +66,7 @@ import app.morphe.extension.music.patches.lyrics.requests.LyricsRequests;
 import app.morphe.extension.music.patches.lyrics.storage.DownloadedLyricsStore;
 import app.morphe.extension.music.patches.lyrics.storage.ImportedLyricsStore;
 import app.morphe.extension.music.patches.lyrics.storage.LyricsCache;
+import app.morphe.extension.music.patches.lyrics.storage.LyricsDeviceOffsetStore;
 import app.morphe.extension.music.patches.lyrics.storage.TrackOffsetStore;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsPanelInstaller;
 import app.morphe.extension.music.patches.lyrics.utils.CharactersConverter;
@@ -176,6 +180,8 @@ public final class LyricsManager {
     private final PlaybackClock clock = new PlaybackClock();
     private int explicitSeekGeneration;
     private int temporaryOffsetMs = 0;
+    /** Saved timing offset of the audio output that is playing. */
+    private volatile int deviceOffsetMs;
     private volatile boolean phase2Done;
     /**
      * Set to the id of a lookup whose job is only to fill the queue, because the lyric
@@ -198,6 +204,8 @@ public final class LyricsManager {
      */
     @Nullable
     private volatile String preferredFingerprint;
+    /** Whether the user picked the lyric on screen, instead of it being what a lookup found first. */
+    private volatile boolean chosenByUser;
     /** The lyric a re-time replaced, so tapping the credit line can put it back. */
     @Nullable
     private volatile SyncPatch activeSyncPatch;
@@ -232,6 +240,7 @@ public final class LyricsManager {
     private LyricsManager() {
         VideoInformation.addVideoIdListener(videoId -> reloadCurrentTrack());
         LyricsPanelInstaller.registerSettingsListener();
+        LyricsOutputDeviceMonitor.setEnabled(Settings.LYRICS_ENABLED.get());
         runOnFetchThread(LunaBeatProvider::preloadIndex);
         runOnFetchThread(() -> {
             MetadataCleaner.resolveSettingBlocking(LyricsFilterDefaults.LYRICS_CUSTOM_REGEX.get());
@@ -392,14 +401,18 @@ public final class LyricsManager {
         clock.reset(now);
     }
 
+    /** The offsets of all songs, of this song and of the audio output together. */
+    public long getSyncedOffsetMs() {
+        return (long) Settings.LYRICS_OFFSET_MS.get() + temporaryOffsetMs + deviceOffsetMs;
+    }
+
     /**
      * Current playback position on the released-audio timeline: while the segment switch
      * is on, the time of sponsor block segments already passed is removed first, then the
-     * user-configured offset and any temporary offset are applied.
+     * combined timing offset is applied.
      */
     public long getPositionMs() {
-        return SkipSegments.contentMs(computeExpectedPositionMs(), syncSegs())
-                - Settings.LYRICS_OFFSET_MS.get() - temporaryOffsetMs;
+        return SkipSegments.contentMs(computeExpectedPositionMs(), syncSegs()) - getSyncedOffsetMs();
     }
 
     public long getVideoPositionMs() {
@@ -418,23 +431,40 @@ public final class LyricsManager {
         return temporaryOffsetMs;
     }
 
+    /** Main thread. */
+    public void onOutputDeviceChanged() {
+        LyricsOutputDevice device = LyricsOutputDeviceMonitor.getCurrent();
+        final int offsetMs = device == null ? 0 : LyricsDeviceOffsetStore.get(device);
+        if (offsetMs != deviceOffsetMs) {
+            deviceOffsetMs = offsetMs;
+            notifyOffsetChanged();
+        }
+    }
+
+    /** @param device The device the user chose the offset for, which may no longer be the playing one. */
+    public void setDeviceOffsetMs(LyricsOutputDevice device, int ms) {
+        LyricsDeviceOffsetStore.put(device, ms);
+        onOutputDeviceChanged();
+    }
+
     public void setTemporaryOffsetMs(int ms) {
         temporaryOffsetMs = ms;
-        notifyTemporaryOffsetChanged(ms);
+        notifyOffsetChanged();
     }
 
     /** Called after saved offsets are cleared so the in-session value is not written back. */
     public void clearTemporaryOffsetMs() {
         temporaryOffsetMs = 0;
-        notifyTemporaryOffsetChanged(0);
+        deviceOffsetMs = 0;
+        notifyOffsetChanged();
     }
 
-    private void notifyTemporaryOffsetChanged(int ms) {
+    private void notifyOffsetChanged() {
         for (Listener listener : new ArrayList<>(listeners)) {
             try {
-                listener.onTemporaryOffsetChanged(ms);
+                listener.onOffsetChanged();
             } catch (Exception ex) {
-                Logger.printException(() -> "Temporary offset listener failure", ex);
+                Logger.printException(() -> "Offset listener failure", ex);
             }
         }
     }
@@ -892,6 +922,7 @@ public final class LyricsManager {
         suppressForRequest = -1;
         staleLyricsDropped = false;
         preferredFingerprint = null;
+        chosenByUser = false;
         rememberedQueue = null;
         activeSyncPatch = null;
         searchQueryTitle = null;
@@ -947,6 +978,11 @@ public final class LyricsManager {
         suppressForRequest = -1;
 
         Lyrics current = currentLyrics;
+        // Without lyrics on screen this only looks them up again.
+        chosenByUser = current != null;
+        // Word timings are not given up while there are other lyrics that have them.
+        final boolean wordSyncedFirst = Settings.LYRICS_WORD_SYNC.get()
+                && current != null && LyricsRequests.syncRank(current) == 2;
         final boolean wasInstrumental = state == State.INSTRUMENTAL;
         setState(State.LOADING, current);
 
@@ -958,7 +994,7 @@ public final class LyricsManager {
             if (refreshEmbeddedLyrics(id, searchTrack)) {
                 return;
             }
-            if (pollAndPublishNext(id, track)) {
+            if (pollAndPublishNext(id, track, wordSyncedFirst)) {
                 return;
             }
 
@@ -974,12 +1010,15 @@ public final class LyricsManager {
                 collectRemainingCandidates(id, queryTrack != null ? queryTrack : searchTrack,
                         providers, queryTrack != null);
 
-                if (pollAndPublishNext(id, track)) {
+                if (pollAndPublishNext(id, track, wordSyncedFirst)) {
                     return;
                 }
                 if (id == requestId.get()) {
                     phase2Done = true;
                 }
+            }
+            if (wordSyncedFirst && pollAndPublishNext(id, track, false)) {
+                return;
             }
 
             if (wrapToEmbeddedLyrics(id, searchTrack)) {
@@ -1083,11 +1122,12 @@ public final class LyricsManager {
                 || !LyricsMatch.fingerprint(current).equals(LyricsMatch.fingerprint(local));
     }
 
-    private boolean pollAndPublishNext(int id, TrackInfo track) {
+    /** @param onlyWordSynced Whether to leave candidates without word timings in the queue. */
+    private boolean pollAndPublishNext(int id, TrackInfo track, boolean onlyWordSynced) {
         while (true) {
             ScoredCandidate next;
             synchronized (candidateQueue) {
-                next = candidateQueue.poll();
+                next = onlyWordSynced ? pollWordSynced(candidateQueue) : candidateQueue.poll();
             }
             if (next == null) {
                 return false;
@@ -1102,6 +1142,19 @@ public final class LyricsManager {
                 return true;
             }
         }
+    }
+
+    /** The first candidate with word timings, which can be behind others that match the track better. */
+    @Nullable
+    static ScoredCandidate pollWordSynced(Queue<ScoredCandidate> queue) {
+        ScoredCandidate first = null;
+        for (ScoredCandidate candidate : queue) {
+            if (candidate.rank() == 2 && (first == null || candidate.compareTo(first) < 0)) {
+                first = candidate;
+            }
+        }
+        if (first != null) queue.remove(first);
+        return first;
     }
 
     private void collectRemainingCandidates(int id, TrackInfo track,
@@ -1219,13 +1272,6 @@ public final class LyricsManager {
             Logger.printInfo(() -> "LyricsPref skipped: filters keep out the remembered lyric");
             return false;
         }
-        if (Settings.LYRICS_WORD_SYNC.get()
-                && LyricsRequests.syncRank(raw) < 2
-                && queryTitle == null
-                && queue.isEmpty()) {
-            Logger.printInfo(() -> "LyricsPref skipped: stale auto-saved line-synced lyric while word sync is enabled");
-            return false;
-        }
         if (id != requestId.get()) {
             return false;
         }
@@ -1236,6 +1282,7 @@ public final class LyricsManager {
         searchQueryTitle = queryTitle;
         searchQueryArtist = queryArtist;
         preferredFingerprint = storedFingerprint;
+        chosenByUser = preference.chosenByUser();
         suppressForRequest = id;
         if (id != requestId.get()) {
             rememberPreferenceDisarmed();
@@ -1278,7 +1325,7 @@ public final class LyricsManager {
      * their brackets if they were not kept at the time. The lyric the provider sent still has them.
      */
     private Lyrics withOriginalBrackets(Lyrics remembered, TrackInfo track) {
-        if (!Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.get()) {
+        if (!Settings.preserveBackgroundBrackets()) {
             return remembered;
         }
         Lyrics original = LyricsCache.get(track, LyricsMatch.cacheSourceFor(remembered), preferenceVideoId);
@@ -1293,6 +1340,18 @@ public final class LyricsManager {
         searchQueryTitle = null;
         searchQueryArtist = null;
         preferredFingerprint = null;
+        chosenByUser = false;
+    }
+
+    /**
+     * Whether a lookup shows what it found in place of the remembered lyric. The provider with
+     * the word timings can have failed when the lyric was remembered, but a lyric the user picked
+     * stays.
+     */
+    static boolean replacesRemembered(@Nullable Lyrics found, @Nullable Lyrics remembered,
+                                      boolean chosenByUser, boolean wordSync) {
+        return wordSync && !chosenByUser && found != null && remembered != null
+                && LyricsRequests.syncRank(found) == 2 && LyricsRequests.syncRank(remembered) < 2;
     }
 
     /**
@@ -1411,6 +1470,7 @@ public final class LyricsManager {
         shownFingerprints.add(chosen);
         rememberedQueue = null;
         preferredFingerprint = chosen;
+        chosenByUser = true;
         // Holds back anything still arriving for this request from taking the screen instead.
         suppressForRequest = id;
 
@@ -1546,6 +1606,7 @@ public final class LyricsManager {
         String queryArtist = searchQueryArtist;
         String fingerprint = LyricsMatch.fingerprint(shown);
         List<String> queue = orderedQueueFingerprints();
+        final boolean chosen = chosenByUser;
         preferredFingerprint = fingerprint;
         // Pin the write to this generation so a queued write cannot land on another video.
         final int writeGeneration = rebindingGeneration;
@@ -1557,7 +1618,7 @@ public final class LyricsManager {
                 return;
             }
             LyricsCache.putPreference(videoId, track,
-                    queryTitle, queryArtist, shown, queue, fingerprint);
+                    queryTitle, queryArtist, shown, queue, fingerprint, chosen);
             if (writeBackSource != null
                     && writeBackSource != Lyrics.NOT_FOUND
                     && !writeBackSource.isEmpty()
@@ -1723,6 +1784,7 @@ public final class LyricsManager {
         setState(State.LOADING, current);
         suppressForRequest = -1;
         rememberedQueue = null;
+        chosenByUser = true;
         LyricsRequests.setCustomMatchMode(true);
         if (defaultTerms) {
             searchQueryTitle = null;
@@ -2189,6 +2251,7 @@ public final class LyricsManager {
         }
 
         failed[0] = round.threadFailed.get();
+        round.markUnansweredAsFailed();
         finishFetches(round.futures);
 
         Lyrics bestResult = display.bestResult;
@@ -2312,12 +2375,14 @@ public final class LyricsManager {
     }
 
     /** The requests of a lookup to the providers, and what is known of each provider after them. */
-    private final class FetchRound {
+    final class FetchRound {
         private final int id;
         /** The binding of the lookup, since the current track can change while the requests run. */
         private final LyricsProvider.RequestContext context = lookupContext;
         final CompletionService<ProviderFetch> service = new ExecutorCompletionService<>(fetchExecutor);
         final List<Future<ProviderFetch>> futures = new ArrayList<>();
+        /** The name of the provider each of the futures asks. */
+        private final List<String> asked = new ArrayList<>();
         final Set<String> attempted = ConcurrentHashMap.newKeySet();
         final Set<String> withResults = ConcurrentHashMap.newKeySet();
         final Set<String> failed = ConcurrentHashMap.newKeySet();
@@ -2339,6 +2404,19 @@ public final class LyricsManager {
 
         void submit(VariantQuery query, LyricsProvider provider) {
             futures.add(submitFetch(id, service, () -> fetch(provider, query)));
+            asked.add(provider.name());
+        }
+
+        /**
+         * A provider that did not answer before the lookup ended can still have lyrics, so it
+         * must not be saved as one that has none.
+         */
+        void markUnansweredAsFailed() {
+            for (int i = 0; i < futures.size(); i++) {
+                if (!futures.get(i).isDone()) {
+                    failed.add(asked.get(i));
+                }
+            }
         }
 
         @Nullable
@@ -2508,7 +2586,8 @@ public final class LyricsManager {
             return;
         }
 
-        if (suppressForRequest == id) {
+        if (suppressForRequest == id && !replacesRemembered(raw, currentLyrics, chosenByUser,
+                Settings.LYRICS_WORD_SYNC.get())) {
             if (raw != null && raw != Lyrics.NOT_FOUND && !raw.isEmpty()) {
                 enqueueWhileSuppressed(raw, prepared);
             }
@@ -2640,7 +2719,7 @@ public final class LyricsManager {
      */
     private Lyrics prepareForDisplay(Lyrics lyrics) {
         final boolean splitBackground = Settings.LYRICS_SPLIT_BACKGROUND.get();
-        final boolean preserveBrackets = splitBackground && Settings.LYRICS_PRESERVE_BACKGROUND_BRACKETS.get();
+        final boolean preserveBrackets = Settings.preserveBackgroundBrackets();
         String cacheKey = null;
         if (lyrics != null && lyrics != Lyrics.NOT_FOUND && !lyrics.isEmpty()) {
             // Split, bracket preservation, and section labels change the output, so all belong in the cache key.
@@ -2965,8 +3044,8 @@ public final class LyricsManager {
         default void onTrackTransition(boolean transitioning) {
         }
 
-        /** Called when the temporary offset changes outside the panel's own drag. */
-        default void onTemporaryOffsetChanged(int offsetMs) {
+        /** Called when the offset of the song or of the audio output changes. */
+        default void onOffsetChanged() {
         }
     }
 
