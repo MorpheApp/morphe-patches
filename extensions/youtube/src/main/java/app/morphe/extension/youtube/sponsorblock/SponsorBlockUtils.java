@@ -49,6 +49,7 @@ import app.morphe.extension.shared.sponsorblock.objects.SponsorSegment;
 import app.morphe.extension.shared.sponsorblock.objects.SponsorSegment.SegmentVote;
 import app.morphe.extension.shared.sponsorblock.requests.SBRequester;
 import app.morphe.extension.shared.sponsorblock.requests.SBRequester.SegmentSubmitAction;
+import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.ChoiceGroup;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
@@ -370,6 +371,7 @@ public class SponsorBlockUtils {
                             : formatTimeRange(segment.start, segment.end);
                     LinearLayout row = createVoteRow(context, dialog, segment.category.getTitleWithColorDot(),
                             time, segment.UUID, segment.votes, segment.isLocked, userVotes.get(segment.UUID));
+                    setRowSeek(row, dialog, segment.start);
                     // Highlight segments cannot change category.
                     if (!isHighlight) {
                         VoteRow.addButton(row, "pencil", str("morphe_sb_vote_category"), false, () -> {
@@ -385,10 +387,12 @@ public class SponsorBlockUtils {
             SponsorChapter[] chapters = SegmentPlaybackController.getChapters();
             if (chapters != null) {
                 for (SponsorChapter chapter : chapters) {
-                    listLayout.addView(createVoteRow(context, dialog,
+                    LinearLayout row = createVoteRow(context, dialog,
                             str("morphe_sb_vote_chapter_title", chapter.title),
                             formatTimeRange(chapter.start, chapter.end),
-                            chapter.UUID, chapter.votes, chapter.isLocked, userVotes.get(chapter.UUID)));
+                            chapter.UUID, chapter.votes, chapter.isLocked, userVotes.get(chapter.UUID));
+                    setRowSeek(row, dialog, chapter.start);
+                    listLayout.addView(row);
                 }
             }
 
@@ -408,6 +412,15 @@ public class SponsorBlockUtils {
         } catch (Exception ex) {
             Logger.printException(() -> "showSegmentsSheet failure", ex);
         }
+    }
+
+    private static void setRowSeek(LinearLayout row, SheetBottomDialog.SlideDialog dialog, long positionMs) {
+        row.setBackgroundResource(ThemeUtils.getThemeResourceId(row.getContext(),
+                android.R.attr.selectableItemBackground));
+        row.setOnClickListener(v -> {
+            dialog.dismiss();
+            VideoInformation.seekTo(positionMs);
+        });
     }
 
     private static LinearLayout createVoteRow(Context context, SheetBottomDialog.SlideDialog dialog,
