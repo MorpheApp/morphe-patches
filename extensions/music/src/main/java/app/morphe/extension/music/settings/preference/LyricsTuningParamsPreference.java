@@ -11,12 +11,13 @@ import android.content.Context;
 import android.util.AttributeSet;
 
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.shared.settings.preference.JsonDictPreference;
 
-/** Advanced JSON editor for {@link Settings#LYRICS_TUNING_PARAMS}. */
+/** Visual key-value editor for {@link Settings#LYRICS_TUNING_PARAMS}. */
 @SuppressWarnings("unused")
-public class LyricsTuningParamsPreference extends LyricsTextPreference {
+public class LyricsTuningParamsPreference extends JsonDictPreference {
 
     public LyricsTuningParamsPreference(Context context, AttributeSet attrs) {
-        super(context, attrs, Settings.LYRICS_TUNING_PARAMS, 10, 24);
+        super(context, attrs, Settings.LYRICS_TUNING_PARAMS);
     }
 }
