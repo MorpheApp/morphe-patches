@@ -8,11 +8,19 @@
 package app.morphe.extension.shared.settings.preference;
 
 import android.content.Context;
+import android.preference.Preference;
+import android.preference.PreferenceCategory;
+import android.preference.PreferenceGroup;
+import android.preference.PreferenceScreen;
+import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.util.TypedValue;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 import app.morphe.extension.shared.ui.Dim;
 
@@ -23,8 +31,58 @@ import app.morphe.extension.shared.ui.Dim;
 @SuppressWarnings({"unused", "deprecation"})
 public class SettingsGroupCategory extends TitledPreferenceCategory {
 
+    private static final String SUB_FOLDER_SEPARATOR = " · ";
+
     public SettingsGroupCategory(Context context, AttributeSet attrs) {
         super(context, attrs);
+    }
+
+    /**
+     * Visually displays each root {@link PreferenceScreen}'s real localized sub-screens
+     * and titled categories beneath it inside a {@link SettingsGroupCategory}.
+     * Preserves existing entries, theme colors, fonts, icons, and dividers.
+     */
+    static void displaySubFolders(PreferenceGroup root) {
+        for (int i = 0, groupCount = root.getPreferenceCount(); i < groupCount; i++) {
+            if (!(root.getPreference(i) instanceof SettingsGroupCategory group)) {
+                continue;
+            }
+            for (int j = 0, prefCount = group.getPreferenceCount(); j < prefCount; j++) {
+                if (!(group.getPreference(j) instanceof PreferenceScreen screen)) {
+                    continue;
+                }
+                if (!TextUtils.isEmpty(screen.getSummary())) {
+                    continue;
+                }
+                Set<String> labels = new LinkedHashSet<>();
+                collectSubFolderLabels(screen, labels);
+                if (!labels.isEmpty()) {
+                    screen.setSummary(TextUtils.join(SUB_FOLDER_SEPARATOR, labels));
+                }
+            }
+        }
+    }
+
+    private static void collectSubFolderLabels(PreferenceGroup group, Set<String> labels) {
+        for (int i = 0, count = group.getPreferenceCount(); i < count; i++) {
+            Preference child = group.getPreference(i);
+            if (child instanceof ScreenInfoCategory) {
+                continue;
+            }
+            if (child instanceof NoTitlePreferenceCategory noTitleGroup) {
+                collectSubFolderLabels(noTitleGroup, labels);
+                continue;
+            }
+            if (child instanceof PreferenceScreen || child instanceof PreferenceCategory) {
+                CharSequence rawTitle = NewIndicatorSpan.removeFrom(child.getTitle());
+                if (rawTitle != null) {
+                    String title = rawTitle.toString().trim();
+                    if (!title.isEmpty()) {
+                        labels.add(title);
+                    }
+                }
+            }
+        }
     }
 
     @Override

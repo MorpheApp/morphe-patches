@@ -353,6 +353,7 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
         // Before sorting, which goes by the translated titles.
         PreferenceTranslations.translate(getResources(), identifier, screen);
         sortPreferenceGroups(screen);
+        SettingsGroupCategory.displaySubFolders(screen);
         Utils.setPreferenceTitlesToMultiLine(screen);
     }
 
