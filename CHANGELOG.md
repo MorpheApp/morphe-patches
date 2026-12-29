@@ -1,3 +1,44 @@
+## [2.9.0-dev.5](https://github.com/MorpheApp/morphe-patches/compare/v2.9.0-dev.4...v2.9.0-dev.5) (2026-12-29)
+
+### ✨ New Features
+
+* **Reddit - Post side panel:** Add refresh button to the post bottom sheet ([#7257](https://github.com/MorpheApp/morphe-patches/issues/7257)) ([d1abe3b](https://github.com/MorpheApp/morphe-patches/commit/d1abe3be1df33311364d19516d3918752e907c70))
+* **Reddit - Settings:** Group appearance settings on one page ([#7275](https://github.com/MorpheApp/morphe-patches/issues/7275)) ([19506f9](https://github.com/MorpheApp/morphe-patches/commit/19506f9cccac40132dfcf9b9b7aae1785fe183a0))
+* **Reddit:** Add `Post card style` patch ([#7245](https://github.com/MorpheApp/morphe-patches/issues/7245)) ([3db1462](https://github.com/MorpheApp/morphe-patches/commit/3db146275bf5bc7d7f4da845b63796dfc264082a))
+* **Reddit:** Add option to show the activity of hidden profiles ([#7238](https://github.com/MorpheApp/morphe-patches/issues/7238)) ([68b6811](https://github.com/MorpheApp/morphe-patches/commit/68b68110aaf7db932b06b2e37e9d3f2c9dd6a538))
+* **Reddit:** Show comments from users who blocked you ([#7240](https://github.com/MorpheApp/morphe-patches/issues/7240)) ([0ebb4b5](https://github.com/MorpheApp/morphe-patches/commit/0ebb4b5d2f29a7189dece4cba3fdf042370c69d3))
+* **Settings - Credits:** Blur the header and float the buttons ([39db4de](https://github.com/MorpheApp/morphe-patches/commit/39db4dea862c3589a9559d4b8fe0bfad03122c29))
+* **YouTube - Captions:** Remember caption choices by channel ([#6750](https://github.com/MorpheApp/morphe-patches/issues/6750)) ([bcde0d8](https://github.com/MorpheApp/morphe-patches/commit/bcde0d8702d307e34cf19761191dfe4f48f049e0))
+* **YouTube - Glass player control buttons:** Draw the timestamp, chapter and most replayed labels of the seekbar thumbnails as glass or liquid glass, with the settings of the player buttons ([137ce9e](https://github.com/MorpheApp/morphe-patches/commit/137ce9e0b77ab49a90a48d228c10c25423373ecb))
+* **YouTube - Liquid glass:** Add an option to draw the glass top bar of the Home feed as liquid glass ([f6384c2](https://github.com/MorpheApp/morphe-patches/commit/f6384c2322199cda904941aa0b5fc4bf60ed76be))
+* **YouTube Music - Hide layout components:** Add `Hide player arrows` setting ([#7253](https://github.com/MorpheApp/morphe-patches/issues/7253)) ([d861fa1](https://github.com/MorpheApp/morphe-patches/commit/d861fa10b07c26582f5b04deda1500d6e17947d5))
+* **YouTube Music - Third-party lyrics:** per-device offset, advanced parameters JSON ([#7173](https://github.com/MorpheApp/morphe-patches/issues/7173)) ([4f93ede](https://github.com/MorpheApp/morphe-patches/commit/4f93ede90c8c6e86c6d52524cd675de3cea8f300))
+* **YouTube Music:** Cloud backup and sync for "Smart downloads" ([#7246](https://github.com/MorpheApp/morphe-patches/issues/7246)) ([f7040c3](https://github.com/MorpheApp/morphe-patches/commit/f7040c3ec46186879ca205fedeb66fc2cc210636))
+* **YouTube:** Add `Glass top bar` patch ([#7239](https://github.com/MorpheApp/morphe-patches/issues/7239)) ([4abf172](https://github.com/MorpheApp/morphe-patches/commit/4abf172277822ef6a97ff8648ac7555d7565d438))
+* **YouTube:** Add `Shorts duration` patch ([#7249](https://github.com/MorpheApp/morphe-patches/issues/7249)) ([22c456d](https://github.com/MorpheApp/morphe-patches/commit/22c456d85deed59a237bdbecd5daf10c6f8646fe))
+* **YouTube:** Add automatic fullscreen video alignment to avoid camera cutouts ([#7165](https://github.com/MorpheApp/morphe-patches/issues/7165)) ([8a6505d](https://github.com/MorpheApp/morphe-patches/commit/8a6505d35ca61844268a9265b8a02ecaaf425292))
+
+### 🐛 Bug Fixes
+
+* **Reddit - Post quick buttons:** Run actions without showing the share sheet ([#7252](https://github.com/MorpheApp/morphe-patches/issues/7252)) ([ee58a0b](https://github.com/MorpheApp/morphe-patches/commit/ee58a0b37923f5a60657f0d224cdc5ad416a0d7f))
+* **Reddit:** Keywords and Flair filters ([#7236](https://github.com/MorpheApp/morphe-patches/issues/7236)) ([9babe47](https://github.com/MorpheApp/morphe-patches/commit/9babe4770102da81c8802533e8c05b7f914d3a4f))
+* **YouTube - App refresh rate:** Refresh rate changes back during playback, or stays limited after the display was limited, such as with the power saving mode ([#7271](https://github.com/MorpheApp/morphe-patches/issues/7271)) ([b92b5dd](https://github.com/MorpheApp/morphe-patches/commit/b92b5dd8747f1b0404530489dc0e7e6e958d8b85))
+* **YouTube - Casting:** Reduce quality drops on high-latency connections ([#7235](https://github.com/MorpheApp/morphe-patches/issues/7235)) ([7bcf46c](https://github.com/MorpheApp/morphe-patches/commit/7bcf46c329bc5447811f97890801e7b10089512b))
+* **YouTube - Glass player control buttons:** Buttons show the last frame of the ended video if the miniplayer shows the next video with an element instead of a thumbnail ([#7254](https://github.com/MorpheApp/morphe-patches/issues/7254)) ([a6de9d1](https://github.com/MorpheApp/morphe-patches/commit/a6de9d1ea3bcb76cfce85ed14cde04bec7fec2ea))
+* **YouTube - Glass player control buttons:** Buttons show the last frame of the ended video instead of the thumbnail of the next video in the miniplayer, and while the next video loads ([#7254](https://github.com/MorpheApp/morphe-patches/issues/7254)) ([bcf1cd9](https://github.com/MorpheApp/morphe-patches/commit/bcf1cd9623a38fcc60163df182c0eff083adf290))
+* **YouTube - Glass player control buttons:** Liquid glass of the miniplayer buttons is black instead of showing the video ([a5dfa43](https://github.com/MorpheApp/morphe-patches/commit/a5dfa4300da038f9242593ab6a0228bb49bb4ba9))
+* **YouTube - Hide layout components:** "Unwatched" button of the channel videos is drawn over the player and the miniplayer ([#7258](https://github.com/MorpheApp/morphe-patches/issues/7258)) ([1fc9591](https://github.com/MorpheApp/morphe-patches/commit/1fc959176ac73f1b072300a5302e8dc24331fe32))
+* **YouTube - Hide Shorts components:** Join and Subscribe buttons are not hidden if the server turns on RenderNext outside of the element of the Shorts overlay ([#7263](https://github.com/MorpheApp/morphe-patches/issues/7263)) ([987e5a5](https://github.com/MorpheApp/morphe-patches/commit/987e5a5b5073468a674e03a06fedf8a90df4fbf7))
+* **YouTube - Hold gesture:** Slide to seek does not work if the hold gesture is on ([#7264](https://github.com/MorpheApp/morphe-patches/issues/7264)) ([ebd3f04](https://github.com/MorpheApp/morphe-patches/commit/ebd3f04c49a46e59673e6605c3dfe02144ba11ef))
+* **YouTube - Interface ambient colors:** Header of a playlist is black while it slides out with back, such as Watch later ([1560f89](https://github.com/MorpheApp/morphe-patches/commit/1560f8909058e1f5bac37777d08e6a05095acdf7))
+* **YouTube - Navigation bar:** Create a Short and Upload do nothing with "Swap Create button with Notifications button" ([#7260](https://github.com/MorpheApp/morphe-patches/issues/7260)) ([39f4590](https://github.com/MorpheApp/morphe-patches/commit/39f4590222bdbc6e793a88b586042a5cc2fef031))
+* **YouTube - Playback speed:** Shorts stay at the faster speed after holding and releasing, if YouTube has its own speed lock enabled for the account ([#7270](https://github.com/MorpheApp/morphe-patches/issues/7270)) ([d6e0894](https://github.com/MorpheApp/morphe-patches/commit/d6e089479f0b05daa5df277fe389e0e4b23b78e3))
+* **YouTube - Restore home feed:** Undo button is not shown if all toolbar icons are hidden ([#7268](https://github.com/MorpheApp/morphe-patches/issues/7268)) ([08b708e](https://github.com/MorpheApp/morphe-patches/commit/08b708e23f6fb6166c34688c4d9c8e6e4c042347))
+* **YouTube - Restore old action bar:** Loading spinner stays in the fullscreen quick actions with the classic layouts ([#6704](https://github.com/MorpheApp/morphe-patches/issues/6704)) ([1bcefb8](https://github.com/MorpheApp/morphe-patches/commit/1bcefb85470d8680bf220fbef2c89e97a1cbf836))
+* **YouTube - Shorts action buttons:** Clear screen and download icons are huge on Shorts the app plays from its offline buffer ([#7241](https://github.com/MorpheApp/morphe-patches/issues/7241)) ([ae732d2](https://github.com/MorpheApp/morphe-patches/commit/ae732d289f8b95b3b4dca2232078c338ac89eb61))
+* **YouTube - Shorts action buttons:** Clear screen and download icons are not visible on a white video ([#7241](https://github.com/MorpheApp/morphe-patches/issues/7241)) ([8eced8c](https://github.com/MorpheApp/morphe-patches/commit/8eced8ce36914f31bc2d976da843187cfd30fe85))
+* **YouTube:** Buttons of the playback speed menu turn white and stay white after they are pressed ([#4000](https://github.com/MorpheApp/morphe-patches/issues/4000)) ([f43a5c4](https://github.com/MorpheApp/morphe-patches/commit/f43a5c4385d04b3c6f8ce62066fc859c1481eda2))
+
 ## [2.9.0-dev.4](https://github.com/MorpheApp/morphe-patches/compare/v2.9.0-dev.3...v2.9.0-dev.4) (2026-12-28)
 
 ### ✨ New Features
