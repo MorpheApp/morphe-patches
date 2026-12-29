@@ -5,7 +5,7 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.youtube.patches.liquidglass;
+package app.morphe.extension.shared.ui.glass.liquid;
 
 import android.graphics.Canvas;
 import android.graphics.Paint;
@@ -27,11 +27,9 @@ import java.util.List;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ui.TranslucentDrawable;
 import app.morphe.extension.shared.ui.glass.GlassBackdrop;
-import app.morphe.extension.youtube.patches.NavigationBarPatch;
-import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Params;
-import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Style;
-import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Surface;
-import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlassEngine.Params;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlassEngine.Style;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlassEngine.Surface;
 
 /**
  * Handles the touches of the liquid glass navigation bar: the search button next to the capsule, and holding or
@@ -76,6 +74,11 @@ final class LiquidGlassTabLens extends TranslucentDrawable {
     private static final int TINT_LIGHT = 0xFFFFFFFF;
 
     private final LiquidGlassCapsule glass;
+    /**
+     * What the touches do, or null if the bar is never touched here.
+     */
+    @Nullable
+    private final LiquidGlassPlace.TabActions actions;
     private final Surface surface = new Surface();
     private final Params params = new Params();
     private final RectF bounds = new RectF();
@@ -121,8 +124,9 @@ final class LiquidGlassTabLens extends TranslucentDrawable {
     @Nullable
     private View hovered;
 
-    LiquidGlassTabLens(LiquidGlassCapsule glass) {
+    LiquidGlassTabLens(LiquidGlassCapsule glass, @Nullable LiquidGlassPlace.TabActions actions) {
         this.glass = glass;
+        this.actions = actions;
     }
 
     /**
@@ -149,6 +153,7 @@ final class LiquidGlassTabLens extends TranslucentDrawable {
      */
     @Nullable
     MotionEvent onTouch(View touchedBar, MotionEvent event) {
+        if (actions == null) return event;
         final float x = event.getX();
         final float y = event.getY();
         final float density = touchedBar.getResources().getDisplayMetrics().density;
@@ -162,14 +167,14 @@ final class LiquidGlassTabLens extends TranslucentDrawable {
                     touchedBar.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
                     return null;
                 }
-                if (Settings.LIQUID_GLASS_HOLD_DRAG_TABS.get() && glass.capsule.contains(x, y)) {
+                if (actions.isTabDragEnabled() && glass.capsule.contains(x, y)) {
                     bar = touchedBar;
                     pressed = true;
                     downX = touchX = x;
                     downY = touchY = y;
                     touchedBar.invalidate();
                     // A button with a long press of its own only gets the lens with a drag.
-                    if (!NavigationBarPatch.hasTabLongPress(touchedBar, event)) {
+                    if (!actions.hasTabLongPress(touchedBar, event)) {
                         touchedBar.postDelayed(holdRunnable, HOLD_MS);
                     }
                 }
@@ -204,7 +209,7 @@ final class LiquidGlassTabLens extends TranslucentDrawable {
                     searchTouched = false;
                     setSearchPressed(touchedBar, false);
                     if (contains(glass.search, x, y, SEARCH_HOLD_ROOM_DP * density)) {
-                        NavigationBarPatch.openSearch(touchedBar);
+                        actions.openSearch(touchedBar);
                     }
                     return null;
                 }
@@ -421,19 +426,29 @@ final class LiquidGlassTabLens extends TranslucentDrawable {
         return !dragging || lift < 1 || springsMoving;
     }
 
-    private float targetWidth(float density) {
-        final RectF capsule = glass.capsule;
-        final float capMax = Math.max(1f, Math.min(capsule.width() * MAX_WIDTH_FRACTION, MAX_WIDTH_DP * density));
-        final float tabCount = Math.max(1, buttons.size());
-        final float scaledTabWidth = capsule.width() / tabCount + TAB_PAD_DP * 1.4f * density;
+    /**
+     * @return The width of the lens while it does not move, a little wider than a button.
+     */
+    static float getWidth(float barWidth, int buttonCount, float density) {
+        final float capMax = Math.max(1f, Math.min(barWidth * MAX_WIDTH_FRACTION, MAX_WIDTH_DP * density));
+        final float scaledTabWidth = barWidth / Math.max(1, buttonCount) + TAB_PAD_DP * 1.4f * density;
         final float minW = Math.min(capMax, MIN_WIDTH_DP * density);
         return LiquidGlassEngine.clamp(scaledTabWidth, minW, capMax);
+    }
+
+    /**
+     * The lens is as high as the bar at rest, and a little higher while it is lifted.
+     *
+     * @param lift How far the lens is lifted, from 0 to 1.
+     */
+    static float getHeight(float barHeight, float lift) {
+        return barHeight * (0.95f + 0.11f * lift);
     }
 
     private boolean stepEdges(@Nullable View touchedBar, float seconds, float density) {
         if (touchedBar == null) return false;
         final RectF capsule = glass.capsule;
-        final float baseWidth = targetWidth(density);
+        final float baseWidth = getWidth(capsule.width(), buttons.size(), density);
         final float minLeft = capsule.left - 1.5f * density;
         final float maxRight = capsule.right + 1.5f * density;
         final float clampedCenter = LiquidGlassEngine.clamp(targetX, minLeft + baseWidth / 2f, maxRight - baseWidth / 2f);
@@ -484,10 +499,8 @@ final class LiquidGlassTabLens extends TranslucentDrawable {
         RectF capsule = glass.capsule;
         final boolean isDark = glass.isDark;
         final float raised = LiquidGlassEngine.clamp(overshoot(lift), 0f, 1.06f);
-        // Match the Apple reference proportions: flush at rest (~0.96x), subtly lifted (~1.06x) when sliding,
-        // with gentle volume-preserving vertical squash proportional to horizontal velocity stretch.
-        final float heightScale = (0.95f + 0.11f * raised) * (1f - 0.045f * stretch);
-        final float height = Math.max(1f, capsule.height() * heightScale);
+        // A stretched lens is squashed a little, so it keeps its volume.
+        final float height = Math.max(1f, getHeight(capsule.height(), raised) * (1f - 0.045f * stretch));
         final float centerY = capsule.centerY();
         bounds.set(lensLeft, centerY - height / 2f, lensRight, centerY + height / 2f);
         final float radius = Math.min(bounds.width(), bounds.height()) / 2f;
@@ -500,11 +513,7 @@ final class LiquidGlassTabLens extends TranslucentDrawable {
         params.getArea(bounds, density, area);
         final boolean drawn = surface.render(canvas, bounds, area, density, params, backdrop -> {
             glass.drawBackdrop(backdrop);
-            // Match the outer bar's frosted glass plane behind the crisp live icons/labels
-            // so the optical droplet refracts clean icons instead of a raw un-tinted page cutout.
-            backdrop.drawColor(LiquidGlassEngine.withAlpha(
-                    isDark ? LiquidGlassCapsule.TINT_DARK : LiquidGlassCapsule.TINT_LIGHT,
-                    (isDark ? 0.48f : 0.68f) * LiquidGlassSettings.getReadabilityTint()));
+            drawBarTint(backdrop, isDark);
             ViewGroup group = LiquidGlassCapsule.getButtons(touchedBar);
             if (LiquidGlassEngine.SUPPORTED && group != null) GlassBackdrop.drawLive(backdrop, group, null);
         });
@@ -517,6 +526,16 @@ final class LiquidGlassTabLens extends TranslucentDrawable {
     }
 
     /**
+     * Match the outer bar's frosted glass plane behind the crisp live icons/labels
+     * so the optical droplet refracts clean icons instead of a raw un-tinted page cutout.
+     */
+    static void drawBarTint(Canvas backdrop, boolean isDark) {
+        backdrop.drawColor(LiquidGlassEngine.withAlpha(
+                isDark ? LiquidGlassCapsule.TINT_DARK : LiquidGlassCapsule.TINT_LIGHT,
+                (isDark ? 0.48f : 0.68f) * LiquidGlass.getReadabilityTint()));
+    }
+
+    /**
      * Crystal-clear Apple Liquid Glass droplet optics: zero blur, strong curved meniscus refraction
      * that bends and mirrors the live icons/labels beneath it, crisp 5-tap dispersion on letter edges,
      * specular Fresnel catchlights, and a delicate floating shadow.
@@ -526,7 +545,7 @@ final class LiquidGlassTabLens extends TranslucentDrawable {
         params.lensMode = true;
         params.isDark = isDark;
         params.tintColor = isDark ? TINT_DARK : TINT_LIGHT;
-        params.tintAlpha = (isDark ? 0.09f : 0.05f) * LiquidGlassSettings.getReadabilityTint();
+        params.tintAlpha = (isDark ? 0.09f : 0.05f) * LiquidGlass.getReadabilityTint();
         params.shiftPx = 19.0f * density;
         params.dispPx = 3.2f * density;
         params.frostPx = 0f;

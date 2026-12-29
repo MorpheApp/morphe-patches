@@ -5,7 +5,7 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.youtube.patches.liquidglass;
+package app.morphe.extension.shared.ui.glass.liquid;
 
 import android.graphics.RectF;
 import android.os.SystemClock;
@@ -62,7 +62,7 @@ final class LiquidGlassBubble {
             left = LiquidGlassEngine.clamp(left + leftSpeed * seconds, minLeft, maxRight);
             right = LiquidGlassEngine.clamp(right + rightSpeed * seconds,
                     Math.min(left + MIN_WIDTH_DP * density, maxRight), maxRight);
-            moving = !isArrived(bounds.left - left, leftSpeed) || !isArrived(bounds.right - right, rightSpeed);
+            moving = isMoving(bounds.left - left, leftSpeed) || isMoving(bounds.right - right, rightSpeed);
         }
         lastStep = now;
         placed = true;
@@ -87,8 +87,8 @@ final class LiquidGlassBubble {
                 : distance * BACK_STIFFNESS - speed * BACK_DAMPING;
     }
 
-    private static boolean isArrived(float distance, float speed) {
-        return Math.abs(distance) < ARRIVED_DISTANCE && Math.abs(speed) < ARRIVED_SPEED;
+    private static boolean isMoving(float distance, float speed) {
+        return Math.abs(distance) >= ARRIVED_DISTANCE || Math.abs(speed) >= ARRIVED_SPEED;
     }
 
     /**

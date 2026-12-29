@@ -51,8 +51,10 @@ import app.morphe.extension.shared.ui.ViewParents;
 import app.morphe.extension.shared.ui.WindowListeners;
 import app.morphe.extension.shared.ui.glass.GlassBackdrop;
 import app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable;
+import app.morphe.extension.shared.ui.glass.GlassStyle;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlassNavBar;
 import app.morphe.extension.youtube.patches.GlassPlayerControlsPatch.VideoCopy;
-import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassNavBar;
+import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassSettings;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.VideoSurfaces;
 
@@ -61,7 +63,7 @@ public final class SnackbarPatch {
 
     private static final boolean HIDE_SNACKBAR = Settings.HIDE_SNACKBAR.get();
 
-    private static final boolean GLASS = !HIDE_SNACKBAR && Settings.SNACKBAR_GLASS.get();
+    private static final boolean GLASS = !HIDE_SNACKBAR && GlassStyle.isShown(Settings.SNACKBAR_GLASS);
 
     /**
      * If the snackbars do not have the colors of the app. The glass is used instead of the custom colors.
@@ -405,7 +407,7 @@ public final class SnackbarPatch {
                     lastY = location[1];
                     snackbar.invalidate();
                 }
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && video != null) video.update();
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) video.update();
                 return true;
             };
             WindowListeners.addWhileAttached(snackbar,
@@ -437,7 +439,7 @@ public final class SnackbarPatch {
 
         @Override
         public boolean drawCapsule(GlassCapsuleDrawable drawable, Canvas canvas, RectF capsule) {
-            return LiquidGlassNavBar.drawSnackbar(drawable, this, canvas, capsule);
+            return LiquidGlassNavBar.draw(LiquidGlassSettings.SNACKBAR, drawable, this, canvas, capsule);
         }
 
         @Nullable

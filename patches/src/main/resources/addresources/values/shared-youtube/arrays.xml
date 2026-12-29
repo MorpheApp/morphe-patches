@@ -14,6 +14,18 @@
         <item>EXTERNAL</item>
     </string-array>
 
+    <!-- layout.liquidglass.baseLiquidGlassPatch -->
+    <string-array name="morphe_glass_style_entries">
+        <item>@string/morphe_settings_button_entry_off</item>
+        <item>@string/morphe_glass_style_entry_frosted</item>
+        <item>@string/morphe_glass_style_entry_liquid</item>
+    </string-array>
+    <string-array name="morphe_glass_style_entry_values">
+        <item>OFF</item>
+        <item>FROSTED</item>
+        <item>LIQUID</item>
+    </string-array>
+
     <!-- Since the 30fps looks bad, and the 2/5 second styles are not useful
          (YouTube closes the animation as soon as the feed is loaded),
          only the 60fps 1 second styles are exposed in the settings.

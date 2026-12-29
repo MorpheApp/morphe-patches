@@ -104,6 +104,14 @@ public final class GlassCapsuleDrawable extends Drawable {
         }
 
         /**
+         * @return If the views drawn before the capsule are what is seen behind it. If not, such as over a background
+         *         of a parent of the view, liquid glass does not bend it and lets it show through.
+         */
+        default boolean canCopyBackdrop() {
+            return true;
+        }
+
+        /**
          * @return Draws in place of the videos behind the capsule, or null if they are left out.
          */
         @Nullable
@@ -765,7 +773,7 @@ public final class GlassCapsuleDrawable extends Drawable {
     /**
      * @return The left of the tab in the coordinates of the view, or NaN if the tab is not visible.
      */
-    private float getTabLeft(View tab) {
+    public float getTabLeft(View tab) {
         View root = host.getTabCoordinateRoot();
         return root == null
                 ? GlassNavigationBarLayout.getLeftIn(tab, view)
@@ -775,7 +783,7 @@ public final class GlassCapsuleDrawable extends Drawable {
     /**
      * @return The top of the tab in the coordinates of the view.
      */
-    private int getTabTop(View tab) {
+    public int getTabTop(View tab) {
         View root = host.getTabCoordinateRoot();
         return root == null
                 ? GlassNavigationBarLayout.getTopIn(tab, view)

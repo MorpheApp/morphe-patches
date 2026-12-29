@@ -140,28 +140,6 @@ val navigationBarPatch = patch(
                             SwitchPreference("morphe_music_hide_navigation_bar", titleKey = "morphe_hide_navigation_bar_title"),
                             SwitchPreference("morphe_music_hide_navigation_bar_labels", titleKey = "morphe_hide_navigation_button_labels_title")
                         )
-                    ),
-                    PreferenceCategory(
-                        key = "morphe_music_navigation_bar_glass_category",
-                        titleKey = "morphe_glass_category_title",
-                        sorting = Sorting.UNSORTED,
-                        preferences = setOf(
-                            SwitchPreference("morphe_music_navigation_bar_glass", titleKey = "morphe_navigation_bar_glass_title", summary = true),
-                            // Height, width, button spacing, opacity and rim brightness, with a preview.
-                            NonInteractivePreference(
-                                key = "morphe_music_navigation_bar_glass_height",
-                                titleKey = "morphe_music_navigation_bar_glass_size_title",
-                                summaryKey = "morphe_music_navigation_bar_glass_size_summary",
-                                tag = "app.morphe.extension.music.settings.preference.MusicGlassNavigationBarPreference",
-                                selectable = true
-                            ),
-                            SwitchPreference("morphe_music_navigation_bar_glass_full_width", summary = true),
-                            SwitchPreference("morphe_music_navigation_bar_glass_round", summary = true),
-                            seekBarPreference("morphe_music_navigation_bar_glass_blur"),
-                            SwitchPreference("morphe_music_navigation_bar_glass_light", summary = true),
-                            SwitchPreference("morphe_music_navigation_bar_glass_album_tint", summary = true),
-                            SwitchPreference("morphe_music_navigation_bar_glass_hide_indicator", summary = true)
-                        )
                     )
                 )
             )
@@ -171,7 +149,25 @@ val navigationBarPatch = patch(
             SwitchPreference("morphe_music_back_opens_home", summary = true)
         )
 
-        PreferenceScreen.MINIPLAYER_GLASS.addPreferences(
+        PreferenceScreen.GLASS_NAVIGATION_BAR.addPreferences(
+            SwitchPreference("morphe_music_navigation_bar_glass", titleKey = "morphe_navigation_bar_glass_title", summary = true),
+            // Height, width, button spacing, opacity and rim brightness, with a preview.
+            NonInteractivePreference(
+                key = "morphe_music_navigation_bar_glass_height",
+                titleKey = "morphe_music_navigation_bar_glass_size_title",
+                summaryKey = "morphe_music_navigation_bar_glass_size_summary",
+                tag = "app.morphe.extension.music.settings.preference.MusicGlassNavigationBarPreference",
+                selectable = true
+            ),
+            SwitchPreference("morphe_music_navigation_bar_glass_full_width", summary = true),
+            SwitchPreference("morphe_music_navigation_bar_glass_round", summary = true),
+            seekBarPreference("morphe_music_navigation_bar_glass_blur"),
+            SwitchPreference("morphe_music_navigation_bar_glass_light", summary = true),
+            SwitchPreference("morphe_music_navigation_bar_glass_album_tint", summary = true),
+            SwitchPreference("morphe_music_navigation_bar_glass_hide_indicator", summary = true)
+        )
+
+        PreferenceScreen.GLASS_MINIPLAYER.addPreferences(
             SwitchPreference("morphe_music_miniplayer_glass", summary = true),
             SwitchPreference("morphe_music_miniplayer_glass_merge_navigation_bar", summary = true),
             SwitchPreference("morphe_music_miniplayer_glass_normal_in_panels", summary = true),

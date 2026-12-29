@@ -13,6 +13,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.settings.preference.ColorListPreference;
+import app.morphe.extension.shared.ui.glass.GlassStyle;
 
 @SuppressWarnings("unused")
 public class ChangeMiniplayerColorPatch {
@@ -70,8 +71,8 @@ public class ChangeMiniplayerColorPatch {
      */
     public static boolean changeMiniplayerColor() {
         return changeColor()
-                || (Settings.MINIPLAYER_GLASS.get() && Settings.MINIPLAYER_GLASS_ALBUM_TINT.get())
-                || (Settings.NAVIGATION_BAR_GLASS.get() && Settings.NAVIGATION_BAR_GLASS_ALBUM_TINT.get());
+                || (GlassStyle.isShown(Settings.MINIPLAYER_GLASS) && Settings.MINIPLAYER_GLASS_ALBUM_TINT.get())
+                || (GlassStyle.isShown(Settings.NAVIGATION_BAR_GLASS) && Settings.NAVIGATION_BAR_GLASS_ALBUM_TINT.get());
     }
 
     private static boolean isColorChosen() {
@@ -82,7 +83,7 @@ public class ChangeMiniplayerColorPatch {
      * @return If the miniplayer gets the color of the album art or a custom color. The glass miniplayer has a tint instead.
      */
     private static boolean changeColor() {
-        return isColorChosen() && !Settings.MINIPLAYER_GLASS.get();
+        return isColorChosen() && !GlassStyle.isShown(Settings.MINIPLAYER_GLASS);
     }
 
     @ColorInt
@@ -161,7 +162,7 @@ public class ChangeMiniplayerColorPatch {
      */
     public static int overrideNavigationBarColor(int defaultColor) {
         // The glass is drawn instead, which is translucent.
-        if (Settings.NAVIGATION_BAR_GLASS.get()) {
+        if (GlassStyle.isShown(Settings.NAVIGATION_BAR_GLASS)) {
             return Color.TRANSPARENT;
         }
         Integer color = lastMiniplayerColor;
@@ -217,6 +218,6 @@ public class ChangeMiniplayerColorPatch {
     private static boolean matchNavigationBarEnabled() {
         return isColorChosen()
                 && Settings.CHANGE_NAVIGATION_BAR_COLOR.get()
-                && !Settings.NAVIGATION_BAR_GLASS.get();
+                && !GlassStyle.isShown(Settings.NAVIGATION_BAR_GLASS);
     }
 }

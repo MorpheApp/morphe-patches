@@ -19,10 +19,12 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Backdrop;
-import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Params;
-import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Style;
-import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Surface;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlass;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlassEngine;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlassEngine.Backdrop;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlassEngine.Params;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlassEngine.Style;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlassEngine.Surface;
 
 /**
  * Draws the glass thumbnail badges (duration, views, likes and watch later) and the buttons of the player and of
@@ -55,7 +57,7 @@ public final class LiquidGlassBadges {
      * @return If the badges are drawn as liquid glass.
      */
     public static boolean isActive(Canvas canvas) {
-        return LiquidGlassEngine.SUPPORTED && canvas.isHardwareAccelerated() && LiquidGlassSettings.isBadgesActive();
+        return canvas.isHardwareAccelerated() && LiquidGlass.isBending();
     }
 
     /**
@@ -105,11 +107,11 @@ public final class LiquidGlassBadges {
             PARAMS.bottomRadius = radius;
             PARAMS.isDark = true;
             PARAMS.badgeMode = true;
-            final float readabilityTint = LiquidGlassSettings.getReadabilityTint();
+            final float readabilityTint = LiquidGlass.getReadabilityTint();
             PARAMS.contrastTint = BADGE_CONTRAST_TINT * readabilityTint;
             PARAMS.tintColor = TINT;
             // The white text of the badge stays easy to read over bright thumbnails.
-            PARAMS.tintAlpha = 0.18f * readabilityTint + LiquidGlassSettings.getTint() * 0.42f;
+            PARAMS.tintAlpha = 0.18f * readabilityTint + LiquidGlass.getTint() * 0.42f;
             PARAMS.alphaMul = alpha / 255f;
 
             final int saveCount = canvas.save();
@@ -161,7 +163,7 @@ public final class LiquidGlassBadges {
         final boolean tinted = Color.alpha(tint) > 0;
         PARAMS.tintColor = tinted ? tint : TINT;
         PARAMS.tintAlpha = tinted ? Color.alpha(tint) / 255f
-                : LiquidGlassSettings.getTint() * BUTTON_TINT_SHARE;
+                : LiquidGlass.getTint() * BUTTON_TINT_SHARE;
         PARAMS.alphaMul = alpha / 255f;
         return getSurface(key).render(canvas, bounds, AREA, density, PARAMS, video);
     }
@@ -177,6 +179,6 @@ public final class LiquidGlassBadges {
             canvas.drawRoundRect(bounds, radius, radius, TINT_PAINT);
         }
         LiquidGlassEngine.drawFinish(canvas, bounds, radius, true, false,
-                LiquidGlassSettings.GLOSS_PERCENT / 100f * Style.BUTTON.gloss(), 1, opacity, density);
+                LiquidGlassEngine.GLOSS_PERCENT / 100f * Style.BUTTON.gloss(), 1, opacity, density);
     }
 }

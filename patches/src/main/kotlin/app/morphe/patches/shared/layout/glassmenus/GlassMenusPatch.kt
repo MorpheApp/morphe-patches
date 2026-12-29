@@ -15,10 +15,8 @@ import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patches.shared.layout.theme.lithoColorHookPatch
 import app.morphe.patches.shared.layout.theme.lithoDrawableDrawnColorHook
 import app.morphe.patches.shared.misc.settings.preference.BasePreferenceScreen
-import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
-import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
-import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.shared.misc.settings.preference.seekBarPreference
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.Opcode
@@ -27,8 +25,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 internal const val GLASS_MENUS_EXTENSION_CLASS =
     "Lapp/morphe/extension/shared/patches/glassmenus/GlassMenusPatch;"
-
-private const val SEEKBAR_PREFERENCE = "app.morphe.extension.shared.settings.preference.SeekBarPreference"
 
 /**
  * Patch shared with YouTube and YT Music.
@@ -40,7 +36,7 @@ internal fun glassMenusPatch(
     preferenceScreen: BasePreferenceScreen.Screen,
 ) = patch(
     name = "Glass menus",
-    description = "Adds an option to show the menus as frosted glass, with the content behind the menu blurred. " +
+    description = "Adds an option to show the menus as glass, with the content behind the menu blurred. " +
         "This patch works on Android 12 and newer.",
 ) {
     block()
@@ -52,16 +48,10 @@ internal fun glassMenusPatch(
 
     execute {
         preferenceScreen.addPreferences(
-            PreferenceScreenPreference(
-                key = "morphe_glass_menus_screen",
-                sorting = Sorting.UNSORTED,
-                preferences = setOf(
-                    SwitchPreference("morphe_glass_menus", summary = true),
-                    NonInteractivePreference(key = "morphe_glass_menus_opacity", titleKey = "morphe_glass_opacity_title", tag = SEEKBAR_PREFERENCE),
-                    NonInteractivePreference(key = "morphe_glass_menus_blur", tag = SEEKBAR_PREFERENCE),
-                    NonInteractivePreference(key = "morphe_glass_menus_dim", tag = SEEKBAR_PREFERENCE),
-                ),
-            ),
+            SwitchPreference("morphe_glass_menus", summary = true),
+            seekBarPreference("morphe_glass_menus_opacity", titleKey = "morphe_glass_opacity_title"),
+            seekBarPreference("morphe_glass_menus_blur"),
+            seekBarPreference("morphe_glass_menus_dim"),
         )
 
         // Bottom sheets: every bottom sheet dialog of the app, when it is attached to its window.

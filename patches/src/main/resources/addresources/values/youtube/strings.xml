@@ -926,8 +926,9 @@ To access Settings, enable the Settings button via:
     <string name="morphe_player_top_buttons_background_summary">Shows the background of the control buttons behind the buttons at the top of the player too, so they stay readable over a bright video</string>
 
     <!-- layout.buttons.overlay.glassPlayerControlButtonsPatch -->
+    <string name="morphe_glass_player_controls_screen_title">Player controls</string>
     <string name="morphe_glass_player_control_buttons_title">Glass player controls background</string>
-    <string name="morphe_glass_player_control_buttons_summary">Draws the background of the player controls as frosted glass. Choose below where to use it. Requires Android 12 or later</string>
+    <string name="morphe_glass_player_control_buttons_summary">Draws the background of the player controls as glass. Choose below where to use it. Requires Android 12 or later</string>
     <string name="morphe_glass_player_controls_player_buttons_title">Player buttons</string>
     <string name="morphe_glass_player_controls_player_buttons_summary">Draws the player buttons, the video time and the texts of the seekbar thumbnails as glass</string>
     <string name="morphe_glass_player_controls_miniplayer_buttons_title">Miniplayer buttons</string>
@@ -1411,8 +1412,8 @@ Changes include:
     <string name="morphe_feed_view_count_summary">The view count of feed videos is shown at the bottom left of their thumbnails instead of below the title. Some videos, such as in shelves, may not show a view count</string>
 
     <!-- layout.feedviews.glassThumbnailBadgesPatch -->
-    <string name="morphe_feed_glass_badges_title">Glass thumbnail badges</string>
-    <string name="morphe_feed_glass_badges_summary">The badges on the thumbnails of feed videos, such as the duration, the view count, the like count and the Watch later button, are drawn as frosted glass. Requires Android 12 or later</string>
+    <string name="morphe_feed_glass_badges_title">Thumbnail badges</string>
+    <string name="morphe_feed_glass_badges_summary">The badges on the thumbnails of feed videos, such as the duration, the view count, the like count and the Watch later button, are drawn as glass. Requires Android 12 or later</string>
 
     <!-- layout.feedviews.shortsDurationPatch -->
     <string name="morphe_feed_shorts_duration_title">Show duration on Shorts thumbnails</string>
@@ -2035,29 +2036,11 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <string name="morphe_hide_timestamp_title">Hide video timestamp</string>
 
     <!-- layout.liquidglass.liquidGlassPatch -->
-    <string name="morphe_liquid_glass_settings_title">Liquid glass</string>
-    <string name="morphe_liquid_glass_settings_summary">Draws the glass navigation bar, miniplayer, menus, thumbnail badges, snackbar, top bar, and player and miniplayer buttons as liquid glass</string>
-    <string name="morphe_liquid_glass_badges_summary">Applies liquid glass to the glass thumbnail badges</string>
-    <string name="morphe_liquid_glass_badges_title">Thumbnail badges</string>
-    <string name="morphe_liquid_glass_menus_summary">Applies liquid glass to the glass sheets, menus and popups</string>
-    <string name="morphe_liquid_glass_menus_title">Menus and popups</string>
-    <string name="morphe_liquid_glass_miniplayer_summary">Applies liquid glass to the glass minimal miniplayer</string>
-    <string name="morphe_liquid_glass_navigation_bar_summary">Applies liquid glass to the glass navigation bar</string>
-    <string name="morphe_liquid_glass_player_buttons_summary">Applies liquid glass to the player buttons, the video time and the texts of the seekbar thumbnails</string>
-    <string name="morphe_liquid_glass_miniplayer_buttons_summary">Applies liquid glass to the miniplayer buttons</string>
-    <string name="morphe_liquid_glass_quick_actions_summary">Applies liquid glass to the fullscreen quick actions</string>
-    <string name="morphe_liquid_glass_skip_buttons_summary">Applies liquid glass to the SponsorBlock skip buttons</string>
-    <string name="morphe_liquid_glass_swipe_overlay_summary">Applies liquid glass to the swipe controls overlay</string>
-    <string name="morphe_liquid_glass_heatmap_summary">Applies liquid glass to the heatmap shown while seeking</string>
-    <string name="morphe_liquid_glass_snackbar_summary">Applies liquid glass to the glass snackbar</string>
-    <string name="morphe_liquid_glass_top_bar_summary">Applies liquid glass to the glass top bar of the Home feed. It ends with a bent edge instead of fading out</string>
     <string name="morphe_liquid_glass_studio_detached_search_summary">Shows a search button in its own glass circle</string>
     <string name="morphe_liquid_glass_studio_detached_search_title">Detached search button</string>
-    <string name="morphe_liquid_glass_studio_enabled_summary">Turns the liquid glass effect on or off everywhere</string>
     <string name="morphe_liquid_glass_studio_hold_drag_summary">Hold and drag across the tabs with a lifted glass lens</string>
     <string name="morphe_liquid_glass_studio_hold_drag_title">Hold and slide tabs</string>
     <string name="morphe_liquid_glass_studio_preview_tab_subscriptions">Subs</string>
-    <string name="morphe_liquid_glass_studio_section_where">Where to use it</string>
     <string name="morphe_liquid_glass_studio_tint_summary">Adds a soft layer so icons and text stay easy to read over bright content</string>
     <string name="morphe_liquid_glass_studio_tint_title">Tint</string>
 
@@ -2106,7 +2089,6 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <string name="morphe_miniplayer_disable_rounded_corners_title">Disable rounded corners</string>
     <string name="morphe_miniplayer_docked_title">Docked miniplayer</string>
     <string name="morphe_miniplayer_docked_summary">Attaches the miniplayer to the navigation bar and the sides of the screen, instead of floating above them</string>
-    <string name="morphe_miniplayer_glass_title">Glass miniplayer</string>
     <string name="morphe_miniplayer_glass_summary">Shows the miniplayer as translucent glass with rounded corners, like the glass navigation bar. Requires the glass navigation bar</string>
     <string name="morphe_miniplayer_hide_overlay_buttons_title">Hide overlay buttons</string>
     <string name="morphe_miniplayer_hide_title_title">Hide title and channel</string>
@@ -2397,7 +2379,7 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
 
     <!-- layout.snackbar.snackbarPatch -->
     <string name="morphe_snackbar_screen_title">Snackbar</string>
-    <string name="morphe_snackbar_screen_summary">Hide snackbars, draw them as glass, or change their colors and shape</string>
+    <string name="morphe_snackbar_screen_summary">Hide snackbars, or change their colors and shape</string>
     <string name="morphe_custom_snackbar_color_dark_title">Dark theme background color</string>
     <string name="morphe_custom_snackbar_color_dark_summary">Background color of snackbars in the dark theme. The text is black or white, whichever is easier to read</string>
     <string name="morphe_custom_snackbar_color_light_title">Light theme background color</string>
@@ -2407,8 +2389,7 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <string name="morphe_custom_snackbar_stroke_color_summary">Color of the border around snackbars. A transparent color shows no border</string>
     <string name="morphe_custom_snackbar_theme_title">Custom snackbar</string>
     <string name="morphe_custom_snackbar_theme_summary">Snackbars use the colors and corner radius below instead of the colors of the opposite theme</string>
-    <string name="morphe_snackbar_glass_title">Glass snackbar</string>
-    <string name="morphe_snackbar_glass_summary">Snackbars are drawn as frosted glass over the page. The custom colors are not used</string>
+    <string name="morphe_snackbar_glass_summary">Snackbars are drawn as glass over the page. The custom colors are not used</string>
     <string name="morphe_hide_snackbar_title">Hide snackbar</string>
     <string name="morphe_hide_snackbar_ai_hint">The small message bar that pops up at the bottom, such as \'Saved to Watch later\'</string>
 
@@ -2444,6 +2425,7 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <string name="morphe_hide_status_bar_avoid_cutout_summary">Moves the portrait video player below the display cutout when the status bar is hidden, leaving an empty bar at the top. Turn this off to let the video fill the screen behind the cutout</string>
 
     <!-- layout.topbar.glassTopBarPatch -->
+    <string name="morphe_glass_top_bar_screen_title">Top bar</string>
     <string name="morphe_top_bar_glass_title">Glass top bar</string>
     <string name="morphe_top_bar_glass_summary">On Home, the videos scroll behind the top bar and the status bar, and are blurred through them like glass. Requires Android 12 or later</string>
     <string name="morphe_top_bar_glass_opacity_summary">Adjust the transparency level of the glass top bar (0 is transparent, 100 is opaque)</string>

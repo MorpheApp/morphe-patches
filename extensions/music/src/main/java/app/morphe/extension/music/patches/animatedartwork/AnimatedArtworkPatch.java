@@ -32,7 +32,6 @@ import org.json.JSONException;
 import java.io.File;
 import java.io.IOException;
 import java.lang.ref.WeakReference;
-import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -46,6 +45,7 @@ import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.theme.ThemeFilterPatch;
+import app.morphe.extension.shared.ui.glass.GlassStyle;
 import app.morphe.extension.shared.utils.Folders;
 import app.morphe.extension.shared.utils.HashUtils;
 
@@ -113,7 +113,7 @@ public final class AnimatedArtworkPatch {
         return FULLSCREEN_PLAYER && !(FULLSCREEN_EXCLUDE_APPLE_ARTWORK && source == ArtworkSource.APPLE_MUSIC);
     }
 
-    private static final boolean GLASS_ACTION_BUTTONS = Settings.GLASS_ACTION_BUTTONS.get();
+    private static final boolean GLASS_ACTION_BUTTONS = GlassStyle.isShown(Settings.GLASS_ACTION_BUTTONS);
 
     private static final String CACHE_FOLDER_NAME = "apple_music_artwork";
     private static final int MAX_CACHED_ARTWORKS = 40;
@@ -194,7 +194,7 @@ public final class AnimatedArtworkPatch {
     // Main thread only.
 
     /**
-     * Downloaded artwork of the current song, or null if it has none or it is still searched.
+     * Downloaded artwork of the current song, or null if it has none, or it is still searched.
      */
     @Nullable
     private static File artworkFile;
@@ -665,7 +665,7 @@ public final class AnimatedArtworkPatch {
         return Utils.getContext().getSharedPreferences(VARIANT_PREFERENCES_NAME, Context.MODE_PRIVATE);
     }
 
-    private static String getSongId(Song song) throws NoSuchAlgorithmException {
+    private static String getSongId(Song song) {
         // The duration is part of the id, so the artwork cached for a song is never
         // served for a podcast episode with the same title and artist.
         String idInput = song.key + '|' + song.durationMs / 1000;

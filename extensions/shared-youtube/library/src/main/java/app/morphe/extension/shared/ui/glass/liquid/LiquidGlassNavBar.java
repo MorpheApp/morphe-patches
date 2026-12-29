@@ -5,7 +5,7 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.youtube.patches.liquidglass;
+package app.morphe.extension.shared.ui.glass.liquid;
 
 import android.graphics.Canvas;
 import android.graphics.Rect;
@@ -22,11 +22,10 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.SettingsChangeListener;
 import app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable;
-import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassCapsule.Kind;
-import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Backdrop;
-import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Params;
-import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Style;
-import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Surface;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlassEngine.Backdrop;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlassEngine.Params;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlassEngine.Style;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlassEngine.Surface;
 
 /**
  * Draws the glass navigation bar, the glass miniplayer and the glass snackbar ({@link GlassCapsuleDrawable}), and the
@@ -59,32 +58,6 @@ public final class LiquidGlassNavBar {
     }
 
     /**
-     * @param capsule The capsule of the navigation bar. Changed to where the buttons are if they made room for the
-     *                search button.
-     * @return If the capsule was drawn. If not, the glass is drawn as usual.
-     */
-    public static boolean drawNavigationBar(GlassCapsuleDrawable drawable, GlassCapsuleDrawable.Host host,
-                                            Canvas canvas, RectF capsule) {
-        return draw(drawable, host, canvas, capsule, Kind.NAVIGATION_BAR);
-    }
-
-    /**
-     * @return If the capsule was drawn. If not, the glass is drawn as usual.
-     */
-    public static boolean drawMiniplayer(GlassCapsuleDrawable drawable, GlassCapsuleDrawable.Host host,
-                                         Canvas canvas, RectF capsule) {
-        return draw(drawable, host, canvas, capsule, Kind.MINIPLAYER);
-    }
-
-    /**
-     * @return If the capsule was drawn. If not, the glass is drawn as usual.
-     */
-    public static boolean drawSnackbar(GlassCapsuleDrawable drawable, GlassCapsuleDrawable.Host host,
-                                       Canvas canvas, RectF capsule) {
-        return draw(drawable, host, canvas, capsule, Kind.SNACKBAR);
-    }
-
-    /**
      * Draws the glass of the top bar, from the top of the screen to its bottom edge, where the feed is bent.
      *
      * @param view       The view the glass is drawn in, over its full width.
@@ -101,9 +74,9 @@ public final class LiquidGlassNavBar {
         TOP_BAR_PARAMS.vibrance = Math.min(TOP_BAR_PARAMS.vibrance, LiquidGlassCapsule.MAX_VIBRANCE);
         TOP_BAR_PARAMS.isDark = Utils.isDarkModeEnabled();
         TOP_BAR_PARAMS.tintColor = TOP_BAR_PARAMS.isDark ? LiquidGlassCapsule.TINT_DARK : LiquidGlassCapsule.TINT_LIGHT;
-        final float readabilityTint = LiquidGlassSettings.getReadabilityTint();
+        final float readabilityTint = LiquidGlass.getReadabilityTint();
         TOP_BAR_PARAMS.contrastTint = LiquidGlassCapsule.CONTRAST_TINT * readabilityTint;
-        TOP_BAR_PARAMS.tintAlpha = LiquidGlassEngine.clamp(LiquidGlassSettings.getTint(),
+        TOP_BAR_PARAMS.tintAlpha = LiquidGlassEngine.clamp(LiquidGlass.getTint(),
                 LiquidGlassCapsule.MIN_TINT_ALPHA * readabilityTint, LiquidGlassCapsule.MAX_TINT_ALPHA);
 
         // Only the bottom edge is bent and lit. The other edges and the highlight at the top are outside the screen.
@@ -116,16 +89,22 @@ public final class LiquidGlassNavBar {
                 .render(canvas, TOP_BAR_SHAPE, TOP_BAR_AREA, density, TOP_BAR_PARAMS, feed);
     }
 
-    private static boolean draw(GlassCapsuleDrawable drawable, GlassCapsuleDrawable.Host host, Canvas canvas,
-                                RectF capsule, Kind kind) {
-        if (!kind.isActive()) return false;
+    /**
+     * Draws the capsule of a glass, called by {@link GlassCapsuleDrawable.Host#drawCapsule}.
+     *
+     * @param capsule The capsule. Changed to where the buttons are if they made room for the search button.
+     * @return If the capsule was drawn. If not, the glass is drawn as usual.
+     */
+    public static boolean draw(LiquidGlassPlace place, GlassCapsuleDrawable drawable, GlassCapsuleDrawable.Host host,
+                               Canvas canvas, RectF capsule) {
+        if (!LiquidGlass.isActive()) return false;
 
         final int saveCount = canvas.save();
         try {
             View view = drawable.getView();
             LiquidGlassCapsule glass = CAPSULES.get(view);
             if (glass == null) {
-                glass = new LiquidGlassCapsule(view, kind);
+                glass = new LiquidGlassCapsule(view, place);
                 CAPSULES.put(view, glass);
             }
             glass.draw(drawable, host, canvas, capsule);

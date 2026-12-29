@@ -14,7 +14,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
-import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.seekBarPreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playservice.is_21_49_or_greater
@@ -53,12 +52,10 @@ val glassTopBarPatch = patch(
             )
         }
 
-        PreferenceScreen.APPEARANCE.addPreferences(
-            noTitleUnsortedPreferenceCategory(
-                SwitchPreference("morphe_top_bar_glass", summary = true),
-                seekBarPreference("morphe_top_bar_glass_opacity", titleKey = "morphe_glass_opacity_title"),
-                SwitchPreference("morphe_top_bar_glass_fade", summary = true)
-            )
+        PreferenceScreen.GLASS_TOP_BAR.addPreferences(
+            SwitchPreference("morphe_top_bar_glass", summary = true),
+            seekBarPreference("morphe_top_bar_glass_opacity", titleKey = "morphe_glass_opacity_title"),
+            SwitchPreference("morphe_top_bar_glass_fade", summary = true)
         )
 
         // YouTube has the frosted top bar for the Home feed, but turns it on only for some accounts.

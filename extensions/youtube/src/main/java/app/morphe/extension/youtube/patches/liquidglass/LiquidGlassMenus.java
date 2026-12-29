@@ -37,10 +37,12 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.glassmenus.GlassMenusPatch;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.glass.GlassBackdrop;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlass;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlassEngine;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlassEngine.Params;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlassEngine.Style;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlassEngine.Surface;
 import app.morphe.extension.youtube.ambientlight.AmbientLightController;
-import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Params;
-import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Style;
-import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Surface;
 import app.morphe.extension.youtube.patches.utils.BackgroundHandler;
 import app.morphe.extension.youtube.shared.PlayerType;
 import app.morphe.extension.youtube.shared.ShortsPlayerState;
@@ -140,7 +142,7 @@ public final class LiquidGlassMenus implements GlassMenusPatch.BackdropRenderer 
 
     @Override
     public boolean isActive() {
-        return LiquidGlassSettings.isMenusActive();
+        return LiquidGlass.isActive();
     }
 
     @Override
@@ -176,7 +178,7 @@ public final class LiquidGlassMenus implements GlassMenusPatch.BackdropRenderer 
             // The text of the menu has the color of the theme, also over a video.
             final boolean isDark = overlayMenu || Utils.isDarkModeEnabled();
             final float density = menu.getResources().getDisplayMetrics().density;
-            final float tint = LiquidGlassSettings.getTint();
+            final float tint = LiquidGlass.getTint();
 
             PARAMS.setLook(Style.MENU, bounds.height(), density);
             PARAMS.topRadius = roundTop ? cornerRadius : 0;
@@ -472,7 +474,7 @@ public final class LiquidGlassMenus implements GlassMenusPatch.BackdropRenderer 
         }
 
         private boolean isShown() {
-            return LiquidGlassSettings.isMenusActive() && menu.getWindowVisibility() == View.VISIBLE && menu.isShown();
+            return LiquidGlass.isActive() && menu.getWindowVisibility() == View.VISIBLE && menu.isShown();
         }
 
         private void update() {

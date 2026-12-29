@@ -23,7 +23,7 @@ private const val EXTENSION_CLASS =
 @Suppress("unused")
 val glassThumbnailBadgesPatch = patch(
     name = "Glass thumbnail badges",
-    description = "Adds an option to draw the badges on the thumbnails of feed videos as frosted glass.",
+    description = "Adds an option to draw the badges on the thumbnails of feed videos as glass.",
 ) {
     dependsOn(
         sharedExtensionPatch,
@@ -36,7 +36,7 @@ val glassThumbnailBadgesPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.FEED_THUMBNAILS.addPreferences(
+        PreferenceScreen.GLASS_PLACES.addPreferences(
             SwitchPreference("morphe_feed_glass_badges", summary = true),
         )
 
