@@ -9,7 +9,6 @@ package app.morphe.patches.youtube.video.audio
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
-import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.InstructionLocation.MatchFirst
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
@@ -71,36 +70,34 @@ internal object VideoFormatsMaxFrameRateGetterFingerprint : Fingerprint(
 )
 
 /**
- * PlaybackAudioManager$AudioFocusChangeListener.onAudioFocusChange(int).
- * Matches after the casting return-void guard so casting continues to abandon audio focus.
+ * Listener of audio focus changes. If playback is casting, it gives up audio focus and ignores the change.
+ * The first match reads if playback is casting.
  */
-internal object AudioFocusChangeListenerFingerprint : Fingerprint(
+internal object PlaybackAudioFocusChangeFingerprint : Fingerprint(
     name = "onAudioFocusChange",
     returnType = "V",
     parameters = listOf("I"),
     filters = listOf(
-        string("onAudioFocusChange: %d, since we are casting, abandon audio focus anyways."),
-        opcode(Opcode.RETURN_VOID, location = MatchAfterWithin(12)),
-        string("AudioFocus loss; Will %s; shouldResumeOnAudioFocusGain=%b")
+        fieldAccess(opcode = Opcode.IGET_BOOLEAN),
+        string("onAudioFocusChange: %d, since we are casting, abandon audio focus anyways.")
     )
 )
 
 /**
- * PlaybackAudioManager runnable that requests audio focus via AudioManagerCompat.
+ * Requests audio focus, unless playback is casting. The first match reads if playback is casting.
+ *
+ * 21.51+ has a second method that also accepts a delayed audio focus gain, and a server flag
+ * selects which one is used. Use only with matchAll().
  */
 internal object PlaybackAudioFocusRequestFingerprint : Fingerprint(
     name = "run",
     returnType = "V",
     parameters = listOf(),
     filters = listOf(
-        string("AudioFocus Requested"),
-        methodCall(
-            opcode = Opcode.INVOKE_STATIC,
-            returnType = "I",
-            parameters = listOf("Landroid/media/AudioManager;", "L")
+        fieldAccess(
+            reference = { PlaybackAudioFocusChangeFingerprint.instructionMatches.first().fieldReference },
+            opcode = Opcode.IGET_BOOLEAN
         ),
-        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
-        string("AudioFocus Granted"),
-        string("AudioFocus DENIED")
+        string("AudioFocus Requested")
     )
 )
