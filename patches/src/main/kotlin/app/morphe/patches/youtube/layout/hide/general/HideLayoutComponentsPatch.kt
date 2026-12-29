@@ -725,6 +725,10 @@ val hideLayoutComponentsPatch = patch(
         hookElement("$LAYOUT_COMPONENTS_FILTER->hideChannelCardButtons")
         hookTreeNodeResult("$COMMENTS_FILTER->hideCommentsFilterBarOptions")
 
+        // RenderNext can draw the videos without calling the filter. The videos are hidden before
+        // the Feed card layout patch converts them.
+        hookElement("$LAYOUT_COMPONENTS_FILTER->hideMembersOnlyVideo", beforeOtherHooks = true)
+
         // region hide mix playlists
 
         // The mixes of the card layout have no url of the mix, and are hidden by their element,

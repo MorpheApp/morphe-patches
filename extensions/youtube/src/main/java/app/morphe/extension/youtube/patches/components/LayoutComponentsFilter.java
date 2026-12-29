@@ -360,6 +360,19 @@ public final class LayoutComponentsFilter extends Filter {
     private static final String VIDEO_LOCKUP_TEMPLATE = "video_lockup_with_attachment.e";
 
     /**
+     * Templates of the feed, channel page and related videos. The feed cards of the newer layout are lockups,
+     * the videos of the channel tabs are compact videos, and the videos of the shelves of
+     * the channel home tab are grid videos.
+     */
+    private static final String[] MEMBERS_ONLY_VIDEO_TEMPLATES = {
+            "compact_video.e",
+            GRID_VIDEO_TEMPLATE,
+            LOCKUP_TEMPLATE,
+            "lockup_css.e", // Feed cards of a newer A/B test.
+            VIDEO_LOCKUP_TEMPLATE
+    };
+
+    /**
      * Path of the metadata of a video of a channel page, such as "1M · 2d ago".
      */
     private static final String VIDEO_METADATA_CONTENT_PATH = "|metadata_content.e";
@@ -762,16 +775,9 @@ public final class LayoutComponentsFilter extends Filter {
                 "yt_outline_experimental_live_black"
         );
 
-        // Feed, channel page and related video items. The feed cards of the newer layout are lockups,
-        // the videos of the channel tabs are compact videos, and the videos of the shelves of
-        // the channel home tab are grid videos.
         membersOnlyVideo = new StringFilterGroup(
                 Settings.HIDE_MEMBERS_ONLY_VIDEOS,
-                "compact_video.e",
-                "grid_video_wrapper.e",
-                "lockup.e",
-                "lockup_css.e", // Feed cards of a newer A/B test.
-                "video_lockup_with_attachment.e"
+                MEMBERS_ONLY_VIDEO_TEMPLATES
         );
 
         // Header of the 'Members-only videos' shelf of the channel home tab.
@@ -2653,6 +2659,30 @@ public final class LayoutComponentsFilter extends Filter {
             }
         } catch (Exception ex) {
             Logger.printException(() -> "hidePlaylistCards failure", ex);
+        }
+
+        return bytes;
+    }
+
+    /**
+     * Injection point.
+     * Hides the videos with the 'Members only' badge by their element, for the elements that RenderNext draws
+     * without calling the filter. The bytes of the element are removed, as with {@link #hidePlaylistCards(byte[])}.
+     */
+    public static byte[] hideMembersOnlyVideo(byte[] bytes) {
+        try {
+            // The icon is checked first, so that only the few elements with the icon are searched for their template.
+            if (Settings.HIDE_MEMBERS_ONLY_VIDEOS.get() && membersOnlyVideoBuffer.check(bytes).isFiltered()) {
+                // Only the template of the element itself, as a shelf can have other videos too.
+                String identifier = RenderNextElementsPatch.findElementIdentifier(bytes);
+                if (identifier != null && Utils.containsAny(identifier, MEMBERS_ONLY_VIDEO_TEMPLATES)
+                        && hasMembersOnlyBadge(bytes)) {
+                    Logger.printDebug(() -> "Hiding members-only video: " + identifier);
+                    return EMPTY_BYTE_ARRAY;
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "hideMembersOnlyVideo failure", ex);
         }
 
         return bytes;
