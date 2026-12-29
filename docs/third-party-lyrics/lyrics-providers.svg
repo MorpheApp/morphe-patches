@@ -254,11 +254,11 @@
 <circle cx="556.4" cy="548" r="5" fill="#3ddc97"/>
 <circle cx="556.4" cy="578" r="5" fill="#3ddc97"/>
 <text x="570.4" y="552" font-size="11.0" fill="#9a9aa6">json → ttml</text>
-<text x="570.4" y="582" font-size="11.0" fill="#9a9aa6">ttml</text>
+<text x="570.4" y="582" font-size="11.0" fill="#9a9aa6">lrc</text>
 <circle cx="682.8" cy="548" r="5" fill="#3ddc97"/>
 <circle cx="682.8" cy="578" r="5" fill="#3ddc97"/>
 <text x="696.8" y="552" font-size="11.0" fill="#9a9aa6">json → ttml</text>
-<text x="696.8" y="582" font-size="11.0" fill="#9a9aa6">ttml</text>
+<text x="696.8" y="582" font-size="11.0" fill="#9a9aa6">txt</text>
 <circle cx="764.4" cy="548" r="5" fill="#ff4b6e" opacity="0.30"/>
 <circle cx="764.4" cy="578" r="5" fill="#ff4b6e" opacity="0.30"/>
 
@@ -573,7 +573,7 @@
 <text x="40" y="1472" font-size="11.5" fill="#9a9aa6"><tspan fill="#f4f4f6">Apple Music without a token</tspan> falls back to <tspan fill="#5aa9ff">Lyrically</tspan> (<tspan fill="#5aa9ff">lyrics.paxsenix.org</tspan>, iTunes search, 1 s throttle + shared</text>
 <text x="40" y="1499" font-size="11.5" fill="#9a9aa6"><tspan fill="#5aa9ff">LyricsRequests.openWithRetry</tspan>), labelled <tspan fill="#5aa9ff">Apple (via Lyrically)</tspan>. A blank Musixmatch user token just makes that provider anonymous.</text>
 <text x="40" y="1526" font-size="11.5" fill="#9a9aa6"><tspan fill="#f4f4f6">Spicy Lyrics</tspan>: official <tspan fill="#5aa9ff">api.spicylyrics.org/v1/lyrics/{id}</tspan> with <tspan fill="#ffd166">SPICY_LYRICS_KEY</tspan> (sl_pk_ + length &gt; 12) returns JSON (Body.Type Syllable/Line/Static),</text>
-<text x="40" y="1553" font-size="11.5" fill="#9a9aa6">serialized to TTML; else keyless RMM Revival (native TTML, same throttle/retry). Labels <tspan fill="#5aa9ff">Spicy Lyrics (via %s)</tspan> / <tspan fill="#5aa9ff">(via RMM Revival)</tspan>;</text>
+<text x="40" y="1553" font-size="11.5" fill="#9a9aa6">serialized to TTML; else keyless RMM Revival (native TTML or line JSON → TTML, LRC/plain as served; same throttle/retry). Labels <tspan fill="#5aa9ff">Spicy Lyrics (via %s)</tspan> / <tspan fill="#5aa9ff">(via RMM Revival)</tspan>;</text>
 <text x="40" y="1580" font-size="11.5" fill="#9a9aa6">qualifier stays in the cache key (30-day TTL), file export disallowed.</text>
 <text x="40" y="1607" font-size="11.5" fill="#9a9aa6"><tspan fill="#f4f4f6">YouTube Music</tspan>: <tspan fill="#5aa9ff">Source: ...</tspan> footer &#8594; <tspan fill="#5aa9ff">YouTube Music (via &lt;provider&gt;)</tspan>. <tspan fill="#f4f4f6">Spotify</tspan>: provider field &#8594; <tspan fill="#5aa9ff">Spotify (via &lt;provider&gt;)</tspan>.</text>
 <text x="40" y="1634" font-size="11.5" fill="#9a9aa6"><tspan fill="#f4f4f6">LyricsPlus</tspan> aggregates Apple Music, Spotify, QQ, Deezer and Lyrics+ (no Musixmatch) &#8594; <tspan fill="#5aa9ff">LyricsPlus (via &lt;source&gt;)</tspan>.</text>

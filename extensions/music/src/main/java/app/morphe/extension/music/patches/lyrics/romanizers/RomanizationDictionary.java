@@ -236,7 +236,13 @@ public final class RomanizationDictionary {
         connection.setRequestProperty("Accept-Encoding", "identity");
 
         final int status = connection.getResponseCode();
-        if (status == Requester.HTTP_STATUS_CODE_SUCCESS) return connection;
+        if (status == Requester.HTTP_STATUS_CODE_SUCCESS) {
+            if (!"https".equalsIgnoreCase(connection.getURL().getProtocol())) {
+                connection.disconnect();
+                throw new LastingFailure("download of " + reportedName + " redirected to http");
+            }
+            return connection;
+        }
 
         connection.disconnect();
         String message = "download of " + reportedName + " returned " + status;

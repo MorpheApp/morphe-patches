@@ -164,6 +164,8 @@ public class ITunesSearchTest {
     @Test
     public void retryAfterIsReadAsSecondsOrDate() throws Exception {
         assertEquals(60_000L, retryAfterOf("60"));
+        assertEquals(0L, retryAfterOf("-5"));
+        assertEquals(Long.MAX_VALUE, retryAfterOf("9999999999999999999"));
         assertEquals(3_000L, retryAfterOf(null));
         assertEquals(3_000L, retryAfterOf("soon"));
         assertEquals(0L, retryAfterOf("Wed, 21 Oct 2015 07:28:00 GMT"));

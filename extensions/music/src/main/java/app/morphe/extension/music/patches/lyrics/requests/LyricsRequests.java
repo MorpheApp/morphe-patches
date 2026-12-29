@@ -504,11 +504,19 @@ public final class LyricsRequests {
      * @return How long a busy server asks to wait, or the default if it does not say.
      */
     static long retryAfterMs(HttpURLConnection connection) {
-        final int seconds = connection.getHeaderFieldInt("Retry-After", -1);
-        if (seconds >= 0) {
-            return seconds * 1000L;
+        String header = connection.getHeaderField("Retry-After");
+        if (header != null) {
+            try {
+                double seconds = Double.parseDouble(header.trim());
+                if (Double.isFinite(seconds)) {
+                    if (seconds <= 0) return 0L;
+                    return seconds > Long.MAX_VALUE / 1000.0
+                            ? Long.MAX_VALUE : (long) (seconds * 1000);
+                }
+            } catch (NumberFormatException ignored) {
+                // The header can also be a date.
+            }
         }
-        // The header can also be a date.
         final long date = connection.getHeaderFieldDate("Retry-After", 0);
         return date == 0 ? MAX_RETRY_WAIT_MS : Math.max(0, date - System.currentTimeMillis());
     }

@@ -166,4 +166,13 @@ public class RomanizationDictionaryTest {
                         "x.dict.yaml", NOOP));
         assertEquals(3, attempts.get());
     }
+
+    @Test
+    public void httpDowngradeIsRefused() throws Exception {
+        Requester.setConnectionProvider(url -> new FakeHttpConnection(
+                new URL("http://example.com/x.dict.yaml"), 200, "hello"));
+        assertThrows(RomanizationDictionary.LastingFailure.class, () ->
+                RomanizationDictionary.openConnection(
+                        "https://example.com/x.dict.yaml", "x.dict.yaml"));
+    }
 }

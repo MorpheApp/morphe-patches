@@ -104,6 +104,7 @@ public final class RimeDictionaryStore {
      * be made to fill the disk.
      */
     private static final long MAX_SOURCE_BYTES = 64L << 20;
+    private static final int MAX_ZIP_ENTRIES = 1024;
     /** Forwards progress only: a per-table "ready" would end the batch early. */
     private static final RomanizationDictionary.Listener BATCH_PROGRESS = new RomanizationDictionary.Listener() {
         @Override
@@ -651,6 +652,9 @@ public final class RimeDictionaryStore {
      * any YAML is only a fallback.
      */
     private static ZipEntry findWordList(ZipFile zip) throws IOException {
+        if (zip.size() > MAX_ZIP_ENTRIES) {
+            throw new IOException("archive has more than " + MAX_ZIP_ENTRIES + " entries");
+        }
         ZipEntry fallback = null;
         for (ZipEntry entry : Collections.list(zip.entries())) {
             if (entry.isDirectory()) continue;
