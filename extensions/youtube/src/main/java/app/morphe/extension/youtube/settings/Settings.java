@@ -104,14 +104,14 @@ import app.morphe.extension.youtube.patches.LegacyPlayerControlsPatch.RestoreOld
 import app.morphe.extension.youtube.patches.LiveChatTranslatePatch.TranslationStyle;
 import app.morphe.extension.youtube.patches.MiniplayerPatch.MiniPlayerDisableResumingAvailability;
 import app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerAnyModernAvailability;
+import app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerClassicAvailability;
 import app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerDragAndDropEnabledAvailability;
+import app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerFooterAvailability;
 import app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerGlassAvailability;
 import app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerHideOverlayButtonsAvailability;
 import app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerHorizontalDragOptionsAvailability;
 import app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerHorizontalDragPlaybackAvailability;
 import app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerMinimalBar2Availability;
-import app.morphe.extension.youtube.patches.MiniplayerPatch.ClassicMiniplayerAvailability;
-import app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerFooterAvailability;
 import app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerMinimalBarAvailability;
 import app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerMovableAvailability;
 import app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerOverlayOpacityAvailability;
@@ -965,14 +965,14 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting MINIPLAYER_FOOTER = new BooleanSetting("morphe_miniplayer_footer", FALSE, true, new MiniplayerMinimalBar2Availability());
     public static final IntegerSetting MINIPLAYER_FOOTER_WIDTH = new IntegerSetting("morphe_miniplayer_footer_width", 280, true, new MiniplayerFooterAvailability());
     public static final BooleanSetting MINIPLAYER_DRAG_CORNERS = new BooleanSetting("morphe_miniplayer_drag_corners", FALSE, true, new MiniplayerFooterAvailability());
-    public static final BooleanSetting MINIPLAYER_CLASSIC_NEXT = new BooleanSetting("morphe_miniplayer_classic_next", TRUE, true, new ClassicMiniplayerAvailability());
-    public static final BooleanSetting MINIPLAYER_CLASSIC_CLOSE = new BooleanSetting("morphe_miniplayer_classic_close", TRUE, true, new ClassicMiniplayerAvailability());
-    public static final BooleanSetting MINIPLAYER_CLASSIC_PLAY_CORNER = new BooleanSetting("morphe_miniplayer_classic_play_corner", FALSE, true, new ClassicMiniplayerAvailability());
-    public static final BooleanSetting MINIPLAYER_CLASSIC_CLOSE_CORNER = new BooleanSetting("morphe_miniplayer_classic_close_corner", FALSE, true, parentsAll(new ClassicMiniplayerAvailability(), parent(MINIPLAYER_CLASSIC_CLOSE)));
-    public static final BooleanSetting MINIPLAYER_CLASSIC_NEXT_CORNER = new BooleanSetting("morphe_miniplayer_classic_next_corner", FALSE, true, parentsAll(new ClassicMiniplayerAvailability(), parent(MINIPLAYER_CLASSIC_NEXT)));
-    public static final BooleanSetting MINIPLAYER_CLASSIC_PREVIOUS = new BooleanSetting("morphe_miniplayer_classic_previous", FALSE, true, new ClassicMiniplayerAvailability());
-    public static final BooleanSetting MINIPLAYER_CLASSIC_PROGRESS = new BooleanSetting("morphe_miniplayer_classic_progress", TRUE, true, new ClassicMiniplayerAvailability());
-    public static final IntegerSetting MINIPLAYER_CLASSIC_OPACITY = new IntegerSetting("morphe_miniplayer_classic_opacity", 75, true, new ClassicMiniplayerAvailability());
+    public static final BooleanSetting MINIPLAYER_CLASSIC_NEXT = new BooleanSetting("morphe_miniplayer_classic_next", TRUE, true, new MiniplayerClassicAvailability());
+    public static final BooleanSetting MINIPLAYER_CLASSIC_CLOSE = new BooleanSetting("morphe_miniplayer_classic_close", TRUE, true, new MiniplayerClassicAvailability());
+    public static final BooleanSetting MINIPLAYER_CLASSIC_PLAY_CORNER = new BooleanSetting("morphe_miniplayer_classic_play_corner", FALSE, true, new MiniplayerClassicAvailability());
+    public static final BooleanSetting MINIPLAYER_CLASSIC_CLOSE_CORNER = new BooleanSetting("morphe_miniplayer_classic_close_corner", FALSE, true, parentsAll(new MiniplayerClassicAvailability(), parent(MINIPLAYER_CLASSIC_CLOSE)));
+    public static final BooleanSetting MINIPLAYER_CLASSIC_NEXT_CORNER = new BooleanSetting("morphe_miniplayer_classic_next_corner", FALSE, true, parentsAll(new MiniplayerClassicAvailability(), parent(MINIPLAYER_CLASSIC_NEXT)));
+    public static final BooleanSetting MINIPLAYER_CLASSIC_PREVIOUS = new BooleanSetting("morphe_miniplayer_classic_previous", FALSE, true, new MiniplayerClassicAvailability());
+    public static final BooleanSetting MINIPLAYER_CLASSIC_PROGRESS = new BooleanSetting("morphe_miniplayer_classic_progress", TRUE, true, new MiniplayerClassicAvailability());
+    public static final IntegerSetting MINIPLAYER_CLASSIC_OPACITY = new IntegerSetting("morphe_miniplayer_classic_opacity", 75, true, new MiniplayerClassicAvailability());
     public static final BooleanSetting MINIPLAYER_HIDE_TITLE = new BooleanSetting("morphe_miniplayer_hide_title", FALSE, true, new MiniplayerMinimalBar2Availability());
     public static final BooleanSetting MINIPLAYER_SWIPE_UP_EXPAND = new BooleanSetting("morphe_miniplayer_swipe_up_expand", FALSE, true, new MiniplayerMinimalBarAvailability());
     public static final BooleanSetting MINIPLAYER_DOCKED = new BooleanSetting("morphe_miniplayer_docked", FALSE, true, new MiniplayerMinimalBarAvailability());
@@ -1730,8 +1730,14 @@ public class Settings extends SharedYouTubeSettings {
             MINIPLAYER_TYPE.resetToDefault();
         }
 
-        if (!VersionCheckPatch.IS_21_29_OR_GREATER && MINIPLAYER_TYPE.get() == MiniplayerType.CLASSIC) {
-            MINIPLAYER_TYPE.resetToDefault();
+        // The miniplayers with a footer are only offered for 21.29+.
+        if (!VersionCheckPatch.IS_21_29_OR_GREATER) {
+            if (MINIPLAYER_TYPE.get() == MiniplayerType.CLASSIC) {
+                MINIPLAYER_TYPE.resetToDefault();
+            }
+            if (!MINIPLAYER_FOOTER.isSetToDefault()) {
+                MINIPLAYER_FOOTER.resetToDefault();
+            }
         }
 
         // 21.30+ causes many problems including app crashes
@@ -2097,7 +2103,8 @@ public class Settings extends SharedYouTubeSettings {
                 0, 100, 1, "%"));
         SeekBarPreference.register(new SeekBarConfig(SWIPE_OVERLAY_TEXT_SIZE,
                 1, 30, 1, "sp"));
-        SeekBarPreference.register(new SeekBarConfig(MINIPLAYER_CLASSIC_OPACITY, 25, 100, 1, "%"));
+        SeekBarPreference.register(new SeekBarConfig(MINIPLAYER_CLASSIC_OPACITY,
+                25, 100, 1, "%"));
         SeekBarPreference.register(new SeekBarConfig(MINIPLAYER_OPACITY,
                 0, 100, 1, "%"));
         SeekBarPreference.register(new SeekBarConfig(GLASS_PLAYER_CONTROL_BUTTONS_TINT_INTENSITY,

@@ -5,7 +5,12 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.youtube.patches;
+package app.morphe.extension.youtube.settings.preference;
+
+import static android.view.ViewGroup.LayoutParams.MATCH_PARENT;
+import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
+import static app.morphe.extension.youtube.patches.MiniplayerFooterWidth.MAX_DP;
+import static app.morphe.extension.youtube.patches.MiniplayerFooterWidth.MIN_DP;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -20,17 +25,29 @@ import android.widget.LinearLayout;
 import android.widget.SeekBar;
 import android.widget.TextView;
 
+import androidx.annotation.Nullable;
+
+import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.preference.ResettableEditTextPreference;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.youtube.settings.Settings;
 
-import static android.view.ViewGroup.LayoutParams.MATCH_PARENT;
-import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
-import static app.morphe.extension.youtube.patches.MiniplayerFooterWidth.MAX_DP;
-import static app.morphe.extension.youtube.patches.MiniplayerFooterWidth.MIN_DP;
-
-/** Inline width control inspired by anddea's SliderPreference. The row retains Morphe's input dialog. */
+/**
+ * Width of the miniplayer with a footer, set with a slider in the row itself. Holding the slider still
+ * changes to small steps, and a tap on the row or on the value opens the dialog to enter an exact width.
+ */
 @SuppressWarnings({"unused", "deprecation"})
 public final class MiniplayerFooterWidthPreference extends ResettableEditTextPreference {
+
+    private static final long FINE_TUNE_HOLD_MILLISECONDS = 1000;
+    /**
+     * How far the finger moves for one dp while fine-tuning, which is also the distance between the drawn ticks.
+     */
+    private static final int FINE_TUNE_STEP = Dim.dp24;
+    private static final int TICKS_PER_LONG_TICK = 5;
+
     public MiniplayerFooterWidthPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
     }
@@ -48,13 +65,25 @@ public final class MiniplayerFooterWidthPreference extends ResettableEditTextPre
 
     @Override
     public void setText(String text) {
-        // Binding an existing preference must never rewrite it just because the UI range changed.
-        var setting = getSetting();
-        if (setting != null && !String.valueOf(setting.get()).equals(text)) {
-            text = Integer.toString(MiniplayerFooterWidth.sliderWidth(text));
+        Setting<?> setting = getSetting();
+        // Only a new width is fit into the range, so showing a saved width does not change it.
+        if (setting != null && !setting.get().toString().equals(text)) {
+            text = Integer.toString(widthOf(text));
         }
         super.setText(text);
         notifyChanged();
+    }
+
+    /**
+     * @return The width in the range of the slider, or the default if the text is not a number.
+     */
+    private static int widthOf(@Nullable String text) {
+        try {
+            return Utils.clamp(Integer.parseInt(text), MIN_DP, MAX_DP);
+        } catch (NumberFormatException ex) {
+            Logger.printInfo(() -> "Invalid miniplayer width: " + text, ex);
+            return Settings.MINIPLAYER_FOOTER_WIDTH.defaultValue;
+        }
     }
 
     private void saveWidth(int width) {
@@ -89,7 +118,7 @@ public final class MiniplayerFooterWidthPreference extends ResettableEditTextPre
             slider.setMax(MAX_DP);
             slider.setMin(MIN_DP);
             slider.setKeyProgressIncrement(1);
-            controls.addView(slider, MATCH_PARENT, Dim.dp(48));
+            controls.addView(slider, MATCH_PARENT, Dim.dp48);
             value.setOnClickListener(v -> showDialog(null));
             controls.addView(value, MATCH_PARENT, WRAP_CONTENT);
 
@@ -119,7 +148,7 @@ public final class MiniplayerFooterWidthPreference extends ResettableEditTextPre
         void bind() {
             if (slider.touching && slider.isEnabled()) return;
             if (slider.touching) slider.endTouch();
-            int width = MiniplayerFooterWidth.sliderWidth(getText());
+            final int width = widthOf(getText());
             slider.setProgress(width);
             value.setText(width + " dp");
         }
@@ -145,7 +174,7 @@ public final class MiniplayerFooterWidthPreference extends ResettableEditTextPre
 
             WidthSlider(Context context) {
                 super(context);
-                ticks.setStrokeWidth(Dim.dp(1));
+                ticks.setStrokeWidth(Dim.dp1);
                 ticks.setColor(value.getCurrentTextColor());
             }
 
@@ -153,10 +182,10 @@ public final class MiniplayerFooterWidthPreference extends ResettableEditTextPre
             protected synchronized void onDraw(Canvas canvas) {
                 super.onDraw(canvas);
                 if (!precise) return;
-                int step = Dim.dp(24);
-                for (int i = -getWidth() / step; i <= getWidth() / step; i++) {
-                    float x = getWidth() / 2f + i * step;
-                    canvas.drawLine(x, 0, x, Dim.dp(i % 5 == 0 ? 12 : 6), ticks);
+                final int count = getWidth() / 2 / FINE_TUNE_STEP;
+                for (int i = -count; i <= count; i++) {
+                    final float x = getWidth() / 2f + i * FINE_TUNE_STEP;
+                    canvas.drawLine(x, 0, x, i % TICKS_PER_LONG_TICK == 0 ? Dim.dp12 : Dim.dp6, ticks);
                 }
             }
 
@@ -167,7 +196,7 @@ public final class MiniplayerFooterWidthPreference extends ResettableEditTextPre
                     endTouch();
                     return false;
                 }
-                int action = event.getActionMasked();
+                final int action = event.getActionMasked();
                 if (!touching && action != MotionEvent.ACTION_DOWN) return false;
                 lastX = event.getX();
                 if (action == MotionEvent.ACTION_DOWN) touching = true;
@@ -176,14 +205,14 @@ public final class MiniplayerFooterWidthPreference extends ResettableEditTextPre
                         && Math.abs(lastX - holdX) > Dim.dp8)) {
                     holdX = lastX;
                     removeCallbacks(fineTune);
-                    postDelayed(fineTune, 1000);
+                    postDelayed(fineTune, FINE_TUNE_HOLD_MILLISECONDS);
                 }
                 if (precise && action == MotionEvent.ACTION_MOVE) {
-                    float delta = (lastX - anchorX) / Dim.dp(24);
+                    final float delta = (lastX - anchorX) / FINE_TUNE_STEP;
                     setProgress(anchor + Math.round(getLayoutDirection() == LAYOUT_DIRECTION_RTL ? -delta : delta));
                     return true;
                 }
-                boolean finish = action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL;
+                final boolean finish = action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL;
                 // End native tracking without jumping back to the absolute touch position.
                 if (precise && finish) {
                     MotionEvent cancel = MotionEvent.obtain(event);

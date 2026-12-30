@@ -2109,6 +2109,14 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
 
     <!-- layout.miniplayer.miniplayerPatch -->
     <string name="morphe_miniplayer_screen_summary">Customize the appearance and behavior of the minimized video player</string>
+    <string name="morphe_miniplayer_classic_close_title">Show Close button</string>
+    <string name="morphe_miniplayer_classic_close_corner_title">Move Close button to upper right</string>
+    <string name="morphe_miniplayer_classic_next_title">Show Next button</string>
+    <string name="morphe_miniplayer_classic_next_corner_title">Move Next button to lower right</string>
+    <string name="morphe_miniplayer_classic_opacity_title">Overlay button opacity</string>
+    <string name="morphe_miniplayer_classic_play_corner_title">Move Play/Pause button to upper left</string>
+    <string name="morphe_miniplayer_classic_previous_title">Show Previous button at lower left</string>
+    <string name="morphe_miniplayer_classic_progress_title">Show playback progress</string>
     <string name="morphe_miniplayer_disable_auto_move_on_scroll_title">Disable miniplayer moving on scroll</string>
     <string name="morphe_miniplayer_disable_auto_move_on_scroll_summary">Keeps the miniplayer at its current position while scrolling</string>
     <string name="morphe_miniplayer_disable_drag_and_drop_title">Disable drag and drop</string>
@@ -2124,25 +2132,16 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <string name="morphe_miniplayer_disable_rounded_corners_title">Disable rounded corners</string>
     <string name="morphe_miniplayer_docked_title">Docked miniplayer</string>
     <string name="morphe_miniplayer_docked_summary">Attaches the miniplayer to the navigation bar and the sides of the screen, instead of floating above them</string>
+    <string name="morphe_miniplayer_drag_corners_title">Drag corners to resize</string>
+    <string name="morphe_miniplayer_drag_corners_summary">Drag any corner outward to enlarge the miniplayer, or inward to shrink it. Buttons in the corners can still be tapped</string>
+    <string name="morphe_miniplayer_footer_title">Show controls below video</string>
+    <string name="morphe_miniplayer_footer_summary">Shows the title, channel and playback controls of Minimal 2 in a bar below the video, instead of over the video</string>
+    <string name="morphe_miniplayer_footer_width_title">Initial size</string>
+    <string name="morphe_miniplayer_footer_width_summary">Width of a miniplayer with the controls below the video. Tap and hold the slider to fine-tune the width, or tap the value to enter it. The miniplayer is shown smaller if it does not fit the window</string>
     <string name="morphe_miniplayer_glass_summary">Shows the miniplayer as translucent glass with rounded corners, like the glass navigation bar. Requires the glass navigation bar</string>
     <string name="morphe_miniplayer_tab_glass_title">Hidden miniplayer tab</string>
     <string name="morphe_miniplayer_tab_glass_summary">The tab shown while the miniplayer is hidden at a side of the screen is drawn as glass over the page. Requires Android 12 or later</string>
     <string name="morphe_miniplayer_hide_overlay_buttons_title">Hide overlay buttons</string>
-    <string name="morphe_miniplayer_type_classic">Classic</string>
-    <string name="morphe_miniplayer_classic_next_title">Show next button</string>
-    <string name="morphe_miniplayer_classic_close_title">Show close button</string>
-    <string name="morphe_miniplayer_classic_play_corner_title">Move play/pause to upper left</string>
-    <string name="morphe_miniplayer_classic_close_corner_title">Move close to upper right</string>
-    <string name="morphe_miniplayer_classic_next_corner_title">Move next to lower right</string>
-    <string name="morphe_miniplayer_classic_previous_title">Show previous button at lower left</string>
-    <string name="morphe_miniplayer_classic_progress_title">Show playback progress</string>
-    <string name="morphe_miniplayer_classic_opacity_title">Overlay button opacity</string>
-    <string name="morphe_miniplayer_drag_corners_title">Drag corners to resize</string>
-    <string name="morphe_miniplayer_drag_corners_summary">Drag any corner outward to enlarge the miniplayer or inward to shrink it. Tap a corner button to use it as usual</string>
-    <string name="morphe_miniplayer_footer_title">Show controls below video</string>
-    <string name="morphe_miniplayer_footer_summary">Show the title, channel and playback controls in a bar below the video in Minimal 2</string>
-    <string name="morphe_miniplayer_footer_width_title">Initial size</string>
-    <string name="morphe_miniplayer_footer_width_summary">Set the starting width of Classic or Minimal 2 with controls below the video. Hold to fine-tune or tap the value to enter a size. The player adjusts to fit the window</string>
     <string name="morphe_miniplayer_hide_title_title">Hide title and channel</string>
     <string name="morphe_miniplayer_not_available_title">Additional miniplayers</string>
     <string name="morphe_miniplayer_not_available_summary">YouTube removed all additional miniplayers. To restore more miniplayer types, then patch YouTube 21.28.208 or older</string>
@@ -2155,6 +2154,7 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <string name="morphe_miniplayer_swipe_up_expand_summary">Swiping the miniplayer up expands the player, instead of moving the miniplayer to the top of the screen</string>
     <string name="morphe_miniplayer_type_title">Miniplayer type</string>
     <string name="morphe_miniplayer_type_ai_hint">The small floating video player that appears when you leave or scroll away from a video</string>
+    <string name="morphe_miniplayer_type_classic">Classic</string>
     <string name="morphe_miniplayer_type_entry_0">Disabled</string>
     <string name="morphe_miniplayer_type_entry_1">Default</string>
     <string name="morphe_miniplayer_type_entry_2">Minimal</string>

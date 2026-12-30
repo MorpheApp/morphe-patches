@@ -7,12 +7,15 @@
 
 package app.morphe.extension.youtube.patches;
 
+import static org.junit.Assert.assertEquals;
+import static app.morphe.extension.youtube.patches.MiniplayerFooterWidth.resolve;
+
 import org.junit.Test;
 
-import static app.morphe.extension.youtube.patches.MiniplayerFooterWidth.resolve;
-import static org.junit.Assert.assertEquals;
-
 public class MiniplayerFooterWidthTest {
+
+    private static final int NO_HEIGHT_LIMIT = 10_000;
+
     @Test
     public void everyCornerResizesInBothDirectionsFromItsStartingWidth() {
         var drag = new MiniplayerFooterWidth.CornerDrag();
@@ -44,70 +47,65 @@ public class MiniplayerFooterWidthTest {
     }
 
     @Test
-    public void cornerDragsRespectPinchLimitsEvenPastZero() {
+    public void cornerDragsStayInTheLimitsEvenPastZero() {
         var drag = new MiniplayerFooterWidth.CornerDrag();
         drag.begin(275, 200, 280, 210, 32, 280);
-        assertEquals(170, resolve(360, 344, 1, 280, drag.width(-300, 0, 8)));
-        assertEquals(344, resolve(360, 344, 1, 280, drag.width(300, 0, 8)));
+        assertEquals(170, resolve(344, NO_HEIGHT_LIMIT, 1, 280, drag.width(-300, 0, 8)));
+        assertEquals(344, resolve(344, NO_HEIGHT_LIMIT, 1, 280, drag.width(300, 0, 8)));
     }
 
     @Test
-    public void sliderSupportsExactEntryAndReset() {
-        assertEquals(170, MiniplayerFooterWidth.sliderWidth("170"));
-        assertEquals(281, MiniplayerFooterWidth.sliderWidth("281"));
-        assertEquals(1000, MiniplayerFooterWidth.sliderWidth("1000"));
-        assertEquals(280, MiniplayerFooterWidth.sliderWidth("280"));
-    }
+    public void pinchFollowsTheFingersFromTheWidthItStartedWith() {
+        var pinch = new MiniplayerFooterWidth.Pinch();
+        assertEquals(0, pinch.width(100));
 
-    @Test
-    public void sliderHandlesInvalidOrLegacyValues() {
-        assertEquals(170, MiniplayerFooterWidth.sliderWidth("0"));
-        assertEquals(1000, MiniplayerFooterWidth.sliderWidth("4096"));
-        assertEquals(280, MiniplayerFooterWidth.sliderWidth(""));
-        assertEquals(280, MiniplayerFooterWidth.sliderWidth(null));
-        assertEquals(280, MiniplayerFooterWidth.sliderWidth("9999999999999"));
-    }
+        pinch.begin(100, 48, 280);
+        assertEquals(420, pinch.width(150));
+        assertEquals(140, pinch.width(50));
+        assertEquals(280, pinch.width(100));
 
-    @Test
-    public void sliderSelectionSurvivesWindowLimits() {
-        int selection = MiniplayerFooterWidth.sliderWidth("800");
-        assertEquals(344, resolve(360, 344, 1f, selection, 0));
-        assertEquals(800, resolve(1200, 1184, 1f, selection, 0));
+        // Fingers that start close together do not change the size until they are apart.
+        pinch.begin(4, 48, 280);
+        assertEquals(280, pinch.width(2));
+        assertEquals(280, pinch.width(48));
+        assertEquals(350, pinch.width(60));
+
+        pinch.reset();
+        assertEquals(0, pinch.width(150));
     }
 
     @Test
     public void convertsStartingWidthButKeepsGesturePixels() {
-        assertEquals(700, resolve(1080, 1040, 2.5f, 280, 0));
-        assertEquals(612, resolve(1080, 1040, 2.5f, 300, 612));
-        assertEquals(750, resolve(1080, 1040, 2.5f, 300, 0));
+        assertEquals(700, resolve(1040, NO_HEIGHT_LIMIT, 2.5f, 280, 0));
+        assertEquals(612, resolve(1040, NO_HEIGHT_LIMIT, 2.5f, 300, 612));
     }
 
     @Test
-    public void enforcesMinimumForSettingsAndPinches() {
-        assertEquals(425, resolve(1080, 1040, 2.5f, Integer.MIN_VALUE, 0));
-        assertEquals(425, resolve(1080, 1040, 2.5f, 280, 1));
+    public void enforcesMinimumForSettingsAndGestures() {
+        assertEquals(425, resolve(1040, NO_HEIGHT_LIMIT, 2.5f, Integer.MIN_VALUE, 0));
+        assertEquals(425, resolve(1040, NO_HEIGHT_LIMIT, 2.5f, 280, 1));
     }
 
     @Test
-    public void roundsWindowLimitDownWithoutSubtractingMarginsTwice() {
-        assertEquals(790, resolve(824, 792, 2f, Integer.MAX_VALUE, 0));
-        assertEquals(790, resolve(824, 792, 2f, 280, 824));
-        assertEquals(345, resolve(360, 360, 1f, 400, 0));
-        assertEquals(344, resolve(360, 344, 1f, 400, 0));
+    public void fitsTheWindow() {
+        assertEquals(344, resolve(344, NO_HEIGHT_LIMIT, 1, 800, 0));
+        assertEquals(800, resolve(1184, NO_HEIGHT_LIMIT, 1, 800, 0));
+        assertEquals(164, resolve(164, NO_HEIGHT_LIMIT, 1, 280, 0));
+        assertEquals(0, resolve(-16, NO_HEIGHT_LIMIT, 1, 280, 0));
     }
 
     @Test
-    public void fitsNarrowOrUnmeasuredWindows() {
-        assertEquals(170, resolve(180, 180, 1f, 280, 0));
-        assertEquals(164, resolve(180, 164, 1f, 280, 0));
-        assertEquals(0, resolve(0, -16, 1f, 280, 0));
+    public void isNotWiderThanTheVideoCanBe() {
+        assertEquals(480, resolve(800, 270, 1, 700, 0));
+        assertEquals(480, resolve(800, 270, 1, 280, 700));
+        // There is always room for the controls, such as above the keyboard in landscape.
+        assertEquals(170, resolve(800, 40, 1, 280, 0));
+        assertEquals(170, resolve(800, 0, 1, 280, 0));
     }
 
     @Test
     public void reappliesRequestedWidthWhenWindowGrows() {
-        assertEquals(224, resolve(240, 224, 1f, 280, 0));
-        assertEquals(280, resolve(640, 624, 1f, 280, 0));
-        assertEquals(224, resolve(240, 224, 1f, 280, 314));
-        assertEquals(314, resolve(640, 624, 1f, 280, 314));
+        assertEquals(224, resolve(224, NO_HEIGHT_LIMIT, 1, 280, 314));
+        assertEquals(314, resolve(624, NO_HEIGHT_LIMIT, 1, 280, 314));
     }
 }

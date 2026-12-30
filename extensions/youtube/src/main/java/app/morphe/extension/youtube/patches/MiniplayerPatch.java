@@ -8,10 +8,10 @@
 package app.morphe.extension.youtube.patches;
 
 import static app.morphe.extension.shared.StringRef.str;
+import static app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerType.CLASSIC;
 import static app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerType.DEFAULT;
 import static app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerType.DISABLED;
 import static app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerType.MINIMAL;
-import static app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerType.CLASSIC;
 import static app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerType.MINIMAL_BAR;
 import static app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerType.MINIMAL_BAR_2;
 import static app.morphe.extension.youtube.patches.MiniplayerPatch.MiniplayerType.MODERN_1;
@@ -85,7 +85,12 @@ public final class MiniplayerPatch {
          * @see MinimalMiniplayerPatch
          */
         MINIMAL_BAR_2(null, 4),
-        /** Footer and configurable overlay buttons on the Modern 4 controller. */
+        /**
+         * The whole video with a footer below it, and buttons in the footer or in the corners of the video.
+         * Built on Modern 4 as well.
+         *
+         * @see ClassicMiniplayerLayout
+         */
         CLASSIC(null, 4);
 
         /**
@@ -562,30 +567,37 @@ public final class MiniplayerPatch {
     }
 
     /**
-     * The glass look of the minimal bar follows the glass navigation bar.
+     * The glass look of the minimal bar follows the glass navigation bar. A bar with a footer has no glass.
      */
     public static final class MiniplayerGlassAvailability extends MiniplayerTypeAvailability {
+        private static final Setting.Availability FOOTER = new MiniplayerFooterAvailability();
+
         public MiniplayerGlassAvailability() {
             super(MINIMAL_BAR, MINIMAL_BAR_2);
         }
 
         @Override
         public boolean isAvailable() {
-            return super.isAvailable() && GlassStyle.isShown(Settings.NAVIGATION_BAR_GLASS);
+            return super.isAvailable() && !FOOTER.isAvailable()
+                    && GlassStyle.isShown(Settings.NAVIGATION_BAR_GLASS);
         }
 
         @Override
         public List<Setting<?>> getParentSettings() {
-            return List.of(Settings.GLASS_STYLE, Settings.MINIPLAYER_TYPE, Settings.NAVIGATION_BAR_GLASS);
+            return List.of(Settings.GLASS_STYLE, Settings.MINIPLAYER_TYPE, Settings.MINIPLAYER_FOOTER,
+                    Settings.NAVIGATION_BAR_GLASS);
         }
     }
 
-    public static final class ClassicMiniplayerAvailability extends MiniplayerTypeAvailability {
-        public ClassicMiniplayerAvailability() {
+    public static final class MiniplayerClassicAvailability extends MiniplayerTypeAvailability {
+        public MiniplayerClassicAvailability() {
             super(CLASSIC);
         }
     }
 
+    /**
+     * The miniplayer has a footer below the video.
+     */
     public static final class MiniplayerFooterAvailability implements Setting.Availability {
         @Override
         public boolean isAvailable() {
