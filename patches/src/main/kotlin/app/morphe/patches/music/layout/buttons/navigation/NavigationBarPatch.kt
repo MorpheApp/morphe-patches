@@ -41,6 +41,7 @@ import app.morphe.patches.shared.misc.fix.proto.addParseWithRegistryMethod
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
 import app.morphe.patches.shared.misc.mediasession.addSetPlaybackStateHook
 import app.morphe.patches.shared.misc.mediasession.mediaSessionHookPatch
+import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
@@ -146,7 +147,7 @@ val navigationBarPatch = patch(
         )
 
         PreferenceScreen.NAVIGATION.addPreferences(
-            SwitchPreference("morphe_music_back_opens_home", summary = true)
+            ListPreference("morphe_music_back_action")
         )
 
         PreferenceScreen.GLASS_NAVIGATION_BAR.addPreferences(

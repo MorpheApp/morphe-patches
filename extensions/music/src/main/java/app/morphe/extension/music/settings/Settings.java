@@ -24,6 +24,7 @@ import app.morphe.extension.music.patches.CrossfadePatch.PauseFadeDuration;
 import app.morphe.extension.music.patches.CrossfadePatch.SeekCrossfadeDuration;
 import app.morphe.extension.music.patches.EnableAudioVideoSwitchPatch.BackgroundSearchMode;
 import app.morphe.extension.music.patches.MiniplayerTopProgressBarPatch.TopProgressBarAvailability;
+import app.morphe.extension.music.patches.NavigationBarPatch.BackAction;
 import app.morphe.extension.music.patches.PlaylistTrackTapPatch.TapAction;
 import app.morphe.extension.music.patches.SpectrogramColors;
 import app.morphe.extension.music.patches.SpectrogramPatch.SpectrogramButton;
@@ -113,7 +114,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final StringSetting CUSTOM_FILTER_STRINGS = new StringSetting("morphe_music_custom_filter_strings", "", true, parent(CUSTOM_FILTER));
 
     // Navigation bar
-    public static final BooleanSetting BACK_OPENS_HOME = new BooleanSetting("morphe_music_back_opens_home", FALSE, true);
+    public static final EnumSetting<BackAction> BACK_ACTION = new EnumSetting<>("morphe_music_back_action", BackAction.CLOSE_APP, true);
     public static final BooleanSetting HIDE_NAVIGATION_BAR = new BooleanSetting("morphe_music_hide_navigation_bar", FALSE, true);
     public static final StringSetting NAVIGATION_BUTTONS_ORDER = new StringSetting("morphe_music_navigation_buttons_order", "", true, parentNot(HIDE_NAVIGATION_BAR));
     public static final StringSetting NAVIGATION_BUTTONS_DISCOVERED = new StringSetting("morphe_music_navigation_buttons_discovered", "", false, ImportExport.EXCLUDE);
@@ -750,6 +751,7 @@ public class Settings extends SharedYouTubeSettings {
     private static final BooleanSetting DEPRECATED_AUDIO_VIDEO_BACKGROUND_SEARCH_WIFI_ONLY = new BooleanSetting("morphe_music_background_audio_video_wifi_only", FALSE);
     private static final BooleanSetting DEPRECATED_SPECTROGRAM = new BooleanSetting("morphe_music_spectrogram", FALSE);
     private static final BooleanSetting DEPRECATED_SPECTROGRAM_TOP_BAR_BUTTON = new BooleanSetting("morphe_music_spectrogram_top_bar_button", FALSE);
+    private static final BooleanSetting DEPRECATED_BACK_OPENS_HOME = new BooleanSetting("morphe_music_back_opens_home", FALSE);
     private static final BooleanSetting DEPRECATED_EXTERNAL_DOWNLOADER_ACTION_BUTTON = new BooleanSetting("morphe_external_downloader_action_button", FALSE);
     private static final BooleanSetting DEPRECATED_EXTERNAL_DOWNLOADER_FLYOUT_MENU = new BooleanSetting("morphe_external_downloader_flyout_menu", FALSE);
     private static final BooleanSetting DEPRECATED_HIDE_LIBRARY_NEW_BUTTON = new BooleanSetting("morphe_music_hide_library_new_button", FALSE, true);
@@ -894,6 +896,12 @@ public class Settings extends SharedYouTubeSettings {
                 AUDIO_VIDEO_BACKGROUND_SEARCH, BackgroundSearchMode.ALWAYS, null, BackgroundSearchMode.WIFI);
         migrateSwitchesToList(DEPRECATED_SPECTROGRAM, DEPRECATED_SPECTROGRAM_TOP_BAR_BUTTON,
                 SPECTROGRAM, SpectrogramButton.PLAYER_MENU, null, SpectrogramButton.TOP_BAR);
+
+        // Back always had to be used twice on the Home tab.
+        if (DEPRECATED_BACK_OPENS_HOME.get()) {
+            BACK_ACTION.save(BackAction.OPEN_HOME_CLOSE_TWICE);
+            DEPRECATED_BACK_OPENS_HOME.resetToDefault();
+        }
 
         // Spring scrolling was on by default.
         if (!DEPRECATED_LYRICS_SPRING_SCROLL.get()) {
