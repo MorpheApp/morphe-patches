@@ -554,6 +554,7 @@ public class NavigationBarPatch {
 
     private static final boolean BACK_OPENS_HOME = Settings.BACK_OPENS_HOME.get()
             && !Settings.HIDE_NAVIGATION_BAR_HOME_BUTTON.get();
+    private static final boolean BACK_TWICE_TO_CLOSE = Settings.BACK_TWICE_TO_CLOSE.get();
 
     private static WeakReference<BackCallback> backCallback = new WeakReference<>(null);
 
@@ -616,7 +617,7 @@ public class NavigationBarPatch {
 
         // The app was in the background.
         if (!homeTab.hasWindowFocus()) backClosesApp = false;
-        return enabled || !homeButtonSelected || !backClosesApp;
+        return enabled || !homeButtonSelected || (BACK_TWICE_TO_CLOSE && !backClosesApp);
     }
 
     /**
@@ -644,6 +645,9 @@ public class NavigationBarPatch {
             if (!homeButtonSelected) {
                 return homeTab.performClick();
             }
+
+            // A callback already dispatched on the Home tab must also skip the prompt.
+            if (!BACK_TWICE_TO_CLOSE) return false;
 
             Utils.showToastShort(str("morphe_music_back_opens_home_toast"));
             updateBackCallback();

@@ -146,7 +146,8 @@ val navigationBarPatch = patch(
         )
 
         PreferenceScreen.NAVIGATION.addPreferences(
-            SwitchPreference("morphe_music_back_opens_home", summary = true)
+            SwitchPreference("morphe_music_back_opens_home", summary = true),
+            SwitchPreference("morphe_music_back_twice_to_close", summary = true)
         )
 
         PreferenceScreen.GLASS_NAVIGATION_BAR.addPreferences(

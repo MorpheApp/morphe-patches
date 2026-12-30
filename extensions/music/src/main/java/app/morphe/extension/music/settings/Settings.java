@@ -114,6 +114,7 @@ public class Settings extends SharedYouTubeSettings {
 
     // Navigation bar
     public static final BooleanSetting BACK_OPENS_HOME = new BooleanSetting("morphe_music_back_opens_home", FALSE, true);
+    public static final BooleanSetting BACK_TWICE_TO_CLOSE = new BooleanSetting("morphe_music_back_twice_to_close", TRUE, true, parent(BACK_OPENS_HOME));
     public static final BooleanSetting HIDE_NAVIGATION_BAR = new BooleanSetting("morphe_music_hide_navigation_bar", FALSE, true);
     public static final StringSetting NAVIGATION_BUTTONS_ORDER = new StringSetting("morphe_music_navigation_buttons_order", "", true, parentNot(HIDE_NAVIGATION_BAR));
     public static final StringSetting NAVIGATION_BUTTONS_DISCOVERED = new StringSetting("morphe_music_navigation_buttons_discovered", "", false, ImportExport.EXCLUDE);
