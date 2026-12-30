@@ -29,6 +29,8 @@ import app.morphe.extension.youtube.shared.ShortsPlayerState;
 
 @SuppressWarnings("unused")
 public final class HorizontalShelvesFilter extends Filter {
+    private static final String CELL_PATH = "|CellType|";
+
     /**
      * Identifiers of the shelves hidden outside the player.
      * <p>
@@ -180,6 +182,15 @@ public final class HorizontalShelvesFilter extends Filter {
         return hide;
     }
 
+    /**
+     * The items of the shelf are also cells, so their paths have the same end as the path of the shelf.
+     *
+     * @return If the path is the root of the shelf: {@code identifier|hash|CellType|}.
+     */
+    static boolean isShelfRoot(CharSequence path) {
+        return Utils.indexOf(path, CELL_PATH, 0) == path.length() - CELL_PATH.length();
+    }
+
     private boolean isPlayerOrDescription() {
         return EngagementPanel.isDescription()
                 || PlayerType.getCurrent().isMaximizedOrFullscreen()
@@ -227,7 +238,7 @@ public final class HorizontalShelvesFilter extends Filter {
                 && WatchedVideoFilter.getCurrentPage(contextInterface) == WatchedVideoFilter.Screen.SUBSCRIPTIONS
                 && (postsBuffer.check(buffer).isFiltered()
                 || !(RenderNextElementsPatch.isRenderNextContext(contextInterface)
-                || LayoutComponentsFilter.isLockupRoot(path)))) {
+                || isShelfRoot(path)))) {
             return false;
         }
         return hideShelves(contextInterface, identifier);

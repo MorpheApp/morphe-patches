@@ -1333,7 +1333,7 @@ public final class LayoutComponentsFilter extends Filter {
      *
      * @return If the path is the root of a feed item: {@code identifier|hash|CellType|}.
      */
-    static boolean isLockupRoot(CharSequence path) {
+    private static boolean isLockupRoot(CharSequence path) {
         return Utils.endsWith(path, "|CellType|");
     }
 
