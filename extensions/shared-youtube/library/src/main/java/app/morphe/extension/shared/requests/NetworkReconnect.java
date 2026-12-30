@@ -12,6 +12,7 @@ import android.content.Context;
 import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
+import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 
@@ -90,9 +91,29 @@ public final class NetworkReconnect {
             }
             ConnectivityManager manager = Utils.getContext().getSystemService(ConnectivityManager.class);
             ConnectivityManager.NetworkCallback networkCallback = new ConnectivityManager.NetworkCallback() {
+                private boolean validated;
+
+                /**
+                 * Network access is blocked while the app is in the background, but the network is still validated.
+                 * Android 10+ always calls {@link #onBlockedStatusChanged} after {@link #onCapabilitiesChanged}
+                 * for a new network.
+                 */
+                private boolean blocked = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q;
+
                 @Override
                 public void onCapabilitiesChanged(@NonNull Network network, NetworkCapabilities capabilities) {
-                    if (!capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)) {
+                    validated = capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED);
+                    runActionsIfOnline();
+                }
+
+                @Override
+                public void onBlockedStatusChanged(@NonNull Network network, boolean isBlocked) {
+                    blocked = isBlocked;
+                    runActionsIfOnline();
+                }
+
+                private void runActionsIfOnline() {
+                    if (!validated || blocked) {
                         return;
                     }
                     List<Runnable> readyActions;
