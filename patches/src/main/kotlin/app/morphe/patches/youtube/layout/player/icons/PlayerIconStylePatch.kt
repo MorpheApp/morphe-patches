@@ -253,6 +253,7 @@ internal class AppIconWrapper(
     val styleIcon: String,
     val originalIcon: String,
     val shortsSize: Int? = null,
+    val shortsMargin: Int = 0,
     val likedHeart: Boolean = false,
 ) {
     /**
@@ -264,6 +265,7 @@ internal class AppIconWrapper(
         put("styleIcon", styleIcon)
         put("originalIcon", originalIcon)
         shortsSize?.let { put("shortsSize", it.toString()) }
+        if (shortsMargin > 0) put("shortsMargin", shortsMargin.toString())
         if (disabled) put("disabled", "true")
         if (likedHeart) put("likedHeart", "true")
         appIcon?.let { put("android:drawable", it) }
