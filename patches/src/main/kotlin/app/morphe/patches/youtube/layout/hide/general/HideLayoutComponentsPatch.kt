@@ -285,6 +285,7 @@ val hideLayoutComponentsPatch = patch(
             ),
             SwitchPreference("morphe_disable_comment_replies_collapse", summary = true),
             SwitchPreference("morphe_sanitize_comments_highlighted_search_links", summary = true),
+            SwitchPreference("morphe_show_comments_menu_reply", summary = true),
             PreferenceScreenPreference(
                 "morphe_live_chat_screen",
                 preferences = setOf(
@@ -944,6 +945,12 @@ val hideLayoutComponentsPatch = patch(
         // region disable opening the replies page of a comment
 
         hookEntityPayload("$COMMENTS_FILTER->removeRepliesPageCommands")
+
+        // endregion
+
+        // region add Reply to the menu of the comments
+
+        hookEntityPayload("$COMMENTS_FILTER->addReplyToMenu")
 
         // endregion
 
