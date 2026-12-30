@@ -5,7 +5,7 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.youtube.patches.liquidglass;
+package app.morphe.extension.shared.ui.glass.liquid;
 
 import android.graphics.BlendMode;
 import android.graphics.Canvas;
@@ -21,7 +21,6 @@ import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.List;
 
-import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.ViewParents;
@@ -38,18 +37,13 @@ import app.morphe.extension.shared.ui.glass.GlassBackdrop.SurfaceDrawer;
 final class LiquidGlassBackdrop {
 
     /**
-     * The views of the app that hold the player, and that darken the page while the player slides over it.
-     */
-    private static final int WATCH_PLAYER = ResourceUtils.getIdIdentifier("watch_player");
-    private static final int SCRIM = ResourceUtils.getIdIdentifier("scrim_view");
-
-    /**
      * Room around the glass view, more than the glass and the lens over it reach.
      */
     private static final int MARGIN = Dim.dp(72);
 
-    private final boolean withScrim;
-    private final boolean withPlayer;
+    private final int playerId;
+    private final int scrimId;
+    private final boolean insidePage;
     private final RenderNode node = new RenderNode("LiquidGlassBackdrop");
     private final List<View> views = new ArrayList<>();
     private final int[] targetLocation = new int[2];
@@ -58,26 +52,27 @@ final class LiquidGlassBackdrop {
     private int recordedHash;
 
     /**
-     * @param withScrim If the page is shown darkened while the player slides over it. A glass that the player does
-     *                  not slide over would otherwise turn black.
-     * @param withPlayer If the glass can be over the player and what is drawn over it.
+     * @param playerId   See {@link LiquidGlassPlace#playerId()}.
+     * @param scrimId    See {@link LiquidGlassPlace#scrimId()}.
+     * @param insidePage See {@link LiquidGlassPlace#insidePage()}.
      */
-    LiquidGlassBackdrop(boolean withScrim, boolean withPlayer) {
-        this.withScrim = withScrim;
-        this.withPlayer = withPlayer;
+    LiquidGlassBackdrop(int playerId, int scrimId, boolean insidePage) {
+        this.playerId = playerId;
+        this.scrimId = scrimId;
+        this.insidePage = insidePage;
     }
 
     /**
-     * Finds the views behind the target. The player and what is drawn over it are only behind the glass if they can be.
+     * Finds the views behind the target, without the player and the scrim that are left out.
      *
      * @param surfaces Draws in place of the videos, or null.
      * @return A hash of everything that is copied from them.
      */
     private int collectViews(View target, @Nullable SurfaceDrawer surfaces) {
         views.clear();
-        GlassBackdrop.collectViewsBehind(target, withPlayer ? null : findPlayer(target), views);
-        if (!withScrim && SCRIM != 0) {
-            views.removeIf(view -> view.getId() == SCRIM);
+        GlassBackdrop.collectViewsBehind(target, findPlayer(target), insidePage, views);
+        if (scrimId != 0) {
+            views.removeIf(view -> view.getId() == scrimId);
         }
 
         target.getLocationInWindow(targetLocation);
@@ -89,7 +84,9 @@ final class LiquidGlassBackdrop {
             hash = 31 * hash + System.identityHashCode(view);
             hash = 31 * hash + parentLocation[0];
             hash = 31 * hash + parentLocation[1];
-            hash = 31 * hash + GlassBackdrop.liveStateHash(view);
+            hash = 31 * hash + (insidePage && ViewParents.isInside(target, view)
+                    ? System.identityHashCode(view.getBackground())
+                    : GlassBackdrop.liveStateHash(view));
         }
         if (surfaces != null) hash = 31 * hash + surfaces.stateHash();
         return hash;
@@ -97,9 +94,10 @@ final class LiquidGlassBackdrop {
 
     @Nullable
     private View findPlayer(View target) {
+        if (playerId == 0) return null;
         View player = playerRef.get();
-        if ((player == null || !player.isAttachedToWindow()) && WATCH_PLAYER != 0) {
-            player = target.getRootView().findViewById(WATCH_PLAYER);
+        if (player == null || !player.isAttachedToWindow()) {
+            player = target.getRootView().findViewById(playerId);
             playerRef = new WeakReference<>(player);
         }
         return player;
@@ -140,7 +138,12 @@ final class LiquidGlassBackdrop {
                     getParentOffset(view);
                     final int saveCount = canvas.save();
                     canvas.translate(parentLocation[0], parentLocation[1]);
-                    GlassBackdrop.drawLive(canvas, view, surfaces);
+                    if (insidePage && ViewParents.isInside(target, view)) {
+                        canvas.translate(view.getLeft(), view.getTop());
+                        GlassBackdrop.drawBackgroundIfHolder(canvas, target, view);
+                    } else {
+                        GlassBackdrop.drawLive(canvas, view, surfaces);
+                    }
                     canvas.restoreToCount(saveCount);
                 }
                 // The page has no background of its own everywhere, and the glass is never see-through.

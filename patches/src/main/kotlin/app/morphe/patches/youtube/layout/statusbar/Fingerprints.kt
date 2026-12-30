@@ -203,6 +203,19 @@ internal val stableInsetsField: FieldReference
     }
 
 /**
+ * Shows the dialog with the live chat input field, which is drawn above the keyboard.
+ */
+internal object LiveChatInputDialogShowFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        methodCall(smali = "Landroid/app/Dialog;->show()V"),
+        string("live-chat-message-input")
+    )
+)
+
+/**
  * Insets of the player overlays in fullscreen and in multi-window, on each side the largest of
  * the display cutout and the stable insets, and with 21.25+ also of the system window insets.
  */

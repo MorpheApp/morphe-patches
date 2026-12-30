@@ -72,6 +72,11 @@ public final class FixMediaSessionStopPatch {
          * @return If the video is playing.
          */
         boolean patch_isPlaying();
+
+        /**
+         * Sets the value of {@link #patch_isPlaying()}, that the app updates only when the video starts or stops playing.
+         */
+        void patch_setPlaying(boolean playing);
     }
 
     /**
@@ -108,6 +113,11 @@ public final class FixMediaSessionStopPatch {
      * Main thread only.
      */
     private static boolean movingToForegroundWhilePaused;
+
+    /**
+     * If the background playback is prepared while the main activity pauses.
+     */
+    private static volatile boolean preparingBackgroundPlayback;
 
     /**
      * If the service was in the foreground when the first transition was prepared. Main thread only.
@@ -244,6 +254,14 @@ public final class FixMediaSessionStopPatch {
     }
 
     /**
+     * @return If the background playback is prepared while the main activity pauses,
+     *         for a video that continues in the background after the activity stops.
+     */
+    public static boolean isPreparingBackgroundPlayback() {
+        return preparingBackgroundPlayback;
+    }
+
+    /**
      * Injection point.
      */
     public static void onMainActivityResumed() {
@@ -282,11 +300,16 @@ public final class FixMediaSessionStopPatch {
 
             startMediaSessionOfWatchPlayer(playerType);
 
-            // The activity stays visible if the video plays in the picture in picture window.
+            // The activity stays visible if the video plays in the picture in picture window. A Short is prepared
+            // also then, because the background playback of Shorts is not prepared when the Short starts playing.
             if (!Settings.MEDIA_NOTIFICATION_ONLY_IN_BACKGROUND.get()
-                    && (Build.VERSION.SDK_INT <= Build.VERSION_CODES.BAKLAVA || activity.isInPictureInPictureMode())) {
+                    && (Build.VERSION.SDK_INT <= Build.VERSION_CODES.BAKLAVA
+                    || (activity.isInPictureInPictureMode()
+                    && !BackgroundPlaybackPatch.isShortAllowedInBackground()))) {
                 return;
             }
+
+            BackgroundPlaybackPatch.prepareShortsBackgroundPlayback();
 
             // The service can be in the foreground already: some app versions or A/B tests move it
             // when the video starts playing, and it stays in the foreground when the app returns from the background.
@@ -303,14 +326,16 @@ public final class FixMediaSessionStopPatch {
                 if (playback.patch_isIdle()) {
                     // The app decides if the video can play in the background.
                     // Binds the service and shows the media notification, as when the video starts playing.
-                    playback.patch_prepare();
-
-                    // Moves the service to the foreground, as when the app goes to the background.
-                    movingToForegroundWhilePaused = true;
+                    preparingBackgroundPlayback = true;
                     try {
+                        playback.patch_prepare();
+
+                        // Moves the service to the foreground, as when the app goes to the background.
+                        movingToForegroundWhilePaused = true;
                         playback.patch_moveToForeground();
                     } finally {
                         movingToForegroundWhilePaused = false;
+                        preparingBackgroundPlayback = false;
                     }
                     if (!preparedWhilePaused.contains(playback)) {
                         preparedWhilePaused.add(playback);
@@ -343,6 +368,16 @@ public final class FixMediaSessionStopPatch {
         Logger.printDebug(() -> "Starting the inactive media session of the watch player: " + playerType);
         ownerRef = new WeakReference<>(null);
         session.patch_start();
+    }
+
+    /**
+     * Removes the media notification of a player that is visible again and keeps playing.
+     */
+    static void stopBackgroundPlayback(BackgroundPlayback playback) {
+        final boolean playing = playback.patch_isPlaying();
+        playback.patch_stop();
+        playback.patch_setPlaying(playing);
+        preparedWhilePaused.remove(playback);
     }
 
     private static List<BackgroundPlayback> getBackgroundPlaybacks(boolean onlyPlaying) {
@@ -380,11 +415,7 @@ public final class FixMediaSessionStopPatch {
 
         try {
             // Another activity of the app is visible.
-            ActivityManager.RunningAppProcessInfo process = new ActivityManager.RunningAppProcessInfo();
-            ActivityManager.getMyMemoryState(process);
-            if (process.importance <= ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND) {
-                return;
-            }
+            if (isAppVisible()) return;
 
             List<BackgroundPlayback> playbacks = new ArrayList<>(preparedWhilePaused);
             preparedWhilePaused.clear();
@@ -405,5 +436,14 @@ public final class FixMediaSessionStopPatch {
         } catch (Exception ex) {
             Logger.printException(() -> "onMainActivityStopped failure", ex);
         }
+    }
+
+    /**
+     * @return If an activity of the app is visible. Use only after the main activity stopped.
+     */
+    static boolean isAppVisible() {
+        ActivityManager.RunningAppProcessInfo process = new ActivityManager.RunningAppProcessInfo();
+        ActivityManager.getMyMemoryState(process);
+        return process.importance <= ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND;
     }
 }

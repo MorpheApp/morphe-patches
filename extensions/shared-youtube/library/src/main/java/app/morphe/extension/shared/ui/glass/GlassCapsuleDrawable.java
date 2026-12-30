@@ -104,6 +104,14 @@ public final class GlassCapsuleDrawable extends Drawable {
         }
 
         /**
+         * @return If the views drawn before the capsule are what is seen behind it. If not, such as over a background
+         *         of a parent of the view, liquid glass does not bend it and lets it show through.
+         */
+        default boolean canCopyBackdrop() {
+            return true;
+        }
+
+        /**
          * @return Draws in place of the videos behind the capsule, or null if they are left out.
          */
         @Nullable
@@ -116,6 +124,14 @@ public final class GlassCapsuleDrawable extends Drawable {
          */
         default float getCornerRadius(RectF capsule) {
             return capsule.height() / 2;
+        }
+
+        /**
+         * @return If the shadow around the capsule is drawn. Not if the view is as large as the capsule and is
+         *         clipped, or only the corners of the shadow would show.
+         */
+        default boolean hasShadow() {
+            return true;
         }
 
         /**
@@ -648,7 +664,7 @@ public final class GlassCapsuleDrawable extends Drawable {
             }
 
             // Soft shadow below the capsule.
-            for (int i = SHADOW_LAYERS; i >= 1; i--) {
+            for (int i = host.hasShadow() ? SHADOW_LAYERS : 0; i >= 1; i--) {
                 scratch.set(capsule);
                 scratch.inset(-i * 0.5f * STROKE_WIDTH, -i * 0.5f * STROKE_WIDTH);
                 scratch.offset(0, i * STROKE_WIDTH);
@@ -765,7 +781,7 @@ public final class GlassCapsuleDrawable extends Drawable {
     /**
      * @return The left of the tab in the coordinates of the view, or NaN if the tab is not visible.
      */
-    private float getTabLeft(View tab) {
+    public float getTabLeft(View tab) {
         View root = host.getTabCoordinateRoot();
         return root == null
                 ? GlassNavigationBarLayout.getLeftIn(tab, view)
@@ -775,7 +791,7 @@ public final class GlassCapsuleDrawable extends Drawable {
     /**
      * @return The top of the tab in the coordinates of the view.
      */
-    private int getTabTop(View tab) {
+    public int getTabTop(View tab) {
         View root = host.getTabCoordinateRoot();
         return root == null
                 ? GlassNavigationBarLayout.getTopIn(tab, view)

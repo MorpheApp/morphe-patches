@@ -18,6 +18,7 @@ import androidx.annotation.Nullable;
 
 import java.util.List;
 
+import app.morphe.extension.music.patches.SpectrogramPatch.SpectrogramButton;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
@@ -25,13 +26,13 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.Menu.MenuNavigationItemRenderer;
 
 /**
- * Adds Spectrogram to the player menu, unless its button is shown in the top bar of the player.
+ * Adds Spectrogram to the player menu if its button is not in the top bar of the player.
  */
 @SuppressWarnings("unused")
 public final class SpectrogramMenuPatch {
 
     private static final PlayerMenuItem MENU_ITEM = new PlayerMenuItem(
-            Settings.SPECTROGRAM,
+            () -> Settings.SPECTROGRAM.get() == SpectrogramButton.PLAYER_MENU,
             "morphe_music_spectrogram_title",
             EQUALIZER_VALUE,
             item -> item.setMorpheSpectrogram(true),
@@ -50,7 +51,7 @@ public final class SpectrogramMenuPatch {
      */
     @Nullable
     public static byte[] getSpectrogramMenuItem(List<?> items) {
-        return Settings.SPECTROGRAM_TOP_BAR_BUTTON.get() ? null : MENU_ITEM.create(items);
+        return MENU_ITEM.create(items);
     }
 
     /**
@@ -58,8 +59,6 @@ public final class SpectrogramMenuPatch {
      * Called after a native menu item has set its icon.
      */
     public static void setMenuItemIcon(@Nullable Object item, ImageView icon) {
-        if (Settings.SPECTROGRAM_TOP_BAR_BUTTON.get()) return;
-
         MENU_ITEM.setIcon(item, () -> {
             SpectrogramIcon drawable = new SpectrogramIcon(SpectrogramIcon.Type.SPECTROGRAM);
             // On the drawable, as the app reuses the view for other items.

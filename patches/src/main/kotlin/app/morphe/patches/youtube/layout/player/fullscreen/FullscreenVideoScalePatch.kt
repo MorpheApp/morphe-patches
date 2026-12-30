@@ -11,6 +11,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patches.shared.misc.settings.preference.EXPLAINED_LIST_PREFERENCE
 import app.morphe.patches.shared.misc.settings.preference.InputType
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
@@ -112,8 +113,11 @@ val fullscreenVideoScalePatch = patch(
 
         addPlayerOverlayPreferences(
             noTitleUnsortedPreferenceCategory(
-                SwitchPreference("morphe_fullscreen_video_scale_button", summary = true),
-                SwitchPreference("morphe_fullscreen_video_scale_button_fullscreen_only", summary = true),
+                ListPreference(
+                    key = "morphe_fullscreen_video_scale_button_mode",
+                    titleKey = "morphe_fullscreen_video_scale_button_title",
+                    tag = EXPLAINED_LIST_PREFERENCE
+                ),
                 SwitchPreference("morphe_fullscreen_video_alignment_button", summary = true)
             )
         )

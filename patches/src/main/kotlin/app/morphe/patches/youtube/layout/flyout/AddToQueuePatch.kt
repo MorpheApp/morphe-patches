@@ -79,8 +79,10 @@ val addToQueuePatch = patch(
                     )
                 },
                 SwitchPreference("morphe_native_queue_fetch_on_scroll", summary = true),
-                SwitchPreference("morphe_native_queue_thumbnail_button", summary = true),
-                SwitchPreference("morphe_native_queue_thumbnail_swap_actions", summary = true)
+                ListPreference(
+                    key = "morphe_native_queue_thumbnail",
+                    titleKey = "morphe_native_queue_thumbnail_button_title"
+                )
             )
         )
 

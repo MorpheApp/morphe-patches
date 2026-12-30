@@ -634,4 +634,38 @@
         <item>UNPLAYED</item>
         <item>PLAYED_AND_UNPLAYED</item>
     </string-array>
+
+    <!-- misc.translation.translationProviderSettingsPatch -->
+    <string-array name="morphe_live_chat_translate_provider_entries">
+        <item>Google Translate</item>
+        <item>DeepL</item>
+    </string-array>
+    <string-array name="morphe_live_chat_translate_provider_entry_values">
+        <item>GOOGLE</item>
+        <item>DEEPL</item>
+    </string-array>
+
+    <!-- misc.audiovideoswitch.enableAudioVideoSwitchPatch -->
+    <string-array name="morphe_music_audio_video_search_entries">
+        <item>@string/morphe_settings_button_entry_off</item>
+        <item>@string/morphe_music_audio_video_search_entry_wifi</item>
+        <item>@string/morphe_music_audio_video_search_entry_always</item>
+    </string-array>
+    <string-array name="morphe_music_audio_video_search_entry_values">
+        <item>OFF</item>
+        <item>WIFI</item>
+        <item>ALWAYS</item>
+    </string-array>
+
+    <!-- interaction.spectrogram.spectrogramPatch -->
+    <string-array name="morphe_music_spectrogram_button_entries">
+        <item>@string/morphe_settings_button_entry_off</item>
+        <item>@string/morphe_music_spectrogram_button_entry_player_menu</item>
+        <item>@string/morphe_music_spectrogram_button_entry_top_bar</item>
+    </string-array>
+    <string-array name="morphe_music_spectrogram_button_entry_values">
+        <item>OFF</item>
+        <item>PLAYER_MENU</item>
+        <item>TOP_BAR</item>
+    </string-array>
 </resources>

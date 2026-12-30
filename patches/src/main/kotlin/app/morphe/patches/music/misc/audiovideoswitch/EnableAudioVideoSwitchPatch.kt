@@ -27,6 +27,8 @@ import app.morphe.patches.music.video.playerresponse.Hook
 import app.morphe.patches.music.video.playerresponse.addPlayerResponseMethodHook
 import app.morphe.patches.music.video.playerresponse.musicPlayerResponseMethodHookPatch
 import app.morphe.patches.shared.misc.mediasession.mediaSessionHookPatch
+import app.morphe.patches.shared.misc.settings.preference.EXPLAINED_LIST_PREFERENCE
+import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
 import app.morphe.util.findInstructionIndicesReversedOrThrow
@@ -61,8 +63,11 @@ val enableAudioVideoSwitchPatch = patch(
         PreferenceScreen.PLAYER.addPreferences(
             noTitleUnsortedPreferenceCategory(
                 SwitchPreference("morphe_music_enable_audio_video_switch", summary = true),
-                SwitchPreference("morphe_music_background_audio_video_search", summary = true),
-                SwitchPreference("morphe_music_background_audio_video_wifi_only", summary = true),
+                ListPreference(
+                    key = "morphe_music_audio_video_search",
+                    titleKey = "morphe_music_background_audio_video_search_title",
+                    tag = EXPLAINED_LIST_PREFERENCE
+                ),
                 SwitchPreference("morphe_music_auto_song_version", summary = true)
             )
         )

@@ -5,7 +5,7 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.youtube.patches.liquidglass;
+package app.morphe.extension.shared.ui.glass.liquid;
 
 import android.graphics.Canvas;
 import android.graphics.Color;
@@ -38,6 +38,12 @@ import app.morphe.extension.shared.Logger;
  * shader, which needs Android 13. Before that, only {@link #drawFinish} is drawn, over a blur or a tint.
  */
 public final class LiquidGlassEngine {
+
+    // Matches the sliding droplet across all surfaces.
+    private static final int REFRACTION_PERCENT = 90;
+    private static final int DISPERSION_PERCENT = 90;
+    public static final int GLOSS_PERCENT = 92;
+    private static final int VIBRANCE_PERCENT = 124;
 
     @Language("AGSL")
     private static final String LIQUID_GLASS_AGSL = """
@@ -431,10 +437,10 @@ public final class LiquidGlassEngine {
      */
     public record Style(float minShift, float shiftRange, float minBand, float bandRange, float maxBand,
                         float dispersion, float gloss) {
-        static final Style BAR = new Style(5.5f, 15.0f, 20, 12, 0.44f, 3.55f, 0.95f);
-        static final Style MENU = new Style(4.5f, 12.0f, 20, 12, 0.30f, 2.8f, 0.88f);
-        static final Style BUTTON = new Style(4.0f, 9.0f, 12, 6, 0.44f, 2.6f, 0.90f);
-        static final Style BADGE = new Style(2.2f, 5.5f, 8, 4, 0.44f, 1.8f, 0.88f);
+        public static final Style BAR = new Style(5.5f, 15.0f, 20, 12, 0.44f, 3.55f, 0.95f);
+        public static final Style MENU = new Style(4.5f, 12.0f, 20, 12, 0.30f, 2.8f, 0.88f);
+        public static final Style BUTTON = new Style(4.0f, 9.0f, 12, 6, 0.44f, 2.6f, 0.90f);
+        public static final Style BADGE = new Style(2.2f, 5.5f, 8, 4, 0.44f, 1.8f, 0.88f);
     }
 
     /**
@@ -500,13 +506,13 @@ public final class LiquidGlassEngine {
          * @param height The height of the glass.
          */
         public void setLook(Style style, float height, float density) {
-            final float refraction = LiquidGlassSettings.REFRACTION_PERCENT / 100f;
+            final float refraction = REFRACTION_PERCENT / 100f;
             shiftPx = (style.minShift + style.shiftRange * refraction) * density;
             bandPx = Math.min(height * style.maxBand, (style.minBand + style.bandRange * refraction) * density);
-            dispPx = style.dispersion * LiquidGlassSettings.DISPERSION_PERCENT / 100f * density;
+            dispPx = style.dispersion * DISPERSION_PERCENT / 100f * density;
             frostPx = 0;
-            glossScale = LiquidGlassSettings.GLOSS_PERCENT / 100f * style.gloss;
-            vibrance = LiquidGlassSettings.VIBRANCE_PERCENT / 100f;
+            glossScale = GLOSS_PERCENT / 100f * style.gloss;
+            vibrance = VIBRANCE_PERCENT / 100f;
             rimScale = 1;
             dockedBottom = false;
             badgeMode = false;
@@ -828,11 +834,11 @@ public final class LiquidGlassEngine {
         return Math.round(clamp(alpha, 0, 1) * 255);
     }
 
-    static int withAlpha(int color, float alpha) {
+    public static int withAlpha(int color, float alpha) {
         return (color & 0x00FFFFFF) | (toAlpha(alpha) << 24);
     }
 
-    static float clamp(float val, float min, float max) {
+    public static float clamp(float val, float min, float max) {
         return Math.max(min, Math.min(max, val));
     }
 

@@ -1,11 +1,12 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/6768
+ * https://github.com/MorpheApp/morphe-patches/pull/7304
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.youtube.patches.liquidglass;
+package app.morphe.extension.shared.ui.glass.liquid;
 
 import android.graphics.Canvas;
 import android.graphics.Color;
@@ -26,33 +27,15 @@ import app.morphe.extension.shared.ui.WindowListeners;
 import app.morphe.extension.shared.ui.glass.GlassBackdrop;
 import app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable;
 import app.morphe.extension.shared.ui.glass.GlassNavigationBarLayout;
-import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Params;
-import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Style;
-import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassEngine.Surface;
-import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlassEngine.Params;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlassEngine.Style;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlassEngine.Surface;
 
 /**
- * The liquid glass of a navigation bar, of a miniplayer or of a snackbar. It is drawn again only when it changes by itself or when
+ * The liquid glass of a {@link LiquidGlassPlace}. It is drawn again only when it changes by itself or when
  * the copy of the page behind it is outdated, as the pages move in that copy by themselves.
  */
 final class LiquidGlassCapsule {
-
-    /**
-     * What is drawn as the glass.
-     */
-    enum Kind {
-        NAVIGATION_BAR,
-        MINIPLAYER,
-        SNACKBAR;
-
-        boolean isActive() {
-            return switch (this) {
-                case NAVIGATION_BAR -> LiquidGlassSettings.isNavbarActive();
-                case MINIPLAYER -> LiquidGlassSettings.isMiniplayerActive();
-                case SNACKBAR -> LiquidGlassSettings.isSnackbarActive();
-            };
-        }
-    }
 
     static final int TINT_DARK = 0xFF1A1C22;
     static final int TINT_LIGHT = 0xFFFFFFFF;
@@ -61,9 +44,9 @@ final class LiquidGlassCapsule {
     static final float MIN_TINT_ALPHA = 0.04f;
     static final float MAX_TINT_ALPHA = 0.78f;
     /**
-     * The blur of the miniplayer and of the snackbar, as they have small text over the texts of the page.
+     * The blur of the glass with small text, which is over the texts of the page.
      */
-    private static final float MINIPLAYER_BLUR_DP = 5;
+    private static final float SMALL_TEXT_BLUR_DP = 5;
     static final float MAX_VIBRANCE = 1.24f;
     static final float CONTRAST_TINT = 0.55f;
     private static final int ICON_COLOR_DARK = Color.WHITE;
@@ -101,8 +84,7 @@ final class LiquidGlassCapsule {
         ICON.setStrokeCap(Paint.Cap.ROUND);
     }
 
-    private final Kind kind;
-    private final boolean navigationBar;
+    private final LiquidGlassPlace place;
     private final Surface surface = new Surface();
     private final Surface searchSurface = new Surface();
     private final LiquidGlassBubble bubble = new LiquidGlassBubble();
@@ -124,9 +106,9 @@ final class LiquidGlassCapsule {
     private GlassBackdrop.SurfaceDrawer surfaces;
 
     /**
-     * The touches of the navigation bar. Not used by the miniplayer.
+     * The touches of the navigation bar. Only used if the place has {@link LiquidGlassPlace#tabActions()}.
      */
-    final LiquidGlassTabLens lens = new LiquidGlassTabLens(this);
+    final LiquidGlassTabLens lens;
 
     /**
      * The glass and the search button in the view, as they were last drawn. The search button is empty if not shown.
@@ -144,13 +126,11 @@ final class LiquidGlassCapsule {
      */
     private int darkPlayerColor;
 
-    LiquidGlassCapsule(View view, Kind kind) {
-        this.kind = kind;
-        navigationBar = kind == Kind.NAVIGATION_BAR;
-        // The navigation bar is drawn over the player and the page that the app darkens under it.
-        // A snackbar is also shown over the page of the video, which is drawn after the player.
+    LiquidGlassCapsule(View view, LiquidGlassPlace place) {
+        this.place = place;
+        lens = new LiquidGlassTabLens(this, place.tabActions());
         backdrop = LiquidGlassEngine.SUPPORTED
-                ? new LiquidGlassBackdrop(!navigationBar, kind == Kind.SNACKBAR)
+                ? new LiquidGlassBackdrop(place.playerId(), place.scrimId(), place.insidePage())
                 : null;
 
         ViewTreeObserver.OnPreDrawListener preDrawListener = () -> {
@@ -171,10 +151,10 @@ final class LiquidGlassCapsule {
      */
     private void onPreDraw(View view) {
         try {
-            if (!kind.isActive()) {
+            if (!LiquidGlass.isActive()) {
                 // Turned off in the settings.
                 clearBackdrop();
-                if (navigationBar) {
+                if (place.tabActions() != null) {
                     lens.cancel();
                     placeButtons(view, 0, 1);
                 }
@@ -210,8 +190,9 @@ final class LiquidGlassCapsule {
         rimScale = drawable.getRimScale();
 
         capsule.set(bounds);
-        if (navigationBar) {
-            placeSearch(view, Settings.LIQUID_GLASS_DETACHED_SEARCH.get() && !overDarkPlayer, density);
+        LiquidGlassPlace.TabActions tabActions = place.tabActions();
+        if (tabActions != null) {
+            placeSearch(view, tabActions.isSearchShown() && !overDarkPlayer, density);
             View buttons = getButtons(view);
             if (buttons != null && !search.isEmpty()) {
                 bounds.left = buttons.getLeft() + buttons.getTranslationX();
@@ -225,17 +206,18 @@ final class LiquidGlassCapsule {
             // The video is on a surface below the window, so it is seen through the glass but cannot be bent.
             clearBackdrop();
             FILL.setColor(LiquidGlassEngine.withAlpha(TINT_VIDEO,
-                    Color.alpha(TINT_VIDEO) / 255f * LiquidGlassSettings.getReadabilityTint()));
+                    Color.alpha(TINT_VIDEO) / 255f * LiquidGlass.getReadabilityTint()));
             canvas.drawRoundRect(capsule, cornerRadius, cornerRadius, FILL);
             LiquidGlassEngine.drawFinish(canvas, capsule, cornerRadius, true, false,
-                    LiquidGlassSettings.GLOSS_PERCENT / 100f, rimScale, 1, density);
+                    LiquidGlassEngine.GLOSS_PERCENT / 100f, rimScale, 1, density);
             return;
         }
         if (overDarkPlayer) {
             host.drawDarkPlayerBar(canvas, drawable.getBounds(), darkPlayerColor);
         }
 
-        if (LiquidGlassEngine.SUPPORTED && backdrop != null && !overDarkPlayer && canvas.isHardwareAccelerated()) {
+        if (LiquidGlassEngine.SUPPORTED && backdrop != null && !overDarkPlayer && host.canCopyBackdrop()
+                && canvas.isHardwareAccelerated()) {
             surfaces = host.getSurfaceDrawer();
             backdrop.update(view, surfaces);
             showsBackdrop = true;
@@ -243,7 +225,7 @@ final class LiquidGlassCapsule {
             clearBackdrop();
         }
 
-        final boolean hasBubble = navigationBar && placeBubble(host, view, density);
+        final boolean hasBubble = placeBubble(drawable, host, density);
         setParams(drawable, overDarkPlayer, density);
         PARAMS.setRadius(cornerRadius);
         if (hasBubble) {
@@ -265,40 +247,53 @@ final class LiquidGlassCapsule {
     }
 
     private void setParams(GlassCapsuleDrawable drawable, boolean overDarkPlayer, float density) {
-        PARAMS.setLook(Style.BAR, capsule.height(), density);
-        // Apply the exact sliding-droplet edge physics, clarity, and color tuning to the navbar & Search orb.
-        PARAMS.lensMode = true;
-        if (!navigationBar) {
-            PARAMS.frostPx = MINIPLAYER_BLUR_DP * density;
-        }
-        final float readabilityTint = LiquidGlassSettings.getReadabilityTint();
-        PARAMS.contrastTint = CONTRAST_TINT * readabilityTint;
-        PARAMS.vibrance = Math.min(PARAMS.vibrance, MAX_VIBRANCE);
-        PARAMS.isDark = isDark;
-        PARAMS.rimScale = rimScale;
-        PARAMS.tintColor = drawable.getTintColor() != 0 ? drawable.getTintColor()
-                : overDarkPlayer ? TINT_DARK_PLAYER
-                : isDark ? TINT_DARK : TINT_LIGHT;
-        final float opacity = LiquidGlassEngine.clamp(0.65f + drawable.getOpacityScale() * 0.45f, 0.35f, 1.85f);
-        final float tint = LiquidGlassSettings.getTint();
-        PARAMS.tintAlpha = overDarkPlayer
-                ? LiquidGlassEngine.clamp(Math.max(0.28f, tint) * opacity, 0.16f, 0.65f)
-                : LiquidGlassEngine.clamp(tint * opacity, MIN_TINT_ALPHA * readabilityTint, MAX_TINT_ALPHA);
-        if (navigationBar) {
-            setNavigationBarShadow(PARAMS, density);
-        } else {
-            PARAMS.shadowAlpha = isDark ? 0.16f : 0.07f;
-            PARAMS.shadowBlurPx = 12 * density;
-            PARAMS.shadowOffsetY = 3 * density;
+        int tintColor = drawable.getTintColor();
+        if (tintColor == 0 && overDarkPlayer) tintColor = TINT_DARK_PLAYER;
+        setLook(PARAMS, place.kind(), capsule.height(), tintColor, drawable.getOpacityScale(), rimScale, isDark, density);
+        if (overDarkPlayer) {
+            PARAMS.tintAlpha = LiquidGlassEngine.clamp(
+                    Math.max(0.28f, LiquidGlass.getTint()) * getTintScale(drawable.getOpacityScale()), 0.16f, 0.65f);
         }
     }
 
-    static void setNavigationBarShadow(Params params, float density) {
-        // Keep shadow radius compact with cubic falloff so navbar and detached Search orb shadows never overlap
-        // inside the 9dp gap between them (eliminating double-darkening/grain).
-        params.shadowAlpha = params.isDark ? 0.22f : 0.09f;
-        params.shadowBlurPx = 10.5f * density;
-        params.shadowOffsetY = 3.0f * density;
+    /**
+     * Sets how a glass over a page looks, also in the preview of the settings.
+     *
+     * @param tintColor The color of the glass, or 0 for the color of the theme.
+     */
+    static void setLook(Params params, LiquidGlassPlace.Kind kind, float height, int tintColor, float opacityScale,
+                        float rimScale, boolean isDark, float density) {
+        params.setLook(Style.BAR, height, density);
+        // Apply the exact sliding-droplet edge physics, clarity, and color tuning to the navbar & Search orb.
+        params.lensMode = true;
+        if (kind.smallText) {
+            params.frostPx = SMALL_TEXT_BLUR_DP * density;
+        }
+        final float readabilityTint = LiquidGlass.getReadabilityTint();
+        params.contrastTint = CONTRAST_TINT * readabilityTint;
+        params.vibrance = Math.min(params.vibrance, MAX_VIBRANCE);
+        params.isDark = isDark;
+        params.rimScale = rimScale;
+        params.tintColor = tintColor != 0 ? tintColor : isDark ? TINT_DARK : TINT_LIGHT;
+        params.tintAlpha = LiquidGlassEngine.clamp(LiquidGlass.getTint() * getTintScale(opacityScale),
+                MIN_TINT_ALPHA * readabilityTint, MAX_TINT_ALPHA);
+        if (kind.tabs) {
+            // Keep shadow radius compact with cubic falloff so navbar and detached Search orb shadows never overlap
+            // inside the 9dp gap between them (eliminating double-darkening/grain).
+            params.shadowAlpha = isDark ? 0.22f : 0.09f;
+            params.shadowBlurPx = 10.5f * density;
+            params.shadowOffsetY = 3.0f * density;
+        } else if (kind.clipped) {
+            params.shadowAlpha = 0;
+        } else {
+            params.shadowAlpha = isDark ? 0.16f : 0.07f;
+            params.shadowBlurPx = 12 * density;
+            params.shadowOffsetY = 3 * density;
+        }
+    }
+
+    private static float getTintScale(float opacityScale) {
+        return LiquidGlassEngine.clamp(0.65f + opacityScale * 0.45f, 0.35f, 1.85f);
     }
 
     private void drawGlass(Canvas canvas, Surface glass, RectF shape, float radius, GlassCapsuleDrawable drawable,
@@ -374,18 +369,18 @@ final class LiquidGlassCapsule {
     }
 
     /**
-     * @return The left of a button in the navigation bar, or NaN if it is not shown.
+     * @param laidOutLeft The left of a button without the scale of the buttons, or NaN if it is not shown.
      */
-    private float getButtonLeft(View button, View bar) {
+    private float scaleButtonLeft(float laidOutLeft) {
         final float center = capsule.centerX();
-        return center + (GlassNavigationBarLayout.getLeftIn(button, bar) - center) * buttonsScale;
+        return center + (laidOutLeft - center) * buttonsScale;
     }
 
     /**
      * @return The center of a button in the navigation bar, or NaN if it is not shown.
      */
     float getButtonCenter(View button, View bar) {
-        return getButtonLeft(button, bar) + button.getWidth() * buttonsScale / 2;
+        return scaleButtonLeft(GlassNavigationBarLayout.getLeftIn(button, bar)) + button.getWidth() * buttonsScale / 2;
     }
 
     /**
@@ -393,13 +388,13 @@ final class LiquidGlassCapsule {
      *
      * @return If the bubble is shown.
      */
-    private boolean placeBubble(GlassCapsuleDrawable.Host host, View bar, float density) {
-        View button = host.getSelectedTabView();
+    private boolean placeBubble(GlassCapsuleDrawable drawable, GlassCapsuleDrawable.Host host, float density) {
+        View button = place.kind().tabs ? host.getSelectedTabView() : null;
         if (lens.isLifted() || button == null
                 || button.getVisibility() != View.VISIBLE || button.getWidth() <= 0) {
             return false;
         }
-        final float left = getButtonLeft(button, bar);
+        final float left = scaleButtonLeft(drawable.getTabLeft(button));
         if (Float.isNaN(left)) return false;
 
         GlassCapsuleDrawable.getIndicatorBounds(left, button.getWidth() * buttonsScale, capsule,
@@ -408,7 +403,7 @@ final class LiquidGlassCapsule {
         if (host.getTabLabelBounds(button, labelBounds)) {
             labelBounds.left = left + labelBounds.left * buttonsScale;
             labelBounds.right = left + labelBounds.right * buttonsScale;
-            labelBounds.offset(0, GlassNavigationBarLayout.getTopIn(button, bar));
+            labelBounds.offset(0, drawable.getTabTop(button));
             GlassCapsuleDrawable.fitIndicatorToLabel(bubbleBounds,
                     GlassCapsuleDrawable.getIndicatorRadius(cornerRadius, bubbleBounds.height()),
                     labelBounds, inset, capsule.left, capsule.right);
@@ -416,7 +411,7 @@ final class LiquidGlassCapsule {
         if (bubbleBounds.isEmpty()) return false;
 
         if (bubble.move(bubbleBounds, capsule.left + inset / 2, capsule.right - inset / 2, density)) {
-            bar.postInvalidateOnAnimation();
+            drawable.getView().postInvalidateOnAnimation();
         }
         return !bubbleBounds.isEmpty();
     }
@@ -479,7 +474,7 @@ final class LiquidGlassCapsule {
         }
         // Without a blur behind it, the tint hides enough of the page for the buttons to be readable.
         final float alpha = appBackground != null ? PARAMS.tintAlpha * 0.65f
-                : Math.max(PARAMS.tintAlpha, (PARAMS.isDark ? 0.52f : 0.68f) * LiquidGlassSettings.getReadabilityTint());
+                : Math.max(PARAMS.tintAlpha, (PARAMS.isDark ? 0.52f : 0.68f) * LiquidGlass.getReadabilityTint());
         FILL.setColor(LiquidGlassEngine.withAlpha(PARAMS.tintColor, alpha));
         canvas.drawRoundRect(shape, radius, radius, FILL);
 

@@ -87,6 +87,7 @@ public final class CopyTextPatch {
      * Element of the overlay of the Shorts player drawn with RenderNext, and field path of its title.
      */
     private static final String SHORTS_OVERLAY_IDENTIFIER = "reel_player_overlay.e";
+    private static final String SHORTS_OVERLAY_CSS_IDENTIFIER = "reel_player_overlay_css.e";
     private static final int[] SHORTS_TITLE_PATH = {1, 168777401, 5, 413471385, 1, 2041, 1, 1198, 1, 1080, 1};
     private static final int TITLE_TEXT_FIELD = 1;
     /**
@@ -669,7 +670,8 @@ public final class CopyTextPatch {
         if (identifier != null) {
             if (identifier.startsWith(VIDEO_TITLE_IDENTIFIER)) {
                 type = RenderNextElementType.VIDEO_TITLE;
-            } else if (identifier.startsWith(SHORTS_OVERLAY_IDENTIFIER)) {
+            } else if (identifier.startsWith(SHORTS_OVERLAY_IDENTIFIER)
+                    || identifier.startsWith(SHORTS_OVERLAY_CSS_IDENTIFIER)) {
                 type = RenderNextElementType.SHORTS_OVERLAY;
             } else if (identifier.startsWith(DESCRIPTION_IDENTIFIER) || identifier.startsWith(SHORTS_DESCRIPTION_IDENTIFIER)) {
                 type = RenderNextElementType.DESCRIPTION;

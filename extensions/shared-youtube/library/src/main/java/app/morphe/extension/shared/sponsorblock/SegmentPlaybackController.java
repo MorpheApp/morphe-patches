@@ -867,6 +867,31 @@ public class SegmentPlaybackController {
         ui().showSkipSegmentButton(segment);
     }
 
+    /**
+     * Seeks to the start of a segment to watch it, even if it is set to skip automatically.
+     */
+    public static void seekToSegment(SponsorSegment segment) {
+        if (segment.category == SegmentCategory.HIGHLIGHT) {
+            // Playback does not skip highlights, and the undo range is the video before the highlight.
+            video().seekTo(segment.start);
+        } else {
+            seekWithoutAutoSkip(segment.getUndoRange());
+        }
+    }
+
+    /**
+     * Seeks to the start of the range, and does not auto skip until playback leaves the range.
+     */
+    private static void seekWithoutAutoSkip(Range<Long> range) {
+        Range<Long> oldRange = undoAutoSkipRange;
+        // Must be set before the seek, which causes a call back into this class.
+        undoAutoSkipRange = range;
+        if (!video().seekTo(range.getLower())) {
+            Logger.printDebug(() -> "Could not seek to range: " + range);
+            undoAutoSkipRange = oldRange;
+        }
+    }
+
     private static void skipSegment(SponsorSegment segmentToSkip, boolean userManuallySkipped) {
         try {
             ui().hideSkipHighlightButton();
@@ -1104,8 +1129,7 @@ public class SegmentPlaybackController {
                 mainLayout.setOnClickListener(null); // Undo only once while the toast fades out.
                 Logger.printDebug(() -> "Undoing autoskip using range: " + rangeToUndo);
                 // Restore undo autoskip range since it's already cleared by now.
-                undoAutoSkipRange = rangeToUndo;
-                video().seekTo(rangeToUndo.getLower());
+                seekWithoutAutoSkip(rangeToUndo);
 
                 mainLayout.startAnimation(fadeOut);
             } catch (Exception ex) {

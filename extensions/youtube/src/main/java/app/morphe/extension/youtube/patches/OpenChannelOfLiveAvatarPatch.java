@@ -78,7 +78,7 @@ public final class OpenChannelOfLiveAvatarPatch {
     private static final ByteTrieSearch liveAvatarTemplateSearch = new ByteTrieSearch(
             ByteTrieSearch.convertStringsToBytes("lockup.e", "video_lockup_with_attachment.e",
                     "video_action_bar.e", "compact_channel_bar.e",
-                    "reel_player_overlay.e", "reel_metapanel.e"));
+                    "reel_player_overlay.e", "reel_player_overlay_css.e", "reel_metapanel.e"));
     private static volatile ChannelIdRequest channelIdRequest;
 
     /**

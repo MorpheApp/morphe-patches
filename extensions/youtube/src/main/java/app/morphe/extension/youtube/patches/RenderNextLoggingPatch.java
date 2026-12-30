@@ -336,7 +336,8 @@ public final class RenderNextLoggingPatch {
         }
         for (RenderNextElementsPatch.DrawnImage image : RenderNextElementsPatch.getDrawnImages(view)) {
             builder.append(indent).append("  Image:");
-            List<String> icons = RenderNextElementsPatch.getImageIcons(image.unit());
+            List<String> icons = new ArrayList<>(RenderNextElementsPatch.getImageIcons(image.unit()));
+            icons.addAll(RenderNextElementsPatch.getImageResourceNames(image.unit()));
             if (!icons.isEmpty()) {
                 builder.append(' ').append(icons);
             }

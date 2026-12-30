@@ -1122,7 +1122,6 @@ public final class AmbientLightController {
         if (!veiled) {
             veiled = true;
             showNewestLight();
-            postIfStarted(AmbientLightController::syncWindowBitmap);
         }
         if (pinned) {
             if (unveilScheduled) {
@@ -1764,11 +1763,9 @@ public final class AmbientLightController {
                 newHalfFloats = halfFloats;
                 halfFloats = shown;
                 lightVersion++;
-                // Only copy into a Bitmap / create a BitmapShader when the window or Canvas actually needs it.
-                LightSurface surface = lightSurface;
-                if (veiled || surface == null || !surface.usesGl()) {
-                    materializeLightBitmap(height);
-                }
+                // Also while the surface shows the light: the window takes over in the frame the player starts to
+                // move, and would show an old light until a copy made only then is ready.
+                materializeLightBitmap(height);
             }
             litLayout = current;
             if (present(current)) {
@@ -1784,7 +1781,7 @@ public final class AmbientLightController {
 
     /**
      * Worker thread. Copies {@link #halfFloats} into the double-buffered RGBA_F16 Bitmap and updates
-     * {@link #lightPaint} / {@link #newestLightBitmap} lazily (only when veiled or Canvas fallback).
+     * {@link #lightPaint} / {@link #newestLightBitmap}.
      */
     private static void materializeLightBitmap(int height) {
         final int width = LIGHT_COLUMNS;
@@ -1815,21 +1812,6 @@ public final class AmbientLightController {
             return;
         }
         materializeLightBitmap(height);
-    }
-
-    /**
-     * Worker thread. Called on transition to veiled so the window gets an up-to-date light bitmap.
-     */
-    private static void syncWindowBitmap() {
-        try {
-            if (!veiled || lightVersion == 0) return;
-            Layout current = litLayout != null ? litLayout : layout;
-            if (current == null) return;
-            ensureLightBitmap(current.gridHeight());
-            mainHandler.post(windowLightRunnable);
-        } catch (Exception ex) {
-            Logger.printException(() -> "syncWindowBitmap failure", ex);
-        }
     }
 
     /**

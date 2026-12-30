@@ -15,6 +15,7 @@ import android.graphics.Color;
 import android.util.AttributeSet;
 import android.widget.ImageButton;
 
+import app.morphe.extension.music.patches.SpectrogramPatch.SpectrogramButton;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
@@ -49,8 +50,7 @@ public final class SpectrogramPlayerButton extends ImageButton {
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         try {
-            PlayerTopBar.setButtonShown(this, SpectrogramPatch.isEnabled()
-                    && Settings.SPECTROGRAM_TOP_BAR_BUTTON.get());
+            PlayerTopBar.setButtonShown(this, Settings.SPECTROGRAM.get() == SpectrogramButton.TOP_BAR);
         } catch (Exception ex) {
             Logger.printException(() -> "Spectrogram button attach failure", ex);
         }

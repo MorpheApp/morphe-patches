@@ -47,6 +47,7 @@ import app.morphe.extension.shared.spoof.js.JavaScriptVariant;
 import app.morphe.extension.shared.theme.ThemeColorPatch.ThemeColorDark;
 import app.morphe.extension.shared.theme.ThemeColorPatch.ThemeColorLight;
 import app.morphe.extension.shared.translation.ChatTranslator.TranslationProvider;
+import app.morphe.extension.shared.ui.glass.GlassStyle;
 
 /**
  * Settings shared by YouTube and YouTube Music.
@@ -197,6 +198,10 @@ public class SharedYouTubeSettings extends BaseSettings {
     public static final IntegerSetting GLASS_MENUS_BLUR = new IntegerSetting("morphe_glass_menus_blur", 24, false, parentsAll(parent(GLASS_MENUS), new GlassMenusAvailability()));
     public static final IntegerSetting GLASS_MENUS_DIM = new IntegerSetting("morphe_glass_menus_dim", 20, false, parentsAll(parent(GLASS_MENUS), new GlassMenusAvailability()));
 
+    // Glass style
+    public static final EnumSetting<GlassStyle> GLASS_STYLE = new EnumSetting<>("morphe_glass_style", GlassStyle.FROSTED, true);
+    public static final IntegerSetting LIQUID_GLASS_TINT_OPACITY = new IntegerSetting("morphe_liquid_glass_tint_opacity", 20, GLASS_STYLE.availability(GlassStyle.LIQUID));
+
     // Custom font
     public static final EnumSetting<FontType> CUSTOM_FONT_TYPE = new EnumSetting<>("morphe_custom_font_type", FontType.DEFAULT, true);
     public static final StringSetting CUSTOM_FONT_FILE = new StringSetting("morphe_custom_font_file", "", CUSTOM_FONT_TYPE.availability(FontType.CUSTOM));
@@ -206,10 +211,7 @@ public class SharedYouTubeSettings extends BaseSettings {
     public static final EnumSetting<TranslationStyle> COMMENT_TRANSLATE_STYLE = new EnumSetting<>("morphe_comment_translate_style", TranslationStyle.ORIGINAL_AND_TRANSLATED, parent(COMMENT_TRANSLATE));
 
     // Translation
-    // YouTube uses the language for posts and chats too, and YouTube Music only for comments.
-    public static final StringSetting TRANSLATE_LANGUAGE = new StringSetting("morphe_translate_language", "default",
-            IS_YOUTUBE_MUSIC ? parent(COMMENT_TRANSLATE) : null);
-    // YouTube only.
+    public static final StringSetting TRANSLATE_LANGUAGE = new StringSetting("morphe_translate_language", "default");
     public static final StringSetting TRANSLATE_EXCLUDE = new StringSetting("morphe_translate_exclude", "");
     public static final EnumSetting<TranslationProvider> TRANSLATE_PROVIDER = new EnumSetting<>("morphe_translate_provider", TranslationProvider.GOOGLE);
     public static final StringSetting TRANSLATE_DEEPL_API_KEY = new StringSetting("morphe_translate_deepl_api_key", "", ImportExport.INCLUDE_SENSITIVE, parentNot(TRANSLATE_PROVIDER, TranslationProvider.GOOGLE));
@@ -277,6 +279,8 @@ public class SharedYouTubeSettings extends BaseSettings {
                 4, 60, 2, "dp"));
         SeekBarPreference.register(new SeekBarConfig(GLASS_MENUS_DIM,
                 0, 80, 5, "%"));
+        SeekBarPreference.register(new SeekBarConfig(LIQUID_GLASS_TINT_OPACITY,
+                0, 60, 1, "%"));
 
         // The settings can be different after an import, such as the ones of YouTube in YouTube Music.
         if (!MICROG_STREAM_SPOOFING.isAvailable()) {
@@ -338,7 +342,7 @@ public class SharedYouTubeSettings extends BaseSettings {
     }
 
     /**
-     * Migrates two switches, both off by default, that were merged into one list.
+     * Migrates two switches that were merged into one list. The list must be off by default, like the first switch.
      *
      * @param onlySecond Null if the second switch did nothing without the first one.
      */

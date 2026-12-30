@@ -40,6 +40,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.glass.GlassStyle;
 import app.morphe.extension.youtube.patches.playback.PlaybackSessionPatch;
 import app.morphe.extension.youtube.patches.playback.RestoredMiniplayerControls;
 import app.morphe.extension.youtube.settings.Settings;
@@ -567,12 +568,12 @@ public final class MiniplayerPatch {
 
         @Override
         public boolean isAvailable() {
-            return super.isAvailable() && Settings.NAVIGATION_BAR_GLASS.get();
+            return super.isAvailable() && GlassStyle.isShown(Settings.NAVIGATION_BAR_GLASS);
         }
 
         @Override
         public List<Setting<?>> getParentSettings() {
-            return List.of(Settings.MINIPLAYER_TYPE, Settings.NAVIGATION_BAR_GLASS);
+            return List.of(Settings.GLASS_STYLE, Settings.MINIPLAYER_TYPE, Settings.NAVIGATION_BAR_GLASS);
         }
     }
 

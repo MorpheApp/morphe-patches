@@ -35,7 +35,7 @@ public final class PlaybackSpeedMenuPatch {
     private static final int SPEED_ICON = ResourceUtils.getDrawableIdentifier("morphe_ic_sc_speed");
 
     private static final PlayerMenuItem MENU_ITEM = new PlayerMenuItem(
-            Settings.PLAYBACK_SPEED_ENABLED,
+            Settings.PLAYBACK_SPEED_ENABLED::get,
             "morphe_music_playback_speed_sheet_title",
             SPEED_1X_VALUE,
             item -> item.setMorphePlaybackSpeed(true),

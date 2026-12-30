@@ -76,6 +76,15 @@ import app.morphe.extension.shared.utils.JsonUtils;
 @SuppressWarnings("unused")
 public final class EnableAudioVideoSwitchPatch {
 
+    /**
+     * The networks that the other version of a track is searched on before the switch is tapped.
+     */
+    public enum BackgroundSearchMode {
+        OFF,
+        WIFI,
+        ALWAYS
+    }
+
     public interface QueueAccess {
         void patch_atvEnqueue(byte[] command);
         Executor patch_atvExecutor();
@@ -1062,7 +1071,8 @@ public final class EnableAudioVideoSwitchPatch {
     }
 
     private static boolean isBackgroundSearchEnabled() {
-        return Settings.ENABLE_AUDIO_VIDEO_SWITCH.get() && Settings.AUDIO_VIDEO_BACKGROUND_SEARCH.get();
+        return Settings.ENABLE_AUDIO_VIDEO_SWITCH.get()
+                && Settings.AUDIO_VIDEO_BACKGROUND_SEARCH.get() != BackgroundSearchMode.OFF;
     }
 
     /**
@@ -1102,7 +1112,7 @@ public final class EnableAudioVideoSwitchPatch {
     // Reads as the condition it checks, which the callers negate to bail out.
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     private static boolean canSearchOnNetwork() {
-        return !Settings.AUDIO_VIDEO_BACKGROUND_SEARCH_WIFI_ONLY.get()
+        return Settings.AUDIO_VIDEO_BACKGROUND_SEARCH.get() != BackgroundSearchMode.WIFI
                 || Utils.getNetworkType() == Utils.NetworkType.OTHER;
     }
 

@@ -18,6 +18,7 @@ import java.util.List;
 
 import app.morphe.extension.shared.settings.preference.MultiChoiceDialog;
 import app.morphe.extension.shared.settings.preference.MultiChoiceDialog.Choice;
+import app.morphe.extension.shared.settings.preference.SummaryLabels;
 import app.morphe.extension.youtube.holdgesture.LauncherAction;
 import app.morphe.extension.youtube.settings.Settings;
 

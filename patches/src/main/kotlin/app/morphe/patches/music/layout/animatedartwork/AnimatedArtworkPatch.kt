@@ -58,6 +58,9 @@ val animatedArtworkPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
 
     execute {
+        PreferenceScreen.GLASS_PLACES.addPreferences(
+            SwitchPreference("morphe_music_glass_action_buttons", titleKey = "morphe_action_buttons_screen_title", summary = true)
+        )
         PreferenceScreen.PLAYER.addPreferences(
             PreferenceScreenPreference(
                 key = "morphe_music_animated_artwork_screen",
@@ -68,7 +71,6 @@ val animatedArtworkPatch = patch(
                         summaryKey = null,
                         selectable = true
                     ),
-                    SwitchPreference("morphe_music_glass_action_buttons", summary = true),
                     SwitchPreference("morphe_music_sharp_album_art_corners", summary = true),
                     PreferenceCategory(
                         key = "morphe_music_animated_artwork_sources_category",

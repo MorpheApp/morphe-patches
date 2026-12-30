@@ -164,6 +164,20 @@ val hideStatusBarPatch = patch(
             }
         }
 
+        // The live chat input field is a dialog with its own window, which is too short
+        // when the status bar is hidden, and the field then ends behind the keyboard.
+        LiveChatInputDialogShowFingerprint.let {
+            it.method.apply {
+                val index = it.instructionMatches.first().index
+                val dialogRegister = getInstruction<FiveRegisterInstruction>(index).registerC
+
+                addInstruction(
+                    index,
+                    "invoke-static { v$dialogRegister }, $EXTENSION_CLASS->setLiveChatInputLayout(Landroid/app/Dialog;)V"
+                )
+            }
+        }
+
         // Without the edge to edge top bar, the player can keep the top inset of the window
         // and is laid out below the status bar twice.
         PlayerStableInsetsFingerprint.let {

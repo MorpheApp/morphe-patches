@@ -97,6 +97,16 @@ import app.morphe.extension.youtube.shared.NavigationBar;
 @SuppressWarnings("unused")
 public final class FeedVideoActionsPatch {
 
+    /**
+     * If the queue button is shown on thumbnails, and where a tap on it adds the video.
+     * Tapping and holding adds it to the other place.
+     */
+    public enum QueueButtonMode {
+        OFF,
+        PLAY_LAST,
+        PLAY_NEXT
+    }
+
     /** Playlist pages use the playlist id with this prefix as browse id. */
     private static final String PLAYLIST_BROWSE_ID_PREFIX = "VL";
     /** Tag of the root view of a fragment, set by the AndroidX fragment library. */
@@ -105,7 +115,7 @@ public final class FeedVideoActionsPatch {
     private static final boolean LONG_PRESS_MENU = isPatchIncluded() && Settings.FEED_LONG_PRESS_MENU.get();
     private static final boolean WATCH_LATER_BUTTON = isPatchIncluded() && Settings.FEED_WATCH_LATER_BUTTON.get();
     /** Also used by FeedVideoCardsPatch, which checks the cards only if a feature needs them. */
-    public static final boolean QUEUE_BUTTON_ENABLED = Settings.NATIVE_QUEUE_THUMBNAIL_BUTTON.get()
+    public static final boolean QUEUE_BUTTON_ENABLED = Settings.NATIVE_QUEUE_THUMBNAIL.get() != QueueButtonMode.OFF
             && AddToQueuePatch.isPatchIncluded() && NativePlaylistQueuePatch.isPatchIncluded();
     private static final boolean CARD_ACTIONS_ENABLED = LONG_PRESS_MENU || WATCH_LATER_BUTTON || QUEUE_BUTTON_ENABLED;
     private static final boolean ENABLED = CARD_ACTIONS_ENABLED || FeedThumbnailScrubPatch.ENABLED;
@@ -131,6 +141,11 @@ public final class FeedVideoActionsPatch {
      * such as YTICON_OUTLINE_OVERFLOW_VERTICAL_S24 and YTICON_OUTLINE_OVERFLOW_HORIZONTAL_S24.
      */
     private static final String MENU_ICON_TYPE = "_OVERFLOW_";
+    /**
+     * Part of the names of the drawables of the same icon, which some cards of RenderNext use instead of the type,
+     * such as yt_outline_experimental_overflow_horizontal_black_24.
+     */
+    private static final String MENU_ICON_RESOURCE = "_overflow_";
     /**
      * The menu button is in the end part of the video: the right part, or the left part
      * in right to left languages, where the channel avatar is in the right part.
@@ -454,15 +469,22 @@ public final class FeedVideoActionsPatch {
                 owner.removeOnAttachStateChangeListener(this);
             }
             added = false;
+            removeGlass();
             ownerRef.clear();
             watchLater.setPressed(false);
             queueButton.setPressed(false);
+        }
+
+        private void removeGlass() {
+            watchLater.glass.onBadgeRemoved();
+            queueButton.glass.onBadgeRemoved();
         }
 
         @Override
         public void onViewDetachedFromWindow(@NonNull View view) {
             view.getOverlay().remove(this);
             added = false;
+            removeGlass();
             watchLater.setPressed(false);
             queueButton.setPressed(false);
             if (gestureHostRef.get() == hostRef.get()) {
@@ -520,6 +542,7 @@ public final class FeedVideoActionsPatch {
             ViewGroup host = hostRef.get();
             if (host != null && FeedVideoCardsPatch.isPlaylistCard(host)) {
                 // The card is a playlist or a mix.
+                removeGlass();
                 return;
             }
             Rect bounds = getBounds();
@@ -1055,6 +1078,11 @@ public final class FeedVideoActionsPatch {
     private static boolean isMenuIcon(Object imageUnit) {
         for (String icon : RenderNextElementsPatch.getImageIcons(imageUnit)) {
             if (icon.contains(MENU_ICON_TYPE)) {
+                return true;
+            }
+        }
+        for (String name : RenderNextElementsPatch.getImageResourceNames(imageUnit)) {
+            if (name.contains(MENU_ICON_RESOURCE)) {
                 return true;
             }
         }
@@ -1815,8 +1843,8 @@ public final class FeedVideoActionsPatch {
             Utils.showSnackbarShort(VIDEO_ID_NOT_FOUND.toString());
             return;
         }
-        // Tapping adds the video to the end of the queue, and tapping and holding plays it next.
-        final boolean playLast = longPress == Settings.NATIVE_QUEUE_THUMBNAIL_SWAP_ACTIONS.get();
+        final boolean tapPlaysNext = Settings.NATIVE_QUEUE_THUMBNAIL.get() == QueueButtonMode.PLAY_NEXT;
+        final boolean playLast = longPress == tapPlaysNext;
         NativePlaylistQueuePatch.addThumbnailVideo(videoId, playLast);
     }
 

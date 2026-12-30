@@ -18,6 +18,7 @@ import android.view.InputDevice;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 import android.view.Window;
 
@@ -108,10 +109,15 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
 
     /** Set from the long press until the finger is lifted. The app gets no touches meanwhile. */
     private boolean ownsTouch;
+    /**
+     * Set from the long press until the finger picks a direction, if a sideways drag seeks the video:
+     * sideways the touch is left to the app, and up or down it is taken from the app.
+     */
+    private boolean sharesTouch;
     @Nullable
     private HoldGesture gesture;
     private boolean lockArmed;
-    private boolean toldNotUsed;
+    private boolean toldAboutPressToSwipe;
 
     /** Where the long press was, in the window, in dp. */
     private float pressX;
@@ -166,12 +172,6 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
     public static boolean onTapAndHold() {
         try {
             if (!Settings.HOLD_GESTURE.get()) return false;
-
-            // The app seeks with a drag after this long press, so the press is left to the app.
-            if (SlideToSeekPatch.isSlideToSeekEnabled()) {
-                instance.tellNotUsed("morphe_hold_gesture_slide_to_seek_toast");
-                return false;
-            }
 
             Logger.printDebug(() -> "Long press with tap and hold of the app");
             return instance.begin();
@@ -270,6 +270,7 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
             fingerX = event.getX();
             fingerY = event.getY();
             ownsTouch = false;
+            sharesTouch = false;
             badgePressed = isOnBadge();
             return badgePressed;
         }
@@ -296,6 +297,7 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
             }
             return true;
         }
+        if (sharesTouch) return handleSharedTouch(event, action, lifted);
         if (!ownsTouch) return false;
 
         if (gesture != null) {
@@ -310,6 +312,47 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
         }
         if (ended) {
             ownsTouch = false;
+        }
+        return true;
+    }
+
+    /**
+     * @return Whether the app gets nothing of the event.
+     */
+    private boolean handleSharedTouch(MotionEvent event, int action, boolean lifted) {
+        HoldGesture current = gesture;
+        HoldGestureOverlayView overlay = overlayRef.get();
+        if (current == null || overlay == null || lifted || action == MotionEvent.ACTION_CANCEL) {
+            sharesTouch = false;
+            if (current != null) {
+                if (lifted) {
+                    current.release();
+                } else {
+                    current.cancel();
+                }
+            }
+            return false;
+        }
+        if (action != MotionEvent.ACTION_MOVE) return false;
+
+        final float density = density();
+        final float x = fingerX / density;
+        final float y = fingerY / density;
+        final float sideways = Math.abs(x - pressX);
+        if (sideways > Math.abs(y - pressY)
+                && sideways * density > ViewConfiguration.get(overlay.getContext()).getScaledTouchSlop()) {
+            Logger.printDebug(() -> "Sideways drag left to slide to seek");
+            sharesTouch = false;
+            // The app seeks at the speed from before the press.
+            current.cancel();
+            return false;
+        }
+
+        current.move(x, y, event.getEventTime());
+        if (current.state() != State.HOLD_SPEED) {
+            sharesTouch = false;
+            ownsTouch = true;
+            overlay.post(this::cancelTouchForApp);
         }
         return true;
     }
@@ -356,7 +399,7 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
     private boolean begin() {
         HoldGestureOverlayView overlay = overlayRef.get();
         if (pressToSwipeUsesLongPress()) {
-            tellNotUsed("morphe_hold_gesture_press_to_swipe_toast");
+            tellAboutPressToSwipe();
             return false;
         }
         if (overlay == null || !overlay.isAttachedToWindow() || !fingerDown || badgePressed
@@ -367,13 +410,14 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
             return false;
         }
 
+        final boolean slideToSeek = SlideToSeekPatch.isSlideToSeekEnabled();
         SpeedStep step = Settings.HOLD_GESTURE_SPEED_STEP.get();
         final float maxSpeed = Utils.clamp(Settings.HOLD_GESTURE_SPEED_MAX.get(),
                 SLOWEST_SPEED, VideoInformation.PLAYBACK_SPEED_MAXIMUM);
         final float minSpeed = Utils.clamp(Settings.HOLD_GESTURE_SPEED_MIN.get(), SLOWEST_SPEED, maxSpeed);
         launcherActions = launcherActions();
         HoldGesture.Config config = new HoldGesture.Config(
-                Settings.HOLD_GESTURE_SPEED_SWIPE.get(),
+                Settings.HOLD_GESTURE_SPEED_SWIPE.get() && !slideToSeek,
                 Settings.HOLD_GESTURE_LOCK.get(),
                 !launcherActions.isEmpty(),
                 step.speed, minSpeed, maxSpeed,
@@ -388,7 +432,8 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
         HoldGesture.Room room = new HoldGesture.Room(fingerX / density,
                 (root.getWidth() - fingerX) / density, (root.getHeight() - fingerY) / density);
 
-        ownsTouch = true;
+        ownsTouch = !slideToSeek;
+        sharesTouch = slideToSeek;
         lockArmed = false;
         flashUntil = 0;
         pressX = fingerX / density;
@@ -396,7 +441,9 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
         launcherLayout = null;
         launcherSelected = -1;
         overlay.setSpeedRange(step.speed, minSpeed, maxSpeed);
-        overlay.post(this::cancelTouchForApp);
+        if (ownsTouch) {
+            overlay.post(this::cancelTouchForApp);
+        }
 
         Logger.printDebug(() -> "Hold begins at " + holdSpeed + "x, speed before: " + speedBeforeHold
                 + "x, locked: " + locked);
@@ -419,6 +466,13 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
         return config != null && config.shouldEnablePressToSwipe() && hasSwipeAction();
     }
 
+    /**
+     * @return Whether a long press on the player begins the hold gesture.
+     */
+    public static boolean usesLongPress() {
+        return Settings.HOLD_GESTURE.get() && !pressToSwipeUsesLongPress();
+    }
+
     private static boolean hasSwipeAction() {
         return Settings.SWIPE_SEEK.get() || new AnySwipeZoneAvailability().isAvailable();
     }
@@ -427,11 +481,11 @@ public final class HoldGestureController implements HoldGesture.Listener, Launch
      * Without a word, the hold gesture would look broken to someone who turned it on.
      * Once for each start of the app is enough.
      */
-    private void tellNotUsed(String toastKey) {
-        if (toldNotUsed) return;
+    private void tellAboutPressToSwipe() {
+        if (toldAboutPressToSwipe) return;
 
-        toldNotUsed = true;
-        Utils.showToastLong(str(toastKey));
+        toldAboutPressToSwipe = true;
+        Utils.showToastLong(str("morphe_hold_gesture_press_to_swipe_toast"));
     }
 
     /**

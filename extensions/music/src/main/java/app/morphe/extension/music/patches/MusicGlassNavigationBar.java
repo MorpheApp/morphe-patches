@@ -45,6 +45,9 @@ import app.morphe.extension.shared.ui.TranslucentDrawable;
 import app.morphe.extension.shared.ui.glass.GlassBackdrop;
 import app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable;
 import app.morphe.extension.shared.ui.glass.GlassNavigationBarLayout;
+import app.morphe.extension.shared.ui.glass.GlassStyle;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlassNavBar;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlassPlace;
 
 /**
  * Draws the bottom navigation bar of YouTube Music as a floating, rounded, translucent capsule,
@@ -77,9 +80,14 @@ public final class MusicGlassNavigationBar {
     public static final int[] BUTTON_ICONS = {ResourceUtils.getIdentifier(ResourceType.ID, "icon")};
     public static final int BUTTON_LABEL = ResourceUtils.getIdentifier(ResourceType.ID, "text1");
 
-    private static final boolean ENABLED = Settings.NAVIGATION_BAR_GLASS.get()
+    private static final boolean ENABLED = GlassStyle.isShown(Settings.NAVIGATION_BAR_GLASS)
             && !Settings.HIDE_NAVIGATION_BAR.get()
             && PIVOT_BAR != 0;
+
+    /**
+     * Also used by the preview in the settings.
+     */
+    public static final LiquidGlassPlace LIQUID_GLASS = new LiquidGlassPlace(LiquidGlassPlace.Kind.NAVIGATION_BAR);
 
     /**
      * How opaque the glass is, from the opacity slider. At 50 the default alphas of the glass are kept,
@@ -1273,6 +1281,11 @@ public final class MusicGlassNavigationBar {
         }
 
         @Override
+        public boolean drawCapsule(GlassCapsuleDrawable drawable, Canvas canvas, RectF capsuleBounds) {
+            return LiquidGlassNavBar.draw(LIQUID_GLASS, drawable, this, canvas, capsuleBounds);
+        }
+
+        @Override
         public float getCornerRadius(RectF capsuleBounds) {
             return capsuleBounds.height() * cornerRadiusFraction;
         }
@@ -1305,6 +1318,9 @@ public final class MusicGlassNavigationBar {
      * drawn by a view outside the bar. It shrinks to the capsule alone while the miniplayer fades out.
      */
     private static final class MergedDockHost implements GlassCapsuleDrawable.Host {
+        private static final LiquidGlassPlace LIQUID_GLASS = new LiquidGlassPlace(
+                LiquidGlassPlace.Kind.MINIPLAYER_WITH_NAVIGATION_BAR);
+
         private final View dockView;
         private final ViewGroup container;
         private final ViewGroup pivotBar;
@@ -1318,6 +1334,11 @@ public final class MusicGlassNavigationBar {
             this.dockView = dockView;
             this.container = container;
             this.pivotBar = pivotBar;
+        }
+
+        @Override
+        public boolean drawCapsule(GlassCapsuleDrawable drawable, Canvas canvas, RectF capsule) {
+            return LiquidGlassNavBar.draw(LIQUID_GLASS, drawable, this, canvas, capsule);
         }
 
         @Override

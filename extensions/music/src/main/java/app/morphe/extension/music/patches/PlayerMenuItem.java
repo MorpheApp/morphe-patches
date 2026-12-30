@@ -12,25 +12,25 @@ import static app.morphe.extension.shared.StringRef.str;
 import androidx.annotation.Nullable;
 
 import java.util.List;
+import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.Menu.MenuNavigationItemRenderer;
-import app.morphe.extension.shared.settings.BooleanSetting;
 
 /**
  * An item that a patch adds to the end of the player menu while its setting is on.
  *
- * @param setting  Setting that turns the item on.
+ * @param isEnabled If the setting of the item is on.
  * @param titleKey String resource name of the item title.
  * @param iconType Icon type of the app.
  * @param marker   Sets the field of the item that only this item has.
  * @param isMarked If the field that only this item has is set.
  * @param onClick  Called on the main thread after a click on the item closed the menu.
  */
-record PlayerMenuItem(BooleanSetting setting, String titleKey, int iconType,
+record PlayerMenuItem(BooleanSupplier isEnabled, String titleKey, int iconType,
                       Consumer<MenuNavigationItemRenderer.Builder> marker,
                       Predicate<MenuNavigationItemRenderer> isMarked,
                       Runnable onClick) {
@@ -49,7 +49,7 @@ record PlayerMenuItem(BooleanSetting setting, String titleKey, int iconType,
     @Nullable
     byte[] create(List<?> items) {
         try {
-            if (!setting.get()) return null;
+            if (!isEnabled.getAsBoolean()) return null;
             for (Object item : items) {
                 if (isItem(item)) return null;
             }
@@ -71,7 +71,7 @@ record PlayerMenuItem(BooleanSetting setting, String titleKey, int iconType,
      */
     void setIcon(@Nullable Object item, Runnable setIcon) {
         try {
-            if (setting.get() && isItem(item)) setIcon.run();
+            if (isEnabled.getAsBoolean() && isItem(item)) setIcon.run();
         } catch (Exception ex) {
             Logger.printException(() -> "Failed to set the icon of the menu item: " + titleKey, ex);
         }
@@ -82,7 +82,7 @@ record PlayerMenuItem(BooleanSetting setting, String titleKey, int iconType,
      */
     void handleClick(@Nullable Object item) {
         try {
-            if (setting.get() && isItem(item)) {
+            if (isEnabled.getAsBoolean() && isItem(item)) {
                 // After the menu is closed.
                 Utils.runOnMainThread(onClick);
             }

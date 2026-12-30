@@ -347,21 +347,58 @@ public final class GlassBackdrop {
      * @param excluded A view that is left out, or null. Of a view that holds it, only what is drawn before it is added.
      */
     public static void collectViewsBehind(View target, @Nullable View excluded, List<View> out) {
+        collectViewsBehind(target, excluded, false, out);
+    }
+
+    /**
+     * @param withHolders If the views that hold the target are added too, each before the views in it. Only their
+     *                    backgrounds are behind the target, see {@link #drawBackgroundIfHolder(Canvas, View, View)}.
+     */
+    public static void collectViewsBehind(View target, @Nullable View excluded, boolean withHolders, List<View> out) {
         View child = target;
         for (ViewParent parent = target.getParent(); parent instanceof ViewGroup group; parent = group.getParent()) {
+            final int end = group.indexOfChild(child);
             // The views before this group are drawn before the views already found.
-            addShownChildren(group, group.indexOfChild(child), excluded, out, 0);
+            // A layout can draw the target in another order, such as the circle of a SwipeRefreshLayout,
+            // which is its first child and is drawn last.
+            if (child == target && group.getChildDrawingOrder(end) != end) {
+                int index = 0;
+                for (int position = 0, count = group.getChildCount(); position < count; position++) {
+                    final int drawn = group.getChildDrawingOrder(position);
+                    if (drawn == end) break;
+                    index = addShownChildren(group, drawn, drawn + 1, excluded, out, index);
+                }
+            } else {
+                addShownChildren(group, 0, end, excluded, out, 0);
+            }
+            if (withHolders && group.getBackground() != null) out.add(0, group);
             child = group;
         }
     }
 
     /**
-     * @param end   The index of the first child that is not added.
+     * Draws the background of a view found by {@link #collectViewsBehind(View, View, boolean, List)}, if it is a view
+     * that holds the target, such as the light of the ambient mode behind a page.
+     *
+     * @param canvas A canvas that starts where the source starts.
+     * @return If the source holds the target, so nothing else of it is drawn.
+     */
+    public static boolean drawBackgroundIfHolder(Canvas canvas, View target, View source) {
+        if (!ViewParents.isInside(target, source)) return false;
+        Drawable background = source.getBackground();
+        if (background != null) background.draw(canvas);
+        return true;
+    }
+
+    /**
+     * @param start The index of the first child that is added.
+     * @param end   The index of the first child after it that is not added.
      * @param index Where the children are added.
      * @return The index after the added children.
      */
-    private static int addShownChildren(ViewGroup group, int end, @Nullable View excluded, List<View> out, int index) {
-        for (int i = 0; i < end; i++) {
+    private static int addShownChildren(ViewGroup group, int start, int end, @Nullable View excluded,
+                                        List<View> out, int index) {
+        for (int i = start; i < end; i++) {
             View view = group.getChildAt(i);
             if (view.getVisibility() != View.VISIBLE || view.getWidth() <= 0 || view.getHeight() <= 0
                     || view.getAlpha() <= 0) {
@@ -370,7 +407,7 @@ public final class GlassBackdrop {
             if (!ViewParents.isInside(excluded, view)) {
                 out.add(index++, view);
             } else if (view != excluded && view instanceof ViewGroup holder) {
-                index = addShownChildren(holder, indexOfBranch(holder, excluded), excluded, out, index);
+                index = addShownChildren(holder, 0, indexOfBranch(holder, excluded), excluded, out, index);
             }
         }
         return index;
@@ -427,7 +464,7 @@ public final class GlassBackdrop {
         RecordingCanvas recording = beginRecording(canvas, target, background);
         if (recording == null) return;
         try {
-            drawSource(recording, source, null);
+            drawSource(recording, target, source, null);
         } finally {
             endRecording();
         }
@@ -437,7 +474,8 @@ public final class GlassBackdrop {
     /**
      * Draws the sources blurred, over a background color, where they are behind the target.
      *
-     * @param sources  The views behind the target, in the order they are drawn. None may hold the target.
+     * @param sources  The views behind the target, in the order they are drawn. Of a view that holds the target,
+     *                 only the background is drawn.
      * @param surfaces Draws in place of the surface views, or null.
      */
     public void draw(Canvas canvas, View target, List<View> sources, @ColorInt int background,
@@ -446,7 +484,7 @@ public final class GlassBackdrop {
         if (recording == null) return;
         try {
             for (View source : sources) {
-                drawSource(recording, source, surfaces);
+                drawSource(recording, target, source, surfaces);
             }
         } finally {
             endRecording();
@@ -494,11 +532,13 @@ public final class GlassBackdrop {
         if (RENEW_BLUR_AFTER_RECORDING) setRenderEffect();
     }
 
-    private void drawSource(RecordingCanvas recording, View source, @Nullable SurfaceDrawer surfaces) {
+    private void drawSource(RecordingCanvas recording, View target, View source, @Nullable SurfaceDrawer surfaces) {
         source.getLocationInWindow(sourceLocation);
         final int saveCount = recording.save();
         recording.translate(sourceLocation[0] - targetLocation[0], sourceLocation[1] - targetLocation[1]);
-        drawCopied(recording, source, surfaces);
+        if (!drawBackgroundIfHolder(recording, target, source)) {
+            drawCopied(recording, source, surfaces);
+        }
         recording.restoreToCount(saveCount);
     }
 }

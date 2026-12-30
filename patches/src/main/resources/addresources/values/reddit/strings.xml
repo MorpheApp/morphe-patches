@@ -552,7 +552,7 @@ Second \"item\" text"</string>
     <string name="morphe_quick_button_entry_save">Save</string>
     <string name="morphe_quick_button_entry_follow">Follow post</string>
     <string name="morphe_quick_button_entry_hide">Hide</string>
-    <string name="morphe_quick_buttons_action_failed">Could not run this action. Try the Share button.</string>
+    <string name="morphe_quick_buttons_action_failed">Could not run this action. Try the Share button</string>
 
     <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
     <string name="morphe_disable_screenshot_popup_title">Disable screenshot popup</string>
@@ -581,7 +581,7 @@ Second \"item\" text"</string>
 
     <!-- layout.sidebar.recentlyVisitedLimitPatch -->
     <string name="morphe_recently_visited_limit_title">Recently visited community limit</string>
-    <string name="morphe_recently_visited_limit_summary">Choose how many communities to keep (%1$s–%2$s). If you lower the limit, Reddit removes older entries the next time you visit a community</string>
+    <string name="morphe_recently_visited_limit_summary">Choose how many communities to keep (%1$s-%2$s). If you lower the limit, Reddit removes older entries the next time you visit a community</string>
     <string name="morphe_recently_visited_limit_invalid">Enter a whole number from %1$s to %2$s</string>
 
     <!-- layout.sidebar.settingsInSidebarPatch -->
@@ -628,7 +628,7 @@ Second \"item\" text"</string>
     <string name="morphe_permanently_disable_nsfw_summary">Disables NSFW content and NSFW search results for all accounts and anonymous browsing. This cannot be undone</string>
     <string name="morphe_permanently_disable_nsfw_user_dialog_message">"NSFW content and NSFW search results will be disabled for all accounts and anonymous browsing.
 
-This cannot be turned off in the app. Only clearing the app data undoes it."</string>
+This cannot be turned off in the app. Only clearing the app data undoes it"</string>
     <string name="morphe_nsfw_blocked_title">NSFW content is permanently disabled</string>
     <string name="morphe_nsfw_blocked_message">This content is unavailable because NSFW content is permanently disabled</string>
     <string name="morphe_remove_nsfw_dialog_title">Remove NSFW warning dialog</string>
@@ -752,11 +752,11 @@ This cannot be turned off in the app. Only clearing the app data undoes it."</st
     <string name="morphe_theme_contrast_bad_boxes">! Text may be hard to read (%s:1). The app keeps Reddit\'s color there</string>
     <string name="morphe_theme_reset_all">Reset all colors</string>
     <string name="morphe_theme_reset_all_title">Reset all colors?</string>
-    <string name="morphe_theme_reset_all_message">Every theme color goes back to Reddit\'s own. The logo and font settings stay.</string>
+    <string name="morphe_theme_reset_all_message">Every theme color goes back to Reddit\'s own. The logo and font settings stay</string>
     <string name="morphe_theme_apply">Apply</string>
     <string name="morphe_theme_apply_hint">Restart Reddit to use the new colors</string>
     <string name="morphe_theme_advanced_colors_title">Advanced colors</string>
-    <string name="morphe_theme_advanced_colors_summary">Each color on its own, Material You strength and the wallpaper button.</string>
+    <string name="morphe_theme_advanced_colors_summary">Each color on its own, Material You strength and the wallpaper button</string>
 
     <!-- layout.trending.hideTrendingShelvesPatch -->
     <string name="morphe_hide_trending_shelves_title">Hide Trending shelves</string>
@@ -959,7 +959,7 @@ This cannot be turned off in the app. Only clearing the app data undoes it."</st
 &lt;br/>&lt;br/>
 App data from a newer version does not work with an older versions and the app may not work correctly.
 &lt;br/>&lt;br/>
-To use an older version, you must &lt;b>uninstall&lt;/b> Reddit and then install the older version."</string>
+To use an older version, you must &lt;b>uninstall&lt;/b> Reddit and then install the older version"</string>
     <string name="morphe_app_downgrade_dialog_open_app_info">Open app info</string>
     <string name="morphe_app_downgrade_dialog_title">Downgrade not supported</string>
     <string name="morphe_comments_screen_title">Comments</string>

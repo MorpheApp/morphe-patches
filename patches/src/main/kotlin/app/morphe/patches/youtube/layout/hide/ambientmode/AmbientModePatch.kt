@@ -32,6 +32,7 @@ import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPrefere
 import app.morphe.patches.shared.misc.settings.preference.seekBarPreference
 import app.morphe.patches.youtube.layout.sponsorblock.ControlsOverlayFingerprint
 import app.morphe.patches.youtube.layout.theme.MainActivityOnCreateFingerprint
+import app.morphe.patches.youtube.misc.engagement.engagementPanelHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextBackgroundColor
 import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextImageDraw
@@ -129,6 +130,7 @@ val ambientModePatch = patch(
         playerTypeHookPatch,
         videoInformationPatch,
         browseIdHookPatch,
+        engagementPanelHookPatch,
         navigationBarHookPatch,
         lithoColorHookPatch { is_21_30_or_greater },
         renderNextHookPatch,

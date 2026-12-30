@@ -265,7 +265,9 @@ internal object ImageSourceIconFingerprint : Fingerprint(
             returnType = "Landroid/graphics/drawable/Drawable;",
             parameters = listOf("Landroid/content/Context;", "L"),
             location = MatchAfterWithin(10)
-        )
+        ),
+        // Gets the resource id of an image source that has the name of a resource, or 0.
+        methodCall(returnType = "I", parameters = listOf("Landroid/content/Context;", "L"))
     )
 )
 

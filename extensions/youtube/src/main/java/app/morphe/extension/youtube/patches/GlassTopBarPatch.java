@@ -40,8 +40,9 @@ import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.TranslucentDrawable;
 import app.morphe.extension.shared.ui.WindowListeners;
 import app.morphe.extension.shared.ui.glass.GlassBackdrop;
-import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassNavBar;
-import app.morphe.extension.youtube.patches.liquidglass.LiquidGlassSettings;
+import app.morphe.extension.shared.ui.glass.GlassStyle;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlass;
+import app.morphe.extension.shared.ui.glass.liquid.LiquidGlassNavBar;
 import app.morphe.extension.youtube.settings.Settings;
 
 /**
@@ -185,7 +186,7 @@ public final class GlassTopBarPatch {
         private boolean drawLiquidGlass(Canvas canvas, Rect bounds, @Nullable BiConsumer<Canvas, Rect> pageGlow) {
             View backdrop = backdropRef.get();
             boolean drawn = false;
-            if (backdrop != null && canvas.isHardwareAccelerated() && LiquidGlassSettings.isTopBarActive()) {
+            if (backdrop != null && canvas.isHardwareAccelerated() && LiquidGlass.isBending()) {
                 try {
                     setBlurred(false);
                     drawn = (GlassBackdrop.isRecording() ? hasLastBlur(bounds) : recordBlur(bounds, pageGlow))
@@ -273,7 +274,7 @@ public final class GlassTopBarPatch {
 
     @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.S)
     private static final boolean ENABLED = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-            && isPatchIncluded() && Settings.TOP_BAR_GLASS.get();
+            && isPatchIncluded() && GlassStyle.isShown(Settings.TOP_BAR_GLASS);
 
     private static final boolean FADE = ENABLED && Settings.TOP_BAR_GLASS_FADE.get();
 

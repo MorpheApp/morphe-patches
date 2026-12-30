@@ -336,9 +336,12 @@ public final class PlayerButtonsLayoutPreference extends SettingsPreviewPreferen
             }
 
             view.setContentDescription(str(switch (button) {
-                // Turned on by the setting of the whole feature, which has no title of its own.
+                // Turned on by a setting that has no title of its own.
                 case NICONICO_COMMENTS -> "morphe_niconico_comments_screen_title";
                 case VOICE_OVER_TRANSLATION -> "morphe_vot_screen_title";
+                case FULLSCREEN_VIDEO_SCALE -> "morphe_fullscreen_video_scale_button_title";
+                case PLAYBACK_SPEED -> "morphe_playback_speed_dialog_button_title";
+                case VIDEO_QUALITY -> "morphe_video_quality_dialog_button_title";
                 default -> button.setting.key + "_title";
             }));
             view.setFocusable(true);

@@ -53,6 +53,8 @@ import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
 import app.morphe.extension.shared.ui.SliderMoved;
 import app.morphe.extension.shared.ui.ViewAnimations;
+import app.morphe.extension.youtube.holdgesture.HoldGestureController;
+import app.morphe.extension.youtube.patches.SlideToSeekPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.components.PlaybackSpeedMenuFilter;
 import app.morphe.extension.youtube.patches.utils.FlyoutUtils;
@@ -184,6 +186,10 @@ public class CustomPlaybackSpeedPatch {
      * Called before {@link #getTapAndHoldSpeed()}
      */
     public static boolean disableTapAndHoldSpeed(boolean original) {
+        // Slide to seek is used instead of playing faster. The hold gesture is asked later,
+        // and only leaves a sideways drag to slide to seek.
+        if (SlideToSeekPatch.isSlideToSeekEnabled() && !HoldGestureController.usesLongPress()) return false;
+
         return !DISABLE_TAP_AND_HOLD_SPEED && original;
     }
 

@@ -33,6 +33,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 import java.util.regex.Matcher;
@@ -49,6 +50,7 @@ import app.morphe.extension.shared.sponsorblock.objects.SponsorSegment;
 import app.morphe.extension.shared.sponsorblock.objects.SponsorSegment.SegmentVote;
 import app.morphe.extension.shared.sponsorblock.requests.SBRequester;
 import app.morphe.extension.shared.sponsorblock.requests.SBRequester.SegmentSubmitAction;
+import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.ChoiceGroup;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
@@ -370,6 +372,7 @@ public class SponsorBlockUtils {
                             : formatTimeRange(segment.start, segment.end);
                     LinearLayout row = createVoteRow(context, dialog, segment.category.getTitleWithColorDot(),
                             time, segment.UUID, segment.votes, segment.isLocked, userVotes.get(segment.UUID));
+                    setRowSeek(row, dialog, () -> SegmentPlaybackController.seekToSegment(segment));
                     // Highlight segments cannot change category.
                     if (!isHighlight) {
                         VoteRow.addButton(row, "pencil", str("morphe_sb_vote_category"), false, () -> {
@@ -385,10 +388,12 @@ public class SponsorBlockUtils {
             SponsorChapter[] chapters = SegmentPlaybackController.getChapters();
             if (chapters != null) {
                 for (SponsorChapter chapter : chapters) {
-                    listLayout.addView(createVoteRow(context, dialog,
+                    LinearLayout row = createVoteRow(context, dialog,
                             str("morphe_sb_vote_chapter_title", chapter.title),
                             formatTimeRange(chapter.start, chapter.end),
-                            chapter.UUID, chapter.votes, chapter.isLocked, userVotes.get(chapter.UUID)));
+                            chapter.UUID, chapter.votes, chapter.isLocked, userVotes.get(chapter.UUID));
+                    setRowSeek(row, dialog, () -> VideoInformation.seekTo(chapter.start));
+                    listLayout.addView(row);
                 }
             }
 
@@ -408,6 +413,26 @@ public class SponsorBlockUtils {
         } catch (Exception ex) {
             Logger.printException(() -> "showSegmentsSheet failure", ex);
         }
+    }
+
+    /**
+     * Closes the sheet and seeks when the row is tapped outside its buttons.
+     */
+    private static void setRowSeek(LinearLayout row, SheetBottomDialog.SlideDialog dialog, Runnable seek) {
+        String videoId = SegmentPlaybackController.getCurrentVideoId();
+        row.setBackgroundResource(ThemeUtils.getThemeResourceId(row.getContext(),
+                android.R.attr.selectableItemBackground));
+        row.setOnClickListener(v -> {
+            try {
+                dialog.dismiss();
+                // The next video can start while the sheet is open.
+                if (Objects.equals(videoId, SegmentPlaybackController.getCurrentVideoId())) {
+                    seek.run();
+                }
+            } catch (Exception ex) {
+                Logger.printException(() -> "setRowSeek failure", ex);
+            }
+        });
     }
 
     private static LinearLayout createVoteRow(Context context, SheetBottomDialog.SlideDialog dialog,

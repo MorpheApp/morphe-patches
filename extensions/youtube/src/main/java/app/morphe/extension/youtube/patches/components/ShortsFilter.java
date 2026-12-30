@@ -129,14 +129,28 @@ public final class ShortsFilter extends Filter {
      */
     private static final String REEL_PLAYER_OVERLAY_PATH = "reel_player_overlay.e";
     /**
-     * Path from an element to the model of the Shorts player overlay.
+     * The same overlay with another template, which the server sends to some accounts.
      */
-    private static final int[] PLAYER_OVERLAY_PATH = {1, 168777401, 5, 413471385, 1, 2041};
+    private static final String REEL_PLAYER_OVERLAY_CSS_PATH = "reel_player_overlay_css.e";
     /**
-     * Paths from the overlay to the lists with the channel, title and labels, and with the action buttons.
+     * Templates of the Shorts player overlay, and of its parts if the server sends them as elements of their own.
      */
-    private static final int[] OVERLAY_METAPANEL_PATH = {1, 1198};
-    private static final int[] OVERLAY_ACTION_BAR_PATH = {3, 1092};
+    private static final String[] PLAYER_OVERLAY_TEMPLATES = {
+            REEL_PLAYER_OVERLAY_PATH, REEL_PLAYER_OVERLAY_CSS_PATH,
+            REEL_METAPANEL_PATH, REEL_CHANNEL_BAR_PATH, "reel_action_bar.e"
+    };
+    /**
+     * Path from an element to its view model, which has the model of the Shorts player overlay or of a part of it.
+     */
+    private static final int[] VIEW_MODEL_PATH = {1, 168777401, 5, 413471385, 1};
+    private static final int PLAYER_OVERLAY_MODEL = 2041;
+    /**
+     * Lists with the channel, title and labels, and with the action buttons, and their fields in the overlay.
+     */
+    private static final int METAPANEL_MODEL = 1198;
+    private static final int ACTION_BAR_MODEL = 1092;
+    private static final int OVERLAY_METAPANEL_FIELD = 1;
+    private static final int OVERLAY_ACTION_BAR_FIELD = 3;
     private static final int OVERLAY_INFO_PANEL_FIELD = 2;
     private static final int OVERLAY_ITEM_FIELD = 1;
     private static final int INFO_PANEL_MODEL = 457100856;
@@ -592,6 +606,7 @@ public final class ShortsFilter extends Filter {
         useButtons = new StringFilterGroup(
                 null,
                 REEL_PLAYER_OVERLAY_PATH,
+                REEL_PLAYER_OVERLAY_CSS_PATH,
                 REEL_METAPANEL_PATH,
                 "floating_action_button.e"
         );
@@ -697,7 +712,8 @@ public final class ShortsFilter extends Filter {
             if (matchedGroup == autoDubbedLabel || matchedGroup == joinButton || matchedGroup == subscribeButton) {
                 // Selectively filter to avoid false positive filtering of other subscribe/join buttons.
                 return Utils.startsWith(path, REEL_CHANNEL_BAR_PATH) || Utils.startsWith(path, REEL_METAPANEL_PATH)
-                        || Utils.startsWith(path, REEL_PLAYER_OVERLAY_PATH);
+                        || Utils.startsWith(path, REEL_PLAYER_OVERLAY_PATH)
+                        || Utils.startsWith(path, REEL_PLAYER_OVERLAY_CSS_PATH);
             }
 
             if (matchedGroup == reelCarousel) {
@@ -1456,6 +1472,11 @@ public final class ShortsFilter extends Filter {
     }
 
     /**
+     * Label of the last action button while the labels are hidden. It is as high as the label it replaces.
+     */
+    private static final String BLANK_LABEL = " ";
+
+    /**
      * Injection point.
      * <p>
      * Removes the hidden components from the element of the Shorts player overlay.
@@ -1466,21 +1487,44 @@ public final class ShortsFilter extends Filter {
     public static byte[] hidePlayerOverlayComponents(byte[] bytes) {
         try {
             ShortsFilter filter = instance;
-            if (filter == null || !FeedVideoCardsPatch.getElementText(bytes).contains(REEL_PLAYER_OVERLAY_PATH)) {
+            if (filter == null || FeedVideoCardsPatch.lacksAll(
+                    FeedVideoCardsPatch.getElementText(bytes), PLAYER_OVERLAY_TEMPLATES)) {
                 return bytes;
             }
             List<ProtoNode> element = ProtoNode.parseShallow(bytes);
-            List<ProtoNode> overlay = getFields(element, PLAYER_OVERLAY_PATH);
+            List<ProtoNode> viewModel = getFields(element, VIEW_MODEL_PATH);
+            ProtoNode channelBar = ProtoNode.field(viewModel, CHANNEL_BAR_MODEL);
+            if (channelBar != null) {
+                hideChannelBarButtons(channelBar.parseChildren());
+            }
+            // The parts of the overlay have the same models when each of them is an element.
+            ProtoNode playerOverlay = ProtoNode.field(viewModel, PLAYER_OVERLAY_MODEL);
+            List<ProtoNode> overlay = playerOverlay == null ? null : playerOverlay.parseChildren();
+            List<ProtoNode> metapanel = playerOverlay == null
+                    ? getFields(viewModel, METAPANEL_MODEL)
+                    : getFields(overlay, OVERLAY_METAPANEL_FIELD, METAPANEL_MODEL);
+            List<ProtoNode> actionBar = playerOverlay == null
+                    ? getFields(viewModel, ACTION_BAR_MODEL)
+                    : getFields(overlay, OVERLAY_ACTION_BAR_FIELD, ACTION_BAR_MODEL);
             ProtoNode infoPanel = ProtoNode.field(overlay, OVERLAY_INFO_PANEL_FIELD);
             if (infoPanel != null && Settings.HIDE_SHORTS_INFO_PANEL.get()
                     && ProtoNode.field(infoPanel.parseChildren(), INFO_PANEL_MODEL) != null) {
                 infoPanel.remove();
             }
-            for (ProtoNode item : getItems(getFields(overlay, OVERLAY_METAPANEL_PATH))) {
+            for (ProtoNode item : getItems(metapanel)) {
                 filter.hideMetapanelComponents(item);
             }
-            for (ProtoNode item : getItems(getFields(overlay, OVERLAY_ACTION_BAR_PATH))) {
-                hideActionBarComponents(item);
+            ProtoNode lastLabel = null;
+            for (ProtoNode item : getItems(actionBar)) {
+                if (hideActionBarComponents(item)) {
+                    continue;
+                }
+                lastLabel = HIDE_SHORTS_ACTION_BUTTON_LABELS ? hideActionButtonLabel(item) : null;
+            }
+            // The buttons are placed from the bottom of the player up. Without the line of its label,
+            // the last button would be lower than with it, and all buttons above it too.
+            if (lastLabel != null) {
+                lastLabel.setText(BLANK_LABEL);
             }
             return element != null && ProtoNode.isModified(element) ? ProtoNode.write(element) : bytes;
         } catch (Exception ex) {
@@ -1523,14 +1567,8 @@ public final class ShortsFilter extends Filter {
         final boolean hide;
         if (ProtoNode.field(model, CHANNEL_BAR_MODEL) != null) {
             hide = Settings.HIDE_SHORTS_CHANNEL_BAR.get();
-            List<ProtoNode> channelBar = getFields(model, CHANNEL_BAR_MODEL);
-            ProtoNode subscribe = ProtoNode.field(channelBar, CHANNEL_BAR_SUBSCRIBE_FIELD);
-            if (!hide && subscribe != null && Settings.HIDE_SHORTS_SUBSCRIBE_BUTTON.get()) {
-                subscribe.remove();
-            }
-            ProtoNode join = ProtoNode.field(channelBar, CHANNEL_BAR_JOIN_FIELD);
-            if (!hide && join != null && Settings.HIDE_SHORTS_JOIN_BUTTON.get()) {
-                join.remove();
+            if (!hide) {
+                hideChannelBarButtons(getFields(model, CHANNEL_BAR_MODEL));
             }
         } else if (ProtoNode.field(model, PRODUCT_STICKER_MODEL) != null) {
             hide = AdsFilter.isPatchIncluded() && Settings.HIDE_PLAYER_POPUP_ADS.get();
@@ -1567,7 +1605,21 @@ public final class ShortsFilter extends Filter {
         }
     }
 
-    private static void hideActionBarComponents(ProtoNode item) {
+    private static void hideChannelBarButtons(@Nullable List<ProtoNode> channelBar) {
+        ProtoNode subscribe = ProtoNode.field(channelBar, CHANNEL_BAR_SUBSCRIBE_FIELD);
+        if (subscribe != null && Settings.HIDE_SHORTS_SUBSCRIBE_BUTTON.get()) {
+            subscribe.remove();
+        }
+        ProtoNode join = ProtoNode.field(channelBar, CHANNEL_BAR_JOIN_FIELD);
+        if (join != null && Settings.HIDE_SHORTS_JOIN_BUTTON.get()) {
+            join.remove();
+        }
+    }
+
+    /**
+     * @return If the action button is hidden.
+     */
+    private static boolean hideActionBarComponents(ProtoNode item) {
         List<ProtoNode> model = item.parseChildren();
         final boolean hide;
         if (ProtoNode.field(model, LIKE_BUTTON_MODEL) != null) {
@@ -1581,7 +1633,7 @@ public final class ShortsFilter extends Filter {
             ProtoNode id = ProtoNode.field(button, BUTTON_ID_FIELD);
             String buttonId = id == null ? null : id.decodeText();
             if (buttonId == null) {
-                return;
+                return false;
             }
             hide = switch (buttonId) {
                 case "id.reel_comment_button" -> Settings.HIDE_SHORTS_COMMENTS_BUTTON.get();
@@ -1589,14 +1641,26 @@ public final class ShortsFilter extends Filter {
                 case "id.reel_share_button" -> Settings.HIDE_SHORTS_SHARE_BUTTON.get();
                 default -> false;
             };
-            ProtoNode label = ProtoNode.field(button, BUTTON_LABEL_FIELD);
-            if (!hide && HIDE_SHORTS_ACTION_BUTTON_LABELS && label != null && isLabel(label.decodeUtf8())) {
-                label.setText("");
-            }
         }
         if (hide) {
             item.remove();
         }
+        return hide;
+    }
+
+    /**
+     * Removes the text of the label of an action button.
+     *
+     * @return The label, or null if the button has none or it is a count, which is kept.
+     */
+    @Nullable
+    private static ProtoNode hideActionButtonLabel(ProtoNode item) {
+        ProtoNode label = ProtoNode.field(getFields(item.parseChildren(), BUTTON_MODEL), BUTTON_LABEL_FIELD);
+        if (label == null || !isLabel(label.decodeUtf8())) {
+            return null;
+        }
+        label.setText("");
+        return label;
     }
 
     /**
@@ -1619,7 +1683,8 @@ public final class ShortsFilter extends Filter {
      */
     public static CharSequence onLithoTextLoaded(ContextInterface contextInterface, CharSequence text) {
         try {
-            if (!HIDE_SHORTS_ACTION_BUTTON_LABELS || Utils.isEmpty(text)) {
+            // The blank label keeps the place of the last button.
+            if (!HIDE_SHORTS_ACTION_BUTTON_LABELS || Utils.isEmpty(text) || BLANK_LABEL.contentEquals(text)) {
                 return text;
             }
             StringBuilder path = contextInterface.patch_getPathBuilder();

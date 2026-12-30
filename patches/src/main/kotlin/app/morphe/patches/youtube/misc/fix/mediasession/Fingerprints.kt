@@ -200,6 +200,13 @@ internal fun backgroundPlaybackConstructorFingerprint(transitionStateField: Fiel
     )
 )
 
+internal object MainActivityOnStartFingerprint : Fingerprint(
+    definingClass = YOUTUBE_MAIN_ACTIVITY_CLASS_TYPE,
+    name = "onStart",
+    returnType = "V",
+    parameters = listOf()
+)
+
 internal object MainActivityOnResumeFingerprint : Fingerprint(
     definingClass = YOUTUBE_MAIN_ACTIVITY_CLASS_TYPE,
     name = "onResume",
