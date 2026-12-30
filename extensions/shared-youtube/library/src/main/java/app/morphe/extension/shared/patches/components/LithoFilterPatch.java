@@ -457,6 +457,7 @@ public final class LithoFilterPatch {
     public static void removeHiddenElementListItem(Object item, @Nullable byte[] element) {
         try {
             if (element != null && element.length == 0) {
+                Logger.printDebug(() -> "List item removed, as an element hook hid its element: " + item);
                 setListItemFiltered(item);
                 removeListItem(item);
             } else if (element != null) {

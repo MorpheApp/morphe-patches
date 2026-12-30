@@ -1503,7 +1503,15 @@ public final class LayoutComponentsFilter extends Filter {
         }
 
         if (matchedGroup == communityPosts) {
-            if (isCommunityPostHidden(contextInterface)) {
+            final boolean hidden = isCommunityPostHidden(contextInterface);
+            if (RenderNextElementsPatch.isRenderNextContext(contextInterface)
+                    || HorizontalShelvesFilter.isShelfRoot(path)) {
+                Logger.printDebug(() -> "Community post: " + identifier + " hidden: " + hidden
+                        + " screen: " + WatchedVideoFilter.getCurrentPage(contextInterface)
+                        + " page: " + browseId
+                        + " home context: " + contextInterface.isHomeFeedOrRelatedVideo());
+            }
+            if (hidden) {
                 return true;
             }
             return RenderNextElementsPatch.isRenderNextContext(contextInterface)
@@ -1761,6 +1769,7 @@ public final class LayoutComponentsFilter extends Filter {
      * The search feed is not a browse page.
      */
     public static void clearBrowseId() {
+        Logger.printDebug(() -> "Page shown: search results");
         browseId = "";
         UnwatchedVideosButton.refresh();
     }
@@ -3514,6 +3523,8 @@ public final class LayoutComponentsFilter extends Filter {
      */
     public static void setBrowseId(@Nullable String id) {
         browseId = id == null ? "" : id;
+        // The elements logged after this are of this page.
+        Logger.printDebug(() -> "Page shown: " + browseId);
         UnwatchedVideosButton.refresh();
     }
 

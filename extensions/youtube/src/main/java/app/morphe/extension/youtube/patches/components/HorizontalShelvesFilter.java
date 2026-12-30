@@ -10,6 +10,7 @@ package app.morphe.extension.youtube.patches.components;
 import java.util.Collections;
 import java.util.Set;
 
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.patches.components.BufferAsciiStrings;
@@ -230,6 +231,14 @@ public final class HorizontalShelvesFilter extends Filter {
                 return true;
             }
         }
+        final boolean renderNext = RenderNextElementsPatch.isRenderNextContext(contextInterface);
+        if (renderNext || isShelfRoot(path)) {
+            // Tells if a shelf that is hidden or shown has posts, and the page it is found on.
+            Logger.printDebug(() -> "Horizontal shelf: " + identifier
+                    + " posts: " + postsBuffer.check(buffer).isFiltered()
+                    + " screen: " + WatchedVideoFilter.getCurrentPage(contextInterface)
+                    + " page: " + browseId);
+        }
         // The posts of the Subscriptions tab can be in a horizontal shelf, and have their own setting.
         // Only the root of the shelf holds the buffer of the whole shelf, so the parts below it can't
         // tell if the shelf has posts. A shelf without posts is still hidden by its root.
@@ -237,8 +246,7 @@ public final class HorizontalShelvesFilter extends Filter {
                 && !Settings.HIDE_COMMUNITY_POSTS_SUBSCRIPTIONS.get()
                 && WatchedVideoFilter.getCurrentPage(contextInterface) == WatchedVideoFilter.Screen.SUBSCRIPTIONS
                 && (postsBuffer.check(buffer).isFiltered()
-                || !(RenderNextElementsPatch.isRenderNextContext(contextInterface)
-                || isShelfRoot(path)))) {
+                || !(renderNext || isShelfRoot(path)))) {
             return false;
         }
         return hideShelves(contextInterface, identifier);
