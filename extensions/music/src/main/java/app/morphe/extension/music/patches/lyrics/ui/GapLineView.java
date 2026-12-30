@@ -127,6 +127,10 @@ final class GapLineView extends View {
     @Override
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
+        if (expandAnimator != null) {
+            // Fullscreen moves the lines to another parent. The next update shows the dots again.
+            isActive = false;
+        }
         destroy();
     }
 

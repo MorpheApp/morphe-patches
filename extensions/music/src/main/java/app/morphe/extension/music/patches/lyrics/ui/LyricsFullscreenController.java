@@ -288,14 +288,19 @@ final class LyricsFullscreenController {
 
     private void enter() {
         Activity activity = Utils.getActivity();
+        if (activity == null) return;
+        // Has no parent if the view was only created for fullscreen.
         ViewGroup parent = (ViewGroup) panel.getParent();
-        if (activity == null || parent == null) return;
         originalParent = parent;
-        originalIndex = parent.indexOfChild(panel);
         originalParams = panel.getLayoutParams();
         originalPanelBackground = panel.getBackground();
         entityPanelBackground = findEntityPanelBackground(parent);
-        parent.removeView(panel);
+        if (parent != null) {
+            originalIndex = parent.indexOfChild(panel);
+            parent.removeView(panel);
+        }
+        // Set before the panel is attached, because then it removes itself if another panel is open.
+        isFullscreen = true;
         ViewGroup content = activity.findViewById(android.R.id.content);
         content.addView(panel, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
@@ -304,7 +309,6 @@ final class LyricsFullscreenController {
         panel.requestFocus();
         // Removing the panel from its old parent clears its keep-screen-on flag.
         LyricsPanelInstaller.updateKeepScreenOnAfterReparent(panel);
-        isFullscreen = true;
         panel.updateBackCallback();
         applyTextColorOverride();
         panel.applyTextSize();
@@ -361,7 +365,7 @@ final class LyricsFullscreenController {
 
     /** Copies the entity-colored background of the app panel this view is installed into. */
     @Nullable
-    private static Drawable findEntityPanelBackground(View view) {
+    private static Drawable findEntityPanelBackground(@Nullable View view) {
         View current = view;
         while (current != null && current.getId() != android.R.id.content) {
             Drawable background = current.getBackground();

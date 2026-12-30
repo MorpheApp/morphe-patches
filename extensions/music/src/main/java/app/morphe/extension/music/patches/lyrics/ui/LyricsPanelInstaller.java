@@ -1131,15 +1131,22 @@ public final class LyricsPanelInstaller {
         return context.getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
     }
 
+    /**
+     * Opens the lyrics in fullscreen without opening the lyrics panel, so that closing them
+     * returns to what was on screen before.
+     */
     public static void openFullscreenLyrics() {
         try {
             LyricsPanelView panel = panelReference.get();
-            if (panel == null || panel.isFullscreen()) return;
-            if (panel.getParent() != null) {
-                panel.openFullscreen();
-            } else if (openLyricsTab()) {
-                panel.post(panel::openFullscreen);
+            // There is no view until the lyrics panel was opened once, and another panel that took
+            // the container over removes it.
+            if (panel == null || !panel.isAttachedToWindow()) {
+                Activity activity = Utils.getActivity();
+                if (activity == null) return;
+                panel = new LyricsPanelView(activity);
+                panelReference = new WeakReference<>(panel);
             }
+            panel.openFullscreen();
         } catch (Exception ex) {
             Logger.printException(() -> "openFullscreenLyrics failure", ex);
         }
