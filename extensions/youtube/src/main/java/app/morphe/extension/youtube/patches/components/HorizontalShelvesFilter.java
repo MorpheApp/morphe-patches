@@ -11,6 +11,7 @@ import java.util.Collections;
 import java.util.Set;
 
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.patches.components.BufferAsciiStrings;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroup;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroupList;
@@ -77,6 +78,7 @@ public final class HorizontalShelvesFilter extends Filter {
     private final ByteArrayFilterGroupList descriptionBuffers = new ByteArrayFilterGroupList();
     private final ByteArrayFilterGroupList generalBuffers = new ByteArrayFilterGroupList();
     private final ByteArrayFilterGroup moviesSection;
+    private final ByteArrayFilterGroup postsBuffer;
     private final ByteArrayFilterGroup yourVideosShelf;
 
     public HorizontalShelvesFilter() {
@@ -136,6 +138,11 @@ public final class HorizontalShelvesFilter extends Filter {
                 // which open the Movies page with the header and the 'Explore more movies' button.
                 MOVIES_PAGE_BROWSE_ID,
                 MOVIES_PAGE_URL
+        );
+
+        postsBuffer = new ByteArrayFilterGroup(
+                null,
+                "post_base_wrapper_slim.e"
         );
 
         yourVideosShelf = new ByteArrayFilterGroup(
@@ -211,6 +218,17 @@ public final class HorizontalShelvesFilter extends Filter {
             if (isPlayerOrDescription()) {
                 return true;
             }
+        }
+        // The posts of the Subscriptions tab can be in a horizontal shelf, and have their own setting.
+        // Only the root of the shelf holds the buffer of the whole shelf, so the parts below it can't
+        // tell if the shelf has posts. A shelf without posts is still hidden by its root.
+        if (Settings.HIDE_HORIZONTAL_SHELVES.get()
+                && !Settings.HIDE_COMMUNITY_POSTS_SUBSCRIPTIONS.get()
+                && WatchedVideoFilter.getCurrentPage(contextInterface) == WatchedVideoFilter.Screen.SUBSCRIPTIONS
+                && (postsBuffer.check(buffer).isFiltered()
+                || !(RenderNextElementsPatch.isRenderNextContext(contextInterface)
+                || LayoutComponentsFilter.isLockupRoot(path)))) {
+            return false;
         }
         return hideShelves(contextInterface, identifier);
     }

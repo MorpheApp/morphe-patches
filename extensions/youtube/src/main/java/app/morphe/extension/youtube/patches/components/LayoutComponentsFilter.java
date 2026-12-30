@@ -914,7 +914,8 @@ public final class LayoutComponentsFilter extends Filter {
                 "post_poll_attachment"
         );
 
-        // Shelf of the latest posts of a channel in the search results, such as "Latest posts from ...".
+        // Shelf of the latest posts of a channel in the search results, such as "Latest posts from ...",
+        // and shelf of posts in the Subscriptions tab.
         communityPostsShelf = new StringFilterGroup(
                 null,
                 "horizontal_shelf.e"
@@ -1332,7 +1333,7 @@ public final class LayoutComponentsFilter extends Filter {
      *
      * @return If the path is the root of a feed item: {@code identifier|hash|CellType|}.
      */
-    private static boolean isLockupRoot(CharSequence path) {
+    static boolean isLockupRoot(CharSequence path) {
         return Utils.endsWith(path, "|CellType|");
     }
 
@@ -1520,20 +1521,23 @@ public final class LayoutComponentsFilter extends Filter {
         }
 
         if (matchedGroup == communityPostsShelf) {
+            // Search results are a vertical list like the Home feed, so the shelf follows the same setting as their single posts.
+            // The player is checked for the Subscriptions tab, as the quizzes of the video description are also a shelf of posts.
+            final boolean hideShelf = NavigationBar.isSearchBarActive()
+                    ? Settings.HIDE_COMMUNITY_POSTS_HOME.get()
+                    : Settings.HIDE_COMMUNITY_POSTS_SUBSCRIPTIONS.get()
+                            && WatchedVideoFilter.getCurrentScreen(contextInterface) == WatchedVideoFilter.Screen.SUBSCRIPTIONS;
             if (RenderNextElementsPatch.isRenderNextContext(contextInterface)) {
                 // RenderNext only has the root, whose buffer is the whole shelf. The element is then
                 // drawn with Litho, and hidden there.
-                return Settings.HIDE_COMMUNITY_POSTS_HOME.get()
-                        && NavigationBar.isSearchBarActive()
+                return hideShelf
                         && communityPostsShelfBuffer.check(buffer).isFiltered();
             }
-            // Search results are a vertical list like the Home feed, so the shelf follows the same setting as their single posts.
             // The posts of the shelf are in a horizontal list, which is not a context where posts
             // are hidden, and hiding them would leave the header of the shelf.
             // Only the root of the shelf holds the buffer of the whole shelf.
-            return Settings.HIDE_COMMUNITY_POSTS_HOME.get()
+            return hideShelf
                     && isLockupRoot(path)
-                    && NavigationBar.isSearchBarActive()
                     && communityPostsShelfBuffer.check(buffer).isFiltered();
         }
 
@@ -1648,10 +1652,11 @@ public final class LayoutComponentsFilter extends Filter {
         if (matchedGroup == postsShelf) {
             // The setting is of the channel page and is on by default, while the posts of the home feed
             // and of the Subscriptions tab, which can also be in a shelf, have their own settings.
+            // The posts of the search results follow the setting of the home feed.
             // RenderNext only has the root. The element is then drawn with Litho, and hidden there.
             final WatchedVideoFilter.Screen page = WatchedVideoFilter.getCurrentPage(contextInterface);
             return RenderNextElementsPatch.isRenderNextContext(contextInterface)
-                    || (page == WatchedVideoFilter.Screen.HOME
+                    || (page == WatchedVideoFilter.Screen.HOME || page == WatchedVideoFilter.Screen.SEARCH
                             ? Settings.HIDE_COMMUNITY_POSTS_HOME.get()
                             : page != WatchedVideoFilter.Screen.SUBSCRIPTIONS
                                     || Settings.HIDE_COMMUNITY_POSTS_SUBSCRIPTIONS.get());
