@@ -22,5 +22,5 @@ val ignoreAudioFocusPatch = ignoreAudioFocusPatch(
 
         compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
     },
-    preferenceScreen = PreferenceScreen.VIDEO_AUDIO
+    preferenceScreen = PreferenceScreen.AUDIO
 )
