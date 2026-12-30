@@ -41,6 +41,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.function.BooleanSupplier;
+import java.util.regex.Pattern;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
@@ -165,6 +166,14 @@ public final class ShortsActionButtonsPatch {
      * Fewer action buttons, such as when the others are hidden, are only found in the footer.
      */
     private static final int MIN_ACTION_BUTTONS = 3;
+
+    /**
+     * Resource names of the icons with a shadow in the image, such as yt_delhi_heart_outline_shadow50_40dp.
+     * The image has room for the shadow around the 24dp icon, so it is 40dp large.
+     */
+    private static final Pattern SHADOW_ICON_NAME = Pattern.compile(".+_shadow\\d+_40dp");
+    private static final float SHADOW_ICON_MARGIN_FRACTION = (40 - 24) / 2f / 40;
+
     /** How far the centers of the icons of the action buttons can be apart, as their positions are rounded. */
     private static final int MAX_ICON_COLUMN_OFFSET = dp(1);
     /** Element key of the RenderNext view that draws the icon of an action button that can be animated (like). */
@@ -454,6 +463,14 @@ public final class ShortsActionButtonsPatch {
         RectF bounds = new RectF(RenderNextElementsPatch.getBounds(view, unit));
         if (isAnimation) {
             setAnimatedIconBounds(bounds);
+        } else {
+            for (String name : RenderNextElementsPatch.getImageResourceNames(unit)) {
+                if (SHADOW_ICON_NAME.matcher(name).matches()) {
+                    bounds.inset(bounds.width() * SHADOW_ICON_MARGIN_FRACTION,
+                            bounds.height() * SHADOW_ICON_MARGIN_FRACTION);
+                    break;
+                }
+            }
         }
         return bounds.isEmpty() ? null : bounds;
     }
