@@ -1674,4 +1674,16 @@
         <item>EXPAND</item>
         <item>FULL</item>
     </string-array>
+
+    <!-- layout.player.chapters.moveChapterTitlePatch -->
+    <string-array name="morphe_chapter_title_landscape_position_entries">
+        <item>@string/morphe_chapter_title_landscape_position_portrait_only</item>
+        <item>@string/morphe_chapter_title_landscape_position_above_time</item>
+        <item>@string/morphe_chapter_title_landscape_position_beside_actions</item>
+    </string-array>
+    <string-array name="morphe_chapter_title_landscape_position_entry_values" translatable="false">
+        <item>PORTRAIT_ONLY</item>
+        <item>ABOVE_TIME</item>
+        <item>BESIDE_ACTIONS</item>
+    </string-array>
 </resources>
