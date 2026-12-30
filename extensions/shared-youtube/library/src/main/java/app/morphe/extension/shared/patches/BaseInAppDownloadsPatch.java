@@ -747,6 +747,9 @@ public class BaseInAppDownloadsPatch {
             OfflinePlayerResponse.Builder builder = OfflinePlayerResponse.parseFrom(streams.streamingData()).toBuilder();
             builder.setStreamingData(savableStreamingData(builder.getStreamingData()))
                     .setOfflineState(playableOfflineState(original.getOfflineState().getToken()));
+            if (original.hasPlaybackTracking()) {
+                builder.setPlaybackTracking(original.getPlaybackTracking());
+            }
 
             // The video details of other clients lack the music video type, and YouTube Music
             // then shows a black player background instead of the colors of the album artwork.
@@ -1166,3 +1169,4 @@ public class BaseInAppDownloadsPatch {
         return captions.toBuilder().setPlayerCaptionsTracklistRenderer(tracklist).build();
     }
 }
+

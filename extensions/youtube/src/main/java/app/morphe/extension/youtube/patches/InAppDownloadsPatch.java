@@ -21,12 +21,10 @@ import com.google.protobuf.MessageLite;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
-import java.util.Collections;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
@@ -49,6 +47,7 @@ import app.morphe.extension.shared.innertube.Offline.OfflinePlaylistEndpoint;
 import app.morphe.extension.shared.innertube.Offline.OfflineabilityRenderer;
 import app.morphe.extension.shared.innertube.Offline.PlaylistDownloadButtonViewModel;
 import app.morphe.extension.shared.innertube.Offline.PlaylistDownloadStatusEntityId;
+import app.morphe.extension.shared.innertube.utils.AuthUtils;
 import app.morphe.extension.shared.patches.BaseInAppDownloadsPatch;
 import app.morphe.extension.shared.patches.DownloadMode;
 import app.morphe.extension.shared.settings.Setting;
@@ -61,6 +60,7 @@ import app.morphe.extension.youtube.patches.utils.ProtoNode;
 import app.morphe.extension.youtube.patches.utils.requests.MarkWatchedRequest;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PlayerType;
+import app.morphe.extension.youtube.shared.VideoState;
 
 @SuppressWarnings("unused")
 public final class InAppDownloadsPatch extends BaseInAppDownloadsPatch {
@@ -290,46 +290,66 @@ public final class InAppDownloadsPatch extends BaseInAppDownloadsPatch {
         }
     }
 
-    /**
-     * Videos marked as watched by this app process. A transfer is started again when a download
-     * resumes or is retried, which would otherwise add the video to the watch history again.
-     */
-    private static final Set<String> markedWatchedVideoIds = Collections.synchronizedSet(new HashSet<>());
+    private static final OfflineWatchHistoryTracker watchHistoryTracker =
+            new OfflineWatchHistoryTracker(MarkWatchedRequest::markOfflinePlaybackWatched, AuthUtils::getAccountEpoch);
+
+    private static final AtomicBoolean watchHistoryObserversRegistered = new AtomicBoolean();
+
+    private static void ensureWatchHistoryObserversRegistered() {
+        if (!watchHistoryObserversRegistered.compareAndSet(false, true)) {
+            return;
+        }
+        VideoState.getOnChange().addObserver(state -> {
+            if (state == VideoState.PAUSED) {
+                watchHistoryTracker.onPaused();
+            } else if (state == VideoState.ENDED) {
+                watchHistoryTracker.onEnded();
+            }
+        });
+        PlayerType.getOnChange().addObserver(playerType -> {
+            if (playerType.isNoneOrHidden()) {
+                watchHistoryTracker.onPlayerClosedOrVideoChanged();
+            }
+        });
+        VideoInformation.onVideoIdChange.addObserver(watchHistoryTracker::onVideoIdChanged);
+    }
 
     /**
      * Injection point.
      * <p>
-     * Called when a transfer of an in-app download starts, with the audio stream it saves.
-     * With 'Mark downloads as watched' the video is added to the watch history, as with the
-     * external downloader. The video of the open player is not marked, the app adds it itself.
+     * Called from the video time hook (~once per second) to track the exact watch position of
+     * videos played from Downloads ({@code PPSV}) in in-app download mode and report it to
+     * YouTube watch history on pause, end, close, video switch, or periodic checkpoints.
      */
-    public static void markDownloadWatched(@Nullable FormatStreamInterface audioStream) {
+    public static void onPlaybackTime(long videoTimeMs) {
         try {
-            if (audioStream == null || !isInAppDownloadMode() || !Settings.EXTERNAL_DOWNLOADER_MARK_WATCHED.get()) {
+            if (!isInAppDownloadMode()) {
+                watchHistoryTracker.onPlayerClosedOrVideoChanged();
                 return;
             }
-            String videoId = audioStream.patch_getVideoId();
-            if (videoId == null || videoId.isEmpty()
-                    || (!PlayerType.getCurrent().isNoneOrHidden() && videoId.equals(VideoInformation.getVideoId()))
-                    || !markedWatchedVideoIds.add(videoId)) {
-                return;
-            }
-            Logger.printDebug(() -> "Marking in-app download as watched: " + videoId);
-            MarkWatchedRequest.markWatched(videoId);
+            ensureWatchHistoryObserversRegistered();
+            watchHistoryTracker.onPlaybackTime(
+                    true,
+                    VideoInformation.getVideoId(),
+                    VideoInformation.getPlaylistId(),
+                    videoTimeMs,
+                    VideoInformation.getVideoLength()
+            );
         } catch (Exception ex) {
-            Logger.printException(() -> "markDownloadWatched failure", ex);
+            Logger.printException(() -> "onPlaybackTime failure", ex);
         }
     }
 
     /**
-     * 'Mark downloads as watched' applies to in-app downloads and to the external downloader.
+     * 'Mark downloads as watched' applies only to the external downloader; in-app downloads
+     * report their exact watch position when actually played.
      */
     public static final class MarkDownloadsWatchedAvailability implements Setting.Availability {
         private final ExternalDownloaderAvailability externalDownloader = new ExternalDownloaderAvailability();
 
         @Override
         public boolean isAvailable() {
-            return isInAppDownloadMode() || externalDownloader.isAvailable();
+            return externalDownloader.isAvailable();
         }
 
         @Override
@@ -774,3 +794,5 @@ public final class InAppDownloadsPatch extends BaseInAppDownloadsPatch {
         return null; // Modified during patching.
     }
 }
+
+

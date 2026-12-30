@@ -71,9 +71,22 @@ public final class MarkWatchedRequest {
      *                       or not at all if no account is signed in.
      */
     public static void markWatched(String videoId, long positionMillis, @Nullable Consumer<Boolean> onResult) {
+        markWatched(videoId, positionMillis, onResult, false);
+    }
+
+    /** Reports offline playback and always completes the callback, including when signed out. */
+    public static void markOfflinePlaybackWatched(String videoId, long positionMillis, Consumer<Boolean> onResult) {
+        markWatched(videoId, positionMillis, Objects.requireNonNull(onResult), true);
+    }
+
+    private static void markWatched(String videoId, long positionMillis,
+                                    @Nullable Consumer<Boolean> onResult, boolean notifySignedOut) {
         Objects.requireNonNull(videoId);
         if (AuthUtils.isNotLoggedIn()) {
             Logger.printDebug(() -> "Not logged in, not marking as watched: " + videoId);
+            if (notifySignedOut && onResult != null) {
+                Utils.runOnMainThread(() -> onResult.accept(false));
+            }
             return;
         }
         // The headers of the account that is signed in now, not when the request runs.
@@ -225,3 +238,5 @@ public final class MarkWatchedRequest {
         return cpn.toString();
     }
 }
+
+
