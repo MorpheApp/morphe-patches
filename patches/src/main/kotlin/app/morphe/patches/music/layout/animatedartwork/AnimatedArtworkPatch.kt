@@ -71,6 +71,7 @@ val animatedArtworkPatch = patch(
                         summaryKey = null,
                         selectable = true
                     ),
+                    SwitchPreference("morphe_music_artwork_background_hide_bottom_gradient", summary = true),
                     SwitchPreference("morphe_music_sharp_album_art_corners", summary = true),
                     PreferenceCategory(
                         key = "morphe_music_animated_artwork_sources_category",

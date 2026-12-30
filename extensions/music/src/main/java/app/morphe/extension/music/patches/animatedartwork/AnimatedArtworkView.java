@@ -61,6 +61,8 @@ import app.morphe.extension.music.shared.ParentClipping;
 import app.morphe.extension.music.shared.PlayerPage;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.ResourceType;
+import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.theme.ThemeFilterPatch;
@@ -84,6 +86,12 @@ final class AnimatedArtworkView extends TextureView
      * Brightness of the default fade, as the average brightness of the video it leaves.
      */
     private static final int FADE_DEFAULT_BRIGHTNESS = 65;
+
+    /**
+     * Fades the lower part of the player page into the background color.
+     */
+    private static final int BOTTOM_GRADIENT_ID =
+            ResourceUtils.getIdentifier(ResourceType.ID, "player_page_scrim_bottom");
 
     private static final int IMAGE_ALPHA_TRANSPARENT = 0;
     private static final int IMAGE_ALPHA_OPAQUE = 255;
@@ -170,6 +178,9 @@ final class AnimatedArtworkView extends TextureView
     private ViewGroup playerPage;
     @Nullable
     private View miniplayer;
+    @Nullable
+    private View bottomGradient;
+    private boolean bottomGradientHidden;
 
     // Full-screen player only.
     /**
@@ -378,6 +389,7 @@ final class AnimatedArtworkView extends TextureView
         if (playerBackground) {
             setParentClipping(true);
             setThumbnailImageAlpha(IMAGE_ALPHA_OPAQUE);
+            setBottomGradientHidden(false);
         }
         releasePlayer();
     }
@@ -485,6 +497,7 @@ final class AnimatedArtworkView extends TextureView
                 setParentClipping(!shown);
                 // Keep the player artwork until the first frame, then show only the video.
                 setThumbnailImageAlpha(shown && rendering ? IMAGE_ALPHA_TRANSPARENT : IMAGE_ALPHA_OPAQUE);
+                setBottomGradientHidden(shown && rendering && Settings.ARTWORK_BACKGROUND_HIDE_BOTTOM_GRADIENT.get());
                 if (shown && rendering) {
                     // The double tap to seek overlay dims the video where the artwork was.
                     ArtworkOverlayCleaner.clearViewsAbove(this, thumbnail, playerPage);
@@ -525,9 +538,11 @@ final class AnimatedArtworkView extends TextureView
             playerPage = PlayerPage.find(this);
             if (playerPage == null) {
                 miniplayer = null;
+                bottomGradient = null;
                 return false;
             }
             miniplayer = PlayerPage.findMiniplayer(playerPage);
+            bottomGradient = playerPage.findViewById(BOTTOM_GRADIENT_ID);
         }
 
         ViewGroup page = playerPage;
@@ -879,6 +894,19 @@ final class AnimatedArtworkView extends TextureView
         if (thumbnail.getImageAlpha() != alpha) {
             thumbnail.setImageAlpha(alpha);
         }
+    }
+
+    /**
+     * The app changes the transparency of the view while the player moves, so only its drawable is hidden.
+     */
+    private void setBottomGradientHidden(boolean hidden) {
+        if (!hidden && !bottomGradientHidden) return;
+        bottomGradientHidden = hidden;
+
+        Drawable gradient = bottomGradient == null ? null : bottomGradient.getBackground();
+        if (gradient == null) return;
+        final int alpha = hidden ? IMAGE_ALPHA_TRANSPARENT : IMAGE_ALPHA_OPAQUE;
+        if (gradient.getAlpha() != alpha) gradient.setAlpha(alpha);
     }
 
     private void reportPlaybackError() {
