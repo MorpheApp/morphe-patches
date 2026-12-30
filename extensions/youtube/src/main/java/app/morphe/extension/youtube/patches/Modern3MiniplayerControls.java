@@ -142,20 +142,28 @@ final class Modern3MiniplayerControls implements ViewTreeObserver.OnPreDrawListe
 
     /**
      * YouTube only gives the play button a background that is visible on the video,
-     * and can change it after the buttons are created.
+     * and can change it after the buttons are created. YouTube fades that background
+     * and not the button, so rewind and forward also follow its alpha.
      */
     private void copyPlayButtonBackground() {
         Drawable background = play.getBackground();
-        if (background == copiedBackground) {
+        if (background == null) {
             return;
         }
-        copiedBackground = background;
 
-        Drawable.ConstantState state = background == null ? null : background.getConstantState();
-        if (state != null) {
-            copyPlayButtonBackground(rewind, state);
-            copyPlayButtonBackground(forward, state);
+        if (background != copiedBackground) {
+            copiedBackground = background;
+
+            Drawable.ConstantState state = background.getConstantState();
+            if (state != null) {
+                copyPlayButtonBackground(rewind, state);
+                copyPlayButtonBackground(forward, state);
+            }
         }
+
+        final int alpha = background.getAlpha();
+        rewind.getBackground().setAlpha(alpha);
+        forward.getBackground().setAlpha(alpha);
     }
 
     private void copyPlayButtonBackground(View button, Drawable.ConstantState state) {
