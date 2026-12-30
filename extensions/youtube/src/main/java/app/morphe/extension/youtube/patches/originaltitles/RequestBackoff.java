@@ -60,11 +60,20 @@ final class RequestBackoff {
     }
 
     /**
+     * Same as {@link #isTemporaryError(int)}, for the player, watch page and search endpoints. They describe a video
+     * that is not available in a successful response, so they respond with forbidden only if the client is blocked.
+     * The other endpoints can still respond then, so {@link #onTemporaryError} does not pause the requests.
+     */
+    static boolean isTemporaryApiError(int responseCode) {
+        return responseCode == Requester.HTTP_STATUS_CODE_FORBIDDEN || isTemporaryError(responseCode);
+    }
+
+    /**
      * Pauses the requests, or for the time asked by the server if it's longer.
      * Errors of the requests sent before the pause do not make the pause longer.
      */
     static synchronized void onTemporaryError(HttpURLConnection connection, int responseCode) {
-        if (isPaused()) {
+        if (isPaused() || responseCode == Requester.HTTP_STATUS_CODE_FORBIDDEN) {
             return;
         }
         long retryAfter = 0;

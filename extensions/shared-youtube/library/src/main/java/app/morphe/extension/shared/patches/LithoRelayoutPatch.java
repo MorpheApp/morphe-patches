@@ -16,6 +16,7 @@ import android.view.Choreographer;
 import android.view.View;
 import android.view.ViewTreeObserver;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
@@ -304,14 +305,36 @@ public final class LithoRelayoutPatch {
 
     private static boolean pendingViewsFrameCallbackPosted;
 
+    /**
+     * Views with an outdated text that were not attached when they were laid out again, such as the views that
+     * a list keeps to show the same item again without binding it. Accessed only on the main thread.
+     */
+    private static final Set<View> detachedOutdatedViews = Collections.newSetFromMap(new WeakHashMap<>());
+
+    private static final View.OnAttachStateChangeListener detachedOutdatedViewListener
+            = new View.OnAttachStateChangeListener() {
+        @Override
+        public void onViewAttachedToWindow(@NonNull View view) {
+            // Listeners can be removed while they are called.
+            view.removeOnAttachStateChangeListener(this);
+            detachedOutdatedViews.remove(view);
+            scheduleRelayout();
+        }
+
+        @Override
+        public void onViewDetachedFromWindow(@NonNull View view) {
+        }
+    };
+
     private static final Choreographer.FrameCallback pendingViewsFrameCallback = frameTimeNanos -> {
         pendingViewsFrameCallbackPosted = false;
         processNextPendingView();
     };
 
     /**
-     * Called on the main thread when a Litho view is measured, such as when a list item is scrolled
-     * on screen, or null if none. Not called while the app is idle, so it does not keep the app busy.
+     * Called on the main thread when a Litho view is measured or a RenderNext text is drawn, such as when
+     * a list item is scrolled on screen, or null if none. Not called while the app is idle,
+     * so it does not keep the app busy.
      */
     @Nullable
     private static volatile Runnable lithoViewMeasuredListener;
@@ -420,6 +443,10 @@ public final class LithoRelayoutPatch {
                 observer.addOnScrollChangedListener(scrollListener);
             }
         }
+        notifyLithoViewMeasuredListener();
+    }
+
+    static void notifyLithoViewMeasuredListener() {
         Runnable listener = lithoViewMeasuredListener;
         if (listener != null) {
             listener.run();
@@ -427,7 +454,8 @@ public final class LithoRelayoutPatch {
     }
 
     /**
-     * Sets the listener called on the main thread when a Litho view is measured, or null to remove it.
+     * Sets the listener called on the main thread when a Litho view is measured or a RenderNext text is drawn,
+     * or null to remove it.
      * The listener must be fast, as Litho views are measured while scrolling.
      */
     public static void setLithoViewMeasuredListener(@Nullable Runnable listener) {
@@ -574,8 +602,13 @@ public final class LithoRelayoutPatch {
                 lithoView.patch_forceRemount();
                 remountedViews.add(view);
             }
-            // A recycled view that is no longer attached is laid out again when it's bound again.
-            if ((!remount || pendingRelayoutViews.remove(lithoView)) && view.isAttachedToWindow()) {
+            // A recycled view that is no longer attached is laid out again when it's bound or attached again.
+            final boolean relayout = !remount || pendingRelayoutViews.remove(lithoView);
+            if (relayout && !view.isAttachedToWindow()) {
+                if (detachedOutdatedViews.add(view)) {
+                    view.addOnAttachStateChangeListener(detachedOutdatedViewListener);
+                }
+            } else if (relayout) {
                 ComponentTreeInterface componentTree = lithoView.patch_getComponentTree();
                 if (remount) {
                     // The image requests of a view are created when it's laid out, such as with the

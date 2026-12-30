@@ -69,6 +69,12 @@ final class OriginalTitleRequest {
     private static final long DEARROW_FAILED_FETCH_RETRY_MILLISECONDS = 10_000;
 
     /**
+     * Maximum number of times a DeArrow title that failed to fetch is fetched again
+     * without waiting for the title to be loaded again, such as by scrolling.
+     */
+    private static final int MAX_DEARROW_RETRIES = 3;
+
+    /**
      * Maximum number of times an original title that failed to fetch because of network errors or temporary
      * errors of the server is fetched again while the title is shown as loading. After that, the translated
      * title is shown, so a failing network does not keep loading, and the title is fetched again less often.
@@ -167,6 +173,12 @@ final class OriginalTitleRequest {
     private static final Map<String, Integer> failedFetchCounts =
             Collections.synchronizedMap(Utils.createSizeRestrictedMap(1000));
 
+    /**
+     * Video id -> number of times the DeArrow title failed to fetch in a row.
+     */
+    private static final Map<String, Integer> deArrowFailedCounts =
+            Collections.synchronizedMap(Utils.createSizeRestrictedMap(1000));
+
     static CompletableFuture<Titles> fetch(String videoId) {
         synchronized (cache) {
             CompletableFuture<Titles> future = cache.get(videoId);
@@ -195,11 +207,11 @@ final class OriginalTitleRequest {
                             FeedVideoCardsPatch.addVideoText(videoId, titles.deArrowTitle());
                             // Not replaced if the titles were fetched again meanwhile.
                             cache.replace(videoId, fetchedFuture, CompletableFuture.completedFuture(titles));
+                            deArrowFailedCounts.remove(videoId);
+                            LithoRelayoutPatch.relayoutOutdatedTexts();
                         } catch (DeArrowBrandingRequest.DeArrowException ex) {
-                            // The DeArrow title is fetched again later,
-                            // and the titles fetched before are used meanwhile.
-                            retryTimes.put(videoId, System.currentTimeMillis() + DEARROW_FAILED_FETCH_RETRY_MILLISECONDS);
-                            NetworkReconnect.runWhenOnline(RestoreOriginalTitlesPatch.RETRY_FAILED_TITLES);
+                            // The titles fetched before are used meanwhile.
+                            deArrowTitleFailed(videoId);
                         }
                     });
                     return future;
@@ -208,18 +220,26 @@ final class OriginalTitleRequest {
                     String deArrowTitle = null;
                     String originalTitle = null;
                     boolean originalFetched = false;
+                    boolean deArrowFailed = false;
                     if (RestoreOriginalTitlesPatch.USE_DEARROW) {
+                        // Fetched at the same time if it's always needed, so the title is loading for less time.
+                        CompletableFuture<String> originalRequest = RestoreOriginalTitlesPatch.RESTORE_ORIGINAL
+                                && !DeArrowTitlesAvailability.usingDeArrowTitlesEverywhere()
+                                ? CompletableFuture.supplyAsync(() -> fetchOriginalTitle(videoId), Utils::runOnBackgroundThread)
+                                : null;
+                        DeArrowTitle deArrow = null;
                         try {
-                            DeArrowTitle deArrow = DeArrowBrandingRequest.fetchTitle(videoId);
-                            if (deArrow.needsOriginalTitle()) {
-                                originalTitle = fetchOriginalTitle(videoId);
-                                originalFetched = true;
-                            }
-                            deArrowTitle = deArrow.titleFor(videoId, originalTitle);
+                            deArrow = DeArrowBrandingRequest.fetchTitle(videoId);
+                            deArrowFailedCounts.remove(videoId);
                         } catch (DeArrowBrandingRequest.DeArrowException ex) {
-                            // The DeArrow title is fetched again later, and the original title is used meanwhile.
-                            retryTimes.put(videoId, System.currentTimeMillis() + DEARROW_FAILED_FETCH_RETRY_MILLISECONDS);
-                            NetworkReconnect.runWhenOnline(RestoreOriginalTitlesPatch.RETRY_FAILED_TITLES);
+                            deArrowFailed = true;
+                        }
+                        if (originalRequest != null || (deArrow != null && deArrow.needsOriginalTitle())) {
+                            originalTitle = originalRequest != null ? originalRequest.join() : fetchOriginalTitle(videoId);
+                            originalFetched = true;
+                        }
+                        if (deArrow != null) {
+                            deArrowTitle = deArrow.titleFor(videoId, originalTitle);
                         }
                     }
                     // The original title is not needed if the DeArrow title is used for all navigations.
@@ -227,6 +247,10 @@ final class OriginalTitleRequest {
                             && (deArrowTitle == null || !DeArrowTitlesAvailability.usingDeArrowTitlesEverywhere());
                     if (fetchOriginal && !originalFetched) {
                         originalTitle = fetchOriginalTitle(videoId);
+                    }
+                    // Both titles are fetched again if the original title also failed, after its own retry time.
+                    if (deArrowFailed && !failedFetchCounts.containsKey(videoId)) {
+                        deArrowTitleFailed(videoId);
                     }
                     if (!RestoreOriginalTitlesPatch.USE_DEARROW) {
                         // So it's known if the DeArrow icon is shown for the thumbnail when the title is shown.
@@ -256,6 +280,7 @@ final class OriginalTitleRequest {
             cache.remove(videoId);
             retryTimes.remove(videoId);
             failedFetchCounts.remove(videoId);
+            deArrowFailedCounts.remove(videoId);
             return fetch(videoId);
         }
     }
@@ -350,6 +375,24 @@ final class OriginalTitleRequest {
     }
 
     /**
+     * @return If the last request of the DeArrow title failed, so the original title is shown until it's fetched again.
+     */
+    static boolean isDeArrowFailed(String videoId) {
+        return deArrowFailedCounts.containsKey(videoId);
+    }
+
+    /**
+     * The DeArrow title is fetched again after the retry time, and the other title is used meanwhile.
+     */
+    private static void deArrowTitleFailed(String videoId) {
+        retryTimes.put(videoId, System.currentTimeMillis() + DEARROW_FAILED_FETCH_RETRY_MILLISECONDS);
+        NetworkReconnect.runWhenOnline(RestoreOriginalTitlesPatch.RETRY_FAILED_TITLES);
+        if (deArrowFailedCounts.merge(videoId, 1, Integer::sum) <= MAX_DEARROW_RETRIES) {
+            Utils.runOnMainThreadDelayed(() -> fetch(videoId), DEARROW_FAILED_FETCH_RETRY_MILLISECONDS);
+        }
+    }
+
+    /**
      * Makes the titles that failed to fetch fetchable again now, such as when the device is online again.
      */
     static void retryFailedTitlesNow() {
@@ -402,6 +445,7 @@ final class OriginalTitleRequest {
                 JSONObject json = Requester.parseJSONObject(connection);
                 String title = json.optString("title");
                 if (title.isEmpty()) {
+                    failedFetchCounts.remove(videoId);
                     return null;
                 }
                 return originalTitleFetched(videoId, title, json.optString("author_name"));
@@ -411,7 +455,7 @@ final class OriginalTitleRequest {
             // oEmbed does not return the title of some videos,
             // such as the videos whose embedding is disabled by the uploader (code 401).
             String title = fetchPlayerTitle(videoId);
-            if (title == null && retryRemainingMilliseconds(videoId) == 0) {
+            if (title == null) {
                 if (RequestBackoff.isTemporaryError(responseCode)) {
                     // The player endpoint can return no title while the server limits the requests.
                     RequestBackoff.onTemporaryError(connection, responseCode);
@@ -428,6 +472,8 @@ final class OriginalTitleRequest {
             originalTitleFailed(videoId);
         } catch (Exception ex) {
             Logger.printException(() -> "fetchOriginalTitle failure", ex);
+            // Not fetched again.
+            failedFetchCounts.remove(videoId);
         }
         return null;
     }
@@ -435,12 +481,14 @@ final class OriginalTitleRequest {
     /**
      * Fetches the original title from the player endpoint without an account,
      * which returns the title as set by the uploader, and not the translated title.
+     *
+     * @return The title, or null if the video has no available title.
+     * @throws IOException If the title can be fetched again later, as the server limits the requests or is unavailable.
      */
     @Nullable
     private static String fetchPlayerTitle(String videoId) throws IOException, JSONException {
         if (RequestBackoff.isPaused()) {
-            originalTitleFailed(videoId);
-            return null;
+            throw new IOException("Title requests are paused");
         }
         byte[] requestBody = ChannelIdRoutes.createBody(videoId);
         HttpURLConnection connection = ChannelIdRoutes.getConnection(ChannelIdRoutes.GET_TITLE);
@@ -448,11 +496,9 @@ final class OriginalTitleRequest {
 
         final int responseCode = connection.getResponseCode();
         if (responseCode != Requester.HTTP_STATUS_CODE_SUCCESS) {
-            if (RequestBackoff.isTemporaryError(responseCode)) {
-                // Fetched again later, as the server limits the requests or is unavailable.
+            if (RequestBackoff.isTemporaryApiError(responseCode)) {
                 RequestBackoff.onTemporaryError(connection, responseCode);
-                originalTitleFailed(videoId);
-                return null;
+                throw new IOException("Player title response code: " + responseCode);
             }
             Logger.printDebug(() -> "Player title request failed for: " + videoId + " code: " + responseCode);
             return null;

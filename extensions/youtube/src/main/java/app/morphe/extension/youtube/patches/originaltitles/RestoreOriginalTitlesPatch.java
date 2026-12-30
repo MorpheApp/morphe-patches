@@ -15,6 +15,7 @@ import android.media.MediaMetadata;
 import android.media.session.MediaSession;
 import android.net.Uri;
 import android.os.Build;
+import android.os.SystemClock;
 import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.Spanned;
@@ -54,6 +55,7 @@ import java.util.concurrent.CompletionException;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
+import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -234,14 +236,52 @@ public final class RestoreOriginalTitlesPatch {
     private static final StringRef LOADING_TITLE = StringRef.sfc("morphe_restore_original_titles_loading");
 
     /**
-     * Marks the Litho loading texts with the video id of the title that is loading.
-     * The loading texts are laid out again when the title is fetched.
+     * Longest time the title of a video is shown as loading, such as with a slow or failing network.
+     * After that, the title of the app is shown until the title is fetched.
      */
-    private record LoadingTitleSpan(String videoId) implements LithoRelayoutPatch.RelayoutSpan {
+    private static final long MAX_LOADING_MILLISECONDS = 10_000;
+
+    /**
+     * Video id -> time when its title was first shown as loading. Removed when the title is shown.
+     */
+    private static final Map<String, Long> loadingStartTimes =
+            Collections.synchronizedMap(Utils.createSizeRestrictedMap(1000));
+
+    /**
+     * Marks the Litho loading texts with the video id of the title that is loading.
+     * The loading texts are laid out again when the title is fetched, or shown as loading for too long.
+     *
+     * @param loading If the loading text is shown, and not the title of the app.
+     */
+    private record LoadingTitleSpan(String videoId, boolean loading) implements LithoRelayoutPatch.RelayoutSpan {
         @Override
         public boolean isOutdated() {
-            return !OriginalTitleRequest.isPending(videoId);
+            return !OriginalTitleRequest.isPending(videoId) || (loading && isLoadingExpired(videoId));
         }
+    }
+
+    /**
+     * Marks the original titles shown because the DeArrow title failed to fetch.
+     * The texts are laid out again when the DeArrow title is fetched.
+     */
+    private record MissingDeArrowTitleSpan(String videoId) implements LithoRelayoutPatch.RelayoutSpan {
+        @Override
+        public boolean isOutdated() {
+            OriginalTitleRequest.Titles titles = OriginalTitleRequest.getIfFetched(videoId);
+            return titles != null && titles.deArrowTitle() != null
+                    && DeArrowPatch.useDeArrowTitlesForCurrentNavigation();
+        }
+    }
+
+    /**
+     * Span of a text that can be the title of a video and is not yet verified.
+     */
+    private interface UnverifiedTitleSpan extends LithoRelayoutPatch.RelayoutSpan {
+        /**
+         * @return The video of the text, or null if not known.
+         */
+        @Nullable
+        String videoId();
     }
 
     /**
@@ -259,12 +299,15 @@ public final class RestoreOriginalTitlesPatch {
     /**
      * Marks the Litho texts that can be the title of a video that is not yet verified,
      * such as the loading text of the text found as the title by the layout of the element.
-     * The texts are laid out again when the title is verified, whether the text is the title or not.
+     * The texts are laid out again when the title is verified, whether the text is the title or not,
+     * or when the title is shown as loading for too long.
+     *
+     * @param loading If the loading text is shown, and not the title of the app.
      */
-    private record PendingTitleSpan(String videoId) implements LithoRelayoutPatch.RelayoutSpan {
+    private record PendingTitleSpan(String videoId, boolean loading) implements UnverifiedTitleSpan {
         @Override
         public boolean isOutdated() {
-            return verifiedTitles(videoId) != null;
+            return verifiedTitles(videoId) != null || (loading && isLoadingExpired(videoId));
         }
     }
 
@@ -274,11 +317,19 @@ public final class RestoreOriginalTitlesPatch {
      * the title is verified or the titles are no longer fetched again.
      * The texts are laid out again when the titles are fetched again, when they are no longer fetched again,
      * and when the text is verified meanwhile, such as by another element of the video.
+     *
+     * @param loading If the loading text is shown, and not the title of the app.
      */
-    private record RetryTitleSpan(CandidateRetry retry) implements LithoRelayoutPatch.RelayoutSpan {
+    private record RetryTitleSpan(CandidateRetry retry, boolean loading) implements UnverifiedTitleSpan {
+        @Override
+        public String videoId() {
+            return retry.videoId;
+        }
+
         @Override
         public boolean isOutdated() {
-            return retry.started || retry.done.isDone() || retry.isVerified();
+            return retry.started || retry.done.isDone() || retry.isVerified()
+                    || (loading && isLoadingExpired(retry.videoId));
         }
     }
 
@@ -293,7 +344,13 @@ public final class RestoreOriginalTitlesPatch {
      * @param loading   If the title is loading, so the card is sized for the loading text.
      */
     private record RenderNextTextSpan(LithoRelayoutPatch.RelayoutSpan span, @Nullable String component,
-                                      CharSequence text, boolean loading) implements LithoRelayoutPatch.RelayoutSpan {
+                                      CharSequence text, boolean loading) implements UnverifiedTitleSpan {
+        @Nullable
+        @Override
+        public String videoId() {
+            return span instanceof UnverifiedTitleSpan titleSpan ? titleSpan.videoId() : null;
+        }
+
         @Override
         public boolean isOutdated() {
             return span.isOutdated();
@@ -697,6 +754,12 @@ public final class RestoreOriginalTitlesPatch {
     private static boolean hiddenRetriesLifecycleCallbacksRegistered;
 
     /**
+     * View or media session -> sets its title again, if the title failed to fetch or is loading.
+     * Only the last one is kept, such as if the app sets the same title again.
+     */
+    private static final Map<Object, Runnable> titleRetries = Collections.synchronizedMap(new WeakHashMap<>());
+
+    /**
      * Fetches again at once the titles that failed to fetch while the device was offline,
      * instead of after the retry time, and lays out again their loading texts. Runs on the main thread.
      */
@@ -707,6 +770,14 @@ public final class RestoreOriginalTitlesPatch {
             retry.retryTime = Math.min(retry.retryTime, now);
         }
         checkPendingRetries();
+        List<Runnable> retries;
+        synchronized (titleRetries) {
+            retries = new ArrayList<>(titleRetries.values());
+            titleRetries.clear();
+        }
+        for (Runnable retry : retries) {
+            retry.run();
+        }
         LithoRelayoutPatch.relayoutOutdatedTexts();
     };
 
@@ -1028,6 +1099,64 @@ public final class RestoreOriginalTitlesPatch {
     }
 
     /**
+     * Starts the loading time of the title if it was not shown as loading before.
+     *
+     * @return Time the title of the video can still be shown as loading, or 0 if it's shown as loading for too long.
+     */
+    private static long loadingRemainingMilliseconds(String videoId) {
+        final long now = SystemClock.elapsedRealtime();
+        Long startTime = loadingStartTimes.putIfAbsent(videoId, now);
+        if (startTime != null) {
+            return Math.max(0, startTime + MAX_LOADING_MILLISECONDS - now);
+        }
+        Utils.runOnMainThreadDelayed(() -> {
+            if (loadingStartTimes.containsKey(videoId)) {
+                LithoRelayoutPatch.relayoutOutdatedTexts();
+            }
+        }, MAX_LOADING_MILLISECONDS);
+        return MAX_LOADING_MILLISECONDS;
+    }
+
+    private static boolean isLoadingExpired(String videoId) {
+        Long startTime = loadingStartTimes.get(videoId);
+        return startTime != null && SystemClock.elapsedRealtime() - startTime >= MAX_LOADING_MILLISECONDS;
+    }
+
+    /**
+     * @param createSpan Creates the span of the text, from whether the loading text is shown.
+     * @return The loading text, or the same text if the title is shown as loading for too long.
+     */
+    private static CharSequence loadingText(CharSequence text, String videoId,
+                                            Function<Boolean, LithoRelayoutPatch.RelayoutSpan> createSpan) {
+        final boolean loading = loadingRemainingMilliseconds(videoId) > 0;
+        return spannedText(text, loading ? LOADING_TITLE.toString() : text, createSpan.apply(loading));
+    }
+
+    /**
+     * @return The text marked to be laid out again when the original title that failed to fetch
+     *         can be fetched again, or null if no original title of the videos failed to fetch.
+     */
+    @Nullable
+    private static CharSequence failedTitleText(CharSequence text, Set<String> videoIds) {
+        for (String videoId : videoIds) {
+            if (OriginalTitleRequest.isFailed(videoId)) {
+                return spannedText(text, text, new FailedTitleSpan(videoId));
+            }
+        }
+        return null;
+    }
+
+    /**
+     * @return The title marked to be laid out again when the DeArrow title that failed to fetch is fetched,
+     *         or the same title if it did not fail.
+     */
+    private static CharSequence missingDeArrowTitleText(CharSequence title, String videoId) {
+        return OriginalTitleRequest.isDeArrowFailed(videoId)
+                ? spannedText(title, title, new MissingDeArrowTitleSpan(videoId))
+                : title;
+    }
+
+    /**
      * @param component Name of the element of the text, such as 'video_lockup_with_attachment.eml-fe',
      *                  or null if not known.
      * @return The text with the original or DeArrow title, a loading text, or the same text.
@@ -1069,8 +1198,8 @@ public final class RestoreOriginalTitlesPatch {
             if (replacement != null && replacement.trim().equals(trimmedText)) {
                 // The title was replaced when the element was parsed,
                 // and is marked to show the DeArrow icon of the thumbnail.
-                return titleText(translatedText, translatedText.toString(),
-                        showsThumbnail(component, markedVideoId) ? markedVideoId : null);
+                return missingDeArrowTitleText(titleText(translatedText, translatedText.toString(),
+                        showsThumbnail(component, markedVideoId) ? markedVideoId : null), markedVideoId);
             }
         }
         if (markerStart < 0 && DeArrowTitleIcon.isShown(trimmedText)) {
@@ -1094,7 +1223,8 @@ public final class RestoreOriginalTitlesPatch {
             // is found as any other text.
             String pendingVideoId = findPendingVerification(videoIds);
             if (pendingVideoId != null) {
-                return spannedText(translatedText, LOADING_TITLE.toString(), new PendingTitleSpan(pendingVideoId));
+                return loadingText(translatedText, pendingVideoId,
+                        loading -> new PendingTitleSpan(pendingVideoId, loading));
             }
             videoId = findVerifiedVideoId(videoIds, trimmedText);
             if (videoId == null) {
@@ -1105,7 +1235,8 @@ public final class RestoreOriginalTitlesPatch {
                 for (String candidateVideoId : videoIds) {
                     CandidateRetry retry = candidateRetries.get(candidateKey(candidateVideoId));
                     if (retry != null && !retry.started && !retry.done.isDone() && !retry.isVerified()) {
-                        return spannedText(translatedText, LOADING_TITLE.toString(), new RetryTitleSpan(retry));
+                        return loadingText(translatedText, candidateVideoId,
+                                loading -> new RetryTitleSpan(retry, loading));
                     }
                 }
                 // The title found by the layout of the element is replaced even if no request verified it,
@@ -1118,14 +1249,14 @@ public final class RestoreOriginalTitlesPatch {
                     }
                     String replacement = OriginalTitleRequest.getIfAvailable(layoutVideoId, trimmedText);
                     if (replacement != null && !replacement.trim().equals(trimmedText)) {
-                        return titleText(translatedText, replacement,
-                                showsThumbnail(component, layoutVideoId) ? layoutVideoId : null);
+                        loadingStartTimes.remove(layoutVideoId);
+                        return missingDeArrowTitleText(titleText(translatedText, replacement,
+                                showsThumbnail(component, layoutVideoId) ? layoutVideoId : null), layoutVideoId);
                     }
                 }
-                for (String failedVideoId : videoIds) {
-                    if (OriginalTitleRequest.isFailed(failedVideoId)) {
-                        return spannedText(translatedText, translatedText, new FailedTitleSpan(failedVideoId));
-                    }
+                CharSequence failedText = failedTitleText(translatedText, videoIds);
+                if (failedText != null) {
+                    return failedText;
                 }
             }
         }
@@ -1149,11 +1280,12 @@ public final class RestoreOriginalTitlesPatch {
             }
             String pendingVideoId = findPendingVerification(videoIds);
             if (pendingVideoId != null) {
-                return spannedText(translatedText, translatedText, new PendingTitleSpan(pendingVideoId));
+                return spannedText(translatedText, translatedText, new PendingTitleSpan(pendingVideoId, false));
             }
             videoId = findVerifiedVideoId(videoIds, trimmedText);
             if (videoId == null) {
-                return translatedText;
+                CharSequence failedText = failedTitleText(translatedText, videoIds);
+                return failedText == null ? translatedText : failedText;
             }
         }
         putTranslatedTitle(trimmedText, Collections.emptySet(), videoId);
@@ -1164,26 +1296,29 @@ public final class RestoreOriginalTitlesPatch {
             return translatedText;
         }
         String originalTitle = OriginalTitleRequest.getIfAvailable(videoId, translatedTitle);
-        final boolean loading = originalTitle == null;
         final boolean showsThumbnail = showsThumbnail(component, videoId);
-        if (loading) {
+        if (originalTitle == null) {
             if (!OriginalTitleRequest.isPending(videoId)) {
                 // The title is not replaced.
                 CharSequence shownText = showsThumbnail ? thumbnailIconText(translatedText, videoId) : translatedText;
-                return OriginalTitleRequest.isFailed(videoId)
-                        ? spannedText(shownText, shownText, new FailedTitleSpan(videoId))
-                        : shownText;
+                if (OriginalTitleRequest.isFailed(videoId)) {
+                    return spannedText(shownText, shownText, new FailedTitleSpan(videoId));
+                }
+                loadingStartTimes.remove(videoId);
+                return shownText;
             }
-            originalTitle = LOADING_TITLE.toString();
             relayoutWhenFetched(OriginalTitleRequest.fetch(videoId));
+            String loadingVideoId = videoId;
+            return loadingText(translatedText, videoId, loading -> new LoadingTitleSpan(loadingVideoId, loading));
         }
+        loadingStartTimes.remove(videoId);
         if (originalTitle.trim().equals(translatedTitle.trim())) {
-            return loading || !showsThumbnail ? translatedText : thumbnailIconText(translatedText, videoId);
+            return missingDeArrowTitleText(
+                    showsThumbnail ? thumbnailIconText(translatedText, videoId) : translatedText, videoId);
         }
 
-        return loading
-                ? spannedText(translatedText, originalTitle, new LoadingTitleSpan(videoId))
-                : titleText(translatedText, originalTitle, showsThumbnail ? videoId : null);
+        return missingDeArrowTitleText(
+                titleText(translatedText, originalTitle, showsThumbnail ? videoId : null), videoId);
     }
 
     /**
@@ -1427,11 +1562,22 @@ public final class RestoreOriginalTitlesPatch {
             // still shows the same video when the title is fetched.
             titleViewVideoIds.put(view, videoId);
 
+            WeakReference<TextView> viewRef = new WeakReference<>(view);
             if (OriginalTitleRequest.getIfAvailable(videoId, shownTitle) == null && OriginalTitleRequest.isPending(videoId)) {
-                view.setText(LOADING_TITLE.toString());
+                final long loadingRemaining = loadingRemainingMilliseconds(videoId);
+                if (loadingRemaining > 0) {
+                    view.setText(LOADING_TITLE.toString());
+                    Utils.runOnMainThreadDelayed(() -> {
+                        TextView loadingView = viewRef.get();
+                        if (loadingView != null && showsTitle && videoId.equals(titleViewVideoIds.get(loadingView))
+                                && loadingView.getText().toString().equals(LOADING_TITLE.toString())) {
+                            loadingView.setText(translatedTitle);
+                        }
+                    }, loadingRemaining);
+                }
             }
 
-            setViewTitleWhenFetched(new WeakReference<>(view), videoId, useDeArrow, showsThumbnail, translatedTitle, shownTitle);
+            setViewTitleWhenFetched(viewRef, videoId, useDeArrow, showsThumbnail, translatedTitle, shownTitle);
         } catch (Exception ex) {
             Logger.printException(() -> "restoreOriginalTitle failure", ex);
         }
@@ -1439,7 +1585,8 @@ public final class RestoreOriginalTitlesPatch {
 
     /**
      * Sets the title of the view when it's fetched. The view shows the loading title meanwhile,
-     * also while the original title that failed to fetch is fetched again, until the maximum number of retries.
+     * also while the original title that failed to fetch is fetched again, until the maximum number of retries
+     * or loading time. After that, the view shows the title of the app, and the title is still fetched again.
      * The title is null if the video has no available title, or if it failed to fetch.
      *
      * @param shownTitle The title shown by the view before it was replaced, or null if it showed another text.
@@ -1453,23 +1600,49 @@ public final class RestoreOriginalTitlesPatch {
                 return;
             }
             String originalTitle = titles.replacement(shownTitle, useDeArrow);
-            // The view is shown again when the app is opened again, so the title is still fetched again meanwhile.
-            if (originalTitle == null && LithoRelayoutPatch.isShownOrInBackground(titleView)
-                    && OriginalTitleRequest.isPending(videoId)) {
-                Utils.runOnMainThreadDelayed(
-                        () -> setViewTitleWhenFetched(viewRef, videoId, useDeArrow, showsThumbnail, translatedTitle, shownTitle),
-                        OriginalTitleRequest.retryRemainingMilliseconds(videoId) + VIEW_TITLE_RETRY_MARGIN_MILLISECONDS);
-                return;
-            }
-            titleViewVideoIds.remove(titleView, videoId);
             CharSequence title = originalTitle == null
                     ? (showsThumbnail ? thumbnailIconText(translatedTitle, videoId) : translatedTitle)
                     : titleText(translatedTitle, originalTitle, showsThumbnail ? videoId : null);
+            final boolean pending = OriginalTitleRequest.isPending(videoId);
+            // The view can be shown later, such as when the app is opened again or a panel is expanded,
+            // so the title is still fetched again meanwhile.
+            if (originalTitle == null && titleView.isAttachedToWindow()
+                    && (pending || OriginalTitleRequest.isFailed(videoId))) {
+                retryTitle(titleView, () -> {
+                    // The app can set another text meanwhile.
+                    String text = titleView.getText().toString();
+                    if (text.equals(LOADING_TITLE.toString()) || text.equals(translatedTitle.toString())
+                            || text.equals(title.toString())) {
+                        setViewTitleWhenFetched(viewRef, videoId, useDeArrow, showsThumbnail, translatedTitle, shownTitle);
+                    }
+                }, OriginalTitleRequest.retryRemainingMilliseconds(videoId));
+                if (pending) {
+                    return;
+                }
+            } else {
+                titleViewVideoIds.remove(titleView, videoId);
+                loadingStartTimes.remove(videoId);
+            }
             // Setting the same text again would notify the text listeners again.
             if (!TextUtils.equals(title, titleView.getText())) {
                 titleView.setText(title);
             }
         }));
+    }
+
+    /**
+     * Sets the title of a view or a media session again after the delay, or as soon as the device is online again.
+     *
+     * @param target The view or media session. Replaces the retry it already has.
+     * @param retry  Called on the main thread.
+     */
+    private static void retryTitle(Object target, Runnable retry, long delay) {
+        titleRetries.put(target, retry);
+        Utils.runOnMainThreadDelayed(() -> {
+            if (titleRetries.remove(target, retry)) {
+                retry.run();
+            }
+        }, delay + VIEW_TITLE_RETRY_MARGIN_MILLISECONDS);
     }
 
     /**
@@ -1594,10 +1767,12 @@ public final class RestoreOriginalTitlesPatch {
             if (titleVideoId == null) {
                 return;
             }
-            String replacement = playerTitle(text.toString(), titleVideoId, () -> {
-                // The view is set again only if it still shows the loading title of this text.
+            String shownTitle = text.toString();
+            String replacement = playerTitle(view, shownTitle, titleVideoId, () -> {
+                // The view is set again only if it still shows the loading title of this text, or this text.
+                String viewText = view.getText().toString();
                 if (titleVideoId.equals(playerTitleViewVideoIds.get(view))
-                        && view.getText().toString().equals(LOADING_TITLE.toString())) {
+                        && (viewText.equals(LOADING_TITLE.toString()) || viewText.equals(shownTitle))) {
                     setPlayerTitle(view, text, titleVideoId);
                 }
             });
@@ -1633,14 +1808,21 @@ public final class RestoreOriginalTitlesPatch {
         if (videoId == null) {
             return metadata;
         }
-        String replacement = playerTitle(title, videoId, () -> {
+        MediaSession titleSession = mediaSessionRef.get();
+        String replacement = playerTitle(titleSession == null ? metadata : titleSession, title, videoId, () -> {
             try {
                 MediaSession session = mediaSessionRef.get();
                 if (session == null || mediaMetadata != metadata) {
                     return; // The metadata was changed meanwhile.
                 }
 
-                session.setMetadata(replaceMediaMetadataTitle(metadata));
+                MediaMetadata replaced = replaceMediaMetadataTitle(metadata);
+                MediaMetadata shown = session.getController().getMetadata();
+                // Setting the same title again would update the notification each time the title fails to fetch.
+                if (shown == null || !TextUtils.equals(shown.getString(MediaMetadata.METADATA_KEY_TITLE),
+                        replaced.getString(MediaMetadata.METADATA_KEY_TITLE))) {
+                    session.setMetadata(replaced);
+                }
             } catch (Exception ex) {
                 Logger.printException(() -> "replaceMediaMetadataTitle failure", ex);
             }
@@ -1686,26 +1868,40 @@ public final class RestoreOriginalTitlesPatch {
      * The title shown by the player, from any navigation, for a title of the opened video
      * shown outside the player, such as the media notification.
      *
+     * @param target    View or media session of the title.
      * @param videoId   Video of the title (see {@link #playerTitleVideoId(String)}).
-     * @param onFetched Called on the main thread when the title is fetched, if the loading title is returned.
-     * @return The title that replaces the title, the loading title until it's fetched
-     *         or until the fetch is no longer retried, or null if the title is not replaced.
+     * @param onFetched Called on the main thread when the title is fetched, failed to fetch and can be fetched again,
+     *                  or is shown as loading for too long.
+     * @return The title that replaces the title, the loading title until it's fetched, no longer retried
+     *         or shown as loading for too long, or null if the title is not replaced.
      */
     @Nullable
-    private static String playerTitle(String title, String videoId, Runnable onFetched) {
+    private static String playerTitle(Object target, String title, String videoId, Runnable onFetched) {
         CompletableFuture<OriginalTitleRequest.Titles> future = OriginalTitleRequest.fetch(videoId);
-        OriginalTitleRequest.Titles titles = future.getNow(null);
-        if (!future.isDone()) {
+        final boolean fetching = !future.isDone();
+        if (fetching) {
             future.whenComplete((result, ex) -> Utils.runOnMainThread(onFetched));
-            return LOADING_TITLE.toString();
         }
-        if (OriginalTitleRequest.isPending(videoId)) {
-            // The title is fetched again after the retry time.
-            Utils.runOnMainThreadDelayed(onFetched, OriginalTitleRequest.retryRemainingMilliseconds(videoId));
-            return LOADING_TITLE.toString();
+        if (fetching || OriginalTitleRequest.isPending(videoId)) {
+            final long loadingRemaining = loadingRemainingMilliseconds(videoId);
+            final long retryRemaining = OriginalTitleRequest.retryRemainingMilliseconds(videoId);
+            if (loadingRemaining > 0) {
+                retryTitle(target, onFetched, fetching ? loadingRemaining : Math.min(loadingRemaining, retryRemaining));
+                return LOADING_TITLE.toString();
+            }
+            if (!fetching) {
+                retryTitle(target, onFetched, retryRemaining);
+            }
+            return null;
         }
 
+        OriginalTitleRequest.Titles titles = future.getNow(null);
         String replacement = titles == null ? null : titles.replacement(title, Settings.DEARROW_TITLES_PLAYER.get());
+        if (replacement == null && OriginalTitleRequest.isFailed(videoId)) {
+            retryTitle(target, onFetched, OriginalTitleRequest.retryRemainingMilliseconds(videoId));
+        } else {
+            loadingStartTimes.remove(videoId);
+        }
         return replacement == null || replacement.equals(title) ? null : replacement;
     }
 
@@ -2482,9 +2678,12 @@ public final class RestoreOriginalTitlesPatch {
         // Titles are saved even if not replaced, so titles of different videos are known.
         Set<String> truncatedTitles = putTranslatedTitle(title, texts, videoId);
         String originalTitle = OriginalTitleRequest.getIfAvailable(videoId, title);
-        if (originalTitle == null ? !OriginalTitleRequest.isPending(videoId) : title.equals(originalTitle.trim())) {
-            // The title is not replaced. The text hook shows the DeArrow icon of the thumbnail.
-            return DeArrowTitleIcon.isShownForThumbnail(videoId)
+        if (originalTitle == null
+                ? !OriginalTitleRequest.isPending(videoId) && !OriginalTitleRequest.isFailed(videoId)
+                : title.equals(originalTitle.trim())) {
+            // The title is not replaced. The text hook shows the DeArrow icon of the thumbnail,
+            // or the DeArrow title when it's fetched again.
+            return (DeArrowTitleIcon.isShownForThumbnail(videoId) || OriginalTitleRequest.isDeArrowFailed(videoId))
                     && markTitle(textNodes, title, truncatedTitles, videoId);
         }
         if (originalTitle == null) {
@@ -2737,6 +2936,12 @@ public final class RestoreOriginalTitlesPatch {
         }
 
         CompletableFuture<String> candidateRequest = request;
+        CandidateRetry waitingRetry = candidateRetries.get(candidateKey(videoId));
+        if (waitingRetry != null && !waitingRetry.started && waitingRetry.candidate.equals(candidate)) {
+            // The element was loaded again before the retry, such as after it was scrolled off-screen,
+            // so the text is no longer shown as loading for the retry once this request is done.
+            candidateRequest.whenComplete((title, ex) -> waitingRetry.done.complete(null));
+        }
         List<String> elementTexts = new ArrayList<>(texts);
         OriginalTitleRequest.fetch(videoId).thenComposeAsync(titles -> {
             OriginalTitleRequest.OriginalVideo originalVideo = OriginalTitleRequest.getOriginalIfFetched(videoId);
@@ -2769,6 +2974,9 @@ public final class RestoreOriginalTitlesPatch {
                             if (searchTitle != null) {
                                 Logger.printDebug(() -> "Title shown in the search of the text of: " + videoId
                                         + " is: " + searchTitle);
+                            } else if (localizedTitle == null && LocalizedTitleRequest.getRequest(videoId) == null) {
+                                // The title in the language of the app failed to fetch, and can be the text.
+                                throw new CompletionException(new IOException("Could not fetch localized title"));
                             }
                             candidateRequest.complete(searchTitle);
                             return true;
@@ -2898,6 +3106,19 @@ public final class RestoreOriginalTitlesPatch {
     }
 
     /**
+     * Litho texts show the span of the last retry of the video. RenderNext does not lay out a loading text again,
+     * so its texts can still show the span they had before the titles failed to fetch.
+     * Must be called on the main thread.
+     */
+    private static Set<String> findShownUnverifiedVideoIds() {
+        Set<String> videoIds = new HashSet<>();
+        for (UnverifiedTitleSpan span : LithoRelayoutPatch.findShownSpans(UnverifiedTitleSpan.class)) {
+            videoIds.add(span.videoId());
+        }
+        return videoIds;
+    }
+
+    /**
      * Fetches again the other titles of the texts that are shown, together with the other waiting texts
      * of the same videos, as the title of a video is shown as loading until the other titles of all the
      * texts of the video are fetched. The texts that are not shown are kept until they are shown again.
@@ -2907,11 +3128,7 @@ public final class RestoreOriginalTitlesPatch {
      * @param hideNotShown If the retries that are not shown are kept until they are shown again.
      */
     private static void startShownRetries(List<CandidateRetry> retries, boolean hideNotShown) {
-        // The texts show the span of the last retry of the video.
-        Set<String> shownVideoIds = new HashSet<>();
-        for (RetryTitleSpan span : LithoRelayoutPatch.findShownSpans(RetryTitleSpan.class)) {
-            shownVideoIds.add(span.retry().videoId);
-        }
+        Set<String> shownVideoIds = findShownUnverifiedVideoIds();
 
         Set<String> startedVideoIds = new HashSet<>();
         for (CandidateRetry retry : retries) {
@@ -2966,7 +3183,8 @@ public final class RestoreOriginalTitlesPatch {
     }
 
     /**
-     * Called on the main thread when a Litho view is measured, while any retry is hidden.
+     * Called on the main thread when a Litho view is measured or a RenderNext text is drawn,
+     * while any retry is hidden.
      */
     private static void onLithoViewMeasured() {
         if (!hiddenRetryCheckScheduled) {
@@ -2988,10 +3206,7 @@ public final class RestoreOriginalTitlesPatch {
                 LithoRelayoutPatch.setLithoViewMeasuredListener(null);
                 return;
             }
-            Set<String> shownVideoIds = new HashSet<>();
-            for (RetryTitleSpan span : LithoRelayoutPatch.findShownSpans(RetryTitleSpan.class)) {
-                shownVideoIds.add(span.retry().videoId);
-            }
+            Set<String> shownVideoIds = findShownUnverifiedVideoIds();
             List<CandidateRetry> shownRetries = new ArrayList<>();
             Iterator<CandidateRetry> iterator = hiddenRetries.iterator();
             while (iterator.hasNext()) {
@@ -3543,7 +3758,7 @@ public final class RestoreOriginalTitlesPatch {
      * and the title in other labels (such as the accessibility label of the menu button).
      * Keys and urls are not changed, even if they include the title.
      * The replaced titles are marked with the video id if the text hook shows the DeArrow icon
-     * of the thumbnail before them.
+     * of the thumbnail before them, or the DeArrow title when it's fetched again.
      *
      * @return If any text was replaced.
      */
@@ -3553,7 +3768,7 @@ public final class RestoreOriginalTitlesPatch {
         boolean replaced = false;
         final int translatedLength = translatedTitle.length();
         final boolean replaceInsideTexts = translatedLength >= MIN_TITLE_LENGTH;
-        String title = DeArrowTitleIcon.isShownForThumbnail(videoId)
+        String title = DeArrowTitleIcon.isShownForThumbnail(videoId) || OriginalTitleRequest.isDeArrowFailed(videoId)
                 ? getBuilder(videoId, originalTitle).toString()
                 : originalTitle;
 
