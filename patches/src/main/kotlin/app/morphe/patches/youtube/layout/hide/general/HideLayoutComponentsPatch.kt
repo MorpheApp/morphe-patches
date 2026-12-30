@@ -882,6 +882,12 @@ val hideLayoutComponentsPatch = patch(
 
         // endregion
 
+        // region hide Join button below the player
+
+        hookElement("$LAYOUT_COMPONENTS_FILTER->hideWatchPageJoinButton")
+
+        // endregion
+
         // region hide Subscriptions section header buttons
 
         hookElement("$LAYOUT_COMPONENTS_FILTER->hideSubscriptionsHeaderButtons")

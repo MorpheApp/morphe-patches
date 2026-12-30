@@ -41,6 +41,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
+import app.morphe.extension.shared.ByteTrieSearch;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
@@ -164,6 +165,10 @@ public final class LayoutComponentsFilter extends Filter {
      * Field numbers of the view models of the buttons, in the protobuf of the elements.
      */
     private static final int BUTTON_VIEW_MODEL_FIELD = 461054335;
+    /**
+     * The field of the Join button in the view model of the channel bar below the player.
+     */
+    private static final int[] CHANNEL_BAR_JOIN_BUTTON_PATH = {1107, 23};
     private static final int SUBSCRIBE_BUTTON_VIEW_MODEL_FIELD = 518912898;
 
     /**
@@ -523,6 +528,20 @@ public final class LayoutComponentsFilter extends Filter {
             new byte[]{(byte) 0x82, (byte) 0x8D, (byte) 0x87, (byte) 0xCA, 0x0F}
     );
 
+    /**
+     * Id of the Join button of a channel, also below the player.
+     */
+    private static final String JOIN_BUTTON_ID = "sponsor_button";
+
+    private static final ByteArrayFilterGroup watchPageJoinButtonBuffer = new ByteArrayFilterGroup(
+            Settings.HIDE_JOIN_MEMBERSHIP_BUTTON,
+            JOIN_BUTTON_ID
+    );
+
+    private static final ByteTrieSearch joinButtonSearch = new ByteTrieSearch(
+            ByteTrieSearch.convertStringsToBytes(JOIN_BUTTON_ID)
+    );
+
     private static final ByteArrayFilterGroup subscriptionsSectionHeaderBuffer = new ByteArrayFilterGroup(
             null,
             "subscriptions_section_header.e"
@@ -543,7 +562,7 @@ public final class LayoutComponentsFilter extends Filter {
             ),
             new StringFilterGroup(
                     Settings.HIDE_JOIN_BUTTON,
-                    "sponsor_button"
+                    JOIN_BUTTON_ID
             ),
             new StringFilterGroup(
                     Settings.HIDE_STORE_BUTTON,
@@ -2827,6 +2846,42 @@ public final class LayoutComponentsFilter extends Filter {
             return modified ? ProtoNode.write(element) : bytes;
         } catch (Exception ex) {
             Logger.printException(() -> "hidePageHeaderButtons failure", ex);
+        }
+
+        return bytes;
+    }
+
+    /**
+     * Injection point.
+     * Removes the Join button from the channel bar below the player, which can be in the element of the action bar.
+     * RenderNext keeps the components of an element in its native code, so the filter does not see the button.
+     */
+    public static byte[] hideWatchPageJoinButton(byte[] bytes) {
+        try {
+            if (!watchPageJoinButtonBuffer.check(bytes).isFiltered()) {
+                return bytes;
+            }
+
+            List<ProtoNode> element = ProtoNode.parse(bytes);
+            if (element == null) {
+                return bytes;
+            }
+
+            boolean modified = false;
+            for (ProtoNode joinButton : ProtoNode.findMessages(element, CHANNEL_BAR_JOIN_BUTTON_PATH)) {
+                if (joinButton.payloadContains(joinButtonSearch)) {
+                    joinButton.remove();
+                    modified = true;
+                }
+            }
+            if (!modified) {
+                return bytes;
+            }
+
+            Logger.printDebug(() -> "Removed the Join button below the player");
+            return ProtoNode.write(element);
+        } catch (Exception ex) {
+            Logger.printException(() -> "hideWatchPageJoinButton failure", ex);
         }
 
         return bytes;
