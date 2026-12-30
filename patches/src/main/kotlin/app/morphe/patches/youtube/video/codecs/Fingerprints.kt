@@ -11,8 +11,12 @@
 package app.morphe.patches.youtube.video.codecs
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.fieldAccess
+import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.Opcode
 
 internal object HDRCapabilityFingerprint : Fingerprint(
     filters = listOf(
@@ -49,5 +53,36 @@ internal object CodecSupportCheckFingerprint : Fingerprint(
         "Ljava/util/Set;",
         "L",
         "I"
+    )
+)
+
+/**
+ * Logs why the AV1 software decoder of the app (dav1d) is used or not, by calling everything that turns it on.
+ */
+internal object SoftwareAv1ConditionsFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("L", "L", "L", "Ljava/lang/StringBuilder;"),
+    filters = listOf(
+        methodCall(definingClass = "Landroidx/media3/decoder/av1/Dav1dLibrary;", name = "isAvailable"),
+        methodCall(returnType = "Z", parameters = listOf()), // Feature flag.
+        methodCall(returnType = "I", parameters = listOf()), // Largest width and height, or 0 to not use it.
+        methodCall(returnType = "Z", parameters = listOf()), // Config of the app.
+        fieldAccess(opcode = Opcode.IGET_BOOLEAN),
+        methodCall(returnType = "Z", parameters = listOf()) // Config of the video.
+    )
+)
+
+/**
+ * Media capabilities of the device, with the highest frame rate of the AV1 software decoder.
+ */
+internal object SoftwareAv1FrameRateFingerprint : Fingerprint(
+    filters = listOf(
+        literal(45831672L),
+        methodCall(
+            definingClass = "Ljava/lang/Integer;",
+            name = "valueOf",
+            parameters = listOf("I"),
+            location = MatchAfterWithin(12)
+        )
     )
 )

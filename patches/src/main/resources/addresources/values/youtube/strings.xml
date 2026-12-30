@@ -2837,11 +2837,11 @@ If you notice these issues, turn this setting off"</string>
     <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">• Sign in to Android VR is required</string>
     <!-- Quality refers to video quality -->
     <string name="morphe_spoof_video_streams_about_720p_max">• Quality may be limited to 720p</string>
-    <string name="morphe_spoof_video_streams_av1_title">Allow \'Android VR\' / \'visionOS\' AV1</string>
-    <string name="morphe_spoof_video_streams_av1_summary">Permits software AV1 decoding when using the \'Android VR\' / \'visionOS\' client</string>
+    <string name="morphe_spoof_video_streams_av1_title">Allow AV1</string>
+    <string name="morphe_spoof_video_streams_av1_summary">Uses software AV1 decoding if the device has no hardware AV1 decoder, and AV1 with the \'Android VR\' client. Requires \'Video codec\' set to \'Default\'</string>
     <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Enabling this setting may use software AV1 decoding.
 
-Video playback with AV1 may stutter or drop frames"</string>
+Video playback with AV1 may stutter or drop frames, use more battery and heat up the device"</string>
     <string name="morphe_spoof_video_streams_player_js_variant_title">Player JavaScript variant</string>
     <string name="morphe_spoof_video_streams_stats_for_nerds_title">Show spoofing in \'Stats for nerds\'</string>
 

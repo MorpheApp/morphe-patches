@@ -10,6 +10,9 @@
 
 package app.morphe.patches.youtube.misc.spoof
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patches.shared.misc.settings.preference.InputType
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
@@ -25,15 +28,26 @@ import app.morphe.patches.youtube.misc.playservice.is_20_31_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_20_35_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_20_39_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_11_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_35_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.request.mediaRequestPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.shared.YouTubeActivityOnCreateFingerprint
+import app.morphe.patches.youtube.video.codecs.SoftwareAv1ConditionsFingerprint
+import app.morphe.patches.youtube.video.codecs.SoftwareAv1FrameRateFingerprint
+import app.morphe.util.indexOfFirstInstructionOrThrow
+import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+
+private const val EXTENSION_CLASS =
+    "Lapp/morphe/extension/youtube/patches/spoof/SpoofVideoStreamsPatch;"
 
 val spoofVideoStreamsPatch = spoofVideoStreamsPatch(
-    extensionClass = "Lapp/morphe/extension/youtube/patches/spoof/SpoofVideoStreamsPatch;",
+    extensionClass = EXTENSION_CLASS,
     mainActivityFingerprint = YouTubeActivityOnCreateFingerprint,
     mainActivityOnCreateFingerprints = listOf(
         YouTubeActivityOnCreateFingerprint,
@@ -114,5 +128,59 @@ val spoofVideoStreamsPatch = spoofVideoStreamsPatch(
                 )
             )
         )
+
+        if (is_21_35_or_greater) {
+            // The app has its own AV1 software decoder, which YouTube turns on for some users.
+            val conditions = SoftwareAv1ConditionsFingerprint.instructionMatches
+
+            listOf(
+                conditions[1] to "useSoftwareAv1(Z)Z",
+                conditions[2] to "getSoftwareAv1MaxSize(I)I",
+                conditions[3] to "useSoftwareAv1(Z)Z"
+            ).forEach { (match, extensionMethod) ->
+                match.getMethodCalled().apply {
+                    val index = indexOfFirstInstructionOrThrow(Opcode.RETURN)
+                    val register = getInstruction<OneRegisterInstruction>(index).registerA
+
+                    addInstructionsAtControlFlowLabel(
+                        index,
+                        """
+                            invoke-static { v$register }, $EXTENSION_CLASS->$extensionMethod
+                            move-result v$register
+                        """
+                    )
+                }
+            }
+
+            // Only the config of the video is changed, which is the first field read.
+            // The method also checks a second field.
+            conditions.last().getMethodCalled().apply {
+                val index = indexOfFirstInstructionOrThrow(Opcode.IGET_BOOLEAN)
+                val register = getInstruction<TwoRegisterInstruction>(index).registerA
+
+                addInstructions(
+                    index + 1,
+                    """
+                        invoke-static { v$register }, $EXTENSION_CLASS->useSoftwareAv1(Z)Z
+                        move-result v$register
+                    """
+                )
+            }
+
+            SoftwareAv1FrameRateFingerprint.let {
+                it.method.apply {
+                    val index = it.instructionMatches.last().index
+                    val register = getInstruction<FiveRegisterInstruction>(index).registerC
+
+                    addInstructionsAtControlFlowLabel(
+                        index,
+                        """
+                            invoke-static { v$register }, $EXTENSION_CLASS->getSoftwareAv1MaxFrameRate(I)I
+                            move-result v$register
+                        """
+                    )
+                }
+            }
+        }
     }
 )

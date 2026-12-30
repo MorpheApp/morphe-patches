@@ -161,7 +161,7 @@ public class DisableVideoCodecsPatch {
             return VideoCodec.VP9;
         }
 
-        if (hasHardwareDecoder(MIMETYPE_VIDEO_AV1)) {
+        if (hasHardwareAv1Decoder()) {
             return VideoCodec.DEFAULT;
         }
 
@@ -169,6 +169,13 @@ public class DisableVideoCodecsPatch {
         return hasHardwareDecoder(MediaFormat.MIMETYPE_VIDEO_VP9)
                 ? VideoCodec.VP9
                 : VideoCodec.DEFAULT;
+    }
+
+    /**
+     * @return If the device has a hardware AV1 decoder. Always false with Android 9 and older.
+     */
+    public static boolean hasHardwareAv1Decoder() {
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && hasHardwareDecoder(MIMETYPE_VIDEO_AV1);
     }
 
     @RequiresApi(api = Build.VERSION_CODES.Q)

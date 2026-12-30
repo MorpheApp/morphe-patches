@@ -16,6 +16,7 @@ import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.spoof.ClientType;
 import app.morphe.extension.youtube.patches.DisableVideoCodecsPatch;
 import app.morphe.extension.youtube.patches.DisableVideoCodecsPatch.VideoCodec;
+import app.morphe.extension.youtube.patches.VersionCheckPatch;
 import app.morphe.extension.youtube.settings.Settings;
 
 @SuppressWarnings("unused")
@@ -25,7 +26,13 @@ public class SpoofVideoStreamsPatch {
         @Override
         public boolean isAvailable() {
             ClientType client = Settings.SPOOF_VIDEO_STREAMS_CLIENT_TYPE.get();
-            return Settings.SPOOF_VIDEO_STREAMS_CLIENT_TYPE.isAvailable()
+            final boolean isSpoofing = Settings.SPOOF_VIDEO_STREAMS_CLIENT_TYPE.isAvailable();
+            // The software decoder is used only with SABR streams, which the app has without spoofing
+            // and with Morphe MicroG.
+            if (SoftwareAv1.SUPPORTED && (!isSpoofing || client.requireSABR)) {
+                return true;
+            }
+            return isSpoofing
                     && (client == ClientType.ANDROID_VR_DASH || client == ClientType.ANDROID_VR_SABR
                     || client == ClientType.ANDROID_VR_EXPERIMENTAL);
         }
@@ -34,6 +41,51 @@ public class SpoofVideoStreamsPatch {
         public List<Setting<?>> getParentSettings() {
             return List.of(Settings.SPOOF_VIDEO_STREAMS_CLIENT_TYPE);
         }
+    }
+
+    /**
+     * AV1 software decoder of the app. Resolved on first use, because it checks the video decoders of the device.
+     */
+    private static final class SoftwareAv1 {
+        /**
+         * The hardware decoder is always better, so the software decoder is used only without one.
+         */
+        static final boolean SUPPORTED = VersionCheckPatch.IS_21_35_OR_GREATER
+                && !DisableVideoCodecsPatch.hasHardwareAv1Decoder();
+
+        static final boolean ENABLED = SUPPORTED && Settings.SPOOF_VIDEO_STREAMS_AV1.get()
+                && DisableVideoCodecsPatch.getVideoCodec() == VideoCodec.DEFAULT;
+    }
+
+    /**
+     * YouTube uses the same value for the largest width and the largest height, so it is the width of 2160p.
+     */
+    private static final int SOFTWARE_AV1_MAX_SIZE = 3840;
+
+    /**
+     * YouTube uses 30 if it does not set a frame rate, which is less than the AV1 formats of 60 fps videos.
+     */
+    private static final int SOFTWARE_AV1_MAX_FRAME_RATE = 60;
+
+    /**
+     * Injection point.
+     */
+    public static boolean useSoftwareAv1(boolean original) {
+        return original || SoftwareAv1.ENABLED;
+    }
+
+    /**
+     * Injection point.
+     */
+    public static int getSoftwareAv1MaxSize(int original) {
+        return SoftwareAv1.ENABLED ? Math.max(original, SOFTWARE_AV1_MAX_SIZE) : original;
+    }
+
+    /**
+     * Injection point.
+     */
+    public static int getSoftwareAv1MaxFrameRate(int original) {
+        return SoftwareAv1.ENABLED ? Math.max(original, SOFTWARE_AV1_MAX_FRAME_RATE) : original;
     }
 
     /**
