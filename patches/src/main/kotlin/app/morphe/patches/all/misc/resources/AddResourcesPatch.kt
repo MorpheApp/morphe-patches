@@ -410,6 +410,9 @@ internal val addResourcesPatch = patch(
                 ?.use { TranslationsJson.readTexts(it) }.orEmpty()
         }
 
+        // Every locale has the same names.
+        val memberNames = HashMap<String, List<ByteArray>>()
+
         /**
          * Writes the translated strings of all apps for the locale as one JSON object, which the extension
          * reads in place of string resources. The build converted the strings of each app to a JSON array
@@ -442,7 +445,8 @@ internal val addResourcesPatch = patch(
                     }
                     ?: return@forEach
 
-                TranslationsJson.writeMembers(texts, defaults.keys, joined)
+                val names = memberNames.getOrPut(app) { TranslationsJson.memberNames(defaults.keys) }
+                TranslationsJson.writeMembers(texts, names, joined)
             }
             joined.write('}'.code)
 
@@ -554,11 +558,17 @@ internal object TranslationsJson {
     private val FORMAT_ARGUMENT = Regex("""%(?:(\d+)\$)?(?:\.\d+)?([sdf])""")
 
     /**
-     * Writes the texts of an array from [convert] to [output] as members of a JSON object, named by [names].
+     * @return The names as [writeMembers] writes them before the texts.
+     */
+    fun memberNames(names: Collection<String>): List<ByteArray> = names.map { "${json(it)}:".toByteArray() }
+
+    /**
+     * Writes the texts of an array from [convert] to [output] as members of a JSON object, named by [names]
+     * from [memberNames].
      * The texts are copied as they are, so they are never decoded. [output] holds the object written so far,
      * from its opening brace.
      */
-    fun writeMembers(array: ByteArray, names: Collection<String>, output: ByteArrayOutputStream) {
+    fun writeMembers(array: ByteArray, names: List<ByteArray>, output: ByteArrayOutputStream) {
         val quote = '"'.code.toByte()
         val backslash = '\\'.code.toByte()
 
@@ -576,8 +586,7 @@ internal object TranslationsJson {
                 index++
 
                 if (output.size() > 1) output.write(','.code)
-                output.write(json(name).toByteArray())
-                output.write(':'.code)
+                output.write(name)
                 output.write(array, start, index - start)
             } else {
                 index += "null".length
