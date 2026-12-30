@@ -32,7 +32,7 @@ public final class LiquidGlassSettings {
 
     // The navigation bar is drawn over the player and the page that the app darkens under it.
     public static final LiquidGlassPlace NAVIGATION_BAR = new LiquidGlassPlace(Kind.NAVIGATION_BAR,
-            WATCH_PLAYER, SCRIM, new TabActions() {
+            WATCH_PLAYER, SCRIM, false, new TabActions() {
         @Override
         public boolean isSearchShown() {
             return Settings.LIQUID_GLASS_DETACHED_SEARCH.get();
@@ -55,10 +55,16 @@ public final class LiquidGlassSettings {
     });
 
     public static final LiquidGlassPlace MINIPLAYER = new LiquidGlassPlace(Kind.MINIPLAYER,
-            WATCH_PLAYER, 0, null);
+            WATCH_PLAYER, 0, false, null);
 
     // A snackbar is also shown over the page of the video, which is drawn after the player.
     public static final LiquidGlassPlace SNACKBAR = new LiquidGlassPlace(Kind.SNACKBAR);
+
+    public static final LiquidGlassPlace REFRESH_INDICATOR = new LiquidGlassPlace(Kind.REFRESH_INDICATOR,
+            WATCH_PLAYER, 0, true, null);
+
+    public static final LiquidGlassPlace MINIPLAYER_TAB = new LiquidGlassPlace(Kind.MINIPLAYER_TAB,
+            WATCH_PLAYER, 0, false, null);
 
     private LiquidGlassSettings() {
     }

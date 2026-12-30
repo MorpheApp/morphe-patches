@@ -32,7 +32,7 @@ import app.morphe.extension.shared.ui.glass.liquid.LiquidGlassEngine.Style;
 import app.morphe.extension.shared.ui.glass.liquid.LiquidGlassEngine.Surface;
 
 /**
- * The liquid glass of a navigation bar, of a miniplayer or of a snackbar. It is drawn again only when it changes by itself or when
+ * The liquid glass of a {@link LiquidGlassPlace}. It is drawn again only when it changes by itself or when
  * the copy of the page behind it is outdated, as the pages move in that copy by themselves.
  */
 final class LiquidGlassCapsule {
@@ -130,7 +130,7 @@ final class LiquidGlassCapsule {
         this.place = place;
         lens = new LiquidGlassTabLens(this, place.tabActions());
         backdrop = LiquidGlassEngine.SUPPORTED
-                ? new LiquidGlassBackdrop(place.playerId(), place.scrimId())
+                ? new LiquidGlassBackdrop(place.playerId(), place.scrimId(), place.insidePage())
                 : null;
 
         ViewTreeObserver.OnPreDrawListener preDrawListener = () -> {
@@ -283,6 +283,8 @@ final class LiquidGlassCapsule {
             params.shadowAlpha = isDark ? 0.22f : 0.09f;
             params.shadowBlurPx = 10.5f * density;
             params.shadowOffsetY = 3.0f * density;
+        } else if (kind.clipped) {
+            params.shadowAlpha = 0;
         } else {
             params.shadowAlpha = isDark ? 0.16f : 0.07f;
             params.shadowBlurPx = 12 * density;

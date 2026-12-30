@@ -608,8 +608,8 @@ public final class GlassPlayerControlsPatch {
         static final VideoCopy FEED = new VideoCopy(true);
         /** The copy of the image behind a glass that is over an image, such as the thumbnail of the seekbar preview. */
         static final VideoCopy IMAGE = new VideoCopy(false);
-        /** The copy of the video behind a snackbar, which can be shown over any player and over the feed. */
-        static final VideoCopy SNACKBAR = new VideoCopy(true);
+        /** The copy of the video behind the glass of {@link PageGlassHost}, which can be over any player and the feed. */
+        static final VideoCopy PAGE = new VideoCopy(true);
 
         private static final long COPY_INTERVAL_MS = 66;
         /** After failed copies, such as of a video with DRM, the video is copied less often. */

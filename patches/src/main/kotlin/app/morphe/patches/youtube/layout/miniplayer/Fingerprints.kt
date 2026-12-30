@@ -471,6 +471,12 @@ internal object NextGenWatchLayoutOnInterceptTouchEventFingerprint : Fingerprint
     parameters = listOf("Landroid/view/MotionEvent;")
 )
 
+internal object NextGenWatchLayoutOnLayoutFingerprint : Fingerprint(
+    definingClass = "Lcom/google/android/apps/youtube/app/watch/nextgenwatch/ui/NextGenWatchLayout;",
+    name = "onLayout",
+    parameters = listOf("Z", "I", "I", "I", "I")
+)
+
 private const val RECYCLER_VIEW_CLASS_TYPE = "Landroid/support/v7/widget/RecyclerView;"
 
 /**

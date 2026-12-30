@@ -127,6 +127,14 @@ public final class GlassCapsuleDrawable extends Drawable {
         }
 
         /**
+         * @return If the shadow around the capsule is drawn. Not if the view is as large as the capsule and is
+         *         clipped, or only the corners of the shadow would show.
+         */
+        default boolean hasShadow() {
+            return true;
+        }
+
+        /**
          * @return The top edge of the selected tab indicator region, by default {@code capsule.top}.
          *         When the navigation bar is merged with a miniplayer above it, this restricts the
          *         full-height pill indicator to the navigation bar section of the dock.
@@ -656,7 +664,7 @@ public final class GlassCapsuleDrawable extends Drawable {
             }
 
             // Soft shadow below the capsule.
-            for (int i = SHADOW_LAYERS; i >= 1; i--) {
+            for (int i = host.hasShadow() ? SHADOW_LAYERS : 0; i >= 1; i--) {
                 scratch.set(capsule);
                 scratch.inset(-i * 0.5f * STROKE_WIDTH, -i * 0.5f * STROKE_WIDTH);
                 scratch.offset(0, i * STROKE_WIDTH);

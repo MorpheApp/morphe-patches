@@ -174,7 +174,8 @@ val miniplayerPatch = patch(
             )
         )
         PreferenceScreen.GLASS_PLACES.addPreferences(
-            SwitchPreference("morphe_miniplayer_glass", titleKey = "morphe_miniplayer_screen_title", summary = true)
+            SwitchPreference("morphe_miniplayer_glass", titleKey = "morphe_miniplayer_screen_title", summary = true),
+            SwitchPreference("morphe_miniplayer_tab_glass", summary = true)
         )
 
         fun MutableMethod.insertMiniplayerBooleanOverride(index: Int, methodName: String) {
@@ -698,6 +699,12 @@ val miniplayerPatch = patch(
             0,
             "invoke-static { p1 }, $EXTENSION_CLASS->" +
                     "enableOffScreenMiniplayerButtonPressed(Landroid/view/MotionEvent;)V"
+        )
+
+        NextGenWatchLayoutOnLayoutFingerprint.method.addInstruction(
+            0,
+            "invoke-static/range { p0 .. p0 }, Lapp/morphe/extension/youtube/patches/MiniplayerTabGlassPatch;->" +
+                    "onWatchLayout(Landroid/view/ViewGroup;)V"
         )
 
         // endregion
